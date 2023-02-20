@@ -181,6 +181,8 @@ payroll_base as ( -- get unique report by contract_oid and pay_cycle
         (pr.icp_id not in (6, 77) 
             or pr.icp_id is null)
         and c.contract_type = 'eor'
+        and prr.employee_country is not null
+        and prr.payroll_currency is not null
     qualify row_number() over (partition by prr.contract_oid, prr.pay_cycle_start order by prr.created_at desc) = 1
 ),
 
@@ -188,8 +190,6 @@ payrolls as (
     select 
         contract_id,
         date_trunc('month', pay_cycle_start) as month, 
-        employee_country,
-        payroll_currency,
         sum(coalesce(net_payment, 0)) as total_net_payment,
         sum(coalesce(pay_period_salary, 0)) as total_pay_period_salary,
         -- Totals
@@ -225,7 +225,7 @@ payrolls as (
             as total_payroll_payout
     from
         payroll_base
-    group by 1,2,3,4
+    group by 1,2
     order by 1, 2 desc
 )
 
@@ -323,8 +323,16 @@ select
         when contract_payout_pred_current_month is not null then 'contract prediction'
         else 'undefined'
     end as payout_forecast_type,
-    coalesce(p0.total_net_payment, net_payment_pred_current_month, payout_amount_forecast * 0.7) as net_payout_employee,
-    payout_amount_forecast - net_payout_employee as net_payout_remaining
+    coalesce(p0.total_net_payment, net_payment_pred_current_month, payout_amount_forecast * 0.65) as net_payout_employee,
+    payout_amount_forecast - net_payout_employee as net_payout_remaining,
+    case 
+        when coalesce(invoice_payout_amount_current_month, payroll_payout_amount_current_month) > 0
+            then p0.total_net_payment / coalesce(invoice_payout_amount_current_month, payroll_payout_amount_current_month)
+        when invoice_payout_pred_current_month > 0 
+            then net_payment_pred_current_month / invoice_payout_pred_current_month
+        else 0.65
+    end as net_to_gross_percentage,
+    net_to_gross_percentage * payout_amount_forecast as net_payout_employee_from_percentage
 from
     contracts c
     left join payrolls p0

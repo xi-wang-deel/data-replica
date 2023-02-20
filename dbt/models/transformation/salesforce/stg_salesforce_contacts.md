@@ -1,0 +1,129 @@
+~~{% docs stg_salesforce_contacts__contact_id %}
+Identifier for a contact in Salesforce
+{% enddocs %}
+
+{% docs stg_salesforce_contacts__email %}
+Email address of a lead in Salesforce
+{% enddocs %}
+
+{% docs stg_salesforce_contacts__name %}
+Full name
+{% enddocs %}
+
+{% docs stg_salesforce_contacts__title %}
+The lead's title
+{% enddocs %}
+
+{% docs stg_salesforce_contacts__company %}
+The contact's company
+{% enddocs %}
+
+{% docs stg_salesforce_contacts__country_name %}
+The country of the contact, written out in lower case
+{% enddocs %}
+
+{% docs stg_salesforce_contacts__website %}
+The company's website
+{% enddocs %}
+
+{% docs stg_salesforce_contacts__phone %}
+The contact's phone number, if we have it
+{% enddocs %}
+
+{% docs stg_salesforce_contacts__status %}
+One of:
+- Working
+- Unqualified
+- Spam Booking
+- Sales Working
+- Qualified
+- Open Opportunity
+- Nurture
+- New
+- Marketing Qualified
+- Marketing Engaged
+{% enddocs %}
+
+{% docs stg_salesforce_contacts__lead_source_detail %}
+One of:
+- Gated Content
+- Salary Insights
+- Referral
+- EOR Comparison
+- Standard
+- Employee Cost Calculator v2
+- Roots Self-Signup
+- Partner Application
+- Benefits Tool
+- Calculator
+- Madison Logic
+{% enddocs %}
+
+{% docs stg_salesforce_contacts__inbound_product_interest %}
+Product that the contact has shown interest in
+{% enddocs %}
+
+{% docs stg_salesforce_contacts__company_size %}
+Number of employees in the contact's company, according to form input
+{% enddocs %}
+
+{% docs stg_salesforce_contacts__hubspot_id %}
+Hubspot identifier of a contact in Salesforce
+{% enddocs %}
+
+{% docs stg_salesforce_contacts__owner_id %}
+The owner of a contact in Salesforce
+{% enddocs %}
+
+{% docs stg_salesforce_contacts__lead_source %}
+Used for identifying inbound vs outbound leads
+{% enddocs %}
+
+{% docs stg_salesforce_contacts__partner_lead_source %}
+Used for identifying contact originating from partners
+{% enddocs %}
+
+{% docs stg_salesforce_contacts__sub_status %}
+The reason a contact was disqualified
+{% enddocs %}
+
+{% docs stg_salesforce_contacts__status_details %}
+The detailed reason a contact was disqualified
+{% enddocs %}
+
+{% docs stg_salesforce_contacts__num_scheduled_demos %}
+The number of demos scheduled for the contact
+{% enddocs %}
+
+{% docs stg_salesforce_contacts__num_completed_demos %}
+The number of demos the contact has completed
+{% enddocs %}
+
+{% docs stg_salesforce_contacts__contact_created_at %}
+The time the contact was created
+{% enddocs %}
+
+{% docs stg_salesforce_contacts__marketing_engaged_at %}
+The last time the contact reached marketing_engaged status (overwritten if it happens multiple times)
+{% enddocs %}
+
+{% docs stg_salesforce_contacts__marketing_qualified_at %}
+The last time the contact reached marketing_qualified status (overwritten if it happens multiple times)
+{% enddocs %}
+
+{% docs stg_salesforce_contacts__sales_working_at %}
+The last time the contact reached sales_accepted (sales_working) status (overwritten if it happens multiple times)
+{% enddocs %}
+
+{% docs stg_salesforce_contacts__first_demo_at %}
+The time of the last demo, could be in the past or future. Note that the name is misleading, it will not be the first
+in case of multiples, but we use naming consistent with Salesforce definitions
+{% enddocs %}
+
+{% docs stg_salesforce_contacts__nurtured_at %}
+The last time the lead reached nurture status (overwritten if it happens multiple times)
+{% enddocs %}
+
+{% docs stg_salesforce_contacts__is_no_show %}
+True if the lead missed a scheduled demo
+{% enddocs %}~~

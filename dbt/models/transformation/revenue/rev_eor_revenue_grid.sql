@@ -104,12 +104,8 @@ select
     iff(health_benefit_usd > 0 or inv.health_allowance_usd > 0, hiar.premium_paid, 0) as insurance_premium_paid,
     insurance_premium_paid / inv.fx_rate as insurance_premium_paid_usd,
     hiar.date_month,
-    hprov.name as health_provider_name,
-    case
-        when inv.invoice_created_at >= '2021-08-01' and hprov.name = 'Canada life' then insurance_premium_paid_usd * 0.1 --Sterling
-        when inv.invoice_created_at >= '2021-08-01' and hprov.name ilike '%unisure%' then insurance_premium_paid_usd * 0.05 --Unisure
-        when inv.invoice_created_at >= '2022-02-01' and hprov.name = 'Interesse' then insurance_premium_paid_usd * 0.1 --Interesse
-    else 0 end as revenue_premium_share_usd
+    hprov.name as health_provider_name
+    -- Elijah removed the revenue_premium_share_usd logic from this model on 2023-02-16. Please use logic from base_eor_healthcare_events in the future
 from invoice_data inv
     join {{ date_snapshot('contract_snapshot', 'contract_id') }} c
         on inv.contract_id = c.contract_id

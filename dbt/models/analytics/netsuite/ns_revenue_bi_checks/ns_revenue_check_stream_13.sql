@@ -19,9 +19,9 @@ ns_revenues as (
      left join transformation.dbt_payments.fact_withdrawals as fw
         on fw.withdrawal_id = ci.entity_id
         and ci.entity_name = 'withdrawal'
-     left join analytics.dbt_postgres_rds.fact_transactions as ft
+     left join {{ ref('fact_transactions') }} as ft
         on fw.transaction_id = ft.transaction_id
-    left join analytics.dbt_postgres_rds.fact_transactions as fts
+    left join {{ ref('fact_transactions') }} as fts
         on fts.transaction_id = ci.entity_id
         and ci.entity_name = 'transaction'
     where ci.account_type_name = 'Income'

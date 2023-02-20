@@ -262,6 +262,18 @@ view: evaluations {
           end;;
   }
 
+
+  dimension: did_agent_use_improper_language {
+    type: yesno
+    group_label: "Evaluations"
+    sql: iff(${questions.question_name} = 'Did the agent use appropriate language and tone of voice?'
+          and ${questions.question_score} in ('0'), true, false);;
+    description: "Score 1 or 2 to question: Did the agent use appropriate language and tone of voice?"
+  }
+
+
+
+
   ######### MEASURES ################
 
     measure: count {

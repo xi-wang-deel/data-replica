@@ -324,6 +324,12 @@ view: withdrawal_notifications {
     drill_fields: [detail*]
   }
 
+  measure: count_rfi_automated {
+    type: sum
+    sql: case when ${is_known_error} and ${notification_type} = 'RFI' and ${ops_review_status} = 'COMPLETED' then 1 else 0 end ;;
+    drill_fields: [detail*]
+  }
+
   measure: pct_completed {
     type: number
     sql: ${count_completed} / nullif(${count}, 0) ;;

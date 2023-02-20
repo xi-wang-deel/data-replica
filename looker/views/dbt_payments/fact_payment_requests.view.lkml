@@ -62,6 +62,11 @@ view: fact_payment_requests {
     sql: ${TABLE}."INITIATED_VIA" ;;
   }
 
+  dimension: is_ocp {
+    type: yesno
+    sql: ${TABLE}."IS_OCP" ;;
+  }
+
   dimension: legal_entity_id {
     type: number
     sql: ${TABLE}."LEGAL_ENTITY_ID" ;;
@@ -89,6 +94,11 @@ view: fact_payment_requests {
       year
     ]
     sql: ${TABLE}."MAX_ARRIVAL_TIME" ;;
+  }
+
+  dimension: package_name {
+    type: string
+    sql: ${TABLE}."PACKAGE_NAME" ;;
   }
 
   dimension: payment_reference {
@@ -220,6 +230,62 @@ view: fact_payment_requests {
       year
     ]
     sql: ${TABLE}."REQUEST_UPDATED_AT" ;;
+  }
+
+  dimension_group: request_canceled {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."REQUEST_CANCELED_AT" ;;
+  }
+
+  dimension_group: request_failed {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."REQUEST_FAILED_AT" ;;
+  }
+
+  dimension_group: request_approved {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."REQUEST_APPROVED_AT" ;;
+  }
+
+  dimension_group: request_completed {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."REQUEST_COMPLETED_AT" ;;
   }
 
   dimension: status {

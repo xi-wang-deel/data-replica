@@ -97,12 +97,12 @@ class TypeformOpperator(BaseOperator):
             last_updated_at = ""
         else:
             last_updated_at = get_last_updated_at(
-                os.getenv("SNOWFLAKE_TRANSFORMATION_DB"), "dbt_typeform", table_name
+                os.getenv("SNOWFLAKE_TRANSFORMATION_DB"), "dbt_api_typeform", table_name
             )
         last_updated_at = last_updated_at if last_updated_at else ""
         final_rsl = []
         column_list = set()
-        for endpoint in ["mgUwvsKu", "dMKUxHlw", "fiTacGjM"]:
+        for endpoint in ["mgUwvsKu", "dMKUxHlw", "fiTacGjM", "uCQtcNoh", "No8lb4eB", "qxOCY3x6"]:
             endpoint_url = self.base_url.format(
                 form_id=endpoint, since_date=last_updated_at
             )

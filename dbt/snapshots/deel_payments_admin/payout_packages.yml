@@ -1,0 +1,35 @@
+version: 2
+
+snapshots:
+  - name: deel_payments_admin__payout_packages_snapshot
+    description: |
+      Data Owner: Daniel Horvath
+
+      DEV Owner: ...
+
+      This snapshot is for tracking historical logs from our deel_payments_admin.payout_packages data source in PostgreSQL.
+
+    columns:
+      - name: id
+        description: |
+          {{ doc("deel_payments_admin_payout_packages__id") }}
+        tests:
+          - unique:
+              where: "dbt_valid_to is null"
+          - not_null
+
+      - name: reference
+        description: |
+          {{ doc("deel_payments_admin_payout_packages__reference") }}
+
+      - name: name
+        description: |
+          {{ doc("deel_payments_admin_payout_packages__name") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_payments_admin_payout_packages__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_payments_admin_payout_packages__updated_at") }}

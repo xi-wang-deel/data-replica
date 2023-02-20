@@ -82,7 +82,7 @@ class VitallyOpperator(BaseOperator):
             ).replace(tzinfo=timezone.utc)
         else:
             last_updated_at = get_last_updated_at(
-                os.getenv("SNOWFLAKE_TRANSFORMATION_DB"), "dbt_vitally", table_name
+                os.getenv("SNOWFLAKE_TRANSFORMATION_DB"), "dbt_api_vitally", table_name
             )
 
         request_timeout = 100 if endpoint == "users" else 60

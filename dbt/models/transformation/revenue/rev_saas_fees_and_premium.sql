@@ -178,7 +178,7 @@ select
     fees.status,
     fees.version,
     fees.paid_at,
-    coalesce(fees.issued_at, fc.issued_at) as sales_revenue_date, -- coalesce(fc.first_due_date, fc.last_due_date, fees.issued_at) this dates were giving wrong results
+    coalesce(fees.issued_at, fc.issued_at) as issued_at, -- coalesce(fc.first_due_date, fc.last_due_date, fees.issued_at) this dates were giving wrong results
     fees.currency,
     fees.saas_type,
     fees._fx_rate,

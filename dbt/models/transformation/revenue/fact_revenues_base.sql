@@ -211,8 +211,9 @@ with revenue_union as (
         amount as amount_in_local_currency,
         fx_rate as fx_rate
     from {{ ref('rev_eor_revenues') }}
-    where 
-        revenue_date <= '{{ max_date }}'
+    where
+        (amount_usd > 0 or (amount_usd = 0 and mobility_revenue_usd = 0))
+        and revenue_date <= '{{ max_date }}'
     {% if is_incremental() %}
         and revenue_date >= '{{ processing_date }}' 
     {% endif %}
@@ -263,7 +264,8 @@ with revenue_union as (
         fx_rate
     from {{ ref('rev_eor_revenue_grid') }}
     where 
-        revenue_date <= '{{ max_date }}'
+        pension_fee_usd > 0
+        and revenue_date <= '{{ max_date }}'
     {% if is_incremental() %}
         and revenue_date >= '{{ processing_date }}' 
     {% endif %}
@@ -288,7 +290,8 @@ with revenue_union as (
         fx_rate
     from {{ ref('rev_eor_revenue_grid') }}
     where
-        revenue_date <= '{{ max_date }}'
+        health_fee_usd > 0
+        and revenue_date <= '{{ max_date }}'
     {% if is_incremental() %}
         and revenue_date >= '{{ processing_date }}'
     {% endif %}
@@ -520,8 +523,8 @@ with revenue_union as (
         profile_id,
         team_id,
         false as is_card_transaction,
-        sales_revenue_date::date as revenue_date,
-        sales_revenue_date::date as sales_revenue_date,
+        issued_at::date as revenue_date,
+        paid_at::date as sales_revenue_date,
         saas_type,
         currency,
         amount_usd,
@@ -545,10 +548,7 @@ with revenue_union as (
         profile_id, 
         team_id,
         false as is_card_transaction,
-        case
-            when revenue_stream_id = 29 then issued_at::date
-            else paid_at::date
-        end as revenue_date,
+        issued_at::date revenue_date,
         paid_at::date as sales_revenue_date,
         'service_fees' as type,
         currency,
@@ -738,7 +738,7 @@ with revenue_union as (
     {% if is_incremental() %}
         and revenue_date >= '{{ processing_date }}'
     {% endif %}
-/* -- taken from manual file (spreadsheet)
+
     union all
     select
         transaction_id,
@@ -755,7 +755,7 @@ with revenue_union as (
         profile_id,
         team_id,
         false as is_card_transaction,
-        paid_at::date as revenue_date,
+        issued_at::date as revenue_date,
         paid_at::date as sales_revenue_date,
         invoice_item_type as type,
         invoice_currency as currency,
@@ -764,11 +764,10 @@ with revenue_union as (
         c_fx_rate as fx_rate
     from {{ ref('rev_gp') }}
     where
-        revenue_date <= '{{ max_date }}'
+        revenue_date between '2023-01-01' and '{{ max_date }}' -- dynamic calculation only from 1st of Jan'23 - Finance decision
     {% if is_incremental() %}
         and revenue_date >= '{{ processing_date }}'
     {% endif %}
- */
 ),
 
 profiles_to_split_input as ( -- prevention in case base_profile_team_mapping will have refresh issues

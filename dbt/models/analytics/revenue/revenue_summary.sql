@@ -68,7 +68,8 @@ select
         when rf.month = (to_char(current_timestamp, 'YYYY-MM')) then 1
         else 0
     end as is_current_month,
-    rf.target as target_revenue,
+    rf.bod_target as bod_target_revenue,
+    rf.internal_target as internal_target_revenue,
     rs.actual_revenue,
     case
         when rf.month = (to_char(current_timestamp, 'YYYY-MM')) and rf.revenue_stream in ('eorRevenues') then

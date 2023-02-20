@@ -41,14 +41,6 @@ explore: shield_msas {
   from: shield_msas
 }
 
-explore: approvals {
-  join: fact_contracts {
-    from: fact_contracts
-    relationship: many_to_one
-    sql_on: ${approvals.contract_id} = ${fact_contracts.contract_id} ;;
-  }
-}
-
 explore: fact_external_api_logs {
   label: "API Usage"
   join: fact_organization_activity {

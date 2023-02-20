@@ -1,0 +1,38 @@
+version: 2
+
+models:
+  - name: stg_deel_payments_admin__payout_packages
+    description: |
+      Data Owner: Daniel Horvath
+
+      DEV Owner: ...
+
+      This staging file is for prearing the payout_packages (from the deel_payments_admin schema) data for downstream data modeling.
+
+    columns:
+      - name: payout_package_id
+        description: |
+          {{ doc("deel_payments_admin_payout_packages__id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: reference
+        description: |
+          {{ doc("deel_payments_admin_payout_packages__reference") }}
+
+      - name: package_name
+        description: |
+          {{ doc("deel_payments_admin_payout_packages__name") }}
+
+      - name: is_ocp
+        description: |
+          Custom boolean field. True if name has "OCP" substring.
+
+      - name: created_at
+        description: |
+          {{ doc("deel_payments_admin_payout_packages__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_payments_admin_payout_packages__updated_at") }}

@@ -63,14 +63,16 @@ norah_spam_tagged_or_csm as (
         sum(case when tg.tag in ('l2_confirmed') then 1 else 0 end) as tags_l2_confirmed,
         sum(case when tg.tag in ('client_churn_risk') then 1 else 0 end) as tags_client_churn_risk,
         sum(case when tg.tag in ('csm_to_call_client', 'request_to_call_client') then 1 else 0 end) as tags_csm_to_call_client_or_request_to_call_client,
-        sum(case when tg.tag in ('upset_client') then 1 else 0 end) as tags_upset_client
-
+        sum(case when tg.tag in ('upset_client') then 1 else 0 end) as tags_upset_client,
+        sum(case when tg.tag in ('reviews_no_response_from_user') then 1 else 0 end) as tags_reviews_no_response_from_user,
+        sum(case when tg.tag in ('dsat_no_involvement') then 1 else 0 end) as tags_dsat_no_involvement,
+        sum(case when tg.tag in ('dsat_remediation') then 1 else 0 end) as tags_dsat_remediation
 
     from
         {{ source('zendesk_support', 'ticket_tag') }} as tg
     where tg.tag in ('norah', 'norahspm', 'csm_email', 'halp', 'escalate_to_kyc', 'escalate_to_emp_exp', 'sent_to_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'escalate_to_sales', 'escalate_to_csm', 'sent_to_csm', 'escalated_to_payroll', 'jira_escalated', 'assigned_to_isaac', 'assigned_to_layla', 'long_hold_exit', 'reopened_by_jira_update',
                     'poa_verification', 'deel_advance', 'quote_requested', 'amendment_requested', 'account__log_in__2fa_reset', 'other__user_is_non-responsive_from_the_initial_message', 'claim_ticket', 'escalated_from_support', 'deescalate_to_support', 'tier_1', 'tier_2', 'strategic', 'admin_vip', 'admin_reduced_trust', 'client_profiletype', 'employee_profiletype',
-                    'contractor_profiletype', 'fastlane_declined', 'fastlane_approved', 'l2_misecalated', 'l2_confirmed', 'client_churn_risk', 'csm_to_call_client', 'request_to_call_client', 'upset_client')
+                    'contractor_profiletype', 'fastlane_declined', 'fastlane_approved', 'l2_misecalated', 'l2_confirmed', 'client_churn_risk', 'csm_to_call_client', 'request_to_call_client', 'upset_client', 'reviews_no_response_from_user', 'dsat_no_involvement', 'dsat_remediation')
     group by 1
 ),
 
@@ -90,10 +92,12 @@ tags_inserted_at as (
            min(case when tg.tag in ('l2_confirmed') then tg.updated end) as tag_l2_confirmed_at,
            min(case when tg.tag in ('platform_project') then tg.updated end) as tag_platform_project_at,
            min(case when tg.tag in ('assigned_to_isaac') then tg.updated end) as tag_assigned_to_isaac_at,
-           min(case when tg.tag in ('assigned_to_layla') then tg.updated end) as tag_assigned_to_layla_at
+           min(case when tg.tag in ('assigned_to_layla') then tg.updated end) as tag_assigned_to_layla_at,
+           min(case when tg.tag in ('dsat_no_involvement') then tg.updated end) as tag_dsat_no_involvement_at,
+           min(case when tg.tag in ('dsat_remediation') then tg.updated end) as tag_dsat_remediation_at
 
     from {{ source('zendesk_support', 'ticket_tag_history') }} as tg
-    where tg.tag in ('sent_to_exp', 'sent_to_payroll', 'claim_ticket', 'escalated_to_payroll', 'escalate_to_kyc', 'escalate_to_emp_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'jira_escalated', 'support_internal_sla_breach', 'support_external_sla_breach', 'support_extended_sla_breach', 'support_handoff_breach', 'l2_confirmed', 'platform_project', 'assigned_to_isaac', 'assigned_to_layla')
+    where tg.tag in ('sent_to_exp', 'sent_to_payroll', 'claim_ticket', 'escalated_to_payroll', 'escalate_to_kyc', 'escalate_to_emp_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'jira_escalated', 'support_internal_sla_breach', 'support_external_sla_breach', 'support_extended_sla_breach', 'support_handoff_breach', 'l2_confirmed', 'platform_project', 'assigned_to_isaac', 'assigned_to_layla', 'dsat_no_involvement', 'dsat_remediation')
     and tg.tagged = true
     and tg.user_id not in (387334646758, 9673283190289)
     group by 1
@@ -268,7 +272,9 @@ zd_all_metrics_events as (
         max(case when metric = 'reply_time' and sla_breached_at is not null and instance_id != 1 then sla_breached_at end) as next_reply_time_breached_at,
         max(case when metric = 'agent_work_time' and sla_breached_at is not null then sla_name end) as agent_work_time_sla_name,
         max(case when metric = 'reply_time' and sla_breached_at is not null and instance_id = 1 then sla_name end) as first_reply_time_sla_name,
-        max(case when metric = 'reply_time' and sla_breached_at is not null and instance_id != 1 then sla_name end) as next_reply_time_sla_name
+        max(case when metric = 'reply_time' and sla_breached_at is not null and instance_id != 1 then sla_name end) as next_reply_time_sla_name,
+        avg(case when metric = 'reply_time' and instance_id = 1 then business_minutes_used_to_fulfill_sla end) as avg_min_first_reply_time,
+        avg(case when metric = 'reply_time' and instance_id != 1 then business_minutes_used_to_fulfill_sla end) as avg_min_next_reply_time
     from {{ ref('zd_slas') }}
     group by 1
 ),
@@ -454,6 +460,9 @@ base as (
         tg.tags_client_churn_risk as has_tag_client_churn_risk,
         tg.tags_csm_to_call_client_or_request_to_call_client as has_tag_csm_to_call_client_or_request_to_call_client,
         tg.tags_upset_client as has_tag_upset_client,
+        tg.tags_reviews_no_response_from_user as has_tag_reviews_no_response_from_user,
+        tg.tags_dsat_no_involvement as has_tag_dsat_no_involvement ,
+        tg.tags_dsat_remediation as has_tag_dsat_remediation,
         tg.tag_poa,
         tg.tag_advance,
         tg.tag_eor_quote,
@@ -564,6 +573,8 @@ base as (
         ame.agent_work_time_sla_name,
         ame.first_reply_time_sla_name,
         ame.next_reply_time_sla_name,
+        ame.avg_min_first_reply_time,
+        ame.avg_min_next_reply_time,
         case
             when tic.custom_root_cause_support
                     in ('eor__managing_existing_contract__eor_invoices__incorrect_amount',
@@ -623,6 +634,8 @@ base as (
             when tia.tag_platform_project_at < tia.tag_assigned_to_layla_at and tia.tag_assigned_to_layla_at > tia.tag_assigned_to_isaac_at then 'layla'
             end as platform_internally_escalated_to,
         tia.tag_platform_project_at,
+        tia.tag_dsat_no_involvement_at,
+        tia.tag_dsat_remediation_at,
         fea.first_assignee_name,
         fea.first_assignee_support_team_lead,
         fea.first_assignee_pod_affiliation,
@@ -843,6 +856,9 @@ select
     t.has_tag_client_churn_risk,
     t.has_tag_csm_to_call_client_or_request_to_call_client,
     t.has_tag_upset_client,
+    t.has_tag_reviews_no_response_from_user,
+    t.has_tag_dsat_no_involvement,
+    t.has_tag_dsat_remediation,
     t.tag_poa,
     t.tag_advance,
     t.tag_eor_quote,
@@ -917,6 +933,8 @@ select
     t.agent_work_time_sla_name,
     t.first_reply_time_sla_name,
     t.next_reply_time_sla_name,
+    t.avg_min_first_reply_time,
+    t.avg_min_next_reply_time,
     t.core_ops_program,
     t.is_submitted_during_employee_onboarding,
     case
@@ -926,6 +944,8 @@ select
     t.was_first_assigned_to_platform_and_internally_escalated,
     t.platform_internally_escalated_to,
     t.tag_platform_project_at,
+    t.tag_dsat_no_involvement_at,
+    t.tag_dsat_remediation_at,
     t.first_assignee_name,
     t.first_assignee_support_team_lead,
     t.first_assignee_pod_affiliation,
