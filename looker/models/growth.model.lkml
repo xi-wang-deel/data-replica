@@ -68,6 +68,11 @@ explore: outbound_leads {
 
 }
 
+explore: fact_prospects {
+  label: "Customer Lifecycle: Prospects"
+  hidden: yes
+}
+
 explore: gtm_funnel_action_date {
   join: dim_client_country {
     type: left_outer
