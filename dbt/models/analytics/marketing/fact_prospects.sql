@@ -64,10 +64,9 @@ lead_contact as (
 select
     {{ dbt_utils.surrogate_key(['contact_id', 'lead_id']) }} as prospect_id,
     *,
-    case when coalesce(lead_created_at::timestamp, current_timestamp) < contact_created_at
-        then lead_created_at
-        else contact_created_at
-    end as prospect_created_at,
+    least(coalesce(lead_created_at::timestamp, current_timestamp),
+          coalesce(contact_created_at::timestamp, current_timestamp)
+          ) as prospect_created_at,
     case when lead_source like 'Inbound%' then 'Inbound'
         when lead_source like 'Outbound%' then 'Outbound'
         when lead_source like 'Referral%' then 'Referral'
