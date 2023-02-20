@@ -68,9 +68,9 @@ select
         then lead_created_at
         else contact_created_at
     end as prospect_created_at,
-    case when lead_source like '%Inbound' then 'Inbound'
-        when lead_source like '%Outbound' then 'Outbound'
-        when lead_source like '%Referral' then 'Referral'
+    case when lead_source like 'Inbound%' then 'Inbound'
+        when lead_source like 'Outbound%' then 'Outbound'
+        when lead_source like 'Referral%' then 'Referral'
         else 'Other'
     end as lead_type
     from lead_contact
