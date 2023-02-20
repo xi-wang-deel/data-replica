@@ -32,7 +32,7 @@ invoice_data as (
         inv.currency_rates['risks'][inv.currency]::numeric(38, 8) as fx_risks,
         sum(iff(hr.type = 'health_benefit', hr.total / fx_rate, 0)) as health_benefit_usd,
         sum(iff(hr.type = 'health_allowance', hr.total / fx_rate, 0)) as health_allowance_usd,
-        sum(iff(hr.type in ('pension', 'pension_fee'), iff(hr.total = 0, 0, 14, 15), 0)) as pension_fee_usd,
+        sum(iff(hr.type in ('pension', 'pension_fee'), iff(hr.total = 0, 0, 15), 0)) as pension_fee_usd,
         sum(iff(hr.type not in ('health_benefit', 'pension', 'pension_fee', 'health_allowance'), hr.total / fx_rate, 0)) as health_fee_usd
     from
         {{ date_snapshot('invoices_snapshot', 'invoice_id') }} inv
