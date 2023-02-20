@@ -16,7 +16,13 @@ include: "../views/dbt_success/*/*.view.lkml"
 explore: deel_hr_usage {
   join:  pts_contracts{
     type: left_outer
-    relationship: one_to_one
+    relationship: many_to_one
     sql_on: ${pts_contracts.organization_id} = ${deel_hr_usage.organization_id} ;;
+  }
+
+  join: dim_organization {
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${deel_hr_usage.organization_id} = ${dim_organization.organization_id} ;;
   }
 }
