@@ -837,5 +837,5 @@ models:
           tests:
             - not_null
 
-        - name: lead_type
+        - name: lead_source_type
           description: Inbound / Outbound / Referral based on first part of lead_source, Other if none of those applies
