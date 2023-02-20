@@ -34,8 +34,8 @@ invoice_data as (
         sum(iff(hr.type = 'health_allowance', hr.total / fx_rate, 0)) as health_allowance_usd,
         sum(
             case
-                when hr.type in ('pension') and hr.total in (0, 14, 15) then total
-                when hr.type in ('pension_fee') then total
+                when hr.type in ('pension') and hr.total in (0, 14, 15) then hr.total
+                when hr.type in ('pension_fee') then hr.total
                 else 0
             end
         ) as pension_fee_usd,
