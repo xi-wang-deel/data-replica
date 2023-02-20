@@ -1389,6 +1389,34 @@ view: tickets{
     description: "Tickets with tag upset_client."
   }
 
+  dimension: has_tag_reviews_no_response_from_user {
+    group_label: "CX dimensions"
+    type: yesno
+    sql: ${TABLE}."HAS_TAG_REVIEWS_NO_RESPONSE_FROM_USER" = 1 ;;
+    description: "Tickets with tag reviews_no_response_from_user."
+  }
+
+  dimension: has_tag_dsat_no_involvement {
+    group_label: "CX dimensions"
+    type: yesno
+    sql: ${TABLE}."HAS_TAG_DSAT_NO_INVOLVEMENT" = 1 ;;
+    description: "Tickets with tag dsat_no_involvement."
+  }
+
+  dimension: has_tag_admin_reduced_trust {
+    group_label: "CX dimensions"
+    type: yesno
+    sql: ${TABLE}."TAGS_ADMIN_REDUCED_TRUST" = 1 ;;
+    description: "Tickets with tag admin_reduced_trust."
+  }
+
+  dimension: has_tag_dsat_remediation {
+    group_label: "CX dimensions"
+    type: yesno
+    sql: ${TABLE}."HAS_TAG_DSAT_REMEDIATION" = 1 ;;
+    description: "Tickets with tag dsat_remediation."
+  }
+
   dimension: has_poa_tag {
     group_label: "BO dimensions"
     type: yesno
@@ -1449,6 +1477,46 @@ view: tickets{
       month_name
     ]
     sql: ${TABLE}.first_escalated_at ;;
+  }
+
+  dimension_group: tag_dsat_no_involvement_at {
+    type: time
+    datatype: timestamp
+    timeframes: [
+      raw,
+      time,
+      minute30,
+      date,
+      week,
+      month,
+      quarter,
+      year,
+      hour_of_day,
+      day_of_week,
+      day_of_month,
+      month_name
+    ]
+    sql: ${TABLE}.tag_dsat_no_involvement_at ;;
+  }
+
+  dimension_group: tag_dsat_remediation_at {
+    type: time
+    datatype: timestamp
+    timeframes: [
+      raw,
+      time,
+      minute30,
+      date,
+      week,
+      month,
+      quarter,
+      year,
+      hour_of_day,
+      day_of_week,
+      day_of_month,
+      month_name
+    ]
+    sql: ${TABLE}.tag_dsat_remediation_at ;;
   }
 
   dimension: internal_request_original_ticket_id {
