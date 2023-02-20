@@ -72,6 +72,6 @@ select
         when lead_source like 'Outbound%' then 'Outbound'
         when lead_source like 'Referral%' then 'Referral'
         else 'Other'
-    end as lead_type
+    end as lead_source_type
     from lead_contact
     qualify row_number() over (partition by contact_id, lead_id order by prospect_created_at) = 1
