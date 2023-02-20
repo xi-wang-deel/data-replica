@@ -157,6 +157,7 @@ sources:
     tables:
       - name: employments
       - name: employment_payroll_events
+      - name: payout_packages
       - name: payroll_events
 
   - name: deel_eor_experience
@@ -216,6 +217,7 @@ sources:
     database: RAW
     tables:
       - name: paymentrequests
+      - name: payout_packages
 
   - name: heap
     database: heap_raw

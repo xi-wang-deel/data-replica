@@ -5,13 +5,33 @@
     tags = ["payments", "hourly", "transform"]
 ) }}
 
-with conversion as (
+with base_payment_request_timestamps as (
+    select
+        request_id,
+
+        request_canceled_at,
+        request_failed_at,
+        request_approved_at,
+        request_completed_at
+    from {{ ref('base_deel_payments_admin__payment_requests') }}
+),
+
+conversion as (
     select
         conversion_date,
         from_currency,
         to_currency,
         fx_rate
     from {{ ref('int_forex') }}
+),
+
+payout_packages as (
+    select
+        payout_package_id,
+        created_at,
+        package_name,
+        is_ocp
+    from {{ ref('int_payout_packages') }}
 )
 
 select
@@ -39,6 +59,7 @@ select
     prs.debtor_provider,
     prs.payment_reference,
     prs.currency,
+    pp.package_name,
 
     -- Numerics
     prs.amount,
@@ -46,6 +67,7 @@ select
 
     -- Booleans
     prs.payroll_is_offcycle,
+    pp.is_ocp,
 
     -- Dates
     prs.payroll_cycle_start,
@@ -57,6 +79,10 @@ select
     prs.request_created_at,
     prs.request_updated_at,
     prs.request_deleted_at,
+    bprt.request_canceled_at,
+    bprt.request_failed_at,
+    bprt.request_approved_at,
+    bprt.request_completed_at,
 
     -- JSON
     prs.psp_request_payload,
@@ -65,7 +91,11 @@ select
     prs.beneficiary_details,
     prs.debtor_details
 from {{ ref('stg_payments_admin__payment_requests') }} as prs
+left join base_payment_request_timestamps as bprt
+    on prs.request_id = bprt.request_id
 left join conversion as c
     on prs.currency = c.to_currency
     and prs.request_created_at::date = c.conversion_date
+left join payout_packages as pp
+    on pp.payout_package_id = prs.payout_package_id
 
