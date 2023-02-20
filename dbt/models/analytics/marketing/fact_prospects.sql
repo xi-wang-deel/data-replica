@@ -42,7 +42,7 @@ lead_contact as (
         c.created_at as contact_created_at,
         coalesce(c.marketing_engaged_at, l.marketing_engaged_at) as marketing_engaged_at,
         coalesce(c.marketing_qualified_at, l.marketing_qualified_at) as marketing_qualified_at,
-        coalesce(c.sales_accepted_at, l.sales_accepted_at) as sales_accepted_at,
+        coalesce(c.sales_working_at, l.sales_working_at) as sales_working_at,
         coalesce(c.first_demo_at, l.first_demo_at) as first_demo_at,
         coalesce(c.nurtured_at, l.nurtured_at) as nurtured_at,
 

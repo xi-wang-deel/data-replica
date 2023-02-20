@@ -111,7 +111,7 @@ The last time the contact reached marketing_engaged status (overwritten if it ha
 The last time the contact reached marketing_qualified status (overwritten if it happens multiple times)
 {% enddocs %}
 
-{% docs stg_salesforce_contacts__sales_accepted_at %}
+{% docs stg_salesforce_contacts__sales_working_at %}
 The last time the contact reached sales_accepted (sales_working) status (overwritten if it happens multiple times)
 {% enddocs %}
 

@@ -37,7 +37,7 @@ select
     created_date as created_at,
     last_marketing_engagement_date_c as marketing_engaged_at,
     mql_date_c as marketing_qualified_at,
-    sales_working_date_c as sales_accepted_at,
+    sales_working_date_c as sales_working_at,
     first_demo_date_c as first_demo_at,
     nurture_date_c as nurtured_at
 

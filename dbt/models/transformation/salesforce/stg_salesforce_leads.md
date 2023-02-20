@@ -119,7 +119,7 @@ The last time the lead reached marketing_engaged status (overwritten if it happe
 The last time the lead reached marketing_qualified status (overwritten if it happens multiple times)
 {% enddocs %}
 
-{% docs stg_salesforce_leads__sales_accepted_at %}
+{% docs stg_salesforce_leads__sales_working_at %}
 The last time the lead reached sales_accepted (sales_working) status (overwritten if it happens multiple times)
 {% enddocs %}
 

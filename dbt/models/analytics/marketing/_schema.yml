@@ -792,9 +792,9 @@ models:
           description: | 
             {{ doc("stg_salesforce_contacts__marketing_qualified_at") }}
 
-        - name: sales_accepted_at
+        - name: sales_working_at
           description: | 
-            {{ doc("stg_salesforce_contacts__sales_accepted_at") }}
+            {{ doc("stg_salesforce_contacts__sales_working_at") }}
 
         - name: first_demo_at
           description: | 
