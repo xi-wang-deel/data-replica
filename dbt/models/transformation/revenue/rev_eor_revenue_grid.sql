@@ -32,8 +32,8 @@ invoice_data as (
         inv.currency_rates['risks'][inv.currency]::numeric(38, 8) as fx_risks,
         sum(iff(hr.type = 'health_benefit', hr.total / fx_rate, 0)) as health_benefit_usd,
         sum(iff(hr.type = 'health_allowance', hr.total / fx_rate, 0)) as health_allowance_usd,
-        sum(iff(hr.type in ('pension','pension_fee'), iff(hr.total = 0, 0, 14, 15), 0)) as pension_fee_usd,
-        sum(iff(hr.type not in ('health_benefit', 'pension', 'pension_fee' 'health_allowance'), hr.total / fx_rate, 0)) as health_fee_usd
+        sum(iff(hr.type in ('pension', 'pension_fee'), iff(hr.total = 0, 0, 14, 15), 0)) as pension_fee_usd,
+        sum(iff(hr.type not in ('health_benefit', 'pension', 'pension_fee', 'health_allowance'), hr.total / fx_rate, 0)) as health_fee_usd
     from
         {{ date_snapshot('invoices_snapshot', 'invoice_id') }} inv
         join {{ date_snapshot('hourly_report_snapshot', 'hourly_report_id') }} hr
@@ -46,7 +46,7 @@ invoice_data as (
             or (inv.status = 'processing'
                 and inv.paid_at is not null)
             or (inv.processed_at is not null))
-        and (hr.type in ('health_benefit', 'pension', 'pension_fee','health_insurance_fee', 'health_allowance')
+        and (hr.type in ('health_benefit', 'pension', 'pension_fee', 'health_insurance_fee', 'health_allowance')
         or (hr.type = 'other' and lower(hr.description) in ('insurance fee', 'health insurance fee')) )
 
     group by 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14
