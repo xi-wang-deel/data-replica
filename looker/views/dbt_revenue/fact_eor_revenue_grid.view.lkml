@@ -152,12 +152,6 @@ view: fact_eor_revenue_grid {
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
   }
 
-  measure: revenue_premium_share_usd {
-    type: sum
-    sql: ${TABLE}."REVENUE_PREMIUM_SHARE_USD" ;;
-    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
-  }
-
   measure: total_eor_grid_revenue {
     type: sum
     sql: ${TABLE}."TOTAL_EOR_GRID_REVENUE" ;;
