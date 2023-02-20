@@ -1,8 +1,8 @@
 {{
   config(
     materialized = 'incremental',
-    schema = 'vitally',
-    tags = ['vitally', 'vitally_api'],
+    schema = 'api_vitally',
+    tags = ['vitally_api'],
     unique_key = 'note_id',
     on_schema_change = 'append_new_columns'
   )
@@ -20,7 +20,7 @@ select distinct
     nullif(notedate, '') as note_date,
     nullif(subject, '') as subject,
     nullif(note, '') as note,
-    nullif(archivedAt, '')::timestamp_tz  as archived_at,
+    nullif(archivedat, '')::timestamp_tz as archived_at,
     parse_json(nullif(tags, '')) as tags,
     parse_json(replace(nullif(traits, ''), 'None', 'null')) as traits,
     nullif("VITALLY.CUSTOM.INTERNALPARTICIPANTS", '') as internal_participants,

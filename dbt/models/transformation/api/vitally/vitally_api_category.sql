@@ -1,8 +1,8 @@
 {{
   config(
     materialized = 'incremental',
-    schema = 'vitally',
-    tags = ['vitally', 'vitally_api'],
+    schema = 'api_vitally',
+    tags = ['vitally_api'],
     unique_key = 'categoryid',
     on_schema_change = 'append_new_columns'
   )

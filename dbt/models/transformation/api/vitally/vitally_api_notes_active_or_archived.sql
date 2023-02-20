@@ -1,75 +1,72 @@
 {{
   config(
     materialized = 'view',
-    schema = 'vitally',
+    schema = 'api_vitally',
     tags = ['vitally_api'],
   )
 }}
 
 with cte_archived as (
   select 
-    task_id,
-    account_id,
+    note_id,
+    accountid,
     category_id,
-    assigned_to,
-    completed_by,
+    author_id,
     organization_id,
     external_id,
-    name,
-    due_date,
-    completed_at,
-    description,
+    note_date,
+    subject,
+    note,
     tags,
     traits,
-    projects,
+    internal_participants,
+    ofeors_moving_to_entity,
     created_at,
     updated_at,
     archived_at,
     dbt_updated_at
-   from {{ ref('vitally_api_tasks_archived') }}
+   from {{ ref('vitally_api_notes_archived') }}
 ),
 
 cte_active as (
-  select 
-    a.task_id,
-    a.account_id,
+select 
+    a.note_id,
+    a.accountid,
     a.category_id,
-    a.assigned_to,
-    a.completed_by,
+    a.author_id,
     a.organization_id,
     a.external_id,
-    a.name,
-    a.due_date,
-    a.completed_at,
-    a.description,
+    a.note_date,
+    a.subject,
+    a.note,
     a.tags,
     a.traits,
-    a.projects,
+    a.internal_participants,
+    a.ofeors_moving_to_entity,
     a.created_at,
     a.updated_at,
     a.archived_at,
     a.dbt_updated_at
-   from {{ ref('vitally_api_tasks') }} a
-   left join cte_archived b on a.task_id = b.task_id
-   where b.task_id is null
+   from {{ ref('vitally_api_notes') }} a 
+   left join cte_archived b on a.note_id = b.note_id
+   where b.note_id is null
 )
 
 -- noqa: disable=L057
 select 
-    task_id,
-    account_id,
+    note_id,
+    accountid,
     category_id,
-    assigned_to,
-    completed_by,
+    author_id,
     organization_id,
     external_id,
-    name,
-    due_date,
-    completed_at,
-    description,
+    note_date,
+    subject,
+    note,
     tags,
     traits,
-    projects,
+    internal_participants,
+    ofeors_moving_to_entity,
     created_at,
     updated_at,
     archived_at,
@@ -79,20 +76,19 @@ from cte_active
 union all 
 
 select 
-    task_id,
-    account_id,
+    note_id,
+    accountid,
     category_id,
-    assigned_to,
-    completed_by,
+    author_id,
     organization_id,
     external_id,
-    name,
-    due_date,
-    completed_at,
-    description,
+    note_date,
+    subject,
+    note,
     tags,
     traits,
-    projects,
+    internal_participants,
+    ofeors_moving_to_entity,
     created_at,
     updated_at,
     archived_at,

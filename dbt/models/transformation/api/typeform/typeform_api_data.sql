@@ -1,6 +1,6 @@
 {{ config(
     materialized = 'incremental',
-    schema = "typeform",
+    schema = "api_typeform",
     tags = ["typeform"],
     unique_key = "unique_record_id",
     on_schema_change='sync_all_columns'
@@ -13,12 +13,7 @@ select
     field_type as answer_field_type,
     field_ref as answer_field_ref,
     calculated_score,
-    case 
-        when endpoint = 'mgUwvsKu' then 'Scale CSAT'
-        when endpoint = 'dMKUxHlw' then 'CSM CSAT'
-        when endpoint = 'fiTacGjM' then 'OBM CSAT'
-        else endpoint
-    end as survey_type,
+    endpoint as survey_type,
     hidden_email,
     hidden_obm_email,
     type,

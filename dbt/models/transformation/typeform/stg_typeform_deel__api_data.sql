@@ -12,7 +12,13 @@ select
     try_cast(replace(hidden_user_id,',','') as integer) as profile_id,
     answer_field_id as question_id,
     answer_field_ref as answer_id,
-    survey_type as endpoint,
+
+    case 
+        when survey_type = 'mgUwvsKu' then 'Scale CSAT'
+        when survey_type = 'dMKUxHlw' then 'CSM CSAT'
+        when survey_type = 'fiTacGjM' then 'OBM CSAT'
+        else survey_type
+    end as endpoint,
 
     -- Strings
     coalesce(nullif(hidden_user_email,''),nullif(hidden_email,'')) as profile_email,
