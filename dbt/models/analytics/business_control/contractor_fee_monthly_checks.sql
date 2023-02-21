@@ -63,7 +63,7 @@ base as (
         --to complement this join, the valid from has to be smaller than the date in dim_date. that allow us to have the dim_date
         --inside of the period between valid from and valid to.
             and contract_fee.type != 'per_equipment'
-        --here we are adding the type different than per_equipment to make sure we are not bringing equipment fees
+        --here we are adding the type different than per_equipment to make sure we are not bringing equipment fee
         left join {{ ref('fact_contracts') }} as contracts
             on contract_fee.team_id = contracts.team_id
             and date_trunc('month', dd.date)::date
