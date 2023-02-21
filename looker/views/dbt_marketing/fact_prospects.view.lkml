@@ -37,16 +37,15 @@ view: fact_prospects {
   }
 
   dimension: country_name {
-    group_label: "Company Details"
     type: string
     sql: ${TABLE}."COUNTRY_NAME" ;;
   }
 
-  dimension: email {
-    group_label: "Prospect Details"
-    type: string
-    sql: ${TABLE}."EMAIL" ;;
-  }
+  # dimension: email {
+  #   group_label: "Prospect Details"
+  #   type: string
+  #   sql: ${TABLE}."EMAIL" ;;
+  # }
 
   dimension_group: first_demo {
     view_label: "Milestones"
@@ -157,23 +156,11 @@ view: fact_prospects {
     sql: CAST(${TABLE}."MARKETING_QUALIFIED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
-  dimension: name {
-    group_label: "Prospect Details"
-    type: string
-    sql: ${TABLE}."NAME" ;;
-  }
-
-  measure: num_completed_demos {
-    group_label: "Demos"
-    type: sum
-    sql: ${TABLE}."NUM_COMPLETED_DEMOS" ;;
-  }
-
-  measure: num_scheduled_demos {
-    group_label: "Demos"
-    type: sum
-    sql: ${TABLE}."NUM_SCHEDULED_DEMOS" ;;
-  }
+  # dimension: name {
+  #   group_label: "Prospect Details"
+  #   type: string
+  #   sql: ${TABLE}."NAME" ;;
+  # }
 
   dimension_group: nurtured {
     view_label: "Milestones"
@@ -274,9 +261,13 @@ view: fact_prospects {
     sql: ${TABLE}."WEBSITE" ;;
   }
 
+  ################
+  #---MEASURES---#
+  ################
+
   measure: num_prospects {
     type: count
-    drill_fields: [country_name, name]
+    # drill_fields: [country_name, name]
   }
 
   measure: num_marketing_engaged {
@@ -321,4 +312,17 @@ view: fact_prospects {
       nurtured_date: "-NULL"
     ]
   }
+
+  measure: num_completed_demos {
+    group_label: "Demos"
+    type: sum
+    sql: ${TABLE}."NUM_COMPLETED_DEMOS" ;;
+  }
+
+  measure: num_scheduled_demos {
+    group_label: "Demos"
+    type: sum
+    sql: ${TABLE}."NUM_SCHEDULED_DEMOS" ;;
+  }
+
 }

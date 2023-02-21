@@ -69,7 +69,7 @@ explore: outbound_leads {
 }
 
 explore: fact_prospects {
-  label: "Customer Lifecycle: Prospects"
+  label: "Salesforce Prospects"
   hidden: yes
 }
 
