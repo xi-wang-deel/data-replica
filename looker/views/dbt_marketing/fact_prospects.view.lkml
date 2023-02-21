@@ -189,11 +189,11 @@ view: fact_prospects {
     sql: ${TABLE}."PARTNER_LEAD_SOURCE" ;;
   }
 
-  dimension: phone {
-    group_label: "Prospect Details"
-    type: string
-    sql: ${TABLE}."PHONE" ;;
-  }
+  # dimension: phone {
+  #   group_label: "Prospect Details"
+  #   type: string
+  #   sql: ${TABLE}."PHONE" ;;
+  # }
 
   dimension_group: prospect_created {
     view_label: "Milestones"
