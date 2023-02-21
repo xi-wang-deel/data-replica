@@ -81,6 +81,30 @@ view: fact_eor_employee_onboarding_flows {
     sql: ${TABLE}."ONBOARDING_EA_SIGNING_STATUS" ;;
   }
 
+  dimension: active_compliance_docs_status {
+    type: string
+    group_label: "Current statuses"
+    sql: ${TABLE}."ACTIVE_COMPLIANCE_DOCS_STATUS" ;;
+  }
+
+  dimension: active_employment_info_update_status {
+    type: string
+    group_label: "Current statuses"
+    sql: ${TABLE}."ACTIVE_EMPLOYMENT_INFO_UPDATE_STATUS" ;;
+  }
+
+  dimension: active_payroll_info_update_status {
+    type: string
+    group_label: "Current statuses"
+    sql: ${TABLE}."ACTIVE_PAYROLL_INFO_UPDATE_STATUS" ;;
+  }
+
+  dimension: active_missing_onboarding_data_status {
+    type: string
+    group_label: "Current statuses"
+    sql: ${TABLE}."ACTIVE_MISSING_ONBOARDING_DATA_STATUS" ;;
+  }
+
   dimension: onboarding_id {
     primary_key: yes
     type: number
@@ -436,6 +460,86 @@ view: fact_eor_employee_onboarding_flows {
     sql: CAST(${TABLE}."EX_REJECTED_WORK_ELIGIBILITY_DETAILS_TIMESTAMP" AS TIMESTAMP_NTZ) ;;
   }
 
+  dimension_group: active_employee_provided_compliance_docs_timestamp_last_attempt {
+    type: time
+    group_label: "Timestamps post-active"
+    timeframes: [
+      time,
+      date
+    ]
+    sql: CAST(${TABLE}."ACTIVE_EMPLOYEE_PROVIDED_COMPLIANCE_DOCS_TIMESTAMP_LAST_ATTEMPT" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: active_employee_updated_employment_info_timestamp_last_attempt {
+    type: time
+    group_label: "Timestamps post-active"
+    timeframes: [
+      time,
+      date
+    ]
+    sql: CAST(${TABLE}."ACTIVE_EMPLOYEE_UPDATED_EMPLOYMENT_INFO_TIMESTAMP_LAST_ATTEMPT" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: active_employee_updated_payroll_info_timestamp_last_attempt {
+    type: time
+    group_label: "Timestamps post-active"
+    timeframes: [
+      time,
+      date
+    ]
+    sql: CAST(${TABLE}."ACTIVE_EMPLOYEE_UPDATED_PAYROLL_INFO_TIMESTAMP_LAST_ATTEMPT" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: active_employee_provided_mising_data_timestamp_last_attempt {
+    type: time
+    group_label: "Timestamps post-active"
+    timeframes: [
+      time,
+      date
+    ]
+    sql: CAST(${TABLE}."ACTIVE_EMPLOYEE_PROVIDED_MISING_DATA_TIMESTAMP_LAST_ATTEMPT" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: active_ex_approved_compliance_docs_timestamp_last_attempt {
+    type: time
+    group_label: "Timestamps post-active"
+    timeframes: [
+      time,
+      date
+    ]
+    sql: CAST(${TABLE}."ACTIVE_EX_APPROVED_COMPLIANCE_DOCS_TIMESTAMP_LAST_ATTEMPT" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: active_ex_approved_employment_info_timestamp_last_attempt {
+    type: time
+    group_label: "Timestamps post-active"
+    timeframes: [
+      time,
+      date
+    ]
+    sql: CAST(${TABLE}."ACTIVE_EX_APPROVED_EMPLOYMENT_INFO_TIMESTAMP_LAST_ATTEMPT" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: active_ex_approved_payroll_info_timestamp_last_attempt {
+    type: time
+    group_label: "Timestamps post-active"
+    timeframes: [
+      time,
+      date
+    ]
+    sql: CAST(${TABLE}."ACTIVE_EX_APPROVED_PAYROLL_INFO_TIMESTAMP_LAST_ATTEMPT" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: active_ex_approved_mising_data_timestamp_last_attempt {
+    type: time
+    group_label: "Timestamps post-active"
+    timeframes: [
+      time,
+      date
+    ]
+    sql: CAST(${TABLE}."ACTIVE_EX_APPROVED_MISING_DATA_TIMESTAMP_LAST_ATTEMPT" AS TIMESTAMP_NTZ) ;;
+  }
+
   dimension_group: ex_sent_ea_timestamp_first_attempt {
     type: time
     group_label: "Timestamps"
@@ -547,6 +651,8 @@ view: fact_eor_employee_onboarding_flows {
   # How much time onboarding waits on current status?
 
   # Actionable by Deel
+
+  # ONBOARDING TASKS
   # HRX to review additional info
   dimension: duration_hours_since_employee_provided_additional_info_last_attempt {
     type: number
@@ -627,6 +733,85 @@ view: fact_eor_employee_onboarding_flows {
     type: number
     group_label: "Duration since last employee action - actionable by Deel"
     sql: ${TABLE}."DURATION_BUSINESS_HOURS_SINCE_OLDEST_EVENT_ACTIONABLE_BY_DEEL" ;;
+    value_format_name: duration_hours
+  }
+
+
+
+  # POST-ACTIVE TASKS
+
+  # Active contract - HRX to review compliance_docs
+  dimension: active_duration_hours_since_employee_provided_compliance_docs_last_attempt {
+    type: number
+    group_label: "Duration since last employee action - actionable by Deel"
+    sql: ${TABLE}."ACTIVE_DURATION_HOURS_SINCE_EMPLOYEE_PROVIDED_COMPLIANCE_DOCS_LAST_ATTEMPT" ;;
+    value_format_name: duration_hours
+  }
+
+  dimension: active_duration_business_hours_since_employee_provided_compliance_docs_last_attempt {
+    type: number
+    group_label: "Duration since last employee action - actionable by Deel"
+    sql: ${TABLE}."ACTIVE_DURATION_BUSINESS_HOURS_SINCE_EMPLOYEE_PROVIDED_COMPLIANCE_DOCS_LAST_ATTEMPT" ;;
+    value_format_name: duration_hours
+  }
+
+  # Active contract - HRX to review employment info
+  dimension: active_duration_hours_since_employee_updated_employment_info_last_attempt {
+    type: number
+    group_label: "Duration since last employee action - actionable by Deel"
+    sql: ${TABLE}."ACTIVE_DURATION_HOURS_SINCE_EMPLOYEE_UPDATED_EMPLOYMENT_INFO_LAST_ATTEMPT" ;;
+    value_format_name: duration_hours
+  }
+
+  dimension: active_duration_business_hours_since_employee_updated_employment_info_last_attempt {
+    type: number
+    group_label: "Duration since last employee action - actionable by Deel"
+    sql: ${TABLE}."ACTIVE_DURATION_BUSINESS_HOURS_SINCE_EMPLOYEE_UPDATED_EMPLOYMENT_INFO_LAST_ATTEMPT" ;;
+    value_format_name: duration_hours
+  }
+
+  # Active contract - HRX to review payroll info
+  dimension: active_duration_hours_since_employee_updated_payroll_info_last_attempt {
+    type: number
+    group_label: "Duration since last employee action - actionable by Deel"
+    sql: ${TABLE}."ACTIVE_DURATION_HOURS_SINCE_EMPLOYEE_UPDATED_PAYROLL_INFO_LAST_ATTEMPT" ;;
+    value_format_name: duration_hours
+  }
+
+  dimension: active_duration_business_hours_since_employee_updated_payroll_info_last_attempt {
+    type: number
+    group_label: "Duration since last employee action - actionable by Deel"
+    sql: ${TABLE}."ACTIVE_DURATION_BUSINESS_HOURS_SINCE_EMPLOYEE_UPDATED_PAYROLL_INFO_LAST_ATTEMPT" ;;
+    value_format_name: duration_hours
+  }
+
+  # Active contract - HRX to review missing data
+  dimension: active_duration_hours_since_employee_provided_mising_data_last_attempt {
+    type: number
+    group_label: "Duration since last employee action - actionable by Deel"
+    sql: ${TABLE}."ACTIVE_DURATION_HOURS_SINCE_EMPLOYEE_PROVIDED_MISING_DATA_LAST_ATTEMPT" ;;
+    value_format_name: duration_hours
+  }
+
+  dimension: active_duration_business_hours_since_employee_provided_mising_data_last_attempt {
+    type: number
+    group_label: "Duration since last employee action - actionable by Deel"
+    sql: ${TABLE}."ACTIVE_DURATION_BUSINESS_HOURS_SINCE_EMPLOYEE_PROVIDED_MISING_DATA_LAST_ATTEMPT" ;;
+    value_format_name: duration_hours
+  }
+
+  # Active contract - HRX oldest actionable duration
+  dimension: active_duration_hours_since_oldest_event_actionable_by_deel {
+    type: number
+    group_label: "Duration since last employee action - actionable by Deel"
+    sql: ${TABLE}."ACTIVE_DURATION_HOURS_SINCE_OLDEST_EVENT_ACTIONABLE_BY_DEEL" ;;
+    value_format_name: duration_hours
+  }
+
+  dimension: active_duration_business_hours_since_oldest_event_actionable_by_deel {
+    type: number
+    group_label: "Duration since last employee action - actionable by Deel"
+    sql: ${TABLE}."ACTIVE_DURATION_BUSINESS_HOURS_SINCE_OLDEST_EVENT_ACTIONABLE_BY_DEEL" ;;
     value_format_name: duration_hours
   }
 
@@ -723,27 +908,44 @@ view: fact_eor_employee_onboarding_flows {
 
   dimension: is_aged_or_expired {
     type: yesno
+    group_label: "HRX - daily tasks dimensions"
     sql: ${TABLE}."IS_AGED_OR_EXPIRED" ;;
   }
 
   dimension: aged_or_expired_category {
     type: string
+    group_label: "HRX - daily tasks dimensions"
     sql: ${TABLE}."AGED_OR_EXPIRED_CATEGORY";;
   }
 
   dimension: is_actionable_by_deel {
     type: yesno
+    group_label: "HRX - daily tasks dimensions"
     sql: ${TABLE}."IS_ACTIONABLE_BY_DEEL" ;;
+  }
+
+  dimension: is_active_actionable_by_deel {
+    type: yesno
+    group_label: "HRX - daily tasks dimensions"
+    sql: ${TABLE}."IS_ACTIVE_ACTIONABLE_BY_DEEL" ;;
+  }
+
+  dimension: post_active_tasks {
+    type: string
+    group_label: "HRX - daily tasks dimensions"
+    sql: ${TABLE}."POST_ACTIVE_TASKS" ;;
   }
 
   dimension: duration_hours_since_last_onboarding_update {
     type: number
+    group_label: "HRX - daily tasks dimensions"
     sql: ${TABLE}."DURATION_HOURS_SINCE_LAST_ONBOARDING_UPDATE" ;;
     value_format_name: duration_hours
   }
 
   dimension: duration_business_hours_since_last_onboarding_update {
     type: number
+    group_label: "HRX - daily tasks dimensions"
     sql: ${TABLE}."DURATION_BUSINESS_HOURS_SINCE_LAST_ONBOARDING_UPDATE" ;;
     value_format_name: duration_hours
   }
@@ -823,6 +1025,12 @@ view: fact_eor_employee_onboarding_flows {
     type: count
     filters: [is_ea_countersigned: "Yes"]
     drill_fields: [detail*]
+  }
+
+  measure: count_post_active_actionable {
+    type: count
+    filters: [is_active_actionable_by_deel: "Yes"]
+    drill_fields: [detail_active*]
   }
 
   measure: count_onboardings_above_x_days {
@@ -1254,6 +1462,23 @@ view: fact_eor_employee_onboarding_flows {
       onboarding_payroll_and_compliance_details_status,
       onboarding_ea_signing_status,
       onboarding_ea_general_status
+    ]
+  }
+
+  set: detail_active {
+    fields: [
+      contract.admin_dash_link,
+      employee_manager_link,
+      onboarding_id,
+      country.country,
+      eor.eor_name,
+      eor_contracts_base.actual_start_date,
+      current_step,
+      is_completed,
+      active_compliance_docs_status,
+      active_employment_info_update_status,
+      active_payroll_info_update_status,
+      active_missing_onboarding_data_status
     ]
   }
 
