@@ -52,10 +52,18 @@ base as (
     from
         {{ ref('dim_date') }} as dd
         left join {{ ref('saasfees_snapshot') }} as contract_fee
+        --this is a snapshot join with cohorts, so here is a few info to help us understand better the join:
+        --first, once the contract it's created, it will check month over month to if we charged correctly
+        --so for that we to join the creation date with the date in dim_date
             on date_trunc('month', contract_fee.created_at)::date <= date_trunc('month', dd.date)::date
-            and (ifnull(contract_fee.dbt_valid_to,current_date()) >= dd.date::date
+        --second, the snapshot valid to has to be higher or equal than the date in dim_date. that means we are getting the version
+        --that was active in that specific month. If null means the version is still active and we'll use the current date
+            and (ifnull(contract_fee.dbt_valid_to, current_date()) >= dd.date::date
                     and contract_fee.dbt_valid_from::date < dd.date::date)
+        --to complement this join, the valid from has to be smaller than the date in dim_date. that allow us to have the dim_date
+        --inside of the period between valid from and valid to.
             and contract_fee.type != 'per_equipment'
+        --here we are adding the type different than per_equipment to make sure we are not bringing equipment fees
         left join {{ ref('fact_contracts') }} as contracts
             on contract_fee.team_id = contracts.team_id
             and date_trunc('month', dd.date)::date
