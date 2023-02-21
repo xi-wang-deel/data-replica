@@ -28,7 +28,7 @@ view: legalpad_salesforce_users {
       quarter,
       year
     ]
-    sql: ${TABLE}.CAST(${TABLE}."CREATED_DATE" AS TIMESTAMP_NTZ) ;;
+    sql: ${TABLE}."CREATED_DATE" ;;
   }
 
   dimension: deel_email_c {
@@ -77,7 +77,7 @@ view: legalpad_salesforce_users {
       quarter,
       year
     ]
-    sql: ${TABLE}.CAST(${TABLE}."LAST_LOGIN_DATE" AS TIMESTAMP_NTZ) ;;
+    sql: ${TABLE}."LAST_LOGIN_DATE" ;;
   }
 
   dimension: last_name {
