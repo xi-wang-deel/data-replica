@@ -24,7 +24,8 @@ select distinct
     o.is_won as is_won,
     o.type as type, -- TO DISCUSS // 70% null
     o.fiscal as fiscal, -- TO DISCUSS
-    o.loss_reason_c as loss_reason, -- TO DISCUSS
+    o.loss_reason_c as loss_reason,
+    o.sub_loss_reason_c as sub_loss_reason,-- TO DISCUSS
     o.offered_platform_c as offered_platform, -- 52% null
     o.closed_won_competitor_list_c as closed_won_competitor_list, -- 95% null
     o.closed_lost_competitor_list_c as closed_lost_competitor_list, --98% null

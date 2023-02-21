@@ -141,6 +141,7 @@ select
     o.type,
     o.fiscal,
     o.loss_reason,
+    o.sub_loss_reason,
     o.offered_platform,
     o.closed_won_competitor_list,
     o.closed_lost_competitor_list,

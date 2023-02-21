@@ -30,6 +30,10 @@ LOOKER_USERS = {
         "client_id": os.getenv("LOOKERSDK_CLIENT_ID_2"),
         "client_secret": os.getenv("LOOKERSDK_CLIENT_SECRET_2"),
     },
+    "Drone III": {
+        "client_id": os.getenv("LOOKERSDK_CLIENT_ID_3"),
+        "client_secret": os.getenv("LOOKERSDK_CLIENT_SECRET_3"),
+    },
 }
 os.environ["LOOKER_BASE_URL"] = os.getenv("LOOKERSDK_BASE_URL", "missing")
 
