@@ -15,14 +15,13 @@ include: "../views/dbt_product/integrations/*/*.view.lkml"
 
 explore: client_onboarding_and_feature_usage_funnel {}
 
-explore: churn_contracts {
-  label: "Churn and Retention"
+explore: churn_and_retention {
   view_label: "Churn Metrics"
   join: dim_organization {
     view_label: "Organization"
     type: left_outer
     relationship: many_to_one
-    sql_on: ${churn_contracts.organization_id} = ${dim_organization.organization_id} ;;
+    sql_on: ${churn_and_retention.organization_id} = ${dim_organization.organization_id} ;;
   }
   join: account_owner {
     from: dim_salesforce_user
