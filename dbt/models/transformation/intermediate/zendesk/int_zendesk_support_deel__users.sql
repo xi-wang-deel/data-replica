@@ -1,0 +1,94 @@
+{{ config(
+    materialized = "table",
+    schema = "zendesk_support",
+    tags = ["zendesk_support"]
+) }}
+
+with zd_users as (
+    select *
+    from {{ ref('stg_zendesk_support_deel__users') }}
+),
+
+zd_email_admin_data as (
+    select
+        u.user_id,
+        listagg(distinct p.profile_type, ', ') within group (order by p.profile_type) as profile_type,
+        max(org.organization_id) as profile_organization_id,
+        listagg(distinct org.name, ', ') within group (order by org.name) as organization_name,
+        min(eor.start_date) as employee_start_date
+    from
+        zd_users as u
+    left join {{ ref('dim_profile') }} as p
+        on u.email = p.email
+    left join {{ ref('dim_organization') }} as org
+        on org.organization_id = p.last_organization_id
+    left join {{ ref('fact_eor_contracts') }} as eor
+        on eor.employee_profile_id = p.profile_id
+    where p.profile_type not in ('icp')
+    and p.kyc not in ('suspected', 'rejected')
+    group by 1
+)
+
+select
+
+    -- IDs
+    u.user_id,
+    u.custom_role_id,
+    u.external_id,
+    u.locale_id,
+    u.organization_id,
+    ad.profile_organization_id,
+
+    -- Strings
+    u.name,
+    u.alias,
+    u.authenticity_token,
+    u.details,
+    u.email,
+    u.locale,
+    u.notes,
+    u.phone,
+    u.remote_photo_url,
+    u.role,
+    u.signature,
+    u.ticket_restriction,
+    u.time_zone,
+    u.iana_time_zone,
+    u.url,
+    u.support_team_lead,
+    u.pod_affiliation,
+    ad.profile_type,
+    ad.organization_name,
+
+    -- Numerics
+    u.user_age,
+
+    -- Booleans
+    u.is_active,
+    u.is_chat_only,
+    u.is_suspended,
+    u.is_moderator,
+    u.has_only_private_comments,
+    u.is_restricted_agent,
+    u.is_shared,
+    u.is_shared_agent,
+    u.has_two_factor_auth_enabled,
+    u.is_verified,
+
+    -- Dates
+    u.agent_cohort,
+    u.agent_cohort_starting_flag,
+    ad.employee_start_date,
+
+    -- Timestamps
+    u.created_at,
+    u.last_login_at,
+    u.updated_at
+
+    -- Semi-structured data
+
+
+from
+    zd_users as u
+left join zd_email_admin_data as ad
+    on u.user_id = ad.user_id
