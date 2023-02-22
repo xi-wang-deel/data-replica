@@ -41,11 +41,13 @@ with source as (
         --booleans
         is_deleted,
 
+        --timestamps
+        date_time_case_closed_c as case_closed_timestamp,
+        date_time_case_opened_c as case_opened_timestamp,
+
         --dates
         created_date as snapshot_created_date,
         last_modified_date,
-        date_time_case_closed_c as case_closed_timestamp,
-        date_time_case_opened_c as case_opened_timestamp,
         last_action_date_c as last_action_date,
         projected_ship_date_c as projected_ship_date,
         _fivetran_synced,
