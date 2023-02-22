@@ -194,6 +194,24 @@ view: fact_hourly_report {
     sql: ${type} = 'deduction' ;;
   }
 
+  dimension: mobility_line_item_category {
+    type: string
+    description: ""
+    sql:
+      case
+        when lower(description) ilike any (
+        '%immigration%processing%fee%',
+        '%immigration%business%letter%'
+    ) then 'immigration_fees'
+        when lower(description) ilike any (
+        '%government%statutory%legal%',
+        '%government%fee%'
+    ) then 'government_fees'
+        when lower(description) ilike any ('%documentation%fee%') then 'documentation_fees'
+        else 'other'
+    end;;
+  }
+
   ############################
   # MEASURES
   ############################
