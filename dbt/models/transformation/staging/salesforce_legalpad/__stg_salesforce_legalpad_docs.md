@@ -77,3 +77,7 @@ This is the contact ID in Salesforce, specifically in derived views or tables wh
 {% docs sf_model_surrogate_key_lp %}
 Surrogate key for each unique row in the Legalpad Salesforce model.
 {% enddocs %}
+
+{% docs case_snapshot_record_id_lp %}
+Primary key for each record in case snapshot model.
+{% enddocs %}
