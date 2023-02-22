@@ -1,6 +1,6 @@
-include: "/looker/views/dbt_success/base/churn_contracts.view.lkml"
+include: "/looker/views/dbt_success/base/churn_and_retention.view.lkml"
 
-view: +churn_contracts {
+view: +churn_and_retention {
 
 
 
@@ -17,10 +17,10 @@ view: +churn_contracts {
     description: "Percentage of contracts that are retained at the end of a period, out of the contracts present at the beginning of the period. Contract Retention will decrease as contracts move to the no payment activity type."
     type:  number
     value_format_name: percent_2
-    sql: ${churn_contracts.count_contracts_retained} / nullif(${churn_contracts.count_contracts_expected},0)   ;;
+    sql: ${churn_and_retention.count_contracts_retained} / nullif(${churn_and_retention.count_contracts_expected},0)   ;;
     # drill_fields: [organization_monthly_MRR_details*]
-    link: {label: "Organization Contract Details"  url: "{{ organization_contract_details._link }}&sorts=churn_contracts.count_contracts_retained+desc"}
-    link: {label: "Contract MRR Details"      url: "{{ contract_MRR_details._link }}&f[churn_contracts.contract_activity_type]<>\"no payment\""}
+    link: {label: "Organization Contract Details"  url: "{{ organization_contract_details._link }}&sorts=churn_and_retention.count_contracts_retained+desc"}
+    link: {label: "Contract MRR Details"      url: "{{ contract_MRR_details._link }}&f[churn_and_retention.contract_activity_type]<>\"no payment\""}
   }
 
   measure: contracts_churn {
@@ -29,15 +29,15 @@ view: +churn_contracts {
     description: "Percentage of contracts that churned, out of the contracts present at the beginning of the period. Contracts are considered churned when they move to no payment activity."
     type:  number
     value_format_name: percent_2
-    sql: ${churn_contracts.count_contracts_no_payment} / nullif(${churn_contracts.count_contracts_expected},0)   ;;
+    sql: ${churn_and_retention.count_contracts_no_payment} / nullif(${churn_and_retention.count_contracts_expected},0)   ;;
     # drill_fields: [organization_monthly_MRR_details*]
-    link: {label: "Organization Contract Details"  url: "{{ organization_contract_details._link }}&sorts=churn_contracts.count_contracts_no_payment+desc"}
-    link: {label: "Contract MRR Details"      url: "{{ contract_MRR_details._link }}&f[churn_contracts.contract_activity_type]=\"no payment\"&sorts=churn_contracts.count_contracts_no_payment+desc"}
+    link: {label: "Organization Contract Details"  url: "{{ organization_contract_details._link }}&sorts=churn_and_retention.count_contracts_no_payment+desc"}
+    link: {label: "Contract MRR Details"      url: "{{ contract_MRR_details._link }}&f[churn_and_retention.contract_activity_type]=\"no payment\"&sorts=churn_and_retention.count_contracts_no_payment+desc"}
     link: {
       label: "Churn by Contract Type Group"
       url: "
       {% assign vis_config = '{\"type\": \"looker_column\", \"stacking\" : \"normal\"}' %}
-      {{ contracts_no_payment_by_contract_type_group._link }}&vis_config={{ vis_config | encode_uri }}&sorts=churn_contracts.contract_type_group+desc&pivots=churn_contracts.is_contract_completed&toggle=dat,pik,vis&limit=20"
+      {{ contracts_no_payment_by_contract_type_group._link }}&vis_config={{ vis_config | encode_uri }}&sorts=churn_and_retention.contract_type_group+desc&pivots=churn_and_retention.is_contract_completed&toggle=dat,pik,vis&limit=20"
     }
   }
 
@@ -53,10 +53,10 @@ view: +churn_contracts {
     description: "Percentage of MRR that is retained at the end of a period, out of the MRR present at the beginning of the period. MRR Retention will decrease as paying contracts move to the no payment activity type."
     type:  number
     value_format_name: percent_2
-    sql: ${churn_contracts.sum_mrr_retained} / nullif(${churn_contracts.sum_mrr_expected},0)   ;;
+    sql: ${churn_and_retention.sum_mrr_retained} / nullif(${churn_and_retention.sum_mrr_expected},0)   ;;
     # drill_fields: [organization_monthly_MRR_details*]
-    link: {label: "Organization MRR Details"  url: "{{ organization_MRR_details._link }}&sorts=churn_contracts.sum_mrr_retained+desc"}
-    link: {label: "Contract MRR Details"      url: "{{ contract_MRR_details._link }}&f[churn_contracts.contract_activity_type]<>\"no payment\""}
+    link: {label: "Organization MRR Details"  url: "{{ organization_MRR_details._link }}&sorts=churn_and_retention.sum_mrr_retained+desc"}
+    link: {label: "Contract MRR Details"      url: "{{ contract_MRR_details._link }}&f[churn_and_retention.contract_activity_type]<>\"no payment\""}
   }
 
   measure: mrr_churn {
@@ -65,17 +65,17 @@ view: +churn_contracts {
     description: "Percentage of MRR that churned, out of the MRR present at the beginning of the period. Churn accounts for MRR lost by no payment contracts."
     type:  number
     value_format_name: percent_2
-    sql: ${churn_contracts.sum_mrr_no_payment} / nullif(${churn_contracts.sum_mrr_expected},0)   ;;
-    link: {label: "MRR Churn by CSM"  url: "{{ CSM_MRR_details._link }}&sorts=churn_contracts.mrr_churn+desc"}
-    link: {label: "MRR Churn by Organization"  url: "{{ org_MRR_details._link }}&sorts=churn_contracts.mrr_churn+desc"}
+    sql: ${churn_and_retention.sum_mrr_no_payment} / nullif(${churn_and_retention.sum_mrr_expected},0)   ;;
+    link: {label: "MRR Churn by CSM"  url: "{{ CSM_MRR_details._link }}&sorts=churn_and_retention.mrr_churn+desc"}
+    link: {label: "MRR Churn by Organization"  url: "{{ org_MRR_details._link }}&sorts=churn_and_retention.mrr_churn+desc"}
     link: {
       label: "MRR Churn by Contract Type Group"
       url: "
       {% assign vis_config = '{\"type\": \"looker_column\", \"stacking\" : \"normal\"}' %}
-      {{ mrr_no_payment_by_contract_type_group._link }}&vis_config={{ vis_config | encode_uri }}&sorts=churn_contracts.contract_type_group+desc&pivots=churn_contracts.is_contract_completed&toggle=dat,pik,vis&limit=20"
+      {{ mrr_no_payment_by_contract_type_group._link }}&vis_config={{ vis_config | encode_uri }}&sorts=churn_and_retention.contract_type_group+desc&pivots=churn_and_retention.is_contract_completed&toggle=dat,pik,vis&limit=20"
     }
-    link: {label: "Organization MRR Details"  url: "{{ organization_MRR_details._link }}&sorts=churn_contracts.sum_mrr_no_payment+asc"}
-    link: {label: "Contract MRR Details"      url: "{{ contract_MRR_details._link }}&f[churn_contracts.contract_activity_type]=\"no payment\"&sorts=churn_contracts.sum_mrr_no_payment+asc"}
+    link: {label: "Organization MRR Details"  url: "{{ organization_MRR_details._link }}&sorts=churn_and_retention.sum_mrr_no_payment+asc"}
+    link: {label: "Contract MRR Details"      url: "{{ contract_MRR_details._link }}&f[churn_and_retention.contract_activity_type]=\"no payment\"&sorts=churn_and_retention.sum_mrr_no_payment+asc"}
   }
 
   measure: CSM_MRR_details {
@@ -103,15 +103,15 @@ view: +churn_contracts {
     type:  number
     value_format_name: percent_2
     sql:
-    (${churn_contracts.sum_mrr_expected} + ${churn_contracts.sum_mrr_upsell} + ${churn_contracts.sum_mrr_price_up} - ${churn_contracts.sum_mrr_price_down} + ${churn_contracts.sum_mrr_flat} - ${churn_contracts.sum_mrr_no_payment} - ${churn_contracts.sum_mrr_at_risk})
-    / nullif(${churn_contracts.sum_mrr_expected},0);;
-    link: {label: "NRR by CSM"  url: "{{ CSM_NRR_details._link }}&sorts=churn_contracts.net_revenue_retention+desc"}
-    link: {label: "NRR by Organization"  url: "{{ org_NRR_details._link }}&sorts=churn_contracts.net_revenue_retention+desc"}
+    (${churn_and_retention.sum_mrr_expected} + ${churn_and_retention.sum_mrr_upsell} + ${churn_and_retention.sum_mrr_price_up} - ${churn_and_retention.sum_mrr_price_down} + ${churn_and_retention.sum_mrr_flat} - ${churn_and_retention.sum_mrr_no_payment} - ${churn_and_retention.sum_mrr_at_risk})
+    / nullif(${churn_and_retention.sum_mrr_expected},0);;
+    link: {label: "NRR by CSM"  url: "{{ CSM_NRR_details._link }}&sorts=churn_and_retention.net_revenue_retention+desc"}
+    link: {label: "NRR by Organization"  url: "{{ org_NRR_details._link }}&sorts=churn_and_retention.net_revenue_retention+desc"}
     link: {
       label: "NRR by Contract Type Group"
       url: "
       {% assign vis_config = '{\"type\": \"looker_column\", \"stacking\" : \"normal\", \"show_value_labels\" : true}' %}
-      {{ nrr_by_contract_type_group._link }}&vis_config={{ vis_config | encode_uri }}&sorts=churn_contracts.contract_type_group+desc&toggle=dat,pik,vis&limit=20"
+      {{ nrr_by_contract_type_group._link }}&vis_config={{ vis_config | encode_uri }}&sorts=churn_and_retention.contract_type_group+desc&toggle=dat,pik,vis&limit=20"
     }
     link: {label: "Organization MRR Details"  url: "{{ organization_MRR_details._link }}"}
     link: {label: "Contract MRR Details"      url: "{{ contract_MRR_details._link }}"}
@@ -142,8 +142,8 @@ view: +churn_contracts {
     description: "Percentage of organization that are retained, out of the organizatons present at the beginning of the period."
     type:  number
     value_format_name: percent_2
-    sql: ${churn_contracts.count_orgs_retained} / nullif(${churn_contracts.count_orgs_expected},0)   ;;
-    link: {label: "Churn Organization MRR Details"      url: "{{ organization_MRR_details._link }}&f[churn_contracts.organization_activity_type]<>\"churn\"&sorts=churn_contracts.sum_mrr_retained+desc"}
+    sql: ${churn_and_retention.count_orgs_retained} / nullif(${churn_and_retention.count_orgs_expected},0)   ;;
+    link: {label: "Churn Organization MRR Details"      url: "{{ organization_MRR_details._link }}&f[churn_and_retention.organization_activity_type]<>\"churn\"&sorts=churn_and_retention.sum_mrr_retained+desc"}
   }
 
   measure: logo_churn {
@@ -152,14 +152,14 @@ view: +churn_contracts {
     description: "Percentage of organization that are churned, out of the organizatons present at the beginning of the period."
     type:  number
     value_format_name: percent_2
-    sql: ${churn_contracts.count_orgs_churned} / nullif(${churn_contracts.count_orgs_expected},0)   ;;
+    sql: ${churn_and_retention.count_orgs_churned} / nullif(${churn_and_retention.count_orgs_expected},0)   ;;
     link: {
       label: "Logo Churn by CS Tier"
       url: "
       {% assign vis_config = '{\"type\": \"looker_column\", \"stacking\" : \"normal\"}' %}
       {{ orgs_churn_by_cs_tier._link }}&vis_config={{ vis_config | encode_uri }}&sorts=dim_organization.csm_tier+desc&toggle=dat,pik,vis&limit=20"
     }
-    link: {label: "Churn Organization MRR Details"      url: "{{ organization_MRR_details._link }}&f[churn_contracts.organization_activity_type]=\"churn\"&sorts=churn_contracts.sum_mrr_no_payment+asc"}
+    link: {label: "Churn Organization MRR Details"      url: "{{ organization_MRR_details._link }}&f[churn_and_retention.organization_activity_type]=\"churn\"&sorts=churn_and_retention.sum_mrr_no_payment+asc"}
   }
 
   measure: orgs_churn_by_cs_tier {
