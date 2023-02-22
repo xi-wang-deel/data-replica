@@ -11,7 +11,6 @@ with final_heap_model as (
         channel_group,
         channel,
         campaign,
-        company_size,
         sum(case when category = 'attribution_uniques' then occurences else 0 end) as attribution_uniques,
         sum(case when category = 'attribution_object_created' then occurences else 0 end) as attribution_object_created,
         sum(case when category = 'attribution_demo_booked' then occurences else 0 end) as attribution_demo_booked,
@@ -25,7 +24,7 @@ with final_heap_model as (
     where
         period >= '2021-06-01'
         and channel_group not in ('other', 'nonpaid', 'internal_deel_testing', 'organic')
-    group by 1,2,3,4,5
+    group by 1,2,3,4
 ),
 
 all_platform_data_channels as (
@@ -34,7 +33,6 @@ all_platform_data_channels as (
         channel_group,
         channel,
         campaign_name as campaign,
-        null as company_size,
         sum(impressions) as impressions,
         sum(clicks) as clicks,
         sum(engagements) as engagements,
@@ -52,11 +50,10 @@ resources_downloaded as (
         channel_group,
         channel,
         campaign,
-        null as company_size,
         sum(resource_downloaded) as resources_downloaded
     from --analytics.dbt_marketing.resource_downloads_attribution
         {{ ref('resource_downloads_attribution') }}
-    group by 1,2,3,4,5
+    group by 1,2,3,4
 ),
 
 final_table_base as (
@@ -65,7 +62,6 @@ select
     coalesce(a.channel_group, fhm.channel_group, dr.channel_group) as channel_group,
     coalesce(a.channel, fhm.channel, dr.channel) as channel,
     coalesce(a.campaign, fhm.campaign, dr.campaign, 'campaign_not_available') as campaign,
-    coalesce(fhm.company_size, a.company_size, dr.company_size) as company_size,
     coalesce(a.clicks, 0) as clicks,
     coalesce(a.impressions, 0) as impressions,
     coalesce(a.engagements, 0) as engagements,
@@ -87,13 +83,11 @@ from
         and a.channel_group = fhm.channel_group
         and a.channel = fhm.channel
         and a.campaign = fhm.campaign
-        and a.company_size = fhm.company_size
     left join resources_downloaded as dr
         on dr.day = coalesce(a.day, fhm.day)::date
         and dr.channel_group = coalesce(a.channel_group, fhm.channel_group)
         and dr.channel = coalesce(a.channel, fhm.channel)
         and dr.campaign = coalesce(a.campaign, fhm.campaign, 'campaign_not_available')
-        and dr.company_size = coalesce(a.company_size, fhm.company_size)
 ),
 
 first_day_of_campaign as (
@@ -130,7 +124,6 @@ select
     f.channel_group,
     f.channel,
     f.campaign,
-    f.company_size,
     case
         when ldws.last_paid_day < current_date - 4
             then 'Inactive'
@@ -178,11 +171,10 @@ from
 )
 
 select
-    {{ dbt_utils.surrogate_key(['f.day', 'f.channel_group', 'f.channel', 'f.campaign', 'f.company_size']) }} as pk,
+    {{ dbt_utils.surrogate_key(['f.day', 'f.channel_group', 'f.channel', 'f.campaign']) }} as pk,
     f.day,
     f.channel_group,
     f.channel,
-    f.company_size,
     f.campaign,
     coalesce(dc.campaign_type, 'not-matched') as campaign_type,
     coalesce(dc.campaign_group, 'not-matched') as campaign_group,
@@ -219,4 +211,4 @@ left join --analytics.dbt_marketing.dim_campaign dc
     on dc.campaign_name = f.campaign
     and dc.channel_group = f.channel_group
     and dc.channel = f.channel
-    {{ dbt_utils.group_by(n=17) }}
+    {{ dbt_utils.group_by(n=16) }}
