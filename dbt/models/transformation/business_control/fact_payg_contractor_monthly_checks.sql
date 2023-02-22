@@ -106,7 +106,6 @@ final as (
             when description ilike '%October%' then 'October'
             when description ilike '%November%' then 'November'
             when description ilike '%December%' then 'December'
-            else null
         end as month_description,
         case
             when impact = 0 then 'Correct'
