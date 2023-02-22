@@ -7,9 +7,9 @@
   )
 }}
 
-with churn_contracts as (
+with churn_and_retention as (
     select *
-    from {{ ref('fact_churn_contracts') }}
+    from {{ ref('fact_churn_and_retention') }}
 ),
 
 eor_terminations as (
@@ -93,7 +93,7 @@ final as (
         c.orgs_retained,
         c.orgs_active
     from
-        churn_contracts c
+        churn_and_retention c
         left join eor_terminations et
             on et.contract_id = c.contract_id
 )

@@ -6,9 +6,9 @@
   )
 }}
 
-with churn_contracts as (
+with churn_and_retention as (
     select *
-    from {{ ref('int_churn_contracts') }}
+    from {{ ref('int_churn_and_retention') }}
 ),
 
 contracts as (
@@ -105,7 +105,7 @@ final as (
         cc.orgs_retained,
         cc.orgs_active
     from
-        churn_contracts as cc
+        churn_and_retention as cc
         left join contracts as c
             on cc.contract_id = c.contract_id
         left join vitally_churn_reasons as vc

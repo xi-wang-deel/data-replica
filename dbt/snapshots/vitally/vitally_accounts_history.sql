@@ -167,7 +167,7 @@ last_churn_month as (
     select
         organization_id,
         max(analysed_month) as last_churn_month
-    from {{ ref('churn_contracts') }}
+    from {{ ref('churn_and_retention') }}
     where
         analysed_month < date_trunc(month, current_date())
         and organization_activity_type = 'churn'
