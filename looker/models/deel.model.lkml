@@ -344,13 +344,6 @@ explore: child_invoices {
     sql_on: ${child_invoices.invoice_id} = ${fact_hourly_report.invoice_id} ;;
     relationship: one_to_many
   }
-
-  join: fact_eor_revenues {
-    type: full_outer
-    sql_on: ${child_invoices.invoice_id} = ${fact_hourly_report.invoice_id} ;;
-    relationship: many_to_one
-  }
-
 }
 
 explore: fact_payment_requests {
