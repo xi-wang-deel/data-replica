@@ -12,18 +12,20 @@ with final_heap_model as (
         channel,
         campaign,
         company_size,
-        coalesce(has_hr_demo, false) as has_hr_demo,
         sum(case when category = 'attribution_uniques' then occurences else 0 end) as attribution_uniques,
         sum(case when category = 'attribution_object_created' then occurences else 0 end) as attribution_object_created,
         sum(case when category = 'attribution_demo_booked' then occurences else 0 end) as attribution_demo_booked,
+        sum(case when category = 'attribution_demo_booked' and has_hr_demo then occurences else 0 end) as attribution_hr_demo_booked,
         sum(case when category = 'attribution_demo_completed' then occurences else 0 end) as attribution_demo_completed,
         sum(case when category = 'attribution_converted_to_opp' then occurences else 0 end) as attribution_converted_to_opp,
+        sum(case when category = 'attribution_converted_to_opp' and has_hr_demo then occurences else 0 end
+            ) as attribution_hr_demo_converted_to_opp,
         sum(case when category = 'attribution_opp_closed_won' then occurences else 0 end) as attribution_opp_closed_won
     from {{ ref('attribution_whole_funnel') }}
     where
         period >= '2021-06-01'
         and channel_group not in ('other', 'nonpaid', 'internal_deel_testing', 'organic')
-    group by 1,2,3,4,5,6
+    group by 1,2,3,4,5
 ),
 
 all_platform_data_channels as (
@@ -33,7 +35,6 @@ all_platform_data_channels as (
         channel,
         campaign_name as campaign,
         null as company_size,
-        false as has_hr_demo,
         sum(impressions) as impressions,
         sum(clicks) as clicks,
         sum(engagements) as engagements,
@@ -42,7 +43,7 @@ all_platform_data_channels as (
     from --transformation.dbt_attribution.stg_paid_campaign_day_aggr
         {{ ref('stg_paid_campaign_day_aggr') }}
     where day >= '2021-06-01'
-    group by 1,2,3,4,5,6
+    group by 1,2,3,4,5
 ),
 
 resources_downloaded as (
@@ -52,7 +53,6 @@ resources_downloaded as (
         channel,
         campaign,
         null as company_size,
-        null as has_hr_demo,
         sum(resource_downloaded) as resources_downloaded
     from --analytics.dbt_marketing.resource_downloads_attribution
         {{ ref('resource_downloads_attribution') }}
@@ -66,7 +66,6 @@ select
     coalesce(a.channel, fhm.channel, dr.channel) as channel,
     coalesce(a.campaign, fhm.campaign, dr.campaign, 'campaign_not_available') as campaign,
     coalesce(fhm.company_size, a.company_size, dr.company_size) as company_size,
-    coalesce(fhm.has_hr_demo, a.has_hr_demo, dr.has_hr_demo) as has_hr_demo,
     coalesce(a.clicks, 0) as clicks,
     coalesce(a.impressions, 0) as impressions,
     coalesce(a.engagements, 0) as engagements,
@@ -75,8 +74,10 @@ select
     coalesce(fhm.attribution_uniques, 0) as uniques,
     coalesce(fhm.attribution_object_created, 0) as object_created,
     coalesce(fhm.attribution_demo_booked, 0) as demo_booked,
+    coalesce(fhm.attribution_hr_demo_booked, 0) as hr_demo_booked,
     coalesce(fhm.attribution_demo_completed, 0) as demo_completed,
     coalesce(fhm.attribution_converted_to_opp, 0) as converted_to_opp,
+    coalesce(fhm.attribution_hr_demo_converted_to_opp, 0) as hr_demo_converted_to_opp,
     coalesce(fhm.attribution_opp_closed_won, 0) as opp_closed_won,
     coalesce(dr.resources_downloaded, 0) as resources_downloaded
 from
