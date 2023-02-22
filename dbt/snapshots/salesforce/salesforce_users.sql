@@ -188,7 +188,7 @@ select
     user_preferences_hide_online_sales_app_welcome_mat,
     user_preferences_send_list_email_through_external_service,
     user_preferences_reverse_open_activities_view,
-
+    sub_department_c,
     is_active,
     created_date,
     last_modified_date,

@@ -15,6 +15,7 @@ select
     u.title as title,
     u.team_c as team,
     u.department as department,
+    u.sub_department_c as sub_department,
     u.segment_c as segment,
     u.region_c as region,
     u.sub_region_c as sub_region,
@@ -28,8 +29,3 @@ left join {{ source('salesforce','user') }} as manager
 on manager.id = u.manager_id
 
 order by 1
-
-
-
-
-

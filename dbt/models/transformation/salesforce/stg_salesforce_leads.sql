@@ -45,3 +45,9 @@ select
     nurture_date_c as nurtured_at
 
 from {{ source('salesforce', 'lead') }}
+
+where name not ilike '%test%'
+    and email is not null
+    and email not ilike '%test%'
+    and email not ilike '%deel%'
+    and is_deleted = false

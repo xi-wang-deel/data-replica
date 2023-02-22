@@ -252,3 +252,39 @@ Shows the domain associated to the root cause
 {% docs zendesk_support_deel_tickets__custom_internal_help_reason %} 
 Shows the reason for asking internal help
 {% enddocs %}
+
+{% docs zendesk_support_deel_tickets__custom_agent_owning_csat_id %} 
+Agent_id receiving the CSAT
+{% enddocs %}
+
+{% docs zendesk_support_deel_tickets__custom_agent_owning_csat %} 
+Agent receiving the CSAT
+{% enddocs %}
+
+{% docs zendesk_support_deel_tickets__custom_csat_reason %} 
+CSAT feedback
+{% enddocs %}
+
+{% docs zendesk_support_deel_tickets__custom_agent_resolution %} 
+CSAT resolution feedback
+{% enddocs %}
+
+{% docs zendesk_support_deel_tickets__custom_other_feedback %} 
+CSAT other feedback
+{% enddocs %}
+
+{% docs zendesk_support_deel_tickets__custom_agent_csat_followup %} 
+CSAT followup feedback
+{% enddocs %}
+
+{% docs zendesk_support_deel_tickets__custom_agent_csat_score %} 
+CSAT Score
+{% enddocs %}
+
+{% docs zendesk_support_deel_tickets__custom_deel_cs_csat_score %} 
+CSAT internal score
+{% enddocs %}
+
+{% docs zendesk_support_deel_tickets__custom_agent_empathy_score %} 
+CSAT empathy score
+{% enddocs %}

@@ -272,9 +272,7 @@ zd_all_metrics_events as (
         max(case when metric = 'reply_time' and sla_breached_at is not null and instance_id != 1 then sla_breached_at end) as next_reply_time_breached_at,
         max(case when metric = 'agent_work_time' and sla_breached_at is not null then sla_name end) as agent_work_time_sla_name,
         max(case when metric = 'reply_time' and sla_breached_at is not null and instance_id = 1 then sla_name end) as first_reply_time_sla_name,
-        max(case when metric = 'reply_time' and sla_breached_at is not null and instance_id != 1 then sla_name end) as next_reply_time_sla_name,
-        avg(case when metric = 'reply_time' and instance_id = 1 then business_minutes_used_to_fulfill_sla end) as avg_min_first_reply_time,
-        avg(case when metric = 'reply_time' and instance_id != 1 then business_minutes_used_to_fulfill_sla end) as avg_min_next_reply_time
+        max(case when metric = 'reply_time' and sla_breached_at is not null and instance_id != 1 then sla_name end) as next_reply_time_sla_name
     from {{ ref('zd_slas') }}
     group by 1
 ),
@@ -573,8 +571,6 @@ base as (
         ame.agent_work_time_sla_name,
         ame.first_reply_time_sla_name,
         ame.next_reply_time_sla_name,
-        ame.avg_min_first_reply_time,
-        ame.avg_min_next_reply_time,
         case
             when tic.custom_root_cause_support
                     in ('eor__managing_existing_contract__eor_invoices__incorrect_amount',
@@ -933,8 +929,6 @@ select
     t.agent_work_time_sla_name,
     t.first_reply_time_sla_name,
     t.next_reply_time_sla_name,
-    t.avg_min_first_reply_time,
-    t.avg_min_next_reply_time,
     t.core_ops_program,
     t.is_submitted_during_employee_onboarding,
     case
