@@ -25,7 +25,8 @@ with final as (
         description,
         total_impact,
         standart_price_deviation,
-        checking_flag
+        checking_flag,
+        month_description
     from {{ ref('fact_ongoing_contractor_monthly_checks') }}
 
     union all
@@ -47,7 +48,8 @@ with final as (
         description,
         total_impact,
         standart_price_deviation,
-        checking_flag
+        checking_flag,
+        month_description
     from {{ ref('fact_payg_contractor_monthly_checks') }}
 )
 

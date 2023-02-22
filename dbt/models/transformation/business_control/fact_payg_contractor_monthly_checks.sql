@@ -94,6 +94,21 @@ final as (
         ifnull(impact,-saas_fee_contract_amount) as total_impact,
         standart_price_deviation,
         case
+            when description ilike '%January%' then 'January'
+            when description ilike '%February%' then 'February'
+            when description ilike '%March%' then 'March'
+            when description ilike '%April%' then 'April'
+            when description ilike '%May%' then 'May'
+            when description ilike '%June%' then 'June'
+            when description ilike '%July%' then 'July'
+            when description ilike '%August%' then 'August'
+            when description ilike '%September%' then 'September'
+            when description ilike '%October%' then 'October'
+            when description ilike '%November%' then 'November'
+            when description ilike '%December%' then 'December'
+            else null
+        end as month_description,
+        case
             when impact = 0 then 'Correct'
             when impact < 0 then 'Undercharged'
             when impact is null
