@@ -24,7 +24,7 @@ select
 
 
     -- Numerics
-    sum(case when tfh.field_name = 'assignee_id' then 1 else 0 end) as number_of_assignee_changes,
+    sum(case when tfh.field_name = 'assignee_id' and tfh.value is not null then 1 else 0 end) as number_of_assignee_changes,
     count(distinct case when tfh.field_name = 'assignee_id' then tfh.value end) as number_of_distinct_assignees,
     count(distinct case when tfh.field_name = 'group_id' then tfh.value end) as number_of_distinct_groups,
 

@@ -166,7 +166,7 @@ from base_conversation as b
 left join
     reopening_status as tfh
     on b.ticket_id = tfh.ticket_id
-    and (b.created >= tfh.updated and b.created <= tfh.following_status_update)
+    and (b.created >= (tfh.updated - interval '2 second') and b.created <= tfh.following_status_update)
 where tfh.value = 'open'
 and b.role = 'agent'
 group by 1, 2, 3
