@@ -19,6 +19,8 @@ select
     payin_forecast_type,
     payout_amount_forecast,
     payout_forecast_type,
+    net_payout_employee,
+    net_payout_employee_type,
     contract_payin_pred_current_month as contract_payin_forecast,
     contract_payout_pred_current_month as contract_payout_forecast
 from {{ ref('tms_predictions') }}
