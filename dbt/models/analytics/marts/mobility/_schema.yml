@@ -65,3 +65,19 @@ models:
         tests:
           - unique
           - not_null
+
+  - name: legalpad_visa_case_history
+    description: |
+      Data Owner: Elijah Evans
+      
+      DEV Owner: 
+      
+      This model is for storing transformed visa case history data from Legalpad Salesforce.
+
+    columns:
+      - name: case_snapshot_record_id
+        description: |
+          {{ doc("case_snapshot_record_id_lp") }}
+        tests:
+          - unique
+          - not_null
