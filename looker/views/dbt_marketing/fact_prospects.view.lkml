@@ -267,7 +267,7 @@ view: fact_prospects {
 
   measure: num_prospects {
     type: count
-    # drill_fields: [country_name, name]
+    drill_fields: [drill_set*]
   }
 
   measure: num_marketing_engaged {
@@ -275,6 +275,7 @@ view: fact_prospects {
     filters: [
       marketing_engaged_date: "-NULL"
     ]
+    drill_fields: [drill_set*]
   }
 
   measure: num_marketing_qualified {
@@ -282,6 +283,7 @@ view: fact_prospects {
     filters: [
       marketing_qualified_date: "-NULL"
     ]
+    drill_fields: [drill_set*]
   }
 
   measure: num_sales_working {
@@ -289,6 +291,7 @@ view: fact_prospects {
     filters: [
       sales_working_date: "-NULL"
     ]
+    drill_fields: [drill_set*]
   }
 
   measure: num_demo_booked {
@@ -296,6 +299,7 @@ view: fact_prospects {
     filters: [
       first_demo_date: "-NULL"
     ]
+    drill_fields: [drill_set*]
   }
 
   measure: num_demo_completed {
@@ -304,6 +308,7 @@ view: fact_prospects {
       first_demo_date: "before today",
       is_no_show: "No"
     ]
+    drill_fields: [drill_set*]
   }
 
   measure: num_nurtured {
@@ -311,6 +316,7 @@ view: fact_prospects {
     filters: [
       nurtured_date: "-NULL"
     ]
+    drill_fields: [drill_set*]
   }
 
   measure: num_completed_demos {
@@ -323,6 +329,16 @@ view: fact_prospects {
     group_label: "Demos"
     type: sum
     sql: ${TABLE}."NUM_SCHEDULED_DEMOS" ;;
+  }
+
+  set: drill_set {
+    fields: [
+      lead_id,
+      contact_id,
+      hubspot_id,
+      company,
+      country_name
+    ]
   }
 
 }
