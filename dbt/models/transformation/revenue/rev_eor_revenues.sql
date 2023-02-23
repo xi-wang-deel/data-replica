@@ -40,6 +40,8 @@ eor_invoices as (
     eor.original_eor_management_commission,
     eor_c.has_work_visa,
     eor_c.management_fee_usd as mgmt_fee_from_eor_sow,
+    ifnull(sub.management_fee_amount, 0) as mobility_management_fee,
+    ifnull(sub.management_fee_amount_usd, 0) as mobility_management_fee_usd,
     inv.currency_rates,
     iff(inv.currency_rates['rates'][inv.currency] is null and inv.currency like 'USD%', 1, inv.currency_rates['rates'][inv.currency]::numeric(38,8)) as rate,
     inv.currency_rates['risks'][inv.currency]::numeric(38, 8) as fx_risks,
@@ -48,8 +50,6 @@ eor_invoices as (
     sum(iff(hr.type = 'management_fee', hr.total, 0))
        + sum(iff(hr.type in ('other', 'additional_fee') and lower(hr.description) in ('extra management fee for local payment', 'management fee'), hr.total, 0)) as management_fee, -- DR-2140, DR-4426 off cycle revenues generating data in a dedicated revenue column
     sum(ifnull(hr.deel_commission, 0)) as adjustments,
-    sum(ifnull(sub.management_fee_amount, 0)) as mobility_management_fee,
-    sum(ifnull(sub.management_fee_amount_usd, 0)) as mobility_management_fee_usd,
     sum(iff(lower(hr.description) ilike any ('%immigration%processing%fee%', '%immigration%business%letter%'), hr.revenue, 0)) as immigration_fees,
     sum(iff(lower(hr.description) ilike any ('%government%statutory%legal%', '%government%fee%'), hr.revenue, 0)) as government_fees,
     sum(iff(lower(hr.description) ilike any ('%documentation%fee%'), hr.revenue, 0)) as documentation_fee
@@ -101,8 +101,8 @@ eor_conversion as (
         round(e.management_fee / fx_rate, 2) as management_fee_usd,
         coalesce(e.adjustments, 0) as adjustments,
         coalesce(e.adjustments / fx_rate, 0) as adjustments_usd,
-        e.mobility_management_fee,
-        e.mobility_management_fee_usd,
+        coalesce(e.mobility_management_fee, 0) as mobility_management_fee,
+        coalesce(e.mobility_management_fee_usd, 0) as mobility_management_fee_usd,
         coalesce(e.immigration_fees, 0) as imm_fees,
         coalesce(e.immigration_fees / fx_rate, 0) as imm_fees_usd,
         coalesce(e.government_fees, 0) as government_fees,
