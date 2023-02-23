@@ -24,6 +24,6 @@ explore: sorted_subscription_history {
     from: sorted_payment_intent
     type: left_outer
     relationship: many_to_one
-    sql_on: ${sorted_invoice.payment_intent_id} = ${sorted_payment_intent.customer_id} ;;
+    sql_on: ${sorted_invoice.payment_intent_id} = ${sorted_payment_intent.payment_intent_id} ;;
   }
 }
