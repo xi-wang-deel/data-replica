@@ -223,6 +223,16 @@ view: legalpad_visa_case_history {
     sql: ${TABLE}."SNAPSHOT_NAME" ;;
   }
 
+  dimension: is_first_day_of_month {
+    type: yesno
+    sql: ${TABLE}."IS_FIRST_DAY_OF_MONTH" ;;
+  }
+
+  dimension: is_active_case {
+    type: yesno
+    sql: ${TABLE}."IS_ACTIVE_CASE" ;;
+  }
+
   measure: count {
     type: count
     drill_fields: [snapshot_name, opportunity_name, account_name, contact_name]
