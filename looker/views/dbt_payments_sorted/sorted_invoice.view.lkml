@@ -1,5 +1,5 @@
 view: sorted_invoice {
-  sql_table_name: "DBT_STRIPE_SORTED"."INVOICE"
+  sql_table_name: "DBT_STRIPE_SORTED"."SORTED_INVOICE"
   ;;
 
   dimension: invoice_id {
