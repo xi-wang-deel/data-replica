@@ -364,3 +364,5 @@ where sf.lead_source in ('Inbound-Deel website', 'Inbound-Partnerships', 'Inboun
                          'Inbound-In-App', 'Inbound-G2', 'Inbound-Lead Buy', 'Inbound-Tradeshow', 'Inbound-Roots-Website',
                         'Inbound-maimai', 'Inbound-itjuzi', 'Inbound-Facebook')
 order by sf.created_date desc
+
+
