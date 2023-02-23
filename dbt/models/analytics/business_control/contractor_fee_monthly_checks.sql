@@ -24,7 +24,7 @@ with final as (
         charged_saas_fee,
         description,
         total_impact,
-        standart_price_deviation,
+        standard_price_deviation,
         checking_flag,
         month_description
     from {{ ref('fact_ongoing_contractor_monthly_checks') }}
@@ -47,7 +47,7 @@ with final as (
         charged_saas_fee,
         description,
         total_impact,
-        standart_price_deviation,
+        standard_price_deviation,
         checking_flag,
         month_description
     from {{ ref('fact_payg_contractor_monthly_checks') }}

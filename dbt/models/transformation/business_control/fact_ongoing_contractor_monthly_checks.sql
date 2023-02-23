@@ -47,7 +47,7 @@ base as (
         fee.amount_usd as charged_saas_fee,
         fee.description,
         fee.amount_usd - contract_fee.amount as impact,
-        -(49 - contract_fee.amount) as standart_price_deviation
+        -(49 - contract_fee.amount) as standard_price_deviation
     from
         {{ ref('dim_date') }} as dd
         left join {{ ref('saasfees_snapshot') }} as contract_fee
@@ -67,7 +67,7 @@ base as (
             on contract_fee.team_id = contracts.team_id
             and date_trunc('month', dd.date)::date
                 between date_trunc('month', contracts.effective_date)
-                    and ifnull(date_trunc('month', contracts.completed_at),current_date())
+                    and ifnull(date_trunc('month', contracts.completed_at), current_date())
             and contracts.contract_type = 'ongoing_time_based'
         left join fee
             on fee.contract_id = contracts.contract_id
@@ -76,7 +76,7 @@ base as (
             on do.organization_id = contracts.organization_id
     where
         dd.date between contracts.effective_date
-                    and date_trunc('month',current_date()) - 1
+                    and date_trunc('month', current_date()) - 1
     order by 1
 ),
 
@@ -96,8 +96,8 @@ final as (
         saas_fee_contract_amount,
         charged_saas_fee,
         description,
-        ifnull(impact,-saas_fee_contract_amount) as total_impact,
-        standart_price_deviation,
+        ifnull(impact, -saas_fee_contract_amount) as total_impact,
+        standard_price_deviation,
         case
             when description ilike '%January%' then 'January'
             when description ilike '%February%' then 'February'

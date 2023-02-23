@@ -12,7 +12,6 @@ with fee as ( -- noqa: PRS
         contractor.team_id as contractor_team_id,
         contractor.organization_id,
         do.name as company_name,
-
         fee.issued_at as fee_invoice_issued_at,
         fee.created_at as fee_invoice_created_at,
         fee.invoice_id as fee_invoice_id,
@@ -62,7 +61,7 @@ base as (
         fee.fee_amount_usd as charged_saas_fee,
         fee.fee_invoice_description as description,
         fee.fee_amount_usd - contract_fee.amount as impact,
-        -(49 - contract_fee.amount) as standart_price_deviation
+        -(49 - contract_fee.amount) as standard_price_deviation
     from
         fee
         left join {{ ref('saasfees_snapshot') }} as contract_fee
@@ -71,7 +70,7 @@ base as (
                 and contract_fee.dbt_valid_from::date < fee.contractor_invoice_issued_at)
             and contract_fee.type != 'per_equipment'
     where
-        date_trunc('month', fee.contractor_invoice_issued_at) < date_trunc('month',current_date())
+        date_trunc('month', fee.contractor_invoice_issued_at) < date_trunc('month', current_date())
     order by 1
 ),
 
@@ -91,8 +90,8 @@ final as (
         saas_fee_contract_amount,
         charged_saas_fee,
         description,
-        ifnull(impact,-saas_fee_contract_amount) as total_impact,
-        standart_price_deviation,
+        ifnull(impact, -saas_fee_contract_amount) as total_impact,
+        standard_price_deviation,
         case
             when description ilike '%January%' then 'January'
             when description ilike '%February%' then 'February'
