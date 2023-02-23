@@ -86,6 +86,7 @@ view: legalpad_visa_case_history {
 
   dimension: case_snapshot_record_id {
     type: string
+    primary_key: yes
     sql: ${TABLE}."CASE_SNAPSHOT_RECORD_ID" ;;
   }
 
@@ -183,7 +184,7 @@ view: legalpad_visa_case_history {
     sql: ${TABLE}."PRIORITY" ;;
   }
 
-  dimension_group: projected_ship {
+  dimension_group: projected_ship_date {
     type: time
     timeframes: [
       raw,
@@ -224,6 +225,12 @@ view: legalpad_visa_case_history {
 
   measure: count {
     type: count
+    drill_fields: [snapshot_name, opportunity_name, account_name, contact_name]
+  }
+
+  measure: count_distinct {
+    type: count_distinct
+    sql: ${sf_case_id} ;;
     drill_fields: [snapshot_name, opportunity_name, account_name, contact_name]
   }
 }
