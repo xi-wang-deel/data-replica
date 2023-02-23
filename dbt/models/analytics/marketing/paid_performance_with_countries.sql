@@ -63,8 +63,7 @@ with final_heap_model as (
 ),
 
 all_platform_data_other as (
-    select
-        *
+    select *
     from --transformation.dbt_attribution.stg_paid_campaign_day_country_aggr
         {{ ref('stg_paid_campaign_day_country_aggr') }}
     where day >= '2021-06-01'
