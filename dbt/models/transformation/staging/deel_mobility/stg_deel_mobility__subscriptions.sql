@@ -11,7 +11,7 @@ with final as (
         --ids
         id as subscription_id,
         profile_id,
-        contract_id,
+        contract_id::varchar as contract_oid,
 
         --strings
         ifnull(management_fee['amount']::NUMBER, 0) as management_fee_amount_usd,
