@@ -536,6 +536,18 @@ get:
   name: DRONE_LOOKER_CLIENT_SECRET_2
 ---
 kind: secret
+name: DRONE_LOOKER_CLIENT_ID_3
+get:
+  path: data/prod/doppler
+  name: DRONE_LOOKER_CLIENT_ID_3
+---
+kind: secret
+name: DRONE_LOOKER_CLIENT_SECRET_3
+get:
+  path: data/prod/doppler
+  name: DRONE_LOOKER_CLIENT_SECRET_3
+---
+kind: secret
 name: SNOWFLAKE_DBS
 get:
   path: data/prod/doppler
