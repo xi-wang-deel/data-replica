@@ -1,0 +1,229 @@
+view: legalpad_visa_case_history {
+  sql_table_name: "DBT_MOBILITY"."LEGALPAD_VISA_CASE_HISTORY"
+    ;;
+
+  dimension: _fivetran_deleted {
+    type: yesno
+    sql: ${TABLE}."_FIVETRAN_DELETED" ;;
+  }
+
+  dimension_group: _fivetran_synced {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."_FIVETRAN_SYNCED" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension: account_executive {
+    type: string
+    sql: ${TABLE}."ACCOUNT_EXECUTIVE" ;;
+  }
+
+  dimension: account_id {
+    type: string
+    sql: ${TABLE}."ACCOUNT_ID" ;;
+  }
+
+  dimension: account_name {
+    type: string
+    sql: ${TABLE}."ACCOUNT_NAME" ;;
+  }
+
+  dimension: beneficiary_applicant {
+    type: string
+    sql: ${TABLE}."BENEFICIARY_APPLICANT" ;;
+  }
+
+  dimension: beneficiary_applicant_id {
+    type: string
+    sql: ${TABLE}."BENEFICIARY_APPLICANT_ID" ;;
+  }
+
+  dimension_group: case_closed_timestamp {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."CASE_CLOSED_TIMESTAMP" ;;
+  }
+
+  dimension: case_number {
+    type: string
+    sql: ${TABLE}."CASE_NUMBER" ;;
+  }
+
+  dimension_group: case_opened_timestamp {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."CASE_OPENED_TIMESTAMP" ;;
+  }
+
+  dimension: case_owner {
+    type: string
+    sql: ${TABLE}."CASE_OWNER" ;;
+  }
+
+  dimension: case_snapshot_record_id {
+    type: string
+    sql: ${TABLE}."CASE_SNAPSHOT_RECORD_ID" ;;
+  }
+
+  dimension: case_stage {
+    type: string
+    sql: ${TABLE}."CASE_STAGE" ;;
+  }
+
+  dimension: case_status {
+    type: string
+    sql: ${TABLE}."CASE_STATUS" ;;
+  }
+
+  dimension: case_subject {
+    type: string
+    sql: ${TABLE}."CASE_SUBJECT" ;;
+  }
+
+  dimension: case_substage {
+    type: string
+    sql: ${TABLE}."CASE_SUBSTAGE" ;;
+  }
+
+  dimension: collaborating_is {
+    type: string
+    sql: ${TABLE}."COLLABORATING_IS" ;;
+  }
+
+  dimension: contact_id {
+    type: string
+    sql: ${TABLE}."CONTACT_ID" ;;
+  }
+
+  dimension: contact_name {
+    type: string
+    sql: ${TABLE}."CONTACT_NAME" ;;
+  }
+
+  dimension: created_by_id {
+    type: string
+    sql: ${TABLE}."CREATED_BY_ID" ;;
+  }
+
+  dimension: engaged_attorney {
+    type: string
+    sql: ${TABLE}."ENGAGED_ATTORNEY" ;;
+  }
+
+  dimension: is_deleted {
+    type: yesno
+    sql: ${TABLE}."IS_DELETED" ;;
+  }
+
+  dimension_group: last_action {
+    type: time
+    timeframes: [
+      raw,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    convert_tz: no
+    datatype: date
+    sql: ${TABLE}."LAST_ACTION_DATE" ;;
+  }
+
+  dimension: last_modified_by_id {
+    type: string
+    sql: ${TABLE}."LAST_MODIFIED_BY_ID" ;;
+  }
+
+  dimension_group: last_modified {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."LAST_MODIFIED_DATE" ;;
+  }
+
+  dimension: opportunity_name {
+    type: string
+    sql: ${TABLE}."OPPORTUNITY_NAME" ;;
+  }
+
+  dimension: priority {
+    type: string
+    sql: ${TABLE}."PRIORITY" ;;
+  }
+
+  dimension_group: projected_ship {
+    type: time
+    timeframes: [
+      raw,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    convert_tz: no
+    datatype: date
+    sql: ${TABLE}."PROJECTED_SHIP_DATE" ;;
+  }
+
+  dimension: sf_case_id {
+    type: string
+    sql: ${TABLE}."SF_CASE_ID" ;;
+  }
+
+  dimension_group: snapshot_created {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."SNAPSHOT_CREATED_DATE" ;;
+  }
+
+  dimension: snapshot_name {
+    type: string
+    sql: ${TABLE}."SNAPSHOT_NAME" ;;
+  }
+
+  measure: count {
+    type: count
+    drill_fields: [snapshot_name, opportunity_name, account_name, contact_name]
+  }
+}
