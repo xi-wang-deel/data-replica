@@ -32,6 +32,7 @@ select
     agent_name,
     category as csat_category,
     response_value,
+    root_cause,
 
     -- Numerics
 
