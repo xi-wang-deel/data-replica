@@ -28,8 +28,7 @@ with active_salesforce_leads as (
         inbound_product_interest,
         sfdc_utm_campaign,
         hubspot_id,
-        lead_created_date,
-        lead_created_date as min_created_date,
+        lead_created_date as created_date,
         first_demo_date,
         of_scheduled_demos,
         of_completed_demos,
@@ -72,10 +71,9 @@ active_salesforce_contacts as (
         inbound_product_interest,
         sfdc_utm_campaign,
         hubspot_id,
-        created_date as contact_created_date,
         least(coalesce(lead_created_date::timestamp, current_timestamp),
               coalesce(created_date::timestamp, current_timestamp)
-             ) as min_created_date,
+             ) as created_date,
         first_demo_date,
         of_scheduled_demos,
         of_completed_demos,
@@ -106,11 +104,10 @@ active_salesforce_lead_contact as (
 ),
 
 unified_salesforce_lead_contact as (
-    select *,
-        min_created_date as created_date
+    select *
     from active_salesforce_lead_contact
     -- If a contact exists, use row with the minimum contact created_at, if not use the lead's minimum created_at
-    qualify row_number() over (partition by email order by lead_or_contact, min_created_date) = 1
+    qualify row_number() over (partition by email order by lead_or_contact, created_date) = 1
 ),
 
 channels_before_submission as (
