@@ -48,7 +48,7 @@ view: sorted_subscription_history {
 
    dimension: is_record_active {
     description: "Use this flag to filter for the most up-to-date subscription records"
-    type: string
+    type: yesno
     sql: ${TABLE}."IS_RECORD_ACTIVE" ;;
   }
 
