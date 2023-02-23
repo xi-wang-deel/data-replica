@@ -310,3 +310,59 @@ def remove_table_duplicates(
         )
     else:
         logging.info("Duplicates successfully removed!")
+
+
+def generate_individual_dev_environment(prefix: str, db: str):
+    """
+    generates an individual dev environment aka sandbox env
+    """
+    sandbox_prefix = f"sand_{prefix}_{db}"
+    logging.info(f"Generating {sandbox_prefix}...")
+    base_qry = f"""
+        create database if not exists {sandbox_prefix};
+        grant ownership on database {sandbox_prefix} to role cloner revoke current grants;
+        create or replace database {sandbox_prefix} clone {db};
+        grant ownership on database {sandbox_prefix} to role ACCOUNTADMIN revoke current grants;
+        grant ownership on all schemas in database {sandbox_prefix} to role ACCOUNTADMIN revoke current grants;
+        grant all on database {sandbox_prefix} to role cloner;
+        grant all on all schemas in database {sandbox_prefix} to role cloner;
+        grant ownership on all tables in database {sandbox_prefix} to role cloner revoke current grants;
+        grant ownership on all views in database {sandbox_prefix} to role cloner revoke current grants;
+        grant ownership on all functions in database {sandbox_prefix} to role cloner revoke current grants;
+        """
+    # Grant permissions to the looker user role
+    looker_perms = f"""
+    grant usage on database {sandbox_prefix} to reporter;
+
+    grant usage on all schemas in database {sandbox_prefix} to role reporter;
+    grant select on all tables in database {sandbox_prefix} to role reporter;
+    grant select on all views in database {sandbox_prefix} to role reporter;
+
+    grant usage on future schemas in database {sandbox_prefix} to role reporter;
+    grant select on future tables in database {sandbox_prefix} to role reporter;
+    grant select on future views in database {sandbox_prefix} to role reporter;
+    """
+    if db.lower() == "analytics":
+        base_qry += looker_perms
+
+    with snowflake_connection() as con:
+        cursor = con.cursor()
+        for statement in base_qry.split(";"):
+            cursor.execute(statement)
+
+
+def get_individual_dev_environment_prefixes():
+    """
+    fetches a list of prefixes for each user
+    that need an individual dev env.
+    """
+    target_db = os.getenv("SNOWFLAKE_RAW_DB")
+    sql = f"""
+        select coalesce(env.preferred_db_prefix, u.first_name||left(u.last_name,1)) as prefix
+        from {target_db}.DATA_TEAM.INDIVIDUAL_ENVIRONMENTS as env
+        inner join SNOWFLAKE.ACCOUNT_USAGE.USERS as u on u.user_id = env.user_id
+    """
+    with snowflake_connection() as con:
+        cursor = con.cursor()
+        res = cursor.execute(sql)
+    return res.fetchall()
