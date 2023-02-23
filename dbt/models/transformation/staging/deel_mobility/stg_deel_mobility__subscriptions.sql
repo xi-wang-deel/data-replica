@@ -14,8 +14,8 @@ with final as (
         contract_id,
 
         --strings
-        management_fee['amount']::NUMBER as management_fee_amount_usd,
-        management_fee_local_currency['amount']::NUMBER as management_fee_amount,
+        ifnull(management_fee['amount']::NUMBER, 0) as management_fee_amount_usd,
+        ifnull(management_fee_local_currency['amount']::NUMBER, 0) as management_fee_amount,
         management_fee_local_currency['currency']::VARCHAR as management_fee_local_currency,
 
         --timestamps
