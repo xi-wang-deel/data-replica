@@ -15,7 +15,11 @@ with final as (
 
         --strings
         ifnull(management_fee['amount']::NUMBER, 0) as management_fee_amount_usd,
-        ifnull(management_fee_local_currency['amount']::NUMBER, 0) as management_fee_amount,
+        case
+            when management_fee_local_currency['amount']::NUMBER is null and management_fee_local_currency['currency']::VARCHAR = 'USD'
+                then management_fee['amount']::NUMBER
+            else ifnull(management_fee_local_currency['amount']::NUMBER, 0)
+        end as management_fee_amount,
         management_fee_local_currency['currency']::VARCHAR as management_fee_local_currency,
 
         --timestamps
