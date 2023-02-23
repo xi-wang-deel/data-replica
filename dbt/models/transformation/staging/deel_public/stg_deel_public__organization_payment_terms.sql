@@ -8,18 +8,18 @@
 
 select
     -- Primary Key
-    id::int as organization_payment_term_id,
+    id::int as organization_payment_terms_id,
 
     -- Foreign Keys
     organization_id::int as organization_id,
 
     -- Strings
-    description::text as description,
-    type::text as type,
-    status::text as status,
+    description::text as netx_description,
+    type::text as netx_type,
+    status::text as netx_status,
 
     -- Numerics
-    days_until_payment_due::int as days_until_payment_due,
+    days_until_payment_due::int as netx_days_until_payment_due,
 
     -- Booleans
 
