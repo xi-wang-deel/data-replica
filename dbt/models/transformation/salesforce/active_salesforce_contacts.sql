@@ -49,7 +49,9 @@ from max_opp_level
 select
     c.id as contact_id,
     c.account_id,
+    l.id,
     c.created_date,
+    l.created_date as lead_created_date,
     c.name as contact_name,
     c.email as contact_email,
     c.title,
@@ -112,8 +114,10 @@ left join --raw.salesforce.event e
     and e.activity_date_time::date >= '2023-01-22'
     and e.type = 'Demo'
     and e.is_deleted = false
+left join --raw.salesforce.lead o
+    {{ source('salesforce', 'lead') }} l on c.id = l.converted_contact_id
 where c.name not ilike '%test%'
     and c.email not ilike '%test%'
     and c.email not ilike '%deel%'
     and c.is_deleted = false
-{{ dbt_utils.group_by(n=34) }}
+{{ dbt_utils.group_by(n=36) }}
