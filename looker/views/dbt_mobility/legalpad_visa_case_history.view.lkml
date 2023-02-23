@@ -228,9 +228,22 @@ view: legalpad_visa_case_history {
     drill_fields: [snapshot_name, opportunity_name, account_name, contact_name]
   }
 
-  measure: count_distinct {
+  measure: count_distinct_cases {
     type: count_distinct
     sql: ${sf_case_id} ;;
+    drill_fields: [snapshot_name, opportunity_name, account_name, contact_name]
+  }
+
+  measure: count_distinct_owners {
+    type: count_distinct
+    sql: ${case_owner} ;;
+    drill_fields: [snapshot_name, opportunity_name, account_name, contact_name]
+  }
+
+  measure: active_cases_per_owner_rate {
+    type: number
+    value_format: "0.#"
+    sql: ${count_distinct_cases} / ${count_distinct_owners} ;;
     drill_fields: [snapshot_name, opportunity_name, account_name, contact_name]
   }
 }
