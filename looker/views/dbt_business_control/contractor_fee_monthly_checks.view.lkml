@@ -83,6 +83,11 @@
       sql: ${TABLE}."ORGANIZATION_ID" ;;
     }
 
+    dimension: month_description {
+      type: string
+      sql: ${TABLE}."MONTH_DESCRIPTION" ;;
+    }
+
     dimension: invoice_ID {
       type: string
       sql: ${TABLE}."INVOICE_ID" ;;
@@ -106,10 +111,10 @@
       sql: ${TABLE}."TOTAL_IMPACT" ;;
     }
 
-    measure: standart_price_deviation {
+    measure: standard_price_deviation {
       type: sum
       value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
-      sql: ${TABLE}."STANDART_PRICE_DEVIATION" ;;
+      sql: ${TABLE}."STANDARD_PRICE_DEVIATION" ;;
     }
 
   }
