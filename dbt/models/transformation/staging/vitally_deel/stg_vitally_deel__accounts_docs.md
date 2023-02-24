@@ -38,8 +38,24 @@ CSM name pulled from the SF_CSM in Salesforce
 CSM email pulled from the SF_CSM_EMAIL in Salesforce
 {% enddocs %}
 
+{% docs stg_vitally_deel_accounts__obm_email %}
+OBM email pulled from the sfdc.Onboarding_Manager_Account_Owner__r.Email field
+{% enddocs %}
+
+{% docs stg_vitally_deel_accounts__obm_manager_email %}
+OBM email pulled from the sfdc.OBMManagerEmail_fx__c field
+{% enddocs %}
+
 {% docs stg_vitally_deel_accounts__status %}
 Churn Status field representing if a client is churned, not churned, or not yet generating SaaS revenue.
+{% enddocs %}
+
+{% docs stg_vitally_deel_accounts__handoff_tier %}
+Tier passed from field vitally.custom.handoffTier in Vitally
+{% enddocs %}
+
+{% docs stg_vitally_deel_accounts__cs_customer_tier %}
+Tier value captured in the sfdc.CS_Customer_Tier__c field
 {% enddocs %}
 
 {% docs stg_vitally_deel_accounts__onboarding_status %}

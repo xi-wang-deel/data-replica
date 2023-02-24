@@ -49,9 +49,25 @@ models:
         description: |
           {{ doc("stg_vitally_deel_accounts__sf_csm_email") }}
 
+      - name: obm_email
+        description: |
+          {{ doc("stg_vitally_deel_accounts__obm_email") }}
+
+      - name: obm_manager_email
+        description: |
+          {{ doc("stg_vitally_deel_accounts__obm_manager_email") }}
+
       - name: status
         description: |
           {{ doc("stg_vitally_deel_accounts__status") }}
+
+      - name: handoff_tier
+        description: |
+          {{ doc("stg_vitally_deel_accounts__handoff_tier") }}
+
+      - name: cs_customer_tier
+        description: |
+          {{ doc("stg_vitally_deel_accounts__cs_customer_tier") }}
 
       - name: onboarding_status
         description: |
