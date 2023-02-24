@@ -29,3 +29,17 @@ models:
 #        tests:
 #          - unique
 #          - not_null
+
+  - name: sorted_invoice
+    description: |
+      Data Owner:
+      
+      This model is for storing Sorted Stripe Invoice model.
+
+    columns:
+      - name: invoice_id
+        description: |
+          {{ doc("stripe_sorted__invoice_invoice_id") }}
+        tests:
+          - unique
+          - not_null
