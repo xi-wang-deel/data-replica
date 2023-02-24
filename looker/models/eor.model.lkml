@@ -422,6 +422,12 @@ explore: eor_contracts {
     sql_on: ${eor_contracts_base.contract_id} = ${eor_benefit_revenues.contract_id} ;;
     relationship: one_to_many
   }
+  join: master_eor_deposits {
+    from: master_eor_deposits
+    type: left_outer
+    sql_on: ${eor_contracts_base.eor_contract_id} = ${master_eor_deposits.eor_contract_id} ;;
+    relationship: one_to_one
+  }
 
 }
 

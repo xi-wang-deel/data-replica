@@ -196,6 +196,10 @@ select
     i.flag_currency_changed,
     i.flag_salary_changed_over_50_pct,
     i.is_invoice_amount_adjusted_after_issued,
+    i.netx_description,
+    i.netx_type,
+    i.netx_days_until_payment_due,
+    i.netx_due_date,
     i.saas_fee_service_report_period,
     -- Custom fields
     case

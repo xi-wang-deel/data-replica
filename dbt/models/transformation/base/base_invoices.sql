@@ -34,6 +34,20 @@ base_team_without_team_id as (
     where team_id is null
 ),
 
+-- These are the so-called NetX terms
+active_organization_payment_terms as (
+    select
+        organization_payment_terms_id,
+        organization_id,
+        netx_description,
+        netx_type,
+        netx_days_until_payment_due
+    from {{ ref('stg_deel_public__organization_payment_terms') }}
+    where true
+        and netx_status = 'ACTIVE'
+        and netx_type != 'NA'
+),
+
 conversion as (
     select
         conversion_date,
@@ -285,6 +299,12 @@ select
     f.flag_salary_changed_over_50_pct,
     iau.is_invoice_amount_adjusted_after_issued,
 
+    -- Fields related to NetX payment terms
+    aopt.netx_description,
+    aopt.netx_type,
+    aopt.netx_days_until_payment_due,
+    case when i.organization_payment_terms_id is not null then i.due_date end as netx_due_date,
+
     -- invoice can have multiple payment cycles
     -- when payment cycle goes overdue we get the same invoice, and generate a new payment cycle
     coalesce(pidd.first_due_date, cidd.first_due_date) as first_due_date,
@@ -299,10 +319,6 @@ from
     {{ ref('invoices_snapshot') }} i
     left join {{ active_snapshot('invoices_snapshot') }} root
         on i.root_invoice_id = root.invoice_id
-    {# -- Original join
-    left join {{ ref('base_team') }} t
-        on i.team_id = ifnull(t.team_id, root.team_id)
-    #}
     left join base_team as t1
         on i.team_id = t1.team_id
     left join base_team_without_team_id as t2
@@ -331,6 +347,10 @@ from
         on i.refund_for = refund.invoice_id
     left join invoice_amount_was_updated_after_issued as iau
         on iau.invoice_id = i.invoice_id
+
+    -- NetX terms
+    left join active_organization_payment_terms as aopt
+        on aopt.organization_payment_terms_id = i.organization_payment_terms_id
 where
     i.dbt_valid_to is null
     {% if is_incremental() %}

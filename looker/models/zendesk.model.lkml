@@ -6,7 +6,7 @@ include: "../views/dbt_postgres_rds/*.view.lkml"
 # Specific includes, order alphabetically
 include: "../views/dbt_alerting_system/*.view.lkml"
 include: "../views/dbt_zendesk/chat_loads/*.view.lkml"
-include: "../views/dbt_zendesk/*.view.lkml"
+include: "../views/dbt_zendesk/cohere/*.view.lkml"
 
 ################
 #---EXPLORES---#
@@ -22,6 +22,7 @@ explore: zd_chatloads_per_active {}
 explore: zd_cx_root_cause_aggregation {}
 explore: help_support_fast_lane {}
 explore: zendesk_issue_reporting {}
+explore: chatbot_deflection {}
 
 include: "../views/dbt_zendesk/agent.explore"
 include: "../views/dbt_zendesk/agents_activity.explore"

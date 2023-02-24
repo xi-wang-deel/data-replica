@@ -198,6 +198,12 @@ explore: revenues {
     relationship: many_to_one
     sql_on: ${revenues.profile_id} = ${profiles.profile_id} ;;
   }
+
+  join: fact_hourly_report {
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${eor_revenue_details.invoice_id} = ${fact_hourly_report.invoice_id} ;;
+  }
 }
 
 explore: bod_revenues {}

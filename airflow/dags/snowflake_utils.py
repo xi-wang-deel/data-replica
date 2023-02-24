@@ -1,4 +1,5 @@
 import os
+import re
 import json
 import logging
 import snowflake.connector
@@ -6,7 +7,7 @@ from typing import Set
 from datetime import datetime, timezone
 from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.backends import default_backend
-from configs.deel_databases import DBT_SNAPSHOT_KEY
+from dbt_utils import get_snapshot_tables_from_manifest
 from airflow.models import Variable
 from airflow.hooks.base import BaseHook
 
@@ -143,11 +144,13 @@ def get_snapshot_tables():
     return tbls
 
 
-def check_snapshot_duplicates():
+def check_snapshot_duplicates() -> object:
+    """
+    takes all snapshot tables found on manifest.json
+    and check for duplicates.
+    """
     logging.info("Checking for snapshot duplicates")
-
-    target_db = os.getenv("SNOWFLAKE_TRANSFORMATION_DB")
-    schema_tbls = get_snapshot_tables()
+    manifest = get_snapshot_tables_from_manifest()
     con = snowflake_connection()
     dup_query = """
         select 1
@@ -157,50 +160,41 @@ def check_snapshot_duplicates():
         having count(*) > 1
         limit 1;
     """
+    delete_dups = []
+    cnt = 0
+    logging.info(f"NUMBER OF SNAPSHOT TABLES: {str(len(manifest.keys()))}")
 
-    tbl_keys = DBT_SNAPSHOT_KEY
-    missing_pk, delete_dups = [], []
-
-    try:
-        for schema, tables in schema_tbls.items():
-            for table in tables:
-                logging.info(f"Checking table {schema}.{table}")
-
-                if table not in tbl_keys:
-                    missing_pk.append(
-                        f"\n*********** Missing PK: {schema}.{table} ***********\n"
-                    )
-                    continue
-
-                pk = tbl_keys[table]
-
-                resuls = (
-                    con.cursor()
-                    .execute(
-                        dup_query.format(
-                            db=target_db, schema=schema, table=table, pk=pk
-                        )
-                    )
-                    .fetchall()
+    for table, info in manifest.items():
+        schema = info["schema"]
+        target_db = info["database"]
+        pk = re.sub(r"\W+", ",", info["unique_key"].strip())
+        cnt += 1
+        try:
+            results = (
+                con.cursor()
+                .execute(
+                    dup_query.format(db=target_db, schema=schema, table=table, pk=pk)
                 )
+                .fetchall()
+            )
+            if results:
+                sql = delete_sql(target_db, schema, table, pk)
+                delete_dups.append(sql)
 
-                if resuls:
-                    sql = delete_sql(schema, table, pk)
-                    delete_dups.append(sql)
-    finally:
-        con.close()
+        except snowflake.connector.errors.ProgrammingError as e:
+            logging.error("ERROR!!")
+            logging.error(e.msg)
+            continue
+    con.close()
 
-    if missing_pk:
-        logging.info(" ".join(missing_pk))
-
+    logging.info(f"Processed {str(cnt)} Snapshot tables.")
     if delete_dups:
         return f"use schema {target_db}.public;" + "\n".join(delete_dups)
 
     return
 
 
-def delete_sql(schema, table, pks):
-    target_db = os.getenv("SNOWFLAKE_TRANSFORMATION_DB")
+def delete_sql(target_db, schema, table, pks):
     join_pks = " and ".join([f"i.{k} = t.{k}" for k in pks.split(",")])
     pk_nums = ", ".join([str(i) for i in range(1, len(pks.split(",")) + 1)])
 
@@ -316,3 +310,59 @@ def remove_table_duplicates(
         )
     else:
         logging.info("Duplicates successfully removed!")
+
+
+def generate_individual_dev_environment(prefix: str, db: str):
+    """
+    generates an individual dev environment aka sandbox env
+    """
+    sandbox_prefix = f"sand_{prefix}_{db}"
+    logging.info(f"Generating {sandbox_prefix}...")
+    base_qry = f"""
+        create database if not exists {sandbox_prefix};
+        grant ownership on database {sandbox_prefix} to role cloner revoke current grants;
+        create or replace database {sandbox_prefix} clone {db};
+        grant ownership on database {sandbox_prefix} to role ACCOUNTADMIN revoke current grants;
+        grant ownership on all schemas in database {sandbox_prefix} to role ACCOUNTADMIN revoke current grants;
+        grant all on database {sandbox_prefix} to role cloner;
+        grant all on all schemas in database {sandbox_prefix} to role cloner;
+        grant ownership on all tables in database {sandbox_prefix} to role cloner revoke current grants;
+        grant ownership on all views in database {sandbox_prefix} to role cloner revoke current grants;
+        grant ownership on all functions in database {sandbox_prefix} to role cloner revoke current grants;
+        """
+    # Grant permissions to the looker user role
+    looker_perms = f"""
+    grant usage on database {sandbox_prefix} to reporter;
+
+    grant usage on all schemas in database {sandbox_prefix} to role reporter;
+    grant select on all tables in database {sandbox_prefix} to role reporter;
+    grant select on all views in database {sandbox_prefix} to role reporter;
+
+    grant usage on future schemas in database {sandbox_prefix} to role reporter;
+    grant select on future tables in database {sandbox_prefix} to role reporter;
+    grant select on future views in database {sandbox_prefix} to role reporter;
+    """
+    if db.lower() == "analytics":
+        base_qry += looker_perms
+
+    with snowflake_connection() as con:
+        cursor = con.cursor()
+        for statement in base_qry.split(";"):
+            cursor.execute(statement)
+
+
+def get_individual_dev_environment_prefixes():
+    """
+    fetches a list of prefixes for each user
+    that need an individual dev env.
+    """
+    target_db = os.getenv("SNOWFLAKE_RAW_DB")
+    sql = f"""
+        select coalesce(env.preferred_db_prefix, u.first_name||left(u.last_name,1)) as prefix
+        from {target_db}.DATA_TEAM.INDIVIDUAL_ENVIRONMENTS as env
+        inner join SNOWFLAKE.ACCOUNT_USAGE.USERS as u on u.user_id = env.user_id
+    """
+    with snowflake_connection() as con:
+        cursor = con.cursor()
+        res = cursor.execute(sql)
+    return res.fetchall()

@@ -27,6 +27,29 @@ def get_manifest():
     return data
 
 
+def get_snapshot_tables_from_manifest():
+    """
+    Parses dbt's manifest.json file and finds all
+    snapshot tables and keys.
+    """
+    manifest = get_manifest()
+    dbt_snapshot_keys = {}
+    for key, val in manifest["nodes"].items():
+        if val["config"].get("materialized", '-') != "snapshot":
+            continue
+        table_name = val['name']
+        schema = val['schema']
+        database = val['database']
+        # full_table_name = f"{val['database']}.{val['schema']}.{val['name']}"
+        unique_key = val["unrendered_config"]["unique_key"]
+        dbt_snapshot_keys[table_name] = {
+            "schema": schema,
+            "database": database,
+            "unique_key": unique_key
+        }
+    return dbt_snapshot_keys
+
+
 class DbtTaskGenerator(TaskMixin):
     """
     A Task that uses the dbt manifest.json file to map all the task dependencies.

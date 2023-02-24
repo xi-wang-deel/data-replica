@@ -46,10 +46,25 @@ org_team_managers as (
         listagg(distinct email, ', ') as team_manager_emails
     from {{ ref('dim_team_profiles') }}
     group by 1
+),
+
+active_organization_payment_terms as (
+    select
+        organization_id,
+        organization_payment_terms_id,
+        netx_description,
+        netx_type,
+        netx_status,
+        netx_days_until_payment_due
+    from {{ ref('stg_deel_public__organization_payment_terms') }}
+    where true
+        -- Only filter for the currently active payment terms.
+        and netx_status = 'ACTIVE'
 )
 
 select
     org.organization_id,
+    aopt.organization_payment_terms_id,
     org.created_at,
     org.creator_profile_id,
     org.name,
@@ -57,6 +72,10 @@ select
     replace(replace(coalesce(org.extracted_legal_company_name, org.name), ',', ''), '.', '') as legal_company_name_clean,
     org.extracted_domain as domain,
     org.type,
+    aopt.netx_description,
+    aopt.netx_type,
+    aopt.netx_status,
+    aopt.netx_days_until_payment_due,
     org.has_early_invoice_processing,
     org.is_ea_redlining_allowed,
     org.deel_hr_enabled,
@@ -82,6 +101,8 @@ from
         on org.organization_id = org_admins.organization_id
     left join org_team_managers
         on org.organization_id = org_team_managers.organization_id
+    left join active_organization_payment_terms as aopt
+        on org.organization_id = aopt.organization_id
 
 where
     {{ filter_out_test_profile_id('org.creator_profile_id') }} -- TODO: this should be only in one place before/after snapshot

@@ -21,7 +21,7 @@ select
     website,
     phone,
     status,
-    lf_unqualified_reason_c as sub_status,
+    unqualified_sub_reason_c as sub_status,
     lead_status_details_c as status_details,
     lead_source,
     lead_source_detail_c as lead_source_details,
@@ -45,3 +45,9 @@ select
     nurture_date_c as nurtured_at
 
 from {{ source('salesforce', 'lead') }}
+
+where name not ilike '%test%'
+    and email is not null
+    and email not ilike '%test%'
+    and email not ilike '%deel%'
+    and is_deleted = false

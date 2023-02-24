@@ -118,11 +118,13 @@ view: fact_eor_employee_onboarding_flows {
 
   dimension: has_more_than_one_employee_agreement_sent {
     type: yesno
+    group_label: "Flags"
     sql: ${TABLE}."HAS_MORE_THAN_ONE_EMPLOYEE_AGREEMENT_SENT" ;;
   }
 
   dimension: is_ea_signed_by_employee {
     type: yesno
+    group_label: "Flags"
     sql: ${TABLE}."IS_EA_SIGNED_BY_EMPLOYEE" ;;
   }
 
@@ -624,26 +626,31 @@ view: fact_eor_employee_onboarding_flows {
 
   dimension: has_additional_info_provided {
     type: yesno
+    group_label: "Flags"
     sql: ${TABLE}."HAS_ADDITIONAL_INFO_PROVIDED" ;;
   }
 
   dimension: has_compliance_docs_provided {
     type: yesno
+    group_label: "Flags"
     sql: ${TABLE}."HAS_COMPLIANCE_DOCS_PROVIDED" ;;
   }
 
   dimension: has_payroll_and_compliance_details_provided {
     type: yesno
+    group_label: "Flags"
     sql: ${TABLE}."HAS_PAYROLL_AND_COMPLIANCE_DETAILS_PROVIDED" ;;
   }
 
   dimension: has_work_eligibility_provided {
     type: yesno
+    group_label: "Flags"
     sql: ${TABLE}."HAS_WORK_ELIGIBILITY_PROVIDED" ;;
   }
 
   dimension: is_ea_countersigned {
     type: yesno
+    group_label: "Flags"
     label: "Is EA countersigned?"
     sql: ${TABLE}."IS_EA_COUNTERSIGNED" ;;
   }
@@ -743,14 +750,14 @@ view: fact_eor_employee_onboarding_flows {
   # Active contract - HRX to review compliance_docs
   dimension: active_duration_hours_since_employee_provided_compliance_docs_last_attempt {
     type: number
-    group_label: "Duration since last employee action - actionable by Deel"
+    group_label: "Post-active - Duration since last employee action - actionable by Deel"
     sql: ${TABLE}."ACTIVE_DURATION_HOURS_SINCE_EMPLOYEE_PROVIDED_COMPLIANCE_DOCS_LAST_ATTEMPT" ;;
     value_format_name: duration_hours
   }
 
   dimension: active_duration_business_hours_since_employee_provided_compliance_docs_last_attempt {
     type: number
-    group_label: "Duration since last employee action - actionable by Deel"
+    group_label: "Post-active - Duration since last employee action - actionable by Deel"
     sql: ${TABLE}."ACTIVE_DURATION_BUSINESS_HOURS_SINCE_EMPLOYEE_PROVIDED_COMPLIANCE_DOCS_LAST_ATTEMPT" ;;
     value_format_name: duration_hours
   }
@@ -758,14 +765,14 @@ view: fact_eor_employee_onboarding_flows {
   # Active contract - HRX to review employment info
   dimension: active_duration_hours_since_employee_updated_employment_info_last_attempt {
     type: number
-    group_label: "Duration since last employee action - actionable by Deel"
+    group_label: "Post-active - Duration since last employee action - actionable by Deel"
     sql: ${TABLE}."ACTIVE_DURATION_HOURS_SINCE_EMPLOYEE_UPDATED_EMPLOYMENT_INFO_LAST_ATTEMPT" ;;
     value_format_name: duration_hours
   }
 
   dimension: active_duration_business_hours_since_employee_updated_employment_info_last_attempt {
     type: number
-    group_label: "Duration since last employee action - actionable by Deel"
+    group_label: "Post-active - Duration since last employee action - actionable by Deel"
     sql: ${TABLE}."ACTIVE_DURATION_BUSINESS_HOURS_SINCE_EMPLOYEE_UPDATED_EMPLOYMENT_INFO_LAST_ATTEMPT" ;;
     value_format_name: duration_hours
   }
@@ -773,14 +780,14 @@ view: fact_eor_employee_onboarding_flows {
   # Active contract - HRX to review payroll info
   dimension: active_duration_hours_since_employee_updated_payroll_info_last_attempt {
     type: number
-    group_label: "Duration since last employee action - actionable by Deel"
+    group_label: "Post-active - Duration since last employee action - actionable by Deel"
     sql: ${TABLE}."ACTIVE_DURATION_HOURS_SINCE_EMPLOYEE_UPDATED_PAYROLL_INFO_LAST_ATTEMPT" ;;
     value_format_name: duration_hours
   }
 
   dimension: active_duration_business_hours_since_employee_updated_payroll_info_last_attempt {
     type: number
-    group_label: "Duration since last employee action - actionable by Deel"
+    group_label: "Post-active - Duration since last employee action - actionable by Deel"
     sql: ${TABLE}."ACTIVE_DURATION_BUSINESS_HOURS_SINCE_EMPLOYEE_UPDATED_PAYROLL_INFO_LAST_ATTEMPT" ;;
     value_format_name: duration_hours
   }
@@ -788,14 +795,14 @@ view: fact_eor_employee_onboarding_flows {
   # Active contract - HRX to review missing data
   dimension: active_duration_hours_since_employee_provided_mising_data_last_attempt {
     type: number
-    group_label: "Duration since last employee action - actionable by Deel"
+    group_label: "Post-active - Duration since last employee action - actionable by Deel"
     sql: ${TABLE}."ACTIVE_DURATION_HOURS_SINCE_EMPLOYEE_PROVIDED_MISING_DATA_LAST_ATTEMPT" ;;
     value_format_name: duration_hours
   }
 
   dimension: active_duration_business_hours_since_employee_provided_mising_data_last_attempt {
     type: number
-    group_label: "Duration since last employee action - actionable by Deel"
+    group_label: "Post-active - Duration since last employee action - actionable by Deel"
     sql: ${TABLE}."ACTIVE_DURATION_BUSINESS_HOURS_SINCE_EMPLOYEE_PROVIDED_MISING_DATA_LAST_ATTEMPT" ;;
     value_format_name: duration_hours
   }
@@ -803,14 +810,14 @@ view: fact_eor_employee_onboarding_flows {
   # Active contract - HRX oldest actionable duration
   dimension: active_duration_hours_since_oldest_event_actionable_by_deel {
     type: number
-    group_label: "Duration since last employee action - actionable by Deel"
+    group_label: "Post-active - Duration since last employee action - actionable by Deel"
     sql: ${TABLE}."ACTIVE_DURATION_HOURS_SINCE_OLDEST_EVENT_ACTIONABLE_BY_DEEL" ;;
     value_format_name: duration_hours
   }
 
   dimension: active_duration_business_hours_since_oldest_event_actionable_by_deel {
     type: number
-    group_label: "Duration since last employee action - actionable by Deel"
+    group_label: "Post-active - Duration since last employee action - actionable by Deel"
     sql: ${TABLE}."ACTIVE_DURATION_BUSINESS_HOURS_SINCE_OLDEST_EVENT_ACTIONABLE_BY_DEEL" ;;
     value_format_name: duration_hours
   }
@@ -1030,7 +1037,7 @@ view: fact_eor_employee_onboarding_flows {
   measure: count_post_active_actionable {
     type: count
     filters: [is_active_actionable_by_deel: "Yes"]
-    drill_fields: [detail_active*]
+    link: {label: "Deel actionable - HRX Daily Tasks - detailed list"  url: "{{ active_since_oldest_event_actionable_by_deel_details._link }}&sorts=eor_employee_onboarding_flows.active_duration_business_hours_since_oldest_event_actionable_by_deel+desc"}
   }
 
   measure: count_onboardings_above_x_days {
@@ -1183,11 +1190,20 @@ view: fact_eor_employee_onboarding_flows {
 
   measure: avg_business_hours_since_since_oldest_event_actionable_by_deel {
     type: average
-    group_label: "Duration since last employee action - actionable by Deel "
+    group_label: "Duration since last employee action - actionable by Deel"
     sql: ${duration_business_hours_since_oldest_event_actionable_by_deel}  ;;
     value_format_name: duration_hours
     description: "AVG duration in  business hours (excluding weekends)  since oldest event actionable by Deel."
     link: {label: "Deel actionable - HRX Daily Tasks - detailed list"  url: "{{ since_oldest_event_actionable_by_deel_details._link }}&sorts=eor_employee_onboarding_flows.duration_business_hours_since_oldest_event_actionable_by_deel+desc"}
+  }
+
+  measure: avg_active_business_hours_since_since_oldest_event_actionable_by_deel {
+    type: average
+    group_label: "Post-active - Duration since last employee action - actionable by Deel"
+    sql: ${active_duration_business_hours_since_oldest_event_actionable_by_deel}  ;;
+    value_format_name: duration_hours
+    description: "AVG duration in  business hours (excluding weekends) since oldest event actionable by Deel - for post active tasks."
+    link: {label: "Deel actionable - HRX Daily Tasks - detailed list"  url: "{{ active_since_oldest_event_actionable_by_deel_details._link }}&sorts=eor_employee_onboarding_flows.active_duration_business_hours_since_oldest_event_actionable_by_deel+desc"}
   }
 
   # Actionable by Deel - Count SLA at risk
@@ -1433,6 +1449,13 @@ view: fact_eor_employee_onboarding_flows {
     sql: 1=1 ;;
   }
 
+  measure: active_since_oldest_event_actionable_by_deel_details {
+    drill_fields: [detail_active*]
+    hidden:yes
+    sql: 1=1 ;;
+  }
+
+
 
 
 ################
@@ -1478,7 +1501,8 @@ view: fact_eor_employee_onboarding_flows {
       active_compliance_docs_status,
       active_employment_info_update_status,
       active_payroll_info_update_status,
-      active_missing_onboarding_data_status
+      active_missing_onboarding_data_status,
+      active_duration_business_hours_since_oldest_event_actionable_by_deel
     ]
   }
 

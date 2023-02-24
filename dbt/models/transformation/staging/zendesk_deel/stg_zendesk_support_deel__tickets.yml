@@ -233,3 +233,38 @@ models:
         description: |
           {{ doc("zendesk_support_deel_tickets__custom_internal_help_reason") }}
 
+      - name: custom_agent_owning_csat_id
+        description: |
+          {{ doc("zendesk_support_deel_tickets__custom_agent_owning_csat_id") }}
+
+      - name: custom_agent_owning_csat
+        description: |
+          {{ doc("zendesk_support_deel_tickets__custom_agent_owning_csat") }}
+
+      - name: custom_csat_reason
+        description: |
+          {{ doc("zendesk_support_deel_tickets__custom_csat_reason") }}
+
+      - name: custom_agent_resolution
+        description: |
+          {{ doc("zendesk_support_deel_tickets__custom_agent_resolution") }}
+
+      - name: custom_other_feedback
+        description: |
+          {{ doc("zendesk_support_deel_tickets__custom_other_feedback") }}
+
+      - name: custom_agent_csat_followup
+        description: |
+          {{ doc("zendesk_support_deel_tickets__custom_agent_csat_followup") }}
+
+      - name: custom_agent_csat_score
+        description: |
+          {{ doc("zendesk_support_deel_tickets__custom_agent_csat_score") }}
+
+      - name: custom_deel_cs_csat_score
+        description: |
+          {{ doc("zendesk_support_deel_tickets__custom_deel_cs_csat_score") }}
+
+      - name: custom_agent_empathy_score
+        description: |
+          {{ doc("zendesk_support_deel_tickets__custom_agent_empathy_score") }}

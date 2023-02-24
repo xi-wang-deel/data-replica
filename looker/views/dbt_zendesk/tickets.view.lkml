@@ -1,7 +1,7 @@
 include: "tickets.view.lkml"
 
 view: tickets{
-  sql_table_name: dbt_zendesk_support.zd_tickets ;;
+  sql_table_name: dbt_zendesk_support.zendesk_support_deel__tickets ;;
 
   ### Field descriptions source: https://developer.zendesk.com/rest_api/docs/support/tickets
 
@@ -12,7 +12,7 @@ view: tickets{
   dimension: id {
     primary_key: yes
     type: number
-    sql: ${TABLE}.id ;;
+    sql: ${TABLE}.ticket_id ;;
     link: {
       label: "Zendesk Ticket Lookup"
       url: "/dashboards/zendesk::ticket_lookup?Ticket={{ value }}"
@@ -36,7 +36,7 @@ view: tickets{
 
   dimension: allow_channelback {
     type: yesno
-    sql: ${TABLE}.allow_channelback ;;
+    sql: ${TABLE}.is_allow_channelback ;;
     description: "Is false if channelback is disabled, true otherwise. Only applicable for channels framework ticket"
   }
 
@@ -827,7 +827,7 @@ view: tickets{
   dimension: ticket_link {
     hidden: no
     type: string
-    sql: ${TABLE}.id ;;
+    sql: ${TABLE}.ticket_id ;;
     html: <img src="http://www.google.com/s2/favicons?domain=www.zendesk.com" height=16 width=16> {{ value }} ;;
     link: {
       label: "Zendesk Ticket"
@@ -1455,7 +1455,7 @@ view: tickets{
   dimension: has_tags_to_exclude_for_cx {
     group_label: "CX dimensions"
     type: yesno
-    sql: ${TABLE}."TAG_to_exclude_for_cx" = 1 ;;
+    sql: ${TABLE}."TAGS_TO_EXCLUDE_FOR_CX" = 1 ;;
     description: "Tickets with a tag requested to be excluded by CX."
   }
 
@@ -1557,17 +1557,17 @@ view: tickets{
 
   dimension: brand_name {
     type: string
-    sql: ${TABLE}.name ;;
+    sql: ${TABLE}.brand_name ;;
   }
 
   dimension: is_brand_active {
     type: yesno
-    sql: ${TABLE}.is_active ;;
+    sql: ${TABLE}.brand_is_active ;;
   }
 
   dimension: is_brand_default {
     type: yesno
-    sql: ${TABLE}.is_default ;;
+    sql: ${TABLE}.brand_is_default ;;
   }
 
   ##############################################################
@@ -2436,7 +2436,7 @@ view: tickets{
   dimension: is_jira_active {
     group_label: "CX dimensions"
     type: yesno
-    sql: ${TABLE}.custom_jira_active_ ;;
+    sql: ${TABLE}.is_custom_jira_active_ ;;
   }
 
   dimension: custom_issue_type {
@@ -2817,7 +2817,7 @@ view: tickets{
 
   dimension: tags {
     type: string
-    sql: ${TABLE}.tags ;;
+    sql: ${TABLE}.all_tags_aggregated ;;
   }
 
   dimension: agent_who_first_solved {

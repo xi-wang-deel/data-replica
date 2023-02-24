@@ -1,5 +1,5 @@
 view: fact_transactions {
-  sql_table_name: "DBT_POSTGRES_RDS"."FACT_TRANSACTIONS"
+  sql_table_name: "DBT_PAYMENTS"."FACT_TRANSACTIONS"
   ;;
 
 

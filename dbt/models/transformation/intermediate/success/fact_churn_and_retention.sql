@@ -1,0 +1,123 @@
+{{
+  config(
+    materialized = 'table',
+    schema = 'success',
+    tags = ['hourly']
+  )
+}}
+
+with churn_and_retention as (
+    select *
+    from {{ ref('int_churn_and_retention') }}
+),
+
+contracts as (
+    select *
+    from {{ ref('stg_public__contract') }}
+),
+
+vitally_churn_reasons as (
+    select *
+    from {{ ref('int_vitally_churn_reasons') }}
+),
+
+contract_terminations as (
+    select *
+    from {{ ref('int_contract_terminations') }}
+),
+
+integrations_activity as (
+    select
+        date_trunc('month', date) as activity_month,
+        organization_id,
+        listagg(distinct type, ', ') as org_integration_types
+    from {{ ref('int_integrations_activity') }}
+    where is_month_last_day_or_now = true
+    group by 1,2
+),
+
+final as (
+    select
+        cc.analysed_month,
+        cc.contract_id,
+        cc.contract_activity_type,
+        cc.is_contract_churn_final,
+        cc.organization_activity_type,
+        cc.is_org_churn_final,
+        c.contract_type,
+        c.contract_type_group,
+        c.country as contract_country,
+        cc.is_contract_free,
+        cc.is_discount_end,
+        cc.contract_first_month,
+        cc.is_contract_first_month,
+        iff(date_trunc(month, c.completed_at) <= cc.analysed_month, c.completed_at, null) as contract_completed_at,
+        date_trunc(month, c.completed_at) = cc.analysed_month as is_contract_completed_month,
+        date_trunc(month, c.completed_at) <= cc.analysed_month as is_contract_completed,
+        c.status as contract_status,
+        case
+            when is_contract_completed = true and c.status in ('user_cancelled', 'cancelled') then 'terminated by client/contractor'
+            when is_contract_completed = true and c.status = 'completed' then 'contract ended'
+        end as ic_contract_end_type,
+        lower(iff(is_contract_completed = true, coalesce(ct.termination_type, ic_contract_end_type), null)) as contract_end_type,
+        (iff(is_contract_completed = true, ct.termination_reason, null)) as contract_end_reason,
+        cc.is_contract_saved,
+        cc.organization_id,
+        ia.organization_id is not null as is_org_integrated,
+        ia.org_integration_types,
+        cc.org_first_month,
+        cc.is_org_first_month,
+        cc.prev_org_churn_month,
+        vc.churned_reason,
+        vc.churned_sub_reason,
+        vc.churned_addressable,
+        cc.revenue_stream,
+        cc.local_currency,
+        cc.contracts_expected,
+        cc.contracts_new,
+        cc.contracts_upsell,
+        cc.contracts_price_up,
+        cc.contracts_flat,
+        cc.contracts_price_down,
+        cc.contracts_at_risk,
+        cc.contracts_no_payment,
+        cc.contracts_realized,
+        cc.contracts_retained,
+        cc.mrr_expected,
+        cc.mrr_new,
+        cc.mrr_upsell,
+        cc.mrr_price_up,
+        cc.mrr_flat,
+        cc.mrr_price_down,
+        cc.mrr_at_risk,
+        cc.mrr_no_payment,
+        cc.mrr_retained,
+        cc.mrr_realized,
+        cc.mrr_diff,
+        cc.orgs_expected,
+        cc.orgs_new,
+        cc.orgs_growth,
+        cc.orgs_flat,
+        cc.orgs_contraction,
+        cc.orgs_at_risk,
+        cc.orgs_return,
+        cc.orgs_churned,
+        cc.orgs_retained,
+        cc.orgs_active
+    from
+        churn_and_retention as cc
+        left join contracts as c
+            on cc.contract_id = c.contract_id
+        left join vitally_churn_reasons as vc
+            on cc.organization_id = vc.organization_id
+            and cc.analysed_month = vc.last_churn_month
+            and cc.organization_activity_type = 'churn'
+        left join contract_terminations as ct
+            on cc.contract_id = ct.contract_id
+        left join integrations_activity as ia
+            on cc.organization_id = ia.organization_id
+            and cc.analysed_month = dateadd(month, 1, ia.activity_month)
+)
+
+select *
+from final
