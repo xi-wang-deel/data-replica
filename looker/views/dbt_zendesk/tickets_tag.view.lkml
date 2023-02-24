@@ -2,7 +2,7 @@ include: "tickets_tag.view.lkml"
 
 
 view: tickets_tag {
-  sql_table_name: dbt_zendesk_support.zd_tickets_tag ;;
+  sql_table_name: dbt_zendesk_support.zendesk_support_deel__tickets_tag ;;
 
   dimension: pk {
     hidden: yes

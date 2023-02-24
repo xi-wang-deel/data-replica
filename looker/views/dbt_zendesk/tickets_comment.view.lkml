@@ -2,12 +2,12 @@ include: "tickets_comment.view.lkml"
 
 
 view: tickets_comment {
-  sql_table_name: dbt_zendesk_support.zd_tickets_comment ;;
+  sql_table_name: dbt_zendesk_support.zendesk_support_deel__tickets_comments ;;
 
   dimension: id {
     primary_key: yes
     type: number
-    sql: ${TABLE}.id ;;
+    sql: ${TABLE}.comment_id ;;
   }
 
   # dimension: comment_author {
@@ -47,12 +47,12 @@ view: tickets_comment {
 
   dimension: facebook_comment {
     type: yesno
-    sql: ${TABLE}.facebook_comment ;;
+    sql: ${TABLE}.is_facebook_comment ;;
   }
 
   dimension: public {
     type: yesno
-    sql: ${TABLE}.public ;;
+    sql: ${TABLE}.is_public ;;
   }
 
   dimension: ticket_id {
@@ -63,7 +63,7 @@ view: tickets_comment {
 
   dimension: tweet {
     type: yesno
-    sql: ${TABLE}.tweet ;;
+    sql: ${TABLE}.is_tweet ;;
   }
 
   dimension: user_id {
@@ -74,7 +74,7 @@ view: tickets_comment {
 
   dimension: voice_comment {
     type: yesno
-    sql: ${TABLE}.voice_comment ;;
+    sql: ${TABLE}.is_voice_comment ;;
   }
 
   dimension: is_deel_agent {

@@ -2,7 +2,7 @@ include: "tickets_rating.view.lkml"
 
 
 view: tickets_rating {
-  sql_table_name: dbt_zendesk_support.zd_satisfaction_rating ;;
+  sql_table_name: dbt_zendesk_support.zendesk_support_deel__satisfaction_rating ;;
 
 # dimension: id {
 #   hidden: yes
@@ -28,15 +28,15 @@ view: tickets_rating {
     sql: ${TABLE}.agent_scored ;;
   }
 
-  dimension: support_team_lead {
-    type: string
-    sql: ${TABLE}.support_team_lead ;;
-  }
+ #dimension: support_team_lead {
+ #  type: string
+ #  sql: ${TABLE}.support_team_lead ;;
+ #}
 
-  dimension: pod_affiliation {
-    type: string
-    sql: ${TABLE}.pod_affiliation ;;
-  }
+ #dimension: pod_affiliation {
+ #  type: string
+ #  sql: ${TABLE}.pod_affiliation ;;
+ #}
 
   dimension_group: updated {
     type: time
