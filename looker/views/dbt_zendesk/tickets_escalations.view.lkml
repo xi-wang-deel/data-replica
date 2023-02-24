@@ -1,7 +1,7 @@
 #include: "tickets_escalations.view.lkml"
 
 view: tickets_escalations {
-  sql_table_name: "DBT_ZENDESK_SUPPORT"."ZD_TICKETS_ESCALATIONS"
+  sql_table_name: dbt_zendesk_support.zendesk_support_deel__tickets_escalations
   ;;
 
   dimension_group: escalated_at {
@@ -15,7 +15,7 @@ view: tickets_escalations {
       quarter,
       year
     ]
-    sql: CAST(${TABLE}."ESCALATED_AT" AS TIMESTAMP_NTZ) ;;
+    sql: CAST(${TABLE}."ESCALATED_TO_EX_AT" AS TIMESTAMP_NTZ) ;;
   }
 
   dimension_group: first_ex_comment_created {

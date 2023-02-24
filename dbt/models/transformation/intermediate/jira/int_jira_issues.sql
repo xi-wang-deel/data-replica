@@ -1688,8 +1688,8 @@ zd_escalator as (
         u.user_age as zd_escalator_age
     from
         active_issue_field_history as ifh
-        left join {{ ref('zd_users') }} as u
-            on u.id::string = ifh.value::string
+        left join {{ ref('stg_zendesk_support_deel__users') }} as u
+            on u.user_id::string = ifh.value::string
     where
         ifh.field_id in ('customfield_10879')
         and ifh.value is not null

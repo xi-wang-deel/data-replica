@@ -1,7 +1,7 @@
 view: zd_jira_links {
 
 
-  sql_table_name: dbt_zendesk_support.zd_jira_links ;;
+  sql_table_name: dbt_zendesk_support.zendesk_support_deel__jira_links ;;
 
 
   ######## DIMENSIONS ########

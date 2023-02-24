@@ -1,6 +1,6 @@
 view: agents_aggregations {
   #fields_hidden_by_default: yes
-  sql_table_name: dbt_zendesk_support.zd_agents_aggregations ;;
+  sql_table_name: dbt_zendesk_support.zendesk_support_deel__agents_aggregations ;;
 
 
   dimension: user_id {

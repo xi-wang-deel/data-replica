@@ -1,5 +1,5 @@
 view: help_support_fast_lane {
-    sql_table_name: dbt_zendesk_support.help_support_fast_lane;;
+    sql_table_name: dbt_zendesk_support.gsheet_deel__help_support_fast_lane;;
 
   dimension: id {
     type: number

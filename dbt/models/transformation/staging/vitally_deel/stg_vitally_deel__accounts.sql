@@ -20,8 +20,12 @@ select
     account_name,
     traits['SF_CSM']::varchar as sf_csm_name,
     traits['SF_CSM_EMAIL']::varchar as sf_csm_email,
+    traits['sfdc.Onboarding_Manager_Account_Owner__r.Email']::varchar as obm_email,
+    traits['sfdc.OBMManagerEmail_fx__c']::varchar as obm_manager_email,
     traits['vitally.custom.onboardingComplete']::varchar as onboarding_status,
     traits['STATUS']::varchar as status,
+    traits['vitally.custom.handoffTier']::varchar as handoff_tier,
+    traits['sfdc.CS_Customer_Tier__c']::varchar as cs_customer_tier,
 
     -- Numerics
     mrr,
