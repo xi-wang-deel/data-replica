@@ -73,4 +73,11 @@ explore: legalpad_case_revenue {
 explore: legalpad_visa_case_history {
   label: "Legalpad Visa Case History"
   view_label: "Legalpad Visa Case History"
+
+  join: legalpad_visa_cases {
+    from: legalpad_visa_cases
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${legalpad_visa_cases.sf_case_id} = ${legalpad_visa_case_history.sf_case_id} ;;
+  }
 }
