@@ -11,6 +11,6 @@ models:
           - unique
           - not_null
 
-      - name: contract_id
+      - name: contract_oid
         tests:
           - not_null
