@@ -24,7 +24,6 @@ explore: help_support_fast_lane {}
 explore: zendesk_issue_reporting {}
 explore: chatbot_deflection {}
 
-include: "../views/dbt_zendesk/agent.explore"
-include: "../views/dbt_zendesk/agents_activity.explore"
+
 include: "../views/dbt_zendesk/ticket_comment_response_times.explore"
 include: "../views/dbt_zendesk/tickets.explore"
