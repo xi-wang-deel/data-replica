@@ -8,7 +8,8 @@ view: customer_success_manager {
         manager_name,
         segment,
         region,
-        title
+        title,
+        sub_department
       from analytics.dbt_sales.dim_salesforce_user
       where team ilike '%success%' or department ilike '%success%';;
   }
@@ -40,5 +41,9 @@ view: customer_success_manager {
   dimension: title {
     type: string
     sql: ${TABLE}.title ;;
+  }
+  dimension: sub_department {
+    type: string
+    sql: ${TABLE}.sub_department ;;
   }
 }
