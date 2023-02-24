@@ -9,10 +9,11 @@ with fincrime_group_members as (
     select
         users.email,
         zd_groups.name
-    from {{ ref('zd_users') }} as users
-    left join {{ ref('zd_groups_members') }} as groups_members on groups_members.user_id = users.id
-    left join {{ ref('zd_groups') }} as zd_groups on zd_groups.id = groups_members.group_id
+    from {{ ref('int_zendesk_support_deel__users') }} as users
+    left join {{ ref('stg_zendesk_support_deel__groups_members') }} as groups_members on groups_members.user_id = users.user_id
+    left join {{ ref('stg_zendesk_support_deel__groups') }} as zd_groups on zd_groups.group_id = groups_members.group_id
     where zd_groups.name = 'FinCrime Operations'
+    and groups_members._fivetran_deleted = false
 )
 
 select
