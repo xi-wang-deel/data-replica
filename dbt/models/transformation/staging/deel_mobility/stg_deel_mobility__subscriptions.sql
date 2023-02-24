@@ -14,13 +14,13 @@ with final as (
         contract_id::varchar as contract_oid,
 
         --strings
-        ifnull(management_fee['amount']::NUMBER, 0) as management_fee_amount_usd,
+        ifnull(management_fee['amount']::number, 0) as management_fee_amount_usd,
         case
-            when management_fee_local_currency['amount']::NUMBER is null and management_fee_local_currency['currency']::VARCHAR = 'USD'
-                then management_fee['amount']::NUMBER
-            else ifnull(management_fee_local_currency['amount']::NUMBER, 0)
+            when management_fee_local_currency['amount']::number is null and management_fee_local_currency['currency']::varchar = 'USD'
+                then management_fee['amount']::number
+            else ifnull(management_fee_local_currency['amount']::number, 0)
         end as management_fee_amount,
-        management_fee_local_currency['currency']::VARCHAR as management_fee_local_currency,
+        management_fee_local_currency['currency']::varchar as management_fee_local_currency,
 
         --timestamps
         created_at,
