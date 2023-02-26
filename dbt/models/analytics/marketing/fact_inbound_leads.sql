@@ -28,6 +28,9 @@ with active_salesforce_leads as (
         inbound_product_interest,
         sfdc_utm_campaign,
         hubspot_id,
+        lead_created_date,
+        null as contact_created_date,
+        -- created_date will be the min created timestamp for out of both lead+contact
         lead_created_date as created_date,
         first_demo_date,
         of_scheduled_demos,
@@ -71,6 +74,8 @@ active_salesforce_contacts as (
         inbound_product_interest,
         sfdc_utm_campaign,
         hubspot_id,
+        lead_created_date,
+        created_date as contact_created_date,
         least(coalesce(lead_created_date::timestamp, current_timestamp),
               coalesce(created_date::timestamp, current_timestamp)
              ) as created_date,
@@ -207,6 +212,8 @@ select
     sf.inbound_product_interest,
     sf.sfdc_utm_campaign,
     sf.hubspot_id,
+    sf.lead_created_date,
+    sf.contact_created_date,
     sf.created_date,
     sf.first_demo_date,
     sf.of_scheduled_demos,
