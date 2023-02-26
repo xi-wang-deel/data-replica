@@ -7,15 +7,15 @@
 
 with clean_list as (
     select
-           tic.id,
+           tic.ticket_id,
            tic.custom_root_cause_support,
            tic.group_id,
            tic.created_at,
            sum(case when ta.tag ilike ('%spam%') then 1 else 0 end) as is_spam,
            sum(case when ta.tag ilike ('%duplicate%') then 1 else 0 end) as is_dup
-    from {{ ref('zd_tickets') }} as tic
-        left join {{ ref('zd_tickets_tag') }} as ta
-            on tic.id = ta.ticket_id
+    from {{ ref('int_zendesk_support_deel__tickets') }} as tic
+        left join {{ ref('stg_zendesk_support_deel__tickets_tag') }} as ta
+            on tic.ticket_id = ta.ticket_id
     group by 1,2,3,4
     having is_spam < 1
         and is_dup < 1

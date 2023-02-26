@@ -2,14 +2,14 @@ include: "groups.view.lkml"
 
 
 view: groups {
-  sql_table_name: dbt_zendesk_support.zd_groups ;;
+  sql_table_name: dbt_zendesk_support.zendesk_support_deel__groups ;;
 
   ### Field descriptions source: https://developer.zendesk.com/rest_api/docs/support/groups
 
   dimension: id {
     primary_key: yes
     type: number
-    sql: ${TABLE}.id ;;
+    sql: ${TABLE}.group_id ;;
     description: "Automatically assigned when creating groups"
   }
 

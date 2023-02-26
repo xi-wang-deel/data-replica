@@ -100,4 +100,9 @@ view: dim_salesforce_user {
     drill_fields: []
   }
 
+  dimension: sub_department {
+    type: string
+    sql: ${TABLE}."SUB_DEPARTMENT" ;;
+  }
+
 }

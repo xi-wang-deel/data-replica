@@ -2,7 +2,7 @@ include: "users.view.lkml"
 
 
 view: users {
-  sql_table_name: dbt_zendesk_support.zd_users ;;
+  sql_table_name: dbt_zendesk_support.zendesk_support_deel__users ;;
 
   ### Field descriptions source: https://developer.zendesk.com/rest_api/docs/support/users
 
@@ -30,13 +30,13 @@ view: users {
   dimension: id {
     primary_key: yes
     type: number
-    sql: ${TABLE}.id ;;
+    sql: ${TABLE}.user_id ;;
     description: "User ID. Automatically assigned upon creation"
   }
 
   dimension: active {
     type: yesno
-    sql: ${TABLE}.active ;;
+    sql: ${TABLE}.is_active ;;
     description: "False if user has been deleted"
   }
 
@@ -53,7 +53,7 @@ view: users {
 
   dimension: chat_only {
     type: yesno
-    sql: ${TABLE}.chat_only ;;
+    sql: ${TABLE}.is_chat_only ;;
     description: "Whether or not the user is a chat-only agent"
   }
 
@@ -136,7 +136,7 @@ view: users {
 
   dimension: moderator {
     type: yesno
-    sql: ${TABLE}.moderator ;;
+    sql: ${TABLE}.is_moderator ;;
     description: "Designates whether the user has forum moderation capabilities"
   }
 
@@ -154,7 +154,7 @@ view: users {
 
   dimension: only_private_comments {
     type: yesno
-    sql: ${TABLE}.only_private_comments ;;
+    sql: ${TABLE}.has_only_private_comments ;;
     description: "True if the user can only create private comments"
   }
 
@@ -178,7 +178,7 @@ view: users {
 
   dimension: restricted_agent {
     type: yesno
-    sql: ${TABLE}.restricted_agent ;;
+    sql: ${TABLE}.is_restricted_agent ;;
     description: "If the agent has any restrictions; false for admins and unrestricted agents, true for other agents"
   }
 
@@ -190,13 +190,13 @@ view: users {
 
   dimension: shared {
     type: yesno
-    sql: ${TABLE}.shared ;;
+    sql: ${TABLE}.is_shared ;;
     description: "If the user is shared from a different Zendesk Support instance."
   }
 
   dimension: shared_agent {
     type: yesno
-    sql: ${TABLE}.shared_agent ;;
+    sql: ${TABLE}.is_shared_agent ;;
     description: "If the user is a shared agent from a different Zendesk Support instance."
   }
 
@@ -208,7 +208,7 @@ view: users {
 
   dimension: suspended {
     type: yesno
-    sql: ${TABLE}.suspended ;;
+    sql: ${TABLE}.is_suspended ;;
     description: "If the agent is suspended."
   }
 
@@ -220,7 +220,7 @@ view: users {
 
   dimension: two_factor_auth_enabled {
     type: yesno
-    sql: ${TABLE}.two_factor_auth_enabled ;;
+    sql: ${TABLE}.has_two_factor_auth_enabled ;;
     description: "If two factor authentication is enabled."
   }
 
@@ -247,7 +247,7 @@ view: users {
 
   dimension: verified {
     type: yesno
-    sql: ${TABLE}.verified ;;
+    sql: ${TABLE}.is_verified ;;
     description: "False if the user's primary identity is not verified."
   }
 

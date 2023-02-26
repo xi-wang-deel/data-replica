@@ -69,6 +69,11 @@ view: fact_advances {
     sql: ${TABLE}."DECLINED_AT" ;;
   }
 
+  dimension_group: first_overdue_at {
+    type: time
+    sql: ${TABLE}."FIRST_OVERDUE_AT" ;;
+  }
+
   dimension: status {
     type: string
     sql: ${TABLE}."STATUS" ;;
@@ -78,6 +83,12 @@ view: fact_advances {
     type: yesno
     sql: ${TABLE}."IS_WITHIN_GRACE_PERIOD";;
     description: "Advances that ARE or NOT exceeding 14 days grace period since its due date (excluding new and declined advances)"
+  }
+
+  dimension: has_been_overdue {
+    type: yesno
+    sql: ${TABLE}."HAS_BEEN_OVERDUE";;
+    description: "True if the advance was ever overdue."
   }
 
   dimension: approval_type {
@@ -192,9 +203,45 @@ view: fact_advances {
     sql: ${approved_at_week} ;;
   }
 
+  dimension: days_in_overdue {
+    type: number
+    sql: case
+          when ${has_been_overdue} = 'Yes' and ${status} = 'overdue' then datediff('day', ${first_overdue_at_time}, current_date())
+          when ${has_been_overdue} = 'Yes' and ${status} = 'paid' then datediff('day', ${first_overdue_at_time} , ${settled_at_time})
+        end ;;
+  }
+
   ######################
   #  MEASURES
   ######################
+
+  measure: count_advance_overdue {
+    type: count_distinct
+    sql:  ${advance_id} ;;
+    filters: [status: "overdue"]
+    drill_fields: [contractor_id, status]
+  }
+
+  measure: count_advance_lost {
+    type: count_distinct
+    sql:  ${advance_id} ;;
+    filters: [status: "lost"]
+    drill_fields: [contractor_id, status]
+  }
+
+  measure: count_advance_repaid {
+    type: count_distinct
+    sql:  ${advance_id} ;;
+    filters: [status: "paid"]
+    drill_fields: [contractor_id, status]
+  }
+
+  measure: count_advance_paid_late {
+    type: count_distinct
+    sql:  case when ${due_date_time} < ${settled_at_time} then ${advance_id} end ;;
+    filters: [status: "paid"]
+    drill_fields: [contractor_id, status]
+  }
 
   measure: count_advance_is_within_grace_period {
     type: sum
@@ -202,6 +249,14 @@ view: fact_advances {
           when ${is_within_grace_period} then 1
           else 0
         end;;
+    drill_fields: [contractor_id, status]
+  }
+
+  measure: total_revenue_paid {
+    type: sum
+    sql:  ${discount_amount} ;;
+    filters: [status: "paid"]
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
     drill_fields: [contractor_id, status]
   }
 

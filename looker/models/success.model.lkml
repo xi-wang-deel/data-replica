@@ -44,6 +44,8 @@ explore: churn_and_retention {
 }
 
 explore: vitally_objects {
+  label: "CS Leaderboard"
+  view_label: "CS Leaderboard"
   join: organization {
     from: dim_organization
     type: left_outer

@@ -1,14 +1,14 @@
 include: "organizations.view.lkml"
 
 view: organizations {
-  sql_table_name: dbt_zendesk_support.zd_organizations ;;
+  sql_table_name: dbt_zendesk_support.zendesk_support_deel__organizations ;;
 
   ### Field descriptions source: https://developer.zendesk.com/rest_api/docs/support/organizations
 
   dimension: id {
     primary_key: yes
     type: number
-    sql: ${TABLE}.id ;;
+    sql: ${TABLE}.organization_id ;;
     description: "Organization ID. Automatically assigned when the organization is created"
   }
 
@@ -71,13 +71,13 @@ view: organizations {
 
   dimension: shared_comments {
     type: yesno
-    sql: ${TABLE}.shared_comments ;;
+    sql: ${TABLE}.is_shared_comments ;;
     description: "End users in this organization are able to see each other's comments on tickets"
   }
 
   dimension: shared_tickets {
     type: yesno
-    sql: ${TABLE}.shared_tickets ;;
+    sql: ${TABLE}.is_shared_tickets ;;
     description: "End users in this organization are able to see each other's tickets"
   }
 
