@@ -286,7 +286,7 @@ view: salesforce_model {
   dimension: opportunity_owner_name {
     group_label: "Opportunities"
     type: string
-    sql: ${TABLE}."OPPORTUNITY_OWNER_NAME";;
+    sql: ${TABLE}."OPPORTUNITY_OWNER_NAME" ;;
   }
 
   dimension: opportunity_sdr_owner {
@@ -381,12 +381,6 @@ view: salesforce_model {
     group_label: "Opportunities"
     type: string
     sql: ${TABLE}."LOSS_REASON" ;;
-  }
-
-    dimension: sub_loss_reason {
-    group_label: "Opportunities"
-    type: string
-    sql: ${TABLE}."SUB_LOSS_REASON" ;;
   }
 
   dimension: offered_platform {
