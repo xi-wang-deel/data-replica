@@ -28,6 +28,9 @@ with active_salesforce_leads as (
         inbound_product_interest,
         sfdc_utm_campaign,
         hubspot_id,
+        lead_created_date,
+        null as contact_created_date,
+        -- created_date will be the min created timestamp for out of both lead+contact
         lead_created_date as created_date,
         first_demo_date,
         of_scheduled_demos,
@@ -71,7 +74,11 @@ active_salesforce_contacts as (
         inbound_product_interest,
         sfdc_utm_campaign,
         hubspot_id,
-        created_date,
+        lead_created_date,
+        created_date as contact_created_date,
+        least(coalesce(lead_created_date::timestamp, current_timestamp),
+              coalesce(created_date::timestamp, current_timestamp)
+             ) as created_date,
         first_demo_date,
         of_scheduled_demos,
         of_completed_demos,
@@ -103,10 +110,9 @@ active_salesforce_lead_contact as (
 
 unified_salesforce_lead_contact as (
     select *
-    from active_salesforce_lead_contact a
+    from active_salesforce_lead_contact
     -- If a contact exists, use row with the minimum contact created_at, if not use the lead's minimum created_at
-    qualify row_number() over (partition by a.email order by lead_or_contact,
-        a.created_date) = 1
+    qualify row_number() over (partition by email order by lead_or_contact, created_date) = 1
 ),
 
 channels_before_submission as (
@@ -206,6 +212,8 @@ select
     sf.inbound_product_interest,
     sf.sfdc_utm_campaign,
     sf.hubspot_id,
+    sf.lead_created_date,
+    sf.contact_created_date,
     sf.created_date,
     sf.first_demo_date,
     sf.of_scheduled_demos,
@@ -361,5 +369,5 @@ from
 where sf.lead_source in ('Inbound-Deel website', 'Inbound-Partnerships', 'Inbound-Self Signup', 'Inbound-Intercom',
                          'Inbound-Webinar', 'Inbound-Event', 'Inbound - Webinar', 'Inbound - Event', 'Inbound-LinkedIn',
                          'Inbound-In-App', 'Inbound-G2', 'Inbound-Lead Buy', 'Inbound-Tradeshow', 'Inbound-Roots-Website',
-                        'Inbound-maimai', 'Inbound-itjuzi', 'Inbound-Facebook')
+                         'Inbound-Maimai', 'Inbound-Itjuzi', 'Inbound-Facebook')
 order by sf.created_date desc

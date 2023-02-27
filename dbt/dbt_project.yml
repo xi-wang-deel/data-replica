@@ -47,6 +47,17 @@ models:
   dbt_snowflake_monitoring:
     enabled: true
 
+  dbt_artifacts:
+    +database: ANALYTICS # optional, default is your target database
+    +schema: artifacts # optional, default is your target schema
+    staging:
+      +database: TRANSFORMATION # optional, default is your target database
+      +schema: dbt_artifacts # optional, default is your target schema
+    sources:
+      +database: RAW # optional, default is your target database
+      +schema: artifacts # optional, default is your target schema
+
+
 vars:
   lookup_date: null # Lookup date variable used in the dat_snapshot() macro. E.g: --vars '{"lookup_date": "2021-12-28 06:50:00"}'
   raw_db: DEV_RAW
@@ -58,4 +69,4 @@ vars:
   # The `enable_invoice_snapshot_backfill` variable control the filtering for refreshing historical records
   enable_historical_records_for_invoice_snapshot: false
 
-# on-run-end: "{{ dbt_artifacts.upload_results(results) }}"
+on-run-end: "{% if target.database in ('TRANSFORMATION', 'ANALYTICS') %}{{ dbt_artifacts.upload_results(results) }}{% endif %}"

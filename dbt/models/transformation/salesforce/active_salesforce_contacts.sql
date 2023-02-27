@@ -44,12 +44,23 @@ from account_contact_opp_base
 first_opp as (select *
 from max_opp_level
     qualify opp_created_date = min(opp_created_date) over (partition by account_id) or opportunity_id is null
+),
+
+leads as (
+    select
+        id,
+        converted_contact_id,
+        created_date
+    from {{ source('salesforce', 'lead') }}
+    qualify row_number() over (partition by converted_contact_id order by created_date desc) = 1
 )
 
 select
     c.id as contact_id,
     c.account_id,
+    l.id,
     c.created_date,
+    l.created_date as lead_created_date,
     c.name as contact_name,
     c.email as contact_email,
     c.title,
@@ -112,8 +123,10 @@ left join --raw.salesforce.event e
     and e.activity_date_time::date >= '2023-01-22'
     and e.type = 'Demo'
     and e.is_deleted = false
+left join --raw.salesforce.lead o
+    leads l on c.id = l.converted_contact_id
 where c.name not ilike '%test%'
     and c.email not ilike '%test%'
     and c.email not ilike '%deel%'
     and c.is_deleted = false
-{{ dbt_utils.group_by(n=34) }}
+{{ dbt_utils.group_by(n=36) }}
