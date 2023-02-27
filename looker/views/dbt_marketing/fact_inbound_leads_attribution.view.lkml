@@ -131,6 +131,34 @@ view: inbound_leads {
     sql: CAST(${TABLE}."CREATED_DATE" AS TIMESTAMP_NTZ) ;;
   }
 
+  dimension_group: lead_created_date {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."LEAD_CREATED_DATE" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: created_date_lead_preferred {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(coalesce(${TABLE}."LEAD_CREATED_DATE", ${TABLE}."CONTACT_CREATED_DATE") AS TIMESTAMP_NTZ) ;;
+  }
+
   dimension_group: first_demo {
     type: time
     timeframes: [
