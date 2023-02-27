@@ -36,7 +36,7 @@ view: sales_team_sf_change_tracker {
 
     measure: revenue {
       type: sum
-      sql: ${TABLE}."revenue" ;;
+      sql: ${TABLE}."REVENUE" ;;
     }
 
   }
