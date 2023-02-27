@@ -92,6 +92,20 @@ active_client_contracts_effective as (
     order by 1,2
 ),
 
+client_invoices_issued_at as (
+    select
+        date_trunc('day', issued_at) as date,
+        client_profile_id as client_id,
+        organization_id,
+        count(*) as count_total_invoices_issued_at,
+        sum(case when status in ('processing', 'paid') then 1 else 0 end) as count_total_invoices_issued_at_paid_processing,
+        sum(case when status in ('processing', 'paid') then amount_usd else 0 end) as sum_total_invoices_issued_at_usd_paid_processing
+    from {{ ref('base_invoices') }}
+    where type not in ('REFUND_STATEMENT', 'CREDIT_NOTE')
+    group by 1,2,3
+    order by 1,2
+),
+
 client_invoices_paid_at as (
     select
         date_trunc('day', paid_at) as date,
@@ -251,11 +265,19 @@ select
     coalesce(cip.count_mass_pay_invoices_paid_at, 0) as count_mass_pay_invoices_paid_at,
     coalesce(cip.sum_mass_pay_invoices_paid_at_usd, 0) as sum_mass_pay_invoices_paid_at_usd,
     coalesce(cip.count_mass_pay_fx_invoices_paid_at, 0) as count_mass_pay_fx_invoices_paid_at,
-    coalesce(cip.sum_mass_pay_fx_invoices_paid_at_usd, 0) as sum_mass_pay_fx_invoices_paid_at_usd
+    coalesce(cip.sum_mass_pay_fx_invoices_paid_at_usd, 0) as sum_mass_pay_fx_invoices_paid_at_usd,
+    -- Issued Invoices
+    coalesce(cii.count_total_invoices_issued_at, 0) as count_total_invoices_issued_at,
+    coalesce(cii.count_total_invoices_issued_at_paid_processing, 0) as count_total_invoices_issued_at_paid_processing,
+    coalesce(cii.sum_total_invoices_issued_at_usd_paid_processing, 0) as sum_total_invoices_issued_at_usd_paid_processing  
 from first_full_outer ffo
     full outer join client_invoices_paid_at cip
         on ffo.day = cip.date
-
         -- the ifnull is a quick fix to JOIN when client_id is NULL (e.g. global_payroll contracts where the client has not signed yet)
         and ifnull(ffo.client_id, 0) = ifnull(cip.client_id, 0)
         and ifnull(ffo.organization_id, 0) = ifnull(cip.organization_id, 0)
+    left join client_invoices_issued_at cii
+        on ffo.day = cii.date
+        -- the ifnull is a quick fix to JOIN when client_id is NULL (e.g. global_payroll contracts where the client has not signed yet)
+        and ffo.client_id = cii.client_id
+        and ffo.organization_id = cii.organization_id
