@@ -377,7 +377,7 @@ view: salesforce_model {
     sql: ${TABLE}."LOSS_REASON" ;;
   }
 
-    dimension: sub_loss_reason {
+  dimension: sub_loss_reason {
     group_label: "Opportunities"
     type: string
     sql: ${TABLE}."SUB_LOSS_REASON" ;;
