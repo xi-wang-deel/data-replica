@@ -48,13 +48,13 @@ models:
     enabled: true
 
   dbt_artifacts:
-    +database: DEV_ANALYTICS # optional, default is your target database
+    +database: ANALYTICS # optional, default is your target database
     +schema: artifacts # optional, default is your target schema
     staging:
-      +database: DEV_TRANSFORMATION # optional, default is your target database
+      +database: TRANSFORMATION # optional, default is your target database
       +schema: dbt_artifacts # optional, default is your target schema
     sources:
-      +database: DEV_RAW # optional, default is your target database
+      +database: RAW # optional, default is your target database
       +schema: artifacts # optional, default is your target schema
 
 
