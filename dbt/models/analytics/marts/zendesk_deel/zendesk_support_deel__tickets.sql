@@ -89,6 +89,9 @@ zd_jira_team_owner as (
 zd_all_metrics_events as (
     select
         ticket_id,
+        count(case when metric = 'agent_work_time' then ticket_id end) as count_agent_work_time,
+        count(case when metric = 'reply_time' and instance_id = 1 then ticket_id end) as count_first_reply_time,
+        count(case when metric = 'reply_time' and instance_id != 1 then ticket_id end) as count_next_reply_time,
         count(case when metric = 'agent_work_time' and sla_breached_at is not null then ticket_id end) as count_agent_work_time_breach,
         count(case when metric = 'reply_time' and sla_breached_at is not null and instance_id = 1 then ticket_id end) as count_first_reply_time_breach,
         count(case when metric = 'reply_time' and sla_breached_at is not null and instance_id != 1 then ticket_id end) as count_next_reply_time_breach,
@@ -248,6 +251,12 @@ select
     tr.times_reopened,
     tc.number_of_comments,
     tc.number_of_ex_comments,
+    ame.count_agent_work_time,
+    ame.count_first_reply_time,
+    ame.count_next_reply_time,
+    ame.count_agent_work_time_breach,
+    ame.count_first_reply_time_breach,
+    ame.count_next_reply_time_breach,
 
     -- Booleans
     t.brand_is_active,
