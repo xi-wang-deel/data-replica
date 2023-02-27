@@ -2,7 +2,7 @@ include: "tickets_field_history.view.lkml"
 include: "users.view.lkml"
 
 view: tickets_field_history {
-  sql_table_name: dbt_zendesk_support.zd_tickets_field_history ;;
+  sql_table_name: dbt_zendesk_support.zendesk_support_deel__tickets_field_history ;;
 
   dimension: field_name {
     type: string

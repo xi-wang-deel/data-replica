@@ -16,7 +16,6 @@ view: fact_prospects {
   }
 
   dimension_group: contact_created {
-    view_label: "Milestones"
     type: time
     timeframes: [
       raw,
@@ -52,6 +51,7 @@ view: fact_prospects {
     type: time
     timeframes: [
       raw,
+      time,
       date,
       week,
       month,
@@ -130,6 +130,7 @@ view: fact_prospects {
     type: time
     timeframes: [
       raw,
+      time,
       date,
       week,
       month,
@@ -331,13 +332,54 @@ view: fact_prospects {
     sql: ${TABLE}."NUM_SCHEDULED_DEMOS" ;;
   }
 
+  measure: created_to_mql {
+    label: "% Created to MQL"
+    group_label: "Ratios"
+    type: number
+    sql: 1.0 * ${num_marketing_qualified} / nullif(${num_prospects}, 0) ;;
+    value_format_name: percent_1
+    drill_fields: [drill_set*]
+  }
+
+  measure: mql_to_sales_working {
+    label: "% MQL to Sales Working"
+    group_label: "Ratios"
+    type: number
+    sql: 1.0 * ${num_sales_working} / nullif(${num_marketing_qualified}, 0) ;;
+    value_format_name: percent_1
+    drill_fields: [drill_set*]
+  }
+
+  measure: sales_working_to_demo_completed {
+    label: "% Sales Working to Demo Completed"
+    group_label: "Ratios"
+    type: number
+    sql: 1.0 * ${num_demo_completed} / nullif(${num_sales_working}, 0) ;;
+    value_format_name: percent_1
+    drill_fields: [drill_set*]
+  }
+
+  measure: created_to_demo_completed {
+    label: "% Created to Demo Completed"
+    group_label: "Ratios"
+    type: number
+    sql: 1.0 * ${num_demo_completed} / nullif(${num_prospects}, 0) ;;
+    value_format_name: percent_1
+    drill_fields: [drill_set*]
+  }
+
   set: drill_set {
     fields: [
       lead_id,
       contact_id,
       hubspot_id,
       company,
-      country_name
+      prospect_created_time,
+      marketing_engaged_time,
+      marketing_engaged_time,
+      sales_working_time,
+      first_demo_time
+
     ]
   }
 

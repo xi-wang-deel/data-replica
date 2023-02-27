@@ -1,5 +1,5 @@
 view: zendesk_issue_reporting {
-  sql_table_name: dbt_zendesk_support.issue_reporting;;
+  sql_table_name: dbt_zendesk_support.gsheet_deel__issue_reporting;;
 
   dimension: id {
     type: number
@@ -25,7 +25,7 @@ view: zendesk_issue_reporting {
 
   dimension: issue {
     type: string
-    sql: ${TABLE}.issue  ;;
+    sql: ${TABLE}.issue_  ;;
   }
 
   dimension: description {

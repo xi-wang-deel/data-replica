@@ -50,21 +50,21 @@ explore: fact_jira_issues {
     relationship: one_to_many
     }
 
-  join: jira_slas_frt {
-    from: fact_jira_slas
-    type: left_outer
-    sql_on: ${fact_jira_issues.id} = ${jira_slas_frt.issue_id}
-            and ${jira_slas_frt.sla_name} in ('Time to first response', 'FRT - Payroll Bugs');;
-    relationship: one_to_one
-  }
+ #join: jira_slas_frt {
+ #  from: fact_jira_slas
+ #  type: left_outer
+ #  sql_on: ${fact_jira_issues.id} = ${jira_slas_frt.issue_id}
+ #          and ${jira_slas_frt.sla_name} in ('Time to first response', 'FRT - Payroll Bugs');;
+ #  relationship: one_to_one
+ #}
 
-  join: jira_slas_ttr {
-    from: fact_jira_slas
-    type: left_outer
-    sql_on: ${fact_jira_issues.id} = ${jira_slas_ttr.issue_id}
-      and ${jira_slas_ttr.sla_name} in ('Resolution time', 'TTR - Payroll Bugs');;
-    relationship: one_to_one
-  }
+ #join: jira_slas_ttr {
+ #  from: fact_jira_slas
+ #  type: left_outer
+ #  sql_on: ${fact_jira_issues.id} = ${jira_slas_ttr.issue_id}
+ #    and ${jira_slas_ttr.sla_name} in ('Resolution time', 'TTR - Payroll Bugs');;
+ #  relationship: one_to_one
+ #}
 
   join: jira_status_duration {
     from: dim_jira_status_duration
@@ -130,13 +130,6 @@ explore: fact_jira_issues {
       relationship: many_to_many
     }
 
-  #join: tickets_tag_history {
-  #  view_label: "Ι ZD Tickets Tag History"
-  #  type: left_outer
-  #  sql_on: ${tickets.id} = ${tickets_tag_history.ticket_id} ;;
-  #  relationship: many_to_many
-  #}
-
     join: tickets_close_dates {
       view_label: "Ι ZD Tickets Close Dates"
       type: left_outer
@@ -151,42 +144,12 @@ explore: fact_jira_issues {
       sql_on: ${tickets.assignee_id} = ${assignee.id} ;;
     }
 
-  # join: tickets_first_ever_assignee {
-  #   view_label: "Ι ZD First Assignee"
-  #   type: left_outer
-  #   relationship: one_to_one
-  #   sql_on:  ${tickets_first_ever_assignee.ticket_id} = ${tickets.id};;
-  # }
-
-  # join: tickets_assignee_fact {
-  #   view_label: "Ι ZD Assignee Fact"
-  #   type: left_outer
-  #   sql_on: ${tickets.assignee_id} = ${tickets_assignee_fact.assignee_id} ;;
-  #   relationship: many_to_one
-  # }
-
     join: requester {
       view_label: "Ι ZD Requester"
       from: users
       relationship: many_to_one
       sql_on: ${tickets.requester_id} = ${requester.id} ;;
     }
-
-  # join: requester_facts {
-  #   view_label: "Ι ZD Requester Facts"
-  #   sql_on:  ${requester.id} = ${requester_facts.id} ;;
-  #   relationship: one_to_one
-  # }
-
-  # join: requester_previous_tickets {
-  #   view_label: "Ι ZD Requester Previous Tickets"
-  #   from: tickets
-  #   type: left_outer
-  #   sql_on: ${tickets.requester_id} = ${requester_previous_tickets.requester_id} AND
-  #       ${tickets.id} != ${requester_previous_tickets.id} AND
-  #       ${tickets.created_date} < ${requester_previous_tickets.created_date};;
-  #   relationship: one_to_many
-  # }
 
     join: tickets_commenter {
       view_label: "Ι ZD Tickets Commenter"
@@ -207,14 +170,6 @@ explore: fact_jira_issues {
       sql_on: ${tickets_history_fact.ticket_id} = ${tickets.id} ;;
     }
 
-
-  # join: tickets_first_time_solved {
-  #   view_label: "Ι ZD Tickets First Time Resolved"
-  #   relationship: one_to_one
-  #   sql_on: ${tickets_first_time_solved.ticket_id} = ${tickets.id} ;;
-  # }
-
-
     join: organizations {
       view_label: "Ι ZD Organizations"
       type: left_outer
@@ -229,20 +184,6 @@ explore: fact_jira_issues {
       relationship: one_to_many
     }
 
-  # join: forum_topics {
-  #   view_label: "Ι ZD Forum Topics"
-  #   type: left_outer
-  #   sql_on: ${tickets.forum_topic_id} = ${forum_topics.id} ;;
-  #   relationship: many_to_one
-  # }
-
-   #join: brands {
-   #  view_label: "Ι ZD Brands"
-   #  type: left_outer
-   #  sql_on: ${tickets.brand_id} = ${brands.id} ;;
-   #  relationship: many_to_one
-   #}
-
     join: groups {
       view_label: "Ι ZD Groups"
       type: left_outer
@@ -256,34 +197,6 @@ explore: fact_jira_issues {
       sql_on: ${tickets_rating.ticket_id} = ${tickets.id} ;;
       relationship: one_to_one
     }
-
-  # join: tickets_number_comments {
-  #   view_label: "Ι ZD Tickets Number Comments"
-  #   type: left_outer
-  #   sql_on: ${tickets_number_comments.ticket_id} = ${tickets.id} ;;
-  #   relationship: one_to_one
-  # }
-
-  # join: tickets_reopened {
-  #   view_label: "Ι ZD Tickets Reopened"
-  #   type: left_outer
-  #   sql_on: ${tickets_reopened.ticket_id} = ${tickets.id} ;;
-  #   relationship: one_to_one
-  # }
-
-  # join: tickets_slas_policy {
-  #   view_label: "Ι ZD Tickets SLA Policy"
-  #   type: left_outer
-  #   sql_on: ${tickets_slas_policy.ticket_id} = ${tickets.id} ;;
-  #   relationship: one_to_one
-  # }
-
-  # join: tickets_slas_policy_metrics_history {
-  #   view_label: "Ι ZD Tickets SLA Policy Metrics History"
-  #   type: left_outer
-  #   sql_on: ${tickets_slas_policy_metrics_history.sla_policy_id} = ${tickets_slas_policy.sla_policy_id} ;;
-  #   relationship: one_to_one
-  # }
 
     join: tickets_status_duration {
       from: tickets_status_duration
@@ -316,13 +229,6 @@ explore: fact_jira_issues {
       sql_on: ${zd_chatloads_per_active.ticket_id} = ${tickets.id} ;;
       relationship: one_to_one
     }
-
-  # join: tickets_chats {
-  #   view_label: "Ι ZD Chats"
-  #   type: left_outer
-  #   sql_on: ${tickets_chats.ticket_id} = ${tickets.id} ;;
-  #   relationship: one_to_many
-  # }
 
     join: tickets_escalations_to_emp_exp {
       from: tickets_escalations

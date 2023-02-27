@@ -17,7 +17,7 @@ with users as (
     from
         {{ ref('playvox_users') }} as u
     left join
-        {{ ref('zd_users') }} as zdu
+        {{ ref('int_zendesk_support_deel__users') }} as zdu
         on zdu.email = u.email
 )
 

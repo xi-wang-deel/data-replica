@@ -1,5 +1,5 @@
 view: tickets_status_duration {
-  sql_table_name: "DBT_ZENDESK_SUPPORT"."ZD_TICKETS_STATUS_DURATION"
+  sql_table_name: dbt_zendesk_support.zendesk_support_deel__tickets_status_duration
     ;;
 
   dimension: closed_status_duration_hours {

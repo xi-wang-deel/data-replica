@@ -1,6 +1,6 @@
 {{ config(
     materialized = 'view',
-    schema = 'dbt_typeform',
+    schema = 'typeform_deel',
     tags = 'hourly',
 ) }}
 

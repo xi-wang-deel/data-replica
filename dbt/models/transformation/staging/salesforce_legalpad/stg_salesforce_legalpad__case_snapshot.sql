@@ -40,13 +40,30 @@ with source as (
 
         --booleans
         is_deleted,
+        --coalesce(date_part(day, created_date) = 1, false) as is_first_day_of_month,
+        coalesce(stage_c in (
+            'Intakes',
+            'Intakes Sent',
+            'Intakes Received',
+            'Intakes Review',
+            'Case Strategy',
+            'Drafting + Client Review',
+            'LCA',
+            'RFE Received + Scheduling Call',
+            'RFE Strategy',
+            'Awaiting RFE Docs/Info',
+            'RFE Response Prep'
+        )
+        and status_c in ('Open', 'Pending Assignment'),
+        false) as is_active_case,
 
         --timestamps
         date_time_case_closed_c as case_closed_timestamp,
         date_time_case_opened_c as case_opened_timestamp,
 
         --dates
-        created_date as snapshot_created_date,
+        date_trunc(month, created_date) as snapshot_month,
+        created_date::date as snapshot_created_date,
         last_modified_date,
         last_action_date_c as last_action_date,
         projected_ship_date_c as projected_ship_date,

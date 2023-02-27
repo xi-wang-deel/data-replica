@@ -805,13 +805,13 @@ models:
 #------------------------------
 
 
-  - name: fact_vitally_objects
+  - name: int_cs_leaderboard
     description: |
       Data Owner: Trevor Pahigian
       
-      This model returns the Vitally-created data for tasks and notes. You can read more about this model on the [Vitally Objects](https://www.notion.so/deel/d9df6073b4324587b1849dd25f5b50cd) Notion page.
+      This model is designed to output the records from the Vitally API needed to create the CS leaderboard. This will provide a record per OBM and CSM assignment, as well as any notes and taks that an OBM or CSM has associated with them. For both CSM and OBM records, we filter to ONLY include where the assignee has either a Customer Success or Onboarding sub_department field in Salesforce.
     columns:
-      - name: fact_vitally_objects_id
+      - name: cs_leaderboard_id
         tests:
           - unique
           - not_null

@@ -1,14 +1,14 @@
 include: "organizations_member.view.lkml"
 
 view: organizations_member {
-  sql_table_name: dbt_zendesk_support.zd_organizations_member ;;
+  sql_table_name: dbt_zendesk_support.zendesk_support_deel__organizations_members ;;
 
   ### Field descriptions source: https://developer.zendesk.com/rest_api/docs/support/organization_memberships
 
   dimension: id {
     primary_key: yes
     type: number
-    sql: ${TABLE}.id ;;
+    sql: ${TABLE}.organization_member_id ;;
     description: "Organization Member ID. Automatically assigned when the membership is created"
   }
 

@@ -141,11 +141,11 @@ first_contracts as (
 
 zd_tickets as (
     select
-       zdt.id,
+       zdt.ticket_id as id,
        zdt.created_at as ticket_created_at,
        dp.profile_id
-    from {{ ref('zd_tickets') }} zdt
-    inner join {{ ref('zd_users') }} zdu on zdu.id = zdt.requester_id
+    from {{ ref('zendesk_support_deel__tickets') }} zdt
+    inner join {{ ref('int_zendesk_support_deel__users') }} zdu on zdu.user_id = zdt.requester_id
     inner join {{ ref('dim_profile') }} dp on dp.email = zdu.email
     where lower(zdt.root_cause_team) = 'onboarding'
 ),

@@ -356,10 +356,9 @@ def get_individual_dev_environment_prefixes():
     fetches a list of prefixes for each user
     that need an individual dev env.
     """
-    target_db = os.getenv("SNOWFLAKE_RAW_DB")
-    sql = f"""
+    sql = """
         select coalesce(env.preferred_db_prefix, u.first_name||left(u.last_name,1)) as prefix
-        from {target_db}.DATA_TEAM.INDIVIDUAL_ENVIRONMENTS as env
+        from RAW.DATA_TEAM.INDIVIDUAL_ENVIRONMENTS as env
         inner join SNOWFLAKE.ACCOUNT_USAGE.USERS as u on u.user_id = env.user_id
     """
     with snowflake_connection() as con:
