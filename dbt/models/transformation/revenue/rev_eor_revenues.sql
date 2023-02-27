@@ -66,7 +66,6 @@ eor_invoices as (
         on hr.invoice_id = inv.invoice_id
     left join {{ ref("stg_deel_mobility__subscriptions") }} as sub
         on sub.contract_oid = c.contract_oid
-        --and management_fee > 0
     left join {{ date_snapshot('invoices_snapshot', 'invoice_id') }} pi
         on pi.reactivated_invoice_id = inv.invoice_id
         and pi.invoice_id != 2022772    -- TODO: #806 Remove this filter -> https://letsdeel.slack.com/archives/C67KH2S7J/p1642081082347700
