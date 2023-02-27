@@ -1,11 +1,8 @@
 {{ config(
-    materialized = "snapshot",
+    materialized = "table",
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = "eor",
     tags = ["health_care", "eor"],
-    unique_key = 'contract_id',
-    strategy = 'check',
-    check_cols = ['contract_id', 'salary', 'salary_effective_at', 'benefit_start_date', 'confirmed_benefit_end_date', 'status', 'health_plan_id', 'health_plan', 'health_provider', 'residential_country_code', 'employee_email'],
 ) }}
 
 select
@@ -56,6 +53,9 @@ select
     ec.salary,
     ec.salary_effective_at,
 
+    -- Dedupe
+    bp.name as benefit_name,
+
     -- Sterling (Canada)
     coalesce(p.residential_province, ec.employment_state) as residential_province,
     p.residential_country as residential_country_code,
@@ -67,6 +67,7 @@ select
     ec.health_allowance,
     ec.health_setting_cover_all,
     ec.health_setting_cover_dependents
+
 from 
     {{ ref('fact_eor_contracts') }} ec
     left join {{ ref('dim_eors') }} eor
@@ -100,4 +101,5 @@ where
     ec.is_fully_countersigned = true
     and is_insurer_list = true
     -- 1 is healthcare, 2 is pension
-    and ben.benefit_id = 1
+    and (ben.benefit_id = 1
+        or ben.benefit_id is null)
