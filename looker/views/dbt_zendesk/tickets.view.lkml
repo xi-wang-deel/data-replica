@@ -3851,21 +3851,24 @@ view: tickets{
   measure: count_responses_resolution_sla {
     group_label: "CX measures"
     label: "Count total responses for resolution SLA "
-    type: count
+    type: sum
+    sql:  ${TABLE}.count_agent_work_time ;;
     drill_fields: [sla_resolution_detail*]
   }
 
   measure: count_responses_first_reply_sla{
     group_label: "CX measures"
     label: "Count total responses for 1st Reply SLA "
-    type: count
+    type: sum
+    sql:  ${TABLE}.count_first_reply_time ;;
     drill_fields: [sla_first_reply_detail*]
   }
 
   measure: count_responses_next_reply_sla {
     group_label: "CX measures"
     label: "Count total responses for Next Reply SLA "
-    type: count
+    type: sum
+    sql:  ${TABLE}.count_next_reply_time ;;
     drill_fields: [sla_next_reply_detail*]
   }
 
