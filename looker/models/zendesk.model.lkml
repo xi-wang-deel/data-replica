@@ -13,13 +13,7 @@ include: "../views/dbt_zendesk/cohere/*.view.lkml"
 ################
 
 explore: daily_alerts {}
-explore: chatloads_30days {}
-explore: chatloads_home_team_percontract {}
-explore: chatloads_monthly {}
-explore: chatloads_payments_peruser {}
-explore: chatloads_per_active_contract {}
 explore: zd_chatloads_per_active {}
-explore: zd_cx_root_cause_aggregation {}
 explore: help_support_fast_lane {}
 explore: zendesk_issue_reporting {}
 explore: chatbot_deflection {}
