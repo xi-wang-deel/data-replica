@@ -40,6 +40,8 @@ eor_invoices as (
     eor.original_eor_management_commission,
     eor_c.has_work_visa,
     eor_c.management_fee_usd as mgmt_fee_from_eor_sow,
+    ifnull(sub.management_fee_amount, 0) as mobility_management_fee,
+    ifnull(sub.management_fee_amount_usd, 0) as mobility_management_fee_usd,
     inv.currency_rates,
     iff(inv.currency_rates['rates'][inv.currency] is null and inv.currency like 'USD%', 1, inv.currency_rates['rates'][inv.currency]::numeric(38,8)) as rate,
     inv.currency_rates['risks'][inv.currency]::numeric(38, 8) as fx_risks,
@@ -62,6 +64,8 @@ eor_invoices as (
         on eor.eor_id = eor_c.eor_id
     left join {{ date_snapshot('hourly_report_snapshot', 'hourly_report_id') }} hr
         on hr.invoice_id = inv.invoice_id
+    left join {{ ref("stg_deel_mobility__subscriptions") }} as sub
+        on sub.contract_oid = c.contract_oid
     left join {{ date_snapshot('invoices_snapshot', 'invoice_id') }} pi
         on pi.reactivated_invoice_id = inv.invoice_id
         and pi.invoice_id != 2022772    -- TODO: #806 Remove this filter -> https://letsdeel.slack.com/archives/C67KH2S7J/p1642081082347700
@@ -69,7 +73,7 @@ eor_invoices as (
         inv.status in ('pending', 'preprocessing', 'processing', 'paid', 'open')
         and inv.type not in ('EOR_DEPOSIT', 'CREDIT_NOTE')
     group by
-        1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26
+        1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28
 ),
 
 eor_conversion as (
@@ -97,6 +101,8 @@ eor_conversion as (
         round(e.management_fee / fx_rate, 2) as management_fee_usd,
         coalesce(e.adjustments, 0) as adjustments,
         coalesce(e.adjustments / fx_rate, 0) as adjustments_usd,
+        coalesce(e.mobility_management_fee, 0) as mobility_management_fee,
+        coalesce(e.mobility_management_fee_usd, 0) as mobility_management_fee_usd,
         coalesce(e.immigration_fees, 0) as imm_fees,
         coalesce(e.immigration_fees / fx_rate, 0) as imm_fees_usd,
         coalesce(e.government_fees, 0) as government_fees,
@@ -163,8 +169,10 @@ select
     mgmt_fee_from_eor_sow,
     adjustments,
     adjustments_usd,
-    iff(has_work_visa and mgmt_fee_from_eor_sow = 899 and management_fee_usd > 300, 300 * fx_rate, 0) as mobility_management_fee,
-    iff(has_work_visa and mgmt_fee_from_eor_sow = 899 and management_fee_usd > 300, 300, 0) as mobility_management_fee_usd,
+    mobility_management_fee,
+    mobility_management_fee_usd,
+    --iff(has_work_visa and mgmt_fee_from_eor_sow = 899 and management_fee_usd > 300, 300 * fx_rate, 0) as mobility_management_fee,
+    --iff(has_work_visa and mgmt_fee_from_eor_sow = 899 and management_fee_usd > 300, 300, 0) as mobility_management_fee_usd,
     imm_fees + mobility_management_fee as immigration_fees,
     imm_fees_usd + mobility_management_fee_usd as immigration_fees_usd,
     imm_fees as immigration_fees_split,
