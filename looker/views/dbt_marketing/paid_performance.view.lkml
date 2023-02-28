@@ -280,6 +280,12 @@ view: paid_performance {
       drill_fields: []
     }
 
+    measure: hr_demo_booked {
+      type: sum
+      sql: ${TABLE}."HR_DEMO_BOOKED" ;;
+      drill_fields: []
+    }
+
     measure: demo_completed {
       type: sum
       sql: ${TABLE}."DEMO_COMPLETED" ;;
@@ -298,6 +304,12 @@ view: paid_performance {
           CASE WHEN
           date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${day_raw})
           THEN ${TABLE}."CONVERTED_TO_OPP" ELSE NULL END ;;
+      drill_fields: []
+    }
+
+    measure: hr_demo_converted_to_opp {
+      type: sum
+      sql: ${TABLE}."HR_DEMO_CONVERTED_TO_OPP" ;;
       drill_fields: []
     }
 
