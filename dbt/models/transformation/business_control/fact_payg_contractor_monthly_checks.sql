@@ -112,7 +112,7 @@ final as (
             when impact < 0
                 and invoice_id is not null then 'Undercharged'
             when impact > 0
-                and invoice_id is not null then 'Undercharged'
+                and invoice_id is not null then 'Overcharged'
             else 'Not charged'
         end as checking_flag
     from base
