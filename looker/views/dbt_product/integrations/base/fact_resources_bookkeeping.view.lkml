@@ -16,6 +16,11 @@ view: fact_resources_bookkeeping {
     sql: CAST(${TABLE}."CREATED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
+  dimension: deel_error_message {
+    type: string
+    sql: ${TABLE}."DEEL_ERROR_MESSAGE" ;;
+  }
+
   dimension: integration_type {
     type: string
     sql: ${TABLE}."INTEGRATION_TYPE" ;;
@@ -31,14 +36,14 @@ view: fact_resources_bookkeeping {
     sql: ${TABLE}."IS_DELETED" ;;
   }
 
-  dimension: is_synced_first {
+  dimension: is_first_sync_failure {
     type: yesno
-    sql: ${TABLE}."IS_SYNCED_FIRST" ;;
+    sql: ${TABLE}."IS_FIRST_SYNC_FAILURE" ;;
   }
 
-  dimension: is_synced_now {
+  dimension: is_synced {
     type: yesno
-    sql: ${TABLE}."IS_SYNCED_NOW" ;;
+    sql: ${TABLE}."IS_SYNCED" ;;
   }
 
   dimension: organization_id {
@@ -54,6 +59,16 @@ view: fact_resources_bookkeeping {
   dimension: resource_id {
     type: number
     sql: ${TABLE}."RESOURCE_ID" ;;
+  }
+
+  dimension: resource_status {
+    type: string
+    sql: ${TABLE}."RESOURCE_STATUS" ;;
+  }
+
+  dimension: provider_error_message {
+    type: string
+    sql: ${TABLE}."PROVIDER_ERROR_MESSAGE" ;;
   }
 
   dimension: resource_type {
