@@ -107,15 +107,12 @@ final as (
             when description ilike '%December%' then 'December'
         end as month_description,
         case
-            when impact = 0 then 'Correct'
-            when impact < 0 then 'Undercharged'
-            when impact is null
-                and saas_fee_contract_amount > 0
-                and charged_saas_fee is null then 'Undercharged'
-            when impact > 0 then 'Overcharged'
-            when impact is null
-                and saas_fee_contract_amount is null
-                and charged_saas_fee > 0 then 'Overcharged'
+            when impact = 0
+                and invoice_id is not null then 'Correct'
+            when impact < 0
+                and invoice_id is not null then 'Undercharged'
+            when impact > 0
+                and invoice_id is not null then 'Overcharged'
             else 'Not charged'
         end as checking_flag
     from base
