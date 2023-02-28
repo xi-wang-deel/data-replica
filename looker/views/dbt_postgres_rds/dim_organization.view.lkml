@@ -462,6 +462,39 @@ view: dim_organization {
     sql: ${TABLE}."COUNT_PAYG_CONTRACTS_ACTIVE" ;;
   }
 
+  ###################
+  # NetX dimensions #
+  ###################
+
+  dimension: organization_payment_terms_id {
+    type: number
+    sql: ${TABLE}."ORGANIZATION_PAYMENT_TERMS_ID" ;;
+  }
+
+  dimension: netx_description {
+    type: string
+    sql: ${TABLE}."NETX_DESCRIPTION";;
+    description: "Description of the payment terms, example Net 30, Net 15."
+  }
+
+  dimension: netx_type {
+    type: string
+    sql: ${TABLE}."NETX_TYPE" ;;
+    description: "To indicate the type of payment terms set,"
+  }
+
+  dimension: netx_days_until_payment_due {
+    type: number
+    sql: ${TABLE}."NETX_DAYS_UNTIL_PAYMENT_DUE" ;;
+    description: "To indicate total days until a client payment becomes due, example having 15 days as a value, means that a client payment will be processed early and the client has 15 days to send the money to Deel."
+  }
+
+  dimension: is_net_payment_terms {
+    type: yesno
+    sql: ${organization_payment_terms_id} is not null ;;
+    description: "True if organization has active Net payment terms."
+  }
+
   measure: count_payg_contracts_active {
     type: sum
     group_label: "Active contracts metrics"

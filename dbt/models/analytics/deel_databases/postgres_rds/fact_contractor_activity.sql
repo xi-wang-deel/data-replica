@@ -75,6 +75,20 @@ active_contractor_contracts_effective as (
     order by 1,2
 ),
 
+contractor_invoices_issued_at as (
+    select
+        date_trunc('day', issued_at) as date,
+        contractor_profile_id as contractor_id,
+        organization_id,
+        count(*) as count_total_invoices_issued_at,
+        sum(case when status in ('processing', 'paid') then 1 else 0 end) as count_total_invoices_issued_at_paid_processing,
+        sum(case when status in ('processing', 'paid') then amount_usd else 0 end) as sum_total_invoices_issued_at_usd_paid_processing
+    from {{ ref('base_invoices') }}
+    where type not in ('REFUND_STATEMENT', 'CREDIT_NOTE')
+    group by 1,2,3
+    order by 1,2
+),
+
 contractor_invoices_paid_at as (
     select
         date_trunc('day', paid_at) as date,
@@ -286,6 +300,10 @@ select
     sfo.sum_mass_pay_invoices_paid_at_usd,
     sfo.count_mass_pay_fx_invoices_paid_at,
     sfo.sum_mass_pay_fx_invoices_paid_at_usd,
+    -- Issued Invoices
+    coalesce(cii.count_total_invoices_issued_at, 0) as count_total_invoices_issued_at,
+    coalesce(cii.count_total_invoices_issued_at_paid_processing, 0) as count_total_invoices_issued_at_paid_processing,
+    coalesce(cii.sum_total_invoices_issued_at_usd_paid_processing, 0) as sum_total_invoices_issued_at_usd_paid_processing,
     -- Advances
     coalesce(aca.count_total_advances_active, 0) as count_total_advances_active,
     coalesce(aca.sum_total_advance_amount_active_usd, 0) as sum_total_advance_amount_active_usd,
@@ -297,3 +315,8 @@ from second_full_outer sfo
         on sfo.day = aca.date
         and sfo.contractor_id = aca.contractor_id
         and ifnull(sfo.organization_id, 0) = ifnull(aca.organization_id, 0)
+    left join contractor_invoices_issued_at cii
+        on sfo.day = cii.date
+        -- the ifnull is a quick fix to JOIN when client_id is NULL (e.g. global_payroll contracts where the client has not signed yet)
+        and sfo.contractor_id = cii.contractor_id
+        and sfo.organization_id = cii.organization_id

@@ -9,7 +9,8 @@
 with clean_logs as (
     select
         parse_json(replace(request, ': None', ': null')) as request,
-        parse_json(replace(response, ': None', ': null')) as response
+        parse_json(replace(response, ': None', ': null')) as response,
+        created_on
     from {{ source('api','raw_datadog_logs') }}
 ),
 
@@ -67,6 +68,7 @@ final as (
         response['resHeaders']['x-response-utc']::timestamp as response_at
 
     from clean_logs
+    qualify row_number() over (partition by request_id order by created_on desc) = 1
 )
 
 select *
