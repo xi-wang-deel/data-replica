@@ -956,6 +956,62 @@ view: fact_invoices {
     sql: ${TABLE}."FIRST_CLIENT_COMPLIANCE_REVIEW_APPROVED_AT" ;;
   }
 
+  ###################
+  # NetX dimensions #
+  ###################
+
+  dimension: organization_payment_terms_id {
+    type: number
+    sql: ${TABLE}."ORGANIZATION_PAYMENT_TERMS_ID" ;;
+  }
+
+  dimension: netx_description {
+    type: string
+    sql: ${TABLE}."NETX_DESCRIPTION";;
+    description: "Description of the payment terms, example Net 30, Net 15."
+  }
+
+  dimension: netx_type {
+    type: string
+    sql: ${TABLE}."NETX_TYPE" ;;
+    description: "To indicate the type of payment terms set,"
+  }
+
+  dimension: netx_days_until_payment_due {
+    type: number
+    sql: ${TABLE}."NETX_DAYS_UNTIL_PAYMENT_DUE" ;;
+    description: "To indicate total days until a client payment becomes due, example having 15 days as a value, means that a client payment will be processed early and the client has 15 days to send the money to Deel."
+  }
+
+  dimension_group: netx_due_date {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      week_of_year,
+      month,
+      quarter,
+      year
+    ]
+    group_label: "Due dates"
+    sql: CAST(${TABLE}."NETX_DUE_DATE" AS TIMESTAMP_NTZ) ;;
+    description: "Due date accounting for the NetX terms."
+  }
+
+  dimension: is_net_payment_terms {
+    type: yesno
+    sql: ${organization_payment_terms_id} is not null ;;
+    description: "True if it has Net payment terms (has organization payment terms ID on the invoice)."
+  }
+
+  dimension: is_netx_paid_late {
+    type:  yesno
+    sql: case when ${money_received_time} is not null then (${netx_due_date_time} < ${money_received_time}) end ;;
+    description: "True if it was paid even accounting for Net payment terms. Only use with Net payment terms invoices."
+  }
+
   ##################################
   # Deel internal fee aggregations
   ##################################
@@ -1429,6 +1485,12 @@ view: fact_invoices {
     drill_fields: [detail*]
   }
 
+  measure: count_on_time_netx_invoices {
+    type: count_distinct
+    sql: case when ${money_received_time} < ${due_date_time} then ${invoice_id} end ;;
+    filters: [is_net_payment_terms: "true", status: "paid"]
+  }
+
   measure: sum_amount {
     type: sum
     sql:  ${amount} ;;
@@ -1454,6 +1516,21 @@ view: fact_invoices {
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
     sql: case when date_part('day', ${issued_raw}) <= date_part('day', current_date()) then ${amount_usd} end;;
     drill_fields: [detail*]
+  }
+
+  measure: sum_amount_usd_on_time_netx_invoices {
+    type: sum
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+    sql: case when ${money_received_time} < ${due_date_time} then ${amount_usd} end ;;
+    filters: [is_net_payment_terms: "true", status: "paid"]
+  }
+
+  measure: average_days_past_due_date {
+    type: average
+    value_format: "0.00"
+    sql:  datediff('day', ${due_date_time}, ${money_received_time}) ;;
+    filters: [is_net_payment_terms: "true", status: "paid"]
+    description: "Average number of days past due date for NetX invoices. It can be negative as well."
   }
 
   measure: average_amount_usd{

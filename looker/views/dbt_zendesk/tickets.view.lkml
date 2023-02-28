@@ -3805,6 +3805,7 @@ view: tickets{
 
   measure: count_resolution_sla_breached {
     group_label: "CX measures"
+    label: "Count tickets with resolution SLA breached"
     type: count
     drill_fields: [breached_at_detail*]
     filters: [is_resolution_sla_breached: "Yes"]
@@ -3812,6 +3813,7 @@ view: tickets{
 
   measure: count_first_reply_sla_breached {
     group_label: "CX measures"
+    label: "Count tickets with 1st Reply SLA breached"
     type: count
     drill_fields: [breached_at_detail*]
     filters: [is_first_reply_sla_breached: "Yes"]
@@ -3819,9 +3821,82 @@ view: tickets{
 
   measure: count_next_reply_sla_breached {
     group_label: "CX measures"
+    label: "Count tickets with Next Reply SLA breached"
     type: count
-    drill_fields: [ticket_detail*]
+    drill_fields: [breached_at_detail*]
     filters: [is_next_reply_sla_breached: "Yes"]
+  }
+
+  measure: count_responses_resolution_sla_breached {
+    group_label: "CX measures"
+    label: "Count responses with resolution SLA breached"
+    type: count
+    drill_fields: [sla_resolution_detail*]
+  }
+
+  measure: count_responses_first_reply_sla_breached {
+    group_label: "CX measures"
+    label: "Count responses with 1st Reply SLA breached"
+    type: count
+    drill_fields: [sla_first_reply_detail*]
+  }
+
+  measure: count_responses_next_reply_sla_breached {
+    group_label: "CX measures"
+    label: "Count responses with Next Reply SLA breached"
+    type: count
+    drill_fields: [sla_next_reply_detail*]
+  }
+
+  measure: count_responses_resolution_sla {
+    group_label: "CX measures"
+    label: "Count total responses for resolution SLA "
+    type: sum
+    sql:  ${TABLE}.count_agent_work_time ;;
+    drill_fields: [sla_resolution_detail*]
+  }
+
+  measure: count_responses_first_reply_sla{
+    group_label: "CX measures"
+    label: "Count total responses for 1st Reply SLA "
+    type: sum
+    sql:  ${TABLE}.count_first_reply_time ;;
+    drill_fields: [sla_first_reply_detail*]
+  }
+
+  measure: count_responses_next_reply_sla {
+    group_label: "CX measures"
+    label: "Count total responses for Next Reply SLA "
+    type: sum
+    sql:  ${TABLE}.count_next_reply_time ;;
+    drill_fields: [sla_next_reply_detail*]
+  }
+
+  measure: pct_resolution_sla_responses_breached {
+    group_label: "CX measures"
+    label: " % SLA Resolution Responses Breached"
+    value_format: "0.00\%"
+    type: number
+    sql: 1.00 * ${count_responses_resolution_sla_breached}/nullif(${count_responses_resolution_sla},0) * 100 ;;
+    drill_fields: [sla_resolution_detail*]
+  }
+
+  measure: pct_first_reply_sla_responses_breached {
+    group_label: "CX measures"
+    label: " % SLA 1st Reply Responses Breached"
+    value_format: "0.00\%"
+    type: number
+    sql: 1.00 * ${count_responses_first_reply_sla_breached}/nullif(${count_responses_first_reply_sla},0) * 100 ;;
+    drill_fields: [sla_first_reply_detail*]
+  }
+
+  measure: pct_next_reply_sla_responses_breached {
+    group_label: "CX measures"
+    label: " % SLA Next Reply Responses Breached"
+    value_format: "0.00\%"
+    type: number
+    sql: 1.00 * ${count_responses_next_reply_sla_breached}/nullif(${count_responses_next_reply_sla},0) * 100 ;;
+    drill_fields: [sla_next_reply_detail*]
   }
 
   measure: count_inbound {
@@ -5172,6 +5247,18 @@ view: tickets{
 
   set: breached_at_detail {
     fields: [ticket_link , created_date, status, via_channel, requester.name, subject, assignee.name, groups.name, first_reply_time_breached_at_time, resolution_time_breached_at_time ]
+  }
+
+  set: sla_resolution_detail {
+    fields: [ticket_link , created_date, status, via_channel, requester.name, count_responses_resolution_sla, count_responses_resolution_sla_breached, pct_resolution_sla_responses_breached ]
+  }
+
+  set: sla_first_reply_detail {
+    fields: [ticket_link , created_date, status, via_channel, requester.name, count_responses_first_reply_sla, count_responses_first_reply_sla_breached, pct_first_reply_sla_responses_breached ]
+  }
+
+  set: sla_next_reply_detail {
+    fields: [ticket_link , created_date, status, via_channel, requester.name, count_responses_next_reply_sla, count_responses_next_reply_sla_breached, pct_next_reply_sla_responses_breached ]
   }
 
   # Customize: Configure your ticket priority settings

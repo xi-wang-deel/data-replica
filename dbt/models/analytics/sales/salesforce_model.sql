@@ -10,10 +10,7 @@ with op_line_item as (
     select
         opportunity_id,
         product_code,
-        sum(line_item_mrr_expected) as line_item_mrr_expected,
-        sum(case
-                when product_code = 'DHR' then line_item_mrr_expected
-            end) as hr_mrr_expected
+        sum(line_item_mrr_expected) as line_item_mrr_expected
     from {{ ref('active_salesforce_opportunities_line_item') }}
     group by 1,2
 ),
@@ -160,7 +157,7 @@ select
     o.client_first_payment_date,
     o.amount,
     oli.line_item_mrr_expected as total_sf_mrr_expected,
-    oli.hr_mrr_expected as total_hr_mrr_expected,
+    oli.product_code,
     -- OPPORTUNITY TEAM MEMBER SECTION
     coalesce(otm.team_member_name, ppm.partnership_manager) as opportunity_partnership_manager,
     -- ACCOUNTS SECTION

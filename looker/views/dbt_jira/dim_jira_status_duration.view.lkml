@@ -114,6 +114,27 @@ view: dim_jira_status_duration {
     value_format_name: duration_hours
   }
 
+  dimension: total_hours_as_in_review {
+    type: number
+    group_label: "Time on status - hours"
+    sql: coalesce(${TABLE}."TOTAL_HOURS_AS_IN_REVIEW",0) ;;
+    value_format_name: duration_hours
+  }
+
+  dimension: total_hours_as_pending_merge {
+    type: number
+    group_label: "Time on status - hours"
+    sql: coalesce(${TABLE}."TOTAL_HOURS_AS_PENDING_MERGE",0) ;;
+    value_format_name: duration_hours
+  }
+
+  dimension: total_hours_as_ready_to_deploy {
+    type: number
+    group_label: "Time on status - hours"
+    sql: coalesce(${TABLE}."TOTAL_HOURS_AS_READY_TO_DEPLOY",0) ;;
+    value_format_name: duration_hours
+  }
+
 
   # Business hours (weekends excluded)
 
@@ -220,6 +241,27 @@ view: dim_jira_status_duration {
     type: number
     group_label: "Time on status - business hours"
     sql: coalesce(${TABLE}."TOTAL_BUSINESS_HOURS_AS_PENDING_REQUESTOR",0) ;;
+    value_format_name: duration_hours
+  }
+
+  dimension: total_business_hours_as_in_review {
+    type: number
+    group_label: "Time on status - business hours"
+    sql: coalesce(${TABLE}."TOTAL_BUSINESS_HOURS_AS_IN_REVIEW",0) ;;
+    value_format_name: duration_hours
+  }
+
+  dimension: total_business_hours_as_pending_merge {
+    type: number
+    group_label: "Time on status - business hours"
+    sql: coalesce(${TABLE}."TOTAL_BUSINESS_HOURS_AS_PENDING_MERGE",0) ;;
+    value_format_name: duration_hours
+  }
+
+  dimension: total_business_hours_as_ready_to_deploy {
+    type: number
+    group_label: "Time on status - business hours"
+    sql: coalesce(${TABLE}."TOTAL_BUSINESS_HOURS_AS_READY_TO_DEPLOY",0) ;;
     value_format_name: duration_hours
   }
 
