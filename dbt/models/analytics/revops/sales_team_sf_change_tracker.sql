@@ -51,7 +51,7 @@ final as (
             when cs.team_c != ps.team_c then ps.team_c
             when cs.sales_lead_c != ps.sales_lead_c then ps.sales_lead_c
         end as previous_value,
-                case
+        case
             when cs.team_c != ps.team_c then cs.team_c
             when cs.sales_lead_c != ps.sales_lead_c then cs.sales_lead_c
         end as new_value,
