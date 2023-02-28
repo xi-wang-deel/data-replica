@@ -89,6 +89,20 @@ view: contractor_activity {
     hidden: yes
   }
 
+  dimension: count_total_invoices_issued_at {
+    type: number
+    sql: ${TABLE}."COUNT_TOTAL_INVOICES_ISSUED_AT" ;;
+  }
+
+  dimension: count_total_invoices_issued_at_paid_processing {
+    type: number
+    sql: ${TABLE}."COUNT_TOTAL_INVOICES_ISSUED_AT_PAID_PROCESSING" ;;
+  }
+
+  dimension: sum_total_invoices_issued_at_usd_paid_processing {
+    type: number
+    sql: ${TABLE}."COUNT_TOTAL_INVOICES_ISSUED_AT_USD_PAID_PROCESSING" ;;
+  }
 
   dimension: count_total_invoices_paid_at {
     type: number
