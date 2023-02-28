@@ -388,6 +388,14 @@ has_invoices_w_mobility_revenue as (
     from
         {{ ref('fact_eor_revenues') }}
     where mobility_revenue_usd > '0'
+),
+
+has_invoices_w_mobility_mgmt_fee as (
+    select
+        distinct contract_id
+    from
+        {{ ref('fact_eor_revenues') }}
+    where mobility_management_fee_usd > '0'
 )
 
 select
@@ -495,6 +503,10 @@ select
         when himr.contract_id is not null then true
         else false
     end as has_mobility_revenue,
+    case
+        when himmf.contract_id is not null then true
+        else false
+    end as has_mobility_management_fee,
 
     -- Termination related fields
     t.termination_requested_at,
@@ -625,3 +637,5 @@ from
         on t.eor_contract_id = ec.eor_contract_id
     left join has_invoices_w_mobility_revenue himr
         on himr.contract_id = ec.contract_id
+    left join has_invoices_w_mobility_mgmt_fee himmf
+        on himmf.contract_id = ec.contract_id
