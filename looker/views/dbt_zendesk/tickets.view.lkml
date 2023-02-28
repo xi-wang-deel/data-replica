@@ -4012,6 +4012,7 @@ view: tickets{
   measure: median_minutes_to_solve_escalated {
     type: median
     sql:  ${minutes_to_solve} ;;
+    group_label: "Time to Solve"
     value_format_name: decimal_2
     filters: [is_solved: "Yes", is_escalated_by_cx: "Yes"]
     drill_fields: [response_detail*]
@@ -4020,7 +4021,158 @@ view: tickets{
   measure: median_minutes_to_solve_not_escalated {
     type: median
     sql:  ${minutes_to_solve} ;;
+    group_label: "Time to Solve"
     value_format_name: decimal_2
+    filters: [is_solved: "Yes", is_escalated_by_cx: "No"]
+    drill_fields: [response_detail*]
+  }
+
+  measure: minutes_to_solve_p10 {
+    type: percentile
+    percentile: 10
+    label: "Minutes to Solve p10"
+    group_label: "Time to Solve"
+    sql: ${minutes_to_solve};;
+    filters: [is_solved: "Yes"]
+    drill_fields: [response_detail*]
+  }
+
+  measure: minutes_to_solve_p25 {
+    type: percentile
+    percentile: 25
+    label: "Minutes to Solve p25"
+    group_label: "Time to Solve"
+    sql: ${minutes_to_solve};;
+    filters: [is_solved: "Yes"]
+    drill_fields: [response_detail*]
+  }
+
+  measure: minutes_to_solve_p50 {
+    type: percentile
+    percentile: 50
+    label: "Minutes to Solve p50 (median)"
+    group_label: "Time to Solve"
+    sql: ${minutes_to_solve};;
+    filters: [is_solved: "Yes"]
+    drill_fields: [response_detail*]
+  }
+
+  measure: minutes_to_solve_p75 {
+    type: percentile
+    percentile: 75
+    label: "Minutes to Solve p75"
+    group_label: "Time to Solve"
+    sql: ${minutes_to_solve};;
+    filters: [is_solved: "Yes"]
+    drill_fields: [response_detail*]
+  }
+
+  measure: minutes_to_solve_p90 {
+    type: percentile
+    percentile: 90
+    label: "Minutes to Solve p90"
+    group_label: "Time to Solve"
+    sql: ${minutes_to_solve};;
+    filters: [is_solved: "Yes"]
+    drill_fields: [response_detail*]
+  }
+
+  measure: minutes_to_solve_escalated_p10 {
+    type: percentile
+    percentile: 10
+    label: "Minutes to Solve Escalated p10"
+    group_label: "Time to Solve"
+    sql: ${minutes_to_solve};;
+    filters: [is_solved: "Yes", is_escalated_by_cx: "Yes"]
+    drill_fields: [response_detail*]
+  }
+
+  measure: minutes_to_solve_escalated_p25 {
+    type: percentile
+    percentile: 25
+    label: "Minutes to Solve Escalated p25"
+    group_label: "Time to Solve"
+    sql: ${minutes_to_solve};;
+    filters: [is_solved: "Yes", is_escalated_by_cx: "Yes"]
+    drill_fields: [response_detail*]
+  }
+
+  measure: minutes_to_solve_escalated_p50 {
+    type: percentile
+    percentile: 50
+    label: "Minutes to Solve Escalated p50 (median)"
+    group_label: "Time to Solve"
+    sql: ${minutes_to_solve};;
+    filters: [is_solved: "Yes", is_escalated_by_cx: "Yes"]
+    drill_fields: [response_detail*]
+  }
+
+  measure: minutes_to_solve_escalated_p75 {
+    type: percentile
+    percentile: 75
+    label: "Minutes to Solve Escalated p75"
+    group_label: "Time to Solve"
+    sql: ${minutes_to_solve};;
+    filters: [is_solved: "Yes", is_escalated_by_cx: "Yes"]
+    drill_fields: [response_detail*]
+  }
+
+  measure: minutes_to_solve_escalated_p90 {
+    type: percentile
+    percentile: 90
+    label: "Minutes to Solve Escalated p90"
+    group_label: "Time to Solve"
+    sql: ${minutes_to_solve};;
+    filters: [is_solved: "Yes", is_escalated_by_cx: "Yes"]
+    drill_fields: [response_detail*]
+  }
+
+  measure: minutes_to_solve_not_escalated_p10 {
+    type: percentile
+    percentile: 10
+    label: "Minutes to Solve Not Escalated p10"
+    group_label: "Time to Solve"
+    sql: ${minutes_to_solve};;
+    filters: [is_solved: "Yes", is_escalated_by_cx: "No"]
+    drill_fields: [response_detail*]
+  }
+
+  measure: minutes_to_solve_not_escalated_p25 {
+    type: percentile
+    percentile: 25
+    label: "Minutes to Solve Not Escalated p25"
+    group_label: "Time to Solve"
+    sql: ${minutes_to_solve};;
+    filters: [is_solved: "Yes", is_escalated_by_cx: "No"]
+    drill_fields: [response_detail*]
+  }
+
+  measure: minutes_to_solve_not_escalated_p50 {
+    type: percentile
+    percentile: 50
+    label: "Minutes to Solve Not Escalated p50 (median)"
+    group_label: "Time to Solve"
+    sql: ${minutes_to_solve};;
+    filters: [is_solved: "Yes", is_escalated_by_cx: "No"]
+    drill_fields: [response_detail*]
+  }
+
+  measure: minutes_to_solve_not_escalated_p75 {
+    type: percentile
+    percentile: 75
+    label: "Minutes to Solve Not Escalated p75"
+    group_label: "Time to Solve"
+    sql: ${minutes_to_solve};;
+    filters: [is_solved: "Yes", is_escalated_by_cx: "No"]
+    drill_fields: [response_detail*]
+  }
+
+  measure: minutes_to_solve_not_escalated_p90 {
+    type: percentile
+    percentile: 90
+    label: "Minutes to Solve Not Escalated p90"
+    group_label: "Time to Solve"
+    sql: ${minutes_to_solve};;
     filters: [is_solved: "Yes", is_escalated_by_cx: "No"]
     drill_fields: [response_detail*]
   }
