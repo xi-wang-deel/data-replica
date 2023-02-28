@@ -237,7 +237,7 @@ select
     iff(sp2.support_user_id is not null, 'Yes', null) as is_agent_support_l1_group,
     --iff(ca.new_status = 'reopened' and ca.reopened_by = 'end_user' and uc.user_comment_time is null, null, ca.new_status) as new_status,
     case
-        when ca.new_status = 'reopened' and ca.reopened_by = 'end_user' and uc.user_comment_time is null then null
+        when ca.new_status = 'reopened' and ca.reopened_by = 'end_user' and uc.user_comment_time is null or group_assigned ilike '%CSM%' then null
         else ca.new_status
     end as new_status,
     ca.previous_status,
