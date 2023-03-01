@@ -126,7 +126,7 @@ having ct > 0
 select
     ec.eor_contract_id, 
     es.eor_sow_id as active_eor_sow_id,
-    ec.contract_id, 
+    ec.contract_id,
     ec.employee_contract_id, 
     ec.employee_profile_id, 
     ec.health_plan_id,
@@ -211,7 +211,8 @@ select
     ec.health_allowance_realized,
     ec.health_insurance_amount_realized,
     ec.health_insurance_last_ingest_at,
-    ec.has_work_visa, 
+    ec.has_work_visa,
+    coalesce(sub.contract_oid is not null, false) as has_mobility_management_fee,
     ec.quote,
     coalesce(
         case
@@ -279,7 +280,9 @@ from
     left join {{ active_snapshot('contract_snapshot') }} c
         on c.contract_id = ec.contract_id 
     left join {{ active_snapshot('contract_snapshot') }} empc
-        on empc.contract_id = ec.employee_contract_id 
+        on empc.contract_id = ec.employee_contract_id
+    left join {{ ref("stg_deel_mobility__subscriptions") }} as sub
+        on sub.contract_oid = c.contract_oid
     left join {{ ref('base_profile') }} con
         on con.profile_id = c.contractor_profile_id
     left join {{ ref('base_profile') }} emp
