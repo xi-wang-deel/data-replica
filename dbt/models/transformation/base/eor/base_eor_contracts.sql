@@ -212,7 +212,7 @@ select
     ec.health_insurance_amount_realized,
     ec.health_insurance_last_ingest_at,
     ec.has_work_visa,
-    coalesce(sub.contract_oid is not null, false) as has_mobility_management_fee,
+    coalesce(sub.contract_oid is not null, false) as has_mobility_management_fee_subscription,
     ec.quote,
     coalesce(
         case
