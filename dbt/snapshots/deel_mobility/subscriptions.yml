@@ -5,7 +5,7 @@ snapshots:
     description: |
       Data Owner: Elijah Evans
 
-      DEV Owner: Elijah Evans
+      DEV Owner: Rushan Xhaja
 
       This snapshot is for tracking historical logs from our deel_mobility.subscriptions data source in PostgreSQL.
 
