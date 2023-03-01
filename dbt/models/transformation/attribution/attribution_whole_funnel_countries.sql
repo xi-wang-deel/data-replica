@@ -11,7 +11,7 @@ with unioned as (
         channel_group,
         channel,
         campaign,
-        'not-available' as company_size,
+        null as company_size,
         sum(weight) as occurences,
         'attribution_uniques' as category
     from {{ ref('attribution_uniques') }}
@@ -23,7 +23,7 @@ with unioned as (
         channel_group,
         channel,
         campaign,
-        coalesce(company_size, 'not-available') as company_size,
+        company_size,
         sum(weight) as occurences,
         'attribution_object_created' as category
     from {{ ref('attribution_object_created') }}
@@ -35,7 +35,7 @@ with unioned as (
         channel_group,
         channel,
         campaign,
-        coalesce(company_size, 'not-available') as company_size,
+        company_size,
         sum(weight) as occurences,
         'attribution_demo_booked' as category
     from {{ ref('attribution_demo_booked') }}
@@ -47,7 +47,7 @@ with unioned as (
         channel_group,
         channel,
         campaign,
-        coalesce(company_size, 'not-available') as company_size,
+        company_size,
         sum(weight) as occurences,
         'attribution_demo_completed' as category
     from {{ ref('attribution_demo_completed') }}
@@ -59,7 +59,7 @@ with unioned as (
         channel_group,
         channel,
         campaign,
-        coalesce(company_size, 'not-available') as company_size,
+        company_size,
         sum(weight) as occurences,
         'attribution_converted_to_opp' as category
     from {{ ref('attribution_converted_to_opp') }}
@@ -71,7 +71,7 @@ with unioned as (
         channel_group,
         channel,
         campaign,
-        coalesce(company_size, 'not-available') as company_size,
+        company_size,
         sum(weight) as occurences,
         'attribution_opp_closed_won' as category
     from {{ ref('attribution_opp_closed_won') }}
@@ -83,7 +83,7 @@ with unioned as (
         channel_group,
         channel,
         campaign,
-        coalesce(company_size, 'not-available') as company_size,
+        company_size,
         sum(weight) as occurences,
         'attribution_revenue' as category
     from {{ ref('attribution_revenue') }}

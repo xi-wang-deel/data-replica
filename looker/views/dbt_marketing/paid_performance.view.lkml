@@ -32,16 +32,6 @@ view: paid_performance {
       sql: iff(${TABLE}."DAYS_SINCE_LATEST_SPEND" is not null, true, false);;
     }
 
-    dimension: company_size {
-      type: string
-      sql: ${TABLE}."COMPANY_SIZE" ;;
-    }
-
-    dimension: has_hr_demo {
-      type: string
-      sql: ${TABLE}."HAS_HR_DEMO" ;;
-    }
-
     dimension: campaign {
       type: string
       sql: ${TABLE}."CAMPAIGN" ;;
@@ -290,6 +280,12 @@ view: paid_performance {
       drill_fields: []
     }
 
+    measure: hr_demo_booked {
+      type: sum
+      sql: ${TABLE}."HR_DEMO_BOOKED" ;;
+      drill_fields: []
+    }
+
     measure: demo_completed {
       type: sum
       sql: ${TABLE}."DEMO_COMPLETED" ;;
@@ -308,6 +304,12 @@ view: paid_performance {
           CASE WHEN
           date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${day_raw})
           THEN ${TABLE}."CONVERTED_TO_OPP" ELSE NULL END ;;
+      drill_fields: []
+    }
+
+    measure: hr_demo_converted_to_opp {
+      type: sum
+      sql: ${TABLE}."HR_DEMO_CONVERTED_TO_OPP" ;;
       drill_fields: []
     }
 

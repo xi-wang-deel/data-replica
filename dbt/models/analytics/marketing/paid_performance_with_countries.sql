@@ -12,7 +12,6 @@ with final_heap_model as (
         channel_group,
         channel,
         campaign,
-        company_size,
         sum(case when category = 'attribution_uniques' then occurences end) as attribution_uniques,
         sum(case when category = 'attribution_object_created' then occurences end) as attribution_object_created,
         sum(case when category = 'attribution_demo_booked' then occurences end) as attribution_demo_booked,
@@ -25,7 +24,7 @@ with final_heap_model as (
     where
         period >= '2021-06-01'
         and channel_group not in ('other', 'nonpaid', 'internal_deel_testing', 'organic')
-    group by 1,2,3,4,5,6)
+    group by 1,2,3,4,5)
     union
     (select distinct
         day as period,
@@ -33,7 +32,6 @@ with final_heap_model as (
         channel_group,
         channel,
         campaign_name as campaign,
-        null as company_size,
         0 as attribution_uniques,
         0 as attribution_object_created,
         0 as attribution_demo_booked,
@@ -52,7 +50,6 @@ with final_heap_model as (
         channel_group,
         channel,
         campaign_name as campaign,
-        null as company_size,
         0 as attribution_uniques,
         0 as attribution_object_created,
         0 as attribution_demo_booked,
@@ -66,9 +63,7 @@ with final_heap_model as (
 ),
 
 all_platform_data_other as (
-    select
-        *,
-        'not-available' as company_size
+    select *
     from --transformation.dbt_attribution.stg_paid_campaign_day_country_aggr
         {{ ref('stg_paid_campaign_day_country_aggr') }}
     where day >= '2021-06-01'
@@ -78,7 +73,6 @@ final_table_base as (
 select
     coalesce(a.day, fhm.period)::date as day,
     coalesce(a.country, fhm.country) as country,
-    coalesce(fhm.company_size, a.company_size) as company_size,
     coalesce(a.channel_group, fhm.channel_group) as channel_group,
     coalesce(a.channel, fhm.channel) as channel,
     coalesce(a.campaign_name, fhm.campaign,'campaign_not_available') as campaign,
@@ -98,14 +92,12 @@ from
         on a.day::date = fhm.period::date
         and a.campaign_name = fhm.campaign
         and a.country = fhm.country
-        and a.company_size = fhm.company_size
 )
 
 select
-    {{ dbt_utils.surrogate_key(['f.day', 'f.country', 'f.company_size', 'f.channel', 'f.campaign', 'campaign_type', 'ad_type', 'campaign_region', 'tier']) }} as pk,
+    {{ dbt_utils.surrogate_key(['f.day', 'f.country', 'f.channel', 'f.campaign', 'campaign_type', 'ad_type', 'campaign_region', 'tier']) }} as pk,
     f.day,
     f.country,
-    f.company_size,
     f.channel_group,
     f.channel,
     f.campaign,
@@ -138,4 +130,4 @@ left join --raw.google_sheets.dim_region_tiers rt
     {{ source('google_sheets','dim_region_tiers') }} as rt
     on c.name = rt.country_name
     and c.deel_region = rt.deel_region
-group by 1,2,3,4,5,6,7,8,9,10,11,12
+group by 1,2,3,4,5,6,7,8,9,10,11
