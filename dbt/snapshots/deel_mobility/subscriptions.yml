@@ -17,3 +17,27 @@ snapshots:
           - unique:
               where: "dbt_valid_to is null"
           - not_null
+
+      - name: profile_id
+        description: |
+          {{ doc("deel_mobility_subscriptions__profile_id") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("deel_mobility_subscriptions__contract_id") }}
+
+      - name: management_fee
+        description: |
+          {{ doc("deel_mobility_subscriptions__management_fee") }}
+
+      - name: management_fee_local_currency
+        description: |
+          {{ doc("deel_mobility_subscriptions__management_fee_local_currency") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_mobility_subscriptions__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_mobility_subscriptions__updated_at") }}
