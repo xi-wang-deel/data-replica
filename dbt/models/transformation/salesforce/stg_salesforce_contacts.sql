@@ -32,6 +32,8 @@ select
 
     -- Booleans
     no_show_cp_c as is_no_show,
+    do_not_contact_c as is_do_not_contact,
+    has_opted_out_of_email,
 
     -- Timestamps
     created_date as created_at,
