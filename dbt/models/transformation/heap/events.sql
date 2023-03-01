@@ -86,7 +86,8 @@ select
     variant as parameter_variant,
     experiment as parameter_experiment,
     source as parameter_source,
-    product as parameter_product
+    product as parameter_product,
+    step_name as parameter_step_name
 from
     {{ source('heap', 'interaction') }}
 {% if is_incremental() %}
