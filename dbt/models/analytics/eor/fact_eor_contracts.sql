@@ -506,7 +506,8 @@ select
     case
         when himmf.contract_id is not null then true
         else false
-    end as has_mobility_management_fee,
+    end as has_mobility_management_fee_revenue,
+    ec.has_mobility_management_fee_subscription,
 
     -- Termination related fields
     t.termination_requested_at,
