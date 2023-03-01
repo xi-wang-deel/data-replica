@@ -156,8 +156,6 @@ explore: heap_website_sessions {
   }
 }
 
-explore: clients_for_case_studies {}
-
 explore: search_keywords {}
 
 explore: hubspot_email_campaigns {}

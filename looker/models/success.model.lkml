@@ -13,8 +13,6 @@ include: "../views/dbt_product/integrations/*/*.view.lkml"
 #---EXPLORES---#
 ################
 
-explore: client_onboarding_and_feature_usage_funnel {}
-
 explore: churn_and_retention {
   view_label: "Churn Metrics"
   join: dim_organization {
