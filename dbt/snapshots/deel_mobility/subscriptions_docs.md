@@ -2,7 +2,7 @@
 Mobility subscription id
 {% enddocs %}
 
-{% docs deel_mobility_subscriptions__id %}
+{% docs deel_mobility_subscriptions__profile_id %}
 Profile id related to the Deel profile object
 {% enddocs %}
 
