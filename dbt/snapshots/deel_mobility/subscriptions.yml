@@ -1,9 +1,9 @@
 version: 2
 
 snapshots:
-  - name: deel_mobility_subscriptions_snapshot
+  - name: deel_mobility__subscriptions_snapshot
     description: |
-      Data Owner: 
+      Data Owner: Elijah Evans
 
       DEV Owner: Elijah Evans
 

@@ -1,4 +1,4 @@
-{% snapshot deel_mobility_subscriptions_snapshot %}
+{% snapshot deel_mobility__subscriptions_snapshot %}
 
 {{
   config(
