@@ -9,7 +9,7 @@
 select
 
     -- IDs
-    invoice_id,
+    i.invoice_id,
     i.customer_id,
     i.payment_intent_id,
     i.subscription_id,
