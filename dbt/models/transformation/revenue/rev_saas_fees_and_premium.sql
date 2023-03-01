@@ -58,8 +58,9 @@ fees as (
         and inv.created_at < '2020-08-01'
         and (inv.is_paid = true
             or (inv.status = 'processing'
-            and inv.paid_at is not null)
-            or (inv.processed_at is not null))
+                and inv.paid_at is not null)
+            or (inv.processed_at is not null)
+            or (inv.status = 'pending'))
         and inv.contract_id in (-207, -208)
 
     union all
@@ -107,8 +108,9 @@ fees as (
         and tr.transaction_type = 'pay_out'
         and ((inv.is_paid = true)
                 or (inv.status = 'processing'
-                and inv.paid_at is not null)
-                or (inv.processed_at is not null))
+                    and inv.paid_at is not null)
+                or (inv.processed_at is not null)
+                or (inv.status = 'pending'))
         and inv.contract_id in (-207)
         and inv.contractor_profile_id = -100
 
@@ -158,8 +160,9 @@ fees as (
         and tr.transaction_type = 'pay_out'
         and ((inv.is_paid = true)
             or (inv.status = 'processing'
-            and inv.paid_at is not null)
-            or (inv.processed_at is not null))
+                and inv.paid_at is not null)
+            or (inv.processed_at is not null)
+            or (inv.status = 'pending'))
         and inv.contract_id in (-208, -221)
         and inv.contractor_profile_id = -100
 )
