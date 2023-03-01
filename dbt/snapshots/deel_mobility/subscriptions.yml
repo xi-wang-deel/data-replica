@@ -1,0 +1,19 @@
+version: 2
+
+snapshots:
+  - name: deel_mobility_subscriptions_snapshot
+    description: |
+      Data Owner: 
+
+      DEV Owner: Elijah Evans
+
+      This snapshot is for tracking historical logs from our deel_mobility.subscriptions data source in PostgreSQL.
+
+    columns:
+      - name: id
+        description: |
+          {{ doc("deel_mobility_subscriptions__id") }}
+        tests:
+          - unique:
+              where: "dbt_valid_to is null"
+          - not_null
