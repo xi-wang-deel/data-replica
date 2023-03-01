@@ -1,0 +1,43 @@
+version: 2
+
+snapshots:
+  - name: deel_mobility__subscriptions_snapshot
+    description: |
+      Data Owner: Elijah Evans
+
+      DEV Owner: Rushan Xhaja
+
+      This snapshot is for tracking historical logs from our deel_mobility.subscriptions data source in PostgreSQL.
+
+    columns:
+      - name: id
+        description: |
+          {{ doc("deel_mobility_subscriptions__id") }}
+        tests:
+          - unique:
+              where: "dbt_valid_to is null"
+          - not_null
+
+      - name: profile_id
+        description: |
+          {{ doc("deel_mobility_subscriptions__profile_id") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("deel_mobility_subscriptions__contract_id") }}
+
+      - name: management_fee
+        description: |
+          {{ doc("deel_mobility_subscriptions__management_fee") }}
+
+      - name: management_fee_local_currency
+        description: |
+          {{ doc("deel_mobility_subscriptions__management_fee_local_currency") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_mobility_subscriptions__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_mobility_subscriptions__updated_at") }}
