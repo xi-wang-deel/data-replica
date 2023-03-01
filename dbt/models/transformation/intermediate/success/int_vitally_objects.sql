@@ -40,7 +40,7 @@ tasks_and_notes_union as (
         tags
     from tasks
 
-    union all -- union the tasks and notes into a single source
+    union all -- union the tasks and notes into a single source.
 
     select
         note_id as vitally_object_id,
