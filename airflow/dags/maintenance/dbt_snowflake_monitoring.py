@@ -1,0 +1,32 @@
+import datetime
+from airflow import DAG
+from airflow.operators.bash import BashOperator
+from dbt_utils import DBT_CONFIG
+from slack_utils import slack_alert
+
+
+default_args = {
+    "depends_on_past": False,
+    "wait_for_downstream": False,
+    "start_date": datetime.datetime(2023, 2, 28),
+    "on_failure_callback": slack_alert,
+    "retries": 0,
+    "retry_delay": datetime.timedelta(minutes=1),
+}
+
+dag = DAG(
+    dag_id="dbt_snowflake_monitoring",
+    schedule_interval="0 1 * * *",
+    tags=["monitoring"],
+    default_args=default_args,
+    description="Runs dbt_snowflake_monitoring package models",
+    max_active_runs=1,
+    catchup=False,
+)
+
+dbt_build = BashOperator(
+    dag=dag,
+    task_id="build_dbt_snowflake_monitoring",
+    bash_command=f"dbt --use-experimental-parser --no-write-json build -s "
+    f"package:dbt_snowflake_monitoring {DBT_CONFIG}",
+)
