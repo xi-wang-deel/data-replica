@@ -498,6 +498,7 @@ select
     ec.severance_accrual_status,
     ec.severance_accrual_paid_months,
     ec.severance_accrual_total_months,
+
     -- Mobility Fields
     case
         when himr.contract_id is not null then true
