@@ -1,6 +1,6 @@
 view: sorted_subscription_item {
   sql_table_name: "DBT_STRIPE_SORTED"."SORTED_SUBSCRIPTION_ITEM"
-    ;;
+  ;;
 
   dimension: billing_thresholds_amount_gte {
     type: number
@@ -12,7 +12,7 @@ view: sorted_subscription_item {
     sql: ${TABLE}."BILLING_THRESHOLDS_RESET_BILLING_CYCLE_ANCHOR" ;;
   }
 
-  dimension_group: created {
+  dimension_group: created_at {
     type: time
     timeframes: [
       raw,
@@ -23,7 +23,7 @@ view: sorted_subscription_item {
       quarter,
       year
     ]
-    sql: ${TABLE}.CAST(${TABLE}."CREATED_AT" AS TIMESTAMP_NTZ) ;;
+    sql: CAST(${TABLE}."CREATED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
   dimension: metadata {

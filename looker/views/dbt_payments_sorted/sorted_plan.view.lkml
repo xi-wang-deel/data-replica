@@ -1,6 +1,6 @@
 view: sorted_plan {
   sql_table_name: "DBT_STRIPE_SORTED"."SORTED_PLAN"
-    ;;
+  ;;
 
   dimension: active {
     type: yesno
@@ -22,7 +22,7 @@ view: sorted_plan {
     sql: ${TABLE}."BILLING_SCHEME" ;;
   }
 
-  dimension_group: created {
+  dimension_group: created_at {
     type: time
     timeframes: [
       raw,
@@ -33,7 +33,7 @@ view: sorted_plan {
       quarter,
       year
     ]
-    sql: ${TABLE}.CAST(${TABLE}."CREATED_AT" AS TIMESTAMP_NTZ) ;;
+    sql: CAST(${TABLE}."CREATED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
   dimension: currency {
