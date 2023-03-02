@@ -46,6 +46,13 @@ explore: legalpad_visa_cases {
     sql_on: ${legalpad_visa_cases.primary_product_type} = ${legalpad_salesforce_pricebook.product_2_id} ;;
   }
 
+  join: legalpad_salesforce_model {
+    from: legalpad_salesforce_model
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${legalpad_visa_cases.opportunity_id} = ${legalpad_salesforce_model.opportunity_id} ;;
+  }
+
 }
 
 explore: deel_customer_h1_b_activity {
