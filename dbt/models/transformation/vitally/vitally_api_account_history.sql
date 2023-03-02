@@ -3,6 +3,7 @@
     schema = 'vitally',
     tags = ['vitally', 'vitally_api'],
     unique_key = 'organization_key',
+    full_refresh = false
 ) }}
 
 select
