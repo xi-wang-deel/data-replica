@@ -55,8 +55,8 @@ select
     due_date,
     issued_at,
     paid_at,
-    ((status in ('paid', 'processing') and paid_at is not null)
-        or processed_at is not null) as is_paid, -- single field for PAID invoice logic
+    (status in ('paid', 'processing')
+         and (paid_at is not null or processed_at is not null)) as is_paid, -- single field for PAID invoice logic
     released_by_date,
     beneficiary_details,
     money_received_at,

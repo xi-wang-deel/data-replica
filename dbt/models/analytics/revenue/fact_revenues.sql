@@ -25,6 +25,7 @@ with base as (
         r.profile_created_date,
         round(r.revenue_in_local_currency, 2) as revenue_in_local_currency,
         r.currency,
+        r.status,
         i.amount_usd as invoice_amount_usd,
         round(r.fx_rate, 2) as fx_rate,
         round(r.revenue_in_usd, 8) as reve_in_usd,
@@ -190,7 +191,8 @@ select
     b.reve_in_usd as revenue_in_usd,
     b.reve_in_usd as mrr_in_usd,
     b.reve_in_usd * 12 as arr_in_usd,
-    b.revenue_key
+    b.revenue_key,
+    b.status
 from
     base b
     left join last_profile_activity pa
