@@ -104,7 +104,7 @@ with demo_calls_booked as (
         hr.organization_id,
         ifnull(pts.pts_target_active_contracts, 0) as target_contracts,
         hr.active_count,
-        active_count / target_contracts as ratio,
+        hr.active_count / target_contracts as ratio,
         case when (target_contracts = hr.active_count and lead(ratio,1) over (partition by hr.organization_id order by hr.snapshot_date) >= 1.0
                         and lag(ratio, 1) over (partition by hr.organization_id order by hr.snapshot_date) < 1.0) or
                     (lag(ratio, 1) over (partition by hr.organization_id order by hr.snapshot_date) is null and ratio >= 1.0)
