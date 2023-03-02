@@ -8,9 +8,9 @@
 with demo_calls_booked as (
     select
         dt.date as date,
-        coalesce(count(demo.EVENT_ID),0) as ct_demos_booked
+        coalesce(count(demo.event_id),0) as ct_demos_booked
     from {{ ref('dim_date') }} as dt
-    left join {{ ref('deel_hr_demos_w_mkt_touchpoints')}} demo on dt.date = date_trunc(day, demo.CREATED_DATE)
+    left join {{ ref('deel_hr_demos_w_mkt_touchpoints')}} demo on dt.date = date_trunc(day, demo.created_date)
     where
         dt.date <= current_date
         and dt.date >= '2023-01-22'
@@ -19,10 +19,10 @@ with demo_calls_booked as (
 
     demos_taken_place as (
     select
-        date_trunc(day, act.CREATED_DATE) as date,
-        coalesce(count(distinct org.ORGANIZATION_ID),0) as ct_orgs_demos_taken_place
+        date_trunc(day, act.created_date) as date,
+        coalesce(count(distinct org.organization_id),0) as ct_orgs_demos_taken_place
     from {{ ref('salesforce_activities') }} as act
-    left join {{ ref('dim_organization') }} as org on act.ACCOUNT_ID = org.ACCOUNT_ID
+    left join {{ ref('dim_organization') }} as org on act.account_id = org.account_id
     where
         act.inbound_product_interest = 'HRIS'
         and act.response_status_cp = 'Accepted'
@@ -33,7 +33,7 @@ with demo_calls_booked as (
     select
         organization_id,
         date_trunc(day, created_at) as date
-    from {{ ref('fact_contracts') }} as act
+    from {{ ref('fact_contracts') }}
     where
         contract_type = 'hris_direct_employee'
     qualify row_number() over (partition by organization_id order by created_at asc) = 1
@@ -67,34 +67,34 @@ with demo_calls_booked as (
 
     closed_loss_opportunities as (
     select
-        date_trunc(day, model.OPPORTUNITY_CREATED_DATE) as date,
-        coalesce(count(distinct org.ORGANIZATION_ID),0) as ct_orgs_opportunities_lost
+        date_trunc(day, model.opportunity_created_date) as date,
+        coalesce(count(distinct org.organization_id),0) as ct_orgs_opportunities_lost
     from {{ ref('salesforce_model') }} as model
-    left join {{ ref('dim_organization') }} as org on org.ACCOUNT_ID = model.ACCOUNT_ID
-    where model.PRODUCT_CODE = 'DHR'
-         and model.IS_WON = false
-         and model.IS_CLOSED = true
+    left join {{ ref('dim_organization') }} as org on org.account_id = model.account_id
+    where model.product_code = 'DHR'
+         and model.is_won = false
+         and model.is_closed = true
     group by 1
     ),
 
     closed_won_opportunities as (
     select
-        date_trunc(day, model.OPPORTUNITY_CREATED_DATE) as date,
-        coalesce(count(distinct org.ORGANIZATION_ID),0) as ct_orgs_opportunities_won
+        date_trunc(day, model.opportunity_created_date) as date,
+        coalesce(count(distinct org.organization_id),0) as ct_orgs_opportunities_won
     from {{ ref('salesforce_model') }} as model
-    left join {{ ref('dim_organization') }} as org on org.ACCOUNT_ID = model.ACCOUNT_ID
-    where model.PRODUCT_CODE = 'DHR'
-         and model.IS_WON = true
-         and model.IS_CLOSED = true
+    left join {{ ref('dim_organization') }} as org on org.account_id = model.account_id
+    where model.product_code = 'DHR'
+         and model.is_won = true
+         and model.is_closed = true
     group by 1
     ),
 
     deel_hr_enabled_orgs as (
     select
-        date_trunc(day,DEEL_HR_ACCESS_STATUS_CHANGED_AT) as date,
-        count(distinct ORGANIZATION_ID) as ct_deel_hr_enabled_orgs
+        date_trunc(day,deel_hr_access_status_changed_at) as date,
+        count(distinct organization_id) as ct_deel_hr_enabled_orgs
     from {{ ref('dim_organization') }}
-    where DEEL_HR_ENABLED = true
+    where deel_hr_enabled = true
     group by 1
     ),
 
@@ -102,12 +102,12 @@ with demo_calls_booked as (
     select
         hr.snapshot_date as date,
         hr.organization_id,
-        ifnull(PTS_TARGET_ACTIVE_CONTRACTS, 0) as target_contracts,
+        ifnull(pts_target_active_contracts, 0) as target_contracts,
         hr.active_count,
         active_count/target_contracts as ratio,
         case when (target_contracts = hr.active_count and lead(ratio,1) over (partition by hr.organization_id order by hr.snapshot_date) >= 1.0
-                        and lag(ratio, 1) over (partition by hr.ORGANIZATION_ID order by hr.snapshot_date) < 1.0) or
-                    (lag(ratio, 1) over (partition by hr.ORGANIZATION_ID order by hr.snapshot_date) is null and ratio >= 1.0)
+                        and lag(ratio, 1) over (partition by hr.organization_id order by hr.snapshot_date) < 1.0) or
+                    (lag(ratio, 1) over (partition by hr.organization_id order by hr.snapshot_date) is null and ratio >= 1.0)
             then 1 else 0 end as onboarded_date
     from {{ ref('pts_contracts') }} pts
     join {{ ref('deel_hr_usage') }} hr on hr.organization_id =  pts.ORGANIZATION_ID
