@@ -83,7 +83,7 @@ def db_generator(cur):
         yield db[0]
 
 
-def clone_db_generator(cur):
+def clone_db_generator():
     """creates the current pull-request-db as clone db"""
     for db in DBS.split(","):
         clone_db_for_drone(db=db, prefix="CLONE_", months_range="3")
