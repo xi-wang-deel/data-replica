@@ -1,0 +1,18 @@
+version: 2
+
+models:
+
+  - name: stg_dbt_artifacts__models
+    description: |
+      Data Owner: Petter Premberg
+
+      Staging model for Model Executions in dbt_artifacts, docs: 
+      
+      https://brooklyn-data.github.io/dbt_artifacts/#!/model/model.dbt_artifacts.models
+
+    columns:
+      - name: invocation_id
+      - name: database
+      - name: folder
+      - name: materialization
+      - name: tags
