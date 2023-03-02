@@ -40,49 +40,49 @@ dbt_queries as (
 
 select
     -- IDs
-    me.invocation_id,
+    model_executions.invocation_id,
 
     -- Model Info
-    m.database,
-    me.schema,
-    me.model,
-    m.folder,
-    m.materialization,
-    m.tags,
+    models.database,
+    model_executions.schema,
+    model_executions.model,
+    models.folder,
+    models.materialization,
+    models.tags,
 
     -- Query Info
-    dq.compute_cost,
-    dq.warehouse_name,
-    dq.warehouse_size,
+    dbt_queries.compute_cost,
+    dbt_queries.warehouse_name,
+    dbt_queries.warehouse_size,
 
     -- Timing
-    me.total_run_time_seconds_dbt,
-    dq.total_run_time_seconds_snowflake,
-    dq.execution_time_seconds_snowflake,
-    dq.compilation_time_seconds_snowflake,
-    dq.queued_provisioning_time_seconds_snowflake,
-    dq.queued_repair_time_seconds_snowflake,
-    dq.queued_overload_time_seconds_snowflake,
+    model_executions.total_run_time_seconds_dbt,
+    dbt_queries.total_run_time_seconds_snowflake,
+    dbt_queries.execution_time_seconds_snowflake,
+    dbt_queries.compilation_time_seconds_snowflake,
+    dbt_queries.queued_provisioning_time_seconds_snowflake,
+    dbt_queries.queued_repair_time_seconds_snowflake,
+    dbt_queries.queued_overload_time_seconds_snowflake,
 
     -- Snowflake Technical Info
-    dq.bytes_scanned,
-    dq.bytes_written,
-    dq.rows_produced,
-    dq.partitions_scanned,
-    dq.partitions_total,
-    dq.credits_used,
+    dbt_queries.bytes_scanned,
+    dbt_queries.bytes_written,
+    dbt_queries.rows_produced,
+    dbt_queries.partitions_scanned,
+    dbt_queries.partitions_total,
+    dbt_queries.credits_used,
 
     -- Timestamps
-    me.dbt_run_started_at,
-    me.dbt_run_completed_at,
-    dq.query_started_at,
-    dq.query_completed_at
+    model_executions.dbt_run_started_at,
+    model_executions.dbt_run_completed_at,
+    dbt_queries.query_started_at,
+    dbt_queries.query_completed_at
 
-from model_executions as me
-    join models as m
-        on me.invocation_id = m.invocation_id
-        and me.schema = m.schema
-        and me.model = m.model
-    left join dbt_queries as dq
-        on me.invocation_id = dq.invocation_id
-        and me.node_id = dq.node_id
+from model_executions
+    join models
+        on model_executions.invocation_id = models.invocation_id
+        and model_executions.schema = models.schema
+        and model_executions.model = models.model
+    left join dbt_queries
+        on model_executions.invocation_id = dbt_queries.invocation_id
+        and model_executions.node_id = dbt_queries.node_id
