@@ -97,24 +97,25 @@ all_tags_aggregated as (
 ),
 
 tags_inserted_at as (
-    select tg.ticket_id,
-           min(case when tg.tag in ('escalated_to_payroll') then tg.updated end) as tag_cx_handoff_to_payroll_at,
-           min(case when tg.tag in ('escalate_to_kyc') then tg.updated end) as tag_cx_handoff_to_fincrime_at,
-           min(case when tg.tag in ('escalate_to_emp_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1') then tg.updated end) as tag_cx_handoff_to_ex_at,
-           min(case when tg.tag in ('escalate_to_emp_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'escalated_to_payroll', 'escalate_to_kyc') then tg.updated end) as tag_last_handoff_at,
-           min(case when tg.tag in ('claim_ticket') then tg.updated end) as tag_ticket_claimed_at,
-           min(case when tg.tag in ('jira_escalated') then tg.updated end) as tag_jira_escalated_at,
-           min(case when tg.tag in ('escalate_to_kyc', 'escalate_to_emp_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'escalated_to_payroll', 'jira_escalated') then tg.updated end) as max_escalated_at,
-           min(case when tg.tag in ('support_handoff_breach') then tg.updated end) as tag_handoff_breach_at,
-           min(case when tg.tag in ('support_internal_sla_breach') then tg.updated end) as tag_internal_breach_at,
-           min(case when tg.tag in ('support_external_sla_breach') then tg.updated end) as tag_external_breach_at,
-           min(case when tg.tag in ('support_extended_sla_breach') then tg.updated end) as tag_extended_breach_at,
-           min(case when tg.tag in ('l2_confirmed') then tg.updated end) as tag_l2_confirmed_at,
-           min(case when tg.tag in ('platform_project') then tg.updated end) as tag_platform_project_at,
-           min(case when tg.tag in ('assigned_to_isaac') then tg.updated end) as tag_assigned_to_isaac_at,
-           min(case when tg.tag in ('assigned_to_layla') then tg.updated end) as tag_assigned_to_layla_at,
-           min(case when tg.tag in ('dsat_no_involvement') then tg.updated end) as tag_dsat_no_involvement_at,
-           min(case when tg.tag in ('dsat_remediation') then tg.updated end) as tag_dsat_remediation_at
+    select
+       tg.ticket_id,
+       min(case when tg.tag in ('escalated_to_payroll') then tg.updated end) as tag_cx_handoff_to_payroll_at,
+       min(case when tg.tag in ('escalate_to_kyc') then tg.updated end) as tag_cx_handoff_to_fincrime_at,
+       min(case when tg.tag in ('escalate_to_emp_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1') then tg.updated end) as tag_cx_handoff_to_ex_at,
+       min(case when tg.tag in ('escalate_to_emp_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'escalated_to_payroll', 'escalate_to_kyc') then tg.updated end) as tag_last_handoff_at,
+       min(case when tg.tag in ('claim_ticket') then tg.updated end) as tag_ticket_claimed_at,
+       min(case when tg.tag in ('jira_escalated') then tg.updated end) as tag_jira_escalated_at,
+       min(case when tg.tag in ('escalate_to_kyc', 'escalate_to_emp_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'escalated_to_payroll', 'jira_escalated') then tg.updated end) as max_escalated_at,
+       min(case when tg.tag in ('support_handoff_breach') then tg.updated end) as tag_handoff_breach_at,
+       min(case when tg.tag in ('support_internal_sla_breach') then tg.updated end) as tag_internal_breach_at,
+       min(case when tg.tag in ('support_external_sla_breach') then tg.updated end) as tag_external_breach_at,
+       min(case when tg.tag in ('support_extended_sla_breach') then tg.updated end) as tag_extended_breach_at,
+       min(case when tg.tag in ('l2_confirmed') then tg.updated end) as tag_l2_confirmed_at,
+       min(case when tg.tag in ('platform_project') then tg.updated end) as tag_platform_project_at,
+       min(case when tg.tag in ('assigned_to_isaac') then tg.updated end) as tag_assigned_to_isaac_at,
+       min(case when tg.tag in ('assigned_to_layla') then tg.updated end) as tag_assigned_to_layla_at,
+       min(case when tg.tag in ('dsat_no_involvement') then tg.updated end) as tag_dsat_no_involvement_at,
+       min(case when tg.tag in ('dsat_remediation') then tg.updated end) as tag_dsat_remediation_at
 
     from
         zd_tickets_tag_history as tg
@@ -271,6 +272,7 @@ select
     t.type,
     t.url,
     t.via_channel,
+    t.via_channel_category,
     t.via_source_from_id,
     t.via_source_from_title,
     t.via_source_rel,
@@ -371,7 +373,7 @@ select
     tg.tags_csm_to_call_client_or_request_to_call_client as has_tag_csm_to_call_client_or_request_to_call_client,
     tg.tags_upset_client as has_tag_upset_client,
     tg.tags_reviews_no_response_from_user as has_tag_reviews_no_response_from_user,
-    tg.tags_dsat_no_involvement as has_tag_dsat_no_involvement ,
+    tg.tags_dsat_no_involvement as has_tag_dsat_no_involvement,
     tg.tags_reviews_no_response_from_user as has_tag_dsat_remediation,
     tg.tag_poa,
     tg.tag_advance,
@@ -408,7 +410,7 @@ select
         then 'Payments PC3'
         when tg.tag_layla = 1 and tg.tags_tier_1 = 0 and tg.tags_tier_2 = 0 and tg.tags_strategic = 0 and tg.tags_admin_vip = 0 and tg.tags_admin_reduced_trust = 0
         then 'People PC3'
-        when tg.tag_isaac = 0 and tg.tag_layla = 0  and tg.tags_tier_1 = 0 and tg.tags_tier_2 = 0 and tg.tags_strategic = 0 and tg.tags_admin_vip = 0 and tg.tags_admin_reduced_trust = 0
+        when tg.tag_isaac = 0 and tg.tag_layla = 0 and tg.tags_tier_1 = 0 and tg.tags_tier_2 = 0 and tg.tags_strategic = 0 and tg.tags_admin_vip = 0 and tg.tags_admin_reduced_trust = 0
         then 'Platform PC3'
     end as pod_priority_case,
     tg.tags_fastlane_approved as is_fastlane_approved,

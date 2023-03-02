@@ -179,6 +179,7 @@ select
     t.type,
     t.url,
     t.via_channel,
+    t.via_channel_category,
     t.via_source_rel,
     t.status,
     t.subject,

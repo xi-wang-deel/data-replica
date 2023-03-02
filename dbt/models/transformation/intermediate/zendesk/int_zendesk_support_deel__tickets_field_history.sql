@@ -237,7 +237,9 @@ select
     iff(sp2.support_user_id is not null, 'Yes', null) as is_agent_support_l1_group,
     --iff(ca.new_status = 'reopened' and ca.reopened_by = 'end_user' and uc.user_comment_time is null, null, ca.new_status) as new_status,
     case
-        when ca.new_status = 'reopened' and ca.reopened_by = 'end_user' and uc.user_comment_time is null or group_assigned ilike '%CSM%' then null
+        when ca.new_status = 'reopened' and ca.reopened_by = 'end_user' and uc.user_comment_time is null
+            or group_assigned not in ('Support L1', 'Support L2', 'Russel Support Team', 'Alicja Support Team', 'Alyne Support Team', 'Rich Support Team', 'Cleiver Support Team', 'Watchmen', 'Norah', 'Layla', 'Reviews', 'Platform - Priority', 'Platform', 'Isaac') then null
+            --or ur2.pod_affiliation is null then null
         else ca.new_status
     end as new_status,
     ca.previous_status,
