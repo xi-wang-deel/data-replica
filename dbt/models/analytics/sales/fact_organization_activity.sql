@@ -178,7 +178,7 @@ base_contracts as (
             end
         ) as contractor_contracts_payable,
         count(distinct case when (t.name like '%Deel Shield%' or t.is_deel_shield = true or scs.contract_id is not null) and i.contract_id > 0 then i.contract_id end) as shield_contracts_payable,
-        count(distinct case when c.contract_type = 'eor' and i.contract_id > 0 and scs.contract_id is null and c.has_work_visa = true then i.contract_id end) as eor_contracts_w_work_visa_payable,
+        count(distinct case when c.contract_type = 'eor' and i.contract_id > 0 and scs.contract_id is null and fec.has_work_visa = true then i.contract_id end) as eor_contracts_w_work_visa_payable,
         count(distinct case when c.contract_type = 'eor' and i.contract_id > 0 and scs.contract_id is null and fec.has_mobility_management_fee_subscription = true then i.contract_id end) as eor_contracts_w_mob_mgmt_fee_subscription_payable,
         -- TOTAL ACTIVE MTD LOGIC
         count(distinct case when i.contract_id > 0 and i.is_parent_invoice = false and date_part('day', current_date) >= date_part('day', i.combined_paid_at) then i.contract_id end) as total_contracts_payable_mtd,
