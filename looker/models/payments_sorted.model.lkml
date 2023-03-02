@@ -13,9 +13,26 @@ include: "../views/dbt_payments_sorted/*.view.lkml"
 explore: sorted_subscription_history {
   label: "Sorted Subscriptions and Payments History"
 
+  join: sorted_subscription_item {
+    from: sorted_subscription_item
+    type: left_outer
+    ## note that the subscription history has no primary key as it includes the history of each subscription
+    relationship: many_to_many
+    sql_on: ${sorted_subscription_history.subscription_id} = ${sorted_subscription_item.subscription_id} ;;
+  }
+
+  join: sorted_plan {
+    from: sorted_plan
+    type: left_outer
+    ## only 9 plans available at the time of writing
+    relationship: many_to_one
+    sql_on: ${sorted_subscription_item.plan_id} = ${sorted_plan.plan_id} ;;
+  }
+
   join: sorted_invoice {
     from: sorted_invoice
     type: left_outer
+    ## note that the subscription history has no primary key as it includes the history of each subscription
     relationship: many_to_many
     sql_on: ${sorted_subscription_history.subscription_id} = ${sorted_invoice.subscription_id} ;;
   }
@@ -23,7 +40,8 @@ explore: sorted_subscription_history {
   join: sorted_payment_intent {
     from: sorted_payment_intent
     type: left_outer
-    relationship: many_to_one
+    ## there seems to be only one payment intent per invoice at the time of writing
+    relationship: one_to_one
     sql_on: ${sorted_invoice.payment_intent_id} = ${sorted_payment_intent.payment_intent_id} ;;
   }
 }
