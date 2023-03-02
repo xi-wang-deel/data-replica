@@ -310,3 +310,103 @@ def remove_table_duplicates(
         )
     else:
         logging.info("Duplicates successfully removed!")
+
+
+def clone_db_for_drone(db="TRANSFORMATION", prefix="CLONE_", months_range="3"):
+    """
+    Clone the production databases to use for the Drone
+    """
+    with snowflake_connection() as con:
+        base_qry = """
+        create database if not exists {prefix}{db};
+
+
+        grant ownership on database {prefix}{db} to role cloner revoke current grants;
+        create or replace database {prefix}{db} clone {db};
+        grant ownership on database {prefix}{db} to role ACCOUNTADMIN revoke current grants;
+        grant ownership on all schemas in database {prefix}{db} to role ACCOUNTADMIN revoke current grants;
+        grant all on database {prefix}{db} to role cloner;
+        grant all on all schemas in database {prefix}{db} to role cloner;
+        grant ownership on all tables in database {prefix}{db} to role cloner revoke current grants;
+        grant ownership on all views in database {prefix}{db} to role cloner revoke current grants;
+        grant ownership on all functions in database {prefix}{db} to role cloner revoke current grants;
+        """
+
+        for query in base_qry.split(";"):
+            con.cursor().execute(
+                query.format(
+                    prefix=prefix,
+                    db=db,
+                )
+            )
+
+        # Grant permissions to the looker user role
+        base_qry = """
+        grant usage on database {prefix}analytics to reporter;
+
+        grant usage on all schemas in database {prefix}analytics to role reporter;
+        grant select on all tables in database {prefix}analytics to role reporter;
+        grant select on all views in database {prefix}analytics to role reporter;
+
+        grant usage on future schemas in database {prefix}analytics to role reporter;
+        grant select on future tables in database {prefix}analytics to role reporter;
+        grant select on future views in database {prefix}analytics to role reporter;
+        """
+
+        for query in base_qry.split(";"):
+            con.cursor().execute(
+                query.format(
+                    prefix=prefix,
+                )
+            )
+
+
+def delete_historical_data(db="CLONE_TRANSFORMATION", months_range="3"):
+    with snowflake_connection() as con:
+        query = """
+        select A.TABLE_CATALOG as TABLE_DB , A.TABLE_SCHEMA , A.TABLE_NAME, A.COLUMN_NAME
+        from {db}.INFORMATION_SCHEMA.COLUMNS A
+        JOIN {db}.INFORMATION_SCHEMA.TABLES B ON (A.TABLE_SCHEMA,A.TABLE_NAME) = (B.TABLE_SCHEMA,B.TABLE_NAME)
+        where B.TABLE_TYPE = 'BASE TABLE'
+        AND DATA_TYPE IN ('TIMESTAMP_TZ','DATE','TIMESTAMP_NTZ', 'TIMESTAMP_LTZ')
+        AND COLUMN_NAME IN ('UPDATED_AT','UPDATEDAT','CREATEDAT','CREATED_AT','DB_UPDATED_AT','CREATED')
+        QUALIFY ROW_NUMBER() OVER (PARTITION BY A.TABLE_SCHEMA ,A.TABLE_NAME ORDER BY COLUMN_NAME DESC) = 1;
+        """
+        results = (
+            con.cursor()
+            .execute(
+                query.format(
+                    db=db,
+                )
+            )
+            .fetchall()
+        )
+
+        tbls = {}
+        for r in results:
+            tbls[r[0]] = r[1]
+
+        del_query = generate_delete_query_for_clone_db(
+            tables_dict=tbls, months_range=months_range
+        )
+
+        logging.info("Deletion query : ")
+        logging.info(del_query)
+
+        for query in del_query.split(";"):
+            con.cursor().execute(query)
+
+
+def generate_delete_query_for_clone_db(tables_dict={}, months_range="3"):
+
+    final_query = """"""
+    if tables_dict:
+        for table, column in tables_dict.items():
+            del_query = """
+            delete from {table_name} where {column_name} < DATEADD('MONTH',- {range}, DATE_TRUNC('MONTH',CURRENT_DATE));
+            """
+            final_query = final_query + del_query.format(
+                table_name=table, column_name=column, range=months_range
+            )
+
+    return final_query

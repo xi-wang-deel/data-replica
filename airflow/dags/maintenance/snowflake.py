@@ -9,7 +9,7 @@ from sql_test import SQLTestOperator
 from dbt_utils import get_manifest
 from slack_utils import slack_alert
 from aws_utils import aws_secret
-from snowflake_utils import snowflake_connection
+from snowflake_utils import snowflake_connection, clone_db_for_drone
 from airflow_utils import make_request
 
 
@@ -81,6 +81,12 @@ def db_generator(cur):
     pr_dbs = cur.fetchall()
     for db in pr_dbs:
         yield db[0]
+
+
+def clone_db_generator(cur):
+    """creates the current pull-request-db as clone db"""
+    for db in DBS.split(","):
+        clone_db_for_drone(db=db, prefix="CLONE_", months_range="3")
 
 
 def open_pr_numbers() -> set:
@@ -177,6 +183,11 @@ drop_obsolete_tables = PythonOperator(
 drop_obsolete_databases = PythonOperator(
     task_id="drop_obsolete_databases", dag=dag, python_callable=drop_obsolete_pr_dbs
 )
+
+create_clone_databases = PythonOperator(
+    task_id="create_clone_databases", dag=dag, python_callable=clone_db_generator
+)
+
 
 dev_sql = """
 
