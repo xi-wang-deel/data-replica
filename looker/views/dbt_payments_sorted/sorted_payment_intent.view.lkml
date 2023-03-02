@@ -24,7 +24,7 @@ view: sorted_payment_intent {
       quarter,
       year
     ]
-    sql: ${TABLE}."CREATED_AT" ;;
+    sql: CAST(${TABLE}."CREATED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
   dimension_group: canceled_at {
@@ -38,7 +38,7 @@ view: sorted_payment_intent {
       quarter,
       year
     ]
-    sql: ${TABLE}."CANCELED_AT" ;;
+    sql: CAST(${TABLE}."CANCELED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
   dimension: amount {
