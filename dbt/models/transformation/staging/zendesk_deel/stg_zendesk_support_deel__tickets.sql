@@ -40,6 +40,15 @@ select
     tic.type,
     tic.url,
     tic.via_channel,
+    case
+        when tic.via_channel in ('native_messaging', 'sunshine_conversations_api', 'chat') then 'native_messaging'
+        when tic.via_channel in ('email', 'api', 'web', 'system') then 'email'
+        when tic.via_channel in ('instagram_dm', 'sunshine_conversations_facebook_messenger', 'sunshine_conversations_twitter_dm', 'whatsapp') then 'social_media'
+        when tic.via_channel = 'voice' then 'voice'
+        when tic.via_channel in ('sms', 'mobile') then 'mobile'
+        when tic.via_channel in ('side_conversation', 'sample_ticket') then 'internal'
+        else tic.via_channel
+    end as via_channel_category,
     tic.via_source_from_title,
     tic.via_source_rel,
     tic.custom_root_cause_employee_experience_,
