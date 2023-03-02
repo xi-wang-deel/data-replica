@@ -73,6 +73,7 @@ with salesforce_model as (
         o.forecast_category,
         o.forecast_category_name,
         o.type_of_visas,
+        o.deel_opportunity_type,
         o.amount,
         o.probability,
         o.close_date,
