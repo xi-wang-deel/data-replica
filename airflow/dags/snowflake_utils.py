@@ -352,13 +352,15 @@ def clone_db_for_drone(db="TRANSFORMATION", prefix="CLONE_", months_range="3"):
         grant select on future tables in database {prefix}analytics to role reporter;
         grant select on future views in database {prefix}analytics to role reporter;
         """
-
-        for query in base_qry.split(";"):
-            con.cursor().execute(
-                query.format(
-                    prefix=prefix,
+        if db == "ANALYTICS":
+            for query in base_qry.split(";"):
+                con.cursor().execute(
+                    query.format(
+                        prefix=prefix,
+                    )
                 )
-            )
+
+    delete_historical_data(db=prefix + db, months_range=months_range)
 
 
 def delete_historical_data(db="CLONE_TRANSFORMATION", months_range="3"):
