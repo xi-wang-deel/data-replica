@@ -374,7 +374,7 @@ select
     tg.tags_upset_client as has_tag_upset_client,
     tg.tags_reviews_no_response_from_user as has_tag_reviews_no_response_from_user,
     tg.tags_dsat_no_involvement as has_tag_dsat_no_involvement,
-    tg.tags_reviews_no_response_from_user as has_tag_dsat_remediation,
+    tg.tags_dsat_remediation as has_tag_dsat_remediation,
     tg.tag_poa,
     tg.tag_advance,
     tg.tag_eor_quote,

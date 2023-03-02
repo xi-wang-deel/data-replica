@@ -39,7 +39,11 @@ select
     tic.subject,
     tic.type,
     tic.url,
-    tic.via_channel,
+    case
+        when tic.via_channel in ('native_messaging', 'sunshine_conversations_api', 'chat') then 'native_messaging'
+        when tic.via_channel in ('email', 'api', 'web', 'system') then 'email'
+        else tic.via_channel
+    end as via_channel,
     case
         when tic.via_channel in ('native_messaging', 'sunshine_conversations_api', 'chat') then 'native_messaging'
         when tic.via_channel in ('email', 'api', 'web', 'system') then 'email'
