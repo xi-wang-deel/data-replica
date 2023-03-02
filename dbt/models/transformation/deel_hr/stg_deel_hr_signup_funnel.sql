@@ -10,7 +10,7 @@ with demo_calls_booked as (
         dt.date as date,
         coalesce(count(demo.event_id),0) as ct_demos_booked
     from {{ ref('dim_date') }} as dt
-    left join {{ ref('deel_hr_demos_w_mkt_touchpoints')}} demo on dt.date = date_trunc(day, demo.created_date)
+    left join {{ ref('deel_hr_demos_w_mkt_touchpoints' )}} demo on dt.date = date_trunc(day, demo.created_date)
     where
         dt.date <= current_date
         and dt.date >= '2023-01-22'
@@ -43,7 +43,7 @@ with demo_calls_booked as (
     select
         organization_id,
         date_trunc(day, created_at) as date
-    from {{ ref('fact_contracts') }} as act
+    from {{ ref('fact_contracts') }}
     where
         contract_type = 'hris_direct_employee'
     qualify row_number() over (partition by organization_id order by created_at asc) = 2
@@ -104,13 +104,13 @@ with demo_calls_booked as (
         hr.organization_id,
         ifnull(pts_target_active_contracts, 0) as target_contracts,
         hr.active_count,
-        active_count/target_contracts as ratio,
+        active_count / target_contracts as ratio,
         case when (target_contracts = hr.active_count and lead(ratio,1) over (partition by hr.organization_id order by hr.snapshot_date) >= 1.0
                         and lag(ratio, 1) over (partition by hr.organization_id order by hr.snapshot_date) < 1.0) or
                     (lag(ratio, 1) over (partition by hr.organization_id order by hr.snapshot_date) is null and ratio >= 1.0)
-            then 1 else 0 end as onboarded_date
+        then 1 else 0 end as onboarded_date
     from {{ ref('pts_contracts') }} pts
-    join {{ ref('deel_hr_usage') }} hr on hr.organization_id =  pts.ORGANIZATION_ID
+    join {{ ref('deel_hr_usage') }} hr on hr.organization_id = pts.organization_id
     where target_contracts != 0
     group by 1,2,3,4,5
     ),
@@ -125,7 +125,8 @@ with demo_calls_booked as (
     ),
 
     merged_data as (
-    select dcb.date,
+    select
+       dcb.date,
        coalesce(dcb.ct_demos_booked,0) as ct_demos_booked,
        coalesce(dtp.ct_orgs_demos_taken_place,0) as ct_orgs_demos_taken_place,
        coalesce(co1.ct_orgs_first_employee,0) as ct_orgs_first_employee,
