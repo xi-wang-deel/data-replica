@@ -10,7 +10,7 @@ with demo_calls_booked as (
         dt.date as date,
         coalesce(count(demo.event_id),0) as ct_demos_booked
     from {{ ref('dim_date') }} as dt
-    left join {{ ref('deel_hr_demos_w_mkt_touchpoints' )}} demo on dt.date = date_trunc(day, demo.created_date)
+    left join {{ ref('deel_hr_demos_w_mkt_touchpoints') }} demo on dt.date = date_trunc(day, demo.created_date)
     where
         dt.date <= current_date
         and dt.date >= '2023-01-22'
@@ -102,7 +102,7 @@ with demo_calls_booked as (
     select
         hr.snapshot_date as date,
         hr.organization_id,
-        ifnull(pts_target_active_contracts, 0) as target_contracts,
+        ifnull(pts.pts_target_active_contracts, 0) as target_contracts,
         hr.active_count,
         active_count / target_contracts as ratio,
         case when (target_contracts = hr.active_count and lead(ratio,1) over (partition by hr.organization_id order by hr.snapshot_date) >= 1.0
