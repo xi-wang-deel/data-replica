@@ -56,17 +56,14 @@ fees as (
     where
         inv.created_at >= '2019-01-01'
         and inv.created_at < '2020-08-01'
-        and (inv.is_paid = true
-            or (inv.status = 'processing'
-                and inv.paid_at is not null)
-            or (inv.processed_at is not null)
-            or (inv.status = 'pending'))
+        and ((inv.status = 'processing' and inv.paid_at is not null)
+            or inv.is_paid = true)
         and inv.contract_id in (-207, -208)
 
     union all
 
     select
-        tr.transaction_id,
+        inv.transaction_id,
         inv.invoice_id,
         inv.invoice_oid,
         inv.root_invoice_id,
@@ -76,25 +73,23 @@ fees as (
         cs.contract_oid as real_contract_oid,
         cs.contract_id as real_contract_id,
         inv.profile_id,
-        coalesce(tr.team_id, inv.team_id) as team_id,
+        inv.team_id,
         'v2' as version,
         coalesce(inv.paid_at, inv.money_received_at) as paid_at,
         inv.issued_at,
-        coalesce(tr.currency, inv.currency) as currency,
-        round(coalesce(abs(tr.amount), coalesce(lrpc.last_reve_per_contract, 40)) /
+        inv.currency,
+        round(coalesce(abs(inv.amount), coalesce(lrpc.last_reve_per_contract, 40)) /
             iff(count(distinct cs.contract_oid) over(partition by inv.invoice_id, inv.team_id) = 0,
                 1,
                 count(distinct cs.contract_oid) over(partition by inv.invoice_id, inv.team_id)),2) as amount_per_contract,
         'saas_fee' as saas_type,
-        coalesce(inv.currency_rates['rates'][coalesce(tr.currency, inv.currency)],1)::numeric(38,8) as rate,
-        inv.currency_rates['risks'][coalesce(tr.currency, inv.currency)]::numeric(38,8) as fx_risks,
+        coalesce(inv.currency_rates['rates'][inv.currency],1)::numeric(38,8) as rate,
+        inv.currency_rates['risks'][inv.currency]::numeric(38,8) as fx_risks,
         inv.currency_rates['risk']::numeric(38,8) as fx_risk,
         rate * (1 + coalesce(fx_risks, fx_risk, 0)) as _fx_rate,
         te.is_deel_shield
     from
         {{ date_snapshot('invoices_snapshot', 'invoice_id') }} inv
-        left join {{ date_snapshot('transactions_snapshot', 'transaction_id') }} tr
-            on tr.invoice_id = inv.invoice_id
         left join {{ date_snapshot('teams_snapshot', 'team_id') }} te
             on inv.team_id = te.team_id
         left join {{ date_snapshot('contract_snapshot', 'contract_id') }} cs
@@ -105,19 +100,15 @@ fees as (
             on lrpc.contract_id = cs.contract_id
     where
         inv.created_at >= '2020-08-01'
-        and tr.transaction_type = 'pay_out'
-        and ((inv.is_paid = true)
-                or (inv.status = 'processing'
-                    and inv.paid_at is not null)
-                or (inv.processed_at is not null)
-                or (inv.status = 'pending'))
+        and ((inv.status = 'processing' and inv.paid_at is not null)
+            or inv.is_paid = true)
         and inv.contract_id in (-207)
         and inv.contractor_profile_id = -100
 
     union all
 
     select
-        tr.transaction_id,
+        inv.transaction_id,
         inv.invoice_id,
         inv.invoice_oid,
         inv.root_invoice_id,
@@ -130,24 +121,22 @@ fees as (
         end as real_contract_oid,
         cs.contract_id as real_contract_id,
         inv.profile_id,
-        coalesce(tr.team_id, inv.team_id) as team_id,
+        inv.team_id,
         'v2' as version,
         coalesce(inv.paid_at, inv.money_received_at) as paid_at,
         inv.issued_at,
-        coalesce(tr.currency, inv.currency) as currency,
-        coalesce(abs(tr.amount), coalesce(lrpc.last_reve_per_contract, 40)) as rev_amount,
+        inv.currency as currency,
+        coalesce(abs(inv.amount), coalesce(lrpc.last_reve_per_contract, 40)) as rev_amount,
         iff(inv.contract_id = -221, 'deel_premium', 'saas_fee') as saas_type,
-        coalesce(inv.currency_rates['rates'][coalesce(tr.currency, inv.currency)],1)::numeric(38,8) as rate,
-        inv.currency_rates['risks'][coalesce(tr.currency, inv.currency)]::numeric(38,8) as fx_risks,
+        coalesce(inv.currency_rates['rates'][inv.currency],1)::numeric(38,8) as rate,
+        inv.currency_rates['risks'][inv.currency]::numeric(38,8) as fx_risks,
         inv.currency_rates['risk']::numeric(38,8) as fx_risk,
         rate * (1 + coalesce(fx_risks, fx_risk, 0)) as _fx_rate,
         te.is_deel_shield
     from
         {{ date_snapshot('invoices_snapshot', 'invoice_id') }} inv
-        left join {{ date_snapshot('transactions_snapshot', 'transaction_id') }} tr
-            on tr.invoice_id = inv.invoice_id
         left join {{ date_snapshot('teams_snapshot', 'team_id') }} te
-            on coalesce(tr.team_id, inv.team_id) = te.team_id
+            on inv.team_id = te.team_id
         left join {{ date_snapshot('contract_snapshot', 'contract_id') }} cs
             on cs.contract_oid = case
                                     when inv.contract_id = -208 then trim(split_part(inv.description, 'for contract ', 2))
@@ -157,12 +146,8 @@ fees as (
             on lrpc.contract_id = cs.contract_id
     where
         inv.created_at >= '2020-08-01'
-        and tr.transaction_type = 'pay_out'
-        and ((inv.is_paid = true)
-            or (inv.status = 'processing'
-                and inv.paid_at is not null)
-            or (inv.processed_at is not null)
-            or (inv.status = 'pending'))
+        and ((inv.status = 'processing' and inv.paid_at is not null)
+            or inv.is_paid = true)
         and inv.contract_id in (-208, -221)
         and inv.contractor_profile_id = -100
 )

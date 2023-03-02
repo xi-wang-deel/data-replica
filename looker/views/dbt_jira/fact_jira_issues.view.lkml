@@ -923,6 +923,22 @@ dimension_group: sla_start_timer{
       when ${resolution_day_raw} < (${target_end_raw} + interval '1 day') then true end;;
   }
 
+  dimension: on_hold_on_other_team {
+    type: string
+    sql: ${TABLE}.onhold_on_other_team ;;
+  }
+
+  dimension: was_ever_onhold_on_3rd_party  {
+    type: yesno
+    sql:  ${TABLE}.was_ever_onhold_on_3rd_party;;
+  description: "To Flag issues that were ever on-hold on 3rd party (NIUM)."
+  }
+
+  dimension: was_ever_on_3rd_party_enquiry_status  {
+    type: yesno
+    sql:  ${TABLE}.was_ever_on_3rd_party_enquiry_status;;
+    description: "To Flag issues that were ever on Enquiry Status (PSP)."
+  }
 
 
 ################################

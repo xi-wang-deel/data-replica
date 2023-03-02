@@ -113,6 +113,17 @@ Channel the enduser used to contact us:
 15.whatsapp
 {% enddocs %}
 
+{% docs zendesk_support_deel_tickets__via_channel_category %} 
+Channel the enduser used to contact us:
+1.native_messaging: 'native_messaging', 'sunshine_conversations_api', 'chat'
+2.email: 'email', 'api', 'web', 'system'
+3.social_media: 'instagram_dm', 'sunshine_conversations_facebook_messenger', 'sunshine_conversations_twitter_dm', 'whatsapp'
+4.voice: voice
+5.mobile: 'sms', 'mobile'
+6.internal: 'side_conversation', 'sample_ticket'
+7.Other: not included in any previous category
+{% enddocs %}
+
 {% docs zendesk_support_deel_tickets__via_source_from_id %} 
 Link to source
 {% enddocs %}

@@ -117,6 +117,10 @@ models:
         description: |
           {{ doc("zendesk_support_deel_tickets__via_channel") }}
 
+      - name: via_channel_category
+        description: |
+          {{ doc("zendesk_support_deel_tickets__via_channel_category") }}
+
       - name: via_source_from_id
         description: |
           {{ doc("zendesk_support_deel_tickets__via_source_from_id") }}

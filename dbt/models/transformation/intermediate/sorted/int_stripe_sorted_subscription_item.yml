@@ -1,0 +1,13 @@
+version: 2
+
+models:
+  - name: int_stripe_sorted_subscription_item
+    description: |
+      Owner:
+      
+      Int view for sorted Subscription Item table with data flowing from Stripe
+
+    columns:
+      - name: subscription_item_id
+        description: |
+          {{ doc("stripe_sorted__subscription_item_subscription_item_id") }}

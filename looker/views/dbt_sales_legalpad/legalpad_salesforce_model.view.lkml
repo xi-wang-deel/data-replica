@@ -160,6 +160,11 @@ view: legalpad_salesforce_model {
     sql: ${TABLE}."FIRST_NAME" ;;
   }
 
+  dimension: deel_opportunity_type {
+    type: string
+    sql: ${TABLE}."DEEL_OPPORTUNITY_TYPE" ;;
+  }
+
   dimension: fiscal {
     type: string
     sql: ${TABLE}."FISCAL" ;;

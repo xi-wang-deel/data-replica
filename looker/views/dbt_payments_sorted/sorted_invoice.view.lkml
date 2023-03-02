@@ -84,7 +84,7 @@ view: sorted_invoice {
       quarter,
       year
     ]
-    sql: ${TABLE}."CREATED_AT" ;;
+    sql: CAST(${TABLE}."CREATED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
   dimension_group: due_date {
@@ -98,7 +98,7 @@ view: sorted_invoice {
       quarter,
       year
     ]
-    sql: ${TABLE}."DUE_DATE" ;;
+    sql: CAST(${TABLE}."DUE_DATE" AS TIMESTAMP_NTZ) ;;
   }
 
   dimension_group: finalized_at {
@@ -112,7 +112,7 @@ view: sorted_invoice {
       quarter,
       year
     ]
-    sql: ${TABLE}."FINALIZED_AT" ;;
+    sql: CAST(${TABLE}."FINALIZED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
   ######################
