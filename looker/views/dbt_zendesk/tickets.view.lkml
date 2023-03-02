@@ -868,6 +868,11 @@ view: tickets{
     sql: ${TABLE}.via_channel ;;
   }
 
+  dimension: via_channel_category {
+    type: string
+    sql: ${TABLE}.via_channel_category ;;
+  }
+
   dimension: via_source_from_id {
     type: number
     sql: ${TABLE}.via_source_from_id ;;
@@ -3827,24 +3832,29 @@ view: tickets{
     filters: [is_next_reply_sla_breached: "Yes"]
   }
 
+  ######### SLA by Responses ############
+
   measure: count_responses_resolution_sla_breached {
     group_label: "CX measures"
     label: "Count responses with resolution SLA breached"
-    type: count
+    type: sum
+    sql:  ${TABLE}.count_agent_work_time_breach;;
     drill_fields: [sla_resolution_detail*]
   }
 
   measure: count_responses_first_reply_sla_breached {
     group_label: "CX measures"
     label: "Count responses with 1st Reply SLA breached"
-    type: count
+    type: sum
+    sql:  ${TABLE}.count_first_reply_time_breach;;
     drill_fields: [sla_first_reply_detail*]
   }
 
   measure: count_responses_next_reply_sla_breached {
     group_label: "CX measures"
     label: "Count responses with Next Reply SLA breached"
-    type: count
+    type: sum
+    sql:  ${TABLE}.count_next_reply_time_breach;;
     drill_fields: [sla_next_reply_detail*]
   }
 
@@ -4018,8 +4028,26 @@ view: tickets{
     drill_fields: [response_detail*]
   }
 
+  measure: average_minutes_to_solve_escalated {
+    type: average
+    sql:  ${minutes_to_solve} ;;
+    group_label: "Time to Solve"
+    value_format_name: decimal_2
+    filters: [is_solved: "Yes", is_escalated_by_cx: "Yes"]
+    drill_fields: [response_detail*]
+  }
+
   measure: median_minutes_to_solve_not_escalated {
     type: median
+    sql:  ${minutes_to_solve} ;;
+    group_label: "Time to Solve"
+    value_format_name: decimal_2
+    filters: [is_solved: "Yes", is_escalated_by_cx: "No"]
+    drill_fields: [response_detail*]
+  }
+
+  measure: average_minutes_to_solve_not_escalated {
+    type: average
     sql:  ${minutes_to_solve} ;;
     group_label: "Time to Solve"
     value_format_name: decimal_2
@@ -4067,6 +4095,17 @@ view: tickets{
     drill_fields: [response_detail*]
   }
 
+  measure: is_solved_p90 {
+    type: string
+    sql: case when ${minutes_to_solve} > round(APPROX_PERCENTILE(${minutes_to_solve},0.90),2) then true else false end ;;
+  }
+
+  measure: p90 {
+    hidden:  yes
+    type: number
+    sql: round(APPROX_PERCENTILE( ${minutes_to_solve} , 0.90 ) OVER ( PARTITION BY ${minutes_to_solve} ),2) ;;
+  }
+
   measure: minutes_to_solve_p90 {
     type: percentile
     percentile: 90
@@ -4074,7 +4113,8 @@ view: tickets{
     group_label: "Time to Solve"
     sql: ${minutes_to_solve};;
     filters: [is_solved: "Yes"]
-    drill_fields: [response_detail*]
+    drill_fields: [response_detail3*]
+    link: {label: "p90"  url: "{{ sort_by_p90._link }}&sorts=tickets.minutes_to_solve+desc"}
   }
 
   measure: minutes_to_solve_escalated_p10 {
@@ -4124,7 +4164,8 @@ view: tickets{
     group_label: "Time to Solve"
     sql: ${minutes_to_solve};;
     filters: [is_solved: "Yes", is_escalated_by_cx: "Yes"]
-    drill_fields: [response_detail*]
+    drill_fields: [response_detail3*]
+    link: {label: "p90"  url: "{{ sort_by_p90._link }}&sorts=tickets.minutes_to_solve+desc"}
   }
 
   measure: minutes_to_solve_not_escalated_p10 {
@@ -4174,7 +4215,8 @@ view: tickets{
     group_label: "Time to Solve"
     sql: ${minutes_to_solve};;
     filters: [is_solved: "Yes", is_escalated_by_cx: "No"]
-    drill_fields: [response_detail*]
+    drill_fields: [response_detail3*]
+    link: {label: "p90"  url: "{{ sort_by_p90._link }}&sorts=tickets.minutes_to_solve+desc"}
   }
 
 
@@ -5363,6 +5405,26 @@ view: tickets{
       is_chats_frt_breach_higher_2m,
       is_email_frt_breach_higher_8hs
     ]
+  }
+
+  set: response_detail3 {
+    fields: [
+      ticket_link,
+      via_channel,
+      minutes_seconds_to_first_assigment,
+      minutes_seconds_between_first_assigment_and_first_response,
+      minutes_seconds_to_first_response,
+      hours_minutes_seconds_to_solve,
+      minutes_to_solve,
+      tickets_field_history.count_distinct_assigned_agents
+
+    ]
+  }
+
+  measure: sort_by_p90 {
+    drill_fields: [response_detail3*, minutes_to_solve]
+    hidden:yes
+    sql: 1=1 ;;
   }
 
 
