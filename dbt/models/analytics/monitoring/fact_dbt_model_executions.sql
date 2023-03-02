@@ -78,11 +78,11 @@ select
     dq.query_started_at,
     dq.query_completed_at
 
-from model_executions me
-    join models m
+from model_executions as me
+    join models as m
         on me.invocation_id = m.invocation_id
         and me.schema = m.schema
         and me.model = m.model
-    left join dbt_queries dq
+    left join dbt_queries as dq
         on me.invocation_id = dq.invocation_id
         and me.node_id = dq.node_id
