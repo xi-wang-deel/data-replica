@@ -319,8 +319,6 @@ def clone_db_for_drone(db="TRANSFORMATION", prefix="CLONE_", months_range="3"):
     with snowflake_connection() as con:
         base_qry = """
         create database if not exists {prefix}{db};
-
-
         grant ownership on database {prefix}{db} to role cloner revoke current grants;
         create or replace database {prefix}{db} clone {db};
         grant ownership on database {prefix}{db} to role ACCOUNTADMIN revoke current grants;
@@ -340,33 +338,13 @@ def clone_db_for_drone(db="TRANSFORMATION", prefix="CLONE_", months_range="3"):
                 )
             )
 
-        # Grant permissions to the looker user role
-        base_qry = """
-        grant usage on database {prefix}analytics to reporter;
-
-        grant usage on all schemas in database {prefix}analytics to role reporter;
-        grant select on all tables in database {prefix}analytics to role reporter;
-        grant select on all views in database {prefix}analytics to role reporter;
-
-        grant usage on future schemas in database {prefix}analytics to role reporter;
-        grant select on future tables in database {prefix}analytics to role reporter;
-        grant select on future views in database {prefix}analytics to role reporter;
-        """
-        if db == "ANALYTICS":
-            for query in base_qry.split(";"):
-                con.cursor().execute(
-                    query.format(
-                        prefix=prefix,
-                    )
-                )
-
     delete_historical_data(db=prefix + db, months_range=months_range)
 
 
 def delete_historical_data(db="CLONE_TRANSFORMATION", months_range="3"):
     with snowflake_connection() as con:
         query = """
-        select A.TABLE_CATALOG as TABLE_DB , A.TABLE_SCHEMA , A.TABLE_NAME, A.COLUMN_NAME
+        select CONCAT(A.TABLE_CATALOG,'.',A.TABLE_SCHEMA,'.',A.TABLE_NAME) AS TABLE_NM, A.COLUMN_NAME
         from {db}.INFORMATION_SCHEMA.COLUMNS A
         JOIN {db}.INFORMATION_SCHEMA.TABLES B ON (A.TABLE_SCHEMA,A.TABLE_NAME) = (B.TABLE_SCHEMA,B.TABLE_NAME)
         where B.TABLE_TYPE = 'BASE TABLE'
