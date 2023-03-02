@@ -17,8 +17,8 @@ dbt_queries as (
     select
         dbt_invocation_id as invocation_id,
         dbt_node_id as node_id,
-        max(case when warehouse_name is not null then warehouse_name end) warehouse_name,
-        max(case when warehouse_size is not null then warehouse_size end) warehouse_size,
+        max(warehouse_name) warehouse_name,
+        min(warehouse_size) as warehouse_size,
         sum(compute_cost) as compute_cost,
         sum(total_elapsed_time_ms) / 1000.0 as total_run_time_seconds_snowflake,
         sum(execution_time_ms) / 1000.0 as execution_time_seconds_snowflake,
