@@ -1,7 +1,7 @@
 version: 2
 
 models:
-    - name: fact_dbt_queries
+    - name: fact_dbt_model_executions
       description:  |
         Owner: Petter Premberg
         Mash-up of dbt_artifacts for query performance data on specific dbt models and dbt_snowflake_monitoring for
