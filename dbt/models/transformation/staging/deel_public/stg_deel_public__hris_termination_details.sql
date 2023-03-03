@@ -16,7 +16,7 @@ select
     responsibility_assignee,
     executed_by,
     contract_id,
-    agent_profile_id
+    agent_profile_id,
 
     -- Strings
     additional_details,

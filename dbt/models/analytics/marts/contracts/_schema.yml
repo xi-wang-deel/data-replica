@@ -67,7 +67,7 @@ models:
         description: |
           {{ doc("deel_public_contract_terminations__updated_at") }}
 
-    - name: hris_termination_details
+  - name: fact_hris_termination_details
     description: |
       Data Owner: 
 
@@ -78,18 +78,18 @@ models:
     columns:
       - name: termination_id
         description: |
-          {{ doc("deel_public_hris_termination_details__termination_id") }}
+          {{ doc("deel_public_hris_termination_details__id") }}
         tests:
           - unique
           - not_null
 
       - name: profile_id
         description: |
-          {{ doc("deel_public_hris_termination_details__profile_id") }}
+          {{ doc("deel_public_hris_termination_details__hris_profile_id") }}
 
       - name: termination_reason_id
         description: |
-          {{ doc("deel_public_hris_termination_details__termination_reason_id") }}
+          {{ doc("deel_public_hris_termination_details__hris_termination_reason_id") }}
 
       - name: responsibility_assignee
         description: |
@@ -109,7 +109,7 @@ models:
 
       - name: created_at
         description: |
-          {{ doc("deel_public_hris_termination_details__created_at") }}           
+          {{ doc("deel_public_hris_termination_details__creation_date") }}           
 
       - name: executed_by
         description: |
