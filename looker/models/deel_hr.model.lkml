@@ -1,0 +1,28 @@
+connection: "snowflake_analytics"
+
+# Standard includes
+include: "../views/dbt/*.view.lkml"
+include: "../views/dbt_postgres_rds/*.view.lkml"
+# Specific includes, order alphabetically
+include: "../views/dbt_deel_hr/*.view.lkml"
+include: "../views/dbt_success/*.view.lkml"
+include: "../views/dbt_success/*/*.view.lkml"
+
+################
+#---EXPLORES---#
+################
+
+
+explore: deel_hr_usage {
+  join:  pts_contracts{
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${pts_contracts.organization_id} = ${deel_hr_usage.organization_id} ;;
+  }
+
+  join: dim_organization {
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${deel_hr_usage.organization_id} = ${dim_organization.organization_id} ;;
+  }
+}
