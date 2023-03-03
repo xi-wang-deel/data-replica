@@ -143,6 +143,36 @@ sources:
       - name: version
       - name: issue_link
 
+  - name: zendesk_support
+    database: RAW
+    tables:
+      - name: user
+      - name: ticket_tag_history
+      - name: ticket_tag
+      - name: ticket_field_history
+      - name: ticket_comment
+      - name: ticket_custom_field
+      - name: ticket_field_option
+      - name: ticket_form_history
+      - name: ticket
+      - name: organization
+      - name: organization_tag
+      - name: organization_member
+      - name: group
+      - name: group_member
+      - name: forum_topic
+      - name: brand
+      - name: ticket_sla_policy
+      - name: sla_policy_history
+      - name: sla_policy_metric_history
+      - name: satisfaction_rating
+      - name: ticket_field_profile_type
+      - name: ticket_field_admin_tag
+      - name: ticket_field_sf_customer_tier
+      - name: ticket_field_sf_team_size_category
+      - name: help_support_fast_lane
+      - name: zendesk_issue_reporting_slack_channel
+
   - name: github
     database: RAW
     tables:
