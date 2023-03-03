@@ -1,7 +1,7 @@
 {{ config(
-    materialized = 'view',
+    materialized = 'table',
     schema = 'deel_hr',
-    tags = ['deel_hr']
+    tags = ['deel_hr','daily']
 ) }}
 
 
@@ -154,9 +154,8 @@ demos_taken_place as (
         on dcb.date = cwo.date
     left join deel_hr_enabled_orgs dhr
         on dcb.date = dhr.date
-    left join organization_contract_commitments occ
-        on dcb.date = occ.date
-    left join onboarded_orgs oo on dcb.date = oo.date
+    left join onboarded_orgs oo
+        on dcb.date = oo.date
     )
 
 select *

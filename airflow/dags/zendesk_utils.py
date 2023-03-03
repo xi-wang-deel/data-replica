@@ -217,9 +217,9 @@ class ZendeskApiOperator(BaseOperator):
         ana_db = os.getenv("SNOWFLAKE_ANALYTICS_DB")
         # Make table name into var
         qry = f"""
-            select id
+            select ticket_id as id
             from
-                {ana_db}.dbt_zendesk_support.zd_tickets
+                {ana_db}.dbt_zendesk_support.zendesk_support_deel__tickets
             where
                 status in ('hold', 'open', 'pending', 'new')
             order by created_at

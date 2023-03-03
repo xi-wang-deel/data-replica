@@ -84,7 +84,7 @@ models:
     - name: zendesk_support_deel__tickets_comments
       description: "Ticket Comment table shows all existing comments in tickets - chats not included"
       columns:
-        - name: id
+        - name: comment_id
           description: PK
           tests:
             - unique
