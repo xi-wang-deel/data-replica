@@ -1,3 +1,4 @@
+
 version: 2
 
 sources:
@@ -7,100 +8,15 @@ sources:
       Tables containing all Zendesk Tickets.
 
 models:
-    - name: zd_users
+    - name: zendesk_support_deel__users
       description: "Users details from zendesk support"
       columns:
-        - name: id
+        - name: user_id
           description: Primary Key
           tests:
             - unique
             - not_null
-        - name: name
-          description: name detail
-        - name: active
-          description: if user is active
-        - name: alias
-          description: user alias
-        - name: authenticity_token
-          description: if user uses token to access zendesk
-        - name: chat_only
-          description: if user uses chat only
-        - name: created_at
-          description: timestamp
-        - name: custom_role_id
-          description: if user has custom role
-        - name: details
-          description: more info about the user
-        - name: email
-          description: user email
-        - name: external_id
-          description: user external id
-        - name: last_login_at
-          description: timestamp about user last login
-        - name: locale
-          description: detail about user language
-        - name: locale_id
-          description: language unique identifier
-        - name: moderator
-          description: if is moderator
-        - name: notes
-          description: details about the user
-        - name: only_private_comments
-          description: if user can only make private comments
-        - name: organization_id
-          description: organization id the user is linked to
-        - name: phone
-          description: details about user phone
-        - name: remote_photo_url
-          description: link to user photo
-        - name: restricted_agent
-          description: if user is restricted agent
-        - name: role
-          description: |
-            User role in zendesk:
-            1.admin
-            2.agent
-            3.end-user
-        - name: shared
-          description: if user is shared with other teams
-        - name: shared_agent
-          description: agent who shared
-        - name: suspended
-          description: if user is suspended
-        - name: signature
-          description: signature details
-        - name: ticket_restriction
-          description: access restriction details
-        - name: time_zone
-          description: user time zone detail
-        - name: two_factor_auth_enabled
-          description: if user has two factor authentication activated
-        - name: updated_at
-          description: timestamp for user profile last update
-        - name: url
-          description: url detail to user profile in zendesk
-        - name: verified
-          description: if user is verified
-        - name: custom_lead_or_contact_first_name
-          description: if custom field created
-    - name: zd_tickets_tag_history
-      description: |
-        Ticket Tag History table from zendesk support
-        Table links many-to-many tags & tickets and therefore has no primary key.
-      columns:
-        - name: ticket_id
-          description: link to tickets table
-        - name: user_id
-          description: link to users table
-        - name: updated
-          description: timestamp showing when the tag was updated
-        - name: tagged
-          description: Flags if the the ticket has a certain tag (true/false)
-        - name: tag
-          description: detail about the tag name
-        - name: tagger_name
-          description: Shows the tagger name
-    - name: zd_tickets_tag
+    - name: zendesk_support_deel__tickets_tag
       description: |
         Ticket Tag  table from zendesk support showing only the current tags for each ticket
         Table links many-to-many tags & tickets and therefore has no primary key.
@@ -111,7 +27,7 @@ models:
           description: tag name detail
         - name: team_name
           description: team name detail
-    - name: zd_tickets_field_history
+    - name: zendesk_support_deel__tickets_field_history
       description: |
         Ticket Field History table shows all changelogs for each ticket
         Table links many-to-many fields & tickets and therefore has no primary key.
@@ -165,10 +81,10 @@ models:
           description: Calculates the time between ticket status updates
         - name: previous_status_update
           description: Shows the lag between status update for other metric calculations
-    - name: zd_tickets_comment
+    - name: zendesk_support_deel__tickets_comments
       description: "Ticket Comment table shows all existing comments in tickets - chats not included"
       columns:
-        - name: id
+        - name: comment_id
           description: PK
           tests:
             - unique
@@ -199,21 +115,11 @@ models:
           description: Flags if comment was done by Payroll agent
         - name: comment_author_role
           description: Shows the User role
-    - name: zd_tickets_field_option
-      description: |
-        Ticket Field Option table shows all the possible options to be selected for each field
-        Table links many-to-many fields options & fields and therefore has no primary key.
-      columns:
-        - name: default
-          description: flags if this option is the default value for an specific field
-        - name: name
-          description: shows the option name - how it shows in zendesk
-        - name: value
-          description: shows the value option - how it shows in Database
-    - name: zd_tickets
+
+    - name: zendesk_support_deel__tickets
       description: "Ticket Table has all the details about the issues created in Zendesk"
       columns:
-        - name: id
+        - name: ticket_id
           description: PK
           tests:
             - unique
@@ -444,10 +350,10 @@ models:
           description: Shows the category selected by requester
         - name: inbound_or_outbound
           description: Shows the ticket direction
-    - name: zd_organizations
+    - name: zendesk_support_deel__organizations
       description: "Organization  details from zendesk support"
       columns:
-        - name: id
+        - name: organization_id
           description: PK
           tests:
             - unique
@@ -476,10 +382,10 @@ models:
           description: detail for custom account type - not currently used in our organization
         - name: custom_company
           description: detail for custom company - not currently used in our organization
-    - name: zd_groups
+    - name: zendesk_support_deel__groups
       description: "Group details from zendesk support"
       columns:
-        - name: id
+        - name: group_id
           description: PK
           tests:
             - unique
@@ -492,10 +398,10 @@ models:
           description: timestamp for group creation
         - name: url
           description: detail
-    - name: zd_groups_members
+    - name: zendesk_support_deel__groups_members
       description: "Group member table from zendesk support"
       columns:
-        - name: id
+        - name: group_member_id
           description: PK
           tests:
             - unique
@@ -504,79 +410,7 @@ models:
           description: link to groups table
         - name: user_id
           description: link to users table
-    - name: zd_forum_topics
-      description: "Forum topic table from zendesk support"
-      columns:
-        - name: id
-          description: PK
-          tests:
-            - unique
-            - not_null
-        - name: name
-          description: Shows the topic name
-        - name: description
-          description: Shows the description details
-    - name: zd_brands
-      description: "Brand table from zendesk support"
-      columns:
-        - name: id
-          description: PK
-          tests:
-            - unique
-            - not_null
-        - name: active
-          description: Flags if brand is active
-        - name: brand_url
-          description: Shows the brand url in Zendesk
-        - name: default
-          description: Flags if brands is default value
-        - name: name
-          description: Shows the brand name
-        - name: subdomain
-          description: Shows the brand subdomain set in zendesk ( sorted, letsdeel)
-        - name: url
-          description: Shows the api url in zendesk
-    - name: zd_sla_policy_history
-      description: |
-        Sla policy history table from zendesk support
-        Table links many-to-many SLAs & Name for different teams and therefore has no primary key.
-      columns:
-        - name: id
-          description: identifier
-        - name: updated_at
-          description: detail
-        - name: title
-          description: detail
-        - name: description
-          description: detail
-        - name: created_at
-          description: detail
-    - name: zd_sla_policy_metric_history
-      description: |
-        Sla metrics table from zendesk support
-        Table links many-to-many SLAs & Metrics for different priorities and therefore has no primary key.
-      columns:
-          - name: sla_policy_id
-            description: SLA unique identifier
-          - name: sla_policy_updated_at
-            description: timestamp for last sla update
-          - name: priority
-            description: |
-              Shows the ticket urgency:
-              1.high
-              2.low
-              3.normal
-              4.urgent
-          - name: metric
-            description:  |
-              Shows the ticket urgency:
-              1.agent_work_time
-              2.first_reply_time
-              3.next_reply_time
-              4.requester_wait_time
-          - name: target
-            description: shows the sla goal
-    - name: zd_satisfaction_rating
+    - name: zendesk_support_deel__satisfaction_rating
       description: |
         Tickets ratings table from zendesk support
         Table links many-to-many rating & tickets and therefore has no primary key.
@@ -595,7 +429,7 @@ models:
           description: shows the comment left with the score
         - name: created_at
           description: timestamp for creation
-    - name: zd_tickets_status_duration
+    - name: zendesk_support_deel__tickets_status_duration
       description: "Tickets Status Duration table"
       columns:
         - name: ticket_id
@@ -627,47 +461,11 @@ models:
           description:  Calculates how many hours the ticket was in "pending" status for EX team
         - name: ex_new_status_duration_hours
           description: Calculates how many hours the ticket was in "new" status for EX team
-    - name: zd_tickets_chats
-      description:  |
-        Chats details table
-        Table links many-to-many conversation & Agents participating in the same conversation and therefore has no primary key.
-      columns:
-        - name: ticket_id
-          description: link to tickets table
 
-        - name: conversation_id
-          description: Conversation Unique identifier. A chat can have multiple conversations
-
-        - name: conversation_start
-          description: Timestamp when the conversation with requester started
-
-        - name: conversation_end
-          description: Timestamp when the conversation with requester ended
-
-        - name: assigned_agent_id
-          description: Unique identifier of assigned agent
-
-        - name: assigned_agent
-          description: Shows the assigned agent name
-
-        - name: support_team_lead
-          description: Shows the team the agent belongs to
-
-        - name: group_assigned
-          description: Shows the group that was assigned to the ticket while the conversation took place
-
-        - name: conversation_lenght
-          description: Calculations the lengh of the conversation in seconds
-
-        - name: chat_first_response
-          description: Calculates the chat FRT timestamp
-
-        - name: agent_messages_count
-          description: Count the agent interaction with the requester in each conversation
-    - name: zd_organizations_member
+    - name: zendesk_support_deel__organizations_members
       description: "Table to map every user with their organization"
       columns:
-        - name: id
+        - name: organization_member_id
           description: PK
           tests:
             - unique
@@ -678,7 +476,7 @@ models:
 
         - name: organization_id
           description: Link to organizations table
-    - name: zd_jira_links
+    - name: zendesk_support_deel__jira_links
       description:  |
         Table to join ZD tickets with escalated JIRA issues
         Table links many-to-many ZD tickets & JIRA Issues and therefore has no primary key.
@@ -697,7 +495,7 @@ models:
 
         - name: jira_link_updated_at
           description: Timestamp with jira issue last update
-    - name: zd_agents_aggregations
+    - name: zendesk_support_deel__agents_aggregations
       description:  |
         Table with daily aggregations to see agents performance.
         Table links many-to-many days & user activity and therefore has no primary key.

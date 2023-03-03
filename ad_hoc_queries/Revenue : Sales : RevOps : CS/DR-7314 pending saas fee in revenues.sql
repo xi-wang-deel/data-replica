@@ -139,13 +139,13 @@ order by 1;
 with dev as (
     select to_char(REVENUE_DATE, 'YYYY-MM') mth, count(1) dev_cnt, round(sum(REVENUE_IN_USD)) dev_reve
     from DEV_ANALYTICS.DBT_REVENUE.FACT_REVENUES
-    --where REVENUE_STREAM_ID in (28, 29)
+    where REVENUE_STREAM_ID in (28, 29)
     group by 1
     order by 1
 ), prod as (
     select to_char(REVENUE_DATE, 'YYYY-MM') mth, count(1) prod_cnt, round(sum(REVENUE_IN_USD)) prod_reve
     from ANALYTICS.DBT_REVENUE.FACT_REVENUES
-    --where REVENUE_STREAM_ID in (28, 29)
+    where REVENUE_STREAM_ID in (28, 29)
     group by 1
     order by 1
 )
@@ -187,3 +187,24 @@ where REVENUE_KEY = 'e11da3fb02585bbedb61becc74f6f7e6';
 select *
 from DEV_TRANSFORMATION.DBT_REVENUE.REV_SERVICE_FEES
 where INVOICE_ID = 6265473;
+
+
+-- final check
+select to_char(fr.REVENUE_DATE, 'YYYY-MM') mth, fr.REVENUE_STREAM_ID, dr.REVENUE_STREAM,
+       round(sum(fr.REVENUE_IN_USD)) dev_reve,
+       round(sum(sum(fr.REVENUE_IN_USD)) over(partition by mth)) dev_reve
+from DEV_ANALYTICS.DBT_REVENUE.FACT_REVENUES fr
+join ANALYTICS.DBT_REVENUE.DIM_REVENUE_STREAM dr on dr.REVENUE_STREAM_ID = fr.REVENUE_STREAM_ID
+where 1=1--to_char(REVENUE_DATE, 'YYYY-MM') in ('2023-02')
+and fr.status = 'failed'
+group by 1,2,3
+order by 1, 4 desc;
+
+--
+select status,
+       round(sum(REVENUE_IN_USD)) dev_reve
+from ANALYTICS.DBT_REVENUE.FACT_REVENUES rev
+where status = 'failed'
+group by 1
+order by 1 desc,2;
+
