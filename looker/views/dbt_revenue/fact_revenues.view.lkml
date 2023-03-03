@@ -333,5 +333,22 @@ view: revenues {
       organization.company_name, organization.company_size, revenue_in_usd]
   }
 
+  parameter: recognition_type_parameter {
+    type: unquoted
+    allowed_value: {label: "Revenue Date" value: "revenue_date"}
+    allowed_value: {label: "Sales Date" value: "sales_date"}
+  }
+
+  dimension: dynamic_recognition_month{
+    label_from_parameter: recognition_type_parameter
+    sql:
+          {% if recognition_type_parameter._parameter_value == 'sales_date' %}
+            ${sales_revenue_month}
+          {% elsif recognition_type_parameter._parameter_value == 'revenue_date' %}
+            ${revenue_month}
+          {% else %}
+            ${revenue_month}
+          {% endif %} ;;
+  }
 
 }
