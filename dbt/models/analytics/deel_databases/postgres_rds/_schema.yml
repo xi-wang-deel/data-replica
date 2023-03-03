@@ -123,6 +123,18 @@ models:
       - name: count_active_shielded_contracts
         description: "Count of active shielded contracts"
 
+      - name: count_total_contracts_active_w_work_visa
+        description: "Count of active contracts with a work visa"
+
+      - name: count_total_contracts_active_w_mob_mgmt_fee_subscription
+        description: "Count of active contracts with a mobility management fee subscription"
+
+      - name: count_eor_contracts_active_w_work_visa
+        description: "Count of active EOR contracts with a work visa"
+
+      - name: count_eor_contracts_active_w_mob_mgmt_fee_subscription
+        description: "Count of active EOR contracts with a mobility management fee subscription"
+
       - name: count_eor_contracts_effective
         description: "Count of effective EOR contracts"
 
