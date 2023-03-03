@@ -1,6 +1,7 @@
 version: 2
 
-snapshots:
+models:
+
   - name: stg_deel_public__hris_termination_details
     description: |
       Data Owner: 
