@@ -1,7 +1,7 @@
 {{ config(
     materialized = 'view',
     schema = 'deel_hr',
-    tags = ['deel_hr']
+    tags = ['deel_hr','daily']
 ) }}
 
 
