@@ -1,0 +1,58 @@
+version: 2
+
+models:
+    - name: dim_partnerships_manager
+      description: "dim table with ref_codes and corresponding partnerships manager"
+      columns:
+        - name: account_id
+          description: account identifier in Salesforce
+          tests:
+            - not_null
+            - unique
+
+    - name: salesforce_stage_processing_time
+      description: "Table responsible for bringing the total days in each stage by opportunity_ID."
+      columns:
+        - name: opportunity_id
+          description: 'Primary key'
+          tests:
+            - unique
+            - not_null
+
+    - name: salesforce_contacts
+      description: "Brings information regarding last use of Deel from each contact inside of an account_id."
+
+    - name: fact_organization_activity
+      description: "fact table with grain of month and organization_id. Facts include contracts, contracts active, contracts payable, revenues, and invoices paid"
+      columns:
+        - name: date
+          description: |
+            {{ doc("date") }} the month for the facts
+
+        - name: organization_id
+          description:  |
+            {{ doc("organization_id_sales") }}
+
+        - name: eor_contracts_w_work_visa_payable
+          description:  |
+            {{ doc("eor_contracts_w_work_visa_payable") }}
+
+        - name: eor_contracts_w_mob_mgmt_fee_subscription_payable
+          description:  |
+            {{ doc("eor_contracts_w_mob_mgmt_fee_subscription_payable") }}
+
+        - name: total_contracts_w_work_visa_active
+          description:  |
+            {{ doc("total_contracts_w_work_visa_active") }}
+
+        - name: total_contracts_w_mob_mgmt_fee_subscription_active
+          description:  |
+            {{ doc("total_contracts_w_mob_mgmt_fee_subscription_active") }}
+
+        - name: eor_contracts_w_work_visa_active
+          description:  |
+            {{ doc("eor_contracts_w_work_visa_active") }}
+
+        - name: eor_contracts_w_mob_mgmt_fee_subscription_active
+          description:  |
+            {{ doc("eor_contracts_w_mob_mgmt_fee_subscription_active") }}
