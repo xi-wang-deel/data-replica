@@ -47,6 +47,7 @@ view: legalpad_opportunities_with_product_line_items {
 
   dimension: opportunity_line_item_id {
     type: string
+    primary_key: yes
     sql: ${TABLE}."OPPORTUNITY_LINE_ITEM_ID" ;;
   }
 
@@ -95,8 +96,32 @@ view: legalpad_opportunities_with_product_line_items {
     sql: ${TABLE}."STAGE" ;;
   }
 
+####################################
+######## Measures ##################
+####################################
+
   measure: count {
     type: count
-    drill_fields: [product_name, owner_name, opportunity_name, line_item_name]
+    drill_fields: [opp_line_item_drill_set*]
   }
+
+  measure: count_all_products {
+    type: sum
+    drill_fields: [opp_line_item_drill_set*]
+    sql: ${quantity} ;;
+  }
+
+  measure: sum_list_price {
+    type: sum
+    drill_fields: [opp_line_item_drill_set*]
+    sql: ${list_price} ;;
+  }
+
+####################################
+######## Sets ##################
+####################################
+
+set: opp_line_item_drill_set {
+  fields: [opportunity_name, owner_name, product_name, product_type, line_item_name, quantity, list_price]
+}
 }

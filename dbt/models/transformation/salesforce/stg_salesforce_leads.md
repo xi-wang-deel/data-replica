@@ -131,3 +131,11 @@ in case of multiples, but we use naming consistent with Salesforce definitions
 {% docs stg_salesforce_leads__nurtured_at %}
 The last time the lead reached nurture status (overwritten if it happens multiple times)
 {% enddocs %}
+
+{% docs stg_salesforce_leads__is_do_not_contact %}
+True if the user has opted out from being contacted at all
+{% enddocs %}
+
+{% docs stg_salesforce_leads__has_opted_out_of_email %}
+True if the user has opted out of being contacted by email
+{% enddocs %}

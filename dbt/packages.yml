@@ -6,7 +6,7 @@ packages:
     version: 0.7.0
 
   - package: get-select/dbt_snowflake_monitoring
-    version: 1.0.0
+    version: 3.0.0
 
   - package: brooklyn-data/dbt_artifacts
-    version: 1.2.0
+    version: 2.1.1

@@ -1,0 +1,114 @@
+import datetime
+import logging
+from airflow import DAG
+from airflow.models import Variable
+from airflow.utils.task_group import TaskGroup
+from airflow.operators.python import PythonOperator
+from slack_utils import slack_alert
+from snowflake_utils import snowflake_connection
+
+
+def get_individual_dev_environment_prefixes():
+    """
+    fetches a list of prefixes for each user
+    that need an individual dev env.
+    """
+    change_role = "use role developer;"
+    sql = """
+        select coalesce(env.preferred_db_prefix, u.first_name||left(u.last_name,1)) as prefix
+        from RAW.DATA_TEAM.INDIVIDUAL_ENVIRONMENTS as env
+        inner join SNOWFLAKE.ACCOUNT_USAGE.USERS as u on u.user_id = env.user_id
+    """
+    with snowflake_connection() as con:
+        cursor = con.cursor()
+        cursor.execute(change_role)
+        res = cursor.execute(sql)
+
+    prefix_list = [prefix[0] for prefix in res.fetchall()]
+    Variable.set("individual_env_prefixes", ",".join(prefix_list))
+
+
+def generate_individual_dev_environment(prefix: str, db: str):
+    """
+    generates an individual dev environment aka sandbox env
+    """
+    sandbox_prefix = f"sand_{prefix}_{db}"
+    logging.info(f"Generating {sandbox_prefix}...")
+    base_qry = f"""
+        create database if not exists {sandbox_prefix};
+        grant ownership on database {sandbox_prefix} to role cloner revoke current grants;
+        create or replace database {sandbox_prefix} clone {db};
+        grant ownership on database {sandbox_prefix} to role ACCOUNTADMIN revoke current grants;
+        grant ownership on all schemas in database {sandbox_prefix} to role ACCOUNTADMIN revoke current grants;
+        grant all on database {sandbox_prefix} to role cloner;
+        grant all on all schemas in database {sandbox_prefix} to role cloner;
+        grant ownership on all tables in database {sandbox_prefix} to role cloner revoke current grants;
+        grant ownership on all views in database {sandbox_prefix} to role cloner revoke current grants;
+        grant ownership on all functions in database {sandbox_prefix} to role cloner revoke current grants;
+        """
+    # Grant permissions to the looker user role
+    looker_perms = f"""
+    grant usage on database {sandbox_prefix} to reporter;
+
+    grant usage on all schemas in database {sandbox_prefix} to role reporter;
+    grant select on all tables in database {sandbox_prefix} to role reporter;
+    grant select on all views in database {sandbox_prefix} to role reporter;
+
+    grant usage on future schemas in database {sandbox_prefix} to role reporter;
+    grant select on future tables in database {sandbox_prefix} to role reporter;
+    grant select on future views in database {sandbox_prefix} to role reporter;
+    """
+    if db.lower() == "analytics":
+        base_qry += looker_perms
+
+    with snowflake_connection() as con:
+        cursor = con.cursor()
+        cursor.execute("use role cloner;")
+        for statement in base_qry.split(";"):
+            cursor.execute(statement)
+
+
+default_args = {
+    "owner": "Leo H",
+    "depends_on_past": False,
+    "on_failure_callback": slack_alert,
+    "start_date": datetime.datetime(2023, 2, 22),
+}
+
+dag = DAG(
+    dag_id="individual_dev_environments",
+    schedule_interval="30 0 * * *",
+    description="Generates individual dev environments for users with a row in raw.data_team.individual_environments",
+    catchup=False,
+    tags=["dev", "daily"],
+    default_args=default_args,
+    render_template_as_native_obj=True,
+)
+
+get_prefixes = PythonOperator(
+    dag=dag,
+    task_id="get_db_prefixes",
+    python_callable=get_individual_dev_environment_prefixes,
+)
+dbs = Variable.get(
+    "snowflake_dev_dbs", "transformation,analytics,outbound_integrations"
+)
+
+db_prefixes = Variable.get("individual_env_prefixes", "")
+if len(db_prefixes) > 0:
+    db_prefixes = db_prefixes.split(",")
+else:
+    db_prefixes = []
+
+for prefix in db_prefixes:
+    group_name = f"{prefix}_dbs"
+    with TaskGroup(dag=dag, group_id=group_name) as tg:
+        for db in dbs.split(","):
+            task_name = f"generate_{prefix}_{db}"
+            PythonOperator(
+                dag=dag,
+                python_callable=generate_individual_dev_environment,
+                op_kwargs={"prefix": prefix, "db": db},
+                task_id=task_name,
+            )
+    get_prefixes >> tg

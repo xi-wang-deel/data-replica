@@ -1,5 +1,5 @@
 view: vitally_objects {
-  sql_table_name: "DBT_SUCCESS"."VITALLY_OBJECTS"
+  sql_table_name: "DBT_SUCCESS"."CS_LEADERBOARD"
     ;;
 
   dimension: vitally_object_id {
@@ -147,12 +147,6 @@ view: vitally_objects {
     sql: ${TABLE}."ORGANIZATION_ID" ;;
   }
 
-  dimension: current_organization_id {
-    group_label: "Organization Dimensions"
-    type: string
-    sql: ${TABLE}."CURRENT_ORGANIZATION_ID" ;;
-  }
-
   dimension: last_inbound_message_date {
     group_label: "Organization Dimensions"
     type: date
@@ -212,7 +206,6 @@ view: vitally_objects {
     type: yesno
     sql: ${offboarding_date} <= current_date() and ${offboarding_date} >= current_date() - interval '30 days' ;;
   }
-
 
   dimension: tags {
     group_label: "Object Dimensions"
@@ -293,6 +286,39 @@ view: vitally_objects {
     type: count_distinct
     sql: ${vitally_object_id} ;;
     drill_fields: [vitally_object_id, organization.company_name, type, vitally_link, assignee_name, category_name, title, tags, project_name, created_date, due_date, completed_date]
+  }
+
+
+  dimension: obm_manager_email {
+    group_label: "Onboarding Dimensions"
+    type: string
+    sql: ${TABLE}."OBM_MANAGER_EMAIL" ;;
+  }
+
+
+  dimension: handoff_tier {
+    group_label: "Onboarding Dimensions"
+    type: string
+    sql: ${TABLE}."HANDOFF_TIER" ;;
+  }
+
+
+  dimension: cs_customer_tier {
+    group_label: "Organization Dimensions"
+    type: string
+    sql: ${TABLE}."CS_CUSTOMER_TIER" ;;
+  }
+
+
+  dimension: leaderboard_type {
+    type: string
+    sql: ${TABLE}."LEADERBOARD_TYPE" ;;
+  }
+
+  dimension: is_current_assignment {
+    group_label: "Organization Dimensions"
+    type: yesno
+    sql: ${TABLE}."IS_CURRENT_ASSIGNMENT" ;;
   }
 
 }

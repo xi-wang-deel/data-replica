@@ -50,6 +50,20 @@ select --DR 4295
     null as email,
     'amplemarket' as channel,
     null::timestamp as unsubscribe_time
+union
+select
+    email,
+    'salesforce' as channel,
+    created_at::timestamp as unsubscribe_time -- we do not know when the user opted out, but using the time when lead was created
+from {{ ref('stg_salesforce_leads') }}
+where is_do_not_contact or has_opted_out_of_email
+union
+select
+    email,
+    'salesforce' as channel,
+    created_at::timestamp as unsubscribe_time -- we do not know when the user opted out, but using the contact when lead was created
+from {{ ref('stg_salesforce_contacts') }}
+where is_do_not_contact or has_opted_out_of_email
 )
 
 select

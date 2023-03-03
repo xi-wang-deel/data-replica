@@ -112,6 +112,13 @@ view: product_roadmap_labels {
     label: "View in Jira"
   }
 
+  dimension: epic_summary_with_link {
+    type: string
+    sql: ${TABLE}."EPIC_SUMMARY";;
+    html: <a href="{{ epic_link._value }}" target="_blank"><img src="http://www.google.com/s2/favicons?domain=www.atlassian.com" height=16 width=16> {{ value }}</a> ;;
+    label: "Epic Summary & JIRA Link"
+  }
+
   dimension: issue_link {
     type: string
     sql: ${TABLE}."ISSUE_LINK";;
@@ -252,7 +259,52 @@ view: product_roadmap_labels {
   dimension: components_health {
     type: string
     sql: ${TABLE}."COMPONENTS_HEALTH" ;;
+    html: {% if value == 'Healthy'%}
+    <b style="color:MediumSeaGreen;"> ✅ Healthy <b>
+    {% elsif value == 'Needs work' %}
+    <b style="color:Orange;"> ⏳ Needs work <b>
+    {% else %}
+    <b style="color:Tomato;"> ❌  Not Healthy<b>
+    {% endif %}
+    ;;
   }
+
+  dimension: des_figma {
+    type: string
+    label: "DES Figma"
+    sql: ${TABLE}."DES_FIGMA_STATUS" ;;
+    html: {% if value == 'Done'%}
+    <b style="color:MediumSeaGreen;">✅ Done <b>
+    {% else %}
+    <b style="color:Tomato;"> ❌ Not Done<b>
+    {% endif %}
+    ;;
+  }
+
+  dimension: des_deel_ui {
+    type: string
+    label: "DES Deel UI"
+    sql: ${TABLE}."DES_DEEL_UI_STATUS" ;;
+    html: {% if value == 'Done'%}
+    <b style="color:MediumSeaGreen;">✅ Done <b>
+    {% else %}
+    <b style="color:Tomato;"> ❌ Not Done<b>
+    {% endif %}
+    ;;
+  }
+
+  dimension: des_documentation {
+    type: string
+    label: "DES Documentation"
+    sql: ${TABLE}."DES_DOCUMENTATION_STATUS" ;;
+    html: {% if value == 'Done'%}
+    <b style="color:MediumSeaGreen;">✅ Done <b>
+    {% else %}
+    <b style="color:Tomato;"> ❌ Not Done<b>
+    {% endif %}
+    ;;
+  }
+
 
   set: issue_detail {
     fields: [status_name,status_category, priority,issue_category,team_handling,issue_type, project_name, issue_summary ]
@@ -623,7 +675,7 @@ view: product_roadmap_labels {
     sql: ifnull(${implementation_completed_tickets} / 5,0) ;;
   }
 
-#### Other metrics
+#### Health metrics - Epic level
   measure: count_total_component_health_epics {
     type: count_distinct
     label: "Health - Count Total Health Epics"
@@ -644,6 +696,89 @@ view: product_roadmap_labels {
   }
 
 
+#### DES Design - Ticket level
+
+  measure: des_design_tickets {
+    type: count_distinct
+    label: "DES Design - Total tickets"
+    sql: case when ${issues_label} like '%DES-Design%' then ${issue_id} end;;
+  }
+
+  measure: des_design_completed_tickets {
+    type: count_distinct
+    label: "DES Design - Completed tickets"
+    sql: case when ${issues_label} like '%DES-Design%' and ${status_name} in ('Resolved','Closed') then ${issue_id} end;;
+  }
+
+  measure: des_design_completion {
+    type: number
+    value_format_name: percent_2
+    label: "DES Design - Tickets completion"
+    sql: ifnull(${des_design_completed_tickets} / nullif(${des_design_tickets},0),0) ;;
+  }
+
+#### DES Development - Ticket level
+
+  measure: des_development_tickets {
+    type: count_distinct
+    label: "DES Development - Total tickets"
+    sql: case when ${issues_label} like '%DES-Development%' then ${issue_id} end;;
+  }
+
+  measure: des_development_completed_tickets {
+    type: count_distinct
+    label: "DES Development - Completed tickets"
+    sql: case when ${issues_label} like '%DES-Development%' and ${status_name} in ('Resolved','Closed') then ${issue_id} end;;
+  }
+
+  measure: des_development_completion {
+    type: number
+    value_format_name: percent_2
+    label: "DES Development - Tickets completion"
+    sql: ifnull(${des_development_completed_tickets} / nullif(${des_development_tickets},0),0) ;;
+  }
+
+#### DES Refactoring - Ticket level
+
+  measure: des_refactoring_tickets {
+    type: count_distinct
+    label: "DES Refactoring - Total tickets"
+    sql: case when ${issues_label} like '%DES-Refactoring%' then ${issue_id} end;;
+  }
+
+  measure: des_refactoring_completed_tickets {
+    type: count_distinct
+    label: "DES Refactoring - Completed tickets"
+    sql: case when ${issues_label} like '%DES-Refactoring%' and ${status_name} in ('Resolved','Closed') then ${issue_id} end;;
+  }
+
+  measure: des_refactoring_completion {
+    type: number
+    value_format_name: percent_2
+    label: "DES Refactoring - Tickets completion"
+    sql: ifnull(${des_refactoring_completed_tickets} / nullif(${des_refactoring_tickets},0),0) ;;
+  }
+
+#### DES Figma Refactoring - Ticket level
+
+  measure: des_figma_refactoring_tickets {
+    type: count_distinct
+    label: "DES Figma Refactoring - Total tickets"
+    sql: case when ${issues_label} like '%DES-Figma-Refactor%' then ${issue_id} end;;
+  }
+
+  measure: des_figma_refactoring_completed_tickets {
+    type: count_distinct
+    label: "DES Figma Refactoring - Completed tickets"
+    sql: case when ${issues_label} like '%DES-Figma-Refactor%' and ${status_name} in ('Resolved','Closed') then ${issue_id} end;;
+  }
+
+  measure: des_figma_refactoring_completion {
+    type: number
+    value_format_name: percent_2
+    label: "DES Figma Refactoring - Tickets completion"
+    sql: ifnull(${des_figma_refactoring_completed_tickets} / nullif(${des_figma_refactoring_tickets},0),0) ;;
+  }
 
   ### TOTAL DESIGN SYSTEM METRICS
 

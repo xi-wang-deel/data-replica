@@ -81,7 +81,10 @@ select
     epic_status.epic_are_issues_closed,
     array_to_string(epics.labels_array, ', ') as epic_label,
     array_to_string(issues.labels_array, ', ') as issues_label,
-    epics.components_health
+    epics.components_health,
+    epics.des_figma_status,
+    epics.des_deel_ui_status,
+    epics.des_documentation_status
     from
         {{ ref('fact_jira_issues') }} as epics
         left join {{ ref('fact_jira_issues') }} as issues

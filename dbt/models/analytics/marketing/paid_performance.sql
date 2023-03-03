@@ -11,19 +11,20 @@ with final_heap_model as (
         channel_group,
         channel,
         campaign,
-        company_size,
-        has_hr_demo::string as has_hr_demo,
         sum(case when category = 'attribution_uniques' then occurences else 0 end) as attribution_uniques,
         sum(case when category = 'attribution_object_created' then occurences else 0 end) as attribution_object_created,
         sum(case when category = 'attribution_demo_booked' then occurences else 0 end) as attribution_demo_booked,
+        sum(case when category = 'attribution_demo_booked' and has_hr_demo then occurences else 0 end) as attribution_hr_demo_booked,
         sum(case when category = 'attribution_demo_completed' then occurences else 0 end) as attribution_demo_completed,
         sum(case when category = 'attribution_converted_to_opp' then occurences else 0 end) as attribution_converted_to_opp,
+        sum(case when category = 'attribution_converted_to_opp' and has_hr_demo then occurences else 0 end
+            ) as attribution_hr_demo_converted_to_opp,
         sum(case when category = 'attribution_opp_closed_won' then occurences else 0 end) as attribution_opp_closed_won
     from {{ ref('attribution_whole_funnel') }}
     where
         period >= '2021-06-01'
         and channel_group not in ('other', 'nonpaid', 'internal_deel_testing', 'organic')
-    group by 1,2,3,4,5,6
+    group by 1,2,3,4
 ),
 
 all_platform_data_channels as (
@@ -32,8 +33,6 @@ all_platform_data_channels as (
         channel_group,
         channel,
         campaign_name as campaign,
-        'not-available' as company_size,
-        'n/a' as has_hr_demo,
         sum(impressions) as impressions,
         sum(clicks) as clicks,
         sum(engagements) as engagements,
@@ -42,7 +41,7 @@ all_platform_data_channels as (
     from --transformation.dbt_attribution.stg_paid_campaign_day_aggr
         {{ ref('stg_paid_campaign_day_aggr') }}
     where day >= '2021-06-01'
-    group by 1,2,3,4,5,6
+    group by 1,2,3,4
 ),
 
 resources_downloaded as (
@@ -51,12 +50,10 @@ resources_downloaded as (
         channel_group,
         channel,
         campaign,
-        'not-available' as company_size,
-        'n/a' as has_hr_demo,
         sum(resource_downloaded) as resources_downloaded
     from --analytics.dbt_marketing.resource_downloads_attribution
         {{ ref('resource_downloads_attribution') }}
-    group by 1,2,3,4,5,6
+    group by 1,2,3,4
 ),
 
 final_table_base as (
@@ -65,8 +62,6 @@ select
     coalesce(a.channel_group, fhm.channel_group, dr.channel_group) as channel_group,
     coalesce(a.channel, fhm.channel, dr.channel) as channel,
     coalesce(a.campaign, fhm.campaign, dr.campaign, 'campaign_not_available') as campaign,
-    coalesce(fhm.company_size, a.company_size, dr.company_size) as company_size,
-    coalesce(fhm.has_hr_demo, a.has_hr_demo, dr.has_hr_demo) as has_hr_demo,
     coalesce(a.clicks, 0) as clicks,
     coalesce(a.impressions, 0) as impressions,
     coalesce(a.engagements, 0) as engagements,
@@ -75,8 +70,10 @@ select
     coalesce(fhm.attribution_uniques, 0) as uniques,
     coalesce(fhm.attribution_object_created, 0) as object_created,
     coalesce(fhm.attribution_demo_booked, 0) as demo_booked,
+    coalesce(fhm.attribution_hr_demo_booked, 0) as hr_demo_booked,
     coalesce(fhm.attribution_demo_completed, 0) as demo_completed,
     coalesce(fhm.attribution_converted_to_opp, 0) as converted_to_opp,
+    coalesce(fhm.attribution_hr_demo_converted_to_opp, 0) as hr_demo_converted_to_opp,
     coalesce(fhm.attribution_opp_closed_won, 0) as opp_closed_won,
     coalesce(dr.resources_downloaded, 0) as resources_downloaded
 from
@@ -86,15 +83,11 @@ from
         and a.channel_group = fhm.channel_group
         and a.channel = fhm.channel
         and a.campaign = fhm.campaign
-        and a.company_size = fhm.company_size
-        and a.has_hr_demo = fhm.has_hr_demo
     left join resources_downloaded as dr
         on dr.day = coalesce(a.day, fhm.day)::date
         and dr.channel_group = coalesce(a.channel_group, fhm.channel_group)
         and dr.channel = coalesce(a.channel, fhm.channel)
         and dr.campaign = coalesce(a.campaign, fhm.campaign, 'campaign_not_available')
-        and dr.company_size = coalesce(a.company_size, fhm.company_size)
-        and dr.has_hr_demo = coalesce(a.has_hr_demo, fhm.has_hr_demo)
 ),
 
 first_day_of_campaign as (
@@ -131,8 +124,6 @@ select
     f.channel_group,
     f.channel,
     f.campaign,
-    f.company_size,
-    f.has_hr_demo,
     case
         when ldws.last_paid_day < current_date - 4
             then 'Inactive'
@@ -151,9 +142,11 @@ select
     f.uniques,
     f.object_created,
     f.demo_booked,
+    f.hr_demo_booked,
     sum(f.demo_booked) over (partition by f.channel, f.campaign order by f.day asc rows unbounded preceding) as cumulative_demo_booked,
     f.demo_completed,
     f.converted_to_opp,
+    f.hr_demo_converted_to_opp,
     sum(f.converted_to_opp) over (partition by f.channel, f.campaign order by f.day asc rows unbounded preceding) as cumulative_converted_to_opp,
     f.opp_closed_won,
     f.resources_downloaded,
@@ -178,12 +171,10 @@ from
 )
 
 select
-    {{ dbt_utils.surrogate_key(['f.day', 'f.channel_group', 'f.channel', 'f.campaign', 'f.company_size', 'f.has_hr_demo']) }} as pk,
+    {{ dbt_utils.surrogate_key(['f.day', 'f.channel_group', 'f.channel', 'f.campaign']) }} as pk,
     f.day,
     f.channel_group,
     f.channel,
-    f.company_size,
-    f.has_hr_demo,
     f.campaign,
     coalesce(dc.campaign_type, 'not-matched') as campaign_type,
     coalesce(dc.campaign_group, 'not-matched') as campaign_group,
@@ -206,9 +197,11 @@ select
     sum(f.uniques) as uniques,
     sum(f.object_created) as object_created,
     sum(f.demo_booked) as demo_booked,
+    sum(f.hr_demo_booked) as hr_demo_booked,
     sum(f.cumulative_demo_booked) as cumulative_demo_booked,
     sum(f.demo_completed) as demo_completed,
     sum(f.converted_to_opp) as converted_to_opp,
+    sum(f.hr_demo_converted_to_opp) as hr_demo_converted_to_opp,
     sum(f.cumulative_converted_to_opp) as cumulative_converted_to_opp,
     sum(f.opp_closed_won) as opp_closed_won,
     sum(f.resources_downloaded) as resources_downloaded
@@ -218,4 +211,4 @@ left join --analytics.dbt_marketing.dim_campaign dc
     on dc.campaign_name = f.campaign
     and dc.channel_group = f.channel_group
     and dc.channel = f.channel
-group by 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18
+    {{ dbt_utils.group_by(n=16) }}

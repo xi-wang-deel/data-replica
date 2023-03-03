@@ -1,46 +1,6 @@
 version: 2
 
 models:
-    - name: clients_for_case_studies
-      description: >
-        Owner: Ramazan Basaran. List of clients in order to use in case studies
-      columns:
-        - name: pk
-          description: Primary key.
-          tests:
-            - unique
-            - not_null
-        - name: name
-          description: Organization name.
-        - name: account_owner
-          description: Account owner of organization. It is fetched from Salesforce.
-        - name: company_size_segment
-          description: '{{ doc("company_size_segment") }}'
-        - name: billing_country_code
-          description: Billing country of an organization. It could be different than legal entity country. It registered as alpha2 country code.
-        - name: first_payment_date
-          description: Date of first payment made by an organization.
-        - name: main_value
-          description: Main value to use Deel for an organization. It is filled by AOs on Salesforce.
-        - name: main_pain_point
-          description: Main pain point of an organization that encourages them to use Deel. It is filled by AOs on Salesforce.
-        - name: day
-          description: Date
-        - name: shield_revenue
-          description: Sum of revenue that is paid by organization for deel shield product
-        - name: premium_revenue
-          description: Sum of revenue that is paid by organization for deel premium product
-        - name: equipment_revenue
-          description: Sum of revenue that is paid to deel by organization for equipment expenses
-        - name: active_eor
-          description: Count of active EORs of an organization
-        - name: active_individual_contractor
-          description: Count of active individual contractors of an organization
-        - name: crypto_invoice_issued
-          description: Count of crypto invoices issued by an organization. Not crypto withdrawal, organizations add balance to their Deel account by crypto invoice.
-        - name: dpa_issued
-          description: Count of Data Processing Agreement (DPA) issued
-
     - name: dim_campaign
       description: >
         Owner: Bilal Muhammad. Marketing campaigns properties table. It may be used as reference table if any data of

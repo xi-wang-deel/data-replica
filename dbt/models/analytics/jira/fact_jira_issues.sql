@@ -122,9 +122,9 @@ zd_domain_for_escalations as (
        jl.jira_issue_id,
        t.custom_domain as zd_escalated_ticket_domain
     from
-        {{ ref('zd_jira_links') }} as jl
-        left join {{ ref('zd_tickets') }} as t
-            on jl.ticket_id = t.id
+        {{ ref('int_zendesk_support_deel__jira_links') }} as jl
+        left join {{ ref('int_zendesk_support_deel__tickets') }} as t
+            on jl.ticket_id = t.ticket_id
     qualify row_number() over(partition by jl.jira_issue_id order by jl.jira_link_created_at asc) = 1
 )
 
@@ -297,6 +297,9 @@ select
     ji.is_l3_escalated,
     ji.customer_tier,
     ji.components_health,
+    ji.des_figma_status,
+    ji.des_deel_ui_status,
+    ji.des_documentation_status,
     ji.sla_target_end,
     ji.gm_country,
     ji.gm_visa_type_array,

@@ -1,0 +1,13 @@
+version: 2
+
+models:
+  - name: stg_stripe_sorted__plan
+    description: |
+      Owner:
+      
+      Table storing sorted plan records from Stripe.
+
+    columns:
+      - name: plan_id
+        description: |
+          {{ doc("stripe_sorted__plan_plan_id") }}

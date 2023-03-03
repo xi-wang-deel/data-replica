@@ -16,6 +16,7 @@ select
     u.title,
     u.team,
     u.department,
+    u.sub_department,
     u.segment,
     u.region,
     u.sub_region,
@@ -23,6 +24,3 @@ select
     u.user_timezone,
     u.is_active
 from {{ ref('active_salesforce_users') }} as u
-
-
-

@@ -113,6 +113,17 @@ Channel the enduser used to contact us:
 15.whatsapp
 {% enddocs %}
 
+{% docs zendesk_support_deel_tickets__via_channel_category %} 
+Channel the enduser used to contact us:
+1.native_messaging: 'native_messaging', 'sunshine_conversations_api', 'chat'
+2.email: 'email', 'api', 'web', 'system'
+3.social_media: 'instagram_dm', 'sunshine_conversations_facebook_messenger', 'sunshine_conversations_twitter_dm', 'whatsapp'
+4.voice: voice
+5.mobile: 'sms', 'mobile'
+6.internal: 'side_conversation', 'sample_ticket'
+7.Other: not included in any previous category
+{% enddocs %}
+
 {% docs zendesk_support_deel_tickets__via_source_from_id %} 
 Link to source
 {% enddocs %}
@@ -251,4 +262,40 @@ Shows the domain associated to the root cause
 
 {% docs zendesk_support_deel_tickets__custom_internal_help_reason %} 
 Shows the reason for asking internal help
+{% enddocs %}
+
+{% docs zendesk_support_deel_tickets__custom_agent_owning_csat_id %} 
+Agent_id receiving the CSAT
+{% enddocs %}
+
+{% docs zendesk_support_deel_tickets__custom_agent_owning_csat %} 
+Agent receiving the CSAT
+{% enddocs %}
+
+{% docs zendesk_support_deel_tickets__custom_csat_reason %} 
+CSAT feedback
+{% enddocs %}
+
+{% docs zendesk_support_deel_tickets__custom_agent_resolution %} 
+CSAT resolution feedback
+{% enddocs %}
+
+{% docs zendesk_support_deel_tickets__custom_other_feedback %} 
+CSAT other feedback
+{% enddocs %}
+
+{% docs zendesk_support_deel_tickets__custom_agent_csat_followup %} 
+CSAT followup feedback
+{% enddocs %}
+
+{% docs zendesk_support_deel_tickets__custom_agent_csat_score %} 
+CSAT Score
+{% enddocs %}
+
+{% docs zendesk_support_deel_tickets__custom_deel_cs_csat_score %} 
+CSAT internal score
+{% enddocs %}
+
+{% docs zendesk_support_deel_tickets__custom_agent_empathy_score %} 
+CSAT empathy score
 {% enddocs %}

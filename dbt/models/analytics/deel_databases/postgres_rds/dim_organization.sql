@@ -326,6 +326,13 @@ select distinct
     ecfo.sum_expected_ftes,
     scw.crediting_window_start_dt,
 
+    -- Net Payment terms
+    bo.organization_payment_terms_id,
+    bo.netx_description,
+    bo.netx_type,
+    bo.netx_status,
+    bo.netx_days_until_payment_due,
+
     -- Active contracts info
     acs.count_total_contracts_active,
     acs.count_eor_contracts_active,

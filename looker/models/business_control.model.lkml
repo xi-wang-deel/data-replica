@@ -12,4 +12,31 @@ include: "../views/dbt_business_control/*.view.lkml"
 
 explore: month_metrics {}
 
-explore: contractor_fee_monthly_checks {}
+explore: contractor_fee_monthly_checks {
+  view_name: contractor_fee_monthly_checks
+  join: organization {
+    from: dim_organization
+    relationship: many_to_one
+    sql_on: ${organization.id} = ${contractor_fee_monthly_checks.organization_ID} ;;
+  }
+
+    join: fact_invoices {
+      from: fact_invoices
+      type: full_outer
+      relationship: many_to_one
+      sql_on: ${fact_invoices.invoice_id} = ${contractor_fee_monthly_checks.invoice_ID} ;;
+    }
+
+  join: team {
+    from: dim_team
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_invoices.team_id} = ${team.team_id} ;;
+  }
+
+  join: fact_contracts {
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_invoices.contract_id} = ${fact_contracts.contract_id} ;;
+  }
+}

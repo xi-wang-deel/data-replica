@@ -92,10 +92,12 @@ tags_inserted_at as (
            min(case when tg.tag in ('l2_confirmed') then tg.updated end) as tag_l2_confirmed_at,
            min(case when tg.tag in ('platform_project') then tg.updated end) as tag_platform_project_at,
            min(case when tg.tag in ('assigned_to_isaac') then tg.updated end) as tag_assigned_to_isaac_at,
-           min(case when tg.tag in ('assigned_to_layla') then tg.updated end) as tag_assigned_to_layla_at
+           min(case when tg.tag in ('assigned_to_layla') then tg.updated end) as tag_assigned_to_layla_at,
+           min(case when tg.tag in ('dsat_no_involvement') then tg.updated end) as tag_dsat_no_involvement_at,
+           min(case when tg.tag in ('dsat_remediation') then tg.updated end) as tag_dsat_remediation_at
 
     from {{ source('zendesk_support', 'ticket_tag_history') }} as tg
-    where tg.tag in ('sent_to_exp', 'sent_to_payroll', 'claim_ticket', 'escalated_to_payroll', 'escalate_to_kyc', 'escalate_to_emp_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'jira_escalated', 'support_internal_sla_breach', 'support_external_sla_breach', 'support_extended_sla_breach', 'support_handoff_breach', 'l2_confirmed', 'platform_project', 'assigned_to_isaac', 'assigned_to_layla')
+    where tg.tag in ('sent_to_exp', 'sent_to_payroll', 'claim_ticket', 'escalated_to_payroll', 'escalate_to_kyc', 'escalate_to_emp_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'jira_escalated', 'support_internal_sla_breach', 'support_external_sla_breach', 'support_extended_sla_breach', 'support_handoff_breach', 'l2_confirmed', 'platform_project', 'assigned_to_isaac', 'assigned_to_layla', 'dsat_no_involvement', 'dsat_remediation')
     and tg.tagged = true
     and tg.user_id not in (387334646758, 9673283190289)
     group by 1
@@ -632,6 +634,8 @@ base as (
             when tia.tag_platform_project_at < tia.tag_assigned_to_layla_at and tia.tag_assigned_to_layla_at > tia.tag_assigned_to_isaac_at then 'layla'
             end as platform_internally_escalated_to,
         tia.tag_platform_project_at,
+        tia.tag_dsat_no_involvement_at,
+        tia.tag_dsat_remediation_at,
         fea.first_assignee_name,
         fea.first_assignee_support_team_lead,
         fea.first_assignee_pod_affiliation,
@@ -940,6 +944,8 @@ select
     t.was_first_assigned_to_platform_and_internally_escalated,
     t.platform_internally_escalated_to,
     t.tag_platform_project_at,
+    t.tag_dsat_no_involvement_at,
+    t.tag_dsat_remediation_at,
     t.first_assignee_name,
     t.first_assignee_support_team_lead,
     t.first_assignee_pod_affiliation,

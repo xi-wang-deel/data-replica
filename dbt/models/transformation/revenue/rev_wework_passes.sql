@@ -28,6 +28,7 @@ wework_fees as (
         te.team_id,
         inv.paid_at,
         inv.issued_at,
+        inv.status,
         c.currency,
         abs(hr.total) as rev_amount,
         coalesce(inv.currency_rates['rates'][c.currency],1)::numeric(38,8) as rate,
@@ -55,7 +56,7 @@ wework_fees as (
                 on coalesce(tr.team_id, inv.team_id) = te.team_id
                 and te.organization_id != 34305
     group by
-        1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18
+        1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19
 )
 
 select
@@ -71,6 +72,7 @@ select
     wf.team_id,
     wf.paid_at,
     wf.issued_at,
+    wf.status,
     wf.currency,
     'wework' as type,
     wf.rev_amount,

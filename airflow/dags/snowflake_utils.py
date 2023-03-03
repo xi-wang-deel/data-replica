@@ -1,4 +1,5 @@
 import os
+import re
 import json
 import logging
 import snowflake.connector
@@ -6,7 +7,7 @@ from typing import Set
 from datetime import datetime, timezone
 from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.backends import default_backend
-from configs.deel_databases import DBT_SNAPSHOT_KEY
+from dbt_utils import get_snapshot_tables_from_manifest
 from airflow.models import Variable
 from airflow.hooks.base import BaseHook
 
@@ -143,11 +144,13 @@ def get_snapshot_tables():
     return tbls
 
 
-def check_snapshot_duplicates():
+def check_snapshot_duplicates() -> object:
+    """
+    takes all snapshot tables found on manifest.json
+    and check for duplicates.
+    """
     logging.info("Checking for snapshot duplicates")
-
-    target_db = os.getenv("SNOWFLAKE_TRANSFORMATION_DB")
-    schema_tbls = get_snapshot_tables()
+    manifest = get_snapshot_tables_from_manifest()
     con = snowflake_connection()
     dup_query = """
         select 1
@@ -157,50 +160,41 @@ def check_snapshot_duplicates():
         having count(*) > 1
         limit 1;
     """
+    delete_dups = []
+    cnt = 0
+    logging.info(f"NUMBER OF SNAPSHOT TABLES: {str(len(manifest.keys()))}")
 
-    tbl_keys = DBT_SNAPSHOT_KEY
-    missing_pk, delete_dups = [], []
-
-    try:
-        for schema, tables in schema_tbls.items():
-            for table in tables:
-                logging.info(f"Checking table {schema}.{table}")
-
-                if table not in tbl_keys:
-                    missing_pk.append(
-                        f"\n*********** Missing PK: {schema}.{table} ***********\n"
-                    )
-                    continue
-
-                pk = tbl_keys[table]
-
-                resuls = (
-                    con.cursor()
-                    .execute(
-                        dup_query.format(
-                            db=target_db, schema=schema, table=table, pk=pk
-                        )
-                    )
-                    .fetchall()
+    for table, info in manifest.items():
+        schema = info["schema"]
+        target_db = info["database"]
+        pk = re.sub(r"\W+", ",", info["unique_key"].strip())
+        cnt += 1
+        try:
+            results = (
+                con.cursor()
+                .execute(
+                    dup_query.format(db=target_db, schema=schema, table=table, pk=pk)
                 )
+                .fetchall()
+            )
+            if results:
+                sql = delete_sql(target_db, schema, table, pk)
+                delete_dups.append(sql)
 
-                if resuls:
-                    sql = delete_sql(schema, table, pk)
-                    delete_dups.append(sql)
-    finally:
-        con.close()
+        except snowflake.connector.errors.ProgrammingError as e:
+            logging.error("ERROR!!")
+            logging.error(e.msg)
+            continue
+    con.close()
 
-    if missing_pk:
-        logging.info(" ".join(missing_pk))
-
+    logging.info(f"Processed {str(cnt)} Snapshot tables.")
     if delete_dups:
         return f"use schema {target_db}.public;" + "\n".join(delete_dups)
 
     return
 
 
-def delete_sql(schema, table, pks):
-    target_db = os.getenv("SNOWFLAKE_TRANSFORMATION_DB")
+def delete_sql(target_db, schema, table, pks):
     join_pks = " and ".join([f"i.{k} = t.{k}" for k in pks.split(",")])
     pk_nums = ", ".join([str(i) for i in range(1, len(pks.split(",")) + 1)])
 
@@ -316,3 +310,83 @@ def remove_table_duplicates(
         )
     else:
         logging.info("Duplicates successfully removed!")
+
+
+def clone_db_for_drone(db="TRANSFORMATION", prefix="CLONE_", months_range="3"):
+    """
+    Clone the production databases to use for the Drone
+    """
+    with snowflake_connection() as con:
+        base_qry = """
+        create database if not exists {prefix}{db};
+        grant ownership on database {prefix}{db} to role cloner revoke current grants;
+        create or replace database {prefix}{db} clone {db};
+        grant ownership on database {prefix}{db} to role ACCOUNTADMIN revoke current grants;
+        grant ownership on all schemas in database {prefix}{db} to role ACCOUNTADMIN revoke current grants;
+        grant all on database {prefix}{db} to role cloner;
+        grant all on all schemas in database {prefix}{db} to role cloner;
+        grant ownership on all tables in database {prefix}{db} to role cloner revoke current grants;
+        grant ownership on all views in database {prefix}{db} to role cloner revoke current grants;
+        grant ownership on all functions in database {prefix}{db} to role cloner revoke current grants;
+        """
+
+        for query in base_qry.split(";"):
+            con.cursor().execute(
+                query.format(
+                    prefix=prefix,
+                    db=db,
+                )
+            )
+
+    delete_historical_data(db=prefix + db, months_range=months_range)
+
+
+def delete_historical_data(db="CLONE_TRANSFORMATION", months_range="3"):
+    with snowflake_connection() as con:
+        query = """
+        select CONCAT(A.TABLE_CATALOG,'.',A.TABLE_SCHEMA,'.',A.TABLE_NAME) AS TABLE_NM, A.COLUMN_NAME
+        from {db}.INFORMATION_SCHEMA.COLUMNS A
+        JOIN {db}.INFORMATION_SCHEMA.TABLES B ON (A.TABLE_SCHEMA,A.TABLE_NAME) = (B.TABLE_SCHEMA,B.TABLE_NAME)
+        where B.TABLE_TYPE = 'BASE TABLE'
+        AND DATA_TYPE IN ('TIMESTAMP_TZ','DATE','TIMESTAMP_NTZ', 'TIMESTAMP_LTZ')
+        AND COLUMN_NAME IN ('UPDATED_AT','UPDATEDAT','CREATEDAT','CREATED_AT','DB_UPDATED_AT','CREATED')
+        QUALIFY ROW_NUMBER() OVER (PARTITION BY A.TABLE_SCHEMA ,A.TABLE_NAME ORDER BY COLUMN_NAME DESC) = 1;
+        """
+        results = (
+            con.cursor()
+            .execute(
+                query.format(
+                    db=db,
+                )
+            )
+            .fetchall()
+        )
+
+        tbls = {}
+        for r in results:
+            tbls[r[0]] = r[1]
+
+        del_query = generate_delete_query_for_clone_db(
+            tables_dict=tbls, months_range=months_range
+        )
+
+        logging.info("Deletion query : ")
+        logging.info(del_query)
+
+        for query in del_query.split(";"):
+            con.cursor().execute(query)
+
+
+def generate_delete_query_for_clone_db(tables_dict={}, months_range="3"):
+
+    final_query = """"""
+    if tables_dict:
+        for table, column in tables_dict.items():
+            del_query = """
+            delete from {table_name} where {column_name} < DATEADD('MONTH',- {range}, DATE_TRUNC('MONTH',CURRENT_DATE));
+            """
+            final_query = final_query + del_query.format(
+                table_name=table, column_name=column, range=months_range
+            )
+
+    return final_query

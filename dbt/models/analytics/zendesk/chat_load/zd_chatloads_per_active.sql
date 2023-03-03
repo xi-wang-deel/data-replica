@@ -7,7 +7,7 @@
 
 with chat_loads as (
     select
-        tic.id as ticket_id,
+        tic.ticket_id as ticket_id,
         cast(date_trunc('month', tic.created_at) as date) as month,
         tic.last_chat_load_root_cause,
         tic.root_cause_team as team_name,
@@ -17,9 +17,9 @@ with chat_loads as (
         zd_groups.name as group_name,
         zd_users.profile_organization_id as organization_id,
         1 as ticket_counts
-    from {{ ref('zd_tickets') }} as tic
-    left join {{ ref('zd_groups') }} as zd_groups on tic.group_id = zd_groups.id
-    left join {{ ref('zd_users') }} as zd_users on tic.submitter_id = zd_users.id
+    from {{ ref('zendesk_support_deel__tickets') }} as tic
+    left join {{ ref('stg_zendesk_support_deel__groups') }} as zd_groups on tic.group_id = zd_groups.group_id
+    left join {{ ref('int_zendesk_support_deel__users') }} as zd_users on tic.submitter_id = zd_users.user_id
     where tic.last_chat_load_root_cause not in ('other__internal_email', 'other__duplicate_conversation__duplicate_conversation',
     'other__random/spam__random/spam')
     and tic.form_name != 'Support Internal requests'
@@ -117,7 +117,7 @@ card_tickets_ever_escalated_to as ( -- CTE for Fintech card users - they wanna c
         sum(case when (jcl.field_option_name = 'FinTech Operations Team') then 1 else 0 end) as zd_cards_escalated_to_fintech,
         sum(case when (jcl.field_option_name = 'Payments Engineering Team') then 1 else 0 end) as zd_cards_escalated_to_payments_eng
     from {{ ref('fact_jira_issues') }} as ji
-    left join {{ ref('zd_jira_links') }} as jl
+    left join {{ ref('int_zendesk_support_deel__jira_links') }} as jl
         on ji.issue_id = jl.jira_issue_id
     left join {{ ref('int_jira_changelogs') }} as jcl
         on jcl.issue_id = ji.issue_id

@@ -35,6 +35,7 @@ with source as (
         forecast_category,
         forecast_category_name,
         type_of_visas_c as type_of_visas,
+        deel_opportunity_type_c as deel_opportunity_type,
 
         -- booleans
         is_won,

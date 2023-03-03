@@ -38,9 +38,9 @@ with base_contracts as (
         iff(c.created_at > c.completed_at, c.created_at, c.completed_at) as __completed_at, -- some records have a compleation date older than the record creation. This allows them to flow in
         dateadd(d, 1, ifnull(iff(c.status in ('completed', 'cancelled', 'user_cancelled'), c.dbt_valid_from, null), __completed_at)) as _completed_at -- Account for finished contracts with no compleation date. Add a day for the dim_date join
     from {{ ref('contract_snapshot') }} c
+    where true
     {%- if is_incremental() %}
-    where 
-        c.dbt_valid_from > (select max(valid_from) from {{ this }})
+        and c.dbt_valid_from > (select max(valid_from) from {{ this }})
         {%- if daily_rollover %}
         or c.dbt_valid_to is null
         {%- endif -%}
@@ -54,7 +54,7 @@ with base_contracts as (
 -- A finished contract might have multiple records (dbt/fivetran issue). This removes those.
 -- Also checks for soft deleted records which deleted date got removed
 single_ending as (
-    select 
+    select
         *,
         ifnull(lag(_completed_at) over (partition by contract_id order by valid_from) != _completed_at, false) as _completed_lag,
         row_number() over (partition by contract_id, status, _completed_at is null, _deleted_at is null order by valid_from) as rn_extra_close
@@ -94,11 +94,11 @@ select
         and ((c.status in ('in_progress', 'processing_payment', 'waiting_for_client_payment') and c.completed_at is null)
             or (c.status in ('completed', 'cancelled', 'user_cancelled') and c.completed_at::date > d.date)
     ) as is_active,
-    lag(is_active) over (partition by c.contract_id order by d.date) != is_active and is_active = false 
+    lag(is_active) over (partition by c.contract_id order by d.date) != is_active and is_active = false
         and ifnull(c._completed_at, '2000-01-01')::date != d.date as is_back_inactive,
 
     c.contract_type = 'eor' and c.effective_date <= d.date as generates_eor_revenue,
-    
+
     ifnull(c._completed_at::date - interval '1 day', d.date + interval '1 day') <= d.date or c._deleted_at is not null as is_close,
     c._completed_at as closed_at,
     coalesce(ec.late_start_date, ec.start_date, c.effective_date) as actual_start_date,
@@ -118,8 +118,8 @@ select
         'America/Nuuk',         'America/Godthab',
         'America/Punta_Arenas', 'America/Santiago',
         c.timezone
-    ) as timezone, 
-    decode( 
+    ) as timezone,
+    decode(
         c.contract_type,
         'payg_milestones',          'milestone',
         'ongoing_time_based',       'fixed',
@@ -128,12 +128,12 @@ select
         'eor',                      'eor',
         'employee',                 'eor',
         'other'
-    ) as contract_type_group, 
-    -- noqa: enable=L039   
+    ) as contract_type_group,
+    -- noqa: enable=L039
 
     s.seniority_level,
     s.seniority_name,
-    
+
     c.name,
     nullif(c.state, '') as state,
     c.job_title_name,
@@ -142,7 +142,7 @@ select
     c.completion_date,
     c.effective_date,
     ec.first_deposit_paid_at,
-    
+
     c.client_signed_at,
     c.contractor_signed_at,
     datediff(d, c.created_at, greatest(c.client_signed_at, c.contractor_signed_at)) as time_to_countersign,
@@ -191,7 +191,7 @@ from
         and c.contract_id = ifnull(po.contract_id, c.contract_id)
         and po.profile_type = 'client'
         and t.organization_id is null
-    
+
     left join {{ active_snapshot('seniority_snapshot') }} s
         on c.seniority_id = s.seniority_id
 

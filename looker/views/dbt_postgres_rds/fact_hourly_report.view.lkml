@@ -194,6 +194,24 @@ view: fact_hourly_report {
     sql: ${type} = 'deduction' ;;
   }
 
+  dimension: mobility_line_item_category {
+    type: string
+    description: ""
+    sql:
+      case
+        when lower(description) ilike any (
+        '%immigration%processing%fee%',
+        '%immigration%business%letter%'
+    ) then 'immigration_fees'
+        when lower(description) ilike any (
+        '%government%statutory%legal%',
+        '%government%fee%'
+    ) then 'government_fees'
+        when lower(description) ilike any ('%documentation%fee%') then 'documentation_fees'
+        else 'other'
+    end;;
+  }
+
   ############################
   # MEASURES
   ############################
@@ -202,6 +220,27 @@ view: fact_hourly_report {
     type: count
     drill_fields: [contract_id, contractor.first_name, contractor.last_name,
       hourly_report_id, type, created_date, status, total, description ]
+  }
+
+  measure: count_immigration_fees {
+    type: count
+    filters: [mobility_line_item_category: "immigration_fees"]
+    drill_fields: [contract_id, contractor.first_name, contractor.last_name,
+      hourly_report_id, type, created_date, status, total_usd, description ]
+  }
+
+  measure: count_government_fees {
+    type: count
+    filters: [mobility_line_item_category: "government_fees"]
+    drill_fields: [contract_id, contractor.first_name, contractor.last_name,
+      hourly_report_id, type, created_date, status, total_usd, description ]
+  }
+
+  measure: count_documentation_fees {
+    type: count
+    filters: [mobility_line_item_category: "documentation_fees"]
+    drill_fields: [contract_id, contractor.first_name, contractor.last_name,
+      hourly_report_id, type, created_date, status, total_usd, description ]
   }
 
   measure: count_deductions {

@@ -32,8 +32,15 @@ invoice_data as (
         inv.currency_rates['risks'][inv.currency]::numeric(38, 8) as fx_risks,
         sum(iff(hr.type = 'health_benefit', hr.total / fx_rate, 0)) as health_benefit_usd,
         sum(iff(hr.type = 'health_allowance', hr.total / fx_rate, 0)) as health_allowance_usd,
-        sum(iff(hr.type = 'pension', iff(hr.total = 0, 0, 15), 0)) as pension_fee_usd,
-        sum(iff(hr.type not in ('health_benefit', 'pension', 'health_allowance'), hr.total / fx_rate, 0)) as health_fee_usd
+        sum(
+            case
+                when hr.type in ('pension') and hr.total in (0, 14, 15) then hr.total
+                when hr.type in ('pension_fee') then hr.total
+                else 0
+            end
+        ) as pension_fee_usd,
+        --sum(iff(hr.type in ('pension', 'pension_fee'), iff(hr.total = 0, 0, 15), 0)) as pension_fee_usd,
+        sum(iff(hr.type not in ('health_benefit', 'pension', 'pension_fee', 'health_allowance'), hr.total / fx_rate, 0)) as health_fee_usd
     from
         {{ date_snapshot('invoices_snapshot', 'invoice_id') }} inv
         join {{ date_snapshot('hourly_report_snapshot', 'hourly_report_id') }} hr
@@ -46,7 +53,7 @@ invoice_data as (
             or (inv.status = 'processing'
                 and inv.paid_at is not null)
             or (inv.processed_at is not null))
-        and (hr.type in ('health_benefit', 'pension', 'health_insurance_fee', 'health_allowance')
+        and (hr.type in ('health_benefit', 'pension', 'pension_fee', 'health_insurance_fee', 'health_allowance')
         or (hr.type = 'other' and lower(hr.description) in ('insurance fee', 'health insurance fee')) )
 
     group by 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14
@@ -104,12 +111,8 @@ select
     iff(health_benefit_usd > 0 or inv.health_allowance_usd > 0, hiar.premium_paid, 0) as insurance_premium_paid,
     insurance_premium_paid / inv.fx_rate as insurance_premium_paid_usd,
     hiar.date_month,
-    hprov.name as health_provider_name,
-    case
-        when inv.invoice_created_at >= '2021-08-01' and hprov.name = 'Canada life' then insurance_premium_paid_usd * 0.1 --Sterling
-        when inv.invoice_created_at >= '2021-08-01' and hprov.name ilike '%unisure%' then insurance_premium_paid_usd * 0.05 --Unisure
-        when inv.invoice_created_at >= '2022-02-01' and hprov.name = 'Interesse' then insurance_premium_paid_usd * 0.1 --Interesse
-    else 0 end as revenue_premium_share_usd
+    hprov.name as health_provider_name
+    -- Elijah removed the revenue_premium_share_usd logic from this model on 2023-02-16. Please use logic from base_eor_healthcare_events in the future
 from invoice_data inv
     join {{ date_snapshot('contract_snapshot', 'contract_id') }} c
         on inv.contract_id = c.contract_id

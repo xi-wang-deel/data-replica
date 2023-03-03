@@ -34,6 +34,11 @@ view: revenues {
     sql: ${TABLE}."INVOICE_OID" ;;
   }
 
+  dimension: status {
+    type: string
+    sql: ${TABLE}."STATUS" ;;
+  }
+
   dimension: contract_id {
     type: number
     sql: ${TABLE}."CONTRACT_ID" ;;

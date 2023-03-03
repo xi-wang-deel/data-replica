@@ -30,6 +30,32 @@ select
             then 'documents'
     end as module,
 
+    case
+        when not contains(data['result'], '{')
+            then data['result']
+        else coalesce(
+            parse_json(data['result'])['detailed']['AttachableResponse'][0]['Fault']['Error'][0]['Message'],
+            parse_json(data['result'])['Fault']['Error'][0]['Message'],
+            parse_json(data['result'])['message']['Message'],
+            parse_json(data['result'])['message']['Title'],
+            parse_json(data['result'])['Message'],
+            parse_json(data['result'])['message'],
+            parse_json(data['result'])['Title']
+        )::string
+    end as provider_error_message,
+
+    case
+        when not contains(data['error'], '{')
+            then data['error']
+        else coalesce(
+            parse_json(data['error'])['message'],
+            parse_json(data['error'])['Message'],
+            parse_json(data['error'])['Fault']['Error'][0]['Message']
+        )::string
+    end as deel_error_message,
+
+    lower(data['status'])::string as resource_status,
+
     -- Numerics
     -- Booleans
     is_synced,

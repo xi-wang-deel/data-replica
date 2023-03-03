@@ -126,4 +126,12 @@ The last time the lead reached nurture status (overwritten if it happens multipl
 
 {% docs stg_salesforce_contacts__is_no_show %}
 True if the lead missed a scheduled demo
-{% enddocs %}~~
+{% enddocs %}
+
+{% docs stg_salesforce_contacts__is_do_not_contact %}
+True if the user has opted out from being contacted at all
+{% enddocs %}
+
+{% docs stg_salesforce_contacts__has_opted_out_of_email %}
+True if the user has opted out of being contacted by email
+{% enddocs %}

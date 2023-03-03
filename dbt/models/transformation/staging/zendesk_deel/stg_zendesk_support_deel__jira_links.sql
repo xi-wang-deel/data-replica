@@ -34,5 +34,5 @@ select
 
 from
     {{ ref('zd_jira_links_snapshot') }}
-
+where dbt_valid_to is null
 

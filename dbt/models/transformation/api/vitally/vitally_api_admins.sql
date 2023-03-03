@@ -4,7 +4,8 @@
     schema = 'api_vitally',
     tags = ['vitally_api'],
     unique_key = 'user_id',
-    on_schema_change = 'append_new_columns'
+    on_schema_change = 'append_new_columns',
+    full_refresh = false
   )
 }}
 

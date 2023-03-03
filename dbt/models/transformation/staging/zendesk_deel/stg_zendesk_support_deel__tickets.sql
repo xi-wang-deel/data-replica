@@ -39,7 +39,20 @@ select
     tic.subject,
     tic.type,
     tic.url,
-    tic.via_channel,
+    case
+        when tic.via_channel in ('native_messaging', 'sunshine_conversations_api', 'chat') then 'native_messaging'
+        when tic.via_channel in ('email', 'api', 'web', 'system') then 'email'
+        else tic.via_channel
+    end as via_channel,
+    case
+        when tic.via_channel in ('native_messaging', 'sunshine_conversations_api', 'chat') then 'native_messaging'
+        when tic.via_channel in ('email', 'api', 'web', 'system') then 'email'
+        when tic.via_channel in ('instagram_dm', 'sunshine_conversations_facebook_messenger', 'sunshine_conversations_twitter_dm', 'whatsapp') then 'social_media'
+        when tic.via_channel = 'voice' then 'voice'
+        when tic.via_channel in ('sms', 'mobile') then 'mobile'
+        when tic.via_channel in ('side_conversation', 'sample_ticket') then 'internal'
+        else tic.via_channel
+    end as via_channel_category,
     tic.via_source_from_title,
     tic.via_source_rel,
     tic.custom_root_cause_employee_experience_,
@@ -54,6 +67,15 @@ select
     tic.custom_team as opening_team_identity,
     tic.custom_what_is_your_request_or_inquiry_related_to_,
     tic.custom_why_did_the_user_reach_out,
+    tic.custom_agent_owning_csat_id,
+    tic.custom_agent_owning_csat,
+    tic.custom_csat_reason,
+    tic.custom_agent_resolution,
+    tic.custom_other_feedback,
+    tic.custom_agent_csat_followup,
+    tic.custom_agent_csat_score,
+    tic.custom_deel_cs_csat_score,
+    tic.custom_agent_empathy_score,
     tic.custom_domain,
     tic.custom_internal_help_reason,
 
@@ -61,6 +83,10 @@ select
         when extract('minute', tic.created_at) >= 30 then time(date_trunc('hour', tic.created_at)) + interval '30 minute'
         else time(date_trunc('hour', tic.created_at))
     end as created_half_interval,
+    case
+        when datediff('day',tic.created_at,current_date()) > 30 then ' 30 days +'
+        else to_char(tic.created_at,'yyyy-mm-dd')
+    end as created_date_category,
     coalesce(tic.custom_ex_escalated_ticket, tic.custom_fin_crime_escalated_ticket, tic.custom_payroll_escalated_ticket,
             tic.custom_payroll_escalated_ticket, tic.custom_legal_escalated_ticket, tic.custom_mobility_escalated_ticket,
             tic.custom_ticket_escalated_from ) as escalated_side_ticket,

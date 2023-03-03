@@ -1,6 +1,6 @@
 view: tickets_norah_history_fact {
     view_label: "Tickets Norah History Fact"
-    sql_table_name: dbt_zendesk_support.zd_tickets_norah_history_fact ;;
+    sql_table_name: dbt_zendesk_support.zendesk_support_deel__tickets_norah_history_fact ;;
 
 
 ####### DIMENSIONS ###########

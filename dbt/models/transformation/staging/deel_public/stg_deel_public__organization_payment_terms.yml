@@ -10,9 +10,11 @@ models:
       Tracking the changes of the organization payment terms allowing to receive a payment from them days after the money is released to their contractors.
 
     columns:
-      - name: organization_payment_term_id
+      - name: organization_payment_terms_id
         description: |
           {{ doc("deel_public_organization_payment_terms__id") }}
+        tests:
+          - unique
 
       - name: updated_at
         description: |
@@ -21,8 +23,11 @@ models:
       - name: organization_id
         description: |
           {{ doc("deel_public_organization_payment_terms__organization_id") }}
+        tests:
+          - unique:
+              where: "netx_status = 'ACTIVE'"
 
-      - name: description
+      - name: netx_description
         description: |
           {{ doc("deel_public_organization_payment_terms__description") }}
 
@@ -30,15 +35,15 @@ models:
         description: |
           {{ doc("deel_public_organization_payment_terms__created_at") }}
 
-      - name: days_until_payment_due
+      - name: netx_days_until_payment_due
         description: |
           {{ doc("deel_public_organization_payment_terms__days_until_payment_due") }}
 
-      - name: type
+      - name: netx_type
         description: |
           {{ doc("deel_public_organization_payment_terms__type") }}
 
-      - name: status
+      - name: netx_status
         description: |
           {{ doc("deel_public_organization_payment_terms__status") }}
 

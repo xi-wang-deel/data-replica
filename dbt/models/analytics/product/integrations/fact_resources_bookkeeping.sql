@@ -18,9 +18,11 @@ acc_integrations as (
 first_failed_sync as (
     select
         resource_id,
-        false as is_synced_first
+        provider_error_message,
+        deel_error_message,
+        true as is_first_sync_failure
     from acc_resources
-    where is_synced = false
+    where resource_status in ('failed', 'error')
     qualify rank() over (partition by resource_id order by dbt_valid_from asc) = 1
 ),
 
@@ -36,15 +38,18 @@ final as (
         -- Strings
         acc_resources.type as resource_type,
         acc_resources.module as plugin_module,
+        acc_resources.resource_status,
         acc_integrations.type as integration_type,
+        first_failed_sync.provider_error_message,
+        first_failed_sync.deel_error_message,
 
         -- Numerics
         -- Booleans
-        acc_resources.is_synced as is_synced_now,
-        coalesce(first_failed_sync.is_synced_first, acc_resources.is_synced) as is_synced_first,
+        acc_resources.is_synced,
+        coalesce(first_failed_sync.is_first_sync_failure, false) as is_first_sync_failure,
         acc_resources._fivetran_deleted as is_deleted,
 
-        -- Datess
+        -- Dates
         -- Timestamps
         acc_resources.created_at,
         case

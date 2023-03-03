@@ -1,0 +1,481 @@
+{{ config(
+    materialized = "table",
+    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
+    schema = "zendesk_support",
+    tags = ["zendesk_support"]
+) }}
+
+with zd_tickets as (
+    select *
+    from {{ ref('int_zendesk_support_deel__tickets') }}
+),
+
+zd_users as (
+    select *
+    from {{ ref('int_zendesk_support_deel__users') }}
+),
+
+zd_tickets_field_history as (
+    select *
+    from {{ ref('int_zendesk_support_deel__tickets_field_history') }}
+),
+
+zd_tickets_comments as (
+    select *
+    from {{ ref('int_zendesk_support_deel__tickets_comments') }}
+),
+
+zd_jira_links as (
+    select *
+    from {{ ref('int_zendesk_support_deel__jira_links') }}
+),
+
+deel_decision_on_root_cause as (----esto deberia ser en mart
+    select
+        t.ticket_id,
+        max(iff(t.field_name = '1900004961013', t.value, null)) as deel_advance_decision,
+        max(iff(t.field_name = '1900004963053', t.value, null)) as poa_decision,
+        max(iff(t.field_name = 'EOR Quotes - Root Cause', t.value, null)) as eor_quote_decision, -- is a custom_field, already joined in field_history
+        max(iff(t.field_name = 'Product Area', t.value, null)) as product_area,
+        max(iff(t.field_name = 'What is your request or inquiry related to?', t.value, null)) as request_type
+    from
+        zd_tickets_field_history as t
+    where t.field_name in ('1900004961013', '1900004963053', 'EOR Quotes - Root Cause', 'Product Area', 'What is your request or inquiry related to?')
+        and t.is_update_active = 'Yes'
+    group by 1
+),
+
+last_comment as (
+    select
+        ticket_id,
+        max(case when comment_author_role = 'Agent' and is_public = true then created end) as last_agent_comment_created_at,
+        max(case when comment_author_role = 'Requester' and is_public = true then created end) as last_requestor_comment_created_at,
+        max(case when is_employee_experience = true and is_public = true then created end) as last_employee_experience_comment_created_at,
+        max(case when is_payroll = true and is_public = true then created end) as last_payroll_comment_created_at,
+        max(case when is_customer_support = true and is_public = true then created end) as last_customer_support_comment_created_at
+    from zd_tickets_comments
+    group by 1
+),
+
+zd_jira_incorrectly_escalated as (
+    select
+        jl.ticket_id,
+        jl.was_incorrectly_escalated
+    from
+        zd_jira_links as jl
+    where jl.was_incorrectly_escalated = 'true'
+    group by 1, 2
+),
+
+zd_with_jira_done as (
+    select
+        jl.ticket_id,
+        sum(case when jl.status_category != 'Done' then 1 else 0 end) as zd_has_active_jira_issues
+    from
+        zd_jira_links as jl
+    group by 1
+),
+
+zd_jira_team_owner as (
+     select
+        jl.ticket_id,
+        jl.team_owning_the_request
+    from
+        zd_jira_links as jl
+    where jl.team_owning_the_request is not null
+    qualify row_number() over(partition by jl.ticket_id order by jl.jira_link_updated_at asc) = 1
+),
+
+zd_all_metrics_events as (
+    select
+        ticket_id,
+        count(case when metric = 'agent_work_time' then ticket_id end) as count_agent_work_time,
+        count(case when metric = 'reply_time' and instance_id = 1 then ticket_id end) as count_first_reply_time,
+        count(case when metric = 'reply_time' and instance_id != 1 then ticket_id end) as count_next_reply_time,
+        count(case when metric = 'agent_work_time' and sla_breached_at is not null then ticket_id end) as count_agent_work_time_breach,
+        count(case when metric = 'reply_time' and sla_breached_at is not null and instance_id = 1 then ticket_id end) as count_first_reply_time_breach,
+        count(case when metric = 'reply_time' and sla_breached_at is not null and instance_id != 1 then ticket_id end) as count_next_reply_time_breach,
+        max(case when metric = 'agent_work_time' and sla_breached_at is not null then sla_breached_at end) as agent_work_time_breached_at,
+        max(case when metric = 'reply_time' and sla_breached_at is not null and instance_id = 1 then sla_breached_at end) as first_reply_time_breached_at,
+        max(case when metric = 'reply_time' and sla_breached_at is not null and instance_id != 1 then sla_breached_at end) as next_reply_time_breached_at,
+        max(case when metric = 'agent_work_time' and sla_breached_at is not null then sla_name end) as agent_work_time_sla_name,
+        max(case when metric = 'reply_time' and sla_breached_at is not null and instance_id = 1 then sla_name end) as first_reply_time_sla_name,
+        max(case when metric = 'reply_time' and sla_breached_at is not null and instance_id != 1 then sla_name end) as next_reply_time_sla_name,
+        avg(case when metric = 'reply_time' and instance_id = 1 then business_minutes_used_to_fulfill_sla end) as avg_min_first_reply_time,
+        avg(case when metric = 'reply_time' and instance_id != 1 then business_minutes_used_to_fulfill_sla end) as avg_min_next_reply_time
+    from {{ ref('int_zendesk_support_deel__slas') }}
+    group by 1
+),
+
+eor_onboarding_dimensions as (
+    select
+        fl.invited_employee_email,
+        fl.created_at,
+        fl.deel_countersigned_ea_timestamp,
+        fl.updated_at
+    from {{ ref('base_eor_employee_onboarding_flows') }} fl
+    qualify
+        row_number() over(partition by fl.invited_employee_email order by fl.created_at desc) = 1
+),
+
+count_reopens as (
+    select
+        ticket_id,
+        count(*) as times_reopened
+    from zd_tickets_field_history
+    where was_reopened = true
+    group by 1
+    having times_reopened > 0
+),
+
+count_comments as (
+    select
+        ticket_id,
+        count(created) as number_of_comments,
+        count(case when is_public = true and body ilike any('%employee%', '%experience%') then 1 end) as number_of_ex_comments
+    from
+        zd_tickets_comments
+    group by 1
+)
+
+select
+
+    -- IDs
+    t.ticket_id,
+    t.assignee_id,
+    t.brand_id,
+    t.brand_name,
+    t.external_id,
+    t.forum_topic_id,
+    t.group_id,
+    t.organization_id,
+    t.problem_id,
+    t.requester_id,
+    t.submitter_id,
+    t.ticket_form_id,
+    t.via_source_from_id,
+    t.custom_sunshine_user_id,
+    t.custom_sunshine_conversation_id,
+    t.custom_ex_escalated_ticket,
+    t.custom_ticket_escalated_from,
+    t.custom_fin_crime_escalated_ticket,
+    t.custom_payroll_escalated_ticket,
+    t.custom_legal_escalated_ticket,
+    t.custom_mobility_escalated_ticket,
+    t.custom_global_payroll_escalated_ticket,
+    coalesce(t.custom_ex_escalated_ticket, t.custom_fin_crime_escalated_ticket, t.custom_payroll_escalated_ticket, t.custom_payroll_escalated_ticket, t.custom_legal_escalated_ticket, t.custom_mobility_escalated_ticket, t.custom_ticket_escalated_from ) as escalated_side_ticket,
+    t.custom_escalator_id,
+    t.custom_side_ticket_id,
+    t.quote_contract_id,
+    t.internal_request_original_ticket_id,
+    t.custom_agent_owning_csat_id,
+
+    -- Strings
+    t.created_date_category,
+    t.created_half_interval,
+    t.description,
+    t.priority,
+    t.recipient,
+    t.type,
+    t.url,
+    t.via_channel,
+    t.via_channel_category,
+    t.via_source_rel,
+    t.status,
+    t.subject,
+    t.form_name,
+    t.custom_root_cause_employee_experience_,
+    t.custom_role,
+    t.via_source_from_title,
+    t.custom_issue_type,
+    t.custom_manual_kyc_root_cause,
+    t.custom_country,
+    t.custom_new_kyc_request_root_cause,
+    t.custom_employee_country,
+    t.custom_support_internal_help_request_type,
+    t.opening_team_identity,
+    t.custom_what_is_your_request_or_inquiry_related_to_,
+    t.custom_why_did_the_user_reach_out,
+    t.custom_internal_help_reason,
+    t.core_ops_program,
+    t.submitter_name,
+    t.submitter_role,
+    t.submitter_email,
+    t.escalator_name,
+    t.escalator_team_lead,
+    t.escalator_pod,
+    t.internal_help_requester_team_lead,
+    t.internal_help_requester_pod,
+    t.pod_priority_case,
+    t.all_tags_aggregated,
+    t.handoff_destination,
+    t.platform_internally_escalated_to,
+    t.first_group_ever,
+    t.second_group_ever,
+    t.zd_profile_type,
+    t.admin_tag,
+    t.sf_tier,
+    t.sf_team_size,
+    t.first_assignee_name,
+    t.first_assignee_support_team_lead,
+    t.first_assignee_pod_affiliation,
+    t.first_solver_name,
+    dar.deel_advance_decision,
+    dar.poa_decision,
+    dar.eor_quote_decision,
+    dar.product_area,
+    dar.request_type,
+    rci.last_chat_load_root_cause,
+    rci.root_cause_team,
+    rci.root_cause_domain_mapping as custom_domain,
+    rci.domain_product_team_mapping,
+    jto.team_owning_the_request as jira_escalated_team_owner,
+    coalesce(t.custom_root_cause_support, ti.custom_root_cause_support) as custom_root_cause_support,
+    ti2.status as escalated_side_ticket_status,
+    ti2.priority as escalated_side_ticket_priority,
+    zdu.name as escalated_ticket_assignee,
+    ame.agent_work_time_sla_name,
+    ame.first_reply_time_sla_name,
+    ame.next_reply_time_sla_name,
+    ame.avg_min_first_reply_time,
+    ame.avg_min_next_reply_time,
+    ti3.handoff_destination as escalated_ticket_handoffed_to,
+    ti3.priority as ticket_escalated_from_priority,
+
+    -- Numerics
+    t.advance_amount,
+    t.escalator_age,
+    t.first_assignee_age,
+    t.time_from_created_to_now_business_hours,
+    t.time_from_created_to_now_hours,
+    tsd.hold_status_duration_hours,
+    tr.times_reopened,
+    tc.number_of_comments,
+    tc.number_of_ex_comments,
+    ame.count_agent_work_time,
+    ame.count_first_reply_time,
+    ame.count_next_reply_time,
+    ame.count_agent_work_time_breach,
+    ame.count_first_reply_time_breach,
+    ame.count_next_reply_time_breach,
+
+    -- Booleans
+    t.brand_is_active,
+    t.brand_is_default,
+    t.tag_poa,
+    t.tag_advance,
+    t.tag_eor_quote,
+    t.tag_eor_amendment,
+    t.tag_eor_quote_and_amendment,
+    t.tags_to_exclude_for_cx,
+    t.tags_non_responsive,
+    t.tags_escalated_from_support,
+    t.tags_deescalate_to_support,
+    t.tags_tier_1,
+    t.tags_tier_2,
+    t.tags_strategic,
+    t.tags_admin_vip,
+    t.tags_admin_reduced_trust,
+    t.tags_client_profiletype,
+    t.tags_employee_profiletype,
+    t.tags_contractor_profiletype,
+    t.is_allow_channelback,
+    t.has_incidents,
+    t.is_public,
+    t.is_custom_jira_active_,
+    t.is_submitter_agent,
+    t.inbound_or_outbound,
+    t.is_norah,
+    t.is_norah_spam,
+    t.is_csm_email,
+    t.is_slack_norah,
+    t.is_cx_escalated,
+    t.is_cx_escalated_to_fincrime,
+    t.is_cx_escalated_to_ex,
+    t.is_cx_escalated_l1_to_l2,
+    t.is_cx_escalated_to_sales,
+    t.is_cx_escalated_to_csm,
+    t.is_cx_escalated_to_payroll,
+    t.is_cx_escalated_to_jira,
+    t.is_isaac,
+    t.is_layla,
+    t.is_long_hold_exit,
+    t.is_reopened_by_jira_update,
+    t.has_tag_client_churn_risk,
+    t.has_tag_csm_to_call_client_or_request_to_call_client,
+    t.has_tag_upset_client,
+    t.has_tag_reviews_no_response_from_user,
+    t.has_tag_dsat_no_involvement,
+    t.has_tag_dsat_remediation,
+    t.is_fastlane_approved,
+    t.is_fastlane_declined,
+    t.tags_l2_misecalated,
+    t.tags_l2_confirmed,
+    t.is_handoff_breached,
+    t.is_internally_breached,
+    t.is_externally_breached,
+    t.is_extendedly_breached,
+    t.is_l2_handoff_confirmed,
+    t.was_first_assigned_to_platform_and_internally_escalated,
+    iff(dar.deel_advance_decision ilike '%approved%', true, false) as is_deel_advance_approved,
+    iff(dar.poa_decision ilike '%approved%', true, false) as is_poa_approved,
+    iff(dar.eor_quote_decision ilike '%approved%', true, false) as is_eor_quote_approved,
+    iff(t.tags_deescalate_to_support = 1 or zdes.was_incorrectly_escalated = 'true', true, false) as was_incorrectly_escalated,
+    iff(t.status = 'hold' and zdji.zd_has_active_jira_issues = 0, true, false ) as zd_on_hold_with_jira_escalated_already_closed,
+    iff(t.created_at between eodi.created_at and coalesce(eodi.deel_countersigned_ea_timestamp, eodi.updated_at), true, false) as is_submitted_during_employee_onboarding,
+    ab.enduser_abandoned_after_5m_frt,
+    case
+        when t.handoff_destination is not null and t.last_handoff_at < (current_timestamp() - interval '27 hours') and tsd.hold_status_duration_hours > 24 then true   --27hs cause of GMT time
+    end as is_delayed_handoff,
+        case
+        when t.form_name = 'Support Internal requests'
+        and iff(ti.tags_deescalate_to_support = 1 or zdes2.was_incorrectly_escalated = 'true', true, false)
+        then true
+    end as original_ticket_was_incorrectly_escalated,
+    iff(ame.count_agent_work_time_breach > 0, true, false) as is_resolution_sla_breached,
+    iff(ame.count_first_reply_time_breach > 0, true, false) as is_first_reply_sla_breached,
+    iff(ame.count_next_reply_time_breach > 0, true, false) as is_next_reply_sla_breached,
+
+    -- Dates
+    t.internal_help_requester_cohort,
+    t.internal_help_requester_cohort_starting_flag,
+    t.internal_help_requester_cohort_flag,
+    t.escalator_cohort,
+    t.escalator_cohort_starting_flag,
+    t.escalator_cohort_flag,
+    t.first_assignee_cohort,
+    t.first_assignee_cohort_starting_flag,
+
+    -- Timestamps
+    t.created_at,
+    t.due_at,
+    t.updated_at,
+    t.max_escalated_at, --This has all Escalations Stamps
+    t.claimed_at,
+    t.jira_escalated_at,
+    t.last_handoff_at,   --- For SOP L2 only
+    t.tag_handoff_breach_at,
+    t.tag_internal_breach_at,
+    t.tag_external_breach_at,
+    t.tag_extended_breach_at,
+    --t.tag_l2_confirmed_at,
+    t.tag_platform_project_at,
+    t.tag_dsat_no_involvement_at,
+    t.tag_dsat_remediation_at,
+
+    t.first_escalated_at,
+
+    lc.last_agent_comment_created_at,
+    lc.last_requestor_comment_created_at,
+    lc.last_employee_experience_comment_created_at,
+    lc.last_payroll_comment_created_at,
+    lc.last_customer_support_comment_created_at,
+    rci.last_root_cause_date,
+    ti3.created_at as ticket_escalated_from_created_at,
+    ame.agent_work_time_breached_at,
+    ame.first_reply_time_breached_at,
+    ame.next_reply_time_breached_at,
+
+
+    -- Semi-structured data
+
+
+
+    ---Simplesat CX & ZD integration   --- ver si despues puedo mover a tabla intermedia de CSATS
+    coalesce(ur5.name, ur3.name, ur2.name, t.custom_agent_owning_csat) as custom_agent_owning_csat,
+    coalesce(ur5.support_team_lead, ur3.support_team_lead, ur2.support_team_lead) as csat_agent_team_lead,
+    coalesce(ur5.pod_affiliation, ur3.pod_affiliation, ur2.pod_affiliation) as csat_agent_pod,
+    coalesce(ur5.user_age, ur3.user_age, ur2.user_age) as csat_agent_age,
+    coalesce(ur5.agent_cohort, ur3.agent_cohort, ur2.agent_cohort) as csat_agent_cohort,
+    coalesce(ur5.agent_cohort_starting_flag, ur3.agent_cohort_starting_flag, ur2.agent_cohort_starting_flag) as csat_cohort_starting_flag,
+    iff(t.created_at > coalesce(ur3.agent_cohort_starting_flag, ur2.agent_cohort_starting_flag), true, false) as csat_agent_cohort_flag,
+    coalesce(cocsat.csat_reason, ss.agent_csta_reason, t.custom_csat_reason) as custom_csat_reason,
+    coalesce(ss.agent_resolution, t.custom_agent_resolution) as custom_agent_resolution,
+    coalesce(cocsat.csat_other_feedback, ss.other_feedback, t.custom_other_feedback) as custom_other_feedback,
+    coalesce(cocsat.csat_followup_answer, ss.follow_up_answer, t.custom_agent_csat_followup) as custom_agent_csat_followup,
+    coalesce(cocsat.csat_score, ss.agent_csat_score,
+                iff(t.custom_agent_csat_score = 'agent_csat_1',1,null),
+                iff(t.custom_agent_csat_score = 'agent_csat_2',2,null),
+                iff(t.custom_agent_csat_score = 'agent_csat_3',3,null),
+                iff(t.custom_agent_csat_score = 'agent_csat_4',4,null),
+                iff(t.custom_agent_csat_score = 'agent_csat_5',5,null)
+            )::int as custom_agent_csat_score,
+    coalesce(ss.deel_csat,
+                iff(t.custom_deel_cs_csat_score = 'agent_csat_1',1,null),
+                iff(t.custom_deel_cs_csat_score = 'agent_csat_2',2,null),
+                iff(t.custom_deel_cs_csat_score = 'agent_csat_3',3,null),
+                iff(t.custom_deel_cs_csat_score = 'agent_csat_4',4,null),
+                iff(t.custom_deel_cs_csat_score = 'agent_csat_5',5,null)
+            )::int as custom_deel_cs_csat_score,
+    coalesce(ss.agent_empathy_score,
+                iff(t.custom_agent_empathy_score = 'agent_csat_1',1,null),
+                iff(t.custom_agent_empathy_score = 'agent_csat_2',2,null),
+                iff(t.custom_agent_empathy_score = 'agent_csat_3',3,null),
+                iff(t.custom_agent_empathy_score = 'agent_csat_4',4,null),
+                iff(t.custom_agent_empathy_score = 'agent_csat_5',5,null)
+            )::int as custom_agent_empathy_score,
+    case
+        when cocsat.csat_status is not null then 'Cohere'
+        when coalesce(ss.agent_csat_score,sshrx.agent_csat_score) is not null then 'Simplesat'
+        when t.custom_agent_csat_score is not null then 'Zendesk'
+    end as csat_source,
+    cocsat.csat_status as cohere_csat_status,
+    cocsat.channel as cohere_channel,
+    cocsat.enduser_profile_type as cohere_enduser_profile_type,
+
+  ---Simplesat HRX & ZD integration
+    coalesce(cocsat.csat_score, sshrx.agent_csat_score) as hrx_csat_score,
+    coalesce(cocsat.csat_followup_answer, sshrx.follow_up_answer) as hrx_csat_follow_up_answer,
+    coalesce(ur5.name, sshrx.ticket_team_member_name) as hrx_csat_agent_name,
+    coalesce(ur5.email, sshrx.ticket_team_member_email) as hrx_csat_agent_email
+
+
+from
+     zd_tickets as t
+left join deel_decision_on_root_cause as dar
+    on dar.ticket_id = t.ticket_id
+left join last_comment as lc
+    on lc.ticket_id = t.ticket_id
+left join {{ ref('simplesat_cx') }} as ss
+    on ss.external_id = t.ticket_id
+left join {{ ref('simplesat_hrx') }} as sshrx
+    on sshrx.external_id = t.ticket_id
+left join {{ ref('int_zendesk_support_deel__users') }} as ur2
+    on t.custom_agent_owning_csat_id = ur2.user_id
+left join {{ ref('int_zendesk_support_deel__users') }} as ur3
+    on ss.ticket_team_member_email = ur3.email
+left join {{ ref('int_zendesk_support_deel__tickets_abandoned_chats') }} as ab
+    on ab.ticket_id = t.ticket_id
+left join {{ ref('int_zendesk_support_deel__tickets_status_duration') }} as tsd
+    on tsd.ticket_id = t.ticket_id
+left join {{ ref('int_zendesk_support_deel__root_cause_mapping') }} as rci
+    on rci.ticket_id = t.ticket_id
+left join zd_all_metrics_events as ame
+    on ame.ticket_id = t.ticket_id
+left join zd_jira_incorrectly_escalated as zdes
+    on zdes.ticket_id = t.ticket_id
+left join zd_with_jira_done as zdji
+    on zdji.ticket_id = t.ticket_id
+left join zd_jira_team_owner as jto
+    on jto.ticket_id = t.ticket_id
+left join eor_onboarding_dimensions as eodi --Join for employee onboarding dashboard - inbound email
+    on eodi.invited_employee_email = t.submitter_email and t.inbound_or_outbound = 'inbound'
+left join zd_tickets as ti
+    on t.internal_request_original_ticket_id = ti.ticket_id
+left join zd_tickets as ti2
+    on t.escalated_side_ticket = ti2.ticket_id
+left join zd_users as zdu
+    on ti2.assignee_id = zdu.user_id
+left join zd_tickets as ti3
+    on t.custom_ticket_escalated_from = ti3.ticket_id
+left join zd_jira_incorrectly_escalated as zdes2
+    on zdes2.ticket_id = ti.ticket_id
+left join {{ ref('int_heap_cohere_deel__csat_events') }} as cocsat
+    on cocsat.zendesk_ticket_id = t.ticket_id
+left join zd_users as ur5
+    on cocsat.agent_email = ur5.email
+left join count_reopens as tr
+    on tr.ticket_id = t.ticket_id
+left join count_comments as tc
+    on tc.ticket_id = t.ticket_id
+

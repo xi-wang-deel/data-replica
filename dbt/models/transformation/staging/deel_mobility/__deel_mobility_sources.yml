@@ -1,0 +1,9 @@
+version: 2
+
+sources:
+  - name: deel_mobility
+    schema: deel_mobility
+    database: RAW
+    tables:
+        - name: subscriptions
+          identifier: subscriptions

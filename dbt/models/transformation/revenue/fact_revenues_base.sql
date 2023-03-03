@@ -53,17 +53,18 @@ with revenue_union as (
         currency, -- This should always be USD
         amount_usd as revenue_in_usd,
         amount_usd as amount_in_local_currency,
-        1 as fx_rate
+        1 as fx_rate,
+        null as status
     from {{ ref('rev_advance_fee') }}
-    where 
-        revenue_date <= '{{ max_date }}' 
+    where
+        revenue_date <= '{{ max_date }}'
     {% if is_incremental() %}
-        and revenue_date >= '{{ processing_date }}' 
+        and revenue_date >= '{{ processing_date }}'
     {% endif %}
-    
+
     union all
-    select 
-        transaction_id, 
+    select
+        transaction_id,
         null as invoice_id,
         null as invoice_oid,
         null as contract_id,
@@ -72,7 +73,7 @@ with revenue_union as (
             when 'Deel Inc. - Card Delivery Fee' then 2
         end as revenue_stream_id,
         null as payment_method,
-        profile_id, 
+        profile_id,
         team_id,
         true as is_card_transaction,
         created_at::date as revenue_date,
@@ -81,23 +82,24 @@ with revenue_union as (
         currency, -- This should always be USD
         amount_usd,
         amount_usd as amount_in_local_currency,
-        1 as fx_rate
+        1 as fx_rate,
+        null as status
     from {{ ref('rev_deel_cards_fee') }}
-    where 
+    where
         revenue_date <= '{{ max_date }}'
     {% if is_incremental() %}
-        and revenue_date >= '{{ processing_date }}' 
+        and revenue_date >= '{{ processing_date }}'
     {% endif %}
-    
+
     union all
-    select 
+    select
         transaction_id,
         null as invoice_id,
         null as invoice_oid,
         null as contract_id,
         3 as revenue_stream_id,
         null as payment_method,
-        profile_id, 
+        profile_id,
         team_id,
         true as is_card_transaction,
         created_at::date as revenue_date,
@@ -106,23 +108,24 @@ with revenue_union as (
         currency,
         amount_usd,
         amount as amount_in_local_currency,
-        fx_rate
+        fx_rate,
+        null as status
     from {{ ref('rev_deel_cards_interchange') }}
-    where 
+    where
         revenue_date <= '{{ max_date }}'
     {% if is_incremental() %}
-        and revenue_date >= '{{ processing_date }}' 
+        and revenue_date >= '{{ processing_date }}'
     {% endif %}
 
     union all
-    select 
+    select
         transaction_id,
         invoice_id,
         invoice_oid,
         null as contract_id,
         6 as revenue_stream_id,
         null as payment_method,
-        profile_id, 
+        profile_id,
         team_id,
         false as is_card_transaction,
         created_at::date as revenue_date,
@@ -131,17 +134,18 @@ with revenue_union as (
         currency,
         amount_usd,
         rev_amount as amount_in_local_currency,
-        fx_rate
+        fx_rate,
+        null as status
     from {{ ref('rev_dlocal') }}
-    where 
+    where
         revenue_date <= '{{ max_date }}'
     {% if is_incremental() %}
-        and revenue_date >= '{{ processing_date }}' 
+        and revenue_date >= '{{ processing_date }}'
     {% endif %}
 
     union all
-    select 
-        transaction_id, 
+    select
+        transaction_id,
         invoice_id,
         invoice_oid,
         null as contract_id,
@@ -150,32 +154,33 @@ with revenue_union as (
             when 'equipment' then 11
         end as revenue_stream_id,
         null as payment_method,
-        profile_id, 
+        profile_id,
         team_id,
         false as is_card_transaction,
         created_at::date as revenue_date,
         created_at::date as sales_revenue_date,
         revenue_stream_type as type,
-        currency, 
+        currency,
         amount_usd,
         amount_usd as amount_in_local_currency,
-        1 as fx_rate
+        1 as fx_rate,
+        status
     from {{ ref('rev_contractual_rev') }}
-    where 
+    where
         revenue_date <= '{{ max_date }}'
     {% if is_incremental() %}
-        and revenue_date >= '{{ processing_date }}' 
+        and revenue_date >= '{{ processing_date }}'
     {% endif %}
 
     union all
-    select 
-        transaction_id, 
+    select
+        transaction_id,
         invoice_id,
         invoice_oid,
         null as contract_id,
         8 as revenue_stream_id,
         null as payment_method,
-        profile_id, 
+        profile_id,
         team_id,
         false as is_card_transaction,
         created_at::date as revenue_date,
@@ -184,23 +189,24 @@ with revenue_union as (
         currency,
         amount_usd,
         rev_amount as amount_in_local_currency,
-        fx_rate
+        fx_rate,
+        status
     from {{ ref('rev_early_pay_out') }}
-    where 
+    where
         revenue_date <= '{{ max_date }}'
     {% if is_incremental() %}
-        and revenue_date >= '{{ processing_date }}' 
+        and revenue_date >= '{{ processing_date }}'
     {% endif %}
 
     union all
-    select 
+    select
         transaction_id,
         invoice_id,
         invoice_oid,
         contract_id,
         9 as revenue_stream_id,
         null as payment_method,
-        profile_id, 
+        profile_id,
         team_id,
         false as is_card_transaction,
         invoice_issued_at::date as revenue_date,
@@ -209,13 +215,15 @@ with revenue_union as (
         contract_currency,
         amount_usd,
         amount as amount_in_local_currency,
-        fx_rate as fx_rate
+        fx_rate as fx_rate,
+        invoice_status as status
     from {{ ref('rev_eor_revenues') }}
     where
-        (amount_usd > 0 or (amount_usd = 0 and mobility_revenue_usd = 0))
+        (amount_usd > 0  or (amount_usd = 0 and mobility_revenue_usd = 0))
+        and has_management_line_item = true
         and revenue_date <= '{{ max_date }}'
     {% if is_incremental() %}
-        and revenue_date >= '{{ processing_date }}' 
+        and revenue_date >= '{{ processing_date }}'
     {% endif %}
 
     union all
@@ -235,7 +243,8 @@ with revenue_union as (
         contract_currency,
         mobility_revenue_usd,
         mobility_revenue as amount_in_local_currency,
-        fx_rate as fx_rate
+        fx_rate as fx_rate,
+        invoice_status as status
     from {{ ref('rev_eor_revenues') }}
     where
         mobility_revenue_usd > 0
@@ -245,14 +254,14 @@ with revenue_union as (
     {% endif %}
 
     union all
-    select 
-        transaction_id, 
+    select
+        transaction_id,
         invoice_id,
         invoice_oid,
         contract_id,
         10 as revenue_stream_id,
         null as payment_method,
-        profile_id, 
+        profile_id,
         team_id,
         false as is_card_transaction,
         invoice_issued_at::date as revenue_date,
@@ -261,13 +270,14 @@ with revenue_union as (
         invoice_currency as currency,
         pension_fee_usd,
         pension_fee_usd / fx_rate as amount_in_local_currency,
-        fx_rate
+        fx_rate,
+        invoice_status as status
     from {{ ref('rev_eor_revenue_grid') }}
-    where 
+    where
         pension_fee_usd > 0
         and revenue_date <= '{{ max_date }}'
     {% if is_incremental() %}
-        and revenue_date >= '{{ processing_date }}' 
+        and revenue_date >= '{{ processing_date }}'
     {% endif %}
 
     union all
@@ -287,7 +297,8 @@ with revenue_union as (
         invoice_currency as currency,
         health_fee_usd,
         health_fee_usd / fx_rate as amount_in_local_currency,
-        fx_rate
+        fx_rate,
+        invoice_status as status
     from {{ ref('rev_eor_revenue_grid') }}
     where
         health_fee_usd > 0
@@ -295,94 +306,97 @@ with revenue_union as (
     {% if is_incremental() %}
         and revenue_date >= '{{ processing_date }}'
     {% endif %}
-    
+
     union all
-    select 
+    select
         transaction_id,
         invoice_id,
         invoice_oid,
         null as contract_id,
         12 as revenue_stream_id,
         null as payment_method,
-        profile_id, 
-        team_id, 
+        profile_id,
+        team_id,
         false as is_card_transaction,
         created_at::date as revenue_date,
         created_at::date as sales_revenue_date,
         'fx_advance_fee' as type,
-        currency, 
+        currency,
         amount_usd,
         rev_amount as amount_in_local_currency,
-        fx_rate
+        fx_rate,
+        null as status
     from {{ ref('rev_fx_advance_fee') }}
-    where 
+    where
         revenue_date <= '{{ max_date }}'
     {% if is_incremental() %}
-        and revenue_date >= '{{ processing_date }}' 
+        and revenue_date >= '{{ processing_date }}'
     {% endif %}
 
     union all
-    select 
-        transaction_id, 
+    select
+        transaction_id,
         null as invoice_id,
         null as invoice_oid,
         null as contract_id,
-        case revenue_type 
+        case revenue_type
             when 'deel_card' then 13
             when 'expenditure' then 14
         end as revenue_stream_id,
         null as payment_method,
-        profile_id, 
+        profile_id,
         team_id,
         true as is_card_transaction,
         created_at::date as revenue_date,
         created_at::date as sales_revenue_date,
         revenue_type as type,
-        currency, 
+        currency,
         amount_usd,
         amount_usd as amount_in_local_currency,
-        amount / ifnull(nullif(amount_usd, 0), 1) as fx_rate
+        amount / ifnull(nullif(amount_usd, 0), 1) as fx_rate,
+        null as status
     from {{ ref('rev_fx_deel_card') }}
-    where 
+    where
         revenue_date <= '{{ max_date }}'
     {% if is_incremental() %}
-        and revenue_date >= '{{ processing_date }}' 
+        and revenue_date >= '{{ processing_date }}'
     {% endif %}
-    
+
     union all
-    select 
-        transaction_id, 
+    select
+        transaction_id,
         invoice_id,
         invoice_oid,
         null as contract_id,
         15 as revenue_stream_id,
         null as payment_method,
-        profile_id, 
+        profile_id,
         team_id,
         false as is_card_transaction,
         paid_at::date as revenue_date,
         paid_at::date as sales_revenue_date,
         'fx_deel_crypto' as type,
-        currency, 
+        currency,
         amount_usd,
         rev_amount as amount_in_local_currency,
-        fx_rate
+        fx_rate,
+        null as status
     from {{ ref('rev_fx_deel_crypto') }}
-    where 
+    where
         revenue_date <= '{{ max_date }}'
     {% if is_incremental() %}
-        and revenue_date >= '{{ processing_date }}' 
+        and revenue_date >= '{{ processing_date }}'
     {% endif %}
 
     union all
-    select 
-        transaction_id, 
+    select
+        transaction_id,
         invoice_id,
         invoice_oid,
         null as contract_id,
         16 as revenue_stream_id,
         null as payment_method,
-        profile_id, 
+        profile_id,
         team_id,
         false as is_card_transaction,
         paid_at::date as revenue_date,
@@ -391,22 +405,23 @@ with revenue_union as (
         currency,
         amount_usd,
         rev_amount as amount_in_local_currency,
-        fx_rate
+        fx_rate,
+        null as status
     from {{ ref('rev_fx_pay_in_spread') }}
-    where 
+    where
         revenue_date <= '{{ max_date }}'
     {% if is_incremental() %}
-        and revenue_date >= '{{ processing_date }}' 
+        and revenue_date >= '{{ processing_date }}'
     {% endif %}
 
     union all
-    select 
-        transaction_id, 
+    select
+        transaction_id,
         invoice_id,
         invoice_oid,
         null as contract_id,
         case payment_type
-            when 'fx_spread' then 17 
+            when 'fx_spread' then 17
             when 'exchange_fixed' then 23
             when 'exchange_variable' then 24
             when 'provider_fixed' then 25
@@ -422,22 +437,23 @@ with revenue_union as (
         currency,
         amount_usd,
         amount as amount_in_local_currency,
-        fx_rate
+        fx_rate,
+        null as status
     from {{ ref('rev_fx_pay_out') }}
-    where 
+    where
         revenue_date <= '{{ max_date }}'
     {% if is_incremental() %}
-        and revenue_date >= '{{ processing_date }}' 
+        and revenue_date >= '{{ processing_date }}'
     {% endif %}
 
     union all
-    select 
+    select
         transaction_id,
         invoice_id,
         invoice_oid,
         null as contract_id,
-        case provider_type 
-            when 'Fixed' then 18 
+        case provider_type
+            when 'Fixed' then 18
             when 'Variable' then 19
         end as revenue_stream_id,
         null as payment_method,
@@ -447,20 +463,21 @@ with revenue_union as (
         paid_at::date as revenue_date,
         paid_at::date as sales_revenue_date,
         provider_type as type,
-        currency, 
+        currency,
         amount_usd,
         amount as amount_in_local_currency,
-        fx_rate
+        fx_rate,
+        status
     from {{ ref('rev_pay_in_provider') }}
-    where 
+    where
         revenue_date <= '{{ max_date }}'
     {% if is_incremental() %}
-        and revenue_date >= '{{ processing_date }}' 
+        and revenue_date >= '{{ processing_date }}'
     {% endif %}
 
     union all
-    select 
-        transaction_id, 
+    select
+        transaction_id,
         invoice_id,
         invoice_oid,
         null as contract_id,
@@ -475,17 +492,18 @@ with revenue_union as (
         currency,
         amount_usd,
         amount as amount_in_local_currency,
-        fx_rate
+        fx_rate,
+        status
     from {{ ref('rev_payment_fees') }}
-    where 
+    where
         revenue_date <= '{{ max_date }}'
     {% if is_incremental() %}
-        and revenue_date >= '{{ processing_date }}' 
+        and revenue_date >= '{{ processing_date }}'
     {% endif %}
 
     union all
-    select 
-        transaction_id, 
+    select
+        transaction_id,
         invoice_id,
         invoice_oid,
         null as contract_id,
@@ -495,7 +513,7 @@ with revenue_union as (
             when 'pay_pal' then 27
         end as revenue_stream_id,
         null as payment_method,
-        profile_id, 
+        profile_id,
         team_id,
         false as is_card_transaction,
         paid_at::date as revenue_date,
@@ -504,17 +522,18 @@ with revenue_union as (
         currency,
         amount_usd,
         rev_amount as amount_in_local_currency,
-        fx_rate
+        fx_rate,
+        null as status
     from {{ ref('rev_third_party_transactions') }}
-    where 
+    where
         revenue_date <= '{{ max_date }}'
     {% if is_incremental() %}
-        and revenue_date >= '{{ processing_date }}' 
+        and revenue_date >= '{{ processing_date }}'
     {% endif %}
 
     union all
-    select 
-        transaction_id, 
+    select
+        transaction_id,
         invoice_id,
         invoice_oid,
         real_contract_id as contract_id,
@@ -529,37 +548,39 @@ with revenue_union as (
         currency,
         amount_usd,
         rev_amount as amount_in_local_currency,
-        fx_rate
+        fx_rate,
+        status
     from {{ ref('rev_saas_fees_and_premium') }}
-    where 
+    where
         revenue_date <= '{{ max_date }}'
     {% if is_incremental() %}
-        and revenue_date >= '{{ processing_date }}' 
+        and revenue_date >= '{{ processing_date }}'
     {% endif %}
 
     union all
-    select 
-        transaction_id, 
+    select
+        transaction_id,
         invoice_id,
         invoice_oid,
         contract_id,
         iff(is_deel_shield = true, 5, 29) as revenue_stream_id,
         null as payment_method,
-        profile_id, 
+        profile_id,
         team_id,
         false as is_card_transaction,
-        issued_at::date revenue_date,
+        issued_at::date as revenue_date,
         paid_at::date as sales_revenue_date,
         'service_fees' as type,
         currency,
         amount_usd,
         deel_fee as amount_in_local_currency,
-        fx_rate
+        fx_rate,
+        status
     from {{ ref('rev_service_fees') }}
-    where 
+    where
         revenue_date <= '{{ max_date }}'
     {% if is_incremental() %}
-        and revenue_date >= '{{ processing_date }}' 
+        and revenue_date >= '{{ processing_date }}'
     {% endif %}
 
     union all
@@ -579,7 +600,8 @@ with revenue_union as (
         invoice_item_currency as currency,
         management_fee_usd,
         management_fee,
-        fx_rate
+        fx_rate,
+        invoice_status as status
     from {{ ref('rev_shield_new_model') }}
     where
         revenue_date <= '{{ max_date }}'
@@ -588,7 +610,7 @@ with revenue_union as (
     {% endif %}
 
     union all
-    select 
+    select
         transaction_id,
         invoice_id,
         invoice_oid,
@@ -604,17 +626,18 @@ with revenue_union as (
         currency,
         amount_usd,
         rev_amount as amount_in_local_currency,
-        fx_rate
+        fx_rate,
+        null as status
 
     from {{ ref('rev_transferwise_fee') }}
-    where 
+    where
         revenue_date <= '{{ max_date }}'
     {% if is_incremental() %}
-        and revenue_date >= '{{ processing_date }}' 
+        and revenue_date >= '{{ processing_date }}'
     {% endif %}
 
     union all
-    select 
+    select
         transaction_id,
         invoice_id,
         invoice_oid,
@@ -630,12 +653,13 @@ with revenue_union as (
         'USD' as currency, -- The currency conversions are hard coded
         amount_usd,
         amount_usd as amount_in_local_currency,
-        1 as fx_rate
+        1 as fx_rate,
+        null as status
     from {{ ref('rev_transferwise_revenue') }}
-    where 
+    where
         revenue_date <= '{{ max_date }}'
     {% if is_incremental() %}
-        and revenue_date >= '{{ processing_date }}' 
+        and revenue_date >= '{{ processing_date }}'
     {% endif %}
 
     union all
@@ -655,7 +679,8 @@ with revenue_union as (
         currency,
         amount_usd,
         rev_amount as amount_in_local_currency,
-        fx_rate
+        fx_rate,
+        status
     from {{ ref('rev_hofy_equipment') }}
     where
         revenue_date <= '{{ max_date }}'
@@ -680,7 +705,8 @@ with revenue_union as (
         currency,
         amount_usd,
         rev_amount as amount_in_local_currency,
-        fx_rate
+        fx_rate,
+        status
     from {{ ref('rev_wework_passes') }}
     where
         revenue_date <= '{{ max_date }}'
@@ -706,7 +732,8 @@ with revenue_union as (
         currency,
         amount_usd,
         amount_in_local_currency,
-        1 as fx_rate
+        1 as fx_rate,
+        null as status
     from {{ source('google_sheets', 'revenues_manual_input') }}
     where
         revenue_date <= '{{ max_date }}'
@@ -731,14 +758,15 @@ with revenue_union as (
         currency,
         amount_usd,
         rev_amount as amount_in_local_currency,
-        fx_rate
+        fx_rate,
+        status
     from {{ ref('rev_background_checks') }}
     where
         revenue_date <= '{{ max_date }}'
     {% if is_incremental() %}
         and revenue_date >= '{{ processing_date }}'
     {% endif %}
-
+{# note: commented-out until finance team have a clear vision around GP revenues
     union all
     select
         transaction_id,
@@ -761,13 +789,15 @@ with revenue_union as (
         invoice_currency as currency,
         gp_fee_usd as amount_usd,
         gp_fee as amount_in_local_currency,
-        c_fx_rate as fx_rate
+        c_fx_rate as fx_rate,
+        status
     from {{ ref('rev_gp') }}
     where
         revenue_date between '2023-01-01' and '{{ max_date }}' -- dynamic calculation only from 1st of Jan'23 - Finance decision
     {% if is_incremental() %}
         and revenue_date >= '{{ processing_date }}'
     {% endif %}
+#}
 ),
 
 profiles_to_split_input as ( -- prevention in case base_profile_team_mapping will have refresh issues
@@ -776,7 +806,7 @@ profiles_to_split_input as ( -- prevention in case base_profile_team_mapping wil
         date,
         profile_type,
         team_id,
-        sum(count(1)) over(partition by profile_id, date, profile_type) as team_count
+        sum(count(*)) over(partition by profile_id, date, profile_type) as team_count
     from {{ ref('base_profile_team_mapping') }}
     group by 1,2,3,4
 )
@@ -810,6 +840,7 @@ select
     ru.amount_in_local_currency / ifnull(ptsi.team_count, 1) as revenue_in_local_currency,
     ru.currency,
     ru.fx_rate,
+    ru.status,
     {{ dbt_utils.surrogate_key(['ru.transaction_id', 'ru.invoice_id', 'ru.contract_id', 'ru.revenue_date', 'ru.revenue_stream_id', 'ifnull(ru.team_id, ptsi.team_id)', 'ru.type']) }} as revenue_key
 from
     revenue_union ru

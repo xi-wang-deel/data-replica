@@ -68,6 +68,11 @@ explore: outbound_leads {
 
 }
 
+explore: fact_prospects {
+  label: "Salesforce Prospects"
+  hidden: yes
+}
+
 explore: gtm_funnel_action_date {
   join: dim_client_country {
     type: left_outer
@@ -150,8 +155,6 @@ explore: heap_website_sessions {
     sql_on: ${heap_website_sessions.country} = ${session_country.country}  ;;
   }
 }
-
-explore: clients_for_case_studies {}
 
 explore: search_keywords {}
 

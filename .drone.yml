@@ -362,6 +362,10 @@ steps:
       from_secret: DRONE_LOOKER_CLIENT_ID_2
     LOOKERSDK_CLIENT_SECRET_2:
       from_secret: DRONE_LOOKER_CLIENT_SECRET_2
+    LOOKERSDK_CLIENT_ID_3:
+      from_secret: DRONE_LOOKER_CLIENT_ID_3
+    LOOKERSDK_CLIENT_SECRET_3:
+      from_secret: DRONE_LOOKER_CLIENT_SECRET_3
 
 - name: looker user release
   image: python:3.7.10-slim
@@ -392,6 +396,10 @@ steps:
       from_secret: DRONE_LOOKER_CLIENT_ID_2
     LOOKERSDK_CLIENT_SECRET_2:
       from_secret: DRONE_LOOKER_CLIENT_SECRET_2
+    LOOKERSDK_CLIENT_ID_3:
+      from_secret: DRONE_LOOKER_CLIENT_ID_3
+    LOOKERSDK_CLIENT_SECRET_3:
+      from_secret: DRONE_LOOKER_CLIENT_SECRET_3
 
 # - name: db clean
 #   image: python:3.7.10-slim
@@ -526,6 +534,18 @@ name: DRONE_LOOKER_CLIENT_SECRET_2
 get:
   path: data/prod/doppler
   name: DRONE_LOOKER_CLIENT_SECRET_2
+---
+kind: secret
+name: DRONE_LOOKER_CLIENT_ID_3
+get:
+  path: data/prod/doppler
+  name: DRONE_LOOKER_CLIENT_ID_3
+---
+kind: secret
+name: DRONE_LOOKER_CLIENT_SECRET_3
+get:
+  path: data/prod/doppler
+  name: DRONE_LOOKER_CLIENT_SECRET_3
 ---
 kind: secret
 name: SNOWFLAKE_DBS

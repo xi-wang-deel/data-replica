@@ -29,4 +29,12 @@ explore: legalpad_salesforce_model {
     relationship: many_to_many
     sql_on: ${legalpad_salesforce_model.lead_id} = ${legalpad_sales_calls.lead_id} ;;
   }
+
+  join: legalpad_salesforce_users {
+    from: legalpad_salesforce_users
+    type: left_outer
+    relationship: many_to_many
+    sql_on: ${legalpad_salesforce_model.opp_owner_id} = ${legalpad_salesforce_users.user_id} ;;
+  }
+
 }

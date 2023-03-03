@@ -532,6 +532,12 @@ view: fact_eor_contracts {
     description: "Indicates whether any invoice related to the contract has an immigration-related line item."
   }
 
+  dimension: has_mobility_management_fee {
+    type: yesno
+    sql:  ${TABLE}."HAS_MOBILITY_MANAGEMENT_FEE" ;;
+    description: "Indicates whether any invoice related to the contract has a mobility management fee subscription."
+  }
+
   ################
   #---  SETS  ---#
   ################
@@ -596,6 +602,12 @@ view: fact_eor_contracts {
   measure: count_contracts_w_mobility_rev {
     type: count
     filters: [has_mobility_revenue: "true"]
+    drill_fields: [detail*]
+  }
+
+  measure: count_contracts_w_mobility_mgmt_fee {
+    type: count
+    filters: [has_mobility_management_fee: "true"]
     drill_fields: [detail*]
   }
 
@@ -681,51 +693,6 @@ view: fact_eor_contracts {
   measure: sum_total_active_payslips_approved {
     type: sum
     sql: ${total_active_payslips_approved};;
-    drill_fields: [detail*]
-  }
-
-  measure: deposit_total {
-    type: sum
-    precision: 2
-    sql: ${total_deposit_paid} ;;
-    drill_fields: [detail*]
-  }
-
-  measure: deposit_total_usd {
-    type: sum
-    precision: 2
-    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
-    sql: ${total_deposit_paid_usd} ;;
-    drill_fields: [detail*]
-  }
-
-  measure: accrual_deposit_total {
-    type: sum
-    precision: 2
-    sql: ${eor_contracts_base.total_acrrual_deposit_paid} ;;
-    drill_fields: [detail*]
-  }
-
-  measure: accrual_deposit_total_usd {
-    type: sum
-    precision: 2
-    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
-    sql: ${eor_contracts_base.total_acrrual_deposit_paid_usd} ;;
-    drill_fields: [detail*]
-  }
-
-  measure: deposit_total_with_accruals {
-    type: sum
-    precision: 2
-    sql: coalesce(${total_deposit_paid},0) + coalesce(${eor_contracts_base.total_acrrual_deposit_paid},0) ;;
-    drill_fields: [detail*]
-  }
-
-  measure: deposit_total_with_accruals_usd {
-    type: sum
-    precision: 2
-    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
-    sql: coalesce(${total_deposit_paid_usd},0) + coalesce(${eor_contracts_base.total_acrrual_deposit_paid_usd},0) ;;
     drill_fields: [detail*]
   }
 

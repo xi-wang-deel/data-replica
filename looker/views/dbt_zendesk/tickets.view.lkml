@@ -1,7 +1,7 @@
 include: "tickets.view.lkml"
 
 view: tickets{
-  sql_table_name: dbt_zendesk_support.zd_tickets ;;
+  sql_table_name: dbt_zendesk_support.zendesk_support_deel__tickets ;;
 
   ### Field descriptions source: https://developer.zendesk.com/rest_api/docs/support/tickets
 
@@ -12,7 +12,7 @@ view: tickets{
   dimension: id {
     primary_key: yes
     type: number
-    sql: ${TABLE}.id ;;
+    sql: ${TABLE}.ticket_id ;;
     link: {
       label: "Zendesk Ticket Lookup"
       url: "/dashboards/zendesk::ticket_lookup?Ticket={{ value }}"
@@ -36,7 +36,7 @@ view: tickets{
 
   dimension: allow_channelback {
     type: yesno
-    sql: ${TABLE}.allow_channelback ;;
+    sql: ${TABLE}.is_allow_channelback ;;
     description: "Is false if channelback is disabled, true otherwise. Only applicable for channels framework ticket"
   }
 
@@ -827,7 +827,7 @@ view: tickets{
   dimension: ticket_link {
     hidden: no
     type: string
-    sql: ${TABLE}.id ;;
+    sql: ${TABLE}.ticket_id ;;
     html: <img src="http://www.google.com/s2/favicons?domain=www.zendesk.com" height=16 width=16> {{ value }} ;;
     link: {
       label: "Zendesk Ticket"
@@ -866,6 +866,11 @@ view: tickets{
   dimension: via_channel {
     type: string
     sql: ${TABLE}.via_channel ;;
+  }
+
+  dimension: via_channel_category {
+    type: string
+    sql: ${TABLE}.via_channel_category ;;
   }
 
   dimension: via_source_from_id {
@@ -1389,6 +1394,34 @@ view: tickets{
     description: "Tickets with tag upset_client."
   }
 
+  dimension: has_tag_reviews_no_response_from_user {
+    group_label: "CX dimensions"
+    type: yesno
+    sql: ${TABLE}."HAS_TAG_REVIEWS_NO_RESPONSE_FROM_USER" = 1 ;;
+    description: "Tickets with tag reviews_no_response_from_user."
+  }
+
+  dimension: has_tag_dsat_no_involvement {
+    group_label: "CX dimensions"
+    type: yesno
+    sql: ${TABLE}."HAS_TAG_DSAT_NO_INVOLVEMENT" = 1 ;;
+    description: "Tickets with tag dsat_no_involvement."
+  }
+
+  dimension: has_tag_admin_reduced_trust {
+    group_label: "CX dimensions"
+    type: yesno
+    sql: ${TABLE}."TAGS_ADMIN_REDUCED_TRUST" = 1 ;;
+    description: "Tickets with tag admin_reduced_trust."
+  }
+
+  dimension: has_tag_dsat_remediation {
+    group_label: "CX dimensions"
+    type: yesno
+    sql: ${TABLE}."HAS_TAG_DSAT_REMEDIATION" = 1 ;;
+    description: "Tickets with tag dsat_remediation."
+  }
+
   dimension: has_poa_tag {
     group_label: "BO dimensions"
     type: yesno
@@ -1427,7 +1460,7 @@ view: tickets{
   dimension: has_tags_to_exclude_for_cx {
     group_label: "CX dimensions"
     type: yesno
-    sql: ${TABLE}."TAG_to_exclude_for_cx" = 1 ;;
+    sql: ${TABLE}."TAGS_TO_EXCLUDE_FOR_CX" = 1 ;;
     description: "Tickets with a tag requested to be excluded by CX."
   }
 
@@ -1449,6 +1482,46 @@ view: tickets{
       month_name
     ]
     sql: ${TABLE}.first_escalated_at ;;
+  }
+
+  dimension_group: tag_dsat_no_involvement_at {
+    type: time
+    datatype: timestamp
+    timeframes: [
+      raw,
+      time,
+      minute30,
+      date,
+      week,
+      month,
+      quarter,
+      year,
+      hour_of_day,
+      day_of_week,
+      day_of_month,
+      month_name
+    ]
+    sql: ${TABLE}.tag_dsat_no_involvement_at ;;
+  }
+
+  dimension_group: tag_dsat_remediation_at {
+    type: time
+    datatype: timestamp
+    timeframes: [
+      raw,
+      time,
+      minute30,
+      date,
+      week,
+      month,
+      quarter,
+      year,
+      hour_of_day,
+      day_of_week,
+      day_of_month,
+      month_name
+    ]
+    sql: ${TABLE}.tag_dsat_remediation_at ;;
   }
 
   dimension: internal_request_original_ticket_id {
@@ -1489,17 +1562,17 @@ view: tickets{
 
   dimension: brand_name {
     type: string
-    sql: ${TABLE}.name ;;
+    sql: ${TABLE}.brand_name ;;
   }
 
   dimension: is_brand_active {
     type: yesno
-    sql: ${TABLE}.is_active ;;
+    sql: ${TABLE}.brand_is_active ;;
   }
 
   dimension: is_brand_default {
     type: yesno
-    sql: ${TABLE}.is_default ;;
+    sql: ${TABLE}.brand_is_default ;;
   }
 
   ##############################################################
@@ -2368,7 +2441,7 @@ view: tickets{
   dimension: is_jira_active {
     group_label: "CX dimensions"
     type: yesno
-    sql: ${TABLE}.custom_jira_active_ ;;
+    sql: ${TABLE}.is_custom_jira_active_ ;;
   }
 
   dimension: custom_issue_type {
@@ -2749,7 +2822,7 @@ view: tickets{
 
   dimension: tags {
     type: string
-    sql: ${TABLE}.tags ;;
+    sql: ${TABLE}.all_tags_aggregated ;;
   }
 
   dimension: agent_who_first_solved {
@@ -3737,6 +3810,7 @@ view: tickets{
 
   measure: count_resolution_sla_breached {
     group_label: "CX measures"
+    label: "Count tickets with resolution SLA breached"
     type: count
     drill_fields: [breached_at_detail*]
     filters: [is_resolution_sla_breached: "Yes"]
@@ -3744,6 +3818,7 @@ view: tickets{
 
   measure: count_first_reply_sla_breached {
     group_label: "CX measures"
+    label: "Count tickets with 1st Reply SLA breached"
     type: count
     drill_fields: [breached_at_detail*]
     filters: [is_first_reply_sla_breached: "Yes"]
@@ -3751,9 +3826,87 @@ view: tickets{
 
   measure: count_next_reply_sla_breached {
     group_label: "CX measures"
+    label: "Count tickets with Next Reply SLA breached"
     type: count
-    drill_fields: [ticket_detail*]
+    drill_fields: [breached_at_detail*]
     filters: [is_next_reply_sla_breached: "Yes"]
+  }
+
+  ######### SLA by Responses ############
+
+  measure: count_responses_resolution_sla_breached {
+    group_label: "CX measures"
+    label: "Count responses with resolution SLA breached"
+    type: sum
+    sql:  ${TABLE}.count_agent_work_time_breach;;
+    drill_fields: [sla_resolution_detail*]
+  }
+
+  measure: count_responses_first_reply_sla_breached {
+    group_label: "CX measures"
+    label: "Count responses with 1st Reply SLA breached"
+    type: sum
+    sql:  ${TABLE}.count_first_reply_time_breach;;
+    drill_fields: [sla_first_reply_detail*]
+  }
+
+  measure: count_responses_next_reply_sla_breached {
+    group_label: "CX measures"
+    label: "Count responses with Next Reply SLA breached"
+    type: sum
+    sql:  ${TABLE}.count_next_reply_time_breach;;
+    drill_fields: [sla_next_reply_detail*]
+  }
+
+  measure: count_responses_resolution_sla {
+    group_label: "CX measures"
+    label: "Count total responses for resolution SLA "
+    type: sum
+    sql:  ${TABLE}.count_agent_work_time ;;
+    drill_fields: [sla_resolution_detail*]
+  }
+
+  measure: count_responses_first_reply_sla{
+    group_label: "CX measures"
+    label: "Count total responses for 1st Reply SLA "
+    type: sum
+    sql:  ${TABLE}.count_first_reply_time ;;
+    drill_fields: [sla_first_reply_detail*]
+  }
+
+  measure: count_responses_next_reply_sla {
+    group_label: "CX measures"
+    label: "Count total responses for Next Reply SLA "
+    type: sum
+    sql:  ${TABLE}.count_next_reply_time ;;
+    drill_fields: [sla_next_reply_detail*]
+  }
+
+  measure: pct_resolution_sla_responses_breached {
+    group_label: "CX measures"
+    label: " % SLA Resolution Responses Breached"
+    value_format: "0.00\%"
+    type: number
+    sql: 1.00 * ${count_responses_resolution_sla_breached}/nullif(${count_responses_resolution_sla},0) * 100 ;;
+    drill_fields: [sla_resolution_detail*]
+  }
+
+  measure: pct_first_reply_sla_responses_breached {
+    group_label: "CX measures"
+    label: " % SLA 1st Reply Responses Breached"
+    value_format: "0.00\%"
+    type: number
+    sql: 1.00 * ${count_responses_first_reply_sla_breached}/nullif(${count_responses_first_reply_sla},0) * 100 ;;
+    drill_fields: [sla_first_reply_detail*]
+  }
+
+  measure: pct_next_reply_sla_responses_breached {
+    group_label: "CX measures"
+    label: " % SLA Next Reply Responses Breached"
+    value_format: "0.00\%"
+    type: number
+    sql: 1.00 * ${count_responses_next_reply_sla_breached}/nullif(${count_responses_next_reply_sla},0) * 100 ;;
+    drill_fields: [sla_next_reply_detail*]
   }
 
   measure: count_inbound {
@@ -3869,6 +4022,16 @@ view: tickets{
   measure: median_minutes_to_solve_escalated {
     type: median
     sql:  ${minutes_to_solve} ;;
+    group_label: "Time to Solve"
+    value_format_name: decimal_2
+    filters: [is_solved: "Yes", is_escalated_by_cx: "Yes"]
+    drill_fields: [response_detail*]
+  }
+
+  measure: average_minutes_to_solve_escalated {
+    type: average
+    sql:  ${minutes_to_solve} ;;
+    group_label: "Time to Solve"
     value_format_name: decimal_2
     filters: [is_solved: "Yes", is_escalated_by_cx: "Yes"]
     drill_fields: [response_detail*]
@@ -3877,9 +4040,183 @@ view: tickets{
   measure: median_minutes_to_solve_not_escalated {
     type: median
     sql:  ${minutes_to_solve} ;;
+    group_label: "Time to Solve"
     value_format_name: decimal_2
     filters: [is_solved: "Yes", is_escalated_by_cx: "No"]
     drill_fields: [response_detail*]
+  }
+
+  measure: average_minutes_to_solve_not_escalated {
+    type: average
+    sql:  ${minutes_to_solve} ;;
+    group_label: "Time to Solve"
+    value_format_name: decimal_2
+    filters: [is_solved: "Yes", is_escalated_by_cx: "No"]
+    drill_fields: [response_detail*]
+  }
+
+  measure: minutes_to_solve_p10 {
+    type: percentile
+    percentile: 10
+    label: "Minutes to Solve p10"
+    group_label: "Time to Solve"
+    sql: ${minutes_to_solve};;
+    filters: [is_solved: "Yes"]
+    drill_fields: [response_detail*]
+  }
+
+  measure: minutes_to_solve_p25 {
+    type: percentile
+    percentile: 25
+    label: "Minutes to Solve p25"
+    group_label: "Time to Solve"
+    sql: ${minutes_to_solve};;
+    filters: [is_solved: "Yes"]
+    drill_fields: [response_detail*]
+  }
+
+  measure: minutes_to_solve_p50 {
+    type: percentile
+    percentile: 50
+    label: "Minutes to Solve p50 (median)"
+    group_label: "Time to Solve"
+    sql: ${minutes_to_solve};;
+    filters: [is_solved: "Yes"]
+    drill_fields: [response_detail*]
+  }
+
+  measure: minutes_to_solve_p75 {
+    type: percentile
+    percentile: 75
+    label: "Minutes to Solve p75"
+    group_label: "Time to Solve"
+    sql: ${minutes_to_solve};;
+    filters: [is_solved: "Yes"]
+    drill_fields: [response_detail*]
+  }
+
+  measure: is_solved_p90 {
+    type: string
+    sql: case when ${minutes_to_solve} > round(APPROX_PERCENTILE(${minutes_to_solve},0.90),2) then true else false end ;;
+  }
+
+  measure: p90 {
+    hidden:  yes
+    type: number
+    sql: round(APPROX_PERCENTILE( ${minutes_to_solve} , 0.90 ) OVER ( PARTITION BY ${minutes_to_solve} ),2) ;;
+  }
+
+  measure: minutes_to_solve_p90 {
+    type: percentile
+    percentile: 90
+    label: "Minutes to Solve p90"
+    group_label: "Time to Solve"
+    sql: ${minutes_to_solve};;
+    filters: [is_solved: "Yes"]
+    drill_fields: [response_detail3*]
+    link: {label: "p90"  url: "{{ sort_by_p90._link }}&sorts=tickets.minutes_to_solve+desc"}
+  }
+
+  measure: minutes_to_solve_escalated_p10 {
+    type: percentile
+    percentile: 10
+    label: "Minutes to Solve Escalated p10"
+    group_label: "Time to Solve"
+    sql: ${minutes_to_solve};;
+    filters: [is_solved: "Yes", is_escalated_by_cx: "Yes"]
+    drill_fields: [response_detail*]
+  }
+
+  measure: minutes_to_solve_escalated_p25 {
+    type: percentile
+    percentile: 25
+    label: "Minutes to Solve Escalated p25"
+    group_label: "Time to Solve"
+    sql: ${minutes_to_solve};;
+    filters: [is_solved: "Yes", is_escalated_by_cx: "Yes"]
+    drill_fields: [response_detail*]
+  }
+
+  measure: minutes_to_solve_escalated_p50 {
+    type: percentile
+    percentile: 50
+    label: "Minutes to Solve Escalated p50 (median)"
+    group_label: "Time to Solve"
+    sql: ${minutes_to_solve};;
+    filters: [is_solved: "Yes", is_escalated_by_cx: "Yes"]
+    drill_fields: [response_detail*]
+  }
+
+  measure: minutes_to_solve_escalated_p75 {
+    type: percentile
+    percentile: 75
+    label: "Minutes to Solve Escalated p75"
+    group_label: "Time to Solve"
+    sql: ${minutes_to_solve};;
+    filters: [is_solved: "Yes", is_escalated_by_cx: "Yes"]
+    drill_fields: [response_detail*]
+  }
+
+  measure: minutes_to_solve_escalated_p90 {
+    type: percentile
+    percentile: 90
+    label: "Minutes to Solve Escalated p90"
+    group_label: "Time to Solve"
+    sql: ${minutes_to_solve};;
+    filters: [is_solved: "Yes", is_escalated_by_cx: "Yes"]
+    drill_fields: [response_detail3*]
+    link: {label: "p90"  url: "{{ sort_by_p90._link }}&sorts=tickets.minutes_to_solve+desc"}
+  }
+
+  measure: minutes_to_solve_not_escalated_p10 {
+    type: percentile
+    percentile: 10
+    label: "Minutes to Solve Not Escalated p10"
+    group_label: "Time to Solve"
+    sql: ${minutes_to_solve};;
+    filters: [is_solved: "Yes", is_escalated_by_cx: "No"]
+    drill_fields: [response_detail*]
+  }
+
+  measure: minutes_to_solve_not_escalated_p25 {
+    type: percentile
+    percentile: 25
+    label: "Minutes to Solve Not Escalated p25"
+    group_label: "Time to Solve"
+    sql: ${minutes_to_solve};;
+    filters: [is_solved: "Yes", is_escalated_by_cx: "No"]
+    drill_fields: [response_detail*]
+  }
+
+  measure: minutes_to_solve_not_escalated_p50 {
+    type: percentile
+    percentile: 50
+    label: "Minutes to Solve Not Escalated p50 (median)"
+    group_label: "Time to Solve"
+    sql: ${minutes_to_solve};;
+    filters: [is_solved: "Yes", is_escalated_by_cx: "No"]
+    drill_fields: [response_detail*]
+  }
+
+  measure: minutes_to_solve_not_escalated_p75 {
+    type: percentile
+    percentile: 75
+    label: "Minutes to Solve Not Escalated p75"
+    group_label: "Time to Solve"
+    sql: ${minutes_to_solve};;
+    filters: [is_solved: "Yes", is_escalated_by_cx: "No"]
+    drill_fields: [response_detail*]
+  }
+
+  measure: minutes_to_solve_not_escalated_p90 {
+    type: percentile
+    percentile: 90
+    label: "Minutes to Solve Not Escalated p90"
+    group_label: "Time to Solve"
+    sql: ${minutes_to_solve};;
+    filters: [is_solved: "Yes", is_escalated_by_cx: "No"]
+    drill_fields: [response_detail3*]
+    link: {label: "p90"  url: "{{ sort_by_p90._link }}&sorts=tickets.minutes_to_solve+desc"}
   }
 
 
@@ -5070,6 +5407,26 @@ view: tickets{
     ]
   }
 
+  set: response_detail3 {
+    fields: [
+      ticket_link,
+      via_channel,
+      minutes_seconds_to_first_assigment,
+      minutes_seconds_between_first_assigment_and_first_response,
+      minutes_seconds_to_first_response,
+      hours_minutes_seconds_to_solve,
+      minutes_to_solve,
+      tickets_field_history.count_distinct_assigned_agents
+
+    ]
+  }
+
+  measure: sort_by_p90 {
+    drill_fields: [response_detail3*, minutes_to_solve]
+    hidden:yes
+    sql: 1=1 ;;
+  }
+
 
   set: norah_response_detail {
     fields: [
@@ -5104,6 +5461,18 @@ view: tickets{
 
   set: breached_at_detail {
     fields: [ticket_link , created_date, status, via_channel, requester.name, subject, assignee.name, groups.name, first_reply_time_breached_at_time, resolution_time_breached_at_time ]
+  }
+
+  set: sla_resolution_detail {
+    fields: [ticket_link , created_date, status, via_channel, requester.name, count_responses_resolution_sla, count_responses_resolution_sla_breached, pct_resolution_sla_responses_breached ]
+  }
+
+  set: sla_first_reply_detail {
+    fields: [ticket_link , created_date, status, via_channel, requester.name, count_responses_first_reply_sla, count_responses_first_reply_sla_breached, pct_first_reply_sla_responses_breached ]
+  }
+
+  set: sla_next_reply_detail {
+    fields: [ticket_link , created_date, status, via_channel, requester.name, count_responses_next_reply_sla, count_responses_next_reply_sla_breached, pct_next_reply_sla_responses_breached ]
   }
 
   # Customize: Configure your ticket priority settings

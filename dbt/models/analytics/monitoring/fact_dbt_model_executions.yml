@@ -1,0 +1,59 @@
+version: 2
+
+models:
+    - name: fact_dbt_model_executions
+      description:  |
+        Owner: Petter Premberg
+        Mash-up of dbt_artifacts for query performance data on specific dbt models and dbt_snowflake_monitoring for
+        cost / and detailed compute information on Snowflake query level. Individual fields are described here:
+        - dbt_artifacts: https://brooklyn-data.github.io/dbt_artifacts/#!/model/model.dbt_artifacts.model_executions
+        - dbt_snowflake_monitoring: https://get-select.github.io/dbt-snowflake-monitoring/#!/overview
+
+
+      columns:
+        - name: board_id
+          description: Unique identifier of each Board
+          tests:
+            - not_null
+
+        - name: model_executions.invocation_id
+          description: ID of the invocation in dbt. Invocation refers to a whole run, may comprise of multiple models
+          tests:
+            - not_null
+        - name: models.database
+        - name: schema
+        - name: model
+        - name: folder
+          description: The folder where the model's .sql file lives in dbt
+        - name: materialization
+        - name: tags
+          description: Tags for the model in dbt, eg "hourly"
+        - name: compute_cost
+          description: The total Snowflake compute cost for the query, in local currency
+        - name: warehouse_name
+        - name: warehouse_size
+        - name: total_run_time_seconds_dbt
+          description: The time the model took to run in dbt, in seconds
+        - name: total_run_time_seconds_snowflake
+          description: The sum of runtime in seconds it took for all queries to run in Snowflake
+        - name: execution_time_seconds_snowflake
+          description: The total time it took to execute queries in Snowflake
+        - name: dbt_queries.compilation_time_seconds_snowflake
+          description: The total time it took to compile queries in Snowflake
+        - name: queued_provisioning_time_seconds_snowflake
+        - name: queued_repair_time_seconds_snowflake
+        - name: queued_overload_time_seconds_snowflake
+        - name: bytes_scanned
+        - name: bytes_written
+        - name: rows_produced
+        - name: partitions_scanned
+        - name: partitions_total
+        - name: credits_used
+        - name: dbt_run_started_at
+          description: dbt run start time
+        - name: dbt_run_completed_at
+          description: dbt run completion time
+        - name: query_started_at
+          description: Start time of the first Snowflake query
+        - name: query_completed_a
+          description: Completion time of the last Snowflake query

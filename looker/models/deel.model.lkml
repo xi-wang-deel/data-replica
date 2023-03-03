@@ -9,6 +9,7 @@ include: "../views/dbt_fintech/*.view.lkml"
 include: "../views/dbt_okrs/*.view.lkml"
 include: "../views/dbt_payments/*.view.lkml"
 include: "../views/dbt_product/*.view.lkml"
+include: "../views/dbt_revenue/*.view.lkml"
 include: "../views/dbt_sales/*.view.lkml"
 include: "../views/dbt_treasury/*.view.lkml"
 include: "../views/dbt_treasury/*/*.view.lkml"
@@ -343,7 +344,6 @@ explore: child_invoices {
     sql_on: ${child_invoices.invoice_id} = ${fact_hourly_report.invoice_id} ;;
     relationship: one_to_many
   }
-
 }
 
 explore: fact_payment_requests {

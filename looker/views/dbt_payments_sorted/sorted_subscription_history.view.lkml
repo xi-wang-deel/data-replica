@@ -3,7 +3,6 @@ view: sorted_subscription_history {
   ;;
 
   dimension: subscription_id {
-    primary_key: yes
     type: string
     sql: ${TABLE}."SUBSCRIPTION_ID" ;;
   }
@@ -24,7 +23,7 @@ view: sorted_subscription_history {
       quarter,
       year
     ]
-    sql: ${TABLE}."CREATED_AT" ;;
+    sql: CAST(${TABLE}."CREATED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
   dimension_group: canceled_at {
@@ -38,7 +37,7 @@ view: sorted_subscription_history {
       quarter,
       year
     ]
-    sql: ${TABLE}."CANCELED_AT" ;;
+    sql: CAST(${TABLE}."CANCELED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
   dimension: status {
@@ -46,13 +45,20 @@ view: sorted_subscription_history {
     sql: ${TABLE}."STATUS" ;;
   }
 
+   dimension: is_record_active {
+    description: "Use this flag to filter for the most up-to-date subscription records"
+    type: yesno
+    sql: ${TABLE}."IS_RECORD_ACTIVE" ;;
+  }
+
 
   ######################
   #  MEASURES          #
   ######################
 
-  measure: count {
-    type: count
+  measure: count_distinct_subscription_id {
+    type: count_distinct
+    sql: ${subscription_id};;
     drill_fields: [detail*]
   }
 

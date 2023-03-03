@@ -181,6 +181,8 @@ payroll_base as ( -- get unique report by contract_oid and pay_cycle
         (pr.icp_id not in (6, 77) 
             or pr.icp_id is null)
         and c.contract_type = 'eor'
+        and prr.employee_country is not null
+        and prr.payroll_currency is not null
     qualify row_number() over (partition by prr.contract_oid, prr.pay_cycle_start order by prr.created_at desc) = 1
 ),
 
@@ -188,8 +190,6 @@ payrolls as (
     select 
         contract_id,
         date_trunc('month', pay_cycle_start) as month, 
-        employee_country,
-        payroll_currency,
         sum(coalesce(net_payment, 0)) as total_net_payment,
         sum(coalesce(pay_period_salary, 0)) as total_pay_period_salary,
         -- Totals
@@ -225,7 +225,7 @@ payrolls as (
             as total_payroll_payout
     from
         payroll_base
-    group by 1,2,3,4
+    group by 1,2
     order by 1, 2 desc
 )
 
@@ -288,7 +288,12 @@ select
         c.total_adjustments + 
         c.client_healthcare_cost
         as contract_payin_pred_current_month,
-    coalesce(invoice_payin_amount_current_month,payroll_payin_amount_current_month, invoice_payin_pred_current_month, contract_payin_pred_current_month) as payin_amount_forecast,
+    coalesce(
+        iff(invoice_payin_amount_current_month = 0, null, invoice_payin_amount_current_month), 
+        iff(payroll_payin_amount_current_month = 0, null, payroll_payin_amount_current_month),
+        iff(invoice_payin_pred_current_month = 0, null, invoice_payin_pred_current_month),
+        contract_payin_pred_current_month
+    ) as payin_amount_forecast,
     case
         when invoice_payin_amount_current_month is not null then 'invoice actual'
         when payroll_payin_amount_current_month is not null then 'payroll actual'
@@ -315,7 +320,12 @@ select
         c.total_adjustments + 
         c.client_healthcare_cost
         as contract_payout_pred_current_month,
-    coalesce(invoice_payout_amount_current_month, payroll_payout_amount_current_month, invoice_payout_pred_current_month, contract_payout_pred_current_month) as payout_amount_forecast,
+    coalesce(
+        iff(invoice_payout_amount_current_month = 0, null, invoice_payout_amount_current_month),
+        iff(payroll_payout_amount_current_month = 0, null, payroll_payout_amount_current_month), 
+        iff(invoice_payout_pred_current_month = 0, null, invoice_payout_pred_current_month), 
+        contract_payout_pred_current_month
+    ) as payout_amount_forecast,
     case
         when invoice_payout_amount_current_month is not null then 'invoice actual'
         when payroll_payout_amount_current_month is not null then 'payroll actual'
@@ -323,16 +333,45 @@ select
         when contract_payout_pred_current_month is not null then 'contract prediction'
         else 'undefined'
     end as payout_forecast_type,
-    coalesce(p0.total_net_payment, net_payment_pred_current_month, payout_amount_forecast * 0.65) as net_payout_employee,
-    payout_amount_forecast - net_payout_employee as net_payout_remaining,
     case 
-        when coalesce(invoice_payout_amount_current_month, payroll_payout_amount_current_month) > 0
-            then p0.total_net_payment / coalesce(invoice_payout_amount_current_month, payroll_payout_amount_current_month)
-        when invoice_payout_pred_current_month > 0 
-            then net_payment_pred_current_month / invoice_payout_pred_current_month
-        else 0.65
-    end as net_to_gross_percentage,
-    net_to_gross_percentage * payout_amount_forecast as net_payout_employee_from_percentage
+        when p0.total_net_payment > 0 and payout_amount_forecast > 0
+            then p0.total_net_payment / payout_amount_forecast
+        when i1.total_payin_recurr > 0 and i1.total_management_fee > 0 and p1.total_net_payment > 0
+            then p1.total_net_payment / (i1.total_payin_recurr +
+                i1.total_management_fee + 
+                contract_signing_bonus +
+                contract_severance_amount +
+                c.total_adjustments + 
+                c.client_healthcare_cost)
+        when i2.total_payin_recurr > 0 and i2.total_management_fee > 0 and p2.total_net_payment > 0
+            then p2.total_net_payment / (i2.total_payin_recurr +
+                i2.total_management_fee + 
+                contract_signing_bonus +
+                contract_severance_amount +
+                c.total_adjustments + 
+                c.client_healthcare_cost)
+        when i3.total_payin_recurr > 0 and i3.total_management_fee > 0 and p3.total_net_payment > 0
+            then p3.total_net_payment / (i3.total_payin_recurr +
+                i3.total_management_fee + 
+                contract_signing_bonus +
+                contract_severance_amount +
+                c.total_adjustments + 
+                c.client_healthcare_cost)
+    end as net_to_gross,
+    coalesce(
+        iff(p0.total_net_payment = 0, null, p0.total_net_payment),
+        iff(net_to_gross > 0.9, null, payout_amount_forecast * net_to_gross), 
+        iff(net_payment_pred_current_month > (payout_amount_forecast * 0.9), null, net_payment_pred_current_month),
+        payout_amount_forecast * 0.65
+    ) as net_payout_employee,
+    case
+        when p0.total_net_payment is not null then 'payroll actual'
+        when payout_amount_forecast is not null and net_to_gross <= 0.9 then 'net to gross'
+        when net_payment_pred_current_month <= (payout_amount_forecast * 0.9) then 'net payment average'
+        else '0.65'
+    end as net_payout_employee_type,
+    payout_amount_forecast - net_payout_employee as net_payout_remaining
+
 from
     contracts c
     left join payrolls p0

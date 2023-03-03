@@ -2,7 +2,7 @@ include: "tickets_history_fact.view.lkml"
 
 view: tickets_history_fact {
   view_label: "Tickets History Fact"
-  sql_table_name: dbt_zendesk_support.zd_tickets_history_fact ;;
+  sql_table_name: dbt_zendesk_support.zendesk_support_deel__tickets_history_fact ;;
 
 ####### proxy temporary calculaiton for chats
  #dimension_group: chats_proxy_first_assigment {

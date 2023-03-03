@@ -1,0 +1,183 @@
+view: master_eor_deposits {
+  sql_table_name: "DBT_EOR"."MASTER_EOR_DEPOSITS"
+    ;;
+
+  dimension: accrual_deposit_amount {
+    type: number
+    sql: ${TABLE}."ACCRUAL_DEPOSIT_AMOUNT" ;;
+    value_format_name: decimal_2
+  }
+
+  dimension: accrual_deposit_amount_money_received {
+    type: number
+    sql: ${TABLE}."ACCRUAL_DEPOSIT_AMOUNT_MONEY_RECEIVED" ;;
+    value_format_name: decimal_2
+  }
+
+  dimension: accrual_deposit_amount_usd {
+    type: number
+    sql: ${TABLE}."ACCRUAL_DEPOSIT_AMOUNT_USD" ;;
+    value_format_name: currency_value_format
+  }
+
+  dimension: accrual_deposit_amount_usd_money_received {
+    type: number
+    sql: ${TABLE}."ACCRUAL_DEPOSIT_AMOUNT_USD_MONEY_RECEIVED" ;;
+    value_format_name: currency_value_format
+  }
+
+  dimension: contract_id {
+    type: number
+    sql: ${TABLE}."CONTRACT_ID" ;;
+  }
+
+  dimension: count_accrual_deposit_installments_paid {
+    type: number
+    value_format_name: id
+    sql: ${TABLE}."COUNT_ACCRUAL_DEPOSIT_INSTALLMENTS_PAID" ;;
+  }
+
+  dimension: count_deposit_refund_invoices_paid {
+    type: number
+    value_format_name: id
+    sql: ${TABLE}."COUNT_DEPOSIT_REFUND_INVOICES_PAID" ;;
+  }
+
+  dimension: count_standard_deposit_invoices_paid {
+    type: number
+    value_format_name: id
+    sql: ${TABLE}."COUNT_STANDARD_DEPOSIT_INVOICES_PAID" ;;
+  }
+
+  dimension: contract_currency {
+    type: string
+    sql: ${TABLE}."CURRENCY" ;;
+  }
+
+  dimension: deposit_net_position_amount_usd {
+    type: number
+    sql: ${TABLE}."DEPOSIT_NET_POSITION_AMOUNT_USD" ;;
+    value_format_name: currency_value_format
+  }
+
+  dimension: deposit_refund_amount {
+    type: number
+    sql: ${TABLE}."DEPOSIT_REFUND_AMOUNT" ;;
+    value_format_name: decimal_2
+  }
+
+  dimension: deposit_refund_amount_usd {
+    type: number
+    sql: ${TABLE}."DEPOSIT_REFUND_AMOUNT_USD" ;;
+    value_format_name: currency_value_format
+  }
+
+  dimension: eor_contract_id {
+    type: number
+    primary_key: yes
+    sql: ${TABLE}."EOR_CONTRACT_ID" ;;
+  }
+
+  dimension: standard_deposit_amount {
+    type: number
+    sql: ${TABLE}."STANDARD_DEPOSIT_AMOUNT" ;;
+    value_format_name: decimal_2
+  }
+
+  dimension: standard_deposit_amount_money_received {
+    type: number
+    sql: ${TABLE}."STANDARD_DEPOSIT_AMOUNT_MONEY_RECEIVED" ;;
+    value_format_name: decimal_2
+  }
+
+  dimension: standard_deposit_amount_usd {
+    type: number
+    sql: ${TABLE}."STANDARD_DEPOSIT_AMOUNT_USD" ;;
+    value_format_name: currency_value_format
+  }
+
+  dimension: standard_deposit_amount_usd_money_received {
+    type: number
+    sql: ${TABLE}."STANDARD_DEPOSIT_AMOUNT_USD_MONEY_RECEIVED" ;;
+    value_format_name: currency_value_format
+  }
+
+  dimension: was_any_deposit_collected {
+    type: yesno
+    sql: ${TABLE}."WAS_ANY_DEPOSIT_COLLECTED" ;;
+  }
+
+
+################
+#---MEASURES---#
+################
+
+  measure: count {
+    type: count
+    drill_fields: [detail*]
+  }
+
+  measure: sum_standard_deposit_amount_usd {
+    type: sum
+    sql: ${standard_deposit_amount_usd} ;;
+    drill_fields: [detail*]
+    value_format_name: currency_value_format
+  }
+
+  measure: sum_standard_deposit_amount_usd_money_received {
+    type: sum
+    sql: ${standard_deposit_amount_usd_money_received} ;;
+    drill_fields: [detail*]
+    value_format_name: currency_value_format
+  }
+
+  measure: sum_accrual_deposit_amount_usd {
+    type: sum
+    sql: ${accrual_deposit_amount_usd} ;;
+    drill_fields: [detail*]
+    value_format_name: currency_value_format
+  }
+
+  measure: sum_accrual_deposit_amount_usd_money_received {
+    type: sum
+    sql: ${accrual_deposit_amount_usd_money_received} ;;
+    drill_fields: [detail*]
+    value_format_name: currency_value_format
+  }
+
+  measure: sum_deposit_refund_amount_usd {
+    type: sum
+    sql: ${deposit_refund_amount_usd} ;;
+    drill_fields: [detail*]
+    value_format_name: currency_value_format
+  }
+
+  measure: sum_deposit_net_position_amount_usd {
+    type: sum
+    sql: ${deposit_net_position_amount_usd} ;;
+    drill_fields: [detail*]
+    value_format_name: currency_value_format
+  }
+
+
+
+
+############
+#---SETS---#
+############
+
+  set: detail {
+    fields: [
+      eor_contract_id,
+      contract_id,
+      contract.admin_dash_link,
+      contract_currency,
+      was_any_deposit_collected,
+      accrual_deposit_amount_usd,
+      standard_deposit_amount_usd,
+      deposit_refund_amount_usd,
+      deposit_net_position_amount_usd
+    ]
+  }
+
+}

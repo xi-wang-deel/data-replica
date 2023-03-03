@@ -1,0 +1,1086 @@
+version: 2
+
+models:
+
+  # PTS contract base - used for vitally accounts level
+  - name: int_pts_contracts
+    description: |
+      Owner: Trevor Pahigian
+
+      This table is designed to provide the individual contracts that could contribute to the PTS metric for onboarding. This table is aggregated on the Vitally tables to provide actionable metrics per account. You can read more about the model on the [PTS Contracts](https://www.notion.so/deel/cf468212780448b186f1aec1317b3e08) Notion page.
+    columns:
+      - name: pts_contracts_id
+        description: 'Primary key - created using surrogate key'
+        tests:
+          - unique
+          - not_null
+      - name: organization_id
+        description: 'Technical ID from organization table'
+      - name: contract_id
+        description: 'Technical ID from contract table'
+      - name: contract_type
+        description: "Type of contract (payg tasks, time based, etc.)"
+      - name: contract_type_group
+        description: '{{ doc("contract_type_group") }}'
+      - name: pts_target_active_contracts
+        description: 'Number of contracts to have onboarded by pts_target_first_payment_date'
+      - name: is_shielded
+        description: "Boolean flag to identify if contract is shielded"
+      - name: is_active_on_target_date
+        description: 'Boolean, showing TRUE if contract was active on pts_target_first_payment_date'
+      - name: is_pts_complete
+        description: |
+          Boolean, displays TRUE if the following conditions are met:
+          * Contract is active on pts_target_first_payment_date 
+          * Contract has a PAYMENT invoice paid on/before pts_target_first_payment_date'
+      - name: pts_target_first_payment_date
+        description: 'Target date to have a specified number of contracts onboarded.'
+
+#------------------------------
+# CHURN Models
+#------------------------------
+  - name: int_churn_and_retention
+    description:  |
+      Owner: Trevor Pahigian
+      
+      This model is designed to compare month over month activity to output a churn labeling system for both the contract and organization level. This model will only account for SaaS revenues where a contract is attributed.
+    columns:
+
+      - name: analysed_month
+        description: |
+          {{ doc("int_churn_and_retention__analysed_month") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("int_churn_and_retention__contract_id") }}
+
+      - name: contract_activity_type
+        description: |
+          {{ doc("int_churn_and_retention__contract_activity_type") }}
+        tests:
+          - not_null:
+              config:
+                severity: warn
+
+      - name: is_contract_churn_final
+        description: |
+          {{ doc("int_churn_and_retention__is_contract_churn_final") }}
+
+      - name: organization_activity_type
+        description: |
+          {{ doc("int_churn_and_retention__organization_activity_type") }}
+        tests:
+          - not_null:
+              config:
+                severity: warn
+
+      - name: is_org_churn_final
+        description: |
+          {{ doc("int_churn_and_retention__is_org_churn_final") }}
+
+      - name: is_contract_free
+        description: |
+          {{ doc("int_churn_and_retention__is_contract_free") }}
+
+      - name: is_discount_end
+        description: |
+          {{ doc("int_churn_and_retention__is_discount_end") }}
+
+      - name: contract_first_month
+        description: |
+          {{ doc("int_churn_and_retention__contract_first_month") }}
+
+      - name: is_contract_first_month
+        description: |
+          {{ doc("int_churn_and_retention__is_contract_first_month") }}
+
+      - name: is_contract_saved
+        description: |
+          {{ doc("int_churn_and_retention__is_contract_saved") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("int_churn_and_retention__organization_id") }}
+
+      - name: org_first_month
+        description: |
+          {{ doc("int_churn_and_retention__org_first_month") }}
+
+      - name: is_org_first_month
+        description: |
+          {{ doc("int_churn_and_retention__is_org_first_month") }}
+
+      - name: prev_org_churn_month
+        description: |
+          {{ doc("int_churn_and_retention__prev_org_churn_month") }}
+
+      - name: revenue_stream
+        description: |
+          {{ doc("int_churn_and_retention__revenue_stream") }}
+
+      - name: local_currency
+        description: |
+          {{ doc("int_churn_and_retention__local_currency") }}
+
+      - name: contracts_expected
+        description: |
+          {{ doc("int_churn_and_retention__contracts_expected") }}
+
+      - name: contracts_new
+        description: |
+          {{ doc("int_churn_and_retention__contracts_new") }}
+
+      - name: contracts_upsell
+        description: |
+          {{ doc("int_churn_and_retention__contracts_upsell") }}
+
+      - name: contracts_price_up
+        description: |
+          {{ doc("int_churn_and_retention__contracts_price_up") }}
+
+      - name: contracts_flat
+        description: |
+          {{ doc("int_churn_and_retention__contracts_flat") }}
+
+      - name: contracts_price_down
+        description: |
+          {{ doc("int_churn_and_retention__contracts_price_down") }}
+
+      - name: contracts_at_risk
+        description: |
+          {{ doc("int_churn_and_retention__contracts_at_risk") }}
+
+      - name: contracts_no_payment
+        description: |
+          {{ doc("int_churn_and_retention__contracts_no_payment") }}
+
+      - name: contracts_realized
+        description: |
+          {{ doc("int_churn_and_retention__contracts_realized") }}
+
+      - name: contracts_retained
+        description: |
+          {{ doc("int_churn_and_retention__contracts_retained") }}
+
+      - name: mrr_expected
+        description: |
+          {{ doc("int_churn_and_retention__mrr_expected") }}
+
+      - name: mrr_new
+        description: |
+          {{ doc("int_churn_and_retention__mrr_new") }}
+
+      - name: mrr_upsell
+        description: |
+          {{ doc("int_churn_and_retention__mrr_upsell") }}
+
+      - name: mrr_price_up
+        description: |
+          {{ doc("int_churn_and_retention__mrr_price_up") }}
+
+      - name: mrr_flat
+        description: |
+          {{ doc("int_churn_and_retention__mrr_flat") }}
+
+      - name: mrr_price_down
+        description: |
+          {{ doc("int_churn_and_retention__mrr_price_down") }}
+
+      - name: mrr_at_risk
+        description: |
+          {{ doc("int_churn_and_retention__mrr_at_risk") }}
+
+      - name: mrr_no_payment
+        description: |
+          {{ doc("int_churn_and_retention__mrr_no_payment") }}
+
+      - name: mrr_retained
+        description: |
+          {{ doc("int_churn_and_retention__mrr_retained") }}
+
+      - name: mrr_realized
+        description: |
+          {{ doc("int_churn_and_retention__mrr_realized") }}
+
+      - name: mrr_diff
+        description: |
+          {{ doc("int_churn_and_retention__mrr_diff") }}
+
+      - name: orgs_expected
+        description: |
+          {{ doc("int_churn_and_retention__orgs_expected") }}
+
+      - name: orgs_new
+        description: |
+          {{ doc("int_churn_and_retention__orgs_new") }}
+
+      - name: orgs_growth
+        description: |
+          {{ doc("int_churn_and_retention__orgs_growth") }}
+
+      - name: orgs_flat
+        description: |
+          {{ doc("int_churn_and_retention__orgs_flat") }}
+
+      - name: orgs_contraction
+        description: |
+          {{ doc("int_churn_and_retention__orgs_contraction") }}
+
+      - name: orgs_at_risk
+        description: |
+          {{ doc("int_churn_and_retention__orgs_at_risk") }}
+
+      - name: orgs_return
+        description: |
+          {{ doc("int_churn_and_retention__orgs_return") }}
+
+      - name: orgs_churned
+        description: |
+          {{ doc("int_churn_and_retention__orgs_churned") }}
+
+      - name: orgs_retained
+        description: |
+          {{ doc("int_churn_and_retention__orgs_retained") }}
+
+      - name: orgs_active
+        description: |
+          {{ doc("int_churn_and_retention__orgs_active") }}
+          
+
+  - name: fact_churn_and_retention
+    description:  |
+      Owner: Trevor Pahigian
+      
+      This model is designed to compare month over month activity to output a churn labeling system for both the contract and organization level. We only account for SaaS revenues where a contract is attributed.
+      
+      In this layer of the Churn Model, we joing to external models to add insightful attributes around contracts and organizations, such as termination and churn reasons.
+    columns:
+
+      - name: analysed_month
+        description: |
+          {{ doc("int_churn_and_retention__analysed_month") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("int_churn_and_retention__contract_id") }}
+
+      - name: contract_activity_type
+        description: |
+          {{ doc("int_churn_and_retention__contract_activity_type") }}
+
+      - name: is_contract_churn_final
+        description: |
+          {{ doc("int_churn_and_retention__is_contract_churn_final") }}
+
+      - name: organization_activity_type
+        description: |
+          {{ doc("int_churn_and_retention__organization_activity_type") }}
+
+      - name: is_org_churn_final
+        description: |
+          {{ doc("int_churn_and_retention__is_org_churn_final") }}
+
+      - name: is_contract_free
+        description: |
+          {{ doc("int_churn_and_retention__is_contract_free") }}
+
+      - name: is_discount_end
+        description: |
+          {{ doc("int_churn_and_retention__is_discount_end") }}
+
+      - name: contract_first_month
+        description: |
+          {{ doc("int_churn_and_retention__contract_first_month") }}
+
+      - name: is_contract_first_month
+        description: |
+          {{ doc("int_churn_and_retention__is_contract_first_month") }}
+
+      - name: is_contract_saved
+        description: |
+          {{ doc("int_churn_and_retention__is_contract_saved") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("int_churn_and_retention__organization_id") }}
+
+      - name: org_first_month
+        description: |
+          {{ doc("int_churn_and_retention__org_first_month") }}
+
+      - name: is_org_first_month
+        description: |
+          {{ doc("int_churn_and_retention__is_org_first_month") }}
+
+      - name: prev_org_churn_month
+        description: |
+          {{ doc("int_churn_and_retention__prev_org_churn_month") }}
+
+      - name: revenue_stream
+        description: |
+          {{ doc("int_churn_and_retention__revenue_stream") }}
+
+      - name: local_currency
+        description: |
+          {{ doc("int_churn_and_retention__local_currency") }}
+
+      - name: contracts_expected
+        description: |
+          {{ doc("int_churn_and_retention__contracts_expected") }}
+
+      - name: contracts_new
+        description: |
+          {{ doc("int_churn_and_retention__contracts_new") }}
+
+      - name: contracts_upsell
+        description: |
+          {{ doc("int_churn_and_retention__contracts_upsell") }}
+
+      - name: contracts_price_up
+        description: |
+          {{ doc("int_churn_and_retention__contracts_price_up") }}
+
+      - name: contracts_flat
+        description: |
+          {{ doc("int_churn_and_retention__contracts_flat") }}
+
+      - name: contracts_price_down
+        description: |
+          {{ doc("int_churn_and_retention__contracts_price_down") }}
+
+      - name: contracts_at_risk
+        description: |
+          {{ doc("int_churn_and_retention__contracts_at_risk") }}
+
+      - name: contracts_no_payment
+        description: |
+          {{ doc("int_churn_and_retention__contracts_no_payment") }}
+
+      - name: contracts_realized
+        description: |
+          {{ doc("int_churn_and_retention__contracts_realized") }}
+
+      - name: contracts_retained
+        description: |
+          {{ doc("int_churn_and_retention__contracts_retained") }}
+
+      - name: mrr_expected
+        description: |
+          {{ doc("int_churn_and_retention__mrr_expected") }}
+
+      - name: mrr_new
+        description: |
+          {{ doc("int_churn_and_retention__mrr_new") }}
+
+      - name: mrr_upsell
+        description: |
+          {{ doc("int_churn_and_retention__mrr_upsell") }}
+
+      - name: mrr_price_up
+        description: |
+          {{ doc("int_churn_and_retention__mrr_price_up") }}
+
+      - name: mrr_flat
+        description: |
+          {{ doc("int_churn_and_retention__mrr_flat") }}
+
+      - name: mrr_price_down
+        description: |
+          {{ doc("int_churn_and_retention__mrr_price_down") }}
+
+      - name: mrr_at_risk
+        description: |
+          {{ doc("int_churn_and_retention__mrr_at_risk") }}
+
+      - name: mrr_no_payment
+        description: |
+          {{ doc("int_churn_and_retention__mrr_no_payment") }}
+
+      - name: mrr_retained
+        description: |
+          {{ doc("int_churn_and_retention__mrr_retained") }}
+
+      - name: mrr_realized
+        description: |
+          {{ doc("int_churn_and_retention__mrr_realized") }}
+
+      - name: mrr_diff
+        description: |
+          {{ doc("int_churn_and_retention__mrr_diff") }}
+
+      - name: orgs_expected
+        description: |
+          {{ doc("int_churn_and_retention__orgs_expected") }}
+
+      - name: orgs_new
+        description: |
+          {{ doc("int_churn_and_retention__orgs_new") }}
+
+      - name: orgs_growth
+        description: |
+          {{ doc("int_churn_and_retention__orgs_growth") }}
+
+      - name: orgs_flat
+        description: |
+          {{ doc("int_churn_and_retention__orgs_flat") }}
+
+      - name: orgs_contraction
+        description: |
+          {{ doc("int_churn_and_retention__orgs_contraction") }}
+
+      - name: orgs_at_risk
+        description: |
+          {{ doc("int_churn_and_retention__orgs_at_risk") }}
+
+      - name: orgs_return
+        description: |
+          {{ doc("int_churn_and_retention__orgs_return") }}
+
+      - name: orgs_churned
+        description: |
+          {{ doc("int_churn_and_retention__orgs_churned") }}
+
+      - name: orgs_retained
+        description: |
+          {{ doc("int_churn_and_retention__orgs_retained") }}
+
+      - name: orgs_active
+        description: |
+          {{ doc("int_churn_and_retention__orgs_active") }}
+
+
+#------------------------------
+# Typeform CSAT Models
+#------------------------------
+  - name: int_csat_typeform
+    description:  |
+      Data Owner: Trevor Pahigian
+      
+      This model is for joining our typeform response data to our internally defined questions file.
+    columns:
+      - name: unique_record_id
+        description: |
+          {{ doc("stg_typeform_deel_api_data__unique_record_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: survey_id
+        description: |
+          {{ doc("stg_typeform_deel_api_data__survey_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_typeform_deel_api_data__organization_id") }}
+
+      - name: profile_id
+        description: |
+          {{ doc("stg_typeform_deel_api_data__profile_id") }}
+
+      - name: question_id
+        description: |
+          {{ doc("stg_typeform_deel_api_data__question_id") }}
+
+      - name: answer_id
+        description: |
+          {{ doc("stg_typeform_deel_api_data__answer_id") }}
+
+      - name: endpoint
+        description: |
+          {{ doc("stg_typeform_deel_api_data__endpoint") }}    
+
+      - name: profile_email
+        description: |
+          {{ doc("stg_typeform_deel_api_data__profile_email") }}
+
+      - name: obm_email
+        description: |
+          {{ doc("stg_typeform_deel_api_data__obm_email") }}
+
+      - name: csm_email
+        description: |
+          {{ doc("stg_typeform_deel_api_data__csm_email") }}
+
+      - name: manager_email
+        description: |
+          {{ doc("stg_typeform_deel_api_data__manager_email") }}
+
+      - name: manager_type
+        description: |
+          {{ doc("stg_typeform_deel_api_data__manager_type") }}
+
+      - name: survey_type
+        description: |
+          {{ doc("stg_typeform_deel_api_data__survey_type") }}
+
+      - name: question_title
+        description: "Question string from survey."
+
+      - name: question_category
+        description: "Question string truncated to standardized text."
+
+      - name: answer_type
+        description: |
+          {{ doc("stg_typeform_deel_api_data__answer_type") }}
+
+      - name: answer_type_category
+        description: |
+          {{ doc("stg_typeform_deel_api_data__answer_type_category") }}
+
+      - name: answer_value
+        description: |
+          {{ doc("stg_typeform_deel_api_data__answer_value") }}
+
+      - name: answer_value_text
+        description: |
+          {{ doc("stg_typeform_deel_api_data__answer_value_text") }}
+
+      - name: answer_value_numeric
+        description: |
+          {{ doc("stg_typeform_deel_api_data__answer_value_numeric") }}
+
+      - name: question_order
+        description: "Order of question in survey."
+
+      - name: is_last_submission
+        description: "Is the last survey submitted per user and survey type."
+
+      - name: is_last_platform_rating
+        description: "Is last submission of a platform rating per user."
+
+      - name: submitted_at
+        description: |
+          {{ doc("stg_typeform_deel_api_data__submitted_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_typeform_deel_api_data__updated_at") }}
+
+  - name: fact_csat_typeform
+    description:  |
+      Data Owner: Trevor Pahigian
+      
+      This model is for joining our typeform response data to our internally defined questions file.
+    columns:
+      - name: unique_record_id
+        description: |
+          {{ doc("stg_typeform_deel_api_data__unique_record_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: survey_id
+        description: |
+          {{ doc("stg_typeform_deel_api_data__survey_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_typeform_deel_api_data__organization_id") }}
+
+      - name: profile_id
+        description: |
+          {{ doc("stg_typeform_deel_api_data__profile_id") }}
+
+      - name: question_id
+        description: |
+          {{ doc("stg_typeform_deel_api_data__question_id") }}
+
+      - name: answer_id
+        description: |
+          {{ doc("stg_typeform_deel_api_data__answer_id") }}
+
+      - name: endpoint
+        description: |
+          {{ doc("stg_typeform_deel_api_data__endpoint") }}    
+
+      - name: profile_email
+        description: |
+          {{ doc("stg_typeform_deel_api_data__profile_email") }}
+
+      - name: obm_email
+        description: |
+          {{ doc("stg_typeform_deel_api_data__obm_email") }}
+
+      - name: csm_email
+        description: |
+          {{ doc("stg_typeform_deel_api_data__csm_email") }}
+
+      - name: manager_email
+        description: |
+          {{ doc("stg_typeform_deel_api_data__manager_email") }}
+
+      - name: manager_type
+        description: |
+          {{ doc("stg_typeform_deel_api_data__manager_type") }}
+
+      - name: survey_type
+        description: |
+          {{ doc("stg_typeform_deel_api_data__survey_type") }}
+
+      - name: survey_score
+        description: |
+          String value denoting whether the CSAT survey had a positive(+) or negative(-) result.
+        
+          See SQL section for case statement containing logic in field _survey_score_.
+
+      - name: question_title
+        description: "Question string from survey."
+
+      - name: question_category
+        description: "Question string truncated to standardized text."
+
+      - name: answer_type
+        description: |
+          {{ doc("stg_typeform_deel_api_data__answer_type") }}
+
+      - name: answer_type_category
+        description: |
+          {{ doc("stg_typeform_deel_api_data__answer_type_category") }}
+
+      - name: answer_value
+        description: |
+          {{ doc("stg_typeform_deel_api_data__answer_value") }}
+
+      - name: answer_value_text
+        description: |
+          {{ doc("stg_typeform_deel_api_data__answer_value_text") }}
+
+      - name: answer_value_numeric
+        description: |
+          {{ doc("stg_typeform_deel_api_data__answer_value_numeric") }}
+
+      - name: survey_score_numeric
+        description: "Binary field representing positive surveys with a 1, and negative with a 0."
+
+      - name: question_order
+        description: "Order of question in survey."
+
+      - name: is_last_submission
+        description: "Is the last survey submitted per user and survey type."
+
+      - name: is_last_platform_rating
+        description: "Is last submission of a platform rating per user."
+
+      - name: submitted_at
+        description: |
+          {{ doc("stg_typeform_deel_api_data__submitted_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_typeform_deel_api_data__updated_at") }}
+
+  - name: int_csat_typeform_surveys
+    description:  |
+      Data Owner: Trevor Pahigian
+      
+      This model is for creating a PIVOT table for our typeform surveys. With all answers and questions on a single row, we more easily create events for Vitally.
+    columns:
+      - name: survey_id
+        description: 'Primary key'
+        tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_typeform_deel_api_data__organization_id") }}
+
+      - name: profile_id
+        description: |
+          {{ doc("stg_typeform_deel_api_data__profile_id") }}
+
+      - name: profile_email
+        description: |
+          {{ doc("stg_typeform_deel_api_data__profile_email") }}
+
+      - name: obm_email
+        description: |
+          {{ doc("stg_typeform_deel_api_data__obm_email") }}
+
+      - name: csm_email
+        description: |
+          {{ doc("stg_typeform_deel_api_data__csm_email") }}
+
+      - name: survey_type
+        description: |
+          {{ doc("stg_typeform_deel_api_data__survey_type") }}
+
+      - name: survey_score
+        description: | 
+          String value denoting whether the CSAT survey had a positive(+) or negative(-) result.
+        
+          See SQL section for case statement containing logic in field _survey_score_.
+        tests:
+          - not_null:
+              config:
+                severity: warn
+
+      - name: survey_score_numeric
+        description: "Binary field representing positive surveys with a 1, and negative with a 0."
+
+      - name: question1
+        description: "First question the survey."
+
+      - name: answer1
+        description: "First answer of the survey."
+
+      - name: question2
+        description: "Second question of the survey."
+
+      - name: answer2
+        description: "Second answer of the survey."
+
+      - name: question3
+        description: "Third question of the survey."
+
+      - name: answer3
+        description: "Third answer of the survey."
+
+      - name: question4
+        description: "Fourth question of the survey."
+
+      - name: answer4
+        description: "Fourth answer of the survey."
+
+      - name: question5
+        description: "Fifth question of the survey."
+
+      - name: answer5
+        description: "Fifth answer of the survey."
+
+      - name: submitted_at
+        description: |
+          {{ doc("stg_typeform_deel_api_data__submitted_at") }}
+          
+
+  - name: int_csat_typeform_profile_latest
+    description:  |
+      Data Owner: Trevor Pahigian
+      
+      This model is for isolating the latest values and submissions per organization. This dataset is then joined to show as Vitally Users' traits.
+    columns:
+      - name: profile_latest_id
+        description: 'Primary key'
+        tests:
+          - unique
+          - not_null
+
+      - name: profile_id
+        description: |
+          {{ doc("stg_typeform_deel_api_data__profile_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_typeform_deel_api_data__organization_id") }}
+
+      - name: csm_rating
+        description: "CSM rating on the last submission of a CSM CSAT per user."
+
+      - name: obm_rating
+        description: "OBM rating on the last submission of a OBM CSAT per user."
+
+      - name: oboarding_rating
+        description: "Onboarding rating on the last submission of a OBM CSAT per user."
+
+      - name: team_rating
+        description: "Team rating on the last submission of a CSM CSAT per user."
+
+      - name: platform_rating
+        description: "Platform rating on the last submission of a CSAT survey per user."
+        tests:
+          - warn_if_value_over_limit:
+              value_limit: 5
+
+      - name: last_csm_csat_submitted_at
+        description: "Timestamp of latest submission for a CSM CSAT survey."
+
+      - name: last_obm_csat_submitted_at
+        description: "Timestamp of latest submission for an OBM CSAT survey."
+
+      - name: last_scale_csat_submitted_at
+        description: "Timestamp of latest submission for a Scale CSAT survey."
+
+#------------------------------
+# Vitally API Models
+#------------------------------
+
+
+  - name: int_cs_leaderboard
+    description: |
+      Data Owner: Trevor Pahigian
+      
+      This model is designed to output the records from the Vitally API needed to create the CS leaderboard. This will provide a record per OBM and CSM assignment, as well as any notes and taks that an OBM or CSM has associated with them. For both CSM and OBM records, we filter to ONLY include where the assignee has either a Customer Success or Onboarding sub_department field in Salesforce.
+    columns:
+      - name: cs_leaderboard_id
+        tests:
+          - unique
+          - not_null
+
+      - name: vitally_object_id
+        description: "ID per note or task object. Matching ID in Vitally UI."
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_vitally_deel_accounts__organization_id") }}
+
+      - name: current_organization_id
+        description: "Organization ID is present if the assignee matches the current assigned CSM."
+
+      - name: current_csm_id
+        description: "CSM ID for the organization current assignee."
+
+      - name: current_csm_name
+        description: "CSM Name for the current assignee of the organization."
+
+      - name: current_csm_email
+        description: "CSM email for the current assignee of the organization."
+
+      - name: category_id
+        description: |
+          {{ doc("stg_vitally_deel_category__category_id") }}
+
+      - name: assignee_id
+        description: |
+          {{ doc("stg_vitally_deel_notes__author_id") }}
+
+      - name: assignee_name
+        description: |
+          {{ doc("stg_vitally_deel_admins__name") }}
+
+      - name: assignee_email
+        description: |
+          {{ doc("stg_vitally_deel_admins__email") }}
+
+      - name: category_name
+        description: |
+          {{ doc("stg_vitally_deel_category__name") }}
+
+      - name: type
+        description: "Type of object, including notes and tasks."
+
+      - name: vitally_link
+        description: |
+          {{ doc("stg_vitally_deel_notes__vitally_link") }}
+
+      - name: title
+        description: |
+          {{ doc("stg_vitally_deel_notes__subject") }}
+
+      - name: description
+        description: |
+          {{ doc("stg_vitally_deel_notes__note") }}
+
+      - name: project_name
+        description: |
+          {{ doc("stg_vitally_deel_tasks__project_name") }}
+
+      - name: stage
+        description: |
+          {{ doc("stg_vitally_deel_notes__stage") }}
+
+      - name: false_handoff_reason
+        description: |
+          {{ doc("stg_vitally_deel_notes__false_handoff_reason") }}          
+
+      - name: onboarding_status
+        description: |
+          {{ doc("stg_vitally_deel_accounts__onboarding_status") }}
+
+      - name: number_of_eors
+        description: |
+          {{ doc("stg_vitally_deel_notes__number_of_eors") }}
+
+      - name: health_score
+        description: |
+          {{ doc("stg_vitally_deel_accounts__health_score") }}
+
+      - name: initial_mrr
+        description: |
+          {{ doc("stg_vitally_deel_accounts__initial_mrr") }}          
+
+      - name: is_contacted_in_last_30d
+        description: |
+          {{ doc("stg_vitally_deel_accounts__is_contacted_in_last_30d") }}
+
+      - name: has_responded_in_last_30d
+        description: |
+          {{ doc("stg_vitally_deel_accounts__has_responded_in_last_30d") }}
+
+      - name: has_csm_sent_in_last_30d
+        description: |
+          {{ doc("stg_vitally_deel_accounts__has_csm_sent_in_last_30d") }}
+
+      - name: has_csm_received_in_last_30d
+        description: |
+          {{ doc("stg_vitally_deel_accounts__has_csm_received_in_last_30d") }}        
+
+      - name: is_qbr_declined
+        description: |
+          {{ doc("stg_vitally_deel_notes__is_qbr_declined") }}
+
+      - name: is_organization_churned_vitally
+        description: |
+          {{ doc("stg_vitally_deel_accounts__is_organization_churned_vitally") }}
+
+      - name: offboarding_date
+        description: |
+          {{ doc("stg_vitally_deel_notes__offboarding_date") }}
+
+      - name: onboarding_complete_date
+        description: |
+          {{ doc("stg_vitally_deel_accounts__onboarding_complete_date") }}
+
+      - name: due_date
+        description: |
+          {{ doc("stg_vitally_deel_tasks__due_date") }}
+
+      - name: completed_date
+        description: |
+          {{ doc("stg_vitally_deel_notes__completed_date") }}
+
+      - name: obm_assigned_date
+        description: |
+          {{ doc("stg_vitally_deel_accounts__obm_assigned_date") }}
+
+      - name: last_inbound_message_at
+        description: |
+          {{ doc("stg_vitally_deel_accounts__last_inbound_message_at") }}
+
+      - name: last_outbound_message_at
+        description: |
+          {{ doc("stg_vitally_deel_accounts__last_outbound_message_at") }}
+
+      - name: last_csm_message_sent_at
+        description: |
+          {{ doc("stg_vitally_deel_accounts__last_csm_message_sent_at") }}
+
+      - name: last_csm_message_received_at
+        description: |
+          {{ doc("stg_vitally_deel_accounts__last_csm_message_received_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_vitally_deel_notes__created_at") }}
+
+      - name: tags
+        description: |
+          {{ doc("stg_vitally_deel_notes__tags") }}
+
+
+  - name: int_vitally_objects
+    description: |
+      Data Owner: Trevor Pahigian
+      
+      This model returns the Vitally-created data for tasks and notes. You can read more about this model on the [Vitally Objects](https://www.notion.so/deel/d9df6073b4324587b1849dd25f5b50cd) Notion page.
+    columns:
+      - name: vitally_object_id
+        description: 'Primary key - task or note unique id.'
+        tests:
+          - unique
+          - not_null
+
+      - name: account_id
+        description: |
+          {{ doc("stg_vitally_deel_accounts__account_id") }}
+
+      - name: category_id
+        description: |
+          {{ doc("stg_vitally_deel_category__category_id") }}
+
+      - name: assignee_id
+        description: |
+          {{ doc("stg_vitally_deel_notes__author_id") }}
+
+      - name: type
+        description: "Type of object, including notes and tasks."
+
+      - name: vitally_link
+        description: |
+          {{ doc("stg_vitally_deel_notes__vitally_link") }}
+
+      - name: title
+        description: |
+          {{ doc("stg_vitally_deel_notes__subject") }}
+
+      - name: description
+        description: |
+          {{ doc("stg_vitally_deel_notes__note") }}
+
+      - name: project_name
+        description: |
+          {{ doc("stg_vitally_deel_tasks__project_name") }}
+
+      - name: stage
+        description: |
+          {{ doc("stg_vitally_deel_notes__stage") }}
+
+      - name: false_handoff_reason
+        description: |
+          {{ doc("stg_vitally_deel_notes__false_handoff_reason") }}
+
+      - name: number_of_eors
+        description: |
+          {{ doc("stg_vitally_deel_notes__number_of_eors") }}
+
+      - name: is_qbr_declined
+        description: |
+          {{ doc("stg_vitally_deel_notes__is_qbr_declined") }}
+
+      - name: offboarding_date
+        description: |
+          {{ doc("stg_vitally_deel_notes__offboarding_date") }}
+
+      - name: due_date
+        description: |
+          {{ doc("stg_vitally_deel_tasks__due_date") }}
+
+      - name: completed_date
+        description: |
+          {{ doc("stg_vitally_deel_notes__completed_date") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_vitally_deel_notes__created_at") }}
+
+      - name: archived_at
+        description: |
+          {{ doc("stg_vitally_deel_notes__archived_at") }}
+
+      - name: tags
+        description: |
+          {{ doc("stg_vitally_deel_notes__tags") }}
+
+
+
+  - name: int_vitally_churn_reasons
+    description: |
+      Data Owner: Trevor Pahigian
+      
+      This model is for tracking churn reasons from the Vitally api data. This model will utilize the last churn month value to grab the most recent churn reason applied per churn month and organization.
+
+    columns:
+      - name: vitally_churn_reasons_id
+        description: 'Primary key'
+        tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_vitally_deel_accounts__organization_id") }}
+
+      - name: last_churn_month
+        description: |
+          {{ doc("stg_vitally_deel_account_history__last_churn_month") }}
+
+      - name: churned_reason
+        description: |
+          {{ doc("stg_vitally_deel_account_history__churned_reason") }}
+
+      - name: churned_sub_reason
+        description: |
+          {{ doc("stg_vitally_deel_account_history__churned_sub_reason") }}
+
+      - name: churned_addressable
+        description: |
+          {{ doc("stg_vitally_deel_account_history__churned_addressable") }}

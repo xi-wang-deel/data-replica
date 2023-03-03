@@ -29,6 +29,7 @@ select
     sh.billing_threshold_reset_billing_cycle_anchor as is_billing_threshold_reset_billing_cycle_anchor,
     sh.cancel_at_period_end as is_cancel_at_period_end,
     sh.livemode as is_livemode,
+    sh._fivetran_active as is_record_active,
 
     -- Dates
 

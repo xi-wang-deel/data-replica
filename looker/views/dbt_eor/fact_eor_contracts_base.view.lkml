@@ -1026,19 +1026,6 @@ view: fact_eor_contracts_base {
     group_label: "Ending details"
   }
 
-  dimension: total_acrrual_deposit_paid {
-    type: number
-    value_format_name: id
-    sql: ${TABLE}."TOTAL_ACRRUAL_DEPOSIT_PAID" ;;
-    group_label: "Deposit details"
-  }
-
-  dimension: total_acrrual_deposit_paid_usd {
-    type: number
-    sql: ${TABLE}."TOTAL_ACRRUAL_DEPOSIT_PAID_USD" ;;
-    group_label: "Deposit details"
-  }
-
   dimension: total_active_payslips {
     type: number
     sql: ${TABLE}."TOTAL_ACTIVE_PAYSLIPS" ;;
@@ -1055,19 +1042,6 @@ view: fact_eor_contracts_base {
     type: number
     sql: ${TABLE}."TOTAL_ACTIVE_PAYSLIPS_PENDING_APPROVAL" ;;
     group_label: "Contract activity"
-  }
-
-  dimension: total_deposit_paid {
-    type: number
-    value_format_name: id
-    sql: ${TABLE}."TOTAL_DEPOSIT_PAID" ;;
-    group_label: "Deposit details"
-  }
-
-  dimension: total_deposit_paid_usd {
-    type: number
-    sql: ${TABLE}."TOTAL_DEPOSIT_PAID_USD" ;;
-    group_label: "Deposit details"
   }
 
   dimension: total_missing_files {
@@ -1198,12 +1172,6 @@ view: fact_eor_contracts_base {
     type: number
     sql: replace(replace(round(${salary}, 2)::text, '.', ''), ',', '');;
     group_label: "Contract details"
-  }
-
-  dimension: is_deposit_paid {
-    type:  yesno
-    sql: ${total_deposit_paid} > 0 ;;
-    group_label: "True/false flags"
   }
 
   dimension: is_active_payslip {

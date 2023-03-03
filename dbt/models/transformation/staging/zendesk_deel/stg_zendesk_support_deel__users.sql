@@ -23,7 +23,7 @@ select
     u.notes,
     u.phone,
     u.remote_photo_url,
-    u.role,
+    iff(u.role = 'agent' or u.custom_agent_support_team is not null, 'agent', u.role) as role,
     u.signature,
     u.ticket_restriction,
     u.time_zone,

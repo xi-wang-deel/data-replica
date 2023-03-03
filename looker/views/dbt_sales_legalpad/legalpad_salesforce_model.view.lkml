@@ -2,6 +2,12 @@ view: legalpad_salesforce_model {
   sql_table_name: "DBT_SALES_LEGALPAD"."LEGALPAD_SALESFORCE_MODEL"
     ;;
 
+  dimension: sf_model_surrogate_key {
+    type: string
+    primary_key: yes
+    sql: ${TABLE}."SF_MODEL_SURROGATE_KEY" ;;
+  }
+
   dimension: account_executive_c {
     type: string
     sql: ${TABLE}."ACCOUNT_EXECUTIVE_C" ;;
@@ -152,6 +158,11 @@ view: legalpad_salesforce_model {
   dimension: first_name {
     type: string
     sql: ${TABLE}."FIRST_NAME" ;;
+  }
+
+  dimension: deel_opportunity_type {
+    type: string
+    sql: ${TABLE}."DEEL_OPPORTUNITY_TYPE" ;;
   }
 
   dimension: fiscal {
@@ -564,7 +575,6 @@ view: legalpad_salesforce_model {
     group_label: "Lead"
     type: count
     filters: [is_lead_id_null: "false"]
-    sql: ${lead_id};;
     drill_fields: [created_date_date, lead_source, account_name, name, opportunity_name, stage_name]
   }
 
@@ -590,6 +600,33 @@ view: legalpad_salesforce_model {
   measure: sum_amount {
     group_label: "Opportunities"
     type: sum
+    sql: ${amount} ;;
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+    drill_fields: [account_name, name, opportunity_name, stage_name, close_date, amount]
+  }
+
+  measure: sum_amount_won {
+    group_label: "Opportunities"
+    type: sum
+    filters: [stage_name: "Booked, Churned, Closed Won"]
+    sql: ${amount} ;;
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+    drill_fields: [account_name, name, opportunity_name, stage_name, close_date, amount]
+  }
+
+  measure: sum_amount_closed_won {
+    group_label: "Opportunities"
+    type: sum
+    filters: [stage_name: "Closed Won"]
+    sql: ${amount} ;;
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+    drill_fields: [account_name, name, opportunity_name, stage_name, close_date, amount]
+  }
+
+  measure: sum_amount_churned {
+    group_label: "Opportunities"
+    type: sum
+    filters: [stage_name: "Churned"]
     sql: ${amount} ;;
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
     drill_fields: [account_name, name, opportunity_name, stage_name, close_date, amount]

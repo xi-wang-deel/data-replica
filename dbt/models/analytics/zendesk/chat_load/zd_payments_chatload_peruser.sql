@@ -32,9 +32,9 @@ with chat_load as (
         end as team_name,
         count(*) as counts
     from 
-        {{ ref('zd_tickets_tag') }} as tag
-        left join {{ ref('zd_tickets') }} as tic 
-            on tag.ticket_id = tic.id
+        {{ ref('stg_zendesk_support_deel__tickets_tag') }} as tag
+        left join {{ ref('int_zendesk_support_deel__tickets') }} as tic
+            on tag.ticket_id = tic.ticket_id
     where 
         lower(tag.tag) not in ('migrated_from_intercom', 'payments__deel_card__general_information', 'e-mail_documentations_to_eor_accountants_')
         and tic.via_channel = 'api'
