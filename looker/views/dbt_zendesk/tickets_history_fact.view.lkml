@@ -316,6 +316,14 @@ view: tickets_history_fact {
     drill_fields: [detail*]
   }
 
+  measure: number_of_distinct_assignees_p90 {
+    group_label: "Distinct Assignees"
+    type: percentile
+    percentile: 90
+    sql: ${number_of_distinct_assignees};;
+    drill_fields: [detail*]
+  }
+
   measure: total_number_of_assignee_changes {
     group_label: "Assignee Changes"
     type: sum
