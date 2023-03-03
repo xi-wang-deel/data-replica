@@ -27,6 +27,8 @@ sources:
           identifier: opportunity
         - name: opportunity_line_item
           identifier: opportunity_line_item
+        - name: opportunity_contact_role
+          identifier: opportunity_contact_role
         - name: record_type
           identifier: record_type
         - name: submission_c
