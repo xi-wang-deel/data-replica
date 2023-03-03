@@ -2,6 +2,12 @@ view: deel_hr_usage {
   sql_table_name: "DBT_DEEL_HR"."DEEL_HR_USAGE"
     ;;
 
+  dimension: snapshot_id {
+    type: number
+    primary_key: yes
+    sql: ${TABLE}."SNAPSHOT_ID" ;;
+  }
+
   dimension: active_count {
     type: number
     sql: ${TABLE}."ACTIVE_COUNT" ;;
@@ -40,11 +46,6 @@ view: deel_hr_usage {
     convert_tz: no
     datatype: date
     sql: ${TABLE}."SNAPSHOT_DATE" ;;
-  }
-
-  dimension: snapshot_id {
-    type: number
-    sql: ${TABLE}."SNAPSHOT_ID" ;;
   }
 
   dimension: user_ids {
