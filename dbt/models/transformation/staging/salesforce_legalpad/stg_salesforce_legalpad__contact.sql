@@ -92,7 +92,7 @@ with source as (
         most_recent_lp_an_date_iv_c as most_recent_lp_an_date_iv,
         most_recent_lp_an_date_niv_c as most_recent_lp_an_date_niv,
         most_recent_niv_case_created_c as most_recent_niv_case_created,
-        self_reported_visa_expiry_date_c self_reported_visa_expiry_date,
+        self_reported_visa_expiry_date_c as self_reported_visa_expiry_date,
         most_recent_lp_an_expiry_date_niv_c as most_recent_lp_an_expiry_date_niv
 
     from {{ source('salesforce_legalpad', 'contact') }}
