@@ -111,3 +111,91 @@ models:
 
       - name: invited_client_email
         description: The client's email to which the invitation to sign the contract was sent
+
+  - name: int_hris_termination_details
+    description: |
+      Data Owner: 
+
+      DEV Owner: Gadi Maizler
+
+      This model is for storing transformed HRIS and GP termination data.
+
+    columns:
+      - name: termination_id
+        description: |
+          {{ doc("deel_public_hris_termination_details__termination_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: profile_id
+        description: |
+          {{ doc("deel_public_hris_termination_details__profile_id") }}
+
+      - name: termination_reason_id
+        description: |
+          {{ doc("deel_public_hris_termination_details__termination_reason_id") }}
+
+      - name: responsibility_assignee
+        description: |
+          {{ doc("deel_public_hris_termination_details__responsibility_assignee") }}
+
+      - name: is_voluntary
+        description: |
+          {{ doc("deel_public_hris_termination_details__is_voluntary") }}           
+
+      - name: additional_details
+        description: |
+          {{ doc("deel_public_hris_termination_details__additional_details") }}
+
+      - name: effective_from
+        description: |
+          {{ doc("deel_public_hris_termination_details__effective_from") }}           
+
+      - name: created_at
+        description: |
+          {{ doc("deel_public_hris_termination_details__created_at") }}           
+
+      - name: executed_by
+        description: |
+          {{ doc("deel_public_hris_termination_details__executed_by") }}
+
+      - name: status
+        description: |
+          {{ doc("deel_public_hris_termination_details__status") }}
+
+      - name: type
+        description: |
+          {{ doc("deel_public_hris_termination_details__type") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("deel_public_hris_termination_details__contract_id") }}
+
+      - name: confirmed_vacation_days_used
+        description: |
+          {{ doc("deel_public_hris_termination_details__confirmed_vacation_days_used") }} 
+
+      - name: agent_profile_id
+        description: |
+          {{ doc("deel_public_hris_termination_details__agent_profile_id") }}
+
+      - name: state
+        description: |
+          {{ doc("deel_public_hris_termination_details__state") }}
+
+      - name: payroll_type
+        description: |
+          {{ doc("deel_public_hris_termination_details__payroll_type") }}
+
+      - name: last_date_of_work
+        description: |
+          {{ doc("deel_public_hris_termination_details__last_date_of_work") }}           
+
+      - name: desired_end_date
+        description: |
+          {{ doc("deel_public_hris_termination_details__desired_end_date") }}           
+
+      - name: confirmed_client_notification
+        description: |
+          {{ doc("deel_public_hris_termination_details__confirmed_client_notification") }}           
