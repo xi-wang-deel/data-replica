@@ -1,6 +1,6 @@
 {{ config(
     materialized = 'view',
-    schema = 'dbt_deel_hr',
+    schema = 'deel_hr',
     tags = ['deel_hr']
 ) }}
 
