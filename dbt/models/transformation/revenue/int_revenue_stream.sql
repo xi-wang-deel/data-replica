@@ -717,6 +717,46 @@ with base_stream_union as (
         true as is_arr,
         '2022-11-01' as valid_from,
         '2999-12-31' as valid_to
+    union all
+
+    select
+        53 as revenue_stream_id,
+        'CapBase' as revenue_stream,
+        'CapBase' as revenue_category,
+        'CapBase' as bod_revenue_category,
+        'Company' as revenue_type,
+        1 as active,
+        true as is_mrr,
+        true as is_arr,
+        '2023-01-01' as valid_from,
+        '2999-12-31' as valid_to
+
+    union all
+
+    select
+        54 as revenue_stream_id,
+        'New reports and Modifications' as revenue_stream,
+        'Global payroll' as revenue_category,
+        'Global Payroll' as bod_revenue_category,
+        'Company' as revenue_type,
+        1 as active,
+        true as is_mrr,
+        true as is_arr,
+        '2023-01-01' as valid_from,
+        '2999-12-31' as valid_to
+    union all
+
+    select
+        55 as revenue_stream_id,
+        'DPO' as revenue_stream,
+        'DPO' as revenue_category,
+        'Other' as bod_revenue_category,
+        'Company' as revenue_type,
+        1 as active,
+        true as is_mrr,
+        true as is_arr,
+        '2022-11-01' as valid_from,
+        '2999-12-31' as valid_to
 )
 
 select
