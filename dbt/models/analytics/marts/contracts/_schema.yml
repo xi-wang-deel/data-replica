@@ -67,7 +67,7 @@ models:
         description: |
           {{ doc("deel_public_contract_terminations__updated_at") }}
 
-  - name: hris_termination_details
+  - name: fact_hris_termination_details
     description: |
       Data Owner: 
 
