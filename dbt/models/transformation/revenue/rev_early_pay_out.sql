@@ -41,6 +41,7 @@ base as (
     where 
         tr.contract_id = -204
         and tr.transaction_type = 'pay_out'
+        and inv.status not in ('failed')
 )
 
 select
