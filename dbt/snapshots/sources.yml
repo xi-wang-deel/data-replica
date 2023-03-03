@@ -38,6 +38,7 @@ sources:
       - name: hourly_report
       - name: hofy_equipments
       - name: hris_usage_snapshots
+      - name: hris_termination_details
       - name: invoice
       - name: invoicepaymentcycles
       - name: invoice_payments_transactions
