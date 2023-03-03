@@ -178,8 +178,6 @@ base_contracts as (
             end
         ) as contractor_contracts_payable,
         count(distinct case when (t.name like '%Deel Shield%' or t.is_deel_shield = true or scs.contract_id is not null) and i.contract_id > 0 then i.contract_id end) as shield_contracts_payable,
-        count(distinct case when c.contract_type = 'eor' and i.contract_id > 0 and scs.contract_id is null and fec.has_work_visa = true then i.contract_id end) as eor_contracts_w_work_visa_payable,
-        count(distinct case when c.contract_type = 'eor' and i.contract_id > 0 and scs.contract_id is null and fec.has_mobility_management_fee_subscription = true then i.contract_id end) as eor_contracts_w_mob_mgmt_fee_subscription_payable,
         -- TOTAL ACTIVE MTD LOGIC
         count(distinct case when i.contract_id > 0 and i.is_parent_invoice = false and date_part('day', current_date) >= date_part('day', i.combined_paid_at) then i.contract_id end) as total_contracts_payable_mtd,
 
@@ -480,8 +478,6 @@ first_full_outer as (
         coalesce(bc.free_eor_contracts_payable,0) as free_eor_contracts_payable,
         coalesce(bc.contractor_contracts_payable,0) as contractor_contracts_payable,
         coalesce(bc.shield_contracts_payable,0) as shield_contracts_payable,
-        coalesce(bc.eor_contracts_w_work_visa_payable, 0) as eor_contracts_w_work_visa_payable,
-        coalesce(bc.eor_contracts_w_mob_mgmt_fee_subscription_payable, 0) as eor_contracts_w_mob_mgmt_fee_subscription_payable,
         -- all active mtd
         coalesce(bc.total_contracts_payable_mtd,0) as total_contracts_payable_mtd,
         coalesce(bc.total_eor_contracts_payable_mtd,0) as total_eor_contracts_payable_mtd,
@@ -583,8 +579,6 @@ select
     ffo.free_eor_contracts_payable,
     ffo.contractor_contracts_payable,
     ffo.shield_contracts_payable,
-    ffo.eor_contracts_w_work_visa_payable,
-    ffo.eor_contracts_w_mob_mgmt_fee_subscription_payable,
     -- Contracts payable MTD
     ffo.total_contracts_payable_mtd,
     ffo.total_eor_contracts_payable_mtd,
