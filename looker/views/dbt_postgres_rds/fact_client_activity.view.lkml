@@ -54,7 +54,7 @@ view: client_activity {
 
   dimension: count_total_contracts_active_w_mob_mgmt_fee_subscription {
     type: number
-    sql: ${TABLE}."count_total_contracts_active_w_mob_mgmt_fee_subscription" ;;
+    sql: ${TABLE}."COUNT_TOTAL_CONTRACTS_ACTIVE_W_MOB_MGMT_FEE_SUBSCRIPTION" ;;
     description: "Active contracts on a given day with mobility management fee subscription."
     hidden: yes
   }
@@ -75,14 +75,14 @@ view: client_activity {
 
   dimension: count_eor_contracts_active_w_work_visa {
     type: number
-    sql: ${TABLE}."count_eor_contracts_active_w_work_visa" ;;
+    sql: ${TABLE}."COUNT_EOR_CONTRACTS_ACTIVE_W_WORK_VISA" ;;
     description: "Active EOR contracts on a given day with work visa."
     hidden: yes
   }
 
   dimension: count_eor_contracts_active_w_mob_mgmt_fee_subscription {
     type: number
-    sql: ${TABLE}."count_eor_contracts_active_w_mob_mgmt_fee_subscription" ;;
+    sql: ${TABLE}."COUNT_EOR_CONTRACTS_ACTIVE_W_MOB_MGMT_FEE_SUBSCRIPTION" ;;
     description: "Active EOR contracts on a given day with mobility management fee subscription."
     hidden: yes
   }
