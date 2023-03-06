@@ -3930,6 +3930,15 @@ view: tickets{
   #  drill_fields: [ticket_detail*]
   #}
 
+  measure: escalation_rate2 {
+    label: "Escalation Rate (all tickets)"
+    group_label: "CX measures"
+    type: number
+    value_format: "0.00%"
+    sql: ${count_cx_escalated_tickets} / nullif(${count},0);;
+    drill_fields: [ticket_detail*]
+  }
+
   measure: escalation_rate {
     group_label: "CX measures"
     type: number

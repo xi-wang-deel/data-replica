@@ -120,11 +120,12 @@ core_ops_slas as (
 zd_domain_for_escalations as (
     select
        jl.jira_issue_id,
-       t.custom_domain as zd_escalated_ticket_domain
+       t.root_cause_domain_mapping as zd_escalated_ticket_domain
     from
         {{ ref('int_zendesk_support_deel__jira_links') }} as jl
-        left join {{ ref('int_zendesk_support_deel__tickets') }} as t
+        left join {{ ref('int_zendesk_support_deel__root_cause_mapping') }} as t
             on jl.ticket_id = t.ticket_id
+    where t.root_cause_domain_mapping is not null
     qualify row_number() over(partition by jl.jira_issue_id order by jl.jira_link_created_at asc) = 1
 )
 
@@ -293,7 +294,7 @@ select
     ji.contract_oid,
     ji.ea_redlining_organization_id,
     ji.ea_redlining_contract_oid,
-    ji.issue_domain,
+    coalesce(ji.issue_domain, zdd.zd_escalated_ticket_domain) as issue_domain,
     ji.is_l3_escalated,
     ji.customer_tier,
     ji.components_health,
@@ -330,8 +331,7 @@ select
     ji.rr_final_risk_event_score,
     core_ops_slas.is_coreops_sla_response_breached,
     core_ops_slas.is_coreops_sla_resolution_breached,
-    core_ops_slas.is_any_coreops_sla_breached,
-    zdd.zd_escalated_ticket_domain
+    core_ops_slas.is_any_coreops_sla_breached
 
 
 from {{ ref('int_jira_issues') }} ji

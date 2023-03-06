@@ -847,12 +847,7 @@ dimension_group: sla_start_timer{
 
   dimension: issue_domain {
     type: string
-    sql: coalesce(${TABLE}."ISSUE_DOMAIN", ${TABLE}."ZD_ESCALATED_TICKET_DOMAIN");;
-  }
-
-  dimension: zd_escalated_ticket_domain {
-    type: string
-    sql: ${TABLE}."ZD_ESCALATED_TICKET_DOMAIN";;
+    sql: ${TABLE}."ISSUE_DOMAIN";;
   }
 
   dimension: is_l3_escalated {
