@@ -37,4 +37,42 @@ explore: legalpad_salesforce_model {
     sql_on: ${legalpad_salesforce_model.opp_owner_id} = ${legalpad_salesforce_users.user_id} ;;
   }
 
+  join: legalpad_salesforce_opportunity_contact_roles {
+    from: legalpad_salesforce_opportunity_contact_roles
+    type: left_outer
+    relationship: many_to_many
+    sql_on: ${legalpad_salesforce_opportunity_contact_roles.opportunity_id} = ${legalpad_salesforce_model.opportunity_id}  ;;
+  }
+
+  join: legalpad_salesforce_contacts {
+    from: legalpad_salesforce_contacts
+    type: left_outer
+    relationship: many_to_many
+    sql_on: ${legalpad_salesforce_contacts.contact_id} = ${legalpad_salesforce_opportunity_contact_roles.contact_id} ;;
+  }
+
+}
+
+explore: legalpad_salesforce_contacts {
+  label: "Salesforce Contact Model"
+  join: legalpad_salesforce_opportunity_contact_roles {
+    from: legalpad_salesforce_opportunity_contact_roles
+    type: left_outer
+    relationship: many_to_many
+    sql_on: ${legalpad_salesforce_opportunity_contact_roles.opportunity_id} = ${legalpad_salesforce_contacts.contact_id}  ;;
+  }
+
+  join: legalpad_salesforce_users {
+    from: legalpad_salesforce_users
+    type: left_outer
+    relationship: many_to_many
+    sql_on: ${legalpad_salesforce_contacts.owner_id} = ${legalpad_salesforce_users.user_id} ;;
+  }
+
+  join: legalpad_salesforce_model {
+    from: legalpad_salesforce_model
+    type: left_outer
+    relationship: many_to_many
+    sql_on: ${legalpad_salesforce_opportunity_contact_roles.opportunity_id} = ${legalpad_salesforce_model.opportunity_id} ;;
+  }
 }

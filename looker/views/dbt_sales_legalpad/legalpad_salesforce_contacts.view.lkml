@@ -69,6 +69,7 @@ view: legalpad_salesforce_contacts {
 
   dimension: contact_id {
     type: string
+    primary_key: yes
     sql: ${TABLE}."CONTACT_ID" ;;
   }
 

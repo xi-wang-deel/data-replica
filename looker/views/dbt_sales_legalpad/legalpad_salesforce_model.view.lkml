@@ -113,6 +113,11 @@ view: legalpad_salesforce_model {
     sql: ${TABLE}."CONVERTED_DATE" ;;
   }
 
+  dimension: converted_contact_id {
+    type: string
+    sql: ${TABLE}."CONVERTED_CONTACT_ID" ;;
+  }
+
   dimension: country {
     type: string
     map_layer_name: countries
