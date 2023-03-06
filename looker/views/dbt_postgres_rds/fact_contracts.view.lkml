@@ -43,6 +43,11 @@ view: fact_contracts {
     sql: ${TABLE}."HAS_WORK_VISA" ;;
   }
 
+  dimension: has_mobility_management_fee_subscription {
+    type: yesno
+    sql: ${TABLE}."has_mobility_management_fee_subscription" ;;
+  }
+
   dimension: team_id {
     type: number
     sql: ${TABLE}."TEAM_ID" ;;
