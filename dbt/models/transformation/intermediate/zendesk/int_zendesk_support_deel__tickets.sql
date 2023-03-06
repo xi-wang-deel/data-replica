@@ -134,7 +134,7 @@ first_escalated_at as ( --- esto se deberia unir con la anterior
         min(tg.updated) as first_escalated_at
     from
         zd_tickets_tag_history as tg
-    where tg.tag in ('escalate_to_kyc', 'escalate_to_emp_exp', 'sent_to_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'escalate_to_sales', 'escalate_to_csm', 'sent_to_csm', 'jira_escalated', 'escalated_from_support')
+    where tg.tag in ('escalate_to_kyc', 'escalate_to_emp_exp', 'sent_to_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'escalate_to_sales', 'escalate_to_csm', 'sent_to_csm', 'jira_escalated')
     and tg.is_tagged = true
     group by 1
 ),

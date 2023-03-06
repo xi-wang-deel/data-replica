@@ -5510,13 +5510,13 @@ view: tickets{
   dimension: is_created_escalated_same_day {
     type: yesno
     hidden:  yes
-    sql: case when date_trunc(day,${created_date}::date) = date_trunc(day,${first_escalated_date}::date) and ${is_escalated_by_cx} = 'Yes' then true end ;;
+    sql: case when date_trunc(day,${created_date}::date) = date_trunc(day,${first_escalated_date}::date) then true end ;;
   }
 
   dimension: is_created_escalated_or_solved_same_day {
     type: yesno
     hidden:  yes
-    sql: case when ((date_trunc(day,${created_date}::date) = date_trunc(day,${first_escalated_date}::date) and ${is_escalated_by_cx} = 'Yes') or date_trunc(day,${created_date}::date) = date_trunc(day,${tickets_history_fact.first_solved_date}::date)) then true end ;;
+    sql: case when ((date_trunc(day,${created_date}::date) = date_trunc(day,${first_escalated_date}::date)) or date_trunc(day,${created_date}::date) = date_trunc(day,${tickets_history_fact.first_solved_date}::date)) then true end ;;
   }
 
   # Customize: Define your subject category buckets
