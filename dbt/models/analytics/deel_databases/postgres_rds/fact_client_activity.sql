@@ -31,7 +31,11 @@ with active_client_contracts as (
         sum(case when c.contract_type in ('pay_as_you_go_time_based', 'payg_tasks') then 1 else 0 end) as count_payg_contracts_active,
         sum(case when c.contract_type = 'shield_msa' then 1 else 0 end) as count_shield_msas_active,
         sum(case when c.is_shielded = true then 1 else 0 end) as count_active_shielded_contracts,
-        sum(case when c.contract_type != 'employee' and c.has_work_visa = true then 1 else 0 end) as count_total_contracts_active_w_work_visa -- eor and employee are duplicated
+
+        sum(case when c.contract_type != 'employee' and c.has_work_visa = true then 1 else 0 end) as count_total_contracts_active_w_work_visa,
+        sum(case when c.contract_type != 'employee' and c.has_mobility_management_fee_subscription then 1 else 0 end) as count_total_contracts_active_w_mob_mgmt_fee_subscription,
+        sum(case when c.contract_type = 'eor' and c.has_work_visa then 1 else 0 end) as count_eor_contracts_active_w_work_visa,
+        sum(case when c.contract_type = 'eor' and c.has_mobility_management_fee_subscription then 1 else 0 end) as count_eor_contracts_active_w_mob_mgmt_fee_subscription
     from 
         {{ ref('dim_date') }} d
         left join {{ ref('fact_contracts') }} c
@@ -209,6 +213,10 @@ first_full_outer as (
         coalesce(acc.count_shield_msas_active, 0) as count_shield_msas_active,
         coalesce(acc.count_active_shielded_contracts, 0) as count_active_shielded_contracts,
         coalesce(acc.count_total_contracts_active_w_work_visa, 0) as count_total_contracts_active_w_work_visa,
+        coalesce(acc.count_total_contracts_active_w_mob_mgmt_fee_subscription, 0) as count_total_contracts_active_w_mob_mgmt_fee_subscription,
+        coalesce(acc.count_eor_contracts_active_w_work_visa, 0) as count_eor_contracts_active_w_work_visa,
+        coalesce(acc.count_eor_contracts_active_w_mob_mgmt_fee_subscription, 0) as count_eor_contracts_active_w_mob_mgmt_fee_subscription,
+
         -- Contracts effective
         coalesce(acce.count_eor_contracts_effective, 0) as count_eor_contracts_effective,
         coalesce(acce.count_exclusive_eor_contracts_effective, 0) as count_exclusive_eor_contracts_effective,
@@ -248,6 +256,9 @@ select
     ffo.count_shield_msas_active,
     ffo.count_active_shielded_contracts,
     ffo.count_total_contracts_active_w_work_visa,
+    ffo.count_total_contracts_active_w_mob_mgmt_fee_subscription,
+    ffo.count_eor_contracts_active_w_work_visa,
+    ffo.count_eor_contracts_active_w_mob_mgmt_fee_subscription,
     -- Contracts effective
     ffo.count_eor_contracts_effective,
     ffo.count_exclusive_eor_contracts_effective,

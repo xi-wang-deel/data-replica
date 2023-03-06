@@ -1509,6 +1509,15 @@ measure: count_qualified_leads {
     sql: datediff('minute', ${created_day_time}, current_timestamp()) / 60 / 24 > 14 ;;
   }
 
+  dimension: is_created_day_between_5_days_end_of_month {
+    type: yesno
+    sql: case
+            when ${created_day_date} > last_day(${created_day_date}::date) - interval '4 days'
+            or ${created_day_date} < last_day(dateadd(month, -1,${created_day_date})::date) + interval '5 days'
+          then true
+        end ;;
+  }
+
 #######################
 #      MEASURES       #
 #######################
@@ -2201,6 +2210,23 @@ measure: count_qualified_leads {
     type: number
     value_format: "0.0%"
     sql: ${count_resolved_before_target_end}* 1.0 /NULLIF(${count},0);;
+    drill_fields: [issue_detail*]
+  }
+
+  measure: count_created_near_eom {
+    type: count_distinct
+    label: "Count Created near EOM (±5 days)"
+    sql: case when ${is_created_day_between_5_days_end_of_month} = true then ${id} end ;;
+    filters: [is_created_day_between_5_days_end_of_month: "Yes"]
+    drill_fields: [issue_detail*]
+  }
+
+  measure: count_created_mtd {
+    type: count_distinct
+    label: "Count Created MTD"
+    sql: CASE WHEN
+      date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${created_day_raw})
+      THEN ${id} ELSE NULL END ;;
     drill_fields: [issue_detail*]
   }
 
