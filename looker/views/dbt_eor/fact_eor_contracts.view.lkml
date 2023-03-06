@@ -532,9 +532,9 @@ view: fact_eor_contracts {
     description: "Indicates whether any invoice related to the contract has an immigration-related line item."
   }
 
-  dimension: has_mobility_management_fee {
+  dimension: has_mobility_management_fee_revenue {
     type: yesno
-    sql:  ${TABLE}."HAS_MOBILITY_MANAGEMENT_FEE" ;;
+    sql:  ${TABLE}."HAS_MOBILITY_MANAGEMENT_FEE_REVENUE" ;;
     description: "Indicates whether any invoice related to the contract has a mobility management fee subscription."
   }
 
@@ -613,7 +613,7 @@ view: fact_eor_contracts {
 
   measure: count_contracts_w_mobility_mgmt_fee {
     type: count
-    filters: [has_mobility_management_fee: "true"]
+    filters: [has_mobility_management_fee_revenue: "true"]
     drill_fields: [detail*]
   }
 
