@@ -545,7 +545,12 @@ active_contracts_input as (
         sum(fca.count_free_eor_contracts_active) as free_eor_contracts_active,
         sum(fca.count_partner_eor_contracts_active) as partner_eor_contracts_active,
         sum(fca.count_shield_msas_active) as shield_msas_active,
-        sum(fca.count_active_shielded_contracts) as shield_contracts_active
+        sum(fca.count_active_shielded_contracts) as shield_contracts_active,
+        sum(fca.count_total_contracts_active_w_work_visa) as total_contracts_w_work_visa_active,
+        sum(fca.count_total_contracts_active_w_mob_mgmt_fee_subscription) as total_contracts_w_mob_mgmt_fee_subscription_active,
+        sum(fca.count_eor_contracts_active_w_work_visa) as eor_contracts_w_work_visa_active,
+        sum(fca.count_eor_contracts_active_w_mob_mgmt_fee_subscription) as eor_contracts_w_mob_mgmt_fee_subscription_active
+
     from
         {{ ref('fact_client_activity') }} fca
         left join one_owner_per_month a
@@ -611,6 +616,10 @@ select
     aci.contractor_contracts_active,
     aci.shield_msas_active,
     aci.shield_contracts_active,
+    aci.total_contracts_w_work_visa_active,
+    aci.total_contracts_w_mob_mgmt_fee_subscription_active,
+    aci.eor_contracts_w_work_visa_active,
+    aci.eor_contracts_w_mob_mgmt_fee_subscription_active,
     -- Revenues
     ffo.total_revenue,
     ffo.total_revenue_mtd,

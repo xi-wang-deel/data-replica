@@ -362,8 +362,7 @@ last_contractor_changes as (
 ),
 
 has_eor_adjustments_needing_approval as (
-    select
-        distinct eor_contract_id
+    select distinct eor_contract_id
     from
         {{ ref('stg_deel_eor_experience__eor_adjustment_requests') }}
     where status = 'NEEDS_APPROVAL'
@@ -383,16 +382,14 @@ terminations as (
 ),
 
 has_invoices_w_mobility_revenue as (
-    select
-        distinct contract_id
+    select distinct contract_id
     from
         {{ ref('fact_eor_revenues') }}
     where mobility_revenue_usd > '0'
 ),
 
 has_invoices_w_mobility_mgmt_fee as (
-    select
-        distinct contract_id
+    select distinct contract_id
     from
         {{ ref('fact_eor_revenues') }}
     where mobility_management_fee_usd > '0'
@@ -498,15 +495,11 @@ select
     ec.severance_accrual_status,
     ec.severance_accrual_paid_months,
     ec.severance_accrual_total_months,
+
     -- Mobility Fields
-    case
-        when himr.contract_id is not null then true
-        else false
-    end as has_mobility_revenue,
-    case
-        when himmf.contract_id is not null then true
-        else false
-    end as has_mobility_management_fee,
+    coalesce(himr.contract_id is not null, false) as has_mobility_revenue,
+    coalesce(himmf.contract_id is not null, false) as has_mobility_management_fee_revenue,
+    ec.has_mobility_management_fee_subscription,
 
     -- Termination related fields
     t.termination_requested_at,
