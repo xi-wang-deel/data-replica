@@ -521,22 +521,26 @@ view: fact_organization_activity {
 ###############<<<<<<<<<<<MOBILITY DIMENSIONS>>>>>>>>>>###############
   dimension: d_total_contracts_w_work_visa_active {
     type: number
-    sql: ${TABLE}."total_contracts_w_work_visa_active" ;;
+    hidden: yes
+    sql: ${TABLE}."TOTAL_CONTRACTS_W_WORK_VISA_ACTIVE" ;;
   }
 
   dimension: d_total_contracts_w_mob_mgmt_fee_subscription_active {
     type: number
-    sql: ${TABLE}."total_contracts_w_mob_mgmt_fee_subscription_active" ;;
+    hidden: yes
+    sql: ${TABLE}."TOTAL_CONTRACTS_W_MOB_MGMT_FEE_SUBSCRIPTION_ACTIVE" ;;
   }
 
   dimension: d_eor_contracts_w_work_visa_active {
     type: number
-    sql: ${TABLE}."eor_contracts_w_work_visa_active" ;;
+    hidden: yes
+    sql: ${TABLE}."EOR_CONTRACTS_W_WORK_VISA_ACTIVE" ;;
   }
 
   dimension: d_eor_contracts_w_mob_mgmt_fee_subscription_active {
     type: number
-    sql: ${TABLE}."eor_contracts_w_mob_mgmt_fee_subscription_active" ;;
+    hidden: yes
+    sql: ${TABLE}."EOR_CONTRACTS_W_MOB_MGMT_FEE_SUBSCRIPTION_ACTIVE" ;;
   }
 
 ###############<<<<<<<<<<<MEASURES>>>>>>>>>>###############
