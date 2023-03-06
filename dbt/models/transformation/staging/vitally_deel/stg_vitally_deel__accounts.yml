@@ -120,6 +120,10 @@ models:
       - name: pts_target_active_contracts
         description: |
           {{ doc("stg_vitally_deel_accounts__pts_target_active_contracts") }}
+        tests:
+          - not_null:
+              config:
+                severity: warn
 
       - name: initial_mrr
         description: |
