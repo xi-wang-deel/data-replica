@@ -518,6 +518,31 @@ view: fact_organization_activity {
     hidden: yes
   }
 
+###############<<<<<<<<<<<MOBILITY DIMENSIONS>>>>>>>>>>###############
+  dimension: d_total_contracts_w_work_visa_active {
+    type: number
+    hidden: yes
+    sql: ${TABLE}."TOTAL_CONTRACTS_W_WORK_VISA_ACTIVE" ;;
+  }
+
+  dimension: d_total_contracts_w_mob_mgmt_fee_subscription_active {
+    type: number
+    hidden: yes
+    sql: ${TABLE}."TOTAL_CONTRACTS_W_MOB_MGMT_FEE_SUBSCRIPTION_ACTIVE" ;;
+  }
+
+  dimension: d_eor_contracts_w_work_visa_active {
+    type: number
+    hidden: yes
+    sql: ${TABLE}."EOR_CONTRACTS_W_WORK_VISA_ACTIVE" ;;
+  }
+
+  dimension: d_eor_contracts_w_mob_mgmt_fee_subscription_active {
+    type: number
+    hidden: yes
+    sql: ${TABLE}."EOR_CONTRACTS_W_MOB_MGMT_FEE_SUBSCRIPTION_ACTIVE" ;;
+  }
+
 ###############<<<<<<<<<<<MEASURES>>>>>>>>>>###############
 ########REVENUE
 
@@ -938,6 +963,20 @@ view: fact_organization_activity {
     drill_fields: []
   }
 
+  measure: total_contracts_w_work_visa_active {
+    type: sum
+    group_label: "Contracts active"
+    sql: ${d_total_contracts_w_work_visa_active} ;;
+    drill_fields: []
+  }
+
+  measure: total_contracts_w_mob_mgmt_fee_subscription_active {
+    type: sum
+    group_label: "Contracts active"
+    sql: ${d_total_contracts_w_mob_mgmt_fee_subscription_active} ;;
+    drill_fields: []
+  }
+
   dimension: h_total_eor_contracts_active {
     type: number
     hidden: yes
@@ -948,6 +987,20 @@ view: fact_organization_activity {
     type: sum
     group_label: "Contracts active"
     sql: ${h_total_eor_contracts_active} ;;
+    drill_fields: []
+  }
+
+  measure: eor_contracts_w_work_visa_active {
+    type: sum
+    group_label: "Contracts active"
+    sql: ${d_eor_contracts_w_work_visa_active} ;;
+    drill_fields: []
+  }
+
+  measure: eor_contracts_w_mob_mgmt_fee_subscription_active {
+    type: sum
+    group_label: "Contracts active"
+    sql: ${d_eor_contracts_w_mob_mgmt_fee_subscription_active} ;;
     drill_fields: []
   }
 

@@ -538,6 +538,12 @@ view: fact_eor_contracts {
     description: "Indicates whether any invoice related to the contract has a mobility management fee subscription."
   }
 
+  dimension: has_mobility_management_fee_subscription {
+    type: yesno
+    sql:  ${TABLE}."HAS_MOBILITY_MANAGEMENT_FEE_SUBSCRIPTION" ;;
+    description: "Indicates whether a contract has a related mobility management fee subscription, but doesn't necessarily indicate revenue."
+  }
+
   ################
   #---  SETS  ---#
   ################
@@ -608,6 +614,12 @@ view: fact_eor_contracts {
   measure: count_contracts_w_mobility_mgmt_fee {
     type: count
     filters: [has_mobility_management_fee_revenue: "true"]
+    drill_fields: [detail*]
+  }
+
+  measure: count_contracts_w_mobility_mgmt_fee_subscription {
+    type: count
+    filters: [has_mobility_management_fee_subscription: "true"]
     drill_fields: [detail*]
   }
 
