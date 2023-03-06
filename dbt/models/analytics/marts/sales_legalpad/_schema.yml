@@ -65,3 +65,35 @@ models:
         tests:
           - unique
           - not_null
+
+  - name: legalpad_salesforce_contacts
+    description: |
+      Data Owner: Elijah Evans
+      
+      DEV Owner: Elijah Evans
+      
+      This model is for storing Legalpad Sales contact data from Salesforce. 
+
+    columns:
+      - name: contact_id
+        description: |
+          {{ doc("contact_id_lp") }}
+        tests:
+          - unique
+          - not_null
+
+  - name: legalpad_salesforce_opportunity_contact_roles
+    description: |
+      Data Owner: Elijah Evans
+      
+      DEV Owner: Elijah Evans
+      
+      This model is for storing Legalpad Sales opportunity contact role data from Salesforce. 
+
+    columns:
+      - name: opportunity_contact_role_id
+        description: |
+          {{ doc("opportunity_contact_role_id_lp") }}
+        tests:
+          - unique
+          - not_null

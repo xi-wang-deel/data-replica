@@ -18,6 +18,7 @@ with salesforce_model as (
         -- lead fields
         l.lead_id,
         l.owner_id,
+        l.converted_contact_id,
         l.name,
         l.first_name,
         l.last_name,

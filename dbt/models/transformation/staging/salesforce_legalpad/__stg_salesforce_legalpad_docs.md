@@ -3,6 +3,10 @@
 The primary key for the Account table in Salesforce. 
 {% enddocs %}
 
+{% docs opportunity_contact_role_id_lp %}
+The primary key for the Opportunity Contact Role table in Salesforce. 
+{% enddocs %}
+
 {% docs campaign_id_lp %}
 The primary key for the Campaign table in Salesforce. 
 {% enddocs %}
