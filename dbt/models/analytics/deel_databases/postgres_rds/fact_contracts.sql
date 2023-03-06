@@ -214,6 +214,7 @@ select
     cs.country_specific_check_items_done,
     cs.is_active_now,
     bec.has_work_visa,
+    bec.has_mobility_management_fee_subscription,
     cs.data,
     cs.created_at,
     cs.updated_at,

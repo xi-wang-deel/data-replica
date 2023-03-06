@@ -413,12 +413,12 @@ view: tickets_field_history {
 
   measure: count {
     type: count
-    drill_fields: [tickets.ticket_link, field_name, assigned_agent,reopened_by, updated_raw]
+    drill_fields: [volume_detail*]
   }
 
   measure: average {
     type: average
-    drill_fields: [tickets.ticket_link, field_name, assigned_agent,reopened_by, updated_raw]
+    drill_fields: [volume_detail*]
   }
 
 
@@ -432,21 +432,21 @@ view: tickets_field_history {
     label: "New Tickets Count"
     type: count_distinct
     sql: case when ${field_name} = 'status' and ${value} = 'new' then ${ticket_id} end;;
-    drill_fields: [tickets.ticket_link, field_name, user_name, updated_raw]
+    drill_fields: [volume_detail*]
   }
 
   measure: count_reopened_tickets {
     label: "Distinct Tickets Count Reopened"
     type: count_distinct
     sql: case when ${was_reopened} = true then ${ticket_id} end;;
-    drill_fields: [tickets.ticket_link, field_name, user_name, updated_raw]
+    drill_fields: [volume_detail*]
   }
 
   measure: count_distinct_tickets {
     label: "Distinct Tickets Count "
     type: count_distinct
     sql: ${ticket_id} ;;
-    drill_fields: [tickets.ticket_link, field_name, assigned_agent,reopened_by, updated_raw]
+    drill_fields: [volume_detail*]
   }
 
   measure: percent_reopened_tickets {
@@ -454,7 +454,7 @@ view: tickets_field_history {
     type: number
     value_format_name: percent_2
     sql: ${count_reopened_tickets}/ nullif(${count_distinct_tickets},0) ;;
-    drill_fields: [tickets.ticket_link, field_name, user_name, updated_raw]
+    drill_fields: [volume_detail*]
     html:
 
     Count Reopened: {{count_reopened_tickets._rendered_value}} <br>
@@ -490,7 +490,7 @@ view: tickets_field_history {
       field: assigned_agent_requested_internal_help
       value: "yes"
     }
-    drill_fields: [tickets.ticket_link, cx_ticket_status, assigned_agent, updated_raw]
+    drill_fields: [volume_detail*]
   }
 
   measure: count_requested_internal_help_assistance_tickets {
@@ -534,7 +534,7 @@ view: tickets_field_history {
     filters:[is_cx_volume: "Yes"]
     sql: ${time_handling_in_minutes} ;;
     value_format_name: decimal_2
-    drill_fields: [tickets.ticket_link, assigned_agent, cx_ticket_status, avg_handle_time]
+    drill_fields: [volume_detail*, avg_handle_time]
   }
 
   measure: median_handle_time {
@@ -542,14 +542,14 @@ view: tickets_field_history {
     filters:[is_cx_volume: "Yes"]
     sql: ${time_handling_in_minutes} ;;
     value_format_name: decimal_2
-    drill_fields: [tickets.ticket_link, assigned_agent, cx_ticket_status, avg_handle_time]
+    drill_fields: [volume_detail*, avg_handle_time]
   }
 
   measure: count_distinct_dates {
     label: "Count Distinct Dates"
     type: count_distinct
     sql: ${updated_date} ;;
-    drill_fields: [tickets.ticket_link, assigned_agent, cx_ticket_status, updated_date ]
+    drill_fields: [volume_detail*, updated_date ]
   }
 
    measure: avg_response_time {
@@ -557,7 +557,7 @@ view: tickets_field_history {
     filters:[is_cx_volume: "Yes"]
     sql: ${time_to_response_in_minutes} ;;
     value_format_name: decimal_2
-    drill_fields: [tickets.ticket_link, assigned_agent, cx_ticket_status, avg_response_time]
+    drill_fields: [volume_detail*, avg_response_time]
   }
 
   measure: median_response_time {
@@ -565,7 +565,7 @@ view: tickets_field_history {
     filters:[is_cx_volume: "Yes"]
     sql: ${time_to_response_in_minutes} ;;
     value_format_name: decimal_2
-    drill_fields: [tickets.ticket_link, assigned_agent, cx_ticket_status, median_response_time]
+    drill_fields: [volume_detail*, median_response_time]
   }
 
   measure: median_minutes_seconds_to_response_time {
@@ -589,7 +589,7 @@ view: tickets_field_history {
     filters:[is_cx_volume: "Yes"]
     sql: ${waiting_time_in_minutes} ;;
     value_format_name: decimal_2
-    drill_fields: [tickets.ticket_link, assigned_agent, cx_ticket_status, avg_waiting_time]
+    drill_fields: [volume_detail*, avg_waiting_time]
   }
 
   measure: median_waiting_time {
@@ -597,7 +597,7 @@ view: tickets_field_history {
     filters:[is_cx_volume: "Yes"]
     sql: ${waiting_time_in_minutes} ;;
     value_format_name: decimal_2
-    drill_fields: [tickets.ticket_link, assigned_agent, cx_ticket_status, median_waiting_time]
+    drill_fields: [volume_detail*, median_waiting_time]
   }
 
   measure: median_minutes_seconds_waiting_time {
@@ -605,7 +605,7 @@ view: tickets_field_history {
     filters:[is_cx_volume: "Yes"]
     sql: ${waiting_time_in_seconds_minutes} ;;
     value_format: "[hh]:mm:ss"
-    drill_fields: [tickets.ticket_link, assigned_agent, cx_ticket_status, median_waiting_time]
+    drill_fields: [volume_detail*, median_waiting_time]
   }
 
   measure: avg_minutes_seconds_waiting_time {
@@ -613,7 +613,7 @@ view: tickets_field_history {
     filters:[is_cx_volume: "Yes"]
     sql: ${waiting_time_in_seconds_minutes} ;;
     value_format: "[hh]:mm:ss"
-    drill_fields: [tickets.ticket_link, assigned_agent, cx_ticket_status, median_waiting_time]
+    drill_fields: [volume_detail*, median_waiting_time]
   }
 
 
@@ -713,6 +713,10 @@ view: tickets_field_history {
       time_between_assignment_and_response_in_seconds_minutes,
       time_to_response_in_seconds_minutes
     ]
+  }
+
+  set: volume_detail {
+    fields: [tickets.ticket_link, cx_ticket_status, assigned_agent_id, assigned_agent, assigned_agent_team_lead, assigned_agent_pod, reopened_by, updated_raw ]
   }
 
 

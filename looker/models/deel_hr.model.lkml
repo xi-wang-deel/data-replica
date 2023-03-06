@@ -26,3 +26,5 @@ explore: deel_hr_usage {
     sql_on: ${deel_hr_usage.organization_id} = ${dim_organization.organization_id} ;;
   }
 }
+
+explore: deel_hr_signup_funnel {}

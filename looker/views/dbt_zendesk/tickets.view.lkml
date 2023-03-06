@@ -1582,7 +1582,7 @@ view: tickets{
   dimension: is_escalated_by_cx {
     group_label: "CX dimensions"
     type: yesno
-    sql: ${TABLE}."IS_CX_ESCALATED" >= 1 ;;
+    sql: ${first_escalated_date} is not null ;;
     description: "Tickets Escalated by CX to any team."
   }
 
@@ -4095,16 +4095,19 @@ view: tickets{
     drill_fields: [response_detail*]
   }
 
-  measure: is_solved_p90 {
-    type: string
-    sql: case when ${minutes_to_solve} > round(APPROX_PERCENTILE(${minutes_to_solve},0.90),2) then true else false end ;;
-  }
+# measure: minutes_to_solve_p90_calculation {
+#   type: number
+#   sql:  ${minutes_to_solve}
+#             > PERCENTILE_CONT(0.9) WITHIN GROUP (ORDER BY ${minutes_to_solve})
+#            ;;
+# }
 
-  measure: p90 {
-    hidden:  yes
-    type: number
-    sql: round(APPROX_PERCENTILE( ${minutes_to_solve} , 0.90 ) OVER ( PARTITION BY ${minutes_to_solve} ),2) ;;
-  }
+# measure: p90 {
+#   hidden:  yes
+#   type: number
+#   sql: if(${minutes_to_solve}>PERCENTILE_CONT(0.9) WITHIN GROUP (ORDER BY CASE WHEN (tickets.status = 'solved' OR tickets.status = 'closed')
+#         AND (tickets."IS_CX_ESCALATED" >= 1), true, false) ;;
+# }
 
   measure: minutes_to_solve_p90 {
     type: percentile
@@ -4165,7 +4168,7 @@ view: tickets{
     sql: ${minutes_to_solve};;
     filters: [is_solved: "Yes", is_escalated_by_cx: "Yes"]
     drill_fields: [response_detail3*]
-    link: {label: "p90"  url: "{{ sort_by_p90._link }}&sorts=tickets.minutes_to_solve+desc"}
+    link: {label: "p90 Detail"  url: "{{ sort_by_p90._link }}&sorts=tickets.minutes_to_solve+desc"}
   }
 
   measure: minutes_to_solve_not_escalated_p10 {
@@ -5510,13 +5513,13 @@ view: tickets{
   dimension: is_created_escalated_same_day {
     type: yesno
     hidden:  yes
-    sql: case when date_trunc(day,${created_date}::date) = date_trunc(day,${first_escalated_date}::date) and ${is_escalated_by_cx} = 'Yes' then true end ;;
+    sql: case when date_trunc(day,${created_date}::date) = date_trunc(day,${first_escalated_date}::date) then true end ;;
   }
 
   dimension: is_created_escalated_or_solved_same_day {
     type: yesno
     hidden:  yes
-    sql: case when ((date_trunc(day,${created_date}::date) = date_trunc(day,${first_escalated_date}::date) and ${is_escalated_by_cx} = 'Yes') or date_trunc(day,${created_date}::date) = date_trunc(day,${tickets_history_fact.first_solved_date}::date)) then true end ;;
+    sql: case when ((date_trunc(day,${created_date}::date) = date_trunc(day,${first_escalated_date}::date)) or date_trunc(day,${created_date}::date) = date_trunc(day,${tickets_history_fact.first_solved_date}::date)) then true end ;;
   }
 
   # Customize: Define your subject category buckets
