@@ -20,9 +20,8 @@ hofy_fees_non_eor as (
         inv.invoice_oid,
         inv.root_invoice_id,
         inv.description as invoice_description,
-        inv.contract_id,
-        trim(split_part(inv.description, 'for contract ', 2)) as real_contract_oid,
-        c.contract_id as real_contract_id,
+        c.contract_id,
+        c.contract_oid,
         c.contract_type,
         inv.profile_id,
         te.team_id,
@@ -31,7 +30,7 @@ hofy_fees_non_eor as (
         inv.status,
         c.currency,
 
-        -- should we take from transactions?
+        -- should we take the amount from transactions or somewhere else?
         abs(tr.amount) as rev_amount,
         coalesce(inv.currency_rates['rates'][c.currency],1)::numeric(38,8) as rate,
         inv.currency_rates['risks'][c.currency]::numeric(38,8) as fx_risks,
@@ -42,6 +41,8 @@ hofy_fees_non_eor as (
 
             join {{ date_snapshot('contract_snapshot', 'contract_id') }} c
                 on he.contract_id = c.contract_id
+                -- cleaning old mismatched contracts
+                and c.contract_id not in (526984, 536055)
 
             join {{ date_snapshot('servicereports_snapshot', 'servicereports_id') }} sr
                 on c.contract_id = sr.contract_id
@@ -62,8 +63,9 @@ hofy_fees_non_eor as (
                 on tr.invoice_id = inv.invoice_id
                 and tr.transaction_type = 'pay_out'
 
+            -- cannot join because the team_id from the
             join {{ date_snapshot('teams_snapshot', 'team_id') }} te
-                on coalesce(tr.team_id, inv.team_id) = te.team_id
+                on coalesce(c.team_id, tr.team_id, inv.team_id) = te.team_id
                 and te.organization_id != 34305
     group by
         1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19
@@ -76,7 +78,7 @@ select
     hfne.root_invoice_id,
     hfne.contract_id,
     hfne.contract_type,
-    hfne.real_contract_oid,
+    hfne.contract_oid,
     hfne.invoice_description,
     hfne.profile_id,
     hfne.team_id,
