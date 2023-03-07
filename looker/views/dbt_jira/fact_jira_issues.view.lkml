@@ -1504,14 +1504,14 @@ measure: count_qualified_leads {
     sql: datediff('minute', ${created_day_time}, current_timestamp()) / 60 / 24 > 14 ;;
   }
 
-  dimension: is_created_day_between_5_days_end_of_month {
-    type: yesno
-    sql: case
-            when ${created_day_date} > last_day(${created_day_date}::date) - interval '4 days'
-            or ${created_day_date} < last_day(dateadd(month, -1,${created_day_date})::date) + interval '5 days'
+dimension: is_created_day_between_5_days_end_of_month {
+  type: yesno
+  sql: case
+            when ${created_day_date} > last_day(${created_day_date}::date) - interval '5 days'
+            or ${created_day_date} < last_day(dateadd(month, -1,${created_day_date})::date) + interval '6 days'
           then true
         end ;;
-  }
+}
 
 #######################
 #      MEASURES       #
