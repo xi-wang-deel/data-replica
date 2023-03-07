@@ -28,12 +28,12 @@ hofy_fees_non_eor as (
         inv.paid_at,
         inv.issued_at,
         inv.status,
-        c.currency,
+        tr.currency,
 
         -- should we take the amount from transactions or somewhere else?
         abs(tr.amount) as rev_amount,
-        coalesce(inv.currency_rates['rates'][c.currency],1)::numeric(38,8) as rate,
-        inv.currency_rates['risks'][c.currency]::numeric(38,8) as fx_risks,
+        coalesce(inv.currency_rates['rates'][tr.currency],1)::numeric(38,8) as rate,
+        inv.currency_rates['risks'][tr.currency]::numeric(38,8) as fx_risks,
         inv.currency_rates['risk']::numeric(38,8) as fx_risk,
         rate * (1 + coalesce(fx_risks, fx_risk, 0)) as _fx_rate
     from
