@@ -12,5 +12,14 @@ include: "../views/dbt_machine_learning/*.view.lkml"
 ################
 
 # Zendesk tickets analysis
-explore: zd_tickets_analysis {}
-explore: zd_tickets_analysis_keywords_count {}
+explore: zd_tickets_analysis {
+  view_label: "Tickets"
+
+  join: zd_tickets_keywords_count {
+    view_label: "Count"
+    relationship: one_to_many
+    type: left_outer
+    sql_on: ${zd_tickets_analysis.ticket_id} = ${zd_tickets_keywords_count.ticket_id} ;;
+  }
+
+}

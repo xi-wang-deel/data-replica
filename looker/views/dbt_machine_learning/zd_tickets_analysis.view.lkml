@@ -299,23 +299,69 @@ view: zd_tickets_analysis {
     sql: ${TABLE}."VIA_CHANNEL" ;;
   }
 
+  # Additional fields for filtering
+
+  dimension: has_problem_statement {
+    label: "Has valid problem statement"
+    type: yesno
+    sql: ${TABLE}."PROBLEM_STATEMENT" is not null;;
+  }
+
+  dimension: has_user {
+    label: "Has identified user"
+    type: yesno
+    sql: ${TABLE}."SUBMITTER_PROFILE_ID" is not null;;
+  }
+
   # Measures
 
   measure: count {
+    label: "Count values"
     type: count
-    drill_fields: []
+    drill_fields: [ticket_detail_basic*]
+  }
+
+  measure: count_text {
+    label: "Count values with drilldown on text"
+    type: count
+    filters: [has_problem_statement: "yes"]
+    drill_fields: [ticket_detail_text*]
+  }
+
+  measure: count_user {
+    label: "Count values with drilldown on user"
+    type: count
+    filters: [has_user: "yes"]
+    drill_fields: [ticket_detail_user*]
   }
 
   measure: count_distinct_tickets {
-    label: "Count Distinct Channels"
+    label: "Count distinct channels"
     type: count_distinct
     sql: ${via_channel} ;;
-    drill_fields: [ticket_detail*]
+    drill_fields: [ticket_detail_basic*]
+  }
+
+  measure: count_keywords {
+    label: "Count keywords"
+    type: count
+    filters: [has_problem_statement: "yes"]
+    drill_fields: []
   }
 
   # Drilling
 
-  set: ticket_detail {
-    fields: [ticket_id, created_at_date, status, via_channel]
+  set: ticket_detail_basic {
+    fields: [ticket_id, created_at_raw, status, resolution_time_hours, via_channel]
   }
+
+  set: ticket_detail_text {
+    fields: [ticket_id, created_at_raw, status, via_channel, subject, problem_statement, extract, keywords]
+  }
+
+  set: ticket_detail_user {
+    fields: [ticket_id, created_at_raw, via_channel, subject, submitter_email, submitter_role,
+             submitter_country, device_is_mobile, days_requester_exists, past_tickets_count]
+  }
+
 }
