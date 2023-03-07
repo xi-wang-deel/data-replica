@@ -7,3 +7,5 @@ sources:
     tables:
         - name: subscriptions
           identifier: subscriptions
+        - name: agents
+          identifier: agents
