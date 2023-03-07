@@ -19,7 +19,7 @@ zd_email_admin_data as (
     from
         zd_users as u
     left join {{ ref('dim_profile') }} as p
-        on u.email = p.email
+        on lower(u.email) = lower(p.email)
     left join {{ ref('dim_organization') }} as org
         on org.organization_id = p.last_organization_id
     left join {{ ref('fact_eor_contracts') }} as eor
