@@ -219,7 +219,7 @@ with revenue_union as (
         invoice_status as status
     from {{ ref('rev_eor_revenues') }}
     where
-        (amount_usd > 0  or (amount_usd = 0 and mobility_revenue_usd = 0))
+        (amount_usd > 0 or (amount_usd = 0 and mobility_revenue_usd = 0))
         and has_management_line_item = true
         and revenue_date <= '{{ max_date }}'
     {% if is_incremental() %}
