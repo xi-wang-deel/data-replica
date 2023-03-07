@@ -1,0 +1,23 @@
+version: 2
+
+models:
+  - name: stg_deel_mobility__companies
+    description: |
+      Owner: Elijah Evans
+      Table storing Deel Mobility company data
+
+    columns:
+      - name: company_id
+        tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        tests:
+          - not_null
+
+      - name: company_name
+
+      - name: created_at
+
+      - name: updated_at

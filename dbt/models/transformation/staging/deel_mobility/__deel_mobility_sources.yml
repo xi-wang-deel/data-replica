@@ -9,3 +9,5 @@ sources:
           identifier: subscriptions
         - name: agents
           identifier: agents
+        - name: companies
+          identifier: companies
