@@ -256,6 +256,10 @@ steps:
 ## Pull request
 - name: dbt qa config
   image: mikefarah/yq:4.18.1
+  resources:
+    limits:
+      cpu: 1000
+      memory: '500MiB'
   when:
     event:
       - pull_request
@@ -268,6 +272,10 @@ steps:
 
 - name: run sql
   image: python:3.7.10-slim
+  resources:
+    limits:
+      cpu: 1000
+      memory: '500MiB'
   when:
     event:
       - pull_request
@@ -285,6 +293,10 @@ steps:
 
 - name: python lint
   image: python:3.8-slim
+  resources:
+    limits:
+      cpu: 1000
+      memory: '500MiB'
   when:
     event:
       - pull_request
@@ -295,6 +307,10 @@ steps:
 
 - name: sql lint
   image: python:3.8-slim
+  resources:
+    limits:
+      cpu: 1000
+      memory: '1000MiB'
   depends_on:
     - run sql
     - dbt qa config
@@ -369,6 +385,10 @@ steps:
 
 - name: looker user release
   image: python:3.7.10-slim
+  resources:
+    limits:
+      cpu: 1000
+      memory: '500MiB'
   depends_on:
     - looker test
   when:
