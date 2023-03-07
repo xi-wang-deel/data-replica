@@ -12,6 +12,7 @@
 select 
     id as treasury_legal_entity_id,
     ownedby as owner_user_id,
+    platformlegalentityid as legal_entity_id,
     country,
     zipcode as zip_code,
     address,

@@ -7,6 +7,7 @@
 
 select 
     tle.treasury_legal_entity_id,
+    tle.legal_entity_id,
     tle.created_at,
     tu.email as owner_email,
     case
