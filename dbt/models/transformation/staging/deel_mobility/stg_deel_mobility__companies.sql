@@ -19,7 +19,7 @@ with final as (
         created_at,
         updated_at,
         _fivetran_synced
-    from {{ source('deel_mobility', 'agents') }}
+    from {{ source('deel_mobility', 'companies') }}
 )
 
 select *
