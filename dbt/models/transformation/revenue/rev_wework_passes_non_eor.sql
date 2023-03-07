@@ -54,8 +54,9 @@ wework_fees_non_eor as (
                 on sr.invoice_id = inv.invoice_id
                 and (inv.status = 'paid'
                 or (inv.status = 'processing'
-                    and inv.paid_at is not null)
-                    or (inv.processed_at is not null))
+                    and inv.paid_at is not null))
+                    -- the (inv.processed_at is not null) has been commented out as it would include refunds
+                    --or (inv.processed_at is not null))
                 -- filtering for wework contract_ids (should be redundant given filter above but keeping to be sure)
                 and inv.contract_id in (-225, -228)
 
