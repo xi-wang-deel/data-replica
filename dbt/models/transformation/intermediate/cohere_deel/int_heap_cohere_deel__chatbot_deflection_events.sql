@@ -4,49 +4,85 @@
     tags = ["hourly"],
 ) }}
 
-with events as (
+with chatbot_events as (
+    select *
+    from {{ ref('stg_heap_cohere_deel__chatbot_events') }}
+),
+
+events as (
     select
         _session_id as _session_id,
         listagg(distinct event_action, ', ') within group (order by event_action) as session_events,
-        max(enduser_profile_type) as enduser_profile_type
+        listagg(distinct workflow_name, ', ') within group (order by workflow_name) as workflow_name_events,
+        max(enduser_profile_type) as enduser_profile_type,
+        max(_user_id) as _user_id
 
     from
-         {{ ref('stg_heap_cohere_deel__chatbot_events') }}
+         chatbot_events
     where channel = 'Chat'
     group by 1
 ),
 
 aggregated_events as (
-
-select
-    b._session_id,
-    b.session_events,
-    b.enduser_profile_type,
-    iff(b.session_events ilike '%Handover%' or b.session_events ilike '%Survey%', false, true) as is_deflected,
-    max(e.workflow_name) as workflow_name,
-    coalesce(max(e.root_cause), max(e.workflow_name)) as root_cause,
-    max(e.agent_email) as agent_email,
-    max(e.created_at) as created_at,
-    min(e.zendesk_ticket_id) as zendesk_ticket_id
+    select
+        b._session_id,
+        b.session_events,
+        b.workflow_name_events,
+        b.enduser_profile_type,
+        b._user_id,
+        iff(b.session_events ilike '%Handover%' or b.session_events ilike '%Survey%' or b.workflow_name_events ilike '%Contact Agent%', false, true) as is_deflected,
+        max(e.workflow_name) as workflow_name,
+        coalesce(max(e.root_cause), max(e.workflow_name)) as root_cause,
+        max(e.agent_email) as agent_email,
+        min(e.created_at) as created_at,
+        min(e.zendesk_ticket_id) as zendesk_ticket_id
 
     from
         events as b
-    left join  {{ ref('stg_heap_cohere_deel__chatbot_events') }} as e
+    left join chatbot_events as e
         on e._session_id = b._session_id
-    group by 1, 2, 3, 4
-order by created_at desc
+    and b.workflow_name_events != 'Greeting'
+    group by 1, 2, 3, 4, 5, 6
+    order by created_at desc
+),
+
+filter_to_exclude_sessions_cohere_logic as (
+    select
+        _session_id,
+        session_events,
+        enduser_profile_type,
+        _user_id,
+        is_deflected,
+        workflow_name,
+        root_cause,
+        agent_email,
+        created_at,
+        zendesk_ticket_id,
+        lead(created_at) over (partition by _user_id order by created_at asc) as following_user_session_created_at,
+        lead(is_deflected) over (partition by _user_id order by created_at asc) as following_user_session_is_deflected,
+        datediff('minute', created_at, following_user_session_created_at) as time_between_sessions,
+        rank() over (partition by _user_id order by created_at asc) as rank,
+        iff(time_between_sessions < 60 and following_user_session_is_deflected = false and is_deflected = true, false, true) as is_session_included
+    from
+        aggregated_events
 ),
 
 root_cause_filtering as (
     select
         _session_id,
         enduser_profile_type,
+        _user_id,
         iff(is_deflected = true and zendesk_ticket_id is null, true, false) as is_deflected,
         workflow_name,
         iff(regexp_replace(root_cause, '__', '*') like '%*%', root_cause, null) as final_root_cause,
         agent_email,
         created_at,
         zendesk_ticket_id,
+        following_user_session_created_at,
+        following_user_session_is_deflected,
+        time_between_sessions,
+        rank,
+        is_session_included,
         case                        ---https://docs.google.com/spreadsheets/d/1JAfYSdddMZu74Ao0Hoj4MmukZ2yV3e8WWYofvDoA0XQ/edit?pli=1#gid=1498861187   -- File has 643 rows
         when final_root_cause in ('integrations__api', 'api__issues_general') then 'API' -- #2 cases in Root Cause Revamp List
         when final_root_cause in ('contractor_contracts__managing__amendments', 'contractor_contracts__managing__commission_agents',
@@ -60,7 +96,7 @@ root_cause_filtering as (
         when final_root_cause in ('contractor_contracts__invoice___receipts__add_information_on_invoice', 'contractor_contracts__invoice___receipts__cancelling/reinstating_invoices',
                            'contractor_contracts__invoice___receipts__custom_invoice_upload', 'contractor_contracts__invoice___receipts__feedback/request',
                            'contractor_contracts__invoice___receipts__mismatch_information_on_invoice', 'contractor_contracts__invoice___receipts__other',
-                           'contractor_contracts__invoice___receipts__payment_approvals')  then 'Contracts Invoices' --#7 in Root Cause Revamp List
+                           'contractor_contracts__invoice___receipts__payment_approvals') then 'Contracts Invoices' --#7 in Root Cause Revamp List
         when final_root_cause in ('contractor_contracts___deel_shield', 'contractor_contracts__managing__upgrade_to_deel_premium',
                            'contractor_contracts__setup__deel_premium_-_general_questions_and_information', 'deel_shield__client__amendment_questions',
                            'deel_shield__client__onboarding', 'deel_shield__client__sign-up_question', 'deel_shield__client__terminations',
@@ -115,7 +151,7 @@ root_cause_filtering as (
                            'eor__managing_existing_contract__payroll__payroll_adjustment_product_guidance',
                            'eor__managing_existing_contract__payroll_adjustment',
                            'eor__managing_existing_contract__payroll_adjustment__general_guidance',
-                           'eor__managing_existing_contract__payslip__item_salary_calculation_pro_rated',  'eor__employee__bank_information_change',
+                           'eor__managing_existing_contract__payslip__item_salary_calculation_pro_rated', 'eor__employee__bank_information_change',
                            'eor__managing_existing_contract__pension__enrollment_questions_or_issues', 'eor__managing_existing_contract__pension__other',
                            'eor__managing_existing_contract__terminations__deposit_refund', 'eor__managing_existing_contract__terminations__final_payment_breakdown',
                            'eor__managing_existing_contract__terminations__initiating_a_termination_request', 'eor__managing_existing_contract__terminations__other',
@@ -464,37 +500,45 @@ root_cause_filtering as (
         when final_root_cause in ('deel_hr__deel_engage__pto', 'hris__deel_engage') then 'Deel Engage'
     end as root_cause_domain_mapping
 
-    from aggregated_events
+    from filter_to_exclude_sessions_cohere_logic
     where _session_id is not null
 )
 
 select
     -- IDs
-    _session_id,
-    zendesk_ticket_id,
+    r._session_id,
+    r.zendesk_ticket_id,
+    r._user_id,
 
     -- Strings
-    enduser_profile_type,
-    workflow_name,
-    final_root_cause,
-    agent_email,
-    root_cause_domain_mapping as domain,
+    r.enduser_profile_type,
+    r.workflow_name,
+    r.final_root_cause,
+    r.agent_email,
+    p.email as user_email,
+    r.root_cause_domain_mapping as domain,
 
     -- Numerics
 
 
     -- Booleans
-    is_deflected,
+    r.is_deflected,
+    r.following_user_session_created_at,
+    r.following_user_session_is_deflected,
+    r.time_between_sessions,
+    r.rank,
+    r.is_session_included,
 
     -- Dates
 
 
     -- Timestamps
-    created_at
+    r.created_at
 
 from
-    root_cause_filtering
-
+    root_cause_filtering as r
+left join {{ ref('dim_profile') }} as p
+    on r._user_id = p.profile_id
 
 
 

@@ -48,6 +48,11 @@ view: chatbot_deflection {
     sql: ${TABLE}.agent_pod ;;
   }
 
+  dimension: enduser_email {
+    type: string
+    sql: ${TABLE}.user_email ;;
+  }
+
     dimension: domain {
       type: string
       sql: ${TABLE}.domain ;;
@@ -127,6 +132,7 @@ view: chatbot_deflection {
       session_id,
       created_date,
       enduser_profile_type,
+      enduser_email,
       workflow_name,
       root_cause,
       domain,

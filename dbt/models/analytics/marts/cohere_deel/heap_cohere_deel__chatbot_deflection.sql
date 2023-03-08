@@ -5,6 +5,11 @@
     tags = ["hourly"],
 ) }}
 
+with importing_cte_filtered as (
+    select *
+    from {{ ref('int_heap_cohere_deel__chatbot_deflection_events') }}
+    where is_session_included = true
+)
 
 select
     -- IDs
@@ -17,6 +22,7 @@ select
     coalesce(df.final_root_cause, t.custom_root_cause_support) as root_cause,
     df.agent_email,
     u.pod_affiliation as agent_pod,
+    df.user_email,
     coalesce(df.domain, t.custom_domain) as domain,
 
     -- Numerics
@@ -32,11 +38,12 @@ select
     df.created_at
 
 from
-    {{ ref('int_heap_cohere_deel__chatbot_deflection_events') }} as df
+    importing_cte_filtered as df
 left join {{ ref('zendesk_support_deel__tickets') }} as t
     on t.ticket_id = df.zendesk_ticket_id
 left join {{ ref('zendesk_support_deel__users') }} as u
     on u.email = df.agent_email
+
 
 
 
