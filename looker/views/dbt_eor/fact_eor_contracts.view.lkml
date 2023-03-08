@@ -200,7 +200,7 @@ view: fact_eor_contracts {
     sql: case
           when ${eor_terminations.status} = 'CANCELLED' then null
           when ${end_raw} < current_date() then coalesce(${eor_terminations.end_date_raw}, ${end_raw})
-          else ${eor_terminations.end_date_raw}
+          else coalesce(${eor_terminations.end_date_raw}, ${contract.completed_at_time})
         end
         ;;
   }
@@ -361,6 +361,17 @@ view: fact_eor_contracts {
           and ${contract.contractor_signed_raw} is not null
           and ${employee_contract.client_signed_raw} is not null
           and ${employee_contract.contractor_signed_raw} is not null
+      ;;
+  }
+
+  dimension: is_insurer_full_file {
+    type: yesno
+    group_label: "EOR Insurer fields"
+    sql:  ${contract.client_signed_raw} is not null
+          and ${contract.contractor_signed_raw} is not null
+          and ${employee_contract.client_signed_raw} is not null
+          and ${employee_contract.contractor_signed_raw} is not null
+          and ${contract.status} in ('in_progress', 'processing_payment', 'completed', 'cancelled', 'user_cancelled')
       ;;
   }
 
