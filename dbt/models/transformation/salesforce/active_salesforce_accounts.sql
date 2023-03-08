@@ -15,6 +15,8 @@ select
     a.user_c as csm_id,
     a.onboarding_manager_account_owner_c as sf_onboarding_manager_id, -- OBM field CS
     a.vitally_onboarding_status_c as sf_onboarding_status,
+    a.onboarding_status_hr_c as deel_hr_onboarding_status,
+    a.last_activity_date,
     a.stage_c as sf_stage,
     a.vitally_target_first_payment_date_c as target_first_payment_date,
     a.cs_customer_tier_c as cs_customer_tier,
