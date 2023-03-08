@@ -1,0 +1,15 @@
+version: 2
+
+models:
+  - name: stg_deel_mobility__visa_types
+    description: |
+      Owner: Elijah Evans
+      Table storing Deel Mobility visa type data
+
+    columns:
+      - name: id
+        description: |
+          {{ doc("deel_mobility_visa_types__id") }}
+        tests:
+          - unique
+          - not_null
