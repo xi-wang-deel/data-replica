@@ -11,6 +11,7 @@ select
     contract_id,
     client_profile_id,
     contractor_profile_id,
+    hris_profile_id,
     client_legal_entity_id,
     creator_profile_id,
     team_id,
