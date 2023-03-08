@@ -90,6 +90,7 @@ from
     final_heap_model as fhm
     full outer join all_platform_data_other as a
         on a.day::date = fhm.period::date
+        and a.channel = fhm.channel
         and a.campaign_name = fhm.campaign
         and a.country = fhm.country
 )

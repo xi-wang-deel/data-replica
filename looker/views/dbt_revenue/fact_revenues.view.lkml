@@ -335,19 +335,28 @@ view: revenues {
 
   parameter: recognition_type_parameter {
     type: unquoted
-    allowed_value: {label: "Revenue Date" value: "revenue_date"}
-    allowed_value: {label: "Sales Date" value: "sales_date"}
+    allowed_value: {label: "Finance recognition" value: "finance_recognition"}
+    allowed_value: {label: "Sales recognition" value: "sales_recognition"}
   }
 
-  dimension: dynamic_recognition_month{
-    label_from_parameter: recognition_type_parameter
+  dimension_group: dynamic_recognition {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
     sql:
-          {% if recognition_type_parameter._parameter_value == 'sales_date' %}
-            ${sales_revenue_month}
-          {% elsif recognition_type_parameter._parameter_value == 'revenue_date' %}
-            ${revenue_month}
+          {% if recognition_type_parameter._parameter_value == 'sales_recognition' %}
+            ${TABLE}."SALES_REVENUE_DATE"
+          {% elsif recognition_type_parameter._parameter_value == 'finance_recognition' %}
+            ${TABLE}."REVENUE_DATE"
           {% else %}
-            ${revenue_month}
+            ${TABLE}."REVENUE_DATE"
           {% endif %} ;;
   }
 
