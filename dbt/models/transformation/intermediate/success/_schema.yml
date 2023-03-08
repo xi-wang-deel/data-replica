@@ -812,6 +812,7 @@ models:
       This model is designed to output the records from the Vitally API needed to create the CS leaderboard. This will provide a record per OBM and CSM assignment, as well as any notes and taks that an OBM or CSM has associated with them. For both CSM and OBM records, we filter to ONLY include where the assignee has either a Customer Success or Onboarding sub_department field in Salesforce.
     columns:
       - name: cs_leaderboard_id
+        description: 'Primary key'
         tests:
           - unique
           - not_null
@@ -823,25 +824,9 @@ models:
         description: |
           {{ doc("stg_vitally_deel_accounts__organization_id") }}
 
-      - name: current_organization_id
-        description: "Organization ID is present if the assignee matches the current assigned CSM."
-
-      - name: current_csm_id
-        description: "CSM ID for the organization current assignee."
-
-      - name: current_csm_name
-        description: "CSM Name for the current assignee of the organization."
-
-      - name: current_csm_email
-        description: "CSM email for the current assignee of the organization."
-
       - name: category_id
         description: |
           {{ doc("stg_vitally_deel_category__category_id") }}
-
-      - name: assignee_id
-        description: |
-          {{ doc("stg_vitally_deel_notes__author_id") }}
 
       - name: assignee_name
         description: |
@@ -850,6 +835,10 @@ models:
       - name: assignee_email
         description: |
           {{ doc("stg_vitally_deel_admins__email") }}
+
+      - name: obm_manager_email
+        description: |
+          {{ doc("stg_vitally_deel_accounts__obm_manager_email") }}
 
       - name: category_name
         description: |
@@ -886,6 +875,17 @@ models:
         description: |
           {{ doc("stg_vitally_deel_accounts__onboarding_status") }}
 
+      - name: handoff_tier
+        description: |
+          {{ doc("stg_vitally_deel_accounts__handoff_tier") }}
+
+      - name: cs_customer_tier
+        description: |
+          {{ doc("stg_vitally_deel_accounts__cs_customer_tier") }}
+
+      - name: leaderboard_type
+        description: 'Type of leaderboard record, based on sub-department in salesforce. Either csm or obm value.'
+
       - name: number_of_eors
         description: |
           {{ doc("stg_vitally_deel_notes__number_of_eors") }}
@@ -897,14 +897,6 @@ models:
       - name: initial_mrr
         description: |
           {{ doc("stg_vitally_deel_accounts__initial_mrr") }}          
-
-      - name: is_contacted_in_last_30d
-        description: |
-          {{ doc("stg_vitally_deel_accounts__is_contacted_in_last_30d") }}
-
-      - name: has_responded_in_last_30d
-        description: |
-          {{ doc("stg_vitally_deel_accounts__has_responded_in_last_30d") }}
 
       - name: has_csm_sent_in_last_30d
         description: |
@@ -921,6 +913,9 @@ models:
       - name: is_organization_churned_vitally
         description: |
           {{ doc("stg_vitally_deel_accounts__is_organization_churned_vitally") }}
+
+      - name: is_current_assignment
+        description: 'Returns TRUE where the assignee email value matches either the current CSM or OBM email. Using the SF_CSM_EMAIL and the sfdc.Onboarding_Manager_Account_Owner__r.Email field.'
 
       - name: offboarding_date
         description: |
@@ -941,14 +936,6 @@ models:
       - name: obm_assigned_date
         description: |
           {{ doc("stg_vitally_deel_accounts__obm_assigned_date") }}
-
-      - name: last_inbound_message_at
-        description: |
-          {{ doc("stg_vitally_deel_accounts__last_inbound_message_at") }}
-
-      - name: last_outbound_message_at
-        description: |
-          {{ doc("stg_vitally_deel_accounts__last_outbound_message_at") }}
 
       - name: last_csm_message_sent_at
         description: |

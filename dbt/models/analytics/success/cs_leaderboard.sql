@@ -38,8 +38,6 @@ select
     initial_mrr,
 
     -- Booleans
-    is_contacted_in_last_30d,
-    has_responded_in_last_30d,
     has_csm_sent_in_last_30d,
     has_csm_received_in_last_30d,
     is_qbr_declined,
@@ -55,8 +53,6 @@ select
 
 
     -- Timestamps
-    last_outbound_message_at,
-    last_inbound_message_at,
     last_csm_message_sent_at,
     last_csm_message_received_at,
     created_at,

@@ -87,7 +87,6 @@ final as (
         vad.name as assignee_name,
         vad.email as assignee_email, -- include emails for join to internal Deel employees
         vac.obm_manager_email,
-        -- boolean here to utilize in select statement
         vcat.name as category_name,
         vo.type,
         vo.vitally_link,
@@ -103,13 +102,10 @@ final as (
 
         -- Numerics
         vo.number_of_eors,
-        iff(vo.is_current_assignment = true, vac.health_score, null) as health_score,
+        vac.health_score,
         vac.initial_mrr,
 
         -- Booleans
-        -- Todo: Revisit the boolean and timestamp for inbound/outbound and CSM sent/received - decide which to use and delete the other.
-        vac.is_contacted_in_last_30d,
-        vac.has_responded_in_last_30d,
         vac.has_csm_sent_in_last_30d,
         vac.has_csm_received_in_last_30d,
         vo.is_qbr_declined,
@@ -125,8 +121,6 @@ final as (
 
 
         -- Timestamps
-        vac.last_outbound_message_at,
-        vac.last_inbound_message_at,
         vac.last_csm_message_sent_at,
         vac.last_csm_message_received_at,
         vo.created_at,
