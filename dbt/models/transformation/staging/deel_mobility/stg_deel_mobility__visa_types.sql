@@ -22,8 +22,8 @@ requirements as (
         f.value:salary:min::float as salary_minimum,
         f.value:fees as fees_json
     from
-        source as s
-        , lateral flatten(input => s.requirements) as f
+        source as s,
+        lateral flatten(input => s.requirements) as f
 ),
 
 final as (
