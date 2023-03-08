@@ -24,7 +24,7 @@ with final as (
         created_at,
         updated_at,
         _fivetran_synced
-    from {{ active_snapshot('deel_mobility', 'profiles') }}
+    from {{ active_snapshot('deel_mobility__profiles_snapshot') }}
 )
 
 select *
