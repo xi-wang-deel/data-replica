@@ -4,6 +4,7 @@ view: +vitally_objects {
 
   dimension_group: in_onboarding {
     group_label: "Onboarding Dimensions"
+    description: "Time between obm assigned date and the onboarding completion date."
     type: duration
     intervals: [day]
     sql_start: ${obm_assigned_date} ;;
@@ -12,18 +13,21 @@ view: +vitally_objects {
 
   dimension: is_onboarding_under_10d {
     group_label: "Onboarding Dimensions"
+    description: "Returns TRUE when days in onboarding is less than or equal to 10."
     type: yesno
     sql: ${days_in_onboarding} <= 10 ;;
   }
 
   dimension: is_onboarding_complete {
     group_label: "Onboarding Dimensions"
+    description: "Returns TRUE when onboarding status is in ('Onboarding Complete', 'Onboarding Complete - Never Paid')"
     type: yesno
     sql: ${onboarding_status} in ('Onboarding Complete', 'Onboarding Complete - Never Paid') ;;
   }
 
   measure: sum_initial_mrr {
     group_label: "Onboarding Measures"
+    description: "Sum of initial MRR value pulled from Salesforce sfdc.Initial_MRR__c field"
     type: sum_distinct
     value_format: "0.00"
     filters: [is_current_assignment: "Yes"]
@@ -33,6 +37,7 @@ view: +vitally_objects {
 
   measure: sum_initial_mrr_onboarding_complete {
     group_label: "Onboarding Measures"
+    description: "Sum of initial MRR value pulled from Salesforce sfdc.Initial_MRR__c field. Only considering cases where current assignment is true, and onboarding is complete."
     type: sum_distinct
     value_format: "0.00"
     filters: [is_current_assignment: "Yes",  is_onboarding_complete: "Yes"]
@@ -49,6 +54,7 @@ view: +vitally_objects {
 
   measure: count_unique_orgs_onboarding_complete{
     group_label: "Onboarding Measures"
+    description: "Count of unique organizations with onboarding complete. Only accounting for currently assigned organizations."
     type: count_distinct
     value_format: "0.00"
     filters: [is_current_assignment: "Yes", is_onboarding_complete: "Yes"]
@@ -64,6 +70,7 @@ view: +vitally_objects {
 
   measure: count_unique_orgs_onboarding_complete_under_10d {
     group_label: "Onboarding Measures"
+    description: "Count of unique organization with onboarding complete and onboarding completed in 10 days or less. Only accounting for currently assigned organizations."
     type: count_distinct
     value_format: "0.00"
     filters: [is_current_assignment: "Yes", is_onboarding_under_10d: "Yes", is_onboarding_complete: "Yes"]
@@ -79,6 +86,7 @@ view: +vitally_objects {
 
   measure: pct_orgs_onboarding_complete_under_10d {
     group_label: "Onboarding Measures"
+    description: "Percent of organization onboarded in 10 days or less, out of onboarding organizations."
     type: number
     value_format_name: percent_0
     sql:  (${count_unique_orgs_onboarding_complete_under_10d}) / nullif(${count_unique_orgs_onboarding_complete}, 0) ;;
@@ -93,7 +101,7 @@ view: +vitally_objects {
 
   measure: average_health_score {
     group_label: "Leaderboard Measures"
-    description: "Average Vitally health score across currently assigned organizations. This field does NOT account for the dr1 filtering."
+    description: "Average Vitally health score across currently assigned organizations."
     type: average_distinct
     value_format: "0.00"
     filters: [is_current_assignment: "Yes"]
@@ -104,9 +112,9 @@ view: +vitally_objects {
 
   measure: count_unique_orgs_contacted_last_30d {
     group_label: "Leaderboard Measures"
-    description: "Count of unique currently assigned organizations with an outbound message to the customer in the last 30 days. This field does NOT account for the dr1 filtering."
+    description: "Count of unique currently assigned organizations with an outbound message to the customer in the last 30 days."
     type: count_distinct
-    filters: [is_contacted_in_last_30d: "Yes", is_current_assignment: "Yes"]
+    filters: [has_csm_sent_in_last_30d: "Yes", is_current_assignment: "Yes"]
     sql: ${organization_id} ;;
     drill_fields: [org_details*]
   }
@@ -117,7 +125,7 @@ view: +vitally_objects {
     type: number
     value_format_name: percent_0
     sql: (${count_unique_orgs_contacted_last_30d}) / nullif(${count_unique_orgs}, 0) ;;
-    drill_fields: [organization_id, organization.company_name, assignee_name, last_outbound_message_date, is_contacted_in_last_30d, count_unique_orgs_contacted_last_30d, count_unique_orgs, pct_unique_orgs_contacted_last_30d]
+    drill_fields: [organization_id, organization.company_name, assignee_name, last_csm_message_received_date, has_csm_sent_in_last_30d, count_unique_orgs_contacted_last_30d, count_unique_orgs, pct_unique_orgs_contacted_last_30d]
     link: {label: "Client Base Engaged by CSM"      url: "{{ pct_contacted_by_csm._link }}&sorts=vitally_objects.pct_unique_orgs_contacted_last_30d+desc"}
   }
 
@@ -129,16 +137,16 @@ view: +vitally_objects {
 
   measure: count_unique_orgs_responded_last_30d {
     group_label: "Leaderboard Measures"
-    description: "Count of unique currently assigned organizations with an inbound message from the customer in the last 30 days. This field does NOT account for the dr1 filtering."
+    description: "Count of unique currently assigned organizations with an inbound message from the customer in the last 30 days."
     type: count_distinct
-    filters: [has_responded_in_last_30d: "Yes", is_current_assignment: "Yes"]
+    filters: [has_csm_received_in_last_30d: "Yes", is_current_assignment: "Yes"]
     sql: ${organization_id} ;;
     drill_fields: [org_details*]
   }
 
   measure: count_unique_orgs {
     group_label: "Leaderboard Measures"
-    description: "Count of unique orgs currently assigned, based on current Vitally API data. We check all accounts and utilize the SF_CSM_ID field. This field does NOT account for the dr1 filtering."
+    description: "Count of unique orgs currently assigned, based on current Vitally API data. We check all accounts and utilize the SF_CSM_ID field."
     type: count_distinct
     filters: [is_current_assignment: "Yes"]
     sql: ${organization_id} ;;
@@ -220,63 +228,6 @@ view: +vitally_objects {
     link: {label: "Percentage Details" url: "{{ count_business_reviews._link }}"}
   }
 
-  measure: count_csql_partner_migration {
-    group_label: "Leaderboard Measures"
-    label: "Count CSQL Partner Migration"
-    description: "Count of partner transitions type note."
-    type: count
-    filters: [category_id: "d5b3d7fc-6fa3-488e-b365-aa9cae1e4e85"]
-    drill_fields: [object_details*]
-  }
-
-  measure: count_csql_partner_migration_completed{
-    group_label: "Leaderboard Measures"
-    label: "Count CSQL Partner Migration Completed"
-    description: "Count of completed partner transitions type note."
-    type: count
-    filters: [category_id: "d5b3d7fc-6fa3-488e-b365-aa9cae1e4e85", is_completed: "Yes"]
-    drill_fields: [object_details*]
-  }
-
-  measure: pct_csql_partner_migration_completed {
-    group_label: "Leaderboard Measures"
-    description: "Percent of completed partner transitions type note."
-    label: "Pct CSQL Partner Migration Completed"
-    type: number
-    value_format_name: percent_0
-    sql: (${count_csql_partner_migration_completed}) / nullif(${count_csql_partner_migration}, 0) ;;
-    # filters: [category_id: "d5b3d7fc-6fa3-488e-b365-aa9cae1e4e85"]
-    link: {label: "Percentage Details" url: "{{ count_csql_partner_migration._link }}"}
-  }
-
-  measure: count_csql {
-    group_label: "Leaderboard Measures"
-    label: "Count CSQL"
-    description: "Count of expansion growth and led expansion type notes."
-    type: count
-    filters: [category_id: "bb1848a5-8c8c-4055-a150-9c9c5a44195b, e9767656-c5ed-4375-8c7c-4d4297770942"]
-    drill_fields: [object_details*, stage]
-  }
-
-  measure: count_csql_won {
-    group_label: "Leaderboard Measures"
-    label: "Count CSQL Won"
-    description: "Count of CSQL notes with stage equal to Closed Won."
-    type: count
-    filters: [category_id: "bb1848a5-8c8c-4055-a150-9c9c5a44195b, e9767656-c5ed-4375-8c7c-4d4297770942", stage: "Closed Won"]
-    drill_fields: [object_details*, stage]
-  }
-
-  measure: pct_csql_won {
-    group_label: "Leaderboard Measures"
-    description: "Percent of CSQL notes with a stage of Closed Won."
-    label: "Pct CSQL Won"
-    type: number
-    value_format_name: percent_0
-    sql: (${count_csql_won}) / nullif(${count_csql}, 0) ;;
-    link: {label: "Percentage Details" url: "{{ count_csql._link }}"}
-  }
-
   measure: sum_forecast_eor_offboardings_last_30d {
     group_label: "Leaderboard Measures"
     label: "Sum Forecast EOR Offboardings Last 30d"
@@ -285,25 +236,6 @@ view: +vitally_objects {
     filters: [is_offboarded_in_last_30d: "Yes"]
     sql: ${number_of_eors} ;;
     drill_fields: [object_details*, offboarding_date, sum_forecast_eor_offboardings_last_30d]
-  }
-
-  measure: count_csql_completed {
-    group_label: "Leaderboard Measures"
-    label: "Count CSQL Completed"
-    description: "Count of completed expansion growth and led expansion type notes."
-    type: count
-    filters: [category_id: "bb1848a5-8c8c-4055-a150-9c9c5a44195b, e9767656-c5ed-4375-8c7c-4d4297770942", is_completed: "Yes"]
-    drill_fields: [object_details*]
-  }
-
-  measure: pct_csql_completed {
-    group_label: "Leaderboard Measures"
-    description: "Percent of completed expansion growth and led expansion type notes."
-    label: "Pct CSQL Completed"
-    type: number
-    value_format_name: percent_0
-    sql: (${count_csql_completed}) / nullif(${count_csql}, 0) ;;
-    link: {label: "Percentage Details" url: "{{ count_csql._link }}"}
   }
 
   measure: count_notes_completed {
@@ -429,8 +361,8 @@ view: +vitally_objects {
       organization_id,
       organization.company_name,
       assignee_name,
-      last_outbound_message_date,
-      last_inbound_message_date,
+      last_csm_message_received_date,
+      last_csm_message_sent_date,
       count_vitally_objects
     ]
   }
