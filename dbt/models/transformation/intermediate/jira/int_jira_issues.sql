@@ -656,7 +656,7 @@ payin_oshd_tier as (
                 case when (
                         (issue_type in ('FinTech - Invoices', 'FinTech - Fraudulent Contractor Invoice Reversal')
                             AND (th.team__handling in ('FinTech Operations Team', 'Technical Operations Team', 'Fintech Customer Operations Team', 'Payments Operations Team')
-                                OR th.team_handling in ('Fintech Ops' , 'Technical Operations')))
+                                OR th.team_handling in ('Fintech Ops', 'Technical Operations')))
                             OR
                         (issue_type in ('TechOps - Contracts','TechOps - Invoices','TechOps - Deposit Refunds','TechOps - EOR','TechOps - Other')
                             AND (th.team__handling in ('Cards Operations Team', 'FinTech Operations Team', 'Payments Operations Team')
@@ -695,7 +695,7 @@ payout_oshd_tier as (
                 case when (
                         (issue_type in ('FinTech - EOR Payments', 'FinTech - Withdrawal', 'FinTech - Withdrawal - Others')
                             AND (th.team__handling in ('FinTech Operations Team', 'Technical Operations Team', 'Fintech Customer Operations Team', 'Payments Operations Team', 'Cards Operations Team')
-                                OR th.team_handling in ('Fintech Ops' , 'Technical Operations')))
+                                OR th.team_handling in ('Fintech Ops', 'Technical Operations')))
                             OR
                         (issue_type = 'TechOps - Payments'
                             AND main_category__payments in ('Contractor Withdrawals', 'EOR Payments')
@@ -730,7 +730,7 @@ deel_card_oshd_tier as (
                case when (
                         (issue_type in ('FinTech - Deel Card')
                             AND (th.team__handling in ('FinTech Operations Team', 'Technical Operations Team', 'Fintech Customer Operations Team', 'Payments Operations Team', 'Cards Operations Team')
-                                OR th.team_handling in ('Fintech Ops' , 'Technical Operations')))
+                                OR th.team_handling in ('Fintech Ops', 'Technical Operations')))
                             OR
                         (issue_type = 'TechOps - Payments'
                             AND main_category__payments in ('Deel Card')
@@ -765,7 +765,7 @@ deel_advance_oshd_tier as (
                case when (
                         (issue_type in ('FinTech - Deel Advance')
                             AND (th.team__handling in ('FinTech Operations Team', 'Technical Operations Team', 'Fintech Customer Operations Team', 'Payments Operations Team')
-                                OR th.team_handling in ('Fintech Ops' , 'Technical Operations')))
+                                OR th.team_handling in ('Fintech Ops', 'Technical Operations')))
                             OR
                         (issue_type = 'TechOps - Payments'
                             AND main_category__payments in ('Deel Advance')
@@ -2359,20 +2359,20 @@ combine as (
         gprd.does_the_fix_require_deployment,
         ear.ea_redlines,
         case
-            when ear.ea_redlines = 'Yes' then 'off_platform'
+            when ilsp.issue_type = 'Legal - EA/Redline' and ilsp.reporter_name = 'Deel Platform Bot' then 'on_platform'
             when ilsp.issue_type = 'Legal - EA/Redline' then 'off_platform'
-            when laba.labels_array::text ilike '%redlining%' then 'on_platform'
+            when ear.ea_redlines = 'Yes' then 'off_platform'
         end as redlining_type,
         acl.admin_contract_link,
         substring(regexp_substr(acl.admin_contract_link, 'https://admin.deel.network/contracts\\W+\\w+'), len('https://admin.deel.network/contracts/')+1) as contract_oid,
         case
             --when oid.organization_id is not null then oid.organization_id
-            when ilsp.issue_description not ilike '%admin.deel.training%' and labels_array::text ilike  '%Redlining%'
+            when ilsp.issue_description not ilike '%admin.deel.training%' and labels_array::text ilike '%Redlining%'
                 then substring(regexp_substr(ilsp.issue_description, 'https://admin.deel.network/organizations\\W+\\w+'), len('https://admin.deel.network/organizations/')+1)
         end as ea_redlining_organization_id,
         case
             --when coid.contract_oid is not null then coid.contract_oid
-            when ilsp.issue_description not ilike '%admin.deel.training%' and labels_array::text ilike  '%Redlining%'
+            when ilsp.issue_description not ilike '%admin.deel.training%' and labels_array::text ilike '%Redlining%'
                 then substring(regexp_substr(ilsp.issue_description, 'https://admin.deel.network/contracts\\W+\\w+'), len('https://admin.deel.network/contracts/')+1)
         end as ea_redlining_contract_oid,
         ido.issue_domain,
