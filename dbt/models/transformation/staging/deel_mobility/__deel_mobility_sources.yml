@@ -15,3 +15,5 @@ sources:
           identifier: profiles
         - name: subscriptions
           identifier: subscriptions
+        - name: visas
+          identifier: visas
