@@ -18,7 +18,7 @@ with final as (
         --numerics
 
         --dates
-        expiration_dates,
+        expiration_date,
 
         --timestamps
         created_at,
