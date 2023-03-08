@@ -87,7 +87,12 @@ select
     experiment as parameter_experiment,
     source as parameter_source,
     product as parameter_product,
-    step_name as parameter_step_name
+    step_name as parameter_step_name,
+    contract_id as parameter_contract_id,
+    contract_oid as parameter_contract_oid,
+    selected_coverage as parameter_selected_coverage,
+    type_of_worker as parameter_type_of_worker
+
 from
     {{ source('heap', 'interaction') }}
 {% if is_incremental() %}

@@ -651,3 +651,24 @@ explore: design_system_health_status_change{}
 explore: hris_upselling_heap_events{
   label: "HRIS Upselling Heap Metrics"
 }
+
+explore: fact_heap_events {
+  label: "Heap Events (All)"
+  join: dim_organization {
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_heap_events.parameter_organization_id} = ${dim_organization.organization_id} ;;
+  }
+
+  join: dim_profile {
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_heap_events.global_parameter_profile_id} = ${dim_profile.profile_id} ;;
+  }
+
+  join: fact_contracts {
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_heap_events.parameter_contract_id} = ${fact_contracts.contract_id} ;;
+  }
+}

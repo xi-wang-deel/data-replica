@@ -104,6 +104,7 @@ sources:
       - name: resources_form_submission
       - name: pageviews
       - name: combo_web_app_combo_chatbot_export
+      - name: users
     freshness:
       warn_after: {count: 24, period: hour}
 
