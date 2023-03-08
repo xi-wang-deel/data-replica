@@ -96,6 +96,16 @@ view: zd_tickets_analysis {
     sql: ${TABLE}."DOMAIN" ;;
   }
 
+  dimension: escalated_from {
+    type: number
+    sql: ${TABLE}."ESCALATED_FROM" ;;
+  }
+
+  dimension: escalated_to {
+    type: number
+    sql: ${TABLE}."ESCALATED_TO" ;;
+  }
+
   dimension: extract {
     type: string
     sql: ${TABLE}."EXTRACT" ;;
@@ -104,11 +114,6 @@ view: zd_tickets_analysis {
   dimension: has_incidents {
     type: yesno
     sql: ${TABLE}."HAS_INCIDENTS" ;;
-  }
-
-  dimension: is_cx_escalated {
-    type: number
-    sql: ${TABLE}."IS_CX_ESCALATED" ;;
   }
 
   dimension: keywords {
@@ -247,6 +252,7 @@ view: zd_tickets_analysis {
   dimension: submitter_email {
     type: string
     sql: ${TABLE}."SUBMITTER_EMAIL" ;;
+    drill_fields: [submitter_email]
   }
 
   dimension: submitter_profile_id {
@@ -268,11 +274,7 @@ view: zd_tickets_analysis {
     primary_key: yes
     type: number
     sql: ${TABLE}."TICKET_ID" ;;
-    link: {
-      label: "Open in Zendesk"
-      url: "https://letsdeel.zendesk.com/agent/tickets/{{ value }}"
-      icon_url: "https://d1eipm3vz40hy0.cloudfront.net/images/logos/zendesk-favicon.ico"
-    }
+    html: <a href="https://letsdeel.zendesk.com/agent/tickets/{{ value }}" target="_blank"><img src="https://d1eipm3vz40hy0.cloudfront.net/images/logos/zendesk-favicon.ico" height=14 width=14> {{ value }}</a> ;;
   }
 
   dimension: type {
@@ -296,7 +298,12 @@ view: zd_tickets_analysis {
 
   dimension: via_channel {
     type: string
-    sql: ${TABLE}."VIA_CHANNEL" ;;
+    sql: case when ${TABLE}."VIA_CHANNEL" = 'native_messaging' then 'Messaging'
+              when ${TABLE}."VIA_CHANNEL" = 'side_conversation' then 'Side conversation'
+              when ${TABLE}."VIA_CHANNEL" = 'email' then 'Email'
+              when ${TABLE}."VIA_CHANNEL" = 'voice' then 'Voice'
+              when ${TABLE}."VIA_CHANNEL" = 'api' then 'API'
+              else ${TABLE}."VIA_CHANNEL" end;;
   }
 
   # Additional fields for filtering
@@ -312,6 +319,18 @@ view: zd_tickets_analysis {
     type: yesno
     sql: ${TABLE}."SUBMITTER_PROFILE_ID" is not null;;
   }
+
+  dimension: is_escalated {
+    type: string
+    sql: case when ${TABLE}."ESCALATED_TO" is not null
+          then 'Was escalated' else 'Was not escalated' end;;
+  }
+
+  dimension: is_escalation {
+    type: string
+    sql: case when ${TABLE}."ESCALATED_FROM" is not null
+          then 'Is escalation' else 'Is not escalation' end;;
+    }
 
   # Measures
 

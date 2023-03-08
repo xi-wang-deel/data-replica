@@ -1,5 +1,5 @@
 view: zd_tickets_keywords_count {
-  sql_table_name: "DBT_MACHINE_LEARNING"."ZD_TICKETS_ANALYSIS_KEYWORDS_COUNT"
+  sql_table_name: "DBT_MACHINE_LEARNING"."ZD_TICKETS_KEYWORDS_COUNT"
     ;;
 
   dimension_group: created {
