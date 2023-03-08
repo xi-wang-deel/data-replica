@@ -5,7 +5,7 @@ include: "../views/dbt/*.view.lkml"
 include: "../views/dbt_postgres_rds/*.view.lkml"
 # Specific includes, order alphabetically
 include: "../views/dbt_machine_learning/*.view.lkml"
-
+include: "../views/dbt_machine_learning/fincrime_duplicate_profiles.view.lkml"
 
 ################
 #---EXPLORES---#
@@ -23,3 +23,6 @@ explore: zd_tickets_analysis {
   }
 
 }
+
+# Fincrime duplicate profiles
+explore: fincrime_duplicate_profiles {}
