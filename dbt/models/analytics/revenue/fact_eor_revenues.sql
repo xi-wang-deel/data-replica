@@ -24,6 +24,12 @@ max_conversion_date as (
     join max_date_by_currency mdbc
         on fxt.to_currency = mdbc.to_currency
         and fxt.conversion_date = mdbc.max_created_at_fx
+),
+
+rev_eor_revenues as ( -- only import revenue records for eor where related to management fee
+    select *
+    from {{ ref('rev_eor_revenues') }}
+    where has_management_line_item = true
 )
 
 select
@@ -65,6 +71,6 @@ select
     r.mobility_revenue,
     r.mobility_revenue_usd
 from
-    {{ ref('rev_eor_revenues') }} r
+    rev_eor_revenues r
     left join max_conversion_date fxt
         on r.contract_currency = fxt.to_currency

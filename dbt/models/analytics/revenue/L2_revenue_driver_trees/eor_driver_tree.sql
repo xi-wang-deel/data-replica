@@ -56,7 +56,7 @@ previous_and_next_revenue as (
     order by 2
 ),
 
-final_q as (
+unioned_results as (
     select
         contract_id,
         analysed_mth,
@@ -91,76 +91,86 @@ final_q as (
         fx_rate as previous_fx_rate,
         next_fx_rate as fx_rate,
         -1 as next_fx_rate
+
     from previous_and_next_revenue
     where next_revenue is null
     order by 1,2
+),
+
+final as (
+    select
+        to_char(fq.analysed_mth, 'YYYY-MM') as mth_to_analyse,
+        fc.contract_id,
+
+        case
+            when (fq.revenue_in_usd < fq.previous_revenue)
+                or (fq.revenue_in_usd is null and fq.previous_revenue is not null) then '1) Negative'
+            when (fq.revenue_in_usd > fq.previous_revenue)
+                or (fq.revenue_in_usd is not null and fq.previous_revenue is null) then'2) Positive'
+            when fq.revenue_in_usd = fq.previous_revenue then '3) The same'
+        end as level_1,
+
+        case
+        -- Decreases
+            when fq.revenue_in_usd is null and fq.previous_revenue is not null then '1.1) No payment'
+            when fq.revenue_in_usd < fq.previous_revenue and fq.management_fee = fq.previous_management_fee
+                and fq.fx_rate > fq.previous_fx_rate then '1.2) The same pricing - FX down'
+            when fq.revenue_in_usd < fq.previous_revenue and fq.management_fee < fq.previous_management_fee then '1.3) Pricing down'
+            when fq.revenue_in_usd < fq.previous_revenue and fq.fx_rate > fq.previous_fx_rate then '1.4) FX down'
+        -- Increases
+            when fq.revenue_in_usd is not null and fq.previous_revenue is null then '2.1) New contracts' -- if a contract comes in after a no payment - is this a returning contract or considered new?
+            when fq.revenue_in_usd > fq.previous_revenue and fq.management_fee = fq.previous_management_fee
+                and fq.fx_rate < fq.previous_fx_rate then '2.2) The same pricing - FX up'
+            when fq.revenue_in_usd > fq.previous_revenue and fq.management_fee > fq.previous_management_fee then '2.3) Pricing up'
+            when fq.revenue_in_usd > fq.previous_revenue and fq.fx_rate < fq.previous_fx_rate then '2.4) FX up'
+        -- Same
+            when fq.revenue_in_usd = fq.previous_revenue then '3) The same'
+        end as level_2,
+
+        case
+            when level_2 = '1.1) No payment'
+                and to_char(term.end_date, 'YYYY-MM') in (to_char(fq.analysed_mth - interval '2 months', 'YYYY-MM'), to_char(fq.analysed_mth - interval '1 month', 'YYYY-MM'), to_char(fq.analysed_mth, 'YYYY-MM'))
+                and term.termination_type = 'RESIGNATION'
+                then '1.1.1) Resignation'
+            when level_2 = '1.1) No payment'
+                and to_char(term.end_date, 'YYYY-MM') in (to_char(fq.analysed_mth - interval '2 months', 'YYYY-MM'), to_char(fq.analysed_mth - interval '1 month', 'YYYY-MM'), to_char(fq.analysed_mth, 'YYYY-MM'))
+                and term.termination_type = 'NORMAL'
+                then '1.1.2) Termination'
+            when level_2 = '1.1) No payment'
+                and to_char(fc.completed_at, 'YYYY-MM') in (to_char(fq.analysed_mth - interval '2 months', 'YYYY-MM'), to_char(fq.analysed_mth - interval '1 month', 'YYYY-MM'), to_char(fq.analysed_mth, 'YYYY-MM'))
+                then '1.1.3) Contract ended'
+            when level_2 = '1.1) No payment'
+                and fc.completed_at is not null
+                and fc.status in ('user_cancelled') then '1.1.1) Resignation'
+            when level_2 = '1.1) No payment'
+                and fc.completed_at is not null
+                and fc.status in ('cancelled') then '1.1.2) Termination'
+            when level_2 = '1.1) No payment'
+                and fc.status in ('in_progress', 'processing_payment') then '1.1.5) No invoice issued'
+            when level_2 = '1.1) No payment' then '1.1.5) No invoice issued'
+        end as level_3,
+
+        1 as count_number_of_contracts,
+        coalesce(fq.previous_revenue,0) as prev_revenue,
+        coalesce(fq.revenue_in_usd,0) as revenue,
+        revenue - prev_revenue as revenue_impact,
+
+        fq.management_fee,
+        fq.previous_management_fee,
+
+        fq.fx_rate,
+        fq.previous_fx_rate
+    from unioned_results fq
+        left join {{ ref('fact_contracts') }} fc
+            on fc.contract_id = fq.contract_id
+        left join {{ ref('fact_eor_contracts') }} ec
+            on ec.contract_id = fq.contract_id
+        left join {{ ref('fact_eor_terminations') }} term
+            on term.eor_contract_id = ec.eor_contract_id
+                and term.status != 'CANCELLED'
+    where
+        fq.analysed_mth <= date_trunc('month', current_date())
 )
 
-select
-    to_char(fq.analysed_mth, 'YYYY-MM') as mth_to_analyse,
-    fc.contract_id,
-    case
-        when fq.revenue_in_usd is null and fq.previous_revenue is not null then '1) Negative'
-        when fq.management_fee = fq.previous_management_fee
-            and fq.fx_rate > fq.previous_fx_rate then '1) Negative'
-        when fq.management_fee < fq.previous_management_fee then '1) Negative'
-        when fq.revenue_in_usd is not null and fq.previous_revenue is null then '2) Positive'
-        when fq.management_fee = fq.previous_management_fee
-            and fq.fx_rate < fq.previous_fx_rate then '2) Positive'
-        when fq.management_fee > fq.previous_management_fee then '2) Positive'
-        when fq.revenue_in_usd = fq.previous_revenue then '3) The same'
-    end as level_1,
-    case
-        when fq.revenue_in_usd is null and fq.previous_revenue is not null then '1.1) No payment'
-        when fq.management_fee = fq.previous_management_fee
-            and fq.fx_rate > fq.previous_fx_rate then '1.2) The same pricing - FX down'
-        when fq.management_fee < fq.previous_management_fee then '1.3) Pricing down'
-        when fq.revenue_in_usd is not null and fq.previous_revenue is null then '2.1) New contracts'
-        when fq.management_fee = fq.previous_management_fee
-            and fq.fx_rate < fq.previous_fx_rate then '2.2) The same pricing - FX up'
-        when fq.management_fee > fq.previous_management_fee then '2.3) Pricing up'
-        when fq.revenue_in_usd = fq.previous_revenue then '3) The same'
-    end as level_2,
-    case
-        when level_2 = '1.1) No payment'
-            and to_char(term.end_date, 'YYYY-MM') in (to_char(fq.analysed_mth - interval '2 months', 'YYYY-MM'), to_char(fq.analysed_mth - interval '1 month', 'YYYY-MM'), to_char(fq.analysed_mth, 'YYYY-MM'))
-            and term.termination_type = 'RESIGNATION'
-            then '1.1.1) Resignation'
-        when level_2 = '1.1) No payment'
-            and to_char(term.end_date, 'YYYY-MM') in (to_char(fq.analysed_mth - interval '2 months', 'YYYY-MM'), to_char(fq.analysed_mth - interval '1 month', 'YYYY-MM'), to_char(fq.analysed_mth, 'YYYY-MM'))
-            and term.termination_type = 'NORMAL'
-            then '1.1.2) Termination'
-        when level_2 = '1.1) No payment'
-            and to_char(fc.completed_at, 'YYYY-MM') in (to_char(fq.analysed_mth - interval '2 months', 'YYYY-MM'), to_char(fq.analysed_mth - interval '1 month', 'YYYY-MM'), to_char(fq.analysed_mth, 'YYYY-MM'))
-            then '1.1.3) Contract ended'
-        when level_2 = '1.1) No payment'
-            and fc.completed_at is not null
-            and fc.status in ('user_cancelled') then '1.1.1) Resignation'
-        when level_2 = '1.1) No payment'
-            and fc.completed_at is not null
-            and fc.status in ('cancelled') then '1.1.2) Termination'
-        when level_2 = '1.1) No payment'
-            and fc.status in ('in_progress', 'processing_payment') then '1.1.5) No invoice issued'
-        when level_2 = '1.1) No payment' then '1.1.5) No invoice issued'
-    end as level_3,
-
-    1 as count_number_of_contracts,
-    coalesce(fq.previous_revenue,0) as prev_revenue,
-    coalesce(fq.revenue_in_usd,0) as revenue,
-    revenue - prev_revenue as revenue_impact,
-
-    fq.management_fee,
-    fq.previous_management_fee,
-
-    fq.fx_rate,
-    fq.previous_fx_rate
-from final_q fq
-    left join {{ ref('fact_contracts') }} fc
-        on fc.contract_id = fq.contract_id
-    left join {{ ref('fact_eor_contracts') }} ec
-        on ec.contract_id = fq.contract_id
-    left join {{ ref('fact_eor_terminations') }} term
-        on term.eor_contract_id = ec.eor_contract_id
-            and term.status != 'CANCELLED'
-where
-    fq.analysed_mth <= date_trunc('month', current_date())
+select *
+from final
