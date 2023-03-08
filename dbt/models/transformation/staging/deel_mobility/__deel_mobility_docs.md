@@ -147,3 +147,7 @@ Mobility agent id
 
 {% docs deel_mobility_visas__updated_at %}
 {% enddocs %}
+
+{% docs deel_mobility_visa_types__id %}
+{% enddocs %}
+

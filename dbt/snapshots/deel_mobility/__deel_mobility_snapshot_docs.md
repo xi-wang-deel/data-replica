@@ -51,3 +51,30 @@ Timestamp when visa application was created
 {% docs deel_mobility_visa_applications__updated_at %}
 Timestamp when visa application was updated
 {% enddocs %}
+
+{% docs deel_mobility_work_authorization_verifications__id %}
+{% enddocs %}
+
+{% docs deel_mobility_work_authorization_verifications__applicant_id %}
+{% enddocs %}
+
+{% docs deel_mobility_work_authorization_verifications__agent_id %}
+{% enddocs %}
+
+{% docs deel_mobility_work_authorization_verifications__company_id %}
+{% enddocs %}
+
+{% docs deel_mobility_work_authorization_verifications__status %}
+{% enddocs %}
+
+{% docs deel_mobility_work_authorization_verifications__customer_success_id %}
+{% enddocs %}
+
+{% docs deel_mobility_work_authorization_verifications__employee_experience_id %}
+{% enddocs %}
+
+{% docs deel_mobility_work_authorization_verifications__created_at %}
+{% enddocs %}
+
+{% docs deel_mobility_work_authorization_verifications__updated_at %}
+{% enddocs %}

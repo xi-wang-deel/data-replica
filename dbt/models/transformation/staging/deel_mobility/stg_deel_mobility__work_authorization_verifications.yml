@@ -1,0 +1,15 @@
+version: 2
+
+models:
+  - name: stg_deel_mobility__work_authorization_verifications
+    description: |
+      Owner: Elijah Evans
+      Table storing Deel Mobility WAV data
+
+    columns:
+      - name: id
+        description: |
+          {{ doc("deel_mobility_work_authorization_verifications__id") }}
+        tests:
+          - unique
+          - not_null
