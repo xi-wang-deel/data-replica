@@ -11,3 +11,5 @@ sources:
           identifier: agents
         - name: companies
           identifier: companies
+        - name: profiles
+          identifier: profiles

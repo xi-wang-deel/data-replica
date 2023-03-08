@@ -1,0 +1,55 @@
+version: 2
+
+snapshots:
+  - name: deel_mobility__profiles_snapshot
+    description: |
+      Data Owner: Elijah Evans
+
+      DEV Owner: Rushan Xhaja
+
+      This snapshot is for tracking historical logs from our deel_mobility.profiles data source in PostgreSQL.
+
+    columns:
+      - name: id
+        description: |
+          {{ doc("deel_mobility_profiles__id") }}
+        tests:
+          - unique:
+              where: "dbt_valid_to is null"
+          - not_null
+
+      - name: profile_id
+        description: |
+          {{ doc("deel_mobility_profiles__profile_id") }}
+
+      - name: user_id
+        description: |
+          {{ doc("deel_mobility_profiles__user_id") }}
+
+      - name: full_name
+        description: |
+          {{ doc("deel_mobility_subscriptions__full_name") }}
+
+      - name: first_name
+        description: |
+          {{ doc("deel_mobility_deel_mobility_profiles__first_name") }}
+
+      - name: last_name
+        description: |
+          {{ doc("deel_mobility_deel_mobility_profiles__last_name") }}
+
+      - name: type
+        description: |
+          {{ doc("deel_mobility_deel_mobility_profiles__type") }}
+
+      - name: email
+        description: |
+          {{ doc("deel_mobility_deel_mobility_profiles__email") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_mobility_subscriptions__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_mobility_subscriptions__updated_at") }}
