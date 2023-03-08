@@ -238,10 +238,10 @@ view: revenues {
     type: string
     sql:
       case
-        when {% parameter timeframe_picker %} = 'Date' then ${revenue_date}
-        when {% parameter timeframe_picker %} = 'Week' then ${revenue_week}
-        when {% parameter timeframe_picker %} = 'Month' then ${revenue_month}
-        when {% parameter timeframe_picker %} = 'Quarter' then ${revenue_quarter}
+        when {% parameter timeframe_picker %} = 'Date' then ${dynamic_recognition_date}
+        when {% parameter timeframe_picker %} = 'Week' then ${dynamic_recognition_week}
+        when {% parameter timeframe_picker %} = 'Month' then ${dynamic_recognition_month}
+        when {% parameter timeframe_picker %} = 'Quarter' then ${dynamic_recognition_quarter}
       end ;;
   }
 
@@ -270,7 +270,7 @@ view: revenues {
     precision: 2
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
     sql: CASE WHEN
-      date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${revenue_raw})
+      date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${dynamic_recognition_raw})
       THEN ${revenue_usd} ELSE NULL END ;;
     drill_fields: [revenue_stream.revenue_category, revenue_stream.revenue_stream,
       organization.company_name, organization.company_size, revenue_mtd_in_usd]
@@ -309,7 +309,7 @@ view: revenues {
     label: "MRR Mtd in USD"
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
     sql: CASE WHEN
-      date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${revenue_raw})
+      date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${dynamic_recognition_raw})
       THEN ${TABLE}."MRR_IN_USD" ELSE NULL END;;
   }
 
