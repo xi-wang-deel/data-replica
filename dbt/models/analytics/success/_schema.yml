@@ -75,7 +75,74 @@ models:
           - unique
           - not_null
 
+#------------------------------
+# PTS Model
+#------------------------------
+  - name: pts_contracts
+    description: |
+      Owner: Trevor Pahigian
 
+      This table is designed to provide the individual contracts that could contribute to the PTS metric for onboarding. This table is aggregated on the Vitally tables to provide actionable metrics per account. You can read more about the model on the [PTS Contracts](https://www.notion.so/deel/cf468212780448b186f1aec1317b3e08) Notion page.
+    columns:
+      - name: pts_contracts_id
+        description: 'Primary key - created using surrogate key'
+        tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_vitally_deel_accounts__organization_id") }}
+
+      - name: contract_id
+        description: 'Contract ID from contract table / Deel platform'
+
+      - name: contract_type
+        description: "Type of contract (payg tasks, time based, etc.)"
+
+      - name: contract_type_group
+        description: |
+          {{ doc("contract_type_group") }}
+
+      - name: eors_first_pay_cycle
+        description: |
+          {{ doc("stg_vitally_deel_accounts__eors_first_pay_cycle") }}
+
+      - name: ics_first_pay_cycle
+        description: |
+          {{ doc("stg_vitally_deel_accounts__ics_first_pay_cycle") }}
+
+      - name: shield_first_pay_cycle
+        description: |
+          {{ doc("stg_vitally_deel_accounts__shield_first_pay_cycle") }}
+
+      - name: hris_first_pay_cycle
+        description: |
+          {{ doc("stg_vitally_deel_accounts__hris_first_pay_cycle") }}
+
+      - name: pts_target_active_contracts
+        description: |
+          {{ doc("stg_vitally_deel_accounts__pts_target_active_contracts") }}
+
+      - name: is_shielded
+        description: "Boolean flag to identify if contract is shielded"
+
+      - name: is_active_on_target_date
+        description: 'Returns TRUE if contract was active on pts_target_first_payment_date'
+
+      - name: is_pts_complete
+        description: |    
+          Returns TRUE if the following conditions are met:
+          * Contract is active on pts_target_first_payment_date 
+          * Contract has a PAYMENT invoice paid on/before pts_target_first_payment_date'
+
+      - name: pts_target_first_payment_date
+        description: |
+          {{ doc("stg_vitally_deel_accounts__pts_target_first_payment_date") }}
+
+#------------------------------
+# CHURN Model
+#------------------------------
   - name: churn_and_retention
     description:  |
       Owner: Trevor Pahigian
@@ -296,6 +363,17 @@ exposures:
       This page is dedicated to the Looker explore derived from the Typeform CSAT Model. We connect to the csat_typeform model for this explore to build our BI visualizations.
     depends_on:
       - ref('csat_typeform')
+    owner:
+      name: Trevor Pahigian
+      email: trevor.pahigian@deel.com
+
+  - name: pts_contracts
+    type: dashboard
+    url: https://deel.cloud.looker.com/explore/success/pts_contracts
+    description: |
+      This page is dedicated to the Looker explore derived from the PTS Contracts Model. We connect to the pts_contracts model for this explore to build our BI visualizations.
+    depends_on:
+      - ref('pts_contracts')
     owner:
       name: Trevor Pahigian
       email: trevor.pahigian@deel.com

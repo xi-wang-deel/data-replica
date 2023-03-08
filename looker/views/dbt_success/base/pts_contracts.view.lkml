@@ -10,78 +10,91 @@ view: pts_contracts {
   }
 
   dimension: contract_id {
+    description: "Contract ID from contract table / Deel platform."
     group_label: "Contract Dimensions"
     type: number
     sql: ${TABLE}."CONTRACT_ID" ;;
   }
 
   dimension: contract_type {
+    description: "Type of contract (payg tasks, time based, etc.)"
     group_label: "Contract Dimensions"
     type: string
     sql: ${TABLE}."CONTRACT_TYPE" ;;
   }
 
   dimension: contract_type_group {
+    description: "The shortened version of contract type used to group various types together."
     group_label: "Contract Dimensions"
     type: string
     sql: ${TABLE}."CONTRACT_TYPE_GROUP" ;;
   }
 
   dimension: eors_first_pay_cycle {
+    description: "Number of EORs to have active and paid by first pay cycle, pulled from the vitally.custom.obmEoRsFirstPayCycle field"
     group_label: "Organization Dimensions"
     type: number
     sql: ${TABLE}."EORS_FIRST_PAY_CYCLE" ;;
   }
 
   dimension: ics_first_pay_cycle {
+    description: "Number of ICs to have active and paid by first pay cycle, pulled from the vitally.custom.obmICsFirstPayCycle field"
     group_label: "Organization Dimensions"
     type: number
     sql: ${TABLE}."ICS_FIRST_PAY_CYCLE" ;;
   }
 
   dimension: shield_first_pay_cycle {
+    description: "Number of Shielded contracts to have active and paid by first pay cycle, pulled from the vitally.custom.obmShieldFirstPayCycle field"
     group_label: "Organization Dimensions"
     type: number
     sql: ${TABLE}."SHIELD_FIRST_PAY_CYCLE" ;;
   }
 
   dimension: hris_first_pay_cycle {
+    description: "Number of HRIS contracts to have active and paid by first pay cycle, pulled from the vitally.custom.hrisFirstPayCycle field"
     group_label: "Organization Dimensions"
     type: number
     sql: ${TABLE}."HRIS_FIRST_PAY_CYCLE" ;;
   }
 
   dimension: is_active_on_target_date {
+    description: "Returns TRUE if contract was active on pts_target_first_payment_date."
     group_label: "Contract Dimensions"
     type: yesno
     sql: ${TABLE}."IS_ACTIVE_ON_TARGET_DATE" ;;
   }
 
   dimension: is_pts_complete {
+    description: "Returns TRUE if contract was both active on and paid for by the target date - only including invoices type PAYMENT."
     group_label: "Contract Dimensions"
     type: yesno
     sql: ${TABLE}."IS_PTS_COMPLETE" ;;
   }
 
   dimension: is_shielded {
+    description: "Boolean flag to identify if contract is shielded"
     group_label: "Contract Dimensions"
     type: yesno
     sql: ${TABLE}."IS_SHIELDED" ;;
   }
 
   dimension: organization_id {
+    description: "Deel's unique ID for the account"
     group_label: "Organization Dimensions"
     type: number
     sql: ${TABLE}."ORGANIZATION_ID" ;;
   }
 
   dimension: pts_target_active_contracts {
+    description: "Calculation to sum all first pay cycle inputs"
     group_label: "Organization Dimensions"
     type: number
     sql: ${TABLE}."PTS_TARGET_ACTIVE_CONTRACTS" ;;
   }
 
   dimension_group: pts_target_first_payment {
+    description: "Date input pulled from the vitally.custom.targetFirstPaymentDate field in Vitally"
     group_label: "Organization Dimensions"
     type: time
     timeframes: [
@@ -97,11 +110,13 @@ view: pts_contracts {
   }
 
   measure: count {
+    description: "Count of records in the pts_contracts data source."
     type: count
     value_format: "0"
   }
 
   measure: count_unique_orgs {
+    description: "Count of distinct/unique organizations."
     type: count_distinct
     sql: ${organization_id} ;;
     link: {label: "Organization Details"  url: "{{ organization_level_details._link }}"}

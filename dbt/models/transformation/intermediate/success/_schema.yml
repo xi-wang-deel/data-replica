@@ -2,7 +2,9 @@ version: 2
 
 models:
 
-  # PTS contract base - used for vitally accounts level
+#------------------------------
+# PTS Model
+#------------------------------
   - name: int_pts_contracts
     description: |
       Owner: Trevor Pahigian
@@ -14,27 +16,56 @@ models:
         tests:
           - unique
           - not_null
+
       - name: organization_id
-        description: 'Technical ID from organization table'
+        description: |
+          {{ doc("stg_vitally_deel_accounts__organization_id") }}
+
       - name: contract_id
-        description: 'Technical ID from contract table'
+        description: 'Contract ID from contract table / Deel platform'
+
       - name: contract_type
         description: "Type of contract (payg tasks, time based, etc.)"
+
       - name: contract_type_group
-        description: '{{ doc("contract_type_group") }}'
+        description: |
+          {{ doc("contract_type_group") }}
+
+      - name: eors_first_pay_cycle
+        description: |
+          {{ doc("stg_vitally_deel_accounts__eors_first_pay_cycle") }}
+
+      - name: ics_first_pay_cycle
+        description: |
+          {{ doc("stg_vitally_deel_accounts__ics_first_pay_cycle") }}
+
+      - name: shield_first_pay_cycle
+        description: |
+          {{ doc("stg_vitally_deel_accounts__shield_first_pay_cycle") }}
+
+      - name: hris_first_pay_cycle
+        description: |
+          {{ doc("stg_vitally_deel_accounts__hris_first_pay_cycle") }}
+
       - name: pts_target_active_contracts
-        description: 'Number of contracts to have onboarded by pts_target_first_payment_date'
+        description: |
+          {{ doc("stg_vitally_deel_accounts__pts_target_active_contracts") }}
+
       - name: is_shielded
         description: "Boolean flag to identify if contract is shielded"
+
       - name: is_active_on_target_date
-        description: 'Boolean, showing TRUE if contract was active on pts_target_first_payment_date'
+        description: 'Returns TRUE if contract was active on pts_target_first_payment_date'
+
       - name: is_pts_complete
-        description: |
+        description: |    
           Boolean, displays TRUE if the following conditions are met:
           * Contract is active on pts_target_first_payment_date 
           * Contract has a PAYMENT invoice paid on/before pts_target_first_payment_date'
+
       - name: pts_target_first_payment_date
-        description: 'Target date to have a specified number of contracts onboarded.'
+        description: |
+          {{ doc("stg_vitally_deel_accounts__pts_target_first_payment_date") }}
 
 #------------------------------
 # CHURN Models
