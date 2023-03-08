@@ -25,3 +25,29 @@ Timestamp when subscription was created
 {% docs deel_mobility_subscriptions__updated_at %}
 Timestamp when subscription was updated
 {% enddocs %}
+
+
+{% docs deel_mobility_visa_applications__id %}
+Mobility visa application id
+{% enddocs %}
+
+{% docs deel_mobility_visa_applications__applicant_id %}
+
+{% enddocs %}
+
+{% docs deel_mobility_visa_applications_company_id %}
+
+{% enddocs %}
+
+{% docs deel_mobility_visa_applications__status %}
+
+{% enddocs %}
+
+
+{% docs deel_mobility_visa_applications__created_at %}
+Timestamp when visa application was created
+{% enddocs %}
+
+{% docs deel_mobility_visa_applications__updated_at %}
+Timestamp when visa application was updated
+{% enddocs %}
