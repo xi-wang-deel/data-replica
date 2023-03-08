@@ -5,11 +5,13 @@ sources:
     schema: deel_mobility
     database: RAW
     tables:
-        - name: subscriptions
-          identifier: subscriptions
         - name: agents
           identifier: agents
         - name: companies
           identifier: companies
+        - name: contracts
+          identifier: contracts
         - name: profiles
           identifier: profiles
+        - name: subscriptions
+          identifier: subscriptions

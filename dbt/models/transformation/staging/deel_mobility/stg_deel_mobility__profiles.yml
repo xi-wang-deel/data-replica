@@ -24,28 +24,28 @@ models:
 
       - name: full_name
         description: |
-          {{ doc("deel_mobility_subscriptions__full_name") }}
+          {{ doc("deel_mobility_profiles__full_name") }}
 
       - name: first_name
         description: |
-          {{ doc("deel_mobility_deel_mobility_profiles__first_name") }}
+          {{ doc("deel_mobility_profiles__first_name") }}
 
       - name: last_name
         description: |
-          {{ doc("deel_mobility_deel_mobility_profiles__last_name") }}
+          {{ doc("deel_mobility_profiles__last_name") }}
 
       - name: type
         description: |
-          {{ doc("deel_mobility_deel_mobility_profiles__type") }}
+          {{ doc("deel_mobility_profiles__type") }}
 
       - name: email
         description: |
-          {{ doc("deel_mobility_deel_mobility_profiles__email") }}
+          {{ doc("deel_mobility_profiles__email") }}
 
       - name: created_at
         description: |
-          {{ doc("deel_mobility_subscriptions__created_at") }}
+          {{ doc("deel_mobility_profiles__created_at") }}
 
       - name: updated_at
         description: |
-          {{ doc("deel_mobility_subscriptions__updated_at") }}
+          {{ doc("deel_mobility_profiles__updated_at") }}
