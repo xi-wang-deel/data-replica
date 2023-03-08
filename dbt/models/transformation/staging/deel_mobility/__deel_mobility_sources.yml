@@ -17,3 +17,5 @@ sources:
           identifier: subscriptions
         - name: visas
           identifier: visas
+        - name: visa_applicants
+          identifier: visa_applicants
