@@ -147,6 +147,7 @@ select
     cs.contract_id,
     cs.client_profile_id,
     cs.contractor_profile_id,
+    cs.hris_profile_id,
     cs.client_legal_entity_id,
     cs.creator_profile_id,
     cs.team_id,

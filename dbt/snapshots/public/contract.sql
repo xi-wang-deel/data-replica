@@ -14,6 +14,7 @@ select
     client_id as client_profile_id,
     creator_id as creator_profile_id,
     contractor_id as contractor_profile_id,
+    hris_profile_id,
     team_id,
     eor_team_id,
     template_id,
