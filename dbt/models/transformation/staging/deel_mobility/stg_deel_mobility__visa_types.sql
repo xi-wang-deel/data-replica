@@ -11,7 +11,7 @@ with source as (
     from {{ source('deel_mobility', 'visa_types') }}
 ),
 
-requirements as (
+requirements_1 as (
     select
         s.id,
         f.value:requirement::string as visa_requirements,
@@ -24,7 +24,28 @@ requirements as (
     from
         source as s,
         lateral flatten(input => s.requirements) as f
+    qualify row_number() over (partition by s.id order by salary_minimum) = 1
 ),
+
+
+/* --unused cte for now. Will come back and use / refactor later
+requirements_2 as (
+    select
+        s.id,
+        f.value:requirement::string as visa_requirements,
+        f.value:sector::string as sector,
+        f.value:timeline:max::float as maximum_timeline,
+        f.value:timeline:min::float as minimum_timeline,
+        f.value:salary:currency::string as salary_currency,
+        f.value:salary:min::float as salary_minimum,
+        f.value:fees as fees_json
+    from
+        source as s,
+        lateral flatten(input => s.requirements) as f
+    qualify row_number() over (partition by s.id order by salary_minimum) = 2
+),
+
+     */
 
 final as (
     select
@@ -57,7 +78,7 @@ final as (
 
     from
         {{ source('deel_mobility', 'visa_types') }} as s
-        left join requirements as r
+        left join requirements_1 as r
             on r.id = s.id
 )
 
