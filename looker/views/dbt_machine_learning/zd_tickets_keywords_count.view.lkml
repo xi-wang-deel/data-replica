@@ -37,17 +37,17 @@ view: zd_tickets_keywords_count {
   measure: count {
     label: "Count values"
     type: count
-    drill_fields: [ticket_detail_text*]
+    drill_fields: [ticket_full_details*]
   }
 
   measure: count_keywords {
     label: "Count keywords"
     type: count
     filters: [zd_tickets_analysis.has_problem_statement: "yes"]
-    drill_fields: [ticket_detail_text*]
+    drill_fields: [ticket_full_details*]
   }
 
-  set: ticket_detail_text {
-    fields: [zd_tickets_analysis.ticket_detail_text*]
+  set: ticket_full_details {
+    fields: [zd_tickets_analysis.ticket_full_details*]
   }
 }

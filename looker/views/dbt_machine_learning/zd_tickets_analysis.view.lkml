@@ -97,13 +97,23 @@ view: zd_tickets_analysis {
   }
 
   dimension: escalated_from {
-    type: number
+    type: string
     sql: ${TABLE}."ESCALATED_FROM" ;;
+    html: <b>{{ value }}</b> ;;
+    link: {
+      label: "Explore ticket"
+      url: "/explore/machine_learning/zd_tickets_analysis?fields=zd_tickets_analysis.ticket_full_details*&f[zd_tickets_analysis.ticket_id]={{ value }}"
+    }
   }
 
   dimension: escalated_to {
-    type: number
+    type: string
     sql: ${TABLE}."ESCALATED_TO" ;;
+    html: <b>{{ value }}</b> ;;
+    link: {
+      label: "Explore ticket"
+      url: "/explore/machine_learning/zd_tickets_analysis?fields=zd_tickets_analysis.ticket_full_details*&f[zd_tickets_analysis.ticket_id]={{ value }}"
+    }
   }
 
   dimension: extract {
@@ -177,22 +187,22 @@ view: zd_tickets_analysis {
 
   dimension: root_cause_depth_1 {
     type: string
-    sql: ${TABLE}."ROOT_CAUSE_DEPTH_1" ;;
+    sql: replace(${TABLE}."ROOT_CAUSE_DEPTH_1", '_', ' ') ;;
   }
 
   dimension: root_cause_depth_2 {
     type: string
-    sql: ${TABLE}."ROOT_CAUSE_DEPTH_2" ;;
+    sql: replace(${TABLE}."ROOT_CAUSE_DEPTH_2", '_', ' ') ;;
   }
 
   dimension: root_cause_depth_3 {
     type: string
-    sql: ${TABLE}."ROOT_CAUSE_DEPTH_3" ;;
+    sql: replace(${TABLE}."ROOT_CAUSE_DEPTH_3", '_', ' ') ;;
   }
 
   dimension: root_cause_depth_4 {
     type: string
-    sql: ${TABLE}."ROOT_CAUSE_DEPTH_4" ;;
+    sql: replace(${TABLE}."ROOT_CAUSE_DEPTH_4", '_', ' ') ;;
   }
 
   dimension: root_cause_team {
@@ -252,7 +262,10 @@ view: zd_tickets_analysis {
   dimension: submitter_email {
     type: string
     sql: ${TABLE}."SUBMITTER_EMAIL" ;;
-    drill_fields: [submitter_email]
+    link: {
+      label: "Explore user"
+      url: "/explore/machine_learning/zd_tickets_analysis?fields=zd_tickets_analysis.user_details*&f[zd_tickets_analysis.submitter_email]={{ value }}&sorts=zd_tickets_analysis.created_time"
+    }
   }
 
   dimension: submitter_profile_id {
@@ -272,9 +285,17 @@ view: zd_tickets_analysis {
 
   dimension: ticket_id {
     primary_key: yes
-    type: number
+    type: string
     sql: ${TABLE}."TICKET_ID" ;;
-    html: <a href="https://letsdeel.zendesk.com/agent/tickets/{{ value }}" target="_blank"><img src="https://d1eipm3vz40hy0.cloudfront.net/images/logos/zendesk-favicon.ico" height=14 width=14> {{ value }}</a> ;;
+    html: <b>{{ value }}</b> ;;
+    link: {
+      label: "Explore ticket"
+      url: "/explore/machine_learning/zd_tickets_analysis?fields=zd_tickets_analysis.ticket_full_details*&f[zd_tickets_analysis.ticket_id]={{ value }}"
+    }
+    link: {
+      label: "Open in Zendesk"
+      url: "https://letsdeel.zendesk.com/agent/tickets/{{ value }}"
+    }
   }
 
   dimension: type {
@@ -321,15 +342,13 @@ view: zd_tickets_analysis {
   }
 
   dimension: is_escalated {
-    type: string
-    sql: case when ${TABLE}."ESCALATED_TO" is not null
-          then 'Was escalated' else 'Was not escalated' end;;
+    type: yesno
+    sql: ${TABLE}."ESCALATED_TO" is not null;;
   }
 
   dimension: is_escalation {
-    type: string
-    sql: case when ${TABLE}."ESCALATED_FROM" is not null
-          then 'Is escalation' else 'Is not escalation' end;;
+    type: yesno
+    sql: ${TABLE}."ESCALATED_FROM" is not null;;
     }
 
   # Measures
@@ -337,50 +356,57 @@ view: zd_tickets_analysis {
   measure: count {
     label: "Count values"
     type: count
-    drill_fields: [ticket_detail_basic*]
+    drill_fields: []
   }
 
   measure: count_text {
     label: "Count values with drilldown on text"
     type: count
     filters: [has_problem_statement: "yes"]
-    drill_fields: [ticket_detail_text*]
+    drill_fields: [ticket_full_details*]
   }
 
-  measure: count_user {
-    label: "Count values with drilldown on user"
-    type: count
-    filters: [has_user: "yes"]
-    drill_fields: [ticket_detail_user*]
-  }
-
-  measure: count_distinct_tickets {
-    label: "Count distinct channels"
+  measure: count_distinct_requesters {
+    label: "Count distinct requesters"
     type: count_distinct
-    sql: ${via_channel} ;;
-    drill_fields: [ticket_detail_basic*]
+    sql: ${requester_id} ;;
+    drill_fields: []
   }
 
   measure: count_keywords {
     label: "Count keywords"
     type: count
     filters: [has_problem_statement: "yes"]
-    drill_fields: []
+    drill_fields: [ticket_full_details*]
+  }
+
+  measure: latest_update {
+    label: "Latest update"
+    type: date
+    sql: max(${saved_date}) over (partition by null) ;;
   }
 
   # Drilling
 
-  set: ticket_detail_basic {
+  # Simplified ticket info
+  set: ticket_basic_details {
     fields: [ticket_id, created_at_raw, status, resolution_time_hours, via_channel]
   }
 
-  set: ticket_detail_text {
-    fields: [ticket_id, created_at_raw, status, via_channel, subject, problem_statement, extract, keywords]
+  # Expanded ticket info
+  set: ticket_full_details {
+    fields: [ticket_id, created_at_raw, status, resolution_time_hours, via_channel, domain,
+             root_cause_depth_1, root_cause_depth_2, root_cause_depth_3, root_cause_depth_4,
+             escalated_from, escalated_to,
+             submitter_email, submitter_profile_type, submitter_country,
+             subject, keywords, extract, problem_statement, description]
   }
 
-  set: ticket_detail_user {
-    fields: [ticket_id, created_at_raw, via_channel, subject, submitter_email, submitter_role,
-             submitter_country, device_is_mobile, days_requester_exists, past_tickets_count]
+  # Expanded user info
+  set: user_details {
+    fields: [ticket_id, created_at_raw, via_channel, domain, subject, keywords, extract,
+             submitter_email, submitter_profile_type, submitter_role, submitter_country,
+             device_is_mobile, submitter_created_date, days_requester_exists, past_tickets_count]
   }
 
 }
