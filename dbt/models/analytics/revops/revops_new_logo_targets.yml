@@ -1,0 +1,38 @@
+version: 2
+
+models:
+    - name: revops_new_logo_targets
+      description:  |
+        Data Owner: Petter Premberg
+        Sales new logo targets by month, based on this sheet owned by by hardik.saraiya@deel.com: 
+        
+        https://docs.google.com/spreadsheets/d/1FrT0yBAwyVY8ZbvTdq0BwtXpHRJiYzgArwqL7A3j8wU/edit#gid=1767874502
+
+      columns:
+        - name: target_month
+          description: |
+            {{ doc("google_sheets_deel_revops_new_logo_targets__target_month") }}
+
+        - name: region
+          description: |
+            {{ doc("google_sheets_deel_revops_new_logo_targets__region") }}
+
+        - name: sub_region
+          description: |
+            {{ doc("google_sheets_deel_revops_new_logo_targets__sub_region") }}
+
+        - name: segment
+          description: |
+            {{ doc("google_sheets_deel_revops_new_logo_targets__segment") }}
+
+        - name: tier
+          description: |
+            {{ doc("google_sheets_deel_revops_new_logo_targets__tier") }}
+
+        - name: target_per_org
+          description: |
+            {{ doc("google_sheets_deel_revops_new_logo_targets__target_per_org") }}
+
+        - name: target_per_ae
+          description: |
+            {{ doc("google_sheets_deel_revops_new_logo_targets__target_per_ae") }}
