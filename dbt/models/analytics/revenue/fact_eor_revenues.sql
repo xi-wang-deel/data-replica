@@ -45,6 +45,7 @@ select
     r.employee_email,
     r.eor_email,
     r.eor_name,
+    r.has_management_line_item,
     r.management_fee,
     r.management_fee_usd,
     r.eor_management_commission,
