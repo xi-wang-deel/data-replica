@@ -15,24 +15,17 @@ view: fact_prospects {
     sql: ${TABLE}."COMPANY_SIZE" ;;
   }
 
-  dimension_group: contact_created {
-    type: time
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: CAST(${TABLE}."CONTACT_CREATED_AT" AS TIMESTAMP_NTZ) ;;
-  }
-
   dimension: contact_id {
     group_label: "IDs"
     type: string
     sql: ${TABLE}."CONTACT_ID" ;;
+  }
+
+  dimension: account_id {
+    group_label: "IDs"
+    description: "Based on the opportunity connected to each prospect if one exists, null otherwise"
+    type: string
+    sql: ${TABLE}."ACCOUNT_ID" ;;
   }
 
   dimension: country_name {
@@ -86,21 +79,6 @@ view: fact_prospects {
     sql: ${TABLE}."IS_NO_SHOW" ;;
   }
 
-  dimension_group: lead_created {
-    view_label: "Milestones"
-    type: time
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: CAST(${TABLE}."LEAD_CREATED_AT" AS TIMESTAMP_NTZ) ;;
-  }
-
   dimension: lead_id {
     group_label: "IDs"
     type: string
@@ -123,6 +101,230 @@ view: fact_prospects {
     group_label: "Lead Source"
     type: string
     sql: ${TABLE}."LEAD_SOURCE_TYPE" ;;
+  }
+
+  # dimension: name {
+  #   group_label: "Prospect Details"
+  #   type: string
+  #   sql: ${TABLE}."NAME" ;;
+  # }
+
+  dimension: owner_id {
+    group_label: "IDs"
+    type: string
+    sql: ${TABLE}."OWNER_ID" ;;
+  }
+
+  dimension: partner_lead_source {
+    group_label: "Lead Source"
+    type: string
+    sql: ${TABLE}."PARTNER_LEAD_SOURCE" ;;
+  }
+
+  # dimension: phone {
+  #   group_label: "Prospect Details"
+  #   type: string
+  #   sql: ${TABLE}."PHONE" ;;
+  # }
+
+  dimension: prospect_id {
+    group_label: "IDs"
+    type: string
+    sql: ${TABLE}."PROSPECT_ID" ;;
+  }
+
+  dimension: status {
+    group_label: "Status"
+    type: string
+    sql: ${TABLE}."STATUS" ;;
+  }
+
+  dimension: status_details {
+    group_label: "Status"
+    type: string
+    sql: ${TABLE}."STATUS_DETAILS" ;;
+  }
+
+  dimension: sub_status {
+    group_label: "Status"
+    type: string
+    sql: ${TABLE}."SUB_STATUS" ;;
+  }
+
+  dimension: title {
+    group_label: "Prospect Details"
+    type: string
+    sql: ${TABLE}."TITLE" ;;
+  }
+
+  dimension: website {
+    group_label: "Company Details"
+    type: string
+    sql: ${TABLE}."WEBSITE" ;;
+  }
+
+  dimension: opportunity_type {
+    group_label: "Opportunity Details"
+    type: string
+    sql: ${TABLE}."OPPORTUNITY_TYPE" ;;
+  }
+
+  dimension: is_won {
+    group_label: "Opportunity Details"
+    type: string
+    sql: ${TABLE}."IS_WON" ;;
+  }
+
+  dimension: lost_reason {
+    group_label: "Opportunity Details"
+    type: string
+    sql: ${TABLE}."LOST_REASON" ;;
+  }
+
+  dimension: lost_sub_reason {
+    group_label: "Opportunity Details"
+    type: string
+    sql: ${TABLE}."LOST_SUB_REASON" ;;
+  }
+
+  dimension: opportunity_owner_id {
+    group_label: "Opportunity Owner Details"
+    type: string
+    sql: ${TABLE}."OPPORTUNITY_OWNER_ID" ;;
+  }
+
+  dimension: opportunity_owner_name {
+    group_label: "Opportunity Owner Details"
+    type: string
+    sql: ${TABLE}."OPPORTUNITY_OWNER_NAME" ;;
+  }
+
+  dimension: opportunity_owner_title {
+    group_label: "Opportunity Owner Details"
+    type: string
+    sql: ${TABLE}."OPPORTUNITY_OWNER_TITLE" ;;
+  }
+
+  dimension: opportunity_owner_country {
+    group_label: "Opportunity Owner Details"
+    type: string
+    sql: ${TABLE}."OPPORTUNITY_COUNTRY" ;;
+  }
+
+  dimension: opportunity_owner_segment {
+    group_label: "Opportunity Owner Details"
+    type: string
+    sql: ${TABLE}."OPPORTUNITY_OWNER_SEGMENT" ;;
+  }
+
+  dimension: opportunity_owner_team {
+    group_label: "Opportunity Owner Details"
+    type: string
+    sql: ${TABLE}."OPPORTUNITY_OWNER_TEAM" ;;
+  }
+
+  dimension: opportunity_owner_sales_lead {
+    group_label: "Opportunity Owner Details"
+    type: string
+    sql: ${TABLE}."OPPORTUNITY_SALES_LEAD" ;;
+  }
+
+  dimension: opportunity_sdr_owner_id {
+    group_label: "SDR Owner Details"
+    label: "SDR Owner ID"
+    type: string
+    sql: ${TABLE}."OPPORTUNITY_SDR_OWNER_ID" ;;
+  }
+
+  dimension: opportunity_sdr_owner_name {
+    group_label: "SDR Owner Details"
+    label: "SDR Owner Name"
+    type: string
+    sql: ${TABLE}."OPPORTUNITY_SDR_OWNER_NAME" ;;
+  }
+
+  dimension: opportunity_sdr_owner_title {
+    group_label: "SDR Owner Details"
+    label: "SDR Owner Title"
+    type: string
+    sql: ${TABLE}."OPPORTUNITY_SDR_OWNER_TITLE" ;;
+  }
+
+  dimension: opportunity_sdr_owner_country {
+    group_label: "SDR Owner Details"
+    label: "SDR Owner Country"
+    type: string
+    sql: ${TABLE}."OPPORTUNITY_SDR_COUNTRY" ;;
+  }
+
+  dimension: opportunity_sdr_owner_segment {
+    group_label: "SDR Owner Details"
+    label: "SDR Owner Country"
+    type: string
+    sql: ${TABLE}."OPPORTUNITY_SDR_OWNER_SEGMENT" ;;
+  }
+
+  dimension: opportunity_sdr_owner_team {
+    group_label: "SDR Owner Details"
+    label: "SDR Owner Team"
+    type: string
+    sql: ${TABLE}."OPPORTUNITY_SDR_OWNER_TEAM" ;;
+  }
+
+  dimension: opportunity_sdr_owner_sales_lead {
+    group_label: "SDR Owner Details"
+    label: "SDR Owner Sales Lead"
+    type: string
+    sql: ${TABLE}."OPPORTUNITY_SDR_SALES_LEAD" ;;
+  }
+
+
+  ################
+  #--TIMESTAMPS--#
+  ################
+
+  dimension_group: prospect_created {
+    view_label: "Milestones"
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."PROSPECT_CREATED_AT" ;;
+  }
+
+  dimension_group: lead_created {
+    view_label: "Milestones"
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."LEAD_CREATED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: contact_created {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."CONTACT_CREATED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
   dimension_group: marketing_engaged {
@@ -157,11 +359,21 @@ view: fact_prospects {
     sql: CAST(${TABLE}."MARKETING_QUALIFIED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
-  # dimension: name {
-  #   group_label: "Prospect Details"
-  #   type: string
-  #   sql: ${TABLE}."NAME" ;;
-  # }
+  dimension_group: sales_working {
+    view_label: "Milestones"
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."SALES_WORKING_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
 
   dimension_group: nurtured {
     view_label: "Milestones"
@@ -178,25 +390,7 @@ view: fact_prospects {
     sql: CAST(${TABLE}."NURTURED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
-  dimension: owner_id {
-    group_label: "IDs"
-    type: string
-    sql: ${TABLE}."OWNER_ID" ;;
-  }
-
-  dimension: partner_lead_source {
-    group_label: "Lead Source"
-    type: string
-    sql: ${TABLE}."PARTNER_LEAD_SOURCE" ;;
-  }
-
-  # dimension: phone {
-  #   group_label: "Prospect Details"
-  #   type: string
-  #   sql: ${TABLE}."PHONE" ;;
-  # }
-
-  dimension_group: prospect_created {
+  dimension_group: opportunity_created {
     view_label: "Milestones"
     type: time
     timeframes: [
@@ -208,16 +402,10 @@ view: fact_prospects {
       quarter,
       year
     ]
-    sql: ${TABLE}."PROSPECT_CREATED_AT" ;;
+    sql: CAST(${TABLE}."OPPORTUNITY_CREATED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
-  dimension: prospect_id {
-    group_label: "IDs"
-    type: string
-    sql: ${TABLE}."PROSPECT_ID" ;;
-  }
-
-  dimension_group: sales_working {
+  dimension_group: sales_qualified {
     view_label: "Milestones"
     type: time
     timeframes: [
@@ -229,38 +417,24 @@ view: fact_prospects {
       quarter,
       year
     ]
-    sql: CAST(${TABLE}."SALES_WORKING_AT" AS TIMESTAMP_NTZ) ;;
+    sql: CAST(${TABLE}."SALES_QUALIFIED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
-  dimension: status {
-    group_label: "Status"
-    type: string
-    sql: ${TABLE}."STATUS" ;;
+  dimension_group: closed_won {
+    view_label: "Milestones"
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."CLOSED_WON_AT" AS TIMESTAMP_NTZ) ;;
   }
 
-  dimension: status_details {
-    group_label: "Status"
-    type: string
-    sql: ${TABLE}."STATUS_DETAILS" ;;
-  }
-
-  dimension: sub_status {
-    group_label: "Status"
-    type: string
-    sql: ${TABLE}."SUB_STATUS" ;;
-  }
-
-  dimension: title {
-    group_label: "Prospect Details"
-    type: string
-    sql: ${TABLE}."TITLE" ;;
-  }
-
-  dimension: website {
-    group_label: "Company Details"
-    type: string
-    sql: ${TABLE}."WEBSITE" ;;
-  }
 
   ################
   #---MEASURES---#
@@ -330,6 +504,18 @@ view: fact_prospects {
     group_label: "Demos"
     type: sum
     sql: ${TABLE}."NUM_SCHEDULED_DEMOS" ;;
+  }
+
+  measure: num_expected_ic {
+    group_label: "Opportunity Expected Values"
+    type: sum
+    sql: ${TABLE}."NUM_EXPECTED_IC" ;;
+  }
+
+  measure: num_expected_EOR {
+    group_label: "Opportunity Expected Values"
+    type: sum
+    sql: ${TABLE}."NUM_EXPECTED_EOR" ;;
   }
 
   measure: created_to_mql {

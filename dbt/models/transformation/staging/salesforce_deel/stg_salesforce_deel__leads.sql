@@ -1,6 +1,6 @@
 {{ config(
     materialized = 'view',
-    schema = 'dbt_salesforce',
+    schema = 'salesforce_deel',
     tags = ['salesforce']
   )
 }}
@@ -39,11 +39,11 @@ select
     has_opted_out_of_email,
 
     -- Timestamps
-    created_date as created_at,
-    last_marketing_engagement_date_c as marketing_engaged_at,
+    created_date as lead_created_at,
+    last_marketing_engagement_date_c as marketing_engaged_date,
     mql_date_c as marketing_qualified_at,
     sales_working_date_c as sales_working_at,
-    first_demo_date_c as first_demo_at,
+    first_demo_date_c as first_demo_date,
     nurture_date_c as nurtured_at
 
 from {{ source('salesforce', 'lead') }}

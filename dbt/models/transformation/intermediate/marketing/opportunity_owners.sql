@@ -1,0 +1,51 @@
+{{ config(
+    schema = 'marketing',
+    materialized = 'incremental',
+    unique_key = 'opportunity_id',
+    tags = ["daily"],
+    full_refresh = false
+) }}
+
+with opportunities as (
+    select *
+    from {{ ref('stg_salesforce_deel__opportunities') }}
+
+    {% if is_incremental() %}
+    where opportunity_created_at > (select max(opportunity_created_at) from {{ this }})
+    {% endif %}
+),
+
+users as (
+    select *
+    from {{ ref('stg_salesforce_deel__users') }}
+)
+
+select
+    opportunities.opportunity_id,
+    opportunities.opportunity_created_at,
+    owners.user_id as opportunity_owner_id,
+    owners.name as opportunity_owner_name,
+    owners.title as opportunity_owner_title,
+    owners.country as opportunity_owner_country,
+    owners.region as opportunity_owner_region,
+    owners.sub_region as opportunity_owner_sub_region,
+    owners.segment as opportunity_owner_segment,
+    owners.team as opportunity_owner_team,
+    owners.sales_lead as opportunity_owner_sales_lead,
+    owners.manager as opportunity_owner_manager,
+    sdr_owners.user_id as opportunity_sdr_owner_id,
+    sdr_owners.name as opportunity_sdr_owner_name,
+    sdr_owners.title as opportunity_sdr_owner_title,
+    sdr_owners.country as opportunity_sdr_owner_country,
+    sdr_owners.region as opportunity_sdr_owner_region,
+    sdr_owners.sub_region as opportunity_sdr_owner_sub_region,
+    sdr_owners.segment as opportunity_sdr_owner_segment,
+    sdr_owners.team as opportunity_sdr_owner_team,
+    sdr_owners.sales_lead as opportunity_sdr_owner_sales_lead,
+    sdr_owners.manager as opportunity_manager
+
+from opportunities
+    left join users owners
+        on opportunities.opportunity_owner_id = owners.user_id
+    left join users sdr_owners
+        on opportunities.sdr_owner_email = sdr_owners.email

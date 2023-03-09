@@ -1,0 +1,134 @@
+version: 2
+
+models:
+
+    - name: stg_salesforce_deel__leads
+      description: |
+        Data Owner: Petter Premberg
+        
+        Leads from Salesforce
+  
+      columns:
+        - name: lead_id
+          description: | 
+            {{ doc("stg_salesforce_deel_leads__lead_id") }}
+
+        - name: converted_contact_id
+          description: | 
+            {{ doc("stg_salesforce_deel_leads__converted_contact_id") }}
+
+        - name: hubspot_id
+          description: | 
+            {{ doc("stg_salesforce_deel_leads__hubspot_id") }}
+
+        - name: owner_id
+          description: | 
+            {{ doc("stg_salesforce_deel_leads__owner_id") }}
+
+        - name: name
+          description: | 
+            {{ doc("stg_salesforce_deel_leads__name") }}
+
+        - name: email
+          description: | 
+            {{ doc("stg_salesforce_deel_leads__email") }}
+
+        - name: industry
+          description: | 
+            {{ doc("stg_salesforce_deel_leads__industry") }}
+
+        - name: title
+          description: | 
+            {{ doc("stg_salesforce_deel_leads__title") }}
+
+        - name: country_name
+          description: | 
+            {{ doc("stg_salesforce_deel_leads__country_name") }}
+
+        - name: company
+          description: | 
+            {{ doc("stg_salesforce_deel_leads__company") }}
+
+        - name: website
+          description: | 
+            {{ doc("stg_salesforce_deel_leads__website") }}
+
+        - name: phone
+          description: | 
+            {{ doc("stg_salesforce_deel_leads__phone") }}
+
+        - name: status
+          description: | 
+            {{ doc("stg_salesforce_deel_leads__status") }}
+
+        - name: lead_source
+          description: | 
+            {{ doc("stg_salesforce_deel_leads__lead_source") }}
+
+        - name: lead_source_detail
+          description: | 
+            {{ doc("stg_salesforce_deel_leads__lead_source_detail") }}
+
+        - name: partner_lead_source
+          description: | 
+            {{ doc("stg_salesforce_deel_leads__partner_lead_source") }}
+
+        - name: inbound_product_interest
+          description: | 
+            {{ doc("stg_salesforce_deel_leads__inbound_product_interest") }}
+
+        - name: sub_status
+          description: | 
+            {{ doc("stg_salesforce_deel_leads__sub_status") }}
+
+        - name: status_details
+          description: | 
+            {{ doc("stg_salesforce_deel_leads__status_details") }}
+
+        - name: company_size
+          description: | 
+            {{ doc("stg_salesforce_deel_leads__company_size") }}
+
+        - name: num_scheduled_demos
+          description: | 
+            {{ doc("stg_salesforce_deel_leads__num_scheduled_demos") }}
+
+        - name: num_completed_demos
+          description: | 
+            {{ doc("stg_salesforce_deel_leads__num_completed_demos") }}
+
+        - name: is_no_show
+          description: | 
+            {{ doc("stg_salesforce_deel_leads__is_no_show") }}
+
+        - name: is_do_not_contact
+          description: | 
+            {{ doc("stg_salesforce_deel_leads__is_do_not_contact") }}
+
+        - name: has_opted_out_of_email
+          description: | 
+            {{ doc("stg_salesforce_deel_leads__has_opted_out_of_email") }}
+
+        - name: lead_created_at
+          description: | 
+            {{ doc("stg_salesforce_deel_leads__lead_created_at") }}
+
+        - name: marketing_engaged_date
+          description: | 
+            {{ doc("stg_salesforce_deel_leads__marketing_engaged_date") }}
+
+        - name: marketing_qualified_at
+          description: | 
+            {{ doc("stg_salesforce_deel_leads__marketing_qualified_at") }}
+
+        - name: sales_working_at
+          description: | 
+            {{ doc("stg_salesforce_deel_leads__sales_working_at") }}
+
+        - name: first_demo_date
+          description: | 
+            {{ doc("stg_salesforce_deel_leads__first_demo_date") }}
+
+        - name: nurtured_at
+          description: | 
+            {{ doc("stg_salesforce_deel_leads__nurtured_at") }}

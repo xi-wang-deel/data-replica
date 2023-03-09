@@ -71,6 +71,16 @@ explore: outbound_leads {
 explore: fact_prospects {
   label: "Salesforce Prospects"
   hidden: yes
+  join: opportunity_owner_geo {
+    from: dim_country
+    relationship: many_to_one
+    sql_on: ${fact_prospects.opportunity_owner_country} = ${opportunity_owner_geo.alpha_2} ;;
+  }
+  join: sdr_owner_geo {
+    from: dim_country
+    relationship: many_to_one
+    sql_on: ${fact_prospects.opportunity_owner_country} = ${opportunity_owner_geo.alpha_2} ;;
+  }
 }
 
 explore: gtm_funnel_action_date {

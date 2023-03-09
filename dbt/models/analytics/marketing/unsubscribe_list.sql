@@ -54,15 +54,15 @@ union
 select
     email,
     'salesforce' as channel,
-    created_at::timestamp as unsubscribe_time -- we do not know when the user opted out, but using the time when lead was created
-from {{ ref('stg_salesforce_leads') }}
+    lead_created_at::timestamp as unsubscribe_time -- we do not know when the user opted out, but using the time when lead was created
+from {{ ref('stg_salesforce_deel__leads') }}
 where is_do_not_contact or has_opted_out_of_email
 union
 select
     email,
     'salesforce' as channel,
-    created_at::timestamp as unsubscribe_time -- we do not know when the user opted out, but using the contact when lead was created
-from {{ ref('stg_salesforce_contacts') }}
+    contact_created_at::timestamp as unsubscribe_time -- we do not know when the user opted out, but using the contact when lead was created
+from {{ ref('stg_salesforce_deel__contacts') }}
 where is_do_not_contact or has_opted_out_of_email
 )
 

@@ -1,0 +1,67 @@
+version: 2
+
+models:
+
+    - name: stg_salesforce_deel__opportunities
+      description: |
+        Data Owner: Petter Premberg
+      
+        Opportunities in Salesforce
+
+      columns:
+
+        - name: opportunity_id
+          description: | 
+            {{ doc("stg_salesforce_deel_opportunities__opportunity_id") }}
+
+        - name: opportunity_owner_id
+          description: | 
+            {{ doc("stg_salesforce_deel_opportunities__opportunity_owner_id") }}
+
+        - name: account_id
+          description: | 
+            {{ doc("stg_salesforce_deel_opportunities__account_id") }}
+
+        - name: sdr_owner_email
+          description: | 
+            {{ doc("stg_salesforce_deel_opportunities__sdr_owner_email") }}
+
+        - name: opportunity_type
+          description: | 
+            {{ doc("stg_salesforce_deel_opportunities__opportunity_type") }}
+
+        - name: stage_name
+          description: | 
+            {{ doc("stg_salesforce_deel_opportunities__stage_name") }} 
+
+        - name: is_won
+          description: | 
+            {{ doc("stg_salesforce_deel_opportunities__is_won") }}
+
+        - name: lost_reason
+          description: | 
+            {{ doc("stg_salesforce_deel_opportunities__lost_reason") }}
+
+        - name: lost_sub_reason
+          description: | 
+            {{ doc("stg_salesforce_deel_opportunities__lost_sub_reason") }} 
+
+        - name: num_expected_ic
+          description: | 
+            {{ doc("stg_salesforce_deel_opportunities__num_expected_ic") }} 
+
+        - name: num_expected_eor
+          description: | 
+            {{ doc("stg_salesforce_deel_opportunities__num_expected_eor") }} 
+
+        - name: opportunity_created_at
+          description: | 
+            {{ doc("stg_salesforce_deel_opportunities__opportunity_created_at") }} 
+
+        - name: sales_qualified_date
+          description: |
+            {{ doc("stg_salesforce_deel_opportunities__sales_qualified_date") }}
+
+        - name: opportunity_close_date
+          description: |
+            {{ doc("stg_salesforce_deel_opportunities__opportunity_close_date") }}

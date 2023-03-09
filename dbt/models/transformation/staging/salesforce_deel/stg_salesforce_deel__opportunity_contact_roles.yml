@@ -1,0 +1,35 @@
+version: 2
+
+models:
+
+    - name: stg_salesforce_deel__opportunity_contact_roles
+
+      description: |
+        Data Owner: Petter Premberg
+        
+        Table to tie contacts to opportunities, where there's more than one
+
+      columns:
+        - name: opportunity_id
+          description: | 
+            {{ doc("stg_salesforce_deel_opportunity_contact_roles__opportunity_id") }}
+
+        - name: contact_id
+          description: | 
+            {{ doc("stg_salesforce_deel_opportunity_contact_roles__contact_id") }}
+
+        - name: role
+          description: | 
+            {{ doc("stg_salesforce_deel_opportunity_contact_roles__role") }}
+
+        - name: is_primary
+          description: | 
+            {{ doc("stg_salesforce_deel_opportunity_contact_roles__is_primary") }}
+
+        - name: created_at
+          description: | 
+            {{ doc("stg_salesforce_deel_opportunity_contact_roles__created_at") }}
+
+        - name: last_modified_at
+          description: | 
+            {{ doc("stg_salesforce_deel_opportunity_contact_roles__last_modified_at") }}
