@@ -29,7 +29,6 @@ max_conversion_date as (
 rev_eor_revenues as ( -- only import revenue records for eor where related to management fee
     select *
     from {{ ref('rev_eor_revenues') }}
-    where has_management_line_item = true
 )
 
 select
@@ -46,6 +45,7 @@ select
     r.employee_email,
     r.eor_email,
     r.eor_name,
+    r.has_management_line_item,
     r.management_fee,
     r.management_fee_usd,
     r.eor_management_commission,

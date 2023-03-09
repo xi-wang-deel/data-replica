@@ -15,6 +15,7 @@ with eor_revenue_input as (
     from {{ ref('fact_eor_revenues') }} fr
     where
         fr.contract_id is not null
+        and fr.has_management_line_item = true
     group by 1,2
     order by 1,2
 ),
