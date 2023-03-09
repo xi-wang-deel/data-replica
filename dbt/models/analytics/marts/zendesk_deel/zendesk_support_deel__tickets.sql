@@ -414,6 +414,10 @@ select
                 iff(t.custom_agent_empathy_score = 'agent_csat_4',4,null),
                 iff(t.custom_agent_empathy_score = 'agent_csat_5',5,null)
             )::int as custom_agent_empathy_score,
+    cocsat.resolution_question1_seen,
+    cocsat.resolution_question1_answer,
+    cocsat.resolution_question2_seen,
+    cocsat.resolution_question2_answer,
     case
         when cocsat.csat_status is not null then 'Cohere'
         when coalesce(ss.agent_csat_score,sshrx.agent_csat_score) is not null then 'Simplesat'

@@ -44,38 +44,56 @@ aggregated_csat_events as (
         on e._session_id = b._session_id and e.channel = 'Chat'
         or e.session_id::string = b._session_id::string and e.channel = 'Email'
     group by 1, 2, 3, 4, 5, 6, 7, 8, 9, 10
+),
+
+resolution_events as (
+    select
+        coalesce(_session_id::string, session_id::string ) as _session_id,
+        max(iff(event_action = 'Message' and message_contents ilike '%fully resolved your issue%', true, null)) as resolution_question1_seen,
+        max(iff(event_action = 'Query' and message_contents ilike '%fully resolved your issue%', user_response, null)) as resolution_question1_answer,
+        max(iff(event_action = 'Message' and message_contents ilike '%We''re sorry to hear that. Would you like to chat with another agent?%', true, null)) as resolution_question2_seen,
+        max(iff(event_action = 'Query' and message_contents ilike '%We''re sorry to hear that. Would you like to chat with another agent?%', user_response, null)) as resolution_question2_answer
+
+    from
+         {{ ref('stg_heap_cohere_deel__chatbot_events') }}
+    group by 1
 )
 
 select
     -- IDs
-    _session_id,
-    zendesk_ticket_id,
+    ac._session_id,
+    ac.zendesk_ticket_id,
 
     -- Strings
-    channel,
-    enduser_profile_type,
-    csat_status,
-    agent_email,
-    csat_category,
-    csat_reason,
-    csat_followup_answer,
-    csat_other_feedback,
+    ac.channel,
+    ac.enduser_profile_type,
+    ac.csat_status,
+    ac.agent_email,
+    ac.csat_category,
+    ac.csat_reason,
+    ac.csat_followup_answer,
+    ac.csat_other_feedback,
+    re.resolution_question1_answer,
+    re.resolution_question2_answer,
 
     -- Numerics
-    csat_score,
+    ac.csat_score,
 
     -- Booleans
-
+    re.resolution_question1_seen,
+    re.resolution_question2_seen,
 
     -- Dates
 
 
     -- Timestamps
-    created_at
+    ac.created_at
 
 from
-    aggregated_csat_events
-qualify row_number() over(partition by zendesk_ticket_id order by created_at asc) = 1
+    aggregated_csat_events as ac
+left join resolution_events as re
+    on re._session_id = ac._session_id
+qualify row_number() over(partition by ac.zendesk_ticket_id order by ac.created_at asc) = 1
 
 
 

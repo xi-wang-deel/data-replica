@@ -33,6 +33,8 @@ select
     category as csat_category,
     response_value,
     root_cause,
+    message_contents,
+    user_response,
 
     -- Numerics
 
