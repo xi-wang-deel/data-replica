@@ -36,4 +36,9 @@ view: fincrime_duplicate_profiles {
     type: count
     drill_fields: []
   }
+
+  filter: profile_id_either {
+    type: number
+    sql: {% condition %} ${profile_id} {% endcondition %} OR {% condition %} ${duplicate_id} {% endcondition %} ;;
+  }
 }
