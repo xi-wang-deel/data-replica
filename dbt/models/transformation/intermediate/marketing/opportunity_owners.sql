@@ -2,7 +2,7 @@
     schema = 'marketing',
     materialized = 'incremental',
     unique_key = 'opportunity_id',
-    tags = ["daily"],
+    tags = ['salesforce'],
     full_refresh = false
 ) }}
 
