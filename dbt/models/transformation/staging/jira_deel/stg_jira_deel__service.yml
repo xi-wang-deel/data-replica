@@ -1,0 +1,24 @@
+version: 2
+
+models:
+
+  - name: stg_jira_deel__service
+    description: |
+      Data Owner:
+
+      DEV Owner:
+
+      This model is for storing the active records for the JIRA's service type table from Deel's instance.
+
+    columns:
+      - name: service_desk_id
+        description: |
+            {{ doc("jira_deel_service__service_desk_id") }}
+
+      - name: name
+        description: |
+            {{ doc("jira_deel_service__name") }}
+
+      - name: _fivetran_synced
+        description: |
+            {{ doc("jira_deel_service__fivetran_synced") }}

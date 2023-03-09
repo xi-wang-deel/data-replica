@@ -1,0 +1,40 @@
+version: 2
+
+models:
+
+  - name: stg_jira_deel__request_type
+    description: |
+      Data Owner:
+
+      DEV Owner:
+
+      This model is for storing the active records for the JIRA's request type table from Deel's instance.
+
+    columns:
+      - name: request_id
+        description: |
+            {{ doc("jira_deel_request_type__request_id") }}
+
+      - name: service_desk_id
+        description: |
+            {{ doc("jira_deel_request_type__service_desk_id") }}
+
+      - name: name
+        description: |
+            {{ doc("jira_deel_request_type__name") }}
+
+      - name: description
+        description: |
+            {{ doc("jira_deel_request_type__description") }}
+
+      - name: issue_type_id
+        description: |
+            {{ doc("jira_deel_request_type__issue_type_id") }}
+
+      - name: service_desk_id
+        description: |
+            {{ doc("jira_deel_request_type__project_id") }}
+
+      - name: _fivetran_synced
+        description: |
+            {{ doc("jira_deel_request_type__fivetran_synced") }}

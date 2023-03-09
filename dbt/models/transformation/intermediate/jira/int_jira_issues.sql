@@ -105,6 +105,16 @@ issue_type as (
     from {{ ref('stg_jira_deel__issue_type') }}
 ),
 
+request as (
+    select *
+    from {{ ref('stg_jira_deel__request') }}
+),
+
+request_type as (
+    select *
+    from {{ ref('stg_jira_deel__request_type') }}
+),
+
 user_group_array as (
     select
         u.id as user_id,
@@ -171,7 +181,8 @@ issues as (
             when datediff('day',created_at,current_date()) > 30 then ' 30 days +'
             else to_char(created_at,'yyyy-mm-dd')
         end as created_date_category,
-        uga_rep.user_groups as reporter_groups
+        uga_rep.user_groups as reporter_groups,
+        rt.name as form_name
 
     from -- noqa: PRS
         issue as ji
@@ -203,6 +214,10 @@ issues as (
             and gr3.group_name in ('Employee Experience', 'HR Experience')
         left join user_group_array as uga_rep
             on uga_rep.user_id = ji.reporter
+        left join request as req
+            on req.issue_id = ji.issue_id
+        left join request_type as rt
+            on rt.request_id = req.request_type_id
 ),
 
 bug_discovery as (
@@ -2150,6 +2165,43 @@ rr_final_risk_event_score as (
         and ifh.value is not null
 ),
 
+issue_onhold_on_other_team as (
+    select
+        ifh.issue_id,
+        fo.field_option_name as onhold_on_other_team
+    from
+        active_issue_field_history as ifh
+        left join field_option as fo
+            on fo.id = ifh.value
+    where ifh.field_id in ('customfield_11025')
+),
+
+issue_ever_onhold_on_3rd_party as (
+    select
+        ifh.issue_id,
+        true as was_ever_onhold_on_3rd_party
+    from
+        issue_field_history as ifh
+        left join field_option as fo
+            on fo.id::string = ifh.value::string
+    where ifh.field_id in ('customfield_11025')
+        and fo.field_option_name = '3rd Party'
+    group by 1
+),
+
+issue_ever_3rd_party_enquiry as (
+    select
+        ifh.issue_id,
+        true as was_ever_on_3rd_party_enquiry_status
+    from
+        issue_field_history as ifh
+        left join status as st
+            on st.id::string = ifh.value::string
+    where ifh.field_id = 'status'
+        and st.name = 'Enquiry'
+    group by 1
+),
+
 combine as (
     select
         ilsp.issue_id,
@@ -2177,6 +2229,7 @@ combine as (
         ilsp.issue_type,
         ilsp.created_date_category,
         ilsp.reporter_groups,
+        ilsp.form_name,
         bd.name as bug_discovered_on,
         case
             when ilsp.issue_type = 'Epic'
@@ -2409,7 +2462,10 @@ combine as (
         rrat.rr_actions_taken_to_remedy,
         rrdat.rr_describe_actions_taken,
         rrdpa.rr_describe_planned_actions,
-        free.rr_final_risk_event_score
+        free.rr_final_risk_event_score,
+        ohot.onhold_on_other_team,
+        ieoh.was_ever_onhold_on_3rd_party,
+        ieen.was_ever_on_3rd_party_enquiry_status
 
     from
         issues as ilsp
@@ -2661,6 +2717,12 @@ combine as (
                 on rrdpa.issue_id = ilsp.issue_id
         left join rr_final_risk_event_score as free
                 on free.issue_id = ilsp.issue_id
+        left join issue_onhold_on_other_team as ohot
+                on ohot.issue_id = ilsp.issue_id
+        left join issue_ever_onhold_on_3rd_party as ieoh
+                on ieoh.issue_id = ilsp.issue_id
+        left join issue_ever_3rd_party_enquiry as ieen
+                on ieen.issue_id = ilsp.issue_id
 )
 
 select
@@ -2681,6 +2743,7 @@ select
     reporter_name,
     reporter_email,
     reporter_groups,
+    form_name,
     lead_name,
     user_group_dev,
     priority,
@@ -2845,7 +2908,10 @@ select
     rr_actions_taken_to_remedy,
     rr_describe_actions_taken,
     rr_describe_planned_actions,
-    rr_final_risk_event_score
+    rr_final_risk_event_score,
+    onhold_on_other_team,
+    was_ever_onhold_on_3rd_party,
+    was_ever_on_3rd_party_enquiry_status
 
 from combine
 

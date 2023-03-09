@@ -127,6 +127,8 @@ sources:
       - name: priority
       - name: project
       - name: resolution
+      - name: request
+      - name: request_type
       - name: status
       - name: status_category
       - name: user
@@ -143,6 +145,7 @@ sources:
       - name: sla
       - name: version
       - name: issue_link
+      - name: service
 
   - name: zendesk_support
     database: RAW

@@ -145,6 +145,7 @@ select
     ji.assignee_email,
     ji.reporter_name,
     ji.reporter_groups,
+    ji.form_name,
     ji.lead_name,
     ji.user_group_dev,
     ji.priority,
@@ -329,6 +330,9 @@ select
     ji.rr_describe_actions_taken,
     ji.rr_describe_planned_actions,
     ji.rr_final_risk_event_score,
+    ji.onhold_on_other_team,
+    ji.was_ever_onhold_on_3rd_party,
+    ji.was_ever_on_3rd_party_enquiry_status,
     core_ops_slas.is_coreops_sla_response_breached,
     core_ops_slas.is_coreops_sla_resolution_breached,
     core_ops_slas.is_any_coreops_sla_breached
