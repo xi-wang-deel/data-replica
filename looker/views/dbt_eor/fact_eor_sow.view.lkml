@@ -981,6 +981,7 @@ view: fact_eor_sow {
       amendment_admin_link,
       eor_contract_id,
       country.country,
+      eor_contracts_base.employee_legal_name,
       eor.eor_name,
       eor_contracts_base.actual_start_date,
       status,

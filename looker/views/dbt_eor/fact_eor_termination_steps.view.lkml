@@ -1624,6 +1624,8 @@ view: fact_eor_termination_steps {
   set: detail {
     fields: [
       contract.admin_dash_link,
+      eor_terminations.offboarding_admin_link,
+      eor_contracts_base.employee_legal_name,
       eor_terminations.status,
       eor_terminations.termination_type,
       eor_termination_steps.step_0_request_data_reason,

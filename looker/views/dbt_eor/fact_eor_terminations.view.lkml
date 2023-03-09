@@ -151,6 +151,15 @@ view: fact_eor_terminations {
     sql: CAST(${TABLE}."UPDATED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
+  dimension: offboarding_admin_link {
+    type: string
+    sql: 'https://admin.deel.network/eor/termination/'||${termination_id} ;;
+    link: {
+      label: "Go to admin dashboard"
+      url: "{{ value }}"
+    }
+  }
+
 ############
 #---SETS---#
 ############
@@ -158,6 +167,7 @@ view: fact_eor_terminations {
   set: detail {
     fields: [
       contract.admin_dash_link,
+      offboarding_admin_link,
       eor_contracts_base.employee_legal_name,
       eor_contracts_base.employee_email,
       status,
