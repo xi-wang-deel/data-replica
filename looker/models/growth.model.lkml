@@ -7,6 +7,7 @@ include: "../views/dbt_postgres_rds/*.view.lkml"
 include: "../views/dbt_marketing/*.view.lkml"
 include: "../views/dbt_sales/*.view.lkml"
 include: "../views/dbt_revenue/*.view.lkml"
+include: "../views/dbt_revops/*.view.lkml"
 
 ################
 #---EXPLORES---#
@@ -68,18 +69,30 @@ explore: outbound_leads {
 
 }
 
-explore: fact_prospects {
+explore: fact_salesforce_opportunities {
+  label: "Salesforce Opportunities"
+  # hidden: yes
+  join: revops_new_logo_targets {
+    relationship: many_to_one
+    sql_on: ${fact_salesforce_opportunities.opportunity_created_month} = ${revops_new_logo_targets.target_month}
+      and ${fact_salesforce_opportunities.opportunity_owner_region} = ${revops_new_logo_targets.region}
+      and ${fact_salesforce_opportunities.opportunity_owner_sub_region} = ${revops_new_logo_targets.sub_region}
+      and ${fact_salesforce_opportunities.opportunity_owner_segment} = ${revops_new_logo_targets.segment};;
+  }
+}
+
+explore: fact_salesforce_prospects {
   label: "Salesforce Prospects"
   hidden: yes
   join: opportunity_owner_geo {
     from: dim_country
     relationship: many_to_one
-    sql_on: ${fact_prospects.opportunity_owner_country} = ${opportunity_owner_geo.alpha_2} ;;
+    sql_on: ${fact_salesforce_prospects.opportunity_owner_country} = ${opportunity_owner_geo.alpha_2} ;;
   }
   join: sdr_owner_geo {
     from: dim_country
     relationship: many_to_one
-    sql_on: ${fact_prospects.opportunity_owner_country} = ${opportunity_owner_geo.alpha_2} ;;
+    sql_on: ${fact_salesforce_prospects.opportunity_owner_country} = ${opportunity_owner_geo.alpha_2} ;;
   }
 }
 

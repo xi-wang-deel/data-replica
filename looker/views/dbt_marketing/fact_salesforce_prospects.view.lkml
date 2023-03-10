@@ -1,6 +1,6 @@
-view: fact_prospects {
+view: fact_salesforce_prospects {
   view_label: "Prospects"
-  sql_table_name: "DBT_MARKETING"."FACT_PROSPECTS"
+  sql_table_name: "DBT_MARKETING"."FACT_SALESFORCE_PROSPECTS"
     ;;
 
   dimension: company {
