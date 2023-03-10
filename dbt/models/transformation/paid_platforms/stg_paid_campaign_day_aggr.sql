@@ -141,6 +141,19 @@ with unioned as (
         sum(amount_usd) as amount_usd
     from {{ ref('stg_tiktok_ad_day_aggr') }}
     {{ dbt_utils.group_by(n=5) }}
+    union
+        select
+        day,
+        null as campaign_id,
+        campaign_name,
+        channel_group,
+        channel,
+        clicks,
+        impressions,
+        engagements,
+        conversions,
+        amount_usd
+    from {{ ref('stg_peoplemanagingpeople_campaign_day_aggr') }}
 )
 
 select
