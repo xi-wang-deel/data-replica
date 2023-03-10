@@ -18,6 +18,7 @@ with opportunities as (
 users as (
     select *
     from {{ ref('stg_salesforce_deel__users') }}
+    qualify row_number() over (partition by email order by user_last_modified_at desc) = 1
 )
 
 select

@@ -41,3 +41,11 @@ The lead of the user's current sales org
 {% docs stg_salesforce_deel_users__manager %}
 The user's current manager
 {% enddocs %}
+
+{% docs stg_salesforce_deel_users__user_created_at %}
+The time when the user was created
+{% enddocs %}
+
+{% docs stg_salesforce_deel_users__user_last_modified_at %}
+The time when the user was last modified (eg team / region changed)
+{% enddocs %}

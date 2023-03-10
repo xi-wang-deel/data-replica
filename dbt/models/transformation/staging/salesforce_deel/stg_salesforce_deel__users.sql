@@ -16,5 +16,7 @@ select
     segment_c as segment,
     team_c as team,
     sales_lead_c as sales_lead,
-    manager_c as manager
+    manager_c as manager,
+    created_date as user_created_at,
+    last_modified_date as user_last_modified_at
 from {{ source('salesforce','user') }}

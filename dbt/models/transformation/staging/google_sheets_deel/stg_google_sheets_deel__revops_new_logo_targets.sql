@@ -5,7 +5,7 @@
 ) }}
 
 select
-    to_date(month, 'dd/mm/yyyy') as target_month,
+    to_date(month, 'mm/dd/yyyy') as target_month,
     geography as region,
     region as sub_region,
     segment,

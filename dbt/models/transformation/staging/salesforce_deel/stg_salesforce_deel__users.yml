@@ -52,3 +52,11 @@ models:
         - name: manager
           description: | 
             {{ doc("stg_salesforce_deel_users__manager") }}
+
+        - name: created_at
+          description: | 
+            {{ doc("stg_salesforce_deel_users__user_created_at") }}
+
+        - name: last_modified_at
+          description: | 
+            {{ doc("stg_salesforce_deel_users__user_last_modified_at") }}
