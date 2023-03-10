@@ -1,0 +1,54 @@
+version: 2
+
+models:
+  - name: stg_deel_mobility__visa_types
+    description: |
+      Owner: Elijah Evans
+      Table storing Deel Mobility visa type data
+
+    columns:
+      - name: id
+        description: |
+          {{ doc("deel_mobility_visa_types__id") }}
+        tests:
+          - not_null
+
+      - name: country
+        description: |
+          {{ doc("deel_mobility_visa_types__country") }}
+
+      - name: name
+        description: |
+          {{ doc("deel_mobility_visa_types__name") }}
+
+      - name: visa_requirements
+        description: |
+          {{ doc("deel_mobility_visa_types__visa_requirements") }}
+
+      - name: salary_currency
+        description: |
+          {{ doc("deel_mobility_visa_types__salary_currency") }}
+
+      - name: salary_minimum
+        description: |
+          {{ doc("deel_mobility_visa_types__salary_minimum") }}
+
+      - name: minimum_timeline
+        description: |
+          {{ doc("deel_mobility_visa_types__minimum_timeline") }}
+
+      - name: maximum_timeline
+        description: |
+          {{ doc("deel_mobility_visa_types__maximum_timeline") }}
+
+      - name: is_sponsored_by_deel
+        description: |
+          {{ doc("deel_mobility_visa_types__visa_is_sponsored_by_deel") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_mobility_visa_types__salary_created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_mobility_visa_types__updated_at") }}

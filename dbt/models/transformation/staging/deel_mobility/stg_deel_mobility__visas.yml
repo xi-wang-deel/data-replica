@@ -1,0 +1,35 @@
+version: 2
+
+models:
+  - name: stg_deel_mobility__visas
+    description: |
+      Owner: Elijah Evans
+      Table storing Deel Mobility contract data
+
+    columns:
+      - name: id
+        description: |
+          {{ doc("deel_mobility_visas__id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: applicant_id
+        description: |
+          {{ doc("deel_mobility_visas__applicant_id") }}
+
+      - name: type_id
+        description: |
+          {{ doc("deel_mobility_visas__type_id") }}
+
+      - name: expiration_date
+        description: |
+          {{ doc("deel_mobility_visas__expiration_date") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_mobility_visas__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_mobility_visas__updated_at") }}

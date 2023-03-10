@@ -1,0 +1,34 @@
+version: 2
+
+models:
+  - name: stg_deel_mobility__agents
+    description: |
+      Owner: Elijah Evans
+      Table storing Deel Mobility agent data
+
+    columns:
+      - name: agent_id
+        description: |
+          {{ doc("deel_mobility_agents__agent_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: profile_id
+        description: |
+          {{ doc("deel_mobility_agents__profile_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: role
+        description: |
+          {{ doc("deel_mobility_agents__role") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_mobility_agents__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_mobility_agents__updated_at") }}

@@ -1,0 +1,51 @@
+version: 2
+
+snapshots:
+  - name: deel_mobility__work_authorization_verifications_snapshot
+    description: |
+      Data Owner: Elijah Evans
+
+      DEV Owner: Rushan Xhaja
+
+      This snapshot is for tracking historical logs from our deel_mobility.work_authorization_verifications data source in PostgreSQL.
+
+    columns:
+      - name: id
+        description: |
+          {{ doc("deel_mobility_work_authorization_verifications__id") }}
+        tests:
+          - unique:
+              where: "dbt_valid_to is null"
+          - not_null
+
+      - name: company_id
+        description: |
+          {{ doc("deel_mobility_work_authorization_verifications__company_id") }}
+
+      - name: agent_id
+        description: |
+          {{ doc("deel_mobility_work_authorization_verifications__agent_id") }}
+
+      - name: applicant_id
+        description: |
+          {{ doc("deel_mobility_work_authorization_verifications__applicant_id") }}
+
+      - name: customer_success_id
+        description: |
+          {{ doc("deel_mobility_work_authorization_verifications__customer_success_id") }}
+
+      - name: employee_experience_id
+        description: |
+          {{ doc("deel_mobility_work_authorization_verifications__employee_experience_id") }}
+
+      - name: status
+        description: |
+          {{ doc("deel_mobility_work_authorization_verifications__status") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_mobility_work_authorization_verifications__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_mobility_work_authorization_verifications__updated_at") }}

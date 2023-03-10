@@ -1,0 +1,16 @@
+version: 2
+
+models:
+  - name: stg_deel_mobility__visa_applications
+    description: |
+      Data Owner: Elijah Evans
+
+      Table storing an active snapshot of Deel Mobility visa application data
+
+    columns:
+      - name: id
+        description: |
+          {{ doc("deel_mobility_visa_applications__id") }}
+        tests:
+          - unique
+          - not_null

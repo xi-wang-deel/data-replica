@@ -1,0 +1,239 @@
+{% docs deel_mobility_agents__agent_id %}
+Mobility agent id
+{% enddocs %}
+
+{% docs deel_mobility_agents__profile_id %}
+Profile id for an agent, a foreign key to the profile model
+{% enddocs %}
+
+{% docs deel_mobility_agents__role %}
+Agent role
+{% enddocs %}
+
+{% docs deel_mobility_agents__created_at %}
+Timestamp when agent was created
+{% enddocs %}
+
+{% docs deel_mobility_agents__updated_at %}
+Timestamp when agent was updated
+{% enddocs %}
+
+
+{% docs deel_mobility_contracts__id %}
+Contract id
+{% enddocs %}
+
+{% docs deel_mobility_contracts__company_id %}
+Company id that created the contract, a foreign key to the company model
+{% enddocs %}
+
+{% docs deel_mobility_contracts__client_id %}
+{% enddocs %}
+
+{% docs deel_mobility_contracts__applicant_id %}
+Visa applicant id for who has a working contract, a foreign key to the visa applicant model
+{% enddocs %}
+
+{% docs deel_mobility_contracts__contract_oid %}
+Contract id, external key to the deel "contract.oid"
+{% enddocs %}
+
+{% docs deel_mobility_contracts__job_title %}
+Job title for the contract
+{% enddocs %}
+
+{% docs deel_mobility_contracts__job_description %}
+Job description for the contract
+{% enddocs %}
+
+{% docs deel_mobility_contracts__currency %}
+Currency to use for this contract
+{% enddocs %}
+
+{% docs deel_mobility_contracts__work_country %}
+Expected work country for the contract
+{% enddocs %}
+
+{% docs deel_mobility_contracts__salary %}
+Expected salary for the contract
+{% enddocs %}
+
+{% docs deel_mobility_contracts__start_date %}
+Expected working start date
+{% enddocs %}
+
+{% docs deel_mobility_contracts__created_at %}
+Timestamp when contract was created
+{% enddocs %}
+
+{% docs deel_mobility_contracts__updated_at %}
+Timestamp when contract was updated
+{% enddocs %}
+
+
+
+{% docs deel_mobility_profiles__id %}
+Profile id, primary key for table
+{% enddocs %}
+
+{% docs deel_mobility_profiles__profile_id %}
+Profile id, external key to the deel "profile"
+{% enddocs %}
+
+{% docs deel_mobility_profiles__user_id %}
+User id, external key to the deel "Users"
+{% enddocs %}
+
+{% docs deel_mobility_profiles__full_name %}
+Profile full name
+{% enddocs %}
+
+{% docs deel_mobility_profiles__first_name %}
+Profile full name
+{% enddocs %}
+
+{% docs deel_mobility_profiles__last_name %}
+Profile last name
+{% enddocs %}
+
+{% docs deel_mobility_profiles__type %}
+Profile user type
+{% enddocs %}
+
+{% docs deel_mobility_profiles__email %}
+Profile email
+{% enddocs %}
+
+{% docs deel_mobility_profiles__created_at %}
+Timestamp when profile was created
+{% enddocs %}
+
+{% docs deel_mobility_profiles__updated_at %}
+Timestamp when profile was updated
+{% enddocs %}
+
+
+
+
+
+{% docs deel_mobility_visa_applicants__id %}
+Visa applicant id
+{% enddocs %}
+
+{% docs deel_mobility_visa_applicants__profile_id %}
+Profile id, external key to the deel "profile"
+{% enddocs %}
+
+{% docs deel_mobility_visa_applicants__highest_education_level %}
+Visa applicant highest education level
+{% enddocs %}
+
+{% docs deel_mobility_visa_applicants__residence_country %}
+Visa applicant residence country
+{% enddocs %}
+
+{% docs deel_mobility_visa_applicants__nationality %}
+Visa applicant nationality
+{% enddocs %}
+
+{% docs deel_mobility_visa_applicants__linked_in_url %}
+Visa applicant linkedIn Url
+{% enddocs %}
+
+{% docs deel_mobility_visa_applicants__dependents %}
+Visa applicant dependants that will need a visa
+{% enddocs %}
+
+{% docs deel_mobility_visa_applicants__birth_date %}
+Visa applicant birth date
+{% enddocs %}
+
+{% docs deel_mobility_visa_applicants__citizenship %}
+Visa applicant citizenship
+{% enddocs %}
+
+{% docs deel_mobility_visa_applicants__additional_details %}
+Visa applicant additional details, includes highest education level and note
+{% enddocs %}
+
+{% docs deel_mobility_visa_applicants__created_at %}
+Timestamp when visa applicant was created
+{% enddocs %}
+
+{% docs deel_mobility_visa_applicants__updated_at %}
+Timestamp when visa applicant was updated
+{% enddocs %}
+
+
+
+
+
+{% docs deel_mobility_visas__id %}
+Visa id
+{% enddocs %}
+
+{% docs deel_mobility_visas__applicant_id %}
+Visa applicant id that received the visa, a foreign key to the visa applicant model
+{% enddocs %}
+
+{% docs deel_mobility_visas__type_id %}
+Visa type id, a foreign key to the visa type model
+{% enddocs %}
+
+{% docs deel_mobility_visas__expiration_date %}
+Visa expiration date
+{% enddocs %}
+
+{% docs deel_mobility_visas__created_at %}
+Timestamp when visa was created
+{% enddocs %}
+
+{% docs deel_mobility_visas__updated_at %}
+Timestamp when visa was updated
+{% enddocs %}
+
+
+
+{% docs deel_mobility_visa_types__id %}
+Visa type id
+{% enddocs %}
+
+{% docs deel_mobility_visa_types__country %}
+Visa type country
+{% enddocs %}
+
+{% docs deel_mobility_visa_types__name %}
+Visa type name
+{% enddocs %}
+
+{% docs deel_mobility_visa_types__visa_requirements %}
+Visa requirements and fees: specific visa requirements
+{% enddocs %}
+
+{% docs deel_mobility_visa_types__salary_currency %}
+Visa requirements and fees: salary currency for requirement
+{% enddocs %}
+
+{% docs deel_mobility_visa_types__salary_minimum %}
+Visa requirements and fees: minimum salary allowed for visa type
+{% enddocs %}
+
+{% docs deel_mobility_visa_types__maximum_timeline %}
+Visa requirements and fees: maximum timeline for visa completion
+{% enddocs %}
+
+{% docs deel_mobility_visa_types__minimum_timeline %}
+Visa requirements and fees: minimum timeline for visa completion
+{% enddocs %}
+
+{% docs deel_mobility_visa_types__visa_is_sponsored_by_deel %}
+Whether or not the visa type is supported by deel
+{% enddocs %}
+
+{% docs deel_mobility_visa_types__salary_created_at %}
+Timestamp when visa type was created
+{% enddocs %}
+
+{% docs deel_mobility_visa_types__updated_at %}
+Timestamp when visa type was updated
+{% enddocs %}
