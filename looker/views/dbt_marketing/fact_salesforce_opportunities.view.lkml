@@ -151,14 +151,18 @@ view: fact_salesforce_opportunities {
     sql: ${TABLE}."STAGE_NAME" ;;
   }
 
+  ################
+  #---MEASURES---#
+  ################
+
   measure: num_opportunities {
     type: count
-    drill_fields: [opportunity_owner_name, stage_name, opportunity_sdr_owner_name]
+    drill_fields: [drill_set*]
   }
 
   measure: num_closed_opportunities {
     type: count
-    drill_fields: [opportunity_owner_name, stage_name, opportunity_sdr_owner_name]
+    drill_fields: [drill_set*]
     filters: {
       field: opportunity_close_date
       value: "-NULL"
@@ -167,8 +171,13 @@ view: fact_salesforce_opportunities {
 
   measure: num_closed_won_opportunities {
     type: count
-    drill_fields: [opportunity_owner_name, stage_name, opportunity_sdr_owner_name]
+    drill_fields: [drill_set*]
     filters: [opportunity_close_date: "-NULL",
               is_won: "Yes"]
+  }
+
+
+  set: drill_set {
+    fields: [opportunity_owner_name, stage_name, opportunity_sdr_owner_name]
   }
 }

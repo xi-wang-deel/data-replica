@@ -506,6 +506,30 @@ view: fact_salesforce_prospects {
     sql: ${TABLE}."NUM_SCHEDULED_DEMOS" ;;
   }
 
+  measure: num_converted_to_opp {
+    type: count
+    filters: [
+      opportunity_created_date: "-NULL"
+    ]
+    drill_fields: [drill_set*]
+  }
+
+  measure: num_sales_qualified {
+    type: count
+    filters: [
+      sales_qualified_date: "-NULL"
+    ]
+    drill_fields: [drill_set*]
+  }
+
+  measure: num_closed_won {
+    type: count
+    filters: [
+      closed_won_date: "-NULL"
+    ]
+    drill_fields: [drill_set*]
+  }
+
   measure: num_expected_ic {
     group_label: "Opportunity Expected Values"
     type: sum
@@ -517,6 +541,8 @@ view: fact_salesforce_prospects {
     type: sum
     sql: ${TABLE}."NUM_EXPECTED_EOR" ;;
   }
+
+    # Ratios
 
   measure: created_to_mql {
     label: "% Created to MQL"
@@ -553,6 +579,24 @@ view: fact_salesforce_prospects {
     value_format_name: percent_1
     drill_fields: [drill_set*]
   }
+
+  measure: demo_completed_to_sqo {
+    label: "% Demo Completed to SQO"
+    group_label: "Ratios"
+    type: number
+    sql: 1.0 * ${num_sales_qualified} / nullif(${num_demo_completed}, 0) ;;
+    value_format_name: percent_1
+    drill_fields: [drill_set*]
+  }
+
+  measure: sqo_to_closed_won {
+    label: "% Demo Completed to SQO"
+    group_label: "Ratios"
+    type: number
+    sql: 1.0 * ${num_closed_won} / nullif(${num_sales_qualified}, 0) ;;
+    value_format_name: percent_1
+    drill_fields: [drill_set*]
+    }
 
   set: drill_set {
     fields: [
