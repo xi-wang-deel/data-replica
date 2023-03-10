@@ -92,6 +92,11 @@ view: fact_heap_events {
     sql: ${TABLE}."PARAMETER_SELECTED_COVERAGE" ;;
   }
 
+  dimension: parameter_proposed_offer {
+    type: string
+    sql: ${TABLE}."PARAMETER_PROPOSED_OFFER" ;;
+  }
+
   dimension: parameter_type_of_worker {
     type: string
     sql: ${TABLE}."PARAMETER_TYPE_OF_WORKER" ;;

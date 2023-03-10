@@ -91,7 +91,8 @@ select
     contract_id as parameter_contract_id,
     contract_oid as parameter_contract_oid,
     selected_coverage as parameter_selected_coverage,
-    type_of_worker as parameter_type_of_worker
+    type_of_worker as parameter_type_of_worker,
+    proposed_offer as parameter_proposed_offer
 
 from
     {{ source('heap', 'interaction') }}

@@ -31,6 +31,7 @@ final as (
         e.parameter_event_product,
         e.parameter_event_action,
         e.parameter_work_email,
+        e.parameter_proposed_offer,
         e.parameter_selected_coverage,
         e.parameter_type_of_worker,
         e.parameter_contract_type,
