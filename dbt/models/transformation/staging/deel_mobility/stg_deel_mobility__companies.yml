@@ -8,16 +8,26 @@ models:
 
     columns:
       - name: company_id
+        description: |
+          {{ doc("deel_mobility_companies_company_id") }}
         tests:
           - unique
           - not_null
 
       - name: organization_id
+        description: |
+           {{ doc("deel_mobility_companies_organization_id") }}
         tests:
           - not_null
 
       - name: company_name
+        description: |
+           {{ doc("deel_mobility_companies_company_name") }}
 
       - name: created_at
+        description: |
+           {{ doc("deel_mobility_companies_created_at") }}  
 
       - name: updated_at
+        description: |
+          {{ doc("deel_mobility_companies_updated_at") }}

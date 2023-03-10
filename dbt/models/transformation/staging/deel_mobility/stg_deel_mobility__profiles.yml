@@ -4,7 +4,7 @@ models:
   - name: stg_deel_mobility__profiles
     description: |
       Owner: Elijah Evans
-      Table storing Deel Mobility profile data
+      Contains shared user information, such as first and last name, email, image url, etc. for all user types
 
     columns:
       - name: id
