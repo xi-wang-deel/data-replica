@@ -259,4 +259,11 @@ view: fact_hourly_report {
     sql:  ${total} ;;
     drill_fields: [filename]
   }
+
+  measure: sum_total_usd {
+    type: sum
+    value_format: "0.00,,\" M\""
+    sql:  ${total_usd} ;;
+    drill_fields: [filename]
+  }
 }

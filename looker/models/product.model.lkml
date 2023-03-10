@@ -69,6 +69,13 @@ explore: fact_external_api_logs {
     sql_on: ${fact_external_api_logs.resource_id} = ${fact_contracts.contract_oid}
         and ${fact_external_api_logs.resource} = 'contracts';;
   }
+
+  join: fact_hourly_report {
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${fact_external_api_logs.resource_id} = ${fact_hourly_report.hourly_report_id}
+      and ${fact_external_api_logs.resource} = 'timesheets';;
+  }
 }
 
 explore: integrations {

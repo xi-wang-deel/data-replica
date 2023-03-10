@@ -6,6 +6,11 @@ view: +fact_external_api_logs {
     sql: ${organization_id} ;;
   }
 
+  measure: resource_count {
+    type: count_distinct
+    sql: ${resource_id} ;;
+  }
+
   measure: sum_off_cycle_payment_amount{
     type: sum
     sql: ${resource_amount};;
