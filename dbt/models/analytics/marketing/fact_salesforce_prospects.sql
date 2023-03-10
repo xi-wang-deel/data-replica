@@ -27,7 +27,7 @@ opportunities as (
 
 opportunity_owners as (
     select *
-    from {{ ref('opportunity_owners') }}
+    from {{ ref('salesforce_opportunity_owners') }}
     ),
 
 contact_opportunity as (

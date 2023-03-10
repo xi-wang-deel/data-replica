@@ -659,7 +659,7 @@ models:
             - unique
             - not_null
 
-    - name: fact_prospects
+    - name: fact_salesforce_prospects
       description: |
         Data Owner: Petter Premberg
 
@@ -838,3 +838,36 @@ models:
 
         - name: lead_source_type
           description: Inbound / Outbound / Referral based on first part of lead_source, Other if none of those applies
+
+    - name: fact_salesforce_opportunities
+      description: |
+        Data Owner: Petter Premberg
+
+        This model holds info about opportunities created in Salesforce. Note: Opportunity owner and SDR owner fields 
+        are based on the creation time of the opportunity. Those fields are described by the names,
+        not documented specifically here
+
+      columns:
+        - name: opportunity_id
+          description: | 
+            {{ doc("stg_salesforce_deel_opportunities__opportunity_id") }}
+
+        - name: opportunity_owner_id
+          description: |
+            {{ doc("stg_salesforce_deel_opportunities__opportunity_owner_id") }}
+
+        - name: account_id
+          description: |
+            {{ doc("stg_salesforce_deel_opportunities__account_id") }}
+
+        - name: opportunity_close_date
+          description: |
+            {{ doc("stg_salesforce_deel_opportunities__opportunity_close_date") }}
+
+        - name: opportunity_is_won
+          description: |
+            {{ doc("stg_salesforce_deel_opportunities__is_won") }}
+
+        - name: stage_name
+          description: |
+            {{ doc("stg_salesforce_deel_opportunities__stage_name") }}
