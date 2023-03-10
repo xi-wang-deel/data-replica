@@ -2684,7 +2684,7 @@ view: tickets{
     label: " CSAT Overall Response Rate"
     value_format: "0.00\%"
     type: number
-    sql:${csat_cohere_repsonse_rate}/nullif(${csat_resolved_question_answer_offered}-${csat_reconnect_question_answer_yes},0) * 100 ;;
+    sql:${csat_cohere_replied}/nullif(${csat_resolved_question_answer_offered}-${csat_reconnect_question_answer_yes},0) * 100 ;;
     drill_fields: [score_detail*]
     description: "CSAT Cohere Response Rate / ( CSAT Resolved Question Total Offered - CSAT Reconnect answered 'Yes') * 100"
   }
