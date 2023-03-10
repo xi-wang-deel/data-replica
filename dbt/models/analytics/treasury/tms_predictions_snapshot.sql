@@ -9,9 +9,10 @@
 ) }}
 
 select
-    current_month as month,
+    month,
+    start_date,
     contract_id,
-    {{ dbt_utils.surrogate_key(['contract_id', 'month']) }} as primary_key,
+    {{ dbt_utils.surrogate_key(['contract_id', 'start_date']) }} as primary_key,
     contract_oid,
     employment_country,
     currency,
