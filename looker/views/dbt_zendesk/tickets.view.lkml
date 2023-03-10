@@ -824,16 +824,23 @@ view: tickets{
     description: "Enterprise only. The ID of the ticket form to render for the ticket"
   }
 
+ #dimension: ticket_link {
+ #  hidden: no
+ #  type: string
+ #  sql: ${TABLE}.ticket_id ;;
+ #  html: <img src="http://www.google.com/s2/favicons?domain=www.zendesk.com" height=16 width=16> {{ value }} ;;
+ #  link: {
+ #    label: "Zendesk Ticket"
+ #    url: "https://letsdeel.zendesk.com/agent/tickets/{{ value }}"
+ #    icon_url: "https://d1eipm3vz40hy0.cloudfront.net/images/logos/zendesk-favicon.ico"
+ #  }
+ #}
+
+
   dimension: ticket_link {
-    hidden: no
     type: string
-    sql: ${TABLE}.ticket_id ;;
-    html: <img src="http://www.google.com/s2/favicons?domain=www.zendesk.com" height=16 width=16> {{ value }} ;;
-    link: {
-      label: "Zendesk Ticket"
-      url: "https://letsdeel.zendesk.com/agent/tickets/{{ value }}"
-      icon_url: "https://d1eipm3vz40hy0.cloudfront.net/images/logos/zendesk-favicon.ico"
-    }
+    sql: ${TABLE}.ticket_id  ;;
+    html: <a href="https://letsdeel.zendesk.com/agent/tickets/{{ value }}" target="_blank"><img src="https://d1eipm3vz40hy0.cloudfront.net/images/logos/zendesk-favicon.ico" height=16 width=16> {{ value }}</a> ;;
   }
 
   dimension: type {
@@ -2481,37 +2488,37 @@ view: tickets{
   }
 
   dimension: agent_csat_score {
-    group_label: "CX dimensions"
+    group_label: "CX CSAT"
     type: number
     sql: ${TABLE}.custom_agent_csat_score ;;
   }
 
   dimension: csat_source {
-    group_label: "CX dimensions"
+    group_label: "CX CSAT"
     type: string
     sql: ${TABLE}.csat_source ;;
   }
 
   dimension: cohere_csat_status {
-    group_label: "CX dimensions"
+    group_label: "CX CSAT"
     type: string
     sql: ${TABLE}.cohere_csat_status ;;
   }
 
   dimension: cohere_channel {
-    group_label: "CX dimensions"
+    group_label: "CX CSAT"
     type: string
     sql: ${TABLE}.cohere_channel ;;
   }
 
   dimension: cohere_enduser_profile_type {
-    group_label: "CX dimensions"
+    group_label: "CX CSAT"
     type: string
     sql: ${TABLE}.cohere_enduser_profile_type ;;
   }
 
   dimension: agent_csat_score_categories {
-    group_label: "CX dimensions"
+    group_label: "CX CSAT"
     type: number
     sql: case
             when ${TABLE}.custom_agent_csat_score in ('1','2') then 'Negative'
@@ -2521,80 +2528,211 @@ view: tickets{
   }
 
   dimension: deel_cs_csat_score {
-    group_label: "CX dimensions"
+    group_label: "CX CSAT"
     type: number
     sql: ${TABLE}.custom_deel_cs_csat_score ;;
   }
 
-
-
   dimension: csat_reason {
-    group_label: "CX dimensions"
+    group_label: "CX CSAT"
     type: string
     sql: ${TABLE}.custom_csat_reason ;;
   }
 
   dimension: agent_empathy_score {
-    group_label: "CX dimensions"
+    group_label: "CX CSAT"
     type: number
     sql: ${TABLE}.custom_agent_empathy_score ;;
   }
 
   dimension: agent_resolution {
-    group_label: "CX dimensions"
+    group_label: "CX CSAT"
     type: string
     sql: ${TABLE}.custom_agent_resolution ;;
   }
 
   dimension: csat_other_feedback {
-    group_label: "CX dimensions"
+    group_label: "CX CSAT"
     type: string
     sql: ${TABLE}.custom_other_feedback ;;
   }
 
   dimension: agent_csat_followup {
-    group_label: "CX dimensions"
+    group_label: "CX CSAT"
     type: string
     sql: ${TABLE}.custom_agent_csat_followup ;;
   }
 
+  dimension: csat_resolved_question_seen {
+    group_label: "CX CSAT"
+    hidden: yes
+    type: yesno
+    sql: ${TABLE}.resolution_question1_seen ;;
+    description: "Flags if the enduser sees the question Has the agent fully resolved your issue?"
+  }
+
+  dimension: csat_resolved_question_answer {
+    group_label: "CX CSAT"
+    type: string
+    sql: ${TABLE}.resolution_question1_answer ;;
+    description: "Answer if the enduser sees the question Has the agent fully resolved your issue?"
+  }
+
+  dimension: csat_reconnect_question_seen {
+    group_label: "CX CSAT"
+    hidden: yes
+    type: yesno
+    sql: ${TABLE}.resolution_question2_seen ;;
+    description: "Flags if the enduser sees the question We're sorry to hear that. Would you like to chat with another agent?"
+  }
+
+  dimension: csat_reconnect_question_answer {
+    group_label: "CX CSAT"
+    type: string
+    sql: ${TABLE}.resolution_question2_answer ;;
+    description: "Answer if the enduser sees the question We're sorry to hear that. Would you like to chat with another agent?"
+  }
+
+  measure: csat_resolved_question_answer_yes {
+    group_label: "CX CSAT"
+    type: count
+    filters: [csat_resolved_question_answer: "Yes"]
+    drill_fields: [score_detail*]
+  }
+
+  measure: csat_resolved_question_answer_no {
+    group_label: "CX CSAT"
+    type: count
+    filters: [csat_resolved_question_answer: "No"]
+    drill_fields: [score_detail*]
+  }
+
+  measure: csat_resolved_question_answer_offered {
+    group_label: "CX CSAT"
+    type: count
+    filters: [csat_resolved_question_seen: "Yes"]
+    drill_fields: [score_detail*]
+  }
+
+  measure: csat_resolved_rate {
+    group_label: "CX CSAT"
+    label: " CSAT Resolved Rate"
+    value_format: "0.00\%"
+    type: number
+    sql:(${csat_resolved_question_answer_yes}+${csat_resolved_question_answer_no})/nullif(${csat_resolved_question_answer_offered},0) * 100 ;;
+    drill_fields: [score_detail*]
+    description: "Answered / Total Offered"
+  }
+
+  measure: csat_reconnect_question_answer_yes {
+    group_label: "CX CSAT"
+    type: count
+    filters: [csat_reconnect_question_answer: "Yes"]
+    drill_fields: [score_detail*]
+  }
+
+  measure: csat_reconnect_question_answer_no {
+    group_label: "CX CSAT"
+    type: count
+    filters: [csat_reconnect_question_answer: "No"]
+    drill_fields: [score_detail*]
+  }
+
+  measure: csat_reconnect_question_answer_offered {
+    group_label: "CX CSAT"
+    type: count
+    filters: [csat_reconnect_question_seen: "Yes"]
+    drill_fields: [score_detail*]
+  }
+
+  measure: csat_reconnect_rate {
+    group_label: "CX CSAT"
+    label: " CSAT reconnect Rate"
+    value_format: "0.00\%"
+    type: number
+    sql:(${csat_reconnect_question_answer_yes}+${csat_reconnect_question_answer_no})/nullif(${csat_reconnect_question_answer_offered},0) * 100 ;;
+    drill_fields: [score_detail*]
+    description: "Answered / Total Offered"
+  }
+
+  measure: csat_cohere_offered {
+    group_label: "CX CSAT"
+    type: count
+    filters: [cohere_csat_status: "Offered"]
+    drill_fields: [score_detail*]
+  }
+
+  measure: csat_cohere_replied {
+    group_label: "CX CSAT"
+    type: count
+    filters: [cohere_csat_status: "Replied"]
+    drill_fields: [score_detail*]
+  }
+
+  measure: csat_cohere_repsonse_rate {
+    group_label: "CX CSAT"
+    label: "CSAT Cohere Response Rate"
+    value_format: "0.00\%"
+    type: number
+    sql:(${csat_cohere_replied})/nullif(${csat_cohere_replied}+ ${csat_cohere_offered},0) * 100 ;;
+    drill_fields: [score_detail*]
+    description: "Answered / Total Offered"
+  }
+
+  measure: csat_overall_response_rate {
+    group_label: "CX CSAT"
+    label: " CSAT reconnect Rate"
+    value_format: "0.00\%"
+    type: number
+    sql:(${csat_cohere_repsonse_rate})/(nullif(${csat_resolved_question_answer_offered}-${csat_reconnect_question_answer_yes},0) * 100 ;;
+    drill_fields: [score_detail*]
+    description: "CSAT Cohere Response Rate / ( CSAT Resolved Question Total Offered - CSAT Recconect answered 'Yes') * 100"
+  }
+
   dimension: agent_owning_csat {
-    group_label: "CX dimensions"
+    group_label: "CX CSAT"
     type: string
     sql: ${TABLE}.custom_agent_owning_csat ;;
   }
 
   dimension: csat_agent_team_lead {
+    group_label: "CX CSAT"
     type: string
     sql: ${TABLE}.csat_agent_team_lead ;;
   }
 
   dimension: csat_agent_pod {
+    group_label: "CX CSAT"
     type: string
     sql: ${TABLE}.csat_agent_pod ;;
   }
 
   dimension: csat_agent_age {
+    group_label: "CX CSAT"
     type: string
     sql: ${TABLE}.csat_agent_age ;;
   }
 
   dimension_group: csat_agent_cohort {
+    group_label: "CX CSAT"
     type: time
     sql: ${TABLE}.csat_agent_cohort ;;
   }
 
   dimension_group: csat_cohort_starting_flag {
+    group_label: "CX CSAT"
     type: time
     sql: ${TABLE}.csat_cohort_starting_flag ;;
   }
 
   dimension: csat_agent_cohort_flag_created {
+    group_label: "CX CSAT"
     type: yesno
     sql: ${TABLE}.csat_agent_cohort_flag ;;
   }
 
   dimension_group: csat_cohort_week_number {
+    group_label: "CX CSAT"
     type: duration
     intervals: [week]
     sql_start: ${csat_cohort_starting_flag_raw};;
@@ -2603,6 +2741,7 @@ view: tickets{
   }
 
   dimension: csat_agent_cohort_flag_solved {
+    group_label: "CX CSAT"
     type: yesno
     sql:  ${TABLE}.csat_cohort_starting_flag > ${tickets_history_fact.solved_raw};;
   }
@@ -2758,31 +2897,37 @@ view: tickets{
   }
 
   dimension: escalator_team_lead {
+    group_label: "CX dimensions"
     type: string
     sql: ${TABLE}.escalator_team_lead ;;
   }
 
   dimension: escalator_pod {
+    group_label: "CX dimensions"
     type: string
     sql: ${TABLE}.escalator_pod ;;
   }
 
   dimension: escalator_age {
+    group_label: "CX dimensions"
     type: string
     sql: ${TABLE}.escalator_age ;;
   }
 
   dimension_group: escalator_cohort {
+    group_label: "CX dimensions"
     type: time
     sql: ${TABLE}.escalator_cohort ;;
   }
 
   dimension_group: escalator_cohort_starting_flag {
+    group_label: "CX dimensions"
     type: time
     sql: ${TABLE}.escalator_cohort_starting_flag ;;
   }
 
   dimension_group: escalator_cohort_week_number {
+    group_label: "CX dimensions"
     type: duration
     intervals: [week]
     sql_start: ${escalator_cohort_starting_flag_raw};;
@@ -2791,6 +2936,7 @@ view: tickets{
   }
 
   dimension: escalator_cohort_flag {
+    group_label: "CX dimensions"
     type: yesno
     sql: ${TABLE}.escalator_cohort_flag ;;
   }
@@ -5379,7 +5525,7 @@ view: tickets{
   }
 
   set: score_detail {
-    fields: [ticket_link , created_date, status, csat_source, cohere_channel, via_channel, subject, assignee.name, agent_csat_score, csat_reason, agent_csat_followup, csat_other_feedback ]
+    fields: [ticket_link , created_date, status, csat_source, cohere_channel, via_channel, subject, assignee.name, agent_csat_score, csat_reason, agent_csat_followup, csat_other_feedback, csat_resolved_question_answer, csat_reconnect_question_answer ]
   }
 
   set: response_detail {

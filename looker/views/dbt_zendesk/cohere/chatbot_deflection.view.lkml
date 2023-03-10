@@ -7,6 +7,13 @@ view: chatbot_deflection {
       sql: ${TABLE}._session_id ;;
     }
 
+  dimension: cohere_session_id {
+    type: string
+    sql: ${TABLE}._session_id  ;;
+    html: <a href="http://app.cohere.io/chats/{{ value }}" target="_blank"><img src="https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://www.cohere.ai" height=16 width=16> {{ value }}</a> ;;
+    label: "Cohere Session ID"
+  }
+
     dimension_group: created {
       type: time
       datatype: timestamp
@@ -129,7 +136,7 @@ view: chatbot_deflection {
   # ----- Sets of fields for drilling ------
   set: detail {
     fields: [
-      session_id,
+      cohere_session_id,
       created_date,
       enduser_profile_type,
       enduser_email,
