@@ -344,6 +344,14 @@ models:
         description: |
           {{ doc("vitally_accounts_history__sf_csm_email") }}
 
+      - name: financial_poc_full_name
+        description: |
+          {{ doc("vitally_accounts_history__financial_poc_full_name") }}
+
+      - name: financial_poc_email
+        description: |
+          {{ doc("vitally_accounts_history__financial_poc_email") }}          
+
       - name: last_saas_revenue_date
         description: |
           {{ doc("vitally_accounts_history__last_saas_revenue_date") }}

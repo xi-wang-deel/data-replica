@@ -212,6 +212,8 @@ select
        po.csm_id as sf_csm_id,
        po.csm as sf_csm,
        po.csm_email as sf_csm_email,
+       po.financial_poc_full_name,
+       po.financial_poc_email,
 
        -- CHURN
        po.last_saas_revenue_date,

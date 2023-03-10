@@ -72,6 +72,8 @@ select
     replace(replace(coalesce(org.extracted_legal_company_name, org.name), ',', ''), '.', '') as legal_company_name_clean,
     org.extracted_domain as domain,
     org.type,
+    org.financial_poc_full_name,
+    org.financial_poc_email,
     aopt.netx_description,
     aopt.netx_type,
     aopt.netx_status,

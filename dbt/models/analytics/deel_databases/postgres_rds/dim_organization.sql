@@ -309,6 +309,8 @@ select distinct
     vmup.poc_last_name,
     vmup.poc_email,
     vmup.poc_phone_number,
+    bo.financial_poc_full_name,
+    bo.financial_poc_email,
     chi.last_saas_revenue_date,
     case
         when chi.last_saas_revenue_date is null then null

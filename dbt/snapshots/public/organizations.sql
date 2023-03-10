@@ -17,6 +17,8 @@ select
     extracteddomain as extracted_domain,
     type,
     extractedname as extracted_name,
+    financial_poc_full_name,
+    financial_poc_email,
     canskipdeposit as can_skip_deposit,
     earlyinvoiceprocessing as has_early_invoice_processing,
     ea_redlining_allowed as is_ea_redlining_allowed,

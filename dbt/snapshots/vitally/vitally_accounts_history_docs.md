@@ -87,6 +87,14 @@ CSM name.
 CSM email.
 {% enddocs %}
 
+{% docs vitally_accounts_history__financial_poc_full_name %}
+Name of the financial point of contact for the organization. Pulled from admin / deel_public.organizations table.
+{% enddocs %}
+
+{% docs vitally_accounts_history__financial_poc_email %}
+Email of the financial point of contact for the organization. Pulled from admin / deel_public.organizations table.
+{% enddocs %}
+
 {% docs vitally_accounts_history__last_saas_revenue_date %}
 Most recent timestamp of SaaS revenue recorded in the revenue tables.
 * Notes:
