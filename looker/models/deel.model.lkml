@@ -13,6 +13,7 @@ include: "../views/dbt_revenue/*.view.lkml"
 include: "../views/dbt_sales/*.view.lkml"
 include: "../views/dbt_treasury/*.view.lkml"
 include: "../views/dbt_treasury/*/*.view.lkml"
+include: "../views/dbt_admin/*.view.lkml"
 #include: "../views/dbt_zendesk/*.view.lkml"
 
 ################
@@ -933,6 +934,10 @@ explore: organization {
     sql_on: ${organization.id} = ${dim_organization_profiles.organization_id} ;;
   }
 
+}
+
+explore: fact_dbt_model_executions {
+  hidden: yes
 }
 
 # VALUE FORMATS
