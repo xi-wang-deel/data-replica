@@ -1,0 +1,46 @@
+-- deel_mobility_work_authorization_verifications.sql
+
+{{
+  config(
+    materialized = 'table',
+    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
+    schema = 'mobility',
+    unique_key = 'id',
+    tags = ['hourly']
+  )
+}}
+
+with final as (
+    select
+        wav.id,
+        pa.profile_id as applicant_profile_id,
+        c.organization_id,
+        a.profile_id as agent_profile_id,
+        wav.employee_experience_id,
+        wav.customer_success_id,
+        pa.full_name as applicant_full_name,
+        pa.type as applicant_profile_type,
+        ap.residence_country as applicant_residence_country,
+        ap.nationality as applicant_nationality,
+        c.company_name,
+        wav.status,
+        wav.created_at,
+        wav.updated_at
+    from
+        {{ ref("stg_deel_mobility__work_authorization_verifications") }} as wav
+        left join
+            {{ ref("stg_deel_mobility__visa_applicants") }} as ap
+                on ap.id = wav.applicant_id
+        left join
+            {{ ref("stg_deel_mobility__companies") }} as c
+                on c.company_id = wav.company_id
+        left join
+            {{ ref("stg_deel_mobility__agents") }} as a
+                on a.agent_id = wav.agent_id
+        left join
+            {{ ref("stg_deel_mobility__profiles") }} as pa
+                on pa.id = ap.profile_id
+)
+
+select *
+from final
