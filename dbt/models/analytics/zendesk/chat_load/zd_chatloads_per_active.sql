@@ -69,7 +69,9 @@ active_contracts as (
         sum(count_total_contracts_active) as count_total_contracts_active,
         sum(count_contractor_contracts_active) as count_contractor_contracts_active,
         sum(count_eor_contracts_active) as count_eor_contracts_active,
-        sum(count_active_shielded_contracts) as count_shielded_contracts_active
+        sum(count_active_shielded_contracts) as count_shielded_contracts_active,
+        sum(count_total_contracts_active_w_work_visa) as count_total_contracts_active_w_work_visa,
+        sum(count_eor_contracts_active_w_work_visa) as count_eor_contracts_active_w_work_visa
     from {{ ref('fact_client_activity') }}
     where is_month_last_day_or_now = 1
     group by 1
@@ -142,6 +144,8 @@ select
     a.count_eor_contracts_active,
     a.count_contractor_contracts_active,
     a.count_shielded_contracts_active,
+    a.count_total_contracts_active_w_work_visa,
+    a.count_eor_contracts_active_w_work_visa,
     c.total_active_clients,
     d.total_active_contractors,
     e.payments_oshd_tickets,
