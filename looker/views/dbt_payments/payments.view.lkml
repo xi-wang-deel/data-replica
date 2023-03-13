@@ -22,20 +22,6 @@ view: payments {
     sql: ${TABLE}."TRANSACTION_ID" ;;
   }
 
-  dimension_group: created {
-    type: time
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: CAST(${TABLE}."CREATED_AT" AS TIMESTAMP_NTZ) ;;
-  }
-
   dimension: currency {
     type: string
     sql: ${TABLE}."CURRENCY" ;;
@@ -113,6 +99,48 @@ view: payments {
     sql: ${TABLE}."TO_CURRENCY_AMOUNT" ;;
   }
 
+  dimension_group: first_succeeded {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."FIRST_SUCCEEDED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: first_failed {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."FIRST_FAILED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: created {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."CREATED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
   dimension_group: updated {
     type: time
     timeframes: [
@@ -148,6 +176,8 @@ view: payments {
     END ;;
   }
 
+  ####### MEASURES ##########
+
   measure: count {
     type: count
     drill_fields: [client_ref, currency, amount]
@@ -180,5 +210,47 @@ view: payments {
     precision: 2
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
     sql: ${settlement_amount};;
+  }
+
+  measure: avg_minutes_to_process {
+    group_label: "Processing Time"
+    type:  average
+    precision: 2
+    sql: timestampdiff('minute', ${created_time}, least(coalesce(${first_succeeded_time}, ${first_failed_time})) ) ;;
+  }
+
+  measure: median_minutes_to_process {
+    group_label: "Processing Time"
+    type:  median
+    precision: 2
+    sql: timestampdiff('minute', ${created_time}, least(coalesce(${first_succeeded_time}, ${first_failed_time})) ) ;;
+  }
+
+  measure: avg_minutes_to_succeeded {
+    group_label: "Processing Time"
+    type:  average
+    precision: 2
+    sql: timestampdiff('minute', ${created_time}, ${first_succeeded_time} ) ;;
+  }
+
+  measure: median_minutes_to_succeeded {
+    group_label: "Processing Time"
+    type:  median
+    precision: 2
+    sql: timestampdiff('minute', ${created_time}, ${first_succeeded_time} ) ;;
+  }
+
+  measure: avg_minutes_to_failed {
+    group_label: "Processing Time"
+    type:  average
+    precision: 2
+    sql: timestampdiff('minute', ${created_time}, ${first_failed_time} ) ;;
+  }
+
+  measure: median_minutes_to_failed {
+    group_label: "Processing Time"
+    type:  median
+    precision: 2
+    sql: timestampdiff('minute', ${created_time}, ${first_failed_time} ) ;;
   }
 }
