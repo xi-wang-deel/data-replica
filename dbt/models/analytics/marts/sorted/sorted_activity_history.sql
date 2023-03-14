@@ -1,0 +1,53 @@
+{{
+  config(
+    materialized = 'table',
+    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
+    schema = 'stripe_sorted',
+    tags = ['sorted','hourly']
+  )
+}}
+
+with date_base as (
+
+    select
+        date,
+        case
+            when d.date = last_day(d.date) and date_trunc('month', d.date) != date_trunc('month', current_date()) then 1
+            when d.date = current_date() then 1
+            else 0
+        end as is_month_last_day_or_now
+
+    from {{ ref('dim_date') }} as d
+
+    -- excluding future dates
+    where d.date <= current_date()
+
+),
+
+final as (
+
+    select
+        db.date,
+        db.is_month_last_day_or_now,
+        sh.*
+
+    from date_base as db
+    left join {{ ref('int_stripe_sorted_subscription_history') }} as sh
+
+        -- counting as active if the dim_date falls within the span when the subscription was active
+        on db.date between date(sh.created_at) and coalesce(date(sh.canceled_at), current_date())
+
+        -- filtering for only the active logs of subscription history
+        and sh.is_record_active = 'TRUE'
+
+        -- excluding trial periods
+        and (sh.trial_started_at is null and sh.trial_ended_at is null)
+
+)
+
+select *
+from final
+
+-- order by date
+order by
+    1 desc

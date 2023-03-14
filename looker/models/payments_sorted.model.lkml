@@ -45,3 +45,7 @@ explore: sorted_subscription_history {
     sql_on: ${sorted_invoice.payment_intent_id} = ${sorted_payment_intent.payment_intent_id} ;;
   }
 }
+
+explore: sorted_activity_history {
+  label: "Sorted Activity History"
+  }

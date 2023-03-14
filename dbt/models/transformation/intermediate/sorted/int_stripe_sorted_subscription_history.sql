@@ -40,7 +40,11 @@ select
     sh.created_at,
     sh.current_period_end,
     sh.current_period_start,
-    sh.ended_at
+    sh.ended_at,
+    sh.trial_started_at,
+    sh.trial_ended_at,
+    sh.valid_from,
+    sh.valid_to
 
     -- Semi-structured data
 
