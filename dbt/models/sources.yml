@@ -351,3 +351,9 @@ sources:
     tables:
       - name: models
       - name: model_executions
+
+  - name: raw_information_schema
+    database: RAW
+    schema: INFORMATION_SCHEMA
+    tables:
+      - name: tables
