@@ -16,8 +16,8 @@ with final as (
         pa.profile_id as applicant_profile_id,
         c.organization_id,
         a.profile_id as agent_profile_id,
-        wav.employee_experience_id,
-        wav.customer_success_id,
+        ee.profile_id as employee_experience_profile_id,
+        csm.profile_id as customer_success_profile_id,
         pa.full_name as applicant_full_name,
         pa.type as applicant_profile_type,
         ap.residence_country as applicant_residence_country,
@@ -40,6 +40,12 @@ with final as (
         left join
             {{ ref("stg_deel_mobility__profiles") }} as pa
                 on pa.id = ap.profile_id
+        left join
+            {{ ref("stg_deel_mobility__profiles") }} as csm
+                on csm.id = wav.customer_success_id
+        left join
+            {{ ref("stg_deel_mobility__profiles") }} as ee
+                on ee.id = wav.employee_experience_id
 )
 
 select *
