@@ -178,8 +178,8 @@ view: zd_tickets_analysis {
 
   dimension: root_cause {
     type: string
-    sql: ${TABLE}."ROOT_CAUSE" ;;
-    description: "Full root cause (concatenating all 4 levels)"
+    sql: replace(replace(${TABLE}."ROOT_CAUSE", '__', ' > '), '_', ' ') ;;
+    description: "Ticket root cause"
   }
 
   dimension: root_cause_domain {
