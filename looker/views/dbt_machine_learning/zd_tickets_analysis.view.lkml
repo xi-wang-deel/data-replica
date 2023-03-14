@@ -180,6 +180,10 @@ view: zd_tickets_analysis {
     type: string
     sql: replace(replace(${TABLE}."ROOT_CAUSE", '__', ' > '), '_', ' ') ;;
     description: "Ticket root cause"
+    link: {
+      label: "Explore root cause"
+      url: "/explore/machine_learning/zd_tickets_analysis?fields=zd_tickets_analysis.ticket_full_details*&f[zd_tickets_analysis.root_cause]={{ value }}"
+    }
   }
 
   dimension: root_cause_domain {
@@ -513,8 +517,7 @@ view: zd_tickets_analysis {
   # Expanded ticket info
   set: ticket_full_details {
     fields: [ticket_id, created_at_raw, status, resolution_time_hours, via_channel, domain,
-             root_cause_domain, root_cause_depth_1, root_cause_depth_2, root_cause_depth_3,
-             side_ticket, side_conversation,
+             root_cause, side_ticket, side_conversation,
              submitter_email, submitter_profile_type, submitter_country,
              subject, keywords, extract, problem_statement, description]
   }
