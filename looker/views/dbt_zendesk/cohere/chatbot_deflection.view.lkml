@@ -14,6 +14,24 @@ view: chatbot_deflection {
     label: "Cohere Session ID"
   }
 
+  dimension: zendesk_ticket_id {
+    type: number
+    hidden: yes
+    sql: ${TABLE}.zendesk_ticket_id ;;
+  }
+
+  dimension: zendesk_ticket_link {
+    hidden: no
+    type: string
+    sql: ${TABLE}.zendesk_ticket_id ;;
+    html: <img src="http://www.google.com/s2/favicons?domain=www.zendesk.com" height=16 width=16> {{ value }} ;;
+    link: {
+      label: "Zendesk Ticket"
+      url: "https://letsdeel.zendesk.com/agent/tickets/{{ value }}"
+      icon_url: "https://d1eipm3vz40hy0.cloudfront.net/images/logos/zendesk-favicon.ico"
+    }
+  }
+
     dimension_group: created {
       type: time
       datatype: timestamp
@@ -66,71 +84,218 @@ view: chatbot_deflection {
     }
 
     dimension: is_deflected {
+      label: "Is Self-Served? (Cohere Logic)"
       type: yesno
       sql: ${TABLE}.is_deflected ;;
     }
 
-    dimension: zendesk_ticket_id {
-      type: number
-      hidden: yes
-      sql: ${TABLE}.zendesk_ticket_id ;;
-    }
-
-  dimension: zendesk_ticket_link {
-    hidden: no
-    type: string
-    sql: ${TABLE}.zendesk_ticket_id ;;
-    html: <img src="http://www.google.com/s2/favicons?domain=www.zendesk.com" height=16 width=16> {{ value }} ;;
-    link: {
-      label: "Zendesk Ticket"
-      url: "https://letsdeel.zendesk.com/agent/tickets/{{ value }}"
-      icon_url: "https://d1eipm3vz40hy0.cloudfront.net/images/logos/zendesk-favicon.ico"
-    }
+  dimension: is_session_included {
+    hidden:yes
+    type: yesno
+    sql: ${TABLE}.is_session_included ;;
+    description: "Filter to exclude session not considered in Cohere's Logic"
   }
 
-  ################ MEASURES ####################
+  dimension: is_self_served {
+    label: "Is Self-Served? (Deel Logic)"
+    group_label: "Deel Custom"
+    type: yesno
+    sql: ${TABLE}.is_deel_custom_self_served ;;
+    description: "Sessions deflected where lastWorkflowName contains '__' OR lastWorkflowName = 'Positive review'"
+  }
+
+  dimension: is_neglected {
+    group_label: "Deel Custom"
+    type: yesno
+    sql: ${TABLE}.is_deel_custom_neglected ;;
+    description: "Sessions where the chat is abandoned at the point of being shown a drop down selection - lastWorkflowname = workflow without '__' in the name"
+  }
+
+  dimension: is_not_started {
+    group_label: "Deel Custom"
+    type: yesno
+    sql: ${TABLE}.is_deel_custom_not_started ;;
+    description: "Sessions where the chat is abandoned and lastWorkflowname is in ('Greetings', 'Salutations')"
+  }
+
+  dimension: is_unmatched {
+    group_label: "Deel Custom"
+    type: yesno
+    sql: ${TABLE}.is_deel_custom_unmatched ;;
+    description: "Sessions where the chatbot fails to recognise or match the query - where lastWorkflowName in ('KB Lookup', 'Need detail', 'Unknown Question')"
+  }
+
+  dimension: is_contact_an_agent {
+    group_label: "Deel Custom"
+    type: yesno
+    sql: ${TABLE}.is_deel_custom_contact_an_agent ;;
+    description: "Sessions where lastWorkflowName in ('Contact Agent', 'Phone Support')"
+  }
+
+  ################ MEASURES COHERE Logic ####################
 
   measure: count_deflected {
-    label: "Count Deflected"
+    label: "Count Self-Served Cohere"
+    group_label: "Cohere Logic"
     type: count_distinct
-    filters: {
-      field: is_deflected
-      value: "Yes"
-    }
+    filters: [is_deflected: "Yes", is_session_included: "Yes"]
     sql: ${session_id};;
     drill_fields: [detail*]
-    description: "Count chatbot interactions that were self served"
+    description: "Count chatbot sessions that were self-served (Cohere Logic)"
   }
 
   measure: count_not_deflected {
-    label: "Count Not Deflected"
+    label: "Count not Self-Served Cohere"
+    group_label: "Cohere Logic"
     type: count_distinct
-    filters: {
-      field: is_deflected
-      value: "No"
-    }
+    filters: [is_deflected: "No", is_session_included: "Yes"]
     sql: ${session_id};;
     drill_fields: [detail*]
-    description: "Count chatbot interactions that finished in an agent interaction"
+    description: "Count chatbot sessions that ended in an agent interaction (Cohere Logic)"
   }
 
   measure: count {
-    label: "Count"
+    label: "Count Sessions (Cohere Logic)"
+    group_label: "Cohere Logic"
      type: count
+     filters: [is_session_included: "Yes"]
      drill_fields: [detail*]
    }
 
   measure: deflection_rate {
-    label: "Deflection Rate"
+    label: "Self-Served Rate (Cohere Logic)"
+    group_label: "Cohere Logic"
     type: number
     value_format: "0.00\%"
     sql: ${count_deflected} /nullif(${count},0) * 100 ;;
     drill_fields: [detail*]
-    description: "Chatbot Self Served Over Total Interactions"
+    description: "Chatbot Self-Served / Total Interactions (Cohere Logic)"
+  }
+
+################ MEASURES DEEL Logic ###################
+
+  measure: count_deel {
+    label: "Count Sessions (Deel Logic)"
+    group_label: "Deel Logic"
+    type: count
+    drill_fields: [detail_deel*]
+  }
+
+  measure: count_deflected_deel {
+    label: "Count Self-Served Deel"
+    group_label: "Deel Logic"
+    type: count_distinct
+    filters: [is_self_served: "Yes"]
+    sql: ${session_id};;
+    drill_fields: [detail_deel*]
+    description: "Count chatbot interactions that were self served (Deel Logic)"
+  }
+
+  measure: count_not_deflected_deel {
+    label: "Count Not Self-Served Deel"
+    group_label: "Deel Logic"
+    type: count_distinct
+    filters: [is_self_served: "No"]
+    sql: ${session_id};;
+    drill_fields: [detail_deel*]
+    description: "Count chatbot interactions that finished in an agent interaction (Deel Logic)"
+  }
+
+  measure: deflection_rate_deel {
+    label: "Self-Served Rate (Deel Logic)"
+    group_label: "Deel Logic"
+    type: number
+    value_format: "0.00\%"
+    sql: ${count_deflected_deel} /nullif(${count_deel},0) * 100 ;;
+    drill_fields: [detail_deel*]
+    description: "Chatbot Self Served Over Total Interactions (Deel Logic)"
+  }
+
+  measure: count_neglected {
+    label: "Count Neglected"
+    group_label: "Deel Logic"
+    type: count
+    filters: [is_neglected: "Yes"]
+    drill_fields: [detail_deel*]
+  }
+
+  measure: neglected_rate {
+    label: "Neglected Rate"
+    group_label: "Deel Logic"
+    type: number
+    value_format: "0.00\%"
+    sql: ${count_neglected} /nullif(${count_deel},0) * 100 ;;
+    drill_fields: [detail_deel*]
+    description: "Count lastWorkflowname = workflow without '__' in the name / Total Sessions"
+  }
+
+  measure: count_not_started {
+    label: "Count Not Started"
+    group_label: "Deel Logic"
+    type: count
+    filters: [is_not_started: "Yes"]
+    drill_fields: [detail_deel*]
+  }
+
+  measure: not_started_rate {
+    label: "Not Started Rate"
+    group_label: "Deel Logic"
+    type: number
+    value_format: "0.00\%"
+    sql: ${count_not_started} /nullif(${count_deel},0) * 100 ;;
+    drill_fields: [detail_deel*]
+    description: "Count lastWorkflowName in ('Greetings', 'Salutations') / Total Sessions"
+  }
+
+  measure: count_unmatched {
+    label: "Count Unmatched"
+    group_label: "Deel Logic"
+    type: count
+    filters: [is_unmatched: "Yes"]
+    drill_fields: [detail_deel*]
+  }
+
+  measure: unmatched_rate {
+    label: "Unmatched Rate"
+    group_label: "Deel Logic"
+    type: number
+    value_format: "0.00\%"
+    sql: ${count_unmatched} /nullif(${count_deel},0) * 100 ;;
+    drill_fields: [detail_deel*]
+    description: "Count lastWorkflowName in ('KB Lookup', 'Need detail', 'Unknown Question') / Total Sessions"
+  }
+
+  measure: count_contact_an_agent {
+    label: "Count Unmatched"
+    group_label: "Deel Logic"
+    type: count
+    filters: [is_contact_an_agent: "Yes"]
+    drill_fields: [detail_deel*]
+  }
+
+  measure: contact_an_agent_rate {
+    label: "Contact an Agent Rate"
+    group_label: "Deel Logic"
+    type: number
+    value_format: "0.00\%"
+    sql: ${count_contact_an_agent} /nullif(${count_deel},0) * 100 ;;
+    drill_fields: [detail_deel*]
+    description: "Count lastWorkflowName = 'Contact Agent' / Total Sessions"
+  }
+
+  measure: effective_self_served_rate {
+    label: "Effective Self-Served Rate"
+    group_label: "Deel Logic"
+    type: number
+    value_format: "0.00\%"
+    sql: ${deflection_rate_deel} /nullif((${contact_an_agent_rate}+${deflection_rate_deel}),0) * 100 ;;
+    drill_fields: [detail_deel*]
+    description: " Self Served / (Contact an Agent Rate + Self-Served Rate)"
   }
 
 
-#######################
+
+################ SETS ###################
 
 
   # ----- Sets of fields for drilling ------
@@ -144,6 +309,20 @@ view: chatbot_deflection {
       root_cause,
       domain,
       is_deflected,
+      zendesk_ticket_link
+    ]
+  }
+
+  set: detail_deel {
+    fields: [
+      cohere_session_id,
+      created_date,
+      enduser_profile_type,
+      enduser_email,
+      workflow_name,
+      root_cause,
+      domain,
+      is_self_served,
       zendesk_ticket_link
     ]
   }
