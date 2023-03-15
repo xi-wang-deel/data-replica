@@ -73,6 +73,20 @@ view: client_activity {
     hidden: yes
   }
 
+  dimension: count_gp_contracts_active {
+    type: number
+    sql: ${TABLE}."COUNT_GP_CONTRACTS_ACTIVE" ;;
+    description: "Active GP contracts on a given day."
+    hidden: yes
+  }
+
+  dimension: count_direct_employee_contracts_active {
+    type: number
+    sql: ${TABLE}."COUNT_DIRECT_EMPLOYEE_CONTRACTS_ACTIVE" ;;
+    description: "Active HR Direct Employee contracts on a given day."
+    hidden: yes
+  }
+
   dimension: count_eor_contracts_active_w_work_visa {
     type: number
     sql: ${TABLE}."COUNT_EOR_CONTRACTS_ACTIVE_W_WORK_VISA" ;;
@@ -284,6 +298,22 @@ view: client_activity {
     sql: ${count_eor_contracts_active} ;;
     drill_fields: [day_date, client_id, client.name,organization.company_name]
     description: "Active EOR contracts on a given day."
+  }
+
+  measure: active_gp_contracts {
+    type: sum
+    precision: 2
+    sql: ${count_gp_contracts_active} ;;
+    drill_fields: [day_date, client_id, client.name,organization.company_name]
+    description: "Active GP contracts on a given day."
+  }
+
+  measure: active_direct_employee_contracts {
+    type: sum
+    precision: 2
+    sql: ${count_direct_employee_contracts_active} ;;
+    drill_fields: [day_date, client_id, client.name,organization.company_name]
+    description: "Active HR Direct Employee contracts on a given day."
   }
 
   measure: active_eor_contracts_w_work_visa {

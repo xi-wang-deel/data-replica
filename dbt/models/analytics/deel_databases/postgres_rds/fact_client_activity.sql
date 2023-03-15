@@ -16,6 +16,8 @@ with active_client_contracts as (
         sum(case when c.contract_type not in ('employee', 'eor', 'shield_msa', 'global_payroll') then 1 else 0 end) as count_contractor_contracts_active,
         count(distinct c.contractor_profile_id) as count_unique_contracts_active,
         sum(case when c.contract_type = 'eor' then 1 else 0 end) as count_eor_contracts_active,
+        sum(case when c.contract_type = 'global_payroll' then 1 else 0 end) as count_gp_contracts_active,
+        sum(case when c.contract_type = 'hris_direct_employee' then 1 else 0 end) as count_direct_employee_contracts_active,
         sum(case when c.contract_type = 'eor' and ec.exclusivity_end > current_date() then 1 else 0 end) as count_exclusive_eor_contracts_active,
         sum(case when c.contract_type = 'eor' 
             and (ec.exclusivity_end < current_date() or ec.exclusivity_end is null)
