@@ -201,6 +201,8 @@ first_full_outer as (
         coalesce(acc.count_unique_contracts_active, 0) as count_unique_contracts_active,
 
         coalesce(acc.count_eor_contracts_active, 0) as count_eor_contracts_active,
+        coalesce(acc.count_gp_contracts_active, 0) as count_gp_contracts_active,
+        coalesce(acc.count_direct_employee_contracts_active, 0) as count_direct_employee_contracts_active,
         coalesce(acc.count_deel_eor_contracts_active, 0) as count_deel_eor_contracts_active,
         coalesce(acc.count_partner_eor_contracts_active, 0) as count_partner_eor_contracts_active,
         coalesce(acc.count_affiliate_eor_contracts_active, 0) as count_affiliate_eor_contracts_active,
@@ -249,6 +251,8 @@ select
     ffo.count_affiliate_eor_contracts_active,
     ffo.count_free_eor_contracts_active,
     ffo.count_contractor_contracts_active,
+    ffo.count_direct_employee_contracts_active,
+    ffo.count_gp_contracts_active,
     ffo.count_unique_contracts_active,
     ffo.count_exclusive_eor_contracts_active,
     ffo.count_nonexclusive_eor_contracts_active,
