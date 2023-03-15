@@ -1,0 +1,23 @@
+version: 2
+
+models:
+
+    - name: stg_salesforce_deel__accounts
+      description:  |
+        Data Owner: Petter Premberg
+        
+        Accounts from Salesforce
+
+      columns:
+        - name: account_id
+          description: |
+            {{ doc("stg_salesforce_deel_accounts__account_id") }}
+        - name: account_name
+          description: |
+            {{ doc("stg_salesforce_deel_accounts__account_name") }}
+        - name: organization_id
+          description: |
+            {{ doc("stg_salesforce_deel_accounts__organization_id") }}
+        - name: created_at
+          description: |
+            {{ doc("stg_salesforce_deel_accounts__created_at") }}

@@ -9,6 +9,7 @@ models:
         - dbt_artifacts: https://brooklyn-data.github.io/dbt_artifacts/#!/model/model.dbt_artifacts.model_executions
         - dbt_snowflake_monitoring: https://get-select.github.io/dbt-snowflake-monitoring/#!/overview
 
+      columns:
         - name: invocation_id
           description: ID of the invocation in dbt. Invocation refers to a whole run, may comprise of multiple models
           tests:

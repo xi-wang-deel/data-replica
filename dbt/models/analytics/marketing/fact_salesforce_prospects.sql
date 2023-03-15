@@ -30,6 +30,11 @@ opportunity_owners as (
     from {{ ref('salesforce_opportunity_owners') }}
     ),
 
+accounts as (
+    select *
+    from {{ ref('stg_salesforce_deel__accounts') }}
+    ),
+
 contact_opportunity as (
     select
         contact_roles.contact_id,
@@ -52,6 +57,7 @@ lead_contact as (
         c.contact_id,
         l.lead_id,
         co.account_id,
+        a.organization_id,
         coalesce(c.hubspot_id, l.hubspot_id) as hubspot_id,
         coalesce(c.owner_id, l.owner_id) as owner_id,
 
@@ -120,6 +126,7 @@ lead_contact as (
         coalesce(c.nurtured_at, l.nurtured_at) as nurtured_at,
         co.opportunity_created_at,
         co.sales_qualified_date,
+        co.opportunity_close_date,
         case when co.stage_name = 'Closed Won' then co.opportunity_close_date end as closed_won_date
 
     from contacts c
@@ -132,6 +139,9 @@ lead_contact as (
 
         left join opportunity_owners oo
             on co.opportunity_id = oo.opportunity_id
+
+        left join accounts a
+            on co.account_id = a.account_id
 )
 
 select
@@ -146,4 +156,4 @@ select
         else 'Other'
     end as lead_source_type
     from lead_contact
-    qualify row_number() over (partition by contact_id, lead_id order by prospect_created_at) = 1
+    qualify row_number() over (partition by coalesce(contact_id, lead_id) order by prospect_created_at) = 1

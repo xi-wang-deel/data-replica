@@ -683,6 +683,14 @@ models:
           description: | 
             {{ doc("stg_salesforce_deel_contacts__contact_id") }}
 
+        - name: account_id
+          description: | 
+            {{ doc("stg_salesforce_deel_opportunities__account_id") }}
+
+        - name: organization_id
+          description: |
+            {{ doc("stg_salesforce_deel_accounts__organization_id") }}
+
         - name: hubspot_id
           description: | 
             {{ doc("stg_salesforce_deel_contacts__hubspot_id") }}

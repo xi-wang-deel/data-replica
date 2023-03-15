@@ -49,4 +49,4 @@ from opportunities
     left join users owners
         on opportunities.opportunity_owner_id = owners.user_id
     left join users sdr_owners
-        on opportunities.sdr_owner_email = sdr_owners.email
+        on opportunities.sdr_owner_id = sdr_owners.user_id

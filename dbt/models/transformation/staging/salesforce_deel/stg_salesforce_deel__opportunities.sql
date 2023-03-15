@@ -10,6 +10,8 @@ select
     owner_id as opportunity_owner_id,
     account_id,
     contact_id as main_contact_id,
+    sdr_owner_user_c as sdr_owner_id,
+    name as opportunity_name,
     sdr_owner_c as sdr_owner_email,
     type as opportunity_type,
     stage_name,
