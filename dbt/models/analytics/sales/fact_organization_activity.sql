@@ -134,13 +134,14 @@ base_contract_invoices as (
         on i.contract_id = c.contract_id
     left join {{ active_snapshot('teams_snapshot') }} as t
         on t.team_id = coalesce(i.team_id, c.team_id)
+    left join {{ ref('broken_invoices_feb23_dr7510') }} binv
+            on binv.invoice_id = i.invoice_id
     where
         iff(c.contract_type = 'eor' or t.name like '%Deel Shield%' or t.is_deel_shield = true,
             i.status in ('pending', 'preprocessing', 'processing', 'paid', 'open'),
-            ((i.is_paid = true)
-            or (i.status = 'processing'
-            and i.paid_at is not null)
-            or (i.processed_at is not null))) -- contractors revenue we recognise once invoice goes into processing state, so we have to be consistent here too
+            ((i.status = 'processing' and i.paid_at is not null)
+            or i.is_paid = true
+            or (binv.invoice_id is not null and i.status in ('pending', 'processing', 'paid')))) -- contractors revenue we recognise once invoice goes into processing state, so we have to be consistent here too
         and i.type not in ('EOR_DEPOSIT', 'SHIELD_DEPOSIT', 'REFUND_STATEMENT', 'CREDIT_NOTE')
         and combined_paid_at is not null
 ),
