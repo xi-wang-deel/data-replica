@@ -59,6 +59,42 @@ view: fact_salesforce_opportunities {
     sql: ${TABLE}."OPPORTUNITY_NAME" ;;
   }
 
+  dimension: opportunity_type {
+    type: string
+    sql: ${TABLE}."OPPORTUNITY_TYPE" ;;
+  }
+
+  dimension: opportunity_lead_source {
+    type: string
+    sql: ${TABLE}."OPPORTUNITY_LEAD_SOURCE" ;;
+  }
+
+  dimension: lost_reason {
+    type: string
+    sql: ${TABLE}."LOST_REASON" ;;
+  }
+
+  dimension: lost_sub_reason {
+    type: string
+    sql: ${TABLE}."LOST_SUB_REASON" ;;
+  }
+
+  dimension: num_expected_ic {
+    group_label: "Opportunity Expected Values"
+    label: "Total # Expected IC"
+    description: "The total number of expected ICs, given for each opportunity at creation time"
+    type: number
+    sql: ${TABLE}."NUM_EXPECTED_IC" ;;
+  }
+
+  dimension: num_expected_EOR {
+    group_label: "Opportunity Expected Values"
+    label: "Total # Expected EOR"
+    description: "The total number of expected EORs, given for each opportunity at creation time"
+    type: number
+    sql: ${TABLE}."NUM_EXPECTED_EOR" ;;
+  }
+
   dimension: opportunity_sdr_owner_manager {
     group_label: "SDR Owner Details"
     type: string
