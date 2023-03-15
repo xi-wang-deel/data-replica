@@ -936,6 +936,8 @@ explore: organization {
 
 }
 
+explore: share_authorizations {}
+
 explore: fact_dbt_model_executions {
   hidden: yes
 }
