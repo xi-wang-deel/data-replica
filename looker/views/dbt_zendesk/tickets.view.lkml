@@ -5574,7 +5574,7 @@ view: tickets{
       minutes_seconds_to_first_response,
       hours_minutes_seconds_to_solve,
       minutes_to_solve,
-      tickets_field_history.count_distinct_assigned_agents
+      tickets_history_fact.total_number_of_distinct_assignees
 
     ]
   }

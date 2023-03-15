@@ -145,7 +145,7 @@ view: chatbot_deflection {
   }
 
   measure: count_not_deflected {
-    label: "Count not Self-Served Cohere"
+    label: "Count Not Self-Served Cohere"
     group_label: "Cohere Logic"
     type: count_distinct
     filters: [is_deflected: "No", is_session_included: "Yes"]
@@ -266,7 +266,7 @@ view: chatbot_deflection {
   }
 
   measure: count_contact_an_agent {
-    label: "Count Unmatched"
+    label: "Count Contact an Agent"
     group_label: "Deel Logic"
     type: count
     filters: [is_contact_an_agent: "Yes"]
@@ -288,7 +288,7 @@ view: chatbot_deflection {
     group_label: "Deel Logic"
     type: number
     value_format: "0.00\%"
-    sql: ${deflection_rate_deel} /nullif((${contact_an_agent_rate}+${deflection_rate_deel}),0) * 100 ;;
+    sql: ${count_deflected_deel} /nullif((${count_contact_an_agent}+${count_deflected_deel}),0) * 100 ;;
     drill_fields: [detail_deel*]
     description: " Self Served / (Contact an Agent Rate + Self-Served Rate)"
   }
