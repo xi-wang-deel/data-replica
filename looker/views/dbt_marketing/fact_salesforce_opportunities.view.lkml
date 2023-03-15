@@ -59,8 +59,8 @@ view: fact_salesforce_opportunities {
     sql: ${TABLE}."OPPORTUNITY_NAME" ;;
   }
 
-  dimension: opportunity_manager {
-    group_label: "Opportunity Owner Details"
+  dimension: opportunity_sdr_owner_manager {
+    group_label: "SDR Owner Details"
     type: string
     sql: ${TABLE}."OPPORTUNITY_MANAGER" ;;
   }
