@@ -80,6 +80,13 @@ view: client_activity {
     hidden: yes
   }
 
+  dimension: count_contractor_contracts_active {
+    type: number
+    sql: ${TABLE}."COUNT_CONTRACTOR_CONTRACTS_ACTIVE" ;;
+    description: "Active GP contracts on a given day."
+    hidden: yes
+  }
+
   dimension: count_direct_employee_contracts_active {
     type: number
     sql: ${TABLE}."COUNT_DIRECT_EMPLOYEE_CONTRACTS_ACTIVE" ;;
