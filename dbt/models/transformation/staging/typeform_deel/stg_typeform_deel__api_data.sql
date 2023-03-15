@@ -12,24 +12,22 @@ select
     try_cast(replace(hidden_user_id,',','') as integer) as profile_id,
     answer_field_id as question_id,
     answer_field_ref as answer_id,
-
-    case 
-        when survey_type = 'mgUwvsKu' then 'Scale CSAT'
-        when survey_type = 'dMKUxHlw' then 'CSM CSAT'
-        when survey_type = 'fiTacGjM' then 'OBM CSAT'
-        else survey_type
-    end as endpoint,
+    survey_type as endpoint,
 
     -- Strings
     coalesce(nullif(hidden_user_email,''),nullif(hidden_email,'')) as profile_email,
-    nullif(hidden_obm_email,'') as obm_email,
-    nullif(hidden_csm_email,'') as csm_email,
+    trim(nullif(hidden_obm_email,'')) as obm_email,
+    trim(nullif(hidden_csm_email,'')) as csm_email,
     coalesce(csm_email, obm_email) as manager_email,
     case
         when csm_email is not null then 'csm'
         when obm_email is not null then 'obm'
     end as manager_type,
-    survey_type,
+    case
+        when survey_type = 'mgUwvsKu' then 'Scale CSAT'
+        when survey_type = 'dMKUxHlw' then 'CSM CSAT'
+        when survey_type = 'fiTacGjM' then 'OBM CSAT'
+    end as survey_type,
     answer_field_type as answer_type,
     type as answer_type_category,
     value as answer_value,
@@ -48,4 +46,6 @@ select
 
     -- JSON
 from {{ ref('typeform_api_data') }}
-where organization_id is not null
+where
+    organization_id is not null
+    and endpoint in ('dMKUxHlw', 'fiTacGjM', 'mgUwvsKu')
