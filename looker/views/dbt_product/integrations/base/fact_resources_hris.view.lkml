@@ -31,6 +31,11 @@ view: fact_resources_hris {
     sql: ${TABLE}."IS_DELETED" ;;
   }
 
+  dimension: is_gp_resource {
+    type: yesno
+    sql: ${TABLE}."IS_GP_RESOURCE" ;;
+  }
+
   dimension: is_synced_now {
     type: yesno
     sql: ${TABLE}."IS_SYNCED_NOW" ;;
