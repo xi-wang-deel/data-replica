@@ -169,6 +169,13 @@ view: churn_and_retention {
     sql: ${TABLE}."IS_ORG_INTEGRATED" ;;
   }
 
+  dimension: has_onboarding_assignment {
+    group_label: "Organization Dimensions"
+    description: "Returns TRUE if assigned sf_csm_id value belongs to a salesforce user with sub_department_c equal to 'Onboarding'. The process dependency is that an organization assigned to an OBM is still in Onboarding, or no longer managed."
+    type: yesno
+    sql: ${TABLE}."HAS_ONBOARDING_ASSIGNMENT" ;;
+  }
+
   dimension: org_integration_types {
     group_label: "Organization Dimensions"
     description: "List of integration types the organization had the month prior to the analysed month"
