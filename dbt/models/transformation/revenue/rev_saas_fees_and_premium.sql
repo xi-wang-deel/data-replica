@@ -185,7 +185,7 @@ select
     fees.status,
     fees.version,
     iff(fees.is_manually_modified = false, fees.paid_at,
-        ('2023-02-' || coalesce(fees.day_latest_paid_at_before_mistake_in_feb23, '27'))::date) as paid_at,
+        ('2023-02-' || coalesce(lpd.day_latest_paid_at_before_mistake_in_feb23, '27'))::date) as paid_at,
     coalesce(fees.issued_at, fc.issued_at) as issued_at, -- coalesce(fc.first_due_date, fc.last_due_date, fees.issued_at) this dates were giving wrong results
     fees.currency,
     fees.saas_type,
