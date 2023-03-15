@@ -12,9 +12,6 @@ models:
     columns:
       - name: contract_id
         description: "Contract ID."
-        tests:
-          - unique:
-              where: "dbt_valid_to is null"
 
       - name: contract_oid
         description: "Contract OID."

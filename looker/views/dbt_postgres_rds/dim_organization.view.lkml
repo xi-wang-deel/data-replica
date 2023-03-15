@@ -32,6 +32,19 @@ view: dim_organization {
     sql: ${TABLE}."TEAM_MANAGER_EMAILS" ;;
   }
 
+  dimension_group: msa_client_first_signature {
+    type: time
+    timeframes: [
+      raw,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."MSA_CLIENT_FIRST_SIGNATURE_TIMESTAMP" AS TIMESTAMP_NTZ) ;;
+  }
+
   dimension: admin_org_link {
     type: string
     sql: ${TABLE}."ORGANIZATION_ID"  ;;

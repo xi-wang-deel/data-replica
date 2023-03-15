@@ -337,6 +337,7 @@ sources:
       - name: invites
       - name: payroll_report_rows
       - name: payroll_reports
+      - name: eoraddons
 
   - name: google_sheets
     database: RAW

@@ -1188,6 +1188,9 @@ models:
       - name: partner_ref_code
         description: "Code/Name of the partner referral"
 
+      - name: msa_client_first_signature_timestamp
+        description: "Timestamp when client signed MSA for the first time. Data is taken from table EORAddons."
+
   - name: dim_profile
     description: |
       Owner: Penko Atanaschev
