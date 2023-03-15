@@ -36,6 +36,7 @@ view: dim_organization {
     type: time
     timeframes: [
       raw,
+      time,
       date,
       week,
       month,
