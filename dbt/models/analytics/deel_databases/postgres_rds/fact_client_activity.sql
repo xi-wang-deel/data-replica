@@ -43,7 +43,7 @@ with active_client_contracts as (
         left join {{ ref('fact_contracts') }} c
             on
             case
-                when c.contract_type in ('shield_msa', 'global_payroll') then
+                when c.contract_type in ('shield_msa', 'global_payroll','hris_direct_employee') then
                     c.created_at <= d.date
                     and (c.created_at is not null)
                 else
