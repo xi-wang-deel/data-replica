@@ -108,6 +108,24 @@ view: zd_chatloads_per_active {
     sql: ${TABLE}."COUNT_EOR_CONTRACTS_ACTIVE" ;;
   }
 
+  dimension: count_total_terminations{
+    type: number
+    hidden: yes
+    sql: ${TABLE}."COUNT_TOTAL_TERMINATIONS" ;;
+  }
+
+  dimension: count_regular_terminations{
+    type: number
+    hidden: yes
+    sql: ${TABLE}."COUNT_REGULAR_TERMINATIONS" ;;
+  }
+
+  dimension: count_resignation_terminations{
+    type: number
+    hidden: yes
+    sql: ${TABLE}."COUNT_RESIGNATIONS" ;;
+  }
+
   dimension: count_total_contracts_active_w_work_visa {
     type: number
     hidden: yes
@@ -653,6 +671,13 @@ measure: overall_contractors_active {
     type: sum
     value_format: "0.00%"
     sql: ${ticket_counts}/NULLIF(${count_eor_contracts_active}, 0) ;;
+    drill_fields: [issue_details*]
+  }
+
+  measure: chatload_per_eor_terminations{
+    type: sum
+    value_format: "0.00%"
+    sql: ${ticket_counts}/NULLIF(${count_total_terminations}, 0) ;;
     drill_fields: [issue_details*]
   }
 
