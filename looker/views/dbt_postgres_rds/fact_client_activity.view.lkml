@@ -73,13 +73,6 @@ view: client_activity {
     hidden: yes
   }
 
-  dimension: count_contractor_contracts_active {
-    type: number
-    sql: ${TABLE}."COUNT_CONTRACTOR_CONTRACTS_ACTIVE" ;;
-    description: "Active IC contracts on a given day."
-    hidden: yes
-  }
-
   dimension: count_gp_contracts_active {
     type: number
     sql: ${TABLE}."COUNT_GP_CONTRACTS_ACTIVE" ;;
