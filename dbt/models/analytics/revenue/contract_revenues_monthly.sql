@@ -1,9 +1,9 @@
 {{ config(
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = 'success',
-    unique_key = 'contract_revenue_monthly_id',
-    tags = ['hourly', 'success']
+    schema = 'revenue',
+    unique_key = 'contract_revenues_monthly_id',
+    tags = ['hourly']
 ) }}
 
 with main_base as ( -- main table storing the logic to group revenues by contract
@@ -201,7 +201,7 @@ max_month_per_profile as ( -- grab first month per contract
 
 final as (
     select
-        {{ dbt_utils.surrogate_key(['mb.contract_id', 'mb.month_date', 'mb.profile_id', 'mb.organization_id']) }} as contract_revenue_monthly_id,
+        {{ dbt_utils.surrogate_key(['mb.contract_id', 'mb.month_date', 'mb.profile_id', 'mb.organization_id']) }} as contract_revenues_monthly_id,
         mb.month_date,
         mb.organization_id,
         mb.profile_id,
