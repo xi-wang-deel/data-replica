@@ -36,6 +36,21 @@ integrations_activity as (
     group by 1,2
 ),
 
+-------------
+
+onboarding_assignments as ( -- Todo: remove this section once the sf historical assignment is built
+-- purpose of this CTE is to list organization and "csm" assignment where the user has sub_department as 'Onboarding'
+    select
+        va.organization_id,
+        va.sf_csm_id as onboarding_assignment_id
+    from {{ ref('stg_vitally_deel__accounts') }} as va
+        inner join {{ ref('active_salesforce_users') }} as su
+            on su.user_id = va.sf_csm_id
+            and su.sub_department = 'Onboarding'
+),
+
+--------------
+
 final as (
     select
         cc.analysed_month,
@@ -65,6 +80,7 @@ final as (
         cc.organization_id,
         ia.organization_id is not null as is_org_integrated,
         ia.org_integration_types,
+        oa.onboarding_assignment_id is not null as has_onboarding_assignment,
         cc.org_first_month,
         cc.is_org_first_month,
         cc.prev_org_churn_month,
@@ -117,6 +133,8 @@ final as (
         left join integrations_activity as ia
             on cc.organization_id = ia.organization_id
             and cc.analysed_month = dateadd(month, 1, ia.activity_month)
+        left join onboarding_assignments as oa
+            on oa.organization_id = cc.organization_id
 )
 
 select *

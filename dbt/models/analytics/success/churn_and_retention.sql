@@ -53,6 +53,7 @@ final as (
         c.organization_id,
         c.is_org_integrated,
         c.org_integration_types,
+        c.has_onboarding_assignment,
         c.org_first_month,
         c.is_org_first_month,
         c.prev_org_churn_month,

@@ -13,6 +13,7 @@ select
     country,
     region_c as region,
     sub_region_c as sub_region,
+    sub_department_c as sub_department,
     segment_c as segment,
     team_c as team,
     sales_lead_c as sales_lead,
