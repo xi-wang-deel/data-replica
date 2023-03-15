@@ -308,6 +308,14 @@ view: client_activity {
     description: "Active GP contracts on a given day."
   }
 
+  measure: active_contractor_contracts {
+    type: sum
+    precision: 2
+    sql: ${count_contractor_contracts_active} ;;
+    drill_fields: [day_date, client_id, client.name,organization.company_name]
+    description: "Active IC contracts on a given day."
+  }
+
   measure: active_direct_employee_contracts {
     type: sum
     precision: 2
