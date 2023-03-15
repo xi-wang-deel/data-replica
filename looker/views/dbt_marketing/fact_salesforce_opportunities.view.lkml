@@ -62,7 +62,7 @@ view: fact_salesforce_opportunities {
   dimension: opportunity_sdr_owner_manager {
     group_label: "SDR Owner Details"
     type: string
-    sql: ${TABLE}."OPPORTUNITY_MANAGER" ;;
+    sql: ${TABLE}."OPPORTUNITY_SDR_OWNER_MANAGER" ;;
   }
 
   dimension: opportunity_owner_country {
