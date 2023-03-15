@@ -21,6 +21,13 @@ view: fact_salesforce_prospects {
     sql: ${TABLE}."CONTACT_ID" ;;
   }
 
+  dimension: organization_id {
+    group_label: "IDs"
+    description: "DEEL_COMPANY_ID_C on Account in Salesforce"
+    type: string
+    sql: ${TABLE}."ORGANIZATION_ID" ;;
+  }
+
   dimension: account_id {
     group_label: "IDs"
     description: "Based on the opportunity connected to each prospect if one exists, null otherwise"
@@ -38,21 +45,6 @@ view: fact_salesforce_prospects {
   #   type: string
   #   sql: ${TABLE}."EMAIL" ;;
   # }
-
-  dimension_group: first_demo {
-    view_label: "Milestones"
-    type: time
-    timeframes: [
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    convert_tz: no
-    datatype: date
-    sql: ${TABLE}."FIRST_DEMO_DATE" ;;
-  }
 
   dimension: hubspot_id {
     group_label: "IDs"
@@ -404,6 +396,20 @@ view: fact_salesforce_prospects {
     sql: CAST(${TABLE}."SALES_WORKING_AT" AS TIMESTAMP_NTZ) ;;
   }
 
+  dimension_group: first_demo {
+    view_label: "Milestones"
+    type: time
+    timeframes: [
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    convert_tz: no
+    datatype: date
+    sql: ${TABLE}."FIRST_DEMO_DATE" ;;
+  }
 
   dimension_group: nurtured {
     view_label: "Milestones"
@@ -423,6 +429,7 @@ view: fact_salesforce_prospects {
 
   dimension_group: opportunity_created {
     view_label: "Milestones"
+    description: "The time the prospect's furthest advanced opportunity was created"
     type: time
     timeframes: [
       raw,
@@ -439,6 +446,7 @@ view: fact_salesforce_prospects {
 
   dimension_group: sales_qualified {
     view_label: "Milestones"
+    description: "The time the prospect's furthest advanced opportunity reached Sales Qualified status, if it did"
     type: time
     timeframes: [
       date,
@@ -451,8 +459,24 @@ view: fact_salesforce_prospects {
     sql: CAST(${TABLE}."SALES_QUALIFIED_DATE" AS TIMESTAMP_NTZ) ;;
   }
 
+  dimension_group: close {
+    view_label: "Milestones"
+    description: "The date when the prospect's furthest advanced opportunity was closed"
+    type: time
+    timeframes: [
+      date,
+      day_of_month,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."OPPORTUNITY_CLOSE_DATE" AS TIMESTAMP_NTZ) ;;
+  }
+
   dimension_group: closed_won {
     view_label: "Milestones"
+    description: "The first time an opportunity of the prospect was Closed Won"
     type: time
     timeframes: [
       raw,

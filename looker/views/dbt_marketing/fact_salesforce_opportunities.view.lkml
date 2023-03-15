@@ -3,6 +3,7 @@ view: fact_salesforce_opportunities {
     ;;
 
   dimension: account_id {
+    group_label: "IDs"
     type: string
     sql: ${TABLE}."ACCOUNT_ID" ;;
   }
@@ -41,107 +42,139 @@ view: fact_salesforce_opportunities {
     sql: ${TABLE}."OPPORTUNITY_CREATED_AT" ;;
   }
 
+  dimension: organization_id {
+    group_label: "IDs"
+    type: string
+    sql: ${TABLE}."ORGANIZATION_ID" ;;
+  }
+
   dimension: opportunity_id {
+    group_label: "IDs"
     type: string
     sql: ${TABLE}."OPPORTUNITY_ID" ;;
   }
 
+  dimension: opportunity_name {
+    type: string
+    sql: ${TABLE}."OPPORTUNITY_NAME" ;;
+  }
+
   dimension: opportunity_manager {
+    group_label: "Opportunity Owner Details"
     type: string
     sql: ${TABLE}."OPPORTUNITY_MANAGER" ;;
   }
 
   dimension: opportunity_owner_country {
+    group_label: "Opportunity Owner Details"
     type: string
     sql: ${TABLE}."OPPORTUNITY_OWNER_COUNTRY" ;;
   }
 
   dimension: opportunity_owner_id {
+    group_label: "Opportunity Owner Details"
     type: string
     sql: ${TABLE}."OPPORTUNITY_OWNER_ID" ;;
   }
 
   dimension: opportunity_owner_manager {
+    group_label: "Opportunity Owner Details"
     type: string
     sql: ${TABLE}."OPPORTUNITY_OWNER_MANAGER" ;;
   }
 
   dimension: opportunity_owner_name {
+    group_label: "Opportunity Owner Details"
     type: string
     sql: ${TABLE}."OPPORTUNITY_OWNER_NAME" ;;
   }
 
   dimension: opportunity_owner_region {
+    group_label: "Opportunity Owner Details"
     type: string
     sql: ${TABLE}."OPPORTUNITY_OWNER_REGION" ;;
   }
 
   dimension: opportunity_owner_sales_lead {
+    group_label: "Opportunity Owner Details"
     type: string
     sql: ${TABLE}."OPPORTUNITY_OWNER_SALES_LEAD" ;;
   }
 
   dimension: opportunity_owner_segment {
+    group_label: "Opportunity Owner Details"
     type: string
     sql: ${TABLE}."OPPORTUNITY_OWNER_SEGMENT" ;;
   }
 
   dimension: opportunity_owner_sub_region {
+    group_label: "Opportunity Owner Details"
     type: string
     sql: ${TABLE}."OPPORTUNITY_OWNER_SUB_REGION" ;;
   }
 
   dimension: opportunity_owner_team {
+    group_label: "Opportunity Owner Details"
     type: string
     sql: ${TABLE}."OPPORTUNITY_OWNER_TEAM" ;;
   }
 
   dimension: opportunity_owner_title {
+    group_label: "Opportunity Owner Details"
     type: string
     sql: ${TABLE}."OPPORTUNITY_OWNER_TITLE" ;;
   }
 
   dimension: opportunity_sdr_owner_country {
+    group_label: "SDR Owner Details"
     type: string
     sql: ${TABLE}."OPPORTUNITY_SDR_OWNER_COUNTRY" ;;
   }
 
   dimension: opportunity_sdr_owner_id {
+    group_label: "IDs"
     type: string
     sql: ${TABLE}."OPPORTUNITY_SDR_OWNER_ID" ;;
   }
 
   dimension: opportunity_sdr_owner_name {
+    group_label: "SDR Owner Details"
     type: string
     sql: ${TABLE}."OPPORTUNITY_SDR_OWNER_NAME" ;;
   }
 
   dimension: opportunity_sdr_owner_region {
+    group_label: "SDR Owner Details"
     type: string
     sql: ${TABLE}."OPPORTUNITY_SDR_OWNER_REGION" ;;
   }
 
   dimension: opportunity_sdr_owner_sales_lead {
+    group_label: "SDR Owner Details"
     type: string
     sql: ${TABLE}."OPPORTUNITY_SDR_OWNER_SALES_LEAD" ;;
   }
 
   dimension: opportunity_sdr_owner_segment {
+    group_label: "SDR Owner Details"
     type: string
     sql: ${TABLE}."OPPORTUNITY_SDR_OWNER_SEGMENT" ;;
   }
 
   dimension: opportunity_sdr_owner_sub_region {
+    group_label: "SDR Owner Details"
     type: string
     sql: ${TABLE}."OPPORTUNITY_SDR_OWNER_SUB_REGION" ;;
   }
 
   dimension: opportunity_sdr_owner_team {
+    group_label: "SDR Owner Details"
     type: string
     sql: ${TABLE}."OPPORTUNITY_SDR_OWNER_TEAM" ;;
   }
 
   dimension: opportunity_sdr_owner_title {
+    group_label: "SDR Owner Details"
     type: string
     sql: ${TABLE}."OPPORTUNITY_SDR_OWNER_TITLE" ;;
   }
