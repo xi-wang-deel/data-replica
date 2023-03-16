@@ -4250,20 +4250,6 @@ view: tickets{
     drill_fields: [response_detail*]
   }
 
-# measure: minutes_to_solve_p90_calculation {
-#   type: number
-#   sql:  ${minutes_to_solve}
-#             > PERCENTILE_CONT(0.9) WITHIN GROUP (ORDER BY ${minutes_to_solve})
-#            ;;
-# }
-
-# measure: p90 {
-#   hidden:  yes
-#   type: number
-#   sql: if(${minutes_to_solve}>PERCENTILE_CONT(0.9) WITHIN GROUP (ORDER BY CASE WHEN (tickets.status = 'solved' OR tickets.status = 'closed')
-#         AND (tickets."IS_CX_ESCALATED" >= 1), true, false) ;;
-# }
-
   measure: minutes_to_solve_p90 {
     type: percentile
     percentile: 90
@@ -4273,6 +4259,16 @@ view: tickets{
     filters: [is_solved: "Yes"]
     drill_fields: [response_detail3*]
     #link: {label: "p90"  url: "{{ minutes_to_solve_p90._link }}&f[tickets.minutes_to_solve_p90]>p90&sorts=tickets.minutes_to_solve+desc"}
+  }
+
+  measure: minutes_to_solve_p95 {
+    type: percentile
+    percentile: 95
+    label: "Minutes to Solve p95"
+    group_label: "Time to Solve"
+    sql: ${minutes_to_solve};;
+    filters: [is_solved: "Yes"]
+    drill_fields: [response_detail3*]
   }
 
   measure: minutes_to_solve_escalated_p10 {
@@ -4323,7 +4319,17 @@ view: tickets{
     sql: ${minutes_to_solve};;
     filters: [is_solved: "Yes", is_escalated_by_cx: "Yes"]
     drill_fields: [response_detail3*]
-    link: {label: "p90 Detail"  url: "{{ sort_by_p90._link }}&sorts=tickets.minutes_to_solve+desc"}
+    #link: {label: "p90 Detail"  url: "{{ sort_by_p90._link }}&sorts=tickets.minutes_to_solve+desc"}
+  }
+
+  measure: minutes_to_solve_escalated_p95 {
+    type: percentile
+    percentile: 95
+    label: "Minutes to Solve Escalated p95"
+    group_label: "Time to Solve"
+    sql: ${minutes_to_solve};;
+    filters: [is_solved: "Yes", is_escalated_by_cx: "Yes"]
+    drill_fields: [response_detail3*]
   }
 
   measure: minutes_to_solve_not_escalated_p10 {
@@ -4374,7 +4380,17 @@ view: tickets{
     sql: ${minutes_to_solve};;
     filters: [is_solved: "Yes", is_escalated_by_cx: "No"]
     drill_fields: [response_detail3*]
-    link: {label: "p90"  url: "{{ sort_by_p90._link }}&sorts=tickets.minutes_to_solve+desc"}
+    #link: {label: "p90"  url: "{{ sort_by_p90._link }}&sorts=tickets.minutes_to_solve+desc"}
+  }
+
+  measure: minutes_to_solve_not_escalated_p95 {
+    type: percentile
+    percentile: 95
+    label: "Minutes to Solve Not Escalated p95"
+    group_label: "Time to Solve"
+    sql: ${minutes_to_solve};;
+    filters: [is_solved: "Yes", is_escalated_by_cx: "No"]
+    drill_fields: [response_detail3*]
   }
 
 
