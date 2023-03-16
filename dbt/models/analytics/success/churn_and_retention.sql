@@ -50,6 +50,7 @@ final as (
         lower(iff(c.is_contract_completed = true, coalesce(et.eor_termination_type, c.contract_end_type), null)) as contract_end_type,
         c.contract_end_reason,
         c.is_contract_saved,
+        c.has_work_visa_contract,
         c.organization_id,
         c.is_org_integrated,
         c.org_integration_types,
