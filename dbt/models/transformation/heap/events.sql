@@ -92,8 +92,9 @@ select
     contract_oid as parameter_contract_oid,
     selected_coverage as parameter_selected_coverage,
     type_of_worker as parameter_type_of_worker,
-    proposed_offer as parameter_proposed_offer
-
+    proposed_offer as parameter_proposed_offer,
+    type as parameter_type,
+    contractor_type as parameter_contractor_type
 from
     {{ source('heap', 'interaction') }}
 {% if is_incremental() %}
