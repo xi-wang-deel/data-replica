@@ -49,3 +49,7 @@ explore: sorted_subscription_history {
 explore: sorted_activity_history {
   label: "Sorted Activity History"
   }
+
+explore: de_sorted_activity {
+  label: "DE Sorted Activity"
+}

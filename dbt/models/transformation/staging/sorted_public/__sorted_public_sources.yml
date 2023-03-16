@@ -1,0 +1,9 @@
+version: 2
+
+sources:
+  - name: sorted_public
+    database: RAW
+    tables:
+      - name: taxregistration
+      - name: business
+      - name: auth_user

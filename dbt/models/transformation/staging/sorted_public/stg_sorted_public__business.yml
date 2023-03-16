@@ -1,0 +1,146 @@
+version: 2
+
+models:
+  - name: stg_sorted_public__business
+    description: |
+      Dev Owner: Victor Lombardi
+      
+      Data Owner: Niccolo Massei
+      
+      Table storing the Sorted business data.
+
+    columns:
+      - name: business_id
+        description: |
+          {{ doc("sorted_public__business_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: stripe_customer_id
+        description: |
+          {{ doc("sorted_public__stripe_customer_id") }}
+
+      - name: assigned_tax_advisor_id
+        description: |
+          {{ doc("sorted_public__assigned_tax_advisor_id") }}
+
+      - name: saltedge_customer_id
+        description: |
+          {{ doc("sorted_public__saltedge_customer_id") }}
+
+      - name: owning_user_id
+        description: |
+          {{ doc("sorted_public__owning_user_id") }}
+
+      - name: default_vat_exemption_paragraph
+        description: |
+          {{ doc("sorted_public__default_vat_exemption_paragraph") }}
+
+      - name: vat_number
+        description: |
+          {{ doc("sorted_public__vat_number") }}
+
+      - name: registered_tax_state
+        description: |
+          {{ doc("sorted_public__registered_tax_state") }}
+
+      - name: override_email_for_reports
+        description: |
+          {{ doc("sorted_public__override_email_for_reports") }}
+
+      - name: tax_number
+        description: |
+          {{ doc("sorted_public__tax_number") }}
+
+      - name: referral_code_received
+        description: |
+          {{ doc("sorted_public__referral_code_received") }}
+
+      - name: profession
+        description: |
+          {{ doc("sorted_public__profession") }}
+
+      - name: tax_needs_onboarding_question
+        description: |
+          {{ doc("sorted_public__tax_needs_onboarding_question") }}
+
+      - name: referral_code_sent
+        description: |
+          {{ doc("sorted_public__referral_code_sent") }}
+
+      - name: country_code
+        description: |
+          {{ doc("sorted_public__country_code") }}
+
+      - name: company_name
+        description: |
+          {{ doc("sorted_public__company_name") }}
+
+      - name: name
+        description: |
+          {{ doc("sorted_public__name") }}
+
+      - name: business_legal_type
+        description: |
+          {{ doc("sorted_public__business_legal_type") }}
+
+      - name: default_currency
+        description: |
+          {{ doc("sorted_public__default_currency") }}
+
+      - name: show_tax_credit
+        description: |
+          {{ doc("sorted_public__show_tax_credit") }}
+
+      - name: finished_onboarding
+        description: |
+          {{ doc("sorted_public__finished_onboarding") }}
+
+      - name: is_self_employed_before_registration_year
+        description: |
+          {{ doc("sorted_public__is_self_employed_before_registration_year") }}
+
+      - name: report_vat_when_no_relevant_income_as_small_business_owner
+        description: |
+          {{ doc("sorted_public__report_vat_when_no_relevant_income_as_small_business_owner") }}
+
+      - name: was_tax_registration_dismissed
+        description: |
+          {{ doc("sorted_public__was_tax_registration_dismissed") }}
+
+      - name: new_tax_advisor_assigned
+        description: |
+          {{ doc("sorted_public__new_tax_advisor_assigned") }}
+
+      - name: zm_report_start_date
+        description: |
+          {{ doc("sorted_public__zm_report_start_date") }}
+
+      - name: vat_reports_start_date
+        description: |
+          {{ doc("sorted_public__vat_reports_start_date") }}
+
+      - name: self_employment_start_date
+        description: |
+          {{ doc("sorted_public__self_employment_start_date") }}
+
+      - name: self_employment_end_date
+        description: |
+          {{ doc("sorted_public__self_employment_end_date") }}
+
+      - name: created_at
+        description: |
+          {{ doc("sorted_public__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("sorted_public__updated_at") }}
+
+      - name: completed_onboarding_steps
+        description: |
+          {{ doc("sorted_public__completed_onboarding_steps") }}
+
+      - name: address
+        description: |
+          {{ doc("sorted_public__address") }}
