@@ -155,6 +155,12 @@ view: churn_and_retention {
     sql: ${TABLE}."IS_DISCOUNT_END" ;;
   }
 
+  dimension: has_work_visa_contract {
+    group_label: "Contract Dimensions"
+    type: yesno
+    sql: ${TABLE}."HAS_WORK_VISA_CONTRACT" ;;
+  }
+
   dimension: is_org_first_month {
     group_label: "Organization Dimensions"
     description: "Boolean that displays if a month is the first month an organization generated revenue."
