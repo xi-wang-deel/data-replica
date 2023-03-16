@@ -217,7 +217,7 @@ view: fact_salesforce_prospects {
   dimension: opportunity_owner_sales_lead {
     group_label: "Opportunity Owner Details"
     type: string
-    sql: ${TABLE}."OPPORTUNITY_SALES_LEAD" ;;
+    sql: ${TABLE}."OPPORTUNITY_OWNER_SALES_LEAD" ;;
   }
 
   dimension: opportunity_sdr_owner_id {
@@ -241,23 +241,23 @@ view: fact_salesforce_prospects {
     sql: ${TABLE}."OPPORTUNITY_SDR_OWNER_TITLE" ;;
   }
 
-  dimension: opportunity_sdr_owner_manager {
-    group_label: "SDR Owner Details"
-    label: "SDR Owner Manager"
-    type: string
-    sql: ${TABLE}."OPPORTUNITY_SDR_OWNER_MANAGER" ;;
-  }
+  # dimension: opportunity_sdr_owner_manager {
+  #   group_label: "SDR Owner Details"
+  #   label: "SDR Owner Manager"
+  #   type: string
+  #   sql: ${TABLE}."OPPORTUNITY_SDR_OWNER_MANAGER" ;;
+  # }
 
   dimension: opportunity_sdr_owner_country {
     group_label: "SDR Owner Details"
     label: "SDR Owner Country"
     type: string
-    sql: ${TABLE}."OPPORTUNITY_SDR_COUNTRY" ;;
+    sql: ${TABLE}."OPPORTUNITY_SDR_OWNER_COUNTRY" ;;
   }
 
   dimension: opportunity_sdr_owner_segment {
     group_label: "SDR Owner Details"
-    label: "SDR Owner Country"
+    label: "SDR Owner Segment"
     type: string
     sql: ${TABLE}."OPPORTUNITY_SDR_OWNER_SEGMENT" ;;
   }
@@ -273,7 +273,7 @@ view: fact_salesforce_prospects {
     group_label: "SDR Owner Details"
     label: "SDR Owner Sales Lead"
     type: string
-    sql: ${TABLE}."OPPORTUNITY_SDR_SALES_LEAD" ;;
+    sql: ${TABLE}."OPPORTUNITY_SDR_OWNER_SALES_LEAD" ;;
   }
 
   dimension: has_completed_demo {
@@ -498,6 +498,59 @@ view: fact_salesforce_prospects {
     sql: CAST(${TABLE}."CLOSED_WON_DATE" AS TIMESTAMP_NTZ) ;;
   }
 
+  dimension: mtd_prospect_flag  {
+    type: yesno
+    hidden: yes
+    sql: date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${TABLE}."PROSPECT_CREATED_AT" )  ;;
+  }
+
+  dimension: mtd_mql_flag  {
+    type: yesno
+    hidden: yes
+    sql: date_part('day', CURRENT_TIMESTAMP) >= date_part('day', CAST(${TABLE}."MARKETING_QUALIFIED_AT" AS TIMESTAMP_NTZ) )  ;;
+  }
+
+  dimension: mtd_swl_flag  {
+    type: yesno
+    hidden: yes
+    sql: date_part('day', CURRENT_TIMESTAMP) >= date_part('day', CAST(${TABLE}."SALES_WORKING_AT" AS TIMESTAMP_NTZ) )  ;;
+  }
+
+  ##########################
+  #---DYNAMIC DIMENSIONS---#
+  ##########################
+
+  dimension: d_propect_created_date {
+    group_label: "Dynamic Dimension"
+    sql:
+      case
+        when {% parameter fact_salesforce_prospects.period_component %} = 'Day' then  ${prospect_created_date}
+        when {% parameter fact_salesforce_prospects.period_component %} = 'Month' then ${prospect_created_month}
+        when {% parameter fact_salesforce_prospects.period_component %} = 'Quarter' then ${prospect_created_quarter}
+      end ;;
+  }
+
+  dimension: d_mql_created_date {
+    group_label: "Dynamic Dimension"
+    sql:
+      case
+        when {% parameter fact_salesforce_prospects.period_component %} = 'Day' then  ${marketing_qualified_date}
+        when {% parameter fact_salesforce_prospects.period_component %} = 'Month' then ${marketing_qualified_month}
+        when {% parameter fact_salesforce_prospects.period_component %} = 'Quarter' then ${marketing_qualified_quarter}
+      end ;;
+  }
+
+  dimension: d_swl_created_date {
+    group_label: "Dynamic Dimension"
+    sql:
+      case
+        when {% parameter fact_salesforce_prospects.period_component %} = 'Day' then  ${sales_working_date}
+        when {% parameter fact_salesforce_prospects.period_component %} = 'Month' then ${sales_working_month}
+        when {% parameter fact_salesforce_prospects.period_component %} = 'Quarter' then ${sales_working_quarter}
+      end ;;
+  }
+
+
 
   ################
   #---MEASURES---#
@@ -507,6 +560,14 @@ view: fact_salesforce_prospects {
     type: count
     label: "# Prospects"
     description: "Number of prospects"
+    drill_fields: [drill_set*]
+  }
+
+  measure: num_prospects_mtd {
+    type: count
+    label: "# Prospects MTD"
+    description: "Number of prospects month to date"
+    filters: [mtd_prospect_flag: "yes"]
     drill_fields: [drill_set*]
   }
 
@@ -530,12 +591,34 @@ view: fact_salesforce_prospects {
     drill_fields: [drill_set*]
   }
 
+  measure: num_marketing_qualified_mtd {
+    type: count
+    label: "# Marketing Qualified MTD"
+    description: "Number of prospects that have at some point become marketing qualified, month to date"
+    filters: [
+      marketing_qualified_date: "-NULL",
+      mtd_mql_flag: "yes"
+    ]
+    drill_fields: [drill_set*]
+  }
+
   measure: num_sales_working {
     type: count
     label: "# Sales Working"
     description: "Number of prospects that have at some point had status Sales Working"
     filters: [
       sales_working_date: "-NULL"
+    ]
+    drill_fields: [drill_set*]
+  }
+
+  measure: num_sales_working_mtd {
+    type: count
+    label: "# Sales Working MTD"
+    description: "Number of prospects that have at some point had status Sales Working, month to date"
+    filters: [
+      sales_working_date: "-NULL",
+      mtd_swl_flag: "yes"
     ]
     drill_fields: [drill_set*]
   }
@@ -606,6 +689,7 @@ view: fact_salesforce_prospects {
     ]
     drill_fields: [drill_set*]
   }
+
 
   measure: num_closed_won {
     label: "# Closed Won"
@@ -687,5 +771,67 @@ view: fact_salesforce_prospects {
 
     ]
   }
+
+
+  ########################
+  #---DYNAMIC MEASURES---#
+  ########################
+
+  measure: d_prospects_count {
+    type: number
+    group_label: "Dynamic Measures"
+    label_from_parameter: metric_aggregation_level
+    sql:
+      {% if  metric_aggregation_level._parameter_value == 'MTD' %}
+        ${num_prospects_mtd}
+      {% else %}
+        ${num_prospects}
+      {% endif %};;
+  }
+
+  measure: d_mql_count {
+    type: number
+    group_label: "Dynamic Measures"
+    label_from_parameter: metric_aggregation_level
+    sql:
+      {% if  metric_aggregation_level._parameter_value == 'MTD' %}
+        ${num_marketing_qualified_mtd}
+      {% else %}
+        ${num_marketing_qualified}
+      {% endif %};;
+  }
+
+  measure: d_swl_count {
+    type: number
+    group_label: "Dynamic Measures"
+    label_from_parameter: metric_aggregation_level
+    sql:
+      {% if  metric_aggregation_level._parameter_value == 'MTD' %}
+        ${num_sales_working_mtd}
+      {% else %}
+        ${num_sales_working}
+      {% endif %};;
+  }
+
+  ########################
+  #---   PARAMETERS   ---#
+  ########################
+
+  parameter: metric_aggregation_level {
+    group_label: "Parameters"
+    type: unquoted
+    allowed_value: {label: "Full Month" value: "TotalMonth"}
+    allowed_value: {label: "Month to Date" value: "MTD"}
+  }
+
+  parameter: period_component {
+    group_label: "Parameters"
+    type: string
+    allowed_value: {label: "Day" value: "Day"}
+    allowed_value: {label: "Month" value: "Month"}
+    allowed_value: {label: "Quarter" value: "Quarter"}
+  }
+
+
 
 }

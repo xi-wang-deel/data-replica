@@ -198,7 +198,7 @@ view: org_activity_extend {
       sql:
        case
         when {% parameter parameters_revops.metric_aggregation_level %} = 'MTD' then ${contractor_revenue_MTD}/NULLIF(${contractor_orgs_payable_mtd},0)
-        Else ${contractor_revenue}/NULLIF(${contractor_orgs_payable},0)
+        else ${contractor_revenue}/NULLIF(${contractor_orgs_payable},0)
     end;;
 
     }
@@ -210,7 +210,7 @@ view: org_activity_extend {
       sql:
        case
         when {% parameter parameters_revops.metric_aggregation_level %} = 'MTD' then ${shield_revenue_MTD}/NULLIF(${shield_orgs_payable_mtd},0)
-        Else ${shield_revenue}/NULLIF(${shield_orgs_payable},0)
+        else ${shield_revenue}/NULLIF(${shield_orgs_payable},0)
     end;;
     }
 
@@ -257,5 +257,93 @@ view: org_activity_extend {
         else ${shield_revenue}/NULLIF(${shield_contracts_payable},0)
     end;;
     }
+
+  measure: d_total_revenue {
+    type: number
+    group_label: "Dynamic Measures"
+    value_format: "$###,###.00"
+    sql:
+       case
+        when {% parameter parameters_revops.metric_aggregation_level %} = 'MTD' then ${h_total_revenue_mtd}
+        else ${h_total_revenue}
+    end;;
+  }
+
+  measure: d_eor_revenue {
+    type: number
+    group_label: "Dynamic Measures"
+    value_format: "$###,###.00"
+    sql:
+       case
+        when {% parameter parameters_revops.metric_aggregation_level %} = 'MTD' then ${h_eor_revenue_mtd}
+        else ${h_eor_revenue}
+    end;;
+  }
+
+  measure: d_contractor_revenue {
+    type: number
+    group_label: "Dynamic Measures"
+    value_format: "$###,###.00"
+    sql:
+       case
+        when {% parameter parameters_revops.metric_aggregation_level %} = 'MTD' then ${h_contractor_revenue_mtd}
+        else ${h_contractor_revenue}
+    end;;
+  }
+
+  measure: d_fintech_revenue {
+    type: number
+    group_label: "Dynamic Measures"
+    value_format: "$###,###.00"
+    sql:
+       case
+        when {% parameter parameters_revops.metric_aggregation_level %} = 'MTD' then ${h_fintech_revenue_mtd}
+        else ${h_fintech_revenue}
+    end;;
+  }
+
+  measure: d_shield_revenue {
+    type: number
+    group_label: "Dynamic Measures"
+    value_format: "$###,###.00"
+    sql:
+       case
+        when {% parameter parameters_revops.metric_aggregation_level %} = 'MTD' then ${h_shield_revenue_mtd}
+        else ${h_shield_revenue}
+    end;;
+  }
+
+  measure: d_equipment_revenue {
+    type: number
+    group_label: "Dynamic Measures"
+    value_format: "$###,###.00"
+    sql:
+       case
+        when {% parameter parameters_revops.metric_aggregation_level %} = 'MTD' then ${h_equipment_revenue_mtd}
+        else ${h_equipment_revenue}
+    end;;
+  }
+
+  measure: d_dpa_revenue {
+    type: number
+    group_label: "Dynamic Measures"
+    value_format: "$###,###.00"
+    sql:
+       case
+        when {% parameter parameters_revops.metric_aggregation_level %} = 'MTD' then ${h_dpa_revenue_mtd}
+        else ${h_dpa_revenue}
+    end;;
+  }
+
+  measure: d_other_revenue {
+    type: number
+    group_label: "Dynamic Measures"
+    value_format: "$###,###.00"
+    sql:
+       case
+        when {% parameter parameters_revops.metric_aggregation_level %} = 'MTD' then ${h_other_revenue_mtd}
+        else ${h_other_revenue}
+    end;;
+  }
 
 }
