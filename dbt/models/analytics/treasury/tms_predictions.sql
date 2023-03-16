@@ -72,8 +72,8 @@ contracts as (
         c.currency,
         ec.eor_id,
         eor.payroll_cycle_type,
-        coalesce(ec.actual_start_date, c.effective_date) as contract_start_date,
-        coalesce(term.end_date, c.completed_at) as contract_end_date,
+        coalesce(ec.actual_start_date, c.effective_date)::date as contract_start_date,
+        coalesce(term.end_date, c.completed_at)::date as contract_end_date,
         round(coalesce(ec.first_month_salary, 0), 2) as first_month_salary,
         round(coalesce(ec.first_month_employer_cost, 0), 2) as first_month_employer_cost,
         round(coalesce(ec.signing_bonus, 0), 2) as signing_bonus,
@@ -122,7 +122,7 @@ contracts as (
 
 -- Hourly Reports
 
-hourly_report_in as (
+hourly_report_monthly as (
     select
         hr.contract_id,
         date_trunc('month', i.issued_at) as reported_month,  -- changed from hr.reported_at due to invoicing edge effects
@@ -130,76 +130,21 @@ hourly_report_in as (
         sum(case when hr.type = 'employer_cost' then coalesce(hr.total, 0) else 0 end) as total_employer_cost,
         sum(case when hr.type = 'management_fee' then coalesce(hr.total, 0) else 0 end) as total_management_fee,
         sum(case when hr.type in ('health_allowance', 'health_benefit') then coalesce(hr.total, 0) else 0 end) as total_health_allowance_benefit,
-        sum(case when hr.type = 'health_insurance_fee' then coalesce(hr.total, 0) else 0 end) as total_health_insurance_fee,
         sum(case when hr.type in ('bonus', 'allowance', 'expense', 'commission') then coalesce(hr.total, 0) else 0 end) as total_bonus_allowance_expense,
         sum(case when hr.type in ('severance') then coalesce(hr.total, 0) else 0 end) as total_severance,
         sum(case when hr.type in ('accrued_holiday') then coalesce(hr.total, 0) else 0 end) as total_accrued_holiday,
-        sum(case when hr.type in ('off_boarding_fee') then coalesce(hr.total, 0) else 0 end) as total_off_boarding_fee,
         sum(case when hr.type in ('pro_rata') then coalesce(hr.total, 0) else 0 end) as total_pro_rata,
         sum(case when hr.type in ('legal_fee') then coalesce(hr.total, 0) else 0 end) as legal_fee,
         sum(case when hr.type in ('offcycle', 'other') then coalesce(hr.total, 0) else 0 end) as total_offycle_other,
         sum(case when hr.type in ('signing_bonus', 'signing_bonus_employer_cost') then coalesce(hr.total, 0) else 0 end) as total_signing_bonus_with_employer_cost,
         sum(case when hr.type in ('deduction') then coalesce(hr.total, 0) else 0 end) as total_deduction,
         sum(case when hr.type in ('time_off') then coalesce(hr.total, 0) else 0 end) as total_time_off,
-        sum(case when hr.type in ('wework_access', 'hofy_equipment') then coalesce(hr.total, 0) else 0 end) as total_partner_wework_hofy,
-        sum(case when hr.type in ('vat') then coalesce(hr.total, 0) else 0 end) as total_vat,
-        -- Aggregations
-        sum(case when hr.type in ('work', 'employer_cost', 'management_fee') then coalesce(hr.total, 0) else 0 end) as total_payin_recurr,
-        sum(case when hr.type not in ('work', 'employer_cost', 'management_fee') then coalesce(hr.total, 0) else 0 end) 
-            -- contract has these details so coalesce later
-            - total_signing_bonus_with_employer_cost
-            - total_severance
-            - total_health_allowance_benefit
-            - legal_fee
-            as total_payin_non_recurr,
-        sum(case when hr.type in ('work', 'employer_cost') then coalesce(hr.total, 0) else 0 end) as total_payout_recurr,
-        total_payin_non_recurr 
-            -- remove components that deel keeps
-            - total_health_insurance_fee
-            - total_off_boarding_fee
-            - total_partner_wework_hofy
-            - total_vat 
-            as total_payout_non_recurr,
-        total_payout_non_recurr + total_payout_recurr as total_payout
-    from 
-        {{ ref('fact_hourly_report') }} hr
-        join {{ ref('fact_invoices') }} i
-            on hr.invoice_id = i.invoice_id
-    where 
-        (hr.status not in ('declined', 'not_payable')
-            or hr.status is null)
-        and i.status in ('preprocessing', 'pending', 'processing', 'paid')
-        and i.issued_at between '2022-01-01' and date_trunc('month', current_date()) + interval '2 month' - interval '1 day'
-        and (i.description not ilike 'off-cycle invoice%'
-            or i.description is null)
-    group by 1,2
-    order by 1
-),
-
-hourly_report_out as (
-    select
-        hr.contract_id,
-        case 
-            when date_part('day', hr.reported_at) <= 15 then date_trunc('month', hr.reported_at)
-            else date_trunc('month', hr.reported_at) + interval '15 day'
-        end as reported_cycle,
-        sum(case when hr.type = 'work' then coalesce(hr.total, 0) else 0 end) as total_salary,
-        sum(case when hr.type = 'employer_cost' then coalesce(hr.total, 0) else 0 end) as total_employer_cost,
-        sum(case when hr.type = 'management_fee' then coalesce(hr.total, 0) else 0 end) as total_management_fee,
-        sum(case when hr.type in ('health_allowance', 'health_benefit') then coalesce(hr.total, 0) else 0 end) as total_health_allowance_benefit,
-        sum(case when hr.type = 'health_insurance_fee' then coalesce(hr.total, 0) else 0 end) as total_health_insurance_fee,
-        sum(case when hr.type in ('bonus', 'allowance', 'expense', 'commission') then coalesce(hr.total, 0) else 0 end) as total_bonus_allowance_expense,
-        sum(case when hr.type in ('severance') then coalesce(hr.total, 0) else 0 end) as total_severance,
-        sum(case when hr.type in ('accrued_holiday') then coalesce(hr.total, 0) else 0 end) as total_accrued_holiday,
-        sum(case when hr.type in ('off_boarding_fee') then coalesce(hr.total, 0) else 0 end) as total_off_boarding_fee,
-        sum(case when hr.type in ('pro_rata') then coalesce(hr.total, 0) else 0 end) as total_pro_rata,
-        sum(case when hr.type in ('legal_fee') then coalesce(hr.total, 0) else 0 end) as legal_fee,
-        sum(case when hr.type in ('offcycle', 'other') then coalesce(hr.total, 0) else 0 end) as total_offycle_other,
-        sum(case when hr.type in ('signing_bonus', 'signing_bonus_employer_cost') then coalesce(hr.total, 0) else 0 end) as total_signing_bonus_with_employer_cost,
-        sum(case when hr.type in ('deduction') then coalesce(hr.total, 0) else 0 end) as total_deduction,
-        sum(case when hr.type in ('time_off') then coalesce(hr.total, 0) else 0 end) as total_time_off,
-        sum(case when hr.type in ('wework_access', 'hofy_equipment') then coalesce(hr.total, 0) else 0 end) as total_partner_wework_hofy,
-        sum(case when hr.type in ('vat') then coalesce(hr.total, 0) else 0 end) as total_vat,
+        -- NOT USED, AS PAYIN IS EXCLUDE AND PAYOUT IS SELECT
+        -- sum(case when hr.type in ('off_boarding_fee') then coalesce(hr.total, 0) else 0 end) as total_off_boarding_fee,
+        -- sum(case when hr.type = 'health_insurance_fee' then coalesce(hr.total, 0) else 0 end) as total_health_insurance_fee,
+        -- sum(case when hr.type in ('wework_access', 'hofy_equipment') then coalesce(hr.total, 0) else 0 end) as total_partner_wework_hofy,
+        -- sum(case when hr.type in ('vat') then coalesce(hr.total, 0) else 0 end) as total_vat,
+        -- sum(case when hr.type in ('deposit') then coalesce(hr.total, 0) else 0 end) as total_deposit,
         -- sum(case when hr.type in ('refund', 'deposit_refund') then coalesce(hr.total, 0) else 0 end) as total_refunds,
         -- Aggregations
         sum(case when hr.type in ('work', 'employer_cost', 'management_fee') then coalesce(hr.total, 0) else 0 end) as total_payin_recurr,
@@ -228,6 +173,69 @@ hourly_report_out as (
         (hr.status not in ('declined', 'not_payable')
             or hr.status is null)
         and i.status in ('preprocessing', 'pending', 'processing', 'paid')
+        and i.type not in ('EOR_DEPOSIT', 'CREDIT_NOTE', 'REFUND_STATEMENT')
+        and i.issued_at between '2022-01-01' and date_trunc('month', current_date()) + interval '2 month' - interval '1 day'
+        and (i.description not ilike 'off-cycle invoice%'
+            or i.description is null)
+    group by 1,2
+    order by 1
+),
+
+hourly_report_bimonthly as (
+    select
+        hr.contract_id,
+        case 
+            when date_part('day', hr.reported_at) <= 15 then date_trunc('month', hr.reported_at)
+            else date_trunc('month', hr.reported_at) + interval '15 day'
+        end as reported_cycle,
+                sum(case when hr.type = 'work' then coalesce(hr.total, 0) else 0 end) as total_salary,
+        sum(case when hr.type = 'employer_cost' then coalesce(hr.total, 0) else 0 end) as total_employer_cost,
+        sum(case when hr.type = 'management_fee' then coalesce(hr.total, 0) else 0 end) as total_management_fee,
+        sum(case when hr.type in ('health_allowance', 'health_benefit') then coalesce(hr.total, 0) else 0 end) as total_health_allowance_benefit,
+        sum(case when hr.type in ('bonus', 'allowance', 'expense', 'commission') then coalesce(hr.total, 0) else 0 end) as total_bonus_allowance_expense,
+        sum(case when hr.type in ('severance') then coalesce(hr.total, 0) else 0 end) as total_severance,
+        sum(case when hr.type in ('accrued_holiday') then coalesce(hr.total, 0) else 0 end) as total_accrued_holiday,
+        sum(case when hr.type in ('pro_rata') then coalesce(hr.total, 0) else 0 end) as total_pro_rata,
+        sum(case when hr.type in ('legal_fee') then coalesce(hr.total, 0) else 0 end) as legal_fee,
+        sum(case when hr.type in ('offcycle', 'other') then coalesce(hr.total, 0) else 0 end) as total_offycle_other,
+        sum(case when hr.type in ('signing_bonus', 'signing_bonus_employer_cost') then coalesce(hr.total, 0) else 0 end) as total_signing_bonus_with_employer_cost,
+        sum(case when hr.type in ('deduction') then coalesce(hr.total, 0) else 0 end) as total_deduction,
+        sum(case when hr.type in ('time_off') then coalesce(hr.total, 0) else 0 end) as total_time_off,
+        -- NOT USED, AS PAYIN IS EXCLUDE AND PAYOUT IS SELECT
+        -- sum(case when hr.type in ('off_boarding_fee') then coalesce(hr.total, 0) else 0 end) as total_off_boarding_fee,
+        -- sum(case when hr.type = 'health_insurance_fee' then coalesce(hr.total, 0) else 0 end) as total_health_insurance_fee,
+        -- sum(case when hr.type in ('wework_access', 'hofy_equipment') then coalesce(hr.total, 0) else 0 end) as total_partner_wework_hofy,
+        -- sum(case when hr.type in ('vat') then coalesce(hr.total, 0) else 0 end) as total_vat,
+        -- sum(case when hr.type in ('deposit') then coalesce(hr.total, 0) else 0 end) as total_deposit,
+        -- sum(case when hr.type in ('refund', 'deposit_refund') then coalesce(hr.total, 0) else 0 end) as total_refunds,
+        -- Aggregations
+        sum(case when hr.type in ('work', 'employer_cost', 'management_fee') then coalesce(hr.total, 0) else 0 end) as total_payin_recurr,
+        sum(case when hr.type not in ('work', 'employer_cost', 'management_fee') then coalesce(hr.total, 0) else 0 end) 
+            -- contract has these details so coalesce later
+            - total_signing_bonus_with_employer_cost
+            - total_severance
+            - total_health_allowance_benefit
+            - legal_fee
+            as total_payin_non_recurr,
+        sum(case when hr.type in ('work', 'employer_cost') then coalesce(hr.total, 0) else 0 end) as total_payout_recurr,
+        total_health_allowance_benefit 
+            -- removed those where contract has the details
+            + total_bonus_allowance_expense 
+            + total_accrued_holiday
+            + total_pro_rata
+            + total_offycle_other 
+            + total_deduction 
+            + total_time_off as total_payout_non_recurr,
+        total_payout_non_recurr + total_payout_recurr as total_payout
+    from 
+        {{ ref('fact_hourly_report') }} hr
+        join {{ ref('fact_invoices') }} i
+            on hr.invoice_id = i.invoice_id
+    where 
+        (hr.status not in ('declined', 'not_payable')
+            or hr.status is null)
+        and i.status in ('preprocessing', 'pending', 'processing', 'paid')
+        and i.type not in ('EOR_DEPOSIT', 'CREDIT_NOTE', 'REFUND_STATEMENT')
         and i.issued_at between '2022-01-01' and date_trunc('month', current_date()) + interval '2 month' - interval '1 day'
         and (i.description not ilike 'off-cycle invoice%'
             or i.description is null)
@@ -256,8 +264,36 @@ invoices as (
         and c.contractor_signed_at is not null
         and empc.client_signed_at is not null
         and empc.contractor_signed_at is not null
-        -- and i.type not in ('EOR_DEPOSIT', 'EOR_TERMINATION_OFFCYCLE')
         and i.status in ('preprocessing', 'pending', 'processing', 'paid')
+        and i.type not in ('EOR_DEPOSIT', 'CREDIT_NOTE', 'REFUND_STATEMENT')
+        and i.issued_at between '2022-01-01' and date_trunc('month', current_date()) + interval '2 month' - interval '1 day'
+        and (i.description not ilike 'off-cycle invoice%'
+            or i.description is null)
+    group by 1,2
+    order by 1, 2 desc
+),
+
+invoices_deposit_refund as (
+    select 
+        i.contract_id,
+        date_trunc('month', i.issued_at) as issued_at_month,
+        coalesce(round(sum(i.amount), 2), 0) as total_amount
+    from
+        {{ ref('fact_eor_contracts') }} ec
+        left join {{ ref('fact_contracts') }} c
+            on ec.contract_id = c.contract_id
+        left join {{ ref('fact_contracts') }} empc
+            on ec.employee_contract_id = empc.contract_id
+        left join {{ ref('fact_invoices') }} i
+            on c.contract_id = i.contract_id
+            -- TODO: join on active period for each SOW
+    where 
+        c.client_signed_at is not null
+        and c.contractor_signed_at is not null
+        and empc.client_signed_at is not null
+        and empc.contractor_signed_at is not null
+        and i.status in ('preprocessing', 'pending', 'processing', 'paid')
+        and i.type in ('EOR_DEPOSIT', 'CREDIT_NOTE', 'REFUND_STATEMENT')
         and i.issued_at between '2022-01-01' and date_trunc('month', current_date()) + interval '2 month' - interval '1 day'
         and (i.description not ilike 'off-cycle invoice%'
             or i.description is null)
@@ -322,8 +358,8 @@ select
     iff(dd.month = date_trunc('month', c.contract_end_date), c.legal_fee_amount, 0) as contract_legal_fee_amount,
     c.client_healthcare_cost,
     c.employee_healthcare_cost,
-    hrin.total_payin_non_recurr as total_payin_non_recurr_in,
-    hrout.total_payin_non_recurr as total_payin_non_recurr_out,
+    hrmon.total_payin_non_recurr as total_payin_non_recurr_in,
+    hrbimon.total_payin_non_recurr as total_payin_non_recurr_out,
     case 
         -- Starts and ends in the same month
         when date_trunc('month', c.contract_start_date) = date_trunc('month', c.contract_end_date)
@@ -344,17 +380,19 @@ select
     end as prorata_multiplier,
     -- INVOICES
     -- Salary
-    coalesce(hrin1.total_salary, 0) + coalesce(hrin2.total_salary, 0) + coalesce(hrin3.total_salary, 0) as total_salary_last_3_months,
-    iff(hrin1.total_salary > 0, 1, 0) + iff(hrin2.total_salary > 0, 1, 0) + iff(hrin3.total_salary > 0, 1, 0) as total_salary_notnull_last_3_months,
+    coalesce(hrmon1.total_salary, 0) + coalesce(hrmon2.total_salary, 0) + coalesce(hrmon3.total_salary, 0) as total_salary_last_3_months,
+    iff(hrmon1.total_salary > 0, 1, 0) + iff(hrmon2.total_salary > 0, 1, 0) + iff(hrmon3.total_salary > 0, 1, 0) as total_salary_notnull_last_3_months,
     round(iff(total_salary_notnull_last_3_months = 0, null, total_salary_last_3_months / total_salary_notnull_last_3_months), 2) as total_salary_prediction,
     -- Employer Cost
-    coalesce(hrin1.total_employer_cost, 0) + coalesce(hrin2.total_employer_cost, 0) + coalesce(hrin3.total_employer_cost, 0) as total_employer_cost_last_3_months,
-    iff(hrin1.total_employer_cost > 0, 1, 0) + iff(hrin2.total_employer_cost > 0, 1, 0) + iff(hrin3.total_employer_cost > 0, 1, 0) as total_employer_cost_notnull_last_3_months,
+    coalesce(hrmon1.total_employer_cost, 0) + coalesce(hrmon2.total_employer_cost, 0) + coalesce(hrmon3.total_employer_cost, 0) as total_employer_cost_last_3_months,
+    iff(hrmon1.total_employer_cost > 0, 1, 0) + iff(hrmon2.total_employer_cost > 0, 1, 0) + iff(hrmon3.total_employer_cost > 0, 1, 0) as total_employer_cost_notnull_last_3_months,
     round(iff(total_employer_cost_notnull_last_3_months = 0, null, total_employer_cost_last_3_months / total_employer_cost_notnull_last_3_months), 2) as total_employer_cost_prediction,
     -- Management fee
-    coalesce(hrin1.total_management_fee, 0) + coalesce(hrin2.total_management_fee, 0) + coalesce(hrin3.total_management_fee, 0) as management_fee_last_3_months,
-    iff(hrin1.total_management_fee > 0, 1, 0) + iff(hrin2.total_management_fee > 0, 1, 0) + iff(hrin3.total_management_fee > 0, 1, 0) as management_fee_notnull_last_3_months,
+    coalesce(hrmon1.total_management_fee, 0) + coalesce(hrmon2.total_management_fee, 0) + coalesce(hrmon3.total_management_fee, 0) as management_fee_last_3_months,
+    iff(hrmon1.total_management_fee > 0, 1, 0) + iff(hrmon2.total_management_fee > 0, 1, 0) + iff(hrmon3.total_management_fee > 0, 1, 0) as management_fee_notnull_last_3_months,
     round(iff(management_fee_notnull_last_3_months = 0, null, management_fee_last_3_months / management_fee_notnull_last_3_months), 2) as management_fee_prediction,
+    -- Deposit + Refund
+    idr.total_amount as total_deposit_refund,
     -- PAYIN
     case 
         when date_part('day', dd.start_date) = 16 then i0.total_amount
@@ -362,33 +400,34 @@ select
     end as invoice_payin_amount_current_month,
     case 
         when date_part('day', dd.start_date) = 16
-            then (prorata_multiplier * coalesce(nullifzero(hrin.total_salary), total_salary_prediction))
-                + (prorata_multiplier * coalesce(nullifzero(hrin.total_employer_cost), total_employer_cost_prediction))
-                + coalesce(nullifzero(hrin.total_management_fee), management_fee_prediction)
-                + coalesce(nullifzero(hrin.total_signing_bonus_with_employer_cost), contract_signing_bonus)
-                + coalesce(nullifzero(hrin.total_severance), contract_severance_amount)
-                + coalesce(nullifzero(hrin.legal_fee), contract_legal_fee_amount)
-                + coalesce(nullifzero(hrin.total_health_allowance_benefit), c.client_healthcare_cost)
-                + coalesce(hrin.total_payin_non_recurr, 0)
+            then (prorata_multiplier * coalesce(nullifzero(hrmon.total_salary), total_salary_prediction))
+                + (prorata_multiplier * coalesce(nullifzero(hrmon.total_employer_cost), total_employer_cost_prediction))
+                + coalesce(nullifzero(hrmon.total_management_fee), management_fee_prediction)
+                + coalesce(nullifzero(hrmon.total_signing_bonus_with_employer_cost), contract_signing_bonus)
+                + coalesce(nullifzero(hrmon.total_severance), contract_severance_amount)
+                + coalesce(nullifzero(hrmon.legal_fee), contract_legal_fee_amount)
+                + coalesce(nullifzero(hrmon.total_health_allowance_benefit), c.client_healthcare_cost)
+                + coalesce(hrmon.total_payin_non_recurr, 0)
         else 0
     end as invoice_payin_pred_current_month,
     case 
         when date_part('day', dd.start_date) = 16
-            then (prorata_multiplier * coalesce(nullifzero(hrin.total_salary), contract_monthly_salary))
-                + (prorata_multiplier * coalesce(nullifzero(hrin.total_employer_cost), contract_employer_cost))
-                + coalesce(nullifzero(hrin.total_management_fee), contract_management_fee)
-                + coalesce(nullifzero(hrin.total_signing_bonus_with_employer_cost), contract_signing_bonus)
-                + coalesce(nullifzero(hrin.total_severance), contract_severance_amount)
-                + coalesce(nullifzero(hrin.legal_fee), contract_legal_fee_amount)
-                + coalesce(nullifzero(hrin.total_health_allowance_benefit), c.client_healthcare_cost)
-                + coalesce(hrin.total_payin_non_recurr, 0)
+            then (prorata_multiplier * coalesce(nullifzero(hrmon.total_salary), contract_monthly_salary))
+                + (prorata_multiplier * coalesce(nullifzero(hrmon.total_employer_cost), contract_employer_cost))
+                + coalesce(nullifzero(hrmon.total_management_fee), contract_management_fee)
+                + coalesce(nullifzero(hrmon.total_signing_bonus_with_employer_cost), contract_signing_bonus)
+                + coalesce(nullifzero(hrmon.total_severance), contract_severance_amount)
+                + coalesce(nullifzero(hrmon.legal_fee), contract_legal_fee_amount)
+                + coalesce(nullifzero(hrmon.total_health_allowance_benefit), c.client_healthcare_cost)
+                + coalesce(hrmon.total_payin_non_recurr, 0)
         else 0 
     end as contract_payin_pred_current_month,
     case
         when invoice_payin_amount_current_month > 0 then invoice_payin_amount_current_month
         when invoice_payin_pred_current_month > 0 then invoice_payin_pred_current_month
         when contract_payin_pred_current_month > 0 then contract_payin_pred_current_month
-    end as payin_amount_forecast,
+    end as payin_amount_forecast_without_deposit_refund,
+    payin_amount_forecast_without_deposit_refund + total_deposit_refund as payin_amount_forecast,
     case
         when invoice_payin_amount_current_month > 0 then 'invoice actual'
         when invoice_payin_pred_current_month > 0 then 'invoice prediction'
@@ -398,50 +437,50 @@ select
     -- PAYOUT
     case
         when c.payroll_cycle_type = 'MONTHLY' and date_part('day', dd.start_date) = 16
-            then hrin.total_payout
+            then hrmon.total_payout
         when c.payroll_cycle_type = 'MONTHLY' and date_part('day', dd.start_date) != 16 
             then 0
         when c.payroll_cycle_type = 'BIMONTHLY'
-            then hrout.total_payout
+            then hrbimon.total_payout
         else 0
     end as invoice_payout_amount_current_month,
     case 
         when c.payroll_cycle_type = 'MONTHLY' and date_part('day', dd.start_date) = 16
-            then (prorata_multiplier * coalesce(nullifzero(hrin.total_salary), total_salary_prediction))
-                + (prorata_multiplier * coalesce(nullifzero(hrin.total_employer_cost), total_employer_cost_prediction))
-                + coalesce(nullifzero(hrin.total_signing_bonus_with_employer_cost), contract_signing_bonus)
-                + coalesce(nullifzero(hrin.total_severance), contract_severance_amount)
-                + coalesce(nullifzero(hrin.total_health_allowance_benefit), c.client_healthcare_cost)
-                + coalesce(hrin.total_payout_non_recurr, 0)
+            then (prorata_multiplier * coalesce(nullifzero(hrmon.total_salary), total_salary_prediction))
+                + (prorata_multiplier * coalesce(nullifzero(hrmon.total_employer_cost), total_employer_cost_prediction))
+                + coalesce(nullifzero(hrmon.total_signing_bonus_with_employer_cost), contract_signing_bonus)
+                + coalesce(nullifzero(hrmon.total_severance), contract_severance_amount)
+                + coalesce(nullifzero(hrmon.total_health_allowance_benefit), c.client_healthcare_cost)
+                + coalesce(hrmon.total_payout_non_recurr, 0)
         when c.payroll_cycle_type = 'MONTHLY' and date_part('day', dd.start_date) != 16 
             then 0
         when c.payroll_cycle_type = 'BIMONTHLY'
-            then (prorata_multiplier * coalesce(nullifzero(hrin.total_salary), total_salary_prediction) / 2)
-                + (prorata_multiplier * coalesce(nullifzero(hrin.total_employer_cost), total_employer_cost_prediction) / 2)
-                + coalesce(nullifzero(hrout.total_signing_bonus_with_employer_cost), contract_signing_bonus)
-                + coalesce(nullifzero(hrout.total_severance), contract_severance_amount)
-                + coalesce(nullifzero(hrout.legal_fee), contract_legal_fee_amount)
-                + coalesce(nullifzero(hrout.total_health_allowance_benefit), c.client_healthcare_cost)
-                + coalesce(hrout.total_payout_non_recurr, 0)
+            then (prorata_multiplier * coalesce(nullifzero(hrmon.total_salary), total_salary_prediction) / 2)
+                + (prorata_multiplier * coalesce(nullifzero(hrmon.total_employer_cost), total_employer_cost_prediction) / 2)
+                + coalesce(nullifzero(hrbimon.total_signing_bonus_with_employer_cost), contract_signing_bonus)
+                + coalesce(nullifzero(hrbimon.total_severance), contract_severance_amount)
+                + coalesce(nullifzero(hrbimon.legal_fee), contract_legal_fee_amount)
+                + coalesce(nullifzero(hrbimon.total_health_allowance_benefit), c.client_healthcare_cost)
+                + coalesce(hrbimon.total_payout_non_recurr, 0)
         else 0
     end::numeric(38,2) as invoice_payout_pred_current_month,
     case 
         when c.payroll_cycle_type = 'MONTHLY' and date_part('day', dd.start_date) = 16
-            then (prorata_multiplier * coalesce(nullifzero(hrin.total_salary), contract_monthly_salary))
-                + (prorata_multiplier * coalesce(nullifzero(hrin.total_employer_cost), contract_employer_cost))
-                + coalesce(nullifzero(hrin.total_signing_bonus_with_employer_cost), contract_signing_bonus)
-                + coalesce(nullifzero(hrin.total_severance), contract_severance_amount)
-                + coalesce(nullifzero(hrin.total_health_allowance_benefit), c.client_healthcare_cost)
-                + coalesce(hrin.total_payin_non_recurr, 0)
+            then (prorata_multiplier * coalesce(nullifzero(hrmon.total_salary), contract_monthly_salary))
+                + (prorata_multiplier * coalesce(nullifzero(hrmon.total_employer_cost), contract_employer_cost))
+                + coalesce(nullifzero(hrmon.total_signing_bonus_with_employer_cost), contract_signing_bonus)
+                + coalesce(nullifzero(hrmon.total_severance), contract_severance_amount)
+                + coalesce(nullifzero(hrmon.total_health_allowance_benefit), c.client_healthcare_cost)
+                + coalesce(hrmon.total_payout_non_recurr, 0)
         when c.payroll_cycle_type = 'MONTHLY' and date_part('day', dd.start_date) != 16 
             then 0
         when c.payroll_cycle_type = 'BIMONTHLY'
-            then (prorata_multiplier * coalesce(nullifzero(hrin.total_salary), contract_monthly_salary) / 2)
-                + (prorata_multiplier * coalesce(nullifzero(hrin.total_employer_cost), contract_employer_cost) / 2)
-                + coalesce(nullifzero(hrout.total_signing_bonus_with_employer_cost), contract_signing_bonus)
-                + coalesce(nullifzero(hrout.total_severance), contract_severance_amount)
-                + coalesce(nullifzero(hrout.total_health_allowance_benefit), c.client_healthcare_cost)
-                + coalesce(hrout.total_payin_non_recurr, 0)
+            then (prorata_multiplier * coalesce(nullifzero(hrmon.total_salary), contract_monthly_salary) / 2)
+                + (prorata_multiplier * coalesce(nullifzero(hrmon.total_employer_cost), contract_employer_cost) / 2)
+                + coalesce(nullifzero(hrbimon.total_signing_bonus_with_employer_cost), contract_signing_bonus)
+                + coalesce(nullifzero(hrbimon.total_severance), contract_severance_amount)
+                + coalesce(nullifzero(hrbimon.total_health_allowance_benefit), c.client_healthcare_cost)
+                + coalesce(hrbimon.total_payout_non_recurr, 0)
         else 0
     end::numeric(38,2) as contract_payout_pred_current_month,
     case
@@ -490,21 +529,21 @@ from
         on c.contract_start_date <= dd.end_date
         and (c.contract_end_date >= dd.start_date
             or c.contract_end_date is null)
-    left join hourly_report_in hrin
-        on c.contract_id = hrin.contract_id
-        and hrin.reported_month = dd.month
-    left join hourly_report_in hrin1
-        on c.contract_id = hrin1.contract_id
-        and hrin1.reported_month + interval '1 month' = dd.month
-    left join hourly_report_in hrin2
-        on c.contract_id = hrin2.contract_id
-        and hrin2.reported_month + interval '2 month' = dd.month
-    left join hourly_report_in hrin3
-        on c.contract_id = hrin3.contract_id
-        and hrin3.reported_month + interval '3 month' = dd.month
-    left join hourly_report_out hrout
-        on c.contract_id = hrout.contract_id
-        and hrout.reported_cycle between dd.start_date and dd.end_date
+    left join hourly_report_monthly hrmon
+        on c.contract_id = hrmon.contract_id
+        and hrmon.reported_month = dd.month
+    left join hourly_report_monthly hrmon1
+        on c.contract_id = hrmon1.contract_id
+        and hrmon1.reported_month + interval '1 month' = dd.month
+    left join hourly_report_monthly hrmon2
+        on c.contract_id = hrmon2.contract_id
+        and hrmon2.reported_month + interval '2 month' = dd.month
+    left join hourly_report_monthly hrmon3
+        on c.contract_id = hrmon3.contract_id
+        and hrmon3.reported_month + interval '3 month' = dd.month
+    left join hourly_report_bimonthly hrbimon
+        on c.contract_id = hrbimon.contract_id
+        and hrbimon.reported_cycle between dd.start_date and dd.end_date
     left join payrolls p0
         on c.contract_id = p0.contract_id
         and p0.pay_cycle_end between dd.start_date and dd.end_date
@@ -520,4 +559,7 @@ from
     left join invoices i0
         on c.contract_id = i0.contract_id
         and i0.issued_at_month = dd.month
+    left join invoices_deposit_refund idr
+        on c.contract_id = idr.contract_id
+        and idr.issued_at_month = dd.month
 order by 2 desc, 4
