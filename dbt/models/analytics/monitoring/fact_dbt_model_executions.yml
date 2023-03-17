@@ -22,6 +22,8 @@ models:
         - name: materialization
         - name: tags
           description: Tags for the model in dbt, eg "hourly"
+        - name: depends_on_nodes
+          description: List of notes that the model depends on
         - name: compute_cost
           description: The total Snowflake compute cost for the query, in local currency
         - name: warehouse_name

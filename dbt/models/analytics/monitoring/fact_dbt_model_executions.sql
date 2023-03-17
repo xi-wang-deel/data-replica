@@ -9,8 +9,34 @@ with model_executions as (
     select * from {{ ref('stg_dbt_artifacts__model_executions') }}
 ),
 
+snapshot_executions as (
+    select * from {{ ref('stg_dbt_artifacts__snapshot_executions') }}
+),
+
 models as (
-    select * from {{ ref('stg_dbt_artifacts__models') }}
+    select
+        *,
+        'model' as resource_type
+    from {{ ref('stg_dbt_artifacts__models') }}
+),
+
+snapshots as (
+    select
+        *,
+        'snapshot' as resource_type
+    from {{ ref('stg_dbt_artifacts__snapshots') }}
+),
+
+executions as (
+    select * from model_executions
+    union
+    select * from snapshot_executions
+),
+
+models_snapshots as (
+    select * from models
+    union
+    select * from snapshots
 ),
 
 dbt_queries as (
@@ -40,15 +66,17 @@ dbt_queries as (
 
 select
     -- IDs
-    model_executions.invocation_id,
+    executions.invocation_id,
 
     -- Model Info
-    models.database,
-    model_executions.schema,
-    model_executions.model,
-    models.folder,
-    models.materialization,
-    models.tags,
+    models_snapshots.database,
+    executions.schema,
+    executions.model,
+    models_snapshots.folder,
+    models_snapshots.materialization,
+    models_snapshots.tags,
+    models_snapshots.resource_type,
+    models_snapshots.depends_on_nodes,
 
     -- Query Info
     dbt_queries.compute_cost,
@@ -56,7 +84,7 @@ select
     dbt_queries.warehouse_size,
 
     -- Timing
-    model_executions.total_run_time_seconds_dbt,
+    executions.total_run_time_seconds_dbt,
     dbt_queries.total_run_time_seconds_snowflake,
     dbt_queries.execution_time_seconds_snowflake,
     dbt_queries.compilation_time_seconds_snowflake,
@@ -73,16 +101,18 @@ select
     dbt_queries.credits_used,
 
     -- Timestamps
-    model_executions.dbt_run_started_at,
-    model_executions.dbt_run_completed_at,
+    executions.dbt_run_started_at,
+    executions.dbt_run_completed_at,
     dbt_queries.query_started_at,
     dbt_queries.query_completed_at
 
-from model_executions
-    join models
-        on model_executions.invocation_id = models.invocation_id
-        and model_executions.schema = models.schema
-        and model_executions.model = models.model
+from executions
+
+    join models_snapshots
+        on executions.invocation_id = models_snapshots.invocation_id
+        and executions.schema = models_snapshots.schema
+        and executions.model = models_snapshots.model
+
     left join dbt_queries
-        on model_executions.invocation_id = dbt_queries.invocation_id
-        and model_executions.node_id = dbt_queries.node_id
+        on executions.invocation_id = dbt_queries.invocation_id
+        and executions.node_id = dbt_queries.node_id

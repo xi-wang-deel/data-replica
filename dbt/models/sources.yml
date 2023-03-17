@@ -353,6 +353,8 @@ sources:
     tables:
       - name: models
       - name: model_executions
+      - name: snapshots
+      - name: snapshot_executions
 
   - name: raw_information_schema
     database: RAW

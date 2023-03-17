@@ -6,7 +6,7 @@ models:
     description: |
       Data Owner: Petter Premberg
 
-      Staging model for Model Executions in dbt_artifacts, docs: 
+      Staging model for Models in dbt_artifacts, docs: 
       
       https://brooklyn-data.github.io/dbt_artifacts/#!/model/model.dbt_artifacts.models
 
@@ -16,3 +16,4 @@ models:
       - name: folder
       - name: materialization
       - name: tags
+      - name: depends_on_nodes

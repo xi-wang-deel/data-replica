@@ -1,6 +1,0 @@
-version: 2
-
-models:
-
-  - name: models
-  - name: model_executions
