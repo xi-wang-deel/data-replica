@@ -393,6 +393,11 @@ view: fact_invoices {
     sql: ${TABLE}."PARENT_INVOICE_ID" ;;
   }
 
+  dimension: shield_msa_invoice_id {
+    type: number
+    sql: ${TABLE}."SHIELD_MSA_INVOICE_ID" ;;
+  }
+
   dimension: payment_amount {
     type: number
     sql: ${TABLE}."PAYMENT_AMOUNT" ;;
