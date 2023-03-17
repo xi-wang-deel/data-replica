@@ -146,7 +146,7 @@ join_all_objects as (
         stg_salesforce_case.account_executive_c as account_executive_id,
         stg_salesforce_case.hold_marker_c as is_on_hold,
         coalesce(
-            stg_salesforce_case.subject ilike ('%fast%track') or stg_salesforce_case.subject ilike ('%ft%'), false
+            lower(stg_salesforce_case.subject) like ('%fast%track%') or lower(stg_salesforce_case.subject) like ('%ft%'), false
         ) as is_fast_track,
         coalesce(
             stg_salesforce_case.petition_token_c, stg_salesforce_case.app_2_id_c
@@ -210,7 +210,7 @@ join_all_objects as (
                 case when case_type in ('H-1B', 'H-1B1', 'E-3', 'TN-USCIS', 'TN - Border') and is_fast_track = true and case_production_time <= '21' then true end,
                 case when case_type in ('EAD/AP Renewal', 'B-1', 'I-539', 'I-485', 'I-485 (Principle)', 'I-485 (Dependent)', 'I-130') and is_fast_track = false and case_production_time <= '42' then true end,
                 case when case_type in ('EAD/AP Renewal', 'B-1', 'I-539', 'I-485', 'I-485 (Principle)', 'I-485 (Dependent)', 'I-130') and is_fast_track = true and case_production_time <= '21' then true end,
-                case when case_type not in ('EAD/AP Renewal', 'B-1', 'I-539', 'I-485', 'I-485 (Principle)', 'I-485 (Dependent)', 'I-130', 'H-1B', 'H-1B1', 'E-3', 'TN-USCIS', 'TN - Border', 'O-1A', 'EB-1A', 'EB-2 NIW', 'L-1A' ) and case_production_time <= '56' then true end,
+                case when case_type not in ('EAD/AP Renewal', 'B-1', 'I-539', 'I-485', 'I-485 (Principle)', 'I-485 (Dependent)', 'I-130', 'H-1B', 'H-1B1', 'E-3', 'TN-USCIS', 'TN - Border', 'O-1A', 'EB-1A', 'EB-2 NIW', 'L-1A') and case_production_time <= '56' then true end,
                 false
         ) as is_within_production_sla,
 
