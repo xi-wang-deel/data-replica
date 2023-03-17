@@ -122,6 +122,16 @@ view: fact_dbt_model_executions {
     sql: ${TABLE}."WAREHOUSE_NAME" ;;
   }
 
+  dimension: resource_type {
+    type: string
+    sql: ${TABLE}."RESOURCE_TYPE" ;;
+  }
+
+  dimension: depends_on_nodes {
+    type: string
+    sql: ${TABLE}."DEPENDS_ON_NODES" ;;
+  }
+
   dimension: warehouse_size {
     type: string
     sql: ${TABLE}."WAREHOUSE_SIZE" ;;
@@ -142,6 +152,9 @@ view: fact_dbt_model_executions {
       value: "Materialization"
     }
     allowed_value: {
+      value: "Resource Type"
+    }
+    allowed_value: {
       value: "No Breakdown"
     }
   }
@@ -152,6 +165,7 @@ view: fact_dbt_model_executions {
       when {% parameter breakdown_parameter %} = 'Warehouse Size' then ${warehouse_size}
       when {% parameter breakdown_parameter %} = 'Database' then ${database}
       when {% parameter breakdown_parameter %} = 'Materialization' then ${materialization}
+      when {% parameter breakdown_parameter %} = 'Resource Type' then ${resource_type}
       when {% parameter breakdown_parameter %} = 'No Breakdown' then null
       end
     ;;
@@ -240,11 +254,6 @@ view: fact_dbt_model_executions {
     sql: ${TABLE}."BYTES_WRITTEN" ;;
   }
 
-  measure: compilation_time_seconds_snowflake {
-    type: sum
-    sql: ${TABLE}."COMPILATION_TIME_SECONDS_SNOWFLAKE" ;;
-  }
-
   measure: compute_cost {
     type: sum
     sql: ${TABLE}."COMPUTE_COST" ;;
@@ -275,29 +284,112 @@ view: fact_dbt_model_executions {
     sql: ${TABLE}."PARTITIONS_TOTAL" ;;
   }
 
+  measure: compilation_time_seconds_snowflake {
+    group_label: "Query Timing"
+    type: sum
+    sql: ${TABLE}."COMPILATION_TIME_SECONDS_SNOWFLAKE" ;;
+    value_format_name: decimal_0
+  }
+
+  measure: compilation_time_minutes_snowflake {
+    group_label: "Query Timing"
+    type: sum
+    sql: ${TABLE}."COMPILATION_TIME_SECONDS_SNOWFLAKE" / 60.0 ;;
+    value_format_name: decimal_1
+  }
+
+  measure: compilation_time_hours_snowflake {
+    group_label: "Query Timing"
+    type: sum
+    sql: ${TABLE}."COMPILATION_TIME_SECONDS_SNOWFLAKE" / 60.0 / 60.0 ;;
+    value_format_name: decimal_1
+  }
+
   measure: execution_time_seconds_snowflake {
     group_label: "Query Timing"
     type: sum
     sql: ${TABLE}."EXECUTION_TIME_SECONDS_SNOWFLAKE" ;;
+    value_format_name: decimal_0
   }
+
+  measure: execution_time_minutes_snowflake {
+    group_label: "Query Timing"
+    type: sum
+    sql: ${TABLE}."EXECUTION_TIME_SECONDS_SNOWFLAKE" / 60.0 ;;
+    value_format_name: decimal_1
+  }
+
+  measure: execution_time_hours_snowflake {
+    group_label: "Query Timing"
+    type: sum
+    sql: ${TABLE}."EXECUTION_TIME_SECONDS_SNOWFLAKE" / 60.0 / 60.0 ;;
+    value_format_name: decimal_1
+  }
+
 
   measure: queued_overload_time_seconds_snowflake {
     group_label: "Query Timing"
     type: sum
     sql: ${TABLE}."QUEUED_OVERLOAD_TIME_SECONDS_SNOWFLAKE" ;;
+    value_format_name: decimal_0
+  }
+
+  measure: queued_overload_time_minutes_snowflake {
+    group_label: "Query Timing"
+    type: sum
+    sql: ${TABLE}."QUEUED_OVERLOAD_TIME_SECONDS_SNOWFLAKE" / 60.0 ;;
+    value_format_name: decimal_1
+  }
+
+  measure: queued_overload_time_hours_snowflake {
+    group_label: "Query Timing"
+    type: sum
+    sql: ${TABLE}."QUEUED_OVERLOAD_TIME_SECONDS_SNOWFLAKE" / 60.0 / 60.0 ;;
+    value_format_name: decimal_1
   }
 
   measure: queued_provisioning_time_seconds_snowflake {
     group_label: "Query Timing"
     type: sum
     sql: ${TABLE}."QUEUED_PROVISIONING_TIME_SECONDS_SNOWFLAKE" ;;
+    value_format_name: decimal_0
+  }
+
+  measure: queued_provisioning_time_minutes_snowflake {
+    group_label: "Query Timing"
+    type: sum
+    sql: ${TABLE}."QUEUED_PROVISIONING_TIME_SECONDS_SNOWFLAKE" / 60.0 ;;
+    value_format_name: decimal_1
+  }
+
+  measure: queued_provisioning_time_hours_snowflake {
+    group_label: "Query Timing"
+    type: sum
+    sql: ${TABLE}."QUEUED_PROVISIONING_TIME_SECONDS_SNOWFLAKE" / 60.0 / 60.0 ;;
+    value_format_name: decimal_1
   }
 
   measure: queued_repair_time_seconds_snowflake {
     group_label: "Query Timing"
     type: sum
     sql: ${TABLE}."QUEUED_REPAIR_TIME_SECONDS_SNOWFLAKE" ;;
+    value_format_name: decimal_0
   }
+
+  measure: queued_repair_time_minutes_snowflake {
+    group_label: "Query Timing"
+    type: sum
+    sql: ${TABLE}."QUEUED_REPAIR_TIME_SECONDS_SNOWFLAKE" / 60.0 ;;
+    value_format_name: decimal_1
+  }
+
+  measure: queued_repair_time_hours_snowflake {
+    group_label: "Query Timing"
+    type: sum
+    sql: ${TABLE}."QUEUED_REPAIR_TIME_SECONDS_SNOWFLAKE" / 60.0 / 60.0 ;;
+    value_format_name: decimal_1
+  }
+
 
   measure: cost_per_invocation {
     type: number
