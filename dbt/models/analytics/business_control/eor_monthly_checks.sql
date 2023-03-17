@@ -42,6 +42,7 @@ base_model as (
         {{ ref('fact_invoices') }} as fi
         on fi.contract_id = fc.contract_id
         and dd.month = date_trunc('month', fi.issued_at)
+        and fi.type not in ('REFUND_STATEMENT', 'CREDIT_NOTE')
     left join
         {{ ref('dim_organization') }} as do
         on do.organization_id = fc.organization_id
