@@ -146,9 +146,23 @@ view: pts_contracts {
     type: number
     value_format: "00.0%"
     sql: ${count_pts_contracts_complete} / nullif(${sum_pts_target_active_contracts}, 0) ;;
+    link: {label: "PTS by CSM"  url: "{{ pts_pct_csm_drill._link }}&sorts=pts_contracts.pct_pts_complete+desc"}
     link: {label: "Organization Details"  url: "{{ organization_level_details._link }}"}
     link: {label: "Contract Details"      url: "{{ contract_level_details._link }}"}
   }
+
+measure: pts_pct_csm_drill {
+  drill_fields: [
+    organization.sf_onboarding_manager_name,
+    salesforce_users.user_email,
+    count_unique_orgs,
+    sum_pts_target_active_contracts,
+    count_pts_contracts_complete,
+    pct_pts_complete
+  ]
+  hidden:yes
+  sql: 1=1 ;;
+}
 
 measure: organization_level_details {
   drill_fields: [organization_level_details*]
@@ -168,6 +182,8 @@ set: organization_level_details {
     organization_id,
     organization.company_name,
     organization.sf_onboarding_manager_name,
+    salesforce_users.user_email,
+    pts_target_first_payment_date,
     sum_pts_target_active_contracts,
     count_pts_contracts_complete,
     pct_pts_complete
@@ -179,6 +195,7 @@ set: contract_level_details {
     organization_id,
     organization.company_name,
     organization.sf_onboarding_manager_name,
+    salesforce_users.user_email,
     contract_id,
     contract_type_group,
     is_pts_complete
