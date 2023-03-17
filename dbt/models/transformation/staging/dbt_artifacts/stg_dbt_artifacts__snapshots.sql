@@ -10,7 +10,7 @@ select
     schema,
     database,
     split_part(path, '/', 3) as folder,
-    null as materialization,
+    'snapshot' as materialization,
     null as tags,
     depends_on_nodes
 from {{ source('dbt_artifacts', 'snapshots') }}
