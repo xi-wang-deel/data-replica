@@ -559,6 +559,20 @@ view: fact_invoices {
     sql: ${TABLE}."SAAS_FEE_SERVICE_REPORT_PERIOD" ;;
   }
 
+  dimension: tms_vs_invoice_amount_delta {
+    label: "TMS vs Invoice Amount Delta"
+    type: number
+    sql: ${TABLE}."TMS_VS_INVOICE_AMOUNT_DELTA" ;;
+    description: "Calculates Delta between TMS transacion in LC & Invoice Payment Amount"
+  }
+
+  dimension: tms_vs_invoice_amount_check_category {
+    label: "TMS vs Invoice Amount Check Category"
+    type: string
+    sql: ${TABLE}."TMS_VS_INVOICE_AMOUNT_CHECK_CATEGORY" ;;
+    description: "If delta is within 10$ is considered Fully Paid, >10 Overpaid, <10 Underpaid"
+  }
+
   ##################################
   # Hourly Report Pivoted Dimensions
   ##################################
@@ -1634,6 +1648,13 @@ view: fact_invoices {
     type: average
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
     sql:  ${payment_amount_usd} ;;
+  }
+
+  measure: sum_tms_vs_invoice_amount_delta {
+    type: sum
+    label: "Sum TMS vs Invoice Amount Delta"
+    sql: ${tms_vs_invoice_amount_delta};;
+    drill_fields: [invoice_id, tms_vs_invoice_amount_delta, tms_vs_invoice_amount_check_category]
   }
 
 ###############################################

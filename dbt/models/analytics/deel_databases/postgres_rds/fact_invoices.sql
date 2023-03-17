@@ -113,6 +113,20 @@ parent_paid_invoice_number_per_client as (
         min(i.paid_at) over(partition by i.client_profile_id) as first_paid_date_per_client
     from {{ ref('base_invoices') }} i
     where i.parent_invoice_id is null
+),
+
+tms_amount_cross_check as (
+    select
+       r.deel_platform_id,
+       round(sum(tt.amount),2) as tms_amount_in_lc
+
+    from
+        {{ active_snapshot('treasury_reconciliations_snapshot') }} as r
+    left join {{ active_snapshot('treasury_financial_transactions_snapshot') }} as tt
+        on r.reconciliation_id = tt.reconciliation_id
+    where r.deel_platform_id in ('6492474', '6549923', '6567884')
+        and r.deel_platform_type = 'Invoice'
+    group by 1
 )
 
 -- Final select
@@ -253,6 +267,13 @@ select
     rci.outstanding_balance_payment_id,
     coalesce(cs_internal.contractor_profile_id, i.contractor_profile_id) as transformed_contractor_profile_id,
     coalesce(cs_internal.client_profile_id, i.client_profile_id) as transformed_client_profile_id,
+    round(tmsc.tms_amount_in_lc - i.payment_amount,2) as tms_vs_invoice_amount_delta,
+    case
+        when tms_vs_invoice_amount_delta > 10 then 'Overpaid'
+        when tms_vs_invoice_amount_delta < -10 then 'Underpaid'
+        when tms_vs_invoice_amount_delta is null then 'No TMS Tx'
+        else 'TMS Fully Paid'
+    end as tms_vs_invoice_amount_check_category,
 
     --hourly_report_pivoted fields for finance csv tables
     {% for col in hourly_report_cols -%}
@@ -315,6 +336,8 @@ from
         on eori.invoice_id = i.invoice_id
     left join parent_paid_invoice_number_per_client pinpc
         on pinpc.invoice_id = i.invoice_id
+    left join tms_amount_cross_check as tmsc
+        on tmsc.deel_platform_id = i.invoice_id
 where
     {{ filter_out_test_profile_id('i.contractor_profile_id') }} -- TODO: this should be only in one place before/after snapshot
     and {{ filter_out_test_profile_id('i.client_profile_id') }} -- TODO: this should be only in one place before/after snapshot
