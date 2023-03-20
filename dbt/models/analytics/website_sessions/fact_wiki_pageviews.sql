@@ -2,7 +2,7 @@
     materialized = "table",
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'deel_website',
-    tags = ['heap']
+    tags = ['hourly']
 ) }}
 
 select
