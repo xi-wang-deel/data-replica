@@ -73,6 +73,22 @@ vo_unioned as (
         inner join salesforce_users sf
             on sf.user_email = email_combined
             and sf.sub_department = 'Onboarding'
+
+    union all
+
+    select
+        'support' as leaderboard_type,
+        vo.*,
+        coalesce(vo.email, vac.obm_email) as email_combined,
+        coalesce(vo.organization_id, vac.organization_id) as organization_combined,
+        vac.obm_email = coalesce(vac.obm_email, vo.email) as is_current_assignment
+    from vitally_accounts as vac
+        full outer join vitally_objects as vo
+            on vac.account_id = vo.account_id
+            and vac.obm_email = vo.email
+        inner join salesforce_users sf
+            on sf.user_email = email_combined
+            and sf.sub_department = 'Support'
 ),
 
 final as (
