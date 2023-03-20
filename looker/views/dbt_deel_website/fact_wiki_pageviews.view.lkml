@@ -1,4 +1,6 @@
 view: fact_wiki_pageviews {
+  sql_table_name: "DBT_DEEL_WEBSITE"."FACT_WIKI_PAGEVIEWS"
+  ;;
 
   dimension: user_id {
     type: string
