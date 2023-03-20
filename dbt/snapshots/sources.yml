@@ -167,6 +167,7 @@ sources:
       - name: adjustmentrequest
       - name: adjustment_categories
       - name: adjustment_category_groups
+      - name: payroll_verification_details
 
   - name: deel_hr
     database: RAW

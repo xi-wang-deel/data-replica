@@ -1,0 +1,34 @@
+version: 2
+
+models:
+  - name: stg_deel_eor_experience__payroll_verification_details
+    description: |
+      Data Owner: Yujun LIU
+
+      DEV Owner: Core Payroll EMEA
+
+      This staging file is for preparing the payroll_verification_details data for downstream data modeling.
+
+    columns:
+      - name: payroll_verification_detail_id
+        description: |
+          {{ doc("deel_eor_experience_payroll_verification_details__id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: reviewer_user_id
+        description: |
+          {{ doc("deel_eor_experience_payroll_verification_details__reviewed_by_user_id") }}
+
+      - name: escalation_description
+        description: |
+          {{ doc("deel_eor_experience_payroll_verification_details__escalation_description") }}
+
+      - name: escalation_reason
+        description: |
+          {{ doc("deel_eor_experience_payroll_verification_details__escalation_reason") }}
+
+      - name: zendesk_ticket_link
+        description: |
+          {{ doc("deel_eor_experience_payroll_verification_details__zendesk_ticket_link") }}

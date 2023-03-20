@@ -37,6 +37,8 @@ select
     ac.adjustment_category_name,
     acg.adjustment_category_group_name,
     acg.payroll_report_column_system_name,
+    pvd.escalation_reason,
+    pvd.escalation_description,
 
     -- Numerics
     ar.amount,
@@ -57,3 +59,5 @@ left join {{ ref('stg_deel_eor_experience__adjustment_categories') }} ac
     on ac.adjustment_category_id = ar.adjustment_category_id
 left join {{ ref('stg_deel_eor_experience__adjustment_category_groups') }} acg
     on acg.adjustment_category_group_id = ac.adjustment_category_group_id
+left join {{ ref('stg_deel_eor_experience__payroll_verification_details') }} pvd
+    on ar.payroll_verification_detail_id = pvd.payroll_verification_detail_id

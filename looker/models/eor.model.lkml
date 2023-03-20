@@ -6,6 +6,7 @@ include: "../views/dbt_postgres_rds/*.view.lkml"
 # Specific includes, order alphabetically
 include: "../views/dbt_admin/*.view.lkml"
 include: "../views/dbt_eor/*.view.lkml"
+include: "../views/dbt_eor/*/*.view.lkml"
 include: "../views/dbt_sales/*.view.lkml"
 include: "../models/eor.model.lkml"
 include: "../views/dbt_treasury/*.view.lkml"
