@@ -22,6 +22,13 @@ view: dim_jira_status_duration {
     value_format_name: duration_hours
   }
 
+  dimension: total_hours_as_new {
+    type: number
+    group_label: "Time on status - hours"
+    sql: coalesce(${TABLE}."TOTAL_HOURS_AS_NEW",0) ;;
+    value_format_name: duration_hours
+  }
+
   dimension: total_hours_as_in_progress {
     type: number
     group_label: "Time on status - hours"
@@ -149,6 +156,13 @@ view: dim_jira_status_duration {
     type: number
     group_label: "Time on status - business hours"
     sql: coalesce(${TABLE}."TOTAL_BUSINESS_HOURS_AS_BACKLOG",0) ;;
+    value_format_name: duration_hours
+  }
+
+  dimension: total_business_hours_as_new {
+    type: number
+    group_label: "Time on status - business hours"
+    sql: coalesce(${TABLE}."TOTAL_BUSINESS_HOURS_AS_NEW",0) ;;
     value_format_name: duration_hours
   }
 
@@ -394,6 +408,14 @@ view: dim_jira_status_duration {
     type: average
     sql: ${total_hours_as_backlog} ;;
     description: "Total time in hours on status backlog"
+    drill_fields: [details*]
+    value_format_name: duration_hours
+  }
+
+  measure: avg_total_hours_as_new {
+    type: average
+    sql: ${total_hours_as_new} ;;
+    description: "Total time in hours on status New"
     drill_fields: [details*]
     value_format_name: duration_hours
   }

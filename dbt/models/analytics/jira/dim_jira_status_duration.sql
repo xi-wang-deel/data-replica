@@ -43,6 +43,7 @@ status_duration as (
         issue_id,
 
         -- Duration in hours (including weekends)
+        sum(case when status = 'New' then date_diff_hours end) as total_hours_as_new,
         sum(case when status = 'Backlog' then date_diff_hours end) as total_hours_as_backlog,
         sum(case when status in ('In  Progress', 'In Progress', 'Work in progress') then date_diff_hours end) as total_hours_as_in_progress,
         sum(case when status = 'Pending External' then date_diff_hours end) as total_hours_as_pending_external,
@@ -64,6 +65,7 @@ status_duration as (
         -- MORE STATUSES TO ADD HERE.
 
         -- Duration in business hours (excluding weekends)
+        sum(case when status = 'New' then date_diff_business_hours end) as total_business_hours_as_new,
         sum(case when status = 'Backlog' then date_diff_business_hours end) as total_business_hours_as_backlog,
         sum(case when status in ('In  Progress', 'In Progress', 'Work in progress') then date_diff_business_hours end) as total_business_hours_as_in_progress,
         sum(case when status = 'Pending External' then date_diff_business_hours end) as total_business_hours_as_pending_external,
