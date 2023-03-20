@@ -22,7 +22,7 @@ view: +vitally_objects {
     group_label: "Onboarding Dimensions"
     description: "Returns TRUE when onboarding status is in ('Onboarding Complete', 'Onboarding Complete - Never Paid')"
     type: yesno
-    sql: ${onboarding_status} in ('Onboarding Complete', 'Onboarding Complete - Never Paid') ;;
+    sql: ${onboarding_status} in ('Onboarding Complete', 'Onboarding Complete - Never Paid', 'Self Onboarding - Never Paid', 'Self Onboarding Complete') ;;
   }
 
   measure: sum_initial_mrr {
