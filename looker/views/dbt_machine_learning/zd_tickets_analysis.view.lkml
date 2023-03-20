@@ -517,16 +517,17 @@ view: zd_tickets_analysis {
   # Expanded ticket info
   set: ticket_full_details {
     fields: [ticket_id, created_at_raw, status, resolution_time_hours, via_channel, domain,
-             root_cause, side_ticket, side_conversation,
-             submitter_email, submitter_profile_type, submitter_country,
-             subject, keywords, extract, problem_statement, description]
+             root_cause, side_ticket, side_conversation, submitter_email,
+             zd_organizations.organization_name, submitter_profile_type,
+             submitter_country, subject, keywords, extract, problem_statement, description]
   }
 
   # Expanded user info
   set: user_details {
     fields: [ticket_id, created_at_raw, via_channel, domain, subject, keywords, extract,
-             submitter_email, submitter_profile_type, submitter_role, submitter_country,
-             device_is_mobile, submitter_created_date, days_requester_exists, past_tickets_count]
+             submitter_email, zd_organizations.organization_name, submitter_profile_type, submitter_role,
+             submitter_country, device_is_mobile, submitter_created_date, days_requester_exists,
+             past_tickets_count]
   }
 
 }
