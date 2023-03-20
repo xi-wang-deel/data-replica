@@ -71,3 +71,31 @@ models:
         tests:
           - unique
           - not_null
+
+  - name: sorted_business
+    description: |
+      Data Owner:
+      
+      This model is for storing the Sorted business data.
+
+    columns:
+      - name: business_id
+        description: |
+          {{ doc("sorted_public__business_id") }}
+        tests:
+          - unique
+          - not_null
+
+  - name: sorted_tax_service_billing
+    description: |
+      Data Owner:
+      
+      This model is for storing the Sorted tax service billings.
+
+    columns:
+      - name: tax_service_billing_id
+        description: |
+          {{ doc("sorted_public__tax_service_billing_id") }}
+        tests:
+          - unique
+          - not_null

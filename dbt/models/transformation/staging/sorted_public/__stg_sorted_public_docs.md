@@ -213,3 +213,95 @@ JSON data indicating the validity of each page of the tax registration
 {% docs sorted_public__data %}
 JSON data for the tax registration
 {% enddocs %}
+
+{% docs sorted_public__tax_service_billing_id %}
+Unique identifier for the tax service billing
+{% enddocs %}
+
+{% docs sorted_public__tax_advisory_id %}
+Unique identifier for the tax advisory firm associated with the tax service billing
+{% enddocs %} 
+
+{% docs sorted_public__tax_advisor_id %}
+Unique identifier for the tax advisor associated with the tax service billing
+{% enddocs %} 
+
+{% docs sorted_public__payment_intent_id %}
+Identifier for the payment intent for the tax service billing
+{% enddocs %} 
+
+{% docs sorted_public__ticket_id %}
+Identifier for the ticket associated with the tax service billing
+{% enddocs %} 
+
+{% docs sorted_public__platform_fee_total_currency %}
+Currency of the total platform fee
+{% enddocs %} 
+
+{% docs sorted_public__platform_fee_net_currency %}
+Currency of the net platform fee
+{% enddocs %} 
+
+{% docs sorted_public__service_type %}
+Type of tax service
+{% enddocs %} 
+
+{% docs sorted_public__state %}
+State of the tax service billing
+{% enddocs %} 
+
+{% docs sorted_public__total_net_amount_currency %}
+Currency of the total net amount
+{% enddocs %} 
+
+{% docs sorted_public__invoice_number %}
+Invoice number for the tax service billing
+{% enddocs %} 
+
+{% docs sorted_public__custom_description %}
+Custom description for the tax service billing
+{% enddocs %} 
+
+{% docs sorted_public__reason %}
+Reason for the tax service billing
+{% enddocs %} 
+
+{% docs sorted_public__billing_country_code %}
+Country code
+{% enddocs %} 
+
+{% docs sorted_public__platform_fee_total %}
+Total platform fee
+{% enddocs %} 
+
+{% docs sorted_public__platform_fee_net %}
+Net platform fee
+{% enddocs %} 
+
+{% docs sorted_public__total_net_amount %}
+Total net amount for the tax service
+{% enddocs %} 
+
+{% docs sorted_public__has_failed_attempt %}
+Flag indicating whether there was a failed attempt to process the tax service billing
+{% enddocs %} 
+
+{% docs sorted_public__has_invoice_error %}
+Flag indicating whether there was an error generating the invoice for the tax service billing
+{% enddocs %} 
+
+{% docs sorted_public__has_notification_error %}
+Flag indicating whether there was an error sending a notification for the tax service billing
+{% enddocs %} 
+
+{% docs sorted_public__service_date %}
+Date of the tax service
+{% enddocs %} 
+
+{% docs sorted_public__payment_date %}
+Date of payment
+{% enddocs %} 
+
+{% docs sorted_public__price_set_on_date %}
+Date when the price for the tax service was set
+{% enddocs %} 
