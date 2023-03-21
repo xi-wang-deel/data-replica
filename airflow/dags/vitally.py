@@ -20,7 +20,7 @@ class VitallyOpperator(BaseOperator):
         self.missing_cols: Dict[str, set] = {}
         [
             self._fetch_records(endpoint)
-            for endpoint in ["conversations", "tasks", "accounts", "notes"]
+            for endpoint in ["conversations", "tasks", "accounts", "notes", "users"]
         ]
 
         [
@@ -85,7 +85,7 @@ class VitallyOpperator(BaseOperator):
                 os.getenv("SNOWFLAKE_TRANSFORMATION_DB"), "dbt_api_vitally", table_name
             )
 
-        request_timeout = 100 if endpoint == "users" else 60
+        request_timeout = 30 if endpoint == "users" else 60
         while cursor is not None:
             status_str = "&status=activeOrChurned" if endpoint == "accounts" else ""
             archivee_status_str = "&archived=true" if archived_flag else ""
