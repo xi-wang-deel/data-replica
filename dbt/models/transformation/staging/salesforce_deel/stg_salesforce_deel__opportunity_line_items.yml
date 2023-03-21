@@ -1,0 +1,32 @@
+version: 2
+
+models:
+
+    - name: stg_salesforce_deel__opportunity_line_items
+
+      description: |
+        Data Owner: Petter Premberg
+        
+        Table that holds line items associated with an opportunity. Each line has a product type, eg EOR, and a 
+        quantity; the number of items of this type that's included        
+
+      columns:
+        - name: opportunity_id
+          description: | 
+            {{ doc("stg_salesforce_deel_opportunity_line_items__opportunity_id") }}
+
+        - name: product_code
+          description: | 
+            {{ doc("stg_salesforce_deel_opportunity_line_items__product_code") }}
+
+        - name: quantity
+          description: | 
+            {{ doc("stg_salesforce_deel_opportunity_line_items__quantity") }}
+
+        - name: created_at
+          description: | 
+            {{ doc("stg_salesforce_deel_opportunity_line_items__created_at") }}
+
+        - name: last_modified_at
+          description: | 
+            {{ doc("stg_salesforce_deel_opportunity_line_items__last_modified_at") }}

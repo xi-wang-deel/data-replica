@@ -15,6 +15,7 @@ sources:
       - name: opportunity_team_member
       - name: account_team_member
       - name: opportunity_contact_role
+      - name: opportunity_line_items
 
     freshness:
       warn_after: {count: 24, period: hour}

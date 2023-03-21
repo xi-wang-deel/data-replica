@@ -15,6 +15,15 @@ opportunity_owners as (
 
 accounts as (
     select * from {{ ref('stg_salesforce_deel__accounts') }}
+),
+
+opportunity_line_items as (
+    select
+        opportunity_id,
+        sum(case when product_code = 'EOR' then quantity end) as num_expected_eor,
+        sum(case when product_code = 'IC' then quantity end) as num_expected_ic
+    from {{ ref('stg_salesforce_deel__opportunity_line_items') }}
+    group by 1
 )
 
 select
@@ -36,8 +45,8 @@ select
     opportunities.is_won,
 
     -- Numeric
-    opportunities.num_expected_ic,
-    opportunities.num_expected_eor,
+    opportunity_line_items.num_expected_ic,
+    opportunity_line_items.num_expected_eor,
 
     -- Timing
     opportunities.opportunity_created_at,
@@ -52,4 +61,5 @@ select
 
 from opportunities
     left join opportunity_owners on opportunities.opportunity_id = opportunity_owners.opportunity_id
+    left join opportunity_line_items on opportunities.opportunity_id = opportunity_line_items.opportunity_id
     left join accounts on opportunities.account_id = accounts.account_id
