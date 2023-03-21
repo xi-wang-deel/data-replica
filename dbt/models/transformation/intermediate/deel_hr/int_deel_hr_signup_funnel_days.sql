@@ -44,7 +44,7 @@ orgs_first_employee_added_date as (
             case when model.is_won = false then date_trunc(day,model.close_date) end as opportunity_lost_date
          from {{ ref('salesforce_model') }} as model
          left join {{ ref('dim_organization') }} as org
-            on org.account = model.account_id
+            on org.account_id = model.account_id
          where
             model.has_ever_hr_product = 1
             and model.is_closed = true
