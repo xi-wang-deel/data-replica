@@ -559,17 +559,17 @@ view: fact_invoices {
     sql: ${TABLE}."SAAS_FEE_SERVICE_REPORT_PERIOD" ;;
   }
 
-  dimension: tms_vs_invoice_amount_delta {
-    label: "TMS vs Invoice Amount Delta"
+  dimension: tms_vs_invoice_lc_amount_delta {
+    label: "TMS vs Invoice Amount LC Delta"
     type: number
-    sql: ${TABLE}."TMS_VS_INVOICE_AMOUNT_DELTA" ;;
+    sql: ${TABLE}."TMS_VS_INVOICE_LC_AMOUNT_DELTA" ;;
     description: "Calculates Delta between TMS transacion in LC & Invoice Payment Amount"
   }
 
-  dimension: tms_vs_invoice_amount_check_category {
-    label: "TMS vs Invoice Amount Check Category"
+  dimension: tms_vs_invoice_lc_amount_check_category {
+    label: "TMS vs Invoice LC Amount Check Category"
     type: string
-    sql: ${TABLE}."TMS_VS_INVOICE_AMOUNT_CHECK_CATEGORY" ;;
+    sql: ${TABLE}."TMS_VS_INVOICE_LC_AMOUNT_CHECK_CATEGORY" ;;
     description: "If delta is within 10$ is considered Fully Paid, >10 Overpaid, <10 Underpaid"
   }
 
@@ -1650,10 +1650,10 @@ view: fact_invoices {
     sql:  ${payment_amount_usd} ;;
   }
 
-  measure: sum_tms_vs_invoice_amount_delta {
+  measure: sum_tms_vs_invoice_lc_amount_delta {
     type: sum
-    label: "Sum TMS vs Invoice Amount Delta"
-    sql: ${tms_vs_invoice_amount_delta};;
+    label: "Sum TMS vs Invoice LC Amount Delta"
+    sql: ${tms_vs_invoice_lc_amount_delta};;
     drill_fields: [invoice_id, tms_vs_invoice_amount_delta, tms_vs_invoice_amount_check_category]
   }
 

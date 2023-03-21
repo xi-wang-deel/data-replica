@@ -118,7 +118,8 @@ parent_paid_invoice_number_per_client as (
 tms_amount_cross_check as (
     select
        r.deel_platform_id,
-       round(sum(tt.amount),2) as tms_amount_in_lc
+       round(sum(tt.amount),2) as tms_amount_in_lc,
+       round(sum(tt.fee),2) as tms_fee_in_lc
 
     from
         {{ active_snapshot('treasury_reconciliations_snapshot') }} as r
@@ -267,13 +268,13 @@ select
     rci.outstanding_balance_payment_id,
     coalesce(cs_internal.contractor_profile_id, i.contractor_profile_id) as transformed_contractor_profile_id,
     coalesce(cs_internal.client_profile_id, i.client_profile_id) as transformed_client_profile_id,
-    round(tmsc.tms_amount_in_lc - i.payment_amount,2) as tms_vs_invoice_amount_delta,
+    round(tmsc.tms_amount_in_lc + tmsc.tms_fee_in_lc - i.payment_amount,2) as tms_vs_invoice_lc_amount_delta,
     case
-        when tms_vs_invoice_amount_delta > 10 then 'Overpaid'
-        when tms_vs_invoice_amount_delta < -10 then 'Underpaid'
-        when tms_vs_invoice_amount_delta is null then 'No TMS Tx'
+        when tms_vs_invoice_lc_amount_delta > 5 then 'Overpaid'
+        when tms_vs_invoice_lc_amount_delta < -5 then 'Underpaid'
+        when tms_vs_invoice_lc_amount_delta is null then 'No TMS Tx'
         else 'TMS Fully Paid'
-    end as tms_vs_invoice_amount_check_category,
+    end as tms_vs_invoice_lc_amount_check_category,
 
     --hourly_report_pivoted fields for finance csv tables
     {% for col in hourly_report_cols -%}
