@@ -640,6 +640,11 @@ dimension_group: sla_start_timer{
     sql: ${TABLE}."PAYROLL_PRODUCT_AREA" ;;
   }
 
+  dimension: global_payroll_area {
+    type: string
+    sql: ${TABLE}."GLOBAL_PAYROLL_AREA" ;;
+  }
+
   dimension: main_category_global_payroll {
     type: string
     sql: ${TABLE}."MAIN_CATEGORY_GLOBAL_PAYROLL" ;;

@@ -287,6 +287,7 @@ select
     ji.all_countries,
     ji.is_customer_request,
     ji.payroll_product_area,
+    ji.global_payroll_area,
     ji.main_category_global_payroll,
     ji.does_the_fix_require_deployment,
     ji.ea_redlines,
