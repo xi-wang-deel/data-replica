@@ -69,7 +69,9 @@ active_contracts as (
         sum(count_total_contracts_active) as count_total_contracts_active,
         sum(count_contractor_contracts_active) as count_contractor_contracts_active,
         sum(count_eor_contracts_active) as count_eor_contracts_active,
-        sum(count_active_shielded_contracts) as count_shielded_contracts_active
+        sum(count_active_shielded_contracts) as count_shielded_contracts_active,
+        sum(count_total_contracts_active_w_work_visa) as count_total_contracts_active_w_work_visa,
+        sum(count_eor_contracts_active_w_work_visa) as count_eor_contracts_active_w_work_visa
     from {{ ref('fact_client_activity') }}
     where is_month_last_day_or_now = 1
     group by 1
@@ -125,6 +127,22 @@ card_tickets_ever_escalated_to as ( -- CTE for Fintech card users - they wanna c
     and jl.ticket_id is not null
     group by 1
     order by 1 desc
+),
+
+
+eor_terminations as (
+
+    select
+
+        date_trunc('month', et.created_at) as month, 
+        count(et.termination_id) as count_total_terminations,
+        count(case when et.termination_type = 'NORMAL' then et.termination_id end) as count_regular_terminations,
+        count(case when et.termination_type = 'RESIGNATION' then et.termination_id end) as count_resignations 
+
+    from {{ ref('fact_eor_terminations') }} as et 
+    where status != 'CANCELLED'
+    group by 1
+    order by 1
 )
 
 select
@@ -142,8 +160,13 @@ select
     a.count_eor_contracts_active,
     a.count_contractor_contracts_active,
     a.count_shielded_contracts_active,
+    a.count_total_contracts_active_w_work_visa,
+    a.count_eor_contracts_active_w_work_visa,
     c.total_active_clients,
     d.total_active_contractors,
+    f.count_total_terminations,
+    f.count_regular_terminations,
+    f.count_resignations,
     e.payments_oshd_tickets,
     e.payments_oshd_tier2_tickets,
     e.payin_oshd_tickets,
@@ -191,3 +214,5 @@ from
         on a.month = ac.month
      left join card_tickets_ever_escalated_to as cee
         on a.month = cee.month
+    left join eor_terminations f
+        on a.month = f.month

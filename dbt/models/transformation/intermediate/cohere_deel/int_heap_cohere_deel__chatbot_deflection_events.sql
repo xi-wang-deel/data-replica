@@ -41,12 +41,11 @@ aggregated_events as (
         events as b
     left join chatbot_events as e
         on e._session_id = b._session_id
-    and b.workflow_name_events != 'Greeting'
     group by 1, 2, 3, 4, 5, 6
     order by created_at desc
 ),
 
-filter_to_exclude_sessions_cohere_logic as (
+cte_to_include_deel_custom_logic_in_all_events as (
     select
         _session_id,
         session_events,
@@ -58,6 +57,19 @@ filter_to_exclude_sessions_cohere_logic as (
         agent_email,
         created_at,
         zendesk_ticket_id,
+        regexp_replace(workflow_name, '__', '**') as workflow_name_2,
+        iff(is_deflected = true and (workflow_name_2 = 'Positive review' or workflow_name_2 ilike '%**%'), true, null) as is_deel_custom_self_served,
+        iff(workflow_name_2 not ilike '%**%', true, null) as is_deel_custom_neglected,
+        iff(workflow_name_2 in ('Greeting', 'Salutations'), true, null) as is_deel_custom_not_started,
+        iff(workflow_name_2 in ('KB Lookup', 'Need detail', 'Unknown Question'), true, null) as is_deel_custom_unmatched,
+        iff(workflow_name_2 in ('Contact Agent', 'Phone Support'), true, null) as is_deel_custom_contact_an_agent
+    from
+        aggregated_events
+),
+
+filter_to_exclude_sessions_cohere_logic as (
+    select
+        _session_id,
         lead(created_at) over (partition by _user_id order by created_at asc) as following_user_session_created_at,
         lead(is_deflected) over (partition by _user_id order by created_at asc) as following_user_session_is_deflected,
         datediff('minute', created_at, following_user_session_created_at) as time_between_sessions,
@@ -65,24 +77,30 @@ filter_to_exclude_sessions_cohere_logic as (
         iff(time_between_sessions < 60 and following_user_session_is_deflected = false and is_deflected = true, false, true) as is_session_included
     from
         aggregated_events
+    where workflow_name_events != 'Greeting'
 ),
 
 root_cause_filtering as (
     select
-        _session_id,
-        enduser_profile_type,
-        _user_id,
-        iff(is_deflected = true and zendesk_ticket_id is null, true, false) as is_deflected,
-        workflow_name,
-        iff(regexp_replace(root_cause, '__', '*') like '%*%', root_cause, null) as final_root_cause,
-        agent_email,
-        created_at,
-        zendesk_ticket_id,
-        following_user_session_created_at,
-        following_user_session_is_deflected,
-        time_between_sessions,
-        rank,
-        is_session_included,
+        de._session_id,
+        de.enduser_profile_type,
+        de._user_id,
+        iff(de.is_deflected = true and de.zendesk_ticket_id is null, true, false) as is_deflected,
+        de.workflow_name,
+        iff(regexp_replace(de.root_cause, '__', '*') like '%*%', de.root_cause, null) as final_root_cause,
+        de.agent_email,
+        de.created_at,
+        de.zendesk_ticket_id,
+        de.is_deel_custom_self_served,
+        de.is_deel_custom_neglected,
+        de.is_deel_custom_not_started,
+        de.is_deel_custom_unmatched,
+        de.is_deel_custom_contact_an_agent,
+        co.following_user_session_created_at,
+        co.following_user_session_is_deflected,
+        co.time_between_sessions,
+        co.rank,
+        co.is_session_included,
         case                        ---https://docs.google.com/spreadsheets/d/1JAfYSdddMZu74Ao0Hoj4MmukZ2yV3e8WWYofvDoA0XQ/edit?pli=1#gid=1498861187   -- File has 643 rows
         when final_root_cause in ('integrations__api', 'api__issues_general') then 'API' -- #2 cases in Root Cause Revamp List
         when final_root_cause in ('contractor_contracts__managing__amendments', 'contractor_contracts__managing__commission_agents',
@@ -500,8 +518,10 @@ root_cause_filtering as (
         when final_root_cause in ('deel_hr__deel_engage__pto', 'hris__deel_engage') then 'Deel Engage'
     end as root_cause_domain_mapping
 
-    from filter_to_exclude_sessions_cohere_logic
-    where _session_id is not null
+    from cte_to_include_deel_custom_logic_in_all_events as de
+    left join filter_to_exclude_sessions_cohere_logic as co
+        on de._session_id = co._session_id
+    where de._session_id is not null
 )
 
 select
@@ -523,6 +543,11 @@ select
 
     -- Booleans
     r.is_deflected,
+    r.is_deel_custom_self_served,
+    r.is_deel_custom_neglected,
+    r.is_deel_custom_not_started,
+    r.is_deel_custom_unmatched,
+    r.is_deel_custom_contact_an_agent,
     r.following_user_session_created_at,
     r.following_user_session_is_deflected,
     r.time_between_sessions,

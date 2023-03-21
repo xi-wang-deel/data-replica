@@ -1,0 +1,39 @@
+version: 2
+
+models:
+
+  - name: stg_deel_public__shielded_contract_refund_methods
+    description: |
+      Data Owner: Niccolo Massei
+
+      DEV Owner: Hansel Mendoza
+      
+      This model is for storing the active records for the deel_public__shielded_contract_refund_methods_snapshot. Light transformations are performed here to make the data ready for further data modeling.
+
+    columns:
+      - name: shielded_contract_refund_method_id
+        description: |
+          {{ doc("deel_public__shielded_contract_refund_methods__id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: contract_id
+        description: |
+          {{ doc("deel_public__shielded_contract_refund_methods__contract_id") }}
+
+      - name: refund_client_method_id
+        description: |
+          {{ doc("deel_public__shielded_contract_refund_methods__refund_client_method_id") }}
+
+      - name: selected_by_profile_id
+        description: |
+          {{ doc("deel_public__shielded_contract_refund_methods__selected_by_profile_id") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_public__shielded_contract_refund_methods__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_public__shielded_contract_refund_methods__updated_at") }}

@@ -683,6 +683,14 @@ models:
           description: | 
             {{ doc("stg_salesforce_deel_contacts__contact_id") }}
 
+        - name: account_id
+          description: | 
+            {{ doc("stg_salesforce_deel_opportunities__account_id") }}
+
+        - name: organization_id
+          description: |
+            {{ doc("stg_salesforce_deel_accounts__organization_id") }}
+
         - name: hubspot_id
           description: | 
             {{ doc("stg_salesforce_deel_contacts__hubspot_id") }}
@@ -868,6 +876,34 @@ models:
           description: |
             {{ doc("stg_salesforce_deel_opportunities__is_won") }}
 
+        - name: opportunity_name
+          description: |
+            {{ doc("stg_salesforce_deel_opportunities__opportunity_name") }}
+
+        - name: opportunity_type
+          description: |
+            {{ doc("stg_salesforce_deel_opportunities__opportunity_type") }}
+
         - name: stage_name
           description: |
             {{ doc("stg_salesforce_deel_opportunities__stage_name") }}
+
+        - name: lost_reason
+          description: |
+            {{ doc("stg_salesforce_deel_opportunities__lost_reason") }}
+
+        - name: lost_sub_reason
+          description: |
+            {{ doc("stg_salesforce_deel_opportunities__lost_sub_reason") }}
+
+        - name: opportunity_lead_source
+          description: |
+            {{ doc("stg_salesforce_deel_opportunities__opportunity_lead_source") }}
+
+        - name: num_expected_ic
+          description: |
+            {{ doc("stg_salesforce_deel_opportunities__num_expected_ic") }}
+
+        - name: num_expected_eor
+          description: |
+            {{ doc("stg_salesforce_deel_opportunities__num_expected_eor") }}

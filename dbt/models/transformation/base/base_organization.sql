@@ -60,6 +60,19 @@ active_organization_payment_terms as (
     where true
         -- Only filter for the currently active payment terms.
         and netx_status = 'ACTIVE'
+),
+
+msa_first_client_signature_date as (
+    select
+        dim_team.organization_id,
+        min(a.client_signed_at) as msa_client_first_signature_timestamp
+    from {{ ref('stg_deel_public_eor__eor_addons') }} a
+    left join analytics.dbt_postgres_rds.dim_team
+        on dim_team.team_id = a.client_team_id
+    where a.addon_type = 'MSA'
+        and a.client_signed_at is not null
+        and a.deel_signed_at is not null
+    group by 1
 )
 
 select
@@ -92,7 +105,8 @@ select
     falpipo.last_payment_date,
     ered.ea_redlining_enabled_date,
     org_admins.organization_admin_emails,
-    org_team_managers.team_manager_emails
+    org_team_managers.team_manager_emails,
+    mfcsd.msa_client_first_signature_timestamp
 from
     {{ active_snapshot('organizations_snapshot') }} org
     left join first_and_last_paid_invoice_per_org falpipo
@@ -105,6 +119,8 @@ from
         on org.organization_id = org_team_managers.organization_id
     left join active_organization_payment_terms as aopt
         on org.organization_id = aopt.organization_id
+    left join msa_first_client_signature_date as mfcsd
+        on org.organization_id = mfcsd.organization_id
 
 where
     {{ filter_out_test_profile_id('org.creator_profile_id') }} -- TODO: this should be only in one place before/after snapshot

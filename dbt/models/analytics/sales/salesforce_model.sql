@@ -9,10 +9,13 @@
 with op_line_item as (
     select
         opportunity_id,
-        product_code,
-        sum(line_item_mrr_expected) as line_item_mrr_expected
+        sum(line_item_mrr_expected) as line_item_mrr_expected,
+        sum(case
+                when product_code = 'DHR' then line_item_mrr_expected
+            end) as hr_mrr_expected,
+        max(iff(product_code = 'DHR', 1, 0)) as has_ever_hr_product
     from {{ ref('active_salesforce_opportunities_line_item') }}
-    group by 1,2
+    group by 1
 ),
 
 users as (
@@ -115,9 +118,9 @@ select
         else 'other'
     end as shared_source_group,
     case
-        when least(ifnull(l.first_demo_date,'2999-01-01'),ifnull(o.first_demo_date,'2999-01-01')) = '2999-01-01'
+        when least(ifnull(l.first_demo_date, '2999-01-01'),ifnull(o.first_demo_date, '2999-01-01')) = '2999-01-01'
             then null
-        else least(ifnull(l.first_demo_date,'2999-01-01'),ifnull(o.first_demo_date,'2999-01-01'))
+        else least(ifnull(l.first_demo_date, '2999-01-01'),ifnull(o.first_demo_date, '2999-01-01'))
     end as shared_first_demo_date,
     lower(coalesce(l.partner_ref_code,o.partner_ref_code,a.partner_ref_code)) as shared_partner_ref_code,
     coalesce(o.owner_id,l.lead_owner,a.owner_id) as shared_owner_id,
@@ -157,7 +160,8 @@ select
     o.client_first_payment_date,
     o.amount,
     oli.line_item_mrr_expected as total_sf_mrr_expected,
-    oli.product_code,
+    oli.hr_mrr_expected as total_hr_mrr_expected,
+    oli.has_ever_hr_product,
     -- OPPORTUNITY TEAM MEMBER SECTION
     coalesce(otm.team_member_name, ppm.partnership_manager) as opportunity_partnership_manager,
     -- ACCOUNTS SECTION

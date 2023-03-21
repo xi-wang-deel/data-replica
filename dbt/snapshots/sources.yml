@@ -66,10 +66,10 @@ sources:
       - name: salaryinsights
       - name: salesforceaccounts
       - name: screenings
+      - name: seniority
       - name: shield_approvals
       - name: shieldagreementdata
       - name: shieldagreementdatumcontractconnections
-      - name: seniority
       - name: taxforms
       - name: taxformextras
       - name: taxform1099s
@@ -167,6 +167,7 @@ sources:
       - name: adjustmentrequest
       - name: adjustment_categories
       - name: adjustment_category_groups
+      - name: payroll_verification_details
 
   - name: deel_hr
     database: RAW

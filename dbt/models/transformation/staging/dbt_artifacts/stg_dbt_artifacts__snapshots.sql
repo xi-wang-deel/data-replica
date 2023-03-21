@@ -1,0 +1,16 @@
+{{ config(
+    materialized = "view",
+    schema = "dbt_artifacts",
+    tags = ["daily"]
+) }}
+
+select
+    command_invocation_id as invocation_id,
+    name as model,
+    schema,
+    database,
+    split_part(path, '/', 3) as folder,
+    'snapshot' as materialization,
+    null as tags,
+    depends_on_nodes
+from {{ source('dbt_artifacts', 'snapshots') }}

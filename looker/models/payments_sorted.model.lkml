@@ -45,3 +45,22 @@ explore: sorted_subscription_history {
     sql_on: ${sorted_invoice.payment_intent_id} = ${sorted_payment_intent.payment_intent_id} ;;
   }
 }
+
+explore: sorted_activity_history {
+  label: "Sorted Activity History"
+}
+
+explore: de_sorted_activity {
+  label: "DE Sorted Activity"
+}
+
+explore: sorted_tax_service_billing {
+  label: "Sorted Tax Service Billing"
+
+  join: sorted_business {
+    from:  sorted_business
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${sorted_tax_service_billing.business_id} = ${sorted_business.business_id} ;;
+  }
+}

@@ -18,6 +18,8 @@ select
     ops_review_status,
     notes,
     rfi_type,
+    payment_status,
+    payment_type,
 
     -- Numerics
 

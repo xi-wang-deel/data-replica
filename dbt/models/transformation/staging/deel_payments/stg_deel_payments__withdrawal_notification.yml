@@ -87,3 +87,11 @@ models:
       - name: rfi_type
         description: |
           {{ doc("deel_payments_withdrawal_notification__rfi_type") }}
+
+      - name: payment_type
+        description: |
+          {{ doc("deel_payments_withdrawal_notification__payment_type") }}
+
+      - name: payment_status
+        description: |
+          {{ doc("deel_payments_withdrawal_notification__payment_status") }}

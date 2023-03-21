@@ -32,13 +32,14 @@ with logs as (
         -- Other timestamps
         min(case when next_id = 33 then next_status_timestamp end) as ex_sent_ea_timestamp_first_attempt,
         max(case when next_id = 33 then next_status_timestamp end) as ex_sent_ea_timestamp_last_attempt,
-        coalesce(max(case when previous_id = 33 and next_id = 27 then next_status_timestamp end), max(case when previous_id = 2 and next_id = 3 then next_status_timestamp end)) as employee_signed_ea_timestamp,
+        max(case when (previous_id = 33 and next_id = 27) or (previous_id = 2 and next_id = 3) then next_status_timestamp end) as employee_signed_ea_timestamp,
         max(case when next_id = 42 then next_status_timestamp end) as deposit_marked_as_paid_timestamp,
         max(case when previous_id = 2 and next_id = 3 then next_status_timestamp end) as all_docs_approved_waiting_for_ea_countersign_timestamp,
         max(case when next_id in (5,6) then next_status_timestamp end) as employee_onboarded_timestamp,
         max(case when previous_id = 3 and next_id in (4,5,6) then next_status_timestamp end) as deel_countersigned_ea_timestamp,
         max(case when previous_id = 13 and next_id = 14 then next_status_timestamp end) as work_eligibility_put_onhold_timestamp,
         max(case when next_id = 35 then next_status_timestamp end) as ea_signing_paused_timestamp,
+        max(case when next_id = 7 then next_status_timestamp end) as cancelled_timestamp,
 
         -- Post-active timestamps
         max(case when next_id = 148 then next_status_timestamp end) as active_employee_provided_compliance_docs_timestamp_last_attempt,
@@ -162,6 +163,7 @@ select
     logs.count_ea_sent as number_of_employee_agreements_sent,
     logs.work_eligibility_put_onhold_timestamp,
     logs.ea_signing_paused_timestamp,
+    logs.cancelled_timestamp,
     logs.ex_rejected_additonal_info_timestamp,
     logs.ex_rejected_payroll_compliance_details_timestamp,
     logs.ex_rejected_compliance_docs_timestamp,
@@ -191,7 +193,7 @@ select
     iff(onboarding_compliance_docs_status in ('AwaitingReview', 'ComplianceDocsApproved'), true, false) as has_compliance_docs_provided,
     iff(onboarding_payroll_and_compliance_details_status in ('AwaitingReview', 'PayrollComplianceDetailsApproved'), true, false) as has_payroll_and_compliance_details_provided,
     iff(onboarding_work_eligibility_status in ('AwaitingReview', 'WorkEligibilityApproved'), true, false) as has_work_eligibility_provided,
-    datediff('hour', eof.created_at,  logs.deel_countersigned_ea_timestamp) / 24 as onboarding_duration_days,
+    datediff('hour', eof.created_at, logs.deel_countersigned_ea_timestamp) / 24 as onboarding_duration_days,
     {{ datediff_hours_excluding_weekends('eof.created_at', 'logs.deel_countersigned_ea_timestamp') }} / 24 as onboarding_duration_business_days,
     iff(logs.deel_countersigned_ea_timestamp is not null and onboarding_ea_signing_status = 'EASigned' and current_step not in ('AwaitingEACounterSign', 'Cancelled', 'Onboarding'), true, false) as is_ea_countersigned,
   -- How much time onboarding waits on current status?
@@ -272,21 +274,20 @@ select
             when iff(duration_hours_since_work_eligibility_put_onhold is not null, duration_hours_since_work_eligibility_put_onhold, 0) / 24 > 30 then 'OnHold for over 30 days'
             when iff(duration_hours_since_ea_signing_paused is not null, duration_hours_since_ea_signing_paused, 0) / 24 > 30 then 'Paused for over 30 days'
             when iff(duration_hours_since_ea_signing_paused is null and duration_hours_since_work_eligibility_put_onhold is null and current_step = 'Onboarding', duration_hours_since_last_onboarding_update, 0) / 24 > 20 then 'No activity for over 20 days'
-            else null
         end as aged_or_expired_category,
-        iff(current_step = 'Onboarding' AND
+        iff(current_step = 'Onboarding' and
             (onboarding_ea_additional_details_status = 'AwaitingReview'
-              OR onboarding_compliance_docs_status = 'AwaitingReview'
-              OR onboarding_payroll_and_compliance_details_status = 'AwaitingReview'
-              OR onboarding_work_eligibility_status = 'AwaitingReview'
-              OR onboarding_ea_general_status = '{"EASigning":"AwaitingToSendEA"}'), true, false) as is_actionable_by_deel,
+              or onboarding_compliance_docs_status = 'AwaitingReview'
+              or onboarding_payroll_and_compliance_details_status = 'AwaitingReview'
+              or onboarding_work_eligibility_status = 'AwaitingReview'
+              or onboarding_ea_general_status = '{"EASigning":"AwaitingToSendEA"}'), true, false) as is_actionable_by_deel,
 
 -- Post - active tasks
-        iff(current_step = 'Active' AND
+        iff(current_step = 'Active' and
             (active_compliance_docs_status = 'AwaitingReview'
-              OR active_employment_info_update_status = 'AwaitingReview'
-              OR active_payroll_info_update_status = 'AwaitingReview'
-              OR active_missing_onboarding_data_status = 'AwaitingReview'), true, false) as is_active_actionable_by_deel,
+              or active_employment_info_update_status = 'AwaitingReview'
+              or active_payroll_info_update_status = 'AwaitingReview'
+              or active_missing_onboarding_data_status = 'AwaitingReview'), true, false) as is_active_actionable_by_deel,
         eof.state_machine_instance['historyValue']['current']['Active'] as post_active_tasks
 
 from

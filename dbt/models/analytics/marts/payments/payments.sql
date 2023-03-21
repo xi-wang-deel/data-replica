@@ -48,6 +48,8 @@ select
     -- Dates
 
     -- Timestamps
+    first_succeeded_at,
+    first_failed_at,
     created_at,
     updated_at
 

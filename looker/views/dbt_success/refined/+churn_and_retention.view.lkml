@@ -648,6 +648,53 @@ view: +churn_and_retention {
     sql: ${churned_addressable} = 'Addressable' ;;
   }
 
+  measure: count_orgs_churned_onboarding {
+    label: "Count Orgs Churned Onboarding"
+    description: "This is the count of organizations that have a churn event and are currently assigned to an 'Onboarding' manager. Utilizing the has_onboarding_assignment field."
+    group_label: "Organization Measures"
+    filters: [has_onboarding_assignment: "yes"]
+    type: sum_distinct
+    sql_distinct_key: ${org_key} ;;
+    sql: ${TABLE}."ORGS_CHURNED" ;;
+  }
+
+  measure: count_orgs_churned_onboarding_w_addressable_reason {
+    label: "Count Orgs Churned Onboarding with Addressable Reason"
+    description: "This is the count of organizations that have a churn event, are currently assigned to an 'Onboarding' manager, and have an Addressable churn reason. Utilizing the has_onboarding_assignment field."
+    group_label: "Organization Measures"
+    filters: [has_onboarding_assignment: "yes", has_churned_reason_or_sub_reason: "yes", is_churned_reason_addressable: "yes"]
+    type: sum_distinct
+    sql_distinct_key: ${org_key} ;;
+    sql: ${TABLE}."ORGS_CHURNED" ;;
+  }
+
+  measure: pct_orgs_churned_onboarding_w_addressable_reason {
+    group_label: "Organization Measures"
+    label: "% Orgs Churned Onboarding with Addressable Reason"
+    description: "This is the percent of churned organization instances that both, happened with a current onboarding assignment and recorded with an addressable churn reason."
+    type: number
+    value_format_name: percent_2
+    sql: ${count_orgs_churned_onboarding_w_addressable_reason} / nullif(${count_orgs_churned_onboarding}, 0) ;;
+    link: {label: "Addressable Onboarding Churn by CSM"  url: "{{ csm_onboarding_addressable_churn_details._link }}&sorts=churn_and_retention.pct_orgs_churned_onboarding_w_addressable_reason+desc"}
+    link: {label: "Addressable Onboarding Churn by Organization"  url: "{{ org_onboarding_addressable_churn_details._link }}&sorts=customer_success_manager.user_name+asc"}
+  }
+
+  measure: csm_onboarding_addressable_churn_details {
+    drill_fields: [customer_success_manager.user_name, customer_success_manager.user_email, count_orgs_churned_onboarding, count_orgs_churned_onboarding_w_addressable_reason, pct_orgs_churned_onboarding_w_addressable_reason ]
+    filters: [organization_activity_type: "churn", has_onboarding_assignment: "yes"]
+    hidden:yes
+    type: sum
+    sql: 1 ;;
+  }
+
+  measure: org_onboarding_addressable_churn_details {
+    drill_fields: [customer_success_manager.user_name, customer_success_manager.user_email, organization_id, dim_organization.company_name, organization_activity_type, is_churned_reason_addressable, analysed_month_month]
+    filters: [organization_activity_type: "churn", has_onboarding_assignment: "yes"]
+    hidden:yes
+    type: sum
+    sql: 1 ;;
+  }
+
   measure: count_orgs_churned_w_reason {
     label: "Count Orgs Churned with Churn Reason"
     group_label: "Organization Measures"

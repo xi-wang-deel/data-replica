@@ -324,6 +324,14 @@ view: tickets_history_fact {
     drill_fields: [detail*]
   }
 
+  measure: number_of_distinct_assignees_p95 {
+    group_label: "Distinct Assignees"
+    type: percentile
+    percentile: 95
+    sql: ${number_of_distinct_assignees};;
+    drill_fields: [detail*]
+  }
+
   measure: total_number_of_assignee_changes {
     group_label: "Assignee Changes"
     type: sum
@@ -369,7 +377,7 @@ view: tickets_history_fact {
   }
 
   set: detail {
-    fields: [tickets.ticket_link, tickets.created_date, tickets.status, tickets.via_channel, requester.name, tickets.subject,tickets_tag.tag, assignee.name, groups.name, tickets_reopened.reopened, tickets.hours_to_first_response,tickets.days_to_solve, tickets_rating.score, tickets_rating.comment]
+    fields: [tickets.ticket_link, tickets.created_date, tickets.status, tickets.via_channel, requester.name, tickets.subject, assignee.name, groups.name, tickets_reopened.reopened, tickets.hours_to_first_response,tickets.days_to_solve, tickets_rating.score, tickets_rating.comment, tickets.minutes_to_solve]
   }
 
 }

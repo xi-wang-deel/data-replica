@@ -344,6 +344,14 @@ models:
         description: |
           {{ doc("deel_payments_payment__result_error_message") }}
 
+      - name: first_succeeded_at
+        description: |
+          {{ doc("fact_payments__first_succeeded_at") }}
+
+      - name: first_failed_at
+        description: |
+          {{ doc("fact_payments__first_failed_at") }}
+
       - name: created_at
         description: |
           {{ doc("deel_payments_payment__created_at") }}

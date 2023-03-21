@@ -21,6 +21,11 @@ view: +fact_treasury_transactions {
             end;;
   }
 
+  dimension: fee_usd {
+    type: number
+    sql: ${TABLE}."FEE" * (round(${TABLE}."USD_AMOUNT",2)/nullif(${TABLE}."AMOUNT",0)) ;;
+  }
+
   ####### CUSTOM MEASURES ##########
 
   measure: mismatches_sum {
@@ -48,6 +53,13 @@ view: +fact_treasury_transactions {
     type: sum_distinct
     value_format:"#,##0.00"
     sql: ${TABLE}."FEE" ;;
+    sql_distinct_key: ${financial_transaction_id}  ;;
+  }
+
+  measure: sum_fee_usd {
+    type: sum_distinct
+    value_format:"#,##0.00"
+    sql: ${TABLE}."FEE" * (round(${TABLE}."USD_AMOUNT",2)/nullif(${TABLE}."AMOUNT",0)) ;;
     sql_distinct_key: ${financial_transaction_id}  ;;
   }
 

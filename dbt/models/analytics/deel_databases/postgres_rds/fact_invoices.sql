@@ -56,8 +56,8 @@ hourly_report_pivoted as (
         {% endfor %}
     from
         hourly_pivot_cols
-        pivot (sum(total) for type in ( '{{ "','".join(hourly_report_cols) }}' ))
-            as p (invoice_id, {{ ", ".join(hourly_report_cols) }} )
+        pivot (sum(total) for type in ('{{ "','".join(hourly_report_cols) }}'))
+            as p (invoice_id, {{ ", ".join(hourly_report_cols) }})
     order by 1
 ),
 
@@ -84,7 +84,7 @@ deel_fees_related_contract_id as (
             when i.contract_id in ('-221') then substring(i.description, position('for contract', i.description) + 13, position('for contract', i.description) + 21)
         end as premium_fees_contract_oid,
 
-        coalesce(saas_fees_contract_oid, equipment_fees_contract_oid, dpa_fees_contract_oid, premium_fees_contract_oid, cs.contract_oid ) as transformed_contract_oid
+        coalesce(saas_fees_contract_oid, equipment_fees_contract_oid, dpa_fees_contract_oid, premium_fees_contract_oid, cs.contract_oid) as transformed_contract_oid
     from
         {{ ref('base_invoices') }} as i
         left join active_contract_snapshot as cs
@@ -113,6 +113,20 @@ parent_paid_invoice_number_per_client as (
         min(i.paid_at) over(partition by i.client_profile_id) as first_paid_date_per_client
     from {{ ref('base_invoices') }} i
     where i.parent_invoice_id is null
+),
+
+tms_amount_cross_check as (
+    select
+       r.deel_platform_id,
+       round(sum(tt.amount),2) as tms_amount_in_lc
+
+    from
+        {{ active_snapshot('treasury_reconciliations_snapshot') }} as r
+    left join {{ active_snapshot('treasury_financial_transactions_snapshot') }} as tt
+        on r.reconciliation_id = tt.reconciliation_id
+    where r.deel_platform_id in ('6492474', '6549923', '6567884')
+        and r.deel_platform_type = 'Invoice'
+    group by 1
 )
 
 -- Final select
@@ -137,6 +151,7 @@ select
     i.automation_rule_id,
     i.autopay_rule_id,
     i.invoice_oid,
+    i.shield_msa_invoice_id,
 
     i.type,
     i.status,
@@ -252,11 +267,18 @@ select
     rci.outstanding_balance_payment_id,
     coalesce(cs_internal.contractor_profile_id, i.contractor_profile_id) as transformed_contractor_profile_id,
     coalesce(cs_internal.client_profile_id, i.client_profile_id) as transformed_client_profile_id,
+    round(tmsc.tms_amount_in_lc - i.payment_amount,2) as tms_vs_invoice_amount_delta,
+    case
+        when tms_vs_invoice_amount_delta > 10 then 'Overpaid'
+        when tms_vs_invoice_amount_delta < -10 then 'Underpaid'
+        when tms_vs_invoice_amount_delta is null then 'No TMS Tx'
+        else 'TMS Fully Paid'
+    end as tms_vs_invoice_amount_check_category,
 
     --hourly_report_pivoted fields for finance csv tables
     {% for col in hourly_report_cols -%}
     hrp.{{ col }},
-    {% if col == 'pro_rata' %} ( i.amount / nullif((i.amount + abs(hrp.{{ col }})),0)) as pro_rata_percentage, {% endif %}
+    {% if col == 'pro_rata' %}(i.amount / nullif((i.amount + abs(hrp.{{ col }})),0)) as pro_rata_percentage, {% endif %}
     round(hrp.{{ col }} / i.conversion_rate, 2) as {{ col }}_usd,
     {% endfor %}
 
@@ -314,6 +336,8 @@ from
         on eori.invoice_id = i.invoice_id
     left join parent_paid_invoice_number_per_client pinpc
         on pinpc.invoice_id = i.invoice_id
+    left join tms_amount_cross_check as tmsc
+        on tmsc.deel_platform_id = i.invoice_id
 where
     {{ filter_out_test_profile_id('i.contractor_profile_id') }} -- TODO: this should be only in one place before/after snapshot
     and {{ filter_out_test_profile_id('i.client_profile_id') }} -- TODO: this should be only in one place before/after snapshot

@@ -56,6 +56,16 @@ view: eor_adjustment_requests {
     sql: ${TABLE}."EOR_CONTRACT_ID" ;;
   }
 
+  dimension: escalation_description {
+    type: string
+    sql: ${TABLE}."ESCALATION_DESCRIPTION" ;;
+  }
+
+  dimension: escalation_reason {
+    type: string
+    sql: ${TABLE}."ESCALATION_REASON" ;;
+  }
+
   dimension: expensify_id {
     type: string
     sql: ${TABLE}."EXPENSIFY_ID" ;;

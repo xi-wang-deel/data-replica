@@ -13,6 +13,7 @@ include: "../views/dbt_revenue/*.view.lkml"
 include: "../views/dbt_sales/*.view.lkml"
 include: "../views/dbt_treasury/*.view.lkml"
 include: "../views/dbt_treasury/*/*.view.lkml"
+include: "../views/dbt_admin/*.view.lkml"
 #include: "../views/dbt_zendesk/*.view.lkml"
 
 ################
@@ -256,6 +257,14 @@ explore: child_invoices {
     sql_where: ${parent_invoices.is_parent_invoice} = true ;;
   }
 
+  join: shield_msa_invoices {
+    from: fact_invoices
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${parent_invoices.shield_msa_invoice_id} = ${shield_msa_invoices.invoice_id} ;;
+    sql_where: ${shield_msa_invoices.invoice_id} is not null ;;
+  }
+
   join: team {
     from: dim_team
     type: left_outer
@@ -267,6 +276,18 @@ explore: child_invoices {
     type: left_outer
     relationship: many_to_one
     sql_on: ${child_invoices.contract_id} = ${fact_contracts.contract_id} ;;
+  }
+
+  join: shield_deposit_refunds {
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${fact_contracts.contract_id} = ${shield_deposit_refunds.contract_id} ;;
+  }
+
+  join: shielded_contract_refund_methods {
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${fact_contracts.contract_id} = ${shielded_contract_refund_methods.contract_id} ;;
   }
 
   join: organization {
@@ -933,6 +954,12 @@ explore: organization {
     sql_on: ${organization.id} = ${dim_organization_profiles.organization_id} ;;
   }
 
+}
+
+explore: share_authorizations {}
+
+explore: fact_dbt_model_executions {
+  hidden: yes
 }
 
 # VALUE FORMATS

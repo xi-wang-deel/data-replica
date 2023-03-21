@@ -12,6 +12,18 @@ with payments as (
     from {{ ref('stg_deel_payments__payment') }}
 ),
 
+withdrawal_notifications as (
+    select
+        payment_id,
+
+        notification_type,
+        payment_status,
+
+        created_at,
+        updated_at
+    from {{ ref('stg_deel_payments__withdrawal_notification') }}
+),
+
 conversion as (
     select
         conversion_date,
@@ -19,6 +31,24 @@ conversion as (
         to_currency,
         fx_rate
     from {{ ref('int_forex') }}
+),
+
+payment_first_succeeds as (
+    select
+        payment_id,
+        min(created_at) as first_succeeded_at
+    from withdrawal_notifications
+    where payment_status = 'SUCCEEDED'
+    group by 1
+),
+
+payment_first_failures as (
+    select
+        payment_id,
+        min(created_at) as first_failed_at
+    from withdrawal_notifications
+    where notification_type = 'FAILURE'
+    group by 1
 )
 
 select
@@ -61,6 +91,10 @@ select
     -- Dates
 
     -- Timestamps
+    -- Coalesce is needed for these timestamps as a bug made jpmorgan and coinbase payments
+    -- to have no corresponding withdrawal notifications. This has been fixed on 2023-03-09.
+    coalesce(pfs.first_succeeded_at, case when p.status = 'SUCCEEDED' then p.updated_at end) as first_succeeded_at,
+    coalesce(pff.first_failed_at, case when p.status = 'FAILED' then p.updated_at end) as first_failed_at,
     p.created_at,
     p.updated_at
 
@@ -73,3 +107,7 @@ from
     left join conversion as cs
         on p.created_at::date = cs.conversion_date
         and p.settlement_currency = cs.to_currency
+    left join payment_first_succeeds as pfs
+        on p.payment_id = pfs.payment_id
+    left join payment_first_failures as pff
+        on p.payment_id = pff.payment_id

@@ -40,3 +40,5 @@ explore: contractor_fee_monthly_checks {
     sql_on: ${fact_invoices.contract_id} = ${fact_contracts.contract_id} ;;
   }
 }
+
+explore: eor_monthly_checks {}
