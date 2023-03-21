@@ -117,28 +117,28 @@ view: deel_hr_signup_funnel_days {
     drill_fields: []
   }
 
-  measure: days_between_demo_booked_dhr_enabled {
-    type: number
+  measure: avg_days_between_demo_booked_dhr_enabled {
+    type: average
     sql: datediff(day, ${demo_booked_date}, ${deel_hr_enabled_date});;
   }
 
-  measure: days_between_demo_completed_dhr_enabled {
-    type: number
+  measure: avg_days_between_demo_completed_dhr_enabled {
+    type: average
     sql: datediff(day, ${demo_completed_date}, ${deel_hr_enabled_date});;
   }
 
-  measure: days_between_first_employee_added_dhr_enabled {
-    type: number
+  measure: avg_days_between_first_employee_added_dhr_enabled {
+    type: average
     sql: datediff(day, ${first_employee_added_date}, ${deel_hr_enabled_date});;
   }
 
-  measure: days_between_second_employee_added_dhr_enabled {
-    type: number
+  measure: avg_days_between_second_employee_added_dhr_enabled {
+    type: average
     sql: datediff(day, ${second_employee_added_date}, ${deel_hr_enabled_date});;
   }
 
-  measure: days_between_opportunity_won_added_dhr_enabled {
-    type: number
+  measure: avg_days_between_opportunity_won_added_dhr_enabled {
+    type: average
     sql: datediff(day, ${opportunity_won_date}, ${deel_hr_enabled_date});;
   }
 
