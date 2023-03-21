@@ -12,11 +12,6 @@ view: deel_hr_signup_funnel {
     sql: ${TABLE}."CT_DEMOS_BOOKED" ;;
   }
 
-  dimension: ct_onboarded_orgs {
-    type: number
-    sql: ${TABLE}."CT_ONBOARDED_ORGS" ;;
-  }
-
   dimension: ct_orgs_demos_taken_place {
     type: number
     sql: ${TABLE}."CT_ORGS_DEMOS_TAKEN_PLACE" ;;
@@ -93,11 +88,6 @@ view: deel_hr_signup_funnel {
   }
 
   measure: sum_orgs_deel_hr_enabled {
-    type: sum
-    sql: ${ct_deel_hr_enabled_orgs} ;;
-  }
-
-  measure: sum_orgs_onboarded {
     type: sum
     sql: ${ct_deel_hr_enabled_orgs} ;;
   }
