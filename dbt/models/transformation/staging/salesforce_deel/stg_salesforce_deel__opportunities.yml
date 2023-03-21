@@ -46,6 +46,10 @@ models:
           description: | 
             {{ doc("stg_salesforce_deel_opportunities__lost_sub_reason") }} 
 
+        - name: opportunity_lead_source
+          description: |
+            {{ doc("stg_salesforce_deel_opportunities__opportunity_lead_source") }} 
+
         - name: num_expected_ic
           description: | 
             {{ doc("stg_salesforce_deel_opportunities__num_expected_ic") }} 

@@ -235,7 +235,7 @@ sources:
 
   - name: stripe
     database: RAW
-    tables: 
+    tables:
       - name: charge
       - name: dispute
       - name: payment_method
@@ -337,6 +337,10 @@ sources:
       - name: invites
       - name: payroll_report_rows
       - name: payroll_reports
+      - name: share_authorizations
+      - name: eoraddons
+      - name: shield_deposit_refunds
+      - name: shielded_contract_refund_methods
 
   - name: google_sheets
     database: RAW
@@ -351,3 +355,11 @@ sources:
     tables:
       - name: models
       - name: model_executions
+      - name: snapshots
+      - name: snapshot_executions
+
+  - name: raw_information_schema
+    database: RAW
+    schema: INFORMATION_SCHEMA
+    tables:
+      - name: tables

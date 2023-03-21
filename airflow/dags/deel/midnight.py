@@ -27,3 +27,5 @@ dbt_build = BashOperator(
     task_id="dbt_build",
     bash_command=f"dbt --use-experimental-parser --no-write-json build -s tag:daily {DBT_CONFIG}",
 )
+
+dbt_build

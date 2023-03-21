@@ -39,7 +39,7 @@ final as (
             when hris_integrations.type = 'bamboohr'
                 then (
                     case
-                        when current_resources.type in ('employee')
+                        when current_resources.type in ('employee', 'gp_employee')
                             then 'profile_creator'
                         when current_resources.type in ('employment_status', 'compensation', 'job_information', 'jobinformation')
                             then 'job_info_updater'
@@ -48,7 +48,7 @@ final as (
                             then 'documents'
                         when current_resources.type in ('draft_contract')
                             then 'eor_onboarding'
-                        when current_resources.type in ('time_off')
+                        when current_resources.type in ('time_off', 'gp_time_off')
                             then 'time_off'
                     end
                 )
@@ -60,6 +60,7 @@ final as (
         -- Booleans
         current_resources.is_synced as is_synced_now,
         current_resources._fivetran_deleted as is_deleted,
+        iff(contains(current_resources.type, 'gp'), true, false) as is_gp_resource,
 
         -- Dates
         -- Timestamps

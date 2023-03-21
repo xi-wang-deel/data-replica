@@ -155,6 +155,12 @@ select
                             'payments__contractor_withdrawals__withdrawal_eta_-_general_info',
                             'payments__contractor_withdrawals__withdrawal_eta_-_jpm') then 'Pay-out'
         when tfh.value in ('payments__other__other', 'payments__contractor_withdrawals__estimate_for_payment_to_be_on_balance') then 'Payments'
+        when tfh.value in ('eor__client__visa_availibility_or_inquiry', 'eor__employee_visa__requesting_visa_sponsorship',
+                           'eor__employee_visa__uploading_visa_or_proof_of_work_documents', 'eor__employee_visa__visa_for_business_travel',
+                           'eor__employee_visa__visa_invoicing', 'eor__employee_visa__visa_sponsorship_request_status',
+                           'eor__employee_visa__visa_termination', 'eor__setup_stage__employee__compliance_documents__visa_or_proof_of_work_documents',
+                           'eor__setup_stage__employee_visa__visa_for_business_travel', 'eor__setup_stage__employee_visa__visa_invoicing',
+                           'eor__setup_stage__employee_visa__visa_termination') then 'Mobility'
         when tfh.value in ('customer_success__termination_status') then 'Contracts Core'
         when tfh.value ilike 'integrations%' then 'Integrations'
         when tfh.value ilike 'contract%' then 'Contracts Core'
@@ -231,7 +237,7 @@ select
                            'eor__managing_existing_contract__payroll__payroll_adjustment_product_guidance',
                            'eor__managing_existing_contract__payroll_adjustment',
                            'eor__managing_existing_contract__payroll_adjustment__general_guidance',
-                           'eor__managing_existing_contract__payslip__item_salary_calculation_pro_rated',  'eor__employee__bank_information_change',
+                           'eor__managing_existing_contract__payslip__item_salary_calculation_pro_rated', 'eor__employee__bank_information_change',
                            'eor__managing_existing_contract__pension__enrollment_questions_or_issues', 'eor__managing_existing_contract__pension__other',
                            'eor__managing_existing_contract__terminations__deposit_refund', 'eor__managing_existing_contract__terminations__final_payment_breakdown',
                            'eor__managing_existing_contract__terminations__initiating_a_termination_request', 'eor__managing_existing_contract__terminations__other',

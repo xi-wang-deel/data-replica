@@ -1,4 +1,4 @@
-~~{% docs stg_salesforce_deel_contacts__contact_id %}
+{% docs stg_salesforce_deel_contacts__contact_id %}
 Identifier for a contact in Salesforce
 {% enddocs %}
 

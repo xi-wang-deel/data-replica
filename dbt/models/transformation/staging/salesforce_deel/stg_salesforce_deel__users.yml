@@ -37,6 +37,10 @@ models:
           description: | 
             {{ doc("stg_salesforce_deel_users__sub_region") }}
 
+        - name: sub_department
+          description: | 
+            {{ doc("stg_salesforce_deel_users__sub_department") }}
+
         - name: segment
           description: | 
             {{ doc("stg_salesforce_deel_users__segment") }}

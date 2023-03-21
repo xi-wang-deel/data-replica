@@ -58,3 +58,11 @@ True/False
 {% docs deel_payments_withdrawal_notification__rfi_type %}
 used in pair with notification_type = RFI
 {% enddocs %}
+
+{% docs deel_payments_withdrawal_notification__payment_type %}
+Used to specify payment type, depends on notification_type value.
+{% enddocs %}
+
+{% docs deel_payments_withdrawal_notification__payment_status %}
+Updated status of the linked payment, used with status_updates
+{% enddocs %}

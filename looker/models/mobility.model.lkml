@@ -10,6 +10,7 @@ include: "../views/dbt_mobility/*.view.lkml"
 include: "../views/dbt_sales_legalpad/*.view.lkml"
 include: "../views/dbt_emails/*.view.lkml"
 include: "../views/dbt_eor/*.view.lkml"
+include: "../views/dbt_sales/*.view.lkml"
 
 ################
 #---EXPLORES---#
@@ -87,4 +88,66 @@ explore: legalpad_visa_case_history {
     relationship: many_to_one
     sql_on: ${legalpad_visa_cases.sf_case_id} = ${legalpad_visa_case_history.sf_case_id} ;;
   }
+}
+
+explore:  deel_mobility_work_authorization_verifications {
+  label: "Mobility Work Authorization Verifications"
+  view_label: "Mobility Work Authorization Verifications"
+
+  join: dim_organization {
+    from: dim_organization
+    type: left_outer
+    relationship: many_to_many
+    sql_on: ${dim_organization.id} = ${deel_mobility_work_authorization_verifications.organization_id} ;;
+  }
+
+  join: dim_profile {
+    from: dim_profile
+    view_label: "Applicant Profile"
+    type: left_outer
+    relationship: many_to_many
+    sql_on: ${dim_profile.profile_id} = ${deel_mobility_work_authorization_verifications.applicant_profile_id} ;;
+  }
+
+  join: csm_profile {
+    from: dim_profile
+    view_label: "CSM Profile"
+    type: left_outer
+    relationship: many_to_many
+    sql_on: ${dim_profile.profile_id} = ${deel_mobility_work_authorization_verifications.customer_success_profile_id} ;;
+  }
+
+  join: ee_profile {
+    from: dim_profile
+    view_label: "Employee Experience Profile"
+    type: left_outer
+    relationship: many_to_many
+    sql_on: ${dim_profile.profile_id} = ${deel_mobility_work_authorization_verifications.employee_experience_profile_id} ;;
+  }
+
+}
+
+explore:  deel_mobility_visas {
+  label: "Mobility Visas"
+  view_label: "Mobility Visas"
+
+  join: deel_mobility_visa_applicants {
+    from: deel_mobility_visa_applicants
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${deel_mobility_visas.applicant_id} = ${deel_mobility_visa_applicants.id} ;;
+  }
+}
+
+explore:  deel_mobility_visa_applications {
+  label: "Mobility Visa Applications"
+  view_label: "Mobility Visa Applications"
+
+  join: deel_mobility_visa_applicants {
+    from: deel_mobility_visa_applicants
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${deel_mobility_visa_applications.applicant_id} = ${deel_mobility_visa_applicants.id} ;;
+  }
+
 }

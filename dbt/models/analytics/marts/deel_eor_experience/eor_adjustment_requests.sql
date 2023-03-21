@@ -37,6 +37,8 @@ select
     adjustment_category_name,
     adjustment_category_group_name,
     payroll_report_column_system_name,
+    escalation_reason,
+    escalation_description,
 
     -- Numerics
     amount,

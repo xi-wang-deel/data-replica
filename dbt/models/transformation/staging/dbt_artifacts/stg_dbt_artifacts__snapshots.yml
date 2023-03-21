@@ -1,0 +1,19 @@
+version: 2
+
+models:
+
+  - name: stg_dbt_artifacts__snapshots
+    description: |
+      Data Owner: Petter Premberg
+
+      Staging model for Snapshots in dbt_artifacts, docs: 
+      
+      https://brooklyn-data.github.io/dbt_artifacts/#!/model/model.dbt_artifacts.snapshots
+
+    columns:
+      - name: invocation_id
+      - name: database
+      - name: folder
+      - name: materialization
+      - name: tags
+      - name: depends_on_nodes

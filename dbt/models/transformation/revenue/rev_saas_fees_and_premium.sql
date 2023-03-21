@@ -48,7 +48,8 @@ fees as (
         inv.currency_rates['risks'][inv.currency]::numeric(38,8) as fx_risks,
         inv.currency_rates['risk']::numeric(38,8) as fx_risk,
         rate * (1 + coalesce(fx_risks, fx_risk, 0)) as _fx_rate,
-        te.is_deel_shield
+        te.is_deel_shield,
+        false as is_manually_modified
     from
         {{ date_snapshot('invoices_snapshot', 'invoice_id') }} inv
         left join {{ date_snapshot('teams_snapshot', 'team_id') }} te
@@ -75,7 +76,7 @@ fees as (
         inv.profile_id,
         inv.team_id,
         'v2' as version,
-        coalesce(inv.paid_at, inv.money_received_at) as paid_at,
+        iff(binv.invoice_id is null, coalesce(inv.paid_at, inv.money_received_at), inv.issued_at)::date as paid_at,
         inv.issued_at,
         inv.currency,
         round(coalesce(abs(inv.amount), coalesce(lrpc.last_reve_per_contract, 40)) /
@@ -87,7 +88,8 @@ fees as (
         inv.currency_rates['risks'][inv.currency]::numeric(38,8) as fx_risks,
         inv.currency_rates['risk']::numeric(38,8) as fx_risk,
         rate * (1 + coalesce(fx_risks, fx_risk, 0)) as _fx_rate,
-        te.is_deel_shield
+        te.is_deel_shield,
+        iff(binv.invoice_id is null, false, true) as is_manually_modified
     from
         {{ date_snapshot('invoices_snapshot', 'invoice_id') }} inv
         left join {{ date_snapshot('teams_snapshot', 'team_id') }} te
@@ -98,10 +100,13 @@ fees as (
             and ifnull(inv.issued_at, inv.created_at) between cs.effective_date and ifnull(cs.completed_at, '2999-12-12')
         left join last_reve_per_contract lrpc
             on lrpc.contract_id = cs.contract_id
+        left join {{ ref('broken_invoices_feb23_dr7510') }} binv
+            on binv.invoice_id = inv.invoice_id
     where
         inv.created_at >= '2020-08-01'
         and ((inv.status = 'processing' and inv.paid_at is not null)
-            or inv.is_paid = true)
+            or inv.is_paid = true
+            or (binv.invoice_id is not null and inv.status in ('pending', 'processing', 'paid')))
         and inv.contract_id in (-207)
         and inv.contractor_profile_id = -100
 
@@ -132,7 +137,8 @@ fees as (
         inv.currency_rates['risks'][inv.currency]::numeric(38,8) as fx_risks,
         inv.currency_rates['risk']::numeric(38,8) as fx_risk,
         rate * (1 + coalesce(fx_risks, fx_risk, 0)) as _fx_rate,
-        te.is_deel_shield
+        te.is_deel_shield,
+        iff(binv.invoice_id is null, false, true) as is_manually_modified
     from
         {{ date_snapshot('invoices_snapshot', 'invoice_id') }} inv
         left join {{ date_snapshot('teams_snapshot', 'team_id') }} te
@@ -144,12 +150,25 @@ fees as (
                                 end
         left join last_reve_per_contract lrpc
             on lrpc.contract_id = cs.contract_id
+        left join {{ ref('broken_invoices_feb23_dr7510') }} binv
+            on binv.invoice_id = inv.invoice_id
     where
         inv.created_at >= '2020-08-01'
         and ((inv.status = 'processing' and inv.paid_at is not null)
-            or inv.is_paid = true)
+            or inv.is_paid = true
+            or (binv.invoice_id is not null and inv.status in ('pending', 'processing', 'paid')))
         and inv.contract_id in (-208, -221)
         and inv.contractor_profile_id = -100
+),
+
+latest_paid_date_for_modified_invoices as (
+    select
+        real_contract_id,
+        least(to_char(max(paid_at), 'DD'), '28') as day_latest_paid_at_before_mistake_in_feb23
+    from fees
+    where
+        paid_at < '2023-02-01'
+    group by 1
 )
 
 select
@@ -165,7 +184,8 @@ select
     fees.team_id,
     fees.status,
     fees.version,
-    fees.paid_at,
+    iff(fees.is_manually_modified = false, fees.paid_at,
+        ('2023-02-' || coalesce(lpd.day_latest_paid_at_before_mistake_in_feb23, '27'))::date) as paid_at,
     coalesce(fees.issued_at, fc.issued_at) as issued_at, -- coalesce(fc.first_due_date, fc.last_due_date, fees.issued_at) this dates were giving wrong results
     fees.currency,
     fees.saas_type,
@@ -176,7 +196,9 @@ select
     fees.is_deel_shield,
     fees.rev_amount,
     -- fx_rate exists inside fact_invoices so can't use snowflake alias
-    fees.rev_amount / iff(fees.currency not like 'USD%' and fees.rate = 1, c.fx_rate, fees._fx_rate) as amount_usd
+    fees.rev_amount / iff(fees.currency not like 'USD%' and fees.rate = 1, c.fx_rate, fees._fx_rate) as amount_usd,
+    fees.is_manually_modified,
+    lpd.day_latest_paid_at_before_mistake_in_feb23
 from
     fees
     left join {{ ref('fact_invoices') }} fc
@@ -184,3 +206,5 @@ from
     left join conversion c
         on fees.currency = c.to_currency
         and fees.paid_at::date = c.conversion_date
+    left join latest_paid_date_for_modified_invoices lpd
+        on lpd.real_contract_id = fees.real_contract_id

@@ -11,8 +11,9 @@ view: parameters_revops {
   parameter: metric_aggregation_level {
     group_label: "RevOps Parameters"
     type: string
+    #type: unquoted
     allowed_value: {label: "MTD" value: "MTD"}
-    allowed_value: {label: "Total Month" value: "Total Month"}
+    allowed_value: {label: "Total Month" value: "TotalMonth"}
   }
 
 }

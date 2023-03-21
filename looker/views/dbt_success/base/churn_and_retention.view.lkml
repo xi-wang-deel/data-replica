@@ -155,6 +155,12 @@ view: churn_and_retention {
     sql: ${TABLE}."IS_DISCOUNT_END" ;;
   }
 
+  dimension: has_work_visa_contract {
+    group_label: "Contract Dimensions"
+    type: yesno
+    sql: ${TABLE}."HAS_WORK_VISA_CONTRACT" ;;
+  }
+
   dimension: is_org_first_month {
     group_label: "Organization Dimensions"
     description: "Boolean that displays if a month is the first month an organization generated revenue."
@@ -167,6 +173,13 @@ view: churn_and_retention {
     description: "Boolean that displays if the organization has any integration enabled the month prior to analysed month."
     type: yesno
     sql: ${TABLE}."IS_ORG_INTEGRATED" ;;
+  }
+
+  dimension: has_onboarding_assignment {
+    group_label: "Organization Dimensions"
+    description: "Returns TRUE if assigned sf_csm_id value belongs to a salesforce user with sub_department_c equal to 'Onboarding'. The process dependency is that an organization assigned to an OBM is still in Onboarding, or no longer managed."
+    type: yesno
+    sql: ${TABLE}."HAS_ONBOARDING_ASSIGNMENT" ;;
   }
 
   dimension: org_integration_types {

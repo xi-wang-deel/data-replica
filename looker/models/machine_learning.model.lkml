@@ -6,6 +6,7 @@ include: "../views/dbt_postgres_rds/*.view.lkml"
 # Specific includes, order alphabetically
 include: "../views/dbt_machine_learning/*.view.lkml"
 
+
 ################
 #---EXPLORES---#
 ################
@@ -16,9 +17,17 @@ explore: zd_tickets_analysis {
 
   join: zd_tickets_keywords_count {
     view_label: "Count"
-    relationship: one_to_many
     type: left_outer
+    relationship: one_to_many
     sql_on: ${zd_tickets_analysis.ticket_id} = ${zd_tickets_keywords_count.ticket_id} ;;
+  }
+
+  # Warning, those are Zendesk orgs (won't map to dim_org)
+  join: zd_organizations {
+    view_label: "Organizations"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${zd_tickets_analysis.organization_id} = ${zd_organizations.id} ;;
   }
 
 }

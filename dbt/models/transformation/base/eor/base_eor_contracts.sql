@@ -44,7 +44,7 @@ severance_accruals as (
         round(total_amount / total_months * paid_months, 2) as amount_paid,
         type
     from {{ active_snapshot('eor_deposit_accruals_snapshot') }}
-    where status != 'cancelled'
+    where status = 'active'
     and type = 'SEVERANCE'
 ),
 
@@ -254,7 +254,7 @@ select
         true, false) as is_fully_countersigned,
     case
         when datediff('day',ec.created_at, current_date()) > 30 then ' 30 days +'
-        else to_char(ec.created_at,'yyyy-mm-dd')
+        else to_char(ec.created_at, 'yyyy-mm-dd')
     end as created_date_category,
     -- Deposit fields
     ed.first_deposit_created_at,

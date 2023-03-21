@@ -26,6 +26,10 @@ The user's region (note: stamped when the user was created; regional definitions
 The user's sub_region (note: based on current value; regional definitions can change over time)
 {% enddocs %}
 
+{% docs stg_salesforce_deel_users__sub_department %}
+The users sub_department (note: currently utilized by CS team to distinguish between teams)
+{% enddocs %}
+
 {% docs stg_salesforce_deel_users__segment %}
 The user's sales segment (note: based on current value; regional definitions can change over time)
 {% enddocs %}

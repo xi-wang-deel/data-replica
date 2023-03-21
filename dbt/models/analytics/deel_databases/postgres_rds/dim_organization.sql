@@ -280,6 +280,7 @@ select distinct
     bo.ea_redlining_enabled_date,
     bo.organization_admin_emails,
     bo.team_manager_emails,
+    bo.msa_client_first_signature_timestamp,
     ssa.account_name,
     ssa.billing_country_code,
     coalesce(ocfle.country_code, 'Unknown') as legal_entity_country_code,

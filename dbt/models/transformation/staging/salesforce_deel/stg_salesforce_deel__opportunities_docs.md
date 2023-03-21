@@ -18,6 +18,10 @@ The main contact associated with the opportunity
 The email address of the SDR responsible for the opportunity
 {% enddocs %}
 
+{% docs stg_salesforce_deel_opportunities__opportunity_name %}
+The name of the opportunity
+{% enddocs %}
+
 {% docs stg_salesforce_deel_opportunities__opportunity_type %}
 One of:
 - New Business
@@ -61,6 +65,10 @@ The reason the opportunity was lost
 
 {% docs stg_salesforce_deel_opportunities__lost_sub_reason %}
 More detailed reason of why the opportunity was lost
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__opportunity_lead_source %}
+The main lead source for the opportunity, based on unknown logic inside Salesforce 
 {% enddocs %}
 
 {% docs stg_salesforce_deel_opportunities__opportunity_created_at %}

@@ -43,10 +43,9 @@ select
     sdr_owners.segment as opportunity_sdr_owner_segment,
     sdr_owners.team as opportunity_sdr_owner_team,
     sdr_owners.sales_lead as opportunity_sdr_owner_sales_lead,
-    sdr_owners.manager as opportunity_manager
-
+    sdr_owners.manager as opportunity_sdr_owner_manager
 from opportunities
     left join users owners
         on opportunities.opportunity_owner_id = owners.user_id
     left join users sdr_owners
-        on opportunities.sdr_owner_email = sdr_owners.email
+        on opportunities.sdr_owner_id = sdr_owners.user_id

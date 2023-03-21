@@ -11,5 +11,6 @@ select
     database,
     split_part(path, '/', 3) as folder,
     materialization,
-    tags
+    tags,
+    depends_on_nodes
 from {{ source('dbt_artifacts', 'models') }}

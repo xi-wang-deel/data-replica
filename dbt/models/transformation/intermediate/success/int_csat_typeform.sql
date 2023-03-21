@@ -8,7 +8,7 @@
 with typeform_api_data as (
     select *
     from {{ ref('stg_typeform_deel__api_data') }}
-    where endpoint in ('CSM CSAT', 'OBM CSAT', 'Scale CSAT') -- filter to only include intended surveys
+    where endpoint in ('dMKUxHlw', 'fiTacGjM', 'mgUwvsKu') -- filter to only include intended surveys
 ),
 
 dim_typeform_questions as (

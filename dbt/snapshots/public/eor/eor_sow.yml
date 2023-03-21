@@ -20,7 +20,7 @@ snapshots:
         tests:
           - accepted_values:
               values: ['rejected', 'under_review', 'outdated', 'waiting_for_eor_sign', 'waiting_for_employee_sign', 'cancelled', 'void', 
-                        'waiting_for_client_sign', 'active', 'upcoming', 'waiting_for_employee_contract']
+                        'waiting_for_client_sign', 'active', 'upcoming', 'waiting_for_employee_contract', 'preparing_custom']
 
       - name: sent_to_client_at
         description: Date contract sent to client

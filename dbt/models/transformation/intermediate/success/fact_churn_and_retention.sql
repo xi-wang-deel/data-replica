@@ -36,6 +36,28 @@ integrations_activity as (
     group by 1,2
 ),
 
+-------------
+
+onboarding_assignments as ( -- Todo: remove this section once the sf historical assignment is built
+-- purpose of this CTE is to list organization and "csm" assignment where the user has sub_department as 'Onboarding'
+    select
+        va.organization_id,
+        va.sf_csm_id as onboarding_assignment_id
+    from {{ ref('stg_vitally_deel__accounts') }} as va
+        inner join {{ ref('active_salesforce_users') }} as su
+            on su.user_id = va.sf_csm_id
+            and su.sub_department = 'Onboarding'
+),
+
+--------------
+
+stg_deel_public_eor__eor_contracts as (
+    select
+        ec.contract_id,
+        ec.has_work_visa
+    from {{ ref('stg_deel_public_eor__eor_contracts') }} as ec
+),
+
 final as (
     select
         cc.analysed_month,
@@ -62,9 +84,11 @@ final as (
         lower(iff(is_contract_completed = true, coalesce(ct.termination_type, ic_contract_end_type), null)) as contract_end_type,
         (iff(is_contract_completed = true, ct.termination_reason, null)) as contract_end_reason,
         cc.is_contract_saved,
+        ec.has_work_visa as has_work_visa_contract,
         cc.organization_id,
         ia.organization_id is not null as is_org_integrated,
         ia.org_integration_types,
+        oa.onboarding_assignment_id is not null as has_onboarding_assignment,
         cc.org_first_month,
         cc.is_org_first_month,
         cc.prev_org_churn_month,
@@ -117,6 +141,10 @@ final as (
         left join integrations_activity as ia
             on cc.organization_id = ia.organization_id
             and cc.analysed_month = dateadd(month, 1, ia.activity_month)
+        left join onboarding_assignments as oa
+            on oa.organization_id = cc.organization_id
+        left join stg_deel_public_eor__eor_contracts as ec
+            on ec.contract_id = cc.contract_id
 )
 
 select *

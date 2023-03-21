@@ -8,7 +8,6 @@
 with importing_cte_filtered as (
     select *
     from {{ ref('int_heap_cohere_deel__chatbot_deflection_events') }}
-    where is_session_included = true
 )
 
 select
@@ -30,6 +29,12 @@ select
 
     -- Booleans
     df.is_deflected,
+    df.is_session_included,
+    df.is_deel_custom_self_served,
+    df.is_deel_custom_neglected,
+    df.is_deel_custom_not_started,
+    df.is_deel_custom_unmatched,
+    df.is_deel_custom_contact_an_agent,
 
     -- Dates
 

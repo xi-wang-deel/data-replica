@@ -108,6 +108,36 @@ view: zd_chatloads_per_active {
     sql: ${TABLE}."COUNT_EOR_CONTRACTS_ACTIVE" ;;
   }
 
+  dimension: count_total_terminations{
+    type: number
+    hidden: yes
+    sql: ${TABLE}."COUNT_TOTAL_TERMINATIONS" ;;
+  }
+
+  dimension: count_regular_terminations{
+    type: number
+    hidden: yes
+    sql: ${TABLE}."COUNT_REGULAR_TERMINATIONS" ;;
+  }
+
+  dimension: count_resignation_terminations{
+    type: number
+    hidden: yes
+    sql: ${TABLE}."COUNT_RESIGNATIONS" ;;
+  }
+
+  dimension: count_total_contracts_active_w_work_visa {
+    type: number
+    hidden: yes
+    sql: ${TABLE}."COUNT_TOTAL_CONTRACTS_ACTIVE_W_WORK_VISA" ;;
+  }
+
+  dimension: count_eor_contracts_active_w_work_visa {
+    type: number
+    hidden: yes
+    sql: ${TABLE}."COUNT_EOR_CONTRACTS_ACTIVE_W_WORK_VISA" ;;
+  }
+
   dimension: count_shielded_contracts_active {
     type: number
     hidden: yes
@@ -494,6 +524,11 @@ view: zd_chatloads_per_active {
     sql: ${count_eor_contracts_active};;
   }
 
+  measure: overall_eor_contracts_w_work_visa {
+    type: average
+    sql: ${count_eor_contracts_active_w_work_visa};;
+  }
+
   measure: overall_shielded_contracts {
     type: average
     sql: ${count_shielded_contracts_active};;
@@ -517,6 +552,11 @@ measure: overall_contractors_active {
   measure: overall_contracts_active {
     type: average
     sql: ${count_total_contracts_active};;
+  }
+
+  measure: overall_contracts_active_w_work_visa {
+    type: average
+    sql: ${count_total_contracts_active_w_work_visa};;
   }
 
   measure: overall_total_distinct_card_users {
@@ -578,6 +618,7 @@ measure: overall_contractors_active {
          WHEN ${TABLE}."TEAM_NAME" = 'Growth' THEN ${ticket_counts}/NULLIF(${total_active_clients} + ${total_active_contractors}, 0)
          WHEN ${TABLE}."TEAM_NAME" = 'HRIS' THEN ${ticket_counts}/NULLIF(${total_active_clients}, 0)
          WHEN ${TABLE}."TEAM_NAME" = 'Extra' THEN ${ticket_counts}/NULLIF(${count_contractor_contracts_active}, 0)
+         WHEN ${TABLE}."TEAM_NAME" = 'Mobility' THEN ${ticket_counts}/NULLIF(${count_eor_contracts_active_w_work_visa}, 0)
         END ;;
     drill_fields: [issue_details*]
   }
@@ -630,6 +671,20 @@ measure: overall_contractors_active {
     type: sum
     value_format: "0.00%"
     sql: ${ticket_counts}/NULLIF(${count_eor_contracts_active}, 0) ;;
+    drill_fields: [issue_details*]
+  }
+
+  measure: chatload_per_eor_terminations{
+    type: sum
+    value_format: "0.00%"
+    sql: ${ticket_counts}/NULLIF(${count_total_terminations}, 0) ;;
+    drill_fields: [issue_details*]
+  }
+
+  measure: chatload_per_eor_active_contracts_w_work_visa {
+    type: sum
+    value_format: "0.00%"
+    sql: ${ticket_counts}/NULLIF(${count_eor_contracts_active_w_work_visa}, 0) ;;
     drill_fields: [issue_details*]
   }
 

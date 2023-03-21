@@ -348,3 +348,39 @@ models:
             - unique:
                 config:
                   severity: warn
+
+    - name: contract_revenues_monthly
+      description: |
+        Data Owner: Trevor Pahigian
+        
+        This model is for aggregating revenues by month and performing month over month comparisons. You can read more about these models on the [Revenues Monthly](https://www.notion.so/deel/0d421fbcb79c460aa5dd67a6f55e80a4) Notion page.
+      columns:
+        - name: contract_revenues_monthly_id
+          description: 'Primary key'
+          tests:
+            - unique
+            - not_null
+
+    - name: client_revenues_monthly
+      description: |
+        Data Owner: Trevor Pahigian
+        
+        This model is for aggregating revenues by month and performing month over month comparisons. You can read more about these models on the [Revenues Monthly](https://www.notion.so/deel/0d421fbcb79c460aa5dd67a6f55e80a4) Notion page.
+      columns:
+        - name: client_revenues_monthly_id
+          description: 'Primary key'
+          tests:
+            - unique
+            - not_null
+
+    - name: organization_revenues_monthly
+      description: |
+        Data Owner: Trevor Pahigian
+        
+        This model is for aggregating revenues by month and performing month over month comparisons. You can read more about these models on the [Revenues Monthly](https://www.notion.so/deel/0d421fbcb79c460aa5dd67a6f55e80a4) Notion page.
+      columns:
+        - name: organization_revenues_monthly_id
+          description: 'Primary key'
+          tests:
+            - unique
+            - not_null

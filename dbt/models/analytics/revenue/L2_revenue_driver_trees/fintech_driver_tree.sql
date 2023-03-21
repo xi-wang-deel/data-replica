@@ -235,6 +235,7 @@ union_data as (
 final as (
     select
         to_char(mth_to_analyze, 'YYYY-MM') as mth_to_analyse,
+        mth_to_analyze as mth_to_analyse_date,
         profile_id,
         revenue_usd,
         previous_revenue,
