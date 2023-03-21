@@ -6,7 +6,7 @@
 
 with demos as (
     select
-        demo.organization_id,
+        org.organization_id,
         date_trunc(day,demo.created_date) as demo_booked_date,
         case when demo.end_date_time < current_date then date_trunc(day,demo.end_date_time) end as demo_completed_date
     from {{ ref('deel_hr_demos_w_mkt_touchpoints') }} as demo
