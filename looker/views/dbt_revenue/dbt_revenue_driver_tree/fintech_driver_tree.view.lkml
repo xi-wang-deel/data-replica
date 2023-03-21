@@ -7,6 +7,18 @@ view: fintech_driver_tree {
     sql: ${TABLE}."MTH_TO_ANALYSE" ;;
   }
 
+  dimension_group: analysed_period {
+    type: time
+    timeframes: [
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."MTH_TO_ANALYSE_DATE" ;;
+  }
+
   dimension: profile_id {
     type: number
     sql: ${TABLE}."PROFILE_ID" ;;
