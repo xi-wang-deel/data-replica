@@ -125,8 +125,7 @@ tms_amount_cross_check as (
         {{ active_snapshot('treasury_reconciliations_snapshot') }} as r
     left join {{ active_snapshot('treasury_financial_transactions_snapshot') }} as tt
         on r.reconciliation_id = tt.reconciliation_id
-    where r.deel_platform_id in ('6492474', '6549923', '6567884')
-        and r.deel_platform_type = 'Invoice'
+    where r.deel_platform_type = 'Invoice'
     group by 1
 )
 
