@@ -129,12 +129,12 @@ view: deel_hr_signup_funnel_days {
 
   measure: avg_days_between_first_employee_added_dhr_enabled {
     type: average
-    sql: datediff(day, ${first_employee_added_date}, ${deel_hr_enabled_date});;
+    sql: datediff(day, ${deel_hr_enabled_date}, ${first_employee_added_date});;
   }
 
   measure: avg_days_between_second_employee_added_dhr_enabled {
     type: average
-    sql: datediff(day, ${second_employee_added_date}, ${deel_hr_enabled_date});;
+    sql: datediff(day, ${deel_hr_enabled_date}), ${second_employee_added_date};;
   }
 
   measure: avg_days_between_opportunity_won_added_dhr_enabled {
@@ -142,4 +142,8 @@ view: deel_hr_signup_funnel_days {
     sql: datediff(day, ${opportunity_won_date}, ${deel_hr_enabled_date});;
   }
 
+  measure: avg_days_between_first_and_second_employee_added {
+    type: average
+    sql: datediff(day, ${first_employee_added_date}, ${second_employee_added_date});;
+  }
 }
