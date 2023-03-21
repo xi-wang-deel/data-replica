@@ -74,7 +74,7 @@ demos_taken_place as (
     from {{ ref('salesforce_model') }} as model
     left join {{ ref('dim_organization') }} as org
         on org.account_id = model.account_id
-    where model.product_code = 'DHR'
+    where model.has_ever_hr_product = 1
          and model.is_won = false
          and model.is_closed = true
     group by 1
@@ -87,7 +87,7 @@ demos_taken_place as (
     from {{ ref('salesforce_model') }} as model
     left join {{ ref('dim_organization') }} as org
         on org.account_id = model.account_id
-    where model.product_code = 'DHR'
+    where model.has_ever_hr_product = 1
          and model.is_won = true
          and model.is_closed = true
     group by 1
@@ -120,15 +120,6 @@ demos_taken_place as (
     group by 1,2,3,4,5
     ),
 
-    onboarded_orgs as (
-    select
-        date,
-        count(distinct organization_id) as ct_onboarded_orgs
-    from organization_contract_commitments
-    where onboarded_date = 1
-    group by 1
-    ),
-
     merged_data as (
     select
        dcb.date,
@@ -138,8 +129,7 @@ demos_taken_place as (
        coalesce(co2.ct_orgs_second_employee,0) as ct_orgs_second_employee,
        coalesce(clo.ct_orgs_opportunities_lost,0) as ct_orgs_opportunities_lost,
        coalesce(cwo.ct_orgs_opportunities_won,0) as ct_orgs_opportunities_won,
-       coalesce(dhr.ct_deel_hr_enabled_orgs,0) as ct_deel_hr_enabled_orgs,
-       coalesce(oo.ct_onboarded_orgs,0) as ct_onboarded_orgs
+       coalesce(dhr.ct_deel_hr_enabled_orgs,0) as ct_deel_hr_enabled_orgs
 
     from demo_calls_booked dcb
     left join demos_taken_place dtp
@@ -154,8 +144,6 @@ demos_taken_place as (
         on dcb.date = cwo.date
     left join deel_hr_enabled_orgs dhr
         on dcb.date = dhr.date
-    left join onboarded_orgs oo
-        on dcb.date = oo.date
     )
 
 select *
