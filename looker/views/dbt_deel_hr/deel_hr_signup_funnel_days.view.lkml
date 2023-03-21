@@ -1,4 +1,4 @@
-view: deel_hr_signup_funnel {
+view: deel_hr_signup_funnel_days {
   sql_table_name: "DBT_DEEL_HR"."DEEL_HR_SIGNUP_FUNNEL_DAYS"
     ;;
 
@@ -111,5 +111,12 @@ view: deel_hr_signup_funnel {
     datatype: date
     sql: ${TABLE}."DEEL_HR_ENABLED_DATE" ;;
   }
+
+  measure: count {
+    type: count
+    drill_fields: []
+  }
+
+  measure:
 
 }
