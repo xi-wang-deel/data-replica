@@ -102,24 +102,6 @@ demos_taken_place as (
     group by 1
     ),
 
-    organization_contract_commitments as (
-    select
-        hr.snapshot_date as date,
-        hr.organization_id,
-        ifnull(pts.pts_target_active_contracts, 0) as target_contracts,
-        hr.active_count,
-        hr.active_count / target_contracts as ratio,
-        case when (target_contracts = hr.active_count and lead(ratio,1) over (partition by hr.organization_id order by hr.snapshot_date) >= 1.0
-                        and lag(ratio, 1) over (partition by hr.organization_id order by hr.snapshot_date) < 1.0) or
-                    (lag(ratio, 1) over (partition by hr.organization_id order by hr.snapshot_date) is null and ratio >= 1.0)
-        then 1 else 0 end as onboarded_date
-    from {{ ref('pts_contracts') }} pts
-    join {{ ref('deel_hr_usage') }} hr
-        on hr.organization_id = pts.organization_id
-    where target_contracts != 0
-    group by 1,2,3,4,5
-    ),
-
     merged_data as (
     select
        dcb.date,
