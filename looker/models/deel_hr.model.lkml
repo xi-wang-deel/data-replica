@@ -28,3 +28,11 @@ explore: deel_hr_usage {
 }
 
 explore: deel_hr_signup_funnel {}
+
+explore: deel_hr_signup_funnel_days {
+    join: dim_organization {
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${deel_hr_signup_funnel_days.organization_id} = ${dim_organization.organization_id} ;;
+  }
+}
