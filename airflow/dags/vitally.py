@@ -174,7 +174,7 @@ class VitallyOpperator(BaseOperator):
 
             return endpoint_name, data
 
-        if short_ep in ("assignedTo", "completedBy", "author"):
+        if short_ep.lower() in ("assignedto", "completedby", "author"):
             return "vitally_api_user", data
 
         else:
