@@ -1654,7 +1654,7 @@ view: fact_invoices {
     type: sum
     label: "Sum TMS vs Invoice LC Amount Delta"
     sql: ${tms_vs_invoice_lc_amount_delta};;
-    drill_fields: [invoice_id, tms_vs_invoice_amount_delta, tms_vs_invoice_amount_check_category]
+    drill_fields: [invoice_id]# , tms_vs_invoice_amount_delta, tms_vs_invoice_amount_check_category]
   }
 
 ###############################################

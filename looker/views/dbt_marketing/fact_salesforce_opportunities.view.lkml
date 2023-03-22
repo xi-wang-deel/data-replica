@@ -74,6 +74,11 @@ view: fact_salesforce_opportunities {
     sql: ${TABLE}."LOST_REASON" ;;
   }
 
+  dimension: is_created_from_prospect {
+    type: string
+    sql: ${TABLE}."IS_CREATED_FROM_PROSPECT" ;;
+  }
+
   dimension: lost_sub_reason {
     type: string
     sql: ${TABLE}."LOST_SUB_REASON" ;;
@@ -368,9 +373,39 @@ view: fact_salesforce_opportunities {
     drill_fields: [drill_set*]
   }
 
+  measure: num_opportunities_created_from_prospects {
+    label: "# Created From Prospect"
+    group_label: "Counts"
+    type: count
+    filters: [is_created_from_prospect: "Yes"]
+  }
+
+  measure: num_opportunities_created_from_scratch {
+    label: "# Created From Prospect"
+    group_label: "Counts"
+    type: count
+    filters: [is_created_from_prospect: "No"]
+  }
+
+  measure: perc_created_from_prospects {
+    label: "% Created From Prospect"
+    group_label: "Ratios"
+    type: number
+    sql: 1.0 * ${num_opportunities_created_from_prospects} / nullif(${num_opportunities}, 0) ;;
+    value_format_name: percent_1
+  }
+
+  measure: perc_created_from_scratch {
+    label: "% Created From Scratch"
+    group_label: "Ratios"
+    type: number
+    sql: 1.0 * ${num_opportunities_created_from_scratch} / nullif(${num_opportunities}, 0) ;;
+    value_format_name: percent_1
+    drill_fields: [drill_set*]
+  }
 
   set: drill_set {
-    fields: [organization_id, opportunity_name, opportunity_owner_name, stage_name, opportunity_sdr_owner_name]
+    fields: [organization_id, opportunity_name, opportunity_created_date, opportunity_owner_name, stage_name, opportunity_sdr_owner_name]
   }
 
   ########################

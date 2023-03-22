@@ -24,6 +24,10 @@ opportunity_line_items as (
         sum(case when product_code = 'IC' then quantity end) as num_expected_ic
     from {{ ref('stg_salesforce_deel__opportunity_line_items') }}
     group by 1
+),
+
+opportunity_contact_roles as (
+    select distinct opportunity_id from {{ ref('stg_salesforce_deel__opportunity_contact_roles') }}
 )
 
 select
@@ -43,6 +47,7 @@ select
 
     -- Booleans
     opportunities.is_won,
+    opportunity_contact_roles.opportunity_id is not null as is_created_from_prospect,
 
     -- Numeric
     opportunity_line_items.num_expected_ic,
@@ -61,5 +66,6 @@ select
 
 from opportunities
     left join opportunity_owners on opportunities.opportunity_id = opportunity_owners.opportunity_id
+    left join opportunity_contact_roles on opportunities.opportunity_id = opportunity_contact_roles.opportunity_id
     left join opportunity_line_items on opportunities.opportunity_id = opportunity_line_items.opportunity_id
     left join accounts on opportunities.account_id = accounts.account_id
