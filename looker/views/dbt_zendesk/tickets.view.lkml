@@ -931,6 +931,11 @@ view: tickets{
     sql: ${TABLE}.custom_support_internal_help_request_type;;
   }
 
+  dimension: custom_role {
+    type: string
+    sql: ${TABLE}.custom_role;;
+  }
+
   #### CUSTOM DIMENSIONS ####
 
   dimension: status_description_ordered {
