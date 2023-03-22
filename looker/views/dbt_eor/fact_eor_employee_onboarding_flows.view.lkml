@@ -1470,6 +1470,7 @@ view: fact_eor_employee_onboarding_flows {
       country.country,
       eor_contracts_base.employee_legal_name,
       eor.eor_name,
+      eor_contracts_base.start_date,
       eor_contracts_base.actual_start_date,
       created_time,
       deel_countersigned_ea_timestamp_time,

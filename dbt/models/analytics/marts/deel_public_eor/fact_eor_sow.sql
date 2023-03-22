@@ -12,6 +12,10 @@ select
     employee_template_id,
     client_template_id,
     employee_personal_id,
+    seniority_id,
+    actioned_by,
+    requested_by,
+    previous_active_eorsow_id,
 
     -- Strings
     job_title,
@@ -31,6 +35,9 @@ select
     eor_employee_signature,
     employee_signature,
     client_signature,
+    amendment_type,
+    notice_period_type,
+    document_type,
 
     -- Numerics
     employer_cost,
@@ -42,9 +49,14 @@ select
     management_fee_usd,
     salary,
     sick_leave_days,
+    eor_management_fee,
+    eor_management_fee_usd,
+    notice_period_after_probation,
+    notice_period_during_probation,
 
     -- Booleans
     is_initial,
+    is_created_by_admin,
 
     -- Dates
     start_date,

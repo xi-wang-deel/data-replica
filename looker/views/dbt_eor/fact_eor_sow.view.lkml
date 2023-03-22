@@ -383,6 +383,67 @@ view: fact_eor_sow {
     value_format_name: duration_hours
   }
 
+  dimension: seniority_id {
+    type: number
+    sql: ${TABLE}."SENIORITY_ID" ;;
+  }
+
+  dimension: amendment_type {
+    type: string
+    sql: ${TABLE}."AMENDMENT_TYPE" ;;
+  }
+
+  dimension: eor_management_fee {
+    type: number
+    sql: ${TABLE}."EOR_MANAGEMENT_FEE" ;;
+  }
+
+  dimension: eor_management_fee_usd {
+    type: number
+    sql: ${TABLE}."EOR_MANAGEMENT_FEE_USD" ;;
+  }
+
+  dimension: actioned_by {
+    type: number
+    sql: ${TABLE}."ACTIONED_BY" ;;
+  }
+
+  dimension: requested_by {
+    type: number
+    sql: ${TABLE}."REQUESTED_BY" ;;
+  }
+
+  dimension: notice_period_after_probation {
+    type: number
+    sql: ${TABLE}."NOTICE_PERIOD_AFTER_PROBATION" ;;
+  }
+
+  dimension: previous_active_eorsow_id {
+    type: number
+    sql: ${TABLE}."PREVIOUS_ACTIVE_EORSOW_ID" ;;
+  }
+
+  dimension: notice_period_type {
+    type: string
+    sql: ${TABLE}."NOTICE_PERIOD_TYPE" ;;
+  }
+
+  dimension: notice_period_during_probation {
+    type: number
+    sql: ${TABLE}."NOTICE_PERIOD_DURING_PROBATION" ;;
+  }
+
+  dimension: is_created_by_admin {
+    type: yesno
+    sql: ${TABLE}."IS_CREATED_BY_ADMIN" ;;
+  }
+
+  dimension: document_type {
+    type: string
+    sql: ${TABLE}."DOCUMENT_TYPE" ;;
+  }
+
+
 ###########################
 #    CUSTOM DIMENSIONS    #
 ###########################
