@@ -10,7 +10,16 @@
   )
 }}
 
-with salesforce_model as (
+with upsell_check as (
+    select
+        opportunity_id,
+        rank() over (partition by account_id order by close_date asc) as deal_num,
+        coalesce(deal_num > 1, false) as is_upsell_deal
+    from {{ ref("stg_salesforce_legalpad__opportunity") }}
+    where stage_name = 'Closed Won'
+),
+
+salesforce_model as (
     select distinct
         -- surrogate_key
         {{ dbt_utils.surrogate_key(['l.lead_id', 'o.opportunity_id', 'a.account_id']) }} as sf_model_surrogate_key,
@@ -69,6 +78,7 @@ with salesforce_model as (
         o.stage_name,
         o.is_won,
         o.is_closed,
+        uc.is_upsell_deal,
         o.closed_lost_reason,
         o.substage_ae_hold,
         o.forecast_category,
@@ -104,7 +114,9 @@ with salesforce_model as (
         full outer join {{ ref("stg_salesforce_legalpad__opportunity") }} as o
             on o.opportunity_id = l.converted_opportunity_id
         left join {{ ref("stg_salesforce_legalpad__account") }} as a
-            on a.account_id = l.converted_account_id
+            on a.account_id = coalesce(o.account_id, l.converted_account_id)
+        left join upsell_check as uc
+            on uc.opportunity_id = o.opportunity_id
 )
 
 select *

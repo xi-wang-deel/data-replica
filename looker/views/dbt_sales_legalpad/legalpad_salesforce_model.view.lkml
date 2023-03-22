@@ -240,6 +240,12 @@ view: legalpad_salesforce_model {
     sql: ${TABLE}."IS_WON" ;;
   }
 
+   dimension: is_upsell_deal {
+    type: yesno
+    description: "Boolean flag to indicate whether this deal is on an existing account with prior revenue."
+    sql: ${TABLE}."IS_UPSELL_DEAL" ;;
+  }
+
   dimension_group: last_distro_route_cp {
     type: time
     timeframes: [
@@ -583,6 +589,13 @@ view: legalpad_salesforce_model {
     drill_fields: [created_date_date, lead_source, account_name, name, opportunity_name, stage_name]
   }
 
+   measure: upsell_deals_count {
+    group_label: "Opportunities"
+    type: count
+    filters: [is_upsell_deal: "true"]
+    drill_fields: [account_name, name, opportunity_name, stage_name, close_date, amount]
+  }
+
   measure: opp_closed {
     group_label: "Opportunities"
     type: sum
@@ -623,6 +636,15 @@ view: legalpad_salesforce_model {
     group_label: "Opportunities"
     type: sum
     filters: [stage_name: "Closed Won"]
+    sql: ${amount} ;;
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+    drill_fields: [account_name, name, opportunity_name, stage_name, close_date, amount]
+  }
+
+   measure: sum_amount_closed_won_upsell {
+    group_label: "Opportunities"
+    type: sum
+    filters: [stage_name: "Closed Won", is_upsell_deal: "True"]
     sql: ${amount} ;;
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
     drill_fields: [account_name, name, opportunity_name, stage_name, close_date, amount]
