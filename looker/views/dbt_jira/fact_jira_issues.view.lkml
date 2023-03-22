@@ -950,6 +950,14 @@ dimension_group: sla_start_timer{
 #  GLOBAL MOBILITY DIMENSIONS  #
 ################################
 
+  dimension: gm_contract_id {
+    type: string
+    label: "GM Contract ID"
+    group_label: "Global Mobility"
+    sql: ${TABLE}."GM_CONTRACT_ID" ;;
+    description: "Contract ID for visa being serviced by GM"
+  }
+
   dimension: gm_country {
     type: string
     label: "Visa Country"
@@ -966,6 +974,13 @@ dimension_group: sla_start_timer{
     description: "Type of visa being serviced by GM"
   }
 
+  dimension: gm_internal_visa {
+    type: yesno
+    label: "Internal Visa"
+    group_label: "Global Mobility"
+    sql: ${TABLE}."GM_INTERNAL_VISA" ;;
+    description: "Indicates whether ther visa being serviced by GM is for an internal employee"
+  }
 
   dimension_group: gm_visa_issuance_date {
     type: time
