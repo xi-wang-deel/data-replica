@@ -163,7 +163,7 @@ select
     t.custom_legal_escalated_ticket,
     t.custom_mobility_escalated_ticket,
     t.custom_global_payroll_escalated_ticket,
-    coalesce(t.custom_ex_escalated_ticket, t.custom_fin_crime_escalated_ticket, t.custom_payroll_escalated_ticket, t.custom_payroll_escalated_ticket, t.custom_legal_escalated_ticket, t.custom_mobility_escalated_ticket, t.custom_ticket_escalated_from ) as escalated_side_ticket,
+    coalesce(t.custom_ex_escalated_ticket, t.custom_fin_crime_escalated_ticket, t.custom_payroll_escalated_ticket, t.custom_payroll_escalated_ticket, t.custom_legal_escalated_ticket, t.custom_mobility_escalated_ticket, t.custom_ticket_escalated_from) as escalated_side_ticket,
     t.custom_escalator_id,
     t.custom_side_ticket_id,
     t.quote_contract_id,
@@ -321,7 +321,7 @@ select
     iff(dar.poa_decision ilike '%approved%', true, false) as is_poa_approved,
     iff(dar.eor_quote_decision ilike '%approved%', true, false) as is_eor_quote_approved,
     iff(t.tags_deescalate_to_support = 1 or zdes.was_incorrectly_escalated = 'true', true, false) as was_incorrectly_escalated,
-    iff(t.status = 'hold' and zdji.zd_has_active_jira_issues = 0, true, false ) as zd_on_hold_with_jira_escalated_already_closed,
+    iff(t.status = 'hold' and zdji.zd_has_active_jira_issues = 0, true, false) as zd_on_hold_with_jira_escalated_already_closed,
     iff(t.created_at between eodi.created_at and coalesce(eodi.deel_countersigned_ea_timestamp, eodi.updated_at), true, false) as is_submitted_during_employee_onboarding,
     ab.enduser_abandoned_after_5m_frt,
     case
@@ -389,11 +389,11 @@ select
     coalesce(ur5.agent_cohort, ur3.agent_cohort, ur2.agent_cohort) as csat_agent_cohort,
     coalesce(ur5.agent_cohort_starting_flag, ur3.agent_cohort_starting_flag, ur2.agent_cohort_starting_flag) as csat_cohort_starting_flag,
     iff(t.created_at > coalesce(ur3.agent_cohort_starting_flag, ur2.agent_cohort_starting_flag), true, false) as csat_agent_cohort_flag,
-    coalesce(cocsat.csat_reason, ss.agent_csta_reason, t.custom_csat_reason) as custom_csat_reason,
+    coalesce(cocx.csat_reason, ss.agent_csta_reason, t.custom_csat_reason) as custom_csat_reason,
     coalesce(ss.agent_resolution, t.custom_agent_resolution) as custom_agent_resolution,
-    coalesce(cocsat.csat_other_feedback, ss.other_feedback, t.custom_other_feedback) as custom_other_feedback,
-    coalesce(cocsat.csat_followup_answer, ss.follow_up_answer, t.custom_agent_csat_followup) as custom_agent_csat_followup,
-    coalesce(cocsat.csat_score, ss.agent_csat_score,
+    coalesce(cocx.csat_other_feedback, ss.other_feedback, t.custom_other_feedback) as custom_other_feedback,
+    coalesce(cocx.csat_followup_answer, ss.follow_up_answer, t.custom_agent_csat_followup) as custom_agent_csat_followup,
+    coalesce(cocx.csat_score, ss.agent_csat_score,
                 iff(t.custom_agent_csat_score = 'agent_csat_1',1,null),
                 iff(t.custom_agent_csat_score = 'agent_csat_2',2,null),
                 iff(t.custom_agent_csat_score = 'agent_csat_3',3,null),
@@ -414,24 +414,24 @@ select
                 iff(t.custom_agent_empathy_score = 'agent_csat_4',4,null),
                 iff(t.custom_agent_empathy_score = 'agent_csat_5',5,null)
             )::int as custom_agent_empathy_score,
-    cocsat.resolution_question1_seen,
-    cocsat.resolution_question1_answer,
-    cocsat.resolution_question2_seen,
-    cocsat.resolution_question2_answer,
+    cocx.resolution_question1_seen,
+    cocx.resolution_question1_answer,
+    cocx.resolution_question2_seen,
+    cocx.resolution_question2_answer,
     case
-        when cocsat.csat_status is not null then 'Cohere'
+        when cocx.csat_status is not null or cohrx.csat_status is not null then 'Cohere'
         when coalesce(ss.agent_csat_score,sshrx.agent_csat_score) is not null then 'Simplesat'
         when t.custom_agent_csat_score is not null then 'Zendesk'
     end as csat_source,
-    cocsat.csat_status as cohere_csat_status,
-    cocsat.channel as cohere_channel,
-    cocsat.enduser_profile_type as cohere_enduser_profile_type,
+    cocx.csat_status as cohere_csat_status,
+    cocx.channel as cohere_channel,
+    cocx.enduser_profile_type as cohere_enduser_profile_type,
 
   ---Simplesat HRX & ZD integration
-    coalesce(cocsat.csat_score, sshrx.agent_csat_score) as hrx_csat_score,
-    coalesce(cocsat.csat_followup_answer, sshrx.follow_up_answer) as hrx_csat_follow_up_answer,
-    coalesce(ur5.name, sshrx.ticket_team_member_name) as hrx_csat_agent_name,
-    coalesce(ur5.email, sshrx.ticket_team_member_email) as hrx_csat_agent_email
+    coalesce(cohrx.csat_score, sshrx.agent_csat_score) as hrx_csat_score,
+    coalesce(cohrx.csat_followup_answer, sshrx.follow_up_answer) as hrx_csat_follow_up_answer,
+    coalesce(ur6.name, sshrx.ticket_team_member_name) as hrx_csat_agent_name,
+    coalesce(ur6.email, sshrx.ticket_team_member_email) as hrx_csat_agent_email
 
 
 from
@@ -474,10 +474,16 @@ left join zd_tickets as ti3
     on t.custom_ticket_escalated_from = ti3.ticket_id
 left join zd_jira_incorrectly_escalated as zdes2
     on zdes2.ticket_id = ti.ticket_id
-left join {{ ref('int_heap_cohere_deel__csat_events') }} as cocsat
-    on cocsat.zendesk_ticket_id = t.ticket_id
+left join {{ ref('int_heap_cohere_deel__csat_events') }} as cocx
+    on cocx.zendesk_ticket_id = t.ticket_id
+    and cocx.csat_category = 'cx'
+left join {{ ref('int_heap_cohere_deel__csat_events') }} as cohrx
+    on cohrx.zendesk_ticket_id = t.ticket_id
+    and cohrx.csat_category = 'hrx'
 left join zd_users as ur5
-    on cocsat.agent_email = ur5.email
+    on cocx.agent_email = ur5.email
+left join zd_users as ur6
+    on cohrx.agent_email = ur6.email
 left join count_reopens as tr
     on tr.ticket_id = t.ticket_id
 left join count_comments as tc

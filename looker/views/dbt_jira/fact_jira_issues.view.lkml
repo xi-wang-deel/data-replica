@@ -945,6 +945,11 @@ dimension_group: sla_start_timer{
     sql: ${TABLE}.form_name ;;
   }
 
+  dimension: size {
+    type: string
+    sql: ${TABLE}.ticket_size ;;
+  }
+
 
 ################################
 #  GLOBAL MOBILITY DIMENSIONS  #
