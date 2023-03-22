@@ -14,6 +14,21 @@ view: deel_mobility_visa_applications {
     sql: ${TABLE}."APPLICANT_ID" ;;
   }
 
+  dimension: contract_id {
+    type: string
+    sql: ${TABLE}."CONTRACT_ID" ;;
+  }
+
+  dimension: contract_oid {
+    type: string
+    sql: ${TABLE}."CONTRACT_OID" ;;
+  }
+
+  dimension: eor_contract_id {
+    type: string
+    sql: ${TABLE}."EOR_CONTRACT_ID" ;;
+  }
+
   dimension: company_name {
     type: string
     sql: ${TABLE}."COMPANY_NAME" ;;
