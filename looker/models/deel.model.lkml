@@ -244,6 +244,13 @@ explore: fact_contracts {
     relationship: one_to_one
     sql_on: ${fact_contracts.contract_id} =  ${fact_hris_termination_details.contract_id};;
   }
+  join: fact_saas_fees {
+    from: fact_saas_fees
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_contracts.organization_id} =  ${fact_saas_fees.organization_id}
+            or ${fact_contracts.team_id} =  ${fact_saas_fees.team_id};;
+  }
 }
 
 explore: child_invoices {

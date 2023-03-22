@@ -24,7 +24,6 @@ view: fact_saas_fees {
   }
 
   dimension: organization_id {
-    hidden: yes
     type: number
     sql: ${TABLE}."ORGANIZATION_ID" ;;
   }
