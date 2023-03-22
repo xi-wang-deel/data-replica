@@ -2,7 +2,7 @@
     materialized = "table",
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = "postgres_rds",
-    tags = ["hofy", "hourly", "transform"]
+    tags = ["hourly", "transform"]
 ) }}
 
 -- this is the timestamp of the invite sent by the client to a teammate (also client) to sign the contract on their behalf

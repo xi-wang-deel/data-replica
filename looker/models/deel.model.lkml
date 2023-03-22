@@ -815,6 +815,29 @@ explore: fact_wework_accesses {
   }
 }
 
+explore: fact_ndas {
+  label: "NDAs"
+  view_label: "NDAs"
+  join: fact_contracts {
+    view_label: "Contracts"
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${fact_contracts.contract_id} = ${fact_ndas.contract_id} ;;
+  }
+  join: dim_team {
+    view_label: "Teams"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_contracts.team_id} = ${dim_team.team_id} ;;
+  }
+  join: dim_organization {
+    view_label: "Organizations"
+    type: left_outer
+    relationship: many_to_one
+    sql_on:  ${dim_team.organization_id} = ${dim_organization.id};;
+  }
+}
+
 explore: fact_payment_transactions {
   label: "Direct Transactions"
 }

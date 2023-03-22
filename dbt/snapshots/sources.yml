@@ -43,6 +43,7 @@ sources:
       - name: invoicepaymentcycles
       - name: invoice_payments_transactions
       - name: legalentities
+      - name: ndas
       - name: off_cycles
       - name: organizations
       - name: organization_payment_terms

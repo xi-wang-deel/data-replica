@@ -1,0 +1,75 @@
+version: 2
+
+models:
+
+  - name: stg_deel_public__ndas
+    description: |
+      Data Owner: Niccolo Massei
+
+      DEV Owner: Egor Yatsuk
+
+      This staging table is for performing minor changes to the deel_public__ndas_snapshot.
+
+    columns:
+      - name: nda_id
+        description: |
+          {{ doc("deel_public_ndas__id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: status
+        description: |
+          {{ doc("deel_public_ndas__status") }}
+
+      - name: client_signature
+        description: |
+          {{ doc("deel_public_ndas__client_signature") }}
+
+      - name: client_signed_at
+        description: |
+          {{ doc("deel_public_ndas__client_signed_at") }}
+
+      - name: contractor_signature
+        description: |
+          {{ doc("deel_public_ndas__contractor_signature") }}
+
+      - name: contractor_signed_at
+        description: |
+          {{ doc("deel_public_ndas__contractor_signed_at") }}
+
+      - name: document_key
+        description: |
+          {{ doc("deel_public_ndas__document_key") }}
+
+      - name: document_filename
+        description: |
+          {{ doc("deel_public_ndas__document_filename") }}
+
+      - name: is_custom
+        description: |
+          {{ doc("deel_public_ndas__is_custom") }}
+
+      - name: last_reminded_to_sign_at
+        description: |
+          {{ doc("deel_public_ndas__last_reminded_to_sign_at") }}
+
+      - name: rejected_at
+        description: |
+          {{ doc("deel_public_ndas__rejected_at") }}
+
+      - name: rejection_reason
+        description: |
+          {{ doc("deel_public_ndas__rejection_reason") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_public_ndas__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_public_ndas__updated_at") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("deel_public_ndas__contract_id") }}
