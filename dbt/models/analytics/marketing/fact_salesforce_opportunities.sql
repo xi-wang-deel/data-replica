@@ -55,6 +55,8 @@ select
 
     -- Timing
     opportunities.opportunity_created_at,
+    opportunities.first_demo_date,
+    opportunities.sales_qualified_date,
     opportunities.opportunity_close_date,
     case when opportunities.stage_name = 'Closed Won'
         then opportunities.opportunity_close_date end as closed_won_date,

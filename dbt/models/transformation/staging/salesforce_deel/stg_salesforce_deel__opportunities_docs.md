@@ -75,6 +75,10 @@ The main lead source for the opportunity, based on unknown logic inside Salesfor
 The time of when the opportunity was created
 {% enddocs %}
 
+{% docs stg_salesforce_deel_opportunities__first_demo_date %}
+The date of the first demo being held for the opportunity
+{% enddocs %}
+
 {% docs stg_salesforce_deel_opportunities__sales_qualified_date %}
 The date of when the opportunity was converted into a Sales Qualified Stage
 {% enddocs %}

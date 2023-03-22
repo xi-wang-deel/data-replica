@@ -42,6 +42,34 @@ view: fact_salesforce_opportunities {
     sql: ${TABLE}."OPPORTUNITY_CREATED_AT" ;;
   }
 
+  dimension_group: first_demo {
+    type: time
+    timeframes: [
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    convert_tz: no
+    datatype: date
+    sql: ${TABLE}."FIRST_DEMO_DATE" ;;
+  }
+
+
+  dimension_group: sales_qualified {
+    type: time
+    timeframes: [
+      date,
+      day_of_month,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."SALES_QUALIFIED_DATE" ;;
+  }
+
   dimension: organization_id {
     group_label: "IDs"
     type: string
@@ -75,7 +103,7 @@ view: fact_salesforce_opportunities {
   }
 
   dimension: is_created_from_prospect {
-    type: string
+    type: yesno
     sql: ${TABLE}."IS_CREATED_FROM_PROSPECT" ;;
   }
 
@@ -381,7 +409,7 @@ view: fact_salesforce_opportunities {
   }
 
   measure: num_opportunities_created_from_scratch {
-    label: "# Created From Prospect"
+    label: "# Created From Scratch"
     group_label: "Counts"
     type: count
     filters: [is_created_from_prospect: "No"]

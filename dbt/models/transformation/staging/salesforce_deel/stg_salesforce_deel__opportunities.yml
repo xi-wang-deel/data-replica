@@ -62,6 +62,10 @@ models:
           description: | 
             {{ doc("stg_salesforce_deel_opportunities__opportunity_created_at") }} 
 
+        - name: first_demo_date
+          description: | 
+            {{ doc("stg_salesforce_deel_opportunities__first_demo_date") }} 
+
         - name: sales_qualified_date
           description: |
             {{ doc("stg_salesforce_deel_opportunities__sales_qualified_date") }}

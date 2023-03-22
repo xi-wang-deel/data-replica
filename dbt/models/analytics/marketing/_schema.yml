@@ -907,3 +907,20 @@ models:
         - name: num_expected_eor
           description: |
             {{ doc("stg_salesforce_deel_opportunities__num_expected_eor") }}
+
+        - name: opportunity_created_at
+          description: |
+            {{ doc("stg_salesforce_deel_opportunities__opportunity_created_at") }}
+
+        - name: first_demo_date
+          description: |
+            {{ doc("stg_salesforce_deel_opportunities__first_demo_date") }}
+
+        - name: closed_won_date
+          description: |
+            For Closed Won opportunities: {{ doc("stg_salesforce_deel_opportunities__opportunity_close_date") }}, null 
+            for others
+
+        - name: sales_qualified_date
+          description: |
+            {{ doc("stg_salesforce_deel_opportunities__sales_qualified_date") }}
