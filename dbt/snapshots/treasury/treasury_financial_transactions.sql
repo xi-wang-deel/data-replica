@@ -32,6 +32,7 @@ select
     fee,
     data,
     taxfee as tax_fee,
+    market_fx_rate,
 
     createdat as created_at,
     deletedat as deleted_at,

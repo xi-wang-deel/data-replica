@@ -1,0 +1,137 @@
+{{
+  config(
+    materialized = 'view',
+    database = env_var ('SNOWFLAKE_ANALYTICS_DB'),
+    schema = 'business_control',
+    tags = ['hourly', 'business_control'],
+) }}
+
+with withdrawals_revenues as (
+    select
+        transaction_id,
+        sum(revenue_local_currency) as revenue_in_local_currency,
+        sum(revenue_usd) as revenue_in_usd
+    from {{ ref('transactional_revenue') }}
+    where revenue_category = 'Fintech withdrawal'
+    group by 1
+),
+
+cte_to_exclude_deel_contractors as (
+    select contractor_profile_id
+    from {{ ref('fact_contracts') }}  -- to be referenced to transformation when fact_contracts is refactored
+    where organization_id != 3536
+    group by 1
+),
+
+tms_base_table as (
+    select
+        t.financial_transaction_id,
+        t.provider,
+        t.created_at,
+        t.provider_fx_rate,
+        t.amount,
+        t.currency,
+        t.usd_amount,
+        t.market_fx_rate,
+        t.fee,
+        t.provider_tax_fee,
+        t.provider_tax_fee_currency,
+        t.provider_official_fx_rate,
+        acc.financial_account_id,
+        reconc.attachment_currency,
+        reconc.attachment_amount,
+        reconc.type,
+        reconc.is_reconciled,
+        reconc.attachment_counter_party_currency,
+        reconc.attachment_counter_party_amount,
+        reconc.deel_platform_id
+
+    from
+        {{ ref('fact_treasury_transactions') }} as t -- to be referenced to transformation when treasury is refactored
+    left join {{ ref('dim_treasury_account') }} as acc -- to be referenced to transformation when treasury is refactored
+        on acc.financial_account_id = t.financial_account_id
+    left join {{ ref('fact_treasury_reconciliations') }} as reconc -- to be referenced to transformation when treasury is refactored
+        on reconc.reconciliation_id = t.reconciliation_id
+        and reconc.deel_platform_type = 'Withdrawal'
+        and acc.currency_type = 'Fiat'
+)
+
+select
+
+    -- IDs
+    w.withdrawal_id,
+    w.transaction_id,
+    t.financial_transaction_id as tms_financial_transaction_id,
+    t.financial_account_id as tms_financial_account_id,
+
+    -- Strings
+    w.status as withdrawal_status,
+    w.payment_method,
+    w.type,
+    p.status as payment_status,
+    t.provider as tms_provider_name,
+    t.attachment_currency as tms_initial_withdrawal_currency,
+    t.type as tms_reconciliation_type,
+    t.attachment_counter_party_currency as tms_final_withdrawal_currency,
+    t.currency as tms_cashout_currency,
+
+    -- Numerics
+    t.attachment_amount as tms_initial_withdrawal_amount,
+    p.fees_exchange_fixed as payment_exchange_fixed_revenue,
+    p.fees_exchange_variable as payment_exchange_variable_revenue,
+    round(p.fees_exchange_variable / t.attachment_amount, 4) as calculated_exchanged_variable_pct,
+    --------------------------------------------------
+    p.fees_fx_spread as payment_fx_spread_revenue,
+    iff(t.attachment_currency = 'USD', p.fees_user_rate, p.fees_user_rate / nullif(w.conversion_rate,0)) as payment_platform_conversion_applied_rate,
+    iff(t.attachment_currency = 'USD', p.fx_rate_currency, p.fx_rate_currency / nullif(w.conversion_rate,0)) as payment_platform_conversion_live_rate,
+    round(p.fees_fx_spread / t.attachment_amount, 4) as calculated_deel_variable_fx_spread_pct,
+    --------------------------------------------------
+    t.attachment_counter_party_amount as tms_final_withdrawal_amount,
+    t.provider_fx_rate as tms_provider_fx_rate,
+    t.amount as tms_total_cashout_lc,
+    t.usd_amount as tms_total_cashout_usd,
+    case
+        when t.attachment_counter_party_currency != t.currency and t.market_fx_rate is not null then t.market_fx_rate
+        when t.attachment_counter_party_currency != t.currency then payment_platform_conversion_live_rate
+        else 1
+    end as tms_conversion_live_rate,
+    t.fee as tms_provider_fixed_fee,
+    t.fee * (t.usd_amount / t.amount) as tms_provider_fixed_fee_usd,
+    t.provider_tax_fee as tms_provider_tax_fee,
+    t.provider_tax_fee * (t.usd_amount / t.amount) as tms_provider_tax_fee_usd,
+    iff(t.attachment_counter_party_currency = t.currency, false, true) as is_provider_running_fx_conversion,
+    iff(t.financial_account_id = 94 and t.attachment_counter_party_currency != t.currency, t.attachment_counter_party_amount * (1 / nullif(t.provider_fx_rate, 0) - 1 / nullif(t.provider_official_fx_rate, 0)), 0) as provider_fx_spread_fee,
+    iff(t.financial_account_id = 94 and t.attachment_counter_party_currency != t.currency, t.attachment_counter_party_amount * (1 / nullif(t.provider_official_fx_rate, 0) - 1 / nullif(tms_conversion_live_rate, 0)), 0) as provider_fx_fee_diff_live_rate,
+    iff(t.attachment_counter_party_currency != t.currency, t.attachment_counter_party_amount * (1 / tms_conversion_live_rate - 1 / p.fx_rate_currency), 0) as impact_diff_rate_platform_vs_tms,
+    --------------------------------------------------
+    r.revenue_in_usd as fintech_revenue_usd,
+    (tms_provider_fixed_fee_usd + provider_fx_spread_fee + provider_fx_fee_diff_live_rate + impact_diff_rate_platform_vs_tms) as fintech_cost_usd,
+    (fintech_revenue_usd - fintech_cost_usd) as fintech_margin_usd,
+    (tms_initial_withdrawal_amount - tms_total_cashout_usd - fintech_margin_usd) as final_cash_gap_reconciliation_usd,
+
+    -- Booleans
+    t.is_reconciled as tms_is_reconciled,
+
+    -- Dates
+
+    -- Timestamps
+    p.created_at as payment_created_at,
+    t.created_at as tms_transaction_date
+
+
+    -- Semi-structured data
+
+from
+     tms_base_table as t
+left join {{ ref('fact_withdrawals') }} as w
+    on t.deel_platform_id = w.withdrawal_id
+left join {{ ref('fact_payments') }} as p
+    on w.transaction_id = p.transaction_id
+left join withdrawals_revenues as r
+    on r.transaction_id = p.transaction_id
+left join cte_to_exclude_deel_contractors as c
+    on c.contractor_profile_id = w.withdrawer_profile_id
+where w.status not in ('cancelled', 'failed')
+    and p.status not in ('FAILED')
+    and c.contractor_profile_id is not null
+
