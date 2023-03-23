@@ -12,6 +12,9 @@ models:
 
     columns:
       - name: invocation_id
+      - name: schema
+      - name: model
+      - name: node_id
       - name: database
       - name: folder
       - name: materialization

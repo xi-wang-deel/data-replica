@@ -14,6 +14,7 @@ models:
       - name: invocation_id
       - name: schema
       - name: name as model
+      - name: node_id
       - name: dbt_run_started_at
       - name: dbt_run_completed_at
       - name: total_run_time_seconds_dbt

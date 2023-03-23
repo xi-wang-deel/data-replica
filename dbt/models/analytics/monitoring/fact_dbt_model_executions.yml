@@ -16,6 +16,7 @@ models:
             - not_null
         - name: database
         - name: schema
+        - name: node_id
         - name: model
         - name: folder
           description: The folder where the model's .sql file lives in dbt
@@ -24,6 +25,10 @@ models:
           description: Tags for the model in dbt, eg "hourly"
         - name: depends_on_nodes
           description: List of notes that the model depends on
+        - name: cloud_services_cost
+          description: The total Snowflake cloud services cost for the query, in local currency. Note that this is 
+            based on cloud credits used * 2.6, as the cloud services cost coming out of dbt_snowflake_monitoring
+            appears to be vastly understated.
         - name: compute_cost
           description: The total Snowflake compute cost for the query, in local currency
         - name: warehouse_name

@@ -357,6 +357,8 @@ sources:
       - name: model_executions
       - name: snapshots
       - name: snapshot_executions
+      - name: tests
+      - name: test_executions
 
   - name: raw_information_schema
     database: RAW

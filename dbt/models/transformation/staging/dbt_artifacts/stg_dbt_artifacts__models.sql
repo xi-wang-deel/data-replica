@@ -6,8 +6,9 @@
 
 select
     command_invocation_id as invocation_id,
-    name as model,
     schema,
+    name as model,
+    node_id,
     database,
     split_part(path, '/', 3) as folder,
     materialization,
