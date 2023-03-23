@@ -127,6 +127,17 @@ view: fact_screenings {
     }
   }
 
+  dimension: confidence_score_dimension {
+    type: number
+    value_format: "0"
+    sql: ${TABLE}."CONFIDENCE_SCORE_DIMENSION" ;;
+  }
+
+  measure: confidence_score_count {
+    type: count
+    sql: ${TABLE}."CONFIDENCE_SCORE_DIMENSION" ;;
+  }
+
   parameter: timeframe_picker {
     label: "Date Aggregation"
     type: string
