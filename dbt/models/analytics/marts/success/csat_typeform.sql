@@ -1,9 +1,12 @@
-{{ config(
+{{
+  config(
     materialized = 'table',
-    schema = 'success',
     unique_key = 'unique_record_id',
-    tags = ['hourly', 'success']
-) }}
+    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
+    schema = 'success',
+    tags = ['hourly']
+  )
+}}
 
 with int_cs_csat_typeform as (
     select *
@@ -43,7 +46,7 @@ final as (
 
         -- Numerics
         cct.answer_value_numeric,
-        cct.question_order,
+        cct.question_order as question_order_numeric,
         ccts.survey_score_numeric,
 
         -- Booleans
