@@ -11,7 +11,9 @@ with integrations_activity as (
 ),
 
 active_org as (
-    select *
+    select distinct
+        date,
+        organization_id
     from {{ ref('fact_organization_activity') }}
     where total_contracts_active > 0
 ),

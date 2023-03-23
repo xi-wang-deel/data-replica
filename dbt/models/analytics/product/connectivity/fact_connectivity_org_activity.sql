@@ -1,0 +1,56 @@
+{{ config(
+    materialized = "table",
+    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
+    schema = "product",
+    tags = ["hourly", "product"]
+) }}
+
+with api_org_activity as (
+    select *
+    from {{ ref('fact_external_api_org_activity') }}
+),
+
+ntg_org_activity as (
+    select *
+    from {{ ref('fact_integrations_org_activity') }}
+),
+
+final as (
+    select
+        -- IDs
+        coalesce(
+            api_org_activity.organization_id,
+            ntg_org_activity.organization_id
+        ) as organization_id,
+
+        -- Strings
+        api_org_activity.resource_list as api_resource_list,
+        ntg_org_activity.ats_integrations,
+        ntg_org_activity.bookkeeping_integrations,
+        ntg_org_activity.communications_integrations,
+        ntg_org_activity.expense_integrations,
+        ntg_org_activity.hris_integrations,
+        ntg_org_activity.sso_integrations,
+
+        -- Numerics
+        -- Booleans
+        coalesce(api_org_activity.is_org_using_api, false) as is_org_using_api,
+        coalesce(ntg_org_activity.is_org_integrated, false) as is_org_integrated,
+        true as is_org_connected,
+
+        -- Dates
+        coalesce(
+            api_org_activity.activity_month,
+            ntg_org_activity.activity_month
+        ) as activity_month
+
+        -- Timestamps
+        -- Semi-structured data
+    from api_org_activity
+    full outer join ntg_org_activity
+        on api_org_activity.organization_id = ntg_org_activity.organization_id
+            and api_org_activity.activity_month = ntg_org_activity.activity_month
+)
+
+select *
+from final
