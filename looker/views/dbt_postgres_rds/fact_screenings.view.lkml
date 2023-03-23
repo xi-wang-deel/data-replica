@@ -135,7 +135,8 @@ view: fact_screenings {
 
   measure: confidence_score_count {
     type: count
-    sql: ${TABLE}."CONFIDENCE_SCORE_DIMENSION" ;;
+    # commented out because getting error with type count
+    # sql: ${TABLE}."CONFIDENCE_SCORE_DIMENSION" ;;
   }
 
   parameter: timeframe_picker {

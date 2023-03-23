@@ -57,7 +57,8 @@ view: fact_integration_survey_answers {
 
   measure: total_surveys {
     type: count
-    sql: ${answer_id} ;;
+    # commented out because getting error with type count
+    # sql: ${answer_id} ;;
     drill_fields: []
   }
 

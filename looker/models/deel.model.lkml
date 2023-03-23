@@ -219,6 +219,12 @@ explore: fact_contracts {
     sql_on: ${fact_contracts.contract_id} = ${contract_hourly_report.contract_id} ;;
     relationship: one_to_many
   }
+  join: contract_hourly_report_reporter_profile {
+    from: dim_profile
+    type: left_outer
+    sql_on: ${contract_hourly_report.reporter_profile_id} = ${contract_hourly_report_reporter_profile.profile_id} ;;
+    relationship: many_to_one
+  }
   join: shield_approvals {
     from: fact_shield_approvals
     type: left_outer
