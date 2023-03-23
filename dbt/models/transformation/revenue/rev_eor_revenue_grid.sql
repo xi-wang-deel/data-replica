@@ -52,18 +52,32 @@ invoice_data as (
         ((inv.status = 'processing' and inv.paid_at is not null)
             or inv.is_paid = true)
         and (hr.type in ('health_benefit', 'pension', 'pension_fee', 'health_insurance_fee', 'health_allowance')
-        or (hr.type = 'other' and lower(hr.description) in ('insurance fee', 'health insurance fee')) )
+        or (hr.type = 'other' and lower(hr.description) in ('insurance fee', 'health insurance fee')))
 
     group by 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14
 ),
 
-health_insurance_amount_realized as (
+union_health_insurance_amount_realized as (
     select
-        contract_id,
-        date_trunc(month, dbt_valid_from) as date_month,
-        max(health_insurance_amount_realized) as premium_paid,
-        max(employee_selected_health_plan_id) as employee_selected_health_plan_id
-    from {{ ref('eor_contract_snapshot') }}
+        ec.contract_id,
+        date_trunc(month, ec.dbt_valid_from) as date_month,
+        max(ec.health_insurance_amount_realized) as premium_paid,
+        max(ec.employee_selected_health_plan_id) as employee_selected_health_plan_id
+    from {{ ref('eor_contract_snapshot') }} as ec
+    where ec.dbt_valid_from < '2023-01-01'
+    group by 1, 2
+
+    union all
+
+    select
+        bec.contract_id,
+        date_trunc(month, ecb.dbt_valid_from) as date_month,
+        max(ecb.final_employee_contribution) as premium_paid,
+        max(ecb.employee_selected_plan_id) as employee_selected_health_plan_id
+    from
+        {{ ref('eor_contract_benefits_snapshot') }} as ecb
+        left join {{ ref('base_eor_contracts') }} as bec
+            on bec.eor_contract_id = ecb.eor_contract_id
     group by 1, 2
 )
 
@@ -121,7 +135,7 @@ from invoice_data inv
     join {{ date_snapshot('eor_sow_snapshot', 'eor_sow_id') }} es
         on es.eor_contract_id = eor_c.eor_contract_id
         and es.status = 'active'
-    left join health_insurance_amount_realized hiar
+    left join union_health_insurance_amount_realized hiar
         on hiar.contract_id = inv.contract_id
         and hiar.date_month = date_trunc(month, inv.invoice_issued_at)
     left join {{ ref('dim_health_plan') }} hp
