@@ -370,10 +370,27 @@ view: dim_organization {
     sql: ${TABLE}."POC_PHONE_NUMBER" ;;
   }
 
+  dimension: financial_poc_email {
+    type: string
+    group_label: "Financial POC info"
+    sql: ${TABLE}."FINANCIAL_POC_EMAIL" ;;
+  }
+
+  dimension: financial_poc_full_name {
+    type: string
+    group_label: "Financial POC info"
+    sql: ${TABLE}."FINANCIAL_POC_FULL_NAME" ;;
+  }
+
   dimension: csm_id {
     type: string
     hidden:  yes
     sql: ${TABLE}."CSM_ID" ;;
+  }
+
+  dimension: csm_email {
+    type: string
+    sql: ${TABLE}."CSM_EMAIL" ;;
   }
 
   dimension: account_name {
