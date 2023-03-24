@@ -224,6 +224,12 @@ explore: saas_driver_tree {
     sql_on: ${organization.id} = ${contracts.organization_id} ;;
   }
 
+  join: org_country {
+    from:  dim_country
+    relationship: many_to_one
+    sql_on: ${organization.legal_entity_country_code} = ${org_country.alpha_2} ;;
+  }
+
   join: account_owner {
     from: dim_salesforce_user
     type: left_outer
@@ -286,6 +292,12 @@ explore: fintech_driver_tree {
     sql_on: ${profile.last_organization_id} = ${organization.organization_id} ;;
   }
 
+  join: org_country {
+    from:  dim_country
+    relationship: many_to_one
+    sql_on: ${organization.legal_entity_country_code} = ${org_country.alpha_2} ;;
+  }
+
   join: customer_success_manager {
     from: customer_success_manager
     type: left_outer
@@ -308,6 +320,12 @@ explore: eor_driver_tree {
     type: left_outer
     relationship: many_to_one
     sql_on: ${organization.id} = ${contracts.organization_id} ;;
+  }
+
+  join: org_country {
+    from:  dim_country
+    relationship: many_to_one
+    sql_on: ${organization.legal_entity_country_code} = ${org_country.alpha_2} ;;
   }
 
   join: account_owner {
