@@ -315,7 +315,7 @@ view: fact_salesforce_opportunities {
     group_label: "Counts"
     drill_fields: [drill_set*]
     filters: [opportunity_close_date: "-NULL",
-              stage_name: "Close%"]
+      stage_name: "Close%"]
   }
 
   measure: num_closed_won_opportunities {
@@ -323,7 +323,7 @@ view: fact_salesforce_opportunities {
     group_label: "Counts"
     drill_fields: [drill_set*]
     filters: [opportunity_close_date: "-NULL",
-              is_won: "Yes"]
+      is_won: "Yes"]
   }
 
   measure: num_opportunities_mtd {
@@ -338,8 +338,8 @@ view: fact_salesforce_opportunities {
     group_label: "Counts"
     drill_fields: [drill_set*]
     filters: [opportunity_close_date: "-NULL",
-              mtd_close_flag: "Yes",
-              stage_name: "Close%"]
+      mtd_close_flag: "Yes",
+      stage_name: "Close%"]
   }
 
   measure: num_closed_won_opportunities_mtd {
@@ -347,9 +347,9 @@ view: fact_salesforce_opportunities {
     group_label: "Counts"
     drill_fields: [drill_set*]
     filters: [opportunity_close_date: "-NULL",
-              is_won: "Yes",
-              mtd_close_flag: "Yes",
-              stage_name: "Closed Won"]
+      is_won: "Yes",
+      mtd_close_flag: "Yes",
+      stage_name: "Closed Won"]
   }
 
   measure: num_expected_ic {
@@ -363,7 +363,7 @@ view: fact_salesforce_opportunities {
     label: "Total # Expected IC MTD"
     #description: "The total number of expected ICs, given for each opportunity at creation time"
     sql: case when date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${TABLE}."OPPORTUNITY_CREATED_AT" )
-            then ${TABLE}."NUM_EXPECTED_IC" end ;;
+      then ${TABLE}."NUM_EXPECTED_IC" end ;;
   }
 
   measure: num_expected_EOR {
@@ -378,11 +378,12 @@ view: fact_salesforce_opportunities {
     label: "Total # Expected EOR MTD"
     #description: "The total number of expected EORs, given for each opportunity at creation time"
     sql: case when date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${TABLE}."OPPORTUNITY_CREATED_AT" )
-            then ${TABLE}."NUM_EXPECTED_EOR" end ;;
+      then ${TABLE}."NUM_EXPECTED_EOR" end ;;
   }
 
   measure: avg_sales_cycle_days {
     group_label: "Averages"
+    description: "Average Number of days between Opp Created Date and Opp Closed Date "
     type: average
     #precision: 2
     value_format: "#.##"
@@ -392,6 +393,7 @@ view: fact_salesforce_opportunities {
 
   measure: avg_sales_cycle_days_mtd {
     group_label: "Averages"
+    description: "Average Number of days between Opp Created Date and Opp Closed Date Month to Date"
     type: average
     #precision: 2
     value_format: "#.##"
@@ -433,7 +435,7 @@ view: fact_salesforce_opportunities {
   }
 
   set: drill_set {
-    fields: [organization_id, opportunity_name, opportunity_created_date, opportunity_owner_name, stage_name, opportunity_sdr_owner_name]
+    fields: [organization_id, opportunity_name, opportunity_created_date, opportunity_close_date, opportunity_owner_name, stage_name, opportunity_sdr_owner_name]
   }
 
   ########################
@@ -444,6 +446,7 @@ view: fact_salesforce_opportunities {
   measure: d_avg_sales_cycle_days {
     type: average
     group_label: "Dynamic Measures"
+    value_format: "#.##"
     sql:
      {% if  metric_aggregation_level._parameter_value == 'MTD' %}
         case
@@ -452,6 +455,7 @@ view: fact_salesforce_opportunities {
       {% else %}
         ${days_sales_cycle}
       {% endif %};;
+    drill_fields: [organization_id, opportunity_name, opportunity_created_date, opportunity_close_date, days_sales_cycle, stage_name, opportunity_owner_name]
   }
 
   measure: d_closed {
@@ -464,6 +468,7 @@ view: fact_salesforce_opportunities {
       {% else %}
         ${num_closed_opportunities}
       {% endif %};;
+    drill_fields: [drill_set*]
   }
 
   measure: d_closed_won {
@@ -475,6 +480,7 @@ view: fact_salesforce_opportunities {
       {% else %}
         ${num_closed_won_opportunities}
       {% endif %};;
+    drill_fields: [drill_set*]
   }
 
   measure: d_created_opps {
@@ -486,11 +492,13 @@ view: fact_salesforce_opportunities {
       {% else %}
         ${num_opportunities}
       {% endif %};;
+    drill_fields: [drill_set*]
   }
 
   measure: d_avg_expected_IC {
     type: average
     group_label: "Dynamic Measures"
+    value_format: "#.##"
     sql:
       {% if  metric_aggregation_level._parameter_value == 'MTD' %}
         case
@@ -499,11 +507,13 @@ view: fact_salesforce_opportunities {
       {% else %}
         ${TABLE}."NUM_EXPECTED_IC"
       {% endif %};;
+    drill_fields: [drill_set*]
   }
 
   measure: d_avg_expected_EOR {
     type: average
     group_label: "Dynamic Measures"
+    value_format: "#.##"
     sql:
       {% if  metric_aggregation_level._parameter_value == 'MTD' %}
         case
@@ -512,6 +522,7 @@ view: fact_salesforce_opportunities {
       {% else %}
         ${TABLE}."NUM_EXPECTED_EOR"
       {% endif %};;
+    drill_fields: [drill_set*]
   }
 
   ########################

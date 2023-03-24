@@ -701,7 +701,7 @@ view: fact_salesforce_prospects {
     drill_fields: [drill_set*]
   }
 
-    # Ratios
+  # Ratios
 
   measure: created_to_mql {
     label: "% Prospects Created to MQL"
@@ -755,7 +755,7 @@ view: fact_salesforce_prospects {
     sql: 1.0 * ${num_closed_won} / nullif(${num_sales_qualified}, 0) ;;
     value_format_name: percent_2
     drill_fields: [drill_set*]
-    }
+  }
 
   set: drill_set {
     fields: [
@@ -787,6 +787,7 @@ view: fact_salesforce_prospects {
       {% else %}
         ${num_prospects}
       {% endif %};;
+    drill_fields: [drill_set*]
   }
 
   measure: d_mql_count {
@@ -799,6 +800,7 @@ view: fact_salesforce_prospects {
       {% else %}
         ${num_marketing_qualified}
       {% endif %};;
+    drill_fields: [drill_set*]
   }
 
   measure: d_swl_count {
@@ -811,6 +813,7 @@ view: fact_salesforce_prospects {
       {% else %}
         ${num_sales_working}
       {% endif %};;
+    drill_fields: [drill_set*]
   }
 
   ########################
