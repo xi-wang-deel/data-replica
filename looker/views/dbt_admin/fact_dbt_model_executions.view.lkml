@@ -255,14 +255,30 @@ view: fact_dbt_model_executions {
   }
 
   measure: compute_cost {
+    group_label: "Snowflake Costs"
     type: sum
     sql: ${TABLE}."COMPUTE_COST" ;;
     value_format_name: usd
   }
 
-  measure: credits_used {
+  measure: cloud_services_cost {
+    group_label: "Snowflake Costs"
     type: sum
-    sql: ${TABLE}."CREDITS_USED" ;;
+    sql: ${TABLE}."CLOUD_SERVICES_COST" ;;
+    value_format_name: usd
+  }
+
+  measure: total_cost {
+    group_label: "Snowflake Costs"
+    type: number
+    sql: ${compute_cost} + ${cloud_services_cost} ;;
+    value_format_name: usd
+  }
+
+  measure: cloud_services_credits_used {
+    type: sum
+    hidden: yes
+    sql: ${TABLE}."CLOUD_SERVICES_CREDITS_USED" ;;
     value_format_name: decimal_2
   }
 
@@ -392,12 +408,14 @@ view: fact_dbt_model_executions {
 
 
   measure: cost_per_invocation {
+    group_label: "Snowflake Costs"
     type: number
     sql: 1.0 * ${compute_cost} / nullif(${num_invocations}, 0) ;;
     value_format_name: usd
   }
 
   measure: cost_per_model_execution {
+    group_label: "Snowflake Costs"
     type: number
     sql: 1.0 * ${compute_cost} / nullif(${num_model_executions}, 0) ;;
     value_format: "$0.0000"
