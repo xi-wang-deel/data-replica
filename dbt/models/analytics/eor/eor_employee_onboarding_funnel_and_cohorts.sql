@@ -131,7 +131,7 @@ select
         when current_step = 'Cancelled' and step2_has_additional_details_provided = false
             then 'Step 2 - EA additional details missing'
         when current_step = 'Cancelled' and step3_has_additional_details_approved = false
-            then 'Step 3 - EA not sent by HRX'
+            then 'Step 3 - EA additional details not approved'
         when current_step = 'Cancelled' and step4_is_employee_agreement_sent = false
             then 'Step 4 - EA not sent'
         when current_step = 'Cancelled' and step5_is_employee_agreement_signed_by_employee = false
