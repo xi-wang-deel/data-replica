@@ -132,11 +132,25 @@ explore: fact_organization_activity {
         and ${fact_integrations_activity.is_month_last_day_or_now} = true;;
   }
 
+  join: fact_integrations_org_activity {
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${fact_organization_activity.activity_month} = ${fact_integrations_org_activity.activity_month_month}
+      and ${fact_organization_activity.organization_id} = ${fact_integrations_org_activity.organization_id} ;;
+  }
+
   join: fact_external_api_org_activity {
     type: left_outer
     relationship: one_to_one
     sql_on: ${fact_organization_activity.activity_month} = ${fact_external_api_org_activity.activity_month_month}
         and ${fact_organization_activity.organization_id} = ${fact_external_api_org_activity.organization_id} ;;
+  }
+
+  join: fact_connectivity_org_activity {
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${fact_organization_activity.activity_month} = ${fact_connectivity_org_activity.activity_month_month}
+      and ${fact_organization_activity.organization_id} = ${fact_connectivity_org_activity.organization_id} ;;
   }
 
   join: organization {
@@ -158,18 +172,26 @@ explore: fact_invoices {
   hidden: yes
   label: "Integrations GMV"
   sql_always_where: ${is_parent_invoice} = true and ${status} = 'paid' and ${type} not in ('REFUND_STATEMENT', 'CREDIT_NOTE') ;;
-  join: fact_integrations_activity {
-    type: left_outer
-    relationship: many_to_many
-    sql_on: ${fact_invoices.organization_id} = ${fact_integrations_activity.organization_id}
-      and ${fact_invoices.paid_month} = ${fact_integrations_activity.date_month};;
-  }
 
   join: fact_external_api_org_activity {
     type: left_outer
     relationship: one_to_one
     sql_on: ${fact_invoices.organization_id} = ${fact_external_api_org_activity.organization_id}
       and ${fact_invoices.paid_month} = ${fact_external_api_org_activity.activity_month_month};;
+  }
+
+  join: fact_integrations_org_activity {
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${fact_integrations_org_activity.organization_id} = ${fact_invoices.organization_id}
+      and ${fact_integrations_org_activity.activity_month_month} = ${fact_invoices.paid_month} ;;
+  }
+
+  join: fact_connectivity_org_activity {
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${fact_connectivity_org_activity.organization_id} = ${fact_invoices.organization_id}
+      and ${fact_connectivity_org_activity.activity_month_month} = ${fact_invoices.paid_month} ;;
   }
 
   join: team {
@@ -205,11 +227,11 @@ explore: revenues {
     sql_on: ${revenues.revenue_stream_id} = ${revenue_stream.revenue_stream_id} ;;
   }
 
-  join: fact_integrations_activity {
+  join: fact_integrations_org_activity {
     type: left_outer
-    relationship: one_to_many
-    sql_on: ${fact_integrations_activity.organization_id} = ${revenues.organization_id}
-      and ${fact_integrations_activity.date_month} = ${revenues.revenue_month} ;;
+    relationship: one_to_one
+    sql_on: ${fact_integrations_org_activity.organization_id} = ${revenues.organization_id}
+      and ${fact_integrations_org_activity.activity_month_month} = ${revenues.revenue_month} ;;
   }
 
   join: fact_external_api_org_activity {
@@ -217,6 +239,13 @@ explore: revenues {
     relationship: one_to_one
     sql_on: ${fact_external_api_org_activity.organization_id} = ${revenues.organization_id}
       and ${fact_external_api_org_activity.activity_month_month} = ${revenues.revenue_month} ;;
+  }
+
+  join: fact_connectivity_org_activity {
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${revenues.revenue_month} = ${fact_connectivity_org_activity.activity_month_month}
+      and ${revenues.organization_id} = ${fact_connectivity_org_activity.organization_id} ;;
   }
 
   join: organization {
