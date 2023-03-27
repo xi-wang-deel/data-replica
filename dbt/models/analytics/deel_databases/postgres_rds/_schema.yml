@@ -606,8 +606,11 @@ models:
   - name: fact_invoices
     description: >
       Main invoices table, containts both child and parent invoices.
+
       - [parent_invoice_id=false] Child invoices have root_invoice_id = parent_invoice_id
+
       - [parent_invoice_id=true]Parent invoices have root_invoice_id = null
+
     columns:
       - name: invoice_id
         description: Technical ID
@@ -617,6 +620,9 @@ models:
 
       - name: payment_processed_at
         description: Timestamp when the invoice was moved to paid status (regardless if deel received the funds or not).
+
+      - name: saas_fees_contract_id
+        description: The correct contract ID for SaaS fees, as they still set to be -207 and -208 originally.
 
 
   - name: fact_invoice_payments_transactions

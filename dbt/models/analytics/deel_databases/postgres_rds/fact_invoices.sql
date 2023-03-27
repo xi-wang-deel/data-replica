@@ -92,6 +92,24 @@ deel_fees_related_contract_id as (
     where i.contract_id in ('-207', '-208', '-214', '-215', '-217', '-221')
 ),
 
+work_related_deel_fee as (
+    -- This CTE is needed to have the correct contract_id on SaaS invoices (they have contract_id of -207, -208)
+    select
+        i.invoice_id,
+        i.contract_id,
+        i.issued_at,
+        date_trunc('month', i.issued_at) as issued_month,
+        cs.contract_id as saas_fees_contract_id,
+        cs.contract_type as saas_fees_contract_type
+    from
+        {{ ref('base_invoices') }} as i
+        join deel_fees_related_contract_id as dfrci
+            on i.invoice_id = dfrci.invoice_id
+        join active_contract_snapshot as cs
+            on dfrci.transformed_contract_oid = cs.contract_oid
+    where dfrci.saas_fees_contract_oid is not null
+),
+
 eor_invoices as (
     select i.invoice_id
     from
@@ -216,7 +234,10 @@ select
     i.netx_days_until_payment_due,
     i.netx_due_date,
     i.saas_fee_service_report_period,
+
     -- Custom fields
+    wrdf.saas_fees_contract_id,
+    wrdf.saas_fees_contract_type,
     case
         when datediff('day', i.created_at, current_date()) > 30 then ' 30 days +'
         else to_char(i.created_at, 'yyyy-mm-dd')
@@ -338,6 +359,8 @@ from
         on pinpc.invoice_id = i.invoice_id
     left join tms_amount_cross_check as tmsc
         on tmsc.deel_platform_id = i.invoice_id
+    left join work_related_deel_fee as wrdf
+        on wrdf.invoice_id = i.invoice_id
 where
     {{ filter_out_test_profile_id('i.contractor_profile_id') }} -- TODO: this should be only in one place before/after snapshot
     and {{ filter_out_test_profile_id('i.client_profile_id') }} -- TODO: this should be only in one place before/after snapshot
