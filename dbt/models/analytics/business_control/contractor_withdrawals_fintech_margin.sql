@@ -103,7 +103,7 @@ select
     iff(t.attachment_counter_party_currency = t.currency, false, true) as is_provider_running_fx_conversion,
     iff(t.financial_account_id = 94 and t.attachment_counter_party_currency != t.currency, t.attachment_counter_party_amount * (1 / nullif(t.provider_fx_rate, 0) - 1 / nullif(t.provider_official_fx_rate, 0)), 0) as provider_fx_spread_fee,
     iff(t.financial_account_id = 94 and t.attachment_counter_party_currency != t.currency, t.attachment_counter_party_amount * (1 / nullif(t.provider_official_fx_rate, 0) - 1 / nullif(tms_conversion_live_rate, 0)), 0) as provider_fx_fee_diff_live_rate,
-    iff(t.attachment_counter_party_currency != t.currency, t.attachment_counter_party_amount * (1 / tms_conversion_live_rate - 1 / p.fx_rate_currency), 0) as impact_diff_rate_platform_vs_tms,
+    iff(t.attachment_counter_party_currency != t.currency, t.attachment_counter_party_amount * (1 / tms_conversion_live_rate - 1 / payment_platform_conversion_live_rate), 0) as impact_diff_rate_platform_vs_tms,
     --------------------------------------------------
     iff(r.revenue_in_usd > 0, r.revenue_in_usd, 0) as fintech_revenue_usd,
     (tms_provider_fixed_fee_usd + provider_fx_spread_fee + provider_fx_fee_diff_live_rate + impact_diff_rate_platform_vs_tms) as fintech_cost_usd,
