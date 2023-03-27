@@ -10,7 +10,7 @@ select
     ifh.issue_id,
     ifh.time as health_status_change_date,
     fo.name as components_health,
-    last_value(components_health) over (partition by ifh.issue_id order by health_status_change_date) as latest_status_per_month
+    last_value(components_health) over (partition by ifh.issue_id,date_trunc(month,health_status_change_date) order by health_status_change_date) as latest_status_per_month
 from
      {{ source('jira','issue_field_history') }} ifh
 left join {{ source('jira','field_option') }} fo

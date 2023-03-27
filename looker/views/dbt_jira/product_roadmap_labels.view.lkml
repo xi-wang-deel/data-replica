@@ -780,6 +780,27 @@ view: product_roadmap_labels {
     sql: ifnull(${des_figma_refactoring_completed_tickets} / nullif(${des_figma_refactoring_tickets},0),0) ;;
   }
 
+#### DES Figma Restructure - Ticket level
+
+  measure: des_figma_restructure_tickets {
+    type: count_distinct
+    label: "DES Figma Restructure - Total tickets"
+    sql: case when ${issues_label} like '%DES-Figma-Restructure%' then ${issue_id} end;;
+  }
+
+  measure: des_figma_restructure_completed_tickets {
+    type: count_distinct
+    label: "DES Figma Restructure - Completed tickets"
+    sql: case when ${issues_label} like '%DES-Figma-Restructure%' and ${status_name} in ('Resolved','Closed') then ${issue_id} end;;
+  }
+
+  measure: des_figma_restructure_completion {
+    type: number
+    value_format_name: percent_2
+    label: "DES Figma Restructure - Tickets completion"
+    sql: ifnull(${des_figma_restructure_completed_tickets} / nullif(${des_figma_restructure_tickets},0),0) ;;
+  }
+
   ### TOTAL DESIGN SYSTEM METRICS
 
   measure: total_completions {
