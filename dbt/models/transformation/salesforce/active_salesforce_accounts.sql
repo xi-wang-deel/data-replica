@@ -31,14 +31,14 @@ select
     a.record_type_id as record_type_id,
     coalesce(a.company_size_c::text, a.company_size_number_c::text,a.team_size_segment_c::text) as company_size,
     case
-        when replace(company_size, ' ', '') in ('0-1', '1-1', '1-10', '1to10', '2-10', '1-50', '10-15', '1-15', 'SMB') then '1. Lower SMB: 1-50'
+        when replace(company_size, ' ', '') in ('0-1', '1-1', '1-10', '1to10', '2-10', '1-50', '10-15', '1-15', 'SMB', '10 - 19', '10 to 50', '2-10 employees', '0-10', '10 - 50', '0 - 9', '20 - 49', '0-50', '20 - 49', '0 - 9', '10 - 19') then '1. Lower SMB: 1-50'
         when replace(company_size, ' ', '') in ('11-50', '11to50', '21-50') then '1. Lower SMB: 1-50'
-        when replace(company_size, ' ', '') in ('51-200', '51to200', '50-100', '51-200employess', '50-200', '100-200', '101-250', '51-100') then '2. Upper SMB: 51-200'
-        when replace(company_size, ' ', '') in ('201-500', '201to500', '200-500', '251-500', '200-500', 'Medium(200-499Employees)', 'MM') then '3. Lower MM: 201-500'
-        when replace(company_size, ' ', '') in ('501-1000', '500-1000', '501-1,000', '501to1000', '201-1000', '200-1000', '>850') then '4. Upper MM: 501-2000'
-        when replace(company_size, ' ', '') in ('1001-5000', '1,001-5,000employees', '1,001-5,000', '1001to5000', '201-2000', '200-2000') then '4. Upper MM: 501-2000'
+        when replace(company_size, ' ', '') in ('51-200', '51to200', '50-100', '51-200employess', '50-200', '100-200', '101-250', '51-100', '50-201', '50 to 100', '51-200 employees', '50 - 99') then '2. Upper SMB: 51-200'
+        when replace(company_size, ' ', '') in ('201-500', '201to500', '200-500', '200+', '251-500', '200-500', '201+', 'Medium(200-499Employees)', 'MM', '300 Employees', '250 to 500', '250 - 499', '201-500 employees', '250 - 499') then '3. Lower MM: 201-500'
+        when replace(company_size, ' ', '') in ('501-1000', '500-1000', '501-1,000', '501to1000', '201-1000', '500+', '200-1000', '>850', '500-700') then '4. Upper MM: 501-2000'
+        when replace(company_size, ' ', '') in ('1001-5000', '1,001-5,000employees', '1,001-5,000', '1001to5000', '1001+', '1000+', '201-2000', '200-2000', '501-2000', '600 - 1000', '1000-2000', '500 to 1,000', '500 - 999') then '4. Upper MM: 501-2000'
         when replace(company_size, ' ', '') in ('5001-10000', '5001-1000', '5,001-10,000', '5001to10000', '5001-10,000', '10,001+', '1K+', '10000+', '31K+', '10001+', '10001to100000000',
-                                 '16K+', '7.5K+', 'Enterprise', '2,000-5,000', '8.5K+', '58K+', '44K+', '34K+') then '5. Ent: 2000+'
+                                 '16K+', '7.5K+', 'Enterprise', '2,000-5,000', '8.5K+', '58K+', '44K+', '34K+', '2000+', '5,001-10,001+', '10,000 to 25,000', '2,500 to 5,000', '5,000 - 9,999', '5,000 to 10,000', '5000-10000', '10,001+ employees') then '5. Ent: 2000+'
         when try_cast(replace(replace(company_size, '+', ''), ',', '') as int) between 0 and 50 then '1. Lower SMB: 1-50'
         when try_cast(replace(replace(company_size, '+', ''), ',', '') as int) between 51 and 200 then '2. Upper SMB: 51-200'
         when try_cast(replace(replace(company_size, '+', ''), ',', '') as int) between 201 and 500 then '3. Lower MM: 201-500'
