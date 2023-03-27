@@ -551,6 +551,16 @@ view: fact_invoices {
     sql: ${TABLE}."IS_INVOICE_AMOUNT_ADJUSTED_AFTER_ISSUED" ;;
   }
 
+  dimension: saas_fees_contract_id {
+    type: string
+    sql: ${TABLE}."SAAS_FEES_CONTRACT_ID" ;;
+  }
+
+  dimension: saas_fees_contract_type {
+    type: string
+    sql: ${TABLE}."SAAS_FEES_CONTRACT_TYPE" ;;
+  }
+
   dimension_group: saas_fee_service_report_period {
     type: time
     timeframes: [
@@ -1508,6 +1518,12 @@ view: fact_invoices {
     type: count_distinct
     sql: case when ${money_received_time} < ${due_date_time} then ${invoice_id} end ;;
     filters: [is_net_payment_terms: "true", status: "paid"]
+  }
+
+  measure: count_saas_fee_invoice_contracts {
+    type: count_distinct
+    sql: ${saas_fees_contract_id} ;;
+    filters: [saas_fees_contract_id: "-NULL"]
   }
 
   measure: sum_amount {
