@@ -1,0 +1,58 @@
+version: 2
+
+models:
+  - name: stg_deel_mobility__visa_wait_list_requests
+    description: |
+      Data Owner: Elijah Evans
+      
+      Dev Owner: Rushan Xhaja
+
+      Table storing data of Deel Mobility visa wait list data
+
+    columns:
+      - name: id
+        description: |
+          {{ doc("deel_mobility_visa_wait_list_requests__id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: profile_id
+        description: |
+          {{ doc("deel_mobility_visa_wait_list_requests__profile_id") }}
+
+      - name: email
+        description: |
+          {{ doc("deel_mobility_visa_wait_list_requests__email") }}
+
+      - name: first_name
+        description: |
+          {{ doc("deel_mobility_visa_wait_list_requests__first_name") }}
+
+      - name: last_name
+        description: |
+          {{ doc("deel_mobility_visa_wait_list_requests__last_name") }}
+
+      - name: nationality
+        description: |
+          {{ doc("deel_mobility_visa_wait_list_requests__nationality") }}
+
+      - name: work_country
+        description: |
+          {{ doc("deel_mobility_visa_wait_list_requests__work_country") }}
+
+      - name: start_date
+        description: |
+          {{ doc("deel_mobility_visa_wait_list_requests__start_date") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_mobility_visa_wait_list_requests__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_mobility_visa_wait_list_requests__updated_at") }}
+
+      - name: details
+        description: |
+          {{ doc("deel_mobility_visa_wait_list_requests__details") }}

@@ -1,0 +1,55 @@
+version: 2
+
+snapshots:
+  - name: deel_mobility__visa_immigration_assessments_snapshot
+    description: |
+      Data Owner: Elijah Evans
+
+      DEV Owner: Rushan Xhaja
+
+      This snapshot is for tracking historical logs from our deel_mobility.visa_immigration_assessments data source in PostgreSQL.
+
+    columns:
+      - name: id
+        description: |
+          {{ doc("deel_mobility_visa_immigration_assessments__id") }}
+        tests:
+          - unique:
+              where: "dbt_valid_to is null"
+          - not_null
+
+      - name: applicant_id
+        description: |
+          {{ doc("deel_mobility_visa_immigration_assessments__applicant_id") }}
+
+      - name: company_id
+        description: |
+          {{ doc("deel_mobility_visa_immigration_assessments_company_id") }}
+
+      - name: agent_id
+        description: |
+          {{ doc("deel_mobility_visa_immigration_assessments__agent_id") }}
+
+      - name: customer_success_id
+        description: |
+          {{ doc("deel_mobility_visa_immigration_assessments__customer_success_id") }}
+
+      - name: employee_experience_id
+        description: |
+          {{ doc("deel_mobility_visa_immigration_assessments__employee_experience_id") }}
+
+      - name: status
+        description: |
+          {{ doc("deel_mobility_visa_immigration_assessments__status") }}
+
+      - name: note
+        description: |
+          {{ doc("deel_mobility_visa_immigration_assessments__note") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_mobility_visa_immigration_assessments__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_mobility_visa_immigration_assessments__updated_at") }}

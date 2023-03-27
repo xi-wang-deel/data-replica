@@ -107,3 +107,44 @@ Timestamp when company was created
 {% docs deel_mobility_companies_updated_at %}
 Timestamp when company was updated
 {% enddocs %}
+
+
+{% docs deel_mobility_visa_immigration_assessments__id %}
+Visa immigration assessment id
+{% enddocs %}
+
+{% docs deel_mobility_visa_immigration_assessments__applicant_id %}
+Visa applicant id for whom the visa immigration assessment is created for, a foreign key to the visa applicant model
+{% enddocs %}
+
+{% docs deel_mobility_visa_immigration_assessments_company_id %}
+Company id that has started the visa immigration assessment for an applicant, a foreign key to the companies model
+{% enddocs %}
+
+{% docs deel_mobility_visa_immigration_assessments__agent_id %}
+GM agent id assigned to this assessment, a foreign key to the agent model
+{% enddocs %}
+
+{% docs deel_mobility_visa_immigration_assessments__customer_success_id %}
+CSM profile id assigned to this assessment, a foreign key to the profiles model
+{% enddocs %}
+
+{% docs deel_mobility_visa_immigration_assessments__employee_experience_id %}
+EX profile id assigned to this assessment, a foreign key to the profiles model
+{% enddocs %}
+
+{% docs deel_mobility_visa_immigration_assessments__status %}
+Visa immigration assessment status
+{% enddocs %}
+
+{% docs deel_mobility_visa_immigration_assessments__note %}
+Note for the visa immigration assessment
+{% enddocs %}
+
+{% docs deel_mobility_visa_immigration_assessments__created_at %}
+Timestamp when visa immigration assessment was created
+{% enddocs %}
+
+{% docs deel_mobility_visa_immigration_assessments__updated_at %}
+Timestamp when visa immigration assessment was updated
+{% enddocs %}

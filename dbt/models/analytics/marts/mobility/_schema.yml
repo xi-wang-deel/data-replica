@@ -81,3 +81,111 @@ models:
         tests:
           - unique
           - not_null
+
+  - name: deel_mobility_visa_immigration_assessments
+    description: |
+      Data Owner: Elijah Evans, Platform Team
+      
+      This model is for storing enriched visa immigration assessment information from the Mobility product database.
+
+    columns:
+      - name: id
+        description: |
+          {{ doc("deel_mobility_visa_immigration_assessments__id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: applicant_id
+        description: |
+          {{ doc("deel_mobility_visa_immigration_assessments__applicant_id") }}
+
+      - name: company_id
+        description: |
+          {{ doc("deel_mobility_visa_immigration_assessments_company_id") }}
+
+      - name: agent_id
+        description: |
+          {{ doc("deel_mobility_visa_immigration_assessments__agent_id") }}
+
+      - name: customer_success_id
+        description: |
+          {{ doc("deel_mobility_visa_immigration_assessments__customer_success_id") }}
+
+      - name: employee_experience_id
+        description: |
+          {{ doc("deel_mobility_visa_immigration_assessments__employee_experience_id") }}
+
+      - name: status
+        description: |
+          {{ doc("deel_mobility_visa_immigration_assessments__status") }}
+
+      - name: note
+        description: |
+          {{ doc("deel_mobility_visa_immigration_assessments__note") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_mobility_visa_immigration_assessments__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_mobility_visa_immigration_assessments__updated_at") }}
+
+  - name: deel_mobility_support_requests
+    description: |
+      Data Owner: Elijah Evans, Platform Team
+      
+      This model is for storing Mobility Support Requests information from the Mobility product database.
+
+    columns:
+      - name: id
+        description: |
+          {{ doc("deel_mobility_support_requests__id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: jira_issue_id
+        description: |
+          {{ doc("deel_mobility_support_requests__jira_issue_id") }}
+
+      - name: authorization_id
+        description: |
+          {{ doc("deel_mobility_support_requests__authorization_id") }}
+
+      - name: assessment_id
+        description: |
+          {{ doc("deel_mobility_support_requests__assessment_id") }}
+
+      - name: assignee_id
+        description: |
+          {{ doc("deel_mobility_support_requests__assignee_id") }}
+
+      - name: reporter_id
+        description: |
+          {{ doc("deel_mobility_support_requests__reporter_id") }}
+
+      - name: jira_issue_url
+        description: |
+          {{ doc("deel_mobility_support_requests__jira_issue_url") }}
+
+      - name: request_type
+        description: |
+          {{ doc("deel_mobility_support_requests__request_type") }}
+
+      - name: description
+        description: |
+          {{ doc("deel_mobility_support_requests__description") }}
+
+      - name: expiration_date
+        description: |
+          {{ doc("deel_mobility_support_requests__expiration_date") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_mobility_support_requests__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_mobility_support_requests__updated_at") }}

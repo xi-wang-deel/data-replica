@@ -15,14 +15,19 @@ sources:
           identifier: profiles
         - name: subscriptions
           identifier: subscriptions
+        - name: support_requests
+          identifier: support_requests
         - name: visas
           identifier: visas
         - name: visa_applicants
           identifier: visa_applicants
         - name: visa_applications
           identifier: visa_applications
+        - name: visa_immigration_assessments
+          identifier: visa_immigration_assessments
         - name: visa_types
           identifier: visa_types
         - name: work_authorization_verifications
           identifier: work_authorization_verifications
-
+        - name: visa_wait_list_requests
+          identifier: visa_wait_list_requests
