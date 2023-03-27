@@ -28,13 +28,9 @@ select
 
 
     -- Booleans
-    df.is_deflected,
-    df.is_session_included,
-    df.is_deel_custom_self_served,
-    df.is_deel_custom_neglected,
-    df.is_deel_custom_not_started,
-    df.is_deel_custom_unmatched,
-    df.is_deel_custom_contact_an_agent,
+    df.is_deflected, --cohere logic
+    df.is_session_included, --cohere logic
+    df.session_category, --deel logic
 
     -- Dates
 

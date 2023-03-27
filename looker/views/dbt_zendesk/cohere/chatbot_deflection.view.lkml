@@ -96,40 +96,46 @@ view: chatbot_deflection {
     description: "Filter to exclude session not considered in Cohere's Logic"
   }
 
+  dimension: session_category_status {
+    type: string
+    sql: ${TABLE}.session_category ;;
+    description: "Custom Deel Category where the session falls in"
+  }
+
   dimension: is_self_served {
     label: "Is Self-Served? (Deel Logic)"
     group_label: "Deel Custom"
     type: yesno
-    sql: ${TABLE}.is_deel_custom_self_served ;;
-    description: "Sessions deflected where lastWorkflowName contains '__' OR lastWorkflowName = 'Positive review'"
+    sql: ${session_category_status} = 'Self-Served' ;;
+    description: "Sessions deflected where lastWorkflowName contains '__' OR lastWorkflowName = ('Positive review', 'SVB', 'Visit help center')"
   }
 
   dimension: is_neglected {
     group_label: "Deel Custom"
     type: yesno
-    sql: ${TABLE}.is_deel_custom_neglected ;;
-    description: "Sessions where the chat is abandoned at the point of being shown a drop down selection - lastWorkflowname = workflow without '__' in the name"
+    sql: ${session_category_status} = 'Neglected';;
+    description: "Sessions where the chat is abandoned at the point of being shown a drop down selection - lastWorkflowname = workflow without '__' in the name and not in ('Greeting', 'Salutations', 'KB Lookup', 'Need detail', 'Unknown Question', 'Contact Agent', 'Phone Support', 'Positive review', 'SVB', 'Visit help center', 'Negative review', 'Empty', 'CSAT Test (CX)')"
   }
 
   dimension: is_not_started {
     group_label: "Deel Custom"
     type: yesno
-    sql: ${TABLE}.is_deel_custom_not_started ;;
+    sql: ${session_category_status} = 'Not Started' ;;
     description: "Sessions where the chat is abandoned and lastWorkflowname is in ('Greetings', 'Salutations')"
   }
 
   dimension: is_unmatched {
     group_label: "Deel Custom"
     type: yesno
-    sql: ${TABLE}.is_deel_custom_unmatched ;;
-    description: "Sessions where the chatbot fails to recognise or match the query - where lastWorkflowName in ('KB Lookup', 'Need detail', 'Unknown Question')"
+    sql: ${session_category_status} = 'Unmatched' ;;
+    description: "Sessions where the chatbot fails to recognise or match the query - where lastWorkflowName in ('KB Lookup', 'Need detail', 'Unknown Question') or lastWorkflowName = 'Contact Agent' and root_cause is null"
   }
 
   dimension: is_contact_an_agent {
     group_label: "Deel Custom"
     type: yesno
-    sql: ${TABLE}.is_deel_custom_contact_an_agent ;;
-    description: "Sessions where lastWorkflowName in ('Contact Agent', 'Phone Support')"
+    sql: ${session_category_status} = 'Contact an Agent' ;;
+    description: "Sessions where lastWorkflowName in ('Contact Agent', 'Phone Support') and root_cause is not null or lastWorkflowName = 'Negative review'"
   }
 
   ################ MEASURES COHERE Logic ####################
