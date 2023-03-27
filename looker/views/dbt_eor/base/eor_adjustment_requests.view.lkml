@@ -191,6 +191,9 @@ view: eor_adjustment_requests {
 
   measure: count {
     type: count
-    drill_fields: []
+    drill_fields: [adjustment_request_id, payroll_report_column_system_name, adjustment_category_name,
+      adjustment_category_group_name, escalation_description, escalation_reason, escalation_description,
+      created_date, reviewed_date,reviewer_profile_id]
   }
+
 }
