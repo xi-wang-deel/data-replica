@@ -11,6 +11,9 @@ include: "../views/dbt_sales_legalpad/*.view.lkml"
 include: "../views/dbt_emails/*.view.lkml"
 include: "../views/dbt_eor/*.view.lkml"
 include: "../views/dbt_sales/*.view.lkml"
+include: "../views/dbt_jira/*.view.lkml"
+include: "../views/dbt_jira/base/*.view.lkml"
+include: "../views/dbt_jira/refined/*.view.lkml"
 
 ################
 #---EXPLORES---#
@@ -137,6 +140,57 @@ explore:  deel_mobility_visas {
     relationship: many_to_one
     sql_on: ${deel_mobility_visas.applicant_id} = ${deel_mobility_visa_applicants.id} ;;
   }
+
+  join: dim_profile {
+    from: dim_profile
+    view_label: "Applicant Profile"
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${dim_profile.profile_id} = ${deel_mobility_visa_applicants.profile_id} ;;
+  }
+
+  join: dim_organization {
+    from: dim_organization
+    view_label: "Applicant Organization"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${dim_profile.last_organization_id} = ${dim_organization.id} ;;
+  }
+}
+
+explore:  deel_mobility_visa_immigration_assessments {
+  label: "Mobility Visa Immigration Assessments"
+  view_label: "Mobility Visa Immigration Assessments"
+
+  join: dim_profile {
+    from: dim_profile
+    view_label: "Applicant Profile"
+    type: left_outer
+    relationship: many_to_many
+    sql_on: ${dim_profile.profile_id} =${deel_mobility_visa_immigration_assessments.applicant_profile_id} ;;
+  }
+
+  join: dim_organization {
+    from: dim_organization
+    view_label: "Applicant Organization"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${dim_profile.last_organization_id} = ${dim_organization.id} ;;
+  }
+}
+
+explore: deel_mobility_support_requests {
+  label: "Mobility Visa Support Requests"
+  view_label: "Mobility Visa Support Requests"
+
+  join: deel_mobility_visa_immigration_assessments {
+    from: deel_mobility_visa_immigration_assessments
+    view_label: "Visa Immigration Assessment"
+    type: left_outer
+    relationship: many_to_many
+    sql_on: ${deel_mobility_visa_immigration_assessments.id} = ${deel_mobility_support_requests.assessment_id} ;;
+  }
+
 }
 
 explore:  deel_mobility_visa_applications {
@@ -148,6 +202,14 @@ explore:  deel_mobility_visa_applications {
     type: left_outer
     relationship: many_to_one
     sql_on: ${deel_mobility_visa_applications.applicant_id} = ${deel_mobility_visa_applicants.id} ;;
+  }
+
+  join: dim_profile {
+    from: dim_profile
+    view_label: "Applicant Profile"
+    type: left_outer
+    relationship: many_to_many
+    sql_on: ${dim_profile.profile_id} = ${deel_mobility_visa_applicants.profile_id} ;;
   }
 
 }
