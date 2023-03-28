@@ -5546,7 +5546,7 @@ view: tickets{
   }
 
   set: score_detail {
-    fields: [ticket_link , created_date, status, csat_source, cohere_channel, via_channel, subject, assignee.name, agent_csat_score, csat_reason, agent_csat_followup, csat_other_feedback, csat_resolved_question_answer, csat_reconnect_question_answer ]
+    fields: [ticket_link , created_date, status, csat_source, cohere_channel, via_channel, subject, agent_owning_csat, agent_csat_score, csat_reason, agent_csat_followup, csat_other_feedback, csat_resolved_question_answer, csat_reconnect_question_answer ]
   }
 
   set: response_detail {
