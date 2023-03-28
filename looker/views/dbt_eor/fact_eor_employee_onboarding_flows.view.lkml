@@ -1211,35 +1211,35 @@ view: fact_eor_employee_onboarding_flows {
   measure: count_sla_at_risk_duration_hours_since_employee_provided_additional_info {
     type: count
     group_label: "SLA as risk"
-    filters: [duration_business_hours_since_employee_provided_additional_info_last_attempt: ">=22 and <24"]
+    filters: [duration_business_hours_since_employee_provided_additional_info_last_attempt: ">=16 and <24"]
     link: {label: "Deel actionable - review additional info - detailed list"  url: "{{ since_employee_provided_additional_info_details._link }}&sorts=eor_employee_onboarding_flows.duration_business_hours_since_employee_provided_additional_info_last_attempt+desc"}
   }
 
   measure: count_sla_at_risk_duration_hours_since_employee_provided_compliance_docs {
     type: count
     group_label: "SLA as risk"
-    filters: [duration_business_hours_since_employee_provided_compliance_docs_last_attempt: ">=22 and <24"]
+    filters: [duration_business_hours_since_employee_provided_compliance_docs_last_attempt: ">=16 and <24"]
     link: {label: "Deel actionable - review compliance docs - detailed list"  url: "{{ since_employee_provided_compliance_docs_details._link }}&sorts=eor_employee_onboarding_flows.duration_business_hours_since_employee_provided_compliance_docs_last_attempt+desc"}
   }
 
   measure: count_sla_at_risk_duration_hours_since_employee_provided_payroll_compliance_details {
     type: count
     group_label: "SLA as risk"
-    filters: [duration_business_hours_since_employee_provided_payroll_compliance_details_last_attempt: ">=22 and <24"]
+    filters: [duration_business_hours_since_employee_provided_payroll_compliance_details_last_attempt: ">=16 and <24"]
     link: {label: "Deel actionable - review payroll & compliance - detailed list"  url: "{{ since_employee_provided_payroll_compliance_details._link }}&sorts=eor_employee_onboarding_flows.duration_business_hours_since_employee_provided_payroll_compliance_details_last_attempt+desc"}
   }
 
   measure: count_sla_at_risk_duration_hours_since_employee_provided_work_eligibility_details {
     type: count
     group_label: "SLA as risk"
-    filters: [duration_business_hours_since_employee_provided_work_eligibility_details_last_attempt: ">=22 and <24"]
+    filters: [duration_business_hours_since_employee_provided_work_eligibility_details_last_attempt: ">=16 and <24"]
     link: {label: "Deel actionable - review work eligibility - detailed list"  url: "{{ since_employee_provided_work_eligibility_details._link }}&sorts=eor_employee_onboarding_flows.duration_business_hours_since_employee_provided_work_eligibility_details_last_attempt+desc"}
   }
 
   measure: count_sla_at_risk_duration_hours_since_awaiting_to_send_employee_agreement {
     type: count
     group_label: "SLA as risk"
-    filters: [duration_business_hours_since_awaiting_to_send_employee_agreement_last_attempt: ">=22 and <24"]
+    filters: [duration_business_hours_since_awaiting_to_send_employee_agreement_last_attempt: ">=16 and <24"]
     link: {label: "Deel actionable - send EA - detailed list"  url: "{{ since_awaiting_to_send_employee_agreement_details._link }}&sorts=eor_employee_onboarding_flows.duration_business_hours_since_awaiting_to_send_employee_agreement_last_attempt+desc"}
   }
 

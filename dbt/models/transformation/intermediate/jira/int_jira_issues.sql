@@ -1047,6 +1047,22 @@ integrations_oshd_tier as (
     where i.project_key = 'OSHD'
 ),
 
+api_oshd_tier as (
+    select
+        th.issue_id,
+        coalesce(
+            -- TIER 3 definitions:
+            case when i.issue_type = 'TechOps - Product API' and th.team_handling = 'Product API Team' then 'Tier 3' end,
+            -- TIER 2 definitions:
+            case when i.issue_type = 'TechOps - Product API' and th.team_handling = 'Technical Operations' then 'Tier 2' end
+        ) as api_oshd_tier
+    from
+        team_handling as th
+        left join issues as i
+            on th.issue_id = i.issue_id
+    where i.project_key = 'OSHD'
+),
+
 eor_oshd_tier as (
     select
         th.issue_id,
@@ -2395,6 +2411,7 @@ combine as (
         eot.extra_oshd_tier,
         sot.shield_oshd_tier,
         iot.integrations_oshd_tier,
+        aot.api_oshd_tier,
         eort.eor_oshd_tier,
         sub.name as oshd_subcategory,
         sub2.name as oshd_subcategory_2,
@@ -2553,6 +2570,8 @@ combine as (
             on ilsp.issue_id = sot.issue_id
         left join integrations_oshd_tier as iot
             on ilsp.issue_id = iot.issue_id
+        left join api_oshd_tier as aot
+            on ilsp.issue_id = aot.issue_id
         left join eor_oshd_tier as eort
             on ilsp.issue_id = eort.issue_id
         left join oshd_team_handling as osth
@@ -2862,6 +2881,7 @@ select
     extra_oshd_tier,
     shield_oshd_tier,
     integrations_oshd_tier,
+    api_oshd_tier,
     eor_oshd_tier,
     oshd_subcategory,
     oshd_subcategory_2,

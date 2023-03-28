@@ -301,7 +301,7 @@ view: zd_chatloads_per_active {
     sql: ${TABLE}."EOR_TECH_OPS_OSHD_TICKETS" ;;
   }
 
-    dimension: integrations_oshd_tickets {
+  dimension: integrations_oshd_tickets {
     type: number
     hidden: yes
     sql: ${TABLE}."INTEGRATIONS_OSHD_TICKETS" ;;
@@ -312,6 +312,19 @@ view: zd_chatloads_per_active {
     hidden: yes
     sql: ${TABLE}."INTEGRATIONS_OSHD_TIER2_TICKETS" ;;
   }
+
+  dimension: api_oshd_tickets {
+    type: number
+    hidden: yes
+    sql: ${TABLE}."API_OSHD_TICKETS" ;;
+  }
+
+  dimension: api_oshd_tier2_tickets {
+    type: number
+    hidden: yes
+    sql: ${TABLE}."API_OSHD_TIER2_TICKETS" ;;
+  }
+
 
   dimension: total_distinct_card_users {
     type: number
@@ -510,6 +523,18 @@ view: zd_chatloads_per_active {
   measure: overall_integrations_tier2_tickets {
     type: average
     sql: ${integrations_oshd_tier2_tickets};;
+    drill_fields: [issue_details*]
+  }
+
+  measure: overall_integrations_api_tickets {
+    type: average
+    sql: ${api_oshd_tickets};;
+    drill_fields: [issue_details*]
+  }
+
+  measure: overall_api_tier2_tickets {
+    type: average
+    sql: ${api_oshd_tier2_tickets};;
     drill_fields: [issue_details*]
   }
 

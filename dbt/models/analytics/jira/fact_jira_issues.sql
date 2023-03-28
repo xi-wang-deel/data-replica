@@ -233,6 +233,7 @@ select
     ji.extra_oshd_tier,
     ji.shield_oshd_tier,
     ji.integrations_oshd_tier,
+    ji.api_oshd_tier,
     ji.eor_oshd_tier,
     ji.oshd_subcategory,
     ji.oshd_subcategory_2,
