@@ -32,6 +32,8 @@ with final as (
         contract_mgmt_fee,
         management_fee_usd,
         mgmt_fee_impact_usd,
+        salary_check,
+        management_fee_check,
         fx_check,
         contract_category
     from {{ ref('fact_eor_monthly_checks') }}
