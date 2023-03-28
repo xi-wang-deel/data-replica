@@ -56,6 +56,8 @@ oshd_tickets as (
         sum(case when oshd.onboarding_oshd_tier = 'Tier 2' then 1 else 0 end) as onboarding_oshd_tier2_tickets,
         sum(case when oshd.integrations_oshd_tier = 'Tier 3' then 1 else 0 end) as integrations_oshd_tickets,
         sum(case when oshd.integrations_oshd_tier = 'Tier 2' then 1 else 0 end) as integrations_oshd_tier2_tickets,
+        sum(case when oshd.api_oshd_tier = 'Tier 3' then 1 else 0 end) as api_oshd_tickets,
+        sum(case when oshd.api_oshd_tier = 'Tier 2' then 1 else 0 end) as api_oshd_tier2_tickets,
         sum(case when oshd.eor_oshd_tier = 'Tier 3' then 1 else 0 end) as eor_oshd_tickets,
         sum(case when oshd.eor_oshd_tier = 'Tier 2' then 1 else 0 end) as eor_oshd_tier2_tickets
     from {{ ref('fact_jira_issues') }} oshd
@@ -101,11 +103,11 @@ active_card_users as (   -- same definition as in Looker dash 36 for Unique Acti
     date_trunc('month', fc.transaction_at) as month,
     count(distinct fc.contractor_id) as total_distinct_card_users
     from {{ ref('fact_cards') }} as fc
-    where ((( fc.transaction_at ) >= ((dateadd('month', -11, date_trunc('month', current_date())))) and ( fc.transaction_at ) < ((dateadd('month', 12, dateadd('month', -11, date_trunc('month', current_date())))))))
+    where (((fc.transaction_at) >= ((dateadd('month', -11, date_trunc('month', current_date())))) and (fc.transaction_at) < ((dateadd('month', 12, dateadd('month', -11, date_trunc('month', current_date())))))))
     group by 1
     having coalesce(sum(
         case
-            when ( fc.type ) = 'pos_tx' and ( fc.status ) = 'approved' then ( fc.account_amount)
+            when (fc.type) = 'pos_tx' and (fc.status) = 'approved' then (fc.account_amount)
         else 0
         end), 0) > 0
     order by 1 desc
@@ -190,6 +192,8 @@ select
     e.onboarding_oshd_tier2_tickets,
     e.integrations_oshd_tickets,
     e.integrations_oshd_tier2_tickets,
+    e.api_oshd_tickets,
+    e.api_oshd_tier2_tickets,
     e.extra_oshd_tickets,
     e.extra_oshd_tier2_tickets,
     e.ex_oshd_tickets,
