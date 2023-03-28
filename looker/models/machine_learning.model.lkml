@@ -34,3 +34,8 @@ explore: zd_tickets_analysis {
 
 # Fincrime duplicate profiles
 explore: fincrime_duplicate_profiles {}
+
+explore: fincrime_unique_pairs {
+  view_name:  fincrime_duplicate_profiles
+  sql_always_where: ${fincrime_duplicate_profiles.profile_id} > ${fincrime_duplicate_profiles.duplicate_id} ;;
+}
