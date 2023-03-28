@@ -54,6 +54,10 @@ view: fact_dbt_model_executions {
   dimension: model {
     type: string
     sql: ${TABLE}."MODEL" ;;
+    link: {
+      label: "Model Deep-Dive"
+      url: "https://deel.cloud.looker.com/dashboards/1526?Dbt+Run+Started+Date={{ _filters['fact_dbt_model_executions.dbt_run_started_date'] | url_encode }}&Breakdown+Parameter={{ _filters['fact_dbt_model_executions.breakdown_parameter'] | url_encode }}&Resource+Type={{ _filters['fact_dbt_model_executions.resource_type'] | url_encode }}&Model={{ value }}"
+    }
   }
 
   dimension_group: query_completed {
@@ -87,6 +91,10 @@ view: fact_dbt_model_executions {
   dimension: schema {
     type: string
     sql: ${TABLE}."SCHEMA" ;;
+    link: {
+      label: "Schema Deep-Dive"
+      url: "https://deel.cloud.looker.com/dashboards/1526?Dbt+Run+Started+Date={{ _filters['fact_dbt_model_executions.dbt_run_started_date'] | url_encode }}&Breakdown+Parameter={{ _filters['fact_dbt_model_executions.breakdown_parameter'] | url_encode }}&Resource+Type={{ _filters['fact_dbt_model_executions.resource_type'] | url_encode }}&Schema={{ value }}"
+    }
   }
 
   dimension: tags {
@@ -107,6 +115,7 @@ view: fact_dbt_model_executions {
     then 'Daily'
     when array_contains('hourly'::variant, ${tags})
       or array_contains('airflow'::variant, ${tags})
+      or ${resource_type} = 'snapshot'
     then 'Hourly'
     when array_contains('jira'::variant, ${tags})
       or array_contains('playvox'::variant, ${tags})
@@ -114,6 +123,7 @@ view: fact_dbt_model_executions {
       or array_contains('zendesk_api_audits'::variant, ${tags})
       or array_contains('zendesk_metric_events'::variant, ${tags})
     then 'Hourly++'
+    when ${resource_type} = 'test' then 'test'
     end ;;
   }
 
