@@ -6,16 +6,18 @@
 
 with csat_events as (
     select
-        coalesce(_session_id::string, session_id::string ) as _session_id,
+        coalesce(_session_id::string, session_id::string) as _session_id,
         agent_email,
         channel,
         csat_category,
-        listagg(distinct event_category, ', ') within group (order by event_category) as survey_events,
+        iff(listagg(distinct event_category, ', ') within group (order by event_category) ilike '%Submit%', 'Replied', 'Offered') as csat_status,
         max(enduser_profile_type) as enduser_profile_type,
         max(iff(prompt_id = 'AGENT_CSAT_SCORE', response_value, null)) as csat_score,
         max(iff(prompt_id = 'AGENT_CSAT_REASON', response_value, null)) as csat_reason,
         max(iff(prompt_id in ('FOLLOW_UP_ANSWER_POSITIVE', 'FOLLOW_UP_ANSWER_NEGATIVE'), response_value, null)) as csat_followup_answer,
-        max(iff(prompt_id = 'OTHER_FEEDBACK', response_value, null)) as csat_other_feedback
+        max(iff(prompt_id = 'OTHER_FEEDBACK', response_value, null)) as csat_other_feedback,
+        min(iff(agent_email is not null and survey_response_id is not null, zendesk_ticket_id, null)) as survey_zendesk_ticket_id,
+        max(created_at) as created_at
 
     from
          {{ ref('stg_heap_cohere_deel__chatbot_events') }}
@@ -34,21 +36,22 @@ aggregated_csat_events as (
         b.csat_reason,
         b.csat_followup_answer,
         b.csat_other_feedback,
-        iff(b.survey_events ilike '%Submit%', 'Replied', 'Offered') as csat_status,
-        max(e.created_at) as created_at,
-        min(e.zendesk_ticket_id) as zendesk_ticket_id
+        b.csat_status,
+        b.created_at,
+        b.survey_zendesk_ticket_id,
+        max(e.zendesk_ticket_id) as session_zendesk_ticket_id_for_missing_cases
 
     from
         csat_events as b
     left join {{ ref('stg_heap_cohere_deel__chatbot_events') }} as e
         on e._session_id = b._session_id and e.channel = 'Chat'
         or e.session_id::string = b._session_id::string and e.channel = 'Email'
-    group by 1, 2, 3, 4, 5, 6, 7, 8, 9, 10
+    group by 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12
 ),
 
 resolution_events as (
     select
-        coalesce(_session_id::string, session_id::string ) as _session_id,
+        coalesce(_session_id::string, session_id::string) as _session_id,
         max(iff(event_action = 'Message' and message_contents ilike '%fully resolved your issue%', true, null)) as resolution_question1_seen,
         max(iff(event_action = 'Query' and message_contents ilike '%fully resolved your issue%', user_response, null)) as resolution_question1_answer,
         max(iff(event_action = 'Message' and message_contents ilike '%We''re sorry to hear that. Would you like to chat with another agent?%', true, null)) as resolution_question2_seen,
@@ -62,7 +65,7 @@ resolution_events as (
 select
     -- IDs
     ac._session_id,
-    ac.zendesk_ticket_id,
+    coalesce(ac.survey_zendesk_ticket_id, ac.session_zendesk_ticket_id_for_missing_cases) as zendesk_ticket_id,
 
     -- Strings
     ac.channel,
@@ -93,7 +96,7 @@ from
     aggregated_csat_events as ac
 left join resolution_events as re
     on re._session_id = ac._session_id
-qualify row_number() over(partition by ac.zendesk_ticket_id order by ac.created_at asc) = 1
+qualify row_number() over(partition by zendesk_ticket_id order by ac.created_at asc) = 1
 
 
 
