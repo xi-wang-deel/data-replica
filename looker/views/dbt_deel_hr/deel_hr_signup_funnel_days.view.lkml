@@ -112,9 +112,23 @@ view: deel_hr_signup_funnel_days {
     sql: ${TABLE}."DEEL_HR_ENABLED_DATE" ;;
   }
 
+  dimension: days_between_demo_completed_dhr_enabled {
+    type: number
+    sql: datediff(day, ${demo_completed_date}, ${deel_hr_enabled_date});;
+  }
+
+  ###############
+  # MEASURES
+  ###############
+
   measure: count {
     type: count
     drill_fields: []
+  }
+
+  measure: count_non_enabled_orgs {
+    type: sum
+    sql: case when ${days_between_demo_completed_dhr_enabled} is null or ${days_between_demo_completed_dhr_enabled} > 7 then 1 else 0 end;;
   }
 
   measure: avg_days_between_demo_booked_dhr_enabled {
