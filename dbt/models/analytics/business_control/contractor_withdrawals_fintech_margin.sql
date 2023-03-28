@@ -70,27 +70,27 @@ select
     w.type,
     p.status as payment_status,
     t.provider as tms_provider_name,
-    t.attachment_currency as tms_initial_withdrawal_currency,
+    w.transaction_currency as initial_withdrawal_currency,
     t.type as tms_reconciliation_type,
-    t.attachment_counter_party_currency as tms_final_withdrawal_currency,
-    t.currency as tms_cashout_currency,
+    t.attachment_counter_party_currency as final_withdrawal_currency,
+    t.currency as cashout_currency,
 
     -- Numerics
-    t.attachment_amount as tms_initial_withdrawal_amount,
-    w.withdrawal_amount_usd as tms_initial_withdrawal_amount_usd,
+    w.transaction_amount as initial_withdrawal_amount,
+    w.withdrawal_amount_usd as initial_withdrawal_amount_usd,
     p.fees_exchange_fixed as payment_exchange_fixed_revenue,
     p.fees_exchange_variable as payment_exchange_variable_revenue,
-    round(p.fees_exchange_variable / t.attachment_amount, 4) as calculated_exchanged_variable_pct,
+    round(p.fees_exchange_variable / w.transaction_amount, 4) as calculated_exchanged_variable_pct,
     --------------------------------------------------
     p.fees_fx_spread as payment_fx_spread_revenue,
-    iff(t.attachment_currency = 'USD', p.fees_user_rate, p.fees_user_rate * nullif(w.conversion_rate,0)) as payment_platform_conversion_applied_rate,
-    iff(t.attachment_currency = 'USD', p.fx_rate_currency, p.fx_rate_currency * nullif(w.conversion_rate,0)) as payment_platform_conversion_live_rate,
-    round(p.fees_fx_spread / t.attachment_amount, 4) as calculated_deel_variable_fx_spread_pct,
+    iff(w.transaction_currency = 'USD', p.fees_user_rate, p.fees_user_rate * nullif(w.conversion_rate,0)) as payment_platform_conversion_applied_rate,
+    iff(w.transaction_currency = 'USD', p.fx_rate_currency, p.fx_rate_currency * nullif(w.conversion_rate,0)) as payment_platform_conversion_live_rate,
+    round(p.fees_fx_spread / w.transaction_amount, 4) as calculated_deel_variable_fx_spread_pct,
     --------------------------------------------------
-    t.attachment_counter_party_amount as tms_final_withdrawal_amount,
+    t.attachment_counter_party_amount as final_withdrawal_amount,
     t.provider_fx_rate as tms_provider_fx_rate,
-    t.amount as tms_total_cashout_lc,
-    t.usd_amount as tms_total_cashout_usd,
+    t.amount as total_cashout_lc,
+    t.usd_amount as total_cashout_usd,
     case
         when t.attachment_counter_party_currency != t.currency and t.market_fx_rate is not null then t.market_fx_rate
         when t.attachment_counter_party_currency != t.currency then payment_platform_conversion_live_rate
@@ -106,9 +106,9 @@ select
     iff(t.attachment_counter_party_currency != t.currency, t.attachment_counter_party_amount * (1 / tms_conversion_live_rate - 1 / payment_platform_conversion_live_rate), 0) as impact_diff_rate_platform_vs_tms,
     --------------------------------------------------
     iff(r.revenue_in_usd > 0, r.revenue_in_usd, 0) as fintech_revenue_usd,
-    (tms_provider_fixed_fee_usd + provider_fx_spread_fee + provider_fx_fee_diff_live_rate + impact_diff_rate_platform_vs_tms) as fintech_cost_usd,
+    (tms_provider_fixed_fee_usd + tms_provider_tax_fee_usd + provider_fx_spread_fee + provider_fx_fee_diff_live_rate + impact_diff_rate_platform_vs_tms) as fintech_cost_usd,
     (fintech_revenue_usd - fintech_cost_usd) as fintech_margin_usd,
-    (tms_initial_withdrawal_amount_usd - tms_total_cashout_usd - fintech_margin_usd) as final_cash_gap_reconciliation_usd,
+    (initial_withdrawal_amount_usd - total_cashout_usd - fintech_margin_usd) as final_cash_gap_reconciliation_usd,
 
     -- Booleans
     t.is_reconciled as tms_is_reconciled,
