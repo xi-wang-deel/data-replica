@@ -69,6 +69,25 @@ explore: revenues {
     ]
   }
 
+  join: customer_accounts_partner_pricebook {
+    from: dim_partnerships_manager
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${customer_accounts_partner_pricebook.partner_ref_code} = ${partner_pricebook.partner_ref_code} ;;
+    fields: [
+      customer_accounts_partner_pricebook.account_id,
+      customer_accounts_partner_pricebook.account_name,
+      customer_accounts_partner_pricebook.account_type,
+      customer_accounts_partner_pricebook.partner_channel,
+      customer_accounts_partner_pricebook.partner_ref_code,
+      customer_accounts_partner_pricebook.partner_type,
+      customer_accounts_partner_pricebook.partnerships_manager
+    ]
+    sql_where: ${customer_accounts_partner_pricebook.account_type} = 'Customer' and ${customer_accounts_partner_pricebook.partner_ref_code} is not null
+      ;;
+  }
+
+
   join: org_country {
     from:  dim_country
     relationship: many_to_one
