@@ -32,6 +32,7 @@ select
     sf_csm_email,
     financial_poc_full_name,
     financial_poc_email,
+    netx_days_until_payment_due,
     last_saas_revenue_date,
     status,
     latest_saas_change,

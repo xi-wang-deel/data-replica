@@ -152,7 +152,7 @@ pts_contracts as ( -- pull in pts table and aggregate per org by contract type
 integrations_list as ( --latest active integration status per org
     select
         organization_id,
-        listagg(distinct type || '-' || status,', ') as integrations
+        listagg(distinct type || '-' || status, ', ') as integrations
     from {{ ref('fact_integrations_activity') }}
     where date = current_date()
     group by 1
@@ -214,6 +214,7 @@ select
        po.csm_email as sf_csm_email,
        po.financial_poc_full_name,
        po.financial_poc_email,
+       po.netx_days_until_payment_due,
 
        -- CHURN
        po.last_saas_revenue_date,

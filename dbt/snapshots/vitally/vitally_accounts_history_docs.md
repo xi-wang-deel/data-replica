@@ -95,6 +95,10 @@ Name of the financial point of contact for the organization. Pulled from admin /
 Email of the financial point of contact for the organization. Pulled from admin / deel_public.organizations table.
 {% enddocs %}
 
+{% docs vitally_accounts_history__netx_days_until_payment_due %}
+This field flags clients who have payment terms enabled on platform & type of terms (Net 15 or Net 30). This will return the count of days until the next payment due.
+{% enddocs %}
+
 {% docs vitally_accounts_history__last_saas_revenue_date %}
 Most recent timestamp of SaaS revenue recorded in the revenue tables.
 * Notes:

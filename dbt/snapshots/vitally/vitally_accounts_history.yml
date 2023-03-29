@@ -96,6 +96,10 @@ snapshots:
         description: |
           {{ doc("vitally_accounts_history__financial_poc_email") }}
 
+      - name: netx_days_until_payment_due
+        description: |
+          {{ doc("vitally_accounts_history__netx_days_until_payment_due") }}                            
+
       - name: last_saas_revenue_date
         description: |
           {{ doc("vitally_accounts_history__last_saas_revenue_date") }}
