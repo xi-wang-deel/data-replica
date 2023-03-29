@@ -9,18 +9,22 @@
 with withdrawals_revenues as (
     select
         transaction_id,
+        iff(revenue_stream_id = 25, revenue_local_currency, 0) as provider_fixed_revenue,
+        iff(revenue_stream_id = 25, revenue_usd, 0) as provider_fixed_revenue_usd,
         sum(revenue_local_currency) as revenue_in_local_currency,
         sum(revenue_usd) as revenue_in_usd
     from {{ ref('transactional_revenue') }}
     where revenue_category = 'Fintech withdrawal'
-    group by 1
+    group by 1, 2, 3
 ),
 
 cte_to_exclude_deel_contractors as (
-    select contractor_profile_id
-    from {{ ref('fact_contracts') }}  -- to be referenced to transformation when fact_contracts is refactored
-    where organization_id != 3536
-    group by 1
+    select
+           contractor_profile_id,
+           iff(organization_id = 3536, true, false) as is_internal_deel_contractor
+    from
+    {{ ref('fact_contracts') }}  -- to be referenced to transformation when fact_contracts is refactored
+    group by 1, 2
 ),
 
 tms_base_table as (
@@ -78,11 +82,16 @@ select
     -- Numerics
     w.transaction_amount as initial_withdrawal_amount,
     w.withdrawal_amount_usd as initial_withdrawal_amount_usd,
+    r.provider_fixed_revenue as provider_fixed_revenue,
+    r.provider_fixed_revenue_usd as provider_fixed_revenue_usd,
     p.fees_exchange_fixed as payment_exchange_fixed_revenue,
+    iff(r.revenue_in_local_currency > 0, p.fees_exchange_fixed * (r.revenue_in_usd / r.revenue_in_local_currency), 0) as payment_exchange_fixed_revenue_usd,
     p.fees_exchange_variable as payment_exchange_variable_revenue,
+    iff(r.revenue_in_local_currency > 0, payment_exchange_variable_revenue * (r.revenue_in_usd / r.revenue_in_local_currency), 0) as payment_exchange_variable_revenue_usd,
     round(p.fees_exchange_variable / w.transaction_amount, 4) as calculated_exchanged_variable_pct,
     --------------------------------------------------
     p.fees_fx_spread as payment_fx_spread_revenue,
+    iff(r.revenue_in_local_currency > 0, payment_fx_spread_revenue * (r.revenue_in_usd / r.revenue_in_local_currency), 0) as payment_fx_spread_revenue_usd,
     iff(w.transaction_currency = 'USD', p.fees_user_rate, p.fees_user_rate * nullif(w.conversion_rate,0)) as payment_platform_conversion_applied_rate,
     iff(w.transaction_currency = 'USD', p.fx_rate_currency, p.fx_rate_currency * nullif(w.conversion_rate,0)) as payment_platform_conversion_live_rate,
     round(p.fees_fx_spread / w.transaction_amount, 4) as calculated_deel_variable_fx_spread_pct,
@@ -98,8 +107,8 @@ select
     end as tms_conversion_live_rate,
     t.fee as tms_provider_fixed_fee,
     t.fee * (t.usd_amount / t.amount) as tms_provider_fixed_fee_usd,
-    t.provider_tax_fee as tms_provider_tax_fee,
-    t.provider_tax_fee * (t.usd_amount / t.amount) as tms_provider_tax_fee_usd,
+    ifnull(t.provider_tax_fee, 1) as tms_provider_tax_fee,
+    iff(t.provider_tax_fee_currency = 'USD', tms_provider_tax_fee, t.provider_tax_fee / nullif(tms_conversion_live_rate, 0)) as tms_provider_tax_fee_usd,
     iff(t.attachment_counter_party_currency = t.currency, false, true) as is_provider_running_fx_conversion,
     iff(t.financial_account_id = 94 and t.attachment_counter_party_currency != t.currency, t.attachment_counter_party_amount * (1 / nullif(t.provider_fx_rate, 0) - 1 / nullif(t.provider_official_fx_rate, 0)), 0) as provider_fx_spread_fee,
     iff(t.financial_account_id = 94 and t.attachment_counter_party_currency != t.currency, t.attachment_counter_party_amount * (1 / nullif(t.provider_official_fx_rate, 0) - 1 / nullif(tms_conversion_live_rate, 0)), 0) as provider_fx_fee_diff_live_rate,
@@ -112,6 +121,7 @@ select
 
     -- Booleans
     t.is_reconciled as tms_is_reconciled,
+    c.is_internal_deel_contractor,
 
     -- Dates
 
@@ -134,5 +144,4 @@ left join cte_to_exclude_deel_contractors as c
     on c.contractor_profile_id = w.withdrawer_profile_id
 where w.status not in ('cancelled', 'failed')
     and p.status not in ('FAILED')
-    and c.contractor_profile_id is not null
 
