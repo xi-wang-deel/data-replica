@@ -263,6 +263,12 @@ explore: fact_contracts {
     relationship: one_to_one
     sql_on: ${fact_contracts.team_id} = ${dim_team.team_id} ;;
   }
+  join: team_organizations {
+    from: dim_organization
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${dim_team.organization_id} = ${team_organizations.organization_id} ;;
+  }
 }
 
 explore: child_invoices {
