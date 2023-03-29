@@ -1,0 +1,71 @@
+{{ config(
+    materialized = "view",
+    schema = "simplesat",
+    tags = ['simplesat']
+) }}
+
+select
+
+    -- IDs
+    id,
+    question_id,
+    ticket_id,
+    ticket_external_id,
+    survey_id,
+    follow_up_answer_id,
+    session,
+    follow_up_answer_question_id,
+    customer_id,
+    ticket_collaborators_0_team_member_id,
+    ticket_collaborators_0_team_member_external_id,
+    ticket_team_member_id,
+    ticket_team_member_external_id,
+
+    -- Strings
+    question_title,
+    question_metric,
+    question_type,
+    sentiment,
+    channel,
+    customer,
+    ticket_subject,
+    ticket_custom_attributes_zendesk_channel,
+    ip_address,
+    survey_name,
+    answer_label,
+    reason,
+    follow_up_answer_comment,
+    follow_up_answer_question_title,
+    follow_up_answer_question_type,
+    customer_name,
+    customer_email,
+    customer_company_name,
+    ticket_collaborators_0_team_member_name,
+    ticket_collaborators_0_team_member_email,
+    ticket_collaborators_0_role,
+    ticket_team_member_name,
+    ticket_team_member_email,
+    comment,
+
+    -- Numerics
+    rating::number as rating,
+
+    -- Booleans
+    is_primary::boolean as is_primary,
+    -- Dates
+
+    -- Timestamps
+    created::timestamp_ntz as created,
+    question_modified::timestamp_ntz as question_modified,
+    survey_modified::timestamp_ntz as survey_modified,
+    modified::timestamp_ntz as modified,
+    follow_up_answer_modified::timestamp_ntz as follow_up_answer_modified,
+    follow_up_answer_question_modified::timestamp_ntz as follow_up_answer_question_modified,
+    customer_modified::timestamp_ntz as customer_modified
+
+    -- Variants
+
+    -- Custom
+
+from {{ ref('simplesat_raw_snapshot') }}
+where dbt_valid_to is null

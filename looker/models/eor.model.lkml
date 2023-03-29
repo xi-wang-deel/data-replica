@@ -435,6 +435,12 @@ explore: eor_contracts {
     sql_on: ${eor_contracts_base.eor_contract_id} = ${master_eor_deposits.eor_contract_id} ;;
     relationship: one_to_one
   }
+  join: simplesat_hrx_nps_surveys {
+    from: simplesat_hrx_nps_surveys
+    type: left_outer
+    sql_on: ${simplesat_hrx_nps_surveys.customer_email} = ${contractor.email} ;;
+    relationship: many_to_one
+  }
 
 }
 
