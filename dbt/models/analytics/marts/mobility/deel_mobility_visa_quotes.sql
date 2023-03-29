@@ -16,6 +16,7 @@ with final as (
         vq.assessment_id,
         vq.visa_type_id,
         p.profile_id as applicant_profile_id,
+        vq.invoice_id,
         vt.name as visa_type,
         vt.country as visa_type_country,
         vq.quote_status,

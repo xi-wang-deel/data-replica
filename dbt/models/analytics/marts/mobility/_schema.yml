@@ -208,7 +208,7 @@ models:
     description: |
       Data Owner: Elijah Evans, Platform Team
       
-      This model is for storing Mobility Visa application information from the Mobility product database.
+      This model is for storing enriched Mobility Visa application information from the Mobility product database.
 
     columns:
       - name: id
@@ -256,6 +256,34 @@ models:
       - name: id
         description: |
           {{ doc("deel_mobility_visa_quotes__id") }}
+        tests:
+          - unique
+          - not_null
+
+  - name: deel_mobility_work_authorization_verifications
+    description: |
+      Data Owner: Elijah Evans, Platform Team
+      
+      This model is for storing enriched Mobility Work Authorization Verification information from the Mobility product database.
+
+    columns:
+      - name: id
+        description: |
+          {{ doc("deel_mobility_work_authorization_verifications__id") }}
+        tests:
+          - unique
+          - not_null
+
+  - name: deel_mobility_via_additional_questions
+    description: |
+      Data Owner: Elijah Evans, Platform Team
+      
+      This model is for storing Mobility VIA additional questions from the Mobility product database.
+
+    columns:
+      - name: id
+        description: |
+          {{ doc("deel_mobility_visa_immigration_assessment_questions__id") }}
         tests:
           - unique
           - not_null
