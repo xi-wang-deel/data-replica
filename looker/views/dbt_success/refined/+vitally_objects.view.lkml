@@ -90,13 +90,22 @@ view: +vitally_objects {
     type: number
     value_format_name: percent_0
     sql:  (${count_unique_orgs_onboarding_complete_under_10d}) / nullif(${count_unique_orgs_onboarding_complete}, 0) ;;
+    link: {label: "Pct Onboarded Under 10D by CSM"      url: "{{ drill_pct_orgs_onboarding_complete_under_10d_by_csm._link }}&sorts=vitally_objects.pct_orgs_onboarding_complete_under_10d+desc"}
+    link: {label: "Organization Details"      url: "{{ drill_pct_orgs_onboarding_complete_under_10d_by_organization._link }}&sorts=vitally_objects.assignee_name+asc"}
+    }
+  measure: drill_pct_orgs_onboarding_complete_under_10d_by_organization {
     drill_fields: [organization_id, organization.company_name, assignee_name, assignee_email, obm_assigned_date, onboarding_complete_date, pct_orgs_onboarding_complete_under_10d]
-    link: {label: "Pct Onboarded Under 10D by CSM"      url: "{{ pct_orgs_onboarding_complete_under_10d_by_csm._link }}&sorts=vitally_objects.pct_orgs_onboarding_complete_under_10d+desc"}
+    hidden:yes
+    type: sum
+    filters: [is_current_assignment: "Yes", is_onboarding_complete: "Yes"]
+    sql: 1 ;;
   }
-  measure: pct_orgs_onboarding_complete_under_10d_by_csm {
+  measure: drill_pct_orgs_onboarding_complete_under_10d_by_csm {
     drill_fields: [assignee_name, assignee_email, count_unique_orgs_onboarding_complete, count_unique_orgs_onboarding_complete_under_10d, pct_orgs_onboarding_complete_under_10d]
     hidden:yes
-    sql: 1=1 ;;
+    type: sum
+    filters: [is_current_assignment: "Yes", is_onboarding_complete: "Yes"]
+    sql: 1 ;;
   }
 
   measure: average_health_score {
@@ -125,14 +134,22 @@ view: +vitally_objects {
     type: number
     value_format_name: percent_0
     sql: (${count_unique_orgs_contacted_last_30d}) / nullif(${count_unique_orgs}, 0) ;;
-    drill_fields: [organization_id, organization.company_name, assignee_name, last_csm_message_received_date, has_csm_sent_in_last_30d, count_unique_orgs_contacted_last_30d, count_unique_orgs, pct_unique_orgs_contacted_last_30d]
-    link: {label: "Client Base Engaged by CSM"      url: "{{ pct_contacted_by_csm._link }}&sorts=vitally_objects.pct_unique_orgs_contacted_last_30d+desc"}
+    link: {label: "Client Base Engaged by CSM"      url: "{{ drill_pct_contacted_by_csm._link }}&sorts=vitally_objects.pct_unique_orgs_contacted_last_30d+desc"}
+    link: {label: "Organization Details"      url: "{{ drill_pct_contacted_by_organization._link }}&sorts=vitally_objects.assignee_name+asc"}
   }
-
-  measure: pct_contacted_by_csm {
+  measure: drill_pct_contacted_by_organization {
+    drill_fields: [organization_id, organization.company_name, assignee_name, last_csm_message_received_date, has_csm_sent_in_last_30d, count_unique_orgs_contacted_last_30d, count_unique_orgs, pct_unique_orgs_contacted_last_30d]
+    hidden:yes
+    type: sum
+    filters: [is_current_assignment: "Yes"]
+    sql: 1 ;;
+  }
+  measure: drill_pct_contacted_by_csm {
     drill_fields: [assignee_name, assignee_email, count_unique_orgs_contacted_last_30d, count_unique_orgs, pct_unique_orgs_contacted_last_30d]
     hidden:yes
-    sql: 1=1 ;;
+    type: sum
+    filters: [is_current_assignment: "Yes"]
+    sql: 1 ;;
   }
 
   measure: count_unique_orgs_responded_last_30d {
