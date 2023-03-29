@@ -1,0 +1,87 @@
+version: 2
+
+models:
+  - name: stg_deel_mobility__visa_quotes
+    description: |
+      Owner: Elijah Evans
+      Table storing Deel Mobility visa quote data
+
+    columns:
+      - name: id
+        description: |
+          {{ doc("deel_mobility_visa_quotes__id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: assessment_id
+        description: |
+          {{ doc("deel_mobility_visa_quotes__assessment_id") }}
+
+      - name: applicant_id
+        description: |
+          {{ doc("deel_mobility_visa_quotes__applicant_id") }}
+
+      - name: invoice_id
+        description: |
+          {{ doc("deel_mobility_visa_quotes__invoice_id") }}
+
+      - name: visa_type_id
+        description: |
+          {{ doc("deel_mobility_visa_quotes__visa_type_id") }}
+
+      - name: quote_rejection_reason
+        description: |
+          {{ doc("deel_mobility_visa_quotes__quote_rejection_reason") }}
+
+      - name: quote_status
+        description: |
+          {{ doc("deel_mobility_visa_quotes__status") }}
+
+      - name: estimated_weeks_to_completion
+        description: |
+          {{ doc("deel_mobility_visa_quotes__estimated_date") }}
+
+      - name: applicant_cost_currency
+        description: |
+          {{ doc("deel_mobility_visa_quotes__applicant_cost_currency") }}
+
+      - name: dependent_cost_currency
+        description: |
+          {{ doc("deel_mobility_visa_quotes__dependent_cost_currency") }}
+
+      - name: dependents_quantity
+        description: |
+          {{ doc("deel_mobility_visa_quotes__dependents_quantity") }}
+
+      - name: applicant_cost_amount
+        description: |
+          {{ doc("deel_mobility_visa_quotes__applicant_cost_amount") }}
+
+      - name: dependent_cost_amount
+        description: |
+          {{ doc("deel_mobility_visa_quotes__dependent_cost_amount") }}
+
+      - name: acceptance_date
+        description: |
+          {{ doc("deel_mobility_visa_quotes__acceptance_date") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_mobility_visa_quotes__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_mobility_visa_quotes__updated_at") }}
+
+      - name: invoice_processed_at
+        description: |
+          {{ doc("deel_mobility_visa_quotes__processed_at") }}
+
+      - name: applicant_cost
+        description: |
+          {{ doc("deel_mobility_visa_quotes__applicant_cost") }}
+
+      - name: dependent_cost
+        description: |
+          {{ doc("deel_mobility_visa_quotes__dependent_cost") }}

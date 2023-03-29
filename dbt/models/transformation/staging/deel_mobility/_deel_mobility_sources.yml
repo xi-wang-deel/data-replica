@@ -25,6 +25,8 @@ sources:
           identifier: visa_applications
         - name: visa_immigration_assessments
           identifier: visa_immigration_assessments
+        - name: visa_quotes
+          identifier: visa_quotes
         - name: visa_types
           identifier: visa_types
         - name: work_authorization_verifications

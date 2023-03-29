@@ -4,7 +4,7 @@ models:
 
   - name: legalpad_visa_beneficiaries
     description: |
-      Data Owner: Elijah Evans
+      Data Owner: Elijah Evans, Platform Team
       
       DEV Owner: 
       
@@ -20,7 +20,7 @@ models:
 
   - name: legalpad_visa_cases
     description: |
-      Data Owner: Elijah Evans
+      Data Owner: Elijah Evans, Platform Team
       
       DEV Owner: 
       
@@ -36,7 +36,7 @@ models:
 
   - name: legalpad_visa_submissions
     description: |
-      Data Owner: Elijah Evans
+      Data Owner: Elijah Evans, Platform Team
       
       DEV Owner: 
       
@@ -52,7 +52,7 @@ models:
 
   - name: legalpad_case_revenue
     description: |
-      Data Owner: Elijah Evans
+      Data Owner: Elijah Evans, Platform Team
       
       DEV Owner: 
       
@@ -68,7 +68,7 @@ models:
 
   - name: legalpad_visa_case_history
     description: |
-      Data Owner: Elijah Evans
+      Data Owner: Elijah Evans, Platform Team
       
       DEV Owner: 
       
@@ -189,3 +189,73 @@ models:
       - name: updated_at
         description: |
           {{ doc("deel_mobility_support_requests__updated_at") }}
+
+  - name: deel_mobility_visa_applicants
+    description: |
+      Data Owner: Elijah Evans, Platform Team
+      
+      This model is for storing Mobility Visa Applicant information from the Mobility product database.
+
+    columns:
+      - name: id
+        description: |
+          {{ doc("deel_mobility_visa_applicants__id") }}
+        tests:
+          - unique
+          - not_null
+
+  - name: deel_mobility_visa_applications
+    description: |
+      Data Owner: Elijah Evans, Platform Team
+      
+      This model is for storing Mobility Visa application information from the Mobility product database.
+
+    columns:
+      - name: id
+        description: |
+          {{ doc("deel_mobility_visa_applications__id") }}
+        tests:
+          - unique
+          - not_null
+
+  - name: deel_mobility_visa_types
+    description: |
+      Data Owner: Elijah Evans, Platform Team
+      
+      This model is for storing Mobility Visa type information from the Mobility product database.
+
+    columns:
+      - name: id
+        description: |
+          {{ doc("deel_mobility_visa_type__id") }}
+        tests:
+          - unique
+          - not_null
+
+  - name: deel_mobility_visas
+    description: |
+      Data Owner: Elijah Evans, Platform Team
+      
+      This model is for storing Mobility Visa information from the Mobility product database.
+
+    columns:
+      - name: id
+        description: |
+          {{ doc("deel_mobility_visas__id") }}
+        tests:
+          - unique
+          - not_null
+
+  - name: deel_mobility_visa_quotes
+    description: |
+      Data Owner: Elijah Evans, Platform Team
+      
+      This model is for storing Mobility Visa quote information from the Mobility product database.
+
+    columns:
+      - name: id
+        description: |
+          {{ doc("deel_mobility_visa_quotes__id") }}
+        tests:
+          - unique
+          - not_null
