@@ -28,6 +28,9 @@ select
     customer_email,
     customer_company_name,
     comment,
+    follow_up_answer_comment,
+    follow_up_answer_question_title,
+    follow_up_answer_question_type,
 
     -- Numerics
     rating,

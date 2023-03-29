@@ -23,6 +23,21 @@ view: simplesat_hrx_nps_surveys {
     sql: ${TABLE}."COMMENT" ;;
   }
 
+  dimension: follow_up_answer_comment {
+    type: string
+    sql: ${TABLE}."FOLLOW_UP_ANSWER_COMMENT" ;;
+  }
+
+  dimension: follow_up_answer_question_title {
+    type: string
+    sql: ${TABLE}."FOLLOW_UP_ANSWER_QUESTION_TITLE" ;;
+  }
+
+  dimension: follow_up_answer_question_type {
+    type: string
+    sql: ${TABLE}."FOLLOW_UP_ANSWER_QUESTION_TYPE" ;;
+  }
+
   dimension_group: created {
     type: time
     timeframes: [
@@ -177,8 +192,9 @@ view: simplesat_hrx_nps_surveys {
               customer_company_name,
               survey_name,
               created_date,
+              sentiment,
               rating,
-              comment
+              follow_up_answer_comment
               ]
   }
 }
