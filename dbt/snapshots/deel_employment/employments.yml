@@ -1,0 +1,103 @@
+version: 2
+
+snapshots:
+  - name: deel_employment__employments_snapshot
+    description: |
+      Data Owner: Yujun Liu
+
+      DEV Owner: N/A
+
+      This snapshot is for tracking historical logs from our deel_employment.employments data source in PostgreSQL.
+
+    columns:
+      - name: id
+        description: |
+          {{ doc("deel_employment_employments__id") }}
+        tests:
+          - unique:
+              where: "dbt_valid_to is null"
+          - not_null
+
+      - name: eor_contract_id
+        description: |
+          {{ doc("deel_employment_employments__eor_contract_id") }}
+
+      - name: status
+        description: |
+          {{ doc("deel_employment_employments__status") }}
+
+      - name: country
+        description: |
+          {{ doc("deel_employment_employments__country") }}
+
+      - name: payroll_legal_entity_id
+        description: |
+          {{ doc("deel_employment_employments__payroll_legal_entity_id") }}
+
+      - name: client_team_id
+        description: |
+          {{ doc("deel_employment_employments__client_team_id") }}
+
+      - name: employee_id
+        description: |
+          {{ doc("deel_employment_employments__employee_id") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_employment_employments__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_employment_employments__updated_at") }}
+
+      - name: icp_id
+        description: |
+          {{ doc("deel_employment_employments__icp_id") }}
+
+      - name: registered_by_icp_at
+        description: |
+          {{ doc("deel_employment_employments__registered_by_icp_at") }}
+
+      - name: gp_contract_id
+        description: |
+          {{ doc("deel_employment_employments__gp_contract_id") }}
+
+      - name: state
+        description: |
+          {{ doc("deel_employment_employments__state") }}
+
+      - name: cost_center_id
+        description: |
+          {{ doc("deel_employment_employments__cost_center_id") }}
+
+      - name: employee_number
+        description: |
+          {{ doc("deel_employment_employments__employee_number") }}
+
+      - name: registered_by_icp
+        description: |
+          {{ doc("deel_employment_employments__registered_by_icp") }}
+
+      - name: work_visa
+        description: |
+          {{ doc("deel_employment_employments__work_visa") }}
+
+      - name: email
+        description: |
+          {{ doc("deel_employment_employments__email") }}
+
+      - name: pto_accrual_start_date
+        description: |
+          {{ doc("deel_employment_employments__pto_accrual_start_date") }}
+
+      - name: pto_yearly_allowance
+        description: |
+          {{ doc("deel_employment_employments__pto_yearly_allowance") }}
+
+      - name: migrated_from_previous_payroll_provider
+        description: |
+          {{ doc("deel_employment_employments__migrated_from_previous_payroll_provider") }}
+
+      - name: contract_oid
+        description: |
+          {{ doc("deel_employment_employments__contract_oid") }}

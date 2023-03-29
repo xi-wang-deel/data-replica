@@ -1,0 +1,35 @@
+version: 2
+
+snapshots:
+  - name: deel_employment__employment_payroll_events_snapshot
+    description: |
+      Data Owner: Yujun Liu
+
+      DEV Owner: N/A
+
+      This snapshot is for tracking historical logs from our deel_employment.employment_payroll_events data source in PostgreSQL.
+
+    columns:
+      - name: id
+        description: |
+          {{ doc("deel_employment_employment_payroll_events__id") }}
+        tests:
+          - unique:
+              where: "dbt_valid_to is null"
+          - not_null
+
+      - name: employment_id
+        description: |
+          {{ doc("deel_employment_employment_payroll_events__employment_id") }}
+
+      - name: payroll_event_id
+        description: |
+          {{ doc("deel_employment_employment_payroll_events__payroll_event_id") }}
+
+      - name: created_by
+        description: |
+          {{ doc("deel_employment_employment_payroll_events__created_by") }}
+
+      - name: employee_status
+        description: |
+          {{ doc("deel_employment_employment_payroll_events__employee_status") }}

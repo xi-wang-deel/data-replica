@@ -161,6 +161,7 @@ sources:
       - name: employment_payroll_events
       - name: payout_packages
       - name: payroll_events
+      - name: payroll_settings
 
   - name: deel_eor_experience
     database: RAW

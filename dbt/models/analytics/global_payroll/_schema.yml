@@ -33,3 +33,55 @@ models:
         description: "Payroll Entity ID"
         tests:
           - not_null
+
+  - name: dim_gp_employments
+    description: |
+      Owner: Yujun Liu
+      Employment level table storing current state of all gp employees
+    columns:
+      - name: employment_id
+        description: |
+          {{ doc("deel_employment_employments__id") }}
+        tests:
+          - not_null
+          - unique
+
+      - name: contract_oid
+        description: |
+          {{ doc("deel_employment_employments__contract_oid") }}
+
+      - name: payroll_legal_entity_id
+        description: |
+          {{ doc("deel_employment_payroll_settings__payroll_legal_entity_id") }}
+
+      - name: gp_contract_id
+        description: |
+          {{ doc("deel_employment_employments__gp_contract_id") }}
+
+      - name: contract_status
+        description:
+          Original status in the global_payroll contract
+
+      - name: actual_contract_status
+        description:
+          Actual contract status depending on payroll events of the employment
+
+      - name: is_payroll_entity_active
+        description: |
+          {{ doc("deel_employment_payroll_settings__is_active") }}
+
+      - name: starter_cycle_start_at
+        description:
+          Start date of employee's payroll cycle with starter label
+
+      - name: leaver_cycle_start_at
+        description:
+          Start date of employee's first payroll cycle with leaver label
+
+      - name: first_cycle_generated_start_at
+        description:
+          Start date of employee's first payroll cycle at deel
+
+      - name: last_cycle_generated_start_at
+        description:
+          Start date of employee's last generated payroll cycle at deel, includin

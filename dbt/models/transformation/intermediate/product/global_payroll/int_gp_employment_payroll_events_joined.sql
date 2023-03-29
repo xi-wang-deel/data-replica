@@ -1,0 +1,53 @@
+{{
+  config(
+    materialized = 'table',
+    unique_key = 'employment_payroll_event_id',
+    schema = 'product',
+    tags = ['hourly']
+  )
+}}
+
+with gp_employment as (
+    select *
+    from {{ ref('stg_deel_employment__employments') }}
+    where gp_contract_id is not null
+),
+
+employment_payroll_events as (
+    select *
+    from {{ ref('stg_deel_employment__employment_payroll_events') }}
+),
+
+payroll_events as (
+    select *
+    from {{ ref('stg_deel_employment__payroll_events') }}
+),
+
+final as (
+    select
+        -- IDs
+        employment_payroll_events.employment_payroll_event_id,
+        employment_payroll_events.payroll_event_id,
+        gp_employment.employment_id,
+        gp_employment.contract_oid,
+        gp_employment.payroll_legal_entity_id,
+        gp_employment.gp_contract_id,
+        payroll_events.payroll_settings_id,
+
+        -- Strings
+        employment_payroll_events.employee_status,
+        payroll_events.state as payroll_event_state,
+
+        -- Dates
+        payroll_events.cycle_start_at,
+        payroll_events.cycle_end_at
+
+    from gp_employment
+    left join employment_payroll_events
+        on gp_employment.employment_id = employment_payroll_events.employment_id
+    left join payroll_events
+        on employment_payroll_events.payroll_event_id = payroll_events.payroll_event_id
+)
+
+select *
+from final

@@ -1,0 +1,42 @@
+version: 2
+
+snapshots:
+  - name: stg_deel_employment__payroll_settings
+    description: |
+      Data Owner: Yujun Liu
+
+      DEV Owner: N/A
+
+      This staging file is for preparing the payroll_settings data for downstream data modeling.
+
+    columns:
+      - name: payroll_settings_id
+        description: |
+          {{ doc("deel_employment_payroll_settings__id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: icp_id
+        description: |
+          {{ doc("deel_employment_payroll_settings__icp_id") }}
+
+      - name: payroll_legal_entity_id
+        description: |
+          {{ doc("deel_employment_payroll_settings__payroll_legal_entity_id") }}
+
+      - name: experience_type
+        description: |
+          {{ doc("deel_employment_payroll_settings__experience_type") }}
+
+      - name: cycle_type
+        description: |
+          {{ doc("deel_employment_payroll_settings__cycle_type") }}
+
+      - name: embedded_payroll_enabled
+        description: |
+          {{ doc("deel_employment_payroll_settings__embedded_payroll_enabled") }}
+
+      - name: is_payroll_entity_active
+        description: |
+          {{ doc("deel_employment_payroll_settings__is_active") }}

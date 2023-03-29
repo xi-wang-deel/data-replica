@@ -1,0 +1,36 @@
+{{
+  config(
+    materialized = 'view',
+    schema = 'deel_employment',
+    tags = ['hourly']
+  )
+}}
+
+select
+    -- IDs
+    id as payroll_settings_id,
+    icp_id,
+    payroll_legal_entity_id,
+
+    -- Strings
+    experience_type,
+    cycle_type,
+
+    -- Numerics
+
+    -- Booleans
+    embedded_payroll_enabled,
+    is_active as is_payroll_entity_active,
+
+    -- Dates
+
+    -- Timestamps
+    created_at,
+    updated_at,
+    dbt_valid_from,
+    dbt_valid_to,
+    _fivetran_synced
+
+    -- Semi-structured data
+
+from {{ active_snapshot('deel_employment__payroll_settings_snapshot') }}
