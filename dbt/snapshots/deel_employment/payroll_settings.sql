@@ -2,7 +2,7 @@
 
 {{
   config(
-    tags = ['daily'],
+    tags = ['hourly'],
     target_schema = 'deel_employment',
     unique_key = 'id',
     strategy = 'check',

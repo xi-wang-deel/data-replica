@@ -35,10 +35,10 @@ final as (
         gp_employments.is_payroll_entity_active,
 
         -- Dates
-        gp_employments.starter_cycle_start_at,
-        gp_employments.leaver_cycle_start_at,
-        gp_employments.first_cycle_generated_start_at,
-        gp_employments.last_cycle_generated_start_at
+        gp_employments.starter_cycle_start_date,
+        gp_employments.leaver_cycle_start_date,
+        gp_employments.first_cycle_generated_start_date,
+        gp_employments.last_cycle_generated_start_date
 
     from gp_employments
     left join gp_contracts

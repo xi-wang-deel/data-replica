@@ -30,10 +30,10 @@ select
     pto_yearly_allowance,
 
     -- Booleans
-    registered_by_icp,
-    work_visa,
-    migrated_from_previous_payroll_provider,
-    _fivetran_deleted,
+    registered_by_icp as is_registered_by_icp,
+    work_visa as has_work_visa,
+    migrated_from_previous_payroll_provider as is_migrated_from_previous_payroll_provider,
+    _fivetran_deleted as is_deleted,
 
     -- Dates
     pto_accrual_start_date,

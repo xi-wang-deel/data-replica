@@ -39,8 +39,8 @@ final as (
         payroll_events.state as payroll_event_state,
 
         -- Dates
-        payroll_events.cycle_start_at,
-        payroll_events.cycle_end_at
+        payroll_events.cycle_start_date,
+        payroll_events.cycle_end_date
 
     from gp_employment
     left join employment_payroll_events

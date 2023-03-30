@@ -19,7 +19,7 @@ select
     -- Numerics
 
     -- Booleans
-    embedded_payroll_enabled,
+    embedded_payroll_enabled as has_embedded_payroll_enabled,
     is_active as is_payroll_entity_active,
 
     -- Dates

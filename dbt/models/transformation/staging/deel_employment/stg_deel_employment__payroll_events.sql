@@ -22,8 +22,8 @@ select
     -- Booleans
 
     -- Dates
-    "START" as cycle_start_at,
-    "END" as cycle_end_at,
+    "START" as cycle_start_date,
+    "END" as cycle_end_date,
 
 
     -- Timestamps

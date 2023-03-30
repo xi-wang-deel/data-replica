@@ -33,7 +33,7 @@ snapshots:
         description: |
           {{ doc("deel_employment_payroll_settings__cycle_type") }}
 
-      - name: embedded_payroll_enabled
+      - name: has_embedded_payroll_enabled
         description: |
           {{ doc("deel_employment_payroll_settings__embedded_payroll_enabled") }}
 

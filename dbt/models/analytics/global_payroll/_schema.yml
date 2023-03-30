@@ -70,18 +70,18 @@ models:
         description: |
           {{ doc("deel_employment_payroll_settings__is_active") }}
 
-      - name: starter_cycle_start_at
+      - name: starter_cycle_start_date
         description:
           Start date of employee's payroll cycle with starter label
 
-      - name: leaver_cycle_start_at
+      - name: leaver_cycle_start_date
         description:
           Start date of employee's first payroll cycle with leaver label
 
-      - name: first_cycle_generated_start_at
+      - name: first_cycle_generated_start_date
         description:
           Start date of employee's first payroll cycle at deel
 
-      - name: last_cycle_generated_start_at
+      - name: last_cycle_generated_start_date
         description:
-          Start date of employee's last generated payroll cycle at deel, includin
+          Start date of employee's last generated payroll cycle at deel, including one-off payments after termination

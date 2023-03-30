@@ -73,11 +73,11 @@ snapshots:
         description: |
           {{ doc("deel_employment_employments__employee_number") }}
 
-      - name: registered_by_icp
+      - name: is_registered_by_icp
         description: |
           {{ doc("deel_employment_employments__registered_by_icp") }}
 
-      - name: work_visa
+      - name: has_work_visa
         description: |
           {{ doc("deel_employment_employments__work_visa") }}
 
@@ -93,7 +93,7 @@ snapshots:
         description: |
           {{ doc("deel_employment_employments__pto_yearly_allowance") }}
 
-      - name: migrated_from_previous_payroll_provider
+      - name: is_migrated_from_previous_payroll_provider
         description: |
           {{ doc("deel_employment_employments__migrated_from_previous_payroll_provider") }}
 
