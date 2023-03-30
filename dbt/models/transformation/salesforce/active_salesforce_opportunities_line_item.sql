@@ -14,6 +14,7 @@ with final as (
         unit_price,
         list_price,
         quantity * unit_price as line_item_mrr_expected,
+        quantity_first_pay_cycle_c * unit_price as line_item_initial_mrr,
         created_date::date,
         created_by_id,
         last_modified_date::date,

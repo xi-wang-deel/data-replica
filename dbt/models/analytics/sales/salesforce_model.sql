@@ -10,6 +10,7 @@ with op_line_item as (
     select
         opportunity_id,
         sum(line_item_mrr_expected) as line_item_mrr_expected,
+        sum(line_item_initial_mrr) as opportunity_initial_mrr,
         sum(case
                 when product_code = 'DHR' then line_item_mrr_expected
             end) as hr_mrr_expected,
@@ -161,6 +162,7 @@ select
     o.amount,
     oli.line_item_mrr_expected as total_sf_mrr_expected,
     oli.hr_mrr_expected as total_hr_mrr_expected,
+    oli.opportunity_initial_mrr,
     oli.has_ever_hr_product,
     -- OPPORTUNITY TEAM MEMBER SECTION
     coalesce(otm.team_member_name, ppm.partnership_manager) as opportunity_partnership_manager,
