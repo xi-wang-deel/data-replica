@@ -54,13 +54,27 @@ view: chatbot_deflection {
   }
 
   dimension: workflow_name {
+    label: "Last Workflow Name"
     type: string
-    sql: ${TABLE}.workflow_name ;;
+    sql: ${TABLE}.last_workflow_name ;;
   }
 
   dimension: root_cause {
+    label: "Root Cause Combined (Workflow + ZD)"
     type: string
-    sql: ${TABLE}.root_cause ;;
+    sql: ${TABLE}.root_cause_merged ;;
+  }
+
+  dimension: last_root_cause_in_workflow {
+    label: "Last Workflow Root Cause"
+    type: string
+    sql: ${TABLE}.last_root_cause_in_workflow ;;
+  }
+
+  dimension: zd_ticket_root_cause {
+    label: "ZD Ticket Root Cause"
+    type: string
+    sql: ${TABLE}.zd_ticket_root_cause ;;
   }
 
   dimension: agent_email {
@@ -326,9 +340,10 @@ view: chatbot_deflection {
       enduser_profile_type,
       enduser_email,
       workflow_name,
-      root_cause,
+      last_root_cause_in_workflow,
       domain,
       is_self_served,
+      session_category_status,
       zendesk_ticket_link
     ]
   }

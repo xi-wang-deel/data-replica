@@ -17,8 +17,10 @@ select
 
     -- Strings
     df.enduser_profile_type,
-    df.workflow_name,
-    coalesce(df.final_root_cause, t.custom_root_cause_support) as root_cause,
+    df.workflow_name as last_workflow_name,
+    df.final_root_cause as last_root_cause_in_workflow,
+    t.custom_root_cause_support as zd_ticket_root_cause,
+    coalesce(df.final_root_cause, t.custom_root_cause_support) as root_cause_merged,
     df.agent_email,
     u.pod_affiliation as agent_pod,
     df.user_email,
@@ -44,6 +46,7 @@ left join {{ ref('zendesk_support_deel__tickets') }} as t
     on t.ticket_id = df.zendesk_ticket_id
 left join {{ ref('zendesk_support_deel__users') }} as u
     on u.email = df.agent_email
+where df.is_session_included = true
 
 
 

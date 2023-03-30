@@ -107,7 +107,7 @@ root_cause_filtering as (
         co.following_user_session_is_deflected,
         co.time_between_sessions,
         co.rank,
-        co.is_session_included,
+        coalesce( co.is_session_included, iff(lower(session_events) not like '%query%' and workflow_name = 'Greeting', false, true), true) as is_session_included,
         case                        ---https://docs.google.com/spreadsheets/d/1JAfYSdddMZu74Ao0Hoj4MmukZ2yV3e8WWYofvDoA0XQ/edit?pli=1#gid=1498861187   -- File has 643 rows
         when final_root_cause in ('integrations__api', 'api__issues_general') then 'API' -- #2 cases in Root Cause Revamp List
         when final_root_cause in ('contractor_contracts__managing__amendments', 'contractor_contracts__managing__commission_agents',
@@ -555,7 +555,7 @@ select
     r.following_user_session_is_deflected,
     r.time_between_sessions,
     r.rank,
-    r.is_session_included,
+    r.is_session_included, --cohere logic
 
     -- Dates
 
