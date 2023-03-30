@@ -14,7 +14,7 @@ class SpeedCurveApiOperator(BaseOperator, SkipMixin):
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
         self.base_url = "https://api.speedcurve.com/v1/urls/{url_id}?days={days}"
-        self.db = os.getenv("SNOWFLAKE_RAW_DB")
+        self.db = os.getenv("SNOWFLAKE_RAW_DB", "RAW")
         self.schema = "api"
         self.table_name = "speedcurve"
         self.existing_columns = get_table_column_names(
