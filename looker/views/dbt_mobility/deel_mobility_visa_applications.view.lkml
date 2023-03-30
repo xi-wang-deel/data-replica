@@ -67,8 +67,39 @@ view: deel_mobility_visa_applications {
     sql: ${TABLE}."UPDATED_AT" ;;
   }
 
+  dimension: hours_to_process_visa_application {
+    type: number
+    sql: ${TABLE}."HOURS_TO_PROCESS_VISA_APPLICATION" ;;
+  }
+
+  dimension_group: visa_application_completion {
+    type: time
+    timeframes: [
+      raw,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."VISA_APPLICATION_DECISION_DATE" ;;
+  }
+
+############### MEASURES ####################
+
   measure: count {
     type: count
-    drill_fields: [id, company_name]
+    drill_fields: [visa_application_drill*]
+  }
+
+  measure: avg_hours_to_process_visa_application {
+    type: average
+    sql: ${hours_to_process_visa_application} ;;
+    drill_fields: [visa_application_drill*]
+  }
+
+  ############### SETS ####################
+  set: visa_application_drill {
+    fields: [id, company_name, status, deel_mobility_visa_applicants.first_name, deel_mobility_visa_applicants.last_name, created_date, hours_to_process_visa_application]
   }
 }

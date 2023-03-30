@@ -92,8 +92,41 @@ view: deel_mobility_work_authorization_verifications {
     sql: ${TABLE}."UPDATED_AT" ;;
   }
 
+  dimension: hours_to_process_wav {
+    type: number
+    sql: ${TABLE}."HOURS_TO_PROCESS_WAV" ;;
+  }
+
+  dimension_group:  wav_decision {
+    type: time
+    timeframes: [
+      raw,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."WAV_DECISION_DATE" ;;
+  }
+
+############### MEASURES ################
+
+
   measure: count {
     type: count
-    drill_fields: [id, company_name, applicant_full_name]
+    drill_fields: [wav_drill_set*]
   }
+
+  measure: avg_hours_to_process_wav {
+    type: average
+    sql: ${hours_to_process_wav} ;;
+    drill_fields: [wav_drill_set*]
+  }
+
+  ############### MEASURES ################
+  set: wav_drill_set {
+    fields: [id, company_name, applicant_full_name, applicant_nationality, applicant_profile_id, wav_decision_date, hours_to_process_wav]
+  }
+
 }

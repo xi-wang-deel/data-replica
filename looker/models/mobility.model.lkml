@@ -177,6 +177,14 @@ explore:  deel_mobility_visa_immigration_assessments {
     relationship: many_to_one
     sql_on: ${dim_profile.last_organization_id} = ${dim_organization.id} ;;
   }
+
+  join: deel_mobility_via_additional_questions {
+    from: deel_mobility_via_additional_questions
+    view_label: "VIA Additional Questions"
+    type:  left_outer
+    relationship: one_to_many
+    sql_on: ${deel_mobility_via_additional_questions.assessment_id} = ${deel_mobility_visa_immigration_assessments.id};;
+  }
 }
 
 explore: deel_mobility_support_requests {
@@ -211,5 +219,36 @@ explore:  deel_mobility_visa_applications {
     relationship: many_to_many
     sql_on: ${dim_profile.profile_id} = ${deel_mobility_visa_applicants.profile_id} ;;
   }
+
+}
+
+explore: deel_mobility_visa_quotes {
+  label: "Mobility Visa Quotes"
+  view_label: "Mobility Visa Quotes"
+
+  join: deel_mobility_visa_applicants {
+    from: deel_mobility_visa_applicants
+    view_label: "Applicant Mobility Information"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${deel_mobility_visa_quotes.applicant_profile_id} = ${deel_mobility_visa_applicants.profile_id} ;;
+  }
+
+  join: dim_profile {
+    from: dim_profile
+    view_label: "Applicant Profile"
+    type: left_outer
+    relationship: many_to_many
+    sql_on: ${dim_profile.profile_id} = ${deel_mobility_visa_quotes.applicant_profile_id} ;;
+  }
+
+  join: dim_organization {
+    from: dim_organization
+    view_label: "Applicant Organization"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${dim_profile.last_organization_id} = ${dim_organization.id} ;;
+  }
+
 
 }
