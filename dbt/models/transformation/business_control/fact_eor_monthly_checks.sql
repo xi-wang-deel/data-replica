@@ -5,58 +5,78 @@
     tags = ['hourly', 'business_control'],
 ) }}
 
-with base_month as (
-    select distinct date_trunc('month', date) as month
-    from {{ ref('dim_date') }}
+with invoices_contracts as (
+    select
+        fi.invoice_id,
+        fi.fx_rate as invoice_fx_rate,
+        fi.issued_at::date as invoice_issued_date,
+        fi.paid_at::date as invoice_paid_date,
+        fi.currency,
+        fc.created_at::date as contract_creation_date,
+        fc.effective_date::date as contract_effective_date,
+        fc.completion_date::date as contract_completion_date,
+        fc.contract_id,
+        fc.contract_oid,
+        fc.status as contract_status,
+        fc.organization_id,
+        round(sum(ifnull(fi.amount,0)), 2) as total_eor_original_amount,
+        round(sum(ifnull(fi.amount_usd, 0)), 2) as total_eor_usd_amount
+    from
+        {{ ref('fact_invoices') }} as fi
+    left join
+        {{ ref('fact_contracts') }} as fc
+        on fc.contract_id = fi.contract_id
+        and fc.contract_type = 'eor'
     where
-        date_trunc('month', date) < date_trunc('month', current_date())
+        fi.is_paid
+        and fi.type not in ('REFUND_STATEMENT', 'CREDIT_NOTE')
+    group by 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12
 ),
 
 base_model as (
     select
-        dd.month as analyzed_month,
-        fc.created_at::date as contract_creation_date,
-        fc.effective_date::date as contract_effective_date,
-        fc.completion_date::date as contract_completion_date,
+        date_trunc('month', dd.date) as analyzed_month,
+        fc.contract_creation_date,
+        fc.contract_effective_date,
+        fc.contract_completion_date,
         te.eor_id,
         de.eor_type,
         de.country,
         dc.deel_region,
+        hr.description as invoice_description,
+        te.exclusivity_end,
+        fc.invoice_fx_rate,
         fc.contract_id,
         fc.contract_oid,
         te.termination_type,
-        fc.status as contract_status,
+        fc.contract_status,
         fc.organization_id,
-        fi.invoice_id,
-        fi.issued_at::date as invoice_issued_date,
-        fi.paid_at::date as invoice_paid_date,
+        fc.invoice_id,
+        fc.invoice_issued_date,
+        fc.invoice_paid_date,
         pc.start_at::date as payment_cycle_start,
         pc.end_at::date as payment_cycle_end,
-        fi.currency,
+        fc.currency,
         do.name as organization_name,
         te.management_fee_usd as contract_mgmt_fee,
-        round(sum(ifnull(fi.amount,0)), 2) as total_eor_original_amount,
-        round(sum(ifnull(fi.amount_usd, 0)), 2) as total_eor_usd_amount,
+        fc.total_eor_original_amount,
+        fc.total_eor_usd_amount,
         sum(iff(hr.type = 'management_fee', hr.total, 0))
         + sum(iff(hr.type in ('other', 'additional_fee')
             and lower(hr.description) in ('extra management fee for local payment', 'management fee'), hr.total, 0)) as original_management_fee
     from
-        base_month as dd
+        {{ ref('dim_date') }} as dd
     left join
-        {{ ref('fact_contracts') }} as fc
-        on date_trunc('month', fc.effective_date)::date <= dd.month
-        and ifnull(fc.completion_date, current_date()) > dd.month
-    left join
-        {{ ref('fact_invoices') }} as fi
-        on fi.contract_id = fc.contract_id
-        and dd.month = date_trunc('month', fi.issued_at)
-        and fi.type not in ('REFUND_STATEMENT', 'CREDIT_NOTE')
+        invoices_contracts as fc
+        on date_trunc('month', fc.invoice_issued_date) = analyzed_month
+        and (date_trunc('month', fc.contract_effective_date) <= analyzed_month
+            and greatest(ifnull(fc.contract_completion_date, current_date()), fc.invoice_issued_date) >= analyzed_month)
     left join
         {{ ref('dim_organization') }} as do
         on do.organization_id = fc.organization_id
      left join
         {{ active_snapshot('hourly_report_snapshot') }} as hr
-        on hr.invoice_id = fi.invoice_id
+        on hr.invoice_id = fc.invoice_id
         and (hr.type = 'management_fee'
             or hr.type in ('other', 'additional_fee')
             and lower(hr.description) in ('extra management fee for local payment', 'management fee'))
@@ -70,13 +90,9 @@ base_model as (
         on dc.alpha_2 = de.country
     left join {{ active_snapshot('payment_cycle_snapshot') }} as pc
         on pc.contract_id = fc.contract_id
-        and fi.issued_at between pc.start_at and pc.end_at
+        and fc.invoice_issued_date between pc.start_at and pc.end_at
 
-    where
-        fc.contract_type = 'eor'
-        and fi.is_paid
-
-    group by 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21
+    group by 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26
 ),
 
 final as (
@@ -94,6 +110,10 @@ final as (
         bm.organization_id,
         bm.invoice_id,
         bm.invoice_issued_date,
+        bm.invoice_paid_date,
+        bm.invoice_description,
+        bm.exclusivity_end,
+        bm.invoice_fx_rate,
         bm.payment_cycle_start,
         bm.payment_cycle_end,
         bm.currency,
@@ -103,8 +123,11 @@ final as (
         bm.total_eor_usd_amount,
         bm.original_management_fee,
         ifnull(bm.contract_mgmt_fee,0) as contract_mgmt_fee,
-        round(bm.original_management_fee / fx.fx_rate, 2) as management_fee_usd,
-        round(management_fee_usd - contract_mgmt_fee, 2) as mgmt_fee_impact_usd,
+        round(bm.original_management_fee / fx.fx_rate, 2) as payment_management_fee_usd,
+        round(bm.original_management_fee / bm.invoice_fx_rate, 2) as invoice_management_fee_usd,
+        case
+            when bm.analyzed_month >= bm.exclusivity_end then round(payment_management_fee_usd - contract_mgmt_fee, 2)
+            else 0 end as mgmt_fee_impact_usd,
         case
             when bm.invoice_id is null then 'salary not found'
             else 'salary found'
@@ -121,22 +144,31 @@ final as (
             when bm.original_management_fee > 0
                 and ((bm.original_management_fee / fx.fx_rate) - bm.contract_mgmt_fee) = 0 then 'no fx impact'
             when bm.original_management_fee = 0 then 'management fee not found'
-        end as fx_check,
+        end as payment_fx_check,
         case
-            when date_trunc('month', bm.contract_completion_date) = dateadd(month, -1, bm.analyzed_month)
+            when bm.original_management_fee > 0
+                and ((bm.original_management_fee / bm.invoice_fx_rate) - bm.contract_mgmt_fee) > 0 then 'fx up'
+            when bm.original_management_fee > 0
+                and ((bm.original_management_fee / bm.invoice_fx_rate) - bm.contract_mgmt_fee) < 0 then 'fx down'
+            when bm.original_management_fee > 0
+                and ((bm.original_management_fee / bm.invoice_fx_rate) - bm.contract_mgmt_fee) = 0 then 'no fx impact'
+            when bm.original_management_fee = 0 then 'management fee not found'
+        end as invoice_fx_check,
+        case
+            when date_trunc('month', bm.contract_completion_date) = dateadd(month, +1, bm.analyzed_month)
                  and bm.termination_type = 'RESIGNATION' then 'Future Resignation'
-            when date_trunc('month', bm.contract_completion_date) = dateadd(month, -1, bm.analyzed_month)
+            when date_trunc('month', bm.contract_completion_date) = dateadd(month, +1, bm.analyzed_month)
                  and (bm.termination_type = 'NORMAL'
                     or bm.termination_type is null) then 'Future Termination'
-             when date_trunc('month', bm.contract_completion_date) = dateadd(month, +1, bm.analyzed_month)
+             when date_trunc('month', bm.contract_completion_date) < bm.analyzed_month
                  and bm.termination_type = 'RESIGNATION' then 'Prior Resignation'
-            when date_trunc('month', bm.contract_completion_date) = dateadd(month, +1, bm.analyzed_month)
+            when date_trunc('month', bm.contract_completion_date) < bm.analyzed_month
                  and (bm.termination_type = 'NORMAL'
                     or bm.termination_type is null) then 'Prior Termination'
             when date_trunc('month', bm.contract_effective_date) < bm.analyzed_month
                  and date_trunc('month', ifnull(bm.contract_completion_date, '9999-12-01')) > bm.analyzed_month then 'Effective'
             when date_trunc('month', greatest(bm.contract_creation_date, bm.contract_effective_date)) = bm.analyzed_month then 'New'
-            when date_trunc('month', bm.contract_completion_date) <= bm.analyzed_month
+            when date_trunc('month', bm.contract_completion_date) = bm.analyzed_month
                  and bm.termination_type = 'RESIGNATION' then 'Resigned'
             when date_trunc('month', bm.contract_completion_date) <= bm.analyzed_month
                  and (bm.termination_type = 'NORMAL'
