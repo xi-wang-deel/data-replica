@@ -9,13 +9,13 @@
 with withdrawals_revenues as (
     select
         transaction_id,
-        iff(revenue_stream_id = 25, revenue_local_currency, 0) as provider_fixed_revenue,
-        iff(revenue_stream_id = 25, revenue_usd, 0) as provider_fixed_revenue_usd,
+        sum(iff(revenue_stream_id = 25, revenue_local_currency, 0)) as provider_fixed_revenue,
+        sum(iff(revenue_stream_id = 25, revenue_usd, 0)) as provider_fixed_revenue_usd,
         sum(revenue_local_currency) as revenue_in_local_currency,
         sum(revenue_usd) as revenue_in_usd
     from {{ ref('transactional_revenue') }}
     where revenue_category = 'Fintech withdrawal'
-    group by 1, 2, 3
+    group by 1
 ),
 
 cte_to_exclude_deel_contractors as (
@@ -107,8 +107,8 @@ select
     end as tms_conversion_live_rate,
     t.fee as tms_provider_fixed_fee,
     t.fee * (t.usd_amount / t.amount) as tms_provider_fixed_fee_usd,
-    ifnull(t.provider_tax_fee, 1) as tms_provider_tax_fee,
-    iff(t.provider_tax_fee_currency = 'USD', tms_provider_tax_fee, t.provider_tax_fee / nullif(tms_conversion_live_rate, 0)) as tms_provider_tax_fee_usd,
+    ifnull(t.provider_tax_fee, 0) as tms_provider_tax_fee,
+    iff(t.provider_tax_fee_currency = 'USD', tms_provider_tax_fee, tms_provider_tax_fee / nullif(tms_conversion_live_rate, 0)) as tms_provider_tax_fee_usd,
     iff(t.attachment_counter_party_currency = t.currency, false, true) as is_provider_running_fx_conversion,
     iff(t.financial_account_id = 94 and t.attachment_counter_party_currency != t.currency, t.attachment_counter_party_amount * (1 / nullif(t.provider_fx_rate, 0) - 1 / nullif(t.provider_official_fx_rate, 0)), 0) as provider_fx_spread_fee,
     iff(t.financial_account_id = 94 and t.attachment_counter_party_currency != t.currency, t.attachment_counter_party_amount * (1 / nullif(t.provider_official_fx_rate, 0) - 1 / nullif(tms_conversion_live_rate, 0)), 0) as provider_fx_fee_diff_live_rate,
