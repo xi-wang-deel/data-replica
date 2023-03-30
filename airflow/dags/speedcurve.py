@@ -5,7 +5,7 @@ from datetime import datetime
 from airflow import AirflowException
 from airflow.models import Variable, SkipMixin
 from airflow.models.baseoperator import BaseOperator
-from snowflake_utils import get_table_column_names, get_last_updated_at
+from snowflake_utils import get_table_column_names, get_last_updated_at, add_column
 from aws_utils import S3Interface, aws_secret, prep_copy_file
 from airflow_utils import make_request, write_dict_csv
 
@@ -14,19 +14,18 @@ class SpeedCurveApiOperator(BaseOperator, SkipMixin):
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
         self.base_url = "https://api.speedcurve.com/v1/urls/{url_id}?days={days}"
+        self.db = os.getenv("SNOWFLAKE_RAW_DB")
+        self.schema = "api"
         self.table_name = "speedcurve"
         self.existing_columns = get_table_column_names(
-            os.getenv("SNOWFLAKE_RAW_DB"), "api", self.table_name
+            self.db, self.schema, self.table_name
         )
         self.missing_columns = []
         self.URL_IDS = Variable.get("speedcurve_urls").split(",")
         self.API_TOKEN = aws_secret("SPEEDCURVE_AUTH_HEADER")
 
     def _get_data(self):
-        logging.info(f"API TOKEN: {self.API_TOKEN}")
-        last_date = get_last_updated_at(
-            os.getenv("SNOWFLAKE_RAW_DB"), "api", self.table_name, "day"
-        )
+        last_date = get_last_updated_at(self.db, self.schema, self.table_name, "day")
         if last_date is None:
             days = 365
         else:
@@ -55,14 +54,6 @@ class SpeedCurveApiOperator(BaseOperator, SkipMixin):
         csv_files = [write_dict_csv("speedcurve_delta.csv", data)]
         logging.info(csv_files)
         s3 = S3Interface()
-        [
-            logging.warning(
-                "******** Ignoring this list of new columns from table raw_api_data: ********\n{}".format(
-                    "\n".join(missing)
-                )
-            )
-            for missing in self.missing_columns
-        ]
         return prep_copy_file(s3, csv_files, "speedcurve", do_truncate=False)
 
     def _transform(self, data: json):
@@ -81,6 +72,16 @@ class SpeedCurveApiOperator(BaseOperator, SkipMixin):
         self.missing_columns = [
             col for col in csv_headers if col.upper() not in self.existing_columns
         ]
+
+        if self.missing_columns:
+            logging.warning(
+                f"\n******** The following columns don't exist in "
+                f"{self.db}.{self.schema}.{self.table_name}: ********\n"
+                + "\n".join(self.missing_columns)
+            )
+
+            for column_name in self.missing_columns:
+                add_column(self.db, self.schema, self.table_name, column_name)
         return {"headers": csv_headers, "rows": final_data}
 
     def execute(self, context: dict):

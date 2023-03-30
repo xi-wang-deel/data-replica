@@ -8,20 +8,19 @@ from snowflake_utils import snowflake_connection
 from slack_utils import slack_alert
 from speedcurve import SpeedCurveApiOperator
 
-RAW_DB = os.getenv("SNOWFLAKE_RAW_DB")
-
 
 def load_delta_table(ti):
     """loads data to speedcurve_delta"""
+    raw_db = os.getenv("SNOWFLAKE_RAW_DB", "RAW")
     create_table = f"""
-        create or replace table {RAW_DB}.api.speedcurve_delta
+        create or replace table {raw_db}.api.speedcurve_delta
         as
         select *
-        from {RAW_DB}.api.speedcurve
+        from {raw_db}.api.speedcurve
         where 1=2;
     """
     copy_query = ti.xcom_pull(task_ids="get_api_data", key="return_value")
-    logging.info(f"Loading data into {RAW_DB}.API.SPEEDCURVE_DELTA...")
+    logging.info(f"Loading data into {raw_db}.API.SPEEDCURVE_DELTA...")
 
     with snowflake_connection() as conn:
         cursor = conn.cursor()
@@ -32,13 +31,14 @@ def load_delta_table(ti):
 
 
 def insert_into_snowflake():
+    raw_db = os.getenv("SNOWFLAKE_RAW_DB", "RAW")
     merge_sql = f"""
-        insert into {RAW_DB}.API.SPEEDCURVE
+        insert into {raw_db}.API.SPEEDCURVE
         select d.* exclude(_audit_created_date, _audit_created_by),
                current_timestamp() as _audit_created_date,
                'AIRFLOW' as _audit_created_by
-        from {RAW_DB}.API.SPEEDCURVE_DELTA as d
-            left join {RAW_DB}.API.SPEEDCURVE as h
+        from {raw_db}.API.SPEEDCURVE_DELTA as d
+            left join {raw_db}.API.SPEEDCURVE as h
                 on d.test_id = h.test_id
         where h.test_id is null;
     """
