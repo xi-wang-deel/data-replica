@@ -4,12 +4,12 @@
   }) }}
 
 select
-    iff(contains(date, '/'), date_from_parts(split_part(date,'/',3), split_part(date,'/',2), split_part(date,'/',1)),
-                                date_from_parts(split_part(date,'-',1), split_part(date,'-',2), split_part(date,'-',3))) as day,
-    case when message = 'HR Professionals HK' then 'Hong Kong'
-         when message = 'HR Professionals SG' then 'Singapore'
-         when message = 'HR Professionals AU' then 'Australia'
-         when message = 'HR Professionals NZ' then 'New Zealand'
+    iff(contains(date, '/'), date_from_parts(split_part(date, '/', 3), split_part(date, '/', 2), split_part(date, '/', 1)),
+                                date_from_parts(split_part(date, '-', 1), split_part(date, '-', 2), split_part(date, '-', 3))) as day,
+    case when message ilike '%HK' then 'Hong Kong'
+         when message ilike '%SG' then 'Singapore'
+         when message ilike '%AU' then 'Australia'
+         when message ilike '%NZ' then 'New Zealand'
          else 'not-available'
     end as country,
     0::varchar(256) as campaign_id,
