@@ -20,7 +20,8 @@ class VitallyOpperator(BaseOperator):
         self.missing_cols: Dict[str, set] = {}
         [
             self._fetch_records(endpoint)
-            for endpoint in ["conversations", "tasks", "accounts", "notes", "users"]
+            # for endpoint in ["conversations", "tasks", "accounts", "notes", "users"]
+            for endpoint in ["conversations", "tasks", "accounts", "notes"]
         ]
 
         [
