@@ -92,6 +92,19 @@ view: eor_monthly_checks {
       sql: ${TABLE}."PAYMENT_CYCLE_END" ;;
   }
 
+    dimension_group: exclusivity_end {
+      type: time
+      group_label: "Contract Info"
+      timeframes: [
+        date,
+        week,
+        month,
+        quarter,
+        year
+      ]
+      sql: ${TABLE}."EXCLUSIVITY_END" ;;
+    }
+
     dimension: contract_id {
       type: string
       group_label: "Contract Info"
@@ -140,6 +153,18 @@ view: eor_monthly_checks {
       sql: ${TABLE}."CURRENCY" ;;
     }
 
+    dimension: invoice_fx_rate {
+      type: string
+      group_label: "Invoice Info"
+      sql: ${TABLE}."INVOICE_FX_RATE" ;;
+    }
+
+    dimension: invoice_description {
+      type: string
+      group_label: "Invoice Info"
+      sql: ${TABLE}."INVOICE_DESCRIPTION" ;;
+    }
+
     dimension: organization_name {
       type: string
       group_label: "Contract Info"
@@ -164,10 +189,16 @@ view: eor_monthly_checks {
       sql: ${TABLE}."MANAGEMENT_FEE_CHECK" ;;
     }
 
-    dimension: FX_check {
+    dimension: payment_FX_check {
       type: string
       group_label: "Checks"
-      sql: ${TABLE}."FX_CHECK" ;;
+      sql: ${TABLE}."PAYMENT_FX_CHECK" ;;
+    }
+
+    dimension: invoice_FX_check {
+      type: string
+      group_label: "Checks"
+      sql: ${TABLE}."INVOICE_FX_CHECK" ;;
     }
 
     dimension: contract_category {
@@ -176,11 +207,18 @@ view: eor_monthly_checks {
       sql: ${TABLE}."CONTRACT_CATEGORY" ;;
     }
 
-    measure: management_fee_USD {
+    measure: payment_management_fee_USD {
       type: sum
       group_label: "Amounts"
       value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
-      sql: ${TABLE}."MANAGEMENT_FEE_USD" ;;
+      sql: ${TABLE}."PAYMENT_MANAGEMENT_FEE_USD" ;;
+    }
+
+    measure: invoice_management_fee_USD {
+      type: sum
+      group_label: "Amounts"
+      value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+      sql: ${TABLE}."INVOICE_MANAGEMENT_FEE_USD" ;;
     }
 
     measure: original_management_fee {
