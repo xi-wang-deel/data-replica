@@ -60,6 +60,7 @@ lead_contact as (
         a.organization_id,
         coalesce(c.hubspot_id, l.hubspot_id) as hubspot_id,
         coalesce(c.owner_id, l.owner_id) as owner_id,
+        coalesce(c.heap_id, l.heap_id) as heap_id,
 
         -- Lead / Contact Info
         coalesce(c.email, l.email) as email,
@@ -147,8 +148,8 @@ lead_contact as (
 select
     {{ dbt_utils.surrogate_key(['contact_id', 'lead_id']) }} as prospect_id,
     *,
-    least(coalesce(lead_created_at::timestamp, current_timestamp),
-          coalesce(contact_created_at::timestamp, current_timestamp)
+    least(coalesce(cast(lead_created_at as timestamp), current_timestamp),
+          coalesce(cast(contact_created_at as timestamp), current_timestamp)
           ) as prospect_created_at,
     case when lead_source like 'Inbound%' then 'Inbound'
         when lead_source like 'Outbound%' then 'Outbound'

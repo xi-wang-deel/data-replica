@@ -10,6 +10,7 @@ select
     id as contact_id,
     hubspot_id_c as hubspot_id,
     owner_id,
+    heap_id_c as heap_id,
 
     -- Strings
     name,
