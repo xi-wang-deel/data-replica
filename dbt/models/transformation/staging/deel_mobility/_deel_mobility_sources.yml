@@ -21,6 +21,8 @@ sources:
           identifier: visas
         - name: visa_applicants
           identifier: visa_applicants
+        - name: visa_applicant_documents
+          identifier: visa_applicant_documents
         - name: visa_applications
           identifier: visa_applications
         - name: visa_immigration_assessments

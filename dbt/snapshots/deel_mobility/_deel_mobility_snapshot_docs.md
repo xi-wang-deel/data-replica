@@ -148,3 +148,44 @@ Timestamp when visa immigration assessment was created
 {% docs deel_mobility_visa_immigration_assessments__updated_at %}
 Timestamp when visa immigration assessment was updated
 {% enddocs %}
+
+
+{% docs deel_mobility_visa_applicant_documents__id %}
+Document id
+{% enddocs %}
+
+{% docs deel_mobility_visa_applicant_documents__applicant_id %}
+Applicant id who uploaded the document
+{% enddocs %}
+
+{% docs deel_mobility_visa_applicant_documents__visa_type_id %}
+Visa type of the document, a foreign key to the visa type model
+{% enddocs %}
+
+{% docs deel_mobility_visa_applicant_documents__requirement_id %}
+Requirement id for which document is needed
+{% enddocs %}
+
+{% docs deel_mobility_visa_applicant_documents__contractor_file_id %}
+Contractor file id, external key to the deel "ContractorFiles"
+{% enddocs %}
+
+{% docs deel_mobility_visa_applicant_documents__status %}
+Document status
+{% enddocs %}
+
+{% docs deel_mobility_visa_applicant_documents__expiration_date %}
+Document expiration date
+{% enddocs %}
+
+{% docs deel_mobility_visa_applicant_documents__note %}
+Note for the applicant document
+{% enddocs %}
+
+{% docs deel_mobility_visa_applicant_documents__created_at %}
+Timestamp when visa applicant document was created
+{% enddocs %}
+
+{% docs deel_mobility_visa_applicant_documents__updated_at %}
+Timestamp when visa applicant document was updated
+{% enddocs %}

@@ -1,0 +1,55 @@
+version: 2
+
+snapshots:
+  - name: deel_mobility__visa_applicant_documents_snapshot
+    description: |
+      Data Owner: Elijah Evans
+
+      DEV Owner: Mobility Product Team (Mikita, Eng Lead)
+
+      This snapshot is for tracking historical logs from our deel_mobility.visa_applicant_documents data source in PostgreSQL.
+
+    columns:
+      - name: id
+        description: |
+          {{ doc("deel_mobility_visa_applicant_documents__id") }}
+        tests:
+          - unique:
+              where: "dbt_valid_to is null"
+          - not_null
+
+      - name: applicant_id
+        description: |
+          {{ doc("deel_mobility_visa_applicant_documents__applicant_id") }}
+
+      - name: visa_type_id
+        description: |
+          {{ doc("deel_mobility_visa_applicant_documents__visa_type_id") }}
+
+      - name: requirement_id
+        description: |
+          {{ doc("deel_mobility_visa_applicant_documents__requirement_id") }}
+
+      - name: contractor_file_id
+        description: |
+          {{ doc("deel_mobility_visa_applicant_documents__contractor_file_id") }}
+
+      - name: status
+        description: |
+          {{ doc("deel_mobility_visa_applicant_documents__status") }}
+
+      - name: expiration_date
+        description: |
+          {{ doc("deel_mobility_visa_applicant_documents__expiration_date") }}
+
+      - name: note
+        description: |
+          {{ doc("deel_mobility_visa_applicant_documents__note") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_mobility_visa_applicant_documents__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_mobility_visa_applicant_documents__updated_at") }}
