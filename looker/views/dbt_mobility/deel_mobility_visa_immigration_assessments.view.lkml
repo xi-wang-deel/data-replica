@@ -97,8 +97,34 @@ view: deel_mobility_visa_immigration_assessments {
     sql: ${TABLE}."UPDATED_AT" ;;
   }
 
+  dimension: hours_to_process_via {
+    type: number
+    value_format: "0.##"
+    sql: ${TABLE}."HOURS_TO_PROCESS_VIA" ;;
+  }
+
+  dimension: via_decision_date {
+    type: number
+    sql: ${TABLE}."VIA_DECISION_DATE" ;;
+  }
+
+############### MEASURES #########################
+
   measure: count {
     type: count
-    drill_fields: [id, company_name, applicant_full_name]
+    drill_fields: [via_drill*]
   }
+
+  measure: avg_hours_to_process_via {
+    type: average
+    value_format: "0.##"
+    sql: ${hours_to_process_via} ;;
+    drill_fields: [via_drill*]
+  }
+
+############### SETS #########################
+
+set: via_drill {
+  fields: [id, company_name, applicant_full_name, status, hours_to_process_via, via_decision_date ]
+}
 }
