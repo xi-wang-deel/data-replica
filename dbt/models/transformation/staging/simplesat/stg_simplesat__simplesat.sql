@@ -51,17 +51,17 @@ select
     iff(rating = '', null, rating)::number as rating,
 
     -- Booleans
-    is_primary::boolean as is_primary,
+    iff(is_primary = '', null, is_primary)::boolean as is_primary,
     -- Dates
 
     -- Timestamps
-    created::timestamp_ntz as created,
-    question_modified::timestamp_ntz as question_modified,
-    survey_modified::timestamp_ntz as survey_modified,
-    modified::timestamp_ntz as modified,
-    follow_up_answer_modified::timestamp_ntz as follow_up_answer_modified,
-    follow_up_answer_question_modified::timestamp_ntz as follow_up_answer_question_modified,
-    customer_modified::timestamp_ntz as customer_modified
+    iff(created = '', null, created)::timestamp_ntz as created,
+    iff(question_modified = '', null, question_modified)::timestamp_ntz as question_modified,
+    iff(survey_modified = '', null, survey_modified)::timestamp_ntz as survey_modified,
+    iff(modified = '', null, modified)::timestamp_ntz as modified,
+    iff(follow_up_answer_modified = '', null, follow_up_answer_modified)::timestamp_ntz as follow_up_answer_modified,
+    iff(follow_up_answer_question_modified = '', null, follow_up_answer_question_modified)::timestamp_ntz as follow_up_answer_question_modified,
+    iff(customer_modified = '', null, customer_modified)::timestamp_ntz as customer_modified
 
     -- Variants
 
