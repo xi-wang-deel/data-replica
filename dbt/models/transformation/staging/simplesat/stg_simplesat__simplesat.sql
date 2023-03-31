@@ -48,7 +48,7 @@ select
     comment,
 
     -- Numerics
-    rating::number as rating,
+    iff(rating = '', null, rating)::number as rating,
 
     -- Booleans
     is_primary::boolean as is_primary,
