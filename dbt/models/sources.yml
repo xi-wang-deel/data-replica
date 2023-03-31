@@ -39,6 +39,7 @@ sources:
       - name: vitally_api_notes_archived
       - name: vitally_api_tasks_archived
       - name: openreplay_api_assist_sessions
+      - name: speedcurve
 
   - name: data_dog
     database: RAW
