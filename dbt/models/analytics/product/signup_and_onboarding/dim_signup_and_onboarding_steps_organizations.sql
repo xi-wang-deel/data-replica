@@ -92,7 +92,7 @@ select
     fa.minutes_spent_at_each_step,
     fa.funnel_steps_number,
     fa.signup_or_onboarding_step,
-    sum(ifnull(fa.minutes_spent_at_each_step,0)) over (partition by organization_id ) as total_time_spent_on_all_steps,
+    sum(ifnull(fa.minutes_spent_at_each_step,0)) over (partition by organization_id) as total_time_spent_on_all_steps,
     fa.groups_minutes_spent_on_each_step,
     fa.groups_minutes_spent_on_each_step_number
 from final_aggregations fa

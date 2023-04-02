@@ -708,3 +708,9 @@ explore: fact_heap_events {
     sql_on: ${fact_heap_events.parameter_contract_id} = ${fact_contracts.contract_id} ;;
   }
 }
+
+explore: total_products_per_organization{
+  description: "This explore shows the total products per organization comulatively.
+  If an organization uses a product, e.g. EOR contracts, then this product will be counted in all other months following the creation of the product.
+  The data shown is for Total products, not for active ones."
+}
