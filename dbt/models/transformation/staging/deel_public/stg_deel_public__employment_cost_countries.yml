@@ -1,0 +1,43 @@
+version: 2
+
+models:
+
+  - name: stg_deel_public__employment_cost_countries
+    description: |
+      Data Owner: Charlie Verrell
+
+      DEV Owner: EOR
+
+      This model is for storing which countries have certain functionality (e.g automated quote requests) in the eor quote request flow
+
+    columns:
+      - name: country_id
+        description: |
+          {{ doc("stg_deel_public__employement_cost_countries__country_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: country_code
+        description: |
+          {{ doc("stg_deel_public__employement_cost_countries__country_code") }}
+
+      - name: supports_automatic_quote_generation
+        description: |
+          {{ doc("stg_deel_public__employement_cost_countries__supports_automatic_quote_generation") }}
+
+      - name: additional_data
+        description: |
+          {{ doc("stg_deel_public__employement_cost_countries__additional_data") }}
+
+      - name: is_published
+        description: |
+          {{ doc("stg_deel_public__employement_cost_countries__is_published") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__employement_cost_countries__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__employement_cost_countries__updated_at") }}

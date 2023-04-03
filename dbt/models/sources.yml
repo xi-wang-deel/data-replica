@@ -341,6 +341,7 @@ sources:
       - name: eoraddons
       - name: shield_deposit_refunds
       - name: shielded_contract_refund_methods
+      - name: employment_cost_countries
 
   - name: google_sheets
     database: RAW

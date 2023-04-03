@@ -121,6 +121,16 @@ where i.deleted_at is null
     and i.type = 'PAYMENT'
 group by 1
 having ct > 0
+),
+
+employee_cost_country as (
+    select
+
+        country_id,
+        country_code,
+        supports_automatic_quote_generation
+    from {{ ref('stg_deel_public__employment_cost_countries') }} 
+    where is_published = true --enforces uniqueness
 )
 
 select
@@ -169,6 +179,7 @@ select
     es.end_date,
     ec.exclusivity_end,
     ec.employment_country,
+    ecc.supports_automatic_quote_generation,
     ec.country_data_version_id,
     case
         when ec.employment_country in ('US', 'CA') then coalesce(ec.employment_state, emp.company_data['personal']['province']::varchar, emp.company_data['province']::varchar, emp.company_data['state']::varchar, emp.company_data['personal']['state']::varchar)
@@ -300,3 +311,5 @@ from
         on efp.eor_contract_id = ec.eor_contract_id
     left join severance_accruals sa
         on sa.eor_contract_id = ec.eor_contract_id
+    left join employee_cost_country ecc
+        on ecc.country_code = ec.employment_country

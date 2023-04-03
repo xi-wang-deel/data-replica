@@ -393,7 +393,18 @@ has_invoices_w_mobility_mgmt_fee as (
     from
         {{ ref('fact_eor_revenues') }}
     where mobility_management_fee_usd > '0'
+),
+
+contract_action_events AS (
+    select 
+
+        contract_id,
+        min(case when event_action = 'CONTRACTOR_SIGN' then created_at end) AS quote_sent_to_client_at
+    from
+        {{ ref('int_contract_action_events') }}
+    group by 1   
 )
+
 
 select
     ec.eor_contract_id, 
@@ -408,12 +419,14 @@ select
     ec.eor_contract_updated_at,
     ec.quote_requested_at,
     ec.quote_responded_at,
+    cae.quote_sent_to_client_at,
     ec.start_date,  -- ec.start_date subset of es.start_date
     ec.late_start_date,
     coalesce(ec.late_start_date,ec.start_date) as actual_start_date,
     ec.end_date,
     ec.exclusivity_end,
     ec.employment_country,
+    coalesce(ec.supports_automatic_quote_generation, false) as supports_automatic_quote_generation,
     ec.country_data_version_id,
     ec.employment_state,
     ec.sow_effective_date,
@@ -632,3 +645,5 @@ from
         on himr.contract_id = ec.contract_id
     left join has_invoices_w_mobility_mgmt_fee himmf
         on himmf.contract_id = ec.contract_id
+    left join contract_action_events cae
+        on cae.contract_id = ec.contract_id
