@@ -211,6 +211,27 @@ view: vitally_objects {
     sql: ${TABLE}."ONBOARDING_STATUS" ;;
   }
 
+  dimension: is_onboarding_abandoned {
+    group_label: "Onboarding Dimensions"
+    description: "Boolean field pulled from the custom vitally.custom.onboardingAbandonment field in vitally"
+    type: yesno
+    sql: ${TABLE}."IS_ONBOARDING_ABANDONED" ;;
+  }
+
+  dimension: is_onboarding_abandonment_addressable {
+    group_label: "Onboarding Dimensions"
+    description: "Boolean field pulled from the custom vitally.custom.onboardingAbandonmentAddressable field in vitally"
+    type: yesno
+    sql: ${TABLE}."IS_ONBOARDING_ABANDONMENT_ADDRESSABLE" ;;
+  }
+
+  dimension: onboarding_abandonment_date {
+    group_label: "Onboarding Dimensions"
+    description: "Date input pulled from the vitally.custom.onboardingAbandonmentDate field in Vitally"
+    type: date
+    sql: ${TABLE}."ONBOARDING_ABANDONMENT_DATE" ;;
+  }
+
   dimension: has_csm_received_in_last_30d {
     group_label: "Organization Dimensions"
     description: "TRUE if last_csm_message_received_at is within the last 30 days"

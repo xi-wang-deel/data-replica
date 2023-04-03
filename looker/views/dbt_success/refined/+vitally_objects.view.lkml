@@ -25,6 +25,43 @@ view: +vitally_objects {
     sql: ${onboarding_status} in ('Onboarding Complete', 'Onboarding Complete - Never Paid', 'Self Onboarding - Never Paid', 'Self Onboarding Complete') ;;
   }
 
+  measure: count_unique_orgs_onboarding_abandoned {
+    group_label: "Onboarding Measures"
+    description: "Count of unique organizations where is_onboarding_abandoned equals TRUE."
+    type: count_distinct
+    filters: [is_current_assignment: "Yes", is_onboarding_abandoned: "Yes"]
+    sql: ${organization_id} ;;
+    drill_fields: [organization_id, organization.company_name, assignee_name, assignee_email, is_onboarding_abandoned, is_onboarding_abandonment_addressable, onboarding_abandonment_date]
+  }
+
+  measure: count_unique_orgs_onboarding_abandonment_addressable{
+    group_label: "Onboarding Measures"
+    description: "Count of unique organizations where is_onboarding_abandonment_addressable equals TRUE."
+    type: count_distinct
+    filters: [is_current_assignment: "Yes", is_onboarding_abandonment_addressable: "Yes"]
+    sql: ${organization_id} ;;
+    drill_fields: [organization_id, organization.company_name, assignee_name, assignee_email, is_onboarding_abandoned, is_onboarding_abandonment_addressable, onboarding_abandonment_date]
+  }
+
+  measure: pct_orgs_onboarding_abandonment_addressable {
+    group_label: "Onboarding Measures"
+    description: "Percent of organizations that had addressable onboarding abandonment, out of all abandoned onboarding.."
+    type: number
+    value_format_name: percent_0
+    sql:  (${count_unique_orgs_onboarding_abandonment_addressable}) / nullif(${count_unique_orgs_onboarding_abandoned}, 0) ;;
+    link: {label: "Pct Onboarding Abandonment Addressable by CSM"      url: "{{ drill_pct_orgs_onboarding_abandonment_addressable._link }}&sorts=vitally_objects.pct_orgs_onboarding_complete_under_10d+desc"}
+    link: {label: "Organization Details"      url: "{{ count_unique_orgs_onboarding_abandoned._link }}&sorts=vitally_objects.assignee_name+asc"}
+  }
+
+  measure: drill_pct_orgs_onboarding_abandonment_addressable {
+    drill_fields: [assignee_name, assignee_email, count_unique_orgs_onboarding_abandoned, count_unique_orgs_onboarding_abandonment_addressable, pct_orgs_onboarding_abandonment_addressable]
+    hidden:yes
+    type: sum
+    filters: [is_current_assignment: "Yes", is_onboarding_abandoned: "Yes"]
+    sql: 1 ;;
+  }
+
+
   measure: sum_initial_mrr {
     group_label: "Onboarding Measures"
     description: "Sum of initial MRR value pulled from Salesforce sfdc.Initial_MRR__c field"
