@@ -232,15 +232,55 @@ Identifier for the payment intent for the tax service billing
 
 {% docs sorted_public__ticket_id %}
 Identifier for the ticket associated with the tax service billing
+{% enddocs %}
+
+{% docs sorted_public__platform_fee_total %}
+Total platform fee
 {% enddocs %} 
 
 {% docs sorted_public__platform_fee_total_currency %}
 Currency of the total platform fee
+{% enddocs %}
+
+{% docs conversion_rate_platform_fee_total %}
+Conversion rate to USD of the total platform fee
+{% enddocs %}
+
+{% docs platform_fee_total_usd %}
+Total platform fee in USD
+{% enddocs %}
+
+{% docs sorted_public__platform_fee_net %}
+Net platform fee
 {% enddocs %} 
 
 {% docs sorted_public__platform_fee_net_currency %}
 Currency of the net platform fee
+{% enddocs %}
+
+{% docs conversion_rate_platform_fee_net %}
+Conversion rate to USD of the net platform fee
+{% enddocs %}
+
+{% docs platform_fee_net_usd %}
+Net platform fee in USD
+{% enddocs %}
+
+{% docs sorted_public__total_net_amount %}
+Total net amount for the tax service
 {% enddocs %} 
+
+{% docs sorted_public__total_net_amount_currency %}
+Currency of the total net amount
+{% enddocs %}
+
+{% docs conversion_rate_total_net_amount %}
+Conversion rate to USD of the total net amount
+{% enddocs %}
+
+{% docs total_net_amount_usd %}
+Total net amount for the tax service in USD
+{% enddocs %}
 
 {% docs sorted_public__service_type %}
 Type of tax service
@@ -248,11 +288,7 @@ Type of tax service
 
 {% docs sorted_public__state %}
 State of the tax service billing
-{% enddocs %} 
-
-{% docs sorted_public__total_net_amount_currency %}
-Currency of the total net amount
-{% enddocs %} 
+{% enddocs %}
 
 {% docs sorted_public__invoice_number %}
 Invoice number for the tax service billing
@@ -268,19 +304,7 @@ Reason for the tax service billing
 
 {% docs sorted_public__billing_country_code %}
 Country code
-{% enddocs %} 
-
-{% docs sorted_public__platform_fee_total %}
-Total platform fee
-{% enddocs %} 
-
-{% docs sorted_public__platform_fee_net %}
-Net platform fee
-{% enddocs %} 
-
-{% docs sorted_public__total_net_amount %}
-Total net amount for the tax service
-{% enddocs %} 
+{% enddocs %}
 
 {% docs sorted_public__has_failed_attempt %}
 Flag indicating whether there was a failed attempt to process the tax service billing

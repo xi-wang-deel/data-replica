@@ -175,8 +175,62 @@ view: sorted_tax_service_billing {
     sql: CAST(${TABLE}."UPDATED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
+  dimension: conversion_rate_platform_fee_total {
+    type: number
+    sql: ${TABLE}."CONVERSION_RATE_PLATFORM_FEE_TOTAL" ;;
+  }
+
+  dimension: platform_fee_total_usd {
+    type: number
+    sql: ${TABLE}."PLATFORM_FEE_TOTAL_USD" ;;
+  }
+
+  dimension: conversion_rate_platform_fee_net {
+    type: number
+    sql: ${TABLE}."CONVERSION_RATE_PLATFORM_FEE_NET" ;;
+  }
+
+  dimension: platform_fee_net_usd {
+    type: number
+    sql: ${TABLE}."PLATFORM_FEE_NET_USD" ;;
+  }
+
+  dimension: conversion_rate_total_net_amount {
+    type: number
+    sql: ${TABLE}."CONVERSION_RATE_TOTAL_NET_AMOUNT" ;;
+  }
+
+  dimension: total_net_amount_usd {
+    type: number
+    sql: ${TABLE}."TOTAL_NET_AMOUNT_USD" ;;
+  }
+
+##### MEASURES #####
+
   measure: count {
+    label: "Count Distinct Tax Service Billings"
     type: count
-    drill_fields: []
+    drill_fields: [tax_service_billing_id, state, total_net_amount, total_net_amount_currency, platform_fee_net, platform_fee_net_currency, platform_fee_total, platform_fee_total_currency]
+  }
+
+  measure: sum_platform_fee_total_usd {
+    type: sum
+    sql: ${platform_fee_total_usd} ;;
+    value_format_name: usd
+    drill_fields: [tax_service_billing_id, state, platform_fee_total, platform_fee_total_currency, conversion_rate_platform_fee_total, platform_fee_total_usd]
+  }
+
+  measure: sum_platform_fee_net_usd {
+    type: sum
+    sql: ${platform_fee_net_usd} ;;
+    value_format_name: usd
+    drill_fields: [tax_service_billing_id, state, platform_fee_net, platform_fee_net_currency, conversion_rate_platform_fee_net, platform_fee_net_usd]
+  }
+
+  measure: sum_total_net_amount_usd {
+    type: sum
+    sql: ${total_net_amount_usd} ;;
+    value_format_name: usd
+    drill_fields: [tax_service_billing_id, state, total_net_amount, total_net_amount_currency, conversion_rate_total_net_amount, total_net_amount_usd]
   }
 }

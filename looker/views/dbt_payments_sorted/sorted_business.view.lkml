@@ -35,6 +35,7 @@ view: sorted_business {
 
   dimension: country_code {
     type: string
+    map_layer_name: countries
     sql: ${TABLE}."COUNTRY_CODE" ;;
   }
 
@@ -227,6 +228,7 @@ view: sorted_business {
   }
 
   measure: count {
+    label: "Count Distinct Businesses"
     type: count
     drill_fields: [company_name, name]
   }

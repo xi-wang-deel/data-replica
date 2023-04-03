@@ -11,7 +11,8 @@ include: "../views/dbt_payments_sorted/*.view.lkml"
 ################
 
 explore: sorted_subscription_history {
-  label: "Sorted Subscriptions and Payments History"
+  group_label: "Sorted Stripe"
+  label: "Sorted Stripe Subscription History"
 
   join: sorted_subscription_item {
     from: sorted_subscription_item
@@ -47,14 +48,17 @@ explore: sorted_subscription_history {
 }
 
 explore: sorted_activity_history {
-  label: "Sorted Activity History"
+  group_label: "Sorted Stripe"
+  label: "Sorted Stripe Activity"
 }
 
 explore: de_sorted_activity {
+  group_label: "Sorted Public"
   label: "DE Sorted Activity"
 }
 
 explore: sorted_tax_service_billing {
+  group_label: "Sorted Public"
   label: "Sorted Tax Service Billing"
 
   join: sorted_business {

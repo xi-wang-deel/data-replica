@@ -1,4 +1,5 @@
 view: sorted_subscription_history {
+  view_label: "Sorted Stripe Subscription History"
   sql_table_name: "DBT_STRIPE_SORTED"."SORTED_SUBSCRIPTION_HISTORY"
   ;;
 

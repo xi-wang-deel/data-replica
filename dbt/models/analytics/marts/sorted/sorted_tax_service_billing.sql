@@ -31,8 +31,14 @@ select
 
     -- Numerics
     tsb.platform_fee_total,
+    tsb.conversion_rate_platform_fee_total,
+    tsb.platform_fee_total_usd,
     tsb.platform_fee_net,
+    tsb.conversion_rate_platform_fee_net,
+    tsb.platform_fee_net_usd,
     tsb.total_net_amount,
+    tsb.conversion_rate_total_net_amount,
+    tsb.total_net_amount_usd,
 
     -- Booleans
     tsb.has_failed_attempt,
@@ -50,4 +56,4 @@ select
 
     -- Semi-structured data
 
-from {{ ref('stg_sorted_public__tax_service_billing') }} as tsb
+from {{ ref('int_sorted_public_tax_service_billing') }} as tsb

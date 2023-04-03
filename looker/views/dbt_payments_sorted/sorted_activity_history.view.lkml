@@ -1,4 +1,5 @@
 view: sorted_activity_history {
+  view_label: "Sorted Stripe Activity History"
   sql_table_name: "DBT_STRIPE_SORTED"."SORTED_ACTIVITY_HISTORY"
     ;;
 
