@@ -149,6 +149,14 @@ models:
         description: |
           {{ doc("stg_vitally_deel_accounts__is_organization_churned_vitally") }}
 
+      - name: is_onboarding_abandoned
+        description: |
+          {{ doc("stg_vitally_deel_accounts__is_onboarding_abandoned") }}
+
+      - name: is_onboarding_abandonment_addressable
+        description: |
+          {{ doc("stg_vitally_deel_accounts__is_onboarding_abandonment_addressable") }}          
+
       - name: trial_end_date
         description: |
           {{ doc("stg_vitally_deel_accounts__trial_end_date") }}
@@ -168,6 +176,10 @@ models:
       - name: onboarding_complete_date
         description: |
           {{ doc("stg_vitally_deel_accounts__onboarding_complete_date") }}
+
+      - name: onboarding_abandonment_date
+        description: |
+          {{ doc("stg_vitally_deel_accounts__onboarding_abandonment_date") }}
 
       - name: churned_at
         description: |

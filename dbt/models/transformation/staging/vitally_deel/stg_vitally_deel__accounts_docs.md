@@ -130,6 +130,14 @@ TRUE if last_csm_message_sent_at is within the last 30 days
 TRUE if last_csm_message_received_at is within the last 30 days
 {% enddocs %}
 
+{% docs stg_vitally_deel_accounts__is_onboarding_abandonment_addressable %}
+Boolean field pulled from the custom vitally.custom.onboardingAbandonmentAddressable field in vitally
+{% enddocs %}
+
+{% docs stg_vitally_deel_accounts__is_onboarding_abandoned %}
+Boolean field pulled from the custom vitally.custom.onboardingAbandonment field in vitally
+{% enddocs %}
+
 {% docs stg_vitally_deel_accounts__is_organization_churned_vitally %}
 TRUE if organization has a churned_at value present
 {% enddocs %}
@@ -152,6 +160,10 @@ Date input pulled from the vitally.custom.onboardingCompleteDate field in Vitall
 
 {% docs stg_vitally_deel_accounts__obm_assigned_date %}
 Date that the OBM was assigned to the account (cloned from the OBM Date Assigned field)
+{% enddocs %}
+
+{% docs stg_vitally_deel_accounts__onboarding_abandonment_date %}
+Date input pulled from the vitally.custom.onboardingAbandonmentDate field in Vitally
 {% enddocs %}
 
 {% docs stg_vitally_deel_accounts__churned_at %}

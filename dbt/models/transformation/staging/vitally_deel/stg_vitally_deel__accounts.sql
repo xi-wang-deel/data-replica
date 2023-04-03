@@ -48,6 +48,7 @@ select
     to_timestamp(traits['vitally.custom.targetFirstPaymentDate']::varchar)::date as pts_target_first_payment_date,
     to_timestamp(traits['vitally.custom.obmDateAssigned']::varchar)::date as obm_assigned_date,
     to_timestamp(traits['vitally.custom.onboardingCompleteDate']::varchar)::date as onboarding_complete_date,
+    to_timestamp(traits['vitally.custom.onboardingAbandonmentDate']::varchar)::date as onboarding_abandonment_date,
 
     -- Timestamps
     churned_at,
@@ -67,7 +68,8 @@ select
     last_csm_message_sent_at >= current_date() - interval '30 days' as has_csm_sent_in_last_30d,
     last_csm_message_received_at >= current_date() - interval '30 days' as has_csm_received_in_last_30d,
     churned_at is not null as is_organization_churned_vitally,
-
+    coalesce(traits['vitally.custom.onboardingAbandonment']::boolean, false) as is_onboarding_abandoned,
+    coalesce(traits['vitally.custom.onboardingAbandonmentAddressable']::boolean, false) as is_onboarding_abandonment_addressable,
 
     -- JSON
     key_roles,

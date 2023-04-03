@@ -43,6 +43,8 @@ select
     is_qbr_declined,
     is_organization_churned_vitally,
     is_current_assignment,
+    is_onboarding_abandoned,
+    is_onboarding_abandonment_addressable,
 
     -- Dates
     offboarding_date,
@@ -50,6 +52,7 @@ select
     completed_date,
     obm_assigned_date,
     onboarding_complete_date,
+    onboarding_abandonment_date,
 
 
     -- Timestamps

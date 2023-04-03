@@ -324,6 +324,14 @@ models:
       - name: is_current_assignment
         description: 'Returns TRUE where the assignee email value matches either the current CSM or OBM email. Using the SF_CSM_EMAIL and the sfdc.Onboarding_Manager_Account_Owner__r.Email field.'
 
+      - name: is_onboarding_abandoned
+        description: |
+          {{ doc("stg_vitally_deel_accounts__is_onboarding_abandoned") }}
+
+      - name: is_onboarding_abandonment_addressable
+        description: |
+          {{ doc("stg_vitally_deel_accounts__is_onboarding_abandonment_addressable") }}          
+
       - name: offboarding_date
         description: |
           {{ doc("stg_vitally_deel_notes__offboarding_date") }}
@@ -331,6 +339,10 @@ models:
       - name: onboarding_complete_date
         description: |
           {{ doc("stg_vitally_deel_accounts__onboarding_complete_date") }}
+
+      - name: onboarding_abandonment_date
+        description: |
+          {{ doc("stg_vitally_deel_accounts__onboarding_abandonment_date") }}
 
       - name: due_date
         description: |

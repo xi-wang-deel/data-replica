@@ -127,6 +127,8 @@ final as (
         vo.is_qbr_declined,
         vac.is_organization_churned_vitally,
         vo.is_current_assignment,
+        vac.is_onboarding_abandoned,
+        vac.is_onboarding_abandonment_addressable,
 
         -- Dates
         vo.offboarding_date,
@@ -134,6 +136,7 @@ final as (
         vo.completed_date,
         vac.obm_assigned_date,
         vac.onboarding_complete_date,
+        vac.onboarding_abandonment_date,
 
 
         -- Timestamps
