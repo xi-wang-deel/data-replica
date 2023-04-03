@@ -5,3 +5,7 @@ include: "../views/*/*.view.lkml"                # include all views in the view
 explore: fact_wiki_pageviews {
   hidden: yes
 }
+
+explore: fact_speedcurve {
+  hidden: yes
+}
