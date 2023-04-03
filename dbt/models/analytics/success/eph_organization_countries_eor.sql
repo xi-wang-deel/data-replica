@@ -16,11 +16,12 @@ with count_per_country as (
         and is_active_now = true
         and contract_type_group = 'eor'
     group by 1, 2
-    having contracts_active >= 5
 )
 
 select
     organization_id,
-    count(distinct country) as count_countries_five_eor
+    count(distinct iff(contracts_active >= 5, country, null)) as count_countries_five_eor,
+    count(distinct iff(contracts_active >= 3, country, null)) as count_countries_three_eor
 from count_per_country
+where contracts_active >= 3 -- min value needed for output
 group by 1

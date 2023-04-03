@@ -262,6 +262,7 @@ select
        cs.count_waiting_for_employee_sign_contracts,
 
        oec.count_countries_five_eor,
+       oec.count_countries_three_eor,
 
        -- INVOICES
        iro.min_eor_overdue_start as min_eor_outstanding_start,

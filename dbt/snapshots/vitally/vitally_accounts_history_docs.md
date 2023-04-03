@@ -253,6 +253,10 @@ Total number of contracts from Deel platform in status waiting_for_employee_sign
 Number of employment countries with 5 or more EOR contracts active.
 {% enddocs %}
 
+{% docs vitally_accounts_history__count_countries_three_eor %}
+Number of employment countries with 3 or more EOR contracts active.
+{% enddocs %}
+
 {% docs vitally_accounts_history__min_eor_outstanding_start %}
 Earliest due_date across current overdue invoices for EOR contacts.
 {% enddocs %}

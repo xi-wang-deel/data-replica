@@ -234,7 +234,11 @@ snapshots:
 
       - name: count_countries_five_eor
         description: |
-          {{ doc("vitally_accounts_history__count_countries_five_eor") }}        
+          {{ doc("vitally_accounts_history__count_countries_five_eor") }} 
+
+      - name: count_countries_three_eor
+        description: |
+          {{ doc("vitally_accounts_history__count_countries_three_eor") }}           
 
       - name: min_eor_outstanding_start
         description: |
