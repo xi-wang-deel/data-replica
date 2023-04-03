@@ -16,7 +16,8 @@ snapshots:
         description: |
           {{ doc("zendesk_support_deel_users__user_id") }}
         tests:
-          - unique
+          - unique:
+              where: "dbt_valid_to is null"
           - not_null
 
       - name: name
