@@ -74,7 +74,7 @@ models:
 
   - name: sorted_business
     description: |
-      Data Owner:
+      Data Owner: Niccolo Massei
       
       This model is for storing the Sorted business data.
 
@@ -88,7 +88,7 @@ models:
 
   - name: sorted_tax_service_billing
     description: |
-      Data Owner:
+      Data Owner: Niccolo Massei
       
       This model is for storing the Sorted tax service billings.
 
@@ -96,6 +96,20 @@ models:
       - name: tax_service_billing_id
         description: |
           {{ doc("sorted_public__tax_service_billing_id") }}
+        tests:
+          - unique
+          - not_null
+
+  - name: sorted_tax_registration
+    description: |
+      Data Owner: Niccolo Massei
+
+      This model is for storing the Sorted tax registration forms.
+
+    columns:
+      - name: tax_registration_id
+        description: |
+          {{ doc("sorted_public__tax_registration_id") }}
         tests:
           - unique
           - not_null

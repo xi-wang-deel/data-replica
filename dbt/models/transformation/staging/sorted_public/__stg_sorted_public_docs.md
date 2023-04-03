@@ -182,6 +182,10 @@ Unique identifier for the tax registration
 Unique identifier for the confirmation document for the tax registration
 {% enddocs %}
 
+{% docs sorted_public__tax_registration_country %}
+Country specified in the tax registration form
+{% enddocs %} 
+
 {% docs sorted_public__sent_with_sorted %}
 Flag indicating whether the tax registration was sent with Sorted
 {% enddocs %}
@@ -242,11 +246,11 @@ Total platform fee
 Currency of the total platform fee
 {% enddocs %}
 
-{% docs conversion_rate_platform_fee_total %}
+{% docs sorted_public__conversion_rate_platform_fee_total %}
 Conversion rate to USD of the total platform fee
 {% enddocs %}
 
-{% docs platform_fee_total_usd %}
+{% docs sorted_public__platform_fee_total_usd %}
 Total platform fee in USD
 {% enddocs %}
 
@@ -258,11 +262,11 @@ Net platform fee
 Currency of the net platform fee
 {% enddocs %}
 
-{% docs conversion_rate_platform_fee_net %}
+{% docs sorted_public__conversion_rate_platform_fee_net %}
 Conversion rate to USD of the net platform fee
 {% enddocs %}
 
-{% docs platform_fee_net_usd %}
+{% docs sorted_public__platform_fee_net_usd %}
 Net platform fee in USD
 {% enddocs %}
 
@@ -274,11 +278,11 @@ Total net amount for the tax service
 Currency of the total net amount
 {% enddocs %}
 
-{% docs conversion_rate_total_net_amount %}
+{% docs sorted_public__conversion_rate_total_net_amount %}
 Conversion rate to USD of the total net amount
 {% enddocs %}
 
-{% docs total_net_amount_usd %}
+{% docs sorted_public__total_net_amount_usd %}
 Total net amount for the tax service in USD
 {% enddocs %}
 
@@ -328,4 +332,4 @@ Date of payment
 
 {% docs sorted_public__price_set_on_date %}
 Date when the price for the tax service was set
-{% enddocs %} 
+{% enddocs %}

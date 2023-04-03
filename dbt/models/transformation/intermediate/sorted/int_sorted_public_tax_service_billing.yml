@@ -1,7 +1,7 @@
 version: 2
 
 models:
-  - name: int_sorted_public__tax_service_billing
+  - name: int_sorted_public_tax_service_billing
     description: |
       Dev Owner: Victor Lombardi
       

@@ -14,6 +14,7 @@ select
     tr.business_id,
 
     -- Strings
+    object_keys(tr.data) [0]::string as tax_registration_country,
 
     -- Numerics
 

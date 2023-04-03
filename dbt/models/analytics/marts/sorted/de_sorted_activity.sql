@@ -43,13 +43,13 @@ tax_registration as (
 
     select
         tr.tax_registration_id,
-        object_keys(tr.data)[0]::string as tax_registration_country,
+        tr.tax_registration_country,
         tr.created_at as tax_registration_created_at,
         tr.reported_date as tax_registration_submitted_at
 
     from {{ ref('stg_sorted_public__tax_registration') }} as tr
 
-    where object_keys(tr.data)[0]::string = 'DE'
+    where tr.tax_registration_country = 'DE'
 
 ),
 
