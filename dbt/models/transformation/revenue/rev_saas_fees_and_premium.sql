@@ -49,7 +49,8 @@ fees as (
         inv.currency_rates['risk']::numeric(38,8) as fx_risk,
         rate * (1 + coalesce(fx_risks, fx_risk, 0)) as _fx_rate,
         te.is_deel_shield,
-        false as is_manually_modified
+        false as is_manually_modified,
+        'Regular revenue' as modification_category
     from
         {{ date_snapshot('invoices_snapshot', 'invoice_id') }} inv
         left join {{ date_snapshot('teams_snapshot', 'team_id') }} te
@@ -89,7 +90,11 @@ fees as (
         inv.currency_rates['risk']::numeric(38,8) as fx_risk,
         rate * (1 + coalesce(fx_risks, fx_risk, 0)) as _fx_rate,
         te.is_deel_shield,
-        iff(binv.invoice_id is null, false, true) as is_manually_modified
+        iff(binv.invoice_id is null, false, true) as is_manually_modified,
+        case
+            when binv.invoice_id is not null then 'Fixed uncharged Feb23 revenues'
+            else 'Regular revenue'
+        end as modification_category
     from
         {{ date_snapshot('invoices_snapshot', 'invoice_id') }} inv
         left join {{ date_snapshot('teams_snapshot', 'team_id') }} te
@@ -129,7 +134,10 @@ fees as (
         inv.team_id,
         'v2' as version,
         coalesce(inv.paid_at, inv.money_received_at) as paid_at,
-        inv.issued_at,
+        case
+            when inv.contract_id = -232 then inv.issued_at -- If CFO will make a decision move this revenue to Feb: '2023-02-' || least(to_char(inv.issued_at, 'DD'), '28')
+            else inv.issued_at
+        end as issued_at,
         inv.currency as currency,
         coalesce(abs(inv.amount), coalesce(lrpc.last_reve_per_contract, 40)) as rev_amount,
         iff(inv.contract_id = -221, 'deel_premium', 'saas_fee') as saas_type,
@@ -138,7 +146,12 @@ fees as (
         inv.currency_rates['risk']::numeric(38,8) as fx_risk,
         rate * (1 + coalesce(fx_risks, fx_risk, 0)) as _fx_rate,
         te.is_deel_shield,
-        iff(binv.invoice_id is null, false, true) as is_manually_modified
+        iff(binv.invoice_id is null or inv.contract_id = -232, false, true) as is_manually_modified,
+        case
+            when binv.invoice_id is not null then 'Missing SaaS Fees from Feb23'
+            when inv.contract_id = -232 then 'Missing SaaS Fees from Sept-Dec 2022'
+            else 'Regular revenue'
+        end as modification_category
     from
         {{ date_snapshot('invoices_snapshot', 'invoice_id') }} inv
         left join {{ date_snapshot('teams_snapshot', 'team_id') }} te
@@ -157,7 +170,7 @@ fees as (
         and ((inv.status = 'processing' and inv.paid_at is not null)
             or inv.is_paid = true
             or (binv.invoice_id is not null and inv.status in ('pending', 'processing', 'paid')))
-        and inv.contract_id in (-208, -221)
+        and inv.contract_id in (-208, -221, -232) -- 208 Saas fee PER CONTRACT contract, 221 Deel Guarantee contract, Missing SaaS Fees Contract
         and inv.contractor_profile_id = -100
 ),
 
@@ -198,7 +211,8 @@ select
     -- fx_rate exists inside fact_invoices so can't use snowflake alias
     fees.rev_amount / iff(fees.currency not like 'USD%' and fees.rate = 1, c.fx_rate, fees._fx_rate) as amount_usd,
     fees.is_manually_modified,
-    lpd.day_latest_paid_at_before_mistake_in_feb23
+    lpd.day_latest_paid_at_before_mistake_in_feb23,
+    fees.modification_category
 from
     fees
     left join {{ ref('fact_invoices') }} fc

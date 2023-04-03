@@ -39,6 +39,11 @@ view: revenues {
     sql: ${TABLE}."STATUS" ;;
   }
 
+  dimension: modification_category {
+    type: string
+    sql: ${TABLE}."MODIFICATION_CATEGORY" ;;
+  }
+
   dimension: contract_id {
     type: number
     sql: ${TABLE}."CONTRACT_ID" ;;

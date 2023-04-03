@@ -54,7 +54,8 @@ with revenue_union as (
         amount_usd as revenue_in_usd,
         amount_usd as amount_in_local_currency,
         1 as fx_rate,
-        null as status
+        null as status,
+        'Regular revenue' as modification_category
     from {{ ref('rev_advance_fee') }}
     where
         revenue_date <= '{{ max_date }}'
@@ -83,7 +84,8 @@ with revenue_union as (
         amount_usd,
         amount_usd as amount_in_local_currency,
         1 as fx_rate,
-        null as status
+        null as status,
+        'Regular revenue' as modification_category
     from {{ ref('rev_deel_cards_fee') }}
     where
         revenue_date <= '{{ max_date }}'
@@ -109,7 +111,8 @@ with revenue_union as (
         amount_usd,
         amount as amount_in_local_currency,
         fx_rate,
-        null as status
+        null as status,
+        'Regular revenue' as modification_category
     from {{ ref('rev_deel_cards_interchange') }}
     where
         revenue_date <= '{{ max_date }}'
@@ -135,7 +138,8 @@ with revenue_union as (
         amount_usd,
         rev_amount as amount_in_local_currency,
         fx_rate,
-        null as status
+        null as status,
+        'Regular revenue' as modification_category
     from {{ ref('rev_dlocal') }}
     where
         revenue_date <= '{{ max_date }}'
@@ -164,7 +168,8 @@ with revenue_union as (
         amount_usd,
         amount_usd as amount_in_local_currency,
         1 as fx_rate,
-        status
+        status,
+        'Regular revenue' as modification_category
     from {{ ref('rev_contractual_rev') }}
     where
         revenue_date <= '{{ max_date }}'
@@ -190,7 +195,8 @@ with revenue_union as (
         amount_usd,
         rev_amount as amount_in_local_currency,
         fx_rate,
-        status
+        status,
+        'Regular revenue' as modification_category
     from {{ ref('rev_early_pay_out') }}
     where
         revenue_date <= '{{ max_date }}'
@@ -216,7 +222,8 @@ with revenue_union as (
         amount_usd,
         amount as amount_in_local_currency,
         fx_rate as fx_rate,
-        invoice_status as status
+        invoice_status as status,
+        'Regular revenue' as modification_category
     from {{ ref('rev_eor_revenues') }}
     where
         (amount_usd > 0 or (amount_usd = 0 and mobility_revenue_usd = 0))
@@ -244,7 +251,8 @@ with revenue_union as (
         mobility_revenue_usd,
         mobility_revenue as amount_in_local_currency,
         fx_rate as fx_rate,
-        invoice_status as status
+        invoice_status as status,
+        'Regular revenue' as modification_category
     from {{ ref('rev_eor_revenues') }}
     where
         mobility_revenue_usd > 0
@@ -271,7 +279,8 @@ with revenue_union as (
         pension_fee_usd,
         pension_fee_usd / fx_rate as amount_in_local_currency,
         fx_rate,
-        invoice_status as status
+        invoice_status as status,
+        'Regular revenue' as modification_category
     from {{ ref('rev_eor_revenue_grid') }}
     where
         pension_fee_usd > 0
@@ -298,7 +307,8 @@ with revenue_union as (
         health_fee_usd,
         health_fee_usd / fx_rate as amount_in_local_currency,
         fx_rate,
-        invoice_status as status
+        invoice_status as status,
+        'Regular revenue' as modification_category
     from {{ ref('rev_eor_revenue_grid') }}
     where
         health_fee_usd > 0
@@ -325,7 +335,8 @@ with revenue_union as (
         amount_usd,
         rev_amount as amount_in_local_currency,
         fx_rate,
-        null as status
+        null as status,
+        'Regular revenue' as modification_category
     from {{ ref('rev_fx_advance_fee') }}
     where
         revenue_date <= '{{ max_date }}'
@@ -354,7 +365,8 @@ with revenue_union as (
         amount_usd,
         amount_usd as amount_in_local_currency,
         amount / ifnull(nullif(amount_usd, 0), 1) as fx_rate,
-        null as status
+        null as status,
+        'Regular revenue' as modification_category
     from {{ ref('rev_fx_deel_card') }}
     where
         revenue_date <= '{{ max_date }}'
@@ -380,7 +392,8 @@ with revenue_union as (
         amount_usd,
         rev_amount as amount_in_local_currency,
         fx_rate,
-        null as status
+        null as status,
+        'Regular revenue' as modification_category
     from {{ ref('rev_fx_deel_crypto') }}
     where
         revenue_date <= '{{ max_date }}'
@@ -406,7 +419,8 @@ with revenue_union as (
         amount_usd,
         rev_amount as amount_in_local_currency,
         fx_rate,
-        null as status
+        null as status,
+        'Regular revenue' as modification_category
     from {{ ref('rev_fx_pay_in_spread') }}
     where
         revenue_date <= '{{ max_date }}'
@@ -438,7 +452,8 @@ with revenue_union as (
         amount_usd,
         amount as amount_in_local_currency,
         fx_rate,
-        null as status
+        null as status,
+        'Regular revenue' as modification_category
     from {{ ref('rev_fx_pay_out') }}
     where
         revenue_date <= '{{ max_date }}'
@@ -467,7 +482,8 @@ with revenue_union as (
         amount_usd,
         amount as amount_in_local_currency,
         fx_rate,
-        status
+        status,
+        'Regular revenue' as modification_category
     from {{ ref('rev_pay_in_provider') }}
     where
         revenue_date <= '{{ max_date }}'
@@ -493,7 +509,8 @@ with revenue_union as (
         amount_usd,
         amount as amount_in_local_currency,
         fx_rate,
-        status
+        status,
+        'Regular revenue' as modification_category
     from {{ ref('rev_payment_fees') }}
     where
         revenue_date <= '{{ max_date }}'
@@ -523,7 +540,8 @@ with revenue_union as (
         amount_usd,
         rev_amount as amount_in_local_currency,
         fx_rate,
-        null as status
+        null as status,
+        'Regular revenue' as modification_category
     from {{ ref('rev_third_party_transactions') }}
     where
         revenue_date <= '{{ max_date }}'
@@ -549,7 +567,8 @@ with revenue_union as (
         amount_usd,
         rev_amount as amount_in_local_currency,
         fx_rate,
-        status
+        status,
+        modification_category
     from {{ ref('rev_saas_fees_and_premium') }}
     where
         revenue_date <= '{{ max_date }}'
@@ -575,7 +594,8 @@ with revenue_union as (
         amount_usd,
         deel_fee as amount_in_local_currency,
         fx_rate,
-        status
+        status,
+        'Regular revenue' as modification_category
     from {{ ref('rev_service_fees') }}
     where
         revenue_date <= '{{ max_date }}'
@@ -601,7 +621,8 @@ with revenue_union as (
         management_fee_usd,
         management_fee,
         fx_rate,
-        invoice_status as status
+        invoice_status as status,
+        'Regular revenue' as modification_category
     from {{ ref('rev_shield_new_model') }}
     where
         revenue_date <= '{{ max_date }}'
@@ -627,8 +648,8 @@ with revenue_union as (
         amount_usd,
         rev_amount as amount_in_local_currency,
         fx_rate,
-        null as status
-
+        null as status,
+        'Regular revenue' as modification_category
     from {{ ref('rev_transferwise_fee') }}
     where
         revenue_date <= '{{ max_date }}'
@@ -654,7 +675,8 @@ with revenue_union as (
         amount_usd,
         amount_usd as amount_in_local_currency,
         1 as fx_rate,
-        null as status
+        null as status,
+        'Regular revenue' as modification_category
     from {{ ref('rev_transferwise_revenue') }}
     where
         revenue_date <= '{{ max_date }}'
@@ -681,7 +703,8 @@ with revenue_union as (
         amount_usd,
         rev_amount as amount_in_local_currency,
         fx_rate,
-        status
+        status,
+        'Regular revenue' as modification_category
     from {{ ref('rev_hofy_equipment') }}
     where
         revenue_date <= '{{ max_date }}'
@@ -708,7 +731,8 @@ with revenue_union as (
         amount_usd,
         rev_amount as amount_in_local_currency,
         fx_rate,
-        status
+        status,
+        'Regular revenue' as modification_category
     from {{ ref('rev_hofy_equipment_non_eor') }}
     where
         revenue_date <= '{{ max_date }}'
@@ -735,7 +759,8 @@ with revenue_union as (
         amount_usd,
         rev_amount as amount_in_local_currency,
         fx_rate,
-        status
+        status,
+        'Regular revenue' as modification_category
     from {{ ref('rev_wework_passes') }}
     where
         revenue_date <= '{{ max_date }}'
@@ -762,7 +787,8 @@ with revenue_union as (
         amount_usd,
         rev_amount as amount_in_local_currency,
         fx_rate,
-        status
+        status,
+        'Regular revenue' as modification_category
     from {{ ref('rev_wework_passes_non_eor') }}
     where
         revenue_date <= '{{ max_date }}'
@@ -789,7 +815,8 @@ with revenue_union as (
         amount_usd,
         amount_in_local_currency,
         1 as fx_rate,
-        null as status
+        null as status,
+        'Regular revenue' as modification_category
     from {{ source('google_sheets', 'revenues_manual_input') }}
     where
         revenue_date <= '{{ max_date }}'
@@ -815,7 +842,8 @@ with revenue_union as (
         amount_usd,
         rev_amount as amount_in_local_currency,
         fx_rate,
-        status
+        status,
+        'Regular revenue' as modification_category
     from {{ ref('rev_background_checks') }}
     where
         revenue_date <= '{{ max_date }}'
@@ -846,7 +874,8 @@ with revenue_union as (
         gp_fee_usd as amount_usd,
         gp_fee as amount_in_local_currency,
         c_fx_rate as fx_rate,
-        status
+        status,
+        'Regular revenue' as modification_category
     from {{ ref('rev_gp') }}
     where
         revenue_date between '2023-01-01' and '{{ max_date }}' -- dynamic calculation only from 1st of Jan'23 - Finance decision
@@ -897,6 +926,7 @@ select
     ru.currency,
     ru.fx_rate,
     ru.status,
+    ru.modification_category,
     {{ dbt_utils.surrogate_key(['ru.transaction_id', 'ru.invoice_id', 'ru.contract_id', 'ru.revenue_date', 'ru.revenue_stream_id', 'ifnull(ru.team_id, ptsi.team_id)', 'ru.type']) }} as revenue_key
 from
     revenue_union ru
