@@ -1,7 +1,7 @@
 {% snapshot zendesk_support_deel__zd_users_snapshot %}
 
 {{ config(
-    tags = ['zendesk_snapshot'],
+    tags = ['zendesk_snapshot', 'zendesk'],
     target_schema = 'zendesk_support',
     unique_key = 'id',
     strategy = 'check',
