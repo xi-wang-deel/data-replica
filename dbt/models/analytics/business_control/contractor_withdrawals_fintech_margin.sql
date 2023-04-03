@@ -32,6 +32,7 @@ tms_base_table as (
         t.financial_transaction_id,
         t.provider,
         t.created_at,
+        t.provider_rate,
         t.provider_fx_rate,
         t.amount,
         t.currency,
@@ -97,7 +98,7 @@ select
     round(p.fees_fx_spread / w.transaction_amount, 4) as calculated_deel_variable_fx_spread_pct,
     --------------------------------------------------
     t.attachment_counter_party_amount as final_withdrawal_amount,
-    t.provider_fx_rate as tms_provider_fx_rate,
+    t.provider_rate as tms_provider_fx_rate,
     t.amount as total_cashout_lc,
     t.usd_amount as total_cashout_usd,
     case
@@ -111,8 +112,20 @@ select
     iff(t.provider_tax_fee_currency = 'USD', tms_provider_tax_fee, tms_provider_tax_fee / nullif(tms_conversion_live_rate, 0)) as tms_provider_tax_fee_usd,
     iff(t.attachment_counter_party_currency = t.currency, false, true) as is_provider_running_fx_conversion,
     iff(t.financial_account_id = 94 and t.attachment_counter_party_currency != t.currency, t.attachment_counter_party_amount * (1 / nullif(t.provider_fx_rate, 0) - 1 / nullif(t.provider_official_fx_rate, 0)), 0) as provider_fx_spread_fee,
-    iff(t.financial_account_id = 94 and t.attachment_counter_party_currency != t.currency, t.attachment_counter_party_amount * (1 / nullif(t.provider_official_fx_rate, 0) - 1 / nullif(tms_conversion_live_rate, 0)), 0) as provider_fx_fee_diff_live_rate,
-    iff(t.attachment_counter_party_currency != t.currency, t.attachment_counter_party_amount * (1 / tms_conversion_live_rate - 1 / payment_platform_conversion_live_rate), 0) as impact_diff_rate_platform_vs_tms,
+    case
+        when t.attachment_counter_party_currency = t.currency then 0
+        when t.provider = 'dlocal' then t.attachment_counter_party_amount * (1 / nullif(t.provider_official_fx_rate, 0) - 1 / nullif(tms_conversion_live_rate, 0))
+        when t.provider = 'wise' then t.attachment_counter_party_amount * (1 / nullif(tms_provider_fx_rate, 0) - 1 / nullif(tms_conversion_live_rate, 0))
+        else 0
+    end as provider_fx_fee_diff_live_rate,
+    case
+        when t.attachment_counter_party_currency = 'USD' then 0
+        when is_provider_running_fx_conversion = true then t.attachment_counter_party_amount * (1 / tms_conversion_live_rate - 1 / payment_platform_conversion_live_rate)
+        when t.provider = 'wise' then t.attachment_counter_party_amount * ((t.usd_amount / t.amount) - (1 / payment_platform_conversion_live_rate))
+        else 0
+    end as impact_diff_rate_platform_vs_tms,
+    --iff(t.financial_account_id = 94 and t.attachment_counter_party_currency != t.currency, t.attachment_counter_party_amount * (1 / nullif(t.provider_official_fx_rate, 0) - 1 / nullif(tms_conversion_live_rate, 0)), 0) as provider_fx_fee_diff_live_rate,
+    --iff(t.attachment_counter_party_currency != t.currency, t.attachment_counter_party_amount * (1 / tms_conversion_live_rate - 1 / payment_platform_conversion_live_rate), 0) as impact_diff_rate_platform_vs_tms,
     --------------------------------------------------
     iff(r.revenue_in_usd > 0, r.revenue_in_usd, 0) as fintech_revenue_usd,
     (tms_provider_fixed_fee_usd + tms_provider_tax_fee_usd + provider_fx_spread_fee + provider_fx_fee_diff_live_rate + impact_diff_rate_platform_vs_tms) as fintech_cost_usd,

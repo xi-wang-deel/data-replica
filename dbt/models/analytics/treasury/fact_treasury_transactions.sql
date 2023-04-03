@@ -33,6 +33,7 @@ select
     replace(tft.data:amount_details:taxes:currency, '"', '') as provider_tax_fee_currency,
     tft.data:exchange_rate_official::float as provider_official_fx_rate,
     tft.data:exchange_rate::float as provider_fx_rate,
+    tft.provider_rate,
     iff(row_number() over (partition by tft.financial_account_id order by tft.created_at desc) = 1, true, false) as is_last_transaction_per_financial_account,
     tft._fivetran_synced as uploaded_at
 
