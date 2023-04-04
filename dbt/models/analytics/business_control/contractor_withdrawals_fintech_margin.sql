@@ -98,11 +98,16 @@ select
     round(p.fees_fx_spread / w.transaction_amount, 4) as calculated_deel_variable_fx_spread_pct,
     --------------------------------------------------
     t.attachment_counter_party_amount as final_withdrawal_amount,
-    t.provider_rate as tms_provider_fx_rate,
+    case
+        when t.attachment_counter_party_currency = t.currency then 1
+        when t.provider = 'dlocal' then t.provider_fx_rate
+        when t.currency = 'USD' then (t.attachment_counter_party_amount / (t.amount - t.fee))
+        else t.provider_fx_rate
+    end as tms_provider_fx_rate,
     t.amount as total_cashout_lc,
     t.usd_amount as total_cashout_usd,
     case
-        when t.attachment_counter_party_currency != t.currency and t.market_fx_rate is not null then t.market_fx_rate
+        when t.attachment_counter_party_currency != t.currency and t.market_fx_rate is not null and t.market_fx_rate != 1 then t.market_fx_rate
         when t.attachment_counter_party_currency != t.currency then payment_platform_conversion_live_rate
         else 1
     end as tms_conversion_live_rate,
@@ -111,17 +116,23 @@ select
     ifnull(t.provider_tax_fee, 0) as tms_provider_tax_fee,
     iff(t.provider_tax_fee_currency = 'USD', tms_provider_tax_fee, tms_provider_tax_fee / nullif(tms_conversion_live_rate, 0)) as tms_provider_tax_fee_usd,
     iff(t.attachment_counter_party_currency = t.currency, false, true) as is_provider_running_fx_conversion,
-    iff(t.financial_account_id = 94 and t.attachment_counter_party_currency != t.currency, t.attachment_counter_party_amount * (1 / nullif(t.provider_fx_rate, 0) - 1 / nullif(t.provider_official_fx_rate, 0)), 0) as provider_fx_spread_fee,
+    --iff(t.financial_account_id = 94 and t.attachment_counter_party_currency != t.currency, t.attachment_counter_party_amount * (1 / nullif(t.provider_fx_rate, 0) - 1 / nullif(t.provider_official_fx_rate, 0)), 0) as provider_fx_spread_fee,
+    case
+        when t.attachment_counter_party_currency = t.currency then 0
+        when t.provider = 'dlocal' then t.attachment_counter_party_amount * (1 / nullif(t.provider_fx_rate, 0) - 1 / nullif(t.provider_official_fx_rate, 0))
+        when t.provider in ('jpmorgan', 'revolut') then t.attachment_counter_party_amount * (1 / nullif(tms_provider_fx_rate, 0) - 1 / nullif(tms_conversion_live_rate, 0))
+        else 0
+    end as provider_fx_spread_fee,
     case
         when t.attachment_counter_party_currency = t.currency then 0
         when t.provider = 'dlocal' then t.attachment_counter_party_amount * (1 / nullif(t.provider_official_fx_rate, 0) - 1 / nullif(tms_conversion_live_rate, 0))
-        when t.provider = 'wise' then t.attachment_counter_party_amount * (1 / nullif(tms_provider_fx_rate, 0) - 1 / nullif(tms_conversion_live_rate, 0))
+        when t.provider in ('wise', 'revolut') then t.attachment_counter_party_amount * (1 / nullif(tms_provider_fx_rate, 0) - 1 / nullif(tms_conversion_live_rate, 0))
         else 0
     end as provider_fx_fee_diff_live_rate,
     case
         when t.attachment_counter_party_currency = 'USD' then 0
         when is_provider_running_fx_conversion = true then t.attachment_counter_party_amount * (1 / tms_conversion_live_rate - 1 / payment_platform_conversion_live_rate)
-        when t.provider = 'wise' then t.attachment_counter_party_amount * ((t.usd_amount / t.amount) - (1 / payment_platform_conversion_live_rate))
+        when t.provider in ('wise', 'revolut') then t.attachment_counter_party_amount * ((t.usd_amount / t.amount) - (1 / payment_platform_conversion_live_rate))
         else 0
     end as impact_diff_rate_platform_vs_tms,
     --iff(t.financial_account_id = 94 and t.attachment_counter_party_currency != t.currency, t.attachment_counter_party_amount * (1 / nullif(t.provider_official_fx_rate, 0) - 1 / nullif(tms_conversion_live_rate, 0)), 0) as provider_fx_fee_diff_live_rate,
