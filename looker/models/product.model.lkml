@@ -705,7 +705,7 @@ explore: fact_heap_events {
   join: fact_contracts {
     type: left_outer
     relationship: many_to_one
-    sql_on: ${fact_heap_events.parameter_contract_id} = ${fact_contracts.contract_id} ;;
+    sql_on: ${fact_heap_events.parameter_contract_oid} = ${fact_contracts.contract_oid} ;;
   }
 }
 

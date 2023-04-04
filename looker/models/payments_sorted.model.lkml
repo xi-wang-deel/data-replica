@@ -68,3 +68,15 @@ explore: sorted_tax_service_billing {
     sql_on: ${sorted_tax_service_billing.business_id} = ${sorted_business.business_id} ;;
   }
 }
+
+explore: sorted_tax_registration {
+  group_label: "Sorted Public"
+  label: "Sorted Tax Registration"
+
+  join: sorted_business {
+    from:  sorted_business
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${sorted_tax_registration.business_id} = ${sorted_business.business_id} ;;
+  }
+}
