@@ -785,6 +785,22 @@ view: fact_eor_contracts_base {
     group_label: "Cost details"
   }
 
+  dimension_group: quote_sent_to_client {
+    type: time
+    description: "The time we send the quote to the client for them to approve/sign"
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."QUOTE_SENT_TO_CLIENT_AT" ;;
+  }
+
+
   dimension: refund_client_method_id {
     type: number
     sql: ${TABLE}."REFUND_CLIENT_METHOD_ID" ;;
@@ -933,6 +949,12 @@ view: fact_eor_contracts_base {
     type: string
     sql: ${TABLE}."SOW_STATUS" ;;
     group_label: "Contract details"
+  }
+
+  dimension: supports_automatic_quote_generation {
+    type: yesno
+    description: "Whether the employment country supports automatic quote generation or not"
+    sql: ${TABLE}."SUPPORTS_AUTOMATIC_QUOTE_GENERATION" ;;
   }
 
   dimension_group: start {

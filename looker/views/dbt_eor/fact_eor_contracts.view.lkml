@@ -10,6 +10,8 @@ view: fact_eor_contracts {
   parameter: timeframe_picker {
     label: "Date Aggregation"
     type: string
+    allowed_value: { value: "Minute" }
+    allowed_value: { value: "Hour" }
     allowed_value: { value: "Date" }
     allowed_value: { value: "Week" }
     allowed_value: { value: "Month" }
@@ -935,6 +937,26 @@ view: fact_eor_contracts {
     sql: case when datediff(millisecond, coalesce(${quote_responded_time},${contract.contractor_signed_time}), ${contract.client_signed_time}) > 0 then
                    datediff(hour, coalesce(${quote_responded_time},${contract.contractor_signed_time}), ${contract.client_signed_time})
               end;;
+    drill_fields: [detail*]
+  }
+
+# EOR EX DASHBOARD: TIME FROM QUOTE REQUEST BY CLIENT TO QUOTE SIGNED/SENT BY EOR
+
+  measure: time_from_quote_request_to_quote_send_to_client_ {
+    type: median
+    description: "Median time (parameter selection) from the time a quote has been requested to it being sent back to the client"
+    label: "Median p50"
+    group_label: "Time from quote request to quote send"
+    sql: datediff({% parameter timeframe_picker %}, ${created_time}, ${eor_contracts_base.quote_sent_to_client_time})   ;;
+    drill_fields: [detail*]
+  }
+
+  measure: time_from_quote_request_to_quote_send_to_client_avg {
+    type: average
+    description: "Average time (parameter selection) from the time a quote has been requested to it being sent back to the client"
+    label: "Average"
+    group_label: "Time from quote request to quote send"
+    sql: datediff({% parameter timeframe_picker %}, ${created_time}, ${eor_contracts_base.quote_sent_to_client_time})   ;;
     drill_fields: [detail*]
   }
 
