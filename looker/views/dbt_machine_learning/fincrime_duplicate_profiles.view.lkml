@@ -15,11 +15,19 @@ view: fincrime_duplicate_profiles {
   dimension: duplicate_id {
     type: number
     sql: ${TABLE}."DUPLICATE_ID" ;;
+    link: {
+      label: "Admin"
+      url: "https://admin.deel.network/organizations/{{ value }}/overview"
+    }
   }
 
   dimension: profile_id {
     type: number
     sql: ${TABLE}."PROFILE_ID" ;;
+    link: {
+      label: "Admin"
+      url: "https://admin.deel.network/organizations/{{ value }}/overview"
+    }
   }
 
   dimension: similarity_percentage {
