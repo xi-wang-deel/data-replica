@@ -19,7 +19,7 @@ with active_client_contracts as (
         sum(case when c.contract_type = 'global_payroll' then 1 else 0 end) as count_gp_contracts_active,
         sum(case when c.contract_type = 'hris_direct_employee' then 1 else 0 end) as count_direct_employee_contracts_active,
         sum(case when c.contract_type = 'eor' and ec.exclusivity_end > current_date() then 1 else 0 end) as count_exclusive_eor_contracts_active,
-        sum(case when c.contract_type = 'eor' 
+        sum(case when c.contract_type = 'eor'
             and (ec.exclusivity_end < current_date() or ec.exclusivity_end is null)
             then 1 else 0 end) as count_nonexclusive_eor_contracts_active,
 
@@ -74,7 +74,7 @@ active_client_contracts_effective as (
         c.organization_id,
         sum(case when c.contract_type = 'eor' then 1 else 0 end) as count_eor_contracts_effective,
         sum(case when c.contract_type = 'eor' and ec.exclusivity_end > current_date() then 1 else 0 end) as count_exclusive_eor_contracts_effective,
-        sum(case when c.contract_type = 'eor' 
+        sum(case when c.contract_type = 'eor'
             and (ec.exclusivity_end < current_date() or ec.exclusivity_end is null)
             then 1 else 0 end) as count_nonexclusive_eor_contracts_effective
     from 
@@ -85,7 +85,7 @@ active_client_contracts_effective as (
             and c.contract_id > 0
             and (
                 (c.status in ('in_progress', 'processing_payment', 'waiting_for_client_payment')  -- finished or still 'in_progress'
-                    and c.completed_at is null)  
+                    and c.completed_at is null)
                 or (c.status in ('completed', 'cancelled', 'user_cancelled')
                     and c.completed_at >= d.date)
                 )
@@ -298,3 +298,4 @@ from first_full_outer ffo
         -- the ifnull is a quick fix to JOIN when client_id is NULL (e.g. global_payroll contracts where the client has not signed yet)
         and ffo.client_id = cii.client_id
         and ffo.organization_id = cii.organization_id
+where coalesce(ffo.client_id, cip.client_id) is not null
