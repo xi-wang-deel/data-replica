@@ -11,28 +11,46 @@
 }}
 
 
-with hours_to_complete_prep as (
+
+with int_wav_sd as (
     select
         id,
         status,
-        dbt_valid_from,
-        dbt_valid_to,
-        timestampdiff(hour,
-            first_value(dbt_valid_from) over (partition by id order by dbt_valid_from asc),
-            last_value(dbt_valid_from) over (partition by id order by dbt_valid_from asc)
-        ) as hours_to_process_wav
-    from {{ ref('deel_mobility__work_authorization_verifications_snapshot') }}
+        hours_to_process
+    from {{ ref('int_deel_mobility__wav_stage_duration') }}
 ),
 
-hours_to_complete_final as (
+wav_decision_date as (
     select
         id,
-        max(dbt_valid_from) as wav_decision_date,
-        max(hours_to_process_wav) as hours_to_process_wav
-    from hours_to_complete_prep
-    where
-        hours_to_process_wav not in ('113', '0')
-        and status in ('APPROVED', 'REJECTED')
+        max(iff(is_last_stage = true, valid_from, null)) as wav_decision_date
+    from {{ ref('int_deel_mobility__wav_stage_duration') }}
+    group by 1
+),
+
+pivot_wav_stage_duration as (
+    select
+        id,
+        ifnull(max(waiting_assignment), 0) as hours_in_waiting_assignment,
+        ifnull(max(backlog), 0) as hours_in_backlog,
+        ifnull(max(waiting_legal), 0) as hours_in_waiting_legal,
+        ifnull(max(waiting_employee_info), 0) as hours_in_waiting_employee_info,
+        ifnull(max(waiting_employee_document), 0) as hours_in_waiting_employee_document,
+        ifnull(max(waiting_partner), 0) as hours_in_waiting_partner,
+        ifnull(max(in_progress), 0) as hours_in_in_progress,
+        ifnull(max(rejected), 0) as hours_in_rejected,
+        ifnull(max(approved), 0) as hours_in_approved,
+        hours_in_waiting_assignment + hours_in_backlog + hours_in_waiting_legal + hours_in_waiting_employee_info +
+            hours_in_waiting_employee_document + hours_in_waiting_partner + hours_in_in_progress + hours_in_rejected
+            + hours_in_approved
+        as total_hours_to_process_wav
+    from int_wav_sd
+        pivot(sum(hours_to_process) for
+            status in ('WAITING_ASSIGNMENT', 'BACKLOG', 'WAITING_LEGAL', 'WAITING_EMPLOYEE_INFO', 'WAITING_EMPLOYEE_DOCUMENT', 'WAITING_PARTNER',
+            'EMPLOYEE_UPDATE', 'IN_PROGRESS', 'REJECTED', 'APPROVED')
+            ) as cols (id, waiting_assignment, backlog, waiting_legal, waiting_employee_info, waiting_employee_document,
+            waiting_partner, in_progress, rejected, approved
+            )
     group by 1
 ),
 
@@ -50,14 +68,25 @@ final as (
         ap.nationality as applicant_nationality,
         c.company_name,
         wav.status,
-        htcf.hours_to_process_wav,
-        htcf.wav_decision_date,
+        wsd.hours_in_waiting_assignment,
+        wsd.hours_in_backlog,
+        wsd.hours_in_waiting_legal,
+        wsd.hours_in_waiting_employee_info,
+        wsd.hours_in_waiting_employee_document,
+        wsd.hours_in_waiting_partner,
+        wsd.hours_in_in_progress,
+        wsd.hours_in_rejected,
+        wsd.hours_in_approved,
+        wsd.total_hours_to_process_wav,
+        wdd.wav_decision_date,
         wav.created_at,
         wav.updated_at
     from
         {{ ref("stg_deel_mobility__work_authorization_verifications") }} as wav
-        left join hours_to_complete_final as htcf
-            on htcf.id = wav.id
+        left join pivot_wav_stage_duration as wsd
+            on wsd.id = wav.id
+        left join wav_decision_date as wdd
+            on wdd.id = wav.id
         left join {{ ref("stg_deel_mobility__visa_applicants") }} as ap
             on ap.id = wav.applicant_id
         left join {{ ref("stg_deel_mobility__companies") }} as c
@@ -72,5 +101,5 @@ final as (
             on ee.id = wav.employee_experience_id
 )
 
-select distinct *
+select *
 from final

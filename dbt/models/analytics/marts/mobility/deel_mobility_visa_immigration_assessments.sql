@@ -10,29 +10,45 @@
   )
 }}
 
-with hours_to_complete_via as (
+with int_via_sd as (
     select
         id,
         status,
-        dbt_valid_from,
-        dbt_valid_to,
-        timestampdiff(hour,
-            first_value(dbt_valid_from) over (partition by id order by dbt_valid_from asc),
-            last_value(dbt_valid_from) over (partition by id order by dbt_valid_from asc)
-        ) as hours_to_process_via
-    from {{ ref('deel_mobility__visa_immigration_assessments_snapshot') }}
-    where deleted_at is null
+        hours_to_process
+    from {{ ref('int_deel_mobility__via_stage_duration') }}
 ),
 
-hours_to_complete_final as (
+via_decision_date as (
     select
         id,
-        max(dbt_valid_from) as via_decision_date,
-        max(hours_to_process_via) as hours_to_process_via
-    from hours_to_complete_via
-    where
-        hours_to_process_via != 0
-        and status in ('DONE', 'INELIGIBLE')
+        max(iff(is_last_stage = true, valid_from, null)) as via_decision_date
+    from {{ ref('int_deel_mobility__via_stage_duration') }}
+    group by 1
+),
+
+pivot_via_stage_duration as (
+    select
+        id,
+        ifnull(max(waiting_assignment), 0) as hours_in_waiting_assignment,
+        ifnull(max(backlog), 0) as hours_in_backlog,
+        ifnull(max(waiting_fee_payment), 0) as hours_in_waiting_fee_payment,
+        ifnull(max(waiting_fee_approval), 0) as hours_in_waiting_fee_approval,
+        ifnull(max(waiting_information), 0) as hours_in_waiting_information,
+        ifnull(max(employee_update), 0) as hours_in_employee_update,
+        ifnull(max(in_progress), 0) as hours_in_in_progress,
+        ifnull(max(ineligible), 0) as hours_in_ineligible,
+        ifnull(max(done), 0) as hours_in_done,
+        hours_in_waiting_assignment + hours_in_backlog + hours_in_waiting_fee_payment +
+            hours_in_waiting_fee_approval + hours_in_waiting_information + hours_in_employee_update + hours_in_in_progress +
+            hours_in_ineligible + hours_in_done
+        as total_hours_to_process_via
+    from int_via_sd
+        pivot(sum(hours_to_process) for
+            status in ('WAITING_ASSIGNMENT', 'BACKLOG', 'WAITING_FEE_PAYMENT', 'WAITING_FEE_APPROVAL', 'WAITING_INFORMATION',
+            'EMPLOYEE_UPDATE', 'IN_PROGRESS', 'INELIGIBLE', 'DONE')
+            ) as cols (id, waiting_assignment, backlog, waiting_fee_payment, waiting_fee_approval,
+                waiting_information, employee_update, in_progress, ineligible, done
+            )
     group by 1
 ),
 
@@ -51,14 +67,25 @@ final as (
         c.company_name,
         via.status,
         via.note,
-        htcf.hours_to_process_via,
-        htcf.via_decision_date,
+        vsd.hours_in_waiting_assignment,
+        vsd.hours_in_backlog,
+        vsd.hours_in_waiting_fee_payment,
+        vsd.hours_in_waiting_fee_approval,
+        vsd.hours_in_waiting_information,
+        vsd.hours_in_employee_update,
+        vsd.hours_in_in_progress,
+        vsd.hours_in_ineligible,
+        vsd.hours_in_done,
+        vsd.total_hours_to_process_via,
+        vdd.via_decision_date,
         via.created_at,
         via.updated_at
     from
         {{ ref("stg_deel_mobility__visa_immigration_assessments") }} as via
-        left join hours_to_complete_final as htcf
-            on htcf.id = via.id
+        left join pivot_via_stage_duration as vsd
+            on vsd.id = via.id
+        left join via_decision_date as vdd
+            on vdd.id = via.id
         left join {{ ref("stg_deel_mobility__visa_applicants") }} as ap
             on ap.id = via.applicant_id
         left join {{ ref("stg_deel_mobility__companies") }} as c

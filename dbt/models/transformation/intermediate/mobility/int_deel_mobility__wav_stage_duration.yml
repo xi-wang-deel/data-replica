@@ -1,0 +1,42 @@
+version: 2
+
+models:
+  - name: int_deel_mobility__wav_stage_duration
+    description: |
+      Owner: Elijah Evans
+      
+      Table that calculates the hours to complete between each status for the WAV process
+
+    columns:
+      - name: id
+        description: |
+          {{ doc("deel_mobility_work_authorization_verifications__id") }}
+        tests:
+          - not_null
+
+      - name: status
+        description: |
+          {{ doc("deel_mobility_work_authorization_verifications__status") }}
+        tests:
+          - accepted_values:
+              values: ['BACKLOG', 'WAITING_ASSIGNMENT', 'WAITING_LEGAL', 'WAITING_EMPLOYEE_INFO', 'WAITING_EMPLOYEE_DOCUMENT', 'WAITING_PARTNER',
+            'EMPLOYEE_UPDATE', 'IN_PROGRESS', 'REJECTED', 'APPROVED']
+
+      - name: valid_from
+        description: |
+          {{ doc("int_deel_mobility_wav_stage_duration__valid_from") }}
+
+      - name: clean_valid_to
+        description: |
+          {{ doc("int_deel_mobility_wav_stage_duration__clean_valid_to") }}
+
+      - name: hours_to_process
+        description: |
+          {{ doc("int_deel_mobility_wav_stage_duration__hours_to_process") }}
+
+      - name: is_last_stage
+        description: |
+          {{ doc("int_deel_mobility_wav_stage_duration__is_last_stage") }}
+        tests:
+          - accepted_values:
+              values: ['TRUE', 'FALSE']
