@@ -5,8 +5,7 @@
 ) }}
 
 with enabled_orgs as (
-    select
-        organization_id
+    select org.organization_id
     from {{ ref('dim_organization') }} as org
     where
         deel_hr_enabled = true
