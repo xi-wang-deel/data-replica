@@ -17,7 +17,7 @@ view: fincrime_duplicate_profiles {
     sql: ${TABLE}."DUPLICATE_ID" ;;
     link: {
       label: "Admin"
-      url: "https://admin.deel.network/organizations/{{ value }}/overview"
+      url: "https://admin.deel.network/users/{{ value }}/overview"
     }
   }
 
@@ -26,7 +26,7 @@ view: fincrime_duplicate_profiles {
     sql: ${TABLE}."PROFILE_ID" ;;
     link: {
       label: "Admin"
-      url: "https://admin.deel.network/organizations/{{ value }}/overview"
+      url: "https://admin.deel.network/users/{{ value }}/overview"
     }
   }
 
