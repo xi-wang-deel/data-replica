@@ -247,6 +247,12 @@ view: help_support_fast_lane {
     description: "Indicates Company Trust Issue driver"
   }
 
+  dimension: reviews_team_approval_status {
+    type: string
+    sql: ${TABLE}.reviews_team_approval_status  ;;
+    description: "Indicates Review Team status"
+  }
+
   #############   CUSTOM DIMENSIONS ##########
   dimension: is_approved {
     type: yesno

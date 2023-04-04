@@ -22,7 +22,7 @@ select
        else 'Fast Lane'
     end as support_category,
     fl.zendesk_link,
-    coalesce(nullif(split_part(fl.zendesk_link, '/tickets/', 2),''),nullif(split_part(fl.zendesk_link, '/requests/', 2),'')) as zendesk_ticket_link,
+    coalesce(nullif(split_part(fl.zendesk_link, '/tickets/', 2), ''),nullif(split_part(fl.zendesk_link, '/requests/', 2), '')) as zendesk_ticket_link,
     fl.jira_link,
     split_part(fl.jira_link, '/browse/', 2) as jira_issue_link,
     fl.jira_assignee,
@@ -32,6 +32,7 @@ select
     fl.approver,
     fl.company_trust_source,
     fl.company_trust_main_issue_driver,
+    fl.reviews_team_approval_status,
 
     -- Numerics
 

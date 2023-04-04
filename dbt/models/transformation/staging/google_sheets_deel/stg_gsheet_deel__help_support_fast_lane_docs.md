@@ -70,3 +70,7 @@ Source of Company Trust cases
 {% docs gsheet_deel_help_support_fast_lane__company_trust_main_issue_driver %}
 Company Trust issue type
 {% enddocs %} 
+
+{% docs gsheet_deel_help_support_fast_lane__reviews_team_approval_status %}
+Reviews Team status to Approve or Decline the request
+{% enddocs %} 

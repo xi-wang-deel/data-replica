@@ -84,3 +84,7 @@ models:
       - name: approval_time
         description: |
           {{ doc("gsheet_deel_help_support_fast_lane__company_trust_main_issue_driver") }}
+
+      - name: reviews_team_approval_status
+        description: |
+          {{ doc("gsheet_deel_help_support_fast_lane__reviews_team_approval_status") }}
