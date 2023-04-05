@@ -43,6 +43,11 @@ view: fact_contracts {
     sql: ${TABLE}."IS_SHIELDED" ;;
   }
 
+  dimension: is_premium {
+    type: yesno
+    sql: ${TABLE}."IS_PREMIUM" ;;
+  }
+
   dimension: has_work_visa {
     type: yesno
     sql: ${TABLE}."HAS_WORK_VISA" ;;

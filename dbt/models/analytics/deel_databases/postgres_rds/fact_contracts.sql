@@ -141,6 +141,17 @@ invitation_sent_at as (
     -- INVITE_CONTRACT can refer both to the invitation sent to the contractor or the invitation sent to the client
     where event_action = 'INVITE_CONTRACTOR'
     group by 1
+),
+
+premium_contracts as (
+    -- removing duplicates (there should not be any with the below filters in place, but adding anyway to ensure the DAG will not fail (fact_contracts has a test on unique contract_id))
+    select distinct contract_id
+
+    -- taking from Guarantees rather than guarantees_snapshot rather than deel_premium because otherwise it creates a circular logic and it does not compile
+    from {{ active_snapshot('guarantees_snapshot') }}
+
+    -- filters indicating Premium contracts
+    where eligible = 'TRUE' and assessment = 'APPROVED' and plan is not null
 )
 
 select
@@ -180,6 +191,7 @@ select
     cs.status,
     scs.contract_id is not null as is_shielded,
     sas.msa_contract_id as shield_msa_contract_id,
+    p.contract_id is not null as is_premium,
     
     cs.currency,
     cs.country,
@@ -234,14 +246,14 @@ select
     pc.payment_cycle_status,
     case
         when datediff('day',cs.created_at,current_date()) > 30 then ' 30 days +'
-        else to_char(cs.created_at,'yyyy-mm-dd')
+        else to_char(cs.created_at, 'yyyy-mm-dd')
     end as created_date_category,
     uocsd.contractor_signed_at_updated_date,
 
     -- Salary Insights
     case 
         when date(cs.created_at) < '2021-11-29' then null  -- not in product before this date
-        else iff(smn.job_title is not null, true, false) 
+        else iff(smn.job_title is not null, true, false)
     end as is_salary_insight_match,
     smn.confidence,
     iff(smc.job_title is not null, true, false) as is_only_missing_country,
@@ -349,3 +361,5 @@ from
         on cs.contract_id = pmws.contract_id
     left join invitation_sent_at isa
         on cs.contract_id = isa.contract_id
+    left join premium_contracts p
+        on cs.contract_id = p.contract_id
