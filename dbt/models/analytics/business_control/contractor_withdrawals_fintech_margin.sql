@@ -120,7 +120,7 @@ select
     case
         when t.attachment_counter_party_currency = t.currency then 0
         when t.provider = 'dlocal' then t.attachment_counter_party_amount * (1 / nullif(t.provider_fx_rate, 0) - 1 / nullif(t.provider_official_fx_rate, 0))
-        when t.provider in ('jpmorgan', 'revolut') then t.attachment_counter_party_amount * (1 / nullif(tms_provider_fx_rate, 0) - 1 / nullif(tms_conversion_live_rate, 0))
+        when t.provider in ('jpmorgan', 'revolut', 'paysend', 'payoneer') then t.attachment_counter_party_amount * (1 / nullif(tms_provider_fx_rate, 0) - 1 / nullif(tms_conversion_live_rate, 0))
         else 0
     end as provider_fx_spread_fee,
     case
