@@ -39,20 +39,7 @@ select
     tic.subject,
     tic.type,
     tic.url,
-    case
-        when tic.via_channel in ('native_messaging', 'sunshine_conversations_api', 'chat') then 'native_messaging'
-        when tic.via_channel in ('email', 'api', 'web', 'system') then 'email'
-        else tic.via_channel
-    end as via_channel,
-    case
-        when tic.via_channel in ('native_messaging', 'sunshine_conversations_api', 'chat') then 'native_messaging'
-        when tic.via_channel in ('email', 'api', 'web', 'system') then 'email'
-        when tic.via_channel in ('instagram_dm', 'sunshine_conversations_facebook_messenger', 'sunshine_conversations_twitter_dm', 'whatsapp') then 'social_media'
-        when tic.via_channel = 'voice' then 'voice'
-        when tic.via_channel in ('sms', 'mobile') then 'mobile'
-        when tic.via_channel in ('side_conversation', 'sample_ticket') then 'internal'
-        else tic.via_channel
-    end as via_channel_category,
+    tic.via_channel,
     tic.via_source_from_title,
     tic.via_source_rel,
     tic.custom_root_cause_employee_experience_,
@@ -85,11 +72,11 @@ select
     end as created_half_interval,
     case
         when datediff('day',tic.created_at,current_date()) > 30 then ' 30 days +'
-        else to_char(tic.created_at,'yyyy-mm-dd')
+        else to_char(tic.created_at, 'yyyy-mm-dd')
     end as created_date_category,
     coalesce(tic.custom_ex_escalated_ticket, tic.custom_fin_crime_escalated_ticket, tic.custom_payroll_escalated_ticket,
             tic.custom_payroll_escalated_ticket, tic.custom_legal_escalated_ticket, tic.custom_mobility_escalated_ticket,
-            tic.custom_ticket_escalated_from ) as escalated_side_ticket,
+            tic.custom_ticket_escalated_from) as escalated_side_ticket,
     case
         when tic.custom_root_cause_support
                 in ('eor__managing_existing_contract__eor_invoices__incorrect_amount',

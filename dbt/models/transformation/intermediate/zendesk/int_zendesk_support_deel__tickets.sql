@@ -74,7 +74,8 @@ norah_spam_tagged_or_csm as (
         sum(case when tg.tag in ('upset_client') then 1 else 0 end) as tags_upset_client,
         sum(case when tg.tag in ('reviews_no_response_from_user') then 1 else 0 end) as tags_reviews_no_response_from_user,
         sum(case when tg.tag in ('dsat_no_involvement') then 1 else 0 end) as tags_dsat_no_involvement,
-        sum(case when tg.tag in ('dsat_remediation') then 1 else 0 end) as tags_dsat_remediation
+        sum(case when tg.tag in ('dsat_remediation') then 1 else 0 end) as tags_dsat_remediation,
+        sum(case when tg.tag in ('phone_support_ticket') then 1 else 0 end) as tags_phone_support_ticket
 
     from
         zd_tickets_tag as tg
@@ -83,7 +84,7 @@ norah_spam_tagged_or_csm as (
         'tier_1', 'tier_2', 'strategic', 'admin_vip', 'admin_reduced_trust', 'client_profiletype', 'employee_profiletype', 'contractor_profiletype', 'l2_misecalated', 'l2_confirmed',
         'escalate_to_kyc', 'escalate_to_emp_exp', 'sent_to_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'escalate_to_sales', 'escalate_to_csm', 'sent_to_csm', 'escalated_to_payroll', 'jira_escalated',
         'poa_verification', 'deel_advance', 'quote_requested', 'amendment_requested', 'account__log_in__2fa_reset', 'other__user_is_non-responsive_from_the_initial_message', 'claim_ticket',
-        'fastlane_declined', 'fastlane_approved', 'client_churn_risk', 'csm_to_call_client', 'request_to_call_client', 'upset_client', 'reviews_no_response_from_user', 'dsat_no_involvement', 'dsat_remediation')
+        'fastlane_declined', 'fastlane_approved', 'client_churn_risk', 'csm_to_call_client', 'request_to_call_client', 'upset_client', 'reviews_no_response_from_user', 'dsat_no_involvement', 'dsat_remediation', 'phone_support_ticket')
     group by 1
 ),
 
@@ -271,8 +272,21 @@ select
 
     t.type,
     t.url,
-    t.via_channel,
-    t.via_channel_category,
+    case
+        when t.via_channel in ('native_messaging', 'sunshine_conversations_api', 'chat') then 'native_messaging'
+        when t.via_channel in ('email', 'api', 'web', 'system') and tg.tags_phone_support_ticket = 0 then 'email'
+        when t.via_channel = 'api' and tg.tags_phone_support_ticket = 1 then 'voice'
+        else t.via_channel
+    end as via_channel,
+    case
+        when via_channel in ('native_messaging', 'sunshine_conversations_api', 'chat') then 'native_messaging'
+        when via_channel in ('email', 'api', 'web', 'system') then 'email'
+        when via_channel in ('instagram_dm', 'sunshine_conversations_facebook_messenger', 'sunshine_conversations_twitter_dm', 'whatsapp') then 'social_media'
+        when via_channel = 'voice' then 'voice'
+        when via_channel in ('sms', 'mobile') then 'mobile'
+        when via_channel in ('side_conversation', 'sample_ticket') then 'internal'
+        else via_channel
+    end as via_channel_category,
     t.via_source_from_id,
     t.via_source_from_title,
     t.via_source_rel,
@@ -375,6 +389,7 @@ select
     tg.tags_reviews_no_response_from_user as has_tag_reviews_no_response_from_user,
     tg.tags_dsat_no_involvement as has_tag_dsat_no_involvement,
     tg.tags_dsat_remediation as has_tag_dsat_remediation,
+    tg.tags_phone_support_ticket as has_tag_phone_support_ticket,
     tg.tag_poa,
     tg.tag_advance,
     tg.tag_eor_quote,
