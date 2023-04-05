@@ -92,9 +92,69 @@ view: deel_mobility_work_authorization_verifications {
     sql: ${TABLE}."UPDATED_AT" ;;
   }
 
+  dimension: hours_in_waiting_assignment {
+    type: number
+    value_format: "0.##"
+    sql: ${TABLE}."HOURS_IN_WAITING_ASSIGNMENT" ;;
+  }
+
+  dimension: hours_in_backlog {
+    type: number
+    value_format: "0.##"
+    sql: ${TABLE}."HOURS_IN_BACKLOG" ;;
+  }
+
+  dimension: hours_in_waiting_legal {
+    type: number
+    value_format: "0.##"
+    sql: ${TABLE}."HOURS_IN_WAITING_LEGAL" ;;
+  }
+
+  dimension: hours_in_waiting_employee_info {
+    type: number
+    value_format: "0.##"
+    sql: ${TABLE}."HOURS_IN_WAITING_EMPLOYEE_INFO" ;;
+  }
+
+  dimension: hours_in_waiting_employee_document {
+    type: number
+    value_format: "0.##"
+    sql: ${TABLE}."HOURS_IN_WAITING_EMPLOYEE_DOCUMENT" ;;
+  }
+
+  dimension: hours_in_waiting_partner{
+    type: number
+    value_format: "0.##"
+    sql: ${TABLE}."HOURS_IN_WAITING_PARTNER" ;;
+  }
+
+  dimension: hours_in_in_progress {
+    type: number
+    value_format: "0.##"
+    sql: ${TABLE}."HOURS_IN_IN_PROGRESS" ;;
+  }
+
+  dimension: hours_in_rejected {
+    type: number
+    value_format: "0.##"
+    sql: ${TABLE}."HOURS_IN_REJECTED" ;;
+  }
+
+  dimension: hours_in_approved {
+    type: number
+    value_format: "0.##"
+    sql: ${TABLE}."HOURS_IN_APPROVED" ;;
+  }
+
+  dimension: hours_to_process_via {
+    type: number
+    value_format: "0.##"
+    sql: ${TABLE}."TOTAL_HOURS_TO_PROCESS_VIA" ;;
+  }
+
   dimension: hours_to_process_wav {
     type: number
-    sql: ${TABLE}."HOURS_TO_PROCESS_WAV" ;;
+    sql: ${TABLE}."TOTAL_HOURS_TO_PROCESS_WAV" ;;
   }
 
   dimension_group:  wav_decision {
@@ -115,6 +175,74 @@ view: deel_mobility_work_authorization_verifications {
 
   measure: count {
     type: count
+    drill_fields: [wav_drill_set*]
+  }
+
+  measure: count_approved {
+    type: count
+    filters: [status: "APPROVED"]
+    drill_fields: [wav_drill_set*]
+  }
+
+  measure: count_rejected {
+    type: count
+    filters: [status: "REJECTED"]
+    drill_fields: [wav_drill_set*]
+  }
+
+  measure: avg_hours_in_waiting_assignment {
+    type: average
+    value_format: "0.##"
+    sql: ${hours_in_waiting_assignment} ;;
+    drill_fields: [wav_drill_set*]
+  }
+
+  measure: avg_hours_in_backlog {
+    type: average
+    value_format: "0.##"
+    sql: ${hours_in_backlog} ;;
+    drill_fields: [wav_drill_set*]
+  }
+
+  measure: avg_hours_in_waiting_legal {
+    type: average
+    value_format: "0.##"
+    sql: ${hours_in_waiting_legal} ;;
+    drill_fields: [wav_drill_set*]
+  }
+
+  measure: avg_hours_in_waiting_employee_info {
+    type: average
+    value_format: "0.##"
+    sql: ${hours_in_waiting_employee_info} ;;
+    drill_fields: [wav_drill_set*]
+  }
+
+  measure: avg_hours_in_waiting_employee_document {
+    type: average
+    value_format: "0.##"
+    sql: ${hours_in_waiting_employee_document} ;;
+    drill_fields: [wav_drill_set*]
+  }
+
+  measure: avg_hours_in_waiting_partner{
+    type: average
+    value_format: "0.##"
+    sql: ${hours_in_waiting_partner} ;;
+    drill_fields: [wav_drill_set*]
+  }
+
+  measure: avg_hours_in_inprogress {
+    type: average
+    value_format: "0.##"
+    sql: ${hours_in_in_progress} ;;
+    drill_fields: [wav_drill_set*]
+  }
+
+  measure: avg_hours_in_rejected {
+    type: average
+    value_format: "0.##"
+    sql: ${hours_in_rejected} ;;
     drill_fields: [wav_drill_set*]
   }
 

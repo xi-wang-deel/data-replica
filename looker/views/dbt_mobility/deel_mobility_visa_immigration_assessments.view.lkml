@@ -97,14 +97,76 @@ view: deel_mobility_visa_immigration_assessments {
     sql: ${TABLE}."UPDATED_AT" ;;
   }
 
+  dimension: hours_in_waiting_assignment {
+    type: number
+    value_format: "0.##"
+    sql: ${TABLE}."HOURS_IN_WAITING_ASSIGNMENT" ;;
+  }
+
+  dimension: hours_in_backlog {
+    type: number
+    value_format: "0.##"
+    sql: ${TABLE}."HOURS_IN_BACKLOG" ;;
+  }
+
+  dimension: hours_in_waiting_fee_payment {
+    type: number
+    value_format: "0.##"
+    sql: ${TABLE}."HOURS_IN_WAITING_FEE_PAYMENT" ;;
+  }
+
+  dimension: hours_in_waiting_fee_approval {
+    type: number
+    value_format: "0.##"
+    sql: ${TABLE}."HOURS_IN_WAITING_FEE_APPROVAL" ;;
+  }
+
+  dimension: hours_in_waiting_information {
+    type: number
+    value_format: "0.##"
+    sql: ${TABLE}."HOURS_IN_WAITING_INFORMATION" ;;
+  }
+
+  dimension: hours_in_employee_update {
+    type: number
+    value_format: "0.##"
+    sql: ${TABLE}."HOURS_IN_EMPLOYEE_UPDATE" ;;
+  }
+
+  dimension: hours_in_in_progress {
+    type: number
+    value_format: "0.##"
+    sql: ${TABLE}."HOURS_IN_IN_PROGRESS" ;;
+  }
+
+  dimension: hours_in_ineligible {
+    type: number
+    value_format: "0.##"
+    sql: ${TABLE}."HOURS_IN_INELIGIBLE" ;;
+  }
+
+  dimension: hours_in_done {
+    type: number
+    value_format: "0.##"
+    sql: ${TABLE}."HOURS_IN_DONE" ;;
+  }
+
   dimension: hours_to_process_via {
     type: number
     value_format: "0.##"
-    sql: ${TABLE}."HOURS_TO_PROCESS_VIA" ;;
+    sql: ${TABLE}."TOTAL_HOURS_TO_PROCESS_VIA" ;;
   }
 
-  dimension: via_decision_date {
-    type: number
+  dimension_group: via_decision {
+    type: time
+    timeframes: [
+      raw,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
     sql: ${TABLE}."VIA_DECISION_DATE" ;;
   }
 
@@ -112,6 +174,62 @@ view: deel_mobility_visa_immigration_assessments {
 
   measure: count {
     type: count
+    drill_fields: [via_drill*]
+  }
+
+  measure: avg_hours_in_waiting_assignment {
+    type: average
+    value_format: "0.##"
+    sql: ${hours_in_waiting_assignment} ;;
+    drill_fields: [via_drill*]
+  }
+
+  measure: avg_hours_in_backlog {
+    type: average
+    value_format: "0.##"
+    sql: ${hours_in_backlog} ;;
+    drill_fields: [via_drill*]
+  }
+
+  measure: avg_hours_in_waiting_fee_payment {
+    type: average
+    value_format: "0.##"
+    sql: ${hours_in_waiting_fee_payment} ;;
+    drill_fields: [via_drill*]
+  }
+
+  measure: avg_hours_in_waiting_fee_approval {
+    type: average
+    value_format: "0.##"
+    sql: ${hours_in_waiting_fee_approval} ;;
+    drill_fields: [via_drill*]
+  }
+
+  measure: avg_hours_in_waiting_information {
+    type: average
+    value_format: "0.##"
+    sql: ${hours_in_waiting_information} ;;
+    drill_fields: [via_drill*]
+  }
+
+  measure: avg_hours_in_employee_update {
+    type: average
+    value_format: "0.##"
+    sql: ${hours_in_employee_update} ;;
+    drill_fields: [via_drill*]
+  }
+
+  measure: avg_hours_in_inprogress {
+    type: average
+    value_format: "0.##"
+    sql: ${hours_in_in_progress} ;;
+    drill_fields: [via_drill*]
+  }
+
+  measure: avg_hours_in_ineligible {
+    type: average
+    value_format: "0.##"
+    sql: ${hours_in_ineligible} ;;
     drill_fields: [via_drill*]
   }
 
