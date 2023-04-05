@@ -4,7 +4,15 @@
     tags = ['deel_hr','daily']
 ) }}
 
-with demos as (
+with enabled_orgs as (
+    select org.organization_id
+    from {{ ref('dim_organization') }} as org
+    where
+        deel_hr_enabled = true
+        and (account_id is not null or total_contracts_ever > 0)
+),
+
+demos as (
     select
         org.organization_id,
         date_trunc(day,demo.created_date) as demo_booked_date,
@@ -61,7 +69,7 @@ deel_hr_enabled as (
 
 merged_data as (
     select
-        demos.organization_id,
+        enabled_orgs.organization_id,
         demos.demo_booked_date,
         demos.demo_completed_date,
         o1.first_employee_added_date,
@@ -70,15 +78,17 @@ merged_data as (
         op.opportunity_won_date,
         dhr.deel_hr_enabled_date
 
-    from demos
+    from enabled_orgs
+    left join demos
+        on enabled_orgs.organization_id = demos.organization_id
     left join orgs_first_employee_added_date o1
-        on demos.organization_id = o1.organization_id
+        on enabled_orgs.organization_id = o1.organization_id
     left join orgs_second_employee_added_date o2
-        on demos.organization_id = o2.organization_id
+        on enabled_orgs.organization_id = o2.organization_id
     left join opportunities op
-        on demos.organization_id = op.organization_id
+        on enabled_orgs.organization_id = op.organization_id
     left join deel_hr_enabled dhr
-        on demos.organization_id = dhr.organization_id
+        on enabled_orgs.organization_id = dhr.organization_id
 )
 
 select *
