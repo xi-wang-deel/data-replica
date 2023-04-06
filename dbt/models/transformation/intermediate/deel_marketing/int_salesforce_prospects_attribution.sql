@@ -1,0 +1,91 @@
+{{ config(
+    schema = "marketing",
+    materialized = "view",
+    tags = ["salesforce"]
+) }}
+
+with prospects_base as (
+    select * from {{ ref('salesforce_prospects') }}
+),
+
+prospects as (
+    select
+        prospect_id,
+        heap_id,
+        prospect_created_at,
+        marketing_qualified_at,
+        iff(marketing_qualified_at is not null, 1, 0) as marketing_qualified,
+        iff(first_demo_date is not null, 1, 0) as demo_booked,
+        iff(sales_working_at is not null, 1, 0) as sales_working
+    from prospects_base
+),
+
+touchpoints as (
+    select * from {{ ref('int_attribution_touchpoints') }}
+),
+
+touchpoints_prospects as (
+    select
+        {{ dbt_utils.star(ref('int_attribution_touchpoints')) }},
+        prospects.heap_id,
+        prospects.marketing_qualified,
+        prospects.demo_booked,
+        prospects.sales_working,
+        prospects.prospect_created_at,
+        prospects.marketing_qualified_at
+    from touchpoints
+        left join prospects
+            using (prospect_id)
+    where touchpoints.touched_at between '2023-01-01 00:00:00' and coalesce(prospects.marketing_qualified_at, current_timestamp)
+),
+
+with_rank as (
+    select
+        *,
+        row_number() over (partition by prospect_id order by touched_at) as event_rank_asc,
+        row_number() over (partition by prospect_id order by touched_at desc) as event_rank_desc,
+        count(surrogate_campaign_id) over (partition by prospect_id) as num_touches
+    from touchpoints_prospects
+),
+
+with_attribution as (
+    select
+        *,
+        iff(event_rank_asc = 1, 1.0, 0.0) as first_touch_multiplier,
+        iff(event_rank_desc = 1, 1.0, 0.0) as last_touch_multiplier,
+        case when num_touches = 1 then 1.0
+            when event_rank_asc = 1 or event_rank_desc = 1 then 0.5
+            else 0.0
+        end as fifty_fifty_multiplier,
+        (1.0 / nullif(num_touches, 0)) * event_rank_desc as position_decay_multiplier,
+        1.0 / nullif(num_touches, 0) as even_touch_multiplier
+    from with_rank
+)
+
+select
+    -- IDs
+    touchpoint_id,
+    prospect_id,
+    surrogate_campaign_id,
+    heap_id,
+
+    -- Source
+    touchpoint_source,
+
+    -- Attribution multipliers
+    first_touch_multiplier,
+    last_touch_multiplier,
+    fifty_fifty_multiplier,
+    position_decay_multiplier,
+    even_touch_multiplier,
+
+    -- Conversions
+    marketing_qualified,
+    demo_booked,
+    sales_working,
+
+    -- Milestones
+    prospect_created_at,
+    marketing_qualified_at
+
+from with_attribution

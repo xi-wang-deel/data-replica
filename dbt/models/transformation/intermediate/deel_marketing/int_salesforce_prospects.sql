@@ -1,7 +1,6 @@
 {{ config(
     schema = "marketing",
-    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    materialized = "table",
+    materialized = "view",
     tags = ["salesforce"]
 ) }}
 
@@ -13,27 +12,27 @@ with leads as (
 contacts as (
     select *
     from {{ ref('stg_salesforce_deel__contacts') }}
-    ),
+),
 
 contact_roles as (
     select *
     from {{ ref('stg_salesforce_deel__opportunity_contact_roles') }}
-    ),
+),
 
 opportunities as (
     select *
     from {{ ref('stg_salesforce_deel__opportunities') }}
-    ),
+),
 
 opportunity_owners as (
     select *
-    from {{ ref('salesforce_opportunity_owners') }}
-    ),
+    from {{ ref('int_salesforce_opportunity_owners') }}
+),
 
 accounts as (
     select *
     from {{ ref('stg_salesforce_deel__accounts') }}
-    ),
+),
 
 contact_opportunity as (
     select
@@ -74,7 +73,7 @@ lead_contact as (
         coalesce(c.status, l.status) as status,
         coalesce(c.sub_status, l.sub_status) as sub_status,
         coalesce(c.status_details, l.status_details) as status_details,
-        c.is_no_show as is_no_show,
+        c.is_no_show,
 
         -- Opportunity Info
         co.opportunity_type,
@@ -156,5 +155,4 @@ select
         when lead_source like 'Referral%' then 'Referral'
         else 'Other'
     end as lead_source_type
-    from lead_contact
-    qualify row_number() over (partition by coalesce(contact_id, lead_id) order by prospect_created_at) = 1
+from lead_contact

@@ -1,0 +1,86 @@
+{{ config(
+    schema = "marketing",
+    materialized = "view",
+    tags = ["salesforce"]
+) }}
+
+with opportunities_base as (
+    select * from {{ ref('salesforce_opportunities') }}
+),
+
+opportunities as (
+    select
+        opportunity_id,
+        opportunity_close_date,
+        iff(sales_qualified_date is not null, 1, 0) as sales_qualified,
+        iff(opportunity_close_date is not null and stage_name = 'Closed Won', 1, 0) as closed_won
+    from opportunities_base
+),
+
+contact_roles as (
+    select * from {{ ref('stg_salesforce_deel__opportunity_contact_roles') }}
+),
+
+touchpoints as (
+    select * from {{ ref('int_attribution_touchpoints') }}
+),
+
+touchpoints_opportunities as (
+    select
+        {{ dbt_utils.star(ref('int_attribution_touchpoints'), relation_alias='touchpoints') }},
+        opportunities.opportunity_close_date,
+        opportunities.opportunity_id,
+        opportunities.sales_qualified,
+        opportunities.closed_won
+    from touchpoints
+        left join contact_roles
+            on touchpoints.contact_id = contact_roles.contact_id
+        left join opportunities
+            on contact_roles.opportunity_id = opportunities.opportunity_id
+    where touchpoints.touched_at between '2023-01-01 00:00:00' and coalesce(opportunities.opportunity_close_date,
+                                                                            current_timestamp)
+),
+
+with_rank as (
+    select
+        *,
+        row_number() over (partition by opportunity_id order by touched_at) as event_rank_asc,
+        row_number() over (partition by opportunity_id order by touched_at desc) as event_rank_desc,
+        count(surrogate_campaign_id) over (partition by opportunity_id) as num_touches
+    from touchpoints_opportunities
+),
+
+with_attribution as (
+    select
+        *,
+        iff(event_rank_asc = 1, 1.0, 0.0) as first_touch_multiplier,
+        iff(event_rank_desc = 1, 1.0, 0.0) as last_touch_multiplier,
+        case when num_touches = 1 then 1.0
+            when event_rank_asc = 1 or event_rank_desc = 1 then 0.5
+            else 0.0
+        end as fifty_fifty_multiplier,
+        (1.0 / nullif(num_touches, 0)) * event_rank_desc as position_decay_multiplier,
+        1.0 / nullif(num_touches, 0) as even_touch_multiplier
+    from with_rank
+)
+
+select
+    -- IDs
+    touchpoint_id,
+    opportunity_id,
+
+    -- Attribution multipliers
+    first_touch_multiplier,
+    last_touch_multiplier,
+    fifty_fifty_multiplier,
+    position_decay_multiplier,
+    even_touch_multiplier,
+
+    -- Conversions
+    sales_qualified,
+    closed_won,
+
+    -- Milestones
+    opportunity_close_date
+
+from with_attribution

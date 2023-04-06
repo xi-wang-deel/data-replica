@@ -19,22 +19,22 @@ models:
         description: |
           {{ doc("google_sheets_deel_revops_new_logo_targets__region") }}
 
-      - name: target_month
+      - name: sub_region
         description: |
           {{ doc("google_sheets_deel_revops_new_logo_targets__sub_region") }}
 
-      - name: target_month
+      - name: segment
         description: |
           {{ doc("google_sheets_deel_revops_new_logo_targets__segment") }}
 
-      - name: region
+      - name: tier
         description: |
           {{ doc("google_sheets_deel_revops_new_logo_targets__tier") }}
 
-      - name: target_month
+      - name: target_per_org
         description: |
           {{ doc("google_sheets_deel_revops_new_logo_targets__target_per_org") }}
 
-      - name: target_month
+      - name: target_per_ae
         description: |
           {{ doc("google_sheets_deel_revops_new_logo_targets__target_per_ae") }}

@@ -10,7 +10,7 @@ with final_heap_model as (
         period as day,
         channel_group,
         channel,
-        campaign,
+        coalesce(campaign, 'campaign_not_available') as campaign,
         sum(case when category = 'attribution_uniques' then occurences else 0 end) as attribution_uniques,
         sum(case when category = 'attribution_object_created' then occurences else 0 end) as attribution_object_created,
         sum(case when category = 'attribution_demo_booked' then occurences else 0 end) as attribution_demo_booked,
@@ -32,7 +32,7 @@ all_platform_data_channels as (
         day,
         channel_group,
         channel,
-        campaign_name as campaign,
+        coalesce(campaign_name, 'campaign_not_available') as campaign,
         sum(impressions) as impressions,
         sum(clicks) as clicks,
         sum(engagements) as engagements,
@@ -102,10 +102,11 @@ first_day_of_campaign as (
 last_day_with_spend as (
     select
         campaign,
+        channel,
         max(day) as last_paid_day
     from final_table_base
     where spend != 0
-    group by campaign
+    group by 1, 2
 ),
 
 last_day_with_conversion as (
@@ -162,6 +163,7 @@ from
     final_table_base f
     left join last_day_with_spend ldws
         on f.campaign = ldws.campaign
+        and f.channel = ldws.channel
     left join first_day_of_campaign fdoc
         on f.channel = fdoc.channel
         and f.campaign = fdoc.campaign

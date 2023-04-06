@@ -1,6 +1,5 @@
 {{ config(
     schema = "marketing",
-    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     materialized = "table",
     tags = ["salesforce"]
 ) }}
@@ -10,7 +9,7 @@ with opportunities as (
 ),
 
 opportunity_owners as (
-    select * from {{ ref('salesforce_opportunity_owners') }}
+    select * from {{ ref('int_salesforce_opportunity_owners') }}
 ),
 
 accounts as (
@@ -59,15 +58,20 @@ select
     opportunities.sales_qualified_date,
     opportunities.opportunity_close_date,
     case when opportunities.stage_name = 'Closed Won'
-        then opportunities.opportunity_close_date end as closed_won_date,
+        then opportunities.opportunity_close_date
+    end as closed_won_date,
 
     -- Owner Fields
-    {{ dbt_utils.star(from=ref('salesforce_opportunity_owners'), except=['opportunity_id',
+    {{ dbt_utils.star(from=ref('int_salesforce_opportunity_owners'), except=['opportunity_id',
                                                                       'opportunity_owner_id',
                                                                       'opportunity_created_at']) }}
 
 from opportunities
-    left join opportunity_owners on opportunities.opportunity_id = opportunity_owners.opportunity_id
-    left join opportunity_contact_roles on opportunities.opportunity_id = opportunity_contact_roles.opportunity_id
-    left join opportunity_line_items on opportunities.opportunity_id = opportunity_line_items.opportunity_id
-    left join accounts on opportunities.account_id = accounts.account_id
+    left join opportunity_owners
+        on opportunities.opportunity_id = opportunity_owners.opportunity_id
+    left join opportunity_contact_roles
+        on opportunities.opportunity_id = opportunity_contact_roles.opportunity_id
+    left join opportunity_line_items
+        on opportunities.opportunity_id = opportunity_line_items.opportunity_id
+    left join accounts
+        on opportunities.account_id = accounts.account_id
