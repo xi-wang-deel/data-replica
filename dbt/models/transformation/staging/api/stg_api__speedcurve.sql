@@ -8,11 +8,12 @@
 
 select
     site_name,
-    first_contentful_paint,
-    largest_contentful_paint,
-    time_to_interactive,
-    total_blocking_time,
-    cumulative_layout_shift,
-    speedindex as speed_index,
-    timestamp as created_at
+    first_contentful_paint / 1000.0 as first_contentful_paint_secs,
+    largest_contentful_paint / 1000.0 as largest_contentful_paint_secs,
+    time_to_interactive / 1000.0 as time_to_interactive_secs,
+    total_blocking_time / 1000.0 as total_blocking_time_secs,
+    speedindex / 1000.0 as speed_index_secs,
+    cumulative_layout_shift as cumulative_layout_shift,
+    lighthouse_performance,
+    cast(timestamp as timestamp) as created_at
 from {{ source('api', 'speedcurve') }}
