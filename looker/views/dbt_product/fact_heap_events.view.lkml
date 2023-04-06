@@ -107,6 +107,16 @@ view: fact_heap_events {
     sql: ${TABLE}."PARAMETER_WORK_EMAIL" ;;
   }
 
+    dimension: global_parameter_env {
+    type: string
+    sql: ${TABLE}."GLOBAL_PARAMETER_ENV" ;;
+  }
+
+    dimension: event_name {
+    type: string
+    sql: ${TABLE}."EVENT_NAME" ;;
+  }
+
 
 ############
 # MEASURES #

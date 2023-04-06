@@ -416,6 +416,13 @@ explore: signup_and_onboarding {
     relationship: one_to_many
     sql_on: ${signup_and_onboarding.profile_id} = ${csat_ratings.profile_id} ;;
   }
+
+  join: organizations {
+    from: dim_organization
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${profiles.last_organization_id} = ${organizations.organization_id} ;;
+  }
 }
 
 explore: dim_signup_and_onbaording_steps_organizations {
