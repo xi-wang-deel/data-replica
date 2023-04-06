@@ -2790,7 +2790,7 @@ combine as (
                 on ieen.issue_id = ilsp.issue_id
 )
 
-select
+select distinct
     issue_id,
     created_at,
     issue_key,
