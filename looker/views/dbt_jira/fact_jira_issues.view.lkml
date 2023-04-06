@@ -484,6 +484,12 @@ dimension_group: sla_start_timer{
     sql: ${TABLE}."LAST_FIELD_UPDATE_DATE" ;;
   }
 
+  dimension: oshd_tier {
+    type: string
+    sql: ${TABLE}."OSHD_TIER" ;;
+    description: "Indicates the tier of an OSHD ticket."
+  }
+
   dimension: oshd_subcategory {
     type: string
     sql: ${TABLE}."OSHD_SUBCATEGORY" ;;
