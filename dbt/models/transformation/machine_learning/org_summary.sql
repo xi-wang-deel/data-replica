@@ -9,7 +9,7 @@ with last_invoice_paid as (
         i.organization_id,
         min(i.paid_at) as first_invoice_paid_at,
         max(i.paid_at) as last_invoice_paid_at,
-        date_trunc('month', current_date()) - interval '2 month' as churn_cutoff_at,
+        date_trunc('month', current_date()) - interval '1 month' as churn_cutoff_at,
         max(case when i.paid_at < churn_cutoff_at then i.paid_at end) as window_last_invoice_paid_at,
         last_day(window_last_invoice_paid_at) + interval '1 day' as invoice_cutoff_at,
         iff(invoice_cutoff_at < churn_cutoff_at, invoice_cutoff_at, churn_cutoff_at) as data_cutoff_at
@@ -311,10 +311,11 @@ from
     left join hr_integrations_synced his
         on his.organization_id = org.organization_id
 
-where 
-    lip.window_last_invoice_paid_at is not null  -- has paid at least 1 invoice in the churn window
-    and month_tenure > 2  -- so we need at least 2 months tenure
-    and churned is not null
+where
+    churned is not null
+    -- Following conditions would introduce bias against recent signup, removed
+    -- and lip.window_last_invoice_paid_at is not null  -- has paid at least 1 invoice before cutoff
+    -- and month_tenure > 2  -- so we need at least 2 months tenure
 
 -- QA
 -- Fails if window not correctly formed
