@@ -285,6 +285,10 @@ view: eor_employee_onboarding_funnel_and_cohorts {
         NULL
       {% endif %} ;;
     drill_fields: [detail*]
+    link: {label: "Country Aggregation"  url: "{{ agg_country._link }}"}
+    link: {label: "Region Aggregation"  url: "{{ agg_region._link }}"}
+    link: {label: "Organization Aggregation"  url: "{{ agg_organization._link }}"}
+    link: {label: "CSM Tier Aggregation"  url: "{{ agg_csm_tier._link }}"}
   }
 
 # ------------------------------------------------------------------------------------------
@@ -1097,6 +1101,10 @@ view: eor_employee_onboarding_funnel_and_cohorts {
     label: "Count step 0 - SOW signed / Email sent to employee"
     type: count
     drill_fields: [detail*]
+    link: {label: "Country Aggregation"  url: "{{ agg_country._link }}"}
+    link: {label: "Region Aggregation"  url: "{{ agg_region._link }}"}
+    link: {label: "Organization Aggregation"  url: "{{ agg_organization._link }}"}
+    link: {label: "CSM Tier Aggregation"  url: "{{ agg_csm_tier._link }}"}
   }
 
   measure: count_cancelled {
@@ -1252,8 +1260,11 @@ view: eor_employee_onboarding_funnel_and_cohorts {
       contract.admin_dash_link,
       eor_employee_onboarding_flows.employee_manager_link,
       eor_employee_onboarding_flows.onboarding_id,
-      country.country,
       eor_contracts_base.employee_legal_name,
+      country.country,
+      country.deel_region,
+      organization.company_name,
+      organization.csm_tier,
       eor.eor_name,
       eor_contracts_base.start_date,
       eor_contracts_base.actual_start_date,
@@ -1268,6 +1279,36 @@ view: eor_employee_onboarding_funnel_and_cohorts {
       step5_employee_agreement_signed_by_employee_timestamp_time,
       step6_employee_agreement_countersigned_by_deel_timestamp_time
     ]
+  }
+
+# ------------------------------------------------------------------------------------------
+# ------------------------------------------------------------------------------------------
+# Drill-down dummmy measures
+# ------------------------------------------------------------------------------------------
+# ------------------------------------------------------------------------------------------
+
+  measure: agg_country {
+    drill_fields: [country.country, count]
+    hidden:yes
+    sql: 1=1 ;;
+  }
+
+  measure: agg_region {
+    drill_fields: [country.deel_region, count]
+    hidden:yes
+    sql: 1=1 ;;
+  }
+
+  measure: agg_organization {
+    drill_fields: [organization.company_name, count]
+    hidden:yes
+    sql: 1=1 ;;
+  }
+
+  measure: agg_csm_tier {
+    drill_fields: [organization.csm_tier, count]
+    hidden:yes
+    sql: 1=1 ;;
   }
 
 }
