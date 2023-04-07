@@ -57,7 +57,7 @@ with_attribution as (
             when event_rank_asc = 1 or event_rank_desc = 1 then 0.5
             else 0.0
         end as fifty_fifty_multiplier,
-        (1.0 / nullif(num_touches, 0)) * event_rank_desc as position_decay_multiplier,
+        1.0 * event_rank_desc / sum(event_rank_desc) over (partition by prospect_id) as position_decay_multiplier,
         1.0 / nullif(num_touches, 0) as even_touch_multiplier
     from with_rank
 )
@@ -85,6 +85,7 @@ select
     sales_working,
 
     -- Milestones
+    touched_at,
     prospect_created_at,
     marketing_qualified_at
 
