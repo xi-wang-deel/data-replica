@@ -123,7 +123,7 @@ select
     iff(health_benefit_usd > 0 or inv.health_allowance_usd > 0, hiar.premium_paid, 0) as insurance_premium_paid,
     insurance_premium_paid / inv.fx_rate as insurance_premium_paid_usd,
     hiar.date_month,
-    hprov.name as health_provider_name
+    coalesce(hprov.name, bp.name) as health_provider_name
     -- Elijah removed the revenue_premium_share_usd logic from this model on 2023-02-16. Please use logic from base_eor_healthcare_events in the future
 from invoice_data inv
     join {{ date_snapshot('contract_snapshot', 'contract_id') }} c
@@ -144,3 +144,7 @@ from invoice_data inv
         on hp.health_plan_group_id = hpg.health_plan_group_id
     left join {{ ref('dim_health_provider') }} hprov
         on hpg.health_provider_id = hprov.health_provider_id
+    left join {{ ref('dim_provider_plans') }} as pp
+            on hiar.employee_selected_health_plan_id = pp.provider_plan_id
+    left join {{ ref('dim_benefit_providers') }} as bp
+        on pp.benefit_provider_id = bp.benefit_provider_id
