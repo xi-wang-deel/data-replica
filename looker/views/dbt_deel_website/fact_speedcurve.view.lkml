@@ -16,9 +16,9 @@ view: fact_speedcurve {
     sql: ${TABLE}."CREATED_AT" ;;
   }
 
-  measure: avg_cumulative_layout_shift_secs {
+  measure: avg_cumulative_layout_shift {
     type: average
-    sql: ${TABLE}."CUMULATIVE_LAYOUT_SHIFT_SECS" ;;
+    sql: ${TABLE}."CUMULATIVE_LAYOUT_SHIFT" ;;
     value_format_name: decimal_1
   }
 
