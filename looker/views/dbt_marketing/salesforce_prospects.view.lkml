@@ -1,6 +1,6 @@
-view: fact_salesforce_prospects {
+view: salesforce_prospects {
   view_label: "Prospects"
-  sql_table_name: "DBT_MARKETING"."FACT_SALESFORCE_PROSPECTS"
+  sql_table_name: "DBT_MARKETING"."SALESFORCE_PROSPECTS"
     ;;
 
   dimension: company {
@@ -524,9 +524,9 @@ view: fact_salesforce_prospects {
     group_label: "Dynamic Dimension"
     sql:
       case
-        when {% parameter fact_salesforce_prospects.period_component %} = 'Day' then  ${prospect_created_date}
-        when {% parameter fact_salesforce_prospects.period_component %} = 'Month' then ${prospect_created_month}
-        when {% parameter fact_salesforce_prospects.period_component %} = 'Quarter' then ${prospect_created_quarter}
+        when {% parameter salesforce_prospects.period_component %} = 'Day' then  ${prospect_created_date}
+        when {% parameter salesforce_prospects.period_component %} = 'Month' then ${prospect_created_month}
+        when {% parameter salesforce_prospects.period_component %} = 'Quarter' then ${prospect_created_quarter}
       end ;;
   }
 
@@ -534,9 +534,9 @@ view: fact_salesforce_prospects {
     group_label: "Dynamic Dimension"
     sql:
       case
-        when {% parameter fact_salesforce_prospects.period_component %} = 'Day' then  ${marketing_qualified_date}
-        when {% parameter fact_salesforce_prospects.period_component %} = 'Month' then ${marketing_qualified_month}
-        when {% parameter fact_salesforce_prospects.period_component %} = 'Quarter' then ${marketing_qualified_quarter}
+        when {% parameter salesforce_prospects.period_component %} = 'Day' then  ${marketing_qualified_date}
+        when {% parameter salesforce_prospects.period_component %} = 'Month' then ${marketing_qualified_month}
+        when {% parameter salesforce_prospects.period_component %} = 'Quarter' then ${marketing_qualified_quarter}
       end ;;
   }
 
@@ -544,9 +544,9 @@ view: fact_salesforce_prospects {
     group_label: "Dynamic Dimension"
     sql:
       case
-        when {% parameter fact_salesforce_prospects.period_component %} = 'Day' then  ${sales_working_date}
-        when {% parameter fact_salesforce_prospects.period_component %} = 'Month' then ${sales_working_month}
-        when {% parameter fact_salesforce_prospects.period_component %} = 'Quarter' then ${sales_working_quarter}
+        when {% parameter salesforce_prospects.period_component %} = 'Day' then  ${sales_working_date}
+        when {% parameter salesforce_prospects.period_component %} = 'Month' then ${sales_working_month}
+        when {% parameter salesforce_prospects.period_component %} = 'Quarter' then ${sales_working_quarter}
       end ;;
   }
 
