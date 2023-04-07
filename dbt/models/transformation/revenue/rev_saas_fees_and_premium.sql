@@ -135,7 +135,7 @@ fees as (
         'v2' as version,
         coalesce(inv.paid_at, inv.money_received_at) as paid_at,
         case
-            when inv.contract_id = -232 and to_char(inv.issued_at, 'YYYY-MM') = '2023-03' then '2023-02-' || least(to_char(inv.issued_at, 'DD'), '28') -- CFO decision to move 365k revenue from March'23 to Feb'23
+            when inv.contract_id = -232 and inv.paid_at < '2023-04-07' then '2023-02-' || least(to_char(inv.issued_at, 'DD'), '28') -- CFO decision to move 365k revenue from March'23 to Feb'23
             else inv.issued_at
         end as issued_at,
         inv.currency as currency,
