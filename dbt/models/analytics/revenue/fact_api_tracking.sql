@@ -1,6 +1,7 @@
 {{
   config(
     materialized = 'incremental',
+    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'revenue',
     tags = ['hourly', 'revenue']
   )
