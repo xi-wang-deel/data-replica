@@ -178,6 +178,12 @@ sources:
       - name: employeemappings
       - name: resources
 
+  - name: deel_payroll_change_logs
+    database: RAW
+    tables:
+      - name: change_log
+      - name: data_points
+
   - name: deel_treasury
     database: RAW
     tables:

@@ -1,0 +1,67 @@
+version: 2
+
+snapshots:
+  - name: deel_payroll_change_logs__change_log_snapshot
+    description: |
+      Data Owner: Yujun Liu
+
+      DEV Owner: Core Payroll
+
+      This snapshot is for tracking historical logs from our deel_payroll_change_logs.change_log data source in PostgreSQL.
+
+    columns:
+      - name: id
+        description: |
+          {{ doc("deel_payroll_change_logs_change_log__id") }}
+        tests:
+          - unique:
+              where: "dbt_valid_to is null"
+          - not_null
+
+      - name: audit_id
+        description: |
+          {{ doc("deel_payroll_change_logs_change_log__audit_id") }}
+
+      - name: audit_timestamp_clk
+        description: |
+          {{ doc("deel_payroll_change_logs_change_log__audit_timestamp_clk") }}
+
+      - name: pkey
+        description: |
+          {{ doc("deel_payroll_change_logs_change_log__pkey") }}
+
+      - name: old_value
+        description: |
+          {{ doc("deel_payroll_change_logs_change_log__old_value") }}
+
+      - name: new_value
+        description: |
+          {{ doc("deel_payroll_change_logs_change_log__new_value") }}
+
+      - name: country
+        description: |
+          {{ doc("deel_payroll_change_logs_change_log__country") }}
+
+      - name: legal_entity_id
+        description: |
+          {{ doc("deel_payroll_change_logs_change_log__legal_entity_id") }}
+
+      - name: legal_entity_name
+        description: |
+          {{ doc("deel_payroll_change_logs_change_log__legal_entity_name") }}
+
+      - name: employee_contract_oid
+        description: |
+          {{ doc("deel_payroll_change_logs_change_log__employee_contract_oid") }}
+
+      - name: employee_legal_name
+        description: |
+          {{ doc("deel_payroll_change_logs_change_log__employee_legal_name") }}
+
+      - name: data_point_id
+        description: |
+          {{ doc("deel_payroll_change_logs_change_log__data_point_id") }}
+
+      - name: is_checked_by_prm
+        description: |
+          {{ doc("deel_payroll_change_logs_change_log__is_checked_by_prm") }}

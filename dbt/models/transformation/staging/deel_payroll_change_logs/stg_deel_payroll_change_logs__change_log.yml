@@ -1,0 +1,50 @@
+version: 2
+
+snapshots:
+  - name: stg_deel_payroll_change_logs__change_log
+    description: |
+      Data Owner: Yujun Liu
+
+      DEV Owner: Core Payroll
+
+      This model is for storing the active records for the deel_payroll_change_logs__change_log_snapshot. Light transformations are performed here to make the data ready for further data modeling.
+
+    columns:
+      - name: change_log_id
+        description: |
+          {{ doc("deel_payroll_change_logs_change_log__id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: pkey
+        description: |
+          {{ doc("deel_payroll_change_logs_change_log__pkey") }}
+
+      - name: employment_country_code
+        description: |
+          {{ doc("deel_payroll_change_logs_change_log__country") }}
+
+      - name: legal_entity_id
+        description: |
+          {{ doc("deel_payroll_change_logs_change_log__legal_entity_id") }}
+
+      - name: legal_entity_name
+        description: |
+          {{ doc("deel_payroll_change_logs_change_log__legal_entity_name") }}
+
+      - name: employee_contract_oid
+        description: |
+          {{ doc("deel_payroll_change_logs_change_log__employee_contract_oid") }}
+
+      - name: data_point_id
+        description: |
+          {{ doc("deel_payroll_change_logs_change_log__data_point_id") }}
+
+      - name: is_checked_by_prm
+        description: |
+          {{ doc("deel_payroll_change_logs_change_log__is_checked_by_prm") }}
+
+      - name: last_checked_at
+        description: |
+          last time the data change was checked by a PRM

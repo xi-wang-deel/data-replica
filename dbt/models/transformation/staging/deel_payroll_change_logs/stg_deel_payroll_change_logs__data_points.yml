@@ -1,0 +1,37 @@
+version: 2
+
+models:
+
+  - name: stg_deel_payroll_change_logs__data_points
+    description: |
+      Data Owner: Yujun Liu
+
+      DEV Owner: Core Payroll
+
+      This model is to store all the data points available in payroll data change management tool
+
+    columns:
+      - name: data_point_id
+        description: |
+          {{ doc("stg_deel_payroll_change_logs_data_points__data_point_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: path
+        description: |
+          {{ doc("stg_deel_payroll_change_logs_data_points__path") }}
+
+      - name: schema_name
+        description: |
+          {{ doc("stg_deel_payroll_change_logs_data_points__schema_name") }}
+
+      - name: table_name
+        description: |
+          {{ doc("stg_deel_payroll_change_logs_data_points__table_name") }}
+
+      - name: data_point_name
+        description: |
+          {{ doc("stg_deel_payroll_change_logs_data_points__data_point_name") }}
+        tests:
+          - not_null

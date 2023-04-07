@@ -1,0 +1,54 @@
+version: 2
+
+snapshots:
+  - name: data_changes_management_logs
+    description: |
+      Data Owner: Yujun Liu
+
+      DEV Owner: Core Payroll
+
+      This model is for surfacing the data change management data in the Analytics database. This dataset is used to power the Looker data change management explore.
+
+    columns:
+      - name: change_log_id
+        description: |
+          {{ doc("deel_payroll_change_logs_change_log__id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: pkey
+        description: |
+          {{ doc("deel_payroll_change_logs_change_log__pkey") }}
+
+      - name: employment_country_code
+        description: |
+          {{ doc("deel_payroll_change_logs_change_log__country") }}
+
+      - name: legal_entity_id
+        description: |
+          {{ doc("deel_payroll_change_logs_change_log__legal_entity_id") }}
+
+      - name: legal_entity_name
+        description: |
+          {{ doc("deel_payroll_change_logs_change_log__legal_entity_name") }}
+
+      - name: employee_contract_oid
+        description: |
+          {{ doc("deel_payroll_change_logs_change_log__employee_contract_oid") }}
+
+      - name: data_point_id
+        description: |
+          {{ doc("deel_payroll_change_logs_change_log__data_point_id") }}
+
+      - name: is_checked_by_prm
+        description: |
+          {{ doc("deel_payroll_change_logs_change_log__is_checked_by_prm") }}
+
+      - name: last_checked_at
+        description: |
+          last time the data change was checked by a PRM
+
+      - name: data_point_name
+        description: |
+          {{ doc("stg_deel_payroll_change_logs_data_points__data_point_name") }}
