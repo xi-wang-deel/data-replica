@@ -1,0 +1,52 @@
+version: 2
+
+models:
+
+  - name: stg_deel_public__wait_list_subscriptions
+    description: |
+      Data Owner: Penko Atanaschev
+
+      DEV Owner: Octavio Carpes & Janberk Arikan & Bruno Gregorio
+
+      This model collects all the data for the mobility visa wait list subscriptions feature. 
+      This feature enables clients to talk directly to their CSM or join a waiting list for visa supported countries.
+
+    columns:
+      - name: wait_list_event_id
+        description: |
+          {{ doc("deel_public__wait_list_subscriptions__wait_list_event_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: feature
+        description: |
+          {{ doc("deel_public__wait_list_subscriptions__feature") }}
+
+      - name: profile_id
+        description: |
+          {{ doc("deel_public__wait_list_subscriptions__profile_id") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_public__wait_list_subscriptions__created_at") }}
+
+      - name: question_1_visa_needed_country
+        description: |
+          {{ doc("deel_public__wait_list_subscriptions__question_1_visa_needed_country") }}
+
+      - name: question_2_has_entity_in_country
+        description: |
+          {{ doc("deel_public__wait_list_subscriptions__question_2_has_entity_in_country") }}
+
+      - name: question_3_number_of_people_for_visas
+        description: |
+          {{ doc("deel_public__wait_list_subscriptions__question_3_number_of_people_for_visas") }}
+
+      - name: data
+        description: |
+          {{ doc("deel_public__wait_list_subscriptions__data") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_public__wait_list_subscriptions__updated_at") }}

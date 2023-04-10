@@ -721,3 +721,8 @@ explore: total_products_per_organization{
   If an organization uses a product, e.g. EOR contracts, then this product will be counted in all other months following the creation of the product.
   The data shown is for Total products, not for active ones."
 }
+
+explore: mobility_wait_list_subscriptions{
+  description: "This explore shows the number of events coming from the mobility wait list. Every record shows the answers the users give when they fill the
+  form for mobility/immigration feature in the app."
+}

@@ -335,6 +335,7 @@ sources:
       - name: shielded_contract_refund_methods
       - name: employment_cost_countries
       - name: organization_events
+      - name: wait_list_subscriptions
 
   - name: google_sheets
     database: RAW
