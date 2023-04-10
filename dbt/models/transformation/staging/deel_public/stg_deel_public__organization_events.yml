@@ -1,0 +1,49 @@
+version: 2
+
+models:
+
+  - name: stg_deel_public__organization_events
+    description: |
+      Data Owner: Penko Atanaschev
+      Product Team - Onboarding
+      Dev Owner: Rafael Henrique & Calebe Oliveira
+      
+      This model records events on organization level. Different events can be included at different stages. Currently used mostly for the org's onboarding steps.
+
+    columns:
+      - name: event_id
+        description: |
+          {{ doc("stg_deel_public__organization_events__event_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_public__organization_events__organization_id") }}
+        tests:
+          - not_null
+
+      - name: onboarding_step
+        description: |
+          {{ doc("stg_deel_public__organization_events__onboarding_step") }}
+
+      - name: onboarding_step_completed_by_profile_id
+        description: |
+          {{ doc("stg_deel_public__organization_events__onboarding_step_completed_by_profile_id") }}
+
+      - name: event_type
+        description: |
+          {{ doc("stg_deel_public__organization_events__event_type") }}
+
+      - name: profile_id
+        description: |
+          {{ doc("stg_deel_public__organization_events__profile_id") }}
+
+      - name: payload
+        description: |
+          {{ doc("stg_deel_public__organization_events__payload") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__organization_events__created_at") }}

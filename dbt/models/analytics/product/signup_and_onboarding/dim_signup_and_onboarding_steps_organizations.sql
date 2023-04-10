@@ -5,32 +5,12 @@ schema = "product",
 tags = ["hourly", "product"]
 ) }}
 
-with orgs as (
-select
-    dp.last_organization_id,
-    do.created_date,
-    do.cs_customer_tier,
-    os.profile_id,
-    os.current_step,
-    os.current_step_completed_datetime,
-    os.funnel_steps_number,
-    os.signup_or_onboarding_step
-from {{ ref('dim_signup_and_onboarding_steps') }} os
-left join {{ ref('dim_profile') }} dp on dp.profile_id = os.profile_id
-left join {{ ref('dim_organization') }} do on do.organization_id = dp.last_organization_id
-where os.profile_type = 'client'
-and do.created_date::date >= '2022-09-22' -- the creation of the organization must be after 2022-09-22 so we have all the onboarding events present
-and os.current_step not in ('FIRST_LEGAL_ENTITY_CREATED', 'FIRST_LEGAL_ENTITY_ADDRESS_UPDATED') -- these steps are now part of the onboarding flow and are replaced with PROVIDE_YOUR_COMPANY_DETAILS
-qualify row_number() over (partition by dp.last_organization_id, os.current_step order by os.current_step_completed_datetime) = 1 -- getting the first completed distinct event per organization
-order by dp.last_organization_id, os.current_step_completed_datetime
-),
-
-final_aggregations as (
+with final_aggregations as (
 select
     *,
     -- adding new step order for organizations as we might have profiles which completed the different steps and the 'last step' and 'time between steps' will be then broken
-    lag(current_step) over (partition by last_organization_id order by current_step_completed_datetime asc) as previous_step,
-    lag(current_step_completed_datetime) over (partition by profile_id order by current_step_completed_datetime asc) as previous_step_completed_datetime,
+    lag(current_step) over (partition by organization_id order by current_step_completed_datetime asc) as previous_step,
+    lag(current_step_completed_datetime) over (partition by organization_id order by current_step_completed_datetime asc) as previous_step_completed_datetime,
     datediff(second, previous_step_completed_datetime, current_step_completed_datetime) as seconds_spent_at_each_step,
     datediff(second, previous_step_completed_datetime, current_step_completed_datetime) / 60 as minutes_spent_at_each_step,
     case
@@ -65,7 +45,7 @@ select
         when groups_minutes_spent_on_each_step = '6d-7d' then 13
         when groups_minutes_spent_on_each_step = '7d<' then 14
     end as groups_minutes_spent_on_each_step_number
-from orgs
+from {{ ref('int_organization_onboarding_steps') }}
 ),
 
 remove_orgs_with_deel_accounts as (
@@ -79,10 +59,10 @@ and dp.profile_type = 'client'
 )
 
 select
-    fa.last_organization_id as organization_id,
+    fa.organization_id,
     fa.created_date,
     fa.cs_customer_tier,
-    fa.profile_id,
+    fa.onboarding_step_completed_by_profile_id,
     'organization' as profile_type,
     fa.current_step,
     fa.previous_step,
@@ -92,10 +72,10 @@ select
     fa.minutes_spent_at_each_step,
     fa.funnel_steps_number,
     fa.signup_or_onboarding_step,
-    sum(ifnull(fa.minutes_spent_at_each_step,0)) over (partition by organization_id) as total_time_spent_on_all_steps,
+    sum(ifnull(fa.minutes_spent_at_each_step,0)) over (partition by fa.organization_id) as total_time_spent_on_all_steps,
     fa.groups_minutes_spent_on_each_step,
     fa.groups_minutes_spent_on_each_step_number
 from final_aggregations fa
 left join remove_orgs_with_deel_accounts rda
-    on rda.organization_id = fa.last_organization_id
+    on rda.organization_id = fa.organization_id
 where rda.organization_id is null
