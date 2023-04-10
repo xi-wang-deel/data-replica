@@ -175,7 +175,7 @@ view: +vitally_objects {
     link: {label: "Organization Details"      url: "{{ drill_pct_contacted_by_organization._link }}&sorts=vitally_objects.assignee_name+asc"}
   }
   measure: drill_pct_contacted_by_organization {
-    drill_fields: [organization_id, organization.company_name, assignee_name, last_csm_message_received_date, has_csm_sent_in_last_30d, count_unique_orgs_contacted_last_30d, count_unique_orgs, pct_unique_orgs_contacted_last_30d]
+    drill_fields: [organization_id, organization.company_name, assignee_name, last_csm_message_received_date, last_csm_message_sent_date, has_csm_sent_in_last_30d, count_unique_orgs_contacted_last_30d, count_unique_orgs, pct_unique_orgs_contacted_last_30d]
     hidden:yes
     type: sum
     filters: [is_current_assignment: "Yes"]
