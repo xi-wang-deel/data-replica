@@ -1,0 +1,18 @@
+{{
+  config(
+    materialized = 'view',
+    schema = 'deel_eor_experience',
+    tags = ['hourly']
+  )
+}}
+
+select
+
+    --primary key
+    termination_status_id,
+
+    --ids
+    termination_flow_id
+
+from {{ source('deel_eor_experience', 'termination_flow_status') }}
+where _fivetran_deleted = false

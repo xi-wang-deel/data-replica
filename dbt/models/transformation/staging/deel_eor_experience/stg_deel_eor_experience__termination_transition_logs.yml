@@ -1,0 +1,38 @@
+version: 2
+
+models:
+  - name: stg_deel_eor_experience__termination_transition_logs
+    description: |
+      Data Owner: Charlie Verrell
+
+      DEV Owner: EOR
+
+      This staging file is for preparing termination transition logs for downstream modelling
+
+    columns:
+      - name: transition_log_id
+        description: |
+          {{ doc("stg_deel_eor_experience__termination_transition_logs_transition_log_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: previous_status_id
+        description: |
+          {{ doc("stg_deel_eor_experience__termination_transition_logs_previous_status_id") }}
+
+      - name: next_status_id
+        description: |
+          {{ doc("stg_deel_eor_experience__termination_transition_logs_next_status_id") }}
+
+      - name: termination_flow_id
+        description: |
+          {{ doc("stg_deel_eor_experience__termination_transition_logs_termination_flow_id") }}
+
+      - name: profile_id
+        description: |
+          {{ doc("stg_deel_eor_experience__termination_transition_logs_profile_id") }}
+
+      - name: termination_transition_step
+        description: |
+          {{ doc("stg_deel_eor_experience__termination_transition_logs_termination_transition_step") }}

@@ -1,0 +1,24 @@
+version: 2
+
+models:
+  - name: stg_deel_eor_experience__termination_flow_status
+    description: |
+      Data Owner: Charlie Verrell
+
+      DEV Owner: EOR
+
+      This staging file is for preparing termination flow status ids for downstream modelling
+
+    columns:
+      - name: termination_status_id
+        description: |
+          {{ doc("stg_deel_eor_experience__termination_flow_status_termination_status_id") }}
+        tests:
+          - not_null
+
+      - name: termination_flow_id
+        description: |
+          {{ doc("stg_deel_eor_experience__termination_flow_status_termination_flow_id") }}
+        tests:
+          - not_null
+
