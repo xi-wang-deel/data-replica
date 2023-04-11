@@ -1347,6 +1347,25 @@ view: fact_invoices {
     END ;;
   }
 
+  dimension: is_processed_late {
+    type: yesno
+    sql: case when ${is_parent_invoice}=false then DATEDIFF('SECOND', ${due_date_time}, ${processed_time}) > 0 end;;
+    description: "Only relevant for child invoices."
+  }
+
+  dimension: is_processed_on_time {
+    type: yesno
+    sql: case when ${is_parent_invoice}=false then DATEDIFF('SECOND', ${due_date_time}, ${processed_time}) <= 0 end;;
+    description: "Only relevant for child invoices."
+    hidden: yes
+  }
+
+  dimension: days_to_process_against_due_date {
+    type: number
+    sql: datediff(day, ${due_date_time}, ${processed_time}) ;;
+    description: "The difference between processed_at and due_date in days (i.e., negative integer means invoice was processed before due date)."
+  }
+
   ############
   #---SETS---#
   ############
@@ -1439,6 +1458,22 @@ view: fact_invoices {
           when ${days_paid_before_due} >= 0 then 1
           else 0
         end;;
+    drill_fields: [detail*]
+  }
+
+  measure: count_processed_late {
+    type: count_distinct
+    filters: [is_processed_late: "yes"]
+    sql: ${invoice_id};;
+    group_label: "Child Invoice On time measures"
+    drill_fields: [detail*]
+  }
+
+  measure: count_processed_on_time {
+    type: count_distinct
+    filters: [is_processed_on_time: "yes"]
+    sql: ${invoice_id};;
+    group_label: "Child Invoice On time measures"
     drill_fields: [detail*]
   }
 
@@ -1816,8 +1851,23 @@ view: fact_invoices {
     description: "% Invoices that were processed inside SLA (24h from paid to processed)."
   }
 
+  measure: pct_processed_late {
+    type: number
+    sql: 1.00 * ${count_processed_late}/nullif(${count},0) ;;
+    drill_fields: [detail*]
+    value_format_name: percent_1
+    group_label: "Child Invoice On time measures"
+    description: "% Child Invoices that were processed after their due date."
+  }
 
-
+  measure: pct_processed_on_time {
+    type: number
+    sql: 1.00 * ${count_processed_on_time}/nullif(${count},0) ;;
+    drill_fields: [detail*]
+    value_format_name: percent_1
+    group_label: "Child Invoice On time measures"
+    description: "% Child Invoices that were processed before their due date."
+  }
 
 ####################################
 # Hourly Report Pivoted Measures #
