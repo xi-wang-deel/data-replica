@@ -188,6 +188,7 @@ sources:
     database: RAW
     tables:
       - name: balances
+      - name: date_balances
       - name: currencies
       - name: deel_legal_entities
       - name: external_financial_accounts
