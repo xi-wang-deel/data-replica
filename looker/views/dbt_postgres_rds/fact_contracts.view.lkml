@@ -217,6 +217,7 @@ view: fact_contracts {
   }
 
   dimension: country {
+    map_layer_name: countries
     type: string
     sql: ${TABLE}."COUNTRY" ;;
   }
