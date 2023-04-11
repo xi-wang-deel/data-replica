@@ -354,7 +354,11 @@ models:
 
       - name: netx_days_until_payment_due
         description: |
-          {{ doc("vitally_accounts_history__netx_days_until_payment_due") }}                            
+          {{ doc("vitally_accounts_history__netx_days_until_payment_due") }}    
+
+      - name: onboarding_completed_at
+        description: |
+          {{ doc("vitally_accounts_history__onboarding_completed_at") }} 
 
       - name: last_saas_revenue_date
         description: |

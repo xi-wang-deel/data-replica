@@ -99,6 +99,10 @@ Email of the financial point of contact for the organization. Pulled from admin 
 This field flags clients who have payment terms enabled on platform & type of terms (Net 15 or Net 30). This will return the count of days until the next payment due.
 {% enddocs %}
 
+{% docs vitally_accounts_history__onboarding_completed_at %}
+Date the organization has completed all onboarding steps on the platform.
+{% enddocs %}
+
 {% docs vitally_accounts_history__last_saas_revenue_date %}
 Most recent timestamp of SaaS revenue recorded in the revenue tables.
 * Notes:

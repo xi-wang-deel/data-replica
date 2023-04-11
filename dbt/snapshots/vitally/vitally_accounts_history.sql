@@ -189,6 +189,13 @@ ic_addressable_terminations as (
 organization_countries_eor as (
     select *
     from {{ ref('eph_organization_countries_eor') }}
+),
+
+organization_onboarding as (
+    select
+        organization_id,
+        onboarding_completed_datetime as onboarding_completed_at
+    from {{ ref('fact_signup_and_onboarding_organizations') }}
 )
 
 select
@@ -215,7 +222,7 @@ select
        po.financial_poc_full_name,
        po.financial_poc_email,
        po.netx_days_until_payment_due,
-
+       oo.onboarding_completed_at,
        -- CHURN
        po.last_saas_revenue_date,
        case
@@ -345,5 +352,7 @@ from
         on lcm.organization_id = po.organization_id
     left join organization_countries_eor as oec
         on oec.organization_id = po.organization_id
+    left join organization_onboarding as oo
+        on oo.organization_id = po.organization_id
 
 {% endsnapshot %}

@@ -100,6 +100,10 @@ snapshots:
         description: |
           {{ doc("vitally_accounts_history__netx_days_until_payment_due") }}                            
 
+      - name: onboarding_completed_at
+        description: |
+          {{ doc("vitally_accounts_history__onboarding_completed_at") }}                            
+
       - name: last_saas_revenue_date
         description: |
           {{ doc("vitally_accounts_history__last_saas_revenue_date") }}
