@@ -95,6 +95,11 @@ view: tickets{
     sql: ${TABLE}.core_ops_program ;;
   }
 
+  dimension: timezone {
+    type: string
+    sql: ${TABLE}.custom_timezone ;;
+  }
+
   dimension: ex_escalated_ticket {
     type: string
     sql: ${TABLE}.custom_ex_escalated_ticket ;;

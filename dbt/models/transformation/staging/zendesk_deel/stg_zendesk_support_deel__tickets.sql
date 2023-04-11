@@ -127,6 +127,7 @@ select
         when tic.custom_root_cause_support = 'eor__setup_stage__quote__deposit_-_common_questions/issues' then 'Quotes'
         when tic.custom_root_cause_support ilike 'gp__%' then 'Global Payroll'
     end as core_ops_program,
+    tic.custom_timezone,
 
     -- Numerics
 

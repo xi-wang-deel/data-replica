@@ -198,6 +198,7 @@ select
     t.custom_why_did_the_user_reach_out,
     t.custom_internal_help_reason,
     t.core_ops_program,
+    t.custom_timezone,
     t.submitter_name,
     t.submitter_role,
     t.submitter_email,

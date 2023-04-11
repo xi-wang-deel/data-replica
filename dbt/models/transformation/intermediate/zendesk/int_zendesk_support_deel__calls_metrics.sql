@@ -1,0 +1,54 @@
+{{ config(
+    materialized = "table",
+    schema = "zendesk_support",
+    tags = ["zendesk_support"]
+) }}
+
+with zd_users as (
+    select *
+    from {{ ref('stg_zendesk_support_deel__users') }}
+)
+
+select
+
+    -- IDs
+    c.call_metric_id,
+    c.ticket_id,
+    c.agent_id,
+
+    -- Strings
+    c.direction,
+    c.completion_status,
+    c.call_recording_consent,
+    u.name as agent_name,
+    u.support_team_lead as agent_support_team_lead,
+    u.pod_affiliation as agent_pod_affiliation,
+
+    -- Numerics
+    c.duration,
+    c.wait_time,
+    c.hold_time,
+    c.talk_time,
+    c.time_to_answer,
+    c.wrap_up_time,
+    c.consultation_time,
+    c.phone_number,
+    u.user_age as agent_age,
+
+    -- Booleans
+
+
+    -- Dates
+
+
+    -- Timestamps
+    c.created_at,
+    c.updated_at
+
+    -- Semi-structured data
+
+
+from
+    {{ ref('stg_zendesk_support_deel__calls_metrics') }} as c
+left join zd_users as u
+    on u.user_id = c.agent_id

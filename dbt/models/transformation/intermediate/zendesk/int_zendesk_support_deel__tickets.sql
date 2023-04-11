@@ -327,6 +327,7 @@ select
     t.custom_deel_cs_csat_score,
     t.custom_agent_empathy_score,
     t.core_ops_program,
+    t.custom_timezone,
 
     substring(t.description, position('Amount: **', t.description) + 10, position('USD', t.description) + -11) as advance_amount,
     substring(t.description, position('Contract ID', t.description) + 15, 7) as quote_contract_id,

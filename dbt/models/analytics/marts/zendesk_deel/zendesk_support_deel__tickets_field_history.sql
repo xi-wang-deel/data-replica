@@ -47,6 +47,7 @@ select
     agent_cohort_starting_flag,
     assigned_agent_cohort_flag,
     assigned_agent_timezone,
+    custom_country,
     is_agent_support_l1_group,
     was_reopened,
     tag,

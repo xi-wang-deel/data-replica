@@ -19,6 +19,11 @@ view: tickets_field_history {
     sql: ${TABLE}.root_cause_team ;;
   }
 
+  dimension: country {
+    type: string
+    sql: ${TABLE}.custom_country ;;
+  }
+
   dimension: ticket_id {
     type: number
     primary_key: yes

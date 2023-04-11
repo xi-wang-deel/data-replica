@@ -105,8 +105,8 @@ select
         case
             when t.value = 'open' and previous_status in ('solved') and (ur.role = 'end-user' or t.user_id = -1) then 'end_user'
             when t.value = 'open' and previous_status in ('hold') and (ur.role = 'end-user' or t.user_id = -1) and tth.tag is null and tsh.tag is null then 'end_user'
-            when t.value = 'open' and previous_status in ('solved') and ur.role in ('agent', 'admin') and ur.name not in ('Jira Integration', 'Anilcan Durak') then 'agent'
-            when t.value = 'open' and previous_status in ('hold', 'solved') and ur.name in ('Jira Integration', 'Anilcan Durak') then 'jira'
+            when t.value = 'open' and previous_status in ('solved') and ur.role in ('agent', 'admin') and t.user_id not in ('384010408438', '384005931138') then 'agent'
+            when t.value = 'open' and previous_status in ('hold', 'solved') and t.user_id in ('384010408438', '384005931138') then 'jira'
             when t.value = 'open' and previous_status in ('hold') and t.user_id = -1 and tth.tag = 'long_hold_exit' then 'long_on_hold'
             when t.value = 'open' and previous_status in ('hold') and t.user_id = -1 and tsh.tag = 'short_hold_exit' then 'short_on_hold'
         end as reopened_by,
@@ -256,6 +256,7 @@ select
     ur2.agent_cohort_starting_flag as agent_cohort_starting_flag,
     iff(t.updated > ur2.agent_cohort_starting_flag, true, false) as assigned_agent_cohort_flag,
     ur2.iana_time_zone as assigned_agent_timezone,
+    zdt.custom_country,
     ca.was_reopened,
     ca.tag,
     --iff(ca.reopened_by = 'end_user' and uc.user_comment_time is null, null, ca.reopened_by) as reopened_by,
@@ -325,6 +326,8 @@ from ticket_field_history as t
         and date_trunc(day, riht.updated) = date_trunc(day, t.updated)
     left join side_convo_type as sct
         on sct.ticket_id = t.ticket_id
+    left join zd_tickets as zdt
+        on zdt.ticket_id = t.ticket_id
 
 
 
