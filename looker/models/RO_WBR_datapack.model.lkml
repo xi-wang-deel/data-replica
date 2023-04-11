@@ -27,6 +27,10 @@ explore: perks {
 
 explore: sales_team_sf_change_tracker {}
 
+explore: api_tracking {
+  sql_always_where: ${unique_record_id} is not null ;;
+}
+
 explore: leads_inbound_weekly {
   view_name: inbound_leads
   join: lead_country {
