@@ -81,4 +81,11 @@ explore: salesforce_model {
     sql_on: ${organization.id} = ${fact_organization_activity.organization_id} ;;
   }
 
+  join: opportunity_owner {
+    from: dim_salesforce_user
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${salesforce_model.opportunity_owner_id} = ${opportunity_owner.user_id} ;;
+  }
+
 }
