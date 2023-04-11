@@ -29,7 +29,10 @@ select
     opportunities.opportunity_id,
     prospects.surrogate_campaign_id,
     prospects.heap_id,
+
+    -- Sources
     prospects.touchpoint_source,
+    prospects.lead_source,
 
     -- Attribution Multipliers
     1.0 * prospects.first_touch_multiplier
@@ -59,6 +62,7 @@ select
     prospects.touched_at,
     prospects.prospect_created_at,
     prospects.marketing_qualified_at,
+    prospects.sales_working_at,
     opportunities.opportunity_close_date
 
 from prospects

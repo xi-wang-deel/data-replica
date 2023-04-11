@@ -8,6 +8,18 @@ with opportunities_base as (
     select * from {{ ref('salesforce_opportunities') }}
 ),
 
+contact_roles as (
+    select * from {{ ref('stg_salesforce_deel__opportunity_contact_roles') }}
+),
+
+touchpoints as (
+    select * from {{ ref('int_attribution_touchpoints') }}
+),
+
+prospects as (
+    select * from {{ ref('int_salesforce_prospects') }}
+),
+
 opportunities as (
     select
         opportunity_id,
@@ -17,12 +29,11 @@ opportunities as (
     from opportunities_base
 ),
 
-contact_roles as (
-    select * from {{ ref('stg_salesforce_deel__opportunity_contact_roles') }}
-),
-
-touchpoints as (
-    select * from {{ ref('int_attribution_touchpoints') }}
+contact_roles_distinct as (
+    select distinct
+        opportunity_id,
+        contact_id
+    from contact_roles
 ),
 
 touchpoints_opportunities as (
@@ -33,11 +44,14 @@ touchpoints_opportunities as (
         opportunities.sales_qualified,
         opportunities.closed_won
     from touchpoints
-        left join contact_roles
-            on touchpoints.contact_id = contact_roles.contact_id
+        left join contact_roles_distinct
+            on touchpoints.contact_id = contact_roles_distinct.contact_id
         left join opportunities
-            on contact_roles.opportunity_id = opportunities.opportunity_id
-    where touchpoints.touched_at between '2023-01-01 00:00:00' and coalesce(opportunities.opportunity_close_date,
+            on contact_roles_distinct.opportunity_id = opportunities.opportunity_id
+        left join prospects
+            on touchpoints.prospect_id = prospects.prospect_id
+    where touchpoints.touched_at between '2023-01-01 00:00:00' and coalesce(prospects.marketing_qualified_at,
+                                                                            prospects.sales_working_at,
                                                                             current_timestamp)
 ),
 

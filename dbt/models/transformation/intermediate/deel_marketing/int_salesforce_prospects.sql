@@ -156,3 +156,5 @@ select
         else 'Other'
     end as lead_source_type
 from lead_contact
+qualify row_number() over (partition by coalesce(contact_id, lead_id)
+                           order by coalesce(lead_created_at, contact_created_at)) = 1

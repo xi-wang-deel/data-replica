@@ -12,8 +12,10 @@ prospects as (
     select
         prospect_id,
         heap_id,
+        lead_source,
         prospect_created_at,
         marketing_qualified_at,
+        sales_working_at,
         iff(marketing_qualified_at is not null, 1, 0) as marketing_qualified,
         iff(first_demo_date is not null, 1, 0) as demo_booked,
         iff(sales_working_at is not null, 1, 0) as sales_working
@@ -28,15 +30,19 @@ touchpoints_prospects as (
     select
         {{ dbt_utils.star(ref('int_attribution_touchpoints')) }},
         prospects.heap_id,
+        prospects.lead_source,
         prospects.marketing_qualified,
         prospects.demo_booked,
         prospects.sales_working,
         prospects.prospect_created_at,
-        prospects.marketing_qualified_at
+        prospects.marketing_qualified_at,
+        prospects.sales_working_at
     from touchpoints
         left join prospects
             using (prospect_id)
-    where touchpoints.touched_at between '2023-01-01 00:00:00' and coalesce(prospects.marketing_qualified_at, current_timestamp)
+    where touchpoints.touched_at between '2023-01-01 00:00:00' and coalesce(prospects.marketing_qualified_at,
+                                                                            prospects.sales_working_at,
+                                                                            current_timestamp)
 ),
 
 with_rank as (
@@ -69,7 +75,8 @@ select
     surrogate_campaign_id,
     heap_id,
 
-    -- Source
+    -- Sources
+    lead_source,
     touchpoint_source,
 
     -- Attribution multipliers
@@ -87,6 +94,7 @@ select
     -- Milestones
     touched_at,
     prospect_created_at,
-    marketing_qualified_at
+    marketing_qualified_at,
+    sales_working_at
 
 from with_attribution
