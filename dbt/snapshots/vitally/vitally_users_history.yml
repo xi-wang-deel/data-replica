@@ -8,6 +8,13 @@ snapshots:
       This snapshot is for tracking historical changes to the processed vitally user data. This is needed inorder to have a last updated timestamp, used for the incremental import on the Vitally product.
 
     columns:
+      - name: user_key
+        description: 'Primary key - unique identifier.'
+        tests:
+          - unique:
+              where: "dbt_valid_to is null"
+          - not_null
+
       - name: profile_id
         description: |
           {{ doc("vitally_users_history__profile_id") }}

@@ -11,6 +11,10 @@ snapshots:
       - name: organization_id
         description: |
           {{ doc("vitally_accounts_history__organization_id") }}
+        tests:
+          - unique:
+              where: "dbt_valid_to is null"
+          - not_null
 
       - name: sf_account_id
         description: |
