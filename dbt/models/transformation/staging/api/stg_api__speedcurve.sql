@@ -17,4 +17,4 @@ select
     lighthouse_performance,
     cast(timestamp as timestamp) as created_at
 from {{ source('api', 'speedcurve') }}
-where timestamp >= '2023-03-07'
+where cast(timestamp as timestamp) >= '2023-03-07'
