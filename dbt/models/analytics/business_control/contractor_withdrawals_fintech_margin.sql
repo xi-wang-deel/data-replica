@@ -11,6 +11,8 @@ with withdrawals_revenues as (
         transaction_id,
         sum(iff(revenue_stream_id = 25, revenue_local_currency, 0)) as provider_fixed_revenue,
         sum(iff(revenue_stream_id = 25, revenue_usd, 0)) as provider_fixed_revenue_usd,
+        sum(iff(revenue_stream_id = 26, revenue_local_currency, 0)) as provider_variable_revenue,
+        sum(iff(revenue_stream_id = 26, revenue_usd, 0)) as provider_variable_revenue_usd,
         sum(revenue_local_currency) as revenue_in_local_currency,
         sum(revenue_usd) as revenue_in_usd
     from {{ ref('transactional_revenue') }}
@@ -18,10 +20,10 @@ with withdrawals_revenues as (
     group by 1
 ),
 
-cte_to_exclude_deel_contractors as (
+cte_to_flag_deel_contractors as (
     select
-           contractor_profile_id,
-           iff(organization_id = 3536, true, false) as is_internal_deel_contractor
+        contractor_profile_id,
+        iff(organization_id = 3536, true, false) as is_internal_deel_contractor
     from
     {{ ref('fact_contracts') }}  -- to be referenced to transformation when fact_contracts is refactored
     group by 1, 2
@@ -64,6 +66,7 @@ tms_base_table as (
 select
 
     -- IDs
+    c.contractor_profile_id,
     w.withdrawal_id,
     w.transaction_id,
     t.financial_transaction_id as tms_financial_transaction_id,
@@ -86,6 +89,8 @@ select
     r.provider_fixed_revenue as provider_fixed_revenue,
     r.provider_fixed_revenue_usd as provider_fixed_revenue_usd,
     p.fees_exchange_fixed as payment_exchange_fixed_revenue,
+    r.provider_variable_revenue as provider_variable_revenue,
+    r.provider_variable_revenue_usd as provider_variable_revenue_usd,
     iff(r.revenue_in_local_currency > 0, p.fees_exchange_fixed * (r.revenue_in_usd / r.revenue_in_local_currency), 0) as payment_exchange_fixed_revenue_usd,
     p.fees_exchange_variable as payment_exchange_variable_revenue,
     iff(r.revenue_in_local_currency > 0, payment_exchange_variable_revenue * (r.revenue_in_usd / r.revenue_in_local_currency), 0) as payment_exchange_variable_revenue_usd,
@@ -157,14 +162,14 @@ select
     -- Semi-structured data
 
 from
-     tms_base_table as t
-left join {{ ref('fact_withdrawals') }} as w
+     {{ ref('fact_withdrawals') }} as w
+left join tms_base_table as t
     on t.deel_platform_id = w.withdrawal_id
 left join {{ ref('fact_payments') }} as p
     on w.transaction_id = p.transaction_id
 left join withdrawals_revenues as r
     on r.transaction_id = p.transaction_id
-left join cte_to_exclude_deel_contractors as c
+left join cte_to_flag_deel_contractors as c
     on c.contractor_profile_id = w.withdrawer_profile_id
 where w.status not in ('cancelled', 'failed')
     and p.status not in ('FAILED')
