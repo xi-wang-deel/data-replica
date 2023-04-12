@@ -158,11 +158,11 @@ explore: fact_jira_issues {
       sql_on: ${tickets_commenter.id} = ${tickets_comment.user_id} ;;
     }
 
-   join: ticket_comment_response_times {
-     view_label: "Ι ZD Tickets Comment Response Times"
-     relationship: one_to_many
-     sql_on: ${tickets_commenter.id} = ${ticket_comment_response_times.responding_agent_id} ;;
-   }
+  #join: ticket_comment_response_times {
+  #  view_label: "Ι ZD Tickets Comment Response Times"
+  #  relationship: one_to_many
+  #  sql_on: ${tickets_commenter.id} = ${ticket_comment_response_times.responding_agent_id} ;;
+  #}
 
     join: tickets_history_fact {
       view_label: "Ι ZD Tickets History Fact"

@@ -57,10 +57,10 @@ explore: tickets {
     sql_on: ${tickets_commenter.id} = ${tickets_comment.user_id} ;;
   }
 
- join: ticket_comment_response_times {
-   relationship: one_to_many
-   sql_on: ${tickets_commenter.id} = ${ticket_comment_response_times.responding_agent_id} ;;
- }
+#join: ticket_comment_response_times {
+#  relationship: one_to_many
+#  sql_on: ${tickets_commenter.id} = ${ticket_comment_response_times.responding_agent_id} ;;
+#}
 
   join: tickets_history_fact {
     relationship: one_to_one
@@ -226,6 +226,13 @@ explore: tickets {
     from: dim_core_ops_country_owner
     type: left_outer
     sql_on: ${core_ops_country_owner.country}::text = ${tickets.standardised_custom_employee_country} ;;
+    relationship: one_to_many
+  }
+
+  join: voice_calls_metrics {
+    from: voice_calls_metrics
+    type: left_outer
+    sql_on: ${voice_calls_metrics.ticket_id} = ${tickets.id} ;;
     relationship: one_to_many
   }
 
