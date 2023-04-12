@@ -26,6 +26,7 @@ wework_fees as (
         c.contract_type,
         inv.profile_id,
         te.team_id,
+        inv.organization_id,
         inv.paid_at,
         inv.issued_at,
         inv.status,
@@ -56,7 +57,7 @@ wework_fees as (
                 on coalesce(tr.team_id, inv.team_id) = te.team_id
                 and te.organization_id != 34305
     group by
-        1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19
+        1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20
 )
 
 select
@@ -70,6 +71,7 @@ select
     wf.invoice_description,
     wf.profile_id,
     wf.team_id,
+    wf.organization_id,
     wf.paid_at,
     wf.issued_at,
     wf.status,

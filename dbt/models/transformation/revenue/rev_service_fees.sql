@@ -20,6 +20,7 @@ select
     inv.profile_id,
     cs.contract_id,
     inv.team_id,
+    inv.organization_id,
     inv.invoice_id,
     inv.invoice_oid,
     inv.paid_at,

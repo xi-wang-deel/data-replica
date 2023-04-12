@@ -53,4 +53,36 @@ join ANALYTICS.dbt_revenue.dim_revenue_stream dr on dr.revenue_stream_id = fr.re
 group by 1,2
 order by 1;
 
+-- fix null org id
 
+select TEAM_ID, count(1), sum(AMOUNT_USD)
+from TRANSFORMATION.DBT_REVENUE.REV_SAAS_FEES_AND_PREMIUM
+where CONTRACT_ID = -232
+group by 1;
+
+select ORGANIZATION_ID, sum(amount), sum(sum(AMOUNT)) over()
+from raw.DEEL_PUBLIC.INVOICE
+where contract_id = -232
+group by 1;
+
+with prod as (
+    select to_char(REVENUE_DATE, 'YYYY-MM') as mth,
+           round(sum(case when ORGANIZATION_ID is null then REVENUE_IN_USD end)) as prod_val,
+           round(sum(case when ORGANIZATION_ID is null then REVENUE_IN_USD end) / sum(REVENUE_IN_USD)*100, 2) as prod_pct
+    from TRANSFORMATION.DBT_REVENUE.FACT_REVENUES_BASE
+    group by 1
+    order by 1 desc
+), dev as (
+    select to_char(REVENUE_DATE, 'YYYY-MM') as mth,
+           round(sum(case when ORGANIZATION_ID is null then REVENUE_IN_USD end)) as dev_val,
+           round(sum(case when ORGANIZATION_ID is null then REVENUE_IN_USD end) / sum(REVENUE_IN_USD)*100, 2) as dev_pct
+    from sand_piotrR_transformation.DBT_REVENUE.FACT_REVENUES_BASE
+    group by 1
+    order by 1 desc
+)
+select prod.mth, prod_val, prod_pct, dev_val, dev_pct,
+       prod_val - dev_val as val_diff,
+       prod_pct - dev_pct as pct_diff
+from prod
+join dev on dev.mth = prod.mth
+order by 1 desc

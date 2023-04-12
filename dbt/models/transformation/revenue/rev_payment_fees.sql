@@ -19,6 +19,7 @@ select
     tr.created_at, 
     tr.profile_id, 
     coalesce(tr.team_id, inv.team_id) as team_id,
+    inv.organization_id,
     inv.invoice_id,
     inv.invoice_oid,
     inv.paid_at,

@@ -11,6 +11,7 @@ select
     inv.created_at,
     inv.profile_id,
     inv.team_id,
+    inv.organization_id,
     inv.invoice_id,
     inv.invoice_oid,
     inv.issued_at,

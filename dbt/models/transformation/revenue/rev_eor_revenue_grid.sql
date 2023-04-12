@@ -26,6 +26,7 @@ invoice_data as (
         inv.paid_at as invoice_paid_at,
         inv.profile_id,
         inv.team_id,
+        inv.organization_id,
         inv.currency as invoice_currency,
         ifnull(inv.currency_rates['rates'][inv.currency], 1)::numeric(38, 8) as inv_rate,
         iff(inv.currency not like 'USD%' and inv_rate = 1, c.fx_rate, inv_rate) as fx_rate,
@@ -54,7 +55,7 @@ invoice_data as (
         and (hr.type in ('health_benefit', 'pension', 'pension_fee', 'health_insurance_fee', 'health_allowance')
         or (hr.type = 'other' and lower(hr.description) in ('insurance fee', 'health insurance fee')))
 
-    group by 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14
+    group by 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15
 ),
 
 union_health_insurance_amount_realized as (
@@ -92,6 +93,7 @@ select
     inv.invoice_paid_at,
     inv.profile_id,
     inv.team_id,
+    inv.organization_id,
     inv.invoice_currency,
     inv.fx_risks,
     inv.fx_rate,

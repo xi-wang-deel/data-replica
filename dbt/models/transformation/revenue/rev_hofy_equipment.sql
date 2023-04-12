@@ -27,6 +27,7 @@ hofy_fees as (
         c.contract_type,
         inv.profile_id,
         te.team_id,
+        inv.organization_id,
         inv.paid_at,
         inv.issued_at,
         inv.status,
@@ -57,7 +58,7 @@ hofy_fees as (
                 on inv.team_id = te.team_id
                 and te.organization_id != 34305
     group by
-        1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 17, 18, 19, 20
+        1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 18, 19, 20, 21
 )
 
 select
@@ -71,6 +72,7 @@ select
     hf.invoice_description,
     hf.profile_id,
     hf.team_id,
+    hf.organization_id,
     hf.paid_at,
     hf.issued_at,
     hf.status,
