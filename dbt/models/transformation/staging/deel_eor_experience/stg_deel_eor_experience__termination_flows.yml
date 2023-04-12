@@ -153,26 +153,102 @@ models:
         description: |
           {{ doc("stg_deel_eor_experience__termination_flows_is_sensitive") }}
 
-      - name: time_off_used_in_days
+      - name: request_step__time_off_used_in_days
         description: |
-          {{ doc("stg_deel_eor_experience__termination_flows_time_off_used_in_days") }}
+          {{ doc("stg_deel_eor_experience__termination_flows_request_step__time_off_used_in_days") }}
    
-      - name: is_csm_input_required
+      - name: ex_review_step__is_csm_input_required
         description: |
-          {{ doc("stg_deel_eor_experience__termination_flows_is_csm_input_required") }}
+          {{ doc("stg_deel_eor_experience__termination_flows_ex_review_step__is_csm_input_required") }}
 
-      - name: is_csm_input_required
+      - name: ex_review_step__is_legal_input_required
         description: |
-          {{ doc("stg_deel_eor_experience__termination_flows_is_csm_input_required") }}
+          {{ doc("stg_deel_eor_experience__termination_flows_ex_review_step__is_legal_input_required") }}
 
-      - name: is_legal_input_required
+      - name: documents_step__is_employee_informed
         description: |
-          {{ doc("stg_deel_eor_experience__termination_flows_is_legal_input_required") }}
+          {{ doc("stg_deel_eor_experience__termination_flows_documents_step__is_employee_informed") }}
 
-      - name: is_employee_informed
+      - name: request_step__time_off_used_in_days_by_year
         description: |
-          {{ doc("stg_deel_eor_experience__termination_flows_is_employee_informed") }}
+          {{ doc("stg_deel_eor_experience__termination_flows_request_step__time_off_used_in_days_by_year") }}
 
-      - name: time_off_used_in_days_by_year
+      - name: csm_review_step__status
         description: |
-          {{ doc("stg_deel_eor_experience__termination_flows_time_off_used_in_days_by_year") }}
+          {{ doc("stg_deel_eor_experience__termination_flows_csm_review_step__status") }}
+
+      - name: legal_review_step__status
+        description: |
+          {{ doc("stg_deel_eor_experience__termination_flows_legal_review_step__status") }}
+
+      - name: deposit_refund_step__status
+        description: |
+          {{ doc("stg_deel_eor_experience__termination_flows_deposit_refund_step__status") }}
+
+      - name: end_details_step__status
+        description: |
+          {{ doc("stg_deel_eor_experience__termination_flows_end_details_step__status") }}
+
+      - name: documents_step__status
+        description: |
+          {{ doc("stg_deel_eor_experience__termination_flows_documents_step__status") }}
+
+      - name: legal_review_step__severance_type
+        description: |
+          {{ doc("stg_deel_eor_experience__termination_flows_legal_review_step__severance_type") }}
+
+      - name: is_migrated
+        description: |
+          {{ doc("stg_deel_eor_experience__termination_flows_is_migrated") }}
+
+      - name: offboarding_payments_step__is_severance_confirmed
+        description: |
+          {{ doc("stg_deel_eor_experience__termination_flows_offboarding_payments_step__is_severance_confirmed") }}
+
+      - name: request_step__confirmed_at
+        description: |
+          {{ doc("stg_deel_eor_experience__termination_flows_request_step__confirmed_at") }}
+
+      - name: ex_review_step__confirmed_at
+        description: |
+          {{ doc("stg_deel_eor_experience__termination_flows_ex_review_step__confirmed_at") }}
+
+      - name: csm_review_step__confirmed_at
+        description: |
+          {{ doc("stg_deel_eor_experience__termination_flows_csm_review_step__confirmed_at") }}
+
+      - name: legal_review_step__confirmed_at
+        description: |
+          {{ doc("stg_deel_eor_experience__termination_flows_legal_review_step__confirmed_at") }}
+
+      - name: resignation_step__confirmed_at
+        description: |
+          {{ doc("stg_deel_eor_experience__termination_flows_resignation_step__confirmed_at") }}
+
+      - name: end_details_step__confirmed_at
+        description: |
+          {{ doc("stg_deel_eor_experience__termination_flows_end_details_step__confirmed_at") }}
+
+      - name: offboarding_payments_step__confirmed_at
+        description: |
+          {{ doc("stg_deel_eor_experience__termination_flows_offboarding_payments_step__confirmed_at") }}
+
+      - name: documents_step__confirmed_at
+        description: |
+          {{ doc("stg_deel_eor_experience__termination_flows_documents_step__confirmed_at") }}
+
+      - name: unenrollment_step__confirmed_at
+        description: |
+          {{ doc("stg_deel_eor_experience__termination_flows_unenrollment_step__confirmed_at") }}
+
+      - name: off_cycle_step__confirmed_at
+        description: |
+          {{ doc("stg_deel_eor_experience__termination_flows_off_cycle_step__confirmed_at") }}
+
+      - name: fee_and_adjustments_step__confirmed_at
+        description: |
+          {{ doc("stg_deel_eor_experience__termination_flows_fee_and_adjustments_step__confirmed_at") }}
+
+      - name: deposit_refund_step__confirmed_at
+        description: |
+          {{ doc("stg_deel_eor_experience__termination_flows_deposit_refund_step__confirmed_at") }}

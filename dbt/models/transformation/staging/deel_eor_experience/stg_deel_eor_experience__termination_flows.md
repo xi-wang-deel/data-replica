@@ -142,22 +142,102 @@ Enum to show if flow was triggered by client or employee, defaults to client
 True if the termination is set as sensitive
 {% enddocs %}
 
-{% docs stg_deel_eor_experience__termination_flows_time_off_used_in_days %}
+{% docs stg_deel_eor_experience__termination_flows_request_step__time_off_used_in_days %}
 Time off used in days total
 {% enddocs %}
 
-{% docs stg_deel_eor_experience__termination_flows_is_csm_input_required %}
+{% docs stg_deel_eor_experience__termination_flows_ex_review_step__is_csm_input_required %}
 True if CSM input is required
 {% enddocs %}
 
-{% docs stg_deel_eor_experience__termination_flows_is_legal_input_required %}
+{% docs stg_deel_eor_experience__termination_flows_ex_review_step__is_legal_input_required %}
 True if legal input is required
 {% enddocs %}
 
-{% docs stg_deel_eor_experience__termination_flows_is_employee_informed %}
+{% docs stg_deel_eor_experience__termination_flows_documents_step__is_employee_informed %}
 True if employee has been informed about termination
 {% enddocs %}
 
-{% docs stg_deel_eor_experience__termination_flows_time_off_used_in_days_by_year %}
+{% docs stg_deel_eor_experience__termination_flows_request_step__time_off_used_in_days_by_year %}
 Time of used in days split by year
+{% enddocs %}
+
+{% docs stg_deel_eor_experience__termination_flows_csm_review_step__status %}
+Status of CSM review step
+{% enddocs %}
+
+{% docs stg_deel_eor_experience__termination_flows_legal_review_step__status %}
+Status of legal review step
+{% enddocs %}
+
+{% docs stg_deel_eor_experience__termination_flows_deposit_refund_step__status %}
+Status of deposit refund step
+{% enddocs %}
+
+{% docs stg_deel_eor_experience__termination_flows_end_details_step__status %}
+Status of end details step
+{% enddocs %}
+
+{% docs stg_deel_eor_experience__termination_flows_documents_step__status %}
+Status of documents step
+{% enddocs %}
+
+{% docs stg_deel_eor_experience__termination_flows_legal_review_step__severance_type %}
+Severance type from legal review step
+{% enddocs %}
+
+{% docs stg_deel_eor_experience__termination_flows_is_migrated %}
+Is termination record migrated from previous termination flow? (T/F)
+{% enddocs %}
+
+{% docs stg_deel_eor_experience__termination_flows_offboarding_payments_step__is_severance_confirmed %}
+Is severance confirmed on offboarding payment step? (T/F)
+{% enddocs %}
+
+{% docs stg_deel_eor_experience__termination_flows_request_step__confirmed_at %}
+Timestamp when step Request was confirmed (finished)
+{% enddocs %}
+
+{% docs stg_deel_eor_experience__termination_flows_ex_review_step__confirmed_at %}
+Timestamp when step EX review was confirmed (finished)
+{% enddocs %}
+
+{% docs stg_deel_eor_experience__termination_flows_csm_review_step__confirmed_at %}
+Timestamp when step CSM review was confirmed (finished)
+{% enddocs %}
+
+{% docs stg_deel_eor_experience__termination_flows_legal_review_step__confirmed_at %}
+Timestamp when step Legal review was confirmed (finished)
+{% enddocs %}
+
+{% docs stg_deel_eor_experience__termination_flows_resignation_step__confirmed_at %}
+Timestamp when step Resignation was confirmed (finished)
+{% enddocs %}
+
+{% docs stg_deel_eor_experience__termination_flows_end_details_step__confirmed_at %}
+Timestamp when step End details was confirmed (finished)
+{% enddocs %}
+
+{% docs stg_deel_eor_experience__termination_flows_offboarding_payments_step__confirmed_at %}
+Timestamp when step Offboarding payments was confirmed (finished)
+{% enddocs %}
+
+{% docs stg_deel_eor_experience__termination_flows_documents_step__confirmed_at %}
+Timestamp when step Documents was confirmed (finished)
+{% enddocs %}
+
+{% docs stg_deel_eor_experience__termination_flows_unenrollment_step__confirmed_at %}
+Timestamp when step Unenrollment was confirmed (finished)
+{% enddocs %}
+
+{% docs stg_deel_eor_experience__termination_flows_off_cycle_step__confirmed_at %}
+Timestamp when step Off cycle was confirmed (finished)
+{% enddocs %}
+
+{% docs stg_deel_eor_experience__termination_flows_fee_and_adjustments_step__confirmed_at %}
+Timestamp when step Fee and adjustments was confirmed (finished)
+{% enddocs %}
+
+{% docs stg_deel_eor_experience__termination_flows_deposit_refund_step__confirmed_at %}
+Timestamp when step Deposit refund was confirmed (finished)
 {% enddocs %}

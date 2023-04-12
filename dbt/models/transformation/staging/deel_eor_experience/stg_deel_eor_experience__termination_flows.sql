@@ -29,6 +29,12 @@ select
     cancelled_by,
     type,
     status,
+    machine_instance['historyValue']['states']['ReviewPhase']['current']['CSMReview']::string as csm_review_step__status,
+    machine_instance['historyValue']['states']['ReviewPhase']['current']['LegalReview']::string as legal_review_step__status,
+    machine_instance['historyValue']['states']['DepositRefund']['current']::string as deposit_refund_step__status,
+    machine_instance['historyValue']['states']['EndDetails']['current']::string as end_details_step__status,
+    documents_data['status']::string as documents_step__status,
+    legal_review_data['severanceType']::string as legal_review_step__severance_type,
 
   --numerics
     severance_amount,
@@ -38,11 +44,13 @@ select
 
   --booleans
     is_sensitive,
-    ex_review_data['isCSMInputRequired']::boolean as is_csm_input_required,
-    ex_review_data['isLegalInputRequired']::boolean as is_legal_input_required,
-    documents_data['isEmployeeInformed']::boolean as is_employee_informed,
+    ex_review_data['isCSMInputRequired']::boolean as ex_review_step__is_csm_input_required,
+    ex_review_data['isLegalInputRequired']::boolean as ex_review_step__is_legal_input_required,
+    documents_data['isEmployeeInformed']::boolean as documents_step__is_employee_informed,
+    machine_instance['event']['type']::string = 'MIGRATION_TRANSITION' as is_migrated,
+    offboarding_payments_data['severanceConfirmation']::boolean as offboarding_payments_step__is_severance_confirmed,
     
-  --dates  
+  --dates
     desired_end_date,
     end_date,
 
@@ -50,6 +58,18 @@ select
     cancelled_at,
     created_at,
     updated_at,
+    request_data['confirmedAt']::timestamp as request_step__confirmed_at,
+    ex_review_data['confirmedAt']::timestamp as ex_review_step__confirmed_at,
+    csm_review_data['confirmedAt']::timestamp as csm_review_step__confirmed_at,
+    legal_review_data['confirmedAt']::timestamp as legal_review_step__confirmed_at,
+    resignation_data['confirmedAt']::timestamp as resignation_step__confirmed_at,
+    end_details_data['confirmedAt']::timestamp as end_details_step__confirmed_at,
+    offboarding_payments_data['confirmedAt']::timestamp as offboarding_payments_step__confirmed_at,
+    documents_data['confirmedAt']::timestamp as documents_step__confirmed_at,
+    unenrollment_data['confirmedAt']::timestamp as unenrollment_step__confirmed_at,
+    off_cycle_data['confirmedAt']::timestamp as off_cycle_step__confirmed_at,
+    fee_and_adjustments_data['confirmedAt']::timestamp as fee_and_adjustments_step__confirmed_at,
+    deposit_refund_data['confirmedAt']::timestamp as deposit_refund_step__confirmed_at,
   
   --semi structured data 
     machine_instance,
@@ -59,12 +79,13 @@ select
     legal_review_data,
     resignation_data,
     end_details_data,
+    offboarding_payments_data,
     documents_data,
     unenrollment_data,
     off_cycle_data,
     fee_and_adjustments_data,
     deposit_refund_data,
-    request_data['timeOffUsedDaysByYear']::string as time_off_used_in_days_by_year
+    request_data['timeOffUsedDaysByYear']::string as request_step__time_off_used_in_days_by_year
 
 from {{ source('deel_eor_experience', 'termination_flows') }}
 where _fivetran_deleted = false
