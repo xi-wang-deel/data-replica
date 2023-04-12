@@ -256,6 +256,7 @@ hr_integrations_synced as (
 )
 
 select
+    concat(oma.organization_id, to_char(oma.analysed_month, 'YYYYMMDD')) as id,
     oma.organization_id,
     oma.analysed_month,
     oma.data_cutoff_at,
