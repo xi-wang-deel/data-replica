@@ -525,6 +525,8 @@ view: salesforce_opportunities {
     drill_fields: [drill_set*]
   }
 
+
+
   ########################
   #---   PARAMETERS   ---#
   ########################
@@ -560,6 +562,27 @@ view: salesforce_opportunities {
     allowed_value: {label: "Day" value: "Day"}
     allowed_value: {label: "Month" value: "Month"}
     allowed_value: {label: "Quarter" value: "Quarter"}
+  }
+
+
+
+## ------------------ Pipeline Coverage Filters  ------------------ ##
+  #########################
+  #---   USER FILTERS  ---#
+  #########################
+
+  filter: first_period_filter {
+    view_label: "_PoP"
+    group_label: "Arbitrary Period Comparisons"
+    description: "Choose the first date range to compare against."
+    type: date
+  }
+
+  filter: second_period_filter {
+    view_label: "_PoP"
+    group_label: "Arbitrary Period Comparisons"
+    description: "Choose the second date range to compare to."
+    type: date
   }
 
 
