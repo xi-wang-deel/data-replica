@@ -169,8 +169,9 @@ select
     end as root_cause_team,
     tfh.updated as last_root_cause_date,
 
-    case                        ---https://docs.google.com/spreadsheets/d/1JAfYSdddMZu74Ao0Hoj4MmukZ2yV3e8WWYofvDoA0XQ/edit?pli=1#gid=1498861187   -- File has 643 rows
-        when tfh.value in ('integrations__api', 'api__issues_general') or t.custom_domain = 'api_domain' then 'API' -- #2 cases in Root Cause Revamp List
+    case                        ---https://docs.google.com/spreadsheets/d/1JAfYSdddMZu74Ao0Hoj4MmukZ2yV3e8WWYofvDoA0XQ/edit?pli=1#gid=1498861187   -- File has 643 rows & updates https://docs.google.com/spreadsheets/d/1w3ifV1h9FiTA1wESSQ0TIoIUPBM2BYA9nn7G7ki58o0/edit#gid=41738862
+        when tfh.value in ('integrations__api', 'api__issues_general', 'deel_api__requests_api_deel',
+                          'deel_api__requests_api_partners', 'deel_api__scim_okta_provisioning') or t.custom_domain = 'api_domain' then 'API' -- #2 cases in Root Cause Revamp List
         when tfh.value in ('contractor_contracts__managing__amendments', 'contractor_contracts__managing__commission_agents',
                            'contractor_contracts__managing__cycle_synchronization', 'contractor_contracts__managing__feedback/request',
                            'contractor_contracts__managing__invoice_adjustment', 'contractor_contracts__managing__one-off_payments',
@@ -178,7 +179,14 @@ select
                            'contractor_contracts__managing__time_off_submission', 'contractor_contracts__managing__work_submission',
                            'contractor_contracts__setup__feedback/request', 'contractor_contracts__setup__general_information',
                            'contractor_contracts__setup__other', 'contractor_contracts__setup__signning_a_contract', 'contractor_contracts__setup__signing_a_contract',
-                           'contractor_contracts__setup__which_type_questioning') or t.custom_domain = 'contracts__core_domain' then 'Contracts - Core' -- #15 in Root Cause Revamp List
+                           'contractor_contracts__setup__which_type_questioning', 'contractor_contracts__reports',
+                            'contractor_contracts__managing__invoice_adjustment_approval', 'contractor_contracts__managing__invoice_adjustment_add/delete/edit',
+                            'contractor_contracts__managing__invoice_adjustment_VAT', 'contractor_contracts__managing__invoice_adjustment_mass',
+                            'contractor_contracts__managing__amendments_contractor_initiated', 'contractor_contracts__managing__amendments_field_payments',
+                            'contractor_contracts__managing__amendments_mass', 'contractor_contracts__setup__signing_a_contract_general_questions',
+                            'contractor_contracts__setup__signing_a_contract_forex', 'contractor_contracts__setup__signing_a_contract_email_mismatch',
+                            'contractor_contracts__managing__work_submission_submit/edit/delete', 'contractor_contracts__managing__work_submission_approval',
+                            'contractor_contracts__managing__work_submission_cutoff') or t.custom_domain = 'contracts__core_domain' then 'Contracts - Core' -- #15 in Root Cause Revamp List
         when tfh.value in ('contractor_contracts__invoice___receipts__add_information_on_invoice', 'contractor_contracts__invoice___receipts__cancelling/reinstating_invoices',
                            'contractor_contracts__invoice___receipts__custom_invoice_upload', 'contractor_contracts__invoice___receipts__feedback/request',
                            'contractor_contracts__invoice___receipts__mismatch_information_on_invoice', 'contractor_contracts__invoice___receipts__other',
@@ -244,7 +252,12 @@ select
                            'eor__managing_existing_contract__terminations__tracking_termination_status', 'eor__managing_existing_contract__time-off__other_leaves',
                            'eor__managing_existing_contract__time-off__parental/maternal_leaves', 'eor__managing_existing_contract__time-off__pto',
                            'eor__managing_existing_contract__time-off__public_holidays', 'eor__managing_existing_contract__time-off__sick_leaves', 'eor__other__',
-                           'eor__setup_stage__employee__employment_letter_requests') or t.custom_domain = 'eor_active_contracts___terminations_domain' then 'EOR Active contracts & Terminations' --#50 in Root Cause Revamp List
+                           'eor__setup_stage__employee__employment_letter_requests', 'eor__managing_existing_contract__eor_invoices__management_fee_and_other_fees',
+                           'eor__managing_existing_contract__terminations__requesting_a_termination_related_document',
+                           'eor__managing_existing_contract__resignations__initiating_a_resignation_request',
+                           'eor__managing_existing_contract__resignations__tracking_resignation_status',
+                           'eor__managing_existing_contract__resignations__requesting_a_resignation_related_document',
+                           'eor__managing_existing_contract__eor_reports') or t.custom_domain = 'eor_active_contracts___terminations_domain' then 'EOR Active contracts & Terminations' --#50 in Root Cause Revamp List
         when tfh.value in ('eor__employee__benefits_question_or_issue', 'eor__managing_existing_contract__health_benefits__coverage_questions',
                            'eor__managing_existing_contract__health_benefits__opt-out_request',
                            'eor__managing_existing_contract__health_benefits__payout__allowance_wasn_t_paid_to_employee',
@@ -280,7 +293,12 @@ select
                            'eor__setup_stage__initial_setup__msa/sow_clarification',
                            'eor__setup_stage__initial_setup__setting_up_fte_contract_overview',
                            'eor__setup_stage__quote__adjusting_management_fee', 'eor__setup_stage__quote__deposit_-_common_questions/issues',
-                           'eor__setup_stage__quote__quote_items_clarification') or t.custom_domain = 'eor_onboarding_domain' then 'EOR Onboarding' --#34 in Root Cause Revamp List
+                           'eor__setup_stage__quote__quote_items_clarification', 'eor__setup_stage__employee_onboarding__onboarding_compliance_documents__options_expired/non-available_doc',
+                           'eor__setup_stage__employee_onboarding__onboarding_compliance_documents__product_assistance_or_tech_issues',
+                           'eor__setup_stage__employee_onboarding__onboarding_compliance_documents__clarifications_or_enquiries',
+                           'eor__setup_stage__employee_onboarding__onboarding_assistance_to_fill_out_form_on_employee_app',
+                           'eor__before_the_setup__general_country_information__hiring_requirements_and_contract_terms',
+                           'eor__before_the_setup__general_country_information__hiring_cost_details_and_payment_requirements') or t.custom_domain = 'eor_onboarding_domain' then 'EOR Onboarding' --#34 in Root Cause Revamp List
         when tfh.value in ('eor__managing_existing_contract__amendments__cancel_amendment',
                            'eor__managing_existing_contract__amendments__initate_amendment_request',
                            'eor__managing_existing_contract__amendments__off-platform_amendments',
@@ -397,7 +415,9 @@ select
                            'integrations__roots__setting_up_the_integration', 'integrations__roots__syncing_issues',
                            'integrations__roots_feedback/request', 'integrations__saml', 'integrations__sso_other',
                            'integrations__xero__feedback/request', 'integrations__xero__other', 'integrations__xero__setting_up_the_integration',
-                           'integrations__xero__syncing_issues') or t.custom_domain = 'integrations_domain' then 'Integrations' --#33 in Root Cause Revamp List
+                           'integrations__xero__syncing_issues', 'integrations__sso', 'integrations__ats', 'integrations__expense_management',
+                           'integrations__user_management', 'integrations__bamboohr', 'integrations__hibob', 'integrations__netsuite', 'integrations__quickbooks',
+                           'integrations__xero') or t.custom_domain = 'integrations_domain' then 'Integrations' --#33 in Root Cause Revamp List
         when tfh.value in ('eor__client__visa_availibility_or_inquiry', 'eor__employee_visa__requesting_visa_sponsorship',
                            'eor__employee_visa__uploading_visa_or_proof_of_work_documents', 'eor__employee_visa__visa_for_business_travel',
                            'eor__employee_visa__visa_invoicing', 'eor__employee_visa__visa_sponsorship_request_status',
@@ -407,7 +427,8 @@ select
                            'eor__setup_stage__employee_visa__uploading_visa_or_proof_of_work_documents',
                            'eor__setup_stage__employee_visa__visa_for_business_travel', 'eor__setup_stage__employee_visa__visa_invoicing',
                            'eor__setup_stage__employee_visa__visa_sponsorship_request_status',
-                           'eor__setup_stage__employee_visa__visa_termination') or t.custom_domain = 'eor_mobility_domain' then 'EOR Mobility' --#15 in Root Cause Revamp List
+                           'eor__setup_stage__employee_visa__visa_termination', 'eor__setup_stage__employee_visa__requirements_for_vacation',
+                           'eor__setup_stage__employee_visa__visa_denied') or t.custom_domain = 'eor_mobility_domain' then 'EOR Mobility' --#15 in Root Cause Revamp List
         when tfh.value in ('account__client_setup__edd_verification', 'account__contractor_setup__account_verification',
                            'account__contractor_setup__changing_personal_details', 'account__contractor_setup__compliance_documents',
                            'account__contractor_setup__general_information_or_questions', 'account__contractor_setup__signup_before_invite__forex',
@@ -423,7 +444,9 @@ select
                            'compliance__edd_2', 'compliance__kyc_approval', 'contractor_contracts___background_check_request',
                            'eor__setup_stage__employee__access_to_employee_app', 'eor__setup_stage__employee_onboarding__access_to_employee_app',
                            'other__soc2_and_soc3_request', 'sso__okta',
-                           'sso__onelogin', 'sso__other') or t.custom_domain = 'account_onboarding_domain' then 'Account Onboarding' --#28 in Root Cause Revamp List
+                           'sso__onelogin', 'sso__other', 'account__contractor_setup__compliance_documents__requirement_necessity_or_unable_to_provide',
+                           'account__contractor_setup__compliance_documents__assistance_to_fill_out_document',
+                           'account__contractor_setup__compliance_documents__platform_assistance_or_tech_issues') or t.custom_domain = 'account_onboarding_domain' then 'Account Onboarding' --#28 in Root Cause Revamp List
         when tfh.value in ('account__general__email_change', 'account__general__email_verification', 'account__general__feedback/request',
                            'account__log_in__other',
                            'account__log_in__password_reset_issues') or t.custom_domain = 'log-in___email_domain' then 'Log-in & Email' --#5 in Root Cause Revamp List
@@ -467,7 +490,9 @@ select
                            'payments__client_payments__receipt_issues/questions', 'payments__client_payments__refunds',
                            'payments__client_payments__setting_up_a_payment_method',
                            'payments__contractor_withdrawals__estimate_for_payment_to_be_on_balance__client_paid_late',
-                           'payments__contractor_withdrawals__negative_balance_client_payment_failed') or t.custom_domain = 'client_invoices_domain' then 'Client Invoices' --#39 in Root Cause Revamp List
+                           'payments__contractor_withdrawals__negative_balance_client_payment_failed', 'payments__client_payments__client_balances',
+                           'payments__client_payments__billing_credits', 'payments__client_payments__invoice_availability_date',
+                           'payments__client_payments__contractor_payments_status') or t.custom_domain = 'client_invoices_domain' then 'Client Invoices' --#39 in Root Cause Revamp List
         when tfh.value in ('payments__early_withdrawal__cancellation_request', 'payments__early_withdrawal__eligibility_issues',
                            'payments__early_withdrawal__fees_or_fx', 'payments__early_withdrawal__incident/outage',
                            'payments__early_withdrawal__withdrawal_issue') or t.custom_domain = 'early_withdrawals_domain' then 'Early Withdrawals' --#5 in Root Cause Revamp List
@@ -546,6 +571,7 @@ select
                            'eor__managing_existing_contract__payslip__unknown/dipsuted_deductions',
                            'eor__managing_existing_contract__payslip__unknown/disputed_deductions',
                            'eor__managing_existing_contract__time-off__payment_calculation',
+                           'eor__managing_existing_contract__payslip__payslip_missing_from_employee',
                            'eor__managing_existing_contract__time-off__time-off_payment_calculation') or t.custom_domain = 'payroll_payslips_domain' then 'Payroll Payslips' --#13 in Root Cause Revamp List
         when tfh.value in ('eor__managing_existing_contract__payroll_adjustment__taxation_question',
                            'eor__managing_existing_contract__payroll_taxes__employee_tax_document',
@@ -568,8 +594,10 @@ select
                            'eor__managing_existing_contract__eor_invoices__other_item',
                            'eor__managing_existing_contract__eor_invoices__salary_calculation',
                            'eor__managing_existing_contract__payroll__invoice_items_clarification',
-                           'eor__managing_existing_contract__payroll__invoices', 'eor__managing_existing_contract__eor_invoices__salary_calculation__general_calculation_dispute',
-                           'eor__managing_existing_contract__payslip__payslip_missing_from_employee') or t.custom_domain = 'payroll_invoices_domain' then 'Payroll Invoices' --#11 in Root Cause Revamp List
+                           'eor__managing_existing_contract__payroll__invoices',
+                           'eor__managing_existing_contract__eor_invoices__salary_calculation__general_calculation_dispute',
+                           'eor__managing_existing_contract__eor_invoices__payroll_calculation_clarification',
+                           'eor__managing_existing_contract__eor_invoices__deposit') or t.custom_domain = 'payroll_invoices_domain' then 'Payroll Invoices' --#11 in Root Cause Revamp List
         when tfh.value in ('account__client_setup__changing_personal/company_details',
                            'account__client_setup__setting_permissions_for_team_members',
                            'account__client_setup__setting_up_teams') or t.custom_domain = 'organization_management_domain' then 'Organization Management' --#3 in Root Cause Revamp List
@@ -581,9 +609,32 @@ select
                            'product_general__taxes__feedback/request', 'product_general__taxes__form_type_change',
                            'product_general__taxes__general_information', 'product_general__taxes__incorrect_amount_on_display',
                            'product_general__taxes__other') or t.custom_domain = 'platform_domain' then 'Platform' --#16 in Root Cause Revamp List
-        when t.custom_domain = 'deel_hr_automation_domain' then 'Deel HR Automation'
-        when t.custom_domain = 'deel_hr_core_domain' then 'Deel HR Core'
+        when tfh.value in ('deel_hr__employee_app__coworker_profile_page', 'deel_hr__employee_app__home_page', 'deel_hr__employee_app__profile_page',
+                           'deel_hr__employee_app__public_people_list', 'deel_hr__employee_app__search_and_filters', 'deel_hr__offboarding_flow__final_paycheck',
+                           'deel_hr__offboarding_flow__offboarding_timeline', 'deel_hr__offboarding_flow__responsibility_transfer', 'deel_hr__offboarding_flow__review_and_finish',
+                           'deel_hr__offboarding_flow__termination_details', 'deel_hr__offboarding_flow__work_email') or t.custom_domain = 'deel_hr_automation_domain' then 'Deel HR Automation'
+        when tfh.value in ('contractor_contracts__managing__contract_list_buttons_and_ui', 'deel_hr__direct_employee__creation__create_profile_and_invite_section',
+                            'deel_hr__direct_employee__creation__employee_section', 'deel_hr__direct_employee__creation__employment_agreement_section',
+                            'deel_hr__direct_employee__creation__ob_section', 'deel_hr__direct_employee__creation__review_and_finish_section',
+                            'deel_hr__direct_employee__creation__terms_section', 'deel_hr__direct_employee__onboarding__address',
+                            'deel_hr__direct_employee__onboarding__employee_homepage', 'deel_hr__direct_employee__onboarding__onboarding_checklist_additional_details',
+                            'deel_hr__direct_employee__onboarding__onboarding_checklist_bank_details', 'deel_hr__direct_employee__onboarding__onboarding_checklist_completion_modal',
+                            'deel_hr__direct_employee__onboarding__password_creation', 'deel_hr__direct_employee__onboarding__personal_details',
+                            'deel_hr__feedback/request', 'deel_hr__people__profile__benefits', 'deel_hr__people__profile__contracts',
+                            'deel_hr__people__profile__coworking', 'deel_hr__people__profile__direct_manager_and_direct_reports',
+                            'deel_hr__people__profile__documents', 'deel_hr__people__profile__employment_information_and_location',
+                            'deel_hr__people__profile__equipment', 'deel_hr__people__profile__payments_and_expenses',
+                            'deel_hr__people__profile__personal_information', 'deel_hr__people__profile__stock_options',
+                            'deel_hr__people__profile__time_off', 'deel_hr__people_list__hiring_types',
+                            'deel_hr__people_list__payments', 'deel_hr__people_list__people_summary_report',
+                            'deel_hr__people_list__search_and_filters', 'deel_hr__people_list__statuses', 'deel_hr__profile_edits__contract_details',
+                            'deel_hr__profile_edits__direct_manager', 'deel_hr__profile_edits__direct_reports',
+                            'deel_hr__profile_edits__employment_information', 'deel_hr__profile_edits__location',
+                            'deel_hr__profile_edits__personal_information', 'deel_hr__fees_and_invoices',
+                            'deel_hr__reports') or t.custom_domain = 'deel_hr_core_domain' then 'Deel HR Core'
         when tfh.value in ('deel_hr__deel_engage__pto', 'hris__deel_engage') or t.custom_domain = 'deel_engage_domain' then 'Deel Engage'
+        when tfh.value in ('deel_time_off__parental/maternal_leaves', 'deel_time_off__pto',
+                           'deel_time_off__public_holidays', 'deel_time_off__public_sick_leaves') or t.custom_domain = 'deel_time_off' then 'Deel Time Off'
     end as root_cause_domain_mapping,
 
     case
@@ -608,6 +659,7 @@ select
         when root_cause_domain_mapping in ('Deel HR Automation') then 'Deel HR Automation'
         when root_cause_domain_mapping in ('Deel HR Core') then 'Deel HR Core'
         when root_cause_domain_mapping in ('Deel Engage') then 'Deel HR Plugins'
+        when root_cause_domain_mapping in ('Deel Time Off') then 'Deel Time Off'
 
         when root_cause_domain_mapping in ('Other', 'Customer Success')
             and tfh.value not in ('account__log_in__system_downtime', 'roots__set_up', 'roots__syncing_issues') then 'Other'
