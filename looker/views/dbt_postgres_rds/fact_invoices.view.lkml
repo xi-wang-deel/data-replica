@@ -1349,13 +1349,13 @@ view: fact_invoices {
 
   dimension: is_processed_late {
     type: yesno
-    sql: case when ${is_parent_invoice}=false then DATEDIFF('SECOND', ${due_date_time}, ${processed_time}) > 0 end;;
+    sql: case when ${is_parent_invoice}=false then DATEDIFF('DAY', ${due_date_time}, ${processed_time}) > 0 end;;
     description: "Only relevant for child invoices."
   }
 
   dimension: is_processed_on_time {
     type: yesno
-    sql: case when ${is_parent_invoice}=false then DATEDIFF('SECOND', ${due_date_time}, ${processed_time}) <= 0 end;;
+    sql: case when ${is_parent_invoice}=false then DATEDIFF('DAY', ${due_date_time}, ${processed_time}) <= 0 end;;
     description: "Only relevant for child invoices."
     hidden: yes
   }
