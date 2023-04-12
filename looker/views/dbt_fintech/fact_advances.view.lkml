@@ -252,6 +252,15 @@ view: fact_advances {
     drill_fields: [contractor_id, status]
   }
 
+  measure: count_advance_not_repaid_outside_grace_period {
+    type: count_distinct
+    sql: case
+          when ${status} not in ('paid','declined','new') then ${advance_id}
+        end;;
+    filters: [is_within_grace_period: "no"]
+    drill_fields: [contractor_id, status]
+  }
+
   measure: total_revenue_paid {
     type: sum
     sql:  ${discount_amount} ;;
@@ -266,6 +275,16 @@ view: fact_advances {
           when ${is_within_grace_period} then ${advance_amount}
           else 0
         end;;
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+    drill_fields: [contractor_id, status]
+  }
+
+  measure: total_amount_not_repaid_outside_grace_period {
+    type: sum
+    sql: case
+          when ${status} not in ('paid','declined','new') then ${advance_amount}
+        end;;
+    filters: [is_within_grace_period: "no"]
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
     drill_fields: [contractor_id, status]
   }
