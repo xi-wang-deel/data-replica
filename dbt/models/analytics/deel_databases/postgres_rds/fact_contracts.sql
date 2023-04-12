@@ -152,7 +152,30 @@ premium_contracts as (
 
     -- filters indicating Premium contracts
     where eligible = 'TRUE' and assessment = 'APPROVED' and plan is not null
+),
+
+ic_paid_work_last_complete_month as (
+    select
+        h.contract_id,
+        sum(h.total_usd) as ic_paid_work_last_complete_month
+
+    from {{ ref('fact_hourly_report') }} as h
+        left join contracts_with_last_info as c
+            on h.contract_id = c.contract_id
+
+    where 1 = 1
+    -- filtering for IC contracts only
+    and c.contract_type in ('ongoing_time_based', 'pay_as_you_go_time_based', 'payg_tasks', 'payg_milestones')
+    -- filtering for work submissions for fixed, payg fixed, payg task and milestone contracts
+    and h.type in ('work', 'task', 'milestone')
+    -- filtering for work submitted in the last completed month
+    and h.created_at between add_months(date_trunc('month', current_date()), -1) and date_trunc('month', current_date())
+    -- that has been paid
+    and h.status = 'paid'
+    group by
+        1
 )
+
 
 select
     cs.contract_id,
@@ -287,7 +310,8 @@ select
     t.current_tags,
     iff(cfv.start_date_on_creation is not null, true, false) as has_start_date_on_creation,
     iff(cfv.end_date_on_creation is not null, true, false) as has_end_date_on_creation,
-    iff(cs.contract_type_group in ('payg'), pmws.contract_id is not null, null) as has_work_submitted_payg
+    iff(cs.contract_type_group in ('payg'), pmws.contract_id is not null, null) as has_work_submitted_payg,
+    coalesce(ipw.ic_paid_work_last_complete_month, 0) as ic_paid_work_last_complete_month
 
 from 
     contracts_with_last_info as cs
@@ -363,3 +387,5 @@ from
         on cs.contract_id = isa.contract_id
     left join premium_contracts p
         on cs.contract_id = p.contract_id
+    left join ic_paid_work_last_complete_month ipw
+        on cs.contract_id = ipw.contract_id

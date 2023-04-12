@@ -744,6 +744,24 @@ view: fact_contracts {
     END ;;
   }
 
+  dimension: ic_paid_work_last_complete_month {
+    group_label: "IC Earnings"
+    label: "IC Paid Submitted Work Last Complete Month (USD)"
+    description: "Total amount paid to the contractor for the submitted work in the last complete month (USD)"
+    type: number
+    value_format: "0.00"
+    sql: ${TABLE}."IC_PAID_WORK_LAST_COMPLETE_MONTH" ;;
+  }
+
+  dimension: annualized_ic_earnings {
+    group_label: "IC Earnings"
+    label: "Annualized IC Earnings (USD)"
+    description: "Annualized contractor's earnings based on the amount paid to the contractor for the submitted work in the last complete month (USD)"
+    type: number
+    value_format: "0.00"
+    sql: ${ic_paid_work_last_complete_month} * 12 ;;
+  }
+
   # to calculate client signing time when (i) the client creates the contract and (ii) the client signing is the same person as the person creating the contract and (iii) the client signs before the contractor
   dimension: time_contract_create_to_client_signed {
     label: "# Hours Contract Create To Client Signed"
