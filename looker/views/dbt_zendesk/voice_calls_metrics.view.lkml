@@ -91,6 +91,13 @@ view: voice_calls_metrics {
     description: "Talk phone associated with the call. If this a digital line, the digital line nickname."
   }
 
+  dimension: call_category_type {
+    group_label: "Call Details"
+    type: number
+    sql: ${TABLE}.call_category_type ;;
+    description: "Internal Custom Category to classify calls in New, No-Answer Follow-up, Update Follow-up or Undefined."
+  }
+
   dimension: agent_name {
     group_label: "Agent"
     type: string

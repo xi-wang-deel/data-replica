@@ -19,6 +19,7 @@ select
     c.agent_name,
     c.agent_support_team_lead,
     c.agent_pod_affiliation,
+    c.call_category_type,
 
     -- Numerics
     c.duration,

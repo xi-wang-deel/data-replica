@@ -308,6 +308,7 @@ select
     t.has_tag_reviews_no_response_from_user,
     t.has_tag_dsat_no_involvement,
     t.has_tag_dsat_remediation,
+    t.has_tag_country_l2_escalated,
     t.is_fastlane_approved,
     t.is_fastlane_declined,
     t.tags_l2_misecalated,

@@ -75,16 +75,11 @@ norah_spam_tagged_or_csm as (
         sum(case when tg.tag in ('reviews_no_response_from_user') then 1 else 0 end) as tags_reviews_no_response_from_user,
         sum(case when tg.tag in ('dsat_no_involvement') then 1 else 0 end) as tags_dsat_no_involvement,
         sum(case when tg.tag in ('dsat_remediation') then 1 else 0 end) as tags_dsat_remediation,
-        sum(case when tg.tag in ('phone_support_ticket') then 1 else 0 end) as tags_phone_support_ticket
+        sum(case when tg.tag in ('phone_support_ticket') then 1 else 0 end) as tags_phone_support_ticket,
+        sum(case when tg.tag like '%_l2_support' and tag != 'escalated_to_l2_support' then 1 else 0 end) as tags_country_l2_escalated
 
     from
         zd_tickets_tag as tg
-    where tg.tag in
-        ('norah', 'norahspm', 'csm_email', 'halp', 'assigned_to_isaac', 'assigned_to_layla', 'long_hold_exit', 'reopened_by_jira_update', 'deescalate_to_support', 'escalated_from_support',
-        'tier_1', 'tier_2', 'strategic', 'admin_vip', 'admin_reduced_trust', 'client_profiletype', 'employee_profiletype', 'contractor_profiletype', 'l2_misecalated', 'l2_confirmed',
-        'escalate_to_kyc', 'escalate_to_emp_exp', 'sent_to_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'escalate_to_sales', 'escalate_to_csm', 'sent_to_csm', 'escalated_to_payroll', 'jira_escalated',
-        'poa_verification', 'deel_advance', 'quote_requested', 'amendment_requested', 'account__log_in__2fa_reset', 'other__user_is_non-responsive_from_the_initial_message', 'claim_ticket',
-        'fastlane_declined', 'fastlane_approved', 'client_churn_risk', 'csm_to_call_client', 'request_to_call_client', 'upset_client', 'reviews_no_response_from_user', 'dsat_no_involvement', 'dsat_remediation', 'phone_support_ticket')
     group by 1
 ),
 
@@ -129,7 +124,7 @@ tags_inserted_at as (
     group by 1
 ),
 
-first_escalated_at as ( --- esto se deberia unir con la anterior
+first_escalated_at as (
     select
         tg.ticket_id,
         min(tg.updated) as first_escalated_at
@@ -312,7 +307,7 @@ select
     t.custom_legal_escalated_ticket,
     t.custom_mobility_escalated_ticket,
     t.custom_global_payroll_escalated_ticket,
-    coalesce(t.custom_ex_escalated_ticket, t.custom_fin_crime_escalated_ticket, t.custom_payroll_escalated_ticket, t.custom_payroll_escalated_ticket, t.custom_legal_escalated_ticket, t.custom_mobility_escalated_ticket, t.custom_ticket_escalated_from ) as escalated_side_ticket,
+    coalesce(t.custom_ex_escalated_ticket, t.custom_fin_crime_escalated_ticket, t.custom_payroll_escalated_ticket, t.custom_payroll_escalated_ticket, t.custom_legal_escalated_ticket, t.custom_mobility_escalated_ticket, t.custom_ticket_escalated_from) as escalated_side_ticket,
     t.custom_escalator_id,
     t.custom_side_ticket_id,
     t.custom_domain,
@@ -363,7 +358,7 @@ select
     end as internal_help_requester_pod,
     case
         when tf.form_name = 'Support Internal requests' and t.external_id is not null
-        then nullif(substring(t.external_id, position('ticket:', t.external_id) + 7),'')
+        then nullif(substring(t.external_id, position('ticket:',t.external_id) + 7), '')
     end as internal_request_original_ticket_id,
 
     --Tickets tagging for different flows
@@ -391,6 +386,7 @@ select
     tg.tags_dsat_no_involvement as has_tag_dsat_no_involvement,
     tg.tags_dsat_remediation as has_tag_dsat_remediation,
     tg.tags_phone_support_ticket as has_tag_phone_support_ticket,
+    tg.tags_country_l2_escalated as has_tag_country_l2_escalated,
     tg.tag_poa,
     tg.tag_advance,
     tg.tag_eor_quote,

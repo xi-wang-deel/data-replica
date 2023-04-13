@@ -1439,6 +1439,13 @@ view: tickets{
     description: "Tickets with tag dsat_remediation."
   }
 
+  dimension: has_tag_country_l2_escalated {
+    group_label: "CX dimensions"
+    type: yesno
+    sql: ${TABLE}."HAS_TAG_COUNTRY_L2_ESCALATED" >= 1 ;;
+    description: "Tickets with a tag {country}_l2_support."
+  }
+
   dimension: has_poa_tag {
     group_label: "BO dimensions"
     type: yesno

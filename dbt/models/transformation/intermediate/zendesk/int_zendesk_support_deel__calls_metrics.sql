@@ -23,6 +23,14 @@ select
     u.name as agent_name,
     u.support_team_lead as agent_support_team_lead,
     u.pod_affiliation as agent_pod_affiliation,
+    rank() over (partition by c.ticket_id order by c.created_at asc) as call_rank,
+    lag(c.completion_status) over (partition by c.ticket_id order by c.created_at asc) as previous_call_completion_status,
+    case
+        when call_rank = 1 then 'New'
+        when call_rank != 1 and previous_call_completion_status in ('failed', 'abandoned_on_hold') then 'No-Answer Follow-up'
+        when call_rank != 1 and previous_call_completion_status = 'completed' then 'Update Follow-up'
+        else 'Other - Undefined'
+    end as call_category_type,
 
     -- Numerics
     c.duration,
