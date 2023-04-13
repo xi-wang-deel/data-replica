@@ -260,11 +260,11 @@ select
     oma.organization_id,
     oma.analysed_month,
     oma.data_cutoff_at,
-    oma.organization_activity_type = 'churn' as churned,        -- activity type at m+1 (label)
+    oma.organization_activity_type = 'churn' as churned,                                -- activity type at m+1 (label)
     oma.churn_month,
     org.created_date as org_deel_created_at,
-    om1.organization_activity_type as org_activity_type,        -- activity type at m
-    om2.organization_activity_type as org_activity_type_lag,    -- activity type at m-1
+    coalesce(om1.organization_activity_type, 'no activity') as org_activity_type,       -- activity type at m
+    coalesce(om2.organization_activity_type, 'no activity') as org_activity_type_lag,   -- activity type at m-1
     invm.first_invoice_paid_at,
     invm.last_invoice_paid_at,
     coalesce(org.name, '') as org_name,
