@@ -14,7 +14,6 @@ include: "../views/dbt_revops/*.view.lkml"
 ################
 
 explore: attribution {
-  hidden: yes
   join: utm_campaigns {
     relationship: many_to_one
     sql_on: ${attribution.surrogate_campaign_id} = ${utm_campaigns.surrogate_campaign_id} ;;
