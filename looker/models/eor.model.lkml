@@ -441,6 +441,12 @@ explore: eor_contracts {
     sql_on: ${simplesat_hrx_nps_surveys.customer_email} = ${contractor.email} ;;
     relationship: many_to_one
   }
+  join: eor_termination_flows {
+    from: eor_termination_flows
+    type: left_outer
+    sql_on: ${eor_termination_flows.eor_contract_id} = ${eor_contracts_base.eor_contract_id} ;;
+    relationship: one_to_one
+  }
 
 }
 

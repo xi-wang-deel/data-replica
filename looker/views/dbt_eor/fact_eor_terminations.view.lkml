@@ -255,11 +255,11 @@ view: fact_eor_terminations {
       end ;;
   }
 
-  dimension: days_between_end_date_and_deposit_refund {
-    type: number
-    label: "Days between end date and deposit refund"
-    sql: iff(${end_date_date} < ${eor_termination_steps.step_11_deposit_refund_confirmed_time}, datediff('hour', ${end_date_date}, ${eor_termination_steps.step_11_deposit_refund_confirmed_time}) / 24, null) ;;
-  }
+  # dimension: days_between_end_date_and_deposit_refund {
+  #   type: number
+  #   label: "Days between end date and deposit refund"
+  #   sql: iff(${end_date_date} < ${eor_termination_steps.step_11_deposit_refund_confirmed_time}, datediff('hour', ${end_date_date}, ${eor_termination_steps.step_11_deposit_refund_confirmed_time}) / 24, null) ;;
+  # }
 
 
   ################
@@ -283,27 +283,27 @@ view: fact_eor_terminations {
     drill_fields: [detail*]
   }
 
-  measure: avg_days_since_last_termination_update {
-    type: average
-    label: "Avg days since the last offboarding update"
-    value_format_name: duration_days
-    sql: ${days_since_last_termination_update} ;;
-    drill_fields: [detail*]
-  }
+  # measure: avg_days_since_last_termination_update {
+  #   type: average
+  #   label: "Avg days since the last offboarding update"
+  #   value_format_name: duration_days
+  #   sql: ${days_since_last_termination_update} ;;
+  #   drill_fields: [detail*]
+  # }
 
-  measure: avg_days_since_termination_created {
-    type: average
-    label: "AVG days since offboarding created"
-    value_format_name: duration_days
-    sql: ${days_since_created} ;;
-    drill_fields: [detail*]
-  }
+  # measure: avg_days_since_termination_created {
+  #   type: average
+  #   label: "AVG days since offboarding created"
+  #   value_format_name: duration_days
+  #   sql: ${days_since_created} ;;
+  #   drill_fields: [detail*]
+  # }
 
-  measure: avg_days_between_end_date_and_deposit_refund {
-    type: average
-    label: "AVG Days between end date and deposit refund"
-    value_format_name: duration_days
-    sql: ${days_between_end_date_and_deposit_refund} ;;
-    drill_fields: [detail*]
-  }
+  # measure: avg_days_between_end_date_and_deposit_refund {
+  #   type: average
+  #   label: "AVG Days between end date and deposit refund"
+  #   value_format_name: duration_days
+  #   sql: ${days_between_end_date_and_deposit_refund} ;;
+  #   drill_fields: [detail*]
+  # }
 }
