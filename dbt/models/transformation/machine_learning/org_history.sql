@@ -7,7 +7,7 @@
 with org_churn_date as (
     select
         organization_id,
-        min(analysed_month) as churn_month
+        min(analysed_month) as final_churn_month
     from
         {{ ref('churn_and_retention') }}
     where
@@ -24,7 +24,28 @@ org_monthly_analysis as (
         cr.analysed_month,
         cr.analysed_month - interval '1 month' as data_cutoff_at,
         cr.organization_activity_type,
-        ocd.churn_month
+        ocd.final_churn_month,
+        sum(cr.contracts_expected) as count_contracts_expected,
+        sum(cr.contracts_new) as count_contracts_new,
+        sum(cr.contracts_upsell) as count_contracts_upsell,
+        sum(cr.contracts_price_up) as count_contracts_price_up,
+        sum(cr.contracts_flat) as count_contracts_flat,
+        sum(cr.contracts_price_down) as count_contracts_price_down,
+        sum(cr.contracts_at_risk) as count_contracts_at_risk,
+        sum(cr.contracts_no_payment) as count_contracts_no_payment,
+        sum(cr.contracts_realized) as count_contracts_realized,
+        sum(cr.contracts_retained) as count_contracts_retained,
+        sum(cr.mrr_expected) as sum_mrr_expected,
+        sum(cr.mrr_new) as sum_mrr_new,
+        sum(cr.mrr_upsell) as sum_mrr_upsell,
+        sum(cr.mrr_price_up) as sum_mrr_price_up,
+        sum(cr.mrr_flat) as sum_mrr_flat,
+        sum(cr.mrr_price_down) as sum_mrr_price_down,
+        sum(cr.mrr_at_risk) as sum_mrr_at_risk,
+        sum(cr.mrr_no_payment) as sum_mrr_no_payment,
+        sum(cr.mrr_retained) as sum_mrr_retained,
+        sum(cr.mrr_realized) as sum_mrr_realized,
+        sum(cr.mrr_diff) as sum_mrr_diff
     from
         {{ ref('churn_and_retention') }} as cr
         left join org_churn_date as ocd
@@ -41,7 +62,7 @@ legal_entities as (
         sum(case when le.registration_number is not null then 1 else 0 end) as total_entities_with_registration
     from
         org_monthly_analysis as oma
-        left join {{ active_snapshot('legal_entities_snapshot') }} as le
+        left join {{ ref('dim_legal_entity') }} as le
             on le.organization_id = oma.organization_id
     where
         le.created_at < oma.data_cutoff_at
@@ -172,7 +193,7 @@ last_contract_created as (
             as contracts_created_12_months
     from
         org_monthly_analysis as oma
-        left join {{ active_snapshot('teams_snapshot') }} te
+        left join {{ ref('dim_team') }} te
             on te.organization_id = oma.organization_id
         left join {{ active_snapshot('contract_snapshot') }} c
             on te.team_id = c.team_id
@@ -189,7 +210,7 @@ last_team_created as (
         array_agg(te.company['country']) as team_countries_array
     from
         org_monthly_analysis as oma
-        left join {{ active_snapshot('teams_snapshot') }} te
+        left join {{ ref('dim_team') }} te
             on te.organization_id = oma.organization_id
     where te.created_at < oma.data_cutoff_at
     group by 1, 2
@@ -205,11 +226,11 @@ last_profile_created as (
         sum(case when u.is_blocked = 'true' then 1 else 0 end) as total_blocked_profiles
     from
         org_monthly_analysis as oma
-        left join {{ active_snapshot('teams_snapshot') }} te
+        left join {{ ref('dim_team') }} te
             on te.organization_id = oma.organization_id
-        left join {{ active_snapshot('team_profile_snapshot') }} tp
+        left join {{ ref('dim_team_profiles') }} tp
             on tp.team_id = te.team_id
-        left join {{ active_snapshot('profile_snapshot') }} p
+        left join {{ ref('dim_profile') }} p
             on tp.profile_id = p.profile_id
         left join {{ active_snapshot('user_snapshot') }} u
             on p.user_id = u.user_id
@@ -225,7 +246,7 @@ accounting_integrations_synced as (
         count(*) as total_synced_contractors
     from
         org_monthly_analysis as oma
-        left join {{ active_snapshot('teams_snapshot') }} te
+        left join {{ ref('dim_team') }} te
             on te.organization_id = oma.organization_id
         left join {{ active_snapshot('accounting_vendors_snapshot') }} accv
             on accv.team_id = te.team_id::varchar
@@ -244,7 +265,7 @@ hr_integrations_synced as (
         count(*) as total_synced_contractors
     from
         org_monthly_analysis as oma
-        left join {{ active_snapshot('teams_snapshot') }} te
+        left join {{ ref('dim_team') }} te
             on te.organization_id = oma.organization_id
         left join {{ active_snapshot('hr_employee_mappings_snapshot') }} hrem
             on hrem.team_id = te.team_id::varchar
@@ -261,10 +282,10 @@ select
     oma.analysed_month,
     oma.data_cutoff_at,
     oma.organization_activity_type = 'churn' as churned,                                -- activity type at m+1 (label)
-    oma.churn_month,
+    oma.final_churn_month,
     org.created_date as org_deel_created_at,
-    coalesce(om1.organization_activity_type, 'no activity') as org_activity_type,       -- activity type at m
-    coalesce(om2.organization_activity_type, 'no activity') as org_activity_type_lag,   -- activity type at m-1
+    coalesce(om.organization_activity_type, 'no activity') as org_activity_type,        -- activity type at m
+    coalesce(oml.organization_activity_type, 'no activity') as org_activity_type_lag,   -- activity type at m-1
     invm.first_invoice_paid_at,
     invm.last_invoice_paid_at,
     coalesce(org.name, '') as org_name,
@@ -275,7 +296,6 @@ select
     coalesce(sfacc.billing_country_code, '') as billing_country_code,
     coalesce(sfacc.specialities, '') as org_specialties,
     iff(sfacc.account_id is null, 0, 1) as has_sf_data,
-    ltc.team_countries_array,
     coalesce(le.total_entities, 0) as total_entities,
     coalesce(le.total_company_entities, 0) as total_company_entities,
     coalesce(le.total_entities_with_registration, 0) as total_entities_with_registration,
@@ -294,31 +314,52 @@ select
     coalesce(revm.total_saas_rev_usd_3_months, 0) as total_saas_rev_usd_3_months,
     coalesce(revm.total_saas_rev_usd_6_months, 0) as total_saas_rev_usd_6_months,
     coalesce(revm.total_saas_rev_usd_12_months, 0) as total_saas_rev_usd_12_months,
-    datediff('day', lcc.last_contract_created_at, oma.data_cutoff_at) as days_since_last_contract_created,
+    coalesce(datediff('day', lcc.last_contract_created_at, oma.data_cutoff_at), 0) as days_since_last_contract_created,
     coalesce(lcc.total_contracts, 0) as total_contracts,
     coalesce(lcc.contracts_created_3_months, 0) as contracts_created_3_months,
     coalesce(lcc.contracts_created_6_months, 0) as contracts_created_6_months,
     coalesce(lcc.contracts_created_12_months, 0) as contracts_created_12_months,
-    datediff('day', ltc.last_team_created_at, oma.data_cutoff_at) as days_since_last_team_created,
+    coalesce(datediff('day', ltc.last_team_created_at, oma.data_cutoff_at), 0) as days_since_last_team_created,
     coalesce(ltc.total_teams, 0) as total_teams,
-    datediff('day', lpc.last_profile_created_at, oma.data_cutoff_at) as days_since_last_profile_created,
+    coalesce(datediff('day', lpc.last_profile_created_at, oma.data_cutoff_at), 0) as days_since_last_profile_created,
     coalesce(lpc.total_profiles, 0) as total_profiles,
     coalesce(lpc.total_kyc_profiles, 0) as total_kyc_profiles,
     coalesce(lpc.total_blocked_profiles, 0) as total_blocked_profiles,
     coalesce(ais.total_synced_integrations, 0) as total_synced_accounting_integrations,
     coalesce(ais.total_synced_contractors, 0) as total_synced_accounting_contractors,
     coalesce(his.total_synced_integrations, 0) as total_synced_hr_integrations,
-    coalesce(his.total_synced_contractors, 0) as total_synced_hr_contractors
+    coalesce(his.total_synced_contractors, 0) as total_synced_hr_contractors,
+    coalesce(om.count_contracts_expected, 0) as count_contracts_expected,
+    coalesce(om.count_contracts_new, 0) as count_contracts_new,
+    coalesce(om.count_contracts_upsell, 0) as count_contracts_upsell,
+    coalesce(om.count_contracts_price_up, 0) as count_contracts_price_up,
+    coalesce(om.count_contracts_flat, 0) as count_contracts_flat,
+    coalesce(om.count_contracts_price_down, 0) as count_contracts_price_down,
+    coalesce(om.count_contracts_at_risk, 0) as count_contracts_at_risk,
+    coalesce(om.count_contracts_no_payment, 0) as count_contracts_no_payment,
+    coalesce(om.count_contracts_realized, 0) as count_contracts_realized,
+    coalesce(om.count_contracts_retained, 0) as count_contracts_retained,
+    coalesce(om.sum_mrr_expected, 0) as sum_mrr_expected,
+    coalesce(om.sum_mrr_new, 0) as sum_mrr_new,
+    coalesce(om.sum_mrr_upsell, 0) as sum_mrr_upsell,
+    coalesce(om.sum_mrr_price_up, 0) as sum_mrr_price_up,
+    coalesce(om.sum_mrr_flat, 0) as sum_mrr_flat,
+    coalesce(om.sum_mrr_price_down, 0) as sum_mrr_price_down,
+    coalesce(om.sum_mrr_at_risk, 0) as sum_mrr_at_risk,
+    coalesce(om.sum_mrr_no_payment, 0) as sum_mrr_no_payment,
+    coalesce(om.sum_mrr_retained, 0) as sum_mrr_retained,
+    coalesce(om.sum_mrr_realized, 0) as sum_mrr_realized,
+    coalesce(om.sum_mrr_diff, 0) as sum_mrr_diff
 from
     org_monthly_analysis as oma
     left join {{ ref('dim_organization') }} org
         on org.organization_id = oma.organization_id
-    left join org_monthly_analysis om1
-        on om1.organization_id = oma.organization_id
-        and om1.analysed_month = oma.data_cutoff_at
-    left join org_monthly_analysis om2
-        on om2.organization_id = oma.organization_id
-        and om2.analysed_month = oma.data_cutoff_at - interval '1 month'
+    left join org_monthly_analysis om
+        on om.organization_id = oma.organization_id
+        and om.analysed_month = oma.data_cutoff_at
+    left join org_monthly_analysis oml
+        on oml.organization_id = oma.organization_id
+        and oml.analysed_month = oma.data_cutoff_at - interval '1 month'
     left join {{ ref('active_salesforce_accounts') }} sfacc
         on sfacc.account_id = org.account_id
     left join legal_entities le
