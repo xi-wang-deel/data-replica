@@ -57,6 +57,19 @@ view: dim_salesforce_user {
     sql: ${TABLE}."SEGMENT" ;;
   }
 
+  dimension: segment_clean {
+    type: string
+    sql:
+      case
+        when ${segment} = 'ENT;MM;SMB' then 'SMB'
+        when ${segment} = 'ENT;MM' then 'MM'
+        when ${segment} = 'MM;SMB' then 'SMB'
+        when ${segment} = 'STRATEGIC' then 'ENT'
+        when ${segment} = 'ALL' then 'SMB'
+        else ${segment}
+      end;;
+  }
+
   dimension: team {
     type: string
     sql: ${TABLE}."TEAM" ;;
