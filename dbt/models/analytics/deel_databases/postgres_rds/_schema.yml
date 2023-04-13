@@ -315,6 +315,29 @@ models:
             - contractor_id
             - organization_id
 
+  - name: fact_contractors
+    description: "Contractors table. Each row is: day + id of the contractor on the platform (i.e. has started the sign up process) + whether the contractor is active or not (i.e. has at least 1 active contract)"
+    columns:
+      - name: unique_key
+        description: "Primary key"
+        tests:
+          - unique
+          - not_null
+
+      - name: date
+        description: "Any day from 2018 until current date"
+
+      - name: is_month_last_day_or_now
+        description: "Whether the date is the last day of the given month or the current date"
+
+      - name: contractor_profile_id
+        description: "Profile ID of the contractor that is present on the platform (i.e. has started the sign up process) on a given date"
+
+      - name: is_active_contractor
+        description: "Boolean to mark whether the contractor is active (i.e. at least 1 active contract) or not on a give day"
+
+      - name: contractor_profile_created_at
+        description: "Date when the contractor started the sign up process on the platform"
 
   - name: fact_contracts
     description: "Main contracts table"

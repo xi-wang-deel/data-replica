@@ -1004,6 +1004,12 @@ explore: organization {
 
 }
 
+
+explore: fact_contractors {
+  label: "Fact Contractors"
+}
+
+
 explore: share_authorizations {}
 
 explore: fact_dbt_model_executions {
