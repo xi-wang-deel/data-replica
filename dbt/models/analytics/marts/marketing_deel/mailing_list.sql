@@ -20,14 +20,14 @@ profile as (
 
 contract as (
     select *
-    from {{ ref('stg_deel_public__contract') }}
+    from {{ ref('stg_public__contract') }}
 ),
 
 eor_contract as (
     select distinct
-        contractid as contract_id,
-        employeeid as employee_id
-    from {{ ref('stg_deel_public__eor_contracts') }}
+        contract_id,
+        employee_profile_id
+    from {{ ref('stg_deel_public_eor__eor_contracts') }}
 ),
 
 unsubscribe_list as (
@@ -42,7 +42,7 @@ inbound_leads as (
 
 client_contract as (
     select
-        contract.client_id,
+        contract.client_profile_id,
         max(case when contract.status in ('in_progress', 'processing_payment')
                 then 1 end) as is_active,
         max(case when contract.status in ('in_progress', 'completed', 'processing_payment')
@@ -54,14 +54,14 @@ client_contract as (
     from contract
 
         inner join profile
-            on contract.client_id = profile.profile_id and profile.profile_type = 'client'
+            on contract.client_profile_id = profile.profile_id and profile.profile_type = 'client'
 
     group by 1
 ),
 
 contractor_contract as (
     select
-        contract.contractor_id,
+        contract.contractor_profile_id,
         max(case when contract.status in ('in_progress', 'processing_payment')
                 then 1 end) as is_active,
         max(case when contract.status in ('in_progress', 'completed', 'processing_payment')
@@ -74,10 +74,10 @@ contractor_contract as (
     from contract
 
         left join eor_contract
-            on contract.contractor_id = eor_contract.employee_id
+            on contract.contractor_profile_id = eor_contract.employee_profile_id
 
         inner join profile
-            on contract.contractor_id = profile.profile_id and profile.profile_type = 'contractor'
+            on contract.contractor_profile_id = profile.profile_id and profile.profile_type = 'contractor'
 
     group by 1
 ),
@@ -120,11 +120,11 @@ clients_contractors as (
             on profile.profile_id = team_profile.profile_id
 
         left join client_contract
-            on profile.profile_id = client_contract.client_id
+            on profile.profile_id = client_contract.client_profile_id
                 and profile.profile_type = 'client'
 
         left join contractor_contract
-            on profile.profile_id = contractor_contract.contractor_id
+            on profile.profile_id = contractor_contract.contractor_profile_id
                 and profile.profile_type = 'contractor'
 
         left join unsubscribe_list on profile.email = unsubscribe_list.email
