@@ -21,6 +21,7 @@ pivoted_onboarding_steps as (
         max(case when name = 'sexual_harassment_training' then status end) as step_sexual_harassment_training,
         max(case when name = 'sign_contract' then status end) as step_sign_contract,
         max(case when name = 'sign_up' then status end) as step_sign_up,
+        min(case when name = 'sign_up' and status = 'done' then created_at end) as step_signup_at,
         max(case when name = 'signing_bonus' then status end) as step_signing_bonus
     from {{ active_snapshot('employee_onboarding_steps_snapshot') }}
     group by 1
@@ -70,7 +71,7 @@ contract_requirements_summary as (
         count(distinct case when filename is not null then requirement_id end) as total_uploaded_files,
         count(distinct case when (is_optional != 'true' or is_optional is null) and filename is not null then requirement_id end) as total_non_optional_uploaded_files,
         count(distinct requirement_id) - count(distinct case when filename is not null then requirement_id end) as total_missing_files,
-        count(distinct case when(is_optional != 'true' or is_optional is null) then requirement_id end) - count(distinct case when (is_optional != 'true' or is_optional is null) and filename is not null then requirement_id end) as total_non_optional_missing_files
+        count(distinct case when (is_optional != 'true' or is_optional is null) then requirement_id end) - count(distinct case when (is_optional != 'true' or is_optional is null) and filename is not null then requirement_id end) as total_non_optional_missing_files
     from temp_contract_requirements
     group by 1,2
 ),
@@ -340,15 +341,15 @@ contractor_changes as (
             or ifnull(lag(company_data['personal']['city']::varchar) over (partition by profile_id order by dbt_valid_from), '') != ifnull(company_data['personal']['city']::varchar, '')
             or ifnull(lag(company_data['personal']['street']::varchar) over (partition by profile_id order by dbt_valid_from), '') != ifnull(company_data['personal']['street']::varchar, '')
             or ifnull(lag(company_data['personal']['zip']::varchar) over (partition by profile_id order by dbt_valid_from), '') != ifnull(company_data['personal']['zip']::varchar, '')
-            or lag(coalesce(company_data['personal']['province']::varchar, 
+            or lag(coalesce(company_data['personal']['province']::varchar,
                 company_data['province']::varchar,
                 company_data['state']::varchar,
                 company_data['personal']['state']::varchar,
-                '')) over (partition by profile_id order by dbt_valid_from) != 
-                coalesce(company_data['personal']['province']::varchar, 
-                    company_data['province']::varchar, 
-                    company_data['state']::varchar, 
-                    company_data['personal']['state']::varchar, 
+                '')) over (partition by profile_id order by dbt_valid_from) !=
+                coalesce(company_data['personal']['province']::varchar,
+                    company_data['province']::varchar,
+                    company_data['state']::varchar,
+                    company_data['personal']['state']::varchar,
                     '')
         )
 ),
@@ -395,11 +396,11 @@ has_invoices_w_mobility_mgmt_fee as (
     where mobility_management_fee_usd > '0'
 ),
 
-contract_action_events AS (
+contract_action_events as (
     select 
 
         contract_id,
-        min(case when event_action = 'CONTRACTOR_SIGN' then created_at end) AS quote_sent_to_client_at
+        min(case when event_action = 'CONTRACTOR_SIGN' then created_at end) as quote_sent_to_client_at
     from
         {{ ref('int_contract_action_events') }}
     group by 1   
@@ -534,6 +535,7 @@ select
     pos.step_sexual_harassment_training,
     pos.step_sign_contract,
     pos.step_sign_up,
+    pos.step_signup_at,
     pos.step_signing_bonus,
     hubi.bank_info_updated_at,
     hubi.bank_info_payload,

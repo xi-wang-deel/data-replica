@@ -652,6 +652,9 @@ models:
       - name: step_sign_up #todo: refactor or remove
         description: ""
 
+      - name: step_signup_at 
+        description: "When the employee signs up for a Deel account"
+
       - name: step_signing_bonus #todo: refactor or remove
         description: ""
 
