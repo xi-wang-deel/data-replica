@@ -37,6 +37,9 @@ select
     end_details_step__status,
     documents_step__status,
     legal_review_step__severance_type,
+    request_step__reason,
+    request_step__reason_detail,
+    request_step__severance_type,
     ex_assignee_email,
 
   --numerics
@@ -44,6 +47,7 @@ select
     pto_amount,
     legal_fee_amount,
     time_off_used_in_days,
+    request_step__severance_amount,
 
   --booleans
     is_sensitive,

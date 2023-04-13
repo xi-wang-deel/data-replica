@@ -5,7 +5,6 @@
     tags = ['hourly']
   )
 }}
-
 select
 
   --primary key
@@ -35,12 +34,16 @@ select
     machine_instance['historyValue']['states']['EndDetails']['current']::string as end_details_step__status,
     documents_data['status']::string as documents_step__status,
     legal_review_data['severanceType']::string as legal_review_step__severance_type,
+    request_data['reason']::string as request_step__reason,
+    request_data['reasonDetail']::string as request_step__reason_detail,
+    request_data['severanceType']::string as request_step__severance_type,
 
   --numerics
     severance_amount,
     pto_amount,
     legal_fee_amount,
     request_data['timeOffUsedInDays']::string as time_off_used_in_days,
+    request_data['severanceAmount']::number as request_step__severance_amount,
 
   --booleans
     is_sensitive,

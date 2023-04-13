@@ -45,6 +45,9 @@ select
     tf.end_details_step__status,
     tf.documents_step__status,
     tf.legal_review_step__severance_type,
+    tf.request_step__reason,
+    tf.request_step__reason_detail,
+    tf.request_step__severance_type,
     u.email as ex_assignee_email,
 
   --numerics
@@ -52,6 +55,7 @@ select
     tf.pto_amount,
     tf.legal_fee_amount,
     tf.time_off_used_in_days,
+    tf.request_step__severance_amount,
 
   --booleans
     tf.is_sensitive,

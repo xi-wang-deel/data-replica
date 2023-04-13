@@ -241,3 +241,19 @@ Timestamp when step Fee and adjustments was confirmed (finished)
 {% docs stg_deel_eor_experience__termination_flows_deposit_refund_step__confirmed_at %}
 Timestamp when step Deposit refund was confirmed (finished)
 {% enddocs %}
+
+{% docs stg_deel_eor_experience__termination_flows_request_step__reason %}
+Reason why termination was requested
+{% enddocs %}
+
+{% docs stg_deel_eor_experience__termination_flows_request_step__reason_detail %}
+Detailed reason / open comment why termination was requested
+{% enddocs %}
+
+{% docs stg_deel_eor_experience__termination_flows_request_step__severance_type %}
+Severance type on request step
+{% enddocs %}
+
+{% docs stg_deel_eor_experience__termination_flows_request_step__severance_amount %}
+Severance amount on request step
+{% enddocs %}

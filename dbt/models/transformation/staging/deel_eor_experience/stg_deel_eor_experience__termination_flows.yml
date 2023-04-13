@@ -252,3 +252,20 @@ models:
       - name: deposit_refund_step__confirmed_at
         description: |
           {{ doc("stg_deel_eor_experience__termination_flows_deposit_refund_step__confirmed_at") }}
+
+      - name: request_step__reason
+        description: |
+          {{ doc("stg_deel_eor_experience__termination_flows_request_step__reason") }}
+
+      - name: request_step__reason_detail
+        description: |
+          {{ doc("stg_deel_eor_experience__termination_flows_request_step__reason_detail") }}
+
+      - name: request_step__severance_type
+        description: |
+          {{ doc("stg_deel_eor_experience__termination_flows_request_step__severance_type") }}
+
+      - name: request_step__severance_amount
+        description: |
+          {{ doc("stg_deel_eor_experience__termination_flows_request_step__severance_amount") }}
+
