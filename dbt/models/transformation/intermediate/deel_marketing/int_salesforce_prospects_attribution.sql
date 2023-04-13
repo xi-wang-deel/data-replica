@@ -16,6 +16,7 @@ prospects as (
         prospect_created_at,
         marketing_qualified_at,
         sales_working_at,
+        first_demo_date,
         iff(marketing_qualified_at is not null, 1, 0) as marketing_qualified,
         iff(first_demo_date is not null, 1, 0) as demo_booked,
         iff(sales_working_at is not null, 1, 0) as sales_working
@@ -36,7 +37,8 @@ touchpoints_prospects as (
         prospects.sales_working,
         prospects.prospect_created_at,
         prospects.marketing_qualified_at,
-        prospects.sales_working_at
+        prospects.sales_working_at,
+        prospects.first_demo_date
     from touchpoints
         left join prospects
             using (prospect_id)
@@ -95,6 +97,7 @@ select
     touched_at,
     prospect_created_at,
     marketing_qualified_at,
-    sales_working_at
+    sales_working_at,
+    first_demo_date
 
 from with_attribution

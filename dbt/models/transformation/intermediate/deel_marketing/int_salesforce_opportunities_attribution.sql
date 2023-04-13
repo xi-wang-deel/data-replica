@@ -23,6 +23,7 @@ prospects as (
 opportunities as (
     select
         opportunity_id,
+        sales_qualified_date,
         opportunity_close_date,
         iff(sales_qualified_date is not null, 1, 0) as sales_qualified,
         iff(opportunity_close_date is not null and stage_name = 'Closed Won', 1, 0) as closed_won
@@ -39,6 +40,7 @@ contact_roles_distinct as (
 touchpoints_opportunities as (
     select
         {{ dbt_utils.star(ref('int_attribution_touchpoints'), relation_alias='touchpoints') }},
+        opportunities.sales_qualified_date,
         opportunities.opportunity_close_date,
         opportunities.opportunity_id,
         opportunities.sales_qualified,
@@ -95,6 +97,7 @@ select
     closed_won,
 
     -- Milestones
+    sales_qualified_date,
     opportunity_close_date
 
 from with_attribution

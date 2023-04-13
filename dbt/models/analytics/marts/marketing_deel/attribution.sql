@@ -63,6 +63,8 @@ select
     prospects.prospect_created_at,
     prospects.marketing_qualified_at,
     prospects.sales_working_at,
+    prospects.first_demo_date,
+    opportunities.sales_qualified_date,
     opportunities.opportunity_close_date
 
 from prospects
