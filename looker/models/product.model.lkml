@@ -590,6 +590,13 @@ explore: fact_emails {
     sql_on: ${organization.organization_id} = ${fact_emails.last_organization_id};;
   }
 
+  join: dim_profile {
+    from: dim_profile
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${dim_profile.profile_id} = ${fact_emails.last_profile_id} ;;
+  }
+
 }
 
 explore: growth_tools_events {
