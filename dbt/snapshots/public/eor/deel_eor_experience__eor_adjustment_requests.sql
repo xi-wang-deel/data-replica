@@ -10,7 +10,8 @@
 }}
 
 select
-    {{ dbt_utils.star(source('deel_eor_experience', 'adjustmentrequest')) }}
+    {{ dbt_utils.star(source('deel_eor_experience', 'adjustmentrequest')) }},
+    null as deleted_at
 from
     {{ source('deel_eor_experience', 'adjustmentrequest') }}
 

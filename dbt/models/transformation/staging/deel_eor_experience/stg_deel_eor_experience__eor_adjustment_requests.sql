@@ -46,4 +46,4 @@ select
 
     -- Semi-structured data
 
-from {{ current_snapshot('deel_eor_experience__eor_adjustment_requests_snapshot') }}
+from {{ active_snapshot('deel_eor_experience__eor_adjustment_requests_snapshot') }}
