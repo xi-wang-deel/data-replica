@@ -14,6 +14,7 @@ select
     teamid as team_id,
     name as name,
     type as type,
+    organizationid as organization_id,
     "VALUES" as filed_values,
     createdat as created_at,
     updatedat as updated_at,

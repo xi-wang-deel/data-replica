@@ -116,6 +116,11 @@ sources:
       - name: integration_survey_answer_items
       - name: eor_final_payments
       - name: icps
+      - name: hris_profiles
+      - name: contractcustomfields
+      - name: worker_document_files
+      - name: files
+      - name: worker_document_requirements
 
 
   - name: deel_admin

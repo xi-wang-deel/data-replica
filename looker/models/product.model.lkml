@@ -733,3 +733,9 @@ explore: mobility_wait_list_subscriptions{
   description: "This explore shows the number of events coming from the mobility wait list. Every record shows the answers the users give when they fill the
   form for mobility/immigration feature in the app."
 }
+
+explore: deel_signed_ndas{
+  description: "This explore shows the status of the Deel NDAs that every employee and contractor at Deel had to sign."
+}
+
+
