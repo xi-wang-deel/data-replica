@@ -13,6 +13,7 @@ view: fact_eor_contracts {
     allowed_value: { value: "Minute" }
     allowed_value: { value: "Hour" }
     allowed_value: { value: "Date" }
+    allowed_value: { value: "Day" }
     allowed_value: { value: "Week" }
     allowed_value: { value: "Month" }
     allowed_value: { value: "Quarter" }
@@ -526,6 +527,20 @@ view: fact_eor_contracts {
          end ;;
   }
 
+  dimension_group: employee_signup_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."STEP_SIGNUP_AT" ;;
+  }
+
   dimension: days_between_requested_termination_and_contract_end_date {
     type: number
     sql: datediff(days, ${eor_end_date_date}, ${requested_termination_date_date});;
@@ -960,6 +975,25 @@ view: fact_eor_contracts {
     drill_fields: [detail*]
   }
 
+# EOR EX DASHBOARD: TIME FROM EMPLOYEE SIGNUP TO EA COUNTERSIGN
+
+  measure: time_from_employee_signup_to_ea_countersigned_median {
+    type: median
+    description: "Median time (parameter selection) from the time an employee signs up to when the EA is countersigned"
+    label: "Median p50"
+    group_label: "Time from employee signup to EA signed by both parties"
+    sql: datediff({% parameter timeframe_picker %}, ${employee_signup_at_time}, ${employee_contract.client_signed_time})   ;;
+    drill_fields: [detail*]
+  }
+
+  measure: time_from_employee_signup_to_ea_countersigned_average {
+    type: average
+    description: "Average time (parameter selection) from the time an employee signs up to when the EA is countersigned"
+    label: "Average"
+    group_label: "Time from employee signup to EA signed by both parties"
+    sql: datediff({% parameter timeframe_picker %}, ${employee_signup_at_time}, ${employee_contract.client_signed_time})   ;;
+    drill_fields: [detail*]
+  }
 
 # EOR EX DASHBOARD: TIME FROM MSA SIGNED BY CLIENT TO DEPOSIT PAID [HOURS]
 
@@ -1484,11 +1518,19 @@ view: fact_eor_contracts {
     group_label: "EX - Funnel measures"
   }
 
+  measure: count_employee_signed_up {
+    type: sum
+    sql: case when ${employee_signup_at_raw} is not null then 1 end;;
+    drill_fields: [detail_funnel*]
+    label: "3) Count employee signed up"
+    group_label: "EX - Funnel measures"
+  }
+
   measure: count_additional_info_reviewed {
     type: sum
     sql: case when ${employee_contract.additional_information_reviewed_at_raw} is not null then 1 end;;
     drill_fields: [detail_funnel*]
-    label: "3) Count additional info reviewed"
+    label: "4) Count additional info reviewed"
     group_label: "EX - Funnel measures"
   }
 
@@ -1496,7 +1538,7 @@ view: fact_eor_contracts {
     type: sum
     sql: case when ${employee_contract.contractor_signed_raw} is not null then 1 end;;
     drill_fields: [detail_funnel*]
-    label: "4) Count signed by employee"
+    label: "5) Count signed by employee"
     group_label: "EX - Funnel measures"
   }
 
@@ -1504,7 +1546,7 @@ view: fact_eor_contracts {
     type: sum
     sql: case when ${employee_contract.client_signed_raw} is not null then 1 end;;
     drill_fields: [detail_funnel*]
-    label: "5) Count signed by Deel"
+    label: "6) Count signed by Deel"
     group_label: "EX - Funnel measures"
   }
 
@@ -1512,7 +1554,7 @@ view: fact_eor_contracts {
     type: sum
     sql: case when ${actual_start_raw} <= CURRENT_TIMESTAMP AND ${is_fully_countersigned} = true then 1 end;;
     drill_fields: [detail_funnel*]
-    label: "6) Count contract started"
+    label: "7) Count contract started"
     group_label: "EX - Funnel measures"
   }
 
@@ -1520,7 +1562,7 @@ view: fact_eor_contracts {
     type: sum
     sql: case when ${actual_start_raw} > CURRENT_TIMESTAMP AND ${is_fully_countersigned} = true then 1 end;;
     drill_fields: [detail_funnel*]
-    label: "7) Count contract starts in future"
+    label: "8) Count contract starts in future"
     group_label: "EX - Funnel measures"
   }
 
@@ -1528,7 +1570,7 @@ view: fact_eor_contracts {
     type: sum
     sql: case when ${eor_anticipated_or_realized_end_date_date} <= CURRENT_DATE AND ${is_fully_countersigned} = true then 1 end;;
     drill_fields: [detail_funnel*]
-    label: "8) Count contract ended"
+    label: "9) Count contract ended"
     group_label: "EX - Funnel measures"
   }
 
@@ -1546,7 +1588,7 @@ view: fact_eor_contracts {
     type: sum
     sql: case when ${contract.is_active_now} = true then 1 end;;
     drill_fields: [detail_funnel*]
-    label: "9) Count contract active"
+    label: "10) Count contract active"
     group_label: "EX - Funnel measures"
   }
 
