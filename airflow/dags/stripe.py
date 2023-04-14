@@ -45,7 +45,7 @@ class StripeOperator(BaseOperator):
             table_name,
             date_col="created",
         )
-        created_dict = f"&created{{gt:{last_created_at}}}" if last_created_at else ""
+        created_dict = f"&created[gt]={last_created_at}" if last_created_at else ""
         starting_after = ""
         endpoint_url = self.base_url.format(
             created_dict=created_dict, starting_after=starting_after, endpoint=endpoint
