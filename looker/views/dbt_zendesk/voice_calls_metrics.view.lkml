@@ -93,7 +93,7 @@ view: voice_calls_metrics {
 
   dimension: call_category_type {
     group_label: "Call Details"
-    type: number
+    type: string
     sql: ${TABLE}.call_category_type ;;
     description: "Internal Custom Category to classify calls in New, No-Answer Follow-up, Update Follow-up or Undefined."
   }
@@ -184,10 +184,14 @@ view: voice_calls_metrics {
     html: <a href="https://letsdeel.zendesk.com/agent/tickets/{{ value }}" target="_blank"><img src="https://d1eipm3vz40hy0.cloudfront.net/images/logos/zendesk-favicon.ico" height=16 width=16> {{ value }}</a> ;;
   }
 
- #dimension: hs_from_ticket_creation_to_first_call{
- #  type: number
-# sql: datediff(hour, ${tickets.created_raw}, ${created_raw})  ;;
- #}
+ dimension_group: time_from_ticket_creation_to_first_call{
+    group_label: "Call Metrics"
+    type: duration
+    intervals: [minute,hour,day]
+    sql_start: ${tickets.created_raw} ;;
+    sql_end: ${created_raw};;
+    description:  "Time it took from the ticket creation until the first call to the user was made"
+ }
 
 dimension: is_call_outbound_completed {
   group_label: "Call Details"
@@ -199,14 +203,14 @@ dimension: is_call_outbound_completed {
 
   measure: count_calls {
     type: count
-    drill_fields: []
+    drill_fields: [call_detail*]
   }
 
   measure: count_calls_completed {
     group_label: "Call Metrics"
     type: count
     filters: [is_call_outbound_completed: "Yes"]
-    drill_fields: []
+    drill_fields: [call_detail*]
     description: "Count of Outbound Completed Calls"
   }
 
@@ -214,7 +218,7 @@ dimension: is_call_outbound_completed {
    group_label: "Call Metrics"
    type: number
    sql: median(${duration}) ;;
-    drill_fields: []
+    drill_fields: [call_detail*]
    #value_format_name: duration_minutes
  }
 
@@ -222,7 +226,15 @@ dimension: is_call_outbound_completed {
     group_label: "Call Metrics"
     type: number
     sql: median(${hold_time}) ;;
-    drill_fields: []
+    drill_fields: [call_detail*]
+    #value_format_name: duration_minutes
+  }
+
+  measure: median_minutes_from_ticket_creation_to_first_call {
+    group_label: "Call Metrics"
+    type: number
+    sql: median(${minutes_time_from_ticket_creation_to_first_call}) ;;
+    drill_fields: [first_call_detail*]
     #value_format_name: duration_minutes
   }
 
@@ -235,7 +247,11 @@ dimension: is_call_outbound_completed {
 
 ######### SETS #############
   set: call_detail {
-    fields: []
+    fields: [ticket_id, created_time, agent_name, call_category_type, completion_status, duration, hold_time]
+  }
+
+  set: first_call_detail {
+    fields: [ticket_id, created_time, tickets.created_time,agent_name, call_category_type, completion_status, duration, minutes_time_from_ticket_creation_to_first_call]
   }
 
 
