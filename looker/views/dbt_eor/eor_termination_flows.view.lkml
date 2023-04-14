@@ -74,7 +74,7 @@ view: eor_termination_flows {
 
   dimension: current_statuses_array {
     type: string
-    sql: ${TABLE}."CURRENT_STATUSES_ARRAY" ;;
+    sql: ${TABLE}."CURRENT_STATUSES_ARRAY"::text ;;
   }
 
   dimension_group: deposit_refund_step__confirmed {
@@ -578,6 +578,21 @@ view: eor_termination_flows {
     end;;
   }
 
+  dimension: hrx_actionable_step {
+    type: string
+    sql:
+    case
+        when ${current_statuses_array}::text ilike '%Awaiting Ex Assignee%' then 'AWAITING_EX_REVIEW'
+        when ${current_statuses_array}::text ilike '%Documents%' and ${documents_step__status} = 'AWAITING_EMPLOYEE_SIGN' then 'AWAITING_EMPLOYEE_SIGNATURE'
+        when ${current_statuses_array}::text ilike '%Documents%' and ${documents_step__status} = 'EMPLOYEE_SIGNED' then 'CONFIRMED_EMPLOYEE_SIGNED'
+        when ${current_statuses_array}::text ilike '%Documents%' and ${documents_step__is_employee_informed} = false then 'AWAITING_CLIENT_EMPLOYEE_NOTIFICATION'
+        when ${current_statuses_array}::text ilike '%Documents%' then 'AWAITING_TERMINATION_DOCS_CONFIRMATION'
+        when ${current_statuses_array}::text ilike '%Offboarding Payments%' then 'AWAITING_OFFBOARDING_PAYMENTS_CONFIRMATION'
+        when ${current_statuses_array}::text ilike '%End Details%' then 'AWAITING_END_DETAILS_CONFIRMATION'
+        when ${current_statuses_array}::text ilike '%Unenrollment%' then 'AWAITING_UNENROLLMENT_CONFIRMATION'
+    end ;;
+  }
+
 
 ############
 #---SETS---#
@@ -596,9 +611,23 @@ view: eor_termination_flows {
       organization.company_name,
       organization.csm,
       updated_time,
-      request_step__reason_detail
+      hrx_actionable_step,
+      request_step__confirmed_time,
+      ex_review_step__confirmed_time,
+      csm_review_step__confirmed_time,
+      legal_review_step__confirmed_time,
+      resignation_step__confirmed_time,
+      documents_step__confirmed_time,
+      offboarding_payments_step__confirmed_time,
+      end_details_step__confirmed_time,
+      unenrollment_step__confirmed_time,
+      off_cycle_step__confirmed_time,
+      fee_and_adjustments_step__confirmed_time,
+      deposit_refund_step__confirmed_time,
+      days_since_last_termination_update
     ]
   }
+
 
 ##################
 #--- MEASURES ---#
@@ -607,6 +636,7 @@ view: eor_termination_flows {
   measure: count {
     type: count
     drill_fields: [detail*]
+    link: {label: "Deel actionable - HRX Daily Tasks - detailed list"  url: "{{ offboarding_hrx_performance._link }}&sorts=eor_termination_flows.days_since_last_termination_update+desc"}
   }
 
   measure: count_resignations {
@@ -628,6 +658,18 @@ view: eor_termination_flows {
         when ${eor_sow.holidays} is not null and ${eor_sow.is_last_amendment} = 'Yes' then ${eor_sow.holidays}
         when ${eor_sow.holidays} is null then ${eor_country_data.min_holiday}
     end;;
+  }
+
+##########################################################
+#     DUMMY MEASURES - FOR DIFFERENT DRILL DOWN SETS     #
+##########################################################
+
+# Daily Tasks dashboard
+
+  measure: offboarding_hrx_performance {
+    drill_fields: [detail*]
+    hidden:yes
+    sql: 1=1 ;;
   }
 
 }
