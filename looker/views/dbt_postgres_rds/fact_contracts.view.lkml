@@ -555,6 +555,9 @@ view: fact_contracts {
     fields: [
       contract_id,
       admin_dash_link,
+      organization.company_name,
+      account_owner.user_name,
+      organization.account_name,
       client_profile_id,
       contractor_profile_id,
       creator_profile_id,
