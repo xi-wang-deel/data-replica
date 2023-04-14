@@ -5,7 +5,7 @@
 ) }}
 
 {% set custom_field_id_list = ('assignee', 'customfield_11196', 'customfield_11195', 'customfield_11145', 'customfield_11108', 'customfield_11192', 'customfield_11109', 'customfield_11193' , 'customfield_11194', 'customfield_10079', 'customfield_10316', 'customfield_10000', 'customfield_10893', 'customfield_10012', 'customfield_10931', 'customfield_10932', 'customfield_10892', 'customfield_10894', 'customfield_10895', 'customfield_10891', 'customfield_11181', 'customfield_11181', 'customfield_10927', 'customfield_10808', 'customfield_10732', 'customfield_11154', 'customfield_10011', 'customfield_10014', 'customfield_11048', 'customfield_11049', 'customfield_10672', 'customfield_11136', 'customfield_11053', 'customfield_10010', 'customfield_10010', 'customfield_10010', 'customfield_10026', 'customfield_10080', 'customfield_10485', 'customfield_10172', 'customfield_10015', 'customfield_10393', 'customfield_10391', 'customfield_10390', 'customfield_10203', 'customfield_10412', 'customfield_10413', 'customfield_10411', 'customfield_10403', 'customfield_10405', 'customfield_10445', 'customfield_10446', 'customfield_10458', 'customfield_10439', 'customfield_10460', 'customfield_10461', 'customfield_10440', 'customfield_10443', 'customfield_10462', 'customfield_10466', 'customfield_10463', 'customfield_10441', 'customfield_10449', 'customfield_10438', 'customfield_10444', 'customfield_10442', 'customfield_10453', 'customfield_10454', 'customfield_10665', 'customfield_10705', 'customfield_10749', 'customfield_10706', 'customfield_10748', 'customfield_10747', 'customfield_10708', 'customfield_10714', 'customfield_10709', 'customfield_10712', 'customfield_10717', 'customfield_10707', 'customfield_10711', 'customfield_10716', 'customfield_10713', 'customfield_10715', 'customfield_10828', 'customfield_10411', 'customfield_10437', 'customfield_10136', 'customfield_10197', 'customfield_10416', 'customfield_10494', 'customfield_10808', 'customfield_10645', 'customfield_10010', 'customfield_10459', 'customfield_10685', 'customfield_10627', 'customfield_10702', 'customfield_10736', 'customfield_10910', 'customfield_10213', 'customfield_10745', 'customfield_11249', 'customfield_10384', 'customfield_10678', 'customfield_11253', 'customfield_10410', 'customfield_10310', 'customfield_10903', 'customfield_10835', 'customfield_10879', 'customfield_10938', 'customfield_10777', 'customfield_11226', 'customfield_12417', 'customfield_12384', 'customfield_10023',
-                               'customfield_11025', 'customfield_10125', 'customfield_10288', 'customfield_10294', 'customfield_10289', 'customfield_10290', 'customfield_10291', 'customfield_10293', 'customfield_10295', 'customfield_10298', 'customfield_10299', 'customfield_10301', 'customfield_10297', 'customfield_10283', 'customfield_11356', 'customfield_10303', 'customfield_10304', 'customfield_10305', 'customfield_12408', 'customfield_12454','customfield_12452','customfield_12453', 'customfield_11225', 'customfield_12541', 'customfield_12520', 'customfield_12545') %}
+                               'customfield_11025', 'customfield_10125', 'customfield_10288', 'customfield_10294', 'customfield_10289', 'customfield_10290', 'customfield_10291', 'customfield_10293', 'customfield_10295', 'customfield_10298', 'customfield_10299', 'customfield_10301', 'customfield_10297', 'customfield_10283', 'customfield_11356', 'customfield_10303', 'customfield_10304', 'customfield_10305', 'customfield_12408', 'customfield_12454','customfield_12452','customfield_12453', 'customfield_11225', 'customfield_12541', 'customfield_12520', 'customfield_12545', 'customfield_12479', 'customfield_12478', 'customfield_10204', 'customfield_10282', 'customfield_12436') %}
 
 with issue_field_history as ( -- noqa: PRS
     select *
@@ -2221,6 +2221,71 @@ rr_final_risk_event_score as (
         and ifh.value is not null
 ),
 
+rr_product_area as (
+    select
+        ifh.issue_id,
+        fo.field_option_name as rr_product_area
+    from
+        active_issue_field_history as ifh
+        left join field_option as fo
+            on fo.id::string = ifh.value::string
+    where
+        ifh.field_id = 'customfield_10204'
+        and ifh.value is not null
+),
+
+rr_risk_type as (
+    select
+        ifh.issue_id,
+        fo.field_option_name as rr_risk_type
+    from
+        active_issue_field_history as ifh
+        left join field_option as fo
+            on fo.id::string = ifh.value::string
+    where
+        ifh.field_id = 'customfield_10282'
+        and ifh.value is not null
+),
+
+rr_mass_terminations as (
+    select
+        ifh.issue_id,
+        fo.field_option_name as rr_mass_terminations
+    from
+        active_issue_field_history as ifh
+        left join field_option as fo
+            on fo.id::string = ifh.value::string
+    where
+        ifh.field_id = 'customfield_12436'
+        and ifh.value is not null
+),
+
+rr_risk_owner_name as (
+    select
+        ifh.issue_id,
+        u.user_name as rr_risk_owner_name
+    from
+        active_issue_field_history as ifh
+        left join jira_user as u
+            on ifh.value::string = u.id::string
+    where
+        ifh.field_id = 'customfield_12478'
+        and ifh.value is not null
+),
+
+rr_risk_manager_name as (
+    select
+        ifh.issue_id,
+        u.user_name as rr_risk_manager_name
+    from
+        active_issue_field_history as ifh
+        left join jira_user as u
+            on ifh.value::string = u.id::string
+    where
+        ifh.field_id = 'customfield_12479'
+        and ifh.value is not null
+),
+
 issue_onhold_on_other_team as (
     select
         ifh.issue_id,
@@ -2520,6 +2585,11 @@ combine as (
         rrdat.rr_describe_actions_taken,
         rrdpa.rr_describe_planned_actions,
         free.rr_final_risk_event_score,
+        rrrmn.rr_risk_manager_name,
+        rrron.rr_risk_owner_name,
+        rrmt.rr_mass_terminations,
+        rrrt.rr_risk_type,
+        rrpa.rr_product_area,
         ohot.onhold_on_other_team,
         ieoh.was_ever_onhold_on_3rd_party,
         ieen.was_ever_on_3rd_party_enquiry_status
@@ -2782,6 +2852,16 @@ combine as (
                 on rrdpa.issue_id = ilsp.issue_id
         left join rr_final_risk_event_score as free
                 on free.issue_id = ilsp.issue_id
+        left join rr_risk_manager_name as rrrmn
+                on rrrmn.issue_id = ilsp.issue_id
+        left join rr_risk_owner_name as rrron
+                on rrron.issue_id = ilsp.issue_id
+        left join rr_mass_terminations as rrmt
+                on rrmt.issue_id = ilsp.issue_id
+        left join rr_risk_type as rrrt
+                on rrrt.issue_id = ilsp.issue_id
+        left join rr_product_area as rrpa
+                on rrpa.issue_id = ilsp.issue_id
         left join issue_onhold_on_other_team as ohot
                 on ohot.issue_id = ilsp.issue_id
         left join issue_ever_onhold_on_3rd_party as ieoh
@@ -2978,6 +3058,11 @@ select distinct
     rr_describe_actions_taken,
     rr_describe_planned_actions,
     rr_final_risk_event_score,
+    rr_risk_manager_name,
+    rr_risk_owner_name,
+    rr_mass_terminations,
+    rr_risk_type,
+    rr_product_area,
     onhold_on_other_team,
     was_ever_onhold_on_3rd_party,
     was_ever_on_3rd_party_enquiry_status

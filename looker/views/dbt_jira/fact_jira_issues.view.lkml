@@ -1248,6 +1248,41 @@ measure: count_qualified_leads {
     sql: ${TABLE}.rr_final_risk_event_score ;;
   }
 
+  dimension: rr_risk_manager_name {
+    type: string
+    label: "Risk Manager Name"
+    group_label: "Risk Reporting"
+    sql: ${TABLE}.rr_risk_manager_name ;;
+  }
+
+  dimension: rr_risk_owner_name {
+    type: string
+    label: "Risk Owner Name"
+    group_label: "Risk Reporting"
+    sql: ${TABLE}.rr_risk_owner_name ;;
+  }
+
+  dimension: rr_mass_terminations {
+    type: string
+    label: "Risk - mass termination"
+    group_label: "Risk Reporting"
+    sql: ${TABLE}.rr_mass_terminations ;;
+  }
+
+  dimension: rr_risk_type {
+    type: string
+    label: "Risk Type"
+    group_label: "Risk Reporting"
+    sql: ${TABLE}.rr_risk_type ;;
+  }
+
+  dimension: rr_product_area {
+    type: string
+    label: "Risk Product Area"
+    group_label: "Risk Reporting"
+    sql: ${TABLE}.rr_product_area ;;
+  }
+
 #######################
 #  CUSTOM DIMENSIONS  #
 #######################
