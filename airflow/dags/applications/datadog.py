@@ -26,7 +26,6 @@ def main():
         s3_keys_list.remove(s3_prefix + "/")
 
     logging.info("S3 Keys")
-    logging.info(s3_keys_list)
     final_dict_list = []
     column_list = set()
     for key in s3_keys_list:
@@ -38,8 +37,6 @@ def main():
             final_dict_list.extend(temp_result)
 
     column_list = list(column_list)
-    logging.info("Column List : ")
-    logging.info(column_list)
     data = {"headers": column_list, "rows": final_dict_list}
 
     existing_columns = get_table_column_names(
@@ -85,7 +82,7 @@ default_args = {
 
 dag = DAG(
     dag_id="read_datadog_logs",
-    schedule_interval="0 */4 * * *",
+    schedule_interval="*/30 * * * *",
     tags=["api", "datadog", "s3"],
     default_args=default_args,
     max_active_runs=1,

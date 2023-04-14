@@ -12,7 +12,7 @@ from dbt_utils import DBT_CONFIG
 
 default_args = {
     "depends_on_past": False,
-    "start_date": datetime(2023, 8, 7),
+    "start_date": datetime(2023, 4, 7),
     "on_failure_callback": slack_alert,
     "retries": 1,
     "retry_delay": timedelta(minutes=1),
