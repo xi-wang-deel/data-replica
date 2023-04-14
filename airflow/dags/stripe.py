@@ -40,7 +40,7 @@ class StripeOperator(BaseOperator):
         )
 
         last_created_at = get_last_updated_at(
-            os.getenv("SNOWFLAKE_TRANSFORMATION_DB"),
+            os.getenv("SNOWFLAKE_RAW_DB"),
             "dbt_api_stripe",
             table_name,
             date_col="created",
