@@ -81,12 +81,8 @@ class StripeOperator(BaseOperator):
     def _holder(self, table_name: str, data: dict):
         if not data:
             return
-        keys = set()
-        for r in data:
-            for k in list(r.keys()):
-                keys.add(k)
         self.tables.setdefault(table_name, {"headers": set(), "rows": []})[
             "headers"
-        ].update(keys)
+        ].update(data.keys())
         self.tables[table_name]["rows"].append(data)
         return
