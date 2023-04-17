@@ -75,7 +75,6 @@ def get_json(data_str: str, column_list: set):
 
 default_args = {
     "owner": "Bilal",
-    "depends_on_past": True,
     "start_date": datetime(2023, 1, 4),
     "on_failure_callback": slack_alert,
 }
