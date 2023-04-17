@@ -21,7 +21,7 @@ class StripeOperator(BaseOperator):
 
         if not self.tables:
             logging.info("There is no new data to process")
-            return
+            return "use schema raw.api;"
 
         s3 = S3Interface()
         csv_files = [
