@@ -10,6 +10,58 @@ models:
       
       This model is for surfacing the latest dim_organization records with a timestamp of last update. This is intended for use within the Syncari tool.
 
+  - name: revops_monthly_product_metrics_syncari
+    description: |
+      Data Owner: Marketing & Revenue Analytics
+
+      DEV Owner: Rev-Ops
+
+      This model is for having in a monthly basis by organization_id and revenue_category, how is the behavior of the organization in terms of revenue and contracts.
+      This is intended for use within the Syncari tool.
+
+    columns:
+      - name: revops_monthly_product_metrics_id
+        description: |
+          {{ doc("revops_monthly_product_metrics_id") }}
+
+      - name: analysed_month
+        description: |
+          {{ doc("revops_monthly_product_metrics__analysed_month") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("revops_monthly_product_metrics__organization_id") }}
+
+      - name: account_id
+        description: |
+          {{ doc("revops_monthly_product_metrics__account_id") }}
+
+      - name: revenue_category
+        description: |
+          {{ doc("revops_monthly_product_metrics__revenue_category") }}
+
+      - name: new_active_contracts
+        description: |
+          {{ doc("revops_monthly_product_metrics__new_active_contracts") }}
+
+      - name: total_active_contracts
+        description: |
+          {{ doc("revops_monthly_product_metrics__total_active_contracts") }}
+
+      - name: renewing_active_contracts
+        description: |
+          {{ doc("revops_monthly_product_metrics__renewing_active_contracts") }}
+        tests:
+          - warn_if_value_has_negatives
+
+      - name: total_payable_contracts
+        description: |
+          {{ doc("revops_monthly_product_metrics__total_payable_contracts") }}
+
+      - name: revenue_usd
+        description: |
+          {{ doc("revops_monthly_product_metrics__revenue_usd") }}
+
 exposures:
 
   - name: syncari
@@ -22,9 +74,10 @@ exposures:
       - ref('fact_organization_activity_syncari')
       - ref('fact_eor_contracts_syncari')
       - ref('dim_country_syncari')
-      - ref('dim_organization_syncari')
       - ref('fact_integration_survey_answers_syncari')
       - ref('dim_profile_syncari')
+      - ref('revops_monthly_product_metrics_syncari')
+      - ref('dim_organization_syncari')
     owner:
       name: Marketing & Revenue Analytics
       email: N/A

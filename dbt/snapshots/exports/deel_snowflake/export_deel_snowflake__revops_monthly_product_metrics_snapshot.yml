@@ -1,0 +1,12 @@
+version: 2
+
+snapshots:
+  - name: export_deel_snowflake__revops_monthly_product_metrics_snapshot
+    description: ""
+    columns:
+      - name: revops_monthly_product_metrics_id
+        description: "Primary Key - surrogate key from organization_id, revenue_category, and month columns."
+        tests:
+          - unique:
+              where: "dbt_valid_to is null"
+          - not_null
