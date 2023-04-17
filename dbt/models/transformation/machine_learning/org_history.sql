@@ -280,9 +280,10 @@ select
     oma.organization_id,
     oma.analysed_month,
     oma.final_churn_month,
-    coalesce(oma.organization_activity_type, 'no activity') as org_activity_type,           -- activity type at m
-    coalesce(oma_prev.organization_activity_type, 'no activity') as org_activity_type_lag,  -- activity type at m-1
-    oma_next.organization_activity_type = 'churn' as churned,                               -- activity type at m+1 (label)
+    coalesce(oma.organization_activity_type, 'no activity') as org_activity_type,           -- activity at m
+    coalesce(oma_prev.organization_activity_type, 'no activity') as org_activity_type_lag,  -- activity at m-1
+    oma_h1.organization_activity_type = 'churn' as churned_short,                           -- activity at m+1 (label)
+    oma_h2.organization_activity_type = 'churn' as churned_long,                            -- activity at m+2 (label)
     invm.first_invoice_paid_at,
     invm.last_invoice_paid_at,
     org.created_date as org_deel_created_at,
@@ -350,9 +351,12 @@ select
     coalesce(oma.sum_mrr_diff, 0) as sum_mrr_diff
 from
     org_monthly_analysis as oma
-    left join org_monthly_analysis as oma_next
-        on oma_next.organization_id = oma.organization_id
-        and oma_next.analysed_month = oma.analysed_month + interval '1 month'
+    left join org_monthly_analysis as oma_h1
+        on oma_h1.organization_id = oma.organization_id
+        and oma_h1.analysed_month = oma.analysed_month + interval '1 month'
+    left join org_monthly_analysis as oma_h2
+        on oma_h2.organization_id = oma.organization_id
+        and oma_h2.analysed_month = oma.analysed_month + interval '2 months'
     left join org_monthly_analysis as oma_prev
         on oma_prev.organization_id = oma.organization_id
         and oma_prev.analysed_month = oma.analysed_month - interval '1 month'
