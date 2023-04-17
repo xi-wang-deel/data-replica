@@ -4,7 +4,7 @@
   config(
     tags = ['hourly'],
     target_schema = 'deel_public',
-    unique_key = 'customfieldid',
+    unique_key = "customfieldid || ' - ' || contractid || ' - ' || deletedat",
     strategy = 'check',
     check_cols = 'all',
   )
