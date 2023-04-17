@@ -1,0 +1,52 @@
+version: 2
+
+models:
+
+  - name: stg_deel_public__contractor_files
+    description: |
+      Data Owner: 
+
+      DEV Owner: 
+
+      This model is for storing the source version of contractor files.
+
+    columns:
+      - name: file_id
+        description: |
+          {{ doc("deel_public_contractor_files__file_id") }}
+        tests:
+          - unique
+          - not_null
+      - name: profile_id
+        description: |
+          {{ doc("deel_public_contractor_files__profile_id") }}
+      - name: requirement_id
+        description: |
+          {{ doc("deel_public_contractor_files__requirement_id") }}
+      - name: file_name
+        description: |
+          {{ doc("deel_public_contractor_files__file_name") }}
+      - name: file_names
+        description: |
+          {{ doc("deel_public_contractor_files__file_names") }}
+      - name: status
+        description: |
+          {{ doc("deel_public_contractor_files__status") }}
+      - name: rejection_reason
+        description: |
+          {{ doc("deel_public_contractor_files__rejection_reason") }}
+      - name: update_notes
+        description: |
+          {{ doc("deel_public_contractor_files__update_notes") }}
+      - name: source
+        description: |
+          {{ doc("deel_public_contractor_files__source") }}
+      - name: document_type
+        description: |
+          {{ doc("deel_public_contractor_files__document_type") }}
+      - name: created_at
+        description: |
+          {{ doc("deel_public_contractor_files__created_at") }}
+      - name: updated_at
+        description: |
+          {{ doc("deel_public_contractor_files__updated_at") }}

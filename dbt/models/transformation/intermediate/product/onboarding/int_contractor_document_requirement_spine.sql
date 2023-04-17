@@ -1,0 +1,131 @@
+-- int_contractor_document_requirement_spine.sql
+
+{{
+    config(
+        materialized = 'table',
+        unique_key = 'unique_key',
+        schema = 'product',
+        tags = ['hourly']
+    )
+}}
+
+with requirement_spine as (
+    select
+        contract_requirement_id,
+        country,
+        type,
+        title,
+        iff(is_optional is null, false, is_optional) as is_optional,
+        is_required_for_payroll,
+        is_required_in_30_days,
+        description
+    from {{ ref('base_contract_requirements') }}
+    where
+        type in ('individual', 'company')
+        and is_obsolete = false
+),
+
+passport_requirement_country_cross_join as (
+    select
+        rs.contract_requirement_id,
+        c.alpha_2 as country,
+        rs.type,
+        rs.title,
+        rs.is_optional,
+        rs.is_required_for_payroll,
+        rs.is_required_in_30_days,
+        rs.description
+    from requirement_spine as rs
+    cross join {{ ref('dim_country') }} as c
+    where rs.contract_requirement_id = '1'
+),
+
+requirement_spine_for_cross_join as (
+    select
+        contract_requirement_id,
+        country,
+        type,
+        title,
+        is_optional,
+        is_required_for_payroll,
+        is_required_in_30_days,
+        description
+    from requirement_spine
+
+    union
+
+    select *
+    from passport_requirement_country_cross_join
+    where country is not null
+
+),
+
+profiles as (
+    select distinct
+        profile_id,
+        country,
+        company_type
+    from {{ ref('base_profile') }}
+    where profile_type in ('contractor')
+),
+
+profile_file_join as (
+    select
+        coalesce(p.profile_id, cf.profile_id) as profile_id,
+        p.country as profile_country,
+        p.company_type,
+        cf.requirement_id,
+        cf.file_id,
+        cf.file_name,
+        cf.status,
+        cf.created_at,
+        cf.approved_at
+    from
+        profiles as p
+        left join {{ ref('stg_deel_public__contractor_files') }} as cf
+            on cf.profile_id = p.profile_id
+),
+
+profile_requirement_cross_join as (
+    select
+        rs.contract_requirement_id,
+        p.profile_id,
+        p.company_type,
+        p.country
+    from
+        profiles as p
+        cross join requirement_spine_for_cross_join as rs
+            where p.country = rs.country
+            and p.company_type = rs.type
+),
+
+final as (
+    select distinct
+        {{ dbt_utils.surrogate_key(['prc.contract_requirement_id', 'prc.profile_id']) }} as unique_key,
+        prc.contract_requirement_id,
+        prc.profile_id,
+        prc.company_type,
+        prc.country,
+        rs.type,
+        rs.title,
+        rs.is_optional,
+        rs.is_required_for_payroll,
+        rs.is_required_in_30_days,
+        rs.description,
+        coalesce(pf.file_id is not null, false) as has_file_upload,
+        pf.file_id,
+        pf.file_name,
+        pf.status,
+        pf.created_at,
+        pf.approved_at
+    from
+        profile_requirement_cross_join as prc
+        left join requirement_spine as rs
+            on rs.contract_requirement_id = prc.contract_requirement_id
+        left join profile_file_join as pf
+            on pf.requirement_id = prc.contract_requirement_id
+            and pf.profile_id = prc.profile_id
+)
+
+select *
+from final

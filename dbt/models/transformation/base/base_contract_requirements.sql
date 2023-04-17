@@ -1,3 +1,5 @@
+-- base_contract_requirements.sql
+
 {{ config(
     materialized = "table",
     schema = "base",
