@@ -26,6 +26,7 @@ def main():
         s3_keys_list.remove(s3_prefix + "/")
 
     logging.info("S3 Keys")
+    logging.info(s3_keys_list)
     final_dict_list = []
     column_list = set()
     for key in s3_keys_list:
@@ -35,6 +36,8 @@ def main():
             fx = s3.read(folder, filename)
             temp_result, column_list = get_json(fx, column_list)
             final_dict_list.extend(temp_result)
+
+    logging.info("Dictionary Created")
 
     column_list = list(column_list)
     data = {"headers": column_list, "rows": final_dict_list}
@@ -52,10 +55,17 @@ def main():
 
     csv_files = [write_dict_csv("RAW_DATADOG_LOGS.csv", data)]
 
+    logging.info("File Created")
+
     # Save and load into Snowflake
 
     sql_command = prep_copy_file(s3, csv_files, "datadog_logs", do_truncate=False)
+
+    logging.info("File Uploaded to S3")
+
     s3.remove_files(keys=s3_keys_list)
+
+    logging.info("Remove original file from S3")
 
     return sql_command
 
