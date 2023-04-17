@@ -28,7 +28,9 @@ class StripeOperator(BaseOperator):
             write_dict_csv(f"{name}.csv", data) for name, data in self.tables.items()
         ]
 
-        return prep_copy_file(s3, csv_files, "stripe", do_truncate=False)
+        copy_sql = prep_copy_file(s3, csv_files, "stripe", do_truncate=False)
+
+        return copy_sql if copy_sql else "use schema raw.api;"
 
     def _fetch_records(self, endpoint):
         token = aws_secret("STRIPE_API_TOKEN")
