@@ -14,6 +14,7 @@ models as (
         *,
         'model' as resource_type
     from {{ ref('stg_dbt_artifacts__models') }}
+    where materialization in ('table', 'incremental', 'view')
 ),
 
 snapshot_executions as (
