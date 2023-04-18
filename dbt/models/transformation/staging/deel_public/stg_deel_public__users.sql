@@ -12,10 +12,21 @@ select
     user_id,
 
     -- Strings
-    normalized_email as email,
-    signup_route,
+    email,
+    password_digest,
+    salt,
+    firebase,
+    normalized_email,
+    is_blocked,
     source,
     other_source_input,
+    ip,
+    user_agent,
+    finger_print,
+    totp_secret,
+    affiliate,
+    reason_blocked,
+    attempts,
 
     -- Timestamps
     created_at,
@@ -25,4 +36,5 @@ select
     resetted_at
 
 from {{ active_snapshot('user_snapshot') }}
+
 

@@ -212,8 +212,11 @@ select distinct
         when bp.profile_id = 146894 then 33070 -- atelusinternational
         else coalesce(bp.last_organization_id, lco.last_organization_id, lop.last_organization_id)
     end as last_organization_id,
+    bp.timezone,
     bp.first_name,
+    bp.middle_name,
     bp.last_name,
+    bp.username,
     bp.birth_date,
     bp.age,
     bp.age_bracket,
@@ -233,6 +236,10 @@ select distinct
     bp.company_street,
     bp.company_timezone,
     bp.company_type,
+    bp.company_tax_id,
+    bp.company_personal_citizen,
+    bp.company_personal_id_type,
+    bp.company_personal_id,
     -- Clients
     ci.last_saas_revenue_date,
     case
