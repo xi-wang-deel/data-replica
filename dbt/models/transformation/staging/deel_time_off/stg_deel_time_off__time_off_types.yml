@@ -1,0 +1,59 @@
+version: 2
+
+models:
+  - name: stg_deel_time_off__time_off_types
+    description: |
+      Data Owner: Elijah Evans, Platform Team
+      Slack Channel ID: C053J8H89K2
+      
+      Dev Owner: Gabriel Giancristofaro, Time Off Team
+      
+      Table storing Deel Time Off type data.
+
+    columns:
+      - name: id
+        description: |
+          {{ doc("deel_time_off_types__id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: policy_id
+        description: |
+          {{ doc("deel_time_off_types__policy_id") }}
+
+      - name: uid
+        description: |
+          {{ doc("deel_time_off_types__uid") }}
+
+      - name: name
+        description: |
+          {{ doc("deel_time_off_types__name") }}
+
+      - name: description
+        description: |
+          {{ doc("deel_time_off_types__description") }}
+
+      - name: allow_half_day
+        description: |
+          {{ doc("deel_time_off_types__allow_half_day") }}
+
+      - name: allow_unpaid_time_off
+        description: |
+          {{ doc("deel_time_off_types__allow_unpaid_time_off") }}
+
+      - name: require_description
+        description: |
+          {{ doc("deel_time_off_types__require_description") }}
+
+      - name: require_attachment
+        description: |
+          {{ doc("deel_time_off_types__require_attachment") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_time_off_types__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_time_off_types__updated_at") }}

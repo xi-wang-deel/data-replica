@@ -168,3 +168,38 @@ Event table id
 
 {% docs deel_time_off_policies__updated_at %}
 {% enddocs %}
+
+
+
+{% docs deel_time_off_types__id %}
+{% enddocs %}
+
+{% docs deel_time_off_types__policy_id %}
+{% enddocs %}
+
+{% docs deel_time_off_types__uid %}
+{% enddocs %}
+
+{% docs deel_time_off_types__name %}
+{% enddocs %}
+
+{% docs deel_time_off_types__description %}
+{% enddocs %}
+
+{% docs deel_time_off_types__allow_half_day %}
+{% enddocs %}
+
+{% docs deel_time_off_types__allow_unpaid_time_off %}
+{% enddocs %}
+
+{% docs deel_time_off_types__require_description %}
+{% enddocs %}
+
+{% docs deel_time_off_types__require_attachment %}
+{% enddocs %}
+
+{% docs deel_time_off_types__created_at %}
+{% enddocs %}
+
+{% docs deel_time_off_types__updated_at %}
+{% enddocs %}
