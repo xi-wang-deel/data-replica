@@ -244,3 +244,12 @@ sources:
     database: TRANSFORMATION
     tables:
       - name: org_churn_prediction
+
+  - name: deel_time_off
+    database: RAW
+    tables:
+      - name: events
+      - name: profiles
+      - name: time_offs
+      - name: time_off_types
+      - name: policies
