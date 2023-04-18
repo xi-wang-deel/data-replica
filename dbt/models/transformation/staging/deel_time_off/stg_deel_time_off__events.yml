@@ -1,0 +1,71 @@
+version: 2
+
+models:
+  - name: stg_deel_time_off__events
+    description: |
+      Data Owner: Elijah Evans, Platform Team
+      Slack Channel ID: C053J8H89K2
+      
+      Dev Owner: Gabriel Giancristofaro, Time Off Team
+      
+      Table storing Deel Time Off event data.
+
+    columns:
+      - name: time_off_event_id
+        description: |
+          {{ doc("deel_time_off_events__time_off_event_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: time_off_id
+        description: |
+          {{ doc("deel_time_off_events__time_off_id") }}
+
+      - name: profile_id
+        description: |
+          {{ doc("deel_time_off_events__profile_id") }}
+
+      - name: policy_id
+        description: |
+          {{ doc("deel_time_off_events__policy_id") }}
+
+      - name: uid
+        description: |
+          {{ doc("deel_time_off_events__uid") }}
+
+      - name: type
+        description: |
+          {{ doc("deel_time_off_events__type") }}
+
+      - name: description
+        description: |
+          {{ doc("deel_time_off_events__description") }}
+
+      - name: tracking_period
+        description: |
+          {{ doc("deel_time_off_events__tracking_period") }}
+
+      - name: amount
+        description: |
+          {{ doc("deel_time_off_events__amount") }}
+
+      - name: event_date
+        description: |
+          {{ doc("deel_time_off_events__event_date") }}
+
+      - name: expiration_date
+        description: |
+          {{ doc("deel_time_off_events__expiration_date") }}
+
+      - name: accrual_date
+        description: |
+          {{ doc("deel_time_off_events__accrual_date") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_time_off_events__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_time_off_events__updated_at") }}
