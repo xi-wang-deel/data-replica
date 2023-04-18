@@ -1,0 +1,37 @@
+-- time_off_requests.sql
+
+{{
+  config(
+    materialized = 'table',
+    unique_key = '',
+    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
+    schema = 'deel_time_off',
+    tags = ['hourly']
+  )
+}}
+
+with final as (
+    select
+        e.time_off_event_id,
+        e.time_off_id,
+        e.policy_id,
+        p.client_profile_id,
+        p.hris_profile_id,
+        p.organization_id,
+        e.type,
+        e.description,
+        e.tracking_period,
+        e.amount,
+        e.event_date,
+        e.expiration_date,
+        e.accrual_date,
+        e.created_at,
+        e.updated_at
+    from
+        {{ ref('stg_deel_time_off__events') }} as e
+        left join {{ ref('stg_deel_time_off__profiles') }} as p
+            on p.id = e.profile_id
+)
+
+select *
+from final

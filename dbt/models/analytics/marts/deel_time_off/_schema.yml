@@ -1,0 +1,14 @@
+version: 2
+
+
+models:
+  - name: time_off_requests
+    description: |
+      Data Owner: Elijah Evans, Platform Team
+      Slack Channel ID: C053J8H89K2
+      
+      Description TBD
+
+    columns:
+      - name: time_off_event_id
+        description: "TBD"
