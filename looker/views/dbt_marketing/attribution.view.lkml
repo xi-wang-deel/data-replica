@@ -7,6 +7,11 @@ view: attribution {
     sql: ${TABLE}."TOUCHPOINT_SOURCE" ;;
   }
 
+  dimension: touchpoint_category {
+    type: string
+    sql: ${TABLE}."TOUCHPOINT_CATEGORY" ;;
+  }
+
   dimension: opportunity_even_touch_multiplier {
     hidden: yes
     type: number
@@ -403,6 +408,20 @@ view: attribution {
     type: sum
     sql: ${TABLE}."MARKETING_QUALIFIED" * ${prospect_attribution_model} ;;
     value_format_name: decimal_1
+    }
+
+  dimension_group: touched {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."TOUCHED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
   measure: num_sales_working {
