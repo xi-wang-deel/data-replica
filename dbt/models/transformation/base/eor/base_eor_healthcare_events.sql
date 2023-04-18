@@ -79,8 +79,8 @@ healthcare_enrollments_monthly as (
             where o.eor_contract_id = i.eor_contract_id and i.dbt_valid_from <= last_day(dates.date_month)::timestamp)
         and o.health_insurance_last_ingest_at between dates.date_month and last_day(dates.date_month)
         --and dates.date_month < '2023-01-01'
-        -- deprecated and moved to public.eor_contract_benefits from '2023-01-09'
-    
+        --deprecated and moved to public.eor_contract_benefits from '2023-01-09'
+
     union all
 
     select
@@ -245,12 +245,14 @@ select
     merged.event_type,
     merged.eor_contract_id,
     merged.contract_id,
+    hprov.name,
     merged.event_timestamp,
     merged.premium_paid,
     merged.premium_paid / fx.monthly_fx_rate as premium_paid_usd,
     merged.employee_selected_health_plan_id,
     case
         when merged.event_timestamp >= '2021-08-01' and merged.event_timestamp <= '2022-12-31' and hprov.name = 'Canada life' and fc.country = 'CA' then merged.premium_paid / fx.monthly_fx_rate * 0.1 --Sterling - Canada
+        when merged.event_timestamp >= '2021-08-01' and merged.event_timestamp <= '2022-12-31' and hprov.name = 'ManuLife' and fc.country = 'CA' then merged.premium_paid / fx.monthly_fx_rate * 0.1
         when merged.event_timestamp >= '2021-08-01' and merged.event_timestamp <= '2022-12-31' and hprov.name ilike '%unisure%' then merged.premium_paid / fx.monthly_fx_rate * 0.05 --Unisure - Global
         when merged.event_timestamp >= '2022-02-01' and merged.event_timestamp <= '2022-12-31' and hprov.name = 'Interesse' and fc.country = 'MX' then merged.premium_paid / fx.monthly_fx_rate * 0.1 --Interesse - Mexico
 
@@ -280,12 +282,14 @@ select
     merged.event_type,
     merged.eor_contract_id,
     merged.contract_id,
+    hprov.name,
     merged.event_timestamp,
     merged.premium_paid,
     merged.premium_paid / fx.monthly_fx_rate as premium_paid_usd,
     merged.employee_selected_health_plan_id,
     case
         when merged.event_timestamp >= '2023-01-01' and hprov.name = 'Canada life' and fc.country = 'CA' then merged.premium_paid / fx.monthly_fx_rate * 0.1 --Sterling - Canada
+        when merged.event_timestamp >= '2023-01-01' and hprov.name = 'ManuLife' and fc.country = 'CA' then merged.premium_paid / fx.monthly_fx_rate * 0.1
         when merged.event_timestamp >= '2023-01-01' and hprov.name ilike '%unisure%' then merged.premium_paid / fx.monthly_fx_rate * 0.05 --Unisure - Global
         when merged.event_timestamp >= '2023-01-01' and hprov.name = 'Interesse' and fc.country = 'MX' then merged.premium_paid / fx.monthly_fx_rate * 0.1 --Interesse - Mexico
 
