@@ -203,3 +203,25 @@ Event table id
 
 {% docs deel_time_off_types__updated_at %}
 {% enddocs %}
+
+
+{% docs deel_time_off_approval_rules__id %}
+{% enddocs %}
+
+{% docs deel_time_off_approval_rules__time_off_type_id %}
+{% enddocs %}
+
+{% docs deel_time_off_approval_rules__uid %}
+{% enddocs %}
+
+{% docs deel_time_off_approval_rules__description %}
+{% enddocs %}
+
+{% docs deel_time_off_approval_rules__min_tracking_unit_amount %}
+{% enddocs %}
+
+{% docs deel_time_off_approval_rules__created_at %}
+{% enddocs %}
+
+{% docs deel_time_off_approval_rules__updated_at %}
+{% enddocs %}
