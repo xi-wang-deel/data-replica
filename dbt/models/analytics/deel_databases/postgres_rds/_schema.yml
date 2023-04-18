@@ -1651,3 +1651,33 @@ models:
 
       - name: screening_date_category
         description: "Column for back-office cleanliness dashboard"
+
+  - name: fact_wework_activity
+    description: "WeWork activity table. Each row is: day + id of the WeWork access that was active on that day"
+    columns:
+      - name: unique_key
+        description: "Primary key"
+        tests:
+          - unique
+          - not_null
+
+      - name: date
+        description: "Any day from 2018 until current date"
+
+      - name: is_month_last_day_or_now
+        description: "Whether the date is the last day of the given month or the current date"
+
+      - name: id
+        description: "ID of the WeWork access"
+
+      - name: activated_at
+        description: "Date when the WeWork access was activated"
+
+      - name: cancelled_at
+        description: "Date when the WeWork access was cancelled"
+
+      - name: contract_id
+        description: "ID of the contract connected to the WeWork access"
+
+      - name: created_at
+        description: "Date when the WeWork access was created"

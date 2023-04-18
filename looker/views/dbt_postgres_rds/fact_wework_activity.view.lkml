@@ -1,0 +1,98 @@
+view: fact_wework_activity {
+  sql_table_name: "DBT_POSTGRES_RDS"."FACT_WEWORK_ACTIVITY"
+    ;;
+  set: details {
+    fields: [
+      id,
+      activated_at_raw,
+      cancelled_at_raw,
+      created_at_raw,
+      contract_id
+    ]
+  }
+
+  dimension: unique_key {
+    primary_key: yes
+    type: string
+    sql: ${TABLE}."UNIQUE_KEY" ;;
+  }
+
+  dimension: id {
+    type: number
+    sql: ${TABLE}."ID" ;;
+  }
+
+  dimension_group: activated_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."ACTIVATED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: cancelled_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."CANCELLED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension: contract_id {
+    type: number
+    sql: ${TABLE}."CONTRACT_ID" ;;
+  }
+
+  dimension_group: created_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."CREATED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: date {
+    type: time
+    timeframes: [
+      raw,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    convert_tz: no
+    datatype: date
+    sql: ${TABLE}."DATE" ;;
+  }
+
+  dimension: is_month_last_day_or_now {
+    type: number
+    sql: ${TABLE}."IS_MONTH_LAST_DAY_OR_NOW" ;;
+  }
+
+  measure: count_distinct {
+    label: "Count Distinct Active WeWork IDs"
+    type: count_distinct
+    sql: ${id} ;;
+    drill_fields: [details*]
+  }
+}

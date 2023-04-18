@@ -19,6 +19,8 @@ select
     created_at,
     updated_at,
     cast(null as timestamptz) as deleted_at,
+    cancelled_at,
+    activated_at,
     _fivetran_deleted,
     _fivetran_synced
 from

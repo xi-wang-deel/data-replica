@@ -833,6 +833,17 @@ explore: fact_wework_accesses {
   }
 }
 
+explore: fact_wework_activity {
+  label: "WeWork Activity"
+  view_label: "WeWork Activity"
+  join: fact_contracts {
+    view_label: "Contracts"
+    type:  left_outer
+    relationship: many_to_one
+    sql_on: ${fact_wework_activity.contract_id} = ${fact_contracts.contract_id} ;;
+  }
+}
+
 explore: fact_ndas {
   label: "NDAs"
   view_label: "NDAs"
