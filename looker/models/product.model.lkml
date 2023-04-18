@@ -738,4 +738,19 @@ explore: deel_signed_ndas{
   description: "This explore shows the status of the Deel NDAs that every employee and contractor at Deel had to sign."
 }
 
+explore: contractor_document_compliance {
+  description: "This explore shows Contractor Compliance with documentation requirements in the onboarding process compared against key milestones like onboarding completion
+  and first contractor withdrawal date."
 
+  join: contractor_document_requirements_and_uploads {
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${contractor_document_compliance.contractor_profile_id} = ${contractor_document_requirements_and_uploads.profile_id} ;;
+  }
+
+  join: dim_country {
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${contractor_document_compliance.country} = ${dim_country.alpha_2} ;;
+  }
+}
