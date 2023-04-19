@@ -390,27 +390,39 @@ view: tickets_field_history {
   }
 
   dimension: is_cx_volume_new_tickets_rt_higher_2m {
-    hidden: yes
+    group_label: "CX Breach"
     type: yesno
     sql: ${is_cx_volume_new_tickets} = 'Yes' and (${TABLE}.time_to_response_seconds/60>2)  ;;
   }
 
   dimension: is_cx_volume_new_tickets_rt_higher_8hs {
-    hidden: yes
+    group_label: "CX Breach"
     type: yesno
     sql: ${is_cx_volume_new_tickets} = 'Yes' and (${TABLE}.time_to_response_seconds/60>480)  ;;
   }
 
+  dimension: is_cx_volume_reopened_tickets_rt_higher_24hs {
+    group_label: "CX Breach"
+    type: yesno
+    sql: ${is_cx_volume_reopened_tickets} = 'Yes' and (${TABLE}.time_to_response_seconds/60>1440)  ;;
+  }
+
   dimension: is_cx_volume {
-    hidden: yes
+    group_label: "CX Breach"
     type: yesno
     sql: ${cx_ticket_status} is not null  ;;
   }
 
   dimension: is_cx_volume_new_tickets {
-    hidden: yes
+    group_label: "CX Breach"
     type: yesno
     sql: ${cx_ticket_status} = 'new'  ;;
+  }
+
+  dimension: is_cx_volume_reopened_tickets {
+    group_label: "CX Breach"
+    type: yesno
+    sql: ${cx_ticket_status} = 'reopened'  ;;
   }
 
   ########### MEASURES #################
@@ -642,7 +654,7 @@ view: tickets_field_history {
 
   measure: count_new_tickets_rt_breach_higher_2m {
     type: sum
-    label: "Count Nerw Tickets Breach RT in Chats (More than 2hs) "
+    label: "Count New Tickets Breach RT in Chats (More than 2hs) "
     group_label: "CX Breach measures"
     filters:  [is_cx_volume_new_tickets_rt_higher_2m: "Yes"]
     sql:case when  ${is_cx_volume_new_tickets_rt_higher_2m} = 'Yes' then 1 end;;
@@ -658,6 +670,15 @@ view: tickets_field_history {
     drill_fields: [cx_response_detail*]
   }
 
+  measure: count_reopened_tickets_rt_breach_higher_24hs {
+    type: sum
+    label: "Count Reopened Tickets Breach RT in Emails (More than 24hs) "
+    group_label: "CX Breach measures"
+    filters:  [is_cx_volume_reopened_tickets_rt_higher_24hs: "Yes"]
+    sql:case when  ${is_cx_volume_reopened_tickets_rt_higher_24hs} = 'Yes' then 1 end;;
+    drill_fields: [cx_response_detail*]
+  }
+
   measure: count_cx_volume {
     type: sum
     group_label: "CX Breach measures"
@@ -665,6 +686,23 @@ view: tickets_field_history {
     sql:case when  ${is_cx_volume} = 'Yes' then 1 end;;
     drill_fields: [cx_response_detail*]
   }
+
+  measure: count_cx_new_volume {
+    type: sum
+    group_label: "CX Breach measures"
+    filters:  [is_cx_volume_new_tickets: "Yes"]
+    sql:case when  ${is_cx_volume_new_tickets} = 'Yes' then 1 end;;
+    drill_fields: [cx_response_detail*]
+  }
+
+  measure: count_cx_reopened_volume {
+    type: sum
+    group_label: "CX Breach measures"
+    filters:  [is_cx_volume_reopened_tickets: "Yes"]
+    sql:case when  ${is_cx_volume_reopened_tickets} = 'Yes' then 1 end;;
+    drill_fields: [cx_response_detail*]
+  }
+
 
   measure: pct_breach_higher_2m {
     type: number
@@ -699,6 +737,24 @@ view: tickets_field_history {
     group_label: "CX Breach measures"
     value_format: "0.00\%"
     sql: coalesce(${count_new_tickets_rt_breach_higher_8hs}/nullif(${count_cx_volume},0),0) * 100;;
+    drill_fields: [cx_response_detail*]
+  }
+
+  measure: pct_new_tickets_breach_frt_higher_8hs_over_new_volume {
+    type: number
+    label: "% New Tickets Breach FRT in Emails Over New (More than 8hs) "
+    group_label: "CX Breach measures"
+    value_format: "0.00\%"
+    sql: coalesce(${count_new_tickets_rt_breach_higher_8hs}/nullif(${count_cx_new_volume},0),0) * 100;;
+    drill_fields: [cx_response_detail*]
+  }
+
+  measure: pct_reopened_tickets_breach_frt_higher_24hs_over_reopened_volume {
+    type: number
+    label: "% Reopened Tickets Breach RT in Emails Over Reopened (More than 24hs) "
+    group_label: "CX Breach measures"
+    value_format: "0.00\%"
+    sql: coalesce(${count_reopened_tickets_rt_breach_higher_24hs}/nullif(${count_cx_reopened_volume},0),0) * 100;;
     drill_fields: [cx_response_detail*]
   }
 
