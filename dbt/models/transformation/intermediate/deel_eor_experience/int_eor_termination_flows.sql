@@ -144,7 +144,6 @@ termination_steps_confirmation_dates as (
         active_termination_step
     from
         base_termination_flows
-    where termination_id = 1
 ),
 
 unpivoted_termination_steps as (
@@ -173,7 +172,8 @@ unpivoted_termination_steps as (
         round(datediff(minutes, lag(confirmed_at) over (partition by termination_id order by confirmed_at), confirmed_at) / 60, 2) as step_duration_hours_to_confirmed,
         {{ datediff_hours_excluding_weekends('previous_step_confirmed_at', 'confirmed_at') }} as step_duration_business_hours_to_confirmed,
         iff(friendly_step_name = active_termination_step and confirmed_at is null, datediff(minutes, lag(confirmed_at) over (partition by termination_id order by confirmed_at), current_timestamp()) / 60, null) as active_step_duration_hours_to_now,
-        iff(friendly_step_name = active_termination_step and confirmed_at is null, {{ datediff_hours_excluding_weekends('previous_step_confirmed_at', current_timestamp()) }}, null) as active_step_duration_business_hours_to_now
+        iff(friendly_step_name = active_termination_step and confirmed_at is null, {{ datediff_hours_excluding_weekends('previous_step_confirmed_at', current_timestamp()) }}, null) as active_step_duration_business_hours_to_now,
+        iff(active_termination_step = 'Documents step', {{ datediff_hours_excluding_weekends('previous_step_confirmed_at', current_timestamp()) }} / 24, null) as active_step_documents_duration_business_days
 
     from
         termination_steps_confirmation_dates
@@ -198,6 +198,7 @@ steps_duration as (
         termination_id,
         max(iff(is_the_latest_completed_step = true, confirmed_at, null)) as last_step_confirmed_at,
         max(iff(is_the_latest_completed_step = true, friendly_step_name, null)) as last_confirmed_step,
+        max(active_step_documents_duration_business_days) as active_step_documents_duration_business_days,
 
         -- Duration to step confirmed
         max(case when friendly_step_name = 'Request step' then step_duration_hours_to_confirmed end) as request_hours_to_confirmed,
@@ -327,7 +328,7 @@ select
             + coalesce(sd.offboarding_payments_business_hours_to_confirmed, sd.offboarding_payments_active_step_duration_business_hours_to_now, 0)
             + coalesce(sd.documents_business_hours_to_confirmed, sd.documents_active_step_duration_business_hours_to_now, 0)
             + coalesce(sd.unenrollment_business_hours_to_confirmed, sd.unenrollment_active_step_duration_business_hours_to_now, 0) as employee_experience_processing_time_business_hours,
-        iff(btf.active_termination_step = 'Documents step', {{ datediff_hours_excluding_weekends('deposit_refund_step__confirmed_at', current_timestamp()) }} / 24, null) as active_step_documents_duration_business_days,
+        sd.active_step_documents_duration_business_days,
 
       --booleans
         btf.is_sensitive,
