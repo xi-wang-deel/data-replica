@@ -95,4 +95,11 @@ view: fact_wework_activity {
     sql: ${id} ;;
     drill_fields: [details*]
   }
+
+  measure: count_distinct_contracts {
+    label: "Count Distinct Contracts"
+    type: count_distinct
+    sql: ${contract_id} ;;
+    drill_fields: [details*]
+  }
 }

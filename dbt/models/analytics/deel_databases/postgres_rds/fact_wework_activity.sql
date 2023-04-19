@@ -2,7 +2,7 @@
     materialized = "table",
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = "postgres_rds",
-    tags = ["hourly", "transform"]
+    tags = ["wework", "hourly"]
 ) }}
 
 
@@ -23,8 +23,15 @@ with date_base as (
 
 wework_accesses as (
 
-    select *
-    from {{ active_snapshot('wework_access_snapshot') }}
+    select
+
+        w.id,
+        w.activated_at,
+        w.cancelled_at,
+        w.contract_id,
+        w.created_at
+
+    from {{ active_snapshot('wework_access_snapshot') }} as w
 
 ),
 

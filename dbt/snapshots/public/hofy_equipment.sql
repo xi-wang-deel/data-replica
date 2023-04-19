@@ -19,8 +19,11 @@ select
     product_name,
     category,
     status,
+    monthly_invoicing_start_date,
     created_at,
     updated_at,
+    collection_requested_at,
+    delivered_at,
     cast(null as timestamptz) as deleted_at,
     _fivetran_deleted,
     _fivetran_synced
