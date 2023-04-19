@@ -43,19 +43,20 @@ users as (
     where
         department = 'Partnerships'
         and is_active = true
-    ),
+),
 
 ref_code_partnership_manager as (
     select
         asa.partner_ref_code,
-        max(u.partnership_manager) as ref_code_partnership_manager
+        max(u.partnership_manager) as ref_code_partnership_manager,
+        max(asa.partner_priority) as ref_code_partner_priority
     from
         {{ ref('active_salesforce_accounts') }} as asa
         left join users as u
             on asa.owner_id = u.user_id
     where asa.account_type = 'Partner'
     group by 1
-    )
+)
 
     select distinct
         asa.account_id,
@@ -64,7 +65,8 @@ ref_code_partnership_manager as (
         asa.partner_channel,
         asa.partner_type,
         asa.account_type,
-        coalesce(u.partnership_manager,rcpm.ref_code_partnership_manager) as partnership_manager,
+        coalesce(u.partnership_manager, rcpm.ref_code_partnership_manager) as partnership_manager,
+        coalesce(asa.partner_priority, rcpm.ref_code_partner_priority) as partner_priority,
         ot.opportunity_id as partnership_team_opportunity_id,
         coalesce(ot.opportunity_team_partnership_manager,
             u.partnership_manager,
@@ -80,4 +82,4 @@ ref_code_partnership_manager as (
             on at.account_id = asa.account_id
         left join ref_code_partnership_manager as rcpm
             on asa.partner_ref_code = rcpm.partner_ref_code
-        qualify row_number() over (partition by asa.account_id order by asa.created_date desc) = 1
+    qualify row_number() over (partition by asa.account_id order by asa.created_date desc) = 1

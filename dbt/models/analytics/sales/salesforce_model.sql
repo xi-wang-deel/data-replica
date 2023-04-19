@@ -31,7 +31,8 @@ users as (
 pricebook_partnership_manager as (
     select
         partner_ref_code,
-        partnership_manager
+        partnership_manager,
+        partner_priority
     from {{ ref('dim_partnerships_manager') }}
     where account_type = 'Partner'
 qualify row_number() over(partition by partner_ref_code order by partner_ref_code) = 1
@@ -182,7 +183,7 @@ select
     a.account_type,
     a.is_reseller,
     a.partner_type,
-    a.partner_priority,
+    ppm.partner_priority,
     a.record_type_id,
     a.company_size_segment,
     a.company_segment,
