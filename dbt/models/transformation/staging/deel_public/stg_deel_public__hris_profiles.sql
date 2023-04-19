@@ -1,4 +1,4 @@
--- stg_deel_public_hris_profiles.sql
+-- stg_deel_public__hris_profiles.sql
 
 {{
   config(

@@ -32,7 +32,7 @@ with final as (
         {{ ref('stg_deel_time_off__events') }} as e
         left join {{ ref('stg_deel_time_off__profiles') }} as p
             on p.id = e.profile_id
-        left join {{ ref('stg_deel_public_hris_profiles') }} as hp
+        left join {{ ref('stg_deel_public__hris_profiles') }} as hp
             on hp.oid = p.hris_profile_id
         left join {{ ref('base_profiles')}} as bp
             on bp.user_id = hp.user_id
