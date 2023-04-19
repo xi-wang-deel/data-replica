@@ -9,7 +9,7 @@
 with final as (
     select
         -- IDs
-        id,
+        id as policy_id,
         origin_policy_id,
         policy_type_id,
         organization_id,

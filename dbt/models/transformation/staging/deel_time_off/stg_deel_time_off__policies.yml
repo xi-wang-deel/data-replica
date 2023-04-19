@@ -11,7 +11,7 @@ models:
       Table storing Deel Time Off policy data.
 
     columns:
-      - name: id
+      - name: policy_id
         description: |
           {{ doc("deel_time_off_policies__id") }}
         tests:

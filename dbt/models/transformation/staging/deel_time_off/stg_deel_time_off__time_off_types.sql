@@ -20,10 +20,10 @@ with final as (
         -- Numerics
 
         -- Booleans
-        allow_half_day,
-        allow_unpaid_time_off,
-        require_description,
-        require_attachment,
+        allow_half_day as can_allow_half_day,
+        allow_unpaid_time_off as can_allow_unpaid_time_off,
+        require_description as requires_description,
+        require_attachment as requires_attachment,
 
         -- Dates
 
