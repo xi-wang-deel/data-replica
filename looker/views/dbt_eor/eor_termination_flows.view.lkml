@@ -463,6 +463,62 @@ view: eor_termination_flows {
     }
   }
 
+  dimension: active_termination_step {
+    type: string
+    sql: ${TABLE}."ACTIVE_TERMINATION_STEP" ;;
+  }
+
+  dimension: hrx_actionable_step {
+    type: string
+    sql: ${TABLE}."HRX_ACTIONABLE_STEP" ;;
+  }
+
+  dimension: hours_from_request_to_unenrollment_confirmed {
+    type: number
+    sql: ${TABLE}."HOURS_FROM_REQUEST_TO_UNENROLLMENT_CONFIRMED" ;;
+    value_format_name: duration_hours
+    description: "Total time from request to unenrollment being confirmed (from step 0 to 8)."
+  }
+
+  dimension: employee_experience_processing_time_hours {
+    type: number
+    sql: ${TABLE}."EMPLOYEE_EXPERIENCE_PROCESSING_TIME_HOURS" ;;
+    value_format_name: duration_hours
+    description: "Time in hours of processing time by HRX team. It includes steps: EX review, end details, offboarding payments, doucuments, unenrollment."
+  }
+
+  dimension: employee_experience_processing_time_business_hours {
+    type: number
+    sql: ${TABLE}."EMPLOYEE_EXPERIENCE_PROCESSING_TIME_BUSINESS_HOURS" ;;
+    value_format_name: duration_hours
+    description: "Time in business hours (excluding weekends) of processing time by HRX team. It includes steps: EX review, end details, offboarding payments, doucuments, unenrollment."
+  }
+
+  dimension: last_confirmed_step {
+    type: string
+    sql: ${TABLE}."LAST_CONFIRMED_STEP" ;;
+  }
+
+  dimension_group: last_step_confirmed_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."LAST_STEP_CONFIRMED_AT" ;;
+  }
+
+  dimension: active_step_documents_duration_business_days {
+    type: number
+    sql: ${TABLE}."ACTIVE_STEP_DOCUMENTS_DURATION_BUSINESS_DAYS" ;;
+    value_format_name: duration_days
+  }
+
 #########################
 #---CUSTOM DIMENSIONS---#
 #########################
@@ -567,7 +623,16 @@ view: eor_termination_flows {
     end;;
   }
 
-  dimension: fees_and_adjustments_or_offcycle_invoice_status{
+  dimension: offboarding_payments_status {
+    type: string
+    sql:
+    case
+        when ${offboarding_payments_step__confirmed_date} is not null then 'Confirmed'
+        when ${offboarding_payments_step__confirmed_date} is null then 'Not confirmed'
+    end;;
+  }
+
+  dimension: fees_and_adjustments_or_offcycle_invoice_status {
     type: string
     sql:
     case
@@ -578,19 +643,519 @@ view: eor_termination_flows {
     end;;
   }
 
-  dimension: hrx_actionable_step {
+  dimension: is_aged_or_expired {
+    type: yesno
+    group_label: "HRX dimensions"
+    sql: ${status} in ('PROCESSING', 'AWAITING_TRIAGE', 'AWAITING_PROCESSING') and (${active_step_documents_duration_business_days} > 10 or ${days_since_created} > 14) ;;
+  }
+
+  dimension: aged_or_expired_category {
+    type: string
+    group_label: "HRX dimensions"
+    sql: case
+            when ${status} in ('PROCESSING', 'AWAITING_TRIAGE', 'AWAITING_PROCESSING') and ${active_step_documents_duration_business_days} > 10 then 'Documents being processed longer than 10 b-days.'
+            when ${status} in ('PROCESSING', 'AWAITING_TRIAGE', 'AWAITING_PROCESSING') and ${days_since_created} > 14 then 'Requested over 14 days ago.'
+         end ;;
+  }
+
+  dimension: dynamic_timeframe_last_step_confirmed_at {
     type: string
     sql:
     case
-        when ${current_statuses_array}::text ilike '%Awaiting Ex Assignee%' then 'AWAITING_EX_REVIEW'
-        when ${current_statuses_array}::text ilike '%Documents%' and ${documents_step__status} = 'AWAITING_EMPLOYEE_SIGN' then 'AWAITING_EMPLOYEE_SIGNATURE'
-        when ${current_statuses_array}::text ilike '%Documents%' and ${documents_step__status} = 'EMPLOYEE_SIGNED' then 'CONFIRMED_EMPLOYEE_SIGNED'
-        when ${current_statuses_array}::text ilike '%Documents%' and ${documents_step__is_employee_informed} = false then 'AWAITING_CLIENT_EMPLOYEE_NOTIFICATION'
-        when ${current_statuses_array}::text ilike '%Documents%' then 'AWAITING_TERMINATION_DOCS_CONFIRMATION'
-        when ${current_statuses_array}::text ilike '%Offboarding Payments%' then 'AWAITING_OFFBOARDING_PAYMENTS_CONFIRMATION'
-        when ${current_statuses_array}::text ilike '%End Details%' then 'AWAITING_END_DETAILS_CONFIRMATION'
-        when ${current_statuses_array}::text ilike '%Unenrollment%' then 'AWAITING_UNENROLLMENT_CONFIRMATION'
+      when {% parameter timeframe_picker %} = 'Date' then ${last_step_confirmed_at_date}
+      when {% parameter timeframe_picker %} = 'Week' then ${last_step_confirmed_at_week}
+      when {% parameter timeframe_picker %} = 'Month' then ${last_step_confirmed_at_month}
+      when {% parameter timeframe_picker %} = 'Quarter' then ${last_step_confirmed_at_quarter}
     end ;;
+  }
+
+  dimension: dynamic_timeframe_ex_review_confirmed {
+    type: string
+    sql:
+    case
+      when {% parameter timeframe_picker %} = 'Date' then ${ex_review_step__confirmed_date}
+      when {% parameter timeframe_picker %} = 'Week' then ${ex_review_step__confirmed_week}
+      when {% parameter timeframe_picker %} = 'Month' then ${ex_review_step__confirmed_month}
+      when {% parameter timeframe_picker %} = 'Quarter' then ${ex_review_step__confirmed_quarter}
+    end ;;
+  }
+
+  dimension: dynamic_timeframe_csm_review_confirmed {
+    type: string
+    sql:
+    case
+      when {% parameter timeframe_picker %} = 'Date' then ${csm_review_step__confirmed_date}
+      when {% parameter timeframe_picker %} = 'Week' then ${csm_review_step__confirmed_week}
+      when {% parameter timeframe_picker %} = 'Month' then ${csm_review_step__confirmed_month}
+      when {% parameter timeframe_picker %} = 'Quarter' then ${csm_review_step__confirmed_quarter}
+    end ;;
+  }
+
+  dimension: dynamic_timeframe_legal_review_confirmed {
+    type: string
+    sql:
+    case
+      when {% parameter timeframe_picker %} = 'Date' then ${legal_review_step__confirmed_date}
+      when {% parameter timeframe_picker %} = 'Week' then ${legal_review_step__confirmed_week}
+      when {% parameter timeframe_picker %} = 'Month' then ${legal_review_step__confirmed_month}
+      when {% parameter timeframe_picker %} = 'Quarter' then ${legal_review_step__confirmed_quarter}
+    end ;;
+  }
+
+  dimension: dynamic_timeframe_end_details_confirmed {
+    type: string
+    sql:
+    case
+      when {% parameter timeframe_picker %} = 'Date' then ${end_details_step__confirmed_date}
+      when {% parameter timeframe_picker %} = 'Week' then ${end_details_step__confirmed_week}
+      when {% parameter timeframe_picker %} = 'Month' then ${end_details_step__confirmed_month}
+      when {% parameter timeframe_picker %} = 'Quarter' then ${end_details_step__confirmed_quarter}
+    end ;;
+  }
+
+  dimension: dynamic_timeframe_offboarding_payments_confirmed {
+    type: string
+    sql:
+    case
+      when {% parameter timeframe_picker %} = 'Date' then ${offboarding_payments_step__confirmed_date}
+      when {% parameter timeframe_picker %} = 'Week' then ${offboarding_payments_step__confirmed_week}
+      when {% parameter timeframe_picker %} = 'Month' then ${offboarding_payments_step__confirmed_month}
+      when {% parameter timeframe_picker %} = 'Quarter' then ${offboarding_payments_step__confirmed_quarter}
+    end ;;
+  }
+
+  dimension: dynamic_timeframe_documents_confirmed {
+    type: string
+    sql:
+    case
+      when {% parameter timeframe_picker %} = 'Date' then ${documents_step__confirmed_date}
+      when {% parameter timeframe_picker %} = 'Week' then ${documents_step__confirmed_week}
+      when {% parameter timeframe_picker %} = 'Month' then ${documents_step__confirmed_month}
+      when {% parameter timeframe_picker %} = 'Quarter' then ${documents_step__confirmed_quarter}
+    end ;;
+  }
+
+  dimension: dynamic_timeframe_unenrollment_confirmed {
+    type: string
+    sql:
+    case
+      when {% parameter timeframe_picker %} = 'Date' then ${unenrollment_step__confirmed_date}
+      when {% parameter timeframe_picker %} = 'Week' then ${unenrollment_step__confirmed_week}
+      when {% parameter timeframe_picker %} = 'Month' then ${unenrollment_step__confirmed_month}
+      when {% parameter timeframe_picker %} = 'Quarter' then ${unenrollment_step__confirmed_quarter}
+    end ;;
+  }
+
+  dimension: dynamic_timeframe_off_cycle_confirmed {
+    type: string
+    sql:
+    case
+      when {% parameter timeframe_picker %} = 'Date' then ${off_cycle_step__confirmed_date}
+      when {% parameter timeframe_picker %} = 'Week' then ${off_cycle_step__confirmed_week}
+      when {% parameter timeframe_picker %} = 'Month' then ${off_cycle_step__confirmed_month}
+      when {% parameter timeframe_picker %} = 'Quarter' then ${off_cycle_step__confirmed_quarter}
+    end ;;
+  }
+
+  dimension: dynamic_timeframe_fee_and_adjustments_confirmed {
+    type: string
+    sql:
+    case
+      when {% parameter timeframe_picker %} = 'Date' then ${fee_and_adjustments_step__confirmed_date}
+      when {% parameter timeframe_picker %} = 'Week' then ${fee_and_adjustments_step__confirmed_week}
+      when {% parameter timeframe_picker %} = 'Month' then ${fee_and_adjustments_step__confirmed_month}
+      when {% parameter timeframe_picker %} = 'Quarter' then ${fee_and_adjustments_step__confirmed_quarter}
+    end ;;
+  }
+
+  dimension: dynamic_timeframe_deposit_refund_confirmed {
+    type: string
+    sql:
+    case
+      when {% parameter timeframe_picker %} = 'Date' then ${deposit_refund_step__confirmed_date}
+      when {% parameter timeframe_picker %} = 'Week' then ${deposit_refund_step__confirmed_week}
+      when {% parameter timeframe_picker %} = 'Month' then ${deposit_refund_step__confirmed_month}
+      when {% parameter timeframe_picker %} = 'Quarter' then ${deposit_refund_step__confirmed_quarter}
+    end ;;
+  }
+
+
+
+# SLA flags
+
+  dimension: is_termination_general_duration_sla_breached {
+    type: yesno
+    group_label: "HRX dimensions"
+    label: "Is total termination duration SLA breached (10d)?"
+    sql: case when ${type} = 'TERMINATION' and ${hours_from_request_to_unenrollment_confirmed} > 10 * 24 then true else false end ;;
+    description: "Dimension created for HRX purposes (HRX Performance dashboard). Flag indicates which termination breached resolution SLA (10d)."
+  }
+
+  dimension: is_termination_ex_duration_sla_breached {
+    type: yesno
+    group_label: "HRX dimensions"
+    label: "Is termination HRX processing time SLA breached (72h)?"
+    sql: case when ${type} = 'TERMINATION' and ${employee_experience_processing_time_hours} > 72 then true else false end ;;
+    description: "Dimension created for HRX purposes (HRX Performance dashboard). Flag indicates which termination breached HRX processing time SLA (72h)."
+  }
+
+  dimension: is_resignation_general_duration_sla_breached {
+    type: yesno
+    group_label: "HRX dimensions"
+    label: "Is total resignation duration SLA breached (5d)?"
+    sql: case when ${type} = 'RESIGNATION' and ${hours_from_request_to_unenrollment_confirmed} > 5 * 24 then true else false end ;;
+    description: "Dimension created for HRX purposes (HRX Performance dashboard). Flag indicates which resignation breached resolution SLA (5d)."
+  }
+
+  dimension: is_resignation_ex_duration_sla_breached {
+    type: yesno
+    group_label: "HRX dimensions"
+    label: "Is resignation HRX processing time SLA breached (48h)?"
+    sql: case when ${type} = 'RESIGNATION' and ${employee_experience_processing_time_hours} > 48 then true else false end ;;
+    description: "Dimension created for HRX purposes (HRX Performance dashboard). Flag indicates which resignation breached HRX processing time SLA (48h)."
+  }
+
+# SLA flags excluding weekends
+
+  dimension: is_termination_ex_duration_excluding_weekends_sla_breached {
+    type: yesno
+    group_label: "HRX dimensions"
+    label: "Is termination HRX processing time (excluding weekends) SLA breached (72h)?"
+    sql: case when ${type} = 'TERMINATION' and ${employee_experience_processing_time_business_hours} > 72 then true else false end ;;
+    description: "Dimension created for HRX purposes (HRX Performance dashboard). Flag indicates which termination breached HRX processing time SLA (72h) - weekends excluded."
+  }
+
+  dimension: is_resignation_ex_duration_excluding_weekends_sla_breached {
+    type: yesno
+    group_label: "HRX dimensions"
+    label: "Is resignation HRX processing time (excluding weekends) SLA breached (48h)?"
+    sql: case when ${type} = 'RESIGNATION' and ${employee_experience_processing_time_business_hours} > 48 then true else false end ;;
+    description: "Dimension created for HRX purposes (HRX Performance dashboard). Flag indicates which resignation breached HRX processing time SLA (48h) - weekends excluded."
+  }
+
+
+##################
+#--- MEASURES ---#
+##################
+
+  measure: count {
+    type: count
+    drill_fields: [detail*]
+    link: {label: "Deel actionable - HRX Daily Tasks - detailed list"  url: "{{ offboarding_hrx_performance._link }}&sorts=eor_termination_flows.employee_experience_processing_time_business_hours+desc"}
+    link: {label: "Deel actionable - HRX Daily Tasks - Aged / Expired"  url: "{{ offboarding_hrx_performance_aged._link }}&sorts=eor_termination_flows.days_since_created+desc"}
+  }
+
+  measure: count_resignations {
+    type: count
+    filters: [type: "RESIGNATION"]
+    drill_fields: [detail*]
+  }
+
+  measure: count_terminations {
+    type: count
+    filters: [type: "TERMINATION"]
+    drill_fields: [detail*]
+  }
+
+  measure: holidays_per_ea {
+    type: max
+    sql:
+    case
+        when ${eor_sow.holidays} is not null and ${eor_sow.is_last_amendment} = 'Yes' then ${eor_sow.holidays}
+        when ${eor_sow.holidays} is null then ${eor_country_data.min_holiday}
+    end;;
+  }
+
+
+# HRX SLA measures
+
+  measure: count_termination_general_duration_sla_breached {
+    type: count_distinct
+    group_label: "HRX measures"
+    label: "Count terminations with general SLA breached (10d)"
+    sql: ${termination_id} ;;
+    filters: [is_termination_general_duration_sla_breached: "Yes"]
+    drill_fields: [detail*]
+  }
+
+  measure: count_termination_ex_duration_sla_breached {
+    type: count_distinct
+    group_label: "HRX measures"
+    label: "Count terminations with HRX processing time SLA breached (72h)"
+    sql: ${termination_id} ;;
+    filters: [is_termination_ex_duration_sla_breached: "Yes"]
+    drill_fields: [detail*]
+  }
+
+  measure: count_resignation_general_duration_sla_breached {
+    type: count_distinct
+    group_label: "HRX measures"
+    label: "Count resignations with general SLA breached (5d)"
+    sql: ${termination_id} ;;
+    filters: [is_resignation_general_duration_sla_breached: "Yes"]
+    drill_fields: [detail*]
+  }
+
+  measure: count_resignation_ex_duration_sla_breached {
+    type: count_distinct
+    group_label: "HRX measures"
+    label: "Count resignations with HRX processing time SLA breached (48h)"
+    sql: ${termination_id} ;;
+    filters: [is_resignation_ex_duration_sla_breached: "Yes"]
+    drill_fields: [detail*]
+  }
+
+  measure: pct_termination_general_duration_sla_breached {
+    type: number
+    group_label: "HRX measures"
+    label: "% terminations with general SLA breached (10d)"
+    sql: ${count_termination_general_duration_sla_breached} / nullif(${count_terminations}, 0) ;;
+    drill_fields: [detail*]
+    value_format: "0.0%"
+    description: "Measure created for HRX purposes (HRX Performance dashboard). Percentage of terminations with general SLA breached (10d)."
+  }
+
+  measure: pct_termination_ex_duration_sla_breached {
+    type: number
+    group_label: "HRX measures"
+    label: "% terminations with HRX processing time SLA breached (72h)"
+    sql: ${count_termination_ex_duration_sla_breached} / nullif(${count_terminations}, 0) ;;
+    drill_fields: [detail*]
+    value_format: "0.0%"
+    description: "Measure created for HRX purposes (HRX Performance dashboard). Percentage of terminations with HRX processing time SLA breached (72h)."
+  }
+
+  measure: pct_resignation_general_duration_sla_breached {
+    type: number
+    group_label: "HRX measures"
+    label: "% resignations with general SLA breached (5d)"
+    sql: ${count_resignation_general_duration_sla_breached} / nullif(${count_resignations}, 0) ;;
+    drill_fields: [detail*]
+    value_format: "0.0%"
+    description: "Measure created for HRX purposes (HRX Performance dashboard). Percentage of resignations with general SLA breached (5d)."
+  }
+
+  measure: pct_resignation_ex_duration_sla_breached {
+    type: number
+    group_label: "HRX measures"
+    label: "% resignations with HRX processing time SLA breached (48h)"
+    sql: ${count_resignation_ex_duration_sla_breached} / nullif(${count_resignations}, 0) ;;
+    drill_fields: [detail*]
+    value_format: "0.0%"
+    description: "Measure created for HRX purposes (HRX Performance dashboard). Percentage of resignations with HRX processing time SLA breached (48h)."
+  }
+
+
+#PROCESSING TIME MEASURES - GENERAL
+
+  measure: avg_days_to_unenrollment_confirmed {
+    type: average
+    label: "Avg days to unenrollment is completed."
+    group_label: "Processing times - general"
+    value_format_name: duration_days
+    sql: ${hours_from_request_to_unenrollment_confirmed} / 24 ;;
+    drill_fields: [detail*]
+  }
+
+  measure: median_days_to_unenrollment_confirmed {
+    type: number
+    label: "Median days to unenrollment is completed."
+    group_label: "Processing times - general"
+    value_format_name: duration_days
+    sql: median(${hours_from_request_to_unenrollment_confirmed} / 24) ;;
+    drill_fields: [detail*]
+  }
+
+  measure: median_days_to_unenrollment_confirmed_terminations {
+    type: number
+    label: "Median days to termination (unenrollment) is completed."
+    group_label: "Processing times - general"
+    value_format_name: duration_days
+    sql: median(case when ${type} = 'TERMINATION' then ${hours_from_request_to_unenrollment_confirmed} end / 24) ;;
+    drill_fields: [detail*]
+  }
+
+  measure: median_days_to_unenrollment_confirmed_resignations {
+    type: number
+    label: "Median days to resignation (unenrollment) is completed."
+    group_label: "Processing times - general"
+    value_format_name: duration_days
+    sql: median(case when ${type} = 'RESIGNATION' then ${hours_from_request_to_unenrollment_confirmed} end / 24) ;;
+    drill_fields: [detail*]
+  }
+
+  measure: avg_employee_experience_processing_time_days {
+    type: average
+    label: "AVG days of offboarding processing by HRX team"
+    group_label: "Processing times - general"
+    value_format_name: duration_days
+    sql: ${employee_experience_processing_time_hours} / 24 ;;
+    drill_fields: [detail*]
+  }
+
+  measure: median_employee_experience_processing_time_days {
+    type: number
+    label: "Median days of offboarding processing by HRX team"
+    group_label: "Processing times - general"
+    value_format_name: duration_days
+    sql: median(${employee_experience_processing_time_hours} / 24);;
+    drill_fields: [detail*]
+  }
+
+  measure: avg_employee_experience_processing_time_business_days {
+    type: average
+    label: "Avg business days (excluding weekends) of offboarding processing by HRX team"
+    group_label: "Processing times - general"
+    value_format_name: duration_days
+    sql: ${employee_experience_processing_time_business_hours} / 24 ;;
+    drill_fields: [detail*]
+  }
+
+  measure: median_employee_experience_processing_time_business_days {
+    type: number
+    label: "Median business days (excluding weekends) of offboarding processing by HRX team"
+    group_label: "Processing times - general"
+    value_format_name: duration_days
+    sql: median(${employee_experience_processing_time_business_hours} / 24);;
+    drill_fields: [detail*]
+  }
+
+  measure: median_employee_experience_processing_time_days_terminations {
+    type: number
+    label: "Median days of termination (unenrollment) processing by HRX team"
+    group_label: "Processing times - general"
+    value_format_name: duration_days
+    sql: median(case when ${type} = 'TERMINATION' then ${employee_experience_processing_time_hours} end / 24);;
+    drill_fields: [detail*]
+  }
+
+  measure: median_employee_experience_processing_time_days_resignations {
+    type: number
+    label: "Median days of resignation (unenrollment) processing by HRX team"
+    group_label: "Processing times - general"
+    value_format_name: duration_days
+    sql: median(case when ${type} = 'RESIGNATION' then ${employee_experience_processing_time_hours} end / 24);;
+    drill_fields: [detail*]
+  }
+
+
+#PROCESSING TIME MEASURES - STEPS
+
+  measure: avg_hours_to_complete_step_ex_review {
+    type: average
+    label: "Avg hours to step HRX review is completed"
+    group_label: "Processing times - steps"
+    value_format_name: duration_hours
+    sql: ${TABLE}."EX_REVIEW_HOURS_TO_CONFIRMED" ;;
+    drill_fields: [detail*]
+  }
+
+  measure: avg_hours_to_complete_step_csm_review {
+    type: average
+    label: "Avg hours to step CSM review is completed"
+    group_label: "Processing times - steps"
+    value_format_name: duration_hours
+    sql: ${TABLE}."CSM_REVIEW_HOURS_TO_CONFIRMED" ;;
+    drill_fields: [detail*]
+  }
+
+  measure: avg_hours_to_complete_step_legal_review {
+    type: average
+    label: "Avg hours to step legal review is completed"
+    group_label: "Processing times - steps"
+    value_format_name: duration_hours
+    sql: ${TABLE}."LEGAL_REVIEW_HOURS_TO_CONFIRMED" ;;
+    drill_fields: [detail*]
+  }
+
+  measure: avg_hours_to_complete_step_end_details {
+    type: average
+    label: "Avg hours to step legal review is completed"
+    group_label: "Processing times - steps"
+    value_format_name: duration_hours
+    sql: ${TABLE}."END_DETAILS_HOURS_TO_CONFIRMED" ;;
+    drill_fields: [detail*]
+  }
+
+  measure: avg_hours_to_complete_step_offboarding_payments {
+    type: average
+    label: "Avg hours to step offboarding payments is completed"
+    group_label: "Processing times - steps"
+    value_format_name: duration_hours
+    sql: ${TABLE}."OFFBOARDING_PAYMENTS_HOURS_TO_CONFIRMED" ;;
+    drill_fields: [detail*]
+  }
+
+  measure: avg_hours_to_complete_step_documents {
+    type: average
+    label: "Avg hours to step documents is completed"
+    group_label: "Processing times - steps"
+    value_format_name: duration_hours
+    sql: ${TABLE}."DOCUMENTS_HOURS_TO_CONFIRMED" ;;
+    drill_fields: [detail*]
+  }
+
+  measure: avg_hours_to_complete_step_unenrollment {
+    type: average
+    label: "Avg hours to step unenrollment is completed"
+    group_label: "Processing times - steps"
+    value_format_name: duration_hours
+    sql: ${TABLE}."UNENROLLMENT_HOURS_TO_CONFIRMED" ;;
+    drill_fields: [detail*]
+  }
+
+  measure: avg_hours_to_complete_step_offcycle_invoice {
+    type: average
+    label: "Avg hours to step offcycle invoice is completed"
+    group_label: "Processing times - steps"
+    value_format_name: duration_hours
+    sql: ${TABLE}."OFFCYCLE_INVOICE_HOURS_TO_CONFIRMED" ;;
+    drill_fields: [detail*]
+  }
+
+  measure: avg_hours_to_complete_step_fee_and_adjustments {
+    type: average
+    label: "Avg hours to step fee and adjustments is completed"
+    group_label: "Processing times - steps"
+    value_format_name: duration_hours
+    sql: ${TABLE}."FEE_AND_ADJUSTMENTS_HOURS_TO_CONFIRMED" ;;
+    drill_fields: [detail*]
+  }
+
+  measure: avg_hours_to_complete_step_deposit_refund {
+    type: average
+    label: "Avg hours to step deposit refund is completed"
+    group_label: "Processing times - steps"
+    value_format_name: duration_hours
+    sql: ${TABLE}."DEPOSIT_HOURS_TO_CONFIRMED" ;;
+    drill_fields: [detail*]
+  }
+
+  measure: avg_days_offboarding_processing_time {
+    type: average
+    label: "Avg days of offboarding process - ongoing or completed"
+    group_label: "Processing times - steps"
+    value_format_name: duration_days
+    sql: datediff(hour, ${created_time}, ${deposit_refund_step__confirmed_time}) / 24;;
+    drill_fields: [detail*]
+  }
+
+##########################################################
+#     DUMMY MEASURES - FOR DIFFERENT DRILL DOWN SETS     #
+##########################################################
+
+# Daily Tasks dashboard
+
+  measure: offboarding_hrx_performance {
+    drill_fields: [detail*]
+    hidden:yes
+    sql: 1=1 ;;
+  }
+
+  measure: offboarding_hrx_performance_aged {
+    drill_fields: [detail*, days_since_created, aged_or_expired_category]
+    hidden:yes
+    sql: 1=1 ;;
   }
 
 
@@ -624,52 +1189,9 @@ view: eor_termination_flows {
       off_cycle_step__confirmed_time,
       fee_and_adjustments_step__confirmed_time,
       deposit_refund_step__confirmed_time,
-      days_since_last_termination_update
+      hours_from_request_to_unenrollment_confirmed,
+      employee_experience_processing_time_business_hours
     ]
-  }
-
-
-##################
-#--- MEASURES ---#
-##################
-
-  measure: count {
-    type: count
-    drill_fields: [detail*]
-    link: {label: "Deel actionable - HRX Daily Tasks - detailed list"  url: "{{ offboarding_hrx_performance._link }}&sorts=eor_termination_flows.days_since_last_termination_update+desc"}
-  }
-
-  measure: count_resignations {
-    type: count
-    filters: [type: "RESIGNATION"]
-    drill_fields: [detail*]
-  }
-
-  measure: count_terminations {
-    type: count
-    filters: [type: "TERMINATION"]
-    drill_fields: [detail*]
-  }
-
-  measure: holidays_per_ea {
-    type: max
-    sql:
-    case
-        when ${eor_sow.holidays} is not null and ${eor_sow.is_last_amendment} = 'Yes' then ${eor_sow.holidays}
-        when ${eor_sow.holidays} is null then ${eor_country_data.min_holiday}
-    end;;
-  }
-
-##########################################################
-#     DUMMY MEASURES - FOR DIFFERENT DRILL DOWN SETS     #
-##########################################################
-
-# Daily Tasks dashboard
-
-  measure: offboarding_hrx_performance {
-    drill_fields: [detail*]
-    hidden:yes
-    sql: 1=1 ;;
   }
 
 }

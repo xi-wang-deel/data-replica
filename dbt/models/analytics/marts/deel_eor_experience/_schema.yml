@@ -235,3 +235,125 @@ models:
       - name: current_statuses_array
         description: |
           Array containing current statuses for termination record. Data derived from termination_flow_status table.
+
+      - name: active_termination_step
+        description: |
+          Steps in the termination process are consecutive, so only one at the time is active. This dimensions indicates which step is currently ongoing.
+
+          List of all steps:
+          - Cancelled
+          - Cancelled
+          - Request step
+          - EX review step
+          - CSM review step
+          - Legal review step
+          - Resignation step
+          - End details step
+          - Offboarding payments step
+          - Documents step
+          - Unenrollment step
+          - Off cycle step
+          - Fee and adjustments step
+          - Deposit refund step
+
+      - name: hrx_actionable_step
+        description: |
+          Dimension indicates what's the current actionable step by HRX team. If termination is not currently actionable by HRX team, value would be null.
+
+          List of all HRX actionable steps:
+          - AWAITING_EX_REVIEW
+          - AWAITING_EMPLOYEE_SIGNATURE
+          - CONFIRMED_EMPLOYEE_SIGNED
+          - AWAITING_CLIENT_EMPLOYEE_NOTIFICATION
+          - AWAITING_TERMINATION_DOCS_CONFIRMATION
+          - AWAITING_OFFBOARDING_PAYMENTS_CONFIRMATION
+          - AWAITING_END_DETAILS_CONFIRMATION
+          - AWAITING_UNENROLLMENT_CONFIRMATION
+
+      - name: last_confirmed_step
+        description: |
+          Dimension indicates what's the latest completed termination step.
+
+          List of all steps:
+          - Cancelled
+          - Cancelled
+          - Request step
+          - EX review step
+          - CSM review step
+          - Legal review step
+          - Resignation step
+          - End details step
+          - Offboarding payments step
+          - Documents step
+          - Unenrollment step
+          - Off cycle step
+          - Fee and adjustments step
+          - Deposit refund step
+
+      - name: last_step_confirmed_at
+        description: |
+          Dimension indicates what's the confirmed at timestamp of the latest completed termination step.
+
+      - name: request_hours_to_confirmed
+        description: |
+          Duration in hours between confirmed step (Request) and previous step.
+
+      - name: ex_review_hours_to_confirmed
+        description: |
+          Duration in hours between confirmed step (EX Review) and previous step.
+
+      - name: csm_review_hours_to_confirmed
+        description: |
+          Duration in hours between confirmed step (CSM Review) and previous step.
+
+      - name: legal_review_hours_to_confirmed
+        description: |
+          Duration in hours between confirmed step (Legal Review) and previous step.
+
+      - name: resignation_hours_to_confirmed
+        description: |
+          Duration in hours between confirmed step (Resignation) and previous step.
+
+      - name: end_details_hours_to_confirmed
+        description: |
+          Duration in hours between confirmed step (End Details) and previous step.
+
+      - name: offboarding_payments_hours_to_confirmed
+        description: |
+          Duration in hours between confirmed step (Offboarding Payments) and previous step.
+
+      - name: documents_hours_to_confirmed
+        description: |
+          Duration in hours between confirmed step (Documents) and previous step.
+
+      - name: unenrollment_hours_to_confirmed
+        description: |
+          Duration in hours between confirmed step (Unenrollment) and previous step.
+
+      - name: offcycle_invoice_hours_to_confirmed
+        description: |
+          Duration in hours between confirmed step (Offcycle) and previous step.
+
+      - name: fee_and_adjustments_hours_to_confirmed
+        description: |
+          Duration in hours between confirmed step (Fee and adjustments) and previous step.
+
+      - name: deposit_hours_to_confirmed
+        description: |
+          Duration in hours between confirmed step (Deposit) and previous step.
+
+      - name: hours_from_request_to_unenrollment_confirmed
+        description: |
+          Duration to complete step in hours, calculated as the time from termination created date to unenrollment step confirmed at.
+
+      - name: employee_experience_processing_time_hours
+        description: |
+          Processing time in hours by HRX team. It includes steps: EX review, end details, offboarding payments, doucuments, unenrollment.
+
+      - name: employee_experience_processing_time_business_hours
+        description: |
+          Processing time in business hours by HRX team (excluding weekends). It includes steps: EX review, end details, offboarding payments, doucuments, unenrollment.
+
+      - name: active_step_documents_duration_business_days
+        description: |
+          Processing time in business days (excluding weekends) of Documents step, only when currently active. When completed then null.
