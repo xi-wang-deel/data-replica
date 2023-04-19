@@ -31,8 +31,13 @@ select
     prospects.heap_id,
 
     -- Sources
-    prospects.touchpoint_source,
     prospects.lead_source,
+    prospects.lead_source_details,
+    prospects.touchpoint_source,
+
+    -- Other touchpoint info
+    prospects.touchpoint_category,
+    prospects.days_since_last_touch,
 
     -- Attribution Multipliers
     1.0 * prospects.first_touch_multiplier

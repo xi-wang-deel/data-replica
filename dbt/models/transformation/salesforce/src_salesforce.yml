@@ -17,6 +17,7 @@ sources:
       - name: opportunity_contact_role
       - name: opportunity_line_items
       - name: campaign_member
+      - name: campaigns
 
     freshness:
       warn_after: {count: 24, period: hour}

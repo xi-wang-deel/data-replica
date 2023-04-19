@@ -9,12 +9,20 @@ with prospects as (
     select * from {{ ref('salesforce_prospects') }}
 ),
 
+sf_campaigns as (
+    select * from {{ ref('stg_salesforce_deel__campaigns') }}
+),
+
 sf_touches as (
-    select * from {{ ref('stg_salesforce_deel__campaign_members') }}
+    select *
+    from {{ ref('stg_salesforce_deel__campaign_members') }}
+    where created_at >= '2023-01-01'
 ),
 
 heap_sessions as (
-    select * from {{ ref('base_sessions') }}
+    select *
+    from {{ ref('base_sessions') }}
+    where heap_session_time >= '2023-01-01'
 ),
 
 heap_touchpoints as (
@@ -23,20 +31,25 @@ heap_touchpoints as (
         prospects.prospect_id,
         prospects.contact_id,
         'heap' as touchpoint_source,
+        null as campaign_type,
         heap_sessions.heap_session_time as touched_at
     from prospects
-            join heap_sessions on prospects.heap_id = heap_sessions.heap_user_id
-    where datediff('days', heap_sessions.heap_session_time, prospects.prospect_created_at) < 365
+            join heap_sessions
+                on prospects.heap_id = heap_sessions.heap_user_id
 ),
 
 campaign_touchpoints as (
     select
-        surrogate_campaign_id,
-        prospect_id,
-        contact_id,
+        sf_touches.surrogate_campaign_id,
+        sf_touches.prospect_id,
+        sf_touches.contact_id,
         'salesforce' as touchpoint_source,
-        created_at as touched_at
+        sf_campaigns.campaign_type,
+        sf_touches.created_at as touched_at
     from sf_touches
+        join sf_campaigns
+            on sf_touches.campaign_id = sf_campaigns.campaign_id
+    where sf_campaigns.campaign_type != 'Operational'
 ),
 
 unioned as (
@@ -51,5 +64,8 @@ select
                                 'touchpoint_source',
                                 'touched_at']
                                 ) }} as touchpoint_id,
-    *
+    *,
+    datediff('days',
+         lag(touched_at) over (partition by prospect_id order by touched_at),
+         touched_at) as days_since_last_touch
 from unioned

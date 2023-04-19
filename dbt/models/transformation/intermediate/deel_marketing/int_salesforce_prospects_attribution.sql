@@ -13,6 +13,7 @@ prospects as (
         prospect_id,
         heap_id,
         lead_source,
+        lead_source_details,
         prospect_created_at,
         marketing_qualified_at,
         sales_working_at,
@@ -32,6 +33,7 @@ touchpoints_prospects as (
         {{ dbt_utils.star(ref('int_attribution_touchpoints')) }},
         prospects.heap_id,
         prospects.lead_source,
+        prospects.lead_source_details,
         prospects.marketing_qualified,
         prospects.demo_booked,
         prospects.sales_working,
@@ -42,9 +44,11 @@ touchpoints_prospects as (
     from touchpoints
         left join prospects
             using (prospect_id)
-    where touchpoints.touched_at between '2023-01-01 00:00:00' and coalesce(prospects.marketing_qualified_at,
-                                                                            prospects.sales_working_at,
-                                                                            current_timestamp)
+    where
+        touchpoints.touched_at > dateadd('days', 90, prospects.prospect_created_at)
+        and touchpoints.touched_at < coalesce(prospects.marketing_qualified_at,
+                                              prospects.sales_working_at,
+                                              current_timestamp)
 ),
 
 with_rank as (
@@ -52,8 +56,27 @@ with_rank as (
         *,
         row_number() over (partition by prospect_id order by touched_at) as event_rank_asc,
         row_number() over (partition by prospect_id order by touched_at desc) as event_rank_desc,
+        count(campaign_type) over (partition by prospect_id
+                                   order by touched_at
+                                   rows between unbounded preceding and current row) as conversion_rank,
         count(surrogate_campaign_id) over (partition by prospect_id) as num_touches
     from touchpoints_prospects
+),
+
+with_categories as (
+    select
+        *,
+        case
+            when num_touches = 1 and touchpoint_source = 'heap' then 'Only Touch - Heap'
+            when num_touches = 1 and touchpoint_source = 'salesforce' then 'Only Touch - SF'
+            when event_rank_asc = 1 then 'Awareness'
+            when campaign_type = 'Demo Signup / Trial' then 'Acquisition Touch'
+            when campaign_type is not null then 'Consideration Touch'
+            when days_since_last_touch >= 7 then 'Reactivation'
+            when conversion_rank > 0 then 'Consideration Session'
+            else 'Engagement Session'
+        end as touchpoint_category
+    from with_rank
 ),
 
 with_attribution as (
@@ -65,9 +88,9 @@ with_attribution as (
             when event_rank_asc = 1 or event_rank_desc = 1 then 0.5
             else 0.0
         end as fifty_fifty_multiplier,
-        1.0 * event_rank_desc / sum(event_rank_desc) over (partition by prospect_id) as position_decay_multiplier,
+        1.0 * event_rank_desc / sum(event_rank_asc) over (partition by prospect_id) as position_decay_multiplier,
         1.0 / nullif(num_touches, 0) as even_touch_multiplier
-    from with_rank
+    from with_categories
 )
 
 select
@@ -79,7 +102,12 @@ select
 
     -- Sources
     lead_source,
+    lead_source_details,
     touchpoint_source,
+
+    -- Other touchpoint info
+    touchpoint_category,
+    days_since_last_touch,
 
     -- Attribution multipliers
     first_touch_multiplier,
