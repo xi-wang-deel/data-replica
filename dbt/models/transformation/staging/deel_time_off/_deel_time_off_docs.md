@@ -1,29 +1,36 @@
 {% docs deel_time_off_events__time_off_event_id %}
-Event table id
+Event table primary key
 {% enddocs %}
 
 {% docs deel_time_off_events__time_off_id %}
+FK to "time_offs", the owner of this event
 {% enddocs %}
 
 {% docs deel_time_off_events__profile_id %}
+'FK to "Profile", the one which this event refers to
 {% enddocs %}
 
 {% docs deel_time_off_events__policy_id %}
+FK to "Policy", the one whose balance is affected by this event
 {% enddocs %}
 
 {% docs deel_time_off_events__uid %}
 {% enddocs %}
 
 {% docs deel_time_off_events__type %}
+Event type that determines how this event impacts the policy balance
 {% enddocs %}
 
 {% docs deel_time_off_events__description %}
+Description of event detail
 {% enddocs %}
 
 {% docs deel_time_off_events__tracking_period %}
+First day of the tracking cycle
 {% enddocs %}
 
 {% docs deel_time_off_events__amount %}
+The amount of tracking units this event impacts the policy balance
 {% enddocs %}
 
 {% docs deel_time_off_events__event_date %}
@@ -33,12 +40,15 @@ Event table id
 {% enddocs %}
 
 {% docs deel_time_off_events__accrual_date %}
+The date the accrual happened
 {% enddocs %}
 
 {% docs deel_time_off_events__created_at %}
+Creation date for event
 {% enddocs %}
 
 {% docs deel_time_off_events__updated_at %}
+Last updated at for event
 {% enddocs %}
 
 
@@ -46,21 +56,25 @@ Event table id
 {% enddocs %}
 
 {% docs deel_time_off_profiles__hris_profile_id %}
+FK to public."HrisProfile".oid
 {% enddocs %}
 
 {% docs deel_time_off_profiles__client_profile_id %}
 {% enddocs %}
 
 {% docs deel_time_off_profiles__organization_id %}
+FK to public.Organizations.id
 {% enddocs %}
 
 {% docs deel_time_off_profiles__uid %}
 {% enddocs %}
 
 {% docs deel_time_off_profiles__country %}
+FK to common.countries
 {% enddocs %}
 
 {% docs deel_time_off_profiles__end_date %}
+employment ending date
 {% enddocs %}
 
 {% docs deel_time_off_profiles__created_at %}
@@ -74,6 +88,7 @@ Event table id
 {% enddocs %}
 
 {% docs deel_time_off_policies__origin_policy_id %}
+FK to the origin policy which provided the default values to this one
 {% enddocs %}
 
 {% docs deel_time_off_policies__policy_type_id %}
@@ -107,6 +122,7 @@ Event table id
 {% enddocs %}
 
 {% docs deel_time_off_policies__entitlement_unit %}
+unit of the entitlement
 {% enddocs %}
 
 {% docs deel_time_off_policies__entitlement_start_unit %}
@@ -125,6 +141,7 @@ Event table id
 {% enddocs %}
 
 {% docs deel_time_off_policies__entitlement_unit_amount %}
+amount of units of the entitlement
 {% enddocs %}
 
 {% docs deel_time_off_policies__entitlement_start_unit_amount %}
@@ -152,6 +169,7 @@ Event table id
 {% enddocs %}
 
 {% docs deel_time_off_policies__enable_bank_holidays %}
+Flag for toggling bank holidays deduction from time-off usage. When enabled any bank holiday in the time-off range will subtract the usage amount
 {% enddocs %}
 
 {% docs deel_time_off_policies__zero_out_negative_balances_on_rollover %}
@@ -161,6 +179,7 @@ Event table id
 {% enddocs %}
 
 {% docs deel_time_off_policies__tracking_start_date %}
+starting date of tracking periods when tracking_cadence is TrackingCadence.FIXED_DAY
 {% enddocs %}
 
 {% docs deel_time_off_policies__created_at %}
@@ -172,9 +191,11 @@ Event table id
 
 
 {% docs deel_time_off_types__id %}
+Primary key for table
 {% enddocs %}
 
 {% docs deel_time_off_types__policy_id %}
+FK to "policies", the owner of this time-off type
 {% enddocs %}
 
 {% docs deel_time_off_types__uid %}
@@ -196,6 +217,7 @@ Event table id
 {% enddocs %}
 
 {% docs deel_time_off_types__require_attachment %}
+Flag for toggling required attachments on time off type
 {% enddocs %}
 
 {% docs deel_time_off_types__created_at %}
@@ -209,6 +231,7 @@ Event table id
 {% enddocs %}
 
 {% docs deel_time_off_approval_rules__time_off_type_id %}
+FK to "time-off-types", the owner of this approval rule
 {% enddocs %}
 
 {% docs deel_time_off_approval_rules__uid %}
