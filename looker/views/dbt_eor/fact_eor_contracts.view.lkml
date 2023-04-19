@@ -367,6 +367,19 @@ view: fact_eor_contracts {
       ;;
   }
 
+  dimension: is_insurer_list_3_months {
+    type: yesno
+    group_label: "EOR Insurer fields"
+    sql:  (${contract.status} in ('in_progress', 'processing_payment')
+          or (${contract.status} in ('completed', 'cancelled', 'user_cancelled')
+            and ${eor_end_date_date} >= current_date() - interval '3 month'))
+          and ${contract.client_signed_raw} is not null
+          and ${contract.contractor_signed_raw} is not null
+          and ${employee_contract.client_signed_raw} is not null
+          and ${employee_contract.contractor_signed_raw} is not null
+      ;;
+  }
+
   dimension: is_insurer_full_file {
     type: yesno
     group_label: "EOR Insurer fields"
