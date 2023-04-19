@@ -34,10 +34,10 @@ with final as (
             on p.id = e.profile_id
         left join {{ ref('stg_deel_public__hris_profiles') }} as hp
             on hp.oid = p.hris_profile_id
-        left join {{ ref('base_profile')}} as bp
+        left join {{ ref('base_profile') }} as bp
             on bp.user_id = hp.user_id
             and bp.profile_type != 'client'
-            and is_employee = true
+            and bp.is_employee = true
         left join {{ ref('stg_deel_time_off__policies') }} as ps
             on ps.policy_id = e.policy_id
 )
