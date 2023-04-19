@@ -15,6 +15,7 @@ with final as (
         e.time_off_event_id,
         e.time_off_id,
         e.policy_id,
+        coalesce(p.hris_profile_id, p.client_profile_id) as profile_id,
         p.client_profile_id,
         p.hris_profile_id,
         p.organization_id,
