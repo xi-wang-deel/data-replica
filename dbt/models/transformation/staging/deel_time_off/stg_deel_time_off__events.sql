@@ -21,7 +21,7 @@ with final as (
         tracking_period,
 
         -- Numerics
-        amount as hours_time_off,
+        amount as time_off_amount,
 
         -- Dates
         event_date,

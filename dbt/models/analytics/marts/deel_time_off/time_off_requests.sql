@@ -15,14 +15,14 @@ with final as (
         e.time_off_event_id,
         e.time_off_id,
         e.policy_id,
-        coalesce(p.hris_profile_id, p.client_profile_id) as profile_id,
+        coalesce(bp.profile_id, p.client_profile_id) as profile_id,
         p.organization_id,
         coalesce(p.client_profile_id is not null, false) as is_client_profile,
         coalesce(p.hris_profile_id is not null, false) as is_hris_profile,
         e.type,
         e.description,
         e.tracking_period,
-        e.hours_time_off,
+        e.time_off_amount,
         e.event_date,
         e.expiration_date,
         e.accrual_date,
@@ -32,6 +32,12 @@ with final as (
         {{ ref('stg_deel_time_off__events') }} as e
         left join {{ ref('stg_deel_time_off__profiles') }} as p
             on p.id = e.profile_id
+        left join {{ ref('stg_deel_public_hris_profiles') }} as hp
+            on hp.oid = p.hris_profile_id
+        left join {{ ref('base_profiles')}} as bp
+            on bp.user_id = hp.user_id
+        left join {{ ref('stg_deel_time_off__policies') }} as ps
+            on ps.policy_id = e.policy_id
 )
 
 select *

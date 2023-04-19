@@ -1,3 +1,5 @@
+-- stg_deel_public_hris_profiles.sql
+
 {{
   config(
     materialized = 'view',
