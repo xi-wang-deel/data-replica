@@ -30,6 +30,8 @@ select
     wn.ops_review_status,
     wn.notes,
     wn.rfi_type,
+    wn.payment_status,
+    wn.payment_type,
 
     -- Numerics
 
