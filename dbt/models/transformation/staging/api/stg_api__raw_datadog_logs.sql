@@ -1,8 +1,10 @@
 {{
   config(
-    materialized = 'view',
+    materialized = 'incremental',
     schema = 'api',
-    tags = ['hourly']
+    tags = ['hourly'],
+    unique_key = "request_id",
+    on_schema_change = "sync_all_columns",
   )
 }}
 
@@ -12,6 +14,9 @@ with clean_logs as (
         parse_json(replace(response, ': None', ': null')) as response,
         created_on
     from {{ source('api','raw_datadog_logs') }}
+    {% if is_incremental() %}
+    where created_on > (select max(record_synced_on) from {{ this }})
+    {% endif %}
 ),
 
 final as (
@@ -65,7 +70,8 @@ final as (
 
         -- Timestamps
         request['reqHeaders']['x-request-utc']::timestamp as requested_at,
-        response['resHeaders']['x-response-utc']::timestamp as response_at
+        response['resHeaders']['x-response-utc']::timestamp as response_at,
+        created_on as record_synced_on
 
     from clean_logs
     qualify row_number() over (partition by request_id order by created_on desc) = 1
