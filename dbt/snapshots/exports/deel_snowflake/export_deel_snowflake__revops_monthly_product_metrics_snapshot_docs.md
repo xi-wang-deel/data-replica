@@ -34,6 +34,30 @@ Total number of contracts, signed by both the client and contractor/employee, in
 Total number of contracts with paid/issued invoices in a given month paid by the client (minimum at processing stage).
 {% enddocs %}
 
-{% docs revops_monthly_product_metrics__revenue_usd %}
+{% docs revops_monthly_product_metrics__total_revenue_usd %}
 Revenue from the organization on this revenue category and this period.
+{% enddocs %}
+
+{% docs revops_monthly_product_metrics__account_owner_id %}
+First account owner/Account owner of the creation of the account.
+{% enddocs %}
+
+{% docs revops_monthly_product_metrics__partnership_manager_id %}
+First Partnership/Alliance Manager of that account.
+{% enddocs %}
+
+{% docs revops_monthly_product_metrics__new_revenue_usd %}
+Revenue coming from accounts that are generating revenue for their first month.
+{% enddocs %}
+
+{% docs revops_monthly_product_metrics__renewing_revenue_usd %}
+Revenue coming from accounts that generated revenue in previous months.
+{% enddocs %}
+
+{% docs revops_monthly_product_metrics__parent_external_id %}
+Product Code_SFDC Account ID.
+{% enddocs %}
+
+{% docs revops_monthly_product_metrics__child_external_id %}
+YYYY-MM_Product Code_SFDC Account ID.
 {% enddocs %}

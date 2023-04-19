@@ -58,9 +58,35 @@ models:
         description: |
           {{ doc("revops_monthly_product_metrics__total_payable_contracts") }}
 
-      - name: revenue_usd
+      - name: total_revenue_usd
         description: |
-          {{ doc("revops_monthly_product_metrics__revenue_usd") }}
+          {{ doc("revops_monthly_product_metrics__total_revenue_usd") }}
+
+      - name: account_owner_id
+        description: |
+          {{ doc("revops_monthly_product_metrics__account_owner_id") }}
+
+      - name: partnership_manager_id
+        description: |
+          {{ doc("revops_monthly_product_metrics__partnership_manager_id") }}
+
+      - name: new_revenue_usd
+        description: |
+          {{ doc("revops_monthly_product_metrics__new_revenue_usd") }}
+
+      - name: renewing_revenue
+        description: |
+          {{ doc("revops_monthly_product_metrics__renewing_revenue_usd") }}
+        tests:
+          - warn_if_value_has_negatives
+
+      - name: parent_external_id
+        description: |
+          {{ doc("revops_monthly_product_metrics__parent_external_id") }}
+
+      - name: child_external_id
+        description: |
+          {{ doc("revops_monthly_product_metrics__child_external_id") }}
 
 exposures:
 

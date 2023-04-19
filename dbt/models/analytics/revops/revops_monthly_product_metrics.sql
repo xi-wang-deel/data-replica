@@ -10,6 +10,7 @@ with fact_org as (--dimensions and measures of active contracts, payable contrac
     select
         date::date as analysed_month,
         organization_id,
+        account_owner_id,
     --active contracts
     --fact_org_activity prints more than one line per month in some cases where one will be 0 and other the real contract number
         sum(distinct total_eor_contracts_active) as total_eor_contracts_active,
@@ -26,9 +27,10 @@ with fact_org as (--dimensions and measures of active contracts, payable contrac
         sum(contractor_revenue) as contractor_revenue,
         sum(shield_revenue) as shield_revenue,
         sum(premium_revenue) as premium_revenue
-    from {{ ref('fact_organization_activity') }}
+    from 
+        {{ ref('fact_organization_activity') }}
     where analysed_month < date_trunc('month', current_date())
-    group by 1, 2
+    group by 1, 2, 3
 ),
 
 premium_payables as (
@@ -67,112 +69,193 @@ fact_client_premium as (--on fact_org_activity, we don't have contract info for 
     group by 1, 2
 ),
 
-base as (--joining all products together
+new_revenues as (
+    select
+    date_trunc('month', r.revenue_date) as analysed_month,
+        r.organization_id,
+        case
+            when rs.revenue_category = 'EOR' then 'EOR'
+            when rs.revenue_category = 'Contractor fees' then 'IC'
+            when rs.revenue_category = 'Deel shield' then 'Shield'
+            when rs.revenue_category = 'Premium' then 'Deel Premium'
+        end as revenue_category,
+        sum(r.revenue_in_usd) as new_revenue
+    from {{ ref('fact_revenues') }} as r --analytics.dbt_revenue.fact_revenues r
+        left join {{ ref('dim_revenue_stream') }} as rs
+        on r.revenue_stream_id = rs.revenue_stream_id
+    where
+        r.is_new_contract = true
+        and rs.revenue_category in ('EOR', 'Contractor fees', 'Deel shield', 'Premium')
+    group by 1, 2, 3
+),
+
+historic_partnership_manager as (
+    select
+        date_trunc('month', aoh.date) as analysed_month,
+        asa.partner_ref_code,
+        max(u.user_id) as partnership_manager_id
+    from
+        {{ ref('sf_account_owner_history') }} as aoh
+        left join {{ ref('active_salesforce_accounts') }} as asa
+            on aoh.account_id = asa.account_id
+        left join {{ ref('active_salesforce_users') }} as u
+            on aoh.owner_id = u.user_id
+            and u.department = 'Partnerships'
+    where
+        asa.account_type = 'Partner'
+        and asa.partner_ref_code is not null
+    group by 1,2
+),
+
+union_categories as (--joining all products together
     --to have all products where one line will be one month, org and product, we are using union all by revenue category
     --using the respective fields from the respective CTEs we built above
     select
         fr.analysed_month,
         fr.organization_id,
+        fr.account_owner_id,
         'EOR' as revenue_category,
         ifnull(fcp.new_eor_contracts, 0) as new_active_contracts,
         ifnull(fr.total_eor_contracts_active, 0) as total_active_contracts,
         total_active_contracts - new_active_contracts as renewing_active_contracts,
         ifnull(fr.total_eor_contracts_payable, 0) as total_payable_contracts,
-        ifnull(fr.eor_revenue, 0) as revenue_usd
+        ifnull(fr.eor_revenue, 0) as total_revenue_usd,
+        ifnull(nr.new_revenue, 0) as new_revenue_usd
+
     from
         fact_org as fr
         left join fact_client_premium as fcp
             on fcp.analysed_month = fr.analysed_month
             and fcp.organization_id = fr.organization_id
+        left join new_revenues as nr
+            on nr.analysed_month = fr.analysed_month
+            and nr.organization_id = fr.organization_id
+            and nr.revenue_category = 'EOR'
 
     union all
 
     select
         fr.analysed_month,
         fr.organization_id,
+        fr.account_owner_id,
         'IC' as revenue_category,
         ifnull(fcp.new_ic_contracts, 0) as new_active_contracts,
         ifnull(fr.contractor_contracts_active, 0) as total_active_contracts,
         total_active_contracts - new_active_contracts as renewing_active_contracts,
         ifnull(fr.contractor_contracts_payable, 0) as total_payable_contracts,
-        ifnull(fr.contractor_revenue, 0) as revenue_usd
+        ifnull(fr.contractor_revenue, 0) as total_revenue_usd,
+        ifnull(nr.new_revenue, 0) as new_revenue_usd
     from
         fact_org as fr
         left join fact_client_premium as fcp
             on fcp.analysed_month = fr.analysed_month
             and fcp.organization_id = fr.organization_id
+        left join new_revenues as nr
+            on nr.analysed_month = fr.analysed_month
+            and nr.organization_id = fr.organization_id
+            and nr.revenue_category = 'IC'
 
     union all
 
     select
         fr.analysed_month,
         fr.organization_id,
+        fr.account_owner_id,
         'Shield' as revenue_category,
         ifnull(fcp.new_shield_contracts, 0) as new_active_contracts,
         ifnull(fr.shield_contracts_active, 0) as total_active_contracts,
         total_active_contracts - new_active_contracts as renewing_active_contracts,
         ifnull(fr.shield_contracts_payable, 0) as total_payable_contracts,
-        ifnull(fr.shield_revenue, 0) as revenue_usd
+        ifnull(fr.shield_revenue, 0) as total_revenue_usd,
+        ifnull(nr.new_revenue, 0) as new_revenue_usd
     from
         fact_org as fr
         left join fact_client_premium as fcp
             on fcp.analysed_month = fr.analysed_month
             and fcp.organization_id = fr.organization_id
+        left join new_revenues as nr
+            on nr.analysed_month = fr.analysed_month
+            and nr.organization_id = fr.organization_id
+            and nr.revenue_category = 'Shield'
 
     union all
 
     select
         fr.analysed_month,
         fr.organization_id,
-        'Premium' as revenue_category,
+        fr.account_owner_id,
+        'Deel Premium' as revenue_category,
         ifnull(fcp.new_premium_contracts, 0) as new_active_contracts,
         ifnull(fcp.active_premium_contracts, 0) as total_active_contracts,
         total_active_contracts - new_active_contracts as renewing_active_contracts,
         ifnull(fcp.payable_premium_contracts, 0) as total_payable_contracts,
-        ifnull(fr.premium_revenue, 0) as revenue_usd
+        ifnull(fr.premium_revenue, 0) as total_revenue_usd,
+        ifnull(nr.new_revenue, 0) as new_revenue_usd
     from
         fact_org as fr
         left join fact_client_premium as fcp
             on fcp.analysed_month = fr.analysed_month
             and fcp.organization_id = fr.organization_id
+        left join new_revenues as nr
+            on nr.analysed_month = fr.analysed_month
+            and nr.organization_id = fr.organization_id
+            and nr.revenue_category = 'Deel Premium'
 
     union all
 
     select --for all products, we are summing all above
         fr.analysed_month,
         fr.organization_id,
+        fr.account_owner_id,
         'All Categories' as revenue_category,
         ifnull(fcp.new_premium_contracts, 0) + ifnull(fcp.new_shield_contracts, 0) + ifnull(fcp.new_ic_contracts, 0) + ifnull(fcp.new_eor_contracts, 0) as new_active_contracts,
         ifnull(fcp.active_premium_contracts, 0) + ifnull(fr.shield_contracts_active, 0) + ifnull(fr.contractor_contracts_active, 0) + ifnull(fr.total_eor_contracts_active, 0) as total_active_contracts,
         total_active_contracts - new_active_contracts as renewing_active_contracts,
         ifnull(fcp.payable_premium_contracts,0) + ifnull(fr.shield_contracts_payable,0) + ifnull(fr.contractor_contracts_payable,0) + ifnull(fr.total_eor_contracts_payable,0) as total_payable_contracts,
-        ifnull(fr.premium_revenue, 0) + ifnull(fr.shield_revenue, 0) + ifnull(fr.contractor_revenue, 0) + ifnull(fr.eor_revenue, 0) as revenue_usd
+        ifnull(fr.premium_revenue, 0) + ifnull(fr.shield_revenue, 0) + ifnull(fr.contractor_revenue, 0) + ifnull(fr.eor_revenue, 0) as total_revenue_usd,
+        sum(ifnull(nr.new_revenue, 0)) as new_revenue_usd
+
     from
         fact_org as fr
         left join fact_client_premium as fcp
             on fcp.analysed_month = fr.analysed_month
             and fcp.organization_id = fr.organization_id
+        left join new_revenues as nr
+            on nr.analysed_month = fr.analysed_month
+            and nr.organization_id = fr.organization_id
+    group by 1, 2, 3, 4, 5, 6, 7, 8, 9
 ),
 
 final as (
     select distinct
-        {{ dbt_utils.surrogate_key(['b.analysed_month','b.organization_id', 'b.revenue_category']) }} as revops_monthly_product_metrics_id,
-        b.analysed_month,
-        b.organization_id,
+        {{ dbt_utils.surrogate_key(['uc.analysed_month','uc.organization_id', 'uc.revenue_category']) }} as revops_monthly_product_metrics_id,
+        uc.analysed_month,
+        uc.organization_id,
         do.account_id,
-        b.revenue_category,
-        b.new_active_contracts,
-        b.total_active_contracts,
-        b.renewing_active_contracts,
-        b.total_payable_contracts,
-        b.revenue_usd
+        uc.account_owner_id,
+        hpm.partnership_manager_id,
+        uc.revenue_category,
+        uc.new_active_contracts,
+        uc.total_active_contracts,
+        uc.renewing_active_contracts,
+        uc.total_payable_contracts,
+        uc.total_revenue_usd,
+        uc.new_revenue_usd,
+        round(uc.total_revenue_usd - uc.new_revenue_usd, 2) as renewing_revenue,
+        concat(uc.revenue_category, '_', do.account_id) as parent_external_id,
+        concat(to_char(uc.analysed_month, 'YYYY-MM'), '_', uc.revenue_category, '_', do.account_id) as child_external_id
     from
-        base as b
+        union_categories as uc
         --joining dim_organizations to add the account_id
         left join {{ ref('dim_organization') }} as do
-            on do.organization_id = b.organization_id
+            on do.organization_id = uc.organization_id
+        left join {{ ref('active_salesforce_accounts') }} as asa
+            on do.account_id = asa.account_id
+        left join historic_partnership_manager as hpm
+            on asa.partner_ref_code = hpm.partner_ref_code
+            and uc.analysed_month = hpm.analysed_month
+    where uc.organization_id is not null
 )
 
-select *
-from final
-where organization_id is not null
+    select * from final
+
