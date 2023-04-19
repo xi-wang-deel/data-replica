@@ -64,6 +64,12 @@ view: dim_user {
     sql: ${TABLE}."OTHER_SOURCE_INPUT" ;;
   }
 
+  dimension: totp_secret {
+    description: "This field is populated when the user has set up a 2MFA password."
+    type: string
+    sql: ${TABLE}."TOTP_SECRET" ;;
+  }
+
   dimension_group: updated {
     type: time
     timeframes: [
@@ -103,6 +109,20 @@ view: dim_user {
 
   measure: count {
     type: count
+    drill_fields: []
+  }
+
+  measure: users_with_2mfa_enabled {
+    type: count_distinct
+    sql: case when ${totp_secret} is not null then ${user_id} end ;;
+    drill_fields: []
+  }
+
+  measure: users_with_2mfa_enabled_ratio {
+    type: number
+    label: "2MFA enabled users over Total users"
+    value_format: "0.0%"
+    sql: ${users_with_2mfa_enabled} / ${count} ;;
     drill_fields: []
   }
 

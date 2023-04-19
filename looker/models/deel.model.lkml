@@ -1027,6 +1027,10 @@ explore: fact_dbt_model_executions {
   hidden: yes
 }
 
+explore: dim_user {
+  label: "Deel Users"
+}
+
 # VALUE FORMATS
 
 named_value_format: currency_value_format {

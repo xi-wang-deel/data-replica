@@ -103,6 +103,11 @@ view: dim_organization_profiles {
     sql: ${organization_id} ;;
   }
 
+  measure: count_profiles {
+    type: count_distinct
+    sql: ${profile_id} ;;
+  }
+
   measure: managers_per_organization {
     type: number
     value_format: "0.00"
