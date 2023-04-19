@@ -18,3 +18,20 @@ from
 {% if is_incremental() %}
     where org._fivetran_synced > (select max(updated_at) from {{ this }})
 {% endif %}
+
+union all
+
+select distinct
+    org.id as test_org_id,
+    org.name as test_org_name,
+    'Organization ID' as source,
+    a._fivetran_synced as updated_at
+from
+    {{ source('google_sheets', 'test_ids_on_production') }} a
+    join {{ source('deel_public', 'organizations') }} org
+        on a.id::number = org.id
+where
+    a.table_name = 'organization'
+{% if is_incremental() %}
+    and a._fivetran_synced > (select max(updated_at) from {{ this }})
+{% endif %}
