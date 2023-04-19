@@ -3,7 +3,7 @@
 {{
   config(
     materialized = 'table',
-    unique_key = '',
+    unique_key = 'time_off_event_id',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'deel_time_off',
     tags = ['hourly']
@@ -16,13 +16,13 @@ with final as (
         e.time_off_id,
         e.policy_id,
         coalesce(p.hris_profile_id, p.client_profile_id) as profile_id,
-        p.client_profile_id,
-        p.hris_profile_id,
         p.organization_id,
+        coalesce(p.client_profile_id is not null, false) as is_client_profile,
+        coalesce(p.hris_profile_id is not null, false) as is_hris_profile,
         e.type,
         e.description,
         e.tracking_period,
-        e.amount,
+        e.hours_time_off,
         e.event_date,
         e.expiration_date,
         e.accrual_date,
