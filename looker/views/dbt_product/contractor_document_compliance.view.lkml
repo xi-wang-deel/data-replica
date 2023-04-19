@@ -19,6 +19,10 @@ view: contractor_document_compliance {
     type: number
     primary_key: yes
     sql: ${TABLE}."CONTRACTOR_PROFILE_ID" ;;
+    link: {
+      label: "Admin Profile"
+      url: "https://admin.deel.network/users/{{ value }}"
+    }
   }
 
   dimension: count_documents_uploaded {
@@ -108,6 +112,7 @@ view: contractor_document_compliance {
     sql: CAST(${TABLE}."ONBOARDING_COMPLETED_DATETIME" AS TIMESTAMP_NTZ) ;;
   }
 
+
 ############## MEASURES ############################
 
   measure: count {
@@ -121,10 +126,14 @@ view: contractor_document_compliance {
     drill_fields: [contractor_document_drill*]
   }
 
+  measure: count_incomplete_by_first_withdrawal {
+    type: count
+    filters: [has_met_requirements_before_first_withdrawal: "FALSE"]
+    drill_fields: [contractor_document_drill*]
+  }
 
   ############## SETS ############################
   set: contractor_document_drill {
     fields: [contractor_profile_id, contractor_created_date, country, count_requirements, count_documents_uploaded]
   }
-
 }

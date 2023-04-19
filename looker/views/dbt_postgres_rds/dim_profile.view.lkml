@@ -523,6 +523,7 @@ view: dim_profile {
     sql: CAST(${TABLE}."ARCHIVED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
+
   ############
   #---SETS---#
   ############

@@ -13,7 +13,7 @@ view: contractor_document_requirements_and_uploads {
       quarter,
       year
     ]
-    sql: ${TABLE}.CAST(${TABLE}."APPROVED_AT" AS TIMESTAMP_NTZ) ;;
+    sql: CAST(${TABLE}."APPROVED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
   dimension: company_type {
@@ -43,7 +43,7 @@ view: contractor_document_requirements_and_uploads {
       quarter,
       year
     ]
-    sql: ${TABLE}.CAST(${TABLE}."CREATED_AT" AS TIMESTAMP_NTZ) ;;
+    sql: CAST(${TABLE}."CREATED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
   dimension: description {
@@ -84,6 +84,10 @@ view: contractor_document_requirements_and_uploads {
   dimension: profile_id {
     type: number
     sql: ${TABLE}."PROFILE_ID" ;;
+    link: {
+      label: "Admin Profile"
+      url: "https://admin.deel.network/users/{{ value }}"
+    }
   }
 
   dimension: status {
@@ -107,13 +111,19 @@ view: contractor_document_requirements_and_uploads {
     sql: ${TABLE}."UNIQUE_KEY" ;;
   }
 
+
   measure: count {
     type: count
-    drill_fields: [file_name]
+    drill_fields: [detail_drill_set*]
   }
 
   measure: number_of_distinct_contractors {
     type: count_distinct
     sql: ${profile_id} ;;
+    drill_fields: [detail_drill_set*]
+  }
+
+set: detail_drill_set {
+  fields: [profile_id, contract_requirement_id, type, status, title, description, has_file_upload, file_name, created_date, approved_date]
   }
 }

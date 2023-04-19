@@ -753,10 +753,14 @@ explore: contractor_document_compliance {
     relationship: many_to_one
     sql_on: ${contractor_document_compliance.country} = ${dim_country.alpha_2} ;;
   }
+
+  join: dim_profile {
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${contractor_document_compliance.contractor_profile_id} = ${dim_profile.profile_id} ;;
+  }
 }
 
 explore: new_roles_per_organization{
   description: "This explore shows if an organization is using a new role from the new feature that Platform Team created. Its a custom data mart for an OKR for Q2.2023"
 }
-
-
