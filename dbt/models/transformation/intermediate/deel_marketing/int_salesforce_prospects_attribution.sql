@@ -45,7 +45,7 @@ touchpoints_prospects as (
         left join prospects
             using (prospect_id)
     where
-        touchpoints.touched_at > dateadd('days', 90, prospects.prospect_created_at)
+        touchpoints.touched_at > dateadd('days', -90, prospects.prospect_created_at)
         and touchpoints.touched_at < coalesce(prospects.marketing_qualified_at,
                                               prospects.sales_working_at,
                                               current_timestamp)
@@ -70,7 +70,7 @@ with_categories as (
             when num_touches = 1 and touchpoint_source = 'heap' then 'Only Touch - Heap'
             when num_touches = 1 and touchpoint_source = 'salesforce' then 'Only Touch - SF'
             when event_rank_asc = 1 then 'Awareness'
-            when campaign_type = 'Demo Signup / Trial' then 'Acquisition Touch'
+            when campaign_type = 'Demo Signup / Trial' then 'Conversion Touch'
             when campaign_type is not null then 'Consideration Touch'
             when days_since_last_touch >= 7 then 'Reactivation'
             when conversion_rank > 0 then 'Consideration Session'
@@ -88,7 +88,7 @@ with_attribution as (
             when event_rank_asc = 1 or event_rank_desc = 1 then 0.5
             else 0.0
         end as fifty_fifty_multiplier,
-        1.0 * event_rank_desc / sum(event_rank_asc) over (partition by prospect_id) as position_decay_multiplier,
+        1.0 * event_rank_asc / sum(event_rank_asc) over (partition by prospect_id) as position_decay_multiplier,
         1.0 / nullif(num_touches, 0) as even_touch_multiplier
     from with_categories
 )
