@@ -14,3 +14,4 @@ select
     _fivetran_deleted,
     _fivetran_synced
 from {{ source('mail_db_public', 'template') }}
+where _fivetran_deleted = false
