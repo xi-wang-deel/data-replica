@@ -23,6 +23,7 @@ select
     ar.recurring_adjustment_request_id,
     ar.fixed_adjustment_id,
     ar.adjustment_category_id,
+    pvd.verified_by_user_id,
 
     -- Strings
     ar.original_currency,
@@ -39,6 +40,7 @@ select
     acg.payroll_report_column_system_name,
     pvd.escalation_reason,
     pvd.escalation_description,
+    u.email as verified_by,
 
     -- Numerics
     ar.amount,
@@ -50,7 +52,8 @@ select
     -- Timestamps
     ar.reviewed_at,
     ar.created_at,
-    ar.updated_at
+    ar.updated_at,
+    pvd.verified_at
 
     -- Semi-structured data
 
@@ -61,3 +64,5 @@ left join {{ ref('stg_deel_eor_experience__adjustment_category_groups') }} acg
     on acg.adjustment_category_group_id = ac.adjustment_category_group_id
 left join {{ ref('stg_deel_eor_experience__payroll_verification_details') }} pvd
     on ar.payroll_verification_detail_id = pvd.payroll_verification_detail_id
+left join {{ ref('stg_deel_public__users') }} u
+    on pvd.verified_by_user_id = u.user_id

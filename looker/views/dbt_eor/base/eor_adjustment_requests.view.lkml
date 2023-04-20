@@ -189,11 +189,40 @@ view: eor_adjustment_requests {
     sql: ${TABLE}."PAYROLL_REPORT_COLUMN_SYSTEM_NAME" ;;
   }
 
-  measure: count {
-    type: count
-    drill_fields: [adjustment_request_id, payroll_report_column_system_name, adjustment_category_name,
-      adjustment_category_group_name, escalation_description, escalation_reason, escalation_description,
-      created_date, reviewed_date,reviewer_profile_id]
+  dimension_group: verified {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."VERIFIED_AT" ;;
   }
 
+  dimension: verified_by {
+    type: string
+    sql: ${TABLE}."VERIFIED_BY" ;;
+  }
+
+  dimension: expense_admin_link {
+    type: string
+    sql: concat('https://admin.deel.network/dashboards/payroll_documents/expenses/', ${adjustment_request_id}) ;;
+  }
+
+  measure: count {
+    type: count
+    drill_fields: [request_details*, expense_request_details*]
+  }
+
+  set: request_details {
+    fields: [adjustment_request_id, contract.contract_oid, contract.country, payroll_report_column_system_name, created_date, verified_date, verified_by]
+  }
+
+  set: expense_request_details {
+    fields: [expense_admin_link, adjustment_category_group_name, escalation_description, escalation_reason ]
+  }
 }

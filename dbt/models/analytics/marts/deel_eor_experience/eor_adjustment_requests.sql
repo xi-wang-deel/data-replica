@@ -39,6 +39,7 @@ select
     payroll_report_column_system_name,
     escalation_reason,
     escalation_description,
+    verified_by,
 
     -- Numerics
     amount,
@@ -50,7 +51,8 @@ select
     -- Timestamps
     reviewed_at,
     created_at,
-    updated_at
+    updated_at,
+    verified_at
 
     -- Semi-structured data
 

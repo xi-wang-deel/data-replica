@@ -9,7 +9,7 @@
 select
     -- IDs
     id as payroll_verification_detail_id,
-    reviewed_by_user_id as reviewer_user_id,
+    reviewed_by_user_id as verified_by_user_id,
 
     -- Strings
     escalation_description,
@@ -23,7 +23,7 @@ select
     -- Dates
 
     -- Timestamps
-    reviewed_at
+    reviewed_at as verified_at
 
     -- Semi-structured data
 
