@@ -1,3 +1,5 @@
+-- stg_public__contract.sql
+
 {{
   config(
     materialized = 'view',
@@ -81,6 +83,7 @@ select
             and client_signed_at is not null
             and contractor_signed_at is not null, true, false)
     end as is_active_now,
+    ifnull(data['docsAreMandatory']::string, 'true') as has_required_docs,
     data,
     created_at,
     updated_at,

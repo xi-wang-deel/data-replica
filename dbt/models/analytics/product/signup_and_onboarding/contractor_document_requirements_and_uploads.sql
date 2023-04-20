@@ -14,8 +14,12 @@ with final as (
         unique_key,
         contract_requirement_id,
         profile_id,
+        contract_id,
         company_type,
         country,
+        has_required_docs,
+        is_active_now,
+        contract_created_at,
         type,
         title,
         is_optional,
@@ -30,6 +34,8 @@ with final as (
         approved_at
 
     from {{ ref('int_contractor_document_requirement_spine') }}
+    where is_active_now = true
+    qualify row_number() over (partition by profile_id order by contract_created_at desc) = 1
 )
 
 select *

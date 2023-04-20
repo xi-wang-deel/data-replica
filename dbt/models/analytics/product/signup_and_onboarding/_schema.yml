@@ -5,6 +5,7 @@ models:
   - name: contractor_document_compliance
     description: |
       Owner: Elijah Evans, Platform Team
+      Slack Channel ID: C053J8H89K2
       
       Table used by onboarding to understand how many contractors are uploading required compliance documents.
       Allows user to compare document compliance against key steps in onboarding process. 
@@ -19,6 +20,7 @@ models:
   - name: contractor_document_requirements_and_uploads
     description: |
       Owner: Elijah Evans, Platform Team
+      Slack Channel ID: C053J8H89K2
 
       Detail table used by onboarding to understand how contractors are uploading required compliance documents.
       Allows user to compare individual files uploaded by profile and requirement. 

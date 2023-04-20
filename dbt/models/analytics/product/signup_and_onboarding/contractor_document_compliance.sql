@@ -12,7 +12,10 @@
 with requirement_spine as (
     select *
     from {{ ref('int_contractor_document_requirement_spine') }} as rs
-    where rs.is_optional = false
+    where
+        rs.is_optional = false
+        and rs.is_active_now = true
+    qualify row_number() over (partition by rs.profile_id order by rs.contract_created_at desc) = 1
 ),
 
 signup_and_onboarding as (
@@ -22,10 +25,11 @@ signup_and_onboarding as (
 
 profiles as (
     select
-        profile_id,
-        created_at
-    from {{ ref('dim_profile') }}
-    where profile_type = 'contractor'
+        d.profile_id,
+        d.created_at
+    from
+        {{ ref('dim_profile') }} as d
+    where d.profile_type = 'contractor'
 ),
 
 withdrawal_first_paid_at as (
@@ -45,6 +49,7 @@ int_contractor_document_requirement_spine as (
     select
         rs.profile_id,
         rs.country,
+        rs.has_required_docs,
         count(rs.contract_requirement_id) as count_requirements,
         sum(iff(rs.has_file_upload = true, 1, 0)) as count_documents_uploaded,
         max(rs.created_at) as last_file_uploaded_at,
@@ -58,13 +63,14 @@ int_contractor_document_requirement_spine as (
             on so.profile_id = rs.profile_id
         left join withdrawal_first_paid_at as w
             on w.contractor_profile_id = rs.profile_id
-    group by 1, 2
+    group by 1, 2, 3
 ),
 
 final as (
     select
         rs.profile_id as contractor_profile_id,
         rs.country,
+        rs.has_required_docs,
         rs.count_requirements,
         rs.count_documents_uploaded,
         rs.count_requirements = rs.count_documents_uploaded as has_met_requirements,

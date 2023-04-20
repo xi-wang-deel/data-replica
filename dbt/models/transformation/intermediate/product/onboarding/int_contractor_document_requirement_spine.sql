@@ -69,6 +69,23 @@ profiles as (
     where profile_type in ('contractor')
 ),
 
+profiles_with_contracts as (
+    select
+        p.profile_id,
+        c.contract_id,
+        c.has_required_docs,
+        c.is_active_now,
+        p.company_type,
+        p.country,
+        c.created_at
+    from
+        profiles as p
+        left join {{ ref('stg_public__contract') }} as c
+            on c.contractor_profile_id = p.profile_id
+    where
+        c.contract_type_group != 'eor'
+),
+
 profile_file_join as (
     select
         coalesce(p.profile_id, cf.profile_id) as profile_id,
@@ -90,10 +107,14 @@ profile_requirement_cross_join as (
     select
         rs.contract_requirement_id,
         p.profile_id,
+        p.contract_id,
         p.company_type,
-        p.country
+        p.country,
+        p.has_required_docs,
+        p.is_active_now,
+        p.created_at
     from
-        profiles as p
+        profiles_with_contracts as p
         cross join requirement_spine_for_cross_join as rs
             where p.country = rs.country
             and p.company_type = rs.type
@@ -101,11 +122,15 @@ profile_requirement_cross_join as (
 
 final as (
     select distinct
-        {{ dbt_utils.surrogate_key(['prc.contract_requirement_id', 'prc.profile_id']) }} as unique_key,
+        {{ dbt_utils.surrogate_key(['prc.contract_requirement_id', 'prc.profile_id', 'prc.contract_id']) }} as unique_key,
         prc.contract_requirement_id,
         prc.profile_id,
+        prc.contract_id,
         prc.company_type,
         prc.country,
+        prc.has_required_docs,
+        prc.is_active_now,
+        prc.created_at as contract_created_at,
         rs.type,
         rs.title,
         rs.is_optional,
