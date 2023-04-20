@@ -60,7 +60,7 @@ tms_base_table as (
     left join {{ ref('fact_treasury_reconciliations') }} as reconc -- to be referenced to transformation when treasury is refactored
         on reconc.reconciliation_id = t.reconciliation_id
         and reconc.deel_platform_type = 'Withdrawal'
-        and acc.currency_type = 'Fiat'
+        --and acc.currency_type = 'Fiat'
 )
 
 select
@@ -106,6 +106,7 @@ select
     case
         when p.currency = t.currency then 1
         when t.provider = 'dlocal' then t.provider_fx_rate
+        when t.provider = 'paysend' then (p.amount / t.amount)
         when t.currency = 'USD' then (p.amount / (t.amount - t.fee))
         else t.provider_fx_rate
     end as tms_provider_fx_rate,
