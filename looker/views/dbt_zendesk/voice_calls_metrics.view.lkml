@@ -129,50 +129,57 @@ view: voice_calls_metrics {
   dimension: duration {
     group_label: "Call Metrics"
     type: number
-    sql: ${TABLE}.duration;;
-    description: "Call duration in seconds"
+    value_format: "[hh]:mm:ss"
+    sql: ifnull(${TABLE}.duration/ 86400, 0);;
+    description: "Call duration in minutes"
   }
 
   dimension: wait_time {
     group_label: "Call Metrics"
     type: number
-    sql: ${TABLE}.wait_time;;
-    description: "How long in seconds the customer was in the call before an agent answered"
+    value_format: "[hh]:mm:ss"
+    sql: ifnull(${TABLE}.wait_time/86400, 0);;
+    description: "How long in minutes the customer was in the call before an agent answered"
   }
 
   dimension: hold_time {
     group_label: "Call Metrics"
     type: number
-    sql: ifnull(${TABLE}.hold_time/60, 0);;
-    description: "Sum of how long in seconds the customer was placed on hold by an agent(s)"
+    value_format: "[hh]:mm:ss"
+    sql: ifnull(${TABLE}.hold_time/86400, 0);;
+    description: "Sum of how long in minutes the customer was placed on hold by an agent(s)"
   }
 
   dimension: talk_time {
     group_label: "Call Metrics"
     type: number
-    sql: ifnull(${TABLE}.talk_time, 0);;
-    description: "Sum of how long in seconds the customer was in conference with an agent(s). If a call is not accepted by an agent this will be 0"
+    value_format: "[hh]:mm:ss"
+    sql: ifnull(${TABLE}.talk_time/86400, 0);;
+    description: "Sum of how long in minutes the customer was in conference with an agent(s). If a call is not accepted by an agent this will be 0"
   }
 
   dimension: time_to_answer {
     group_label: "Call Metrics"
     type: number
-    sql: ifnull(${TABLE}.time_to_answer, 0);;
-    description: "How long in seconds the customer waited for an agent to answer after hearing the Available agents greeting"
+    value_format: "[hh]:mm:ss"
+    sql: ifnull(${TABLE}.time_to_answer/86400, 0);;
+    description: "How long in minutes the customer waited for an agent to answer after hearing the Available agents greeting"
   }
 
   dimension: wrap_up_time {
     group_label: "Call Metrics"
     type: number
-    sql: ifnull(${TABLE}.wrap_up_time, 0);;
-    description: "Sum of how long in seconds the agent(s) spent in wrap up"
+    value_format: "[hh]:mm:ss"
+    sql: ifnull(${TABLE}.wrap_up_time/86400, 0);;
+    description: "Sum of how long in minutes the agent(s) spent in wrap up"
   }
 
   dimension: consultation_time {
     group_label: "Call Metrics"
     type: number
-    sql: ifnull(${TABLE}.consultation_time, 0);;
-    description: "Sum of how long in seconds agents consulted with each other while the customer was on hold"
+    value_format: "[hh]:mm:ss"
+    sql: ifnull(${TABLE}.consultation_time/86400, 0);;
+    description: "Sum of how long in minutes agents consulted with each other while the customer was on hold"
   }
 
 
@@ -196,8 +203,9 @@ view: voice_calls_metrics {
   dimension: minutes_from_ticket_creation_to_first_call{
     group_label: "Call Metrics"
     type: number
+    value_format: "[hh]:mm:ss"
     sql: iff( ${call_category_type} = 'New', datediff( minute,${tickets.created_raw}, ${created_raw}), null);;
-    description:  "Time it took from the ticket creation until the first call to the user was made"
+    description:  "Minutes it took from the ticket creation until the first call to the user was made"
   }
 
 dimension: is_call_outbound_completed {
@@ -221,17 +229,19 @@ dimension: is_call_outbound_completed {
     description: "Count of Outbound Completed Calls"
   }
 
- measure: median_calls_duration_seconds {
+ measure: median_calls_duration_minutes {
    group_label: "Call Metrics"
    type: number
+  value_format: "[hh]:mm:ss"
    sql: median(${duration}) ;;
     drill_fields: [call_detail*]
    #value_format_name: duration_minutes
  }
 
-  measure: median_calls_hold_time_seconds {
+  measure: median_calls_hold_time_minutes {
     group_label: "Call Metrics"
     type: number
+    value_format: "[hh]:mm:ss"
     sql: median(${hold_time}) ;;
     drill_fields: [call_detail*]
     #value_format_name: duration_minutes
