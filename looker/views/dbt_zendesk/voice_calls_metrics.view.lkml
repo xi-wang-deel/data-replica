@@ -143,35 +143,35 @@ view: voice_calls_metrics {
   dimension: hold_time {
     group_label: "Call Metrics"
     type: number
-    sql: ${TABLE}.hold_time;;
+    sql: ifnull(${TABLE}.hold_time/60, 0);;
     description: "Sum of how long in seconds the customer was placed on hold by an agent(s)"
   }
 
   dimension: talk_time {
     group_label: "Call Metrics"
     type: number
-    sql: ${TABLE}.talk_time;;
+    sql: ifnull(${TABLE}.talk_time, 0);;
     description: "Sum of how long in seconds the customer was in conference with an agent(s). If a call is not accepted by an agent this will be 0"
   }
 
   dimension: time_to_answer {
     group_label: "Call Metrics"
     type: number
-    sql: ${TABLE}.time_to_answer;;
+    sql: ifnull(${TABLE}.time_to_answer, 0);;
     description: "How long in seconds the customer waited for an agent to answer after hearing the Available agents greeting"
   }
 
   dimension: wrap_up_time {
     group_label: "Call Metrics"
     type: number
-    sql: ${TABLE}.wrap_up_time;;
+    sql: ifnull(${TABLE}.wrap_up_time, 0);;
     description: "Sum of how long in seconds the agent(s) spent in wrap up"
   }
 
   dimension: consultation_time {
     group_label: "Call Metrics"
     type: number
-    sql: ${TABLE}.consultation_time;;
+    sql: ifnull(${TABLE}.consultation_time, 0);;
     description: "Sum of how long in seconds agents consulted with each other while the customer was on hold"
   }
 
@@ -192,6 +192,13 @@ view: voice_calls_metrics {
     sql_end: ${created_raw};;
     description:  "Time it took from the ticket creation until the first call to the user was made"
  }
+
+  dimension: minutes_from_ticket_creation_to_first_call{
+    group_label: "Call Metrics"
+    type: number
+    sql: iff( ${call_category_type} = 'New', datediff( minute,${tickets.created_raw}, ${created_raw}), null);;
+    description:  "Time it took from the ticket creation until the first call to the user was made"
+  }
 
 dimension: is_call_outbound_completed {
   group_label: "Call Details"
@@ -232,8 +239,9 @@ dimension: is_call_outbound_completed {
 
   measure: median_minutes_from_ticket_creation_to_first_call {
     group_label: "Call Metrics"
-    type: number
-    sql: median(${minutes_time_from_ticket_creation_to_first_call}) ;;
+    type: median
+    sql: ${minutes_from_ticket_creation_to_first_call};;
+    filters: [call_category_type: "New"]
     drill_fields: [first_call_detail*]
     #value_format_name: duration_minutes
   }
@@ -247,11 +255,11 @@ dimension: is_call_outbound_completed {
 
 ######### SETS #############
   set: call_detail {
-    fields: [ticket_id, created_time, agent_name, call_category_type, completion_status, duration, hold_time]
+    fields: [ticket_link, created_time, agent_name, call_category_type, completion_status, duration, hold_time]
   }
 
   set: first_call_detail {
-    fields: [ticket_id, created_time, tickets.created_time,agent_name, call_category_type, completion_status, duration, minutes_time_from_ticket_creation_to_first_call]
+    fields: [ticket_link, created_time, tickets.created_time,agent_name, call_category_type, completion_status, duration, minutes_from_ticket_creation_to_first_call]
   }
 
 
