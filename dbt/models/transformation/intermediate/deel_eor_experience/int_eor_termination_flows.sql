@@ -317,7 +317,7 @@ select
         sd.fee_and_adjustments_hours_to_confirmed,
         sd.deposit_hours_to_confirmed,
 
-        datediff(minutes, btf.request_step__confirmed_at, btf.unenrollment_step__confirmed_at) / 60 as hours_from_request_to_unenrollment_confirmed,
+        datediff(minutes, btf.created_at, btf.unenrollment_step__confirmed_at) / 60 as hours_from_request_to_unenrollment_confirmed,
         coalesce(sd.ex_review_hours_to_confirmed, sd.ex_review_active_step_duration_hours_to_now, 0)
             + coalesce(sd.end_details_hours_to_confirmed, sd.end_details_active_step_duration_hours_to_now, 0)
             + coalesce(sd.offboarding_payments_hours_to_confirmed, sd.offboarding_payments_active_step_duration_hours_to_now, 0)

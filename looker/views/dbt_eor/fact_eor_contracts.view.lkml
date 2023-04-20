@@ -178,7 +178,7 @@ view: fact_eor_contracts {
       quarter,
       year
     ]
-    sql: coalesce(iff(${employment_country} = 'CA', ${eor_terminations.notice_end_raw}, ${eor_terminations.end_date_raw}), ${end_raw}) ;;
+    sql: coalesce(iff(${employment_country} = 'CA', ${eor_termination_flows.notice_end_raw}, ${eor_termination_flows.end_date_raw}), ${end_raw}) ;;
   }
   #Maciej
   dimension: dynamic_timeframe_eor_anticipated_or_realized_end_date {
@@ -201,9 +201,9 @@ view: fact_eor_contracts {
       date,
     ]
     sql: case
-          when ${eor_terminations.status} = 'CANCELLED' then null
-          when ${end_raw} < current_date() then coalesce(${eor_terminations.end_date_raw}, ${end_raw})
-          else coalesce(${eor_terminations.end_date_raw}, ${contract.completed_at_time})
+          when ${eor_termination_flows.status} = 'CANCELLED' then null
+          when ${end_raw} < current_date() then coalesce(${eor_termination_flows.end_date_raw}, ${end_raw})
+          else coalesce(${eor_termination_flows.end_date_raw}, ${contract.completed_at_time})
         end
         ;;
   }
@@ -1391,7 +1391,7 @@ view: fact_eor_contracts {
   dimension: is_termination_solved {
     type: yesno
     label: "Is Terminated"
-    sql:  case when ${eor_terminations.status} = 'COMPLETED'
+    sql:  case when ${eor_termination_flows.status} = 'COMPLETED'
       then true else false  end;;
   }
 

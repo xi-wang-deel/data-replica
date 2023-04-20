@@ -99,6 +99,13 @@ explore: eor_contracts_base {
     sql_on: ${eor_termination_steps.eor_termination_id} = ${eor_terminations.termination_id} ;;
     relationship: one_to_one
   }
+  join: eor_termination_flows {
+    from: eor_termination_flows
+    type: left_outer
+    sql_on: ${eor_contracts_base.eor_contract_id} = ${eor_termination_flows.eor_contract_id}
+      and ${eor_termination_flows.status} != 'CANCELLED' ;;
+    relationship: one_to_many
+  }
   join: eor_time_offs {
     from: fact_eor_time_offs
     type: left_outer
@@ -440,12 +447,6 @@ explore: eor_contracts {
     type: left_outer
     sql_on: ${simplesat_hrx_nps_surveys.customer_email} = ${contractor.email} ;;
     relationship: many_to_one
-  }
-  join: eor_termination_flows {
-    from: eor_termination_flows
-    type: left_outer
-    sql_on: ${eor_termination_flows.eor_contract_id} = ${eor_contracts_base.eor_contract_id} ;;
-    relationship: one_to_one
   }
 
 }
