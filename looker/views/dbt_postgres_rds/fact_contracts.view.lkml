@@ -547,6 +547,16 @@ view: fact_contracts {
     sql: ${TABLE}."HAS_PENDING_WS" ;;
   }
 
+  dimension: is_w9_tax_form_required {
+    type: yesno
+    sql: ${TABLE}."IS_W9_TAX_FORM_REQUIRED" ;;
+  }
+
+  dimension: has_w9_tax_form_uploaded {
+    type: yesno
+    sql: ${TABLE}."HAS_W9_TAX_FORM_UPLOADED" ;;
+  }
+
   ################
   # SETS
   ################
