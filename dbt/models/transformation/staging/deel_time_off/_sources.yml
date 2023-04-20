@@ -1,0 +1,12 @@
+version: 2
+
+sources:
+  - name: deel_time_off
+    database: RAW
+    tables:
+      - name: approval_rules
+      - name: events
+      - name: profiles
+      - name: time_offs
+      - name: time_off_types
+      - name: policies

@@ -1,0 +1,51 @@
+version: 2
+
+models:
+  - name: stg_deel_time_off__profiles
+    description: |
+      Data Owner: Elijah Evans, Platform Team
+      Slack Channel ID: C053J8H89K2
+      
+      Dev Owner: Gabriel Giancristofaro, Time Off Team
+      
+      Table storing Deel Time Off event data.
+
+    columns:
+      - name: id
+        description: |
+          {{ doc("deel_time_off_profiles__id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: hris_profile_id
+        description: |
+          {{ doc("deel_time_off_profiles__hris_profile_id") }}
+
+      - name: client_profile_id
+        description: |
+          {{ doc("deel_time_off_profiles__client_profile_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("deel_time_off_profiles__organization_id") }}
+
+      - name: uid
+        description: |
+          {{ doc("deel_time_off_profiles__uid") }}
+
+      - name: country
+        description: |
+          {{ doc("deel_time_off_profiles__country") }}
+
+      - name: end_date
+        description: |
+          {{ doc("deel_time_off_profiles__end_date") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_time_off_profiles__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_time_off_profiles__updated_at") }}

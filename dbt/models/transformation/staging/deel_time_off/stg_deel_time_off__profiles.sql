@@ -1,0 +1,34 @@
+-- stg_deel_time_off__profiles.sql
+
+{{ config(
+    materialized = 'view',
+    schema = 'deel_time_off',
+    tags = ['hourly']
+) }}
+
+with final as (
+    select
+        -- IDs
+        id,
+        hris_profile_id,
+        client_profile_id,
+        organization_id,
+        uid,
+
+        -- Strings
+        country,
+
+        -- Numerics
+
+        -- Dates
+        end_date,
+
+        -- Timestamps
+        created_at,
+        updated_at,
+        _fivetran_synced
+    from {{ active_snapshot('deel_time_off__profiles_snapshot') }}
+)
+
+select *
+from final
