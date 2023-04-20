@@ -95,7 +95,7 @@ clients_contractors as (
         profile.name,
         profile.first_name,
         case
-            when (profile.profile_type = 'contractor' and profile.employee = true)
+            when (profile.profile_type = 'contractor' and profile.is_employee = true)
                 or profile.profile_type in ('direct_employee', 'hris_direct_employee')
                     then 'employee'
             else profile.profile_type

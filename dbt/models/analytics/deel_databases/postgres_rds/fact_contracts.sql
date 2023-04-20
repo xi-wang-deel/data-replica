@@ -30,14 +30,14 @@ salary_missing_country as (
         job_title,
         seniority_level
     from {{ ref('fact_salary_insights') }}
-), 
+),
 
 salary_missing_seniority as (
     select distinct
         job_title,
         country
     from {{ ref('fact_salary_insights') }}
-), 
+),
 
 salary_missing_jobtitle as (
     select distinct
@@ -61,7 +61,7 @@ inv_first_last as (
         min(paid_at) as first_payment_at,
         max(paid_at) as last_payment_at
     from {{ ref('base_invoices') }}
-    where 
+    where
         is_paid = true
     group by 1
 ),
@@ -174,8 +174,15 @@ ic_paid_work_last_complete_month as (
     and h.status = 'paid'
     group by
         1
-)
+),
 
+w9_required_contracts as (
+    select
+        contract_id,
+        true as is_w9_tax_form_required,
+        has_w9_tax_form_uploaded
+    from {{ ref('int_w9_required_profiles') }}
+)
 
 select
     cs.contract_id,
@@ -206,7 +213,7 @@ select
     cs.is_latest_contract_for_contractor,
     cs.completed_at,
     cs.completion_date,
-    
+
     cs.effective_date,
     cs.client_signed_at,
     cs.contractor_signed_at,
@@ -215,20 +222,20 @@ select
     scs.contract_id is not null as is_shielded,
     sas.msa_contract_id as shield_msa_contract_id,
     p.contract_id is not null as is_premium,
-    
+
     cs.currency,
     cs.country,
     cs.timezone,
 
     cs.termination_notice_days,
-    
+
     cs.withholding_tax_percentage,
     cs.invited_client_email,
     isa.client_invited_at,
     cs.note,
     cs.who_reports,
     cs.approves,
-    
+
     cs.invited_contractor_email,
     isa.contractor_invited_at,
     coalesce(cs_employee.invited_contractor_email, cs.invited_contractor_email) as invited_employee_or_contractor_email, -- For EOR type take this info from employee contract
@@ -274,7 +281,7 @@ select
     uocsd.contractor_signed_at_updated_date,
 
     -- Salary Insights
-    case 
+    case
         when date(cs.created_at) < '2021-11-29' then null  -- not in product before this date
         else iff(smn.job_title is not null, true, false)
     end as is_salary_insight_match,
@@ -282,15 +289,15 @@ select
     iff(smc.job_title is not null, true, false) as is_only_missing_country,
     iff(sms.job_title is not null, true, false) as is_only_missing_seniority,
     iff(smj.seniority_level is not null, true, false) as is_only_missing_jobtitle,
-    case 
+    case
         when ws.scale = 'hourly' then 240
         when ws.scale = 'daily' then 30
         when ws.scale = 'weekly' then 4
-        when ws.scale = 'biweekly' then 2 
+        when ws.scale = 'biweekly' then 2
         when ws.scale = 'semimonthly' then 2
-        when ws.scale = 'monthly' then 1 
+        when ws.scale = 'monthly' then 1
     end as month_scaling,
-    case 
+    case
         when (ws.rate / fxcs.fx_rate) * month_scaling * 12 < ((smn.d1 / fxsmn.fx_rate) / fxsmn.fx_rate) then 0
         when (ws.rate / fxcs.fx_rate) * month_scaling * 12 <= (smn.d1 / fxsmn.fx_rate) + (((smn.d9 / fxsmn.fx_rate) - (smn.d1 / fxsmn.fx_rate)) / 10) then 1
         when (ws.rate / fxcs.fx_rate) * month_scaling * 12 <= (smn.d1 / fxsmn.fx_rate) + (2 * ((smn.d9 / fxsmn.fx_rate) - (smn.d1 / fxsmn.fx_rate)) / 10) then 2
@@ -311,9 +318,10 @@ select
     iff(cfv.start_date_on_creation is not null, true, false) as has_start_date_on_creation,
     iff(cfv.end_date_on_creation is not null, true, false) as has_end_date_on_creation,
     iff(cs.contract_type_group in ('payg'), pmws.contract_id is not null, null) as has_work_submitted_payg,
-    coalesce(ipw.ic_paid_work_last_complete_month, 0) as ic_paid_work_last_complete_month
-
-from 
+    coalesce(ipw.ic_paid_work_last_complete_month, 0) as ic_paid_work_last_complete_month,
+    coalesce(w9rc.is_w9_tax_form_required, false) as is_w9_tax_form_required,
+    coalesce(w9rc.has_w9_tax_form_uploaded, false) as has_w9_tax_form_uploaded
+from
     contracts_with_last_info as cs
     left join {{ ref('base_team') }} as bt
         on cs.team_id = bt.team_id
@@ -389,3 +397,5 @@ from
         on cs.contract_id = p.contract_id
     left join ic_paid_work_last_complete_month ipw
         on cs.contract_id = ipw.contract_id
+    left join w9_required_contracts as w9rc
+        on cs.contract_id = w9rc.contract_id

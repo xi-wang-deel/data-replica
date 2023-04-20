@@ -381,3 +381,17 @@ models:
         tests:
           - unique
           - not_null
+
+  - name: int_w9_required_profiles
+    description: |
+      Data Owner: Daniel Horvath
+
+      DEV Owner: Pay-out
+
+      Profiles who are required to have W9 tax forms uploaded.
+
+    columns:
+      - name: contract_id
+        tests:
+          - unique
+          - not_null
