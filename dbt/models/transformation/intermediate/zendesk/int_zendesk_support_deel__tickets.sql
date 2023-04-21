@@ -76,7 +76,20 @@ norah_spam_tagged_or_csm as (
         sum(case when tg.tag in ('dsat_no_involvement') then 1 else 0 end) as tags_dsat_no_involvement,
         sum(case when tg.tag in ('dsat_remediation') then 1 else 0 end) as tags_dsat_remediation,
         sum(case when tg.tag in ('phone_support_ticket') then 1 else 0 end) as tags_phone_support_ticket,
-        sum(case when tg.tag like '%_l2_support' and tag != 'escalated_to_l2_support' then 1 else 0 end) as tags_country_l2_escalated
+        sum(case when tg.tag like '%_l2_support' and tag != 'escalated_to_l2_support' then 1 else 0 end) as tags_country_l2_escalated,
+        sum(case when tg.tag = 'escalation_requests__unnecessary_escalation__unclear_request' then 1 else 0 end) as tags_coaching_escalation_unclear_request,
+        sum(case when tg.tag = 'escalation_requests__unnecessary_escalation__lack_of_investigation' then 1 else 0 end) as tags_coaching_escalation_lack_of_investigation,
+        sum(case when tg.tag = 'escalation_requests__unnecessary_escalation__information_available_-_no_escalation_needed' then 1 else 0 end) as tags_coaching_escalation_information_available,
+        sum(case when tg.tag = 'escalation_requests__necessary_escalation__information_available_-_incorrect_l2' then 1 else 0 end) as tags_coaching_escalation_incorrect_l2,
+        sum(case when tg.tag = 'assistance_requests__unnecessary_assistance__unclear_request' then 1 else 0 end) as tags_coaching_assistance_unclear_request,
+        sum(case when tg.tag = 'assistance_requests__unnecessary_assistance__lack_of_investigation' then 1 else 0 end) as tags_coaching_assistance_lack_of_investigation,
+        sum(case when tg.tag = 'assistance_requests__unnecessary_assistance__information_available' then 1 else 0 end) as tags_coaching_assistance_information_available,
+        sum(case when tg.tag = 'escalation_requests__unnecessary_escalation__spekit_-_missing/unclear_info' then 1 else 0 end) as tags_enablement_escalation_spekit_missing_unclear_info,
+        sum(case when tg.tag = 'escalation_requests__necessary_escalation__l2_process_not_documented' then 1 else 0 end) as tags_enablement_escalation_l2_process_not_documented,
+        sum(case when tg.tag = 'escalation_requests__necessary_escalation__ckb_-_unclear/missing_information' then 1 else 0 end) as tags_enablement_escalation_ckb_missing_unclear_info,
+        sum(case when tg.tag = 'assistance_requests__necessary_assistance__spekit_-_missing/unclear_info' then 1 else 0 end) as tags_enablement_assistance_spekit_missing_unclear_info,
+        sum(case when tg.tag = 'escalation_requests__necessary_escalation__ckb_-_unclear/missing_information' then 1 else 0 end) as tags_enablement_assistance_cbk_missing_unclear_info,
+        sum(case when tg.tag = 'assistance_requests__necessary_assistance__no_defined_process' then 1 else 0 end) as tags_enablement_assistance_no_defined
 
     from
         zd_tickets_tag as tg
@@ -429,6 +442,23 @@ select
     tg.tags_fastlane_declined as is_fastlane_declined,
     tg.tags_l2_misecalated,
     tg.tags_l2_confirmed,
+    case
+        when tg.tags_coaching_escalation_unclear_request = 1 then 'Escalation - Unclear request'
+        when tg.tags_coaching_escalation_lack_of_investigation = 1 then 'Escalation - Lack of investigation'
+        when tg.tags_coaching_escalation_information_available = 1 then 'Escalation - Information available - no escalation needed'
+        when tg.tags_coaching_escalation_incorrect_l2 = 1 then 'Escalation - Information available - incorrect L2'
+        when tg.tags_coaching_assistance_unclear_request = 1 then 'Assistance - Unclear request'
+        when tg.tags_coaching_assistance_lack_of_investigation = 1 then 'Assistance -  Lack of investigation'
+        when tg.tags_coaching_assistance_information_available = 1 then 'Assistance - Information available'
+    end as ih_reason_coaching_opportunity,
+    case
+        when tg.tags_enablement_escalation_spekit_missing_unclear_info = 1 then 'Escalation  - Spekit - missing/unclear info'
+        when tg.tags_enablement_escalation_l2_process_not_documented = 1 then 'Escalation - L2 process not documented'
+        when tg.tags_enablement_escalation_ckb_missing_unclear_info = 1 then 'Escalation - CKB - unclear/missing info'
+        when tg.tags_enablement_assistance_spekit_missing_unclear_info = 1 then 'Assistance - Spekit - missing/unnecessary info'
+        when tg.tags_enablement_assistance_cbk_missing_unclear_info = 1 then 'Assistance - CKB - unclear/missing info'
+        when tg.tags_enablement_assistance_no_defined = 1 then 'Assistance - no defined process '
+    end as ih_reason_enablement_opportunity,
 
     tia.max_escalated_at, --This has all Escalations Stamps
     tia.tag_ticket_claimed_at as claimed_at,

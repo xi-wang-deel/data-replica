@@ -3768,6 +3768,22 @@ view: tickets{
     description: "Tickets with a tag of l2_confirmed."
   }
 
+  dimension: ih_reason_coaching_opportunity{
+    group_label: "CX dimensions"
+    label: "IH reason - coaching opportunity"
+    type: string
+    sql: ${TABLE}.ih_reason_coaching_opportunity;;
+    description: "Tickets with a Internal Help tag for TLs to follow up."
+  }
+
+  dimension: ih_reason_enablement_opportunity{
+    group_label: "CX dimensions"
+    label: "IH reason - enablement opportunity"
+    type: string
+    sql: ${TABLE}.ih_reason_enablement_opportunity;;
+    description: "Tickets with a Internal Help tag for Enablement to follow up."
+  }
+
   dimension: was_incorrectly_escalated {
     group_label: "CX dimensions"
     type: yesno
