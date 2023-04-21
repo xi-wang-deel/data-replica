@@ -5,6 +5,7 @@ models:
   - name: legalpad_visa_beneficiaries
     description: |
       Data Owner: Elijah Evans, Platform Team
+      Slack Channel ID: C053J8H89K2
       
       DEV Owner: 
       
@@ -21,6 +22,7 @@ models:
   - name: legalpad_visa_cases
     description: |
       Data Owner: Elijah Evans, Platform Team
+      Slack Channel ID: C053J8H89K2
       
       DEV Owner: 
       
@@ -37,6 +39,7 @@ models:
   - name: legalpad_visa_submissions
     description: |
       Data Owner: Elijah Evans, Platform Team
+      Slack Channel ID: C053J8H89K2
       
       DEV Owner: 
       
@@ -53,6 +56,7 @@ models:
   - name: legalpad_case_revenue
     description: |
       Data Owner: Elijah Evans, Platform Team
+      Slack Channel ID: C053J8H89K2
       
       DEV Owner: 
       
@@ -69,6 +73,7 @@ models:
   - name: legalpad_visa_case_history
     description: |
       Data Owner: Elijah Evans, Platform Team
+      Slack Channel ID: C053J8H89K2
       
       DEV Owner: 
       
@@ -85,6 +90,7 @@ models:
   - name: deel_mobility_visa_immigration_assessments
     description: |
       Data Owner: Elijah Evans, Platform Team
+      Slack Channel ID: C053J8H89K2
       
       This model is for storing enriched visa immigration assessment information from the Mobility product database.
 
@@ -135,6 +141,7 @@ models:
   - name: deel_mobility_support_requests
     description: |
       Data Owner: Elijah Evans, Platform Team
+      Slack Channel ID: C053J8H89K2
       
       This model is for storing Mobility Support Requests information from the Mobility product database.
 
@@ -193,6 +200,7 @@ models:
   - name: deel_mobility_visa_applicants
     description: |
       Data Owner: Elijah Evans, Platform Team
+      Slack Channel ID: C053J8H89K2
       
       This model is for storing Mobility Visa Applicant information from the Mobility product database.
 
@@ -207,6 +215,7 @@ models:
   - name: deel_mobility_visa_applications
     description: |
       Data Owner: Elijah Evans, Platform Team
+      Slack Channel ID: C053J8H89K2
       
       This model is for storing enriched Mobility Visa application information from the Mobility product database.
 
@@ -221,6 +230,7 @@ models:
   - name: deel_mobility_visa_types
     description: |
       Data Owner: Elijah Evans, Platform Team
+      Slack Channel ID: C053J8H89K2
       
       This model is for storing Mobility Visa type information from the Mobility product database.
 
@@ -235,6 +245,7 @@ models:
   - name: deel_mobility_visas
     description: |
       Data Owner: Elijah Evans, Platform Team
+      Slack Channel ID: C053J8H89K2     
       
       This model is for storing Mobility Visa information from the Mobility product database.
 
@@ -249,6 +260,7 @@ models:
   - name: deel_mobility_visa_quotes
     description: |
       Data Owner: Elijah Evans, Platform Team
+      Slack Channel ID: C053J8H89K2
       
       This model is for storing Mobility Visa quote information from the Mobility product database.
 
@@ -263,6 +275,7 @@ models:
   - name: deel_mobility_work_authorization_verifications
     description: |
       Data Owner: Elijah Evans, Platform Team
+      Slack Channel ID: C053J8H89K2
       
       This model is for storing enriched Mobility Work Authorization Verification information from the Mobility product database.
 
@@ -277,6 +290,7 @@ models:
   - name: deel_mobility_via_additional_questions
     description: |
       Data Owner: Elijah Evans, Platform Team
+      Slack Channel ID: C053J8H89K2
       
       This model is for storing Mobility VIA additional questions from the Mobility product database.
 
@@ -286,4 +300,19 @@ models:
           {{ doc("deel_mobility_visa_immigration_assessment_questions__id") }}
         tests:
           - unique
+          - not_null
+
+
+  - name: deel_mobility_wav_stage_duration
+    description: |
+      Data Owner: Elijah Evans, Platform Team
+      Slack Channel ID: C053J8H89K2
+      
+      This model is for storing the time in status for every WAV ticket from the Mobility product database.
+
+    columns:
+      - name: id
+        description: |
+          {{ doc("deel_mobility_work_authorization_verifications__id") }}
+        tests:
           - not_null
