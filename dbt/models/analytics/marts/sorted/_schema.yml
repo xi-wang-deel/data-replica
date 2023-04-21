@@ -113,3 +113,17 @@ models:
         tests:
           - unique
           - not_null
+
+  - name: sorted_auth_user
+    description: |
+      Data Owner: Niccolo Massei
+
+      This model is for storing the Sorted user data.
+
+    columns:
+      - name: auth_user_id
+        description: |
+          {{ doc("sorted_public__auth_user_id") }}
+        tests:
+          - unique
+          - not_null

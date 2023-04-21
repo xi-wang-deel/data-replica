@@ -1,0 +1,147 @@
+version: 2
+
+snapshots:
+  - name: deel_invoicing__invoice_snapshot
+    description: |
+      Data Owner: Niccolo Massei, Sorted Team
+
+      DEV Owner: Victor Lombardi, Sorted Team
+
+      This snapshot is for tracking historical logs from our deel_invoicing.invoice data source in PostgreSQL.
+
+    columns:
+      - name: id
+        description: |
+          {{ doc("deel_invoicing_invoice__id") }}
+        tests:
+          - unique:
+              where: "dbt_valid_to is null"
+          - not_null
+
+      - name: tax_amount
+        description: |
+          {{ doc("deel_invoicing_invoice__tax_amount") }}
+
+      - name: issuer_vat_id
+        description: |
+          {{ doc("deel_invoicing_invoice__issuer_vat_id") }}
+
+      - name: amount_remaining
+        description: |
+          {{ doc("deel_invoicing_invoice__amount_remaining") }}
+
+      - name: footer
+        description: |
+          {{ doc("deel_invoicing_invoice__footer") }}
+
+      - name: description
+        description: |
+          {{ doc("deel_invoicing_invoice__description") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_invoicing_invoice__created_at") }}
+
+      - name: language
+        description: |
+          {{ doc("deel_invoicing_invoice__language") }}
+
+      - name: issuer_email
+        description: |
+          {{ doc("deel_invoicing_invoice__issuer_email") }}
+
+      - name: total
+        description: |
+          {{ doc("deel_invoicing_invoice__total") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_invoicing_invoice__updated_at") }}
+
+      - name: voided_on
+        description: |
+          {{ doc("deel_invoicing_invoice__voided_on") }}
+
+      - name: currency
+        description: |
+          {{ doc("deel_invoicing_invoice__currency") }}
+
+      - name: issuer_billing_address
+        description: |
+          {{ doc("deel_invoicing_invoice__issuer_billing_address") }}
+
+      - name: amount_due
+        description: |
+          {{ doc("deel_invoicing_invoice__amount_due") }}
+
+      - name: issuer_phone
+        description: |
+          {{ doc("deel_invoicing_invoice__issuer_phone") }}
+
+      - name: payment_method
+        description: |
+          {{ doc("deel_invoicing_invoice__payment_method") }}
+
+      - name: due_date
+        description: |
+          {{ doc("deel_invoicing_invoice__due_date") }}
+
+      - name: issuer_name
+        description: |
+          {{ doc("deel_invoicing_invoice__issuer_name") }}
+
+      - name: use_case
+        description: |
+          {{ doc("deel_invoicing_invoice__use_case") }}
+
+      - name: issuer_id
+        description: |
+          {{ doc("deel_invoicing_invoice__issuer_id") }}
+
+      - name: filename
+        description: |
+          {{ doc("deel_invoicing_invoice__filename") }}
+
+      - name: sub_total
+        description: |
+          {{ doc("deel_invoicing_invoice__sub_total") }}
+
+      - name: invoice_number_override
+        description: |
+          {{ doc("deel_invoicing_invoice__invoice_number_override") }}
+
+      - name: paid
+        description: |
+          {{ doc("deel_invoicing_invoice__paid") }}
+
+      - name: issued_on
+        description: |
+          {{ doc("deel_invoicing_invoice__issued_on") }}
+
+      - name: recipient_billing_address
+        description: |
+          {{ doc("deel_invoicing_invoice__recipient_billing_address") }}
+
+      - name: issuer_tax_id
+        description: |
+          {{ doc("deel_invoicing_invoice__issuer_tax_id") }}
+
+      - name: sequencing_index
+        description: |
+          {{ doc("deel_invoicing_invoice__sequencing_index") }}
+
+      - name: recipient_name
+        description: |
+          {{ doc("deel_invoicing_invoice__recipient_name") }}
+
+      - name: recipient_tax_id
+        description: |
+          {{ doc("deel_invoicing_invoice__recipient_tax_id") }}
+
+      - name: _fivetran_deleted
+        description: |
+          {{ doc("deel_invoicing_invoice___fivetran_deleted") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("deel_invoicing_invoice___fivetran_synced") }}

@@ -1,0 +1,31 @@
+version: 2
+
+models:
+
+  - name: deel_invoicing_invoice
+    description: |
+      Data Owner: Niccolo Massei, Sorted Team
+      
+      This model is for storing external invoices.
+
+    columns:
+      - name: invoice_id
+        description: |
+          {{ doc("deel_invoicing_invoice__id") }}
+        tests:
+          - unique
+          - not_null
+
+  - name: deel_invoicing_line_item
+    description: |
+      Data Owner: Niccolo Massei, Sorted Team
+      
+      This model is for storing the line items of the external invoices.
+
+    columns:
+      - name: line_item_id
+        description: |
+          {{ doc("deel_invoicing_line_item__id") }}
+        tests:
+          - unique
+          - not_null

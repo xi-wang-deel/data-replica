@@ -183,6 +183,12 @@ sources:
       - name: employeemappings
       - name: resources
 
+  - name: deel_invoicing
+    database: RAW
+    tables:
+      - name: invoice
+      - name: line_item
+
   - name: deel_payroll_change_logs
     database: RAW
     tables:
