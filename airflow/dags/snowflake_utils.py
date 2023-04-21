@@ -1,5 +1,4 @@
 import os
-import re
 import json
 import logging
 import snowflake.connector
@@ -168,7 +167,7 @@ def check_snapshot_duplicates() -> object:
     for table, info in manifest.items():
         schema = info["schema"]
         target_db = info["database"]
-        pk = re.sub(r"\W+", ",", info["unique_key"].strip())
+        pk = info["unique_key"].strip()
         cnt += 1
         try:
             results = (
@@ -196,41 +195,39 @@ def check_snapshot_duplicates() -> object:
 
 
 def delete_sql(target_db, schema, table, pks):
-    join_pks = " and ".join([f"i.{k} = t.{k}" for k in pks.split(",")])
-    pk_nums = ", ".join([str(i) for i in range(1, len(pks.split(",")) + 1)])
-
+    """Builds the delete duplicates query"""
     return f"""
-    begin transaction;
+        begin transaction;
 
-        create or replace temp table dup_ids as
-        select {pks}
-        from {target_db}.{schema}.{table}
-        where dbt_valid_to is null
-        group by {pk_nums}
-        having count(*) > 1;
+            create or replace temp table dup_ids as
+            select {pks} as unique_key
+            from {target_db}.{schema}.{table}
+            where dbt_valid_to is null
+            group by {pks}
+            having count(*) > 1;
 
-        create or replace temp table distinct_records as
-        select *
-        from {target_db}.{schema}.{table} t
-        where
-            t.dbt_valid_to is null
-            and exists (select 1 from dup_ids i where {join_pks})
-        qualify row_number() over (partition by {pks} order by t.dbt_valid_from) = 1
-        order by {pk_nums};
+            create or replace temp table distinct_records as
+            select *
+            from {target_db}.{schema}.{table} t
+            where
+                t.dbt_valid_to is null
+                and exists (select 1 from dup_ids i where i.unique_key = {pks})
+            qualify row_number() over (partition by {pks} order by t.dbt_valid_from) = 1;
 
-        delete from {target_db}.{schema}.{table} t
-        where
-            t.dbt_valid_to is null
-            and exists (select 1 from dup_ids i where {join_pks});
 
-        insert into {target_db}.{schema}.{table}
-        select * from distinct_records;
+            delete from {target_db}.{schema}.{table} t
+            where
+                t.dbt_valid_to is null
+                and exists (select 1 from dup_ids i where i.unique_key = {pks});
 
-        drop table if exists dup_ids;
-        drop table if exists distinct_records;
+            insert into {target_db}.{schema}.{table}
+            select * from distinct_records;
 
-    commit;
-    """
+            drop table if exists dup_ids;
+            drop table if exists distinct_records;
+
+        commit;
+        """
 
 
 def check_table_duplicates(

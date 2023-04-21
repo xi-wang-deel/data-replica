@@ -4,7 +4,7 @@
   config(
     tags = ['hourly'],
     target_schema = 'deel_public',
-    unique_key = "customfieldid || ' - ' || contractid || ' - ' || deletedat",
+    unique_key = "customfieldid || ' - ' || contractid || ' - ' || coalesce(deletedat, '2999-12-31')",
     strategy = 'check',
     check_cols = 'all',
   )
