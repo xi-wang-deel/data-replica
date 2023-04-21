@@ -61,7 +61,7 @@ select
     cancelled_at,
     created_at,
     updated_at,
-    request_data['confirmedAt']::timestamp as request_step__confirmed_at,
+    null as request_step__confirmed_at,
     ex_review_data['confirmedAt']::timestamp as ex_review_step__confirmed_at,
     csm_review_data['confirmedAt']::timestamp as csm_review_step__confirmed_at,
     legal_review_data['confirmedAt']::timestamp as legal_review_step__confirmed_at,
