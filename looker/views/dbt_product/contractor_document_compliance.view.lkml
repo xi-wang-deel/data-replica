@@ -55,6 +55,11 @@ view: contractor_document_compliance {
     sql: ${TABLE}."FIRST_WITHDRAWAL_PAID_AT" ;;
   }
 
+  dimension: has_required_docs {
+    type: yesno
+    sql: ${TABLE}."HAS_REQUIRED_DOCS" ;;
+  }
+
   dimension: has_met_requirements {
     type: yesno
     sql: ${TABLE}."HAS_MET_REQUIREMENTS" ;;
@@ -62,7 +67,7 @@ view: contractor_document_compliance {
 
   dimension: has_met_requirements_before_first_withdrawal {
     type: yesno
-    sql: ${TABLE}."HAS_MET_REQUIREMENTS_BEFORE_FIRST_PAYMENT" ;;
+    sql: ${TABLE}."HAS_MET_REQUIREMENTS_BEFORE_FIRST_WITHDRAWAL" ;;
   }
 
   dimension: has_met_requirements_before_onboarding_completed {

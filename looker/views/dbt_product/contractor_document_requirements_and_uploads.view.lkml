@@ -26,11 +26,21 @@ view: contractor_document_requirements_and_uploads {
     sql: ${TABLE}."CONTRACT_REQUIREMENT_ID" ;;
   }
 
+  dimension: contract_id {
+    type: string
+    sql: ${TABLE}."CONTRACT_ID" ;;
+  }
+
   dimension: country {
     type: string
     map_layer_name: countries
     sql: ${TABLE}."COUNTRY" ;;
   }
+
+dimension: has_required_docs {
+  type: yesno
+  sql: ${TABLE}."HAS_REQUIRED_DOCS" ;;
+}
 
   dimension_group: created {
     type: time
