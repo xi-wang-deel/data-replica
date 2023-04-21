@@ -15,7 +15,7 @@ with requirement_spine as (
     where
         rs.is_optional = false
         and rs.is_active_now = true
-    qualify row_number() over (partition by rs.profile_id order by rs.contract_created_at desc) = 1
+    qualify row_number() over (partition by rs.contract_requirement_id, rs.profile_id order by rs.contract_created_at desc) = 1
 ),
 
 signup_and_onboarding as (
@@ -75,7 +75,7 @@ final as (
         rs.count_documents_uploaded,
         rs.count_requirements = rs.count_documents_uploaded as has_met_requirements,
         coalesce(has_met_requirements = true and rs.onboarding_completed_datetime > last_file_uploaded_at, false) as has_met_requirements_before_onboarding_completed,
-        coalesce(has_met_requirements = true and rs.first_withdrawal_paid_at > last_file_uploaded_at, false) as has_met_requirements_before_first_payment,
+        coalesce(has_met_requirements = true and rs.first_withdrawal_paid_at > last_file_uploaded_at, false) as has_met_requirements_before_first_withdrawal,
         rs.last_file_uploaded_at,
         rs.last_file_approved_at,
         rs.onboarding_completed_datetime,
