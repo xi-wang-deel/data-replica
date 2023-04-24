@@ -1,9 +1,19 @@
 connection: "snowflake_analytics"
 
-include: "../views/dbt_global_payroll/*.view.lkml"
+# Standard includes
+include: "../views/dbt/*.view.lkml"
 include: "../views/dbt_postgres_rds/*.view.lkml"
+# Specific includes, order alphabetically
+include: "../views/dbt_global_payroll/*.view.lkml" ##to deprecate
+include: "../views/dbt_product/global_payroll/*/*.view.lkml"
 
+################
+#---EXPLORES---#
+################
+
+## to deprecate
 explore: global_payroll_activity {
+  label: "Global Payroll Activity (deprecated)"
   from: fact_gp_activity
   join: contracts {
     from: fact_contracts
@@ -25,4 +35,40 @@ explore: global_payroll_activity {
     relationship: many_to_one
     sql_on: ${global_payroll_activity.global_payroll_entity_id} = ${entities.legal_entity_id} ;;
   }
+}
+
+explore: dim_gp_employments {
+  label: "Global Payroll Base"
+  join: dim_gp_entities {
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${dim_gp_employments.payroll_legal_entity_id} = ${dim_gp_entities.payroll_legal_entity_id} ;;
+  }
+
+  join: dim_organization {
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${dim_gp_employments.organization_id} = ${dim_organization.organization_id} ;;
+  }
+}
+
+explore: fact_gp_employments_activity {
+  label: "Global Payroll Activity"
+  join: dim_gp_employments {
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_gp_employments_activity.contract_oid} = ${dim_gp_employments.contract_oid} ;;
+  }
+  join: dim_gp_entities {
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_gp_employments_activity.payroll_legal_entity_id} = ${dim_gp_entities.payroll_legal_entity_id} ;;
+  }
+
+  join: dim_organization {
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_gp_employments_activity.organization_id} = ${dim_organization.organization_id} ;;
+  }
+
 }
