@@ -20,7 +20,7 @@ select
 
     -- Booleans
     embedded_payroll_enabled as has_embedded_payroll_enabled,
-    is_active as is_payroll_entity_active,
+    is_active as is_payroll_entity_setting_active,
 
     -- Dates
 

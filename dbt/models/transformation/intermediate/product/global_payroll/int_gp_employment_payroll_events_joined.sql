@@ -32,11 +32,15 @@ final as (
         gp_employment.contract_oid,
         gp_employment.payroll_legal_entity_id,
         gp_employment.gp_contract_id,
+        gp_employment.client_team_id,
         payroll_events.payroll_settings_id,
 
         -- Strings
         employment_payroll_events.employee_status,
         payroll_events.state as payroll_event_state,
+
+        -- Booleans
+        gp_employment.is_migrated_from_previous_payroll_provider,
 
         -- Dates
         payroll_events.cycle_start_date,

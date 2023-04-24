@@ -43,6 +43,9 @@ employment_cycle_flag as (
         employment_cycles.contract_oid,
         employment_cycles.payroll_legal_entity_id,
         employment_cycles.gp_contract_id,
+        employment_cycles.payroll_settings_id,
+        employment_cycles.client_team_id,
+        employment_cycles.is_migrated_from_previous_payroll_provider,
         first_cycle.cycle_start_date as starter_cycle_start_date,
         last_cycle.cycle_start_date as leaver_cycle_start_date,
         min(employment_cycles.cycle_start_date) as first_cycle_generated_start_date,
@@ -52,7 +55,8 @@ employment_cycle_flag as (
         on employment_cycles.employment_id = last_cycle.employment_id
     left join first_cycle
         on employment_cycles.employment_id = first_cycle.employment_id
-    group by 1,2,3,4,5,6
+
+    group by 1,2,3,4,5,6,7,8,9
 ),
 
 employment_activity as (
@@ -61,6 +65,10 @@ employment_activity as (
         contract_oid,
         payroll_legal_entity_id,
         gp_contract_id,
+        payroll_settings_id,
+        client_team_id,
+        is_migrated_from_previous_payroll_provider,
+
         starter_cycle_start_date,
         leaver_cycle_start_date,
         first_cycle_generated_start_date,
@@ -84,13 +92,14 @@ final as (
         employment_activity.contract_oid,
         employment_activity.payroll_legal_entity_id,
         employment_activity.gp_contract_id,
+        employment_activity.client_team_id,
 
         -- Strings
         /* custom logic to reflect gp contract status in reality based on payroll events
            to be replaced by original contract status in contracts table after product fixes the gap */
         case
             when date_trunc('month', current_date()) < employment_activity.activity_start_month
-                then 'onboarded'
+                then 'scheduled'
             when date_trunc('month', current_date()) <= employment_activity.activity_end_month
                 then 'in_progress'
             when date_trunc('month', current_date()) > employment_activity.activity_end_month
@@ -98,7 +107,8 @@ final as (
         end as actual_contract_status,
 
         -- Booleans
-        gp_entity_settings.is_payroll_entity_active,
+        gp_entity_settings.is_payroll_entity_setting_active,
+        employment_activity.is_migrated_from_previous_payroll_provider,
 
         -- Dates
         employment_activity.starter_cycle_start_date,

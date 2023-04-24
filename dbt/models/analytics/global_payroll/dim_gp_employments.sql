@@ -23,6 +23,7 @@ final as (
         gp_employments.contract_oid,
         gp_employments.payroll_legal_entity_id,
         gp_employments.gp_contract_id,
+        gp_employments.client_team_id,
         gp_contracts.organization_id,
 
         -- Strings
@@ -32,7 +33,8 @@ final as (
         gp_employments.actual_contract_status,
 
         -- Booleans
-        gp_employments.is_payroll_entity_active,
+        gp_employments.is_payroll_entity_setting_active,
+        gp_employments.is_migrated_from_previous_payroll_provider,
 
         -- Dates
         gp_employments.starter_cycle_start_date,

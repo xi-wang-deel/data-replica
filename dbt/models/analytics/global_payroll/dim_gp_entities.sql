@@ -16,6 +16,12 @@ entities as (
     from {{ ref('dim_legal_entity') }}
 ),
 
+active_entities as (
+    select distinct payroll_legal_entity_id
+    from {{ ref('dim_gp_employments') }}
+    where actual_contract_status = 'in_progress'
+),
+
 final as (
     select
         -- IDs
@@ -27,9 +33,11 @@ final as (
         gp_entity_settings.cycle_type,
         entities.legal_entity_name,
         entities.country_code,
+        entities.payment_method,
 
         -- Booleans
-        gp_entity_settings.is_payroll_entity_active,
+        gp_entity_settings.is_payroll_entity_setting_active,
+        active_entities.payroll_legal_entity_id is not null as is_payroll_entity_active,
 
         -- Dates
         entities.created_at,
@@ -38,6 +46,8 @@ final as (
     from gp_entity_settings
     left join entities
         on gp_entity_settings.payroll_legal_entity_id = entities.legal_entity_id
+    left join active_entities
+        on gp_entity_settings.payroll_legal_entity_id = active_entities.payroll_legal_entity_id
 )
 
 select *

@@ -36,6 +36,7 @@ select
     registrationaddress as registration_address,
     address,
     postaladdress as postal_address,
+    payment_method,
 
     createdat as created_at,
     updatedat as updated_at,

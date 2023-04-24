@@ -19,6 +19,7 @@ select
     street,
     zip,
     phone as phone_number,
+    payment_method,
     created_at,
     updated_at,
     deleted_at,

@@ -37,6 +37,6 @@ snapshots:
         description: |
           {{ doc("deel_employment_payroll_settings__embedded_payroll_enabled") }}
 
-      - name: is_payroll_entity_active
+      - name: is_payroll_entity_setting_active
         description: |
           {{ doc("deel_employment_payroll_settings__is_active") }}
