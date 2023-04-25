@@ -88,7 +88,7 @@ norah_spam_tagged_or_csm as (
         sum(case when tg.tag = 'escalation_requests__necessary_escalation__l2_process_not_documented' then 1 else 0 end) as tags_enablement_escalation_l2_process_not_documented,
         sum(case when tg.tag = 'escalation_requests__necessary_escalation__ckb_-_unclear/missing_information' then 1 else 0 end) as tags_enablement_escalation_ckb_missing_unclear_info,
         sum(case when tg.tag = 'assistance_requests__necessary_assistance__spekit_-_missing/unclear_info' then 1 else 0 end) as tags_enablement_assistance_spekit_missing_unclear_info,
-        sum(case when tg.tag = 'escalation_requests__necessary_escalation__ckb_-_unclear/missing_information' then 1 else 0 end) as tags_enablement_assistance_cbk_missing_unclear_info,
+        sum(case when tg.tag = 'assistance_requests__necessary_assistance__ckb_-_missing/unclear_info' then 1 else 0 end) as tags_enablement_assistance_cbk_missing_unclear_info,
         sum(case when tg.tag = 'assistance_requests__necessary_assistance__no_defined_process' then 1 else 0 end) as tags_enablement_assistance_no_defined
 
     from
