@@ -45,7 +45,7 @@ pivot_via_stage_duration as (
     from int_via_sd
         pivot(sum(hours_to_process) for
             status in ('WAITING_ASSIGNMENT', 'BACKLOG', 'WAITING_FEE_PAYMENT', 'WAITING_FEE_APPROVAL', 'WAITING_INFORMATION',
-            'EMPLOYEE_UPDATE', 'IN_PROGRESS', 'INELIGIBLE', 'DONE')
+            'EMPLOYEE_UPDATE', 'IN_PROGRESS', 'INELIGIBLE', 'DONE', 'CANCELLED')
             ) as cols (id, waiting_assignment, backlog, waiting_fee_payment, waiting_fee_approval,
                 waiting_information, employee_update, in_progress, ineligible, done
             )

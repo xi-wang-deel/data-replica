@@ -28,7 +28,7 @@ final as (
         ) as valid_from,
         max(
             case
-                when via.dbt_valid_to is null and via.status in ('DONE', 'INELIGIBLE') then via.dbt_updated_at
+                when via.dbt_valid_to is null and via.status in ('DONE', 'INELIGIBLE', 'CANCELLED') then via.dbt_updated_at
                 when via.dbt_valid_to is null and via.status != 'DONE' then current_timestamp()
                 else via.dbt_valid_to
             end
@@ -37,7 +37,7 @@ final as (
             when via.status = 'DONE' then 0
             else timestampdiff(hours, valid_from, clean_valid_to)
         end as hours_to_process,
-        coalesce(via.status in ('DONE', 'INELIGIBLE'), false) as is_last_stage
+        coalesce(via.status in ('DONE', 'INELIGIBLE', 'CANCELLED'), false) as is_last_stage
     from
         {{ ref('deel_mobility__visa_immigration_assessments_snapshot') }} as via
         left join rank_order as rt
