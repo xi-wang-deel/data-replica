@@ -20,7 +20,7 @@ models:
         tests:
           - accepted_values:
               values: ['WAITING_ASSIGNMENT', 'BACKLOG', 'WAITING_FEE_PAYMENT', 'WAITING_FEE_APPROVAL', 'WAITING_INFORMATION',
-            'EMPLOYEE_UPDATE', 'IN_PROGRESS', 'INELIGIBLE', 'DONE', 'CANCELLED']
+            'EMPLOYEE_UPDATE', 'IN_PROGRESS', 'INELIGIBLE', 'DONE', 'CANCELLED', 'WAITING_VENDOR']
 
       - name: valid_from
         description: |

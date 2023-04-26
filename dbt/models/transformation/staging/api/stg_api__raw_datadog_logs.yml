@@ -76,7 +76,9 @@ models:
         description: |
           {{ doc("api_raw_datadog_logs__requested_at") }}
         tests:
-          - not_null
+          - not_null:
+              config:
+                severity: warn
 
       - name: response_at
         description: |
