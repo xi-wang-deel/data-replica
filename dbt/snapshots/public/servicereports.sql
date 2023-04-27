@@ -24,8 +24,9 @@ select
     teamid as team_id,
     dpaagreementid as dpa_agreement_id,
     guaranteeid as guarantee_id,
-    status,
     hofy_equipment_id,
+    wework_access_id,
+    status,
 
     createdat as created_at,
     deletedat as deleted_at,

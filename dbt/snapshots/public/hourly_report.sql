@@ -21,6 +21,7 @@ select
     deposit_id,
     payment_cycle_id,
     recurring_report_id,
+    service_report_id,
     
     "WHEN" as reported_at,
     confirmed as is_confirmed,

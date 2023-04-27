@@ -46,7 +46,7 @@ wework_fees_non_eor as (
                 and c.contract_id != 530584
 
             join {{ date_snapshot('servicereports_snapshot', 'servicereports_id') }} sr
-                on c.contract_id = sr.contract_id
+                on ww.id = sr.wework_access_id
                 -- filtering for wework
                 and sr.type = 'wework_access'
                 and sr.status = 'paid'

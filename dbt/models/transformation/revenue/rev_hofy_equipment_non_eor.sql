@@ -46,7 +46,7 @@ hofy_fees_non_eor as (
                 and c.contract_id not in (526984, 536055)
 
             join {{ date_snapshot('servicereports_snapshot', 'servicereports_id') }} sr
-                on c.contract_id = sr.contract_id
+                on he.hofy_equipment_id = sr.hofy_equipment_id
                 -- filtering for hofy
                 and sr.type = 'hofy_equipment'
                 and sr.status = 'paid'

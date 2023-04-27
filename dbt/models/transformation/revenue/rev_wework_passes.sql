@@ -38,21 +38,29 @@ wework_fees as (
         rate * (1 + coalesce(fx_risks, fx_risk, 0)) as _fx_rate
     from
            {{ date_snapshot('wework_access_snapshot' ,'id') }} ww
+
             join {{ date_snapshot('contract_snapshot', 'contract_id') }} c
                 on ww.contract_id = c.contract_id
+
+            join {{ date_snapshot('servicereports_snapshot', 'servicereports_id') }} sr
+                on ww.id = sr.wework_access_id
+
+            join {{ date_snapshot('hourly_report_snapshot', 'hourly_report_id') }} hr
+                on sr.servicereports_id = hr.service_report_id
+                and hr.type = 'wework_access'
+                and hr.status = 'paid'
+
             join {{ date_snapshot('invoices_snapshot', 'invoice_id') }} inv
-                on c.contract_id = inv.contract_id
+                on hr.invoice_id = inv.invoice_id
                 and (inv.status = 'paid'
                 or (inv.status = 'processing'
                     and inv.paid_at is not null)
                     or (inv.processed_at is not null))
+
             join {{ date_snapshot('transactions_snapshot', 'transaction_id') }} tr
                 on tr.invoice_id = inv.invoice_id
                 and tr.transaction_type = 'pay_out'
-            join {{ date_snapshot('hourly_report_snapshot', 'hourly_report_id') }} hr
-                on inv.invoice_id = hr.invoice_id
-                and hr.type = 'wework_access'
-                and hr.status = 'paid'
+
             join {{ date_snapshot('teams_snapshot', 'team_id') }} te
                 on coalesce(tr.team_id, inv.team_id) = te.team_id
                 and te.organization_id != 34305
