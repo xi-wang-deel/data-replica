@@ -57,13 +57,14 @@ class StripeOperator(BaseOperator):
         self.existing_columns = get_table_column_names(
             os.getenv("SNOWFLAKE_RAW_DB"), "api", table_name
         )
-        while True:
+        has_more = True
+        while has_more:
             logging.info(f"Calling URL {endpoint_url}")
             r = make_request(endpoint_url, headers=headers).json()
-            if not r.get("count") or int(r.get("count")) == 0:
-                logging.info("No new records found for " + endpoint_url)
-                break
-            count = int(r.get("count"))
+            # if not r.get("has_more") or bool(r.get("has_more")) == f:
+            #     logging.info("No new records found for " + endpoint_url)
+            #     break
+            has_more = bool(r.get("has_more"))
             result = r.get("data")
             last_record_id = result[-1].get("id")
             starting_after = "&starting_after={last_record_id}".format(
@@ -76,8 +77,6 @@ class StripeOperator(BaseOperator):
             )
             for rsl in result:
                 self._holder(table_name, rsl)
-            if count < 100:
-                break
 
         return
 

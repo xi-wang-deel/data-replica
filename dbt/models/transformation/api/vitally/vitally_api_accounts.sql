@@ -35,7 +35,7 @@ select
     nullif(npsdetractorcount, '')::int as nps_detractor_count,
     nullif(userscount, '')::int as user_count,
     nullif(healthscore, '')::numeric(5,3) as healths_core,
-    nullif(npsscore, '')::numeric(5,3) as nps_score,
+    nullif(npsscore, '')::numeric(6,3) as nps_score,
 
     parse_json(replace(nullif(keyroles, ''), 'None', 'null')) as key_roles,
     parse_json(replace(nullif(traits, ''), 'None', 'null')) as traits,
