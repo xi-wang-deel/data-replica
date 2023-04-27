@@ -30,6 +30,7 @@ with eor_profile_info as (
             on eor.eor_taxdata_id = tx.eor_tax_data_id
         left join {{ ref('eor_icps_snapshot') }} icp
             on eor.icp_id = icp.icp_id
+            and icp.dbt_valid_to is null
         left join {{ ref('dim_legal_entity') }} le
             on eor.legal_entity_id = le.legal_entity_id
         left join {{ ref('dim_legal_entity') }} ble
