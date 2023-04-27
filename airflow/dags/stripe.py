@@ -61,11 +61,10 @@ class StripeOperator(BaseOperator):
         while has_more:
             logging.info(f"Calling URL {endpoint_url}")
             r = make_request(endpoint_url, headers=headers).json()
-            # if not r.get("has_more") or bool(r.get("has_more")) == f:
-            #     logging.info("No new records found for " + endpoint_url)
-            #     break
-            has_more = bool(r.get("has_more"))
+            has_more = r.get("has_more") == "true"
             result = r.get("data")
+            if len(result) < 1:
+                break
             last_record_id = result[-1].get("id")
             starting_after = "&starting_after={last_record_id}".format(
                 last_record_id=last_record_id
