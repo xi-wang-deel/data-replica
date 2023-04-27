@@ -18,6 +18,7 @@ class StripeOperator(BaseOperator):
     def execute(self, context: dict):
         self.missing_cols: Dict[str, set] = {}
         self._fetch_records(endpoint="disputes")
+        self._fetch_records(endpoint="charges")
 
         if not self.tables:
             logging.info("There is no new data to process")
