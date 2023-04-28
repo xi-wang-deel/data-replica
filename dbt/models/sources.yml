@@ -303,6 +303,7 @@ sources:
       - name: events_p2023_01
       - name: events_p2023_02
       - name: events_p2023_03
+      - name: events_p2023_04
       - name: sent_mails_p2022_06
       - name: sent_mails_p2022_07
       - name: sent_mails_p2022_08
@@ -313,6 +314,7 @@ sources:
       - name: sent_mails_p2023_01
       - name: sent_mails_p2023_02
       - name: sent_mails_p2023_03
+      - name: sent_mails_p2023_04
       - name: template
 
   - name: salesforce
