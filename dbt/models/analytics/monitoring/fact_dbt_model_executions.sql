@@ -56,13 +56,20 @@ dbt_dims as (
 ),
 
 dbt_queries as (
-    select * from {{ ref('dbt_queries') }}
+    select
+        *,
+        first_value(case when query_type in ('SELECT', 'CREATE_TABLE_AS_SELECT', 'CREATE_VIEW')
+                    then query_id end ignore nulls)
+            over (partition by dbt_invocation_id, dbt_node_id
+                  order by execution_time_ms desc) as snowflake_query_id
+    from {{ ref('dbt_queries') }}
 ),
 
 dbt_queries_aggregated as (
     select
         dbt_invocation_id as invocation_id,
         dbt_node_id as node_id,
+        max(snowflake_query_id) as snowflake_query_id,
         max(warehouse_name) as warehouse_name,
         max(warehouse_id) as warehouse_id,
         min(warehouse_size) as warehouse_size,
@@ -89,6 +96,7 @@ dbt_queries_aggregated as (
 select
     -- IDs
     executions.invocation_id,
+    dbt_queries_aggregated.snowflake_query_id,
 
     -- Model Info
     dbt_dims.database,
