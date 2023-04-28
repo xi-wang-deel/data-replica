@@ -63,7 +63,10 @@ requirement_spine_for_cross_join as (
 profiles as (
     select distinct
         profile_id,
-        country,
+        case
+            when company_type = 'individual' then tax_residence_country
+            else country
+        end as country,
         company_type
     from {{ ref('base_profile') }}
     where profile_type in ('contractor')
