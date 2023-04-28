@@ -1,0 +1,63 @@
+version: 2
+
+snapshots:
+  - name: deel_public__eor_employee_file_submission_snapshot
+    description: |
+      Data Owner: Charlie Verrell 
+
+      DEV Owner: 
+
+      This snapshot is for tracking historical logs from our deel_public.eor_employee_file_submission data source in PostgreSQL.
+
+    columns:
+      - name: id
+        description: |
+          {{ doc("deel_public__eor_employee_file_submission__id") }}
+        tests:
+          - unique:
+              where: "dbt_valid_to is null"
+          - not_null
+
+      - name: profile_id
+        description: |
+          {{ doc("deel_public__eor_employee_file_submission__profile_id") }}
+
+      - name: requirement_id
+        description: |
+          {{ doc("deel_public__eor_employee_file_submission__requirement_id") }}
+
+      - name: approved_at
+        description: |
+          {{ doc("deel_public__eor_employee_file_submission__approved_at") }}
+
+      - name: archived_at
+        description: |
+          {{ doc("deel_public__eor_employee_file_submission__archived_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_public__eor_employee_file_submission__created_at") }} 
+
+      - name: document_type
+        description: |
+          {{ doc("deel_public__eor_employee_file_submission__document_type") }} 
+
+      - name: filenames
+        description: |
+          {{ doc("deel_public__eor_employee_file_submission__filenames") }}
+
+      - name: rejected_at
+        description: |
+          {{ doc("deel_public__eor_employee_file_submission__rejected_at") }}
+
+      - name: rejection_reason
+        description: |
+          {{ doc("deel_public__eor_employee_file_submission__rejection_reason") }} 
+
+      - name: status
+        description: |
+          {{ doc("deel_public__eor_employee_file_submission__status") }} 
+
+      - name: update_notes
+        description: |
+          {{ doc("deel_public__eor_employee_file_submission__update_notes") }}

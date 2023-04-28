@@ -1,0 +1,37 @@
+version: 2
+
+models:
+  - name: stg_deel_public__employee_document_data
+    description: |
+      Data Owner: Charlie Verrell 
+
+      DEV Owner: 
+
+      Staging file containing document data submitted by employees during onboarding
+
+    columns:
+      - name: document_id
+        description: |
+          {{ doc("stg_deel_public__employee_document_data__document_id") }}
+        tests:
+          - unique
+
+      - name: contract_requirement_id
+        description: |
+          {{ doc("stg_deel_public__employee_document_data__contract_requirement_id") }}
+
+      - name: profile_id
+        description: |
+          {{ doc("stg_deel_public__employee_document_data__profile_id") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__employee_document_data__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__employee_document_data__updated_at") }}
+
+      - name: metadata
+        description: |
+          {{ doc("stg_deel_public__employee_document_data__metadata") }} 

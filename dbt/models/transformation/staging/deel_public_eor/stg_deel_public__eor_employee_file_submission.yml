@@ -1,0 +1,61 @@
+version: 2
+
+models:
+  - name: stg_deel_public__eor_employee_file_submission
+    description: |
+      Data Owner: Charlie Verrell 
+
+      DEV Owner: 
+
+      Staging file containing latest snapshot of eor_employee_file_submission
+
+    columns:
+      - name: submission_id
+        description: |
+          {{ doc("deel_public__eor_employee_file_submission__id") }}
+        tests:
+          - unique
+
+      - name: profile_id
+        description: |
+          {{ doc("deel_public__eor_employee_file_submission__profile_id") }}
+
+      - name: contract_requirement_id
+        description: |
+          {{ doc("deel_public__eor_employee_file_submission__requirement_id") }}
+
+      - name: approved_at
+        description: |
+          {{ doc("deel_public__eor_employee_file_submission__approved_at") }}
+
+      - name: archived_at
+        description: |
+          {{ doc("deel_public__eor_employee_file_submission__archived_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_public__eor_employee_file_submission__created_at") }} 
+
+      - name: document_type
+        description: |
+          {{ doc("deel_public__eor_employee_file_submission__document_type") }} 
+
+      - name: filenames
+        description: |
+          {{ doc("deel_public__eor_employee_file_submission__filenames") }}
+
+      - name: rejected_at
+        description: |
+          {{ doc("deel_public__eor_employee_file_submission__rejected_at") }}
+
+      - name: rejection_reason
+        description: |
+          {{ doc("deel_public__eor_employee_file_submission__rejection_reason") }} 
+
+      - name: status
+        description: |
+          {{ doc("deel_public__eor_employee_file_submission__status") }} 
+
+      - name: update_notes
+        description: |
+          {{ doc("deel_public__eor_employee_file_submission__update_notes") }}
