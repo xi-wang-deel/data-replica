@@ -3,7 +3,7 @@
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'sorted_public',
-    tags = ['sorted','daily']
+    tags = ['sorted','hourly']
   )
 }}
 
@@ -19,7 +19,7 @@ with date_base as (
         end as is_month_last_day_or_now
 
     from {{ ref('dim_date') }} as d
-    where d.date < current_date()
+    where d.date <= current_date()
 
 ),
 

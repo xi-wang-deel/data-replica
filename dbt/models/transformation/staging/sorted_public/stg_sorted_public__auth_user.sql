@@ -2,7 +2,7 @@
   config(
     materialized = 'view',
     schema = 'sorted_public',
-    tags = ['sorted', 'daily']
+    tags = ['sorted', 'hourly']
   )
 }}
 
