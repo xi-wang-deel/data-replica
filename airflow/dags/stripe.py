@@ -61,7 +61,7 @@ class StripeOperator(BaseOperator):
         while has_more:
             logging.info(f"Calling URL {endpoint_url}")
             r = make_request(endpoint_url, headers=headers).json()
-            has_more = r.get("has_more") == "true"
+            has_more = r.get("has_more")
             result = r.get("data")
             if len(result) < 1:
                 break
