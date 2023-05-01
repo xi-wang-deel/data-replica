@@ -10,3 +10,4 @@ sources:
       - name: time_offs
       - name: time_off_types
       - name: policies
+      - name: policy_types
