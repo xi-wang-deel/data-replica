@@ -16,7 +16,7 @@ with final as (
         uid,
 
         -- Strings
-        status,
+        status as approval_status,
         comment,
 
         -- Numerics
