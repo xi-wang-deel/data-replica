@@ -61,6 +61,7 @@ view: fact_dbt_model_executions {
       label: "Model Deep-Dive"
       url: "https://deel.cloud.looker.com/dashboards/1526?Dbt+Run+Started+Date={{ _filters['fact_dbt_model_executions.dbt_run_started_date'] | url_encode }}&Breakdown+Parameter={{ _filters['fact_dbt_model_executions.breakdown_parameter'] | url_encode }}&Resource+Type={{ _filters['fact_dbt_model_executions.resource_type'] | url_encode }}&Model={{ value }}"
     }
+    drill_fields: [drill_set*]
   }
 
   dimension_group: query_completed {
@@ -108,6 +109,16 @@ view: fact_dbt_model_executions {
     description: "The complete list of tags as an array (so sub-string filtering doesn't work :( )"
     type: string
     sql: ${TABLE}."TAGS" ;;
+  }
+
+  dimension: snowflake_query_id {
+    description: "The query ID of the longest taking SELECT / CREATE TABLE AS SELECT / CREATE VIEW query"
+    type: string
+    sql: ${TABLE}."SNOWFLAKE_QUERY_ID" ;;
+    link: {
+      label: "Query Profile"
+      url: "https://app.snowflake.com/eu-west-1/dd28057/#/compute/history/queries/{{ value }}/profile"
+    }
   }
 
   dimension: frequency {
@@ -231,6 +242,7 @@ view: fact_dbt_model_executions {
     type: sum
     sql: ${TABLE}."TOTAL_RUN_TIME_SECONDS_DBT" ;;
     value_format_name: decimal_1
+    drill_fields: [drill_set*]
   }
 
   measure: total_runtime_seconds_snowflake {
@@ -238,6 +250,7 @@ view: fact_dbt_model_executions {
     type: sum
     sql: ${TABLE}."TOTAL_RUN_TIME_SECONDS_SNOWFLAKE" ;;
     value_format_name: decimal_1
+    drill_fields: [drill_set*]
   }
 
   measure: avg_runtime_dbt_secs {
@@ -246,6 +259,7 @@ view: fact_dbt_model_executions {
     type: number
     sql: 1.0 * ${total_runtime_seconds_dbt} / nullif(${num_invocations}, 0) ;;
     value_format_name: decimal_1
+    drill_fields: [drill_set*]
   }
 
   measure: avg_runtime_dbt_mins {
@@ -253,37 +267,40 @@ view: fact_dbt_model_executions {
     description: "The average number of seconds each dbt invocation took"
     type: number
     sql: ${avg_runtime_dbt_secs} / 60.0 ;;
-    value_format_name: decimal_1
+    value_format_name: decimal_2
+    drill_fields: [drill_set*]
   }
 
   measure: total_runtime_minutes_dbt {
     group_label: "Query Timing"
     type: number
     sql: ${total_runtime_seconds_dbt} / 60.0 ;;
-    value_format_name: decimal_1
+    value_format_name: decimal_2
+    drill_fields: [drill_set*]
   }
 
   measure: total_runtime_minures_snowflake {
     group_label: "Query Timing"
     type: number
     sql: ${total_runtime_seconds_snowflake} / 60.0 ;;
-    value_format_name: decimal_1
+    value_format_name: decimal_2
+    drill_fields: [drill_set*]
   }
 
   measure: total_runtime_hours_dbt {
     group_label: "Query Timing"
     type: number
     sql: ${total_runtime_seconds_dbt} / 60.0 / 60.0 ;;
-    value_format_name: decimal_1
+    value_format_name: decimal_2
+    drill_fields: [drill_set*]
   }
 
   measure: total_runtime_hours_snowflake {
     group_label: "Query Timing"
     type: number
-    sql: round(${total_runtime_seconds_snowflake} / 60.0 / 60.0,
-      case when {% condition fact_dbt_model_executions.model %} '' {% endcondition %} then 1
-      else 4 end) ;;
-    # value_format_name: decimal_1
+    sql: ${total_runtime_seconds_snowflake} / 60.0 / 60.0 ;;
+    drill_fields: [drill_set*]
+    value_format_name: decimal_2
   }
 
   measure: avg_runtime_per_model_snowflake_secs {
@@ -291,7 +308,7 @@ view: fact_dbt_model_executions {
     description: "The average number of seconds each model execution query took on Snowflake"
     type: number
     sql: 1.0 * ${total_runtime_seconds_snowflake} / (nullif(${num_models} * ${num_invocations}, 0)) ;;
-    value_format_name: decimal_1
+    value_format_name: decimal_2
   }
 
   measure: bytes_scanned {
@@ -312,6 +329,7 @@ view: fact_dbt_model_executions {
     type: sum
     sql: ${TABLE}."COMPUTE_COST" ;;
     value_format_name: usd
+    drill_fields: [drill_set*]
   }
 
   measure: cloud_services_cost {
@@ -320,6 +338,7 @@ view: fact_dbt_model_executions {
     type: sum
     sql: ${TABLE}."CLOUD_SERVICES_COST" ;;
     value_format_name: usd
+    drill_fields: [drill_set*]
   }
 
   measure: total_cost {
@@ -328,6 +347,7 @@ view: fact_dbt_model_executions {
     type: number
     sql: ${compute_cost} + ${cloud_services_cost} ;;
     value_format_name: usd
+    drill_fields: [drill_set*]
   }
 
   measure: cloud_services_credits_used {
@@ -375,9 +395,9 @@ view: fact_dbt_model_executions {
     description: "The number of hours the query took to compile on Snowflake"
     group_label: "Query Timing - Detailed"
     type: sum
-    sql: round(${TABLE}."COMPILATION_TIME_SECONDS_SNOWFLAKE" / 60.0 / 60.0,
-      case when {% condition fact_dbt_model_executions.model %} '' {% endcondition %} then 1
-      else 4 end) ;;
+    sql: ${TABLE}."COMPILATION_TIME_SECONDS_SNOWFLAKE" / 60.0 / 60.0 ;;
+      # case when {% condition fact_dbt_model_executions.model %} '' {% endcondition %} then 1
+      # else 4 end) ;;
     # value_format_name: decimal_1
   }
 
@@ -401,10 +421,11 @@ view: fact_dbt_model_executions {
     description: "The number of hours the query took to execute on Snowflake"
     group_label: "Query Timing - Detailed"
     type: sum
-    sql: round(${TABLE}."EXECUTION_TIME_SECONDS_SNOWFLAKE" / 60.0 / 60.0,
-      case when {% condition fact_dbt_model_executions.model %} '' {% endcondition %} then 1
-      else 4 end)  ;;
-    # value_format_name: decimal_1
+    sql: --round(
+      ${TABLE}."EXECUTION_TIME_SECONDS_SNOWFLAKE" / 60.0 / 60.0 ;;
+      # case when {% condition fact_dbt_model_executions.model %} '' {% endcondition %} then 1
+      # else 4 end)  ;;
+    value_format_name: decimal_2
   }
 
 
@@ -428,10 +449,10 @@ view: fact_dbt_model_executions {
     description: "The number of hours the query spent in overload status on Snowflake, due to the cluster being unavailable"
     group_label: "Query Timing - Detailed"
     type: sum
-    sql: round(${TABLE}."QUEUED_OVERLOAD_TIME_SECONDS_SNOWFLAKE" / 60.0 / 60.0,
-      case when {% condition fact_dbt_model_executions.model %} '' {% endcondition %} then 1
-      else 4 end) ;;
-    # value_format_name: decimal_1
+    sql: ${TABLE}."QUEUED_OVERLOAD_TIME_SECONDS_SNOWFLAKE" / 60.0 / 60.0 ;;
+      # case when {% condition fact_dbt_model_executions.model %} '' {% endcondition %} then 1
+      # else 4 end) ;;
+    value_format_name: decimal_2
   }
 
   measure: queued_provisioning_time_seconds_snowflake {
@@ -476,7 +497,6 @@ view: fact_dbt_model_executions {
     value_format_name: decimal_1
   }
 
-
   measure: cost_per_invocation {
     group_label: "Snowflake Costs"
     type: number
@@ -489,6 +509,18 @@ view: fact_dbt_model_executions {
     type: number
     sql: 1.0 * ${total_cost} / nullif(${num_model_executions}, 0) ;;
     value_format: "$0.0000"
+  }
+
+  set: drill_set {
+    fields: [
+      snowflake_query_id,
+      schema,
+      model,
+      query_started_time,
+      query_completed_time,
+      compute_cost,
+      cloud_services_cost
+    ]
   }
 
 }
