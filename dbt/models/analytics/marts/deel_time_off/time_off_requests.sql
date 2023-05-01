@@ -15,10 +15,12 @@ with final as (
         e.time_off_event_id,
         e.time_off_id,
         e.policy_id,
+        ta.approval_rule_id,
         coalesce(bp.profile_id, p.client_profile_id) as profile_id,
         p.organization_id,
         coalesce(p.client_profile_id is not null, false) as is_client_profile,
         coalesce(p.hris_profile_id is not null, false) as is_hris_profile,
+        ta.approval_status,
         e.type,
         e.description,
         e.tracking_period,
@@ -26,6 +28,7 @@ with final as (
         e.event_date,
         e.expiration_date,
         e.accrual_date,
+        ta.updated_at as approval_last_updated_at,
         e.created_at,
         e.updated_at
     from
@@ -40,6 +43,10 @@ with final as (
             and bp.is_employee = true
         left join {{ ref('stg_deel_time_off__policies') }} as ps
             on ps.policy_id = e.policy_id
+        left join {{ ref('stg_deel_time_off__time_off_approvals') }} ta
+            on ta.time_off_id = e.time_off_id
+        left join {{ ref('stg_deel_time_off__approval_rules') }} ar
+            on ar.id = ta.approval_rule_id
 )
 
 select *
