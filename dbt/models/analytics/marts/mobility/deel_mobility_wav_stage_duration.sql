@@ -13,6 +13,7 @@
 
 with final as (
     select
+        sd.unique_key,
         sd.id,
         sd.status,
         sd.hours_to_process,

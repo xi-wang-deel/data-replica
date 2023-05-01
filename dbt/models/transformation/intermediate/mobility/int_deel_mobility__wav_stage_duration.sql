@@ -18,6 +18,7 @@ with rank_order as (
 
 final as (
     select
+        {{ dbt_utils.surrogate_key(['wav.id', 'wav.status']) }} as unique_key,
         wav.id,
         wav.status,
         min(
@@ -43,7 +44,7 @@ final as (
         left join rank_order as rt
             on rt.id = wav.id
             and rt.status = wav.status
-    group by 1,2
+    group by 1,2,3
 )
 
 select *
