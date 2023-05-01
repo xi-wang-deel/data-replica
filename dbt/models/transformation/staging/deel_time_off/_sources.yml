@@ -7,6 +7,7 @@ sources:
       - name: approval_rules
       - name: events
       - name: profiles
+      - name: time_off_approvals
       - name: time_offs
       - name: time_off_types
       - name: policies
