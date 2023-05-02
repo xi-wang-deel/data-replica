@@ -128,6 +128,14 @@ explore:  deel_mobility_work_authorization_verifications {
     sql_on: ${dim_profile.profile_id} = ${deel_mobility_work_authorization_verifications.employee_experience_profile_id} ;;
   }
 
+  join: deel_mobility_wav_stage_duration {
+    from: deel_mobility_wav_stage_duration
+    view_label: "WAV Time in Status"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${deel_mobility_work_authorization_verifications.id} = ${deel_mobility_wav_stage_duration.id} ;;
+  }
+
 }
 
 explore:  deel_mobility_visas {
@@ -184,6 +192,14 @@ explore:  deel_mobility_visa_immigration_assessments {
     type:  left_outer
     relationship: one_to_many
     sql_on: ${deel_mobility_via_additional_questions.assessment_id} = ${deel_mobility_visa_immigration_assessments.id};;
+  }
+
+  join: deel_mobility_via_stage_duration {
+    from: deel_mobility_via_stage_duration
+    view_label: "VIA Time in Status"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${deel_mobility_visa_immigration_assessments.id} = ${deel_mobility_via_stage_duration.id} ;;
   }
 }
 

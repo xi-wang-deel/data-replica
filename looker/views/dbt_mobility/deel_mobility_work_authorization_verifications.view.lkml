@@ -78,6 +78,11 @@ view: deel_mobility_work_authorization_verifications {
     sql: ${TABLE}."STATUS" ;;
   }
 
+  dimension: is_complete {
+    type: yesno
+    sql: coalesce(${status} IN ("APPROVED", "REJECTED", "CANCELLED"), FALSE) ;;
+  }
+
   dimension_group: updated {
     type: time
     timeframes: [
@@ -190,6 +195,12 @@ view: deel_mobility_work_authorization_verifications {
     drill_fields: [wav_drill_set*]
   }
 
+  measure: count_complete {
+    type: count
+    filters: [status: "APPROVED, REJECTED, CANCELLED"]
+    drill_fields: [wav_drill_set*]
+  }
+
   measure: avg_hours_in_waiting_assignment {
     type: average
     value_format: "0.##"
@@ -249,6 +260,12 @@ view: deel_mobility_work_authorization_verifications {
   measure: avg_hours_to_process_wav {
     type: average
     sql: ${hours_to_process_wav} ;;
+    drill_fields: [wav_drill_set*]
+  }
+
+  measure: avg_wav_tickets_complete {
+    type: average
+    sql: sum(case when ${is_complete} = TRUE then 1 else 0 end)  ;;
     drill_fields: [wav_drill_set*]
   }
 

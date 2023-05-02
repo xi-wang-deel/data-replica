@@ -1,0 +1,54 @@
+view: deel_mobility_wav_stage_duration {
+  sql_table_name: "DBT_MOBILITY"."DEEL_MOBILITY_WAV_STAGE_DURATION"
+    ;;
+
+########### DIMENSIONS ###################
+
+  dimension: unique_key {
+    type: string
+    primary_key: yes
+    sql: ${TABLE}."UNIQUE_KEY" ;;
+  }
+
+  dimension: id {
+    type: string
+    sql: ${TABLE}."ID" ;;
+  }
+
+  dimension: hours_to_process {
+    type: number
+    sql: ${TABLE}."HOURS_TO_PROCESS" ;;
+    drill_fields: [wav_stage_duration_set*]
+  }
+
+  dimension: is_last_stage {
+    type: yesno
+    sql: ${TABLE}."IS_LAST_STAGE" ;;
+  }
+
+  dimension: status {
+    type: string
+    sql: ${TABLE}."STATUS" ;;
+  }
+
+
+########### MEASURES ###################
+
+  measure: count {
+    type: count
+    drill_fields: [wav_stage_duration_set*]
+  }
+
+  measure: avg_hours_to_process {
+    description: "Average hours to process WAV case by status"
+    type: average
+    value_format_name: "decimal_2"
+    sql: ${hours_to_process} ;;
+  }
+
+########### SETS ###################
+
+ set: wav_stage_duration_set {
+   fields: [id, status, hours_to_process, is_last_stage]
+ }
+}

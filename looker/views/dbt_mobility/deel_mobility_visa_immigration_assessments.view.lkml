@@ -177,6 +177,12 @@ view: deel_mobility_visa_immigration_assessments {
     drill_fields: [via_drill*]
   }
 
+  measure: count_completed {
+    type: count
+    filters: [status: "INELIGIBLE, DONE, CANCELLED"]
+    drill_fields: [via_drill*]
+  }
+
   measure: avg_hours_in_waiting_assignment {
     type: average
     value_format: "0.##"
