@@ -21,6 +21,7 @@ with final as (
         coalesce(p.client_profile_id is not null, false) as is_client_profile,
         coalesce(p.hris_profile_id is not null, false) as is_hris_profile,
         p.country as worker_country,
+        p.worker_type,
         ta.approval_status,
         e.type,
         e.description,
