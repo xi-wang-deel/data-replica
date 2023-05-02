@@ -9,7 +9,8 @@ with lead_contact_base as (
     select
         email,
         created_date,
-        utm_campaign_c as sfdc_utm_campaign
+        utm_campaign_c as sfdc_utm_campaign,
+        utm_content_c as sfdc_utm_content
     from --raw.salesforce.lead
         {{ source('salesforce','lead') }}
     where email is not null
@@ -20,7 +21,8 @@ with lead_contact_base as (
     select
         email,
         created_date,
-        utm_campaign_c as sfdc_utm_campaign
+        utm_campaign_c as sfdc_utm_campaign,
+        utm_content_c as sfdc_utm_content
     from --raw.salesforce.contact
         {{ source('salesforce','contact') }}
     where email is not null
@@ -32,7 +34,8 @@ with lead_contact_base as (
 lead_contact_unified as (
     select
         email,
-        sfdc_utm_campaign
+        sfdc_utm_campaign,
+        sfdc_utm_content
     from lead_contact_base
     qualify row_number() over (partition by email order by created_date desc) = 1
 ),
@@ -47,6 +50,7 @@ google_camp_id_name_overwrite as (
 select
     u.email,
     coalesce(g.campaign_name, u.sfdc_utm_campaign) as sfdc_utm_campaign,
+    u.sfdc_utm_content,
     case when u.sfdc_utm_campaign rlike '[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]' then 'google_paid_ads'
          when u.sfdc_utm_campaign ilike 'search%' then 'google_paid_ads'
          when u.sfdc_utm_campaign ilike '%email-newsletter%' then 'email-newsletter'

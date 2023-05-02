@@ -316,6 +316,7 @@ select
         when sf.lead_source = 'Inbound-LinkedIn' and sf.lead_source_details = 'Standard' then 'lead_gen_form'
         when sf.lead_source in ('Inbound-Partnerships', 'Inbound-Self Signup', 'Inbound-Intercom', 'Inbound-Webinar', 'Inbound-Event', 'Inbound - Webinar', 'Inbound - Event', 'Inbound-LinkedIn', 'Inbound-In-App', 'Inbound-G2') then null
         when h.channel_first_touch = 'google_paid_ads' and h.channel_last_touch = 'google_paid_ads' and h.campaign_first_touch = h.campaign_last_touch and (h.ad_first_touch = ('') or h.ad_first_touch is null) then null --some google ads registered as null and blank
+        when h.channel_first_touch is null and h.ad_first_touch is null and suc.channel is not null and suc.sfdc_utm_content is not null then suc.sfdc_utm_content
         else h.ad_first_touch
     end as ad_first_touch,
     case
@@ -323,6 +324,7 @@ select
         when sf.lead_source = 'Inbound-LinkedIn' and sf.lead_source_details = 'Standard' then 'lead_gen_form'
         when sf.lead_source in ('Inbound-Partnerships', 'Inbound-Self Signup', 'Inbound-Intercom', 'Inbound-Webinar', 'Inbound-Event', 'Inbound - Webinar', 'Inbound - Event', 'Inbound-LinkedIn', 'Inbound-In-App', 'Inbound-G2') then null
         when h.channel_first_touch = 'google_paid_ads' and h.channel_last_touch = 'google_paid_ads' and h.campaign_first_touch = h.campaign_last_touch and (h.ad_last_touch = ('') or h.ad_last_touch is null) then null --some google ads registered as null and blank
+        when h.channel_last_touch is null and h.ad_last_touch is null and suc.channel is not null and suc.sfdc_utm_content is not null then suc.sfdc_utm_content
         else h.ad_last_touch
     end as ad_last_touch,
     case
