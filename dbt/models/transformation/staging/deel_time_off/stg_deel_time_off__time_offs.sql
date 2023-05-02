@@ -1,0 +1,45 @@
+-- stg_deel_time_off__time_offs.sql
+
+{{ config(
+    materialized = 'view',
+    schema = 'deel_time_off',
+    tags = ['hourly']
+) }}
+
+with final as (
+    select
+        -- IDs
+        id as time_off_id,
+        time_off_type_id,
+        requester_profile_id,
+        recipient_profile_id,
+        uid,
+
+        -- Strings
+        description,
+        other_type_description,
+        reason,
+        status,
+
+        -- Numerics
+        amount,
+
+        -- Booleans
+        is_paid,
+
+        -- Dates
+        start_date,
+        end_date,
+        half_start_date,
+        half_end_date,
+
+        -- Timestamps
+        requested_at,
+        created_at,
+        updated_at,
+        _fivetran_synced
+    from {{ active_snapshot('deel_time_off__time_offs_snapshot') }}
+)
+
+select *
+from final

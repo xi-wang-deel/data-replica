@@ -1,0 +1,83 @@
+version: 2
+
+models:
+  - name: stg_deel_time_off__time_offs
+    description: |
+      Data Owner: Elijah Evans, Platform Team
+      Slack Channel ID: C053J8H89K2
+      
+      Dev Owner: Gabriel Giancristofaro, Time Off Team
+      
+      Table storing Deel Time Off data.
+
+    columns:
+      - name: time_off_id
+        description: |
+          {{ doc("deel_time_off_time_offs__time_off_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: time_off_type_id
+        description: |
+          {{ doc("deel_time_off_time_offs__time_off_type_id") }}
+
+      - name: requester_profile_id
+        description: |
+          {{ doc("deel_time_off_time_offs__requester_profile_id") }}
+
+      - name: recipient_profile_id
+        description: |
+          {{ doc("deel_time_off_time_offs__recipient_profile_id") }}
+
+      - name: description
+        description: |
+          {{ doc("deel_time_off_time_offs__description") }}
+
+      - name: other_type_description
+        description: |
+          {{ doc("deel_time_off_time_offs__other_type_description") }}
+
+      - name: reason
+        description: |
+          {{ doc("deel_time_off_time_offs__reason") }}
+
+      - name: status
+        description: |
+          {{ doc("deel_time_off_time_offs__status") }}
+
+      - name: amount
+        description: |
+          {{ doc("deel_time_off_time_offs__amount") }}
+
+      - name: is_paid
+        description: |
+          {{ doc("deel_time_off_time_offs__is_paid") }}
+
+      - name: start_date
+        description: |
+          {{ doc("deel_time_off_time_offs__start_date") }}
+
+      - name: end_date
+        description: |
+          {{ doc("deel_time_off_time_offs__end_date") }}
+
+      - name: half_start_date
+        description: |
+          {{ doc("deel_time_off_time_offs__half_start_date") }}
+
+      - name: half_end_date
+        description: |
+          {{ doc("deel_time_off_time_offs__half_end_date") }}
+
+      - name: requested_at
+        description: |
+          {{ doc("deel_time_off_time_offs__requested_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_time_off_time_offs__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_time_off_time_offs__updated_at") }}
