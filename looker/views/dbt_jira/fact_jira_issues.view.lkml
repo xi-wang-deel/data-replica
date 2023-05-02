@@ -956,6 +956,15 @@ dimension_group: sla_start_timer{
     sql: ${TABLE}.ticket_size ;;
   }
 
+  dimension: manual_redlines_ea_change_required {
+    type: string
+    sql: ${TABLE}.manual_redlines_ea_change_required ;;
+  }
+
+  dimension: off_platform_redlining_level {
+    type: string
+    sql: ${TABLE}.off_platform_redlining_level ;;
+  }
 
 ################################
 #  GLOBAL MOBILITY DIMENSIONS  #
@@ -1696,6 +1705,27 @@ dimension: is_created_day_between_5_days_end_of_month {
     drill_fields: [issue_detail*]
     link: {label: "HRX Daily Tasks - detailed list"  url: "{{ HRX_daily_tasks._link }}&sorts=jira_status_duration.total_business_hours_processing_by_ex+desc"}
     link: {label: "EA Redlining - detailed list"  url: "{{ ea_redlining_drill_down._link }}&sorts=fact_jira_issues.created_day_time+asc"}
+  }
+
+  measure: count_off_platform_redlining_level_1 {
+    type: count
+    drill_fields: [issue_detail*]
+    filters: [off_platform_redlining_level: "Level 1 - Manual redline request, Level 2 - EA change required, Level 3 - Escalated to HRX"]
+    link: {label: "HRX Daily Tasks - detailed list"  url: "{{ HRX_daily_tasks._link }}&sorts=jira_status_duration.total_business_hours_processing_by_ex+desc"}
+  }
+
+  measure: count_off_platform_redlining_level_2 {
+    type: count
+    drill_fields: [issue_detail*]
+    filters: [off_platform_redlining_level: "Level 2 - EA change required, Level 3 - Escalated to HRX"]
+    link: {label: "HRX Daily Tasks - detailed list"  url: "{{ HRX_daily_tasks._link }}&sorts=jira_status_duration.total_business_hours_processing_by_ex+desc"}
+  }
+
+   measure: count_off_platform_redlining_level_3 {
+    type: count
+    drill_fields: [issue_detail*]
+    filters: [off_platform_redlining_level: "Level 3 - Escalated to HRX"]
+    link: {label: "HRX Daily Tasks - detailed list"  url: "{{ HRX_daily_tasks._link }}&sorts=jira_status_duration.total_business_hours_processing_by_ex+desc"}
   }
 
   measure: total_story_points {
