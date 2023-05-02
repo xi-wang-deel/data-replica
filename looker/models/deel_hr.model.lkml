@@ -37,8 +37,8 @@ explore: deel_hr_signup_funnel_days {
   }
 }
 
-explore: time_off_requests {
-  join: time_off_policies {
+explore: time_off_policies {
+  join: time_off_requests {
     type: left_outer
     relationship: one_to_one
     sql_on: ${time_off_requests.policy_id} = ${time_off_policies.policy_id} ;;
