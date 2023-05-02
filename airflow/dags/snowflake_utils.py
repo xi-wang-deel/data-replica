@@ -149,6 +149,7 @@ def check_snapshot_duplicates() -> object:
     takes all snapshot tables found on manifest.json
     and check for duplicates.
     """
+    # to avoid SF connector to pollute the log unnecessary info
     logging.info("Checking for snapshot duplicates")
     manifest = get_snapshot_tables_from_manifest()
     con = snowflake_connection()
@@ -163,6 +164,7 @@ def check_snapshot_duplicates() -> object:
     delete_dups = []
     cnt = 0
     logging.info(f"NUMBER OF SNAPSHOT TABLES: {str(len(manifest.keys()))}")
+    logging.getLogger("snowflake.connector").setLevel(logging.WARNING)
 
     for table, info in manifest.items():
         schema = info["schema"]

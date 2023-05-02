@@ -30,25 +30,40 @@ default_args = {
 
 
 def build_dbt_models(**context):
+    def log_output(output, log_level="info"):
+        """
+         Logs the cmd output line by line
+        This prevents the 256 kb per event limit on AWS cloud watch
+        """
+        for log_line in output.split(r"\n"):
+            if log_level == "info":
+                logging.info(log_line)
+            elif log_level == "warning":
+                logging.warning(log_line)
+
     command = f"dbt --use-experimental-parser --no-write-json build -s tag:hourly {DBT_CONFIG}"
 
     returncode, output = exe_cmd(command)
     if returncode == 0:
         Variable.set("delete_dups_query", "")
-        logging.info(output)
+        log_output(output, "info")
         return "contract_changes"
 
     # Check for dups and delete them
     delete_query = check_snapshot_duplicates()
     if delete_query is None:
-        raise AirflowException(output)
+        # Doing this as the output > 256KB which gets truncated on AWS CloudWatch
+        log_output(output, "info")
+        raise AirflowException(
+            "No duplicates were found! dbt build Failed with another error!! check the log above for details."
+        )
 
     msg = ":large_blue_circle: Found duplicated snapshots.\n"
     msg += "These are being deleetd and dbt will get built on the next run."
     send_slack(msg, context)
 
     Variable.set("delete_dups_query", delete_query)
-    logging.warning(output)
+    log_output(output, "warning")
     return "delete_dups"
 
 
