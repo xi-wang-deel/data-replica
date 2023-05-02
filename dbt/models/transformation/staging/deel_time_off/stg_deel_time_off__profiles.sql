@@ -17,6 +17,7 @@ with final as (
 
         -- Strings
         country,
+        worker_type,
 
         -- Numerics
 

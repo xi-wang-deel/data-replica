@@ -18,6 +18,7 @@ with final as (
         p.organization_id,
         p.name,
         p.description,
+        pt.name as policy_type,
         tt.name as time_off_type_name,
         tt.description as time_off_type_description,
         tt.can_allow_half_day,
@@ -54,6 +55,8 @@ with final as (
         {{ ref('stg_deel_time_off__policies') }} as p
         left join {{ ref('stg_deel_time_off__time_off_types') }} as tt
             on p.policy_id = tt.policy_id
+        left join {{ ref('stg_deel_time_off__policy_types') }} as pt
+            on pt.policy_type_id = p.policy_type_id
 )
 
 select *

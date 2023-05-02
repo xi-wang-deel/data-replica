@@ -1,0 +1,51 @@
+version: 2
+
+models:
+  - name: stg_deel_time_off__time_off_approvals
+    description: |
+      Data Owner: Elijah Evans, Platform Team
+      Slack Channel ID: C053J8H89K2
+      
+      Dev Owner: Gabriel Giancristofaro, Time Off Team
+      
+      Table storing Deel Time Off type data.
+
+    columns:
+      - name: time_off_approval_id
+        description: |
+          {{ doc("deel_time_off_approvals__time_off_approval_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: time_off_id
+        description: |
+          {{ doc("deel_time_off_approvals__time_off_id") }}
+
+      - name: reviewer_profile_id
+        description: |
+          {{ doc("deel_time_off_approvals__reviewer_profile_id") }}
+
+      - name: approval_rule_id
+        description: |
+          {{ doc("deel_time_off_approvals__approval_rule_id") }}
+
+      - name: uid
+        description: |
+          {{ doc("deel_time_off_approvals__uid") }}
+
+      - name: status
+        description: |
+          {{ doc("deel_time_off_approvals__status") }}
+
+      - name: comment
+        description: |
+          {{ doc("deel_time_off_approvals__comment") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_time_off_approvals__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_time_off_approvals__updated_at") }}

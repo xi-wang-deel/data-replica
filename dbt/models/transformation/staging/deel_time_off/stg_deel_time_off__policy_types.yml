@@ -1,0 +1,35 @@
+version: 2
+
+models:
+  - name: stg_deel_time_off__policy_types
+    description: |
+      Data Owner: Elijah Evans, Platform Team
+      Slack Channel ID: C053J8H89K2
+      
+      Dev Owner: Gabriel Giancristofaro, Time Off Team
+      
+      Table storing Deel Time Off policy type data.
+
+    columns:
+      - name: policy_type_id
+        description: |
+          {{ doc("deel_time_off_policy_type__policy_type_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: name
+        description: |
+          {{ doc("deel_time_off_policy_type__name") }}
+
+      - name: description
+        description: |
+          {{ doc("deel_time_off_policy_type__description") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_time_off_policy_type__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_time_off_policy_type__updated_at") }}
