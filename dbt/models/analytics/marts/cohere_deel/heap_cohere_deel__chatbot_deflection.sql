@@ -47,6 +47,7 @@ left join {{ ref('zendesk_support_deel__tickets') }} as t
 left join {{ ref('zendesk_support_deel__users') }} as u
     on u.email = df.agent_email
 where df.is_session_included = true
+and df.workflow_name != 'Divert to chat from webform'
 
 
 
