@@ -402,3 +402,7 @@ Timestamp for record creation
 {% docs deel_time_off_policy_adopters__updated_at %}
 Timestamp for record last update
 {% enddocs %}
+
+{% docs deel_time_off_policy_adopters__policy_country %}
+Country that policy applies to
+{% enddocs %}
