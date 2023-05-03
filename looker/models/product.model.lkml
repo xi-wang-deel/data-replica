@@ -764,3 +764,7 @@ explore: contractor_document_compliance {
 explore: new_roles_per_organization{
   description: "This explore shows if an organization is using a new role from the new feature that Platform Team created. Its a custom data mart for an OKR for Q2.2023"
 }
+
+explore: total_org_and_team_roles{
+  description: "This explore shows if the total roles (team and organization) with their respective org and profile count and total orgs. This explore will be used for Platform team OKRs for Q2.2023"
+}
