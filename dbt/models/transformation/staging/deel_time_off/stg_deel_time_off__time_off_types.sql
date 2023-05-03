@@ -14,7 +14,7 @@ with final as (
         uid,
 
         -- Strings
-        name,
+        name as time_off_type,
         description,
 
         -- Numerics
