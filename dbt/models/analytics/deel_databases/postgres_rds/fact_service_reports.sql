@@ -41,4 +41,4 @@ select
     -- Semi-structured data
 
 from
-     {{ active_snapshot('servicereports_snapshot')}}
+     {{ active_snapshot('servicereports_snapshot') }}
