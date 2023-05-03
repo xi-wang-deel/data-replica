@@ -90,7 +90,7 @@ last_paid_invoice as (
 churn_input as (
     select
         fr.profile_id,
-        max(fr.sales_revenue_date) as last_saas_revenue_date
+        max(fr.revenue_date) as last_saas_revenue_date
     from
         {{ ref('fact_revenues_base') }} fr
         join {{ ref('dim_revenue_stream') }} rs

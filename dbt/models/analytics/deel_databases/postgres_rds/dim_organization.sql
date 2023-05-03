@@ -144,7 +144,7 @@ fake_org_definition as (
 churn_input as (
     select
         fr.organization_id,
-        max(fr.sales_revenue_date) as last_saas_revenue_date
+        max(fr.revenue_date) as last_saas_revenue_date
     from
         {{ ref('fact_revenues_base') }} fr
         join {{ ref('dim_revenue_stream') }} rs
