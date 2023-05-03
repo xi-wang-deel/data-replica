@@ -1,4 +1,4 @@
--- time_off_time_offs.sql
+-- time_off_requests.sql
 
 {{
   config(
@@ -21,6 +21,7 @@ with final as (
         coalesce(p.client_profile_id is not null, false) as is_client_profile,
         coalesce(p.hris_profile_id is not null, false) as is_hris_profile,
         p.country as worker_country,
+        pa.policy_country,
         p.worker_type,
         t.status,
         t.description as time_off_description,
@@ -47,9 +48,11 @@ with final as (
             and bp.profile_type != 'client'
         left join {{ ref('stg_deel_time_off__policies') }} as ps
             on ps.policy_id = tt.policy_id
-        left join {{ ref('stg_deel_time_off__time_off_approvals') }} ta
+        left join {{ ref('int_deel_time_off_policy_adopters') }} as pa
+            on pa.policy_id = tt.policy_id
+        left join {{ ref('stg_deel_time_off__time_off_approvals') }} as ta
             on ta.time_off_id = t.time_off_id
-        left join {{ ref('stg_deel_time_off__approval_rules') }} ar
+        left join {{ ref('stg_deel_time_off__approval_rules') }} as ar
             on ar.id = ta.approval_rule_id
 )
 
