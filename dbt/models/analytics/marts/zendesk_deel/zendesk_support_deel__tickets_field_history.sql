@@ -62,7 +62,9 @@ select
     assignment_time,
     waiting_time_seconds,    ----time between assignment and response/status change
     requested_internal_help,
-    internal_help_request_type
+    internal_help_request_type,
+    is_last_daily_status,
+    days_since_created
     -- IDs
 
 

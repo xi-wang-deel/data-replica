@@ -217,6 +217,19 @@ side_convo_type as ( --- TO BE REPLACED by int_tickets o en mart
     left join zd_tickets as ti
         on t.custom_side_ticket_id = ti.ticket_id
     where ti.custom_support_internal_help_request_type is not null
+),
+
+last_daily_status as (
+    select
+        t.ticket_id,
+        t.updated as date_status,
+        --t.created_at,
+        --datediff('days', t.created_at, t.updated) as days_since_created,
+        t.value as last_daily_status
+    from
+        ticket_field_history as t
+    where t.field_name = 'status'
+    qualify row_number() over(partition by t.ticket_id, date_trunc('day', t.updated) order by t.updated desc) = 1
 )
 
 select
@@ -279,7 +292,9 @@ select
     iff(ca.new_status = 'new' and riht.tagger_id is not null, true, null) as requested_internal_help, --null so that matches current in prod, we can fix later
     iff(requested_internal_help = true, sct.custom_support_internal_help_request_type, null) as internal_help_request_type,
     iff(t.field_name = '360026775198', t.value, null) as root_cause,
-    iff(t.field_name = '1900004961013', t.value, null) as deel_advance_root_cause -- to be reviewed if we can delete
+    iff(t.field_name = '1900004961013', t.value, null) as deel_advance_root_cause, -- to be reviewed if we can delete
+    iff(lds.last_daily_status is not null, 'Yes', null) as is_last_daily_status,
+    iff(lds.last_daily_status is not null, datediff('days', ca.created_at, t.updated), null) as days_since_created
 
 from ticket_field_history as t
     left join zd_users as ur
@@ -328,6 +343,9 @@ from ticket_field_history as t
         on sct.ticket_id = t.ticket_id
     left join zd_tickets as zdt
         on zdt.ticket_id = t.ticket_id
+    left join last_daily_status as lds
+        on lds.ticket_id = t.ticket_id
+        and lds.date_status = t.updated
 
 
 
