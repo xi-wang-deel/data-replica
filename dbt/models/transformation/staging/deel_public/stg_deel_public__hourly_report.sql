@@ -20,6 +20,7 @@ select
     payment_cycle_id,
     recurring_report_id,
     invoice_report_category_id,
+    service_report_id,
 
     -- Strings
     description,

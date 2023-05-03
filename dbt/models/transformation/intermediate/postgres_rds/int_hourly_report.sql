@@ -28,6 +28,7 @@ select
     hr.payment_cycle_id,
     hr.recurring_report_id,
     hr.invoice_report_category_id,
+    hr.service_report_id,
 
     -- Strings
     hr.description,

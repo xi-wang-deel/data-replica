@@ -165,6 +165,11 @@ view: fact_hourly_report {
     sql: ${TABLE}."TYPE" ;;
   }
 
+  dimension: service_report_id {
+    type: number
+    sql: ${TABLE}."SERVICE_REPORT_ID" ;;
+  }
+
   ############################
   # CUSTOM DIMENSIONS
   ############################

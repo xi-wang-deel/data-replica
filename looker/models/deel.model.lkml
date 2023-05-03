@@ -1031,6 +1031,32 @@ explore: fact_contractors {
   label: "Fact Contractors"
 }
 
+explore: fact_service_reports {
+  label: "Service Reports"
+  view_label: "Service Reports"
+
+  join: fact_hourly_report {
+    view_label: "Hourly Report"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_service_reports.servicereports_id} = ${fact_hourly_report.service_report_id} ;;
+  }
+
+  join: fact_contracts {
+    view_label: "Contracts"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_service_reports.contract_id} = ${fact_contracts.contract_id} ;;
+  }
+
+  join: dim_organization {
+    view_label: "Organizations"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_contracts.organization_id} = ${dim_organization.organization_id} ;;
+  }
+}
+
 
 explore: share_authorizations {}
 
