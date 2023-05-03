@@ -4,9 +4,10 @@ import requests
 import subprocess
 import select
 from requests.adapters import HTTPAdapter
+from urllib3 import __version__ as urllib3_version
 from urllib3.util import Retry
 
-from secrets import PR_NUMBER, COMMIT_SHA, GIT_BUILD_EVENT, GITHUB_AUTH_TOKEN # noqa
+from secrets import PR_NUMBER, COMMIT_SHA, GIT_BUILD_EVENT, GITHUB_AUTH_TOKEN  # noqa
 
 logging.basicConfig(
     level=logging.INFO, format="%(asctime)s %(name)s %(levelname)s: %(message)s"
@@ -77,12 +78,22 @@ def get_pr_files(wanted_folders: list = None) -> dict:
 
 def make_request(url: str, headers: dict = None) -> requests.models.Response:
     session = requests.Session()
-    retry = Retry(
-        total=3,
-        status_forcelist=[429, 500, 502, 503, 504],
-        method_whitelist=["HEAD", "GET", "OPTIONS"],
-        backoff_factor=1,
-    )
+
+    # adding this to avoid conflict between allowed_methods and method_whitelist.
+    if urllib3_version < "2.0.0":
+        retry = Retry(
+            total=3,
+            status_forcelist=[429, 500, 502, 503, 504],
+            method_whitelist=["HEAD", "GET", "OPTIONS"],
+            backoff_factor=1,
+        )
+    else:
+        retry = Retry(
+            total=3,
+            status_forcelist=[429, 500, 502, 503, 504],
+            allowed_methods=["HEAD", "GET", "OPTIONS"],
+            backoff_factor=1,
+        )
     adapter = HTTPAdapter(max_retries=retry)
 
     if headers:
