@@ -5683,7 +5683,7 @@ view: tickets{
   }
 
   # Customize: Configure your ticket priority settings
-  dimension: priority {
+  dimension: priority{
     type: string
     sql: case when LOWER(${priority_raw}) = 'low' then '2 - Low'
           when LOWER(${priority_raw}) = 'normal' then '3 - Normal'

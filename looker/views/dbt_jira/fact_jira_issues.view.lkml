@@ -1458,6 +1458,27 @@ measure: count_qualified_leads {
     description: "Calculate if ticket resolution is inside/outside SLA for OSHD (Questions & Issues/ Customer Requests)"
   }
 
+  dimension: sla_calculation_total_processing_time {
+    type: string
+    label: "SLA Status for 'Total Processing Time'"
+    sql: iff(${jira_slas.is_sla_breached} = 'Yes' AND ${jira_slas.sla_name} in ('Total Processing Time'), 'Outside SLA', 'Inside SLA');;
+    description: "Calculate if ticket resolution is inside/outside SLA for 'Total Processing Time'"
+  }
+
+  dimension: sla_calculation_total_resolution_time {
+    type: string
+    label: "SLA Status for 'Total Resolution Time'"
+    sql: iff(${jira_slas.is_sla_breached} = 'Yes' AND ${jira_slas.sla_name} in ('Total Resolution Time'), 'Outside SLA', 'Inside SLA');;
+    description: "Calculate if ticket resolution is inside/outside SLA for 'Total Resolution Time'"
+  }
+
+  dimension: sla_calculation_pending_requestor_sla {
+    type: string
+    label: "SLA Status for 'Pending Requestor SLA'"
+    sql: iff(${jira_slas.is_sla_breached} = 'Yes' AND ${jira_slas.sla_name} in ('Pending Requestor SLA'), 'Outside SLA', 'Inside SLA');;
+    description: "Calculate if ticket resolution is inside/outside SLA for 'Pending Requestor SLA'"
+  }
+
 # dimension: sla_frt {
 #   type: string
 #   label: "SLA First Response Time"
@@ -1780,6 +1801,45 @@ dimension: is_created_day_between_5_days_end_of_month {
     end;;
     filters: {
       field: sla_calculation_temporary
+      value: "Outside SLA"
+    }
+    drill_fields: [issue_detail*]
+  }
+
+  measure: count_outside_sla_total_processing_time {
+    type: count_distinct
+    label: "Count Outside SLA 'Total Processing Time' "
+    sql: case
+          when ${sla_calculation_total_processing_time} = 'Outside SLA' then ${id}
+    end;;
+    filters: {
+      field: sla_calculation_total_processing_time
+      value: "Outside SLA"
+    }
+    drill_fields: [issue_detail*]
+  }
+
+  measure: count_outside_sla_total_resolution_time {
+    type: count_distinct
+    label: "Count Outside SLA 'Total Resolution Time' "
+    sql: case
+          when ${sla_calculation_total_resolution_time} = 'Outside SLA' then ${id}
+    end;;
+    filters: {
+      field: sla_calculation_total_resolution_time
+      value: "Outside SLA"
+    }
+    drill_fields: [issue_detail*]
+  }
+
+  measure: count_outside_sla_pending_requestor_sla {
+    type: count_distinct
+    label: "Count Outside SLA 'Pending Requestor SLA' "
+    sql: case
+          when ${sla_calculation_pending_requestor_sla} = 'Outside SLA' then ${id}
+    end;;
+    filters: {
+      field: sla_calculation_pending_requestor_sla
       value: "Outside SLA"
     }
     drill_fields: [issue_detail*]

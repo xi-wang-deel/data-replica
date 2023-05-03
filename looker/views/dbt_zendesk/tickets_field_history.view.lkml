@@ -425,12 +425,23 @@ view: tickets_field_history {
     sql: ${cx_ticket_status} = 'reopened'  ;;
   }
 
+  dimension: is_ticket_last_daily_status {
+    type: yesno
+    sql: ${TABLE}.is_last_daily_status = 'Yes'  ;;
+  }
+
+  dimension: days_since_ticket_created {
+    type: number
+    sql: ${TABLE}.days_since_created  ;;
+  }
+
   ########### MEASURES #################
   ######################################
 
   measure: count {
     type: count
     drill_fields: [volume_detail*]
+    link: {label: "Status/Days Open Detail"  url: "{{ open_detail._link }}&sorts=tickets_field_history.days_since_ticket_created+desc"}
   }
 
   measure: average {
@@ -780,7 +791,11 @@ view: tickets_field_history {
     fields: [tickets.ticket_link, cx_ticket_status, assigned_agent_id, assigned_agent, assigned_agent_team_lead, assigned_agent_pod, reopened_by, updated_raw ]
   }
 
-
+  measure: open_detail {
+    drill_fields: [tickets.ticket_link,assigned_agent, value, days_since_ticket_created, tickets.created_date, updated_date]
+    hidden:yes
+    sql: 1=1 ;;
+  }
 
 
 

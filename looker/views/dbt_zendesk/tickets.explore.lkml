@@ -174,6 +174,14 @@ explore: tickets {
     relationship: one_to_many
   }
 
+  join: jira_subtasks {
+    from: fact_jira_issues
+    view_label: "Ι Jira Subtasks"
+    type: left_outer
+    sql_on: ${fact_jira_issues.id} = ${jira_subtasks.epic_issue_id} and ${jira_subtasks.issue_type} = 'Subtask';;
+    relationship: one_to_many
+  }
+
   join: evaluations {
     from: evaluations
     view_label: "Playvox"
