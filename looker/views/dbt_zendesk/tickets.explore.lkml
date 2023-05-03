@@ -236,6 +236,14 @@ explore: tickets {
     relationship: one_to_many
   }
 
+  join: keywords {
+    from: keywords
+    view_label: "NLP Keywords"
+    type: left_outer
+    sql_on: ${keywords.ticket_id} = ${tickets.id} ;;
+    relationship: one_to_one
+  }
+
   # join: eor_employee_onboarding_flows {
   #   from: fact_eor_employee_onboarding_flows
   #   type: left_outer
