@@ -29,6 +29,7 @@ select
     a.partner_type_c_c as partner_type,
     a.is_reseller_c as is_reseller,
     a.record_type_id as record_type_id,
+    rt.name as account_record_type,
     coalesce(a.company_size_c::text, a.company_size_number_c::text,a.team_size_segment_c::text) as company_size,
     case
         when replace(company_size, ' ', '') in ('0-1', '1-1', '1-10', '1to10', '2-10', '1-50', '10-15', '1-15', 'SMB', '10 - 19', '10 to 50', '2-10 employees', '0-10', '10 - 50', '0 - 9', '20 - 49', '0-50', '20 - 49', '0 - 9', '10 - 19') then '1. Lower SMB: 1-50'
@@ -71,7 +72,8 @@ select
 from {{ source('salesforce', 'account') }} as a
     left join {{ ref('input_for_clean_countries') }} as ifcc
         on lower(ifcc.map_from) = lower(a.billing_country)
+    left join {{ ref('sf_record_type') }} as rt
+        on rt.record_type_id = a.record_type_id
+        and rt.is_active
 
 where a.is_deleted = false
-order by 1
-

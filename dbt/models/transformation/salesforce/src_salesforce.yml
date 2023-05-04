@@ -14,6 +14,7 @@ sources:
       - name: task
       - name: opportunity_team_member
       - name: account_team_member
+      - name: record_type
       - name: opportunity_contact_role
       - name: opportunity_line_items
       - name: campaign_member
