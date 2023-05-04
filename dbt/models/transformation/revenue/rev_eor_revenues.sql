@@ -54,7 +54,9 @@ eor_invoices as (
     sum(ifnull(hr.deel_commission, 0)) as adjustments,
     sum(iff(lower(hr.description) ilike any ('%immigration%processing%fee%', '%immigration%business%letter%'), hr.revenue, 0)) as immigration_fees,
     sum(iff(lower(hr.description) ilike any ('%government%statutory%legal%', '%government%fee%'), hr.revenue, 0)) as government_fees,
-    sum(iff(lower(hr.description) ilike any ('%documentation%fee%'), hr.revenue, 0)) as documentation_fee
+    sum(iff(lower(hr.description) ilike any ('%documentation%fee%'), hr.revenue, 0)) as documentation_fee,
+    sum(iff(hr.type = 'local_collection_fee', hr.total, 0)) as local_collection_fee
+
   from
     {{ date_snapshot('invoices_snapshot', 'invoice_id') }} inv
     join {{ date_snapshot('contract_snapshot', 'contract_id') }} c
@@ -113,6 +115,8 @@ eor_conversion as (
         coalesce(e.government_fees / fx_rate, 0) as government_fees_usd,
         coalesce(e.documentation_fee, 0) as documentation_fee,
         coalesce(e.documentation_fee / fx_rate, 0) as documentation_fee_usd,
+        coalesce(e.local_collection_fee, 0) as local_collection_fee,
+        coalesce(e.local_collection_fee / fx_rate, 0) as local_collection_fee_usd,
         e.original_eor_management_commission,
         e.has_work_visa,
         e.mgmt_fee_from_eor_sow,
@@ -188,6 +192,8 @@ select
     government_fees_usd,
     documentation_fee,
     documentation_fee_usd,
+    local_collection_fee,
+    local_collection_fee_usd,
 
     immigration_fees + government_fees + documentation_fee as mobility_revenue,
     immigration_fees_usd + government_fees_usd + documentation_fee_usd as mobility_revenue_usd,
