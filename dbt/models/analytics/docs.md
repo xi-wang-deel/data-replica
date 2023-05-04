@@ -133,7 +133,7 @@ Employee email address
 {% enddocs %}
 
 {% docs contract_currency %}
-
+Contract currency. Currency in which employee or contractor gets paid.
 {% enddocs %}
 
 {% docs fx_rate %}
@@ -608,4 +608,112 @@ Funnel step on which employee onboarding got cancelled.
 | Step 6 - EA not countersigned by Deel    |
 | Step 6 - EA countersigned by Deel        |
 
+{% enddocs %}
+
+{% docs was_any_deposit_collected %}
+Flag (T/F) - was there any deposit paid (either accrual or standard)?
+{% enddocs %}
+
+{% docs accrual_deposit_amount_usd %}
+Amount in USD of total accrual deposit paid.
+{% enddocs %}
+
+{% docs accrual_deposit_amount %}
+Amount in local currency of total accrual deposit paid.
+{% enddocs %}
+
+{% docs accrual_deposit_amount_money_received %}
+Amount in local currency of total accrual deposit paid for which money was received.
+{% enddocs %}
+
+{% docs accrual_deposit_amount_usd_money_received %}
+Amount in USD of total accrual deposit paid for which money was received.
+{% enddocs %}
+
+{% docs count_accrual_deposit_installments_paid %}
+How many installments of accrual deposit were paid?
+{% enddocs %}
+
+{% docs accrual_deposit_first_invoice_issued_at %}
+Timestamp when first accrual deposit invoice was issued.
+{% enddocs %}
+
+{% docs accrual_deposit_first_invoice_paid_at %}
+Timestamp when first accrual deposit invoice was paid.
+{% enddocs %}
+
+{% docs standard_deposit_amount_usd %}
+Amount in USD of standard deposit paid.
+{% enddocs %}
+
+{% docs standard_deposit_amount %}
+Amount in local currency of standard deposit paid.
+{% enddocs %}
+
+{% docs standard_deposit_amount_usd_money_received %}
+Amount in USD of standard deposit paid for which money was received.
+{% enddocs %}
+
+{% docs standard_deposit_amount_money_received %}
+Amount in local currency of standard deposit paid for which money was received.
+{% enddocs %}
+
+{% docs count_standard_deposit_invoices_paid %}
+How many invoices with standard deposits were paid?
+{% enddocs %}
+
+{% docs standard_deposit_currency %}
+Currency of a paid invoice of EOR_DEPOSIT type.
+{% enddocs %}
+
+{% docs standard_deposit_invoice_issued_at %}
+Timestamp when standard deposit invoice was issued.
+{% enddocs %}
+
+{% docs standard_deposit_invoice_paid_at %}
+Timestamp when standard deposit invoice was paid.
+{% enddocs %}
+
+{% docs deposit_refund_amount_usd %}
+Amount in USD of deposit refund paid.
+{% enddocs %}
+
+{% docs deposit_refund_amount %}
+Amount in local currency of deposit refund paid.
+{% enddocs %}
+
+{% docs count_deposit_refund_invoices_paid %}
+How many invoices with deposit refund were paid?
+{% enddocs %}
+
+{% docs deposit_refund_currency %}
+Currency of a deposit refund.
+{% enddocs %}
+
+{% docs deposit_refund_invoice_issued_at %}
+Timestamp when deposit refund invoice was issued.
+{% enddocs %}
+
+{% docs deposit_refund_invoice_paid_at %}
+Timestamp when deposit refund invoice was paid.
+{% enddocs %}
+
+{% docs expected_standard_deposit_currency %}
+Currency of an invoice of EOR_DEPOSIT type that is currency open, processing or pending.
+{% enddocs %}
+
+{% docs expected_standard_deposit_amount_usd %}
+Amount in USD of standard deposit expected to be paid - invoice on statuses: open, processing or pending.
+{% enddocs %}
+
+{% docs expected_standard_deposit_amount %}
+Amount in local currency of standard deposit expected to be paid - invoice on statuses: open, processing or pending.
+{% enddocs %}
+
+{% docs expected_standard_deposit_invoice_issued_at %}
+Timestamp when standard deposit invoice was issued - invoice on statuses: open, processing or pending.
+{% enddocs %}
+
+{% docs deposit_net_position_amount_usd %}
+Net position of deposits [USD] - calculated as [accrual deposit amount USD] + [standard deposit amount USD] - [deposit refund amount USD].
 {% enddocs %}
