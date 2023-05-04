@@ -87,6 +87,11 @@ view: time_off_policies {
     sql: ${TABLE}."ORGANIZATION_ID" ;;
   }
 
+  dimension: policy_country {
+    type: string
+    sql: ${TABLE}."POLICY_COUNTRY" ;;
+  }
+
   dimension_group: policy_created {
     type: time
     timeframes: [
@@ -133,6 +138,11 @@ view: time_off_policies {
       year
     ]
     sql: ${TABLE}."POLICY_UPDATED_AT";;
+  }
+
+  dimension: policy_worker_type {
+    type: string
+    sql: ${TABLE}."WORKER_TYPE" ;;
   }
 
   dimension: prorate_first_accrual {
