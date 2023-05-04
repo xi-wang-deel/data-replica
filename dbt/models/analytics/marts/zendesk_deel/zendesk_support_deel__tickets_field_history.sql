@@ -61,6 +61,7 @@ select
     time_to_response_seconds,
     assignment_time,
     waiting_time_seconds,    ----time between assignment and response/status change
+    time_from_assignemnt_to_status_change_seconds,
     requested_internal_help,
     internal_help_request_type,
     is_last_daily_status,

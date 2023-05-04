@@ -36,6 +36,7 @@ select
     fl.company_trust_source,
     fl.company_trust_main_issue_driver,
     fl.reviews_team_approval_status,
+    fl.rca,
     zdu.name as zd_ticket_assignee,
     t.status as zd_status,
     t.custom_root_cause_support as zd_root_cause,

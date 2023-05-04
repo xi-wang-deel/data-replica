@@ -788,6 +788,18 @@ view: tickets{
     description: "The ID of the user who submitted the ticket. The submitter always becomes the author of the first comment on the ticket"
   }
 
+  dimension: submitter_team_lead {
+    type: string
+    sql: ${TABLE}.submitter_team_lead ;;
+    description: "The Team of the internal user who raised the ticket"
+  }
+
+  dimension: submitter_pod {
+    type: string
+    sql: ${TABLE}.submitter_pod ;;
+    description: "The POD of the internal user who raised the ticket."
+  }
+
   dimension: internal_help_requester_team_lead {
     type: string
     sql: ${TABLE}.internal_help_requester_team_lead ;;

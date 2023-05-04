@@ -348,6 +348,8 @@ select
     iff(ur.role = 'agent', true, false) as is_submitter_agent,
     iff(is_submitter_agent = true, 'outbound', 'inbound') as inbound_or_outbound,
     ur.email as submitter_email,
+    ur.support_team_lead as submitter_team_lead,
+    ur.pod_affiliation as submitter_pod,
 
     ur.agent_cohort as internal_help_requester_cohort,
     ur.agent_cohort_starting_flag as internal_help_requester_cohort_starting_flag,

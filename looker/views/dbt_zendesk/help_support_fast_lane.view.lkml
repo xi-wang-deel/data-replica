@@ -253,6 +253,12 @@ view: help_support_fast_lane {
     description: "Indicates Review Team status"
   }
 
+  dimension: rca {
+    type: string
+    sql: ${TABLE}.rca  ;;
+    description: "Root Cause Analysis"
+  }
+
   #############   CUSTOM DIMENSIONS ##########
   dimension: is_approved {
     type: yesno

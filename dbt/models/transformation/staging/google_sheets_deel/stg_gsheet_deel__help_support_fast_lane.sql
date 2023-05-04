@@ -33,6 +33,7 @@ select
     fl.company_trust_source,
     fl.company_trust_main_issue_driver,
     fl.reviews_team_approval_status,
+    fl.rca,
 
     -- Numerics
 
