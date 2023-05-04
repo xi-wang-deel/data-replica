@@ -13,3 +13,4 @@ sources:
       - name: policies
       - name: policy_types
       - name: policy_adopters
+      - name: policy_worker_types
