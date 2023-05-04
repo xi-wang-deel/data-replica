@@ -2,20 +2,6 @@ view: time_off_requests {
   sql_table_name: "DBT_DEEL_TIME_OFF"."TIME_OFF_REQUESTS"
     ;;
 
-  dimension_group: accrual {
-    type: time
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: ${TABLE}."ACCRUAL_DATE";;
-  }
-
   dimension_group: approval_last_updated {
     type: time
     timeframes: [
@@ -33,11 +19,6 @@ view: time_off_requests {
   dimension: approval_rule_id {
     type: number
     sql: ${TABLE}."APPROVAL_RULE_ID" ;;
-  }
-
-  dimension: approval_status {
-    type: string
-    sql: ${TABLE}."APPROVAL_STATUS" ;;
   }
 
   dimension_group: created {
@@ -73,20 +54,6 @@ view: time_off_requests {
     sql: ${TABLE}."EVENT_DATE";;
   }
 
-  dimension_group: expiration {
-    type: time
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: ${TABLE}."EXPIRATION_DATE";;
-  }
-
   dimension: is_client_profile {
     type: yesno
     sql: ${TABLE}."IS_CLIENT_PROFILE" ;;
@@ -102,14 +69,29 @@ view: time_off_requests {
     sql: ${TABLE}."ORGANIZATION_ID" ;;
   }
 
+  dimension: policy_country {
+    type: string
+    sql: ${TABLE}."POLICY_COUNTRY" ;;
+  }
+
   dimension: policy_id {
     type: number
     sql: ${TABLE}."POLICY_ID" ;;
   }
 
-  dimension: profile_id {
+  dimension: requestor_profile_id {
     type: number
-    sql: ${TABLE}."PROFILE_ID" ;;
+    sql: ${TABLE}."REQUESTOR_PROFILE_ID" ;;
+  }
+
+  dimension: status {
+    type: string
+    sql: ${TABLE}."STATUS" ;;
+  }
+
+  dimension: time_off_description {
+    type: string
+    sql: ${TABLE}."TIME_OFF_DESCRIPTION" ;;
   }
 
   dimension: time_off_event_id {
@@ -144,11 +126,6 @@ view: time_off_requests {
       year
     ]
     sql: ${TABLE}."TRACKING_PERIOD";;
-  }
-
-  dimension: type {
-    type: string
-    sql: ${TABLE}."TYPE" ;;
   }
 
   dimension_group: updated_at {
