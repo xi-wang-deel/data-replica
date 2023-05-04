@@ -20,7 +20,7 @@ with final as (
         created_at,
         updated_at,
         _fivetran_synced
-    from {{ source('deel_time_off', 'policies') }}
+    from {{ source('deel_time_off', 'policy_types') }}
     where _fivetran_deleted = FALSE
 )
 

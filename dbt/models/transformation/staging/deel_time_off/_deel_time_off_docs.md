@@ -306,3 +306,103 @@ Date record was created
 {% docs deel_time_off_approvals__updated_at %}
 Date record was last updated
 {% enddocs %}
+
+
+
+
+
+
+
+
+{% docs deel_time_off_time_offs__time_off_id %}
+Id for each time off record in table
+{% enddocs %}
+
+{% docs deel_time_off_time_offs__time_off_type_id %}
+Key to time off type table
+{% enddocs %}
+
+{% docs deel_time_off_time_offs__requester_profile_id %}
+Key to profile table in time off schema for time off requestor 
+{% enddocs %}
+
+{% docs deel_time_off_time_offs__recipient_profile_id %}
+Key to profile table in time off schema for time off recipient 
+{% enddocs %}
+
+{% docs deel_time_off_time_offs__description %}
+{% enddocs %}
+
+{% docs deel_time_off_time_offs__other_type_description %}
+{% enddocs %}
+
+{% docs deel_time_off_time_offs__reason %}
+{% enddocs %}
+
+{% docs deel_time_off_time_offs__status %}
+Status field for time offs
+{% enddocs %}
+
+{% docs deel_time_off_time_offs__amount %}
+Amount of time off requested
+{% enddocs %}
+
+{% docs deel_time_off_time_offs__is_paid %}
+{% enddocs %}
+
+{% docs deel_time_off_time_offs__start_date %}
+Start date of time off
+{% enddocs %}
+
+{% docs deel_time_off_time_offs__end_date %}
+End date of time off
+{% enddocs %}
+
+{% docs deel_time_off_time_offs__half_start_date %}
+{% enddocs %}
+
+{% docs deel_time_off_time_offs__half_end_date %}
+{% enddocs %}
+
+{% docs deel_time_off_time_offs__requested_at %}
+Timestamp of when time off was requested by requestor
+{% enddocs %}
+
+{% docs deel_time_off_time_offs__created_at %}
+Timestamp for record creation
+{% enddocs %}
+
+{% docs deel_time_off_time_offs__updated_at %}
+Timestamp for record last update
+{% enddocs %}
+
+
+{% docs deel_time_off_policy_adopters__id %}
+ID for each row in table
+{% enddocs %}
+
+{% docs deel_time_off_policy_adopters__policy_id %}
+Key related to policies table
+{% enddocs %}
+
+{% docs deel_time_off_policy_adopters__adopter_id %}
+Depending on value in adopter_type, this contains either the two digit VAT country code, 
+the public.organization.id, public.hris_labels, public.“LegalEntities”, or the time_off.profiles.id 
+{% enddocs %}
+
+{% docs deel_time_off_policy_adopters__adopter_type %}
+Indicator of which type of value the adopter_id field will contain. 
+There are three possible values: COUNTRY, ORGANIZATION, PROFILE, LEGAL_ENTITY, LABEL.
+{% enddocs %}
+
+{% docs deel_time_off_policy_adopters__created_at %}
+Timestamp for record creation
+{% enddocs %}
+
+{% docs deel_time_off_policy_adopters__updated_at %}
+Timestamp for record last update
+{% enddocs %}
+
+{% docs deel_time_off_policy_adopters__policy_country %}
+Country that policy applies to
+{% enddocs %}

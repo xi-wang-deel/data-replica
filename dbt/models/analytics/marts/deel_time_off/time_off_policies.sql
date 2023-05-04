@@ -13,14 +13,10 @@
 with final as (
     select
         p.policy_id,
-        p.origin_policy_id,
         p.policy_type_id,
         p.organization_id,
-        p.name,
-        p.description,
+        p.name as policy_name,
         pt.name as policy_type,
-        tt.name as time_off_type_name,
-        tt.description as time_off_type_description,
         tt.can_allow_half_day,
         tt.can_allow_unpaid_time_off,
         tt.requires_description as time_off_type_requires_description_for_time_off,
@@ -53,10 +49,10 @@ with final as (
         p.updated_at as policy_updated_at
     from
         {{ ref('stg_deel_time_off__policies') }} as p
-        left join {{ ref('stg_deel_time_off__time_off_types') }} as tt
-            on p.policy_id = tt.policy_id
         left join {{ ref('stg_deel_time_off__policy_types') }} as pt
             on pt.policy_type_id = p.policy_type_id
+        left join {{ ref('stg_deel_time_off__time_off_types') }} as tt
+            on p.policy_id = tt.policy_id
 )
 
 select *

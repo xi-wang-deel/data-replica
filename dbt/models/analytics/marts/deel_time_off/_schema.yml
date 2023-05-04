@@ -10,7 +10,7 @@ models:
       Description: Mart table with individual time off requests and associated information about the request. 
 
     columns:
-      - name: time_off_event_id
+      - name: time_off_id
         description: "Unique key for model"
         tests:
           - unique
