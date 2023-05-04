@@ -744,6 +744,7 @@ with base_stream_union as (
         true as is_arr,
         '2023-01-01' as valid_from,
         '2999-12-31' as valid_to
+
     union all
 
     select
@@ -757,6 +758,20 @@ with base_stream_union as (
         true as is_arr,
         '2022-11-01' as valid_from,
         '2999-12-31' as valid_to
+
+    union all
+
+    select
+        56 as revenue_stream_id,
+        'eorLocalcollectionfee' as revenue_stream,
+        'EOR' as revenue_category,
+        'SaaS EOR' as bod_revenue_category,
+        'Company' as revenue_type,
+        1 as active,
+        true as is_mrr,
+        true as is_arr,
+        '2023-03-01' as valid_from,
+        '2999-12-31' as valid_to
 )
 
 select
@@ -765,7 +780,7 @@ select
     revenue_category,
     bod_revenue_category,
     revenue_type,
-    iff(revenue_stream_id in (5, 9, 10, 28, 29, 34, 36, 40, 43), true, false) as is_saas,
+    iff(revenue_stream_id in (5, 9, 10, 28, 29, 34, 36, 40, 43, 56), true, false) as is_saas,
     active,
     is_mrr,
     is_arr,

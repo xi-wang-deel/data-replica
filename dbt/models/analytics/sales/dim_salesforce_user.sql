@@ -5,22 +5,48 @@
     tags = ["salesforce"]
 ) }}
 
-select
-    u.user_id,
-    u.created_date,
-    u.manager_id,
-    u.manager_name,
-    u.user_role_id,
-    u.user_name,
-    u.user_email,
-    u.title,
-    u.team,
-    u.department,
-    u.sub_department,
-    u.segment,
-    u.region,
-    u.sub_region,
-    u.sales_lead,
-    u.user_timezone,
-    u.is_active
-from {{ ref('active_salesforce_users') }} as u
+with base as (
+    select
+    -- IDs
+        user_id,
+        manager_id,
+        user_role_id,
+
+    -- Strings
+        user_name,
+        user_email,
+        title,
+        team,
+        department,
+        sub_department,
+        segment,
+        region,
+        sub_region,
+        sales_lead,
+        user_timezone,
+        role,
+        deel_department,
+        seniority_level,
+        manager_name,
+        products,
+        region_tier,
+        country,
+
+    -- numerics
+
+    -- booleans
+        is_active,
+        is_manager,
+
+    -- Dates
+        created_date
+
+    -- Timestamps
+
+    -- Semi-structured data
+
+    from {{ ref('active_salesforce_users') }}
+)
+
+    select * from base
+

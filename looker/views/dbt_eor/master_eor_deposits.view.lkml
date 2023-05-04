@@ -26,6 +26,34 @@ view: master_eor_deposits {
     value_format_name: currency_value_format
   }
 
+  dimension_group: accrual_deposit_first_invoice_issued {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."ACCRUAL_DEPOSIT_FIRST_INVOICE_ISSUED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: accrual_deposit_first_invoice_paid {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."ACCRUAL_DEPOSIT_FIRST_INVOICE_PAID_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
   dimension: contract_id {
     type: number
     sql: ${TABLE}."CONTRACT_ID" ;;
@@ -72,6 +100,39 @@ view: master_eor_deposits {
     value_format_name: currency_value_format
   }
 
+  dimension: deposit_refund_currency {
+    type: string
+    sql: ${TABLE}."DEPOSIT_REFUND_CURRENCY" ;;
+  }
+
+  dimension_group: deposit_refund_invoice_issued {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."DEPOSIT_REFUND_INVOICE_ISSUED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: deposit_refund_invoice_paid {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."DEPOSIT_REFUND_INVOICE_PAID_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
   dimension: eor_contract_id {
     type: number
     primary_key: yes
@@ -102,9 +163,73 @@ view: master_eor_deposits {
     value_format_name: currency_value_format
   }
 
+  dimension: standard_deposit_currency {
+    type: string
+    sql: ${TABLE}."STANDARD_DEPOSIT_CURRENCY" ;;
+  }
+
+  dimension_group: standard_deposit_invoice_issued {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."STANDARD_DEPOSIT_INVOICE_ISSUED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: standard_deposit_invoice_paid {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."STANDARD_DEPOSIT_INVOICE_PAID_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
   dimension: was_any_deposit_collected {
     type: yesno
     sql: ${TABLE}."WAS_ANY_DEPOSIT_COLLECTED" ;;
+  }
+
+  dimension: expected_standard_deposit_currency {
+    type: string
+    sql: ${TABLE}."EXPECTED_STANDARD_DEPOSIT_CURRENCY" ;;
+  }
+
+  dimension: expected_standard_deposit_amount {
+    type: number
+    sql: ${TABLE}."EXPECTED_STANDARD_DEPOSIT_AMOUNT" ;;
+    value_format_name: decimal_2
+  }
+
+  dimension: expected_standard_deposit_amount_usd {
+    type: number
+    sql: ${TABLE}."EXPECTED_STANDARD_DEPOSIT_AMOUNT_USD" ;;
+    value_format_name: currency_value_format
+  }
+
+  dimension_group: expected_standard_deposit_invoice_issued {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."EXPECTED_STANDARD_DEPOSIT_INVOICE_ISSUED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
 

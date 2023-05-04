@@ -1,0 +1,92 @@
+version: 2
+
+snapshots:
+  - name: deel_public__service_reports_snapshot
+    description: |
+      Data Owner: Isin Pesch, Contractor Data Team
+
+      DEV Owner: Egor Yatsuk, Contracts Extra Team
+
+      Snapshot of the service reports table to keep a record of the slowly changing variables in the table (e.g. status) 
+
+    columns:
+      - name: id
+        description: |
+          {{ doc("deel_public_service_reports__id") }}
+        tests:
+          - unique:
+              where: "dbt_valid_to is null"
+          - not_null
+
+      - name: profileid
+        description: |
+          {{ doc("deel_public_service_reports__profileid") }}
+
+      - name: periodid
+        description: |
+          {{ doc("deel_public_service_reports__periodid") }}
+
+      - name: amount
+        description: |
+          {{ doc("deel_public_service_reports__amount") }}
+
+      - name: equipmentid
+        description: |
+          {{ doc("deel_public_service_reports__equipmentid") }}
+
+      - name: count
+        description: |
+          {{ doc("deel_public_service_reports__count") }}
+
+      - name: description
+        description: |
+          {{ doc("deel_public_service_reports__description") }}
+
+      - name: contractid
+        description: |
+          {{ doc("deel_public_service_reports__contractid") }}
+
+      - name: organizationid
+        description: |
+          {{ doc("deel_public_service_reports__organizationid") }}
+
+      - name: type
+        description: |
+          {{ doc("deel_public_service_reports__type") }}
+
+      - name: invoiceid
+        description: |
+          {{ doc("deel_public_service_reports__invoiceid") }}
+
+      - name: teamid
+        description: |
+          {{ doc("deel_public_service_reports__teamid") }}
+
+      - name: dpaagreementid
+        description: |
+          {{ doc("deel_public_service_reports__dpaagreementid") }}
+
+      - name: createdat
+        description: |
+          {{ doc("deel_public_service_reports__createdat") }}
+
+      - name: status
+        description: |
+          {{ doc("deel_public_service_reports__status") }}
+
+      - name: hofy_equipment_id
+        description: |
+          {{ doc("deel_public_service_reports__hofy_equipment_id") }}
+
+      - name: wework_access_id
+        description: |
+          {{ doc("deel_public_service_reports__wework_access_id") }}
+
+      - name: hris_monthly_snapshot_id
+        description: |
+          {{ doc("deel_public_service_reports__hris_monthly_snapshot_id") }}
+
+      - name: status
+        description: |
+          {{ doc("deel_public_service_reports__public_id") }}
+

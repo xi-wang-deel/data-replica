@@ -356,6 +356,13 @@ view: tickets_field_history {
   ;;
   }
 
+  dimension: time_between_assignment_and_status_change_in_seconds_minutes {
+    type: number
+    value_format: "[hh]:mm:ss"
+    sql:iff(${TABLE}.time_from_assignment_to_status_change_seconds <=0, 0 , ${TABLE}.time_from_assignment_to_status_change_seconds)
+      ;;
+  }
+
 
   dimension: assigned_agent_requested_internal_help {
     type: yesno
@@ -559,18 +566,55 @@ view: tickets_field_history {
 
   measure: avg_handle_time {
     type: average
+    group_label: "Handling Time (Time between status changes)"
     filters:[is_cx_volume: "Yes"]
     sql: ${time_handling_in_minutes} ;;
     value_format_name: decimal_2
     drill_fields: [volume_detail*, avg_handle_time]
+    description: "Time between status changes"
   }
 
   measure: median_handle_time {
     type: median
+    group_label: "Handling Time (Time between status changes)"
     filters:[is_cx_volume: "Yes"]
     sql: ${time_handling_in_minutes} ;;
     value_format_name: decimal_2
     drill_fields: [volume_detail*, avg_handle_time]
+    description: "Time between status changes"
+  }
+
+  measure: avg_time_between_assignment_and_status_change_in_seconds_minutes {
+    type: average
+    label: "Average minutes between assignment & status change"
+    group_label: "Time between assigment & status change"
+    filters:[is_cx_volume: "Yes"]
+    sql: ${time_between_assignment_and_status_change_in_seconds_minutes} ;;
+    value_format_name: decimal_2
+    drill_fields: [volume_detail*, time_between_assignment_and_status_change_in_seconds_minutes]
+    description: "Time between assignement & status change"
+  }
+
+  measure: median_time_between_assignment_and_status_change_in_seconds_minutes {
+    type: median
+    label: "Median(p50) minutes between assignment & status change"
+    group_label: "Time between assigment & status change"
+    filters:[is_cx_volume: "Yes"]
+    sql: ${time_between_assignment_and_status_change_in_seconds_minutes} ;;
+    value_format_name: decimal_2
+    drill_fields: [volume_detail*, time_between_assignment_and_status_change_in_seconds_minutes]
+    description: "Time between assignement & status change"
+  }
+
+  measure: p95_time_between_assignment_and_status_change_in_seconds_minutes {
+    type: percentile
+    percentile: 95
+    label: "p95 minutes between assignment & status change"
+    group_label: "Time between assigment & status change"
+    filters:[is_cx_volume: "Yes"]
+    sql: ${time_between_assignment_and_status_change_in_seconds_minutes} ;;
+    drill_fields: [volume_detail*, time_between_assignment_and_status_change_in_seconds_minutes]
+    description: "Time between assignement & status change"
   }
 
   measure: count_distinct_dates {
