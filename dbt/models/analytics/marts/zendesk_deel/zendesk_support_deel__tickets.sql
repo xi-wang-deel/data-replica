@@ -207,6 +207,8 @@ select
     t.escalator_pod,
     t.internal_help_requester_team_lead,
     t.internal_help_requester_pod,
+    t.submitter_team_lead,
+    t.submitter_pod,
     t.pod_priority_case,
     t.all_tags_aggregated,
     t.handoff_destination,

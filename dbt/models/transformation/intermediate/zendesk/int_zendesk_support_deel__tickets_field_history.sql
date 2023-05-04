@@ -289,7 +289,7 @@ select
     end as time_to_response_seconds,
     iff(agt.initially_assigned is null, t.updated, agt.initially_assigned) as assignment_time,
     datediff(seconds, coalesce(agt.initially_assigned, t.updated),coalesce(mr.response_time, ca.following_status_update)) as waiting_time_seconds,    ----time between assignment and response/status change
-    datediff(seconds, coalesce(agt.initially_assigned, t.updated),ca.following_status_update) as time_from_assignemnt_to_status_change_seconds,    ----time between assignment and status change
+    datediff(seconds, coalesce(agt.initially_assigned, t.updated),ca.following_status_update) as time_from_assignment_to_status_change_seconds,    ----time between assignment and status change
     iff(ca.new_status = 'new' and riht.tagger_id is not null, true, null) as requested_internal_help, --null so that matches current in prod, we can fix later
     iff(requested_internal_help = true, sct.custom_support_internal_help_request_type, null) as internal_help_request_type,
     iff(t.field_name = '360026775198', t.value, null) as root_cause,
