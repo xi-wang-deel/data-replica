@@ -407,6 +407,7 @@ view: fact_dbt_model_executions {
     type: sum
     sql: ${TABLE}."EXECUTION_TIME_SECONDS_SNOWFLAKE" ;;
     value_format_name: decimal_0
+    drill_fields: [drill_set*]
   }
 
   measure: execution_time_minutes_snowflake {
@@ -415,6 +416,7 @@ view: fact_dbt_model_executions {
     type: sum
     sql: ${TABLE}."EXECUTION_TIME_SECONDS_SNOWFLAKE" / 60.0 ;;
     value_format_name: decimal_1
+    drill_fields: [drill_set*]
   }
 
   measure: execution_time_hours_snowflake {
@@ -426,6 +428,7 @@ view: fact_dbt_model_executions {
       # case when {% condition fact_dbt_model_executions.model %} '' {% endcondition %} then 1
       # else 4 end)  ;;
     value_format_name: decimal_2
+    drill_fields: [drill_set*]
   }
 
 

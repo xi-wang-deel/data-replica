@@ -1064,6 +1064,10 @@ explore: fact_dbt_model_executions {
   hidden: yes
 }
 
+explore: dbt_monitoring_alerts {
+  hidden: yes
+}
+
 explore: dim_user {
   label: "Deel Users"
 }
