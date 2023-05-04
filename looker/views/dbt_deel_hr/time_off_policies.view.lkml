@@ -42,11 +42,6 @@ view: time_off_policies {
     sql: ${TABLE}."CAN_TEAM_MANAGER_APPROVE" ;;
   }
 
-  dimension: description {
-    type: string
-    sql: ${TABLE}."DESCRIPTION" ;;
-  }
-
   dimension: enable_bank_holidays {
     type: yesno
     sql: ${TABLE}."ENABLE_BANK_HOLIDAYS" ;;
@@ -87,19 +82,9 @@ view: time_off_policies {
     sql: ${TABLE}."MAX_TIME_OFF_PER_TRACKING" ;;
   }
 
-  dimension: name {
-    type: string
-    sql: ${TABLE}."NAME" ;;
-  }
-
   dimension: organization_id {
     type: number
     sql: ${TABLE}."ORGANIZATION_ID" ;;
-  }
-
-  dimension: origin_policy_id {
-    type: number
-    sql: ${TABLE}."ORIGIN_POLICY_ID" ;;
   }
 
   dimension_group: policy_created {
@@ -119,6 +104,11 @@ view: time_off_policies {
   dimension: policy_id {
     type: number
     sql: ${TABLE}."POLICY_ID" ;;
+  }
+
+  dimension: policy_name {
+    type: string
+    sql: ${TABLE}."POLICY_NAME" ;;
   }
 
   dimension: policy_type {
@@ -175,16 +165,6 @@ view: time_off_policies {
     sql: ${TABLE}."ROLLOVER_TYPE" ;;
   }
 
-  dimension: time_off_type_description {
-    type: string
-    sql: ${TABLE}."TIME_OFF_TYPE_DESCRIPTION" ;;
-  }
-
-  dimension: time_off_type_name {
-    type: string
-    sql: ${TABLE}."TIME_OFF_TYPE_NAME" ;;
-  }
-
   dimension: time_off_type_requires_description_for_time_off {
     type: yesno
     sql: ${TABLE}."TIME_OFF_TYPE_REQUIRES_DESCRIPTION_FOR_TIME_OFF" ;;
@@ -226,6 +206,6 @@ view: time_off_policies {
 
   measure: count {
     type: count
-    drill_fields: [name, time_off_type_name]
+    drill_fields: [policy_name]
   }
 }
