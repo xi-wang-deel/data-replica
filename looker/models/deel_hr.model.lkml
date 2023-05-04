@@ -51,4 +51,10 @@ explore: time_off_requests {
     relationship: one_to_one
     sql_on: ${time_off_requests.policy_id} = ${time_off_policies.policy_id} ;;
   }
+
+  join: dim_organization {
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${time_off_requests.organization_id} = ${dim_organization.organization_id} ;;
+  }
 }
