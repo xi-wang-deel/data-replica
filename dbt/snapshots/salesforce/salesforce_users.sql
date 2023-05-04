@@ -175,6 +175,12 @@ select
     deel_id_c,
     manager_c,
     role_classification_c,
+    role_c,
+    deel_department_c,
+    seniority_level_c,
+    is_manager_c,
+    products_c,
+    region_tier_c,
     segment_c,
     region_c,
     dupcheck_dc_3_disable_dctriggers_c,
@@ -195,6 +201,6 @@ select
     _fivetran_deleted,
     _fivetran_synced
 
-from {{ source('salesforce','user') }}
+from {{ source('salesforce', 'user') }}
 
 {% endsnapshot %}
