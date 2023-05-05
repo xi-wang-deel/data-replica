@@ -167,6 +167,7 @@ select
 
     -- Semi-structured data
 
+
 from
      {{ ref('fact_withdrawals') }} as w
 left join tms_base_table as t
