@@ -13,6 +13,10 @@ view: deel_mobility_wav_stage_duration {
   dimension: id {
     type: string
     sql: ${TABLE}."ID" ;;
+    link: {
+      label: "Internal Website Link"
+      url: "https://admin.deel.network/mobility/work-authorization-verifications/{{ value }}"
+    }
   }
 
   dimension: hours_to_process {

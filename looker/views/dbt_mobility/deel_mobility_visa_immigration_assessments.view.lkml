@@ -7,6 +7,10 @@ view: deel_mobility_visa_immigration_assessments {
     primary_key: yes
     type: string
     sql: ${TABLE}."ID" ;;
+    link: {
+      label: "Internal Website Link"
+      url: "https://admin.deel.network/mobility/visa-immigration-assessments/{{ value }}"
+    }
   }
 
   dimension: agent_profile_id {

@@ -7,6 +7,10 @@ view: deel_mobility_work_authorization_verifications {
     primary_key: yes
     type: string
     sql: ${TABLE}."ID" ;;
+    link: {
+      label: "Internal Website Link"
+      url: "https://admin.deel.network/mobility/work-authorization-verifications/{{ value }}"
+    }
   }
 
   dimension: agent_profile_id {

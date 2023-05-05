@@ -8,6 +8,10 @@ view: deel_mobility_via_stage_duration {
   dimension: id {
     type: string
     sql: ${TABLE}."ID" ;;
+    link: {
+      label: "Internal Website Link"
+      url: "https://admin.deel.network/mobility/visa-immigration-assessments/{{ value }}"
+    }
   }
 
   dimension: hours_to_process {
