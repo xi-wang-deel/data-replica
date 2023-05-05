@@ -181,3 +181,4 @@ left join cte_to_flag_deel_contractors as c
 where w.status not in ('cancelled', 'failed')
     and p.status not in ('FAILED')
 
+
