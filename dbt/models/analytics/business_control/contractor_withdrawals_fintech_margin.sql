@@ -165,7 +165,6 @@ select
     p.created_at as payment_created_at,
     t.created_at as tms_transaction_date
 
-
     -- Semi-structured data
 
 from
