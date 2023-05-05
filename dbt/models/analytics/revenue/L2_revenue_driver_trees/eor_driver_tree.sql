@@ -11,11 +11,12 @@ with eor_revenue_input as (
            date_trunc('month', fr.invoice_issued_at) as analysed_mth,
            avg(fr.fx_rate) as fx_rate,
            sum(fr.management_fee) as management_fee,
-           round(sum(fr.revenue_amount_usd_latest_rate)) as revenue_in_usd
+           round(sum(fr.revenue_amount_usd_latest_rate) + sum(local_collection_fee_usd)) as revenue_in_usd
     from {{ ref('fact_eor_revenues') }} fr
     where
         fr.contract_id is not null
-        and fr.has_management_line_item = true
+        and (fr.has_management_line_item = true
+            or fr.has_local_collection_line_item = true)
     group by 1,2
     order by 1,2
 ),
@@ -107,7 +108,7 @@ final as (
             when (fq.revenue_in_usd < fq.previous_revenue)
                 or (fq.revenue_in_usd is null and fq.previous_revenue is not null) then '1) Negative'
             when (fq.revenue_in_usd > fq.previous_revenue)
-                or (fq.revenue_in_usd is not null and fq.previous_revenue is null) then'2) Positive'
+                or (fq.revenue_in_usd is not null and fq.previous_revenue is null) then '2) Positive'
             when fq.revenue_in_usd = fq.previous_revenue then '3) The same'
         end as level_1,
 
