@@ -35,7 +35,7 @@ with final as (
 
     from {{ ref('int_contractor_document_requirement_spine') }}
     where is_active_now = true
-    qualify row_number() over (partition by profile_id order by contract_created_at desc) = 1
+    qualify row_number() over (partition by contract_requirement_id, profile_id order by contract_created_at desc) = 1
 )
 
 select *
