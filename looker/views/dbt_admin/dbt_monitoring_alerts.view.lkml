@@ -26,9 +26,23 @@ view: dbt_monitoring_alerts {
     value_format_name: decimal_1
   }
 
+  dimension: compound_key {
+    type: string
+    sql: ${run_date} || ${model} ;;
+  }
+
   dimension: model {
     type: string
     sql: ${TABLE}."MODEL" ;;
+    link: {
+      label: "Model Deep-Dive"
+      url: "https://deel.cloud.looker.com/dashboards/1526?Dbt+Run+Started+Date=30+day&Model={{ value }}"
+    }
+  }
+
+  dimension: alert_within_14d {
+    type: yesno
+    sql: case when ${run_date} > current_date - 14 then 'Yes' else 'No' end ;;
   }
 
   dimension_group: run {

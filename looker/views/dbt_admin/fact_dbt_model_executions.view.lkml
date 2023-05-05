@@ -64,6 +64,11 @@ view: fact_dbt_model_executions {
     drill_fields: [drill_set*]
   }
 
+  dimension: dashboard_link {
+    type: string
+    sql: 'https://deel.cloud.looker.com/dashboards/1526?Dbt+Run+Started+Date=30+day&Model=' || ${model}  ;;
+  }
+
   dimension_group: query_completed {
     description: "The time when the query was completed on Snowflake"
     type: time
@@ -305,7 +310,7 @@ view: fact_dbt_model_executions {
 
   measure: avg_runtime_per_model_snowflake_secs {
     group_label: "Query Timing"
-    description: "The average number of seconds each model execution query took on Snowflake"
+    description: "The average number of seconds each model took to run on Snowflake"
     type: number
     sql: 1.0 * ${total_runtime_seconds_snowflake} / (nullif(${num_models} * ${num_invocations}, 0)) ;;
     value_format_name: decimal_2
@@ -409,6 +414,16 @@ view: fact_dbt_model_executions {
     value_format_name: decimal_0
     drill_fields: [drill_set*]
   }
+
+  measure: avg_execution_time_seconds_snowflake {
+    description: "The number of seconds the query took to execute on Snowflake"
+    group_label: "Query Timing - Detailed"
+    type: average
+    sql: ${TABLE}."EXECUTION_TIME_SECONDS_SNOWFLAKE" ;;
+    value_format_name: decimal_0
+    drill_fields: [drill_set*]
+  }
+
 
   measure: execution_time_minutes_snowflake {
     description: "The number of minutes the query took to execute on Snowflake"
