@@ -103,6 +103,41 @@ view: dim_salesforce_user {
     sql: ${TABLE}."USER_ROLE_ID" ;;
   }
 
+  dimension: role {
+    type: string
+    sql: ${TABLE}."ROLE" ;;
+  }
+
+  dimension: deel_department {
+    type: string
+    sql: ${TABLE}."DEEL_DEPARTMENT" ;;
+  }
+
+  dimension: seniority_level {
+    type: string
+    sql: ${TABLE}."SENIORITY_LEVEL" ;;
+  }
+
+  dimension: is_manager {
+    type: yesno
+    sql: ${TABLE}."IS_MANAGER" ;;
+  }
+
+  dimension: products {
+    type: string
+    sql: ${TABLE}."PRODUCTS" ;;
+  }
+
+  dimension: region_tier {
+    type: string
+    sql: ${TABLE}."REGION_TIER" ;;
+  }
+
+  dimension: country {
+    type: string
+    sql: ${TABLE}."COUNTRY" ;;
+  }
+
   dimension: user_timezone {
     type: string
     sql: ${TABLE}."USER_TIMEZONE" ;;
