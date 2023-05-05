@@ -38,7 +38,7 @@ contracts_custom_fields as (
 
 contracts_data as (
     select *
-    from {{ ref('fact_contracts') }} fc
+    from {{ source('deel_public', 'contract') }} fc
     where fc.status not in ('cancelled', 'user_cancelled', 'completed', 'rejected')
 ),
 
@@ -75,12 +75,12 @@ from
     inner join contracts_data cd
         on cd.hris_profile_id = hp.hris_profile_id
     left join contracts_custom_fields ccf
-        on (ccf.contract_id = cd.contract_id
+        on (ccf.contract_id = cd.id
             and ccf.general_custom_field_id is not null)
     left join document_data dd
         on (dd.hris_profile_id = hp.hris_profile_id
             or dd.profile_id = upd.profile_id)
 where
     hp.organization_id = 3536
-qualify row_number() over (partition by hp.hris_profile_id order by (case when worker_number is null then 100 else 0 end)) = 1 -- getting the first row if they have a worker_number and if they don't then whatever they have.
+qualify row_number() over (partition by hp.hris_profile_id order by (case when worker_number is null then 100 else 0 end),custom_document_name) = 1 -- getting the first row if they have a worker_number and if they don't then whatever they have.
 order by hp.hris_profile_id asc
