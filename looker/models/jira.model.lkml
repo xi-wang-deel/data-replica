@@ -17,16 +17,11 @@ include: "../views/dbt_zendesk/chat_loads/*.view.lkml"
 explore: product_roadmap_labels {}
 
 explore: fact_jira_issues {
+  label: "Jira Issues"
   join: fact_jira_sprints_history {
     from: fact_jira_sprints_history
     type: left_outer
     sql_on: ${fact_jira_issues.id} = ${fact_jira_sprints_history.issue_id} ;;
-    relationship: one_to_many
-  }
-
-  join: fact_jira_issue_links {
-    type: left_outer
-    sql_on: ${fact_jira_issues.id} = ${fact_jira_issue_links.issue_id} ;;
     relationship: one_to_many
   }
 
@@ -50,22 +45,6 @@ explore: fact_jira_issues {
     relationship: one_to_many
     }
 
- #join: jira_slas_frt {
- #  from: fact_jira_slas
- #  type: left_outer
- #  sql_on: ${fact_jira_issues.id} = ${jira_slas_frt.issue_id}
- #          and ${jira_slas_frt.sla_name} in ('Time to first response', 'FRT - Payroll Bugs');;
- #  relationship: one_to_one
- #}
-
- #join: jira_slas_ttr {
- #  from: fact_jira_slas
- #  type: left_outer
- #  sql_on: ${fact_jira_issues.id} = ${jira_slas_ttr.issue_id}
- #    and ${jira_slas_ttr.sla_name} in ('Resolution time', 'TTR - Payroll Bugs');;
- #  relationship: one_to_one
- #}
-
   join: jira_status_duration {
     from: dim_jira_status_duration
     type: left_outer
@@ -77,6 +56,29 @@ explore: fact_jira_issues {
     from: fact_jira_issues
     type: left_outer
     sql_on: ${fact_jira_issues.id} = ${jira_subtasks.epic_issue_id} and ${jira_subtasks.issue_type} = 'Subtask';;
+    relationship: one_to_many
+  }
+
+  join: fact_jira_issue_links {
+    view_label: "Linked Jira Issues"
+    type: left_outer
+    sql_on: ${fact_jira_issues.id} = ${fact_jira_issue_links.issue_id} ;;
+    relationship: one_to_many
+  }
+
+  join: fact_jira_issues2 {
+    from: fact_jira_issues
+    view_label: "Linked Jira Issues Facts"
+    type: left_outer
+    sql_on: ${fact_jira_issues2.id} = ${fact_jira_issue_links.related_issue_id} ;;
+    relationship: one_to_many
+  }
+
+  join: jira_slas2 {
+    view_label: "Linked Jira Issues Slas"
+    from: fact_jira_slas
+    type: left_outer
+    sql_on: ${fact_jira_issue_links.related_issue_id} = ${jira_slas2.issue_id} ;;
     relationship: one_to_many
   }
 
@@ -157,12 +159,6 @@ explore: fact_jira_issues {
       relationship: many_to_one
       sql_on: ${tickets_commenter.id} = ${tickets_comment.user_id} ;;
     }
-
-  #join: ticket_comment_response_times {
-  #  view_label: "Ι ZD Tickets Comment Response Times"
-  #  relationship: one_to_many
-  #  sql_on: ${tickets_commenter.id} = ${ticket_comment_response_times.responding_agent_id} ;;
-  #}
 
     join: tickets_history_fact {
       view_label: "Ι ZD Tickets History Fact"
@@ -245,6 +241,7 @@ explore: fact_jira_issues {
   }
 
   join: employment_country {
+    view_label: "Dim Employment Country"
     from: dim_country
     type: left_outer
     sql_on: ${fact_jira_issues.standardised_employment_country} = ${employment_country.country} ;;
@@ -285,6 +282,7 @@ explore: dim_jira_bugs {
 
 
 explore: fact_jira_sprints_history {
+  label: "Jira Sprints History"
   join: fact_jira_issues {
     from: fact_jira_issues
     type: left_outer
