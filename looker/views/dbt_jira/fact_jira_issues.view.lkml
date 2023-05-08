@@ -1479,6 +1479,13 @@ measure: count_qualified_leads {
     description: "Calculate if ticket resolution is inside/outside SLA for 'Pending Requestor SLA'"
   }
 
+  dimension: sla_calculation_l3_processing_time {
+    type: string
+    label: "SLA Status for 'Escalation SLA'"
+    sql: iff(${jira_slas.is_sla_breached} = 'Yes' AND ${jira_slas.sla_name} in ('L3 Processing Time'), 'Outside SLA', 'Inside SLA');;
+    description: "Calculate if ticket resolution is inside/outside SLA for 'L3 Processing Time'"
+  }
+
 # dimension: sla_frt {
 #   type: string
 #   label: "SLA First Response Time"
@@ -1840,6 +1847,19 @@ dimension: is_created_day_between_5_days_end_of_month {
     end;;
     filters: {
       field: sla_calculation_pending_requestor_sla
+      value: "Outside SLA"
+    }
+    drill_fields: [issue_detail*]
+  }
+
+  measure: count_outside_l3_processing_time {
+    type: count_distinct
+    label: "Count Outside SLA 'L3 Processing Time' "
+    sql: case
+          when ${sla_calculation_l3_processing_time} = 'Outside SLA' then ${id}
+    end;;
+    filters: {
+      field: sla_calculation_l3_processing_time
       value: "Outside SLA"
     }
     drill_fields: [issue_detail*]
