@@ -178,9 +178,9 @@ models:
         description: |
             {{ doc("contractor_withdrawals_fintech_margin__provider_fx_fee_diff_live_rate") }}
 
-      - name: IMPACT_DIFF_RATE_PLATFORM_VS_TMS
+      - name: impact_diff_rate_platform_vs_tms
         description: |
-            {{ doc("contractor_withdrawals_fintech_margin__IMPACT_DIFF_RATE_PLATFORM_VS_TMS") }}
+            {{ doc("contractor_withdrawals_fintech_margin__impact_diff_rate_platform_vs_tms") }}
 
       - name: fintech_revenue_usd
         description: |
