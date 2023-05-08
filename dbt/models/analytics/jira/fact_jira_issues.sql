@@ -344,6 +344,7 @@ select
     ji.was_ever_on_3rd_party_enquiry_status,
     ji.manual_redlines_ea_change_required,
     ji.off_platform_redlining_level,
+    ji.l2_and_l3_main_or_sub_category,
     core_ops_slas.is_coreops_sla_response_breached,
     core_ops_slas.is_coreops_sla_resolution_breached,
     core_ops_slas.is_any_coreops_sla_breached

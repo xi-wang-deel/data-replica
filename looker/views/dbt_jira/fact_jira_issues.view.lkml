@@ -966,6 +966,11 @@ dimension_group: sla_start_timer{
     sql: ${TABLE}.off_platform_redlining_level ;;
   }
 
+  dimension: l2_and_l3_main_or_sub_category {
+    type: string
+    sql: ${TABLE}.l2_and_l3_main_or_sub_category ;;
+  }
+
 ################################
 #  GLOBAL MOBILITY DIMENSIONS  #
 ################################
