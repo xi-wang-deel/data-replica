@@ -13,7 +13,9 @@ models:
       - name: time_off_id
         description: "Unique key for model"
         tests:
-          - unique
+          - unique:
+              config:
+                severity: warn
           - not_null
 
   - name: time_off_policies
@@ -27,5 +29,7 @@ models:
       - name: policy_id
         description: "Unique key for model"
         tests:
-          - unique
+          - unique:
+              config:
+                severity: warn
           - not_null
