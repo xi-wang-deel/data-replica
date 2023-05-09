@@ -162,6 +162,11 @@ view: fact_eor_compliance_documents {
     sql: ${TABLE}."TYPE" ;;
   }
 
+  dimension: is_submitted_on_platform {
+    type: yesno
+    sql: ${TABLE}."IS_SUBMITTED_ON_PLATFORM" ;;
+  }
+
 ############
 #---SETS---#
 ############
@@ -206,8 +211,14 @@ view: fact_eor_compliance_documents {
   }
 
   measure: count_delivered {
-    type: sum
-    sql: case when ${is_delivered} = true then 1 else 0 end ;;
+    type: count
+    filters: [is_delivered: "true"]
+    drill_fields: [details*]
+  }
+
+  measure: count_delivered_on_platform {
+    type: count
+    filters: [is_delivered: "true", is_submitted_on_platform: "true"]
     drill_fields: [details*]
   }
 

@@ -29,7 +29,8 @@ select
     cf.status as file_status,
     cf.document_type as file_document_type,
     cf.file_id,
-    iff(coalesce(cf.created_at, ctf.created_at) is null, false, true) as is_delivered
+    iff(coalesce(cf.created_at, ctf.created_at) is null, false, true) as is_delivered,
+    iff(edd.contract_requirement_id is null, false, true) as is_submitted_on_platform
 
 from
     {{ ref('base_eor_contracts') }} ec
@@ -43,3 +44,6 @@ from
     left join {{ active_snapshot('contract_files_snapshot') }} ctf
         on ctf.contract_id = ec.contract_id
             and ctf.contract_requirement_id = cr.contract_requirement_id
+    left join {{ ref('stg_deel_public__employee_document_data') }} edd
+        on edd.contract_requirement_id = cr.contract_requirement_id
+            and edd.profile_id = ec.employee_profile_id

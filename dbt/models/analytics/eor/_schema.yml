@@ -1168,6 +1168,9 @@ models:
       - name: is_delivered
         description: "Is file delivered?"
 
+      - name: is_submitted_on_platform
+        description: whether the compliance was submitted on the Deel app as opposed to uploaded manually
+
   - name: fact_eor_deposit_accruals
     description: |
 

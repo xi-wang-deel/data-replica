@@ -31,6 +31,7 @@ select
     file_status,
     file_document_type,
     file_id,
-    is_delivered
+    is_delivered,
+    is_submitted_on_platform
 from
     {{ ref('base_eor_compliance_documents') }}
