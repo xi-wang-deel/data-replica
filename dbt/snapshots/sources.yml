@@ -16,6 +16,7 @@ sources:
       - name: contract_terminations
       - name: customdatareports
       - name: customfields
+      - name: custom_fields_countries
       - name: deposits
       - name: depositaccruals
       - name: draft_contracts
@@ -41,6 +42,7 @@ sources:
       - name: hofy_equipments
       - name: hris_usage_snapshots
       - name: hris_termination_details
+      - name: hris_profiles_custom_fields
       - name: invoice
       - name: invoicepaymentcycles
       - name: invoice_payments_transactions

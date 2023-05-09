@@ -1,0 +1,48 @@
+version: 2
+
+models:
+
+  - name: stg_deel_public__custom_fields
+    description: |
+      Data Owner: Elijah Evans, Platform Team
+      Slack Channel ID: C053J8H89K2
+
+      DEV Owner: TBD
+
+      This model is for storing the active snapshot of custom_fields from deel.public.
+
+    columns:
+      - name: custom_field_id
+        description: |
+          {{ doc("deel_public_custom_fields__custom_field_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: team_id
+        description: |
+          {{ doc("deel_public_custom_fields__team_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("deel_public_custom_fields__organization_id") }}
+
+      - name: name
+        description: |
+          {{ doc("deel_public_custom_fields__name") }}
+
+      - name: type
+        description: |
+          {{ doc("deel_public_custom_fields__type") }}
+
+      - name: filed_values
+        description: |
+          {{ doc("deel_public_custom_fields__filed_values") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_public_custom_fields__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_public_custom_fields__updated_at") }}

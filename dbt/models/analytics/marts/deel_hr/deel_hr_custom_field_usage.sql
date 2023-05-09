@@ -1,0 +1,45 @@
+-- deel_hr_custom_field_usage.sql
+
+{{
+  config(
+    materialized = 'table',
+    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
+    schema = 'deel_hr',
+    tags = ['deel_hr', 'hourly']
+    )
+}}
+
+
+with final as (
+    select distinct
+        {{ dbt_utils.surrogate_key(['cf.custom_field_id', 'hp.hris_profile_id', 'cf.organization_id', 'ccf.contract_id']) }} as deel_hr_custom_usage_id,
+        cf.custom_field_id,
+        cf.team_id,
+        hp.hris_profile_id,
+        cf.organization_id,
+        ccf.contract_id,
+        case
+            when hp.hris_profile_id is not null then 'hris_profile_field'
+            when ccf.contract_id is not null then 'contract_field'
+            else 'regular_custom_field'
+        end as type,
+        cfc.country_code,
+        cf.name as field_name,
+        cf.type as field_type,
+        coalesce(hp.value, ccf.value, cf.filed_values) as field_value,
+        coalesce(cfc.custom_field_id is not null, false) as is_country_specific_field,
+        cf.created_at,
+        cf.updated_at
+    from
+        {{ ref('stg_deel_public__custom_fields') }} as cf
+        left join {{ ref('stg_deel_public__hris_profile_custom_fields') }} as hp
+            on hp.custom_field_id = cf.custom_field_id
+        left join {{ ref('stg_deel_public__contract_custom_fields') }} as ccf
+            on ccf.custom_field_id = cf.custom_field_id
+        left join {{ ref('stg_deel_public__custom_fields_countries') }} as cfc
+            on cfc.custom_field_id = cf.custom_field_id
+)
+
+select *
+from final
+qualify row_number() over (partition by deel_hr_custom_usage_id order by updated_at desc) = 1

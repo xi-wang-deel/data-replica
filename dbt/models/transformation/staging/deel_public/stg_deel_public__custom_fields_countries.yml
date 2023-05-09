@@ -1,0 +1,36 @@
+version: 2
+
+models:
+
+  - name: stg_deel_public__custom_fields_countries
+    description: |
+      Data Owner: Elijah Evans, Platform Team
+      Slack Channel ID: C053J8H89K2
+
+      DEV Owner: TBD
+
+      This model is for storing the active snapshot of custom_fields_countries from deel.public.
+
+    columns:
+      - name: custom_field_country_id
+        description: |
+          {{ doc("custom_fields_countries__id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: custom_field_id
+        description: |
+          {{ doc("deel_public__custom_fields_countries__custom_field_id") }}
+
+      - name: country_code
+        description: |
+          {{ doc("deel_public__custom_fields_countries__country_code") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_public__custom_fields_countries__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_public__custom_fields_countries__updated_at") }}

@@ -1,0 +1,20 @@
+version: 2
+
+snapshots:
+  - name: deel_public__custom_fields_countries_snapshot
+    description: |
+      Data Owner: Elijah Evans, Platform Team
+      Slack Channel ID: C053J8H89K2
+
+      DEV Owner: TBD
+
+      This snapshot is for tracking historical logs from our deel_public.custom_fields_countries data source in PostgreSQL.
+
+    columns:
+      - name: id
+        description: |
+          {{ doc("custom_fields_countries__id") }}
+        tests:
+          - unique:
+              where: "dbt_valid_to is null"
+          - not_null

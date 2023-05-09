@@ -1,0 +1,48 @@
+version: 2
+
+models:
+
+  - name: stg_deel_public__contract_custom_fields
+    description: |
+      Data Owner: Elijah Evans, Platform Team
+      Slack Channel ID: C053J8H89K2
+
+      DEV Owner: TBD
+
+      This model is for storing the active snapshot of contract_custom_fields from deel.public.
+
+    columns:
+      - name: contract_custom_field_id
+        description: |
+          {{ doc("deel_public_contract_custom_fields__contract_custom_field_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: contract_id
+        description: |
+          {{ doc("deel_public_contract_custom_fields__contract_id") }}
+
+      - name: custom_field_id
+        description: |
+          {{ doc("deel_public_contract_custom_fields__custom_field_id") }}
+
+      - name: old_custom_field_id
+        description: |
+          {{ doc("deel_public_contract_custom_fields__old_custom_field_id") }}
+
+      - name: value
+        description: |
+          {{ doc("deel_public_contract_custom_fields__value") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_public_contract_custom_fields__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_public_contract_custom_fields__updated_at") }}
+
+      - name: deleted_at
+        description: |
+          {{ doc("deel_public_contract_custom_fields__deleted_at") }}
