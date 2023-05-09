@@ -26,6 +26,10 @@ The user's region (note: stamped when the user was created; regional definitions
 The user's sub_region (note: based on current value; regional definitions can change over time)
 {% enddocs %}
 
+{% docs stg_salesforce_deel_users__deel_department %}
+The user's department
+{% enddocs %}
+
 {% docs stg_salesforce_deel_users__sub_department %}
 The users sub_department (note: currently utilized by CS team to distinguish between teams)
 {% enddocs %}
@@ -44,6 +48,26 @@ The lead of the user's current sales org
 
 {% docs stg_salesforce_deel_users__manager %}
 The user's current manager
+{% enddocs %}
+
+{% docs stg_salesforce_deel_users__role %}
+The user's current role
+{% enddocs %}
+
+{% docs stg_salesforce_deel_users__seniority_level %}
+The user's current seniority level
+{% enddocs %}
+
+{% docs stg_salesforce_deel_users__products %}
+The products the user is currently responsible (EG EOR/IC)
+{% enddocs %}
+
+{% docs stg_salesforce_deel_users__region_tier %}
+The tier of the user's current region
+{% enddocs %}
+
+{% docs stg_salesforce_deel_users__is_manager %}
+True if the user currently holds a managerial position
 {% enddocs %}
 
 {% docs stg_salesforce_deel_users__user_created_at %}

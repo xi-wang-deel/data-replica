@@ -43,7 +43,19 @@ select
     sdr_owners.segment as opportunity_sdr_owner_segment,
     sdr_owners.team as opportunity_sdr_owner_team,
     sdr_owners.sales_lead as opportunity_sdr_owner_sales_lead,
-    sdr_owners.manager as opportunity_sdr_owner_manager
+    sdr_owners.manager as opportunity_sdr_owner_manager,
+    owners.role as opportunity_owner_role,
+    owners.seniority_level as opportunity_owner_seniority_level,
+    owners.is_manager as opportunity_owner_is_manager,
+    owners.products as opportunity_owner_products,
+    owners.region_tier as opportunity_owner_region_tier,
+    owners.deel_department as opportunity_owner_deel_department,
+    sdr_owners.role as opportunity_sdr_owner_role,
+    sdr_owners.seniority_level as opportunity_sdr_owner_seniority_level,
+    sdr_owners.is_manager as opportunity_sdr_owner_is_manager,
+    sdr_owners.products as opportunity_sdr_owner_products,
+    sdr_owners.region_tier as opportunity_sdr_owner_region_tier,
+    sdr_owners.deel_department as opportunity_sdr_owner_deel_department
 from opportunities
     left join users owners
         on opportunities.opportunity_owner_id = owners.user_id

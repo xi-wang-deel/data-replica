@@ -37,6 +37,14 @@ models:
           description: | 
             {{ doc("stg_salesforce_deel_users__sub_region") }}
 
+        - name: region_tier
+          description: | 
+            {{ doc("stg_salesforce_deel_users__region_tier") }}
+
+        - name: deel_department
+          description: | 
+            {{ doc("stg_salesforce_deel_users__deel_department") }}
+
         - name: sub_department
           description: | 
             {{ doc("stg_salesforce_deel_users__sub_department") }}
@@ -56,6 +64,22 @@ models:
         - name: manager
           description: | 
             {{ doc("stg_salesforce_deel_users__manager") }}
+
+        - name: role
+          description: | 
+            {{ doc("stg_salesforce_deel_users__role") }}
+
+        - name: seniority_level
+          description: | 
+            {{ doc("stg_salesforce_deel_users__seniority_level") }}
+
+        - name: products
+          description: | 
+            {{ doc("stg_salesforce_deel_users__products") }}
+
+        - name: is_manager
+          description: | 
+            {{ doc("stg_salesforce_deel_users__is_manager") }}
 
         - name: created_at
           description: | 
