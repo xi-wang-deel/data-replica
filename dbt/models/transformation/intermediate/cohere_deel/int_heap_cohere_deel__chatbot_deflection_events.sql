@@ -209,7 +209,6 @@ root_cause_filtering as (
         when final_root_cause in ('eor__before_the_setup__eor_country_availability', 'eor__before_the_setup__general_country_information',
                            'eor__before_the_setup__general_country_information__benefits/timeoff/holidays/extra_details',
                            'eor__before_the_setup__general_country_information__employee_onboarding_requirements',
-                           'eor__before_the_setup__general_country_information__employee_visa_requirements',
                            'eor__before_the_setup__general_country_information__hiring_and_payment_requirements',
                            'eor__before_the_setup__general_country_information__hiring_cost_details',
                            'eor__before_the_setup__providing_ea_templates', 'eor__client__amendment_of_a_contract',
@@ -357,7 +356,7 @@ root_cause_filtering as (
                            'integrations__xero__syncing_issues', 'integrations__sso', 'integrations__ats', 'integrations__expense_management',
                            'integrations__user_management', 'integrations__bamboohr', 'integrations__hibob', 'integrations__netsuite', 'integrations__quickbooks',
                            'integrations__xero') then 'Integrations' --#33 in Root Cause Revamp List
-        when final_root_cause in ('eor__client__visa_availibility_or_inquiry', 'eor__employee_visa__requesting_visa_sponsorship',
+        when final_root_cause in ('eor__before_the_setup__general_country_information__employee_visa_requirements', 'eor__client__visa_availibility_or_inquiry', 'eor__employee_visa__requesting_visa_sponsorship',
                            'eor__employee_visa__uploading_visa_or_proof_of_work_documents', 'eor__employee_visa__visa_for_business_travel',
                            'eor__employee_visa__visa_invoicing', 'eor__employee_visa__visa_sponsorship_request_status',
                            'eor__employee_visa__visa_termination', 'eor__setup_stage__client__requesting_visa_sponsorship',

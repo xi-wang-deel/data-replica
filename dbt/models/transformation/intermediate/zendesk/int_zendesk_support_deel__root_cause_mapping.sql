@@ -160,7 +160,8 @@ select
                            'eor__employee_visa__visa_invoicing', 'eor__employee_visa__visa_sponsorship_request_status',
                            'eor__employee_visa__visa_termination', 'eor__setup_stage__employee__compliance_documents__visa_or_proof_of_work_documents',
                            'eor__setup_stage__employee_visa__visa_for_business_travel', 'eor__setup_stage__employee_visa__visa_invoicing',
-                           'eor__setup_stage__employee_visa__visa_termination') then 'Mobility'
+                           'eor__setup_stage__employee_visa__visa_termination', 'eor__setup_stage__employee_visa__requirements_for_vacation',
+                           'eor__before_the_setup__general_country_information__employee_visa_requirements') then 'Mobility'
         when tfh.value in ('customer_success__termination_status') then 'Contracts Core'
         when tfh.value ilike 'integrations%' then 'Integrations'
         when tfh.value ilike 'contract%' then 'Contracts Core'
@@ -270,7 +271,6 @@ select
         when tfh.value in ('eor__before_the_setup__eor_country_availability', 'eor__before_the_setup__general_country_information',
                            'eor__before_the_setup__general_country_information__benefits/timeoff/holidays/extra_details',
                            'eor__before_the_setup__general_country_information__employee_onboarding_requirements',
-                           'eor__before_the_setup__general_country_information__employee_visa_requirements',
                            'eor__before_the_setup__general_country_information__hiring_and_payment_requirements',
                            'eor__before_the_setup__general_country_information__hiring_cost_details',
                            'eor__before_the_setup__providing_ea_templates', 'eor__client__amendment_of_a_contract',
@@ -418,7 +418,8 @@ select
                            'integrations__xero__syncing_issues', 'integrations__sso', 'integrations__ats', 'integrations__expense_management',
                            'integrations__user_management', 'integrations__bamboohr', 'integrations__hibob', 'integrations__netsuite', 'integrations__quickbooks',
                            'integrations__xero') or t.custom_domain = 'integrations_domain' then 'Integrations' --#33 in Root Cause Revamp List
-        when tfh.value in ('eor__client__visa_availibility_or_inquiry', 'eor__employee_visa__requesting_visa_sponsorship',
+        when tfh.value in ('eor__before_the_setup__general_country_information__employee_visa_requirements',
+                           'eor__client__visa_availibility_or_inquiry', 'eor__employee_visa__requesting_visa_sponsorship',
                            'eor__employee_visa__uploading_visa_or_proof_of_work_documents', 'eor__employee_visa__visa_for_business_travel',
                            'eor__employee_visa__visa_invoicing', 'eor__employee_visa__visa_sponsorship_request_status',
                            'eor__employee_visa__visa_termination', 'eor__setup_stage__client__requesting_visa_sponsorship',
