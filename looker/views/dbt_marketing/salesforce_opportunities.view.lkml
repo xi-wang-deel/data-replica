@@ -128,12 +128,6 @@ view: salesforce_opportunities {
     sql: ${TABLE}."NUM_EXPECTED_EOR" ;;
   }
 
-  dimension: opportunity_sdr_owner_manager {
-    group_label: "SDR Owner Details"
-    type: string
-    sql: ${TABLE}."OPPORTUNITY_SDR_OWNER_MANAGER" ;;
-  }
-
   dimension: opportunity_owner_country {
     group_label: "Opportunity Owner Details"
     type: string
@@ -194,6 +188,42 @@ view: salesforce_opportunities {
     sql: ${TABLE}."OPPORTUNITY_OWNER_TITLE" ;;
   }
 
+  dimension: opportunity_owner_role {
+    group_label: "Opportunity Owner Details"
+    type: string
+    sql: ${TABLE}."OPPORTUNITY_OWNER_ROLE" ;;
+  }
+
+  dimension: opportunity_owner_deel_department {
+    group_label: "Opportunity Owner Details"
+    type: string
+    sql: ${TABLE}."OPPORTUNITY_OWNER_DEEL_DEPARTMENT" ;;
+  }
+
+  dimension: opportunity_owner_seniority_level {
+    group_label: "Opportunity Owner Details"
+    type: string
+    sql: ${TABLE}."OPPORTUNITY_OWNER_SENIORITY_LEVEL" ;;
+  }
+
+  dimension: opportunity_owner_is_manager {
+    group_label: "Opportunity Owner Details"
+    type: string
+    sql: ${TABLE}."OPPORTUNITY_OWNER_IS_MANAGER" ;;
+  }
+
+  dimension: opportunity_owner_products {
+    group_label: "Opportunity Owner Details"
+    type: string
+    sql: ${TABLE}."OPPORTUNITY_OWNER_PRODUCTS" ;;
+  }
+
+  dimension: opportunity_owner_region_tier {
+    group_label: "Opportunity Owner Details"
+    type: string
+    sql: ${TABLE}."OPPORTUNITY_OWNER_REGION_TIER" ;;
+  }
+
   dimension: opportunity_sdr_owner_country {
     group_label: "SDR Owner Details"
     type: string
@@ -224,6 +254,12 @@ view: salesforce_opportunities {
     sql: ${TABLE}."OPPORTUNITY_SDR_OWNER_SALES_LEAD" ;;
   }
 
+  dimension: opportunity_sdr_owner_manager {
+    group_label: "SDR Owner Details"
+    type: string
+    sql: ${TABLE}."OPPORTUNITY_SDR_OWNER_MANAGER" ;;
+  }
+
   dimension: opportunity_sdr_owner_segment {
     group_label: "SDR Owner Details"
     type: string
@@ -246,6 +282,42 @@ view: salesforce_opportunities {
     group_label: "SDR Owner Details"
     type: string
     sql: ${TABLE}."OPPORTUNITY_SDR_OWNER_TITLE" ;;
+  }
+
+  dimension: opportunity_sdr_owner_role {
+    group_label: "SDR Owner Details"
+    type: string
+    sql: ${TABLE}."OPPORTUNITY_SDR_OWNER_ROLE" ;;
+  }
+
+  dimension: opportunity_sdr_owner_deel_department {
+    group_label: "SDR Owner Details"
+    type: string
+    sql: ${TABLE}."OPPORTUNITY_SDR_OWNER_DEEL_DEPARTMENT" ;;
+  }
+
+  dimension: opportunity_sdr_owner_seniority_level {
+    group_label: "SDR Owner Details"
+    type: string
+    sql: ${TABLE}."OPPORTUNITY_SDR_OWNER_SENIORITY_LEVEL" ;;
+  }
+
+  dimension: opportunity_sdr_owner_is_manager {
+    group_label: "SDR Owner Details"
+    type: string
+    sql: ${TABLE}."OPPORTUNITY_SDR_OWNER_IS_MANAGER" ;;
+  }
+
+  dimension: opportunity_sdr_owner_products {
+    group_label: "SDR Owner Details"
+    type: string
+    sql: ${TABLE}."OPPORTUNITY_SDR_OWNER_PRODUCTS" ;;
+  }
+
+  dimension: opportunity_sdr_owner_region_tier {
+    group_label: "SDR Owner Details"
+    type: string
+    sql: ${TABLE}."OPPORTUNITY_SDR_OWNER_REGION_TIER" ;;
   }
 
   dimension: stage_name {
@@ -524,7 +596,6 @@ view: salesforce_opportunities {
       {% endif %};;
     drill_fields: [drill_set*]
   }
-
 
 
   ########################
