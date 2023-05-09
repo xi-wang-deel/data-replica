@@ -56,24 +56,22 @@ view: master_eor_deposits {
 
   dimension: contract_id {
     type: number
+    primary_key: yes
     sql: ${TABLE}."CONTRACT_ID" ;;
   }
 
   dimension: count_accrual_deposit_installments_paid {
     type: number
-    value_format_name: id
     sql: ${TABLE}."COUNT_ACCRUAL_DEPOSIT_INSTALLMENTS_PAID" ;;
   }
 
   dimension: count_deposit_refund_invoices_paid {
     type: number
-    value_format_name: id
     sql: ${TABLE}."COUNT_DEPOSIT_REFUND_INVOICES_PAID" ;;
   }
 
   dimension: count_standard_deposit_invoices_paid {
     type: number
-    value_format_name: id
     sql: ${TABLE}."COUNT_STANDARD_DEPOSIT_INVOICES_PAID" ;;
   }
 
@@ -135,7 +133,6 @@ view: master_eor_deposits {
 
   dimension: eor_contract_id {
     type: number
-    primary_key: yes
     sql: ${TABLE}."EOR_CONTRACT_ID" ;;
   }
 
@@ -232,6 +229,117 @@ view: master_eor_deposits {
     sql: CAST(${TABLE}."EXPECTED_STANDARD_DEPOSIT_INVOICE_ISSUED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
+  dimension: shield_deposit_amount {
+    type: number
+    sql: ${TABLE}."SHIELD_DEPOSIT_AMOUNT" ;;
+    value_format_name: decimal_2
+  }
+
+  dimension: shield_deposit_amount_usd {
+    type: number
+    sql: ${TABLE}."SHIELD_DEPOSIT_AMOUNT_USD" ;;
+    value_format_name: currency_value_format
+  }
+
+  dimension: shield_deposit_currency {
+    type: string
+    sql: ${TABLE}."SHIELD_DEPOSIT_CURRENCY" ;;
+  }
+
+  dimension_group: shield_deposit_first_invoice_issued_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."SHIELD_DEPOSIT_FIRST_INVOICE_ISSUED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: shield_deposit_first_invoice_paid_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."SHIELD_DEPOSIT_FIRST_INVOICE_PAID_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension: count_shield_deposit_invoices_paid {
+    type: number
+    sql: ${TABLE}."COUNT_SHIELD_DEPOSIT_INVOICES_PAID" ;;
+  }
+
+  dimension: shield_deposit_refund_amount {
+    type: number
+    sql: ${TABLE}."SHIELD_DEPOSIT_REFUND_AMOUNT" ;;
+    value_format_name: decimal_2
+  }
+
+  dimension: shield_deposit_refund_amount_usd {
+    type: number
+    sql: ${TABLE}."SHIELD_DEPOSIT_REFUND_AMOUNT_USD" ;;
+    value_format_name: currency_value_format
+  }
+
+  dimension: shield_deposit_refund_currency {
+    type: string
+    sql: ${TABLE}."SHIELD_DEPOSIT_REFUND_CURRENCY" ;;
+  }
+
+  dimension: severance_deposit_amount {
+    type: number
+    sql: ${TABLE}."SEVERANCE_DEPOSIT_AMOUNT" ;;
+    value_format_name: decimal_2
+  }
+
+  dimension: severance_deposit_amount_usd {
+    type: number
+    sql: ${TABLE}."SEVERANCE_DEPOSIT_AMOUNT_USD" ;;
+    value_format_name: currency_value_format
+  }
+
+  dimension_group: severance_deposit_first_invoice_issued_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."SEVERANCE_DEPOSIT_FIRST_INVOICE_ISSUED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: severance_deposit_first_invoice_paid_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."SEVERANCE_DEPOSIT_FIRST_INVOICE_PAID_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension: count_severance_deposit_installments_paid {
+    type: number
+    sql: ${TABLE}."COUNT_SEVERANCE_DEPOSIT_INSTALLMENTS_PAID" ;;
+  }
 
 ################
 #---MEASURES---#
@@ -277,6 +385,34 @@ view: master_eor_deposits {
     value_format_name: currency_value_format
   }
 
+  measure: sum_expected_standard_deposit_amount_usd {
+    type: sum
+    sql: ${expected_standard_deposit_amount_usd} ;;
+    drill_fields: [detail*]
+    value_format_name: currency_value_format
+  }
+
+  measure: sum_shield_deposit_amount_usd {
+    type: sum
+    sql: ${shield_deposit_amount_usd} ;;
+    drill_fields: [detail*]
+    value_format_name: currency_value_format
+  }
+
+  measure: sum_shield_deposit_refund_amount_usd {
+    type: sum
+    sql: ${shield_deposit_refund_amount_usd} ;;
+    drill_fields: [detail*]
+    value_format_name: currency_value_format
+  }
+
+measure: sum_severance_deposit_amount_usd {
+    type: sum
+    sql: ${severance_deposit_amount_usd} ;;
+    drill_fields: [detail*]
+    value_format_name: currency_value_format
+  }
+
   measure: sum_deposit_net_position_amount_usd {
     type: sum
     sql: ${deposit_net_position_amount_usd} ;;
@@ -300,7 +436,10 @@ view: master_eor_deposits {
       was_any_deposit_collected,
       accrual_deposit_amount_usd,
       standard_deposit_amount_usd,
+      expected_standard_deposit_amount_usd,
       deposit_refund_amount_usd,
+      shield_deposit_amount_usd,
+      shield_deposit_refund_amount_usd,
       deposit_net_position_amount_usd
     ]
   }

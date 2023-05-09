@@ -13,13 +13,13 @@ models:
       - name: eor_contract_id
         description: |
           {{ doc("eor_contract_id") }}
-        tests:
-          - unique
-          - not_null
             
       - name: contract_id
         description: |
           {{ doc("contract_id") }}
+        tests:
+          - unique
+          - not_null
 
       - name: currency
         description: |
@@ -128,6 +128,62 @@ models:
       - name: expected_standard_deposit_invoice_issued_at
         description: |
           {{ doc("expected_standard_deposit_invoice_issued_at") }}
+
+      - name: shield_deposit_currency
+        description: |
+          {{ doc("shield_deposit_currency") }}
+
+      - name: shield_deposit_amount_usd
+        description: |
+          {{ doc("shield_deposit_amount_usd") }}
+
+      - name: shield_deposit_amount
+        description: |
+          {{ doc("shield_deposit_amount") }}
+
+      - name: count_shield_deposit_invoices_paid
+        description: |
+          {{ doc("count_shield_deposit_invoices_paid") }}
+
+      - name: shield_deposit_first_invoice_issued_at
+        description: |
+          {{ doc("shield_deposit_first_invoice_issued_at") }}
+
+      - name: shield_deposit_first_invoice_paid_at
+        description: |
+          {{ doc("shield_deposit_first_invoice_paid_at") }}
+
+      - name: shield_deposit_refund_currency
+        description: |
+          {{ doc("shield_deposit_refund_currency") }}
+
+      - name: shield_deposit_refund_amount_usd
+        description: |
+          {{ doc("shield_deposit_refund_amount_usd") }}
+
+      - name: shield_deposit_refund_amount
+        description: |
+          {{ doc("shield_deposit_refund_amount") }}
+
+      - name: severance_deposit_amount_usd
+        description: |
+          {{ doc("severance_deposit_amount_usd") }}
+
+      - name: severance_deposit_amount
+        description: |
+          {{ doc("severance_deposit_amount") }}
+
+      - name: count_severance_deposit_installments_paid
+        description: |
+          {{ doc("count_severance_deposit_installments_paid") }}
+
+      - name: severance_deposit_first_invoice_issued_at
+        description: |
+          {{ doc("severance_deposit_first_invoice_issued_at") }}
+
+      - name: severance_deposit_first_invoice_paid_at
+        description: |
+          {{ doc("severance_deposit_first_invoice_paid_at") }}
 
       - name: deposit_net_position_amount_usd
         description: |

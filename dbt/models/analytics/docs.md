@@ -714,6 +714,62 @@ Amount in local currency of standard deposit expected to be paid - invoice on st
 Timestamp when standard deposit invoice was issued - invoice on statuses: open, processing or pending.
 {% enddocs %}
 
+{% docs shield_deposit_currency %}
+Currency of a shield deposit.
+{% enddocs %}
+
+{% docs shield_deposit_amount_usd %}
+Amount in USD of shield deposit paid.
+{% enddocs %}
+
+{% docs shield_deposit_amount %}
+Amount in local currency of shield deposit paid.
+{% enddocs %}
+
+{% docs count_shield_deposit_invoices_paid %}
+How many invoices with shield deposit were paid?
+{% enddocs %}
+
+{% docs shield_deposit_first_invoice_issued_at %}
+Timestamp when first shield deposit invoice was issued.
+{% enddocs %}
+
+{% docs shield_deposit_first_invoice_paid_at %}
+Timestamp when first shield deposit invoice was paid.
+{% enddocs %}
+
+{% docs shield_deposit_refund_currency %}
+Currency of a shield deposit refund.
+{% enddocs %}
+
+{% docs shield_deposit_refund_amount_usd %}
+Amount in USD of shield deposit refund paid.
+{% enddocs %}
+
+{% docs shield_deposit_refund_amount %}
+Amount in local currency of shield deposit refund paid.
+{% enddocs %}
+
+{% docs severance_deposit_amount_usd %}
+Amount in USD of severance deposit paid.
+{% enddocs %}
+
+{% docs severance_deposit_amount %}
+Amount in local currency of severance deposit paid.
+{% enddocs %}
+
+{% docs count_severance_deposit_installments_paid %}
+How many invoices with severance deposit were paid?
+{% enddocs %}
+
+{% docs severance_deposit_first_invoice_issued_at %}
+Timestamp when first severance deposit invoice was issued.
+{% enddocs %}
+
+{% docs severance_deposit_first_invoice_paid_at %}
+Timestamp when first severance deposit invoice was paid.
+{% enddocs %}
+
 {% docs deposit_net_position_amount_usd %}
-Net position of deposits [USD] - calculated as [accrual deposit amount USD] + [standard deposit amount USD] - [deposit refund amount USD].
+Net position of deposits [USD] - calculated as [accrual deposit amount USD] + [severance deposit amount USD] + [standard deposit amount USD] - [deposit refund amount USD] + [shield deposit amount USD] - [shield deposit refund amount USD].
 {% enddocs %}
