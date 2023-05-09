@@ -46,6 +46,21 @@ view: fact_hourly_report {
     sql: ${TABLE}."DELETE_REASON" ;;
   }
 
+  dimension_group: deleted {
+    description: "Date when the hourly report record was deleted"
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."DELETED_AT" ;;
+  }
+
   dimension: deposit_id {
     type: number
     sql: ${TABLE}."DEPOSIT_ID" ;;
