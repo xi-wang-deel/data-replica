@@ -165,8 +165,8 @@ select
     p.created_at as payment_created_at,
     t.created_at as tms_transaction_date
 
-
     -- Semi-structured data
+
 
 from
      {{ ref('fact_withdrawals') }} as w
@@ -180,4 +180,5 @@ left join cte_to_flag_deel_contractors as c
     on c.contractor_profile_id = w.withdrawer_profile_id
 where w.status not in ('cancelled', 'failed')
     and p.status not in ('FAILED')
+
 
