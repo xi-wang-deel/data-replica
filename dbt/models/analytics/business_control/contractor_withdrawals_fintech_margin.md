@@ -1,7 +1,9 @@
 {% docs contractor_withdrawals_fintech_margin__contractor_profile_id %}
+Contractor Profile ID
 {% enddocs %}
 
 {% docs contractor_withdrawals_fintech_margin__withdrawal_id %}
+Withdrawal ID
 {% enddocs %}
 
 {% docs contractor_withdrawals_fintech_margin__transaction_id %}
@@ -13,6 +15,7 @@ TMS Financial Transaction ID
 {% enddocs %}
 
 {% docs contractor_withdrawals_fintech_margin__tms_financial_account_id %}
+TMS Financial account ID
 {% enddocs %}
 
 {% docs contractor_withdrawals_fintech_margin__withdrawal_status %}
@@ -20,9 +23,11 @@ Status of the withdrawal
 {% enddocs %}
 
 {% docs contractor_withdrawals_fintech_margin__payment_method %}
+Payment methods: Bank_transfer, transferwise, coinbase, revolut, binance, pay_pal,  payoneer, and instant_card_transfer
 {% enddocs %}
 
 {% docs contractor_withdrawals_fintech_margin__type %}
+Transaction type: aba, swift_code, philippines, iban, etc.
 {% enddocs %}
 
 {% docs contractor_withdrawals_fintech_margin__payment_status %}
