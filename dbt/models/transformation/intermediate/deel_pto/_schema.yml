@@ -1,0 +1,29 @@
+version: 2
+
+models:
+
+  - name: deel_engage_pto_users
+    description: |
+      Data Owner: Elijah Evans, Platform Team
+
+      Dev Owner: Douglas Franklin, Roots
+
+    columns:
+      - name: engage_ninja_profile_id
+        description: "Id for each row and profile"
+        tests:
+          - unique
+          - not_null
+
+  - name: deel_engage_pto_pto_logs
+    description: |
+      Data Owner: Elijah Evans, Platform Team
+
+      Dev Owner: Douglas Franklin, Roots
+
+    columns:
+      - name: engage_ninja_pto_day_id
+        description: "Id for each row and day of PTO"
+        tests:
+          - unique
+          - not_null

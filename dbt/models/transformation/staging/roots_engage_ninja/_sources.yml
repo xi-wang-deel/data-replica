@@ -1,0 +1,10 @@
+version: 2
+
+sources:
+  - name: engage_ninja
+    database: "RAW"
+    tables:
+      - name: ninja_profile
+      - name: ninja_ptorequest
+      - name: ninja_oootype
+      - name: ninja_ptoday

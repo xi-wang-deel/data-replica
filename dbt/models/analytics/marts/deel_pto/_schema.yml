@@ -1,0 +1,15 @@
+version: 2
+
+models:
+
+  - name: deel_pto_employee_status
+    description: |
+      Data Owner: Elijah Evans, Platform Team
+
+
+    columns:
+      - name: profile_id
+        description: "Id for each row and profile"
+        tests:
+          - unique
+          - not_null
