@@ -58,3 +58,13 @@ explore: time_off_requests {
     sql_on: ${time_off_requests.organization_id} = ${dim_organization.organization_id} ;;
   }
 }
+
+explore: deel_hr_dynamic_fields {
+  from: deel_hr_custom_field_usage
+  join: organization {
+    from: dim_organization
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${deel_hr_dynamic_fields.organization_id} = ${organization.organization_id} ;;
+  }
+}
