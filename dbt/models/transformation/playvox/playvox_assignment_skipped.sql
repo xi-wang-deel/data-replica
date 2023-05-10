@@ -13,6 +13,7 @@ select distinct
     nullif(category_id, '') as category_id,
     nullif(reason, '') as reason,
     current_timestamp as db_updated_at,
+    platform_type as platform,
     {{ dbt_utils.surrogate_key(['workload_assignment_id', 'interaction_id']) }} as interaction_key
 from 
     {{ source('api', 'playvox_assignments_skipped') }}

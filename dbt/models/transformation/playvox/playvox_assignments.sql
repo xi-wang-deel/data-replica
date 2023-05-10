@@ -39,6 +39,7 @@ select distinct
     nullif(created_at, '')::timestamp_tz as created_at,
     nullif(updated_at, '')::timestamp_tz as updated_at,
     current_timestamp as db_updated_at,
+    platform_type as platform,
     {{ dbt_utils.surrogate_key(['workload_assignment_id', 'user_id']) }} as workload_key
 from
     {{ source('api', 'playvox_assignments') }}

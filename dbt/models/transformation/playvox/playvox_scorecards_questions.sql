@@ -18,6 +18,7 @@ select distinct
     nullif(step, '')::decimal(5, 2) as step,
     nullif(component, '') as component,
     current_timestamp as db_updated_at,
+    platform_type as platform,
     {{ dbt_utils.surrogate_key(['scorecard_id', 'question_id']) }} as scorecard_question_key
 from
     {{ source('api', 'playvox_scorecards_sections_questions') }}

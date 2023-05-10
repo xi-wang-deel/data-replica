@@ -14,6 +14,7 @@ select distinct
     nullif(weight, '')::decimal(5,2) as weight,
     nullif(name, '') as name,
     current_timestamp as db_updated_at,
+    platform_type as platform,
     {{ dbt_utils.surrogate_key(['section_id', 'scorecard_id']) }} as scorecard_section_key
 from
     {{ source('api', 'playvox_scorecards_sections') }}

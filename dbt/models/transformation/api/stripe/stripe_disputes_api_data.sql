@@ -1,7 +1,7 @@
 {{ config(
     materialized = 'view',
     schema = "api_stripe",
-    tags = ["api_stripe"]
+    tags = ["stripe_api"]
 ) }}
 
 select 

@@ -15,7 +15,7 @@ class PlayvoxOperator(BaseOperator):
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
 
-        self.base_url = "https://deel.playvox.com/api/v1/"
+        self.base_url = "https://{platform}.playvox.com/api/v1/"
         self.tables = dict()
 
     def execute(self, context):
@@ -28,7 +28,11 @@ class PlayvoxOperator(BaseOperator):
             "workload/assignments",
             "teams",
         ]
-        [self._hold_endpoint(endpoint) for endpoint in endpoints]
+        [self._hold_endpoint(endpoint_name=endpoint) for endpoint in endpoints]
+        [
+            self._hold_endpoint(endpoint_name=endpoint, platform="deel2")
+            for endpoint in endpoints
+        ]
 
         if not self.tables:
             logging.info("There is no new data to process")
@@ -72,13 +76,13 @@ class PlayvoxOperator(BaseOperator):
         self.tables[key_name]["rows"].append(data)
         return
 
-    def _hold_endpoint(self, endpoint_name: str):
+    def _hold_endpoint(self, endpoint_name: str, platform="deel"):
 
         user = aws_secret("PLAYVOX_USER")
         key = aws_secret("PLAYVOX_KEY")
-
+        where_clause = f""" where platform_type = '{platform}'"""
         table_name = endpoint_name.split("/")[-1]
-        last_update_date = self._get_last_updated_date(table_name)
+        last_update_date = self._get_last_updated_date(table_name, where_clause)
         self.existing_columns = get_table_column_names(
             os.getenv("SNOWFLAKE_RAW_DB"), "api", f"playvox_{table_name}"
         )
@@ -87,9 +91,9 @@ class PlayvoxOperator(BaseOperator):
         next_page = 1
 
         while next_page:
-
+            custom_url = self.base_url.format(platform=platform)
             endpoint = (
-                f"{self.base_url}{endpoint_name}?page={next_page}"
+                f"{custom_url}{endpoint_name}?page={next_page}"
                 + '&query={"updated_at":{"$gt":"'
                 + str(last_update_date)
                 + '"}}'
@@ -106,7 +110,7 @@ class PlayvoxOperator(BaseOperator):
             resuts = resuts.get("result")
 
             for result in resuts:
-
+                result["platform_type"] = platform
                 if endpoint_name == "workload/assignments" and "users" in result:
                     resuts.extend(self._pre_process_workload(result, table_name))
                     continue
@@ -166,7 +170,7 @@ class PlayvoxOperator(BaseOperator):
             self._holder(filename, {**ids, **section})
         return
 
-    def _get_last_updated_date(self, table_name: str) -> str:
+    def _get_last_updated_date(self, table_name: str, where_clause="") -> str:
         rerun_tables = Variable.get("playvox_reload_tables", None)
 
         if rerun_tables and table_name in rerun_tables:
@@ -177,7 +181,8 @@ class PlayvoxOperator(BaseOperator):
         qry = f"""
             select
                 to_varchar(ifnull(max(updated_at), '2010-01-01'), 'yyyy-mm-ddThh:mm:ssZ')
-            from {target_db}.dbt_playvox.playvox_{table_name};
+            from {target_db}.dbt_playvox.playvox_{table_name}
+            {where_clause};
         """
         con = snowflake_connection()
         try:

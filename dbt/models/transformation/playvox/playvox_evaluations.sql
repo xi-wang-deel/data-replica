@@ -54,6 +54,7 @@ select distinct
     nullif(created_at, '')::timestamp_tz as created_at,
     nullif(updated_at, '')::timestamp_tz as updated_at,
     current_timestamp as db_updated_at,
-    reference
+    reference,
+    platform_type as platform
 from  
     {{ source('api', 'playvox_evaluations') }}

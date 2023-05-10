@@ -48,6 +48,7 @@ select distinct
     parse_json(replace(nullif(custom_fields, ''), 'None', 'null')) as custom_fields,
     parse_json(replace(nullif(custom_reports, ''), 'None', 'null')) as custom_reports,
     nullif(created_at, '')::timestamp_tz as created_at,
-    nullif(updated_at, '')::timestamp_tz as updated_at
+    nullif(updated_at, '')::timestamp_tz as updated_at,
+    platform_type as platform
 from
     {{ source('api', 'playvox_scorecards') }}

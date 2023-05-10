@@ -15,6 +15,7 @@ select distinct
     nullif(reassigned_from, '') as reassigned_from,
     nullif(completed, '')::boolean as completed,
     current_timestamp as db_updated_at,
+    platform_type as platform,
     {{ dbt_utils.surrogate_key(['workload_assignment_id', 'interaction_id']) }} as interaction_key
 from 
     {{ source('api', 'playvox_assignments_interactions') }}
