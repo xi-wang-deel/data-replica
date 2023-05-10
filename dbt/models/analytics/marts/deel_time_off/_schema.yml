@@ -13,9 +13,7 @@ models:
       - name: time_off_id
         description: "Unique key for model"
         tests:
-          - unique:
-              config:
-                severity: warn
+          - unique
           - not_null
 
   - name: time_off_policies
@@ -26,10 +24,8 @@ models:
       Description: Mart table with individual time off policies and associated information about the policies. 
 
     columns:
-      - name: policy_id
+      - name: time_off_policies_id
         description: "Unique key for model"
         tests:
-          - unique:
-              config:
-                severity: warn
+          - unique
           - not_null

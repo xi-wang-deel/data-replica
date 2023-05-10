@@ -11,7 +11,7 @@
 }}
 
 with final as (
-    select
+    select distinct
         t.time_off_id,
         e.time_off_event_id,
         tt.policy_id,
@@ -22,7 +22,7 @@ with final as (
         coalesce(p.hris_profile_id is not null, false) as is_hris_profile,
         p.country as worker_country,
         pa.policy_country,
-        p.worker_type,
+        bp.profile_type,
         t.status,
         t.description as time_off_description,
         e.description,
@@ -42,7 +42,7 @@ with final as (
         left join {{ ref('stg_deel_time_off__profiles') }} as p
             on p.id = t.requester_profile_id
         left join {{ ref('stg_deel_public__hris_profiles') }} as hp
-            on hp.oid = p.hris_profile_id
+            on hp.oid = coalesce(p.hris_profile_id, p.client_profile_id)
         left join {{ ref('base_profile') }} as bp
             on bp.user_id = hp.user_id
             and bp.profile_type != 'client'
@@ -54,6 +54,7 @@ with final as (
             on ta.time_off_id = t.time_off_id
         left join {{ ref('stg_deel_time_off__approval_rules') }} as ar
             on ar.id = ta.approval_rule_id
+    qualify row_number() over (partition by hp.user_id order by bp.profile_type desc) = 1
 )
 
 select *
