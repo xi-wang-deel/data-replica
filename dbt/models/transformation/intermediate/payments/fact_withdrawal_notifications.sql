@@ -96,6 +96,7 @@ select
     wn.rfi_type,
     wn.payment_status,
     wn.payment_type,
+    wn.provider_delay_duration,
 
     -- Numerics
 
@@ -105,6 +106,7 @@ select
     -- Dates
 
     -- Timestamps
+    wn.eta_at,
     wn.completed_at,
     wn.created_at,
     wn.updated_at,
@@ -117,8 +119,6 @@ select
 
     -- Semi-structured data
     wn.data
-
-
 from
     withdrawal_notifications as wn
     left join first_linked_to_withdrawal as fltw

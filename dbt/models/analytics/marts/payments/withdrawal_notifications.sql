@@ -32,6 +32,7 @@ select
     wn.rfi_type,
     wn.payment_status,
     wn.payment_type,
+    wn.provider_delay_duration,
 
     -- Numerics
 
@@ -51,6 +52,7 @@ select
     p.created_at as linked_payment_created_at,
     wn.first_response_time,
     wn.first_completion_time,
+    wn.eta_at,
 
     -- Semi-structured data
     wn.data

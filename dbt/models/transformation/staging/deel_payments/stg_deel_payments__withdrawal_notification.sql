@@ -20,6 +20,7 @@ select
     rfi_type,
     payment_status,
     payment_type,
+    data['duration']::text as provider_delay_duration,
 
     -- Numerics
 
@@ -29,6 +30,7 @@ select
     -- Dates
 
     -- Timestamps
+    data['eta']['timestamp']::timestamp_ntz as eta_at,
     completed_at,
     created_at,
     updated_at,
