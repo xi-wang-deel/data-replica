@@ -118,7 +118,7 @@ request_type as (
 user_group_array as (
     select
         u.id as user_id,
-        array_agg(g.group_name) as user_groups
+        listagg(g.group_name, ', ') as user_groups
     from
         jira_user u
         left join jira_user_group g
