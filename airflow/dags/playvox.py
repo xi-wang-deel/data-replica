@@ -80,7 +80,7 @@ class PlayvoxOperator(BaseOperator):
 
         user = aws_secret("PLAYVOX_USER")
         key = aws_secret("PLAYVOX_KEY")
-        where_clause = f""" where platform_type = '{platform}'"""
+        where_clause = f""" where platform = '{platform}'"""
         table_name = endpoint_name.split("/")[-1]
         last_update_date = self._get_last_updated_date(table_name, where_clause)
         self.existing_columns = get_table_column_names(
