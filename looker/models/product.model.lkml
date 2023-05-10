@@ -3,6 +3,8 @@ connection: "snowflake_analytics"
 # Standard includes
 include: "../views/dbt/*.view.lkml"
 include: "../views/dbt_postgres_rds/*.view.lkml"
+include: "../views/dbt_zendesk/*.view.lkml"
+include: "../views/dbt_jira/*.view.lkml"
 # Specific includes, order alphabetically
 include: "../views/dbt_product/*.view.lkml"
 include: "../views/dbt_product/api/*/*.view.lkml"
@@ -12,6 +14,9 @@ include: "../views/dbt_revenue/*.view.lkml"
 include: "../views/dbt_sales/*.view.lkml"
 include: "../views/dbt_success/*.view.lkml"
 include: "../views/dbt_emails/*.view.lkml"
+
+
+
 
 ################
 #---EXPLORES---#
@@ -767,4 +772,279 @@ explore: new_roles_per_organization{
 
 explore: total_org_and_team_roles{
   description: "This explore shows if the total roles (team and organization) with their respective org and profile count and total orgs. This explore will be used for Platform team OKRs for Q2.2023"
+}
+
+explore: deel_pto_zendesk_assignments {
+  from: deel_pto_employee_status
+  join: zendesk_users {
+    from: users
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${deel_pto_zendesk_assignments.employee_deel_email} = ${zendesk_users.email} ;;
+  }
+  join: tickets {
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${tickets.assignee_id} = ${zendesk_users.id} ;;
+  }
+
+  join: tickets_comment {
+    type: left_outer
+    sql_on: ${tickets.id} = ${tickets_comment.ticket_id} ;;
+    relationship: one_to_many
+  }
+
+  join: tickets_field_history {
+    type: left_outer
+    sql_on: ${tickets.id} = ${tickets_field_history.ticket_id} ;;
+    relationship: one_to_many
+  }
+
+  join: tickets_tag {
+    type: left_outer
+    sql_on: ${tickets.id} = ${tickets_tag.ticket_id} ;;
+    relationship: many_to_many
+  }
+
+  join: tickets_close_dates {
+    type: left_outer
+    sql_on: ${tickets.id} = ${tickets_close_dates.ticket_id} ;;
+    relationship: one_to_one
+  }
+
+  join: assignee {
+    from: users
+    relationship: many_to_one
+    sql_on: ${tickets.assignee_id} = ${assignee.id} ;;
+  }
+
+  join: requester {
+    from: users
+    relationship: many_to_one
+    sql_on: ${tickets.requester_id} = ${requester.id} ;;
+  }
+
+  join: tickets_commenter {
+    from: users
+    relationship: many_to_one
+    sql_on: ${tickets_commenter.id} = ${tickets_comment.user_id} ;;
+  }
+
+#join: ticket_comment_response_times {
+#  relationship: one_to_many
+#  sql_on: ${tickets_commenter.id} = ${ticket_comment_response_times.responding_agent_id} ;;
+#}
+
+  join: tickets_history_fact {
+    relationship: one_to_one
+    sql_on: ${tickets_history_fact.ticket_id} = ${tickets.id} ;;
+  }
+
+  join: organizations {
+    type: left_outer
+    sql_on: ${tickets.organization_id} = ${organizations.id} ;;
+    relationship: many_to_one
+  }
+
+  join: dim_organization {
+    type: left_outer
+    sql_on: ${tickets.organization_id} = ${dim_organization.organization_id};;
+    relationship: many_to_one
+  }
+
+  join: organizations_member {
+    type: left_outer
+    sql_on: ${organizations.id} = ${organizations_member.organization_id} ;;
+    relationship: one_to_many
+  }
+
+  join: groups {
+    type: left_outer
+    sql_on: ${tickets.group_id} = ${groups.id} ;;
+    relationship: many_to_one
+  }
+
+  join: groups_members {
+    from: groups_members
+    type: left_outer
+    sql_on: ${groups_members.user_id} = ${assignee.id} ;;
+    relationship: many_to_many
+  }
+
+  join: tickets_rating {
+    type: left_outer
+    sql_on: ${tickets_rating.ticket_id} = ${tickets.id} ;;
+    relationship: one_to_one
+  }
+
+  join: organization {
+    from: dim_organization
+    view_label: "Requester Organization Postgres DB Details"
+    type: left_outer
+    sql_on: ${requester.profile_organization_id} = ${organization.id} ;;
+    relationship: one_to_one
+  }
+
+  join: enduser_profile {
+    from: dim_profile
+    view_label: "Requester Profile Postgres DB Details"
+    type: left_outer
+    sql_on: ${requester.email} = ${enduser_profile.email} ;;
+    relationship: one_to_one
+  }
+
+  join: zd_chatloads_per_active {
+    from: zd_chatloads_per_active
+    view_label: "Support Ticket Rate"
+    type: left_outer
+    sql_on: ${zd_chatloads_per_active.ticket_id} = ${tickets.id} ;;
+    relationship: one_to_one
+  }
+
+  join: tickets_escalations_to_emp_exp {
+    from: tickets_escalations
+    view_label: "Escalations to EX team"
+    type: left_outer
+    sql_on: ${tickets.id} = ${tickets_escalations_to_emp_exp.ticket_id} ;;
+    relationship: one_to_one
+  }
+
+  join: tickets_status_duration {
+    from: tickets_status_duration
+    view_label: "Statuses duration"
+    type: left_outer
+    sql_on: ${tickets_status_duration.ticket_id} = ${tickets.id};;
+    relationship: one_to_one
+  }
+
+  join: zd_jira_links {
+    #view_label: "ΙLinked Jira Tickets"
+    type: left_outer
+    sql_on: ${zd_jira_links.ticket_id} = ${tickets.id} ;;
+    relationship: one_to_many
+  }
+
+  join: fact_jira_issues {
+    view_label: "Ι Jira Issues"
+    type: left_outer
+    sql_on: ${fact_jira_issues.id} = ${zd_jira_links.jira_issue_id} ;;
+    relationship: many_to_one
+  }
+
+  join: dim_jira_boards {
+    from: dim_jira_boards
+    view_label: "Ι Jira Boards"
+    type: left_outer
+    sql_on: ${fact_jira_issues.id} = ${dim_jira_boards.issue_id} ;;
+    relationship: one_to_many
+  }
+
+  join: jira_slas {
+    from: fact_jira_slas
+    view_label: "Ι Jira SLAs"
+    type: left_outer
+    sql_on: ${fact_jira_issues.id} = ${jira_slas.issue_id} ;;
+    relationship: one_to_many
+  }
+
+  join: jira_subtasks {
+    from: fact_jira_issues
+    view_label: "Ι Jira Subtasks"
+    type: left_outer
+    sql_on: ${fact_jira_issues.id} = ${jira_subtasks.epic_issue_id} and ${jira_subtasks.issue_type} = 'Subtask';;
+    relationship: one_to_many
+  }
+
+  join: evaluations {
+    from: evaluations
+    view_label: "Playvox"
+    type: left_outer
+    sql_on: ${evaluations.zendesk_ticket_id} = ${tickets.id} ;;
+    relationship: one_to_one
+  }
+
+  join: sections {
+    from: sections
+    view_label: "Playvox"
+    type: left_outer
+    sql_on: ${sections.evaluation_id} = ${evaluations.evaluation_id}
+      and ${sections.scorecard_id} = ${evaluations.scorecard_id};;
+    relationship: one_to_many
+  }
+
+  join: questions {
+    from: questions
+    view_label: "Playvox"
+    type: left_outer
+    sql_on: ${questions.evaluation_id} = ${sections.evaluation_id}
+            and ${questions.scorecard_id} = ${sections.scorecard_id}
+            and ${questions.section_id} = ${sections.section_id} ;;
+    relationship: one_to_many
+  }
+
+  join: feedbacks {
+    from: feedbacks
+    view_label: "Playvox"
+    type: left_outer
+    sql_on: ${feedbacks.evaluation_id} = ${questions.evaluation_id}
+      and ${feedbacks.answer_id} = ${questions.answer_id} ;;
+    relationship: one_to_many
+  }
+
+  join: tickets_norah_history_fact{
+    relationship: one_to_one
+    sql_on: ${tickets_norah_history_fact.ticket_id} = ${tickets.id} ;;
+  }
+
+  join: employee_country {
+    from: dim_country
+    type: left_outer
+    sql_on: ${tickets.standardised_custom_employee_country} = ${employee_country.country} ;;
+    relationship: many_to_one
+  }
+
+  join: core_ops_country_owner {
+    from: dim_core_ops_country_owner
+    type: left_outer
+    sql_on: ${core_ops_country_owner.country}::text = ${tickets.standardised_custom_employee_country} ;;
+    relationship: one_to_many
+  }
+
+  join: voice_calls_metrics {
+    from: voice_calls_metrics
+    type: left_outer
+    sql_on: ${voice_calls_metrics.ticket_id} = ${tickets.id} ;;
+    relationship: one_to_many
+  }
+
+  join: keywords {
+    from: keywords
+    view_label: "NLP Keywords"
+    type: left_outer
+    sql_on: ${keywords.ticket_id} = ${tickets.id} ;;
+    relationship: one_to_one
+  }
+}
+
+explore: deel_pto_jira_reassignments {
+  from: deel_pto_employee_status
+  join: deel_employee_profile {
+    from: dim_profile
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${deel_pto_jira_reassignments.profile_id} = ${deel_employee_profile.profile_id} ;;
+  }
+  join: jira_tickets {
+    from: fact_jira_issues
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${deel_employee_profile.name} = ${jira_tickets.assignee} ;;
+  }
+
+  join: jira_slas {
+    from: fact_jira_slas
+    type: left_outer
+    sql_on: ${jira_tickets.id} = ${jira_slas.issue_id} ;;
+    relationship: one_to_many
+  }
 }
