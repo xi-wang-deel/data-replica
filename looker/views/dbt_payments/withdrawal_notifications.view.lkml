@@ -65,6 +65,11 @@ view: withdrawal_notifications {
     sql: ${TABLE}."PROVIDER" ;;
   }
 
+  dimension: provider_delay_duration {
+    type: string
+    sql: ${TABLE}."PROVIDER_DELAY_DURATION" ;;
+  }
+
   dimension_group: updated {
     type: time
     timeframes: [
@@ -327,6 +332,12 @@ view: withdrawal_notifications {
   measure: count_rfi_automated {
     type: sum
     sql: case when ${is_known_error} and ${notification_type} = 'RFI' then 1 else 0 end ;;
+    drill_fields: [detail*]
+  }
+
+  measure: count_payments_delayed {
+    type: count_distinct
+    sql: case when  ${notification_type} = 'PROVIDER_DELAY' then ${payment_id} end ;;
     drill_fields: [detail*]
   }
 
