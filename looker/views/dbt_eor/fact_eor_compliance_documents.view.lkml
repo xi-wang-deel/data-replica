@@ -263,4 +263,10 @@ view: fact_eor_compliance_documents {
     sql: ${count_not_delivered} / nullif(${count_required},0) ;;
     drill_fields: [details*]
   }
+
+    measure: pct_submitted_on_platform {
+    type: number
+    sql: ${count_delivered_on_platform} / nullif(${count_delivered},0) ;;
+    drill_fields: [details*]
+  }
 }
