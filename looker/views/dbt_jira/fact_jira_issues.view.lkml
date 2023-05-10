@@ -971,6 +971,11 @@ dimension_group: sla_start_timer{
     sql: ${TABLE}.l2_and_l3_main_or_sub_category ;;
   }
 
+  dimension: team {
+    type: string
+    sql: ${TABLE}.sop_team ;;
+  }
+
 ################################
 #  GLOBAL MOBILITY DIMENSIONS  #
 ################################
@@ -1295,6 +1300,27 @@ measure: count_qualified_leads {
     label: "Risk Product Area"
     group_label: "Risk Reporting"
     sql: ${TABLE}.rr_product_area ;;
+  }
+
+  dimension: rr_team {
+    type: string
+    label: "Risk Team"
+    group_label: "Risk Reporting"
+    sql: ${TABLE}.rr_team ;;
+  }
+
+  dimension: rr_slack_channel {
+    type: string
+    label: "Risk Slack Channel"
+    group_label: "Risk Reporting"
+    sql: ${TABLE}.rr_slack_channel ;;
+  }
+
+  dimension: rr_due_date {
+    type: string
+    label: "Risk Due Date"
+    group_label: "Risk Reporting"
+    sql: ${TABLE}.rr_due_date ;;
   }
 
 #######################
