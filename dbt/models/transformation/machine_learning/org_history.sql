@@ -249,6 +249,65 @@ contract_metrics as (
     group by 1, 2
 ),
 
+csat_reviews as (
+    select
+        profile_id,
+        created_at,
+        case
+            when rating = 'bad' then -1
+            when rating = 'neutral' then 0
+            when rating = 'good' then 1
+            else 0
+        end as csat_score
+    from {{ ref('fact_csat_ratings') }}
+),
+
+csat_metrics as (
+    select
+        te.organization_id,
+        oma.analysed_month,
+        sum(case when cr.created_at >= (oma.analysed_month - interval '1 month') then 1 else 0 end)
+            as csat_reviews_lag_1,
+        sum(case
+                when cr.created_at >= (oma.analysed_month - interval '2 months')
+                    and cr.created_at < (oma.analysed_month - interval '1 month')
+                    then 1
+                else 0
+            end) as csat_reviews_lag_2,
+        sum(case
+                when cr.created_at >= (oma.analysed_month - interval '3 months')
+                    and cr.created_at < (oma.analysed_month - interval '2 months')
+                    then 1
+                else 0
+            end) as csat_reviews_lag_3,
+        avg(case
+                when cr.created_at >= (oma.analysed_month - interval '1 month')
+                    then cr.csat_score
+            end) as csat_reviews_score_lag_1,
+        avg(case
+                when cr.created_at >= (oma.analysed_month - interval '2 months')
+                    and cr.created_at < (oma.analysed_month - interval '1 month')
+                    then cr.csat_score
+            end) as csat_reviews_score_lag_2,
+        avg(case
+                when cr.created_at >= (oma.analysed_month - interval '3 months')
+                    and cr.created_at < (oma.analysed_month - interval '2 months')
+                    then cr.csat_score
+            end) as csat_reviews_score_lag_3
+    from
+        org_monthly_analysis as oma
+        left join {{ ref('dim_team') }} te
+            on te.organization_id = oma.organization_id
+        left join {{ ref('dim_team_profiles') }} tp
+            on tp.team_id = te.team_id
+        left join {{ ref('dim_profile') }} p
+            on p.profile_id = tp.profile_id
+        left join csat_reviews cr
+            on cr.profile_id = tp.profile_id
+    where cr.created_at < oma.analysed_month
+    group by 1, 2
+),
+
 team_metrics as (
     select
         te.organization_id,
@@ -437,6 +496,12 @@ select
     coalesce(prom.profiles_created_3_months, 0) as profiles_created_3_months,
     coalesce(prom.profiles_created_6_months, 0) as profiles_created_6_months,
     coalesce(prom.profiles_created_12_months, 0) as profiles_created_12_months,
+    coalesce(csm.csat_reviews_lag_1, 0) as csat_reviews_lag_1,
+    coalesce(csm.csat_reviews_lag_2, 0) as csat_reviews_lag_2,
+    coalesce(csm.csat_reviews_lag_3, 0) as csat_reviews_lag_3,
+    coalesce(csm.csat_reviews_score_lag_1, 0) as csat_reviews_score_lag_1,
+    coalesce(csm.csat_reviews_score_lag_2, 0) as csat_reviews_score_lag_2,
+    coalesce(csm.csat_reviews_score_lag_3, 0) as csat_reviews_score_lag_3,
     coalesce(ais.total_synced_integrations, 0) as total_synced_accounting_integrations,
     coalesce(ais.total_synced_contractors, 0) as total_synced_accounting_contractors,
     coalesce(his.total_synced_integrations, 0) as total_synced_hr_integrations,
@@ -495,6 +560,9 @@ from
     left join profile_metrics as prom
         on prom.organization_id = oma.organization_id
         and prom.analysed_month = oma.analysed_month
+    left join csat_metrics as csm
+        on csm.organization_id = oma.organization_id
+        and csm.analysed_month = oma.analysed_month
     left join accounting_integrations_synced as ais
         on ais.organization_id = oma.organization_id
         and ais.analysed_month = oma.analysed_month
