@@ -687,6 +687,9 @@ view: fact_eor_employee_onboarding_logs {
 
   set: detail {
     fields: [
+      eor_employee_onboarding_flows.eor_contract_id,
+      contract.admin_dash_link,
+      eor_employee_onboarding_flows.employee_manager_link,
       onboarding_flow_id,
       event_name,
       previous_status,
