@@ -333,3 +333,39 @@ Date of payment
 {% docs sorted_public__price_set_on_date %}
 Date when the price for the tax service was set
 {% enddocs %}
+
+{% docs sorted_public__expense_id %}
+Unique identifier for the expense
+{% enddocs %}
+
+{% docs sorted_public__recurring_activity_id %}
+Foreign key linking the expense to the corresponding recurring activity, if it is recurring
+{% enddocs %}
+
+{% docs sorted_public__description %}
+Description of what the expense was for
+{% enddocs %}
+
+{% docs sorted_public__supplier_country_code %}
+The country code of the supplier
+{% enddocs %}
+
+{% docs sorted_public__category %}
+The category of the expense
+{% enddocs %}
+
+{% docs sorted_public__currency %}
+The currency that the total_amount field is in
+{% enddocs %}
+
+{% docs sorted_public__vat %}
+Object mapping vat percentages to the amount of the total_amount that is taxed at that percentage
+{% enddocs %}
+
+{% docs sorted_public__total_amount %}
+The total value of the expense including taxes
+{% enddocs %}
+
+{% docs sorted_public__expense_date %}
+Timestamp of the date the expense was incurred
+{% enddocs %}
