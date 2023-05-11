@@ -50,6 +50,12 @@ explore: dim_gp_employments {
     relationship: many_to_one
     sql_on: ${dim_gp_employments.organization_id} = ${dim_organization.organization_id} ;;
   }
+
+  join: fact_gp_payroll_cycles {
+    type: left_outer
+    relationship: one_to_many
+    sql_on:${dim_gp_entities.payroll_legal_entity_id} = ${fact_gp_payroll_cycles.payroll_legal_entity_id} ;;
+  }
 }
 
 explore: fact_gp_employments_activity {
