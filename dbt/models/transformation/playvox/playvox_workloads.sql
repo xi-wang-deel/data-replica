@@ -2,7 +2,7 @@
     materialized = "incremental",
     schema = "playvox",
     tags = ["playvox"],
-    unique_key = "workload_id",
+    unique_key = "distinct_key_column",
     on_schema_change = "append_new_columns"
 ) }}
 
@@ -29,6 +29,7 @@ select distinct
     nullif(created_at, '')::timestamp_tz as created_at,
     nullif(updated_at, '')::timestamp_tz as updated_at,
     current_timestamp as db_updated_at,
-    platform_type as platform
+    platform_type as platform,
+    {{ dbt_utils.surrogate_key(['workload_id', 'platform']) }} as distinct_key_column
 from
     {{ source('api', 'playvox_workloads') }}

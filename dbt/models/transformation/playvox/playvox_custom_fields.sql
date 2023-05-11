@@ -18,7 +18,7 @@ select distinct
     nullif(s.label, '') as label,
     current_timestamp as db_updated_at,
     e.platform_type as platform,
-    {{ dbt_utils.surrogate_key(['custom_field_id', 'evaluation_id', 'scorecard_id']) }} as custom_field_key
+    {{ dbt_utils.surrogate_key(['custom_field_id', 'evaluation_id', 'scorecard_id', 'platform']) }} as custom_field_key
 from
     {{ source('api', 'playvox_evaluations_sections_custom_fields') }} e
     full outer join {{ source('api', 'playvox_scorecards_sections_custom_fields') }} s

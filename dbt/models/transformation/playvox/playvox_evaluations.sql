@@ -2,7 +2,7 @@
     materialized = "incremental",
     schema = "playvox",
     tags = ["playvox"],
-    unique_key = "evaluation_id",
+    unique_key = "distinct_key_column",
     on_schema_change = "append_new_columns"
 ) }}
 
@@ -55,6 +55,7 @@ select distinct
     nullif(updated_at, '')::timestamp_tz as updated_at,
     current_timestamp as db_updated_at,
     reference,
-    platform_type as platform
+    platform_type as platform,
+    {{ dbt_utils.surrogate_key(['evaluation_id', 'platform']) }} as distinct_key_column
 from  
     {{ source('api', 'playvox_evaluations') }}

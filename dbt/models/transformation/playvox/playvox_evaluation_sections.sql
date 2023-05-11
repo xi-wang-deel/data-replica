@@ -15,6 +15,6 @@ select distinct
     score::float as score,
     current_timestamp as db_updated_at,
     platform_type as platform,
-    {{ dbt_utils.surrogate_key(['evaluation_id', 'section_id']) }} as section_key
+    {{ dbt_utils.surrogate_key(['evaluation_id', 'section_id', 'platform']) }} as section_key
 from
     {{ source('api', 'playvox_evaluations_sections') }}

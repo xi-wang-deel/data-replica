@@ -29,10 +29,10 @@ class PlayvoxOperator(BaseOperator):
             "teams",
         ]
         [self._hold_endpoint(endpoint_name=endpoint) for endpoint in endpoints]
-        # [
-        #     self._hold_endpoint(endpoint_name=endpoint, platform="deel2")
-        #     for endpoint in endpoints
-        # ]
+        [
+            self._hold_endpoint(endpoint_name=endpoint, platform="deel2")
+            for endpoint in endpoints
+        ]
 
         if not self.tables:
             logging.info("There is no new data to process")

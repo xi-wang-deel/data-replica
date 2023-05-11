@@ -2,7 +2,7 @@
     materialized = "incremental",
     schema = "playvox",
     tags = ["playvox"],
-    unique_key = "scorecard_id",
+    unique_key = "distinct_key_column",
     on_schema_change = "append_new_columns"
 ) }}
 
@@ -49,6 +49,7 @@ select distinct
     parse_json(replace(nullif(custom_reports, ''), 'None', 'null')) as custom_reports,
     nullif(created_at, '')::timestamp_tz as created_at,
     nullif(updated_at, '')::timestamp_tz as updated_at,
-    platform_type as platform
+    platform_type as platform,
+    {{ dbt_utils.surrogate_key(['scorecard_id', 'platform']) }} as distinct_key_column
 from
     {{ source('api', 'playvox_scorecards') }}
