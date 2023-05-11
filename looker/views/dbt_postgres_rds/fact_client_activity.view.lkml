@@ -298,6 +298,13 @@ view: client_activity {
     drill_fields: [day_date, client_id]
   }
 
+  measure: median_active_contracts {
+    type: median
+    precision: 2
+    value_format: "0.00"
+    sql: ${count_total_contracts_active} ;;
+    drill_fields: [day_date, client_id]
+  }
 
   measure: active_eor_contracts {
     type: sum
