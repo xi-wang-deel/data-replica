@@ -80,3 +80,22 @@ explore: sorted_tax_registration {
     sql_on: ${sorted_tax_registration.business_id} = ${sorted_business.business_id} ;;
   }
 }
+
+explore: sorted_expenses {
+  group_label: "Sorted Public"
+  label: "External Expenses"
+
+  join: sorted_business {
+    from:  sorted_business
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${sorted_expenses.business_id} = ${sorted_business.business_id} ;;
+  }
+
+  join: sorted_auth_user {
+    view_label: "Auth User"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${sorted_business.owning_user_id} = ${sorted_auth_user.auth_user_id} ;;
+  }
+}
