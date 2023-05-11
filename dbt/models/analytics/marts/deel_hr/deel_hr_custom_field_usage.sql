@@ -10,12 +10,25 @@
 }}
 
 
-with final as (
+with hris_worker_types as (
+    select
+        hp.hris_profile_id,
+        hp.user_id,
+        bp.profile_id,
+        bp.profile_type as worker_type
+    from
+        {{ ref('stg_deel_public__hris_profiles') }} as hp
+        left join {{ ref('base_profile') }} as bp
+            on bp.user_id = hp.user_id
+),
+
+final as (
     select distinct
         {{ dbt_utils.surrogate_key(['cf.custom_field_id', 'hp.hris_profile_id', 'cf.organization_id', 'ccf.contract_id']) }} as deel_hr_custom_usage_id,
         cf.custom_field_id,
         cf.team_id,
         hp.hris_profile_id,
+        hwt.profile_id,
         cf.organization_id,
         ccf.contract_id,
         case
@@ -24,6 +37,7 @@ with final as (
             else 'regular_custom_field'
         end as type,
         cfc.country_code,
+        hwt.worker_type,
         cf.name as field_name,
         cf.type as field_type,
         coalesce(hp.value, ccf.value, cf.filed_values) as field_value,
@@ -38,6 +52,8 @@ with final as (
             on ccf.custom_field_id = cf.custom_field_id
         left join {{ ref('stg_deel_public__custom_fields_countries') }} as cfc
             on cfc.custom_field_id = cf.custom_field_id
+        left join hris_worker_types as hwt
+            on hwt.hris_profile_id = hp.hris_profile_id
 )
 
 select *
