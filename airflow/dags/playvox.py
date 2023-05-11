@@ -51,9 +51,10 @@ class PlayvoxOperator(BaseOperator):
 
         return prep_copy_file(s3, csv_files, "playvox")
 
-    def _holder(self, key_name: str, data: dict):
+    def _holder(self, key_name: str, data: dict, platform="deel"):
         if self.existing_columns:
             logging.info("CSV COLUMNS")
+            data["platform_type"] = platform
             for col in data:
                 logging.info(col)
 
@@ -112,7 +113,11 @@ class PlayvoxOperator(BaseOperator):
             for result in resuts:
                 result["platform_type"] = platform
                 if endpoint_name == "workload/assignments" and "users" in result:
-                    resuts.extend(self._pre_process_workload(result, table_name))
+                    resuts.extend(
+                        self._pre_process_workload(
+                            result, table_name, platform=platform
+                        )
+                    )
                     continue
 
                 if "sections" in result:
@@ -121,9 +126,11 @@ class PlayvoxOperator(BaseOperator):
                         table_name[:-1] if table_name[-1] == "s" else table_name
                     ) + "_id"
                     extra_ids = {parent_id_name: result["_id"]}
-                    self._hold_sections(extra_ids, sections, table_name, "sections")
+                    self._hold_sections(
+                        extra_ids, sections, table_name, "sections", platform=platform
+                    )
 
-                self._holder(f"playvox_{table_name}", result)
+                self._holder(f"playvox_{table_name}", result, platform=platform)
 
             time.sleep(0.5)
         return
@@ -135,6 +142,7 @@ class PlayvoxOperator(BaseOperator):
         parent_name: str,
         child_name: str,
         filename: str = None,
+        platform: str = "deel",
     ):
 
         if not sections:
@@ -164,10 +172,11 @@ class PlayvoxOperator(BaseOperator):
                             parent_name=child_name,
                             child_name=field,
                             filename=filename,
+                            platform=platform,
                         )
                 del section[field]
 
-            self._holder(filename, {**ids, **section})
+            self._holder(filename, {**ids, **section}, platform=platform)
         return
 
     def _get_last_updated_date(self, table_name: str, where_clause="") -> str:
@@ -199,7 +208,9 @@ class PlayvoxOperator(BaseOperator):
         logging.info(f"Using max updated date {max_date} from playvox_{table_name}")
         return max_date
 
-    def _pre_process_workload(self, workload: dict, table_name: str) -> List[dict]:
+    def _pre_process_workload(
+        self, workload: dict, table_name: str, platform="deel"
+    ) -> List[dict]:
         if "users" not in workload:
             return [workload]
 
@@ -218,7 +229,11 @@ class PlayvoxOperator(BaseOperator):
                 if type(custom_data[key]) == list:
                     if type(custom_data[key][0]) == dict:
                         [
-                            self._holder(f"playvox_{table_name}_{key}", {**ids, **v})
+                            self._holder(
+                                f"playvox_{table_name}_{key}",
+                                {**ids, **v},
+                                platform=platform,
+                            )
                             for v in custom_data[key]
                         ]
 
@@ -227,7 +242,9 @@ class PlayvoxOperator(BaseOperator):
 
                 elif type(custom_data[key]) == dict:
                     self._holder(
-                        f"playvox_{table_name}_{key}", {**ids, **custom_data[key]}
+                        f"playvox_{table_name}_{key}",
+                        {**ids, **custom_data[key]},
+                        platform=platform,
                     )
 
                 else:
