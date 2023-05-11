@@ -34,6 +34,7 @@ with active_client_contracts as (
         sum(case when c.contract_type = 'shield_msa' then 1 else 0 end) as count_shield_msas_active,
         sum(case when c.is_shielded = true then 1 else 0 end) as count_active_shielded_contracts,
         sum(case when c.is_premium = true then 1 else 0 end) as count_active_premium_contracts,
+        sum(case when c.has_benefits = true then 1 else 0 end) as count_active_contracts_with_benefits,
         sum(case when c.contract_type != 'employee' and c.has_work_visa = true then 1 else 0 end) as count_total_contracts_active_w_work_visa,
         sum(case when c.contract_type != 'employee' and c.has_mobility_management_fee_subscription then 1 else 0 end) as count_total_contracts_active_w_mob_mgmt_fee_subscription,
         sum(case when c.contract_type = 'eor' and c.has_work_visa then 1 else 0 end) as count_eor_contracts_active_w_work_visa,
@@ -46,6 +47,7 @@ with active_client_contracts as (
             and c.is_shielded = true then 1 else 0 end) as count_active_shielded_contracts_new,
         sum(case when date_trunc('month', d.date) = date_trunc('month', greatest(c.client_signed_at, c.contractor_signed_at))
             and c.is_premium = true then 1 else 0 end) as count_active_premium_contracts_new
+
 
     from 
         {{ ref('dim_date') }} d
@@ -230,6 +232,7 @@ first_full_outer as (
         coalesce(acc.count_total_contracts_active_w_mob_mgmt_fee_subscription, 0) as count_total_contracts_active_w_mob_mgmt_fee_subscription,
         coalesce(acc.count_eor_contracts_active_w_work_visa, 0) as count_eor_contracts_active_w_work_visa,
         coalesce(acc.count_eor_contracts_active_w_mob_mgmt_fee_subscription, 0) as count_eor_contracts_active_w_mob_mgmt_fee_subscription,
+        coalesce(acc.count_active_contracts_with_benefits, 0) as count_active_contracts_with_benefits,
 
         -- Contracts effective
         coalesce(acce.count_eor_contracts_effective, 0) as count_eor_contracts_effective,
@@ -283,6 +286,7 @@ select
     ffo.count_total_contracts_active_w_mob_mgmt_fee_subscription,
     ffo.count_eor_contracts_active_w_work_visa,
     ffo.count_eor_contracts_active_w_mob_mgmt_fee_subscription,
+    ffo.count_active_contracts_with_benefits,
     -- Contracts effective
     ffo.count_eor_contracts_effective,
     ffo.count_exclusive_eor_contracts_effective,

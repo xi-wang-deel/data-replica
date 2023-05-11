@@ -1,3 +1,5 @@
+-- zd_chatloads_per_active.sql
+
 {{ config(
     materialized = "table",
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
@@ -73,7 +75,8 @@ active_contracts as (
         sum(count_eor_contracts_active) as count_eor_contracts_active,
         sum(count_active_shielded_contracts) as count_shielded_contracts_active,
         sum(count_total_contracts_active_w_work_visa) as count_total_contracts_active_w_work_visa,
-        sum(count_eor_contracts_active_w_work_visa) as count_eor_contracts_active_w_work_visa
+        sum(count_eor_contracts_active_w_work_visa) as count_eor_contracts_active_w_work_visa,
+        sum(count_active_contracts_with_benefits) as count_active_contracts_with_benefits
     from {{ ref('fact_client_activity') }}
     where is_month_last_day_or_now = 1
     group by 1
@@ -163,6 +166,7 @@ select
     a.count_shielded_contracts_active,
     a.count_total_contracts_active_w_work_visa,
     a.count_eor_contracts_active_w_work_visa,
+    a.count_active_contracts_with_benefits,
     c.total_active_clients,
     d.total_active_contractors,
     f.count_total_terminations,

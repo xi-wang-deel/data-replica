@@ -182,6 +182,16 @@ w9_required_contracts as (
         true as is_w9_tax_form_required,
         has_w9_tax_form_uploaded
     from {{ ref('int_w9_required_profiles') }}
+),
+
+has_benefit_flag as (
+    select distinct
+        c.contract_id,
+        coalesce(b.contract_id is not null, false) as has_benefits
+    from
+        {{ ref('stg_public__contract') }} as c
+        left join {{ ref('base_eor_healthcare_events') }} as b
+            on b.contract_id = c.contract_id
 )
 
 select
@@ -320,7 +330,8 @@ select
     iff(cs.contract_type_group in ('payg'), pmws.contract_id is not null, null) as has_work_submitted_payg,
     coalesce(ipw.ic_paid_work_last_complete_month, 0) as ic_paid_work_last_complete_month,
     coalesce(w9rc.is_w9_tax_form_required, false) as is_w9_tax_form_required,
-    coalesce(w9rc.has_w9_tax_form_uploaded, false) as has_w9_tax_form_uploaded
+    coalesce(w9rc.has_w9_tax_form_uploaded, false) as has_w9_tax_form_uploaded,
+    coalesce(hbf.has_benefits, false) as has_benefits
 from
     contracts_with_last_info as cs
     left join {{ ref('base_team') }} as bt
@@ -399,3 +410,5 @@ from
         on cs.contract_id = ipw.contract_id
     left join w9_required_contracts as w9rc
         on cs.contract_id = w9rc.contract_id
+    left join has_benefit_flag as hbf
+        on cs.contract_id = hbf.contract_id
