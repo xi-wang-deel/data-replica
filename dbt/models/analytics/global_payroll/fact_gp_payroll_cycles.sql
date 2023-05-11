@@ -1,0 +1,73 @@
+{{ config(
+    materialized = "table",
+    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
+    schema = "product",
+    tags = ["hourly", "product"]
+) }}
+
+with gp_payroll_events as (
+    select *
+    from {{ ref('int_gp_payroll_events') }}
+),
+
+cycle_steps as (
+    select *
+    from {{ ref('int_payroll_event_steps_mapped') }}
+),
+
+gp_calendar as (
+    select *
+    from {{ ref('stg_deel_employment__payroll_calendar') }}
+),
+
+final as (
+    select
+        -- IDs
+        gp_payroll_events.payroll_event_id,
+        gp_payroll_events.payroll_settings_id,
+        gp_payroll_events.payroll_cycle_reference,
+        gp_payroll_events.payroll_schedule_id,
+        gp_payroll_events.payroll_legal_entity_id,
+        gp_payroll_events.icp_id,
+        gp_calendar.payroll_calendar_id,
+
+
+        -- Strings
+        gp_payroll_events.state as cycle_state,
+        gp_payroll_events.action_state as cycle_action_state,
+        gp_payroll_events.cycle_type,
+
+        -- Numerics
+        -- Booleans
+        gp_payroll_events.is_payroll_entity_setting_active,
+
+        -- Dates
+        gp_payroll_events.cycle_start_date,
+        gp_payroll_events.cycle_end_date,
+        gp_calendar.payroll_submission_date as expected_payroll_submission_date,
+        gp_calendar.payroll_processing_date as expected_payroll_processing_date,
+        gp_calendar.payroll_approval_date as expected_payroll_approval_date,
+        gp_calendar.payroll_funding_date as expected_payroll_funding_date,
+        gp_calendar.payment_receipt_date as expected_payment_receipt_date,
+        gp_calendar.payslips_published_date as expected_payslips_published_date,
+        gp_calendar.pay_date as expected_pay_date,
+
+        -- Timestamps
+        gp_payroll_events.cycle_lock_at,
+        cycle_steps.first_payroll_submitted_at,
+        cycle_steps.last_payroll_submitted_at,
+        cycle_steps.first_payroll_processed_at,
+        cycle_steps.last_payroll_processed_at,
+        cycle_steps.first_payroll_approved_at,
+        cycle_steps.last_payroll_approved_at
+
+    from gp_payroll_events
+    left join gp_calendar
+        on gp_calendar.payroll_settings_id = gp_payroll_events.payroll_settings_id
+        and gp_calendar.cycle_start_date = gp_payroll_events.cycle_start_date
+    left join cycle_steps
+        on gp_payroll_events.payroll_event_id = cycle_steps.payroll_event_id
+)
+
+select *
+from final

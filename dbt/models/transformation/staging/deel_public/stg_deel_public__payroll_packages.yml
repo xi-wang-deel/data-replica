@@ -1,0 +1,17 @@
+version: 2
+
+models:
+
+  - name: stg_deel_public__payroll_packages
+    description: |
+      Data Owner: Yujun Liu
+
+      DEV Owner: 
+
+      This model is for storing the active records for the deel_public__payroll_packages_snapshot. Light transformations are performed here to make the data ready for further data modeling.
+
+    columns:
+      - name: payroll_package_id
+        tests:
+          - not_null
+          - unique

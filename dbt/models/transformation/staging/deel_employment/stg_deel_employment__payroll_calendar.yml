@@ -1,0 +1,16 @@
+version: 2
+
+snapshots:
+  - name: stg_deel_employment__payroll_calendar
+    description: |
+      Data Owner: Yujun Liu
+
+      DEV Owner: N/A
+
+      This staging file is for preparing the payroll_calendar data for downstream data modeling.
+
+    columns:
+      - name: payroll_calendar_id
+        tests:
+          - unique
+          - not_null

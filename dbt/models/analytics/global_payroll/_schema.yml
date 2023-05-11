@@ -85,3 +85,13 @@ models:
       - name: last_cycle_generated_start_date
         description:
           Start date of employee's last generated payroll cycle at deel, including one-off payments after termination
+
+  - name: fact_gp_payroll_cycles
+    description: |
+      Owner: Yujun Liu
+      Payroll event level table storing expected dates and actual dates of each payroll event (cycle)
+    columns:
+      - name: payroll_event_id
+        tests:
+          - not_null
+          - unique

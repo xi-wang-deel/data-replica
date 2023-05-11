@@ -1,0 +1,79 @@
+{{
+  config(
+    materialized = 'table',
+    unique_key = 'payroll_event_id',
+    schema = 'product',
+    tags = ['hourly']
+  )
+}}
+
+with payroll_event_steps as (
+    select *
+    from {{ ref('stg_deel_employment__payroll_event_steps') }}
+),
+
+payroll_event_with_steps as (
+    select distinct payroll_event_id
+    from payroll_event_steps
+),
+
+payroll_submission as (
+    select
+        payroll_event_id,
+        min(created_at) as first_payroll_submitted_at,
+        iff(max(created_at) = min(created_at), null, max(created_at)) as last_payroll_submitted_at
+    from payroll_event_steps
+    where action = 'SUBMIT_REPORT'
+    group by 1
+),
+
+payroll_processed as (
+    select
+        payroll_event_id,
+        min(created_at) as first_payroll_processed_at,
+        iff(max(created_at) = min(created_at), null, max(created_at)) as last_payroll_processed_at
+    from payroll_event_steps
+    where action = 'APPROVE'
+    group by 1
+),
+
+payroll_approval as (
+    select
+        payroll_event_id,
+        min(created_at) as first_payroll_approved_at,
+        iff(max(created_at) = min(created_at), null, max(created_at)) as last_payroll_approved_at
+    from payroll_event_steps
+    where action in ('SELF_PAYMENT', 'DEEL_PAYMENT')
+    group by 1
+),
+
+-- missing steps: payroll_funding, payment_receipt, payslips_published
+
+final as (
+    select
+        -- IDs
+        payroll_event_with_steps.payroll_event_id,
+
+        -- Strings
+        -- Numerics
+        -- Booleans
+        -- Dates
+        -- Timestamps
+        payroll_submission.first_payroll_submitted_at,
+        payroll_submission.last_payroll_submitted_at,
+        payroll_processed.first_payroll_processed_at,
+        payroll_processed.last_payroll_processed_at,
+        payroll_approval.first_payroll_approved_at,
+        payroll_approval.last_payroll_approved_at
+
+    from payroll_event_with_steps
+    left join payroll_submission
+        on payroll_event_with_steps.payroll_event_id = payroll_submission.payroll_event_id
+    left join payroll_processed
+        on payroll_event_with_steps.payroll_event_id = payroll_processed.payroll_event_id
+    left join payroll_approval
+        on payroll_event_with_steps.payroll_event_id = payroll_approval.payroll_event_id
+)
+
+select *
+from final

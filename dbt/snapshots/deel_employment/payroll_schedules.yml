@@ -1,0 +1,17 @@
+version: 2
+
+snapshots:
+  - name: deel_employment__payroll_schedules_snapshot
+    description: |
+      Data Owner: Yujun Liu
+
+      DEV Owner: N/A
+
+      This snapshot is for tracking historical logs from our deel_employment.payroll_schedules data source in PostgreSQL.
+
+    columns:
+      - name: id
+        tests:
+          - unique:
+              where: "dbt_valid_to is null"
+          - not_null

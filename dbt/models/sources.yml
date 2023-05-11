@@ -342,6 +342,11 @@ sources:
       - name: organization_events
       - name: wait_list_subscriptions
 
+  - name: deel_employment
+    database: RAW
+    tables:
+      - name: payroll_event_steps
+
   - name: google_sheets
     database: RAW
     tables:

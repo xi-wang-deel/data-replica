@@ -114,3 +114,31 @@ models:
       - name: activity_end_month
         description:
           Month of employee's last normal payroll cycle at deel (leaver cycle), or last generated cycle if there is no leaver cycle
+
+  - name: int_payroll_event_steps_mapped
+    description: |
+      Data Owner: Yujun Liu
+
+      DEV Owner: GP
+
+      This model is for storing transformed payroll event steps data that's on payroll event level and dimensionalizes steps mapped to payroll calendar.
+
+    columns:
+      - name: payroll_event_id
+        tests:
+          - not_null
+          - unique
+
+  - name: int_gp_payroll_events
+    description: |
+      Data Owner: Yujun Liu
+
+      DEV Owner: GP
+
+      This model is a base gp model that includes only GP payroll events
+
+    columns:
+      - name: payroll_event_id
+        tests:
+          - not_null
+          - unique
