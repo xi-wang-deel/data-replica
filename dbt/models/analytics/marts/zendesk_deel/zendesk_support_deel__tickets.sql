@@ -399,13 +399,7 @@ select
     coalesce(ss.agent_resolution, t.custom_agent_resolution) as custom_agent_resolution,
     coalesce(cocx.csat_other_feedback, ss.other_feedback, t.custom_other_feedback) as custom_other_feedback,
     coalesce(cocx.csat_followup_answer, ss.follow_up_answer, t.custom_agent_csat_followup) as custom_agent_csat_followup,
-    coalesce(cocx.csat_score, ss.agent_csat_score,
-                iff(t.custom_agent_csat_score = 'agent_csat_1',1,null),
-                iff(t.custom_agent_csat_score = 'agent_csat_2',2,null),
-                iff(t.custom_agent_csat_score = 'agent_csat_3',3,null),
-                iff(t.custom_agent_csat_score = 'agent_csat_4',4,null),
-                iff(t.custom_agent_csat_score = 'agent_csat_5',5,null)
-            )::int as custom_agent_csat_score,
+    coalesce(cocx.csat_score, ss.agent_csat_score) as custom_agent_csat_score,
     coalesce(ss.deel_csat,
                 iff(t.custom_deel_cs_csat_score = 'agent_csat_1',1,null),
                 iff(t.custom_deel_cs_csat_score = 'agent_csat_2',2,null),
@@ -425,8 +419,8 @@ select
     cocx.resolution_question2_seen,
     cocx.resolution_question2_answer,
     case
-        when cocx.csat_status is not null or cohrx.csat_status is not null then 'Cohere'
-        when coalesce(ss.agent_csat_score,sshrx.agent_csat_score) is not null then 'Simplesat'
+        when coalesce(cocx.csat_status, cohrx.csat_status) is not null then 'Cohere'
+        when coalesce(ss.agent_csat_score, sshrx.agent_csat_score) is not null then 'Simplesat'
         when t.custom_agent_csat_score is not null then 'Zendesk'
     end as csat_source,
     cocx.csat_status as cohere_csat_status,

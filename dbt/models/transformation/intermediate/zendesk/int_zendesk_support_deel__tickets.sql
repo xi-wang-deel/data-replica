@@ -331,7 +331,7 @@ select
     t.custom_agent_resolution,
     t.custom_other_feedback,
     t.custom_agent_csat_followup,
-    t.custom_agent_csat_score,
+    iff(t.custom_agent_csat_score = '', null,t.custom_agent_csat_score) as custom_agent_csat_score,
     t.custom_deel_cs_csat_score,
     t.custom_agent_empathy_score,
     t.core_ops_program,
