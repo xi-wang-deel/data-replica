@@ -90,6 +90,11 @@ view: deel_hr_custom_field_usage {
     sql: ${TABLE}."UPDATED_AT";;
   }
 
+  dimension: worker_type {
+    type: string
+    sql: ${TABLE}."WORKER_TYPE" ;;
+  }
+
   measure: count {
     type: count
     drill_fields: [field_name]

@@ -149,7 +149,7 @@ view: time_off_requests {
 
   dimension: worker_type {
     type: string
-    sql: ${TABLE}."WORKER_TYPE" ;;
+    sql: ${TABLE}."PROFILE_TYPE" ;;
   }
 
   measure: count {
