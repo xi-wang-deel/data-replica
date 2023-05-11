@@ -183,6 +183,7 @@ select
     a.account_type,
     a.is_reseller,
     a.partner_type,
+    a.partner_channel,
     a.partner_priority,
     a.account_record_type,
     a.record_type_id,
