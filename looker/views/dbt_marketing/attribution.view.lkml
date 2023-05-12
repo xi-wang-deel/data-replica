@@ -2,6 +2,16 @@ view: attribution {
   sql_table_name: "DBT_MARKETING"."ATTRIBUTION"
     ;;
 
+  dimension: lead_source {
+    type: string
+    sql: ${TABLE}."LEAD_SOURCE" ;;
+  }
+
+  dimension: lead_source_details {
+    type: string
+    sql: ${TABLE}."LEAD_SOURCE_DETAILS" ;;
+  }
+
   dimension: touchpoint_source {
     type: string
     sql: ${TABLE}."TOUCHPOINT_SOURCE" ;;
@@ -81,31 +91,36 @@ view: attribution {
   dimension: mtd_mql_flag  {
     type: yesno
     hidden: yes
-    sql: date_part('day', CURRENT_TIMESTAMP) >= date_part('day', CAST(${TABLE}."MARKETING_QUALIFIED_AT" AS TIMESTAMP_NTZ) )  ;;
+    sql: date_part('day', CURRENT_TIMESTAMP) >= date_part('day', case when {% parameter date_approach %} = 'action' then CAST(${TABLE}."MARKETING_QUALIFIED_AT" AS TIMESTAMP_NTZ)
+                                                                      when {% parameter date_approach %} = 'funnel' ${TABLE}."PROSPECT_CREATED_AT" end )  ;;
   }
 
   dimension: mtd_swl_flag  {
     type: yesno
     hidden: yes
-    sql: date_part('day', CURRENT_TIMESTAMP) >= date_part('day', CAST(${TABLE}."SALES_WORKING_AT" AS TIMESTAMP_NTZ) )  ;;
+    sql: date_part('day', CURRENT_TIMESTAMP) >= date_part('day', case when {% parameter date_approach %} = 'action' then CAST(${TABLE}."SALES_WORKING_AT" AS TIMESTAMP_NTZ)
+                                                                      when {% parameter date_approach %} = 'funnel' ${TABLE}."PROSPECT_CREATED_AT" end  )  ;;
   }
 
   dimension: mtd_demo_booked_flag  {
     type: yesno
     hidden: yes
-    sql: date_part('day', CURRENT_TIMESTAMP) >= date_part('day', CAST(${TABLE}."SALES_WORKING_AT" AS TIMESTAMP_NTZ) )  ;;
+    sql: date_part('day', CURRENT_TIMESTAMP) >= date_part('day', case when {% parameter date_approach %} = 'action' then CAST(${TABLE}."FIRST_DEMO_DATE" AS TIMESTAMP_NTZ)
+                                                                      when {% parameter date_approach %} = 'funnel' ${TABLE}."PROSPECT_CREATED_AT" end  )  ;;
   }
 
   dimension: mtd_sqo_flag  {
     type: yesno
     hidden: yes
-    sql: date_part('day', CURRENT_TIMESTAMP) >= date_part('day', CAST(${TABLE}."SALES_QUALIFIED_DATE" AS TIMESTAMP_NTZ) )  ;;
+    sql: date_part('day', CURRENT_TIMESTAMP) >= date_part('day', case when {% parameter date_approach %} = 'action' then CAST(${TABLE}."SALES_QUALIFIED_DATE" AS TIMESTAMP_NTZ)
+                                                                      when {% parameter date_approach %} = 'funnel' ${TABLE}."PROSPECT_CREATED_AT" end  )  ;;
   }
 
   dimension: mtd_closed_won_flag  {
     type: yesno
     hidden: yes
-    sql: date_part('day', CURRENT_TIMESTAMP) >= date_part('day', CAST(${TABLE}."OPPORTUNITY_CLOSE_DATE" AS TIMESTAMP_NTZ) )  ;;
+    sql: date_part('day', CURRENT_TIMESTAMP) >= date_part('day', case when {% parameter date_approach %} = 'action' then CAST(${TABLE}."OPPORTUNITY_CLOSE_DATE" AS TIMESTAMP_NTZ)
+                                                                      when {% parameter date_approach %} = 'funnel' ${TABLE}."PROSPECT_CREATED_AT" end  )  ;;
   }
 
   #########
@@ -276,6 +291,13 @@ view: attribution {
     allowed_value: {label: "Demo Booked" value: "demo_booked"}
     allowed_value: {label: "Sales Qualified Opportunity" value: "sqo"}
     allowed_value: {label: "Closed Won Opportunity" value: "closed_won"}
+  }
+
+  parameter: date_approach {
+    group_label: "Parameters"
+    type: string
+    allowed_value: {label: "Action Date" value: "action"}
+    allowed_value: {label: "Funnel Date" value: "funnel"}
   }
 
   ########################
