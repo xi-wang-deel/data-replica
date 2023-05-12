@@ -44,3 +44,5 @@ explore: contractor_fee_monthly_checks {
 explore: eor_monthly_checks {
   sql_always_where: ${contract_id} is not null ;;
 }
+
+explore: contractor_withdrawals_fintech_margin {}
