@@ -108,6 +108,12 @@ view: zd_chatloads_per_active {
     sql: ${TABLE}."COUNT_EOR_CONTRACTS_ACTIVE" ;;
   }
 
+  dimension: count_active_contracts_with_benefits {
+    type: number
+    hidden: yes
+    sql: ${TABLE}."COUNT_ACTIVE_CONTRACTS_WITH_BENEFITS" ;;
+  }
+
   dimension: count_total_terminations{
     type: number
     hidden: yes
@@ -584,6 +590,11 @@ measure: overall_contractors_active {
     sql: ${count_total_contracts_active_w_work_visa};;
   }
 
+  measure: overall_active_contracts_with_benefits {
+    type: average
+    sql: ${count_active_contracts_with_benefits};;
+  }
+
   measure: overall_total_distinct_card_users {
     type: average
     sql: ${total_distinct_card_users} ;;
@@ -710,6 +721,13 @@ measure: overall_contractors_active {
     type: sum
     value_format: "0.00%"
     sql: ${ticket_counts}/NULLIF(${count_eor_contracts_active_w_work_visa}, 0) ;;
+    drill_fields: [issue_details*]
+  }
+
+  measure: chatload_per_active_contracts_w_benefits {
+    type: sum
+    value_format: "0.00%"
+    sql: ${ticket_counts}/NULLIF(${count_active_contracts_with_benefits}, 0) ;;
     drill_fields: [issue_details*]
   }
 
