@@ -242,6 +242,12 @@ view: salesforce_model {
     sql: ${TABLE}."SHARED_PARTNER_REF_CODE" ;;
   }
 
+  dimension: partner_channel {
+    group_label: "Global"
+    type: string
+    sql: ${TABLE}."PARTNER_CHANNEL" ;;
+  }
+
   dimension: shared_owner_id {
     group_label: "Global"
     type: string
@@ -503,6 +509,12 @@ view: salesforce_model {
     group_label: "Accounts"
     type: string
     sql: ${TABLE}."PARTNER_PRIORITY" ;;
+  }
+
+  dimension: account_record_type {
+    group_label: "Accounts"
+    type: string
+    sql: ${TABLE}."ACCOUNT_RECORD_TYPE" ;;
   }
 
   dimension_group: account_created_date {

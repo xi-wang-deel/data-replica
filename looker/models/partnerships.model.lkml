@@ -18,7 +18,7 @@ explore: salesforce_model {
     from: dim_partnerships_manager
     type: left_outer
     relationship: many_to_one
-    sql_on: ${salesforce_model.partner_ref_code} = ${partner_pricebook.partner_ref_code} ;;
+    sql_on: ${salesforce_model.partner_ref_code} = ${partner_pricebook.partner_ref_code} and ${partner_pricebook.account_record_type} = 'Partner/Alliance';;
     fields: [
       partner_pricebook.account_id,
       partner_pricebook.account_name,
@@ -28,7 +28,7 @@ explore: salesforce_model {
       partner_pricebook.partner_type,
       partner_pricebook.partnerships_manager
     ]
-    sql_where: ${partner_pricebook.account_type} = 'Partner' and ${partner_pricebook.partner_ref_code} is not null
+    sql_where: ${partner_pricebook.partner_ref_code} is not null
       ;;
   }
 

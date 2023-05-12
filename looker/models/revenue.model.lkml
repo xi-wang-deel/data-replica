@@ -38,17 +38,18 @@ explore: revenues {
     from: dim_partnerships_manager
     type: left_outer
     relationship: many_to_one
-    sql_on: ${organization.partner_ref_code} = ${partner_pricebook.partner_ref_code} ;;
+    sql_on: ${organization.partner_ref_code} = ${partner_pricebook.partner_ref_code} and ${partner_pricebook.account_record_type} = 'Partner/Alliance';;
     fields: [
       partner_pricebook.account_id,
       partner_pricebook.account_name,
       partner_pricebook.account_type,
+      partner_pricebook.account_record_type,
       partner_pricebook.partner_channel,
       partner_pricebook.partner_ref_code,
       partner_pricebook.partner_type,
       partner_pricebook.partnerships_manager
     ]
-    sql_where: ${partner_pricebook.account_type} = 'Partner' and ${partner_pricebook.partner_ref_code} is not null
+    sql_where: ${partner_pricebook.partner_ref_code} is not null
     ;;
     }
 
@@ -73,7 +74,7 @@ explore: revenues {
     from: dim_partnerships_manager
     type: left_outer
     relationship: many_to_one
-    sql_on: ${customer_accounts_partner_pricebook.partner_ref_code} = ${partner_pricebook.partner_ref_code} ;;
+    sql_on: ${customer_accounts_partner_pricebook.partner_ref_code} = ${partner_pricebook.partner_ref_code} and ${customer_accounts_partner_pricebook.account_record_type} = 'Customer';;
     fields: [
       customer_accounts_partner_pricebook.account_id,
       customer_accounts_partner_pricebook.account_name,
@@ -83,7 +84,7 @@ explore: revenues {
       customer_accounts_partner_pricebook.partner_type,
       customer_accounts_partner_pricebook.partnerships_manager
     ]
-    sql_where: ${customer_accounts_partner_pricebook.account_type} = 'Customer' and ${customer_accounts_partner_pricebook.partner_ref_code} is not null
+    sql_where: ${customer_accounts_partner_pricebook.partner_ref_code} is not null
       ;;
   }
 

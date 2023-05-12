@@ -33,6 +33,11 @@ view: dim_partnerships_manager {
     sql: ${TABLE}."PARTNER_TYPE" ;;
   }
 
+  dimension: account_record_type {
+    type: string
+    sql: ${TABLE}."ACCOUNT_RECORD_TYPE" ;;
+  }
+
   dimension: account_type {
     type: string
     sql: ${TABLE}."ACCOUNT_TYPE" ;;
