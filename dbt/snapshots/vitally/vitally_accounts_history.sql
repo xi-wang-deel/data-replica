@@ -196,6 +196,33 @@ organization_onboarding as (
         organization_id,
         onboarding_completed_datetime as onboarding_completed_at
     from {{ ref('fact_signup_and_onboarding_organizations') }}
+),
+
+rolling_eor_terminations as (
+    select
+        c.organization_id,
+        count(distinct c.contract_id) as count_eor_terminations_requested_last30d
+    from
+        {{ ref('fact_eor_contracts') }} as ec
+        left join {{ ref('fact_contracts') }} as c
+            on c.contract_id = ec.contract_id
+        inner join {{ ref('eor_termination_flows') }} as etf
+            on etf.eor_contract_id = ec.eor_contract_id
+            and etf.status != 'CANCELLED'
+    where etf.created_at::date >= current_date - interval '30 days'
+    group by 1
+),
+
+rolling_ic_terminations as (
+    select
+        c.organization_id,
+        count(distinct iff(c.is_shielded = false, c.contract_id, null)) as count_ic_terminations_requested_last30d,
+        count(distinct iff(c.is_shielded = true, c.contract_id, null)) as count_shield_terminations_requested_last30d
+    from {{ ref('fact_contracts') }} as c
+        inner join {{ ref('int_contract_terminations') }} as ct
+            on c.contract_id = ct.contract_id
+    where ct.created_at >= current_date - interval '30 days'
+    group by 1
 )
 
 select
@@ -270,6 +297,11 @@ select
 
        oec.count_countries_five_eor,
        oec.count_countries_three_eor,
+
+       coalesce(ret.count_eor_terminations_requested_last30d, 0) as count_eor_terminations_requested_last30d,
+       coalesce(rit.count_ic_terminations_requested_last30d, 0) as count_ic_terminations_requested_last30d,
+       coalesce(rit.count_shield_terminations_requested_last30d, 0) as count_shield_terminations_requested_last30d,
+       ifnull(count_eor_terminations_requested_last30d, 0) + ifnull(count_ic_terminations_requested_last30d, 0) + ifnull(count_shield_terminations_requested_last30d, 0) as count_total_terminations_requested_last30d,
 
        -- INVOICES
        iro.min_eor_overdue_start as min_eor_outstanding_start,
@@ -354,5 +386,9 @@ from
         on oec.organization_id = po.organization_id
     left join organization_onboarding as oo
         on oo.organization_id = po.organization_id
+    left join rolling_eor_terminations as ret
+        on ret.organization_id = po.organization_id
+    left join rolling_ic_terminations as rit
+        on rit.organization_id = po.organization_id
 
 {% endsnapshot %}

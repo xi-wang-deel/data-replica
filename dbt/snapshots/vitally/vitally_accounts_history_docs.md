@@ -261,6 +261,27 @@ Number of employment countries with 5 or more EOR contracts active.
 Number of employment countries with 3 or more EOR contracts active.
 {% enddocs %}
 
+{% docs vitally_account_history__count_eor_terminations_requested_last30d %}
+Number of terminations and resignations for EOR contracts, requested in the last 30 days.
+{% enddocs %}
+
+{% docs vitally_account_history__count_ic_terminations_requested_last30d %}
+Number of terminations and resignations for IC contracts, requested in the last 30 days. This does not include shielded contract.
+{% enddocs %}
+
+{% docs vitally_account_history__count_shield_terminations_requested_last30d %}
+Number of terminations and resignations for *shielded* contracts, requested in the last 30 days.
+{% enddocs %}
+
+{% docs vitally_account_history__count_total_terminations_requested_last30d %}
+Number of terminations and resignations submitted in the last 30 days. This field is a sum of the following three fields:
+* count_eor_terminations_requested_last30d
+* count_is_terminations_requested_last30d
+* count_shield_terminations_requested_last30d
+* count_gp_terminations_requested_last30d
+{% enddocs %}
+
+
 {% docs vitally_accounts_history__min_eor_outstanding_start %}
 Earliest due_date across current overdue invoices for EOR contacts.
 {% enddocs %}

@@ -497,7 +497,23 @@ models:
 
       - name: count_countries_three_eor
         description: |
-          {{ doc("vitally_accounts_history__count_countries_three_eor") }}          
+          {{ doc("vitally_accounts_history__count_countries_three_eor") }}      
+
+      - name: count_eor_terminations_requested_last30d
+        description: |
+          {{ doc("vitally_account_history__count_eor_terminations_requested_last30d") }}
+
+      - name: count_ic_terminations_requested_last30d
+        description: |
+          {{ doc("vitally_account_history__count_ic_terminations_requested_last30d") }}
+
+      - name: count_shield_terminations_requested_last30d
+        description: |
+          {{ doc("vitally_account_history__count_shield_terminations_requested_last30d") }}
+
+      - name: count_total_terminations_requested_last30d
+        description: |
+          {{ doc("vitally_account_history__count_total_terminations_requested_last30d") }}
 
       - name: min_eor_outstanding_start
         description: |
