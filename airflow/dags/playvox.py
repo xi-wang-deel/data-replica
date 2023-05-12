@@ -29,10 +29,10 @@ class PlayvoxOperator(BaseOperator):
             "teams",
         ]
         [self._hold_endpoint(endpoint_name=endpoint) for endpoint in endpoints]
-        # [
-        #     self._hold_endpoint(endpoint_name=endpoint, platform="deel2")
-        #     for endpoint in endpoints
-        # ]
+        [
+            self._hold_endpoint(endpoint_name=endpoint, platform="deel2")
+            for endpoint in endpoints
+        ]
 
         if not self.tables:
             logging.info("There is no new data to process")
@@ -52,9 +52,9 @@ class PlayvoxOperator(BaseOperator):
         return prep_copy_file(s3, csv_files, "playvox")
 
     def _holder(self, key_name: str, data: dict, platform="deel"):
+
         if self.existing_columns:
             logging.info("CSV COLUMNS")
-            data["platform_type"] = platform
             for col in data:
                 logging.info(col)
 
@@ -70,7 +70,7 @@ class PlayvoxOperator(BaseOperator):
                 )
             )
             self.existing_columns = None
-
+        data["platform_type"] = platform
         self.tables.setdefault(key_name, {"headers": set(), "rows": []})[
             "headers"
         ].update(data.keys())
@@ -111,7 +111,6 @@ class PlayvoxOperator(BaseOperator):
             resuts = resuts.get("result")
 
             for result in resuts:
-                result["platform_type"] = platform
                 if endpoint_name == "workload/assignments" and "users" in result:
                     resuts.extend(
                         self._pre_process_workload(
