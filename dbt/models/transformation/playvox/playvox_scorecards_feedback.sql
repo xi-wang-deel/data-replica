@@ -12,7 +12,8 @@ with base as (
         f.value['label']::text as label,
         f.value['required']::boolean as required,
         f.value['type']::text as type,
-        f.value['options'] as options
+        f.value['options'] as options,
+        a.platform as platform
     from
         {{ ref('playvox_scorecards_answers') }} a,
         lateral flatten(a.feedback) f
@@ -28,7 +29,8 @@ select
     b.label,
     b.required,
     b.type,
-    o.value['value']::text as value
+    o.value['value']::text as value,
+    b.platform
 from
     base b,
     lateral flatten(b.options) o

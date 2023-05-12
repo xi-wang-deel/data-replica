@@ -8,7 +8,7 @@
 with users as (
     select
     u.user_id,
-    concat( u.name, ' ', u.last_name) as full_name,
+    concat(u.name, ' ', u.last_name) as full_name,
     zdu.support_team_lead,
     zdu.pod_affiliation,
     zdu.user_age as agent_age,
@@ -19,6 +19,7 @@ with users as (
     left join
         {{ ref('int_zendesk_support_deel__users') }} as zdu
         on zdu.email = u.email
+    where u.platform = 'deel'
 )
 
 select
@@ -44,7 +45,7 @@ select
     pe.score_avg as qa_score,
     sc.target as scorecard_goal,
     case
-        when (sc.target - pe.score_avg ) > 0 then 'NO'
+        when (sc.target - pe.score_avg) > 0 then 'NO'
         else 'YES'
     end as is_goal_achieved,
     pe.date_created as evaluation_date,
@@ -76,3 +77,6 @@ from
     left join {{ ref('playvox_workloads') }} as pw
         on pa.workload_id = pw.workload_id
 where pe.status = 'active'
+and pe.platform = 'deel' and u2.platform = 'deel'
+and sc.platform = 'deel' and pa.platform = 'deel'
+and pw.platform = 'deel'

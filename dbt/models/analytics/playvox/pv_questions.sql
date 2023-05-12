@@ -16,6 +16,7 @@ with feedback_aggregated_by_question as (
     left join {{ ref('playvox_scorecards_feedback') }} as sf
         on ef.value = sf.option_id
         and ef.feedback_id = sf.feedback_id
+    where ef.platform = 'deel' and sf.platform = 'deel'
     group by 1,2,3
 )
 
@@ -55,3 +56,6 @@ left join feedback_aggregated_by_question as sc
     on pe.evaluation_id = sc.evaluation_id
     and ea.answer_id = sc.answer_id
     and sc.scorecard_id = sa.scorecard_id
+where pe.platform = 'deel' and ea.platform = 'deel'
+and es.platform = 'deel' and eq.platform = 'deel'
+and sa.platform = 'deel'
