@@ -54,10 +54,13 @@ touchpoints_opportunities as (
             on touchpoints.prospect_id = prospects.prospect_id
     where
         touchpoints.touched_at > dateadd('days', -90, prospects.prospect_created_at)
-        and touchpoints.touched_at < coalesce(prospects.marketing_qualified_at,
-                                              prospects.sales_working_at,
-                                              current_timestamp)
+            and touchpoints.touched_at < dateadd('hour',
+                                                 1,
+                                                 coalesce(prospects.marketing_qualified_at,
+                                                          prospects.sales_working_at,
+                                                          current_timestamp))
 ),
+
 
 with_rank as (
     select
