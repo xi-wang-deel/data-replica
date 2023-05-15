@@ -194,7 +194,7 @@ organization_countries_eor as (
 organization_onboarding as (
     select
         organization_id,
-        onboarding_completed_datetime as onboarding_completed_at
+        onboarding_completed_datetime as onboarding_check_list_completed_at
     from {{ ref('fact_signup_and_onboarding_organizations') }}
 ),
 
@@ -249,7 +249,7 @@ select
        po.financial_poc_full_name,
        po.financial_poc_email,
        po.netx_days_until_payment_due,
-       oo.onboarding_completed_at,
+       oo.onboarding_check_list_completed_at,
        -- CHURN
        po.last_saas_revenue_date,
        case

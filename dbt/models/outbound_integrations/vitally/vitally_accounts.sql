@@ -33,7 +33,7 @@ select
     financial_poc_full_name,
     financial_poc_email,
     netx_days_until_payment_due,
-    onboarding_completed_at,
+    onboarding_check_list_completed_at,
     last_saas_revenue_date,
     status,
     latest_saas_change,
