@@ -15,7 +15,8 @@ from airflow_utils import exe_cmd
 from dbt_utils import DBT_CONFIG
 from snowflake_utils import check_snapshot_duplicates
 from deel.contract_data import insert_contract_data_changes
-from slack_utils import slack_alert, slack_miss_sla, send_slack
+from slack_utils import slack_alert, slack_miss_sla, send_slack, send_slack_message_api
+from dbt_log_parser import DBTLogParser
 
 
 default_args = {
@@ -30,6 +31,31 @@ default_args = {
 
 
 def build_dbt_models(**context):
+    def parse_log_and_notify():
+        """finds errors in models and slacks the model Owner's team"""
+        airflow_home = os.getenv("airflow_home")
+        manifest_file_path = f"{airflow_home}/dags/dbt/target/manifest.json"
+        run_resutlts_file_path = f"{airflow_home}/dags/dbt/target/run_results.json"
+        parser = DBTLogParser(manifest_file_path, run_resutlts_file_path, True)
+        data = parser.dbt_log_parser()
+        msg = """<!here> A DBT model or test owned by this team has experienced a warning or failure. <{url}|*Log*>
+        ```\n{table} ```
+        """
+        for slack_channel in set(data["slack_id"]):
+            filtered_df = data.loc[
+                data["slack_id"] == slack_channel,
+                ["model_owner", "path", "depends_on", "message"],
+            ]
+            table = filtered_df.to_markdown(tablefmt="grid", index=False)
+            final_msg = msg.format(
+                table=table, url=context.get("task_instance").log_url
+            )
+            send_slack_message_api(
+                message=final_msg,
+                context=context,
+                channel=slack_channel,
+            )
+
     def log_output(output, log_level="info"):
         """
          Logs the cmd output line by line
@@ -42,7 +68,6 @@ def build_dbt_models(**context):
                 logging.warning(log_line)
 
     command = f"dbt --use-experimental-parser --no-write-json build -s tag:hourly {DBT_CONFIG}"
-
     returncode, output = exe_cmd(command)
     if returncode == 0:
         Variable.set("delete_dups_query", "")
@@ -52,8 +77,8 @@ def build_dbt_models(**context):
     # Check for dups and delete them
     delete_query = check_snapshot_duplicates()
     if delete_query is None:
-        # Doing this as the output > 256KB which gets truncated on AWS CloudWatch
         log_output(output, "info")
+        parse_log_and_notify()
         raise AirflowException(
             "No duplicates were found! dbt build Failed with another error!! check the log above for details."
         )

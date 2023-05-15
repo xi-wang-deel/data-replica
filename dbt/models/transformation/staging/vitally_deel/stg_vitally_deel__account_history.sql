@@ -23,7 +23,10 @@ select
     traits['SF_CSM_EMAIL']::varchar as sf_csm_email,
     nullif(trim(nullif(traits['vitally.custom.churnedReasonTest']::varchar, 'null')), '') as churned_reason,
     nullif(trim(nullif(traits['vitally.custom.churnSubreason']::varchar, 'null')), '') as churned_sub_reason,
-    traits['vitally.custom.churnSubreasonAddressable']::varchar as churned_addressable,
+    case
+        when churned_reason = 'Disengaged Client' and churned_sub_reason = 'Undisclosed reason' then 'Non-Addressable' -- fixing CS labeling
+        else traits['vitally.custom.churnSubreasonAddressable']::varchar
+    end as churned_addressable,
 
     -- Numerics
     mrr,

@@ -11,6 +11,7 @@ from airflow.utils.state import DagRunState
 from airflow.hooks.base_hook import BaseHook
 from airflow.models.taskinstance import TaskInstance
 from airflow.providers.slack.operators.slack_webhook import SlackWebhookOperator
+from airflow.providers.slack.operators.slack import SlackAPIPostOperator
 
 from aws_utils import aws_secret
 
@@ -37,6 +38,20 @@ def send_slack(
     slack_alert.execute(context=context)
 
     return
+
+
+def send_slack_message_api(message: str, context: Dict[str, Any], channel: str):
+    """sends a slack message to a channel using the slack API (not webhook)"""
+    api_token = aws_secret("SLACK_AIRFLOW_TOKEN")
+    slack_msg = SlackAPIPostOperator(
+        task_id="slack_message_{}".format(uuid.uuid4()),
+        dag=context.get("dag"),
+        token=api_token,
+        username="airflow",
+        text=message,
+        channel=channel,
+    )
+    slack_msg.execute(context=context)
 
 
 def slack_alert(context: Dict[str, Any]):
@@ -76,8 +91,10 @@ def slack_alert(context: Dict[str, Any]):
             f"\nThe variable must be _{dag_id}_escalate_"
             + ' = `{"threshold": hours, "message": "str", "channel": "str"}`'
         )
-        slack_msg += "\nPs. The Airflow Slack app needs permission to write to a channel. " \
-                     "Also, the channel var must be an Airflow connection!"
+        slack_msg += (
+            "\nPs. The Airflow Slack app needs permission to write to a channel. "
+            "Also, the channel var must be an Airflow connection!"
+        )
 
     send_slack(message=slack_msg, context=context)
     return
@@ -163,7 +180,7 @@ def send_slack_file(
 
     if not channels.strip():
         raise ValueError(
-            f'Failed to send file over Slack. The connection/s {connections} '
+            f"Failed to send file over Slack. The connection/s {connections} "
             f'were not found in the Airflow variable "slack_channels"'
         )
 
