@@ -1064,7 +1064,7 @@ explore: fact_dbt_model_executions {
   hidden: yes
   join: dbt_monitoring_alerts {
     relationship: many_to_one
-    sql_on: ${fact_dbt_model_executions.model} = ${dbt_monitoring_alerts.model};;
+    sql_on: ${fact_dbt_model_executions.model} = ${dbt_monitoring_alerts.model} and ${dbt_monitoring_alerts.is_anomaly} = True;;
   }
 }
 

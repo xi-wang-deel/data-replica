@@ -31,6 +31,11 @@ view: dbt_monitoring_alerts {
     sql: ${run_date} || ${model} ;;
   }
 
+  dimension: is_anomaly {
+    type: yesno
+    sql: ${TABLE}."IS_ANOMALY" ;;
+  }
+
   dimension: model {
     type: string
     sql: ${TABLE}."MODEL" ;;
@@ -43,6 +48,11 @@ view: dbt_monitoring_alerts {
   dimension: alert_within_14d {
     type: yesno
     sql: case when ${run_date} > current_date - 14 then 'Yes' else 'No' end ;;
+  }
+
+  dimension: alert_yesterday {
+    type: yesno
+    sql: case when ${run_date} = current_date - 1 then 'Yes' else 'No' end ;;
   }
 
   dimension_group: run {
