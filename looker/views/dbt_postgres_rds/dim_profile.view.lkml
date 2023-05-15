@@ -291,7 +291,7 @@ view: dim_profile {
 
   dimension: profile_type {
     type: string
-    sql: ${TABLE}."PROFILE_TYPE" ;;
+    sql: case when ${TABLE}."PROFILE_TYPE" = 'contractor' and ${TABLE}."IS_EMPLOYEE" = true then 'eor_employee' else ${TABLE}."PROFILE_TYPE" end ;;
   }
 
   dimension: province_or_state {
@@ -554,8 +554,9 @@ view: dim_profile {
 
   measure: EOR_profiles {
     type: count_distinct
-    sql: case when ${profile_type} = 'contractor' and ${is_employee} = true then ${profile_id} end ;;
+    sql: ${profile_id} ;;
     drill_fields: [detail*]
+    filters: [profile_type: "eor_employee"]
   }
 
   measure: contractor_profiles {
