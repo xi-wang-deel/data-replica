@@ -60,7 +60,10 @@ select
     -- Strings
     model,
 
-    -- Numeric
+    -- Booleans
+    coalesce(alert = 1, false) as is_anomaly,
+
+    -- Numerics
     avg_execution_time_secs,
     avg_execution_time_secs_last_14d,
     stddev_execution_time_secs_last_14d,
@@ -68,7 +71,6 @@ select
     daily_diff_stddevs
 
 from with_alerts
-where alert = 1
 qualify count(alert) over (
         partition by model
         order by run_date
