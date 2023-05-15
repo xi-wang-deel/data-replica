@@ -16,4 +16,5 @@ from
 left join {{ ref('playvox_scorecards_feedback') }} as sf
     on ef.value = sf.option_id
     and ef.feedback_id = sf.feedback_id
-where ef.platform = 'deel' and sf.platform = 'deel'
+    and ef.platform = sf.platform
+where ef.platform = 'deel'

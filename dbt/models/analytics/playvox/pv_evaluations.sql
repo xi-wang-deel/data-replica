@@ -67,16 +67,18 @@ from
         on u1.user_id = pe.agent_id
     left join {{ ref('playvox_teams') }} as u2
         on u2.team_id = pe.team_id
+        and u2.platform = pe.platform
     left join users as u3
         on u3.user_id = pe.monitor_id
     left join {{ ref('playvox_scorecards') }} as sc
         on sc.scorecard_id = pe.scorecard_id
+        and sc.platform = pe.platform
     left join {{ ref('playvox_assignments') }} as pa
         on pe.workload_id = pa.workload_assignment_id
         and pe.agent_id = pa.user_id
+        and pa.platform = pe.platform
     left join {{ ref('playvox_workloads') }} as pw
         on pa.workload_id = pw.workload_id
+        and pw.platform = pe.platform
 where pe.status = 'active'
-and pe.platform = 'deel' and u2.platform = 'deel'
-and sc.platform = 'deel' and pa.platform = 'deel'
-and pw.platform = 'deel'
+and pe.platform = 'deel'
