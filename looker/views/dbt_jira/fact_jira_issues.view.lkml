@@ -976,6 +976,27 @@ dimension_group: sla_start_timer{
     sql: ${TABLE}.sop_team ;;
   }
 
+  dimension: cxaa_request_type {
+    type: string
+    label: "Automations Request Type"
+    group_label: "Automations Team"
+    sql: ${TABLE}.cxaa_request_type ;;
+  }
+
+  dimension: cxaa_root_cause {
+    type: string
+    label: "Automations Root Cause"
+    group_label: "Automations Team"
+    sql: ${TABLE}.cxaa_root_cause ;;
+  }
+
+  dimension: cxaa_root_cause_comment {
+    type: string
+    label: "Automations Root Cause Comment"
+    group_label: "Automations Team"
+    sql: ${TABLE}.cxaa_root_cause_comment ;;
+  }
+
 ################################
 #  GLOBAL MOBILITY DIMENSIONS  #
 ################################

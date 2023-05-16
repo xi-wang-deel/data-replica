@@ -314,7 +314,7 @@ select
     t.has_tag_country_l2_escalated,
     t.is_fastlane_approved,
     t.is_fastlane_declined,
-    t.tags_l2_misecalated,
+    t.tags_l2_misescalated,
     t.tags_l2_confirmed,
     t.ih_reason_coaching_opportunity,
     t.ih_reason_enablement_opportunity,

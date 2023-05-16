@@ -1894,6 +1894,18 @@ view: tickets{
     drill_fields: [ticket_detail*]
     description: "Count tickets with tag escalated_to_payroll and escalated_to_employee_exp"
   }
+  
+  measure: count_cx_l2_misescalated {
+    group_label: "CX measures"
+    type: count_distinct
+    filters: {
+      field: has_tags_l2_misescalated
+      value: "Yes"
+    }
+    sql: ${id};;
+    drill_fields: [ticket_detail*]
+    description: "Count tickets with tag 'l2_misescalated'"
+  }
 
   measure: count_cx_escalated_to_fincrime {
     group_label: "CX measures"
@@ -3819,10 +3831,10 @@ view: tickets{
     description: "Tickets with a tag of deescalate_to_support."
   }
 
-  dimension: has_tags_l2_misecalated {
+  dimension: has_tags_l2_misescalated {
     group_label: "CX dimensions"
     type: yesno
-    sql: ${TABLE}.tags_l2_misecalated = 1;;
+    sql: ${TABLE}.tags_l2_misescalated = 1;;
     description: "Tickets with a tag of l2_misecalated."
   }
 
