@@ -165,7 +165,7 @@ class DBTLogParser:
         return row.map(lambda x: fill(x, width=width), na_action="ignore")
 
     def dbt_log_parser(self):
-        logging.inf("Parsing Manifest and run_results!")
+        logging.info("Parsing Manifest and run_results!")
         with open(self.manifest_file_path) as fh:
             data = json.load(fh)
 
