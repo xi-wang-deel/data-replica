@@ -174,6 +174,22 @@ second_ever_group as (
     qualify row_number() over(partition by t.ticket_id order by t.updated asc) = 2
 ),
 
+last_ever_group as (
+     select
+        t.ticket_id,
+        t.value as last_group_id,
+        case when fg.name like '%CSM%' then 'CSM'
+            when fg.name like '%L2%' then 'L2 Support'
+            else fg.name
+        end as last_group_ever
+    from
+        zd_tickets_field_history as t
+    left join zd_groups as fg
+        on t.value = fg.group_id
+    where t.field_name = 'group_id'
+    qualify row_number() over(partition by t.ticket_id order by t.updated desc) = 1
+),
+
 ticket_form as (
     select
         tf.form_id,
@@ -494,6 +510,7 @@ select
 
     feg.first_group_ever,
     seg.second_group_ever,
+    leg.last_group_ever,
 
     fet.first_escalated_at,
 
@@ -545,6 +562,8 @@ left join first_ever_group as feg
     on feg.ticket_id = t.ticket_id
 left join second_ever_group as seg
     on seg.ticket_id = t.ticket_id
+left join last_ever_group as leg
+    on leg.ticket_id = t.ticket_id
 left join first_ever_assignee as fea
     on fea.ticket_id = t.ticket_id
 left join first_ever_solver as fes

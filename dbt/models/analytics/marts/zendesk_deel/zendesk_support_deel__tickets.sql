@@ -215,6 +215,7 @@ select
     t.platform_internally_escalated_to,
     t.first_group_ever,
     t.second_group_ever,
+    t.last_group_ever,
     t.zd_profile_type,
     t.admin_tag,
     t.sf_tier,

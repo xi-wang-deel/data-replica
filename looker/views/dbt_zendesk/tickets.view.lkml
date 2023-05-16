@@ -927,6 +927,11 @@ view: tickets{
     sql: ${TABLE}.second_group_ever ;;
   }
 
+    dimension: last_group_ever {
+    type: string
+    sql: ${TABLE}.last_group_ever ;;
+  }
+
   dimension: form_name {
     type: string
     sql: ${TABLE}.form_name ;;
