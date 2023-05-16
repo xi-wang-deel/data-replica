@@ -1895,6 +1895,54 @@ view: tickets{
     description: "Count tickets with tag escalated_to_payroll and escalated_to_employee_exp"
   }
 
+  measure: count_cx_escalated_to_fincrime {
+    group_label: "CX measures"
+    type: count_distinct
+    filters: {
+      field: is_cx_escalated_to_fincrime
+      value: "Yes"
+    }
+    sql: ${id};;
+    drill_fields: [ticket_detail*]
+    description: "Count tickets with tag is_cx_escalated_to_fincrime"
+  }
+
+  measure: count_cx_escalated_to_ex {
+    group_label: "CX measures"
+    type: count_distinct
+    filters: {
+      field: is_cx_escalated_to_ex
+      value: "Yes"
+    }
+    sql: ${id};;
+    drill_fields: [ticket_detail*]
+    description: "Count tickets with tags: escalate_to_emp_exp, sent_to_exp, escalated_to_employee_exp, escalate_to_employee_experience_l1"
+  }
+
+  measure: count_cx_escalated_to_sales {
+    group_label: "CX measures"
+    type: count_distinct
+    filters: {
+      field: is_cx_escalated_to_sales
+      value: "Yes"
+    }
+    sql: ${id};;
+    drill_fields: [ticket_detail*]
+    description: "Count tickets with tag escalate_to_sales"
+  }
+
+  measure: count_cx_escalated_to_payroll{
+    group_label: "CX measures"
+    type: count_distinct
+    filters: {
+      field: is_cx_escalated_to_payroll
+      value: "Yes"
+    }
+    sql: ${id};;
+    drill_fields: [ticket_detail*]
+    description: "Count tickets with tag escalated_to_payroll"
+  }
+
   measure: count_tickets_sent_to_fastlane{
     group_label: "CX measures"
     type: count_distinct
@@ -3145,7 +3193,7 @@ view: tickets{
   measure: incorrectly_escalated_percentage {
     type: number
     group_label: "CX measures"
-    value_format: "0.0%"
+    value_format: "0.00%"
     sql: ${count_incorrectly_escalated}* 1.0 /NULLIF(${count_cx_escalated_tickets},0) ;;
     drill_fields: [ticket_escalated_detail*]
   }
