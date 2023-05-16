@@ -36,6 +36,10 @@ def build_dbt_models(**context):
         dbt_home = Variable.get("dbt_home")
         manifest_file_path = f"{dbt_home}/target/manifest.json"
         run_results_file_path = f"{dbt_home}/target/run_results.json"
+
+        logging.info(f"Manifest file path: {manifest_file_path}")
+        logging.info(f"run_results file path: {run_results_file_path}")
+
         parser = DBTLogParser(manifest_file_path, run_results_file_path, True)
         data = parser.dbt_log_parser()
         msg = """<!here> A DBT model or test owned by this team has experienced a warning or failure. <{url}|*Log*>
@@ -69,6 +73,7 @@ def build_dbt_models(**context):
 
     command = f"dbt --use-experimental-parser --no-write-json build -s tag:hourly {DBT_CONFIG}"
     returncode, output = exe_cmd(command)
+    parse_log_and_notify()
     if returncode == 0:
         Variable.set("delete_dups_query", "")
         log_output(output, "info")
@@ -78,7 +83,7 @@ def build_dbt_models(**context):
     delete_query = check_snapshot_duplicates()
     if delete_query is None:
         log_output(output, "info")
-        parse_log_and_notify()
+        # parse_log_and_notify()
         raise AirflowException(
             "No duplicates were found! dbt build Failed with another error!! check the log above for details."
         )

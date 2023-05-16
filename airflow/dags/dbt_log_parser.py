@@ -1,4 +1,6 @@
 import json
+import logging
+
 import pandas as pd
 from dbt_manifest_graph import Manifest
 from textwrap import fill
@@ -163,6 +165,7 @@ class DBTLogParser:
         return row.map(lambda x: fill(x, width=width), na_action="ignore")
 
     def dbt_log_parser(self):
+        logging.inf("Parsing Manifest and run_results!")
         with open(self.manifest_file_path) as fh:
             data = json.load(fh)
 
@@ -193,6 +196,8 @@ class DBTLogParser:
 
         if self.wrap_text and not final_df.empty:
             final_df = final_df.apply(self._wrap_text)
+        if final_df.empty:
+            logging.info("No errors on the run_results!!")
         return final_df
 
 
