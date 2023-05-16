@@ -48,7 +48,7 @@ explore: dim_gp_employments {
   join: dim_organization {
     type: left_outer
     relationship: many_to_one
-    sql_on: ${dim_gp_employments.organization_id} = ${dim_organization.organization_id} ;;
+    sql_on: ${dim_gp_entities.organization_id} = ${dim_organization.organization_id} ;;
   }
 
   join: fact_gp_payroll_cycles {

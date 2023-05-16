@@ -5,6 +5,7 @@ view: fact_gp_payroll_cycles {
   dimension: cycle_action_state {
     type: string
     sql: ${TABLE}."CYCLE_ACTION_STATE" ;;
+    description: "Current status of the payroll cycle"
   }
 
   dimension_group: cycle_end {
@@ -34,6 +35,7 @@ view: fact_gp_payroll_cycles {
       year
     ]
     sql: CAST(${TABLE}."CYCLE_LOCK_AT" AS TIMESTAMP_NTZ) ;;
+    description: "Suggested lock date for the payroll cycle"
   }
 
   dimension_group: cycle_start {
@@ -54,11 +56,13 @@ view: fact_gp_payroll_cycles {
   dimension: cycle_state {
     type: string
     sql: ${TABLE}."CYCLE_STATE" ;;
+    description: "State of the payroll cycle, can be OPEN, LOCKED, or CLOSED"
   }
 
   dimension: cycle_type {
     type: string
     sql: ${TABLE}."CYCLE_TYPE" ;;
+    description: "Type of the payroll cycle, can be BIWEEKLY, MONTHLY, or BIMONTHLY"
   }
 
   dimension_group: expected_pay {
@@ -73,6 +77,7 @@ view: fact_gp_payroll_cycles {
       year
     ]
     sql: ${TABLE}."EXPECTED_PAY_DATE" ;;
+    description: "Pay Date in payroll calendar"
   }
 
   dimension_group: expected_payment_receipt {
@@ -87,6 +92,7 @@ view: fact_gp_payroll_cycles {
       year
     ]
     sql: ${TABLE}."EXPECTED_PAYMENT_RECEIPT_DATE" ;;
+    description: "Payment Receipt in payroll calendar"
   }
 
   dimension_group: expected_payroll_approval {
@@ -101,6 +107,7 @@ view: fact_gp_payroll_cycles {
       year
     ]
     sql: ${TABLE}."EXPECTED_PAYROLL_APPROVAL_DATE" ;;
+    description: "Payroll Approval in payroll calendar"
   }
 
   dimension_group: expected_payroll_funding {
@@ -115,6 +122,7 @@ view: fact_gp_payroll_cycles {
       year
     ]
     sql: ${TABLE}."EXPECTED_PAYROLL_FUNDING_DATE" ;;
+    description: "Payroll Funding in payroll calendar"
   }
 
   dimension_group: expected_payroll_processing {
@@ -129,6 +137,7 @@ view: fact_gp_payroll_cycles {
       year
     ]
     sql: ${TABLE}."EXPECTED_PAYROLL_PROCESSING_DATE" ;;
+    description: "Payroll Processing in payroll calendar"
   }
 
   dimension_group: expected_payroll_submission {
@@ -143,6 +152,7 @@ view: fact_gp_payroll_cycles {
       year
     ]
     sql: ${TABLE}."EXPECTED_PAYROLL_SUBMISSION_DATE" ;;
+    description: "Payroll Submission in payroll calendar"
   }
 
   dimension_group: expected_payslips_published {
@@ -157,6 +167,7 @@ view: fact_gp_payroll_cycles {
       year
     ]
     sql: ${TABLE}."EXPECTED_PAYSLIPS_PUBLISHED_DATE" ;;
+    description: "Payslips Published in payroll calendar"
   }
 
   dimension_group: first_payroll_approved {
@@ -171,6 +182,7 @@ view: fact_gp_payroll_cycles {
       year
     ]
     sql: ${TABLE}."FIRST_PAYROLL_APPROVED_AT" ;;
+    description: "First time client approved the payroll package"
   }
 
   dimension_group: first_payroll_processed {
@@ -185,6 +197,7 @@ view: fact_gp_payroll_cycles {
       year
     ]
     sql: ${TABLE}."FIRST_PAYROLL_PROCESSED_AT" ;;
+    description: "First time Deel published the payroll package"
   }
 
   dimension_group: first_payroll_submitted {
@@ -199,6 +212,7 @@ view: fact_gp_payroll_cycles {
       year
     ]
     sql: ${TABLE}."FIRST_PAYROLL_SUBMITTED_AT" ;;
+    description: "First time client submitted the payroll report"
   }
 
   dimension: icp_id {
@@ -223,6 +237,7 @@ view: fact_gp_payroll_cycles {
       year
     ]
     sql: ${TABLE}."LAST_PAYROLL_APPROVED_AT" ;;
+    description: "Last time client approved the payroll package, null if only approved once"
   }
 
   dimension_group: last_payroll_processed {
@@ -237,6 +252,7 @@ view: fact_gp_payroll_cycles {
       year
     ]
     sql: ${TABLE}."LAST_PAYROLL_PROCESSED_AT" ;;
+    description: "Last time Deel published the payroll package, null if only published once"
   }
 
   dimension_group: last_payroll_submitted {
@@ -251,6 +267,7 @@ view: fact_gp_payroll_cycles {
       year
     ]
     sql: ${TABLE}."LAST_PAYROLL_SUBMITTED_AT" ;;
+    description: "Last time client submitted the payroll report, null if only submitted once"
   }
 
   dimension: payroll_calendar_id {
