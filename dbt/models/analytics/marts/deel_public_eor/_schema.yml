@@ -89,29 +89,53 @@ models:
         description: |
           {{ doc("standard_deposit_invoice_paid_at") }}
 
-      - name: deposit_refund_amount_usd
+      - name: standard_deposit_refund_amount_usd
         description: |
-          {{ doc("deposit_refund_amount_usd") }}
+          {{ doc("standard_deposit_refund_amount_usd") }}
 
-      - name: deposit_refund_amount
+      - name: standard_deposit_refund_amount
         description: |
-          {{ doc("deposit_refund_amount") }}
+          {{ doc("standard_deposit_refund_amount") }}
 
-      - name: count_deposit_refund_invoices_paid
+      - name: count_standard_deposit_refund_invoices_paid
         description: |
-          {{ doc("count_deposit_refund_invoices_paid") }}
+          {{ doc("count_standard_deposit_refund_invoices_paid") }}
 
-      - name: deposit_refund_currency
+      - name: standard_deposit_refund_currency
         description: |
-          {{ doc("deposit_refund_currency") }}
+          {{ doc("standard_deposit_refund_currency") }}
 
-      - name: deposit_refund_invoice_issued_at
+      - name: standard_deposit_refund_invoice_issued_at
         description: |
-          {{ doc("deposit_refund_invoice_issued_at") }}
+          {{ doc("standard_deposit_refund_invoice_issued_at") }}
 
-      - name: deposit_refund_invoice_paid_at
+      - name: standard_deposit_refund_invoice_paid_at
         description: |
-          {{ doc("deposit_refund_invoice_paid_at") }}
+          {{ doc("standard_deposit_refund_invoice_paid_at") }}
+
+      - name: accrual_and_severance_deposit_refund_amount_usd
+        description: |
+          {{ doc("accrual_and_severance_deposit_refund_amount_usd") }}
+
+      - name: accrual_and_severance_deposit_refund_amount
+        description: |
+          {{ doc("accrual_and_severance_deposit_refund_amount") }}
+
+      - name: count_accrual_and_severance_deposit_refund_invoices_paid
+        description: |
+          {{ doc("count_accrual_and_severance_deposit_refund_invoices_paid") }}
+
+      - name: accrual_and_severance_deposit_refund_currency
+        description: |
+          {{ doc("accrual_and_severance_deposit_refund_currency") }}
+
+      - name: accrual_and_severance_deposit_refund_invoice_issued_at
+        description: |
+          {{ doc("accrual_and_severance_deposit_refund_invoice_issued_at") }}
+
+      - name: accrual_and_severance_deposit_refund_invoice_paid_at
+        description: |
+          {{ doc("accrual_and_severance_deposit_refund_invoice_paid_at") }}
 
       - name: expected_standard_deposit_currency
         description: |
@@ -185,8 +209,16 @@ models:
         description: |
           {{ doc("severance_deposit_first_invoice_paid_at") }}
 
-      - name: deposit_net_position_amount_usd
+      - name: standard_deposit_net_position_amount_usd
         description: |
-          {{ doc("deposit_net_position_amount_usd") }}
+          {{ doc("standard_deposit_net_position_amount_usd") }}
+
+      - name: shield_deposit_net_position_amount_usd
+        description: |
+          {{ doc("shield_deposit_net_position_amount_usd") }}
+
+      - name: total_deposit_net_position_amount_usd
+        description: |
+          {{ doc("total_deposit_net_position_amount_usd") }}
 
 

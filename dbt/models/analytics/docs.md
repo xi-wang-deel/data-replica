@@ -674,28 +674,52 @@ Timestamp when standard deposit invoice was issued.
 Timestamp when standard deposit invoice was paid.
 {% enddocs %}
 
-{% docs deposit_refund_amount_usd %}
-Amount in USD of deposit refund paid.
+{% docs standard_deposit_refund_amount_usd %}
+Amount in USD of standard EOR deposit refund paid.
 {% enddocs %}
 
-{% docs deposit_refund_amount %}
-Amount in local currency of deposit refund paid.
+{% docs standard_deposit_refund_amount %}
+Amount in local currency of standard EOR deposit refund paid.
 {% enddocs %}
 
-{% docs count_deposit_refund_invoices_paid %}
-How many invoices with deposit refund were paid?
+{% docs count_standard_deposit_refund_invoices_paid %}
+How many invoices with standard EOR deposit refund were paid?
 {% enddocs %}
 
-{% docs deposit_refund_currency %}
-Currency of a deposit refund.
+{% docs standard_deposit_refund_currency %}
+Currency of a standard EOR deposit refund.
 {% enddocs %}
 
-{% docs deposit_refund_invoice_issued_at %}
-Timestamp when deposit refund invoice was issued.
+{% docs standard_deposit_refund_invoice_issued_at %}
+Timestamp when standard EOR deposit refund invoice was issued.
 {% enddocs %}
 
-{% docs deposit_refund_invoice_paid_at %}
-Timestamp when deposit refund invoice was paid.
+{% docs standard_deposit_refund_invoice_paid_at %}
+Timestamp when standard EOR deposit refund invoice was paid.
+{% enddocs %}
+
+{% docs accrual_and_severance_deposit_refund_amount_usd %}
+Amount in USD of accrual & severance deposit refund paid.
+{% enddocs %}
+
+{% docs accrual_and_severance_deposit_refund_amount %}
+Amount in local currency of accrual & severance deposit refund paid.
+{% enddocs %}
+
+{% docs count_accrual_and_severance_deposit_refund_invoices_paid %}
+How many invoices with accrual & severance deposit refund were paid?
+{% enddocs %}
+
+{% docs accrual_and_severance_deposit_refund_currency %}
+Currency of an accrual & severance deposit refund.
+{% enddocs %}
+
+{% docs accrual_and_severance_deposit_refund_invoice_issued_at %}
+Timestamp when accrual & severance deposit refund invoice was issued.
+{% enddocs %}
+
+{% docs accrual_and_severance_deposit_refund_invoice_paid_at %}
+Timestamp when accrual & severance deposit refund invoice was paid.
 {% enddocs %}
 
 {% docs expected_standard_deposit_currency %}
@@ -770,6 +794,14 @@ Timestamp when first severance deposit invoice was issued.
 Timestamp when first severance deposit invoice was paid.
 {% enddocs %}
 
-{% docs deposit_net_position_amount_usd %}
-Net position of deposits [USD] - calculated as [accrual deposit amount USD] + [severance deposit amount USD] + [standard deposit amount USD] - [deposit refund amount USD] + [shield deposit amount USD] - [shield deposit refund amount USD].
+{% docs standard_deposit_net_position_amount_usd %}
+Net position of deposits [USD] - calculated as [standard deposit amount USD] - [standard deposit refund amount USD].
+{% enddocs %}
+
+{% docs shield_deposit_net_position_amount_usd %}
+Net position of deposits [USD] - calculated as [shield deposit amount USD] - [shield deposit refund amount USD].
+{% enddocs %}
+
+{% docs total_deposit_net_position_amount_usd %}
+Net position of deposits [USD] - calculated as [accrual deposit amount USD] + [severance deposit amount USD] + [standard deposit amount USD] - [standard deposit refund amount USD] - [accrual and severance deposit refund amount USD] + [shield deposit amount USD] - [shield deposit refund amount USD].
 {% enddocs %}
