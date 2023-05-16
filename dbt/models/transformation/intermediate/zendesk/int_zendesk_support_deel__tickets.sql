@@ -67,7 +67,7 @@ norah_spam_tagged_or_csm as (
         sum(case when tg.tag in ('contractor_profiletype') then 1 else 0 end) as tags_contractor_profiletype,
         sum(case when tg.tag in ('fastlane_approved') then 1 else 0 end) as tags_fastlane_approved,
         sum(case when tg.tag in ('fastlane_declined') then 1 else 0 end) as tags_fastlane_declined,
-        sum(case when tg.tag in ('l2_misecalated') then 1 else 0 end) as tags_l2_misecalated,
+        sum(case when tg.tag in ('l2_misescalated') then 1 else 0 end) as tags_l2_misescalated,
         sum(case when tg.tag in ('l2_confirmed') then 1 else 0 end) as tags_l2_confirmed,
         sum(case when tg.tag in ('client_churn_risk') then 1 else 0 end) as tags_client_churn_risk,
         sum(case when tg.tag in ('csm_to_call_client', 'request_to_call_client') then 1 else 0 end) as tags_csm_to_call_client_or_request_to_call_client,
@@ -458,7 +458,7 @@ select
     end as pod_priority_case,
     tg.tags_fastlane_approved as is_fastlane_approved,
     tg.tags_fastlane_declined as is_fastlane_declined,
-    tg.tags_l2_misecalated,
+    tg.tags_l2_misescalated,
     tg.tags_l2_confirmed,
     case
         when tg.tags_coaching_escalation_unclear_request = 1 then 'Escalation - Unclear request'
