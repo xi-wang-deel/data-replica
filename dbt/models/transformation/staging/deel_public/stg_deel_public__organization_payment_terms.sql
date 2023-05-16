@@ -36,4 +36,4 @@ select
 
     -- Semi-structured data
 from
-    {{ ref('deel_public__organization_payment_terms_snapshot') }}
+    {{ active_snapshot('deel_public__organization_payment_terms_snapshot') }}
