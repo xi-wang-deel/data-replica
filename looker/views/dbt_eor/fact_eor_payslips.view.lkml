@@ -206,19 +206,25 @@ view: fact_eor_payslips {
 
   measure: count {
     type: count
-    drill_fields: [contract.admin_dash_link, payslip_id, created_date, cycle_start_date, cycle_end_date, status]
+    drill_fields: [contract.admin_payslip_link, payslip_id, created_date, cycle_start_date, cycle_end_date, status]
   }
 
   measure: count_uploaded_5_days_before_cycle_end {
     type: count
     filters: [is_uploaded_5_days_before_cycle_end: "yes"]
-    drill_fields: [contract.admin_dash_link, payslip_id, created_date, cycle_start_date, cycle_end_date, status]
+    drill_fields: [contract.admin_payslip_link, payslip_id, created_date, cycle_start_date, cycle_end_date, status]
   }
 
   measure: pct_uploaded_5_days_before_cycle_end {
     type: number
     sql: ${count_uploaded_5_days_before_cycle_end} /  ${count};;
     value_format_name: percent_1
-    drill_fields: [contract.admin_dash_link, payslip_id, created_date, cycle_start_date, cycle_end_date, status]
+    drill_fields: [contract.admin_payslip_link, payslip_id, created_date, cycle_start_date, cycle_end_date, status]
+  }
+
+  measure: max_updated_date {
+    type: date
+    sql: max(${updated_date});;
+    drill_fields: [contract.admin_payslip_link, payslip_id, created_date, cycle_start_date, cycle_end_date, status]
   }
 }
