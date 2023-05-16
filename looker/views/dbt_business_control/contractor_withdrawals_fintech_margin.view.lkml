@@ -383,6 +383,39 @@ view: contractor_withdrawals_fintech_margin {
     sql: ${payment_fx_spread_revenue_usd} ;;
   }
 
+  measure: total_fintech_revenue_usd {
+    type: sum
+    description: "Sum of fintech revenue usd"
+    label: "Total fintech revenue usd"
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+    sql: ${fintech_revenue_usd} ;;
+  }
+
+  measure: total_fintech_cost_usd {
+    type: sum
+    description: "Sum of fintech cost usd"
+    label: "Total fintech cost usd"
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+    sql: ${fintech_cost_usd} ;;
+  }
+
+  measure: total_fintech_margin_usd {
+    type: sum
+    description: "Sum of fintech margin usd"
+    label: "Total fintech margin usd"
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+    sql: ${fintech_margin_usd} ;;
+  }
+
+  measure: fintech_margin_percent {
+    description: "total_fintech_margin_usd/total_fintech_revenue_usd"
+    label: "Fintech margin percent"
+    value_format_name: percent_2
+    sql: ${total_fintech_margin_usd}/${total_fintech_revenue_usd} ;;
+  }
+
+
+
 #}
 
 }
