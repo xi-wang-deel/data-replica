@@ -33,10 +33,10 @@ default_args = {
 def build_dbt_models(**context):
     def parse_log_and_notify():
         """finds errors in models and slacks the model Owner's team"""
-        airflow_home = os.getenv("airflow_home")
-        manifest_file_path = f"{airflow_home}/dags/dbt/target/manifest.json"
-        run_resutlts_file_path = f"{airflow_home}/dags/dbt/target/run_results.json"
-        parser = DBTLogParser(manifest_file_path, run_resutlts_file_path, True)
+        dbt_home = Variable.get("dbt_home")
+        manifest_file_path = f"{dbt_home}/target/manifest.json"
+        run_results_file_path = f"{dbt_home}/target/run_results.json"
+        parser = DBTLogParser(manifest_file_path, run_results_file_path, True)
         data = parser.dbt_log_parser()
         msg = """<!here> A DBT model or test owned by this team has experienced a warning or failure. <{url}|*Log*>
         ```\n{table} ```
