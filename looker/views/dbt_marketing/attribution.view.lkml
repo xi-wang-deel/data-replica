@@ -92,35 +92,35 @@ view: attribution {
     type: yesno
     hidden: yes
     sql: date_part('day', CURRENT_TIMESTAMP) >= date_part('day', case when {% parameter date_approach %} = 'action' then CAST(${TABLE}."MARKETING_QUALIFIED_AT" AS TIMESTAMP_NTZ)
-                                                                      when {% parameter date_approach %} = 'funnel' ${TABLE}."PROSPECT_CREATED_AT" end )  ;;
+                                                                      when {% parameter date_approach %} = 'funnel' then ${TABLE}."PROSPECT_CREATED_AT" end )  ;;
   }
 
   dimension: mtd_swl_flag  {
     type: yesno
     hidden: yes
     sql: date_part('day', CURRENT_TIMESTAMP) >= date_part('day', case when {% parameter date_approach %} = 'action' then CAST(${TABLE}."SALES_WORKING_AT" AS TIMESTAMP_NTZ)
-                                                                      when {% parameter date_approach %} = 'funnel' ${TABLE}."PROSPECT_CREATED_AT" end  )  ;;
+                                                                      when {% parameter date_approach %} = 'funnel' then ${TABLE}."PROSPECT_CREATED_AT" end  )  ;;
   }
 
   dimension: mtd_demo_booked_flag  {
     type: yesno
     hidden: yes
     sql: date_part('day', CURRENT_TIMESTAMP) >= date_part('day', case when {% parameter date_approach %} = 'action' then CAST(${TABLE}."FIRST_DEMO_DATE" AS TIMESTAMP_NTZ)
-                                                                      when {% parameter date_approach %} = 'funnel' ${TABLE}."PROSPECT_CREATED_AT" end  )  ;;
+                                                                      when {% parameter date_approach %} = 'funnel' then ${TABLE}."PROSPECT_CREATED_AT" end  )  ;;
   }
 
   dimension: mtd_sqo_flag  {
     type: yesno
     hidden: yes
     sql: date_part('day', CURRENT_TIMESTAMP) >= date_part('day', case when {% parameter date_approach %} = 'action' then CAST(${TABLE}."SALES_QUALIFIED_DATE" AS TIMESTAMP_NTZ)
-                                                                      when {% parameter date_approach %} = 'funnel' ${TABLE}."PROSPECT_CREATED_AT" end  )  ;;
+                                                                      when {% parameter date_approach %} = 'funnel' then ${TABLE}."PROSPECT_CREATED_AT" end  )  ;;
   }
 
   dimension: mtd_closed_won_flag  {
     type: yesno
     hidden: yes
     sql: date_part('day', CURRENT_TIMESTAMP) >= date_part('day', case when {% parameter date_approach %} = 'action' then CAST(${TABLE}."OPPORTUNITY_CLOSE_DATE" AS TIMESTAMP_NTZ)
-                                                                      when {% parameter date_approach %} = 'funnel' ${TABLE}."PROSPECT_CREATED_AT" end  )  ;;
+                                                                      when {% parameter date_approach %} = 'funnel' then ${TABLE}."PROSPECT_CREATED_AT" end  )  ;;
   }
 
   #########
@@ -282,17 +282,6 @@ view: attribution {
     allowed_value: {label: "Quarter" value: "Quarter"}
   }
 
-  parameter: metric_selection {
-    group_label: "Parameters"
-    type: string
-    allowed_value: {label: "Prospect" value: "prospect"}
-    allowed_value: {label: "Marketing Qualified Prospects" value: "mql"}
-    allowed_value: {label: "Sales Working Prospects" value: "swl"}
-    allowed_value: {label: "Demo Booked" value: "demo_booked"}
-    allowed_value: {label: "Sales Qualified Opportunity" value: "sqo"}
-    allowed_value: {label: "Closed Won Opportunity" value: "closed_won"}
-  }
-
   parameter: date_approach {
     group_label: "Parameters"
     type: string
@@ -393,19 +382,6 @@ view: attribution {
         when {% parameter period_component %} = 'Week' then  ${opportunity_close_week}
         when {% parameter period_component %} = 'Month' then ${opportunity_close_month}
         when {% parameter period_component %} = 'Quarter' then ${opportunity_close_quarter}
-      end ;;
-  }
-
-  dimension: d_all_dates {
-    group_label: "Dynamic Dimension"
-    sql:
-      case
-        when {% parameter metric_selection %} = 'prospect' then ${d_propect_created_date}
-        when {% parameter metric_selection %} = 'mql' then ${d_mql_date}
-        when {% parameter metric_selection %} = 'swl' then ${d_swl_date}
-        when {% parameter metric_selection %} = 'demo_booked' then ${d_demo_booked_date}
-        when {% parameter metric_selection %} = 'sqo' then ${d_sqo_date}
-        when {% parameter metric_selection %} = 'closed_won' then ${d_opp_closed_date}
       end ;;
   }
 
@@ -601,22 +577,6 @@ view: attribution {
       {% else %}
         ${num_closed_won}
       {% endif %};;
-    value_format_name: decimal_1
-  }
-
-  measure: d_all_metrics {
-    type: number
-    group_label: "Dynamic Measures"
-    label_from_parameter: metric_selection
-    sql:
-      case
-        when {% parameter metric_selection %} = 'prospect' then ${d_num_prospects}
-        when {% parameter metric_selection %} = 'mql' then ${d_num_marketing_qualified}
-        when {% parameter metric_selection %} = 'swl' then ${d_num_sales_working}
-        when {% parameter metric_selection %} = 'demo_booked' then ${d_num_demo_booked}
-        when {% parameter metric_selection %} = 'sqo' then ${d_num_sales_qualified}
-        when {% parameter metric_selection %} = 'closed_won' then ${d_num_closed_won}
-      end ;;
     value_format_name: decimal_1
   }
 
