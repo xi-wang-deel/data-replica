@@ -57,6 +57,7 @@ select
     last_inbound_message_at,
     to_timestamp(traits['vitally.custom.lastCsmReceivedMessage']::varchar)::timestamp as last_csm_message_received_at,
     to_timestamp(traits['vitally.custom.testLastCsmSentMessage']::varchar)::timestamp as last_csm_message_sent_at,
+    to_timestamp(traits['ONBOARDING_CHECK_LIST_COMPLETED_AT']::varchar)::timestamp as onboarding_check_list_completed_at,
     last_seen_at,
     created_at,
     updated_at,

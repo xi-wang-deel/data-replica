@@ -182,6 +182,11 @@ Datetime someone on your team last sent the account a message
 Datetime the account was last active in your product
 {% enddocs %}
 
+{% docs stg_vitally_deel_accounts__onboarding_check_list_completed_at %}
+Datetime for when all steps on the platform onboarding checklist are completed.
+{% enddocs %}
+
+
 {% docs stg_vitally_deel_accounts__last_inbound_message_at %}
 Datetime a user at the account last sent your team a message
 {% enddocs %}

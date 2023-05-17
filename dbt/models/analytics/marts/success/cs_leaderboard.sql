@@ -56,6 +56,7 @@ select
 
 
     -- Timestamps
+    onboarding_check_list_completed_at,
     last_csm_message_sent_at,
     last_csm_message_received_at,
     created_at,

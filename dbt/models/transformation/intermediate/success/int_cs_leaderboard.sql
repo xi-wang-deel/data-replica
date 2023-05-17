@@ -140,6 +140,7 @@ final as (
 
 
         -- Timestamps
+        vac.onboarding_check_list_completed_at,
         vac.last_csm_message_sent_at,
         vac.last_csm_message_received_at,
         vo.created_at,

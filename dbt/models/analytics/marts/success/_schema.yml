@@ -364,6 +364,10 @@ models:
         description: |
           {{ doc("stg_vitally_deel_accounts__last_csm_message_received_at") }}
 
+      - name: onboarding_check_list_completed_at
+        description: |
+          {{ doc("stg_vitally_deel_accounts__onboarding_check_list_completed_at") }}
+
       - name: created_at
         description: |
           {{ doc("stg_vitally_deel_notes__created_at") }}
