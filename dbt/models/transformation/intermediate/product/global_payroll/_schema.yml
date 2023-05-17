@@ -142,3 +142,17 @@ models:
         tests:
           - not_null
           - unique
+
+  - name: int_payroll_calendar_steps_mapped
+    description: |
+      Data Owner: Yujun Liu
+
+      DEV Owner: GP
+
+      This model is for storing joined payroll event steps and payroll calendar data.
+
+    columns:
+      - name: payroll_event_id
+        tests:
+          - not_null
+          - unique

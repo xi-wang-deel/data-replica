@@ -5,68 +5,112 @@
     tags = ["hourly", "product"]
 ) }}
 
-with gp_payroll_events as (
+with gp_calendar as (
     select *
-    from {{ ref('int_gp_payroll_events') }}
+    from {{ ref('int_payroll_calendar_steps_mapped') }}
 ),
 
-cycle_steps as (
-    select *
-    from {{ ref('int_payroll_event_steps_mapped') }}
-),
-
-gp_calendar as (
-    select *
-    from {{ ref('stg_deel_employment__payroll_calendar') }}
+calendar_comparison as (
+    select
+        payroll_event_id,
+        datediff(day, first_payroll_submitted_at, expected_payroll_submission_date) as payroll_submission_datediff,
+        datediff(day, first_payroll_approved_at, expected_payroll_approval_date) as payroll_approval_datediff,
+        datediff(day, current_date(), expected_payroll_submission_date) as days_till_expected_payroll_submission,
+        datediff(day, current_date(), expected_payroll_approval_date) as days_till_expected_payroll_approval
+    from gp_calendar
+    where payroll_calendar_id is not null
 ),
 
 final as (
     select
         -- IDs
-        gp_payroll_events.payroll_event_id,
-        gp_payroll_events.payroll_settings_id,
-        gp_payroll_events.payroll_cycle_reference,
-        gp_payroll_events.payroll_schedule_id,
-        gp_payroll_events.payroll_legal_entity_id,
-        gp_payroll_events.icp_id,
+        gp_calendar.payroll_event_id,
+        gp_calendar.payroll_settings_id,
+        gp_calendar.payroll_cycle_reference,
+        gp_calendar.payroll_schedule_id,
+        gp_calendar.payroll_legal_entity_id,
+        gp_calendar.icp_id,
         gp_calendar.payroll_calendar_id,
 
 
         -- Strings
-        gp_payroll_events.state as cycle_state,
-        gp_payroll_events.action_state as cycle_action_state,
-        gp_payroll_events.cycle_type,
+        gp_calendar.cycle_state,
+        gp_calendar.cycle_action_state,
+        gp_calendar.cycle_type,
+        case
+            when calendar_comparison.payroll_submission_datediff = 0
+                then 'on_time'
+            when calendar_comparison.payroll_submission_datediff > 0
+                then 'early'
+            when calendar_comparison.payroll_submission_datediff < 0
+                then 'late'
+            when gp_calendar.expected_payroll_submission_date is null
+                then 'missing_calendar'
+            when gp_calendar.first_payroll_submitted_at is null
+                then
+                    case
+                        when calendar_comparison.days_till_expected_payroll_approval = 0
+                            then 'due_today'
+                        when calendar_comparison.days_till_expected_payroll_approval < 0
+                            then 'overdue'
+                        when calendar_comparison.days_till_expected_payroll_approval > 0
+                            then 'due_later'
+                    end
+        end as payroll_approval_status,
+
+        case
+            when calendar_comparison.payroll_approval_datediff = 0
+                then 'on_time'
+            when calendar_comparison.payroll_approval_datediff > 0
+                then 'early'
+            when calendar_comparison.payroll_approval_datediff < 0
+                then 'late'
+            when gp_calendar.expected_payroll_approval_date is null
+                then 'missing_calendar'
+            when gp_calendar.first_payroll_approved_at is null
+                then
+                    case
+                        when calendar_comparison.days_till_expected_payroll_submission = 0
+                            then 'due_today'
+                        when calendar_comparison.days_till_expected_payroll_submission < 0
+                            then 'overdue'
+                        when calendar_comparison.days_till_expected_payroll_submission > 0
+                            then 'due_later'
+                    end
+        end as payroll_submission_status,
 
         -- Numerics
+        calendar_comparison.payroll_submission_datediff,
+        calendar_comparison.payroll_approval_datediff,
+        calendar_comparison.days_till_expected_payroll_submission,
+        calendar_comparison.days_till_expected_payroll_approval,
+
         -- Booleans
-        gp_payroll_events.is_payroll_entity_setting_active,
+        gp_calendar.is_payroll_entity_setting_active,
 
         -- Dates
-        gp_payroll_events.cycle_start_date,
-        gp_payroll_events.cycle_end_date,
-        gp_calendar.payroll_submission_date as expected_payroll_submission_date,
-        gp_calendar.payroll_processing_date as expected_payroll_processing_date,
-        gp_calendar.payroll_approval_date as expected_payroll_approval_date,
-        gp_calendar.payroll_funding_date as expected_payroll_funding_date,
-        gp_calendar.payment_receipt_date as expected_payment_receipt_date,
-        gp_calendar.payslips_published_date as expected_payslips_published_date,
-        gp_calendar.pay_date as expected_pay_date,
+        gp_calendar.cycle_start_date,
+        gp_calendar.cycle_end_date,
+        gp_calendar.expected_payroll_submission_date,
+        gp_calendar.expected_payroll_processing_date,
+        gp_calendar.expected_payroll_approval_date,
+        gp_calendar.expected_payroll_funding_date,
+        gp_calendar.expected_payment_receipt_date,
+        gp_calendar.expected_payslips_published_date,
+        gp_calendar.expected_pay_date,
 
         -- Timestamps
-        gp_payroll_events.cycle_lock_at,
-        cycle_steps.first_payroll_submitted_at,
-        cycle_steps.last_payroll_submitted_at,
-        cycle_steps.first_payroll_processed_at,
-        cycle_steps.last_payroll_processed_at,
-        cycle_steps.first_payroll_approved_at,
-        cycle_steps.last_payroll_approved_at
+        gp_calendar.cycle_lock_at,
+        gp_calendar.first_payroll_submitted_at,
+        gp_calendar.last_payroll_submitted_at,
+        gp_calendar.first_payroll_processed_at,
+        gp_calendar.last_payroll_processed_at,
+        gp_calendar.first_payroll_approved_at,
+        gp_calendar.last_payroll_approved_at
 
-    from gp_payroll_events
-    left join gp_calendar
-        on gp_calendar.payroll_settings_id = gp_payroll_events.payroll_settings_id
-        and gp_calendar.cycle_start_date = gp_payroll_events.cycle_start_date
-    left join cycle_steps
-        on gp_payroll_events.payroll_event_id = cycle_steps.payroll_event_id
+    from gp_calendar
+    left join calendar_comparison
+        on gp_calendar.payroll_event_id = calendar_comparison.payroll_event_id
 )
 
 select *
