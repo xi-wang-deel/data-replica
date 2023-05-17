@@ -16,6 +16,7 @@ select
     description,
     type,
     is_optional,
+    deel_fillable,
     template,
     state,
     is_required_for_payroll,

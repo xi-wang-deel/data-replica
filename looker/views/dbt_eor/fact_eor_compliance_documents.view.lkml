@@ -122,6 +122,11 @@ view: fact_eor_compliance_documents {
     sql: ${TABLE}."IS_OPTIONAL" ;;
   }
 
+  dimension: can_submit_on_platform {
+    type: yesno
+    sql: ${TABLE}."DEEL_FILLABLE" ;;
+  }
+
   dimension: is_required_for_payroll {
     type: yesno
     sql: ${TABLE}."IS_REQUIRED_FOR_PAYROLL" ;;
