@@ -13,7 +13,8 @@ with sprint_field_history as (
         coalesce(try_to_number(split_part(replace(spr.name, 'Sprint '), ' ', 1)),
            try_to_number(split_part(replace(spr.name, 'Sprint '), ' ', 2)),
            try_to_number(split_part(replace(spr.name, 'CON'), ' ', 1)),
-           try_to_number(split_part(replace(spr.name, 'CON '), ' ', 1))) as sprint_name,
+           try_to_number(split_part(replace(spr.name, 'CON '), ' ', 1)),
+           try_to_number(split_part(replace(spr.name, '[Pay Outs] Sprint '), ' ', 1))) as sprint_name,
         spr.goal as sprint_goal,
         max(case when spr.start_date is not null and spr.start_date < current_date then sprint_name end) over() as max_sprint,
         iff(sprint_name = max_sprint, true, false) as is_last_sprint,
@@ -65,7 +66,7 @@ issue_last_status_in_sprint as (
                 then 'Open'
             -- opened in a sprint, but resolved in next sprint
             when (ji.created_at between ls.sprint_start_date and ls.sprint_end_date
-                and ji.resolved_at >= ls.sprint_end_date )
+                and ji.resolved_at >= ls.sprint_end_date)
                 then 'Open'
         end as issue_sprint_status_open,
         case

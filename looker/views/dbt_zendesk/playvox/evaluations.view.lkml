@@ -241,7 +241,11 @@ view: evaluations {
     sql: ${TABLE}."IS_QA_SCORECARD";;
   }
 
-
+  dimension: deel_department {
+    type: string
+    group_label: "Evaluations"
+    sql: ${TABLE}."DEEL_DEPARTMENT" ;;
+  }
 
   ######### CUSTOM DIMENSIONS ################
 

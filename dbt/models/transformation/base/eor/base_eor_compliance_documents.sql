@@ -14,6 +14,7 @@ select
     cr.description,
     cr.type,
     cr.is_optional,
+    cr.deel_fillable,
     cr.template,
     cr.state,
     cr.is_required_for_payroll,

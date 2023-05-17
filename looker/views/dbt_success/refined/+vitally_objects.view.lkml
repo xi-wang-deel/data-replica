@@ -343,11 +343,35 @@ view: +vitally_objects {
     link: {label: "Percentage Details" url: "{{ count_tasks._link }}&f[vitally_objects.object_type]=\"task\""}
   }
 
+  dimension: is_late {
+    group_label: "Object Dimensions"
+    description: "Returns TRUE when a vitally object is completed after its due date, OR if it is incomplete and past its due date."
+    type: yesno
+    sql: (${vitally_objects.is_completed} = 'No'and ${vitally_objects.due_date} < current_date())
+          or (${vitally_objects.due_date} < ${vitally_objects.completed_date} and ${vitally_objects.is_completed} = 'Yes') ;;
+  }
+
   measure: count_tasks {
     group_label: "Leaderboard Measures"
     description: "Count of objects type task."
     type: count
     filters: [type: "task"]
+    drill_fields: [object_details*]
+  }
+
+  measure: count_late_tasks {
+    group_label: "Leaderboard Measures"
+    description: "Count of tasks on Vitally that are completed after their due date OR incomplete and past their due date."
+    type: count
+    filters: [type: "task", is_late: "Yes"]
+    drill_fields: [object_details*]
+  }
+
+  measure: count_late_tasks_completed {
+    group_label: "Leaderboard Measures"
+    description: "Count of tasks on Vitally that are completed after their due date."
+    type: count
+    filters: [type: "task", is_late: "Yes", is_completed: "Yes"]
     drill_fields: [object_details*]
   }
 

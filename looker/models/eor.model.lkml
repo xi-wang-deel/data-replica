@@ -423,10 +423,10 @@ explore: eor_contracts {
     sql_on: ${eor_contracts_base.contract_id} = ${eor_benefit_revenues.contract_id} ;;
     relationship: one_to_many
   }
-  join: master_eor_deposits {
-    from: master_eor_deposits
+  join: deposits {
+    from: deposits
     type: left_outer
-    sql_on: ${eor_contracts_base.eor_contract_id} = ${master_eor_deposits.eor_contract_id} ;;
+    sql_on: ${eor_contracts_base.eor_contract_id} = ${deposits.eor_contract_id} ;;
     relationship: one_to_one
   }
   join: simplesat_hrx_nps_surveys {
@@ -557,6 +557,10 @@ explore: eor_contracts_expected_to_start_aggregated {
 
 named_value_format: currency_value_format {
   value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+}
+
+named_value_format: negative_currency_value_format {
+  value_format: "[<=1000000]$0.00,,\"M\";[<=1000]$0,\"K\";$0"
 }
 
 named_value_format: duration_minutes {

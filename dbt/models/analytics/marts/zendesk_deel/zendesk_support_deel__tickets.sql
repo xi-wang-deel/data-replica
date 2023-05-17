@@ -318,6 +318,7 @@ select
     t.tags_l2_confirmed,
     t.ih_reason_coaching_opportunity,
     t.ih_reason_enablement_opportunity,
+    t.incorrect_level_raise_reason,
     t.is_handoff_breached,
     t.is_internally_breached,
     t.is_externally_breached,

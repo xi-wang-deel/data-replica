@@ -9,7 +9,7 @@ with attackers_ids as (
     select profile_id
     from {{ ref('dim_profile') }}
     where
-        domain = 'qq'
+        email regexp '[0-9]+@qq.com'
         and created_at < '2023-12-01'::date
         and company_personal_citizen is null
 ),
@@ -36,7 +36,8 @@ all_withdraw_methods as (
     select 
         profile_id, -- add in yml and sql -> stg_deel_public__withdrawal
         array_agg(payment_method) as withdraw_payment_method,
-        array_agg(payload) as withdraw_payload,
+        --array_agg(payload) as withdraw_payload,
+        array_agg(ifnull(payload:email, payload:paypal)) as withdraw_email,
         array_agg(payload['accountNumber']) as withdraw_account_number -- REPLACE IBAN WITH ACCOUNT NUMBER
     from {{ active_snapshot('withdraw_method_snapshot') }}
     group by profile_id
@@ -96,7 +97,8 @@ select
     p.country,
     -- Withdraw Method info
     awm.withdraw_payment_method,
-    awm.withdraw_payload,
+    --awm.withdraw_payload,
+    awm.withdraw_email,
     awm.withdraw_account_number,
     -- Screening info
     ls.status as last_screen_status,

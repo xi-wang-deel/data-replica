@@ -93,13 +93,14 @@ from
         on c.organization_id = org.organization_id
     left join {{ ref('fact_eor_contract_benefits') }} ecb
         on ec.eor_contract_id = ecb.eor_contract_id
+        and ecb.client_selected_plan_id is not null
     left join {{ ref('dim_provider_plans') }} pp
         on ecb.client_selected_plan_id = pp.provider_plan_id
     left join {{ ref('dim_benefit_providers') }} bp
         on pp.benefit_provider_id = bp.benefit_provider_id
     left join {{ ref('dim_benefits') }} ben
         on bp.benefit_id = ben.benefit_id
-    left join {{ ref('fact_eor_terminations') }} term
+    left join {{ ref('eor_termination_flows') }} term
         on ec.eor_contract_id = term.eor_contract_id
         and term.status != 'CANCELLED'
     left join {{ ref('dim_employee_contract_additional_info') }} coninfo

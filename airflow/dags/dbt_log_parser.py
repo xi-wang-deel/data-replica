@@ -165,7 +165,7 @@ class DBTLogParser:
         return row.map(lambda x: fill(x, width=width), na_action="ignore")
 
     def dbt_log_parser(self):
-        logging.inf("Parsing Manifest and run_results!")
+        logging.info("Parsing Manifest and run_results!")
         with open(self.manifest_file_path) as fh:
             data = json.load(fh)
 
@@ -189,7 +189,9 @@ class DBTLogParser:
         # run_results.json actions
         rr_processor = RunResultsProcessor(self.run_results_file_path)
         rr_result = rr_processor.process_data()
-
+        # TODO: remove after test.
+        logging.info("rr_result: {}".format(rr_result.to_string()))
+        logging.info("manifest result: {}".format(manifest_result.to_string()))
         # join run result df and manifest df
         j = JoinDf(rr_result, manifest_result)
         final_df = j.join_dataframes()

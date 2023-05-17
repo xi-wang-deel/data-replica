@@ -269,6 +269,12 @@ explore: fact_contracts {
     relationship: many_to_one
     sql_on: ${dim_team.organization_id} = ${team_organizations.organization_id} ;;
   }
+  join: deposits {
+    from: deposits
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${fact_contracts.contract_id} = ${deposits.contract_id} ;;
+  }
 }
 
 explore: child_invoices {
@@ -1076,4 +1082,8 @@ explore: dim_user {
 
 named_value_format: currency_value_format {
   value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+}
+
+named_value_format: negative_currency_value_format {
+  value_format: "[<=1000000]$0.00,,\"M\";[<=1000]$0,\"K\";$0"
 }

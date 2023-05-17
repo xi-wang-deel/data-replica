@@ -19,7 +19,7 @@ with users as (
     left join
         {{ ref('int_zendesk_support_deel__users') }} as zdu
         on zdu.email = u.email
-    where u.platform = 'deel'
+    where u.platform in ('deel', 'deel2')
 )
 
 select
@@ -58,6 +58,11 @@ select
     pe.feedback,
     pe.total_errors,
     pe.scorecard_id,
+    pe.platform,
+    case
+        when pe.platform = 'deel' then 'CX'
+        when pe.platform = 'deel2' then 'HRX'
+    end as deel_department,
     sc.name as scorecard_name,
     iff(sc.name like '%QA%', true, false) as is_qa_scorecard
 
@@ -81,4 +86,4 @@ from
         on pa.workload_id = pw.workload_id
         and pw.platform = pe.platform
 where pe.status = 'active'
-and pe.platform = 'deel'
+and pe.platform in ('deel', 'deel2')

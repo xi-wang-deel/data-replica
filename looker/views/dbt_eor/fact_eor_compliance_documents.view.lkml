@@ -122,6 +122,11 @@ view: fact_eor_compliance_documents {
     sql: ${TABLE}."IS_OPTIONAL" ;;
   }
 
+  dimension: can_submit_on_platform {
+    type: yesno
+    sql: ${TABLE}."DEEL_FILLABLE" ;;
+  }
+
   dimension: is_required_for_payroll {
     type: yesno
     sql: ${TABLE}."IS_REQUIRED_FOR_PAYROLL" ;;
@@ -266,7 +271,8 @@ view: fact_eor_compliance_documents {
 
     measure: pct_submitted_on_platform {
     type: number
-    sql: ${count_delivered_on_platform} / nullif(${count_delivered},0) ;;
+    value_format: "0.00\%"
+    sql: ${count_delivered_on_platform} * 100 / nullif(${count_delivered},0) ;;
     drill_fields: [details*]
   }
 }
