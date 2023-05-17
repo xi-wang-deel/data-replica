@@ -65,6 +65,40 @@ view: fact_gp_payroll_cycles {
     description: "Type of the payroll cycle, can be BIWEEKLY, MONTHLY, or BIMONTHLY"
   }
 
+  dimension: payroll_approval_status {
+    type: string
+    sql: ${TABLE}."PAYROLL_APPROVAL_STATUS" ;;
+    description: "The status of payroll approval action from the client"
+  }
+
+  dimension: payroll_submission_status {
+    type: string
+    sql: ${TABLE}."PAYROLL_SUBMISSION_STATUS" ;;
+    description: "The status of payroll submission action from the client"
+  }
+
+  dimension: payroll_submission_datediff {
+    type: number
+    sql: ${TABLE}."PAYROLL_SUBMISSION_DATEDIFF" ;;
+    description: "Date difference between expected_payroll_submission_date and first_payroll_submitted_at"
+  }
+
+  dimension: payroll_approval_datediff {
+    type: number
+    sql: ${TABLE}."PAYROLL_APPROVAL_DATEDIFF" ;;
+    description: "Date difference between expected_payroll_approval_date and first_payroll_approved_at"
+  }
+
+  dimension: days_till_expected_payroll_submission {
+    type: number
+    sql: ${TABLE}."DAYS_TILL_EXPECTED_PAYROLL_SUBMISSION" ;;
+  }
+
+  dimension: days_till_expected_payroll_approval {
+    type: number
+    sql: ${TABLE}."DAYS_TILL_EXPECTED_PAYROLL_APPROVAL" ;;
+  }
+
   dimension_group: expected_pay {
     type: time
     timeframes: [

@@ -6,6 +6,7 @@ include: "../views/dbt_postgres_rds/*.view.lkml"
 # Specific includes, order alphabetically
 include: "../views/dbt_global_payroll/*.view.lkml" ##to deprecate
 include: "../views/dbt_product/global_payroll/*/*.view.lkml"
+include: "../views/dbt_sales/*.view.lkml"
 
 ################
 #---EXPLORES---#
@@ -49,6 +50,13 @@ explore: dim_gp_employments {
     type: left_outer
     relationship: many_to_one
     sql_on: ${dim_gp_entities.organization_id} = ${dim_organization.organization_id} ;;
+  }
+
+  join: customer_success_manager {
+    from: customer_success_manager
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${dim_organization.csm_id} = ${customer_success_manager.user_id} ;;
   }
 
   join: fact_gp_payroll_cycles {
