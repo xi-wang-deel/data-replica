@@ -43,27 +43,25 @@ with all_events as (
 
     select
         'Contract termination requested' as event,
-        ft.created_at as timestamp,
+        ft.created_at::timestamp_tz as timestamp,
         fc.organization_id as account_id,
         fc.client_profile_id as user_id,
         object_construct(
-            'Date Requested', ft.created_at,
-            'Desired End Date', ft.client_desired_end_date,
-            'Ending Type', ft.termination_type,
-            'Termination Reason', fets.step_0_request_data_reason,
-            'Termination Details', fets.step_0_request_data_reasondetail,
+            'Date Requested', ft.created_at::timestamp_tz,
+            'Desired End Date', ft.desired_end_date::timestamp_tz,
+            'Ending Type', iff(ft.type = 'TERMINATION', 'NORMAL', ft.type),
+            'Termination Reason', ft.request_step__reason,
+            'Termination Details', ft.request_step__reason_detail,
             'Country', fec.employment_country,
             'Employee Name', fec.employee_legal_name,
             'Employee Email', fec.employee_email
             ) as meta_data
     from
-        {{ ref('fact_eor_terminations') }} ft
+        {{ ref('eor_termination_flows') }} ft
         join {{ ref('fact_eor_contracts') }} fec
             on fec.eor_contract_id = ft.eor_contract_id
         join {{ ref('fact_contracts') }} fc
             on fc.contract_id = fec.contract_id
-        join {{ ref('fact_eor_termination_steps') }} fets
-            on fets.eor_termination_id = ft.termination_id
 
     union all
 
@@ -434,23 +432,22 @@ with all_events as (
         fc.organization_id as account_id,
         fc.client_profile_id as user_id,
         object_construct(
-            'Date Requested', ft.created_at,
-            'Desired End Date', ft.client_desired_end_date,
-            'Ending Type', ft.termination_type,
-            'Termination Reason', fets.step_0_request_data_reason,
-            'Termination Details', fets.step_0_request_data_reasondetail,
+            'Date Requested', ft.created_at::timestamp_tz,
+            'Desired End Date', ft.desired_end_date::timestamp_tz,
+            'Ending Type', iff(ft.type = 'TERMINATION', 'NORMAL', ft.type),
+            'Termination Reason', ft.request_step__reason,
+            'Termination Details', ft.request_step__reason_detail,
             'Country', fec.employment_country,
             'Employee Name', fec.employee_legal_name,
             'Employee Email', fec.employee_email
             ) as meta_data
     from
-        {{ ref('fact_eor_terminations') }} ft
+        {{ ref('eor_termination_flows') }} ft
         join {{ ref('fact_eor_contracts') }} fec
             on fec.eor_contract_id = ft.eor_contract_id
         join {{ ref('fact_contracts') }} fc
             on fc.contract_id = fec.contract_id
-        join {{ ref('fact_eor_termination_steps') }} fets
-            on fets.eor_termination_id = ft.termination_id
+
     where
         ft.status = 'COMPLETED'
 
@@ -462,15 +459,15 @@ with all_events as (
         fc.organization_id as account_id,
         fc.client_profile_id as user_id,
         object_construct(
-            'Date Requested', ft.created_at,
-            'Desired End Date', ft.client_desired_end_date,
-            'Ending Type', ft.termination_type,
+            'Date Requested', ft.created_at::timestamp_tz,
+            'Desired End Date', ft.desired_end_date::timestamp_tz,
+            'Ending Type', iff(ft.type = 'TERMINATION', 'NORMAL', ft.type),
             'Country', fec.employment_country,
             'Employee Name', fec.employee_legal_name,
             'Employee Email', fec.employee_email
             ) as meta_data
     from
-        {{ ref('fact_eor_terminations') }} ft
+        {{ ref('eor_termination_flows') }} ft
         join {{ ref('fact_eor_contracts') }} fec
             on fec.eor_contract_id = ft.eor_contract_id
         join {{ ref('fact_contracts') }} fc
@@ -486,24 +483,24 @@ with all_events as (
         fc.organization_id as account_id,
         fc.client_profile_id as user_id,
         object_construct(
-            'Date Requested', ft.created_at,
-            'Desired End Date', ft.client_desired_end_date,
-            'Ending Type', ft.termination_type,
+            'Date Requested', ft.created_at::timestamp_tz,
+            'Desired End Date', ft.desired_end_date::timestamp_tz,
+            'Ending Type', iff(ft.type = 'TERMINATION', 'NORMAL', ft.type),
             'Country', fec.employment_country,
             'Employee Name', fec.employee_legal_name,
             'Employee Email', fec.employee_email
             ) as meta_data
     from
-        {{ ref('fact_eor_terminations') }} ft
+        {{ ref('eor_termination_flows') }} ft
         join {{ ref('fact_eor_contracts') }} fec
             on fec.eor_contract_id = ft.eor_contract_id
         join {{ ref('fact_contracts') }} fc
             on fc.contract_id = fec.contract_id
     where
-        ft.tags like any(
-            '%AWAITING_CSM_INPUT%',
-            '%AWAITING_EX_REVIEW%',
-            '%AWAITING_LEGAL_INPUT%')
+        ft.active_termination_step like any(
+            'CSM review step',
+            'EX review step',
+            'Legal review step')
 
     union all
 
@@ -513,26 +510,30 @@ with all_events as (
         fc.organization_id as account_id,
         fc.client_profile_id as user_id,
         object_construct(
-            'Date Requested', ft.created_at,
-            'Desired End Date', ft.client_desired_end_date,
-            'Ending Type', ft.termination_type,
+            'Date Requested', ft.created_at::timestamp_tz,
+            'Desired End Date', ft.desired_end_date::timestamp_tz,
+            'Ending Type', iff(ft.type = 'TERMINATION', 'NORMAL', ft.type),
             'Country', fec.employment_country,
             'Employee Name', fec.employee_legal_name,
             'Employee Email', fec.employee_email
             ) as meta_data
     from
-        {{ ref('fact_eor_terminations') }} ft
+        {{ ref('eor_termination_flows') }} ft
         join {{ ref('fact_eor_contracts') }} fec
             on fec.eor_contract_id = ft.eor_contract_id
         join {{ ref('fact_contracts') }} fc
             on fc.contract_id = fec.contract_id
     where
-        ft.tags like any(
-            '%AWAITING_OFFBOARDING_PAYMENTS_CONFIRMATION%',
-            '%AWAITING_EMPLOYEE_NOTIFICATION%',
-            '%AWAITING_UNENROLLMENT_CONFIRMATION%',
-            '%AWAITING_TERMINATION_DOCS_CONFIRMATION%',
-            '%AWAITING_EMPLOYEE_SIGNATURE%')
+        ft.hrx_actionable_step like any(
+            'AWAITING_EX_REVIEW',
+            'AWAITING_EMPLOYEE_SIGNATURE',
+            'CONFIRMED_EMPLOYEE_SIGNED',
+            'AWAITING_CLIENT_EMPLOYEE_NOTIFICATION',
+            'AWAITING_TERMINATION_DOCS_CONFIRMATION',
+            'AWAITING_OFFBOARDING_PAYMENTS_CONFIRMATION',
+            'AWAITING_END_DETAILS_CONFIRMATION',
+            'AWAITING_UNENROLLMENT_CONFIRMATION'
+)
 
     union all
 
@@ -542,24 +543,24 @@ with all_events as (
         fc.organization_id as account_id,
         fc.client_profile_id as user_id,
         object_construct(
-            'Date Requested', ft.created_at,
-            'Desired End Date', ft.client_desired_end_date,
-            'Ending Type', ft.termination_type,
+            'Date Requested', ft.created_at::timestamp_tz,
+            'Desired End Date', ft.desired_end_date::timestamp_tz,
+            'Ending Type', iff(ft.type = 'TERMINATION', 'NORMAL', ft.type),
             'Country', fec.employment_country,
             'Employee Name', fec.employee_legal_name,
             'Employee Email', fec.employee_email
             ) as meta_data
     from
-        {{ ref('fact_eor_terminations') }} ft
+        {{ ref('eor_termination_flows') }} ft
         join {{ ref('fact_eor_contracts') }} fec
             on fec.eor_contract_id = ft.eor_contract_id
         join {{ ref('fact_contracts') }} fc
             on fc.contract_id = fec.contract_id
     where
-        ft.tags like any(
-            '%AWAITING_FEE_AND_ADJUSTMENT_CONFIRMATION%',
-            '%AWAITING_OFFCYCLE_CONFIRMATION%',
-            '%AWAITING_REFUND_AMOUNT_CONFIRMATION%')
+        ft.active_termination_step like any(
+            'Fee and adjustments step',
+            'Off cycle step',
+            'Deposit refund step')
 
     union all
 
