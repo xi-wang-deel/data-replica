@@ -3861,6 +3861,14 @@ view: tickets{
     description: "Tickets with a Internal Help tag for Enablement to follow up."
   }
 
+  dimension: incorrect_level_raise_reason{
+    group_label: "CX dimensions"
+    label: "Incorrect Level 1 Raise Reason"
+    type: string
+    sql: ${TABLE}.incorrect_level_raise_reason;;
+    description: "Tickets with a incorrect_level_raise tag for CX to follow up."
+  }
+
   dimension: was_incorrectly_escalated {
     group_label: "CX dimensions"
     type: yesno

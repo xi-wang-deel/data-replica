@@ -178,7 +178,7 @@ left join withdrawals_revenues as r
     on r.transaction_id = p.transaction_id
 left join cte_to_flag_deel_contractors as c
     on c.contractor_profile_id = w.withdrawer_profile_id
-where w.status not in ('cancelled', 'failed')
-    and p.status not in ('FAILED')
+--where w.status not in ('cancelled', 'failed')
+--    and p.status not in ('FAILED')
 
 
