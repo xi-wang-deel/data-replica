@@ -408,10 +408,11 @@ view: contractor_withdrawals_fintech_margin {
   }
 
   measure: fintech_margin_percent {
+    type:  number
     description: "total_fintech_margin_usd/total_fintech_revenue_usd"
     label: "Fintech margin percent"
     value_format_name: percent_2
-    sql: ${total_fintech_margin_usd}/${total_fintech_revenue_usd} ;;
+    sql: ${total_fintech_margin_usd}/NULLIF(${total_fintech_revenue_usd},0) ;;
   }
 
 
