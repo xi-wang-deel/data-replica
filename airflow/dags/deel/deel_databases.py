@@ -17,6 +17,7 @@ from snowflake_utils import check_snapshot_duplicates
 from deel.contract_data import insert_contract_data_changes
 from slack_utils import slack_alert, slack_miss_sla, send_slack, send_slack_message_api
 from dbt_log_parser import DBTLogParser
+from aws_utils import S3Interface
 
 
 default_args = {
@@ -39,6 +40,10 @@ def build_dbt_models(**context):
 
         logging.info(f"Manifest file path: {manifest_file_path}")
         logging.info(f"run_results file path: {run_results_file_path}")
+        logging.info("loading data to s3...")
+        s3 = S3Interface()
+        s3.write(file_path=manifest_file_path, key_folder="staging")
+        s3.write(file_path=run_results_file_path, key_folder="staging")
 
         parser = DBTLogParser(manifest_file_path, run_results_file_path, True)
         data = parser.dbt_log_parser()

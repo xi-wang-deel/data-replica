@@ -189,7 +189,9 @@ class DBTLogParser:
         # run_results.json actions
         rr_processor = RunResultsProcessor(self.run_results_file_path)
         rr_result = rr_processor.process_data()
-
+        # TODO: remove after test.
+        logging.info("rr_result: {}".format(rr_result.to_string()))
+        logging.info("manifest result: {}".format(manifest_result.to_string()))
         # join run result df and manifest df
         j = JoinDf(rr_result, manifest_result)
         final_df = j.join_dataframes()
