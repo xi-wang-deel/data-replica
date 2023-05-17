@@ -1,8 +1,9 @@
-import time
+# import time
 import logging
 from airflow import DAG
 from airflow.operators.python import PythonOperator
 from datetime import datetime
+from aws_utils import S3Interface
 
 
 def log_home():
@@ -10,21 +11,25 @@ def log_home():
     RUN_RESULTS_FILE_PATH = "/usr/local/airflow/dags/dbt/target/run_results.json"
     logging.info("MANIFEST " + MANIFEST_FILE_PATH)
     logging.info("RUN RESULTS " + RUN_RESULTS_FILE_PATH)
-    timestamp = int(time.time())
-    # get manifest data
-    with open(MANIFEST_FILE_PATH, "r") as f:
-        manifest_data = f.read()
-    with open(
-        f"/usr/local/airflow/dags/dbt/target/manifest_{timestamp}.json", "w"
-    ) as f:
-        f.write(manifest_data)
+    # timestamp = int(time.time())
+    s3 = S3Interface()
+    s3.write(MANIFEST_FILE_PATH, "staging")
+    s3.write(RUN_RESULTS_FILE_PATH, "staging")
 
-    with open(RUN_RESULTS_FILE_PATH, "r") as f:
-        run_results = f.read()
-    with open(
-        f"/usr/local/airflow/dags/dbt/target/run_results_{timestamp}.json", "w"
-    ) as f:
-        f.write(run_results)
+    # get manifest data
+    # with open(MANIFEST_FILE_PATH, "r") as f:
+    #     manifest_data = f.read()
+    # with open(
+    #     f"/usr/local/airflow/dags/dbt/target/manifest_{timestamp}.json", "w"
+    # ) as f:
+    #     f.write(manifest_data)
+    #
+    # with open(RUN_RESULTS_FILE_PATH, "r") as f:
+    #     run_results = f.read()
+    # with open(
+    #     f"/usr/local/airflow/dags/dbt/target/run_results_{timestamp}.json", "w"
+    # ) as f:
+    #     f.write(run_results)
 
 
 # Define the DAG
