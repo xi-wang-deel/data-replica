@@ -31,7 +31,9 @@ heap_touchpoints as (
         prospects.prospect_id,
         prospects.contact_id,
         'heap' as touchpoint_source,
-        null as campaign_type,
+        null as sf_campaign_id,
+        null as sf_campaign_name,
+        null as sf_campaign_type,
         heap_sessions.heap_session_time as touched_at
     from prospects
             join heap_sessions
@@ -44,7 +46,9 @@ campaign_touchpoints as (
         sf_touches.prospect_id,
         sf_touches.contact_id,
         'salesforce' as touchpoint_source,
-        sf_campaigns.campaign_type,
+        sf_campaigns.campaign_id as sf_campaign_id,
+        sf_campaigns.campaign_name as sf_campaign_name,
+        sf_campaigns.campaign_type as sf_campaign_type,
         sf_touches.created_at as touched_at
     from sf_touches
         join sf_campaigns

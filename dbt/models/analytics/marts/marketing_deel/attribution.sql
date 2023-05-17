@@ -29,13 +29,16 @@ select
     opportunities.opportunity_id,
     prospects.surrogate_campaign_id,
     prospects.heap_id,
+    prospects.sf_campaign_id,
 
     -- Sources
     prospects.lead_source,
+    prospects.lead_source_type,
     prospects.lead_source_details,
     prospects.touchpoint_source,
 
     -- Other touchpoint info
+    prospects.sf_campaign_name,
     prospects.touchpoint_category,
     prospects.days_since_last_touch,
 
@@ -50,6 +53,14 @@ select
         / opportunities_by_touchpoint.num_opportunities_divider as prospect_position_decay_multiplier,
     1.0 * prospects.even_touch_multiplier
         / opportunities_by_touchpoint.num_opportunities_divider as prospect_even_touch_multiplier,
+    1.0 * prospects.weighted_position_decay_first_last_boost_multiplier
+        / opportunities_by_touchpoint.num_opportunities_divider as prospect_weighted_position_decay_first_last_boost_multiplier,
+    1.0 * prospects.weighted_position_decay_sf_boost_multiplier
+        / opportunities_by_touchpoint.num_opportunities_divider as prospect_weighted_position_decay_sf_boost_multiplier,
+    1.0 * prospects.weighted_position_decay_first_boost_multiplier
+        / opportunities_by_touchpoint.num_opportunities_divider as prospect_weighted_position_decay_first_boost_multiplier,
+    1.0 * prospects.weighted_positional_sf_boost_multiplier
+        / opportunities_by_touchpoint.num_opportunities_divider as prospect_weighted_positional_sf_boost_multiplier,
     opportunities.first_touch_multiplier as opportunity_first_touch_multiplier,
     opportunities.last_touch_multiplier as opportunity_last_touch_multiplier,
     opportunities.fifty_fifty_multiplier as opportunity_fifty_fifty_multiplier,
