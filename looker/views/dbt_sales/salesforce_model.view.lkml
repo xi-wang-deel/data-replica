@@ -167,6 +167,12 @@ view: salesforce_model {
     sql: ${TABLE}."HAS_EVER_HR_PRODUCT" ;;
   }
 
+  dimension: has_mobility_product  {
+    type: string
+    group_label: "Opportunities"
+    sql: ${TABLE}."HAS_MOBILITY_PRODUCT" ;;
+  }
+
   dimension: lead_source {
     group_label: "Leads"
     type: string
@@ -791,6 +797,14 @@ view: salesforce_model {
     group_label: "Opportunities"
     type: sum
     sql: ${TABLE}."TOTAL_HR_MRR_EXPECTED" ;;
+    drill_fields: [account_name, lead_name, opportunity_name, stage_name]
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+  }
+
+   measure: total_mobility_mrr_expected  {
+    group_label: "Opportunities"
+    type: sum
+    sql: ${TABLE}."total_mobility_mrr_expected" ;;
     drill_fields: [account_name, lead_name, opportunity_name, stage_name]
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
   }

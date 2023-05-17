@@ -1,3 +1,5 @@
+-- salesforce_model.sql
+
 {{
   config(
     materialized = 'table',
@@ -14,7 +16,11 @@ with op_line_item as (
         sum(case
                 when product_code = 'DHR' then line_item_mrr_expected
             end) as hr_mrr_expected,
-        max(iff(product_code = 'DHR', 1, 0)) as has_ever_hr_product
+        max(iff(product_code = 'DHR', 1, 0)) as has_ever_hr_product,
+        max(iff(product_code in ('MOB-EOR', 'MOB-SA'), 1, 0)) as has_mobility_product,
+        sum(case
+                when product_code in ('MOB-EOR', 'MOB-SA') then line_item_mrr_expected
+            end) as mobility_mrr_expected
     from {{ ref('active_salesforce_opportunities_line_item') }}
     group by 1
 ),
@@ -163,8 +169,10 @@ select
     o.amount,
     oli.line_item_mrr_expected as total_sf_mrr_expected,
     oli.hr_mrr_expected as total_hr_mrr_expected,
+    oli.mobility_mrr_expected as total_mobility_mrr_expected,
     oli.opportunity_initial_mrr,
     oli.has_ever_hr_product,
+    oli.has_mobility_product,
     -- OPPORTUNITY TEAM MEMBER SECTION
     coalesce(otm.team_member_name, ppm.partnership_manager) as opportunity_partnership_manager,
     -- ACCOUNTS SECTION
