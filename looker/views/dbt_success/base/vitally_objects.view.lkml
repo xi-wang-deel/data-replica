@@ -274,6 +274,13 @@ view: vitally_objects {
     sql: ${TABLE}."LAST_CSM_MESSAGE_RECEIVED_AT" ;;
   }
 
+  dimension: onboarding_check_list_completed_at {
+    group_label: "Onboarding Dimensions"
+    description: "Datetime for when all steps on the platform onboarding checklist are completed."
+    type: date_time
+    sql: ${TABLE}."ONBOARDING_CHECK_LIST_COMPLETED_AT" ;;
+  }
+
   dimension: vitally_link {
     group_label: "Object Dimensions"
     label: "Object Link"
