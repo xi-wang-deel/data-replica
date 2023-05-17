@@ -271,7 +271,8 @@ view: fact_eor_compliance_documents {
 
     measure: pct_submitted_on_platform {
     type: number
-    sql: ${count_delivered_on_platform} / nullif(${count_delivered},0) ;;
+    value_format: "0.00\%"
+    sql: ${count_delivered_on_platform} * 100 / nullif(${count_delivered},0) ;;
     drill_fields: [details*]
   }
 }
