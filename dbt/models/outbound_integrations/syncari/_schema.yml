@@ -36,6 +36,10 @@ models:
         description: |
           {{ doc("revops_monthly_product_metrics__account_id") }}
 
+      - name: account_name
+        description: |
+          {{ doc("revops_monthly_product_metrics__account_name") }}
+
       - name: revenue_category
         description: |
           {{ doc("revops_monthly_product_metrics__revenue_category") }}

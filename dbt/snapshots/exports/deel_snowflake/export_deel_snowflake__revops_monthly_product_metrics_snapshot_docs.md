@@ -14,6 +14,10 @@ Organization ID coming from fact_organization_activity.
 Salesforce account_id from the organization.
 {% enddocs %}
 
+{% docs revops_monthly_product_metrics__account_name %}
+Salesforce account name from the organization.
+{% enddocs %}
+
 {% docs revops_monthly_product_metrics__revenue_category %}
 EOR, IC, Shield or Premium (more products will be added in the future).
 {% enddocs %}
