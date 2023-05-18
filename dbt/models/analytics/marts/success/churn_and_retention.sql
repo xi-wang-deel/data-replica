@@ -16,14 +16,14 @@ eor_terminations as (
     select
         c.contract_id,
         case
-            when et.termination_type = 'RESIGNATION' then 'eor resignation'
-            when et.termination_type = 'NORMAL' then 'eor termination'
+            when et.type = 'RESIGNATION' then 'eor resignation'
+            when et.type = 'TERMINATION' then 'eor termination'
         end as eor_termination_type
     from
         {{ ref('fact_contracts') }} c
         join {{ ref('fact_eor_contracts') }} ec
             on ec.contract_id = c.contract_id
-        join {{ ref('fact_eor_terminations') }} et
+        join {{ ref('eor_termination_flows') }} et
             on et.eor_contract_id = ec.eor_contract_id
                 and et.status = 'COMPLETED'
 ),

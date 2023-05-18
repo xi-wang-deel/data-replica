@@ -132,11 +132,11 @@ final as (
         case
             when level_2 = '1.1) No payment'
                 and to_char(term.end_date, 'YYYY-MM') in (to_char(fq.analysed_mth - interval '2 months', 'YYYY-MM'), to_char(fq.analysed_mth - interval '1 month', 'YYYY-MM'), to_char(fq.analysed_mth, 'YYYY-MM'))
-                and term.termination_type = 'RESIGNATION'
+                and term.type = 'RESIGNATION'
                 then '1.1.1) Resignation'
             when level_2 = '1.1) No payment'
                 and to_char(term.end_date, 'YYYY-MM') in (to_char(fq.analysed_mth - interval '2 months', 'YYYY-MM'), to_char(fq.analysed_mth - interval '1 month', 'YYYY-MM'), to_char(fq.analysed_mth, 'YYYY-MM'))
-                and term.termination_type = 'NORMAL'
+                and term.type = 'TERMINATION'
                 then '1.1.2) Termination'
             when level_2 = '1.1) No payment'
                 and to_char(fc.completed_at, 'YYYY-MM') in (to_char(fq.analysed_mth - interval '2 months', 'YYYY-MM'), to_char(fq.analysed_mth - interval '1 month', 'YYYY-MM'), to_char(fq.analysed_mth, 'YYYY-MM'))
@@ -167,7 +167,7 @@ final as (
             on fc.contract_id = fq.contract_id
         left join {{ ref('fact_eor_contracts') }} ec
             on ec.contract_id = fq.contract_id
-        left join {{ ref('fact_eor_terminations') }} term
+        left join {{ ref('eor_termination_flows') }} term
             on term.eor_contract_id = ec.eor_contract_id
                 and term.status != 'CANCELLED'
     where

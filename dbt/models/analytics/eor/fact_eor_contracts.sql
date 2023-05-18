@@ -372,13 +372,12 @@ has_eor_adjustments_needing_approval as (
 terminations as (
     select
         t.eor_contract_id,
-        t.client_desired_end_date as requested_termination_date,
+        t.desired_end_date as requested_termination_date,
         t.status as termination_status,
         t.created_at as termination_requested_at,
-        t.termination_type
-    from {{ ref('fact_eor_terminations') }} t
+        t.type as termination_type
+    from {{ ref('eor_termination_flows') }} t
     where t.status != 'CANCELLED'
-        and t.deleted_at is null
     qualify row_number() over(partition by t.eor_contract_id order by t.created_at desc) = 1
 ),
 
@@ -520,7 +519,7 @@ select
     t.requested_termination_date,
     t.termination_type,
     t.termination_status,
-    iff(t.termination_status in ('AWAITING_PROCESSING', 'AWAITING_TRIAGE', 'PROCESSING'), 1, 0) as is_termination_in_progress,
+    iff(t.termination_status in ('AWAITING_REFUND', 'AWAITING_TRIAGE', 'PROCESSING'), 1, 0) as is_termination_in_progress,
     iff(t.termination_status in ('COMPLETED'), 1, 0) as is_termination_completed,
     iff(t.termination_requested_at < end_of_probation_period, true, false) as has_termination_requested_during_probation_period,
     -- Fact custom fields

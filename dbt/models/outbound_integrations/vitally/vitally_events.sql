@@ -85,7 +85,7 @@ with all_events as (
         join {{ ref('dim_profile') }} cli
             on coalesce(fc.client_profile_id,fc.creator_profile_id) = cli.profile_id
             -- add coalesce here as some eor contracts are not signed during the request period
-    where 
+    where
         eor.quote_requested_at is not null
 
     union all

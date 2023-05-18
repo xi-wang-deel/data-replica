@@ -100,7 +100,7 @@ contracts as (
             -- TODO: join on active period for each SOW
         left join eor_contract_benefits ecb
             on ec.eor_contract_id = ecb.eor_contract_id
-        left join {{ ref('fact_eor_terminations') }} term
+        left join {{ ref('eor_termination_flows') }} term
             on ec.eor_contract_id = term.eor_contract_id
             and term.status != 'CANCELLED'
         left join conversion fx
@@ -148,7 +148,7 @@ hourly_report_monthly as (
         -- sum(case when hr.type in ('refund', 'deposit_refund') then coalesce(hr.total, 0) else 0 end) as total_refunds,
         -- Aggregations
         sum(case when hr.type in ('work', 'employer_cost', 'management_fee') then coalesce(hr.total, 0) else 0 end) as total_payin_recurr,
-        sum(case when hr.type not in ('work', 'employer_cost', 'management_fee') then coalesce(hr.total, 0) else 0 end) 
+        sum(case when hr.type not in ('work', 'employer_cost', 'management_fee') then coalesce(hr.total, 0) else 0 end)
             -- contract has these details so coalesce later
             - total_signing_bonus_with_employer_cost
             - total_severance
@@ -210,7 +210,7 @@ hourly_report_bimonthly as (
         -- sum(case when hr.type in ('refund', 'deposit_refund') then coalesce(hr.total, 0) else 0 end) as total_refunds,
         -- Aggregations
         sum(case when hr.type in ('work', 'employer_cost', 'management_fee') then coalesce(hr.total, 0) else 0 end) as total_payin_recurr,
-        sum(case when hr.type not in ('work', 'employer_cost', 'management_fee') then coalesce(hr.total, 0) else 0 end) 
+        sum(case when hr.type not in ('work', 'employer_cost', 'management_fee') then coalesce(hr.total, 0) else 0 end)
             -- contract has these details so coalesce later
             - total_signing_bonus_with_employer_cost
             - total_severance
@@ -314,7 +314,7 @@ payroll_base as ( -- get unique report by contract_oid and pay_cycle
         left join {{ ref('fact_contracts') }} c
             on prr.contract_oid = c.contract_oid
     where 
-        (pr.icp_id not in (6, 77) 
+        (pr.icp_id not in (6, 77)
             or pr.icp_id is null)
         and c.contract_type = 'eor'
     qualify row_number() over (partition by prr.contract_oid, prr.pay_cycle_start order by prr.created_at desc) = 1
