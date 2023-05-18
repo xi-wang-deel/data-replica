@@ -16,8 +16,10 @@ snapshots:
         description: |
           {{ doc("deel_public_trusted_devices__id") }}
         tests:
-          - unique
+          - unique:
+              where: "dbt_valid_to is null"
           - not_null
+
 
       - name: country
         description: |
