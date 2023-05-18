@@ -490,6 +490,8 @@ select
     ec.registered_by_icp,
     ec.registered_by_icp_at,
     ec.is_final_invoice_paid,
+    ec.was_migrated_to_gp,
+    ec.is_payroll_eligible,
     -- Custom fields
     ec.is_fully_countersigned,
     ec.created_date_category,

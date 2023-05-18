@@ -256,6 +256,8 @@ select
     ec.ending_final_payment_confirmed_at,
     ec.registered_by_icp,
     ec.registered_by_icp_at,
+    ec.was_migrated_to_gp,
+    ec.payroll_eligible as is_payroll_eligible,
     iff(efp.eor_contract_id is null, false, true) as is_final_invoice_paid,
     -- Custom fields
     iff(c.client_signed_at is not null

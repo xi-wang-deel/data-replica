@@ -108,7 +108,7 @@ snapshots:
         description: ""
 
       - name: payroll_eligible
-        description: ""
+        description: "Flag indicating if contract is eligible to the next payroll"
 
       - name: resignation_letteratt_achment
         description: ""
@@ -118,6 +118,9 @@ snapshots:
 
       - name: resignation_letter_signature
         description: ""
+
+      - name: was_migrated_to_gp
+        descriptio: "Flag indicating if EOR contracts was migrated to Global Payroll"
 
       - name: created_at
         description: ""

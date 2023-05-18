@@ -55,6 +55,7 @@ select
     proof_of_work_status,
     proof_of_work_expiration_date,
     data,
+    was_migrated_to_gp,
 
     --Health insurance enrollment dimensions
     healthallowance as health_allowance,
