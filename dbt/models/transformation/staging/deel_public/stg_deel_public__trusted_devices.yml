@@ -1,0 +1,88 @@
+version: 2
+
+snapshots:
+  - name: stg_deel_public_trusted_devices
+    description: |
+      Data Owner: Penko Atanaschev, Platform Data team
+      Slack Channel ID: C053J8H89K2
+
+      DEV Owner: Felipe Secato, Platform Engineering
+
+      This model collects all the data for the trusted_devices production table. 
+      In it we record all the trusted devices per user.
+
+    columns:
+      - name: trusted_device_id
+        description: |
+          {{ doc("deel_public_trusted_devices__id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: country
+        description: |
+          {{ doc("deel_public_trusted_devices__country") }}
+
+      - name: city
+        description: |
+          {{ doc("deel_public_trusted_devices__city") }}
+
+      - name: ip
+        description: |
+          {{ doc("deel_public_trusted_devices__ip") }}
+
+      - name: latitude
+        description: |
+          {{ doc("deel_public_trusted_devices__latitude") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_public_trusted_devices__created_at") }}
+
+      - name: type
+        description: |
+          {{ doc("deel_public_trusted_devices__type") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_public_trusted_devices__updated_at") }}
+
+      - name: logged_out_at
+        description: |
+          {{ doc("deel_public_trusted_devices__logged_out_at") }}
+
+      - name: user_id
+        description: |
+          {{ doc("deel_public_trusted_devices__user_id") }}
+
+      - name: browser
+        description: |
+          {{ doc("deel_public_trusted_devices__browser") }}
+
+      - name: fingerprint
+        description: |
+          {{ doc("deel_public_trusted_devices__fingerprint") }}
+
+      - name: trusted_at
+        description: |
+          {{ doc("deel_public_trusted_devices__trusted_at") }}
+
+      - name: device
+        description: |
+          {{ doc("deel_public_trusted_devices__device") }}
+
+      - name: user_agent
+        description: |
+          {{ doc("deel_public_trusted_devices__user_agent") }}
+
+      - name: longitude
+        description: |
+          {{ doc("deel_public_trusted_devices__longitude") }}
+
+      - name: _fivetran_deleted
+        description: |
+          {{ doc("deel_public_trusted_devices__fivetran_deleted") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("deel_public_trusted_devices__fivetran_synced") }}

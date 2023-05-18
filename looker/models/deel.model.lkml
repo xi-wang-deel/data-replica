@@ -1076,7 +1076,16 @@ explore: fact_dbt_model_executions {
 
 explore: dim_user {
   label: "Deel Users"
+
+  join: fact_trusted_devices {
+    from:  fact_trusted_devices
+    type:  left_outer
+    relationship: one_to_many
+    sql_on: ${fact_trusted_devices.user_id} = ${dim_user.user_id} ;;
+  }
 }
+
+
 
 # VALUE FORMATS
 

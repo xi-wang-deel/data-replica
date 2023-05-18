@@ -126,6 +126,7 @@ sources:
       - name: worker_document_files
       - name: files
       - name: worker_document_requirements
+      - name: trusted_devices
 
 
   - name: deel_admin
