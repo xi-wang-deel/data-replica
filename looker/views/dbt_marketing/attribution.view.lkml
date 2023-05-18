@@ -2,6 +2,11 @@ view: attribution {
   sql_table_name: "DBT_MARKETING"."ATTRIBUTION"
     ;;
 
+  dimension: lead_source_type {
+    type: string
+    sql: ${TABLE}."LEAD_SOURCE_TYPE" ;;
+  }
+
   dimension: lead_source {
     type: string
     sql: ${TABLE}."LEAD_SOURCE" ;;
