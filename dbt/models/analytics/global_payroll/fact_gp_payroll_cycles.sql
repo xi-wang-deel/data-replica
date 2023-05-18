@@ -49,14 +49,14 @@ final as (
             when gp_calendar.first_payroll_submitted_at is null
                 then
                     case
-                        when calendar_comparison.days_till_expected_payroll_approval = 0
+                        when calendar_comparison.days_till_expected_payroll_submission = 0
                             then 'due_today'
-                        when calendar_comparison.days_till_expected_payroll_approval < 0
+                        when calendar_comparison.days_till_expected_payroll_submission < 0
                             then 'overdue'
-                        when calendar_comparison.days_till_expected_payroll_approval > 0
+                        when calendar_comparison.days_till_expected_payroll_submission > 0
                             then 'due_later'
                     end
-        end as payroll_approval_status,
+        end as payroll_submission_status,
 
         case
             when calendar_comparison.payroll_approval_datediff = 0
@@ -70,14 +70,14 @@ final as (
             when gp_calendar.first_payroll_approved_at is null
                 then
                     case
-                        when calendar_comparison.days_till_expected_payroll_submission = 0
+                        when calendar_comparison.days_till_expected_payroll_approval = 0
                             then 'due_today'
-                        when calendar_comparison.days_till_expected_payroll_submission < 0
+                        when calendar_comparison.days_till_expected_payroll_approval < 0
                             then 'overdue'
-                        when calendar_comparison.days_till_expected_payroll_submission > 0
+                        when calendar_comparison.days_till_expected_payroll_approval > 0
                             then 'due_later'
                     end
-        end as payroll_submission_status,
+        end as payroll_approval_status,
 
         -- Numerics
         calendar_comparison.payroll_submission_datediff,
