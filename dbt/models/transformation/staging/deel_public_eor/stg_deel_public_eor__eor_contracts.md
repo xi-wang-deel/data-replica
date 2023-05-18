@@ -75,6 +75,10 @@ Months of salary held as deposit
 Does the employee have a work visa
 {% enddocs %}
 
+{% docs deel_public_eor_eor_contracts__was_migrated_to_gp %}
+Flag indicating if EOR contracts was migrated to Global Payroll
+{% enddocs %}
+
 {% docs deel_public_eor_eor_contracts__quote %}
 Name of quote pdf provided
 {% enddocs %}

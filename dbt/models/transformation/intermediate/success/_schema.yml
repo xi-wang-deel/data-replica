@@ -315,6 +315,10 @@ models:
         description: |
           {{ doc("int_churn_and_retention__is_contract_free") }}
 
+      - name: was_migrated_to_gp
+        description: | 
+          {{ doc("deel_public_eor_eor_contracts__was_migrated_to_gp") }}
+
       - name: is_discount_end
         description: |
           {{ doc("int_churn_and_retention__is_discount_end") }}

@@ -54,7 +54,8 @@ onboarding_assignments as ( -- Todo: remove this section once the sf historical 
 stg_deel_public_eor__eor_contracts as (
     select
         ec.contract_id,
-        ec.has_work_visa
+        ec.has_work_visa,
+        ec.was_migrated_to_gp
     from {{ ref('stg_deel_public_eor__eor_contracts') }} as ec
 ),
 
@@ -70,6 +71,7 @@ final as (
         c.contract_type_group,
         c.country as contract_country,
         cc.is_contract_free,
+        coalesce(ec.was_migrated_to_gp, false) as was_migrated_to_gp,
         cc.is_discount_end,
         cc.contract_first_month,
         cc.is_contract_first_month,

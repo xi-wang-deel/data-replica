@@ -37,6 +37,7 @@ with final as (
         country_data_version_id,
 
         has_work_visa,
+        was_migrated_to_gp,
         quote,
         quote_start_date,
         sign_fees,
@@ -78,4 +79,3 @@ with final as (
 
 select *
 from final
-
