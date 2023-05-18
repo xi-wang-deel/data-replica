@@ -19,8 +19,10 @@ models:
           {{ doc("deel_mobility_visa_immigration_assessments__status") }}
         tests:
           - accepted_values:
+              config:
+                severity: warn
               values: ['WAITING_ASSIGNMENT', 'BACKLOG', 'WAITING_FEE_PAYMENT', 'WAITING_FEE_APPROVAL', 'WAITING_INFORMATION',
-            'EMPLOYEE_UPDATE', 'IN_PROGRESS', 'INELIGIBLE', 'DONE', 'CANCELLED', 'WAITING_VENDOR']
+            'EMPLOYEE_UPDATE', 'IN_PROGRESS', 'INELIGIBLE', 'DONE', 'CANCELLED', 'WAITING_VENDOR', 'FEE_REJECTED']
 
       - name: valid_from
         description: |

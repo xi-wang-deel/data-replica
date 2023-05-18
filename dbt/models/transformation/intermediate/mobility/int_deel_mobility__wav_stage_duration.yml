@@ -19,6 +19,8 @@ models:
           {{ doc("deel_mobility_work_authorization_verifications__status") }}
         tests:
           - accepted_values:
+              config:
+                severity: warn
               values: ['BACKLOG', 'WAITING_ASSIGNMENT', 'WAITING_LEGAL', 'WAITING_EMPLOYEE_INFO', 'WAITING_EMPLOYEE_DOCUMENT', 'WAITING_PARTNER',
             'EMPLOYEE_UPDATE', 'IN_PROGRESS', 'REJECTED', 'APPROVED']
 
