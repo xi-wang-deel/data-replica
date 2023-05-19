@@ -1165,7 +1165,21 @@ view: fact_eor_contracts_base {
   dimension: is_final_invoice_paid {
     type:  yesno
     sql: ${TABLE}."IS_FINAL_INVOICE_PAID" ;;
+    group_label: "True/false flags"
   }
+
+  dimension: is_payroll_eligible {
+    type:  yesno
+    sql: ${TABLE}."IS_PAYROLL_ELIGIBLE" ;;
+    group_label: "True/false flags"
+  }
+
+  dimension: was_migrated_to_gp {
+    type:  yesno
+    sql: ${TABLE}."WAS_MIGRATED_TO_GP" ;;
+    group_label: "True/false flags"
+  }
+
 
 ########################
 # CUSTOM DIMENSIONS
