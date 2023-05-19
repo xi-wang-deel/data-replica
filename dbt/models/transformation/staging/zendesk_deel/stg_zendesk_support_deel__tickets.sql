@@ -65,6 +65,7 @@ select
     tic.custom_agent_empathy_score,
     tic.custom_domain,
     tic.custom_internal_help_reason,
+    tic.custom_why_sla_missed_ as custom_why_sla_missed,
 
     case
         when extract('minute', tic.created_at) >= 30 then time(date_trunc('hour', tic.created_at)) + interval '30 minute'
@@ -137,6 +138,7 @@ select
     tic.has_incidents,
     tic.is_public,
     tic.custom_jira_active_ as is_custom_jira_active_,
+    tic.custom_manager_involved as was_manager_involved,
 
     -- Dates
 

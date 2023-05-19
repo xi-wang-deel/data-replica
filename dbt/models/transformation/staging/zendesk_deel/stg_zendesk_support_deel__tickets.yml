@@ -272,3 +272,11 @@ models:
       - name: custom_agent_empathy_score
         description: |
           {{ doc("zendesk_support_deel_tickets__custom_agent_empathy_score") }}
+
+      - name: custom_manager_involved
+        description: |
+          {{ doc("zendesk_support_deel_tickets__custom_manager_involved") }}
+
+      - name: custom_why_sla_missed_
+        description: |
+          {{ doc("zendesk_support_deel_tickets__custom_why_sla_missed_") }}

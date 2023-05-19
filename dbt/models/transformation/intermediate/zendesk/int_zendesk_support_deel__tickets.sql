@@ -195,6 +195,16 @@ last_ever_group as (
     qualify row_number() over(partition by t.ticket_id order by t.updated desc) = 1
 ),
 
+hrx_form_sla_breached_explain_what_happened as (
+     select
+        t.ticket_id,
+        t.value as hrx_form_sla_breached_explain_what_happened
+    from
+        zd_tickets_field_history as t
+    where t.field_name = '15434374746641'
+    qualify row_number() over(partition by t.ticket_id order by t.updated desc) = 1
+),
+
 ticket_form as (
     select
         tf.form_id,
@@ -357,6 +367,8 @@ select
     t.custom_agent_empathy_score,
     t.core_ops_program,
     t.custom_timezone,
+    t.was_manager_involved,
+    t.custom_why_sla_missed,
 
     substring(t.description, position('Amount: **', t.description) + 10, position('USD', t.description) + -11) as advance_amount,
     substring(t.description, position('Contract ID', t.description) + 15, 7) as quote_contract_id,
@@ -522,6 +534,7 @@ select
     feg.first_group_ever,
     seg.second_group_ever,
     leg.last_group_ever,
+    ewh.hrx_form_sla_breached_explain_what_happened,
 
     fet.first_escalated_at,
 
@@ -579,6 +592,8 @@ left join first_ever_assignee as fea
     on fea.ticket_id = t.ticket_id
 left join first_ever_solver as fes
     on fes.ticket_id = t.ticket_id
+left join hrx_form_sla_breached_explain_what_happened as ewh
+    on ewh.ticket_id = t.ticket_id
 
 
 

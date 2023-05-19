@@ -3654,6 +3654,30 @@ view: tickets{
     description: "Flag - is aged or expired - created over 14 days ago."
   }
 
+  dimension: hrx_form_was_manager_involved {
+    type: yesno
+    group_label: "HRX dimensions"
+    label: "HRX Form - Manager Involved?"
+    sql: ${TABLE}.was_manager_involved ;;
+    description: "Flag if manager was involved."
+  }
+
+  dimension: hrx_form_custom_why_sla_missed {
+    type: string
+    group_label: "HRX dimensions"
+    label: "HRX Form - Why was SLA breached?"
+    sql: ${TABLE}.custom_why_sla_missed ;;
+    description: "Dropdown indicating reason for breach."
+  }
+
+  dimension: hrx_form_sla_breached_explain_what_happened {
+    type: string
+    group_label: "HRX dimensions"
+    label: "HRX Form - Briefly explain what happened"
+    sql: ${TABLE}.hrx_form_sla_breached_explain_what_happened ;;
+    description: "Freetext to explain what happened."
+  }
+
 
 
   ############################### CX Reporting Filters for Specific Dashes #######################################################

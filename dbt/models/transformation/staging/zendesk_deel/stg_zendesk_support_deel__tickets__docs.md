@@ -299,3 +299,11 @@ CSAT internal score
 {% docs zendesk_support_deel_tickets__custom_agent_empathy_score %} 
 CSAT empathy score
 {% enddocs %}
+
+{% docs zendesk_support_deel_tickets__custom_manager_involved %} 
+HRX Form to flag if Manager was Involved
+{% enddocs %}
+
+{% docs zendesk_support_deel_tickets__custom_why_sla_missed_ %} 
+HRX Form to select dropdown to indicate reason why sla was missed
+{% enddocs %}
