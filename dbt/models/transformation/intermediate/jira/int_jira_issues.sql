@@ -2289,11 +2289,11 @@ rr_risk_manager_name as (
 rr_team as (
     select
         ifh.issue_id,
-        u.user_name as rr_team
+        fo.field_option_name as rr_team
     from
         active_issue_field_history as ifh
-        left join jira_user as u
-            on ifh.value::string = u.id::string
+        left join field_option as fo
+            on fo.id = ifh.value
     where
         ifh.field_id = 'customfield_12655'
         and ifh.value is not null
