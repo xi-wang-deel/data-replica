@@ -295,6 +295,9 @@ models:
         description: |
           {{ doc("int_churn_and_retention__contract_id") }}
 
+      - name: contract_oid
+        description: 'Contract OID from Deel platform.'
+
       - name: contract_activity_type
         description: |
           {{ doc("int_churn_and_retention__contract_activity_type") }}

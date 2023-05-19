@@ -63,6 +63,7 @@ final as (
     select
         cc.analysed_month,
         cc.contract_id,
+        c.contract_oid,
         cc.contract_activity_type,
         cc.is_contract_churn_final,
         cc.organization_activity_type,
