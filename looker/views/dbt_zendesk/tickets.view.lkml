@@ -3662,11 +3662,11 @@ view: tickets{
     description: "Flag if manager was involved."
   }
 
-  dimension: hrx_form_custom_why_sla_missed {
+  dimension: hrx_form_why_was_sla_breached {
     type: string
     group_label: "HRX dimensions"
     label: "HRX Form - Why was SLA breached?"
-    sql: ${TABLE}.custom_why_sla_missed ;;
+    sql: ${TABLE}.hrx_form_why_was_sla_breached ;;
     description: "Dropdown indicating reason for breach."
   }
 

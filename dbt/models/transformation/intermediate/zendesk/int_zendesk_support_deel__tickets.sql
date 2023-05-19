@@ -205,6 +205,16 @@ hrx_form_sla_breached_explain_what_happened as (
     qualify row_number() over(partition by t.ticket_id order by t.updated desc) = 1
 ),
 
+hrx_form_why_was_sla_breached as (
+     select
+        t.ticket_id,
+        t.value as hrx_form_why_was_sla_breached
+    from
+        zd_tickets_field_history as t
+    where t.field_name = '15238652109841'
+    qualify row_number() over(partition by t.ticket_id order by t.updated desc) = 1
+),
+
 ticket_form as (
     select
         tf.form_id,
@@ -535,6 +545,7 @@ select
     seg.second_group_ever,
     leg.last_group_ever,
     ewh.hrx_form_sla_breached_explain_what_happened,
+    wwb.hrx_form_why_was_sla_breached,
 
     fet.first_escalated_at,
 
@@ -594,6 +605,10 @@ left join first_ever_solver as fes
     on fes.ticket_id = t.ticket_id
 left join hrx_form_sla_breached_explain_what_happened as ewh
     on ewh.ticket_id = t.ticket_id
+left join hrx_form_why_was_sla_breached as wwb
+    on wwb.ticket_id = t.ticket_id
+
+
 
 
 

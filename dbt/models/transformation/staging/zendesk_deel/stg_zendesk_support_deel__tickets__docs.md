@@ -305,5 +305,5 @@ HRX Form to flag if Manager was Involved
 {% enddocs %}
 
 {% docs zendesk_support_deel_tickets__custom_why_sla_missed_ %} 
-HRX Form to select dropdown to indicate reason why sla was missed
+Indicate reason why sla was missed
 {% enddocs %}

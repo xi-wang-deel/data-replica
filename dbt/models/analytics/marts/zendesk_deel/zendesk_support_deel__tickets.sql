@@ -226,6 +226,7 @@ select
     t.first_solver_name,
     t.custom_why_sla_missed,
     t.hrx_form_sla_breached_explain_what_happened,
+    t.hrx_form_why_was_sla_breached,
     dar.deel_advance_decision,
     dar.poa_decision,
     dar.eor_quote_decision,
