@@ -38,6 +38,34 @@ def build_dbt_models(**context):
         manifest_file_path = f"{dbt_home}/target/manifest.json"
         run_results_file_path = f"{dbt_home}/target/run_results.json"
 
+        # TODO: Remove after debug
+        manifest_file_stat = os.stat(manifest_file_path)
+        run_result_file_stat = os.stat(run_results_file_path)
+        # print(manifest_file_stat)
+        logging.info(
+            "Manifest file Created at: "
+            + datetime.fromtimestamp(manifest_file_stat.st_ctime).strftime(
+                "%Y-%m-%d %H:%M:%S"
+            )
+        )
+        logging.info(
+            "Manifest file updated at: "
+            + datetime.fromtimestamp(manifest_file_stat.st_mtime).strftime(
+                "%Y-%m-%d %H:%M:%S"
+            )
+        )
+        logging.info(
+            "run results file Created at: "
+            + datetime.fromtimestamp(run_result_file_stat.st_ctime).strftime(
+                "%Y-%m-%d %H:%M:%S"
+            )
+        )
+        logging.info(
+            "Run results file updated at: "
+            + datetime.fromtimestamp(run_result_file_stat.st_mtime).strftime(
+                "%Y-%m-%d %H:%M:%S"
+            )
+        )
         logging.info(f"Manifest file path: {manifest_file_path}")
         logging.info(f"run_results file path: {run_results_file_path}")
         logging.info("loading data to s3...")
@@ -76,7 +104,7 @@ def build_dbt_models(**context):
             elif log_level == "warning":
                 logging.warning(log_line)
 
-    command = f"dbt --use-experimental-parser --no-write-json build -s tag:hourly {DBT_CONFIG}"
+    command = f"dbt --debug --use-experimental-parser --no-write-json build -s tag:hourly {DBT_CONFIG}"
     returncode, output = exe_cmd(command)
     parse_log_and_notify()
     if returncode == 0:
