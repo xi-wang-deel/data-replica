@@ -37,7 +37,8 @@ hours_to_complete_final as (
 
 final as (
     select
-        va.id,
+        {{ dbt_utils.surrogate_key(['va.id', 'stg_c.contract_id']) }} as unique_key,
+        va.id as visa_application_id,
         va.applicant_id,
         bec.eor_contract_id,
         stg_c.contract_id,

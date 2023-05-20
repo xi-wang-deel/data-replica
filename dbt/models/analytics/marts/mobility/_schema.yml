@@ -220,9 +220,8 @@ models:
       This model is for storing enriched Mobility Visa application information from the Mobility product database.
 
     columns:
-      - name: id
-        description: |
-          {{ doc("deel_mobility_visa_applications__id") }}
+      - name: unique_key
+        description: "Unique key for each row in model, a surrogate key of va id and contract id"
         tests:
           - unique
           - not_null
