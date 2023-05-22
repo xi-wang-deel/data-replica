@@ -9,7 +9,7 @@
 with final as (
     select
         --ids
-        id,
+        id as visa_wait_list_request_id,
         profile_id,
 
         --strings

@@ -10,7 +10,7 @@ models:
       Table storing data of Deel Mobility visa wait list data
 
     columns:
-      - name: id
+      - name: visa_wait_list_request_id
         description: |
           {{ doc("deel_mobility_visa_wait_list_requests__id") }}
         tests:
