@@ -27,10 +27,9 @@ view: attribution {
     sql: ${TABLE}."TOUCHPOINT_CATEGORY" ;;
   }
 
-  dimension: opportunity_even_touch_multiplier {
-    hidden: yes
-    type: number
-    sql: ${TABLE}."OPPORTUNITY_EVEN_TOUCH_MULTIPLIER" ;;
+  dimension: sf_campaign_name {
+    type: string
+    sql: ${TABLE}."SF_CAMPAIGN_NAME" ;;
   }
 
   dimension: opportunity_fifty_fifty_multiplier {
@@ -39,28 +38,10 @@ view: attribution {
     sql: ${TABLE}."OPPORTUNITY_FIFTY_FIFTY_MULTIPLIER" ;;
   }
 
-  dimension: opportunity_first_touch_multiplier {
+  dimension: opportunity_weighted_position_decay_multiplier {
     hidden: yes
     type: number
-    sql: ${TABLE}."OPPORTUNITY_FIRST_TOUCH_MULTIPLIER" ;;
-  }
-
-  dimension: opportunity_last_touch_multiplier {
-    hidden: yes
-    type: number
-    sql: ${TABLE}."OPPORTUNITY_LAST_TOUCH_MULTIPLIER" ;;
-  }
-
-  dimension: opportunity_position_decay_multiplier {
-    hidden: yes
-    type: number
-    sql: ${TABLE}."OPPORTUNITY_POSITION_DECAY_MULTIPLIER" ;;
-  }
-
-  dimension: prospect_even_touch_multiplier {
-    hidden: yes
-    type: number
-    sql: ${TABLE}."PROSPECT_EVEN_TOUCH_MULTIPLIER" ;;
+    sql: ${TABLE}."OPPORTUNITY_WEIGHTED_POSITION_DECAY_MULTIPLIER" ;;
   }
 
   dimension: prospect_fifty_fifty_multiplier {
@@ -69,22 +50,10 @@ view: attribution {
     sql: ${TABLE}."PROSPECT_FIFTY_FIFTY_MULTIPLIER" ;;
   }
 
-  dimension: prospect_first_touch_multiplier {
+  dimension: prospect_weighted_position_decay_multiplier {
     hidden: yes
     type: number
-    sql: ${TABLE}."PROSPECT_FIRST_TOUCH_MULTIPLIER" ;;
-  }
-
-  dimension: prospect_last_touch_multiplier {
-    hidden: yes
-    type: number
-    sql: ${TABLE}."PROSPECT_LAST_TOUCH_MULTIPLIER" ;;
-  }
-
-  dimension: prospect_position_decay_multiplier {
-    hidden: yes
-    type: number
-    sql: ${TABLE}."PROSPECT_POSITION_DECAY_MULTIPLIER" ;;
+    sql: ${TABLE}."PROSPECT_WEIGHTED_POSITION_DECAY_MULTIPLIER" ;;
   }
 
   dimension: mtd_prospect_flag  {
@@ -143,6 +112,12 @@ view: attribution {
     group_label: "IDs"
     type: string
     sql: ${TABLE}."SURROGATE_CAMPAIGN_ID" ;;
+  }
+
+  dimension: sf_campaign_id {
+    group_label: "IDs"
+    type: string
+    sql: ${TABLE}."SF_CAMPAIGN_ID" ;;
   }
 
   dimension: prospect_id {
@@ -264,11 +239,8 @@ view: attribution {
 
   parameter: attribution_model {
     type: string
-    allowed_value: {value: "First Touch"}
-    allowed_value: {value: "Last Touch"}
-    allowed_value: {value: "Even Touch"}
     allowed_value: {value: "50-50"}
-    allowed_value: {value: "Position Decay"}
+    allowed_value: {value: "Weighted Position Decay"}
   }
 
   parameter: metric_aggregation_level {
@@ -301,27 +273,23 @@ view: attribution {
   dimension: prospect_attribution_model {
     hidden: yes
     type: number
-    sql: case when {% parameter attribution_model %} = 'First Touch' then ${prospect_first_touch_multiplier}
-      when {% parameter attribution_model %} = 'Last Touch' then ${prospect_last_touch_multiplier}
-      when {% parameter attribution_model %} = 'Even Touch' then ${prospect_even_touch_multiplier}
-      when {% parameter attribution_model %} = '50-50' then ${prospect_fifty_fifty_multiplier}
-      when {% parameter attribution_model %} = 'Position Decay' then ${prospect_position_decay_multiplier}
-      when {% parameter attribution_model %} = 'No Breakdown' then null
-      end
-    ;;
+    sql:
+    {% if attribution_model._parameter_value == '50-50' %}
+    ${prospect_fifty_fifty_multiplier}
+    {% else %}
+    ${prospect_weighted_position_decay_multiplier}
+    {% endif %};;
   }
 
   dimension: opportunity_attribution_model {
     hidden: yes
     type: number
-    sql: case when {% parameter attribution_model %} = 'First Touch' then ${opportunity_first_touch_multiplier}
-      when {% parameter attribution_model %} = 'Last Touch' then ${opportunity_last_touch_multiplier}
-      when {% parameter attribution_model %} = 'Even Touch' then ${opportunity_even_touch_multiplier}
-      when {% parameter attribution_model %} = '50-50' then ${opportunity_fifty_fifty_multiplier}
-      when {% parameter attribution_model %} = 'Position Decay' then ${opportunity_position_decay_multiplier}
-      when {% parameter attribution_model %} = 'No Breakdown' then null
-      end
-    ;;
+    sql:
+    {% if attribution_model._parameter_value == '50-50' %}
+    ${opportunity_fifty_fifty_multiplier}
+    {% else %}
+    ${prospect_weighted_position_decay_multiplier}
+    {% endif %};;
   }
 
   dimension: d_propect_created_date {
