@@ -1,8 +1,7 @@
 {{
   config(
     materialized = 'table'
---     transient = False,
---     unique_key = 'result_id'
+
   )
 }}
 
