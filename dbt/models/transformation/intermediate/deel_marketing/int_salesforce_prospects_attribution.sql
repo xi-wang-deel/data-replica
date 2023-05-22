@@ -83,63 +83,25 @@ with_categories as (
     from with_rank
 ),
 
+with_first_touch_boost as (
+    select
+        *,
+        sum(event_rank_asc) over (partition by prospect_id) as total_rank,
+        case when event_rank_asc = 1 then 2
+            else event_rank_asc
+        end as unweighted_position_decay
+    from with_categories
+),
+
 with_attribution as (
     select
         *,
-        iff(event_rank_asc = 1, 1.0, 0.0) as first_touch_multiplier,
-        iff(event_rank_desc = 1, 1.0, 0.0) as last_touch_multiplier,
         case when num_touches = 1 then 1.0
             when event_rank_asc = 1 or event_rank_desc = 1 then 0.5
             else 0.0
         end as fifty_fifty_multiplier,
-        1.0 * event_rank_asc / sum(event_rank_asc) over (partition by prospect_id) as position_decay_multiplier,
-        1.0 / nullif(num_touches, 0) as even_touch_multiplier,
-        case when num_touches = 1 then 1.0
-            when num_touches = 2 then 0.5
-            when event_rank_asc = 1 or event_rank_desc = 1 then 0.4
-            else 0.2 / (num_touches - 2)
-        end as positional_multiplier
-    from with_categories
-),
-
-with_attribution_unweighted_extras as (
-    select
-        *,
-        case when event_rank_asc = 1 or event_rank_desc = 1
-            then position_decay_multiplier * 1.2
-            else position_decay_multiplier
-        end as unweighted_position_decay_first_last_boost_multiplier,
-        case when touchpoint_source = 'salesforce'
-            then position_decay_multiplier * 1.2
-            else position_decay_multiplier
-        end as unweighted_position_decay_sf_boost_multiplier,
-        case when event_rank_asc = 1
-            then position_decay_multiplier * 1.5
-            else position_decay_multiplier
-        end as unweighted_position_decay_first_boost_multiplier,
-        case when touchpoint_source = 'salesforce'
-            then positional_multiplier * 1.2
-            else positional_multiplier
-        end as unweighted_positional_sf_boost_multiplier
-    from with_attribution
-),
-
-with_attribution_weighted_extras as (
-    select
-        *,
-        unweighted_position_decay_first_last_boost_multiplier
-            / sum(unweighted_position_decay_first_last_boost_multiplier)
-            over (partition by prospect_id) as weighted_position_decay_first_last_boost_multiplier,
-        unweighted_position_decay_sf_boost_multiplier
-            / sum(unweighted_position_decay_sf_boost_multiplier)
-            over (partition by prospect_id) as weighted_position_decay_sf_boost_multiplier,
-        unweighted_position_decay_first_boost_multiplier
-            / sum(unweighted_position_decay_first_boost_multiplier)
-            over (partition by prospect_id) as weighted_position_decay_first_boost_multiplier,
-        unweighted_positional_sf_boost_multiplier
-            / sum(unweighted_positional_sf_boost_multiplier)
-            over (partition by prospect_id) as weighted_positional_sf_boost_multiplier
-    from with_attribution_unweighted_extras
+        1.0 * unweighted_position_decay / (total_rank + 1) as weighted_position_decay_multiplier
+    from with_first_touch_boost
 )
 
 select
@@ -162,15 +124,8 @@ select
     days_since_last_touch,
 
     -- Attribution multipliers
-    first_touch_multiplier,
-    last_touch_multiplier,
     fifty_fifty_multiplier,
-    position_decay_multiplier,
-    even_touch_multiplier,
-    weighted_position_decay_first_last_boost_multiplier,
-    weighted_position_decay_sf_boost_multiplier,
-    weighted_position_decay_first_boost_multiplier,
-    weighted_positional_sf_boost_multiplier,
+    weighted_position_decay_multiplier,
 
     -- Conversions
     marketing_qualified,
@@ -184,4 +139,4 @@ select
     sales_working_at,
     first_demo_date
 
-from with_attribution_weighted_extras
+from with_attribution

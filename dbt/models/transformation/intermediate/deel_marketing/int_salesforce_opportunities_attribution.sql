@@ -71,18 +71,25 @@ with_rank as (
     from touchpoints_opportunities
 ),
 
+with_first_touch_boost as (
+    select
+        *,
+        sum(event_rank_asc) over (partition by opportunity_id) as total_rank,
+        case when event_rank_asc = 1 then 2
+            else event_rank_asc
+        end as unweighted_position_decay
+    from with_rank
+),
+
 with_attribution as (
     select
         *,
-        iff(event_rank_asc = 1, 1.0, 0.0) as first_touch_multiplier,
-        iff(event_rank_desc = 1, 1.0, 0.0) as last_touch_multiplier,
         case when num_touches = 1 then 1.0
             when event_rank_asc = 1 or event_rank_desc = 1 then 0.5
             else 0.0
         end as fifty_fifty_multiplier,
-        1.0 * event_rank_asc / sum(event_rank_asc) over (partition by opportunity_id) as position_decay_multiplier,
-        1.0 / nullif(num_touches, 0) as even_touch_multiplier
-    from with_rank
+        1.0 * unweighted_position_decay / (total_rank + 1) as weighted_position_decay_multiplier
+    from with_first_touch_boost
 )
 
 select
@@ -91,11 +98,8 @@ select
     opportunity_id,
 
     -- Attribution multipliers
-    first_touch_multiplier,
-    last_touch_multiplier,
     fifty_fifty_multiplier,
-    position_decay_multiplier,
-    even_touch_multiplier,
+    weighted_position_decay_multiplier,
 
     -- Conversions
     sales_qualified,
