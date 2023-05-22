@@ -1516,6 +1516,7 @@ view: +churn_and_retention {
     fields: [
       customer_success_manager.user_name,
       contract_id,
+      contract_oid,
       organization_id,
       dim_organization.company_name,
       count_distinct_months,
@@ -1533,6 +1534,7 @@ view: +churn_and_retention {
     fields: [
       customer_success_manager.user_name,
       contract_id,
+      contract_oid,
       contract_type_group,
       organization_id,
       dim_organization.company_name,

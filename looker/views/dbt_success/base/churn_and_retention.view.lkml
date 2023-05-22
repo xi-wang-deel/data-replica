@@ -94,6 +94,12 @@ view: churn_and_retention {
     sql: ${TABLE}."CONTRACT_ID" ;;
   }
 
+  dimension: contract_oid {
+    group_label: "Contract Dimensions"
+    type: string
+    sql: ${TABLE}."CONTRACT_OID" ;;
+  }
+
   dimension: contract_status {
     group_label: "Contract Dimensions"
     description: "Current status of contract."
