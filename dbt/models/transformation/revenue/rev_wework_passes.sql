@@ -42,7 +42,7 @@ wework_fees as (
             join {{ date_snapshot('contract_snapshot', 'contract_id') }} c
                 on ww.contract_id = c.contract_id
 
-            join {{ date_snapshot('servicereports_snapshot', 'servicereports_id') }} sr
+            join {{ ref('stg_deel_public__service_reports') }} sr
                 on ww.id = sr.wework_access_id
 
             join {{ date_snapshot('hourly_report_snapshot', 'hourly_report_id') }} hr

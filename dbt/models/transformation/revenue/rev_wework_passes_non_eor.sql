@@ -45,7 +45,7 @@ wework_fees_non_eor as (
                 -- cleaning old mismatched contracts
                 and c.contract_id != 530584
 
-            join {{ date_snapshot('servicereports_snapshot', 'servicereports_id') }} sr
+            join {{ ref('stg_deel_public__service_reports') }} sr
                 on ww.id = sr.wework_access_id
                 -- filtering for wework
                 and sr.type = 'wework_access'

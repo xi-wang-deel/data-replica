@@ -1,0 +1,44 @@
+{{
+  config(
+    materialized = 'view',
+    schema = 'deel_public',
+    tags = ['hourly']
+  )
+}}
+
+select
+
+    -- IDs
+    id as servicereports_id,
+    profileid as profile_id,
+    periodid as period_id,
+    equipmentid as equipment_id,
+    contractid as contract_id,
+    organizationid as organization_id,
+    invoiceid as invoice_id,
+    teamid as team_id,
+    dpaagreementid as dpa_agreement_id,
+    guaranteeid as guarantee_id,
+    hofy_equipment_id,
+    wework_access_id,
+    hris_monthly_snapshot_id,
+    public_id,
+
+    -- Strings
+    description,
+    type,
+    status,
+
+    -- Numerics
+    amount,
+    count,
+
+    -- Timestamps
+    createdat as created_at,
+    deletedat as deleted_at
+
+    -- Semi-structured data
+
+from {{ active_snapshot('deel_public__service_reports_snapshot') }}
+
+

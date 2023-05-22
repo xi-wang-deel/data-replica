@@ -12,7 +12,8 @@
 
 
 select
-    {{ dbt_utils.star(source('deel_public', 'servicereports')) }}
+    {{ dbt_utils.star(source('deel_public', 'servicereports')) }},
+    null as deleted_at
 from
     {{ source('deel_public', 'servicereports') }}
 
