@@ -189,6 +189,10 @@ models:
         description: |
           {{ doc("shield_deposit_refund_amount") }}
 
+      - name: shield_deposit_refund_paid_at
+        description: |
+          {{ doc("shield_deposit_refund_paid_at") }}
+
       - name: severance_deposit_amount_usd
         description: |
           {{ doc("severance_deposit_amount_usd") }}

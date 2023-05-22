@@ -774,6 +774,10 @@ Amount in USD of shield deposit refund paid.
 Amount in local currency of shield deposit refund paid.
 {% enddocs %}
 
+{% docs shield_deposit_refund_paid_at %}
+Date when shield deposit invoice record was set to 'refunded'.
+{% enddocs %}
+
 {% docs severance_deposit_amount_usd %}
 Amount in USD of severance deposit paid.
 {% enddocs %}

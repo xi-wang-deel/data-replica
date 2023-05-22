@@ -281,6 +281,20 @@ view: master_eor_deposits {
     sql: ${TABLE}."SHIELD_DEPOSIT_REFUND_CURRENCY" ;;
   }
 
+  dimension_group: shield_deposit_refund_paid {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."SHIELD_DEPOSIT_REFUND_PAID_AT" ;;
+  }
+
   dimension: standard_deposit_amount {
     type: number
     sql: ${TABLE}."STANDARD_DEPOSIT_AMOUNT" ;;

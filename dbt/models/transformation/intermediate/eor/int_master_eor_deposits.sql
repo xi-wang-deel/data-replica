@@ -189,7 +189,8 @@ shield_deposit_refunds as (
         min(child_invoices.currency) as shield_deposit_refund_currency,
         sum(child_invoices.amount_usd) * -1 as shield_deposit_refund_amount_usd,
         sum(child_invoices.amount) * -1 as shield_deposit_refund_amount,
-        count(child_invoices.invoice_id) as count_shield_deposit_refund_invoices_paid
+        count(child_invoices.invoice_id) as count_shield_deposit_refund_invoices_paid,
+        min(child_invoices.updated_at) as shield_deposit_refund_paid_at -- this dimension is based on updated_at and we just assume that full amount was refunded on the date when invoice status changed to 'refunded'. May be not 100% accurate
 
     from {{ ref('base_invoices') }} as child_invoices
     join {{ ref('base_invoices') }} as parent_invoices on child_invoices.parent_invoice_id = parent_invoices.invoice_id
@@ -276,6 +277,7 @@ shield_deposit_refunds as (
         shdr.shield_deposit_refund_currency,
         shdr.shield_deposit_refund_amount_usd,
         shdr.shield_deposit_refund_amount,
+        shdr.shield_deposit_refund_paid_at,
 
         -- Net position
         coalesce(sd.standard_deposit_amount_usd, 0)

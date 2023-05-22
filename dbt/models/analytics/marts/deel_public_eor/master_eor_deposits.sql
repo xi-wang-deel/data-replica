@@ -68,6 +68,7 @@
         shield_deposit_refund_currency,
         shield_deposit_refund_amount_usd,
         shield_deposit_refund_amount,
+        shield_deposit_refund_paid_at,
 
         -- Net position
         standard_deposit_net_position_amount_usd,
