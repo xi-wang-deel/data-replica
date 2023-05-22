@@ -12,9 +12,9 @@ view: fact_csat_ratings {
     sql: ${TABLE}."CATEGORY" ;;
   }
 
-  dimension: contract_iod {
+  dimension: contract_oid {
     type: string
-    sql: ${TABLE}."CONTRACT_IOD" ;;
+    sql: ${TABLE}."CONTRACT_OID" ;;
   }
 
   dimension_group: created {
@@ -116,6 +116,6 @@ view: fact_csat_ratings {
   }
 
   set: rating_details {
-    fields: [review_id, product, contract_iod, team_name, profile_id, rating, action, category, message, created_date]
+    fields: [review_id, product, contract_oid, team_name, profile_id, rating, action, category, message, created_date]
   }
 }
