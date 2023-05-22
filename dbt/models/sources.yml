@@ -354,6 +354,7 @@ sources:
       - name: pit_operational_tracking
       - name: qa_and_automation_kpis
       - name: revops_new_logo_targets
+      - name: master_country_teams
 
   - name: dbt_artifacts
     database: RAW
