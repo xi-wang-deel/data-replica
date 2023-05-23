@@ -32,18 +32,6 @@ view: attribution {
     sql: ${TABLE}."SF_CAMPAIGN_NAME" ;;
   }
 
-  dimension: opportunity_fifty_fifty_multiplier {
-    hidden: yes
-    type: number
-    sql: ${TABLE}."OPPORTUNITY_FIFTY_FIFTY_MULTIPLIER" ;;
-  }
-
-  dimension: opportunity_weighted_position_decay_multiplier {
-    hidden: yes
-    type: number
-    sql: ${TABLE}."OPPORTUNITY_WEIGHTED_POSITION_DECAY_MULTIPLIER" ;;
-  }
-
   dimension: prospect_fifty_fifty_multiplier {
     hidden: yes
     type: number
@@ -54,6 +42,18 @@ view: attribution {
     hidden: yes
     type: number
     sql: ${TABLE}."PROSPECT_WEIGHTED_POSITION_DECAY_MULTIPLIER" ;;
+  }
+
+  dimension: opportunity_fifty_fifty_multiplier {
+    hidden: yes
+    type: number
+    sql: ${TABLE}."OPPORTUNITY_FIFTY_FIFTY_MULTIPLIER" ;;
+  }
+
+  dimension: opportunity_weighted_position_decay_multiplier {
+    hidden: yes
+    type: number
+    sql: ${TABLE}."OPPORTUNITY_WEIGHTED_POSITION_DECAY_MULTIPLIER" ;;
   }
 
   dimension: mtd_prospect_flag  {
@@ -238,6 +238,8 @@ view: attribution {
   ################
 
   parameter: attribution_model {
+    group_label: "Parameters"
+    description: "Selection of attribution model between old (50-50) and new (weighted position decay). New attribution model is default value. Only select if you want to use old attribution model"
     type: string
     allowed_value: {value: "50-50"}
     allowed_value: {value: "Weighted Position Decay"}
@@ -245,6 +247,7 @@ view: attribution {
 
   parameter: metric_aggregation_level {
     group_label: "Parameters"
+    description: "Selection of aggregation level between full month and month to date."
     type: unquoted
     allowed_value: {label: "Full Month" value: "TotalMonth"}
     allowed_value: {label: "Month to Date" value: "MTD"}
@@ -261,6 +264,7 @@ view: attribution {
 
   parameter: date_approach {
     group_label: "Parameters"
+    description: "Selection of date approaches. Funnel date registers all metrics to prospect creation date. Action date registers all metrics to metric creation date. For instance; let's say this month is March and 1000 prospects were created in January. 500 of them were stamped as MQL in January and 200 of them were also stamped as MQL in February. Funnel approach shows all 700 MQLs for January. However, Action date approach shows 500 for January and 200 for February."
     type: string
     allowed_value: {label: "Action Date" value: "action"}
     allowed_value: {label: "Funnel Date" value: "funnel"}
@@ -273,27 +277,22 @@ view: attribution {
   dimension: prospect_attribution_model {
     hidden: yes
     type: number
-    sql:
-    {% if attribution_model._parameter_value == '50-50' %}
-    ${prospect_fifty_fifty_multiplier}
-    {% else %}
-    ${prospect_weighted_position_decay_multiplier}
-    {% endif %};;
+    sql:case when {% parameter attribution_model %} = '50-50' then ${prospect_fifty_fifty_multiplier}
+        else ${prospect_weighted_position_decay_multiplier}
+    end;;
   }
 
   dimension: opportunity_attribution_model {
     hidden: yes
     type: number
-    sql:
-    {% if attribution_model._parameter_value == '50-50' %}
-    ${opportunity_fifty_fifty_multiplier}
-    {% else %}
-    ${prospect_weighted_position_decay_multiplier}
-    {% endif %};;
+    sql:case when {% parameter attribution_model %} = '50-50' then ${opportunity_fifty_fifty_multiplier}
+        else ${opportunity_weighted_position_decay_multiplier}
+    end;;
   }
 
   dimension: d_propect_created_date {
     group_label: "Dynamic Dimension"
+    description: "Dynamic Prospect creation date. It will be updated with Period Component parameter."
     sql:
       case
         when {% parameter period_component %} = 'Day' then  ${prospect_created_date}
@@ -305,6 +304,7 @@ view: attribution {
 
   dimension: d_mql_date {
     group_label: "Dynamic Dimension"
+    description: "Dynamic marketing qualified date. It will be updated with Period Component parameter."
     sql:
       case
         when {% parameter period_component %} = 'Day' then  ${marketing_qualified_date}
@@ -316,6 +316,7 @@ view: attribution {
 
   dimension: d_swl_date {
     group_label: "Dynamic Dimension"
+    description: "Dynamic sales working date. It will be updated with Period Component parameter."
     sql:
       case
         when {% parameter period_component %} = 'Day' then  ${sales_working_date}
@@ -327,6 +328,7 @@ view: attribution {
 
   dimension: d_demo_booked_date {
     group_label: "Dynamic Dimension"
+    description: "Dynamic demo booked date. It will be updated with Period Component parameter."
     sql:
       case
         when {% parameter period_component %} = 'Day' then  ${demo_booked_date}
@@ -338,6 +340,7 @@ view: attribution {
 
   dimension: d_sqo_date {
     group_label: "Dynamic Dimension"
+    description: "Dynamic sales qualified opportunity date. It will be updated with Period Component parameter."
     sql:
       case
         when {% parameter period_component %} = 'Day' then  ${sales_qualified_date}
@@ -349,6 +352,7 @@ view: attribution {
 
   dimension: d_opp_closed_date {
     group_label: "Dynamic Dimension"
+    description: "Dynamic opportunity closed date. It will be updated with Period Component parameter."
     sql:
       case
         when {% parameter period_component %} = 'Day' then  ${opportunity_close_date}
@@ -478,6 +482,7 @@ view: attribution {
   measure: d_num_prospects {
     type: number
     group_label: "Dynamic Measures"
+    description: "This measure is updated by Period Component parameter."
     label_from_parameter: metric_aggregation_level
     sql:
       {% if metric_aggregation_level._parameter_value == 'MTD' %}
@@ -490,6 +495,7 @@ view: attribution {
 
   measure: d_num_marketing_qualified {
     type: number
+    description: "This measure is updated by Period Component parameter."
     group_label: "Dynamic Measures"
     label_from_parameter: metric_aggregation_level
     sql:
@@ -503,6 +509,7 @@ view: attribution {
 
   measure: d_num_sales_working {
     type: number
+    description: "This measure is updated by Period Component parameter."
     group_label: "Dynamic Measures"
     label_from_parameter: metric_aggregation_level
     sql:
@@ -516,6 +523,7 @@ view: attribution {
 
   measure: d_num_demo_booked {
     type: number
+    description: "This measure is updated by Period Component parameter."
     group_label: "Dynamic Measures"
     label_from_parameter: metric_aggregation_level
     sql:
@@ -529,6 +537,7 @@ view: attribution {
 
   measure: d_num_sales_qualified {
     type: number
+    description: "This measure is updated by Period Component parameter."
     group_label: "Dynamic Measures"
     label_from_parameter: metric_aggregation_level
     sql:
@@ -542,6 +551,7 @@ view: attribution {
 
   measure: d_num_closed_won {
     type: number
+    description: "This measure is updated by Period Component parameter."
     group_label: "Dynamic Measures"
     label_from_parameter: metric_aggregation_level
     sql:
