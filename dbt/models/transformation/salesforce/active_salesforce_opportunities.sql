@@ -45,6 +45,7 @@ select distinct
     o.main_pain_points_c,
     o.main_value_c,
     o.amount,
+    o.last_activity_date,
     --days in each stage
     period_stages.days_in_prequalification,
     period_stages.days_in_salesqualified,

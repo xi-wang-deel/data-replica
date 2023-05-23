@@ -41,6 +41,7 @@ select
     l.unqualified_sub_reason_c as unqualified_reason,
     o.stage_name as opp_stage_name,
     l.converted_opportunity_id as opportunity_id,
+    l.last_activity_date,
     o.account_id as opp_account_id,
     o.created_date as opp_created_date,
     o.sales_qualified_date_c as sales_qualified_date,
