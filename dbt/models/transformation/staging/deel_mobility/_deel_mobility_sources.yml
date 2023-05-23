@@ -5,12 +5,14 @@ sources:
     schema: deel_mobility
     database: RAW
     tables:
+        - name: activity_events
         - name: agents
           identifier: agents
         - name: companies
           identifier: companies
         - name: contracts
           identifier: contracts
+        - name: notification_events
         - name: profiles
           identifier: profiles
         - name: subscriptions

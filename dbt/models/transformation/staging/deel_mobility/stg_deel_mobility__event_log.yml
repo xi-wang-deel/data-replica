@@ -1,0 +1,43 @@
+version: 2
+
+models:
+  - name: stg_deel_mobility__event_log
+    description: |
+      Owner: Elijah Evans, Platform Team
+      Slack Channel ID: C053J8H89K2
+      
+      Dev Owner: Rushan Xhaja, Mobility Eng
+
+      Table storing activity log data from Deel Mobility schema
+
+    columns:
+      - name: event_id
+        description: |
+          {{ doc("deel_mobility_event_log__event_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: profile_id
+        description: |
+          {{ doc("deel_mobility_event_log__profile_id") }}
+
+      - name: process_id
+        description: |
+          {{ doc("deel_mobility_event_log__process_id") }}
+
+      - name: type
+        description: |
+          {{ doc("deel_mobility_event_log__type") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_mobility_event_log__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_mobility_event_log__updated_at") }}
+
+      - name: details
+        description: |
+          {{ doc("deel_mobility_event_log__details") }}

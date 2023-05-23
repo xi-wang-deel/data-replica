@@ -432,3 +432,57 @@ Time when the question was updated
 {% docs deel_mobility_visa_immigration_assessment_questions__answered_at %}
 Time when the question was answered
 {% enddocs %}
+
+
+{% docs deel_mobility_event_log__event_id %}
+Activity event id
+{% enddocs %}
+
+{% docs deel_mobility_event_log__profile_id %}
+Profile id for an activity event, a foreign key to the profile model
+{% enddocs %}
+
+{% docs deel_mobility_event_log__process_id %}
+Generic ID through which this model can belong to multiple other models (Polymorphism)
+{% enddocs %}
+
+{% docs deel_mobility_event_log__type %}
+The type of the activity event
+{% enddocs %}
+
+{% docs deel_mobility_event_log__created_at %}
+Timestamp when activity event was created
+{% enddocs %}
+
+{% docs deel_mobility_event_log__updated_at %}
+Timestamp when activity event was updated
+{% enddocs %}
+
+{% docs deel_mobility_event_log__details %}
+Stores the information about an specific event (can have different information depending on the type of activity event)
+{% enddocs %}
+
+
+{% docs deel_mobility_notification_log__notification_id %}
+notification event id
+{% enddocs %}
+
+{% docs deel_mobility_notification_log__profile_id %}
+Profile id for a notification event, a foreign key to the profile model
+{% enddocs %}
+
+{% docs deel_mobility_notification_log__configuration_id %}
+Configuration id for a notification event, a foreign key to the notification configuration model
+{% enddocs %}
+
+{% docs deel_mobility_notification_log__visa_applicant_document_id %}
+Visa applicant document id for a notification event, a foreign key to the visa applicant document model
+{% enddocs %}
+
+{% docs deel_mobility_notification_log__created_at %}
+Timestamp when notification event was created
+{% enddocs %}
+
+{% docs deel_mobility_notification_log__updated_at %}
+Timestamp when notification event was updated
+{% enddocs %}
