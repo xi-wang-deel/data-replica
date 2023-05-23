@@ -123,38 +123,74 @@ view: eor_employee_onboarding_funnel_and_cohorts {
       {% endif %} ;;
   }
 
+  # TEMPORARY SOLUTION
   measure: time_from_date_to_now {
     type: number
 
     sql:
-      {% if (column_dimension_parameter._parameter_value == 'months_since_onboarding_created' or column_dimension_parameter._parameter_value == 'months_since_previous_step')
-                and (row_dimension_parameter._parameter_value == 'onboarding_created_month' or row_dimension_parameter._parameter_value == 'previous_onboarding_step_completion_month') %}
-        max(datediff('month', to_date(${dynamic_date}, 'yyyy-mm'), current_date()))
+      case
+        when ('{% parameter column_dimension_parameter %}' = 'months_since_onboarding_created' or '{% parameter column_dimension_parameter %}' = 'months_since_previous_step')
+        and ('{% parameter row_dimension_parameter %}' = 'onboarding_created_month' or '{% parameter row_dimension_parameter %}' = 'previous_onboarding_step_completion_month') then
+          max(datediff('month', to_date(${dynamic_date}, 'yyyy-mm'), current_date()))
 
-      {% elsif (column_dimension_parameter._parameter_value == 'weeks_since_onboarding_created' or column_dimension_parameter._parameter_value == 'weeks_since_previous_step')
-      and (row_dimension_parameter._parameter_value == 'onboarding_created_week' or row_dimension_parameter._parameter_value == 'previous_onboarding_step_completion_week') %}
-      max(datediff('week', to_date(${dynamic_date}, 'yyyy-mm-dd'), current_date()))
+        when ('{% parameter column_dimension_parameter %}' = 'weeks_since_onboarding_created' or '{% parameter column_dimension_parameter %}' = 'weeks_since_previous_step')
+        and ('{% parameter row_dimension_parameter %}' = 'onboarding_created_week' or '{% parameter row_dimension_parameter %}' = 'previous_onboarding_step_completion_week') then
+          max(datediff('week', to_date(${dynamic_date}, 'yyyy-mm-dd'), current_date()))
 
-      {% elsif (column_dimension_parameter._parameter_value == 'months_since_onboarding_created' or column_dimension_parameter._parameter_value == 'months_since_previous_step')
-      and (row_dimension_parameter._parameter_value == 'onboarding_created_week' or row_dimension_parameter._parameter_value == 'previous_onboarding_step_completion_week') %}
-      max(datediff('month', to_date(${dynamic_date}, 'yyyy-mm-dd'), current_date()))
+        when ('{% parameter column_dimension_parameter %}' = 'months_since_onboarding_created' or '{% parameter column_dimension_parameter %}' = 'months_since_previous_step')
+        and ('{% parameter row_dimension_parameter %}' = 'onboarding_created_week' or '{% parameter row_dimension_parameter %}' = 'previous_onboarding_step_completion_week') then
+          max(datediff('month', to_date(${dynamic_date}, 'yyyy-mm-dd'), current_date()))
 
-      {% elsif (column_dimension_parameter._parameter_value == 'weeks_since_onboarding_created' or column_dimension_parameter._parameter_value == 'weeks_since_previous_step')
-      and (row_dimension_parameter._parameter_value == 'onboarding_created_month' or row_dimension_parameter._parameter_value == 'previous_onboarding_step_completion_month') %}
-      max(datediff('week', to_date(${dynamic_date}, 'yyyy-mm'), current_date()))
+        when ('{% parameter column_dimension_parameter %}' = 'weeks_since_onboarding_created' or '{% parameter column_dimension_parameter %}' = 'weeks_since_previous_step')
+        and ('{% parameter row_dimension_parameter %}' = 'onboarding_created_month' or '{% parameter row_dimension_parameter %}' = 'previous_onboarding_step_completion_month') then
+          max(datediff('week', to_date(${dynamic_date}, 'yyyy-mm'), current_date()))
 
-      {% elsif (column_dimension_parameter._parameter_value == 'days_since_onboarding_created' or column_dimension_parameter._parameter_value == 'days_since_previous_step')
-      and (row_dimension_parameter._parameter_value == 'onboarding_created_month' or row_dimension_parameter._parameter_value == 'previous_onboarding_step_completion_month') %}
-      max(datediff('day', to_date(${dynamic_date}, 'yyyy-mm'), current_date()))
+        when ('{% parameter column_dimension_parameter %}' = 'days_since_onboarding_created' or '{% parameter column_dimension_parameter %}' = 'days_since_previous_step')
+        and ('{% parameter row_dimension_parameter %}' = 'onboarding_created_month' or '{% parameter row_dimension_parameter %}' = 'previous_onboarding_step_completion_month') then
+          max(datediff('day', to_date(${dynamic_date}, 'yyyy-mm'), current_date()))
 
-      {% elsif (column_dimension_parameter._parameter_value == 'days_since_onboarding_created' or column_dimension_parameter._parameter_value == 'days_since_previous_step')
-      and (row_dimension_parameter._parameter_value == 'onboarding_created_week' or row_dimension_parameter._parameter_value == 'previous_onboarding_step_completion_week') %}
-      max(datediff('day', to_date(${dynamic_date}, 'yyyy-mm-dd'), current_date()))
+        when ('{% parameter column_dimension_parameter %}' = 'days_since_onboarding_created' or '{% parameter column_dimension_parameter %}' = 'days_since_previous_step')
+        and ('{% parameter row_dimension_parameter %}' = 'onboarding_created_week' or '{% parameter row_dimension_parameter %}' = 'previous_onboarding_step_completion_week') then
+          max(datediff('day', to_date(${dynamic_date}, 'yyyy-mm-dd'), current_date()))
 
-      {% else %}
-      max(datediff('day', to_date(${step0_client_signed_sow_timestamp_date}, 'yyyy-mm-dd'), current_date()))
-      {% endif %} ;;
+        else
+          max(datediff('day', to_date(${step0_client_signed_sow_timestamp_date}, 'yyyy-mm-dd'), current_date()))
+      end
+      ;;
   }
+  # OLD MEASURE TO BE FIXED
+  # measure: time_from_date_to_now {
+  #   type: number
+
+  #   sql:
+  #     {% if ((column_dimension_parameter._parameter_value == 'months_since_onboarding_created' or column_dimension_parameter._parameter_value == 'months_since_previous_step')
+  #       and (row_dimension_parameter._parameter_value == 'onboarding_created_month' or row_dimension_parameter._parameter_value == 'previous_onboarding_step_completion_month')) %}
+  #       max(datediff('month', to_date(${dynamic_date}, 'yyyy-mm'), current_date()))
+
+  #     {% elsif (column_dimension_parameter._parameter_value == 'weeks_since_onboarding_created' or column_dimension_parameter._parameter_value == 'weeks_since_previous_step')
+  #     and (row_dimension_parameter._parameter_value == 'onboarding_created_week' or row_dimension_parameter._parameter_value == 'previous_onboarding_step_completion_week') %}
+  #     max(datediff('week', to_date(${dynamic_date}, 'yyyy-mm-dd'), current_date()))
+
+  #     {% elsif (column_dimension_parameter._parameter_value == 'months_since_onboarding_created' or column_dimension_parameter._parameter_value == 'months_since_previous_step')
+  #     and (row_dimension_parameter._parameter_value == 'onboarding_created_week' or row_dimension_parameter._parameter_value == 'previous_onboarding_step_completion_week') %}
+  #     max(datediff('month', to_date(${dynamic_date}, 'yyyy-mm-dd'), current_date()))
+
+  #     {% elsif (column_dimension_parameter._parameter_value == 'weeks_since_onboarding_created' or column_dimension_parameter._parameter_value == 'weeks_since_previous_step')
+  #     and (row_dimension_parameter._parameter_value == 'onboarding_created_month' or row_dimension_parameter._parameter_value == 'previous_onboarding_step_completion_month') %}
+  #     max(datediff('week', to_date(${dynamic_date}, 'yyyy-mm'), current_date()))
+
+  #     {% elsif (column_dimension_parameter._parameter_value == 'days_since_onboarding_created' or column_dimension_parameter._parameter_value == 'days_since_previous_step')
+  #     and (row_dimension_parameter._parameter_value == 'onboarding_created_month' or row_dimension_parameter._parameter_value == 'previous_onboarding_step_completion_month') %}
+  #     max(datediff('day', to_date(${dynamic_date}, 'yyyy-mm'), current_date()))
+
+  #     {% elsif (column_dimension_parameter._parameter_value == 'days_since_onboarding_created' or column_dimension_parameter._parameter_value == 'days_since_previous_step')
+  #     and (row_dimension_parameter._parameter_value == 'onboarding_created_week' or row_dimension_parameter._parameter_value == 'previous_onboarding_step_completion_week') %}
+  #     max(datediff('day', to_date(${dynamic_date}, 'yyyy-mm-dd'), current_date()))
+
+  #     {% else %}
+  #     max(datediff('day', to_date(${step0_client_signed_sow_timestamp_date}, 'yyyy-mm-dd'), current_date()))
+  #     {% endif %} ;;
+  # }
 
   dimension: column_dimension {
     type: string
