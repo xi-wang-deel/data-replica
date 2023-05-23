@@ -2,6 +2,7 @@ connection: "snowflake_analytics"
 
 # Standard includes
 include: "../views/dbt/*.view.lkml"
+include: "../views/dbt_admin/*.view.lkml"
 include: "../views/dbt_postgres_rds/*.view.lkml"
 # Specific includes, order alphabetically
 include: "../views/dbt_eor/*.view.lkml"
@@ -100,6 +101,13 @@ explore: revenues {
     type: full_outer
     relationship: many_to_one
     sql_on: ${revenue_eor_contracts.employment_country} = ${employment_country.alpha_2} ;;
+  }
+
+  join: master_country_teams {
+    from: master_country_teams
+    type: left_outer
+    sql_on: ${employment_country.alpha_2} = ${master_country_teams.country_code}::text ;;
+    relationship: many_to_one
   }
 
   join: account_owner {

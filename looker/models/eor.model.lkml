@@ -435,6 +435,12 @@ explore: eor_contracts {
     sql_on: ${simplesat_hrx_nps_surveys.customer_email} = ${contractor.email} ;;
     relationship: many_to_one
   }
+  join: master_country_teams {
+    from: master_country_teams
+    type: left_outer
+    sql_on: ${eor_contracts_base.employment_country}::text = ${master_country_teams.country_code}::text ;;
+    relationship: many_to_one
+  }
 
 }
 
