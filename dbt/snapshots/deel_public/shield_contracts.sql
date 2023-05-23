@@ -16,5 +16,4 @@ select
     null as deleted_at
 from
     {{ source('deel_public', 'shieldagreementdatumcontractconnections') }}
-where 1 = 2
 {% endsnapshot %}
