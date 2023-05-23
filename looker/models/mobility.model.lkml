@@ -266,5 +266,33 @@ explore: deel_mobility_visa_quotes {
     sql_on: ${dim_profile.last_organization_id} = ${dim_organization.id} ;;
   }
 
+}
 
+explore: deel_mobility_wait_list_requests {
+  label: "Mobility Wait List Requests"
+  view_label: "Mobility Wait List Requests"
+
+  join: dim_profile {
+    from: dim_profile
+    view_label: "Requestor Profile"
+    type: left_outer
+    relationship: many_to_many
+    sql_on: ${dim_profile.profile_id} = ${deel_mobility_wait_list_requests.requestor_profile_id} ;;
+  }
+
+  join: dim_country {
+    from: dim_country
+    view_label: "Work Country"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${dim_country.alpha_2} = ${deel_mobility_wait_list_requests.recipient_work_country}::text ;;
+  }
+
+  join: nationality_country {
+    from: dim_country
+    view_label: "Nationality Country"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${nationality_country.alpha_2} = ${deel_mobility_wait_list_requests.recipient_nationality}::text ;;
+  }
 }
