@@ -2,10 +2,12 @@ import datetime
 import logging
 from airflow import DAG
 from airflow.operators.python import PythonOperator
-
+from airflow.models import Variable
 from airflow_utils import exe_cmd
-from dbt_utils import DBT_CONFIG
+
+# from dbt_utils import DBT_CONFIG
 from slack_utils import slack_alert, slack_miss_sla
+from aws_utils import S3Interface
 
 
 default_args = {
@@ -31,8 +33,22 @@ def build_dbt_models(**context):
             elif log_level == "warning":
                 logging.warning(log_line)
 
-    command = f"dbt --debug --use-experimental-parser --no-write-json build -s lh_dbt_logs_test {DBT_CONFIG}"
+    dbt_home = Variable.get("dbt_home")
+    manifest_file_path = f"{dbt_home}/target/manifest.json"
+    run_results_file_path = f"{dbt_home}/target/run_results.json"
+    returncode, output = exe_cmd(f"rm {manifest_file_path}")
+    logging.info(output)
+    returncode, output = exe_cmd(f"rm {run_results_file_path}")
+    logging.info(output)
+    command = "cp -R /usr/local/airflow/dags/dbt /tmp;\
+    cd /tmp/dbt;\
+    /usr/local/airflow/.local/bin/dbt --debug --use-experimental-parser --no-write-json build -s lh_dbt_logs_test \
+    --profiles-dir /tmp/dbt --project-dir /tmp/dbt;"
+
     returncode, output = exe_cmd(command)
+    s3 = S3Interface()
+    s3.write(file_path="/tmp/dbt/target/manifest.json", key_folder="staging")
+    s3.write(file_path="/tmp/dbt/target/run_results.json", key_folder="staging")
     logging.info(returncode)
     log_output(output)
     returncode, output = exe_cmd("pwd && ls")
@@ -51,8 +67,4 @@ dag = DAG(
     catchup=False,
 )
 
-build = PythonOperator(
-    task_id="build_dbt",
-    python_callable=build_dbt_models,
-    dag=dag
-)
+build = PythonOperator(task_id="build_dbt", python_callable=build_dbt_models, dag=dag)

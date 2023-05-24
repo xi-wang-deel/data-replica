@@ -88,6 +88,7 @@ select
     iff(l.opp_stage_name = 'Closed Won', 1, 0) as demo_closed,
     -- SHARED SECTION
     l.lead_source as lead_source,
+    l.last_activity_date as lead_last_activity_date,
     o.lead_source as opp_lead_source,
     a.source as account_source,
     coalesce(l.lead_source,o.lead_source,a.source) as shared_source,
@@ -167,6 +168,7 @@ select
     o.onboarding_completed_date,
     o.client_first_payment_date,
     o.amount,
+    o.last_activity_date as opportunity_last_activity_date,
     oli.line_item_mrr_expected as total_sf_mrr_expected,
     oli.hr_mrr_expected as total_hr_mrr_expected,
     oli.mobility_mrr_expected as total_mobility_mrr_expected,
@@ -201,6 +203,7 @@ select
     a.industry as account_industry,
     a.specialities,
     a.initial_mrr,
+    a.last_activity_date as account_last_activity_date,
     --ACCOUNT TEAM MEMBER SECTION
     atm.team_member_name as account_partnership_manager
 from

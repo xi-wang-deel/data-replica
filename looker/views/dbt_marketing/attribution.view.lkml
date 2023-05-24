@@ -126,6 +126,18 @@ view: attribution {
     sql: ${TABLE}."PROSPECT_ID" ;;
   }
 
+  dimension: lead_id {
+    group_label: "IDs"
+    type: string
+    sql: ${TABLE}."LEAD_ID" ;;
+  }
+
+  dimension: contact_id {
+    group_label: "IDs"
+    type: string
+    sql: ${TABLE}."CONTACT_ID" ;;
+  }
+
   dimension: heap_id {
     group_label: "IDs"
     type: string

@@ -14,6 +14,7 @@ include: "../views/dbt_sales/*.view.lkml"
 include: "../views/dbt_treasury/*.view.lkml"
 include: "../views/dbt_treasury/*/*.view.lkml"
 include: "../views/dbt_admin/*.view.lkml"
+include: "../views/dbt_deel_public/*.view.lkml"
 #include: "../views/dbt_zendesk/*.view.lkml"
 
 ################
@@ -1037,7 +1038,7 @@ explore: fact_contractors {
   label: "Fact Contractors"
 }
 
-explore: fact_service_reports {
+explore: deel_service_reports {
   label: "Service Reports"
   view_label: "Service Reports"
 
@@ -1045,14 +1046,14 @@ explore: fact_service_reports {
     view_label: "Hourly Report"
     type: left_outer
     relationship: many_to_one
-    sql_on: ${fact_service_reports.servicereports_id} = ${fact_hourly_report.service_report_id} ;;
+    sql_on: ${deel_service_reports.servicereports_id} = ${fact_hourly_report.service_report_id} ;;
   }
 
   join: fact_contracts {
     view_label: "Contracts"
     type: left_outer
     relationship: many_to_one
-    sql_on: ${fact_service_reports.contract_id} = ${fact_contracts.contract_id} ;;
+    sql_on: ${deel_service_reports.contract_id} = ${fact_contracts.contract_id} ;;
   }
 
   join: dim_organization {

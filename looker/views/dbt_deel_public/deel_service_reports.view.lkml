@@ -1,5 +1,5 @@
-view: fact_service_reports {
-  sql_table_name: "DBT_POSTGRES_RDS"."FACT_SERVICE_REPORTS"
+view: deel_service_reports {
+  sql_table_name: "DBT_DEEL_PUBLIC"."DEEL_SERVICE_REPORTS"
     ;;
 
   dimension: amount {

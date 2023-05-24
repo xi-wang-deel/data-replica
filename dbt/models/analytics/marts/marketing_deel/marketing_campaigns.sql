@@ -1,0 +1,42 @@
+{{ config(
+    schema = "marketing",
+    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
+    materialized = "table",
+    tags = ["salesforce"]
+) }}
+
+with email_campaigns as (
+    select * from {{ ref('email_campaigns') }}
+),
+
+unioned as (
+    select * from email_campaigns
+),
+
+with_extracted_fields as (
+    select
+        *,
+        split_part(campaign_name, '_', 1) as geo_info,
+        split_part(campaign_name, '_', 2) as campaign_group,
+        split_part(campaign_name, '_', 3) as campaign_type,
+        split_part(campaign_name, '_', 4) as vendor,
+        split_part(campaign_name, '_', 5) as ad_type,
+        split_part(campaign_name, '_', 6) as campaign_details,
+        split_part(campaign_name, '_', 7) as campaign_category,
+        split_part(campaign_name, '_', 8) as company_size
+    from unioned
+),
+
+final as (
+    select
+        *,
+        split_part(geo_info, '-', 1) as region,
+        split_part(geo_info, '-', 2) as tier,
+        split_part(geo_info, '-', 3) as country_code,
+        split_part(campaign_details, '-', 1) as audience,
+        split_part(campaign_details, '-', 2) as targeting,
+        split_part(campaign_details, '-', 1) as other_details
+    from with_extracted_fields
+)
+
+select * from final

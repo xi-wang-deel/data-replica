@@ -11,6 +11,8 @@ with prospects_base as (
 prospects as (
     select
         prospect_id,
+        lead_id,
+        contact_id,
         heap_id,
         lead_source,
         lead_source_type,
@@ -32,6 +34,7 @@ touchpoints as (
 touchpoints_prospects as (
     select
         {{ dbt_utils.star(ref('int_attribution_touchpoints')) }},
+        prospects.lead_id,
         prospects.heap_id,
         prospects.lead_source,
         prospects.lead_source_type,
@@ -108,6 +111,8 @@ select
     -- IDs
     touchpoint_id,
     prospect_id,
+    lead_id,
+    contact_id,
     surrogate_campaign_id,
     sf_campaign_id,
     heap_id,

@@ -32,6 +32,10 @@ select
     attempts,
     createdat as created_at,
     updatedat as updated_at,
+    totpretry as totp_retry,
+    can_fallback_to_email_otp,
+    password_changed_at,
+    lastlogindata,
     _fivetran_deleted,
     _fivetran_synced
 from
