@@ -15,7 +15,7 @@ with final as (
         p.profile_id as requestor_profile_id,
         p.first_name as requestor_first_name,
         p.last_name as requestor_last_name,
-        p.type as requestor_type,
+        p.profile_type as requestor_type,
         vw.email as recipient_email,
         vw.first_name as recipient_first_name,
         vw.last_name as recipient_last_name,
@@ -27,8 +27,9 @@ with final as (
     from
         {{ ref("stg_deel_mobility__visa_wait_list_requests") }} as vw
         left join
-            {{ ref("stg_deel_mobility__profiles") }} as p
+            {{ ref("dim_profile") }} as p
                 on p.profile_id = vw.profile_id
+    where vw.visa_wait_list_request_id != 'clg2lb6lp02brln01vaj2wb38'
 )
 
 select *
