@@ -1,0 +1,55 @@
+{{ config(
+    schema = 'marketing',
+    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
+    materialized = 'incremental',
+    unique_key = 'email_event_id',
+    tags = ['daily']
+) }}
+
+with sendgrid_raw_email_events as (
+    select *
+    from {{ ref('stg_deel_email__sendgrid_email_events') }}
+    {% if is_incremental() %}
+    where created_at > (select max(created_at) from {{ this }})
+    {% endif %}
+),
+
+hubspot_raw_email_events as (
+    select *
+    from {{ ref('stg_deel_email__hubspot_email_events') }}
+    {% if is_incremental() %}
+    where created_at > (select max(created_at) from {{ this }})
+    {% endif %}
+),
+
+sendgrid_email_events as (
+    select
+        'sendgrid' as source,
+        email_event_id,
+        email_campaign_id,
+        message_id,
+        recipient_email_address,
+        email_event,
+        created_at
+    from sendgrid_raw_email_events
+),
+
+hubspot_email_events as (
+    select
+        'hubspot' as source,
+        email_event_id,
+        email_campaign_id,
+        null as message_id,
+        recipient_email_address,
+        email_event,
+        created_at
+    from hubspot_raw_email_events
+),
+
+final as (
+    select * from sendgrid_email_events
+    union
+    select * from hubspot_email_events
+)
+
+select * from final
