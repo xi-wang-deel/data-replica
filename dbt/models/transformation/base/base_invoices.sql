@@ -35,6 +35,7 @@ base_team_without_team_id as (
 ),
 
 -- These are the so-called NetX terms
+-- We need the full history of these terms to know which payment terms were active ever
 active_organization_payment_terms as (
     select
         organization_payment_terms_id,
