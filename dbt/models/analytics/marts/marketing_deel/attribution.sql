@@ -26,6 +26,8 @@ select
     -- IDs
     prospects.touchpoint_id,
     prospects.prospect_id,
+    prospects.contact_id,
+    prospects.lead_id,
     opportunities.opportunity_id,
     prospects.surrogate_campaign_id,
     prospects.heap_id,
