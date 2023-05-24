@@ -1,0 +1,45 @@
+{% macro generate_payment_method_option_name() %}
+
+case
+    -- e-wallet bank transfer
+    when w.payment_method = 'bank_transfer'
+            and p.provider = 'dlocal'
+            and len(p.account_type) > 1
+        then 'E-wallet Bank Transfer'
+    when w.payment_method = 'bank_transfer'
+            and p.provider = 'wise'
+            and w.type in ('philippinesmobile', 'kenya_mobile', 'russiarapida', 'ghana_mobile', 'singapore_paynow',
+                            'hong_kong_fps', 'malaysian_duitnow', 'indian_upi', 'indonesianmobile', 'australian_bpay')
+        then 'E-wallet Bank Transfer'
+    -- bank transfer slicing
+    when w.payment_method = 'bank_transfer'
+            and p.provider = 'jpmorgan'
+            and (p.is_wire or p.payment_type = 'swift_code' or p.data like '%bic%')
+        then 'SWIFT Bank Transfer'
+    when w.payment_method = 'bank_transfer'
+            and p.provider = 'jpmorgan'
+            and (not p.is_wire or p.payment_type = 'aba' or p.payment_method_aba is not null)
+        then 'Local Bank Transfer'
+    when w.payment_method = 'bank_transfer'
+            and p.provider = 'wise'
+            and (w.type is null or w.type not in ('philippinesmobile', 'kenya_mobile', 'russiarapida', 'ghana_mobile', 'singapore_paynow',
+                                                'hong_kong_fps', 'malaysian_duitnow', 'indian_upi', 'indonesianmobile', 'australian_bpay'))
+        then 'Local Bank Transfer'
+    when w.payment_method = 'bank_transfer'
+            and p.provider = 'dlocal'
+            and (p.account_type is null or len(p.account_type) = 1)
+        then 'Local Bank Transfer'
+    when w.payment_method = 'bank_transfer' and p.provider = 'revolut' then 'Local Bank Transfer'
+    when w.payment_method = 'bank_transfer' and p.provider = 'bts' then 'Local Bank Transfer'
+    when w.payment_method = 'bank_transfer' and p.provider = 'payoneer' then 'Local Bank Transfer'
+    when w.payment_method = 'bank_transfer' and p.provider = 'paysend' then 'Local Bank Transfer'
+    -- wallet transfers
+    when w.payment_method in ('transferwise', 'revolut', 'payoneer', 'pay_pal') then 'Wallet Transfer'
+    -- crypto transfers
+    when w.payment_method in ('binance', 'coinbase') then 'Crypto Transfer'
+    -- instant card transfers
+    when w.payment_method = 'instant_card_transfer' then 'Instant Card Transfer'
+    else w.payment_method
+end
+
+{% endmacro %}
