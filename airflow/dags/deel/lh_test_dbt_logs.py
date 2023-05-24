@@ -40,10 +40,11 @@ def build_dbt_models(**context):
     logging.info(output)
     returncode, output = exe_cmd(f"rm {run_results_file_path}")
     logging.info(output)
-    command = """cp -R /usr/local/airflow/dags/dbt /tmp;
-    cd /tmp/dbt;
-    /usr/local/airflow/.local/bin/dbt --debug --use-experimental-parser --no-write-json build -s lh_dbt_logs_test
-    """
+    command = "cp -R /usr/local/airflow/dags/dbt /tmp;\
+    cd /tmp/dbt;\
+    /usr/local/airflow/.local/bin/dbt --debug --use-experimental-parser --no-write-json build -s lh_dbt_logs_test \
+    --profiles-dir /tmp/dbt --project-dir /tmp/dbt;"
+
     returncode, output = exe_cmd(command)
     s3 = S3Interface()
     s3.write(file_path="/tmp/dbt/target/manifest.json", key_folder="staging")
