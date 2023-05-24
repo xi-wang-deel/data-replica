@@ -85,12 +85,12 @@ select
           'indonesianmobile','australian_bpay')
                 then 'E-wallet Bank Transfer'
     -- bank transfer slicing
-        when w.payment_method = 'bank_transfer' and p.provider = 'jpmorgan' and p.is_wire
-            or p.payment_type= 'swift_code' or p.data like '%bic%' --Ask Oleksandr why he need this rule and if he has better solution
+        when w.payment_method = 'bank_transfer' and p.provider = 'jpmorgan' and (p.is_wire
+            or p.payment_type = 'swift_code' or p.data like '%bic%' --Ask Oleksandr why he need this rule and if he has better solution
             )
                 then 'SWIFT Bank Transfer'
         when w.payment_method = 'bank_transfer' and p.provider = 'jpmorgan'
-            and not is_wire
+            and (not is_wire
             or p.payment_type = 'aba'
             or p.payment_method_aba is not null)
                 then 'Local Bank Transfer'
@@ -99,7 +99,7 @@ select
           'indonesianmobile','australian_bpay'))
                 then 'Local Bank Transfer'
         when w.payment_method = 'bank_transfer' and p.provider = 'dlocal'
-        and (p.account_type is null OR len(p.account_type)=1)
+        and (p.account_type is null or len(p.account_type)=1)
                 then 'Local Bank Transfer'
         when w.payment_method = 'bank_transfer' and p.provider = 'revolut' then 'Local Bank Transfer'
         when w.payment_method = 'bank_transfer' and p.provider = 'bts' then 'Local Bank Transfer'
