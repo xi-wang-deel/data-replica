@@ -78,29 +78,34 @@ select
     iff((w.used_psp = 'coinbase' or w.payment_method = 'coinbase'), w.currency, t.transaction_currency) as transaction_currency_with_crypto,
     iff(t.transaction_currency in ('USD', 'USDC'), 1, ifnull(w.rates['rates'][t.transaction_currency], c.fx_rate))::numeric(38, 8) as conversion_rate,
     case
-     -- e-wallet bank transfer
-        when w.payment_method = 'bank_transfer' and p.provider = 'dlocal' and len(p.account_type) > 1 then 'E-wallet Bank Transfer'
-        when w.payment_method = 'bank_transfer' and p.provider = 'wise' and w.type in
-          ('philippinesmobile', 'kenya_mobile', 'russiarapida', 'ghana_mobile', 'singapore_paynow', 'hong_kong_fps', 'malaysian_duitnow', 'indian_upi',
-           'indonesianmobile', 'australian_bpay')
-                then 'E-wallet Bank Transfer'
-    -- bank transfer slicing
-        when w.payment_method = 'bank_transfer' and p.provider = 'jpmorgan' and (p.is_wire
-            or p.payment_type = 'swift_code' or p.data like '%bic%' --Ask Oleksandr why he need this rule and if he has better solution
-            )
-                then 'SWIFT Bank Transfer'
-        when w.payment_method = 'bank_transfer' and p.provider = 'jpmorgan'
-            and (not is_wire
-            or p.payment_type = 'aba'
-            or p.payment_method_aba is not null)
-                then 'Local Bank Transfer'
-        when w.payment_method = 'bank_transfer' and p.provider = 'wise' and (w.type is null or w.type not in
-          ('philippinesmobile', 'kenya_mobile', 'russiarapida', 'ghana_mobile', 'singapore_paynow', 'hong_kong_fps', 'malaysian_duitnow', 'indian_upi',
-           'indonesianmobile', 'australian_bpay'))
-                then 'Local Bank Transfer'
-        when w.payment_method = 'bank_transfer' and p.provider = 'dlocal'
-        and (p.account_type is null or len(p.account_type) = 1)
-                then 'Local Bank Transfer'
+        -- e-wallet bank transfer
+        when w.payment_method = 'bank_transfer'
+                and p.provider = 'dlocal'
+                and len(p.account_type) > 1
+            then 'E-wallet Bank Transfer'
+        when w.payment_method = 'bank_transfer'
+                and p.provider = 'wise'
+                and w.type in ('philippinesmobile', 'kenya_mobile', 'russiarapida', 'ghana_mobile', 'singapore_paynow',
+                                'hong_kong_fps', 'malaysian_duitnow', 'indian_upi', 'indonesianmobile', 'australian_bpay')
+            then 'E-wallet Bank Transfer'
+        -- bank transfer slicing
+        when w.payment_method = 'bank_transfer'
+                and p.provider = 'jpmorgan'
+                and (p.is_wire or p.payment_type = 'swift_code' or p.data like '%bic%')
+            then 'SWIFT Bank Transfer'
+        when w.payment_method = 'bank_transfer'
+                and p.provider = 'jpmorgan'
+                and (not p.is_wire or p.payment_type = 'aba' or p.payment_method_aba is not null)
+            then 'Local Bank Transfer'
+        when w.payment_method = 'bank_transfer'
+                and p.provider = 'wise'
+                and (w.type is null or w.type not in ('philippinesmobile', 'kenya_mobile', 'russiarapida', 'ghana_mobile', 'singapore_paynow',
+                                                    'hong_kong_fps', 'malaysian_duitnow', 'indian_upi', 'indonesianmobile', 'australian_bpay'))
+            then 'Local Bank Transfer'
+        when w.payment_method = 'bank_transfer'
+                and p.provider = 'dlocal'
+                and (p.account_type is null or len(p.account_type) = 1)
+            then 'Local Bank Transfer'
         when w.payment_method = 'bank_transfer' and p.provider = 'revolut' then 'Local Bank Transfer'
         when w.payment_method = 'bank_transfer' and p.provider = 'bts' then 'Local Bank Transfer'
         when w.payment_method = 'bank_transfer' and p.provider = 'payoneer' then 'Local Bank Transfer'
@@ -112,7 +117,7 @@ select
     -- instant card transfers
         when w.payment_method = 'instant_card_transfer' then 'Instant Card Transfer'
         else w.payment_method
-        end as payment_method_option,
+    end as payment_method_option,
     -- Numerics
     w.settlement_amount,
     w.revenue,
