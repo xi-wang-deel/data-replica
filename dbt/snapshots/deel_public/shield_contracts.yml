@@ -7,7 +7,7 @@ snapshots:
 
       DEV Owner: Hansel Mendoza, Shield Team
 
-      Snapshot of the ShieldAgreementDatumContractConnections table to keep a record of the slowly changing dimensions of the contracts that are shielded (e.g. status) 
+      Snapshot of the ShieldAgreementDatumContractConnections table to keep a record of the slowly changing dimensions of the contracts that are shielded. 
 
     columns:
       - name: contractId
