@@ -568,6 +568,21 @@ dimension_group: sla_start_timer{
     sql: ${TABLE}."REPORTER_NAME" ;;
   }
 
+  # Dummy fields added so that a single dashboard can be used to filter by 3 different user types
+  dimension: reporter_dummy1 {
+    type: string
+    hidden:  yes
+    sql: ${TABLE}."REPORTER_NAME" ;;
+  }
+
+  dimension: reporter_dummy2 {
+    type: string
+    hidden:  yes
+    sql: ${TABLE}."REPORTER_NAME" ;;
+  }
+  # ----------------------------------------
+  # ----------------------------------------
+
   dimension: reporter_groups {
     type: string
     sql: ${TABLE}."REPORTER_GROUPS" ;;

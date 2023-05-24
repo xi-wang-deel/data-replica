@@ -146,6 +146,21 @@ view: users {
     description: "The user's name"
   }
 
+  # Dummy fields added so that a single dashboard can be used to filter by 3 different user types
+  dimension: name_dummy1 {
+    type: string
+    hidden: yes
+    sql: ${TABLE}.name ;;
+  }
+
+  dimension: name_dummy2 {
+    type: string
+    hidden: yes
+    sql: ${TABLE}.name ;;
+  }
+# -------------------------------
+# -------------------------------
+
   dimension: notes {
     type: string
     sql: ${TABLE}.notes ;;
