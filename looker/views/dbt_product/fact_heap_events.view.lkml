@@ -47,6 +47,20 @@ view: fact_heap_events {
     sql: ${TABLE}."PARAMETER_AB_COVERAGE_PICKER" ;;
   }
 
+  dimension_group: heap_join_date {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."HEAP_JOIN_DATE" ;;
+  }
+
   dimension: parameter_contract_id {
     type: string
     sql: ${TABLE}."PARAMETER_CONTRACT_ID" ;;
@@ -117,6 +131,11 @@ view: fact_heap_events {
     sql: ${TABLE}."EVENT_NAME" ;;
   }
 
+  dimension_group: return_after_user_created {
+    type: duration
+    sql_start: ${heap_join_date_raw} ;;
+    sql_end: ${event_timestamp_raw} ;;
+  }
 
 ############
 # MEASURES #
