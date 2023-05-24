@@ -70,6 +70,44 @@ view: dim_user {
     sql: ${TABLE}."TOTP_SECRET" ;;
   }
 
+  dimension: totp_used_and_then_disabled {
+    description: "This field indicates if the users have set the 2FA password, but then they disabled it. It gets data from the snapshots."
+    type: string
+    sql: ${TABLE}."TOTP_USED_AND_THEN_DISABLED" ;;
+  }
+
+  dimension: last_login_method {
+    description: "What kind of method the user used to login - google, totp, okta, password (as of now)"
+    type: string
+    sql: ${TABLE}."LAST_LOGIN_METHOD" ;;
+  }
+
+  dimension: can_fallback_to_email_otp {
+    description: "If there is a problem with the MFA, the user can fallback to email authentification"
+    type: string
+    sql: ${TABLE}."CAN_FALLBACK_TO_EMAIL_OTP" ;;
+  }
+
+  dimension_group: last_login_timestamp {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."LAST_LOGIN_TIMESTAMP" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension: logged_in_the_last_90_days {
+    description: "What kind of method the user used to login - google, totp, okta, password (as of now)"
+    type: string
+    sql: case when datediff(day,${last_login_timestamp_date},current_date) <= 90 then true else false end ;;
+  }
+
   dimension_group: updated {
     type: time
     timeframes: [
@@ -123,6 +161,20 @@ view: dim_user {
     label: "2MFA enabled users over Total users"
     value_format: "0.0%"
     sql: ${users_with_2mfa_enabled} / ${count} ;;
+    drill_fields: []
+  }
+
+  measure: total_users_which_used_MFA{
+    type: count_distinct
+    sql: case when ${totp_used_and_then_disabled} is not null then ${user_id} end ;;
+    drill_fields: []
+  }
+
+  measure: total_users_which_used_MFA_ratio {
+    type: number
+    label: "Total Users which Used MFA - ratio"
+    value_format: "0.0%"
+    sql: ${total_users_which_used_MFA} / ${count} ;;
     drill_fields: []
   }
 

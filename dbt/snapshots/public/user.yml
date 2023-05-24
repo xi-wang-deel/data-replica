@@ -10,3 +10,12 @@ snapshots:
         tests:
           - unique:
               where: "dbt_valid_to is null"
+
+      - name: totp_retry
+        description: stores user failed attempts to enter correct TOTP code from email or authenticator app
+
+      - name: can_fallback_to_email_otp
+        description: if the user can fallback to email (when 2MFA is not working)
+
+      - name: password_changed_at
+        description: the timestamp of which the password was last changed.
