@@ -1,4 +1,4 @@
--- stg_deel_public_shield_contracts.sql
+-- stg_deel_public__shield_contracts.sql
 
 {{
   config(

@@ -35,6 +35,7 @@ select
     wss.cycle_end_type,
     wss.payment_due_type,
     wss.client_signature,
+    wss.contractor_signature,
     wss.currency,
     wss.attachment,
     wss.custom_name,

@@ -36,6 +36,7 @@ select
 
     clientsignature as client_signature,
     clientsignedat as client_signed_at,
+    contractor_signature,
     contractorsignedat as contractor_signed_at,
     effectivedate as effective_date,
     completiondate as completion_date,
