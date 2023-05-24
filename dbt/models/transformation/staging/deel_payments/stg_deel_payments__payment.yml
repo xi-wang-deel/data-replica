@@ -138,3 +138,20 @@ models:
       - name: data
         description: |
           {{ doc("deel_payments_payment__data") }}
+
+      - name: account_type
+        description: |
+          {{ doc("deel_payments_payment__data_method_data_account_type") }}
+
+      - name: wire
+        description: |
+          {{ doc("deel_payments_payment__result_product_group_wire") }}
+
+      - name: payment_type
+        description: |
+          {{ doc("deel_payments_payment__data_method_data_type") }}
+
+      - name: payment_method_aba
+        description: |
+          {{ doc("deel_payments_payment__data_method_data_aba") }}
+          
