@@ -3,7 +3,7 @@
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     materialized = 'incremental',
     unique_key = 'email_event_id',
-    tags = ['daily']
+    tags = ['salesforce']
 ) }}
 
 with sendgrid_raw_email_events as (
