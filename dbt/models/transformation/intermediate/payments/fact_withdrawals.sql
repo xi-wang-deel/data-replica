@@ -90,7 +90,7 @@ select
             )
                 then 'SWIFT Bank Transfer'
         when w.payment_method = 'bank_transfer' and p.provider = 'jpmorgan'
-            and (not is_wire
+            and (not p.is_wire
             or p.payment_type = 'aba'
             or p.payment_method_aba is not null)
                 then 'Local Bank Transfer'
