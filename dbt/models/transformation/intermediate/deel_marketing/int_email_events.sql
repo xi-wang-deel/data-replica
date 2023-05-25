@@ -27,7 +27,7 @@ sendgrid_email_events as (
         'sendgrid' as source,
         email_event_id,
         email_campaign_id,
-        message_id,
+        email_chain_id,
         recipient_email_address,
         email_event,
         created_at
@@ -39,7 +39,7 @@ hubspot_email_events as (
         'hubspot' as source,
         email_event_id,
         email_campaign_id,
-        null as message_id,
+        email_chain_id,
         recipient_email_address,
         email_event,
         created_at

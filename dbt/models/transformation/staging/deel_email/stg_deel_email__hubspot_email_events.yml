@@ -1,34 +1,34 @@
 version: 2
 
 models:
-  - name: stg_salesforce_deel_email__hubspot_email_campaigns
+  - name: stg_deel_email__hubspot_email_events
     description: |
       Data Owner: Petter Premberg
 
-      Staging model for Hubspot email events (sends, opens, bounces etc). Hubspot has no id for emails, such that a
-      send and an open can be tied together, instead the events in an email chain are completely separated from each 
-      other (though we have data like recipient). One row per email event. 
+      Staging model for Hubspot email events (sends, opens, bounces etc); one row per email event. 
 
     columns:
       - name: email_event_id
         description: |
-          {{ doc("stg_salesforce_deel_email_hubspot_email_events__email_event_id") }}
+          {{ doc("stg_deel_email_hubspot_email_events__email_event_id") }}
       - name: recipient_email_address
         description: |
-          {{ doc("stg_salesforce_deel_email_hubspot_email_events__recipient_email_address") }}
+          {{ doc("stg_deel_email_hubspot_email_events__recipient_email_address") }}
       - name: email_campaign_id
         description: |
-          {{ doc("stg_salesforce_deel_email_hubspot_email_campaigns__email_campaign_id") }}
-
+          {{ doc("stg_deel_email_hubspot_email_campaigns__email_campaign_id") }}
+      - name: email_chain_id
+        description: |
+          {{ doc("stg_deel_email_hubspot_email_events__email_chain_id") }}
       - name: portal_id
         description: |
-          {{ doc("stg_salesforce_deel_email_hubspot_email_events__portal_id") }}
+          {{ doc("stg_deel_email_hubspot_email_events__portal_id") }}
       - name: app_id
         description: |
-          {{ doc("stg_salesforce_deel_email_hubspot_email_events__recipient_app_id") }}
+          {{ doc("stg_deel_email_hubspot_email_events__app_id") }}
       - name: email_event_type
         description: |
-          {{ doc("stg_salesforce_deel_email_hubspot_email_events__email_event_type") }}
+          {{ doc("stg_deel_email_hubspot_email_events__email_event_type") }}
       - name: created_at
         description: |
-          {{ doc("stg_salesforce_deel_email_hubspot_email_events__created_at") }}
+          {{ doc("stg_deel_email_hubspot_email_events__created_at") }}

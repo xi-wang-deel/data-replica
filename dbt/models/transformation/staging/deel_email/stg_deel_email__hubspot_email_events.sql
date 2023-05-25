@@ -10,6 +10,7 @@ select
     id as email_event_id,
     recipient as recipient_email_address,
     email_campaign_id,
+    sent_by_id as email_chain_id,
     portal_id,
     app_id,
     case
