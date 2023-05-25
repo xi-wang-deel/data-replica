@@ -366,7 +366,7 @@ view: fact_eor_contracts {
       when ${eor_benefit_end_date} <= current_date() then 'Terminated'
       when ${contract.status} in ('in_progress', 'processing_payment') then 'Active'
       when (${contract.status} in ('completed', 'cancelled', 'user_cancelled')
-        or ${eor_end_date_date} <= current_date()) then 'Terminated'
+        or ${eor_benefit_end_date} <= current_date()) then 'Terminated'
       else 'Inactive'
       end;;
   }
