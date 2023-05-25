@@ -1,4 +1,4 @@
-{% macro generate_payment_method_option_name() %}
+{% macro generate_custom_payment_method_name() %}
 
 case
     -- e-wallet bank transfer
@@ -14,7 +14,7 @@ case
     -- bank transfer slicing
     when w.payment_method = 'bank_transfer'
             and p.provider = 'jpmorgan'
-            and (p.is_wire or p.payment_type = 'swift_code' or p.data like '%bic%')
+            and (p.is_wire or p.payment_type = 'swift_code' or p.beneficiary_swift is not null)
         then 'SWIFT Bank Transfer'
     when w.payment_method = 'bank_transfer'
             and p.provider = 'jpmorgan'
@@ -41,5 +41,4 @@ case
     when w.payment_method = 'instant_card_transfer' then 'Instant Card Transfer'
     else w.payment_method
 end
-
 {% endmacro %}

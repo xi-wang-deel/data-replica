@@ -20,7 +20,7 @@ macros:
       - name: end_date
         description: "Any end date or timestamp to which we want to calculate duration."
 
-  - name: generate_payment_method_option_name
+  - name: generate_custom_payment_method_name
     description: |
       A macro centralizes the custom mapping logic with which we generate payment method options names
       based on data from payments and withdrawals.
