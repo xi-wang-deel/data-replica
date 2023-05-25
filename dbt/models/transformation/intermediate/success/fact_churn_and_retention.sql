@@ -61,6 +61,7 @@ stg_deel_public_eor__eor_contracts as (
 
 final as (
     select
+        cc.unique_key,
         cc.analysed_month,
         cc.contract_id,
         c.contract_oid,

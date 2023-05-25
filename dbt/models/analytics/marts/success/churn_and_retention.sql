@@ -30,6 +30,7 @@ eor_terminations as (
 
 final as (
     select
+        c.unique_key,
         c.analysed_month,
         c.contract_id,
         c.contract_oid,
