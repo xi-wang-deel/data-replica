@@ -302,7 +302,7 @@ view: fact_eor_contracts {
   dimension: benefit_end_date {
     type:  string
     group_label: "EOR Insurer fields"
-    sql: ${eor_end_date_date} ;;
+    sql: ${eor_benefit_end_date} ;;
   }
 
   dimension: salary_end_date {
@@ -431,7 +431,7 @@ view: fact_eor_contracts {
   dimension: confirmed_end_date_dd_mm_yyyy {
     group_label: "dd-mm-yyyy"
     type: string
-    sql: concat(split_part(${eor_end_date_date}, '-', 3), '-', split_part(${eor_end_date_date}, '-', 2), '-', split_part(${eor_end_date_date}, '-', 1));;
+    sql: concat(split_part(${eor_benefit_end_date}, '-', 3), '-', split_part(${eor_benefit_end_date}, '-', 2), '-', split_part(${eor_benefit_end_date}, '-', 1));;
   }
 
 
