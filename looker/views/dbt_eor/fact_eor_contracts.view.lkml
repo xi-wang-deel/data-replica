@@ -208,6 +208,22 @@ view: fact_eor_contracts {
         ;;
   }
 
+  dimension_group: eor_benefit_end {
+    type: time
+    timeframes: [
+      time,
+      date,
+    ]
+    sql: case
+          when ${eor_contract_benefits.ended_raw} is not null then ${eor_contract_benefits.ended_raw}
+          when ${eor_termination_flows.status} = 'CANCELLED' then null
+          when ${end_raw} < current_date() then coalesce(${eor_termination_flows.end_date_raw}, ${end_raw})
+          else coalesce(${eor_termination_flows.end_date_raw}, ${contract.completed_at_time})
+        end
+        ;;
+  }
+
+
   # FIELDS FOR INSURER VALUES
 
   dimension: residential_country {
@@ -347,6 +363,7 @@ view: fact_eor_contracts {
     type: string
     group_label: "EOR Insurer fields"
     sql: case
+      when ${eor_benefit_end_date} <= current_date() then 'Terminated'
       when ${contract.status} in ('in_progress', 'processing_payment') then 'Active'
       when (${contract.status} in ('completed', 'cancelled', 'user_cancelled')
         or ${eor_end_date_date} <= current_date()) then 'Terminated'
@@ -357,9 +374,12 @@ view: fact_eor_contracts {
   dimension: is_insurer_list {
     type: yesno
     group_label: "EOR Insurer fields"
-    sql:  (${contract.status} in ('in_progress', 'processing_payment')
+    sql:  (
+          ${eor_benefit_end_date} >= current_date()
+          or ${contract.status} in ('in_progress', 'processing_payment')
           or (${contract.status} in ('completed', 'cancelled', 'user_cancelled')
-            and ${eor_end_date_date} >= current_date()))
+            and ${eor_end_date_date} >= current_date())
+          )
           and ${contract.client_signed_raw} is not null
           and ${contract.contractor_signed_raw} is not null
           and ${employee_contract.client_signed_raw} is not null
@@ -370,9 +390,12 @@ view: fact_eor_contracts {
   dimension: is_insurer_list_3_months {
     type: yesno
     group_label: "EOR Insurer fields"
-    sql:  (${contract.status} in ('in_progress', 'processing_payment')
+    sql:  (
+          ${eor_benefit_end_date} >= current_date() - interval '3 month'
+          or ${contract.status} in ('in_progress', 'processing_payment')
           or (${contract.status} in ('completed', 'cancelled', 'user_cancelled')
-            and ${eor_end_date_date} >= current_date() - interval '3 month'))
+            and ${eor_end_date_date} >= current_date() - interval '3 month')
+          )
           and ${contract.client_signed_raw} is not null
           and ${contract.contractor_signed_raw} is not null
           and ${employee_contract.client_signed_raw} is not null
