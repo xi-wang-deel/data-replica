@@ -77,7 +77,7 @@ select
     t.transaction_currency,
     iff((w.used_psp = 'coinbase' or w.payment_method = 'coinbase'), w.currency, t.transaction_currency) as transaction_currency_with_crypto,
     iff(t.transaction_currency in ('USD', 'USDC'), 1, ifnull(w.rates['rates'][t.transaction_currency], c.fx_rate))::numeric(38, 8) as conversion_rate,
-    {{ generate_payment_method_option_name() }} as payment_method_option,
+    {{ generate_custom_payment_method_name() }} as custom_payment_method,
 
     -- Numerics
     w.settlement_amount,

@@ -33,7 +33,7 @@ select
     )::text as legal_type,
     data['method']['data']['account_type']::varchar as account_type,
     data['method']['data']['type']::varchar as payment_type,
-    data['method']['data']['aba']::varchar as payment_method_aba,
+    coalesce(data['method']['data']['aba'], data['aba'])::varchar as payment_method_aba,
 
     -- Numerics
     amount,

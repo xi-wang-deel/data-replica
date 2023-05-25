@@ -36,7 +36,7 @@ select
     used_psp,
     purpose,
     approval_required_reason,
-    payment_method_option,
+    custom_payment_method,
 
     -- Numerics
     settlement_amount,
