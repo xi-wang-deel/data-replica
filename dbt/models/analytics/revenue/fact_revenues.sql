@@ -189,9 +189,22 @@ select
     b.revenue_in_local_currency,
     b.currency,
     b.fx_rate,
-    b.reve_in_usd as revenue_in_usd,
-    b.reve_in_usd as mrr_in_usd,
-    b.reve_in_usd * 12 as arr_in_usd,
+    /*
+        manual modifications to ARR / Revenues provided every month by Dor/PHB here: https://docs.google.com/spreadsheets/d/1KPG0VQN1DfaoyyccdCJzTQk139BhYDbMGyCseQJrUkQ/edit#gid=0
+    */
+    case
+        when to_char(b.revenue_date, 'YYYY-MM') = '2023-04' and b.revenue_stream_id = 36 then b.reve_in_usd + (56069 / b.rows_in_mth_per_rev_stream)
+        when to_char(b.revenue_date, 'YYYY-MM') = '2023-04' and b.revenue_stream_id = 52 then b.reve_in_usd + (133722 / b.rows_in_mth_per_rev_stream)
+        else b.reve_in_usd
+    end as revenue_in_usd,
+    revenue_in_usd as mrr_in_usd,
+    case
+        when to_char(b.revenue_date, 'YYYY-MM') = '2023-03' and b.revenue_stream_id = 36 then (b.reve_in_usd * 12 + (100291 / b.rows_in_mth_per_rev_stream))
+        when to_char(b.revenue_date, 'YYYY-MM') = '2023-04' and b.revenue_stream_id = 36 then (b.reve_in_usd + (56069 / b.rows_in_mth_per_rev_stream)) * 12
+        when to_char(b.revenue_date, 'YYYY-MM') = '2023-03' and b.revenue_stream_id = 52 then (b.reve_in_usd * 12 - (367443 / b.rows_in_mth_per_rev_stream))
+        when to_char(b.revenue_date, 'YYYY-MM') = '2023-04' and b.revenue_stream_id = 52 then (b.reve_in_usd * 12 + (33430 / b.rows_in_mth_per_rev_stream) + (133722 / b.rows_in_mth_per_rev_stream) * 12)
+        else b.reve_in_usd * 12
+    end as arr_in_usd,
     b.revenue_key,
     b.status,
     b.modification_category
