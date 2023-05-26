@@ -29,6 +29,21 @@ view: salesforce_model {
     sql: ${TABLE}."LEAD_CREATED_DATE" ;;
   }
 
+  dimension_group: lead_last_activity {
+    group_label: "Leads"
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."LEAD_LAST_ACTIVITY_DATE" ;;
+  }
+
   dimension: lead_owner_id {
     group_label: "Leads"
     type: string
@@ -481,6 +496,21 @@ view: salesforce_model {
     sql: ${TABLE}."ONBOARDING_COMPLETED_DATE" ;;
   }
 
+  dimension_group: opportunity_last_activity {
+    group_label: "Opportunities"
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."OPPORTUNITY_LAST_ACTIVITY_DATE" ;;
+  }
+
   dimension: client_first_payment_date {
     group_label: "Opportunities"
     type: date
@@ -575,6 +605,21 @@ view: salesforce_model {
     group_label: "Accounts"
     type: string
     sql: ${TABLE}."EXPERIENCE_OWNER" ;;
+  }
+
+  dimension_group: account_last_activity {
+    group_label: "Accounts"
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."ACCOUNT_LAST_ACTIVITY_DATE" ;;
   }
 
   dimension: account_type {
