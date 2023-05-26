@@ -20,7 +20,9 @@
     c.last_login,
     c.last_login_google,
     c.last_login_password,
-    c.last_login_totp
+    c.last_login_totp,
+    c.lead_source_details,
+    c.lead_source_asset
 
     from {{ ref('active_salesforce_contacts') }} as c
 

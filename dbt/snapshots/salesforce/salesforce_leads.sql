@@ -47,6 +47,7 @@ select
     is_unread_by_owner,
     created_by_id,
     last_modified_by_id,
+    lead_source_asset_c,
     system_modstamp,
     last_activity_date,
     last_viewed_date,
