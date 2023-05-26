@@ -1,0 +1,69 @@
+{{ config(
+    materialized = 'table',
+    unique_key = 'unique_key',
+    schema = 'deel_extra',
+    tags = ['wework', 'hourly']
+) }}
+
+
+with date_base as (
+
+    select
+        date,
+        case
+            when date = last_day(date) and date_trunc('month', date) != date_trunc('month', current_date()) then 1
+            when date = current_date() then 1
+            else 0
+        end as is_month_last_day_or_now
+    from {{ ref('dim_date') }}
+    where date <= current_date()
+
+),
+
+wework_accesses as (
+
+    select
+        id as wework_id,
+        activated_at,
+        cancelled_at,
+        contract_id,
+        created_at
+    from {{ active_snapshot('wework_access_snapshot') }} as w
+
+),
+
+orgs as (
+
+    select
+        c.contract_id,
+        bt.organization_id
+    from {{ ref('stg_public__contract') }} as c
+        left join {{ ref('base_team') }} as bt
+            on c.team_id = bt.team_id
+
+),
+
+final as (
+
+    select
+        {{ dbt_utils.surrogate_key(['w.wework_id', 'd.date']) }} as unique_key,
+
+        d.date,
+        d.is_month_last_day_or_now,
+
+        w.wework_id,
+        w.activated_at,
+        w.cancelled_at,
+        w.contract_id,
+        w.created_at,
+
+        o.organization_id
+from date_base as d
+    left join wework_accesses as w
+        on d.date between w.activated_at and coalesce(w.cancelled_at, current_date())
+    left join orgs as o
+        on w.contract_id = o.contract_id
+)
+
+select *
+from final
