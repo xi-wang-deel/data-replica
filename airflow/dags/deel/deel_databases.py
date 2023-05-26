@@ -133,7 +133,7 @@ def build_dbt_models(**context):
 dag = DAG(
     dag_id="deel_databases",
     schedule_interval="0 */2 * * 1-5"
-    if datetime.utcnow().isoweekday() not in (6, 7)
+    if datetime.datetime.utcnow().isoweekday() not in (6, 7)
     else "0 */4 * * 6-7",
     tags=["raw", "fivetran", "deel_platform", "vitally"],
     default_args=default_args,
