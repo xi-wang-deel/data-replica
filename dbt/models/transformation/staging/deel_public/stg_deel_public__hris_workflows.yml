@@ -1,0 +1,64 @@
+version: 2
+
+models:
+
+  - name: stg_deel_public__hris_workflows
+    description: |
+      Data Owner: Elijah Evans, Platform Team
+      Slack Channel ID: C053J8H89K2
+
+      DEV Owner: Gadi Maizler, HRIS-Automation Team Lead
+
+      This stg file is for the active data from our deel_public.hris_workflows data source in PostgreSQL.
+
+    columns:
+      - name: hris_workflow_id
+        description: |
+          {{ doc("deel_public_hris_workflows__id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: oid
+        description: |
+          {{ doc("deel_public_hris_workflows__oid") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("deel_public_hris_workflows__organization_id") }}
+
+      - name: name
+        description: |
+          {{ doc("deel_public_hris_workflows__name") }}
+
+      - name: description
+        description: |
+          {{ doc("deel_public_hris_workflows__description") }}
+
+      - name: is_active
+        description: |
+          {{ doc("deel_public_hris_workflows__is_active") }}
+
+      - name: created_by
+        description: |
+          {{ doc("deel_public_hris_workflows__created_by") }}
+
+      - name: modified_by
+        description: |
+          {{ doc("deel_public_hris_workflows__modified_by") }}
+
+      - name: last_triggered_at
+        description: |
+          {{ doc("deel_public_hris_workflows__last_triggered_at") }}
+
+      - name: next_trigger_at
+        description: |
+          {{ doc("deel_public_hris_workflows__next_trigger_at") }}
+
+      - name: modified_at
+        description: |
+          {{ doc("deel_public_hris_workflows__modified_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_public_hris_workflows__created_at") }}

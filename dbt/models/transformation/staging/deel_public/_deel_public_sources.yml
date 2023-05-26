@@ -1,0 +1,9 @@
+version: 2
+
+sources:
+  - name: deel_public
+    schema: deel_public
+    database: RAW
+    tables:
+        - name: hris_workflow_histories
+        - name: hris_workflows
