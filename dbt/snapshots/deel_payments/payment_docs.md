@@ -79,6 +79,18 @@ JSON object with payment details. i.e: address, account information
     {% docs deel_payments_payment__data_legal_type %}
     {% enddocs %}
 
+    {% docs deel_payments_payment__data_method_data_account_type %}
+    Account type
+    {% enddocs %}
+
+    {% docs deel_payments_payment__data_method_data_type %}
+    Payment type
+    {% enddocs %}
+
+    {% docs deel_payments_payment__data_method_data_aba %}
+    American banks association
+    {% enddocs %}
+
 {% docs deel_payments_payment__client_ref %}
 References the transaction.id and withdrawal.internal_tx_id from public schema.
 {% enddocs %}
@@ -108,6 +120,10 @@ JSON object with return data from provider payment attempt
 
     {% docs deel_payments_payment__result_is_error %}
     0/1 (should be True/False)
+    {% enddocs %}
+
+    {% docs deel_payments_payment__result_product_group_wire %}
+    Is wire (True/False)
     {% enddocs %}
 
 {% docs deel_payments_payment__updated_at %}
