@@ -9,6 +9,7 @@ sources:
       - name: automationrules
       - name: benefit_providers
       - name: client_methods
+      - name: client_balance_transactions
       - name: contract
       - name: contractfiles
       - name: contractorfiles

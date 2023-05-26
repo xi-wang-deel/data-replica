@@ -1,0 +1,61 @@
+version: 2
+
+snapshots:
+  - name: deel_public__client_balance_transactions_snapshot
+    description: |
+      Data Owner: Daniel Horvath
+
+      DEV Owner: Pay-in
+
+      This snapshot is for tracking historical logs from our deel_public.client_balance_transactions data source in PostgreSQL.
+
+      Table for storing client balances
+
+    columns:
+      - name: id
+        description: |
+          {{ doc("deel_public_client_balance_transactions__id") }}
+        tests:
+          - unique:
+              where: "dbt_valid_to is null"
+          - not_null
+
+      - name: id
+        description: |
+          {{ doc("deel_public_client_balance_transactions__id") }}
+
+      - name: oid
+        description: |
+          {{ doc("deel_public_client_balance_transactions__oid") }}
+
+      - name: amount
+        description: |
+          {{ doc("deel_public_client_balance_transactions__amount") }}
+
+      - name: currency
+        description: |
+          {{ doc("deel_public_client_balance_transactions__currency") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("deel_public_client_balance_transactions__organization_id") }}
+
+      - name: item_id
+        description: |
+          {{ doc("deel_public_client_balance_transactions__item_id") }}
+
+      - name: idempotency_key
+        description: |
+          {{ doc("deel_public_client_balance_transactions__idempotency_key") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_public_client_balance_transactions__created_at") }}
+
+      - name: cancelled_at
+        description: |
+          {{ doc("deel_public_client_balance_transactions__cancelled_at") }}
+
+      - name: type
+        description: |
+          {{ doc("deel_public_client_balance_transactions__type") }}
