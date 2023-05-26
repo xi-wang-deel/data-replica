@@ -161,15 +161,19 @@ select
             when previous_id = 4 and next_id = 148 then 'Active - compliance docs - awaiting review'
             when previous_id = 148 and next_id = 149 then 'Active - compliance docs rejected'
             when previous_id = 148 and next_id = 150 then 'Active - compliance docs approved'
+            when previous_id = 150 and next_id = 148 then 'Active - compliance docs - awaiting review'
             when previous_id = 4 and next_id = 153 then 'Active - employment info updated - awaiting review'
             when previous_id = 153 and next_id = 154 then 'Active - employment info rejected'
             when previous_id = 153 and next_id = 155 then 'Active - employment info approved'
+            when previous_id = 154 and next_id = 153 then 'Active - employment info rejected'
             when previous_id = 4 and next_id = 156 then 'Active - payroll info updated - awaiting review'
             when previous_id = 156 and next_id = 157 then 'Active - payroll info rejected'
             when previous_id = 156 and next_id = 158 then 'Active - payroll info approved'
+            when previous_id = 157 and next_id = 156 then 'Active - payroll info updated - awaiting review'
             when previous_id = 4 and next_id = 192 then 'Active - missing onboarding data provided - awaiting review'
             when previous_id = 192 and next_id = 193 then 'Active - missing onboarding data rejected'
             when previous_id = 192 and next_id = 194 then 'Active - missing onboarding data approved'
+            when previous_id = 193 and next_id = 192 then 'Active - missing onboarding data provided - awaiting review'
         end as event_name,
         case
             when event_name in ('Active - compliance docs - awaiting review', 'Active - employment info updated - awaiting review', 'Active - payroll info updated - awaiting review', 'Active - missing onboarding data provided - awaiting review') then event_name
