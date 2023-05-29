@@ -92,9 +92,9 @@ scheduled_run = DeelCommunitiesOperator(
 
 manual_run = DeelCommunitiesOperator(
     dag=dag,
-    task_id="scheduled_run_get_data",
-    from_date="{{ data_interval_start }}",
-    to_date="{{ data_interval_end }}",
+    task_id="manual_run_get_data",
+    from_date="{{ dag_run.conf['from_date'] }}",
+    to_date="{{ dag_run.conf['to_date'] }}",
 )
 
 load_delta = PythonOperator(
