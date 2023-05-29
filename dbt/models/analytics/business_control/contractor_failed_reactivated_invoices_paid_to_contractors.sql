@@ -68,7 +68,6 @@ dim_organization as (
         and (parent_invoices.STATUS) = 'failed'
         and ((child_invoices.IS_PARENT_INVOICE) = false
         and (parent_invoices.IS_PARENT_INVOICE) = true )
-
 )
 
 ,child_invoices as (
