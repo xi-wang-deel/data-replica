@@ -19,6 +19,7 @@ select
     currency, 
     currency_code, 
     currency_number as currency_id, 
-    rating
+    rating,
+    region_tier
 from {{ ref('countries') }}
 order by 1

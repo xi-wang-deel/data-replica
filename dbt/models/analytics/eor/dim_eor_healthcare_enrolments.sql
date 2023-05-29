@@ -29,9 +29,14 @@ select
     bp.name as health_provider,
     pp.name as health_plan, 
     coalesce(ec.actual_start_date, c.effective_date) as benefit_start_date,
-    iff(ec.end_date < current_date(), coalesce(term.end_date, ec.end_date), term.end_date) as confirmed_benefit_end_date,
+    case
+        when ecb.ended_at is not null then ecb.ended_at
+        when ec.end_date < current_date() then coalesce(term.end_date, ec.end_date)
+        else coalesce(term.end_date, c.completed_at)
+    end as confirmed_benefit_end_date,
     c.status in ('in_progress', 'processing_payment', 'waiting_for_client_payment', 'completed', 'cancelled', 'user_cancelled') as is_insurer_list,
     case
+        when confirmed_benefit_end_date <= current_date() then 'Terminated'
         when c.status in ('in_progress', 'processing_payment') then 'Active'
         when (c.status in ('completed', 'cancelled', 'user_cancelled')
             or confirmed_benefit_end_date <= current_date()) then 'Terminated'

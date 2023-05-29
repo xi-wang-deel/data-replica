@@ -324,6 +324,7 @@ contract_is_latest_no_payment as (
 
 final as (
     select
+        {{ dbt_utils.surrogate_key(['c.analysed_month', 'c.contract_id', 'c.organization_id']) }} as unique_key,
         c.analysed_month,
         c.contract_id,
         c.contract_activity_type,

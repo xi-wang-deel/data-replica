@@ -14,6 +14,7 @@ select distinct
     o.name as opportunity_name,
     o.stage_name as stage_name, -- TO DISCUSS // ETL CHANGE
     o.lead_source as lead_source,
+    iff(o.lead_source_detail_c is null, 'not-set', o.lead_source_detail_c) as lead_source_details,
     o.partner_lead_source_c as partner_ref_code,
     o.first_demo_date_c as first_demo_date,
     o.probability as probability, -- TO DISCUSS

@@ -1,0 +1,19 @@
+version: 2
+
+models:
+
+  - name: stg_deel_public__hris_workflow_histories
+    description: |
+      Data Owner: Elijah Evans, Platform Team
+      Slack Channel ID: C053J8H89K2
+
+      DEV Owner: Gadi Maizler, HRIS-Automation Team Lead
+
+      This stg file is for the source data from our deel_public.hris_workflow_histories data source in PostgreSQL.
+
+    columns:
+      - name: hris_workflow_execution_id
+        description: Unique id for each row
+        tests:
+          - unique
+          - not_null

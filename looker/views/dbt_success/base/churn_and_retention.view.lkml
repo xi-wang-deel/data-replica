@@ -181,6 +181,20 @@ view: churn_and_retention {
     sql: ${TABLE}."IS_ORG_INTEGRATED" ;;
   }
 
+  dimension: is_org_wework {
+    group_label: "Organization Dimensions"
+    description: "Boolean that displays if the organization has any active WeWork pass in the given month."
+    type: yesno
+    sql: ${TABLE}."IS_ORG_WEWORK" ;;
+  }
+
+  dimension: is_org_hofy {
+    group_label: "Organization Dimensions"
+    description: "Boolean that displays if the organization has any active Hofy equipment in the given month."
+    type: yesno
+    sql: ${TABLE}."IS_ORG_HOFY" ;;
+  }
+
   dimension: has_onboarding_assignment {
     group_label: "Organization Dimensions"
     description: "Returns TRUE if assigned sf_csm_id value belongs to a salesforce user with sub_department_c equal to 'Onboarding'. The process dependency is that an organization assigned to an OBM is still in Onboarding, or no longer managed."

@@ -77,6 +77,11 @@ models:
       This model is designed to compare month over month activity to output a churn labeling system for both the contract and organization level. This model will only account for SaaS revenues where a contract is attributed.
     columns:
 
+      - name: unique_key
+        description: 'Unique id for a single row. Representing a contract per organization per month.'
+        tests:
+          - unique
+
       - name: analysed_month
         description: |
           {{ doc("int_churn_and_retention__analysed_month") }}
@@ -286,6 +291,11 @@ models:
       
       In this layer of the Churn Model, we joing to external models to add insightful attributes around contracts and organizations, such as termination and churn reasons.
     columns:
+
+      - name: unique_key
+        description: 'Unique id for a single row. Representing a contract per organization per month.'
+        tests:
+          - unique
 
       - name: analysed_month
         description: |

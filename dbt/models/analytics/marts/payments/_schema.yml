@@ -468,6 +468,64 @@ models:
           - unique
           - not_null
 
+  - name: client_balance_transactions
+    description: |
+      Data Owner: Daniel Horvath
+
+      DEV Owner: Pay-in
+
+      This model is for surfacing the client balance transaction data in the Analytics database.
+
+      The table stores client balances. Each row is a contribution (either negative or positive) to the clients balance.
+
+    columns:
+      - name: client_balance_transaction_id
+        description: |
+          {{ doc("deel_public_client_balance_transactions__id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: client_balance_transaction_oid
+        description: |
+          {{ doc("deel_public_client_balance_transactions__oid") }}
+
+      - name: amount
+        description: |
+          {{ doc("deel_public_client_balance_transactions__amount") }}
+
+      - name: amount_usd
+        description: |
+          Amount converted to USD
+
+      - name: currency
+        description: |
+          {{ doc("deel_public_client_balance_transactions__currency") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("deel_public_client_balance_transactions__organization_id") }}
+
+      - name: item_id
+        description: |
+          {{ doc("deel_public_client_balance_transactions__item_id") }}
+
+      - name: idempotency_key
+        description: |
+          {{ doc("deel_public_client_balance_transactions__idempotency_key") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_public_client_balance_transactions__created_at") }}
+
+      - name: cancelled_at
+        description: |
+          {{ doc("deel_public_client_balance_transactions__cancelled_at") }}
+
+      - name: type
+        description: |
+          {{ doc("deel_public_client_balance_transactions__type") }}
+
 exposures:
 
   - name: share_authorizations

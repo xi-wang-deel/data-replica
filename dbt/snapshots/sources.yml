@@ -9,6 +9,7 @@ sources:
       - name: automationrules
       - name: benefit_providers
       - name: client_methods
+      - name: client_balance_transactions
       - name: contract
       - name: contractfiles
       - name: contractorfiles
@@ -91,11 +92,8 @@ sources:
       - name: edd2screenings
       - name: referral_invitations
       - name: paymentmethods
-      - name: eor_terminations
-      - name: eor_termination_steps
       - name: productreviews
       - name: eor_country_data
-      - name: eor_termination_notes
       - name: countryemployerworkitems
       - name: countryemployerchecks
       - name: entity_tags
@@ -127,7 +125,6 @@ sources:
       - name: files
       - name: worker_document_requirements
       - name: trusted_devices
-
 
   - name: deel_admin
     database: RAW

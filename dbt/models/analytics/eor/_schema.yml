@@ -398,7 +398,6 @@ models:
       - name: quote_responded_at
         description: "TO BE REMOVED - incomplete data"
 
-      #todo: TO BE CHANGED is_termination_in_progress - change source to fact_eor_terminations
       - name: is_termination_in_progress
         description: "TO BE CHANGED - link it to new termination flow"
 

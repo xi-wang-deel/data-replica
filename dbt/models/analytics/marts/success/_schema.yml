@@ -12,6 +12,11 @@ models:
       This is the production/analytics version of the Churn Model, which is utilized in the Looker Churn and Return explore. This model is designed to compare month over month activity to output a churn labeling system for both the contract and organization level. We only account for SaaS revenues where a contract ID is attributed.
     columns:
 
+      - name: unique_key
+        description: 'Unique id for a single row. Representing a contract per organization per month.'
+        tests:
+          - unique
+
       - name: analysed_month
         description: |
           {{ doc("int_churn_and_retention__analysed_month") }}

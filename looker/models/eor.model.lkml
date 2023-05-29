@@ -554,7 +554,15 @@ explore: pit_operational_tracking {
   from: dim_pit_operational_tracking}
 
 explore: eor_active_contracts_aggregated {
-  from: agg_eor_active_contracts}
+  from: agg_eor_active_contracts
+
+  join: employment_country {
+    from: dim_country
+    type: left_outer
+    sql_on: ${eor_active_contracts_aggregated.employment_country} = ${employment_country.country} ;;
+    relationship: many_to_one
+  }
+}
 
 explore: eor_contracts_expected_to_start_aggregated {
   from: agg_eor_contracts_expected_to_start}

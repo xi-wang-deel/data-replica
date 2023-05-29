@@ -74,6 +74,7 @@ select
     deposit_months_eor_c,
     employee_address_eor_c,
     employee_nationality_eor_c,
+    lead_source_asset_c,
     employment_state_eor_c,
     end_date_eor_c,
     monthly_employer_cost_eor_c,

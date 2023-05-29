@@ -30,6 +30,7 @@ eor_terminations as (
 
 final as (
     select
+        c.unique_key,
         c.analysed_month,
         c.contract_id,
         c.contract_oid,
@@ -55,6 +56,8 @@ final as (
         c.has_work_visa_contract,
         c.organization_id,
         c.is_org_integrated,
+        c.is_org_wework,
+        c.is_org_hofy,
         c.org_integration_types,
         c.has_onboarding_assignment,
         c.org_first_month,
