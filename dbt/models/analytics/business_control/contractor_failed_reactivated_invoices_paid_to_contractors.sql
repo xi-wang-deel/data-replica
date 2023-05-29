@@ -9,7 +9,6 @@
 with
 
 --------- ###### Invoices ##########
-
 dim_organization as (
     select
         organization_id,
@@ -80,7 +79,6 @@ child_invoices as (
 ),
 
 --------- ###### Contract balance ##########
-
 balances as (
     select
     -- transaction
@@ -162,7 +160,6 @@ balances_agg_usd as (
 )
 
 --------- ####### Final query ########
-
 select
     balances_agg_usd.profile_Id,
     balances_agg_usd.currency,
