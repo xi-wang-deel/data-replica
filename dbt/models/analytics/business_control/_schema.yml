@@ -205,3 +205,4 @@ models:
       - name: impact_flags
         description: |
           {{ doc("contractor_withdrawals_fintech_margin__impact_flags") }}
+
