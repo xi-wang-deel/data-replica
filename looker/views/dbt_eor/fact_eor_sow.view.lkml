@@ -408,9 +408,24 @@ view: fact_eor_sow {
     sql: ${TABLE}."ACTIONED_BY" ;;
   }
 
+  dimension: actioner_email {
+    type: string
+    sql: ${TABLE}."ACTIONER_EMAIL" ;;
+  }
+
   dimension: requested_by {
     type: number
     sql: ${TABLE}."REQUESTED_BY" ;;
+  }
+
+  dimension: requester_name {
+    type: string
+    sql: ${TABLE}."REQUESTER_NAME" ;;
+  }
+
+  dimension: requester_email {
+    type: string
+    sql: ${TABLE}."REQUESTER_EMAIL" ;;
   }
 
   dimension: notice_period_after_probation {

@@ -1,5 +1,5 @@
 {{ config(
-    materialized = "table",
+    materialized = "view",
     schema = "deel_public",
     tags = ['hourly', 'eor']
 ) }}
@@ -76,30 +76,7 @@ select
 
     -- Variants
     amended_items,
-    work_schedule,
-
-    -- Custom
-    row_number() over(partition by eor_contract_id order by created_at asc) as amendments_order,
-    iff(row_number() over(partition by eor_contract_id order by created_at desc) = 1 and amendments_order != 1, true, false) as is_last_amendment,
-    iff(datediff('day', created_at, current_date()) > 30, ' 30 days +', to_char(created_at, 'yyyy-mm-dd')) as created_date_category,
-    iff(is_initial = false, concat('https://admin.deel.network/eor/', eor_sow_id, '/amendment'), null) as amendment_admin_link,
-    datediff(minute, updated_at, current_timestamp()) / 60 as hours_since_last_sow_update,
-    hours_since_last_sow_update / 24 as days_since_last_sow_update,
-    {{ datediff_hours_excluding_weekends('updated_at', current_timestamp()) }} as business_hours_since_last_sow_update,
-    business_hours_since_last_sow_update / 24 as business_days_since_last_sow_update,
-    coalesce(eor_client_signed_at, current_timestamp()) as countersinged_at_or_now,
-
-    -- Custom processing times
-    iff(sent_to_client_at < client_signed_at, datediff(minute, sent_to_client_at, client_signed_at) / 60, null) as time_amendment_sent_to_client_to_signed_by_client_hours,
-    iff(sent_to_employee_at < employee_signed_at, datediff(minute, sent_to_employee_at, employee_signed_at) / 60, null) as time_amendment_sent_to_employee_to_signed_by_employee_hours,
-    iff(created_at < coalesce(eor_client_signed_at, current_timestamp()), datediff(minute, created_at, coalesce(eor_client_signed_at, current_timestamp())) / 60, null) as total_processing_time_hours,
-    coalesce(total_processing_time_hours, 0) - coalesce(time_amendment_sent_to_client_to_signed_by_client_hours, 0) - coalesce(time_amendment_sent_to_employee_to_signed_by_employee_hours, 0) as deel_processing_time_hours,
-
-    -- Custom processing times excluding weekends
-    iff(sent_to_client_at < client_signed_at, {{ datediff_hours_excluding_weekends('sent_to_client_at', 'client_signed_at') }}, null) as time_amendment_sent_to_client_to_signed_by_client_business_hours,
-    iff(sent_to_employee_at < employee_signed_at, {{ datediff_hours_excluding_weekends('sent_to_employee_at', 'employee_signed_at') }}, null) as time_amendment_sent_to_employee_to_signed_by_employee_business_hours,
-    iff(created_at < coalesce(eor_client_signed_at, current_timestamp()), {{ datediff_hours_excluding_weekends('created_at', 'countersinged_at_or_now') }}, null) as total_processing_time_business_hours,
-    coalesce(total_processing_time_business_hours, 0) - coalesce(time_amendment_sent_to_client_to_signed_by_client_business_hours, 0) - coalesce(time_amendment_sent_to_employee_to_signed_by_employee_business_hours, 0) as deel_processing_time_business_hours
+    work_schedule
 
 from
     {{ active_snapshot('eor_sow_snapshot') }}
