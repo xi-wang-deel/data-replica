@@ -147,10 +147,5 @@ models:
   - name: contractor_fee_monthly_checks
     description: |
       Data Owner: Kevyn Borges
-      This model brings the business controls monthly checks for on going and payg contracts together contracts. More info in ("https://www.notion.so/deel/Contractor-SaaS-Fee-Revenue-Control-f5a0861db71e45cc9e25d742994c5c56")
-
-  - name: contractor_failed_reactivated_invoices_paid_to_contractors
-    description: |
-      Data Owner: Henrique Akio
-      The finance team uses this model to have visibility of the invoices paid to the contractor, but with an error in the pay-in by the customer.      
+      This model brings the business controls monthly checks for on going and payg contracts together contracts. More info in ("https://www.notion.so/deel/Contractor-SaaS-Fee-Revenue-Control-f5a0861db71e45cc9e25d742994c5c56")      
 
