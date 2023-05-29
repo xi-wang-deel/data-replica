@@ -86,7 +86,7 @@ balances as (
         date_trunc('day', t.created_at) as created_at,
         t.transaction_currency,
         t.transaction_type,
-        iff(transaction_type = 'pay_out', t.amount_local_currency * -1, t.amount_local_currency) as amount_local_currency,
+        iff(t.transaction_type = 'pay_out', t.amount_local_currency * -1, t.amount_local_currency) as amount_local_currency,
 
     -- profile
         p.profile_type as type,
@@ -108,9 +108,7 @@ balances as (
         c.status as contract_status,
         c.timezone
 
---     from raw.deel_public.transaction as t
     from {{ ref('fact_transactions') }} as t
---     inner join raw.deel_public.profile as p
     inner join {{ ref('dim_profile') }} as p
         on p.profile_id = t.profile_id
     left join {{ ref('fact_contracts') }} as c
