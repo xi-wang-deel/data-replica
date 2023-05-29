@@ -17,9 +17,9 @@ dim_organization as (
 
     from {{ ref('dim_organization') }}
     where total_contracts_ever > 0 or account_id is not null
-)
+),
 
-,reactivated_invoices as (
+reactivated_invoices as (
     select
         -- contract
         child_invoices.contract_id as contract_id,
@@ -52,41 +52,41 @@ dim_organization as (
 
     from {{ ref('fact_invoices') }} as child_invoices
     full outer join {{ ref('fact_invoices') }} as parent_invoices
-        on (child_invoices.PARENT_INVOICE_ID) = (parent_invoices.INVOICE_ID)
+       on (child_invoices.parent_invoice_id) = (parent_invoices.invoice_id)
     left join {{ ref('dim_team') }} as team
-        on (child_invoices.TEAM_ID) = (team.TEAM_ID)
+       on (child_invoices.team_id) = (team.team_id)
     left join dim_organization as organization
-        on (team.ORGANIZATION_ID) = (organization.ORGANIZATION_ID)
+       on (team.organization_id) = (organization.organization_id)
     left join {{ ref('dim_profile') }} as client
-        on (parent_invoices.CLIENT_PROFILE_ID) = (client.PROFILE_ID)
+       on (parent_invoices.client_profile_id) = (client.profile_id)
     left join {{ ref('dim_profile') }} as child_contractor
-        on (child_invoices.TRANSFORMED_CONTRACTOR_PROFILE_ID) = (child_contractor.PROFILE_ID)
+       on (child_invoices.transformed_contractor_profile_id) = (child_contractor.profile_id)
     left join {{ ref('dim_automation_rule') }} as automation_rules
-        on (parent_invoices.AUTOMATION_RULE_ID) = (automation_rules.AUTOMATION_RULE_ID)
-    where (child_invoices.IS_PAID_TO_CONTRACTOR)
-        and (parent_invoices.PAYMENT_METHOD) <> 'internal'
-        and (parent_invoices.STATUS) = 'failed'
-        and ((child_invoices.IS_PARENT_INVOICE) = false
-        and (parent_invoices.IS_PARENT_INVOICE) = true )
-)
+       on (parent_invoices.automation_rule_id) = (automation_rules.automation_rule_id)
+    where (child_invoices.is_paid_to_contractor)
+       and (parent_invoices.payment_method) <> 'internal'
+       and (parent_invoices.status) = 'failed'
+       and ((child_invoices.is_parent_invoice) = false
+       and (parent_invoices.is_parent_invoice) = true )
+),
 
-,child_invoices as (
+child_invoices as (
     select
         invoice_id,
         amount_usd,
         status,
         reactivated_invoice_id
     from {{ ref('fact_invoices') }}
-)
+),
 
 --------- ###### Contract balance ##########
 
-,balances as (
+balances as (
     select
     -- transaction
         t.user_id as profile_id,
         t.contract_id,
-        DATE_TRUNC('day', t.created_at) as created_at,
+        date_trunc('day', t.created_at) as created_at,
         t.currency,
         t.transaction_type,
         t.amount,
@@ -99,11 +99,11 @@ dim_organization as (
 
     -- contract
         c.organization_id,
-        CASE
-            WHEN c.organization_id = '3536' THEN 'deel'
-            WHEN c.contract_type_group = 'eor' THEN 'eor'
-            ELSE 'contractor'
-        END AS contract_type_group,
+        case
+           when c.organization_id = '3536' then 'deel'
+           when c.contract_type_group = 'eor' then 'eor'
+           else 'contractor'
+        end as contract_type_group,
         c.job_title_id,
         c.seniority_level,contract_type,
         c.is_latest_contract_for_contractor,
@@ -115,11 +115,11 @@ dim_organization as (
         on p.id = t.user_id
     left join dbt_postgres_rds.fact_contracts as c
         on c.contract_id = t.contract_id
-    where t.deleted_at IS NULL
+    where t.deleted_at is null
       and t.user_id >= 0
-)
+),
 
-,fx_rate_dec as (
+fx_rate_dec as (
     select
         fact_transactions.transaction_currency,
         avg(fact_transactions.currency_fx_rate) as currency_fx_rate
@@ -129,9 +129,9 @@ dim_organization as (
         and last_transaction_currency.transaction_currency = fact_transactions.transaction_currency
         and transaction_type = 'pay_out'
     group by 1
-)
+),
 
-,balances_agg as (
+balances_agg as (
     select
         profile_Id,
         contract_type_group,
@@ -142,9 +142,9 @@ dim_organization as (
     from balances
     group by 1,2,3
     order by net_position desc
-)
+),
 
-,balances_agg_usd as (
+balances_agg_usd as (
     select
         profile_Id,
         currency,
@@ -154,7 +154,6 @@ dim_organization as (
         net_position/currency_fx_rate as net_position_usd,
         sum_pay_out/currency_fx_rate as sum_pay_out_usd,
         sum_pay_in/currency_fx_rate as sum_pay_in_usd
-
 
     from balances_agg
     left join fx_rate_dec
@@ -201,12 +200,11 @@ select
     reactivated_invoices.child_invoices_contractor_profile_id,
     reactivated_invoices.automation_rules_name,
 
-    iff(reactivated_child_invoices_l5.invoice_id IS NULL,0, 1) +
-        iff(reactivated_child_invoices_l4.invoice_id IS NULL,0, 1) +
-        iff(reactivated_child_invoices_l3.invoice_id IS NULL,0, 1) +
-        iff(reactivated_child_invoices_l2.invoice_id IS NULL,0, 1) +
-        iff(reactivated_child_invoices_l1.invoice_id IS NULL,0, 1) AS invoice_iteration_count,
-
+    iff(reactivated_child_invoices_l5.invoice_id is null,0, 1) +
+        iff(reactivated_child_invoices_l4.invoice_id is null,0, 1) +
+        iff(reactivated_child_invoices_l3.invoice_id is null,0, 1) +
+        iff(reactivated_child_invoices_l2.invoice_id is null,0, 1) +
+        iff(reactivated_child_invoices_l1.invoice_id is null,0, 1) as invoice_iteration_count,
 
     reactivated_child_invoices_l1.invoice_id as reactivated_invoice_id_l1,
     reactivated_child_invoices_l1.amount_usd as reactivated_amount_usd_l1,
@@ -228,19 +226,19 @@ select
     reactivated_child_invoices_l5.amount_usd as reactivated_amount_usd_l5,
     reactivated_child_invoices_l5.Status as reactivated_status_l5,
 
-    COALESCE(reactivated_child_invoices_l5.amount_usd,
+    coalesce(reactivated_child_invoices_l5.amount_usd,
                 reactivated_child_invoices_l4.amount_usd,
                 reactivated_child_invoices_l3.amount_usd,
                 reactivated_child_invoices_l2.amount_usd,
                 reactivated_child_invoices_l1.amount_usd
                 ) as final_amount_usd,
-    COALESCE(reactivated_child_invoices_l5.invoice_id,
+    coalesce(reactivated_child_invoices_l5.invoice_id,
                 reactivated_child_invoices_l4.invoice_id,
                 reactivated_child_invoices_l3.invoice_id,
                 reactivated_child_invoices_l2.invoice_id,
                 reactivated_child_invoices_l1.invoice_id,
                 reactivated_invoices.child_invoices_reactivated_invoice_id) as final_invoice_id,
-    COALESCE(reactivated_child_invoices_l5.status,
+    coalesce(reactivated_child_invoices_l5.status,
                 reactivated_child_invoices_l4.status,
                 reactivated_child_invoices_l3.status,
                 reactivated_child_invoices_l2.status,
