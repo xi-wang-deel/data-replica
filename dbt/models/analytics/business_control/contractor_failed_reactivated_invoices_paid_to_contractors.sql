@@ -181,7 +181,6 @@ select
     balances_agg_usd.sum_pay_out_usd,
 
     -- reactivated_invoices
-
     reactivated_invoices.contract_id,
 
     -- client & organization
