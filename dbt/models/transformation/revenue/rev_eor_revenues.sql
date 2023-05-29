@@ -53,9 +53,9 @@ eor_invoices as (
     sum(iff(hr.type = 'management_fee', hr.total, 0))
        + sum(iff(hr.type in ('other', 'additional_fee') and lower(hr.description) in ('extra management fee for local payment', 'management fee'), hr.total, 0)) as management_fee, -- DR-2140, DR-4426 off cycle revenues generating data in a dedicated revenue column
     sum(ifnull(hr.deel_commission, 0)) as adjustments,
-    sum(iff(lower(hr.description) ilike any ('%immigration%processing%fee%', '%immigration%business%letter%'), hr.revenue, 0)) + sum(iff(hr.type = 'mobility_immigration_processing_fee' and lower(hr.description) ilike any ('%applicant%cost%', '%dependent%cost%'), hr.amount, 0)) as immigration_fees,
-    sum(iff(lower(hr.description) ilike any ('%government%statutory%legal%', '%government%fee%'), hr.revenue, 0)) as government_fees,
-    sum(iff(lower(hr.description) ilike any ('%documentation%fee%'), hr.revenue, 0)) as documentation_fee,
+    sum(iff(hr.type not in ('expense', 'bonus', 'allowance') and lower(hr.description) like any ('%immigration%processing%fee%', '%immigration%business%letter%'), hr.total, 0)) + sum(iff(hr.type = 'mobility_immigration_processing_fee' and lower(hr.description) like any ('%applicant%cost%', '%dependent%cost%'), hr.total, 0)) as immigration_fees,
+    sum(iff(hr.type not in ('expense', 'bonus', 'allowance') and lower(hr.description) like any ('%government%statutory%legal%', '%government%fee%'), hr.total, 0)) as government_fees,
+    sum(iff(hr.type not in ('expense', 'bonus', 'allowance') and lower(hr.description) like any ('%documentation%fee%'), hr.total, 0)) as documentation_fee,
     sum(iff(hr.type = 'local_collection_fee', hr.total, 0)) as local_collection_fee
 
   from
