@@ -123,27 +123,10 @@ user_group_array as (
         jira_user u
         left join jira_user_group g
             on u.id = g.user_id
-    where g.group_name in ('Customer Support',
-        'product',
-        'Payroll Managers',
-        'Sales',
-        'Customer Success',
-        'Expansion Operations',
-        'FinCrime Operations',
-        'Business Operation',
-        'People Team',
-        'Finance',
-        'FinTech & Platform Ops',
-        'Data & Analytics',
-        'Growth Team',
-        'CX App & Automation Ops',
-        'Legal Operations',
-        'Core Ops',
-        'Global Mobility',
-        'Employee Experience',
-        'HR Experience',
-        'Revenue Operations',
-        'Technical Operations')
+    where g.group_name in ('Customer Support', 'product', 'Payroll Managers', 'Sales', 'Customer Success', 'Expansion Operations',
+        'FinCrime Operations', 'Business Operation', 'People Team', 'Finance', 'FinTech & Platform Ops', 'Data & Analytics', 'Growth Team',
+        'CX App & Automation Ops', 'Legal Operations', 'Core Ops', 'Global Mobility', 'Employee Experience', 'HR Experience', 'Revenue Operations',
+        'Technical Operations', 'CS', 'salesss')
     group by 1
 ),
 
