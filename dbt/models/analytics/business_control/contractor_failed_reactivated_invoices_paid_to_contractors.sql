@@ -47,7 +47,7 @@ reactivated_invoices as (
         child_invoices.contractor_profile_id as child_invoices_contractor_profile_id,
 
         -- others
-        automation_rules.name as automation_rules_name
+        automation_rules.NAME as automation_rules_name
 
     from {{ ref('fact_invoices') }} as child_invoices
     full outer join {{ ref('fact_invoices') }} as parent_invoices
@@ -79,9 +79,10 @@ child_invoices as (
 ),
 
 --------- ###### Contract balance ##########
-
 balances as (
+
     select
+    -- transaction
         t.user_id as profile_id,
         t.contract_id,
         date_trunc('day', t.created_at) as created_at,
@@ -103,8 +104,7 @@ balances as (
            else 'contractor'
         end as contract_type_group,
         c.job_title_id,
-        c.seniority_level,
-        c.contract_type,
+        c.seniority_level,contract_type,
         c.is_latest_contract_for_contractor,
         c.status as contract_status,
         c.timezone
@@ -120,10 +120,10 @@ balances as (
 
 last_transaction_currency as (
     select
-        fact_transactions.transaction_currency,
-        min(fact_transactions.created_at) as min_created_at
+        transaction_currency,
+        min(created_at) as min_created_at
     from {{ ref('fact_transactions') }} as fact_transactions
-    where fact_transactions.transaction_type = 'pay_out'
+    where transaction_type = 'pay_out'
     group by 1
 ),
 
@@ -133,15 +133,15 @@ fx_rate_dec as (
         avg(fact_transactions.currency_fx_rate) as currency_fx_rate
     from {{ ref('fact_transactions') }} as fact_transactions
     inner join last_transaction_currency
-        on last_transaction_currency.min_created_at = fact_transactions.created_at
+        on last_transaction_currency.min_created_at = created_at
         and last_transaction_currency.transaction_currency = fact_transactions.transaction_currency
-        and fact_transactions.transaction_type = 'pay_out'
+        and transaction_type = 'pay_out'
     group by 1
 ),
 
 balances_agg as (
     select
-        profile_id,
+        profile_Id,
         contract_type_group,
         currency,
         sum(amount) as net_position,
@@ -154,19 +154,19 @@ balances_agg as (
 
 balances_agg_usd as (
     select
-        balances_agg.profile_id,
-        balances_agg.currency,
-        balances_agg.contract_type_group,
-        balances_agg.currency_fx_rate,
-        balances_agg.net_position,
-        balances_agg.net_position / fx_rate_dec.currency_fx_rate as net_position_usd,
-        balances_agg.sum_pay_out / fx_rate_dec.currency_fx_rate as sum_pay_out_usd,
-        balances_agg.sum_pay_in / fx_rate_dec.currency_fx_rate as sum_pay_in_usd
+        profile_Id,
+        currency,
+        contract_type_group,
+        currency_fx_rate,
+        net_position,
+        net_position/currency_fx_rate as net_position_usd,
+        sum_pay_out/currency_fx_rate as sum_pay_out_usd,
+        sum_pay_in/currency_fx_rate as sum_pay_in_usd
 
     from balances_agg
     left join fx_rate_dec
         on balances_agg.currency = fx_rate_dec.transaction_currency
-    where balances_agg.contract_type_group = 'contractor'
+    where contract_type_group = 'contractor'
 )
 
 --------- ####### Final query ########
