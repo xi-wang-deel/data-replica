@@ -1,0 +1,270 @@
+{{
+  config(
+    materialized = 'view',
+    database = env_var ('SNOWFLAKE_ANALYTICS_DB'),
+    schema = 'business_control',
+    tags = ['hourly', 'business_control'],
+) }}
+
+WITH
+
+--------- ###### Invoices ##########
+
+dim_organization AS (
+    SELECT
+        organization_id,
+        account_name
+
+    FROM {{ ref('dim_organization') }}
+    WHERE total_contracts_ever > 0 or account_id is not null
+)
+
+,reactivated_invoices as (
+    SELECT
+        -- contract
+        child_invoices.contract_id  AS contract_id,
+
+        -- client & organization
+        client.email  as client_email,
+        organization.account_name  as organization_account_name,
+
+        -- parent invoice
+        (to_char(to_date(parent_invoices.created_at), 'yyyy-mm-dd')) as parent_invoices_created_date,
+        parent_invoices.invoice_id as parent_invoices_invoice_id,
+        parent_invoices.automation_rule_id as parent_invoices_automation_rule_id,
+        (to_char(to_date(parent_invoices.paid_at), 'yyyy-mm-dd')) as parent_invoices_paid_date,
+        parent_invoices.reactivated_invoice_id  as parent_invoices_reactivated_invoice_id,
+        parent_invoices.status  as parent_invoices_status,
+
+        -- child invoice
+        child_invoices.invoice_id  as child_invoices_invoice_id,
+        child_contractor.name  as child_contractor_name,
+        (case when child_invoices.is_paid_to_contractor  then 'yes' else 'no' end) as child_invoices_is_paid_to_contractor,
+        child_invoices.reactivated_invoice_id  as child_invoices_reactivated_invoice_id,
+        child_invoices.status  as child_invoices_status,
+        child_invoices.currency as child_invoices_currency,
+        child_invoices.amount as child_invoices_amount,
+        child_invoices.amount_usd as child_invoices_amount_usd,
+        child_invoices.contractor_profile_id  AS child_invoices_contractor_profile_id,
+
+        -- others
+        automation_rules.NAME  AS automation_rules_name
+
+--     FROM DBT_POSTGRES_RDS.FACT_INVOICES
+    FROM {{ ref('fact_invoices') }} AS child_invoices
+    FULL OUTER JOIN {{ ref('fact_invoices') }} AS parent_invoices
+        ON (child_invoices.PARENT_INVOICE_ID) = (parent_invoices.INVOICE_ID)
+--     LEFT JOIN DBT_POSTGRES_RDS.DIM_TEAM AS team
+    LEFT JOIN {{ ref('dim_team') }} AS team
+        ON (child_invoices.TEAM_ID) = (team.TEAM_ID)
+    LEFT JOIN dim_organization AS organization
+        ON (team.ORGANIZATION_ID) = (organization.ORGANIZATION_ID)
+--     LEFT JOIN DBT_POSTGRES_RDS.DIM_PROFILE AS client
+    LEFT JOIN {{ ref('dim_profile') }}  AS client
+        ON (parent_invoices.CLIENT_PROFILE_ID) = (client.PROFILE_ID)
+--     LEFT JOIN DBT_POSTGRES_RDS.DIM_PROFILE AS child_contractor
+    LEFT JOIN {{ ref('dim_profile') }} AS child_contractor
+        ON (child_invoices.TRANSFORMED_CONTRACTOR_PROFILE_ID) = (child_contractor.PROFILE_ID)
+--     LEFT JOIN DBT_POSTGRES_RDS.DIM_AUTOMATION_RULE AS automation_rules
+    LEFT JOIN {{ ref('dim_automation_rule') }} AS automation_rules
+        ON (parent_invoices.AUTOMATION_RULE_ID) = (automation_rules.AUTOMATION_RULE_ID)
+    WHERE (child_invoices.IS_PAID_TO_CONTRACTOR)
+        AND (parent_invoices.PAYMENT_METHOD) <> 'internal'
+        AND (parent_invoices.STATUS) = 'failed'
+        AND ((child_invoices.IS_PARENT_INVOICE) = false
+        AND (parent_invoices.IS_PARENT_INVOICE) = true )
+
+)
+
+,child_invoices as (
+    SELECT
+        invoice_id,
+        amount_usd,
+        status,
+        reactivated_invoice_id
+    FROM {{ ref('fact_invoices') }}
+)
+
+--------- ###### Contract balance ##########
+
+,balances as (
+    SELECT
+    -- transaction
+        t.user_id AS profile_id,
+        t.contract_id,
+        DATE_TRUNC('day', t.created_at) as created_at,
+        t.currency,
+        t.transaction_type,
+        t.amount,
+
+    -- profile
+        p.profile_type AS type,
+        p.country as contractor_country,
+        p.name as contractor_name,
+        p.email as contractor_email,
+
+    -- contract
+        c.organization_id,
+        CASE
+            WHEN c.organization_id = '3536' THEN 'deel'
+            WHEN c.contract_type_group = 'eor' THEN 'eor'
+            ELSE 'contractor'
+        END AS contract_type_group,
+        c.job_title_id,
+        c.seniority_level,contract_type,
+        c.is_latest_contract_for_contractor,
+        c.status as contract_status,
+        c.timezone
+
+    FROM raw.deel_public.transaction t
+    INNER JOIN raw.deel_public.profile p
+        on p.id = t.user_id
+    LEFT JOIN dbt_postgres_rds.fact_contracts as c
+        on c.contract_id = t.contract_id
+    WHERE t.deleted_at IS NULL
+      AND t.user_id >= 0
+)
+
+,fx_rate_dec as (
+    SELECT
+        fact_transactions.transaction_currency,
+        avg(fact_transactions.currency_fx_rate) as currency_fx_rate
+    FROM ANALYTICS.DBT_payments.fact_transactions as fact_transactions
+    INNER JOIN (SELECT transaction_currency, MIN(created_at) AS min_created_at FROM ANALYTICS.DBT_payments.fact_transactions WHERE transaction_type = 'pay_out' GROUP BY 1) AS last_transaction_currency
+        ON last_transaction_currency.min_created_at = created_at
+        AND last_transaction_currency.transaction_currency = fact_transactions.transaction_currency
+        AND transaction_type = 'pay_out'
+    GROUP BY 1
+)
+
+,balances_agg as (
+    SELECT
+        profile_Id,
+        contract_type_group,
+        currency,
+        sum(amount) as net_position,
+        sum(iff(transaction_type = 'pay_out', amount,0)) as sum_pay_out,
+        sum(iff(transaction_type = 'pay_in', amount,0)) as sum_pay_in
+    FROM balances
+    GROUP BY 1,2,3
+    ORDER BY net_position DESC
+)
+
+,balances_agg_usd as (
+    SELECT
+        profile_Id,
+        currency,
+        contract_type_group,
+        currency_fx_rate,
+        net_position,
+        net_position/currency_fx_rate as net_position_usd,
+        sum_pay_out/currency_fx_rate as sum_pay_out_usd,
+        sum_pay_in/currency_fx_rate as sum_pay_in_usd
+
+
+    FROM balances_agg
+    LEFT JOIN fx_rate_dec
+        ON balances_agg.currency = fx_rate_dec.transaction_currency
+    WHERE contract_type_group = 'contractor'
+)
+
+--------- ####### Final query ########
+
+SELECT
+    balances_agg_usd.profile_Id,
+    balances_agg_usd.currency,
+    balances_agg_usd.contract_type_group,
+    balances_agg_usd.currency_fx_rate,
+    balances_agg_usd.net_position,
+    balances_agg_usd.net_position_usd,
+    balances_agg_usd.sum_pay_in_usd,
+    balances_agg_usd.sum_pay_out_usd,
+
+    -- reactivated_invoices
+
+    reactivated_invoices.contract_id,
+
+    -- client & organization
+    reactivated_invoices.client_email,
+    reactivated_invoices.organization_account_name,
+
+    -- parent invoice
+    reactivated_invoices.parent_invoices_created_date,
+    reactivated_invoices.parent_invoices_invoice_id,
+    reactivated_invoices.parent_invoices_automation_rule_id,
+    reactivated_invoices.parent_invoices_paid_date,
+    reactivated_invoices.parent_invoices_reactivated_invoice_id,
+    reactivated_invoices.parent_invoices_status,
+
+    -- child invoice
+    reactivated_invoices.child_invoices_invoice_id,
+    reactivated_invoices.child_contractor_name,
+    reactivated_invoices.child_invoices_is_paid_to_contractor,
+    reactivated_invoices.child_invoices_status,
+    reactivated_invoices.child_invoices_currency,
+    reactivated_invoices.child_invoices_amount,
+    reactivated_invoices.child_invoices_amount_usd,
+    reactivated_invoices.child_invoices_contractor_profile_id,
+    reactivated_invoices.automation_rules_name,
+
+    iff(reactivated_child_invoices_l5.invoice_id IS NULL,0, 1) +
+        iff(reactivated_child_invoices_l4.invoice_id IS NULL,0, 1) +
+        iff(reactivated_child_invoices_l3.invoice_id IS NULL,0, 1) +
+        iff(reactivated_child_invoices_l2.invoice_id IS NULL,0, 1) +
+        iff(reactivated_child_invoices_l1.invoice_id IS NULL,0, 1)
+            AS invoice_iteration_count,
+
+
+    reactivated_child_invoices_l1.invoice_id as reactivated_invoice_id_l1,
+    reactivated_child_invoices_l1.amount_usd as reactivated_amount_usd_l1,
+    reactivated_child_invoices_l1.Status as reactivated_status_l1,
+
+    reactivated_child_invoices_l2.invoice_id as reactivated_invoice_id_l2,
+    reactivated_child_invoices_l2.amount_usd as reactivated_amount_usd_l2,
+    reactivated_child_invoices_l2.Status as reactivated_status_l2,
+
+    reactivated_child_invoices_l3.invoice_id as reactivated_invoice_id_l3,
+    reactivated_child_invoices_l3.amount_usd as reactivated_amount_usd_l3,
+    reactivated_child_invoices_l3.Status as reactivated_status_l3,
+
+    reactivated_child_invoices_l4.invoice_id as reactivated_invoice_id_l4,
+    reactivated_child_invoices_l4.amount_usd as reactivated_amount_usd_l4,
+    reactivated_child_invoices_l4.Status as reactivated_status_l4,
+
+    reactivated_child_invoices_l5.invoice_id as reactivated_invoice_id_l5,
+    reactivated_child_invoices_l5.amount_usd as reactivated_amount_usd_l5,
+    reactivated_child_invoices_l5.Status as reactivated_status_l5,
+
+    COALESCE(reactivated_child_invoices_l5.amount_usd,
+                reactivated_child_invoices_l4.amount_usd,
+                reactivated_child_invoices_l3.amount_usd,
+                reactivated_child_invoices_l2.amount_usd,
+                reactivated_child_invoices_l1.amount_usd
+                ) as final_amount_usd,
+    COALESCE(reactivated_child_invoices_l5.invoice_id,
+                reactivated_child_invoices_l4.invoice_id,
+                reactivated_child_invoices_l3.invoice_id,
+                reactivated_child_invoices_l2.invoice_id,
+                reactivated_child_invoices_l1.invoice_id,
+                reactivated_invoices.child_invoices_reactivated_invoice_id) as final_invoice_id,
+    COALESCE(reactivated_child_invoices_l5.status,
+                reactivated_child_invoices_l4.status,
+                reactivated_child_invoices_l3.status,
+                reactivated_child_invoices_l2.status,
+                reactivated_child_invoices_l1.status,
+                reactivated_invoices.parent_invoices_status) as final_status
+FROM reactivated_invoices
+LEFT JOIN child_invoices as reactivated_child_invoices_l1
+    ON reactivated_invoices.child_invoices_reactivated_invoice_id = reactivated_child_invoices_l1.invoice_id
+LEFT JOIN child_invoices as reactivated_child_invoices_l2
+    ON reactivated_child_invoices_l1.reactivated_invoice_id = reactivated_child_invoices_l2.invoice_id
+LEFT JOIN child_invoices as reactivated_child_invoices_l3
+    ON reactivated_child_invoices_l2.reactivated_invoice_id = reactivated_child_invoices_l3.invoice_id
+LEFT JOIN child_invoices as reactivated_child_invoices_l4
+    ON reactivated_child_invoices_l3.reactivated_invoice_id = reactivated_child_invoices_l4.invoice_id
+LEFT JOIN child_invoices as reactivated_child_invoices_l5
+    ON reactivated_child_invoices_l4.reactivated_invoice_id = reactivated_child_invoices_l5.invoice_id
+LEFT JOIN balances_agg_usd
+    ON balances_agg_usd.profile_id = reactivated_invoices.child_invoices_contractor_profile_id
+    AND balances_agg_usd.currency = reactivated_invoices.child_invoices_currency
+ORDER BY parent_invoices_created_date DESC
