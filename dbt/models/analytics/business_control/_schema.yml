@@ -205,8 +205,3 @@ models:
       - name: impact_flags
         description: |
           {{ doc("contractor_withdrawals_fintech_margin__impact_flags") }}
-
-  - name: contractor_failed_reactivated_invoices_paid_to_contractors
-    description: |
-      Data Owner: Henrique Akio
-      The finance team uses this model to have visibility of the invoices paid to the contractor, but with an error in the pay-in by the customer.      
