@@ -32,8 +32,8 @@ reactivated_invoices as (
         parent_invoices.invoice_id as parent_invoices_invoice_id,
         parent_invoices.automation_rule_id as parent_invoices_automation_rule_id,
         (to_char(to_date(parent_invoices.paid_at), 'yyyy-mm-dd')) as parent_invoices_paid_date,
-        parent_invoices.reactivated_invoice_id  as parent_invoices_reactivated_invoice_id,
-        parent_invoices.status  as parent_invoices_status,
+        parent_invoices.reactivated_invoice_id as parent_invoices_reactivated_invoice_id,
+        parent_invoices.status as parent_invoices_status,
 
         -- child invoice
         child_invoices.invoice_id as child_invoices_invoice_id,
@@ -44,10 +44,10 @@ reactivated_invoices as (
         child_invoices.currency as child_invoices_currency,
         child_invoices.amount as child_invoices_amount,
         child_invoices.amount_usd as child_invoices_amount_usd,
-        child_invoices.contractor_profile_id AS child_invoices_contractor_profile_id,
+        child_invoices.contractor_profile_id as child_invoices_contractor_profile_id,
 
         -- others
-        automation_rules.NAME AS automation_rules_name
+        automation_rules.NAME as automation_rules_name
 
     from {{ ref('fact_invoices') }} as child_invoices
     full outer join {{ ref('fact_invoices') }} as parent_invoices
@@ -63,10 +63,10 @@ reactivated_invoices as (
     left join {{ ref('dim_automation_rule') }} as automation_rules
        on (parent_invoices.automation_rule_id) = (automation_rules.automation_rule_id)
     where (child_invoices.is_paid_to_contractor)
-       and (parent_invoices.payment_method) <> 'internal'
+       and (parent_invoices.payment_method) != 'internal'
        and (parent_invoices.status) = 'failed'
        and ((child_invoices.is_parent_invoice) = false
-       and (parent_invoices.is_parent_invoice) = true )
+            and (parent_invoices.is_parent_invoice) = true)
 ),
 
 child_invoices as (
@@ -80,6 +80,7 @@ child_invoices as (
 
 --------- ###### Contract balance ##########
 balances as (
+
     select
     -- transaction
         t.user_id as profile_id,
@@ -117,12 +118,21 @@ balances as (
       and t.user_id >= 0
 ),
 
+last_transaction_currency as (
+    select
+        transaction_currency,
+        min(created_at) as min_created_at
+    from {{ ref('fact_transactions') }} as fact_transactions
+    where transaction_type = 'pay_out'
+    group by 1
+),
+
 fx_rate_dec as (
     select
         fact_transactions.transaction_currency,
         avg(fact_transactions.currency_fx_rate) as currency_fx_rate
     from {{ ref('fact_transactions') }} as fact_transactions
-    inner join (select transaction_currency, MIN(created_at) as min_created_at from {{ ref('fact_transactions') }} as fact_transactions WHERE transaction_type = 'pay_out' GROUP BY 1) AS last_transaction_currency
+    inner join last_transaction_currency
         on last_transaction_currency.min_created_at = created_at
         and last_transaction_currency.transaction_currency = fact_transactions.transaction_currency
         and transaction_type = 'pay_out'
@@ -161,7 +171,7 @@ balances_agg_usd as (
 
 --------- ####### Final query ########
 select
-    balances_agg_usd.profile_Id,
+    balances_agg_usd.profile_id,
     balances_agg_usd.currency,
     balances_agg_usd.contract_type_group,
     balances_agg_usd.currency_fx_rate,
@@ -205,23 +215,23 @@ select
 
     reactivated_child_invoices_l1.invoice_id as reactivated_invoice_id_l1,
     reactivated_child_invoices_l1.amount_usd as reactivated_amount_usd_l1,
-    reactivated_child_invoices_l1.Status as reactivated_status_l1,
+    reactivated_child_invoices_l1.status as reactivated_status_l1,
 
     reactivated_child_invoices_l2.invoice_id as reactivated_invoice_id_l2,
     reactivated_child_invoices_l2.amount_usd as reactivated_amount_usd_l2,
-    reactivated_child_invoices_l2.Status as reactivated_status_l2,
+    reactivated_child_invoices_l2.status as reactivated_status_l2,
 
     reactivated_child_invoices_l3.invoice_id as reactivated_invoice_id_l3,
     reactivated_child_invoices_l3.amount_usd as reactivated_amount_usd_l3,
-    reactivated_child_invoices_l3.Status as reactivated_status_l3,
+    reactivated_child_invoices_l3.status as reactivated_status_l3,
 
     reactivated_child_invoices_l4.invoice_id as reactivated_invoice_id_l4,
     reactivated_child_invoices_l4.amount_usd as reactivated_amount_usd_l4,
-    reactivated_child_invoices_l4.Status as reactivated_status_l4,
+    reactivated_child_invoices_l4.status as reactivated_status_l4,
 
     reactivated_child_invoices_l5.invoice_id as reactivated_invoice_id_l5,
     reactivated_child_invoices_l5.amount_usd as reactivated_amount_usd_l5,
-    reactivated_child_invoices_l5.Status as reactivated_status_l5,
+    reactivated_child_invoices_l5.status as reactivated_status_l5,
 
     coalesce(reactivated_child_invoices_l5.amount_usd,
                 reactivated_child_invoices_l4.amount_usd,
@@ -255,4 +265,4 @@ left join child_invoices as reactivated_child_invoices_l5
 left join balances_agg_usd
     on balances_agg_usd.profile_id = reactivated_invoices.child_invoices_contractor_profile_id
     and balances_agg_usd.currency = reactivated_invoices.child_invoices_currency
-order by parent_invoices_created_date desc
+order by reactivated_invoices.parent_invoices_created_date desc
