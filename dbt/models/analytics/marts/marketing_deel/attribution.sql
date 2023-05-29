@@ -37,6 +37,7 @@ select
     prospects.lead_source,
     prospects.lead_source_type,
     prospects.lead_source_details,
+    prospects.country_name,
     prospects.touchpoint_source,
 
     -- Other touchpoint info

@@ -17,6 +17,7 @@ prospects as (
         lead_source,
         lead_source_type,
         lead_source_details,
+        country_name,
         prospect_created_at,
         marketing_qualified_at,
         sales_working_at,
@@ -39,6 +40,7 @@ touchpoints_prospects as (
         prospects.lead_source,
         prospects.lead_source_type,
         prospects.lead_source_details,
+        prospects.country_name,
         prospects.marketing_qualified,
         prospects.demo_booked,
         prospects.sales_working,
@@ -126,6 +128,7 @@ select
     -- Other touchpoint info
     sf_campaign_name,
     touchpoint_category,
+    country_name,
     days_since_last_touch,
 
     -- Attribution multipliers

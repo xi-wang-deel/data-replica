@@ -90,6 +90,7 @@ start_date_buffer as (
         start_date_buffer
     from {{ ref('dim_eor_country_data') }}
     where start_date_buffer is not null
+    qualify row_number() over (partition by country_code order by start_date_buffer desc) = 1
 ),
 
 tags as (

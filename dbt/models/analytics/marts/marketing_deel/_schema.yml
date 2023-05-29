@@ -471,39 +471,44 @@ models:
         - name: ever_paid_invoice
           description: The client has ever paid an invoice
 
-    - name: email_events
+    - name: emails
       description: >
         Owner: Petter Premberg
         
-        Email events sent from Hubspot / Sendgrid. For Sendgrid, events emitted for the same email can be tied together 
-        using message_id, for Hubspot the events are completely isolated. 'event' determines which type of event
-        occurred, eg 'Sent'/'Opened'.
+        Aggregated data on email level, with timestamps when an email was first delivered, opened, etc
       columns:
         - name: source
           description: |
-            {{ doc("email_events__source") }}
-        - name: email_event_id
-          description: |
-            {{ doc("stg_salesforce_deel_email_hubspot_email_events__email_event_id") }}
-            / {{ doc("stg_salesforce_deel_email_sendgrid_email_events__email_event_id") }}
+            {{ doc("int_email_events__source") }}
         - name: email_campaign_id
           description: |
-            {{ doc("stg_salesforce_deel_email_hubspot_email_campaigns__email_campaign_id") }}
-            / {{ doc("stg_salesforce_deel_email_sendgrid_email_campaigns__email_campaign_id") }}
-        - name: message_id
+            {{ doc("stg_deel_email_hubspot_email_campaigns__email_campaign_id") }}
+            / {{ doc("stg_deel_email_sendgrid_email_campaigns__email_campaign_id") }}
+        - name: email_chain_id
           description: |
-            {{ doc("stg_salesforce_deel_email_sendgrid_email_events__message_id") }}
-        - name: recipient_email_address
+            {{ doc("stg_deel_email_sendgrid_email_events__email_chain_id") }}
+            / {{ doc("stg_deel_email_hubspot_email_events__email_chain_id") }}
+        - name: sent_at
           description: |
-            {{ doc("stg_salesforce_deel_email_hubspot_email_events__recipient_email_address") }}
-            / {{ doc("stg_salesforce_deel_email_sendgrid_email_events__recipient_email_address") }}
-        - name: event
+            {{ doc("marketing_deel_emails__sent_at") }}
+        - name: delivered_at
           description: |
-            {{ doc("email_events__event") }}
-        - name: created_at
+            {{ doc("marketing_deel_emails__delivered_at") }}
+        - name: opened_at
           description: |
-            {{ doc("stg_salesforce_deel_email_hubspot_email_events__created_at") }}
-            / {{ doc("stg_salesforce_deel_email_sendgrid_email_events__created_at") }}
+            {{ doc("marketing_deel_emails__opened_at") }}
+        - name: clicked_at
+          description: |
+            {{ doc("marketing_deel_emails__clicked_at") }}
+        - name: bounced_at
+          description: |
+            {{ doc("marketing_deel_emails__bounced_at") }}
+        - name: opted_out_at
+          description: |
+            {{ doc("marketing_deel_emails__opted_out_at") }}
+        - name: marked_spam_at
+          description: |
+            {{ doc("marketing_deel_emails__marked_spam_at") }}
 
     - name: marketing_campaigns
       description: >

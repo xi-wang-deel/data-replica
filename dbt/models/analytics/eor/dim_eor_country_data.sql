@@ -24,7 +24,7 @@ select
     cd.max_holidays_yearly_rollover,
     cd.min_salary,
     cd.max_salary,
-    cd.start_date_buffer,
+    sd.start_date_buffer,
     cd.expected_registration_date_rule_type,
     cd.expected_registration_date_offset_in_days,
     cd.min_part_time_probation,
@@ -40,9 +40,11 @@ select
     cd.is_active,
     cd.is_reduction_allowed,
     cd.created_at,
-    cd.updated_at
-
+    cd.updated_at,
+    sd.compliance_docs as compliance_docs_review_lead_time,
+    sd.additional_info as additional_info_review_lead_time,
+    sd.sign_contract as ea_signing_lead_time,
+    sd.same_month_payment
 from
     {{ active_snapshot('eor_country_data_snapshot') }} cd
 left join {{ source('deel_public', 'employee_onboarding_steps_durations') }} sd on sd.country = cd.country_code
-

@@ -16,4 +16,5 @@ select
     null as deleted_at
 from
     {{ source('deel_public', 'shieldagreementdatumcontractconnections') }}
+where not _fivetran_deleted
 {% endsnapshot %}

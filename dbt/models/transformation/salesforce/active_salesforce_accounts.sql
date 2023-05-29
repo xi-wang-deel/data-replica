@@ -17,6 +17,7 @@ select
     a.vitally_onboarding_status_c as sf_onboarding_status,
     a.onboarding_status_hr_c as deel_hr_onboarding_status,
     a.stage_c as sf_stage,
+    iff(a.account_source_detail_c is null, 'not-set', a.account_source_detail_c) as account_source_details,
     a.vitally_target_first_payment_date_c as target_first_payment_date,
     a.cs_customer_tier_c as cs_customer_tier,
     a.main_poc_territory_c as main_poc_territory,

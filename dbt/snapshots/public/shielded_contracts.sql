@@ -21,5 +21,5 @@ select
     _fivetran_id
 from
     {{ source('deel_public', 'shieldagreementdatumcontractconnections') }}
-
+where not _fivetran_deleted
 {% endsnapshot %}

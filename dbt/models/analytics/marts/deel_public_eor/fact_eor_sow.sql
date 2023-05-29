@@ -38,6 +38,9 @@ select
     amendment_type,
     notice_period_type,
     document_type,
+    actioner_email,
+    requester_name,
+    requester_email,
 
     -- Numerics
     employer_cost,
@@ -101,4 +104,4 @@ select
     deel_processing_time_business_hours
 
 from
-    {{ ref('stg_deel_public_eor__eor_sow') }}
+    {{ ref('int_eor_sow') }}

@@ -191,6 +191,12 @@ view: withdrawals {
     sql: ${TABLE}."SKIP_FEES" ;;
   }
 
+  dimension: custom_payment_method {
+    type: string
+    sql: ${TABLE}."CUSTOM_PAYMENT_METHOD";;
+    description: "Granular custom payment method grouping field requested in DR-8254"
+  }
+
   dimension_group: first_ever_failed_cancelled_at {
     type: time
     timeframes: [

@@ -196,4 +196,24 @@ view: dim_eor_country_data {
     type: yesno
     sql: ${TABLE}."IS_REDUCTION_ALLOWED" ;;
   }
+
+  dimension: same_month_payment {
+    type: string
+    sql: ${TABLE}."SAME_MONTH_PAYMENT" ;;
+  }
+
+  dimension: compliance_docs_review_lead_time {
+    type: number
+    sql: ${TABLE}."COMPLIANCE_DOCS_REVIEW_LEAD_TIME" ;;
+  }
+
+  dimension: additional_info_review_lead_time {
+    type: number
+    sql: ${TABLE}."ADDITIONAL_INFO_REVIEW_LEAD_TIME" ;;
+  }
+
+  dimension: ea_signing_lead_time {
+    type: number
+    sql: ${TABLE}."EA_SIGNING_LEAD_TIME" ;;
+  }
 }

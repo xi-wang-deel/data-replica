@@ -62,6 +62,7 @@ status_duration as (
         sum(case when status = 'In Review' then date_diff_hours end) as total_hours_as_in_review,
         sum(case when status = 'Pending Merge' then date_diff_hours end) as total_hours_as_pending_merge,
         sum(case when status = 'Ready to Deploy' then date_diff_hours end) as total_hours_as_ready_to_deploy,
+        sum(case when status = 'Pending Customer' then date_diff_hours end) as total_hours_as_pending_customer,
         -- MORE STATUSES TO ADD HERE.
 
         -- Duration in business hours (excluding weekends)
@@ -83,7 +84,8 @@ status_duration as (
         sum(case when status not in ('Resolved', 'Solved') then date_diff_business_hours end) as total_business_hours_until_final_solved_without_inbetween_temporary_solved,
         sum(case when status = 'In Review' then date_diff_business_hours end) as total_business_hours_as_in_review,
         sum(case when status = 'Pending Merge' then date_diff_business_hours end) as total_business_hours_as_pending_merge,
-        sum(case when status = 'Ready to Deploy' then date_diff_business_hours end) as total_business_hours_as_ready_to_deploy
+        sum(case when status = 'Ready to Deploy' then date_diff_business_hours end) as total_business_hours_as_ready_to_deploy,
+        sum(case when status = 'Pending Customer' then date_diff_business_hours end) as total_business_hours_as_pending_customer
         -- MORE STATUSES TO ADD HERE.
 
     from date_diff_calculation

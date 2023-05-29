@@ -10,7 +10,7 @@ select
     sg_event_id as email_event_id,
     email as recipient_email_address,
     campaign_id as email_campaign_id,
-    sg_message_id as message_id,
+    sg_message_id as email_chain_id,
     case
         when event = 'processed' then 'Sent'
         when event = 'delivered' then 'Delivered'

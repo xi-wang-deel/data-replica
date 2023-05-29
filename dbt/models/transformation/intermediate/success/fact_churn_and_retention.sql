@@ -36,6 +36,26 @@ integrations_activity as (
     group by 1,2
 ),
 
+-- Todo: refactor
+wework_activity as (
+    select
+        date_trunc('month', date) as activity_month,
+        organization_id
+    from {{ ref('int_wework_activity') }}
+    where is_month_last_day_or_now = true
+    group by 1,2
+),
+
+-- Todo: refactor
+hofy_activity as (
+    select
+        date_trunc('month', date) as activity_month,
+        organization_id
+    from {{ ref('int_hofy_activity') }}
+    where is_month_last_day_or_now = true
+    group by 1,2
+),
+
 -------------
 
 onboarding_assignments as ( -- Todo: remove this section once the sf historical assignment is built
@@ -61,6 +81,7 @@ stg_deel_public_eor__eor_contracts as (
 
 final as (
     select
+        cc.unique_key,
         cc.analysed_month,
         cc.contract_id,
         c.contract_oid,
@@ -91,6 +112,8 @@ final as (
         cc.organization_id,
         ia.organization_id is not null as is_org_integrated,
         ia.org_integration_types,
+        wa.organization_id is not null as is_org_wework,
+        ha.organization_id is not null as is_org_hofy,
         oa.onboarding_assignment_id is not null as has_onboarding_assignment,
         cc.org_first_month,
         cc.is_org_first_month,
@@ -144,6 +167,12 @@ final as (
         left join integrations_activity as ia
             on cc.organization_id = ia.organization_id
             and cc.analysed_month = dateadd(month, 1, ia.activity_month)
+        left join wework_activity as wa
+            on cc.organization_id = wa.organization_id
+            and cc.analysed_month = wa.activity_month
+        left join hofy_activity as ha
+            on cc.organization_id = ha.organization_id
+            and cc.analysed_month = ha.activity_month
         left join onboarding_assignments as oa
             on oa.organization_id = cc.organization_id
         left join stg_deel_public_eor__eor_contracts as ec

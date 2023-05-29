@@ -142,6 +142,13 @@ view: dim_jira_status_duration {
     value_format_name: duration_hours
   }
 
+  dimension: total_hours_as_pending_customer {
+    type: number
+    group_label: "Time on status - hours"
+    sql: coalesce(${TABLE}."TOTAL_HOURS_AS_PENDING_CUSTOMER",0) ;;
+    value_format_name: duration_hours
+  }
+
 
   # Business hours (weekends excluded)
 
@@ -279,6 +286,13 @@ view: dim_jira_status_duration {
     value_format_name: duration_hours
   }
 
+  dimension: total_business_hours_as_pending_customer {
+    type: number
+    group_label: "Time on status - hours"
+    sql: coalesce(${TABLE}."TOTAL_BUSINESS_HOURS_AS_PENDING_CUSTOMER",0) ;;
+    value_format_name: duration_hours
+  }
+
 ############  CUSTOM DIMENSIONS   ##################
 
   dimension: total_hours_processing_by_ex {
@@ -345,6 +359,13 @@ view: dim_jira_status_duration {
     label: "Is HRX duration SLA breached (48h) - weekends excluded?"
     sql: ${total_business_hours_processing_by_ex} > 48 ;;
     description: "Dimension created for HRX purposes (HRX Daily Tasks). Flag indicates which issues breached HRX processing time SLA (48h) - excluding weekends."
+  }
+
+  dimension: hs_to_resolution_minus_pending_customer {
+    label: "TPT - hours to resuluion minus pending customer"
+    type: number
+    sql: coalesce(${fact_jira_issues.hs_to_resolution}, 0) - coalesce(${total_hours_as_pending_customer}, 0);;
+    description: "Indicates the number of hours from ticket creation to resolution minus time spent on pending customer status"
   }
 
 
@@ -600,6 +621,23 @@ view: dim_jira_status_duration {
     description: "Total median time in hours to solve the ticket"
     drill_fields: [details*]
     value_format_name: duration_hours
+  }
+
+  measure: avg_hs_to_resolution_minus_pending_customer {
+    label: "TPT - AVG hours to resuluion minus pending customer"
+    type: average
+    precision: 2
+    value_format: "0.00"
+    sql: ${hs_to_resolution_minus_pending_customer} ;;
+    drill_fields: [details*]
+  }
+
+  measure: median_hs_to_resolution_minus_pending_customer {
+    label: "TPT - median hours to resuluion minus pending customer"
+    type: number
+    value_format: "0.00"
+    sql: median(${hs_to_resolution_minus_pending_customer}) ;;
+    drill_fields: [details*]
   }
 
 

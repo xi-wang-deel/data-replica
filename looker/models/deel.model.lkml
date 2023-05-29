@@ -1086,7 +1086,35 @@ explore: dim_user {
   }
 }
 
-
+explore: client_balance_transactions {
+  join: withdrawals {
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${client_balance_transactions.item_id} = ${withdrawals.withdrawal_id} ;;
+  }
+  join: fact_invoices {
+    type:  left_outer
+    relationship: one_to_one
+    sql_on: ${client_balance_transactions.item_id} = ${fact_invoices.invoice_id} ;;
+  }
+  join: payments {
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${withdrawals.transaction_id} = ${payments.client_ref};;
+  }
+  join: withdrawal_notifications {
+    from: withdrawal_notifications
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${withdrawal_notifications.payment_id} = ${payments.payment_id};;
+  }
+  join: team {
+    from: dim_team
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_invoices.team_id} = ${team.team_id} ;;
+  }
+}
 
 # VALUE FORMATS
 

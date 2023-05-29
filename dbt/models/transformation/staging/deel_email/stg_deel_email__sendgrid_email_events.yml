@@ -1,7 +1,7 @@
 version: 2
 
 models:
-  - name: stg_salesforce_deel_email__sendgrid_email_campaigns
+  - name: stg_deel_email__sendgrid_email_events
     description: |
       Data Owner: Petter Premberg
 
@@ -11,19 +11,19 @@ models:
     columns:
       - name: email_event_id
         description: |
-          {{ doc("stg_salesforce_deel_email_sendgrid_email_events__email_event_id") }}
+          {{ doc("stg_deel_email_sendgrid_email_events__email_event_id") }}
       - name: recipient_email_address
         description: |
-          {{ doc("stg_salesforce_deel_email_sendgrid_email_events__recipient_email_address") }}
+          {{ doc("stg_deel_email_sendgrid_email_events__recipient_email_address") }}
       - name: email_campaign_id
         description: |
-          {{ doc("stg_salesforce_deel_email_sendgrid_email_campaigns__email_campaign_id") }}
-      - name: message_id
+          {{ doc("stg_deel_email_sendgrid_email_campaigns__email_campaign_id") }}
+      - name: email_chain_id
         description: |
-          {{ doc("stg_salesforce_deel_email_sendgrid_email_events__message_id") }}
+          {{ doc("stg_deel_email_sendgrid_email_events__email_chain_id") }}
       - name: email_event_type
         description: |
-          {{ doc("stg_salesforce_deel_email_sendgrid_email_events__email_event_type") }}
+          {{ doc("stg_deel_email_sendgrid_email_events__email_event_type") }}
       - name: created_at
         description: |
-          {{ doc("stg_salesforce_deel_email_hubspot_email_events__created_at") }}
+          {{ doc("stg_deel_email_hubspot_email_events__created_at") }}
