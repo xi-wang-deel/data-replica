@@ -18,6 +18,18 @@ explore: attribution {
     relationship: many_to_one
     sql_on: ${attribution.surrogate_campaign_id} = ${utm_campaigns.surrogate_campaign_id} ;;
   }
+  join: marketing_campaigns {
+    relationship: many_to_one
+    sql_on: ${utm_campaigns.utm_campaign} = ${marketing_campaigns.campaign_name};;
+  }
+}
+
+explore: emails {
+  join: marketing_campaigns {
+    relationship: many_to_one
+    sql_on: ${emails.email_campaign_id} = ${marketing_campaigns.campaign_id}
+      and ${marketing_campaigns.utm_medium} = 'email' ;;
+  }
 }
 
 explore: inbound_leads {

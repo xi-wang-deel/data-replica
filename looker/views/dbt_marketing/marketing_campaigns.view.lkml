@@ -1,0 +1,104 @@
+view: marketing_campaigns {
+  sql_table_name: "DBT_MARKETING"."MARKETING_CAMPAIGNS"
+    ;;
+
+  dimension: ad_type {
+    type: string
+    sql: ${TABLE}."AD_TYPE" ;;
+  }
+
+  dimension: audience {
+    type: string
+    sql: ${TABLE}."AUDIENCE" ;;
+  }
+
+  dimension: campaign_category {
+    type: string
+    sql: ${TABLE}."CAMPAIGN_CATEGORY" ;;
+  }
+
+  dimension: campaign_details {
+    type: string
+    sql: ${TABLE}."CAMPAIGN_DETAILS" ;;
+  }
+
+  dimension: campaign_group {
+    type: string
+    sql: ${TABLE}."CAMPAIGN_GROUP" ;;
+  }
+
+  dimension: campaign_id {
+    type: number
+    sql: ${TABLE}."CAMPAIGN_ID" ;;
+  }
+
+  dimension: campaign_name {
+    type: string
+    sql: ${TABLE}."CAMPAIGN_NAME" ;;
+  }
+
+  dimension: campaign_type {
+    type: string
+    sql: ${TABLE}."CAMPAIGN_TYPE" ;;
+  }
+
+  dimension: company_size {
+    type: string
+    sql: ${TABLE}."COMPANY_SIZE" ;;
+  }
+
+  dimension: country_code {
+    type: string
+    sql: ${TABLE}."COUNTRY_CODE" ;;
+  }
+
+  dimension: created_at {
+    type: string
+    sql: ${TABLE}."CREATED_AT" ;;
+  }
+
+  dimension: geo_info {
+    type: string
+    sql: ${TABLE}."GEO_INFO" ;;
+  }
+
+  dimension: other_details {
+    type: string
+    sql: ${TABLE}."OTHER_DETAILS" ;;
+  }
+
+  dimension: region {
+    type: string
+    sql: ${TABLE}."REGION" ;;
+  }
+
+  dimension: targeting {
+    type: string
+    sql: ${TABLE}."TARGETING" ;;
+  }
+
+  dimension: tier {
+    type: string
+    sql: ${TABLE}."TIER" ;;
+  }
+
+  dimension: utm_medium {
+    type: string
+    sql: ${TABLE}."UTM_MEDIUM" ;;
+  }
+
+  dimension: utm_source {
+    type: string
+    sql: ${TABLE}."UTM_SOURCE" ;;
+  }
+
+  dimension: vendor {
+    type: string
+    sql: ${TABLE}."VENDOR" ;;
+  }
+
+  measure: count {
+    type: count
+    drill_fields: [campaign_name]
+  }
+}
