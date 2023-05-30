@@ -1,6 +1,5 @@
 {{ config(
     schema = 'marketing',
-    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     materialized = 'incremental',
     unique_key = 'email_event_id',
     tags = ['salesforce']
@@ -10,7 +9,7 @@ with sendgrid_raw_email_events as (
     select *
     from {{ ref('stg_deel_email__sendgrid_email_events') }}
     {% if is_incremental() %}
-    where created_at > (select max(created_at) from {{ this }})
+    where created_at >= dateadd('day', -1, (select max(created_at)::date from {{ this }}))
     {% endif %}
 ),
 
@@ -18,7 +17,7 @@ hubspot_raw_email_events as (
     select *
     from {{ ref('stg_deel_email__hubspot_email_events') }}
     {% if is_incremental() %}
-    where created_at > (select max(created_at) from {{ this }})
+    where created_at > dateadd('day', -1, (select max(created_at)::date from {{ this }}))
     {% endif %}
 ),
 
