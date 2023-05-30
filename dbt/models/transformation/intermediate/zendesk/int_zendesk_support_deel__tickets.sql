@@ -129,13 +129,14 @@ tags_inserted_at as (
        min(case when tg.tag in ('assigned_to_isaac') then tg.updated end) as tag_assigned_to_isaac_at,
        min(case when tg.tag in ('assigned_to_layla') then tg.updated end) as tag_assigned_to_layla_at,
        min(case when tg.tag in ('dsat_no_involvement') then tg.updated end) as tag_dsat_no_involvement_at,
-       min(case when tg.tag in ('dsat_remediation') then tg.updated end) as tag_dsat_remediation_at
+       min(case when tg.tag in ('dsat_remediation') then tg.updated end) as tag_dsat_remediation_at,
+       min(case when tg.tag in ('deescalate_to_support', 'l1_incorrect_level_raise') then tg.updated end) as tag_l1_incorrect_level_raise_at
 
     from
         zd_tickets_tag_history as tg
     where tg.tag in ('sent_to_exp', 'sent_to_payroll', 'claim_ticket', 'escalated_to_payroll', 'escalate_to_kyc', 'escalate_to_emp_exp',
                 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'jira_escalated', 'support_internal_sla_breach',
-                'support_external_sla_breach', 'support_extended_sla_breach', 'support_handoff_breach', 'l2_confirmed', 'platform_project',
+                'support_external_sla_breach', 'support_extended_sla_breach', 'support_handoff_breach', 'l2_confirmed', 'platform_project', 'deescalate_to_support', 'l1_incorrect_level_raise',
                 'assigned_to_isaac', 'assigned_to_layla', 'sent_to_exp', 'escalate_to_sales', 'escalate_to_csm', 'sent_to_csm', 'escalated_from_support', 'dsat_no_involvement', 'dsat_remediation')
     and tg.is_tagged = true
     and tg.user_id not in (387334646758, 9673283190289)
@@ -540,6 +541,7 @@ select
     tia.tag_platform_project_at,
     tia.tag_dsat_no_involvement_at,
     tia.tag_dsat_remediation_at,
+    tia.tag_l1_incorrect_level_raise_at,
 
     feg.first_group_ever,
     seg.second_group_ever,

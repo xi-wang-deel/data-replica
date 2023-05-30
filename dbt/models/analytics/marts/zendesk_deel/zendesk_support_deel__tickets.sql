@@ -374,6 +374,7 @@ select
     t.tag_platform_project_at,
     t.tag_dsat_no_involvement_at,
     t.tag_dsat_remediation_at,
+    t.tag_l1_incorrect_level_raise_at,
 
     t.first_escalated_at,
 

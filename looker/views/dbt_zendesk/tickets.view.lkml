@@ -1573,6 +1573,28 @@ view: tickets{
     sql: ${TABLE}.tag_dsat_remediation_at ;;
   }
 
+  dimension_group: tag_l1_incorrect_level_raise_at {
+    label: "L1 Incorrect Level Raise Tagged at"
+    type: time
+    datatype: timestamp
+    timeframes: [
+      raw,
+      time,
+      minute30,
+      date,
+      week,
+      month,
+      quarter,
+      year,
+      hour_of_day,
+      day_of_week,
+      day_of_month,
+      month_name
+    ]
+    sql: ${TABLE}.tag_l1_incorrect_level_raise_at ;;
+    description: "Tickets with tag 'deescalate_to_support'or 'l1_incorrect_level_raise' "
+  }
+
   dimension: internal_request_original_ticket_id {
     group_label: "CX dimensions"
     type: string
