@@ -15,5 +15,6 @@ select
     sla_goal_duration_hs,
     sla_remaining_time_hs,
     elapsed_time_business_hs_open,
-    elapsed_time_calendar_hs_open
+    elapsed_time_calendar_hs_open,
+    sla_breached_at
 from {{ ref('jira_slas') }}

@@ -37,6 +37,20 @@ view: fact_jira_slas {
       description: "Stops timing for SLA Calculation"
     }
 
+    dimension_group: sla_breached_at{
+      type: time
+      timeframes: [
+        raw,
+        time,
+        date,
+        week,
+        month,
+        quarter,
+        year
+      ]
+      sql: ${TABLE}."SLA_BREACHED_AT" ;;
+      description: "SLA breach time"
+    }
 
     dimension: issue_id {
       type: number
