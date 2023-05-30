@@ -1,6 +1,8 @@
 import os
+import re
 import logging
 import requests
+from datetime import datetime
 from airflow import AirflowException
 from airflow.models import SkipMixin
 from airflow.models.baseoperator import BaseOperator
@@ -64,20 +66,41 @@ class DeelCommunitiesOperator(BaseOperator, SkipMixin):
         Fetches data from the API
         returns: csv iterator
         """
-        #  the API
-        request_from_date = self.from_date.strftime("%Y%m%d%H%M")
-        request_to_date = self.to_date.strftime("%Y%m%d%H%M")
+        logging.info(f"Making request for dates: {self.from_date} to {self.to_date}")
+        logging.info("############################################################")
+        request_from_date, request_to_date = self.parse_dates()
         headers = {"client-id": self.client_id, "Accept": "application/json"}
         params = {"fromDate": request_from_date, "toDate": request_to_date}
         response = requests.get(
             url=self.url, headers=headers, params=params, auth=(self.access_token, "")
         )
         if response.status_code != 200:
-            log_msg = "HTTP STATUS CODE {}: {}\nerror msg: {}\nrequest url: {}".format(
+            log_msg = "\n\t\tHTTP STATUS CODE {}: {}\n\t\terror msg: {}\n\t\trequest url: {}".format(
                 response.status_code, response.reason, response.text, response.url
             )
-            AirflowException(log_msg)
+            raise AirflowException(log_msg)
         return response.json()
+
+    def parse_dates(self):
+        """
+        The API accepts only dates in the below formats:
+        YYYYMMDDhhmm ||  YYYYMMDD
+        """
+        #  check if dates came from the  config dict i.e. it's a string.
+        if isinstance(self.from_date, str) and isinstance(self.to_date, str):
+            return re.sub(r"\D", "", self.from_date), re.sub(r"\D", "", self.to_date)
+
+        elif isinstance(self.from_date, datetime) and isinstance(
+            self.to_date, datetime
+        ):
+            return self.from_date.strftime("%Y%m%d%H%M"), self.to_date.strftime(
+                "%Y%m%d%H%M"
+            )
+        else:
+            AirflowException(
+                "ERROR: Could not parse date. Make sure the date supplied "
+                "is in the format 'YYYY-MM-DD hh:mm'"
+            )
 
     def transform(self, data):
         if not data["records"]:

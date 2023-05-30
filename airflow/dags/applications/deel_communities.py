@@ -11,16 +11,15 @@ from deel_communities import DeelCommunitiesOperator
 
 def check_manual_run(**ti):
     """Checks if the dag was triggered manually with parameters"""
-    config = ti["dag_run"]["conf"]
+    config = ti["dag_run"].conf
     logging.info(config)
     if config:
-        return "get_data_manual_run"
+        return "manual_run_get_data"
     else:
-        return "get_data_scheduled_run"
+        return "scheduled_run_get_data"
 
 
 def load_delta_table(ti):
-    """loads data to speedcurve_delta"""
     raw_db = os.getenv("SNOWFLAKE_RAW_DB", "RAW")
     create_table = f"""
         create or replace table {raw_db}.api.DEEL_COMMUNITIES_BULK_DATA_DELTA
