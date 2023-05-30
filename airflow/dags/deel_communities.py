@@ -1,5 +1,4 @@
 import os
-import re
 import logging
 import requests
 from datetime import datetime
@@ -87,20 +86,12 @@ class DeelCommunitiesOperator(BaseOperator, SkipMixin):
         YYYYMMDDhhmm ||  YYYYMMDD
         """
         #  check if dates came from the  config dict i.e. it's a string.
-        if isinstance(self.from_date, str) and isinstance(self.to_date, str):
-            return re.sub(r"\D", "", self.from_date), re.sub(r"\D", "", self.to_date)
-
-        elif isinstance(self.from_date, datetime) and isinstance(
-            self.to_date, datetime
-        ):
-            return self.from_date.strftime("%Y%m%d%H%M"), self.to_date.strftime(
+        try:
+            return datetime.fromisoformat(self.from_date).strftime(
                 "%Y%m%d%H%M"
-            )
-        else:
-            AirflowException(
-                "ERROR: Could not parse date. Make sure the date supplied "
-                "is in the format 'YYYY-MM-DD hh:mm'"
-            )
+            ), datetime.fromisoformat(self.to_date).strftime("%Y%m%d%H%M")
+        except ValueError:
+            raise ValueError(f"Bad date format: {self.from_date} or {self.to_date}")
 
     def transform(self, data):
         if not data["records"]:
