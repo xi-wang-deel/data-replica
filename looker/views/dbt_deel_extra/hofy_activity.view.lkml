@@ -1,5 +1,5 @@
-view: fact_hofy_activity {
-  sql_table_name: "DBT_POSTGRES_RDS"."FACT_HOFY_ACTIVITY"
+view: hofy_activity {
+  sql_table_name: "DBT_DEEL_EXTRA"."HOFY_ACTIVITY"
     ;;
 
   set: details {
@@ -8,7 +8,8 @@ view: fact_hofy_activity {
       delivered_at_raw,
       collection_requested_at_raw,
       created_at_raw,
-      contract_id
+      contract_id,
+      organization_id
     ]
   }
 
@@ -21,6 +22,11 @@ view: fact_hofy_activity {
   dimension: hofy_equipment_id {
     type: number
     sql: ${TABLE}."HOFY_EQUIPMENT_ID" ;;
+  }
+
+  dimension: organization_id {
+    type: number
+    sql: ${TABLE}."ORGANIZATION_ID" ;;
   }
 
   dimension_group: collection_requested_at {

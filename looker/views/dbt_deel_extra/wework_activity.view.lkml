@@ -1,13 +1,14 @@
-view: fact_wework_activity {
-  sql_table_name: "DBT_POSTGRES_RDS"."FACT_WEWORK_ACTIVITY"
+view: wework_activity {
+  sql_table_name: "DBT_DEEL_EXTRA"."WEWORK_ACTIVITY"
     ;;
   set: details {
     fields: [
-      id,
+      wework_id,
       activated_at_raw,
       cancelled_at_raw,
       created_at_raw,
-      contract_id
+      contract_id,
+      organization_id
     ]
   }
 
@@ -17,9 +18,14 @@ view: fact_wework_activity {
     sql: ${TABLE}."UNIQUE_KEY" ;;
   }
 
-  dimension: id {
+  dimension: wework_id {
     type: number
-    sql: ${TABLE}."ID" ;;
+    sql: ${TABLE}."WEWORK_ID" ;;
+  }
+
+  dimension: organization_id {
+    type: number
+    sql: ${TABLE}."ORGANIZATION_ID" ;;
   }
 
   dimension_group: activated_at {
@@ -92,7 +98,7 @@ view: fact_wework_activity {
   measure: count_distinct {
     label: "Count Distinct Active WeWork IDs"
     type: count_distinct
-    sql: ${id} ;;
+    sql: ${wework_id} ;;
     drill_fields: [details*]
   }
 

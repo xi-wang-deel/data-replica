@@ -15,6 +15,7 @@ include: "../views/dbt_treasury/*.view.lkml"
 include: "../views/dbt_treasury/*/*.view.lkml"
 include: "../views/dbt_admin/*.view.lkml"
 include: "../views/dbt_deel_public/*.view.lkml"
+include: "../views/dbt_deel_extra/*.view.lkml"
 #include: "../views/dbt_zendesk/*.view.lkml"
 
 ################
@@ -840,25 +841,25 @@ explore: fact_wework_accesses {
   }
 }
 
-explore: fact_wework_activity {
+explore: wework_activity {
   label: "WeWork Activity"
   view_label: "WeWork Activity"
   join: fact_contracts {
     view_label: "Contracts"
     type:  left_outer
     relationship: many_to_one
-    sql_on: ${fact_wework_activity.contract_id} = ${fact_contracts.contract_id} ;;
+    sql_on: ${wework_activity.contract_id} = ${fact_contracts.contract_id} ;;
   }
 }
 
-explore: fact_hofy_activity {
+explore: hofy_activity {
   label: "Hofy Activity"
   view_label: "Hofy Activity"
   join: fact_contracts {
     view_label: "Contracts"
     type:  left_outer
     relationship: many_to_one
-    sql_on: ${fact_hofy_activity.contract_id} = ${fact_contracts.contract_id} ;;
+    sql_on: ${hofy_activity.contract_id} = ${fact_contracts.contract_id} ;;
   }
 }
 
