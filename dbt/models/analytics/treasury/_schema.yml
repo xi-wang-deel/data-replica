@@ -583,3 +583,61 @@ models:
 
         - name: created_at
           description: Timestamp for financial account creation
+
+    - name: fact_treasury_unreconciled_transactions.sql
+      description: "Capture unreconciled transactions as a metric of operational capacity and quality"
+      columns:
+        - name: reconciliation_id
+          description: daily total of reconciliation ids
+          tests:
+            - unique
+            - not_null
+
+        - name: external_financial_account_id
+          description: unique financial account id
+
+        - name: is_reconciled
+          description: boolean flag demonstrat
+
+        - name: deel_platform_type
+          description: platform type; such as invoice, withdrawal, invoice payment transaction or payslip
+
+        - name: deel_platform_id
+          description: unique deel platform id
+
+        - name: updated_date
+          description: date of most recent update
+
+        - name: delayed_date
+          description: updated_at timestamp minus seven days to account for delayed transactions added
+
+    - name: fact_treasury_missing_balances.sql
+      description: "Capture missing financial account balances as a metric of operational capacity and quality"
+      columns:
+        - name: financial_account_id
+          description: Unique identifier of each TMS financial account
+          tests:
+            - not_null
+
+        - name: balance_id
+          description: Unique treasury balance identifier for each balance record
+          tests:
+            - unique
+
+        - name: balance_creation_status
+          description: describes when balance was added relative to the actual date of occurrence
+
+        - name: balance_creation_status_agg
+          description: string which captures health of balances added one day after they occur
+
+        - name: currency
+          description: denomination of balance
+
+        - name: balance_usd
+          description: financial balance in USD
+
+        - name: has_missing_balance
+          description: boolean flag which indicates if a financial account balance is missing for a given day
+
+        - name: date
+          description: Date timestamp that is used to ensure there is a date for each financial_account_id daily regardless of presence in joining tables
