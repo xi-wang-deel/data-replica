@@ -1,0 +1,49 @@
+version: 2
+
+sources:
+  - name: api
+    database: RAW
+    tables:
+      - name: zd_jira_links
+
+  - name: api
+    database: "{{ var('raw_db') }}"
+    tables:
+      - name: forex_rates
+      - name: raw_datadog_logs
+      - name: zd_ticket_audit
+      - name: zd_ticket_audit_metadata
+      - name: zd_ticket_audit_event_history
+      - name: playvox_users
+      - name: playvox_teams
+      - name: playvox_workloads
+      - name: playvox_evaluations
+      - name: playvox_evaluations_sections
+      - name: playvox_evaluations_sections_answers
+      - name: playvox_evaluations_sections_custom_fields
+      - name: playvox_scorecards
+      - name: playvox_scorecards_sections
+      - name: playvox_scorecards_sections_custom_fields
+      - name: playvox_scorecards_sections_questions
+      - name: playvox_scorecards_sections_questions_answers
+      - name: playvox_assignments
+      - name: playvox_assignments_skipped
+      - name: playvox_assignments_interactions
+      - name: vitally_api_accounts
+      - name: vitally_api_user
+      - name: vitally_api_users
+      - name: vitally_api_category
+      - name: vitally_api_notes
+      - name: vitally_api_conversations
+      - name: vitally_api_tasks
+      - name: simplesat_api_data
+      - name: service_desk_escalations
+      - name: slack_users
+      - name: typeform_api_data
+      - name: zd_metric_events
+      - name: vitally_api_notes_archived
+      - name: vitally_api_tasks_archived
+      - name: openreplay_api_assist_sessions
+      - name: speedcurve
+      - name: stripe_charges_api_data
+      - name: stripe_disputes_api_data

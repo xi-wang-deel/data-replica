@@ -1,0 +1,19 @@
+version: 2
+
+sources:
+  - name: google_sheets
+    database: RAW
+    tables:
+      - name: team_kpis
+      - name: payment_rfis
+      - name: credit_period_multipliers
+      - name: sales_quotas_table
+      - name: dim_sales_quotas
+      - name: revenues_manual_input
+      - name: test_ids_on_production
+      - name: revenue_forecast_input
+      - name: dim_region_tiers
+      - name: pit_operational_tracking
+      - name: qa_and_automation_kpis
+      - name: revops_new_logo_targets
+      - name: master_country_teams

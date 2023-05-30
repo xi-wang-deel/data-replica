@@ -1,0 +1,14 @@
+version: 2
+
+sources:
+  - name: deel_eor_experience
+    database: RAW
+    tables:
+      - name: adjustmentrequest
+      - name: adjustment_categories
+      - name: adjustment_category_groups
+      - name: payroll_verification_details
+      - name: termination_flows
+      - name: termination_statuses
+      - name: termination_transition_logs
+      - name: termination_flow_status

@@ -1,0 +1,14 @@
+version: 2
+
+sources:
+  - name: deel_employment
+    database: RAW
+    tables:
+      - name: employments
+      - name: employment_payroll_events
+      - name: payout_packages
+      - name: payroll_calendar
+      - name: payroll_events
+      - name: payroll_settings
+      - name: payroll_schedules
+      - name: payroll_event_steps

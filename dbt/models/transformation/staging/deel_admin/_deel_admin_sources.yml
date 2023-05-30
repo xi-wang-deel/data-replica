@@ -1,0 +1,8 @@
+version: 2
+
+sources:
+  - name: deel_admin
+    database: RAW
+    tables:
+      - name: payments_transaction_info
+      - name: profilenotes

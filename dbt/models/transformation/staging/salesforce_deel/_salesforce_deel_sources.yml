@@ -4,6 +4,12 @@ sources:
   - name: salesforce
     database: RAW
     tables:
+      - name: campaign
+      - name: opportunity_line_item
+
+  - name: salesforce
+    database: RAW
+    tables:
       - name: lead
       - name: opportunity
       - name: account

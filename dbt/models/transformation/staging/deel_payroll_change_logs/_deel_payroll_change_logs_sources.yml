@@ -1,0 +1,8 @@
+version: 2
+
+sources:
+  - name: deel_payroll_change_logs
+    database: RAW
+    tables:
+      - name: change_log
+      - name: data_points

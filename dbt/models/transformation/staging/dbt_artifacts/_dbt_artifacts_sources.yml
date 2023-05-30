@@ -1,0 +1,12 @@
+version: 2
+
+sources:
+  - name: dbt_artifacts
+    database: RAW
+    tables:
+      - name: models
+      - name: model_executions
+      - name: snapshots
+      - name: snapshot_executions
+      - name: tests
+      - name: test_executions

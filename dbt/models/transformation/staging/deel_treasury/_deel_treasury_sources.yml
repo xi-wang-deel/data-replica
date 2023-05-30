@@ -1,0 +1,20 @@
+version: 2
+
+sources:
+  - name: deel_treasury
+    database: RAW
+    tables:
+      - name: balances
+      - name: date_balances
+      - name: currencies
+      - name: deel_legal_entities
+      - name: external_financial_accounts
+      - name: financial_accounts
+      - name: financial_institutions
+      - name: financial_transactions
+      - name: reconciliation_transaction_tags
+      - name: forecast_facts
+      - name: forecasts
+      - name: reconciliations
+      - name: tags
+      - name: users

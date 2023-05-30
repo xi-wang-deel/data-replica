@@ -1,0 +1,94 @@
+version: 2
+
+sources:
+  - name: email
+    database: RAW
+    tables:
+      - name: peoplemanagingpeople
+
+    freshness:
+      warn_after: {count: 24, period: hour}
+
+  - name: linkedin_ads
+    database: RAW
+    tables:
+      - name: campaign_history
+      - name: ad_analytics_by_campaign
+      - name: ad_analytics_by_creative
+      - name: creative_history
+      - name: ad_analytics_by_member_country
+      - name: geo
+
+  - name: google_sheets
+    database: RAW
+    tables:
+      - name: linkedin_creative_id
+
+  - name: funnel__nig9bo63rtl_nmjzfyy
+    database: FUNNEL_RAW_IMPORT
+    tables:
+      - name: funnel_data_linkedin
+      - name: quora
+      - name: capterra
+      - name: tiktok
+
+    freshness:
+      warn_after: {count: 24, period: hour}
+
+  - name: twitter_ads
+    database: RAW
+    tables:
+      - name: line_item_history
+      - name: line_item_report
+
+    freshness:
+      warn_after: {count: 24, period: hour}
+
+  - name: email
+    database: RAW
+    tables:
+      - name: bench_reports
+
+    freshness:
+      warn_after: {count: 24, period: hour}
+
+  - name: google_ads_new_api
+    database: RAW
+    tables:
+      - name: user_location_campaign_view
+      - name: geo_target
+      - name: campaign_history
+      - name: campaign_stats
+
+    freshness:
+      warn_after: {count: 24, period: hour}
+
+  - name: facebook_ads
+    database: RAW
+    tables:
+      - name: adset_insights
+      - name: adset_insights_actions
+      - name: adset_country_insights
+      - name: all_levels_insights
+      - name: all_levels_insights_actions
+
+    freshness:
+      warn_after: {count: 24, period: hour}
+
+  - name: bing_ads
+    database: RAW
+    tables:
+      - name: campaign_history
+      - name: campaign_performance_daily_report
+      - name: user_location_performance_daily_report
+
+    freshness:
+      warn_after: {count: 24, period: hour}
+
+  - name: email
+    database: RAW
+    tables:
+      - name: blind_reports
+
+    freshness:
+      warn_after: {count: 24, period: hour}

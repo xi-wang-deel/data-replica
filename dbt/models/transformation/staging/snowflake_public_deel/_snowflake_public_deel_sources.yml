@@ -1,0 +1,14 @@
+version: 2
+
+sources:
+  - name: public
+    database: RAW
+    tables:
+      - name: contract_changes
+      - name: audit_cdc
+
+  - name: raw_information_schema
+    database: RAW
+    schema: INFORMATION_SCHEMA
+    tables:
+      - name: tables

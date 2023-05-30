@@ -1,0 +1,8 @@
+version: 2
+
+sources:
+  - name: deel_invoicing
+    database: RAW
+    tables:
+      - name: invoice
+      - name: line_item
