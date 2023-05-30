@@ -166,3 +166,78 @@ select
     _fivetran_deleted,
     _fivetran_synced
 from {{ source('mail_db_public', 'events_p2023_04') }}
+
+union all
+
+select
+    id as event_id,
+    created_at as event_created_at,
+    type as event_type,
+    event_count,
+    data as event_data,
+    mail_id as email_id,
+    mail_timestamp as email_timestamp,
+    _fivetran_id,
+    _fivetran_deleted,
+    _fivetran_synced
+from {{ source('mail_db_public', 'events_p2023_05') }}
+
+union all
+
+select
+    id as event_id,
+    created_at as event_created_at,
+    type as event_type,
+    event_count,
+    data as event_data,
+    mail_id as email_id,
+    mail_timestamp as email_timestamp,
+    _fivetran_id,
+    _fivetran_deleted,
+    _fivetran_synced
+from {{ source('mail_db_public', 'events_p2023_06') }}
+
+union all
+
+select
+    id as event_id,
+    created_at as event_created_at,
+    type as event_type,
+    event_count,
+    data as event_data,
+    mail_id as email_id,
+    mail_timestamp as email_timestamp,
+    _fivetran_id,
+    _fivetran_deleted,
+    _fivetran_synced
+from {{ source('mail_db_public', 'events_p2023_07') }}
+
+union all
+
+select
+    id as event_id,
+    created_at as event_created_at,
+    type as event_type,
+    event_count,
+    data as event_data,
+    mail_id as email_id,
+    mail_timestamp as email_timestamp,
+    _fivetran_id,
+    _fivetran_deleted,
+    _fivetran_synced
+from {{ source('mail_db_public', 'events_p2023_08') }}
+
+union all
+
+select
+    id as event_id,
+    created_at as event_created_at,
+    type as event_type,
+    event_count,
+    data as event_data,
+    mail_id as email_id,
+    mail_timestamp as email_timestamp,
+    _fivetran_id,
+    _fivetran_deleted,
+    _fivetran_synced
+from {{ source('mail_db_public', 'events_p2023_09') }}
