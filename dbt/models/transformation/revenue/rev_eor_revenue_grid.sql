@@ -48,13 +48,11 @@ invoice_data as (
             on hr.invoice_id = inv.invoice_id
         left join conversion c
             on inv.currency = c.to_currency
-            and inv.paid_at::date = c.conversion_date
+            and inv.issued_at::date = c.conversion_date
     where
-        ((inv.status = 'processing' and inv.paid_at is not null)
-            or inv.is_paid = true)
+        inv.status in ('pending', 'preprocessing', 'processing', 'paid', 'open')
         and (hr.type in ('health_benefit', 'pension', 'pension_fee', 'health_insurance_fee', 'health_allowance')
         or (hr.type = 'other' and lower(hr.description) in ('insurance fee', 'health insurance fee')))
-
     group by 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15
 ),
 
