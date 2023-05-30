@@ -384,7 +384,7 @@ from
         and iff(cs.contract_type = 'eor',coalesce(bec.first_deposit_paid_at::date, cs.effective_date::date), cs.effective_date::date) = saoh.date
     left join last_status_change lsc
         on lsc.contract_id = cs.contract_id
-    left join {{ active_snapshot('shielded_contracts_snapshot') }} scs
+    left join {{ ref('stg_deel_public__shield_contracts') }} scs
         on scs.contract_id = cs.contract_id
     left join {{ active_snapshot('shield_agreement_contract_connections_snapshot') }} sacc
         on sacc.contract_id = cs.contract_id

@@ -108,25 +108,25 @@ select
     d.date = last_day(d.date, 'quarter') as is_quarter_end,
     decode( -- noqa: disable=L039
         c.timezone,
-        null,                   'UTC',
-        'Europe/Saratov',       'Etc/GMT-4',
-        'Africa/Casablanca',    'Etc/GMT-1',
-        'Asia/Atyrau',          'Etc/GMT-5',
-        'Asia/Qostanay',        'Etc/GMT-6',
-        'Asia/Yangon',          'Asia/Rangoon',
-        'Asia/Famagusta',       'Asia/Nicosia',
-        'America/Nuuk',         'America/Godthab',
+        null, 'UTC',
+        'Europe/Saratov', 'Etc/GMT-4',
+        'Africa/Casablanca', 'Etc/GMT-1',
+        'Asia/Atyrau', 'Etc/GMT-5',
+        'Asia/Qostanay', 'Etc/GMT-6',
+        'Asia/Yangon', 'Asia/Rangoon',
+        'Asia/Famagusta', 'Asia/Nicosia',
+        'America/Nuuk', 'America/Godthab',
         'America/Punta_Arenas', 'America/Santiago',
         c.timezone
     ) as timezone,
     decode(
         c.contract_type,
-        'payg_milestones',          'milestone',
-        'ongoing_time_based',       'fixed',
+        'payg_milestones', 'milestone',
+        'ongoing_time_based', 'fixed',
         'pay_as_you_go_time_based', 'payg',
-        'payg_tasks',               'payg',
-        'eor',                      'eor',
-        'employee',                 'eor',
+        'payg_tasks', 'payg',
+        'eor', 'eor',
+        'employee', 'eor',
         'other'
     ) as contract_type_group,
     -- noqa: enable=L039
@@ -195,7 +195,7 @@ from
     left join {{ active_snapshot('seniority_snapshot') }} s
         on c.seniority_id = s.seniority_id
 
-    left join {{ active_snapshot('shielded_contracts_snapshot') }} sc  -- Should this show changes? In case of a contract moving from non-shileded to shielded
+    left join {{ ref('stg_deel_public__shield_contracts') }} sc  -- Should this show changes? In case of a contract moving from non-shileded to shielded
         on sc.contract_id = c.contract_id
 
     -- for a more accurate representation we should have eor contract changes

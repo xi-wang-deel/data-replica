@@ -19,7 +19,7 @@ with contracts as (
     from {{ ref('stg_public__contract') }} fc
     left join {{ ref('base_eor_contracts') }} eor
         on fc.contract_id = eor.contract_id
-    left join {{ active_snapshot('shielded_contracts_snapshot') }} scs
+    left join {{ ref('stg_deel_public__shield_contracts') }} scs
         on scs.contract_id = fc.contract_id
     where fc.contract_type = 'eor'
     or scs.contract_id is not null
