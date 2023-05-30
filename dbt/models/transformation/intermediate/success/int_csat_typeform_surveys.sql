@@ -1,3 +1,5 @@
+-- int_csat_typeform_surveys
+
 {{ config(
     materialized = 'table',
     schema = 'success',

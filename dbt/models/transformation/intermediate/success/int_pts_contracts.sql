@@ -1,3 +1,5 @@
+-- int_pts_contracts
+
 {{ config(
     materialized = 'table',
     schema = 'success',
@@ -71,7 +73,7 @@ final as ( -- join org, opp, and contract data into final table - at contract le
         -- Booleans
         c.is_shielded,
         c.is_active_on_target_date,
-        c.is_active_on_target_date = true and exists (select 1 from invoices_paid_by_target_date i where i.contract_id = c.contract_id ) as is_pts_complete,
+        c.is_active_on_target_date = true and exists (select 1 from invoices_paid_by_target_date i where i.contract_id = c.contract_id) as is_pts_complete,
 
         -- Dates
         o.pts_target_first_payment_date

@@ -4,9 +4,13 @@ models:
 
   - name: stg_typeform_deel__api_data
     description:  |
-      Owner: Trevor Pahigian
+      Data Owner: Trevor Pahigian, Revenue & Growth
       
-      This model is for staging the typeform data for further downstream transformations.
+      Slack Channel ID: TBD
+      
+      DEV Owner: N/A
+
+      This model is for staging the CS typeform data for further downstream transformations.
 
     columns:
 

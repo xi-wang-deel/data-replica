@@ -1,3 +1,5 @@
+-- int_vitally_churn_reasons
+
 {{ config(
     materialized = 'table',
     schema = 'success',

@@ -1,3 +1,5 @@
+-- int_churn_and_retention
+
 {{
   config(
     materialized = 'table',

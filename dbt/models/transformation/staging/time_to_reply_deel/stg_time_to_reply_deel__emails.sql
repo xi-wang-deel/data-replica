@@ -1,8 +1,10 @@
+-- stg_time_to_reply_deel__emails
+
 {{
   config(
     materialized = 'view',
     unique_key = 'timetoreply_id',
-    schema = 'success',
+    schema = 'time_to_reply_deel',
     tags = ['daily']
   )
 }}

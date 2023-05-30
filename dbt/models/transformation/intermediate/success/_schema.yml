@@ -7,12 +7,17 @@ models:
 #------------------------------
   - name: int_pts_contracts
     description: |
-      Owner: Trevor Pahigian
-
-      This table is designed to provide the individual contracts that could contribute to the PTS metric for onboarding. This table is aggregated on the Vitally tables to provide actionable metrics per account. You can read more about the model on the [PTS Contracts](https://www.notion.so/deel/cf468212780448b186f1aec1317b3e08) Notion page.
+      Data Owner: Trevor Pahigian, Revenue & Growth
+      
+      Slack Channel ID: TBD     
+      
+      This table is designed to output the individual contracts that could contribute to the PTS metric for onboarding. A row in this table represents a contract at an organization. We include all contracts that were active on the organization's Target Active Start Date. 
+      
+      This data is aggregated on the Vitally tables to provide actionable metrics per account. You can read more about the model on the [PTS Contracts](https://www.notion.so/deel/cf468212780448b186f1aec1317b3e08) Notion page.
     columns:
       - name: pts_contracts_id
-        description: 'Primary key - created using surrogate key'
+        description: |
+          {{ doc("int_pts_contracts__pts_contracts_id") }}
         tests:
           - unique
           - not_null
@@ -22,10 +27,12 @@ models:
           {{ doc("stg_vitally_deel_accounts__organization_id") }}
 
       - name: contract_id
-        description: 'Contract ID from contract table / Deel platform'
+        description: |
+          {{ doc("int_pts_contracts__contract_id") }}
 
       - name: contract_type
-        description: "Type of contract (payg tasks, time based, etc.)"
+        description: |
+          {{ doc("int_pts_contracts__contract_type") }}
 
       - name: contract_type_group
         description: |
@@ -52,16 +59,16 @@ models:
           {{ doc("stg_vitally_deel_accounts__pts_target_active_contracts") }}
 
       - name: is_shielded
-        description: "Boolean flag to identify if contract is shielded"
+        description: |
+          {{ doc("int_pts_contracts__is_shielded") }}
 
       - name: is_active_on_target_date
-        description: 'Returns TRUE if contract was active on pts_target_first_payment_date'
+        description: |
+          {{ doc("int_pts_contracts__is_active_on_target_date") }}
 
       - name: is_pts_complete
         description: |    
-          Boolean, displays TRUE if the following conditions are met:
-          * Contract is active on pts_target_first_payment_date 
-          * Contract has a PAYMENT invoice paid on/before pts_target_first_payment_date'
+          {{ doc("int_pts_contracts__is_pts_complete") }}
 
       - name: pts_target_first_payment_date
         description: |
@@ -72,13 +79,16 @@ models:
 #------------------------------
   - name: int_churn_and_retention
     description:  |
-      Owner: Trevor Pahigian
+      Data Owner: Trevor Pahigian, Revenue & Growth
       
-      This model is designed to compare month over month activity to output a churn labeling system for both the contract and organization level. This model will only account for SaaS revenues where a contract is attributed.
+      Slack Channel ID: TBD
+      
+      This model is designed to compare month over month activity to output a churn labeling system for both the contract and organization level. This model will only account for SaaS revenues where a contract_id is present. A row in this table represent a contract per organization per month.
     columns:
 
       - name: unique_key
-        description: 'Unique id for a single row. Representing a contract per organization per month.'
+        description: |
+          {{ doc("int_churn_and_retention__unique_key") }}
         tests:
           - unique
 
@@ -285,15 +295,18 @@ models:
 
   - name: fact_churn_and_retention
     description:  |
-      Owner: Trevor Pahigian
+      Data Owner: Trevor Pahigian, Revenue & Growth
       
-      This model is designed to compare month over month activity to output a churn labeling system for both the contract and organization level. We only account for SaaS revenues where a contract is attributed.
+      Slack Channel ID: TBD
+            
+      This model is designed to compare month over month activity to output a churn labeling system for both the contract and organization level. We only account for SaaS revenues where a contract_id is present. A row in this table represents a contract per organization per month.
       
-      In this layer of the Churn Model, we joing to external models to add insightful attributes around contracts and organizations, such as termination and churn reasons.
+      In this layer of the Churn Model, we joing to external models to add insightful attributes around contracts and organizations, such as terminations and churn reasons.
     columns:
 
       - name: unique_key
-        description: 'Unique id for a single row. Representing a contract per organization per month.'
+        description: |
+          {{ doc("int_churn_and_retention__unique_key") }}
         tests:
           - unique
 
@@ -306,7 +319,8 @@ models:
           {{ doc("int_churn_and_retention__contract_id") }}
 
       - name: contract_oid
-        description: 'Contract OID from Deel platform.'
+        description: |
+          {{ doc("fact_churn_and_retention__contract_oid") }}
 
       - name: contract_activity_type
         description: |
@@ -354,7 +368,7 @@ models:
 
       - name: has_onboarding_assignment
         description: |
-          Returns TRUE if assigned sf_csm_id value belongs to a salesforce user with sub_department_c equal to 'Onboarding'. The process dependency is that an organization assigned to an OBM is still in Onboarding, or no longer managed.
+          {{ doc("fact_churn_and_retention__has_onboarding_assignment") }}
 
       - name: org_first_month
         description: |
@@ -506,9 +520,11 @@ models:
 #------------------------------
   - name: int_csat_typeform
     description:  |
-      Data Owner: Trevor Pahigian
+      Data Owner: Trevor Pahigian, Revenue & Growth
       
-      This model is for joining our typeform response data to our internally defined questions file.
+      Slack Channel ID: TBD
+            
+      This model is for joining our typeform response data to our internally defined questions file. A row in this model represents an answer per survey.
     columns:
       - name: unique_record_id
         description: |
@@ -566,10 +582,12 @@ models:
           {{ doc("stg_typeform_deel_api_data__survey_type") }}
 
       - name: question_title
-        description: "Question string from survey."
+        description: |
+          {{ doc("int_csat_typeform__question_title") }}
 
       - name: question_category
-        description: "Question string truncated to standardized text."
+        description: |
+          {{ doc("int_csat_typeform__question_category") }}
 
       - name: answer_type
         description: |
@@ -592,13 +610,16 @@ models:
           {{ doc("stg_typeform_deel_api_data__answer_value_numeric") }}
 
       - name: question_order
-        description: "Order of question in survey."
+        description: |
+          {{ doc("int_csat_typeform__question_order") }}
 
       - name: is_last_submission
-        description: "Is the last survey submitted per user and survey type."
+        description: |
+          {{ doc("int_csat_typeform__is_last_submission") }}
 
       - name: is_last_platform_rating
-        description: "Is last submission of a platform rating per user."
+        description: |
+          {{ doc("int_csat_typeform__is_last_platform_rating") }}
 
       - name: submitted_at
         description: |
@@ -611,12 +632,17 @@ models:
 
   - name: int_csat_typeform_surveys
     description:  |
-      Data Owner: Trevor Pahigian
+      Data Owner: Trevor Pahigian, Revenue & Growth
       
-      This model is for creating a PIVOT table for our typeform surveys. With all answers and questions on a single row, we more easily create events for Vitally.
+      Slack Channel ID: TBD
+            
+      This model is for creating a PIVOT table for our typeform surveys.  A row in this model represents a single survey submission. 
+      
+      This data is then used to create events in Vitally. This structure is needed to populate events with survey information as well as all question/answer combination on a single row.
     columns:
       - name: survey_id
-        description: 'Primary key'
+        description: |
+          {{ doc("int_csat_typeform_surveys__survey_id") }}
         tests:
           - unique
           - not_null
@@ -646,47 +672,56 @@ models:
           {{ doc("stg_typeform_deel_api_data__survey_type") }}
 
       - name: survey_score
-        description: | 
-          String value denoting whether the CSAT survey had a positive(+) or negative(-) result.
-        
-          See SQL section for case statement containing logic in field _survey_score_.
+        description: |
+          {{ doc("int_csat_typeform_surveys__survey_score") }}
         tests:
           - not_null:
               config:
                 severity: warn
 
       - name: survey_score_numeric
-        description: "Binary field representing positive surveys with a 1, and negative with a 0."
+        description: |
+          {{ doc("int_csat_typeform_surveys__survey_score_numeric") }}
 
       - name: question1
-        description: "First question the survey."
+        description: |
+          {{ doc("int_csat_typeform_surveys__question1") }}
 
       - name: answer1
-        description: "First answer of the survey."
+        description: |
+          {{ doc("int_csat_typeform_surveys__answer1") }}
 
       - name: question2
-        description: "Second question of the survey."
+        description: |
+          {{ doc("int_csat_typeform_surveys__question2") }}
 
       - name: answer2
-        description: "Second answer of the survey."
+        description: |
+          {{ doc("int_csat_typeform_surveys__answer2") }}
 
       - name: question3
-        description: "Third question of the survey."
+        description: |
+          {{ doc("int_csat_typeform_surveys__question3") }}
 
       - name: answer3
-        description: "Third answer of the survey."
+        description: |
+          {{ doc("int_csat_typeform_surveys__answer3") }}
 
       - name: question4
-        description: "Fourth question of the survey."
+        description: |
+          {{ doc("int_csat_typeform_surveys__question4") }}
 
       - name: answer4
-        description: "Fourth answer of the survey."
+        description: |
+          {{ doc("int_csat_typeform_surveys__answer4") }}
 
       - name: question5
-        description: "Fifth question of the survey."
+        description: |
+          {{ doc("int_csat_typeform_surveys__question5") }}
 
       - name: answer5
-        description: "Fifth answer of the survey."
+        description: |
+          {{ doc("int_csat_typeform_surveys__answer5") }}
 
       - name: submitted_at
         description: |
@@ -695,12 +730,15 @@ models:
 
   - name: int_csat_typeform_profile_latest
     description:  |
-      Data Owner: Trevor Pahigian
+      Data Owner: Trevor Pahigian, Revenue & Growth
       
-      This model is for isolating the latest values and submissions per organization. This dataset is then joined to show as Vitally Users' traits.
+      Slack Channel ID: TBD
+      
+      This model is for isolating the latest values and submissions per organization. This dataset is then joined to show as Vitally User traits. A row in this model represents a survey per profile per organization.
     columns:
       - name: profile_latest_id
-        description: 'Primary key'
+        description: |
+          {{ doc("int_csat_typeform_profile_latest__profile_latest_id") }}
         tests:
           - unique
           - not_null
@@ -714,31 +752,39 @@ models:
           {{ doc("stg_typeform_deel_api_data__organization_id") }}
 
       - name: csm_rating
-        description: "CSM rating on the last submission of a CSM CSAT per user."
+        description: |
+          {{ doc("int_csat_typeform_profile_latest__csm_rating") }}
 
       - name: obm_rating
-        description: "OBM rating on the last submission of a OBM CSAT per user."
+        description: |
+          {{ doc("int_csat_typeform_profile_latest__obm_rating") }}
 
       - name: oboarding_rating
-        description: "Onboarding rating on the last submission of a OBM CSAT per user."
+        description: |
+          {{ doc("int_csat_typeform_profile_latest__oboarding_rating") }}
 
       - name: team_rating
-        description: "Team rating on the last submission of a CSM CSAT per user."
+        description: |
+          {{ doc("int_csat_typeform_profile_latest__team_rating") }}
 
       - name: platform_rating
-        description: "Platform rating on the last submission of a CSAT survey per user."
+        description: |
+          {{ doc("int_csat_typeform_profile_latest__platform_rating") }}
         tests:
           - warn_if_value_over_limit:
               value_limit: 5
 
       - name: last_csm_csat_submitted_at
-        description: "Timestamp of latest submission for a CSM CSAT survey."
+        description: |
+          {{ doc("int_csat_typeform_profile_latest__last_csm_csat_submitted_at") }}
 
       - name: last_obm_csat_submitted_at
-        description: "Timestamp of latest submission for an OBM CSAT survey."
+        description: |
+          {{ doc("int_csat_typeform_profile_latest__last_obm_csat_submitted_at") }}
 
       - name: last_scale_csat_submitted_at
-        description: "Timestamp of latest submission for a Scale CSAT survey."
+        description: |
+          {{ doc("int_csat_typeform_profile_latest___last_scale_csat_submitted_at") }}
 
 #------------------------------
 # Vitally API Models
@@ -747,18 +793,24 @@ models:
 
   - name: int_cs_leaderboard
     description: |
-      Data Owner: Trevor Pahigian
+      Data Owner: Trevor Pahigian, Revenue & Growth
       
-      This model is designed to output the records from the Vitally API needed to create the CS leaderboard. This will provide a record per OBM and CSM assignment, as well as any notes and taks that an OBM or CSM has associated with them. For both CSM and OBM records, we filter to ONLY include where the assignee has either a Customer Success or Onboarding sub_department field in Salesforce.
+      Slack Channel ID: TBD
+            
+      This model is designed to output the records from the Vitally API needed to create the CS leaderboard. This will provide a record per OBM and CSM assignment, as well as any notes and taks that an OBM or CSM has associated with them. 
+      
+      For both CSM and OBM records, we filter to ONLY include where the assignee has either a Customer Success, Onboarding, or Support sub_department field in Salesforce.
     columns:
       - name: cs_leaderboard_id
-        description: 'Primary key'
+        description: |
+          {{ doc("int_cs_leaderboard__cs_leaderboard_id") }}
         tests:
           - unique
           - not_null
 
       - name: vitally_object_id
-        description: "ID per note or task object. Matching ID in Vitally UI."
+        description: |
+          {{ doc("int_vitally_objects__vitally_object_id") }}
 
       - name: organization_id
         description: |
@@ -785,7 +837,8 @@ models:
           {{ doc("stg_vitally_deel_category__name") }}
 
       - name: type
-        description: "Type of object, including notes and tasks."
+        description: |
+          {{ doc("int_vitally_objects__type") }}
 
       - name: vitally_link
         description: |
@@ -824,7 +877,8 @@ models:
           {{ doc("stg_vitally_deel_accounts__cs_customer_tier") }}
 
       - name: leaderboard_type
-        description: 'Type of leaderboard record, based on sub-department in salesforce. Either csm or obm value.'
+        description: |
+          {{ doc("int_cs_leaderboard__leaderboard_type") }}
 
       - name: number_of_eors
         description: |
@@ -855,7 +909,8 @@ models:
           {{ doc("stg_vitally_deel_accounts__is_organization_churned_vitally") }}
 
       - name: is_current_assignment
-        description: 'Returns TRUE where the assignee email value matches either the current CSM or OBM email. Using the SF_CSM_EMAIL and the sfdc.Onboarding_Manager_Account_Owner__r.Email field.'
+        description: |
+          {{ doc("int_cs_leaderboard__is_current_assignment") }}
 
       - name: is_onboarding_abandoned
         description: |
@@ -912,12 +967,17 @@ models:
 
   - name: int_vitally_objects
     description: |
-      Data Owner: Trevor Pahigian
+      Data Owner: Trevor Pahigian, Revenue & Growth
       
-      This model returns the Vitally-created data for tasks and notes. You can read more about this model on the [Vitally Objects](https://www.notion.so/deel/d9df6073b4324587b1849dd25f5b50cd) Notion page.
+      Slack Channel ID: TBD
+            
+      This model returns the Vitally-created data for tasks and notes. A row in this model represents a task or note.
+      
+      This data set is used to build out the CS Leaderboard models. You can read more about this model on the [Vitally Objects](https://www.notion.so/deel/d9df6073b4324587b1849dd25f5b50cd) Notion page.
     columns:
       - name: vitally_object_id
-        description: 'Primary key - task or note unique id.'
+        description: |
+          {{ doc("int_vitally_objects__vitally_object_id") }}
         tests:
           - unique
           - not_null
@@ -935,7 +995,8 @@ models:
           {{ doc("stg_vitally_deel_notes__author_id") }}
 
       - name: type
-        description: "Type of object, including notes and tasks."
+        description: |
+          {{ doc("int_vitally_objects__type") }}
 
       - name: vitally_link
         description: |
@@ -997,13 +1058,17 @@ models:
 
   - name: int_vitally_churn_reasons
     description: |
-      Data Owner: Trevor Pahigian
+      Data Owner: Trevor Pahigian, Revenue & Growth
       
-      This model is for tracking churn reasons from the Vitally api data. This model will utilize the last churn month value to grab the most recent churn reason applied per churn month and organization.
-
+      Slack Channel ID: TBD
+            
+      This model is for tracking churn reasons from the Vitally api data. This model will utilize the last churn month value to grab the most recent churn reason applied per churn month and organization. 
+      
+      A row in this model respresents an organization and month in which there was a churn.
     columns:
       - name: vitally_churn_reasons_id
-        description: 'Primary key'
+        description: |
+          {{ doc("int_vitally_churn_reasons__vitally_churn_reasons_id") }}
         tests:
           - unique
           - not_null

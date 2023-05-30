@@ -1,3 +1,5 @@
+-- stg_vitally_deel__admins
+
 {{
   config(
     materialized = 'view',
@@ -6,23 +8,28 @@
   )
 }}
 
-select
-    -- IDs
-    user_id,
+with final as (
+    select
+        -- IDs
+        user_id,
 
-    -- Strings
-    name,
-    email,
-    license_status,
+        -- Strings
+        name,
+        email,
+        license_status,
 
-    -- Numerics
+        -- Numerics
 
-    -- Booleans
+        -- Booleans
 
-    -- Dates
+        -- Dates
 
-    -- Timestamps
-    dbt_updated_at
+        -- Timestamps
+        dbt_updated_at
 
-    -- JSON
-from {{ ref('vitally_api_admins') }}
+        -- JSON
+    from {{ ref('vitally_api_admins') }}
+)
+
+select *
+from final

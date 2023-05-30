@@ -189,3 +189,251 @@ Number of organizations that were present at the end of the previous period, and
 {% docs int_churn_and_retention__orgs_active %}
 Number of organizations that were present during a given month, an not at risk or churned.
 {% enddocs %}
+
+{% docs int_churn_and_retention__unique_key %}
+Unique key representing a contract per organization per month.
+{% enddocs %}
+
+
+
+
+
+
+
+
+
+
+
+{% docs fact_churn_and_retention__contract_oid %}
+Contract OID from Deel platform.
+{% enddocs %}
+
+{% docs fact_churn_and_retention__has_onboarding_assignment %}
+Returns TRUE if assigned sf_csm_id value belongs to a salesforce user with sub_department_c equal to 'Onboarding'. The process dependency is that an organization assigned to an OBM is still in Onboarding, or no longer managed.
+{% enddocs %}
+
+
+
+
+
+
+
+
+
+
+
+
+{% docs int_pts_contracts__pts_contracts_id %}
+Surrogate key representing a unique row on this table.
+{% enddocs %}
+
+{% docs int_pts_contracts__contract_id %}
+Contract ID from contract table / Deel platform
+{% enddocs %}
+
+{% docs int_pts_contracts__contract_type %}
+Type of contract (payg tasks, time based, etc.)
+{% enddocs %}
+
+{% docs int_pts_contracts__is_shielded %}
+Boolean flag to identify if contract is shielded
+{% enddocs %}
+
+{% docs int_pts_contracts__is_active_on_target_date %}
+Returns TRUE if contract was active on pts_target_first_payment_date
+{% enddocs %}
+
+{% docs int_pts_contracts__is_pts_complete %}
+Returns TRUE if the following conditions are met:
+
+* Contract is active on pts_target_first_payment_date
+* Contract has a PAYMENT invoice paid on/before pts_target_first_payment_date
+{% enddocs %}
+
+
+
+
+
+
+
+
+
+
+
+
+{% docs int_csat_typeform__question_title %}
+Question string from survey.
+{% enddocs %}
+
+{% docs int_csat_typeform__question_category %}
+Question string truncated to standardized text.
+{% enddocs %}
+
+{% docs int_csat_typeform__question_order %}
+Order of question in survey.
+{% enddocs %}
+
+{% docs int_csat_typeform__is_last_submission %}
+Is the last survey submitted per user and survey type.
+{% enddocs %}
+
+{% docs int_csat_typeform__is_last_platform_rating %}
+Is last submission of a platform rating per user.
+{% enddocs %}
+
+
+
+
+
+
+
+
+
+
+
+{% docs int_csat_typeform_surveys__survey_id %}
+Unique ID per survey.
+{% enddocs %}
+
+{% docs int_csat_typeform_surveys__survey_score %}
+String value denoting whether the CSAT survey had a positive(+) or negative(-) result.
+
+See SQL section for case statement containing logic in field _survey_score_.
+{% enddocs %}
+
+{% docs int_csat_typeform_surveys__survey_score_numeric %}
+Binary field representing positive surveys with a 1, and negative with a 0.
+{% enddocs %}
+
+{% docs int_csat_typeform_surveys__question1 %}
+First question the survey.
+{% enddocs %}
+
+{% docs int_csat_typeform_surveys__answer1 %}
+First answer of the survey.
+{% enddocs %}
+
+{% docs int_csat_typeform_surveys__question2 %}
+Second question of the survey.
+{% enddocs %}
+
+{% docs int_csat_typeform_surveys__answer2 %}
+Second answer of the survey.
+{% enddocs %}
+
+{% docs int_csat_typeform_surveys__question3 %}
+Third question of the survey.
+{% enddocs %}
+
+{% docs int_csat_typeform_surveys__answer3 %}
+Third answer of the survey.
+{% enddocs %}
+
+{% docs int_csat_typeform_surveys__question4 %}
+Fourth question of the survey.
+{% enddocs %}
+
+{% docs int_csat_typeform_surveys__answer4 %}
+Fourth answer of the survey.
+{% enddocs %}
+
+{% docs int_csat_typeform_surveys__question5 %}
+Fifth question of the survey.
+{% enddocs %}
+
+{% docs int_csat_typeform_surveys__answer5 %}
+Fifth answer of the survey.
+{% enddocs %}
+
+
+
+
+
+
+
+
+
+{% docs int_csat_typeform_profile_latest__profile_latest_id %}
+Surrogate key represent an organization per survey type.
+{% enddocs %}
+
+{% docs int_csat_typeform_profile_latest__csm_rating %}
+CSM rating on the last submission of a CSM CSAT per user.
+{% enddocs %}
+
+{% docs int_csat_typeform_profile_latest__obm_rating %}
+OBM rating on the last submission of a OBM CSAT per user.
+{% enddocs %}
+
+{% docs int_csat_typeform_profile_latest__oboarding_rating %}
+Onboarding rating on the last submission of a OBM CSAT per user.
+{% enddocs %}
+
+{% docs int_csat_typeform_profile_latest__team_rating %}
+Team rating on the last submission of a CSM CSAT per user.
+{% enddocs %}
+
+{% docs int_csat_typeform_profile_latest__platform_rating %}
+Platform rating on the last submission of a CSAT survey per user.
+{% enddocs %}
+
+{% docs int_csat_typeform_profile_latest__last_csm_csat_submitted_at %}
+Timestamp of latest submission for a CSM CSAT survey.
+{% enddocs %}
+
+{% docs int_csat_typeform_profile_latest__last_obm_csat_submitted_at %}
+Timestamp of latest submission for an OBM CSAT survey.
+{% enddocs %}
+
+{% docs int_csat_typeform_profile_latest___last_scale_csat_submitted_at %}
+Timestamp of latest submission for a Scale CSAT survey.
+{% enddocs %}
+
+
+
+
+
+
+
+
+
+
+
+{% docs int_vitally_objects__vitally_object_id %}
+Unique ID of either task of note.
+{% enddocs %}
+
+{% docs int_vitally_objects__type %}
+Type of object, including notes and tasks.
+{% enddocs %}
+
+
+
+
+
+
+
+
+
+{% docs int_cs_leaderboard__leaderboard_type %}
+Type of leaderboard record, based on sub-department in salesforce. Either csm or obm value.
+{% enddocs %}
+
+{% docs int_cs_leaderboard__is_current_assignment %}
+Returns TRUE where the assignee email value matches either the current CSM or OBM email. Using the SF_CSM_EMAIL and the sfdc.Onboarding_Manager_Account_Owner__r.Email field.
+{% enddocs %}
+
+{% docs int_cs_leaderboard__cs_leaderboard_id %}
+Surrogate key representing a current assigned organization per CSM/OBM, or a task or note from Vitally.
+{% enddocs %}
+
+
+
+
+
+
+
+
+{% docs int_vitally_churn_reasons__vitally_churn_reasons_id %}
+Surrogate key representing and organization during a churn month.
+{% enddocs %}

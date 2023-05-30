@@ -1,3 +1,5 @@
+-- stg_vitally_deel__conversations
+
 {{
   config(
     materialized = 'view',
@@ -6,24 +8,29 @@
   )
 }}
 
-select
-    -- IDs
-    conversation_id,
-    external_id,
+with final as (
+    select
+        -- IDs
+        conversation_id,
+        external_id,
 
-    -- Strings
-    subject,
+        -- Strings
+        subject,
 
-    -- Numerics
+        -- Numerics
 
-    -- Booleans
+        -- Booleans
 
-    -- Dates
+        -- Dates
 
-    -- Timestamps
-    created_at,
-    updated_at,
-    dbt_updated_at
+        -- Timestamps
+        created_at,
+        updated_at,
+        dbt_updated_at
 
-    -- JSON
-from {{ ref('vitally_api_conversations') }}
+        -- JSON
+    from {{ ref('vitally_api_conversations') }}
+)
+
+select *
+from final

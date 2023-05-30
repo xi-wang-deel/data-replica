@@ -1,3 +1,5 @@
+-- int_vitally_objects
+
 {{
   config(
     materialized = 'table',

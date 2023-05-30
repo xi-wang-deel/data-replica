@@ -1,3 +1,5 @@
+-- vitally_accounts
+
 {{ config(
     materialized = 'table',
     database = env_var('SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB'),

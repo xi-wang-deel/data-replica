@@ -5,6 +5,10 @@ models:
   - name: stg_time_to_reply_deel__emails
     description: |
       Data Owner: Trevor Pahigian
+      
+      Slack Channel ID: TBD
+
+      DEV Owner: N/A
 
       This model is for preparing the time_to_reply for downstream consumption.
 

@@ -4,8 +4,12 @@ models:
 
   - name: stg_vitally_deel__conversations
     description: |
-      Data Owner: Trevor Pahigian
-
+      Data Owner: Trevor Pahigian, Revenue & Growth
+      
+      Slack Channel ID: TBD
+      
+      DEV Owner: N/A
+      
       This model is for staging the data from the Vitally API table for conversations.
 
     columns:

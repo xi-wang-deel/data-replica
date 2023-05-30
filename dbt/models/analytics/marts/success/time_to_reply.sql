@@ -1,3 +1,5 @@
+-- time_to_reply
+
 {{
   config(
     materialized = 'table',

@@ -3,8 +3,10 @@ version: 2
 snapshots:
   - name: vitally_accounts_history
     description: |
-      Data Owner: Trevor Pahigian
-
+      Data Owner: Trevor Pahigian, Revenue & Growth
+      
+      Slack Channel ID: TBD
+            
       This snapshot is for tracking historical changes to the processed vitally account data. This is needed inorder to have a last updated timestamp, used for the incremental import on the Vitally product.
 
     columns:

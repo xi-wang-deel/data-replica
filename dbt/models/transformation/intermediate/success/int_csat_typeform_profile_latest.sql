@@ -1,3 +1,5 @@
+-- int_csat_typeform_profile_latest
+
 {{ config(
     materialized = 'table',
     schema = 'success',

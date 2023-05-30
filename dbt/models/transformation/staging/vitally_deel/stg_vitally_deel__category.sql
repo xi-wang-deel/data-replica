@@ -1,3 +1,5 @@
+-- stg_vitally_deel__category
+
 {{
   config(
     materialized = 'view',
@@ -6,23 +8,28 @@
   )
 }}
 
-select
-    -- IDs
-    categoryid as category_id,
+with final as (
+    select
+        -- IDs
+        categoryid as category_id,
 
-    -- Strings
-    trim(regexp_replace(name, '[^[:ascii:]]')) as name,
+        -- Strings
+        trim(regexp_replace(name, '[^[:ascii:]]')) as name,
 
-    -- Numerics
+        -- Numerics
 
-    -- Booleans
+        -- Booleans
 
-    -- Dates
+        -- Dates
 
-    -- Timestamps
-    created_at,
-    updated_at,
-    dbt_updated_at
+        -- Timestamps
+        created_at,
+        updated_at,
+        dbt_updated_at
 
-    -- JSON
-from {{ ref('vitally_api_category') }}
+        -- JSON
+    from {{ ref('vitally_api_category') }}
+)
+
+select *
+from final

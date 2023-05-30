@@ -1,3 +1,5 @@
+-- churn_and_retention
+
 {{
   config(
     materialized = 'table',

@@ -1,3 +1,5 @@
+-- int_cs_leaderboard
+
 {{
   config(
     materialized = 'table',

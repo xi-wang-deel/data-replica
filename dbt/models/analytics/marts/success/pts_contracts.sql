@@ -1,3 +1,5 @@
+-- pts_contracts
+
 {{
   config(
     materialized = 'table',
