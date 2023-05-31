@@ -25,6 +25,12 @@ view: fact_advances {
     description: "Link to dim_contractors."
   }
 
+  dimension: automation_rule_id {
+    type: number
+    sql: ${TABLE}."AUTOMATION_RULE_ID" ;;
+    description: "Foreign key into AutomationRules table"
+  }
+
   dimension_group: created_at {
     type: time
     timeframes: [
@@ -97,6 +103,12 @@ view: fact_advances {
     description: "Auto-approved or manual."
   }
 
+  dimension: approval_required_reason {
+    type: string
+    sql: ${TABLE}."APPROVAL_REQUIRED_REASON" ;;
+    description: "Reason that manual approval is required"
+  }
+
   dimension_group: due_date {
     type: time
     timeframes: [
@@ -161,6 +173,24 @@ view: fact_advances {
   dimension: created_date_category {
     type: string
     sql: ${TABLE}."CREATED_DATE_CATEGORY" ;;
+  }
+
+  dimension: limit_amount {
+    type: number
+    sql: ${TABLE}."LIMIT_AMOUNT" ;;
+    description: "Maximum advance amount that was available at the moment of request"
+  }
+
+  dimension: limit_version {
+    type: string
+    sql: ${TABLE}."LIMIT_VERSION" ;;
+    description: "Version of the limit calculation strategy used"
+  }
+
+  dimension: tos_version {
+    type: string
+    sql: ${TABLE}."TOS_VERSION" ;;
+    description: "Version of the terms of service the user accepted to request the Advance"
   }
 
   parameter: timeframe_picker {
