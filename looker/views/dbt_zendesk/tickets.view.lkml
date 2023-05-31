@@ -407,6 +407,12 @@ view: tickets{
     description: "Is true if agent work time was breached at least once."
   }
 
+  dimension: is_requester_wait_time_sla_breached {
+    type: yesno
+    sql: ${TABLE}.is_requester_wait_time_sla_breached ;;
+    description: "Is true if agent requester wait time was breached at least once."
+  }
+
   dimension: is_first_reply_sla_breached {
     type: yesno
     sql: ${TABLE}.is_first_reply_sla_breached ;;
@@ -483,6 +489,21 @@ view: tickets{
       year
     ]
     sql: ${TABLE}.agent_work_time_breached_at ;;
+  }
+
+  dimension_group: requester_wait_time_breached_at {
+    type: time
+    datatype: timestamp
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.requester_wait_time_breached_at ;;
   }
 
   dimension: hs_since_resolution_time_breach{
@@ -4134,6 +4155,14 @@ view: tickets{
     filters: [is_resolution_sla_breached: "Yes"]
   }
 
+  measure: count_is_requester_wait_time_sla_breached {
+    group_label: "CX measures"
+    label: "Count tickets with Requester Wait Time SLA breached"
+    type: count
+    drill_fields: [breached_at_detail*]
+    filters: [is_requester_wait_time_sla_breached: "Yes"]
+  }
+
   measure: count_first_reply_sla_breached {
     group_label: "CX measures"
     label: "Count tickets with 1st Reply SLA breached"
@@ -4160,6 +4189,14 @@ view: tickets{
     drill_fields: [sla_resolution_detail*]
   }
 
+  measure: count_responses_requester_wait_time_sla_breached {
+    group_label: "CX measures"
+    label: "Count responses with Requester Wait Time SLA breached"
+    type: sum
+    sql:  ${TABLE}.count_requester_wait_time_breach;;
+    drill_fields: [sla_requester_wait_time_detail*]
+  }
+
   measure: count_responses_first_reply_sla_breached {
     group_label: "CX measures"
     label: "Count responses with 1st Reply SLA breached"
@@ -4182,6 +4219,14 @@ view: tickets{
     type: sum
     sql:  ${TABLE}.count_agent_work_time ;;
     drill_fields: [sla_resolution_detail*]
+  }
+
+  measure: count_responses_requester_wait_time_sla {
+    group_label: "CX measures"
+    label: "Count total responses for Requester Wait Time SLA "
+    type: sum
+    sql:  ${TABLE}.count_requester_wait_time ;;
+    drill_fields: [sla_requester_wait_time_detail*]
   }
 
   measure: count_responses_first_reply_sla{
@@ -4207,6 +4252,15 @@ view: tickets{
     type: number
     sql: 1.00 * ${count_responses_resolution_sla_breached}/nullif(${count_responses_resolution_sla},0) * 100 ;;
     drill_fields: [sla_resolution_detail*]
+  }
+
+  measure: pct_requester_wait_time_sla_responses_breached {
+    group_label: "CX measures"
+    label: " % SLA Requester Wait Time Responses Breached"
+    value_format: "0.00\%"
+    type: number
+    sql: 1.00 * ${count_responses_requester_wait_time_sla_breached}/nullif(${count_responses_requester_wait_time_sla},0) * 100 ;;
+    drill_fields: [sla_requester_wait_time_detail*]
   }
 
   measure: pct_first_reply_sla_responses_breached {
@@ -5813,11 +5867,15 @@ view: tickets{
   }
 
   set: breached_at_detail {
-    fields: [ticket_link , created_date, status, via_channel, requester.name, subject, assignee.name, groups.name, first_reply_time_breached_at_time, resolution_time_breached_at_time ]
+    fields: [ticket_link , created_date, status, via_channel, requester.name, subject, assignee.name, groups.name, first_reply_time_breached_at_time, resolution_time_breached_at_time, requester_wait_time_breached_at_time ]
   }
 
   set: sla_resolution_detail {
     fields: [ticket_link , created_date, status, via_channel, requester.name, count_responses_resolution_sla, count_responses_resolution_sla_breached, pct_resolution_sla_responses_breached ]
+  }
+
+  set: sla_requester_wait_time_detail {
+    fields: [ticket_link , created_date, status, via_channel, requester.name, count_responses_requester_wait_time_sla, count_responses_requester_wait_time_sla_breached, pct_requester_wait_time_sla_responses_breached ]
   }
 
   set: sla_first_reply_detail {
