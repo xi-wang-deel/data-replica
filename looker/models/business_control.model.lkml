@@ -48,3 +48,5 @@ explore: eor_monthly_checks {
 explore: contractor_withdrawals_fintech_margin {}
 
 explore: fintech_invoice_monthly_checks {}
+
+explore: contractor_failed_reactivated_invoices_paid_to_contractors  {}
