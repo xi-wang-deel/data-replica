@@ -24,6 +24,7 @@ explore: attribution {
     from:  dim_country
     relationship: many_to_one
     sql_on: ${attribution.country_name} = ${prospect_country.country} ;;
+  }
 
   join: marketing_campaigns {
     relationship: many_to_one
@@ -68,7 +69,6 @@ explore: inbound_leads {
     sql_on: ${inbound_leads.email} = ${aug2022_signup_test_users.email}
      and ${aug2022_signup_test_users.source} = 'website-self-signup';;
   }
-
 }
 
 explore: outbound_leads {
@@ -92,7 +92,6 @@ explore: outbound_leads {
     relationship: many_to_one
     sql_on: ${outbound_leads.owner_id} = ${lead_owner.user_id} ;;
   }
-
 }
 
 explore: salesforce_opportunities {
@@ -135,7 +134,6 @@ explore: gtm_funnel_action_date {
     relationship: many_to_one
     sql_on: ${gtm_funnel_action_date.owner_id} = ${lead_owner.user_id} ;;
   }
-
 }
 
 explore: multi_channel_overview_dashboard {}
