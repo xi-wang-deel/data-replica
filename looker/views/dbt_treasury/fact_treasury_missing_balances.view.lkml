@@ -61,4 +61,15 @@ view: fact_treasury_missing_balances {
     sql: ${balance_usd} ;;
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
   }
+
+  measure: total_missing_or_late_balances {
+    type: sum
+    sql: iff(${balance_creation_status_agg} = 'balance_not_ok',1,0) ;;
+  }
+
+  measure: percentage_missing_or_late_balances {
+    type: number
+    value_format_name: percent_1
+    sql: ${total_missing_or_late_balances}/${count};;
+  }
 }

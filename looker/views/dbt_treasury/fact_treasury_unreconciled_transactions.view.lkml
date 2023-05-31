@@ -59,4 +59,15 @@ view: fact_treasury_unreconciled_transactions {
     type: count
     drill_fields: []
   }
+
+  measure: count_reconciled_transactions {
+    type: sum
+    sql: iff(${is_reconciled} = 'Yes',1,0) ;;
+  }
+
+  measure: percentage_reconciled_transactions {
+    type: number
+    value_format_name: percent_1
+    sql: ${count_reconciled_transactions}/${count} ;;
+  }
 }
