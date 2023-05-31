@@ -18,6 +18,13 @@ explore: attribution {
     relationship: many_to_one
     sql_on: ${attribution.surrogate_campaign_id} = ${utm_campaigns.surrogate_campaign_id} ;;
   }
+
+  join: prospect_country {
+    type: left_outer
+    from:  dim_country
+    relationship: many_to_one
+    sql_on: ${attribution.country_name} = ${prospect_country.country} ;;
+
   join: marketing_campaigns {
     relationship: many_to_one
     sql_on: ${utm_campaigns.utm_campaign} = ${marketing_campaigns.campaign_name};;

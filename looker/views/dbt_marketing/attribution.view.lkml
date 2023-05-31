@@ -17,6 +17,11 @@ view: attribution {
     sql: ${TABLE}."LEAD_SOURCE_DETAILS" ;;
   }
 
+  dimension: country_name {
+    type: string
+    sql: ${TABLE}."COUNTRY_NAME" ;;
+  }
+
   dimension: touchpoint_source {
     type: string
     sql: ${TABLE}."TOUCHPOINT_SOURCE" ;;
@@ -73,28 +78,28 @@ view: attribution {
     type: yesno
     hidden: yes
     sql: date_part('day', CURRENT_TIMESTAMP) >= date_part('day', case when {% parameter date_approach %} = 'action' then CAST(${TABLE}."SALES_WORKING_AT" AS TIMESTAMP_NTZ)
-                                                                      when {% parameter date_approach %} = 'funnel' then ${TABLE}."PROSPECT_CREATED_AT" end  )  ;;
+                                                                      else ${TABLE}."PROSPECT_CREATED_AT" end)  ;;
   }
 
   dimension: mtd_demo_booked_flag  {
     type: yesno
     hidden: yes
     sql: date_part('day', CURRENT_TIMESTAMP) >= date_part('day', case when {% parameter date_approach %} = 'action' then CAST(${TABLE}."FIRST_DEMO_DATE" AS TIMESTAMP_NTZ)
-                                                                      when {% parameter date_approach %} = 'funnel' then ${TABLE}."PROSPECT_CREATED_AT" end  )  ;;
+                                                                      else ${TABLE}."PROSPECT_CREATED_AT" end)  ;;
   }
 
   dimension: mtd_sqo_flag  {
     type: yesno
     hidden: yes
     sql: date_part('day', CURRENT_TIMESTAMP) >= date_part('day', case when {% parameter date_approach %} = 'action' then CAST(${TABLE}."SALES_QUALIFIED_DATE" AS TIMESTAMP_NTZ)
-                                                                      when {% parameter date_approach %} = 'funnel' then ${TABLE}."PROSPECT_CREATED_AT" end  )  ;;
+                                                                      else ${TABLE}."PROSPECT_CREATED_AT" end)  ;;
   }
 
   dimension: mtd_closed_won_flag  {
     type: yesno
     hidden: yes
     sql: date_part('day', CURRENT_TIMESTAMP) >= date_part('day', case when {% parameter date_approach %} = 'action' then CAST(${TABLE}."OPPORTUNITY_CLOSE_DATE" AS TIMESTAMP_NTZ)
-                                                                      when {% parameter date_approach %} = 'funnel' then ${TABLE}."PROSPECT_CREATED_AT" end  )  ;;
+                                                                      else ${TABLE}."PROSPECT_CREATED_AT" end)  ;;
   }
 
   #########
@@ -276,7 +281,7 @@ view: attribution {
 
   parameter: date_approach {
     group_label: "Parameters"
-    description: "Selection of date approaches. Funnel date registers all metrics to prospect creation date. Action date registers all metrics to metric creation date. For instance; let's say this month is March and 1000 prospects were created in January. 500 of them were stamped as MQL in January and 200 of them were also stamped as MQL in February. Funnel approach shows all 700 MQLs for January. However, Action date approach shows 500 for January and 200 for February."
+    description: "Selection of date approaches. Funnel date registers all metrics to prospect creation date. Action date registers all metrics to metric creation date. Funnel date is default value. Select only if you want to see metrics on action date approach."
     type: string
     allowed_value: {label: "Action Date" value: "action"}
     allowed_value: {label: "Funnel Date" value: "funnel"}
