@@ -21,6 +21,7 @@ view: eor_termination_flows {
 ##################
 
   dimension_group: cancelled {
+    group_label: "Timestamps"
     type: time
     timeframes: [
       raw,
@@ -40,6 +41,7 @@ view: eor_termination_flows {
   }
 
   dimension_group: created {
+    group_label: "Timestamps"
     type: time
     timeframes: [
       raw,
@@ -54,6 +56,7 @@ view: eor_termination_flows {
   }
 
   dimension_group: csm_review_step__confirmed {
+    group_label: "Timestamps"
     type: time
     timeframes: [
       raw,
@@ -68,16 +71,19 @@ view: eor_termination_flows {
   }
 
   dimension: csm_review_step__status {
+    group_label: "Steps statuses"
     type: string
     sql: ${TABLE}."CSM_REVIEW_STEP__STATUS" ;;
   }
 
   dimension: current_statuses_array {
+    group_label: "Steps statuses"
     type: string
     sql: ${TABLE}."CURRENT_STATUSES_ARRAY"::text ;;
   }
 
   dimension_group: deposit_refund_step__confirmed {
+    group_label: "Timestamps"
     type: time
     timeframes: [
       raw,
@@ -91,12 +97,8 @@ view: eor_termination_flows {
     sql: ${TABLE}."DEPOSIT_REFUND_STEP__CONFIRMED_AT" ;;
   }
 
-  dimension: deposit_refund_step__status {
-    type: string
-    sql: ${TABLE}."DEPOSIT_REFUND_STEP__STATUS" ;;
-  }
-
   dimension_group: desired_end {
+    group_label: "Timestamps"
     type: time
     timeframes: [
       raw,
@@ -111,6 +113,7 @@ view: eor_termination_flows {
   }
 
   dimension_group: documents_step__confirmed {
+    group_label: "Timestamps"
     type: time
     timeframes: [
       raw,
@@ -130,11 +133,13 @@ view: eor_termination_flows {
   }
 
   dimension: documents_step__status {
+    group_label: "Steps statuses"
     type: string
     sql: ${TABLE}."DOCUMENTS_STEP__STATUS" ;;
   }
 
   dimension_group: end_date {
+    group_label: "Timestamps"
     type: time
     timeframes: [
       raw,
@@ -149,6 +154,7 @@ view: eor_termination_flows {
   }
 
   dimension_group: end_details_step__confirmed {
+    group_label: "Timestamps"
     type: time
     timeframes: [
       raw,
@@ -163,6 +169,7 @@ view: eor_termination_flows {
   }
 
   dimension: end_details_step__status {
+    group_label: "Steps statuses"
     type: string
     sql: ${TABLE}."END_DETAILS_STEP__STATUS" ;;
   }
@@ -183,6 +190,7 @@ view: eor_termination_flows {
   }
 
   dimension_group: ex_review_step__confirmed {
+    group_label: "Timestamps"
     type: time
     timeframes: [
       raw,
@@ -207,6 +215,7 @@ view: eor_termination_flows {
   }
 
   dimension_group: fee_and_adjustments_step__confirmed {
+    group_label: "Timestamps"
     type: time
     timeframes: [
       raw,
@@ -226,16 +235,19 @@ view: eor_termination_flows {
   }
 
   dimension: is_migrated {
+    group_label: "Flags (Y/N)"
     type: yesno
     sql: ${TABLE}."IS_MIGRATED" ;;
   }
 
   dimension: is_sensitive {
+    group_label: "Flags (Y/N)"
     type: yesno
     sql: ${TABLE}."IS_SENSITIVE" ;;
   }
 
   dimension: legal_fee_amount {
+    group_label: "Flags (Y/N)"
     type: number
     sql: ${TABLE}."LEGAL_FEE_AMOUNT" ;;
   }
@@ -246,6 +258,7 @@ view: eor_termination_flows {
   }
 
   dimension_group: legal_review_step__confirmed {
+    group_label: "Timestamps"
     type: time
     timeframes: [
       raw,
@@ -265,11 +278,13 @@ view: eor_termination_flows {
   }
 
   dimension: legal_review_step__status {
+    group_label: "Steps statuses"
     type: string
     sql: ${TABLE}."LEGAL_REVIEW_STEP__STATUS" ;;
   }
 
   dimension_group: off_cycle_step__confirmed {
+    group_label: "Timestamps"
     type: time
     timeframes: [
       raw,
@@ -284,6 +299,7 @@ view: eor_termination_flows {
   }
 
   dimension_group: offboarding_payments_step__confirmed {
+    group_label: "Timestamps"
     type: time
     timeframes: [
       raw,
@@ -308,6 +324,7 @@ view: eor_termination_flows {
   }
 
   dimension: prm_status {
+    group_label: "Steps statuses"
     type: string
     sql: ${TABLE}."PRM_STATUS" ;;
   }
@@ -323,6 +340,7 @@ view: eor_termination_flows {
   }
 
   dimension_group: request_step__confirmed {
+    group_label: "Timestamps"
     type: time
     timeframes: [
       raw,
@@ -347,6 +365,7 @@ view: eor_termination_flows {
   }
 
   dimension_group: resignation_step__confirmed {
+    group_label: "Timestamps"
     type: time
     timeframes: [
       raw,
@@ -422,6 +441,7 @@ view: eor_termination_flows {
   }
 
   dimension_group: unenrollment_step__confirmed {
+    group_label: "Timestamps"
     type: time
     timeframes: [
       raw,
@@ -436,6 +456,7 @@ view: eor_termination_flows {
   }
 
   dimension_group: updated {
+    group_label: "Timestamps"
     type: time
     timeframes: [
       raw,
@@ -500,6 +521,7 @@ view: eor_termination_flows {
   }
 
   dimension_group: last_step_confirmed_at {
+    group_label: "Timestamps"
     type: time
     timeframes: [
       raw,
@@ -523,6 +545,21 @@ view: eor_termination_flows {
 #---CUSTOM DIMENSIONS---#
 #########################
 
+  dimension_group: off_cycle_or_fee_and_adjustments_step__confirmed {
+    group_label: "Timestamps"
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: coalesce(${TABLE}."FEE_AND_ADJUSTMENTS_STEP__CONFIRMED_AT", ${TABLE}."OFF_CYCLE_STEP__CONFIRMED_AT") ;;
+  }
+
   dimension: days_since_last_termination_update {
     type: number
     sql: datediff(hour, ${updated_time}, current_timestamp()) / 24 ;;
@@ -537,7 +574,29 @@ view: eor_termination_flows {
     value_format_name: duration_days
   }
 
+  dimension: days_from_created_to_offcycle_or_fee_and_adjustment_confirmed {
+    type: number
+    sql: datediff(hour, ${created_time}, ${off_cycle_or_fee_and_adjustments_step__confirmed_time}) / 24 ;;
+    description: "Duration in days between offboarding requested and off cycle or fee and adjustment step confirmed."
+    value_format_name: duration_days
+  }
+
+  dimension: days_since_end_date {
+    type: number
+    sql: datediff(hour, ${end_date_date}, current_timestamp()) / 24 ;;
+    description: "Days since end date."
+    value_format_name: duration_days
+  }
+
+  dimension: days_from_end_date_to_offcycle_or_fee_and_adjustment_confirmed {
+    type: number
+    sql: datediff(hour, ${end_date_time}, ${off_cycle_or_fee_and_adjustments_step__confirmed_time}) / 24 ;;
+    description: "Duration in days between end date and off cycle or fee and adjustment step confirmed."
+    value_format_name: duration_days
+  }
+
   dimension: dynamic_timeframe_created {
+    group_label: "Dynamic timeframes"
     type: string
     sql:
       case
@@ -549,6 +608,7 @@ view: eor_termination_flows {
   }
 
   dimension: dynamic_timeframe_updated {
+    group_label: "Dynamic timeframes"
     type: string
     sql:
       case
@@ -559,7 +619,8 @@ view: eor_termination_flows {
       end ;;
   }
 
-  dimension: is_employee_notified_by_client{
+  dimension: is_employee_notified_by_client {
+    group_label: "Flags (Y/N)"
     type: string
     sql:
     case
@@ -595,6 +656,7 @@ view: eor_termination_flows {
   }
 
   dimension_group: notice_end {
+    group_label: "Timestamps"
     type: time
     timeframes: [
       raw,
@@ -615,35 +677,67 @@ view: eor_termination_flows {
   }
 
   dimension: unenrollment_status {
+    group_label: "Steps statuses"
     type: string
     sql:
     case
         when ${unenrollment_step__confirmed_date} is not null then 'Confirmed'
-        when ${unenrollment_step__confirmed_date} is null then 'Not confirmed'
+        else 'Not confirmed'
     end;;
   }
 
   dimension: offboarding_payments_status {
+    group_label: "Steps statuses"
     type: string
     sql:
     case
         when ${offboarding_payments_step__confirmed_date} is not null then 'Confirmed'
-        when ${offboarding_payments_step__confirmed_date} is null then 'Not confirmed'
+        else 'Not confirmed'
     end;;
   }
 
-  dimension: fees_and_adjustments_or_offcycle_invoice_status {
+  dimension: fees_and_adjustments_status {
+    group_label: "Steps statuses"
     type: string
     sql:
     case
-        when ${final_invoice_type} = 'PAYROLL' and ${fee_and_adjustments_step__confirmed_date} is not null then 'Confirmed'
-        when ${final_invoice_type} = 'PAYROLL' and ${fee_and_adjustments_step__confirmed_date} is null then 'Not confirmed'
-        when ${final_invoice_type} = 'OFFCYCLE' and ${fee_and_adjustments_step__confirmed_date} is not null then 'Confirmed'
-        when ${final_invoice_type} = 'OFFCYCLE' and ${fee_and_adjustments_step__confirmed_date} is null then 'Not confirmed'
+        when ${fee_and_adjustments_step__confirmed_date} is not null then 'Confirmed'
+        else 'Not confirmed'
     end;;
   }
 
+  dimension: off_cycle_status {
+    group_label: "Steps statuses"
+    type: string
+    sql:
+    case
+        when ${off_cycle_step__confirmed_date} is not null then 'Confirmed'
+        else 'Not confirmed'
+    end;;
+  }
+
+  dimension: deposit_refund_status {
+    group_label: "Steps statuses"
+    type: string
+    sql:
+    case
+      when ${deposit_refund_step__confirmed_date} is not null then 'Confirmed'
+      else 'Not confirmed'
+    end;;
+  }
+
+  dimension: is_final_invoice_confirmed {
+    group_label: "Flags (Y/N)"
+    type: yesno
+    sql:
+    case
+      when ${fees_and_adjustments_status} = 'Confirmed' or ${off_cycle_status} = 'Confirmed' then true
+      else false
+    end ;;
+  }
+
   dimension: is_aged_or_expired {
+
     type: yesno
     group_label: "HRX dimensions"
     sql: ${status} in ('PROCESSING', 'AWAITING_TRIAGE', 'AWAITING_PROCESSING') and (${active_step_documents_duration_business_days} > 10 or ${days_since_created} > 14) ;;
@@ -659,6 +753,7 @@ view: eor_termination_flows {
   }
 
   dimension: dynamic_timeframe_last_step_confirmed_at {
+    group_label: "Dynamic timeframes"
     type: string
     sql:
     case
@@ -670,6 +765,7 @@ view: eor_termination_flows {
   }
 
   dimension: dynamic_timeframe_ex_review_confirmed {
+    group_label: "Dynamic timeframes"
     type: string
     sql:
     case
@@ -681,6 +777,7 @@ view: eor_termination_flows {
   }
 
   dimension: dynamic_timeframe_csm_review_confirmed {
+    group_label: "Dynamic timeframes"
     type: string
     sql:
     case
@@ -692,6 +789,7 @@ view: eor_termination_flows {
   }
 
   dimension: dynamic_timeframe_legal_review_confirmed {
+    group_label: "Dynamic timeframes"
     type: string
     sql:
     case
@@ -703,6 +801,7 @@ view: eor_termination_flows {
   }
 
   dimension: dynamic_timeframe_end_details_confirmed {
+    group_label: "Dynamic timeframes"
     type: string
     sql:
     case
@@ -714,6 +813,7 @@ view: eor_termination_flows {
   }
 
   dimension: dynamic_timeframe_offboarding_payments_confirmed {
+    group_label: "Dynamic timeframes"
     type: string
     sql:
     case
@@ -725,6 +825,7 @@ view: eor_termination_flows {
   }
 
   dimension: dynamic_timeframe_documents_confirmed {
+    group_label: "Dynamic timeframes"
     type: string
     sql:
     case
@@ -736,6 +837,7 @@ view: eor_termination_flows {
   }
 
   dimension: dynamic_timeframe_unenrollment_confirmed {
+    group_label: "Dynamic timeframes"
     type: string
     sql:
     case
@@ -747,6 +849,7 @@ view: eor_termination_flows {
   }
 
   dimension: dynamic_timeframe_off_cycle_confirmed {
+    group_label: "Dynamic timeframes"
     type: string
     sql:
     case
@@ -758,6 +861,7 @@ view: eor_termination_flows {
   }
 
   dimension: dynamic_timeframe_fee_and_adjustments_confirmed {
+    group_label: "Dynamic timeframes"
     type: string
     sql:
     case
@@ -769,6 +873,7 @@ view: eor_termination_flows {
   }
 
   dimension: dynamic_timeframe_deposit_refund_confirmed {
+    group_label: "Dynamic timeframes"
     type: string
     sql:
     case
@@ -1038,6 +1143,38 @@ view: eor_termination_flows {
     drill_fields: [detail*]
   }
 
+  measure: avg_days_since_created {
+    type: average
+    label: "Avg days since termination requested till now"
+    value_format_name: duration_days
+    sql: ${days_since_created} ;;
+    drill_fields: [detail*]
+  }
+
+  measure: avg_days_since_end_date {
+    type: average
+    label: "Avg days since end date till now"
+    value_format_name: duration_days
+    sql: ${days_since_end_date} ;;
+    drill_fields: [detail*]
+  }
+
+  measure: avg_days_from_created_to_offcycle_or_fee_and_adjustment_confirmed {
+    type: average
+    label: "AVG Duration in days between offboarding requested and off cycle or fee and adjustment step confirmed."
+    value_format_name: duration_days
+    sql: ${days_from_created_to_offcycle_or_fee_and_adjustment_confirmed} ;;
+    drill_fields: [detail*]
+  }
+
+  measure: avg_days_from_end_date_to_offcycle_or_fee_and_adjustment_confirmed {
+    type: average
+    label: "AVG Duration in days between end date and off cycle or fee and adjustment step confirmed."
+    value_format_name: duration_days
+    sql: ${days_from_end_date_to_offcycle_or_fee_and_adjustment_confirmed} ;;
+    drill_fields: [detail*]
+  }
+
 
 #PROCESSING TIME MEASURES - STEPS
 
@@ -1139,6 +1276,7 @@ view: eor_termination_flows {
     sql: datediff(hour, ${created_time}, ${deposit_refund_step__confirmed_time}) / 24;;
     drill_fields: [detail*]
   }
+
 
 ##########################################################
 #     DUMMY MEASURES - FOR DIFFERENT DRILL DOWN SETS     #
