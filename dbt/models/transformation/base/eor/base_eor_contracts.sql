@@ -145,6 +145,7 @@ select
     ec.created_at as created_at, 
     ec.updated_at as eor_contract_updated_at,
     ifnull(ec.quote_requested_at, ec.created_at) as quote_requested_at,
+    ec.quote_rejection_reason,
     ec.quote_responded_at,
     convert_timezone(
         case c.timezone -- Move case to fact_contract and read from it

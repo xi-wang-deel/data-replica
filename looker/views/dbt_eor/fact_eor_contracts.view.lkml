@@ -608,6 +608,20 @@ view: fact_eor_contracts {
     description: "Indicates whether a contract has a related mobility management fee subscription, but doesn't necessarily indicate revenue."
   }
 
+  # QUOTE REJECTION FIELDS
+
+  dimension: quote_rejection_reason {
+    type: string
+    sql:  ${TABLE}."QUOTE_REJECTION_REASON" ;;
+    description: "Reason as to why the quote has been rejected by Deel"
+  }
+
+  dimension: is_quote_rejected {
+    type: yesno
+    sql:  IFF(${TABLE}."QUOTE_REJECTION_REASON" IS NOT NULL, TRUE, FALSE) ;;
+    description: "Whether the quote has been rejected"
+  }
+
   ################
   #---  SETS  ---#
   ################

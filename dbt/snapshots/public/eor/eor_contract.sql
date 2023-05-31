@@ -20,6 +20,7 @@ select
     resignationlettertemplateid as resignation_letter_template_id,
     
     quoterequestedat as quote_requested_at,
+    reject_reason as quote_rejection_reason,
     quoterespondedat as quote_responded_at,
     startdate as start_date,
     

@@ -418,6 +418,7 @@ select
     ec.created_at, 
     ec.eor_contract_updated_at,
     ec.quote_requested_at,
+    ec.quote_rejection_reason,
     ec.quote_responded_at,
     cae.quote_sent_to_client_at,
     ec.start_date,  -- ec.start_date subset of es.start_date
