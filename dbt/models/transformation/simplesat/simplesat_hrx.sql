@@ -19,5 +19,5 @@ select
         ticket_team_member_name
 
 from {{ ref('simplesat_raw_snapshot') }}
-where survey_id in ('48292', '87991') --survey_name = 'L2 Support Survey' & 'HRX NPS Survey'
+where survey_id in ('48292', '87991') --survey_name = 'L2 Support Survey' for ZD & 'HRX NPS Survey' for EOR model only
 and dbt_valid_to is null

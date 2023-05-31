@@ -991,6 +991,11 @@ dimension_group: sla_start_timer{
     sql: ${TABLE}.sop_team ;;
   }
 
+  dimension: escalate_to {
+    type: string
+    sql: ${TABLE}.sop_escalate_to ;;
+  }
+
   dimension: cxaa_request_type {
     type: string
     label: "Automations Request Type"

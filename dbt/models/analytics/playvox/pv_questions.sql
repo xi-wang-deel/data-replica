@@ -61,4 +61,3 @@ left join feedback_aggregated_by_question as sc
     on pe.evaluation_id = sc.evaluation_id
     and ea.answer_id = sc.answer_id
     and sc.scorecard_id = sa.scorecard_id
-where pe.platform = 'deel'

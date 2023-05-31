@@ -349,6 +349,7 @@ select
     ji.off_platform_redlining_level,
     ji.l2_and_l3_main_or_sub_category,
     ji.sop_team,
+    ji.sop_escalate_to,
     ji.cxaa_request_type,
     ji.cxaa_root_cause,
     ji.cxaa_root_cause_comment,
