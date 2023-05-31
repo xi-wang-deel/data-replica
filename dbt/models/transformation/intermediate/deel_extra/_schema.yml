@@ -10,16 +10,19 @@ models:
       WeWork activity table. Each row is: day + id of the WeWork access that was active on that day
     columns:
       - name: unique_key
-        description: "Primary key"
+        description: |
+          {{ doc("int_nda_activity__unique_key") }}
         tests:
           - unique
           - not_null
 
       - name: date
-        description: "Any day from 2018 until current date"
+        description: |
+          {{ doc("int_nda_activity__date") }}
 
       - name: is_month_last_day_or_now
-        description: "Whether the date is the last day of the given month or the current date"
+        description: |
+          {{ doc("int_nda_activity__is_month_last_day_or_now") }}
 
       - name: wework_id
         description: "ID of the WeWork access"
@@ -37,7 +40,8 @@ models:
         description: "Date when the WeWork access was created"
 
       - name: organization_id
-        description: "Organization tied to the contract id"
+        description: |
+          {{ doc("int_nda_activity__organization_id") }}
 
   - name: int_hofy_activity
     description: |
@@ -48,16 +52,19 @@ models:
       Hofy activity table. Each row is: day + id of the Hofy equipment that was active on that day
     columns:
       - name: unique_key
-        description: "Primary key"
+        description: |
+          {{ doc("int_nda_activity__unique_key") }}
         tests:
           - unique
           - not_null
 
       - name: date
-        description: "Any day from 2018 until current date"
+        description: |
+          {{ doc("int_nda_activity__date") }}
 
       - name: is_month_last_day_or_now
-        description: "Whether the date is the last day of the given month or the current date"
+        description: |
+          {{ doc("int_nda_activity__is_month_last_day_or_now") }}
 
       - name: hofy_equipment_id
         description: "ID of the Hofy equipment"
@@ -78,4 +85,48 @@ models:
         description: "Date when the monthly invoicing for the Hofy equipment was started"
 
       - name: organization_id
-        description: "Organization tied to the contract id"
+        description: |
+          {{ doc("int_nda_activity__organization_id") }}
+
+  - name: int_nda_activity
+    description: |
+      Data Owner: Isin Pesch, Contractor Data Team
+
+      DEV Owner: Egor Yatsuk, Extra Team
+
+      NDA activity table. Each row is: day + id of the NDA that was active on that day
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_nda_activity__unique_key") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: date
+        description: |
+          {{ doc("int_nda_activity__date") }}
+
+      - name: is_month_last_day_or_now
+        description: |
+          {{ doc("int_nda_activity__is_month_last_day_or_now") }}
+
+      - name: nda_id
+        description: |
+          {{ doc("deel_public_ndas__id") }}
+
+      - name: activated_at
+        description: |
+          {{ doc("int_nda_activity__activated_at") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("deel_public_ndas__contract_id") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_public_ndas__created_at") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("int_nda_activity__organization_id") }}

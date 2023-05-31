@@ -60,6 +60,7 @@ final as (
         c.is_org_integrated,
         c.is_org_wework,
         c.is_org_hofy,
+        c.is_org_nda,
         c.org_integration_types,
         c.has_onboarding_assignment,
         c.org_first_month,

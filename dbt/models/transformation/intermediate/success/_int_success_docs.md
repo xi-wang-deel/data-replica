@@ -212,6 +212,18 @@ Contract OID from Deel platform.
 Returns TRUE if assigned sf_csm_id value belongs to a salesforce user with sub_department_c equal to 'Onboarding'. The process dependency is that an organization assigned to an OBM is still in Onboarding, or no longer managed.
 {% enddocs %}
 
+{% docs fact_churn_and_retention__is_org_wework %}
+Boolean to mark whether the organization had at least 1 active wework pass at a given point in time.
+{% enddocs %}
+
+{% docs fact_churn_and_retention__is_org_hofy %}
+Boolean to mark whether the organization had at least 1 active hofy equipment at a given point in time.
+{% enddocs %}
+
+{% docs fact_churn_and_retention__is_org_nda %}
+Boolean to mark whether the organization had at least 1 active nda at a given point in time.
+{% enddocs %}
+
 
 
 

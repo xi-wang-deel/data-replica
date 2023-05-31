@@ -46,6 +46,18 @@ models:
         description: |
           {{ doc("int_churn_and_retention__organization_activity_type") }}
 
+      - name: is_org_wework
+        description: |
+          {{ doc("fact_churn_and_retention__is_org_wework") }}
+
+      - name: is_org_hofy
+        description: |
+          {{ doc("fact_churn_and_retention__is_org_hofy") }}
+
+      - name: is_org_nda
+        description: |
+          {{ doc("fact_churn_and_retention__is_org_nda") }}
+
       - name: is_org_churn_final
         description: |
           {{ doc("int_churn_and_retention__is_org_churn_final") }}

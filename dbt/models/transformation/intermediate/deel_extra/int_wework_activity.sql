@@ -28,7 +28,7 @@ wework_accesses as (
         cancelled_at,
         contract_id,
         created_at
-    from {{ active_snapshot('wework_access_snapshot') }} as w
+    from {{ active_snapshot('wework_access_snapshot') }}
 
 ),
 
