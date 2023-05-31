@@ -187,3 +187,13 @@ explore: fact_fx_exposure {
     sql_on:${fact_contractor_liabilities.currency} = ${fx_rates.to_currency} ;;
   }
 }
+
+  explore: fact_treasury_unreconciled_transactions {
+    label: "Treasury Unreconciled Transactions"
+    description: "Explore to calculate the volume of Unreconciled transactions over time"
+  }
+
+  explore: fact_treasury_missing_balances {
+    label: "Treasury Missing Balances"
+    description: "Explore to calculate the volume of missing balances over time"
+  }
