@@ -21,6 +21,7 @@ select
     recurringadjustmentrequestid as recurring_adjustment_request_id,
     fixed_adjustment_id,
     adjustment_category_id,
+    one_off_payment_id,
 
     -- Strings
     original_currency,

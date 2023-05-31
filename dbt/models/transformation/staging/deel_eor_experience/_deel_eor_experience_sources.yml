@@ -8,6 +8,7 @@ sources:
       - name: adjustment_categories
       - name: adjustment_category_groups
       - name: payroll_verification_details
+      - name: one_off_payments
       - name: termination_flows
       - name: termination_statuses
       - name: termination_transition_logs

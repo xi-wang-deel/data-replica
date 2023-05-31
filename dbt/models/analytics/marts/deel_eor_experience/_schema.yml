@@ -357,3 +357,20 @@ models:
       - name: active_step_documents_duration_business_days
         description: |
           Processing time in business days (excluding weekends) of Documents step, only when currently active. When completed then null.
+
+
+  - name: eor_offcycle_payroll_requests.sql
+    description: |
+      Data Owner: Yujun Liu, Payroll Analytics
+  
+      DEV Owner: On Demand Payroll
+  
+      TBD
+
+    columns:
+      - name: one_off_payment_id
+        description: |
+          {{ doc("deel_eor_experience_one_off_payments__one_off_payment_id") }}
+        tests:
+          - unique
+          - not_null

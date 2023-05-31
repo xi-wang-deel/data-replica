@@ -1,0 +1,50 @@
+version: 2
+
+models:
+  - name: stg_deel_eor_experience__one_off_payments
+    description: |
+      Data Owner: Yujun LIU, Payroll Analytics
+
+      DEV Owner: On-Demand Payroll
+
+      This staging file is for preparing the one_off_payments data for downstream data modeling.
+
+    columns:
+      - name: one_off_payment_id
+        description: |
+          {{ doc("deel_eor_experience_one_off_payments__one_off_payment_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: invoice_id
+        description: |
+          {{ doc("deel_eor_experience_one_off_payments__invoice_id") }}
+
+      - name: eor_contract_id
+        description: |
+          {{ doc("deel_eor_experience_one_off_payments__eor_contract_id") }}
+
+      - name: submitted_by_profile_id
+        description: |
+          {{ doc("deel_eor_experience_one_off_payments__submitted_by_profile_id") }}
+
+      - name: status
+        description: |
+          {{ doc("deel_eor_experience_one_off_payments__status") }}
+
+      - name: is_active
+        description: |
+          {{ doc("deel_eor_experience_one_off_payments__is_active") }}
+
+      - name: estimated_payday
+        description: |
+          {{ doc("deel_eor_experience_one_off_payments__estimated_payday") }}
+
+      - name: deel_reviewed_at
+        description: |
+          {{ doc("deel_eor_experience_one_off_payments__deel_reviewed_at") }}
+
+      - name: submitted_at
+        description: |
+          {{ doc("deel_eor_experience_one_off_payments__submitted_at") }}
