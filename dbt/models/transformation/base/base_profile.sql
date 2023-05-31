@@ -29,6 +29,8 @@ select
     first_time_invoice_review_status,
     last_organization_id,
     timezone,
+    address_id,
+    has_auto_approve_withdrawal,
     data,
     company_data,
     object_keys(data['POWExpirationDate']) [0] as pow_requirement_id,
