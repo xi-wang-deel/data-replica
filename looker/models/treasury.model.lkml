@@ -153,11 +153,11 @@ explore: financial_account {
     sql_on: ${withdrawals.transaction_id} = ${payments.client_ref};;
   }
 
-  join: dim_team {
+  join: team {
     from: dim_team
     type: left_outer
     relationship: many_to_one
-    sql_on: ${fact_invoices.team_id} = ${dim_team.team_id} ;;
+    sql_on: ${fact_invoices.team_id} = ${team.team_id} ;;
   }
 }
 

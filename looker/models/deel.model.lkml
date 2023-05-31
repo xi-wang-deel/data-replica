@@ -298,11 +298,11 @@ explore: child_invoices {
     sql_where: ${shield_msa_invoices.invoice_id} is not null ;;
   }
 
-  join: dim_team {
+  join: team {
     from: dim_team
     type: left_outer
     relationship: many_to_one
-    sql_on: ${child_invoices.team_id} = ${dim_team.team_id} ;;
+    sql_on: ${child_invoices.team_id} = ${team.team_id} ;;
   }
 
   join: fact_contracts {
@@ -327,7 +327,7 @@ explore: child_invoices {
     from: dim_organization
     type: left_outer
     relationship: many_to_one
-    sql_on: ${dim_team.organization_id} = ${organization.id} ;;
+    sql_on: ${team.organization_id} = ${organization.id} ;;
   }
 
   join: account_owner {
@@ -399,7 +399,7 @@ explore: child_invoices {
     from: fact_saas_fees
     type: left_outer
     relationship: many_to_one
-    sql_on: ${dim_team.team_id} = ${saas_fees_details.team_id} ;;
+    sql_on: ${team.team_id} = ${saas_fees_details.team_id} ;;
   }
 
   join: fact_hourly_report {
@@ -432,11 +432,11 @@ explore: parent_invoices {
     sql_where: ${child_invoices.is_parent_invoice} = false ;;
   }
 
-  join: dim_team {
+  join: team {
     from: dim_team
     type: left_outer
     relationship: many_to_one
-    sql_on: ${child_invoices.team_id} = ${dim_team.team_id} ;;
+    sql_on: ${child_invoices.team_id} = ${team.team_id} ;;
   }
 
   join: fact_contracts {
@@ -464,7 +464,7 @@ explore: parent_invoices {
     from: dim_organization
     type: left_outer
     relationship: many_to_one
-    sql_on: ${dim_team.organization_id} = ${organization.id} ;;
+    sql_on: ${team.organization_id} = ${organization.id} ;;
   }
 
   join: account_owner {
@@ -541,14 +541,13 @@ explore: clients {
   }
 }
 
-explore: dim_team {
-  label: "Teams"
+explore: teams {
   from: dim_team
   join: organization {
     from: dim_organization
     type: left_outer
     relationship: many_to_one
-    sql_on: ${dim_team.organization_id} = ${organization.id} ;;
+    sql_on: ${teams.organization_id} = ${organization.id} ;;
   }
 
   join: account_owner {
@@ -895,11 +894,11 @@ explore: fact_payment_transactions {
 ##### Displaying all invoices ###### To be refactored later in a new invoices table in DBT
 
 explore: fact_invoices {
-  join: dim_team {
+  join: team {
     from: dim_team
     type: left_outer
     relationship: many_to_one
-    sql_on: ${fact_invoices.team_id} = ${dim_team.team_id} ;;
+    sql_on: ${fact_invoices.team_id} = ${team.team_id} ;;
   }
 
   join: fact_contracts {
@@ -912,7 +911,7 @@ explore: fact_invoices {
     from: dim_organization
     type: left_outer
     relationship: many_to_one
-    sql_on: ${dim_team.organization_id} = ${organization.id} ;;
+    sql_on: ${team.organization_id} = ${organization.id} ;;
   }
 
   join: account_owner {
@@ -977,7 +976,7 @@ explore: fact_invoices {
     from: fact_saas_fees
     type: left_outer
     relationship: many_to_one
-    sql_on: ${dim_team.team_id} = ${saas_fees_details.team_id} ;;
+    sql_on: ${team.team_id} = ${saas_fees_details.team_id} ;;
   }
 
   join: fact_hourly_report {
@@ -1110,11 +1109,11 @@ explore: client_balance_transactions {
     relationship: many_to_one
     sql_on: ${withdrawal_notifications.payment_id} = ${payments.payment_id};;
   }
-  join: dim_team {
+  join: team {
     from: dim_team
     type: left_outer
     relationship: many_to_one
-    sql_on: ${fact_invoices.team_id} = ${dim_team.team_id} ;;
+    sql_on: ${fact_invoices.team_id} = ${team.team_id} ;;
   }
 }
 

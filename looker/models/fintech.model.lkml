@@ -155,11 +155,11 @@ explore: payment_transactions {
     relationship: many_to_one
     sql_on: ${invoice_payments_transactions.invoice_id} = ${invoices.invoice_id} ;;
   }
-  join: dim_team {
+  join: team {
     from: dim_team
     type: left_outer
     relationship: many_to_one
-    sql_on: ${dim_team.team_id} = ${invoices.team_id} ;;
+    sql_on: ${team.team_id} = ${invoices.team_id} ;;
   }
 }
 

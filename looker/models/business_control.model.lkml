@@ -27,11 +27,11 @@ explore: contractor_fee_monthly_checks {
       sql_on: ${fact_invoices.invoice_id} = ${contractor_fee_monthly_checks.invoice_ID} ;;
     }
 
-  join: dim_team {
+  join: team {
     from: dim_team
     type: left_outer
     relationship: many_to_one
-    sql_on: ${fact_invoices.team_id} = ${dim_team.team_id} ;;
+    sql_on: ${fact_invoices.team_id} = ${team.team_id} ;;
   }
 
   join: fact_contracts {
