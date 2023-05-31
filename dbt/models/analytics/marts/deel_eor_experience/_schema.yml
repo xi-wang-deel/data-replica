@@ -359,7 +359,7 @@ models:
           Processing time in business days (excluding weekends) of Documents step, only when currently active. When completed then null.
 
 
-  - name: eor_offcycle_payroll_requests.sql
+  - name: eor_offcycle_payroll_requests
     description: |
       Data Owner: Yujun Liu, Payroll Analytics
   
