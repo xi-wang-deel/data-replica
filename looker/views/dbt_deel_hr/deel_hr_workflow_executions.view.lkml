@@ -1,0 +1,50 @@
+view: deel_hr_workflow_executions {
+  sql_table_name: "DBT_DEEL_HR"."DEEL_HR_WORKFLOW_EXECUTIONS"
+    ;;
+
+
+  dimension_group: execution {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."EXECUTION_DATE";;
+  }
+
+  dimension: execution_id {
+    type: string
+    sql: ${TABLE}."EXECUTION_ID" ;;
+  }
+
+  dimension: hris_workflow_execution_id {
+    type: number
+    primary_key: yes
+    sql: ${TABLE}."HRIS_WORKFLOW_EXECUTION_ID" ;;
+  }
+
+  dimension: hris_workflow_id {
+    type: number
+    sql: ${TABLE}."HRIS_WORKFLOW_ID" ;;
+  }
+
+  dimension: name {
+    type: string
+    sql: ${TABLE}."NAME" ;;
+  }
+
+  dimension: oid {
+    type: string
+    sql: ${TABLE}."OID" ;;
+  }
+
+  measure: count {
+    type: count
+    drill_fields: [name]
+  }
+}

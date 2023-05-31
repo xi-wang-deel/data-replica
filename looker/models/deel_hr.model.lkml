@@ -70,3 +70,19 @@ explore: deel_hr_dynamic_fields {
     sql_on: ${deel_hr_dynamic_fields.organization_id} = ${organization.organization_id} ;;
   }
 }
+
+explore: deel_hr_workflows {
+  from: deel_hr_workflows
+  join: organization{
+    from: dim_organization
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${deel_hr_workflows.organization_id} = ${organization.organization_id} ;;
+  }
+
+  join: deel_hr_workflow_executions {
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${deel_hr_workflow_executions.hris_workflow_id} = ${deel_hr_workflows.hris_workflow_id} ;;
+  }
+}
