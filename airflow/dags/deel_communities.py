@@ -3,10 +3,8 @@ import logging
 import requests
 from datetime import datetime
 from airflow import AirflowException
-from airflow.models import SkipMixin
 from airflow.models.baseoperator import BaseOperator
 from aws_utils import S3Interface, aws_secret, prep_copy_file
-from airflow_utils import write_dict_csv
 from snowflake_utils import get_table_column_names, add_column
 
 """
@@ -20,8 +18,10 @@ Constraints:
 Destination table: RAW.API.DEEL_COMMUNITIES_BULK_DATA
 """
 
+#  TODO: Add a Method that will do the backfill batching in chunks of 7 days max.
 
-class DeelCommunitiesOperator(BaseOperator, SkipMixin):
+
+class DeelCommunitiesOperator(BaseOperator):
     template_fields = (
         "from_date",
         "to_date",
@@ -41,73 +41,70 @@ class DeelCommunitiesOperator(BaseOperator, SkipMixin):
             self.db, self.schema, self.table_name
         )
         self.missing_columns = []
+        self.csv_path = "/tmp/DEEL_COMMUNITIES_BULK_DATA_DELTA.csv"
+        logging.info(kwargs)
 
     def execute(self, context: dict):
-        data = self.get_data()
-        final_data = self.transform(data)
-        logging.log(context)
-        if not final_data:
-            downstream_tasks = context["task"].get_flat_relatives(upstream=False)
-            logging.info(
-                f"NO NEW DATA TO BE INSERTED! SKIPPING NEXT STEPS... {downstream_tasks}"
-            )
-            if downstream_tasks:
-                self.skip(
-                    context["dag_run"], context["ti"].execution_date, downstream_tasks
-                )
-            return
-        sql_copy_into = self._stage_data(final_data)
+        csv_headers = self.get_data()
+        self.check_columns(csv_headers=csv_headers)
+        sql_copy_into = self._stage_data()
         logging.info(sql_copy_into)
+        #  TODO: remove before prod!!
+        sql_copy_into = sql_copy_into.replace("@dev_s3_stage", "@s3_stage")
         return sql_copy_into
 
     def get_data(self):
         """
-        Fetches data from the API
-        returns: csv iterator
+        Fetches data from the API, and stores it in a file
+        returns: csv headers
         """
-        logging.info(f"Making request for dates: {self.from_date} to {self.to_date}")
+        logging.info(f"Getting data for dates: {self.from_date} to {self.to_date}")
         logging.info("############################################################")
         request_from_date, request_to_date = self.parse_dates()
-        headers = {"client-id": self.client_id, "Accept": "application/json"}
+        headers = {"client-id": self.client_id, "Accept": "text/csv"}
         params = {"fromDate": request_from_date, "toDate": request_to_date}
-        response = requests.get(
-            url=self.url, headers=headers, params=params, auth=(self.access_token, "")
-        )
-        if response.status_code != 200:
-            log_msg = "\n\t\tHTTP STATUS CODE {}: {}\n\t\terror msg: {}\n\t\trequest url: {}".format(
-                response.status_code, response.reason, response.text, response.url
-            )
-            raise AirflowException(log_msg)
-        return response.json()
+        #  streaming data to avoid memory issues
+        with requests.get(
+            url=self.url,
+            headers=headers,
+            params=params,
+            auth=(self.access_token, ""),
+            stream=True,
+        ) as response:
+            if response.status_code != 200:
+                log_msg = "\n\t\tHTTP STATUS CODE {}: {}\n\t\terror msg: {}\n\t\trequest url: {}".format(
+                    response.status_code, response.reason, response.text, response.url
+                )
+                raise AirflowException(log_msg)
+            #  capturing the response as an iterator, that only gets consumed when writing to .csv
+            response_generator = response.iter_lines(decode_unicode=True)
+            csv_headers = next(response_generator).replace(".", "_")
+            logging.info(f"Writing CSV file to: {self.csv_path}")
+            with open(self.csv_path, "w") as f:
+                f.write(csv_headers + "\n")
+                for line in response_generator:
+                    f.write(line + "\n")
+        print(csv_headers)
+        return csv_headers.split(",")
 
     def parse_dates(self):
         """
         The API accepts only dates in the below formats:
         YYYYMMDDhhmm ||  YYYYMMDD
         """
-        #  check if dates came from the  config dict i.e. it's a string.
         try:
             return datetime.fromisoformat(self.from_date).strftime(
                 "%Y%m%d%H%M"
             ), datetime.fromisoformat(self.to_date).strftime("%Y%m%d%H%M")
         except ValueError:
-            raise ValueError(f"Bad date format: {self.from_date} or {self.to_date}")
+            raise ValueError(
+                f"Bad date format: {self.from_date} and/or {self.to_date} are not correctly formatted"
+            )
 
-    def transform(self, data):
-        if not data["records"]:
-            return {}
-        headers = [col.replace(".", "_") for col in data["records"][0]]
-        final_data = {
-            "headers": headers,
-            "rows": data["records"],
-        }
-        self.check_columns(csv_headers=headers)
-        return final_data
-
-    def _stage_data(self, data):
+    def _stage_data(self):
         """Stores data in S3 and returns COPY INTO SQL statements"""
-        csv_files = [write_dict_csv("DEEL_COMMUNITIES_BULK_DATA_DELTA.csv", data)]
-        logging.info(csv_files)
+        csv_files = [self.csv_path]
+        logging.info(f"Staging file: {csv_files}")
         s3 = S3Interface()
         return prep_copy_file(s3, csv_files, "deel_communities", do_truncate=False)
 
@@ -122,4 +119,5 @@ class DeelCommunitiesOperator(BaseOperator, SkipMixin):
                 + "\n".join(self.missing_columns)
             )
             for column_name in self.missing_columns:
+                logging.info(f"Adding column: {column_name}")
                 add_column(self.db, self.schema, self.table_name, column_name)

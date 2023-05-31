@@ -3,10 +3,17 @@ from datetime import datetime, timedelta
 import os
 from airflow import DAG
 from airflow.operators.python import PythonOperator, BranchPythonOperator
-
+from airflow.utils.trigger_rule import TriggerRule
 from snowflake_utils import snowflake_connection
 from slack_utils import slack_alert
 from deel_communities import DeelCommunitiesOperator
+
+#  For Manual Runs use a dict like the one below:
+# {
+#     "from_date": "YYYY-MM-DD HH:MM",
+#     "to_date": "YYYY-MM-DD HH:MM"
+# }
+# The hour part can be omitted
 
 
 def check_manual_run(**ti):
@@ -101,6 +108,7 @@ load_delta = PythonOperator(
     task_id="load_delta_table",
     python_callable=load_delta_table,
     provide_context=True,
+    trigger_rule=TriggerRule.ALL_DONE,
 )
 
 insert_snowflake = PythonOperator(
