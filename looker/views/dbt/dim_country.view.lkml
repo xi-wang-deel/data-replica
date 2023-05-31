@@ -89,4 +89,9 @@ view: dim_country {
     sql: ${TABLE}."DEEL_MOBILITY_REGION" ;;
   }
 
+  dimension: region_tier {
+    type: string
+    sql: ${TABLE}."REGION_TIER" ;;
+  }
+
 }
