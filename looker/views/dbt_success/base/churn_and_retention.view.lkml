@@ -195,6 +195,13 @@ view: churn_and_retention {
     sql: ${TABLE}."IS_ORG_HOFY" ;;
   }
 
+  dimension: is_org_nda {
+    group_label: "Organization Dimensions"
+    description: "Boolean that displays if the organization has any active NDA in the given month."
+    type: yesno
+    sql: ${TABLE}."IS_ORG_NDA" ;;
+  }
+
   dimension: has_onboarding_assignment {
     group_label: "Organization Dimensions"
     description: "Returns TRUE if assigned sf_csm_id value belongs to a salesforce user with sub_department_c equal to 'Onboarding'. The process dependency is that an organization assigned to an OBM is still in Onboarding, or no longer managed."
