@@ -16,11 +16,11 @@ explore: child_invoices {
   from: fact_invoices
   sql_always_where: ${status} = 'paid' and ${team_id} is not null and ${is_parent_invoice} = false;;
   label: "Public Relations Orgs and Employees"
-  join: team {
+  join: dim_team {
     from: dim_team
     type: left_outer
     relationship: many_to_one
-    sql_on: ${child_invoices.team_id} = ${team.team_id} ;;
+    sql_on: ${child_invoices.team_id} = ${dim_team.team_id} ;;
   }
 
   join: fact_contracts {
@@ -33,7 +33,7 @@ explore: child_invoices {
     from: dim_organization
     type: left_outer
     relationship: many_to_one
-    sql_on: ${team.organization_id} = ${organization.id} ;;
+    sql_on: ${dim_team.organization_id} = ${organization.id} ;;
   }
 
   join: organization_country {

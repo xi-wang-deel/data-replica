@@ -345,11 +345,11 @@ explore: eor_contracts {
     sql_on: ${eor_contracts_base.residential_country} = ${resident_country.alpha_2} ;;
     relationship: many_to_one
   }
-  join: team {
+  join: dim_team {
     from: dim_team
     type: left_outer
     relationship: many_to_one
-    sql_on: ${invoices.team_id} = ${team.team_id} ;;
+    sql_on: ${invoices.team_id} = ${dim_team.team_id} ;;
   }
 
   join: reconciliations {
