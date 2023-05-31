@@ -99,12 +99,53 @@ view: client_balance_transactions {
     description: "Distinct count of organizations_id"
   }
 
+  measure: sum_amount {
+    type: sum
+    precision: 2
+    sql:  ${amount} ;;
+    description: "Sum of the amount in the client balance transaction currency"
+  }
+
+  measure: sum_amount_in {
+    type: sum
+    precision: 2
+    sql:  ${amount} ;;
+    filters: [amount: ">=0"]
+    description: "Sum of the money coming in to the client balance in the transaction currency"
+  }
+
+  measure: sum_amount_out {
+    type: sum
+    precision: 2
+    sql:  ${amount} ;;
+    filters: [amount: "<0"]
+    description: "Sum of the money going out from the client balance in the transaction currency"
+  }
+
   measure: sum_amount_usd {
     type: sum
     precision: 2
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0.00,\"K\";$0.00"
     sql:  ${amount_usd} ;;
     description: "Sum of the amount converted to USD"
+  }
+
+  measure: sum_amount_in_usd {
+    type: sum
+    precision: 2
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0.00,\"K\";$0.00"
+    sql:  ${amount_usd} ;;
+    filters: [amount_usd: ">=0"]
+    description: "Sum of the money coming in to the client balance converted to USD"
+  }
+
+  measure: sum_amount_out_usd {
+    type: sum
+    precision: 2
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0.00,\"K\";$0.00"
+    sql:  ${amount_usd} ;;
+    filters: [amount_usd: "<0"]
+    description: "Sum of the money going out from the client balance converted to USD"
   }
 
 }
