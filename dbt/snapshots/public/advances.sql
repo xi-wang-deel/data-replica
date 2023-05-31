@@ -28,9 +28,16 @@ select
 
     createdat as created_at,
     updatedat as updated_at,
-    
+
     _fivetran_deleted,
-    _fivetran_synced
+    _fivetran_synced,
+
+    automationruleid as automation_rule_id,
+    approvalrequiredreason as approval_required_reason,
+    limit_amount,
+    limit_version,
+    tos_version
+
 from
     {{ source('deel_public', 'advances') }}
 

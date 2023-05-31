@@ -32,6 +32,7 @@ select
     adv.advance_id,
     adv.contract_id,
     adv.profile_id as contractor_id,
+    adv.automation_rule_id,
     adv.created_at,
     adv.pending_at,
     adv.updated_at,
@@ -49,11 +50,11 @@ select
         when adv.approved_at is not null and adv.pending_at is null then 'auto_approved'
         when adv.approved_at is not null and adv.pending_at is not null then 'manual_approval'
     end as approval_type,
+    adv.approval_required_reason,
     case
         when adv.status = 'paid' then (datediff('day', to_date(adv.due_date), to_date(adv.settled_at)) <= {{ grace_period_in_days }})
         when adv.status = 'lost' then false
         when adv.status = 'overdue' and datediff('day', to_date(adv.due_date), current_date()) > {{ grace_period_in_days }} then false
-        else null
     end as is_paid_within_grace_period,
     case
         when at.first_settled_at is not null then to_date(at.first_settled_at)
@@ -80,9 +81,11 @@ select
     end as advance_amount_bucket,
     case
         when datediff('day',adv.created_at,current_date()) > 30 then ' 30 days +'
-        else to_char(adv.created_at,'yyyy-mm-dd')
-    end as created_date_category --Column for back-office cleanliness dashboard
-
+        else to_char(adv.created_at, 'yyyy-mm-dd')
+    end as created_date_category, --Column for back-office cleanliness dashboard
+    adv.limit_amount,
+    adv.limit_version,
+    adv.tos_version
 from
     {{ active_snapshot('advances_snapshot') }} adv
     left join repayments rep
