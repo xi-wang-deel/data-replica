@@ -1,3 +1,5 @@
+-- stg_deel_eor_experience__termination_flows.sql
+
 {{
   config(
     materialized = 'view',
@@ -71,8 +73,14 @@ select
     documents_data['confirmedAt']::timestamp as documents_step__confirmed_at,
     unenrollment_data['confirmedAt']::timestamp as unenrollment_step__confirmed_at,
     off_cycle_data['confirmedAt']::timestamp as off_cycle_step__confirmed_at,
-    fee_and_adjustments_data['confirmedAt']::timestamp as fee_and_adjustments_step__confirmed_at,
-    deposit_refund_data['confirmedAt']::timestamp as deposit_refund_step__confirmed_at,
+    case
+        when fee_and_adjustments_data['confirmedAt'] like '%\+00' then fee_and_adjustments_data['confirmedAt'] || ':00'
+        else fee_and_adjustments_data['confirmedAt']
+    end::timestamp as fee_and_adjustments_step__confirmed_at,
+    case
+        when deposit_refund_data['confirmedAt'] like '%\+00' then deposit_refund_data['confirmedAt'] || ':00'
+        else deposit_refund_data['confirmedAt']
+    end::timestamp as deposit_refund_step__confirmed_at,
   
   --semi structured data 
     machine_instance,
