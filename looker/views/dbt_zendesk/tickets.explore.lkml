@@ -252,6 +252,14 @@ explore: tickets {
     relationship: one_to_one
   }
 
+  join: clustering {
+    from: clustering
+    view_label: "Clustering for Auto RCA"
+    type: left_outer
+    sql_on: ${clustering.ticket_id} = ${tickets.id} ;;
+    relationship: one_to_one
+  }
+
   # join: eor_employee_onboarding_flows {
   #   from: fact_eor_employee_onboarding_flows
   #   type: left_outer
