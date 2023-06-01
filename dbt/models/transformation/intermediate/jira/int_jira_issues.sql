@@ -1640,6 +1640,16 @@ labels_array as (
     group by 1
 ),
 
+breach_tags_inserted_at as (
+    select
+        multi2.issue_id,
+        iff(multi2.value = 'TPT_Breached', time, null) as tpt_breached_at,
+        iff(multi2.value = 'Pending_Requestor_Breached', time, null) as pending_requestor_breached_at
+    from active_issue_multiselect_history as multi2
+    where multi2.field_id = 'labels'
+    and multi2.value in ('TPT_Breached', 'Pending_Requestor_Breached')
+),
+
 product_line_assignment as (
     select
         ifh.issue_id,
@@ -2711,7 +2721,9 @@ combine as (
         seto.sop_escalate_to,
         cxrt.cxaa_request_type,
         cxrc.cxaa_root_cause,
-        cxrcc.cxaa_root_cause_comment
+        cxrcc.cxaa_root_cause_comment,
+        bti.tpt_breached_at,
+        bti.pending_requestor_breached_at
 
     from
         issues as ilsp
@@ -3007,6 +3019,8 @@ combine as (
                 on cxrcc.issue_id = ilsp.issue_id
         left join sop_escalate_to as seto
                 on seto.issue_id = ilsp.issue_id
+        left join breach_tags_inserted_at as bti
+                on bti.issue_id = ilsp.issue_id
 )
 
 select distinct
@@ -3215,7 +3229,9 @@ select distinct
     sop_escalate_to,
     cxaa_request_type,
     cxaa_root_cause,
-    cxaa_root_cause_comment
+    cxaa_root_cause_comment,
+    tpt_breached_at,
+    pending_requestor_breached_at
 
 from combine
 

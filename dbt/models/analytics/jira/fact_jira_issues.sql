@@ -353,6 +353,8 @@ select
     ji.cxaa_request_type,
     ji.cxaa_root_cause,
     ji.cxaa_root_cause_comment,
+    ji.tpt_breached_at,
+    ji.pending_requestor_breached_at,
     core_ops_slas.is_coreops_sla_response_breached,
     core_ops_slas.is_coreops_sla_resolution_breached,
     core_ops_slas.is_any_coreops_sla_breached

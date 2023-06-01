@@ -13,7 +13,6 @@ select distinct
     round((sla.goal_duration / 3600000),2) as sla_goal_duration_hs,
     round((sla.remaining_time / 3600000),2) as sla_remaining_time_hs,
     round((sla.elapsed_time / 3600000),2) as elapsed_time_business_hs_open,
-    iff(sla.breached = true, dateadd(hour, sla_goal_duration_hs, sla_start_time), null) as sla_breached_at,
     case
         when sla.stop_time is null
             then datediff(hour,current_date(),sla.start_time)
