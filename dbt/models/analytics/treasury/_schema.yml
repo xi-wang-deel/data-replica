@@ -639,5 +639,5 @@ models:
         - name: has_missing_balance
           description: boolean flag which indicates if a financial account balance is missing for a given day
 
-        - name: date
-          description: Date timestamp that is used to ensure there is a date for each financial_account_id daily regardless of presence in joining tables
+        - name: delayed_date
+          description: Date timestamp that is used to ensure there is a date for each financial_account_id daily regardless of presence in joining tables. Requested 7 days delayed

@@ -62,13 +62,13 @@ final as (
         tb.currency,
          tb.balance_usd,
         coalesce(tb.balance_id is null, false) as has_missing_balance,
-        ds.date_spine as date
+        ds.date_spine as delayed_date
     from
         date_spine as ds
         left join treasury_balances as tb
-        on ds.date_spine = tb.delayed_date_at
+        on delayed_date = tb.delayed_date_at
         and ds.financial_account_id = tb.financial_account_id
-    where date <= (select max(delayed_date_at) from treasury_balances)
+    where delayed_date <= (select max(delayed_date_at) from treasury_balances)
 )
 
 select *
