@@ -1934,6 +1934,19 @@ view: tickets{
     description: "Count  tickets with Norah tag in ZD"
   }
 
+  measure: count_escalated_from_support_tag {
+    group_label: "CX measures"
+    type: count_distinct
+    filters: {
+      field: has_tags_escalated_from_support
+      value: "Yes"
+    }
+    sql: ${id};;
+    drill_fields: [ticket_detail*]
+    description: "Count  tickets with escalated_from_support tag in ZD"
+  }
+
+
   measure: count_cx_escalated_l1_to_l2 {
     group_label: "CX measures"
     type: count_distinct
@@ -3229,6 +3242,13 @@ view: tickets{
     description: "Time in minutes from ticket being assigned for CX to first  status change."
   }
 
+  dimension: hours_to_first_status_update {
+    group_label: "CX dimensions"
+    type: number
+    sql: 1.00 * TIMESTAMPDIFF(hour, ${initially_assigned_raw}, ${first_status_update_by_agent_raw}) ;;
+    description: "Time in minutes from ticket being assigned for CX to first  status change."
+  }
+
   measure: avg_minutes_to_first_status_update {
     type: average
     group_label: "CX measures"
@@ -3258,6 +3278,23 @@ view: tickets{
     group_label: "CX measures"
     value_format: "0.00%"
     sql: ${count_incorrectly_escalated}* 1.0 /NULLIF(${count_cx_escalated_tickets},0) ;;
+    drill_fields: [ticket_escalated_detail*]
+  }
+
+  measure: count_incorrect_level_raise_reason {
+    type: count_distinct
+    group_label: "CX measures"
+    sql: case when ${has_incorrect_level_raise_reason} = 'Yes' then ${id} end ;;
+    filters: [has_incorrect_level_raise_reason: "Yes"]
+    drill_fields: [ticket_escalated_detail*]
+  }
+
+  measure: incorrect_level_raise_reason_percentage {
+    type: number
+    group_label: "CX measures"
+    value_format: "0.00%"
+    sql: ${count_incorrect_level_raise_reason}* 1.0 /NULLIF(${count_cx_escalated_to_payroll} + ${count_cx_escalated_to_payroll},0) ;;
+    description: "Tickets with tag tag_l1_incorrect_level_raise_at / L1 tickets Escalated to Payroll or HRX"
     drill_fields: [ticket_escalated_detail*]
   }
 
@@ -3950,6 +3987,14 @@ view: tickets{
     sql: ${TABLE}.was_incorrectly_escalated;;
     description: "Tickets that were incorrectly escalated to other teams."
   }
+
+  dimension: has_incorrect_level_raise_reason {
+    group_label: "CX dimensions"
+    type: yesno
+    sql: ${incorrect_level_raise_reason} is not null;;
+    description: "Tickets that were incorrectly escalated to other teams."
+  }
+
 
   dimension: is_on_hold_with_jira_escalated_closed {
     group_label: "CX dimensions"
@@ -5266,6 +5311,35 @@ view: tickets{
     drill_fields: [response_detail2*]
   }
 
+  dimension: is_frt_higher_24hs {
+    group_label: "CX SOP Breach measures"
+    label: "Is FRT More than 24hs"
+    type: yesno
+    hidden: yes
+    sql: case when(case when ${is_responded_to} = true then ((${seconds_to_first_response})/60) end)>1440 and (${minutes_to_first_status_update})>1440 then true else false end;;
+  }
+
+  measure: count_frt_breach_higher_24hs {
+    type: count_distinct
+    label: "Count Breach FRT (More than 24hs) "
+    group_label: "CX SOP Breach measures"
+    value_format: "0"
+    filters: [is_frt_higher_24hs: "Yes"]
+    sql:case when ${is_frt_higher_24hs} = 'Yes' then ${id} end;;
+    drill_fields: [response_detail4*]
+  }
+
+
+  measure: pct_frt_breach_higher_24hs {
+    type: number
+    label: "% Breach FRT (More than 24hs) "
+    group_label: "CX SOP Breach measures"
+    value_format: "0.00\%"
+    sql:
+    coalesce(sum(case when(case when ${is_responded_to} = true then ((${seconds_to_first_response})/60) end)>1440 and (${minutes_to_first_status_update})>1440 then 1 end)/nullif(${count_distinct_tickets},0),0) * 100;;
+    drill_fields: [response_detail4*]
+  }
+
 
 
   measure: count_distinct_dates {
@@ -5824,6 +5898,16 @@ view: tickets{
       hours_minutes_seconds_to_solve,
       minutes_to_solve,
       tickets_history_fact.total_number_of_distinct_assignees
+
+    ]
+  }
+
+  set: response_detail4 {
+    fields: [
+      ticket_link,
+      via_channel,
+      minutes_seconds_to_first_response,
+      hours_to_first_status_update,
 
     ]
   }

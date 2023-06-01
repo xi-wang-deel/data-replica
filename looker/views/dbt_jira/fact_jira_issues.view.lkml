@@ -185,11 +185,22 @@ dimension_group: sla_start_timer{
     description: "If project is related to product."
   }
 
-    dimension: status_category {
-      type: string
-      sql: ${TABLE}."STATUS_CATEGORY" ;;
-      description: "To Do, In Progress, Done."
-    }
+  dimension: status_category {
+    type: string
+    sql: ${TABLE}."STATUS_CATEGORY" ;;
+    description: "To Do, In Progress, Done."
+  }
+
+  dimension: status_sop_category {
+    type: string
+    sql:
+        case
+            when ${status_name} in ('New', 'In Progress') then 'In Progress'
+            when ${status_name} in ('Pending Another Team', 'Pending External Party') then 'Another Team'
+            when ${status_name} in ('Pending Requestor', 'Pending Customer') then 'Pending Requestor/Client'
+            end ;;
+    description: "In Progress (New + In progress), Another Team (Pending Another Team + Pending External Party), Pending Requestor/Client ( Pending Requestor + Pending Customer) ."
+  }
 
   dimension: epic_name {
     type: string

@@ -149,10 +149,10 @@ view: fact_jira_slas {
   }
 
   measure: avg_minutes_sla_open {
-    type: number
+    type: average
     value_format: "0.0"
     group_label: "SLA Elapsed Time in Business Hs"
-    sql: average(${elapsed_time_business_hs_open} * 60) ;;
+    sql: (${elapsed_time_business_hs_open} * 60) ;;
     drill_fields: [sla_detail*]
   }
 
