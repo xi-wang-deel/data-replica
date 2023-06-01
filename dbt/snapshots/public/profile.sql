@@ -35,7 +35,7 @@ select
     timezone,
     currency,
     country,
-    nullif(citizen, '') as citizen_contry,
+    nullif(citizen, '') as citizen_country,
     lower(kyc) as kyc,
     flags,
     

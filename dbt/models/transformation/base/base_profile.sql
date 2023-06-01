@@ -31,6 +31,7 @@ select
     timezone,
     address_id,
     has_auto_approve_withdrawal,
+    citizen_country,
     data,
     company_data,
     object_keys(data['POWExpirationDate']) [0] as pow_requirement_id,
