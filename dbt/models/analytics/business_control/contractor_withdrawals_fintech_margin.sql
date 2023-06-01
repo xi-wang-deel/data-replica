@@ -1,6 +1,6 @@
 {{
   config(
-    materialized = 'view',
+    materialized = 'table',
     database = env_var ('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'business_control',
     tags = ['hourly', 'business_control'],
@@ -23,7 +23,8 @@ with withdrawals_revenues as (
 cte_to_flag_deel_contractors as (
     select
         contractor_profile_id,
-        iff(organization_id = 3536, true, false) as is_internal_deel_contractor
+        iff(organization_id in ('3536', '72564', '5650', '3940', '17757', '39203'), true, false) as is_internal_deel_contractor
+
     from
     {{ ref('fact_contracts') }}  -- to be referenced to transformation when fact_contracts is refactored
     group by 1, 2
@@ -78,6 +79,7 @@ select
     w.type,
     p.status as payment_status,
     t.provider as tms_provider_name,
+    p.provider as payment_provider_name,
     w.transaction_currency as initial_withdrawal_currency,
     t.type as tms_reconciliation_type,
     p.currency as final_withdrawal_currency, --t.attachment_counter_party_currency as final_withdrawal_currency,
