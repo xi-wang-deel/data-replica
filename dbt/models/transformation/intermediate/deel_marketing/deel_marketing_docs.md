@@ -1,60 +1,64 @@
-{% docs int_deel_marketing_attribution_prospects__touchpoint_id %}
+{% docs deel_marketing_int_salesforce_prospects__prospect_id %}
+Hash of contact_id and lead_id, representing an individual who has connected with our marketing content in some way
+{% enddocs %}
+
+{% docs deel_marketing_int_attribution_prospects__touchpoint_id %}
 Unique identifier for a touchpoint (the event of a prospect interacting with a marketing campaign)
 {% enddocs %}
 
-{% docs int_deel_marketing_attribution_prospects__heap_id %}
+{% docs deel_marketing_int_attribution_prospects__heap_id %}
 Unique identifier for a user in Heap, based on browser cookies
 {% enddocs %}
 
-{% docs int_deel_marketing_attribution_prospects__touchpoint_source %}
+{% docs deel_marketing_int_attribution_prospects__touchpoint_source %}
 'heap' for website sessions, 'salesforce' for on-site conversions tracked in Salesforce
 {% enddocs %}
 
-{% docs int_deel_marketing_attribution_prospects__first_touch_multiplier %}
+{% docs deel_marketing_int_attribution_prospects__first_touch_multiplier %}
 1.0 for the first touch-point in the chain of touchpoints, 0.0 for all others
 {% enddocs %}
 
-{% docs int_deel_marketing_attribution_prospects__last_touch_multiplier %}
+{% docs deel_marketing_int_attribution_prospects__last_touch_multiplier %}
 1.0 for the last touch-point in the chain of touchpoints, 0.0 for all others
 {% enddocs %}
 
-{% docs int_deel_marketing_attribution_prospects__fifty_fifty_multiplier %}
+{% docs deel_marketing_int_attribution_prospects__fifty_fifty_multiplier %}
 0.5 for the first touch-point, and the last before reaching Marketing Qualified/Closed Won, 0.0 for all others
 {% enddocs %}
 
-{% docs int_deel_marketing_attribution_prospects__position_decay_multiplier %}
+{% docs deel_marketing_int_attribution_prospects__position_decay_multiplier %}
 (1.0 * # touch-points) / touch-point rank position descending
 {% enddocs %}
 
-{% docs int_deel_marketing_attribution_prospects__even_touch_multiplier %}
+{% docs deel_marketing_int_attribution_prospects__even_touch_multiplier %}
 1.0 / # touch-points for each prospect
 {% enddocs %}
 
-{% docs int_deel_marketing_attribution_prospects__marketing_qualified %}
+{% docs deel_marketing_int_attribution_prospects__marketing_qualified %}
 1 if the prospect has a marketing qualified timestamp
 {% enddocs %}
 
-{% docs int_deel_marketing_attribution_prospects__demo_booked %}
+{% docs deel_marketing_int_attribution_prospects__demo_booked %}
 1 if the prospect has booked a demo
 {% enddocs %}
 
-{% docs int_deel_marketing_attribution_prospects__sales_working %}
+{% docs deel_marketing_int_attribution_prospects__sales_working %}
 1 if a prospect has reached Sales Working status
 {% enddocs %}
 
-{% docs int_deel_marketing_attribution_prospects__prospect_created_at %}
+{% docs deel_marketing_int_attribution_prospects__prospect_created_at %}
 The time a prospect was created, whichever one is earlier of the created_at timestamps on the associated lead/contact
 {% enddocs %}
 
-{% docs int_deel_marketing_attribution_opportunities__sales_qualified %}
+{% docs deel_marketing_int_attribution_opportunities__sales_qualified %}
 1 if the opportunity has become sales qualified, 0 if not
 {% enddocs %}
 
-{% docs int_deel_marketing_attribution_opportunities__closed_won %}
+{% docs deel_marketing_int_attribution_opportunities__closed_won %}
 1 if the opportunity was closed won, 0 if lost or still open
 {% enddocs %}
 
-{% docs int_deel_marketing_attribution_touchpoints__touched_at %}
+{% docs deel_marketing_int_attribution_touchpoints__touched_at %}
 The time the user was influenced by the campaign in question
 {% enddocs %}
 

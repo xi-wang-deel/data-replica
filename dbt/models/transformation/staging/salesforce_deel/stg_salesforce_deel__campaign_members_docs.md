@@ -2,10 +2,6 @@
 Surrogate key based on UTM paramers sent with a Campaign Member entry in Salesforce
 {% enddocs %}
 
-{% docs stg_salesforce_deel_campaign_members__prospect_id %}
-Identifier for a prospect (lead/contact) in Salesforce
-{% enddocs %}
-
 {% docs stg_salesforce_deel_campaign_members__lead_id %}
 Identifier for a lead in Salesforce
 {% enddocs %}

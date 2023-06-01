@@ -28,7 +28,7 @@ heap_sessions as (
 heap_touchpoints as (
     select
         heap_sessions.surrogate_campaign_id,
-        prospects.prospect_id,
+        prospects.lead_id,
         prospects.contact_id,
         'heap' as touchpoint_source,
         null as sf_campaign_id,
@@ -43,7 +43,7 @@ heap_touchpoints as (
 campaign_touchpoints as (
     select
         sf_touches.surrogate_campaign_id,
-        sf_touches.prospect_id,
+        sf_touches.lead_id,
         sf_touches.contact_id,
         'salesforce' as touchpoint_source,
         sf_campaigns.campaign_id as sf_campaign_id,
@@ -64,12 +64,13 @@ unioned as (
 
 select
     {{ dbt_utils.surrogate_key(['surrogate_campaign_id',
-                                'prospect_id',
+                                'contact_id',
+                                'lead_id',
                                 'touchpoint_source',
                                 'touched_at']
                                 ) }} as touchpoint_id,
     *,
     datediff('days',
-         lag(touched_at) over (partition by prospect_id order by touched_at),
+         lag(touched_at) over (partition by coalesce(contact_id, lead_id) order by touched_at),
          touched_at) as days_since_last_touch
 from unioned

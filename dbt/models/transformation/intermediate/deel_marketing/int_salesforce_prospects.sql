@@ -89,10 +89,10 @@ lead_contact as (
 
         -- Company Info
         l.industry,
-        coalesce(c.country_name, l.country_name) as country_name,
-        l.company,
-        l.website,
-        coalesce(c.company_size, l.company_size) as company_size,
+        coalesce(c.country_name, l.country_name) as prospect_country_name,
+        l.company as prospect_company,
+        l.website as prospect_website,
+        coalesce(c.company_size, l.company_size) as prospect_company_size,
 
         -- Opportunity Owner Info
         oo.opportunity_owner_id,

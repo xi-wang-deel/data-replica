@@ -50,15 +50,27 @@ touchpoints_opportunities as (
             on touchpoints.contact_id = contact_roles_distinct.contact_id
         left join opportunities
             on contact_roles_distinct.opportunity_id = opportunities.opportunity_id
-        left join prospects
-            on touchpoints.prospect_id = prospects.prospect_id
-    where
-        touchpoints.touched_at > dateadd('days', -90, prospects.prospect_created_at)
-            and touchpoints.touched_at < dateadd('hour',
-                                                 1,
-                                                 coalesce(prospects.marketing_qualified_at,
-                                                          prospects.sales_working_at,
-                                                          current_timestamp))
+        left join prospects prospects_contacts
+            on touchpoints.contact_id is not null
+                and touchpoints.contact_id = prospects_contacts.contact_id
+        left join prospects prospects_leads
+            on touchpoints.contact_id is null
+                and touchpoints.lead_id = prospects_leads.lead_id
+
+        where
+        touchpoints.touched_at > dateadd('days',
+                                         -90,
+                                         coalesce(prospects_contacts.prospect_created_at,
+                                                  prospects_leads.prospect_created_at)
+                                         )
+        and touchpoints.touched_at < dateadd('hour',
+                                             1,
+                                             coalesce(prospects_contacts.marketing_qualified_at,
+                                                      prospects_contacts.sales_working_at,
+                                                      prospects_leads.marketing_qualified_at,
+                                                      prospects_leads.sales_working_at,
+                                                      current_timestamp)
+                                             )
 ),
 
 

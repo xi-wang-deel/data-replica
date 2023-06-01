@@ -15,7 +15,8 @@ models:
 
       columns:
         - name: prospect_id
-          description: Hash of contact_id and lead_id, representing a specific person
+          description: | 
+            {{ doc("deel_marketing_int_salesforce_prospects__prospect_id") }}
 
         - name: lead_id
           description: | 
@@ -325,11 +326,11 @@ models:
       columns:
         - name: touchpoint_id
           description: |
-            {{ doc("int_deel_marketing_attribution_prospects__touchpoint_id") }}
+            {{ doc("deel_marketing_int_attribution_prospects__touchpoint_id") }}
 
         - name: prospect_id
-          description: |
-            {{ doc("stg_salesforce_deel_campaign_members__prospect_id") }}
+          description: | 
+            {{ doc("deel_marketing_int_salesforce_prospects__prospect_id") }}
 
         - name: opportunity_id
           description: |
@@ -341,75 +342,75 @@ models:
 
         - name: heap_id
           description: |
-            {{ doc("int_deel_marketing_attribution_prospects__heap_id") }}
+            {{ doc("deel_marketing_int_attribution_prospects__heap_id") }}
 
         - name: touchpoint_source
           description: |
-            {{ doc("int_deel_marketing_attribution_prospects__touchpoint_source") }}
+            {{ doc("deel_marketing_int_attribution_prospects__touchpoint_source") }}
 
         - name: prospect_first_touch_multiplier
           description: |
-            For prospects: {{ doc("int_deel_marketing_attribution_prospects__first_touch_multiplier") }}
+            For prospects: {{ doc("deel_marketing_int_attribution_prospects__first_touch_multiplier") }}
 
         - name: prospect_last_touch_multiplier
           description: |
-            For prospects: {{ doc("int_deel_marketing_attribution_prospects__last_touch_multiplier") }}
+            For prospects: {{ doc("deel_marketing_int_attribution_prospects__last_touch_multiplier") }}
 
         - name: prospect_fifty_fifty_multiplier
           description: |
-            For prospects: {{ doc("int_deel_marketing_attribution_prospects__fifty_fifty_multiplier") }}
+            For prospects: {{ doc("deel_marketing_int_attribution_prospects__fifty_fifty_multiplier") }}
 
         - name: prospect_position_decay_multiplier
           description: |
-            For prospects: {{ doc("int_deel_marketing_attribution_prospects__position_decay_multiplier") }}
+            For prospects: {{ doc("deel_marketing_int_attribution_prospects__position_decay_multiplier") }}
 
         - name: prospect_even_touch_multiplier
           description: |
-            For prospects: {{ doc("int_deel_marketing_attribution_prospects__even_touch_multiplier") }}
+            For prospects: {{ doc("deel_marketing_int_attribution_prospects__even_touch_multiplier") }}
 
         - name: opportunity_first_touch_multiplier
           description: |
-            For opportunities: {{ doc("int_deel_marketing_attribution_prospects__first_touch_multiplier") }}
+            For opportunities: {{ doc("deel_marketing_int_attribution_prospects__first_touch_multiplier") }}
 
         - name: opportunity_last_touch_multiplier
           description: |
-            For opportunities: {{ doc("int_deel_marketing_attribution_prospects__last_touch_multiplier") }}
+            For opportunities: {{ doc("deel_marketing_int_attribution_prospects__last_touch_multiplier") }}
 
         - name: opportunity_fifty_fifty_multiplier
           description: |
-            For opportunities: {{ doc("int_deel_marketing_attribution_prospects__fifty_fifty_multiplier") }}
+            For opportunities: {{ doc("deel_marketing_int_attribution_prospects__fifty_fifty_multiplier") }}
 
         - name: opportunity_position_decay_multiplier
           description: |
-            For opportunities: {{ doc("int_deel_marketing_attribution_prospects__position_decay_multiplier") }}
+            For opportunities: {{ doc("deel_marketing_int_attribution_prospects__position_decay_multiplier") }}
 
         - name: opportunity_even_touch_multiplier
           description: |
-            For opportunities: {{ doc("int_deel_marketing_attribution_prospects__even_touch_multiplier") }}
+            For opportunities: {{ doc("deel_marketing_int_attribution_prospects__even_touch_multiplier") }}
 
         - name: markting_qualified
           description: |
-            {{ doc("int_deel_marketing_attribution_prospects__marketing_qualified") }}
+            {{ doc("deel_marketing_int_attribution_prospects__marketing_qualified") }}
 
         - name: demo_booked
           description: |
-            {{ doc("int_deel_marketing_attribution_prospects__demo_booked") }}
+            {{ doc("deel_marketing_int_attribution_prospects__demo_booked") }}
 
         - name: sales_working
           description: |
-            {{ doc("int_deel_marketing_attribution_prospects__sales_working") }}
+            {{ doc("deel_marketing_int_attribution_prospects__sales_working") }}
 
         - name: sales_qualified
           description: |
-            {{ doc("int_deel_marketing_attribution_opportunities__sales_qualified") }}
+            {{ doc("deel_marketing_int_attribution_opportunities__sales_qualified") }}
 
         - name: closed_won
           description: |
-            {{ doc("int_deel_marketing_attribution_opportunities__closed_won") }}
+            {{ doc("deel_marketing_int_attribution_opportunities__closed_won") }}
 
         - name: prospect_created_at
           description: |
-            {{ doc("int_deel_marketing_attribution_prospects__prospect_created_at") }}
+            {{ doc("deel_marketing_int_attribution_prospects__prospect_created_at") }}
 
         - name: marketing_qualified_at
           description: |

@@ -15,7 +15,8 @@ models:
 
       columns:
         - name: prospect_id
-          description: Hash of contact_id and lead_id, representing a specific person
+          description: | 
+            {{ doc("deel_marketing_int_salesforce_prospects__prospect_id") }}
 
         - name: lead_id
           description: | 
@@ -279,11 +280,11 @@ models:
       columns:
         - name: touchpoint_id
           description: |
-              {{ doc("int_deel_marketing_attribution_prospects__touchpoint_id") }}
+              {{ doc("deel_marketing_int_attribution_prospects__touchpoint_id") }}
 
-        - name: prospect_id
+        - name: lead_id
           description: | 
-            {{ doc("stg_salesforce_deel_campaign_members__prospect_id") }}
+            {{ doc("stg_salesforce_deel_campaign_members__lead_id") }}
 
         - name: opportunity_owner_id
           description: |
@@ -311,40 +312,40 @@ models:
 
         - name: touchpoint_source
           description: |
-            {{ doc("int_deel_marketing_attribution_prospects__touchpoint_source") }}   
+            {{ doc("deel_marketing_int_attribution_prospects__touchpoint_source") }}   
 
         - name: first_touch_multiplier
           description: |
-            {{ doc("int_deel_marketing_attribution_prospects__first_touch_multiplier") }}  
+            {{ doc("deel_marketing_int_attribution_prospects__first_touch_multiplier") }}  
 
         - name: last_touch_multiplier
           description: |
-            {{ doc("int_deel_marketing_attribution_prospects__last_touch_multiplier") }}
+            {{ doc("deel_marketing_int_attribution_prospects__last_touch_multiplier") }}
             
 
         - name: fifty_fifty_multiplier
           description: |
-            {{ doc("int_deel_marketing_attribution_prospects__fifty_fifty_multiplier") }}
+            {{ doc("deel_marketing_int_attribution_prospects__fifty_fifty_multiplier") }}
 
         - name: position_decay_multiplier
           description: |
-            {{ doc("int_deel_marketing_attribution_prospects__position_decay_multiplier") }}
+            {{ doc("deel_marketing_int_attribution_prospects__position_decay_multiplier") }}
 
         - name: even_touch_multiplier
           description: |
-            {{ doc("int_deel_marketing_attribution_prospects__even_touch_multiplier") }}
+            {{ doc("deel_marketing_int_attribution_prospects__even_touch_multiplier") }}
 
         - name: marketing_qualified
           description: |
-            {{ doc("int_deel_marketing_attribution_prospects__marketing_qualified") }}
+            {{ doc("deel_marketing_int_attribution_prospects__marketing_qualified") }}
 
         - name: demo_booked
           description: |
-            {{ doc("int_deel_marketing_attribution_prospects__demo_booked") }}
+            {{ doc("deel_marketing_int_attribution_prospects__demo_booked") }}
 
         - name: sales_working
           description: |
-            {{ doc("int_deel_marketing_attribution_prospects__sales_working") }}
+            {{ doc("deel_marketing_int_attribution_prospects__sales_working") }}
 
         - name: prospect_created_at
           description: |
@@ -371,11 +372,11 @@ models:
       columns:
         - name: touchpoint_id
           description: |
-            {{ doc("int_deel_marketing_attribution_prospects__touchpoint_id") }}
+            {{ doc("deel_marketing_int_attribution_prospects__touchpoint_id") }}
 
         - name: prospect_id
           description: | 
-            {{ doc("stg_salesforce_deel_campaign_members__prospect_id") }}
+            {{ doc("deel_marketing_int_salesforce_prospects__prospect_id") }}
 
         - name: surrogate_campaign_id
           description: |
@@ -383,36 +384,36 @@ models:
 
         - name: touchpoint_source
           description: |
-            {{ doc("int_deel_marketing_attribution_prospects__touchpoint_source") }}
+            {{ doc("deel_marketing_int_attribution_prospects__touchpoint_source") }}
 
         - name: first_touch_multiplier
           description: |
-            {{ doc("int_deel_marketing_attribution_prospects__first_touch_multiplier") }}  
+            {{ doc("deel_marketing_int_attribution_prospects__first_touch_multiplier") }}  
 
         - name: last_touch_multiplier
           description: |
-            {{ doc("int_deel_marketing_attribution_prospects__last_touch_multiplier") }}
+            {{ doc("deel_marketing_int_attribution_prospects__last_touch_multiplier") }}
 
 
         - name: fifty_fifty_multiplier
           description: |
-            {{ doc("int_deel_marketing_attribution_prospects__fifty_fifty_multiplier") }}
+            {{ doc("deel_marketing_int_attribution_prospects__fifty_fifty_multiplier") }}
 
         - name: position_decay_multiplier
           description: |
-            {{ doc("int_deel_marketing_attribution_prospects__position_decay_multiplier") }}
+            {{ doc("deel_marketing_int_attribution_prospects__position_decay_multiplier") }}
 
         - name: even_touch_multiplier
           description: |
-            {{ doc("int_deel_marketing_attribution_prospects__even_touch_multiplier") }}
+            {{ doc("deel_marketing_int_attribution_prospects__even_touch_multiplier") }}
 
         - name: sales_qualified
           description: |
-            {{ doc("int_deel_marketing_attribution_opportunities__sales_qualified") }} 
+            {{ doc("deel_marketing_int_attribution_opportunities__sales_qualified") }} 
 
         - name: closed_won
           description: |
-            {{ doc("int_deel_marketing_attribution_opportunities__closed_won") }} 
+            {{ doc("deel_marketing_int_attribution_opportunities__closed_won") }} 
             1 if the opportunity was closed won, 0 if lost or still open
 
         - name: opportunity_close_date
@@ -430,15 +431,15 @@ models:
       columns:
         - name: touchpoint_id
           description: |
-            {{ doc("int_deel_marketing_attribution_prospects__touchpoint_id") }}
+            {{ doc("deel_marketing_int_attribution_prospects__touchpoint_id") }}
 
         - name: surrogate_campaign_id
           description: |
             {{ doc("stg_salesforce_deel_campaign_members__surrogate_campaign_id") }}
 
         - name: prospect_id
-          description: |
-            {{ doc("stg_salesforce_deel_campaign_members__prospect_id") }}
+          description: | 
+            {{ doc("deel_marketing_int_salesforce_prospects__prospect_id") }}
 
         - name: contact_id
           description: |
@@ -446,11 +447,11 @@ models:
 
         - name: touchpoint_source
           description: |
-            {{ doc("int_deel_marketing_attribution_prospects__touchpoint_source") }}
+            {{ doc("deel_marketing_int_attribution_prospects__touchpoint_source") }}
 
         - name: touched_at
           description: |
-            {{ doc("int_deel_marketing_attribution_touchpoints__touched_at") }}
+            {{ doc("deel_marketing_int_attribution_touchpoints__touched_at") }}
 
     - name: int_email_events
       description: |

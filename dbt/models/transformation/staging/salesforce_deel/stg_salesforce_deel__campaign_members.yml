@@ -14,9 +14,6 @@ models:
         - name: surrogate_campaign_id
           description: |
             {{ doc("stg_salesforce_deel_campaign_members__surrogate_campaign_id") }}
-        - name: prospect_id
-          description: |
-            {{ doc("stg_salesforce_deel_campaign_members__prospect_id") }}
         - name: lead_id
           description: |
             {{ doc("stg_salesforce_deel_campaign_members__lead_id") }}

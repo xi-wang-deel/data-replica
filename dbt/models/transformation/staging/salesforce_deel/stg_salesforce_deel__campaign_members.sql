@@ -11,9 +11,6 @@ select
                                 'utm_content_c',
                                 'utm_term_c',
                                 'utm_campaign_c']) }} as surrogate_campaign_id,
-    {{ dbt_utils.surrogate_key(['contact_id',
-                                'lead_id'
-                                ]) }} as prospect_id,
     lead_id,
     contact_id,
     campaign_id,
