@@ -291,7 +291,7 @@ view: zd_tickets_analysis {
     description: "Email address of the user who opened the ticket"
     link: {
       label: "Explore user"
-      url: "/explore/machine_learning/zd_tickets_analysis?fields=zd_tickets_analysis.user_details*&f[zd_tickets_analysis.submitter_email]={{ value }}&sorts=zd_tickets_analysis.created_time"
+      url: "/explore/zendesk/tickets?fields=zd_tickets_analysis.user_details*&f[zd_tickets_analysis.submitter_email]={{ value }}&sorts=zd_tickets_analysis.created_time"
     }
   }
 

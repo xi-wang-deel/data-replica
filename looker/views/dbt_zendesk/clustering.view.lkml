@@ -20,6 +20,10 @@ view: clustering {
     type: string
     sql: ${TABLE}.cluster ;;
     description: "Cluster of the ticket for this period (hashed for uniqueness)"
+    link: {
+      label: "Explore cluster"
+      url: "/explore/zendesk/tickets?fields=clustering.cluster_details*&f[clustering.cluster]={{ value }}"
+    }
   }
 
   dimension_group: analysed_month {
@@ -55,5 +59,11 @@ view: clustering {
   measure: count {
     type: count
     drill_fields: []
+  }
+  
+  # Explore cluster's tickets (temp)
+  set: cluster_details {
+    fields: [tickets.id, tickets.last_chat_load_root_cause,
+             is_clustered, cluster, keywords.problem_statement]
   }
 }
