@@ -27,7 +27,7 @@ view: fact_treasury_missing_balances {
     sql: ${TABLE}."CURRENCY" ;;
   }
 
-  dimension_group: date {
+  dimension_group: delayed {
     type: time
     timeframes: [
       raw,
@@ -38,7 +38,7 @@ view: fact_treasury_missing_balances {
       quarter,
       year
     ]
-    sql: CAST(${TABLE}."DATE" AS TIMESTAMP_NTZ) ;;
+    sql: CAST(${TABLE}."DELAYED_DATE" AS TIMESTAMP_NTZ) ;;
   }
 
   dimension: financial_account_id {
