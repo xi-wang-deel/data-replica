@@ -17,9 +17,14 @@ view: attribution {
     sql: ${TABLE}."LEAD_SOURCE_DETAILS" ;;
   }
 
-  dimension: country_name {
+  dimension: prospect_country_name {
     type: string
-    sql: ${TABLE}."COUNTRY_NAME" ;;
+    sql: ${TABLE}."PROSPECT_COUNTRY_NAME" ;;
+  }
+
+  dimension: prospect_company_size {
+    type: string
+    sql: ${TABLE}."PROSPECT_COMPANY_SIZE" ;;
   }
 
   dimension: touchpoint_source {
@@ -71,7 +76,7 @@ view: attribution {
     type: yesno
     hidden: yes
     sql: date_part('day', CURRENT_TIMESTAMP) >= date_part('day', case when {% parameter date_approach %} = 'action' then CAST(${TABLE}."MARKETING_QUALIFIED_AT" AS TIMESTAMP_NTZ)
-                                                                      when {% parameter date_approach %} = 'funnel' then ${TABLE}."PROSPECT_CREATED_AT" end )  ;;
+                                                                      else ${TABLE}."PROSPECT_CREATED_AT" end )  ;;
   }
 
   dimension: mtd_swl_flag  {

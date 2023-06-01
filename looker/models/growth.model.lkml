@@ -19,11 +19,11 @@ explore: attribution {
     sql_on: ${attribution.surrogate_campaign_id} = ${utm_campaigns.surrogate_campaign_id} ;;
   }
 
-  join: prospect_country {
+  join: dim_country {
+    view_label: "Prospect Geo"
     type: left_outer
-    from:  dim_country
     relationship: many_to_one
-    sql_on: ${attribution.country_name} = ${prospect_country.country} ;;
+    sql_on: ${attribution.prospect_country_name} = ${dim_country.country} ;;
   }
 
   join: marketing_campaigns {
@@ -96,7 +96,6 @@ explore: outbound_leads {
 
 explore: salesforce_opportunities {
   label: "Salesforce Opportunities"
-  # hidden: yes
   join: revops_new_logo_targets {
     relationship: many_to_one
     sql_on: ${salesforce_opportunities.opportunity_created_month} = ${revops_new_logo_targets.target_month}
@@ -113,10 +112,18 @@ explore: salesforce_prospects {
     relationship: many_to_one
     sql_on: ${salesforce_prospects.opportunity_owner_country} = ${opportunity_owner_geo.alpha_2} ;;
   }
+
   join: sdr_owner_geo {
     from: dim_country
     relationship: many_to_one
     sql_on: ${salesforce_prospects.opportunity_owner_country} = ${opportunity_owner_geo.alpha_2} ;;
+  }
+
+  join: dim_country {
+    view_label: "Prospect Geo"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${salesforce_prospects.country_name} = ${dim_country.country} ;;
   }
 }
 
