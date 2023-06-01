@@ -212,6 +212,6 @@ view: deel_invoicing_invoice {
     label: "Count Distinct Recipients"
     type: count_distinct
     sql: ${recipient_name} ;;
-    drill_fields: [recipient_name, recipient_billing_address, recipient_tax_id, dim_organization.organization_id, dim_organization.company_name, dim_organization.created_at_date]
+    drill_fields: [invoice_id, issued_raw, issuer_name, sorted_auth_user.deel_profile_id, recipient_name, recipient_billing_address, recipient_tax_id, dim_organization.organization_id, dim_organization.company_name, dim_organization.created_at_date]
   }
 }
