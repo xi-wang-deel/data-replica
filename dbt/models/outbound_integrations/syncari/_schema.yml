@@ -103,9 +103,7 @@ exposures:
       - ref('fact_contracts_syncari')
       - ref('fact_organization_activity_syncari')
       - ref('fact_eor_contracts_syncari')
-      - ref('dim_country_syncari')
       - ref('fact_integration_survey_answers_syncari')
-      - ref('dim_profile_syncari')
       - ref('revops_monthly_product_metrics_syncari')
       - ref('dim_organization_syncari')
     owner:
