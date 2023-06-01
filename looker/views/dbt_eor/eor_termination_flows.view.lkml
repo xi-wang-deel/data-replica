@@ -885,7 +885,6 @@ view: eor_termination_flows {
   }
 
 
-
 # SLA flags
 
   dimension: is_termination_general_duration_sla_breached {

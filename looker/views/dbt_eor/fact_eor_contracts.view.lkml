@@ -166,7 +166,6 @@ view: fact_eor_contracts {
             ;;
   }
 
-
   #Maciej: Use termination date, if not available use SOW end date
   dimension_group: eor_anticipated_or_realized_end_date {
     type: time
@@ -178,8 +177,37 @@ view: fact_eor_contracts {
       quarter,
       year
     ]
-    sql: coalesce(iff(${employment_country} = 'CA', ${eor_termination_flows.notice_end_raw}, ${eor_termination_flows.end_date_raw}), ${end_raw}) ;;
+    sql: coalesce(${eor_termination_flows.end_date_raw}, ${end_raw}) ;;
   }
+
+  dimension_group: duration_from_start_to_end_date_or_now {
+    group_label: "Tenure"
+    type: duration
+    intervals: [day, week, month]
+    sql_start: ${actual_start_date}::timestamp ;;
+    sql_end: coalesce(${eor_anticipated_or_realized_end_date_date}::timestamp, current_timestamp()) ;;
+  }
+
+  dimension: tier_tenure {
+    group_label: "Tenure"
+    type: tier
+    tiers: [0,3,6,9,12,15,18]
+    style: integer
+    sql: ${months_duration_from_start_to_end_date_or_now} ;;
+  }
+
+  measure: avg_tenure {
+    group_label: "Tenure"
+    type: average
+    sql: ${months_duration_from_start_to_end_date_or_now} ;;
+  }
+
+  measure: median_tenure {
+    group_label: "Tenure"
+    type: number
+    sql: median(${months_duration_from_start_to_end_date_or_now}) ;;
+  }
+
   #Maciej
   dimension: dynamic_timeframe_eor_anticipated_or_realized_end_date {
     type: string
