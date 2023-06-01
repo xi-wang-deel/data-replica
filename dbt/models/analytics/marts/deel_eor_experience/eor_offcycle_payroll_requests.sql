@@ -63,7 +63,7 @@ final as (
             on eor.id = ec.eor_id
         left join request_closed_at as rc
             on rc.payroll_event_id = pe.payroll_event_id
-    where pe.payroll_event_id is not null
+    where oop.one_off_payment_id != '103'
 )
 
 select *
