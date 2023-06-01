@@ -171,10 +171,11 @@ view: eor_offcycle_payroll_requests {
 
   dimension: hours_open {
     type: number
+    value_format: "#.00"
     sql:
       case
         when ${payroll_event_state} != 'CLOSED' then timestampdiff(hour, ${submitted_raw}, CURRENT_TIMESTAMP() )
-        else ${request_sla_hours}
+        else ${hours_to_close}
       end;;
   }
 
@@ -183,10 +184,29 @@ view: eor_offcycle_payroll_requests {
     sql: case when ${payroll_event_state} != 'CLOSED' then ${request_sla_hours} - ${hours_open} else 0 end ;;
   }
 
+  dimension: odp_request_categories {
+    type: string
+    description: "Custom categories for ODP requests based on both status and payroll event state"
+    sql:
+      case
+        when ${status} = 'APPROVED' and ${payroll_event_id} is null then 'Pending'
+        when ${status} = 'APPROVED' and ${payroll_event_id} is not null and ${payroll_event_state} != 'CLOSED' then 'Processing'
+        when ${payroll_event_state} = 'CLOSED' then 'Closed'
+        else 'Other'
+      end;;
+  }
+
   ############## MEASURES ###################
 
   measure: count {
     type: count
+    drill_fields: [drill_set*]
+  }
+
+  measure: count_payroll_cycles {
+    type: count_distinct
+    description: "Distinct count of Offcycles defined by unique occurence of the payroll event id"
+    sql: ${payroll_event_id} ;;
     drill_fields: [drill_set*]
   }
 
@@ -243,11 +263,11 @@ view: eor_offcycle_payroll_requests {
     sql: sum(${has_met_pmt_buffer_sla} / ${count}) ;;
   }
 
-  measure: time_until_sla_breach {
-    type: number
-    description: "The percentage of one off payment requests that met the Payment Buffer SLA."
-    sql:  ;;
-}
+  measure: avg_hours_open {
+    type: average
+    description: "The average hours open for each request"
+    sql: ${hours_open} ;;
+  }
 
 ############## SETS ###################
 
