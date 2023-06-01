@@ -36,7 +36,7 @@ org_admins as (
         organization_id,
         listagg(distinct email, ', ') as organization_admin_emails
     from {{ ref('dim_organization_profiles') }}
-    where role = 'MANAGER'
+    where role = 'ORGANIZATION_ADMIN'
     group by 1
 ),
 
