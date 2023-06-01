@@ -154,7 +154,7 @@ When should this statement start
 Plain date of first pay
 {% enddocs %}
 
-{% docs deel_public__work_statements__completion_pay_plain_date %}
+{% docs deel_public__work_statements__completion_plain_date %}
 Plain date of contract completion
 {% enddocs %}
 

@@ -5,7 +5,7 @@ snapshots:
     description: |
       Data Owner: Isin Pesch, Contractor Data Team
 
-      DEV Owner: 
+      DEV Owner: Herman Havrysh, Contractor Team
 
       Snapshot of the work statements table to keep a record of the slowly changing variables in the table (e.g. status) 
 
@@ -96,7 +96,7 @@ snapshots:
 
       - name: paymentbeforeweekends
         description: |
-          {{ doc("deel_public__work_statements__paymentduedays") }}
+          {{ doc("deel_public__work_statements__paybeforeweekends") }}
 
       - name: firstpayment
         description: |
@@ -119,6 +119,10 @@ snapshots:
           {{ doc("deel_public__work_statements__contractorsignedat") }}
 
       - name: signed_at
+        description: |
+          {{ doc("deel_public__work_statements__signed_at") }}
+
+      - name: signedat
         description: |
           {{ doc("deel_public__work_statements__signed_at") }}
 
@@ -154,14 +158,6 @@ snapshots:
         description: |
           {{ doc("deel_public__work_statements__onlyclientreports") }}
 
-      - name: paybeforeweekends
-        description: |
-          {{ doc("deel_public__work_statements__paybeforeweekends") }}
-
-      - name: signedat
-        description: |
-          {{ doc("deel_public__work_statements__signedat") }}
-
       - name: amended_fields
         description: |
           {{ doc("deel_public__work_statements__amended_fields") }}
@@ -172,11 +168,7 @@ snapshots:
 
       - name: first_pay_plain_date
         description: |
-          {{ doc("deel_public__work_statements__effective_plain_date") }}
-
-      - name: completion_pay_plain_date
-        description: |
-          {{ doc("deel_public__work_statements__completion_pay_plain_date") }}
+          {{ doc("deel_public__work_statements__first_pay_plain_date") }}
 
       - name: last_edited_by_profile_id
         description: |
@@ -193,10 +185,6 @@ snapshots:
       - name: attachment_updated_at
         description: |
           {{ doc("deel_public__work_statements__attachment_updated_at") }}
-
-      - name: completion_pay_plain_date
-        description: |
-          {{ doc("deel_public__work_statements__completion_pay_plain_date") }}
 
       - name: sign_status
         description: |
