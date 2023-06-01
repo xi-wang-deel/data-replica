@@ -1,0 +1,13 @@
+version: 2
+
+models:
+
+  - name: int_jira_issues
+    description: ""
+
+    columns:
+      - name: issue_id
+        description: ""
+        tests:
+          - unique
+          - not_null

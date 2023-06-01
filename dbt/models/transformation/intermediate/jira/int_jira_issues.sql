@@ -1643,11 +1643,14 @@ labels_array as (
 breach_tags_inserted_at as (
     select
         multi2.issue_id,
-        iff(multi2.value = 'TPT_Breached', time, null) as tpt_breached_at,
-        iff(multi2.value = 'Pending_Requestor_Breached', time, null) as pending_requestor_breached_at
+        max(iff(multi2.value = 'TPT_Breached', time, null)) as tpt_breached_at,
+        max(iff(multi2.value = 'Pending_Requestor_Breached', time, null)) as pending_requestor_breached_at
     from active_issue_multiselect_history as multi2
-    where multi2.field_id = 'labels'
-    and multi2.value in ('TPT_Breached', 'Pending_Requestor_Breached')
+    where
+        multi2.field_id = 'labels'
+        and multi2.value in ('TPT_Breached', 'Pending_Requestor_Breached')
+    group by 1
+
 ),
 
 product_line_assignment as (
