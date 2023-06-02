@@ -21,7 +21,11 @@ class VitallyOpperator(BaseOperator):
         [
             self._fetch_records(endpoint)
             # for endpoint in ["conversations", "tasks", "accounts", "notes", "users"]
-            for endpoint in ["conversations", "tasks", "accounts", "notes"]
+            for endpoint in [
+                "conversations",
+                "tasks",
+                "accounts",
+            ]  # , "notes"] #  TODO: re-enable notes once Vitally support fixes the issue on their end.
         ]
 
         [
