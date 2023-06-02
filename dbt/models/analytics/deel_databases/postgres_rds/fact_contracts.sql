@@ -370,7 +370,7 @@ from
         on smj.seniority_level = cs.seniority_id
         and smj.country = cs.country
         and date(cs.created_at) >= '2021-11-29'
-    left join {{ active_snapshot('work_statements_snapshot') }} as ws
+    left join {{ ref('stg_deel_public__work_statements') }} as ws
         on ws.contract_id = cs.contract_id
         and ws.status = 'active'
     left join conversion fxcs
@@ -393,7 +393,7 @@ from
     left join start_date_buffer sdb
         on sdb.country_code = cs.country
         and cs.contract_type in ('eor', 'employee')
-    left join {{ active_snapshot('work_statements_snapshot') }} as ws_pending
+    left join {{ ref('stg_deel_public__work_statements') }} as ws_pending
         on ws_pending.contract_id = cs.contract_id
         and ws_pending.status = 'pending'
         --and ws_pending.client_signature is null

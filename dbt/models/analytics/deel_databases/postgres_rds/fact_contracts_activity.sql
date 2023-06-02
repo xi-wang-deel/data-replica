@@ -71,7 +71,7 @@ contract_salaries as (
         {{ ref('fact_contracts') }} c
         left join {{ ref('base_eor_contracts') }} ec
             on c.contract_id = ec.contract_id
-        left join {{ active_snapshot('work_statements_snapshot') }} as ws
+        left join {{ ref('stg_deel_public__work_statements') }} as ws
             on ws.contract_id = c.contract_id
             and ws.status = 'active'
         left join conversion fxcs

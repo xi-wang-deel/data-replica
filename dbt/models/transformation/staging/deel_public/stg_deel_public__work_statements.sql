@@ -90,5 +90,5 @@ select
         amended_fields
 
 from {{ source('deel_public', 'workstatements') }}
-
+where deletedat is null and not _fivetran_deleted
 

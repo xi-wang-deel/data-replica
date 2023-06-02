@@ -30,7 +30,7 @@ work_statement_ct as (
     select
         ws.contract_id,
         count(*) as ct_ws
-    from {{ ref('fact_work_statements') }} as ws
+    from {{ ref('int_work_statements') }} as ws
     group by 1
 ),
 
