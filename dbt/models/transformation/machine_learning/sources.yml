@@ -1,0 +1,8 @@
+version: 2
+
+sources:
+  - name: machine_learning
+    database: ANALYTICS
+    schema: DBT_MACHINE_LEARNING
+    tables:
+      - name: fincrime_duplicate_profiles
