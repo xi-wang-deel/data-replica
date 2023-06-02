@@ -1471,9 +1471,9 @@ measure: count_qualified_leads {
                 then 'Outside SLA'
           when  (${issue_project_key} = 'CD' AND ${priority} = 'Low' AND ${issue_category} <> 'Mass Update' AND ${days_time_since_created} > 7)
                 then 'Outside SLA'
-          when  (${issue_project_key} in ('OSHD', 'COHD') AND ${jira_slas.is_sla_breached} = 'Yes' AND ${jira_slas.sla_name} in ('Time to resolution','Time to Resolution - Ticket re-opened - SLA restarted'))
+          when  (${issue_project_key} in ('OSHD', 'COHD', 'CXAA') AND ${jira_slas.is_sla_breached} = 'Yes' AND ${jira_slas.sla_name} in ('Time to resolution','Time to Resolution - Ticket re-opened - SLA restarted'))
                 then 'Outside SLA'
-          when  (${issue_project_key} in ('OSHD', 'COHD') AND ${jira_slas.is_sla_breached} = 'No' AND ${jira_slas.sla_name} in ('Time to resolution','Time to Resolution - Ticket re-opened - SLA restarted'))
+          when  (${issue_project_key} in ('OSHD', 'COHD', 'CXAA') AND ${jira_slas.is_sla_breached} = 'No' AND ${jira_slas.sla_name} in ('Time to resolution','Time to Resolution - Ticket re-opened - SLA restarted'))
                 then 'Inside SLA'
           --else 'Inside SLA'
           end;;
@@ -1494,9 +1494,9 @@ measure: count_qualified_leads {
                 then 'Outside SLA'
           when  (${issue_project_key} = 'CD' AND ${priority} = 'Low' AND ${issue_category} <> 'Mass Update' AND ${days_time_since_created} > 7)
                 then 'Outside SLA'
-          when  (${issue_project_key} in ('OSHD', 'COHD') AND ${jira_slas.is_sla_breached} = 'Yes' AND ${jira_slas.sla_name} in ('Time to first response','Time to response - Ticket re-opened - SLA restarted'))
+          when  (${issue_project_key} in ('OSHD', 'COHD', 'CXAA') AND ${jira_slas.is_sla_breached} = 'Yes' AND ${jira_slas.sla_name} in ('Time to first response','Time to response - Ticket re-opened - SLA restarted'))
                 then 'Outside SLA'
-          when  (${issue_project_key} in ('OSHD', 'COHD') AND ${jira_slas.is_sla_breached} = 'No' AND ${jira_slas.sla_name} in ('Time to first response','Time to response - Ticket re-opened - SLA restarted'))
+          when  (${issue_project_key} in ('OSHD', 'COHD', 'CXAA') AND ${jira_slas.is_sla_breached} = 'No' AND ${jira_slas.sla_name} in ('Time to first response','Time to response - Ticket re-opened - SLA restarted'))
                 then 'Inside SLA'
           --else 'Inside SLA'
           end;;
