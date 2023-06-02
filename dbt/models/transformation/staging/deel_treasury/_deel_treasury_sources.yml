@@ -18,3 +18,4 @@ sources:
       - name: reconciliations
       - name: tags
       - name: users
+      - name: financial_account_balances_transactions_diffs

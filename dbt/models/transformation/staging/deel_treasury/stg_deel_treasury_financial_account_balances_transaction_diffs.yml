@@ -1,0 +1,39 @@
+version: 2
+
+models:
+
+  - name: stg_deel_treasury_financial_account_balances_transactions_diffs
+    description: |
+      Data Owner: Aaron Hockey, Connectivity, Finance and Payments
+      Slack Channel ID: C058D578R51
+      DEV Owner: Felix Weizman
+      This model stores all records of raw.deel_treasury.financial_account_balances_transactions_diffs. Only light transformations are performed here such as aliasing.
+    columns:
+      - name: transaction_diff_id
+        description: |
+          {{ doc("deel_treasury_financial_account_balances_transactions_diffs__id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: financial_account_id
+        description: |
+          {{ doc("deel_treasury_financial_account_balances_transaction_diffs__financial_account_id") }}
+      - name: transactions_sum
+        description: |
+          {{ doc("deel_treasury_financial_account_balances_transaction_diffs__transactions_sum") }}
+      - name: balance_diff
+        description: |
+          {{ doc("deel_treasury_financial_account_balances_transaction_diffs__balance_diff") }}
+      - name: calculation_day
+        description: |
+          {{ doc("deel_treasury_financial_account_balances_transaction_diffs__calculation_day") }}
+      - name: created_at
+        description: |
+          {{ doc("deel_treasury_financial_account_balances_transaction_diffs__created_at") }}
+      - name: _fivetran_deleted
+        description: |
+          {{ doc("deel_treasury_financial_account_balances_transaction_diffs__fivetran_deleted") }}
+      - name: _fivetran_synced
+        description: |
+          {{ doc("deel_treasury_financial_account_balances_transaction_diffs__fivetran_synced") }}
