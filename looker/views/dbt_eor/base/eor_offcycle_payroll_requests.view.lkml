@@ -189,8 +189,8 @@ view: eor_offcycle_payroll_requests {
     description: "Custom categories for ODP requests based on both status and payroll event state"
     sql:
       case
-        when ${status} = 'APPROVED' and ${payroll_event_id} is null then 'Pending'
-        when ${status} = 'APPROVED' and ${payroll_event_id} is not null and ${payroll_event_state} != 'CLOSED' then 'Processing'
+        when ${status} not in ('APPROVED', 'REJECTED') and ${payroll_event_state} != 'CLOSED' then 'Pending'
+        when ${status} = 'APPROVED' and ${payroll_event_id} is not null and ${payroll_event_state} != 'CLOSED' then 'Deel Processing'
         when ${payroll_event_state} = 'CLOSED' then 'Closed'
         else 'Other'
       end;;
