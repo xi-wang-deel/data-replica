@@ -104,6 +104,14 @@ explore:  deel_mobility_work_authorization_verifications {
     sql_on: ${dim_organization.id} = ${deel_mobility_work_authorization_verifications.organization_id} ;;
   }
 
+  join: agent_profile {
+    from: dim_profile
+    view_label: "Agent Profile"
+    type: left_outer
+    relationship: many_to_many
+    sql_on: ${dim_profile.profile_id} = ${deel_mobility_work_authorization_verifications.agent_profile_id} ;;
+  }
+
   join: dim_profile {
     from: dim_profile
     view_label: "Applicant Profile"
@@ -176,6 +184,14 @@ explore:  deel_mobility_visa_immigration_assessments {
     type: left_outer
     relationship: many_to_many
     sql_on: ${dim_profile.profile_id} =${deel_mobility_visa_immigration_assessments.applicant_profile_id} ;;
+  }
+
+  join: agent_profile {
+    from: dim_profile
+    view_label: "Agent Profile"
+    type: left_outer
+    relationship: many_to_many
+    sql_on: ${dim_profile.profile_id} = ${deel_mobility_visa_immigration_assessments.agent_profile_id} ;;
   }
 
   join: dim_organization {
