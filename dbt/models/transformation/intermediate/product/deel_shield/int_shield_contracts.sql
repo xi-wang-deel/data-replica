@@ -9,29 +9,36 @@
   )
 }}
 
-with sheild_contracts as (
+with shield_contracts as (
     select *
     from {{ ref('stg_deel_public__shield_contracts') }}
 ),
 
-
 latest_amendment as (
     select
-        ws.contract_id,
-        ws.contractor_signature as latest_contractor_signature,
-        ws.contractor_signed_at as latest_contractor_signed_at,
-        ws.client_signature as latest_deel_signature,
-        ws.client_signed_at as latest_deel_signed_at
-    from {{ ref('fact_work_statements') }} as ws
+        contract_id,
+        contractor_signature as latest_contractor_signature,
+        contractor_signed_at as latest_contractor_signed_at,
+        client_signature as latest_deel_signature,
+        client_signed_at as latest_deel_signed_at
+    from {{ ref('int_work_statements') }}
     qualify row_number() over(partition by contract_id order by created_at desc) = 1
 ),
 
 work_statement_ct as (
     select
-        ws.contract_id,
+        contract_id,
         count(*) as ct_ws
-    from {{ ref('int_work_statements') }} as ws
+    from {{ ref('int_work_statements') }}
     group by 1
+),
+
+start_end_dates as (
+    select
+        contract_id,
+        greatest(contractor_signed_at, client_signed_at) as activated_at,
+        completed_at as ended_at
+    from {{ ref('stg_public__contract') }}
 ),
 
 final as (
@@ -50,12 +57,16 @@ final as (
         wsc.ct_ws as ct_work_statements,
         s.updated_at,
         s.created_at,
-        s.deleted_at
-    from sheild_contracts as s
+        s.deleted_at,
+        se.activated_at,
+        se.ended_at
+    from shield_contracts as s
         left join latest_amendment as la
             on s.contract_id = la.contract_id
         left join work_statement_ct as wsc
             on s.contract_id = wsc.contract_id
+        left join start_end_dates as se
+            on s.contract_id = se.contract_id
 )
 
 select *

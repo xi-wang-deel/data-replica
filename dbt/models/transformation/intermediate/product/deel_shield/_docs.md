@@ -22,6 +22,15 @@ Count of hours between deel's signature and latest between client or the contrac
 Number of work statements per contract. If greater than 1, the contract has been amended.
 {% enddocs %}
 
+{% docs int_shield_contracts__activated_at %}
+Latest timestamp between contractor or client signed at.
+{% enddocs %}
+
+{% docs int_shield_contracts__ended_at %}
+Completion date of the contract.
+{% enddocs %}
+
+
 
 
 

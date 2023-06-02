@@ -72,6 +72,14 @@ models:
       - name: ct_work_statements
         description: |
           {{ doc("int_shield_contracts__ct_work_statements") }}
+
+      - name: activated_at
+        description: |
+          {{ doc("int_shield_contracts__activated_at") }}
+
+      - name: ended_at
+        description: |
+          {{ doc("int_shield_contracts__ended_at") }}
           
 
   - name: shield_msas

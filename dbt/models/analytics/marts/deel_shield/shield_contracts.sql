@@ -34,7 +34,9 @@ select
     latest_client_signed_at,
     updated_at,
     created_at,
-    deleted_at
+    deleted_at,
+    activated_at,
+    ended_at
 
     -- Semi-structured data
 
