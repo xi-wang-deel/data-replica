@@ -598,7 +598,7 @@ select
                            'eor__managing_existing_contract__payroll__invoices',
                            'eor__managing_existing_contract__eor_invoices__salary_calculation__general_calculation_dispute',
                            'eor__managing_existing_contract__eor_invoices__payroll_calculation_clarification',
-                           'eor__managing_existing_contract__eor_invoices__deposit') or t.custom_domain = 'payroll_invoices_domain' then 'Payroll Invoices' --#11 in Root Cause Revamp List
+                           'eor__managing_existing_contract__eor_invoices__deposit', 'eor_managing_existing_contract_eor_invoices') or t.custom_domain = 'payroll_invoices_domain' then 'Payroll Invoices' --#11 in Root Cause Revamp List
         when tfh.value in ('account__client_setup__changing_personal/company_details',
                            'account__client_setup__setting_permissions_for_team_members',
                            'account__client_setup__setting_up_teams') or t.custom_domain = 'organization_management_domain' then 'Organization Management' --#3 in Root Cause Revamp List

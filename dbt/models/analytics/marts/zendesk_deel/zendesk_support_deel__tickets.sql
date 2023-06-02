@@ -352,7 +352,7 @@ select
         then true
     end as original_ticket_was_incorrectly_escalated,
     iff(ame.count_agent_work_time_breach > 0, true, false) as is_resolution_sla_breached,
-    iff(ame.count_requester_wait_time > 0, true, false) as is_requester_wait_time_sla_breached,
+    iff(ame.count_requester_wait_time_breach > 0, true, false) as is_requester_wait_time_sla_breached,
     iff(ame.count_first_reply_time_breach > 0, true, false) as is_first_reply_sla_breached,
     iff(ame.count_next_reply_time_breach > 0, true, false) as is_next_reply_sla_breached,
 
