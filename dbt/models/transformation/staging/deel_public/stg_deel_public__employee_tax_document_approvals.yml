@@ -1,0 +1,33 @@
+version: 2
+
+models:
+
+  - name: stg_deel_public__employee_tax_document_approvals
+    description: |
+      Data Owner: Elijah Evans, Platform Team
+      Slack Channel ID: C053J8H89K2
+
+      DEV Owner: TBD
+
+      This model is for storing tx document approval information from deel.public.
+
+    columns:
+      - name: employee_tax_document_approval_id
+        description: |
+          {{ doc("deel_public__employee_tax_document_approvals__employee_tax_document_approval_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: user_id
+        description: |
+          {{ doc("deel_public__employee_tax_document_approvals__user_id") }}
+
+      - name: employee_tax_document_id
+        description: |
+          {{ doc("deel_public__employee_tax_document_approvals__employee_tax_document_id") }}
+
+      - name: approved_at
+        description: |
+          {{ doc("deel_public__employee_tax_document_approvals__approved_at") }}
+

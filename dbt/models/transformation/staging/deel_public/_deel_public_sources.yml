@@ -33,6 +33,9 @@ sources:
       - name: eor_time_offs
       - name: employee_document_data
       - name: employee_onboarding_steps
+      - name: employee_tax_documents
+      - name: employee_tax_document_approvals
+      - name: employee_tax_document_packages
       - name: employeebankinfo
       - name: equities
       - name: guarantees

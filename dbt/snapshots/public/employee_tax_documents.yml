@@ -1,0 +1,12 @@
+version: 2
+
+snapshots:
+  - name: deel_public__employee_tax_documents_snapshot
+    description: Employee tax document table snapshot
+
+    columns:
+      - name: id
+        description: The id of each row
+        tests:
+          - unique:
+              where: "dbt_valid_to is null"

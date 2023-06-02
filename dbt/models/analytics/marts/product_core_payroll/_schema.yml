@@ -1,6 +1,6 @@
 version: 2
 
-snapshots:
+models:
   - name: data_changes_management_logs
     description: |
       Data Owner: Yujun Liu
@@ -52,3 +52,19 @@ snapshots:
       - name: data_point_name
         description: |
           {{ doc("stg_deel_payroll_change_logs_data_points__data_point_name") }}
+
+  - name: employee_tax_documents
+    description: |
+      Data Owner: Yujun Liu
+
+      DEV Owner: Core Payroll
+
+      This model is for surfacing the Employee Tax Document data in the Analytics database.
+
+    columns:
+      - name: employee_tax_document_id
+        description: |
+          {{ doc("deel_public__employee_tax_documents__employee_tax_document_id") }}
+        tests:
+          - unique
+          - not_null

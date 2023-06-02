@@ -1,0 +1,68 @@
+version: 2
+
+models:
+
+  - name: stg_deel_public__employee_tax_documents
+    description: |
+      Data Owner: Elijah Evans, Platform Team
+      Slack Channel ID: C053J8H89K2
+
+      DEV Owner: TBD
+
+      This model is for storing tax document information from deel.public.
+
+    columns:
+      - name: employee_tax_document_id
+        description: |
+          {{ doc("deel_public__employee_tax_documents__employee_tax_document_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: eor_contract_id
+        description: |
+          {{ doc("deel_public__employee_tax_documents__eor_contract_id") }}
+
+      - name: tax_document_package_id
+        description: |
+          {{ doc("deel_public__employee_tax_documents__tax_document_package_id") }}
+
+      - name: rejected_by_id
+        description: |
+          {{ doc("deel_public__employee_tax_documents__rejected_by_id") }}
+
+      - name: uploader_id
+        description: |
+          {{ doc("deel_public__employee_tax_documents__uploader_id") }}
+
+      - name: gp_contract_id
+        description: |
+          {{ doc("deel_public__employee_tax_documents__gp_contract_id") }}
+
+      - name: published_by
+        description: |
+          {{ doc("deel_public__employee_tax_documents__published_by") }}
+
+      - name: status
+        description: |
+          {{ doc("deel_public__employee_tax_documents__status") }}
+
+      - name: file
+        description: |
+          {{ doc("deel_public__employee_tax_documents__file") }}
+
+      - name: published_at
+        description: |
+          {{ doc("deel_public__employee_tax_documents__published_at") }}
+
+      - name: rejected_at
+        description: |
+          {{ doc("deel_public__employee_tax_documents__rejected_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_public__employee_tax_documents__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_public__employee_tax_documents__updated_at") }}
