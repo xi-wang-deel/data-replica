@@ -1,3 +1,5 @@
+-- fact_eor_contract_benefits.sql
+
 {{ config(
     materialized = "table",
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
@@ -31,4 +33,4 @@ select
     created_at,
     updated_at
 from
-    {{ active_snapshot('eor_contract_benefits_snapshot') }}
+    {{ ref('stg_deel_public__eor_contract_benefits') }}
