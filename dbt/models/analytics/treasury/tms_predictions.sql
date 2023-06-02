@@ -48,7 +48,10 @@ dim_date as (
 -- Contracts
 
 eor_contract_benefits as (
-    select ecb.*
+    select 
+        ecb.eor_contract_id,
+        sum(ecb.final_client_contribution) as final_client_contribution,
+        sum(ecb.final_employee_contribution) as final_employee_contribution
     from 
         {{ ref('fact_eor_contract_benefits') }} ecb
         left join {{ ref('dim_provider_plans') }} pp
@@ -58,6 +61,7 @@ eor_contract_benefits as (
         left join {{ ref('dim_benefits') }} ben
             on bp.benefit_id = ben.benefit_id
     where ben.benefit_id = 1  -- 1 is healthcare, 2 is pension
+    group by 1
 ),
 
 contracts as (
