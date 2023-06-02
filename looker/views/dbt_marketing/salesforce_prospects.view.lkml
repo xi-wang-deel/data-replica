@@ -6,13 +6,13 @@ view: salesforce_prospects {
   dimension: company {
     group_label: "Company Details"
     type: string
-    sql: ${TABLE}."COMPANY" ;;
+    sql: ${TABLE}."PROSPECT_COMPANY" ;;
   }
 
   dimension: company_size {
     group_label: "Company Details"
     type: string
-    sql: ${TABLE}."COMPANY_SIZE" ;;
+    sql: ${TABLE}."PROSPECT_COMPANY_SIZE" ;;
   }
 
   dimension: contact_id {
@@ -37,7 +37,7 @@ view: salesforce_prospects {
 
   dimension: country_name {
     type: string
-    sql: ${TABLE}."COUNTRY_NAME" ;;
+    sql: ${TABLE}."PROSPECT_COUNTRY_NAME" ;;
   }
 
   # dimension: email {
