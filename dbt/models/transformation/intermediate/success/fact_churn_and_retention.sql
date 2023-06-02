@@ -66,6 +66,15 @@ nda_activity as (
     where is_month_last_day_or_now = true
     group by 1,2
 ),
+
+shield_activity as (
+    select
+        date_trunc('month', date) as activity_month,
+        organization_id
+    from {{ ref('int_shield_activity') }}
+    where is_month_last_day_or_now = true
+    group by 1,2
+),
 -------------
 
 onboarding_assignments as ( -- Todo: remove this section once the sf historical assignment is built
@@ -125,6 +134,7 @@ final as (
         wa.organization_id is not null as is_org_wework,
         ha.organization_id is not null as is_org_hofy,
         na.organization_id is not null as is_org_nda,
+        sa.organization_id is not null as is_org_shield,
         oa.onboarding_assignment_id is not null as has_onboarding_assignment,
         cc.org_first_month,
         cc.is_org_first_month,
@@ -187,6 +197,9 @@ final as (
         left join nda_activity as na
             on cc.organization_id = na.organization_id
             and cc.analysed_month = na.activity_month
+        left join shield_activity as sa
+            on cc.organization_id = sa.organization_id
+            and cc.analysed_month = sa.activity_month
         left join onboarding_assignments as oa
             on oa.organization_id = cc.organization_id
         left join stg_deel_public_eor__eor_contracts as ec

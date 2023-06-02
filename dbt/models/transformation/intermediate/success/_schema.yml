@@ -346,6 +346,10 @@ models:
         description: |
           {{ doc("fact_churn_and_retention__is_org_nda") }}
 
+      - name: is_org_shield
+        description: |
+          {{ doc("fact_churn_and_retention__is_org_shield") }}
+
       - name: is_org_churn_final
         description: |
           {{ doc("int_churn_and_retention__is_org_churn_final") }}
