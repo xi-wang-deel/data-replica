@@ -59,7 +59,7 @@ final as (
         wav.id,
         pa.profile_id as applicant_profile_id,
         c.organization_id,
-        a.profile_id as agent_profile_id,
+        ag.profile_id as agent_profile_id,
         ee.profile_id as employee_experience_profile_id,
         csm.profile_id as customer_success_profile_id,
         pa.full_name as applicant_full_name,
@@ -93,6 +93,8 @@ final as (
             on c.company_id = wav.company_id
         left join {{ ref("stg_deel_mobility__agents") }} as a
             on a.agent_id = wav.agent_id
+        left join {{ ref('stg_deel_mobility__profiles') }} as ag
+            on ag.id = a.profile_id
         left join {{ ref("stg_deel_mobility__profiles") }} as pa
             on pa.id = ap.profile_id
         left join {{ ref("stg_deel_mobility__profiles") }} as csm
