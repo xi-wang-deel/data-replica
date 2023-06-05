@@ -141,6 +141,13 @@ view: dim_user {
     ]
     sql: CAST(${TABLE}."VERIFIED_AT" AS TIMESTAMP_NTZ) ;;
   }
+  
+    dimension: first_deployment_users_filter {
+    type: string
+    label: "Is users part of first MFA deployment - 1%"
+    sql: case when right(${user_id},2) = '00' then true else false end ;;
+    drill_fields: []
+  }
 
 
   ##### MEASURES #####
@@ -178,4 +185,43 @@ view: dim_user {
     drill_fields: []
   }
 
+  measure: users_which_disabled_mfa {
+    type: count_distinct
+    filters: [totp_used_and_then_disabled: "True"]
+    sql: ${user_id} ;;
+    drill_fields: []
+  }
+  
+  measure: users_which_disabled_mfa_ratio {
+    type: number
+    label: "Users which disabled MFA over Total MFA users - ratio"
+    value_format: "0.0%"
+    sql: ${users_which_disabled_mfa} / ${total_users_which_used_MFA} ;;
+    drill_fields: []
+  }
+  
+  measure: fallback_users {
+    type: count_distinct
+    filters: [can_fallback_to_email_otp: "True", totp_secret: "-NULL"]
+    sql: ${user_id}  ;;
+    drill_fields: []
+  }
+  
+  measure: fallback_users_out_of_total_users {
+    type: number
+    label: "Fallback Users out of Tltal Users"
+    value_format: "0.0%"
+    sql: ${fallback_users} / ${count} ;;
+    drill_fields: []
+  }
+  
+  dimension: first_deployment_users_filter {
+    type: string
+    label: "Is users part of first MFA deployment - 1%"
+    sql: case when right(${user_id},2) = '00' then true else false end ;;
+    drill_fields: []
+  }
+  
+
 }
+
