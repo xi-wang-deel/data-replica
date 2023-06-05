@@ -1,10 +1,34 @@
+--fact_wework_accesses.sql
+
 {{ config(
     materialized = "table",
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = "postgres_rds",
-    tags = ["hourly", "transform"]
+    tags = ["hourly"]
 ) }}
 
-select *
+select
+     -- IDs
+    wework_id,
+    jira_ticket_id,
+    contract_id,
+
+    -- Strings
+    status,
+    jira_ticket_key,
+    jira_ticket_type,
+
+    -- Numerics
+
+    -- Booleans
+
+    -- Timestamps
+    created_at,
+    updated_at,
+    cancelled_at,
+    cancellation_scheduled_at,
+    activated_at
+
+    -- Semi-structured data
 from
-    {{ active_snapshot('wework_access_snapshot') }}
+    {{ ref('stg_deel_public__wework_access') }}

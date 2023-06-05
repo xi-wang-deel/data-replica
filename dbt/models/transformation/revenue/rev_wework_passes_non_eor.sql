@@ -38,7 +38,7 @@ wework_fees_non_eor as (
         inv.currency_rates['risk']::numeric(38,8) as fx_risk,
         rate * (1 + coalesce(fx_risks, fx_risk, 0)) as _fx_rate
     from
-           {{ date_snapshot('wework_access_snapshot' ,'id') }} ww
+           {{ ref('stg_deel_public__wework_access') }} ww
 
             join {{ date_snapshot('contract_snapshot', 'contract_id') }} c
                 on ww.contract_id = c.contract_id
@@ -46,7 +46,7 @@ wework_fees_non_eor as (
                 and c.contract_id != 530584
 
             join {{ ref('stg_deel_public__service_reports') }} sr
-                on ww.id = sr.wework_access_id
+                on ww.wework_id = sr.wework_access_id
                 -- filtering for wework
                 and sr.type = 'wework_access'
                 and sr.status = 'paid'

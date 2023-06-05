@@ -1,3 +1,4 @@
+--int_wework_access.sql
 {{ config(
     materialized = 'table',
     unique_key = 'unique_key',
@@ -23,12 +24,12 @@ with date_base as (
 wework_accesses as (
 
     select
-        id as wework_id,
+        wework_id,
         activated_at,
         cancelled_at,
         contract_id,
         created_at
-    from {{ active_snapshot('wework_access_snapshot') }}
+    from {{ ref('stg_deel_public__wework_access') }}
 
 ),
 

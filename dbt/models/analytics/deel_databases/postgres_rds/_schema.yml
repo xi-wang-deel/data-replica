@@ -1652,69 +1652,53 @@ models:
       - name: screening_date_category
         description: "Column for back-office cleanliness dashboard"
 
-  - name: fact_wework_activity
-    description:  |
-      Data Owner: Niccolo Massei, Contracts Team
-      WeWork activity table. Each row is: day + id of the WeWork access that was active on that day
+  - name: fact_wework_accesses
+    description: |
+      Data Owner: Isin Pesch, Contractor Data Team
+
+      DEV Owner: Egor Yatsuk, Extra Team
+
+      Final model for storing WeWork access requests.
     columns:
-      - name: unique_key
-        description: "Primary key"
+      - name: wework_id
+        description: |
+          {{ doc("deel_public_wework_access__wework_id") }}
         tests:
           - unique
           - not_null
 
-      - name: date
-        description: "Any day from 2018 until current date"
+      - name: status
+        description: |
+          {{ doc("deel_public_wework_access__status") }}
 
-      - name: is_month_last_day_or_now
-        description: "Whether the date is the last day of the given month or the current date"
+      - name: jira_ticket_key
+        description: |
+          {{ doc("deel_public_wework_access__jira_ticket_key") }}
 
-      - name: id
-        description: "ID of the WeWork access"
+      - name: jira_ticket_type
+        description: |
+          {{ doc("deel_public_wework_access__jira_ticket_type") }}
 
       - name: activated_at
-        description: "Date when the WeWork access was activated"
+        description: |
+          {{ doc("deel_public_wework_access__activated_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_public_wework_access__updated_at") }}
 
       - name: cancelled_at
-        description: "Date when the WeWork access was cancelled"
+        description: |
+          {{ doc("deel_public_wework_access__cancelled_at") }}
+
+      - name: cancellation_scheduled_at
+        description: |
+          {{ doc("deel_public_wework_access__cancellation_scheduled_at") }}
 
       - name: contract_id
-        description: "ID of the contract connected to the WeWork access"
+        description: |
+          {{ doc("deel_public_wework_access__contract_id") }}
 
       - name: created_at
-        description: "Date when the WeWork access was created"
-
-  - name: fact_hofy_activity
-    description: |
-      Data Owner: Niccolo Massei, Contracts Team
-      Hofy activity table. Each row is: day + id of the Hofy equipment that was active on that day
-    columns:
-      - name: unique_key
-        description: "Primary key"
-        tests:
-          - unique
-          - not_null
-
-      - name: date
-        description: "Any day from 2018 until current date"
-
-      - name: is_month_last_day_or_now
-        description: "Whether the date is the last day of the given month or the current date"
-
-      - name: hofy_equipment_id
-        description: "ID of the Hofy equipment"
-
-      - name: delivered_at
-        description: "Date when the Hofy equipment was delivered"
-
-      - name: collection_requested_at
-        description: "Date when the request to collect the Hofy equipment was requested"
-
-      - name: contract_id
-        description: "ID of the contract connected to the Hofy equipment"
-
-      - name: created_at
-        description: "Date when the Hofy equipment record was created"
-
-      - name: monthly_invoicing_start_date
-        description: "Date when the monthly invoicing for the Hofy equipment was started"
+        description: |
+          {{ doc("deel_public_wework_access__created_at") }}

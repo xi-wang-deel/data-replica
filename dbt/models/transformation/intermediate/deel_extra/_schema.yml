@@ -25,19 +25,24 @@ models:
           {{ doc("int_nda_activity__is_month_last_day_or_now") }}
 
       - name: wework_id
-        description: "ID of the WeWork access"
+        description: |
+          {{ doc("deel_public_wework_access__wework_id") }}
 
       - name: activated_at
-        description: "Date when the WeWork access was activated"
+        description: |
+          {{ doc("deel_public_wework_access__activated_at") }}
 
       - name: cancelled_at
-        description: "Date when the WeWork access was cancelled"
+        description: |
+          {{ doc("deel_public_wework_access__cancelled_at") }}
 
       - name: contract_id
-        description: "ID of the contract connected to the WeWork access"
+        description: |
+          {{ doc("deel_public_wework_access__contract_id") }}
 
       - name: created_at
-        description: "Date when the WeWork access was created"
+        description: |
+          {{ doc("deel_public_wework_access__created_at") }}
 
       - name: organization_id
         description: |
