@@ -100,7 +100,7 @@ explore:  deel_mobility_work_authorization_verifications {
   join: dim_organization {
     from: dim_organization
     type: left_outer
-    relationship: many_to_many
+    relationship: many_to_one
     sql_on: ${dim_organization.id} = ${deel_mobility_work_authorization_verifications.organization_id} ;;
   }
 
@@ -108,15 +108,15 @@ explore:  deel_mobility_work_authorization_verifications {
     from: dim_profile
     view_label: "Agent Profile"
     type: left_outer
-    relationship: many_to_many
-    sql_on: ${dim_profile.profile_id} = ${deel_mobility_work_authorization_verifications.agent_profile_id} ;;
+    relationship: many_to_one
+    sql_on: ${agent_profile.profile_id} = ${deel_mobility_work_authorization_verifications.agent_profile_id} ;;
   }
 
   join: dim_profile {
     from: dim_profile
     view_label: "Applicant Profile"
     type: left_outer
-    relationship: many_to_many
+    relationship: many_to_one
     sql_on: ${dim_profile.profile_id} = ${deel_mobility_work_authorization_verifications.applicant_profile_id} ;;
   }
 
@@ -124,16 +124,16 @@ explore:  deel_mobility_work_authorization_verifications {
     from: dim_profile
     view_label: "CSM Profile"
     type: left_outer
-    relationship: many_to_many
-    sql_on: ${dim_profile.profile_id} = ${deel_mobility_work_authorization_verifications.customer_success_profile_id} ;;
+    relationship: many_to_one
+    sql_on: ${csm_profile.profile_id} = ${deel_mobility_work_authorization_verifications.customer_success_profile_id} ;;
   }
 
   join: ee_profile {
     from: dim_profile
     view_label: "Employee Experience Profile"
     type: left_outer
-    relationship: many_to_many
-    sql_on: ${dim_profile.profile_id} = ${deel_mobility_work_authorization_verifications.employee_experience_profile_id} ;;
+    relationship: many_to_one
+    sql_on: ${ee_profile.profile_id} = ${deel_mobility_work_authorization_verifications.employee_experience_profile_id} ;;
   }
 
   join: deel_mobility_wav_stage_duration {
@@ -142,6 +142,14 @@ explore:  deel_mobility_work_authorization_verifications {
     type: left_outer
     relationship: one_to_many
     sql_on: ${deel_mobility_work_authorization_verifications.id} = ${deel_mobility_wav_stage_duration.id} ;;
+  }
+
+  join: master_country_teams {
+    from: master_country_teams
+    view_label: "Mobility Country Owner"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${deel_mobility_work_authorization_verifications.applicant_residence_country} = ${master_country_teams.country_code} ;;
   }
 
 }
@@ -182,7 +190,7 @@ explore:  deel_mobility_visa_immigration_assessments {
     from: dim_profile
     view_label: "Applicant Profile"
     type: left_outer
-    relationship: many_to_many
+    relationship: many_to_one
     sql_on: ${dim_profile.profile_id} =${deel_mobility_visa_immigration_assessments.applicant_profile_id} ;;
   }
 
@@ -190,8 +198,8 @@ explore:  deel_mobility_visa_immigration_assessments {
     from: dim_profile
     view_label: "Agent Profile"
     type: left_outer
-    relationship: many_to_many
-    sql_on: ${dim_profile.profile_id} = ${deel_mobility_visa_immigration_assessments.agent_profile_id} ;;
+    relationship: many_to_one
+    sql_on: ${agent_profile.profile_id} = ${deel_mobility_visa_immigration_assessments.agent_profile_id} ;;
   }
 
   join: dim_organization {
@@ -216,6 +224,14 @@ explore:  deel_mobility_visa_immigration_assessments {
     type: left_outer
     relationship: one_to_many
     sql_on: ${deel_mobility_visa_immigration_assessments.id} = ${deel_mobility_via_stage_duration.id} ;;
+  }
+
+  join: master_country_teams {
+    from: master_country_teams
+    view_label: "Mobility Country Owner"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${deel_mobility_visa_immigration_assessments.applicant_residence_country} = ${master_country_teams.country_code} ;;
   }
 }
 
@@ -248,7 +264,7 @@ explore:  deel_mobility_visa_applications {
     from: dim_profile
     view_label: "Applicant Profile"
     type: left_outer
-    relationship: many_to_many
+    relationship: many_to_one
     sql_on: ${dim_profile.profile_id} = ${deel_mobility_visa_applicants.profile_id} ;;
   }
 
@@ -270,7 +286,7 @@ explore: deel_mobility_visa_quotes {
     from: dim_profile
     view_label: "Applicant Profile"
     type: left_outer
-    relationship: many_to_many
+    relationship: many_to_one
     sql_on: ${dim_profile.profile_id} = ${deel_mobility_visa_quotes.applicant_profile_id} ;;
   }
 
@@ -292,7 +308,7 @@ explore: deel_mobility_wait_list_requests {
     from: dim_profile
     view_label: "Requestor Profile"
     type: left_outer
-    relationship: many_to_many
+    relationship: many_to_one
     sql_on: ${dim_profile.profile_id} = ${deel_mobility_wait_list_requests.requestor_profile_id} ;;
   }
 

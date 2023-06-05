@@ -214,6 +214,4 @@ view: dim_user {
     sql: ${fallback_users} / ${count} ;;
     drill_fields: []
   }
-
-
 }
