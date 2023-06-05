@@ -614,6 +614,29 @@ view: +churn_and_retention {
     sql: 1=1 ;;
   }
 
+  measure: mrr_upsell_pct {
+    label: "% MRR Upsell"
+    group_label: "MRR Measures"
+    description: "Percentage of MRR upsell out of MRR Expected. In turn, this represents the percentage of growth in an existing account, caused from new contracts generating revenues."
+    type:  number
+    value_format_name: percent_2
+    sql: ${churn_and_retention.sum_mrr_upsell} / nullif(${churn_and_retention.sum_mrr_expected},0)   ;;
+    link: {label: "Upsell % by CSM"  url: "{{ csm_mrr_upsell_pct_details._link }}&sorts=churn_and_retention.mrr_upsell_pct+desc"}
+    link: {label: "Upsell % by Organization"  url: "{{ org_mrr_upsell_pct_details._link }}&sorts=churn_and_retention.mrr_upsell_pct+desc"}
+  }
+
+  measure: csm_mrr_upsell_pct_details {
+    drill_fields: [customer_success_manager.user_name, customer_success_manager.user_email, sum_mrr_expected, sum_mrr_upsell, mrr_upsell_pct]
+    hidden:yes
+    sql: 1=1 ;;
+  }
+
+  measure: org_mrr_upsell_pct_details {
+    drill_fields: [customer_success_manager.user_name, organization_id, dim_organization.company_name, sum_mrr_expected, sum_mrr_upsell, mrr_upsell_pct]
+    hidden:yes
+    sql: 1=1 ;;
+  }
+
 # ------------------------------------------------------------------------------------------
 # ------------------------------------------------------------------------------------------
 # Retention Metrics end
