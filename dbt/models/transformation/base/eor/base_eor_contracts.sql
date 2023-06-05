@@ -95,7 +95,7 @@ select
 from {{ active_snapshot('contractor_files_snapshot') }} cf
     left join {{ ref('base_contract_requirements') }} r
         on r.contract_requirement_id = cf.requirement_id
-    left join {{ ref('base_profile') }} p
+    left join {{ ref('stg_deel_public__profile') }} p
         on p.profile_id = cf.profile_id
 where
     r.category = 'proof_of_employment_eligibility'
@@ -297,9 +297,9 @@ from
         on empc.contract_id = ec.employee_contract_id
     left join {{ ref("stg_deel_mobility__subscriptions") }} as sub
         on sub.contract_oid = c.contract_oid
-    left join {{ ref('base_profile') }} con
+    left join {{ ref('stg_deel_public__profile') }} con
         on con.profile_id = c.contractor_profile_id
-    left join {{ ref('base_profile') }} emp
+    left join {{ ref('stg_deel_public__profile') }} emp
         on emp.profile_id = ec.employee_profile_id
     -- Other joins
     left join conversion_for_pricing_amount cfpa

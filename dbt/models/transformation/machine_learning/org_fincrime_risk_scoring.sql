@@ -75,7 +75,7 @@ duplicate_profiles as (
         max(case when (p.profile_type = 'contractor' and p.is_eor = true) then 1 else 0 end) as score_duplicate_eor
     from
         {{ source('machine_learning', 'fincrime_duplicate_profiles') }} d
-        join {{ active_snapshot('profile_snapshot') }} p on d.duplicate_id = p.profile_id
+        join {{ ref('stg_deel_public__profile') }} p on d.duplicate_id = p.profile_id
     where
         p.profile_type in ('client', 'contractor')
     group by
@@ -245,7 +245,7 @@ withdrawal_method_info as (
                     then 0.5
                 else 0
         end) as score_beneficiary_name
-    from {{ ref('base_profile') }} p
+    from {{ ref('stg_deel_public__profile') }} p
         left join {{ active_snapshot('withdraw_method_snapshot') }} wm
             on wm.profile_id = p.profile_id
     where
@@ -323,7 +323,7 @@ client_info as (
     from
         contract_info_per_contract c
     left join
-        {{ active_snapshot('profile_snapshot') }} p
+        {{ ref('stg_deel_public__profile') }} p
             on c.client_profile_id = p.profile_id
     group by
         c.contractor_profile_id
@@ -385,7 +385,7 @@ profile_info as (
         residential_country,
         citizen_country
     from
-        {{ ref('base_profile') }}
+        {{ ref('stg_deel_public__profile') }}
     where
         profile_type = 'contractor' --and profile_id > 800000
 ),

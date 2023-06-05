@@ -13,7 +13,7 @@ with first_date_for_organization_profiles_input as ( -- noqa: PRS
         {{ ref('base_team') }} bt
         join {{ active_snapshot('team_profile_snapshot') }} ptp
             on ptp.team_id = bt.team_id
-        join {{ ref('base_profile') }} bp
+        join {{ ref('stg_deel_public__profile') }} bp
             on bp.profile_id = ptp.profile_id
     where
         bp.created_at is not null
@@ -251,7 +251,7 @@ vitally_main_user_poc as (
         p.phone_number as poc_phone_number
     from
         {{ ref('stg_vitally_deel__accounts') }} a
-        left join {{ ref('base_profile') }} p
+        left join {{ ref('stg_deel_public__profile') }} p
             on p.profile_id = a.poc_profile_id
 )
 

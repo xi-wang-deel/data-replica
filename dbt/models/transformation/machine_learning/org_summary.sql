@@ -18,7 +18,7 @@ with last_invoice_paid as (
     where 
         i.is_paid = true
         and i.type = 'PAYMENT'
-        and i.paid_at < date_trunc('month', current_date()) 
+        and i.paid_at < date_trunc('month', current_date())
     group by 1
 ),
 
@@ -48,10 +48,10 @@ invoice_metrics as (
         i.organization_id,
         count(*) as total_invoices,
         sum(case 
-                when i.paid_at >= (lip.data_cutoff_at - interval '3 months') 
+                when i.paid_at >= (lip.data_cutoff_at - interval '3 months')
                     and i.is_parent_invoice = false
-                    then 1 
-                else 0 
+                    then 1
+                else 0
             end) as invoices_paid_3_months,
         sum(case 
                 when i.paid_at >= lip.data_cutoff_at - interval '6 months'
@@ -192,7 +192,7 @@ last_profile_created as (
         {{ active_snapshot('team_profile_snapshot') }} tp
         left join {{ active_snapshot('teams_snapshot') }} te 
             on tp.team_id = te.team_id
-        left join {{ active_snapshot('profile_snapshot') }} p 
+        left join {{ ref('stg_deel_public__profile') }} p 
             on tp.profile_id = p.profile_id
         left join {{ active_snapshot('user_snapshot') }} u 
             on p.user_id = u.user_id

@@ -10,9 +10,6 @@
 with profiles as (
     select *
     from {{ ref('stg_deel_public__profile') }}
-    where true
-        -- Not deleted
-        and _fivetran_deleted = false
 ),
 
 contracts as (
@@ -64,7 +61,7 @@ w9_eligible_profiles as (
         -- Condition 2. - User is US tax resident OR a US company (e.g. contractor hires another contractor in Deel)
         and
             (
-                (company_type = 'individual' and (company_personal_tax_residence = 'US' or company_personal_citizen = 'US'))
+                (company_type = 'individual' and (tax_residence_country = 'US' or company_personal_citizen = 'US'))
                 or
                 (company_type = 'company' and company_country = 'US')
             )
@@ -91,10 +88,10 @@ final as (
         w9ep.timezone,
         w9ep.company_type,
         w9ep.company_country,
-        w9ep.country_code_iso2,
-        w9ep.company_personal_tax_residence,
+        w9ep.country as country_code_iso2,
+        w9ep.tax_residence_country as company_personal_tax_residence,
         w9ep.company_personal_citizen,
-        w9ep.current_kyc,
+        w9ep.kyc as current_kyc,
 
         -- Numerics
 
@@ -106,7 +103,7 @@ final as (
 
         -- Dates
         -- Timestamps
-        w9ep.last_login_time
+        w9ep.last_login as last_login_time
         -- Semi-structured data
     from w9_eligible_profiles as w9ep
         join contracts as c

@@ -24,7 +24,7 @@ with eor_profile_info as (
         ble.legal_entity_name as billing_legal_entity_name
     from
         {{ active_snapshot('eor_snapshot') }} eor
-        left join {{ ref('base_profile') }} p
+        left join {{ ref('stg_deel_public__profile') }} p
             on eor.profile_id = p.profile_id
         left join {{ active_snapshot('eor_tax_snapshot') }} tx
             on eor.eor_taxdata_id = tx.eor_tax_data_id
@@ -47,7 +47,7 @@ additional_info as (
         left join eor_profile_info ep on eor.eor_id = ep.eor_id
         left join {{ active_snapshot('legal_entity_additional_data_snapshot') }} ads on ads.legal_entity_id = eor.legal_entity_id and ads._fivetran_deleted = false
         left join {{ source('deel_public', 'legalentityadditionaldataprofiles') }} pro on pro.additionaldataid = ads.legal_entity_additional_data_id and pro._fivetran_deleted = false and pro.type = 'CORE_OPS'
-        left join {{ ref('base_profile') }} p on pro.profileid = p.profile_id
+        left join {{ ref('stg_deel_public__profile') }} p on pro.profileid = p.profile_id
     group by 1
 )
 
@@ -109,5 +109,3 @@ from
     {{ active_snapshot('eor_snapshot') }} eor
     left join eor_profile_info ep on eor.eor_id = ep.eor_id
     left join additional_info ai on ai.legal_entity_id = eor.legal_entity_id
-
-

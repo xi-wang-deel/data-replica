@@ -12,7 +12,7 @@ with organization_profile as (
 
 profile as (
     select *
-    from {{ active_snapshot('profile_snapshot') }}
+    from {{ ref('stg_deel_public__profile') }}
 ),
 
 manager_sequence_number as (

@@ -105,7 +105,7 @@ additional_aggregations as (
             when groups_minutes_spent_on_each_step = '6d-7d' then 13
             when groups_minutes_spent_on_each_step = '7d<' then 14
          end as groups_minutes_spent_on_each_step_number
-    from {{ active_snapshot('profile_snapshot') }} dp
+    from {{ ref('stg_deel_public__profile') }} dp
     left join remove_duplicates rd on rd.profile_id = dp.profile_id
     where dp.created_at > '2022-07-07 06:00:00.000000000'
         and dp.profile_id != 499372 -- this user has a bug - the first step is s sign_your_contract which should not be possible and its messing the results
@@ -131,7 +131,7 @@ select
     ac.minutes_spent_at_each_step,
     ac.funnel_steps_number,
     ac.signup_or_onboarding_step,
-    sum(ifnull(ac.seconds_spent_at_each_step,0)) over (partition by ac.profile_id ) as total_time_spent_on_all_steps,
+    sum(ifnull(ac.seconds_spent_at_each_step,0)) over (partition by ac.profile_id) as total_time_spent_on_all_steps,
     ac.groups_minutes_spent_on_each_step,
     ac.groups_minutes_spent_on_each_step_number
 from additional_aggregations ac

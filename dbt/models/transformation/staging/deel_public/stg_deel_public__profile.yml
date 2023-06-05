@@ -1,0 +1,313 @@
+version: 2
+
+models:
+  - name: stg_deel_public__profile
+    description: ""
+
+    columns:
+      - name: profile_id
+        description: |
+          {{ doc("deel_public_profile__profile_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: user_id
+        description: |
+          {{ doc("deel_public_profile__user_id") }}
+
+      - name: team_id
+        description: |
+          {{ doc("deel_public_profile__team_id") }}
+
+      - name: last_team_id
+        description: |
+          {{ doc("deel_public_profile__last_team_id") }}
+
+      - name: last_organization_id
+        description: |
+          {{ doc("deel_public_profile__last_organization_id") }}
+
+      - name: company_id
+        description: |
+          {{ doc("deel_public_profile__company_id") }}
+
+      - name: address_id
+        description: |
+          {{ doc("deel_public_profile__address_id") }}
+
+      - name: stripe_customer_id
+        description: |
+          {{ doc("deel_public_profile__stripe_customer_id") }}
+
+      - name: stripe_gb_customer_id
+        description: |
+          {{ doc("deel_public_profile__stripe_gb_customer_id") }}
+
+      - name: pow_requirement_id
+        description: |
+          {{ doc("deel_public_profile__pow_requirement_id") }}
+
+      - name: first_name
+        description: |
+          {{ doc("deel_public_profile__first_name") }}
+
+      - name: middle_name
+        description: |
+          {{ doc("deel_public_profile__middle_name") }}
+
+      - name: last_name
+        description: |
+          {{ doc("deel_public_profile__last_name") }}
+
+      - name: name_generated
+        description: |
+          {{ doc("deel_public_profile__name_generated") }}
+
+      - name: name
+        description: |
+          {{ doc("deel_public_profile__name") }}
+
+      - name: email
+        description: |
+          {{ doc("deel_public_profile__email") }}
+
+      - name: domain
+        description: |
+          {{ doc("deel_public_profile__domain") }}
+
+      - name: domain_type
+        description: |
+          {{ doc("deel_public_profile__domain_type") }}
+
+      - name: profile_type
+        description: |
+          {{ doc("deel_public_profile__profile_type") }}
+
+      - name: pic_url
+        description: |
+          {{ doc("deel_public_profile__pic_url") }}
+
+      - name: phone_number
+        description: |
+          {{ doc("deel_public_profile__phone_number") }}
+
+      - name: job_title
+        description: |
+          {{ doc("deel_public_profile__job_title") }}
+
+      - name: username
+        description: |
+          {{ doc("deel_public_profile__username") }}
+
+      - name: signature
+        description: |
+          {{ doc("deel_public_profile__signature") }}
+
+      - name: timezone
+        description: |
+          {{ doc("deel_public_profile__timezone") }}
+
+      - name: currency
+        description: |
+          {{ doc("deel_public_profile__currency") }}
+
+      - name: citizen_country
+        description: |
+          {{ doc("deel_public_profile__citizen_country") }}
+
+      - name: flags
+        description: |
+          {{ doc("deel_public_profile__flags") }}
+
+      - name: signature_url
+        description: |
+          {{ doc("deel_public_profile__signature_url") }}
+
+      - name: invitation_message
+        description: |
+          {{ doc("deel_public_profile__invitation_message") }}
+
+      - name: advance_approval_type
+        description: |
+          {{ doc("deel_public_profile__advance_approval_type") }}
+
+      - name: current_onboarding_step
+        description: |
+          {{ doc("deel_public_profile__current_onboarding_step") }}
+
+      - name: first_time_invoice_review_status
+        description: |
+          {{ doc("deel_public_profile__first_time_invoice_review_status") }}
+
+      - name: country
+        description: |
+          {{ doc("deel_public_profile__country") }}
+
+      - name: kyc
+        description: |
+          {{ doc("deel_public_profile__kyc") }}
+
+      - name: age
+        description: |
+          {{ doc("deel_public_profile__age") }}
+
+      - name: age_bracket
+        description: |
+          {{ doc("deel_public_profile__age_bracket") }}
+
+      - name: age_bracket_year
+        description: |
+          {{ doc("deel_public_profile__age_bracket_year") }}
+
+      - name: residential_country
+        description: |
+          {{ doc("deel_public_profile__residential_country") }}
+
+      - name: tax_residence_country
+        description: |
+          {{ doc("deel_public_profile__tax_residence_country") }}
+
+      - name: residential_province
+        description: |
+          {{ doc("deel_public_profile__residential_province") }}
+
+      - name: city
+        description: |
+          {{ doc("deel_public_profile__city") }}
+
+      - name: street
+        description: |
+          {{ doc("deel_public_profile__street") }}
+
+      - name: zip
+        description: |
+          {{ doc("deel_public_profile__zip") }}
+
+      - name: legal_company_name
+        description: |
+          {{ doc("deel_public_profile__legal_company_name") }}
+
+      - name: company_country
+        description: |
+          {{ doc("deel_public_profile__company_country") }}
+
+      - name: company_province
+        description: |
+          {{ doc("deel_public_profile__company_province") }}
+
+      - name: company_city
+        description: |
+          {{ doc("deel_public_profile__company_city") }}
+
+      - name: company_zip
+        description: |
+          {{ doc("deel_public_profile__company_zip") }}
+
+      - name: company_street
+        description: |
+          {{ doc("deel_public_profile__company_street") }}
+
+      - name: company_timezone
+        description: |
+          {{ doc("deel_public_profile__company_timezone") }}
+
+      - name: company_type
+        description: |
+          {{ doc("deel_public_profile__company_type") }}
+
+      - name: company_tax_id
+        description: |
+          {{ doc("deel_public_profile__company_tax_id") }}
+
+      - name: company_personal_citizen
+        description: |
+          {{ doc("deel_public_profile__company_personal_citizen") }}
+
+      - name: company_personal_id_type
+        description: |
+          {{ doc("deel_public_profile__company_personal_id_type") }}
+
+      - name: company_personal_id
+        description: |
+          {{ doc("deel_public_profile__company_personal_id") }}
+
+      - name: deel_fee_percent
+        description: |
+          {{ doc("deel_public_profile__deel_fee_percent") }}
+
+      - name: is_eor
+        description: |
+          {{ doc("deel_public_profile__is_eor") }}
+
+      - name: is_auto_withdraw_enabled
+        description: |
+          {{ doc("deel_public_profile__is_auto_withdraw_enabled") }}
+
+      - name: is_auto_pay_enabled
+        description: |
+          {{ doc("deel_public_profile__is_auto_pay_enabled") }}
+
+      - name: is_own_shareholder
+        description: |
+          {{ doc("deel_public_profile__is_own_shareholder") }}
+
+      - name: has_auto_approve_withdrawal
+        description: |
+          {{ doc("deel_public_profile__has_auto_approve_withdrawal") }}
+
+      - name: is_compliance_review_confirmed
+        description: |
+          {{ doc("deel_public_profile__is_compliance_review_confirmed") }}
+
+      - name: is_employee
+        description: |
+          {{ doc("deel_public_profile__is_employee") }}
+
+      - name: has_company
+        description: |
+          {{ doc("deel_public_profile__has_company") }}
+
+      - name: is_hris_beta_flag
+        description: |
+          {{ doc("deel_public_profile__is_hris_beta_flag") }}
+
+      - name: current_onboarding_step_date
+        description: |
+          {{ doc("deel_public_profile__current_onboarding_step_date") }}
+
+      - name: birth_date
+        description: |
+          {{ doc("deel_public_profile__birth_date") }}
+
+      - name: pow_expiration_date
+        description: |
+          {{ doc("deel_public_profile__pow_expiration_date") }}
+
+      - name: last_login
+        description: |
+          {{ doc("deel_public_profile__last_login") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_public_profile__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_public_profile__updated_at") }}
+
+      - name: archived_at
+        description: |
+          {{ doc("deel_public_profile__archived_at") }}
+
+      - name: dashboard
+        description: |
+          {{ doc("deel_public_profile__dashboard") }}
+
+      - name: company_data
+        description: |
+          {{ doc("deel_public_profile__company_data") }}
+
+      - name: data
+        description: |
+          {{ doc("deel_public_profile__data") }}

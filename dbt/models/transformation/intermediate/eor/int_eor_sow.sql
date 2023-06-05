@@ -107,4 +107,4 @@ select
 from
     {{ ref('stg_deel_public_eor__eor_sow') }} sow
 left join {{ ref('stg_deel_public__users') }} u on u.user_id = sow.actioned_by
-left join {{ ref('base_profile') }} p on p.profile_id = sow.requested_by
+left join {{ ref('stg_deel_public__profile') }} p on p.profile_id = sow.requested_by

@@ -237,9 +237,9 @@ active_contracts as (
             on ts.team_id = c.team_id
         left join {{ ref('dim_organization') }} as org
             on ts.organization_id = org.organization_id
-        left join {{ active_snapshot('profile_snapshot') }} cli
+        left join {{ ref('stg_deel_public__profile') }} cli
             on c.client_profile_id = cli.profile_id
-        left join {{ active_snapshot('profile_snapshot') }} con
+        left join {{ ref('stg_deel_public__profile') }} con
             on c.contractor_profile_id = con.profile_id
         -- EOR joins
         left join {{ ref('fact_eor_contracts') }} ec

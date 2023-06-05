@@ -67,7 +67,7 @@ from
         on t.team_id = tr.team_id
     left join {{ ref('dim_organization') }} as o
         on o.organization_id = t.organization_id
-    left join {{ ref('base_profile') }} as p
+    left join {{ ref('stg_deel_public__profile') }} as p
         on p.profile_id = tr.profile_id
 where {{ filter_out_test_data(profile_id_field = 'tr.profile_id',
                             contract_id_field = 'tr.contract_id',

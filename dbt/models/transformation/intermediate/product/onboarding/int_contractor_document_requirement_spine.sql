@@ -68,7 +68,7 @@ profiles as (
             else country
         end as country,
         company_type
-    from {{ ref('base_profile') }}
+    from {{ ref('stg_deel_public__profile') }}
     where profile_type in ('contractor')
 ),
 

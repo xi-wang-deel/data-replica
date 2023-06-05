@@ -18,7 +18,7 @@ with hris_worker_types as (
         bp.profile_type as worker_type
     from
         {{ ref('stg_deel_public__hris_profiles') }} as hp
-        left join {{ ref('base_profile') }} as bp
+        left join {{ ref('stg_deel_public__profile') }} as bp
             on bp.user_id = hp.user_id
 ),
 

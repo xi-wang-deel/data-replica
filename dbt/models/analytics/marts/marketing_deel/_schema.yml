@@ -432,33 +432,33 @@ models:
             - not_null
         - name: profile_id
           description: |
-            {{ doc("stg_deel_public__contract__profile_id") }}
+            {{ doc("deel_public_profile__profile_id") }}
         - name: email
           description: |
-            {{ doc("stg_deel_public__contract__email") }}
+            {{ doc("deel_public_profile__email") }}
         - name: name
           description: |
-            {{ doc("stg_deel_public__contract__name") }}
+            {{ doc("deel_public_profile__name") }}
         - name: first_name
           description: First word (substring up until first whitespace) in 'name'
         - name: profile_type
           description: employee if profile.profile_type is "direct_employee" or "hris_direct_employee", otherwise the value of profile type in raw.deel_public.profile
         - name: timezone
           description: |
-            {{ doc("stg_deel_public__contract__timezone") }}
+            {{ doc("deel_public_profile__timezone") }}
         - name: all_roles
           description: concatenated string of all roles listed in raw.deel_public.teamprofiles
         - name: city
           description: |
-            {{ doc("stg_deel_public__contract__city") }}
+            {{ doc("deel_public_profile__city") }}
         - name: country_code_iso2
           description: |
-            {{ doc("stg_deel_public__contract__country_code_iso2") }}
+            {{ doc("deel_public_profile__country") }}
         - name: is_unsubscribed
           description: The user has unsubscribed from emails
         - name: last_login_time
           description: |
-            {{ doc("stg_deel_public__contract__last_login_time") }}
+            {{ doc("deel_public_profile__last_login") }}
         - name: logged_in_last_month
           description: The user has attempted to log in in the last 30 days
         - name: has_active_contract

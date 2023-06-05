@@ -39,7 +39,7 @@ with referral_invitations as (
         ris.deleted_at
     from
         {{ active_snapshot('referral_invitations_snapshot') }} as ris
-        left join {{ active_snapshot('profile_snapshot') }} as ps
+        left join {{ ref('stg_deel_public__profile') }} as ps
             on ris.inviter_profile_id = ps.profile_id
     where ris.invitee_email not ilike '%letsdeel%'
 ),

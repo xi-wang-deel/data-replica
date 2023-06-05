@@ -115,3 +115,315 @@ Timestamp for when record was created
 {% docs deel_public__employee_tax_document_packages__updated_at %}
 Timestamp for when record was updated
 {% enddocs %}
+
+
+
+
+
+
+
+
+
+{% docs deel_public_profile__profile_id %}
+From raw.deel_public.profile
+{% enddocs %}
+
+{% docs deel_public_profile__user_id %}
+
+{% enddocs %}
+
+{% docs deel_public_profile__team_id %}
+
+{% enddocs %}
+
+{% docs deel_public_profile__last_team_id %}
+last team user for login
+{% enddocs %}
+
+{% docs deel_public_profile__last_organization_id %}
+
+{% enddocs %}
+
+{% docs deel_public_profile__company_id %}
+
+{% enddocs %}
+
+{% docs deel_public_profile__address_id %}
+
+{% enddocs %}
+
+{% docs deel_public_profile__stripe_customer_id %}
+for each profile we create a matching stripe user. this holds its customer id
+{% enddocs %}
+
+{% docs deel_public_profile__stripe_gb_customer_id %}
+for each profile we create a matching stripe user. this holds its customer id
+{% enddocs %}
+
+{% docs deel_public_profile__pow_requirement_id %}
+
+{% enddocs %}
+
+{% docs deel_public_profile__first_name %}
+first name
+{% enddocs %}
+
+{% docs deel_public_profile__middle_name %}
+middle name
+{% enddocs %}
+
+{% docs deel_public_profile__last_name %}
+last name/ surname / family name
+{% enddocs %}
+
+{% docs deel_public_profile__name_generated %}
+This is a customer case statement to generate a name value from first_name, middle_name, and last_name.
+{% enddocs %}
+
+{% docs deel_public_profile__name %}
+generated full name
+{% enddocs %}
+
+{% docs deel_public_profile__email %}
+user email address (not being used anymore)
+{% enddocs %}
+
+{% docs deel_public_profile__domain %}
+
+{% enddocs %}
+
+{% docs deel_public_profile__domain_type %}
+
+{% enddocs %}
+
+{% docs deel_public_profile__profile_type %}
+
+{% enddocs %}
+
+{% docs deel_public_profile__pic_url %}
+avatar url
+{% enddocs %}
+
+{% docs deel_public_profile__phone_number %}
+phone number
+{% enddocs %}
+
+{% docs deel_public_profile__job_title %}
+
+{% enddocs %}
+
+{% docs deel_public_profile__username %}
+unique username to be used as slug for this profile
+{% enddocs %}
+
+{% docs deel_public_profile__signature %}
+default signature to use when signing new contracts
+{% enddocs %}
+
+{% docs deel_public_profile__timezone %}
+selected timezone of user, will be used for generated invoices
+{% enddocs %}
+
+{% docs deel_public_profile__currency %}
+default currency to use
+{% enddocs %}
+
+{% docs deel_public_profile__citizen_country %}
+citizen country
+{% enddocs %}
+
+{% docs deel_public_profile__flags %}
+misc flags
+{% enddocs %}
+
+{% docs deel_public_profile__signature_url %}
+image to use as signature
+{% enddocs %}
+
+{% docs deel_public_profile__invitation_message %}
+save custom invitation message to the user profile
+{% enddocs %}
+
+{% docs deel_public_profile__advance_approval_type %}
+
+{% enddocs %}
+
+{% docs deel_public_profile__current_onboarding_step %}
+current step of a profile when onboarding
+{% enddocs %}
+
+{% docs deel_public_profile__first_time_invoice_review_status %}
+
+{% enddocs %}
+
+{% docs deel_public_profile__country %}
+The user's country
+{% enddocs %}
+
+{% docs deel_public_profile__kyc %}
+
+{% enddocs %}
+
+{% docs deel_public_profile__age %}
+
+{% enddocs %}
+
+{% docs deel_public_profile__age_bracket %}
+
+{% enddocs %}
+
+{% docs deel_public_profile__age_bracket_year %}
+
+{% enddocs %}
+
+{% docs deel_public_profile__residential_country %}
+
+{% enddocs %}
+
+{% docs deel_public_profile__tax_residence_country %}
+
+{% enddocs %}
+
+{% docs deel_public_profile__residential_province %}
+
+{% enddocs %}
+
+{% docs deel_public_profile__city %}
+The user's city
+{% enddocs %}
+
+{% docs deel_public_profile__street %}
+
+{% enddocs %}
+
+{% docs deel_public_profile__zip %}
+
+{% enddocs %}
+
+{% docs deel_public_profile__legal_company_name %}
+
+{% enddocs %}
+
+{% docs deel_public_profile__company_country %}
+
+{% enddocs %}
+
+{% docs deel_public_profile__company_province %}
+
+{% enddocs %}
+
+{% docs deel_public_profile__company_city %}
+
+{% enddocs %}
+
+{% docs deel_public_profile__company_zip %}
+
+{% enddocs %}
+
+{% docs deel_public_profile__company_street %}
+
+{% enddocs %}
+
+{% docs deel_public_profile__company_timezone %}
+
+{% enddocs %}
+
+{% docs deel_public_profile__company_type %}
+
+{% enddocs %}
+
+{% docs deel_public_profile__company_tax_id %}
+
+{% enddocs %}
+
+{% docs deel_public_profile__company_personal_citizen %}
+
+{% enddocs %}
+
+{% docs deel_public_profile__company_personal_id_type %}
+
+{% enddocs %}
+
+{% docs deel_public_profile__company_personal_id %}
+
+{% enddocs %}
+
+{% docs deel_public_profile__deel_fee_percent %}
+how much fees will this user pay to deel. this can be modified per user
+{% enddocs %}
+
+{% docs deel_public_profile__is_eor %}
+
+{% enddocs %}
+
+{% docs deel_public_profile__is_auto_withdraw_enabled %}
+when true - we will automatically send money to this user when he is getting paid by a client, so he does not need to explicitly withdraw his funds
+{% enddocs %}
+
+{% docs deel_public_profile__is_auto_pay_enabled %}
+DEPRECATED, when true - we will automatically pay for client contracts 5 days before due
+{% enddocs %}
+
+{% docs deel_public_profile__is_own_shareholder %}
+
+{% enddocs %}
+
+{% docs deel_public_profile__has_auto_approve_withdrawal %}
+auto withdrawal approval / payout rules will run for this user''s withdrawals
+{% enddocs %}
+
+{% docs deel_public_profile__is_compliance_review_confirmed %}
+indicates if the profile has been reviewed by compliance team and approved/rejected
+{% enddocs %}
+
+{% docs deel_public_profile__is_employee %}
+
+{% enddocs %}
+
+{% docs deel_public_profile__has_company %}
+The user has an associated company; ie the column 'company' in source data is not null
+{% enddocs %}
+
+{% docs deel_public_profile__is_hris_beta_flag %}
+
+{% enddocs %}
+
+{% docs deel_public_profile__current_onboarding_step_date %}
+date of current step
+{% enddocs %}
+
+{% docs deel_public_profile__birth_date %}
+date of birth
+{% enddocs %}
+
+{% docs deel_public_profile__pow_expiration_date %}
+
+{% enddocs %}
+
+{% docs deel_public_profile__last_login %}
+timestamp of last login attempt
+{% enddocs %}
+
+{% docs deel_public_profile__created_at %}
+
+{% enddocs %}
+
+{% docs deel_public_profile__updated_at %}
+
+{% enddocs %}
+
+{% docs deel_public_profile__archived_at %}
+
+{% enddocs %}
+
+{% docs deel_public_profile__dashboard %}
+contains dashboard settings
+{% enddocs %}
+
+{% docs deel_public_profile__company_data %}
+json with company info (legal name, address etc)
+{% enddocs %}
+
+{% docs deel_public_profile__data %}
+extra data not requiring indexing
+{% enddocs %}

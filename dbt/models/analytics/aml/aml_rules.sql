@@ -74,7 +74,7 @@ trasaction_hist as (
         profile_id > 0
         and amount_local_currency > 0
         {% if is_incremental() %}
-        and created_at::date >= (select dateadd(d, -7, max(created_at::date)) as v from {{ this }} )
+        and created_at::date >= (select dateadd(d, -7, max(created_at::date)) as v from {{ this }})
         {% endif %}
     group by 1, 2, 3, 4
 ),
@@ -84,12 +84,12 @@ profile_date as (
         p.profile_id,
         d.date
     from
-        {{ active_snapshot('profile_snapshot') }} p
+        {{ ref('stg_deel_public__profile') }} p
         cross join {{ ref('dim_date') }} d
     where
         d.date <= current_date
         {% if is_incremental() %}
-        and d.date >= (select dateadd(d, -7, max(created_at::date)) as v from {{ this }} )
+        and d.date >= (select dateadd(d, -7, max(created_at::date)) as v from {{ this }})
         {% else %}
         and d.date >= '2020-01-01'
         {% endif %}
@@ -285,7 +285,7 @@ select
     p.updated_at::timestampntz as created_at,
     object_construct('country', p.country, 'risk', ct.rating) as metadata
 from
-    {{ active_snapshot('profile_snapshot') }} p
+    {{ ref('stg_deel_public__profile') }} p
     join {{ ref('dim_country') }} ct
         on p.country = ct.alpha_2
         and ct.rating = 'Extreme'

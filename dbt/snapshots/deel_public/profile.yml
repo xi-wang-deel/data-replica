@@ -1,0 +1,12 @@
+version: 2
+
+snapshots:
+  - name: deel_public__profile_snapshot
+    description: ""
+
+    columns:
+      - name: id
+        description: ""
+        tests:
+          - unique:
+              where: "dbt_valid_to is null"

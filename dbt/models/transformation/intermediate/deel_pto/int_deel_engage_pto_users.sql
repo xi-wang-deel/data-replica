@@ -23,7 +23,7 @@ with final as (
         {{ ref('stg_roots_engage_ninja__profile') }} as prof
         left join {{ ref('stg_deel_public__hris_profiles') }} as hp
             on coalesce(hp.work_email, hp.email) = prof.hris_id
-        left join {{ ref ('base_profile') }} as bp
+        left join {{ ref ('stg_deel_public__profile') }} as bp
             on bp.user_id = hp.user_id
     where
         prof.company_id = 1169

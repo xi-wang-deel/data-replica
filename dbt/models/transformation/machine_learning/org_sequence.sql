@@ -32,7 +32,7 @@ last_invoice_paid as (
     where 
         i.is_paid = true
         and i.type = 'PAYMENT'
-        and i.paid_at < date_trunc('month', current_date()) 
+        and i.paid_at < date_trunc('month', current_date())
     group by 1
 ),
 
@@ -158,7 +158,7 @@ chat_ticket_series as (
         {{ source('zendesk_support', 'ticket') }} zst
         left join {{ source('zendesk_support', 'user') }} zsu
             on zsu.id = zst.requester_id
-        left join {{ active_snapshot('profile_snapshot') }} p
+        left join {{ ref('stg_deel_public__profile') }} p
             on p.email = zsu.email
         left join {{ active_snapshot('contract_snapshot') }} c
             on coalesce(c.client_profile_id, c.contractor_profile_id) = p.profile_id
@@ -180,7 +180,7 @@ custom_report_series as (
         count(*) as total_custom_reports
     from 
         {{ active_snapshot('custom_data_reports_snapshot') }} cdr
-        left join {{ active_snapshot('profile_snapshot') }} p
+        left join {{ ref('stg_deel_public__profile') }} p
             on p.profile_id = cdr.profile_id
         left join {{ active_snapshot('contract_snapshot') }} c
             on coalesce(c.client_profile_id, c.contractor_profile_id) = p.profile_id
@@ -274,7 +274,7 @@ profiles_created_series as (
         row_number() over (partition by bpo.organization_id order by month desc) as month_no,
         count(*) as total_profiles_created
     from 
-        {{ ref('base_profile') }} p
+        {{ ref('stg_deel_public__profile') }} p
         left join {{ ref('base_profile_organization_mapping') }} bpo
             on p.profile_id = bpo.profile_id
         left join last_invoice_paid lip 

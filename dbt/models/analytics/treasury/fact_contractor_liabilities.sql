@@ -14,7 +14,7 @@ with b as (
         max(t.created_at) as created_at
 from
         {{ active_snapshot('transactions_snapshot') }} as t
-        join {{ active_snapshot('profile_snapshot') }} as p
+        join {{ ref('stg_deel_public__profile') }} as p
             on p.profile_id = t.profile_id
             and p.profile_type = 'contractor'
 where

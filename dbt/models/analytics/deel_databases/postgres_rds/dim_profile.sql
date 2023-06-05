@@ -62,7 +62,7 @@ first_profile_with_domain as (
         bp.domain,
         bp.profile_id,
         bp.created_at
-    from {{ ref('base_profile') }} bp
+    from {{ ref('stg_deel_public__profile') }} bp
     qualify row_number() over (partition by domain order by created_at asc) = 1
 ),
 
@@ -149,7 +149,7 @@ select
     user_id,
     profile_id,
     is_employee
-from {{ ref('base_profile') }}
+from {{ ref('stg_deel_public__profile') }}
 where profile_type = 'contractor'
 and is_employee in (false, true)  -- don't need this line if there's no nulls
 and archived_at is null
@@ -294,7 +294,7 @@ select distinct
     bp.archived_at,
     ebp.employee_has_contractor_profile
 from
-    {{ ref('base_profile') }} bp
+    {{ ref('stg_deel_public__profile') }} bp
     -- Clients
     left join deduping_team_profile dtp
         on bp.profile_id = dtp.profile_id

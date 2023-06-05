@@ -116,7 +116,7 @@ from
         on hist.invoice_id = invo.invoice_id
     left join {{ active_snapshot('teams_snapshot') }} as team
         on team.team_id = contr.team_id
-    left join {{ active_snapshot('profile_snapshot') }} as prof
+    left join {{ ref('stg_deel_public__profile') }} as prof
         on prof.profile_id = hist.reviewer_profile_id
 group by
     1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19

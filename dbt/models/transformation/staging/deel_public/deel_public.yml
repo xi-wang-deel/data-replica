@@ -1,7 +1,0 @@
-version: 2
-
-models:
-  - name: stg_deel_public__profile
-  - name: stg_deel_public__team_profiles
-  - name: stg_deel_public__invoice
-  - name: stg_deel_public__salesforce_accounts

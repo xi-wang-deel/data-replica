@@ -25,11 +25,9 @@ select
     e.vesting_cliff_months
 from
     {{ active_snapshot('equities_snapshot') }} as e
-    join {{ active_snapshot('profile_snapshot') }} as p
+    join {{ ref('stg_deel_public__profile') }} as p
         on e.client_profile_id = p.profile_id
     left join {{ active_snapshot('teams_snapshot') }} as t
         on t.team_id = e.team_id
 where
     p.email not like '%letsdeel.com'
-
-

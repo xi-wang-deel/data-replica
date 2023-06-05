@@ -157,7 +157,7 @@ change_current_onboarding_step as (
         sao.profile_id,
         case when dsao.current_step = 'PROFILE_COMPLETED' then dsao.current_step else sao.current_onboarding_step end as current_onboarding_step,
         case when dsao.current_step = 'PROFILE_COMPLETED' then dsao.current_step_completed_datetime else sao.current_onboarding_step_date end as current_onboarding_step_date
-    from {{ active_snapshot('profile_snapshot') }} sao
+    from {{ ref('stg_deel_public__profile') }} sao
     left join {{ ref('dim_signup_and_onboarding_steps') }} dsao
         on dsao.profile_id = sao.profile_id
             and dsao.current_step = 'PROFILE_COMPLETED'
@@ -238,7 +238,7 @@ select
     case when datediff(minute,first_received_payment_at,soc.onboarding_completed_datetime) <= 86400 then 'yes' end as activated_60days_after_onboarding,
     nos.completed_signup_no_onboarding_started
 from
-    {{ active_snapshot('profile_snapshot') }} p
+    {{ ref('stg_deel_public__profile') }} p
     left join invoice_data_deduped idp
         on p.profile_id = idp.profile_id
     left join change_current_onboarding_step cos
