@@ -48,7 +48,8 @@ explore: revenues {
       partner_pricebook.partner_channel,
       partner_pricebook.partner_ref_code,
       partner_pricebook.partner_type,
-      partner_pricebook.partnerships_manager
+      partner_pricebook.partnerships_manager,
+      partner_pricebook.true_partner_manager
     ]
     sql_where: ${partner_pricebook.partner_ref_code} is not null
     ;;

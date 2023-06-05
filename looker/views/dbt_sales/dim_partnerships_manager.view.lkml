@@ -53,4 +53,9 @@ view: dim_partnerships_manager {
     sql: ${TABLE}."OPPORTUNITY_TEAM_PARTNERSHIP_MANAGER" ;;
   }
 
+  dimension: true_partner_manager {
+    type: string
+    sql: ${TABLE}."TRUE_PARTNER_MANAGER" ;;
+  }
+
 }
