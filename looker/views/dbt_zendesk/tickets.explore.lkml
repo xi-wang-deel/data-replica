@@ -260,6 +260,14 @@ explore: tickets {
     relationship: one_to_one
   }
 
+  join: clustering_representative_words {
+    from: clustering_representative_words
+    view_label: "Clustering Representative Words"
+    type: left_outer
+    sql_on: ${clustering.cluster_id} = ${clustering_representative_words.cluster_id} ;;
+    relationship: many_to_one
+  }
+
   # join: eor_employee_onboarding_flows {
   #   from: fact_eor_employee_onboarding_flows
   #   type: left_outer

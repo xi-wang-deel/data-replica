@@ -16,10 +16,10 @@ view: clustering {
     description: "Whether the ticket is in a real cluster or in the leftovers group"
   }
 
-  dimension: cluster {
+  dimension: cluster_id {
     type: string
-    sql: ${TABLE}.cluster ;;
-    description: "Cluster of the ticket for this period (hashed for uniqueness)"
+    sql: ${TABLE}.cluster_id ;;
+    description: "Cluster ID of the ticket for this period (hashed for uniqueness)"
     link: {
       label: "Explore cluster"
       url: "/explore/zendesk/tickets?fields=clustering.cluster_details*&f[clustering.cluster]={{ value }}"
@@ -60,10 +60,10 @@ view: clustering {
     type: count
     drill_fields: []
   }
-  
+
   # Explore cluster's tickets (temp)
   set: cluster_details {
     fields: [tickets.id, tickets.last_chat_load_root_cause,
-             is_clustered, cluster, keywords.problem_statement]
+             is_clustered, cluster_id, keywords.problem_statement]
   }
 }
