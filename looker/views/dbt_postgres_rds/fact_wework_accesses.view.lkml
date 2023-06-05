@@ -4,9 +4,10 @@ view: fact_wework_accesses {
   drill_fields: [id]
 
   dimension: id {
+    label: "WeWork ID"
     primary_key: yes
     type: number
-    sql: ${TABLE}."ID" ;;
+    sql: ${TABLE}."WEWORK_ID" ;;
   }
 
   dimension: contract_id {
@@ -63,8 +64,9 @@ view: fact_wework_accesses {
   }
 
   measure: count_wework_passes {
+    label: "Count WeWork IDs"
     type: count_distinct
-    sql: ${TABLE}."ID" ;;
+    sql: ${TABLE}."WEWORK_ID" ;;
     drill_fields: [id]
   }
 
