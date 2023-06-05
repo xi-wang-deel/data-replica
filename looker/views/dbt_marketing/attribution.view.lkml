@@ -27,6 +27,12 @@ view: attribution {
     sql: ${TABLE}."PROSPECT_COMPANY_SIZE" ;;
   }
 
+  dimension: prospect_company_size_group {
+    type: string
+    sql: case when ${TABLE}."PROSPECT_COMPANY_SIZE" in ('1-50', '51-200', '201-2000', '2000+') then ${TABLE}."PROSPECT_COMPANY_SIZE"
+         else 'wrongly-populated' end;;
+  }
+
   dimension: touchpoint_source {
     type: string
     sql: ${TABLE}."TOUCHPOINT_SOURCE" ;;
