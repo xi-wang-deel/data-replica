@@ -6,6 +6,12 @@ include: "../views/dbt_postgres_rds/*.view.lkml"
 # Specific includes, order alphabetically
 include: "../views/dbt_business_control/*.view.lkml"
 
+
+# -- utilize named_value_format to declare a custom format
+named_value_format: currency_value_format {
+  value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+}
+
 ################
 #---EXPLORES---#
 ################
