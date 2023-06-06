@@ -21,7 +21,7 @@ class VitallyOpperator(BaseOperator):
         [
             self._fetch_records(endpoint)
             # for endpoint in ["conversations", "tasks", "accounts", "notes", "users"]
-            for endpoint in ["conversations", "tasks", "accounts", "notes", "admins"]
+            for endpoint in ["conversations", "tasks", "accounts", "notes", "admins", "users"]
         ]
 
         [
