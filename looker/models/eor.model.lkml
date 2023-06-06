@@ -13,6 +13,7 @@ include: "../views/dbt_treasury/*.view.lkml"
 include: "../views/dbt_treasury/*/*.view.lkml"
 include: "../views/dbt_payments/*.view.lkml"
 include: "../views/dbt_revenue/*.view.lkml"
+include: "../views/dbt_product/core_payroll/base/*.view.lkml"
 
 
 ################
@@ -440,6 +441,13 @@ explore: eor_contracts {
     type: left_outer
     sql_on: ${eor_contracts_base.employment_country}::text = ${master_country_teams.country_code}::text ;;
     relationship: many_to_one
+  }
+  join: employee_tax_documents {
+    from: employee_tax_documents
+    view_label: "Employee Tax Document Info"
+    type: left_outer
+    sql_on: ${eor_contracts_base.eor_contract_id} = ${employee_tax_documents.eor_contract_id} ;;
+    relationship: one_to_many
   }
 
 }
