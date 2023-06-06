@@ -2,7 +2,7 @@
 
 {{
   config(
-    tags = ['daily'],
+    tags = ['ml'],
     target_schema = 'machine_learning_deel',
     unique_key = 'organization_id',
     strategy = 'check',
@@ -15,6 +15,5 @@ select
     {{ dbt_utils.star(source('machine_learning_deel', 'org_churn_prediction')) }}
 from
     {{ source('machine_learning_deel', 'org_churn_prediction') }}
-where 1 = 2 -- todo remove this after source records are fixed for timestamp values
 
 {% endsnapshot %}

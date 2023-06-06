@@ -3,7 +3,7 @@
   config(
     materialized = 'view',
     schema = 'machine_learning_deel',
-    tags = ['hourly']
+    tags = ['ml']
   )
 }}
 
