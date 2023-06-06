@@ -21,7 +21,7 @@ class VitallyOpperator(BaseOperator):
         [
             self._fetch_records(endpoint)
             # for endpoint in ["conversations", "tasks", "accounts", "notes", "users"]
-            for endpoint in ["conversations", "tasks", "accounts", "notes"]
+            for endpoint in ["conversations", "tasks", "accounts", "notes", "admins"]
         ]
 
         [
@@ -72,7 +72,9 @@ class VitallyOpperator(BaseOperator):
         table_name = f"vitally_api_{endpoint}{archived_str}"
         self.existing_columns = get_table_column_names(self.raw_db, "api", table_name)
         cursor = ""
-
+        last_updated_at = datetime.strptime(
+            "2000-01-01T00:00:00.000Z", "%Y-%m-%dT%H:%M:%S.%fZ"
+        ).replace(tzinfo=timezone.utc)
         if Variable.get("vitally_api_refresh", "false").lower() == "true" or (
             endpoint == "notes"
             and Variable.get("vitally_api_refresh_notes", "false").lower() == "true"
@@ -82,9 +84,12 @@ class VitallyOpperator(BaseOperator):
                 "2000-01-01T00:00:00.000Z", "%Y-%m-%dT%H:%M:%S.%fZ"
             ).replace(tzinfo=timezone.utc)
         else:
-            last_updated_at = get_last_updated_at(
-                os.getenv("SNOWFLAKE_TRANSFORMATION_DB"), "dbt_api_vitally", table_name
-            )
+            if endpoint.lower() not in ("admins"):
+                last_updated_at = get_last_updated_at(
+                    os.getenv("SNOWFLAKE_TRANSFORMATION_DB"),
+                    "dbt_api_vitally",
+                    table_name,
+                )
 
         request_timeout = 30 if endpoint == "users" else 60
         while cursor is not None:
@@ -101,13 +106,13 @@ class VitallyOpperator(BaseOperator):
 
             for result in r.get("results", []):
                 result: Dict[str, Any] = result
-
-                updated_at = datetime.strptime(
-                    result["updatedAt"], "%Y-%m-%dT%H:%M:%S.%fZ"
-                )
-                if last_updated_at >= updated_at.replace(tzinfo=timezone.utc):
-                    cursor = None
-                    break
+                if endpoint.lower() not in ("admins"):
+                    updated_at = datetime.strptime(
+                        result["updatedAt"], "%Y-%m-%dT%H:%M:%S.%fZ"
+                    )
+                    if last_updated_at >= updated_at.replace(tzinfo=timezone.utc):
+                        cursor = None
+                        break
 
                 table_names = self._get_tables(list(result.keys()))
                 [

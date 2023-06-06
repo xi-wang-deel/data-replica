@@ -32,6 +32,7 @@ sources:
       - name: vitally_api_accounts
       - name: vitally_api_user
       - name: vitally_api_users
+      - name: vitally_api_admins
       - name: vitally_api_category
       - name: vitally_api_notes
       - name: vitally_api_conversations
