@@ -4,7 +4,6 @@
     tags = ["salesforce"]
 ) }}
 
-
 with prospects as (
     select * from {{ ref('salesforce_prospects') }}
 ),

@@ -1,0 +1,10 @@
+version: 2
+
+sources:
+  - name: amplitude
+    database: RAW
+    tables:
+      - name: events_100002313
+
+    freshness:
+      warn_after: {count: 24, period: hour}

@@ -1,0 +1,41 @@
+version: 2
+
+models:
+
+    - name: stg_amplitude__events
+      description:  |
+        Data Owner: Petter Premberg
+        
+        Event data from Amplitude, representing user actions on Deel's website
+
+      columns:
+        - name: amplitude_id
+          description: |
+            {{ doc("stg_amplitude_events__amplitude_id") }}
+        - name: device_id
+          description: |
+            {{ doc("stg_amplitude_events__device_id") }}
+        - name: session_id
+          description: |
+            {{ doc("stg_amplitude_events__session_id") }}
+        - name: country
+          description: |
+            {{ doc("stg_amplitude_events__country") }}
+        - name: utm_source
+          description: |
+            {{ doc("stg_amplitude_events__utm_source") }}
+        - name: utm_medium
+          description: |
+            {{ doc("stg_amplitude_events__utm_medium") }}
+        - name: utm_campaign
+          description: |
+            {{ doc("stg_amplitude_events__utm_campaign") }}
+        - name: utm_content
+          description: |
+            {{ doc("stg_amplitude_events__utm_content") }}
+        - name: utm_term
+          description: |
+            {{ doc("stg_amplitude_events__utm_term") }}
+        - name: event_time
+          description: |
+            {{ doc("stg_amplitude_events__event_time") }}
