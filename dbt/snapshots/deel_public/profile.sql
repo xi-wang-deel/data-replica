@@ -16,6 +16,5 @@ select
     null as deleted_at
 from
     {{ source('deel_public', 'profile') }}
-where 1 = 2 -- Todo: remove filter to enable snapshot
 
 {% endsnapshot %}
