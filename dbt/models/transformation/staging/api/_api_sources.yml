@@ -2,14 +2,10 @@ version: 2
 
 sources:
   - name: api
-    database: RAW
-    tables:
-      - name: zd_jira_links
-
-  - name: api
     database: "{{ var('raw_db') }}"
     tables:
       - name: forex_rates
+      - name: zd_jira_links
       - name: raw_datadog_logs
       - name: zd_ticket_audit
       - name: zd_ticket_audit_metadata
