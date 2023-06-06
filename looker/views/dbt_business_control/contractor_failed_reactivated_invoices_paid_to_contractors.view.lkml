@@ -76,11 +76,11 @@ view: contractor_failed_reactivated_invoices_paid_to_contractors {
     sql: ${TABLE}."CONTRACT_TYPE_GROUP" ;;
   }
 
-  dimension: currency_fx_rate {
+  dimension: final_amount {
     type: number
+    group_label: "Reactivated Invoices"
     value_format_name: decimal_2
-    group_label: "Transaction"
-    sql: ${TABLE}."CURRENCY_FX_RATE" ;;
+    sql: ${TABLE}."final_amount" ;;
   }
 
   dimension: final_amount_usd {
@@ -108,11 +108,9 @@ view: contractor_failed_reactivated_invoices_paid_to_contractors {
     sql: ${TABLE}."INVOICE_ITERATION_COUNT" ;;
   }
 
-  dimension: net_position {
-    type: number
-    value_format_name: decimal_2
-    group_label: "Transaction"
-    sql: ${TABLE}."NET_POSITION" ;;
+  dimension: is_internal_deel_contractor {
+    type: string
+    sql: ${TABLE}."is_internal_deel_contractor" ;;
   }
 
   dimension: net_position_usd {
@@ -289,12 +287,6 @@ view: contractor_failed_reactivated_invoices_paid_to_contractors {
     value_format_name: decimal_2
     group_label: "Transaction"
     sql: ${TABLE}."SUM_PAY_OUT_USD" ;;
-  }
-
-  dimension: transaction_currency {
-    type: string
-    group_label: "Transaction"
-    sql: ${TABLE}."TRANSACTION_CURRENCY" ;;
   }
 
   measure: count {

@@ -10,20 +10,9 @@ models:
         description: |
           {{ doc("contractor_failed_reactivated_invoices_paid_to_contractors__profile_id") }}
 
-      - name: transaction_currency
-        description: |
-          {{ doc("contractor_failed_reactivated_invoices_paid_to_contractors__transaction_currency") }}
       - name: contract_type_group
         description: |
           {{ doc("contractor_failed_reactivated_invoices_paid_to_contractors__contract_type_group") }}
-
-      - name: currency_fx_rate
-        description: |
-          {{ doc("contractor_failed_reactivated_invoices_paid_to_contractors__currency_fx_rate") }}
-
-      - name: net_position
-        description: |
-          {{ doc("contractor_failed_reactivated_invoices_paid_to_contractors__net_position") }}
 
       - name: net_position_usd
         description: |

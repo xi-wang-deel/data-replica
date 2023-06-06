@@ -48,11 +48,7 @@ reactivated_invoices as (
         -- others
         automation_rules.name as automation_rules_name,
         iff(fact_contracts.organization_id in ('3536', '72564', '5650', '3940', '17757', '39203'), true, false) as is_internal_deel_contractor,
-        case
-           when fact_contracts.organization_id in ('3536', '72564', '5650', '3940', '17757', '39203') then 'deel'
-           when fact_contracts.contract_type_group = 'eor' then 'eor'
-           else 'contractor'
-        end as contract_type_group
+        fact_contracts.contract_type_group
 
     from {{ ref('fact_invoices') }} as child_invoices
     full outer join {{ ref('fact_invoices') }} as parent_invoices
@@ -80,6 +76,7 @@ child_invoices as (
     select
         invoice_id,
         amount_usd,
+        amount,
         status,
         reactivated_invoice_id
     from {{ ref('fact_invoices') }}
@@ -137,24 +134,19 @@ balances_agg as (
 balances_agg_usd as (
     select
         balances_agg.profile_id,
-        balances_agg.transaction_currency,
-        fx_rate_dec.currency_fx_rate,
-        balances_agg.net_position,
-        balances_agg.net_position / fx_rate_dec.currency_fx_rate as net_position_usd,
-        balances_agg.sum_pay_out / fx_rate_dec.currency_fx_rate as sum_pay_out_usd,
-        balances_agg.sum_pay_in / fx_rate_dec.currency_fx_rate as sum_pay_in_usd
+        sum(balances_agg.net_position / fx_rate_dec.currency_fx_rate) as net_position_usd,
+        sum(balances_agg.sum_pay_out / fx_rate_dec.currency_fx_rate) as sum_pay_out_usd,
+        sum(balances_agg.sum_pay_in / fx_rate_dec.currency_fx_rate) as sum_pay_in_usd
 
     from balances_agg
     left join fx_rate_dec
         on balances_agg.transaction_currency = fx_rate_dec.transaction_currency
+    group by 1
 )
 
 --------- ####### Final query ########
 select
     balances_agg_usd.profile_id,
-    balances_agg_usd.transaction_currency,
-    balances_agg_usd.currency_fx_rate,
-    balances_agg_usd.net_position,
     balances_agg_usd.net_position_usd,
     balances_agg_usd.sum_pay_in_usd,
     balances_agg_usd.sum_pay_out_usd,
@@ -212,13 +204,18 @@ select
     reactivated_child_invoices_l5.invoice_id as reactivated_invoice_id_l5,
     reactivated_child_invoices_l5.amount_usd as reactivated_amount_usd_l5,
     reactivated_child_invoices_l5.status as reactivated_status_l5,
-
+    coalesce(reactivated_child_invoices_l5.amount,
+                reactivated_child_invoices_l4.amount,
+                reactivated_child_invoices_l3.amount,
+                reactivated_child_invoices_l2.amount,
+                reactivated_child_invoices_l1.amount,
+                reactivated_invoices.child_invoices_amount) as final_amount,
     coalesce(reactivated_child_invoices_l5.amount_usd,
                 reactivated_child_invoices_l4.amount_usd,
                 reactivated_child_invoices_l3.amount_usd,
                 reactivated_child_invoices_l2.amount_usd,
-                reactivated_child_invoices_l1.amount_usd
-                ) as final_amount_usd,
+                reactivated_child_invoices_l1.amount_usd,
+                reactivated_invoices.child_invoices_amount_usd) as final_amount_usd,
     coalesce(reactivated_child_invoices_l5.invoice_id,
                 reactivated_child_invoices_l4.invoice_id,
                 reactivated_child_invoices_l3.invoice_id,
@@ -244,5 +241,4 @@ left join child_invoices as reactivated_child_invoices_l5
     on reactivated_child_invoices_l4.reactivated_invoice_id = reactivated_child_invoices_l5.invoice_id
 left join balances_agg_usd
     on balances_agg_usd.profile_id = reactivated_invoices.child_invoices_contractor_profile_id
-    and balances_agg_usd.transaction_currency = reactivated_invoices.child_invoices_currency
 order by reactivated_invoices.parent_invoices_created_date desc

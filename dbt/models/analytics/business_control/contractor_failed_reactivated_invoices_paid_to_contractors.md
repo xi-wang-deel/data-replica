@@ -2,19 +2,7 @@
 Link to profile table
 {% enddocs %}
 
-{% docs contractor_failed_reactivated_invoices_paid_to_contractors__transaction_currency %}
-Currency of the transaction
-{% enddocs %}
-
 {% docs contractor_failed_reactivated_invoices_paid_to_contractors__contract_type_group %}
-{% enddocs %}
-
-{% docs contractor_failed_reactivated_invoices_paid_to_contractors__currency_fx_rate %}
-Date currency rate
-{% enddocs %}
-
-{% docs contractor_failed_reactivated_invoices_paid_to_contractors__net_position %}
-Balance Net position of the profile_id in local currency 
 {% enddocs %}
 
 {% docs contractor_failed_reactivated_invoices_paid_to_contractors__net_position_usd %}
