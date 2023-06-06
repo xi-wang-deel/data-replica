@@ -17,6 +17,10 @@ case
             and (p.is_wire or p.payment_type = 'swift_code' or p.beneficiary_swift is not null)
         then 'SWIFT Bank Transfer'
     when w.payment_method = 'bank_transfer'
+            and p.provider is null
+            and p.payment_type = 'swift_code'
+        then 'SWIFT Bank Transfer'
+    when w.payment_method = 'bank_transfer'
             and p.provider = 'jpmorgan'
             and (not p.is_wire or p.payment_type = 'aba' or p.payment_method_aba is not null)
         then 'Local Bank Transfer'
@@ -33,10 +37,11 @@ case
     when w.payment_method = 'bank_transfer' and p.provider = 'bts' then 'Local Bank Transfer'
     when w.payment_method = 'bank_transfer' and p.provider = 'payoneer' then 'Local Bank Transfer'
     when w.payment_method = 'bank_transfer' and p.provider = 'paysend' then 'Local Bank Transfer'
+    when w.payment_method = 'bank_transfer' and p.provider is null then 'Local Bank Transfer'
     -- wallet transfers
     when w.payment_method in ('transferwise', 'revolut', 'payoneer', 'pay_pal') then 'Wallet Transfer'
     -- crypto transfers
-    when w.payment_method in ('binance', 'coinbase') then 'Crypto Transfer'
+    when w.payment_method in ('binance', 'coinbase', 'eth') then 'Crypto Transfer'
     -- instant card transfers
     when w.payment_method = 'instant_card_transfer' then 'Instant Card Transfer'
     else w.payment_method
