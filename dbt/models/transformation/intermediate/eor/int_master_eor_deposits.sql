@@ -218,6 +218,9 @@ shield_deposit_refunds as (
         case
             when ad.accrual_deposit_amount is not null then true
             when sd.standard_deposit_amount is not null then true
+            when shd.shield_deposit_amount is not null then true
+            when sda.severance_deposit_amount is not null then true
+            when esd.expected_standard_deposit_amount is not null then true
         else false
         end as was_any_deposit_collected,
 
