@@ -1,0 +1,32 @@
+version: 2
+
+models:
+
+    - name: stg_paid_platforms__google_user_location_campaign_view
+      description:  |
+        Data Owner: Petter Premberg
+        
+        Mapping table from ID to country code, used for Google ads reporting
+
+      columns:
+        - name: traffic_date
+          description: |
+            {{ doc("stg_paid_platforms_google_user_location_campaign_view__traffic_date") }}
+        - name: country_criterion_id
+          description: |
+            {{ doc("stg_paid_platforms_google_geo_target__country_criterion_id") }}
+        - name: campaign_id
+          description: |
+            {{ doc("stg_paid_platforms_google_user_location_campaign_view__campaign_id") }}
+        - name: campaign_name
+          description: |
+            {{ doc("stg_paid_platforms_google_user_location_campaign_view__campaign_name") }}
+        - name: num_clicks
+          description: |
+            {{ doc("stg_paid_platforms_google_user_location_campaign_view__num_clicks") }}
+        - name: num_impressions
+          description: |
+            {{ doc("stg_paid_platforms_google_user_location_campaign_view__num_impressions") }}
+        - name: cost
+          description: |
+            {{ doc("stg_paid_platforms_google_user_location_campaign_view__cost") }} 
