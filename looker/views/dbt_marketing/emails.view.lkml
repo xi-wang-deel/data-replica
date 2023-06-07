@@ -22,7 +22,7 @@ view: emails {
   ################
 
   dimension_group: sent {
-    group_label: "Timestamps"
+    view_label: "Timestamps"
     type: time
     timeframes: [
       raw,
@@ -37,7 +37,7 @@ view: emails {
   }
 
   dimension_group: delivered {
-    group_label: "Timestamps"
+    view_label: "Timestamps"
     type: time
     timeframes: [
       raw,
@@ -52,7 +52,7 @@ view: emails {
   }
 
   dimension_group: opened {
-    group_label: "Timestamps"
+    view_label: "Timestamps"
     type: time
     timeframes: [
       raw,
@@ -67,7 +67,7 @@ view: emails {
   }
 
   dimension_group: clicked {
-    group_label: "Timestamps"
+    view_label: "Timestamps"
     type: time
     timeframes: [
       raw,
@@ -82,7 +82,7 @@ view: emails {
   }
 
   dimension_group: bounced {
-    group_label: "Timestamps"
+    view_label: "Timestamps"
     type: time
     timeframes: [
       raw,
@@ -97,7 +97,7 @@ view: emails {
   }
 
   dimension_group: marked_spam {
-    group_label: "Timestamps"
+    view_label: "Timestamps"
     type: time
     timeframes: [
       raw,
@@ -112,7 +112,7 @@ view: emails {
   }
 
   dimension_group: opted_out {
-    group_label: "Timestamps"
+    view_label: "Timestamps"
     type: time
     timeframes: [
       raw,
