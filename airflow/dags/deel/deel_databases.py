@@ -104,7 +104,7 @@ def build_dbt_models(**context):
             elif log_level == "warning":
                 logging.warning(log_line)
 
-    command = f"dbt --debug --use-experimental-parser --no-write-json build -s tag:hourly {DBT_CONFIG}"
+    command = f"dbt --use-experimental-parser --no-write-json build -s tag:hourly {DBT_CONFIG}"
     returncode, output = exe_cmd(command)
     parse_log_and_notify()
     if returncode == 0:
@@ -160,7 +160,7 @@ deel_sensor = FivetranSensor(
     connector_id="palm_continually",
     poke_interval=5,
     task_group=deel_dbs_group,
-    execution_timeout=datetime.timedelta(minutes=30),
+    execution_timeout=datetime.timedelta(minutes=45),
     dag=dag,
     timeout=60 * 60,
 )
