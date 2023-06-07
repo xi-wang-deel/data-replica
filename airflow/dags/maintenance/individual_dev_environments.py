@@ -11,7 +11,7 @@ from snowflake_utils import snowflake_connection
 def get_individual_dev_environment_prefixes():
     """
     fetches a list of prefixes for each user
-    that need an individual dev env.
+    who need an individual dev env.
     """
     raw_db = "RAW"
     is_prod = Variable.get("is_prod", "true")
