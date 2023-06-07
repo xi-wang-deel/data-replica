@@ -671,3 +671,63 @@ models:
         - name: created_at
           description: |
             {{ doc("deel_treasury_financial_account_balances_transaction_diffs__created_at") }}
+
+    - name: fact_treasury_account_balance_diffs
+      description: "Capturing treasury account balance differences"
+      columns:
+            - name: balance_diff_id
+              description: surrogate unique key generated from financial_account_id and date
+              tests:
+                - unique
+                - not_null
+
+            - name: financial_account_id
+              description: unique financial account id
+
+            - name: date
+              description: date that treasury balances are recorded
+
+            - name: closing_balance_local_currency
+              description: closing balance in local currency
+
+            - name: opening_balance_local_currency
+              description: opening balance in local currency
+
+            - name: close_open_diff
+              description: closing_balance_local_currency minus opening_balance_local_currency
+
+            - name: incoming_amount
+              description: dollar amount of incoming transactions
+
+            - name: outgoing_amount
+              description: dollar amount of outgoing transactions
+
+            - name: total_incoming_transactions
+              description: aggregated count of transactions incoming
+
+            - name: total_outgoing_transactions
+              description: aggregated count of transactions outgoing
+
+            - name: total_transactions
+              description: on any given day, a financial_account_id may have many transactions. This is counting how many transactions the account had, and it is agg per direction (incoming or outgoing)
+
+            - name: total_incoming_is_reconciled
+              description: aggregated count of incoming transactions that have been reconciled
+
+            - name: total_outgoing_is_reconciled
+              description: aggregated count of outgoing transactions that have been reconciled
+
+            - name: total_is_reconciled
+              description: aggregated count of both incoming and outgoing transactions that have been reconciled
+
+            - name: trs_lc
+              description: total amount transacted and can be incoming or outgoing. Amount in local currency (LC) or USD. This is incoming minus outgoing
+
+            - name: balance_diff
+              description: open_close_diff minus the total amount transacted for the record
+
+            - name: tms_transactions_sum
+              description: treasury management system transaction sum
+
+            - name: tms_balance_diff
+              description: treasury management system balance difference
