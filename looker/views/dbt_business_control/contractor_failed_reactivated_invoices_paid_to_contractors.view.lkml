@@ -110,7 +110,7 @@ view: contractor_failed_reactivated_invoices_paid_to_contractors {
 
   dimension: is_internal_deel_contractor {
     type: string
-    sql: ${TABLE}."is_internal_deel_contractor" ;;
+    sql: ${TABLE}."IS_INTERNAL_DEEL_CONTRACTOR" ;;
   }
 
   dimension: net_position_usd {
