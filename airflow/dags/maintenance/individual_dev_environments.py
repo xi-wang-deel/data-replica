@@ -13,11 +13,17 @@ def get_individual_dev_environment_prefixes():
     fetches a list of prefixes for each user
     that need an individual dev env.
     """
+    raw_db = "RAW"
+    is_prod = Variable.get("is_prod", "true")
+    if is_prod.lower() == "false":
+        raw_db = "DEV_RAW"
+    logging.info("DB: " + raw_db)
+    logging.info("is_prod? " + is_prod)
     change_role = "use role developer;"
-    sql = """
-        select coalesce(env.preferred_db_prefix, u.first_name||left(u.last_name,1)) as prefix
-        from RAW.DATA_TEAM.INDIVIDUAL_ENVIRONMENTS as env
-        inner join SNOWFLAKE.ACCOUNT_USAGE.USERS as u on u.user_id = env.user_id
+    sql = f"""
+         select coalesce(env.preferred_db_prefix, env.first_name||left(env.last_name,1)) as prefix
+        from {raw_db}.DATA_TEAM.INDIVIDUAL_ENVIRONMENTS as env
+        where env.refresh_overnight
     """
     with snowflake_connection() as con:
         cursor = con.cursor()
