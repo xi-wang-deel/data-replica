@@ -38,7 +38,7 @@ hofy_fees as (
         inv.currency_rates['risk']::numeric(38,8) as fx_risk,
         rate * (1 + coalesce(fx_risks, fx_risk, 0)) as _fx_rate
     from
-           {{ date_snapshot('hofy_equipment_snapshot' ,'hofy_equipment_id') }} he
+           {{ ref('stg_deel_public__hofy_equipment') }} he
 
             join {{ date_snapshot('contract_snapshot', 'contract_id') }} c
                 on he.contract_id = c.contract_id

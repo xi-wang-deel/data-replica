@@ -1,10 +1,37 @@
+--fact_hofy_equipments.sql
+
 {{ config(
     materialized = "table",
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = "postgres_rds",
-    tags = ["hofy", "hourly", "transform"]
+    tags = ["hourly"]
 ) }}
 
-select *
+select
+    -- IDs
+    hofy_equipment_id,
+    assignment_id,
+    variant_id,
+    contract_id,
+
+    -- Strings
+    rental_term,
+    brand,
+    product_name,
+    category,
+    status,
+
+    -- Numerics
+
+    -- Booleans
+
+    -- Timestamps
+    monthly_invoicing_start_date,
+    created_at,
+    updated_at,
+    collection_requested_at,
+    delivered_at
+
+    -- Semi-structured data
 from
-    {{ active_snapshot('hofy_equipment_snapshot') }}
+    {{ ref('stg_deel_public__hofy_equipment') }}

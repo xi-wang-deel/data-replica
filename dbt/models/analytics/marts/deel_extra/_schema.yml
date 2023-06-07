@@ -51,40 +51,51 @@ models:
   - name: hofy_activity
     description: |
       Data Owner: Niccolo Massei, Contractor Data Team
-
+  
       DEV Owner: Egor Yatsuk, Extra Team
-      
+  
       Hofy activity table. Each row is: day + id of the Hofy equipment that was active on that day
     columns:
       - name: unique_key
-        description: "Primary key"
+        description: |
+          {{ doc("int_nda_activity__unique_key") }}
         tests:
           - unique
           - not_null
 
       - name: date
-        description: "Any day from 2018 until current date"
+        description: |
+          {{ doc("int_nda_activity__date") }}
 
       - name: is_month_last_day_or_now
-        description: "Whether the date is the last day of the given month or the current date"
+        description: |
+          {{ doc("int_nda_activity__is_month_last_day_or_now") }}
 
       - name: hofy_equipment_id
-        description: "ID of the Hofy equipment"
+        description: |
+          {{ doc("deel_public_hofy_equipment__hofy_equipment_id") }}
 
       - name: delivered_at
-        description: "Date when the Hofy equipment was delivered"
+        description: |
+          {{ doc("deel_public_hofy_equipment__collection_delivered_at") }}
 
       - name: collection_requested_at
-        description: "Date when the request to collect the Hofy equipment was requested"
+        description: |
+          {{ doc("deel_public_hofy_equipment__collection_requested_at") }}
 
       - name: contract_id
-        description: "ID of the contract connected to the Hofy equipment"
+        description: |
+          {{ doc("deel_public_hofy_equipment__contract_id") }}
 
       - name: created_at
-        description: "Date when the Hofy equipment record was created"
+        description: |
+          {{ doc("deel_public_hofy_equipment__created_at") }}
 
       - name: monthly_invoicing_start_date
-        description: "Date when the monthly invoicing for the Hofy equipment was started"
+        description: |
+          {{ doc("deel_public_hofy_equipment__monthly_invoicing_start_date") }}
 
       - name: organization_id
-        description: "Organization tied to the contract id"
+        description: |
+          {{ doc("int_nda_activity__organization_id") }}
+

@@ -29,7 +29,7 @@ hofy_equipments as (
         contract_id,
         created_at,
         monthly_invoicing_start_date
-    from {{ active_snapshot('hofy_equipment_snapshot') }} as h
+    from {{ ref('stg_deel_public__hofy_equipment') }}
 
 ),
 
