@@ -37,9 +37,30 @@ premium_payables as (
         left join {{ ref('fact_contracts') }} as c
         on fi.contract_id = c.contract_id
     where
-        c.is_premium
-        and fi.is_paid
+        fi.is_paid
         and fi.issued_at < current_date()
+        and c.is_premium = true
+    group by 1, 2
+),
+
+deposits as (
+    select
+        date_trunc('month', fi.paid_at) as paid_month,
+        fi.organization_id,
+        count(distinct
+                case
+                    when fi.type = 'EOR_DEPOSIT' then fi.invoice_id
+                end) as total_eor_deposits,
+        count(distinct
+                case
+                    when fi.type = 'SHIELD_DEPOSIT' then fi.invoice_id
+                end) as total_shield_deposits
+    from
+        {{ ref('fact_invoices') }} as fi
+    where
+        fi.is_paid
+        and fi.issued_at < current_date()
+        and type in ('EOR_DEPOSIT', 'SHIELD_DEPOSIT')
     group by 1, 2
 ),
 
@@ -49,6 +70,8 @@ fact_client_premium as (--on fact_org_activity, we don't have contract info for 
         fca.organization_id,
         sum(fca.count_active_premium_contracts) as active_premium_contracts,
         sum(pp.payable_contracts) as payable_premium_contracts,
+        sum(d.total_eor_deposits) as total_eor_deposits,
+        sum(d.total_shield_deposits) as total_shield_deposits,
         sum(fca.count_active_premium_contracts_new) as new_premium_contracts,
         sum(fca.count_eor_contracts_active_new) as new_eor_contracts,
         sum(fca.count_contractor_contracts_active_new) as new_ic_contracts,
@@ -61,6 +84,9 @@ fact_client_premium as (--on fact_org_activity, we don't have contract info for 
         left join premium_payables as pp
             on pp.issued_month = date_trunc('month', fca.day)
             and pp.organization_id = fca.organization_id
+        left join deposits as d
+            on d.paid_month = date_trunc('month', fca.day)
+            and d.organization_id = fca.organization_id
     where
         (fca.is_month_last_day_or_now = 1
             or fca.is_month_last_day_or_now = 0
@@ -119,6 +145,7 @@ union_categories as (--joining all products together
         ifnull(fcp.total_eor_contracts_active, 0) as total_active_contracts,
         total_active_contracts - new_active_contracts as renewing_active_contracts,
         ifnull(fr.total_eor_contracts_payable, 0) as total_payable_contracts,
+        ifnull(fcp.total_eor_deposits, 0) as total_deposits,
         ifnull(fr.eor_revenue, 0) as total_revenue_usd,
         ifnull(nr.new_revenue, 0) as new_revenue_usd
 
@@ -143,6 +170,7 @@ union_categories as (--joining all products together
         ifnull(fcp.contractor_contracts_active, 0) as total_active_contracts,
         total_active_contracts - new_active_contracts as renewing_active_contracts,
         ifnull(fr.contractor_contracts_payable, 0) as total_payable_contracts,
+        0 as total_deposits,
         ifnull(fr.contractor_revenue, 0) as total_revenue_usd,
         ifnull(nr.new_revenue, 0) as new_revenue_usd
     from
@@ -166,6 +194,7 @@ union_categories as (--joining all products together
         ifnull(fcp.shield_contracts_active, 0) as total_active_contracts,
         total_active_contracts - new_active_contracts as renewing_active_contracts,
         ifnull(fr.shield_contracts_payable, 0) as total_payable_contracts,
+        ifnull(fcp.total_shield_deposits, 0) as total_deposits,
         ifnull(fr.shield_revenue, 0) as total_revenue_usd,
         ifnull(nr.new_revenue, 0) as new_revenue_usd
     from
@@ -189,6 +218,7 @@ union_categories as (--joining all products together
         ifnull(fcp.active_premium_contracts, 0) as total_active_contracts,
         total_active_contracts - new_active_contracts as renewing_active_contracts,
         ifnull(fcp.payable_premium_contracts, 0) as total_payable_contracts,
+        0 as total_deposits,
         ifnull(fr.premium_revenue, 0) as total_revenue_usd,
         ifnull(nr.new_revenue, 0) as new_revenue_usd
     from
@@ -212,6 +242,7 @@ union_categories as (--joining all products together
         ifnull(fcp.active_premium_contracts, 0) + ifnull(fcp.shield_contracts_active, 0) + ifnull(fcp.contractor_contracts_active, 0) + ifnull(fcp.total_eor_contracts_active, 0) as total_active_contracts,
         total_active_contracts - new_active_contracts as renewing_active_contracts,
         ifnull(fcp.payable_premium_contracts,0) + ifnull(fr.shield_contracts_payable,0) + ifnull(fr.contractor_contracts_payable,0) + ifnull(fr.total_eor_contracts_payable,0) as total_payable_contracts,
+        ifnull(fcp.total_shield_deposits,0) + ifnull(fcp.total_eor_deposits,0) as total_deposits,
         ifnull(fr.premium_revenue, 0) + ifnull(fr.shield_revenue, 0) + ifnull(fr.contractor_revenue, 0) + ifnull(fr.eor_revenue, 0) as total_revenue_usd,
         sum(ifnull(nr.new_revenue, 0)) as new_revenue_usd
 
@@ -223,7 +254,7 @@ union_categories as (--joining all products together
         left join new_revenues as nr
             on nr.analysed_month = fr.analysed_month
             and nr.organization_id = fr.organization_id
-    group by 1, 2, 3, 4, 5, 6, 7, 8, 9
+    group by 1, 2, 3, 4, 5, 6, 7, 8, 9, 10
 ),
 
 final as (
@@ -240,6 +271,7 @@ final as (
         uc.total_active_contracts,
         uc.renewing_active_contracts,
         uc.total_payable_contracts,
+        uc.total_deposits,
         uc.total_revenue_usd,
         uc.new_revenue_usd,
         round(uc.total_revenue_usd - uc.new_revenue_usd, 2) as renewing_revenue,
