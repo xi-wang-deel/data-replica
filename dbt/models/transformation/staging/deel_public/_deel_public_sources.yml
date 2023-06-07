@@ -24,6 +24,8 @@ sources:
       - name: eorcontracts
       - name: eors
       - name: eorsow
+      - name: eor_sow_amendment_items
+      - name: eor_sow_amendment_logs
       - name: eortaxdata
       - name: eor_health_providers
       - name: eor_contract_benefits
