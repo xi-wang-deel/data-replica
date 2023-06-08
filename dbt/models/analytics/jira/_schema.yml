@@ -619,5 +619,45 @@ models:
         - name: epic_are_issues_closed
           description: ""
 
+    - name: fact_jira_issues_changelog
+      description:  |
+        Owner: Elijah Evans
+        Table showing field updates for each issue and sprint combination. The table only shows records since 2023-01-01.
+        And it only shows records where there was a field change within a sprint. 
 
+      columns:
+        - name: jira_issues_changelog_id
+          description: Unique identifier for each record
+          tests:
+            - not_null
+            - unique
 
+        - name: issue_id
+          description: Unique identifier for each ticket created
+
+        - name: sprint_id
+          description: Unique identifier for each sprint created
+
+        - name: field_name
+          description: Unique identifier for each field, also the field name in Jira
+
+        - name: new_field_value
+          description: New value in field in Jira
+
+        - name: field_option_name
+          description: String value for field option, only shows up if field is an option field type
+
+        - name: status_update
+          description: Indicates updated field status
+
+        - name: update_is_active
+          description: ""
+
+        - name: field_changed_by
+          description: Jira user name for who changed field
+
+        - name: was_change_in_sprint
+          description: Boolean to indicate if field was updated on issue within a sprint
+
+        - name: field_updated_at
+          description: Timestamp for field update
