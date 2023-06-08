@@ -6,6 +6,10 @@ Identifier for an account in Salesforce
 Name of an account in Salesforce
 {% enddocs %}
 
+{% docs stg_salesforce_deel_accounts__account_billing_country_name %}
+Billing country of the account
+{% enddocs %}
+
 {% docs stg_salesforce_deel_accounts__organization_id %}
 ID of an organization; a higher level entity above Salesforce account
 {% enddocs %}
