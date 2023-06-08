@@ -6,7 +6,12 @@ include: "../views/dbt_postgres_rds/*.view.lkml"
 # Specific includes, order alphabetically
 include: "../views/dbt_deel_invoicing/*.view.lkml"
 include: "../views/dbt_payments_sorted/*.view.lkml"
+include: "../views/dbt_marketing/*.view.lkml"
+include: "../views/dbt_sales/*.view.lkml"
 
+
+#case sensistivity
+case_sensitive: no
 
 ################
 #---EXPLORES---#
@@ -38,11 +43,50 @@ explore: deel_invoicing_line_item {
   }
 
   join: dim_organization {
-  view_label: "Converted Organizations"
+  # view_label: "External Client Becomes Deel Client"
+  # hiding to keep the explore clean
+  view_label: ""
   type: left_outer
   relationship: many_to_one
-  sql_on: ${deel_invoicing_invoice.recipient_name} = ${dim_organization.company_name}
+  sql_on: lower(${deel_invoicing_invoice.recipient_name}) = lower(${dim_organization.company_name})
           AND ${deel_invoicing_invoice.created_raw} < ${dim_organization.created_at_raw};;
-  fields: [dim_organization.organization_id, dim_organization.company_name, dim_organization.created_at_date, dim_organization.created_at_month]
+  }
+
+  join: salesforce_prospects {
+    # view_label: "External Client Becomes SF Lead"
+    # hiding to keep the explore clean
+    view_label: ""
+    type: left_outer
+    relationship: many_to_many
+    sql_on: lower(${deel_invoicing_invoice.recipient_name}) = lower(${salesforce_prospects.company})
+      AND ${deel_invoicing_invoice.created_raw} < ${salesforce_prospects.prospect_created_raw};;
+  }
+
+  join: salesforce_model {
+    # view_label: "External Client Is Non-Closed SF Qualified Lead"
+    # hiding to keep the explore clean
+    view_label: ""
+    type: left_outer
+    relationship: many_to_many
+    sql_on: lower(${deel_invoicing_invoice.recipient_name}) = lower(${salesforce_model.account_name})
+      AND ${deel_invoicing_invoice.created_raw} > ${salesforce_model.account_created_date_date}
+      AND ${salesforce_model.stage_name} not in ('Closed Won');;
+  }
+
+  join: marketing_interaction {
+    from: salesforce_prospects
+    # view_label: "External Client Interacted With Deel Marketing Tools After Receiving The Invoice (But Not a Deel Client yet)"
+    # hiding to keep the explore clean
+    view_label: ""
+    type: left_outer
+    relationship: many_to_many
+    sql_on: lower(${deel_invoicing_invoice.recipient_name}) = lower(${salesforce_prospects.company})
+      AND ${deel_invoicing_invoice.created_raw} < ${salesforce_prospects.prospect_created_raw}
+      -- excluding prospects that might be clients
+      AND ${salesforce_prospects.is_won} = false
+      -- including any marketing contact
+      AND ${salesforce_prospects.lead_source_type} = 'Inbound'
+      -- the falw is that it includes companies that might already qualify as accounts
+      ;;
   }
 }

@@ -212,6 +212,43 @@ view: deel_invoicing_invoice {
     label: "Count Distinct Recipients"
     type: count_distinct
     sql: ${recipient_name} ;;
-    drill_fields: [invoice_id, issued_raw, issuer_name, sorted_auth_user.deel_profile_id, recipient_name, recipient_billing_address, recipient_tax_id, dim_organization.organization_id, dim_organization.company_name, dim_organization.created_at_date]
+    drill_fields: [invoice_id, created_raw, issuer_name, sorted_auth_user.deel_profile_id, recipient_name]
+  }
+
+  measure: count_recipients_converted_deel_clients {
+    label: "Count Distinct Recipients Converted to Deel Clients"
+    description: "Count of external invoice recipients that have later on been converted to Deel clients. The conversion is inferred by checking that the date of reception of the invoice is prior to the date of creation of the Deel organization profile"
+    type: count_distinct
+    sql: ${recipient_name} ;;
+    drill_fields: [invoice_id, created_raw, issuer_name, sorted_auth_user.deel_profile_id, recipient_name, dim_organization.organization_id, dim_organization.company_name]
+    filters: [dim_organization.company_name: "-NULL"]
+  }
+
+  measure: count_recipients_converted_sf_leads {
+    label: "Count Distinct Recipients Converted Later to SF Leads"
+    description: "Count of external invoice recipients that have later on been added to Salesforce. The conversion is inferred by checking that the date of reception of the invoice is prior to the date of creation of the Salesforce prospect"
+    type: count_distinct
+    sql: ${recipient_name} ;;
+    drill_fields: [invoice_id, created_raw, issuer_name, sorted_auth_user.deel_profile_id, recipient_name, salesforce_prospects.company]
+    filters: [salesforce_prospects.company: "-NULL"]
+  }
+
+  measure: count_recipients_non_closed_sf_qualified_account {
+    label: "Count Distinct Recipients That Are Non-Closed-Won SF Accounts"
+    description: "Count of external invoice recipients that already exist in Salesforce as non-closed-won accounts. The pre-existence of the client in Salesforce is inferred by checking that the date of reception of the invoice is after the date of creation of the Salesforce account"
+    type: count_distinct
+    sql: ${recipient_name} ;;
+    drill_fields: [invoice_id, created_raw, issuer_name, sorted_auth_user.deel_profile_id, recipient_name, salesforce_model.account_name]
+    filters: [salesforce_model.account_name: "-NULL"]
+  }
+
+
+  measure: count_recipients_who_interacted_with_marketing_tools {
+    label: "Count Distinct Recipients That Interacted With Marketing Tools After"
+    description: "Count of external invoice recipients that interacted with the Deel marketing tools after receiving the invoice (but are not Deel clients yet). The post-interaction of the recipient with the Deel marketing tools is inferred by checking that the date of reception of the invoice is prior to the date of the creation of the inboud prospect in Salesforce"
+    type: count_distinct
+    sql: ${recipient_name} ;;
+    drill_fields: [invoice_id, created_raw, issuer_name, sorted_auth_user.deel_profile_id, recipient_name, marketing_interaction.company]
+    filters: [marketing_interaction.company: "-NULL"]
   }
 }
