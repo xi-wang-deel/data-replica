@@ -1,0 +1,29 @@
+version: 2
+
+models:
+
+    - name: stg_paid_platforms__facebook_adset_country_insights
+      description:  |
+        Data Owner: Petter Premberg
+        
+        Platform data from Facebook Ads, used for paid performance reporting
+
+      columns:
+        - name: traffic_date
+          description: |
+            {{ doc("stg_paid_platforms_facebook_adset_country_insights__traffic_date") }}
+        - name: iso_country_code_2
+          description: |
+            {{ doc("stg_paid_platforms_facebook_adset_country_insights__iso_country_code_2") }}
+        - name: campaign_id
+          description: |
+            {{ doc("stg_paid_platforms_facebook_adset_country_insights__campaign_name") }}
+        - name: num_clicks
+          description: |
+            {{ doc("stg_paid_platforms_facebook_adset_country_insights__num_clicks") }}
+        - name: num_impressions
+          description: |
+            {{ doc("stg_paid_platforms_facebook_adset_country_insights__num_impressions") }}
+        - name: cost
+          description: |
+            {{ doc("stg_paid_platforms_facebook_adset_country_insights__cost") }} 

@@ -20,8 +20,8 @@ final as (
         geo.iso_country_code_2,
         campaign_stats.campaign_id,
         campaign_stats.campaign_name,
-        'google' as platform_medium,
-        'paid_ads' as platform_channel,
+        'google' as platform_source,
+        'paid-search' as platform_medium,
         sum(campaign_stats.num_clicks) as num_clicks,
         sum(campaign_stats.num_impressions) as num_impressions,
         sum(campaign_stats.cost) as cost

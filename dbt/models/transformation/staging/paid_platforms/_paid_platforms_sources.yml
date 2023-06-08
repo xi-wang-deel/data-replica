@@ -67,6 +67,7 @@ sources:
     database: RAW
     tables:
       - name: adset_insights
+      - name: ad_set_history
       - name: adset_insights_actions
       - name: adset_country_insights
       - name: all_levels_insights
