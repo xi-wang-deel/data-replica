@@ -27,7 +27,7 @@ financial_transactions_diffs as (
         transactions_sum,
         balance_diff,
         calculation_day
-    from {{ ref('stg_deel_treasury_financial_account_balances_transaction_diffs') }}
+    from {{ ref('stg_deel_treasury__financial_account_balances_transaction_diffs') }}
 ),
 
 transactions_table as (
