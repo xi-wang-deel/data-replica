@@ -188,6 +188,15 @@ dispute_duration_2 as (
     from dispute_duration_1
     group by 1
     having dispute_raised_date is not null
+),
+
+blocked_contractors as (
+    select entity_id as profile_id
+    from {{ ref('fact_screenings') }}
+    where true
+        and status = 'blocked'
+        and type = 'userBlock'
+        and entity_type = 'Profile'
 )
 
 select distinct
@@ -291,6 +300,7 @@ select distinct
     end as user_source_type,
     bp.is_hris_beta_flag,
     iff(ui.email is not null, true, false) as is_unsubscribed,
+    (bc.profile_id is not null) as is_contractor_blocked,
     bp.archived_at,
     ebp.employee_has_contractor_profile
 from
@@ -333,3 +343,5 @@ from
         on ui.email = bp.email
     left join employee_profiles_with_both_profiles ebp
         on ebp.profile_id = bp.profile_id
+    left join blocked_contractors as bc
+        on bc.profile_id = bp.profile_id
