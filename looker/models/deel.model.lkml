@@ -6,6 +6,7 @@ include: "../views/dbt_postgres_rds/*.view.lkml"
 # Specific includes, order alphabetically
 include: "../views/dbt_eor/*.view.lkml"
 include: "../views/dbt_fintech/*.view.lkml"
+include: "../views/dbt_finance/*.view.lkml"
 include: "../views/dbt_okrs/*.view.lkml"
 include: "../views/dbt_payments/*.view.lkml"
 include: "../views/dbt_product/*.view.lkml"
@@ -129,6 +130,9 @@ explore: contracts_activity {
     sql_on: ${core_ops_country_owner.country_code}::text = ${eor_contracts.employment_country} ;;
     relationship: one_to_many
   }
+}
+
+explore: contractor_balances {
 }
 
 explore: fact_contracts {

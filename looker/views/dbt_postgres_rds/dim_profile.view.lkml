@@ -31,6 +31,12 @@ view: dim_profile {
     group_label: "Contractor dimensions"
   }
 
+  dimension: is_contractor_blocked {
+    type: yesno
+    sql: ${TABLE}."IS_CONTRACTOR_BLOCKED" ;;
+    group_label: "Contractor dimensions"
+  }
+
   dimension_group: birth {
     type: time
     timeframes: [
