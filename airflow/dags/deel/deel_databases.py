@@ -27,7 +27,7 @@ default_args = {
     "on_failure_callback": slack_alert,
     "retries": 0,
     "retry_delay": datetime.timedelta(minutes=1),
-    "sla": datetime.timedelta(minutes=45),
+    "sla": datetime.timedelta(minutes=120),
 }
 
 
@@ -160,7 +160,7 @@ deel_sensor = FivetranSensor(
     connector_id="palm_continually",
     poke_interval=5,
     task_group=deel_dbs_group,
-    execution_timeout=datetime.timedelta(minutes=45),
+    execution_timeout=datetime.timedelta(minutes=61),
     dag=dag,
     timeout=60 * 60,
 )
