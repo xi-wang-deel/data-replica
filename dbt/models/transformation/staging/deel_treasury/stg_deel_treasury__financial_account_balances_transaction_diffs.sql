@@ -1,4 +1,4 @@
--- stg_deel_treasury_financial_account_balances_transaction_diffs.sql
+-- stg_deel_treasury__financial_account_balances_transaction_diffs.sql
 
 {{
   config(

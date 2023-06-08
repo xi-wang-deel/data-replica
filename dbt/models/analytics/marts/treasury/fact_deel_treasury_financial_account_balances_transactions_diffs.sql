@@ -19,7 +19,7 @@ with final as (
         calculation_day,
         created_at
     from
-        {{ ref('stg_deel_treasury_financial_account_balances_transaction_diffs') }}
+        {{ ref('stg_deel_treasury__financial_account_balances_transaction_diffs') }}
 )
 
 select *
