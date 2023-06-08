@@ -12,7 +12,6 @@ with base_revs as (
         org.organization_id,
         org.name,
         org.company_size_segment,
-        ifnull(org.cs_customer_tier, 'Other') as customer_tier,
         org.first_payment_date,
         org.last_payment_date,
         datediff('day', org.first_payment_date, current_date()) as possible_days,
@@ -30,7 +29,7 @@ with base_revs as (
         {{ ref('dim_organization') }} org
         left join {{ ref('fact_revenues') }} rev 
             on org.organization_id = rev.organization_id
-    group by 1,2,3,4,5,6,7,8,9,10
+    group by 1,2,3,4,5,6,7,8,9
     order by 1
 ),
 
