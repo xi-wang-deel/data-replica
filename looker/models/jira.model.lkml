@@ -305,6 +305,13 @@ explore: fact_jira_sprints_history {
     sql_on: ${fact_jira_issues.id} = ${jira_slas.issue_id} ;;
     relationship: one_to_many
   }
+
+  join: jira_changelog {
+    from:  fact_jira_issues_changelog
+    type:  left_outer
+    sql_on: ${fact_jira_issues.id} = ${jira_changelog.issue_id} ;;
+    relationship:  one_to_many
+  }
 }
 
 explore: legal_jiras {
