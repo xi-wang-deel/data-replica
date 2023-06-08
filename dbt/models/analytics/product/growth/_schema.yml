@@ -1,0 +1,47 @@
+version: 2
+
+models:
+  - name: organization_monthly_growth_revenue
+    description: |
+      Owner: Elijah Evans
+      Slack Channel ID: C05B5SLE8CX
+      
+      Table used by the Growth Product team to understand the first 365 days of an organization's tenure at Deel. 
+      This aggregates the monthly values by month and customer tier. 
+
+    columns:
+      - name: organization_monthly_growth_revenue_id
+        description: ""
+        tests:
+          - unique
+          - not_null
+
+      - name: month_date
+        description: "Calendar year/month in YYYY-MM-DD format to aggregate data by month and year"
+
+      - name: customer_tier
+        description: "Customer service customer_tier grouping. The values are Strategic, Tier 1 - 4, and Other"
+
+      - name: count_orgs
+        description: "Count of unique organizations by month and customer tier"
+
+      - name: count_churned
+        description: "Count of unique churned organizations, in that month, by month and customer tier."
+
+      - name: pct_churned
+        description: "Percent of unique organizations in that month that churned"
+
+      - name: avg_months_tenure_per_org
+        description: "The average months of tenure as a Deel customer for all organizations in that month and tier"
+
+      - name: median_months_tenure_per_org
+        description: "The median months of tenure as a Deel customer for all organizations in that month and tier"
+
+      - name: total_monthly_revenue_growth
+        description: "Sum of all monthly revenue growth in that month and customer tier"
+
+      - name: avg_monthly_revenue_growth_per_organization
+        description: "Average monthly revenue growth per organization in that month and customer tier"
+
+      - name: median_monthly_revenue_growth_per_organization
+        description: "Median monthly revenue growth per organization in that month and customer tier"

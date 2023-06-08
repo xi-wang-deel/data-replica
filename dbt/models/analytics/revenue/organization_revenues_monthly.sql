@@ -1,3 +1,5 @@
+-- organization_revenues_monthly.sql
+
 {{ config(
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
