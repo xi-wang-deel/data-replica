@@ -650,6 +650,34 @@ view: fact_eor_contracts {
     description: "Whether the quote has been rejected"
   }
 
+  dimension: is_ea_review_enabled {
+    group_label: "EA Client Review" 
+    type: yesno
+    sql:  ${TABLE}."IS_EA_REVIEW_ENABLED" ;;
+    description: "Indicates whether the client has requested to review the EA before Deel sends to employee"
+  }
+
+    dimension_group: ea_client_reviewed_at {
+    group_label: "EA Client Review"
+    type: time
+    timeframes: [
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."EA_CLIENT_REVIEW_AT" ;;
+  }
+
+  dimension: ea_request_changes_reason {
+    group_label: "EA Client Review"
+    type: string
+    sql:  ${TABLE}."EA_REQUEST_CHANGES_REASON" ;;
+    description: "Type of change client would like to make to the EA before sending to the employee"
+  }
+
   ################
   #---  SETS  ---#
   ################
@@ -709,6 +737,13 @@ view: fact_eor_contracts {
     value_format: "0.00"
     sql: ${ammendments_count} ;;
     drill_fields: [detail*]
+  }
+
+    measure: count_contracts_ea_review_enabled {
+    type: count
+    filters: [is_ea_review_enabled: "true"]
+    drill_fields: [detail*]
+    description: "Number of contracts where reviewing the EA before sending to the employee is allowed or not"
   }
 
   measure: count_contracts_w_mobility_rev {

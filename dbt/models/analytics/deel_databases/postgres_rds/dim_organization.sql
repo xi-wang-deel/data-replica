@@ -278,6 +278,8 @@ select distinct
     bo.has_early_invoice_processing,
     bo.is_ea_redlining_allowed,
     bo.ea_redlining_enabled_date,
+    bo.is_ea_review_allowed,
+    bo.ea_review_default_value,
     bo.organization_admin_emails,
     bo.team_manager_emails,
     bo.msa_client_first_signature_timestamp,

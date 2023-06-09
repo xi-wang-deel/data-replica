@@ -95,6 +95,8 @@ select
     aopt.netx_days_until_payment_due,
     org.has_early_invoice_processing,
     org.is_ea_redlining_allowed,
+    org.is_ea_review_allowed,
+    org.ea_review_default_value,
     org.deel_hr_enabled,
     org.deel_hr_access_status_changed_at,
     iff(falpipo.first_deposit_date is null or falpipo.first_payment_date is null,

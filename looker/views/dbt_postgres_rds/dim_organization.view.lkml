@@ -439,6 +439,20 @@ view: dim_organization {
     sql: ${TABLE}."PARTNER_REF_CODE" ;;
   }
 
+  dimension: is_ea_review_allowed {
+    group_label: "EA Client Review"
+    type: yesno
+    sql: ${TABLE}."IS_EA_REVIEW_ALLOWED" ;;
+    description: "Whether reviewing the EA before sending to the employee is allowed or not"
+  }
+
+  dimension: ea_review_default_value {
+    group_label: "EA Client Review"
+    type: yesno
+    sql: ${TABLE}."EA_REVIEW_DEFAULT_VALUE" ;;
+     description: "Default boolean value as to whether reviewing the EA before sending to the employee is allowed or not"
+  }
+
   dimension: total_contracts_active {
     type: number
      group_label: "Active contracts - dimension"
@@ -700,6 +714,13 @@ view: dim_organization {
     type: count_distinct
     sql: ${id} ;;
     drill_fields: [id, legal_company_name, company_name, csm]
+  }
+
+  measure: count_ea_review_allowed {
+    type: count_distinct
+    filters: [is_ea_review_allowed: "true"]
+    drill_fields: [detail*]
+    description: "Number of organisations where reviewing the EA before sending to the employee is allowed"
   }
 
   measure: count_ea_redlining_allowed {

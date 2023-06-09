@@ -37,6 +37,10 @@ select
     registered_by_icp_at,
     country_data_version_id,
 
+    ea_review_enabled as is_ea_review_enabled,
+    ea_client_reviewed_at,
+    ea_request_changes_reason,
+    
     workvisa as has_work_visa, 
     quote,
     quotestartdate as quote_start_date,
