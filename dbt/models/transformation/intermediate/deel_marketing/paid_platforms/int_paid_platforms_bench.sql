@@ -1,0 +1,39 @@
+-- int_paid_platforms_bench.sql
+
+{{ config(
+    schema = 'marketing',
+    materialized = 'view',
+    tags = ['google']
+  ) }}
+
+with campaign_stats as (
+    select * from {{ ref('stg_paid_platforms__bench_reports') }}
+),
+
+final as (
+    select
+        traffic_date,
+        iso_country_code_2,
+        null as campaign_id,
+        campaign_name,
+        case
+            when platform = 'Yahoo DSP' then 'yahoo-ads'
+            when platform = 'Taboola Ads' then 'taboola'
+            when platform = 'The Trade Desk' then 'thetradedesk'
+            when platform = 'Meta Ads Manager' then 'facebook'
+            when platform = 'LinkedIn Campaign Manager' then 'linkedin'
+            else 'other-paid'
+        end as platform_source,
+        case
+            when platform in ('Yahoo DSP', 'Taboola Ads') then 'native-ads'
+            when platform in ('Meta Ads Manager', 'LinkedIn Campaign Manager') then 'paid-social'
+            when platform = 'The Trade Desk' then 'display'
+            else 'other-paid'
+        end as platform_medium,
+        num_clicks,
+        num_impressions,
+        cost
+    from campaign_stats
+)
+
+select * from final

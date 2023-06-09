@@ -2,16 +2,12 @@
 
 {{ config(
     materialized = 'view',
-    schema = 'marketing',
+    schema = 'paid_platforms_deel',
     tags = ['google']
   )
 }}
 
-with source as (
-    select * from {{ source('google_ads_new_api','user_location_campaign_view') }}
-),
-
-renamed as (
+with final as (
     select
         date as traffic_date,
         country_criterion_id,
@@ -20,7 +16,7 @@ renamed as (
         clicks as num_clicks,
         impressions as num_impressions,
         cost_micros / 1000000.0 as cost
-    from source
+    from {{ source('google_ads_new_api','user_location_campaign_view') }}
 )
 
-select * from renamed
+select * from final

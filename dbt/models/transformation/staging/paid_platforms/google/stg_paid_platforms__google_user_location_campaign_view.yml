@@ -6,12 +6,12 @@ models:
       description:  |
         Data Owner: Petter Premberg
         
-        Mapping table from ID to country code, used for Google ads reporting
+        Mapping table from ID to country code, used for Google ads reporting. Source: Fivetran
 
       columns:
         - name: traffic_date
           description: |
-            {{ doc("stg_paid_platforms_google_user_location_campaign_view__traffic_date") }}
+            {{ doc("stg_paid_platforms__traffic_date") }}
         - name: country_criterion_id
           description: |
             {{ doc("stg_paid_platforms_google_geo_target__country_criterion_id") }}
@@ -23,10 +23,10 @@ models:
             {{ doc("stg_paid_platforms_google_user_location_campaign_view__campaign_name") }}
         - name: num_clicks
           description: |
-            {{ doc("stg_paid_platforms_google_user_location_campaign_view__num_clicks") }}
+            {{ doc("stg_paid_platforms__num_clicks") }}
         - name: num_impressions
           description: |
-            {{ doc("stg_paid_platforms_google_user_location_campaign_view__num_impressions") }}
+            {{ doc("stg_paid_platforms__num_impressions") }}
         - name: cost
           description: |
-            {{ doc("stg_paid_platforms_google_user_location_campaign_view__cost") }} 
+            {{ doc("stg_paid_platforms__cost") }} 

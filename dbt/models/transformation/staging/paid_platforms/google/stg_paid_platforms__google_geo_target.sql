@@ -2,20 +2,16 @@
 
 {{ config(
     materialized = 'view',
-    schema = 'marketing',
+    schema = 'paid_platforms_deel',
     tags = ['google']
   )
 }}
 
-with source as (
-    select * from {{ source('google_ads_new_api','geo_target') }}
-),
-
-renamed as (
+with final as (
     select
         id as country_criterion_id,
         country_code as iso_country_code_2
-    from source
+    from {{ source('google_ads_new_api','geo_target') }}
 )
 
-select * from renamed
+select * from final

@@ -1,4 +1,4 @@
--- int_paid_platforms_google
+-- int_paid_platforms_facebook.sql
 
 {{ config(
     schema = 'marketing',
@@ -31,13 +31,12 @@ final as (
         campaign_stats.campaign_name,
         'facebook' as platform_source,
         'paid-social' as platform_medium,
-        sum(campaign_stats.num_clicks) as num_clicks,
-        sum(campaign_stats.num_impressions) as num_impressions,
-        sum(campaign_stats.cost) as cost
+        campaign_stats.num_clicks,
+        campaign_stats.num_impressions,
+        campaign_stats.cost
     from campaign_stats
     left join current_names
         on campaign_stats.campaign_name = current_names.campaign_name
-    {{ dbt_utils.group_by(n=4) }}
 )
 
 select * from final

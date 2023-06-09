@@ -1,4 +1,4 @@
--- int_paid_platforms_google
+-- int_paid_platforms_google.sql
 
 {{ config(
     schema = 'marketing',
@@ -22,13 +22,12 @@ final as (
         campaign_stats.campaign_name,
         'google' as platform_source,
         'paid-search' as platform_medium,
-        sum(campaign_stats.num_clicks) as num_clicks,
-        sum(campaign_stats.num_impressions) as num_impressions,
-        sum(campaign_stats.cost) as cost
+        campaign_stats.num_clicks,
+        campaign_stats.num_impressions,
+        campaign_stats.cost
     from campaign_stats
     left join geo
         on campaign_stats.country_criterion_id = geo.country_criterion_id
-    {{ dbt_utils.group_by(n=4) }}
 )
 
 select * from final

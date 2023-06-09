@@ -1,13 +1,26 @@
-{% docs stg_paid_platforms_google_geo_target__iso_country_code_2 %}
+{% docs stg_paid_platforms__traffic_date %}
+Date for aggregated ad performance data for the platform in question
+{% enddocs %}
+
+{% docs stg_paid_platforms__iso_country_code_2 %}
 2-letter ISO country code
 {% enddocs %}
 
-{% docs stg_paid_platforms_google_geo_target__country_criterion_id %}
-Identifier for a country in Google's Ad sources
+{% docs stg_paid_platforms__num_clicks %}
+Number of clicks on Deel's ads, based on the platform's API
 {% enddocs %}
 
-{% docs stg_paid_platforms_google_user_location_campaign_view__traffic_date %}
-Date for aggregated Google ad performance data
+{% docs stg_paid_platforms__num_impressions %}
+Number of impressions (when an ad was displayed to a user) of Deel's ads, based on the platform's API
+{% enddocs %}
+
+{% docs stg_paid_platforms__cost %}
+The cost of paid advertising, based on the platform's API
+{% enddocs %}
+
+
+{% docs stg_paid_platforms_google_geo_target__country_criterion_id %}
+Identifier for a country in Google's Ad sources
 {% enddocs %}
 
 {% docs stg_paid_platforms_google_user_location_campaign_view__campaign_id %}
@@ -18,42 +31,9 @@ Identifier for a Google ad campaign
 The name of a Google ad campaign
 {% enddocs %}
 
-{% docs stg_paid_platforms_google_user_location_campaign_view__num_clicks %}
-Number of ad clicks
-{% enddocs %}
-
-{% docs stg_paid_platforms_google_user_location_campaign_view__num_impressions %}
-Number of ad impressions; when an ad was displayed to a user
-{% enddocs %}
-
-{% docs stg_paid_platforms_google_user_location_campaign_view__cost %}
-The cost of paid advertising on Google
-{% enddocs %}
-
-
-
-{% docs stg_paid_platforms_facebook_adset_country_insights__traffic_date %}
-Date for aggregated Facebook ad performance data
-{% enddocs %}
-
-{% docs stg_paid_platforms_facebook_adset_country_insights__iso_country_code_2 %}
-2-letter ISO country code
-{% enddocs %}
 
 {% docs stg_paid_platforms_facebook_adset_country_insights__campaign_name %}
 Name of a Facebook ad set (in order to coordinate with other platforms we call adset "campaign")
-{% enddocs %}
-
-{% docs stg_paid_platforms_facebook_adset_country_insights__num_clicks %}
-Number of ad clicks
-{% enddocs %}
-
-{% docs stg_paid_platforms_facebook_adset_country_insights__num_impressions %}
-Number of ad impressions; when an ad was displayed to a user
-{% enddocs %}
-
-{% docs stg_paid_platforms_facebook_adset_country_insights__cost %}
-The cost of paid advertising on Facebook
 {% enddocs %}
 
 {% docs stg_paid_platforms_facebook_adset_history__campaign_id %}
@@ -63,3 +43,74 @@ Identifier for a Facebook ad set (in order to coordinate with other platforms we
 {% docs stg_paid_platforms_facebook_adset_history__updated_at %}
 The last time a Facebook adset was updated
 {% enddocs %}
+
+
+{% docs stg_paid_platforms_bench_reports__campaign_name %}
+Name of a Bench campaign, based on landing page URL
+{% enddocs %}
+
+
+{% docs stg_paid_platforms_blind_reports__campaign_name %}
+Name of a Blind ad campaign, based on line_item
+{% enddocs %}
+
+
+{% docs stg_paid_platforms_capterra__campaign_name %}
+Mapping from Category in Capterra to campaign name, as specified by the Marketing team
+{% enddocs %}
+
+
+{% docs stg_paid_platforms_funnel_data_linkedin__campaign_id %}
+Identifier of a campaign in LinkedIn
+{% enddocs %}
+
+{% docs stg_paid_platforms_funnel_data_linkedin__campaign_name %}
+Name of an ad campaign in LinkedIn
+{% enddocs %}
+
+
+{% docs stg_paid_platforms_funnel_data_bing_campaign_history__campaign_name %}
+Name of an ad campaign in Bing
+{% enddocs %}
+
+{% docs stg_paid_platforms_funnel_data_bing_campaign_performance_daily_report__campaign_id %}
+Name of an ad campaign in Bing
+{% enddocs %}
+
+
+{% docs stg_paid_platforms_peoplemanagingpeople__campaign_name %}
+Mapping from "listicle_name" sent by the provider on email to a list of campaign names written by our Marketing team
+{% enddocs %}
+
+
+{% docs stg_paid_platforms_quora__campaign_id %}
+Identifier of an ad set on Quora 
+{% enddocs %}
+
+{% docs stg_paid_platforms_quora__campaign_name %}
+Name of an ad set on Quora
+{% enddocs %}
+
+
+{% docs stg_paid_platforms_tiktok__campaign_id %}
+Identifier of an adgroup on TikTok 
+{% enddocs %}
+
+{% docs stg_paid_platforms_tiktok__campaign_name %}
+Name of an ad set on TikTok
+{% enddocs %}
+
+
+{% docs stg_paid_platforms_twitter_ads_line_item_report__campaign_id %}
+Identifier of a line_item (we use this as Campaign) on Twitter
+{% enddocs %}
+
+{% docs stg_paid_platforms_twitter_ads_line_item_history__campaign_name %}
+Name of a line_item (we use this as Campaign) on Twitter
+{% enddocs %}
+
+{% docs stg_paid_platforms_twitter_ads_line_item_history__updated_at %}
+The timestamp of when a line_item was updated on Twitter
+{% enddocs %}
+
+

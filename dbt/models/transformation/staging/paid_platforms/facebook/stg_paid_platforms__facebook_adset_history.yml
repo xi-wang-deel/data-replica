@@ -1,12 +1,12 @@
 version: 2
 
 models:
+    - name: stg_paid_platforms__facebook_adset_history
 
-    - name: facebook_adset_country_insights
       description:  |
         Data Owner: Petter Premberg
 
-        Mapping table from adset ID to adset name, used for Facebook reporting
+        Mapping table from adset ID to adset name, used for Facebook reporting. Source: Fivetran
 
       columns:
         - name: campaign_id
