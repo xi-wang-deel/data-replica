@@ -112,6 +112,60 @@ view: salesforce_opportunities {
     sql: ${TABLE}."LOST_SUB_REASON" ;;
   }
 
+  dimension: product_code_list {
+    group_label: "Opportunity Products"
+    description: "List of products that are related to opportunity"
+    type: string
+    sql: ${TABLE}."PRODUCT_CODE_LIST" ;;
+  }
+
+  dimension: is_multiple_product {
+    group_label: "Opportunity Products"
+    description: "Distinct count of products related to opportunity. True if multiple different products are related to opportunity."
+    type: yesno
+    sql: CONTAINS(${TABLE}."PRODUCT_CODE_LIST", '|') ;;
+  }
+
+  dimension: eor_quantity {
+    group_label: "Opportunity Products"
+    label: "Total # EOR Products"
+    description: "Count of EOR products related to opportunity"
+    type: number
+    sql: ${TABLE}."EOR_QUANTITY" ;;
+  }
+
+  dimension: ic_quantity {
+    group_label: "Opportunity Products"
+    label: "Total # IC Products"
+    description: "Count of IC products related to opportunity"
+    type: number
+    sql: ${TABLE}."IC_QUANTITY" ;;
+  }
+
+  dimension: gp_quantity {
+    group_label: "Opportunity Products"
+    label: "Total # GP Products"
+    description: "Count of GP products related to opportunity"
+    type: number
+    sql: ${TABLE}."GP_QUANTITY" ;;
+  }
+
+  dimension: shd_quantity {
+    group_label: "Opportunity Products"
+    label: "Total # SHD Products"
+    description: "Count of SHD products related to opportunity"
+    type: number
+    sql: ${TABLE}."SHD_QUANTITY" ;;
+  }
+
+  dimension: dhr_quantity {
+    group_label: "Opportunity Products"
+    label: "Total # DHR Products"
+    description: "Count of DHR products related to opportunity"
+    type: number
+    sql: ${TABLE}."DHR_QUANTITY" ;;
+  }
+
   dimension: num_expected_ics {
     group_label: "Opportunity Expected Values"
     label: "Total # Expected ICs"
