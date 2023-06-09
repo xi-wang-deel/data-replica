@@ -8,6 +8,23 @@ Contract ID from Deel platform.
 
 {% docs int_churn_and_retention__contract_activity_type %}
 Contract churn activity label, derived from revenue changes month over month.
+
+| Activity Type     | Description                                                         |
+|-------------------|---------------------------------------------------------------------|
+| new               | first month that both, contract and organization record revenue     |
+| upsell            | an existing organization has a new contract                         |
+| price up          | positive revenue change when compared to previous month             |
+| flat              | either local or US based revenue is equal to previous month         |
+| price down        | negative revenue change when compared to previous month             |
+| at risk           | no revenue records* recorded for a first consecutive month          |
+| no payment        | no revenue records* recorded for a second consecutive month         |
+| return price up   | positive revenue change after contract labeled at risk              |
+| return flat       | either local or US based revenue is equal to previous at risk month |
+| return price down | negative revenue change after contract labeled at risk              |
+| saved price up    | positive revenue change after contract labeled no payment           |
+| saved flat        | US revenue is equal after contract labeled at risk                  |
+| saved price down  | negative revenue change after contract labeled no payment           |
+* no revenue records means that we have a lack of any records. If a contract records with $0 then we treat this as a realized record.
 {% enddocs %}
 
 {% docs int_churn_and_retention__is_contract_churn_final %}
@@ -16,6 +33,18 @@ True when churn event is latest activity from contract, meaning the contract did
 
 {% docs int_churn_and_retention__organization_activity_type %}
 Org churn activity label, derived from revenue and contract changes month over month.
+
+| Activity Type      | Description                                                         |
+|--------------------|---------------------------------------------------------------------|
+| new                | organizations’ first month with revenue records                     |
+| growth             | realized MRR is higher than the expected MRR (excluding flat MRR*)  |
+| flat               | realized MRR is within +/-1 from expected MRR (excluding flat MRR*) |
+| contraction        | realized MRR is less than the expected MRR (excluding flat MRR)     |
+| at risk            | no contracts generated revenue and at least 1 is at risk            |
+| return after risk  | an organization generates revenue after an at risk event            |
+| churn              | no contracts generated revenue and all contracts show no payment    |
+| return after churn | an organization generates new revenue after a churn event           |
+* flat_MRR represents the change in revenue that occurs when either US or local revenue is equal to the month before. The assumption is that this revenue change in USD will be equal to the change caused from FX changes.
 {% enddocs %}
 
 {% docs int_churn_and_retention__is_org_churn_final %}

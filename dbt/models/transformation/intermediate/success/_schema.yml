@@ -81,7 +81,7 @@ models:
     description:  |
       Data Owner: Trevor Pahigian, Revenue & Growth
       
-      Slack Channel ID: TBD
+      Slack Channel ID: C05B2CB4THD
       
       This model is designed to compare month over month activity to output a churn labeling system for both the contract and organization level. This model will only account for SaaS revenues where a contract_id is present. A row in this table represent a contract per organization per month.
     columns:
@@ -297,7 +297,7 @@ models:
     description:  |
       Data Owner: Trevor Pahigian, Revenue & Growth
       
-      Slack Channel ID: TBD
+      Slack Channel ID: C05B2CB4THD
             
       This model is designed to compare month over month activity to output a churn labeling system for both the contract and organization level. We only account for SaaS revenues where a contract_id is present. A row in this table represents a contract per organization per month.
       
@@ -538,7 +538,7 @@ models:
     description:  |
       Data Owner: Trevor Pahigian, Revenue & Growth
       
-      Slack Channel ID: TBD
+      Slack Channel ID: C05B2CB4THD
             
       This model is for joining our typeform response data to our internally defined questions file. A row in this model represents an answer per survey.
     columns:
@@ -650,7 +650,7 @@ models:
     description:  |
       Data Owner: Trevor Pahigian, Revenue & Growth
       
-      Slack Channel ID: TBD
+      Slack Channel ID: C05B2CB4THD
             
       This model is for creating a PIVOT table for our typeform surveys.  A row in this model represents a single survey submission. 
       
@@ -748,7 +748,7 @@ models:
     description:  |
       Data Owner: Trevor Pahigian, Revenue & Growth
       
-      Slack Channel ID: TBD
+      Slack Channel ID: C05B2CB4THD
       
       This model is for isolating the latest values and submissions per organization. This dataset is then joined to show as Vitally User traits. A row in this model represents a survey per profile per organization.
     columns:
@@ -811,7 +811,7 @@ models:
     description: |
       Data Owner: Trevor Pahigian, Revenue & Growth
       
-      Slack Channel ID: TBD
+      Slack Channel ID: C05B2CB4THD
             
       This model is designed to output the records from the Vitally API needed to create the CS leaderboard. This will provide a record per OBM and CSM assignment, as well as any notes and taks that an OBM or CSM has associated with them. 
       
@@ -985,7 +985,7 @@ models:
     description: |
       Data Owner: Trevor Pahigian, Revenue & Growth
       
-      Slack Channel ID: TBD
+      Slack Channel ID: C05B2CB4THD
             
       This model returns the Vitally-created data for tasks and notes. A row in this model represents a task or note.
       
@@ -1076,7 +1076,7 @@ models:
     description: |
       Data Owner: Trevor Pahigian, Revenue & Growth
       
-      Slack Channel ID: TBD
+      Slack Channel ID: C05B2CB4THD
             
       This model is for tracking churn reasons from the Vitally api data. This model will utilize the last churn month value to grab the most recent churn reason applied per churn month and organization. 
       

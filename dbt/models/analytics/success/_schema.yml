@@ -4,7 +4,9 @@ models:
   # Invoice Report for Vitally Traits
   - name: invoice_report_base
     description: |
-      Owner: Trevor Pahigian
+      Data Owner: Trevor Pahigian, Revenue & Growth
+      
+      Slack Channel ID: C05B2CB4THD
       
       {{ doc("invoice_report_description") }}
     columns:
@@ -16,9 +18,11 @@ models:
 
   - name: invoice_report_profile
     description: |
-      Owner: Trevor Pahigian
+      Data Owner: Trevor Pahigian, Revenue & Growth
       
-      {{ doc("invoice_report_description") }}
+      Slack Channel ID: C05B2CB4THD
+      
+      This model is part of the invoice project that powers our Vitally traits, with a focus to align with the customer platform. This model is for outputting Vitally traits needed at the profile level.
     columns:
       - name: invoice_report_profile_id
         description: 'Primary key'
@@ -28,9 +32,11 @@ models:
 
   - name: invoice_report_organization
     description: |
-      Owner: Trevor Pahigian
+      Data Owner: Trevor Pahigian, Revenue & Growth
       
-      {{ doc("invoice_report_description") }}
+      Slack Channel ID: C05B2CB4THD
+      
+      This model is part of the invoice project that powers our Vitally traits, with a focus to align with the customer platform. This model is for outputting Vitally traits needed at the organization level.
     columns:
       - name: organization_id
         description: 'Primary key'

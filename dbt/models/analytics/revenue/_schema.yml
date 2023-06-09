@@ -351,9 +351,13 @@ models:
 
     - name: contract_revenues_monthly
       description: |
-        Data Owner: Trevor Pahigian
+        Data Owner: Trevor Pahigian, Revenue & Growth
         
-        This model is for aggregating revenues by month and performing month over month comparisons. You can read more about these models on the [Revenues Monthly](https://www.notion.so/deel/0d421fbcb79c460aa5dd67a6f55e80a4) Notion page.
+        Slack Channel ID: C05B2CB4THD   
+        
+        {{ doc("revenues_monthly") }}
+        
+        The contract revenues model is meant to display the stats per contract associated on the revenue table. This includes the ARR, MRR, and revenue fields per month. Additionally, we have monthly comparisons and a running total for revenue over time. Note, that for revenues not mapped to contracts, we still include under a NULL categorization.
       columns:
         - name: contract_revenues_monthly_id
           description: 'Primary key'
@@ -363,9 +367,13 @@ models:
 
     - name: client_revenues_monthly
       description: |
-        Data Owner: Trevor Pahigian
+        Data Owner: Trevor Pahigian, Revenue & Growth
         
-        This model is for aggregating revenues by month and performing month over month comparisons. You can read more about these models on the [Revenues Monthly](https://www.notion.so/deel/0d421fbcb79c460aa5dd67a6f55e80a4) Notion page.
+        Slack Channel ID: C05B2CB4THD   
+        
+        {{ doc("revenues_monthly") }}
+        
+        For the client level revenue model, we aggregate data per client and organization pairing. Each row contains the same fields as the contract level. Note, that for revenues not mapped to profiles, we still include under a NULL categorization.
       columns:
         - name: client_revenues_monthly_id
           description: 'Primary key'
@@ -375,12 +383,16 @@ models:
 
     - name: organization_revenues_monthly
       description: |
-        Data Owner: Trevor Pahigian
+        Data Owner: Trevor Pahigian, Revenue & Growth
         
-        This model is for aggregating revenues by month and performing month over month comparisons. You can read more about these models on the [Revenues Monthly](https://www.notion.so/deel/0d421fbcb79c460aa5dd67a6f55e80a4) Notion page.
+        Slack Channel ID: C05B2CB4THD           
+                
+        {{ doc("revenues_monthly") }}
+        
+        On the organization model, we aggregate the client level table by organization_id and month. Again, the column structure for revenue stats is the same here as client/contract. Note, that for revenues not mapped to organizations, we still include under a NULL categorization.
       columns:
         - name: organization_revenues_monthly_id
-          description: 'Primary key'
+          description: 'Unique surrogate key.'
           tests:
             - unique
             - not_null
