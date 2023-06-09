@@ -5,7 +5,7 @@ from airflow.operators.python import PythonOperator
 # from airflow.models import Variable
 from airflow_utils import exe_cmd
 
-# from dbt_utils import DBT_CONFIG
+from dbt_utils import DBT_CONFIG
 from dbt_log_parser import DBTLogParser
 from slack_utils import slack_alert, slack_miss_sla, send_slack_message_api
 from aws_utils import S3Interface
@@ -75,8 +75,8 @@ def build_dbt_models(**context):
     # logging.info(output)
     # returncode, output = exe_cmd(f"rm {run_results_file_path}")
     # logging.info(output)
-    command = "dbt --use-experimental-parser build -s lh_dbt_logs_test \
-     --target-path /tmp/dbt_target/lh_test;"
+    command = f"dbt --use-experimental-parser build -s lh_dbt_logs_test \
+     {DBT_CONFIG} --target-path /tmp/dbt_target/lh_test;"
     returncode, output = exe_cmd(command)
     log_output(output)
     parse_log_and_notify()
