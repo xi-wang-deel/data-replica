@@ -20,6 +20,6 @@ with empty_table as (
         cast(null as int) as rows_affected
 )
 
-select * from empty_table
+select * from empty_table_error
 -- This is a filter so we will never actually insert these values
 where 1 = 0
