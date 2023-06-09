@@ -43,6 +43,11 @@ view: contractor_balances {
     sql: ${TABLE}."IS_CONTRACTOR_BLOCKED" ;;
   }
 
+  dimension: is_current_balance {
+    type: yesno
+    sql: ${TABLE}."IS_CURRENT_BALANCE" ;;
+  }
+
   dimension: negative_local_currency_balance_occurence_counter {
     type: number
     sql: ${TABLE}."NEGATIVE_LOCAL_CURRENCY_BALANCE_OCCURENCE_COUNTER" ;;
@@ -83,6 +88,7 @@ view: contractor_balances {
       cumulative_sum_amount_local_currency,
       cumulative_sum_amount_usd,
       negative_local_currency_balance_occurence_counter,
+      is_current_balance,
       is_contractor_blocked,
       created_time
     ]

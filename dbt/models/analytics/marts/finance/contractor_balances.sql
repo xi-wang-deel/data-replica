@@ -73,11 +73,12 @@ final as (
         cb.cumulative_sum_amount_local_currency::number(30,2) as cumulative_sum_amount_local_currency,
         cb.cumulative_sum_amount_usd::number(30,2) as cumulative_sum_amount_usd,
 
-        sum(case when cb.cumulative_sum_amount_local_currency < 0 then 1 else 0 end)
-            over (partition by cb.profile_id, cb.transaction_currency order by cb.created_at
-                    rows between unbounded preceding and current row) as negative_local_currency_balance_occurence_counter,
+        case when cumulative_sum_amount_local_currency < 0 then rank()
+            over (partition by cb.profile_id, cb.transaction_currency, cb.cumulative_sum_amount_local_currency < 0 order by cb.created_at)
+                end as negative_local_currency_balance_occurence_counter,
 
         -- Booleans
+        (rank() over (partition by cb.profile_id, cb.transaction_currency order by cb.created_at desc) = 1) as is_current_balance,
         cp.is_contractor_blocked,
 
         -- Dates

@@ -1,0 +1,54 @@
+version: 2
+
+
+models:
+  - name: contractor_balances
+    description: |
+      Data Owner: Daniel Horvath, Finance Team
+      Slack Channel ID: C05BE04PLTF
+
+      Description: Mart table for tracking contractor balances. Each row is either a pay-in or pay-out transaction.
+
+    columns:
+      - name: transaction_id
+        description: "Unique key for model"
+        tests:
+          - unique
+          - not_null
+
+      - name: profile_id
+        description: "Contractor profile ID"
+
+      - name: transaction_type
+        description: "Type of the transaction, either pay-in or pay-out"
+        tests:
+          - accepted_values:
+              values: ['pay_in', 'pay_out']
+
+      - name: transaction_currency
+        description: "Currency of the transaction"
+
+      - name: amount_local_currency
+        description: "Transaction amount in local currency"
+
+      - name: amount_usd
+        description: "Transaction amount in USD"
+
+      - name: cumulative_sum_amount_local_currency
+        description: "Cumulative sum of the balance of a contractor profile for a specific currency"
+
+      - name: cumulative_sum_amount_usd
+        description: "Cumulative sum of USD converted transactions of a contractor profile for a specific currency"
+
+      - name: negative_local_currency_balance_occurence_counter
+        description: "Counter of the occurences of a negative balance within a local currency so far"
+
+      - name: is_current_balance
+        description: "Boolean flag that is true if it's the latest cumulative sum of the balance of the contractor for a particular local currency"
+
+      - name: is_contractor_blocked
+        description: "Blocked contractors can't access their accounts, sign contracts, add withdrawal methods etc., and they can't withdraw their funds"
+
+      - name: created_at
+        description: ""
+
