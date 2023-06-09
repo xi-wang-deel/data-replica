@@ -56,6 +56,7 @@ legal_entities as (
     select
         le.organization_id,
         oma.analysed_month,
+        le.country_code,
         count(*) as total_entities,
         sum(case when le.legal_type = 'company' then 1 else 0 end) as total_company_entities,
         sum(case when le.registration_number is not null then 1 else 0 end) as total_entities_with_registration
@@ -65,7 +66,8 @@ legal_entities as (
             on le.organization_id = oma.organization_id
     where
         le.created_at < oma.analysed_month
-    group by 1, 2
+    group by 1, 2, 3
+    qualify row_number() over (partition by le.organization_id order by count(le.country_code) desc) = 1
 ),
 
 invoice_metrics as (
@@ -443,6 +445,7 @@ select
     coalesce(sfacc.billing_country_code, '') as billing_country_code,
     coalesce(sfacc.specialities, '') as org_specialties,
     iff(sfacc.account_id is null, 0, 1) as has_sf_data,
+    coalesce(le.country_code, '') as country_code,
     coalesce(le.total_entities, 0) as total_entities,
     coalesce(le.total_company_entities, 0) as total_company_entities,
     coalesce(le.total_entities_with_registration, 0) as total_entities_with_registration,
