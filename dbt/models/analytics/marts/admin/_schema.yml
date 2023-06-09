@@ -42,3 +42,18 @@ models:
       - name: visa_immigration_assessment
         description: |
           {{ doc("google_sheets_deel_master_country_teams__visa_immigration_assessment") }}
+
+  - name: dim_country
+    description: |
+      Data Owner: Analytics Engineering Team
+      Slack Channel ID: C0514AZSN9Z
+      
+      Mart table that reads from the countries.csv seed file with each country and corresponding information
+
+    columns:
+
+      - name: alpha_2
+        description: "2 letter country code"
+        tests:
+          - unique
+          - not_null
