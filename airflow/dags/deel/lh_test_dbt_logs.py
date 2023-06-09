@@ -2,7 +2,7 @@ import datetime
 import logging
 from airflow import DAG
 from airflow.operators.python import PythonOperator
-from airflow.models import Variable
+# from airflow.models import Variable
 from airflow_utils import exe_cmd
 
 # from dbt_utils import DBT_CONFIG
@@ -26,9 +26,9 @@ def build_dbt_models(**context):
 
     def parse_log_and_notify():
         """finds errors in models and slacks the model Owner's team"""
-        dbt_home = Variable.get("dbt_home")
-        manifest_file_path = f"tmp/dbt/target/lh_test/manifest.json"
-        run_results_file_path = f"tmp/dbt/target/lh_test/run_results.json"
+        dbt_target = "/tmp/dbt_target"
+        manifest_file_path = f"{dbt_target}/lh_test/manifest.json"
+        run_results_file_path = f"{dbt_target}/lh_test/run_results.json"
 
         logging.info(f"Manifest file path: {manifest_file_path}")
         logging.info(f"run_results file path: {run_results_file_path}")
@@ -56,6 +56,7 @@ def build_dbt_models(**context):
                 context=context,
                 channel=slack_channel,
             )
+
     def log_output(output, log_level="info"):
         """
          Logs the cmd output line by line
@@ -75,15 +76,16 @@ def build_dbt_models(**context):
     # returncode, output = exe_cmd(f"rm {run_results_file_path}")
     # logging.info(output)
     command = "dbt --use-experimental-parser build -s lh_dbt_logs_test \
-    --profiles-dir /tmp/dbt --project-dir /tmp/dbt --target-path tmp/dbt/target/lh_test;"
+     --target-path /tmp/dbt_target/lh_test;"
     returncode, output = exe_cmd(command)
+    log_output(output)
     parse_log_and_notify()
     # s3 = S3Interface()
     # s3.write(file_path="/tmp/dbt/target/lh_test/manifest.json", key_folder="staging")
     # s3.write(file_path="/tmp/dbt/target/lh_test/run_results.json", key_folder="staging")
     logging.info(returncode)
     log_output(output)
-    returncode, output = exe_cmd("pwd && ls /tmp/dbt/target/lh_test")
+    # returncode, output = exe_cmd("pwd && ls /tmp/dbt/target/lh_test")
     logging.info(returncode)
     log_output(output)
 
