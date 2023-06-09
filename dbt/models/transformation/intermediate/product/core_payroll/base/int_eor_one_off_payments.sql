@@ -1,0 +1,101 @@
+-- int_eor_one_off_payments.sql
+{{
+  config(
+    materialized = 'table',
+    unique_key = 'one_off_payment_id',
+    schema = 'product',
+    tags = ['hourly']
+  )
+}}
+
+with one_off_payments as (
+    select
+        one_off_payment_id,
+        eor_contract_id,
+        invoice_id,
+        submitted_by_profile_id,
+        status,
+        is_active,
+        estimated_payday,
+        deel_reviewed_at,
+        submitted_at,
+        created_at,
+        updated_at
+    from {{ ref('stg_deel_eor_experience__one_off_payments') }}
+),
+
+adjustment_request as (
+    select
+        one_off_payment_id,
+        payroll_event_id
+    from {{ ref('stg_deel_eor_experience__eor_adjustment_requests') }}
+),
+
+eor_contracts as (
+    select
+        eor_contract_id,
+        contract_id,
+        eor_id,
+        employment_country
+    from {{ ref('stg_deel_public_eor__eor_contracts') }}
+),
+
+-- TODO: update snapshot and add staging (snapshot is missing new columns)
+eor as (
+    select
+        id,
+        one_off_payment_buffer
+    from {{ source('deel_public', 'eors') }}
+),
+
+contract as (
+    select
+        contract_oid,
+        contract_id
+    from {{ ref('stg_public__contract') }}
+),
+
+final as (
+    select distinct
+        -- IDs
+        one_off_payments.one_off_payment_id,
+        one_off_payments.eor_contract_id,
+        one_off_payments.invoice_id,
+        one_off_payments.submitted_by_profile_id,
+        adjustment_request.payroll_event_id,
+        contract.contract_oid,
+
+        -- Strings
+        one_off_payments.status,
+        eor_contracts.employment_country,
+
+        -- Numerics
+        eor.one_off_payment_buffer * 24 as total_sla_hours,
+        eor.one_off_payment_buffer * 12 as half_sla_hours,
+
+        -- Booleans
+        one_off_payments.is_active,
+
+        -- Dates
+        one_off_payments.estimated_payday,
+
+        -- Timestamps
+        one_off_payments.deel_reviewed_at,
+        one_off_payments.submitted_at,
+        one_off_payments.created_at,
+        one_off_payments.updated_at
+    from one_off_payments
+    left join adjustment_request
+        on one_off_payments.one_off_payment_id = adjustment_request.one_off_payment_id
+    -- TODO: add one_off_payment_buffer and contract_oid to base_eor_contracts and use just one join
+    left join eor_contracts
+        on one_off_payments.eor_contract_id = eor_contracts.eor_contract_id
+    left join eor
+        on eor_contracts.eor_id = eor.id
+    left join contract
+        on eor_contracts.contract_id = contract.contract_id
+    where one_off_payments.one_off_payment_id != '103'
+)
+
+select *
+from final

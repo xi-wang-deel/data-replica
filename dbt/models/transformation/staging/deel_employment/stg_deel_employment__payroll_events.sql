@@ -16,6 +16,7 @@ select
     -- Strings
     state,
     action_state,
+    type as payroll_event_type,
 
     -- Numerics
 

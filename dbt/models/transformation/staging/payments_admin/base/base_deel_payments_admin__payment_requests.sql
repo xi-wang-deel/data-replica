@@ -60,7 +60,8 @@ final as (
         aprs.beneficiary_id,
         aprs.payroll_cycle_start,
         aprs.payroll_cycle_end,
-
+        aprs.status,
+        aprs.created_at as request_created_at,
         cap.canceled_at as request_canceled_at,
         fp.failed_at as request_failed_at,
         ap.approved_at as request_approved_at,

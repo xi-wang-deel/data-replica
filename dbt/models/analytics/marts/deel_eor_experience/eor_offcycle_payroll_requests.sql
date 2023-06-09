@@ -10,7 +10,18 @@
   )
 }}
 
-with anytime_payroll_fees as (
+with offcycle_payments as (
+    select *
+    from {{ ref('int_eor_one_off_payments') }}
+),
+
+offcycle_payroll_events as (
+    select *
+    from {{ ref('int_eor_payroll_events') }}
+    where payroll_event_type = 'OFFCYCLE'
+),
+
+anytime_payroll_fees as (
     select
         hr.hourly_report_id,
         hr.invoice_id,
@@ -20,50 +31,75 @@ with anytime_payroll_fees as (
     where type = 'anytime_payroll_fee'
 ),
 
-request_closed_at as (
-    select
-        payroll_event_id,
-        max(updated_at) as request_closed_at
-    from {{ ref('stg_deel_employment__payroll_events') }}
-    where state = 'CLOSED'
-    group by 1
+payment_request as (
+    select *
+    from {{ ref('base_deel_payments_admin__payment_requests') }}
 ),
 
 final as (
-    select distinct
-        oop.one_off_payment_id,
-        pe.payroll_event_id,
-        oop.eor_contract_id,
-        oop.invoice_id,
-        oop.submitted_by_profile_id,
-        oop.status,
-        pe.state as payroll_event_state,
-        oop.is_active,
-        ec.employment_country,
-        eor.one_off_payment_buffer * 24 as request_sla_hours,
-        apf.anytime_payroll_fee_usd,
-        oop.estimated_payday,
-        oop.deel_reviewed_at,
-        oop.submitted_at,
-        rc.request_closed_at,
-        ifnull(timestampdiff(hour, oop.submitted_at, rc.request_closed_at), 0) as hours_to_close,
-        oop.created_at,
-        oop.updated_at
-    from
-        {{ ref('stg_deel_eor_experience__one_off_payments') }} as oop
-        left join {{ ref('stg_deel_eor_experience__eor_adjustment_requests') }} as ar
-            on ar.one_off_payment_id = oop.one_off_payment_id
-        left join {{ ref('stg_deel_employment__payroll_events') }} as pe
-            on pe.payroll_event_id = ar.payroll_event_id
-        left join anytime_payroll_fees as apf
-            on apf.invoice_id = oop.invoice_id
-        left join {{ ref('stg_deel_public_eor__eor_contracts') }} as ec
-            on ec.eor_contract_id = oop.eor_contract_id
-        left join {{ source('deel_public', 'eors') }} as eor
-            on eor.id = ec.eor_id
-        left join request_closed_at as rc
-            on rc.payroll_event_id = pe.payroll_event_id
-    where oop.one_off_payment_id != '103'
+    select
+        -- IDs
+        offcycle_payments.one_off_payment_id,
+        offcycle_payments.eor_contract_id,
+        offcycle_payments.contract_oid,
+        offcycle_payments.invoice_id,
+        offcycle_payments.submitted_by_profile_id,
+        offcycle_payments.payroll_event_id,
+        payment_request.request_id as payment_request_id,
+
+        -- Strings
+        offcycle_payments.status as request_status,
+        offcycle_payments.employment_country,
+        offcycle_payroll_events.state as payroll_event_state,
+        payment_request.status as payment_request_status,
+
+        -- Numerics
+        anytime_payroll_fees.anytime_payroll_fee_usd,
+        offcycle_payments.total_sla_hours,
+        offcycle_payments.half_sla_hours,
+        iff(
+            offcycle_payroll_events.cycle_closed_at is null,
+            {{ datediff_hours_excluding_weekends('offcycle_payments.submitted_at', 'current_timestamp()') }},
+            {{ datediff_hours_excluding_weekends('offcycle_payments.submitted_at', 'offcycle_payroll_events.cycle_closed_at') }}
+        ) as hours_open_prm,
+        iff(
+            payment_request.request_completed_at is null,
+            {{ datediff_hours_excluding_weekends('offcycle_payments.submitted_at', 'current_timestamp()') }},
+            {{ datediff_hours_excluding_weekends('offcycle_payments.submitted_at', 'payment_request.request_completed_at') }}
+        ) as hours_open_total,
+        iff(
+            payment_request.request_created_at is not null and payment_request.request_completed_at is null,
+            {{ datediff_hours_excluding_weekends('payment_request.request_created_at', 'current_timestamp()') }},
+            {{ datediff_hours_excluding_weekends('payment_request.request_created_at', 'payment_request.request_completed_at') }}
+        ) as hours_open_payment,
+
+        -- Booleans
+        offcycle_payments.is_active,
+        offcycle_payroll_events.state = 'CLOSED' as is_payroll_cycle_closed,
+        payment_request.request_completed_at is not null as is_payment_completed,
+
+        -- Dates
+        offcycle_payments.estimated_payday,
+
+        -- Timestamps
+        offcycle_payments.submitted_at,
+        offcycle_payments.created_at,
+        offcycle_payments.updated_at,
+        offcycle_payments.deel_reviewed_at,
+        offcycle_payroll_events.cycle_closed_at,
+        payment_request.request_created_at as payment_created_at,
+        payment_request.request_completed_at as payment_completed_at
+
+    from offcycle_payments
+    left join offcycle_payroll_events
+        on offcycle_payments.payroll_event_id = offcycle_payroll_events.payroll_event_id
+    left join anytime_payroll_fees
+        on anytime_payroll_fees.invoice_id = offcycle_payments.invoice_id
+    -- TODO: check if there is any more optimal way to join payment request
+    left join payment_request
+        on offcycle_payments.contract_oid = payment_request.beneficiary_id
+            and offcycle_payroll_events.cycle_start_date = payment_request.payroll_cycle_start
+            and offcycle_payroll_events.cycle_end_date = payment_request.payroll_cycle_end
 )
 
 select *
