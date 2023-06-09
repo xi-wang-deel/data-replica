@@ -1,0 +1,14 @@
+version: 2
+
+models:
+  - name: deel_community_visit_events
+    description: |
+      Data Owner: Elijah Evans
+
+      DEV Owner: Deel Community
+
+      All visit and event data from Deel Community platform.
+
+    columns:
+      - name: document_id
+        description: Unique key for each record
