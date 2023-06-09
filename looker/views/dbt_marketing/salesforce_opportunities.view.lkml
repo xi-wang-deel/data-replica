@@ -112,6 +112,13 @@ view: salesforce_opportunities {
     sql: ${TABLE}."LOST_SUB_REASON" ;;
   }
 
+  dimension: account_billing_country_name {
+    label: "Account Billing Country"
+    type: string
+    sql: ${TABLE}."ACCOUNT_BILLING_COUNTRY_NAME" ;;
+  }
+
+
   dimension: product_code_list {
     group_label: "Opportunity Products"
     description: "List of products that are related to opportunity"
