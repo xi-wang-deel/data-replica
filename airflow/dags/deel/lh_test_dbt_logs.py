@@ -42,7 +42,7 @@ def build_dbt_models(**context):
     logging.info(output)
     command = "cp -R /usr/local/airflow/dags/dbt /tmp;\
     cd /tmp/dbt;\
-    /usr/local/airflow/.local/bin/dbt --debug --use-experimental-parser --no-write-json build -s lh_dbt_logs_test \
+    /usr/local/airflow/.local/bin/dbt --use-experimental-parser build -s lh_dbt_logs_test \
     --profiles-dir /tmp/dbt --project-dir /tmp/dbt;"
 
     returncode, output = exe_cmd(command)
