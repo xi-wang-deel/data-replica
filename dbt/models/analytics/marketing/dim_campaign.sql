@@ -136,6 +136,12 @@ platform_camp_type_region as (
              when campaign_name like '%T2%' then 'T2'
              when campaign_name like '%LATAM-T3%' then 'T2'
              when campaign_name like '%T3%' then 'T3'
+             when campaign_name like '%-t1a%' then 'T1a'
+             when campaign_name like '%-t1b%' then 'T1b'
+             when campaign_name like '%-t1%' then 'T1'
+             when campaign_name like '%-t2b%' then 'T2b'
+             when campaign_name like '%-t2%' then 'T2'
+             when campaign_name like '%-t3%' then 'T3'
              --bench campaigns
              when campaign_name like 'apac-t1%' then 'T1'
              when campaign_name like 'apact1%' then 'T1'
