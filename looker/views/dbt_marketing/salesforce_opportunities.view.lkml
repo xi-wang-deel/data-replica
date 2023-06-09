@@ -128,7 +128,7 @@ view: salesforce_opportunities {
 
   dimension: eor_quantity {
     group_label: "Opportunity Products"
-    label: "Total # EOR Products"
+    label: "# of EOR Products"
     description: "Count of EOR products related to opportunity"
     type: number
     sql: ${TABLE}."EOR_QUANTITY" ;;
@@ -136,7 +136,7 @@ view: salesforce_opportunities {
 
   dimension: ic_quantity {
     group_label: "Opportunity Products"
-    label: "Total # IC Products"
+    label: "# IC Products"
     description: "Count of IC products related to opportunity"
     type: number
     sql: ${TABLE}."IC_QUANTITY" ;;
@@ -144,7 +144,7 @@ view: salesforce_opportunities {
 
   dimension: gp_quantity {
     group_label: "Opportunity Products"
-    label: "Total # GP Products"
+    label: "# GP Products"
     description: "Count of GP products related to opportunity"
     type: number
     sql: ${TABLE}."GP_QUANTITY" ;;
@@ -152,7 +152,7 @@ view: salesforce_opportunities {
 
   dimension: shd_quantity {
     group_label: "Opportunity Products"
-    label: "Total # SHD Products"
+    label: "# SHD Products"
     description: "Count of SHD products related to opportunity"
     type: number
     sql: ${TABLE}."SHD_QUANTITY" ;;
@@ -160,26 +160,10 @@ view: salesforce_opportunities {
 
   dimension: dhr_quantity {
     group_label: "Opportunity Products"
-    label: "Total # DHR Products"
+    label: "# DHR Products"
     description: "Count of DHR products related to opportunity"
     type: number
     sql: ${TABLE}."DHR_QUANTITY" ;;
-  }
-
-  dimension: num_expected_ics {
-    group_label: "Opportunity Expected Values"
-    label: "Total # Expected ICs"
-    description: "The total number of expected ICs, given for each opportunity at creation time"
-    type: number
-    sql: ${TABLE}."NUM_EXPECTED_IC" ;;
-  }
-
-  dimension: num_expected_EORs {
-    group_label: "Opportunity Expected Values"
-    label: "Total # Expected EORs"
-    description: "The total number of expected EORs, given for each opportunity at creation time"
-    type: number
-    sql: ${TABLE}."NUM_EXPECTED_EOR" ;;
   }
 
   dimension: opportunity_owner_country {
@@ -478,33 +462,41 @@ view: salesforce_opportunities {
       stage_name: "Closed Won"]
   }
 
-  measure: num_expected_ic {
+  measure: sum_ic_product {
     group_label: "Counts"
-    label: "Total # Expected IC"
+    label: "Sum of IC Products"
+    type: sum
     #description: "The total number of expected ICs, given for each opportunity at creation time"
-    sql: ${TABLE}."NUM_EXPECTED_IC" ;;
+    sql: ${TABLE}."IC_QUANTITY" ;;
+    drill_fields: [drill_set*]
   }
-  measure: num_expected_ic_mtd {
+  measure: sum_ic_product_mtd {
     group_label: "Counts"
-    label: "Total # Expected IC MTD"
+    label: "Sum of IC Products MTD"
+    type: sum
     #description: "The total number of expected ICs, given for each opportunity at creation time"
     sql: case when date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${TABLE}."OPPORTUNITY_CREATED_AT" )
-      then ${TABLE}."NUM_EXPECTED_IC" end ;;
+      then ${TABLE}."IC_QUANTITY" end ;;
+    drill_fields: [drill_set*]
   }
 
-  measure: num_expected_EOR {
+  measure: sum_eor_product {
     group_label: "Counts"
-    label: "Total # Expected EOR"
+    type: sum
+    label: "Sum of EOR Products"
     #description: "The total number of expected EORs, given for each opportunity at creation time"
-    sql: ${TABLE}."NUM_EXPECTED_EOR" ;;
+    sql: ${TABLE}."EOR_QUANTITY" ;;
+    drill_fields: [drill_set*]
   }
 
-  measure: num_expected_EOR_mtd {
+  measure: sum_eor_product_mtd {
     group_label: "Counts"
-    label: "Total # Expected EOR MTD"
+    label: "Sum of EOR Products MTD"
+    type: sum
     #description: "The total number of expected EORs, given for each opportunity at creation time"
     sql: case when date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${TABLE}."OPPORTUNITY_CREATED_AT" )
-      then ${TABLE}."NUM_EXPECTED_EOR" end ;;
+      then ${TABLE}."EOR_QUANTITY" end ;;
+    drill_fields: [drill_set*]
   }
 
   measure: avg_sales_cycle_days {
@@ -621,32 +613,32 @@ view: salesforce_opportunities {
     drill_fields: [drill_set*]
   }
 
-  measure: d_avg_expected_IC {
+  measure: d_avg_IC_product {
     type: average
     group_label: "Dynamic Measures"
-    value_format: "#.##"
+    value_format_name: decimal_1
     sql:
       {% if  metric_aggregation_level._parameter_value == 'MTD' %}
         case
-          when date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${TABLE}."OPPORTUNITY_CLOSE_DATE" ) then ${TABLE}."NUM_EXPECTED_IC"
+          when date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${TABLE}."OPPORTUNITY_CLOSE_DATE" ) then ${TABLE}."IC_QUANTITY"
         end
       {% else %}
-        ${TABLE}."NUM_EXPECTED_IC"
+        ${TABLE}."IC_QUANTITY"
       {% endif %};;
     drill_fields: [drill_set*]
   }
 
-  measure: d_avg_expected_EOR {
+  measure: d_avg_EOR_product {
     type: average
     group_label: "Dynamic Measures"
-    value_format: "#.##"
+    value_format_name: decimal_1
     sql:
       {% if  metric_aggregation_level._parameter_value == 'MTD' %}
         case
-          when date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${TABLE}."OPPORTUNITY_CLOSE_DATE" ) then ${TABLE}."NUM_EXPECTED_EOR"
+          when date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${TABLE}."OPPORTUNITY_CLOSE_DATE" ) then ${TABLE}."EOR_QUANTITY"
         end
       {% else %}
-        ${TABLE}."NUM_EXPECTED_EOR"
+        ${TABLE}."EOR_QUANTITY"
       {% endif %};;
     drill_fields: [drill_set*]
   }
