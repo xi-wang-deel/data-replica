@@ -719,7 +719,7 @@ view: dim_organization {
   measure: count_ea_review_allowed {
     type: count_distinct
     filters: [is_ea_review_allowed: "true"]
-    #drill_fields: [detail*]
+    drill_fields: [id, legal_company_name, company_name, csm]
     description: "Number of organisations where reviewing the EA before sending to the employee is allowed"
   }
 
