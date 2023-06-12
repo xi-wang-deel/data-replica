@@ -99,6 +99,7 @@ select
     org.ea_review_default_value,
     org.deel_hr_enabled,
     org.deel_hr_access_status_changed_at,
+    org.is_offboarding_fee_waived,
     iff(falpipo.first_deposit_date is null or falpipo.first_payment_date is null,
         coalesce(falpipo.first_deposit_date, falpipo.first_payment_date),
         least(falpipo.first_deposit_date, falpipo.first_payment_date)

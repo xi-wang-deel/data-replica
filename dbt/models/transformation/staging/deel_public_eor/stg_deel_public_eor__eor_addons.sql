@@ -29,10 +29,10 @@ select
 
     -- Dates
     -- Timestamps
-    contractorsignedat as contractor_signed_at,
+    contractorsignedat as deel_signed_at,
     createdat as created_at,
     deletedat as deleted_at,
-    signedat as deel_signed_at,
+    signedat as fully_signed_at,
     effectivedate as effective_date,
     clientsignedat as client_signed_at,
     updatedat as updated_at

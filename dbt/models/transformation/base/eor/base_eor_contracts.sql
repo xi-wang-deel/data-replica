@@ -131,6 +131,26 @@ employee_cost_country as (
         supports_automatic_quote_generation
     from {{ ref('stg_deel_public__employment_cost_countries') }} 
     where is_published = true --enforces uniqueness
+),
+
+msa_details as (
+    select
+        cad.eor_contract_id,
+        ad.addon_id,
+        ad.template_name as msa_template_name,
+        ad.attachment is not null as msa_has_attachment,
+        ad.effective_date as msa_effective_date,
+        ad.deel_signed_at as msa_deel_signed_at,
+        ad.client_signed_at as msa_client_signed_at,
+        ad.template_name in ('deel_shield_msa', 'deel_msa_v202208') as is_offboarding_fee_required
+    from {{ ref('stg_deel_public_eor__eor_contract_addons') }} cad
+    left join {{ ref('stg_deel_public_eor__eor_addons') }} ad
+        on ad.addon_id = cad.addon_id
+    where
+        ad.addon_type = 'MSA'
+        and ad.deleted_at is null
+    qualify
+        row_number() over(partition by cad.eor_contract_id order by ad.effective_date desc) = 1
 )
 
 select
@@ -287,7 +307,13 @@ select
     sa.total_amount as severance_accrual_total_amount,
     sa.status as severance_accrual_status,
     sa.paid_months as severance_accrual_paid_months,
-    sa.total_months as severance_accrual_total_months
+    sa.total_months as severance_accrual_total_months,
+    msa.msa_template_name,
+    msa.msa_has_attachment,
+    msa.msa_effective_date,
+    msa.msa_deel_signed_at,
+    msa.msa_client_signed_at,
+    msa.is_offboarding_fee_required
 
 from 
     {{ active_snapshot('eor_contract_snapshot') }} ec
@@ -319,3 +345,5 @@ from
         on sa.eor_contract_id = ec.eor_contract_id
     left join employee_cost_country ecc
         on ecc.country_code = ec.employment_country
+    left join msa_details msa
+        on msa.eor_contract_id = ec.eor_contract_id

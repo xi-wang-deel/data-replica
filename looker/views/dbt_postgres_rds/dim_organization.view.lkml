@@ -208,6 +208,11 @@ view: dim_organization {
     sql: ${TABLE}."IS_FAKE_ORG" ;;
   }
 
+  dimension: is_offboarding_fee_waived {
+    type: yesno
+    sql: ${TABLE}."IS_OFFBOARDING_FEE_WAIVED" ;;
+  }
+
   dimension: domain {
     type: string
     sql: ${TABLE}."DOMAIN" ;;

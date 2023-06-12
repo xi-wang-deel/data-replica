@@ -1220,6 +1220,9 @@ models:
       - name: msa_client_first_signature_timestamp
         description: "Timestamp when client signed MSA for the first time. Data is taken from table EORAddons."
 
+      - name: is_offboarding_fee_waived
+        description: "True/False - organization has offboarding fee waived."
+
   - name: dim_profile
     description: |
       Owner: Penko Atanaschev

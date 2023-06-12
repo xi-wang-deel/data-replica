@@ -1,0 +1,27 @@
+version: 2
+
+models:
+  - name: stg_deel_public_eor__eor_contract_addons
+    description: |
+      Data Owner: Maciej Szturo, Data EOR Analytics Team
+
+      Slack Channel ID: C05C6K760TA
+
+      DEV Owner: Dmitry Shamshurin, EOR OC Team
+
+      Staging file containing data from the raw table EORCONTRACTADDONS.
+
+    columns:
+      - name: unique_id
+        description: |
+          {{ doc("deel_public_eor__eor_contract_addons_unique_id") }}
+        tests:
+          - unique
+
+      - name: addon_id
+        description: |
+          {{ doc("deel_public_eor__eor_contract_addons_addon_id") }}
+
+      - name: eor_contract_id
+        description: |
+          {{ doc("deel_public_eor__eor_contract_addons_eor_contract_id") }}

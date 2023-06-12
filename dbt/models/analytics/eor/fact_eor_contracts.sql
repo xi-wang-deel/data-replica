@@ -496,6 +496,13 @@ select
     ec.is_final_invoice_paid,
     ec.was_migrated_to_gp,
     ec.is_payroll_eligible,
+    -- MSA fields
+    ec.msa_template_name,
+    ec.msa_has_attachment,
+    ec.msa_effective_date,
+    ec.msa_deel_signed_at,
+    ec.msa_client_signed_at,
+    ec.is_offboarding_fee_required,
     -- Custom fields
     ec.is_fully_countersigned,
     ec.created_date_category,

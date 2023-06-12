@@ -138,6 +138,7 @@ sources:
       - name: payroll_reports
       - name: share_authorizations
       - name: eoraddons
+      - name: eorcontractaddons
       - name: shield_deposit_refunds
       - name: shielded_contract_refund_methods
       - name: employment_cost_countries

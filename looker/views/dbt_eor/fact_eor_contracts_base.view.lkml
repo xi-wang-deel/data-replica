@@ -1180,6 +1180,50 @@ view: fact_eor_contracts_base {
     group_label: "True/false flags"
   }
 
+  dimension: msa_has_attachment {
+    type:  yesno
+    sql: ${TABLE}."MSA_HAS_ATTACHMENT" ;;
+    group_label: "MSA details"
+  }
+
+  dimension: is_offboarding_fee_required {
+    type:  yesno
+    sql: ${TABLE}."IS_OFFBOARDING_FEE_REQUIRED" ;;
+    group_label: "MSA details"
+  }
+
+  dimension: msa_template_name {
+    type:  string
+    sql: ${TABLE}."MSA_TEMPLATE_NAME" ;;
+    group_label: "MSA details"
+  }
+
+  dimension: msa_effective_date {
+    type: time
+    timeframes: [
+      time
+    ]
+    sql: ${TABLE}."MSA_EFFECTIVE_DATE" ;;
+    group_label: "MSA details"
+  }
+
+  dimension: msa_deel_signed_at {
+    type: time
+    timeframes: [
+      time
+    ]
+    sql: ${TABLE}."MSA_DEEL_SIGNED_AT" ;;
+    group_label: "MSA details"
+  }
+
+  dimension: msa_client_signed_at {
+    type: time
+    timeframes: [
+      time
+    ]
+    sql: ${TABLE}."MSA_CLIENT_SIGNED_AT" ;;
+    group_label: "MSA details"
+  }
 
 ########################
 # CUSTOM DIMENSIONS
