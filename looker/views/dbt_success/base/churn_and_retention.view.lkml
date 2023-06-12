@@ -57,6 +57,7 @@ view: churn_and_retention {
 
   dimension: contract_country {
     group_label: "Contract Dimensions"
+    label: "Contract Country Code"
     type: string
     sql: ${TABLE}."CONTRACT_COUNTRY" ;;
   }

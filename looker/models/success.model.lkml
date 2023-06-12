@@ -39,6 +39,12 @@ explore: churn_and_retention {
     relationship: many_to_one
     sql_on: ${dim_organization.legal_entity_country_code} = ${org_country.alpha_2} ;;
   }
+  join: dim_country {
+    view_label:  "Contract Country"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${churn_and_retention.contract_country} = ${dim_country.alpha_2} ;;
+  }
 }
 
 explore: vitally_objects {
