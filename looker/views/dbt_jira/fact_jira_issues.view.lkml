@@ -1316,7 +1316,11 @@ measure: count_qualified_leads {
     type: string
     label: "Final Risk Event Score"
     group_label: "Risk Reporting"
-    sql: ${TABLE}.rr_final_risk_event_score ;;
+    sql: case
+            when ${TABLE}.rr_final_risk_event_score = 'Major' then '1.Major'
+            when ${TABLE}.rr_final_risk_event_score = 'Significant' then '2.Significant'
+            when ${TABLE}.rr_final_risk_event_score = 'Minor' then '3.Minor'
+        end;;
   }
 
   dimension: rr_risk_manager_name {
