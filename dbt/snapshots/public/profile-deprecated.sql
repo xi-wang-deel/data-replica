@@ -10,6 +10,8 @@
   )
 }}
 
+-- This model is disabled - please refer to deel_public__profile_snapshot for new snapshot
+
 select 
     id as profile_id,
     user_id,

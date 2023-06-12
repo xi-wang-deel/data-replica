@@ -2,7 +2,7 @@ version: 2
 
 snapshots:
   - name: profile_snapshot
-    description: ""
+    description: "This model is disabled - please refer to deel_public__profile_snapshot for new snapshot"
 
     columns:
       - name: profile_id
