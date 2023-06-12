@@ -13,7 +13,7 @@ models:
       
       This table is designed to output the individual contracts that could contribute to the PTS metric for onboarding. A row in this table represents a contract at an organization. We include all contracts that were active on the organization's Target Active Start Date. 
       
-      This data is aggregated on the Vitally tables to provide actionable metrics per account. You can read more about the model on the [PTS Contracts](https://www.notion.so/deel/cf468212780448b186f1aec1317b3e08) Notion page.
+      This data is aggregated on the Vitally tables to provide actionable metrics per account.
     columns:
       - name: pts_contracts_id
         description: |
@@ -989,7 +989,7 @@ models:
             
       This model returns the Vitally-created data for tasks and notes. A row in this model represents a task or note.
       
-      This data set is used to build out the CS Leaderboard models. You can read more about this model on the [Vitally Objects](https://www.notion.so/deel/d9df6073b4324587b1849dd25f5b50cd) Notion page.
+      This data set is used to build out the CS Leaderboard models.
     columns:
       - name: vitally_object_id
         description: |
@@ -1077,10 +1077,10 @@ models:
       Data Owner: Trevor Pahigian, Revenue & Growth
       
       Slack Channel ID: C05B2CB4THD
-            
-      This model is for tracking churn reasons from the Vitally api data. This model will utilize the last churn month value to grab the most recent churn reason applied per churn month and organization. 
       
-      A row in this model respresents an organization and month in which there was a churn.
+      This model is for tracking churn reasons from the Vitally api data. This model will utilize the last churn month value to grab the most recent churn reason applied per churn month and organization. A row in this model respresents an organization and month in which there was a churn.
+      
+      {{ doc("int_vitally_churn_reasons") }}
     columns:
       - name: vitally_churn_reasons_id
         description: |

@@ -1,5 +1,5 @@
 {% docs invoice_report_description %}
-This model is part of the invoice project that powers our Vitally traits, with a focus to align with the customer platform. You can read more about these models on the [Invoice Report](https://www.notion.so/deel/88e23b7bc86b49dd9f15e933d8895415) Notion page. 
+This model is part of the invoice project that powers our Vitally traits, with a focus to align with the customer platform. 
 
 ### Receivable Status Logic
 
