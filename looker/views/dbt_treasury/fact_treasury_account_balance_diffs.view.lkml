@@ -1,0 +1,147 @@
+view: fact_treasury_account_balance_diffs {
+  sql_table_name: "DBT_TREASURY"."FACT_TREASURY_ACCOUNT_BALANCE_DIFFS"
+    ;;
+
+  dimension: balance_diff {
+    type: number
+    value_format_name: usd_0
+    description: "open_close_diff minus the total amount transacted for the record"
+    sql: ${TABLE}."BALANCE_DIFF" ;;
+  }
+
+  dimension: balance_diff_id {
+    type: string
+    primary_key: yes
+    description: "surrogate unique key generated from financial_account_id and date"
+    sql: ${TABLE}."BALANCE_DIFF_ID" ;;
+  }
+
+  dimension: close_open_diff {
+    type: number
+    value_format_name: usd_0
+    description: "closing_balance_local_currency minus opening_balance_local_currency"
+    sql: ${TABLE}."CLOSE_OPEN_DIFF" ;;
+  }
+
+  dimension: closing_balance_local_currency {
+    type: number
+    value_format_name: usd_0
+    description: "closing balance in local currency"
+    sql: ${TABLE}."CLOSING_BALANCE_LOCAL_CURRENCY" ;;
+  }
+
+  dimension_group: balance_at {
+    type: time
+    description: "date that treasury balances are recorded"
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."BALANCE_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension: financial_account_id {
+    type: number
+    description: "unique financial account id"
+    sql: ${TABLE}."FINANCIAL_ACCOUNT_ID" ;;
+  }
+
+  dimension: incoming_amount {
+    type: number
+    value_format_name: usd_0
+    description: "dollar amount of incoming transactions"
+    sql: ${TABLE}."INCOMING_AMOUNT" ;;
+  }
+
+  dimension: opening_balance_local_currency {
+    type: number
+    value_format_name: usd_0
+    description: "opening balance in local currency"
+    sql: ${TABLE}."OPENING_BALANCE_LOCAL_CURRENCY" ;;
+  }
+
+  dimension: outgoing_amount {
+    type: number
+    value_format_name: usd_0
+    description: "dollar amount of outgoing transactions"
+    sql: ${TABLE}."OUTGOING_AMOUNT" ;;
+  }
+
+  dimension: tms_balance_diff {
+    type: number
+    value_format_name: usd_0
+    description: "treasury management system balance difference"
+    sql: ${TABLE}."TMS_BALANCE_DIFF" ;;
+  }
+
+  dimension: tms_transactions_sum {
+    type: number
+    value_format_name: usd_0
+    description: "treasury management system transaction sum"
+    sql: ${TABLE}."TMS_TRANSACTIONS_SUM" ;;
+  }
+
+  dimension: total_incoming_is_reconciled {
+    type: number
+    description: "aggregated count of incoming transactions that have been reconciled"
+    sql: ${TABLE}."TOTAL_INCOMING_IS_RECONCILED" ;;
+  }
+
+  dimension: total_incoming_transactions {
+    type: number
+    description: "aggregated count of transactions incoming"
+    sql: ${TABLE}."TOTAL_INCOMING_TRANSACTIONS" ;;
+  }
+
+  dimension: total_is_reconciled {
+    type: number
+    description: "aggregated count of both incoming and outgoing transactions that have been reconciled"
+    sql: ${TABLE}."TOTAL_IS_RECONCILED" ;;
+  }
+
+  dimension: total_is_not_reconciled {
+    type: number
+    description: "aggregated count of both incoming and outgoing transactions that have been not reconciled"
+    sql: ${total_transactions} - ${total_is_reconciled};;
+  }
+
+  dimension: total_outgoing_is_reconciled {
+    type: number
+    description: "aggregated count of outgoing transactions that have been reconciled"
+    sql: ${TABLE}."TOTAL_OUTGOING_IS_RECONCILED" ;;
+  }
+
+  dimension: total_outgoing_transactions {
+    type: number
+    description: "aggregated count of transactions outgoing"
+    sql: ${TABLE}."TOTAL_OUTGOING_TRANSACTIONS" ;;
+  }
+
+  dimension: total_transactions {
+    type: number
+    description: "on any given day, a financial_account_id may have many transactions. This is counting how many transactions the account had, and it is agg per direction (incoming or outgoing)"
+    sql: ${TABLE}."TOTAL_TRANSACTIONS" ;;
+  }
+
+  dimension: trs_lc {
+    type: number
+    value_format_name: usd_0
+    description: "total amount transacted and can be incoming or outgoing. Amount in local currency (LC) or USD. This is incoming minus outgoing"
+    sql: ${TABLE}."TRS_LC" ;;
+  }
+
+  measure: count {
+    type: count
+    drill_fields: []
+  }
+
+  measure: count_not_reconceiled {
+    type: sum
+    sql:${total_is_not_reconciled} ;;
+  }
+}

@@ -197,3 +197,8 @@ explore: fact_fx_exposure {
     label: "Treasury Missing Balances"
     description: "Explore to calculate the volume of missing balances over time"
   }
+
+  explore: fact_treasury_account_balance_diffs {
+    label: "Treasury Account Balance Diff"
+    description: "Capturing treasury account balance differences"
+  }
