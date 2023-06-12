@@ -1,9 +1,7 @@
 {{ config(
-    materialized = "incremental",
+    materialized = "table",
     schema = "dbt_cleaning_inputs",
-    tags = ["hourly", "test_prod_data"],
-    unique_key = "test_profile_id",
-    on_schema_change = "sync_all_columns"
+    tags = ["hourly", "test_prod_data"]
 ) }}
 
 with cte_profile as (
@@ -14,9 +12,6 @@ with cte_profile as (
     from {{ source('deel_public', 'profile') }}
     where
         email ilike '%deel.wtf%'
-    {% if is_incremental() %}
-        and _fivetran_synced > (select max(updated_at) from {{ this }})
-    {% endif %}
 )
 
 select distinct
@@ -28,9 +23,6 @@ left join cte_profile b on a.id::number = b.test_profile_id
 where
     a.table_name = 'profile'
     and b.test_profile_id is null
-{% if is_incremental() %}
-    and a._fivetran_synced > (select max(updated_at) from {{ this }})
-{% endif %}
 
 union all
 

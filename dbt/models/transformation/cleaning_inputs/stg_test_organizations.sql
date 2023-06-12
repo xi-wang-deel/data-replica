@@ -1,9 +1,7 @@
 {{ config(
-    materialized = "incremental",
+    materialized = "table",
     schema = "dbt_cleaning_inputs",
-    tags = ["hourly", "test_prod_data"],
-    unique_key = "test_org_id",
-    on_schema_change = "sync_all_columns"
+    tags = ["hourly", "test_prod_data"]
 ) }}
 
 select distinct
@@ -15,6 +13,3 @@ from
     {{ ref('stg_test_profiles') }} pr
     join {{ source('deel_public', 'organizations') }} org
         on org.creatorid = pr.test_profile_id
-{% if is_incremental() %}
-    where org._fivetran_synced > (select max(updated_at) from {{ this }})
-{% endif %}

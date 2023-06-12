@@ -1,9 +1,7 @@
 {{ config(
-    materialized = "incremental",
+    materialized = "table",
     schema = "dbt_cleaning_inputs",
-    tags = ["hourly", "test_prod_data"],
-    unique_key = "composite_key",
-    on_schema_change = "sync_all_columns"
+    tags = ["hourly", "test_prod_data"]
 ) }}
 
 with main as (
@@ -16,9 +14,6 @@ with main as (
         {{ ref('stg_test_profiles') }} pr
         join {{ source('deel_public', 'teams') }} tt
             on tt.ownerid = pr.test_profile_id
-    {% if is_incremental() %}
-        where tt._fivetran_synced > (select max(updated_at) from {{ this }})
-    {% endif %}
 
     union all
 
@@ -31,9 +26,6 @@ with main as (
         {{ ref('stg_test_organizations') }} org
         join {{ source('deel_public', 'teams') }} tt
             on tt.organizationid = org.test_org_id
-    {% if is_incremental() %}
-        where tt._fivetran_synced > (select max(updated_at) from {{ this }})
-    {% endif %}
 )
 
 select

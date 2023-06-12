@@ -1,9 +1,7 @@
 {{ config(
-    materialized = "incremental",
+    materialized = "table",
     schema = "dbt_cleaning_inputs",
-    tags = ["hourly", "test_prod_data"],
-    unique_key = 'composite_key',
-    on_schema_change = "sync_all_columns"
+    tags = ["hourly", "test_prod_data"]
 ) }}
 
 with main as (
@@ -18,9 +16,6 @@ with main as (
             on cn.oid = test_contract_oid
     where
         gs.table_name = 'contract'
-    {% if is_incremental() %}
-        and gs._fivetran_synced > (select max(updated_at) from {{ this }})
-    {% endif %}
 
     union all
 
@@ -33,9 +28,6 @@ with main as (
         {{ ref('stg_test_profiles') }} pr
         join {{ source('deel_public', 'contract') }} c_cl
             on c_cl.client_id = pr.test_profile_id
-    {% if is_incremental() %}
-        where c_cl._fivetran_synced > (select max(updated_at) from {{ this }})
-    {% endif %}
 
     union all
 
@@ -48,9 +40,6 @@ with main as (
         {{ ref('stg_test_profiles') }} pr2
         join {{ source('deel_public', 'contract') }} c_cr
             on c_cr.creator_id = pr2.test_profile_id
-    {% if is_incremental() %}
-        where c_cr._fivetran_synced > (select max(updated_at) from {{ this }})
-    {% endif %}
 
     union all
 
@@ -63,9 +52,6 @@ with main as (
         {{ ref('stg_test_profiles') }} gs
         join {{ source('deel_public', 'contract') }} c_con
             on c_con.contractor_id = gs.test_profile_id
-    {% if is_incremental() %}
-        where c_con._fivetran_synced > (select max(updated_at) from {{ this }})
-    {% endif %}
 
     union all
 
@@ -78,9 +64,6 @@ with main as (
         {{ ref('stg_test_teams') }} tt
         join {{ source('deel_public', 'contract') }} c_t
             on c_t.team_id = tt.test_team_id
-    {% if is_incremental() %}
-        where c_t._fivetran_synced > (select max(updated_at) from {{ this }})
-    {% endif %}
 
     union all
 
@@ -93,9 +76,6 @@ with main as (
         {{ ref('stg_test_legal_entities') }} le
         join {{ source('deel_public', 'contract') }} c_le
             on c_le.client_legal_entity_id = le.test_legal_entity_id
-    {% if is_incremental() %}
-        where c_le._fivetran_synced > (select max(updated_at) from {{ this }})
-    {% endif %}
 )
 
 select
