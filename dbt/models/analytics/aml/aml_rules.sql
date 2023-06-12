@@ -37,25 +37,25 @@ top_ups as (
 
 profile_changes as (
     select
-        profile_id,
+        id as profile_id,
         email,
         dob,
         is_own_shareholder,
-        company_data['type']::text as company_type,
-        company_data['legalCompanyName']::text as company_name,
-        company_data['shareholders'] as shareholders,
+        company['type']::text as company_type,
+        company['legalCompanyName']::text as company_name,
+        company['shareholders'] as shareholders,
         updated_at,
         dbt_valid_from as valid_from
-    from {{ ref('profile_snapshot') }}
+    from {{ ref('deel_public__profile_snapshot') }}
     qualify row_number() over (
         partition by 
-            profile_id,
+            id,
             email,
             dob,
             is_own_shareholder,
-            company_data['type']::text,
-            company_data['legalCompanyName']::text,
-            company_data['shareholders']
+            company['type']::text,
+            company['legalCompanyName']::text,
+            company['shareholders']
         order by
             dbt_valid_from
     ) = 1

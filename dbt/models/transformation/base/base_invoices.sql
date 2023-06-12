@@ -149,14 +149,14 @@ earliest_processing_status as (
 earliest_profile_compliance_review_approved as (
     -- this CTE checks the snapshot for invoices to show the first record for an invoice in the processing status
     select
-        profile_id,
-        is_compliance_review_confirmed,
+        id as profile_id,
+        compliance_review_confirmed as is_compliance_review_confirmed,
         updated_at
-    from {{ ref('profile_snapshot') }}
+    from {{ ref('deel_public__profile_snapshot') }}
     where is_compliance_review_confirmed = true
         and deleted_at is null
         and _fivetran_deleted = false
-    qualify row_number() over (partition by profile_id order by dbt_valid_from) = 1
+    qualify row_number() over (partition by id order by dbt_valid_from) = 1
     order by 2,1
 ),
 

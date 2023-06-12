@@ -39,7 +39,7 @@ with profiles_base as (
         iff(a._fivetran_deleted = true, a._fivetran_synced, null) as deleted_at
     from {{ ref('team_profile_snapshot') }} a
     where 
-        not exists (select 1 from {{ ref('profile_snapshot') }} where dbt_valid_to is null and team_id is not null and profile_id = a.profile_id and team_id = a.team_id)
+        not exists (select 1 from {{ ref('deel_public__profile_snapshot') }} where dbt_valid_to is null and personal_team is not null and id = a.profile_id and personal_team = a.team_id)
         and a.dbt_valid_from = (select max(dbt_valid_from) from {{ ref('team_profile_snapshot') }} where profile_id = a.profile_id and team_id = a.team_id and dbt_valid_from::date = a.dbt_valid_from::date)
         {% if is_incremental() %}
         and a.dbt_valid_from::date >= '{{ processing_date }}'
@@ -47,23 +47,23 @@ with profiles_base as (
 
     union all
     select
-        p.profile_id,
-        p.team_id,
+        p.id as profile_id,
+        p.personal_team as team_id,
         p.profile_type,
         'profile' as source,
 
         {% if is_incremental() %}
-        p.dbt_valid_from as valid_from,
+        p.dbt_valid_from::timestamp_tz as valid_from, -- need to convert to timestamp with timezone to align with other snapshots (dbt changed default formatting for snapshot auto generated columns.)
         {% else %}
-        iff(p.dbt_valid_from = min(p.dbt_valid_from) over (partition by p.profile_id order by p.dbt_valid_from), p.created_at, p.dbt_valid_from)::date as valid_from,
+        iff(p.dbt_valid_from = min(p.dbt_valid_from) over (partition by p.id order by p.dbt_valid_from), p.created_at, p.dbt_valid_from)::date as valid_from,
         {% endif %}
 
         coalesce(p.deleted_at, iff(p._fivetran_deleted = true, p.dbt_valid_from, null), p.dbt_valid_to, current_date)::date as valid_to,
         iff(p._fivetran_deleted = true, p._fivetran_synced, p.deleted_at) as deleted_at
-    from {{ ref('profile_snapshot') }} p
+    from {{ ref('deel_public__profile_snapshot') }} p
     where 
-        p.team_id is not null
-        and p.dbt_valid_from = (select max(dbt_valid_from) from {{ ref('profile_snapshot') }} where profile_id = p.profile_id and dbt_valid_from::date = p.dbt_valid_from::date)
+        p.personal_team is not null
+        and p.dbt_valid_from = (select max(dbt_valid_from) from {{ ref('deel_public__profile_snapshot') }} where id = p.id and dbt_valid_from::date = p.dbt_valid_from::date)
         {% if is_incremental() %}
         and p.dbt_valid_from::date >= '{{ processing_date }}'
         {% endif %}

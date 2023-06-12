@@ -991,8 +991,8 @@ select
     {{ dbt_utils.surrogate_key(['ru.transaction_id', 'ru.invoice_id', 'ru.contract_id', 'ru.revenue_date', 'ru.revenue_stream_id', 'ifnull(ru.team_id, ptsi.team_id)', 'ru.type']) }} as revenue_key
 from
     revenue_union ru
-    left join {{ date_snapshot('profile_snapshot', 'profile_id') }} p
-        on p.profile_id = ru.profile_id
+    left join {{ date_snapshot('deel_public__profile_snapshot', 'id') }} p
+        on p.id = ru.profile_id
     left join profiles_to_split_input ptsi
         on ru.profile_id = ptsi.profile_id
         and ru.revenue_date::date = ptsi.date

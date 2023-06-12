@@ -326,30 +326,30 @@ last_contract_changes as (
 
 contractor_changes as (
     select
-        profile_id,
+        id as profile_id,
         dbt_valid_from,
         dbt_valid_to
     from
-        {{ ref('profile_snapshot') }}
+        {{ ref('deel_public__profile_snapshot') }}
     where profile_type = 'contractor'
     qualify 
-        row_number() over (partition by profile_id order by dbt_valid_from) != 1
-        and (ifnull(lag(company_data['personal']['firstName']::varchar) over (partition by profile_id order by dbt_valid_from), '') != ifnull(company_data['personal']['firstName']::varchar, '')
-            or ifnull(lag(company_data['personal']['lastName']::varchar) over (partition by profile_id order by dbt_valid_from), '') != ifnull(company_data['personal']['lastName']::varchar, '')
-            or ifnull(lag(company_data['personal']['birthDate']::varchar) over (partition by profile_id order by dbt_valid_from), '') != ifnull(company_data['personal']['birthDate']::varchar, '')
-            or ifnull(lag(company_data['personal']['country']::varchar) over (partition by profile_id order by dbt_valid_from), '') != ifnull(company_data['personal']['country']::varchar, '')
-            or ifnull(lag(company_data['personal']['city']::varchar) over (partition by profile_id order by dbt_valid_from), '') != ifnull(company_data['personal']['city']::varchar, '')
-            or ifnull(lag(company_data['personal']['street']::varchar) over (partition by profile_id order by dbt_valid_from), '') != ifnull(company_data['personal']['street']::varchar, '')
-            or ifnull(lag(company_data['personal']['zip']::varchar) over (partition by profile_id order by dbt_valid_from), '') != ifnull(company_data['personal']['zip']::varchar, '')
-            or lag(coalesce(company_data['personal']['province']::varchar,
-                company_data['province']::varchar,
-                company_data['state']::varchar,
-                company_data['personal']['state']::varchar,
-                '')) over (partition by profile_id order by dbt_valid_from) !=
-                coalesce(company_data['personal']['province']::varchar,
-                    company_data['province']::varchar,
-                    company_data['state']::varchar,
-                    company_data['personal']['state']::varchar,
+        row_number() over (partition by id order by dbt_valid_from) != 1
+        and (ifnull(lag(company['personal']['firstName']::varchar) over (partition by id order by dbt_valid_from), '') != ifnull(company['personal']['firstName']::varchar, '')
+            or ifnull(lag(company['personal']['lastName']::varchar) over (partition by id order by dbt_valid_from), '') != ifnull(company['personal']['lastName']::varchar, '')
+            or ifnull(lag(company['personal']['birthDate']::varchar) over (partition by id order by dbt_valid_from), '') != ifnull(company['personal']['birthDate']::varchar, '')
+            or ifnull(lag(company['personal']['country']::varchar) over (partition by id order by dbt_valid_from), '') != ifnull(company['personal']['country']::varchar, '')
+            or ifnull(lag(company['personal']['city']::varchar) over (partition by id order by dbt_valid_from), '') != ifnull(company['personal']['city']::varchar, '')
+            or ifnull(lag(company['personal']['street']::varchar) over (partition by id order by dbt_valid_from), '') != ifnull(company['personal']['street']::varchar, '')
+            or ifnull(lag(company['personal']['zip']::varchar) over (partition by id order by dbt_valid_from), '') != ifnull(company['personal']['zip']::varchar, '')
+            or lag(coalesce(company['personal']['province']::varchar,
+                company['province']::varchar,
+                company['state']::varchar,
+                company['personal']['state']::varchar,
+                '')) over (partition by id order by dbt_valid_from) !=
+                coalesce(company['personal']['province']::varchar,
+                    company['province']::varchar,
+                    company['state']::varchar,
+                    company['personal']['state']::varchar,
                     '')
         )
 ),

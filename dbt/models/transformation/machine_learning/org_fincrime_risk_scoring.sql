@@ -123,14 +123,14 @@ email_changed as (
 
 name_changed as (
     select
-        profile_id,
+        id as profile_id,
         1 as score_changed_name_after_kyc
     from
-        {{ ref('profile_snapshot') }}
+        {{ ref('deel_public__profile_snapshot') }}
     where
-        kyc = 'approved'
+        lower(kyc) = 'approved'
     group by
-        profile_id
+        id
     having count(distinct name) > 1
 ),
 

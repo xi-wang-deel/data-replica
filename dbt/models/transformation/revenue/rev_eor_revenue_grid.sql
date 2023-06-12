@@ -128,8 +128,8 @@ select
 from invoice_data inv
     join {{ date_snapshot('contract_snapshot', 'contract_id') }} c
         on inv.contract_id = c.contract_id
-    left join {{ date_snapshot('profile_snapshot', 'profile_id') }} cli
-        on cli.profile_id = c.client_profile_id
+    left join {{ date_snapshot('deel_public__profile_snapshot', 'id') }} cli
+        on cli.id = c.client_profile_id
     join {{ date_snapshot('eor_contract_snapshot', 'eor_contract_id') }} eor_c
         on eor_c.contract_id = c.contract_id
     join {{ date_snapshot('eor_sow_snapshot', 'eor_sow_id') }} es

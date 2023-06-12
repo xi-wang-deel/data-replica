@@ -334,7 +334,7 @@ payrolls as (
         payroll_base
     where pay_cycle_end between '2022-01-01' and date_trunc('month', current_date()) + interval '2 month' - interval '1 day'
     group by 1,2
-    order by 1, 2 desc
+    qualify row_number() over (partition by contract_id order by pay_cycle_end desc) = 1
 )
 
 select
