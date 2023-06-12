@@ -684,7 +684,7 @@ models:
             - name: financial_account_id
               description: unique financial account id
 
-            - name: date
+            - name: balance_at
               description: date that treasury balances are recorded
 
             - name: closing_balance_local_currency
