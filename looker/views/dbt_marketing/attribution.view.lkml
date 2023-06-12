@@ -72,6 +72,10 @@ view: attribution {
     sql: ${TABLE}."OPPORTUNITY_WEIGHTED_POSITION_DECAY_MULTIPLIER" ;;
   }
 
+  ###############
+  #--MTD Flags--#
+  ###############
+
   dimension: mtd_prospect_flag  {
     type: yesno
     hidden: yes
@@ -81,36 +85,70 @@ view: attribution {
   dimension: mtd_mql_flag  {
     type: yesno
     hidden: yes
-    sql: date_part('day', CURRENT_TIMESTAMP) >= date_part('day', case when {% parameter date_approach %} = 'action' then CAST(${TABLE}."MARKETING_QUALIFIED_AT" AS TIMESTAMP_NTZ)
+    sql: date_part('day', CURRENT_TIMESTAMP) >= date_part('day', case when {% parameter date_approach %} in ('action', 'cohort') then CAST(${TABLE}."MARKETING_QUALIFIED_AT" AS TIMESTAMP_NTZ)
                                                                       else ${TABLE}."PROSPECT_CREATED_AT" end )  ;;
   }
 
   dimension: mtd_swl_flag  {
     type: yesno
     hidden: yes
-    sql: date_part('day', CURRENT_TIMESTAMP) >= date_part('day', case when {% parameter date_approach %} = 'action' then CAST(${TABLE}."SALES_WORKING_AT" AS TIMESTAMP_NTZ)
+    sql: date_part('day', CURRENT_TIMESTAMP) >= date_part('day', case when {% parameter date_approach %} in ('action', 'cohort') then CAST(${TABLE}."SALES_WORKING_AT" AS TIMESTAMP_NTZ)
                                                                       else ${TABLE}."PROSPECT_CREATED_AT" end)  ;;
   }
 
   dimension: mtd_demo_booked_flag  {
     type: yesno
     hidden: yes
-    sql: date_part('day', CURRENT_TIMESTAMP) >= date_part('day', case when {% parameter date_approach %} = 'action' then CAST(${TABLE}."FIRST_DEMO_DATE" AS TIMESTAMP_NTZ)
+    sql: date_part('day', CURRENT_TIMESTAMP) >= date_part('day', case when {% parameter date_approach %} in ('action', 'cohort') then CAST(${TABLE}."FIRST_DEMO_DATE" AS TIMESTAMP_NTZ)
                                                                       else ${TABLE}."PROSPECT_CREATED_AT" end)  ;;
   }
 
   dimension: mtd_sqo_flag  {
     type: yesno
     hidden: yes
-    sql: date_part('day', CURRENT_TIMESTAMP) >= date_part('day', case when {% parameter date_approach %} = 'action' then CAST(${TABLE}."SALES_QUALIFIED_DATE" AS TIMESTAMP_NTZ)
+    sql: date_part('day', CURRENT_TIMESTAMP) >= date_part('day', case when {% parameter date_approach %} in ('action', 'cohort') then CAST(${TABLE}."SALES_QUALIFIED_DATE" AS TIMESTAMP_NTZ)
                                                                       else ${TABLE}."PROSPECT_CREATED_AT" end)  ;;
   }
 
   dimension: mtd_closed_won_flag  {
     type: yesno
     hidden: yes
-    sql: date_part('day', CURRENT_TIMESTAMP) >= date_part('day', case when {% parameter date_approach %} = 'action' then CAST(${TABLE}."OPPORTUNITY_CLOSE_DATE" AS TIMESTAMP_NTZ)
+    sql: date_part('day', CURRENT_TIMESTAMP) >= date_part('day', case when {% parameter date_approach %} in ('action', 'cohort') then CAST(${TABLE}."OPPORTUNITY_CLOSE_DATE" AS TIMESTAMP_NTZ)
                                                                       else ${TABLE}."PROSPECT_CREATED_AT" end)  ;;
+  }
+
+  ##################
+  #--Cohort Flags--#
+  ##################
+
+  dimension: cohort_mql_flag  {
+    type: number
+    hidden: yes
+    sql: case when date_trunc('month', ${TABLE}."PROSPECT_CREATED_AT") = date_trunc('month', ${TABLE}."MARKETING_QUALIFIED_AT") then 1 else 0 end ;;
+  }
+
+  dimension: cohort_swl_flag  {
+    type: number
+    hidden: yes
+    sql: case when date_trunc('month', ${TABLE}."PROSPECT_CREATED_AT") = date_trunc('month', ${TABLE}."SALES_WORKING_AT") then 1 else 0 end  ;;
+  }
+
+  dimension: cohort_demo_booked_flag  {
+    type: number
+    hidden: yes
+    sql: case when date_trunc('month', ${TABLE}."PROSPECT_CREATED_AT") = date_trunc('month', ${TABLE}."FIRST_DEMO_DATE") then 1 else 0 end  ;;
+  }
+
+  dimension: cohort_sqo_flag  {
+    type: number
+    hidden: yes
+    sql: case when date_trunc('month', ${TABLE}."PROSPECT_CREATED_AT") = date_trunc('month', ${TABLE}."SALES_QUALIFIED_DATE") then 1 else 0 end  ;;
+  }
+
+  dimension: cohort_closed_won_flag  {
+    type: number
+    hidden: yes
+    sql: case when date_trunc('month', ${TABLE}."PROSPECT_CREATED_AT") = date_trunc('month', ${TABLE}."OPPORTUNITY_CLOSE_DATE") then 1 else 0 end  ;;
   }
 
   #########
@@ -261,6 +299,22 @@ view: attribution {
     sql: CAST(${TABLE}."OPPORTUNITY_CLOSE_DATE" AS TIMESTAMP_NTZ) ;;
   }
 
+  dimension_group: touched {
+    view_label: "Milestones"
+    description: "The date when the prospect is exposed to marketing activity"
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."TOUCHED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
   ################
   #--PARAMETERS--#
   ################
@@ -275,7 +329,7 @@ view: attribution {
 
   parameter: metric_aggregation_level {
     group_label: "Parameters"
-    description: "Selection of aggregation level between full month and month to date."
+    description: "Selection of aggregation level between full month and month to date"
     type: unquoted
     allowed_value: {label: "Full Month" value: "TotalMonth"}
     allowed_value: {label: "Month to Date" value: "MTD"}
@@ -283,6 +337,7 @@ view: attribution {
 
   parameter: period_component {
     group_label: "Parameters"
+    description: "Selection of granularity of date from day to quarter"
     type: string
     allowed_value: {label: "Day" value: "Day"}
     allowed_value: {label: "Week" value: "Week"}
@@ -292,10 +347,12 @@ view: attribution {
 
   parameter: date_approach {
     group_label: "Parameters"
-    description: "Selection of date approaches. Funnel date registers all metrics to prospect creation date. Action date registers all metrics to metric creation date. Funnel date is default value. Select only if you want to see metrics on action date approach."
+    description: "Selection of metric counting approaches. Funnel date registers all metrics to prospect creation date. Action date registers all metrics to metric creation date.
+    Cohort date filters metric if it happened in the same month of prospect creation. Funnel date is default value"
     type: string
     allowed_value: {label: "Action Date" value: "action"}
     allowed_value: {label: "Funnel Date" value: "funnel"}
+    allowed_value: {label: "Cohort Date" value: "cohort"}
   }
 
   ########################
@@ -409,49 +466,55 @@ view: attribution {
   measure: num_marketing_qualified {
     group_label: "Prospect Conversions"
     type: sum
-    sql: ${TABLE}."MARKETING_QUALIFIED" * ${prospect_attribution_model} ;;
+    sql:
+      case
+          when {% parameter date_approach %} = 'cohort' then ${TABLE}."MARKETING_QUALIFIED" * ${prospect_attribution_model} * ${cohort_mql_flag}
+          else ${TABLE}."MARKETING_QUALIFIED" * ${prospect_attribution_model}
+      end ;;
     value_format_name: decimal_1
     }
-
-  dimension_group: touched {
-    type: time
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: CAST(${TABLE}."TOUCHED_AT" AS TIMESTAMP_NTZ) ;;
-  }
 
   measure: num_sales_working {
     group_label: "Prospect Conversions"
     type: sum
-    sql: ${TABLE}."SALES_WORKING" * ${prospect_attribution_model} ;;
+    sql:
+      case
+        when {% parameter date_approach %} = 'cohort' then ${TABLE}."SALES_WORKING" * ${prospect_attribution_model} * ${cohort_swl_flag}
+        else ${TABLE}."SALES_WORKING" * ${prospect_attribution_model}
+      end ;;
     value_format_name: decimal_1
   }
 
   measure: num_demo_booked {
     group_label: "Prospect Conversions"
     type: sum
-    sql: ${TABLE}."DEMO_BOOKED" * ${prospect_attribution_model} ;;
+    sql:
+      case
+        when {% parameter date_approach %} = 'cohort' then ${TABLE}."DEMO_BOOKED" * ${prospect_attribution_model} * ${cohort_demo_booked_flag}
+        else ${TABLE}."DEMO_BOOKED" * ${prospect_attribution_model}
+      end ;;
     value_format_name: decimal_1
   }
 
   measure: num_sales_qualified {
     group_label: "Opportunity Conversions"
     type: sum
-    sql: ${TABLE}."SALES_QUALIFIED" * ${opportunity_attribution_model} ;;
+    sql:
+      case
+        when {% parameter date_approach %} = 'cohort' then ${TABLE}."SALES_QUALIFIED" * ${opportunity_attribution_model} * ${cohort_sqo_flag}
+        else ${TABLE}."SALES_QUALIFIED" * ${opportunity_attribution_model}
+      end ;;
     value_format_name: decimal_1
   }
 
   measure: num_closed_won {
     group_label: "Opportunity Conversions"
     type: sum
-    sql: ${TABLE}."CLOSED_WON" * ${opportunity_attribution_model} ;;
+    sql:
+      case
+        when {% parameter date_approach %} = 'cohort' then ${TABLE}."CLOSED_WON" * ${opportunity_attribution_model} * ${cohort_closed_won_flag}
+        else ${TABLE}."CLOSED_WON" * ${opportunity_attribution_model}
+      end ;;
     value_format_name: decimal_1
   }
 
@@ -466,7 +529,11 @@ view: attribution {
   measure: num_marketing_qualified_mtd {
     group_label: "Prospect Conversions"
     type: sum
-    sql: ${TABLE}."MARKETING_QUALIFIED" * ${prospect_attribution_model} ;;
+    sql:
+      case
+        when {% parameter date_approach %} = 'cohort' then ${TABLE}."MARKETING_QUALIFIED" * ${prospect_attribution_model} * ${cohort_mql_flag}
+        else ${TABLE}."MARKETING_QUALIFIED" * ${prospect_attribution_model}
+      end ;;
     value_format_name: decimal_1
     filters: [mtd_mql_flag: "yes"]
   }
@@ -474,7 +541,11 @@ view: attribution {
   measure: num_sales_working_mtd {
     group_label: "Prospect Conversions"
     type: sum
-    sql: ${TABLE}."SALES_WORKING" * ${prospect_attribution_model} ;;
+    sql:
+      case
+        when {% parameter date_approach %} = 'cohort' then ${TABLE}."SALES_WORKING" * ${prospect_attribution_model} * ${cohort_swl_flag}
+        else ${TABLE}."SALES_WORKING" * ${prospect_attribution_model}
+      end ;;
     value_format_name: decimal_1
     filters: [mtd_swl_flag: "yes"]
   }
@@ -482,7 +553,11 @@ view: attribution {
   measure: num_demo_booked_mtd {
     group_label: "Prospect Conversions"
     type: sum
-    sql: ${TABLE}."DEMO_BOOKED" * ${prospect_attribution_model} ;;
+    sql:
+      case
+        when {% parameter date_approach %} = 'cohort' then ${TABLE}."DEMO_BOOKED" * ${prospect_attribution_model} * ${cohort_demo_booked_flag}
+        else ${TABLE}."DEMO_BOOKED" * ${prospect_attribution_model}
+      end ;;
     value_format_name: decimal_1
     filters: [mtd_demo_booked_flag: "yes"]
   }
@@ -490,7 +565,11 @@ view: attribution {
   measure: num_sales_qualified_mtd {
     group_label: "Opportunity Conversions"
     type: sum
-    sql: ${TABLE}."SALES_QUALIFIED" * ${opportunity_attribution_model} ;;
+    sql:
+      case
+        when {% parameter date_approach %} = 'cohort' then ${TABLE}."SALES_QUALIFIED" * ${opportunity_attribution_model} * ${cohort_sqo_flag}
+        else ${TABLE}."SALES_QUALIFIED" * ${opportunity_attribution_model}
+      end ;;
     value_format_name: decimal_1
     filters: [mtd_sqo_flag: "yes"]
   }
@@ -498,7 +577,11 @@ view: attribution {
   measure: num_closed_won_mtd {
     group_label: "Opportunity Conversions"
     type: sum
-    sql: ${TABLE}."CLOSED_WON" * ${opportunity_attribution_model} ;;
+    sql:
+    case
+      when {% parameter date_approach %} = 'cohort' then ${TABLE}."CLOSED_WON" * ${opportunity_attribution_model} * ${cohort_closed_won_flag}
+      else ${TABLE}."CLOSED_WON" * ${opportunity_attribution_model}
+    end ;;
     value_format_name: decimal_1
     filters: [mtd_closed_won_flag: "yes"]
   }
