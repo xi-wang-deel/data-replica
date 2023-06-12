@@ -25,6 +25,12 @@ active_issue_multiselect_history as (
     where is_active = true
 ),
 
+issue_multiselect_history_all_labels as (
+    select *
+    from {{ ref('stg_jira_deel__issue_multiselect_history') }}
+    where field_id = 'labels'
+),
+
 int_jira_changelogs as (
     select *
     from {{ ref('int_jira_changelogs') }}
@@ -1645,12 +1651,9 @@ breach_tags_inserted_at as (
         multi2.issue_id,
         min(iff(multi2.value = 'TPT_Breached', time, null)) as tpt_breached_at,
         min(iff(multi2.value = 'Pending_Requestor_Breached', time, null)) as pending_requestor_breached_at
-    from active_issue_multiselect_history as multi2
-    where
-        multi2.field_id = 'labels'
-        and multi2.value in ('TPT_Breached', 'Pending_Requestor_Breached')
+    from issue_multiselect_history_all_labels as multi2
+    where multi2.value in ('TPT_Breached', 'Pending_Requestor_Breached')
     group by 1
-
 ),
 
 product_line_assignment as (
