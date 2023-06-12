@@ -26,6 +26,7 @@ with final as (
         details
 
     from {{ source('deel_mobility', 'activity_events') }}
+    where _fivetran_deleted = false
 )
 
 select *

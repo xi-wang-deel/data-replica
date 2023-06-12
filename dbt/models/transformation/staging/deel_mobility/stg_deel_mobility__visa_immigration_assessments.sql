@@ -1,9 +1,9 @@
 --stg_deel_mobility__visa_immigration_assessments.sql
 
 {{ config(
-    materialized = "view",
-    schema = "deel_mobility",
-    tags = ["hourly", "transform"]
+    materialized = 'view',
+    schema = 'deel_mobility',
+    tags = ['hourly']
 ) }}
 
 with final as (
@@ -28,7 +28,8 @@ with final as (
         created_at,
         updated_at,
         _fivetran_synced
-    from {{ active_snapshot('deel_mobility__visa_immigration_assessments_snapshot') }}
+    from {{ source('deel_mobility', 'visa_immigration_assessments') }}
+    where _fivetran_deleted = false
 )
 
 select *

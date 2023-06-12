@@ -3,9 +3,10 @@ version: 2
 models:
   - name: stg_deel_mobility__visa_wait_list_requests
     description: |
-      Data Owner: Elijah Evans
+      Data Owner: Elijah Evans, Platform Team
+      Slack Channel ID: C05B5SLE8CX
       
-      Dev Owner: Rushan Xhaja
+      Dev Owner: Mikita Manichau, Mobility Engineering Team
 
       Table storing data of Deel Mobility visa wait list data
 

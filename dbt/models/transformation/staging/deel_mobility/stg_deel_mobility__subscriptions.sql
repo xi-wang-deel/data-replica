@@ -1,9 +1,9 @@
 --stg_deel_mobility__subscriptions.sql
 
 {{ config(
-    materialized = "view",
-    schema = "deel_mobility",
-    tags = ["hourly", "transform"]
+    materialized = 'view',
+    schema = 'deel_mobility',
+    tags = ['hourly']
 ) }}
 
 with final as (
@@ -27,6 +27,7 @@ with final as (
         updated_at,
         _fivetran_synced
     from {{ source('deel_mobility', 'subscriptions') }}
+    where _fivetran_deleted = false
 )
 
 select *

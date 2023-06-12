@@ -27,7 +27,9 @@ with final as (
         created_at,
         updated_at,
         _fivetran_synced
-    from {{ active_snapshot('deel_time_off__approvals_snapshot') }}
+    from {{ source('deel_time_off', 'time_off_approvals') }}
+    where _fivetran_deleted = false
+
 )
 
 select *

@@ -1,9 +1,9 @@
 --stg_deel_mobility__visa_quotes.sql
 
 {{ config(
-    materialized = "view",
-    schema = "deel_mobility",
-    tags = ["hourly", "transform"]
+    materialized = 'view',
+    schema = 'deel_mobility',
+    tags = ['hourly']
 ) }}
 
 
@@ -41,6 +41,7 @@ with final as (
         dependent_cost
 
     from {{ source('deel_mobility', 'visa_quotes') }}
+    where _fivetran_deleted = false
 )
 
 select *

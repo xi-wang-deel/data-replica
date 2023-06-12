@@ -1,9 +1,9 @@
 --stg_deel_mobility__visa_applicant_documents.sql
 
 {{ config(
-    materialized = "view",
-    schema = "deel_mobility",
-    tags = ["hourly"]
+    materialized = 'view',
+    schema = 'deel_mobility',
+    tags = ['hourly']
 ) }}
 
 with final as (
@@ -27,7 +27,8 @@ with final as (
         --timestamps
         created_at,
         updated_at
-    from {{ active_snapshot('deel_mobility__visa_applicant_documents_snapshot') }}
+    from {{ source('deel_mobility', 'visa_applicant_documents') }}
+    where _fivetran_deleted = false
 )
 
 select *

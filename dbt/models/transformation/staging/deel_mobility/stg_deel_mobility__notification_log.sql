@@ -25,6 +25,7 @@ with final as (
         -- semi-structured
 
     from {{ source('deel_mobility', 'notification_events') }}
+    where _fivetran_deleted = false
 )
 
 select *

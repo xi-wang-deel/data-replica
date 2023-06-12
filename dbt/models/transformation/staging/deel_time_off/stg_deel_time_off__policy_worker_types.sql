@@ -20,7 +20,7 @@ with final as (
         updated_at,
         _fivetran_synced
     from {{ source('deel_time_off', 'policy_worker_types') }}
-    where _fivetran_deleted = FALSE
+    where _fivetran_deleted = false
 )
 
 select *

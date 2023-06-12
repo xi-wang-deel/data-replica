@@ -3,9 +3,12 @@ version: 2
 models:
   - name: stg_deel_mobility__visa_immigration_assessments
     description: |
-      Data Owner: Elijah Evans
+      Data Owner: Elijah Evans, Platform Team
+      Slack Channel ID: C05B5SLE8CX
+      
+      Dev Owner: Mikita Manichau, Mobility Engineering Team
 
-      Table storing an active snapshot of Deel Mobility visa immigration assessment (VIA) data
+      Table storing source data from Deel Mobility visa immigration assessment (VIA) table in Postgres
 
     columns:
       - name: id

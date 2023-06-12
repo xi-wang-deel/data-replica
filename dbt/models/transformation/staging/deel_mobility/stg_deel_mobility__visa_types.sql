@@ -1,14 +1,15 @@
 --stg_deel_mobility__visa_types.sql
 
 {{ config(
-    materialized = "view",
-    schema = "deel_mobility",
-    tags = ["hourly", "transform"]
+    materialized = 'view',
+    schema = 'deel_mobility',
+    tags = ['hourly']
 ) }}
 
 with source as (
     select *
     from {{ source('deel_mobility', 'visa_types') }}
+    where _fivetran_deleted = false
 ),
 
 requirements_1 as (

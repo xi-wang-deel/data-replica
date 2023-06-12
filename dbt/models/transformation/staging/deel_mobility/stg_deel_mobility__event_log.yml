@@ -3,10 +3,10 @@ version: 2
 models:
   - name: stg_deel_mobility__event_log
     description: |
-      Owner: Elijah Evans, Platform Team
-      Slack Channel ID: C053J8H89K2
+      Data Owner: Elijah Evans, Platform Team
+      Slack Channel ID: C05B5SLE8CX
       
-      Dev Owner: Rushan Xhaja, Mobility Eng
+      Dev Owner: Mikita Manichau, Mobility Engineering Team
 
       Table storing activity log data from Deel Mobility schema
 

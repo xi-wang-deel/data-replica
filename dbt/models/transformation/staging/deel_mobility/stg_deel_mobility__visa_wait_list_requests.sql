@@ -1,9 +1,9 @@
 --stg_deel_mobility__visa_wait_list_requests.sql
 
 {{ config(
-    materialized = "view",
-    schema = "deel_mobility",
-    tags = ["hourly", "transform"]
+    materialized = 'view',
+    schema = 'deel_mobility',
+    tags = ['hourly']
 ) }}
 
 with final as (
@@ -33,6 +33,7 @@ with final as (
         details
 
     from {{ source('deel_mobility', 'visa_wait_list_requests') }}
+    where _fivetran_deleted = false
 )
 
 select *

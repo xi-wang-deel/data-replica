@@ -38,7 +38,8 @@ with final as (
         created_at,
         updated_at,
         _fivetran_synced
-    from {{ active_snapshot('deel_time_off__time_offs_snapshot') }}
+    from {{ source('deel_time_off', 'time_offs') }}
+    where _fivetran_deleted = false
 )
 
 select *

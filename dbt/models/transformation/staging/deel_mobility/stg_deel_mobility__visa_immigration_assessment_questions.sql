@@ -1,9 +1,9 @@
 -- stg_deel_mobility__visa_immigration_assessment_questions.sql
 
 {{ config(
-    materialized = "view",
-    schema = "deel_mobility",
-    tags = ["hourly"]
+    materialized = 'view',
+    schema = 'deel_mobility',
+    tags = ['hourly']
 ) }}
 
 with final as (
@@ -28,6 +28,7 @@ with final as (
         answered_at,
         _fivetran_synced
     from {{ source('deel_mobility', 'visa_immigration_assessment_questions') }}
+    where _fivetran_deleted = false
 )
 
 select *

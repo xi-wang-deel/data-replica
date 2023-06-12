@@ -4,7 +4,7 @@ models:
   - name: stg_deel_time_off__time_off_approvals
     description: |
       Data Owner: Elijah Evans, Platform Team
-      Slack Channel ID: C053J8H89K2
+      Slack Channel ID: C05B5SLE8CX
       
       Dev Owner: Gabriel Giancristofaro, Time Off Team
       

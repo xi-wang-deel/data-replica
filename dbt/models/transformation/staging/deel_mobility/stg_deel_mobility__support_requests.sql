@@ -1,9 +1,9 @@
 --stg_deel_mobility__support_requests.sql
 
 {{ config(
-    materialized = "view",
-    schema = "deel_mobility",
-    tags = ["hourly", "transform"]
+    materialized = 'view',
+    schema = 'deel_mobility',
+    tags = ['hourly']
 ) }}
 
 
@@ -35,6 +35,7 @@ with final as (
         --semi-structured
 
     from {{ source('deel_mobility', 'support_requests') }}
+    where _fivetran_deleted = false
 )
 
 select *
