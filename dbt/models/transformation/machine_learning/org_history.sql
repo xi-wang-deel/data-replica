@@ -423,6 +423,70 @@ hr_integrations_synced as (
             and hri.status != 'failed'
     where hri.created_at < oma.analysed_month
     group by 1, 2
+),
+
+support_tickets as (
+    select
+        t.organization_id,
+        t.created_at,
+        t.custom_agent_csat_score,
+        t.custom_deel_cs_csat_score,
+        t.custom_agent_empathy_score,
+        t.count_requester_wait_time,
+        sum(case when co.comment_author_role = 'Requester' then 1 else 0 end) as count_user_comments,
+        sum(case when ch.actor_type = 'end-user' then 1 else 0 end) as count_user_chat_messages
+    from
+        {{ ref('zendesk_support_deel__tickets') }} as t
+        left join {{ ref('zendesk_support_deel__tickets_comments') }} as co
+            on t.ticket_id = co.ticket_id
+        left join {{ ref('stg_api_zendesk_support_deel__ticket_audit_event_history') }} as ch
+            on t.ticket_id = ch.ticket_id
+        left join {{ ref('zendesk_support_deel__groups') }} as g
+            on t.group_id = g.group_id
+    where
+        t.status != 'deleted'
+        --- the following filters out anything that's not a user-created ticket
+        and (t.via_channel != 'side_conversation' or t.via_channel is null)
+        and (t.form_name != 'Support Internal requests' or t.form_name is null)
+        and (t.first_group_ever in ('Support L1', 'Norah') or g.name in ('Support L1', 'Norah'))
+        --- the following filters out noise (spam and duplicates)
+        and t.last_chat_load_root_cause is not null
+        and t.last_chat_load_root_cause not like '%other__internal_email'
+        and t.last_chat_load_root_cause not like '%other__random/spam__random/spam'
+        and t.last_chat_load_root_cause not like '%other__duplicate_conversation__duplicate_conversation'
+    group by 1, 2, 3, 4, 5, 6
+),
+
+support_tickets_metrics as (
+    select
+        t.organization_id,
+        oma.analysed_month,
+        sum(case when t.created_at >= (oma.analysed_month - interval '1 month') then 1 else 0 end)
+            as tickets_created_1_month,
+        sum(case when t.created_at >= (oma.analysed_month - interval '3 months') then 1 else 0 end)
+            as tickets_created_3_months,
+        avg(case when t.created_at >= (oma.analysed_month - interval '1 month') then t.custom_agent_csat_score end)
+            as avg_user_csat_score_1_month,
+        avg(case when t.created_at >= (oma.analysed_month - interval '3 month') then t.custom_agent_csat_score end)
+            as avg_user_csat_score_3_months,
+        avg(case when t.created_at >= (oma.analysed_month - interval '1 month') then t.custom_deel_cs_csat_score end)
+            as avg_qa_csat_score_1_month,
+        avg(case when t.created_at >= (oma.analysed_month - interval '3 month') then t.custom_deel_cs_csat_score end)
+            as avg_qa_csat_score_3_months,
+        avg(case when t.created_at >= (oma.analysed_month - interval '1 month') then t.custom_agent_empathy_score end)
+            as avg_qa_empathy_score_1_month,
+        avg(case when t.created_at >= (oma.analysed_month - interval '3 month') then t.custom_agent_empathy_score end)
+            as avg_qa_empathy_score_3_months,
+        avg(case when t.created_at >= (oma.analysed_month - interval '1 month') then t.count_requester_wait_time end)
+            as avg_wait_times_1_month,
+        avg(case when t.created_at >= (oma.analysed_month - interval '3 month') then t.count_requester_wait_time end)
+            as avg_wait_times_3_months
+    from
+        org_monthly_analysis as oma
+        left join support_tickets as t
+            on t.organization_id = oma.organization_id
+    where t.created_at < oma.analysed_month
+    group by 1, 2
 )
 
 select
@@ -509,6 +573,16 @@ select
     coalesce(ais.total_synced_contractors, 0) as total_synced_accounting_contractors,
     coalesce(his.total_synced_integrations, 0) as total_synced_hr_integrations,
     coalesce(his.total_synced_contractors, 0) as total_synced_hr_contractors,
+    coalesce(stm.tickets_created_1_month, 0) as tickets_created_1_month,
+    coalesce(stm.tickets_created_3_months, 0) as tickets_created_3_months,
+    coalesce(stm.avg_user_csat_score_1_month, 0) as avg_user_csat_score_1_month,
+    coalesce(stm.avg_user_csat_score_3_months, 0) as avg_user_csat_score_3_months,
+    coalesce(stm.avg_qa_csat_score_1_month, 0) as avg_qa_csat_score_1_month,
+    coalesce(stm.avg_qa_csat_score_3_months, 0) as avg_qa_csat_score_3_months,
+    coalesce(stm.avg_qa_empathy_score_1_month, 0) as avg_qa_empathy_score_1_month,
+    coalesce(stm.avg_qa_empathy_score_3_months, 0) as avg_qa_empathy_score_3_months,
+    coalesce(stm.avg_wait_times_1_month, 0) as avg_wait_times_1_month,
+    coalesce(stm.avg_wait_times_3_months, 0) as avg_wait_times_3_months,
     coalesce(oma.count_contracts_expected, 0) as count_contracts_expected,
     coalesce(oma.count_contracts_new, 0) as count_contracts_new,
     coalesce(oma.count_contracts_upsell, 0) as count_contracts_upsell,
@@ -572,3 +646,6 @@ from
     left join hr_integrations_synced as his
         on his.organization_id = oma.organization_id
         and his.analysed_month = oma.analysed_month
+    left join support_tickets_metrics as stm
+        on stm.organization_id = oma.organization_id
+        and stm.analysed_month = oma.analysed_month
