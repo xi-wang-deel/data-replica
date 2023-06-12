@@ -2,7 +2,7 @@
   config(
     materialized = 'incremental',
     schema = 'api_vitally',
-    tags = ['vitally_api'],
+    tags = ['vitally_users_api'],
     unique_key = 'vitally_user_id',
     on_schema_change = 'append_new_columns',
     full_refresh = false
