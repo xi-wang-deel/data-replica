@@ -11,7 +11,7 @@ with revenues as (
         revenue_stream_id,
         sum(revenue_in_usd) as revenue_in_usd
     from {{ ref('fact_revenues') }}
-    where revenue_stream_id = 16
+    where revenue_stream_id in (16, 18, 19)
     group by 1, 2
 ),
 
@@ -33,29 +33,39 @@ invoice as (
         fi.organization_id,
         fi.currency,
         fi.payment_currency,
-        round(fi.fx_rate, 2) as fx_rate,
+        fi.fx_rate as fx_rate,
         fi.payment_method,
         fi.fee,
         fi.status,
         ifnull(ri.refunded_exchange_fee, 0) as refunded_exchange_fee,
-        round(fi.currency_rates['rates'][fi.currency], 2) as calculated_rate,
-        round(fi.exchange_fees[fi.payment_currency], 2) as exchange_fee_usd,
-        round(fi.amount, 2) as amount_in_local_currency,
-        round(fi.amount_usd, 2) as amount_usd,
-        round(sum(r.revenue_in_usd), 2) as revenue_in_usd
-    from analytics.dbt_postgres_rds.fact_invoices as fi
+        fi.currency_rates['rates'][fi.currency] as calculated_rate,
+        fi.exchange_fees[fi.payment_currency] as calculated_exchange_fee,
+        try_cast(fi.payment_method_fees['fixed']::text as numeric(38,8)) as providerfixed,
+        try_cast(fi.payment_method_fees['variable']::text as numeric(38,8)) as providervariable,
+        fi.amount as amount_in_local_currency,
+        fi.amount_usd as amount_usd,
+        sum(case
+                when r.revenue_stream_id = 16 then r.revenue_in_usd
+            end) as payinspread_revenue_in_usd,
+        sum(case
+                when r.revenue_stream_id = 18 then r.revenue_in_usd
+            end) as providerfixed_revenue_in_usd,
+        sum(case
+                when r.revenue_stream_id = 19 then r.revenue_in_usd
+            end) as providervariable_revenue_in_usd
+    from {{ ref('fact_invoices') }} as fi
     left join revenues as r
         on r.invoice_id = fi.invoice_id
     left join refunded_input as ri
         on ri.root_invoice_id = fi.invoice_id
 
-  group by 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16
+ {{ dbt_utils.group_by(n=18) }}
 ),
 
 child_invoices as (
     select
         parent_invoice_id,
-        sum(nullif(replace(exchange_fee_usd, 'NaN', 'null'), 'null')::numeric(38, 8)) as child_exchange_fee_usd,
+        sum(nullif(replace(calculated_exchange_fee, 'NaN', 'null'), 'null')::numeric(38, 8)) as child_exchange_fee_usd,
         sum(refunded_exchange_fee) as refunded_exchange_fee
     from invoice
     where currency != payment_currency
@@ -66,7 +76,6 @@ child_invoices as (
 base as (
     select
         parent.analysed_month,
-        'fxPayinSpread' as revenue_stream,
         parent.invoice_id as parent_invoice_id,
         parent.currency,
         parent.payment_currency,
@@ -74,21 +83,34 @@ base as (
         parent.calculated_rate as parent_calculated_rate,
         parent.amount_in_local_currency as parent_amount_in_local_currency,
         parent.amount_usd as parent_amount_usd,
-        child.child_exchange_fee_usd - child.refunded_exchange_fee as child_exchange_fee_usd,
-        (nullif(replace(parent.exchange_fee_usd, 'NaN', 'null'), 'null')::numeric(38, 8) - parent.refunded_exchange_fee) as parent_exchange_fee_usd,
-        round(sum(parent.revenue_in_usd), 2) as revenue_in_usd,
-        parent_exchange_fee_usd - ifnull(revenue_in_usd, 0) as impact,
+        parent.providerfixed / parent_fx_rate as provider_fixed_usd,
+        parent.providervariable / parent_fx_rate as provider_variable_usd,
+        (child.child_exchange_fee_usd - child.refunded_exchange_fee) as child_exchange_fee_usd,
+        (nullif(replace(parent.calculated_exchange_fee, 'NaN', 'null'), 'null')::numeric(38, 8) - parent.refunded_exchange_fee) / parent_fx_rate as parent_exchange_fee_usd,
+        parent.payinspread_revenue_in_usd as payinspread_revenue_in_usd,
+        parent.providerfixed_revenue_in_usd as providerfixed_revenue_in_usd,
+        parent.providervariable_revenue_in_usd as providervariable_revenue_in_usd,
+        parent_exchange_fee_usd - ifnull(child_exchange_fee_usd, 0) as payinspread_impact,
+        provider_fixed_usd - ifnull(providerfixed_revenue_in_usd, 0) as providerfixed_impact,
+        provider_variable_usd - ifnull(providervariable_revenue_in_usd, 0) as providervariable_impact,
         case
-            when impact > 1 then 'exchange fee higher than expected'
-            when impact < -1 then 'exchange fee smaller expected'
-        else 'exchange fee inside of expected' end as impact_flags
+            when payinspread_impact > 1 then 'parent exchange fee higher than expected'
+            when payinspread_impact < -1 then 'parent exchange fee smaller expected'
+        else 'exchange fee inside of expected' end as payinspread_flag,
+        case
+            when providerfixed_impact > 1 then 'provider fixed higher than expected'
+            when providerfixed_impact < -1 then 'provider fixed smaller expected'
+        else 'provider fixed inside of expected' end as providerfixed_flag,
+        case
+            when providervariable_impact > 1 then 'provider variable higher than expected'
+            when providervariable_impact < -1 then 'provider variable smaller expected'
+        else 'provider variable inside of expected' end as providervariable_flag
     from invoice as parent
     left join child_invoices as child
         on child.parent_invoice_id = parent.invoice_id
     where
          parent.status = 'paid'
          and child.child_exchange_fee_usd is not null
-    group by 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 14
 )
 
     select * from base
