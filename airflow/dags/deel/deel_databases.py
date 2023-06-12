@@ -17,7 +17,6 @@ from snowflake_utils import check_snapshot_duplicates
 from deel.contract_data import insert_contract_data_changes
 from slack_utils import slack_alert, slack_miss_sla, send_slack, send_slack_message_api
 from dbt_log_parser import DBTLogParser
-from aws_utils import S3Interface
 
 
 default_args = {
@@ -32,47 +31,13 @@ default_args = {
 
 
 def build_dbt_models(**context):
-    def parse_log_and_notify():
+    def parse_log_and_notify(dbt_target):
         """finds errors in models and slacks the model Owner's team"""
-        dbt_home = Variable.get("dbt_home")
-        manifest_file_path = f"{dbt_home}/target/manifest.json"
-        run_results_file_path = f"{dbt_home}/target/run_results.json"
 
-        # TODO: Remove after debug
-        manifest_file_stat = os.stat(manifest_file_path)
-        run_result_file_stat = os.stat(run_results_file_path)
-        # print(manifest_file_stat)
-        logging.info(
-            "Manifest file Created at: "
-            + datetime.datetime.fromtimestamp(manifest_file_stat.st_ctime).strftime(
-                "%Y-%m-%d %H:%M:%S"
-            )
-        )
-        logging.info(
-            "Manifest file updated at: "
-            + datetime.datetime.fromtimestamp(manifest_file_stat.st_mtime).strftime(
-                "%Y-%m-%d %H:%M:%S"
-            )
-        )
-        logging.info(
-            "run results file Created at: "
-            + datetime.datetime.fromtimestamp(run_result_file_stat.st_ctime).strftime(
-                "%Y-%m-%d %H:%M:%S"
-            )
-        )
-        logging.info(
-            "Run results file updated at: "
-            + datetime.datetime.fromtimestamp(run_result_file_stat.st_mtime).strftime(
-                "%Y-%m-%d %H:%M:%S"
-            )
-        )
+        manifest_file_path = f"{dbt_target}/manifest.json"
+        run_results_file_path = f"{dbt_target}/run_results.json"
         logging.info(f"Manifest file path: {manifest_file_path}")
         logging.info(f"run_results file path: {run_results_file_path}")
-        logging.info("loading data to s3...")
-        s3 = S3Interface()
-        s3.write(file_path=manifest_file_path, key_folder="staging")
-        s3.write(file_path=run_results_file_path, key_folder="staging")
-
         parser = DBTLogParser(manifest_file_path, run_results_file_path, True)
         data = parser.dbt_log_parser()
         msg = """<!here> A DBT model or test owned by this team has experienced a warning or failure. <{url}|*Log*>
@@ -104,27 +69,27 @@ def build_dbt_models(**context):
             elif log_level == "warning":
                 logging.warning(log_line)
 
-    command = f"dbt --use-experimental-parser --no-write-json build -s tag:hourly {DBT_CONFIG}"
+    dbt_target = "/tmp/dbt_target/deel_databases"
+    command = (
+        f"dbt --use-experimental-parser build -s tag:hourly {DBT_CONFIG} "
+        f"--target-path {dbt_target};"
+    )
     returncode, output = exe_cmd(command)
-    parse_log_and_notify()
+    log_output(output, "info")
     if returncode == 0:
         Variable.set("delete_dups_query", "")
-        log_output(output, "info")
         return "contract_changes"
 
     # Check for dups and delete them
     delete_query = check_snapshot_duplicates()
     if delete_query is None:
-        log_output(output, "info")
-        # parse_log_and_notify()
+        parse_log_and_notify(dbt_target)
         raise AirflowException(
             "No duplicates were found! dbt build Failed with another error!! check the log above for details."
         )
-
     msg = ":large_blue_circle: Found duplicated snapshots.\n"
     msg += "These are being deleetd and dbt will get built on the next run."
     send_slack(msg, context)
-
     Variable.set("delete_dups_query", delete_query)
     log_output(output, "warning")
     return "delete_dups"
