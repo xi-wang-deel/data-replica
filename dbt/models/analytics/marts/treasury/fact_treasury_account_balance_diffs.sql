@@ -13,9 +13,8 @@
 with date_spine as (
     select
         a.financial_account_id as financial_account_id,
-        to_timestamp_tz(d.date) as date_spine
-    from
-         {{ ref('dim_date') }} as d
+        to_timestamp_tz(d.date) as date
+    from {{ ref('dim_date') }} as d
         cross join {{ ref('dim_treasury_account') }} as a
     where
         d.date >= '2021-01-01'
@@ -25,13 +24,16 @@ with date_spine as (
 
 last_treasury_balance as (
     select
-        financial_account_id,
-        balance,
-        date,
-        created_at,
-        lag(balance) over(partition by financial_account_id order by date asc) as opening_balance_local_currency
-    from {{ ref('fact_last_treasury_balance_per_day') }}
-    where financial_account_id is not null
+        d.financial_account_id,
+        d.date as date,
+        ltb.balance,
+        ltb.created_at,
+        lag(ltb.balance) over(partition by d.financial_account_id order by d.date asc) as opening_balance_local_currency
+    from date_spine as d
+        left join {{ ref('fact_last_treasury_balance_per_day') }} as ltb
+            on ltb.date = d.date
+            and d.financial_account_id = ltb.financial_account_id
+    order by 2
 ),
 
 financial_transactions_diffs as (
@@ -68,34 +70,31 @@ transactions_table as (
 
 final as (
     select
-        {{ dbt_utils.surrogate_key(['ds.financial_account_id','ds.date_spine']) }} as balance_diff_id,
-        ds.financial_account_id,
-        ds.date_spine as balance_at,
+        {{ dbt_utils.surrogate_key(['ltb.financial_account_id','ltb.date']) }} as balance_diff_id,
+        ltb.financial_account_id,
+        ltb.date as balance_at,
         ltb.balance as closing_balance_local_currency,
         ltb.opening_balance_local_currency as opening_balance_local_currency,
         (ltb.balance - ltb.opening_balance_local_currency) as close_open_diff,
-        t.incoming_amount,
-        t.outgoing_amount,
+        coalesce(t.incoming_amount, 0) as incoming_amount,
+        coalesce(t.outgoing_amount, 0) as outgoing_amount,
         t.total_incoming_transactions,
         t.total_outgoing_transactions,
-        t.total_transactions,
+        coalesce(t.total_transactions, 0) as total_transactions,
         t.total_incoming_is_reconciled,
         t.total_outgoing_is_reconciled,
-        t.total_is_reconciled,
-        t.trs_lc,
+        coalesce(t.total_is_reconciled,0) as total_is_reconciled,
+        coalesce(t.trs_lc,0) as trs_lc,
         (t.trs_lc - (ltb.balance - ltb.opening_balance_local_currency)) as balance_diff,
         ftd.transactions_sum as tms_transactions_sum,
         ftd.balance_diff as tms_balance_diff
-    from date_spine as ds
-        left join last_treasury_balance as ltb
-        on ds.date_spine = ltb.date
-        and ds.financial_account_id = ltb.financial_account_id
-        left join financial_transactions_diffs as ftd
-            on ds.financial_account_id = ftd.financial_account_id
-        and date_trunc(day, ds.date_spine) = date_trunc(day, ftd.calculation_day)
-        left join transactions_table as t
-            on ds.financial_account_id = t.financial_account_id
-        and date_trunc(day, ds.date_spine) = date_trunc(day, t.tr_day)
+    from last_treasury_balance as ltb
+    left join financial_transactions_diffs as ftd
+        on ltb.financial_account_id = ftd.financial_account_id
+        and date_trunc(day, ltb.date) = date_trunc(day, ftd.calculation_day)
+    left join transactions_table as t
+        on ltb.financial_account_id = t.financial_account_id
+    and date_trunc(day, ltb.date) = date_trunc(day, t.tr_day)
 )
 
 select *
