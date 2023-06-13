@@ -54,10 +54,10 @@ view: attribution {
     sql: ${TABLE}."PROSPECT_FIFTY_FIFTY_MULTIPLIER" ;;
   }
 
-  dimension: prospect_weighted_position_decay_multiplier {
+  dimension: prospect_multiplier {
     hidden: yes
     type: number
-    sql: ${TABLE}."PROSPECT_WEIGHTED_POSITION_DECAY_MULTIPLIER" ;;
+    sql: ${TABLE}."PROSPECT_MULTIPLIER" ;;
   }
 
   dimension: opportunity_fifty_fifty_multiplier {
@@ -66,10 +66,10 @@ view: attribution {
     sql: ${TABLE}."OPPORTUNITY_FIFTY_FIFTY_MULTIPLIER" ;;
   }
 
-  dimension: opportunity_weighted_position_decay_multiplier {
+  dimension: opportunity_multiplier {
     hidden: yes
     type: number
-    sql: ${TABLE}."OPPORTUNITY_WEIGHTED_POSITION_DECAY_MULTIPLIER" ;;
+    sql: ${TABLE}."OPPORTUNITY_MULTIPLIER" ;;
   }
 
   ###############
@@ -363,7 +363,7 @@ view: attribution {
     hidden: yes
     type: number
     sql:case when {% parameter attribution_model %} = '50-50' then ${prospect_fifty_fifty_multiplier}
-        else ${prospect_weighted_position_decay_multiplier}
+        else ${prospect_multiplier}
     end;;
   }
 
@@ -371,7 +371,7 @@ view: attribution {
     hidden: yes
     type: number
     sql:case when {% parameter attribution_model %} = '50-50' then ${opportunity_fifty_fifty_multiplier}
-        else ${opportunity_weighted_position_decay_multiplier}
+        else ${opportunity_multiplier}
     end;;
   }
 
