@@ -280,7 +280,7 @@ models:
       columns:
         - name: touchpoint_id
           description: |
-              {{ doc("deel_marketing_int_attribution_prospects__touchpoint_id") }}
+              {{ doc("deel_marketing_int_attribution_touchpoints__touchpoint_id") }}
 
         - name: lead_id
           description: | 
@@ -312,7 +312,7 @@ models:
 
         - name: touchpoint_source
           description: |
-            {{ doc("deel_marketing_int_attribution_prospects__touchpoint_source") }}   
+            {{ doc("deel_marketing_int_attribution_touchpoints__touchpoint_source") }}   
 
         - name: first_touch_multiplier
           description: |
@@ -372,7 +372,7 @@ models:
       columns:
         - name: touchpoint_id
           description: |
-            {{ doc("deel_marketing_int_attribution_prospects__touchpoint_id") }}
+            {{ doc("deel_marketing_int_attribution_touchpoints__touchpoint_id") }}
 
         - name: prospect_id
           description: | 
@@ -384,7 +384,7 @@ models:
 
         - name: touchpoint_source
           description: |
-            {{ doc("deel_marketing_int_attribution_prospects__touchpoint_source") }}
+            {{ doc("deel_marketing_int_attribution_touchpoints__touchpoint_source") }}
 
         - name: first_touch_multiplier
           description: |
@@ -431,7 +431,7 @@ models:
       columns:
         - name: touchpoint_id
           description: |
-            {{ doc("deel_marketing_int_attribution_prospects__touchpoint_id") }}
+            {{ doc("deel_marketing_int_attribution_touchpoints__touchpoint_id") }}
 
         - name: surrogate_campaign_id
           description: |
@@ -447,7 +447,7 @@ models:
 
         - name: touchpoint_source
           description: |
-            {{ doc("deel_marketing_int_attribution_prospects__touchpoint_source") }}
+            {{ doc("deel_marketing_int_attribution_touchpoints__touchpoint_source") }}
 
         - name: touched_at
           description: |

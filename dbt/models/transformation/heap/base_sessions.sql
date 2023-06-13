@@ -257,11 +257,4 @@ with base_sessions as (
         and split_part(landing_page, '.', 1) not in ('demo', 'app', 'microverse') --excluding test and misc visits
 )
 
-select
-    {{ dbt_utils.surrogate_key(['utm_source',
-                                    'utm_medium',
-                                    'utm_content',
-                                    'utm_term',
-                                    'utm_campaign']) }} as surrogate_campaign_id,
-    *
-from base_sessions
+select * from base_sessions

@@ -77,11 +77,12 @@ unioned as (
 final as (
     select
         {{ dbt_utils.surrogate_key(['traffic_date',
-                                    'iso_country_code_2',
-                                    'campaign_name',
                                     'platform_source',
-                                    'platform_medium']
-                                      ) }} as campaign_date_id,
+                                    'platform_medium',
+                                    'campaign_name',
+                                    'iso_country_code_2'
+                                    ]
+                                      ) }} as date_campaign_country_id,
         traffic_date,
         iso_country_code_2,
         campaign_name,

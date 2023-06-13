@@ -1,0 +1,53 @@
+{{ config(
+    schema = "marketing",
+    materialized = "table",
+    tags = ["salesforce"]
+) }}
+
+with attribution as (
+    select * from {{ ref('int_attribution') }}
+),
+
+dim_country as (
+    select * from {{ ref('dim_country') }}
+),
+
+aggregated as (
+    select
+        attribution.touched_at::date as touched_date,
+        attribution.utm_medium,
+        attribution.utm_source,
+        attribution.utm_campaign,
+        case
+            when attribution.utm_source in ('linkedin', 'quora', 'twitter', 'peoplemanagingpeople', 'bing')
+                then null
+            else dim_country.alpha_2
+        end as iso_country_code_2,
+        sum(attribution.prospect_multiplier) as num_prospects,
+        sum(attribution.prospect_multiplier * attribution.marketing_qualified) as num_marketing_qualified,
+        sum(attribution.prospect_multiplier * attribution.sales_working) as num_sales_working,
+
+        sum(attribution.opportunity_multiplier) as num_opportinities,
+        sum(attribution.opportunity_multiplier * attribution.sales_qualified) as num_sales_qualified,
+        sum(attribution.opportunity_multiplier * attribution.closed_won) as num_closed_won
+    from
+        attribution
+        left join dim_country
+            on attribution.prospect_country_name = dim_country.name
+    {{ dbt_utils.group_by(n=5) }}
+),
+
+final as (
+    select
+        {{ dbt_utils.surrogate_key(['touched_date',
+                                    'utm_source',
+                                    'utm_medium',
+                                    'utm_campaign',
+                                    'iso_country_code_2'
+                                    ]
+                                    ) }} as date_campaign_country_id,
+        *
+    from aggregated
+)
+
+select * from final

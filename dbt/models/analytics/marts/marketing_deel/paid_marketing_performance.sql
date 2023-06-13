@@ -1,0 +1,41 @@
+{{ config(
+    schema = 'marketing',
+    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
+    materialized = 'table',
+    tags = ['salesforce', 'google']
+) }}
+
+with platform_stats as (
+    select * from {{ ref('int_paid_platforms') }}
+),
+
+conversions as (
+    select * from {{ ref('int_paid_marketing_conversions') }}
+),
+
+final as (
+    select
+        coalesce(platform_stats.date_campaign_country_id,
+                 conversions.date_campaign_country_id) as date_campaign_country_id,
+        coalesce(platform_stats.traffic_date, conversions.touched_date) as traffic_date,
+        coalesce(platform_stats.platform_medium, conversions.utm_medium) as utm_medium,
+        coalesce(platform_stats.platform_source, conversions.utm_source) as utm_source,
+        coalesce(platform_stats.campaign_name, conversions.utm_campaign) as campaign_name,
+        coalesce(platform_stats.iso_country_code_2, conversions.iso_country_code_2) as iso_country_code_2,
+        platform_stats.num_clicks,
+        platform_stats.num_impressions,
+        platform_stats.cost,
+        conversions.num_prospects,
+        conversions.num_marketing_qualified,
+        conversions.num_sales_working,
+        conversions.num_opportinities,
+        conversions.num_sales_qualified,
+        conversions.num_closed_won
+
+    from
+        platform_stats
+        full outer join conversions
+            on platform_stats.date_campaign_country_id = conversions.date_campaign_country_id
+)
+
+select * from final

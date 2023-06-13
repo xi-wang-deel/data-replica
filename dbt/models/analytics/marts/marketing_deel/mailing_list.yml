@@ -1,0 +1,71 @@
+version: 2
+
+models:
+    - name: mailing_list
+      description: >
+        Owner: Petter Premberg. List of emails of client/contractor/prospect.
+        Growth team uses these lists for marketing email campaigns.
+      columns:
+        - name: profile_email_id
+          description: Primary key, hash of profile id and email address (leads don't have profile_id)
+          tests:
+            - unique
+            - not_null
+
+        - name: profile_id
+          description: |
+            {{ doc("deel_public_profile__profile_id") }}
+
+        - name: email
+          description: |
+            {{ doc("deel_public_profile__email") }}
+
+        - name: name
+          description: |
+            {{ doc("deel_public_profile__name") }}
+
+        - name: first_name
+          description: First word (substring up until first whitespace) in 'name'
+
+        - name: profile_type
+          description: employee if profile.profile_type is "direct_employee" or "hris_direct_employee", otherwise the value of profile type in raw.deel_public.profile
+
+        - name: timezone
+          description: |
+            {{ doc("deel_public_profile__timezone") }}
+
+        - name: all_roles
+          description: concatenated string of all roles listed in raw.deel_public.teamprofiles
+
+        - name: city
+          description: |
+            {{ doc("deel_public_profile__city") }}
+
+        - name: country_code_iso2
+          description: |
+            {{ doc("deel_public_profile__country") }}
+
+        - name: is_unsubscribed
+          description: The user has unsubscribed from emails
+
+        - name: last_login_time
+          description: |
+            {{ doc("deel_public_profile__last_login") }}
+
+        - name: logged_in_last_month
+          description: The user has attempted to log in in the last 30 days
+
+        - name: has_active_contract
+          description: The user has an active contract
+
+        - name: ever_had_active_contract
+          description: The user has had an active contract at some point
+
+        - name: has_active_eor
+          description: The user has an active EOR contract
+
+        - name: ever_had_active_eor
+          description: The user has had an active EOR contract at some point
+
+        - name: ever_paid_invoice
+          description: The client has ever paid an invoice

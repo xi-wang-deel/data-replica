@@ -79,7 +79,7 @@ with_rank as (
         *,
         row_number() over (partition by opportunity_id order by touched_at) as event_rank_asc,
         row_number() over (partition by opportunity_id order by touched_at desc) as event_rank_desc,
-        count(surrogate_campaign_id) over (partition by opportunity_id) as num_touches
+        count(touchpoint_id) over (partition by opportunity_id) as num_touches
     from touchpoints_opportunities
 ),
 
@@ -100,7 +100,7 @@ with_attribution as (
             when event_rank_asc = 1 or event_rank_desc = 1 then 0.5
             else 0.0
         end as fifty_fifty_multiplier,
-        1.0 * unweighted_position_decay / (total_rank + 1) as weighted_position_decay_multiplier
+        1.0 * unweighted_position_decay / (total_rank + 1) as multiplier
     from with_first_touch_boost
 )
 
@@ -111,7 +111,7 @@ select
 
     -- Attribution multipliers
     fifty_fifty_multiplier,
-    weighted_position_decay_multiplier,
+    multiplier,
 
     -- Conversions
     sales_qualified,

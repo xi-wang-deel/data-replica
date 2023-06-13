@@ -9,8 +9,20 @@ with email_campaigns as (
     select * from {{ ref('email_campaigns') }}
 ),
 
+paid_platform_campaigns as (
+    select
+        platform_source,
+        platform_medium,
+        campaign_id,
+        campaign_name,
+        null as created_at
+    from {{ ref('int_paid_platforms') }}
+),
+
 unioned as (
     select * from email_campaigns
+    union
+    select * from paid_platform_campaigns
 ),
 
 with_extracted_fields as (

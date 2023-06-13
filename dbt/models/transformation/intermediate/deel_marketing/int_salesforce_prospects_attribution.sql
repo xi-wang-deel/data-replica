@@ -81,7 +81,7 @@ with_rank as (
         count(sf_campaign_type) over (partition by prospect_id
                                    order by touched_at
                                    rows between unbounded preceding and current row) as conversion_rank,
-        count(surrogate_campaign_id) over (partition by prospect_id) as num_touches
+        count(touchpoint_id) over (partition by prospect_id) as num_touches
     from touchpoints_prospects
 ),
 
@@ -118,7 +118,7 @@ with_attribution as (
             when event_rank_asc = 1 or event_rank_desc = 1 then 0.5
             else 0.0
         end as fifty_fifty_multiplier,
-        1.0 * unweighted_position_decay / (total_rank + 1) as weighted_position_decay_multiplier
+        1.0 * unweighted_position_decay / (total_rank + 1) as multiplier
     from with_first_touch_boost
 )
 
@@ -128,7 +128,6 @@ select
     prospect_id,
     lead_id,
     contact_id,
-    surrogate_campaign_id,
     sf_campaign_id,
     heap_id,
 
@@ -137,6 +136,13 @@ select
     lead_source_type,
     lead_source_details,
     touchpoint_source,
+
+    -- UTMs
+    utm_medium,
+    utm_source,
+    utm_campaign,
+    utm_content,
+    utm_term,
 
     -- Other touchpoint info
     sf_campaign_name,
@@ -147,7 +153,7 @@ select
 
     -- Attribution multipliers
     fifty_fifty_multiplier,
-    weighted_position_decay_multiplier,
+    multiplier,
 
     -- Conversions
     marketing_qualified,
