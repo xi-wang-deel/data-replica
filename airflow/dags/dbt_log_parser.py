@@ -162,7 +162,9 @@ class DBTLogParser:
         width = 30
         if row.name == "message":
             width = 50
-        return row.map(lambda x: fill(x, width=width), na_action="ignore")
+        return row.map(
+            lambda x: fill(str(x), width=width), na_action="ignore"
+        )  # str(x) to avoid issues wrapping dtypes != str
 
     def dbt_log_parser(self):
         logging.info("Parsing Manifest and run_results!")

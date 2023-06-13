@@ -17,7 +17,7 @@ from snowflake_utils import check_snapshot_duplicates
 from deel.contract_data import insert_contract_data_changes
 from slack_utils import slack_alert, slack_miss_sla, send_slack, send_slack_message_api
 from dbt_log_parser import DBTLogParser
-
+from aws_utils import S3Interface
 
 default_args = {
     "depends_on_past": False,
@@ -38,6 +38,10 @@ def build_dbt_models(**context):
         run_results_file_path = f"{dbt_target}/run_results.json"
         logging.info(f"Manifest file path: {manifest_file_path}")
         logging.info(f"run_results file path: {run_results_file_path}")
+        logging.info("loading data to s3...")
+        s3 = S3Interface()
+        s3.write(file_path=manifest_file_path, key_folder="staging")
+        s3.write(file_path=run_results_file_path, key_folder="staging")
         parser = DBTLogParser(manifest_file_path, run_results_file_path, True)
         data = parser.dbt_log_parser()
         msg = """<!here> A DBT model or test owned by this team has experienced a warning or failure. <{url}|*Log*>
@@ -46,7 +50,7 @@ def build_dbt_models(**context):
         for slack_channel in set(data["slack_id"]):
             filtered_df = data.loc[
                 data["slack_id"] == slack_channel,
-                ["model_owner", "path", "depends_on", "message"],
+                ["model_owner", "path", "status", "depends_on", "message"],
             ]
             table = filtered_df.to_markdown(tablefmt="grid", index=False)
             final_msg = msg.format(
@@ -76,6 +80,7 @@ def build_dbt_models(**context):
     )
     returncode, output = exe_cmd(command)
     log_output(output, "info")
+    parse_log_and_notify(dbt_target)
     if returncode == 0:
         Variable.set("delete_dups_query", "")
         return "contract_changes"
@@ -83,7 +88,6 @@ def build_dbt_models(**context):
     # Check for dups and delete them
     delete_query = check_snapshot_duplicates()
     if delete_query is None:
-        parse_log_and_notify(dbt_target)
         raise AirflowException(
             "No duplicates were found! dbt build Failed with another error!! check the log above for details."
         )
