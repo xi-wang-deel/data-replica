@@ -29,7 +29,7 @@ with base_org_revenues as (
         {{ ref('organization_revenues_monthly') }} as orm
         left join {{ ref('dim_organization') }} as o
             on o.organization_id = orm.organization_id
-    where possible_days <= 365
+    where possible_days >= 365 and orm.month_date >= dateadd(year, -1, current_date())
 ),
 
 final as (
