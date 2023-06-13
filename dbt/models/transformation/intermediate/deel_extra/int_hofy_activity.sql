@@ -62,7 +62,7 @@ final as (
         o.organization_id
 from date_base as d
     left join hofy_equipments as h
-        on d.date between h.delivered_at and coalesce(h.collection_requested_at, current_date())
+        on d.date between date(h.delivered_at) and coalesce(date(h.collection_requested_at), current_date())
     left join orgs as o
         on h.contract_id = o.contract_id
 )

@@ -61,7 +61,7 @@ final as (
         o.organization_id
 from date_base as d
     left join wework_accesses as w
-        on d.date between w.activated_at and coalesce(w.cancelled_at, current_date())
+        on d.date between date(w.activated_at) and coalesce(date(w.cancelled_at), current_date())
     left join orgs as o
         on w.contract_id = o.contract_id
 )

@@ -58,7 +58,7 @@ final as (
         o.organization_id
 from date_base as d
     left join ndas as n
-        on d.date between n.activated_at and current_date()
+        on d.date between date(n.activated_at) and current_date()
     left join orgs as o
         on n.contract_id = o.contract_id
 )
