@@ -141,7 +141,7 @@ dbt_build = BranchPythonOperator(
     dag=dag,
     task_id="dbt_build",
     python_callable=build_dbt_models,
-    execution_timeout=datetime.timedelta(minutes=120),
+    execution_timeout=datetime.timedelta(minutes=150),
     provide_context=True,
 )
 
