@@ -4,7 +4,7 @@ view: fact_treasury_account_balance_diffs {
 
   dimension: balance_diff {
     type: number
-    value_format_name: usd_0
+    value_format_name: decimal_0
     description: "open_close_diff minus the total amount transacted for the record"
     sql: ${TABLE}."BALANCE_DIFF" ;;
   }
@@ -18,14 +18,21 @@ view: fact_treasury_account_balance_diffs {
 
   dimension: close_open_diff {
     type: number
-    value_format_name: usd_0
+    value_format_name: decimal_0
     description: "closing_balance_local_currency minus opening_balance_local_currency"
     sql: ${TABLE}."CLOSE_OPEN_DIFF" ;;
   }
 
+  dimension: percentage_of_total {
+    type: number
+    value_format_name: percent_0
+    description: "closing_balance_local_currency minus opening_balance_local_currency"
+    sql: DIV0(${balance_diff},${close_open_diff}) ;;
+  }
+
   dimension: closing_balance_local_currency {
     type: number
-    value_format_name: usd_0
+    value_format_name: decimal_0
     description: "closing balance in local currency"
     sql: ${TABLE}."CLOSING_BALANCE_LOCAL_CURRENCY" ;;
   }
@@ -53,35 +60,35 @@ view: fact_treasury_account_balance_diffs {
 
   dimension: incoming_amount {
     type: number
-    value_format_name: usd_0
+    value_format_name: decimal_0
     description: "dollar amount of incoming transactions"
     sql: ${TABLE}."INCOMING_AMOUNT" ;;
   }
 
   dimension: opening_balance_local_currency {
     type: number
-    value_format_name: usd_0
+    value_format_name: decimal_0
     description: "opening balance in local currency"
     sql: ${TABLE}."OPENING_BALANCE_LOCAL_CURRENCY" ;;
   }
 
   dimension: outgoing_amount {
     type: number
-    value_format_name: usd_0
+    value_format_name: decimal_0
     description: "dollar amount of outgoing transactions"
     sql: ${TABLE}."OUTGOING_AMOUNT" ;;
   }
 
   dimension: tms_balance_diff {
     type: number
-    value_format_name: usd_0
+    value_format_name: decimal_0
     description: "treasury management system balance difference"
     sql: ${TABLE}."TMS_BALANCE_DIFF" ;;
   }
 
   dimension: tms_transactions_sum {
     type: number
-    value_format_name: usd_0
+    value_format_name: decimal_0
     description: "treasury management system transaction sum"
     sql: ${TABLE}."TMS_TRANSACTIONS_SUM" ;;
   }
@@ -110,6 +117,13 @@ view: fact_treasury_account_balance_diffs {
     sql: ${total_transactions} - ${total_is_reconciled};;
   }
 
+  dimension: percentage_of_is_reconciled {
+    type: number
+    value_format_name: percent_0
+    description: "Total is reconceiled / Total Transactions"
+    sql:DIV0(${total_is_reconciled},${total_transactions});;
+  }
+
   dimension: total_outgoing_is_reconciled {
     type: number
     description: "aggregated count of outgoing transactions that have been reconciled"
@@ -130,7 +144,7 @@ view: fact_treasury_account_balance_diffs {
 
   dimension: trs_lc {
     type: number
-    value_format_name: usd_0
+    value_format_name: decimal_0
     description: "total amount transacted and can be incoming or outgoing. Amount in local currency (LC) or USD. This is incoming minus outgoing"
     sql: ${TABLE}."TRS_LC" ;;
   }

@@ -201,4 +201,10 @@ explore: fact_fx_exposure {
   explore: fact_treasury_account_balance_diffs {
     label: "Treasury Account Balance Diff"
     description: "Capturing treasury account balance differences"
+    join: treasury_account {
+      from:  dim_treasury_account
+      relationship: many_to_one
+      type: left_outer
+      sql_on:  ${fact_treasury_account_balance_diffs.financial_account_id} = ${treasury_account.financial_account_id} ;;
+    }
   }
