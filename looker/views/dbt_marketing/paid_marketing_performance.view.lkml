@@ -1,0 +1,462 @@
+view: paid_marketing_performance {
+  sql_table_name: "DBT_MARKETING"."PAID_MARKETING_PERFORMANCE"
+    ;;
+
+  dimension_group: traffic {
+    type: time
+    timeframes: [
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    convert_tz: no
+    datatype: date
+    sql: ${TABLE}."TRAFFIC_DATE" ;;
+  }
+
+  dimension: utm_medium {
+    type: string
+    sql: ${TABLE}."UTM_MEDIUM" ;;
+  }
+
+  dimension: utm_source {
+    type: string
+    sql: ${TABLE}."UTM_SOURCE" ;;
+  }
+
+  dimension: campaign_name {
+    type: string
+    sql: ${TABLE}."CAMPAIGN_NAME" ;;
+  }
+
+  dimension: iso_country_code_2 {
+    type: string
+    sql: ${TABLE}."ISO_COUNTRY_CODE_2" ;;
+  }
+
+  dimension: mtd_flag  {
+    type: yesno
+    hidden: yes
+    sql: date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${TABLE}."TRAFFIC_DATE" )  ;;
+  }
+
+  #####################################
+  #--PARAMETERS & DYNAMIC DIMENSIONS--#
+  #####################################
+
+  parameter: metric_aggregation_level {
+    group_label: "Parameters & Dynamic Dimensions"
+    description: "Selection of aggregation level between full month and month to date"
+    type: unquoted
+    allowed_value: {label: "Full Month" value: "TotalMonth"}
+    allowed_value: {label: "Month to Date" value: "MTD"}
+  }
+
+  parameter: period_component {
+    group_label: "Parameters & Dynamic Dimensions"
+    description: "Selection of granularity of date from day to quarter"
+    type: string
+    allowed_value: {label: "Day" value: "Day"}
+    allowed_value: {label: "Week" value: "Week"}
+    allowed_value: {label: "Month" value: "Month"}
+    allowed_value: {label: "Quarter" value: "Quarter"}
+    allowed_value: {label: "Year" value: "Year"}
+  }
+
+  dimension: d_traffic_date {
+    group_label: "Parameters & Dynamic Dimensions"
+    description: "Dynamic traffic date. It will be updated with Period Component parameter."
+    sql:
+      case
+        when {% parameter period_component %} = 'Day' then  ${traffic_date}
+        when {% parameter period_component %} = 'Week' then  ${traffic_week}
+        when {% parameter period_component %} = 'Month' then ${traffic_month}
+        when {% parameter period_component %} = 'Quarter' then ${traffic_quarter}
+        when {% parameter period_component %} = 'Year' then ${traffic_year}
+      end ;;
+  }
+
+  ##############
+  #--MEASURES--#
+  ##############
+
+  measure: count {
+    type: count
+  }
+
+  measure: clicks {
+    group_label: "Platform Metrics"
+    type: sum
+    sql: ${TABLE}."NUM_CLICKS" ;;
+  }
+
+  measure: clicks_mtd {
+    group_label: "Platform Metrics"
+    type: sum
+    sql: ${TABLE}."NUM_CLICKS" ;;
+    filters: [mtd_flag: "yes"]
+  }
+
+  measure: impressions {
+    group_label: "Platform Metrics"
+    type: sum
+    sql: ${TABLE}."NUM_IMPRESSIONS" ;;
+  }
+
+  measure: impressions_mtd {
+    group_label: "Platform Metrics"
+    type: sum
+    sql: ${TABLE}."NUM_IMPRESSIONS" ;;
+    filters: [mtd_flag: "yes"]
+  }
+
+  measure: amound_spend_usd {
+    group_label: "Platform Metrics"
+    type: sum
+    sql: ${TABLE}."COST" ;;
+    value_format: "$###,###.00"
+  }
+
+  measure: amound_spend_usd_mtd {
+    group_label: "Platform Metrics"
+    type: sum
+    sql: ${TABLE}."COST" ;;
+    value_format: "$###,###.00"
+    filters: [mtd_flag: "yes"]
+  }
+
+  measure: num_prospects {
+    group_label: "Attribution Metrics"
+    type: sum
+    sql: ${TABLE}."NUM_PROSPECTS" ;;
+    value_format_name: decimal_1
+  }
+
+  measure: num_prospects_mtd {
+    group_label: "Attribution Metrics"
+    type: sum
+    sql: ${TABLE}."NUM_PROSPECTS" ;;
+    value_format_name: decimal_1
+    filters: [mtd_flag: "yes"]
+  }
+
+  measure: num_marketing_qualified {
+    group_label: "Attribution Metrics"
+    type: sum
+    sql: ${TABLE}."NUM_MARKETING_QUALIFIED" ;;
+    value_format_name: decimal_1
+  }
+
+  measure: num_marketing_qualified_mtd {
+    group_label: "Attribution Metrics"
+    type: sum
+    sql: ${TABLE}."NUM_MARKETING_QUALIFIED" ;;
+    value_format_name: decimal_1
+    filters: [mtd_flag: "yes"]
+  }
+
+  measure: num_sales_working {
+    group_label: "Attribution Metrics"
+    type: sum
+    sql: ${TABLE}."NUM_SALES_WORKING" ;;
+    value_format_name: decimal_1
+  }
+
+  measure: num_sales_working_mtd {
+    group_label: "Attribution Metrics"
+    type: sum
+    sql: ${TABLE}."NUM_SALES_WORKING" ;;
+    value_format_name: decimal_1
+    filters: [mtd_flag: "yes"]
+  }
+
+  measure: num_sales_qualified {
+    group_label: "Attribution Metrics"
+    type: sum
+    sql: ${TABLE}."NUM_SALES_QUALIFIED" ;;
+    value_format_name: decimal_1
+  }
+
+  measure: num_sales_qualified_mtd {
+    group_label: "Attribution Metrics"
+    type: sum
+    sql: ${TABLE}."NUM_SALES_QUALIFIED" ;;
+    value_format_name: decimal_1
+    filters: [mtd_flag: "yes"]
+  }
+
+  measure: num_closed_won {
+    group_label: "Attribution Metrics"
+    type: sum
+    sql: ${TABLE}."NUM_CLOSED_WON" ;;
+    value_format_name: decimal_1
+  }
+
+  measure: num_closed_won_mtd {
+    group_label: "Attribution Metrics"
+    type: sum
+    sql: ${TABLE}."NUM_CLOSED_WON" ;;
+    value_format_name: decimal_1
+    filters: [mtd_flag: "yes"]
+  }
+
+  ######################
+  #--DYNAMIC MEASURES--#
+  ######################
+
+  measure: d_clicks {
+    type: number
+    group_label: "Dynamic Measures"
+    description: "This measure is updated by Period Component parameter."
+    label_from_parameter: metric_aggregation_level
+    sql:
+      {% if metric_aggregation_level._parameter_value == 'MTD' %}
+        ${clicks_mtd}
+      {% else %}
+        ${clicks}
+      {% endif %};;
+  }
+
+  measure: d_impressions {
+    type: number
+    group_label: "Dynamic Measures"
+    description: "This measure is updated by Period Component parameter."
+    label_from_parameter: metric_aggregation_level
+    sql:
+      {% if metric_aggregation_level._parameter_value == 'MTD' %}
+        ${impressions_mtd}
+      {% else %}
+        ${impressions}
+      {% endif %};;
+  }
+
+  measure: d_amount_spend_usd {
+    type: number
+    group_label: "Dynamic Measures"
+    description: "This measure is updated by Period Component parameter."
+    label_from_parameter: metric_aggregation_level
+    sql:
+      {% if metric_aggregation_level._parameter_value == 'MTD' %}
+        ${amound_spend_usd_mtd}
+      {% else %}
+        ${amound_spend_usd}
+      {% endif %};;
+    value_format: "$###,###.00"
+  }
+
+  measure: d_num_prospects {
+    type: number
+    group_label: "Dynamic Measures"
+    description: "This measure is updated by Period Component parameter."
+    label_from_parameter: metric_aggregation_level
+    sql:
+      {% if metric_aggregation_level._parameter_value == 'MTD' %}
+        ${num_prospects_mtd}
+      {% else %}
+        ${num_prospects}
+      {% endif %};;
+    value_format_name: decimal_1
+  }
+
+  measure: d_num_marketing_qualified {
+    type: number
+    group_label: "Dynamic Measures"
+    description: "This measure is updated by Period Component parameter."
+    label_from_parameter: metric_aggregation_level
+    sql:
+      {% if metric_aggregation_level._parameter_value == 'MTD' %}
+        ${num_marketing_qualified_mtd}
+      {% else %}
+        ${num_marketing_qualified}
+      {% endif %};;
+    value_format_name: decimal_1
+  }
+
+  measure: d_num_sales_working {
+    type: number
+    group_label: "Dynamic Measures"
+    description: "This measure is updated by Period Component parameter."
+    label_from_parameter: metric_aggregation_level
+    sql:
+      {% if metric_aggregation_level._parameter_value == 'MTD' %}
+        ${num_sales_working_mtd}
+      {% else %}
+        ${num_sales_working}
+      {% endif %};;
+    value_format_name: decimal_1
+  }
+
+  measure: d_num_sales_qualified {
+    type: number
+    group_label: "Dynamic Measures"
+    description: "This measure is updated by Period Component parameter."
+    label_from_parameter: metric_aggregation_level
+    sql:
+      {% if metric_aggregation_level._parameter_value == 'MTD' %}
+        ${num_sales_qualified_mtd}
+      {% else %}
+        ${num_sales_qualified}
+      {% endif %};;
+    value_format_name: decimal_1
+  }
+
+  measure: d_num_closed_won {
+    type: number
+    group_label: "Dynamic Measures"
+    description: "This measure is updated by Period Component parameter."
+    label_from_parameter: metric_aggregation_level
+    sql:
+      {% if metric_aggregation_level._parameter_value == 'MTD' %}
+        ${num_closed_won_mtd}
+      {% else %}
+        ${num_closed_won}
+      {% endif %};;
+    value_format_name: decimal_1
+  }
+
+  #####################
+  #--COST PER METRIC--#
+  #####################
+
+  measure: CPC {
+    type:  number
+    group_label: "Cost per Metric"
+    sql: ${d_amount_spend_usd}/NULLIF(${d_clicks},0) ;;
+    value_format: "$###,###.00"
+  }
+
+  measure: CPM {
+    type:  number
+    group_label: "Cost per Metric"
+    sql: ${d_amount_spend_usd}/NULLIF((${d_impressions}/1000),0) ;;
+    value_format: "$###,###.00"
+  }
+
+  measure: cost_per_prospect {
+    type:  number
+    group_label: "Cost per Metric"
+    sql: ${d_amount_spend_usd}/NULLIF(${d_num_prospects},0) ;;
+    value_format: "$###,###.00"
+  }
+
+  measure: cost_per_mql {
+    type:  number
+    group_label: "Cost per Metric"
+    sql: ${d_amount_spend_usd}/NULLIF(${d_num_marketing_qualified},0) ;;
+    value_format: "$###,###.00"
+  }
+
+  measure: cost_per_swl {
+    type:  number
+    group_label: "Cost per Metric"
+    sql: ${d_amount_spend_usd}/NULLIF(${d_num_sales_working},0) ;;
+    value_format: "$###,###.00"
+  }
+
+  measure: cost_per_sqo {
+    type:  number
+    group_label: "Cost per Metric"
+    sql: ${d_amount_spend_usd}/NULLIF(${d_num_sales_qualified},0) ;;
+    value_format: "$###,###.00"
+  }
+
+  measure: cost_per_closed_won {
+    type:  number
+    group_label: "Cost per Metric"
+    sql: ${d_amount_spend_usd}/NULLIF(${d_num_closed_won},0) ;;
+    value_format: "$###,###.00"
+  }
+
+  ############
+  #--RATIOS--#
+  ############
+
+  measure: CTR {
+    type:  number
+    group_label: "Ratios"
+    value_format_name: percent_2
+    sql: ${d_clicks}/NULLIF(${d_impressions},0) ;;
+  }
+
+  measure: click_to_prospect {
+    label: "% Click to Prospects Created"
+    group_label: "Ratios"
+    type: number
+    sql: 1.0 * ${d_num_prospects} / nullif(${d_clicks}, 0) ;;
+    value_format_name: percent_2
+  }
+
+  measure: click_to_mql {
+    label: "% Click to MQL"
+    group_label: "Ratios"
+    type: number
+    sql: 1.0 * ${d_num_marketing_qualified} / nullif(${d_clicks}, 0) ;;
+    value_format_name: percent_2
+  }
+
+  measure: click_to_swl {
+    label: "% Click to SWL"
+    group_label: "Ratios"
+    type: number
+    sql: 1.0 * ${d_num_sales_working} / nullif(${d_clicks}, 0) ;;
+    value_format_name: percent_2
+  }
+
+  measure: click_to_sqo {
+    label: "% Click to SQO"
+    group_label: "Ratios"
+    type: number
+    sql: 1.0 * ${d_num_sales_qualified} / nullif(${d_clicks}, 0) ;;
+    value_format_name: percent_2
+  }
+
+  measure: click_to_closed_won {
+    label: "% Click to Closed Won"
+    group_label: "Ratios"
+    type: number
+    sql: 1.0 * ${d_num_closed_won} / nullif(${d_clicks}, 0) ;;
+    value_format_name: percent_2
+  }
+
+  measure: prospect_created_to_mql {
+    label: "% Prospects Created to MQL"
+    group_label: "Ratios"
+    type: number
+    sql: 1.0 * ${d_num_marketing_qualified} / nullif(${d_num_prospects}, 0) ;;
+    value_format_name: percent_2
+  }
+
+  measure: mql_to_swl {
+    label: "% MQL to SWL"
+    group_label: "Ratios"
+    type: number
+    sql: 1.0 * ${d_num_sales_working} / nullif(${d_num_marketing_qualified}, 0) ;;
+    value_format_name: percent_2
+  }
+
+  measure: sqo_to_closed_won {
+    label: "% SQO to Closed Won"
+    group_label: "Ratios"
+    type: number
+    sql: 1.0 * ${d_num_closed_won} / nullif(${d_num_sales_qualified}, 0) ;;
+    value_format_name: percent_2
+  }
+
+  measure: mql_to_sqo {
+    label: "% MQL to SQO"
+    group_label: "Ratios"
+    type: number
+    sql: 1.0 * ${d_num_sales_qualified} / nullif(${d_num_marketing_qualified}, 0) ;;
+    value_format_name: percent_2
+  }
+
+  measure: mql_to_closed_won {
+    label: "% MQL to Closed Won"
+    group_label: "Ratios"
+    type: number
+    sql: 1.0 * ${d_num_closed_won} / nullif(${d_num_marketing_qualified}, 0) ;;
+    value_format_name: percent_2
+  }
+}

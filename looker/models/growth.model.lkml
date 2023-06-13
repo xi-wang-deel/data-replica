@@ -32,6 +32,22 @@ explore: attribution {
   }
 }
 
+explore: paid_marketing_performance {
+  join: dim_country {
+    view_label: "Campaign Geo"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${paid_marketing_performance.iso_country_code_2} = ${dim_country.alpha_2} ;;
+  }
+
+  join: marketing_campaigns {
+    relationship: many_to_one
+    sql_on: ${paid_marketing_performance.utm_medium} = ${marketing_campaigns.utm_medium}
+          AND ${paid_marketing_performance.utm_source} = ${marketing_campaigns.utm_source}
+          AND ${paid_marketing_performance.campaign_name} = ${marketing_campaigns.campaign_name};;
+  }
+}
+
 explore: emails {
   join: marketing_campaigns {
     relationship: many_to_one

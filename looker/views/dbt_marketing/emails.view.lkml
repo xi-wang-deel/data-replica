@@ -206,10 +206,27 @@ view: emails {
   #--RATIOS--#
   ############
 
-  measure: ratio_sent_to_opened {
+  measure: ratio_sent_to_delivered {
     group_label: "Ratios"
+    label: "Delivery Rate"
     type: number
-    sql: 1.0 * ${num_opened} / nullif(${num_sent}, 0) ;;
+    sql: 1.0 * ${num_delivered} / nullif(${num_sent}, 0) ;;
+    value_format_name: percent_2
+  }
+
+  measure: ratio_delivered_to_opened {
+    group_label: "Ratios"
+    label: "Open Rate"
+    type: number
+    sql: 1.0 * ${num_opened} / nullif(${num_delivered}, 0) ;;
+    value_format_name: percent_2
+  }
+
+  measure: ratio_delivered_to_clicked {
+    group_label: "Ratios"
+    label: "Click Rate"
+    type: number
+    sql: 1.0 * ${num_clicked} / nullif(${num_delivered}, 0) ;;
     value_format_name: percent_2
   }
 
@@ -241,24 +258,10 @@ view: emails {
     value_format_name: percent_2
   }
 
-  measure: ratio_sent_to_delivered {
-    group_label: "Ratios"
-    type: number
-    sql: 1.0 * ${num_delivered} / nullif(${num_sent}, 0) ;;
-    value_format_name: percent_2
-  }
-
   measure: ratio_opened_to_clicked {
     group_label: "Ratios"
     type: number
-    sql: 1.0 * ${num_opened} / nullif(${num_clicked}, 0) ;;
-    value_format_name: percent_2
-  }
-
-  measure: ratio_delivered_to_clicked {
-    group_label: "Ratios"
-    type: number
-    sql: 1.0 * ${num_clicked} / nullif(${num_delivered}, 0) ;;
+    sql: 1.0 * ${num_clicked} / nullif(${num_opened}, 0) ;;
     value_format_name: percent_2
   }
 }
