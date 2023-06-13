@@ -1,0 +1,47 @@
+version: 2
+
+models:
+  - name: stg_deel_public__tax_form_1099
+    description: |
+      Data Owner: Elijah Evans, Platform and Deel HR Team
+      Slack Channel ID: C05B5SLE8CX
+
+      DEV Owner: Idan Elgar, Platform Team
+
+      Stg file for the tax_form_1099 table which displays data for each 1099 upload
+
+    columns:
+      - name: tax_form_1099_id
+        description: |
+          {{ doc("deel_public_tax_form_1099__tax_form_1099_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: tax_form_id
+        description: |
+          {{ doc("deel_public_tax_form_1099__tax_form_id") }}
+
+      - name: form_id
+        description: |
+          {{ doc("deel_public_tax_form_1099__form_id") }}
+
+      - name: tax_year
+        description: |
+          {{ doc("deel_public_tax_form_1099__tax_year") }}
+
+      - name: tax_form_status
+        description: |
+          {{ doc("deel_public_tax_form_1099__tax_form_status") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_public_tax_form_1099__updated_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_public_tax_form_1099__created_at") }}
+
+      - name: deleted_at
+        description: |
+          {{ doc("deel_public_tax_form_1099__deleted_at") }}

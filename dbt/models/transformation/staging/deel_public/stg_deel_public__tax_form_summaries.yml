@@ -1,0 +1,56 @@
+version: 2
+
+models:
+  - name: stg_deel_public__tax_form_summaries
+    description: |
+      Data Owner: Elijah Evans, Platform and Deel HR Team
+      Slack Channel ID: C05B5SLE8CX
+
+      DEV Owner: Idan Elgar, Platform Team
+
+      Stg file for the tax_form_summaries table which displays most up to date version data on the W8 and W9 tax forms for contractors. This table
+      shows the eligibility for W8 and W9 forms per legal entity and contractor and their connection to 1099s forms.
+
+    columns:
+      - name: tax_form_summary_id
+        description: |
+          {{ doc("deel_public_tax_form_summaries__tax_form_summary_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: legal_entity_id
+        description: |
+          {{ doc("deel_public_tax_form_summaries__legal_entity_id") }}
+
+      - name: contractor_id
+        description: |
+          {{ doc("deel_public_tax_form_summaries__contractor_id") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_public_tax_form_summaries__updated_at") }}
+
+      - name: year
+        description: |
+          {{ doc("deel_public_tax_form_summaries__year") }}
+
+      - name: is_1099_required
+        description: |
+          {{ doc("deel_public_tax_form_summaries__is_1099_required") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_public_tax_form_summaries__created_at") }}
+
+      - name: yearly_tax_amount_usd
+        description: |
+          {{ doc("deel_public_tax_form_summaries__yearly_tax_amount_usd") }}
+
+      - name: extra_amount_usd
+        description: |
+          {{ doc("deel_public_tax_form_summaries__extra_amount_usd") }}
+
+      - name: required_tax_form
+        description: |
+          {{ doc("deel_public_tax_form_summaries__required_tax_form") }}

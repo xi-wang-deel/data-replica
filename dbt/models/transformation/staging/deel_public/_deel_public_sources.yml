@@ -85,6 +85,7 @@ sources:
       - name: taxforms
       - name: taxformextras
       - name: taxform1099s
+      - name: tax_form_summaries
       - name: teams
       - name: teamprofiles
       - name: termination_reasons

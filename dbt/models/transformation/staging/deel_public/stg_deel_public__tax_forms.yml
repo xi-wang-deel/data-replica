@@ -1,0 +1,59 @@
+version: 2
+
+models:
+  - name: stg_deel_public__tax_forms
+    description: |
+      Data Owner: Elijah Evans, Platform and Deel HR Team
+      Slack Channel ID: C05B5SLE8CX
+
+      DEV Owner: Idan Elgar, Platform Team
+
+      Stg file for the tax_forms table which displays tax form document data for each contractor id.
+
+    columns:
+      - name: tax_form_id
+        description: |
+          {{ doc("deel_public_tax_forms__tax_form_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: legal_entity_id
+        description: |
+          {{ doc("deel_public_tax_forms__legal_entity_id") }}
+
+      - name: contractor_id
+        description: |
+          {{ doc("deel_public_tax_forms__contractor_id") }}
+
+      - name: client_id
+        description: |
+          {{ doc("deel_public_tax_forms__client_id") }}
+
+      - name: team_id
+        description: |
+          {{ doc("deel_public_tax_forms__team_id") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("deel_public_tax_forms__contract_id") }}
+
+      - name: tax_form_extra
+        description: |
+          {{ doc("deel_public_tax_forms__tax_form_extra") }}
+
+      - name: tax_form_type
+        description: |
+          {{ doc("deel_public_tax_forms__tax_form_type") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_public_tax_forms__updated_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_public_tax_forms__created_at") }}
+
+      - name: submitted_at
+        description: |
+          {{ doc("deel_public_tax_forms__submitted_at") }}

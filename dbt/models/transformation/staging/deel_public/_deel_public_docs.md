@@ -427,3 +427,127 @@ json with company info (legal name, address etc)
 {% docs deel_public_profile__data %}
 extra data not requiring indexing
 {% enddocs %}
+
+
+
+{% docs deel_public_tax_form_summaries__tax_form_summary_id %}
+Primary key - unique id
+{% enddocs %}
+
+{% docs deel_public_tax_form_summaries__legal_entity_id %}
+ID of the legal entity
+{% enddocs %}
+
+{% docs deel_public_tax_form_summaries__contractor_id %}
+Id of the contractor
+{% enddocs %}
+
+{% docs deel_public_tax_form_summaries__updated_at %}
+The timestamp at which the record was updated
+{% enddocs %}
+
+{% docs deel_public_tax_form_summaries__year %}
+The tax year
+{% enddocs %}
+
+{% docs deel_public_tax_form_summaries__is_1099_required %}
+Is the 1099 tax form required
+{% enddocs %}
+
+{% docs deel_public_tax_form_summaries__created_at %}
+Timestamp of the creation of the record
+{% enddocs %}
+
+{% docs deel_public_tax_form_summaries__yearly_tax_amount_usd %}
+The yearly tax amount in USD - taxable.
+{% enddocs %}
+
+{% docs deel_public_tax_form_summaries__extra_amount_usd %}
+The extra amount(manually added) - taxable.
+{% enddocs %}
+
+{% docs deel_public_tax_form_summaries__required_tax_form %}
+What is the type of tax form which is required for this contractor for this legal entity.
+{% enddocs %}
+
+
+
+
+{% docs deel_public_tax_forms__tax_form_id %}
+Primary key - unique id
+{% enddocs %}
+
+{% docs deel_public_tax_forms__legal_entity_id %}
+ID of the legal entity
+{% enddocs %}
+
+{% docs deel_public_tax_forms__contractor_id %}
+Id of the contractor
+{% enddocs %}
+
+{% docs deel_public_tax_forms__updated_at %}
+The timestamp at which the record was updated
+{% enddocs %}
+
+{% docs deel_public_tax_forms__tax_form_type %}
+Type of tax document
+{% enddocs %}
+
+{% docs deel_public_tax_forms__submitted_at %}
+Timestamp for when document was submmitted
+{% enddocs %}
+
+{% docs deel_public_tax_forms__created_at %}
+Timestamp of the creation of the record
+{% enddocs %}
+
+{% docs deel_public_tax_forms__contract_id %}
+Id for contract in public.contract
+{% enddocs %}
+
+{% docs deel_public_tax_forms__team_id %}
+Id to team table in deel public
+{% enddocs %}
+
+{% docs deel_public_tax_forms__client_id %}
+ID of the client in deel public
+{% enddocs %}
+
+{% docs deel_public_tax_forms__tax_form_extra %}
+Type of extra tax form
+{% enddocs %}
+
+
+
+
+{% docs deel_public_tax_form_1099__tax_form_1099_id %}
+Primary key - unique id
+{% enddocs %}
+
+{% docs deel_public_tax_form_1099__tax_form_id %}
+Related ID for tax_forms table
+{% enddocs %}
+
+{% docs deel_public_tax_form_1099__form_id %}
+Related ID for type of form
+{% enddocs %}
+
+{% docs deel_public_tax_form_1099__tax_year %}
+Tax year numeral for that 1099 file
+{% enddocs %}
+
+{% docs deel_public_tax_form_1099__tax_form_status %}
+Tax form status from public.tax_forms
+{% enddocs %}
+
+{% docs deel_public_tax_form_1099__updated_at %}
+The timestamp at which the record was updated
+{% enddocs %}
+
+{% docs deel_public_tax_form_1099__created_at %}
+Timestamp of the creation of the record
+{% enddocs %}
+
+{% docs deel_public_tax_form_1099__deleted_at %}
+Timestamp of the deletion of the record
+{% enddocs %}
