@@ -3,13 +3,13 @@
 {{ config(
     materialized = 'view',
     schema = 'paid_platforms_deel',
-    tags = ['google']
+    tags = ['salesforce']
   )
 }}
 
 with final as (
     select
-        date as traffic_date,
+        date::date as traffic_date,
         line_item_id as campaign_id,
         clicks as num_clicks,
         impressions as num_impressions,

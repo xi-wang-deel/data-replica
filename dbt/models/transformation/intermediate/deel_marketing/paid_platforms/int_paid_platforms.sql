@@ -3,7 +3,7 @@
 {{ config(
     schema = 'marketing',
     materialized = 'table',
-    tags = ['google']
+    tags = ['salesforce']
   ) }}
 
 with bing as (

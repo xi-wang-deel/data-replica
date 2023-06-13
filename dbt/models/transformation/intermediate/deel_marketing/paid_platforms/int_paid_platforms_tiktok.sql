@@ -3,7 +3,7 @@
 {{ config(
     schema = 'marketing',
     materialized = 'view',
-    tags = ['google']
+    tags = ['salesforce']
   ) }}
 
 with campaign_stats as (
