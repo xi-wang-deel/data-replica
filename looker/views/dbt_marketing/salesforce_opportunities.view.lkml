@@ -469,6 +469,15 @@ view: salesforce_opportunities {
       stage_name: "Closed Won"]
   }
 
+  measure: num_sales_qualified_opportunities {
+    type: count
+    group_label: "Counts"
+    drill_fields: [drill_set*]
+    filters: [
+      sales_qualified_date: "-NULL"
+      ]
+  }
+
   measure: sum_ic_product {
     group_label: "Counts"
     label: "Sum of IC Products"
