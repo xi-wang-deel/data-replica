@@ -1198,28 +1198,31 @@ view: fact_eor_contracts_base {
     group_label: "MSA details"
   }
 
-  dimension: msa_effective_date {
+  dimension_group: msa_effective_date {
     type: time
     timeframes: [
-      time
+      time,
+      date
     ]
     sql: ${TABLE}."MSA_EFFECTIVE_DATE" ;;
     group_label: "MSA details"
   }
 
-  dimension: msa_deel_signed_at {
+  dimension_group: msa_deel_signed_at {
     type: time
     timeframes: [
-      time
+      time,
+      date
     ]
     sql: ${TABLE}."MSA_DEEL_SIGNED_AT" ;;
     group_label: "MSA details"
   }
 
-  dimension: msa_client_signed_at {
+  dimension_group: msa_client_signed_at {
     type: time
     timeframes: [
-      time
+      time,
+      date
     ]
     sql: ${TABLE}."MSA_CLIENT_SIGNED_AT" ;;
     group_label: "MSA details"

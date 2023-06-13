@@ -286,4 +286,13 @@ view: fact_hourly_report {
     sql:  ${total_usd} ;;
     drill_fields: [filename]
   }
+
+  measure: sum_offboarding_fee_paid_usd {
+    type: sum
+    sql:  case when ${type} = 'off_boarding_fee' and ${status} = 'paid' then ${total_usd} end ;;
+    value_format_name: usd
+    drill_fields: [contract_id, contractor.first_name, contractor.last_name,
+      hourly_report_id, type, created_date, status, total_usd, description ]
+    description: "Sum of total USD amount where type = 'off_boarding_fee' and invoice is paid."
+  }
 }
