@@ -650,8 +650,10 @@ view: fact_eor_contracts {
     description: "Whether the quote has been rejected"
   }
 
+   # CLIENT EA REVIEW FIELDS
+
   dimension: is_ea_review_enabled {
-    group_label: "EA Client Review" 
+    group_label: "EA Client Review"
     type: yesno
     sql:  ${TABLE}."IS_EA_REVIEW_ENABLED" ;;
     description: "Indicates whether the client has requested to review the EA before Deel sends to employee"
@@ -676,6 +678,16 @@ view: fact_eor_contracts {
     type: string
     sql:  ${TABLE}."EA_REQUEST_CHANGES_REASON" ;;
     description: "Type of change client would like to make to the EA before sending to the employee"
+  }
+
+  # FX CONTRACTS FEATURE FIELD
+
+  dimension: is_fx_contract {
+    group_label: "FX Contracts"
+    type: yesno
+    sql:  ${TABLE}."IS_FX_CONTRACT" ;;
+    description: "Whether contract currency is different to local employement country currency"
+
   }
 
   ################
@@ -739,11 +751,18 @@ view: fact_eor_contracts {
     drill_fields: [detail*]
   }
 
-    measure: count_contracts_ea_review_enabled {
+  measure: count_contracts_ea_review_enabled {
     type: count
     filters: [is_ea_review_enabled: "true"]
     drill_fields: [detail*]
     description: "Number of contracts where reviewing the EA before sending to the employee is allowed or not"
+  }
+
+  measure: count_fx_contracts {
+    type: count
+    filters: [is_fx_contract: "true"]
+    drill_fields: [detail*]
+    description: "Number of FX contracts"
   }
 
   measure: count_contracts_w_mobility_rev {
