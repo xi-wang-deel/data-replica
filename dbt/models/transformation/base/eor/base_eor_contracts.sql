@@ -271,6 +271,7 @@ select
     ec.is_ea_review_enabled,
     ec.ea_client_reviewed_at,
     ec.ea_request_changes_reason,
+    ec.is_fx_contract,
     ec.ending_type,
     ec.ending_additional_info,
     ec.ending_approval_status,

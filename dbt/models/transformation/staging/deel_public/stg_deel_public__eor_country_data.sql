@@ -1,11 +1,9 @@
-{% snapshot eor_country_data_snapshot %}
-
-{{ config(
-    tags = ['hourly', 'deel_snapshot', 'snapshot'],
-    target_schema = 'deel_public',
+{{
+  config(
+    materialized = 'view',
+    schema = 'deel_public',
     unique_key = 'country_data_id',
-    strategy = 'check',
-    check_cols = 'all',
+    tags = ['hourly']
   )
 }}
 
@@ -43,6 +41,9 @@ select
     holidays_rollover_type,
     is_active,
     is_reduction_allowed,
+    is_foreign_currency_allowed,
+    foreign_currency_management_fee_usd,
+    is_foreign_currency_management_fee_required,
     created_at,
     updated_at,
     deleted_at,
@@ -50,6 +51,4 @@ select
     _fivetran_synced
 from
     {{ source('deel_public', 'eor_country_data') }}
-
-{% endsnapshot %}
-
+where _fivetran_deleted = false

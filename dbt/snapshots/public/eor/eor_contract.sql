@@ -40,6 +40,8 @@ select
     ea_review_enabled as is_ea_review_enabled,
     ea_client_reviewed_at,
     ea_request_changes_reason,
+
+    is_foreign_currency_contract as is_fx_contract,
     
     workvisa as has_work_visa, 
     quote,

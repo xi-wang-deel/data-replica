@@ -403,6 +403,15 @@ contract_action_events as (
     from
         {{ ref('int_contract_action_events') }}
     group by 1   
+),
+
+eor_country_data as (
+    select
+
+        country_data_id,
+        is_fx_currency_allowed
+
+    from {{ ref('dim_eor_country_data') }}
 )
 
 
@@ -483,6 +492,8 @@ select
     ec.is_ea_review_enabled,
     ec.ea_client_reviewed_at,
     ec.ea_request_changes_reason,
+    eorcountry.is_fx_currency_allowed,
+    ec.is_fx_contract,
     ec.ending_type,
     ec.ending_additional_info,
     ec.ending_additional_info['reason'] as ending_info_reason,
@@ -661,3 +672,5 @@ from
         on himmf.contract_id = ec.contract_id
     left join contract_action_events cae
         on cae.contract_id = ec.contract_id
+    left join eor_country_data eorcountry
+        on eorcountry.country_data_id = ec.country_data_version_id

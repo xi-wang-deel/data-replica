@@ -39,6 +39,7 @@ select
     cd.holidays_rollover_type,
     cd.is_active,
     cd.is_reduction_allowed,
+    cd.is_foreign_currency_allowed as is_fx_currency_allowed,
     cd.created_at,
     cd.updated_at,
     sd.compliance_docs as compliance_docs_review_lead_time,
@@ -46,5 +47,5 @@ select
     sd.sign_contract as ea_signing_lead_time,
     sd.same_month_payment
 from
-    {{ active_snapshot('eor_country_data_snapshot') }} cd
+    {{ ref('stg_deel_public__eor_country_data') }} cd
 left join {{ source('deel_public', 'employee_onboarding_steps_durations') }} sd on sd.country = cd.country_code
