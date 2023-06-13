@@ -2,6 +2,36 @@ view: attribution {
   sql_table_name: "DBT_MARKETING"."ATTRIBUTION"
     ;;
 
+  dimension: utm_medium {
+    group_label: "UTM Parameters"
+    type: string
+    sql: ${TABLE}."UTM_MEDIUM" ;;
+  }
+
+  dimension: utm_source {
+    group_label: "UTM Parameters"
+    type: string
+    sql: ${TABLE}."UTM_SOURCE" ;;
+  }
+
+  dimension: utm_campaign {
+    group_label: "UTM Parameters"
+    type: string
+    sql: ${TABLE}."UTM_CAMPAIGN" ;;
+  }
+
+  dimension: utm_content {
+    group_label: "UTM Parameters"
+    type: string
+    sql: ${TABLE}."UTM_CONTENT" ;;
+  }
+
+  dimension: utm_term {
+    group_label: "UTM Parameters"
+    type: string
+    sql: ${TABLE}."UTM_TERM" ;;
+  }
+
   dimension: lead_source_type {
     type: string
     sql: ${TABLE}."LEAD_SOURCE_TYPE" ;;

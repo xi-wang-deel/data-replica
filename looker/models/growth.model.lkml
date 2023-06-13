@@ -14,12 +14,7 @@ include: "../views/dbt_revops/*.view.lkml"
 ################
 
 explore: attribution {
-  join: utm_campaigns {
-    relationship: many_to_one
-    sql_on: ${attribution.surrogate_campaign_id} = ${utm_campaigns.surrogate_campaign_id} ;;
-  }
-
-  join: dim_country {
+join: dim_country {
     view_label: "Prospect Geo"
     type: left_outer
     relationship: many_to_one
@@ -28,7 +23,7 @@ explore: attribution {
 
   join: marketing_campaigns {
     relationship: many_to_one
-    sql_on: ${utm_campaigns.utm_campaign} = ${marketing_campaigns.campaign_name};;
+    sql_on: ${attribution.utm_campaign} = ${marketing_campaigns.campaign_name};;
   }
 }
 
