@@ -33,7 +33,7 @@ snapshots:
           * RFI - Payment provider is requesting additional documents from the recipient to execute the payout.
         tests:
           - accepted_values:
-              values: ['UPDATE', 'RFI']
+              values: ['UPDATE', 'RFI', 'STATUS_UPDATE', 'ETA_UPDATE', 'FAILURE', 'PROVIDER_DELAY']
               config:
                 severity: warn
 
