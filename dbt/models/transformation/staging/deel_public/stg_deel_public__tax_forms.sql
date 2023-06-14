@@ -31,6 +31,7 @@ with final as (
         createdat as created_at,
         updatedat as updated_at,
         submittedat as submitted_at,
+        deletedat as deleted_at,
 
         -- Semi Structured Data
         data
