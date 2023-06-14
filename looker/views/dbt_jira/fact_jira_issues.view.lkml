@@ -1675,19 +1675,38 @@ measure: count_qualified_leads {
     group_label: "HRX dimensions"
     sql: case
           -- verif letter
-            when ${OPS_SD_SubCategory} = 'Employee Experience Service Desk' and ${issue_type} = 'HRX - Verification Letter' then 'HRX - Verification Letter - Actionable'
+            when ${issue_type} = 'HRX - Verification Letter' and ${status_category} in ('In Progress', 'To Do') and ${status_name} != 'Pending Another Team'
+              then 'HRX - Verification Letter - Actionable'
+            when ${issue_type} = 'HRX - Verification Letter' and ${status_category} in ('In Progress', 'To Do') and ${status_name} = 'Pending Another Team'
+              then 'HRX - Verification Letter - Not Actionable'
+
           -- redlines
-            when ${OPS_SD_SubCategory} = 'Employee Experience Service Desk' and ${issue_summary} ilike '%New Escalation from Legal Operations%' then 'HRX - Redlines - Actionable' --Subtask is owned by legal but escalated to HRX, so all are actionable
+            when ${issue_type} = 'Subtask' and ${issue_summary} ilike '%HR to Execute%' and ${team} = 'HR Experience' and ${status_category} in ('In Progress', 'To Do') and ${status_name} != 'Pending Another Team'
+              then 'HRX - Redlines - Actionable'
+            when ${redlining_type} in ('off_plaform', 'on_platform') and ${issue_description} not ilike '%admin.deel.training%' and ${issue_description} not ilike '%Deel QA%' and ${status_category} in ('In Progress', 'To Do')
+              then 'HRX - Redlines - Not Actionable'
+
           -- terminations
-            when ${issue_type} = 'Legal - Terminations' and ${status_name} in ('HRX Review', 'Client Approval', 'EOR Signing', 'Pending wet ink', 'Pending affiliate', 'Pending end date') then 'HRX - Terminations - Actionable'
-            when ${issue_type} = 'Legal - Terminations' then 'HRX - Terminations - Not Actionable'
+            when ${issue_type} = 'Legal - Terminations' and ${status_name} in ('HRX Review', 'Client Approval', 'EOR Signing', 'Pending wet ink', 'Pending affiliate', 'Pending end date') and ${status_category} in ('In Progress', 'To Do')
+              then 'HRX - Terminations - Actionable'
+            when ${issue_type} = 'Legal - Terminations' and ${status_category} in ('In Progress', 'To Do')
+              then 'HRX - Terminations - Not Actionable'
+
           -- resignations
-            when ${issue_type} = 'HRX - Resignations' and ${status_name} in ('HRX Review', 'Client Approval', 'EOR Signing', 'Pending wet ink', 'Pending affiliate', 'Pending end date') then 'HRX - Resignations - Actionable'
-            when ${issue_type} = 'HRX - Resignations' then 'HRX - Resignations - Not Actionable'
+            when ${issue_type} = 'HRX - Resignations' and ${status_name} in ('HRX Review', 'Client Approval', 'EOR Signing', 'Pending wet ink', 'Pending affiliate', 'Pending end date') and ${status_category} in ('In Progress', 'To Do')
+              then 'HRX - Resignations - Actionable'
+            when ${issue_type} = 'HRX - Resignations' and ${status_category} in ('In Progress', 'To Do')
+              then 'HRX - Resignations - Not Actionable'
+
+          -- QES requests
+            when ${issue_project_key} in ('HRX', 'COHD', 'OSHD') and ${issue_type} = 'QES Request' and ${status_category} in ('In Progress', 'To Do')
+              then 'HRX - QES Request - Actionable'
 
           -- other
-            when ${OPS_SD_SubCategory} = 'Employee Experience Service Desk' then 'HRX - Other - Actionable'
-
+            when ${OPS_SD_SubCategory} = 'Employee Experience Service Desk' and ${status_category} in ('In Progress', 'To Do') and ${status_name} != 'Pending Another Team'
+              then 'HRX - Other - Actionable'
+            when ${OPS_SD_SubCategory} = 'Employee Experience Service Desk' and ${status_category} in ('In Progress', 'To Do') and ${status_name} = 'Pending Another Team'
+              then 'HRX - Other - Not Actionable'
           end
     ;;
   }
