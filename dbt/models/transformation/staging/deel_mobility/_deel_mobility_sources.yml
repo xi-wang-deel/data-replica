@@ -15,6 +15,11 @@ sources:
         - name: notification_events
         - name: profiles
           identifier: profiles
+        - name: quotes
+        - name: quote_items
+        - name: quote_item_types
+        - name: quote_categories
+        - name: quote_item_type_categories
         - name: subscriptions
           identifier: subscriptions
         - name: support_requests

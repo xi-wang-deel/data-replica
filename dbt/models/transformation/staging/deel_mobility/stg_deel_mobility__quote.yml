@@ -1,0 +1,72 @@
+version: 2
+
+models:
+  - name: stg_deel_mobility__quote
+    description: |
+      Data Owner: Elijah Evans, Platform Team
+      Slack Channel ID: C053J8H89K2
+      
+      Dev Owner: Mikita Manichau, Mobility Engineering Team
+      
+      Table storing Deel Mobility flexible quote data
+
+    columns:
+      - name: quote_id
+        description: |
+          {{ doc("deel_mobility_quote__quote_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: invoice_id
+        description: |
+          {{ doc("deel_mobility_quote__invoice_id") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("deel_mobility_quote__contract_id") }}
+
+      - name: process_id
+        description: |
+          {{ doc("deel_mobility_quote__process_id") }}
+
+      - name: process_type
+        description: |
+          {{ doc("deel_mobility_quote__process_type") }}
+
+      - name: status
+        description: |
+          {{ doc("deel_mobility_quote__status") }}
+        tests:
+          - accepted_values:
+              config:
+                severity: warn
+              values: ['PENDING_APPROVAL' , 'AWAITING_PAYMENT', 'REJECTED', 'PAID', 'REMOVED']
+
+      - name: description
+        description: |
+          {{ doc("deel_mobility_quote__description") }}
+
+      - name: note
+        description: |
+          {{ doc("deel_mobility_quote__note") }}
+
+      - name: monthly_fee
+        description: |
+          {{ doc("deel_mobility_quote__monthly_fee") }}
+
+      - name: quote_accepted_at
+        description: |
+          {{ doc("deel_mobility_quote__quote_accepted_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_mobility_quote__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_mobility_quote__updated_at") }}
+
+      - name: quote_processed_at
+        description: |
+          {{ doc("deel_mobility_quote__quote_processed_at") }}

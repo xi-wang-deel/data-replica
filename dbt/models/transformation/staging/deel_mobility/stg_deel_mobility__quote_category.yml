@@ -1,0 +1,39 @@
+version: 2
+
+models:
+  - name: stg_deel_mobility__quote_category
+    description: |
+      Data Owner: Elijah Evans, Platform Team
+      Slack Channel ID: C053J8H89K2
+      
+      Dev Owner: Mikita Manichau, Mobility Engineering Team
+      
+      Table storing Deel Mobility flexible quote category data
+
+    columns:
+      - name: quote_category_id
+        description: |
+          {{ doc("deel_mobility_quote_category__quote_category_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: quote_category_parent_id
+        description: |
+          {{ doc("deel_mobility_quote_category__quote_category_parent_id") }}
+
+      - name: name
+        description: |
+          {{ doc("deel_mobility_quote_category__name") }}
+
+      - name: tag
+        description: |
+          {{ doc("deel_mobility_quote_category__tag") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_mobility_quote_category__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_mobility_quote_category__updated_at") }}
