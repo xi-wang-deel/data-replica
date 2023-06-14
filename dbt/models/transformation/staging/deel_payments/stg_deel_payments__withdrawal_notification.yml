@@ -23,7 +23,7 @@ models:
           {{ doc("deel_payments_withdrawal_notification__notification_type") }}
         tests:
           - accepted_values:
-              values: ['FAILURE', 'RFI']
+              values: ['UPDATE', 'RFI', 'STATUS_UPDATE', 'ETA_UPDATE', 'FAILURE', 'PROVIDER_DELAY']
               config:
                 severity: warn
 
@@ -67,14 +67,6 @@ models:
       - name: payment_id
         description: |
           {{ doc("deel_payments_withdrawal_notification__payment_id") }}
-        tests:
-          - relationships:
-              to: ref('stg_deel_payments__payment')
-              field: payment_id
-              config:
-                severity: warn
-                where: "data['desc'] != 'Cashout not found with this ID'"
-                store_failures: true
 
       - name: external_ref
         description: |

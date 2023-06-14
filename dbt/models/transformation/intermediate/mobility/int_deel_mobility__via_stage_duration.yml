@@ -22,7 +22,7 @@ models:
               config:
                 severity: warn
               values: ['WAITING_ASSIGNMENT', 'BACKLOG', 'WAITING_FEE_PAYMENT', 'WAITING_FEE_APPROVAL', 'WAITING_INFORMATION',
-            'EMPLOYEE_UPDATE', 'IN_PROGRESS', 'INELIGIBLE', 'DONE', 'CANCELLED', 'WAITING_VENDOR', 'FEE_REJECTED']
+            'EMPLOYEE_UPDATE', 'IN_PROGRESS', 'INELIGIBLE', 'DONE', 'CANCELLED', 'WAITING_VENDOR', 'FEE_REJECTED', 'COMPLETED']
 
       - name: valid_from
         description: |

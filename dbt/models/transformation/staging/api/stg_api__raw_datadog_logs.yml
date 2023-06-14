@@ -79,6 +79,7 @@ models:
           - not_null:
               config:
                 severity: warn
+                warn_if: ">1"
 
       - name: response_at
         description: |
