@@ -2,7 +2,7 @@ version: 2
 
 models:
 
-    - name: stg_paid_platforms_bing_campaign_history
+    - name: stg_paid_platforms__bing_campaign_history
       description:  |
         Data Owner: Petter Premberg
 

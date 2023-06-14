@@ -1,6 +1,6 @@
 version: 2
 
-snapshots:
+models:
   - name: stg_deel_public__eor_country_data
     description: |
       Data Owner: Charles Verrell, EOR Team
