@@ -10,7 +10,7 @@ with conversion as (
         conversion_date,
         from_currency,
         to_currency,
-        fx_rate
+        fx_rate as fx_rate_from_forex
     from {{ ref('int_forex') }}
 ),
 
@@ -38,7 +38,8 @@ spread as (
       coalesce(ri.refunded_exchange_fee, 0) as refunded_exchange_fee,
       abs(tr.amount) as amount,
       coalesce(inv.currency_rates['rates'][tr.currency], 1)::numeric(38,8) as tr_rate,
-      iff(tr.currency not like 'USD%' and tr_rate = 1, c.fx_rate, tr_rate) as fx_rate,
+      iff(tr.currency not like 'USD%' and tr_rate = 1, c.fx_rate_from_forex, tr_rate) as fx_rate,
+      c.fx_rate_from_forex,
       inv.currency_rates['risks'][inv.payment_currency]::numeric(38, 8) as fx_risks,
       inv.currency_rates['risk']::numeric(38, 8) as fx_risk,
       case
@@ -73,6 +74,7 @@ select
     currency,
     exchange_fee,
     refunded_exchange_fee,
+    fx_rate_from_forex,
     fx_rate,
     fx_risks,
     fx_risk,

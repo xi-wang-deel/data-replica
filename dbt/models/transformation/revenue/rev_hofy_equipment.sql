@@ -10,7 +10,7 @@ with conversion as (
         conversion_date,
         from_currency,
         to_currency,
-        fx_rate
+        fx_rate as fx_rate_from_forex
     from {{ ref('int_forex') }}
 ),
 
@@ -91,8 +91,9 @@ select
     hf.fx_risks,
     hf.fx_risk,
     hf._fx_rate,
-    iff(hf.currency not like 'USD%' and hf.rate = 1, c.fx_rate, hf._fx_rate) as fx_rate,
-    hf.rev_amount / iff(hf.currency not like 'USD%' and hf.rate = 1, c.fx_rate, hf._fx_rate) as amount_usd
+    c.fx_rate_from_forex,
+    iff(hf.currency not like 'USD%' and hf.rate = 1, c.fx_rate_from_forex, hf._fx_rate) as fx_rate,
+    hf.rev_amount / iff(hf.currency not like 'USD%' and hf.rate = 1, c.fx_rate_from_forex, hf._fx_rate) as amount_usd
 from 
     hofy_fees hf
     left join conversion c

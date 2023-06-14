@@ -11,7 +11,7 @@ with conversion as (
         conversion_date,
         from_currency,
         to_currency,
-        fx_rate
+        fx_rate as fx_rate_from_forex
     from {{ ref('int_forex') }}
 )
 
@@ -26,7 +26,8 @@ select
     tr.currency,
     abs(tr.amount)::float * 0.02 as rev_amount,
     ifnull(w.rates['rates'][tr.currency], 1)::numeric(38, 8) as tr_rate,
-    iff(tr.currency not like 'USD%' and tr_rate = 1, c.fx_rate, tr_rate) as fx_rate,
+    c.fx_rate_from_forex,
+    iff(tr.currency not like 'USD%' and tr_rate = 1, c.fx_rate_from_forex, tr_rate) as fx_rate,
     round(rev_amount / fx_rate, 2) as amount_usd
 from 
     {{ date_snapshot('transactions_snapshot', 'transaction_id') }} tr

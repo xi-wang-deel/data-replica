@@ -11,7 +11,7 @@ with conversion as (
         conversion_date,
         from_currency,
         to_currency,
-        fx_rate
+        fx_rate as fx_rate_from_forex
     from {{ ref('int_forex') }}
 ),
 
@@ -29,7 +29,8 @@ payoneer as (
         w.payment_method,
         abs(tr.amount) as amount,
         coalesce(w.rates['rates'][tr.currency], 1)::numeric(38,8) as tr_rate,
-        iff(tr.currency not like 'USD%' and tr_rate = 1, c.fx_rate, tr_rate) as rate,
+        c.fx_rate_from_forex,
+        iff(tr.currency not like 'USD%' and tr_rate = 1, c.fx_rate_from_forex, tr_rate) as rate,
         w.rates['risks'][tr.currency]::numeric(38,8) as fx_risks,
         w.rates['risk']::numeric(38,8) as fx_risk,
         rate * (1 + coalesce(fx_risks, fx_risk, 0)) as fx_rate
@@ -61,6 +62,7 @@ select
     revenue,
     currency,
     replace(payment_method, 'bank_transfer', 'payoneer_bank_transfer') as payment_method,
+    fx_rate_from_forex,
     fx_rate,
     fx_risks,
     fx_risk,

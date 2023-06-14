@@ -9,7 +9,7 @@ with conversion as (
         conversion_date,
         from_currency,
         to_currency,
-        fx_rate
+        fx_rate as fx_rate_from_forex
     from {{ ref('int_forex') }}
 ),
 
@@ -94,8 +94,9 @@ select
     wfne.fx_risks,
     wfne.fx_risk,
     wfne._fx_rate,
-    iff(wfne.currency not like 'USD%' and wfne.rate = 1, c.fx_rate, wfne._fx_rate) as fx_rate,
-    wfne.rev_amount / iff(wfne.currency not like 'USD%' and wfne.rate = 1, c.fx_rate, wfne._fx_rate) as amount_usd
+    c.fx_rate_from_forex,
+    iff(wfne.currency not like 'USD%' and wfne.rate = 1, c.fx_rate_from_forex, wfne._fx_rate) as fx_rate,
+    wfne.rev_amount / iff(wfne.currency not like 'USD%' and wfne.rate = 1, c.fx_rate_from_forex, wfne._fx_rate) as amount_usd
 from
     wework_fees_non_eor wfne
     left join conversion c

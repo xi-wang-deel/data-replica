@@ -10,7 +10,7 @@ with conversion as (
         conversion_date,
         from_currency,
         to_currency,
-        fx_rate
+        fx_rate as fx_rate_from_forex
     from {{ ref('int_forex') }}
 ),
 
@@ -27,8 +27,9 @@ providers as (
         inv.status,
         inv.payment_currency as currency,
         abs(tr.amount) as amount,
-        ifnull(inv.currency_rates['rates'][tr.currency], 1)::numeric(38,8) as inv_rate, 
-        iff(tr.currency not like 'USD%' and inv_rate = 1, c.fx_rate, inv_rate) as fx_rate,
+        ifnull(inv.currency_rates['rates'][tr.currency], 1)::numeric(38,8) as inv_rate,
+        c.fx_rate_from_forex,
+        iff(tr.currency not like 'USD%' and inv_rate = 1, c.fx_rate_from_forex, inv_rate) as fx_rate,
         try_cast(inv.payment_method_fees['fixed']::text as numeric(38,8)) as providerFixed,
         try_cast(inv.payment_method_fees['variable']::text as numeric(38,8)) as providerVariable
     from 
@@ -70,6 +71,7 @@ providers as (
         replace('{{ type }}', 'provider', '') as provider_type,
         {{ type }} as amount,
         currency,
+        fx_rate_from_forex,
         fx_rate,
         {{ type }} / fx_rate as amount_usd
     from providers

@@ -10,7 +10,7 @@ with conversion as (
         conversion_date,
         from_currency,
         to_currency,
-        fx_rate
+        fx_rate as fx_rate_from_forex
     from {{ ref('int_forex') }}
 ),
 
@@ -70,9 +70,10 @@ select
     si.shield_source_contract_id,
     -- si.shield_source_invoice_id,
     si.invoice_item_currency,
-    coalesce(si.fx_rate_from_invoice, fxt.fx_rate) as fx_rate,
+    fxt.fx_rate_from_forex,
+    coalesce(si.fx_rate_from_invoice, fxt.fx_rate_from_forex) as fx_rate,
     si.management_fee,
-    round(si.management_fee / coalesce(si.fx_rate_from_invoice, fxt.fx_rate), 2) as management_fee_usd
+    round(si.management_fee / coalesce(si.fx_rate_from_invoice, fxt.fx_rate_from_forex), 2) as management_fee_usd
 from
     shield_invoices si
     left join conversion fxt

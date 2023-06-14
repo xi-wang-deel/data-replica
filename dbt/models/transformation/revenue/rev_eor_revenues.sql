@@ -10,7 +10,7 @@ with conversion as (
         conversion_date,
         from_currency,
         to_currency,
-        fx_rate
+        fx_rate as fx_rate_from_forex
     from {{ ref('int_forex') }}
 ),
 
@@ -102,7 +102,9 @@ eor_conversion as (
         e.employee_email,
         e.eor_email,
         e.eor_name,
-        coalesce(e.fx_rate_from_invoice, fxt.fx_rate) as fx_rate,
+        e.fx_rate_from_invoice,
+        fxt.fx_rate_from_forex,
+        coalesce(e.fx_rate_from_invoice, fxt.fx_rate_from_forex) as fx_rate,
         e.has_management_line_item,
         e.has_local_collection_line_item,
         e.management_fee,
@@ -171,6 +173,8 @@ select
     employee_email,
     eor_email,
     eor_name,
+    fx_rate_from_invoice,
+    fx_rate_from_forex,
     fx_rate,
     has_management_line_item,
     has_local_collection_line_item,

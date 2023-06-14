@@ -9,7 +9,7 @@ with conversion as (
         conversion_date,
         from_currency,
         to_currency,
-        fx_rate
+        fx_rate as fx_rate_from_forex
     from {{ ref('int_forex') }}
 ),
 
@@ -71,8 +71,9 @@ select
     bc.fx_risks,
     bc.fx_risk,
     bc._fx_rate,
-    iff(bc.currency not like 'USD%' and bc.rate = 1, c.fx_rate, bc._fx_rate) as fx_rate,
-    bc.rev_amount / iff(bc.currency not like 'USD%' and bc.rate = 1, c.fx_rate, bc._fx_rate) as amount_usd
+    c.fx_rate_from_forex,
+    iff(bc.currency not like 'USD%' and bc.rate = 1, c.fx_rate_from_forex, bc._fx_rate) as fx_rate,
+    bc.rev_amount / iff(bc.currency not like 'USD%' and bc.rate = 1, c.fx_rate_from_forex, bc._fx_rate) as amount_usd
 from
     background_checks_revenue bc
     left join conversion c
