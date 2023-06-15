@@ -8,7 +8,7 @@ models:
 
       DEV Owner: Gadi Maizler
 
-      This snapshot is for tracking historical logs from our deel_public.hris_termination_details data source in PostgreSQL.
+      This snapshot is for staging our deel_public.hris_termination_details data source in PostgreSQL.
 
     columns:
       - name: termination_id

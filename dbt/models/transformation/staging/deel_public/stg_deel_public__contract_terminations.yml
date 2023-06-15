@@ -8,7 +8,7 @@ models:
 
       DEV Owner: 
 
-      This model is for storing the active records for the deel_public__contract_terminations_snapshot.
+      This model is for staging the deel_public.contract_terminations table.
 
     columns:
       - name: contract_termination_id
