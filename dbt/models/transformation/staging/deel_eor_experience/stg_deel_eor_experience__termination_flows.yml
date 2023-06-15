@@ -4,6 +4,8 @@ models:
   - name: stg_deel_eor_experience__termination_flows
     description: |
       Data Owner: Charlie Verrell
+      
+      Slack Channel ID: C05C6K760TA
 
       DEV Owner: EOR
 
@@ -268,4 +270,3 @@ models:
       - name: request_step__severance_amount
         description: |
           {{ doc("stg_deel_eor_experience__termination_flows_request_step__severance_amount") }}
-

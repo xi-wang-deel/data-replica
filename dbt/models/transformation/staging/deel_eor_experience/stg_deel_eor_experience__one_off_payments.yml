@@ -5,6 +5,8 @@ models:
     description: |
       Data Owner: Yujun LIU, Payroll Analytics
 
+      Slack Channel ID: C05BGTUMZ9Q
+
       DEV Owner: On-Demand Payroll
 
       This staging file is for preparing the one_off_payments data for downstream data modeling.
