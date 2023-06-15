@@ -102,7 +102,6 @@ with final as (
 
     from {{ source('deel_eor_experience', 'termination_flows') }}
     where _fivetran_deleted = false
-        and id != 20654
 )
 
 select *
