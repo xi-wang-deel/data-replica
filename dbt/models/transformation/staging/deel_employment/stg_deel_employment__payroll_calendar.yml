@@ -14,3 +14,7 @@ snapshots:
         tests:
           - unique
           - not_null
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_employment_payroll_calendar__updated_at") }}
