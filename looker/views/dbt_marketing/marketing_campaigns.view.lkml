@@ -2,12 +2,12 @@ view: marketing_campaigns {
   sql_table_name: "DBT_MARKETING"."MARKETING_CAMPAIGNS"
     ;;
 
-  dimension: ad_type {
+  dimension: campaign_ad_type {
     type: string
     sql: ${TABLE}."AD_TYPE" ;;
   }
 
-  dimension: audience {
+  dimension: campaign_audience {
     type: string
     sql: ${TABLE}."AUDIENCE" ;;
   }
@@ -42,12 +42,12 @@ view: marketing_campaigns {
     sql: ${TABLE}."CAMPAIGN_TYPE" ;;
   }
 
-  dimension: company_size {
+  dimension: campaign_company_size {
     type: string
     sql: ${TABLE}."COMPANY_SIZE" ;;
   }
 
-  dimension: country_code {
+  dimension: campaign_country_code {
     type: string
     sql: ${TABLE}."COUNTRY_CODE" ;;
   }
@@ -62,37 +62,39 @@ view: marketing_campaigns {
     sql: ${TABLE}."GEO_INFO" ;;
   }
 
-  dimension: other_details {
+  dimension: campaign_other_details {
     type: string
     sql: ${TABLE}."OTHER_DETAILS" ;;
   }
 
-  dimension: region {
+  dimension: campaign_region {
     type: string
     sql: ${TABLE}."REGION" ;;
   }
 
-  dimension: targeting {
+  dimension: campaign_targeting {
     type: string
     sql: ${TABLE}."TARGETING" ;;
   }
 
-  dimension: tier {
+  dimension: campaign_tier {
     type: string
     sql: ${TABLE}."TIER" ;;
   }
 
   dimension: utm_medium {
     type: string
+    hidden: yes
     sql: ${TABLE}."UTM_MEDIUM" ;;
   }
 
   dimension: utm_source {
     type: string
+    hidden: yes
     sql: ${TABLE}."UTM_SOURCE" ;;
   }
 
-  dimension: vendor {
+  dimension: campaign_vendor {
     type: string
     sql: ${TABLE}."VENDOR" ;;
   }

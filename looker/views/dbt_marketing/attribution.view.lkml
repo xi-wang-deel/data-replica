@@ -40,10 +40,15 @@ view: attribution {
         else 'wrongly-stamped' end;;
   }
 
-  dimension: utm_source {
+  dimension: utm_medium_paid_nonpaid_group {
     group_label: "UTM Parameters"
+    description: "Paid mediums are display, native-ads, paid-company-listing, paid-content-syndication, paid-listicle, paid-search, paid-social and paid-video."
     type: string
-    sql: ${TABLE}."UTM_SOURCE" ;;
+    sql:case when ${TABLE}."UTM_MEDIUM" in ('contributed-content', 'email-sequence', 'email', 'intent-data', 'podcast', 'webinar', 'tradeshow', 'tradeshow-sponsorship', 'tradeshow-attendance-only', 'event', 'hosted-deel-event', 'partner') then 'nonpaid'
+        when ${TABLE}."UTM_MEDIUM" in ('free-company-profile', 'organic-social', 'pdf') then 'organic'
+        when ${TABLE}."UTM_MEDIUM" in ('display', 'native-ads', 'paid-company-listing', 'paid-content-syndication', 'paid-listicle', 'paid-search', 'paid-social', 'paid-video', 'sponsored-newsletter', 'article') then 'paid'
+        when ${TABLE}."UTM_MEDIUM" is null then 'not-stamped'
+        else 'wrongly-stamped' end;;
   }
 
   dimension: utm_medium_source_group {
@@ -126,6 +131,18 @@ view: attribution {
         when ${TABLE}."UTM_MEDIUM" = 'partner' and ${TABLE}."UTM_SOURCE" = 'partner' then 'partner / partner'
         when ${TABLE}."UTM_MEDIUM" is null and ${TABLE}."UTM_SOURCE" is null then 'not-stamped'
         else 'wrongly-stamped' end;;
+  }
+
+  dimension: utm_medium_source {
+    group_label: "UTM Parameters"
+    type: string
+    sql: CONCAT(${TABLE}."UTM_MEDIUM", ' / ', ${TABLE}."UTM_SOURCE") ;;
+  }
+
+  dimension: utm_source {
+    group_label: "UTM Parameters"
+    type: string
+    sql: ${TABLE}."UTM_SOURCE" ;;
   }
 
   dimension: utm_campaign {
@@ -489,6 +506,18 @@ view: attribution {
     allowed_value: {label: "Quarter" value: "Quarter"}
   }
 
+  parameter: utm_component {
+    group_label: "Parameters"
+    description: "Selection of granularity of utm parameters"
+    type: string
+    allowed_value: {label: "Medium Paid-Nonpaid Grouping" value: "medium-paid"}
+    allowed_value: {label: "Medium Group" value: "medium-group"}
+    allowed_value: {label: "Medium" value: "medium"}
+    allowed_value: {label: "Medium & Source Group" value: "medium-source-group"}
+    allowed_value: {label: "Medium & Source" value: "medium-source"}
+    allowed_value: {label: "Source" value: "source"}
+  }
+
   parameter: date_approach {
     group_label: "Parameters"
     description: "Selection of metric counting approaches. Funnel date registers all metrics to prospect creation date. Action date registers all metrics to metric creation date.
@@ -517,6 +546,20 @@ view: attribution {
     sql:case when {% parameter attribution_model %} = '50-50' then ${opportunity_fifty_fifty_multiplier}
         else ${opportunity_multiplier}
     end;;
+  }
+
+  dimension: d_utm_medium_source {
+    group_label: "Dynamic Dimension"
+    description: "Dynamic UTM grouping. It will be updated with UTM Component parameter."
+    sql:
+      case
+        when {% parameter utm_component %} = 'medium-paid' then  ${utm_medium_paid_nonpaid_group}
+        when {% parameter utm_component %} = 'medium-group' then  ${utm_medium_group}
+        when {% parameter utm_component %} = 'medium' then ${utm_medium}
+        when {% parameter utm_component %} = 'medium-source-group' then ${utm_medium_source_group}
+        when {% parameter utm_component %} = 'medium-source' then ${utm_medium_source}
+        when {% parameter utm_component %} = 'source' then ${utm_source}
+      end ;;
   }
 
   dimension: d_propect_created_date {
@@ -867,6 +910,14 @@ view: attribution {
     group_label: "Ratios"
     type: number
     sql: 1.0 * ${d_num_sales_qualified} / nullif(${d_num_marketing_qualified}, 0) ;;
+    value_format_name: percent_2
+  }
+
+  measure: swl_to_sqo {
+    label: "% SWL to SQO"
+    group_label: "Ratios"
+    type: number
+    sql: 1.0 * ${d_num_sales_qualified} / nullif(${d_num_sales_working}, 0) ;;
     value_format_name: percent_2
   }
 
