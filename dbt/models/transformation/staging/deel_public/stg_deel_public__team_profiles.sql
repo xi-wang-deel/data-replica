@@ -1,3 +1,5 @@
+-- stg_deel_public__team_profiles.sql
+
 {{
   config(
     materialized = 'view',
@@ -6,7 +8,12 @@
   )
 }}
 
-select
-    profileid as profile_id,
-    role
-from {{ source('deel_public', 'teamprofiles') }}
+with final as (
+    select
+        profileid as profile_id,
+        role
+    from {{ source('deel_public', 'teamprofiles') }}
+)
+
+select *
+from final

@@ -1,3 +1,5 @@
+-- stg_deel_public__users.sql
+
 {{
     config(
     materialized = 'view',
@@ -6,43 +8,47 @@
     )
 }}
 
-select
+with final as (
+    select
 
-    -- IDs
-    user_id,
+        -- IDs
+        id as user_id,
 
-    -- Strings
-    email,
-    password_digest,
-    salt,
-    firebase,
-    normalized_email,
-    source,
-    other_source_input,
-    ip,
-    user_agent,
-    finger_print,
-    totp_secret,
-    affiliate,
-    reason_blocked,
-    lastlogindata,
+        -- Strings
+        email,
+        password_digest,
+        salt,
+        firebase,
+        normalizedemail as normalized_email,
+        source,
+        othersource as other_source_input,
+        ip,
+        useragent as user_agent,
+        fingerprint as finger_print,
+        totpsecret as totp_secret,
+        affiliate,
+        reasonblocked as reason_blocked,
+        lastlogindata,
 
-    -- Booleans
-    can_fallback_to_email_otp,
-    is_blocked,
+        -- Booleans
+        can_fallback_to_email_otp,
+        blocked as is_blocked,
 
-    -- Integers
-    totp_retry,
-    attempts,
+        -- Integers
+        totpretry as totp_retry,
+        attempts,
 
-    -- Timestamps
-    created_at,
-    updated_at,
-    verified_at,
-    logged_out_at,
-    resetted_at,
-    password_changed_at
+        -- Timestamps
+        createdat as created_at,
+        updatedat as updated_at,
+        verifiedat as verified_at,
+        loggedoutat as logged_out_at,
+        resettedat as resetted_at,
+        password_changed_at
 
-from {{ active_snapshot('user_snapshot') }}
+    from {{ source('deel_public', 'users') }}
+    where _fivetran_deleted = false
+)
 
-
+select *
+from final

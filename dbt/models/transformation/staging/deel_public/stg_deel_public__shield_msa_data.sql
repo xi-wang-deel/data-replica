@@ -1,3 +1,5 @@
+-- stg_deel_public__shield_msa_data.sql
+
 {{
   config(
     materialized = 'view',
@@ -7,28 +9,35 @@
 }}
 -- To Do: Once refactored snapshot is ready, update staging file to pull refactored columns and refactored snapshot data.
 -- To Do: Add .yaml file, documentation and testing
-select
-    -- IDs
-    shield_msa_datum_id,
-    contract_id,
+
+with final as (
+    select
+        -- IDs
+        id as shield_msa_datum_id,
+        contractid as contract_id,
 
 
-    -- Strings
-    renewal_term,
-    interest_rate_calculation_type,
-    initial_term,
+        -- Strings
+        renewalterm as renewal_term,
+        interestratecalculationtype as interest_rate_calculation_type,
+        initialterm as initial_term,
 
-    -- Numerics
-    interest_rate,
+        -- Numerics
+        interestrate as interest_rate,
 
-    -- Booleans
+        -- Booleans
 
-    -- Dates
+        -- Dates
 
-    -- Timestamps
-    next_renewal_at,
-    updated_at
+        -- Timestamps
+        nextrenewalat as next_renewal_at,
+        updatedat as updated_at
 
-    -- Semi-structured data
+        -- Semi-structured data
 
-from {{ active_snapshot('shield_msa_data_snapshot') }}
+    from {{ source('deel_public', 'shieldmsadata') }}
+    where _fivetran_deleted = false
+)
+
+select *
+from final
