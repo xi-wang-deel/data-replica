@@ -181,6 +181,7 @@ select
     oli.has_mobility_product,
     -- OPPORTUNITY TEAM MEMBER SECTION
     coalesce(otm.team_member_name, ppm.partnership_manager) as opportunity_partnership_manager,
+    pm.true_partner_manager,
     -- ACCOUNTS SECTION
     a.account_id,
     a.deel_organization_id,
@@ -231,3 +232,5 @@ from
         on o.opportunity_id = oli.opportunity_id
     left join pricebook_partnership_manager as ppm
         on ppm.partner_ref_code = a.partner_ref_code
+    left join {{ ref('dim_partnerships_manager') }} as pm
+        on pm.account_id = a.account_id
