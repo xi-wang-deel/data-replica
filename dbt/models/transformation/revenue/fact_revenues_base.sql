@@ -306,6 +306,66 @@ with revenue_union as (
         invoice_id,
         invoice_oid,
         contract_id,
+        57 as revenue_stream_id,
+        null as payment_method,
+        profile_id,
+        team_id,
+        organization_id,
+        false as is_card_transaction,
+        invoice_issued_at::date as revenue_date,
+        invoice_issued_at::date as sales_revenue_date,
+        'eor_local_collection' as type,
+        contract_currency,
+        off_boarding_fee_usd,
+        off_boarding_fee as amount_in_local_currency,
+        fx_rate as fx_rate,
+        invoice_status as status,
+        'Regular revenue' as modification_category
+    from {{ ref('rev_eor_revenues') }}
+    where
+        off_boarding_fee > 0
+        and revenue_date <= '{{ max_date }}'
+    {% if is_incremental() %}
+        and revenue_date >= '{{ processing_date }}'
+    {% endif %}
+
+    union all
+
+    select
+        transaction_id,
+        invoice_id,
+        invoice_oid,
+        contract_id,
+        58 as revenue_stream_id,
+        null as payment_method,
+        profile_id,
+        team_id,
+        organization_id,
+        false as is_card_transaction,
+        invoice_issued_at::date as revenue_date,
+        invoice_issued_at::date as sales_revenue_date,
+        'eor_local_collection' as type,
+        contract_currency,
+        anytime_payroll_fee_usd,
+        anytime_payroll_fee as amount_in_local_currency,
+        fx_rate as fx_rate,
+        invoice_status as status,
+        'Regular revenue' as modification_category
+    from {{ ref('rev_eor_revenues') }}
+    where
+        anytime_payroll_fee > 0
+        and revenue_date <= '{{ max_date }}'
+    {% if is_incremental() %}
+        and revenue_date >= '{{ processing_date }}'
+    {% endif %}
+
+    union all
+
+    select
+        transaction_id,
+        invoice_id,
+        invoice_oid,
+        contract_id,
         10 as revenue_stream_id,
         null as payment_method,
         profile_id,

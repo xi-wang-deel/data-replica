@@ -772,6 +772,34 @@ with base_stream_union as (
         true as is_arr,
         '2023-03-01' as valid_from,
         '2999-12-31' as valid_to
+
+    union all
+
+    select
+        57 as revenue_stream_id,
+        'offBoardingFee' as revenue_stream,
+        'EOR' as revenue_category,
+        'SaaS EOR' as bod_revenue_category,
+        'Company' as revenue_type,
+        1 as active,
+        true as is_mrr,
+        true as is_arr,
+        '2022-11-01' as valid_from,
+        '2999-12-31' as valid_to
+
+    union all
+
+    select
+        58 as revenue_stream_id,
+        'offcyclePayrollFee' as revenue_stream,
+        'EOR' as revenue_category,
+        'SaaS EOR' as bod_revenue_category,
+        'Company' as revenue_type,
+        1 as active,
+        true as is_mrr,
+        true as is_arr,
+        '2023-04-01' as valid_from,
+        '2999-12-31' as valid_to
 )
 
 select

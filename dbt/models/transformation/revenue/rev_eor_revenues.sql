@@ -83,7 +83,9 @@ eor_invoices as (
     sum(iff(hr.type not in ('expense', 'bonus', 'allowance') and lower(hr.description) like any ('%documentation%fee%'), hr.total, 0)) +
         sum(iff(hr.type in {{ documentation_fee_types }}, hr.total, 0)) as documentation_fees,
     -- sum(iff(hr.type = {{ standalone_fee_type }}, hr.total, 0)) as standalone_fees,
-    sum(iff(hr.type = 'local_collection_fee', hr.total, 0)) as local_collection_fee
+    sum(iff(hr.type = 'local_collection_fee', hr.total, 0)) as local_collection_fee,
+    sum(iff(hr.type = 'off_boarding_fee', hr.total, 0)) as off_boarding_fee,
+    sum(iff(hr.type = 'anytime_payroll_fee', hr.total, 0)) as anytime_payroll_fee
 
   from
     {{ date_snapshot('invoices_snapshot', 'invoice_id') }} inv
@@ -150,6 +152,10 @@ eor_conversion as (
         -- coalesce(e.standalone_fees / fx_rate, 0) as standalone_fees_usd,
         coalesce(e.local_collection_fee, 0) as local_collection_fee,
         coalesce(e.local_collection_fee / fx_rate, 0) as local_collection_fee_usd,
+        coalesce(e.off_boarding_fee, 0) as off_boarding_fee,
+        coalesce(e.off_boarding_fee / fx_rate, 0) as off_boarding_fee_usd,
+        coalesce(e.anytime_payroll_fee, 0) as anytime_payroll_fee,
+        coalesce(e.anytime_payroll_fee / fx_rate, 0) as anytime_payroll_fee_usd,
         e.original_eor_management_commission,
         e.has_work_visa,
         e.mgmt_fee_from_eor_sow,
@@ -230,12 +236,23 @@ select
     documentation_fee_usd,
     -- standalone_fees,
     -- standalone_fees_usd,
+    -- revenue stream id 56
     local_collection_fee,
     local_collection_fee_usd,
 
+    -- revenue stream id 38
     immigration_fees + expense_fees + documentation_fee as mobility_revenue,
     immigration_fees_usd + expense_fees_usd + documentation_fee_usd as mobility_revenue_usd,
 
+    -- revenue stream id 57
+    off_boarding_fee,
+    off_boarding_fee_usd,
+
+    -- revenue stream id 58
+    anytime_payroll_fee,
+    anytime_payroll_fee_usd,
+
+    -- revenue stream id 9
     management_fee * eor_management_commission + adjustments -
         iff(has_work_visa and mgmt_fee_from_eor_sow = 899 and management_fee_usd > 300, 300 * fx_rate, 0) as amount,
     management_fee_usd * eor_management_commission + adjustments_usd -
