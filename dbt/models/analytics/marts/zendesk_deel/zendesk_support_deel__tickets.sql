@@ -411,7 +411,7 @@ select
     coalesce(ur5.user_age, ur3.user_age, ur2.user_age) as csat_agent_age,
     coalesce(ur5.agent_cohort, ur3.agent_cohort, ur2.agent_cohort) as csat_agent_cohort,
     coalesce(ur5.agent_cohort_starting_flag, ur3.agent_cohort_starting_flag, ur2.agent_cohort_starting_flag) as csat_cohort_starting_flag,
-    iff(t.created_at > coalesce(ur3.agent_cohort_starting_flag, ur2.agent_cohort_starting_flag), true, false) as csat_agent_cohort_flag,
+    iff(t.created_at > coalesce(ur5.agent_cohort_starting_flag, ur3.agent_cohort_starting_flag, ur2.agent_cohort_starting_flag), true, false) as csat_agent_cohort_flag,
     coalesce(cocx.csat_reason, ss.agent_csta_reason, t.custom_csat_reason) as custom_csat_reason,
     coalesce(ss.agent_resolution, t.custom_agent_resolution) as custom_agent_resolution,
     coalesce(cocx.csat_other_feedback, ss.other_feedback, t.custom_other_feedback) as custom_other_feedback,
