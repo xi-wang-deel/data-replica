@@ -44,11 +44,16 @@ view: attribution {
     group_label: "UTM Parameters"
     description: "Paid mediums are display, native-ads, paid-company-listing, paid-content-syndication, paid-listicle, paid-search, paid-social and paid-video."
     type: string
-    sql:case when ${TABLE}."UTM_MEDIUM" in ('contributed-content', 'email-sequence', 'email', 'intent-data', 'podcast', 'webinar', 'tradeshow', 'tradeshow-sponsorship', 'tradeshow-attendance-only', 'event', 'hosted-deel-event', 'partner') then 'nonpaid'
+    sql:case --new mediums
+        when ${TABLE}."UTM_MEDIUM" in ('contributed-content', 'email-sequence', 'email', 'intent-data', 'podcast', 'webinar', 'tradeshow', 'tradeshow-sponsorship', 'tradeshow-attendance-only', 'event', 'hosted-deel-event', 'partner') then 'nonpaid'
         when ${TABLE}."UTM_MEDIUM" in ('free-company-profile', 'organic-social', 'pdf') then 'organic'
         when ${TABLE}."UTM_MEDIUM" in ('display', 'native-ads', 'paid-company-listing', 'paid-content-syndication', 'paid-listicle', 'paid-search', 'paid-social', 'paid-video', 'sponsored-newsletter', 'article') then 'paid'
+        --old mediums. They will be supported until 1st of August.
+        when ${TABLE}."UTM_MEDIUM" in ('nonpaid', 'referral', 'email sequence', 'email-blast', 'copy_mail', 'survey') then 'nonpaid'
+        when ${TABLE}."UTM_MEDIUM" in ('direct', 'organic', 'social', 'content', 'banner') then 'organic'
+        when ${TABLE}."UTM_MEDIUM" in ('cpc', 'cpm', 'email-newsletter', 'ppc', 'company_profile') then 'paid'
         when ${TABLE}."UTM_MEDIUM" is null then 'not-stamped'
-        else 'wrongly-stamped' end;;
+        else 'other' end;;
   }
 
   dimension: utm_medium_source_group {
@@ -137,6 +142,33 @@ view: attribution {
     group_label: "UTM Parameters"
     type: string
     sql: CONCAT(${TABLE}."UTM_MEDIUM", ' / ', ${TABLE}."UTM_SOURCE") ;;
+  }
+
+  dimension: utm_source_pl_group {
+    group_label: "UTM Parameters"
+    description: "facebook, linkedin, google,bing, paid listicles, review sites, newsletters, content syndication, all other paid sources are grouped for P&L analysis."
+    type: string
+    sql:case --new utm sources
+        when ${TABLE}."UTM_MEDIUM" = 'paid-social' and ${TABLE}."UTM_SOURCE" = 'facebook' then 'paid-social / facebook'
+        when ${TABLE}."UTM_MEDIUM" = 'paid-social' and ${TABLE}."UTM_SOURCE" = 'linkedin' then 'paid-social / linkedin'
+        when ${TABLE}."UTM_MEDIUM" = 'paid-social' then 'other_paid-social'
+        when ${TABLE}."UTM_MEDIUM" = 'paid-search' and ${TABLE}."UTM_SOURCE" = 'google' then 'paid-search / google'
+        when ${TABLE}."UTM_MEDIUM" = 'paid-search' and ${TABLE}."UTM_SOURCE" = 'bing' then 'paid-search / bing'
+        when ${TABLE}."UTM_MEDIUM" = 'paid-listicle' and ${TABLE}."UTM_SOURCE" = 'matchr' then 'paid-listicle'
+        when ${TABLE}."UTM_MEDIUM" = 'paid-company-listing' then 'paid-company-listing'
+        when ${TABLE}."UTM_MEDIUM" = 'sponsored-newsletter' then 'sponsored-newsletter'
+        when ${TABLE}."UTM_MEDIUM" = 'paid-content-syndication' then 'paid-content-syndication'
+        when ${TABLE}."UTM_MEDIUM" in ('paid-video', 'article', 'display', 'native-ads') then 'other_paid'
+        --old utm sources. They will be supported until 1st of August.
+        when ${TABLE}."UTM_MEDIUM" = 'cpc' and ${TABLE}."UTM_SOURCE" = 'google' then 'paid-search / google'
+        when (${TABLE}."UTM_MEDIUM" = 'cpc' or ${TABLE}."UTM_MEDIUM" = 'cpm') and ${TABLE}."UTM_SOURCE" = 'facebook' then 'paid-social / facebook'
+        when ${TABLE}."UTM_MEDIUM" = 'cpc' and ${TABLE}."UTM_SOURCE" = 'bing' then 'paid-search / bing'
+        when (${TABLE}."UTM_MEDIUM" = 'cpc' or ${TABLE}."UTM_MEDIUM" = 'cpm') and ${TABLE}."UTM_SOURCE" = 'linkedin' then 'paid-social / linkedin'
+        when ${TABLE}."UTM_SOURCE" in ('selectsoftwarereviews', 'mvf-global', 'peoplemanagingpeople', 'naturalint', 'recruiterslineup') then 'paid-listicle'
+        when ${TABLE}."UTM_MEDIUM" = 'cpc' and ${TABLE}."UTM_SOURCE" = 'capterra' then 'paid-company-listing'
+        when ${TABLE}."UTM_MEDIUM" = 'email-newsletter' then 'sponsored-newsletter'
+        when ${TABLE}."UTM_MEDIUM" = 'company_profile' then 'paid-company-listing'
+        else 'other' end;;
   }
 
   dimension: utm_source {
@@ -515,6 +547,7 @@ view: attribution {
     allowed_value: {label: "Medium" value: "medium"}
     allowed_value: {label: "Medium & Source Group" value: "medium-source-group"}
     allowed_value: {label: "Medium & Source" value: "medium-source"}
+    allowed_value: {label: "Source P&L Group" value: "source-pl-group"}
     allowed_value: {label: "Source" value: "source"}
   }
 
@@ -558,6 +591,7 @@ view: attribution {
         when {% parameter utm_component %} = 'medium' then ${utm_medium}
         when {% parameter utm_component %} = 'medium-source-group' then ${utm_medium_source_group}
         when {% parameter utm_component %} = 'medium-source' then ${utm_medium_source}
+        when {% parameter utm_component %} = 'source-pl-group' then ${utm_source_pl_group}
         when {% parameter utm_component %} = 'source' then ${utm_source}
       end ;;
   }
