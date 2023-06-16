@@ -113,11 +113,26 @@ view: contractor_failed_reactivated_invoices_paid_to_contractors {
     sql: ${TABLE}."IS_INTERNAL_DEEL_CONTRACTOR" ;;
   }
 
+  dimension: is_contractor_blocked {
+    type: string
+    sql: ${TABLE}."IS_CONTRACTOR_BLOCKED" ;;
+  }
+
+  dimension: legal_company_name_clean {
+    type: string
+    sql: ${TABLE}."LEGAL_COMPANY_NAME_CLEAN" ;;
+  }
+
   dimension: net_position_usd {
     type: number
         value_format_name: decimal_2
     group_label: "Transaction"
     sql: ${TABLE}."NET_POSITION_USD" ;;
+  }
+
+  dimension: netx_type {
+    type: string
+    sql: ${TABLE}."NETX_TYPE" ;;
   }
 
   dimension: organization_account_name {
@@ -142,6 +157,12 @@ view: contractor_failed_reactivated_invoices_paid_to_contractors {
       year
     ]
     sql: ${TABLE}."PARENT_INVOICES_CREATED_DATE" ;;
+  }
+
+  dimension: days_since_parent_invoice_created_date {
+    type: number
+    group_label: "Parent Invoice"
+    sql: datediff(day, ${parent_invoices_created_date}, current_date());;
   }
 
   dimension: parent_invoices_invoice_id {
@@ -172,6 +193,30 @@ view: contractor_failed_reactivated_invoices_paid_to_contractors {
     type: number
     value_format_name: id
     sql: ${TABLE}."PROFILE_ID" ;;
+  }
+
+  dimension: standard_deposit_amount_usd {
+    type: number
+    group_label: "Organization Deposit"
+    description: "Total standard deposit (USD) by the organization id"
+    value_format_name: decimal_2
+    sql: ${TABLE}."STANDARD_DEPOSIT_AMOUNT_USD" ;;
+  }
+
+  dimension: shield_deposit_amount_usd {
+    type: number
+    group_label: "Organization Deposit"
+    description: "Total shield deposit (USD) by the organization id"
+    value_format_name: decimal_2
+    sql: ${TABLE}."SHIELD_DEPOSIT_AMOUNT_USD" ;;
+  }
+
+  dimension: total_deposit_net_position_amount_usd {
+    type: number
+    group_label: "Organization Deposit"
+    description: "Total deposit net (USD) by the organization id"
+    value_format_name: decimal_2
+    sql: ${TABLE}."TOTAL_DEPOSIT_NET_POSITION_AMOUNT_USD" ;;
   }
 
   dimension: reactivated_amount_usd_l1 {
