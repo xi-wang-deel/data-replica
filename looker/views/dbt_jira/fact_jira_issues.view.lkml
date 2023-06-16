@@ -1495,15 +1495,15 @@ measure: count_qualified_leads {
         sql: ${TABLE}.pf_growth_opp ;;
       }
 
-    dimension: pf_due_date {
-        type: timestamp
+    dimension_group: pf_due_date {
+        type: time
         label: "Due Date"
         group_label: "Product Feedback"
         sql: ${TABLE}.pf_due_date ;;
       }
 
-    dimension: pf_timestamp {
-        type: timestamp
+    dimension_group: pf_timestamp {
+        type: time
         label: "PF Timestamp"
         group_label: "Product Feedback"
         sql: ${TABLE}.pf_timestamp ;;
