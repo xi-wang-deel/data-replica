@@ -107,7 +107,7 @@ final as (
         gp_calendar.last_payroll_processed_at,
         gp_calendar.first_payroll_approved_at,
         gp_calendar.last_payroll_approved_at,
-        gp_calendar.updated_at as calendar_updated_at
+        gp_calendar.calendar_updated_at
 
     from gp_calendar
     left join calendar_comparison
