@@ -32,6 +32,7 @@ with final as (
         -- Semi-structured data
 
     from {{ source('deel_public', 'shielded_contract_refund_methods') }}
+    where _fivetran_deleted = false
 )
 
 select *

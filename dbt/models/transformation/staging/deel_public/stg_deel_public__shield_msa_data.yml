@@ -1,0 +1,12 @@
+version: 2
+
+models:
+  - name: stg_deel_public__shield_msa_data
+    description: |
+      Data Owner: Isin Pesch, Contractor Data Team
+      
+      Slack Channel ID: C05BA8N8F70
+
+      DEV Owner:
+      
+      This model is for staging the records from the deel_public.shield_msa_data source.

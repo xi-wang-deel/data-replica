@@ -20,6 +20,7 @@ with final as (
         _fivetran_deleted,
         _fivetran_synced
     from {{ source('deel_public', 'worker_document_files') }}
+    where _fivetran_deleted = false
 )
 
 select *
