@@ -1028,6 +1028,18 @@ dimension_group: sla_start_timer{
     sql: ${TABLE}.cxaa_root_cause_comment ;;
   }
 
+  dimension: count_linked_hoesd_issues {
+    type: number
+    sql: ${TABLE}.count_linked_hoesd_issues ;;
+    description: "How many HOESD tickets ae linked to the issue?"
+  }
+
+  dimension: has_linked_hoesd_issues {
+    type: yesno
+    sql: ${TABLE}.has_linked_hoesd_issues ;;
+    description: "Flag (Y/N) - are there any linked HOESD issues?"
+  }
+
 ################################
 #  GLOBAL MOBILITY DIMENSIONS  #
 ################################
@@ -1926,9 +1938,9 @@ measure: count_qualified_leads {
     group_label: "HRX dimensions"
     sql: case
           -- verif letter
-            when ${issue_type} = 'HRX - Verification Letter' and ${status_category} in ('In Progress', 'To Do') and ${status_name} != 'Pending Another Team'
+            when ${issue_type} = 'HRX - Verification Letter' and ${status_category} in ('In Progress', 'To Do') and ${status_name} != 'Pending Another Team' and ${has_linked_hoesd_issues} = 'No'
               then 'HRX - Verification Letter - Actionable'
-            when ${issue_type} = 'HRX - Verification Letter' and ${status_category} in ('In Progress', 'To Do') and ${status_name} = 'Pending Another Team'
+            when ${issue_type} = 'HRX - Verification Letter' and ${status_category} in ('In Progress', 'To Do') and ${status_name} = 'Pending Another Team' and ${has_linked_hoesd_issues} = 'No'
               then 'HRX - Verification Letter - Not Actionable'
 
           -- redlines
@@ -1949,9 +1961,13 @@ measure: count_qualified_leads {
             when ${issue_type} = 'HRX - Resignations' and ${status_category} in ('In Progress', 'To Do')
               then 'HRX - Resignations - Not Actionable'
 
-          -- QES requests
+          -- GSC Requests
             when ${issue_project_key} in ('HRX', 'COHD', 'OSHD') and ${issue_type} = 'QES Request' and ${status_category} in ('In Progress', 'To Do')
-              then 'HRX - QES Request - Actionable'
+              then 'HRX - GSC Request - Actionable'
+            when ${issue_type} = 'HRX - Verification Letter' and ${status_category} in ('In Progress', 'To Do') and ${status_name} != 'Pending Another Team' and ${has_linked_hoesd_issues} = 'Yes'
+              then 'HRX - GSC Request - Actionable'
+            when ${issue_type} = 'HRX - Verification Letter' and ${status_category} in ('In Progress', 'To Do') and ${status_name} = 'Pending Another Team' and ${has_linked_hoesd_issues} = 'Yes'
+              then 'HRX - GSC Request - Not Actionable'
 
           -- other
             when ${OPS_SD_SubCategory} = 'Employee Experience Service Desk' and ${status_category} in ('In Progress', 'To Do') and ${status_name} != 'Pending Another Team'
