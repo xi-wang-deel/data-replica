@@ -2467,7 +2467,7 @@ product_feedback as (
             active_issue_field_history as ifh
             left join field_option as fo
                 on fo.id::string = ifh.value::string
-    where ifh.field_id in ('customfield_12721', 'customfield_12862', 'customfield_12722', 'customfield_12864', 'customfield_12730', 'customfield_12731', 'description', 'customfield_12726', 'customfield_12725', 'customfield_12727', 'customfield_12729', 'customfield_12732', 'customfield_12733', 'customfield_12734', 'customfield_12735', 'customfield_12737', 'customfield_12738', 'duedate', 'customfield_12894')
+    where ifh.field_id in ('customfield_12721', 'customfield_12862', 'customfield_12722', 'customfield_12864', 'customfield_12730', 'customfield_12731', 'description', 'customfield_12726', 'customfield_12725', 'customfield_12727', 'customfield_12729', 'customfield_12732', 'customfield_12733', 'customfield_12734', 'customfield_12735', 'customfield_12737', 'customfield_12738', 'duedate', 'customfield_12894', 'customfield_12915')
     group by 1
 ),
 

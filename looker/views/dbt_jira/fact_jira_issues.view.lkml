@@ -1559,6 +1559,20 @@ measure: count_qualified_leads {
         sql: ${TABLE}.pf_reporter_team ;;
       }
 
+      dimension: pf_status_grouping {
+        type: string
+        label: "Status Grouping"
+        group_label: "Product Feedback"
+        sql: case
+                  when ${status_name} in ('Open', 'Incorrect vertical') then '1 - Open'
+                  when ${status_name} in ('Initial review', 'Review by PM', 'Getting more info from reporter', 'Scoping with the team') then '2 - Review in progress'
+                  when ${status_name} in ('This / next sprint') then '3 - Coming out this/next sprint'
+                  when ${status_name} in ('On the roadmap', 'Recorded for future', 'Parked', 'Alternative solution') then '4 - Reviewed & added to the roadmap'
+                  when ${status_name} in ('Complete') then '5 - Completed'
+                  when ${status_name} in ('Declined') then '6 - Declined'
+              end;;
+  }
+
 ################################
 #  OPS FEEDBACK DIMENSIONS  #
 ################################

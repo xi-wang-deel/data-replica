@@ -14,6 +14,7 @@ view: fact_jira_issue_links {
 
   dimension: related_issue_key {
     type: string
+    html: <a href="http://letsdeel.atlassian.net/browse/{{ value }}" target="_blank"><img src="http://www.google.com/s2/favicons?domain=www.atlassian.com" height=16 width=16> {{ value }}</a> ;;
     sql: ${TABLE}."RELATED_ISSUE_KEY" ;;
   }
 
