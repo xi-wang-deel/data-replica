@@ -62,7 +62,7 @@ final as (
         cycle_steps.last_payroll_processed_at,
         cycle_steps.first_payroll_approved_at,
         cycle_steps.last_payroll_approved_at,
-        gp_calendar.updated_at
+        gp_calendar.updated_at as calendar_updated_at
 
     from gp_payroll_events
     left join gp_calendar
