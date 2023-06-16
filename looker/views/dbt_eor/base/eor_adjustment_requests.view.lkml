@@ -96,6 +96,18 @@ view: eor_adjustment_requests {
     sql: ${TABLE}."ORIGINAL_VALUE" ;;
   }
 
+  dimension: original_value_usd {
+    type: number
+    sql: ${TABLE}."ORIGINAL_VALUE_USD" ;;
+    value_format: "$#.00;($#.00)"
+  }
+
+  dimension: original_value_usd_buckets {
+    type: tier
+    tiers: [5,50,1000, 5000, 10000, 20000, 50000]
+    sql: ${original_value_usd} ;;
+  }
+
   dimension: payroll_event_id {
     type: string
     sql: ${TABLE}."PAYROLL_EVENT_ID" ;;
@@ -119,6 +131,11 @@ view: eor_adjustment_requests {
   dimension: payroll_verification_status {
     type: string
     sql: ${TABLE}."PAYROLL_VERIFICATION_STATUS" ;;
+  }
+
+  dimension: is_expense_reclasified {
+    type: yesno
+    sql: IFF(${payroll_verification_status} = 'RECLASSIFIED_AS_ALLOWANCE',TRUE,ELSE) ;;
   }
 
   dimension: recurring_adjustment_request_id {
