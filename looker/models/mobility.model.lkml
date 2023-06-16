@@ -328,3 +328,31 @@ explore: deel_mobility_wait_list_requests {
     sql_on: ${nationality_country.alpha_2} = ${deel_mobility_wait_list_requests.recipient_nationality}::text ;;
   }
 }
+
+explore: deel_mobility_additional_immigration_fees {
+  from: deel_mobility_quotes
+  label: "Mobility Additional Immigration Fees"
+  view_label: "Mobility Additional Immigration Fees"
+
+  join: deel_mobility_quote_line_items {
+    from: deel_mobility_quote_line_items
+    view_label: "Quote Line Items"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${deel_mobility_additional_immigration_fees.quote_id} = ${deel_mobility_quote_line_items.quote_id} ;;
+  }
+
+  join: fact_contracts {
+    view_label: "Fact Contracts"
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${deel_mobility_additional_immigration_fees.contract_oid} = ${fact_contracts.contract_oid} ;;
+  }
+
+  # join: fact_invoices {
+  #   view_label: "Fact Invoices"
+  #   type: left_outer
+  #   relationship: one_to_one
+  #   sql_on: ${deel_mobility_additional_immigration_fees.invoice_id} = ${fact_invoices.invoice_id} ;;
+  # }
+}

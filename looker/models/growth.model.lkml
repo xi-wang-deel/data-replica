@@ -220,6 +220,8 @@ explore: heap_website_sessions {
   }
 }
 
+explore: organization_monthly_growth_revenue {}
+
 explore: search_keywords {}
 
 explore: hubspot_email_campaigns {}
