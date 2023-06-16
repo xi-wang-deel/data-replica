@@ -19,6 +19,7 @@ select
     case
         when js.sla_name = 'Total Processing Time' then ji.tpt_breached_at
         when js.sla_name = 'Pending Requestor SLA' then ji.pending_requestor_breached_at
+        when js.sla_name = 'L3 Processing Time' then ji.l3_breached_at
     end as sla_breached_at
 from {{ ref('jira_slas') }} as js
     left join {{ ref('int_jira_issues') }} as ji

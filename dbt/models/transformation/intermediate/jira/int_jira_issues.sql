@@ -5,7 +5,7 @@
 ) }}
 
 {% set custom_field_id_list = ('assignee', 'customfield_11196', 'customfield_11195', 'customfield_11145', 'customfield_11108', 'customfield_11192', 'customfield_11109', 'customfield_11193' , 'customfield_11194', 'customfield_10079', 'customfield_10316', 'customfield_10000', 'customfield_10893', 'customfield_10012', 'customfield_10931', 'customfield_10932', 'customfield_10892', 'customfield_10894', 'customfield_10895', 'customfield_10891', 'customfield_11181', 'customfield_11181', 'customfield_10927', 'customfield_10808', 'customfield_10732', 'customfield_11154', 'customfield_10011', 'customfield_10014', 'customfield_11048', 'customfield_11049', 'customfield_10672', 'customfield_11136', 'customfield_11053', 'customfield_10010', 'customfield_10010', 'customfield_10010', 'customfield_10026', 'customfield_10080', 'customfield_10485', 'customfield_10172', 'customfield_10015', 'customfield_10393', 'customfield_10391', 'customfield_10390', 'customfield_10203', 'customfield_10412', 'customfield_10413', 'customfield_10411', 'customfield_10403', 'customfield_10405', 'customfield_10445', 'customfield_10446', 'customfield_10458', 'customfield_10439', 'customfield_10460', 'customfield_10461', 'customfield_10440', 'customfield_10443', 'customfield_10462', 'customfield_10466', 'customfield_10463', 'customfield_10441', 'customfield_10449', 'customfield_10438', 'customfield_10444', 'customfield_10442', 'customfield_10453', 'customfield_10454', 'customfield_10665', 'customfield_10705', 'customfield_10749', 'customfield_10706', 'customfield_10748', 'customfield_10747', 'customfield_10708', 'customfield_10714', 'customfield_10709', 'customfield_10712', 'customfield_10717', 'customfield_10707', 'customfield_10711', 'customfield_10716', 'customfield_10713', 'customfield_10715', 'customfield_10828', 'customfield_10411', 'customfield_10437', 'customfield_10136', 'customfield_10197', 'customfield_10416', 'customfield_10494', 'customfield_10808', 'customfield_10645', 'customfield_10010', 'customfield_10459', 'customfield_10685', 'customfield_10627', 'customfield_10702', 'customfield_10736', 'customfield_10910', 'customfield_10213', 'customfield_10745', 'customfield_11249', 'customfield_10384', 'customfield_10678', 'customfield_11253', 'customfield_10410', 'customfield_10310', 'customfield_10903', 'customfield_10835', 'customfield_10879', 'customfield_10938', 'customfield_10777', 'customfield_11226', 'customfield_12417', 'customfield_12384', 'customfield_10023',
-                               'customfield_11025', 'customfield_10125', 'customfield_10288', 'customfield_10294', 'customfield_10289', 'customfield_10290', 'customfield_10291', 'customfield_10293', 'customfield_10295', 'customfield_10298', 'customfield_10299', 'customfield_10301', 'customfield_10297', 'customfield_10283', 'customfield_11356', 'customfield_10303', 'customfield_10304', 'customfield_10305', 'customfield_12408', 'customfield_12454','customfield_12452','customfield_12453', 'customfield_11225', 'customfield_12541', 'customfield_12520', 'customfield_12545', 'customfield_12479', 'customfield_12478', 'customfield_10204', 'customfield_10282', 'customfield_12436', 'customfield_12411', 'customfield_12443', 'customfield_11213', 'customfield_12413', 'customfield_10779', 'customfield_10883', 'customfield_10980', 'customfield_10675', 'customfield_10788', 'customfield_10787', 'customfield_10615', 'customfield_12456', 'customfield_10937', 'customfield_10611', 'customfield_12655', 'customfield_12657', 'customfield_11088', 'customfield_10767', 'customfield_12692', 'customfield_12704', 'customfield_12705', 'customfield_12656') %}
+                               'customfield_11025', 'customfield_10125', 'customfield_10288', 'customfield_10294', 'customfield_10289', 'customfield_10290', 'customfield_10291', 'customfield_10293', 'customfield_10295', 'customfield_10298', 'customfield_10299', 'customfield_10301', 'customfield_10297', 'customfield_10283', 'customfield_11356', 'customfield_10303', 'customfield_10304', 'customfield_10305', 'customfield_12408', 'customfield_12454','customfield_12452','customfield_12453', 'customfield_11225', 'customfield_12541', 'customfield_12520', 'customfield_12545', 'customfield_12479', 'customfield_12478', 'customfield_10204', 'customfield_10282', 'customfield_12436', 'customfield_12411', 'customfield_12443', 'customfield_11213', 'customfield_12413', 'customfield_10779', 'customfield_10883', 'customfield_10980', 'customfield_10675', 'customfield_10788', 'customfield_10787', 'customfield_10615', 'customfield_12456', 'customfield_10937', 'customfield_10611', 'customfield_12655', 'customfield_12657', 'customfield_11088', 'customfield_10767', 'customfield_12692', 'customfield_12704', 'customfield_12705', 'customfield_12656', 'customfield_12721', 'customfield_12862', 'customfield_12722', 'customfield_12864', 'customfield_12730', 'customfield_12731', 'description', 'customfield_12726', 'customfield_12725', 'customfield_12727', 'customfield_12729', 'customfield_12732', 'customfield_12733', 'customfield_12734', 'customfield_12735', 'customfield_12737', 'customfield_12738', 'duedate', 'customfield_12894', 'customfield_12814', 'customfield_12817', 'customfield_12839', 'customfield_12918', 'customfield_12917', 'customfield_12921', 'customfield_12944', 'customfield_12942', 'customfield_12943', 'customfield_12948', 'customfield_12945') %}
 
 with issue_field_history as ( -- noqa: PRS
     select *
@@ -1650,9 +1650,10 @@ breach_tags_inserted_at as (
     select
         multi2.issue_id,
         min(iff(multi2.value = 'TPT_Breached', time, null)) as tpt_breached_at,
-        min(iff(multi2.value = 'Pending_Requestor_Breached', time, null)) as pending_requestor_breached_at
+        min(iff(multi2.value = 'Pending_Requestor_Breached', time, null)) as pending_requestor_breached_at,
+        min(iff(multi2.value = 'l3-sla-breached', time, null)) as l3_breached_at
     from issue_multiselect_history_all_labels as multi2
-    where multi2.value in ('TPT_Breached', 'Pending_Requestor_Breached')
+    where multi2.value in ('TPT_Breached', 'Pending_Requestor_Breached', 'l3-sla-breached')
     group by 1
 ),
 
@@ -2440,6 +2441,68 @@ cxaa_root_cause_comment as (
         ifh.field_id = 'customfield_12705'
 ),
 
+product_feedback as (
+    select
+        ifh.issue_id,
+        min(iff(ifh.field_id = 'customfield_12721', ifh.value, null)) as pf_client,
+        min(iff(ifh.field_id = 'customfield_12862', ifh.value, null)) as pf_client_admin_link,
+        min(iff(ifh.field_id = 'customfield_12722', ifh.value, null)) as pf_client_tier,
+        min(iff(ifh.field_id = 'customfield_12864', ifh.value, null)) as pf_client_arr,
+        min(iff(ifh.field_id = 'customfield_12730', fo.field_option_name, null)) as pf_churn_risk_score,
+        min(iff(ifh.field_id = 'customfield_12731', ifh.value, null)) as pf_churn_risk_justification,
+        min(iff(ifh.field_id = 'description', ifh.value, null)) as pf_description,
+        min(iff(ifh.field_id = 'customfield_12726', ifh.value, null)) as pf_desired_solution,
+        min(iff(ifh.field_id = 'customfield_12725', fo.field_option_name, null)) as pf_csm_piority_score,
+        min(iff(ifh.field_id = 'customfield_12727', ifh.value, null)) as pf_csm_piority_justification,
+        min(iff(ifh.field_id = 'customfield_12732', fo.field_option_name, null)) as pf_product_vertical,
+        min(iff(ifh.field_id = 'customfield_12733', fo.field_option_name, null)) as pf_business_unit,
+        min(iff(ifh.field_id = 'customfield_12734', ifh.value, null)) as pf_feature_location,
+        min(iff(ifh.field_id = 'customfield_12735', ifh.value, null)) as pf_possible_disadvantages,
+        min(iff(ifh.field_id = 'customfield_12737', ifh.value, null)) as pf_jira_zd_link,
+        min(iff(ifh.field_id = 'customfield_12738', ifh.value, null)) as pf_growth_opp,
+        min(iff(ifh.field_id = 'duedate', ifh.value, null)) as pf_due_date,
+        min(iff(ifh.field_id = 'customfield_12894', ifh.value, null)) as pf_timestamp
+        from
+            active_issue_field_history as ifh
+            left join field_option as fo
+                on fo.id::string = ifh.value::string
+    where ifh.field_id in ('customfield_12721', 'customfield_12862', 'customfield_12722', 'customfield_12864', 'customfield_12730', 'customfield_12731', 'description', 'customfield_12726', 'customfield_12725', 'customfield_12727', 'customfield_12729', 'customfield_12732', 'customfield_12733', 'customfield_12734', 'customfield_12735', 'customfield_12737', 'customfield_12738', 'duedate', 'customfield_12894')
+    group by 1
+),
+
+product_feedback2 as (
+    select
+        imh.issue_id,
+        imh.value as pf_product_category
+    from
+        active_issue_multiselect_history as imh
+    where imh.field_id in ('customfield_12729')
+),
+
+ops_feedback as (
+    select
+        ifh.issue_id,
+        min(iff(ifh.field_id = 'customfield_12814', fo.field_option_name, null)) as opsf_business_unit,
+        min(iff(ifh.field_id = 'customfield_12817', fo.field_option_name, null)) as opsf_churn_risk_score,
+        min(iff(ifh.field_id = 'customfield_12839', ifh.value, null)) as opsf_type_of_issue,
+        min(iff(ifh.field_id = 'customfield_12918', u.user_name, null)) as opsf_issue_manager,
+        min(iff(ifh.field_id = 'customfield_12917', u.user_name, null)) as opsf_issue_owner,
+        min(iff(ifh.field_id = 'customfield_12921', fo.field_option_name, null)) as opsf_program,
+        min(iff(ifh.field_id = 'customfield_12944', ifh.value, null)) as opsf_simplesat_id,
+        min(iff(ifh.field_id = 'customfield_12942', fo.field_option_name, null)) as opsf_nps_issue_type,
+        min(iff(ifh.field_id = 'customfield_12943', fo.field_option_name, null)) as opsf_nps_score,
+        min(iff(ifh.field_id = 'customfield_12948', ifh.value, null)) as opsf_nps_status,
+        min(iff(ifh.field_id = 'customfield_12945', ifh.value, null)) as opsf_nps_user_comment
+        from
+            active_issue_field_history as ifh
+            left join field_option as fo
+                on fo.id::string = ifh.value::string
+            left join jira_user as u
+                on u.id::string = ifh.value::string
+    and ifh.field_id in ('customfield_12814', 'customfield_12817', 'customfield_12839', 'customfield_12918', 'customfield_12917', 'customfield_12921', 'customfield_12944', 'customfield_12942', 'customfield_12943', 'customfield_12948', 'customfield_12945')
+    group by 1
+),
+
 combine as (
     select
         ilsp.issue_id,
@@ -2729,7 +2792,38 @@ combine as (
         cxrc.cxaa_root_cause,
         cxrcc.cxaa_root_cause_comment,
         bti.tpt_breached_at,
-        bti.pending_requestor_breached_at
+        bti.pending_requestor_breached_at,
+        bti.l3_breached_at,
+        pfb.pf_client,
+        pfb.pf_client_admin_link,
+        pfb.pf_client_tier,
+        pfb.pf_client_arr,
+        pfb.pf_churn_risk_score,
+        pfb.pf_churn_risk_justification,
+        pfb.pf_description,
+        pfb.pf_desired_solution,
+        pfb.pf_csm_piority_score,
+        pfb.pf_csm_piority_justification,
+        pfb.pf_product_vertical,
+        pfb.pf_business_unit,
+        pfb.pf_feature_location,
+        pfb.pf_possible_disadvantages,
+        pfb.pf_jira_zd_link,
+        pfb.pf_growth_opp,
+        pfb.pf_due_date,
+        pfb.pf_timestamp,
+        pfb2.pf_product_category,
+        opsfb.opsf_business_unit,
+        opsfb.opsf_churn_risk_score,
+        opsfb.opsf_type_of_issue,
+        opsfb.opsf_issue_manager,
+        opsfb.opsf_issue_owner,
+        opsfb.opsf_program,
+        opsfb.opsf_simplesat_id,
+        opsfb.opsf_nps_issue_type,
+        opsfb.opsf_nps_score,
+        opsfb.opsf_nps_status,
+        opsfb.opsf_nps_user_comment
 
     from
         issues as ilsp
@@ -3027,6 +3121,12 @@ combine as (
                 on seto.issue_id = ilsp.issue_id
         left join breach_tags_inserted_at as bti
                 on bti.issue_id = ilsp.issue_id
+        left join product_feedback as pfb
+                on pfb.issue_id = ilsp.issue_id
+        left join product_feedback2 as pfb2
+                on pfb2.issue_id = ilsp.issue_id
+        left join ops_feedback as opsfb
+                on opsfb.issue_id = ilsp.issue_id
 )
 
 select distinct
@@ -3237,7 +3337,38 @@ select distinct
     cxaa_root_cause,
     cxaa_root_cause_comment,
     tpt_breached_at,
-    pending_requestor_breached_at
+    pending_requestor_breached_at,
+    l3_breached_at,
+    pf_client,
+    pf_client_admin_link,
+    pf_client_tier,
+    pf_client_arr,
+    pf_churn_risk_score,
+    pf_churn_risk_justification,
+    pf_description,
+    pf_desired_solution,
+    pf_csm_piority_score,
+    pf_csm_piority_justification,
+    pf_product_vertical,
+    pf_business_unit,
+    pf_feature_location,
+    pf_possible_disadvantages,
+    pf_jira_zd_link,
+    pf_growth_opp,
+    pf_due_date,
+    pf_timestamp,
+    pf_product_category,
+    opsf_business_unit,
+    opsf_churn_risk_score,
+    opsf_type_of_issue,
+    opsf_issue_manager,
+    opsf_issue_owner,
+    opsf_program,
+    opsf_simplesat_id,
+    opsf_nps_issue_type,
+    opsf_nps_score,
+    opsf_nps_status,
+    opsf_nps_user_comment
 
 from combine
 

@@ -1720,6 +1720,13 @@ view: tickets{
     description: "Tickets Escalated by CX through JIRA."
   }
 
+  dimension: is_cx_escalated_to_dlocal {
+    group_label: "CX dimensions"
+    type: yesno
+    sql: ${TABLE}."IS_CX_ESCALATED_TO_DLOCAL" >= 1 ;;
+    description: "Tickets Escalated by CX to dlocal."
+  }
+
   dimension: is_norah_escalated_by_cx {
     group_label: "CX dimensions"
     type: yesno

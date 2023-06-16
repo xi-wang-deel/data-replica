@@ -36,7 +36,7 @@ norah_spam_tagged_or_csm as (
         sum(case when tg.tag = 'norahspm' then 1 else 0 end) as tag_norah_spam,
         sum(case when tg.tag = 'csm_email' then 1 else 0 end) as tag_csm_email,
         sum(case when tg.tag = 'halp' then 1 else 0 end) as tag_halp,
-        sum(case when tg.tag in ('escalate_to_kyc', 'escalate_to_emp_exp', 'sent_to_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'escalate_to_sales', 'escalate_to_csm', 'sent_to_csm', 'escalated_to_payroll', 'jira_escalated') then 1 else 0 end) as tag_cx_escalated,
+        sum(case when tg.tag in ('escalate_to_kyc', 'escalate_to_emp_exp', 'sent_to_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'escalate_to_sales', 'escalate_to_csm', 'sent_to_csm', 'escalated_to_payroll', 'jira_escalated', 'pop_request_dlocal') then 1 else 0 end) as tag_cx_escalated,
         sum(case when tg.tag = 'escalate_to_kyc' then 1 else 0 end) as tag_cx_escalated_to_fincrime,
         sum(case when tg.tag in ('escalate_to_emp_exp', 'sent_to_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1') then 1 else 0 end) as tag_cx_escalated_to_ex,
         sum(case when tg.tag in ('escalated_to_payroll', 'escalated_to_employee_exp', 'jira_escalated') then 1 else 0 end) as tag_cx_escalated_l1_to_l2,
@@ -44,6 +44,7 @@ norah_spam_tagged_or_csm as (
         sum(case when tg.tag in ('escalate_to_csm', 'sent_to_csm') then 1 else 0 end) as tag_cx_escalated_to_csm,
         sum(case when tg.tag = 'escalated_to_payroll' then 1 else 0 end) as tag_cx_escalated_to_payroll,
         sum(case when tg.tag = 'jira_escalated' then 1 else 0 end) as tag_cx_escalated_to_jira,
+        sum(case when tg.tag = 'pop_request_dlocal' then 1 else 0 end) as tag_cx_escalated_to_dlocal,
         sum(case when tg.tag = 'assigned_to_isaac' then 1 else 0 end) as tag_isaac,
         sum(case when tg.tag = 'assigned_to_layla' then 1 else 0 end) as tag_layla,
         sum(case when tg.tag = 'long_hold_exit' then 1 else 0 end) as tag_long_hold_exit,
@@ -149,7 +150,7 @@ first_escalated_at as (
         min(tg.updated) as first_escalated_at
     from
         zd_tickets_tag_history as tg
-    where tg.tag in ('escalate_to_kyc', 'escalate_to_emp_exp', 'sent_to_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'escalate_to_sales', 'escalate_to_csm', 'sent_to_csm', 'escalated_to_payroll', 'jira_escalated')
+    where tg.tag in ('escalate_to_kyc', 'escalate_to_emp_exp', 'sent_to_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'escalate_to_sales', 'escalate_to_csm', 'sent_to_csm', 'escalated_to_payroll', 'jira_escalated', 'pop_request_dlocal')
     and tg.is_tagged = true
     group by 1
 ),
@@ -434,6 +435,7 @@ select
     tg.tag_cx_escalated_to_csm as is_cx_escalated_to_csm,
     tg.tag_cx_escalated_to_payroll as is_cx_escalated_to_payroll,
     tg.tag_cx_escalated_to_jira as is_cx_escalated_to_jira,
+    tg.tag_cx_escalated_to_dlocal as is_cx_escalated_to_dlocal,
     tg.tag_isaac as is_isaac,
     tg.tag_layla as is_layla,
     tg.tag_long_hold_exit as is_long_hold_exit,

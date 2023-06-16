@@ -1379,6 +1379,226 @@ measure: count_qualified_leads {
     sql: ${TABLE}.rr_due_date ;;
   }
 
+################################
+#  PRODUCT FEEDBACK DIMENSIONS  #
+################################
+
+    dimension: pf_client {
+        type: string
+        label: "Client"
+        group_label: "Product Feedback"
+        sql: ${TABLE}.pf_client ;;
+      }
+
+    dimension: pf_client_admin_link {
+        type: string
+        label: "Client Admin Link"
+        group_label: "Product Feedback"
+        sql: ${TABLE}.pf_client_admin_link ;;
+      }
+
+    dimension: pf_client_tier {
+        type: string
+        label: "Client Tier"
+        group_label: "Product Feedback"
+        sql: ${TABLE}.pf_client_tier ;;
+      }
+
+    dimension: pf_client_arr {
+        type: string
+        label: "Client ARR"
+        group_label: "Product Feedback"
+        sql: ${TABLE}.pf_client_arr ;;
+      }
+
+    dimension: pf_churn_risk_score {
+        type: string
+        label: "Churn Risk Score"
+        group_label: "Product Feedback"
+        sql: ${TABLE}.pf_churn_risk_score ;;
+      }
+
+    dimension: pf_churn_risk_justification {
+        type: string
+        label: "Churn Risk Justification"
+        group_label: "Product Feedback"
+        sql: ${TABLE}.pf_churn_risk_justification ;;
+      }
+
+    dimension: pf_description {
+        type: string
+        label: "Description"
+        group_label: "Product Feedback"
+        sql: ${TABLE}.pf_description ;;
+      }
+
+    dimension: pf_desired_solution {
+        type: string
+        label: "Desired Solution"
+        group_label: "Product Feedback"
+        sql: ${TABLE}.pf_desired_solution ;;
+      }
+
+    dimension: pf_csm_piority_score {
+        type: string
+        label: "CSM Priority Score"
+        group_label: "Product Feedback"
+        sql: ${TABLE}.pf_csm_piority_score ;;
+      }
+
+    dimension: pf_csm_piority_justification {
+        type: string
+        label: "CSM Priority Justification"
+        group_label: "Product Feedback"
+        sql: ${TABLE}.pf_csm_piority_justification ;;
+      }
+
+    dimension: pf_product_vertical {
+        type: string
+        label: "Product Vertical"
+        group_label: "Product Feedback"
+        sql: ${TABLE}.pf_product_vertical ;;
+      }
+
+    dimension: pf_business_unit {
+        type: string
+        label: "Business Unit"
+        group_label: "Product Feedback"
+        sql: ${TABLE}.pf_business_unit ;;
+      }
+
+    dimension: pf_feature_location {
+        type: string
+        label: "Feature location/page/link"
+        group_label: "Product Feedback"
+        sql: ${TABLE}.pf_feature_location ;;
+      }
+
+    dimension: pf_possible_disadvantages {
+        type: string
+        label: "Possible Disadvantages"
+        group_label: "Product Feedback"
+        sql: ${TABLE}.pf_possible_disadvantages ;;
+      }
+
+    dimension: pf_jira_zd_link {
+        type: string
+        label: "JIRA/ZD/Slack/Loom link"
+        group_label: "Product Feedback"
+        sql: ${TABLE}.pf_jira_zd_link ;;
+      }
+
+    dimension: pf_growth_opp {
+        type: string
+        label: "Growth opportunity"
+        group_label: "Product Feedback"
+        sql: ${TABLE}.pf_growth_opp ;;
+      }
+
+    dimension: pf_due_date {
+        type: timestamp
+        label: "Due Date"
+        group_label: "Product Feedback"
+        sql: ${TABLE}.pf_due_date ;;
+      }
+
+    dimension: pf_timestamp {
+        type: timestamp
+        label: "PF Timestamp"
+        group_label: "Product Feedback"
+        sql: ${TABLE}.pf_timestamp ;;
+      }
+
+    dimension: pf_product_category {
+        type: string
+        label: "Product Category"
+        group_label: "Product Feedback"
+        sql: ${TABLE}.pf_product_category ;;
+      }
+
+################################
+#  OPS FEEDBACK DIMENSIONS  #
+################################
+
+    dimension: opsf_business_unit {
+        type: string
+        label: "Business Unit/Functional Team"
+        group_label: "OPS Feedback"
+        sql: ${TABLE}.opsf_business_unit ;;
+      }
+
+    dimension: opsf_churn_risk_score {
+        type: string
+        label: "Churn Risk Score"
+        group_label: "OPS Feedback"
+        sql: ${TABLE}.opsf_churn_risk_score ;;
+      }
+
+    dimension: opsf_type_of_issue {
+        type: string
+        label: "Type of Issue"
+        group_label: "OPS Feedback"
+        sql: ${TABLE}.opsf_type_of_issue ;;
+      }
+
+    dimension: opsf_issue_manager {
+        type: string
+        label: "Issue Manager"
+        group_label: "OPS Feedback"
+        sql: ${TABLE}.opsf_issue_manager ;;
+      }
+
+    dimension: opsf_issue_owner {
+        type: string
+        label: "Issue Owner"
+        group_label: "OPS Feedback"
+        sql: ${TABLE}.opsf_issue_owner ;;
+      }
+
+    dimension: opsf_program {
+        type: string
+        label: "Program"
+        group_label: "OPS Feedback"
+        sql: ${TABLE}.opsf_program ;;
+      }
+
+    dimension: opsf_simplesat_id {
+        type: string
+        label: "Simplesat ID"
+        group_label: "OPS Feedback"
+        sql: ${TABLE}.opsf_simplesat_id ;;
+      }
+
+    dimension: opsf_nps_issue_type {
+        type: string
+        label: "NPS Issue Type"
+        group_label: "OPS Feedback"
+        sql: ${TABLE}.opsf_nps_issue_type ;;
+      }
+
+    dimension: opsf_nps_score {
+        type: string
+        label: "NPS Score"
+        group_label: "OPS Feedback"
+        sql: ${TABLE}.opsf_nps_score ;;
+      }
+
+    dimension: opsf_nps_status {
+        type: string
+        label: "NPS Status"
+        group_label: "OPS Feedback"
+        sql: ${TABLE}.opsf_nps_status ;;
+      }
+
+    dimension: opsf_nps_user_comment {
+        type: string
+        label: "NPS User Comment"
+        group_label: "OPS Feedback"
+        sql: ${TABLE}.opsf_nps_user_comment ;;
+      }
+
+
+
 #######################
 #  CUSTOM DIMENSIONS  #
 #######################
