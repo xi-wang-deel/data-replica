@@ -1497,6 +1497,18 @@ measure: count_qualified_leads {
 
     dimension_group: pf_due_date {
         type: time
+        timeframes: [
+          raw,
+          time,
+          hour,
+          hour_of_day,
+          date,
+          day_of_week,
+          week,
+          month,
+          quarter,
+          year
+        ]
         label: "Due Date"
         group_label: "Product Feedback"
         sql: ${TABLE}.pf_due_date ;;
@@ -1504,6 +1516,18 @@ measure: count_qualified_leads {
 
     dimension_group: pf_timestamp {
         type: time
+        timeframes: [
+          raw,
+          time,
+          hour,
+          hour_of_day,
+          date,
+          day_of_week,
+          week,
+          month,
+          quarter,
+          year
+        ]
         label: "PF Timestamp"
         group_label: "Product Feedback"
         sql: ${TABLE}.pf_timestamp ;;
@@ -1514,6 +1538,13 @@ measure: count_qualified_leads {
         label: "Product Category"
         group_label: "Product Feedback"
         sql: ${TABLE}.pf_product_category ;;
+      }
+
+      dimension: pf_reporter_team {
+        type: string
+        label: "Reporter Team"
+        group_label: "Product Feedback"
+        sql: ${TABLE}.pf_reporter_team ;;
       }
 
 ################################

@@ -384,6 +384,7 @@ select
     ji.pf_due_date,
     ji.pf_timestamp,
     ji.pf_product_category,
+    ji.pf_reporter_team,
     ji.opsf_business_unit,
     ji.opsf_churn_risk_score,
     ji.opsf_type_of_issue,
