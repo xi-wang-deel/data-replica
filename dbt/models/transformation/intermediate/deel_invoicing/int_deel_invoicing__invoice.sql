@@ -3,7 +3,7 @@
   config(
     materialized = 'table',
     schema = 'deel_invoicing',
-    tags = ['deel_invoicing']
+    tags = ['hourly']
   )
 }}
 
