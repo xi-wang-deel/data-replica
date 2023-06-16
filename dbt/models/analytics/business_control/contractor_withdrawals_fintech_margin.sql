@@ -15,9 +15,12 @@ with withdrawals_revenues as (
         sum(iff(revenue_stream_id = 26, revenue_usd, 0)) as provider_variable_revenue_usd,
         sum(revenue_local_currency) as revenue_in_local_currency,
         sum(revenue_usd) as revenue_in_usd
-    from {{ ref('transactional_revenue') }}
-    where revenue_category = 'Fintech withdrawal'
-    group by 1
+    from
+        {{ ref('transactional_revenue') }}
+    where
+        revenue_category = 'Fintech withdrawal'
+    group by
+        transaction_id
 ),
 
 cte_to_flag_deel_contractors as (
@@ -26,7 +29,7 @@ cte_to_flag_deel_contractors as (
         iff(organization_id in ('3536', '72564', '5650', '3940', '17757', '39203'), true, false) as is_internal_deel_contractor
 
     from
-    {{ ref('fact_contracts') }}  -- to be referenced to transformation when fact_contracts is refactored
+        {{ ref('fact_contracts') }}  -- to be referenced to transformation when fact_contracts is refactored
     group by 1, 2
 ),
 
@@ -56,16 +59,14 @@ tms_base_table as (
 
     from
         {{ ref('fact_treasury_transactions') }} as t -- to be referenced to transformation when treasury is refactored
-    left join {{ ref('dim_treasury_account') }} as acc -- to be referenced to transformation when treasury is refactored
-        on acc.financial_account_id = t.financial_account_id
-    left join {{ ref('fact_treasury_reconciliations') }} as reconc -- to be referenced to transformation when treasury is refactored
-        on reconc.reconciliation_id = t.reconciliation_id
-        and reconc.deel_platform_type = 'Withdrawal'
-        --and acc.currency_type = 'Fiat'
+        left join {{ ref('dim_treasury_account') }} as acc -- to be referenced to transformation when treasury is refactored
+            on acc.financial_account_id = t.financial_account_id
+        left join {{ ref('fact_treasury_reconciliations') }} as reconc -- to be referenced to transformation when treasury is refactored
+            on reconc.reconciliation_id = t.reconciliation_id
+            and reconc.deel_platform_type = 'Withdrawal'
 )
 
 select
-
     -- IDs
     c.contractor_profile_id,
     w.withdrawal_id,
@@ -77,6 +78,8 @@ select
     w.status as withdrawal_status,
     w.payment_method,
     w.type,
+    w.custom_payment_method as withdrawal_custom_payment_method,
+    w.country as withdrawal_country,
     p.status as payment_status,
     t.provider as tms_provider_name,
     p.provider as payment_provider_name,
@@ -104,7 +107,7 @@ select
     iff(w.transaction_currency = 'USD', p.fx_rate_currency, p.fx_rate_currency * nullif(w.conversion_rate,0)) as payment_platform_conversion_live_rate,
     round(p.fees_fx_spread / w.transaction_amount, 4) as calculated_deel_variable_fx_spread_pct,
     --------------------------------------------------
-    p.amount as final_withdrawal_amount, --t.attachment_counter_party_amount as final_withdrawal_amount,
+    p.amount as final_withdrawal_amount,
     case
         when p.currency = t.currency then 1
         when t.provider = 'dlocal' then t.provider_fx_rate
@@ -124,7 +127,6 @@ select
     ifnull(t.provider_tax_fee, 0) as tms_provider_tax_fee,
     iff(t.provider_tax_fee_currency = 'USD', tms_provider_tax_fee, tms_provider_tax_fee / nullif(tms_conversion_live_rate, 0)) as tms_provider_tax_fee_usd,
     iff(p.currency = t.currency, false, true) as is_provider_running_fx_conversion,
-    --iff(t.financial_account_id = 94 and t.attachment_counter_party_currency != t.currency, t.attachment_counter_party_amount * (1 / nullif(t.provider_fx_rate, 0) - 1 / nullif(t.provider_official_fx_rate, 0)), 0) as provider_fx_spread_fee,
     case
         when p.currency = t.currency then 0
         when t.provider = 'dlocal' then p.amount * (1 / nullif(t.provider_fx_rate, 0) - 1 / nullif(t.provider_official_fx_rate, 0))
@@ -149,9 +151,6 @@ select
         when t.provider in ('wise', 'revolut') then p.amount * ((t.usd_amount / t.amount) - (1 / payment_platform_conversion_live_rate))
         else 0
     end as impact_diff_rate_platform_vs_tms,
-    --iff(t.financial_account_id = 94 and t.attachment_counter_party_currency != t.currency, t.attachment_counter_party_amount * (1 / nullif(t.provider_official_fx_rate, 0) - 1 / nullif(tms_conversion_live_rate, 0)), 0) as provider_fx_fee_diff_live_rate,
-    --iff(t.attachment_counter_party_currency != t.currency, t.attachment_counter_party_amount * (1 / tms_conversion_live_rate - 1 / payment_platform_conversion_live_rate), 0) as impact_diff_rate_platform_vs_tms,
-    --------------------------------------------------
     iff(r.revenue_in_usd > 0, r.revenue_in_usd, 0) as fintech_revenue_usd,
     (tms_provider_fixed_fee_usd + tms_provider_tax_fee_usd + provider_fx_spread_fee + provider_fx_fee_diff_live_rate + impact_diff_rate_platform_vs_tms) as fintech_cost_usd,
     (fintech_revenue_usd - fintech_cost_usd) as fintech_margin_usd,
@@ -169,18 +168,13 @@ select
 
     -- Semi-structured data
 
-
 from
      {{ ref('fact_withdrawals') }} as w
-left join tms_base_table as t
-    on t.deel_platform_id = w.withdrawal_id
-left join {{ ref('fact_payments') }} as p
-    on w.transaction_id = p.transaction_id
-left join withdrawals_revenues as r
-    on r.transaction_id = p.transaction_id
-left join cte_to_flag_deel_contractors as c
-    on c.contractor_profile_id = w.withdrawer_profile_id
---where w.status not in ('cancelled', 'failed')
---    and p.status not in ('FAILED')
-
-
+    left join tms_base_table as t
+        on t.deel_platform_id = w.withdrawal_id
+    left join {{ ref('fact_payments') }} as p
+        on w.transaction_id = p.transaction_id
+    left join withdrawals_revenues as r
+        on r.transaction_id = p.transaction_id
+    left join cte_to_flag_deel_contractors as c
+        on c.contractor_profile_id = w.withdrawer_profile_id
