@@ -1,0 +1,9 @@
+database:
+schema:
+model:
+pk:
+renamed_columns: {
+                   churned_reason: ,
+                   churned_sub_reason: ,
+                   churned_addressable:
+}

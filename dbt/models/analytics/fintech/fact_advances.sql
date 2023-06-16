@@ -80,7 +80,7 @@ select
         else '7. 5000+'
     end as advance_amount_bucket,
     case
-        when datediff('day',adv.created_at,current_date()) > 30 then ' 30 days +'
+        when datediff('day', adv.created_at, current_date()) > 30 then ' 30 days +'
         else to_char(adv.created_at, 'yyyy-mm-dd')
     end as created_date_category, --Column for back-office cleanliness dashboard
     adv.limit_amount,
