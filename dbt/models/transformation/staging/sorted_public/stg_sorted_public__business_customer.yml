@@ -1,0 +1,70 @@
+version: 2
+
+models:
+  - name: stg_sorted_public__business_customer
+    description: |
+      Data Owner: Isin Pesch | Contractor Data Team
+      
+      Dev Owner: Contractor Sorted Team | Contractor Sorted Team
+      
+      This table stores information about business customers.
+
+    columns:
+      - name: business_customer_id
+        description: |
+          {{ doc("sorted_public__business_customer_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: business_id
+        description: |
+          {{ doc("sorted_public__business_id") }}
+
+      - name: first_name
+        description: |
+          {{ doc("sorted_public__first_name") }}
+
+      - name: last_name
+        description: |
+          {{ doc("sorted_public__last_name") }}
+
+      - name: business_name
+        description: |
+          {{ doc("sorted_public__business_name") }}
+
+      - name: email
+        description: |
+          {{ doc("sorted_public__email") }}
+
+      - name: city
+        description: |
+          {{ doc("sorted_public__city") }}
+
+      - name: street
+        description: |
+          {{ doc("sorted_public__street") }}
+
+      - name: country
+        description: |
+          {{ doc("sorted_public__country") }}
+
+      - name: zipcode
+        description: |
+          {{ doc("sorted_public__zipcode") }}
+
+      - name: vat_number
+        description: |
+          {{ doc("sorted_public__vat_number") }}
+
+      - name: is_private_person
+        description: |
+          {{ doc("sorted_public__is_private_person") }}
+
+      - name: created_at
+        description: |
+          {{ doc("sorted_public__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("sorted_public__updated_at") }}
