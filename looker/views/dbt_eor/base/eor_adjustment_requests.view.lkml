@@ -104,8 +104,9 @@ view: eor_adjustment_requests {
 
   dimension: original_value_usd_buckets {
     type: tier
-    tiers: [5,50,1000, 5000, 10000, 20000, 50000]
+    tiers: [0,5,50,1000, 5000, 10000, 20000, 50000]
     sql: ${original_value_usd} ;;
+    style: integer
   }
 
   dimension: payroll_event_id {
