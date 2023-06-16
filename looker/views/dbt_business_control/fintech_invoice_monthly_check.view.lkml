@@ -12,11 +12,6 @@
       sql: ${TABLE}."ANALYSED_MONTH" ;;
     }
 
-    dimension: revenue_stream {
-      type: string
-      sql: ${TABLE}."REVENUE_STREAM" ;;
-    }
-
     dimension: parent_invoice_id {
       type: string
       sql: ${TABLE}."PARENT_INVOICE_ID" ;;
@@ -42,11 +37,33 @@
       sql: ${TABLE}."PARENT_CALCULATED_RATE" ;;
     }
 
-    dimension: impact_flags {
+    dimension: provider_fixed_usd {
       type: string
-      sql: ${TABLE}."IMPACT_FLAGS" ;;
+      sql: ${TABLE}."PROVIDER_FIXED_USD" ;;
     }
 
+    dimension: provider_variable_usd {
+      type: string
+      sql: ${TABLE}."PROVIDER_VARIABLE_USD" ;;
+    }
+
+    dimension: payin_spread_flag {
+      group_label: "Flags"
+      type: string
+      sql: ${TABLE}."PAYINSPREAD_FLAG" ;;
+    }
+
+    dimension: provider_fixed_flag {
+      group_label: "Flags"
+      type: string
+      sql: ${TABLE}."PROVIDERFIXED_FLAG" ;;
+    }
+
+    dimension: provider_variable_flag {
+      group_label: "Flags"
+      type: string
+      sql: ${TABLE}."PROVIDERVARIABLE_FLAG" ;;
+    }
 
     measure: parent_amount_in_local_currency {
       type: sum
@@ -83,13 +100,46 @@
       sql: ${TABLE}."REVENUE_IN_USD" ;;
     }
 
-    measure: impact {
+    measure: payin_spread_revenue_usd {
       type: sum
       group_label: "Amounts"
       value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
-      sql: ${TABLE}."IMPACT" ;;
+      sql: ${TABLE}."PAYINSPREAD_REVENUE_IN_USD" ;;
     }
 
+    measure: provider_fixed_revenue_usd {
+      type: sum
+      group_label: "Amounts"
+      value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+      sql: ${TABLE}."PROVIDERFIXED_REVENUE_IN_USD" ;;
+    }
 
+    measure: provider_variable_revenue_usd {
+      type: sum
+      group_label: "Amounts"
+      value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+      sql: ${TABLE}."PROVIDERVARIABLE_REVENUE_IN_USD" ;;
+    }
+
+    measure: payin_spread_impact {
+      type: sum
+      group_label: "Impact Measures"
+      value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+      sql: ${TABLE}."PAYINSPREAD_IMPACT" ;;
+    }
+
+    measure: provider_fixed_impact {
+      type: sum
+      group_label: "Impact Measures"
+      value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+      sql: ${TABLE}."PROVIDERFIXED_IMPACT" ;;
+    }
+
+    measure: provider_variable_impact {
+      type: sum
+      group_label: "Impact Measures"
+      value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+      sql: ${TABLE}."PROVIDERVARIABLE_IMPACT" ;;
+    }
 
 }
