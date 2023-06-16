@@ -127,6 +127,15 @@ zd_domain_for_escalations as (
             on jl.ticket_id = t.ticket_id
     where t.root_cause_domain_mapping is not null
     qualify row_number() over(partition by jl.jira_issue_id order by jl.jira_link_created_at asc) = 1
+),
+
+linked_issues as (
+    select
+        issue_id,
+        count(case when related_issue_project_key = 'HOESD' then 1 end) as count_linked_hoesd_issues,
+        count_linked_hoesd_issues > 0 as has_linked_hoesd_issues
+    from {{ ref('fact_jira_issue_links') }}
+    group by 1
 )
 
 select
@@ -388,7 +397,9 @@ select
     ji.opsf_nps_user_comment,
     core_ops_slas.is_coreops_sla_response_breached,
     core_ops_slas.is_coreops_sla_resolution_breached,
-    core_ops_slas.is_any_coreops_sla_breached
+    core_ops_slas.is_any_coreops_sla_breached,
+    li.count_linked_hoesd_issues,
+    li.has_linked_hoesd_issues
 
 
 from {{ ref('int_jira_issues') }} ji
@@ -406,3 +417,5 @@ from {{ ref('int_jira_issues') }} ji
         on core_ops_slas.issue_id = ji.issue_id and ops_service_help_desk_subgroup = 'Core Operations Service Desk'
     left join zd_domain_for_escalations as zdd
         on zdd.jira_issue_id = ji.issue_id
+    left join linked_issues as li
+        on li.issue_id = ji.issue_id

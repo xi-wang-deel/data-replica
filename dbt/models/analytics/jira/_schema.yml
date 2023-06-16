@@ -372,6 +372,12 @@ models:
         - name: product_line_assignment
           description: Indicates which product line the ticket is related to
 
+        - name: count_linked_hoesd_issues
+          description: How many HOESD tickets ae linked to the issue
+
+        - name: has_linked_hoesd_issues
+          description: Flag (T/F) - are there any linked HOESD issues
+
     - name: fact_jira_slas
       description: |
         Owner: Javier Gamboa
