@@ -1,0 +1,111 @@
+name: smoke test
+on:
+  workflow_call:
+    inputs:
+      ecr_shared_registry:
+        description: 'ECR in AWS shared account'
+        default: 974360507615
+        required: false
+        type: string
+      runner-label:
+        description: 'Assign custom runner to this workflow'
+        required: false
+        type: string
+        default: 'global-test'
+
+jobs:
+  login-to-amazon-ecr:
+    runs-on: [global-general]
+    steps:
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v2
+        with:
+          role-to-assume: arn:aws:iam::221581667315:role/github-action-role
+          aws-region: eu-west-1
+          mask-aws-account-id: 'false'
+      - name: Login to Amazon ECR
+        id: login-ecr
+        uses: aws-actions/amazon-ecr-login@v1
+        with:
+          registries: '${{ inputs.ecr_shared_registry }}'
+    outputs:
+      registry: ${{ steps.login-ecr.outputs.registry }}
+      docker_username: ${{ steps.login-ecr.outputs.docker_username_974360507615_dkr_ecr_eu_west_1_amazonaws_com }} # More information on these outputs can be found below in the 'Docker Credentials' section
+      docker_password: ${{ steps.login-ecr.outputs.docker_password_974360507615_dkr_ecr_eu_west_1_amazonaws_com }}
+  smoke_test: #needs to be executed if dev and if goes well execute publish, can be on a separated job and executed only on push and dev env
+    runs-on: ['${{ inputs.runner-label }}']
+    needs: login-to-amazon-ecr
+    #if: ${{ github.ref == 'refs/heads/poc/pr-to' }}
+    services:
+      postgres:
+        image: 974360507615.dkr.ecr.eu-west-1.amazonaws.com/postgres:12.4-deel
+        credentials:
+          username: ${{ needs.login-to-amazon-ecr.outputs.docker_username }}
+          password: ${{ needs.login-to-amazon-ecr.outputs.docker_password }}
+        env:
+          POSTGRES_USER: deel
+          POSTGRES_DB: deel
+          POSTGRES_PASSWORD: password
+          PGPORT: 5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+        ports:
+          - 5432:5432
+    steps:
+      - uses: actions/checkout@v3
+      - name: Install aws-cli
+        id: install-aws-cli
+        uses: unfor19/install-aws-cli-action@v1
+        with:
+          version: 2
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v2
+        with:
+          role-to-assume: arn:aws:iam::221581667315:role/github-action-role
+          aws-region: eu-west-1
+      - name: Login to Amazon ECR
+        id: login-ecr
+        uses: aws-actions/amazon-ecr-login@v1
+        with:
+          registries: '${{ inputs.ecr_shared_registry }}'
+      - name: Get Code Artifact token
+        id: ca-token
+        run: |
+          CA_TOKEN=$(aws codeartifact get-authorization-token --domain npm --domain-owner 221581667315 --query authorizationToken --output text --region eu-west-1)
+          echo "CA_TOKEN=$CA_TOKEN" >> $GITHUB_OUTPUT
+      - name: Setup node
+        uses: actions/setup-node@v3
+        with:
+          node-version: 16.17.1
+          cache: 'npm'
+      - name: install dependencies
+        env:
+          CODEARTIFACT_AUTH_TOKEN: ${{ steps.ca-token.outputs.CA_TOKEN }}
+          NODE_ENV: development
+        run: |
+          npm ci
+      - name: Smoke test
+        id: smoke_test
+        continue-on-error: true
+        run: |
+          npm run smoke
+        env:
+          CI: true
+          NODE_ENV: test
+          TEST_DATABASE_URL: postgres://deel:password@localhost:5432/deel
+      - name: Upload results
+        if: always()
+        run: |
+          aws s3 cp ./results/html-reports s3://deel-smoke-results/${{ github.ref_name }}/${{ github.sha }} --recursive --no-progress
+      - name: Update GitHub status
+        uses: Sibz/github-status-action@v1
+        if: always()
+        with:
+          authToken: ${{secrets.GH_PAT}}
+          context: 'Smoke results-GH'
+          state: ${{ steps.smoke_test.outcome == 'success' && 'success' || 'failure' }}
+          sha: ${{github.event.pull_request.head.sha || github.sha}}
+          target_url: 'https://smoke-results.deel.training/${{ github.ref_name }}/${{ github.sha }}/index.html'
