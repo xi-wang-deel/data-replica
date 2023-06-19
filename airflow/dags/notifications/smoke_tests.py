@@ -2,7 +2,7 @@ import datetime
 import logging
 from airflow import DAG
 from airflow.operators.python import PythonOperator
-from slack_utils import slack_alert, send_slack
+from slack_utils import slack_alert, send_slack_message_api
 from snowflake_utils import snowflake_connection
 
 default_args = {
@@ -15,11 +15,29 @@ default_args = {
 }
 
 
+def process_results(results, results_name, snowflake_link, context):
+    if results:
+        logging.info(f"Processing {results_name}...")
+        msg = ""
+        i = 1
+        for company, counts in results:
+            if not company:
+                msg += (
+                    f"*{results_name} total count:* {counts}. See expanded results <{snowflake_link}|*here*>.\n"
+                    f"\n```Below are the top 10 organisations:\n\n"
+                )
+            else:
+                msg += f"{str(i)}. {company} - {counts}\n"
+                i += 1
+        msg += "```"
+    else:
+        logging.info(f"{results_name} has no rows...")
+        msg = f"*{results_name} total count:* 0"
+    send_slack_message_api(message=msg, context=context, channel="C05DUU3EBG8")
+
+
 def execute_queries_and_notify(**context):
-    logging.info(context)
-    snowflake_worksheet_url = (
-        "https://app.snowflake.com/eu-west-1/dd28057/w2btyYH7kTco#query"
-    )
+
     g2n_with_no_user = """
         with g2n_with_no_user
             as
@@ -48,31 +66,126 @@ def execute_queries_and_notify(**context):
             where (p.id is null or (p.id is not null and u.user_id is null)) and e.gp_contract_id is not null
                     and g2n.data['Net Pay'] is not null
             )
-            select count(1)
+            select name, count(1) cnts
             from g2n_with_no_user
+            GROUP BY CUBE (name)
+            ORDER BY 2 desc
+            limit 11
     """
+
+    g2n_with_no_bank_details = """
+    with g2n_with_no_bank_details
+    as (
+        select
+            distinct
+            e.contract_oid,
+            e.employee_number,
+            emp.first_name,
+            emp.last_name,
+            org.name,
+            le.legal_entity_name,
+            le.country_code,
+            le.payment_method,
+            g2n.data['Net Pay'],
+            et.start_date employee_start_date,
+             pe."START" cycle
+        from raw.deel_employment.employments e
+        join raw.deel_public.g2n_report_items g2n on g2n.contract_id=e.gp_contract_id
+        join raw.deel_employment.employees emp on e.employee_id=emp.id
+        join raw.deel_employment.employment_terms et on et.employment_id=e.id and et.status = 'ACTIVE'
+        join analytics.dbt_postgres_rds.dim_legal_entity le on le.legal_entity_id=e.payroll_legal_entity_id
+        join analytics.dbt_postgres_rds.dim_organization org on le.organization_id = org.organization_id
+        left join raw.deel_payments.method pm on pm.client_ref = emp.id and pm.client_type = 'GP_V1'
+        left join raw.deel_employment.employment_payroll_events epe on epe.employment_id=e.id
+        left join raw.deel_employment.payroll_events pe on epe.payroll_event_id=pe.id
+        where 1=1
+        and pm.id is null
+        and g2n.data['Net Pay'] > 0
+        and le.payment_method = 'DEEL'
+        )
+    select name, count(1) cnts
+    from g2n_with_no_bank_details
+    GROUP BY CUBE (name)
+    ORDER BY 2 desc
+    limit 11
+    """
+
+    g2n_in_onboarding_status = """
+    with g2n_in_onboarding_status
+    as (
+    select
+        e.contract_oid,
+        e.employee_number,
+        e.email as work_email,
+        emp.first_name,
+        emp.last_name,
+        org.name,
+        le.legal_entity_name,
+        le.country_code,
+        pe."START",
+        pe."END" ,
+        g2n.payroll_event_external_id,
+        g2n.id,
+        pe2."START" g2n_event_start,
+        pe2."END" g2n_event_end
+    from raw.deel_employment.employments e
+    join RAW.DEEL_PUBLIC.contract c on e.gp_contract_id=c.id
+    join raw.deel_employment.employees emp on e.employee_id=emp.id
+    join analytics.dbt_postgres_rds.dim_legal_entity le on le.legal_entity_id = e.payroll_legal_entity_id
+    join raw.deel_public.g2n_report_items g2nitem on g2nitem.contract_id=e.gp_contract_id
+    join RAW.DEEL_PUBLIC.g2n_report g2n on g2n.id=g2nitem.g2n_report_id
+    join raw.deel_employment.payroll_events pe2 on g2n.payroll_event_external_id=pe2.id
+    join analytics.dbt_postgres_rds.dim_organization org on le.organization_id = org.organization_id
+    left join raw.deel_employment.employment_payroll_events epe on epe.employment_id=e.id
+    left join raw.deel_employment.payroll_events pe on epe.payroll_event_id=pe.id
+    where 1=1
+    and c.status = 'onboarding'
+    and e.gp_contract_id is not null
+    order by legal_entity_name
+    )
+    select name, count(1) cnts
+    from g2n_in_onboarding_status
+    GROUP BY CUBE (name)
+    ORDER BY 2 desc
+    limit 11
+    """
+
     with snowflake_connection() as conn:
         cursor = conn.cursor()
-        g2n_with_no_user_count = cursor.execute(g2n_with_no_user).fetchall()[0][0]
+        g2n_with_no_user_res = cursor.execute(g2n_with_no_user).fetchall()
+        g2n_with_no_bank_details_res = cursor.execute(
+            g2n_with_no_bank_details
+        ).fetchall()
+        g2n_in_onboarding_status_res = cursor.execute(
+            g2n_in_onboarding_status
+        ).fetchall()
 
-    logging.info(g2n_with_no_user_count)
-    msg = ""
-    if g2n_with_no_user_count > 0:
-        msg += f"G2N with no user counts: {g2n_with_no_user_count}\n"
-    if msg:
-        msg += f"See expanded results <{snowflake_worksheet_url}|*here*>"
-        send_slack(msg, context, "slack_gp-smoke-tests")
-        logging.info(msg)
-    logging.info(g2n_with_no_user_count)
+    process_results(
+        g2n_with_no_user_res,
+        "G2N - With no user",
+        "https://app.snowflake.com/eu-west-1/dd28057/w2btyYH7kTco#query",
+        context,
+    )
+    process_results(
+        g2n_with_no_bank_details_res,
+        "G2N - With no bank details",
+        "https://app.snowflake.com/eu-west-1/dd28057/w56y6RFEYCoI#query",
+        context,
+    )
+    process_results(
+        g2n_in_onboarding_status_res,
+        "People on G2N in Status Onboarding",
+        "https://app.snowflake.com/eu-west-1/dd28057/w2cuHmt8lzll#query",
+        context,
+    )
 
 
 dag = DAG(
     dag_id="smoke_test_notification",
-    schedule_interval="0 * * * *",
+    schedule_interval="0 8 * * *",
     tags=["gp smoke tests", "notification"],
     default_args=default_args,
     description="Notifies #gp-smoke-tests",
-    # sla_miss_callback=slack_miss_sla,
     max_active_runs=1,
     catchup=False,
 )
