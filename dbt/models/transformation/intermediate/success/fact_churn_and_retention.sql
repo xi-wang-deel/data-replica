@@ -67,6 +67,15 @@ nda_activity as (
     group by 1,2
 ),
 
+dpa_agreement_activity as (
+    select
+        date_trunc('month', date) as activity_month,
+        organization_id
+    from {{ ref('int_dpa_agreement_activity') }}
+    where is_month_last_day_or_now = true
+    group by 1,2
+),
+
 shield_activity as (
     select
         date_trunc('month', date) as activity_month,
@@ -134,6 +143,7 @@ final as (
         wa.organization_id is not null as is_org_wework,
         ha.organization_id is not null as is_org_hofy,
         na.organization_id is not null as is_org_nda,
+        da.organization_id is not null as is_org_dpa,
         sa.organization_id is not null as is_org_shield,
         oa.onboarding_assignment_id is not null as has_onboarding_assignment,
         cc.org_first_month,
@@ -197,6 +207,9 @@ final as (
         left join nda_activity as na
             on cc.organization_id = na.organization_id
             and cc.analysed_month = na.activity_month
+        left join dpa_agreement_activity as da
+            on cc.organization_id = da.organization_id
+            and cc.analysed_month = da.activity_month
         left join shield_activity as sa
             on cc.organization_id = sa.organization_id
             and cc.analysed_month = sa.activity_month

@@ -147,3 +147,4 @@ sources:
       - name: wait_list_subscriptions
       - name: hris_workflow_histories
       - name: hris_workflows
+      - name: dpaagreements

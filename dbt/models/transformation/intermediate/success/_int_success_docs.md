@@ -253,6 +253,10 @@ Boolean to mark whether the organization had at least 1 active hofy equipment at
 Boolean to mark whether the organization had at least 1 active nda at a given point in time.
 {% enddocs %}
 
+{% docs fact_churn_and_retention__is_org_dpa %}
+Boolean to mark whether the organization had at least 1 active dpa at a given point in time.
+{% enddocs %}
+
 {% docs fact_churn_and_retention__is_org_shield %}
 Boolean to mark whether the organization had at least 1 active shield contract at a given point in time.
 {% enddocs %}

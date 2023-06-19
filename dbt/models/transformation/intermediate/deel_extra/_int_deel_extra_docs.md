@@ -18,3 +18,6 @@ Latest date between client signature and contractor signature
 Organization tied to the contract id
 {% enddocs %}
 
+{% docs int_dpa_activity__activated_at %}
+Date of contractor signature
+{% enddocs %}
