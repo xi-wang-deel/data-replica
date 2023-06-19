@@ -5,6 +5,8 @@ models:
     description: |
       Data Owner: Isin Pesch, Contractor Data Team
 
+      Slack Channel ID: C05BA8N8F70
+
       DEV Owner: Egor Yatsuk, Extra Team
 
       Staging model for storing Deel rental equipment in the Hofy system
@@ -68,7 +70,3 @@ models:
       - name: delivered_at
         description: |
           {{ doc("deel_public_hofy_equipment__collection_delivered_at") }}
-
-
-
-

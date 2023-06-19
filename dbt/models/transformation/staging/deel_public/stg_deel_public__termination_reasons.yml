@@ -4,8 +4,10 @@ models:
 
   - name: stg_deel_public__termination_reasons
     description: |
-      Data Owner: 
-
+      Data Owner: Isin Pesch, Contractor Data Team
+      
+      Slack Channel ID: C05BA8N8F70
+      
       DEV Owner: 
 
       This model is for staging the deel_public.termination_reasons table.

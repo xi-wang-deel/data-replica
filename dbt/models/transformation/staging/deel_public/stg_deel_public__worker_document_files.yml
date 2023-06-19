@@ -3,7 +3,7 @@ version: 2
 models:
   - name: stg_deel_public__worker_document_files
     description: |
-      Data Owner: Elijah Evans, Platform Data team
+      Data Owner: Elijah Evans, Platform Team
       
       Slack Channel ID: C053J8H89K2
 

@@ -5,6 +5,8 @@ models:
   - name: int_deel_invoicing__invoice
     description: |
       Data Owner: Isin Pesch | Contractor Data Team
+
+      Slack Channel ID: C05BA8N8F70
       
       Dev Owner: Victor Lombardi | Contractor Sorted Team
       
@@ -162,4 +164,3 @@ models:
       - name: has_marketing_interaction_but_not_deel_client
         description: |
           {{ doc("_int_deel_invoicing_docs__has_marketing_interaction_but_not_deel_client") }}
-

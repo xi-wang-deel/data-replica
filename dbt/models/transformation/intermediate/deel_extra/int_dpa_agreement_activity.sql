@@ -1,4 +1,4 @@
--- int_dpa_agreement_activity.sql
+-- int_dpa_agreement_activity
 
 {{ config(
     materialized = 'table',

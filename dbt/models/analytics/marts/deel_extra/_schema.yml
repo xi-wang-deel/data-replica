@@ -3,8 +3,8 @@ version: 2
 models:
   - name: wework_activity
     description:  |
-      Data Owner: Niccolo Massei, Contractor Data Team
-      
+      Data Owner: Isin Pesch, Contractor Data Team
+
       Slack Channel ID: C05BA8N8F70
 
       DEV Owner: Egor Yatsuk, Extra Team
@@ -52,8 +52,8 @@ models:
 
   - name: hofy_activity
     description: |
-      Data Owner: Niccolo Massei, Contractor Data Team
-      
+      Data Owner: Isin Pesch, Contractor Data Team
+
       Slack Channel ID: C05BA8N8F70
   
       DEV Owner: Egor Yatsuk, Extra Team
@@ -147,4 +147,3 @@ models:
       - name: organization_id
         description: |
           {{ doc("int_nda_activity__organization_id") }}
-

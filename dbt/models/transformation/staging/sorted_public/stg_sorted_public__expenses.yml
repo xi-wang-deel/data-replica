@@ -5,6 +5,8 @@ models:
     description: |
       Data Owner: Isin Pesch, Contractor Data Team
 
+      Slack Channel ID: C05BA8N8F70
+
       DEV Owner: Victor Lombardi, Contractor-Sorted team
       
       This staging table stores expenses that are imported/inserted into the platform by the user.

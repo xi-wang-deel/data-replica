@@ -1659,6 +1659,8 @@ models:
     description: |
       Data Owner: Isin Pesch, Contractor Data Team
 
+      Slack Channel ID: C05BA8N8F70
+
       DEV Owner: Egor Yatsuk, Extra Team
 
       Final model for storing WeWork access requests.
@@ -1709,6 +1711,8 @@ models:
   - name: fact_hofy_equipment
     description: |
       Data Owner: Isin Pesch, Contractor Data Team
+
+      Slack Channel ID: C05BA8N8F70
 
       DEV Owner: Egor Yatsuk, Extra Team
 

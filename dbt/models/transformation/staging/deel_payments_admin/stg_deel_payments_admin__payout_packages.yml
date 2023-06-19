@@ -3,8 +3,10 @@ version: 2
 models:
   - name: stg_deel_payments_admin__payout_packages
     description: |
-      Data Owner: Daniel Horvath
-
+      Data Owner: Daniel Horvath, Connectivity & Fintech
+      
+      Slack Channel ID: C05BE04PLTF
+      
       DEV Owner: ...
 
       This staging file is for prearing the payout_packages (from the deel_payments_admin schema) data for downstream data modeling.

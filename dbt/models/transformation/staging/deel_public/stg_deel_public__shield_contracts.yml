@@ -4,10 +4,12 @@ snapshots:
   - name: stg_deel_public__shield_contracts
     description: |
       Data Owner: Isin Pesch, Contractor Data Team
+      
+      Slack Channel ID: C05BA8N8F70      
 
       DEV Owner: Hansel Mendoza, Shield Team
 
-      Staging model of the shield_contracts_snapshot showing contracts that are shielded
+      Staging model of the deel_public.shield_contracts source showing contracts that are shielded
 
     columns:
       - name: contract_id
@@ -48,7 +50,3 @@ snapshots:
       - name: client_signature_audit
         description: |
           {{ doc("deel_public_shield_contracts__client_signature_audit") }}
-
-
-
-

@@ -132,6 +132,8 @@ models:
   - name: sorted_expenses
     description: |
       Data Owner: Isin Pesch, Contractor Data Team
+
+      Slack Channel ID: C05BA8N8F70
       
       Dev Owner: Victor Lombardi, Contractor Sorted team
       

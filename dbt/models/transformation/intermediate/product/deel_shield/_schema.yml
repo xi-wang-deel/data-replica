@@ -6,6 +6,8 @@ models:
     description: |
       Data Owner: Isin Pesch, Contractor Data Team
 
+      Slack Channel ID: C05BA8N8F70
+
       DEV Owner: Hansel Mendoza, Shield Team
 
       This model is for storing transformed data of shield contracts
@@ -210,6 +212,8 @@ models:
   - name: int_shield_activity
     description: |
       Data Owner: Isin Pesch, Contractor Data Team
+
+      Slack Channel ID: C05BA8N8F70
 
       DEV Owner: Hansel Mendoza, Shield Team
 

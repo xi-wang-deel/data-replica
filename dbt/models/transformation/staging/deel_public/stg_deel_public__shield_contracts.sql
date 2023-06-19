@@ -8,32 +8,35 @@
   )
 }}
 
+with final as (
+    select
 
-select
+        -- IDs
+        contractid as contract_id,
+        shieldagreementdatumid as shield_agreement_datum_id,
 
-    -- IDs
-    contractid as contract_id,
-    shieldagreementdatumid as shield_agreement_datum_id,
+        -- Strings
+        client_signature,
 
-    -- Strings
-    client_signature,
+        -- Numerics
 
-    -- Numerics
+        -- Booleans
+        shielddepositrequiredbeforesign as is_shield_deposit_required_before_sign,
+        is_deposit_required,
 
-    -- Booleans
-    shielddepositrequiredbeforesign as is_shield_deposit_required_before_sign,
-    is_deposit_required,
+        -- Timestamps
+        client_signed_at,
+        updatedat as updated_at,
+        createdat as created_at,
+        null as deleted_at
 
-    -- Timestamps
-    client_signed_at,
-    updatedat as updated_at,
-    createdat as created_at,
-    deleted_at
+        -- Semi-structured data
+        -- client_signature_audit (this is a json we do not need at the moment and so we shouldn't carry downstream
+        -- to not increase runtime
 
-    -- Semi-structured data
-    -- client_signature_audit (this is a json we do not need at the moment and so we shouldn't carry downstream
-    -- to not increase runtime
+    from {{ source('deel_public', 'shieldagreementdatumcontractconnections') }}
+    where _fivetran_deleted = false
+)
 
-from {{ active_snapshot('deel_public__shield_contracts_snapshot') }}
-
-
+select *
+from final

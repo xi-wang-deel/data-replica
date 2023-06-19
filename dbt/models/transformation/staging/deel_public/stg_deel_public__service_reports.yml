@@ -4,10 +4,12 @@ snapshots:
   - name: stg_deel_public__service_reports
     description: |
       Data Owner: Isin Pesch, Contractor Data Team
+      
+      Slack Channel ID: C05BA8N8F70      
 
       DEV Owner: Egor Yatsuk, Contracts Extra Team
 
-      Staging table of the service reports snapshot.
+      Staging table of the deel_public.servicereports source.
 
     columns:
       - name: servicereports_id
@@ -87,4 +89,3 @@ snapshots:
       - name: public_id
         description: |
           {{ doc("deel_public_service_reports__public_id") }}
-
