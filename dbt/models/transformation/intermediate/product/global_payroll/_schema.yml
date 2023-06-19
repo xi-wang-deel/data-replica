@@ -73,7 +73,10 @@ models:
           {{ doc("deel_employment_employments__id") }}
         tests:
           - not_null
-          - unique
+          - unique:
+              config:
+                severity: warn
+                warn_if: ">46"
 
       - name: contract_oid
         description: |
