@@ -41,10 +41,46 @@ view: fact_eor_benefit_revenues {
     value_format_name: currency_value_format
   }
 
+  dimension: health_contract {
+    type: string
+    sql: case when ${health_fee_usd} != 0 then ${contract_id} else null end ;;
+    hidden: yes
+  }
+
+  dimension: pension_contract {
+    type: string
+    sql: case when ${pension_fee_usd} != 0 then ${contract_id} else null end ;;
+    hidden: yes
+  }
+
+  dimension: premium_share_contract {
+    type: string
+    sql: case when ${revenue_premium_share_usd} != 0 then ${contract_id} else null end ;;
+    hidden: yes
+  }
+
   dimension: total_benefits_revenue_usd {
     type: number
     sql: coalesce(${pension_fee_usd}, 0) + coalesce(${health_fee_usd}, 0) + coalesce(${revenue_premium_share_usd}, 0) ;;
     value_format_name: currency_value_format
+  }
+
+  measure: count_health_contracts {
+    type: count_distinct
+    sql: ${health_contract} ;;
+    drill_fields: [detail*]
+  }
+
+  measure: count_pension_contracts {
+    type: count_distinct
+    sql: ${pension_contract} ;;
+    drill_fields: [detail*]
+  }
+
+  measure: count_premium_share_contracts {
+    type: count_distinct
+    sql: ${premium_share_contract} ;;
+    drill_fields: [detail*]
   }
 
   measure: sum_health_fee_usd {
@@ -81,6 +117,8 @@ view: fact_eor_benefit_revenues {
     value_format_name: currency_value_format
     drill_fields: [detail*]
   }
+
+
 
   set: detail {
     fields: [
