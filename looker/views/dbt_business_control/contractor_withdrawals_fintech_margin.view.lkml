@@ -286,6 +286,11 @@ view: contractor_withdrawals_fintech_margin {
     sql: ${TABLE}."TMS_PROVIDER_NAME" ;;
   }
 
+  dimension: payment_provider_name {
+    type: string
+    sql: ${TABLE}."PAYMENT_PROVIDER_NAME" ;;
+  }
+
   dimension: tms_provider_tax_fee {
     type: number
     description: "Tax fees charged by provider (so far, applicable to BRL and COP, for Dlocal)"
@@ -339,6 +344,17 @@ view: contractor_withdrawals_fintech_margin {
     description: "Status of the withdrawal"
     sql: ${TABLE}."WITHDRAWAL_STATUS" ;;
   }
+
+  dimension: withdrawal_custom_payment_method {
+    type: string
+    sql: ${TABLE}."WITHDRAWAL_CUSTOM_PAYMENT_METHOD" ;;
+  }
+
+  dimension: withdrawal_country {
+    type: string
+    sql: ${TABLE}."WITHDRAWAL_COUNTRY" ;;
+  }
+
 # }
 
 
@@ -349,6 +365,11 @@ view: contractor_withdrawals_fintech_margin {
     type: count
     description: "Count of IDs"
     drill_fields: [tms_provider_name]
+  }
+
+  measure: count_transactions {
+    type: count_distinct
+    sql: ${transaction_id} ;;
   }
 
   measure: total_initial_withdrawal_amount_usd {
@@ -415,7 +436,40 @@ view: contractor_withdrawals_fintech_margin {
     sql: ${total_fintech_margin_usd}/NULLIF(${total_fintech_revenue_usd},0) ;;
   }
 
+  measure: total_withdrawal_status_paid {
+    type:  count_distinct
+    group_label: "Paid Withdrawal"
+    label: "Total withdrawal - Status Paid"
+    description: "withdrawal_status = paid and payment_status = 'SUCCEEDED'"
+    value_format_name: decimal_0
+    sql: case when ${withdrawal_status} = 'paid' and ${payment_status} = 'SUCCEEDED' then ${transaction_id} end;;
+  }
 
+  measure: total_withdrawal_status_paid_without_tms_transaction {
+    type:  count_distinct
+    group_label: "Paid Withdrawal"
+    label: "Total withdrawal - Status Paid without tms transaction"
+    description: "withdrawal_status = paid and payment_status = 'SUCCEEDED' AND tms_financial_transaction_id is null"
+    value_format_name: decimal_0
+    sql: case when ${withdrawal_status} = 'paid' and ${payment_status} = 'SUCCEEDED' and ${tms_financial_transaction_id} is null then ${transaction_id} end;;
+  }
+
+  measure: percent_without_tms_transaction_total_paid {
+    type:  number
+    group_label: "Paid Withdrawal"
+    label: "Percent without tms transaction - total paid"
+    value_format_name: percent_2
+    sql: div0(${total_withdrawal_status_paid_without_tms_transaction},${total_withdrawal_status_paid}) ;;
+  }
+
+
+  measure: percent_total_paid_total_transactions {
+    type:  number
+    group_label: "Paid Withdrawal"
+    label: "Percent total paid - total transactions"
+    value_format_name: percent_2
+    sql: div0(${total_withdrawal_status_paid},${count_transactions}) ;;
+  }
 
 #}
 
