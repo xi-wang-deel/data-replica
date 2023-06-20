@@ -27,6 +27,19 @@ view: eor_adjustment_requests {
     sql: ${TABLE}."AMOUNT" ;;
   }
 
+  dimension: amount_usd {
+    type: number
+    sql: ${TABLE}."AMOUNT_USD" ;;
+    value_format: "$#.00;($#.00)"
+  }
+
+  dimension: amount_usd_buckets {
+    type: tier
+    tiers: [0,5,50,1000, 5000, 10000, 20000, 50000]
+    sql: ${amount_usd} ;;
+    style: integer
+  }
+
   dimension_group: created {
     type: time
     timeframes: [
@@ -94,19 +107,6 @@ view: eor_adjustment_requests {
   dimension: original_value {
     type: number
     sql: ${TABLE}."ORIGINAL_VALUE" ;;
-  }
-
-  dimension: original_value_usd {
-    type: number
-    sql: ${TABLE}."ORIGINAL_VALUE_USD" ;;
-    value_format: "$#.00;($#.00)"
-  }
-
-  dimension: original_value_usd_buckets {
-    type: tier
-    tiers: [0,5,50,1000, 5000, 10000, 20000, 50000]
-    sql: ${original_value_usd} ;;
-    style: integer
   }
 
   dimension: payroll_event_id {
@@ -231,7 +231,22 @@ view: eor_adjustment_requests {
     sql: concat('https://admin.deel.network/dashboards/payroll_documents/expenses/', ${adjustment_request_id}) ;;
   }
 
+  measure: count_requesters {
+    label: "Adjustment Requesters"
+    type: count_distinct
+    drill_fields: [request_details*, expense_request_details*]
+    sql: ${adjuster_profile_id} ;;
+  }
+
+  measure: count_contracts {
+    label: "Contracts with Adjustment Requests"
+    type: count_distinct
+    drill_fields: [request_details*, expense_request_details*]
+    sql: ${eor_contract_id} ;;
+  }
+
   measure: count {
+    label: "Adjustment Count"
     type: count
     drill_fields: [request_details*, expense_request_details*]
   }
