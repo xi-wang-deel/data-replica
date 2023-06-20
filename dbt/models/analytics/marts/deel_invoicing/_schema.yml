@@ -167,7 +167,9 @@ models:
 
   - name: deel_invoicing_line_item
     description: |
-      Data Owner: Niccolo Massei, Sorted Team
+      Data Owner: Isin Pesch, Contractor Data Team
+      
+      Slack Channel ID: C05BA8N8F70
       
       This model is for storing the line items of the external invoices.
 

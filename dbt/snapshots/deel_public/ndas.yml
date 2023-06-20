@@ -3,7 +3,9 @@ version: 2
 snapshots:
   - name: deel_public__ndas_snapshot
     description: |
-      Data Owner: Niccolo Massei
+      Data Owner: Isin Pesch, Contractor Data Team
+      
+      Slack Channel ID: C05BA8N8F70
 
       DEV Owner: Egor Yatsuk
 

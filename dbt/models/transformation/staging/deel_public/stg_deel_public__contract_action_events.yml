@@ -6,7 +6,9 @@ models:
     description: |
       DEV Owner: Herman Havrysh (Contracts Team)
       
-      Data Owner: Niccolo Massei
+      Data Owner: Isin Pesch, Contractor Data Team
+      
+      Slack Channel ID: C05BA8N8F70
       
       This model is for storing all records from the raw.deel_public.contract_action_events table, which contains the events of the contract creation flow.
       The model includes only light transformations (e.g. aliasing).

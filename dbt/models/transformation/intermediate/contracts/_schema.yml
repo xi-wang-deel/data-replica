@@ -71,7 +71,9 @@ models:
     description: |
       DEV Owner: Herman Havrysh (Contracts Team)
 
-      Data Owner: Niccolo Massei
+      Data Owner: Isin Pesch, Contractor Data Team
+      
+      Slack Channel ID: C05BA8N8F70
 
       This model is for storing incremental contract action events.
 
