@@ -21,7 +21,7 @@ def process_results(results, results_name, snowflake_link, context):
         msg = ""
         i = 1
         for company, counts in results:
-            if not company:
+            if company == "TOTAL_ROWS":
                 msg += (
                     f"*{results_name} total count:* {counts}. See expanded results <{snowflake_link}|*here*>.\n"
                     f"\n```Below are the top 10 organisations:\n\n"
@@ -66,7 +66,7 @@ def execute_queries_and_notify(**context):
             where (p.id is null or (p.id is not null and u.user_id is null)) and e.gp_contract_id is not null
                     and g2n.data['Net Pay'] is not null
             )
-            select name, count(1) cnts
+            select coalesce(name, 'TOTAL_ROWS') as name, count(1) cnts
             from g2n_with_no_user
             GROUP BY CUBE (name)
             ORDER BY 2 desc
@@ -76,8 +76,20 @@ def execute_queries_and_notify(**context):
     g2n_with_no_bank_details = """
     with g2n_with_no_bank_details
     as (
-        select
-            distinct
+    SELECT
+        contract_oid,
+        employee_number,
+        first_name,
+        last_name,
+        name,
+        legal_entity_name,
+        country_code,
+        payment_method,
+        net_pay,
+        employee_start_date,
+        cycle_date
+    FROM (
+        SELECT
             e.contract_oid,
             e.employee_number,
             emp.first_name,
@@ -86,24 +98,30 @@ def execute_queries_and_notify(**context):
             le.legal_entity_name,
             le.country_code,
             le.payment_method,
-            g2n.data['Net Pay'],
+            g2nitem.data['Net Pay'] net_pay,
             et.start_date employee_start_date,
-             pe."START" cycle
-        from raw.deel_employment.employments e
-        join raw.deel_public.g2n_report_items g2n on g2n.contract_id=e.gp_contract_id
-        join raw.deel_employment.employees emp on e.employee_id=emp.id
-        join raw.deel_employment.employment_terms et on et.employment_id=e.id and et.status = 'ACTIVE'
-        join analytics.dbt_postgres_rds.dim_legal_entity le on le.legal_entity_id=e.payroll_legal_entity_id
-        join analytics.dbt_postgres_rds.dim_organization org on le.organization_id = org.organization_id
-        left join raw.deel_payments.method pm on pm.client_ref = emp.id and pm.client_type = 'GP_V1'
-        left join raw.deel_employment.employment_payroll_events epe on epe.employment_id=e.id
-        left join raw.deel_employment.payroll_events pe on epe.payroll_event_id=pe.id
-        where 1=1
-        and pm.id is null
-        and g2n.data['Net Pay'] > 0
-        and le.payment_method = 'DEEL'
-        )
-    select name, count(1) cnts
+            pe2."START" AS cycle_date,
+            ROW_NUMBER() OVER (PARTITION BY e.contract_oid ORDER BY pe2."START" DESC) AS row_num
+        FROM
+            raw.deel_employment.employments e
+        JOIN raw.deel_public.g2n_report_items g2nitem ON g2nitem.contract_id = e.gp_contract_id
+        JOIN raw.deel_employment.employees emp ON e.employee_id = emp.id
+        JOIN raw.deel_employment.employment_terms et ON et.employment_id = e.id AND et.status = 'ACTIVE'
+        JOIN analytics.dbt_postgres_rds.dim_legal_entity le ON le.legal_entity_id = e.payroll_legal_entity_id
+        JOIN analytics.dbt_postgres_rds.dim_organization org ON le.organization_id = org.organization_id
+        LEFT JOIN raw.deel_payments.method pm ON pm.client_ref = emp.id AND pm.client_type = 'GP_V1'
+        JOIN RAW.DEEL_PUBLIC.g2n_report g2n ON g2n.id = g2nitem.g2n_report_id
+        JOIN raw.deel_employment.payroll_events pe2 ON g2n.payroll_event_external_id = pe2.id
+        WHERE
+            pm.id IS NULL
+            AND g2nitem.data['Net Pay'] > 0
+            AND le.payment_method = 'DEEL'
+            AND DATE_TRUNC('MONTH', pe2."START") = DATE_TRUNC('MONTH', CURRENT_DATE)
+    ) sub
+    WHERE
+        row_num = 1
+    )
+    select coalesce(name, 'TOTAL_ROWS') as name, count(1) cnts
     from g2n_with_no_bank_details
     GROUP BY CUBE (name)
     ORDER BY 2 desc
@@ -143,7 +161,7 @@ def execute_queries_and_notify(**context):
     and e.gp_contract_id is not null
     order by legal_entity_name
     )
-    select name, count(1) cnts
+    select coalesce(name, 'TOTAL_ROWS') as name, count(1) cnts
     from g2n_in_onboarding_status
     GROUP BY CUBE (name)
     ORDER BY 2 desc
