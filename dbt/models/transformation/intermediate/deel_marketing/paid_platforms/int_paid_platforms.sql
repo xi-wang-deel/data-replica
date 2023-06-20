@@ -79,13 +79,14 @@ final as (
         {{ dbt_utils.surrogate_key(['traffic_date',
                                     'platform_source',
                                     'platform_medium',
-                                    'campaign_name',
+                                    'campaign_join_key',
                                     'iso_country_code_2'
                                     ]
                                       ) }} as date_campaign_country_id,
         traffic_date,
         iso_country_code_2,
         campaign_name,
+        campaign_join_key,
         platform_source,
         platform_medium,
         max(campaign_id) as campaign_id,
@@ -93,7 +94,7 @@ final as (
         sum(num_impressions) as num_impressions,
         sum(cost) as cost
     from unioned
-    {{ dbt_utils.group_by(n=6) }}
+    {{ dbt_utils.group_by(n=7) }}
 )
 
 select * from final

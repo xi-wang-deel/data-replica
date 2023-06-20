@@ -12,30 +12,51 @@ models:
         - name: amplitude_id
           description: |
             {{ doc("stg_amplitude_events__amplitude_id") }}
+
         - name: device_id
           description: |
             {{ doc("stg_amplitude_events__device_id") }}
+
         - name: session_id
           description: |
             {{ doc("stg_amplitude_events__session_id") }}
+
+        - name: profile_id
+          description: |
+            {{ doc("stg_amplitude_events__profile_id") }}
+
+        - name: user_id
+          description: |
+            {{ doc("stg_amplitude_events__user_id") }}
+
+        - name: account_id
+          description: |
+            {{ doc("stg_amplitude_events__account_id") }}
+
         - name: country
           description: |
             {{ doc("stg_amplitude_events__country") }}
+
         - name: utm_source
           description: |
             {{ doc("stg_amplitude_events__utm_source") }}
+
         - name: utm_medium
           description: |
             {{ doc("stg_amplitude_events__utm_medium") }}
+
         - name: utm_campaign
           description: |
             {{ doc("stg_amplitude_events__utm_campaign") }}
+
         - name: utm_content
           description: |
             {{ doc("stg_amplitude_events__utm_content") }}
+
         - name: utm_term
           description: |
             {{ doc("stg_amplitude_events__utm_term") }}
+
         - name: event_time
           description: |
             {{ doc("stg_amplitude_events__event_time") }}

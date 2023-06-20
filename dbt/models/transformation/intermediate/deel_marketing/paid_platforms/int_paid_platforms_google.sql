@@ -20,6 +20,7 @@ final as (
         geo.iso_country_code_2,
         campaign_stats.campaign_id,
         campaign_stats.campaign_name,
+        campaign_stats.campaign_id::varchar as campaign_join_key,
         'google' as platform_source,
         'paid-search' as platform_medium,
         campaign_stats.num_clicks,

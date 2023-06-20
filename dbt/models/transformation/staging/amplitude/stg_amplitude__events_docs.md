@@ -6,6 +6,18 @@ Identifier for a user in Amplitude as we best know it. Might map to multiple dev
 Identifier for a user's device in Amplitude as we best know it. Based on cookie for web, device ID for mobile
 {% enddocs %}
 
+{% docs stg_amplitude_events__profile_id %}
+Profile ID from Deel's side, can be used to connect Amplitude sessions to Deel backend data
+{% enddocs %}
+
+{% docs stg_amplitude_events__user_id %}
+User ID from Deel's side, can be used to connect Amplitude sessions to Deel backend data
+{% enddocs %}
+
+{% docs stg_amplitude_events__account_id %}
+ID of the user's account on Deel's side, can be used to connect Amplitude sessions to Deel backend data
+{% enddocs %}
+
 {% docs stg_amplitude_events__session_id %}
 Important: contrary to the name, this is not an identifier for a session but rather the timestamp when the session 
 started. Session data is not available in Amplitude's data exports. More info here: 

@@ -15,6 +15,7 @@ paid_platform_campaigns as (
         platform_medium,
         campaign_id,
         campaign_name,
+        campaign_join_key,
         null as created_at
     from {{ ref('int_paid_platforms') }}
 ),

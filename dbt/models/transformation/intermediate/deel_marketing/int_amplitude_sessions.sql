@@ -21,6 +21,13 @@ with events as (
 with_first_utms as (
     select
         session_id,
+        device_id,
+        first_value(profile_id) over (partition by session_id, event_time::date
+                                      order by event_time) as profile_id,
+        first_value(user_id) over (partition by session_id, event_time::date
+                                      order by event_time) as user_id,
+        first_value(account_id) over (partition by session_id, event_time::date
+                                      order by event_time) as account_id,
         first_value(utm_source) over (partition by session_id, event_time::date
                                       order by event_time) as utm_source,
         first_value(utm_medium) over (partition by session_id, event_time::date
@@ -39,6 +46,10 @@ with_first_utms as (
 sessions as (
     select
         session_id,
+        device_id,
+        profile_id,
+        user_id,
+        account_id,
         utm_source,
         utm_medium,
         utm_campaign,
@@ -48,12 +59,13 @@ sessions as (
         min(event_time) as session_started_at,
         max(event_time) as session_completed_at
     from with_first_utms
-    {{ dbt_utils.group_by(n=7) }}
+    {{ dbt_utils.group_by(n=11) }}
 ),
 
 final as (
     select
         {{ dbt_utils.surrogate_key(['session_date',
+                                    'device_id',
                                     'session_id']
                                   ) }} as session_date_id,
         *
