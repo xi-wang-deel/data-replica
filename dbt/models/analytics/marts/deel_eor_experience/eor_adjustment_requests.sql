@@ -19,6 +19,16 @@ with forex as (
 
   from {{ ref('int_forex') }}
 
+),
+
+  eor_contract as (
+
+  select 
+
+    eor_contract_id,
+    currency
+
+  from {{ ref('base_eor_contracts') }}
 )
 
 select
@@ -38,9 +48,9 @@ select
     ieor.adjustment_category_id,
 
     -- Strings
+    eorc.currency as contract_currency,
     ieor.original_currency,
     ieor.original_value,
-    ieor.original_value / forex.fx_rate as original_value_usd, 
     ieor.description,
     ieor.adjuster_type,
     ieor.status,
@@ -57,6 +67,8 @@ select
 
     -- Numerics
     ieor.amount,
+    ieor.amount / forex.fx_rate as amount_usd,
+
 
     -- Booleans
     ieor.is_recurring,
@@ -71,5 +83,6 @@ select
     -- Semi-structured data
 
 from {{ ref('int_eor_adjustment_requests') }} ieor
-left join forex on forex.to_currency = ieor.original_currency
+left join eor_contract as eorc on eorc.eor_contract_id = ieor.eor_contract_id
+left join forex on forex.to_currency = eorc.currency
   and forex.conversion_date = date(ieor.created_at)
