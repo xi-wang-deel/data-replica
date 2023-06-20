@@ -152,6 +152,12 @@ explore:  deel_mobility_work_authorization_verifications {
     sql_on: ${deel_mobility_work_authorization_verifications.applicant_residence_country} = ${master_country_teams.country_code} ;;
   }
 
+  join: salesforce_model {
+    type:  left_outer
+    relationship: one_to_many
+    sql_on:  ${dim_organization.account_id} = ${salesforce_model.account_id};;
+  }
+
 }
 
 explore:  deel_mobility_visas {
@@ -207,7 +213,7 @@ explore:  deel_mobility_visa_immigration_assessments {
     view_label: "Applicant Organization"
     type: left_outer
     relationship: many_to_one
-    sql_on: ${dim_profile.last_organization_id} = ${dim_organization.id} ;;
+    sql_on: ${deel_mobility_visa_immigration_assessments.organization_id} = ${dim_organization.id} ;;
   }
 
   join: deel_mobility_via_additional_questions {
@@ -232,6 +238,12 @@ explore:  deel_mobility_visa_immigration_assessments {
     type: left_outer
     relationship: many_to_one
     sql_on: ${deel_mobility_visa_immigration_assessments.applicant_residence_country} = ${master_country_teams.country_code} ;;
+  }
+
+  join: salesforce_model {
+    type:  left_outer
+    relationship: one_to_many
+    sql_on:  ${dim_organization.account_id} = ${salesforce_model.account_id};;
   }
 }
 
@@ -349,10 +361,17 @@ explore: deel_mobility_additional_immigration_fees {
     sql_on: ${deel_mobility_additional_immigration_fees.contract_oid} = ${fact_contracts.contract_oid} ;;
   }
 
-  # join: fact_invoices {
-  #   view_label: "Fact Invoices"
-  #   type: left_outer
-  #   relationship: one_to_one
-  #   sql_on: ${deel_mobility_additional_immigration_fees.invoice_id} = ${fact_invoices.invoice_id} ;;
-  # }
+  join: fact_invoices {
+    view_label: "Fact Invoices"
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${deel_mobility_additional_immigration_fees.invoice_id} = ${fact_invoices.invoice_id} ;;
+  }
+
+  join: team {
+    from: dim_team
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_invoices.team_id} = ${team.team_id} ;;
+  }
 }
