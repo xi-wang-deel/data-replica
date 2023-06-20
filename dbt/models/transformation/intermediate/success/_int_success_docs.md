@@ -249,6 +249,10 @@ Boolean to mark whether the organization had at least 1 active wework pass at a 
 Boolean to mark whether the organization had at least 1 active hofy equipment at a given point in time.
 {% enddocs %}
 
+{% docs fact_churn_and_retention__is_org_provided %}
+Boolean to mark whether the organization had at least 1 active provided equipment at a given point in time. Non-hofy equipment given by the client externally.
+{% enddocs %}
+
 {% docs fact_churn_and_retention__is_org_nda %}
 Boolean to mark whether the organization had at least 1 active nda at a given point in time.
 {% enddocs %}
@@ -260,14 +264,6 @@ Boolean to mark whether the organization had at least 1 active dpa at a given po
 {% docs fact_churn_and_retention__is_org_shield %}
 Boolean to mark whether the organization had at least 1 active shield contract at a given point in time.
 {% enddocs %}
-
-
-
-
-
-
-
-
 
 
 

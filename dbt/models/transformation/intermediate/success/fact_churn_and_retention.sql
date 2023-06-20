@@ -49,13 +49,14 @@ wework_activity as (
 ),
 
 -- Todo: refactor
-hofy_activity as (
+equipment_activity as (
     select
         date_trunc('month', date) as activity_month,
-        organization_id
-    from {{ ref('int_hofy_activity') }}
+        hofy_organization_id,
+        provided_equipment_organization_id
+    from {{ ref('int_equipment_activity') }}
     where is_month_last_day_or_now = true
-    group by 1,2
+    group by 1,2,3
 ),
 
 nda_activity as (
@@ -141,7 +142,8 @@ final as (
         ia.organization_id is not null as is_org_integrated,
         ia.org_integration_types,
         wa.organization_id is not null as is_org_wework,
-        ha.organization_id is not null as is_org_hofy,
+        ea.provided_equipment_organization_id is not null as is_org_provided,
+        ea2.hofy_organization_id is not null as is_org_hofy,
         na.organization_id is not null as is_org_nda,
         da.organization_id is not null as is_org_dpa,
         sa.organization_id is not null as is_org_shield,
@@ -201,9 +203,12 @@ final as (
         left join wework_activity as wa
             on cc.organization_id = wa.organization_id
             and cc.analysed_month = wa.activity_month
-        left join hofy_activity as ha
-            on cc.organization_id = ha.organization_id
-            and cc.analysed_month = ha.activity_month
+        left join equipment_activity as ea
+            on cc.organization_id = ea.provided_equipment_organization_id
+            and cc.analysed_month = ea.activity_month
+        left join equipment_activity as ea2
+            on cc.organization_id = ea2.hofy_organization_id
+            and cc.analysed_month = ea2.activity_month
         left join nda_activity as na
             on cc.organization_id = na.organization_id
             and cc.analysed_month = na.activity_month

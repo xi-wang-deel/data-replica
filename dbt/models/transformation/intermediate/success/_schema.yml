@@ -338,6 +338,10 @@ models:
         description: |
           {{ doc("fact_churn_and_retention__is_org_wework") }}
 
+      - name: is_org_provided
+        description: |
+          {{ doc("fact_churn_and_retention__is_org_provided") }}
+
       - name: is_org_hofy
         description: |
           {{ doc("fact_churn_and_retention__is_org_hofy") }}

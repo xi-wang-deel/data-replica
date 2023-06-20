@@ -62,6 +62,7 @@ final as (
         c.is_org_integrated,
         c.is_org_wework,
         c.is_org_hofy,
+        c.is_org_provided,
         c.is_org_nda,
         c.is_org_dpa,
         c.is_org_shield,
