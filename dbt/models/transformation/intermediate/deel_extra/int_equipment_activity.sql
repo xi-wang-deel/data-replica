@@ -1,5 +1,12 @@
 -- int_equipment_activity.sql
 
+{{ config(
+    materialized = 'table',
+    unique_key = 'unique_key',
+    schema = 'deel_extra',
+    tags = ['hourly']
+) }}
+
 with date_base as (
 
     select
