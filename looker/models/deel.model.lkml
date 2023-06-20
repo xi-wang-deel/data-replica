@@ -1067,6 +1067,13 @@ explore: deel_service_reports {
     sql_on: ${deel_service_reports.servicereports_id} = ${fact_hourly_report.service_report_id} ;;
   }
 
+  join: fact_payment_cycle {
+    view_label: "Payment Cycle"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_hourly_report.payment_cycle_id} = ${fact_payment_cycle.payment_cycle_id} ;;
+  }
+
   join: fact_contracts {
     view_label: "Contracts"
     type: left_outer
