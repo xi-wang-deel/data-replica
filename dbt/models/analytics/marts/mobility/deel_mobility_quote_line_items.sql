@@ -11,7 +11,7 @@
 }}
 
 with final as (
-    select
+    select distinct
         qi.quote_item_id,
         qi.quote_id,
 
