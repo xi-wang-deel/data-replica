@@ -678,52 +678,69 @@ models:
                 - not_null
 
             - name: financial_account_id
-              description: unique financial account id
+              description: |
+                {{ doc("contractor_withdrawals_fintech_margin__tms_financial_account_id") }}
 
             - name: balance_at
-              description: date that treasury balances are recorded
+              description: |
+                {{ doc("treasury_fact_treasury_account_balance_diffs__balance_at") }}  
 
             - name: closing_balance_local_currency
-              description: closing balance in local currency
+              description: |
+                {{ doc("treasury_fact_treasury_account_balance_diffs__closing_balance_local_currency") }}  
 
             - name: opening_balance_local_currency
-              description: opening balance in local currency
+              description: |
+                {{ doc("treasury_fact_treasury_account_balance_diffs__opening_balance_local_currency") }}
 
             - name: close_open_diff
-              description: closing_balance_local_currency minus opening_balance_local_currency
+              description: |
+                {{ doc("treasury_fact_treasury_account_balance_diffs__close_open_diff") }}
 
             - name: incoming_amount
-              description: dollar amount of incoming transactions
+              description: |
+                {{ doc("treasury_fact_treasury_account_balance_diffs__incoming_amount") }}
 
             - name: outgoing_amount
-              description: dollar amount of outgoing transactions
+              description: |
+                {{ doc("treasury_fact_treasury_account_balance_diffs__outgoing_amount") }}
 
             - name: total_incoming_transactions
-              description: aggregated count of transactions incoming
+              description: |
+                {{ doc("treasury_fact_treasury_account_balance_diffs__total_incoming_transactions") }}
 
             - name: total_outgoing_transactions
-              description: aggregated count of transactions outgoing
+              description: |
+                {{ doc("treasury_fact_treasury_account_balance_diffs__total_outgoing_transactions") }}
 
             - name: total_transactions
-              description: on any given day, a financial_account_id may have many transactions. This is counting how many transactions the account had, and it is agg per direction (incoming or outgoing)
+              description: |
+                {{ doc("treasury_fact_treasury_account_balance_diffs__total_transactions") }}
 
             - name: total_incoming_is_reconciled
-              description: aggregated count of incoming transactions that have been reconciled
+              description: |
+                {{ doc("treasury_fact_treasury_account_balance_diffs__total_incoming_is_reconciled") }}
 
             - name: total_outgoing_is_reconciled
-              description: aggregated count of outgoing transactions that have been reconciled
+              description: |
+                {{ doc("treasury_fact_treasury_account_balance_diffs__total_outgoing_is_reconciled") }}
 
             - name: total_is_reconciled
-              description: aggregated count of both incoming and outgoing transactions that have been reconciled
+              description: |
+                {{ doc("treasury_fact_treasury_account_balance_diffs__total_is_reconciled") }}
 
-            - name: trs_lc
-              description: total amount transacted and can be incoming or outgoing. Amount in local currency (LC) or USD. This is incoming minus outgoing
+            - name: net_transactions_lc
+              description: |
+                {{ doc("treasury_fact_treasury_account_balance_diffs__net_transactions_lc") }}
 
             - name: balance_diff
-              description: open_close_diff minus the total amount transacted for the record
+              description: |
+                {{ doc("treasury_fact_treasury_account_balance_diffs__balance_diff") }}
 
             - name: tms_transactions_sum
-              description: treasury management system transaction sum
+              description: |
+                {{ doc("treasury_fact_treasury_account_balance_diffs__tms_transactions_sum") }}
 
             - name: tms_balance_diff
-              description: treasury management system balance difference
+              description: |
+                {{ doc("treasury_fact_treasury_account_balance_diffs__tms_balance_diff") }}
