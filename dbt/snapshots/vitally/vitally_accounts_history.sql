@@ -145,7 +145,7 @@ pts_contracts as ( -- pull in pts table and aggregate per org by contract type
         sum(iff(is_pts_complete = true and is_shielded = false and contract_type_group = 'milestone', 1, 0)) as pts_target_active_contracts_complete_milestone,
         sum(iff(is_pts_complete = true and is_shielded = false and contract_type_group = 'fixed', 1, 0)) as pts_target_active_contracts_complete_fixed,
         sum(iff(is_pts_complete = true and is_shielded = false and contract_type_group not in ('fixed', 'milestone', 'payg', 'eor'), 1, 0)) as pts_target_active_contracts_complete_other
-    from {{ ref('int_pts_contracts') }}
+    from {{ ref('pts_contracts') }}
     group by 1, 2
 ),
 

@@ -34,10 +34,6 @@ models:
         description: |
           {{ doc("int_pts_contracts__contract_type") }}
 
-      - name: contract_type_group
-        description: |
-          {{ doc("contract_type_group") }}
-
       - name: eors_first_pay_cycle
         description: |
           {{ doc("stg_vitally_deel_accounts__eors_first_pay_cycle") }}
@@ -57,10 +53,6 @@ models:
       - name: pts_target_active_contracts
         description: |
           {{ doc("stg_vitally_deel_accounts__pts_target_active_contracts") }}
-
-      - name: is_shielded
-        description: |
-          {{ doc("int_pts_contracts__is_shielded") }}
 
       - name: is_active_on_target_date
         description: |
