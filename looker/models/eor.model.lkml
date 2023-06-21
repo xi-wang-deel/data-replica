@@ -455,6 +455,13 @@ explore: eor_contracts {
     sql_on: ${eor_contracts_base.eor_contract_id} = ${employee_tax_documents.eor_contract_id} ;;
     relationship: one_to_many
   }
+  join: eor_tax_reduction {
+    from: eor_tax_reduction
+    view_label: "EOR tax reduction"
+    type: left_outer
+    sql_on: ${eor_contracts_base.eor_contract_id} = ${eor_tax_reduction.eor_contract_id} ;;
+    relationship: one_to_many
+  }
 
 }
 

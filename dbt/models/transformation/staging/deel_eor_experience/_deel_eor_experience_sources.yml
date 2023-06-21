@@ -13,3 +13,4 @@ sources:
       - name: termination_statuses
       - name: termination_transition_logs
       - name: termination_flow_status
+      - name: taxreduction
