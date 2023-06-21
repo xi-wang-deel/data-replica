@@ -42,6 +42,8 @@ view: fact_jira_slas {
       timeframes: [
         raw,
         time,
+        hour,
+        hour_of_day,
         date,
         week,
         month,
@@ -170,6 +172,31 @@ view: fact_jira_slas {
   set: sla_detail {
     fields: [fact_jira_issues.jira_issue_link, fact_jira_issues.OPS_SD_SubCategory, fact_jira_issues.issue_type, fact_jira_issues.team_handling, fact_jira_issues.assignee, sla_name, sla_start_time_time, sla_stop_time_time, elapsed_time_business_hs_open  ]
   }
+
+##############Dynamic Fields ####################
+
+  parameter: timeframe_picker {
+    label: "Date Aggregation"
+    type: string
+    allowed_value: { value: "Date" }
+    allowed_value: { value: "Week" }
+    allowed_value: { value: "Month" }
+    allowed_value: { value: "Quarter"}
+    default_value: "Date"
+  }
+
+
+  dimension: dynamic_timeframe_breached {
+    type: string
+    sql:
+    CASE
+    WHEN {% parameter timeframe_picker %} = 'Date' THEN ${sla_breached_at_date}
+    WHEN {% parameter timeframe_picker %} = 'Week' THEN ${sla_breached_at_week}
+    WHEN {% parameter timeframe_picker %} = 'Month' THEN ${sla_breached_at_month}
+    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN ${sla_breached_at_quarter}
+    END ;;
+  }
+
 
 
 }

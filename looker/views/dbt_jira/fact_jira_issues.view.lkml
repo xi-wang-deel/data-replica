@@ -1508,7 +1508,7 @@ measure: count_qualified_leads {
       }
 
     dimension_group: pf_due_date {
-        type: time
+      type: time
         timeframes: [
           raw,
           time,
@@ -1527,7 +1527,7 @@ measure: count_qualified_leads {
       }
 
     dimension_group: pf_timestamp {
-        type: time
+      type: time
         timeframes: [
           raw,
           time,
@@ -1540,7 +1540,7 @@ measure: count_qualified_leads {
           quarter,
           year
         ]
-        label: "PF Timestamp"
+        label: "Timestamp"
         group_label: "Product Feedback"
         sql: ${TABLE}.pf_timestamp ;;
       }
