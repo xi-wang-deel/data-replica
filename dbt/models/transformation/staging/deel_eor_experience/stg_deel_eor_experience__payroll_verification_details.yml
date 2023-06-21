@@ -3,8 +3,7 @@ version: 2
 models:
   - name: stg_deel_eor_experience__payroll_verification_details
     description: |
-      Data Owner: Yujun LIU
-
+      Data Owner: Yujun Liu, Payroll Data Team
       Slack Channel ID: C05BGTUMZ9Q
       
       DEV Owner: Core Payroll EMEA

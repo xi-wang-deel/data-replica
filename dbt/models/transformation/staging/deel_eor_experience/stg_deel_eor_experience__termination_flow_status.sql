@@ -1,3 +1,5 @@
+-- stg_deel_eor_experience__termination_flow_status.sql
+
 {{
   config(
     materialized = 'view',
@@ -6,13 +8,17 @@
   )
 }}
 
-select
+with final as (
+    select
+        --primary key
+        termination_status_id,
 
-    --primary key
-    termination_status_id,
+        --ids
+        termination_flow_id
 
-    --ids
-    termination_flow_id
+    from {{ source('deel_eor_experience', 'termination_flow_status') }}
+    where _fivetran_deleted = false
+)
 
-from {{ source('deel_eor_experience', 'termination_flow_status') }}
-where _fivetran_deleted = false
+select *
+from final

@@ -4,7 +4,6 @@ models:
   - name: stg_deel_eor_experience__one_off_payments
     description: |
       Data Owner: Yujun LIU, Payroll Analytics
-
       Slack Channel ID: C05BGTUMZ9Q
 
       DEV Owner: On-Demand Payroll
