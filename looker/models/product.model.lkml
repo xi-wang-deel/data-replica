@@ -666,6 +666,10 @@ explore: fact_background_checks {
   }
 }
 
+explore: dim_background_check_retention {
+label: "Background Checks Retention"
+}
+
 explore : fact_integration_survey_answers {
 label: "SuperCharge - Integration survey"
    join: dim_integration_survey_answer_items {
