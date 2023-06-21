@@ -17,6 +17,9 @@ explore: zd_chatloads_per_active {}
 explore: help_support_fast_lane {}
 explore: zendesk_issue_reporting {}
 explore: chatbot_deflection {}
+explore: zendesk_support_deel__country_tickets {
+  label: "Benefits Chatload by Month and Country"
+}
 
 
 include: "../views/dbt_zendesk/ticket_comment_response_times.explore"
