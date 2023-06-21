@@ -129,43 +129,48 @@ def execute_queries_and_notify(**context):
     """
 
     g2n_in_onboarding_status = """
-    with g2n_in_onboarding_status
+     with g2n_in_onboarding_status
     as (
-    select
-        e.contract_oid,
-        e.employee_number,
-        e.email as work_email,
-        emp.first_name,
-        emp.last_name,
-        org.name,
-        le.legal_entity_name,
-        le.country_code,
-        pe."START",
-        pe."END" ,
-        g2n.payroll_event_external_id,
-        g2n.id,
-        pe2."START" g2n_event_start,
-        pe2."END" g2n_event_end
-    from raw.deel_employment.employments e
-    join RAW.DEEL_PUBLIC.contract c on e.gp_contract_id=c.id
-    join raw.deel_employment.employees emp on e.employee_id=emp.id
-    join analytics.dbt_postgres_rds.dim_legal_entity le on le.legal_entity_id = e.payroll_legal_entity_id
-    join raw.deel_public.g2n_report_items g2nitem on g2nitem.contract_id=e.gp_contract_id
-    join RAW.DEEL_PUBLIC.g2n_report g2n on g2n.id=g2nitem.g2n_report_id
-    join raw.deel_employment.payroll_events pe2 on g2n.payroll_event_external_id=pe2.id
-    join analytics.dbt_postgres_rds.dim_organization org on le.organization_id = org.organization_id
-    left join raw.deel_employment.employment_payroll_events epe on epe.employment_id=e.id
-    left join raw.deel_employment.payroll_events pe on epe.payroll_event_id=pe.id
-    where 1=1
-    and c.status = 'onboarding'
-    and e.gp_contract_id is not null
-    order by legal_entity_name
-    )
-    select coalesce(name, 'TOTAL_ROWS') as name, count(1) cnts
-    from g2n_in_onboarding_status
-    GROUP BY CUBE (name)
-    ORDER BY 2 desc
-    limit 11
+        SELECT *
+        FROM (
+            SELECT
+                e.contract_oid,
+                e.employee_number,
+                e.email AS work_email,
+                emp.first_name,
+                emp.last_name,
+                org.name,
+                le.legal_entity_name,
+                le.country_code,
+                pe."START",
+                pe."END" ,
+                g2n.payroll_event_external_id,
+                g2n.id,
+                et.start_date AS employee_start_date,
+                pe2."START" AS g2n_event_start,
+                pe2."END" AS g2n_event_end,
+                ROW_NUMBER() OVER (PARTITION BY e.contract_oid ORDER BY pe."START" DESC) AS row_num
+            FROM raw.deel_employment.employments e
+            JOIN RAW.DEEL_PUBLIC.contract c ON e.gp_contract_id = c.id
+            JOIN raw.deel_employment.employees emp ON e.employee_id = emp.id
+            JOIN raw.deel_employment.employment_terms et ON et.employment_id = e.id AND et.status = 'ACTIVE'
+            JOIN analytics.dbt_postgres_rds.dim_legal_entity le ON le.legal_entity_id = e.payroll_legal_entity_id
+            JOIN raw.deel_public.g2n_report_items g2nitem ON g2nitem.contract_id = e.gp_contract_id
+            JOIN RAW.DEEL_PUBLIC.g2n_report g2n ON g2n.id = g2nitem.g2n_report_id
+            JOIN raw.deel_employment.payroll_events pe2 ON g2n.payroll_event_external_id = pe2.id
+            JOIN analytics.dbt_postgres_rds.dim_organization org ON le.organization_id = org.organization_id
+            LEFT JOIN raw.deel_employment.employment_payroll_events epe ON epe.employment_id = e.id
+            LEFT JOIN raw.deel_employment.payroll_events pe ON epe.payroll_event_id = pe.id
+            WHERE c.status = 'onboarding'
+                AND e.gp_contract_id IS NOT NULL
+        ) sub
+        WHERE row_num = 1
+     )
+     select coalesce(name, 'TOTAL_ROWS') as name, count(1) cnts
+        from g2n_in_onboarding_status
+        GROUP BY CUBE (name)
+        ORDER BY 2 desc
+        limit 11
     """
 
     with snowflake_connection() as conn:
@@ -193,7 +198,7 @@ def execute_queries_and_notify(**context):
     process_results(
         g2n_in_onboarding_status_res,
         "People on G2N in Status Onboarding",
-        "https://app.snowflake.com/eu-west-1/dd28057/w2cuHmt8lzll#query",
+        "https://app.snowflake.com/eu-west-1/dd28057/w42Phli07g26#query",
         context,
     )
 
