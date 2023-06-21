@@ -1,5 +1,5 @@
 view: contractor_withdrawals_fintech_margin {
-  sql_table_name: "DBT_BUSINESS_CONTROL"."CONTRACTOR_WITHDRAWALS_FINTECH_MARGIN"
+  sql_table_name: "DBT_FINANCE"."CONTRACTOR_WITHDRAWALS_FINTECH_MARGIN"
     ;;
 
 
