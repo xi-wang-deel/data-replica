@@ -23,7 +23,7 @@ join: dim_country {
 
   join: marketing_campaigns {
     relationship: many_to_one
-    sql_on: ${attribution.utm_campaign} = ${marketing_campaigns.campaign_name};;
+    sql_on: ${attribution.utm_campaign} = ${marketing_campaigns.campaign_join_key};;
   }
 }
 
@@ -39,7 +39,7 @@ explore: paid_marketing_performance {
     relationship: many_to_one
     sql_on: ${paid_marketing_performance.utm_medium} = ${marketing_campaigns.utm_medium}
           AND ${paid_marketing_performance.utm_source} = ${marketing_campaigns.utm_source}
-          AND ${paid_marketing_performance.campaign_name} = ${marketing_campaigns.campaign_name};;
+          AND ${paid_marketing_performance.campaign_name} = ${marketing_campaigns.campaign_join_key};;
   }
 }
 

@@ -17,11 +17,19 @@ view: paid_marketing_performance {
   }
 
   dimension: utm_medium {
+    group_label: "UTM Parameters"
     type: string
     sql: ${TABLE}."UTM_MEDIUM" ;;
   }
 
+  dimension: utm_medium_source {
+    group_label: "UTM Parameters"
+    type: string
+    sql: CONCAT(${TABLE}."UTM_MEDIUM", ' / ', ${TABLE}."UTM_SOURCE") ;;
+  }
+
   dimension: utm_source {
+    group_label: "UTM Parameters"
     type: string
     sql: ${TABLE}."UTM_SOURCE" ;;
   }
@@ -47,7 +55,7 @@ view: paid_marketing_performance {
   #####################################
 
   parameter: metric_aggregation_level {
-    group_label: "Parameters & Dynamic Dimensions"
+    group_label: "Parameter"
     description: "Selection of aggregation level between full month and month to date"
     type: unquoted
     allowed_value: {label: "Full Month" value: "TotalMonth"}
@@ -55,26 +63,44 @@ view: paid_marketing_performance {
   }
 
   parameter: period_component {
-    group_label: "Parameters & Dynamic Dimensions"
+    group_label: "Parameter"
     description: "Selection of granularity of date from day to quarter"
     type: string
     allowed_value: {label: "Day" value: "Day"}
     allowed_value: {label: "Week" value: "Week"}
     allowed_value: {label: "Month" value: "Month"}
     allowed_value: {label: "Quarter" value: "Quarter"}
-    allowed_value: {label: "Year" value: "Year"}
+  }
+
+  parameter: utm_component {
+    group_label: "Parameter"
+    description: "Selection of granularity of utm parameters"
+    type: string
+    allowed_value: {label: "Medium" value: "medium"}
+    allowed_value: {label: "Medium & Source" value: "medium-source"}
+    allowed_value: {label: "Source" value: "source"}
   }
 
   dimension: d_traffic_date {
-    group_label: "Parameters & Dynamic Dimensions"
+    group_label: "Dynamic Dimension"
     description: "Dynamic traffic date. It will be updated with Period Component parameter."
     sql:
       case
-        when {% parameter period_component %} = 'Day' then  ${traffic_date}
-        when {% parameter period_component %} = 'Week' then  ${traffic_week}
+        when {% parameter period_component %} = 'Day' then ${traffic_date}
+        when {% parameter period_component %} = 'Week' then ${traffic_week}
         when {% parameter period_component %} = 'Month' then ${traffic_month}
         when {% parameter period_component %} = 'Quarter' then ${traffic_quarter}
-        when {% parameter period_component %} = 'Year' then ${traffic_year}
+      end ;;
+  }
+
+  dimension: d_utm_medium_source {
+    group_label: "Dynamic Dimension"
+    description: "Dynamic UTM grouping. It will be updated with UTM Component parameter."
+    sql:
+      case
+        when {% parameter utm_component %} = 'medium' then ${utm_medium}
+        when {% parameter utm_component %} = 'medium-source' then ${utm_medium_source}
+        when {% parameter utm_component %} = 'source' then ${utm_source}
       end ;;
   }
 

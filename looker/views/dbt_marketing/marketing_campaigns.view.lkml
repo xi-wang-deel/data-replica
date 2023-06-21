@@ -37,6 +37,12 @@ view: marketing_campaigns {
     sql: ${TABLE}."CAMPAIGN_NAME" ;;
   }
 
+  dimension: campaign_join_key {
+    hidden: yes
+    type: string
+    sql: ${TABLE}."CAMPAIGN_JOIN_KEY" ;;
+  }
+
   dimension: campaign_type {
     type: string
     sql: ${TABLE}."CAMPAIGN_TYPE" ;;
