@@ -1,10 +1,13 @@
+-- contractor_withdrawals_fintech_margin.sql
+
 {{
   config(
     materialized = 'table',
-    database = env_var ('SNOWFLAKE_ANALYTICS_DB'),
-    schema = 'business_control',
-    tags = ['hourly', 'business_control'],
-) }}
+    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
+    schema = 'finance',
+    tags = ['hourly']
+  )
+}}
 
 with withdrawals_revenues as (
     select
