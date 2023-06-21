@@ -442,6 +442,21 @@ view: tickets_field_history {
     sql: ${TABLE}.days_since_created  ;;
   }
 
+  dimension: incremental_count_assignees {
+    type: number
+    sql: ${TABLE}.incremental_count_assignees  ;;
+  }
+
+  dimension: incremental_count_cx_assignees {
+    type: number
+    sql: ${TABLE}.incremental_count_cx_assignees  ;;
+  }
+
+  dimension: incremental_count_distinct_cx_assignees {
+    type: number
+    sql: ${TABLE}.incremental_count_distinct_cx_assignees  ;;
+  }
+
   ########### MEASURES #################
   ######################################
 

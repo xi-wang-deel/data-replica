@@ -132,6 +132,16 @@ count_reopens as (
     having times_reopened > 0
 ),
 
+count_l2_escalated_tickets as (
+    select
+        ticket_id,
+        count(*) as times_l2_escalated
+    from zd_tickets_field_history
+    where field_name in ('Payroll Escalated ticket', 'Ex escalated ticket')
+    group by 1
+    having times_l2_escalated > 0
+),
+
 count_comments as (
     select
         ticket_id,
@@ -264,6 +274,7 @@ select
     tr.times_reopened,
     tc.number_of_comments,
     tc.number_of_ex_comments,
+    l2e.times_l2_escalated,
     ame.count_agent_work_time,
     ame.count_requester_wait_time,
     ame.count_first_reply_time,
@@ -505,4 +516,6 @@ left join count_reopens as tr
     on tr.ticket_id = t.ticket_id
 left join count_comments as tc
     on tc.ticket_id = t.ticket_id
+left join count_l2_escalated_tickets as l2e
+    on l2e.ticket_id = t.ticket_id
 

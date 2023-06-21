@@ -1654,8 +1654,29 @@ measure: count_qualified_leads {
         sql: ${TABLE}.opsf_nps_user_comment ;;
       }
 
+#####################################
+#  Payroll Service Desk DIMENSIONS  #
+#####################################
+    dimension: psd_payroll_root_cause {
+        type: string
+        label: "Payroll Root Cause"
+        group_label: "Payroll Service Desk"
+        sql: ${TABLE}.psd_payroll_root_cause ;;
+      }
 
+    dimension: psd_initial_ticket_quality {
+        type: string
+        label: "Initial Ticket Quality"
+        group_label: "Payroll Service Desk"
+        sql: ${TABLE}.psd_initial_ticket_quality ;;
+    }
 
+    dimension: psd_quality_label_reason {
+        type: string
+        label: "Quality label reason"
+        group_label: "Payroll Service Desk"
+        sql: ${TABLE}.psd_quality_label_reason ;;
+    }
 #######################
 #  CUSTOM DIMENSIONS  #
 #######################

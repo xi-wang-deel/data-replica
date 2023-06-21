@@ -1093,6 +1093,11 @@ view: tickets{
     sql: ${TABLE}.times_reopened ;;
   }
 
+  dimension: times_l2_escalated {
+    type: number
+    sql: ${TABLE}.times_l2_escalated ;;
+  }
+
   measure: median_times_reopened {
     type: number
     sql: median(${times_reopened}) ;;
