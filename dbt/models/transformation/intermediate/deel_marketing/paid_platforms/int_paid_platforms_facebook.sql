@@ -38,6 +38,7 @@ final as (
     from campaign_stats
     left join current_names
         on campaign_stats.campaign_name = current_names.campaign_name
+    where campaign_stats.traffic_date is not null
 )
 
 select * from final

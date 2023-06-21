@@ -2,8 +2,7 @@
 
 {{ config(
     materialized = 'view',
-    schema = 'paid_platforms_deel',
-    tags = ['salesforce']
+    schema = 'paid_platforms_deel'
   )
 }}
 

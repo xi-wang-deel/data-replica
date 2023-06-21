@@ -34,6 +34,11 @@ aggregated as (
         attribution
         left join dim_country
             on attribution.prospect_country_name = dim_country.name
+    where attribution.utm_medium in ('display', 'native-ads', 'paid-company-listing', 'paid-content-syndication',
+                                     'paid-listicle', 'paid-search', 'paid-social', 'paid-video',
+                                     'sponsored-newsletter', 'article')
+        and attribution.utm_source in ('bing', 'blind-ads', 'capterra', 'facebook', 'instagram', 'linkedin', 'google',
+                                       'peoplemanagingpeople', 'quora', 'tiktok', 'twitter')
     {{ dbt_utils.group_by(n=5) }}
 ),
 

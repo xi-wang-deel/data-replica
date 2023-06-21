@@ -14,10 +14,6 @@ bench as (
     select * from {{ ref('int_paid_platforms_bench') }}
 ),
 
-blind as (
-    select * from {{ ref('int_paid_platforms_blind') }}
-),
-
 capterra as (
     select * from {{ ref('int_paid_platforms_capterra') }}
 ),
@@ -46,16 +42,10 @@ tiktok as (
     select * from {{ ref('int_paid_platforms_tiktok') }}
 ),
 
-twitter as (
-    select * from {{ ref('int_paid_platforms_twitter') }}
-),
-
 unioned as (
     select * from bing
     union
     select * from bench
-    union
-    select * from blind
     union
     select * from capterra
     union
@@ -70,8 +60,6 @@ unioned as (
     select * from quora
     union
     select * from tiktok
-    union
-    select * from twitter
 ),
 
 final as (

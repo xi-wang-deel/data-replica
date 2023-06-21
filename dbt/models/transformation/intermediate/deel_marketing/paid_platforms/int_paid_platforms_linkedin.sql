@@ -23,6 +23,7 @@ final as (
         num_impressions,
         cost
     from campaign_stats
+    where traffic_date is not null
 )
 
 select * from final
