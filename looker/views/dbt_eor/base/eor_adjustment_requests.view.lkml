@@ -231,6 +231,53 @@ view: eor_adjustment_requests {
     sql: concat('https://admin.deel.network/dashboards/payroll_documents/expenses/', ${adjustment_request_id}) ;;
   }
 
+  dimension_group: from_client_approved_to_verified {
+    group_label: "Processing times"
+    type: duration
+    intervals: [minute, hour]
+    sql_start: ${reviewed_time} ;;
+    sql_end: ${verified_time} ;;
+    description: "Duration from client approved an adjustment to adjustment verified by backoffice team."
+    drill_fields: [request_details*, expense_request_details*]
+  }
+
+  dimension: is_backoffice_processing_time_sla_breached {
+    type: string
+    label: "Is backoffice processing SLA breached (48h)"
+    sql: case
+            when ${hours_from_client_approved_to_verified} >= 48 then true
+            when ${hours_from_client_approved_to_verified} < 48 then false
+          end ;;
+  }
+
+  measure: avg_minutes_from_client_approved_to_verified {
+    group_label: "Processing times"
+    type: average
+    sql: ${minutes_from_client_approved_to_verified} ;;
+    description: "AVG Duration in minutes from client approved an adjustment to adjustment verified by backoffice team."
+  }
+
+  measure: avg_hours_from_client_approved_to_verified {
+    group_label: "Processing times"
+    type: average
+    sql: ${hours_from_client_approved_to_verified} ;;
+    description: "AVG Duration in hours from client approved an adjustment to adjustment verified by backoffice team."
+  }
+
+  measure: count_processing_sla_breached {
+    label: "Count backoffice processing SLA breached (>48h)"
+    type: count
+    filters: [is_backoffice_processing_time_sla_breached: "true"]
+    drill_fields: [request_details*, expense_request_details*]
+  }
+
+  measure: count_processing_sla_not_breached {
+    label: "Count backoffice processing SLA not breached (<48h)"
+    type: count
+    filters: [is_backoffice_processing_time_sla_breached: "false"]
+    drill_fields: [request_details*, expense_request_details*]
+  }
+
   measure: count_requesters {
     label: "Adjustment Requesters"
     type: count_distinct
