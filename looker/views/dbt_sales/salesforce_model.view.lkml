@@ -547,6 +547,12 @@ view: salesforce_model {
     sql: ${TABLE}."PARTNER_PRIORITY" ;;
   }
 
+  dimension: true_partner_manager {
+    group_label: "Accounts"
+    type: string
+    sql: ${TABLE}."TRUE_PARTNER_MANAGER" ;;
+  }
+
   dimension: account_record_type {
     group_label: "Accounts"
     type: string
