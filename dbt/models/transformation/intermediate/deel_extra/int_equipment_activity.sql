@@ -32,7 +32,7 @@ hofy_equipments as (
         h.monthly_invoicing_start_date,
         t.organization_id as hofy_organization_id
     from {{ ref('stg_deel_public__hofy_equipment') }} as h
-        left join {{ ref('stg_public__contract') }} as c
+        left join {{ ref('stg_deel_public__contract') }} as c
             on h.contract_id = c.contract_id
         left join {{ ref('base_team') }} as t
             on c.team_id = t.team_id
@@ -50,7 +50,7 @@ provided_equipments as (
         p.created_at as provided_equipment_created_at,
         t.organization_id as provided_equipment_organization_id
     from {{ ref('stg_deel_public__equipment_contracts') }} as p
-        left join {{ ref('stg_public__contract') }} as c
+        left join {{ ref('stg_deel_public__contract') }} as c
             on p.contract_id = c.contract_id
         left join {{ ref('base_team') }} as t
             on c.team_id = t.team_id

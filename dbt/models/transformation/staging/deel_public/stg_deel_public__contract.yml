@@ -1,0 +1,19 @@
+version: 2
+
+models:
+  - name: stg_deel_public__contract
+    description: |
+      Data Owner: Isin Pesch, Contractor Data Team
+      
+      Slack Channel ID: C05BA8N8F70
+
+      DEV Owner: 
+
+      This model is for storing the deel_public.contract source.
+
+    columns:
+      - name: contract_id
+        description: 'Contract ID from Deel Platform.'
+        tests:
+          - unique
+          - not_null

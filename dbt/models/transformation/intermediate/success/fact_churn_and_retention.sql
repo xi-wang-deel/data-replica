@@ -15,7 +15,7 @@ with churn_and_retention as (
 
 contracts as (
     select *
-    from {{ ref('stg_public__contract') }}
+    from {{ ref('stg_deel_public__contract') }}
 ),
 
 vitally_churn_reasons as (

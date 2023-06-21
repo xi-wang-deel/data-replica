@@ -52,7 +52,7 @@ contract as (
     select
         contract_oid,
         contract_id
-    from {{ ref('stg_public__contract') }}
+    from {{ ref('stg_deel_public__contract') }}
 ),
 
 final as (

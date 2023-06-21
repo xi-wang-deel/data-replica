@@ -20,7 +20,7 @@ profile as (
 
 contract as (
     select *
-    from {{ ref('stg_public__contract') }}
+    from {{ ref('stg_deel_public__contract') }}
 ),
 
 eor_contract as (

@@ -16,7 +16,7 @@ with contracts as (
             when scs.contract_id is not null then 'shield'
         end as deposit_type
 
-    from {{ ref('stg_public__contract') }} fc
+    from {{ ref('stg_deel_public__contract') }} fc
     left join {{ ref('base_eor_contracts') }} eor
         on fc.contract_id = eor.contract_id
     left join {{ ref('stg_deel_public__shield_contracts') }} scs
@@ -166,7 +166,7 @@ shield_deposits as (
     from {{ ref('base_invoices') }} as child_invoices
     join {{ ref('base_invoices') }} as parent_invoices on child_invoices.parent_invoice_id = parent_invoices.invoice_id
     left join {{ ref('base_invoices') }} as shield_msa_invoices on parent_invoices.shield_msa_invoice_id = shield_msa_invoices.invoice_id
-    left join {{ ref('stg_public__contract') }} as fact_contracts on child_invoices.contract_id = fact_contracts.contract_id
+    left join {{ ref('stg_deel_public__contract') }} as fact_contracts on child_invoices.contract_id = fact_contracts.contract_id
     left join {{ ref('stg_deel_public__shield_deposit_refunds') }} as shield_deposit_refunds on fact_contracts.contract_id = shield_deposit_refunds.contract_id
 
     where child_invoices.type = 'SHIELD_DEPOSIT'
@@ -195,7 +195,7 @@ shield_deposit_refunds as (
     from {{ ref('base_invoices') }} as child_invoices
     join {{ ref('base_invoices') }} as parent_invoices on child_invoices.parent_invoice_id = parent_invoices.invoice_id
     left join {{ ref('base_invoices') }} as shield_msa_invoices on parent_invoices.shield_msa_invoice_id = shield_msa_invoices.invoice_id
-    left join {{ ref('stg_public__contract') }} as fact_contracts on child_invoices.contract_id = fact_contracts.contract_id
+    left join {{ ref('stg_deel_public__contract') }} as fact_contracts on child_invoices.contract_id = fact_contracts.contract_id
     left join {{ ref('stg_deel_public__shield_deposit_refunds') }} as shield_deposit_refunds on fact_contracts.contract_id = shield_deposit_refunds.contract_id
 
     where child_invoices.type = 'SHIELD_DEPOSIT'

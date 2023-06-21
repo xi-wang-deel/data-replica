@@ -9,7 +9,7 @@ with contracts_with_last_info as (
     select
         *,
         iff(row_number() over (partition by contractor_profile_id order by created_at desc) = 1, true, false) as is_latest_contract_for_contractor
-    from {{ ref('stg_public__contract') }}
+    from {{ ref('stg_deel_public__contract') }}
     where
         {{ filter_out_test_profile_id('contractor_profile_id') }} -- TODO: this should be only in one place before/after snapshot
         and {{ filter_out_test_profile_id('client_profile_id') }} -- TODO: this should be only in one place before/after snapshot
@@ -190,7 +190,7 @@ has_benefit_flag as (
         c.contract_id,
         coalesce(b.contract_id is not null, false) as has_benefits
     from
-        {{ ref('stg_public__contract') }} as c
+        {{ ref('stg_deel_public__contract') }} as c
         left join {{ ref('base_eor_healthcare_events') }} as b
             on b.contract_id = c.contract_id
 ),
@@ -200,7 +200,7 @@ was_mass_upload_contract_flag as (
         c.contract_id,
         coalesce(mu.contract_id is not null, false) as was_in_mass_upload
     from
-        {{ ref('stg_public__contract') }} as c
+        {{ ref('stg_deel_public__contract') }} as c
         left join {{ ref('stg_deel_public__spreadsheet_import_jobs') }} as mu
             on mu.contract_id = c.contract_id
 ),
@@ -210,7 +210,7 @@ has_background_check as (
         c.contract_oid,
         coalesce(bc.contract_oid is not null, false) as has_background_check
     from
-        {{ ref('stg_public__contract') }} as c
+        {{ ref('stg_deel_public__contract') }} as c
         left join {{ ref('stg_deel_public__background_checks') }} as bc
             on bc.contract_oid = c.contract_oid
 )

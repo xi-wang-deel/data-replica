@@ -38,7 +38,7 @@ start_end_dates as (
         contract_id,
         greatest(contractor_signed_at, client_signed_at) as activated_at,
         completed_at as ended_at
-    from {{ ref('stg_public__contract') }}
+    from {{ ref('stg_deel_public__contract') }}
 ),
 
 final as (
@@ -71,4 +71,3 @@ final as (
 
 select *
 from final
-

@@ -39,7 +39,7 @@ orgs as (
     select
         c.contract_id,
         bt.organization_id
-    from {{ ref('stg_public__contract') }} as c
+    from {{ ref('stg_deel_public__contract') }} as c
         left join {{ ref('base_team') }} as bt
             on c.team_id = bt.team_id
 

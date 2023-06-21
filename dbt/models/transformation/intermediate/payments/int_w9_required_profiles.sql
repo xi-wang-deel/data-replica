@@ -17,7 +17,7 @@ contracts as (
         contract_id,
         contractor_profile_id,
         client_legal_entity_id
-    from {{ ref('stg_public__contract') }}
+    from {{ ref('stg_deel_public__contract') }}
 ),
 
 paid_invoices as (
