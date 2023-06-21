@@ -1,5 +1,5 @@
-view: clustering {
-  sql_table_name: dbt_machine_learning.zd_clustering ;;
+view: rca_groups {
+  sql_table_name: dbt_machine_learning.zd_rca_groups ;;
 
   # This is a WIP to try and cluster tickets within a root cause to detect exactly the problem.
 
@@ -10,20 +10,26 @@ view: clustering {
     description: "Ticket identifier"
   }
 
-  dimension: is_clustered {
-    type: yesno
-    sql: ${TABLE}.is_clustered ;;
-    description: "Whether the ticket is in a real cluster or in the leftovers group"
-  }
-
-  dimension: cluster_id {
+  dimension: group_id {
     type: string
-    sql: ${TABLE}.cluster_id ;;
-    description: "Cluster ID of the ticket for this period (hashed for uniqueness)"
+    sql: ${TABLE}.group_id ;;
+    description: "Group ID of the ticket for this period (hashed for uniqueness)"
     link: {
       label: "Explore cluster"
-      url: "/explore/zendesk/tickets?fields=clustering.cluster_details*&f[clustering.cluster]={{ value }}"
+      url: "/explore/zendesk/tickets?fields=rca_groups.group_details*&f[rca_groups.group_id]={{ value }}"
     }
+  }
+
+  dimension: group {
+    type: string
+    sql: ${TABLE}.group ;;
+    description: "Group number of the ticket for this period"
+  }
+
+  dimension: group_summary {
+    type: string
+    sql: ${TABLE}.group_summary ;;
+    description: "Summary of the group"
   }
 
   dimension_group: analysed_month {
@@ -38,7 +44,7 @@ view: clustering {
       year
     ]
     sql: ${TABLE}.analysed_month ;;
-    description: "Month of analysis (clusters are computed on tickets for the 90 days preceding this date)"
+    description: "Month of analysis (clusters are computed on tickets for the 60 days preceding this date)"
   }
 
   dimension_group: saved {
@@ -62,8 +68,8 @@ view: clustering {
   }
 
   # Explore cluster's tickets (temp)
-  set: cluster_details {
+  set: group_details {
     fields: [tickets.id, tickets.last_chat_load_root_cause,
-             is_clustered, cluster_id, keywords.problem_statement]
+             group, group_summary, keywords.problem_statement]
   }
 }

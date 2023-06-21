@@ -252,20 +252,12 @@ explore: tickets {
     relationship: one_to_one
   }
 
-  join: clustering {
-    from: clustering
+  join: rca_groups {
+    from: rca_groups
     view_label: "Clustering for Auto RCA"
     type: left_outer
-    sql_on: ${clustering.ticket_id} = ${tickets.id} ;;
+    sql_on: ${rca_groups.ticket_id} = ${tickets.id} ;;
     relationship: one_to_one
-  }
-
-  join: clustering_representative_words {
-    from: clustering_representative_words
-    view_label: "Clustering Representative Words"
-    type: left_outer
-    sql_on: ${clustering.cluster_id} = ${clustering_representative_words.cluster_id} ;;
-    relationship: many_to_one
   }
 
   # join: eor_employee_onboarding_flows {
