@@ -1,14 +1,14 @@
 version: 2
 
-sources:
-  - name: treasury
-    description: |
-      Owner: Javier Gamboa
-      Tables containing all the Treasury Management System (TMS) transactions, accounts, reconciliations & Aggregations for Finance Team.
 
 models:
     - name: dim_treasury_account
-      description: "TMS financial accounts"
+      description: |
+        Data Owner: Aaron Hockey, Connectivity & Fintech Team
+        Slack Channel ID: C05BE04PLTF
+              
+        Description: TMS financial accounts
+
       columns:
         - name: financial_account_id
           description: Unique identifier of each TMS financial account
@@ -78,7 +78,12 @@ models:
           description: Timestamp with the account opening date
 
     - name: dim_treasury_deel_entity
-      description: "TMS Legal Entities"
+      description: |
+        Data Owner: Aaron Hockey, Connectivity & Fintech Team
+        Slack Channel ID: C05BE04PLTF
+      
+        Description: TMS Legal Entities
+
       columns:
         - name: treasury_legal_entity_id
           description: Unique identifier for the LE
@@ -120,7 +125,12 @@ models:
           description: Shows the LE State
 
     - name: dim_treasury_external_financial_account
-      description: "TMS External Financial Account Details"
+      description: |
+        Data Owner: Aaron Hockey, Connectivity & Fintech Team
+        Slack Channel ID: C05BE04PLTF
+      
+        Description: TMS External Financial Account Details
+
       columns:
         - name: external_financial_account_id
           description: Unique identifier for the Financial Account
@@ -153,7 +163,12 @@ models:
           description: Timestamp for financial account last update
 
     - name: dim_treasury_financial_institution
-      description: "TMS Financial Institution Details"
+      description: |
+        Data Owner: Aaron Hockey, Connectivity & Fintech Team
+        Slack Channel ID: C05BE04PLTF
+      
+        Description: TMS Financial Institution Details
+
       columns:
         - name: financial_institution_id
           description: Unique identifier for the Financial Institution
@@ -212,7 +227,12 @@ models:
           description: Shows the Financial Institution state
 
     - name: fact_client_liabilities
-      description: "Calculates the Client Liabilites Aggregation to show later the FX Exposure"
+      description: |
+        Data Owner: Aaron Hockey, Connectivity & Fintech Team
+        Slack Channel ID: C05BE04PLTF
+      
+        Description: Calculates the Client Liabilities Aggregation to show later the FX Exposure
+
       columns:
         - name: currency
           description: Shows the currency for each aggregated liability (PK)
@@ -224,7 +244,11 @@ models:
           description: Shows the amount for each aggregated liability
 
     - name: fact_contractor_liabilities
-      description: "Calculates the Contractor Liabilites Aggregation to show later the FX Exposure"
+      description: |
+        Data Owner: Aaron Hockey, Connectivity & Fintech Team
+        Slack Channel ID: C05BE04PLTF
+      
+        Description: Calculates the Contractor Liabilities Aggregation to show later the FX Exposure
       columns:
         - name: currency
           description: Shows the currency for each aggregated liability (PK)
@@ -237,8 +261,11 @@ models:
 
     - name: fact_fx_exposure
       description: |
-        .Calculation to see the current FX Exposure in each currency.
-        Table links many-to-many days and currencies and therefore has no primary key.
+        Data Owner: Aaron Hockey, Connectivity & Fintech Team
+        Slack Channel ID: C05BE04PLTF
+        
+        Description: Calculation to see the current FX Exposure in each currency. Table links many-to-many days and currencies and therefore has no primary key.
+
       columns:
         - name: currency
           description: Shows the currency for each aggregated liability
@@ -254,8 +281,11 @@ models:
 
     - name: fact_last_treasury_balance_per_day
       description:  |
-        Table to see the historical balance per account on every calendar day.
-        Table links many-to-many days and balances and therefore has no primary key.
+        Data Owner: Aaron Hockey, Connectivity & Fintech Team
+        Slack Channel ID: C05BE04PLTF
+        
+        Description: Table to see the historical balance per account on every calendar day. Table links many-to-many days and balances and therefore has no primary key.
+
       columns:
         - name: date
           description: Every calendar day to show the historical balance per day
@@ -316,7 +346,12 @@ models:
                 values: [ 'First', 'Last', 'null' ]
 
     - name: fact_reconciliation_transaction_tags
-      description: "Table with tag associated to each TMS reconciliation transaction"
+      description: | 
+        Data Owner: Aaron Hockey, Connectivity & Fintech Team
+        Slack Channel ID: C05BE04PLTF
+        
+        Description: Table with tag associated to each TMS reconciliation transaction
+
       columns:
         - name: reconciliation_transaction_tag_id
           description: PK
@@ -331,7 +366,12 @@ models:
           description: Shows the reconciliation id
 
     - name: fact_treasury_balances
-      description: "Table with balances created in TMS"
+      description: | 
+        Data Owner: Aaron Hockey, Connectivity & Fintech Team
+        Slack Channel ID: C05BE04PLTF
+        
+        Description: Table with balances created in TMS
+
       columns:
         - name: balance_id
           description: Unique identifier of each TMS balance
@@ -370,7 +410,12 @@ models:
           description: Shows the historical balance in USD for that account
 
     - name: fact_treasury_reconciliations
-      description: "Table with each reconciliation for the financial transactions in TMS"
+      description: | 
+        Data Owner: Aaron Hockey, Connectivity & Fintech Team
+        Slack Channel ID: C05BE04PLTF
+        
+        Description: Table with each reconciliation for the financial transactions in TMS
+
       columns:
         - name: reconciliation_id
           description: PK
@@ -430,7 +475,12 @@ models:
           description: Timestamp for financial account creation
 
     - name: fact_treasury_transactions
-      description: "Table with all TMS transactions"
+      description: | 
+        Data Owner: Aaron Hockey, Connectivity & Fintech Team
+        Slack Channel ID: C05BE04PLTF
+        
+        Description: Table with all TMS transactions
+
       columns:
         - name: financial_transaction_id
           description:  PK
@@ -505,7 +555,12 @@ models:
           description: Exchange rate of the transaction from provider
 
     - name: treasury_forecast_facts
-      description: "Table with Historical TMS Forecasts"
+      description: | 
+        Data Owner: Aaron Hockey, Connectivity & Fintech Team
+        Slack Channel ID: C05BE04PLTF
+        
+        Description: Table with Historical TMS Forecasts
+
       columns:
         - name: forecast_fact_id
           description: Unique identifier of each TMS Forecast
@@ -543,7 +598,12 @@ models:
           description: Timestamp for financial account creation
 
     - name: treasury_forecasts
-      description: "Table with TMS current Forecast"
+      description: | 
+        Data Owner: Aaron Hockey, Connectivity & Fintech Team
+        Slack Channel ID: C05BE04PLTF
+        
+        Description: Table with TMS current Forecast
+
       columns:
         - name: forecast_id
           description: Unique identifier of TMS Forecast
@@ -581,7 +641,12 @@ models:
           description: Timestamp for financial account creation
 
     - name: fact_treasury_unreconciled_transactions.sql
-      description: "Capture unreconciled transactions as a metric of operational capacity and quality"
+      description: | 
+        Data Owner: Aaron Hockey, Connectivity & Fintech Team
+        Slack Channel ID: C05BE04PLTF
+        
+        Description: Capture unreconciled transactions as a metric of operational capacity and quality
+
       columns:
         - name: reconciliation_id
           description: daily total of reconciliation ids
@@ -608,7 +673,12 @@ models:
           description: updated_at timestamp minus seven days to account for delayed transactions added
 
     - name: fact_treasury_missing_balances.sql
-      description: "Capture missing financial account balances as a metric of operational capacity and quality"
+      description: | 
+        Data Owner: Aaron Hockey, Connectivity & Fintech Team
+        Slack Channel ID: C05BE04PLTF
+        
+        Description: Capture missing financial account balances as a metric of operational capacity and quality
+
       columns:
         - name: financial_account_id
           description: Unique identifier of each TMS financial account
@@ -639,7 +709,12 @@ models:
           description: Date timestamp that is used to ensure there is a date for each financial_account_id daily regardless of presence in joining tables. Requested 7 days delayed
 
     - name: fact_deel_treasury_financial_account_balances_transactions_diffs
-      description: "Capturing financial account differences in balance transactions"
+      description: | 
+        Data Owner: Aaron Hockey, Connectivity & Fintech Team
+        Slack Channel ID: C05BE04PLTF
+        
+        Description: Capturing financial account differences in balance transactions
+
       columns:
         - name: transaction_diff_id
           description: |
@@ -669,7 +744,12 @@ models:
             {{ doc("deel_treasury__financial_account_balances_transaction_diffs__created_at") }}
 
     - name: fact_treasury_account_balance_diffs
-      description: "Capturing treasury account balance differences"
+      description: | 
+        Data Owner: Aaron Hockey, Connectivity & Fintech Team
+        Slack Channel ID: C05BE04PLTF
+        
+        Description: Capturing treasury account balance differences
+
       columns:
             - name: balance_diff_id
               description: surrogate unique key generated from financial_account_id and date

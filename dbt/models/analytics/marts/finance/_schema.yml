@@ -54,10 +54,10 @@ models:
 
   - name: fintech__margin_payin
     description: |
-      Data Owner: Aaron Hockey, Fintech Team
-      Slack Channel ID: C058D578R51
-
-      Description: a table that summarizes our Payin movements and help capture both Fintech revenue and costs from these transactions 
+        Data Owner: Aaron Hockey, Connectivity & Fintech Team
+        Slack Channel ID: C05BE04PLTF
+              
+        Description: A table that summarizes our Pay-in movements and help capture both Fintech revenue and costs from these transactions 
 
     columns:
       - name: payin_id
