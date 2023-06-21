@@ -8,6 +8,7 @@ sources:
       - name: automation_approval_results
       - name: automationrules
       - name: benefit_providers
+      - name: background_checks
       - name: client_methods
       - name: client_balance_transactions
       - name: contract
@@ -82,6 +83,7 @@ sources:
       - name: shield_approvals
       - name: shieldagreementdata
       - name: shieldagreementdatumcontractconnections
+      - name: spreadsheet_import_rows
       - name: taxforms
       - name: taxformextras
       - name: taxform1099s
@@ -119,7 +121,6 @@ sources:
       - name: referral_invitation_rewards
       - name: product_review_topics
       - name: background_check_accounts
-      - name: background_checks
       - name: wework_accesses
       - name: integration_survey_answers
       - name: integration_survey_answer_items

@@ -193,6 +193,26 @@ has_benefit_flag as (
         {{ ref('stg_public__contract') }} as c
         left join {{ ref('base_eor_healthcare_events') }} as b
             on b.contract_id = c.contract_id
+),
+
+was_mass_upload_contract_flag as (
+    select distinct
+        c.contract_id,
+        coalesce(mu.contract_id is not null, false) as was_in_mass_upload
+    from
+        {{ ref('stg_public__contract') }} as c
+        left join {{ ref('stg_deel_public__spreadsheet_import_jobs') }} as mu
+            on mu.contract_id = c.contract_id
+),
+
+has_background_check as (
+    select distinct
+        c.contract_oid,
+        coalesce(bc.contract_oid is not null, false) as has_background_check
+    from
+        {{ ref('stg_public__contract') }} as c
+        left join {{ ref('stg_deel_public__background_checks') }} as bc
+            on bc.contract_oid = c.contract_oid
 )
 
 select
@@ -332,7 +352,9 @@ select
     coalesce(ipw.ic_paid_work_last_complete_month, 0) as ic_paid_work_last_complete_month,
     coalesce(w9rc.is_w9_tax_form_required, false) as is_w9_tax_form_required,
     coalesce(w9rc.has_w9_tax_form_uploaded, false) as has_w9_tax_form_uploaded,
-    coalesce(hbf.has_benefits, false) as has_benefits
+    coalesce(hbf.has_benefits, false) as has_benefits,
+    coalesce(wmu.was_in_mass_upload, false) as was_in_mass_upload,
+    coalesce(hbc.has_background_check, false) as has_background_check
 from
     contracts_with_last_info as cs
     left join {{ ref('base_team') }} as bt
@@ -413,3 +435,7 @@ from
         on cs.contract_id = w9rc.contract_id
     left join has_benefit_flag as hbf
         on cs.contract_id = hbf.contract_id
+    left join was_mass_upload_contract_flag as wmu
+        on cs.contract_id = wmu.contract_id
+    left join has_background_check as hbc
+        on cs.contract_oid = hbc.contract_oid

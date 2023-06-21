@@ -551,3 +551,72 @@ Timestamp of the creation of the record
 {% docs deel_public_tax_form_1099__deleted_at %}
 Timestamp of the deletion of the record
 {% enddocs %}
+
+
+
+{% docs deel_public__spreadsheet_import_jobs__id %}
+Id for each record
+{% enddocs %}
+
+{% docs deel_public__spreadsheet_import_jobs__contract_id %}
+Contract id for contract created by job
+{% enddocs %}
+
+{% docs deel_public__spreadsheet_import_jobs__spreadsheet_import_job_id %}
+also id for each record
+{% enddocs %}
+
+{% docs deel_public__spreadsheet_import_jobs__contract_oid %}
+Contract oid for contract created by job
+{% enddocs %}
+
+{% docs deel_public__spreadsheet_import_jobs__created_at %}
+Timestamp of the creation of the record
+{% enddocs %}
+
+{% docs deel_public__spreadsheet_import_jobs__updated_at %}
+The timestamp at which the record was updated
+{% enddocs %}
+
+
+
+{% docs deel_public_background_checks__background_check_id %}
+Id for each record
+{% enddocs %}
+
+{% docs deel_public_background_checks__contract_id %}
+Related contract id for each background check
+{% enddocs %}
+
+{% docs deel_public_background_checks__contract_oid %}
+Related contract oid for each background check
+{% enddocs %}
+
+{% docs deel_public_background_checks__applicant_id %}
+Related profile id for background check applicant
+{% enddocs %}
+
+{% docs deel_public_background_checks__background_check_account_id %}
+TBD
+{% enddocs %}
+
+{% docs deel_public_background_checks__organization_id %}
+Related organization id for background check
+{% enddocs %}
+
+{% docs deel_public_background_checks__status %}
+Status of background check
+{% enddocs %}
+
+{% docs deel_public_background_checks__application_url %}
+Url to background check
+{% enddocs %}
+
+{% docs deel_public_background_checks__created_at %}
+Timestamp of the creation of the record
+{% enddocs %}
+
+{% docs deel_public_background_checks__updated_at %}
+The timestamp at which the record was updated
+{% enddocs %}
+
