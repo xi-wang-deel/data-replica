@@ -62,7 +62,7 @@ final as (
         o.organization_id
 from date_base as d
     left join dpas as dp
-        on d.date between date(dp.activated_at) and least(current_date(), iff(dp.status = 'cancelled', dp.updated_at, null))
+        on d.date between date(dp.activated_at) and iff(dp.status = 'cancelled', date(dp.updated_at), current_date())
     left join orgs as o
         on dp.contract_id = o.contract_id
 )

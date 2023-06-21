@@ -203,6 +203,13 @@ view: churn_and_retention {
     sql: ${TABLE}."IS_ORG_NDA" ;;
   }
 
+  dimension: is_org_dpa {
+    group_label: "Organization Dimensions"
+    description: "Boolean that displays if the organization has any active DPA contract in the given month."
+    type: yesno
+    sql: ${TABLE}."IS_ORG_DPA" ;;
+  }
+
   dimension: is_org_shield {
     group_label: "Organization Dimensions"
     description: "Boolean that displays if the organization has any active Shield contract in the given month."
