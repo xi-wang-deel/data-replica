@@ -45,7 +45,7 @@ provided_equipments as (
     select
         p.provided_equipment_id,
         p.contractor_signed_at,
-        p.completed_at,
+        iff(c.status in ('cancelled', 'completed', 'user_cancelled'), c.completed_at, p.completed_at) as completed_at,
         p.contract_id as provided_equipment_contract_id,
         p.created_at as provided_equipment_created_at,
         t.organization_id as provided_equipment_organization_id
@@ -54,6 +54,7 @@ provided_equipments as (
             on p.contract_id = c.contract_id
         left join {{ ref('base_team') }} as t
             on c.team_id = t.team_id
+    where p.type = 'main'
 ),
 
 any_equipments as (
