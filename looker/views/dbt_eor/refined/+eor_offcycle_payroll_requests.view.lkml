@@ -40,7 +40,7 @@ view: +eor_offcycle_payroll_requests {
 
   dimension: hours_until_prm_sla_breach {
     type: number
-    sql: case when ${is_payroll_cycle_closed} = false then ${half_sla_hours} - ${hours_open_prm} else 0 end ;;
+    sql: case when ${is_payroll_cycle_closed} = false or ${payroll_event_state} is null then ${half_sla_hours} - ${hours_open_prm} else 0 end ;;
   }
 
   dimension: hours_until_payment_sla_breach {
