@@ -88,7 +88,7 @@ final as (
         t.total_outgoing_is_reconciled,
         coalesce(t.total_is_reconciled,0) as total_is_reconciled,
         coalesce(t.trs_lc,0) as net_transactions_lc,
-        coalesce(((t.incoming_amount - t.outgoing_amount) - (ltb.balance - ltb.opening_balance_local_currency)),0) as balance_diff,
+        (total_transactions - close_open_diff) as balance_diff,
         ftd.transactions_sum as tms_transactions_sum,
         ftd.balance_diff as tms_balance_diff,
         -- Booleans
