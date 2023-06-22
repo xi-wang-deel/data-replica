@@ -620,3 +620,190 @@ Timestamp of the creation of the record
 The timestamp at which the record was updated
 {% enddocs %}
 
+
+
+
+{% docs deel_public_shield_agreements__shield_agreement_id %}
+Id of the shield agreement
+{% enddocs %}
+
+{% docs deel_public_shield_agreements__msa_contract_id %}
+Id of the MSA contract
+{% enddocs %}
+
+{% docs deel_public_shield_agreements__provider_legal_entity_id %}
+Id of the provider legal entity
+{% enddocs %}
+
+{% docs deel_public_shield_agreements__provider_organization_id %}
+Id of the provider organization
+{% enddocs %}
+
+{% docs deel_public_shield_agreements__client_legal_entity_id %}
+Legal id of the client entity
+{% enddocs %}
+
+{% docs deel_public_shield_agreements__client_organization_id %}
+Id of the client organziation
+{% enddocs %}
+
+{% docs deel_public_shield_agreements__agreement_id %}
+Id of the agreement
+{% enddocs %}
+
+{% docs deel_public_shield_agreements__provider_id %}
+Id of the provider
+{% enddocs %}
+
+{% docs deel_public_shield_agreements__shielded_min_termination_notice_days %}
+Minimum possible termination notice days for all the contracts created with this agreement
+{% enddocs %}
+
+{% docs deel_public_shield_agreements__is_auto_sign_contracts_by_provider %}
+Option to allow auto sign by provider on creation and amendment
+{% enddocs %}
+
+{% docs deel_public_shield_agreements__is_signed_off_platform %}
+True when MSA was signed off platform
+{% enddocs %}
+
+{% docs deel_public_shield_agreements__last_client_invitation_sent_at %}
+Last timestamp when client was invited to sign the contract
+{% enddocs %}
+
+{% docs deel_public_shield_agreements__created_at %}
+Timestamp of the creation of the shield agreement
+{% enddocs %}
+
+{% docs deel_public_shield_agreements__updated_at %}
+Timestamp of the update to the shield agreement
+{% enddocs %}
+
+
+
+
+
+{% docs deel_public_shield_approvals__shield_agreement_id %}
+Id of the shield approval
+{% enddocs %}
+
+{% docs deel_public_shield_approvals__contract_id %}
+Reference to contract for approve
+{% enddocs %}
+
+{% docs deel_public_shield_approvals__type %}
+Type of auto approve auto_approved/manually_approved
+{% enddocs %}
+
+{% docs deel_public_shield_approvals__contract_name %}
+If need replace something in contract name
+{% enddocs %}
+
+{% docs deel_public_shield_approvals__job_title %}
+If need replace something in job title
+{% enddocs %}
+
+{% docs deel_public_shield_approvals__contract_scope %}
+If need replace something in contract scope
+{% enddocs %}
+
+{% docs deel_public_shield_approvals__notice_period %}
+If the notice period needs review
+{% enddocs %}
+
+{% docs deel_public_shield_approvals__special_clauses %}
+If the special clauses needs review
+{% enddocs %}
+
+{% docs deel_public_shield_approvals__additional_documents %}
+If the additional documents needs review
+{% enddocs %}
+
+{% docs deel_public_shield_approvals__seniority_level %}
+If the seniority level needs review
+{% enddocs %}
+
+{% docs deel_public_shield_approvals__is_active %}
+Represent is active approve or not
+{% enddocs %}
+
+{% docs deel_public_shield_approvals__created_at %}
+Timestamp of the creation of the shield agreement
+{% enddocs %}
+
+{% docs deel_public_shield_approvals__updated_at %}
+Timestamp of the update to shield approval
+{% enddocs %}
+
+
+
+
+{% docs deel_public__shielded_contract_refund_methods__id %}
+ShieldedContractRefundMethod id
+{% enddocs %}
+
+{% docs deel_public__shielded_contract_refund_methods__contract_id %}
+reference to contracts table
+{% enddocs %}
+
+{% docs deel_public__shielded_contract_refund_methods__refund_client_method_id %}
+reference to client methods table
+{% enddocs %}
+
+{% docs deel_public__shielded_contract_refund_methods__selected_by_profile_id %}
+reference to client who selected this refund method
+{% enddocs %}
+
+{% docs deel_public__shielded_contract_refund_methods__created_at %}
+creation date
+{% enddocs %}
+
+{% docs deel_public__shielded_contract_refund_methods__updated_at %}
+last update date
+{% enddocs %}
+
+{% docs deel_public__shielded_contract_refund_methods__deleted_at %}
+{% enddocs %}
+
+
+
+
+
+{% docs deel_public__shield_deposit_refunds__id %}
+primary key of the shield_deposit_refunds table
+{% enddocs %}
+
+{% docs deel_public__shield_deposit_refunds__contract_id %}
+id of the contract
+{% enddocs %}
+
+{% docs deel_public__shield_deposit_refunds__client_method_id %}
+reference to client methods table
+{% enddocs %}
+
+{% docs deel_public__shield_deposit_refunds__total %}
+total amount refunded
+{% enddocs %}
+
+{% docs deel_public__shield_deposit_refunds__currency %}
+currency used for the refund
+{% enddocs %}
+
+{% docs deel_public__shield_deposit_refunds__refunded_off_platform %}
+deposit refund happened off platform
+{% enddocs %}
+
+{% docs deel_public__shield_deposit_refunds__paid_at %}
+date when the refund was created
+{% enddocs %}
+
+{% docs deel_public__shield_deposit_refunds__created_at %}
+creation date
+{% enddocs %}
+
+{% docs deel_public__shield_deposit_refunds__updated_at %}
+last update date
+{% enddocs %}
+
+{% docs deel_public__shield_deposit_refunds__deleted_at %}
+{% enddocs %}
