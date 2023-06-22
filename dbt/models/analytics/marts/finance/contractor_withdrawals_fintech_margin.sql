@@ -29,11 +29,11 @@ with withdrawals_revenues as (
 cte_to_flag_deel_contractors as (
     select
         contractor_profile_id,
-        iff(organization_id in ('3536', '72564', '5650', '3940', '17757', '39203'), true, false) as is_internal_deel_contractor
+        boolor_agg(organization_id in (3536, 72564, 5650, 3940, 17757, 39203)) as is_internal_deel_contractor
 
     from
         {{ ref('fact_contracts') }}  -- to be referenced to transformation when fact_contracts is refactored
-    group by 1, 2
+    group by 1
 ),
 
 tms_base_table as (
