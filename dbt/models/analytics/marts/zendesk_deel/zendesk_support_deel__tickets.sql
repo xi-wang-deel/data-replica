@@ -138,6 +138,7 @@ count_l2_escalated_tickets as (
         count(*) as times_l2_escalated
     from zd_tickets_field_history
     where field_name in ('Payroll Escalated ticket', 'Ex escalated ticket')
+    and value != ''
     group by 1
     having times_l2_escalated > 0
 ),

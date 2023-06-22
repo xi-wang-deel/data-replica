@@ -1096,6 +1096,7 @@ view: tickets{
   dimension: times_l2_escalated {
     type: number
     sql: ${TABLE}.times_l2_escalated ;;
+    description: "Counts how many times a Ticket was escalated to Payroll or HRX."
   }
 
   measure: median_times_reopened {

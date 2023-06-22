@@ -2485,7 +2485,7 @@ ops_feedback as (
         ifh.issue_id,
         min(iff(ifh.field_id = 'customfield_12814', fo.field_option_name, null)) as opsf_business_unit,
         min(iff(ifh.field_id = 'customfield_12817', fo.field_option_name, null)) as opsf_churn_risk_score,
-        min(iff(ifh.field_id = 'customfield_12890', ifh.value, null)) as opsf_type_of_issue,
+        min(iff(ifh.field_id = 'customfield_12890', fo.field_option_name, null)) as opsf_type_of_issue,
         min(iff(ifh.field_id = 'customfield_12918', u.user_name, null)) as opsf_issue_manager,
         min(iff(ifh.field_id = 'customfield_12917', u.user_name, null)) as opsf_issue_owner,
         min(iff(ifh.field_id = 'customfield_12921', fo.field_option_name, null)) as opsf_program,
@@ -2507,8 +2507,8 @@ ops_feedback as (
 payroll_service_desk as (
     select
         ifh.issue_id,
-        min(iff(ifh.field_id = 'customfield_12721', ifh.value, null)) as psd_payroll_root_cause,
-        min(iff(ifh.field_id = 'customfield_12862', ifh.value, null)) as psd_initial_ticket_quality
+        min(iff(ifh.field_id = 'customfield_11210', fo.field_option_name, null)) as psd_payroll_root_cause,
+        min(iff(ifh.field_id = 'customfield_10940', fo.field_option_name, null)) as psd_initial_ticket_quality
         from
             active_issue_field_history as ifh
         left join field_option as fo
