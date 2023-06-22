@@ -7,8 +7,6 @@
     tags = ['hourly']
   )
 }}
--- To Do: Once refactored snapshot is ready, update staging file to pull refactored columns and refactored snapshot data.
--- To Do: Add .yaml file, documentation and testing
 
 with final as (
     select

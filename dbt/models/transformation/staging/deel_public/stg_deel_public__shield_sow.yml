@@ -7,6 +7,70 @@ models:
       
       Slack Channel ID: C05BA8N8F70
 
-      DEV Owner: 
+      DEV Owner: Hansel Mendoza, Shield Team
       
       This model is for staging the records from the deel_public.shield_sow source.
+
+    columns:
+      - name: shield_sow_id
+        description: |
+          {{ doc("deel_public_shield_sow__shield_sow_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: document_file_id
+        description: |
+          {{ doc("deel_public_shield_sow__document_file_id") }}
+
+      - name: remover_user_id
+        description: |
+          {{ doc("deel_public_shield_sow__remover_user_id") }}
+
+      - name: shield_msa_datum_id
+        description: |
+          {{ doc("deel_public_shield_sow__shield_msa_datum_id") }}
+
+      - name: platform_fee_type
+        description: |
+          {{ doc("deel_public_shield_sow__platform_fee_type") }}
+
+      - name: deleted_reason
+        description: |
+          {{ doc("deel_public_shield_sow__deleted_reason") }}
+
+      - name: deposit_fee_type
+        description: |
+          {{ doc("deel_public_shield_sow__deposit_fee_type") }}
+
+      - name: consulting_fee
+        description: |
+          {{ doc("deel_public_shield_sow__consulting_fee") }}
+
+      - name: deposit_fee
+        description: |
+          {{ doc("deel_public_shield_sow__deposit_fee") }}       
+
+      - name: platform_fee
+        description: |
+          {{ doc("deel_public_shield_sow__platform_fee") }}
+
+      - name: additional_fee
+        description: |
+          {{ doc("deel_public_shield_sow__additional_fee") }}
+
+      - name: setup_fee
+        description: |
+          {{ doc("deel_public_shield_sow__setup_fee") }}
+
+      - name: sow_created_at
+        description: |
+          {{ doc("deel_public_shield_sow__sow_created_at") }}
+
+      - name: sow_effective_at
+        description: |
+          {{ doc("deel_public_shield_sow__sow_effective_at") }}
+
+      - name: sow_created_at
+        description: |
+          {{ doc("deel_public_shield_sow__updated_at") }}

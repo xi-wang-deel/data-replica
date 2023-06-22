@@ -40,8 +40,6 @@ final as (
         t.organization_id,
         t.owner_id,
 
-
-
         -- Strings
         sw.platform_fee_type,
         sw.deleted_reason,
@@ -56,8 +54,6 @@ final as (
         c.description,
         c.special_clause,
         c.attachment,
-
-
 
         -- Numerics
         smd.interest_rate,
@@ -81,7 +77,6 @@ final as (
         c.effective_date,
         c.status,
         c.created_at
-
 
         -- Semi-structured data
 
