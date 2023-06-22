@@ -47,6 +47,9 @@ contracts_active as ( -- gather all contracts active on an organizations given t
         and c.contract_id is not null
         -- only include where pts target date is today or prior
         and va.pts_target_first_payment_date <= current_date
+        -- snapshot filtering
+        and c._fivetran_deleted = false
+        and c.deleted_at is null
 ),
 
 invoices_paid_by_target_date as ( -- gather all invoices type payment, and paid by target date per org
