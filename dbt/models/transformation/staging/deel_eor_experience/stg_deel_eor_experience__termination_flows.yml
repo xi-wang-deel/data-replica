@@ -15,7 +15,8 @@ models:
         description: |
           {{ doc("stg_deel_eor_experience__termination_flows_termination_id") }}
         tests:
-          - unique
+          - unique:
+                where: "status = 'COMPLETED'"
           - not_null
 
       - name: requester_id

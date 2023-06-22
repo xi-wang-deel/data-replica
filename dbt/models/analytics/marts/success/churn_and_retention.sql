@@ -28,8 +28,6 @@ eor_terminations as (
         join {{ ref('eor_termination_flows') }} et
             on et.eor_contract_id = ec.eor_contract_id
                 and et.status = 'COMPLETED'
-    qualify row_number() over (partition by et.eor_contract_id order by et.last_step_confirmed_at desc nulls last) = 1
-
 ),
 
 final as (
