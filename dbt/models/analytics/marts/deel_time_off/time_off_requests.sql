@@ -30,7 +30,7 @@ with final as (
         abs(t.amount) as time_off_request_amount,
         case when e.time_off_amount < 0 then e.time_off_amount else 0 end as time_off_granted_amount,
         e.event_date,
-        ta.updated_at as approval_last_updated_at,
+        iff(t.status = 'APPROVED', ta.updated_at, null) as approved_at,
         t.created_at,
         t.updated_at
     from
