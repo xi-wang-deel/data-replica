@@ -19,8 +19,8 @@ with invoices_contracts as (
         fc.contract_oid,
         fc.status as contract_status,
         fc.organization_id,
-        round(sum(ifnull(fi.amount,0)), 2) as total_eor_original_amount,
-        round(sum(ifnull(fi.amount_usd, 0)), 2) as total_eor_usd_amount
+        sum(ifnull(fi.amount,0)) as total_eor_original_amount,
+        sum(ifnull(fi.amount_usd, 0)) as total_eor_usd_amount
     from
         {{ ref('fact_invoices') }} as fi
     left join
@@ -33,6 +33,18 @@ with invoices_contracts as (
     group by 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12
 ),
 
+mgmt_fee as (
+    select
+        invoice_id,
+        sum(total) as original_management_fee,
+        sum(total_usd) as management_fee_usd
+    from {{ ref('int_hourly_report') }}
+    where (type = 'management_fee'
+            or type in ('other', 'additional_fee')
+            and lower(description) in ('extra management fee for local payment', 'management fee'))
+    group by 1
+    ),
+
 base_model as (
     select
         date_trunc('month', dd.date) as analyzed_month,
@@ -43,12 +55,12 @@ base_model as (
         de.eor_type,
         de.country,
         dc.deel_region,
-        hr.description as invoice_description,
         te.exclusivity_end,
         fc.invoice_fx_rate,
         fc.contract_id,
         fc.contract_oid,
         te.termination_type,
+        te.eor_management_commission,
         fc.contract_status,
         fc.organization_id,
         fc.invoice_id,
@@ -60,10 +72,7 @@ base_model as (
         do.name as organization_name,
         te.management_fee_usd as contract_mgmt_fee,
         fc.total_eor_original_amount,
-        fc.total_eor_usd_amount,
-        sum(iff(hr.type = 'management_fee', hr.total, 0))
-        + sum(iff(hr.type in ('other', 'additional_fee')
-            and lower(hr.description) in ('extra management fee for local payment', 'management fee'), hr.total, 0)) as original_management_fee
+        fc.total_eor_usd_amount
     from
         {{ ref('dim_date') }} as dd
     left join
@@ -75,12 +84,6 @@ base_model as (
         {{ ref('dim_organization') }} as do
         on do.organization_id = fc.organization_id
      left join
-        {{ active_snapshot('hourly_report_snapshot') }} as hr
-        on hr.invoice_id = fc.invoice_id
-        and (hr.type = 'management_fee'
-            or hr.type in ('other', 'additional_fee')
-            and lower(hr.description) in ('extra management fee for local payment', 'management fee'))
-     left join
         {{ ref('fact_eor_contracts') }} as te
         on te.contract_id = fc.contract_id
     left join
@@ -91,12 +94,10 @@ base_model as (
     left join {{ active_snapshot('payment_cycle_snapshot') }} as pc
         on pc.contract_id = fc.contract_id
         and fc.invoice_issued_date between pc.start_at and pc.end_at
-
-    group by 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26
 ),
 
 final as (
-    select
+    select distinct
         bm.analyzed_month,
         bm.contract_creation_date,
         bm.contract_effective_date,
@@ -111,20 +112,20 @@ final as (
         bm.invoice_id,
         bm.invoice_issued_date,
         bm.invoice_paid_date,
-        bm.invoice_description,
         bm.exclusivity_end,
         bm.invoice_fx_rate,
         bm.payment_cycle_start,
         bm.payment_cycle_end,
         bm.currency,
+        bm.eor_management_commission,
         bm.organization_name,
         bm.termination_type,
         bm.total_eor_original_amount,
         bm.total_eor_usd_amount,
-        bm.original_management_fee,
-        ifnull(bm.contract_mgmt_fee,0) as contract_mgmt_fee,
-        round(bm.original_management_fee / fx.fx_rate, 2) as payment_management_fee_usd,
-        round(bm.original_management_fee / bm.invoice_fx_rate, 2) as invoice_management_fee_usd,
+        mf.original_management_fee,
+        ifnull(bm.contract_mgmt_fee, 0) as contract_mgmt_fee,
+        mf.management_fee_usd as payment_management_fee_usd,
+        mf.original_management_fee / bm.invoice_fx_rate as invoice_management_fee_usd,
         case
             when bm.analyzed_month >= bm.exclusivity_end then round(payment_management_fee_usd - contract_mgmt_fee, 2)
             else 0 end as mgmt_fee_impact_usd,
@@ -133,26 +134,26 @@ final as (
             else 'salary found'
         end as salary_check,
         case
-            when bm.original_management_fee = 0 then 'management fee not found'
+            when mf.original_management_fee = 0 then 'management fee not found'
             else 'management fee found'
         end as management_fee_check,
         case
-            when bm.original_management_fee > 0
-                and ((bm.original_management_fee / fx.fx_rate) - bm.contract_mgmt_fee) > 0 then 'fx up'
-            when bm.original_management_fee > 0
-                and ((bm.original_management_fee / fx.fx_rate) - bm.contract_mgmt_fee) < 0 then 'fx down'
-            when bm.original_management_fee > 0
-                and ((bm.original_management_fee / fx.fx_rate) - bm.contract_mgmt_fee) = 0 then 'no fx impact'
-            when bm.original_management_fee = 0 then 'management fee not found'
+            when mf.original_management_fee > 0
+                and ((mf.original_management_fee / fx.fx_rate) - bm.contract_mgmt_fee) > 0 then 'fx up'
+            when mf.original_management_fee > 0
+                and ((mf.original_management_fee / fx.fx_rate) - bm.contract_mgmt_fee) < 0 then 'fx down'
+            when mf.original_management_fee > 0
+                and ((mf.original_management_fee / fx.fx_rate) - bm.contract_mgmt_fee) = 0 then 'no fx impact'
+            when mf.original_management_fee = 0 then 'management fee not found'
         end as payment_fx_check,
         case
-            when bm.original_management_fee > 0
-                and ((bm.original_management_fee / bm.invoice_fx_rate) - bm.contract_mgmt_fee) > 0 then 'fx up'
-            when bm.original_management_fee > 0
-                and ((bm.original_management_fee / bm.invoice_fx_rate) - bm.contract_mgmt_fee) < 0 then 'fx down'
-            when bm.original_management_fee > 0
-                and ((bm.original_management_fee / bm.invoice_fx_rate) - bm.contract_mgmt_fee) = 0 then 'no fx impact'
-            when bm.original_management_fee = 0 then 'management fee not found'
+            when mf.original_management_fee > 0
+                and ((mf.original_management_fee / bm.invoice_fx_rate) - bm.contract_mgmt_fee) > 0 then 'fx up'
+            when mf.original_management_fee > 0
+                and ((mf.original_management_fee / bm.invoice_fx_rate) - bm.contract_mgmt_fee) < 0 then 'fx down'
+            when mf.original_management_fee > 0
+                and ((mf.original_management_fee / bm.invoice_fx_rate) - bm.contract_mgmt_fee) = 0 then 'no fx impact'
+            when mf.original_management_fee = 0 then 'management fee not found'
         end as invoice_fx_check,
         case
             when date_trunc('month', bm.contract_completion_date) = dateadd(month, +1, bm.analyzed_month)
@@ -180,6 +181,9 @@ final as (
         {{ ref('int_forex') }} as fx
             on bm.currency = fx.to_currency
             and fx.conversion_date = bm.invoice_paid_date
+        left join
+        mgmt_fee as mf
+            on mf.invoice_id = bm.invoice_id
 )
 
 select * from final
