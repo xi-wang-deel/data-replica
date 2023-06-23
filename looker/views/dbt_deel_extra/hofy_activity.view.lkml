@@ -30,6 +30,8 @@ view: hofy_activity {
   }
 
   dimension_group: collection_requested_at {
+    group_label: "Collection Requested At"
+    label: ""
     type: time
     timeframes: [
       raw,
@@ -49,6 +51,8 @@ view: hofy_activity {
   }
 
   dimension_group: created_at {
+    group_label: "Created At"
+    label: ""
     type: time
     timeframes: [
       raw,
@@ -63,6 +67,8 @@ view: hofy_activity {
   }
 
   dimension_group: date {
+    group_label: "Date"
+    label: ""
     type: time
     timeframes: [
       raw,
@@ -78,6 +84,8 @@ view: hofy_activity {
   }
 
   dimension_group: delivered_at {
+    group_label: "Delivered At"
+    label: ""
     type: time
     timeframes: [
       raw,
@@ -97,6 +105,8 @@ view: hofy_activity {
   }
 
   dimension_group: monthly_invoicing_start {
+    group_label: "Monthly Invoicing Start Date"
+    label: ""
     type: time
     timeframes: [
       raw,

@@ -55,8 +55,10 @@ final as (
         d.is_month_last_day_or_now,
 
         dp.dpa_agreement_id,
-        dp.activated_at,
         dp.contract_id,
+        dp.status,
+        dp.updated_at,
+        dp.activated_at,
         dp.created_at,
 
         o.organization_id

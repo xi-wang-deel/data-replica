@@ -886,6 +886,17 @@ explore: hofy_activity {
   }
 }
 
+explore: dpa_activity {
+  label: "DPA Activity"
+  view_label: "DPA Activity"
+  join: fact_contracts {
+    view_label: "Contracts"
+    type:  left_outer
+    relationship: many_to_one
+    sql_on: ${dpa_activity.contract_id} = ${fact_contracts.contract_id} ;;
+  }
+}
+
 explore: fact_ndas {
   label: "NDAs"
   view_label: "NDAs"

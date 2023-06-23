@@ -16,7 +16,7 @@ select
     organization_id,
 
     -- Strings
-
+    status,
     -- Numerics
 
     -- Booleans
@@ -27,7 +27,8 @@ select
 
     -- Timestamps
     created_at,
-    activated_at
+    activated_at,
+    updated_at
 
     -- Semi-structured data
 
