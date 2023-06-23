@@ -10,7 +10,8 @@ with
         -- Select relevant tickets
         select
             t.ticket_id,
-            t.submitter_email
+            t.submitter_email,
+            t.created_at
         from
             {{ ref('zendesk_support_deel__tickets') }} as t
             left join {{ ref('zendesk_support_deel__groups') }} as g
@@ -70,7 +71,8 @@ with
             left join {{ active_snapshot('contract_snapshot') }} as c on c.contractor_profile_id = p.profile_id
             left join client_to_org as cl on c.team_id = cl.team_id
         where
-            cl.organization_id is not null
+            (c.completed_at is null or c.completed_at <= t.created_at)
+            and cl.organization_id is not null
         group by 1, 2, 3, 4
     )
 
