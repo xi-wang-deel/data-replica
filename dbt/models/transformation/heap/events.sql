@@ -94,7 +94,9 @@ select
     type_of_worker as parameter_type_of_worker,
     proposed_offer as parameter_proposed_offer,
     type as parameter_type,
-    contractor_type as parameter_contractor_type
+    contractor_type as parameter_contractor_type,
+    contract_country as parameter_contract_country,
+    selected_coverage_price as parameter_selected_coverage_price
 from
     {{ source('heap', 'interaction') }}
 {% if is_incremental() %}

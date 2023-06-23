@@ -43,8 +43,13 @@ view: fact_heap_events {
   }
 
   dimension: parameter_ab_coverage_picker {
-    type: string
+    type: number
     sql: ${TABLE}."PARAMETER_AB_COVERAGE_PICKER" ;;
+  }
+
+  dimension: parameter_ab_premium_pricing {
+    type: number
+    sql: ${TABLE}."PARAMETER_AB_PREMIUM_PRICING" ;;
   }
 
   dimension_group: heap_join_date {
@@ -109,6 +114,16 @@ view: fact_heap_events {
   dimension: parameter_proposed_offer {
     type: string
     sql: ${TABLE}."PARAMETER_PROPOSED_OFFER" ;;
+  }
+
+  dimension: parameter_contract_country {
+    type: string
+    sql: ${TABLE}."PARAMETER_CONTRACT_COUNTRY" ;;
+  }
+
+  dimension: parameter_selected_coverage_price {
+    type: number
+    sql: ${TABLE}."PARAMETER_SELECTED_COVERAGE_PRICE" ;;
   }
 
   dimension: parameter_type_of_worker {
