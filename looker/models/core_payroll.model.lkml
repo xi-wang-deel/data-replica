@@ -30,3 +30,14 @@ explore: eor_offcycle_payroll_requests {
       fact_invoices.issued_date, fact_invoices.issued_week, fact_invoices.issued_month , fact_invoices.issued_quarter, fact_invoices.paid_date]
   }
 }
+
+explore: employee_tax_documents {
+  label: "Employee Tax Documents"
+
+  join: dim_legal_entity {
+    view_label: "Client Legal Entity"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${employee_tax_documents.client_legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
+  }
+}
