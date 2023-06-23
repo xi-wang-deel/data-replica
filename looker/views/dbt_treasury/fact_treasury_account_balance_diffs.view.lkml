@@ -142,11 +142,11 @@ view: fact_treasury_account_balance_diffs {
     sql: ${TABLE}."TOTAL_TRANSACTIONS" ;;
   }
 
-  dimension: net_transactions_lc {
+  dimension: net_amount {
     type: number
     value_format_name: decimal_0
     description: "total amount transacted and can be incoming or outgoing. Amount in local currency (LC) or USD. This is incoming minus outgoing"
-    sql: ${TABLE}."NET_TRANSACTIONS_LC" ;;
+    sql: ${TABLE}."NET_AMOUNT" ;;
   }
 
   measure: count {
