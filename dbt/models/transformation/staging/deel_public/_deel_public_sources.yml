@@ -110,6 +110,7 @@ sources:
       - name: eor_employee_onboarding_flow_notes
       - name: eor_employee_onboarding_statuses
       - name: eor_employee_flow_statuses
+      - name: eor_employee_post_onboardings
       - name: legalentityadditionaldata
       - name: legalentityadditionaldataprofiles
       - name: shieldsows
