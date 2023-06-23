@@ -1,3 +1,5 @@
+# stg_deel_public__employee_tax_document_approvals
+
 {% docs deel_public__employee_tax_document_approvals__employee_tax_document_approval_id %}
 Primary key for each record, custom generated in this model
 {% enddocs %}
@@ -15,7 +17,7 @@ Created_at field for when approval event was generated
 {% enddocs %}
 
 
-
+# stg_deel_public__employee_tax_documents
 
 {% docs deel_public__employee_tax_documents__employee_tax_document_id %}
 Primary key for each record
@@ -70,7 +72,7 @@ Timestamp for when record was updated
 {% enddocs %}
 
 
-
+# deel_public__employee_tax_document_packages
 
 {% docs deel_public__employee_tax_document_packages__employee_tax_document_package_id %}
 Primary key for each record
@@ -117,12 +119,7 @@ Timestamp for when record was updated
 {% enddocs %}
 
 
-
-
-
-
-
-
+# deel_public__deel_public_profile
 
 {% docs deel_public_profile__profile_id %}
 From raw.deel_public.profile
@@ -429,6 +426,7 @@ extra data not requiring indexing
 {% enddocs %}
 
 
+# stg_deel_public_tax_form_summaries
 
 {% docs deel_public_tax_form_summaries__tax_form_summary_id %}
 Primary key - unique id
@@ -471,7 +469,7 @@ What is the type of tax form which is required for this contractor for this lega
 {% enddocs %}
 
 
-
+# stg_deel_public_tax_forms
 
 {% docs deel_public_tax_forms__tax_form_id %}
 Primary key - unique id
@@ -518,7 +516,7 @@ Type of extra tax form
 {% enddocs %}
 
 
-
+# stg_deel_public_tax_form_1099
 
 {% docs deel_public_tax_form_1099__tax_form_1099_id %}
 Primary key - unique id
@@ -553,7 +551,7 @@ Timestamp of the deletion of the record
 {% enddocs %}
 
 
-
+# stg_deel_public_shield_msa_data
 
 {% docs deel_public_shield_msa_data__shield_msa_datum_id %}
 Id of the Shield MSA datum
@@ -612,7 +610,7 @@ The timestamp at which the record was updated
 {% enddocs %}
 
 
-
+# stg_deel_public__shield_sow
 
 {% docs deel_public_shield_sow__shield_sow_id %}
 Id of the Shield SOW (i.e. Scope Of Work)
@@ -675,8 +673,7 @@ Timestamp of the last update of the SOW
 {% enddocs %}
 
 
-
-
+# stg_deel_public__background_checks
 
 {% docs deel_public_background_checks__background_check_id %}
 Id for each record
@@ -719,7 +716,7 @@ The timestamp at which the record was updated
 {% enddocs %}
 
 
-
+# stg_deel_public__shield_agreements
 
 {% docs deel_public_shield_agreements__shield_agreement_id %}
 Id of the shield agreement
@@ -778,8 +775,7 @@ Timestamp of the update to the shield agreement
 {% enddocs %}
 
 
-
-
+# stg_deel_public__shield_approvals
 
 {% docs deel_public_shield_approvals__shield_agreement_id %}
 Id of the shield approval
@@ -834,7 +830,7 @@ Timestamp of the update to shield approval
 {% enddocs %}
 
 
-
+# stg_deel_public__shielded_contract_refund_methods
 
 {% docs deel_public__shielded_contract_refund_methods__id %}
 ShieldedContractRefundMethod id
@@ -864,8 +860,7 @@ last update date
 {% enddocs %}
 
 
-
-
+# stg_deel_public__shield_deposit_refunds
 
 {% docs deel_public__shield_deposit_refunds__id %}
 primary key of the shield_deposit_refunds table
@@ -906,3 +901,684 @@ last update date
 {% docs deel_public__shield_deposit_refunds__deleted_at %}
 {% enddocs %}
 
+
+# stg_deel_public__wework_access
+
+{% docs deel_public_wework_access__wework_id %}
+primary key id of the custom field
+{% enddocs %}
+
+{% docs deel_public_wework_access__status %}
+WeWork access status
+{% enddocs %}
+
+{% docs deel_public_wework_access__jira_ticket_key %}
+Related Jira ticket key
+{% enddocs %}
+
+{% docs deel_public_wework_access__jira_ticket_type %}
+WeWork access request Jira ticket type
+{% enddocs %}
+
+{% docs deel_public_wework_access__activated_at %}
+Date when the wework access was activated
+{% enddocs %}
+
+{% docs deel_public_wework_access__created_at %}
+Date when the WeWork access was created
+{% enddocs %}
+
+{% docs deel_public_wework_access__contract_id %}
+ID of the contract connected to the WeWork access
+{% enddocs %}
+
+{% docs deel_public_wework_access__updated_at %}
+Date when the wework access was activated
+{% enddocs %}
+
+{% docs deel_public_wework_access__cancelled_at %}
+Date when the wework access was cancelled
+{% enddocs %}
+
+{% docs deel_public_wework_access__cancellation_scheduled_at %}
+Date of scheduled cancellation of wework access
+{% enddocs %}
+
+
+# stg_deel_public__wait_list_subscriptions
+
+{% docs deel_public__wait_list_subscriptions__wait_list_event_id %}
+the id of the wait list event - every row is one answer of the wait list feature in the app
+{% enddocs %}
+
+{% docs deel_public__wait_list_subscriptions__feature %}
+which feature the event is for - mobility or mobility_waitlisted
+{% enddocs %}
+
+{% docs deel_public__wait_list_subscriptions__profile_id %}
+the profile_id which filled the form and answered the questions
+{% enddocs %}
+
+{% docs deel_public__wait_list_subscriptions__created_at %}
+the creation timestamp - when the form was submitted
+{% enddocs %}
+
+{% docs deel_public__wait_list_subscriptions__question_1_visa_needed_country %}
+the answer of the first question in the form - Which country do you need a visa for?
+{% enddocs %}
+
+{% docs deel_public__wait_list_subscriptions__question_2_has_entity_in_country %}
+the answer of the first question in the form - Do you already have an entity there?
+{% enddocs %}
+
+{% docs deel_public__wait_list_subscriptions__question_3_number_of_people_for_visas %}
+the answer of the first question in the form - Approximately how many employees do you need visas for?
+{% enddocs %}
+
+{% docs deel_public__wait_list_subscriptions__data %}
+semi-structured JSON data with the answers of all the questions
+{% enddocs %}
+
+{% docs deel_public__wait_list_subscriptions__updated_at %}
+the timestamp of updating the records - currently for this feature there is no updating of records, but the devs created it this way to be futureproof is the need arises.
+{% enddocs %}
+
+
+
+# stg_deel_public_share_authorizations
+
+{% docs stg_deel_public_share_authorizations__id %}
+Primary Key.
+{% enddocs %}
+
+{% docs stg_deel_public_share_authorizations__resource_id %}
+The ID of the resource to share, the referenced data structure is defined by the resource_type, since it's a polymorphic relation no database foreign keys are enforced.
+{% enddocs %}
+
+{% docs stg_deel_public_share_authorizations__created_by_profile_id %}
+The profile ID of the user who shared the resource.
+{% enddocs %}
+
+{% docs stg_deel_public_share_authorizations__oid %}
+Encoded id of the record.
+{% enddocs %}
+
+{% docs stg_deel_public_share_authorizations__resource_type %}
+The resource type, supports any custom type which makes the authorization reusable for any deel resource that needs to be shared with guests.
+{% enddocs %}
+
+{% docs stg_deel_public_share_authorizations__is_revoked %}
+Boolean to indicate if this token access was revoked or not by the user who shared the resource.
+{% enddocs %}
+
+{% docs stg_deel_public_share_authorizations__created_at %}
+{% enddocs %}
+
+{% docs stg_deel_public_share_authorizations__updated_at %}
+{% enddocs %}
+
+{% docs stg_deel_public_share_authorizations__expired_at %}
+The date when the access token expires, usually is never null however the expired at is set after the share access is created because the share authorization ID is needed to generate the authorization token.
+{% enddocs %}
+
+{% docs stg_deel_public_share_authorizations__revoked_at %}
+The date when the access token was revoked.
+{% enddocs %}
+
+
+# stg_deel_public__service_reports
+
+{% docs stg_deel_public_service_reports__servicereports_id %}
+Primary key - unique id of the service report
+{% enddocs %}
+
+{% docs stg_deel_public_service_reports__profile_id %}
+ID of the profile
+{% enddocs %}
+
+{% docs stg_deel_public_service_reports__period_id %}
+Represent period of report Jun2020 for example
+{% enddocs %}
+
+{% docs stg_deel_public_service_reports__equipment_id %}
+ID of the equipment
+{% enddocs %}
+
+{% docs stg_deel_public_service_reports__contract_id %}
+ID of the contract
+{% enddocs %}
+
+{% docs stg_deel_public_service_reports__organization_id %}
+ID of the organization
+{% enddocs %}
+
+{% docs stg_deel_public_service_reports__invoice_id %}
+ID of the invoice
+{% enddocs %}
+
+{% docs stg_deel_public_service_reports__team_id %}
+ID of the team
+{% enddocs %}
+
+{% docs stg_deel_public_service_reports__dpa_agreement_id %}
+ID od the dpa agreement
+{% enddocs %}
+
+{% docs stg_deel_public_service_reports__created_at %}
+Timestamp when the service report record is created
+{% enddocs %}
+
+{% docs stg_deel_public_service_reports__deleted_at %}
+Timestamp when the service report record is deleted
+{% enddocs %}
+
+{% docs stg_deel_public_service_reports__guarantee_id %}
+ID of the guarantee
+{% enddocs %}
+
+
+# stg_deel_public__payment_child_invoices
+
+{% docs payment_child_invoices__payment_child_invoice_id %}
+Surrogate key created from root_invoice_id and child_invoice_id.
+{% enddocs %}
+
+{% docs payment_child_invoices__root_invoice_id %}
+The ID of the root invoice.
+{% enddocs %}
+
+{% docs payment_child_invoices__child_invoice_id %}
+The ID of the child invoice, it's possible the related root invoice of a paid child invoice is pending meaning it was a quote that was never paid, in these cases please use the root_invoice_id relation in the invoice table to know the final relation.
+{% enddocs %}
+
+{% docs payment_child_invoices__amount %}
+The original amount the child invoice had when the root invoice was created, used to validate the invoices amount don't change in the middle of the mass pay flow.
+{% enddocs %}
+
+{% docs payment_child_invoices__currency %}
+The original currency the child invoice had when the root invoice was created, used to validate the invoices currency don't change in the middle of the mass pay flow.
+{% enddocs %}
+
+
+# stg_deel_public__organization_events
+
+{% docs stg_deel_public__organization_events__event_id %}
+primary key id of the event
+{% enddocs %}
+
+{% docs stg_deel_public__organization_events__organization_id %}
+the id of the organization - key for joins to other tables
+{% enddocs %}
+
+{% docs stg_deel_public__organization_events__onboarding_step %}
+the name of the completed onboarding step. This column refers only to events from type ONBOARDING_STEP_COMPLETED
+{% enddocs %}
+
+{% docs stg_deel_public__organization_events__onboarding_step_completed_by_profile_id %}
+the profile_id which completed the step. This column refers only to events from type ONBOARDING_STEP_COMPLETED
+{% enddocs %}
+
+{% docs stg_deel_public__organization_events__event_type %}
+the type of the event. This column defines the different events recorded in this table.
+{% enddocs %}
+
+{% docs stg_deel_public__organization_events__profile_id %}
+the profile_id associated with the event. For some events we have more profile_id's in the PAYLOAD
+{% enddocs %}
+
+{% docs stg_deel_public__organization_events__payload %}
+all the additonal data coming with the event. Its a semi-structured JSON format.
+{% enddocs %}
+
+{% docs stg_deel_public__organization_events__created_at %}
+the timestamp on which the event was created.
+{% enddocs %}
+
+
+# stg_deel_public__hris_profile_custom_fields
+
+{% docs deel_public_hris_profile_custom_fields__custom_field_id %}
+related key to custom field table
+{% enddocs %}
+
+{% docs deel_public_hris_profile_custom_fields__hris_profile_id %}
+related key to hris profile table
+{% enddocs %}
+
+{% docs deel_public_hris_profile_custom_fields__value %}
+Input value
+{% enddocs %}
+
+{% docs deel_public_hris_profile_custom_fields__raw_value %}
+Raw input value
+{% enddocs %}
+
+{% docs deel_public_hris_profile_custom_fields__created_at %}
+Timestamp for record creation
+{% enddocs %}
+
+{% docs deel_public_hris_profile_custom_fields__updated_at %}
+Timestamp for record last update
+{% enddocs %}
+
+
+# stg_deel_public__hofy_equipment
+
+{% docs deel_public_hofy_equipment__hofy_equipment_id %}
+ID of the Hofy equipment
+{% enddocs %}
+
+{% docs deel_public_hofy_equipment__assignment_id %}
+Assignment id for equipment that has already been requested from Hofy.
+{% enddocs %}
+
+{% docs deel_public_hofy_equipment__variant_id %}
+Hofy equipment id
+{% enddocs %}
+
+{% docs deel_public_hofy_equipment__contract_id %}
+ID of the contract connected to the Hofy equipment
+{% enddocs %}
+
+{% docs deel_public_hofy_equipment__rental_term %}
+Equipment rental term
+{% enddocs %}
+
+{% docs deel_public_hofy_equipment__brand %}
+Brand of the product
+{% enddocs %}
+
+{% docs deel_public_hofy_equipment__product_name %}
+Name of the product
+{% enddocs %}
+
+{% docs deel_public_hofy_equipment__category %}
+Product category
+{% enddocs %}
+
+{% docs deel_public_hofy_equipment__status %}
+Hofy equipment status
+{% enddocs %}
+
+{% docs deel_public_hofy_equipment__monthly_invoicing_start_date %}
+Date when the monthly invoicing for the Hofy equipment was started
+{% enddocs %}
+
+{% docs deel_public_hofy_equipment__created_at %}
+Date when the Hofy equipment record was created
+{% enddocs %}
+
+{% docs deel_public_hofy_equipment__updated_at %}
+Date when the Hofy equipment record was updated
+{% enddocs %}
+
+{% docs deel_public_hofy_equipment__collection_requested_at %}
+Date when the request to collect the Hofy equipment was requested
+{% enddocs %}
+
+{% docs deel_public_hofy_equipment__collection_delivered_at %}
+Date when the Hofy equipment was delivered
+{% enddocs %}
+
+
+# stg_deel_public__equipment_contracts
+
+{% docs deel_public_equipment_contracts__provided_equipment_id %}
+Id of provided equipment
+{% enddocs %}
+
+{% docs deel_public_equipment_contracts__client_id %}
+Client signature
+{% enddocs %}
+
+{% docs deel_public_equipment_contracts__contract_id %}
+Id of the contract
+{% enddocs %}
+
+{% docs deel_public_equipment_contracts__contractor_id %}
+Id of the contractor
+{% enddocs %}
+
+{% docs deel_public_equipment_contracts__root_id %}
+Id of the root
+{% enddocs %}
+
+{% docs deel_public_equipment_contracts__status %}
+Status of the contract related to the provided equipment
+{% enddocs %}
+
+{% docs deel_public_equipment_contracts__type %}
+Type of the equipment agreement
+{% enddocs %}
+
+{% docs deel_public_equipment_contracts__client_signature %}
+Signature of the client
+{% enddocs %}
+
+{% docs deel_public_equipment_contracts__contractor_signature %}
+Signature of the contractor
+{% enddocs %}
+
+{% docs deel_public_equipment_contracts__is_active %}
+Boolean showing whether the equipment agreement is active
+{% enddocs %}
+
+{% docs deel_public_equipment_contracts__client_signed_at %}
+Timestamp of when the client signs
+{% enddocs %}
+
+{% docs deel_public_equipment_contracts__contractor_signed_at %}
+Timestamp of when the contactor signs
+{% enddocs %}
+
+{% docs deel_public_equipment_contracts__effective_date %}
+The date when the agreement becomes effective
+{% enddocs %}
+
+{% docs deel_public_equipment_contracts__completed_at %}
+The completion date of the agreement
+{% enddocs %}
+
+{% docs deel_public_equipment_contracts__created_at %}
+Timestamp of provided equipment contract creation
+{% enddocs %}
+
+{% docs deel_public_equipment_contracts__updated_at %}
+Timestamp of provided equipment contract creation
+{% enddocs %}
+
+
+# stg_deel_public__eor_country_data
+
+{% docs stg_deel_public__eor_country_data__country_data_id %}
+primary key id of the country
+{% enddocs %}
+
+{% docs stg_deel_public__eor_country_data__country_code %}
+ISO 2 alpha country code
+{% enddocs %}
+
+{% docs stg_deel_public__eor_country_data__is_foreign_currency_allowed %}
+Whether clients are able to create contracts using different currency to local currency
+{% enddocs %}
+
+{% docs stg_deel_public__eor_country_data__foreign_currency_management_fee_usd %}
+Deel Management fee for foreign currency EOR contracts in USD
+{% enddocs %}
+
+{% docs stg_deel_public__eor_country_data__is_foreign_currency_management_fee_required %}
+Whether foreign currency fee is required
+{% enddocs %}
+
+
+# stg_deel_public__employement_cost_countries
+
+{% docs stg_deel_public__employement_cost_countries__country_id %}
+primary key id of the country
+{% enddocs %}
+
+{% docs stg_deel_public__employement_cost_countries__country_code %}
+alpha 2 country code
+{% enddocs %}
+
+{% docs stg_deel_public__employement_cost_countries__supports_automatic_quote_generation %}
+whether the country supports automated quote generation
+{% enddocs %}
+
+{% docs stg_deel_public__employement_cost_countries__additional_data %}
+additional information regarding capabilities in the given country json
+{% enddocs %}
+
+{% docs stg_deel_public__employement_cost_countries__is_published %}
+whether the country supports employement cost calculator
+{% enddocs %}
+
+{% docs stg_deel_public__employement_cost_countries__created_at %}
+timestamp of when the row was created
+{% enddocs %}
+
+{% docs stg_deel_public__employement_cost_countries__updated_at %}
+timestamp of when the row was updated
+{% enddocs %}
+
+
+# stg_deel_public__employee_document_data
+
+{% docs stg_deel_public__employee_document_data__document_id %}
+primary key id of the document
+{% enddocs %}
+
+{% docs stg_deel_public__employee_document_data__contract_requirement_id %}
+Identifier of the contract requirement
+{% enddocs %}
+
+{% docs stg_deel_public__employee_document_data__profile_id %}
+Identifier of the profile/user
+{% enddocs %}
+
+{% docs stg_deel_public__employee_document_data__created_at %}
+Timestamp of when the row was created
+{% enddocs %}
+
+{% docs stg_deel_public__employee_document_data__updated_at %}
+Timestamp of when the row was updated
+{% enddocs %}
+
+{% docs stg_deel_public__employee_document_data__metadata %}
+Document metadata
+{% enddocs %}
+
+
+# stg_deel_public__dpa_agreements
+
+{% docs deel_public_dpa_agreements__dpa_agreement_id %}
+Id of the dpa agreement
+{% enddocs %}
+
+{% docs deel_public_dpa_agreements__client_id %}
+Id of the client
+{% enddocs %}
+
+{% docs deel_public_dpa_agreements__contract_id %}
+Id of the contract
+{% enddocs %}
+
+{% docs deel_public_dpa_agreements__contractor_id %}
+Id of the contractor
+{% enddocs %}
+
+{% docs deel_public_dpa_agreements__client_legal_entity_id %}
+Reference to the Client Legal Entity
+{% enddocs %}
+
+{% docs deel_public_dpa_agreements__status %}
+Status of the dpa agreements
+{% enddocs %}
+
+{% docs deel_public_dpa_agreements__idemnification_clause %}
+Idemnification_clause
+{% enddocs %}
+
+{% docs deel_public_dpa_agreements__client_role %}
+Role of the client
+{% enddocs %}
+
+{% docs deel_public_dpa_agreements__client_signature %}
+Signature of the client
+{% enddocs %}
+
+{% docs deel_public_dpa_agreements__contractor_signature %}
+Signature of the contractor
+{% enddocs %}
+
+{% docs deel_public_dpa_agreements__rejection_reason %}
+Reason of rejecting the dpa agreement
+{% enddocs %}
+
+{% docs deel_public_dpa_agreements__version %}
+Determines the version of DPA agreement
+{% enddocs %}
+
+{% docs deel_public_dpa_agreements__last_reminded_to_sign_at %}
+Last Timestamp to send the reminder to sign
+{% enddocs %}
+
+{% docs deel_public_dpa_agreements__client_signed_at %}
+Timestamp of when the client signs
+{% enddocs %}
+
+{% docs deel_public_dpa_agreements__contractor_signed_at %}
+Timestamp of when the contactor signs
+{% enddocs %}
+
+{% docs deel_public_dpa_agreements__rejected_at %}
+Timestamp of rejecting the dpa agreement
+{% enddocs %}
+
+{% docs deel_public_dpa_agreements__created_at %}
+Timestamp of dpa agreement creation
+{% enddocs %}
+
+{% docs deel_public_dpa_agreements__updated_at %}
+Timestamp of dpa agreement update
+{% enddocs %}
+
+
+# stg_deel_public__custom_fields_countries
+
+{% docs deel_public__custom_fields_countries__custom_field_id %}
+Related key to custom field table
+{% enddocs %}
+
+{% docs deel_public__custom_fields_countries__country_code %}
+2 digit VAT country code
+{% enddocs %}
+
+{% docs deel_public__custom_fields_countries__created_at %}
+Timestamp when record was created
+{% enddocs %}
+
+{% docs deel_public__custom_fields_countries__updated_at %}
+Timestamp when record was last updated
+{% enddocs %}
+
+
+# stg_deel_public__custom_fields
+
+{% docs deel_public_custom_fields__custom_field_id %}
+primary key id of the custom field
+{% enddocs %}
+
+{% docs deel_public_custom_fields__team_id %}
+Related id to team table
+{% enddocs %}
+
+{% docs deel_public_custom_fields__organization_id %}
+Related id to organization table
+{% enddocs %}
+
+{% docs deel_public_custom_fields__name %}
+Name of the custom field
+{% enddocs %}
+
+{% docs deel_public_custom_fields__type %}
+Type of custom field
+{% enddocs %}
+
+{% docs deel_public_custom_fields__filed_values %}
+Value in field
+{% enddocs %}
+
+{% docs deel_public_custom_fields__created_at %}
+Timestamp that record was created
+{% enddocs %}
+
+{% docs deel_public_custom_fields__updated_at %}
+Timestamp when record was last updated
+{% enddocs %}
+
+
+# stg_deel_public__contractor_files
+
+{% docs deel_public_contractor_files__file_id %}
+primary key id of the contractor file
+{% enddocs %}
+
+{% docs deel_public_contractor_files__profile_id %}
+TO DO
+{% enddocs %}
+
+{% docs deel_public_contractor_files__requirement_id %}
+TO DO
+{% enddocs %}
+
+{% docs deel_public_contractor_files__file_name %}
+TO DO
+{% enddocs %}
+
+{% docs deel_public_contractor_files__file_names %}
+TO DO
+{% enddocs %}
+
+{% docs deel_public_contractor_files__status %}
+TO DO
+{% enddocs %}
+
+{% docs deel_public_contractor_files__rejection_reason %}
+TO DO
+{% enddocs %}
+
+{% docs deel_public_contractor_files__update_notes %}
+TO DO
+{% enddocs %}
+
+{% docs deel_public_contractor_files__source %}
+TO DO
+{% enddocs %}
+
+{% docs deel_public_contractor_files__document_type %}
+TO DO
+{% enddocs %}
+
+{% docs deel_public_contractor_files__created_at %}
+TO DO
+{% enddocs %}
+
+{% docs deel_public_contractor_files__updated_at %}
+TO DO
+{% enddocs %}
+
+
+# stg_deel_public__contract_custom_fields
+
+{% docs deel_public_contract_custom_fields__contract_custom_field_id %}
+Primary key for each record, custom generated in this model
+{% enddocs %}
+
+{% docs deel_public_contract_custom_fields__contract_id %}
+Related id to contract id
+{% enddocs %}
+
+{% docs deel_public_contract_custom_fields__custom_field_id %}
+Related id to custom field table
+{% enddocs %}
+
+{% docs deel_public_contract_custom_fields__old_custom_field_id %}
+Old custom field id
+{% enddocs %}
+
+{% docs deel_public_contract_custom_fields__value %}
+Field value
+{% enddocs %}
+
+{% docs deel_public_contract_custom_fields__created_at %}
+Timestamp when record was created
+{% enddocs %}
+
+{% docs deel_public_contract_custom_fields__updated_at %}
+Timestamp when record was last updated
+{% enddocs %}
+
+{% docs deel_public_contract_custom_fields__deleted_at %}
+Timestamp when record was deleted
+{% enddocs %}
