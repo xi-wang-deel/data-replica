@@ -17,6 +17,7 @@ with final as (
         tt.policy_id,
         ta.approval_rule_id,
         coalesce(bp.profile_id, p.client_profile_id) as requestor_profile_id,
+        bpt.profile_id as recipient_profile_id,
         p.organization_id,
         coalesce(p.client_profile_id is not null, false) as is_client_profile,
         coalesce(p.hris_profile_id is not null, false) as is_hris_profile,
@@ -46,6 +47,12 @@ with final as (
         left join {{ ref('stg_deel_public__profile') }} as bp
             on bp.user_id = hp.user_id
             and bp.profile_type != 'client'
+        left join {{ ref('stg_deel_time_off__profiles') }} as pt
+            on pt.id = t.recipient_profile_id
+        left join {{ ref('stg_deel_public__hris_profiles') }} as hpt
+            on hpt.oid = pt.hris_profile_id
+        left join {{ ref('stg_deel_public__profile') }} as bpt
+            on bpt.user_id = hpt.user_id
         left join {{ ref('stg_deel_time_off__policies') }} as ps
             on ps.policy_id = tt.policy_id
         left join {{ ref('int_deel_time_off_policy_adopters') }} as pa
