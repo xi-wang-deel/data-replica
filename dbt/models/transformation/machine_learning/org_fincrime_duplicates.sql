@@ -74,6 +74,7 @@ select
     p.last_name,
     p.username,
     p.phone_number,
+    p.birth_date,
     -- Digital identifiers
     u.finger_print as user_fingerprint,
     u.ip as user_ip,
