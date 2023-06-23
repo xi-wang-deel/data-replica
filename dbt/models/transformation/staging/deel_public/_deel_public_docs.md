@@ -902,6 +902,8 @@ last update date
 {% enddocs %}
 
 
+
+
 # stg_deel_public__wework_access
 
 {% docs deel_public_wework_access__wework_id %}
@@ -1496,6 +1498,7 @@ Timestamp that record was created
 {% docs deel_public_custom_fields__updated_at %}
 Timestamp when record was last updated
 {% enddocs %}
+
 
 
 # stg_deel_public__contractor_files

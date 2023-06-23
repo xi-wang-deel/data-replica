@@ -10,15 +10,16 @@
 
 with final as (
     select
-        custom_field_id,
-        team_id,
-        organization_id,
+        id as custom_field_id,
+        teamid as team_id,
+        organizationid as organization_id,
         name,
         type,
-        filed_values,
-        created_at,
-        updated_at
-    from {{ active_snapshot('custom_fields_snapshot') }}
+        "VALUES" as filed_values,
+        createdat as created_at,
+        updatedat as updated_at
+    from {{ source('deel_public', 'customfields') }}
+    where _fivetran_deleted = false
 )
 
 select *

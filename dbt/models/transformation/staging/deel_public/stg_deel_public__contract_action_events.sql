@@ -1,3 +1,5 @@
+-- stg_deel_public__contract_action_events.sql
+
 {{
   config(
     materialized = 'view',
@@ -6,31 +8,35 @@
   )
 }}
 
-select
-    -- IDs
-    id as contract_action_event_id,
-    initiated_by_profile_id,
-    contract_id,
-    team_id,
+with final as (
+    select
+        -- IDs
+        id as contract_action_event_id,
+        initiated_by_profile_id,
+        contract_id,
+        team_id,
 
-    -- Strings
-    type as event_type,
-    reason as event_action,
-    ip,
-    profile_name,
-    data['contract']['invitedContractorEmail']::text as invited_contractor_email,
-    data['contract']['invitedClientEmail']::text as invited_client_email,
+        -- Strings
+        type as event_type,
+        reason as event_action,
+        ip,
+        profile_name,
+        data['contract']['invitedContractorEmail']::text as invited_contractor_email,
+        data['contract']['invitedClientEmail']::text as invited_client_email,
 
-    -- Numerics
+        -- Numerics
 
-    -- Booleans
+        -- Booleans
 
-    -- Dates
+        -- Dates
 
-    -- Timestamps
-    created_at
+        -- Timestamps
+        created_at
 
-    -- Semi-structured data
+        -- Semi-structured data
 
-from {{ source('deel_public', 'contract_action_events') }}
+    from {{ source('deel_public', 'contract_action_events') }}
+)
 
+select *
+from final

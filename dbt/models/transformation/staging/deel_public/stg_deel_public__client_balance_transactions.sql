@@ -8,29 +8,35 @@
   )
 }}
 
-select
-    -- IDs
-    id::int as client_balance_transaction_id,
-    organization_id::int as organization_id,
-    item_id::int as item_id,
+with final as (
+    select
+        -- IDs
+        id::int as client_balance_transaction_id,
+        organization_id::int as organization_id,
+        item_id::int as item_id,
 
-    -- Strings
-    oid::text as client_balance_transaction_oid,
-    idempotency_key::text as idempotency_key,
-    currency::text as currency,
-    type::text as type,
+        -- Strings
+        oid::text as client_balance_transaction_oid,
+        idempotency_key::text as idempotency_key,
+        currency::text as currency,
+        type::text as type,
 
-    -- Numerics
-    amount::number(12,2) as amount,
+        -- Numerics
+        amount::number(12,2) as amount,
 
-    -- Booleans
+        -- Booleans
 
-    -- Dates
+        -- Dates
 
-    -- Timestamps
-    created_at::timestamp_tz as created_at,
-    cancelled_at::timestamp_tz as cancelled_at
+        -- Timestamps
+        created_at::timestamp_tz as created_at,
+        cancelled_at::timestamp_tz as cancelled_at
 
-    -- Semi-structured data
+        -- Semi-structured data
 
-from {{ active_snapshot('deel_public__client_balance_transactions_snapshot') }}
+    from {{ source('deel_public', 'client_balance_transactions') }}
+    where _fivetran_deleted = false
+)
+
+select *
+from final
