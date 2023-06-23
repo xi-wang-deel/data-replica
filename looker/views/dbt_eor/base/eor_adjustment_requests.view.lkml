@@ -298,6 +298,14 @@ view: eor_adjustment_requests {
     drill_fields: [request_details*, expense_request_details*]
   }
 
+  measure: total_amount_usd {
+    label: "Total Amount USD"
+    type: sum
+    sql: ${amount_usd} ;;
+    drill_fields: [request_details*, expense_request_details*]
+    value_format: "$#.00;($#.00)"
+  }
+
   set: request_details {
     fields: [adjustment_request_id, contract.contract_oid, contract.country, payroll_report_column_system_name, created_date, verified_date, verified_by]
   }

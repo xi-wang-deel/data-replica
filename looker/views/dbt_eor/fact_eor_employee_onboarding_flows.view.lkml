@@ -547,7 +547,9 @@ view: fact_eor_employee_onboarding_flows {
     group_label: "Timestamps"
     timeframes: [
       time,
-      date
+      date,
+      week,
+      month
     ]
     sql: CAST(${TABLE}."EX_SENT_EA_TIMESTAMP_FIRST_ATTEMPT" AS TIMESTAMP_NTZ) ;;
   }
@@ -604,9 +606,10 @@ view: fact_eor_employee_onboarding_flows {
     sql: CAST(${TABLE}."EA_SIGNING_PAUSED_TIMESTAMP" AS TIMESTAMP_NTZ) ;;
   }
 
-  # Onboarding duration
+  # FUNNEL DURATION
 
   dimension: onboarding_duration_days {
+    group_label: "Funnel Duration"
     type: number
     label: "Onboarding duration [days]"
     sql: ${TABLE}."ONBOARDING_DURATION_DAYS" ;;
@@ -615,11 +618,21 @@ view: fact_eor_employee_onboarding_flows {
   }
 
   dimension: onboarding_duration_business_days {
+    group_label: "Funnel Duration"
     type: number
     label: "Onboarding duration [business days]"
     sql: ${TABLE}."ONBOARDING_DURATION_BUSINESS_DAYS" ;;
     value_format_name: duration_days
     description: "Duration of employee onboarding in business days days (excluding weekends). Calculated as a difference between SOW signed date and EA countersigned by Deel. Only for completed onboardings."
+  }
+
+  dimension_group: duration_addition_details_approved_to_ea_sent {
+    group_label: "Funnel Duration"
+    type: duration
+    intervals: [hour,day]
+    sql_start: ${ex_approved_additonal_info_timestamp_time} ;;
+    sql_end: ${ex_sent_ea_timestamp_first_attempt_time} ;;
+    description: "Time between HRX approving the employees additional details and sending the EA to the employee"
   }
 
   # Filter by status
@@ -1394,6 +1407,23 @@ view: fact_eor_employee_onboarding_flows {
     description: "AVG duration in hours between EA signing paused and current timestamp."
     link: {label: "Paused - EA signing - detailed list"  url: "{{ since_ea_signing_paused_details._link }}&sorts=eor_employee_onboarding_flows.duration_hours_since_ea_signing_paused+desc"}
   }
+
+    # Funnel Measures
+
+  measure: median_hours_additional_details_approved_to_ea_sent {
+    group_label: "Funnel Duration"
+    type: median
+    sql: ${hours_duration_addition_details_approved_to_ea_sent} ;;
+    description: "Median time in hours from additional details approved to EA sent"
+  }
+
+  measure: av_hours_additional_details_approved_to_ea_sent {
+    group_label: "Funnel Duration"
+    type: average
+    sql: ${hours_duration_addition_details_approved_to_ea_sent} ;;
+    description: "Average time in hours from additional details approved to EA sent"
+  }
+
 
 ##########################################################
 #     DUMMY MEASURES - FOR DIFFERENT DRILL DOWN SETS     #
