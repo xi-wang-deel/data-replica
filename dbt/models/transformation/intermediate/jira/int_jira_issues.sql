@@ -136,6 +136,32 @@ user_group_array as (
     group by 1
 ),
 
+issue_domain as (
+    select
+        ifh.issue_id,
+        fo.field_option_name as issue_domain
+    from
+        active_issue_field_history as ifh
+        left join field_option as fo
+            on fo.id::string = ifh.value::string
+    where
+        ifh.field_id in ('customfield_12417')
+        and ifh.value is not null
+),
+
+sop_l2_escalation_subcategory as (
+    select
+        ifh.issue_id,
+        fo.field_option_name as l2_and_l3_main_or_sub_category
+    from
+        active_issue_field_history as ifh
+        left join field_option as fo
+            on fo.id::string = ifh.value::string
+    where
+        ifh.field_id in ('customfield_10777', 'customfield_12443', 'customfield_10627', 'customfield_11213', 'customfield_12413', 'customfield_10779', 'customfield_10883', 'customfield_10980', 'customfield_10460', 'customfield_10461', 'customfield_10463', 'customfield_10675', 'customfield_10441', 'customfield_10788', 'customfield_10787', 'customfield_10438', 'customfield_10444', 'customfield_10442', 'customfield_10453', 'customfield_10454', 'customfield_10615', 'customfield_12456', 'customfield_10937', 'customfield_10611')
+    qualify row_number() over(partition by ifh.issue_id order by ifh.field_updated_at) = 1 --supposed to be only 1 field per new SOP, but need to qualify to prevent failure for past tickets
+),
+
 issues as (
     select
         ji.issue_id,
@@ -171,7 +197,9 @@ issues as (
             else to_char(created_at,'yyyy-mm-dd')
         end as created_date_category,
         uga_rep.user_groups as reporter_groups,
-        rt.name as form_name
+        rt.name as form_name,
+        ido.issue_domain,
+        l2sub.l2_and_l3_main_or_sub_category
 
     from -- noqa: PRS
         issue as ji
@@ -207,6 +235,10 @@ issues as (
             on req.issue_id = ji.issue_id
         left join request_type as rt
             on rt.request_id = req.request_type_id
+        left join issue_domain as ido
+            on ji.issue_id = ido.issue_id
+        left join sop_l2_escalation_subcategory as l2sub
+            on l2sub.issue_id = ji.issue_id
 ),
 
 bug_discovery as (
@@ -584,6 +616,30 @@ new_oshd_notes as (
     where field_id = 'customfield_11053'
 ),
 
+sop_team as (
+    select
+        ifh.issue_id,
+        fo.field_option_name as sop_team
+    from
+        active_issue_field_history as ifh
+        left join field_option as fo
+            on fo.id::string = ifh.value::string
+    where
+        ifh.field_id = 'customfield_12657'
+),
+
+sop_escalate_to as (
+    select
+        ifh.issue_id,
+        fo.field_option_name as sop_escalate_to
+    from
+        active_issue_field_history as ifh
+        left join field_option as fo
+            on fo.id::string = ifh.value::string
+    where
+        ifh.field_id = 'customfield_12656'
+),
+
 payments_oshd_tier as (
     select
         th.issue_id,
@@ -645,33 +701,20 @@ payments_oshd_tier as (
 payin_oshd_tier as (
     select
         th.issue_id,
-        coalesce(
-                -- TIER 3 definition:
-                case when (
-                        (issue_type in ('FinTech - Invoices', 'FinTech - Fraudulent Contractor Invoice Reversal', 'TechOps - Invoices', 'TechOps - Deposit Refunds', 'TechOps - Contracts')
-                            AND (th.team__handling = 'Payments Engineering Team' OR th.team_handling = 'Payments Team'))
-                        OR
-                        (issue_type in ('TechOps - Payments')
-                            AND main_category__payments in ('Client Invoices & Payment')
-                            AND (th.team__handling = 'Payments Engineering Team' OR th.team_handling = 'Payments Team'))
-                           )
-                    then 'Tier 3' end,
-                -- TIER 2 definition:
-                case when (
-                        (issue_type in ('FinTech - Invoices', 'FinTech - Fraudulent Contractor Invoice Reversal')
-                            AND (th.team__handling in ('FinTech Operations Team', 'Technical Operations Team', 'Fintech Customer Operations Team', 'Payments Operations Team')
-                                OR th.team_handling in ('Fintech Ops', 'Technical Operations')))
-                            OR
-                        (issue_type in ('TechOps - Contracts','TechOps - Invoices','TechOps - Deposit Refunds','TechOps - EOR','TechOps - Other')
-                            AND (th.team__handling in ('Cards Operations Team', 'FinTech Operations Team', 'Payments Operations Team')
-                                OR th.team_handling in ('Fintech Ops')))
-                            OR
-                        (issue_type = 'TechOps - Payments'
-                            AND main_category__payments in ('Client Invoices & Payment')
-                            AND (th.team_handling in ('Technical Operations', 'Fintech Ops')))
-                            )
-                    then 'Tier 2' end
-                ) as payin_oshd_tier
+        case when (
+                (issue_type in ('FinTech - Invoices', 'FinTech - Fraudulent Contractor Invoice Reversal')
+                    AND (th.team__handling in ('FinTech Operations Team', 'Technical Operations Team', 'Fintech Customer Operations Team', 'Payments Operations Team')
+                        OR th.team_handling in ('Fintech Ops', 'Technical Operations')))
+                    OR
+                (issue_type in ('TechOps - Contracts','TechOps - Invoices','TechOps - Deposit Refunds','TechOps - EOR','TechOps - Other')
+                    AND (th.team__handling in ('Cards Operations Team', 'FinTech Operations Team', 'Payments Operations Team')
+                        OR th.team_handling in ('Fintech Ops')))
+                    OR
+                (issue_type = 'TechOps - Payments'
+                    AND main_category__payments in ('Client Invoices & Payment')
+                    AND (th.team_handling in ('Technical Operations', 'Fintech Ops')))
+                    )
+            then 'Tier 2' end as payin_oshd_tier
     from
         team_handling as th
         left join issues as i
@@ -684,35 +727,39 @@ payin_oshd_tier as (
 payout_oshd_tier as (
     select
         th.issue_id,
-        coalesce(
-                -- TIER 3 definition:
-                case when (
-                        (issue_type in ('FinTech - EOR Payments', 'FinTech - Withdrawal', 'FinTech - Withdrawal - Others')
-                            AND (th.team__handling = 'Payments Engineering Team' OR th.team_handling = 'Payments Team'))
-                        OR
-                        (issue_type in ('TechOps - Payments')
-                            AND main_category__payments in ('Contractor Withdrawals', 'EOR Payments')
-                            AND (th.team__handling = 'Payments Engineering Team' OR th.team_handling = 'Payments Team'))
-                           )
-                    then 'Tier 3' end,
-                -- TIER 2 definition:
-                case when (
-                        (issue_type in ('FinTech - EOR Payments', 'FinTech - Withdrawal', 'FinTech - Withdrawal - Others')
-                            AND (th.team__handling in ('FinTech Operations Team', 'Technical Operations Team', 'Fintech Customer Operations Team', 'Payments Operations Team', 'Cards Operations Team')
-                                OR th.team_handling in ('Fintech Ops', 'Technical Operations')))
-                            OR
-                        (issue_type = 'TechOps - Payments'
-                            AND main_category__payments in ('Contractor Withdrawals', 'EOR Payments')
-                            AND (th.team_handling in ('Technical Operations', 'Fintech Ops')))
-                            )
-                    then 'Tier 2' end
-                ) as payout_oshd_tier
+        case when (
+                (issue_type in ('FinTech - EOR Payments', 'FinTech - Withdrawal', 'FinTech - Withdrawal - Others')
+                    AND (th.team__handling in ('FinTech Operations Team', 'Technical Operations Team', 'Fintech Customer Operations Team', 'Payments Operations Team', 'Cards Operations Team')
+                        OR th.team_handling in ('Fintech Ops', 'Technical Operations')))
+                    OR
+                (issue_type = 'TechOps - Payments'
+                    AND main_category__payments in ('Contractor Withdrawals', 'EOR Payments')
+                    AND (th.team_handling in ('Technical Operations', 'Fintech Ops')))
+                    )
+            then 'Tier 2' end as payout_oshd_tier
     from
         team_handling as th
         left join issues as i
             on th.issue_id = i.issue_id
         left join main_category__payments as mcp
             on th.issue_id = mcp.issue_id
+    where i.project_key = 'OSHD'
+),
+
+updated_oshd_tiers as (
+    select
+        i.issue_id,
+
+        -- TIER 3 definitions (updated):
+        case when sop_t.sop_team = 'Pay-Ins' and sop_et.sop_escalate_to = 'Pay-Ins' then 'Tier 3' end as payin_oshd_tier_3,
+        case when sop_t.sop_team = 'Pay-Outs' and sop_et.sop_escalate_to = 'Pay-Outs' then 'Tier 3' end as payout_oshd_tier_3,
+        -- This is not enough here, we'll need to further split Deel Card & Advance to separate categories with further mapping:
+        case when sop_t.sop_team = 'Deel Card & Advance' and sop_et.sop_escalate_to = 'Deel Card & Advance' then 'Tier 3' end as deel_card_and_advance_oshd_tier_3
+    from issues as i
+        left join sop_team as sop_t
+            on i.issue_id = sop_t.issue_id
+        left join sop_escalate_to as sop_et
+            on i.issue_id = sop_et.issue_id
     where i.project_key = 'OSHD'
 ),
 
@@ -1776,19 +1823,6 @@ gp_require_deployement as (
         and ifh.value is not null
 ),
 
-issue_domain as (
-    select
-        ifh.issue_id,
-        fo.field_option_name as issue_domain
-    from
-        active_issue_field_history as ifh
-        left join field_option as fo
-            on fo.id::string = ifh.value::string
-    where
-        ifh.field_id in ('customfield_12417')
-        and ifh.value is not null
-),
-
 components_health_design_system as (
     select
         ifh.issue_id,
@@ -2368,43 +2402,6 @@ issue_ever_3rd_party_enquiry as (
     group by 1
 ),
 
-sop_l2_escalation_subcategory as (
-    select
-        ifh.issue_id,
-        fo.field_option_name as l2_and_l3_main_or_sub_category
-    from
-        active_issue_field_history as ifh
-        left join field_option as fo
-            on fo.id::string = ifh.value::string
-    where
-        ifh.field_id in ('customfield_10777', 'customfield_12443', 'customfield_10627', 'customfield_11213', 'customfield_12413', 'customfield_10779', 'customfield_10883', 'customfield_10980', 'customfield_10460', 'customfield_10461', 'customfield_10463', 'customfield_10675', 'customfield_10441', 'customfield_10788', 'customfield_10787', 'customfield_10438', 'customfield_10444', 'customfield_10442', 'customfield_10453', 'customfield_10454', 'customfield_10615', 'customfield_12456', 'customfield_10937', 'customfield_10611')
-    qualify row_number() over(partition by ifh.issue_id order by ifh.field_updated_at) = 1 --supposed to be only 1 field per new SOP, but need to qualify to prevent failure for past tickets
-),
-
-sop_team as (
-    select
-        ifh.issue_id,
-        fo.field_option_name as sop_team
-    from
-        active_issue_field_history as ifh
-        left join field_option as fo
-            on fo.id::string = ifh.value::string
-    where
-        ifh.field_id = 'customfield_12657'
-),
-
-sop_escalate_to as (
-    select
-        ifh.issue_id,
-        fo.field_option_name as sop_escalate_to
-    from
-        active_issue_field_history as ifh
-        left join field_option as fo
-            on fo.id::string = ifh.value::string
-    where
-        ifh.field_id = 'customfield_12656'
-),
-
 cxaa_request_type as (
     select
         ifh.issue_id,
@@ -2676,6 +2673,8 @@ combine as (
         noisc.oshd_issue_sub_category,
         pot.payments_oshd_tier,
         piot.payin_oshd_tier,
+        uot.payin_oshd_tier_3,
+        uot.payout_oshd_tier_3,
         poot.payout_oshd_tier,
         dcot.deel_card_oshd_tier,
         daot.deel_advance_oshd_tier,
@@ -2762,7 +2761,7 @@ combine as (
             when ilsp.issue_description not ilike '%admin.deel.training%' and labels_array::text ilike '%Redlining%'
                 then substring(regexp_substr(ilsp.issue_description, 'https://admin.deel.network/contracts\\W+\\w+'), len('https://admin.deel.network/contracts/')+1)
         end as ea_redlining_contract_oid,
-        ido.issue_domain,
+        ilsp.issue_domain,
         iff(laba.labels_array::text ilike '%escalated-l3%', true, false) as is_l3_escalated,
         cti.customer_tier,
         ch.components_health,
@@ -2811,7 +2810,7 @@ combine as (
         ieoh.was_ever_onhold_on_3rd_party,
         ieen.was_ever_on_3rd_party_enquiry_status,
         mrecr.manual_redlines_ea_change_required,
-        l2sub.l2_and_l3_main_or_sub_category,
+        ilsp.l2_and_l3_main_or_sub_category,
         spt.sop_team,
         seto.sop_escalate_to,
         cxrt.cxaa_request_type,
@@ -2883,6 +2882,8 @@ combine as (
             on ilsp.issue_id = pot.issue_id
         left join payin_oshd_tier as piot
             on ilsp.issue_id = piot.issue_id
+        left join updated_oshd_tiers as uot
+            on ilsp.issue_id = uot.issue_id
         left join payout_oshd_tier as poot
             on ilsp.issue_id = poot.issue_id
         left join deel_card_oshd_tier as dcot
@@ -3039,8 +3040,8 @@ combine as (
             on ilsp.issue_id = gprd.issue_id
         left join ea_redlines ear
             on ilsp.issue_id = ear.issue_id
-        left join issue_domain as ido
-            on ilsp.issue_id = ido.issue_id
+        --left join issue_domain as ido
+        --    on ilsp.issue_id = ido.issue_id
         left join admin_contract_link as acl
             on ilsp.issue_id = acl.issue_id
         left join organization_id as oid
@@ -3133,8 +3134,8 @@ combine as (
                 on ieen.issue_id = ilsp.issue_id
         left join manual_redlines_ea_change_required as mrecr
                 on mrecr.issue_id = ilsp.issue_id
-        left join sop_l2_escalation_subcategory as l2sub
-                on l2sub.issue_id = ilsp.issue_id
+        --left join sop_l2_escalation_subcategory as l2sub
+        --        on l2sub.issue_id = ilsp.issue_id
         left join sop_team as spt
                 on spt.issue_id = ilsp.issue_id
         left join rr_slack_channel as rrsc
@@ -3245,7 +3246,9 @@ select distinct
     oshd_issue_sub_category,
     payments_oshd_tier,
     payin_oshd_tier,
+    payin_oshd_tier_3,
     payout_oshd_tier,
+    payout_oshd_tier_3,
     deel_card_oshd_tier,
     deel_advance_oshd_tier,
     onboarding_oshd_tier,
