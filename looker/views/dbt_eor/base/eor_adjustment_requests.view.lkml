@@ -228,7 +228,7 @@ view: eor_adjustment_requests {
 
   dimension: expense_admin_link {
     type: string
-    sql: concat('https://admin.deel.network/dashboards/payroll_documents/expenses/', ${adjustment_request_id}) ;;
+    sql: concat('https://admin.deel.network/payroll/eor/expenses/', ${adjustment_request_id}) ;;
   }
 
   dimension_group: from_client_approved_to_verified {
