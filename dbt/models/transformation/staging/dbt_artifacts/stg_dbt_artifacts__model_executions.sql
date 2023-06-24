@@ -1,15 +1,22 @@
+-- stg_dbt_artifacts__model_executions.sql
+
 {{ config(
-    materialized = "view",
-    schema = "dbt_artifacts",
-    tags = ["daily"]
+    materialized = 'view',
+    schema = 'dbt_artifacts',
+    tags = ['daily']
 ) }}
 
-select
-    command_invocation_id as invocation_id,
-    schema,
-    name as model,
-    node_id,
-    run_started_at as dbt_run_started_at,
-    query_completed_at as dbt_run_completed_at,
-    total_node_runtime as total_run_time_seconds_dbt
-from {{ source('dbt_artifacts', 'model_executions') }}
+with final as (
+    select
+        command_invocation_id as invocation_id,
+        schema,
+        name as model,
+        node_id,
+        run_started_at as dbt_run_started_at,
+        query_completed_at as dbt_run_completed_at,
+        total_node_runtime as total_run_time_seconds_dbt
+    from {{ source('dbt_artifacts', 'model_executions') }}
+)
+
+select *
+from final
