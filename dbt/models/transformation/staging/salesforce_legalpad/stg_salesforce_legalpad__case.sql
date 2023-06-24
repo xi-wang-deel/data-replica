@@ -1,4 +1,4 @@
---stg_salesforce_legalpad__case.sql
+-- stg_salesforce_legalpad__case.sql
 
 {{
   config(
@@ -16,6 +16,7 @@ with source as (
         -- all case fields
         *
     from {{ source('salesforce_legalpad', 'case') }}
+    where _fivetran_deleted = false
     )
 
 select *
