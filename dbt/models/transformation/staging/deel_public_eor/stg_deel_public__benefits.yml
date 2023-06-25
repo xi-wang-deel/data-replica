@@ -1,0 +1,36 @@
+version: 2
+
+models:
+  - name: stg_deel_public__benefits
+    description: |
+      Data Owner: Maciej Szturo, Data EOR Analytics Team
+
+      Slack Channel ID: C05C6K760TA
+
+      DEV Owner: Dmitry Shamshurin, EOR OC Team
+
+      Staging file containing data from the raw table public.benefits.
+
+    columns:
+      - name: benefit_id
+        description: |
+          {{ doc("deel_public_eor__benefits_benefit_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: name
+        description: |
+          {{ doc("deel_public_eor__benefits_name") }}
+
+      - name: description
+        description: |
+          {{ doc("deel_public_eor__benefits_description") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_public_eor__benefits_created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_public_eor__benefits_updated_at") }}
