@@ -37,7 +37,7 @@ eor_contracts as (
         contract_id,
         eor_id,
         employment_country
-    from {{ ref('stg_deel_public_eor__eor_contracts') }}
+    from {{ ref('stg_deel_public__eor_contracts') }}
 ),
 
 -- TODO: update snapshot and add staging (snapshot is missing new columns)

@@ -100,12 +100,12 @@ onboarding_assignments as ( -- Todo: remove this section once the sf historical 
 
 --------------
 
-stg_deel_public_eor__eor_contracts as (
+stg_deel_public__eor_contracts as (
     select
         ec.contract_id,
         ec.has_work_visa,
         ec.was_migrated_to_gp
-    from {{ ref('stg_deel_public_eor__eor_contracts') }} as ec
+    from {{ ref('stg_deel_public__eor_contracts') }} as ec
 ),
 
 final as (
@@ -220,7 +220,7 @@ final as (
             and cc.analysed_month = sa.activity_month
         left join onboarding_assignments as oa
             on oa.organization_id = cc.organization_id
-        left join stg_deel_public_eor__eor_contracts as ec
+        left join stg_deel_public__eor_contracts as ec
             on ec.contract_id = cc.contract_id
 )
 
