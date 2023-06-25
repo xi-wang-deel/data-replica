@@ -1,0 +1,83 @@
+version: 2
+
+models:
+  - name: stg_roots_engage_ninja__pto_request
+    description: |
+      Data Owner: Elijah Evans, Platform Data Team
+      Slack Channel ID: C05B5SLE8CX
+
+      DEV Owner: Douglas Franklin, Roots
+
+      This model is for storing the current records of PTO Requests table from the Roots Engage Ninja db.
+
+    columns:
+      - name: engage_ninja_pto_request_id
+        description: |
+          {{ doc("roots_engage_ninja__pto_request_engage_ninja_pto_request_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: original_approver_id
+        description: |
+          {{ doc("roots_engage_ninja__pto_request_original_approver_id") }}
+
+      - name: approver_id
+        description: |
+          {{ doc("roots_engage_ninja__pto_request_approver_id") }}
+
+      - name: profile_id
+        description: |
+          {{ doc("roots_engage_ninja__pto_request_profile_id") }}
+
+      - name: ooo_type_id
+        description: |
+          {{ doc("roots_engage_ninja__pto_request_ooo_type_id") }}
+
+      - name: status
+        description: |
+          {{ doc("roots_engage_ninja__pto_request_status") }}
+
+      - name: is_modified
+        description: |
+          {{ doc("roots_engage_ninja__pto_request_is_modified") }}
+
+      - name: is_retroactive
+        description: |
+          {{ doc("roots_engage_ninja__pto_request_is_retroactive") }}
+
+      - name: is_muted
+        description: |
+          {{ doc("roots_engage_ninja__pto_request_is_muted") }}
+
+      - name: returned_early_on_date
+        description: |
+          {{ doc("roots_engage_ninja__pto_request_returned_early_on_date") }}
+
+      - name: start_date
+        description: |
+          {{ doc("roots_engage_ninja__pto_request_start_date") }}
+
+      - name: end_date
+        description: |
+          {{ doc("roots_engage_ninja__pto_request_end_date") }}
+
+      - name: modified_at
+        description: |
+          {{ doc("roots_engage_ninja__pto_request_modified_at") }}
+
+      - name: end_time
+        description: |
+          {{ doc("roots_engage_ninja__pto_request_end_time") }}
+
+      - name: start_time
+        description: |
+          {{ doc("roots_engage_ninja__pto_request_start_time") }}
+
+      - name: status_updated_at
+        description: |
+          {{ doc("roots_engage_ninja__pto_request_status_updated_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("roots_engage_ninja__pto_request_created_at") }}
