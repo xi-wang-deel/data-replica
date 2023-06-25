@@ -1,0 +1,90 @@
+name: data-pr
+on:
+  pull_request:
+    branches:
+      - master
+  workflow_call:
+    inputs:
+      runner-label:
+        description: 'Assign custom runner to this workflow'
+        required: false
+        type: string
+        default: 'global-general'
+
+jobs:
+  data:
+    runs-on: ['${{ inputs.runner-label }}']
+    defaults:
+      run:
+        working-directory: ./app
+    steps:
+      - uses: actions/checkout@v3
+      - name: Install aws-cli
+        id: install-aws-cli
+        uses: unfor19/install-aws-cli-action@v1
+        with:
+          version: 2
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v2
+        with:
+          role-to-assume: arn:aws:iam::221581667315:role/github-action-data
+          aws-region: eu-west-1
+          mask-aws-account-id: 'false'
+      - name: get-secrets
+        uses: aws-actions/aws-secretsmanager-get-secrets@v1
+        with:
+          secret-ids: |
+            arn:aws:secretsmanager:eu-west-1:221581667315:secret:data/prod/doppler-tBfDpQ
+          parse-json-secrets: true
+      - name: dbt qa config
+        uses: mikefarah/yq@master
+        with:
+          cmd: |
+            yq eval ".vars.raw_db = \"$RAW_DB\"" -i dbt/dbt_project.yml
+          env:
+            RAW_DB: RAW
+      - name: run sql
+        uses: python:3.7.10-slim
+        with:
+          cmd: |
+            export PYTHONPATH=./app/orchestration
+            touch "$PRIVATE_KEY_PATH"
+            chmod 777 "$PRIVATE_KEY_PATH"
+            echo ${{ env.DATA_PROD_DOPPLER_SNOWFLAKE_DRONE_USER_PRIVATE_KEY }} >> "$PRIVATE_KEY_PATH"
+            pip3 -q install -r orchestration/adhoc_sql/requirements.txt
+            python3 orchestration/adhoc_sql/run_sql.py adhoc-tests
+          env:
+            PRIVATE_KEY_PATH: dbt/rsa_key.p8
+      - name: python lint
+        uses: python:3.7.10-slim
+        with:
+          cmd: |
+            pip3 -q install -r orchestration/python_lint/requirements.txt
+            flake8 --config=orchestration/python_lint/.flake8  . && echo "Congrats, no lint issues were found!"
+      - name: sql lint
+        uses: python:3.7.10-slim
+        with:
+          cmd: |
+            export PYTHONPATH=./app/orchestration
+            export DBT_PROFILES_DIR=./app/dbt
+            touch "$PRIVATE_KEY_PATH"
+            chmod 777 "$PRIVATE_KEY_PATH"
+            echo ${{ env.DATA_PROD_DOPPLER_SNOWFLAKE_DRONE_USER_PRIVATE_KEY }} >> "$PRIVATE_KEY_PATH"
+            pip3 -q install -r orchestration/sql_lint/requirements.txt
+            python3 orchestration/sql_lint/SQLFluff.py
+            sh fluff.sh
+          env:
+            PRIVATE_KEY_PATH: dbt/rsa_key.p8
+      - name: dbt test
+        uses: python:3.7.10-slim
+        with:
+          cmd: |
+            export PYTHONPATH=./app/orchestration
+            export DBT_PROFILES_DIR=./app/dbt
+            touch "$PRIVATE_KEY_PATH"
+            chmod 777 "$PRIVATE_KEY_PATH"
+            echo ${{ env.DATA_PROD_DOPPLER_SNOWFLAKE_DRONE_USER_PRIVATE_KEY }} >> "$PRIVATE_KEY_PATH"
+            pip3 -q install -r orchestration/dbt_test/requirements.txt
+            python3 orchestration/dbt_test/model_test.py
+          env:
+            PRIVATE_KEY_PATH: dbt/rsa_key.p8
