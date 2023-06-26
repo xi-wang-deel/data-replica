@@ -2,6 +2,6 @@ version: 2
 
 sources:
   - name: machine_learning_deel
-    database: TRANSFORMATION
+    database: transformation
     tables:
       - name: org_churn_prediction

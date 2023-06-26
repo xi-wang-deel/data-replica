@@ -1,0 +1,9 @@
+version: 2
+
+sources:
+  - name: machine_learning_python_deel
+    database: analytics
+    schema: dbt_machine_learning
+    tables:
+      - name: fincrime_duplicate_profiles
+      - name: zd_sentiment

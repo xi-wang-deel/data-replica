@@ -427,8 +427,10 @@ hr_integrations_synced as (
 
 support_tickets as (
     select
+        t.ticket_id,
         t.organization_id,
         t.created_at,
+        s.sentiment,
         t.custom_agent_csat_score,
         t.custom_deel_cs_csat_score,
         t.custom_agent_empathy_score,
@@ -443,6 +445,8 @@ support_tickets as (
             on t.ticket_id = ch.ticket_id
         left join {{ ref('zendesk_support_deel__groups') }} as g
             on t.group_id = g.group_id
+        left join {{ source('machine_learning_python_deel', 'zd_sentiment') }} as s
+            on t.ticket_id = s.ticket_id
     where
         t.status != 'deleted'
         --- the following filters out anything that's not a user-created ticket
@@ -454,7 +458,7 @@ support_tickets as (
         and t.last_chat_load_root_cause not like '%other__internal_email'
         and t.last_chat_load_root_cause not like '%other__random/spam__random/spam'
         and t.last_chat_load_root_cause not like '%other__duplicate_conversation__duplicate_conversation'
-    group by 1, 2, 3, 4, 5, 6
+    group by 1, 2, 3, 4, 5, 6, 7, 8
 ),
 
 support_tickets_metrics as (
@@ -465,6 +469,10 @@ support_tickets_metrics as (
             as tickets_created_1_month,
         sum(case when t.created_at >= (oma.analysed_month - interval '3 months') then 1 else 0 end)
             as tickets_created_3_months,
+        avg(case when t.created_at >= (oma.analysed_month - interval '1 month') then t.sentiment end)
+            as avg_sentiment_1_month,
+        avg(case when t.created_at >= (oma.analysed_month - interval '3 month') then t.sentiment end)
+            as avg_sentiment_3_months,
         avg(case when t.created_at >= (oma.analysed_month - interval '1 month') then t.custom_agent_csat_score end)
             as avg_user_csat_score_1_month,
         avg(case when t.created_at >= (oma.analysed_month - interval '3 month') then t.custom_agent_csat_score end)
@@ -483,8 +491,10 @@ support_tickets_metrics as (
             as avg_wait_times_3_months
     from
         org_monthly_analysis as oma
+        left join {{ ref('zd_tickets_org_mapping') }} as m
+            on m.organization_id = oma.organization_id
         left join support_tickets as t
-            on t.organization_id = oma.organization_id
+            on t.ticket_id = m.ticket_id
     where t.created_at < oma.analysed_month
     group by 1, 2
 )
@@ -575,14 +585,16 @@ select
     coalesce(his.total_synced_contractors, 0) as total_synced_hr_contractors,
     coalesce(stm.tickets_created_1_month, 0) as tickets_created_1_month,
     coalesce(stm.tickets_created_3_months, 0) as tickets_created_3_months,
-    coalesce(stm.avg_user_csat_score_1_month, 0) as avg_user_csat_score_1_month,
-    coalesce(stm.avg_user_csat_score_3_months, 0) as avg_user_csat_score_3_months,
-    coalesce(stm.avg_qa_csat_score_1_month, 0) as avg_qa_csat_score_1_month,
-    coalesce(stm.avg_qa_csat_score_3_months, 0) as avg_qa_csat_score_3_months,
-    coalesce(stm.avg_qa_empathy_score_1_month, 0) as avg_qa_empathy_score_1_month,
-    coalesce(stm.avg_qa_empathy_score_3_months, 0) as avg_qa_empathy_score_3_months,
-    coalesce(stm.avg_wait_times_1_month, 0) as avg_wait_times_1_month,
-    coalesce(stm.avg_wait_times_3_months, 0) as avg_wait_times_3_months,
+    coalesce(stm.avg_sentiment_1_month, 0.21) as avg_sentiment_1_month,
+    coalesce(stm.avg_sentiment_3_months, 0.21) as avg_sentiment_3_months,
+    coalesce(stm.avg_user_csat_score_1_month, 4.5) as avg_user_csat_score_1_month,
+    coalesce(stm.avg_user_csat_score_3_months, 4.5) as avg_user_csat_score_3_months,
+    coalesce(stm.avg_qa_csat_score_1_month, 4.5) as avg_qa_csat_score_1_month,
+    coalesce(stm.avg_qa_csat_score_3_months, 4.5) as avg_qa_csat_score_3_months,
+    coalesce(stm.avg_qa_empathy_score_1_month, 4.5) as avg_qa_empathy_score_1_month,
+    coalesce(stm.avg_qa_empathy_score_3_months, 4.5) as avg_qa_empathy_score_3_months,
+    coalesce(stm.avg_wait_times_1_month, 0.9) as avg_wait_times_1_month,
+    coalesce(stm.avg_wait_times_3_months, 0.9) as avg_wait_times_3_months,
     coalesce(oma.count_contracts_expected, 0) as count_contracts_expected,
     coalesce(oma.count_contracts_new, 0) as count_contracts_new,
     coalesce(oma.count_contracts_upsell, 0) as count_contracts_upsell,
