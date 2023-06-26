@@ -286,6 +286,12 @@ view: dim_organization {
     sql: ${TABLE}."COMPANY_SEGMENT" ;;
   }
 
+  dimension: account_csm_segment {
+    type: string
+    description: 'This is a field for CS team to tier/segment accounts based on ARR and company size.'
+    sql: ${TABLE}."ACCOUNT_CSM_SEGMENT" ;;
+  }
+
   dimension: industry {
     type: string
     sql: ${TABLE}."INDUSTRY" ;;

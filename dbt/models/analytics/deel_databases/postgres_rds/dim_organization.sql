@@ -292,6 +292,7 @@ select distinct
     ssa.source,
     coalesce(ssa.company_size_segment, 'No SF Data') as company_size_segment,
     ssa.company_segment,
+    ssa.account_csm_segment, -- this is a segmenting specific to cs team
     ssa.industry as industry,
     ssa.owner_id,
     ssu_ao.user_name as account_owner,
