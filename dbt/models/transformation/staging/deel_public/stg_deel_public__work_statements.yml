@@ -1,6 +1,6 @@
 version: 2
 
-snapshots:
+models:
   - name: stg_deel_public__work_statements
     description: |
       Data Owner: Isin Pesch, Contractor Data Team
