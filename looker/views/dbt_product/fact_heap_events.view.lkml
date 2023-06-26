@@ -156,7 +156,6 @@ view: fact_heap_events {
 # MEASURES #
 ############
 
-
   measure: count_distinct_events {
     type: count_distinct
     sql: ${heap_event_id} ;;
@@ -167,4 +166,35 @@ view: fact_heap_events {
     sql: ${heap_user_id} ;;
   }
 
+
+############
+# PARMATERS #
+############
+
+parameter: date_granularity {
+  type: unquoted
+  allowed_value: {
+    label: "Day"
+    value: "day"
+  }
+  allowed_value: {
+    label: "Week"
+    value: "week"
+  }
+}
+
+#################
+# DYNAMIC FIELDS #
+#################
+
+  dimension: event_timestamp_dynamic {
+    sql:
+    {% if date_granularity._parameter_value == 'day' %}
+      ${event_timestamp_date}
+    {% elsif date_granularity._parameter_value == 'week' %}
+      ${event_timestamp_week}
+    {% else %}
+      ${event_timestamp_week}
+    {% endif %};;
+  }
 }
