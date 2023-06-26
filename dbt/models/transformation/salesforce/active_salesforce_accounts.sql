@@ -20,6 +20,7 @@ select
     iff(a.account_source_detail_c is null, 'not-set', a.account_source_detail_c) as account_source_details,
     a.vitally_target_first_payment_date_c as target_first_payment_date,
     a.cs_customer_tier_c as cs_customer_tier,
+    a.client_segment_c as account_csm_segment,
     a.main_poc_territory_c as main_poc_territory,
     a.ex_owner_c as experience_owner,
     a.type as account_type,
