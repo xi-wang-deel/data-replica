@@ -7,8 +7,8 @@ view: equipment_activity {
       hofy_equipment_id,
       delivered_at_raw,
       collection_requested_at_raw,
-      hofy_equipment_created_at_raw,
       hofy_equipment_contract_id,
+      hofy_equipment_contract_type,
       hofy_organization_id
     ]
   }
@@ -19,9 +19,8 @@ view: equipment_activity {
       contractor_signed_at_raw,
       completed_at_raw,
       provided_equipment_contract_id,
-      provided_equipment_organization_id,
-      count_distinct_provided_equipment,
-      count_distinct_provided_equipment_contracts
+      provided_equipment_contract_type,
+      provided_equipment_organization_id
     ]
   }
 
@@ -31,9 +30,8 @@ view: equipment_activity {
       activated_at_raw,
       deactivated_at_raw,
       any_equipment_contract_id,
-      any_equipment_organization_id,
-      count_distinct_any_equipment,
-      count_distinct_any_equipment_contracts
+      any_equipment_contract_type,
+      any_equipment_organization_id
     ]
   }
 
@@ -56,6 +54,11 @@ view: equipment_activity {
   dimension: any_equipment_contract_id {
     type: number
     sql: ${TABLE}."ANY_EQUIPMENT_CONTRACT_ID" ;;
+  }
+
+  dimension: any_equipment_contract_type {
+    type: string
+    sql: ${TABLE}."ANY_EQUIPMENT_CONTRACT_TYPE" ;;
   }
 
   dimension: any_equipment_id {
@@ -170,6 +173,11 @@ view: equipment_activity {
     sql: ${TABLE}."HOFY_EQUIPMENT_CONTRACT_ID" ;;
   }
 
+  dimension: hofy_equipment_contract_type {
+    type: string
+    sql: ${TABLE}."HOFY_EQUIPMENT_CONTRACT_TYPE" ;;
+  }
+
   dimension_group: hofy_equipment_created_at {
     group_label: "Hofy Equipment Created At"
     label: ""
@@ -226,6 +234,11 @@ view: equipment_activity {
   dimension: provided_equipment_id {
     type: number
     sql: ${TABLE}."PROVIDED_EQUIPMENT_ID" ;;
+  }
+
+  dimension: provided_equipment_contract_type {
+    type: string
+    sql: ${TABLE}."PROVIDED_EQUIPMENT_CONTRACT_TYPE" ;;
   }
 
   dimension: provided_equipment_organization_id {

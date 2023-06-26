@@ -869,44 +869,9 @@ explore: wework_activity {
   }
 }
 
-explore: hofy_activity {
-  label: "Hofy Activity"
-  view_label: "Hofy Activity"
-  join: fact_contracts {
-    view_label: "Contracts"
-    type:  left_outer
-    relationship: many_to_one
-    sql_on: ${hofy_activity.contract_id} = ${fact_contracts.contract_id} ;;
-  }
-}
-
 explore: equipment_activity {
   label: "Equipment Activity"
   view_label: "Equipment Activity"
-  join: any_equipment_contracts {
-    from:  fact_contracts
-    view_label: "Any Equipment Contracts"
-    type:  left_outer
-    relationship: many_to_one
-    sql_on: ${equipment_activity.any_equipment_contract_id} = ${any_equipment_contracts.contract_id} ;;
-    fields: [any_equipment_contracts.contract_type]
-  }
-  join: provided_equipment_contracts {
-    from:  fact_contracts
-    view_label: "Provided Equipment Contracts"
-    type:  left_outer
-    relationship: many_to_one
-    sql_on: ${equipment_activity.provided_equipment_contract_id} = ${provided_equipment_contracts.contract_id} ;;
-    fields: [provided_equipment_contracts.contract_type]
-  }
-  join: hofy_equipment_contracts {
-    from:  fact_contracts
-    view_label: "Hofy Equipment Contracts"
-    type:  left_outer
-    relationship: many_to_one
-    sql_on: ${equipment_activity.hofy_equipment_contract_id} = ${hofy_equipment_contracts.contract_id} ;;
-    fields: [hofy_equipment_contracts.contract_type]
-  }
 }
 
 explore: dpa_activity {
