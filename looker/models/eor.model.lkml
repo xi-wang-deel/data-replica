@@ -462,6 +462,13 @@ explore: eor_contracts {
     sql_on: ${eor_contracts_base.eor_contract_id} = ${eor_tax_reduction.eor_contract_id} ;;
     relationship: one_to_many
   }
+  join: eor_employee_post_onboarding_tasks {
+    from: eor_employee_post_onboarding_tasks
+    view_label: "Post onboarding tasks"
+    type: left_outer
+    sql_on: ${eor_contracts_base.eor_contract_id} = ${eor_employee_post_onboarding_tasks.eor_contract_id} ;;
+    relationship: one_to_many
+  }
 
 }
 

@@ -1,8 +1,8 @@
 -- stg_deel_public_eor__eor_employee_post_onboardings.sql
 
 {{ config(
-    materialized = "view",
-    schema = "deel_public",
+    materialized = 'view',
+    schema = 'deel_public',
     tags = ['hourly', 'eor']
 ) }}
 
