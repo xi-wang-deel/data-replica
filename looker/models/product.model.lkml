@@ -1052,3 +1052,33 @@ explore: deel_pto_jira_reassignments {
     relationship: one_to_many
   }
 }
+
+
+explore: tax_form_summaries {
+  from: tax_form_summaries
+
+  join: tax_forms {
+    from: tax_forms
+    type: left_outer
+    relationship: many_to_many
+    sql_on: ${tax_forms.contractor_id} = ${tax_form_summaries.contractor_id}
+          and ${tax_forms.legal_entity_id} = ${tax_form_summaries.legal_entity_id}
+          and ${tax_forms.deleted_raw} is null;;
+  }
+
+  join: tax_form_1099 {
+    from: tax_form_1099
+    type: left_outer
+    relationship: many_to_many
+    sql_on: ${tax_form_1099.tax_form_id} = ${tax_forms.tax_form_id}
+            and ${tax_form_1099.tax_year} = ${tax_form_summaries.year}
+            and ${tax_form_1099.deleted_raw} is null;;
+  }
+
+  join: legal_entity {
+    from: dim_legal_entity
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${legal_entity_id} = ${legal_entity.legal_entity_id};;
+  }
+}
