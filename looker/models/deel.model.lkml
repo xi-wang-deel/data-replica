@@ -294,12 +294,6 @@ explore: fact_contracts {
     relationship: one_to_one
     sql_on: ${fact_eor_contracts.eor_id} = ${dim_eors.eor_id} ;;
   }
-  join: fact_background_checks {
-    type: left_outer
-    relationship: one_to_many
-    fields: [contract_id, fact_background_checks.background_check_id]
-    sql_on: ${fact_contracts.contract_id} = ${fact_background_checks.contract_id} ;;
-  }
 }
 
 explore: child_invoices {
