@@ -430,7 +430,7 @@ support_tickets as (
         t.ticket_id,
         t.organization_id,
         t.created_at,
-        s.sentiment,
+        s.ticket_sentiment as sentiment,
         t.custom_agent_csat_score,
         t.custom_deel_cs_csat_score,
         t.custom_agent_empathy_score,
@@ -445,7 +445,7 @@ support_tickets as (
             on t.ticket_id = ch.ticket_id
         left join {{ ref('zendesk_support_deel__groups') }} as g
             on t.group_id = g.group_id
-        left join {{ source('machine_learning_python_deel', 'zd_sentiment') }} as s
+        left join {{ ref('stg_machine_learning_analytics_deel__zd_sentiment') }} as s
             on t.ticket_id = s.ticket_id
     where
         t.status != 'deleted'

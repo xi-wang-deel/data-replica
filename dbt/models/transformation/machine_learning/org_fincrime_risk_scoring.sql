@@ -84,7 +84,7 @@ duplicate_profiles as (
         max(case when p.profile_type = 'contractor' then 1 else 0 end) as score_duplicate_ic,
         max(case when p.is_eor = true then 1 else 0 end) as score_duplicate_eor
     from
-        {{ source('machine_learning_python_deel', 'fincrime_duplicate_profiles') }} d
+        {{ source('machine_learning_analytics_deel', 'fincrime_duplicate_profiles') }} d
         join {{ ref('stg_deel_public__profile') }} p on d.duplicate_id = p.profile_id
     where
         p.profile_type in ('client', 'contractor')
