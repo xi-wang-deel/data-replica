@@ -412,6 +412,17 @@ eor_country_data as (
         is_fx_currency_allowed
 
     from {{ ref('dim_eor_country_data') }}
+),
+
+redline_request as (
+    select
+    
+        eor_contract_id,
+        min(created_at) as first_redline_requested_at,
+        count(redline_request_id) as redline_request_count
+
+    from {{ ref('int_eor_redline_requests') }} 
+    group by 1
 )
 
 
@@ -507,6 +518,10 @@ select
     ec.is_final_invoice_paid,
     ec.was_migrated_to_gp,
     ec.is_payroll_eligible,
+    ec.deel_sign_sow_at,
+    ec.client_sign_sow_at,
+    ec.employee_sign_ea_at,
+    ec.deel_countersign_ea_at,
     -- MSA fields
     ec.msa_template_name,
     ec.msa_has_attachment,
@@ -546,6 +561,12 @@ select
     iff(t.termination_status in ('AWAITING_REFUND', 'AWAITING_TRIAGE', 'PROCESSING'), 1, 0) as is_termination_in_progress,
     iff(t.termination_status in ('COMPLETED'), 1, 0) as is_termination_completed,
     iff(t.termination_requested_at < end_of_probation_period, true, false) as has_termination_requested_during_probation_period,
+
+    -- Redline request fields
+    rr.eor_contract_id is not null as has_redline_request,
+    rr.first_redline_requested_at,
+    rr.redline_request_count,
+
     -- Fact custom fields
     case
         when deorc.country is not null then 1
@@ -674,3 +695,5 @@ from
         on cae.contract_id = ec.contract_id
     left join eor_country_data eorcountry
         on eorcountry.country_data_id = ec.country_data_version_id
+    left join redline_request rr
+        on rr.eor_contract_id = ec.eor_contract_id

@@ -627,7 +627,9 @@ models:
 
     - name: fact_jira_issues_changelog
       description:  |
-        Owner: Elijah Evans
+        Data Owner: Elijah Evans, Platform Team
+        Slack Channel ID: C05B5SLE8CX
+        
         Table showing field updates for each issue and sprint combination. The table only shows records since 2023-01-01.
         And it only shows records where there was a field change within a sprint. 
 
@@ -667,3 +669,38 @@ models:
 
         - name: field_updated_at
           description: Timestamp for field update
+
+    - name: fact_jira_sprint_issue_status_history
+      description:  |
+        Data Owner: Elijah Evans, Platform Team
+        Slack Channel ID: C05B5SLE8CX
+        
+        Table showing status updates for each issue and sprint combination for every day start and end. The table only shows records since 2022-12-01.
+
+      columns:
+        - name: jira_sprint_issue_status_history_id
+          description: "Unique identifier for each record"
+          tests:
+            - not_null
+            - unique
+
+        - name: date
+          description: "Date field"
+
+        - name: sprint_id
+          description: "Unique identifier for a Jira sprint"
+
+        - name: issue_id
+          description: "Unique identifier for a Jira issue"
+
+        - name: status_beginning_day
+          description: "Issue status at beginning of day"
+
+        - name: status_end_day
+          description: "Issue status at end of day"
+
+        - name: sprint_start_date
+          description: "Timestamp for sprint start"
+
+        - name: sprint_end_date
+          description: "Timestamp for sprint end"

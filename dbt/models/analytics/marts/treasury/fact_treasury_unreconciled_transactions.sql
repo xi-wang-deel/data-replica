@@ -15,7 +15,8 @@ with final as (
         deel_platform_type,
         deel_platform_id,
         date_trunc('day', dbt_updated_at) as updated_date,
-        dateadd(day, -7, updated_date) as delayed_date
+        date_trunc('day', created_at) as created_date,
+        dateadd(day, -7, created_at) as delayed_date
     from
     {{ active_snapshot('treasury_reconciliations_snapshot') }}
 )

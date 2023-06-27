@@ -1,7 +1,7 @@
 version: 2
 
 models:
-  - name: deel_public__service_reports
+  - name: deel_service_reports
     description: |
       Data Owner: Isin Pesch, Contractor Data Team
 
@@ -9,7 +9,7 @@ models:
 
       DEV Owner: Egor Yatsuk, Contracts Extra Team
 
-      Staging table of the service reports snapshot.
+      Final table for service reports.
 
     columns:
       - name: servicereports_id
@@ -89,3 +89,43 @@ models:
       - name: public_id
         description: |
           {{ doc("deel_public_service_reports__public_id") }}
+
+  - name: deel_abandoned_contracts
+    description: |
+      Data Owner: Isin Pesch, Contractor Data Team
+      
+      Slack Channel ID: C05BA8N8F70      
+
+      DEV Owner: Kiril Chasnakou, Contracts Team
+
+      Final model of the abandoned contracts table. Shows the contracts that are terminated or to be terminated (if client doesn't pay)
+
+    columns:
+      - name: contract_id
+        description: |
+          {{ doc("deel_public_abandoned_contracts__contract_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: did_client_opt_out
+        description: |
+          {{ doc("deel_public_abandoned_contracts__did_client_opt_out") }}
+
+      - name: terminated_at
+        description: |
+          {{ doc("deel_public_abandoned_contracts__terminated_at") }}
+
+      - name: email_sent_at
+        description: |
+          {{ doc("deel_public_abandoned_contracts__email_sent_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_public_abandoned_contracts__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_public_abandoned_contracts__updated_at") }}
+
+

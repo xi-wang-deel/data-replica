@@ -458,6 +458,30 @@ view: fact_eor_sow {
     sql: ${TABLE}."DOCUMENT_TYPE" ;;
   }
 
+  dimension: is_ea_countersigned {
+    type: yesno
+    sql: ${TABLE}."IS_EA_COUNTERSIGNED" ;;
+  }
+
+  dimension: is_amendment_pre_ea_countersignature {
+    type: yesno
+    sql: ${TABLE}."IS_AMENDMENT_PRE_EA_COUNTERSIGNATURE" ;;
+  }
+
+  dimension_group: deel_countersigned_ea {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."DEEL_COUNTERSIGNED_EA_AT";;
+  }
+
 
 ###########################
 #    CUSTOM DIMENSIONS    #
@@ -1004,6 +1028,15 @@ view: fact_eor_sow {
     label: "Avg days since the SOW created"
     sql: ${days_since_sow_created} ;;
     value_format_name: duration_days
+    drill_fields: [detail*]
+  }
+
+  # 0) EOR OC OKRS Q3 2023
+
+  measure: amendments_pre_ea_countersignature {
+    type: count
+    label: "Amendments Pre EA Countersignature"
+    filters: [is_amendment_pre_ea_countersignature: "TRUE"]
     drill_fields: [detail*]
   }
 

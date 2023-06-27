@@ -666,8 +666,11 @@ models:
         - name: deel_platform_id
           description: unique deel platform id
 
-        - name: updated_date
-          description: date of most recent update
+        - name: update_date
+          description: updated date field
+
+        - name: created_date
+          description: date transaction was created at
 
         - name: delayed_date
           description: updated_at timestamp minus seven days to account for delayed transactions added

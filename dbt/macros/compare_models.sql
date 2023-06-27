@@ -109,7 +109,7 @@
 
     {% set query_results = run_query(column_comparison_sql) %}
 
-    {% do query_results.print_table(max_rows = none, max_columns = none) %}
+    {% do query_results.print_table(max_rows = none, max_columns = none, max_column_width = 100) %}
 
     ------------------------------------------------------------------------------------------
     -- We need a list of matching columns with their data types, however we also want to know which columns do not match to warn that they are not tested
@@ -145,6 +145,8 @@
                                 {% endfor %}
                                 {% set aliased_case = aliased_case_list|join(' ') %}
                                 case {{ aliased_case }} end as column_name_new_alias,
+                            {% else %}
+                                null as column_name_new_alias,
                             {% endif %}
 
                 ordinal_position as ordinal_position_new,
@@ -169,7 +171,7 @@
 
         fields_with_testing_status as (
             select
-                iff(column_name_new is not null, coalesce(column_name_old, column_name_new_alias), null) as column_name_new,
+                iff(column_name_new is not null, coalesce(column_name_old, column_name_new_alias, column_name_new), null) as column_name_new,
                 data_type_new,
                 case -- add status field to know which are matching, which have alias field, and which are skipped (used in warning message)
                     when column_name_new = column_name_old and data_type_new = data_type_old then 'match_and_tested'

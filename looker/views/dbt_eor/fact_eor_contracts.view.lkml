@@ -687,8 +687,38 @@ view: fact_eor_contracts {
     type: yesno
     sql:  ${TABLE}."IS_FX_CONTRACT" ;;
     description: "Whether contract currency is different to local employement country currency"
-
   }
+
+  # REDLINE REQUESTS
+
+  dimension: has_redline_request {
+    group_label: "Redline Requests"
+    type: yesno
+    sql:  ${TABLE}."HAS_REDLINE_REQUEST" ;;
+    description: "Whether contract has a redline request"
+  }
+
+  dimension: redline_request_count {
+    group_label: "Redline Requests"
+    type: number
+    sql:  ${TABLE}."REDLINE_REQUEST_COUNT" ;;
+    description: "THe number of redline requests"
+  }
+
+  dimension_group: first_redline_requested_at {
+    group_label: "Redline Requests"
+    type: time
+    timeframes: [
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."FIRST_REDLINE_REQUESTED_AT" ;;
+  }
+
 
   ################
   #---  SETS  ---#
@@ -925,6 +955,22 @@ view: fact_eor_contracts {
   measure: count_distinct_employment_country {
     type: count_distinct
     sql: ${employment_country};;
+  }
+
+  measure: count_contracts_redline_requests {
+    group_label: "Redline Requests"
+    type: count
+    filters: [has_redline_request: "True"]
+    drill_fields: [detail*]
+    description: "Number of contracts with redline requests"
+  }
+
+  measure: redlines_requested {
+    group_label: "Redline Requests"
+    type: sum
+    drill_fields: [detail*]
+    sql: ${redline_request_count} ;;
+    description: "Number of redlines requested "
   }
 
 

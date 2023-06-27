@@ -284,6 +284,11 @@ select
     ec.was_migrated_to_gp,
     ec.payroll_eligible as is_payroll_eligible,
     iff(efp.eor_contract_id is null, false, true) as is_final_invoice_paid,
+    --Contract Signature Timestamps
+    c.contractor_signed_at as deel_sign_sow_at, 
+    c.client_signed_at as client_sign_sow_at,
+    empc.contractor_signed_at as employee_sign_ea_at,
+    empc.client_signed_at as deel_countersign_ea_at,
     -- Custom fields
     iff(c.client_signed_at is not null
         and c.contractor_signed_at is not null
