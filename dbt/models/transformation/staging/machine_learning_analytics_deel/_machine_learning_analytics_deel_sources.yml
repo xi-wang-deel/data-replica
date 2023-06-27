@@ -1,7 +1,7 @@
 version: 2
 
 sources:
-  - name: machine_learning_python_deel
+  - name: machine_learning_analytics_deel
     database: analytics
     schema: dbt_machine_learning
     tables:

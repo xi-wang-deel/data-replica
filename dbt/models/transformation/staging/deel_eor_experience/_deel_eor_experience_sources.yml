@@ -14,3 +14,6 @@ sources:
       - name: termination_transition_logs
       - name: termination_flow_status
       - name: taxreduction
+      - name: contract_redline_request
+      - name: contract_redline_request_item
+      - name: contract_redline_request_item_settings
