@@ -7,6 +7,7 @@ sources:
       - name: advances
       - name: automation_approval_results
       - name: automationrules
+      - name: abandoned_contracts
       - name: benefit_providers
       - name: background_checks
       - name: client_methods
