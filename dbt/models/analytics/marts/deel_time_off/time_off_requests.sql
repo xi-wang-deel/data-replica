@@ -16,11 +16,12 @@ with final as (
         e.time_off_event_id,
         tt.policy_id,
         ta.approval_rule_id,
-        coalesce(bp.profile_id, p.client_profile_id) as requestor_profile_id,
+        coalesce(bp.profile_id, p.client_profile_id)::int as requestor_profile_id,
         bpt.profile_id as recipient_profile_id,
         p.organization_id,
         coalesce(p.client_profile_id is not null, false) as is_client_profile,
         coalesce(p.hris_profile_id is not null, false) as is_hris_profile,
+        ihr.name as hris_relationship,
         p.country as worker_country,
         pa.policy_country,
         bp.profile_type,
@@ -61,6 +62,9 @@ with final as (
             on ta.time_off_id = t.time_off_id
         left join {{ ref('stg_deel_time_off__approval_rules') }} as ar
             on ar.id = ta.approval_rule_id
+        left join {{ ref('int_deel_hr__hris_relationships') }} as ihr
+            on ihr.to_profile_id = requestor_profile_id
+            and ihr.from_profile_id = recipient_profile_id
     qualify row_number() over (partition by hp.user_id order by bp.profile_type desc) = 1
 )
 

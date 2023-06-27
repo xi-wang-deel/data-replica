@@ -6,8 +6,16 @@
     tags = ['hourly']
 ) }}
 
-with final as (
-    select distinct
+with profiles as (
+    select
+        profile_id,
+        user_id
+    from {{ ref('stg_deel_public__profile') }}
+    where is_employee = true
+),
+
+final as (
+    select
         hr.hris_relationship_id,
         hr.hris_relationship_type_id,
         p.profile_id as from_profile_id,
@@ -22,11 +30,11 @@ with final as (
             on hrt.hris_relationship_type_id = hr.hris_relationship_type_id
         left join {{ ref('stg_deel_public__hris_profiles') }} as hp
             on hp.hris_profile_id = hr.from_hris_profile_id
-        left join {{ ref('stg_deel_public__profile') }} as p
+        left join profiles as p
             on p.user_id = hp.user_id
         left join {{ ref('stg_deel_public__hris_profiles') }} as hpt
             on hpt.hris_profile_id = hr.to_hris_profile_id
-        left join {{ ref('stg_deel_public__profile') }} as pt
+        left join profiles as pt
             on pt.user_id = hpt.user_id
 )
 
