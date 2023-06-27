@@ -44,8 +44,9 @@ view: zendesk_support_deel__country_tickets {
     }
 
 
-    measure: avg_monthly_eor_contracts_w_benefit {
+    measure: pct_monthly_eor_contracts_w_benefit {
       type: average
+      value_format_name: "percent_2"
       sql: ${avg_monthly_eor_contracts_w_benefits} ;;
       drill_fields: [drill_for_bens*]
     }

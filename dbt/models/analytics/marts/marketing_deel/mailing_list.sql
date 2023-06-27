@@ -27,7 +27,7 @@ eor_contract as (
     select distinct
         contract_id,
         employee_profile_id
-    from {{ ref('stg_deel_public_eor__eor_contracts') }}
+    from {{ ref('stg_deel_public__eor_contracts') }}
 ),
 
 unsubscribe_list as (

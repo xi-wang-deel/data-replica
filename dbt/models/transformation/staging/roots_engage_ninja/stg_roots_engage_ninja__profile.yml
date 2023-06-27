@@ -1,0 +1,103 @@
+version: 2
+
+models:
+  - name: stg_roots_engage_ninja__profile
+    description: |
+      Data Owner: Elijah Evans, Platform Data Team
+      Slack Channel ID: C05B5SLE8CX
+
+      DEV Owner: Douglas Franklin, Roots
+
+      This model is for storing the current records of Profile table from the Roots Engage Ninja db.
+
+    columns:
+      - name: engage_ninja_profile_id
+        description: |
+          {{ doc("roots_engage_ninja__profile_engage_ninja_profile_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: user_id
+        description: |
+          {{ doc("roots_engage_ninja__profile_user_id") }}
+
+      - name: roots_user_id
+        description: |
+          {{ doc("roots_engage_ninja__profile_roots_user_id") }}
+
+      - name: slack_user_id
+        description: |
+          {{ doc("roots_engage_ninja__profile_slack_user_id") }}
+
+      - name: company_id
+        description: |
+          {{ doc("roots_engage_ninja__profile_company_id") }}
+
+      - name: location_id
+        description: |
+          {{ doc("roots_engage_ninja__profile_location_id") }}
+
+      - name: custom_working_schedule_id
+        description: |
+          {{ doc("roots_engage_ninja__profile_custom_working_schedule_id") }}
+
+      - name: employment_status_id
+        description: |
+          {{ doc("roots_engage_ninja__profile_employment_status_id") }}
+
+      - name: department_id
+        description: |
+          {{ doc("roots_engage_ninja__profile_department_id") }}
+
+      - name: reports_to_id
+        description: |
+          {{ doc("roots_engage_ninja__profile_reports_to_id") }}
+
+      - name: first_name
+        description: |
+          {{ doc("roots_engage_ninja__profile_first_name") }}
+
+      - name: last_name
+        description: |
+          {{ doc("roots_engage_ninja__profile_last_name") }}
+
+      - name: personal_email
+        description: |
+          {{ doc("roots_engage_ninja__profile_personal_email") }}
+
+      - name: hris_id
+        description: |
+          {{ doc("roots_engage_ninja__profile_hris_id") }}
+
+      - name: local_timezone
+        description: |
+          {{ doc("roots_engage_ninja__profile_local_timezone") }}
+
+      - name: job_title
+        description: |
+          {{ doc("roots_engage_ninja__profile_job_title") }}
+
+      - name: country
+        description: |
+          {{ doc("roots_engage_ninja__profile_country") }}
+
+      - name: is_authorized
+        description: |
+          {{ doc("roots_engage_ninja__profile_is_authorized") }}
+
+      - name: deactivated_on_date
+        description: |
+          {{ doc("roots_engage_ninja__profile_deactivated_on_date") }}
+
+      - name: start_date
+        description: |
+          {{ doc("roots_engage_ninja__profile_start_date") }}
+
+      - name: joined_on_date
+        description: |
+          {{ doc("roots_engage_ninja__profile_joined_on_date") }}
+
+      - name: engage_profile_created_at
+        description: |
+          {{ doc("roots_engage_ninja__profile_engage_profile_created_at") }}

@@ -294,12 +294,6 @@ explore: fact_contracts {
     relationship: one_to_one
     sql_on: ${fact_eor_contracts.eor_id} = ${dim_eors.eor_id} ;;
   }
-  join: fact_background_checks {
-    type: left_outer
-    relationship: one_to_many
-    fields: [contract_id, fact_background_checks.background_check_id]
-    sql_on: ${fact_contracts.contract_id} = ${fact_background_checks.contract_id} ;;
-  }
 }
 
 explore: child_invoices {
@@ -875,15 +869,9 @@ explore: wework_activity {
   }
 }
 
-explore: hofy_activity {
-  label: "Hofy Activity"
-  view_label: "Hofy Activity"
-  join: fact_contracts {
-    view_label: "Contracts"
-    type:  left_outer
-    relationship: many_to_one
-    sql_on: ${hofy_activity.contract_id} = ${fact_contracts.contract_id} ;;
-  }
+explore: equipment_activity {
+  label: "Equipment Activity"
+  view_label: "Equipment Activity"
 }
 
 explore: dpa_activity {

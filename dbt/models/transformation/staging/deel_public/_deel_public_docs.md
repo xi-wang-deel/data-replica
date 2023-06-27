@@ -613,7 +613,7 @@ The timestamp at which the record was updated
 # stg_deel_public__shield_sow
 
 {% docs deel_public_shield_sow__shield_sow_id %}
-Id of the Shield SOW (i.e. Scope Of Work)
+Id of the Shield SOW (i.e. Statement Of Work)
 {% enddocs %}
 
 {% docs deel_public_shield_sow__document_file_id %}
@@ -815,6 +815,10 @@ If the additional documents needs review
 
 {% docs deel_public_shield_approvals__seniority_level %}
 If the seniority level needs review
+{% enddocs %}
+
+{% docs deel_public_shield_approvals__wav_review %}
+If the wav needs review
 {% enddocs %}
 
 {% docs deel_public_shield_approvals__is_active %}
@@ -1584,4 +1588,224 @@ Timestamp when record was last updated
 
 {% docs deel_public_contract_custom_fields__deleted_at %}
 Timestamp when record was deleted
+{% enddocs %}
+
+
+# stg_deel_public__hris_profiles
+
+{% docs deel_public_hris_profiles__hris_profile_id %}
+Primary key for each record
+{% enddocs %}
+
+{% docs deel_public_hris_profiles__oid %}
+Oid for each profile
+{% enddocs %}
+
+{% docs deel_public_hris_profiles__organization_id %}
+Related id to organization table
+{% enddocs %}
+
+{% docs deel_public_hris_profiles__user_id %}
+User id to profile table
+{% enddocs %}
+
+{% docs deel_public_hris_profiles__first_name %}
+First name of user
+{% enddocs %}
+
+{% docs deel_public_hris_profiles__middle_name %}
+Middle name of user
+{% enddocs %}
+
+{% docs deel_public_hris_profiles__last_name %}
+Last name of user
+{% enddocs %}
+
+{% docs deel_public_hris_profiles__country %}
+Country of user
+{% enddocs %}
+
+{% docs deel_public_hris_profiles__state %}
+User state
+{% enddocs %}
+
+{% docs deel_public_hris_profiles__email %}
+User email
+{% enddocs %}
+
+{% docs deel_public_hris_profiles__work_email %}
+User work email
+{% enddocs %}
+
+{% docs deel_public_hris_profiles__nationality %}
+User nationality
+{% enddocs %}
+
+{% docs deel_public_hris_profiles__slack_user_id %}
+User slack id
+{% enddocs %}
+
+{% docs deel_public_hris_profiles__created_at %}
+Timestamp when record was created
+{% enddocs %}
+
+{% docs deel_public_hris_profiles__updated_at %}
+Timestamp when record was last updated
+{% enddocs %}
+
+{% docs deel_public_hris_profiles__start_date %}
+Date of employee start
+{% enddocs %}
+
+
+
+
+
+
+
+# stg_deel_public__eor_contracts
+
+{% docs deel_public_eor_contracts__eor_contract_id %}
+Primary key for eor contract
+{% enddocs %}
+
+{% docs deel_public_eor_contracts__employee_contract_id %}
+Link to contracts table for contract between entity and employee
+{% enddocs %}
+
+{% docs deel_public_eor_contracts__employee_profile_id %}
+Link to profile table
+{% enddocs %}
+
+{% docs deel_public_eor_contracts__health_plan_id %}
+Link to healthplan table
+{% enddocs %}
+
+{% docs deel_public_eor_contracts__contract_id %}
+Link to contracts table
+{% enddocs %}
+
+{% docs deel_public_eor_contracts__eor_id %}
+Link to eors table
+{% enddocs %}
+
+{% docs deel_public_eor_contracts__refund_method_id %}
+Link to refund method table
+{% enddocs %}
+
+{% docs deel_public_eor_contracts__resignation_letter_template_id %}
+Link to profile table
+{% enddocs %}
+
+{% docs deel_public_eor_contracts__quote_requested_at %}
+Date quote was requested
+{% enddocs %}
+
+{% docs deel_public_eor_contracts__quote_responded_at %}
+Date quote was responded to
+{% enddocs %}
+
+{% docs deel_public_eor_contracts__start_date %}
+Start date of the eor contracts
+{% enddocs %}
+
+{% docs deel_public_eor_contracts__exclusivity_end %}
+End date of exclusivity with deel (1 free employee for a year), if applicable
+{% enddocs %}
+
+{% docs deel_public_eor_contracts__eor_employment_country %}
+Country of employment
+{% enddocs %}
+
+{% docs deel_public_eor_contracts__employment_state %}
+State of employment
+{% enddocs %}
+
+{% docs deel_public_eor_contracts__first_month_employer_cost %}
+Initial cost to client
+{% enddocs %}
+
+{% docs deel_public_eor_contracts__first_month_salary %}
+Initial salary amount for the first month
+{% enddocs %}
+
+{% docs deel_public_eor_contracts__signing_bonus %}
+Signing bonus
+{% enddocs %}
+
+{% docs deel_public_eor_contracts__deposit_months %}
+Months of salary held as deposit
+{% enddocs %}
+
+{% docs deel_public_eor_contracts__has_work_visa %}
+Does the employee have a work visa
+{% enddocs %}
+
+{% docs deel_public_eor_contracts__was_migrated_to_gp %}
+Flag indicating if EOR contracts was migrated to Global Payroll
+{% enddocs %}
+
+{% docs deel_public_eor_contracts__quote %}
+Name of quote pdf provided
+{% enddocs %}
+
+{% docs deel_public_eor_contracts__eor_contract_created_at %}
+Date of transaction
+{% enddocs %}
+
+{% docs deel_public_eor_contracts__eor_contract_updated_at %}
+Date transaction row was last updated
+{% enddocs %}
+
+{% docs deel_public_eor_contracts__quote_start_date %}
+Start date for quote
+{% enddocs %}
+
+{% docs deel_public_eor_contracts__sign_fees %}
+{% enddocs %}
+
+{% docs deel_public_eor_contracts__data %}
+{% enddocs %}
+
+{% docs deel_public_eor_contracts__ending_type %}
+Old termination field
+{% enddocs %}
+
+{% docs deel_public_eor_contracts__ending_additional_info %}
+Old termination field
+{% enddocs %}
+
+{% docs deel_public_eor_contracts__ending_approval_status %}
+Old termination field
+{% enddocs %}
+
+{% docs deel_public_eor_contracts__ending_approved_at %}
+Old termination field
+{% enddocs %}
+
+{% docs deel_public_eor_contracts__end_date_confirmed_at %}
+Old termination field
+{% enddocs %}
+
+{% docs deel_public_eor_contracts__ending_documents_confirmed_at %}
+Old termination field
+{% enddocs %}
+
+{% docs deel_public_eor_contracts__ending_final_payment_confirmed_at %}
+Old termination field
+{% enddocs %}
+
+{% docs deel_public_eor_contracts__completed_onboarding %}
+{% enddocs %}
+
+{% docs deel_public_eor_contracts__payroll_eligible %}
+{% enddocs %}
+
+{% docs deel_public_eor_contracts__resignation_letteratt_achment %}
+{% enddocs %}
+
+{% docs deel_public_eor_contracts__resignation_letter_signature %}
+{% enddocs %}
+
+{% docs deel_public_eor_contracts__resignation_letter_signed_at %}
 {% enddocs %}

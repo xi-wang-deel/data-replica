@@ -55,6 +55,10 @@ models:
         description: |
           {{ doc("deel_public_shield_approvals__seniority_level") }}
 
+      - name: wav_review
+        description: |
+          {{ doc("deel_public_shield_approvals__wav_review") }}
+
       - name: is_active
         description: |
           {{ doc("deel_public_shield_approvals__is_active") }}

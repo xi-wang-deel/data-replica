@@ -22,6 +22,9 @@ select
     any_equipment_organization_id,
 
     -- Strings
+    hofy_equipment_contract_type,
+    provided_equipment_contract_type,
+    any_equipment_contract_type,
 
     -- Numerics
 

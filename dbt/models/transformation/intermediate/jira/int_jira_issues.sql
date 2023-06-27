@@ -754,7 +754,32 @@ updated_oshd_tiers as (
         case when sop_t.sop_team = 'Pay-Ins' and sop_et.sop_escalate_to = 'Pay-Ins' then 'Tier 3' end as payin_oshd_tier_3,
         case when sop_t.sop_team = 'Pay-Outs' and sop_et.sop_escalate_to = 'Pay-Outs' then 'Tier 3' end as payout_oshd_tier_3,
         -- This is not enough here, we'll need to further split Deel Card & Advance to separate categories with further mapping:
-        case when sop_t.sop_team = 'Deel Card & Advance' and sop_et.sop_escalate_to = 'Deel Card & Advance' then 'Tier 3' end as deel_card_and_advance_oshd_tier_3
+        --case when sop_t.sop_team = 'Deel Card & Advance' and sop_et.sop_escalate_to = 'Deel Card & Advance' then 'Tier 3' end as deel_card_and_advance_oshd_tier_3,
+        case
+            when (
+                    (sop_t.sop_team = 'Deel Card & Advance' and sop_et.sop_escalate_to = 'Deel Card & Advance')
+                    and (i.issue_type = 'FinTech - Deel Advance'
+                    or i.l2_and_l3_main_or_sub_category in ('Deel Advance Eligibility', 'Deel Advance Repayment', 'Deel Advance Other', 'Deel Advance')
+                    or i.issue_domain = 'Deel Advance')
+                ) then 'Tier 3'
+            end as deel_advance_oshd_tier_3,
+        case
+            when (
+                    (sop_t.sop_team = 'Deel Card & Advance' and sop_et.sop_escalate_to = 'Deel Card & Advance')
+                    and (i.issue_type = 'FinTech - Deel Card'
+                    or i.l2_and_l3_main_or_sub_category in('Deel Card','Verification Issues','Transactions','Transaction Disputes','Information Update','Mastercard replacements')
+                    or i.issue_domain = 'Deel Card')
+                ) then 'Tier 3'
+            end as deel_card_oshd_tier_3,
+        -- Here comes the undefined ones that are neither Deel Card, nor Deel Advance...
+        -- This is needed, because the above split might not be accurate.
+        case
+            when (
+                    (sop_t.sop_team = 'Deel Card & Advance' and sop_et.sop_escalate_to = 'Deel Card & Advance')
+                    and deel_advance_oshd_tier_3 is null
+                    and deel_card_oshd_tier_3 is null
+                ) then 'Tier 3'
+            end as deel_undefined_card_and_advance_oshd_tier_3
     from issues as i
         left join sop_team as sop_t
             on i.issue_id = sop_t.issue_id
@@ -766,29 +791,17 @@ updated_oshd_tiers as (
 deel_card_oshd_tier as (
     select
         th.issue_id,
-        coalesce(
-                -- TIER 3 definition:
-                case when (
-                        (issue_type in ('FinTech - Deel Card')
-                            AND (th.team__handling = 'Payments Engineering Team' OR th.team_handling = 'Payments Team'))
-                        OR
-                        (issue_type in ('TechOps - Payments')
-                            AND main_category__payments in ('Deel Card')
-                            AND (th.team__handling = 'Payments Engineering Team' OR th.team_handling = 'Payments Team'))
-                           )
-                    then 'Tier 3' end,
-                -- TIER 2 definition:
-               case when (
-                        (issue_type in ('FinTech - Deel Card')
-                            AND (th.team__handling in ('FinTech Operations Team', 'Technical Operations Team', 'Fintech Customer Operations Team', 'Payments Operations Team', 'Cards Operations Team')
-                                OR th.team_handling in ('Fintech Ops', 'Technical Operations')))
-                            OR
-                        (issue_type = 'TechOps - Payments'
-                            AND main_category__payments in ('Deel Card')
-                            AND (th.team__handling in ('Cards Operations Team', 'Fintech Customer Operations Team', 'FinTech Operations Team', 'Technical Operations Team') or th.team_handling in ('Technical Operations', 'Fintech Ops')))
-                            )
-                    then 'Tier 2' end
-                ) as deel_card_oshd_tier
+        -- TIER 2 definition:
+        case when (
+                (issue_type in ('FinTech - Deel Card')
+                    AND (th.team__handling in ('FinTech Operations Team', 'Technical Operations Team', 'Fintech Customer Operations Team', 'Payments Operations Team', 'Cards Operations Team')
+                        OR th.team_handling in ('Fintech Ops', 'Technical Operations')))
+                    OR
+                (issue_type = 'TechOps - Payments'
+                    AND main_category__payments in ('Deel Card')
+                    AND (th.team__handling in ('Cards Operations Team', 'Fintech Customer Operations Team', 'FinTech Operations Team', 'Technical Operations Team') or th.team_handling in ('Technical Operations', 'Fintech Ops')))
+                    )
+            then 'Tier 2' end as deel_card_oshd_tier
     from
         team_handling as th
         left join issues as i
@@ -801,29 +814,16 @@ deel_card_oshd_tier as (
 deel_advance_oshd_tier as (
     select
         th.issue_id,
-        coalesce(
-                -- TIER 3 definition:
-                case when (
-                        (issue_type in ('FinTech - Deel Advance')
-                            AND (th.team__handling = 'Payments Engineering Team' OR th.team_handling = 'Payments Team'))
-                        OR
-                        (issue_type in ('TechOps - Payments')
-                            AND main_category__payments in ('Deel Advance')
-                            AND (th.team__handling = 'Payments Engineering Team' OR th.team_handling = 'Payments Team'))
-                           )
-                    then 'Tier 3' end,
-                -- TIER 2 definition:
-               case when (
-                        (issue_type in ('FinTech - Deel Advance')
-                            AND (th.team__handling in ('FinTech Operations Team', 'Technical Operations Team', 'Fintech Customer Operations Team', 'Payments Operations Team')
-                                OR th.team_handling in ('Fintech Ops', 'Technical Operations')))
-                            OR
-                        (issue_type = 'TechOps - Payments'
-                            AND main_category__payments in ('Deel Advance')
-                            AND (th.team__handling in ('Technical Operations') or th.team_handling in ('Fintech Ops')))
-                            )
-                    then 'Tier 2' end
-                ) as deel_advance_oshd_tier
+        case when (
+                (issue_type in ('FinTech - Deel Advance')
+                    AND (th.team__handling in ('FinTech Operations Team', 'Technical Operations Team', 'Fintech Customer Operations Team', 'Payments Operations Team')
+                        OR th.team_handling in ('Fintech Ops', 'Technical Operations')))
+                    OR
+                (issue_type = 'TechOps - Payments'
+                    AND main_category__payments in ('Deel Advance')
+                    AND (th.team__handling in ('Technical Operations') or th.team_handling in ('Fintech Ops')))
+                    )
+            then 'Tier 2' end as deel_advance_oshd_tier
     from
         team_handling as th
         left join issues as i
@@ -2675,6 +2675,9 @@ combine as (
         piot.payin_oshd_tier,
         uot.payin_oshd_tier_3,
         uot.payout_oshd_tier_3,
+        uot.deel_advance_oshd_tier_3,
+        uot.deel_card_oshd_tier_3,
+        uot.deel_undefined_card_and_advance_oshd_tier_3,
         poot.payout_oshd_tier,
         dcot.deel_card_oshd_tier,
         daot.deel_advance_oshd_tier,
@@ -3250,7 +3253,10 @@ select distinct
     payout_oshd_tier,
     payout_oshd_tier_3,
     deel_card_oshd_tier,
+    deel_card_oshd_tier_3,
     deel_advance_oshd_tier,
+    deel_advance_oshd_tier_3,
+    deel_undefined_card_and_advance_oshd_tier_3,
     onboarding_oshd_tier,
     platform_oshd_tier,
     contracts_core_oshd_tier,

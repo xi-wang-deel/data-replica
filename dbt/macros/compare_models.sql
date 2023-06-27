@@ -1,9 +1,7 @@
--- dbt run-operation compare_models --args '{database: analytics, schema: dbt_payments, model: payout_packages, pk: payout_package_id, exclude_columns: ["UPDATED_AT","CREATED_AT"]}'
--- dbt run-operation compare_models --args '{database: transformation, schema: dbt_success, model: int_vitally_churn_reasons, pk: vitally_churn_reasons_id]}'
 -- To supplement the argument list as a YML use the following: dbt run-operation compare_models --args "$(cat ../compare_models_config.yml)"
     -- compare_models_config.yml should be outside of the dbt/ directory
 
-{% macro compare_models(database, schema, model, pk, exclude_columns=[], renamed_columns={}) %}
+{% macro compare_models(database, schema, model, dev_model, pk, exclude_columns=[], renamed_columns={}) %}
 
 
     --this section is for testing the renamed column argument
@@ -25,7 +23,7 @@
           identifier = model) -%}
 
     -- Set development relation (refactored/modified)
-    {% set tested_relation = ref(model) %}
+    {% set tested_relation = ref(dev_model) %}
 
     -- Standardize table names:
     {% set original_table_name = (original_relation.database | upper) ~ '.' ~ (original_relation.schema | upper) ~ '.' ~ (original_relation.identifier | upper) %}
@@ -114,7 +112,7 @@
     {% do query_results.print_table(max_rows = none, max_columns = none) %}
 
     ------------------------------------------------------------------------------------------
-    -- We need a list of matching columns with their data types
+    -- We need a list of matching columns with their data types, however we also want to know which columns do not match to warn that they are not tested
     -- The macro should iterate through them to list out all of them
 
     {% set column_name_lister_sql %}
@@ -138,6 +136,17 @@
                 table_catalog as table_catalog_new,
                 table_schema as table_schema_new,
                 column_name as column_name_new,
+
+                            {% if renamed_columns|length > 0 %} -- add a section to output the aliased names from the renamed dictionary (used later in status column)
+                                {% set aliased_case_list = [] %}
+                                {% for key, value in renamed_columns.items() %}
+                                        {% set aliased_case_item = 'when column_name = ' ~ "'" ~ (renamed_columns[key] | upper) ~ "'" ~ ' then ' ~ "'" ~ (key | upper) ~ "'" %}
+                                        {% do aliased_case_list.append(aliased_case_item) %}
+                                {% endfor %}
+                                {% set aliased_case = aliased_case_list|join(' ') %}
+                                case {{ aliased_case }} end as column_name_new_alias,
+                            {% endif %}
+
                 ordinal_position as ordinal_position_new,
                 data_type as data_type_new,
                 concat(table_catalog_new,'.',table_schema_new,'.',column_name_new) as table_name_new
@@ -158,18 +167,25 @@
                 on old_table.column_name_old = new_table.column_name_new
         ),
 
-        matching_fields as (
+        fields_with_testing_status as (
             select
-                column_name_new, data_type_new
+                iff(column_name_new is not null, coalesce(column_name_old, column_name_new_alias), null) as column_name_new,
+                data_type_new,
+                case -- add status field to know which are matching, which have alias field, and which are skipped (used in warning message)
+                    when column_name_new = column_name_old and data_type_new = data_type_old then 'match_and_tested'
+                    when column_name_new_alias is not null then 'tested'
+                    else 'skipped'
+                end as status
             from joined_data
             where true
-                and column_name_new = column_name_old
-                and data_type_new = data_type_old
+                and column_name_new is not null
+                --and column_name_new = column_name_old
+                --and data_type_new = data_type_old
                 --and data_type_new != 'FLOAT'
         )
 
         select *
-        from matching_fields
+        from fields_with_testing_status
     {% endset %}
 
     {% set column_names_with_data_types = run_query(column_name_lister_sql) %}
@@ -183,11 +199,46 @@
         -- appending the aliases fields seems easier in this current format (line 199 - 201 / 207 - 209)
 
     {% for row in column_names_with_data_types.rows %}
-        {% set column_name = row[0] %}
-        {% if column_name not in exclude_columns %}
-            {% do matching_column_names.append(column_name) %}
+        {% if row[2] == 'match_and_tested' %}
+            {% set column_name = row[0] %}
+            {% if column_name not in exclude_columns %}
+                {% do matching_column_names.append(column_name) %}
+            {% endif %}
         {% endif %}
     {% endfor %}
+
+    {% set tested_column_names = [] %}
+    -- create an array of columns that were matching and tested due to alias change - this is the numerator for the warning percentage
+    {% for row in column_names_with_data_types.rows %}
+        {% if row[2] == 'tested' or row[2] == 'match_and_tested' %}
+            {% set column_name = row[0] %}
+            {% if column_name not in exclude_columns %}
+                {% do tested_column_names.append(column_name) %}
+            {% endif %}
+        {% endif %}
+    {% endfor %}
+
+    {% set non_tested_column_names = [] %}
+    -- grab non matching columns to warn user around columns not tested
+
+    {% for row in column_names_with_data_types.rows %}
+        {% if row[2] == 'skipped' %}
+            {% set column_name = row[0] %}
+            {% if column_name not in exclude_columns %}
+                {% do non_tested_column_names.append(column_name) %}
+            {% endif %}
+        {% endif %}
+    {% endfor %}
+
+    {% if non_tested_column_names|length > 0 %} -- warn about column testing and list columns skipped
+        {{ log(
+            '\n\n' ~
+            '\033[33m[WARNING]\033[0m ' ~ ((tested_column_names|length / (non_tested_column_names|length + tested_column_names|length))*100)|int(0) ~ '% of columns are tested.\n' ~
+            '\033[33m[WARNING]\033[0m The following column(s) were NOT tested: ' ~ non_tested_column_names|join(', ')
+        , true) }}
+    {% else %}
+        {{ log('\n\n\033[32m[SUCCESS]\033[0m ALL columns are tested.\n', true) }}
+    {% endif %}
 
     ------------------------------------------------------------------------------------------
     -- Generate queries to compare records for exact match by set operations
@@ -261,10 +312,12 @@
     {% set looping_matching_column_names = [] %} -- create a new matching columns set where we also append the renamed original columns
 
     {% for row in column_names_with_data_types.rows %}
-        {% set column_name = row[0] %}
-        {% if column_name not in exclude_columns %}
-            {% do looping_matching_column_names.append(column_name) %}
-        {% endif %}
+        {% if row[2] == 'match_and_tested' %}
+            {% set column_name = row[0] %}
+            {% if column_name not in exclude_columns %}
+                {% do looping_matching_column_names.append(column_name) %}
+            {% endif %}
+            {% endif %}
     {% endfor %}
     {% if renamed_columns|length > 0 %} -- add in the renamed columns as original format
         {% for key, value in renamed_columns.items() %}
@@ -276,9 +329,9 @@
 
 
     {% if full_table_records_only_in_original + full_table_records_only_in_modified == 0 %}
-        {{ log("Models fully match!", true) }}
+        {{ log("\n\n\033[32m[SUCCESS]\033[0m Models fully match!", true) }}
     {% else %}
-        {{ log("Models don't match fully, continuing the search for vioaliting fields.", true) }}
+        {{ log("\n\n\033[33m[WARNING]\033[0m Models don't match fully, continuing the search for vioaliting fields.", true) }}
         {% for field in looping_matching_column_names %}
             {% if field != (pk | upper) %} -- Comparison is CASE SENSITIVE!
 
@@ -347,7 +400,7 @@
 
                 {% if partial_table_records_only_in_original + partial_table_records_only_in_modified > 0 %}
 
-                    {{ log("\n\nTesting for the following column: \n" ~ field ~ ' - \033[31mFAILED\033[0m', true) }}
+                    {{ log("\n\nTesting for the following column: \n\033[31m[FAILED]\033[0m " ~ field, true) }}
 
                     {% do partial_table_comparison_results.print_table(max_rows = none, max_columns = none) %}
 
@@ -395,7 +448,7 @@
 
                     {% do violating_results_for_field.print_table(max_rows = none, max_columns = none, max_column_width = 100) %}
                 {% else %}
-                    {{ log("\n\nTesting for the following column: \n" ~ field ~ ' - \033[32mPASSED\033[0m', true) }}
+                    {{ log("\n\nTesting for the following column: \n\033[32m[PASSED]\033[0m " ~ field, true) }}
                 {% endif %}
 
             {% endif %}

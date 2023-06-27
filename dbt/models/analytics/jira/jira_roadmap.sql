@@ -74,7 +74,7 @@ select
     concat('https://letsdeel.atlassian.net/browse/',epics.issue_key) as epic_link,
     epics.priority as epic_priority,
     epics.status_name as epic_status,
-    multi_epic.value as epic_label_tag,
+    iff(multi_epic.value not in ('NS_backlog_q3_2023', 'Q1_2023_Descoped', 'Q4-2022', 'Q1-2023', 'Q1-2023', 'Q2-2023'), multi_epic.value, null) as epic_label_tag,
     epics.impact_field as epic_impact_field,
     epics.ticket_size as epic_ticket_size,
     epics.target_kpi as epic_target_kpi,
@@ -97,7 +97,10 @@ select
             or lower(multi_epic.value) like '%q2_2022%'
             or lower(multi_epic.value) like '%q3_2022%'
             or lower(multi_epic.value) like '%q4_2022%'
-            or lower(multi_epic.value) like '%q1_2023%')
+            or lower(multi_epic.value) like '%q1_2023%'
+            or lower(multi_epic.value) like '%q2_2023%'
+            or lower(multi_epic.value) like '%q3_2023%'
+            or lower(multi_epic.value) like '%q4_2023%')
             and multi_epic.is_active ilike '%true%'
         left join {{ source('jira','issue_multiselect_history') }} as multi_issue
             on multi_issue.issue_id = issues.issue_id
@@ -107,7 +110,10 @@ select
             or lower(multi_issue.value) like '%q2_2022%'
             or lower(multi_issue.value) like '%q3_2022%'
             or lower(multi_issue.value) like '%q4_2022%'
-            or lower(multi_epic.value) like '%q1_2023%')
+            or lower(multi_epic.value) like '%q1_2023%'
+            or lower(multi_epic.value) like '%q2_2023%'
+            or lower(multi_epic.value) like '%q3_2023%'
+            or lower(multi_epic.value) like '%q4_2023%')
             and multi_issue.is_active ilike '%true%'
         left join epic_status
             on epics.issue_id = epic_status.epic_issue_id

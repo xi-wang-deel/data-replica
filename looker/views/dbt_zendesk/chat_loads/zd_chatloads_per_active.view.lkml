@@ -210,6 +210,11 @@ view: zd_chatloads_per_active {
     sql: ${TABLE}."DEEL_ADVANCE_OSHD_TIER2_TICKETS" ;;
   }
 
+  dimension: deel_undefined_card_and_advance_oshd_tier_3_tickets {
+    type: number
+    hidden: yes
+    sql: ${TABLE}."DEEL_UNDEFINED_CARD_AND_ADVANCE_OSHD_TIER_3_TICKETS" ;;
+  }
 
   dimension: eor_oshd_tickets {
     type: number
@@ -421,6 +426,12 @@ view: zd_chatloads_per_active {
   measure: overall_deel_advance_oshd_tier2_tickets {
     type: average
     sql: ${deel_advance_oshd_tier2_tickets};;
+    drill_fields: [issue_details*]
+  }
+
+  measure: overall_deel_undefined_card_and_advance_oshd_tier_3_tickets {
+    type: average
+    sql: ${deel_undefined_card_and_advance_oshd_tier_3_tickets};;
     drill_fields: [issue_details*]
   }
 

@@ -142,10 +142,31 @@ view: dim_user {
     sql: CAST(${TABLE}."VERIFIED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
-    dimension: first_deployment_users_filter {
+  dimension: first_deployment_users_filter {
     type: string
     label: "Is users part of first MFA deployment - 1%"
     sql: case when right(${user_id},2) = '00' then true else false end ;;
+    drill_fields: []
+  }
+
+  dimension: second_deployment_users_filter {
+    type: string
+    label: "Is user part of second MFA deployment - 10%"
+    sql: case when right(${user_id},2) between '00' and '09' then true else false end ;;
+    drill_fields: []
+  }
+
+  dimension: third_deployment_users_filter {
+    type: string
+    label: "Is user part of third MFA deployment - 50%"
+    sql: case when right(${user_id},2) between '00' and '49' then true else false end ;;
+    drill_fields: []
+  }
+
+  dimension: fourth_deployment_users_filter {
+    type: string
+    label: "Is user part of fourth MFA deployment - 75%"
+    sql: case when right(${user_id},2) between '00' and '74' then true else false end ;;
     drill_fields: []
   }
 

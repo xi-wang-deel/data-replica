@@ -5,7 +5,8 @@
     materialized = 'view',
     schema = 'sales_legalpad',
     unique_key = '',
-    tags = ['legalpad']
+    tags = ['legalpad'],
+    enabled = false
   )
 }}
 

@@ -557,6 +557,16 @@ view: fact_contracts {
     sql: ${TABLE}."HAS_W9_TAX_FORM_UPLOADED" ;;
   }
 
+  dimension: was_mass_upload {
+    type: yesno
+    sql: ${TABLE}."WAS_IN_MASS_UPLOAD" ;;
+  }
+
+  dimension: has_background_check {
+    type: yesno
+    sql: ${TABLE}."HAS_BACKGROUND_CHECK" ;;
+  }
+
   ################
   # SETS
   ################

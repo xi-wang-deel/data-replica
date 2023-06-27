@@ -85,6 +85,11 @@ view: deel_mobility_quotes {
     sql: ${TABLE}."STATUS" ;;
   }
 
+  dimension: ticket_status_on_creation {
+    type: string
+    sql: ${TABLE}."RELATED_TICKET_STATUS_ON_QUOTE_CREATION" ;;
+  }
+
   dimension_group: updated {
     type: time
     timeframes: [
