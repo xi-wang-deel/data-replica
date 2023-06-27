@@ -60,6 +60,8 @@ select
     -- Booleans
     is_initial,
     is_created_by_admin,
+    is_ea_countersigned,
+    is_amendment_pre_ea_countersignature,
 
     -- Dates
     start_date,
@@ -76,6 +78,7 @@ select
     eor_employee_signed_at,
     client_signed_at,
     employee_signed_at,
+    deel_countersign_ea_at,
 
     -- Variants
     amended_items,

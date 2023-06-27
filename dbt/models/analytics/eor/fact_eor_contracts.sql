@@ -507,6 +507,10 @@ select
     ec.is_final_invoice_paid,
     ec.was_migrated_to_gp,
     ec.is_payroll_eligible,
+    ec.deel_sign_sow_at,
+    ec.client_sign_sow_at,
+    ec.employee_sign_ea_at,
+    ec.deel_countersign_ea_at,
     -- MSA fields
     ec.msa_template_name,
     ec.msa_has_attachment,
