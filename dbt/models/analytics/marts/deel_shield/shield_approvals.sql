@@ -25,6 +25,7 @@ select
         special_clauses,
         additional_documents,
         seniority_level,
+        wav_review,
 
         -- Numerics
 

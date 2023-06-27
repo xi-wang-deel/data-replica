@@ -613,7 +613,7 @@ The timestamp at which the record was updated
 # stg_deel_public__shield_sow
 
 {% docs deel_public_shield_sow__shield_sow_id %}
-Id of the Shield SOW (i.e. Scope Of Work)
+Id of the Shield SOW (i.e. Statement Of Work)
 {% enddocs %}
 
 {% docs deel_public_shield_sow__document_file_id %}
@@ -815,6 +815,10 @@ If the additional documents needs review
 
 {% docs deel_public_shield_approvals__seniority_level %}
 If the seniority level needs review
+{% enddocs %}
+
+{% docs deel_public_shield_approvals__wav_review %}
+If the wav needs review
 {% enddocs %}
 
 {% docs deel_public_shield_approvals__is_active %}
