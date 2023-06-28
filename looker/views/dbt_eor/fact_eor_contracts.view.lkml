@@ -719,6 +719,14 @@ view: fact_eor_contracts {
     sql: ${TABLE}."FIRST_REDLINE_REQUESTED_AT" ;;
   }
 
+  # WENT INK CONTRACTS
+
+  dimension: is_ea_wet_ink_signature_required {
+    type: yesno
+    sql:  ${TABLE}."IS_EA_WET_INK_SIGNATURE_REQUIRED" ;;
+    description: "Whether contract requires a wet ink signature"
+  }
+
 
   ################
   #---  SETS  ---#
