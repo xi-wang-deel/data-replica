@@ -51,6 +51,8 @@ sources:
       - name: hris_usage_snapshots
       - name: hris_termination_details
       - name: hris_profiles_custom_fields
+      - name: hris_relationships
+      - name: hris_relationship_types
       - name: invoice
       - name: invoicepaymentcycles
       - name: invoice_payments_transactions
