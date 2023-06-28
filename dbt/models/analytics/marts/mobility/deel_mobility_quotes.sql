@@ -82,8 +82,12 @@ final as (
         q.description,
         q.note,
         q.monthly_fee,
+        coalesce(fi.issued_at is not null, false) as is_invoice_issued,
+        fi.is_paid as is_invoice_paid,
         q.quote_processed_at,
         q.quote_accepted_at,
+        fi.issued_at as invoice_issued_at,
+        fi.paid_at as invoice_paid_at,
         q.created_at,
         q.updated_at
     from
@@ -92,6 +96,8 @@ final as (
             on c.id = q.contract_id
         left join status_on_quote_creation as sqc
             on sqc.quote_id = q.quote_id
+        left join {{ ref('fact_invoices') }} as fi
+            on fi.invoice_id = q.invoice_id
 
 )
 
