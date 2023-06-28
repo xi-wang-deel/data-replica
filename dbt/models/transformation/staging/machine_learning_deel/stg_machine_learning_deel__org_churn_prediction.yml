@@ -6,19 +6,33 @@ models:
     description: |
       Data Owner: Trevor Pahigian
 
-      DEV Owner: Anthony Li
+      Dev Owner: Julien Denes
 
-      This model is for storing the active records for the machine_learning_deel__org_churn_prediction_snapshot.
+      This model is for storing predictions of from the churn prediction model designed by AI/ML team.
 
     columns:
+
+      - name: id
+        description: |
+          {{ doc("machine_learning_deel__org_churn_prediction_id") }}
+        tests:
+          - unique
+          - not_null
+
       - name: organization_id
         description: |
           {{ doc("machine_learning_deel__org_churn_prediction_organization_id") }}
+        tests:
+          - not_null
 
-      - name: predicted_churn_probability
+      - name: churn_predicted_probability
         description: |
-          {{ doc("machine_learning_deel__org_churn_prediction_predicted_churn_probability") }}
+          {{ doc("machine_learning_deel__org_churn_prediction_churn_predicted_probability") }}
 
-      - name: predicted_at
+      - name: analysed_month
+        description: |
+          {{ doc("machine_learning_deel__org_churn_prediction_analysed_month") }}
+
+      - name: churn_predicted_at
         description: |
           {{ doc("machine_learning_deel__org_churn_prediction_predicted_at") }}
