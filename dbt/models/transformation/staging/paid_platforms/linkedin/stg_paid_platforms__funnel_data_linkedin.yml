@@ -4,7 +4,9 @@ models:
 
     - name: stg_paid_platforms__funnel_data_linkedin
       description:  |
-        Data Owner: Petter Premberg
+        Data Owner: Petter Premberg, Revenue & Growth
+        
+        Slack Channel ID: C05B2CB4THD
         
         Platform data from LinkedIn Ads, used for paid performance reporting. Source: Funnel.io
 

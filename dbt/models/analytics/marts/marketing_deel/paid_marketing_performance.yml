@@ -3,7 +3,8 @@ version: 2
 models:
     - name: paid_marketing_performance
       description: |
-        Data Owner: Petter Premberg
+        Data Owner: Petter Premberg, Revenue & Growth
+        Slack Channel ID: C05B2CB4THD
 
         Aggregated model that combines cost/click/impression data from paid platform APIs with attributed conversions
         based on analytics.dbt_marketing.attribution. The grain is traffic date + UTM source + UTM medium + UTM campaign

@@ -6,6 +6,8 @@ models:
       description:  |
         Data Owner: Petter Premberg
         
+        Slack Channel ID: C05B2CB4THD
+        
         Event data from Amplitude, representing user actions on Deel's website
 
       columns:

@@ -4,7 +4,9 @@ models:
 
     - name: stg_salesforce_deel__campaigns
       description:  |
-        Data Owner: Petter Premberg
+        Data Owner: Petter Premberg, Revenue & Growth
+        
+        Slack Channel ID: C05B2CB4THD
         
         Campaigns in Salesforce
 
