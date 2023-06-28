@@ -251,10 +251,10 @@ view: eor_adjustment_requests {
 
   dimension: is_backoffice_processing_time_sla_breached {
     type: yesno
-    label: "Is backoffice processing SLA breached (48h)"
+    label: "Is backoffice processing SLA breached (72h)"
     sql: case
-            when ${hours_from_client_approved_to_verified} >= 48 then true
-            when ${hours_from_client_approved_to_verified} < 48 then false
+            when ${hours_from_client_approved_to_verified} >= 72 then true
+            when ${hours_from_client_approved_to_verified} < 72 then false
           end ;;
   }
 
@@ -275,14 +275,14 @@ view: eor_adjustment_requests {
   }
 
   measure: count_processing_sla_breached {
-    label: "Count backoffice processing SLA breached (>48h)"
+    label: "Count backoffice processing SLA breached (>72h)"
     type: count
     filters: [is_backoffice_processing_time_sla_breached: "yes"]
     drill_fields: [request_details*, expense_request_details*]
   }
 
   measure: count_processing_sla_not_breached {
-    label: "Count backoffice processing SLA not breached (<48h)"
+    label: "Count backoffice processing SLA not breached (<72h)"
     type: count
     filters: [is_backoffice_processing_time_sla_breached: "no"]
     drill_fields: [request_details*, expense_request_details*]
