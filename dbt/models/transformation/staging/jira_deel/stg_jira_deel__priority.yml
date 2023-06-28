@@ -4,9 +4,11 @@ models:
 
   - name: stg_jira_deel__priority
     description: |
-      Data Owner:
+      Data Owner: Data Team
+      
+      Slack Channel ID: C0514AZSN9Z
 
-      DEV Owner:
+      DEV Owner: N/A
 
       This model is for storing the active records for the JIRA's priority table from Deel's instance.
 

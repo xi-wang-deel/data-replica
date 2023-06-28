@@ -4,9 +4,11 @@ models:
 
   - name: stg_jira_deel__issue_link
     description: |
-      Data Owner:
+      Data Owner: Data Team
+      
+      Slack Channel ID: C0514AZSN9Z
 
-      DEV Owner:
+      DEV Owner: N/A
 
       This model is for storing the active records for the JIRA's issue_link table from Deel's instance.
       This resource represents links between issues. Use it to get, create, and delete links between issues.
@@ -27,4 +29,3 @@ models:
       - name: _fivetran_synced
         description: |
             {{ doc("jira_deel_issue_link___fivetran_synced") }}
-
