@@ -72,8 +72,8 @@ current_general_status as (
         fs.eor_employee_onboarding_flow_id,
         s.name as status_name
 
-    from {{ ref('stg_eor_employee_flow_statuses') }} fs
-    left join {{ ref('stg_eor_employee_onboarding_statuses') }} s on fs.eor_employee_onboarding_status_id = s.status_id
+    from {{ ref('stg_deel_public__eor_employee_flow_statuses') }} fs
+    left join {{ ref('stg_deel_public__eor_employee_onboarding_statuses') }} s on fs.eor_employee_onboarding_status_id = s.status_id
     where s.parent_id is null
     qualify
         row_number() over(partition by fs.eor_employee_onboarding_flow_id order by status_name) = 1

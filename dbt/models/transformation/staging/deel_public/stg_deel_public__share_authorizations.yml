@@ -4,8 +4,10 @@ models:
 
   - name: stg_deel_public__share_authorizations
     description: |
-      Data Owner: Daniel Horvath
-
+      Data Owner: Daniel Horvath, Connectivity & Fintech
+      
+      Slack Channel ID: C05BE04PLTF
+      
       DEV Owner: Pay-in
 
       Staging table to store share authorizations for resources that we want share with 3rd party.
@@ -53,4 +55,3 @@ models:
       - name: revoked_at
         description: |
           {{ doc("stg_deel_public_share_authorizations__revoked_at") }}
-

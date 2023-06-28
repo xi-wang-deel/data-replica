@@ -4,8 +4,10 @@ models:
 
   - name: stg_api__forex
     description: |
-      Data Owner: Bilal Muhammad
-
+      Data Owner: Daniel Horvath, Connectivity & Fintech
+      
+      Slack Channel ID: C05BE04PLTF
+      
       Storing exchange rate data directly from the source on a timestamp-level.
 
     columns:
