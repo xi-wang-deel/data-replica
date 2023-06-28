@@ -32,3 +32,7 @@ models:
       - name: is_foreign_currency_management_fee_required
         description: |
           {{ doc("stg_deel_public__eor_country_data__is_foreign_currency_management_fee_required") }}
+
+      - name: is_ea_wet_ink_signature_required
+        description: |
+          {{ doc("stg_deel_public__eor_country_data__is_ea_wet_ink_signature_required") }}

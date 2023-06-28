@@ -42,6 +42,7 @@ with final as (
         adjustments_information_box,
         is_change_request_limited_to_vacations,
         holidays_rollover_type,
+        is_ea_wet_ink_signature_required,
         is_active,
         is_reduction_allowed,
         is_foreign_currency_allowed,

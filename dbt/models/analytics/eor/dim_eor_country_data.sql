@@ -40,6 +40,7 @@ select
     cd.is_active,
     cd.is_reduction_allowed,
     cd.is_foreign_currency_allowed as is_fx_currency_allowed,
+    cd.is_ea_wet_ink_signature_required,
     cd.created_at,
     cd.updated_at,
     sd.compliance_docs as compliance_docs_review_lead_time,

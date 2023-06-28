@@ -1316,6 +1316,10 @@ Deel Management fee for foreign currency EOR contracts in USD
 Whether foreign currency fee is required
 {% enddocs %}
 
+{% docs stg_deel_public__eor_country_data__is_ea_wet_ink_signature_required %}
+Whether a wet ink signature is required on contracts in the country
+{% enddocs %}
+
 
 # stg_deel_public__employement_cost_countries
 

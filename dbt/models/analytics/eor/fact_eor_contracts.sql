@@ -409,7 +409,8 @@ eor_country_data as (
     select
 
         country_data_id,
-        is_fx_currency_allowed
+        is_fx_currency_allowed,
+        is_ea_wet_ink_signature_required
 
     from {{ ref('dim_eor_country_data') }}
 ),
@@ -505,6 +506,7 @@ select
     ec.ea_request_changes_reason,
     eorcountry.is_fx_currency_allowed,
     ec.is_fx_contract,
+    eorcountry.is_ea_wet_ink_signature_required,
     ec.ending_type,
     ec.ending_additional_info,
     ec.ending_additional_info['reason'] as ending_info_reason,
