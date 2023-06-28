@@ -769,6 +769,14 @@ explore: fact_edd2_screenings {
      type: left_outer
      sql_on: ${transactions.reconciliation_id} = ${reconciliations.reconciliation_id};;
    }
+
+  join: dim_profile {
+    from: dim_profile
+    view_label: "Profile"
+    relationship: one_to_many
+    type: left_outer
+    sql_on: ${fact_transactions.profile_id} = ${dim_profile.profile_id};;
+  }
  }
 
 explore: payment_methods {
