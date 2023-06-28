@@ -35,7 +35,7 @@ view: eor_adjustment_requests {
 
   dimension: amount_usd_buckets {
     type: tier
-    tiers: [0,5,50,1000, 5000, 10000, 20000, 50000]
+    tiers: [0,21,50,1000, 5000, 10000, 20000, 50000]
     sql: ${amount_usd} ;;
     style: integer
   }
