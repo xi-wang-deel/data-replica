@@ -235,7 +235,7 @@ view: eor_adjustment_requests {
     group_label: "Processing times"
     type: duration
     intervals: [minute, hour]
-    sql_start: ${reviewed_time} ;;
+    sql_start: iff(${reviewed_time} < ${verified_time}, ${reviewed_time}, ${verified_time}) ;;
     sql_end: ${verified_time} ;;
     description: "Duration from client approved an adjustment to adjustment verified by backoffice team."
     drill_fields: [request_details*, expense_request_details*]
@@ -254,6 +254,7 @@ view: eor_adjustment_requests {
     group_label: "Processing times"
     type: average
     sql: ${minutes_from_client_approved_to_verified} ;;
+    value_format: "0.0 \" min\""
     description: "AVG Duration in minutes from client approved an adjustment to adjustment verified by backoffice team."
   }
 
@@ -261,6 +262,7 @@ view: eor_adjustment_requests {
     group_label: "Processing times"
     type: average
     sql: ${hours_from_client_approved_to_verified} ;;
+    value_format: "0.0 \" h\""
     description: "AVG Duration in hours from client approved an adjustment to adjustment verified by backoffice team."
   }
 
