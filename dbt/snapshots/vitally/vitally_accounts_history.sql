@@ -158,9 +158,23 @@ integrations_list as ( --latest active integration status per org
     group by 1
 ),
 
+ticket_sentiment_indicator as (
+    select
+        organization_id,
+        avg(ticket_sentiment) as average_ticket_sentiment
+    from {{ ref('int_zd_sentiment') }}
+    where created_at >= current_date() - interval '3 month'
+    group by organization_id
+),
+
 org_churn_prediction as (
-    select *
+    select
+        organization_id,
+        churn_predicted_probability,
+        analysed_month,
+        churn_predicted_at
     from {{ ref('stg_machine_learning_deel__org_churn_prediction') }}
+    where analysed_month = date_trunc(month, current_date())
 ),
 
 last_churn_month as (
@@ -264,6 +278,9 @@ select
        lcm.last_churn_month,
        ocp.churn_predicted_probability,
        ocp.churn_predicted_at,
+
+       -- Tickets sentiment
+       tsi.average_ticket_sentiment,
 
        -- PTS Sections
        pts.pts_target_first_payment_date,
@@ -390,5 +407,7 @@ from
         on ret.organization_id = po.organization_id
     left join rolling_ic_terminations as rit
         on rit.organization_id = po.organization_id
+    left join ticket_sentiment_indicator as tsi
+        on tsi.organization_id = po.organization_id
 
 {% endsnapshot %}
