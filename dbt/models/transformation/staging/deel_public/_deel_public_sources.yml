@@ -155,3 +155,4 @@ sources:
       - name: equipmentcontracts
       - name: dpaagreements
       - name: wav_review_requests
+      - name: contract_variable_compensations
