@@ -17,6 +17,7 @@ include: "../views/dbt_treasury/*/*.view.lkml"
 include: "../views/dbt_admin/*.view.lkml"
 include: "../views/dbt_deel_public/*.view.lkml"
 include: "../views/dbt_deel_extra/*.view.lkml"
+include: "../views/dbt_deel_shield/*.view.lkml"
 #include: "../views/dbt_zendesk/*.view.lkml"
 
 ################
@@ -232,7 +233,7 @@ explore: fact_contracts {
     relationship: many_to_one
   }
   join: shield_approvals {
-    from: fact_shield_approvals
+    from: shield_approvals
     type: left_outer
     relationship: one_to_one
     sql_on: ${fact_contracts.contract_id} = ${shield_approvals.contract_id} ;;
@@ -769,6 +770,14 @@ explore: fact_edd2_screenings {
      type: left_outer
      sql_on: ${transactions.reconciliation_id} = ${reconciliations.reconciliation_id};;
    }
+
+  join: dim_profile {
+    from: dim_profile
+    view_label: "Profile"
+    relationship: one_to_many
+    type: left_outer
+    sql_on: ${fact_transactions.profile_id} = ${dim_profile.profile_id};;
+  }
  }
 
 explore: payment_methods {
@@ -1094,6 +1103,17 @@ explore: deel_service_reports {
   }
 }
 
+explore: deel_abandoned_contracts {
+  label: "Abandoned Contracts"
+  view_label: "Abandoned Contracts"
+
+  join: fact_contracts {
+    view_label: "Contracts Info"
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${deel_abandoned_contracts.contract_id} = ${fact_contracts.contract_id} ;;
+  }
+}
 
 explore: share_authorizations {}
 

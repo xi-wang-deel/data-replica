@@ -1,7 +1,7 @@
-view: fact_shield_approvals {
-  sql_table_name: "DBT_PRODUCT"."FACT_SHIELD_APPROVALS"
+view: shield_approvals {
+  sql_table_name: "DBT_DEEL_SHIELD"."SHIELD_APPROVALS"
     ;;
-
+# test
   dimension: _fivetran_deleted {
     type: yesno
     sql: ${TABLE}."_FIVETRAN_DELETED" ;;

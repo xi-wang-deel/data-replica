@@ -339,6 +339,7 @@ select
     t.is_fastlane_declined,
     t.tags_l2_misescalated,
     t.tags_l2_confirmed,
+    t.tags_frt_is_breached,
     t.ih_reason_coaching_opportunity,
     t.ih_reason_enablement_opportunity,
     t.incorrect_level_raise_reason,

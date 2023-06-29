@@ -1,5 +1,5 @@
-view: dim_shield_agreement_data {
-  sql_table_name: "DBT_PRODUCT"."DIM_SHIELD_AGREEMENT_DATA"
+view: shield_agreement_data {
+  sql_table_name: "DBT_DEEL_SHIELD"."SHIELD_AGREEMENT_DATA"
     ;;
 
   dimension: agreement_id {

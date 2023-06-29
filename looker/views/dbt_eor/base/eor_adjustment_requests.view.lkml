@@ -19,6 +19,7 @@ view: eor_adjustment_requests {
 
   dimension: adjustment_request_id {
     type: string
+    primary_key: yes
     sql: ${TABLE}."ADJUSTMENT_REQUEST_ID" ;;
   }
 
@@ -35,7 +36,7 @@ view: eor_adjustment_requests {
 
   dimension: amount_usd_buckets {
     type: tier
-    tiers: [0,5,50,1000, 5000, 10000, 20000, 50000]
+    tiers: [0,21,50,1000, 5000, 10000, 20000, 50000]
     sql: ${amount_usd} ;;
     style: integer
   }
@@ -231,22 +232,29 @@ view: eor_adjustment_requests {
     sql: concat('https://admin.deel.network/payroll/eor/expenses/', ${adjustment_request_id}) ;;
   }
 
+  dimension: is_verified_by_bop {
+    type: yesno
+    label: "Is verified by BOP"
+    description: "Flag (Y/N) indicating whether adjustment was verified by BOP team."
+    sql: ${verified_date} is not null ;;
+  }
+
   dimension_group: from_client_approved_to_verified {
     group_label: "Processing times"
     type: duration
     intervals: [minute, hour]
-    sql_start: ${reviewed_time} ;;
-    sql_end: ${verified_time} ;;
-    description: "Duration from client approved an adjustment to adjustment verified by backoffice team."
+    sql_start: iff(${reviewed_time} < ${verified_time} or ${verified_time} is null, ${reviewed_time}, ${verified_time}) ;;
+    sql_end: coalesce(${verified_time}, current_timestamp()) ;;
+    description: "Duration from client approved an adjustment to adjustment verified by backoffice team or to now if it."
     drill_fields: [request_details*, expense_request_details*]
   }
 
   dimension: is_backoffice_processing_time_sla_breached {
-    type: string
-    label: "Is backoffice processing SLA breached (48h)"
+    type: yesno
+    label: "Is backoffice processing SLA breached (72h)"
     sql: case
-            when ${hours_from_client_approved_to_verified} >= 48 then true
-            when ${hours_from_client_approved_to_verified} < 48 then false
+            when ${hours_from_client_approved_to_verified} >= 72 then true
+            when ${hours_from_client_approved_to_verified} < 72 then false
           end ;;
   }
 
@@ -254,6 +262,7 @@ view: eor_adjustment_requests {
     group_label: "Processing times"
     type: average
     sql: ${minutes_from_client_approved_to_verified} ;;
+    value_format: "0.0 \" min\""
     description: "AVG Duration in minutes from client approved an adjustment to adjustment verified by backoffice team."
   }
 
@@ -261,20 +270,21 @@ view: eor_adjustment_requests {
     group_label: "Processing times"
     type: average
     sql: ${hours_from_client_approved_to_verified} ;;
+    value_format: "0.0 \" h\""
     description: "AVG Duration in hours from client approved an adjustment to adjustment verified by backoffice team."
   }
 
   measure: count_processing_sla_breached {
-    label: "Count backoffice processing SLA breached (>48h)"
+    label: "Count backoffice processing SLA breached (>72h)"
     type: count
-    filters: [is_backoffice_processing_time_sla_breached: "true"]
+    filters: [is_backoffice_processing_time_sla_breached: "yes"]
     drill_fields: [request_details*, expense_request_details*]
   }
 
   measure: count_processing_sla_not_breached {
-    label: "Count backoffice processing SLA not breached (<48h)"
+    label: "Count backoffice processing SLA not breached (<72h)"
     type: count
-    filters: [is_backoffice_processing_time_sla_breached: "false"]
+    filters: [is_backoffice_processing_time_sla_breached: "no"]
     drill_fields: [request_details*, expense_request_details*]
   }
 

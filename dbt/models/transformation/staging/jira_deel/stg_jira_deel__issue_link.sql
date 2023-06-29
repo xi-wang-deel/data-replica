@@ -1,3 +1,5 @@
+-- stg_jira_deel__issue_link.sql
+
 {{
   config(
     materialized = 'view',
@@ -6,9 +8,14 @@
   )
 }}
 
-select
-    issue_id,
-    related_issue_id,
-    relationship,
-    _fivetran_synced
-from {{ source('jira', 'issue_link') }}
+with final as (
+    select
+        issue_id,
+        related_issue_id,
+        relationship,
+        _fivetran_synced
+    from {{ source('jira', 'issue_link') }}
+)
+
+select *
+from final

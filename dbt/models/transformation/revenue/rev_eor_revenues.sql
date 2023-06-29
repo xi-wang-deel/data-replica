@@ -1,5 +1,3 @@
--- rev_eor_revenues.sql
-
 {{ config(
     materialized = 'table',
     schema = 'revenue',
@@ -37,7 +35,7 @@ with conversion as (
 ),
 
 eor_invoices as (
-  select 
+  select
     inv.invoice_id,
     inv.invoice_oid,
     inv.contract_id,
@@ -85,7 +83,8 @@ eor_invoices as (
     -- sum(iff(hr.type = {{ standalone_fee_type }}, hr.total, 0)) as standalone_fees,
     sum(iff(hr.type = 'local_collection_fee', hr.total, 0)) as local_collection_fee,
     sum(iff(hr.type = 'off_boarding_fee', hr.total, 0)) as off_boarding_fee,
-    sum(iff(hr.type = 'anytime_payroll_fee', hr.total, 0)) as anytime_payroll_fee
+    sum(iff(hr.type = 'anytime_payroll_fee', hr.total, 0)) as anytime_payroll_fee,
+    sum(iff(hr.type = 'setup_fee', hr.total, 0)) as setup_fee
 
   from
     {{ date_snapshot('invoices_snapshot', 'invoice_id') }} inv
@@ -156,6 +155,8 @@ eor_conversion as (
         coalesce(e.off_boarding_fee / fx_rate, 0) as off_boarding_fee_usd,
         coalesce(e.anytime_payroll_fee, 0) as anytime_payroll_fee,
         coalesce(e.anytime_payroll_fee / fx_rate, 0) as anytime_payroll_fee_usd,
+        coalesce(e.setup_fee, 0) as setup_fee,
+        coalesce(e.setup_fee / fx_rate, 0) as setup_fee_usd,
         e.original_eor_management_commission,
         e.has_work_visa,
         e.mgmt_fee_from_eor_sow,
@@ -251,6 +252,10 @@ select
     -- revenue stream id 58
     anytime_payroll_fee,
     anytime_payroll_fee_usd,
+
+    -- revenue stream id 59
+    setup_fee,
+    setup_fee_usd,
 
     -- revenue stream id 9
     management_fee * eor_management_commission + adjustments -

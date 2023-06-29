@@ -16,10 +16,12 @@ with final as (
         e.time_off_event_id,
         tt.policy_id,
         ta.approval_rule_id,
-        coalesce(bp.profile_id, p.client_profile_id) as requestor_profile_id,
+        coalesce(bp.profile_id, p.client_profile_id)::int as requestor_profile_id,
+        bpt.profile_id as recipient_profile_id,
         p.organization_id,
         coalesce(p.client_profile_id is not null, false) as is_client_profile,
         coalesce(p.hris_profile_id is not null, false) as is_hris_profile,
+        ihr.name as hris_relationship,
         p.country as worker_country,
         pa.policy_country,
         bp.profile_type,
@@ -30,7 +32,7 @@ with final as (
         abs(t.amount) as time_off_request_amount,
         case when e.time_off_amount < 0 then e.time_off_amount else 0 end as time_off_granted_amount,
         e.event_date,
-        ta.updated_at as approval_last_updated_at,
+        iff(t.status = 'APPROVED', ta.updated_at, null) as approved_at,
         t.created_at,
         t.updated_at
     from
@@ -46,6 +48,12 @@ with final as (
         left join {{ ref('stg_deel_public__profile') }} as bp
             on bp.user_id = hp.user_id
             and bp.profile_type != 'client'
+        left join {{ ref('stg_deel_time_off__profiles') }} as pt
+            on pt.id = t.recipient_profile_id
+        left join {{ ref('stg_deel_public__hris_profiles') }} as hpt
+            on hpt.oid = pt.hris_profile_id
+        left join {{ ref('stg_deel_public__profile') }} as bpt
+            on bpt.user_id = hpt.user_id
         left join {{ ref('stg_deel_time_off__policies') }} as ps
             on ps.policy_id = tt.policy_id
         left join {{ ref('int_deel_time_off_policy_adopters') }} as pa
@@ -54,6 +62,9 @@ with final as (
             on ta.time_off_id = t.time_off_id
         left join {{ ref('stg_deel_time_off__approval_rules') }} as ar
             on ar.id = ta.approval_rule_id
+        left join {{ ref('int_deel_hr__hris_relationships') }} as ihr
+            on ihr.to_profile_id = requestor_profile_id
+            and ihr.from_profile_id = recipient_profile_id
     qualify row_number() over (partition by hp.user_id order by bp.profile_type desc) = 1
 )
 

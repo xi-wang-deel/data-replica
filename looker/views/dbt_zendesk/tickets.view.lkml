@@ -1984,6 +1984,19 @@ view: tickets{
     description: "Count tickets with tag 'l2_misescalated'"
   }
 
+  measure: count_tickets_with_tag_frt_is_breached{
+    group_label: "CX measures"
+    label: "Count FRT Breached - SoP v2"
+    type: count_distinct
+    filters: {
+      field: has_tags_frt_is_breached
+      value: "Yes"
+    }
+    sql: ${id};;
+    drill_fields: [ticket_detail*]
+    description: "Count tickets with tag 'frt_is_breached'"
+  }
+
   measure: count_cx_escalated_to_fincrime {
     group_label: "CX measures"
     type: count_distinct
@@ -3968,6 +3981,14 @@ view: tickets{
     type: yesno
     sql: ${TABLE}.tags_l2_confirmed = 1;;
     description: "Tickets with a tag of l2_confirmed."
+  }
+
+  dimension: has_tags_frt_is_breached{
+    group_label: "CX dimensions"
+    label: "Is FRT Breached - SoP v2"
+    type: yesno
+    sql: ${TABLE}.tags_frt_is_breached = 1;;
+    description: "Tickets with tag frt_is_breached."
   }
 
   dimension: ih_reason_coaching_opportunity{

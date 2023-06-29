@@ -150,6 +150,11 @@ Probability that an organization is going to churn in an upcoming month.
 Timestamp that the predicted churn probability was recorded in our database.
 {% enddocs %}
 
+{% docs vitally_accounts_history__average_ticket_sentiment %}
+Average user sentiment of the Zendesk support tickets associated to this organization (client, employees, contractors) 
+over the past 3 months.
+{% enddocs %}
+
 {% docs vitally_accounts_history__pts_target_first_payment_date %}
 Timestamp for the vitally_target_first_payment_date_c present on Salesforce account page.
 {% enddocs %}

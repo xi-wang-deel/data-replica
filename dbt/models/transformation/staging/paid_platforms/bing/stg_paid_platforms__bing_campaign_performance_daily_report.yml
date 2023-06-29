@@ -4,7 +4,9 @@ models:
 
     - name: stg_paid_platforms__bing_performance_daily_report
       description:  |
-        Data Owner: Petter Premberg
+        Data Owner: Petter Premberg, Revenue & Growth
+        
+        Slack Channel ID: C05B2CB4THD
         
         Platform data from Bing Ads, used for paid performance reporting. Source: Fivetran
 

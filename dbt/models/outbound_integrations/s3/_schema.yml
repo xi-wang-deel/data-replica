@@ -1,0 +1,13 @@
+version: 2
+
+models:
+
+  - name: amplitude_personalization_data
+    description: |
+      Data Owner: Elijah Evans, Platform Data Team
+      
+      Slack Channel ID: C05B5SLE8CX
+
+      DEV Owner: GTM Tracking
+      
+      This model is for dumping Amplitude front end event data from yesterday to S3 for the Personalization engine in app to consume.
