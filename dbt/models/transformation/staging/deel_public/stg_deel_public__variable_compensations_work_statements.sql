@@ -14,9 +14,8 @@ with final as (
 
         -- IDs
         id as variable_compensation_work_statement_id,
-        work_statement_id
+        work_statement_id,
         variable_compensation_id,
-
 
         -- Strings
 
@@ -31,7 +30,6 @@ with final as (
         _fivetran_synced
 
         -- Semi-structured data
-
 
     from {{ source('deel_public', 'variable_compensations_work_statements') }}
 )
