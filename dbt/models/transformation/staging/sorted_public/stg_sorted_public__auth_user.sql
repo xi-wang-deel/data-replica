@@ -1,3 +1,5 @@
+-- stg_sorted_public__auth_user.sql
+
 {{
   config(
     materialized = 'view',
@@ -6,35 +8,39 @@
   )
 }}
 
-select
+with final as (
+    select
 
-    -- IDs
-    au.id as auth_user_id,
-    au.deel_profile_id,
+        -- IDs
+        au.id as auth_user_id,
+        au.deel_profile_id,
 
-    -- Strings
-    au.last_name,
-    -- au.password,
-    au.deel_profile_type,
-    au.first_name,
-    au.email,
-    au.username,
+        -- Strings
+        au.last_name,
+        -- au.password,
+        au.deel_profile_type,
+        au.first_name,
+        au.email,
+        au.username,
 
-    -- Numerics
+        -- Numerics
 
-    -- Booleans
-    au.is_superuser,
-    au.is_active,
-    au.is_staff,
+        -- Booleans
+        au.is_superuser,
+        au.is_active,
+        au.is_staff,
 
-    -- Dates
+        -- Dates
 
-    -- Timestamps
-    au.last_login,
-    au.date_joined
+        -- Timestamps
+        au.last_login,
+        au.date_joined
 
-    -- Semi-structured data
+        -- Semi-structured data
 
 
-from {{ source('sorted_public', 'auth_user') }} as au
+    from {{ source('sorted_public', 'auth_user') }} as au
+)
 
+select *
+from final

@@ -3,7 +3,9 @@ version: 2
 models:
   - name: stg_stripe_sorted__invoice
     description: |
-      Owner:
+      Data Owner: Isin Pesch, Contractor Data Team
+      
+      Slack Channel ID: C05BA8N8F70
       
       Table storing sorted invoice records from Stripe.
 
