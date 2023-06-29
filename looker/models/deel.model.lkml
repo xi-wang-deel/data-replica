@@ -1103,6 +1103,17 @@ explore: deel_service_reports {
   }
 }
 
+explore: deel_abandoned_contracts {
+  label: "Abandoned Contracts"
+  view_label: "Abandoned Contracts"
+
+  join: fact_contracts {
+    view_label: "Contracts Info"
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${deel_abandoned_contracts.contract_id} = ${fact_contracts.contract_id} ;;
+  }
+}
 
 explore: share_authorizations {}
 
