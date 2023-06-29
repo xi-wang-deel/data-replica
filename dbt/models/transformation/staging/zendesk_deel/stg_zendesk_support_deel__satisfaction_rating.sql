@@ -1,36 +1,36 @@
+-- stg_zendesk_support_deel__satisfaction_rating.sql
+
 {{ config(
-    materialized = "view",
-    schema = "zendesk_support",
-    tags = ["zendesk_support"]
+    materialized = 'view',
+    schema = 'zendesk_support',
+    tags = ['zendesk_support']
 ) }}
 
-select
+with final as (
+    select
 
-    -- IDs
-    sr.assignee_id,
-    sr.requester_id,
-    sr.ticket_id,
+        -- IDs
+        sr.assignee_id,
+        sr.requester_id,
+        sr.ticket_id,
 
-    -- Strings
-    sr.score,
-    sr.comment,
+        -- Strings
+        sr.score,
+        sr.comment,
 
-    -- Numerics
+        -- Numerics
 
+        -- Booleans
 
-    -- Booleans
+        -- Dates
 
+        -- Timestamps
+        sr.created_at
 
-    -- Dates
+        -- Semi-structured data
 
+    from {{ source('zendesk_support', 'satisfaction_rating') }} as sr
+)
 
-    -- Timestamps
-    sr.created_at
-
-    -- Semi-structured data
-
-
-from
-    {{ source('zendesk_support', 'satisfaction_rating') }} as sr
-
-
+select *
+from final

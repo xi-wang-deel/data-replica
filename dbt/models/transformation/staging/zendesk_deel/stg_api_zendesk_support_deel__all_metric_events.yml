@@ -4,8 +4,10 @@ models:
 
   - name: stg_api_zendesk_support_deel__all_metric_events
     description: |
-      Data Owner: Javier Gamboa
-
+      Data Owner: Javier Gamboa, CX Data
+      
+      Slack Channel ID: [CX Channel]
+      
       OPS Owner: Lolu Olaoye (jesuloluwa@deel.com)
 
       Ticket metric/sla events API to track reply times, agent work times, and requester wait times.

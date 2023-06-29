@@ -4,8 +4,10 @@ models:
 
   - name: stg_zendesk_support_deel__organizations_members
     description: |
-      Data Owner: Javier Gamboa
-
+      Data Owner: Javier Gamboa, CX Data
+      
+      Slack Channel ID: [CX Channel]
+      
       OPS Owner: Lolu Olaoye (jesuloluwa@deel.com)
 
       A membership links a user to an organization. Organizations can have many users. Users can be in many organizations if the account supports multiple organizations. You can use the API to list users in an organization, and reassign organization members.
@@ -27,4 +29,3 @@ models:
       - name: organization_id
         description: |
           {{ doc("zendesk_support_deel_organizations__organization_id") }}
-

@@ -1,34 +1,33 @@
+-- stg_zendesk_support_deel__tickets_sla_policy.sql
+
 {{ config(
-    materialized = "view",
-    schema = "zendesk_support",
-    tags = ["zendesk_support"]
+    materialized = 'view',
+    schema = 'zendesk_support',
+    tags = ['zendesk_support']
 ) }}
 
-select
+with final as (
+    select
 
-    -- IDs
-    ticket_id,
-    sla_policy_id,
+        -- IDs
+        ticket_id,
+        sla_policy_id,
 
-    -- Strings
+        -- Strings
 
+        -- Numerics
 
-    -- Numerics
+        -- Booleans
 
+        -- Dates
 
-    -- Booleans
+        -- Timestamps
+        policy_applied_at
 
+        -- Semi-structured data
 
-    -- Dates
+    from {{ source('zendesk_support', 'ticket_sla_policy') }}
+)
 
-
-    -- Timestamps
-    policy_applied_at
-
-    -- Semi-structured data
-
-
-from
-     {{ source('zendesk_support', 'ticket_sla_policy') }}
-
-
+select *
+from final

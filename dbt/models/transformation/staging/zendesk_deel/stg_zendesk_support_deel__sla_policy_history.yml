@@ -4,8 +4,10 @@ models:
 
   - name: stg_zendesk_support_deel__sla_policy_history
     description: |
-      Data Owner: Javier Gamboa
-
+      Data Owner: Javier Gamboa, CX Data
+      
+      Slack Channel ID: [CX Channel]
+      
       OPS Owner: Lolu Olaoye (jesuloluwa@deel.com)
 
       This model is for storing the zendesk tickets SLAs applied to each ticket .

@@ -4,8 +4,10 @@ models:
 
   - name: stg_zendesk_support_deel__brands
     description: |
-      Data Owner: Javier Gamboa
-
+      Data Owner: Javier Gamboa, CX Data
+      
+      Slack Channel ID: [CX Channel]
+      
       OPS Owner: Lolu Olaoye (jesuloluwa@deel.com)
 
       Brands are your customer-facing identities. They might represent multiple products or services, or they might literally be multiple brands owned and represented by your company.

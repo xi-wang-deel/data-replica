@@ -4,8 +4,10 @@ models:
 
   - name: stg_zendesk_support_deel__satisfaction_rating
     description: |
-      Data Owner: Javier Gamboa
-
+      Data Owner: Javier Gamboa, CX Data
+      
+      Slack Channel ID: [CX Channel]
+      
       OPS Owner: Lolu Olaoye (jesuloluwa@deel.com)
 
       Tickets ratings table from zendesk support

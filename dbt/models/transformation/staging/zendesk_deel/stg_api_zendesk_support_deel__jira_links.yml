@@ -2,10 +2,12 @@ version: 2
 
 models:
 
-  - name: stg_zendesk_support_deel__jira_links
+  - name: stg_api_zendesk_support_deel__jira_links
     description: |
-      Data Owner: Javier Gamboa
-
+      Data Owner: Javier Gamboa, CX Data
+      
+      Slack Channel ID: [CX Channel]
+      
       Table from API request with Zendesk tickets id connected to a JIRA issue.
 
     columns:
@@ -39,4 +41,3 @@ models:
       - name: url
         description: |
           {{ doc("stg_zendesk_support_deel_jira_links__url") }}
-

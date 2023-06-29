@@ -1,35 +1,37 @@
+-- stg_zendesk_support_deel__groups.sql
+
 {{ config(
-    materialized = "view",
-    schema = "zendesk_support",
-    tags = ["zendesk_support"]
+    materialized = 'view',
+    schema = 'zendesk_support',
+    tags = ['zendesk_support']
 ) }}
 
-select
+with final as (
+    select
 
-    -- IDs
-    id as group_id,
+        -- IDs
+        id as group_id,
 
-    -- Strings
-    name,
-    url,
+        -- Strings
+        name,
+        url,
 
-    -- Numerics
+        -- Numerics
 
+        -- Booleans
 
-    -- Booleans
+        -- Dates
 
+        -- Timestamps
+        created_at,
+        updated_at
 
-    -- Dates
+        -- Semi-structured data
 
+    /*from {{ source('zendesk_support', 'group') }}*/
+    from raw.zendesk_support."GROUP" ---jinja for group fails so we use this
 
-    -- Timestamps
-    created_at,
-    updated_at
+)
 
-    -- Semi-structured data
-
-
-/*from {{ source('zendesk_support', 'group') }}*/
-from
-     raw.zendesk_support."GROUP" ---jinja for group fails so we use this
-
+select *
+from final
