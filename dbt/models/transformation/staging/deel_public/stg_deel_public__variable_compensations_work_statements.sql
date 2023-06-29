@@ -24,8 +24,6 @@ with final as (
         -- Booleans
         _fivetran_deleted,
 
-        -- Dates
-
         -- Timestamps
         _fivetran_synced
 
