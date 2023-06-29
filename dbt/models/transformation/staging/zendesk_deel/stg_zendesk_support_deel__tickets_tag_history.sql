@@ -1,33 +1,35 @@
+-- stg_zendesk_support_deel__tickets_tag_history.sql
+
 {{ config(
-    materialized = "view",
-    schema = "zendesk_support",
-    tags = ["zendesk_support"]
+    materialized = 'view',
+    schema = 'zendesk_support',
+    tags = ['zendesk_support']
 ) }}
 
-select
+with final as (
+    select
 
-    -- IDs
-    t.ticket_id,
-    t.user_id,
+        -- IDs
+        t.ticket_id,
+        t.user_id,
 
-    -- Strings
-    t.tag,
+        -- Strings
+        t.tag,
 
-    -- Numerics
+        -- Numerics
 
+        -- Booleans
+        t.tagged as is_tagged,
 
-    -- Booleans
-    t.tagged as is_tagged,
+        -- Dates
 
-    -- Dates
+        -- Timestamps
+        t.updated
 
+        -- Semi-structured data
 
-    -- Timestamps
-    t.updated
+    from {{ source('zendesk_support', 'ticket_tag_history') }} as t
+)
 
-    -- Semi-structured data
-
-
-from
-     {{ source('zendesk_support', 'ticket_tag_history') }} as t
-
+select *
+from final

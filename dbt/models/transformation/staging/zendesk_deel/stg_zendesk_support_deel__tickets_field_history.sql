@@ -1,34 +1,35 @@
+-- stg_zendesk_support_deel__tickets_field_history.sql
+
 {{ config(
-    materialized = "view",
-    schema = "zendesk_support",
-    tags = ["zendesk_support"]
+    materialized = 'view',
+    schema = 'zendesk_support',
+    tags = ['zendesk_support']
 ) }}
 
-select
+with final as (
+    select
 
-    -- IDs
-    t.ticket_id,
-    t.user_id,
+        -- IDs
+        t.ticket_id,
+        t.user_id,
 
-    -- Strings
-    t.field_name,
-    t.value,
+        -- Strings
+        t.field_name,
+        t.value,
 
-    -- Numerics
+        -- Numerics
 
+        -- Booleans
 
-    -- Booleans
+        -- Dates
 
+        -- Timestamps
+        t.updated
 
-    -- Dates
+        -- Semi-structured data
 
+    from {{ source('zendesk_support', 'ticket_field_history') }} as t
+)
 
-    -- Timestamps
-    t.updated
-
-    -- Semi-structured data
-
-
-from
-     {{ source('zendesk_support', 'ticket_field_history') }} as t
-
+select *
+from final

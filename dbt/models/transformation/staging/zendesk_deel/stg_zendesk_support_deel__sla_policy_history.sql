@@ -1,35 +1,35 @@
+-- stg_zendesk_support_deel__sla_policy_history.sql
+
 {{ config(
-    materialized = "view",
-    schema = "zendesk_support",
-    tags = ["zendesk_support"]
+    materialized = 'view',
+    schema = 'zendesk_support',
+    tags = ['zendesk_support']
 ) }}
 
-select
+with final as (
+    select
 
-    -- IDs
-    id as sla_policy_id,
+        -- IDs
+        id as sla_policy_id,
 
-    -- Strings
-    title,
-    description,
+        -- Strings
+        title,
+        description,
 
-    -- Numerics
+        -- Numerics
 
+        -- Booleans
 
-    -- Booleans
+        -- Dates
 
+        -- Timestamps
+        updated_at,
+        created_at
 
-    -- Dates
+        -- Semi-structured data
 
+    from {{ source('zendesk_support', 'sla_policy_history') }}
+)
 
-    -- Timestamps
-    updated_at,
-    created_at
-
-    -- Semi-structured data
-
-
-from
-     {{ source('zendesk_support', 'sla_policy_history') }}
-
-
+select *
+from final

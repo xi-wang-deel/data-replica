@@ -4,8 +4,10 @@ models:
 
   - name: stg_zendesk_support_deel__tickets_form_history
     description: |
-      Data Owner: Javier Gamboa
-
+      Data Owner: Javier Gamboa, CX Data
+      
+      Slack Channel ID: C0514AZSN9Z
+      
       OPS Owner: Lolu Olaoye (jesuloluwa@deel.com)
 
       Returns a list of ticket fields for the drop-down ticket form.

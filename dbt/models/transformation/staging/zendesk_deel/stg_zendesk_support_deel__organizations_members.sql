@@ -1,35 +1,33 @@
+-- stg_zendesk_support_deel__organizations_members.sql
+
 {{ config(
-    materialized = "view",
-    schema = "zendesk_support",
-    tags = ["zendesk_support"]
+    materialized = 'view',
+    schema = 'zendesk_support',
+    tags = ['zendesk_support']
 ) }}
 
-select
+with final as (
+    select
 
-    -- IDs
+        -- IDs
 
+        -- Strings
+        id as organization_member_id,
+        user_id,
+        organization_id
 
-    -- Strings
-    id as organization_member_id,
-    user_id,
-    organization_id
+        -- Numerics
 
-    -- Numerics
+        -- Booleans
 
+        -- Dates
 
-    -- Booleans
+        -- Timestamps
 
+        -- Semi-structured data
 
-    -- Dates
+    from {{ source('zendesk_support', 'organization_member') }}
+)
 
-
-    -- Timestamps
-
-
-    -- Semi-structured data
-
-
-from
-     {{ source('zendesk_support', 'organization_member') }}
-
-
+select *
+from final

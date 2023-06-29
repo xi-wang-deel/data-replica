@@ -4,8 +4,10 @@ models:
 
   - name: stg_zendesk_support_deel__groups_members
     description: |
-      Data Owner: Javier Gamboa
-
+      Data Owner: Javier Gamboa, CX Data
+      
+      Slack Channel ID: C0514AZSN9Z
+      
       OPS Owner: Lolu Olaoye (jesuloluwa@deel.com)
 
       A membership links an agent to a group. Groups can have many agents, as agents can be in many groups. You can use the API to list what agents are in which groups, and reassign group members.

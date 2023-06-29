@@ -1,36 +1,37 @@
+-- stg_zendesk_support_deel__tickets_form_history.sql
+
 {{ config(
-    materialized = "view",
-    schema = "zendesk_support",
-    tags = ["zendesk_support"]
+    materialized = 'view',
+    schema = 'zendesk_support',
+    tags = ['zendesk_support']
 ) }}
 
-select
+with final as (
+    select
 
-    -- IDs
-    t.id as form_id,
+        -- IDs
+        t.id as form_id,
 
-    -- Strings
-    iff(t.name in ('Employee Experience', 'HR Experience'), 'HR Experience', t.name) as name,
-    t.display_name,
+        -- Strings
+        iff(t.name in ('Employee Experience', 'HR Experience'), 'HR Experience', t.name) as name,
+        t.display_name,
 
-    -- Numerics
+        -- Numerics
 
+        -- Booleans
+        t.end_user_visible as is_end_user_visible,
+        t.active as is_active,
 
-    -- Booleans
-    t.end_user_visible as is_end_user_visible,
-    t.active as is_active,
+        -- Dates
 
-    -- Dates
+        -- Timestamps
+        t.updated_at,
+        t.created_at
 
+        -- Semi-structured data
 
-    -- Timestamps
-    t.updated_at,
-    t.created_at
+    from {{ source('zendesk_support', 'ticket_form_history') }} as t
+)
 
-    -- Semi-structured data
-
-
-from
-     {{ source('zendesk_support', 'ticket_form_history') }} as t
-
-
+select *
+from final

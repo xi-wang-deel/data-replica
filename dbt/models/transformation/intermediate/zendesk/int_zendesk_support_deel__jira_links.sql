@@ -42,7 +42,6 @@ select
 
 
 from
-     {{ ref('stg_zendesk_support_deel__jira_links') }} as jl
+     {{ ref('stg_api_zendesk_support_deel__jira_links') }} as jl
 left join jira_incorrectly_escalated as ji
     on jl.issue_id = ji.issue_id
-

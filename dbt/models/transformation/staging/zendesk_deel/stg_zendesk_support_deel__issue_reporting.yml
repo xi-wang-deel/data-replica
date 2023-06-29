@@ -2,9 +2,11 @@ version: 2
 
 models:
 
-  - name: stg_gsheet_deel__issue_reporting
+  - name: stg_zendesk_support_deel__issue_reporting
     description: |
-      Data Owner: Javier Gamboa
+      Data Owner: Javier Gamboa, CX Data
+      
+      Slack Channel ID: C0514AZSN9Z
 
       OPS Owner: Juraj Podgaski (juraj.podgajski@deel.com)
 
@@ -17,7 +19,7 @@ models:
         description: |
           {{ doc("gsheet_deel_issue_reporting__id_row") }}
 
-      - name: issue
+      - name: issue_
         description: |
           {{ doc("gsheet_deel_issue_reporting__issue") }}
 
