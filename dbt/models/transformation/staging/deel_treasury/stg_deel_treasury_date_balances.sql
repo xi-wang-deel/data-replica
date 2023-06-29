@@ -1,3 +1,5 @@
+-- stg_deel_treasury_date_balances.sql
+
 {{ config(
     materialized = 'view',
     schema = 'deel_treasury',
