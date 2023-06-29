@@ -4,7 +4,7 @@
   config(
     materialized = 'view',
     schema = 'deel_public',
-    unique_key = 'contract_id',
+    unique_key = 'contract_variable_compensation_id',
     tags = ['hourly']
   )
 }}

@@ -1,0 +1,28 @@
+version: 2
+
+models:
+  - name: stg_deel_public__variable_compensations_work_statements
+    description: |
+      Data Owner: Isin Pesch, Contractor Data Team
+      
+      Slack Channel ID: C05BA8N8F70      
+
+      DEV Owner: Georgiana Calancea, Framework Team
+
+      Staging table for linking the variable compensations with the work statements table.
+
+    columns:
+      - name: variable_compensation_work_statement_id
+        description: |
+          {{ doc("deel_public_variable_compensations_work_statements__variable_compensation_work_statement_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: work_statement_id
+        description: |
+          {{ doc("deel_public_variable_compensations_work_statements__work_statement_id") }}
+
+      - name: variable_compensation_id
+        description: |
+          {{ doc("deel_public_variable_compensations_work_statements__variable_compensation_id") }}
