@@ -19,4 +19,4 @@ models:
       - name: category
         tests:
           - accepted_values:
-              values: [ 'hris', 'ats', 'expense management', 'company communications', 'roots' ]
+              values: [ 'hris', 'ats', 'expense management', 'company communications', 'roots', 'sso' ]

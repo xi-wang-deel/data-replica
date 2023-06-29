@@ -1,9 +1,9 @@
 -- stg_deel_hr__integrations.sql
 
 {{ config(
-    materialized = "view",
-    schema = "deel_hr",
-    tags = ["hourly", "transform"]
+    materialized = 'view',
+    schema = 'deel_hr',
+    tags = ['hourly']
 ) }}
 
 with integration_activation as (
@@ -12,7 +12,7 @@ with integration_activation as (
         updated_at as activated_at
     from {{ ref('deel_hr__integrations_snapshot') }}
     where true
-        and status = 'ready'
+        and status = 'READY'
         and created_at >= '2022-12-01' -- reliable data from Dec22 when the snapshot was setup
     qualify rank() over (partition by hr_integration_id order by dbt_valid_from asc) = 1
 ),
@@ -29,23 +29,25 @@ final as (
         lower(i.status) as status,
         lower(i.settings['syncStatus']::string) as sync_status,
         case
-            when type in ('bamboohr', 'bamboohrgp', 'hibob', 'workday', 'roots')
+            when lower(i.type) in ('bamboohr', 'bamboohrgp', 'hibob', 'workday', 'roots')
                 then 'hris'
-            when type in ('lever', 'greenhouse', 'ashbyhq', 'workable')
+            when lower(i.type) in ('lever', 'greenhouse', 'ashbyhq', 'workable')
                 then 'ats'
-            when type in ('expensify')
+            when lower(i.type) in ('expensify', 'skovik')
                 then 'expense management'
-            when type in ('slack')
+            when lower(i.type) in ('slack')
                 then 'company communications'
+            when lower(i.type) in ('jumpcloud', 'googleworkspace', 'generic')
+                then 'sso'
         end as category,
 
         -- Booleans
         case
-            when type = 'bamboohr' and i.settings:timeOffPlugin:isEnabled::boolean = true
+            when lower(i.type) = 'bamboohr' and i.settings:timeOffPlugin:isEnabled::boolean = true
                 then true
-            when type = 'bamboohr' and i.settings:timeOffPlugin:isEnabled::boolean != true
+            when lower(i.type) = 'bamboohr' and i.settings:timeOffPlugin:isEnabled::boolean != true
                 then false
-            when type = 'roots'
+            when lower(i.type) = 'roots'
                 then true
         end as is_time_off_plugin_enabled,
         coalesce(i.settings['notificationPlugin'] is not null, false) as is_enabled_notification_plugin,
