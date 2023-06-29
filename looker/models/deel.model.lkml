@@ -17,6 +17,7 @@ include: "../views/dbt_treasury/*/*.view.lkml"
 include: "../views/dbt_admin/*.view.lkml"
 include: "../views/dbt_deel_public/*.view.lkml"
 include: "../views/dbt_deel_extra/*.view.lkml"
+include: "../views/dbt_deel_shield/*.view.lkml"
 #include: "../views/dbt_zendesk/*.view.lkml"
 
 ################
@@ -232,7 +233,7 @@ explore: fact_contracts {
     relationship: many_to_one
   }
   join: shield_approvals {
-    from: fact_shield_approvals
+    from: shield_approvals
     type: left_outer
     relationship: one_to_one
     sql_on: ${fact_contracts.contract_id} = ${shield_approvals.contract_id} ;;
