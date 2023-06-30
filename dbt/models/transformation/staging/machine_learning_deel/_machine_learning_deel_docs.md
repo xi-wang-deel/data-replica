@@ -1,3 +1,5 @@
+# stg_machine_learning_deel__org_churn_prediction
+
 {% docs machine_learning_deel__org_churn_prediction_id %} 
 Unique ID for the prediction, made of a concatenation of analysed month and organization ID.
 {% enddocs %}

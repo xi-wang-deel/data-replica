@@ -4,8 +4,10 @@ models:
 
   - name: stg_machine_learning_deel__org_churn_prediction
     description: |
-      Data Owner: Trevor Pahigian
-
+      Data Owner: Trevor Pahigian, Revenue & Growth
+      
+      Slack Channel ID: C05B2CB4THD
+      
       Dev Owner: Julien Denes
 
       This model is for storing predictions of from the churn prediction model designed by AI/ML team.
