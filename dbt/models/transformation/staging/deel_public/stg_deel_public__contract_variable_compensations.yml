@@ -9,7 +9,7 @@ models:
 
       DEV Owner: Georgiana Calancea, Framework Team
 
-      Staging model showing variable compensations that are associated with contracts.
+      Staging model showing variable compensations that are associated with contracts
 
     columns:
       - name: contract_variable_compensation_id
