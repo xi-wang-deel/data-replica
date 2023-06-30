@@ -1,4 +1,4 @@
--- stg_deel_eor_experience__eor_adjustment_requests.sql
+-- stg_deel_eor_experience__eor_adjustment_requests
 
 {{
   config(
@@ -51,7 +51,9 @@ with final as (
         -- Semi-structured data
 
     from {{ source('deel_eor_experience', 'adjustmentrequest') }}
-    where _fivetran_deleted = false
+    where
+        _fivetran_deleted = false
+        and deleted_at is null
 )
 
 select *
