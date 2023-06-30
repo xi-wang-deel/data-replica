@@ -16,7 +16,8 @@ from airflow_utils import exe_cmd
 from dbt_utils import DBT_CONFIG
 from snowflake_utils import (
     check_snapshot_duplicates,
-)  # ,  write_dbt_build_log_parser_snowflake
+    write_dbt_build_log_parser_snowflake
+)
 from deel.contract_data import insert_contract_data_changes
 from slack_utils import slack_alert, slack_miss_sla, send_slack, send_slack_message_api
 from dbt_log_parser import DBTLogParser
@@ -64,7 +65,7 @@ def build_dbt_models(**context):
                 context=context,
                 channel=slack_channel,
             )
-        # write_dbt_build_log_parser_snowflake(data, context)
+        write_dbt_build_log_parser_snowflake(data, context)
 
     def log_output(output, log_level="info"):
         """
