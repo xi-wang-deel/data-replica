@@ -410,7 +410,7 @@ def write_dbt_build_log_parser_snowflake(data, context):
 
     with snowflake_connection() as conn:
         conn.cursor().execute("use warehouse loading;")
-        conn.cursor().execute("use schema RAW.{schema};")
+        conn.cursor().execute(f"use schema {raw_db}.{schema};")
         conn.cursor().execute("use ROLE LOADER;")
         res = conn.cursor().execute("select current_role();")
         res2 = conn.cursor().execute("select current_database();")
@@ -420,7 +420,7 @@ def write_dbt_build_log_parser_snowflake(data, context):
             conn=conn,
             df=data,
             database=raw_db,
-            schema="AIRFLOW",
-            table_name="DBT_LOG_PARSER",
+            schema=schema,
+            table_name=table_name,
             auto_create_table=True,
         )
