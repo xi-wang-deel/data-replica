@@ -28,6 +28,7 @@ eor_terminations as (
         join {{ ref('eor_termination_flows') }} et
             on et.eor_contract_id = ec.eor_contract_id
                 and et.status = 'COMPLETED'
+                and et.cancelled_at is null
 ),
 
 final as (
