@@ -107,13 +107,19 @@ explore: integrations_activity {
     sql_on: ${organization.csm_id} = ${customer_success_manager.user_id};;
   }
 
+  join: fact_resources_slack {
+    type: left_outer
+    relationship: many_to_many
+    sql_on: ${fact_resources_slack.integration_id} = ${integrations_activity.integration_id} ;;
+  }
+
   join: account_owner {
     from: dim_salesforce_user
     type: left_outer
     relationship: many_to_one
     sql_on: ${organization.owner_id} = ${account_owner.user_id} ;;
   }
-}
+  }
 
 explore: integrations_churn_and_retention{
   from: fact_integrations_churn_and_retention
