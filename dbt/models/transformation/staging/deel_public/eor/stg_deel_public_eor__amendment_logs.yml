@@ -1,0 +1,40 @@
+version: 2
+
+models:
+  - name: stg_deel_public_eor__amendment_logs
+    description: |
+      Data Owner: Maciej Szturo, Data EOR Analytics Team
+
+      Slack Channel ID: C05C6K760TA
+
+      DEV Owner: EOR Team
+
+      Staging file containing data from the raw table public.eor_sow_amendment_logs.
+
+    columns:
+      - name: log_id
+        description: |
+          {{ doc("deel_public_eor__amendment_logs_log_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: actioner_user_id
+        description: |
+          {{ doc("deel_public_eor__amendment_logs_actioner_user_id") }}
+
+      - name: eor_sow_id
+        description: |
+          {{ doc("deel_public_eor__amendment_logs_eor_sow_id") }}
+
+      - name: previous_log_id
+        description: |
+          {{ doc("deel_public_eor__amendment_logs_previous_log_id") }}
+
+      - name: action
+        description: |
+          {{ doc("deel_public_eor__amendment_logs_action") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_public_eor__amendment_logs_created_at") }}
