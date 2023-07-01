@@ -108,6 +108,7 @@ from
     left join {{ ref('eor_termination_flows') }} term
         on ec.eor_contract_id = term.eor_contract_id
         and term.status != 'CANCELLED'
+        and term.cancelled_at is null
     left join {{ ref('dim_employee_contract_additional_info') }} coninfo
         on empc.contract_id = coninfo.employee_contract_id
     left join {{ ref('dim_country') }} coun
