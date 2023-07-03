@@ -421,3 +421,142 @@ Unique id for each row
 
 {% docs stg_deel_public_eor__eor_sow_work_schedule %}
 {% enddocs %}
+
+# stg_deel_public_eor__deposit_accruals
+
+{% docs deel_public_eor__deposit_accruals_deposit_accrual_id %}
+Primary key for each record.
+{% enddocs %}
+
+{% docs deel_public_eor__deposit_accruals_eor_contract_id %}
+EOR Contract ID that can be used to join EORCONTRACTS table.
+{% enddocs %}
+
+{% docs deel_public_eor__deposit_accruals_status %}
+Status of deposit accrual
+{% enddocs %}
+
+{% docs deel_public_eor__deposit_accruals_reference %}
+Reference field
+{% enddocs %}
+
+{% docs deel_public_eor__deposit_accruals_type %}
+Type of accrual
+{% enddocs %}
+
+{% docs deel_public_eor__deposit_accruals_total %}
+Total deposit accrual
+{% enddocs %}
+
+{% docs deel_public_eor__deposit_accruals_total_months %}
+Number of months accrued
+{% enddocs %}
+
+{% docs deel_public_eor__deposit_accruals_months_left %}
+Months left to accrue 
+{% enddocs %}
+
+{% docs deel_public_eor__deposit_accruals_updated_at %}
+Timestamp of record last update
+{% enddocs %}
+
+{% docs deel_public_eor__deposit_accruals_created_at %}
+Timestamp of record creation
+{% enddocs %}
+
+
+
+# stg_deel_public_eor__eors
+
+{% docs deel_public_eor__eors_eor_id %}
+Primary key for each record.
+{% enddocs %}
+
+{% docs deel_public_eor__eors_profile_id %}
+{% enddocs %}
+
+{% docs deel_public_eor__eors_team_id %}
+{% enddocs %}
+
+{% docs deel_public_eor__eors_eor_taxdata_id %}
+{% enddocs %}
+
+{% docs deel_public_eor__eors_last_health_provider_id %}
+{% enddocs %}
+
+{% docs deel_public_eor__eors_icp_id %}
+{% enddocs %}
+
+{% docs deel_public_eor__eors_legal_entity_id %}
+{% enddocs %}
+
+{% docs deel_public_eor__eors_billing_legal_entity_id %}
+{% enddocs %}
+
+{% docs deel_public_eor__eors_country %}
+{% enddocs %}
+
+{% docs deel_public_eor__eors_original_eor_management_commission %}
+{% enddocs %}
+
+{% docs deel_public_eor__eors_quote_currency %}
+{% enddocs %}
+
+{% docs deel_public_eor__eors_first_payroll_lock %}
+{% enddocs %}
+
+{% docs deel_public_eor__eors_second_payroll_lock %}
+{% enddocs %}
+
+{% docs deel_public_eor__eors_first_payroll_end %}
+{% enddocs %}
+
+{% docs deel_public_eor__eors_payroll_cycle_type %}
+
+{% enddocs %}
+
+{% docs deel_public_eor__eors_signatory_position %}
+{% enddocs %}
+
+{% docs deel_public_eor__eors_sample_ea_file_name %}
+{% enddocs %}
+
+{% docs deel_public_eor__eors_health_insurance_status %}
+Months left to accrue 
+{% enddocs %}
+
+{% docs deel_public_eor__eors_pay_day_type %}
+{% enddocs %}
+
+{% docs deel_public_eor__eors_is_deel %}
+{% enddocs %}
+
+{% docs deel_public_eor__eors_is_enabled %}
+{% enddocs %}
+
+{% docs deel_public_eor__eors_has_health_insurance %}
+{% enddocs %}
+
+{% docs deel_public_eor__eors_has_work_visa %}
+{% enddocs %}
+
+{% docs deel_public_eor__eors_is_deposit_accrual_enabled %}
+{% enddocs %}
+
+{% docs deel_public_eor__eors_is_affiliate %}
+{% enddocs %}
+
+{% docs deel_public_eor__eors_is_internal %}
+{% enddocs %}
+
+{% docs deel_public_eor__eors_is_invoice_breakdown_enabled %}
+{% enddocs %}
+
+{% docs deel_public_eor__eors_is_countersign_enabled %}
+{% enddocs %}
+
+{% docs deel_public_eor__eors_payment_due_day %}
+{% enddocs %}
+
+{% docs deel_public_eor__eors_pay_day %}
+{% enddocs %}

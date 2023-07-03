@@ -1969,3 +1969,77 @@ Foreign key to work_statements table
 Foreign key to variable_compensations table
 {% enddocs %}
 
+
+# stg_deel_public__deposits
+
+{% docs deel_public__deposits_deposit_id %}
+PK showing the unique id of the deposits
+{% enddocs %}
+
+{% docs deel_public__deposits_eor_contract_id%}
+Foreign key to eorcontract table
+{% enddocs %}
+
+{% docs deel_public__deposits_invoice_id %}
+Foreign key to invoice table
+{% enddocs %}
+
+{% docs deel_public__deposits_due_date %}
+Due date of deposit
+{% enddocs %}
+
+{% docs deel_public__deposits_created_at%}
+Timestamp of record creation
+{% enddocs %}
+
+{% docs deel_public__deposits_updated_at %}
+Timestamp of record last update
+{% enddocs %}
+
+{% docs deel_public__deposits_deleted_at %}
+Timestamp of record deletion
+{% enddocs %}
+
+
+
+# stg_deel_public__payment_cycle
+
+{% docs deel_public__payment_cycle_payment_cycle_id %}
+PK showing the unique id of the payment cycle
+{% enddocs %}
+
+{% docs deel_public__payment_cycle_contract_id%}
+Foreign key to contract table
+{% enddocs %}
+
+{% docs deel_public__payment_cycle_is_reminder_sent %}
+Boolean for reminder sending
+{% enddocs %}
+
+{% docs deel_public__payment_cycle_status %}
+Status of cycle
+{% enddocs %}
+
+{% docs deel_public__payment_cycle_disable_withholding_tax%}
+Boolean to disable tax withholding
+{% enddocs %}
+
+{% docs deel_public__payment_cycle_start_at %}
+Timestamp of when payment cycle starts
+{% enddocs %}
+
+{% docs deel_public__payment_cycle_end_at %}
+Timestamp of when payment cycle ends
+{% enddocs %}
+
+{% docs deel_public__payment_cycle_due_at%}
+Timestamp of when payment cycle is due
+{% enddocs %}
+
+{% docs deel_public__payment_cycle_issue_at %}
+Timestamp of issued time
+{% enddocs %}
+
+{% docs deel_public__payment_cycle_created_at %}
+Timestamp of record creation
+{% enddocs %}

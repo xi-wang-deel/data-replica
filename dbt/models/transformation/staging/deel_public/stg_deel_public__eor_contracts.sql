@@ -21,6 +21,10 @@ with final as (
 
         quoterequestedat as quote_requested_at,
         quoterespondedat as quote_responded_at,
+        reject_reason as quote_rejection_reason,
+        ea_review_enabled as is_ea_review_enabled,
+        ea_client_reviewed_at,
+        ea_request_changes_reason,
         startdate as start_date,
 
         exclusivityend as exclusivity_end,
@@ -36,6 +40,7 @@ with final as (
         registered_by_icp_at,
         country_data_version_id,
 
+        is_foreign_currency_contract as is_fx_contract,
         workvisa as has_work_visa,
         was_migrated_to_gp,
         quote,
