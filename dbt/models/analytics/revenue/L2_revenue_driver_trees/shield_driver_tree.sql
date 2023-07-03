@@ -1,8 +1,10 @@
+-- shield_driver_tree.sql
+
 {{ config(
-    materialized = "table",
+    materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = "revenue_driver_tree",
-    tags = ["hourly", "revenue"],
+    schema = 'revenue_driver_tree',
+    tags = ['hourly', 'revenue'],
 ) }}
 
 with shield_revenue_input as (
@@ -90,7 +92,7 @@ off_cycle_input as (
         contract_id,
         to_char(created_at, 'YYYY-MM') as mth,
         count(*) as count_off_cycles
-    from {{ active_snapshot('eor_off_cycles_snapshot') }}
+    from {{ ref('stg_deel_public__off_cycles') }}
     where status = 'paid'
     group by 1,2
 )

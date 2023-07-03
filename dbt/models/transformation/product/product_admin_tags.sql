@@ -1,7 +1,9 @@
+-- product_admin_tags.sql
+
 {{ config(
-    materialized = "table",
-    schema = "product",
-    tags = ["hourly", "product", "tags"]
+    materialized = 'table',
+    schema = 'product',
+    tags = ['hourly', 'product', 'tags']
 ) }}
 
 select
@@ -15,6 +17,6 @@ select
     t.name as tag_name,
     t.description as tag_description,
     t.created_at as tag_created_at
-from {{ active_snapshot('entity_tags_snapshot') }} et
-full outer join {{ active_snapshot('tags_snapshot') }} t on t.id = et.tag_id -- outer join as there might be created tags which were not used still and we want to capture them as well
+from {{ ref('stg_deel_public__entity_tags') }} et
+full outer join {{ ref('stg_deel_public__tags') }} t on t.id = et.tag_id -- outer join as there might be created tags which were not used still and we want to capture them as well
 where et.deleted_at is null
