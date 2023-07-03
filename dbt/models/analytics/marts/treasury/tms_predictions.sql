@@ -107,6 +107,7 @@ contracts as (
         left join {{ ref('eor_termination_flows') }} term
             on ec.eor_contract_id = term.eor_contract_id
             and term.status != 'CANCELLED'
+            and term.cancelled_at is null
         left join conversion fx
             on c.currency = fx.to_currency
         left join {{ ref('dim_eors') }} eor

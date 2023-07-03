@@ -223,6 +223,7 @@ rolling_eor_terminations as (
         inner join {{ ref('eor_termination_flows') }} as etf
             on etf.eor_contract_id = ec.eor_contract_id
             and etf.status != 'CANCELLED'
+            and etf.cancelled_at is null
     where etf.created_at::date >= current_date - interval '30 days'
     group by 1
 ),

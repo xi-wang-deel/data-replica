@@ -378,6 +378,7 @@ terminations as (
         t.type as termination_type
     from {{ ref('eor_termination_flows') }} t
     where t.status != 'CANCELLED'
+        and t.cancelled_at is null
     qualify row_number() over(partition by t.eor_contract_id order by t.created_at desc) = 1
 ),
 

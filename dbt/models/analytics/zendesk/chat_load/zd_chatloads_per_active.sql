@@ -159,6 +159,7 @@ eor_terminations as (
 
     from {{ ref('eor_termination_flows') }} as et
     where status != 'CANCELLED'
+    and cancelled_at is null
     group by 1
     order by 1
 )
