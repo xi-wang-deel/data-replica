@@ -924,10 +924,10 @@ view: tickets_field_history {
     type: string
     sql:
     CASE
-    WHEN {% parameter timeframe_picker %} = 'Date' THEN ${breached_at_date}
-    WHEN {% parameter timeframe_picker %} = 'Week' THEN ${breached_at_week}
-    WHEN {% parameter timeframe_picker %} = 'Month' THEN ${breached_at_month}
-    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN ${breached_at_quarter}
+    WHEN {% parameter timeframe_picker %} = 'Date' THEN ${sla_breached_at_date}
+    WHEN {% parameter timeframe_picker %} = 'Week' THEN ${sla_breached_at_week}
+    WHEN {% parameter timeframe_picker %} = 'Month' THEN ${sla_breached_at_month}
+    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN ${sla_breached_at_quarter}
     END ;;
     description: "Dynamic timeframe allowing date agregation in filters - breached_at."
   }
