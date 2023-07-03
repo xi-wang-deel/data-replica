@@ -79,7 +79,9 @@ with final as (
 
         -- Variants
         amendeditems as amended_items,
-        workschedule as work_schedule
+        workschedule as work_schedule,
+        amendeditemsforlegalreview as amended_items_for_legal_review
+
     from {{ source('deel_public', 'eorsow') }}
     where
         _fivetran_deleted = false
