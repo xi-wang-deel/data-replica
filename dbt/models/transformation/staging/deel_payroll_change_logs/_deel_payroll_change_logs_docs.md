@@ -1,3 +1,5 @@
+# stg_deel_payroll_change_logs__change_log
+
 {% docs stg_deel_payroll_change_logs_data_points__data_point_id %}
 Primary key, unique identifier for each data point
 {% enddocs %}

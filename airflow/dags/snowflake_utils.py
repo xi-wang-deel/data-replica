@@ -398,18 +398,29 @@ def write_dbt_build_log_parser_snowflake(data, context):
     context: Airflow context
     """
     raw_db = "RAW" if Variable.get("is_prod") == "true" else "DEV_RAW"
+    schema = "AIRFLOW"
+    table_name = "DBT_LOG_PARSER"
+    logging.info(f"Preparing to insert on: {raw_db}.{schema}.{table_name}...")
     data["dag_id"] = context["task_instance"].dag_id
     data["task_id"] = context["task_instance"].task_id
     data["run_id"] = context["task_instance"].run_id
     data["duration"] = context["task_instance"].duration
     data["start_date"] = context["task_instance"].start_date
     data["end_date"] = context["task_instance"].end_date
+
     with snowflake_connection() as conn:
+        conn.cursor().execute("use warehouse loading;")
+        conn.cursor().execute(f"use schema {raw_db}.{schema};")
+        conn.cursor().execute("use ROLE LOADER;")
+        res = conn.cursor().execute("select current_role();")
+        res2 = conn.cursor().execute("select current_database();")
+        logging.info(f"CURRENT ROLE: {res.fetchone()}")
+        logging.info(f"CURRENT DB: {res2.fetchone()}")
         write_pandas(
             conn=conn,
             df=data,
             database=raw_db,
-            schema="AIRFLOW",
-            table_name="DBT_LOG_PARSER",
+            schema=schema,
+            table_name=table_name,
             auto_create_table=True,
         )

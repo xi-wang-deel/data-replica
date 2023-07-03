@@ -79,6 +79,31 @@ view: fact_integrations {
     sql: ${TABLE}."STATUS" ;;
   }
 
+  dimension: sync_status {
+    type: string
+    sql: ${TABLE}."SYNC_STATUS" ;;
+  }
+
+  dimension: is_enabled_notification_plugin {
+    type: yesno
+    sql: ${TABLE}."IS_ENABLED_NOTIFICATION_PLUGIN" ;;
+  }
+
+  dimension: is_adjustment_pending_for_approval_enabled {
+    type: yesno
+    sql: ${TABLE}."IS_ADJUSTMENT_PENDING_FOR_APPROVAL_ENABLED" ;;
+  }
+
+  dimension: is_contract_amendment_ready_to_sign_enabled {
+    type: yesno
+    sql: ${TABLE}."IS_CONTRACT_AMENDMENT_READY_TO_SIGN_ENABLED" ;;
+  }
+
+  dimension: is_adjustment_contract_ready_to_sign_enabled {
+    type: yesno
+    sql: ${TABLE}."IS_ADJUSTMENT_CONTRACT_READY_TO_SIGN_ENABLED" ;;
+  }
+
   dimension: time_to_activation_minute {
     type: number
     sql: ${TABLE}."TIME_TO_ACTIVATION_MINUTE" ;;

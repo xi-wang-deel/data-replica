@@ -9,6 +9,7 @@ select
     review_id,
     product,
     additional_info['contractId']::string as contract_oid,
+    additional_info['clientId']::string as client_id,
     profile_id,
     rating,
     action,
