@@ -175,6 +175,11 @@ view: tickets_field_history {
     sql: ${TABLE}.group_assigned ;;
   }
 
+  dimension: group_assigned_category {
+    type: string
+    sql: ${TABLE}.group_assigned_category ;;
+  }
+
   dimension: assigned_agent_id {
     type: string
     sql: ${TABLE}.assigned_agent_id ;;
@@ -455,6 +460,36 @@ view: tickets_field_history {
   dimension: incremental_count_distinct_cx_assignees {
     type: number
     sql: ${TABLE}.incremental_count_distinct_cx_assignees  ;;
+  }
+
+  dimension: sla_name {
+    type: string
+    label: "SLA Name"
+    group_label: "SLAs"
+    sql: ${TABLE}.sla_name ;;
+   description: "When historical field is an sla metric will indicate the SLA Name"
+  }
+
+  dimension_group: sla_breached_at {
+    label: "SLA Breached at"
+    group_label: "SLAs"
+    type: time
+    datatype: timestamp
+    timeframes: [
+      raw,
+      time,
+      hour_of_day,
+      time_of_day,
+      day_of_week,
+      day_of_month,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.sla_breached_at ;;
+   description: "SLA breached_at timestamp"
   }
 
   ########### MEASURES #################
@@ -882,6 +917,19 @@ view: tickets_field_history {
     WHEN {% parameter timeframe_picker %} = 'Quarter' THEN ${updated_quarter}
     END ;;
     description: "Dynamic timeframe allowing date agregation in filters - updated_at."
+  }
+
+  dimension: dynamic_timeframe_sla_breached_at {
+    group_label: "SLAs"
+    type: string
+    sql:
+    CASE
+    WHEN {% parameter timeframe_picker %} = 'Date' THEN ${breached_at_date}
+    WHEN {% parameter timeframe_picker %} = 'Week' THEN ${breached_at_week}
+    WHEN {% parameter timeframe_picker %} = 'Month' THEN ${breached_at_month}
+    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN ${breached_at_quarter}
+    END ;;
+    description: "Dynamic timeframe allowing date agregation in filters - breached_at."
   }
 
   parameter: date_selector {
