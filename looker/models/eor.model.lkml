@@ -273,6 +273,13 @@ explore: eor_contracts {
     sql_on: ${eor_contracts_base.eor_contract_id} = ${eor_deposit_refunds.eor_contract_id};;
     relationship: one_to_many
   }
+  join: eor_deposit_refund_invoice_status {
+    from: fact_invoices
+    type: left_outer
+    relationship: one_to_one
+    fields: [status]
+    sql_on: ${eor_deposit_refund_invoice_status.invoice_id} = ${eor_deposit_refunds.refund_invoice_id} ;;
+  }
   join: eor_off_cycles {
     from: fact_eor_off_cycles
     type: inner
