@@ -736,6 +736,13 @@ explore: fact_heap_events {
     relationship: many_to_one
     sql_on: ${fact_heap_events.parameter_contract_oid} = ${fact_contracts.contract_oid} ;;
   }
+
+  join: msa_contracts {
+    from: fact_contracts
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_contracts.shield_msa_contract_id} = ${msa_contracts.contract_id};;
+  }
 }
 
 explore: total_products_per_organization{
