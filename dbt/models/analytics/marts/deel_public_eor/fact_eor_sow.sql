@@ -62,6 +62,7 @@ select
     is_created_by_admin,
     is_ea_countersigned,
     is_amendment_pre_ea_countersignature,
+    is_legal_amendment,
 
     -- Dates
     start_date,
@@ -83,6 +84,7 @@ select
     -- Variants
     amended_items,
     work_schedule,
+    amended_items_for_legal_review,
 
     -- Custom
     amendments_order,

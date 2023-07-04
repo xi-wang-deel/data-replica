@@ -60,6 +60,7 @@ select
     -- Booleans
     sow.is_initial,
     sow.is_created_by_admin,
+    nullif(array_to_string(sow.amended_items_for_legal_review, ', '), '') is not null as is_legal_amendment,
 
     -- Dates
     sow.start_date,
@@ -81,6 +82,7 @@ select
     -- Variants
     sow.amended_items,
     sow.work_schedule,
+    sow.amended_items_for_legal_review,
 
     -- Custom
     row_number() over(partition by sow.eor_contract_id order by sow.created_at asc) as amendments_order,

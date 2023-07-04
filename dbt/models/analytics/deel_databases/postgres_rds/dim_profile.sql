@@ -197,6 +197,10 @@ blocked_contractors as (
         and status = 'blocked'
         and type = 'userBlock'
         and entity_type = 'Profile'
+),
+
+deel_community as (
+    select distinct profile_id from {{ ref('stg_deel_community__community_bulk_data') }}
 )
 
 select distinct
@@ -302,7 +306,8 @@ select distinct
     iff(ui.email is not null, true, false) as is_unsubscribed,
     (bc.profile_id is not null) as is_contractor_blocked,
     bp.archived_at,
-    ebp.employee_has_contractor_profile
+    ebp.employee_has_contractor_profile,
+    dc.profile_id is not null as is_deel_community_user
 from
     {{ ref('stg_deel_public__profile') }} bp
     -- Clients
@@ -345,3 +350,5 @@ from
         on ebp.profile_id = bp.profile_id
     left join blocked_contractors as bc
         on bc.profile_id = bp.profile_id
+    left join deel_community as dc
+        on dc.profile_id = bp.profile_id

@@ -17,6 +17,11 @@ view: fact_csat_ratings {
     sql: ${TABLE}."CONTRACT_OID" ;;
   }
 
+  dimension: client_id {
+    type: string
+    sql:  ${TABLE}."CLIENT_ID";;
+  }
+
   dimension_group: created {
     type: time
     timeframes: [
@@ -116,6 +121,6 @@ view: fact_csat_ratings {
   }
 
   set: rating_details {
-    fields: [review_id, product, contract_oid, team_name, profile_id, rating, action, category, message, created_date]
+    fields: [review_id, product, contract_oid, client_id, team_name, profile_id, rating, action, category, message, created_date]
   }
 }

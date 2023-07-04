@@ -1,0 +1,58 @@
+-- stg_deel_public_eor__eors.sql
+
+{{
+  config(
+    materialized = 'view',
+    schema = 'deel_public',
+    tags = ['hourly']
+  )
+}}
+
+with final as (
+    select
+        -- IDs
+        id as eor_id,
+        userid as profile_id,
+        teamid as team_id,
+        eortaxdataid as eor_taxdata_id,
+        healthproviderid as last_health_provider_id,
+        icpid as icp_id,
+        legalentityid as legal_entity_id,
+        billinglegalentityid as billing_legal_entity_id,
+
+        -- Strings
+        country,
+        managementcommission as original_eor_management_commission,
+        quotecurrency as quote_currency,
+        firstpayrolllock as first_payroll_lock,
+        secondpayrolllock as second_payroll_lock,
+        firstpayrollend as first_payroll_end,
+        payrollcycletype as payroll_cycle_type,
+        signatory_position,
+        sample_ea_file_name,
+        healthinsurance_old as health_insurance_status,
+        paydaytype as pay_day_type,
+
+        -- Booleans
+        isdeel as is_deel,
+        enabled as is_enabled,
+        healthinsurance as has_health_insurance,
+        workvisa as has_work_visa,
+        depositaccrualenabled as is_deposit_accrual_enabled,
+        isaffiliate as is_affiliate,
+        internal as is_internal,
+        isinvoicebreakdownenabled as is_invoice_breakdown_enabled,
+        is_countersign_enabled,
+
+        -- Dates
+        paymentdueday as payment_due_day,
+        payday as pay_day,
+        _fivetran_deleted,
+        _fivetran_synced
+    from {{ source('deel_public', 'eors') }}
+    where
+        _fivetran_deleted = false
+)
+
+select *
+from final
