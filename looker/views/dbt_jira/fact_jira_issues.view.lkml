@@ -832,19 +832,19 @@ dimension_group: sla_start_timer{
     sql: array_to_string(${TABLE}."STAKEHOLDERS", ', ') ;;
   }
 
-  dimension: caused_by_issue_id {
+  dimension: caused_by_issue_ids {
     type: string
-    sql: ${TABLE}."CAUSED_BY_ISSUE_ID";;
+    sql: ${TABLE}."CAUSED_BY_ISSUE_IDS";;
   }
 
-  dimension: caused_by_issue_key {
+  dimension: caused_by_issue_keys {
     type: string
-    sql: ${TABLE}."CAUSED_BY_ISSUE_KEY";;
+    sql: ${TABLE}."CAUSED_BY_ISSUE_KEYS";;
   }
 
-  dimension: caused_by_issue_status {
+  dimension: caused_by_issue_statuses {
     type: string
-    sql: ${TABLE}."CAUSED_BY_ISSUE_STATUS";;
+    sql: ${TABLE}."CAUSED_BY_ISSUE_STATUSES";;
   }
 
   dimension: ea_redlines {

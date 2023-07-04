@@ -393,9 +393,9 @@ gtm_stakeholders as (
 gtm_caused_by_issue as (
     select
         ji.issue_id,
-        il.related_issue_id as caused_by_issue_id,
-        ji2.key as caused_by_issue_key,
-        st.name as caused_by_issue_status
+        array_agg(il.related_issue_id) as caused_by_issue_ids,
+        array_agg(ji2.key) as caused_by_issue_keys,
+        array_agg(st.name) as caused_by_issue_statuses
     from
         issue_link as il
         left join issue as ji
@@ -407,6 +407,7 @@ gtm_caused_by_issue as (
     where
         il.relationship = 'is caused by'
         and ji.project ='10253'
+    group by 1
 ),
 
 gtm_caused_by_child_issue as (
@@ -2732,9 +2733,9 @@ combine as (
         gfi.financial_implications,
         gcfi.caused_by_issue_financial_implications,
         gs.stakeholders,
-        cbi.caused_by_issue_id,
-        cbi.caused_by_issue_key,
-        cbi.caused_by_issue_status,
+        cbi.caused_by_issue_ids,
+        cbi.caused_by_issue_keys,
+        cbi.caused_by_issue_statuses,
         cbci.ct_child_issues,
         cbci.ct_closed_child_issues,
         alc.all_countries,
@@ -3308,9 +3309,9 @@ select distinct
     financial_implications,
     caused_by_issue_financial_implications,
     stakeholders,
-    caused_by_issue_id,
-    caused_by_issue_status,
-    caused_by_issue_key,
+    caused_by_issue_ids,
+    caused_by_issue_statuses,
+    caused_by_issue_keys,
     ct_child_issues,
     ct_closed_child_issues,
     all_countries,
