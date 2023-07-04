@@ -12,9 +12,9 @@ models:
       Staging model showing variable compensations that are associated with contracts
 
     columns:
-      - name: contract_variable_compensation_id
+      - name: variable_compensation_id
         description: |
-          {{ doc("deel_public_contract_variable_compensations__contract_variable_compensation_id") }}
+          {{ doc("deel_public_contract_variable_compensations__variable_compensation_id") }}
         tests:
           - unique
           - not_null
@@ -38,6 +38,10 @@ models:
       - name: type
         description: |
           {{ doc("deel_public_contract_variable_compensations__type") }}
+
+      - name: frequency
+        description: |
+          {{ doc("deel_public_contract_variable_compensations__frequency") }}
 
       - name: attachment_key
         description: |

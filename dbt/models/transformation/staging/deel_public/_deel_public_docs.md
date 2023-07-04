@@ -1898,7 +1898,7 @@ Timestamp when the request is updated
 
 # stg_deel_public__contract_variable_compensations
 
-{% docs deel_public_contract_variable_compensations__contract_variable_compensation_id %}
+{% docs deel_public_contract_variable_compensations__variable_compensation_id %}
 Timestamp when the request is updated
 {% enddocs %}
 
