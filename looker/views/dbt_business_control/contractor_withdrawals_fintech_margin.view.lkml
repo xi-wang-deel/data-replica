@@ -108,6 +108,7 @@ view: contractor_withdrawals_fintech_margin {
 
   dimension: impact_diff_rate_platform_vs_tms {
     type: number
+    value_format_name: decimal_2
     description: "Fx Impact caused by difference of live rates, Deel platform vs. TMS"
     sql: ${TABLE}."IMPACT_DIFF_RATE_PLATFORM_VS_TMS" ;;
   }
@@ -274,10 +275,16 @@ view: contractor_withdrawals_fintech_margin {
     sql: ${TABLE}."TMS_PROVIDER_FIXED_FEE_USD" ;;
   }
 
-  dimension: tms_provider_fx_rate {
+  dimension: provider_applied_rate {
     type: number
     description: "Rate applied by the provider"
-    sql: ${TABLE}."TMS_PROVIDER_FX_RATE" ;;
+    sql: ${TABLE}."PROVIDER_APPLIED_RATE" ;;
+  }
+
+  dimension: provider_live_rate {
+    type: number
+    description: "Rate applied by the provider"
+    sql: ${TABLE}."PROVIDER_LIVE_RATE" ;;
   }
 
   dimension: tms_provider_name {
@@ -343,6 +350,28 @@ view: contractor_withdrawals_fintech_margin {
     type: string
     description: "Status of the withdrawal"
     sql: ${TABLE}."WITHDRAWAL_STATUS" ;;
+  }
+
+  dimension: impact_diff_rate_plataform_plus_provider_fx_fee_diff_live_rate {
+    type: number
+    label: "impact diff plataform rate + provider fx fee live rate"
+    description: "${impact_diff_rate_platform_vs_tms} + ${provider_fx_fee_diff_live_rate}"
+    value_format_name: decimal_2
+    sql: (${impact_diff_rate_platform_vs_tms} + ${provider_fx_fee_diff_live_rate}) ;;
+  }
+
+  dimension: ratio_provider_live_rate__payment_plataform_conversion_live_rate {
+    type: number
+    description: "${provider_live_rate} / ${payment_platform_conversion_live_rate} "
+    value_format_name: decimal_2
+    sql: DIV0(${provider_live_rate}, ${payment_platform_conversion_live_rate}) ;;
+  }
+
+  dimension: ratio_impact_diff_rate_plataform_plus_provider_fx_fee_diff_live_rate__total_cost_usd {
+    type: number
+    description: "${impact_diff_rate_plataform_plus_provider_fx_fee_diff_live_rate} / ${fintech_cost_usd}"
+    value_format_name: decimal_2
+    sql: DIV0(${impact_diff_rate_plataform_plus_provider_fx_fee_diff_live_rate}, ${fintech_cost_usd}) ;;
   }
 
   dimension: withdrawal_custom_payment_method {
