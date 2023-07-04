@@ -125,7 +125,7 @@ view: dim_user {
   dimension: is_blocked {
     type: string
     label: "Is Blocked"
-    sql:  sql: ${TABLE}."IS_BLOCKED" ;;
+    sql: ${TABLE}."IS_BLOCKED" ;;
   }
 
   dimension: user_id {
