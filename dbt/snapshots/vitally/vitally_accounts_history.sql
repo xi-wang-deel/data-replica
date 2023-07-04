@@ -163,7 +163,7 @@ ticket_sentiment_indicator as (
         organization_id,
         avg(ticket_sentiment) as average_ticket_sentiment
     from {{ ref('int_zd_sentiment') }}
-    where created_at >= current_date() - interval '3 month'
+    where created_at >= current_date() - interval '3 months'
     group by organization_id
 ),
 
@@ -174,7 +174,7 @@ org_churn_prediction as (
         analysed_month,
         churn_predicted_at
     from {{ ref('stg_machine_learning_deel__org_churn_prediction') }}
-    where analysed_month = date_trunc(month, current_date())
+    where analysed_month = date_trunc(month, current_date()) - interval '1 month'
 ),
 
 last_churn_month as (
