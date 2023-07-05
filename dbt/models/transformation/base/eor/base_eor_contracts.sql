@@ -31,7 +31,6 @@ grouped_deposits as (
             on i.invoice_id = ed.invoice_id
             and i.is_paid = true
             and i.type = 'EOR_DEPOSIT'
-    where ed.deleted_at is null
     group by 1
 ),
 

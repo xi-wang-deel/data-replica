@@ -34,7 +34,9 @@ with final as (
         -- Semi-structured data
 
     from {{ source('deel_public', 'deposits') }}
-    where _fivetran_deleted = false
+    where
+        _fivetran_deleted = false
+        and deleted_at is null
 )
 
 select *
