@@ -948,9 +948,19 @@ view: tickets{
     sql: ${TABLE}.second_group_ever ;;
   }
 
-    dimension: last_group_ever {
+  dimension: last_group_ever {
     type: string
     sql: ${TABLE}.last_group_ever ;;
+  }
+
+  dimension: escalated_ticket_last_group_ever {
+    type: string
+    sql: ${TABLE}.escalated_ticket_last_group_ever ;;
+  }
+
+  dimension: last_group_ever_incl_escalated_ticket {
+    type: string
+    sql: ${TABLE}.last_group_ever_incl_escalated_ticket ;;
   }
 
   dimension: form_name {
