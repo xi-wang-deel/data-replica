@@ -1177,9 +1177,9 @@ named_value_format: negative_currency_value_format {
 }
 
 named_value_format: million_thousand_value_format {
-  value_format: "[>=1000000]0.00,,\"M\";[>=1000]0,\"K\";$0"
+  value_format: "[>=1000000]0.00,,\"M\";[>=1000]0,\"K\";0"
 }
 
 named_value_format: negative_million_thousand_value_format {
-  value_format: "[<=1000000]0.00,,\"M\";[<=1000]0,\"K\";$0"
+  value_format: "[<=1000000]0.00,,\"M\";[<=1000]0,\"K\";0"
 }
