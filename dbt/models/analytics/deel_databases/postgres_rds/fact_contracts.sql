@@ -4,7 +4,7 @@
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'postgres_rds',
-    tags = ['postgres_rds_dimensions', 'postgres_rds_dimensions', 'transform']
+    tags = ['hourly', 'postgres_rds_dimensions', 'transform']
 ) }}
 
 with contracts_with_last_info as (
