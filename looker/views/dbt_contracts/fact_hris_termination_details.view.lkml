@@ -12,6 +12,11 @@ view: fact_hris_termination_details {
     sql: ${TABLE}."AGENT_PROFILE_ID" ;;
   }
 
+  dimension: icp_profile_id {
+    type: number
+    sql: ${TABLE}."ICP_PROFILE_ID" ;;
+  }
+
   dimension: confirmed_client_notification {
     type: yesno
     sql: ${TABLE}."CONFIRMED_CLIENT_NOTIFICATION" ;;
@@ -132,6 +137,31 @@ view: fact_hris_termination_details {
   dimension: type {
     type: string
     sql: ${TABLE}."TYPE" ;;
+  }
+
+  dimension: total_processing_minutes {
+    type: number
+    sql: ${TABLE}."TOTAL_PROCESSING_MINUTES" ;;
+  }
+
+  dimension: is_vacation_days_confirmed_with_client {
+    type: yesno
+    sql: ${TABLE}."IS_VACATION_DAYS_CONFIRMED_WITH_CLIENT" ;;
+  }
+
+  dimension: is_severance_confirmed_with_icp {
+    type: yesno
+    sql: ${TABLE}."IS_SEVERANCE_CONFIRMED_WITH_ICP" ;;
+  }
+
+  dimension: is_termination_marked_open {
+    type: yesno
+    sql: ${TABLE}."IS_TERMINATION_MARKED_OPEN" ;;
+  }
+
+  dimension: is_end_date_confirmed_with_client {
+    type: yesno
+    sql: ${TABLE}."IS_END_DATE_CONFIRMED_WITH_CLIENT" ;;
   }
 
   measure: count {
