@@ -363,7 +363,7 @@ select
     t.custom_legal_escalated_ticket,
     t.custom_mobility_escalated_ticket,
     t.custom_global_payroll_escalated_ticket,
-    coalesce(t.custom_ex_escalated_ticket, t.custom_fin_crime_escalated_ticket, t.custom_payroll_escalated_ticket, t.custom_payroll_escalated_ticket, t.custom_legal_escalated_ticket, t.custom_mobility_escalated_ticket, t.custom_ticket_escalated_from) as escalated_side_ticket,
+    t.escalated_side_ticket,
     t.custom_escalator_id,
     t.custom_side_ticket_id,
     t.custom_domain,
@@ -549,6 +549,8 @@ select
     feg.first_group_ever,
     seg.second_group_ever,
     leg.last_group_ever,
+    eleg.last_group_ever as escalated_ticket_last_group_ever,
+    coalesce(eleg.last_group_ever, leg.last_group_ever) as last_group_ever_incl_escalated_ticket,
     ewh.hrx_form_sla_breached_explain_what_happened,
     wwb.hrx_form_why_was_sla_breached,
 
@@ -604,6 +606,8 @@ left join second_ever_group as seg
     on seg.ticket_id = t.ticket_id
 left join last_ever_group as leg
     on leg.ticket_id = t.ticket_id
+left join last_ever_group as eleg
+    on eleg.ticket_id = t.escalated_side_ticket
 left join first_ever_assignee as fea
     on fea.ticket_id = t.ticket_id
 left join first_ever_solver as fes

@@ -231,6 +231,8 @@ select
     t.first_group_ever,
     t.second_group_ever,
     t.last_group_ever,
+    t.escalated_ticket_last_group_ever,
+    t.last_group_ever_incl_escalated_ticket,
     t.zd_profile_type,
     t.admin_tag,
     t.sf_tier,
