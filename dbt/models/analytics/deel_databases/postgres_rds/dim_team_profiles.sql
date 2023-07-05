@@ -1,13 +1,15 @@
+-- dim_team_profiles.sql
+
 {{ config(
-    materialized = "table",
+    materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = "postgres_rds",
-    tags = ["postgres_rds_dimensions", "hourly"]
+    schema = 'postgres_rds',
+    tags = ['postgres_rds_dimensions', 'hourly']
 ) }}
 
 with team_profile as (
     select *
-    from {{ active_snapshot('team_profile_snapshot') }}
+    from {{ ref('stg_deel_public__team_profiles') }}
 ),
 
 profile as (
@@ -17,7 +19,7 @@ profile as (
 
 team as (
     select *
-    from {{ active_snapshot('teams_snapshot') }}
+    from {{ ref('stg_deel_public__teams') }}
 ),
 
 final as (
@@ -41,11 +43,12 @@ final as (
         team_profile._fivetran_deleted,
         team_profile._fivetran_synced
 
-    from team_profile
-    left join profile
-        on team_profile.profile_id = profile.profile_id
-    left join team
-        on team_profile.team_id = team.team_id
+    from
+        team_profile
+        left join profile
+            on team_profile.profile_id = profile.profile_id
+        left join team
+            on team_profile.team_id = team.team_id
 )
 
 select *

@@ -21,6 +21,7 @@ with final as (
         companyid as company_id,
         organizationid as organization_id,
         ownerid as owner_id,
+        debuglegalentityid as legal_entity_id,
 
         -- Strings
         name,

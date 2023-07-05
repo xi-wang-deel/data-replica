@@ -16,8 +16,7 @@ with final as (
         enabled as is_enabled,
         _fivetran_deleted,
         _fivetran_synced
-    from
-        {{ source('deel_public', 'seniority') }}
+    from {{ source('deel_public', 'seniority') }}
     where _fivetran_deleted = false
 )
 
