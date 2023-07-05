@@ -48,14 +48,14 @@ variable_compensation_info as (
         vc.attachment_key,
         c.contract_id,
         c.contract_type,
-        min(ws.client_signed_at) as activated_at,
         case
             -- vc has status = 'ACTIVE' and the last workstatement for a given contract has a corresponding record in the vc-ws link table
             when vc.status = 'ACTIVE' and lws.work_statement_id is not null then c.completed_at
 
             -- vc has status = 'ACTIVE' and the last workstatement for a given contract has no corresponding record in the vc-ws link table
             when vc.status = 'ACTIVE' and lws.work_statement_id is null then vc.updated_at
-         end as deactivated_at
+         end as deactivated_at,
+        min(ws.client_signed_at) as activated_at
     from {{ ref('stg_deel_public__contract_variable_compensations') }} as vc
         left join {{ ref('stg_deel_public__variable_compensations_work_statements') }} as vcw
             on vc.variable_compensation_id = vcw.variable_compensation_id
@@ -65,7 +65,11 @@ variable_compensation_info as (
             on vcw.work_statement_id = ws.work_statement_id
         left join {{ ref('stg_deel_public__contract') }} as c
             on ws.contract_id = c.contract_id
-    group by 1,2,3,4,5,6,7,8,9,10, vc.status, lws.work_statement_id, c.completed_at, vc.updated_at, deactivated_at
+
+    -- removing variable compensation connected to contract tests
+    where c.contract_id is not null
+
+    group by 1,2,3,4,5,6,7,8,9,10,11
 
 ),
 

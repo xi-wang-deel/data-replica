@@ -18,6 +18,7 @@ include: "../views/dbt_admin/*.view.lkml"
 include: "../views/dbt_deel_public/*.view.lkml"
 include: "../views/dbt_deel_extra/*.view.lkml"
 include: "../views/dbt_deel_shield/*.view.lkml"
+include: "../views/dbt_contracts/*.view.lkml"
 #include: "../views/dbt_zendesk/*.view.lkml"
 
 ################
@@ -1135,6 +1136,8 @@ explore: dim_user {
     sql_on: ${fact_trusted_devices.user_id} = ${dim_user.user_id} ;;
   }
 }
+
+explore: variable_compensation_activity {}
 
 explore: client_balance_transactions {
   join: withdrawals {
