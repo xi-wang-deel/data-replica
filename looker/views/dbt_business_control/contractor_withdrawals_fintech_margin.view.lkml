@@ -519,15 +519,6 @@ view: contractor_withdrawals_fintech_margin {
     value_format_name: percent_2
     sql: DIV0(${sum_impact_diff_rate_plataform_plus_provider_fx_fee_diff_live_rate}, ${sum_fintech_cost_usd}) ;;
   }
-
-  measure: percent_total_paid_total_transactions {
-    type:  number
-    group_label: "Paid Withdrawal"
-    label: "Percent total paid - total transactions"
-    value_format_name: percent_2
-    sql: div0(${total_withdrawal_status_paid},${count_transactions}) ;;
-  }
-
 #}
 
 }
