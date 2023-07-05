@@ -3553,10 +3553,10 @@ view: tickets{
     type: string
     sql:
     CASE
-    WHEN {% parameter timeframe_picker %} = 'Date' THEN ${created_date}
-    WHEN {% parameter timeframe_picker %} = 'Week' THEN ${created_week}
-    WHEN {% parameter timeframe_picker %} = 'Month' THEN ${created_month}
-    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN ${created_quarter}
+    WHEN {% parameter timeframe_picker %} = 'Date' THEN to_char(${created_date})
+    WHEN {% parameter timeframe_picker %} = 'Week' THEN to_char(${created_week})
+    WHEN {% parameter timeframe_picker %} = 'Month' THEN to_char(${created_month})
+    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN to_char(${created_quarter})
     END ;;
     description: "Dynamic timeframe allowing date agregation in filters - created_at."
   }
@@ -3567,10 +3567,10 @@ view: tickets{
     type: string
     sql:
     CASE
-    WHEN {% parameter timeframe_picker %} = 'Date' THEN ${created_date}
-    WHEN {% parameter timeframe_picker %} = 'Week' THEN ${created_week}
-    WHEN {% parameter timeframe_picker %} = 'Month' THEN ${created_month}
-    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN ${created_quarter}
+    WHEN {% parameter timeframe_picker %} = 'Date' THEN to_char(${created_date})
+    WHEN {% parameter timeframe_picker %} = 'Week' THEN to_char(${created_week})
+    WHEN {% parameter timeframe_picker %} = 'Month' THEN to_char(${created_month})
+    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN to_char(${created_quarter})
     END ;;
     description: "Dynamic timeframe allowing date agregation in filters - created_at."
   }
@@ -3580,10 +3580,10 @@ view: tickets{
     type: string
     sql:
     CASE
-    WHEN {% parameter timeframe_picker %} = 'Date' THEN ${updated_date}
-    WHEN {% parameter timeframe_picker %} = 'Week' THEN ${updated_week}
-    WHEN {% parameter timeframe_picker %} = 'Month' THEN ${updated_month}
-    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN ${updated_quarter}
+    WHEN {% parameter timeframe_picker %} = 'Date' THEN to_char(${updated_date})
+    WHEN {% parameter timeframe_picker %} = 'Week' THEN to_char(${updated_week})
+    WHEN {% parameter timeframe_picker %} = 'Month' THEN to_char(${updated_month})
+    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN to_char(${updated_quarter})
     END ;;
     description: "Dynamic timeframe allowing date agregation in filters - updated date."
   }
@@ -3593,10 +3593,10 @@ view: tickets{
     type: string
     sql:
     CASE
-    WHEN {% parameter timeframe_picker %} = 'Date' THEN ${ex_resolution_date}
-    WHEN {% parameter timeframe_picker %} = 'Week' THEN ${ex_resolution_week}
-    WHEN {% parameter timeframe_picker %} = 'Month' THEN ${ex_resolution_month}
-    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN ${ex_resolution_quarter}
+    WHEN {% parameter timeframe_picker %} = 'Date' THEN to_char(${ex_resolution_date})
+    WHEN {% parameter timeframe_picker %} = 'Week' THEN to_char(${ex_resolution_week})
+    WHEN {% parameter timeframe_picker %} = 'Month' THEN to_char(${ex_resolution_month})
+    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN to_char(${ex_resolution_quarter})
     END ;;
     description: "Dynamic timeframe allowing date agregation in filters - resolution date."
   }

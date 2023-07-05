@@ -190,10 +190,10 @@ view: fact_jira_slas {
     type: string
     sql:
     CASE
-    WHEN {% parameter timeframe_picker %} = 'Date' THEN ${sla_breached_at_date}
-    WHEN {% parameter timeframe_picker %} = 'Week' THEN ${sla_breached_at_week}
-    WHEN {% parameter timeframe_picker %} = 'Month' THEN ${sla_breached_at_month}
-    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN ${sla_breached_at_quarter}
+    WHEN {% parameter timeframe_picker %} = 'Date' THEN to_char(${sla_breached_at_date})
+    WHEN {% parameter timeframe_picker %} = 'Week' THEN to_char(${sla_breached_at_week})
+    WHEN {% parameter timeframe_picker %} = 'Month' THEN to_char(${sla_breached_at_month})
+    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN to_char(${sla_breached_at_quarter})
     END ;;
   }
 

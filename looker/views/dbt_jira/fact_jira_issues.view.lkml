@@ -1910,10 +1910,10 @@ measure: count_qualified_leads {
     type: string
     sql:
     CASE
-    WHEN {% parameter timeframe_picker %} = 'Date' THEN ${sla_start_timer_date}
-    WHEN {% parameter timeframe_picker %} = 'Week' THEN ${sla_start_timer_week}
-    WHEN {% parameter timeframe_picker %} = 'Month' THEN ${sla_start_timer_month}
-    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN ${sla_start_timer_quarter}
+    WHEN {% parameter timeframe_picker %} = 'Date' THEN to_char(${sla_start_timer_date})
+    WHEN {% parameter timeframe_picker %} = 'Week' THEN to_char(${sla_start_timer_week})
+    WHEN {% parameter timeframe_picker %} = 'Month' THEN to_char(${sla_start_timer_month})
+    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN to_char(${sla_start_timer_quarter})
     END ;;
   }
 
@@ -1921,10 +1921,10 @@ measure: count_qualified_leads {
     type: string
     sql:
     CASE
-    WHEN {% parameter timeframe_picker %} = 'Date' THEN ${resolution_day_date}
-    WHEN {% parameter timeframe_picker %} = 'Week' THEN ${resolution_day_week}
-    WHEN {% parameter timeframe_picker %} = 'Month' THEN ${resolution_day_month}
-    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN ${resolution_day_quarter}
+    WHEN {% parameter timeframe_picker %} = 'Date' THEN to_char(${resolution_day_date})
+    WHEN {% parameter timeframe_picker %} = 'Week' THEN to_char(${resolution_day_week})
+    WHEN {% parameter timeframe_picker %} = 'Month' THEN to_char(${resolution_day_month})
+    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN to_char(${resolution_day_quarter})
     END ;;
   }
 
@@ -1932,10 +1932,10 @@ measure: count_qualified_leads {
     type: string
     sql:
     CASE
-    WHEN {% parameter timeframe_picker %} = 'Date' THEN ${first_assigned_date}
-    WHEN {% parameter timeframe_picker %} = 'Week' THEN ${first_assigned_week}
-    WHEN {% parameter timeframe_picker %} = 'Month' THEN ${first_assigned_month}
-    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN ${first_assigned_quarter}
+    WHEN {% parameter timeframe_picker %} = 'Date' THEN to_char(${first_assigned_date})
+    WHEN {% parameter timeframe_picker %} = 'Week' THEN to_char(${first_assigned_week})
+    WHEN {% parameter timeframe_picker %} = 'Month' THEN to_char(${first_assigned_month})
+    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN to_char(${first_assigned_quarter})
     END ;;
   }
 
@@ -1943,10 +1943,10 @@ measure: count_qualified_leads {
     type: string
     sql:
     CASE
-    WHEN {% parameter timeframe_picker %} = 'Date' THEN ${created_day_date}
-    WHEN {% parameter timeframe_picker %} = 'Week' THEN ${created_day_week}
-    WHEN {% parameter timeframe_picker %} = 'Month' THEN ${created_day_month}
-    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN ${created_day_quarter}
+    WHEN {% parameter timeframe_picker %} = 'Date' THEN to_char(${created_day_date})
+    WHEN {% parameter timeframe_picker %} = 'Week' THEN to_char(${created_day_week})
+    WHEN {% parameter timeframe_picker %} = 'Month' THEN to_char(${created_day_month})
+    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN to_char(${created_day_quarter})
     END ;;
   }
 
