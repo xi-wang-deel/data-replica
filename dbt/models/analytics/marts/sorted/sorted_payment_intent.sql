@@ -1,3 +1,4 @@
+-- sorted_payment_intent.sql
 {{
   config(
     materialized = 'table',
@@ -57,4 +58,4 @@ select
 
     -- Semi-structured data
 
-from {{ ref('int_stripe_sorted_payment_intent') }} as pi
+from {{ ref('stg_stripe_sorted__payment_intent') }} as pi

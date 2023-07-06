@@ -1,3 +1,4 @@
+-- sorted_subscription_history.sql
 {{
   config(
     materialized = 'table',
@@ -45,4 +46,4 @@ select
 
     -- Semi-structured data
 
-from {{ ref('int_stripe_sorted_subscription_history') }} as sh
+from {{ ref('stg_stripe_sorted__subscription_history') }} as sh

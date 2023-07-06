@@ -60,7 +60,7 @@ final as (
         -- Semi-structured data
 
     from
-        {{ ref('int_hris_termination_details') }} as t
+        {{ ref('stg_deel_public__hris_termination_details') }} as t
         left join {{ ref('stg_deel_public__hris_termination_checks') }} as htc
             on htc.termination_details_id = t.termination_id
         left join {{ ref('stg_deel_public__hris_termination_requests_prms') }} as prm
