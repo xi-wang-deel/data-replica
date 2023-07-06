@@ -1,8 +1,9 @@
+-- stg_deel_accounting__resources.sql
+
 {{ config(
     materialized = "view",
     schema = "deel_accounting",
-    tags = ["hourly", "transform"],
-    enabled = false
+    tags = ["hourly", "transform"]
 ) }}
 
 select
@@ -35,13 +36,13 @@ select
         when not contains(data['result'], '{')
             then data['result']
         else coalesce(
-            parse_json(data['result'])['detailed']['AttachableResponse'][0]['Fault']['Error'][0]['Message'],
-            parse_json(data['result'])['Fault']['Error'][0]['Message'],
-            parse_json(data['result'])['message']['Message'],
-            parse_json(data['result'])['message']['Title'],
-            parse_json(data['result'])['Message'],
-            parse_json(data['result'])['message'],
-            parse_json(data['result'])['Title']
+            try_parse_json(data['result']) ['detailed']['AttachableResponse'][0]['Fault']['Error'][0]['Message'],
+            try_parse_json(data['result']) ['Fault']['Error'][0]['Message'],
+            try_parse_json(data['result']) ['message']['Message'],
+            try_parse_json(data['result']) ['message']['Title'],
+            try_parse_json(data['result']) ['Message'],
+            try_parse_json(data['result']) ['message'],
+            try_parse_json(data['result']) ['Title']
         )::string
     end as provider_error_message,
 
@@ -49,9 +50,9 @@ select
         when not contains(data['error'], '{')
             then data['error']
         else coalesce(
-            parse_json(data['error'])['message'],
-            parse_json(data['error'])['Message'],
-            parse_json(data['error'])['Fault']['Error'][0]['Message']
+            try_parse_json(data['error']) ['message'],
+            try_parse_json(data['error']) ['Message'],
+            try_parse_json(data['error']) ['Fault']['Error'][0]['Message']
         )::string
     end as deel_error_message,
 

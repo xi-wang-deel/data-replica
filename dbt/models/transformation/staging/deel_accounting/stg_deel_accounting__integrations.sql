@@ -1,3 +1,5 @@
+-- stg_deel_accounting__integrations.sql
+
 {{ config(
     materialized = "view",
     schema = "deel_accounting",
