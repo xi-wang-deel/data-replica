@@ -3571,6 +3571,19 @@ view: tickets{
     description: "Dynamic timeframe allowing date agregation in filters - created_at."
   }
 
+  dimension: dynamic_timeframe_ticket_solved {
+    group_label: "CX dimensions"
+    type: string
+    sql:
+    CASE
+    WHEN {% parameter timeframe_picker %} = 'Date' THEN to_char(${solved_date})
+    WHEN {% parameter timeframe_picker %} = 'Week' THEN to_char(${solved_week})
+    WHEN {% parameter timeframe_picker %} = 'Month' THEN to_char(${solved_month})
+    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN to_char(${solved_quarter})
+    END ;;
+    description: "Dynamic timeframe allowing date agregation in filters - solved_at."
+  }
+
 
   dimension: dynamic_timeframe_created {
     group_label: "HRX dimensions"
