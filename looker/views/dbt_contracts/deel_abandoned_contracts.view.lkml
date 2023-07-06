@@ -1,5 +1,5 @@
 view: deel_abandoned_contracts {
-  sql_table_name: "DBT_DEEL_PUBLIC"."DEEL_ABANDONED_CONTRACTS" ;;
+  sql_table_name: "DBT_CONTRACTS"."DEEL_ABANDONED_CONTRACTS" ;;
 
   set: details {
     fields: [

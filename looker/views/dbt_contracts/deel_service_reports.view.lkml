@@ -1,5 +1,5 @@
 view: deel_service_reports {
-  sql_table_name: "DBT_DEEL_PUBLIC"."DEEL_SERVICE_REPORTS"
+  sql_table_name: "DBT_CONTRACTS"."DEEL_SERVICE_REPORTS"
     ;;
 
   dimension: amount {

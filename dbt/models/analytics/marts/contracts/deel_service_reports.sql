@@ -2,8 +2,8 @@
   config(
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = 'deel_public',
-    tags = ['deel_public','hourly']
+    schema = 'contracts',
+    tags = ['hourly']
   )
 }}
 
