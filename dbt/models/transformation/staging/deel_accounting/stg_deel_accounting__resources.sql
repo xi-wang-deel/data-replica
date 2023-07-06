@@ -1,7 +1,8 @@
 {{ config(
     materialized = "view",
     schema = "deel_accounting",
-    tags = ["hourly", "transform"]
+    tags = ["hourly", "transform"],
+    enabled = false
 ) }}
 
 select
