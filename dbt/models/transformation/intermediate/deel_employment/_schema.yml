@@ -1,0 +1,181 @@
+version: 2
+
+models:
+
+  - name: int_deel_employment_enriched
+    description: |
+      Data Owner: Aaron Hockey, Connectivity & Fintech Team
+      Slack Channel ID: C05BE04PLTF
+      
+      Dev Owner: GP & EOR
+
+      This model is for storing transformed gp employments data that has the first/last cycle info for each employment.
+
+    columns:
+      - name: employment_id
+        description: |
+          {{ doc("deel_employment_employments__id") }}
+        tests:
+          - not_null
+          - unique:
+              config:
+                severity: warn
+                warn_if: ">46"
+
+      - name: contract_oid
+        description: |
+          {{ doc("deel_employment_employments__contract_oid") }}
+
+      - name: payroll_legal_entity_id
+        description: |
+          {{ doc("deel_employment_payroll_settings__payroll_legal_entity_id") }}
+
+      - name: gp_contract_id
+        description: |
+          {{ doc("deel_employment_employments__gp_contract_id") }}
+
+      - name: is_payroll_entity_active
+        description: |
+          {{ doc("deel_employment_payroll_settings__is_active") }}
+
+      - name: starter_cycle_start_date
+        description: Start date of employee's payroll cycle with starter label
+
+      - name: leaver_cycle_start_date
+        description: Start date of employee's first payroll cycle with leaver label
+
+      - name: first_cycle_generated_start_date
+        description: Start date of employee's first payroll cycle at deel
+
+      - name: last_cycle_generated_start_date
+        description: Start date of employee's last generated payroll cycle at deel, including one-off payments
+
+      - name: activity_start_month
+        description: Month of employee's first payroll cycle at deel
+
+      - name: activity_end_month
+        description: Month of employee's last normal payroll cycle at deel (leaver cycle), or last generated cycle if there is no leaver cycle
+
+  - name: int_deel_employment_payroll_events_joined
+    description: |
+      Data Owner: Aaron Hockey, Connectivity & Fintech Team
+      Slack Channel ID: C05BE04PLTF
+      
+      Dev Owner: GP & EOR
+      
+      This model is for storing transformed employment payroll events data that joins employments, employment_payroll_events and payroll_events.
+
+    columns:
+      - name: employment_payroll_event_id
+        description: |
+          {{ doc("deel_employment_employment_payroll_events__id") }}
+        tests:
+          - unique
+
+      - name: payroll_event_id
+        description: |
+          {{ doc("deel_employment_payroll_events__id") }}
+
+      - name: employment_id
+        description: |
+          {{ doc("deel_employment_employments__id") }}
+        tests:
+          - not_null
+
+      - name: contract_oid
+        description: |
+          {{ doc("deel_employment_employments__contract_oid") }}
+
+      - name: payroll_legal_entity_id
+        description: |
+          {{ doc("deel_employment_payroll_settings__payroll_legal_entity_id") }}
+
+      - name: gp_contract_id
+        description: |
+          {{ doc("deel_employment_employments__gp_contract_id") }}
+
+      - name: payroll_settings_id
+        description: |
+          {{ doc("deel_employment_payroll_settings__id") }}
+
+      - name: employee_status
+        description: |
+          {{ doc("deel_employment_employment_payroll_events__employee_status") }}
+
+      - name: payroll_event_state
+        description: |
+          {{ doc("deel_employment_payroll_events__state") }}
+
+      - name: cycle_start_date
+        description: |
+          {{ doc("deel_employment_payroll_events__start") }}
+
+      - name: cycle_end_date
+        description: |
+          {{ doc("deel_employment_payroll_events__end") }}
+
+  - name: int_deel_employment_payroll_events
+    description: |
+      Data Owner: Aaron Hockey, Connectivity & Fintech Team
+      Slack Channel ID: C05BE04PLTF
+
+      Dev Owner: GP & EOR
+
+    columns:
+      - name: payroll_event_id
+        description: |
+          {{ doc("deel_employment__payroll_events__payroll_event_id") }}
+        tests:
+          - unique
+
+      - name: payroll_settings_id
+        description: |
+          {{ doc("deel_employment__payroll_events__payroll_settings_id") }}
+
+      - name: payroll_cycle_reference
+        description: |
+          {{ doc("deel_employment__payroll_events__payroll_cycle_reference") }}
+
+      - name: payroll_schedule_id
+        description: |
+          {{ doc("deel_employment__payroll_events__payroll_schedule_id") }}
+
+      - name: payroll_legal_entity_id
+        description: |
+          {{ doc("deel_employment__payroll_events__payroll_legal_entity_id") }}
+
+      - name: icp_id
+        description: |
+          {{ doc("deel_employment__payroll_events__icp_id") }}
+
+      - name: state
+        description: |
+          {{ doc("deel_employment__payroll_events__state") }}
+
+      - name: action_state
+        description: |
+          {{ doc("deel_employment__payroll_events__action_state") }}
+
+      - name: cycle_type
+        description: |
+          {{ doc("deel_employment__payroll_events__cycle_type") }}
+
+      - name: is_payroll_entity_setting_active
+        description: |
+          {{ doc("deel_employment__payroll_events__is_payroll_entity_setting_active") }}
+
+      - name: cycle_start_date
+        description: |
+          {{ doc("deel_employment__payroll_events__cycle_start_date") }}
+
+      - name: cycle_end_date
+        description: |
+          {{ doc("deel_employment__payroll_events__cycle_end_date") }}
+
+      - name: cycle_lock_at
+        description: |
+          {{ doc("deel_employment__payroll_events__cycle_lock_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_employment__payroll_events__created_at") }}
