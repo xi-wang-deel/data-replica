@@ -894,7 +894,7 @@ dimension_group: sla_start_timer{
 
   dimension: gtm_issue_link {
     type: string
-    sql: ${TABLE}."CAUSED_BY_ISSUE_KEY"  ;;
+    sql: array_to_string(${TABLE}."CAUSED_BY_ISSUE_KEYS", ', ')  ;;
     html: <a href="http://letsdeel.atlassian.net/browse/{{ value }}" target="_blank"><img src="http://www.google.com/s2/favicons?domain=www.atlassian.com" height=16 width=16> {{ value }}</a> ;;
     label: "View GTM project issue in Jira"
   }
