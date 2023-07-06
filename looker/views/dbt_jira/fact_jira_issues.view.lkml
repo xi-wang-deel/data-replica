@@ -933,6 +933,12 @@ dimension_group: sla_start_timer{
     description: "Calculate if any CoreOps SLA is breached."
   }
 
+  dimension: is_this_for_eor_or_gp {
+    type: string
+    sql: ${TABLE}."IS_THIS_FOR_EOR_OR_GP";;
+    description: "Output: null, gp or eor"
+  }
+
   dimension: escalation_onhold_on_other_team {
     type: string
     label: "Risk Probability"
