@@ -408,8 +408,8 @@ select
     core_ops_slas.is_coreops_sla_resolution_breached,
     core_ops_slas.is_any_coreops_sla_breached,
     li.count_linked_hoesd_issues,
-    li.has_linked_hoesd_issues
-
+    li.has_linked_hoesd_issues,
+    ji.is_this_for_eor_or_gp
 
 from {{ ref('int_jira_issues') }} ji
     left join escalated_info ei
