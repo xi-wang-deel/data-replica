@@ -233,6 +233,11 @@ view: ip_ct {
       from "DBT_PRODUCT"."FACT_HEAP_EVENTS"
       -- date since start of experiment
       where date(event_timestamp) > '2023-06-23'
+
+      -- proxy to estimate when user gets assigned to a bucket
+      and (parameter_event_action = 'Work Email Completed'
+      or (parameter_event_product = 'Variable Compensation'
+          and parameter_event_action = 'Visualize Card'))
       group by 1 ;;
   }
 
