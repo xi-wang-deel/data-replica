@@ -116,7 +116,7 @@ dbs = Variable.get(
     "snowflake_dev_dbs", "transformation,analytics,outbound_integrations"
 )
 
-var_default = '{ "prefixes": [], "databases": [] }'
+var_default = {"prefixes": [], "databases": []}
 configs = Variable.get("sandbox_env_config", var_default, deserialize_json=True)
 
 for prefix in configs.get("prefixes", []):
