@@ -17,6 +17,12 @@ view: dim_deel_employment_employments {
     type: string
     sql: ${TABLE}."CONTRACT_STATUS" ;;
   }
+
+  dimension: contract_type {
+    type: string
+    sql: ${TABLE}."CONTRACT_TYPE" ;;
+  }
+
   dimension: employment_id {
     type: string
     sql: ${TABLE}."EMPLOYMENT_ID" ;;
