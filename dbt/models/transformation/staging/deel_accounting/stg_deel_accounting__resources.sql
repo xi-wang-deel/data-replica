@@ -33,7 +33,7 @@ select
     end as module,
 
     case
-        when not contains(data['result'], '{')
+        when check_json(data['result']) is not null
             then data['result']
         else coalesce(
             try_parse_json(data['result']) ['detailed']['AttachableResponse'][0]['Fault']['Error'][0]['Message'],
@@ -47,12 +47,17 @@ select
     end as provider_error_message,
 
     case
-        when not contains(data['error'], '{')
+        when check_json(data['error']) is not null
             then data['error']
         else coalesce(
             try_parse_json(data['error']) ['message'],
             try_parse_json(data['error']) ['Message'],
-            try_parse_json(data['error']) ['Fault']['Error'][0]['Message']
+            try_parse_json(data['error']) ['Fault']['Error'][0]['Message'],
+            try_parse_json(data['error']) ['fault']['error'][0]['Message'],
+            try_parse_json(data['error']) ['fault']['error'][0]['message'],
+            try_parse_json(data['error']) [0]['message'],
+            try_parse_json(data['error']) [1]['message'],
+            data['error']['data']
         )::string
     end as deel_error_message,
 
