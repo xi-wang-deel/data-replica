@@ -84,7 +84,10 @@ eor_invoices as (
     sum(iff(hr.type = 'local_collection_fee', hr.total, 0)) as local_collection_fee,
     sum(iff(hr.type = 'off_boarding_fee', hr.total, 0)) as off_boarding_fee,
     sum(iff(hr.type = 'anytime_payroll_fee', hr.total, 0)) as anytime_payroll_fee,
-    sum(iff(hr.type = 'setup_fee', hr.total, 0)) as setup_fee
+    sum(case
+            when hr.type = 'setup_fee'
+                and date_trunc('month', invoice_issued_at) >= '2023-07-01' then hr.total
+        else 0 end) as setup_fee
 
   from
     {{ date_snapshot('invoices_snapshot', 'invoice_id') }} inv
