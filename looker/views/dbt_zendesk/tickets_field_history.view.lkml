@@ -911,10 +911,10 @@ view: tickets_field_history {
     type: string
     sql:
     CASE
-    WHEN {% parameter timeframe_picker %} = 'Date' THEN ${updated_date}
-    WHEN {% parameter timeframe_picker %} = 'Week' THEN ${updated_week}
-    WHEN {% parameter timeframe_picker %} = 'Month' THEN ${updated_month}
-    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN ${updated_quarter}
+    WHEN {% parameter timeframe_picker %} = 'Date' THEN to_char(${updated_date})
+    WHEN {% parameter timeframe_picker %} = 'Week' THEN to_char(${updated_week})
+    WHEN {% parameter timeframe_picker %} = 'Month' THEN to_char(${updated_month})
+    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN to_char(${updated_quarter})
     END ;;
     description: "Dynamic timeframe allowing date agregation in filters - updated_at."
   }
@@ -924,10 +924,10 @@ view: tickets_field_history {
     type: string
     sql:
     CASE
-    WHEN {% parameter timeframe_picker %} = 'Date' THEN ${sla_breached_at_date}
-    WHEN {% parameter timeframe_picker %} = 'Week' THEN ${sla_breached_at_week}
-    WHEN {% parameter timeframe_picker %} = 'Month' THEN ${sla_breached_at_month}
-    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN ${sla_breached_at_quarter}
+    WHEN {% parameter timeframe_picker %} = 'Date' THEN to_char(${sla_breached_at_date})
+    WHEN {% parameter timeframe_picker %} = 'Week' THEN to_char(${sla_breached_at_week})
+    WHEN {% parameter timeframe_picker %} = 'Month' THEN to_char(${sla_breached_at_month})
+    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN to_char(${sla_breached_at_quarter})
     END ;;
     description: "Dynamic timeframe allowing date agregation in filters - breached_at."
   }

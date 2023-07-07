@@ -22,6 +22,7 @@ select
     ar.payroll_event_id,
     ar.recurring_adjustment_request_id,
     ar.fixed_adjustment_id,
+    fa.fixed_adjustment_id is not null as has_fixed_adjustment_from_quote_flow,
     ar.adjustment_category_id,
     pvd.verified_by_user_id,
 
@@ -58,6 +59,8 @@ select
     -- Semi-structured data
 
 from {{ ref('stg_deel_eor_experience__eor_adjustment_requests') }} ar
+left join {{ ref('stg_deel_eor_experience__fixed_adjustments') }} fa
+    on fa.fixed_adjustment_id = ar.fixed_adjustment_id
 left join {{ ref('stg_deel_eor_experience__adjustment_categories') }} ac
     on ac.adjustment_category_id = ar.adjustment_category_id
 left join {{ ref('stg_deel_eor_experience__adjustment_category_groups') }} acg

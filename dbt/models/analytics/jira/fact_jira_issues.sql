@@ -294,9 +294,9 @@ select
     ji.financial_implications,
     ji.caused_by_issue_financial_implications,
     ji.stakeholders,
-    ji.caused_by_issue_id,
-    ji.caused_by_issue_key,
-    ji.caused_by_issue_status,
+    ji.caused_by_issue_ids,
+    ji.caused_by_issue_keys,
+    ji.caused_by_issue_statuses,
     ji.ct_child_issues,
     ji.ct_closed_child_issues,
     ji.all_countries,
@@ -408,8 +408,8 @@ select
     core_ops_slas.is_coreops_sla_resolution_breached,
     core_ops_slas.is_any_coreops_sla_breached,
     li.count_linked_hoesd_issues,
-    li.has_linked_hoesd_issues
-
+    li.has_linked_hoesd_issues,
+    ji.is_this_for_eor_or_gp
 
 from {{ ref('int_jira_issues') }} ji
     left join escalated_info ei

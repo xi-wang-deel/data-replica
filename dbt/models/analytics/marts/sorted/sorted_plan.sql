@@ -1,3 +1,4 @@
+-- sorted_plan.sql
 {{
   config(
     materialized = 'table',
@@ -42,4 +43,4 @@ select
     -- Semi-structured data
     p.metadata
 
-from {{ ref('int_stripe_sorted_plan') }} as p
+from {{ ref('stg_stripe_sorted__plan') }} as p

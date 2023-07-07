@@ -1898,7 +1898,7 @@ Timestamp when the request is updated
 
 # stg_deel_public__contract_variable_compensations
 
-{% docs deel_public_contract_variable_compensations__contract_variable_compensation_id %}
+{% docs deel_public_contract_variable_compensations__variable_compensation_id %}
 Timestamp when the request is updated
 {% enddocs %}
 
@@ -2042,4 +2042,60 @@ Timestamp of issued time
 
 {% docs deel_public__payment_cycle_created_at %}
 Timestamp of record creation
+{% enddocs %}
+
+
+
+# stg_deel_public__hris_termination_requests_prms
+
+{% docs deel_public__hris_termination_requests_prms_termination_details_id %}
+FK to termination details table
+{% enddocs %}
+
+{% docs deel_public__hris_termination_requests_prms_icp_profile_id%}
+FK to profile table for PRM
+{% enddocs %}
+
+
+
+# stg_deel_public__hris_termination_steps
+
+{% docs deel_public__hris_termination_steps_termination_step_id %}
+Unique key for each row
+{% enddocs %}
+
+{% docs deel_public__hris_termination_steps_profile_id%}
+FK to profile table for termination requestor
+{% enddocs %}
+
+{% docs deel_public__hris_termination_steps_termination_details_id %}
+FK to termination details table
+{% enddocs %}
+
+{% docs deel_public__hris_termination_steps_action%}
+Name of termination step / action for termination step
+{% enddocs %}
+
+
+
+# stg_deel_public__hris_termination_checks
+
+{% docs deel_public__hris_termination_checks_termination_details_id %}
+Unique key for each row
+{% enddocs %}
+
+{% docs deel_public__hris_termination_checks_is_termination_marked_open%}
+Boolean 
+{% enddocs %}
+
+{% docs deel_public__hris_termination_checks_is_vacation_days_confirmed_with_client %}
+Boolean 
+{% enddocs %}
+
+{% docs deel_public__hris_termination_checks_is_severance_confirmed_with_icp%}
+Boolean 
+{% enddocs %}
+
+{% docs deel_public__hris_termination_checks_is_end_date_confirmed_with_client%}
+Boolean 
 {% enddocs %}

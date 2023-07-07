@@ -490,6 +490,11 @@ view: fact_contracts {
     sql: ${TABLE}."MONTH_SCALING" ;;
   }
 
+  dimension: payment_cycle_scale {
+    type: string
+    sql: ${TABLE}."PAYMENT_CYCLE_SCALE" ;;
+  }
+
   dimension: salary_histogram_bucket {
     type: number
     sql: ${TABLE}."SALARY_HISTOGRAM_BUCKET" ;;

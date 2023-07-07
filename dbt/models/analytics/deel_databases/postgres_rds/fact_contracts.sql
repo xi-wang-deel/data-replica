@@ -4,7 +4,7 @@
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'postgres_rds',
-    tags = ['postgres_rds_dimensions', 'postgres_rds_dimensions', 'transform']
+    tags = ['hourly', 'postgres_rds_dimensions', 'transform']
 ) }}
 
 with contracts_with_last_info as (
@@ -330,6 +330,7 @@ select
         when ws.scale = 'semimonthly' then 2
         when ws.scale = 'monthly' then 1
     end as month_scaling,
+    ws.cycle_scale as payment_cycle_scale,
     case
         when (ws.rate / fxcs.fx_rate) * month_scaling * 12 < ((smn.d1 / fxsmn.fx_rate) / fxsmn.fx_rate) then 0
         when (ws.rate / fxcs.fx_rate) * month_scaling * 12 <= (smn.d1 / fxsmn.fx_rate) + (((smn.d9 / fxsmn.fx_rate) - (smn.d1 / fxsmn.fx_rate)) / 10) then 1

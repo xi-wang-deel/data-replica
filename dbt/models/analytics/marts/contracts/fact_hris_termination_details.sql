@@ -1,3 +1,5 @@
+-- fact_hris_termination_details.sql
+
 {{
   config(
     materialized = 'table',
@@ -8,38 +10,65 @@
   )
 }}
 
-select
-    -- IDs
-    t.termination_id,
-    t.profile_id,
-    t.termination_reason_id,
-    t.responsibility_assignee,
-    t.executed_by,
-    t.contract_id,
-    t.agent_profile_id,
+with total_processing_time as (
+    select
+        termination_details_id,
+        sum(minutes_in_step) as total_processing_minutes
+    from {{ ref('int_hris_termination_step_duration') }}
+    group by 1
+),
 
-    -- Strings
-    t.additional_details,
-    t.status,
-    t.type,
-    t.state,
-    t.payroll_type,
+final as (
+    select
+        -- IDs
+        t.termination_id,
+        t.profile_id,
+        t.termination_reason_id,
+        t.responsibility_assignee,
+        t.executed_by,
+        t.contract_id,
+        t.agent_profile_id,
+        prm.icp_profile_id,
 
-    -- Numerics
-    t.confirmed_vacation_days_used,
+        -- Strings
+        t.additional_details,
+        t.status,
+        t.type,
+        t.state,
+        t.payroll_type,
 
-    -- Booleans
-    t.is_voluntary,
-    t.confirmed_client_notification,
+        -- Numerics
+        t.confirmed_vacation_days_used,
+        tpt.total_processing_minutes,
 
-    -- Dates
+        -- Booleans
+        t.is_voluntary,
+        t.confirmed_client_notification,
+        htc.is_termination_marked_open,
+        htc.is_vacation_days_confirmed_with_client,
+        htc.is_severance_confirmed_with_icp,
+        htc.is_end_date_confirmed_with_client,
 
-    -- Timestamps
-    t.effective_from,
-    t.created_at,
-    t.last_date_of_work,
-    t.desired_end_date
+        -- Dates
 
-    -- Semi-structured data
+        -- Timestamps
+        t.effective_from,
+        t.created_at,
+        t.last_date_of_work,
+        t.desired_end_date
 
-from {{ ref('int_hris_termination_details') }} as t
+        -- Semi-structured data
+
+    from
+        {{ ref('stg_deel_public__hris_termination_details') }} as t
+        left join {{ ref('stg_deel_public__hris_termination_checks') }} as htc
+            on htc.termination_details_id = t.termination_id
+        left join {{ ref('stg_deel_public__hris_termination_requests_prms') }} as prm
+            on prm.termination_details_id = t.termination_id
+        left join total_processing_time as tpt
+            on tpt.termination_details_id = t.termination_id
+
+)
+
+select *
+from final

@@ -1,3 +1,4 @@
+-- sorted_invoice.sql
 {{
   config(
     materialized = 'table',
@@ -40,4 +41,4 @@ select
 
     -- Semi-structured data
 
-from {{ ref('int_stripe_sorted_invoice') }} as i
+from {{ ref('stg_stripe_sorted__invoice') }} as i

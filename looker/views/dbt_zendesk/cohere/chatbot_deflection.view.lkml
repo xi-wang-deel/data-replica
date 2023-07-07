@@ -366,10 +366,10 @@ view: chatbot_deflection {
     type: string
     sql:
     CASE
-    WHEN {% parameter timeframe_picker %} = 'Date' THEN ${created_date}
-    WHEN {% parameter timeframe_picker %} = 'Week' THEN ${created_week}
-    WHEN {% parameter timeframe_picker %} = 'Month' THEN ${created_month}
-    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN ${created_quarter}
+    WHEN {% parameter timeframe_picker %} = 'Date' THEN to_char(${created_date})
+    WHEN {% parameter timeframe_picker %} = 'Week' THEN to_char(${created_week})
+    WHEN {% parameter timeframe_picker %} = 'Month' THEN to_char(${created_month})
+    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN to_char(${created_quarter})
     END ;;
     description: "Dynamic timeframe allowing date agregation in filters - created_at."
   }

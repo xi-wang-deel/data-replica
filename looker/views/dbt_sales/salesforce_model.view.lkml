@@ -317,6 +317,12 @@ view: salesforce_model {
     sql: ${TABLE}."OPPORTUNITY_OWNER_ID" ;;
   }
 
+  dimension: opportunity_created_by {
+    group_label: "Opportunities"
+    type: string
+    sql: ${TABLE}."OP_CREATED_BY_USER_NAME" ;;
+  }
+
   dimension: opportunity_owner_name {
     group_label: "Opportunities"
     type: string

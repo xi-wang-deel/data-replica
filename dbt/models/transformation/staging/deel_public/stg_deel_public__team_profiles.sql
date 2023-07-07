@@ -4,15 +4,23 @@
   config(
     materialized = 'view',
     schema = 'deel_public',
-    tags = ['daily']
+    tags = ['hourly']
   )
 }}
 
 with final as (
     select
+        {{ dbt_utils.surrogate_key(['profileid', 'teamid']) }} as unique_key,
         profileid as profile_id,
-        role
+        teamid as team_id,
+        role,
+        approver,
+        itemapprover as has_item_approver,
+        itemadjuster as has_item_adjuster,
+        _fivetran_deleted,
+        _fivetran_synced
     from {{ source('deel_public', 'teamprofiles') }}
+    where _fivetran_deleted = false
 )
 
 select *

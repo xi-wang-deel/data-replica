@@ -154,3 +154,264 @@ models:
       - name: confirmed_client_notification
         description: |
           {{ doc("deel_public_hris_termination_details__confirmed_client_notification") }}
+
+      - name: icp_profile_id
+        description: |
+          {{ doc("deel_public__hris_termination_requests_prms_icp_profile_id") }}
+
+      - name: total_processing_minutes
+        description: "Total processing time in minutes for that termination"
+
+      - name: is_termination_marked_open
+        description: |
+          {{ doc("deel_public__hris_termination_checks_is_termination_marked_open") }}
+
+      - name: is_vacation_days_confirmed_with_client
+        description: |
+          {{ doc("deel_public__hris_termination_checks_is_vacation_days_confirmed_with_client") }}           
+
+      - name: is_severance_confirmed_with_icp
+        description: |
+          {{ doc("deel_public__hris_termination_checks_is_severance_confirmed_with_icp") }}           
+
+      - name: is_end_date_confirmed_with_client
+        description: |
+          {{ doc("deel_public__hris_termination_checks_is_end_date_confirmed_with_client") }}
+
+  - name: variable_compensation_activity
+    description: |
+      Data Owner: Isin Pesch, Contractor Data Team
+      
+      Slack Channel ID: C05BA8N8F70      
+
+      DEV Owner: Georgiana Calancea, Framework Team
+
+      Final model showing variable compensations that are associated with contracts
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_variable_compensation_activity__unique_key") }}
+        test:
+          - unique
+          - not_null
+
+      - name: date
+        description: |
+          {{ doc("int_variable_compensation_activity__date") }}
+
+      - name: contract_id
+        description: |
+
+      - name: variable_compensation_id
+        description: |
+          {{ doc("deel_public_contract_variable_compensations__variable_compensation_id") }}
+
+      - name: title
+        description: |
+          {{ doc("deel_public_contract_variable_compensations__title") }}
+
+      - name: type
+        description: |
+          {{ doc("deel_public_contract_variable_compensations__type") }}
+
+      - name: frequency
+        description: |
+          {{ doc("deel_public_contract_variable_compensations__frequency") }}
+
+      - name: attachment_key
+        description: |
+          {{ doc("deel_public_contract_variable_compensations__attachment_key") }}
+
+      - name: compensation_amount
+        description: |
+          {{ doc("deel_public_contract_variable_compensations__compensation_amount") }}
+
+      - name: effective_date
+        description: |
+          {{ doc("deel_public_contract_variable_compensations__effective_date") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_public_contract_variable_compensations__created_at") }}
+
+      - name: activated_at
+        description: |
+          {{ doc("int_variable_compensation_activity__activated_at") }}
+
+      - name: deactivated_at
+        description: |
+          {{ doc("int_variable_compensation_activity__deactivated_at") }}
+
+
+
+  - name: fact_hris_termination_steps
+    description: |
+      Data Owner: Isin Pesch, Contractor Data Team
+      
+      Slack Channel ID: C05BA8N8F70      
+
+      DEV Owner: 
+
+      Fact model with information on each termination step
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_hris_termination_step_duration_unique_key") }}
+        test:
+          - unique
+          - not_null
+
+      - name: termination_details_id
+        description: |
+          {{ doc("int_hris_termination_step_duration_termination_details_id") }}
+
+      - name: action
+        description: |
+          {{ doc("int_hris_termination_step_duration_action") }}
+
+      - name: is_current_step
+        description: |
+          {{ doc("int_hris_termination_step_duration_is_current_step") }}
+
+      - name: is_final_step
+        description: |
+          {{ doc("int_hris_termination_step_duration_is_final_step") }}
+
+      - name: created_at
+        description: |
+          {{ doc("int_hris_termination_step_duration_created_at") }}
+
+      - name: minutes_in_step
+        description: |
+          {{ doc("int_hris_termination_step_duration_minutes_in_step") }}
+
+  - name: deel_service_reports
+    description: |
+      Data Owner: Isin Pesch, Contractor Data Team
+
+      Slack Channel ID: C05BA8N8F70
+
+      DEV Owner: Egor Yatsuk, Contracts Extra Team
+
+      Final table for service reports.
+
+    columns:
+      - name: servicereports_id
+        description: |
+          {{ doc("stg_deel_public_service_reports__servicereports_id") }}
+        tests:
+          - not_null
+
+      - name: profile_id
+        description: |
+          {{ doc("stg_deel_public_service_reports__profile_id") }}
+
+      - name: period_id
+        description: |
+          {{ doc("stg_deel_public_service_reports__period_id") }}
+
+      - name: amount
+        description: |
+          {{ doc("deel_public_service_reports__amount") }}
+
+      - name: equipment_id
+        description: |
+          {{ doc("stg_deel_public_service_reports__equipment_id") }}
+
+      - name: count
+        description: |
+          {{ doc("deel_public_service_reports__count") }}
+
+      - name: description
+        description: |
+          {{ doc("deel_public_service_reports__description") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("stg_deel_public_service_reports__contract_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_public_service_reports__organization_id") }}
+
+      - name: type
+        description: |
+          {{ doc("deel_public_service_reports__type") }}
+
+      - name: invoice_id
+        description: |
+          {{ doc("stg_deel_public_service_reports__invoice_id") }}
+
+      - name: team_id
+        description: |
+          {{ doc("stg_deel_public_service_reports__team_id") }}
+
+      - name: dpa_agreement_id
+        description: |
+          {{ doc("stg_deel_public_service_reports__dpa_agreement_id") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public_service_reports__created_at") }}
+
+      - name: status
+        description: |
+          {{ doc("deel_public_service_reports__status") }}
+
+      - name: hofy_equipment_id
+        description: |
+          {{ doc("deel_public_service_reports__hofy_equipment_id") }}
+
+      - name: wework_access_id
+        description: |
+          {{ doc("deel_public_service_reports__wework_access_id") }}
+
+      - name: hris_monthly_snapshot_id
+        description: |
+          {{ doc("deel_public_service_reports__hris_monthly_snapshot_id") }}
+
+      - name: public_id
+        description: |
+          {{ doc("deel_public_service_reports__public_id") }}
+
+  - name: deel_abandoned_contracts
+    description: |
+      Data Owner: Isin Pesch, Contractor Data Team
+      
+      Slack Channel ID: C05BA8N8F70      
+
+      DEV Owner: Kiril Chasnakou, Contracts Team
+
+      Final model of the abandoned contracts table. Shows the contracts that are terminated or to be terminated (if client doesn't pay)
+
+    columns:
+      - name: contract_id
+        description: |
+          {{ doc("deel_public_abandoned_contracts__contract_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: did_client_opt_out
+        description: |
+          {{ doc("deel_public_abandoned_contracts__did_client_opt_out") }}
+
+      - name: terminated_at
+        description: |
+          {{ doc("deel_public_abandoned_contracts__terminated_at") }}
+
+      - name: email_sent_at
+        description: |
+          {{ doc("deel_public_abandoned_contracts__email_sent_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_public_abandoned_contracts__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_public_abandoned_contracts__updated_at") }}
+
+

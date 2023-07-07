@@ -1,8 +1,10 @@
+-- dim_organization.sql
+
 {{ config(
-    materialized = "table",
+    materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = "postgres_rds",
-    tags = ["postgres_rds_dimensions", "hourly", "transform"]
+    schema = 'postgres_rds',
+    tags = ['postgres_rds_dimensions', 'hourly', 'transform']
 ) }}
 
 with first_date_for_organization_profiles_input as ( -- noqa: PRS
@@ -11,7 +13,7 @@ with first_date_for_organization_profiles_input as ( -- noqa: PRS
         min(bp.created_at) as first_profile_date
     from
         {{ ref('base_team') }} bt
-        join {{ active_snapshot('team_profile_snapshot') }} ptp
+        join {{ ref('stg_deel_public__team_profiles') }} ptp
             on ptp.team_id = bt.team_id
         join {{ ref('stg_deel_public__profile') }} bp
             on bp.profile_id = ptp.profile_id
@@ -68,15 +70,15 @@ first_date_for_organization as (
 
 legal_entities_active_contracts as (
     select
-        t.debuglegalentityid as legal_entity_id, -- revisit: this is pointing directly at source rather than adding this to base_team
+        t.legal_entity_id, -- revisit: this is pointing directly at source rather than adding this to base_team
         count(distinct cs.contract_id) as active_contracts
-    from {{ active_snapshot('contract_snapshot') }} as cs
-        join {{ source('deel_public', 'teams') }} as t
-            on cs.team_id = t.id
+    from {{ ref('stg_deel_public__contract') }} as cs
+        join {{ ref('stg_deel_public__teams') }} as t
+            on cs.team_id = t.team_id
     where
         cs.team_id is not null
         and greatest(cs.client_signed_at, cs.contractor_signed_at) <= current_date
-        and t.debuglegalentityid is not null
+        and t.legal_entity_id is not null
         and (cs.client_signed_at is not null and cs.contractor_signed_at is not null) -- contract started
         and cs.contract_id > 0
         and (
@@ -253,6 +255,16 @@ vitally_main_user_poc as (
         {{ ref('stg_vitally_deel__accounts') }} a
         left join {{ ref('stg_deel_public__profile') }} p
             on p.profile_id = a.poc_profile_id
+),
+
+tier_four_release_tag as (
+    select distinct a.organization_id
+    from
+        {{ ref('stg_deel_public__entity_tags') }} a
+        join {{ ref('stg_deel_public__tags') }} t
+            on a.tag_id = t.id
+    where
+        t.name = 'Deel HR onboarding - 10% release'
 )
 
 select distinct
@@ -332,6 +344,7 @@ select distinct
     ecfo.sum_expected_shield,
     ecfo.sum_expected_ftes,
     scw.crediting_window_start_dt,
+    iff(tfrt.organization_id is not null, true, false) as is_tfour_release,
 
     -- Net Payment terms
     bo.organization_payment_terms_id,
@@ -375,7 +388,7 @@ select distinct
         first_value(fol.ad_last_touch) over(partition by bo.organization_id order by fol.created_date desc)) as marketing_ad_last,
     first_value(sso.shared_partner_ref_code) ignore nulls over(partition by bo.organization_id order by sso.opportunity_created_date asc) as partner_ref_code
 from {{ ref('base_organization') }} bo
-    left join {{ active_snapshot('salesforce_accounts_snapshot') }} psa
+    left join {{ ref('stg_deel_public__salesforce_accounts') }} psa
         on psa.organization_id = bo.organization_id
     left join {{ ref('active_salesforce_accounts') }} ssa
         on ssa.account_id = psa.sf_account_id
@@ -418,3 +431,5 @@ from {{ ref('base_organization') }} bo
         on mrr.organization_id = bo.organization_id
     left join vitally_main_user_poc vmup
         on vmup.organization_id = bo.organization_id
+    left join tier_four_release_tag tfrt
+        on tfrt.organization_id = bo.organization_id

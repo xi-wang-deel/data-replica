@@ -17,6 +17,11 @@
       sql: ${TABLE}."CLIENT_EMAIL" ;;
     }
 
+    dimension: has_background_check {
+      type: yesno
+      sql: ${TABLE}."HAS_BACKGROUND_CHECK" ;;
+    }
+
     dimension: client_last_organization_id {
       type: number
       sql: ${TABLE}."CLIENT_LAST_ORGANIZATION_ID" ;;
@@ -385,6 +390,12 @@
     type: count_distinct
     sql: ${TABLE}."CONTRACT_ID" ;;
     drill_fields: [detail*]
+  }
+
+  measure: count_background_checks {
+    type: count
+    filters: [has_background_check: "yes"]
+    drill_fields: [admin_dash_link, contract_id, start_date, client_name, client_email, company_name, eor_name, contract_status]
   }
 
   measure: count_activated {
