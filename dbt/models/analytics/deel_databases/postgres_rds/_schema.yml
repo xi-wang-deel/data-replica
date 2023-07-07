@@ -1223,6 +1223,9 @@ models:
       - name: is_offboarding_fee_waived
         description: "True/False - organization has offboarding fee waived."
 
+      - name: is_tfour_release
+        description: "Is the organization part of the tier 4 release from the growth team."
+
   - name: dim_profile
     description: |
       Owner: Penko Atanaschev
