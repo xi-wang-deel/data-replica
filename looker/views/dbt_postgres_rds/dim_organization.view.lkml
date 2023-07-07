@@ -451,7 +451,7 @@ view: dim_organization {
   }
 
   dimension: is_tier_four_release {
-    type: string
+    type: yesno
     sql: ${TABLE}."IS_TFOUR_RELEASE" ;;
   }
 
