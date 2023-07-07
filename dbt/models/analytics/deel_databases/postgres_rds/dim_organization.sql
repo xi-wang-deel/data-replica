@@ -255,6 +255,17 @@ vitally_main_user_poc as (
         {{ ref('stg_vitally_deel__accounts') }} a
         left join {{ ref('stg_deel_public__profile') }} p
             on p.profile_id = a.poc_profile_id
+),
+
+tier_four_release_tag as (
+    select distinct
+        a.organization_id
+    from
+        {{ ref('stg_deel_public__entity_tags') }} a a
+        join {{ ref('stg_deel_public__tags') }} a t
+            on a.tag_id = t.id
+    where
+        t.name = 'Deel HR onboarding - 10% release'
 )
 
 select distinct
@@ -334,6 +345,7 @@ select distinct
     ecfo.sum_expected_shield,
     ecfo.sum_expected_ftes,
     scw.crediting_window_start_dt,
+    iff(tfrt.organization_id is not null, true, false) as is_tfour_release,
 
     -- Net Payment terms
     bo.organization_payment_terms_id,
@@ -420,3 +432,5 @@ from {{ ref('base_organization') }} bo
         on mrr.organization_id = bo.organization_id
     left join vitally_main_user_poc vmup
         on vmup.organization_id = bo.organization_id
+    left join tier_four_release_tag tfrt
+        on trft.organization_id = bo.organization_id
