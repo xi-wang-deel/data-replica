@@ -199,6 +199,7 @@ select
         es.late_start_date
     ) as late_start_date,
     es.end_date,
+    es.end_date is not null as is_definite_contract,
     ec.exclusivity_end,
     ec.employment_country,
     ecc.supports_automatic_quote_generation,
@@ -218,6 +219,7 @@ select
     es.employee_personal_id,
     es.employment_type,
     es.employee_qualification,
+    es.time_off_type,
     es.sent_to_client_at,
     es.sent_to_employee_at,
     c.currency as currency,

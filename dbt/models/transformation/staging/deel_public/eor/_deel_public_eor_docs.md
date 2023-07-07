@@ -422,6 +422,10 @@ Unique id for each row
 {% docs stg_deel_public_eor__eor_sow_work_schedule %}
 {% enddocs %}
 
+{% docs stg_deel_public_eor__eor_sow_time_off_type %}
+Legal or specific time off
+{% enddocs %}
+
 # stg_deel_public_eor__deposit_accruals
 
 {% docs deel_public_eor__deposit_accruals_deposit_accrual_id %}

@@ -40,6 +40,7 @@ with final as (
         amendment_type,
         notice_period_type,
         document_type,
+        timeofftype as time_off_type,
 
         -- Numerics
         employercost as employer_cost,

@@ -17,3 +17,4 @@ sources:
       - name: contract_redline_request
       - name: contract_redline_request_item
       - name: contract_redline_request_item_settings
+      - name: fixed_adjustments
