@@ -164,8 +164,22 @@ view: fact_hris_termination_details {
     sql: ${TABLE}."IS_END_DATE_CONFIRMED_WITH_CLIENT" ;;
   }
 
+
   measure: count {
     type: count
     drill_fields: []
   }
+
+  measure: average_total_processing_hours {
+    type: average
+    value_format: "0"
+    sql:  ${total_processing_minutes}/60;;
+  }
+
+  measure: average_total_processing_days {
+    type: average
+    value_format: "0"
+    sql:  ${total_processing_minutes}/60/24;;
+  }
+
 }
