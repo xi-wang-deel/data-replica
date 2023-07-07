@@ -432,4 +432,4 @@ from {{ ref('base_organization') }} bo
     left join vitally_main_user_poc vmup
         on vmup.organization_id = bo.organization_id
     left join tier_four_release_tag tfrt
-        on trft.organization_id = bo.organization_id
+        on tfrt.organization_id = bo.organization_id
