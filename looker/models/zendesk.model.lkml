@@ -20,6 +20,18 @@ explore: chatbot_deflection {}
 explore: zendesk_support_deel__country_tickets {
   label: "Benefits Chatload by Month and Country"
 }
+explore: zendesk_agg_daily_backlog {
+  label: "Zendesk Daily Backlog"
+  join: tickets {
+    view_label: "Tickets Details"
+    from: tickets
+    type: left_outer
+    sql_on: ${zendesk_agg_daily_backlog.ticket_id} = ${tickets.id} ;;
+    relationship: many_to_one
+    fields: [tickets.tickets_view_pure_set*]
+}
+}
+
 
 
 include: "../views/dbt_zendesk/ticket_comment_response_times.explore"

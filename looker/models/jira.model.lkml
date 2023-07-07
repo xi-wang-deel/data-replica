@@ -339,3 +339,15 @@ explore: legal_jiras {
     relationship: one_to_many
   }
 }
+
+  explore: jira_agg_daily_backlog {
+    label: "Jira Daily Backlog"
+    join: fact_jira_issues {
+      view_label: "Jira Issues Details"
+      from: fact_jira_issues
+      type: left_outer
+      sql_on: ${jira_agg_daily_backlog.issue_id} = ${fact_jira_issues.id} ;;
+      relationship: many_to_one
+      fields: [fact_jira_issues.issues_view_pure_set*]
+    }
+  }
