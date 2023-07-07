@@ -269,3 +269,51 @@ models:
       - name: updated_at
         description: |
           {{ doc("deel_employment__entities__updated_at") }}
+
+  - name: dim_internal_employees
+    description: |
+      Data Owner: Aaron Hockey, Connectivity & Fintech Team
+      Slack Channel ID: C05BE04PLTF
+    
+      Dev Owner: GP & EOR
+
+      Description: This model captures all deel employees under each contract type namely our major EOR + GP groups.
+    columns:
+      - name: contract_oid
+        description: |
+          {{ doc("deel_employment_employments__contract_oid") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: contractor_profile_id
+        description: |
+          {{ doc("deel_employment__entities__contractor_profile_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_public_service_reports__organization_id") }}
+
+      - name: entity_name
+        description: |
+          {{ doc("deel_employment_payout_packages__legal_entity_name") }}
+
+      - name: status
+        description: |
+          {{ doc("contract_status") }}
+
+      - name: employee_name
+        description: |
+          {{ doc("deel_employment__entities__employee_name") }}
+
+      - name: contract_type
+        description: |
+          {{ doc("deel_employment__entities__contract_type") }}
+
+      - name: country
+        description: |
+          {{ doc("deel_employment__entities__country") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_employment__entities__created_at") }}
