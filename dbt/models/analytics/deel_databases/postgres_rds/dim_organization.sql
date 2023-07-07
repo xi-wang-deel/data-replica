@@ -258,11 +258,10 @@ vitally_main_user_poc as (
 ),
 
 tier_four_release_tag as (
-    select distinct
-        a.organization_id
+    select distinct a.organization_id
     from
-        {{ ref('stg_deel_public__entity_tags') }} a a
-        join {{ ref('stg_deel_public__tags') }} a t
+        {{ ref('stg_deel_public__entity_tags') }} a
+        join {{ ref('stg_deel_public__tags') }} t
             on a.tag_id = t.id
     where
         t.name = 'Deel HR onboarding - 10% release'
