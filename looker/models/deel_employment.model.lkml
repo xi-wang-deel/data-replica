@@ -40,3 +40,5 @@ explore: dim_deel_employment_employments {
     sql_on:${dim_deel_employment_entities.payroll_legal_entity_id} = ${fact_deel_employment_payroll_cycles.payroll_legal_entity_id} ;;
   }
 }
+
+explore: dim_internal_employees {}
