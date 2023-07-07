@@ -51,4 +51,16 @@ view: fact_hris_termination_steps {
     type: count
     drill_fields: []
   }
+
+  measure: average_step_duration_hours {
+    type: average
+    value_format: "0"
+    sql: ${minutes_in_step}/60 ;;
+  }
+
+  measure: average_step_duration_days {
+    type: average
+    value_format: "0"
+    sql: ${minutes_in_step}/60/24 ;;
+  }
 }
