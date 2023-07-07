@@ -86,7 +86,7 @@ eor_invoices as (
     sum(iff(hr.type = 'anytime_payroll_fee', hr.total, 0)) as anytime_payroll_fee,
     sum(case
             when hr.type = 'setup_fee'
-                and date_trunc('month', invoice_issued_at) >= '2023-07-01' then hr.total
+                and date_trunc('month', invoice_issued_at) >= '2023-07-01' then hr.total --request from business to use this revenue stream automated starting July23 and June using manual revenue stream
         else 0 end) as setup_fee
 
   from
