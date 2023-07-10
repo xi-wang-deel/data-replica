@@ -15,7 +15,10 @@ with final as (
 
         -- Strings
         task_name,
-        task_status
+        task_status,
+
+        --Timestamps
+        updated_at
 
     from
         {{ ref('int_eor_employee_post_onboarding_tasks') }}
