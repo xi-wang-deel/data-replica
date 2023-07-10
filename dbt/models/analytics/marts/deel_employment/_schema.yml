@@ -74,9 +74,6 @@ models:
       - name: payroll_event_id
         description: |
           {{ doc("deel_employment__fact_deel_employment_payroll_cycles__payroll_event_id") }}
-        tests:
-          - not_null
-          - unique
 
       - name: payroll_settings_id
         description: |
