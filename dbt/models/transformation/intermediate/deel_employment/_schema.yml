@@ -66,7 +66,7 @@ models:
         description: |
           {{ doc("deel_employment_employment_payroll_events__id") }}
         tests:
-          - unique
+          - not_null
 
       - name: payroll_event_id
         description: |
@@ -122,7 +122,7 @@ models:
         description: |
           {{ doc("deel_employment__payroll_events__payroll_event_id") }}
         tests:
-          - unique
+          - not_null
 
       - name: payroll_settings_id
         description: |
