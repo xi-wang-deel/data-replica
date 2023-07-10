@@ -19,7 +19,6 @@ with final as (
             when name in ('Support L1', 'Watchmen', 'Norah', 'Layla', 'Platform', 'Isaac', 'People', 'Payments', 'Reviews', 'Platform - Priority', 'Phone Support')
                         or name like '% Support Team' or name like '%mails and Jira%' or name like '% - Priority' then 'L1 Support'
             when name in ('Support L2') or name like '% L2 Support' then 'L2 Support'
-            when name in ('Employee Experience L2') then 'L2 HRX'
             when name like '% - NOT SUPPORT' then 'Not Support'
             when name like '% - CSM Inbox' then 'CSM Inbox'
             when name like '% - OBM Inbox' then 'OBM Inbox'
@@ -27,9 +26,13 @@ with final as (
             when lower(name) like '%testing%' then 'Testing'
             when lower(name) like '%bop%' then 'BOP'
             when lower(name) like '%temp%' then 'Temp'
+            when lower(name) like '%hr experience%' or name in ('Employee Experience L2') then 'HR Experience'
             when lower(name) like '%payroll%' then 'Payroll'
             when lower(name) like '%mobility%' then 'Mobility'
             when lower(name) like '%do not use%' then 'DO NOT USE'
+            when lower(name) like '%sorted%' then 'Sorted'
+            when lower(name) like '%scale%' then 'Scale'
+            when name = 'Temp - GP Klarna Penny Tests' then 'Other'
             else 'Other'
         end as group_category,
 
