@@ -34,7 +34,7 @@ final as (
         d.date,
         d.is_month_last_day_or_now,
         count(distinct u.user_id) as count_users,
-        count(distinct case when u.is_blocked = true then 1 end) as count_blocked_users
+        count(case when u.is_blocked = true then 1 end) as count_blocked_users
     from
         date_spine as d
         left join user_metrics_by_day as u
