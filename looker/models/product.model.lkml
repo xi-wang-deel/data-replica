@@ -797,6 +797,10 @@ explore: total_org_and_team_roles{
   description: "This explore shows if the total roles (team and organization) with their respective org and profile count and total orgs. This explore will be used for Platform team OKRs for Q2.2023"
 }
 
+explore: fact_user_activity{
+  description: "This explore shows the number of active and blocked users over time in Deel"
+}
+
 explore: deel_pto_zendesk_assignments {
   from: deel_pto_employee_status
   join: zendesk_users {
