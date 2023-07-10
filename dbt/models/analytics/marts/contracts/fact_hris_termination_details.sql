@@ -18,6 +18,14 @@ with total_processing_time as (
     group by 1
 ),
 
+prm as (
+    select
+        termination_details_id,
+        icp_profile_id
+    from {{ ref('stg_deel_public__hris_termination_requests_prms') }}
+    qualify row_number() over (partition by termination_details_id order by updated_at desc) = 1
+),
+
 final as (
     select
         -- IDs
@@ -63,7 +71,7 @@ final as (
         {{ ref('stg_deel_public__hris_termination_details') }} as t
         left join {{ ref('stg_deel_public__hris_termination_checks') }} as htc
             on htc.termination_details_id = t.termination_id
-        left join {{ ref('stg_deel_public__hris_termination_requests_prms') }} as prm
+        left join prm
             on prm.termination_details_id = t.termination_id
         left join total_processing_time as tpt
             on tpt.termination_details_id = t.termination_id

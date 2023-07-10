@@ -1,4 +1,4 @@
-    -- int_deel_employment_payroll_events_joined.sql
+-- int_deel_employment_payroll_events_joined.sql
 
 {{
   config(
@@ -47,8 +47,8 @@ final as (
         payroll_events.cycle_start_date,
         payroll_events.cycle_end_date
 
-    from employment
-        left join employment_payroll_events
+    from employment_payroll_events
+        left join employment
             on employment.employment_id = employment_payroll_events.employment_id
         left join payroll_events
             on employment_payroll_events.payroll_event_id = payroll_events.payroll_event_id
