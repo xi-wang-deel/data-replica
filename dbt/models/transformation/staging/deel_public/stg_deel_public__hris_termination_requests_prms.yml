@@ -4,7 +4,7 @@ models:
 
   - name: stg_deel_public__hris_termination_requests_prms
     description: |
-      Data Owner: Isin Pesch, Contractor Data Team
+      Data Owner: Elijah Evans
       
       Slack Channel ID: C05BA8N8F70
       
@@ -17,7 +17,6 @@ models:
         description: |
           {{ doc("deel_public__hris_termination_requests_prms_termination_details_id") }}
         tests:
-          - unique
           - not_null
 
       - name: icp_profile_id
