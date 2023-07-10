@@ -18,7 +18,7 @@ final as (
         campaign_name,
         campaign_name as campaign_join_key,
         'peoplemanagingpeople' as platform_source,
-        'paid-listicles' as platform_medium,
+        'paid-listicle' as platform_medium,
         num_clicks,
         num_impressions,
         cost
