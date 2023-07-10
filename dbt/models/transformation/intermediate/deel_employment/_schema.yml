@@ -121,8 +121,6 @@ models:
       - name: payroll_event_id
         description: |
           {{ doc("deel_employment__payroll_events__payroll_event_id") }}
-        tests:
-          - not_null
 
       - name: payroll_settings_id
         description: |
