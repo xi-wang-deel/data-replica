@@ -8,22 +8,26 @@ view: dim_internal_employees {
 
   dimension: contract_type {
     type: string
+    description: "Type of contract (payg tasks, time based, etc.)"
     sql: ${TABLE}."CONTRACT_TYPE" ;;
   }
 
   dimension: contractor_profile_id {
     type: string
+    description: "Link to contractor profile id"
     sql: ${TABLE}."CONTRACTOR_PROFILE_ID" ;;
   }
 
   dimension: country {
     type: string
+    description: "Contract country"
     sql: ${TABLE}."COUNTRY" ;;
   }
 
   dimension_group: created_at {
     type: time
     timeframes: [raw, date, week, month, quarter, year]
+    description: "Contract creation date"
     convert_tz: no
     datatype: date
     sql: ${TABLE}."CREATED_AT" ;;
@@ -31,6 +35,7 @@ view: dim_internal_employees {
 
   dimension: employee_name {
     type: string
+    description: "Contract(or) Name"
     sql: ${TABLE}."EMPLOYEE_NAME" ;;
   }
 
