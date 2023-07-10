@@ -350,4 +350,12 @@ explore: legal_jiras {
       relationship: many_to_one
       fields: [fact_jira_issues.issues_view_pure_set*]
     }
+
+    join: jira_slas {
+      from: fact_jira_slas
+      type: left_outer
+      sql_on: ${fact_jira_issues.id} = ${jira_slas.issue_id} ;;
+      relationship: one_to_many
+    }
+
   }
