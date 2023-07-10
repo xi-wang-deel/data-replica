@@ -128,7 +128,7 @@ jira_issues as (
         sv.last_team_assigned as team_assigned,
         sv.ops_sd_subcategory,
         datediff('days', sv.created_at, dates.d_date) as days_since_created,
-        iff(ts.sla_breached_at is not null and ts.sla_name = 'L3 Processing Time', 1, 0) as is_tpt_sla_breached
+        iff(ts.sla_breached_at is not null and ts.sla_name = 'Total Processing Time', 1, 0) as is_tpt_sla_breached
 
     from
         dates
