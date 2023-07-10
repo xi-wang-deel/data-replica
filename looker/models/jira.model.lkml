@@ -271,6 +271,14 @@ explore: fact_jira_issues {
     relationship: many_to_one
   }
 
+  join: eor_redline_requests {
+    from: eor_redline_requests
+    fields: [is_applied_to_all_eor_employees]
+    type: left_outer
+    sql_on: ${eor_redline_requests.jira_issue_id} = ${fact_jira_issues.issue_key} ;;
+    relationship: many_to_one
+  }
+
 }
 
 explore: dim_jira_bugs {
