@@ -11,7 +11,7 @@ jobs:
     runs-on: [global-general]
     env:
       GITHUB_PULL_REQUEST: ${{ github.event.number }}
-      PRIVATE_KEY_PATH: dbt/rsa_key.p8
+      PRIVATE_KEY_PATH: ${{ github.workspace }}/dbt/rsa_key.p8
       SNOWFLAKE_ANALYTICS_DB: ANALYTICS
       SNOWFLAKE_TRANSFORMATION_DB: TRANSFORMATION
       SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB: OUTBOUND_INTEGRATIONS
@@ -22,7 +22,7 @@ jobs:
       - uses: actions/checkout@v3
       - uses: actions/setup-python@v4
         with:
-          python-version: '3.10'
+          python-version: 3.8
       - name: Install aws-cli
         id: install-aws-cli
         uses: unfor19/install-aws-cli-action@v1
@@ -60,9 +60,10 @@ jobs:
           pip3 -q install -r orchestration/python_lint/requirements.txt
           flake8 --config=orchestration/python_lint/.flake8  . && echo "Congrats, no lint issues were found!"
       - name: sql lint
+        env:
+          PYTHONPATH: ${{ github.workspace }}/orchestration
+          DBT_PROFILES_DIR: ${{ github.workspace }}/dbt
         run: |
-          export PYTHONPATH=./orchestration
-          export DBT_PROFILES_DIR=./dbt
           touch "${{ env.PRIVATE_KEY_PATH }}"
           chmod 777 "${{ env.PRIVATE_KEY_PATH }}"
           echo "${{ env.DATA_PROD_DOPPLER_SNOWFLAKE_DRONE_USER_PRIVATE_KEY }}" >> "${{ env.PRIVATE_KEY_PATH }}"
@@ -70,9 +71,10 @@ jobs:
           python3 orchestration/sql_lint/SQLFluff.py
           sh fluff.sh
       - name: dbt test
+        env:
+          PYTHONPATH: ${{ github.workspace }}/orchestration
+          DBT_PROFILES_DIR: ${{ github.workspace }}/dbt
         run: |
-          export PYTHONPATH=./orchestration
-          export DBT_PROFILES_DIR=./dbt
           touch "${{ env.PRIVATE_KEY_PATH }}"
           chmod 777 "${{ env.PRIVATE_KEY_PATH }}"
           echo "${{ env.DATA_PROD_DOPPLER_SNOWFLAKE_DRONE_USER_PRIVATE_KEY }}" >> "${{ env.PRIVATE_KEY_PATH }}"

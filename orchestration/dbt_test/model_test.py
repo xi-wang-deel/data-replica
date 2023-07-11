@@ -101,7 +101,7 @@ def prep_env() -> None:
     """Prep dbt env"""
     log.info("Prepping environment")
 
-    update_dbt_profile("dbt/profiles.yml", DB_PREFIX)
+    update_dbt_profile("./dbt/profiles.yml", DB_PREFIX)
     set_db_env_variables(DB_PREFIX)
 
     env_cmd = """
@@ -120,7 +120,7 @@ def snapshot_str(snapshots: list) -> str:
         return ""
 
     snapshots = set(snapshots)
-    manifest_path = "dbt/target/manifest.json"
+    manifest_path = "./dbt/target/manifest.json"
     with open(manifest_path) as json_file:
         manifest = json.load(json_file)
 
