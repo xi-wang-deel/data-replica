@@ -917,6 +917,17 @@ explore: fact_ndas {
   }
 }
 
+explore: nda_activity {
+  label: "NDA Activity"
+  view_label: "NDA Activity"
+  join: fact_contracts {
+    view_label: "Contracts"
+    type:  left_outer
+    relationship: many_to_one
+    sql_on: ${nda_activity.contract_id} = ${fact_contracts.contract_id} ;;
+  }
+}
+
 explore: fact_payment_transactions {
   label: "Direct Transactions"
 }

@@ -4,32 +4,37 @@
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'deel_extra',
-    tags = ['wework', 'hourly']
+    tags = ['hourly']
 ) }}
 
+with final as (
+    select
+        -- IDs
+        unique_key,
+        dpa_agreement_id,
+        contract_id,
+        organization_id,
 
-select
-    -- IDs
-    unique_key,
-    dpa_agreement_id,
-    contract_id,
-    organization_id,
+        -- Strings
+        status,
 
-    -- Strings
-    status,
-    -- Numerics
+        -- Numerics
 
-    -- Booleans
-    is_month_last_day_or_now,
+        -- Booleans
+        is_month_last_day_or_now,
 
-    -- Dates
-    date,
+        -- Dates
+        date,
 
-    -- Timestamps
-    created_at,
-    activated_at,
-    updated_at
+        -- Timestamps
+        created_at,
+        activated_at,
+        updated_at
 
-    -- Semi-structured data
+        -- Semi-structured data
 
-from {{ ref('int_dpa_agreement_activity') }}
+    from {{ ref('int_dpa_agreement_activity') }}
+)
+
+select *
+from final
