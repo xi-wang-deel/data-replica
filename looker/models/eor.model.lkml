@@ -124,16 +124,16 @@ explore: eor_contracts_base {
     sql_on: ${eor_contracts_base.eor_contract_id} = ${eor_contract_benefits.eor_contract_id} ;;
     relationship: many_to_one
   }
+  join: benefit_provider {
+    from: dim_benefit_providers
+    type: left_outer
+    sql_on: ${benefit_provider.benefit_provider_id} = ${eor_contract_benefits.client_selected_provider_id} ;;
+    relationship: many_to_one
+  }
   join: provider_plan {
     from: dim_provider_plans
     type: left_outer
     sql_on: ${eor_contract_benefits.client_selected_plan_id} = ${provider_plan.provider_plan_id} ;;
-    relationship: many_to_one
-  }
-  join: benefit_provider {
-    from: dim_benefit_providers
-    type: left_outer
-    sql_on: ${benefit_provider.benefit_provider_id} = ${provider_plan.benefit_provider_id} ;;
     relationship: many_to_one
   }
   join: benefit {
