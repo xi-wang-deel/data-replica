@@ -46,6 +46,10 @@ models:
         description: |
           {{ doc("deel_employment_payroll_settings__is_active") }}
 
+      - name: eor_expected_pay_date
+        description: |
+          {{ doc("deel_employment__dim_deel_employment_employments__eor_expected_pay_date") }}
+
       - name: starter_cycle_start_date
         description: |
           {{ doc("deel_employment__dim_deel_employment_employments__starter_cycle_start_date") }}

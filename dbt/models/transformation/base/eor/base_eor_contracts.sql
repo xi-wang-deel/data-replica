@@ -152,6 +152,22 @@ msa_details as (
         and ad.deleted_at is null
     qualify
         row_number() over(partition by cad.eor_contract_id order by ad.effective_date desc) = 1
+),
+
+expected_pay_date as (
+    select
+        e.id,
+        min(eve.end) as eor_expected_pay_date
+    from {{ source('deel_public', 'eors') }} as e
+        left join {{ source('deel_employment', 'payroll_settings') }} as ps
+            on ps.payroll_legal_entity_id = e.legalentityid
+            and ps.icp_id = e.icpid
+        left join {{ source('deel_employment', 'payroll_events') }} as eve
+            on eve.payroll_settings_id = ps.id
+            and eve.state in ('OPEN', 'LOCKED')
+            and eve.end > current_date()
+            and eve.type = 'REGULAR'
+    group by 1
 )
 
 select
@@ -199,6 +215,7 @@ select
         es.late_start_date
     ) as late_start_date,
     es.end_date,
+    epd.eor_expected_pay_date,
     es.end_date is not null as is_definite_contract,
     ec.exclusivity_end,
     ec.employment_country,
@@ -356,3 +373,5 @@ from
         on ecc.country_code = ec.employment_country
     left join msa_details msa
         on msa.eor_contract_id = ec.eor_contract_id
+    left join expected_pay_date epd
+        on epd.id = ec.eor_id

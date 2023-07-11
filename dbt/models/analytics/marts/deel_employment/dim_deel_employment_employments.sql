@@ -39,6 +39,7 @@ final as (
         employments.is_migrated_from_previous_payroll_provider,
 
         -- Dates
+        contracts.eor_expected_pay_date,
         employments.starter_cycle_start_date,
         employments.leaver_cycle_start_date,
         employments.first_cycle_generated_start_date,

@@ -28,6 +28,11 @@ Start date of employee's first payroll cycle at deel
 Start date of employee's last generated payroll cycle at deel, including one-off payments after termination
 {% enddocs %}
 
+{% docs deel_employment__dim_deel_employment_employments__eor_expected_pay_date %}
+Expected pay date for eor entity. We take the min() end date from raw here in case there are multiple records
+{% enddocs %}
+
+
 
 # fact_deel_employment_payroll_cycles
 

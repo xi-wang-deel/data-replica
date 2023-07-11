@@ -247,6 +247,7 @@ select
     cs.completed_at,
     cs.completion_date,
 
+    bec.eor_expected_pay_date,
     cs.effective_date,
     cs.client_signed_at,
     cs.contractor_signed_at,

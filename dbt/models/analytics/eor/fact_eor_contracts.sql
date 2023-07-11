@@ -452,6 +452,7 @@ select
     ec.late_start_date,
     coalesce(ec.late_start_date,ec.start_date) as actual_start_date,
     ec.end_date,
+    ec.eor_expected_pay_date,
     ec.exclusivity_end,
     ec.employment_country,
     coalesce(ec.supports_automatic_quote_generation, false) as supports_automatic_quote_generation,
