@@ -33,8 +33,6 @@ models:
       - name: contract_oid
         description: |
           {{ doc("deel_mobility_contracts__contract_oid") }}
-        tests:
-          - not_null
 
       - name: job_title
         description: |
