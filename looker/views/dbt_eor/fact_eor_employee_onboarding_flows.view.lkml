@@ -992,10 +992,10 @@ view: fact_eor_employee_onboarding_flows {
     group_label: "Dynamic timeframes"
     sql:
     CASE
-    WHEN {% parameter timeframe_picker %} = 'Date' THEN ${deel_countersigned_ea_timestamp_date}
-    WHEN {% parameter timeframe_picker %} = 'Week' THEN ${deel_countersigned_ea_timestamp_week}
-    WHEN {% parameter timeframe_picker %} = 'Month' THEN ${deel_countersigned_ea_timestamp_month}
-    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN ${deel_countersigned_ea_timestamp_quarter}
+    WHEN {% parameter timeframe_picker %} = 'Date' THEN to_char(${deel_countersigned_ea_timestamp_date})
+    WHEN {% parameter timeframe_picker %} = 'Week' THEN to_char(${deel_countersigned_ea_timestamp_week})
+    WHEN {% parameter timeframe_picker %} = 'Month' THEN to_char(${deel_countersigned_ea_timestamp_month})
+    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN to_char(${deel_countersigned_ea_timestamp_quarter})
     END ;;
   }
 
@@ -1004,10 +1004,10 @@ view: fact_eor_employee_onboarding_flows {
     group_label: "Dynamic timeframes"
     sql:
     CASE
-    WHEN {% parameter timeframe_picker %} = 'Date' THEN ${created_date}
-    WHEN {% parameter timeframe_picker %} = 'Week' THEN ${created_week}
-    WHEN {% parameter timeframe_picker %} = 'Month' THEN ${created_month}
-    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN ${created_quarter}
+    WHEN {% parameter timeframe_picker %} = 'Date' THEN to_char(${created_date})
+    WHEN {% parameter timeframe_picker %} = 'Week' THEN to_char(${created_week})
+    WHEN {% parameter timeframe_picker %} = 'Month' THEN to_char(${created_month})
+    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN to_char(${created_quarter})
     END ;;
   }
 
@@ -1016,10 +1016,10 @@ view: fact_eor_employee_onboarding_flows {
     group_label: "Dynamic timeframes"
     sql:
     CASE
-    WHEN {% parameter timeframe_picker %} = 'Date' THEN ${updated_date}
-    WHEN {% parameter timeframe_picker %} = 'Week' THEN ${updated_week}
-    WHEN {% parameter timeframe_picker %} = 'Month' THEN ${updated_month}
-    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN ${updated_quarter}
+    WHEN {% parameter timeframe_picker %} = 'Date' THEN to_char(${updated_date})
+    WHEN {% parameter timeframe_picker %} = 'Week' THEN to_char(${updated_week})
+    WHEN {% parameter timeframe_picker %} = 'Month' THEN to_char(${updated_month})
+    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN to_char(${updated_quarter})
     END ;;
   }
 

@@ -121,10 +121,10 @@ view: fact_eor_employee_onboarding_logs {
     group_label: "Dynamic timeframes"
     sql:
     CASE
-    WHEN {% parameter timeframe_picker %} = 'Date' THEN ${next_status_timestamp_date}
-    WHEN {% parameter timeframe_picker %} = 'Week' THEN ${next_status_timestamp_week}
-    WHEN {% parameter timeframe_picker %} = 'Month' THEN ${next_status_timestamp_month}
-    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN ${next_status_timestamp_quarter}
+    WHEN {% parameter timeframe_picker %} = 'Date' THEN to_char(${next_status_timestamp_date})
+    WHEN {% parameter timeframe_picker %} = 'Week' THEN to_char(${next_status_timestamp_week})
+    WHEN {% parameter timeframe_picker %} = 'Month' THEN to_char(${next_status_timestamp_month})
+    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN to_char(${next_status_timestamp_quarter})
     END ;;
   }
 
