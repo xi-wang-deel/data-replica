@@ -68,6 +68,7 @@ final as (
         c.company_name,
         via.status,
         via.note,
+        via.via_type,
         vsd.hours_in_waiting_assignment,
         vsd.hours_in_backlog,
         vsd.hours_in_waiting_fee_payment,

@@ -20,6 +20,7 @@ with final as (
         --strings
         status,
         note,
+        type as via_type,
 
         --numerics
 
