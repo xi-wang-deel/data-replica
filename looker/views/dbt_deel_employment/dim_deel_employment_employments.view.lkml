@@ -17,12 +17,15 @@ view: dim_deel_employment_employments {
     type: string
     sql: ${TABLE}."CONTRACT_STATUS" ;;
   }
-
   dimension: contract_type {
     type: string
     sql: ${TABLE}."CONTRACT_TYPE" ;;
   }
-
+  dimension_group: eor_expected_pay {
+    type: time
+    timeframes: [raw, time, date, week, month, quarter, year]
+    sql: CAST(${TABLE}."EOR_EXPECTED_PAY_DATE" AS TIMESTAMP_NTZ) ;;
+  }
   dimension: employment_id {
     type: string
     sql: ${TABLE}."EMPLOYMENT_ID" ;;
