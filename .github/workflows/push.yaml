@@ -3,22 +3,23 @@ on:
   push:
     branches:
       - master
-  workflow_call:
-    inputs:
-      runner-label:
-        description: 'Assign custom runner to this workflow'
-        required: false
-        type: string
-        default: 'global-general'
-
+permissions:
+  id-token: write
+  contents: read
 jobs:
   data:
-    runs-on: ['${{ inputs.runner-label }}']
+    runs-on: [ global-general ]
+    env:
+      GITHUB_PULL_REQUEST: ${{ github.event.number }}
+      SNOWFLAKE_DBT_USER_PRIVATE_KEY_PATH: ${{ github.workspace }}/airflow/dags/dbt/rsa_dbt_enc_key.p8
     defaults:
       run:
-        working-directory: ./app
+        working-directory: ${{ github.workspace }}
     steps:
       - uses: actions/checkout@v3
+      - uses: actions/setup-python@v4
+        with:
+          python-version: '3.7'
       - name: Install aws-cli
         id: install-aws-cli
         uses: unfor19/install-aws-cli-action@v1
@@ -45,97 +46,81 @@ jobs:
           cmd: |
             touch dbt/rsa_dbt_enc_key.p8
             chmod 777 dbt/rsa_dbt_enc_key.p8
-            echo "$SNOWFLAKE_DBT_USER_PRIVATE_KEY" >> dbt/rsa_dbt_enc_key.p8
-            yq eval ".snowflake.outputs.transformation.threads = 5" -i dbt/profiles.yml
-            yq eval ".snowflake.outputs.transformation.account = \"${{ env.DATA_PROD_DOPPLER_SNOWFLAKE_ACCOUNT }}\"" -i dbt/profiles.yml
-            yq eval ".snowflake.outputs.transformation.user = \"${{ env.DATA_PROD_DOPPLER_SNOWFLAKE_DBT_USER }}\"" -i dbt/profiles.yml
-            yq eval ".snowflake.outputs.transformation.private_key_passphrase = \"${{ env.DATA_PROD_DOPPLER_SNOWFLAKE_DBT_USER_PRIVATE_KEY_PASSPHRASE }}\"" -i dbt/profiles.yml
-            yq eval ".snowflake.outputs.transformation.private_key_path = \"${{ env.DATA_PROD_DOPPLER_SNOWFLAKE_DBT_USER_PRIVATE_KEY_PATH }}\"" -i dbt/profiles.yml
-            yq eval ".vars.raw_db = \"$RAW_DB\"" -i dbt/dbt_project.yml
+            echo "${{ env.DATA_PROD_DOPPLER_SNOWFLAKE_DBT_USER_PRIVATE_KEY }}" >> dbt/rsa_dbt_enc_key.p8
+            yq eval '.snowflake.outputs.transformation.threads = 5' -i dbt/profiles.yml
+            yq eval '.snowflake.outputs.transformation.account = "${{ env.DATA_PROD_DOPPLER_SNOWFLAKE_ACCOUNT }}"' -i dbt/profiles.yml
+            yq eval '.snowflake.outputs.transformation.user = "${{ env.DATA_PROD_DOPPLER_SNOWFLAKE_DBT_USER }}"' -i dbt/profiles.yml
+            yq eval '.snowflake.outputs.transformation.private_key_passphrase = "${{ env.DATA_PROD_DOPPLER_SNOWFLAKE_DBT_USER_PRIVATE_KEY_PASSPHRASE }}"' -i dbt/profiles.yml
+            yq eval '.snowflake.outputs.transformation.private_key_path = "${{ env.SNOWFLAKE_DBT_USER_PRIVATE_KEY_PATH }}"' -i dbt/profiles.yml
+            yq eval '.vars.raw_db = "${{ env.RAW_DB }}"' -i dbt/dbt_project.yml
             cp -a dbt/. airflow/dags/dbt/
             cp -a sql/. airflow/dags/sql/
-          env:
-            SNOWFLAKE_DBT_USER_PRIVATE_KEY_PATH: ./app/airflow/dags/dbt/rsa_dbt_enc_key.p8
-            RAW_DB: RAW
+        env:
+          RAW_DB: RAW
       - name: build dbt
-        uses: python:3.7.10-slim
-        with:
-          cmd: |
-            pip3 -q install -r orchestration/build_dbt/requirements.txt
-            dbt clean --project-dir airflow/dags/dbt --profiles-dir airflow/dags/dbt
-            dbt deps --project-dir airflow/dags/dbt --profiles-dir airflow/dags/dbt
-            dbt compile --project-dir airflow/dags/dbt --profiles-dir airflow/dags/dbt
-            dbt docs generate --project-dir airflow/dags/dbt --profiles-dir airflow/dags/dbt
-          env:
-            SNOWFLAKE_ANALYTICS_DB: ANALYTICS
-            SNOWFLAKE_TRANSFORMATION_DB: TRANSFORMATION
-            SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB: OUTBOUND_INTEGRATIONS
+        run: |
+          pip3 -q install -r orchestration/build_dbt/requirements.txt
+          dbt clean --project-dir airflow/dags/dbt --profiles-dir airflow/dags/dbt
+          dbt deps --project-dir airflow/dags/dbt --profiles-dir airflow/dags/dbt
+          dbt compile --project-dir airflow/dags/dbt --profiles-dir airflow/dags/dbt
+          dbt docs generate --project-dir airflow/dags/dbt --profiles-dir airflow/dags/dbt
+        env:
+          SNOWFLAKE_ANALYTICS_DB: ANALYTICS
+          SNOWFLAKE_TRANSFORMATION_DB: TRANSFORMATION
+          SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB: OUTBOUND_INTEGRATIONS
       - name: dbt seed
-        uses: python:3.7.10-slim
-        with:
-          cmd: |
-            export PYTHONPATH=./app/orchestration
-            export DBT_PROFILES_DIR=./app/dbt
-            pip3 install -r orchestration/dbt_seed/requirements.txt
-            python3 orchestration/dbt_seed/dbt_csv_seed.py
-          env:
-            PRIVATE_KEY_PATH: ./app/airflow/dags/dbt/rsa_dbt_enc_key.p8
-            GITHUB_AUTH_TOKEN: ${{ secrets.GH_PAT }}
+        run: |
+          export PYTHONPATH=./orchestration
+          export DBT_PROFILES_DIR=./dbt
+          pip3 install -r orchestration/dbt_seed/requirements.txt
+          python3 orchestration/dbt_seed/dbt_csv_seed.py
+        env:
+          PRIVATE_KEY_PATH: ./airflow/dags/dbt/rsa_dbt_enc_key.p8
+          GITHUB_AUTH_TOKEN: ${{ secrets.GH_PAT }}
       - name: set key path
         uses: mikefarah/yq@master
         with:
           cmd: |
-            yq eval ".snowflake.outputs.transformation.private_key_path = \"${{ env.DATA_PROD_DOPPLER_SNOWFLAKE_DBT_USER_PRIVATE_KEY_PATH }}\"" -i airflow/dags/dbt/profiles.yml
-            yq eval ".target-path = \"$DBT_TARGET\"" -i airflow/dags/dbt/dbt_project.yml
-          env:
-            DBT_TARGET: /tmp/dbt_target
+            yq eval '.snowflake.outputs.transformation.private_key_path = "${{ env.DATA_PROD_DOPPLER_SNOWFLAKE_DBT_USER_PRIVATE_KEY_PATH }}"' -i airflow/dags/dbt/profiles.yml
+            yq eval '.target-path = "${{ env.DBT_TARGET }}"' -i airflow/dags/dbt/dbt_project.yml
+        env:
+          DBT_TARGET: /tmp/dbt_target
       - name: run adhoc sql
-        uses: python:3.7.10-slim
-        with:
-          cmd: |
-            export PYTHONPATH=./app/orchestration
-            pip3 install -r orchestration/adhoc_sql/requirements.txt
-            python3 orchestration/adhoc_sql/run_sql.py adhoc
-          env:
-            PRIVATE_KEY_PATH: ./app/airflow/dags/dbt/rsa_dbt_enc_key.p8
-            GITHUB_AUTH_TOKEN: ${{ secrets.GH_PAT }}
-            AWS_REGION: eu-west-1
-            AWS_BUCKET: deel-data
-            AWS_BUCKET_KEY_PATH: archives/adhoc_sql
-            # check if missing secrets
+        run: |
+          export PYTHONPATH=./orchestration
+          pip3 install -r orchestration/adhoc_sql/requirements.txt
+          python3 orchestration/adhoc_sql/run_sql.py adhoc
+        env:
+          PRIVATE_KEY_PATH: ./airflow/dags/dbt/rsa_dbt_enc_key.p8
+          GITHUB_AUTH_TOKEN: ${{ secrets.GH_PAT }}
+          AWS_REGION: eu-west-1
+          AWS_BUCKET: deel-data
+          AWS_BUCKET_KEY_PATH: archives/adhoc_sql
       - name: sync dags
         run: |
-          aws s3 sync ./app/airflow/dags  s3://deel-data/airflow/dags --delete true
+          aws s3 sync airflow/dags s3://deel-data/airflow/dags --delete
       - name: sync requirements.txt
         run: |
-          aws s3 sync ./app/airflow/requirements.txt  s3://deel-data/airflow/requirements.txt
+          aws s3 sync airflow s3://deel-data/airflow --exclude "*" --include "requirements.txt"
       - name: zip plugins
-        uses: kramos/alpine-zip
-        with:
-          cmd: |
-            cd airflow/plugins
-            chmod -R 755 .
-            zip -r plugins.zip .
+        run: |
+          cd airflow/plugins
+          chmod -R 755 .
+          zip -r plugins.zip .
       - name: sync plugins.zip
         run: |
-          aws s3 sync ./app/airflow/plugins/plugins.zip  s3://deel-data/airflow/plugins.zip
+          aws s3 sync airflow/plugins s3://deel-data/airflow --exclude "*" --include "plugins.zip"
       - name: dbt clean
-        uses: python:3.7.10-slim
-        with:
-          cmd: |
-            export PYTHONPATH=./app/orchestration
-            touch "$PRIVATE_KEY_PATH"
-            chmod 777 "$PRIVATE_KEY_PATH"
-            echo ${{ env.DATA_PROD_DOPPLER_SNOWFLAKE_DRONE_USER_PRIVATE_KEY }} >> "$PRIVATE_KEY_PATH"
-            pip3 install -r orchestration/dbt_cd/clean_dbt_test/requirements.txt
-            python3 orchestration/dbt_cd/clean_dbt_test/drop_dbs.py
-          env:
-            PRIVATE_KEY_PATH: airflow/dags/dbt/rsa_key.p8
-            # SNOWFLAKE_ACCOUNT:
-            #   from_secret: SNOWFLAKE_ACCOUNT
-            # SNOWFLAKE_DRONE_USER:
-            #   from_secret: SNOWFLAKE_DRONE_USER
-            # SNOWFLAKE_DRONE_USER_PRIVATE_KEY_PASSPHRASE:
-            #   from_secret: SNOWFLAKE_DRONE_USER_PRIVATE_KEY_PASSPHRASE
-            # SNOWFLAKE_DRONE_USER_PRIVATE_KEY:
-            #   from_secret: SNOWFLAKE_DRONE_USER_PRIVATE_KEY
+        run: |
+          export PYTHONPATH=./orchestration
+          touch "${{ env.PRIVATE_KEY_PATH }}"
+          chmod 777 "${{ env.PRIVATE_KEY_PATH }}"
+          echo "${{ env.DATA_PROD_DOPPLER_SNOWFLAKE_DRONE_USER_PRIVATE_KEY }}" >> "${{ env.PRIVATE_KEY_PATH }}"
+          pip3 install -r orchestration/dbt_cd/clean_dbt_test/requirements.txt
+          python3 orchestration/dbt_cd/clean_dbt_test/drop_dbs.py
+        env:
+          PRIVATE_KEY_PATH: airflow/dags/dbt/rsa_key.p8
+      - name: cat config files
+        run: |
+          cat airflow/dags/dbt/profiles.yml
+          cat airflow/dags/dbt/dbt_project.yml
