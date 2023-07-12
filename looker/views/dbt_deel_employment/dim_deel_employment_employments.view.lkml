@@ -21,6 +21,9 @@ view: dim_deel_employment_employments {
     type: string
     sql: ${TABLE}."CONTRACT_TYPE" ;;
   }
+
+  #comment line for testing purpose -- looker support
+
   dimension_group: eor_expected_pay {
     type: time
     timeframes: [raw, time, date, week, month, quarter, year]
