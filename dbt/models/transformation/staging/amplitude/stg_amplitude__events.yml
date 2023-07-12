@@ -11,6 +11,10 @@ models:
         Event data from Amplitude, representing user actions on Deel's website
 
       columns:
+        - name: event_uuid
+          description: |
+            {{ doc("stg_amplitude_events__event_uuid") }}
+
         - name: amplitude_id
           description: |
             {{ doc("stg_amplitude_events__amplitude_id") }}
@@ -31,13 +35,25 @@ models:
           description: |
             {{ doc("stg_amplitude_events__user_id") }}
 
-        - name: account_id
-          description: |
-            {{ doc("stg_amplitude_events__account_id") }}
-
         - name: country
           description: |
             {{ doc("stg_amplitude_events__country") }}
+
+        - name: region
+          description: |
+            {{ doc("stg_amplitude_events__region") }}
+
+        - name: city
+          description: |
+            {{ doc("stg_amplitude_events__city") }}
+
+        - name: event_type
+          description: |
+            {{ doc("stg_amplitude_events__event_type") }}
+
+        - name: account_type
+          description: |
+            {{ doc("stg_amplitude_events__account_type") }}
 
         - name: utm_source
           description: |
@@ -59,6 +75,38 @@ models:
           description: |
             {{ doc("stg_amplitude_events__utm_term") }}
 
-        - name: event_time
+        - name: page_domain
           description: |
-            {{ doc("stg_amplitude_events__event_time") }}
+            {{ doc("stg_amplitude_events__page_domain") }}
+
+        - name: page_location
+          description: |
+            {{ doc("stg_amplitude_events__page_location") }}
+
+        - name: page_path
+          description: |
+            {{ doc("stg_amplitude_events__page_path") }}
+
+        - name: page_url
+          description: |
+            {{ doc("stg_amplitude_events__page_url") }}
+
+        - name: page_path
+          description: |
+            {{ doc("stg_amplitude_events__page_url") }}
+
+        - name: page_url
+          description: |
+            {{ doc("stg_amplitude_events__page_path") }}
+
+        - name: is_deel_internal
+          description: |
+            {{ doc("stg_amplitude_events__is_deel_internal") }}
+
+        - name: event_at
+          description: |
+            {{ doc("stg_amplitude_events__event_at") }}
+
+        - name: client_event_at
+          description: |
+            {{ doc("stg_amplitude_events__client_event_at") }}
