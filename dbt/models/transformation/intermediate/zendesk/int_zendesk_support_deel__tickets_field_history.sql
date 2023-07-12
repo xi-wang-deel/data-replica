@@ -104,8 +104,8 @@ select
         case
             when t.value = 'open' and previous_status in ('solved') and (ur.role = 'end-user' or t.user_id = -1) then 'end_user'
             when t.value = 'open' and previous_status in ('hold') and (ur.role = 'end-user' or t.user_id = -1) and tth.tag is null and tsh.tag is null then 'end_user'
-            when t.value = 'open' and previous_status in ('solved') and ur.role in ('agent', 'admin') and t.user_id not in ('384010408438', '384005931138') then 'agent'
-            when t.value = 'open' and previous_status in ('hold', 'solved') and t.user_id in ('384010408438', '384005931138') then 'jira'
+            when t.value = 'open' and previous_status in ('solved') and ur.role in ('agent', 'admin') and t.user_id not in ('384010408438', '384005931138', '4957301690897', '9663047298449') then 'agent'
+            when t.value = 'open' and previous_status in ('hold', 'solved') and t.user_id in ('384010408438', '384005931138', '4957301690897', '9663047298449') then 'jira'
             when t.value = 'open' and previous_status in ('hold') and t.user_id = -1 and tth.tag = 'long_hold_exit' then 'long_on_hold'
             when t.value = 'open' and previous_status in ('hold') and t.user_id = -1 and tsh.tag = 'short_hold_exit' then 'short_on_hold'
         end as reopened_by,
