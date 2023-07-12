@@ -1,3 +1,5 @@
+-- invoice_report_base.sql
+
 {{ config(
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
@@ -28,7 +30,7 @@ with base_invoice_report as (
     from {{ ref('fact_invoices') }} inv
         left join {{ ref('fact_invoices') }} parent_inv
             on parent_inv.invoice_id = inv.parent_invoice_id
-        join {{ active_snapshot('team_profile_snapshot') }} tp
+        join {{ ref('stg_deel_public__team_profiles') }} tp
             on tp.team_id = inv.team_id
         left join {{ ref('base_team') }} bt
             on bt.team_id = inv.team_id
