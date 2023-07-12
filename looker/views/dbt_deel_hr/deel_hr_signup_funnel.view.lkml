@@ -49,7 +49,7 @@ view: deel_hr_signup_funnel {
 
   dimension: ct_tfour_orgs_second_employee {
     type: number
-    sql: ${TABLE}."CT_TFOR_ORGS_SECOND_EMPLOYEE" ;;
+    sql: ${TABLE}."CT_TFOUR_ORGS_SECOND_EMPLOYEE" ;;
   }
 
   dimension_group: date {
