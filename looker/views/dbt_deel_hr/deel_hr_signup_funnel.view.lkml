@@ -7,7 +7,7 @@ view: deel_hr_signup_funnel {
     sql: ${TABLE}."CT_DEEL_HR_ENABLED_ORGS" ;;
   }
 
-  dimension: ct_tfour_deel_hr_enabled_orgs {
+  dimension: ct_deel_hr_enabled_tfour_orgs {
     type: number
     sql: ${TABLE}."CT_TFOUR_DEEL_HR_ENABLED_ORGS" ;;
   }
