@@ -1,7 +1,9 @@
+-- org_history
+
 {{ config(
-    materialized = "table",
-    schema = "machine_learning",
-    tags = ["ml"]
+    materialized = 'table',
+    schema = 'machine_learning',
+    tags = ['ml']
 ) }}
 
 with org_churn_date as (
@@ -245,7 +247,7 @@ contract_metrics as (
         org_monthly_analysis as oma
         left join {{ ref('dim_team') }} te
             on te.organization_id = oma.organization_id
-        left join {{ active_snapshot('contract_snapshot') }} c
+        left join {{ ref('stg_deel_public__contract') }} c
             on te.team_id = c.team_id
     where c.created_at < oma.analysed_month
     group by 1, 2
@@ -381,7 +383,7 @@ profile_metrics as (
             on tp.team_id = te.team_id
         left join {{ ref('dim_profile') }} p
             on tp.profile_id = p.profile_id
-        left join {{ active_snapshot('user_snapshot') }} u
+        left join {{ ref('stg_deel_public__users') }} u
             on p.user_id = u.user_id
     where p.created_at < oma.analysed_month
     group by 1, 2
