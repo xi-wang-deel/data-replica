@@ -4,4 +4,4 @@ sources:
   - name: machine_learning_deel
     database: transformation
     tables:
-      - name: temp_org_churn_prediction
+      - name: org_churn_prediction

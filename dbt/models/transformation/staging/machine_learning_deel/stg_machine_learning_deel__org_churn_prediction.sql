@@ -29,7 +29,7 @@ with final as (
 
         -- Semi-structured data
 
-    from {{ source('machine_learning_deel', 'temp_org_churn_prediction') }}
+    from {{ source('machine_learning_deel', 'org_churn_prediction') }}
 )
 
 select *
