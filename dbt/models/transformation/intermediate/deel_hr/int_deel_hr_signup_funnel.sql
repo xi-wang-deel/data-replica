@@ -35,26 +35,26 @@ demos_taken_place as (
     select
         con.organization_id,
         org.is_tfour_release,
-        date_trunc(day, created_at) as date
+        date_trunc(day, con.created_at) as date
     from {{ ref('fact_contracts') }} as con
     left join {{ ref('dim_organization') }} as org
         on con.organization_id = org.organization_id
     where
-        contract_type = 'hris_direct_employee'
-    qualify row_number() over (partition by con.organization_id order by created_at asc) = 1
+        con.contract_type = 'hris_direct_employee'
+    qualify row_number() over (partition by con.organization_id order by con.created_at asc) = 1
     ),
 
     orgs_second_employee_added_date as (
     select
         con.organization_id,
         org.is_tfour_release,
-        date_trunc(day, created_at) as date
+        date_trunc(day, con.created_at) as date
     from {{ ref('fact_contracts') }} as con
     left join {{ ref('dim_organization') }} as org
         on con.organization_id = org.organization_id
     where
-        contract_type = 'hris_direct_employee'
-    qualify row_number() over (partition by con.organization_id order by created_at asc) = 2
+        con.contract_type = 'hris_direct_employee'
+    qualify row_number() over (partition by con.organization_id order by con.created_at asc) = 2
     ),
 
     count_orgs_first_employee as (
