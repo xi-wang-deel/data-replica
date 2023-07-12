@@ -9,7 +9,7 @@ view: deel_hr_signup_funnel {
 
   dimension: ct_deel_hr_enabled_tfour_orgs {
     type: number
-    sql: ${TABLE}."CT_TFOUR_DEEL_HR_ENABLED_ORGS" ;;
+    sql: ${TABLE}."CT_DEEL_HR_ENABLED_TFOUR_ORGS" ;;
   }
 
   dimension: ct_demos_booked {
