@@ -40,13 +40,23 @@ tickets as (
     select
         date_trunc(day,t.created_at) as day,
         t.custom_employee_country,
-        count(t.ticket_id) as tickets
+        zd.last_chat_load_root_cause,
+        count(t.ticket_id) as tickets,
+        count_if(zd.last_chat_load_root_cause ilike ('%pension%')) as count_l1_pension_tickets,
+        count_if(zd.last_chat_load_root_cause ilike ('%pension%') and t.tags_escalated_from_support = 1) as count_l2_pension_tickets,
+        count_if(zd.last_chat_load_root_cause ilike ('%benefit%')
+            and zd.last_chat_load_root_cause not ilike ('%pension%')) as count_l1_health_tickets,
+        count_if(zd.last_chat_load_root_cause ilike ('%benefit%')
+            and zd.last_chat_load_root_cause not ilike ('%pension%') and t.tags_escalated_from_support = 1)
+        as count_l2_health_tickets
     from {{ ref('zendesk_support_deel__tickets') }} as t
         left join {{ ref('zd_chatloads_per_active') }} as zd
             on zd.ticket_id = t.ticket_id
-            and zd.last_chat_load_root_cause ilike ('%benefits%')
+            and zd.last_chat_load_root_cause ilike ('%benefits%') -- pension / health
             and t.custom_employee_country is not null
-    group by 1,2
+            and t.via_channel != 'side_conversation'
+            and zd.group_name in ('Support L1', 'Norah')
+    group by 1,2,3
 ),
 
 final as (
@@ -54,11 +64,16 @@ final as (
         date_trunc(month, c.date) as month,
         c.zendesk_employee_country,
         sum(t.tickets) as tickets,
+        sum(t.count_l1_pension_tickets) as count_l1_pension_tickets,
+        sum(t.count_l1_health_tickets) as count_l1_health_tickets,
+        sum(t.count_l2_pension_tickets) as count_l2_pension_tickets,
+        sum(t.count_l2_health_tickets) as count_l2_health_tickets,
         round(avg(c.count_active_eor_contracts_with_benefits) / 30,0) as avg_monthly_eor_contracts_w_benefits
     from counts as c
         left join tickets as t
             on c.date = t.day
             and c.zendesk_employee_country = t.custom_employee_country
+            and t.last_chat_load_root_cause is not null
     group by 1, 2
 )
 
@@ -66,8 +81,11 @@ select
     {{ dbt_utils.surrogate_key(['zendesk_employee_country','month']) }} as country_ticket_id,
     month,
     zendesk_employee_country,
-    tickets,
+    coalesce(tickets, 0) as total_tickets,
+    coalesce(count_l1_pension_tickets, 0) as count_l1_pension_tickets,
+    coalesce(count_l1_health_tickets, 0) as count_l1_health_tickets,
+    coalesce(count_l2_pension_tickets, 0) as count_l2_pension_tickets,
+    coalesce(count_l2_health_tickets, 0) as count_l2_health_tickets,
     avg_monthly_eor_contracts_w_benefits,
     round(nullifzero(tickets) / nullifzero(avg_monthly_eor_contracts_w_benefits), 2) as support_tickets_per_contract
 from final
-order by 2 desc, 3
