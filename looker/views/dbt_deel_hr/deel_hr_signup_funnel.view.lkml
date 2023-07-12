@@ -7,6 +7,11 @@ view: deel_hr_signup_funnel {
     sql: ${TABLE}."CT_DEEL_HR_ENABLED_ORGS" ;;
   }
 
+  dimension: ct_deel_hr_enabled_tfour_orgs {
+    type: number
+    sql: ${TABLE}."CT_DEEL_HR_ENABLED_TFOUR_ORGS" ;;
+  }
+
   dimension: ct_demos_booked {
     type: number
     sql: ${TABLE}."CT_DEMOS_BOOKED" ;;
@@ -22,6 +27,11 @@ view: deel_hr_signup_funnel {
     sql: ${TABLE}."CT_ORGS_FIRST_EMPLOYEE" ;;
   }
 
+  dimension: ct_tfour_orgs_first_employee {
+    type: number
+    sql: ${TABLE}."CT_TFOUR_ORGS_FIRST_EMPLOYEE" ;;
+  }
+
   dimension: ct_orgs_opportunities_lost {
     type: number
     sql: ${TABLE}."CT_ORGS_OPPORTUNITIES_LOST" ;;
@@ -35,6 +45,11 @@ view: deel_hr_signup_funnel {
   dimension: ct_orgs_second_employee {
     type: number
     sql: ${TABLE}."CT_ORGS_SECOND_EMPLOYEE" ;;
+  }
+
+  dimension: ct_tfour_orgs_second_employee {
+    type: number
+    sql: ${TABLE}."CT_TFOUR_ORGS_SECOND_EMPLOYEE" ;;
   }
 
   dimension_group: date {
@@ -72,9 +87,19 @@ view: deel_hr_signup_funnel {
     sql: ${ct_orgs_first_employee} ;;
   }
 
+  measure: sum_tfour_orgs_first_employee_added {
+    type: sum
+    sql: ${ct_tfour_orgs_first_employee} ;;
+  }
+
   measure: sum_orgs_second_employee_added {
     type: sum
     sql: ${ct_orgs_second_employee} ;;
+  }
+
+  measure: sum_tfour_orgs_second_employee_added {
+    type: sum
+    sql: ${ct_tfour_orgs_second_employee} ;;
   }
 
   measure: sum_orgs_opportunities_won {
@@ -90,5 +115,10 @@ view: deel_hr_signup_funnel {
   measure: sum_orgs_deel_hr_enabled {
     type: sum
     sql: ${ct_deel_hr_enabled_orgs} ;;
+  }
+
+  measure: sum_tfour_orgs_deel_hr_enabled {
+    type: sum
+    sql: ${ct_deel_hr_enabled_tfour_orgs} ;;
   }
 }
