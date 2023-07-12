@@ -33,28 +33,35 @@ demos_taken_place as (
 
     orgs_first_employee_added_date as (
     select
-        organization_id,
+        con.organization_id,
+        org.is_tfour_release,
         date_trunc(day, created_at) as date
-    from {{ ref('fact_contracts') }}
+    from {{ ref('fact_contracts') }} as con
+    left join {{ ref('dim_organization') }} as org
+        on con.organization_id = org.organization_id
     where
         contract_type = 'hris_direct_employee'
-    qualify row_number() over (partition by organization_id order by created_at asc) = 1
+    qualify row_number() over (partition by con.organization_id order by created_at asc) = 1
     ),
 
     orgs_second_employee_added_date as (
     select
-        organization_id,
+        con.organization_id,
+        org.is_tfour_release,
         date_trunc(day, created_at) as date
-    from {{ ref('fact_contracts') }}
+    from {{ ref('fact_contracts') }} as con
+    left join {{ ref('dim_organization') }} as org
+        on con.organization_id = org.organization_id
     where
         contract_type = 'hris_direct_employee'
-    qualify row_number() over (partition by organization_id order by created_at asc) = 2
+    qualify row_number() over (partition by con.organization_id order by created_at asc) = 2
     ),
 
     count_orgs_first_employee as (
     select
         date,
-        count(distinct organization_id) as ct_orgs_first_employee
+        count(distinct organization_id) as ct_orgs_first_employee,
+        count(distinct case when is_tfour_release then organization_id end) as ct_tfour_orgs_first_employee
     from orgs_first_employee_added_date
     group by 1
     ),
@@ -62,7 +69,8 @@ demos_taken_place as (
     count_orgs_second_employee as (
     select
         date,
-        count(distinct organization_id) as ct_orgs_second_employee
+        count(distinct organization_id) as ct_orgs_second_employee,
+        count(distinct case when is_tfour_release then organization_id end) as ct_tfour_orgs_second_employee
     from orgs_second_employee_added_date
     group by 1
     ),
@@ -96,7 +104,8 @@ demos_taken_place as (
     deel_hr_enabled_orgs as (
     select
         date_trunc(day,deel_hr_access_status_changed_at) as date,
-        count(distinct organization_id) as ct_deel_hr_enabled_orgs
+        count(distinct organization_id) as ct_deel_hr_enabled_orgs,
+        count(distinct case when is_tfour_release then organization_id end) as ct_deel_hr_enabled_tfour_orgs
     from {{ ref('dim_organization') }}
     where deel_hr_enabled = true
     group by 1
@@ -104,14 +113,17 @@ demos_taken_place as (
 
     merged_data as (
     select
-       dcb.date,
+       dcb.date as date,
        coalesce(dcb.ct_demos_booked,0) as ct_demos_booked,
        coalesce(dtp.ct_orgs_demos_taken_place,0) as ct_orgs_demos_taken_place,
        coalesce(co1.ct_orgs_first_employee,0) as ct_orgs_first_employee,
+       coalesce(co1.ct_tfour_orgs_first_employee,0) as ct_tfour_orgs_first_employee,
        coalesce(co2.ct_orgs_second_employee,0) as ct_orgs_second_employee,
+       coalesce(co2.ct_tfour_orgs_second_employee,0) as ct_tfour_orgs_second_employee,
        coalesce(clo.ct_orgs_opportunities_lost,0) as ct_orgs_opportunities_lost,
        coalesce(cwo.ct_orgs_opportunities_won,0) as ct_orgs_opportunities_won,
-       coalesce(dhr.ct_deel_hr_enabled_orgs,0) as ct_deel_hr_enabled_orgs
+       coalesce(dhr.ct_deel_hr_enabled_orgs,0) as ct_deel_hr_enabled_orgs,
+       coalesce(dhr.ct_deel_hr_enabled_tfour_orgs,0) as ct_deel_hr_enabled_tfour_orgs
 
     from demo_calls_booked dcb
     left join demos_taken_place dtp
