@@ -107,6 +107,7 @@ view: zendesk_support_deel__country_tickets {
     }
 
     set: drill_for_bens {
-      fields: [month_date, zendesk_employee_country, tickets, support_tickets_per_contract, avg_monthly_eor_contracts_w_benefits]
+      ##fields: [month_date, zendesk_employee_country, tickets, support_tickets_per_contract, avg_monthly_eor_contracts_w_benefits]
+      fields: [month_date, zendesk_employee_country, support_tickets_per_contract, avg_monthly_eor_contracts_w_benefits]
     }
   }
