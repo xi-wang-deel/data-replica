@@ -44,6 +44,11 @@ final as (
         t.type,
         t.state,
         t.payroll_type,
+        tsr.state as severance_state,
+        tsr.type as severance_type,
+        tsr.time_unit as severance_time_unit,
+        tsr.amount as severance_amount,
+        tsr.currency as severance_currency,
 
         -- Numerics
         t.confirmed_vacation_days_used,
@@ -75,7 +80,8 @@ final as (
             on prm.termination_details_id = t.termination_id
         left join total_processing_time as tpt
             on tpt.termination_details_id = t.termination_id
-
+        left join {{ ref('stg_deel_public__hris_termination_severance_requests') }} as tsr
+            on tsr.termination_details_id = t.termination_id
 )
 
 select *
