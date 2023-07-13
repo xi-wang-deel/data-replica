@@ -116,6 +116,31 @@ view: fact_eor_employee_onboarding_flows {
     sql: ${TABLE}."NUMBER_OF_EMPLOYEE_AGREEMENTS_SENT" ;;
   }
 
+  dimension: number_of_total_rejections {
+    type: number
+    sql: ${TABLE}."NUMBER_OF_TOTAL_REJECTIONS" ;;
+  }
+
+  dimension: number_of_additional_details_rejections {
+    type: number
+    sql: ${TABLE}."NUMBER_OF_ADDITIONAL_DETAILS_REJECTIONS" ;;
+  }
+
+  dimension: number_of_compliance_docs_rejections {
+    type: number
+    sql: ${TABLE}."NUMBER_OF_COMPLIANCE_DOCS_REJECTIONS" ;;
+  }
+
+  dimension: number_of_work_eligibility_rejections {
+    type: number
+    sql: ${TABLE}."NUMBER_OF_WORK_ELIGIBILITY_REJECTIONS" ;;
+  }
+
+  dimension: number_of_payroll_details_rejections {
+    type: number
+    sql: ${TABLE}."NUMBER_OF_PAYROLL_DETAILS_REJECTIONS" ;;
+  }
+
   dimension: has_more_than_one_employee_agreement_sent {
     type: yesno
     group_label: "Flags"
@@ -1108,7 +1133,7 @@ view: fact_eor_employee_onboarding_flows {
 
   # How much time onboarding waits on current status?
 
-    # Actionable by Deel
+  # Actionable by Deel
 
 
   measure: avg_hours_since_employee_provided_additional_info_last_attempt {
@@ -1408,7 +1433,7 @@ view: fact_eor_employee_onboarding_flows {
     link: {label: "Paused - EA signing - detailed list"  url: "{{ since_ea_signing_paused_details._link }}&sorts=eor_employee_onboarding_flows.duration_hours_since_ea_signing_paused+desc"}
   }
 
-    # Funnel Measures
+  # Funnel Measures
 
   measure: median_hours_additional_details_approved_to_ea_sent {
     group_label: "Funnel Duration"
@@ -1423,6 +1448,43 @@ view: fact_eor_employee_onboarding_flows {
     sql: ${hours_duration_addition_details_approved_to_ea_sent} ;;
     description: "Average time in hours from additional details approved to EA sent"
   }
+
+  # Rejections
+  measure: avg_number_of_total_rejections {
+    group_label: "Rejections stats"
+    type: average
+    sql: ${number_of_total_rejections} ;;
+    description: "Average number of rejections on additional details, payroll details, compliance docs and work eligibility details."
+  }
+
+  measure: avg_number_of_additional_details_rejections {
+    group_label: "Rejections stats"
+    type: average
+    sql: ${number_of_additional_details_rejections} ;;
+    description: "Average number of rejections of additional details."
+  }
+
+  measure: avg_number_of_compliance_docs_rejections {
+    group_label: "Rejections stats"
+    type: average
+    sql: ${number_of_compliance_docs_rejections} ;;
+    description: "Average number of rejections of compliance docs."
+  }
+
+  measure: avg_number_of_work_eligibility_rejections {
+    group_label: "Rejections stats"
+    type: average
+    sql: ${number_of_work_eligibility_rejections} ;;
+    description: "Average number of rejections of work eligibility details."
+  }
+
+  measure: avg_number_of_payroll_details_rejections {
+    group_label: "Rejections stats"
+    type: average
+    sql: ${number_of_payroll_details_rejections} ;;
+    description: "Average number of rejections of payroll details."
+  }
+
 
 
 ##########################################################
