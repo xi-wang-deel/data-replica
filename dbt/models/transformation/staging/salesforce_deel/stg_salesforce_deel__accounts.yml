@@ -14,15 +14,48 @@ models:
         - name: account_id
           description: |
             {{ doc("stg_salesforce_deel_accounts__account_id") }}
-        - name: account_name
-          description: |
-            {{ doc("stg_salesforce_deel_accounts__account_name") }}
-        - name: account_billing_country
-          description: |
-            {{ doc("stg_salesforce_deel_accounts__account_billing_country_name") }}
         - name: organization_id
           description: |
             {{ doc("stg_salesforce_deel_accounts__organization_id") }}
+        - name: account_owner_id
+          description: |
+            {{ doc("stg_salesforce_deel_accounts__account_owner_id") }}
+        - name: account_onboarding_manager_id
+          description: |
+            {{ doc("stg_salesforce_deel_accounts__account_onboarding_manager_id") }}
+        - name: account_alliance_manager_id
+          description: |
+            {{ doc("stg_salesforce_deel_accounts__account_alliance_manager_id") }}
+        - name: record_type_id
+          description: |
+            {{ doc("stg_salesforce_deel_accounts__record_type_id") }}
+        - name: account_name
+          description: |
+            {{ doc("stg_salesforce_deel_accounts__account_name") }}
+        - name: account_website
+          description: |
+            {{ doc("stg_salesforce_deel_accounts__account_website") }}
+        - name: account_billing_country_name
+          description: |
+            {{ doc("stg_salesforce_deel_accounts__account_billing_country_name") }}
+        - name: partner_type
+          description: |
+            {{ doc("stg_salesforce_deel_accounts__partner_type") }}
+        - name: partner_priority
+          description: |
+            {{ doc("stg_salesforce_deel_accounts__partner_priority") }}
+        - name: account_company_size
+          description: |
+            {{ doc("stg_salesforce_deel_accounts__account_company_size") }}
+        - name: account_industry
+          description: |
+            {{ doc("stg_salesforce_deel_accounts__account_industry") }}
+        - name: account_initial_mrr
+          description: |
+            {{ doc("stg_salesforce_deel_accounts__account_initial_mrr") }}
+        - name: is_reseller
+          description: |
+            {{ doc("stg_salesforce_deel_accounts__is_reseller") }}
         - name: created_at
           description: |
             {{ doc("stg_salesforce_deel_accounts__created_at") }}
