@@ -24,6 +24,7 @@ select
     billing_country_code,
     has_early_invoice_processing,
     integrations,
+    first_integration_date,
     source,
     company_segment,
     sf_account_owner_id,

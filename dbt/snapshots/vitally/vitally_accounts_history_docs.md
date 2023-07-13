@@ -46,6 +46,12 @@ True/False flag representing if an organization has early invoice processing is 
 A list aggregation for distinct combinations of integrations and their related status.
 {% enddocs %}
 
+{% docs vitally_accounts_history__first_integration_date %}
+The minimum activated_at for any integration per organisation. Activated_at uses the updated_at when an integration status is "ready".
+
+Note, historical data started collection on Nov 21st 2022.
+{% enddocs %}
+
 {% docs vitally_accounts_history__source %}
 Lead source from which we acquired this organization (coming from salesforce accounts object).
 * Example:
