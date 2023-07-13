@@ -44,6 +44,7 @@ final as (
         t.type,
         t.state,
         t.payroll_type,
+        htr.termination_reason,
         tsr.state as severance_state,
         tsr.type as severance_type,
         tsr.time_unit as severance_time_unit,
@@ -82,6 +83,8 @@ final as (
             on tpt.termination_details_id = t.termination_id
         left join {{ ref('stg_deel_public__hris_termination_severance_requests') }} as tsr
             on tsr.termination_details_id = t.termination_id
+        left join {{ ref('stg_deel_public__hris_termination_reasons') }} as htr
+            on htr.termination_reason_id = t.termination_reason_id
 )
 
 select *
