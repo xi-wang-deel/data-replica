@@ -11,7 +11,7 @@ select
     ir.id_row,
 
     -- Strings
-    ir.issue as issue_,
+    ir.issue_,
     ir.description,
     ir.current_shift_manager,
     ir.priority,
@@ -36,4 +36,4 @@ select
 
 
 from
-     {{ ref('stg_gsheet_deel__issue_reporting') }} as ir
+     {{ ref('stg_zendesk_support_deel__issue_reporting') }} as ir

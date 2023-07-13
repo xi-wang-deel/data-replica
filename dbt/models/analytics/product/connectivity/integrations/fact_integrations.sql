@@ -21,6 +21,7 @@ final as (
         -- Strings
         type,
         status,
+        sync_status,
         category,
 
         -- Numerics
@@ -32,6 +33,10 @@ final as (
             true,
             false
         ) as is_activated_same_month,
+        is_enabled_notification_plugin,
+        is_adjustment_pending_for_approval_enabled,
+        is_contract_amendment_ready_to_sign_enabled,
+        is_adjustment_contract_ready_to_sign_enabled,
 
         -- Dates
         -- Timestamps

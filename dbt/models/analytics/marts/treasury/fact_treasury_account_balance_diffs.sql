@@ -88,7 +88,10 @@ final as (
         t.total_outgoing_is_reconciled,
         coalesce(t.total_is_reconciled,0) as total_is_reconciled,
         coalesce(t.trs_lc,0) as net_amount,
-        (coalesce(total_transactions,0) - coalesce(close_open_diff,0)) as balance_diff,
+        case
+            when close_open_diff is null then NULL
+            else (coalesce(close_open_diff,0) - coalesce(net_amount,0))
+        end as balance_diff,
         ftd.transactions_sum as tms_transactions_sum,
         ftd.balance_diff as tms_balance_diff,
         -- Booleans

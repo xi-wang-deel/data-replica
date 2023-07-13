@@ -1,3 +1,5 @@
+-- sorted_subscription_item.sql
+
 {{
   config(
     materialized = 'table',
@@ -31,4 +33,4 @@ select
     -- Semi-structured data
     si.metadata
 
-from {{ ref('int_stripe_sorted_subscription_item') }} as si
+from {{ ref('stg_stripe_sorted__subscription_item') }} as si

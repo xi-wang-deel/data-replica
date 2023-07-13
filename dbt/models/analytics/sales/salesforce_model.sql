@@ -38,9 +38,9 @@ pricebook_partnership_manager as (
     select
         partner_ref_code,
         partnership_manager,
-        partner_priority
+        partner_priority,
+        account_record_type
     from {{ ref('dim_partnerships_manager') }}
-    where account_type = 'Partner'
 qualify row_number() over(partition by partner_ref_code order by partner_ref_code) = 1
 ),
 
@@ -181,7 +181,8 @@ select
     oli.has_mobility_product,
     -- OPPORTUNITY TEAM MEMBER SECTION
     coalesce(otm.team_member_name, ppm.partnership_manager) as opportunity_partnership_manager,
-    pm.true_partner_manager,
+    coalesce(otm.team_member_name, pricebook.partnership_manager) as true_partner_manager,
+    o.op_created_by_user_name,
     -- ACCOUNTS SECTION
     a.account_id,
     a.deel_organization_id,
@@ -232,5 +233,9 @@ from
         on o.opportunity_id = oli.opportunity_id
     left join pricebook_partnership_manager as ppm
         on ppm.partner_ref_code = a.partner_ref_code
+            and ppm.account_record_type = 'Partner/Alliance'
     left join {{ ref('dim_partnerships_manager') }} as pm
         on pm.account_id = a.account_id
+    left join pricebook_partnership_manager as pricebook
+        on lower(coalesce(l.partner_ref_code, o.partner_ref_code, a.partner_ref_code)) = pricebook.partner_ref_code
+            and pricebook.partner_ref_code is not null

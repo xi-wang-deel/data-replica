@@ -413,6 +413,9 @@ models:
       - name: end_date
         description: "End date of a contract derived from the last active SOW."
 
+      - name: eor_expected_pay_date
+        description: "expected pay date for eor entity"
+
       - name: exclusivity_end
         description: "Timestamp for exclusivity period end - after this date the full management fee will be charged."
 
@@ -1410,6 +1413,12 @@ models:
 
       - name: annual_variable_compensation
         description: "Annual variable compensation in local currency from compensation details section."
+
+      - name: is_legal_amendment
+        description: "Flag (T/F) indicating if column amended_items_for_legal_review is is not null, then we can assume this is a legal amendment."
+
+      - name: amended_items_for_legal_review
+        description: "Column indicating what fields have been modified in legal amendment."
 
   - name: fact_eor_employee_onboarding_flows
     description: |

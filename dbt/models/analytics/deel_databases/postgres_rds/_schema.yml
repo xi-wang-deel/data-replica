@@ -418,6 +418,9 @@ models:
       - name: completion_date
         description: "Date of (estimated) contract completion"
 
+      - name: eor_expected_pay_date
+        description: "expected pay date for eor entity"
+
       - name: effective_date
         description: "Date when contract becomes effective (start date)"
 
@@ -1222,6 +1225,9 @@ models:
 
       - name: is_offboarding_fee_waived
         description: "True/False - organization has offboarding fee waived."
+
+      - name: is_tfour_release
+        description: "Is the organization part of the tier 4 release from the growth team."
 
   - name: dim_profile
     description: |

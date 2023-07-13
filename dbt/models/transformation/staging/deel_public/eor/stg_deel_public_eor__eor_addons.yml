@@ -1,0 +1,96 @@
+version: 2
+
+models:
+  - name: stg_deel_public_eor__eor_addons
+    description: |
+      Data Owner: Maciej Szturo, Data EOR Analytics Team
+
+      Slack Channel ID: C05C6K760TA
+
+      DEV Owner: EOR Team
+
+      Staging file containing data from the raw table public.eor_addons.
+
+    columns:
+      - name: addon_id
+        description: |
+          {{ doc("deel_public_eor__eor_addons_addon_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: eor_team_id
+        description: |
+          {{ doc("deel_public_eor__eor_addons_eor_team_id") }}
+
+      - name: client_team_id
+        description: |
+          {{ doc("deel_public_eor__eor_addons_client_team_id") }}
+
+      - name: signed_for_eor_contract_id
+        description: |
+          {{ doc("deel_public_eor__eor_addons_signed_for_eor_contract_id") }}
+
+      - name: client_id
+        description: |
+          {{ doc("deel_public_eor__eor_addons_client_id") }}
+
+      - name: employee_id
+        description: |
+          {{ doc("deel_public_eor__eor_addons_employee_id") }}
+
+      - name: country
+        description: |
+          {{ doc("deel_public_eor__eor_addons_country") }}
+
+      - name: original_msa_contract_oid
+        description: |
+          {{ doc("deel_public_eor__eor_addons_original_msa_contract_oid") }}
+
+      - name: addon_type
+        description: |
+          {{ doc("deel_public_eor__eor_addons_addon_type") }}
+
+      - name: attachment
+        description: |
+          {{ doc("deel_public_eor__eor_addons_attachment") }}
+
+      - name: template_name
+        description: |
+          {{ doc("deel_public_eor__eor_addons_template_name") }}
+
+      - name: annex_number
+        description: |
+          {{ doc("deel_public_eor__eor_addons_annex_number") }}
+
+      - name: is_deel
+        description: |
+          {{ doc("deel_public_eor__eor_addons_is_deel") }}
+
+      - name: deel_signed_at
+        description: |
+          {{ doc("deel_public_eor__eor_addons_deel_signed_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_public_eor__eor_addons_created_at") }}
+
+      - name: deleted_at
+        description: |
+          {{ doc("deel_public_eor__eor_addons_deleted_at") }}
+
+      - name: fully_signed_at
+        description: |
+          {{ doc("deel_public_eor__eor_addons_fully_signed_at") }}
+
+      - name: effective_date
+        description: |
+          {{ doc("deel_public_eor__eor_addons_effective_date") }}
+
+      - name: client_signed_at
+        description: |
+          {{ doc("deel_public_eor__eor_addons_client_signed_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_public_eor__eor_addons_updated_at") }}

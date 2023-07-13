@@ -1,4 +1,4 @@
-view: agg_eor_active_contracts {
+  view: agg_eor_active_contracts {
   sql_table_name: "DBT_EOR"."AGG_EOR_ACTIVE_CONTRACTS"
     ;;
 

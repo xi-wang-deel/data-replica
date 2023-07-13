@@ -5,7 +5,9 @@ models:
     - name: stg_salesforce_deel__opportunity_contact_roles
 
       description: |
-        Data Owner: Petter Premberg
+        Data Owner: Petter Premberg, Revenue & Growth
+        
+        Slack Channel ID: C05B2CB4THD
         
         Table to tie contacts to opportunities, where there's more than one
 

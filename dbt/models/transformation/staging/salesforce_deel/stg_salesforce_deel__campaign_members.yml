@@ -4,7 +4,9 @@ models:
 
     - name: stg_salesforce_deel__campaign_members
       description:  |
-        Data Owner: Petter Premberg
+        Data Owner: Petter Premberg, Revenue & Growth
+        
+        Slack Channel ID: C05B2CB4THD
         
         Campaign Members from Salesforce. A prospect (lead/contact) becomes a member of a campaign when they are 
         influenced by it; this can be either by interacting with an ad on an external page or fill out a form on 

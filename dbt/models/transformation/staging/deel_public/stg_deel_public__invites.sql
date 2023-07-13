@@ -1,3 +1,5 @@
+-- stg_deel_public__invites.sql
+
 {{
   config(
     materialized = 'view',
@@ -6,27 +8,32 @@
   )
 }}
 
-select
-    -- IDs
-    id as invite_id,
-    inviterid as inviter_id,
-    inviteeid as invitee_id,
-    workstatementid as work_statement_id,
+with final as (
+    select
+        -- IDs
+        id as invite_id,
+        inviterid as inviter_id,
+        inviteeid as invitee_id,
+        workstatementid as work_statement_id,
 
-    -- Strings
-    message,
+        -- Strings
+        message,
 
-    -- Numerics
+        -- Numerics
 
-    -- Booleans
+        -- Booleans
 
-    -- Dates
+        -- Dates
 
-    -- Timestamps
-    createdat as created_at,
-    updatedat as updated_at
+        -- Timestamps
+        createdat as created_at,
+        updatedat as updated_at
 
-    -- Semi-structured data
+        -- Semi-structured data
 
-from {{ current_snapshot('deel_public__invites_snapshot') }}
+    from {{ source('deel_public', 'invites') }}
+    where _fivetran_deleted = false
+)
 
+select *
+from final

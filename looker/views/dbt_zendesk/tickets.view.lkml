@@ -948,9 +948,19 @@ view: tickets{
     sql: ${TABLE}.second_group_ever ;;
   }
 
-    dimension: last_group_ever {
+  dimension: last_group_ever {
     type: string
     sql: ${TABLE}.last_group_ever ;;
+  }
+
+  dimension: escalated_ticket_last_group_ever {
+    type: string
+    sql: ${TABLE}.escalated_ticket_last_group_ever ;;
+  }
+
+  dimension: last_group_ever_incl_escalated_ticket {
+    type: string
+    sql: ${TABLE}.last_group_ever_incl_escalated_ticket ;;
   }
 
   dimension: form_name {
@@ -1982,6 +1992,19 @@ view: tickets{
     sql: ${id};;
     drill_fields: [ticket_detail*]
     description: "Count tickets with tag 'l2_misescalated'"
+  }
+
+  measure: count_tickets_with_tag_frt_is_breached{
+    group_label: "CX measures"
+    label: "Count FRT Breached - SoP v2"
+    type: count_distinct
+    filters: {
+      field: has_tags_frt_is_breached
+      value: "Yes"
+    }
+    sql: ${id};;
+    drill_fields: [ticket_detail*]
+    description: "Count tickets with tag 'frt_is_breached'"
   }
 
   measure: count_cx_escalated_to_fincrime {
@@ -3540,12 +3563,25 @@ view: tickets{
     type: string
     sql:
     CASE
-    WHEN {% parameter timeframe_picker %} = 'Date' THEN ${created_date}
-    WHEN {% parameter timeframe_picker %} = 'Week' THEN ${created_week}
-    WHEN {% parameter timeframe_picker %} = 'Month' THEN ${created_month}
-    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN ${created_quarter}
+    WHEN {% parameter timeframe_picker %} = 'Date' THEN to_char(${created_date})
+    WHEN {% parameter timeframe_picker %} = 'Week' THEN to_char(${created_week})
+    WHEN {% parameter timeframe_picker %} = 'Month' THEN to_char(${created_month})
+    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN to_char(${created_quarter})
     END ;;
     description: "Dynamic timeframe allowing date agregation in filters - created_at."
+  }
+
+  dimension: dynamic_timeframe_ticket_solved {
+    group_label: "CX dimensions"
+    type: string
+    sql:
+    CASE
+    WHEN {% parameter timeframe_picker %} = 'Date' THEN to_char(${solved_date})
+    WHEN {% parameter timeframe_picker %} = 'Week' THEN to_char(${solved_week})
+    WHEN {% parameter timeframe_picker %} = 'Month' THEN to_char(${solved_month})
+    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN to_char(${solved_quarter})
+    END ;;
+    description: "Dynamic timeframe allowing date agregation in filters - solved_at."
   }
 
 
@@ -3554,10 +3590,10 @@ view: tickets{
     type: string
     sql:
     CASE
-    WHEN {% parameter timeframe_picker %} = 'Date' THEN ${created_date}
-    WHEN {% parameter timeframe_picker %} = 'Week' THEN ${created_week}
-    WHEN {% parameter timeframe_picker %} = 'Month' THEN ${created_month}
-    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN ${created_quarter}
+    WHEN {% parameter timeframe_picker %} = 'Date' THEN to_char(${created_date})
+    WHEN {% parameter timeframe_picker %} = 'Week' THEN to_char(${created_week})
+    WHEN {% parameter timeframe_picker %} = 'Month' THEN to_char(${created_month})
+    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN to_char(${created_quarter})
     END ;;
     description: "Dynamic timeframe allowing date agregation in filters - created_at."
   }
@@ -3567,10 +3603,10 @@ view: tickets{
     type: string
     sql:
     CASE
-    WHEN {% parameter timeframe_picker %} = 'Date' THEN ${updated_date}
-    WHEN {% parameter timeframe_picker %} = 'Week' THEN ${updated_week}
-    WHEN {% parameter timeframe_picker %} = 'Month' THEN ${updated_month}
-    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN ${updated_quarter}
+    WHEN {% parameter timeframe_picker %} = 'Date' THEN to_char(${updated_date})
+    WHEN {% parameter timeframe_picker %} = 'Week' THEN to_char(${updated_week})
+    WHEN {% parameter timeframe_picker %} = 'Month' THEN to_char(${updated_month})
+    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN to_char(${updated_quarter})
     END ;;
     description: "Dynamic timeframe allowing date agregation in filters - updated date."
   }
@@ -3580,10 +3616,10 @@ view: tickets{
     type: string
     sql:
     CASE
-    WHEN {% parameter timeframe_picker %} = 'Date' THEN ${ex_resolution_date}
-    WHEN {% parameter timeframe_picker %} = 'Week' THEN ${ex_resolution_week}
-    WHEN {% parameter timeframe_picker %} = 'Month' THEN ${ex_resolution_month}
-    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN ${ex_resolution_quarter}
+    WHEN {% parameter timeframe_picker %} = 'Date' THEN to_char(${ex_resolution_date})
+    WHEN {% parameter timeframe_picker %} = 'Week' THEN to_char(${ex_resolution_week})
+    WHEN {% parameter timeframe_picker %} = 'Month' THEN to_char(${ex_resolution_month})
+    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN to_char(${ex_resolution_quarter})
     END ;;
     description: "Dynamic timeframe allowing date agregation in filters - resolution date."
   }
@@ -3968,6 +4004,14 @@ view: tickets{
     type: yesno
     sql: ${TABLE}.tags_l2_confirmed = 1;;
     description: "Tickets with a tag of l2_confirmed."
+  }
+
+  dimension: has_tags_frt_is_breached{
+    group_label: "CX dimensions"
+    label: "Is FRT Breached - SoP v2"
+    type: yesno
+    sql: ${TABLE}.tags_frt_is_breached = 1;;
+    description: "Tickets with tag frt_is_breached."
   }
 
   dimension: ih_reason_coaching_opportunity{
@@ -5982,6 +6026,20 @@ view: tickets{
   set: sla_next_reply_detail {
     fields: [ticket_link , created_date, status, via_channel, requester.name, count_responses_next_reply_sla, count_responses_next_reply_sla_breached, pct_next_reply_sla_responses_breached ]
   }
+
+
+  set: tickets_view_pure_set {
+    fields: [created_date, custom_root_cause_support, custom_root_cause_employee_experience, core_ops_program, ticket_escalated_from, escalated_side_ticket_id, is_resolution_sla_breached, is_requester_wait_time_sla_breached, is_first_reply_sla_breached,
+            is_resolution_or_frt_breached, is_next_reply_sla_breached, average_minutes_first_reply_time, average_minutes_next_reply_time, resolution_time_breached_at_raw, requester_wait_time_breached_at_raw, root_cause_team, domain, domain_product_team, custom_employee_country, standardised_custom_employee_country, days_since_updated,
+            group_id, last_updated_raw, organization_id, priority_raw, priority_rank, recipient, status, subject, submitter_name, ticket_form_id, ticket_link, type, updated_raw, via_channel, via_channel_category, first_group_ever, second_group_ever, last_group_ever, form_name, request_type,
+            last_agent_comment_created_at_raw, last_requestor_comment_created_at_raw, hours_since_last_agent_comment, last_employee_experience_comment_created_at_raw, last_payroll_comment_created_at_raw, last_customer_support_comment_created_at_raw, last_ex_or_payroll_comment_created_at_raw, number_of_comments, number_of_ex_comments, times_reopened, times_l2_escalated,
+             is_hold, is_pending, is_new, is_open, is_closed , is_deleted, deel_advance_decision, poa_decision, eor_quote_decision, is_deel_advance_approved, is_poa_approved, is_eor_quote_approved, is_isaac, is_layla, is_platform, pod_name, is_long_hold_exit, is_fastlane_approved, is_fastlane_declined, is_sent_to_fastlane, product_area, has_tag_client_churn_risk, has_tag_csm_to_call_client_or_request_to_call_client, has_tag_upset_client, has_tag_reviews_no_response_from_user, has_tag_dsat_no_involvement, has_tag_admin_reduced_trust, has_tag_dsat_remediation, has_tag_country_l2_escalated, has_poa_tag, has_advance_tag, has_eor_quote_tag, has_eor_amendment_tag, has_eor_quote_or_amendment_tag, has_tags_to_exclude_for_cx, first_escalated_raw, is_jira_active, custom_issue_type, manual_kyc_root_cause, country, escalator_name, escalator_team_lead, escalator_pod, what_is_your_request_or_inquiry_related_to_, why_did_the_user_reach_out, zd_profile_type, admin_tag, tags, agent_who_first_solved, first_ever_assignee_name, first_assignee_support_team_lead, first_assignee_pod_affiliation,
+             first_assignee_age, count_incorrectly_escalated, has_tags_user_non_responsive, has_tags_escalated_from_support, has_tags_deescalated_to_support, has_tags_l2_misescalated, has_tags_l2_confirmed, has_tags_frt_is_breached, incorrect_level_raise_reason, was_incorrectly_escalated, has_incorrect_level_raise_reason,
+             count, count_percent, count_and_percentage_hovering, count_distinct_tickets, is_escalated_by_cx
+
+            ]
+  }
+
 
   # Customize: Configure your ticket priority settings
   dimension: priority{

@@ -1,8 +1,10 @@
+-- fact_screenings.sql
+
 {{ config(
-    materialized = "table",
+    materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = "postgres_rds",
-    tags = ["hourly", "transform"]
+    schema = 'postgres_rds',
+    tags = ['hourly', 'transform']
 ) }}
 
 select
@@ -27,4 +29,4 @@ select
         else to_char(screening_at, 'yyyy-mm-dd')
     end as screening_date_category --Column for back-office cleanliness dashboard
 from 
-    {{ active_snapshot('screenings_snapshot') }}
+    {{ ref('stg_deel_public__screenings') }}

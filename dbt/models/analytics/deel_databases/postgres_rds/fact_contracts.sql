@@ -1,8 +1,10 @@
+-- fact_contracts
+
 {{ config(
-    materialized = "table",
+    materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = "postgres_rds",
-    tags = ["postgres_rds_dimensions", "hourly", "transform"]
+    schema = 'postgres_rds',
+    tags = ['hourly', 'postgres_rds_dimensions', 'transform']
 ) }}
 
 with contracts_with_last_info as (
@@ -71,8 +73,8 @@ payment_cycle_status as (
         contract_id,
         due_at as next_payment_due_at,
         status as payment_cycle_status
-    from {{ active_snapshot('payment_cycle_snapshot') }}
-    qualify row_number() over (partition by contract_id order by created_at desc, start_at desc, dbt_valid_from desc, dbt_updated_at desc) = 1
+    from {{ ref('stg_deel_public__payment_cycle') }}
+    qualify row_number() over (partition by contract_id order by created_at desc, start_at desc) = 1
 ),
 
 last_status_change as (
@@ -97,8 +99,8 @@ tags as (
     select
         et.contract_id,
         array_agg(t.name) as current_tags
-    from {{ active_snapshot('entity_tags_snapshot') }} et
-    left join {{ active_snapshot('tags_snapshot') }} t on et.tag_id = t.id
+    from {{ ref('stg_deel_public__entity_tags') }} et
+    left join {{ ref('stg_deel_public__tags') }} t on et.tag_id = t.id
     where et.contract_id is not null
     group by 1
 ),
@@ -149,7 +151,7 @@ premium_contracts as (
     select distinct contract_id
 
     -- taking from Guarantees rather than guarantees_snapshot rather than deel_premium because otherwise it creates a circular logic and it does not compile
-    from {{ active_snapshot('guarantees_snapshot') }}
+    from {{ ref('stg_deel_public__guarantees') }}
 
     -- filters indicating Premium contracts
     where eligible = 'TRUE' and assessment = 'APPROVED' and plan is not null
@@ -245,6 +247,7 @@ select
     cs.completed_at,
     cs.completion_date,
 
+    bec.eor_expected_pay_date,
     cs.effective_date,
     cs.client_signed_at,
     cs.contractor_signed_at,
@@ -328,6 +331,7 @@ select
         when ws.scale = 'semimonthly' then 2
         when ws.scale = 'monthly' then 1
     end as month_scaling,
+    ws.cycle_scale as payment_cycle_scale,
     case
         when (ws.rate / fxcs.fx_rate) * month_scaling * 12 < ((smn.d1 / fxsmn.fx_rate) / fxsmn.fx_rate) then 0
         when (ws.rate / fxcs.fx_rate) * month_scaling * 12 <= (smn.d1 / fxsmn.fx_rate) + (((smn.d9 / fxsmn.fx_rate) - (smn.d1 / fxsmn.fx_rate)) / 10) then 1
@@ -367,7 +371,7 @@ from
         on cs.contract_id = i.contract_id
     left join payment_cycle_status as pc
         on cs.contract_id = pc.contract_id
-    left join {{ active_snapshot('seniority_snapshot') }} as ss
+    left join {{ ref('stg_deel_public__seniority') }} as ss
         on cs.seniority_id = ss.seniority_id
     left join update_of_contractor_signed_date uocsd
         on uocsd.contract_id = cs.contract_id
@@ -408,10 +412,8 @@ from
         on lsc.contract_id = cs.contract_id
     left join {{ ref('stg_deel_public__shield_contracts') }} scs
         on scs.contract_id = cs.contract_id
-    left join {{ active_snapshot('shield_agreement_contract_connections_snapshot') }} sacc
-        on sacc.contract_id = cs.contract_id
-    left join {{ active_snapshot('shield_agreement_snapshot') }} sas
-        on sas.shield_agreement_id = sacc.shield_agreement_datum_id
+    left join {{ ref('stg_deel_public__shield_agreements') }} sas
+        on sas.shield_agreement_id = scs.shield_agreement_datum_id
     left join start_date_buffer sdb
         on sdb.country_code = cs.country
         and cs.contract_type in ('eor', 'employee')

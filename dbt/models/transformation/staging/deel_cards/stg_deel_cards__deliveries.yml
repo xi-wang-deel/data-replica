@@ -3,8 +3,10 @@ version: 2
 models:
   - name: stg_deel_cards__deliveries
     description: |
-      Data Owner: Daniel Horvath
-
+      Data Owner: Daniel Horvath, Connectivity & Fintech
+      
+      Slack Channel ID: C05BE04PLTF
+      
       DEV Owner: Deel Cards
 
       Deliveries are not managed in the database currently and ops team organizes it in a Google Docs spreadsheet.

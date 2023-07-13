@@ -7,7 +7,6 @@ include: "../views/dbt_postgres_rds/*.view.lkml"
 include: "../views/dbt_eor/*/*.view.lkml"
 include: "../views/dbt_eor/*.view.lkml"
 include: "../views/dbt_product/core_payroll/*/*.view.lkml"
-include: "../views/dbt_deel_public/*.view.lkml"
 include: "../views/dbt_postgres_rds/dim_team.view.lkml"
 
 

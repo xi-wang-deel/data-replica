@@ -1,3 +1,5 @@
+-- stg_deel_accounting__resources.sql
+
 {{ config(
     materialized = "view",
     schema = "deel_accounting",
@@ -31,26 +33,31 @@ select
     end as module,
 
     case
-        when not contains(data['result'], '{')
+        when check_json(data['result']) is not null
             then data['result']
         else coalesce(
-            parse_json(data['result'])['detailed']['AttachableResponse'][0]['Fault']['Error'][0]['Message'],
-            parse_json(data['result'])['Fault']['Error'][0]['Message'],
-            parse_json(data['result'])['message']['Message'],
-            parse_json(data['result'])['message']['Title'],
-            parse_json(data['result'])['Message'],
-            parse_json(data['result'])['message'],
-            parse_json(data['result'])['Title']
+            try_parse_json(data['result']) ['detailed']['AttachableResponse'][0]['Fault']['Error'][0]['Message'],
+            try_parse_json(data['result']) ['Fault']['Error'][0]['Message'],
+            try_parse_json(data['result']) ['message']['Message'],
+            try_parse_json(data['result']) ['message']['Title'],
+            try_parse_json(data['result']) ['Message'],
+            try_parse_json(data['result']) ['message'],
+            try_parse_json(data['result']) ['Title']
         )::string
     end as provider_error_message,
 
     case
-        when not contains(data['error'], '{')
+        when check_json(data['error']) is not null
             then data['error']
         else coalesce(
-            parse_json(data['error'])['message'],
-            parse_json(data['error'])['Message'],
-            parse_json(data['error'])['Fault']['Error'][0]['Message']
+            try_parse_json(data['error']) ['message'],
+            try_parse_json(data['error']) ['Message'],
+            try_parse_json(data['error']) ['Fault']['Error'][0]['Message'],
+            try_parse_json(data['error']) ['fault']['error'][0]['Message'],
+            try_parse_json(data['error']) ['fault']['error'][0]['message'],
+            try_parse_json(data['error']) [0]['message'],
+            try_parse_json(data['error']) [1]['message'],
+            data['error']['data']
         )::string
     end as deel_error_message,
 

@@ -1316,6 +1316,10 @@ Deel Management fee for foreign currency EOR contracts in USD
 Whether foreign currency fee is required
 {% enddocs %}
 
+{% docs stg_deel_public__eor_country_data__is_ea_wet_ink_signature_required %}
+Whether a wet ink signature is required on contracts in the country
+{% enddocs %}
+
 
 # stg_deel_public__employement_cost_countries
 
@@ -1836,3 +1840,293 @@ Timstamp when a record in this table is created
 Timstamp when a record in this table is updated
 {% enddocs %}
 
+
+# stg_deel_public__wav_review_requests
+
+{% docs deel_public_wav_review_requests__wav_review_request_id %}
+Wav review request primary key
+{% enddocs %}
+
+{% docs deel_public_wav_review_requests__contract_id %}
+Contract associated
+{% enddocs %}
+
+{% docs deel_public_wav_review_requests__uploader_id %}
+The user id of who uploaded the file
+{% enddocs %}
+
+{% docs deel_public_wav_review_requests__reviewer_id %}
+The user id of who reviewed the file
+{% enddocs %}
+
+{% docs deel_public_wav_review_requests__key %}
+The key of the file in S3 bucket or Minio
+{% enddocs %}
+
+{% docs deel_public_wav_review_requests__content_type %}
+The content type of the file
+{% enddocs %}
+
+{% docs deel_public_wav_review_requests__original_filename %}
+The original filename of the file
+{% enddocs %}
+
+{% docs deel_public_wav_review_requests__comment %}
+Any comment of the resolutions for the wav review request
+{% enddocs %}
+
+{% docs deel_public_wav_review_requests__uploader_type %}
+The profile type of the uploader
+{% enddocs %}
+
+{% docs deel_public_wav_review_requests__review_result %}
+The result of the review
+{% enddocs %}
+
+{% docs deel_public_wav_review_requests__reviewed_at %}
+Timestamp when the file is reviewed
+{% enddocs %}
+
+{% docs deel_public_wav_review_requests__created_at %}
+Timestamp when the request is created
+{% enddocs %}
+
+{% docs deel_public_wav_review_requests__updated_at %}
+Timestamp when the request is updated
+{% enddocs %}
+
+
+# stg_deel_public__contract_variable_compensations
+
+{% docs deel_public_contract_variable_compensations__variable_compensation_id %}
+Timestamp when the request is updated
+{% enddocs %}
+
+{% docs deel_public_contract_variable_compensations__original_variable_compensation_id %}
+Original vc id if this vc is an amendment of another vc
+{% enddocs %}
+
+{% docs deel_public_contract_variable_compensations__title %}
+Title for variable compensation
+{% enddocs %}
+
+{% docs deel_public_contract_variable_compensations__currency %}
+Currency to use for this variable compensation
+{% enddocs %}
+
+{% docs deel_public_contract_variable_compensations__conditions %}
+Special conditions for variable compensation
+{% enddocs %}
+
+{% docs deel_public_contract_variable_compensations__status %}
+status based on flow
+{% enddocs %}
+
+{% docs deel_public_contract_variable_compensations__type %}
+Type of the variable compensation, fixed or by percentage
+{% enddocs %}
+
+{% docs deel_public_contract_variable_compensations__attachment_key %}
+S3 key for variable compensation attachment file
+{% enddocs %}
+
+{% docs deel_public_contract_variable_compensations__attachment_file_name %}
+File name for variable compensation attachment file
+{% enddocs %}
+
+{% docs deel_public_contract_variable_compensations__frequency %}
+Frenquency of the variable compensation
+{% enddocs %}
+
+{% docs deel_public_contract_variable_compensations__compensation_amount %}
+Amount for a variable compensation
+{% enddocs %}
+
+{% docs deel_public_contract_variable_compensations__effective_date %}
+Date when the variable compensation starts
+{% enddocs %}
+
+{% docs deel_public_contract_variable_compensations__created_at %}
+Timestamp of variable compensation creation
+{% enddocs %}
+
+{% docs deel_public_contract_variable_compensations__updated_at %}
+Timestamp of variable compensation update
+{% enddocs %}
+
+
+# stg_deel_public__variable_compensations_work_statements
+
+{% docs deel_public_variable_compensations_work_statements__variable_compensation_work_statement_id %}
+PK showing the unique id of the variable compensation work statements
+{% enddocs %}
+
+{% docs deel_public_variable_compensations_work_statements__work_statement_id%}
+Foreign key to work_statements table
+{% enddocs %}
+
+{% docs deel_public_variable_compensations_work_statements__variable_compensation_id %}
+Foreign key to variable_compensations table
+{% enddocs %}
+
+
+# stg_deel_public__deposits
+
+{% docs deel_public__deposits_deposit_id %}
+PK showing the unique id of the deposits
+{% enddocs %}
+
+{% docs deel_public__deposits_eor_contract_id%}
+Foreign key to eorcontract table
+{% enddocs %}
+
+{% docs deel_public__deposits_invoice_id %}
+Foreign key to invoice table
+{% enddocs %}
+
+{% docs deel_public__deposits_due_date %}
+Due date of deposit
+{% enddocs %}
+
+{% docs deel_public__deposits_created_at%}
+Timestamp of record creation
+{% enddocs %}
+
+{% docs deel_public__deposits_updated_at %}
+Timestamp of record last update
+{% enddocs %}
+
+{% docs deel_public__deposits_deleted_at %}
+Timestamp of record deletion
+{% enddocs %}
+
+
+
+# stg_deel_public__payment_cycle
+
+{% docs deel_public__payment_cycle_payment_cycle_id %}
+PK showing the unique id of the payment cycle
+{% enddocs %}
+
+{% docs deel_public__payment_cycle_contract_id%}
+Foreign key to contract table
+{% enddocs %}
+
+{% docs deel_public__payment_cycle_is_reminder_sent %}
+Boolean for reminder sending
+{% enddocs %}
+
+{% docs deel_public__payment_cycle_status %}
+Status of cycle
+{% enddocs %}
+
+{% docs deel_public__payment_cycle_disable_withholding_tax%}
+Boolean to disable tax withholding
+{% enddocs %}
+
+{% docs deel_public__payment_cycle_start_at %}
+Timestamp of when payment cycle starts
+{% enddocs %}
+
+{% docs deel_public__payment_cycle_end_at %}
+Timestamp of when payment cycle ends
+{% enddocs %}
+
+{% docs deel_public__payment_cycle_due_at%}
+Timestamp of when payment cycle is due
+{% enddocs %}
+
+{% docs deel_public__payment_cycle_issue_at %}
+Timestamp of issued time
+{% enddocs %}
+
+{% docs deel_public__payment_cycle_created_at %}
+Timestamp of record creation
+{% enddocs %}
+
+
+
+# stg_deel_public__hris_termination_requests_prms
+
+{% docs deel_public__hris_termination_requests_prms_termination_details_id %}
+FK to termination details table
+{% enddocs %}
+
+{% docs deel_public__hris_termination_requests_prms_icp_profile_id%}
+FK to profile table for PRM
+{% enddocs %}
+
+
+
+# stg_deel_public__hris_termination_steps
+
+{% docs deel_public__hris_termination_steps_termination_step_id %}
+Unique key for each row
+{% enddocs %}
+
+{% docs deel_public__hris_termination_steps_profile_id%}
+FK to profile table for termination requestor
+{% enddocs %}
+
+{% docs deel_public__hris_termination_steps_termination_details_id %}
+FK to termination details table
+{% enddocs %}
+
+{% docs deel_public__hris_termination_steps_action%}
+Name of termination step / action for termination step
+{% enddocs %}
+
+
+
+# stg_deel_public__hris_termination_checks
+
+{% docs deel_public__hris_termination_checks_termination_details_id %}
+Unique key for each row
+{% enddocs %}
+
+{% docs deel_public__hris_termination_checks_is_termination_marked_open%}
+Boolean 
+{% enddocs %}
+
+{% docs deel_public__hris_termination_checks_is_vacation_days_confirmed_with_client %}
+Boolean 
+{% enddocs %}
+
+{% docs deel_public__hris_termination_checks_is_severance_confirmed_with_icp%}
+Boolean 
+{% enddocs %}
+
+{% docs deel_public__hris_termination_checks_is_end_date_confirmed_with_client%}
+Boolean 
+{% enddocs %}
+
+
+# stg_deel_public__hris_termination_severance_requests
+
+{% docs deel_public__hris_termination_severance_requests_hris_termination_severance_request_id %}
+Unique key for each row
+{% enddocs %}
+
+{% docs deel_public__hris_termination_severance_requests_termination_details_id %}
+Related fk to termination details table
+{% enddocs %}
+
+{% docs deel_public__hris_termination_severance_requests_currency %}
+Currency
+{% enddocs %}
+
+{% docs deel_public__hris_termination_severance_requests_time_unit %}
+Unit of time for amount field
+{% enddocs %}
+
+{% docs deel_public__hris_termination_severance_requests_state %}
+State of request
+{% enddocs %}
+
+{% docs deel_public__hris_termination_severance_requests_type %}
+Type of severance
+{% enddocs %}
+
+{% docs  deel_public__hris_termination_severance_requests_amount %}
+Amount of severance
+{% enddocs %}

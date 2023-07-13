@@ -124,16 +124,16 @@ explore: eor_contracts_base {
     sql_on: ${eor_contracts_base.eor_contract_id} = ${eor_contract_benefits.eor_contract_id} ;;
     relationship: many_to_one
   }
+  join: benefit_provider {
+    from: dim_benefit_providers
+    type: left_outer
+    sql_on: ${benefit_provider.benefit_provider_id} = ${eor_contract_benefits.client_selected_provider_id} ;;
+    relationship: many_to_one
+  }
   join: provider_plan {
     from: dim_provider_plans
     type: left_outer
     sql_on: ${eor_contract_benefits.client_selected_plan_id} = ${provider_plan.provider_plan_id} ;;
-    relationship: many_to_one
-  }
-  join: benefit_provider {
-    from: dim_benefit_providers
-    type: left_outer
-    sql_on: ${benefit_provider.benefit_provider_id} = ${provider_plan.benefit_provider_id} ;;
     relationship: many_to_one
   }
   join: benefit {
@@ -272,6 +272,13 @@ explore: eor_contracts {
     type: left_outer
     sql_on: ${eor_contracts_base.eor_contract_id} = ${eor_deposit_refunds.eor_contract_id};;
     relationship: one_to_many
+  }
+  join: eor_deposit_refund_invoice_status {
+    from: fact_invoices
+    type: left_outer
+    relationship: one_to_one
+    fields: [status]
+    sql_on: ${eor_deposit_refund_invoice_status.invoice_id} = ${eor_deposit_refunds.refund_invoice_id} ;;
   }
   join: eor_off_cycles {
     from: fact_eor_off_cycles
@@ -603,6 +610,14 @@ named_value_format: currency_value_format {
 
 named_value_format: negative_currency_value_format {
   value_format: "[<=1000000]$0.00,,\"M\";[<=1000]$0,\"K\";$0"
+}
+
+named_value_format: million_thousand_value_format {
+  value_format: "[>=1000000]0.00,,\"M\";[>=1000]0,\"K\";0"
+}
+
+named_value_format: negative_million_thousand_value_format {
+  value_format: "[<=1000000]0.00,,\"M\";[<=1000]0,\"K\";0"
 }
 
 named_value_format: duration_minutes {

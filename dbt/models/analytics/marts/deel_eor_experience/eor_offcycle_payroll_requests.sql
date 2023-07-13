@@ -39,6 +39,7 @@ payment_request as (
 final as (
     select
         -- IDs
+        {{ dbt_utils.surrogate_key(['offcycle_payments.one_off_payment_id', 'payment_request.request_id']) }} as unique_key,
         offcycle_payments.one_off_payment_id,
         offcycle_payments.eor_contract_id,
         offcycle_payments.contract_oid,

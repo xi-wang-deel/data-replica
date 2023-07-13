@@ -271,6 +271,14 @@ explore: fact_jira_issues {
     relationship: many_to_one
   }
 
+  join: eor_redline_requests {
+    from: eor_redline_requests
+    fields: [is_applied_to_all_eor_employees]
+    type: left_outer
+    sql_on: ${eor_redline_requests.jira_issue_id} = ${fact_jira_issues.issue_key} ;;
+    relationship: many_to_one
+  }
+
 }
 
 explore: dim_jira_bugs {
@@ -306,11 +314,19 @@ explore: fact_jira_sprints_history {
     relationship: one_to_many
   }
 
-  join: jira_changelog {
-    from:  fact_jira_issues_changelog
-    type:  left_outer
-    sql_on: ${fact_jira_issues.id} = ${jira_changelog.issue_id} ;;
-    relationship:  one_to_many
+  # join: jira_changelog {
+  #   from:  fact_jira_issues_changelog
+  #   type:  left_outer
+  #   sql_on: ${fact_jira_issues.id} = ${jira_changelog.issue_id} ;;
+  #   relationship:  one_to_many
+  # }
+
+  join: jira_issue_status_history {
+    from:fact_jira_sprint_issue_status_history
+    type: left_outer
+    sql_on: ${fact_jira_sprints_history.issue_id} = ${jira_issue_status_history.issue_id}
+    and ${fact_jira_sprints_history.sprint_id} = ${jira_issue_status_history.sprint_id} ;;
+    relationship: one_to_many
   }
 }
 
@@ -331,3 +347,23 @@ explore: legal_jiras {
     relationship: one_to_many
   }
 }
+
+  explore: jira_agg_daily_backlog {
+    label: "Jira Daily Backlog"
+    join: fact_jira_issues {
+      view_label: "Jira Issues Details"
+      from: fact_jira_issues
+      type: left_outer
+      sql_on: ${jira_agg_daily_backlog.issue_id} = ${fact_jira_issues.id} ;;
+      relationship: many_to_one
+      fields: [fact_jira_issues.issues_view_pure_set*]
+    }
+
+    join: jira_slas {
+      from: fact_jira_slas
+      type: left_outer
+      sql_on: ${fact_jira_issues.id} = ${jira_slas.issue_id} ;;
+      relationship: one_to_many
+    }
+
+  }

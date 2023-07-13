@@ -450,6 +450,11 @@ view: dim_organization {
     sql: ${TABLE}."PARTNER_REF_CODE" ;;
   }
 
+  dimension: is_tier_four_release {
+    type: yesno
+    sql: ${TABLE}."IS_TFOUR_RELEASE" ;;
+  }
+
   dimension: is_ea_review_allowed {
     group_label: "EA Client Review"
     type: yesno

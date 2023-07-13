@@ -94,8 +94,8 @@ norah_spam_tagged_or_csm as (
         sum(case when tg.tag in ('deescalate_to_support_incorrect_country', 'l1_incorrect_level_raise_incorrect_country') then 1 else 0 end) as tags_incorrect_level_raise_country,
         sum(case when tg.tag in ('deescalate_to_support_incorrect_missing_info', 'l1_incorrect_level_raise_incorrect_missing_info') then 1 else 0 end) as tags_incorrect_level_raise_missing_info,
         sum(case when tg.tag in ('deescalate_to_support_incorrect_l2', 'l1_incorrect_level_raise_incorrect_l2') then 1 else 0 end) as tags_incorrect_level_raise_incorrect_l2,
-        sum(case when tg.tag in ('deescalate_to_support_info_available', 'l1_incorrect_level_raise_info_available') then 1 else 0 end) as tags_incorrect_level_raise_info_available
-
+        sum(case when tg.tag in ('deescalate_to_support_info_available', 'l1_incorrect_level_raise_info_available') then 1 else 0 end) as tags_incorrect_level_raise_info_available,
+        sum(case when tg.tag in ('frt_is_breached') then 1 else 0 end) as tags_frt_is_breached
 
     from
         zd_tickets_tag as tg
@@ -363,7 +363,7 @@ select
     t.custom_legal_escalated_ticket,
     t.custom_mobility_escalated_ticket,
     t.custom_global_payroll_escalated_ticket,
-    coalesce(t.custom_ex_escalated_ticket, t.custom_fin_crime_escalated_ticket, t.custom_payroll_escalated_ticket, t.custom_payroll_escalated_ticket, t.custom_legal_escalated_ticket, t.custom_mobility_escalated_ticket, t.custom_ticket_escalated_from) as escalated_side_ticket,
+    t.escalated_side_ticket,
     t.custom_escalator_id,
     t.custom_side_ticket_id,
     t.custom_domain,
@@ -490,6 +490,7 @@ select
     tg.tags_fastlane_declined as is_fastlane_declined,
     tg.tags_l2_misescalated,
     tg.tags_l2_confirmed,
+    tg.tags_frt_is_breached,
     case
         when tg.tags_coaching_escalation_unclear_request = 1 then 'Escalation - Unclear request'
         when tg.tags_coaching_escalation_lack_of_investigation = 1 then 'Escalation - Lack of investigation'
@@ -548,6 +549,8 @@ select
     feg.first_group_ever,
     seg.second_group_ever,
     leg.last_group_ever,
+    eleg.last_group_ever as escalated_ticket_last_group_ever,
+    coalesce(eleg.last_group_ever, leg.last_group_ever) as last_group_ever_incl_escalated_ticket,
     ewh.hrx_form_sla_breached_explain_what_happened,
     wwb.hrx_form_why_was_sla_breached,
 
@@ -603,6 +606,8 @@ left join second_ever_group as seg
     on seg.ticket_id = t.ticket_id
 left join last_ever_group as leg
     on leg.ticket_id = t.ticket_id
+left join last_ever_group as eleg
+    on eleg.ticket_id = t.escalated_side_ticket
 left join first_ever_assignee as fea
     on fea.ticket_id = t.ticket_id
 left join first_ever_solver as fes

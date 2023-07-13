@@ -50,7 +50,14 @@ sources:
       - name: hofy_equipments
       - name: hris_usage_snapshots
       - name: hris_termination_details
+      - name: hris_termination_request_notes
+      - name: hris_termination_severance_requests
+      - name: hris_termination_checks
+      - name: hris_termination_steps
+      - name: hris_termination_requests_prms
       - name: hris_profiles_custom_fields
+      - name: hris_relationships
+      - name: hris_relationship_types
       - name: invoice
       - name: invoicepaymentcycles
       - name: invoice_payments_transactions
@@ -152,3 +159,6 @@ sources:
       - name: hris_workflows
       - name: equipmentcontracts
       - name: dpaagreements
+      - name: wav_review_requests
+      - name: contract_variable_compensations
+      - name: variable_compensations_work_statements

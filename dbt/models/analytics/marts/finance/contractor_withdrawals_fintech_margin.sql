@@ -67,6 +67,7 @@ tms_base_table as (
         left join {{ ref('fact_treasury_reconciliations') }} as reconc -- to be referenced to transformation when treasury is refactored
             on reconc.reconciliation_id = t.reconciliation_id
             and reconc.deel_platform_type = 'Withdrawal'
+    where t.direction = 'OUTGOING'
 )
 
 select
@@ -117,7 +118,10 @@ select
         when t.provider = 'paysend' then (p.amount / t.amount)
         when t.currency = 'USD' then (p.amount / (t.amount - t.fee))
         else t.provider_fx_rate
-    end as tms_provider_fx_rate,
+    end as provider_applied_rate,
+    case
+        when t.provider in ('dlocal') then t.provider_official_fx_rate
+    end as provider_live_rate,
     t.amount as total_cashout_lc,
     t.usd_amount as total_cashout_usd,
     case
@@ -133,7 +137,7 @@ select
     case
         when p.currency = t.currency then 0
         when t.provider = 'dlocal' then p.amount * (1 / nullif(t.provider_fx_rate, 0) - 1 / nullif(t.provider_official_fx_rate, 0))
-        when t.provider in ('jpmorgan', 'revolut', 'paysend', 'payoneer') then p.amount * (1 / nullif(tms_provider_fx_rate, 0) - 1 / nullif(tms_conversion_live_rate, 0))
+        when t.provider in ('jpmorgan', 'revolut', 'paysend', 'payoneer') then p.amount * (1 / nullif(provider_applied_rate, 0) - 1 / nullif(tms_conversion_live_rate, 0))
         else 0
     end as provider_fx_spread_fee,
     case
@@ -145,7 +149,7 @@ select
     case
         when p.currency = t.currency then 0
         when t.provider = 'dlocal' then p.amount * (1 / nullif(t.provider_official_fx_rate, 0) - 1 / nullif(tms_conversion_live_rate, 0))
-        when t.provider in ('wise', 'revolut') then p.amount * (1 / nullif(tms_provider_fx_rate, 0) - 1 / nullif(tms_conversion_live_rate, 0))
+        when t.provider in ('wise', 'revolut') then p.amount * (1 / nullif(provider_applied_rate, 0) - 1 / nullif(tms_conversion_live_rate, 0))
         else 0
     end as provider_fx_fee_diff_live_rate,
     case
@@ -181,3 +185,5 @@ from
         on r.transaction_id = p.transaction_id
     left join cte_to_flag_deel_contractors as c
         on c.contractor_profile_id = w.withdrawer_profile_id
+    where w.status = 'paid'
+

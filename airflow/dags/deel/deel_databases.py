@@ -11,9 +11,13 @@ from fivetran_provider.operators.fivetran import FivetranOperator
 from fivetran_provider.sensors.fivetran import FivetranSensor
 from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
 
+
 from airflow_utils import exe_cmd
 from dbt_utils import DBT_CONFIG
-from snowflake_utils import check_snapshot_duplicates
+from snowflake_utils import (
+    check_snapshot_duplicates,
+    write_dbt_build_log_parser_snowflake
+)
 from deel.contract_data import insert_contract_data_changes
 from slack_utils import slack_alert, slack_miss_sla, send_slack, send_slack_message_api
 from dbt_log_parser import DBTLogParser
@@ -47,20 +51,22 @@ def build_dbt_models(**context):
         msg = """<!here> A DBT model or test owned by this team has experienced a warning or failure. <{url}|*Log*>
         ```\n{table} ```
         """
-        for slack_channel in set(data["slack_id"]):
-            filtered_df = data.loc[
-                data["slack_id"] == slack_channel,
-                ["model_owner", "path", "status", "depends_on", "message"],
-            ]
-            table = filtered_df.to_markdown(tablefmt="grid", index=False)
-            final_msg = msg.format(
-                table=table, url=context.get("task_instance").log_url
-            )
-            send_slack_message_api(
-                message=final_msg,
-                context=context,
-                channel=slack_channel,
-            )
+        if not data.empty:
+            for slack_channel in set(data["slack_id"]):
+                filtered_df = data.loc[
+                    data["slack_id"] == slack_channel,
+                    ["model_owner", "path", "status", "depends_on", "message"],
+                ]
+                table = filtered_df.to_markdown(tablefmt="grid", index=False)
+                final_msg = msg.format(
+                    table=table, url=context.get("task_instance").log_url
+                )
+                send_slack_message_api(
+                    message=final_msg,
+                    context=context,
+                    channel=slack_channel,
+                )
+            write_dbt_build_log_parser_snowflake(data, context)
 
     def log_output(output, log_level="info"):
         """

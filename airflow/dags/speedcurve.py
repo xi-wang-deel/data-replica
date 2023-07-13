@@ -17,9 +17,7 @@ class SpeedCurveApiOperator(BaseOperator, SkipMixin):
         self.db = os.getenv("SNOWFLAKE_RAW_DB", "RAW")
         self.schema = "api"
         self.table_name = "speedcurve"
-        self.existing_columns = get_table_column_names(
-            self.db, self.schema, self.table_name
-        )
+        self.existing_columns = []
         self.missing_columns = []
         self.URL_IDS = Variable.get("speedcurve_urls").split(",")
         self.API_TOKEN = aws_secret("SPEEDCURVE_AUTH_HEADER")
@@ -69,6 +67,10 @@ class SpeedCurveApiOperator(BaseOperator, SkipMixin):
             return {}
 
         csv_headers = list({key for dat in final_data for key in dat.keys()})
+
+        self.existing_columns = get_table_column_names(
+            self.db, self.schema, self.table_name
+        )
         self.missing_columns = [
             col for col in csv_headers if col.upper() not in self.existing_columns
         ]

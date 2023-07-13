@@ -3,7 +3,8 @@ version: 2
 models:
     - name: salesforce_opportunities
       description: |
-        Data Owner: Petter Premberg
+        Data Owner: Petter Premberg, Revenue & Growth
+        Slack Channel ID: C05B2CB4THD
 
         This model holds info about opportunities created in Salesforce. Note: Opportunity owner and SDR owner fields 
         are based on the creation time of the opportunity. Those fields are described by the names,

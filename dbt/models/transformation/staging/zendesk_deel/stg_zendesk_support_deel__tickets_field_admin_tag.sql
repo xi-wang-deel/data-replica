@@ -1,34 +1,34 @@
+-- stg_zendesk_support_deel__tickets_field_admin_tag.sql
+
 {{ config(
-    materialized = "view",
-    schema = "zendesk_support",
-    tags = ["zendesk_support"]
+    materialized = 'view',
+    schema = 'zendesk_support',
+    tags = ['zendesk_support']
 ) }}
 
-select
+with final as (
+    select
 
-    -- IDs
-    t.field_id as admin_tag_id,
-    t.ticket_id,
+        -- IDs
+        t.field_id as admin_tag_id,
+        t.ticket_id,
 
-    -- Strings
-    t.value,
+        -- Strings
+        t.value,
 
-    -- Numerics
-    t.index
+        -- Numerics
+        t.index
 
-    -- Booleans
+        -- Booleans
 
+        -- Dates
 
-    -- Dates
+        -- Timestamps
 
+        -- Semi-structured data
 
-    -- Timestamps
+    from {{ source('zendesk_support', 'ticket_field_admin_tag') }} as t
+)
 
-
-    -- Semi-structured data
-
-
-from
-     {{ source('zendesk_support', 'ticket_field_admin_tag') }} as t
-
-
+select *
+from final

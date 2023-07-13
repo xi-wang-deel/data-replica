@@ -1,0 +1,19 @@
+version: 2
+
+models:
+  - name: stg_deel_public__withdraw_method
+    description: |
+      Data Owner: Daniel Horvath, Connectivity & Fintech
+      
+      Slack Channel ID: C05BE04PLTF
+
+      DEV Owner: 
+      
+      This model is for staging the records from the deel_public.withdraw_method source.
+
+    columns:
+      - name: withdraw_method_id
+        description: ''
+        tests:
+          - unique
+          - not_null

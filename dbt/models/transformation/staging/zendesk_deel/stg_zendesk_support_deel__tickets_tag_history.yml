@@ -4,8 +4,10 @@ models:
 
   - name: stg_zendesk_support_deel__tickets_tag_history
     description: |
-      Data Owner: Javier Gamboa
-
+      Data Owner: Javier Gamboa, CX Data
+      
+      Slack Channel ID: C0514AZSN9Z
+      
       OPS Owner: Lolu Olaoye (jesuloluwa@deel.com)
 
       This model is for storing the zendesk tickets tag history to check the moment Tags were added or removed
@@ -33,4 +35,3 @@ models:
       - name: ticket_id
         description: |
           {{ doc("zendesk_support_deel_tickets__ticket_id") }}
-

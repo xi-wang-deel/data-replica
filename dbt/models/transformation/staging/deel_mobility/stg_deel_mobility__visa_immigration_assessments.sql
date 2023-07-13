@@ -15,10 +15,12 @@ with final as (
         agent_id,
         customer_success_id,
         employee_experience_id,
+        contract_id,
 
         --strings
         status,
         note,
+        type as via_type,
 
         --numerics
 

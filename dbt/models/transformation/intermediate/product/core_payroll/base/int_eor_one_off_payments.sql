@@ -29,6 +29,7 @@ adjustment_request as (
         one_off_payment_id,
         payroll_event_id
     from {{ ref('stg_deel_eor_experience__eor_adjustment_requests') }}
+    qualify row_number() over(partition by one_off_payment_id order by created_at desc) = 1
 ),
 
 eor_contracts as (

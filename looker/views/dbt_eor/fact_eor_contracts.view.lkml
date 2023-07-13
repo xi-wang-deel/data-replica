@@ -653,7 +653,7 @@ view: fact_eor_contracts {
    # CLIENT EA REVIEW FIELDS
 
   dimension: is_ea_review_enabled {
-    group_label: "EA Client Review"
+    group_label: "EOR Contract Type Flags"
     type: yesno
     sql:  ${TABLE}."IS_EA_REVIEW_ENABLED" ;;
     description: "Indicates whether the client has requested to review the EA before Deel sends to employee"
@@ -683,7 +683,7 @@ view: fact_eor_contracts {
   # FX CONTRACTS FEATURE FIELD
 
   dimension: is_fx_contract {
-    group_label: "FX Contracts"
+    group_label: "EOR Contract Type Flags"
     type: yesno
     sql:  ${TABLE}."IS_FX_CONTRACT" ;;
     description: "Whether contract currency is different to local employement country currency"
@@ -692,7 +692,7 @@ view: fact_eor_contracts {
   # REDLINE REQUESTS
 
   dimension: has_redline_request {
-    group_label: "Redline Requests"
+    group_label: "EOR Contract Type Flags"
     type: yesno
     sql:  ${TABLE}."HAS_REDLINE_REQUEST" ;;
     description: "Whether contract has a redline request"
@@ -719,6 +719,53 @@ view: fact_eor_contracts {
     sql: ${TABLE}."FIRST_REDLINE_REQUESTED_AT" ;;
   }
 
+  # WENT INK CONTRACTS
+
+  dimension: is_ea_wet_ink_signature_required {
+    group_label: "EOR Contract Type Flags"
+    type: yesno
+    sql:  ${TABLE}."IS_EA_WET_INK_SIGNATURE_REQUIRED" ;;
+    description: "Whether the contract requires a wet ink signature"
+  }
+
+  # EOR CONTRACTS FLAGS
+
+  dimension: has_signing_bonus {
+    group_label: "EOR Contract Type Flags"
+    type: yesno
+    sql:  ${TABLE}."HAS_SIGNING_BONUS" ;;
+    description: "Whether the contract has a signing bonus included"
+  }
+
+  dimension: has_variable_compensation {
+    type: yesno
+    sql:  ${TABLE}."HAS_VARIABLE_COMPENSATION" ;;
+    description: "Whether the contract has variable compensation included"
+  }
+
+  dimension: has_probation_period {
+    type: yesno
+    sql:  ${TABLE}."HAS_PROBATION_PERIOD" ;;
+    description: "Whether the contract has a probation period"
+  }
+
+  dimension: is_definite_contract {
+    type: yesno
+    sql:  ${TABLE}."IS_DEFINITE_CONTRACT" ;;
+    description: "Whether contract is a definite one"
+  }
+
+  dimension: time_off_type {
+    type: string
+    sql:  ${TABLE}."TIME_OFF_TYPE" ;;
+    description: "Standard of specific time off"
+  }
+
+  dimension: has_fixed_adjustment_from_quote_flow {
+    type: yesno
+    sql:  ${TABLE}."HAS_FIXED_ADJUSTMENT_FROM_QUOTE_FLOW" ;;
+    description: "Whether contract is a definite one"
+  }
 
   ################
   #---  SETS  ---#

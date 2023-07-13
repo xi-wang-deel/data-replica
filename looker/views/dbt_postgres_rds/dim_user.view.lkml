@@ -122,6 +122,12 @@ view: dim_user {
     sql: CAST(${TABLE}."UPDATED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
+  dimension: is_blocked {
+    type: string
+    label: "Is Blocked"
+    sql: ${TABLE}."IS_BLOCKED" ;;
+  }
+
   dimension: user_id {
     type: number
     primary_key: yes
@@ -169,7 +175,6 @@ view: dim_user {
     sql: case when right(${user_id},2) between '00' and '74' then true else false end ;;
     drill_fields: []
   }
-
 
   ##### MEASURES #####
 

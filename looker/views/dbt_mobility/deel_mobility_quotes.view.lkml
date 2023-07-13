@@ -90,6 +90,16 @@ view: deel_mobility_quotes {
     sql: ${TABLE}."RELATED_TICKET_STATUS_ON_QUOTE_CREATION" ;;
   }
 
+  dimension: related_ticket_id {
+    type: string
+    sql: ${TABLE}."RELATED_TICKET_ID" ;;
+  }
+
+  dimension: related_ticket_type {
+    type: string
+    sql: ${TABLE}."RELATED_TICKET_TYPE" ;;
+  }
+
   dimension_group: updated {
     type: time
     timeframes: [

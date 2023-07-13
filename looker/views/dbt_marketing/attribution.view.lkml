@@ -36,6 +36,8 @@ view: attribution {
         when ${TABLE}."UTM_MEDIUM" = 'event' then 'event'
         when ${TABLE}."UTM_MEDIUM" = 'hosted-deel-event' then 'hosted-deel-event'
         when ${TABLE}."UTM_MEDIUM" = 'partner' then 'partner'
+        when ${TABLE}."UTM_MEDIUM" = 'in-app' then 'in-app'
+        when ${TABLE}."UTM_MEDIUM" = 'self-signup' then 'self-signup'
         when ${TABLE}."UTM_MEDIUM" is null then 'not-stamped'
         else 'wrongly-stamped' end;;
   }
@@ -45,7 +47,7 @@ view: attribution {
     description: "Paid mediums are display, native-ads, paid-company-listing, paid-content-syndication, paid-listicle, paid-search, paid-social and paid-video."
     type: string
     sql:case --new mediums
-        when ${TABLE}."UTM_MEDIUM" in ('contributed-content', 'email-sequence', 'email', 'intent-data', 'podcast', 'webinar', 'tradeshow', 'tradeshow-sponsorship', 'tradeshow-attendance-only', 'event', 'hosted-deel-event', 'partner') then 'nonpaid'
+        when ${TABLE}."UTM_MEDIUM" in ('contributed-content', 'email-sequence', 'email', 'intent-data', 'podcast', 'webinar', 'tradeshow', 'tradeshow-sponsorship', 'tradeshow-attendance-only', 'event', 'hosted-deel-event', 'partner', 'in-app', 'self-signup') then 'nonpaid'
         when ${TABLE}."UTM_MEDIUM" in ('free-company-profile', 'organic-social', 'pdf') then 'organic'
         when ${TABLE}."UTM_MEDIUM" in ('display', 'native-ads', 'paid-company-listing', 'paid-content-syndication', 'paid-listicle', 'paid-search', 'paid-social', 'paid-video', 'sponsored-newsletter', 'article') then 'paid'
         --old mediums. They will be supported until 1st of August.
@@ -59,10 +61,11 @@ view: attribution {
   dimension: utm_medium_source_group {
     group_label: "UTM Parameters"
     type: string
-    sql: case when ${TABLE}."UTM_MEDIUM" = 'article' and ${TABLE}."UTM_SOURCE" = 'quora' then 'article / quora'
+    sql:case when ${TABLE}."UTM_MEDIUM" = 'article' and ${TABLE}."UTM_SOURCE" = 'quora' then 'article / quora'
         when ${TABLE}."UTM_MEDIUM" = 'free-company-profile' and ${TABLE}."UTM_SOURCE" = 'capterra' then 'free-company-profile / capterra'
         when ${TABLE}."UTM_MEDIUM" = 'free-company-profile' and ${TABLE}."UTM_SOURCE" = 'g2' then 'free-company-profile / g2'
         when ${TABLE}."UTM_MEDIUM" = 'free-company-profile' and ${TABLE}."UTM_SOURCE" = 'trustpilot' then 'free-company-profile / trustpilot'
+        when ${TABLE}."UTM_MEDIUM" = 'free-company-profile' and ${TABLE}."UTM_SOURCE" = 'globalpayrollassociation' then 'free-company-profile / globalpayrollassociation'
         when ${TABLE}."UTM_MEDIUM" = 'contributed-content' and ${TABLE}."UTM_SOURCE" = 'hubspot.com' then 'contributed-content / hubspot.com'
         when ${TABLE}."UTM_MEDIUM" = 'display' and ${TABLE}."UTM_SOURCE" = 'google' then 'display / google'
         when ${TABLE}."UTM_MEDIUM" = 'display' and ${TABLE}."UTM_SOURCE" = 'thetradedesk' then 'display / thetradedesk'
@@ -82,6 +85,7 @@ view: attribution {
         when ${TABLE}."UTM_MEDIUM" = 'organic-social' and ${TABLE}."UTM_SOURCE" = 'tiktok' then 'organic-social / tiktok'
         when ${TABLE}."UTM_MEDIUM" = 'organic-social' and ${TABLE}."UTM_SOURCE" = 'twitter' then 'organic-social / twitter'
         when ${TABLE}."UTM_MEDIUM" = 'organic-social' and ${TABLE}."UTM_SOURCE" = 'youtube' then 'organic-social / youtube'
+        when ${TABLE}."UTM_MEDIUM" = 'organic-social' and ${TABLE}."UTM_SOURCE" = 'quora' then 'organic-social / quora'
         when ${TABLE}."UTM_MEDIUM" = 'paid-company-listing' and ${TABLE}."UTM_SOURCE" = 'capterra' then 'paid-company-listing / capterra'
         when ${TABLE}."UTM_MEDIUM" = 'paid-company-listing' and ${TABLE}."UTM_SOURCE" = 'g2' then 'paid-company-listing / g2'
         when ${TABLE}."UTM_MEDIUM" = 'paid-company-listing' and ${TABLE}."UTM_SOURCE" = 'sourceforge' then 'paid-company-listing / sourceforge'
@@ -107,6 +111,7 @@ view: attribution {
         when ${TABLE}."UTM_MEDIUM" = 'paid-social' and ${TABLE}."UTM_SOURCE" = 'youtube' then 'paid-social / youtube'
         when ${TABLE}."UTM_MEDIUM" = 'paid-video' and ${TABLE}."UTM_SOURCE" = 'youtube' then 'paid-video / youtube'
         when ${TABLE}."UTM_MEDIUM" = 'pdf' and ${TABLE}."UTM_SOURCE" = 'gated_assets' then 'pdf / gated_assets'
+        when ${TABLE}."UTM_MEDIUM" = 'pdf' and ${TABLE}."UTM_SOURCE" = 'external_invoice' then 'pdf / external_invoice'
         when ${TABLE}."UTM_MEDIUM" = 'podcast' and ${TABLE}."UTM_SOURCE" = '20vc' then 'podcast / 20vc'
         when ${TABLE}."UTM_MEDIUM" = 'sponsored-newsletter' and ${TABLE}."UTM_SOURCE" = 'cfotrends' then 'sponsored-newsletter / cfotrends'
         when ${TABLE}."UTM_MEDIUM" = 'sponsored-newsletter' and ${TABLE}."UTM_SOURCE" = 'cooupdate' then 'sponsored-newsletter / cooupdate'
@@ -134,6 +139,8 @@ view: attribution {
         when ${TABLE}."UTM_MEDIUM" = 'event' and ${TABLE}."UTM_SOURCE" = 'event' then 'event / event'
         when ${TABLE}."UTM_MEDIUM" = 'hosted-deel-event' and ${TABLE}."UTM_SOURCE" = 'hosted-deel-event' then 'hosted-deel-event / hosted-deel-event'
         when ${TABLE}."UTM_MEDIUM" = 'partner' and ${TABLE}."UTM_SOURCE" = 'partner' then 'partner / partner'
+        when ${TABLE}."UTM_MEDIUM" = 'in-app' and ${TABLE}."UTM_SOURCE" = 'in-app' then 'in-app / in-app'
+        when ${TABLE}."UTM_MEDIUM" = 'self-signup' and ${TABLE}."UTM_SOURCE" = 'self-signup' then 'self-signup / self-signup'
         when ${TABLE}."UTM_MEDIUM" is null and ${TABLE}."UTM_SOURCE" is null then 'not-stamped'
         else 'wrongly-stamped' end;;
   }
@@ -438,7 +445,6 @@ view: attribution {
       raw,
       time,
       date,
-      day_of_month,
       week,
       month,
       quarter,
@@ -464,17 +470,18 @@ view: attribution {
 
   dimension_group: sales_qualified {
     view_label: "Milestones"
-    description: "The time the prospect's furthest advanced opportunity reached Sales Qualified status, if it did"
+    description: "The date the prospect's furthest advanced opportunity reached Sales Qualified status, if it did"
     type: time
     timeframes: [
       date,
-      day_of_month,
       week,
       month,
       quarter,
       year
     ]
-    sql: CAST(${TABLE}."SALES_QUALIFIED_DATE" AS TIMESTAMP_NTZ) ;;
+    convert_tz: no
+    datatype: date
+    sql: ${TABLE}."SALES_QUALIFIED_DATE";;
   }
 
   dimension_group: opportunity_close {
@@ -483,18 +490,19 @@ view: attribution {
     type: time
     timeframes: [
       date,
-      day_of_month,
       week,
       month,
       quarter,
       year
     ]
-    sql: CAST(${TABLE}."OPPORTUNITY_CLOSE_DATE" AS TIMESTAMP_NTZ) ;;
+    convert_tz: no
+    datatype: date
+    sql: ${TABLE}."OPPORTUNITY_CLOSE_DATE";;
   }
 
   dimension_group: touched {
     view_label: "Milestones"
-    description: "The date when the prospect is exposed to marketing activity"
+    description: "The time when the prospect is exposed to marketing activity"
     type: time
     timeframes: [
       raw,
@@ -505,7 +513,7 @@ view: attribution {
       quarter,
       year
     ]
-    sql: CAST(${TABLE}."TOUCHED_AT" AS TIMESTAMP_NTZ) ;;
+    sql: ${TABLE}."TOUCHED_AT";;
   }
 
   ################
@@ -601,10 +609,10 @@ view: attribution {
     description: "Dynamic Prospect creation date. It will be updated with Period Component parameter."
     sql:
       case
-        when {% parameter period_component %} = 'Day' then  ${prospect_created_date}
-        when {% parameter period_component %} = 'Week' then  ${prospect_created_week}
-        when {% parameter period_component %} = 'Month' then ${prospect_created_month}
-        when {% parameter period_component %} = 'Quarter' then ${prospect_created_quarter}
+        when {% parameter period_component %} = 'Day' then  to_char(${prospect_created_date})
+        when {% parameter period_component %} = 'Week' then  to_char(${prospect_created_week})
+        when {% parameter period_component %} = 'Month' then to_char(${prospect_created_month})
+        when {% parameter period_component %} = 'Quarter' then to_char(${prospect_created_quarter})
       end ;;
   }
 
@@ -613,10 +621,10 @@ view: attribution {
     description: "Dynamic marketing qualified date. It will be updated with Period Component parameter."
     sql:
       case
-        when {% parameter period_component %} = 'Day' then  ${marketing_qualified_date}
-        when {% parameter period_component %} = 'Week' then  ${marketing_qualified_week}
-        when {% parameter period_component %} = 'Month' then ${marketing_qualified_month}
-        when {% parameter period_component %} = 'Quarter' then ${marketing_qualified_quarter}
+        when {% parameter period_component %} = 'Day' then  to_char(${marketing_qualified_date})
+        when {% parameter period_component %} = 'Week' then  to_char(${marketing_qualified_week})
+        when {% parameter period_component %} = 'Month' then to_char(${marketing_qualified_month})
+        when {% parameter period_component %} = 'Quarter' then to_char(${marketing_qualified_quarter})
       end ;;
   }
 
@@ -625,10 +633,10 @@ view: attribution {
     description: "Dynamic sales working date. It will be updated with Period Component parameter."
     sql:
       case
-        when {% parameter period_component %} = 'Day' then  ${sales_working_date}
-        when {% parameter period_component %} = 'Week' then  ${sales_working_week}
-        when {% parameter period_component %} = 'Month' then ${sales_working_month}
-        when {% parameter period_component %} = 'Quarter' then ${sales_working_quarter}
+        when {% parameter period_component %} = 'Day' then  to_char(${sales_working_date})
+        when {% parameter period_component %} = 'Week' then  to_char(${sales_working_week})
+        when {% parameter period_component %} = 'Month' then to_char(${sales_working_month})
+        when {% parameter period_component %} = 'Quarter' then to_char(${sales_working_quarter})
       end ;;
   }
 
@@ -637,10 +645,10 @@ view: attribution {
     description: "Dynamic demo booked date. It will be updated with Period Component parameter."
     sql:
       case
-        when {% parameter period_component %} = 'Day' then  ${demo_booked_date}
-        when {% parameter period_component %} = 'Week' then  ${demo_booked_week}
-        when {% parameter period_component %} = 'Month' then ${demo_booked_month}
-        when {% parameter period_component %} = 'Quarter' then ${demo_booked_quarter}
+        when {% parameter period_component %} = 'Day' then  to_char(${demo_booked_date})
+        when {% parameter period_component %} = 'Week' then  to_char(${demo_booked_week})
+        when {% parameter period_component %} = 'Month' then to_char(${demo_booked_month})
+        when {% parameter period_component %} = 'Quarter' then to_char(${demo_booked_quarter})
       end ;;
   }
 
@@ -649,10 +657,10 @@ view: attribution {
     description: "Dynamic sales qualified opportunity date. It will be updated with Period Component parameter."
     sql:
       case
-        when {% parameter period_component %} = 'Day' then  ${sales_qualified_date}
-        when {% parameter period_component %} = 'Week' then  ${sales_qualified_week}
-        when {% parameter period_component %} = 'Month' then ${sales_qualified_month}
-        when {% parameter period_component %} = 'Quarter' then ${sales_qualified_quarter}
+        when {% parameter period_component %} = 'Day' then  to_char(${sales_qualified_date})
+        when {% parameter period_component %} = 'Week' then  to_char(${sales_qualified_week})
+        when {% parameter period_component %} = 'Month' then to_char(${sales_qualified_month})
+        when {% parameter period_component %} = 'Quarter' then to_char(${sales_qualified_quarter})
       end ;;
   }
 
@@ -661,10 +669,10 @@ view: attribution {
     description: "Dynamic opportunity closed date. It will be updated with Period Component parameter."
     sql:
       case
-        when {% parameter period_component %} = 'Day' then  ${opportunity_close_date}
-        when {% parameter period_component %} = 'Week' then  ${opportunity_close_week}
-        when {% parameter period_component %} = 'Month' then ${opportunity_close_month}
-        when {% parameter period_component %} = 'Quarter' then ${opportunity_close_quarter}
+        when {% parameter period_component %} = 'Day' then  to_char(${opportunity_close_date})
+        when {% parameter period_component %} = 'Week' then  to_char(${opportunity_close_week})
+        when {% parameter period_component %} = 'Month' then to_char(${opportunity_close_month})
+        when {% parameter period_component %} = 'Quarter' then to_char(${opportunity_close_quarter})
       end ;;
   }
 

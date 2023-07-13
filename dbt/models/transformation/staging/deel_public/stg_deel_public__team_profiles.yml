@@ -10,3 +10,10 @@ models:
       DEV Owner: Platform Engineering      
       
       This model is for staging the records from the deel_public.team_profiles source.
+
+    columns:
+      - name: unique_key
+        description: ''
+        tests:
+          - unique
+          - not_null

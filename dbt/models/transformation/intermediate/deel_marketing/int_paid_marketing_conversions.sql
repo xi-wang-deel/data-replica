@@ -17,7 +17,7 @@ aggregated as (
         attribution.touched_at::date as touched_date,
         attribution.utm_medium,
         attribution.utm_source,
-        attribution.utm_campaign,
+        lower(attribution.utm_campaign) as utm_campaign,
         case
             when attribution.utm_source in ('linkedin', 'quora', 'twitter', 'peoplemanagingpeople', 'bing')
                 then null

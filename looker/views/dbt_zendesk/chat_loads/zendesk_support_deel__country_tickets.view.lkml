@@ -33,9 +33,29 @@ view: zendesk_support_deel__country_tickets {
       sql: ${TABLE}."SUPPORT_TICKETS_PER_CONTRACT" ;;
     }
 
-    dimension: tickets {
+    dimension: total_tickets {
       type: number
-      sql: ${TABLE}."TICKETS" ;;
+      sql: ${TABLE}."TOTAL_TICKETS" ;;
+    }
+
+    dimension: l1_pension_tickets {
+      type: number
+      sql: ${TABLE}."COUNT_L1_PENSION_TICKETS" ;;
+    }
+
+    dimension: l2_pension_tickets {
+      type: number
+      sql: ${TABLE}."COUNT_L2_PENSION_TICKETS" ;;
+    }
+
+    dimension: l1_health_tickets {
+      type: number
+      sql: ${TABLE}."COUNT_L1_HEALTH_TICKETS" ;;
+    }
+
+    dimension: l2_health_tickets {
+      type: number
+      sql: ${TABLE}."COUNT_L2_HEALTH_TICKETS" ;;
     }
 
     dimension: zendesk_employee_country {
@@ -43,10 +63,8 @@ view: zendesk_support_deel__country_tickets {
       sql: ${TABLE}."ZENDESK_EMPLOYEE_COUNTRY" ;;
     }
 
-
-    measure: pct_monthly_eor_contracts_w_benefit {
-      type: average
-      value_format_name: "percent_2"
+    measure: monthly_eor_contracts_w_benefits {
+      type: number
       sql: ${avg_monthly_eor_contracts_w_benefits} ;;
       drill_fields: [drill_for_bens*]
     }
@@ -54,16 +72,42 @@ view: zendesk_support_deel__country_tickets {
     measure: avg_tickets_per_contract {
       type: average
       sql: ${support_tickets_per_contract} ;;
+      value_format_name: "percent_2"
       drill_fields: [drill_for_bens*]
     }
 
     measure: count_tickets {
       type: sum
-      sql: ${tickets} ;;
+      sql: ${total_tickets} ;;
+      drill_fields: [drill_for_bens*]
+    }
+
+    measure: count_l1_pension_tickets {
+      type: sum
+      sql: ${l1_pension_tickets} ;;
+      drill_fields: [drill_for_bens*]
+    }
+
+    measure: count_l2_pension_tickets {
+      type: sum
+      sql: ${l2_pension_tickets} ;;
+      drill_fields: [drill_for_bens*]
+    }
+
+    measure: count_l1_health_tickets {
+      type: sum
+      sql: ${l1_health_tickets} ;;
+      drill_fields: [drill_for_bens*]
+    }
+
+    measure: count_l2_health_tickets {
+      type: sum
+      sql: ${l2_health_tickets} ;;
       drill_fields: [drill_for_bens*]
     }
 
     set: drill_for_bens {
-      fields: [month_date, zendesk_employee_country, tickets, support_tickets_per_contract, avg_monthly_eor_contracts_w_benefits]
+      ##fields: [month_date, zendesk_employee_country, tickets, support_tickets_per_contract, avg_monthly_eor_contracts_w_benefits]
+      fields: [month_date, zendesk_employee_country, support_tickets_per_contract, avg_monthly_eor_contracts_w_benefits]
     }
   }

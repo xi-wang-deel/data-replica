@@ -1,7 +1,9 @@
+-- base_eor_contracts.sql
+
 {{ config(
-    materialized = "table",
-    schema = "base",
-    tags = ["hourly", "eor"]
+    materialized = 'table',
+    schema = 'base',
+    tags = ['hourly', 'eor']
 ) }}
 
 with conversion_for_pricing_amount as (
@@ -24,7 +26,7 @@ grouped_deposits as (
         round(sum(i.amount),2) as total_deposit_paid,
         round(sum(i.amount_usd),2) as total_deposit_paid_usd
     from 
-        {{ active_snapshot('eor_deposits_snapshot') }} ed
+        {{ ref('stg_deel_public__deposits') }} as ed
         join {{ ref('base_invoices') }} i
             on i.invoice_id = ed.invoice_id
             and i.is_paid = true
@@ -43,7 +45,7 @@ severance_accruals as (
         total as total_amount,
         round(total_amount / total_months * paid_months, 2) as amount_paid,
         type
-    from {{ active_snapshot('eor_deposit_accruals_snapshot') }}
+    from {{ ref('stg_deel_public_eor__deposit_accruals') }}
     where status = 'active'
     and type = 'SEVERANCE'
 ),
@@ -59,7 +61,7 @@ eor_revs as (
             when eor.profile_id in (35470) then 0.1 -- DR-3675
             when eor.is_affiliate = true then 1
             when eor.is_deel = true then 1
-            when eor.management_commission is not null then eor.management_commission
+            when eor.original_eor_management_commission is not null then eor.original_eor_management_commission
             when eor.country in ('AM', 'AL', 'ZA', 'BR', 'NZ', 'HR', 'PL', 'DK', 'NO', 'LT', 'IN', 'TR', 'KE', 'NG', 'RO', 'RU', 'LV', 'MY', 'RS',
                                 'TN', 'UA', 'BY', 'AT', 'PA', 'UY', 'FI', 'CZ', 'CY', 'AQ', 'BG', 'SK', 'MA', 'BA', 'RW', 'KR', 'CR', 'CL', 'LK',
                                 'VN', 'HU') then 1
@@ -81,51 +83,50 @@ eor_revs as (
             else 0
         end as eor_management_commission
     from 
-        {{ active_snapshot('eor_contract_snapshot') }} ec
-        left join {{ active_snapshot('eor_snapshot') }} eor
+        {{ ref('stg_deel_public__eor_contracts') }} as ec
+        left join {{ ref('stg_deel_public_eor__eors') }} as eor
             on ec.eor_id = eor.eor_id
 ),
 
 proof_of_work_details as (
-select
-    cf.profile_id,
-    cf.status as pow_status,
-    r.country,
-    p.pow_expiration_date
-from {{ active_snapshot('contractor_files_snapshot') }} cf
-    left join {{ ref('base_contract_requirements') }} r
-        on r.contract_requirement_id = cf.requirement_id
-    left join {{ ref('stg_deel_public__profile') }} p
-        on p.profile_id = cf.profile_id
-where
-    r.category = 'proof_of_employment_eligibility'
-    and r.is_obsolete = false
-qualify
-    row_number() over(partition by cf.profile_id, r.country order by cf.created_at desc) = 1
+    select
+        cf.profile_id,
+        cf.status as pow_status,
+        r.country,
+        p.pow_expiration_date
+    from {{ ref('stg_deel_public__contractor_files') }} as cf
+        left join {{ ref('base_contract_requirements') }} r
+            on r.contract_requirement_id = cf.requirement_id
+        left join {{ ref('stg_deel_public__profile') }} p
+            on p.profile_id = cf.profile_id
+    where
+        r.category = 'proof_of_employment_eligibility'
+        and r.is_obsolete = false
+    qualify
+        row_number() over(partition by cf.profile_id, r.country order by cf.created_at desc) = 1
 ),
 
 eor_final_payments as (
-select
-    efp.eor_contract_id,
-    count(distinct i.invoice_id) as ct
-from {{ source('deel_public', 'eor_final_payments') }} efp
-    join {{ active_snapshot('payment_cycle_snapshot') }} pc
-        on efp.cycle_id = pc.payment_cycle_id
-    join {{ active_snapshot('hourly_report_snapshot') }} hr
-        on pc.payment_cycle_id = hr.payment_cycle_id
-    join {{ active_snapshot('invoices_snapshot') }} i
-        on hr.invoice_id = i.invoice_id
-where i.deleted_at is null
-    and hr.deleted_at is null
-    and i.status in ('paid')
-    and i.type = 'PAYMENT'
-group by 1
-having ct > 0
+    select
+        efp.eor_contract_id,
+        count(distinct i.invoice_id) as ct
+    from {{ source('deel_public', 'eor_final_payments') }} efp
+        join {{ ref('stg_deel_public__payment_cycle') }} pc
+            on efp.cycle_id = pc.payment_cycle_id
+        join {{ ref('stg_deel_public__hourly_report') }} as hr
+            on pc.payment_cycle_id = hr.payment_cycle_id
+        join {{ ref('base_invoices') }} i
+            on hr.invoice_id = i.invoice_id
+    where i.deleted_at is null
+        and hr.deleted_at is null
+        and i.status in ('paid')
+        and i.type = 'PAYMENT'
+    group by 1
+    having ct > 0
 ),
 
 employee_cost_country as (
     select
-
         country_id,
         country_code,
         supports_automatic_quote_generation
@@ -151,6 +152,22 @@ msa_details as (
         and ad.deleted_at is null
     qualify
         row_number() over(partition by cad.eor_contract_id order by ad.effective_date desc) = 1
+),
+
+expected_pay_date as (
+    select
+        e.id,
+        min(eve.end) as eor_expected_pay_date
+    from {{ source('deel_public', 'eors') }} as e
+        left join {{ source('deel_employment', 'payroll_settings') }} as ps
+            on ps.payroll_legal_entity_id = e.legalentityid
+            and ps.icp_id = e.icpid
+        left join {{ source('deel_employment', 'payroll_events') }} as eve
+            on eve.payroll_settings_id = ps.id
+            and eve.state in ('OPEN', 'LOCKED')
+            and eve.end > current_date()
+            and eve.type = 'REGULAR'
+    group by 1
 )
 
 select
@@ -198,6 +215,8 @@ select
         es.late_start_date
     ) as late_start_date,
     es.end_date,
+    epd.eor_expected_pay_date,
+    es.end_date is not null as is_definite_contract,
     ec.exclusivity_end,
     ec.employment_country,
     ecc.supports_automatic_quote_generation,
@@ -217,6 +236,7 @@ select
     es.employee_personal_id,
     es.employment_type,
     es.employee_qualification,
+    es.time_off_type,
     es.sent_to_client_at,
     es.sent_to_employee_at,
     c.currency as currency,
@@ -322,13 +342,13 @@ select
     msa.is_offboarding_fee_required
 
 from 
-    {{ active_snapshot('eor_contract_snapshot') }} ec
-    left join {{ active_snapshot('eor_sow_snapshot') }} es
+    {{ ref('stg_deel_public__eor_contracts') }} ec
+    left join {{ ref('stg_deel_public_eor__eor_sow') }} es
         on es.eor_contract_id = ec.eor_contract_id
         and es.status = 'active'
-    left join {{ active_snapshot('contract_snapshot') }} c
+    left join {{ ref('stg_deel_public__contract') }} c
         on c.contract_id = ec.contract_id 
-    left join {{ active_snapshot('contract_snapshot') }} empc
+    left join {{ ref('stg_deel_public__contract') }} empc
         on empc.contract_id = ec.employee_contract_id
     left join {{ ref("stg_deel_mobility__subscriptions") }} as sub
         on sub.contract_oid = c.contract_oid
@@ -353,3 +373,5 @@ from
         on ecc.country_code = ec.employment_country
     left join msa_details msa
         on msa.eor_contract_id = ec.eor_contract_id
+    left join expected_pay_date epd
+        on epd.id = ec.eor_id

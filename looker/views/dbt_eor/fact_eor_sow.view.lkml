@@ -7,6 +7,11 @@ view: fact_eor_sow {
     sql: ${TABLE}."AMENDED_ITEMS" ;;
   }
 
+  dimension: amended_items_for_legal_review {
+    type: string
+    sql: ${TABLE}."AMENDED_ITEMS_FOR_LEGAL_REVIEW" ;;
+  }
+
   dimension: amendments_order {
     type: number
     sql: ${TABLE}."AMENDMENTS_ORDER" ;;
@@ -223,6 +228,11 @@ view: fact_eor_sow {
   dimension: is_last_amendment {
     type: yesno
     sql: ${TABLE}."IS_LAST_AMENDMENT" ;;
+  }
+
+  dimension: is_legal_amendment {
+    type: yesno
+    sql: ${TABLE}."IS_LEGAL_AMENDMENT" ;;
   }
 
   dimension: job_title {

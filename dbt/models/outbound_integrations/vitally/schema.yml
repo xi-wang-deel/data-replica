@@ -408,6 +408,10 @@ models:
         description: |
           {{ doc("vitally_accounts_history__churn_predicted_at") }}
 
+      - name: average_ticket_sentiment
+        description: |
+          {{ doc("vitally_accounts_history__average_ticket_sentiment") }}
+
       - name: pts_target_first_payment_date
         description: |
           {{ doc("vitally_accounts_history__pts_target_first_payment_date") }}

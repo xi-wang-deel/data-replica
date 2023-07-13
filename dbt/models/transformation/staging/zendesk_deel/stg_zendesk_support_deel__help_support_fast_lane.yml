@@ -1,0 +1,92 @@
+version: 2
+
+models:
+
+  - name: stg_zendesk_support_deel__help_support_fast_lane
+    description: |
+      Data Owner: Javier Gamboa, CX Data
+      
+      Slack Channel ID: C0514AZSN9Z
+
+      OPS Owner: Lolu Olaoye (jesuloluwa@deel.com)
+
+      Fast Lane Escalated Tickets in Slack Channel
+      Fivretran documentation link: https://docs.google.com/spreadsheets/d/1E-ENuW3BGnb6GDamPJyXvJP1jGA1XBNDmVaFYDdOlSU/edit#gid=1494063400
+
+    columns:
+
+      - name: id_row
+        description: |
+          {{ doc("gsheet_deel_help_support_fast_lane__id_row") }}
+
+      - name: requester
+        description: |
+          {{ doc("gsheet_deel_help_support_fast_lane__requester") }}
+
+      - name: created_time
+        description: |
+          {{ doc("gsheet_deel_help_support_fast_lane__created_time") }}
+
+      - name: requester_department
+        description: |
+          {{ doc("gsheet_deel_help_support_fast_lane__requester_department") }}
+
+      - name: reason_for_fast_lane
+        description: |
+          {{ doc("gsheet_deel_help_support_fast_lane__reason_for_fast_lane") }}
+
+      - name: support_category
+        description: |
+          {{ doc("gsheet_deel_help_support_fast_lane__support_category") }}
+
+      - name: zendesk_link
+        description: |
+          {{ doc("gsheet_deel_help_support_fast_lane__zendesk_link") }}
+
+      - name: zendesk_ticket_link
+        description: |
+          {{ doc("gsheet_deel_help_support_fast_lane__zendesk_ticket_link") }}
+
+      - name: jira_link
+        description: |
+          {{ doc("gsheet_deel_help_support_fast_lane__jira_link") }}
+
+      - name: jira_issue_link
+        description: |
+          {{ doc("gsheet_deel_help_support_fast_lane__jira_issue_link") }}
+
+      - name: jira_assignee
+        description: |
+          {{ doc("gsheet_deel_help_support_fast_lane__jira_assignee") }}
+
+      - name: customer_email
+        description: |
+          {{ doc("gsheet_deel_help_support_fast_lane__customer_email") }}
+
+      - name: admin_contract_link
+        description: |
+          {{ doc("gsheet_deel_help_support_fast_lane__admin_contract_link") }}
+
+      - name: issue_description
+        description: |
+          {{ doc("gsheet_deel_help_support_fast_lane__issue_description") }}
+
+      - name: approver
+        description: |
+          {{ doc("gsheet_deel_help_support_fast_lane__approver") }}
+
+      - name: approval_time
+        description: |
+          {{ doc("gsheet_deel_help_support_fast_lane__approval_time") }}
+
+      - name: company_trust_source
+        description: |
+          {{ doc("gsheet_deel_help_support_fast_lane__company_trust_source") }}
+
+      - name: approval_time
+        description: |
+          {{ doc("gsheet_deel_help_support_fast_lane__company_trust_main_issue_driver") }}
+
+      - name: reviews_team_approval_status
+        description: |
+          {{ doc("gsheet_deel_help_support_fast_lane__reviews_team_approval_status") }}

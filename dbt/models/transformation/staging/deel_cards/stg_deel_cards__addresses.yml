@@ -1,0 +1,19 @@
+version: 2
+
+models:
+  - name: stg_deel_cards__addresses
+    description: |
+      Data Owner: Daniel Horvath, Connectivity & Fintech
+      
+      Slack Channel ID: C05BE04PLTF
+      
+      DEV Owner: Deel Cards
+
+      Staging model for the deel_cards.adresses source.
+
+    columns:
+      - name: address_id
+        description: ''
+        tests:
+          - unique
+          - not_null

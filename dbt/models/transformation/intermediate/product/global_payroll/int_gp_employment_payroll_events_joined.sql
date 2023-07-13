@@ -38,6 +38,7 @@ final as (
         -- Strings
         employment_payroll_events.employee_status,
         payroll_events.state as payroll_event_state,
+        gp_employment.employee_number,
 
         -- Booleans
         gp_employment.is_migrated_from_previous_payroll_provider,

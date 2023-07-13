@@ -362,11 +362,16 @@ last_contractor_changes as (
     group by 1
 ),
 
-has_eor_adjustments_needing_approval as (
-    select distinct eor_contract_id
+eor_adjustments as (
+
+    select 
+        eor_contract_id,
+        count(case when status = 'NEEDS_APPROVAL' then adjustment_request_id end) as adjustments_needing_approval,
+        count(case when has_fixed_adjustment_from_quote_flow = true then adjustment_request_id else false end) as has_fixed_adjustment_from_quote_flow
     from
-        {{ ref('stg_deel_eor_experience__eor_adjustment_requests') }}
-    where status = 'NEEDS_APPROVAL'
+        {{ ref('int_eor_adjustment_requests') }}
+    group by 1
+
 ),
 
 terminations as (
@@ -378,6 +383,7 @@ terminations as (
         t.type as termination_type
     from {{ ref('eor_termination_flows') }} t
     where t.status != 'CANCELLED'
+        and t.cancelled_at is null
     qualify row_number() over(partition by t.eor_contract_id order by t.created_at desc) = 1
 ),
 
@@ -409,7 +415,8 @@ eor_country_data as (
     select
 
         country_data_id,
-        is_fx_currency_allowed
+        is_fx_currency_allowed,
+        is_ea_wet_ink_signature_required
 
     from {{ ref('dim_eor_country_data') }}
 ),
@@ -445,6 +452,7 @@ select
     ec.late_start_date,
     coalesce(ec.late_start_date,ec.start_date) as actual_start_date,
     ec.end_date,
+    ec.eor_expected_pay_date,
     ec.exclusivity_end,
     ec.employment_country,
     coalesce(ec.supports_automatic_quote_generation, false) as supports_automatic_quote_generation,
@@ -471,6 +479,7 @@ select
     ec.salary_usd,
     ec.signing_bonus,
     ec.signing_bonus_usd,
+    ec.signing_bonus is not null as has_signing_bonus,
     ec.deposit_months, 
     ec.health_allowance,
     ec.health_insurance_plan_status,
@@ -495,16 +504,21 @@ select
     ec.health_benefit,
     ec.variable,
     ec.annual_variable_compensation,
+    ec.variable is not null as has_variable_compensation,
     ec.organization_type,
     ec.holidays_type,
     ec.probation_period_type,
     ec.probation_period,
+    ec.probation_period is not null as has_probation_period,
     dateadd(day, ec.probation_period, actual_start_date) as end_of_probation_period,
+    ec.time_off_type,
+    ec.is_definite_contract,
     ec.is_ea_review_enabled,
     ec.ea_client_reviewed_at,
     ec.ea_request_changes_reason,
     eorcountry.is_fx_currency_allowed,
     ec.is_fx_contract,
+    eorcountry.is_ea_wet_ink_signature_required,
     ec.ending_type,
     ec.ending_additional_info,
     ec.ending_additional_info['reason'] as ending_info_reason,
@@ -619,7 +633,8 @@ select
     wfthe.first_time_healthcare_enrolled,
     iff(wftho.first_time_healthcare_offered is null, false, true) as was_healthcare_ever_offered,
     iff(wfthe.first_time_healthcare_enrolled is null, false, true) as was_healthcare_ever_enrolled,
-    heana.eor_contract_id is not null as has_adjs_to_approve,
+    iff(eoradj.adjustments_needing_approval > 0, true, false) as has_adjs_to_approve,
+    iff(eoradj.has_fixed_adjustment_from_quote_flow > 0, true, false) as has_fixed_adjustment_from_quote_flow,
     -- if salary changes before start date use start date
    convert_timezone(
         case ec.timezone -- Move case to fact_contract and read from it
@@ -683,8 +698,8 @@ from
         on wftho.eor_contract_id = ec.eor_contract_id
     left join was_first_time_healthcare_enrolled wfthe
         on wfthe.eor_contract_id = ec.eor_contract_id
-    left join has_eor_adjustments_needing_approval heana
-        on heana.eor_contract_id = ec.eor_contract_id
+    left join eor_adjustments eoradj
+        on eoradj.eor_contract_id = ec.eor_contract_id
     left join terminations t
         on t.eor_contract_id = ec.eor_contract_id
     left join has_invoices_w_mobility_revenue himr

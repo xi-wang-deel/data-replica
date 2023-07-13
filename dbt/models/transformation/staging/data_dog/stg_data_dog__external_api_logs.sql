@@ -1,3 +1,5 @@
+-- stg_data_dog__external_api_logs.sql
+
 {{
   config(
     materialized = 'view',

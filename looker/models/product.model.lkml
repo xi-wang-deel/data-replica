@@ -107,13 +107,19 @@ explore: integrations_activity {
     sql_on: ${organization.csm_id} = ${customer_success_manager.user_id};;
   }
 
+  join: fact_resources_slack {
+    type: left_outer
+    relationship: many_to_many
+    sql_on: ${fact_resources_slack.integration_id} = ${integrations_activity.integration_id} ;;
+  }
+
   join: account_owner {
     from: dim_salesforce_user
     type: left_outer
     relationship: many_to_one
     sql_on: ${organization.owner_id} = ${account_owner.user_id} ;;
   }
-}
+  }
 
 explore: integrations_churn_and_retention{
   from: fact_integrations_churn_and_retention
@@ -730,6 +736,19 @@ explore: fact_heap_events {
     relationship: many_to_one
     sql_on: ${fact_heap_events.parameter_contract_oid} = ${fact_contracts.contract_oid} ;;
   }
+
+  join: msa_contracts {
+    from: fact_contracts
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_contracts.shield_msa_contract_id} = ${msa_contracts.contract_id};;
+  }
+
+  join: ip_ct {
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_heap_events.heap_user_id} = ${ip_ct.heap_user_id};;
+  }
 }
 
 explore: total_products_per_organization{
@@ -776,6 +795,10 @@ explore: new_roles_per_organization{
 
 explore: total_org_and_team_roles{
   description: "This explore shows if the total roles (team and organization) with their respective org and profile count and total orgs. This explore will be used for Platform team OKRs for Q2.2023"
+}
+
+explore: fact_user_activity{
+  description: "This explore shows the number of active and blocked users over time in Deel"
 }
 
 explore: deel_pto_zendesk_assignments {

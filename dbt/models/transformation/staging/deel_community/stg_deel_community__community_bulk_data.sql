@@ -17,7 +17,7 @@ with final as (
         conversation_uid,
         board_uid,
         user_uid,
-        user_sso_id,
+        user_sso_id as profile_id,
         survey_id,
         target_user_uid,
         message_uid,

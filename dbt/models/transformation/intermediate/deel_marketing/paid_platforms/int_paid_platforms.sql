@@ -62,6 +62,22 @@ unioned as (
     select * from tiktok
 ),
 
+aggregated as (
+    select
+        traffic_date,
+        iso_country_code_2,
+        lower(campaign_name) as campaign_name,
+        lower(campaign_join_key) as campaign_join_key,
+        platform_source,
+        platform_medium,
+        max(campaign_id) as campaign_id,
+        sum(num_clicks) as num_clicks,
+        sum(num_impressions) as num_impressions,
+        sum(cost) as cost
+    from unioned
+    {{ dbt_utils.group_by(n=6) }}
+),
+
 final as (
     select
         {{ dbt_utils.surrogate_key(['traffic_date',
@@ -71,18 +87,8 @@ final as (
                                     'iso_country_code_2'
                                     ]
                                       ) }} as date_campaign_country_id,
-        traffic_date,
-        iso_country_code_2,
-        campaign_name,
-        campaign_join_key,
-        platform_source,
-        platform_medium,
-        max(campaign_id) as campaign_id,
-        sum(num_clicks) as num_clicks,
-        sum(num_impressions) as num_impressions,
-        sum(cost) as cost
-    from unioned
-    {{ dbt_utils.group_by(n=7) }}
+        *
+    from aggregated
 )
 
 select * from final

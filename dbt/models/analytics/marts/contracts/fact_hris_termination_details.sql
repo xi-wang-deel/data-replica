@@ -1,3 +1,5 @@
+-- fact_hris_termination_details.sql
+
 {{
   config(
     materialized = 'table',
@@ -8,38 +10,79 @@
   )
 }}
 
-select
-    -- IDs
-    t.termination_id,
-    t.profile_id,
-    t.termination_reason_id,
-    t.responsibility_assignee,
-    t.executed_by,
-    t.contract_id,
-    t.agent_profile_id,
+with total_processing_time as (
+    select
+        termination_details_id,
+        sum(minutes_in_step) as total_processing_minutes
+    from {{ ref('int_hris_termination_step_duration') }}
+    group by 1
+),
 
-    -- Strings
-    t.additional_details,
-    t.status,
-    t.type,
-    t.state,
-    t.payroll_type,
+prm as (
+    select
+        termination_details_id,
+        icp_profile_id
+    from {{ ref('stg_deel_public__hris_termination_requests_prms') }}
+    qualify row_number() over (partition by termination_details_id order by updated_at desc) = 1
+),
 
-    -- Numerics
-    t.confirmed_vacation_days_used,
+final as (
+    select
+        -- IDs
+        t.termination_id,
+        t.profile_id,
+        t.termination_reason_id,
+        t.responsibility_assignee,
+        t.executed_by,
+        t.contract_id,
+        t.agent_profile_id,
+        prm.icp_profile_id,
 
-    -- Booleans
-    t.is_voluntary,
-    t.confirmed_client_notification,
+        -- Strings
+        t.additional_details,
+        t.status,
+        t.type,
+        t.state,
+        t.payroll_type,
+        tsr.state as severance_state,
+        tsr.type as severance_type,
+        tsr.time_unit as severance_time_unit,
+        tsr.amount as severance_amount,
+        tsr.currency as severance_currency,
 
-    -- Dates
+        -- Numerics
+        t.confirmed_vacation_days_used,
+        tpt.total_processing_minutes,
 
-    -- Timestamps
-    t.effective_from,
-    t.created_at,
-    t.last_date_of_work,
-    t.desired_end_date
+        -- Booleans
+        t.is_voluntary,
+        t.confirmed_client_notification,
+        htc.is_termination_marked_open,
+        htc.is_vacation_days_confirmed_with_client,
+        htc.is_severance_confirmed_with_icp,
+        htc.is_end_date_confirmed_with_client,
 
-    -- Semi-structured data
+        -- Dates
 
-from {{ ref('int_hris_termination_details') }} as t
+        -- Timestamps
+        t.effective_from,
+        t.created_at,
+        t.last_date_of_work,
+        t.desired_end_date
+
+        -- Semi-structured data
+
+    from
+        {{ ref('stg_deel_public__hris_termination_details') }} as t
+        left join {{ ref('stg_deel_public__hris_termination_checks') }} as htc
+            on htc.termination_details_id = t.termination_id
+        left join prm
+            on prm.termination_details_id = t.termination_id
+        left join total_processing_time as tpt
+            on tpt.termination_details_id = t.termination_id
+        left join {{ ref('stg_deel_public__hris_termination_severance_requests') }} as tsr
+            on tsr.termination_details_id = t.termination_id
+)
+
+select *
+from final

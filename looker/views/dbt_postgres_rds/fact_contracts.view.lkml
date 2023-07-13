@@ -99,6 +99,11 @@ view: fact_contracts {
     sql: ${TABLE}."CONTRACT_OID" ;;
   }
 
+  dimension: shield_msa_contract_id {
+    type: number
+    sql: ${TABLE}."SHIELD_MSA_CONTRACT_ID" ;;
+  }
+
   dimension: admin_dash_link {
     type: string
     sql: ${TABLE}."ADMIN_DASH_LINK";;
@@ -483,6 +488,11 @@ view: fact_contracts {
   dimension: month_scaling {
     type: number
     sql: ${TABLE}."MONTH_SCALING" ;;
+  }
+
+  dimension: payment_cycle_scale {
+    type: string
+    sql: ${TABLE}."PAYMENT_CYCLE_SCALE" ;;
   }
 
   dimension: salary_histogram_bucket {

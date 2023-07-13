@@ -2,8 +2,9 @@ version: 2
 
 models:
     - name: emails
-      description: >
-        Owner: Petter Premberg
+      description: |
+        Data Owner: Petter Premberg, Revenue & Growth
+        Slack Channel ID: C05B2CB4THD
         
         Aggregated data on email level, with timestamps when an email was first delivered, opened, etc
       columns:

@@ -114,6 +114,13 @@ explore: salesforce_opportunities {
       and ${salesforce_opportunities.opportunity_owner_sub_region} = ${revops_new_logo_targets.sub_region}
       and ${salesforce_opportunities.opportunity_owner_segment} = ${revops_new_logo_targets.segment};;
   }
+
+  join: dim_country {
+    view_label: "Opportunity Geo"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${salesforce_opportunities.account_billing_country_name} = ${dim_country.country} ;;
+  }
 }
 
 explore: salesforce_prospects {

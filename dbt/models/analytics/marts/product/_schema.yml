@@ -1,0 +1,19 @@
+version: 2
+
+models:
+  - name: fact_user_activity
+    description:  |
+      Data Owner: Elijah Evans, Platform Data Team
+
+      Slack Channel ID: C053J8H89K2
+
+      DEV Owner: 
+
+      User activity table. Each row is: day + number of users and blocked users on that day
+
+    columns:
+      - name: date
+        description: "Date"
+        tests:
+          - unique
+          - not_null

@@ -4,8 +4,10 @@ models:
 
     - name: stg_salesforce_deel__users
       description: |
-        Data Owner: Petter Premberg
+        Data Owner: Petter Premberg, Revenue & Growth
       
+        Slack Channel ID: C05B2CB4THD
+        
         Salesforce Users (internal Deel employees)
 
       columns:

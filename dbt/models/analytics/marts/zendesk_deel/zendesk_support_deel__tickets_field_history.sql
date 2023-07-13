@@ -10,6 +10,11 @@ with ticket_field_history as (
     from {{ ref('int_zendesk_support_deel__tickets_field_history') }}
 ),
 
+ticket_sla_metrics as (
+    select *
+    from {{ ref('int_zendesk_support_deel__slas') }}
+),
+
 incremental_count_of_cx_distinct_assignees as (
     select
            t.ticket_id,
@@ -53,6 +58,7 @@ select
     t.group_name,
     t.group_updated_at,
     t.group_assigned,
+    t.group_assigned_category,
     t.is_support_l1_group,
     t.new_status,
     t.previous_status,
@@ -90,7 +96,9 @@ select
     t.days_since_created,
     iff(t.field_name = 'assignee_id' and t.value is not null, count(ica.number_of_distinct_assignees) over (partition by ica.ticket_id order by ica.updated asc), null) as incremental_count_assignees,
     iff(t.field_name = 'assignee_id' and t.value is not null, count(ica.number_of_cx_distinct_assignees) over (partition by ica.ticket_id order by ica.updated asc), null) as incremental_count_cx_assignees,
-    iff(ica.number_of_cx_distinct_assignees = 1, sum(ica.number_of_cx_distinct_assignees) over (partition by ica.ticket_id, ica.number_of_cx_distinct_assignees = 1 order by ica.updated asc), null) as incremental_count_distinct_cx_assignees
+    iff(ica.number_of_cx_distinct_assignees = 1, sum(ica.number_of_cx_distinct_assignees) over (partition by ica.ticket_id, ica.number_of_cx_distinct_assignees = 1 order by ica.updated asc), null) as incremental_count_distinct_cx_assignees,
+    s.sla_name,
+    s.sla_breached_at
 
     -- IDs
 
@@ -119,3 +127,7 @@ left join incremental_count_of_cx_distinct_assignees as ica
     on ica.ticket_id = t.ticket_id
     and ica.updated = t.updated
     and ica.value = t.value
+left join ticket_sla_metrics as s
+    on s.ticket_id = t.ticket_id
+    and s.metric = t.field_name
+    and t.updated >= (s.sla_applied_at - interval '5 second')

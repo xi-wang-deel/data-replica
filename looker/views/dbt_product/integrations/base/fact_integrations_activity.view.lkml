@@ -70,6 +70,26 @@ view: fact_integrations_activity {
     sql: ${TABLE}."IS_TIME_OFF_PLUGIN_ENABLED" ;;
   }
 
+  dimension: is_enabled_notification_plugin {
+    type: yesno
+    sql: ${TABLE}."IS_ENABLED_NOTIFICATION_PLUGIN" ;;
+  }
+
+  dimension: is_adjustment_pending_for_approval_enabled {
+    type: yesno
+    sql: ${TABLE}."IS_ADJUSTMENT_PENDING_FOR_APPROVAL_ENABLED" ;;
+  }
+
+  dimension: is_contract_amendment_ready_to_sign_enabled {
+    type: yesno
+    sql: ${TABLE}."IS_CONTRACT_AMENDMENT_READY_TO_SIGN_ENABLED" ;;
+  }
+
+  dimension: is_adjustment_contract_ready_to_sign_enabled {
+    type: yesno
+    sql: ${TABLE}."IS_ADJUSTMENT_CONTRACT_READY_TO_SIGN_ENABLED" ;;
+  }
+
   dimension: is_month_last_day_or_now {
     type: yesno
     sql: ${TABLE}."IS_MONTH_LAST_DAY_OR_NOW" ;;
@@ -90,6 +110,11 @@ view: fact_integrations_activity {
     sql: ${TABLE}."STATUS" ;;
   }
 
+  dimension: sync_status {
+    type: string
+    sql: ${TABLE}."SYNC_STATUS" ;;
+  }
+
   dimension: type {
     type: string
     sql: ${TABLE}."TYPE" ;;
@@ -99,4 +124,26 @@ view: fact_integrations_activity {
     type: count
     drill_fields: []
   }
+
+  measure: count_notification_plugins_enabled {
+    type: count
+    filters: [is_enabled_notification_plugin: "true"]
+  }
+
+  measure: count_adjustment_pending_approval_enabled {
+    type: count
+    filters: [is_adjustment_pending_for_approval_enabled: "true"]
+  }
+
+  measure: count_contract_amendment_ready_to_sign_enabled {
+    type: count
+    filters: [is_contract_amendment_ready_to_sign_enabled: "true"]
+  }
+
+  measure: count_adjustment_contract_ready_to_sign_enabled {
+    type: count
+    filters: [is_adjustment_contract_ready_to_sign_enabled: "true"]
+  }
+
+
 }

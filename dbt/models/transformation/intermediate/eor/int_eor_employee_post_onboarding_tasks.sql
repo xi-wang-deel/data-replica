@@ -9,6 +9,7 @@
 with eor_onboarding_tasks as (
     select
         eor_contract_id,
+        updated_at,
         social_security_enrollment_status as social_security_enrollment,
         medical_check_status as medical_check,
         mandatory_trainings_status as mandatory_trainings,
@@ -36,6 +37,7 @@ final as (
     select
         {{ dbt_utils.surrogate_key(['eor_contract_id', 'task_name']) }} as unique_key,
         eor_contract_id,
+        updated_at,
         task_name,
         task_status
 
