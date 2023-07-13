@@ -31,12 +31,15 @@ final as (
         /* custom logic in upstream model to reflect gp contract status in reality based on payroll events
            to be replaced by original contract status in contracts table after product fixes the gap */
         gp_employments.actual_contract_status,
+        gp_contracts.name as name,
+        gp_employments.employee_number,
 
         -- Booleans
         gp_employments.is_payroll_entity_setting_active,
         gp_employments.is_migrated_from_previous_payroll_provider,
 
         -- Dates
+        gp_contracts.created_at as contract_created_at,
         gp_employments.starter_cycle_start_date,
         gp_employments.leaver_cycle_start_date,
         gp_employments.first_cycle_generated_start_date,

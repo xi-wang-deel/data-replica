@@ -45,6 +45,7 @@ employment_cycle_flag as (
         employment_cycles.gp_contract_id,
         employment_cycles.payroll_settings_id,
         employment_cycles.client_team_id,
+        employment_cycles.employee_number,
         employment_cycles.is_migrated_from_previous_payroll_provider,
         first_cycle.cycle_start_date as starter_cycle_start_date,
         last_cycle.cycle_start_date as leaver_cycle_start_date,
@@ -55,8 +56,7 @@ employment_cycle_flag as (
         on employment_cycles.employment_id = last_cycle.employment_id
     left join first_cycle
         on employment_cycles.employment_id = first_cycle.employment_id
-
-    group by 1,2,3,4,5,6,7,8,9
+    {{ dbt_utils.group_by(n=10) }}
 ),
 
 employment_activity as (
@@ -67,6 +67,7 @@ employment_activity as (
         gp_contract_id,
         payroll_settings_id,
         client_team_id,
+        employee_number,
         is_migrated_from_previous_payroll_provider,
 
         starter_cycle_start_date,
@@ -105,6 +106,8 @@ final as (
             when date_trunc('month', current_date()) > employment_activity.activity_end_month
                 then 'completed'
         end as actual_contract_status,
+        employment_activity.employee_number,
+
 
         -- Booleans
         gp_entity_settings.is_payroll_entity_setting_active,

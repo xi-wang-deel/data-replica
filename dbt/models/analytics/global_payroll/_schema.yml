@@ -65,9 +65,21 @@ models:
         description:
           Actual contract status depending on payroll events of the employment
 
+      - name: name
+        description: |
+          Contract(or) Name
+
+      - name: employee_number
+        description: |
+          {{ doc("deel_employment_employments__employee_number") }} 
+
       - name: is_payroll_entity_active
         description: |
           {{ doc("deel_employment_payroll_settings__is_active") }}
+
+      - name: contract_created_at
+        description:
+           Contract creation date
 
       - name: starter_cycle_start_date
         description:
