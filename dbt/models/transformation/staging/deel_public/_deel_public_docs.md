@@ -1562,7 +1562,7 @@ TO DO
 # stg_deel_public__contract
 
 {% docs deel_public_contract__initial_effective_date %}
-The date when the contract was initially signed
+The start date when the contract was first signed
 {% enddocs %}
 
 # stg_deel_public__contract_custom_fields
