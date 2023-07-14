@@ -1,8 +1,10 @@
+-- int_salesforce_accounts_daily.sql
+
 {{ config(
-    schema = "marketing",
-    materialized = "incremental",
+    schema = 'marketing',
+    materialized = 'incremental',
     unique_key = 'account_date_id',
-    tags = ["salesforce"]
+    tags = ['salesforce']
 ) }}
 
 with accounts as (
