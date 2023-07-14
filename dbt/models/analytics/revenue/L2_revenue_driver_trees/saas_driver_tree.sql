@@ -16,8 +16,7 @@ with saas_revenue_input as (
     from {{ ref('fact_revenues') }} fr
     where
         fr.revenue_stream_id in (28)
-        and fr.contract_id is not null
-    group by 1,2
+    group by 1, 2
 ),
 
 previous_and_next_revenue as (
@@ -74,7 +73,7 @@ final_q as (
         -1 as next_fx_rate
     from previous_and_next_revenue
     where next_revenue is null
-    order by 1,2
+    order by 1, 2
 ),
 
 payment_cycle_input as (
@@ -84,7 +83,7 @@ payment_cycle_input as (
         count(*) as count_payment_cycles
     from {{ ref('fact_payment_cycle') }}
     where status = 'paid'
-    group by 1,2
+    group by 1, 2
 ),
 
 off_cycle_input as (
@@ -94,7 +93,7 @@ off_cycle_input as (
         count(*) as count_off_cycles
     from {{ ref('stg_deel_public__off_cycles') }}
     where status = 'paid'
-    group by 1,2
+    group by 1, 2
 )
 
 select
@@ -108,15 +107,24 @@ select
         when fq.revenue_in_usd = fq.previous_revenue then '3) The same'
     end as level_1,
     case
-        when fq.revenue_in_usd is null and fq.previous_revenue is not null then '1.1) No payment'
+        when fq.revenue_in_usd is null and fq.previous_revenue is not null
+            and fq.contract_id is not null then '1.1) No payment'
         when fq.revenue_in_usd < fq.previous_revenue
-            and fq.fx_rate > fq.previous_fx_rate then '1.2) The same pricing - FX down'
-        when fq.revenue_in_usd < fq.previous_revenue then '1.3) Pricing down'
-        when fq.revenue_in_usd is not null and fq.previous_revenue is null then '2.1) New contracts'
+            and fq.fx_rate > fq.previous_fx_rate
+            and fq.contract_id is not null then '1.2) The same pricing - FX down'
+        when fq.revenue_in_usd < fq.previous_revenue
+            and fq.contract_id is not null then '1.3) Pricing down'
+        when fq.revenue_in_usd is not null and fq.previous_revenue is null
+            and fq.contract_id is not null then '2.1) New contracts'
         when fq.revenue_in_usd > fq.previous_revenue
-            and fq.fx_rate < fq.previous_fx_rate then '2.2) The same pricing - FX up'
-        when fq.revenue_in_usd > fq.previous_revenue then '2.3) Pricing up'
-        when fq.revenue_in_usd = fq.previous_revenue then '3) The same'
+            and fq.fx_rate < fq.previous_fx_rate
+            and fq.contract_id is not null then '2.2) The same pricing - FX up'
+        when fq.revenue_in_usd > fq.previous_revenue
+            and fq.contract_id is not null then '2.3) Pricing up'
+        when fq.revenue_in_usd = fq.previous_revenue
+            and fq.contract_id is not null then '3) The same'
+        when fq.revenue_in_usd > 0
+            and fq.contract_id is null then '4) No contract ID - Manual Inputs'
     end as level_2,
     case
         when level_2 = '1.1) No payment' and fc.completed_at is not null and fc.status in ('completed') then '1.1.1) Contract ended'
@@ -133,7 +141,7 @@ select
     fq.fx_rate,
     fq.previous_fx_rate
 from final_q fq
-join {{ ref('fact_contracts') }} fc
+left join {{ ref('fact_contracts') }} fc
     on fc.contract_id = fq.contract_id
 left join payment_cycle_input pci
     on pci.contract_id = fc.contract_id
