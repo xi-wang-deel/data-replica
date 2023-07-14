@@ -111,8 +111,6 @@ final as (
         c.profile_id,
         c.contract_id,
         c.job_title,
-        c.seniority_level,
-        c.seniority,
         c.contract_country,
         c.contract_type,
         c.contract_status,
