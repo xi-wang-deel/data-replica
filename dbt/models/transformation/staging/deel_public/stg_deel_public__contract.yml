@@ -17,3 +17,7 @@ models:
         tests:
           - unique
           - not_null
+
+      - name: initial_effective_date
+        description: |
+          {{ doc("deel_public_contract__initial_effective_date") }}
