@@ -54,6 +54,7 @@ sources:
       - name: hris_termination_severance_requests
       - name: hris_termination_checks
       - name: hris_termination_steps
+      - name: hris_termination_reasons
       - name: hris_termination_requests_prms
       - name: hris_profiles_custom_fields
       - name: hris_relationships

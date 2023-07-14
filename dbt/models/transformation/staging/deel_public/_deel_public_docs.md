@@ -2132,6 +2132,29 @@ Amount of severance
 {% enddocs %}
 
 
+
+# stg_deel_public__hris_termination_reasons
+
+{% docs deel_public__hris_termination_reasons_termination_reason_id %}
+Unique key for each row
+{% enddocs %}
+
+{% docs deel_public__hris_termination_reasons_organization_id %}
+Related fk to organization
+{% enddocs %}
+
+{% docs deel_public__hris_termination_reasons_termination_reason %}
+Termination reason
+{% enddocs %}
+
+{% docs deel_public__hris_termination_reasons_is_common %}
+Boolean for if reason is shared across orgs
+{% enddocs %}
+
+{% docs deel_public__hris_termination_reasons_is_global_payroll %}
+Boolean for if reason is for GP
+{% enddocs %}
+
 # stg_deel_public__worker_document_requirements
 
 {% docs  deel_public_worker_document_requirements__worker_document_requirement_id %}
@@ -2322,11 +2345,3 @@ Reference to the contract for which the document was viewed.
 {% docs  deel_public_worker_document_views__view_date_time %}
 Date when the document was viewed by the worker
 {% enddocs %}
-
-
-
-
-
-
-
-

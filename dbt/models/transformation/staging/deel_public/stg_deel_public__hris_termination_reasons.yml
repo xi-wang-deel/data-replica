@@ -1,0 +1,38 @@
+version: 2
+
+models:
+
+  - name: stg_deel_public__hris_termination_reasons
+    description: |
+      Data Owner: Isin Pesch, Contractor Data Team
+      
+      Slack Channel ID: C05BA8N8F70
+      
+      DEV Owner: Gadi Maizler
+
+      This model is for staging our deel_public.hris_termination_reasons data source in PostgreSQL.
+      
+
+    columns:
+      - name: termination_reason_id
+        description: |
+          {{ doc("deel_public__hris_termination_reasons_termination_reason_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("deel_public__hris_termination_reasons_organization_id") }}
+
+      - name: termination_reason
+        description: |
+          {{ doc("deel_public__hris_termination_reasons_termination_reason") }}
+
+      - name: is_common
+        description: |
+          {{ doc("deel_public__hris_termination_reasons_is_common") }}
+
+      - name: is_global_payroll
+        description: |
+          {{ doc("deel_public__hris_termination_reasons_is_global_payroll") }}
