@@ -41,7 +41,7 @@ models:
           - accepted_values:
               config:
                 severity: warn
-              values: ['PENDING_APPROVAL' , 'AWAITING_PAYMENT', 'REJECTED', 'PAID', 'REMOVED']
+              values: ['PENDING_APPROVAL' , 'AWAITING_PAYMENT', 'REJECTED', 'PAID', 'REMOVED', 'DRAFT']
 
       - name: description
         description: |

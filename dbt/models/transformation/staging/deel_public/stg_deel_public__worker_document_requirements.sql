@@ -10,20 +10,36 @@
 
 with final as (
     select
+
+        --IDs
         id as worker_document_requirement_id,
         organization_id,
+        file_id,
+        template_id,
+        creator_id,
+
+        -- Strings
         name,
         description,
-        created_at,
-        disabled_at,
         hiring_types,
+        action_required,
+        document_type,
+        ip,
+
+        -- Numerics
         expected_quantity_of_files,
+
+        -- Booeleans
         is_required,
-        template_file_id,
+
+        -- Dates
+
+        -- Timestamps
         required_since,
-        updated_at,
-        _fivetran_deleted,
-        _fivetran_synced
+        disabled_at,
+        created_at,
+        updated_at
+
     from {{ source('deel_public', 'worker_document_requirements') }}
 )
 

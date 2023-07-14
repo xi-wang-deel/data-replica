@@ -1,0 +1,76 @@
+version: 2
+
+models:
+  - name: stg_deel_public__templates
+    description: |
+      Data Owner: Isin Pesch, Contractor Data Team
+      
+      Slack Channel ID: C05BA8N8F70      
+
+      DEV Owner: Egor Yatsuk
+
+      This model is for staging the records from the deel_public.templates source.
+
+    columns:
+      - name: template_id
+        description: |
+          {{ doc("deel_public_templates__template_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: team_id
+        description: |
+          {{ doc("deel_public_templates__team_id") }}
+
+      - name: profile_id
+        description: |
+          {{ doc("deel_public_templates__profile_id") }}
+
+      - name: master_template_id
+        description: |
+          {{ doc("deel_public_templates__master_template_id") }}
+
+      - name: google_drive_id
+        description: |
+          {{ doc("deel_public_templates__google_drive_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("deel_public_templates__organization_id") }}
+
+      - name: title
+        description: |
+          {{ doc("deel_public_templates__title") }}
+
+      - name: country
+        description: |
+          {{ doc("deel_public_templates__country") }}
+
+      - name: type
+        description: |
+          {{ doc("deel_public_templates__type") }}
+
+      - name: editor_type
+        description: |
+          {{ doc("deel_public_templates__editor_type") }}
+
+      - name: status
+        description: |
+          {{ doc("deel_public_templates__status") }}
+
+      - name: is_default
+        description: |
+          {{ doc("deel_public_templates__is_default") }}
+
+      - name: is_hidden
+        description: |
+          {{ doc("deel_public_templates__is_hidden") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_public_templates__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_public_templates__updated_at") }}

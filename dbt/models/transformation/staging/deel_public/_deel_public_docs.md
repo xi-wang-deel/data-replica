@@ -2154,3 +2154,194 @@ Boolean for if reason is shared across orgs
 {% docs deel_public__hris_termination_reasons_is_global_payroll %}
 Boolean for if reason is for GP
 {% enddocs %}
+
+# stg_deel_public__worker_document_requirements
+
+{% docs  deel_public_worker_document_requirements__worker_document_requirement_id %}
+PK of the table
+{% enddocs %}
+
+{% docs  deel_public_worker_document_requirements__organization_id %}
+The organization that owns this document
+{% enddocs %}
+
+{% docs  deel_public_worker_document_requirements__file_id %}
+Contains the template of the document. Indicates the reference of File entity
+{% enddocs %}
+
+{% docs  deel_public_worker_document_requirements__template_id %}
+Contains the template of the document. Indicates the reference of Template entity
+{% enddocs %}
+
+{% docs  deel_public_worker_document_requirements__creator_id %}
+Creator, reference to Profile table
+{% enddocs %}
+
+{% docs  deel_public_worker_document_requirements__name %}
+The displayable name of document
+{% enddocs %}
+
+{% docs  deel_public_worker_document_requirements__description %}
+The displayable but optional description
+{% enddocs %}
+
+{% docs  deel_public_worker_document_requirements__hiring_types %}
+The hiring types applicable to this document
+{% enddocs %}
+
+{% docs  deel_public_worker_document_requirements__action_required %}
+Action required to fulfill this document requirements
+{% enddocs %}
+
+{% docs  deel_public_worker_document_requirements__document_type %}
+Define the type of source document used by client
+{% enddocs %}
+
+{% docs  deel_public_worker_document_requirements__ip %}
+IP address during document creation
+{% enddocs %}
+
+{% docs  deel_public_worker_document_requirements__expected_quantity_of_files %}
+The quantity of required files
+{% enddocs %}
+
+{% docs  deel_public_worker_document_requirements__is_required %}
+Indicates if the submission of document is required
+{% enddocs %}
+
+{% docs  deel_public_worker_document_requirements__required_since %}
+Indicates since when the document is required
+{% enddocs %}
+
+{% docs  deel_public_worker_document_requirements__disabled_at %}
+Timestamp when the document disabled
+{% enddocs %}
+
+{% docs  deel_public_worker_document_requirements__created_at %}
+Timestamp when the document was created and sent
+{% enddocs %}
+
+{% docs  deel_public_worker_document_requirements__updated_at %}
+Timestamp when the document was updated
+{% enddocs %}
+
+
+# stg_deel_public__templates
+
+{% docs  deel_public_templates__template_id %}
+PK of the table
+{% enddocs %}
+
+{% docs  deel_public_templates__team_id %}
+Id of the team that template belongs to
+{% enddocs %}
+
+{% docs  deel_public_templates__profile_id %}
+Id of the profile
+{% enddocs %}
+
+{% docs  deel_public_templates__master_template_id %}
+Base template which is used to create this contract
+{% enddocs %}
+
+{% docs  deel_public_templates__google_drive_id %}
+Google Drive ID of the document if editorType is GOOGLE_DOCS
+{% enddocs %}
+
+{% docs  deel_public_templates__organization_id %}
+The organization that owns this template
+{% enddocs %}
+
+{% docs  deel_public_templates__title %}
+Tile of the template
+{% enddocs %}
+
+{% docs  deel_public_templates__country %}
+Country code
+{% enddocs %}
+
+{% docs  deel_public_templates__type %}
+Type of employment
+{% enddocs %}
+
+{% docs  deel_public_templates__editor_type %}
+Type of the editor
+{% enddocs %}
+
+{% docs  deel_public_templates__status %}
+Status of template visibility for client
+{% enddocs %}
+
+{% docs  deel_public_templates__is_default %}
+
+{% enddocs %}
+
+{% docs  deel_public_templates__is_hidden %}
+Determines if master template is visible for selection on ea creation
+{% enddocs %}
+
+{% docs  deel_public_templates__created_at %}
+Timestamp when the template was created
+{% enddocs %}
+
+{% docs  deel_public_templates__updated_at %}
+Timestamp when the template was updated
+{% enddocs %}
+
+
+# stg_deel_public__worker_document_acknowledgements
+
+{% docs  deel_public_worker_document_acknowledgements__worker_document_acknowledgement_id %}
+PK of the table
+{% enddocs %}
+
+{% docs  deel_public_worker_document_acknowledgements__worker_document_requirement_id %}
+Reference to the Worker Document Requirement entity
+{% enddocs %}
+
+{% docs  deel_public_worker_document_acknowledgements__hris_profile_id %}
+Reference to the HRIS Profile that acknowledges the document
+{% enddocs %}
+
+{% docs  deel_public_worker_document_acknowledgements__profile_id %}
+Reference to the Profile that acknowledges the document. This is added just to keep track of the hiring type, it will be deprecated. Use the HRIS Profile instead.
+{% enddocs %}
+
+{% docs  deel_public_worker_document_acknowledgements__contract_id %}
+Reference to the contract for which the document was acknowledged.
+{% enddocs %}
+
+{% docs  deel_public_worker_document_acknowledgements__ip %}
+<code><b>SENSITIVE</b></code> IP address during document acknowledgement
+{% enddocs %}
+
+{% docs  deel_public_worker_document_acknowledgements__acknowledgement_date_time %}
+Date when the document was acknowledged by the worker
+{% enddocs %}
+
+
+# stg_deel_public__worker_document_views
+
+{% docs  deel_public_worker_document_views__worker_document_views_id %}
+PK of the table
+{% enddocs %}
+
+{% docs  deel_public_worker_document_views___worker_document_requirement_id %}
+Reference to the Worker Document Requirement entity.
+{% enddocs %}
+
+{% docs  deel_public_worker_document_views__hris_profile_id %}
+Reference to the HRIS Profile that views the document.
+{% enddocs %}
+
+{% docs  deel_public_worker_document_views__contract_id %}
+Reference to the contract for which the document was viewed.
+{% enddocs %}
+
+{% docs  deel_public_worker_document_views__ip %}
+<code><b>SENSITIVE</b></code> IP address during document view
+{% enddocs %}
+
+{% docs  deel_public_worker_document_views__view_date_time %}
+Date when the document was viewed by the worker
+{% enddocs %}

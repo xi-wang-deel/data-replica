@@ -1,0 +1,84 @@
+version: 2
+
+models:
+  - name: stg_deel_public__worker_document_requirements
+    description: |
+      Data Owner: Isin Pesch, Contractor Data Team
+      
+      Slack Channel ID: C05BA8N8F70      
+
+      DEV Owner: Egor Yatsuk
+
+      This model is for staging the records from the deel_public.worker_document_requirements source.
+
+    columns:
+      - name: worker_document_requirement_id
+        description: |
+          {{ doc("deel_public_worker_document_requirements__worker_document_requirement_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("deel_public_worker_document_requirements__organization_id") }}
+
+      - name: file_id
+        description: |
+          {{ doc("deel_public_worker_document_requirements__file_id") }}
+
+      - name: template_id
+        description: |
+          {{ doc("deel_public_worker_document_requirements__template_id") }}
+
+      - name: creator_id
+        description: |
+          {{ doc("deel_public_worker_document_requirements__creator_id") }}
+
+      - name: name
+        description: |
+          {{ doc("deel_public_worker_document_requirements__name") }}
+
+      - name: description
+        description: |
+          {{ doc("deel_public_worker_document_requirements__description") }}
+
+      - name: hiring_types
+        description: |
+          {{ doc("deel_public_worker_document_requirements__hiring_types") }}
+
+      - name: action_required
+        description: |
+          {{ doc("deel_public_worker_document_requirements__action_required") }}
+
+      - name: document_type
+        description: |
+          {{ doc("deel_public_worker_document_requirements__document_type") }}
+
+      - name: ip
+        description: |
+          {{ doc("deel_public_worker_document_requirements__ip") }}
+
+      - name: expected_quantity_of_files
+        description: |
+          {{ doc("deel_public_worker_document_requirements__expected_quantity_of_files") }}
+
+      - name: is_required
+        description: |
+          {{ doc("deel_public_worker_document_requirements__is_required") }}
+
+      - name: required_since
+        description: |
+          {{ doc("deel_public_worker_document_requirements__required_since") }}
+
+      - name: disabled_at
+        description: |
+          {{ doc("deel_public_worker_document_requirements__disabled_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_public_worker_document_requirements__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_public_worker_document_requirements__updated_at") }}

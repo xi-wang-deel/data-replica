@@ -6,6 +6,7 @@ sources:
     tables:
       - name: employments
       - name: employment_payroll_events
+      - name: employment_terms
       - name: payout_packages
       - name: payroll_calendar
       - name: payroll_events

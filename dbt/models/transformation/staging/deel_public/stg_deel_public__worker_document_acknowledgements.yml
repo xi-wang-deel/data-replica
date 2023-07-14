@@ -1,0 +1,44 @@
+version: 2
+
+models:
+  - name: stg_deel_public__worker_document_acknowledgements
+    description: |
+      Data Owner: Isin Pesch, Contractor Data Team
+      
+      Slack Channel ID: C05BA8N8F70      
+
+      DEV Owner: Egor Yatsuk
+
+      This model is for staging the records from the deel_public.worker_document_acknowledgements source which stores the acknowledgements of documents by worker. 
+
+    columns:
+      - name: worker_document_acknowledgement_id
+        description: |
+          {{ doc("deel_public_worker_document_acknowledgements__worker_document_acknowledgement_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: worker_document_requirement_id
+        description: |
+          {{ doc("deel_public_worker_document_acknowledgements__worker_document_requirement_id") }}
+
+      - name: hris_profile_id
+        description: |
+          {{ doc("deel_public_worker_document_acknowledgements__hris_profile_id") }}
+
+      - name: profile_id
+        description: |
+          {{ doc("deel_public_worker_document_acknowledgements__profile_id") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("deel_public_worker_document_acknowledgements__contract_id") }}
+
+      - name: ip
+        description: |
+          {{ doc("deel_public_worker_document_acknowledgements__ip") }}
+
+      - name: acknowledgement_date_time
+        description: |
+          {{ doc("deel_public_worker_document_acknowledgements__acknowledgement_date_time") }}

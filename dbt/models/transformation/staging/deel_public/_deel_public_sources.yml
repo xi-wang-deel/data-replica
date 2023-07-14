@@ -59,6 +59,7 @@ sources:
       - name: hris_profiles_custom_fields
       - name: hris_relationships
       - name: hris_relationship_types
+      - name: hris_employment_sow
       - name: invoice
       - name: invoicepaymentcycles
       - name: invoice_payments_transactions
@@ -163,3 +164,6 @@ sources:
       - name: wav_review_requests
       - name: contract_variable_compensations
       - name: variable_compensations_work_statements
+      - name: templates
+      - name: worker_document_acknowledgements
+      - name: worker_document_views
