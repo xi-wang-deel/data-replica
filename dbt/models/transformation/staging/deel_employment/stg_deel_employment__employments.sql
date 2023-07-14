@@ -36,10 +36,12 @@ with final as (
         registered_by_icp as is_registered_by_icp,
         work_visa as has_work_visa,
         migrated_from_previous_payroll_provider as is_migrated_from_previous_payroll_provider,
+        is_start_date_finalized,
         _fivetran_deleted as is_deleted,
 
         -- Dates
         pto_accrual_start_date,
+        onboarding_due_date,
 
         -- Timestamps
         created_at,

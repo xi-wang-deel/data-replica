@@ -1,0 +1,19 @@
+version: 2
+
+models:
+  - name: stg_deel_public__employee_onboarding_steps
+    description: |
+      Data Owner: Elijah Evans, Platform Data Team
+      
+      Slack Channel ID: C053J8H89K2
+      
+      DEV Owner: 
+
+      Staging file containing employee onboarding step data
+
+    columns:
+      - name: employee_onboarding_step_id
+        description: "Unique id per row"
+        tests:
+          - unique
+          - not_null

@@ -4,6 +4,7 @@ sources:
   - name: deel_employment
     database: RAW
     tables:
+      - name: country_payroll_policies
       - name: employments
       - name: employment_payroll_events
       - name: employment_terms
