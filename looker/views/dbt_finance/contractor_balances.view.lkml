@@ -53,6 +53,11 @@ view: contractor_balances {
     sql: ${TABLE}."NEGATIVE_LOCAL_CURRENCY_BALANCE_OCCURENCE_COUNTER" ;;
   }
 
+  dimension: consecutively_negative_balance_in_days {
+    type: number
+    sql: ${TABLE}."CONSECUTIVELY_NEGATIVE_BALANCE_IN_DAYS" ;;
+  }
+
   dimension: profile_id {
     type: number
     sql: ${TABLE}."PROFILE_ID" ;;

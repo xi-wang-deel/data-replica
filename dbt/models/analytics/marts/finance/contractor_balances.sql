@@ -27,6 +27,8 @@ transaction_history as (
         transaction_type,
         transaction_currency,
 
+        -- This logic is actually INCORRECT in general, as there are transactions that do not adhere to this!
+        -- An example is currency conversion, contract_id: -206
         -- Transform amounts to negative if it's a pay_out:
         case when transaction_type = 'pay_out' then -1 * amount_local_currency else amount_local_currency end as amount_local_currency,
         case when transaction_type = 'pay_out' then -1 * amount_usd else amount_usd end as amount_usd,
@@ -37,7 +39,7 @@ transaction_history as (
         and profile_id > 0
 ),
 
-cumulative_balances as (
+transaction_history_with_cumulative_sums as (
     select
         profile_id,
         transaction_id,
@@ -55,6 +57,142 @@ cumulative_balances as (
         created_at
     from transaction_history
     group by 1, 2, 3, 4, 5, 6, 9
+),
+
+cumulative_balances as (
+    select
+        -- IDs
+        profile_id,
+        transaction_id,
+
+        -- Strings
+        transaction_type,
+        transaction_currency,
+
+        -- Numerics
+        amount_local_currency,
+        amount_usd,
+
+        cumulative_sum_amount_local_currency,
+        cumulative_sum_amount_usd,
+
+        case
+            when cumulative_sum_amount_local_currency < 0
+                then rank() over (partition by profile_id, transaction_currency, cumulative_sum_amount_local_currency < 0 order by created_at)
+        end as negative_local_currency_balance_occurrence_counter,
+
+        -- Booleans
+        (rank() over (partition by profile_id, transaction_currency order by created_at desc) = 1) as is_current_balance,
+
+        -- Dates
+
+        -- Timestamps
+        created_at
+    from transaction_history_with_cumulative_sums
+),
+
+-- The below CTEs are needed to create a counter for consecutive negative balances in terms of days.
+-- We need to answer the question: How many consecutive days passed with a negative balance for a contractor for a specific currency?
+-- Current business need is to track 14 days or more, but this solution will ensure that any number of days can be used.
+contractor_balances_ranking as (
+    select
+        profile_id,
+        transaction_id,
+        transaction_type,
+        transaction_currency,
+
+        amount_local_currency,
+        amount_usd,
+
+        cumulative_sum_amount_local_currency,
+        cumulative_sum_amount_usd,
+
+        negative_local_currency_balance_occurrence_counter,
+
+        is_current_balance,
+
+        created_at,
+
+        -- HELPER FIELDS
+        -- Introduce ranking helper ranking logic
+        row_number() over (partition by profile_id, transaction_currency order by transaction_id) as rn1,
+        row_number() over (partition by profile_id, transaction_currency, negative_local_currency_balance_occurrence_counter is null order by transaction_id) as rn2
+    from cumulative_balances
+),
+
+-- Introduce groups for each consecutive block of days with negative currencies
+contractor_balances_with_grouped_transactions as (
+    select
+        profile_id,
+        transaction_id,
+        transaction_type,
+        transaction_currency,
+
+        amount_local_currency,
+        amount_usd,
+
+        cumulative_sum_amount_local_currency,
+        cumulative_sum_amount_usd,
+
+        negative_local_currency_balance_occurrence_counter,
+
+        is_current_balance,
+
+        created_at,
+
+        -- HELPER FIELDS
+        -- This introduces a "group ID" for each chunk of consecutive records with same currency balance sign (+ or -)
+        -- It's a pretty witty trick ;)
+        rn1 - rn2 as group_id,
+
+        -- Row number within each groups
+        case
+            when negative_local_currency_balance_occurrence_counter is not null
+                then row_number() over (partition by profile_id, transaction_currency, group_id order by transaction_id)
+        end as group_row_number,
+
+        -- Timestamp from the next transaction, or current timestamp if it's the last transaction
+        -- For negative balances
+        coalesce(
+            case
+                when negative_local_currency_balance_occurrence_counter is not null
+                    then lead(created_at) over (partition by profile_id, transaction_currency order by transaction_id)
+            end,
+            current_timestamp()
+        ) as lead_for_negative_created_at,
+
+        -- Calculate the difference (measured in days) between the consecutive transactions
+        datediff('day', created_at, lead_for_negative_created_at) as difference_for_negative_in_days
+    from contractor_balances_ranking
+),
+
+contractor_balances_with_consecutive_negative_balance_counter as (
+    select
+        profile_id,
+        transaction_id,
+        transaction_type,
+        transaction_currency,
+
+        amount_local_currency,
+        amount_usd,
+
+        cumulative_sum_amount_local_currency,
+        cumulative_sum_amount_usd,
+
+        negative_local_currency_balance_occurrence_counter,
+
+        is_current_balance,
+
+        created_at,
+
+        -- HELPER FIELDS
+        -- Sum all over the differences within each group to get since how many days the balance is negative
+        -- but only sum if the local currency balance is negative
+        case
+            when negative_local_currency_balance_occurrence_counter is not null
+                then sum(difference_for_negative_in_days) over (partition by profile_id, transaction_currency, group_id order by created_at)
+        end as consecutively_negative_balance_in_days
+    from contractor_balances_with_grouped_transactions
 ),
 
 final as (
@@ -75,7 +213,9 @@ final as (
 
         case when cumulative_sum_amount_local_currency < 0 then rank()
             over (partition by cb.profile_id, cb.transaction_currency, cb.cumulative_sum_amount_local_currency < 0 order by cb.created_at)
-                end as negative_local_currency_balance_occurence_counter,
+                end as negative_local_currency_balance_occurrence_counter,
+
+        cb.consecutively_negative_balance_in_days,
 
         -- Booleans
         (rank() over (partition by cb.profile_id, cb.transaction_currency order by cb.created_at desc) = 1) as is_current_balance,
@@ -85,7 +225,7 @@ final as (
 
         -- Timestamps
         cb.created_at
-    from cumulative_balances as cb
+    from contractor_balances_with_consecutive_negative_balance_counter as cb
         inner join contractor_profiles as cp
             on cb.profile_id = cp.profile_id
 )
