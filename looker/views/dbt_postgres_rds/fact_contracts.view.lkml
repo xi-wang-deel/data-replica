@@ -169,6 +169,11 @@ view: fact_contracts {
     sql: ${TABLE}."EFFECTIVE_DATE" ;;
   }
 
+  dimension_group: initial_effective_date {
+    type: time
+    sql: ${TABLE}."INITIAL_EFFECTIVE_DATE" ;;
+  }
+
   dimension_group: client_signed {
     type: time
     timeframes: [
