@@ -1179,6 +1179,10 @@ explore: client_balance_transactions {
   }
 }
 
+explore: dim_healthcare_ben_out {
+  label: "ThankBen Export"
+}
+
 # VALUE FORMATS
 
 named_value_format: currency_value_format {
