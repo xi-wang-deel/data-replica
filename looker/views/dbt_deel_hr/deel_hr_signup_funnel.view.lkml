@@ -149,6 +149,6 @@ view: deel_hr_signup_funnel {
 
   measure: sum_non_tfour_orgs_deel_hr_enabled {
     type: sum
-    sql: ${ct_deel_hr_enabled_tfour_orgs} ;;
+    sql: ${ct_deel_hr_enabled_non_tfour_orgs} ;;
   }
 }
