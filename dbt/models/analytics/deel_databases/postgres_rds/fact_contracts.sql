@@ -249,6 +249,7 @@ select
 
     bec.eor_expected_pay_date,
     cs.effective_date,
+    cs.initial_effective_date,
     cs.client_signed_at,
     cs.contractor_signed_at,
     cs.first_sign,

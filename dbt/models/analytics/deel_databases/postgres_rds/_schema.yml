@@ -424,6 +424,10 @@ models:
       - name: effective_date
         description: "Date when contract becomes effective (start date)"
 
+      - name: initial_effective_date
+        description: |
+          {{ doc("deel_public_contract__initial_effective_date") }}
+
       - name: client_signed_at
         description: "Client signature date"
 

@@ -40,6 +40,7 @@ with final as (
         end) as completed_at,
         to_timestamp_ntz(completion_date) as completion_date,
         effective_date,
+        initial_effective_date,
         to_timestamp_ntz(client_signed_at) as client_signed_at,
         to_timestamp_ntz(contractor_signed_at) as contractor_signed_at,
         first_sign,
