@@ -17,6 +17,21 @@ view: dim_gp_employments {
     sql: ${TABLE}."CONTRACT_OID" ;;
   }
 
+  dimension_group: contract_created_at {
+    type: time
+    timeframes: [
+      raw,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    convert_tz: no
+    datatype: date
+    sql: ${TABLE}."CONTRACT_CREATED_AT" ;;
+  }
+
   dimension: contract_status {
     type: string
     sql: ${TABLE}."CONTRACT_STATUS" ;;
@@ -25,6 +40,11 @@ view: dim_gp_employments {
   dimension: employment_id {
     type: string
     sql: ${TABLE}."EMPLOYMENT_ID" ;;
+  }
+
+  dimension: employee_number {
+    type: string
+    sql: ${TABLE}."EMPLOYEE_NUMBER" ;;
   }
 
   dimension_group: first_cycle_generated_start {
@@ -85,6 +105,11 @@ view: dim_gp_employments {
     convert_tz: no
     datatype: date
     sql: ${TABLE}."LEAVER_CYCLE_START_DATE" ;;
+  }
+
+  dimension: name {
+    type: string
+    sql: ${TABLE}."NAME" ;;
   }
 
   dimension: organization_id {
