@@ -12,18 +12,19 @@ with dim_profile as (
 ),
 
 amplitude_sessions as (
-    select * from {{ ref('int_amplitude_sessions') }}
+    select distinct try_to_numeric(user_id) as user_id
+    from {{ ref('int_amplitude_sessions') }}
 ),
 
 final as (
     select
-        object_construct(upper(dim_profile.profile_type), dim_profile.user_id) as groups,
+        object_construct(upper(dim_profile.profile_type), dim_profile.user_id::varchar) as groups,
         object_construct('team_status', dim_profile.team_status,
                      'org_status', dim_profile.org_status) as group_properties
     from
         dim_profile
         inner join amplitude_sessions
-            on dim_profile.user_id = try_to_numeric(amplitude_sessions.user_id)
+            on dim_profile.user_id = amplitude_sessions.user_id
 )
 
 select * from final
