@@ -1,19 +1,46 @@
 version: 2
 
 models:
-
   - name: stg_deel_public__employee_bank_info
     description: |
       Data Owner: Elijah Evans, Platform Team
-      Slack Channel ID: C053J8H89K2
+      
+      Slack Channel ID: C05B5SLE8CX      
 
-      DEV Owner: TBD
+      DEV Owner: 
 
-      This model is for staging the deel_public.employeebankinfo source.
+      Staging model of the employee bank info table in public
 
     columns:
       - name: employee_bank_info_id
-        description: ''
+        description: |
+          {{ doc("deel_public__employee_bank_info_employee_bank_info_id") }}
         tests:
           - unique
           - not_null
+
+      - name: employee_profile_id
+        description: |
+          {{ doc("deel_public__employee_bank_info_employee_profile_id") }}
+
+      - name: status
+        description: |
+          {{ doc("deel_public__employee_bank_info_status") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_public__employee_bank_info_created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_public__employee_bank_info_updated_at") }}
+
+      - name: deleted_at
+        description: |
+          {{ doc("deel_public__employee_bank_info_deleted_at") }}
+
+      - name: payload
+        description: |
+          {{ doc("deel_public__employee_bank_info_payload") }}
+
+

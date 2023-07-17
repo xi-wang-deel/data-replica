@@ -18,7 +18,7 @@ with final as (
 
         -- Strings
         name,
-        status,
+        lower(status) as status,
 
         -- Booleans
         required_for_payroll as is_required_for_payroll,

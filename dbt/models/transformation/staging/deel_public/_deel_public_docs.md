@@ -2050,6 +2050,190 @@ Timestamp of record creation
 {% enddocs %}
 
 
+# stg_deel_public__employee_bank_info
+
+{% docs deel_public__employee_bank_info_employee_bank_info_id %}
+PK showing the unique id of the payment cycle
+{% enddocs %}
+
+{% docs deel_public__employee_bank_info_employee_profile_id %}
+Foreign key to profile table
+{% enddocs %}
+
+{% docs deel_public__employee_bank_info_status %}
+Status of bank info
+{% enddocs %}
+
+{% docs deel_public__employee_bank_info_created_at %}
+Timestamp for record creation
+{% enddocs %}
+
+{% docs deel_public__employee_bank_info_updated_at%}
+Timestamp for record update
+{% enddocs %}
+
+{% docs deel_public__employee_bank_info_deleted_at %}
+Timestamp for record deletion
+{% enddocs %}
+
+{% docs deel_public__employee_bank_info_payload%}
+Json payload for each record
+{% enddocs %}
+
+
+
+# stg_deel_public__employee_onboarding_steps
+
+{% docs deel_public__employee_onboarding_steps_employee_onboarding_step_id %}
+PK showing the unique id of each onboarding step for each employee
+{% enddocs %}
+
+{% docs deel_public__employee_onboarding_steps_eor_contract_id %}
+Foreign key to eor contract table
+{% enddocs %}
+
+{% docs deel_public__employee_onboarding_steps_name %}
+Name of step
+{% enddocs %}
+
+{% docs deel_public__employee_onboarding_steps_status %}
+Status of step
+{% enddocs %}
+
+{% docs deel_public__employee_onboarding_steps_context%}
+Additional data
+{% enddocs %}
+
+{% docs deel_public__employee_onboarding_steps_is_required_for_payroll %}
+Boolean for if step is required for payroll
+{% enddocs %}
+
+{% docs deel_public__employee_onboarding_steps_is_display_for_employee%}
+Boolean
+{% enddocs %}
+
+{% docs deel_public__employee_onboarding_steps_is_display_for_client %}
+Boolean
+{% enddocs %}
+
+{% docs deel_public__employee_onboarding_steps_created_at %}
+Timestamp for record creation
+{% enddocs %}
+
+{% docs deel_public__employee_onboarding_steps_updated_at %}
+Timestamp for record update
+{% enddocs %}
+
+{% docs deel_public__employee_onboarding_steps_deleted_at%}
+Timestamp for record deletion
+{% enddocs %}
+
+
+
+# stg_deel_public__payrolls
+
+{% docs deel_public__payrolls_payroll_id %}
+PK showing the unique id of each row
+{% enddocs %}
+
+{% docs deel_public__payrolls_eor_contract_id %}
+Foreign key to eor contract table
+{% enddocs %}
+
+{% docs deel_public__payrolls_payment_cycle_id %}
+FK to payment cycle table
+{% enddocs %}
+
+{% docs deel_public__payrolls_amendment_user_id %}
+PK to user table
+{% enddocs %}
+
+{% docs deel_public__payrolls_status %}
+Status of payroll
+{% enddocs %}
+
+{% docs deel_public__payrolls_start_at %}
+Payroll start
+{% enddocs %}
+
+{% docs deel_public__payrolls_lock %}
+Indicator for whether payroll is locked
+{% enddocs %}
+
+{% docs deel_public__payrolls_ends_at %}
+End date for payroll
+{% enddocs %}
+
+{% docs deel_public__payrolls_net_payment %}
+Net payment for row
+{% enddocs %}
+
+{% docs deel_public__payrolls_is_amended %}
+Boolean
+{% enddocs %}
+
+{% docs deel_public__payrolls_created_at %}
+Timestamp for record creation
+{% enddocs %}
+
+
+# stg_deel_public__payslips
+
+{% docs deel_public__payslips_payslip_id %}
+PK showing the unique id of each row
+{% enddocs %}
+
+{% docs deel_public__payslips_eor_contract_id %}
+Foreign key to eor contract table
+{% enddocs %}
+
+{% docs deel_public__payslips_employee_profile_id %}
+FK to profile table for employee
+{% enddocs %}
+
+{% docs deel_public__payslips_global_payroll_details_id %}
+{% enddocs %}
+
+{% docs deel_public__payslips_global_payroll_contract_id %}
+{% enddocs %}
+
+{% docs deel_public__payslips_rejected_by_user_id %}
+{% enddocs %}
+
+{% docs deel_public__payslips_uploader_user_id %}
+{% enddocs %}
+
+{% docs deel_public__payslips_published_by %}
+{% enddocs %}
+
+{% docs deel_public__payslips_from_date %}
+{% enddocs %}
+
+{% docs deel_public__payslips_to_date %}
+{% enddocs %}
+
+{% docs deel_public__payslips_filename %}
+{% enddocs %}
+
+{% docs deel_public__payslips_status %}
+{% enddocs %}
+
+{% docs deel_public__payslips_rejected_reason %}
+{% enddocs %}
+
+{% docs deel_public__payslips_rejected_at %}
+{% enddocs %}
+
+{% docs deel_public__payslips_uploaded_at %}
+{% enddocs %}
+
+{% docs deel_public__payslips_published_at %}
+{% enddocs %}
+
+{% docs deel_public__payslips_created_at %}
+{% enddocs %}
+
+
 
 # stg_deel_public__hris_termination_requests_prms
 

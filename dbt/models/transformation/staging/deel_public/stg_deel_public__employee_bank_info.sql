@@ -10,15 +10,25 @@
 
 with final as (
     select
+        -- IDs
         id as employee_bank_info_id,
         employeeid as employee_profile_id,
-        payload,
+
+        -- Strings
         status,
+
+        -- Numerics
+
+        -- Booleans
+
+        -- Timestamps
         createdat as created_at,
         updatedat as updated_at,
         deletedat as deleted_at,
-        _fivetran_deleted,
-        _fivetran_synced
+
+        -- Semi-structured data
+        payload
+
     from {{ source('deel_public', 'employeebankinfo') }}
     where
         _fivetran_deleted = false

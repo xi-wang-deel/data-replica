@@ -3,17 +3,58 @@ version: 2
 models:
   - name: stg_deel_public__employee_onboarding_steps
     description: |
-      Data Owner: Elijah Evans, Platform Data Team
+      Data Owner: Charlie Verrell, EOR Data Team
       
-      Slack Channel ID: C053J8H89K2
+      Slack Channel ID: C05C6K760TA
       
       DEV Owner: 
 
-      Staging file containing employee onboarding step data
+      Staging file containing employee onboarding data by onboarding step
 
     columns:
       - name: employee_onboarding_step_id
-        description: "Unique id per row"
+        description: |
+          {{ doc("deel_public__employee_onboarding_steps_employee_onboarding_step_id") }}
         tests:
           - unique
           - not_null
+
+      - name: eor_contract_id
+        description: |
+          {{ doc("deel_public__employee_onboarding_steps_eor_contract_id") }}
+
+      - name: name
+        description: |
+          {{ doc("deel_public__employee_onboarding_steps_name") }}
+
+      - name: status
+        description: |
+          {{ doc("deel_public__employee_onboarding_steps_status") }}
+
+      - name: context
+        description: |
+          {{ doc("deel_public__employee_onboarding_steps_context") }}
+
+      - name: is_required_for_payroll
+        description: |
+          {{ doc("deel_public__employee_onboarding_steps_is_required_for_payroll") }} 
+
+      - name: is_display_for_employee
+        description: |
+          {{ doc("deel_public__employee_onboarding_steps_is_display_for_employee") }}
+
+      - name: is_display_for_client
+        description: |
+          {{ doc("deel_public__employee_onboarding_steps_is_display_for_client") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_public__employee_onboarding_steps_created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_public__employee_onboarding_steps_updated_at") }}
+
+      - name: deleted_at
+        description: |
+          {{ doc("deel_public__employee_onboarding_steps_deleted_at") }} 
