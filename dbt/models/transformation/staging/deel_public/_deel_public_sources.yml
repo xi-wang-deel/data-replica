@@ -5,6 +5,7 @@ sources:
     database: RAW
     tables:
       - name: advances
+      - name: auto_billing_configurations
       - name: automation_approval_results
       - name: automationrules
       - name: abandoned_contracts
