@@ -10,7 +10,17 @@
   )
 }}
 
-with total_processing_time as (
+with time_to_submit_termination_request as (
+    select
+        termination_details_id,
+        minutes_in_step as minutes_to_submit_termination_request
+    from {{ ref('int_hris_termination_step_duration') }}
+    where
+        action in ('CREATED_FROM_INTEGRATION')
+        and is_current_step = false
+),
+
+total_processing_time as (
     select
         termination_details_id,
         sum(minutes_in_step) as total_processing_minutes
@@ -54,6 +64,7 @@ final as (
         -- Numerics
         t.confirmed_vacation_days_used,
         tpt.total_processing_minutes,
+        tstr.minutes_to_submit_termination_request,
 
         -- Booleans
         t.is_voluntary,
@@ -85,6 +96,8 @@ final as (
             on tsr.termination_details_id = t.termination_id
         left join {{ ref('stg_deel_public__hris_termination_reasons') }} as htr
             on htr.termination_reason_id = t.termination_reason_id
+        left join time_to_submit_termination_request as tstr
+            on tstr.termination_details_id = t.termination_id
 )
 
 select *
