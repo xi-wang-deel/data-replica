@@ -7,6 +7,46 @@ view: dim_gp_employments {
     sql: ${TABLE}."ACTUAL_CONTRACT_STATUS" ;;
   }
 
+  dimension: registration_lead_time {
+    type: string
+    sql: ${TABLE}."REGISTRATION_LEAD_TIME" ;;
+  }
+
+  dimension: is_registered_by_icp {
+    type: yesno
+    sql: ${TABLE}."IS_REGISTERED_BY_ICP" ;;
+  }
+
+  dimension_group: onboarding_due_date {
+    type: time
+    timeframes: [
+      raw,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    convert_tz: no
+    datatype: date
+    sql: ${TABLE}."ONBOARDING_DUE_DATE" ;;
+  }
+
+  dimension_group: onboarding_completed_at {
+    type: time
+    timeframes: [
+      raw,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    convert_tz: no
+    datatype: date
+    sql: ${TABLE}."ONBOARDING_COMPLETED_AT" ;;
+  }
+
   dimension: client_team_id {
     type: number
     sql: ${TABLE}."CLIENT_TEAM_ID" ;;
@@ -122,6 +162,16 @@ view: dim_gp_employments {
     sql: ${TABLE}."PAYROLL_LEGAL_ENTITY_ID" ;;
   }
 
+  dimension: is_onboarded {
+    type: yesno
+    sql: coalesce(${contract_status} in ("in_progress", "completed", "scheduled"), false) ;;
+  }
+
+  dimension: is_late_onboarding {
+    type: yesno
+    sql: coalesce(${onboarding_completed_at_date} > ${onboarding_due_date_date}, false) as is_late ;;
+  }
+
   dimension_group: starter_cycle_start {
     type: time
     timeframes: [
@@ -137,8 +187,24 @@ view: dim_gp_employments {
     sql: ${TABLE}."STARTER_CYCLE_START_DATE" ;;
   }
 
+
   measure: count {
     type: count
     drill_fields: []
+  }
+
+  measure: count_registered {
+    type: count
+    filters: [is_registered_by_icp: "yes"]
+  }
+
+  measure: count_onboarded {
+    type: count
+    filters: [is_onboarded: "yes"]
+  }
+
+  measure: count_late_onboardings {
+    type: count
+    filters: [is_late_onboarding: "yes"]
   }
 }
