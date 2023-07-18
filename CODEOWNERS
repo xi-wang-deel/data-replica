@@ -1,0 +1,10 @@
+# This is the CODEOWNERS file for the Deel Data team
+
+# This determines the PR approval permissions for the deel-data repository
+# More information can be found here: https://docs.google.com/document/d/11sC8bKNIjU1eLOyLdbJyQ3Qxy_4nQn5u_vHx2ufZkcs/edit?usp=sharing
+
+
+# All adhic airflow sql changes require AE approval
+/airflow/dags/sql/adhoc/ @letsdeel/analytics-engineer-data-team
+
+
