@@ -316,6 +316,10 @@ models:
         description: |
           {{ doc("vitally_accounts_history__integrations") }}
 
+      - name: first_integration_date
+        description: |
+          {{ doc("vitally_accounts_history__first_integration_date") }}
+
       - name: source
         description: |
           {{ doc("vitally_accounts_history__source") }}

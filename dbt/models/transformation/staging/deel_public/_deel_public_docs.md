@@ -1559,6 +1559,11 @@ TO DO
 TO DO
 {% enddocs %}
 
+# stg_deel_public__contract
+
+{% docs deel_public_contract__initial_effective_date %}
+The start date when the contract was first signed
+{% enddocs %}
 
 # stg_deel_public__contract_custom_fields
 
@@ -2045,6 +2050,190 @@ Timestamp of record creation
 {% enddocs %}
 
 
+# stg_deel_public__employee_bank_info
+
+{% docs deel_public__employee_bank_info_employee_bank_info_id %}
+PK showing the unique id of the payment cycle
+{% enddocs %}
+
+{% docs deel_public__employee_bank_info_employee_profile_id %}
+Foreign key to profile table
+{% enddocs %}
+
+{% docs deel_public__employee_bank_info_status %}
+Status of bank info
+{% enddocs %}
+
+{% docs deel_public__employee_bank_info_created_at %}
+Timestamp for record creation
+{% enddocs %}
+
+{% docs deel_public__employee_bank_info_updated_at%}
+Timestamp for record update
+{% enddocs %}
+
+{% docs deel_public__employee_bank_info_deleted_at %}
+Timestamp for record deletion
+{% enddocs %}
+
+{% docs deel_public__employee_bank_info_payload%}
+Json payload for each record
+{% enddocs %}
+
+
+
+# stg_deel_public__employee_onboarding_steps
+
+{% docs deel_public__employee_onboarding_steps_employee_onboarding_step_id %}
+PK showing the unique id of each onboarding step for each employee
+{% enddocs %}
+
+{% docs deel_public__employee_onboarding_steps_eor_contract_id %}
+Foreign key to eor contract table
+{% enddocs %}
+
+{% docs deel_public__employee_onboarding_steps_name %}
+Name of step
+{% enddocs %}
+
+{% docs deel_public__employee_onboarding_steps_status %}
+Status of step
+{% enddocs %}
+
+{% docs deel_public__employee_onboarding_steps_context%}
+Additional data
+{% enddocs %}
+
+{% docs deel_public__employee_onboarding_steps_is_required_for_payroll %}
+Boolean for if step is required for payroll
+{% enddocs %}
+
+{% docs deel_public__employee_onboarding_steps_is_display_for_employee%}
+Boolean
+{% enddocs %}
+
+{% docs deel_public__employee_onboarding_steps_is_display_for_client %}
+Boolean
+{% enddocs %}
+
+{% docs deel_public__employee_onboarding_steps_created_at %}
+Timestamp for record creation
+{% enddocs %}
+
+{% docs deel_public__employee_onboarding_steps_updated_at %}
+Timestamp for record update
+{% enddocs %}
+
+{% docs deel_public__employee_onboarding_steps_deleted_at%}
+Timestamp for record deletion
+{% enddocs %}
+
+
+
+# stg_deel_public__payrolls
+
+{% docs deel_public__payrolls_payroll_id %}
+PK showing the unique id of each row
+{% enddocs %}
+
+{% docs deel_public__payrolls_eor_contract_id %}
+Foreign key to eor contract table
+{% enddocs %}
+
+{% docs deel_public__payrolls_payment_cycle_id %}
+FK to payment cycle table
+{% enddocs %}
+
+{% docs deel_public__payrolls_amendment_user_id %}
+PK to user table
+{% enddocs %}
+
+{% docs deel_public__payrolls_status %}
+Status of payroll
+{% enddocs %}
+
+{% docs deel_public__payrolls_start_at %}
+Payroll start
+{% enddocs %}
+
+{% docs deel_public__payrolls_lock %}
+Indicator for whether payroll is locked
+{% enddocs %}
+
+{% docs deel_public__payrolls_ends_at %}
+End date for payroll
+{% enddocs %}
+
+{% docs deel_public__payrolls_net_payment %}
+Net payment for row
+{% enddocs %}
+
+{% docs deel_public__payrolls_is_amended %}
+Boolean
+{% enddocs %}
+
+{% docs deel_public__payrolls_created_at %}
+Timestamp for record creation
+{% enddocs %}
+
+
+# stg_deel_public__payslips
+
+{% docs deel_public__payslips_payslip_id %}
+PK showing the unique id of each row
+{% enddocs %}
+
+{% docs deel_public__payslips_eor_contract_id %}
+Foreign key to eor contract table
+{% enddocs %}
+
+{% docs deel_public__payslips_employee_profile_id %}
+FK to profile table for employee
+{% enddocs %}
+
+{% docs deel_public__payslips_global_payroll_details_id %}
+{% enddocs %}
+
+{% docs deel_public__payslips_global_payroll_contract_id %}
+{% enddocs %}
+
+{% docs deel_public__payslips_rejected_by_user_id %}
+{% enddocs %}
+
+{% docs deel_public__payslips_uploader_user_id %}
+{% enddocs %}
+
+{% docs deel_public__payslips_published_by %}
+{% enddocs %}
+
+{% docs deel_public__payslips_from_date %}
+{% enddocs %}
+
+{% docs deel_public__payslips_to_date %}
+{% enddocs %}
+
+{% docs deel_public__payslips_filename %}
+{% enddocs %}
+
+{% docs deel_public__payslips_status %}
+{% enddocs %}
+
+{% docs deel_public__payslips_rejected_reason %}
+{% enddocs %}
+
+{% docs deel_public__payslips_rejected_at %}
+{% enddocs %}
+
+{% docs deel_public__payslips_uploaded_at %}
+{% enddocs %}
+
+{% docs deel_public__payslips_published_at %}
+{% enddocs %}
+
+{% docs deel_public__payslips_created_at %}
+{% enddocs %}
+
+
 
 # stg_deel_public__hris_termination_requests_prms
 
@@ -2098,4 +2287,250 @@ Boolean
 
 {% docs deel_public__hris_termination_checks_is_end_date_confirmed_with_client%}
 Boolean 
+{% enddocs %}
+
+
+# stg_deel_public__hris_termination_severance_requests
+
+{% docs deel_public__hris_termination_severance_requests_hris_termination_severance_request_id %}
+Unique key for each row
+{% enddocs %}
+
+{% docs deel_public__hris_termination_severance_requests_termination_details_id %}
+Related fk to termination details table
+{% enddocs %}
+
+{% docs deel_public__hris_termination_severance_requests_currency %}
+Currency
+{% enddocs %}
+
+{% docs deel_public__hris_termination_severance_requests_time_unit %}
+Unit of time for amount field
+{% enddocs %}
+
+{% docs deel_public__hris_termination_severance_requests_state %}
+State of request
+{% enddocs %}
+
+{% docs deel_public__hris_termination_severance_requests_type %}
+Type of severance
+{% enddocs %}
+
+{% docs  deel_public__hris_termination_severance_requests_amount %}
+Amount of severance
+{% enddocs %}
+
+
+
+# stg_deel_public__hris_termination_reasons
+
+{% docs deel_public__hris_termination_reasons_termination_reason_id %}
+Unique key for each row
+{% enddocs %}
+
+{% docs deel_public__hris_termination_reasons_organization_id %}
+Related fk to organization
+{% enddocs %}
+
+{% docs deel_public__hris_termination_reasons_termination_reason %}
+Termination reason
+{% enddocs %}
+
+{% docs deel_public__hris_termination_reasons_is_common %}
+Boolean for if reason is shared across orgs
+{% enddocs %}
+
+{% docs deel_public__hris_termination_reasons_is_global_payroll %}
+Boolean for if reason is for GP
+{% enddocs %}
+
+# stg_deel_public__worker_document_requirements
+
+{% docs  deel_public_worker_document_requirements__worker_document_requirement_id %}
+PK of the table
+{% enddocs %}
+
+{% docs  deel_public_worker_document_requirements__organization_id %}
+The organization that owns this document
+{% enddocs %}
+
+{% docs  deel_public_worker_document_requirements__file_id %}
+Contains the template of the document. Indicates the reference of File entity
+{% enddocs %}
+
+{% docs  deel_public_worker_document_requirements__template_id %}
+Contains the template of the document. Indicates the reference of Template entity
+{% enddocs %}
+
+{% docs  deel_public_worker_document_requirements__creator_id %}
+Creator, reference to Profile table
+{% enddocs %}
+
+{% docs  deel_public_worker_document_requirements__name %}
+The displayable name of document
+{% enddocs %}
+
+{% docs  deel_public_worker_document_requirements__description %}
+The displayable but optional description
+{% enddocs %}
+
+{% docs  deel_public_worker_document_requirements__hiring_types %}
+The hiring types applicable to this document
+{% enddocs %}
+
+{% docs  deel_public_worker_document_requirements__action_required %}
+Action required to fulfill this document requirements
+{% enddocs %}
+
+{% docs  deel_public_worker_document_requirements__document_type %}
+Define the type of source document used by client
+{% enddocs %}
+
+{% docs  deel_public_worker_document_requirements__ip %}
+IP address during document creation
+{% enddocs %}
+
+{% docs  deel_public_worker_document_requirements__expected_quantity_of_files %}
+The quantity of required files
+{% enddocs %}
+
+{% docs  deel_public_worker_document_requirements__is_required %}
+Indicates if the submission of document is required
+{% enddocs %}
+
+{% docs  deel_public_worker_document_requirements__required_since %}
+Indicates since when the document is required
+{% enddocs %}
+
+{% docs  deel_public_worker_document_requirements__disabled_at %}
+Timestamp when the document disabled
+{% enddocs %}
+
+{% docs  deel_public_worker_document_requirements__created_at %}
+Timestamp when the document was created and sent
+{% enddocs %}
+
+{% docs  deel_public_worker_document_requirements__updated_at %}
+Timestamp when the document was updated
+{% enddocs %}
+
+
+# stg_deel_public__templates
+
+{% docs  deel_public_templates__template_id %}
+PK of the table
+{% enddocs %}
+
+{% docs  deel_public_templates__team_id %}
+Id of the team that template belongs to
+{% enddocs %}
+
+{% docs  deel_public_templates__profile_id %}
+Id of the profile
+{% enddocs %}
+
+{% docs  deel_public_templates__master_template_id %}
+Base template which is used to create this contract
+{% enddocs %}
+
+{% docs  deel_public_templates__google_drive_id %}
+Google Drive ID of the document if editorType is GOOGLE_DOCS
+{% enddocs %}
+
+{% docs  deel_public_templates__organization_id %}
+The organization that owns this template
+{% enddocs %}
+
+{% docs  deel_public_templates__title %}
+Tile of the template
+{% enddocs %}
+
+{% docs  deel_public_templates__country %}
+Country code
+{% enddocs %}
+
+{% docs  deel_public_templates__type %}
+Type of employment
+{% enddocs %}
+
+{% docs  deel_public_templates__editor_type %}
+Type of the editor
+{% enddocs %}
+
+{% docs  deel_public_templates__status %}
+Status of template visibility for client
+{% enddocs %}
+
+{% docs  deel_public_templates__is_default %}
+
+{% enddocs %}
+
+{% docs  deel_public_templates__is_hidden %}
+Determines if master template is visible for selection on ea creation
+{% enddocs %}
+
+{% docs  deel_public_templates__created_at %}
+Timestamp when the template was created
+{% enddocs %}
+
+{% docs  deel_public_templates__updated_at %}
+Timestamp when the template was updated
+{% enddocs %}
+
+
+# stg_deel_public__worker_document_acknowledgements
+
+{% docs  deel_public_worker_document_acknowledgements__worker_document_acknowledgement_id %}
+PK of the table
+{% enddocs %}
+
+{% docs  deel_public_worker_document_acknowledgements__worker_document_requirement_id %}
+Reference to the Worker Document Requirement entity
+{% enddocs %}
+
+{% docs  deel_public_worker_document_acknowledgements__hris_profile_id %}
+Reference to the HRIS Profile that acknowledges the document
+{% enddocs %}
+
+{% docs  deel_public_worker_document_acknowledgements__profile_id %}
+Reference to the Profile that acknowledges the document. This is added just to keep track of the hiring type, it will be deprecated. Use the HRIS Profile instead.
+{% enddocs %}
+
+{% docs  deel_public_worker_document_acknowledgements__contract_id %}
+Reference to the contract for which the document was acknowledged.
+{% enddocs %}
+
+{% docs  deel_public_worker_document_acknowledgements__ip %}
+<code><b>SENSITIVE</b></code> IP address during document acknowledgement
+{% enddocs %}
+
+{% docs  deel_public_worker_document_acknowledgements__acknowledgement_date_time %}
+Date when the document was acknowledged by the worker
+{% enddocs %}
+
+
+# stg_deel_public__worker_document_views
+
+{% docs  deel_public_worker_document_views__worker_document_views_id %}
+PK of the table
+{% enddocs %}
+
+{% docs  deel_public_worker_document_views___worker_document_requirement_id %}
+Reference to the Worker Document Requirement entity.
+{% enddocs %}
+
+{% docs  deel_public_worker_document_views__hris_profile_id %}
+Reference to the HRIS Profile that views the document.
+{% enddocs %}
+
+{% docs  deel_public_worker_document_views__contract_id %}
+Reference to the contract for which the document was viewed.
+{% enddocs %}
+
+{% docs  deel_public_worker_document_views__ip %}
+<code><b>SENSITIVE</b></code> IP address during document view
+{% enddocs %}
+
+{% docs  deel_public_worker_document_views__view_date_time %}
+Date when the document was viewed by the worker
 {% enddocs %}

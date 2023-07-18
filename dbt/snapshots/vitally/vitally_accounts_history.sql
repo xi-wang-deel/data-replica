@@ -158,6 +158,14 @@ integrations_list as ( --latest active integration status per org
     group by 1
 ),
 
+integrations_first_active as ( -- minimum activated_at for any integration per org
+    select
+        organization_id,
+        min(activated_at)::date as first_integration_date
+    from {{ ref('fact_integrations') }}
+    group by 1
+),
+
 ticket_sentiment_indicator as (
     select
         organization_id,
@@ -253,6 +261,7 @@ select
        po.billing_country_code,
        po.has_early_invoice_processing,
        il.integrations,
+       ia.first_integration_date,
        po.source,
        po.company_segment,
        po.owner_id as sf_account_owner_id,
@@ -392,6 +401,8 @@ from
         on pts.organization_id = po.organization_id
     left join integrations_list as il
         on il.organization_id = po.organization_id
+    left join integrations_first_active as ia
+        on ia.organization_id = po.organization_id
     left join current_payg_no_work_submitted as nws
         on nws.organization_id = po.organization_id
     left join org_churn_prediction as ocp

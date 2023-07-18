@@ -11,53 +11,69 @@ models:
 
     columns:
       - name: transaction_id
-        description: "Unique key for model"
+        description: |
+          {{ doc("contractor_balances__transaction_id") }}
         tests:
           - unique
           - not_null
 
       - name: profile_id
-        description: "Contractor profile ID"
+        description: |
+          {{ doc("contractor_balances__profile_id") }}
 
       - name: transaction_type
-        description: "Type of the transaction, either pay-in or pay-out"
+        description: |
+          {{ doc("contractor_balances__transaction_type") }}
         tests:
           - accepted_values:
               values: ['pay_in', 'pay_out']
 
       - name: transaction_currency
-        description: "Currency of the transaction"
+        description: |
+          {{ doc("contractor_balances__transaction_currency") }}
 
       - name: amount_local_currency
-        description: "Transaction amount in local currency"
+        description: |
+          {{ doc("contractor_balances__amount_local_currency") }}
 
       - name: amount_usd
-        description: "Transaction amount in USD"
+        description: |
+          {{ doc("contractor_balances__amount_usd") }}
 
       - name: cumulative_sum_amount_local_currency
-        description: "Cumulative sum of the balance of a contractor profile for a specific currency"
+        description: |
+          {{ doc("contractor_balances__cumulative_sum_amount_local_currency") }}
 
       - name: cumulative_sum_amount_usd
-        description: "Cumulative sum of USD converted transactions of a contractor profile for a specific currency"
+        description: |
+          {{ doc("contractor_balances__cumulative_sum_amount_usd") }}
 
-      - name: negative_local_currency_balance_occurence_counter
-        description: "Counter of the occurences of a negative balance within a local currency so far"
+      - name: negative_local_currency_balance_occurrence_counter
+        description: |
+          {{ doc("contractor_balances__negative_local_currency_balance_occurrence_counter") }}
+
+      - name: consecutively_negative_balance_in_days
+        description: |
+          {{ doc("contractor_balances__consecutively_negative_balance_in_days") }}
 
       - name: is_current_balance
-        description: "Boolean flag that is true if it's the latest cumulative sum of the balance of the contractor for a particular local currency"
+        description: |
+          {{ doc("contractor_balances__is_current_balance") }}
 
       - name: is_contractor_blocked
-        description: "Blocked contractors can't access their accounts, sign contracts, add withdrawal methods etc., and they can't withdraw their funds"
+        description: |
+          {{ doc("contractor_balances__is_contractor_blocked") }}
 
       - name: created_at
-        description: ""
+        description: |
+          {{ doc("contractor_balances__created_at") }}
 
   - name: fintech__margin_payin
     description: |
         Data Owner: Aaron Hockey, Connectivity & Fintech Team
         Slack Channel ID: C05BE04PLTF
-              
-        Description: A table that summarizes our Pay-in movements and help capture both Fintech revenue and costs from these transactions 
+
+        Description: A table that summarizes our Pay-in movements and help capture both Fintech revenue and costs from these transactions
 
     columns:
       - name: payin_id
@@ -237,7 +253,7 @@ models:
     description: |
         Data Owner: Aaron Hockey, Connectivity & Fintech Team
         Slack Channel ID: C05BE04PLTF
-              
+
         Description: This model calculates the Finance/Business Control margin checks for contractors paid withdrawals . More info in ("https://www.notion.so/deel/Fintech-Margin-Finance-Analytics-3ba798bce7cb484098040ea3b6ed83b6#b3a51c9e4d7d445c923b72a070ce5678")
 
     columns:
@@ -448,4 +464,4 @@ models:
       - name: tms_transaction_date
         description: |
             {{ doc("contractor_withdrawals_fintech_margin__tms_transaction_date") }}
-          
+

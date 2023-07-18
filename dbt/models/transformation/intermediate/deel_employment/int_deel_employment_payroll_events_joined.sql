@@ -34,6 +34,7 @@ final as (
         employment.payroll_legal_entity_id,
         employment.gp_contract_id,
         employment.client_team_id,
+        employment.icp_id,
         payroll_events.payroll_settings_id,
 
         -- Strings

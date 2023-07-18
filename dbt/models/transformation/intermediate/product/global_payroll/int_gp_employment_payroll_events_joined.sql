@@ -1,3 +1,5 @@
+-- int_gp_employment_payroll_events_joined.sql
+
 {{
   config(
     materialized = 'table',
@@ -33,11 +35,13 @@ final as (
         gp_employment.payroll_legal_entity_id,
         gp_employment.gp_contract_id,
         gp_employment.client_team_id,
+        gp_employment.icp_id,
         payroll_events.payroll_settings_id,
 
         -- Strings
         employment_payroll_events.employee_status,
         payroll_events.state as payroll_event_state,
+        gp_employment.employee_number,
 
         -- Booleans
         gp_employment.is_migrated_from_previous_payroll_provider,

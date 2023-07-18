@@ -52,7 +52,12 @@ with logs as (
         max(case when previous_id = 156 and next_id = 158 then next_status_timestamp end) as active_ex_approved_payroll_info_timestamp_last_attempt,
         max(case when previous_id = 192 and next_id = 194 then next_status_timestamp end) as active_ex_approved_mising_data_timestamp_last_attempt,
 
-        count(case when next_id = 33 then 1 end) as count_ea_sent
+        count(case when next_id = 33 then 1 end) as count_ea_sent,
+        count(case when event_name in ('EX reviewed and rejected additional details', 'EX reviewed and rejected Compliance Docs', 'EX reviewed and rejected Work Eligibility', 'EX reviewed and rejected Payroll and compliance details') then 1 end) as number_of_total_rejections,
+        count(case when event_name in ('EX reviewed and rejected additional details') then 1 end) as number_of_additional_details_rejections,
+        count(case when event_name in ('EX reviewed and rejected Compliance Docs') then 1 end) as number_of_compliance_docs_rejections,
+        count(case when event_name in ('EX reviewed and rejected Work Eligibility') then 1 end) as number_of_work_eligibility_rejections,
+        count(case when event_name in ('EX reviewed and rejected Payroll and compliance details') then 1 end) as number_of_payroll_details_rejections
 
     from {{ ref('base_eor_employee_onboarding_logs') }}
     group by 1
@@ -160,7 +165,12 @@ select
     logs.all_docs_approved_waiting_for_ea_countersign_timestamp,
     logs.employee_onboarded_timestamp,
     logs.deel_countersigned_ea_timestamp,
-    logs.count_ea_sent as number_of_employee_agreements_sent,
+    coalesce(logs.count_ea_sent, 0) as number_of_employee_agreements_sent,
+    coalesce(logs.number_of_total_rejections, 0) as number_of_total_rejections,
+    coalesce(logs.number_of_additional_details_rejections, 0) as number_of_additional_details_rejections,
+    coalesce(logs.number_of_compliance_docs_rejections, 0) as number_of_compliance_docs_rejections,
+    coalesce(logs.number_of_work_eligibility_rejections, 0) as number_of_work_eligibility_rejections,
+    coalesce(logs.number_of_payroll_details_rejections, 0) as number_of_payroll_details_rejections,
     logs.work_eligibility_put_onhold_timestamp,
     logs.ea_signing_paused_timestamp,
     logs.cancelled_timestamp,

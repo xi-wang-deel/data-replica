@@ -31,61 +31,63 @@ ticket_sla_metrics as (
     and metric = 'requester_wait_time'
 ),
 
-last_daily_status as (
+daily_valid_snapshot as (
     select
         t.ticket_id,
+        t.field_name,
         t.created_at,
-        t.group_assigned,
-        t.group_assigned_category,
-        t.user_id as assigned_agent_id,
-        t.user_name as assigned_agent,
-        t.updated as date_status,
-        t.value as last_daily_status
+        t.updated,
+        t.value as last_daily_update,
+        date_trunc('day', updated) as valid_from,
+        lead(date_trunc('day', updated)) over (partition by ticket_id, t.field_name order by updated asc) as valid_to
 
     from
         {{ ref('int_zendesk_support_deel__tickets_field_history') }} as t
-    where t.field_name = 'status'
-    qualify row_number() over(partition by t.ticket_id, date_trunc('day', t.updated) order by t.updated desc) = 1
+    where t.field_name in ('status', 'assignee_id', 'group_id')
+    qualify row_number() over(partition by t.ticket_id, t.field_name, date_trunc('day', t.updated) order by t.updated desc) = 1
+    order by 1, 2, 3
 ),
 
-status_valid_snapshot as (
-    select
-        ticket_id,
-        created_at,
-        group_assigned,
-        group_assigned_category,
-        assigned_agent_id,
-        assigned_agent,
-        date_trunc('day', date_status) as valid_from,
-        last_daily_status as status,
-        lead(date_trunc('day', date_status)) over (partition by ticket_id order by date_status asc) as valid_to
-
-    from
-        last_daily_status
-),
-
-zd_tickets as (
+daily_aggregation as (
     select
         dates.d_date,
         dates.d_day_number,
         sv.ticket_id,
-        sv.status,
-        sv.group_assigned,
-        sv.group_assigned_category,
-        sv.assigned_agent_id,
-        sv.assigned_agent,
-        datediff('days', sv.created_at, dates.d_date) as days_since_created,
-        iff(ts.sla_breached_at is not null, 1, 0) as is_tpt_sla_breached
+        max(sv.created_at) as created_at,
+        max(iff(sv.field_name = 'status', sv.last_daily_update, null)) as last_daily_status,
+        max(iff(sv.field_name = 'group_id', sv.last_daily_update, null)) as last_daily_group,
+        max(iff(sv.field_name = 'assignee_id', sv.last_daily_update, null)) as last_daily_assignee
 
     from
         dates
-        left join status_valid_snapshot as sv
+        left join daily_valid_snapshot as sv
             on sv.valid_from < dateadd(day, 1, dates.d_date) and (sv.valid_to > dates.d_date or sv.valid_to is null)
-        left join ticket_sla_metrics as ts
-            on ts.ticket_id = sv.ticket_id
-        and date_trunc('day', ts.sla_breached_at) < dateadd(day, 1, dates.d_date)
-        qualify
-            sv.valid_from = max(sv.valid_from) over (partition by sv.ticket_id, dates.d_date)
+        group by 1, 2, 3
+        having last_daily_status not in ('closed', 'solved', 'deleted')
+        order by 1 asc, 3 desc
+),
+
+zd_tickets as (
+    select
+        p.d_date,
+        p.d_day_number,
+        p.ticket_id,
+        p.last_daily_status as status,
+        g.name as group_assigned,
+        g.group_category as group_assigned_category,
+        u.user_id as assigned_agent_id,
+        u.name as assigned_agent,
+        datediff('days', p.created_at, p.d_date) as days_since_created,
+        iff(ts.sla_breached_at is not null, 1, 0) as is_tpt_sla_breached
+    from daily_aggregation as p
+    left join {{ ref('stg_zendesk_support_deel__groups') }} as g
+        on g.group_id = p.last_daily_group
+    left join {{ ref('int_zendesk_support_deel__users') }} as u
+        on u.user_id = p.last_daily_assignee
+    left join ticket_sla_metrics as ts
+        on ts.ticket_id = p.ticket_id
+        and date_trunc('day', ts.sla_breached_at) < dateadd(day, 1, p.d_date)
+    order by 1 asc, 3 desc
 ),
 
 final as (
@@ -125,7 +127,6 @@ final as (
 
     from
          zd_tickets
-    where status not in ('closed', 'solved', 'deleted')
     order by d_date asc, ticket_id asc
 )
 
@@ -133,9 +134,9 @@ select *,
 
     -- Identify incremental records
     {% if is_incremental() %}
-        'incremental'
+        'incremental' as build_source
     {% else %}
-        'full'{% endif %} as build_source
+        'full' as build_source {% endif %}
 from final
 
     -- Filtering rows on an incremental run

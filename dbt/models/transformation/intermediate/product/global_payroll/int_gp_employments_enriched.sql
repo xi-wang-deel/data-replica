@@ -1,3 +1,5 @@
+-- int_gp_employments_enriched.sql
+
 {{
   config(
     materialized = 'table',
@@ -7,7 +9,19 @@
   )
 }}
 
-with employment_cycles as (
+with employments as (
+    select
+        e.employment_id,
+        e.is_registered_by_icp,
+        e.onboarding_due_date,
+        cpp.registration_lead_time
+    from
+        {{ ref('stg_deel_employment__employments') }} as e
+        left join {{ ref('stg_deel_employment__country_payroll_policies') }} as cpp
+            on cpp.country = e.employment_country
+),
+
+employment_cycles as (
     select *
     from {{ ref('int_gp_employment_payroll_events_joined') }}
 ),
@@ -45,7 +59,12 @@ employment_cycle_flag as (
         employment_cycles.gp_contract_id,
         employment_cycles.payroll_settings_id,
         employment_cycles.client_team_id,
+        employment_cycles.employee_number,
+        employment_cycles.icp_id,
         employment_cycles.is_migrated_from_previous_payroll_provider,
+        employments.is_registered_by_icp,
+        employments.onboarding_due_date,
+        employments.registration_lead_time,
         first_cycle.cycle_start_date as starter_cycle_start_date,
         last_cycle.cycle_start_date as leaver_cycle_start_date,
         min(employment_cycles.cycle_start_date) as first_cycle_generated_start_date,
@@ -55,8 +74,9 @@ employment_cycle_flag as (
         on employment_cycles.employment_id = last_cycle.employment_id
     left join first_cycle
         on employment_cycles.employment_id = first_cycle.employment_id
-
-    group by 1,2,3,4,5,6,7,8,9
+    left join employments
+        on employments.employment_id = employment_cycles.employment_id
+    {{ dbt_utils.group_by(n=14) }}
 ),
 
 employment_activity as (
@@ -67,7 +87,12 @@ employment_activity as (
         gp_contract_id,
         payroll_settings_id,
         client_team_id,
+        icp_id,
+        employee_number,
         is_migrated_from_previous_payroll_provider,
+        is_registered_by_icp,
+        onboarding_due_date,
+        registration_lead_time,
 
         starter_cycle_start_date,
         leaver_cycle_start_date,
@@ -93,6 +118,10 @@ final as (
         employment_activity.payroll_legal_entity_id,
         employment_activity.gp_contract_id,
         employment_activity.client_team_id,
+        employment_activity.icp_id,
+        employment_activity.is_registered_by_icp,
+        employment_activity.onboarding_due_date,
+        employment_activity.registration_lead_time,
 
         -- Strings
         /* custom logic to reflect gp contract status in reality based on payroll events
@@ -105,6 +134,8 @@ final as (
             when date_trunc('month', current_date()) > employment_activity.activity_end_month
                 then 'completed'
         end as actual_contract_status,
+        employment_activity.employee_number,
+
 
         -- Booleans
         gp_entity_settings.is_payroll_entity_setting_active,
@@ -121,6 +152,7 @@ final as (
     from employment_activity
     left join gp_entity_settings
         on employment_activity.payroll_legal_entity_id = gp_entity_settings.payroll_legal_entity_id
+        and employment_activity.icp_id = gp_entity_settings.icp_id
 )
 
 select *

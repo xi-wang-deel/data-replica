@@ -22,7 +22,7 @@ view: dim_deel_employment_employments {
     sql: ${TABLE}."CONTRACT_TYPE" ;;
   }
 
-  #comment line for testing purpose -- looker support
+  #comment line for testing purpose -- looker support-2nd change
 
   dimension_group: eor_expected_pay {
     type: time

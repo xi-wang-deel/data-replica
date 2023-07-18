@@ -9,11 +9,33 @@
 
 with final as (
     select
+        -- IDs
         id as account_id,
-        name as account_name,
-        billing_country as account_billing_country_name,
         deel_company_id_c as organization_id,
+        owner_id as account_owner_id,
+        onboarding_manager_account_owner_c as account_onboarding_manager_id,
+        alliance_manager_c as account_alliance_manager_id,
+        record_type_id,
+
+        -- Strings
+        name as account_name,
+        website as account_website,
+        cs_customer_tier_c as account_csm_segment,
+        billing_country as account_billing_country_name,
+        partner_type_c_c as partner_type,
+        partner_priority_c as partner_priority,
+        team_size_segment_c as account_company_size, -- I think this is what it actually is?  "team" seems weird on account level
+        industry as account_industry,
+
+        -- Numerics
+        initial_mrr_c as account_initial_mrr,
+
+        -- Booleans
+        is_reseller_c as is_reseller,
+
+        -- Timestamps
         created_date as account_created_at
+
     from {{ source('salesforce', 'account') }}
     where not is_deleted
 )

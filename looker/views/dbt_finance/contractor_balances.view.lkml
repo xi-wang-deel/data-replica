@@ -48,9 +48,14 @@ view: contractor_balances {
     sql: ${TABLE}."IS_CURRENT_BALANCE" ;;
   }
 
-  dimension: negative_local_currency_balance_occurence_counter {
+  dimension: negative_local_currency_balance_occurrence_counter {
     type: number
-    sql: ${TABLE}."NEGATIVE_LOCAL_CURRENCY_BALANCE_OCCURENCE_COUNTER" ;;
+    sql: ${TABLE}."NEGATIVE_LOCAL_CURRENCY_BALANCE_OCCURRENCE_COUNTER" ;;
+  }
+
+  dimension: consecutively_negative_balance_in_days {
+    type: number
+    sql: ${TABLE}."CONSECUTIVELY_NEGATIVE_BALANCE_IN_DAYS" ;;
   }
 
   dimension: profile_id {
@@ -87,7 +92,7 @@ view: contractor_balances {
       amount_usd,
       cumulative_sum_amount_local_currency,
       cumulative_sum_amount_usd,
-      negative_local_currency_balance_occurence_counter,
+      negative_local_currency_balance_occurrence_counter,
       is_current_balance,
       is_contractor_blocked,
       created_time

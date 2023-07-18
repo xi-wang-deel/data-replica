@@ -17,7 +17,8 @@ with opportunities as (
 
 users as (
     select *
-    from {{ ref('stg_salesforce_deel__users') }}
+    from {{ ref('int_salesforce_users_daily') }}
+    where partition_date = current_date
     qualify row_number() over (partition by email order by user_last_modified_at desc) = 1
 )
 

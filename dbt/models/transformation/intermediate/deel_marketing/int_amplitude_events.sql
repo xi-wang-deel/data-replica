@@ -1,0 +1,51 @@
+-- int_amplitude_events.sql
+
+{{ config(
+    schema = 'marketing',
+    materialized = 'incremental',
+    unique_key = 'event_uuid',
+    tags = ['salesforce']
+) }}
+
+with events as (
+    select *
+    from {{ ref('stg_amplitude__events') }}
+    {% if is_incremental() %}
+    where event_at >= dateadd('day',
+                                -1,
+                                (select max(event_at)::date from {{ this }})
+                                )
+    {% endif %}
+),
+
+final as (
+     select
+        -- IDs
+        event_uuid,
+        amplitude_id,
+        session_id,
+        user_id,
+        profile_id,
+
+        -- Strings
+        page_domain,
+        page_location,
+        page_path,
+        page_url,
+        page_title,
+        event_type,
+        account_type,
+        country,
+        region,
+        city,
+
+        -- Booleans
+        is_deel_internal,
+
+        -- Timestamps
+        event_at,
+        client_event_at
+    from events
+)
+
+select * from final
