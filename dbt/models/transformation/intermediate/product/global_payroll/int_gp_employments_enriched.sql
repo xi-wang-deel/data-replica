@@ -32,32 +32,12 @@ gp_entity_settings as (
     where experience_type = 'GP'
 ),
 
-first_cycle as (
-    select
-        employment_id,
-        payroll_event_id,
-        cycle_start_date
-    from employment_cycles
-    where employee_status = 'starter'
-),
-
-last_cycle as (
-    select
-        employment_id,
-        payroll_event_id,
-        cycle_start_date
-    from employment_cycles
-    where employee_status = 'leaver'
-    qualify rank() over (partition by employment_id order by cycle_start_date asc) = 1
-),
-
 employment_cycle_flag as (
     select
         employment_cycles.employment_id,
         employment_cycles.contract_oid,
         employment_cycles.payroll_legal_entity_id,
         employment_cycles.gp_contract_id,
-        employment_cycles.payroll_settings_id,
         employment_cycles.client_team_id,
         employment_cycles.employee_number,
         employment_cycles.icp_id,
@@ -65,18 +45,14 @@ employment_cycle_flag as (
         employments.is_registered_by_icp,
         employments.onboarding_due_date,
         employments.registration_lead_time,
-        first_cycle.cycle_start_date as starter_cycle_start_date,
-        last_cycle.cycle_start_date as leaver_cycle_start_date,
         min(employment_cycles.cycle_start_date) as first_cycle_generated_start_date,
-        max(employment_cycles.cycle_start_date) as last_cycle_generated_start_date
+        max(employment_cycles.cycle_start_date) as last_cycle_generated_start_date,
+        min(case when employment_cycles.employee_status = 'leaver' then employment_cycles.cycle_start_date end) as leaver_cycle_start_date,
+        min(case when employment_cycles.employee_status = 'starter' then employment_cycles.cycle_start_date end) as starter_cycle_start_date
     from employment_cycles
-    left join last_cycle
-        on employment_cycles.employment_id = last_cycle.employment_id
-    left join first_cycle
-        on employment_cycles.employment_id = first_cycle.employment_id
-    left join employments
-        on employments.employment_id = employment_cycles.employment_id
-    {{ dbt_utils.group_by(n=14) }}
+        left join employments
+            on employments.employment_id = employment_cycles.employment_id
+    {{ dbt_utils.group_by(n=11) }}
 ),
 
 employment_activity as (
@@ -85,7 +61,6 @@ employment_activity as (
         contract_oid,
         payroll_legal_entity_id,
         gp_contract_id,
-        payroll_settings_id,
         client_team_id,
         icp_id,
         employee_number,
