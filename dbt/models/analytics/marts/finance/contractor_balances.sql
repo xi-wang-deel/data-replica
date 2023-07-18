@@ -13,6 +13,7 @@
 with contractor_profiles as (
     select
         profile_id,
+        email,
         is_contractor_blocked
     from {{ ref('dim_profile') }}
     where true
@@ -202,6 +203,8 @@ final as (
         cb.transaction_id,
 
         -- Strings
+        cp.email,
+        {{ generate_admin_link('user', 'cb.profile_id') }} as admin_link_to_profile,
         cb.transaction_type,
         cb.transaction_currency,
 

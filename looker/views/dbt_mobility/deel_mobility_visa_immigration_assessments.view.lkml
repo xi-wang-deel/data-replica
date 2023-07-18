@@ -92,6 +92,11 @@ view: deel_mobility_visa_immigration_assessments {
     sql: ${TABLE}."STATUS" ;;
   }
 
+  dimension: type {
+    type: string
+    sql: ${TABLE}."VIA_TYPE" ;;
+  }
+
   dimension_group: updated {
     type: time
     timeframes: [

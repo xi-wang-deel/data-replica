@@ -2,6 +2,15 @@ view: contractor_balances {
   sql_table_name: "DBT_FINANCE"."CONTRACTOR_BALANCES"
     ;;
 
+  dimension: admin_link_to_profile {
+    type: string
+    sql: ${TABLE}."ADMIN_LINK_TO_PROFILE" ;;
+    link: {
+      label: "Admin link to profile"
+      url: "{{ admin_link_to_profile }}"
+    }
+  }
+
   dimension: amount_local_currency {
     type: number
     sql: ${TABLE}."AMOUNT_LOCAL_CURRENCY" ;;
@@ -36,6 +45,11 @@ view: contractor_balances {
     type: number
     sql: ${TABLE}."CUMULATIVE_SUM_AMOUNT_USD" ;;
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+  }
+
+  dimension: email {
+    type: string
+    sql: ${TABLE}."EMAIL" ;;
   }
 
   dimension: is_contractor_blocked {
