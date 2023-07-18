@@ -112,4 +112,11 @@ explore: hris_termination_details {
     relationship: one_to_one
     sql_on: ${fact_contracts.organization_id} = ${organization.organization_id} ;;
   }
+
+  join: dim_legal_entity {
+    view_label: "Legal Entity"
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${fact_contracts.client_legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
+  }
 }

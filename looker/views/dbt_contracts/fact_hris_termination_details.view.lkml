@@ -2,6 +2,24 @@ view: fact_hris_termination_details {
   sql_table_name: "DBT_CONTRACTS"."FACT_HRIS_TERMINATION_DETAILS"
     ;;
 
+##################
+#---PARAMETERS---#
+##################
+
+  parameter: timeframe_picker {
+    label: "Date Aggregation"
+    type: string
+    allowed_value: { value: "Date" }
+    allowed_value: { value: "Week" }
+    allowed_value: { value: "Month" }
+    allowed_value: { value: "Quarter" }
+    default_value: "Date"
+  }
+
+##################
+#---DIMENSIONS---#
+##################
+
   dimension: additional_details {
     type: string
     sql: ${TABLE}."ADDITIONAL_DETAILS" ;;
@@ -43,8 +61,9 @@ view: fact_hris_termination_details {
       quarter,
       year
     ]
-    sql: CAST(${TABLE}."CREATED_AT" AS TIMESTAMP_NTZ) ;;
+    sql: ${TABLE}."CREATED_AT" ;;
   }
+
 
   dimension_group: desired_end {
     type: time
@@ -57,7 +76,7 @@ view: fact_hris_termination_details {
       quarter,
       year
     ]
-    sql: CAST(${TABLE}."DESIRED_END_DATE" AS TIMESTAMP_NTZ) ;;
+    sql: ${TABLE}."DESIRED_END_DATE" ;;
   }
 
   dimension_group: effective_from {
@@ -71,7 +90,7 @@ view: fact_hris_termination_details {
       quarter,
       year
     ]
-    sql: CAST(${TABLE}."EFFECTIVE_FROM" AS TIMESTAMP_NTZ) ;;
+    sql: ${TABLE}."EFFECTIVE_FROM" ;;
   }
 
   dimension: executed_by {
@@ -95,7 +114,7 @@ view: fact_hris_termination_details {
       quarter,
       year
     ]
-    sql: CAST(${TABLE}."LAST_DATE_OF_WORK" AS TIMESTAMP_NTZ) ;;
+    sql: ${TABLE}."LAST_DATE_OF_WORK" ;;
   }
 
   dimension: payroll_type {
@@ -164,6 +183,41 @@ view: fact_hris_termination_details {
     sql: ${TABLE}."IS_END_DATE_CONFIRMED_WITH_CLIENT" ;;
   }
 
+  dimension: dynamic_timeframe_created {
+    group_label: "Dynamic timeframes"
+    type: string
+    sql:
+      case
+        when {% parameter timeframe_picker %} = 'Date' then ${created_at_date}
+        when {% parameter timeframe_picker %} = 'Week' then ${created_at_week}
+        when {% parameter timeframe_picker %} = 'Month' then ${created_at_month}
+        when {% parameter timeframe_picker %} = 'Quarter' then ${created_at_quarter}
+      end ;;
+  }
+
+  dimension: severance_currency {
+    type: string
+    sql: ${TABLE}."SEVERANCE_CURRENCY" ;;
+  }
+
+  dimension: severance_amount {
+    type: number
+    sql: ${TABLE}."SEVERANCE_AMOUNT" ;;
+  }
+
+  dimension: termination_reason {
+    type: string
+    sql: ${TABLE}."TERMINATION_REASON" ;;
+  }
+
+  dimension: minutes_to_submit_termination_request {
+    type: string
+    sql: ${TABLE}."MINUTES_TO_SUBMIT_TERMINATION_REQUEST" ;;
+  }
+
+##################
+#--- MEASURES ---#
+##################
 
   measure: count {
     type: count
@@ -172,14 +226,25 @@ view: fact_hris_termination_details {
 
   measure: average_total_processing_hours {
     type: average
-    value_format: "0"
+    value_format: "0.0"
     sql:  ${total_processing_minutes}/60;;
   }
 
   measure: average_total_processing_days {
     type: average
-    value_format: "0"
+    value_format: "0.0"
     sql:  ${total_processing_minutes}/60/24;;
   }
 
+  measure: average_minutes_to_submit_termination_request {
+    type: average
+    value_format: "0"
+    sql: ${minutes_to_submit_termination_request} ;;
+  }
+
+  measure: average_hours_to_submit_termination_request {
+    type: average
+    value_format: "0.0"
+    sql: ${minutes_to_submit_termination_request}/60 ;;
+  }
 }
