@@ -195,6 +195,25 @@ view: fact_hris_termination_details {
       end ;;
   }
 
+  dimension: severance_currency {
+    type: string
+    sql: ${TABLE}."SEVERANCE_CURRENCY" ;;
+  }
+
+  dimension: severance_amount {
+    type: number
+    sql: ${TABLE}."SEVERANCE_AMOUNT" ;;
+  }
+
+  dimension: termination_reason {
+    type: string
+    sql: ${TABLE}."TERMINATION_REASON" ;;
+  }
+
+  dimension: minutes_to_submit_termination_request {
+    type: string
+    sql: ${TABLE}."MINUTES_TO_SUBMIT_TERMINATION_REQUEST" ;;
+  }
 
 ##################
 #--- MEASURES ---#
@@ -207,14 +226,25 @@ view: fact_hris_termination_details {
 
   measure: average_total_processing_hours {
     type: average
-    value_format: "0"
+    value_format: "0.0"
     sql:  ${total_processing_minutes}/60;;
   }
 
   measure: average_total_processing_days {
     type: average
-    value_format: "0"
+    value_format: "0.0"
     sql:  ${total_processing_minutes}/60/24;;
   }
 
+  measure: average_minutes_to_submit_termination_request {
+    type: average
+    value_format: "0"
+    sql: ${minutes_to_submit_termination_request} ;;
+  }
+
+  measure: average_hours_to_submit_termination_request {
+    type: average
+    value_format: "0.0"
+    sql: ${minutes_to_submit_termination_request}/60 ;;
+  }
 }
