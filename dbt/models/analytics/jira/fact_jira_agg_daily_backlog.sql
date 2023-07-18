@@ -183,16 +183,16 @@ final as (
     order by d_date asc, issue_id asc
 )
 
-select *,
-
+select
+    final.*,
     -- Identify incremental records
-    {% if is_incremental() %}
-        'incremental'
-    {% else %}
-        'full'{% endif %} as build_source
+    {% if is_incremental() -%} --noqa: disable=PRS
+        'incremental'::text
+    {%- else -%}
+        'full'::text
+    {%- endif %} as build_source
 from final
-
     -- Filtering rows on an incremental run
-    {% if is_incremental() %}
+    {% if is_incremental() -%}
     where d_date > (select max(d_date) from {{ this }})
-    {% endif %}
+    {% endif -%}
