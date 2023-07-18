@@ -1,12 +1,18 @@
+-- fact_eor_payroll_hourly_report.sql
+
 {{ config(
-    materialized = "table",
+    materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = "eor",
-    tags = ["hourly", "eor"]
+    schema = 'eor',
+    tags = ['hourly', 'eor']
 ) }}
 
-select 
-    payroll_id,
-    hourly_report_id
-from
-    {{ active_snapshot('eor_payroll_hourly_report_snapshot') }}
+with final as (
+    select
+        payroll_id,
+        hourly_report_id
+    from {{ ref('stg_deel_public__payroll_hourly_report') }}
+)
+
+select *
+from final
