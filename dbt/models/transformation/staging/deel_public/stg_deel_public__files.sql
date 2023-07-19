@@ -10,17 +10,27 @@
 
 with final as (
     select
+        --IDs
         id as file_id,
-        createdat as created_at,
         uploaderid as uploader_id,
-        uploadertype as uploader_type,
-        comment,
-        contenttype as content_type,
+
+        -- Strings
         key,
+        contenttype as content_type,
         originalfilename as original_file_name,
-        updatedat as updated_at,
-        _fivetran_deleted,
-        _fivetran_synced
+        comment,
+        uploadertype as uploader_type,
+
+        -- Numerics
+
+        -- Booeleans
+
+        -- Dates
+
+        -- Timestamps
+        createdat as created_at,
+        updatedat as updated_at
+
     from {{ source('deel_public', 'files') }}
     where _fivetran_deleted = false
 )

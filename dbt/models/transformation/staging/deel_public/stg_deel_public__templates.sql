@@ -41,6 +41,8 @@ with final as (
 
 
     from {{ source('deel_public', 'templates') }}
+    where _fivetran_deleted = false
+
 )
 
 select *

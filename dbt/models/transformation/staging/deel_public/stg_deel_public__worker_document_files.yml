@@ -10,3 +10,35 @@ models:
       DEV Owner: Platform Engineering      
       
       This model is for staging the records from the deel_public.worker_document_files source.
+
+    columns:
+      - name: worker_document_file_id
+        description: |
+          {{ doc("deel_public_worker_document_files__worker_document_file_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: worker_document_requirement_id
+        description: |
+          {{ doc("deel_public_worker_document_files__worker_document_requirement_id") }}
+
+      - name: file_id
+        description: |
+          {{ doc("deel_public_worker_document_files__file_id") }}
+
+      - name: profile_id
+        description: |
+          {{ doc("deel_public_worker_document_files__profile_id") }}
+
+      - name: hris_profile_id
+        description: |
+          {{ doc("deel_public_worker_document_files__hris_profile_id") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_public_worker_document_files__created_at") }}
+
+      - name: archived_at
+        description: |
+          {{ doc("deel_public_worker_document_files__archived_at") }}

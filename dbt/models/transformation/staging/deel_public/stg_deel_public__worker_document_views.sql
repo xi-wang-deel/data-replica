@@ -31,6 +31,7 @@ with final as (
         view_date_time
 
     from {{ source('deel_public', 'worker_document_views') }}
+    where _fivetran_deleted = false
 )
 
 select *

@@ -2416,7 +2416,6 @@ Amount of severance
 {% enddocs %}
 
 
-
 # stg_deel_public__hris_termination_reasons
 
 {% docs deel_public__hris_termination_reasons_termination_reason_id %}
@@ -2629,3 +2628,74 @@ Reference to the contract for which the document was viewed.
 {% docs  deel_public_worker_document_views__view_date_time %}
 Date when the document was viewed by the worker
 {% enddocs %}
+
+
+# stg_deel_public__files
+
+{% docs  deel_public_files__file_id %}
+PK of the table
+{% enddocs %}
+
+{% docs  deel_public_files__uploader_id %}
+Id of the uploader
+{% enddocs %}
+
+{% docs  deel_public_files__key %}
+key
+{% enddocs %}
+
+{% docs  deel_public_files__content_type %}
+Type of the file content (eg. pdf, jpeg etc.)
+{% enddocs %}
+
+{% docs  deel_public_files__original_file_name %}
+Name of the uploaded file
+{% enddocs %}
+
+{% docs  deel_public_files__comment %}
+Comments on the file
+{% enddocs %}
+
+{% docs  deel_public_files__uploader_type %}
+Type of the uploader
+{% enddocs %}
+
+{% docs  deel_public_files__created_at %}
+Timsetamp when the file was uploaded
+{% enddocs %}
+
+{% docs  deel_public_files__updated_at %}
+Timestamp when the there is an update about this record
+{% enddocs %}
+
+
+# stg_deel_public__worker_document_files
+
+{% docs  deel_public_worker_document_files__worker_document_file_id %}
+PK of the table
+{% enddocs %}
+
+{% docs  deel_public_worker_document_files__worker_document_requirement_id %}
+Reference to the Worker Document Requirement entity
+{% enddocs %}
+
+{% docs  deel_public_worker_document_files__file_id %}
+Reference to the uploaded file
+{% enddocs %}
+
+{% docs  deel_public_worker_document_files__profile_id %}
+Reference to the Profile whom the document belongs to
+{% enddocs %}
+
+{% docs  deel_public_worker_document_files__hris_profile_id %}
+Reference to the HRIS Profile whom the document belongs to
+{% enddocs %}
+
+{% docs  deel_public_worker_document_files__created_at %}
+Timestamp when the file was uploaded
+{% enddocs %}
+
+{% docs  deel_public_worker_document_files__archived_at %}
+Indicates if and when worker archived the document
+{% enddocs %}
+

@@ -10,15 +10,26 @@
 
 with final as (
     select
+
+        --IDs
         id as worker_document_file_id,
+        worker_document_requirement_id,
         file_id,
         profile_id,
         hris_profile_id,
-        worker_document_requirement_id,
+
+        -- Strings
+
+        -- Numerics
+
+        -- Booeleans
+
+        -- Dates
+
+        -- Timestamps
         created_at,
-        archived_at,
-        _fivetran_deleted,
-        _fivetran_synced
+        archived_at
+
     from {{ source('deel_public', 'worker_document_files') }}
     where _fivetran_deleted = false
 )

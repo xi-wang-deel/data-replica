@@ -41,6 +41,7 @@ with final as (
         updated_at
 
     from {{ source('deel_public', 'worker_document_requirements') }}
+    where _fivetran_deleted = false
 )
 
 select *
