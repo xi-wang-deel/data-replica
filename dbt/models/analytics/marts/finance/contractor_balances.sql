@@ -14,11 +14,22 @@ with contractor_profiles as (
     select
         profile_id,
         email,
-        is_contractor_blocked
+        is_contractor_blocked,
+        profile_blocked_at
     from {{ ref('dim_profile') }}
     where true
       and profile_type = 'contractor'
       and not is_employee
+),
+
+active_contracts as (
+    select
+        contractor_profile_id,
+        listagg(distinct contract_oid, ', ') within group (order by contract_oid) as currently_active_contract_oids
+    from {{ ref('fact_contracts') }}
+    where true
+      and is_active_now
+    group by 1
 ),
 
 transaction_history as (
@@ -219,18 +230,26 @@ final as (
                 end as negative_local_currency_balance_occurrence_counter,
 
         cb.consecutively_negative_balance_in_days,
+        datediff('day', cp.profile_blocked_at, current_timestamp()) as blocked_for_days,
 
         -- Booleans
         (rank() over (partition by cb.profile_id, cb.transaction_currency order by cb.created_at desc) = 1) as is_current_balance,
         cp.is_contractor_blocked,
+        iff(ac.contractor_profile_id is not null, true, false) as has_currently_active_contract,
+        ac.currently_active_contract_oids, -- String field, but logically belongs here
 
         -- Dates
 
         -- Timestamps
-        cb.created_at
+        cb.created_at,
+        cp.profile_blocked_at
+
+        -- Semi-structured data
     from contractor_balances_with_consecutive_negative_balance_counter as cb
         inner join contractor_profiles as cp
             on cb.profile_id = cp.profile_id
+        left join active_contracts as ac
+            on cb.profile_id = ac.contractor_profile_id
 )
 
 select *

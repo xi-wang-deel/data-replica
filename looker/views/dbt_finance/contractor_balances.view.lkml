@@ -22,6 +22,11 @@ view: contractor_balances {
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
   }
 
+  dimension: blocked_for_days {
+    type: number
+    sql: ${TABLE}."BLOCKED_FOR_DAYS" ;;
+  }
+
   dimension_group: created {
     type: time
     timeframes: [
@@ -36,6 +41,20 @@ view: contractor_balances {
     sql: ${TABLE}."CREATED_AT" ;;
   }
 
+  dimension_group: profile_blocked {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."PROFILE_BLOCKED_AT" ;;
+  }
+
   dimension: cumulative_sum_amount_local_currency {
     type: number
     sql: ${TABLE}."CUMULATIVE_SUM_AMOUNT_LOCAL_CURRENCY" ;;
@@ -45,6 +64,11 @@ view: contractor_balances {
     type: number
     sql: ${TABLE}."CUMULATIVE_SUM_AMOUNT_USD" ;;
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+  }
+
+  dimension: currently_active_contract_oids {
+    type: string
+    sql: ${TABLE}."CURRENTLY_ACTIVE_CONTRACT_OIDS" ;;
   }
 
   dimension: email {
@@ -60,6 +84,11 @@ view: contractor_balances {
   dimension: is_current_balance {
     type: yesno
     sql: ${TABLE}."IS_CURRENT_BALANCE" ;;
+  }
+
+  dimension: has_currently_active_contract {
+    type: yesno
+    sql: ${TABLE}."HAS_CURRENTLY_ACTIVE_CONTRACT" ;;
   }
 
   dimension: negative_local_currency_balance_occurrence_counter {
@@ -91,6 +120,9 @@ view: contractor_balances {
     type: string
     sql: ${TABLE}."TRANSACTION_TYPE" ;;
   }
+
+
+
 
 ############
 #---SETS---#

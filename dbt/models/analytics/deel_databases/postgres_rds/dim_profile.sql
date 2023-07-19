@@ -193,7 +193,9 @@ dispute_duration_2 as (
 ),
 
 blocked_contractors as (
-    select entity_id as profile_id
+    select
+        entity_id as profile_id,
+        created_at as profile_blocked_at
     from {{ ref('fact_screenings') }}
     where true
         and status = 'blocked'
@@ -307,6 +309,7 @@ select distinct
     bp.is_hris_beta_flag,
     iff(ui.email is not null, true, false) as is_unsubscribed,
     (bc.profile_id is not null) as is_contractor_blocked,
+    bc.profile_blocked_at,
     bp.archived_at,
     ebp.employee_has_contractor_profile,
     dc.profile_id is not null as is_deel_community_user
