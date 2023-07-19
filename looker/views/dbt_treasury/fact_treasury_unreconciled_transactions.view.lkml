@@ -2,46 +2,44 @@ view: fact_treasury_unreconciled_transactions {
   sql_table_name: "DBT_TREASURY"."FACT_TREASURY_UNRECONCILED_TRANSACTIONS"
     ;;
 
-  dimension: deel_platform_id {
-    type: number
-    sql: ${TABLE}."DEEL_PLATFORM_ID" ;;
-  }
 
-  dimension: deel_platform_type {
+  dimension: surrogate_key {
     type: string
-    sql: ${TABLE}."DEEL_PLATFORM_TYPE" ;;
+    primary_key: yes
+    sql: ${TABLE}."SURROGATE_KEY" ;;
   }
 
-  dimension_group: delayed {
-    type: time
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: ${TABLE}."DELAYED_DATE" ;;
+  dimension: financial_account_id  {
+    type: string
+    sql: ${TABLE}."FINANCIAL_ACCOUNT_ID" ;;
   }
 
-  dimension: external_financial_account_id {
-    type: number
-    sql: ${TABLE}."EXTERNAL_FINANCIAL_ACCOUNT_ID" ;;
+  dimension: reconciliation_id  {
+    type: string
+    sql: ${TABLE}."RECONCILIATION_ID" ;;
   }
 
-  dimension: is_reconciled {
+  dimension: financial_transaction_id {
+    type: string
+    sql: ${TABLE}."FINANCIAL_TRANSACTION_ID" ;;
+  }
+
+  dimension: creator_type {
+    type: string
+    sql: ${TABLE}."CREATOR_TYPE" ;;
+  }
+
+  dimension: treasury_account_name {
+    type: string
+    sql: ${TABLE}."TREASURY_ACCOUNT_NAME" ;;
+  }
+
+  dimension: is_reconciled  {
     type: yesno
     sql: ${TABLE}."IS_RECONCILED" ;;
   }
 
-  dimension: reconciliation_id {
-    type: number
-    sql: ${TABLE}."RECONCILIATION_ID" ;;
-  }
-
-  dimension_group: updated {
+  dimension_group: date_time  {
     type: time
     timeframes: [
       raw,
@@ -52,7 +50,22 @@ view: fact_treasury_unreconciled_transactions {
       quarter,
       year
     ]
-    sql: ${TABLE}."UPDATED_DATE" ;;
+    sql: ${TABLE}."DATE_TIME" ;;
+  }
+
+  dimension_group: created_at {
+    type: time
+    description: "Transaction Created At"
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."CREATED_AT" ;;
   }
 
   measure: count {
