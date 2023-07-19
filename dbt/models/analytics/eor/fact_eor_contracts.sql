@@ -53,7 +53,7 @@ temp_contract_requirements as (
         left join {{ ref('stg_deel_public__contract') }} as c
             on c.contract_id = ec.contract_id 
             and c.contract_type = 'eor'
-        join {{ ref('base_contract_requirements') }} as cr
+        join {{ ref('stg_deel_public__contract_requirements') }} as cr
             on cr.country = c.country
             and (cr.state = c.state or cr.state is null or c.state is null)
             and cr.type = 'employee'

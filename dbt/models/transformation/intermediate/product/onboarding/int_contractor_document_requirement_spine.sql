@@ -19,7 +19,7 @@ with requirement_spine as (
         is_required_for_payroll,
         is_required_in_30_days,
         description
-    from {{ ref('base_contract_requirements') }}
+    from {{ ref('stg_deel_public__contract_requirements') }}
     where
         type in ('individual', 'company')
         and is_obsolete = false

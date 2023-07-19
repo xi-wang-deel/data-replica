@@ -1,0 +1,20 @@
+version: 2
+
+models:
+
+  - name: stg_deel_public__contract_requirements
+    description: |
+      Data Owner: Isin Pesch, Contractor Data Team
+      
+      Slack Channel ID: C05BA8N8F70
+      
+      DEV Owner: 
+
+      This model is for storing the source version of contract requirements.
+
+    columns:
+      - name: contract_requirement_id
+        description: "Unique key for model"
+        tests:
+          - unique
+          - not_null

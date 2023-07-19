@@ -95,7 +95,7 @@ proof_of_work_details as (
         r.country,
         p.pow_expiration_date
     from {{ ref('stg_deel_public__contractor_files') }} as cf
-        left join {{ ref('base_contract_requirements') }} r
+        left join {{ ref('stg_deel_public__contract_requirements') }} r
             on r.contract_requirement_id = cf.requirement_id
         left join {{ ref('stg_deel_public__profile') }} p
             on p.profile_id = cf.profile_id
