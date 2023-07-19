@@ -569,6 +569,21 @@ dimension_group: sla_start_timer{
     sql: ${TABLE}."ASSIGNEES" ;;
   }
 
+  dimension_group: first_status_update_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date
+    ]
+    sql: ${TABLE}."FIRST_STATUS_UPDATE_AT" ;;
+  }
+
+  dimension: first_status_updated_by_user {
+    type: string
+    sql: ${TABLE}."FIRST_STATUS_UPDATED_BY_USER" ;;
+  }
+
   dimension: last_status_updated_by_user {
     type: string
     sql: ${TABLE}."LAST_STATUS_UPDATED_BY_USER" ;;

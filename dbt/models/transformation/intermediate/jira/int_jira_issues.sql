@@ -263,98 +263,6 @@ ticket_legal_region as (
     where ifh.field_id in ('customfield_10316')
 ),
 
-gtm_release_date as (
-    select
-        issue_id,
-        value as release_date
-    from active_issue_field_history
-    where field_id = 'customfield_10893'
-),
-
-gtm_release_status as (
-    select
-        ifh.issue_id,
-        fo.field_option_name as release_status
-    from
-        active_issue_field_history as ifh
-        left join field_option as fo
-            on fo.id = ifh.value
-    where ifh.field_id in ('customfield_10012')
-),
-
-gtm_release_pm as (
-    select
-        issue_id,
-        value as release_pm
-    from active_issue_field_history
-    where field_id = 'customfield_10931'
-),
-
-gtm_product_ops as (
-    select
-        issue_id,
-        value as product_ops
-    from active_issue_field_history
-    where field_id = 'customfield_10932'
-),
-
-gtm_release_tier as (
-    select
-        ifh.issue_id,
-        fo.field_option_name as release_tier
-    from
-        active_issue_field_history as ifh
-        left join field_option as fo
-            on fo.id = ifh.value
-    where ifh.field_id in ('customfield_10892')
-),
-
-gtm_release_product_area as (
-    select
-        imh.issue_id,
-        array_agg(fo.field_option_name) as release_product_area
-    from
-        active_issue_multiselect_history as imh
-        left join field_option as fo
-            on fo.id = imh.value
-    where imh.field_id in ('customfield_10894')
-    group by 1
-),
-
-gtm_release_type as (
-    select
-        imh.issue_id,
-        array_agg(fo.field_option_name) as release_type
-    from
-        active_issue_multiselect_history as imh
-        left join field_option as fo
-            on fo.id = imh.value
-    where imh.field_id in ('customfield_10895')
-    group by 1
-),
-
-gtm_release_item as (
-    select
-        ifh.issue_id,
-        fo.field_option_name as gtm_item
-    from
-        active_issue_field_history as ifh
-        left join field_option as fo
-            on fo.id = ifh.value
-    where ifh.field_id in ('customfield_10891')
-),
-
-gtm_financial_implications as (
-   select
-        ifh.issue_id,
-        fo.field_option_name as financial_implications
-    from
-        active_issue_field_history as ifh
-        left join field_option as fo
-            on fo.id = ifh.value
-    where ifh.field_id in ('customfield_11181')
-),
-
 gtm_caused_by_issue_financial_implications as (
    select
         ji.issue_id,
@@ -375,19 +283,6 @@ gtm_caused_by_issue_financial_implications as (
     where
         ifh.field_id in ('customfield_11181')
         and fo.field_option_name is not null
-),
-
-gtm_stakeholders as (
-    select
-        imh.issue_id,
-        array_agg(fo.field_option_name) as stakeholders
-    from
-        active_issue_multiselect_history as imh
-        left join field_option as fo
-            on fo.id = imh.value
-    where
-        imh.field_id in ('customfield_10927')
-    group by 1
 ),
 
 gtm_caused_by_issue as (
@@ -421,6 +316,41 @@ gtm_caused_by_child_issue as (
             on ji.parent_id = ji2.issue_id
         left join status as st
             on st.id = ji.status
+    group by 1
+),
+
+go_to_market_project as ( --active_issue_field_history
+    select
+        ifh.issue_id,
+        min(iff(ifh.field_id = 'customfield_10893', ifh.value, null)) as release_date,
+        min(iff(ifh.field_id = 'customfield_10012', fo.field_option_name, null)) as release_status,
+        min(iff(ifh.field_id = 'customfield_10931', ifh.value, null)) as release_pm,
+        min(iff(ifh.field_id = 'customfield_10932', ifh.value, null)) as product_ops,
+        min(iff(ifh.field_id = 'customfield_10892', fo.field_option_name, null)) as release_tier,
+        min(iff(ifh.field_id = 'customfield_10891', fo.field_option_name, null)) as gtm_item,
+        min(iff(ifh.field_id = 'customfield_11181', fo.field_option_name, null)) as financial_implications
+
+    from
+        active_issue_field_history as ifh
+        left join field_option as fo
+            on fo.id::string = ifh.value::string
+    and ifh.field_id in ('customfield_10893', 'customfield_10012', 'customfield_10931', 'customfield_10932', 'customfield_10892', 'customfield_10891', 'customfield_11181')
+    and ifh.value is not null
+    group by 1
+),
+
+go_to_market_project2 as ( --active_issue_multiselect_history
+    select
+        mh.issue_id,
+        array_agg(iff(mh.field_id = 'customfield_10894', fo.field_option_name, null)) as release_product_area,
+        array_agg(iff(mh.field_id = 'customfield_10895', fo.field_option_name, null)) as release_type,
+        array_agg(iff(mh.field_id = 'customfield_10927', fo.field_option_name, null)) as stakeholders
+
+    from
+            active_issue_multiselect_history as mh
+            left join field_option as fo
+                on fo.id::string = mh.value::string
+    and mh.field_id in ('customfield_10894', 'customfield_10895', 'customfield_10927')
     group by 1
 ),
 
@@ -1182,10 +1112,20 @@ last_field_update as (
     group by 1
 ),
 
+first_status_update as (
+    select
+        jcl.issue_id,
+        jcl.field_updated_at as first_status_update_at,
+        jcl.user_name as first_status_updated_by_user
+    from int_jira_changelogs as jcl
+    where jcl.field_name = 'Status'
+    qualify row_number() over (partition by jcl.issue_id order by jcl.field_updated_at asc) = 1
+),
+
 last_status_update as (
     select
         jcl.issue_id,
-        jcl.field_updated_at as last_status_update_date,
+        jcl.field_updated_at as last_status_updated_at,
         jcl.user_name as last_status_updated_by_user
     from int_jira_changelogs as jcl
     where jcl.field_name = 'Status'
@@ -1730,32 +1670,6 @@ product_line_assignment as (
         and ifh.value is not null
 ),
 
-payroll_month as (
-    select
-        ifh.issue_id,
-        fo.field_option_name as payroll_month
-    from
-        active_issue_field_history as ifh
-        left join field_option as fo
-            on fo.id::string = ifh.value::string
-    where
-        ifh.field_id in ('customfield_10310')
-        and ifh.value is not null
-),
-
-payroll_year as (
-    select
-        ifh.issue_id,
-        fo.field_option_name as payroll_year
-    from
-        active_issue_field_history as ifh
-        left join field_option as fo
-            on fo.id::string = ifh.value::string
-    where
-        ifh.field_id in ('customfield_10903')
-        and ifh.value is not null
-),
-
 false_alarm as (
     select
         ifh.issue_id,
@@ -1783,56 +1697,6 @@ zd_escalator as (
             on u.user_id::string = ifh.value::string
     where
         ifh.field_id in ('customfield_10879')
-        and ifh.value is not null
-),
-
-payroll_product_area as (
-    select
-        ifh.issue_id,
-        fo.field_option_name as payroll_product_area
-    from
-        active_issue_field_history as ifh
-        left join field_option as fo
-            on fo.id::string = ifh.value::string
-    where ifh.field_id in ('customfield_10938')
-),
-
-gp_area as (
-    select
-        ifh.issue_id,
-        fo.field_option_name as global_payroll_area
-    from
-        active_issue_field_history as ifh
-        left join field_option as fo
-            on fo.id::string = ifh.value::string
-    where
-        ifh.field_id in ('customfield_11225')
-        and ifh.value is not null
-),
-
-gp_category as (
-    select
-        ifh.issue_id,
-        fo.field_option_name as main_category_global_payroll
-    from
-        active_issue_field_history as ifh
-        left join field_option as fo
-            on fo.id::string = ifh.value::string
-    where
-        ifh.field_id in ('customfield_10777')
-        and ifh.value is not null
-),
-
-gp_require_deployement as (
-    select
-        ifh.issue_id,
-        fo.field_option_name as does_the_fix_require_deployment
-    from
-        active_issue_field_history as ifh
-        left join field_option as fo
-            on fo.id::string = ifh.value::string
-    where
-        ifh.field_id in ('customfield_11226')
         and ifh.value is not null
 ),
 
@@ -1878,132 +1742,6 @@ sla_target_end as (
         ifh.field_id in ('customfield_10023')
 ),
 
-gm_contract_id as (
-    select
-        ifh.issue_id,
-        ifh.value as gm_contract_id
-    from
-        active_issue_field_history as ifh
-    where
-        ifh.field_id = 'customfield_12520'
-        and ifh.value is not null
-),
-
-gm_country as (
-    select
-        ifh.issue_id,
-        fo.field_option_name as gm_country
-    from
-        active_issue_field_history as ifh
-        left join field_option as fo
-            on fo.id::string = ifh.value::string
-    where
-        ifh.field_id = 'customfield_11145'
-        and ifh.value is not null
-),
-
-gm_visa_type as (
-    select
-        multi2.issue_id,
-        array_agg(fo.field_option_name) as gm_visa_type_array
-    from
-        active_issue_multiselect_history as multi2
-        left join field_option as fo
-            on fo.id::string = multi2.value::string
-    where multi2.field_id = 'customfield_12541'
-    group by 1
-),
-
-gm_internal_visa as (
-    select
-        ifh.issue_id,
-        fo.field_option_name as gm_internal_visa
-    from
-        active_issue_field_history as ifh
-        left join field_option as fo
-            on fo.id::string = ifh.value::string
-    where
-        ifh.field_id = 'customfield_12545'
-        and ifh.value is not null
-),
-
-gm_visa_issuance_date as (
-    select
-        ji.issue_id,
-        ifh.value as gm_visa_issuance_date
-    from
-        issue as ji
-        left join active_issue_field_history as ifh
-            on ji.issue_id = ifh.issue_id
-    where ifh.field_id = 'customfield_11108'
-),
-
-gm_visa_expiration_date as (
-    select
-        ji.issue_id,
-        ifh.value as gm_visa_expiration_date
-    from
-        issue as ji
-        left join active_issue_field_history as ifh
-            on ji.issue_id = ifh.issue_id
-    where ifh.field_id = 'customfield_11109'
-),
-
-gm_pa_fee_invoice_issued_date as (
-    select
-        ji.issue_id,
-        ifh.value as gm_pa_fee_invoice_issued_date
-    from
-        issue as ji
-        left join active_issue_field_history as ifh
-            on ji.issue_id = ifh.issue_id
-    where ifh.field_id = 'customfield_11192'
-),
-
-gm_dep_fee_invoice_issued_date as (
-    select
-        ji.issue_id,
-        ifh.value as gm_dep_fee_invoice_issued_date
-    from
-        issue as ji
-        left join active_issue_field_history as ifh
-            on ji.issue_id = ifh.issue_id
-    where ifh.field_id = 'customfield_11193'
-),
-
-gm_gov_fee_invoice_issued_date as (
-    select
-        ji.issue_id,
-        ifh.value as gm_gov_fee_invoice_issued_date
-    from
-        issue as ji
-        left join active_issue_field_history as ifh
-            on ji.issue_id = ifh.issue_id
-    where ifh.field_id = 'customfield_11194'
-),
-
-gm_doc_fee_invoice_issued_date as (
-    select
-        ji.issue_id,
-        ifh.value as gm_doc_fee_invoice_issued_date
-    from
-        issue as ji
-        left join active_issue_field_history as ifh
-            on ji.issue_id = ifh.issue_id
-    where ifh.field_id = 'customfield_11195'
-),
-
-gm_cancellation_fee_invoice_issued_date as (
-    select
-        ji.issue_id,
-        ifh.value as gm_cancellation_fee_invoice_issued_date
-    from
-        issue as ji
-        left join active_issue_field_history as ifh
-            on ji.issue_id = ifh.issue_id
-    where ifh.field_id = 'customfield_11196'
-),
-
 escalation_onhold_on_other_team as (
     select
         ifh.issue_id,
@@ -2014,357 +1752,6 @@ escalation_onhold_on_other_team as (
             on fo.id::string = ifh.value::string
     where
         ifh.field_id = 'customfield_11145'
-        and ifh.value is not null
-),
-
-rr_department as (
-    select
-        ifh.issue_id,
-        fo.field_option_name as rr_department
-    from
-        active_issue_field_history as ifh
-        left join field_option as fo
-            on fo.id::string = ifh.value::string
-    where
-        ifh.field_id = 'customfield_10125'
-        and ifh.value is not null
-),
-
-rr_what_kind_of_op_risk as (
-    select
-        ifh.issue_id,
-        fo.field_option_name as rr_what_kind_of_op_risk
-    from
-        active_issue_field_history as ifh
-        left join field_option as fo
-            on fo.id::string = ifh.value::string
-    where
-        ifh.field_id = 'customfield_10288'
-        and ifh.value is not null
-),
-
-rr_data_breach_has_occured as (
-    select
-        ifh.issue_id,
-        fo.field_option_name as rr_data_breach_has_occured
-    from
-        active_issue_field_history as ifh
-        left join field_option as fo
-            on fo.id::string = ifh.value::string
-    where
-        ifh.field_id = 'customfield_10294'
-        and ifh.value is not null
-),
-
-rr_kind_of_third_party_risk as (
-    select
-        ifh.issue_id,
-        fo.field_option_name as rr_kind_of_third_party_risk
-    from
-        active_issue_field_history as ifh
-        left join field_option as fo
-            on fo.id::string = ifh.value::string
-    where
-        ifh.field_id = 'customfield_10289'
-        and ifh.value is not null
-),
-
-rr_kind_of_tech_risk as (
-    select
-        ifh.issue_id,
-        fo.field_option_name as rr_kind_of_tech_risk
-    from
-        active_issue_field_history as ifh
-        left join field_option as fo
-            on fo.id::string = ifh.value::string
-    where
-        ifh.field_id = 'customfield_10290'
-        and ifh.value is not null
-),
-
-rr_kind_of_data_risk as (
-    select
-        ifh.issue_id,
-        fo.field_option_name as rr_kind_of_data_risk
-    from
-        active_issue_field_history as ifh
-        left join field_option as fo
-            on fo.id::string = ifh.value::string
-    where
-        ifh.field_id = 'customfield_10291'
-        and ifh.value is not null
-),
-
-
-
-rr_kind_of_regulotaroy_risk as (
-    select
-        ifh.issue_id,
-        fo.field_option_name as rr_kind_of_regulotaroy_risk
-    from
-        active_issue_field_history as ifh
-        left join field_option as fo
-            on fo.id::string = ifh.value::string
-    where
-        ifh.field_id = 'customfield_10293'
-        and ifh.value is not null
-),
-
-rr_kind_of_data_breach as (
-    select
-        ifh.issue_id,
-        fo.field_option_name as rr_kind_of_data_breach
-    from
-        active_issue_field_history as ifh
-        left join field_option as fo
-            on fo.id::string = ifh.value::string
-    where
-        ifh.field_id = 'customfield_10295'
-        and ifh.value is not null
-),
-
-rr_description_of_impact as (
-    select
-        ifh.issue_id,
-        fo.field_option_name as rr_description_of_impact
-    from
-        active_issue_field_history as ifh
-        left join field_option as fo
-            on fo.id::string = ifh.value::string
-    where
-        ifh.field_id = 'customfield_10298'
-        and ifh.value is not null
-),
-
-rr_usd_amount_financial_impact as (
-    select
-        ifh.issue_id,
-        fo.field_option_name as rr_usd_amount_financial_impact
-    from
-        active_issue_field_history as ifh
-        left join field_option as fo
-            on fo.id::string = ifh.value::string
-    where
-        ifh.field_id = 'customfield_10299'
-        and ifh.value is not null
-),
-
-rr_number_of_users_affected as (
-    select
-        ifh.issue_id,
-        fo.field_option_name as rr_number_of_users_affected
-    from
-        active_issue_field_history as ifh
-        left join field_option as fo
-            on fo.id::string = ifh.value::string
-    where
-        ifh.field_id = 'customfield_10301'
-        and ifh.value is not null
-),
-
-rr_impact_type as (
-    select
-        ifh.issue_id,
-        fo.field_option_name as rr_impact_type
-    from
-        active_issue_field_history as ifh
-        left join field_option as fo
-            on fo.id::string = ifh.value::string
-    where
-        ifh.field_id = 'customfield_10297'
-        and ifh.value is not null
-),
-
-rr_risk_severity as (
-    select
-        ifh.issue_id,
-        fo.field_option_name as rr_risk_severity
-    from
-        active_issue_field_history as ifh
-        left join field_option as fo
-            on fo.id::string = ifh.value::string
-    where
-        ifh.field_id = 'customfield_10283'
-        and ifh.value is not null
-),
-
-rr_risk_probability as (
-    select
-        ifh.issue_id,
-        fo.field_option_name as rr_risk_probability
-    from
-        active_issue_field_history as ifh
-        left join field_option as fo
-            on fo.id::string = ifh.value::string
-    where
-        ifh.field_id = 'customfield_11356'
-        and ifh.value is not null
-),
-
-rr_actions_taken_to_remedy as (
-    select
-        ifh.issue_id,
-        fo.field_option_name as rr_actions_taken_to_remedy
-    from
-        active_issue_field_history as ifh
-        left join field_option as fo
-            on fo.id::string = ifh.value::string
-    where
-        ifh.field_id = 'customfield_10303'
-        and ifh.value is not null
-),
-
-rr_describe_actions_taken as (
-    select
-        ifh.issue_id,
-        fo.field_option_name as rr_describe_actions_taken
-    from
-        active_issue_field_history as ifh
-        left join field_option as fo
-            on fo.id::string = ifh.value::string
-    where
-        ifh.field_id = 'customfield_10304'
-        and ifh.value is not null
-),
-
-rr_describe_planned_actions as (
-    select
-        ifh.issue_id,
-        fo.field_option_name as rr_describe_planned_actions
-    from
-        active_issue_field_history as ifh
-        left join field_option as fo
-            on fo.id::string = ifh.value::string
-    where
-        ifh.field_id = 'customfield_10305'
-        and ifh.value is not null
-),
-
-
-rr_final_risk_event_score as (
-    select
-        ifh.issue_id,
-        fo.field_option_name as rr_final_risk_event_score
-    from
-        active_issue_field_history as ifh
-        left join field_option as fo
-            on fo.id::string = ifh.value::string
-    where
-        ifh.field_id = 'customfield_12408'
-        and ifh.value is not null
-),
-
-
-rr_final_risk_event_score as (
-    select
-        ifh.issue_id,
-        fo.field_option_name as rr_final_risk_event_score
-    from
-        active_issue_field_history as ifh
-        left join field_option as fo
-            on fo.id::string = ifh.value::string
-    where
-        ifh.field_id = 'customfield_12408'
-        and ifh.value is not null
-),
-
-rr_product_area as (
-    select
-        ifh.issue_id,
-        fo.field_option_name as rr_product_area
-    from
-        active_issue_field_history as ifh
-        left join field_option as fo
-            on fo.id::string = ifh.value::string
-    where
-        ifh.field_id = 'customfield_10204'
-        and ifh.value is not null
-),
-
-rr_risk_type as (
-    select
-        ifh.issue_id,
-        fo.field_option_name as rr_risk_type
-    from
-        active_issue_field_history as ifh
-        left join field_option as fo
-            on fo.id::string = ifh.value::string
-    where
-        ifh.field_id = 'customfield_10282'
-        and ifh.value is not null
-),
-
-rr_mass_terminations as (
-    select
-        ifh.issue_id,
-        fo.field_option_name as rr_mass_terminations
-    from
-        active_issue_field_history as ifh
-        left join field_option as fo
-            on fo.id::string = ifh.value::string
-    where
-        ifh.field_id = 'customfield_12436'
-        and ifh.value is not null
-),
-
-rr_risk_owner_name as (
-    select
-        ifh.issue_id,
-        u.user_name as rr_risk_owner_name
-    from
-        active_issue_field_history as ifh
-        left join jira_user as u
-            on ifh.value::string = u.id::string
-    where
-        ifh.field_id = 'customfield_12478'
-        and ifh.value is not null
-),
-
-rr_risk_manager_name as (
-    select
-        ifh.issue_id,
-        u.user_name as rr_risk_manager_name
-    from
-        active_issue_field_history as ifh
-        left join jira_user as u
-            on ifh.value::string = u.id::string
-    where
-        ifh.field_id = 'customfield_12479'
-        and ifh.value is not null
-),
-
-rr_team as (
-    select
-        ifh.issue_id,
-        fo.field_option_name as rr_team
-    from
-        active_issue_field_history as ifh
-        left join field_option as fo
-            on fo.id = ifh.value
-    where
-        ifh.field_id = 'customfield_12655'
-        and ifh.value is not null
-),
-
-rr_slack_channel as (
-    select
-        ifh.issue_id,
-        ifh.value as rr_slack_channel
-    from
-        active_issue_field_history as ifh
-    where
-        ifh.field_id = 'customfield_11088'
-        and ifh.value is not null
-),
-
-rr_due_date as (
-    select
-        ifh.issue_id,
-        ifh.value as rr_due_date
-    from
-        active_issue_field_history as ifh
-    where
-        ifh.field_id = 'customfield_10767'
         and ifh.value is not null
 ),
 
@@ -2415,40 +1802,95 @@ issue_ever_3rd_party_enquiry as (
     group by 1
 ),
 
-cxaa_request_type as (
+global_mobility_project as ( --active_issue_field_history
     select
         ifh.issue_id,
-        fo.field_option_name as cxaa_request_type
+        min(iff(ifh.field_id = 'customfield_12520', ifh.value, null)) as gm_contract_id,
+        min(iff(ifh.field_id = 'customfield_11145', fo.field_option_name, null)) as gm_country,
+        min(iff(ifh.field_id = 'customfield_12545', fo.field_option_name, null)) as gm_internal_visa,
+        min(iff(ifh.field_id = 'customfield_11108', ifh.value, null)) as gm_visa_issuance_date,
+        min(iff(ifh.field_id = 'customfield_11109', ifh.value, null)) as gm_visa_expiration_date,
+        min(iff(ifh.field_id = 'customfield_11192', ifh.value, null)) as gm_pa_fee_invoice_issued_date,
+        min(iff(ifh.field_id = 'customfield_11193', ifh.value, null)) as gm_dep_fee_invoice_issued_date,
+        min(iff(ifh.field_id = 'customfield_11194', ifh.value, null)) as gm_gov_fee_invoice_issued_date,
+        min(iff(ifh.field_id = 'customfield_11195', ifh.value, null)) as gm_doc_fee_invoice_issued_date,
+        min(iff(ifh.field_id = 'customfield_11196', ifh.value, null)) as gm_cancellation_fee_invoice_issued_date
+
     from
         active_issue_field_history as ifh
         left join field_option as fo
             on fo.id::string = ifh.value::string
-    where
-        ifh.field_id = 'customfield_12692'
+    and ifh.field_id in ('customfield_12520', 'customfield_11145', 'customfield_12545', 'customfield_11108', 'customfield_11109', 'customfield_11192', 'customfield_11193', 'customfield_11194', 'customfield_11195', 'customfield_11196')
+    and ifh.value is not null
+    group by 1
 ),
 
-cxaa_root_cause as (
+global_mobility_project2 as ( --active_issue_multiselect_history
     select
-        ifh.issue_id,
-        fo.field_option_name as cxaa_root_cause
+        mh.issue_id,
+        array_agg(iff(mh.field_id = 'customfield_12541', fo.field_option_name, null)) as gm_visa_type_array
+
     from
-        active_issue_field_history as ifh
+        active_issue_multiselect_history as mh
         left join field_option as fo
-            on fo.id::string = ifh.value::string
-    where
-        ifh.field_id = 'customfield_12704'
+            on fo.id::string = mh.value::string
+    and mh.field_id in ('customfield_12541')
+    group by 1
 ),
 
-cxaa_root_cause_comment as (
+risk_reporting_project as (
     select
         ifh.issue_id,
-        fo.field_option_name as cxaa_root_cause_comment
+        min(iff(ifh.field_id = 'customfield_10125', fo.field_option_name, null)) as rr_department,
+        min(iff(ifh.field_id = 'customfield_10288', fo.field_option_name, null)) as rr_what_kind_of_op_risk,
+        min(iff(ifh.field_id = 'customfield_10294', fo.field_option_name, null)) as rr_data_breach_has_occured,
+        min(iff(ifh.field_id = 'customfield_10289', fo.field_option_name, null)) as rr_kind_of_third_party_risk,
+        min(iff(ifh.field_id = 'customfield_10290', fo.field_option_name, null)) as rr_kind_of_tech_risk,
+        min(iff(ifh.field_id = 'customfield_10291', fo.field_option_name, null)) as rr_kind_of_data_risk,
+        min(iff(ifh.field_id = 'customfield_10293', fo.field_option_name, null)) as rr_kind_of_regulotaroy_risk,
+        min(iff(ifh.field_id = 'customfield_10295', fo.field_option_name, null)) as rr_kind_of_data_breach,
+        min(iff(ifh.field_id = 'customfield_10298', fo.field_option_name, null)) as rr_description_of_impact,
+        min(iff(ifh.field_id = 'customfield_10299', fo.field_option_name, null)) as rr_usd_amount_financial_impact,
+        min(iff(ifh.field_id = 'customfield_10301', fo.field_option_name, null)) as rr_number_of_users_affected,
+        min(iff(ifh.field_id = 'customfield_10297', fo.field_option_name, null)) as rr_impact_type,
+        min(iff(ifh.field_id = 'customfield_10283', fo.field_option_name, null)) as rr_risk_severity,
+        min(iff(ifh.field_id = 'customfield_11356', fo.field_option_name, null)) as rr_risk_probability,
+        min(iff(ifh.field_id = 'customfield_10303', fo.field_option_name, null)) as rr_actions_taken_to_remedy,
+        min(iff(ifh.field_id = 'customfield_10304', fo.field_option_name, null)) as rr_describe_actions_taken,
+        min(iff(ifh.field_id = 'customfield_10305', fo.field_option_name, null)) as rr_describe_planned_actions,
+        min(iff(ifh.field_id = 'customfield_12408', fo.field_option_name, null)) as rr_final_risk_event_score,
+        min(iff(ifh.field_id = 'customfield_10204', fo.field_option_name, null)) as rr_product_area,
+        min(iff(ifh.field_id = 'customfield_10282', fo.field_option_name, null)) as rr_risk_type,
+        min(iff(ifh.field_id = 'customfield_12436', fo.field_option_name, null)) as rr_mass_terminations,
+        min(iff(ifh.field_id = 'customfield_12478', u.user_name, null)) as rr_risk_owner_name,
+        min(iff(ifh.field_id = 'customfield_12479', u.user_name, null)) as rr_risk_manager_name,
+        min(iff(ifh.field_id = 'customfield_12655', fo.field_option_name, null)) as rr_team,
+        min(iff(ifh.field_id = 'customfield_11088', ifh.value, null)) as rr_slack_channel,
+        min(iff(ifh.field_id = 'customfield_10767', ifh.value, null)) as rr_due_date
+        from
+            active_issue_field_history as ifh
+            left join field_option as fo
+                on fo.id::string = ifh.value::string
+            left join jira_user as u
+                on u.id::string = ifh.value::string
+    and ifh.field_id in ('customfield_10125', 'customfield_10288', 'customfield_10294', 'customfield_10289', 'customfield_10290', 'customfield_10291', 'customfield_10293', 'customfield_10295', 'customfield_10298', 'customfield_10299', 'customfield_10301', 'customfield_10297', 'customfield_10283', 'customfield_11356', 'customfield_10303', 'customfield_10304', 'customfield_10305', 'customfield_12408', 'customfield_10204', 'customfield_10282', 'customfield_12436', 'customfield_12478', 'customfield_12479', 'customfield_12655', 'customfield_11088', 'customfield_10767')
+    and ifh.value is not null
+    group by 1
+),
+
+cxaa_project as (
+    select
+        ifh.issue_id,
+        min(iff(ifh.field_id = 'customfield_12692', fo.field_option_name, null)) as cxaa_request_type,
+        min(iff(ifh.field_id = 'customfield_12704', fo.field_option_name, null)) as cxaa_root_cause,
+        min(iff(ifh.field_id = 'customfield_12705', fo.field_option_name, null)) as cxaa_root_cause_comment
     from
-        active_issue_field_history as ifh
-        left join field_option as fo
-            on fo.id::string = ifh.value::string
-    where
-        ifh.field_id = 'customfield_12705'
+            active_issue_field_history as ifh
+            left join field_option as fo
+                on fo.id::string = ifh.value::string
+    and ifh.field_id in ('customfield_12692', 'customfield_12704', 'customfield_12705')
+    and ifh.value is not null
+    group by 1
 ),
 
 product_feedback as (
@@ -2514,20 +1956,27 @@ ops_feedback as (
     group by 1
 ),
 
-payroll_service_desk as (
+payroll_service_desk as ( --active_issue_field_history
     select
         ifh.issue_id,
         min(iff(ifh.field_id = 'customfield_11210', fo.field_option_name, null)) as psd_payroll_root_cause,
-        min(iff(ifh.field_id = 'customfield_10940', fo.field_option_name, null)) as psd_initial_ticket_quality
-        from
-            active_issue_field_history as ifh
-        left join field_option as fo
-            on fo.id::string = ifh.value::string
-    where ifh.field_id in ('customfield_11210', 'customfield_10940')
+        min(iff(ifh.field_id = 'customfield_10940', fo.field_option_name, null)) as psd_initial_ticket_quality,
+        min(iff(ifh.field_id = 'customfield_10938', fo.field_option_name, null)) as payroll_product_area,
+        min(iff(ifh.field_id = 'customfield_11225', fo.field_option_name, null)) as global_payroll_area,
+        min(iff(ifh.field_id = 'customfield_10777', fo.field_option_name, null)) as main_category_global_payroll,
+        min(iff(ifh.field_id = 'customfield_11226', fo.field_option_name, null)) as does_the_fix_require_deployment,
+        min(iff(ifh.field_id = 'customfield_10310', fo.field_option_name, null)) as payroll_month,
+        min(iff(ifh.field_id = 'customfield_10903', fo.field_option_name, null)) as payroll_year
+
+    from
+        active_issue_field_history as ifh
+    left join field_option as fo
+        on fo.id::string = ifh.value::string
+    where ifh.field_id in ('customfield_11210', 'customfield_10940', 'customfield_10938', 'customfield_11225', 'customfield_10777', 'customfield_11226', 'customfield_10310', 'customfield_10903')
     group by 1
 ),
 
-payroll_service_desk2 as (
+payroll_service_desk2 as ( --active_issue_multiselect_history
     select
         multi2.issue_id,
         array_to_string(array_agg(fo.field_option_name), ', ') as psd_quality_label_reason
@@ -2672,6 +2121,8 @@ combine as (
                 then 'Immigration and Mobility Service Desk'
             when ilsp.project_key in ('OSHD', 'COHD') and coalesce(ilsp.issue_type, ort2.value) ilike '%Customer Success %'
                 then 'Customer Success Service Desk'
+            when ilsp.project_key in ('OSHD', 'COHD') and coalesce(ilsp.issue_type, ort2.value) ilike '%Finance %'
+                then 'Finance Service Desk'
         end as ops_service_help_desk_subgroup,
         sst.sla_starting_timer,
         sst.sla_starting_timer_category,
@@ -2708,6 +2159,8 @@ combine as (
         sub2.name as oshd_subcategory_2,
         ogt.name as oshd_gap_type,
         coalesce(oib.is_bug, false) as oshd_is_bug,
+        fsu.first_status_update_at,
+        fsu.first_status_updated_by_user,
         lsu.last_status_updated_by_user,
         ilsp.is_reporter_employee_experience,
         ec.employment_country,
@@ -2727,24 +2180,22 @@ combine as (
         cn.contractor_name,
         atbr.amount_to_be_refunded,
         pla.name as product_line_assignment,
-        pm.payroll_month,
-        py.payroll_year,
         fa.was_this_false_alarm,
         ze.zd_escalator,
         ze.zd_escalator_team,
         ze.zd_escalator_pod,
         ze.zd_escalator_age,
-        grd.release_date,
-        grs.release_status,
-        grp.release_pm,
-        gpo.product_ops,
-        grt.release_tier,
-        grpa.release_product_area,
-        gry.release_type,
-        gri.gtm_item,
-        gfi.financial_implications,
+        gtm.release_date,
+        gtm.release_status,
+        gtm.release_pm,
+        gtm.product_ops,
+        gtm.release_tier,
+        gtm.gtm_item,
+        gtm.financial_implications,
+        gtm2.release_product_area,
+        gtm2.release_type,
+        gtm2.stakeholders,
         gcfi.caused_by_issue_financial_implications,
-        gs.stakeholders,
         cbi.caused_by_issue_ids,
         cbi.caused_by_issue_keys,
         cbi.caused_by_issue_statuses,
@@ -2752,10 +2203,15 @@ combine as (
         cbci.ct_closed_child_issues,
         alc.all_countries,
         isr.is_customer_request,
-        ppa.payroll_product_area,
-        gpa.global_payroll_area,
-        gpc.main_category_global_payroll,
-        gprd.does_the_fix_require_deployment,
+        psd.psd_payroll_root_cause,
+        psd.psd_initial_ticket_quality,
+        psd.payroll_product_area,
+        psd.global_payroll_area,
+        psd.main_category_global_payroll,
+        psd.does_the_fix_require_deployment,
+        psd.payroll_month,
+        psd.payroll_year,
+        psd2.psd_quality_label_reason,
         ear.ea_redlines,
         case
             when ilsp.issue_type = 'Legal - EA/Redline' and ilsp.reporter_name = 'Deel Platform Bot' then 'on_platform'
@@ -2787,43 +2243,43 @@ combine as (
         fsds.des_deel_ui_status,
         fsds.des_documentation_status,
         ste.sla_target_end::timestamp as sla_target_end,
-        gci.gm_contract_id,
-        gmc.gm_country,
-        gmvt.gm_visa_type_array,
-        giv.gm_internal_visa,
-        gmvid.gm_visa_issuance_date,
-        gmved.gm_visa_expiration_date,
-        gmpiid.gm_pa_fee_invoice_issued_date,
-        gmdiid.gm_dep_fee_invoice_issued_date,
-        gmdociid.gm_doc_fee_invoice_issued_date,
-        gmciid.gm_cancellation_fee_invoice_issued_date,
         eoot.escalation_onhold_on_other_team,
-        rrd.rr_department,
-        rrw.rr_what_kind_of_op_risk,
-        rrdb.rr_data_breach_has_occured,
-        rrtp.rr_kind_of_third_party_risk,
-        rrtr.rr_kind_of_tech_risk,
-        rrdr.rr_kind_of_data_risk,
-        rrgr.rr_kind_of_regulotaroy_risk,
-        rrkdb.rr_kind_of_data_breach,
-        rrdi.rr_description_of_impact,
-        rrusd.rr_usd_amount_financial_impact,
-        rrnu.rr_number_of_users_affected,
-        rrit.rr_impact_type,
-        rrrs.rr_risk_severity,
-        rrrp.rr_risk_probability,
-        rrat.rr_actions_taken_to_remedy,
-        rrdat.rr_describe_actions_taken,
-        rrdpa.rr_describe_planned_actions,
-        free.rr_final_risk_event_score,
-        rrrmn.rr_risk_manager_name,
-        rrron.rr_risk_owner_name,
-        rrmt.rr_mass_terminations,
-        rrrt.rr_risk_type,
-        rrpa.rr_product_area,
-        rrteam.rr_team,
-        rrsc.rr_slack_channel,
-        rrdd.rr_due_date,
+        gmp.gm_contract_id,
+        gmp.gm_country,
+        gmp.gm_internal_visa,
+        gmp.gm_visa_issuance_date,
+        gmp.gm_visa_expiration_date,
+        gmp.gm_pa_fee_invoice_issued_date,
+        gmp.gm_dep_fee_invoice_issued_date,
+        gmp.gm_doc_fee_invoice_issued_date,
+        gmp.gm_cancellation_fee_invoice_issued_date,
+        gmp2.gm_visa_type_array,
+        rrp.rr_department,
+        rrp.rr_what_kind_of_op_risk,
+        rrp.rr_data_breach_has_occured,
+        rrp.rr_kind_of_third_party_risk,
+        rrp.rr_kind_of_tech_risk,
+        rrp.rr_kind_of_data_risk,
+        rrp.rr_kind_of_regulotaroy_risk,
+        rrp.rr_kind_of_data_breach,
+        rrp.rr_description_of_impact,
+        rrp.rr_usd_amount_financial_impact,
+        rrp.rr_number_of_users_affected,
+        rrp.rr_impact_type,
+        rrp.rr_risk_severity,
+        rrp.rr_risk_probability,
+        rrp.rr_actions_taken_to_remedy,
+        rrp.rr_describe_actions_taken,
+        rrp.rr_describe_planned_actions,
+        rrp.rr_final_risk_event_score,
+        rrp.rr_risk_manager_name,
+        rrp.rr_risk_owner_name,
+        rrp.rr_mass_terminations,
+        rrp.rr_risk_type,
+        rrp.rr_product_area,
+        rrp.rr_team,
+        rrp.rr_slack_channel,
+        rrp.rr_due_date,
         ohot.onhold_on_other_team,
         ieoh.was_ever_onhold_on_3rd_party,
         ieen.was_ever_on_3rd_party_enquiry_status,
@@ -2831,9 +2287,9 @@ combine as (
         ilsp.l2_and_l3_main_or_sub_category,
         spt.sop_team,
         seto.sop_escalate_to,
-        cxrt.cxaa_request_type,
-        cxrc.cxaa_root_cause,
-        cxrcc.cxaa_root_cause_comment,
+        cxaa.cxaa_request_type,
+        cxaa.cxaa_root_cause,
+        cxaa.cxaa_root_cause_comment,
         bti.tpt_breached_at,
         bti.pending_requestor_breached_at,
         bti.l3_breached_at,
@@ -2868,9 +2324,6 @@ combine as (
         opsfb.opsf_nps_score,
         opsfb.opsf_nps_status,
         opsfb.opsf_nps_user_comment,
-        psd.psd_payroll_root_cause,
-        psd.psd_initial_ticket_quality,
-        psd2.psd_quality_label_reason,
         itfeog.is_this_for_eor_or_gp
 
     from
@@ -2983,6 +2436,8 @@ combine as (
             on ogt.issue_id = ilsp.issue_id
         left join oshd_is_bug as oib
             on oib.issue_id = ilsp.issue_id
+        left join first_status_update as fsu
+            on fsu.issue_id = ilsp.issue_id
         left join last_status_update as lsu
             on lsu.issue_id = ilsp.issue_id
         left join employment_country as ec
@@ -3011,36 +2466,16 @@ combine as (
             on atbr.issue_id = ilsp.issue_id
         left join product_line_assignment as pla
             on pla.issue_id = ilsp.issue_id
-        left join payroll_month as pm
-            on pm.issue_id = ilsp.issue_id
-        left join payroll_year as py
-            on py.issue_id = ilsp.issue_id
         left join false_alarm as fa
             on fa.issue_id = ilsp.issue_id
         left join zd_escalator as ze
             on ze.issue_id = ilsp.issue_id
-        left join gtm_release_date as grd
-            on grd.issue_id = ilsp.issue_id
-        left join gtm_release_status as grs
-            on grs.issue_id = ilsp.issue_id
-        left join gtm_release_pm as grp
-            on grp.issue_id = ilsp.issue_id
-        left join gtm_product_ops as gpo
-            on gpo.issue_id = ilsp.issue_id
-        left join gtm_release_tier as grt
-            on grt.issue_id = ilsp.issue_id
-        left join gtm_release_product_area as grpa
-            on grpa.issue_id = ilsp.issue_id
-        left join gtm_release_type as gry
-            on gry.issue_id = ilsp.issue_id
-        left join gtm_release_item as gri
-            on gri.issue_id = ilsp.issue_id
-        left join gtm_financial_implications as gfi
-            on gfi.issue_id = ilsp.issue_id
+        left join go_to_market_project as gtm
+            on gtm.issue_id = ilsp.issue_id
+        left join go_to_market_project2 as gtm2
+            on gtm2.issue_id = ilsp.issue_id
         left join gtm_caused_by_issue_financial_implications as gcfi
             on gcfi.issue_id = ilsp.issue_id
-        left join gtm_stakeholders as gs
-            on gs.issue_id = ilsp.issue_id
         left join gtm_caused_by_issue as cbi
             on cbi.issue_id = ilsp.issue_id
         left join gtm_caused_by_child_issue as cbci
@@ -3049,14 +2484,6 @@ combine as (
             on alc.issue_id = ilsp.issue_id
         left join is_customer_request as isr
             on isr.issue_id = ilsp.issue_id
-        left join payroll_product_area as ppa
-            on ppa.issue_id = ilsp.issue_id
-        left join gp_area as gpa
-            on ilsp.issue_id = gpa.issue_id
-        left join gp_category as gpc
-            on ilsp.issue_id = gpc.issue_id
-        left join gp_require_deployement as gprd
-            on ilsp.issue_id = gprd.issue_id
         left join ea_redlines ear
             on ilsp.issue_id = ear.issue_id
         --left join issue_domain as ido
@@ -3075,76 +2502,14 @@ combine as (
             on fsds.issue_id = ilsp.issue_id
         left join sla_target_end as ste
             on ste.issue_id = ilsp.issue_id
-        left join gm_contract_id as gci
-            on gci.issue_id = ilsp.issue_id
-        left join gm_country as gmc
-            on gmc.issue_id = ilsp.issue_id
-        left join gm_visa_type as gmvt
-            on gmvt.issue_id = ilsp.issue_id
-        left join gm_internal_visa as giv
-            on giv.issue_id = ilsp.issue_id
-        left join gm_visa_issuance_date as gmvid
-            on gmvid.issue_id = ilsp.issue_id
-        left join gm_visa_expiration_date as gmved
-            on gmved.issue_id = ilsp.issue_id
-        left join gm_pa_fee_invoice_issued_date as gmpiid
-            on gmpiid.issue_id = ilsp.issue_id
-        left join gm_dep_fee_invoice_issued_date as gmdiid
-            on gmdiid.issue_id = ilsp.issue_id
-        left join gm_doc_fee_invoice_issued_date as gmdociid
-            on gmdociid.issue_id = ilsp.issue_id
-        left join gm_cancellation_fee_invoice_issued_date as gmciid
-            on gmciid.issue_id = ilsp.issue_id
         left join escalation_onhold_on_other_team as eoot
             on eoot.issue_id = ilsp.issue_id
-        left join rr_department as rrd
-                on rrd.issue_id = ilsp.issue_id
-        left join rr_what_kind_of_op_risk as rrw
-                on rrw.issue_id = ilsp.issue_id
-        left join rr_data_breach_has_occured as rrdb
-                on rrdb.issue_id = ilsp.issue_id
-        left join rr_kind_of_third_party_risk as rrtp
-                on rrtp.issue_id = ilsp.issue_id
-        left join rr_kind_of_tech_risk as rrtr
-                on rrtr.issue_id = ilsp.issue_id
-        left join rr_kind_of_data_risk as rrdr
-                on rrdr.issue_id = ilsp.issue_id
-        left join rr_kind_of_regulotaroy_risk as rrgr
-                on rrgr.issue_id = ilsp.issue_id
-        left join rr_kind_of_data_breach as rrkdb
-                on rrkdb.issue_id = ilsp.issue_id
-        left join rr_description_of_impact as rrdi
-                on rrdi.issue_id = ilsp.issue_id
-        left join rr_usd_amount_financial_impact as rrusd
-                on rrusd.issue_id = ilsp.issue_id
-        left join rr_number_of_users_affected as rrnu
-                on rrnu.issue_id = ilsp.issue_id
-        left join rr_impact_type as rrit
-                on rrit.issue_id = ilsp.issue_id
-        left join rr_risk_severity as rrrs
-                on rrrs.issue_id = ilsp.issue_id
-        left join rr_risk_probability as rrrp
-                on rrrp.issue_id = ilsp.issue_id
-        left join rr_actions_taken_to_remedy as rrat
-                on rrat.issue_id = ilsp.issue_id
-        left join rr_describe_actions_taken as rrdat
-                on rrdat.issue_id = ilsp.issue_id
-        left join rr_describe_planned_actions as rrdpa
-                on rrdpa.issue_id = ilsp.issue_id
-        left join rr_final_risk_event_score as free
-                on free.issue_id = ilsp.issue_id
-        left join rr_risk_manager_name as rrrmn
-                on rrrmn.issue_id = ilsp.issue_id
-        left join rr_risk_owner_name as rrron
-                on rrron.issue_id = ilsp.issue_id
-        left join rr_mass_terminations as rrmt
-                on rrmt.issue_id = ilsp.issue_id
-        left join rr_risk_type as rrrt
-                on rrrt.issue_id = ilsp.issue_id
-        left join rr_product_area as rrpa
-                on rrpa.issue_id = ilsp.issue_id
-        left join rr_team as rrteam
-                on rrteam.issue_id = ilsp.issue_id
+        left join global_mobility_project as gmp
+            on gmp.issue_id = ilsp.issue_id
+        left join global_mobility_project2 as gmp2
+            on gmp2.issue_id = ilsp.issue_id
+        left join risk_reporting_project as rrp
+            on rrp.issue_id = ilsp.issue_id
         left join issue_onhold_on_other_team as ohot
                 on ohot.issue_id = ilsp.issue_id
         left join issue_ever_onhold_on_3rd_party as ieoh
@@ -3157,16 +2522,8 @@ combine as (
         --        on l2sub.issue_id = ilsp.issue_id
         left join sop_team as spt
                 on spt.issue_id = ilsp.issue_id
-        left join rr_slack_channel as rrsc
-                on rrsc.issue_id = ilsp.issue_id
-        left join rr_due_date as rrdd
-                on rrdd.issue_id = ilsp.issue_id
-        left join cxaa_request_type as cxrt
-                on cxrt.issue_id = ilsp.issue_id
-        left join cxaa_root_cause as cxrc
-                on cxrc.issue_id = ilsp.issue_id
-        left join cxaa_root_cause_comment as cxrcc
-                on cxrcc.issue_id = ilsp.issue_id
+        left join cxaa_project as cxaa
+                on cxaa.issue_id = ilsp.issue_id
         left join sop_escalate_to as seto
                 on seto.issue_id = ilsp.issue_id
         left join breach_tags_inserted_at as bti
@@ -3287,6 +2644,8 @@ select distinct
     oshd_subcategory_2,
     oshd_gap_type,
     oshd_is_bug,
+    first_status_update_at,
+    first_status_updated_by_user,
     last_status_updated_by_user,
     is_reporter_employee_experience,
     employment_country,

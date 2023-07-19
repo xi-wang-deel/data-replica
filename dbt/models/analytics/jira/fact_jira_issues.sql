@@ -253,6 +253,8 @@ select
     ji.oshd_subcategory_2,
     ji.oshd_gap_type,
     ji.oshd_is_bug,
+    ji.first_status_update_at,
+    ji.first_status_updated_by_user,
     ji.last_status_updated_by_user,
     ji.is_reporter_employee_experience,
     ji.employment_country,

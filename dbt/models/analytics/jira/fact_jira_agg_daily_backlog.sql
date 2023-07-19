@@ -18,27 +18,6 @@ with dates as (
     where d.date between '2023-06-14' and dateadd(day, -1, current_date())
 ),
 
-jira_changelogs as (
-    select
-        t.issue_id,
-        t.created_at,
-        t.field_name,
-        t.field_updated_at,
-        t.status_update,
-        t.field_misc_name,
-        iff(t.field_name = 'Assignee', t.field_value_updated, null) as assignee_id,
-        iff(t.field_name = 'Assignee', t.field_misc_name, null) as assignee,
-        iff(t.field_name = 'Team owning the request', t.field_option_name, null) as team_assigned,
-        iff(t.field_name = 'Issue Type', t.field_misc_name, null) as issue_type,
-        last_value(assignee_id ignore nulls) over (partition by t.issue_id order by t.field_updated_at, assignee_id rows between unbounded preceding and current row) as last_assignee_id,
-        last_value(assignee ignore nulls) over (partition by t.issue_id order by t.field_updated_at, assignee rows between unbounded preceding and current row) as last_assignee,
-        last_value(team_assigned ignore nulls) over (partition by t.issue_id order by t.field_updated_at, team_assigned rows between unbounded preceding and current row) as last_team_assigned,
-        last_value(issue_type ignore nulls) over (partition by t.issue_id order by t.field_updated_at, issue_type rows between unbounded preceding and current row) as last_issue_type
-
-    from
-        {{ ref('int_jira_changelogs') }} as t
-),
-
 issues_sla_metrics as (
     select
         js.issue_id,
@@ -58,87 +37,90 @@ issues_sla_metrics as (
     and sla_breached_at is not null
 ),
 
-last_daily_status as (
+daily_valid_snapshot as (
     select
         t.issue_id,
+        t.field_name,
         t.created_at,
-        t.field_updated_at as date_status,
-        t.status_update as last_daily_status,
-        t.field_misc_name as last_status_category,
-        t.last_assignee_id,
-        t.last_assignee,
-        t.last_team_assigned,
-        t.last_issue_type,
-        case
-            when t.last_issue_type ilike '%TechOps%' and t.last_issue_type not in ('TechOps - Deposit Refunds')
-                then 'TechOps - Product Bug Reporting & Technical Operations Request'
-            when t.last_issue_type like any('%EX%', '%HRX%')
-                then 'Employee Experience Service Desk'
-            when t.last_issue_type ilike '%Fintech%' and t.last_issue_type not ilike ('%FinTech - FinCrime%')
-                then 'Fintech Service Desk'
-            when t.last_issue_type ilike '%FinTech - FinCrime%'
-                then 'FinCrime Service Desk'
-            when t.last_issue_type ilike '%Core Operations%' or t.last_issue_type in ('TechOps - Deposit Refunds')
-                then 'Core Operations Service Desk'
-            when t.last_issue_type ilike '%Expansion Operations%'
-                then 'Expansion Operations Service Desk'
-            when t.last_issue_type ilike '%Legal%' and t.last_issue_type != 'Legal - GDPR, Privacy and Compliance'
-                then 'Legal Service Desk'
-            when t.last_issue_type = 'Legal - GDPR, Privacy and Compliance'
-                then 'Data Privacy Service Desk'
-            when t.last_issue_type ilike '%Immigration and Mobility%'
-                then 'Immigration and Mobility Service Desk'
-            when t.last_issue_type ilike '%Customer Success %'
-                then 'Customer Success Service Desk'
-        end as ops_sd_subcategory
+        t.field_updated_at,
+        t.status_update,
+        t.field_value_updated,
+        t.field_option_name,
+        t.field_misc_name,
+        date_trunc('day', field_updated_at) as valid_from,
+        lead(date_trunc('day', field_updated_at)) over (partition by issue_id, t.field_name order by field_updated_at asc) as valid_to
 
     from
-        jira_changelogs as t
-    where t.field_name = 'Status'
-    qualify row_number() over(partition by t.issue_id, date_trunc('day', t.field_updated_at) order by t.field_updated_at desc) = 1
+        {{ ref('int_jira_changelogs') }} as t
+    where t.field_name in ('Status', 'Assignee', 'Team owning the request', 'Issue Type')
+    qualify row_number() over(partition by t.issue_id, t.field_name, date_trunc('day', t.field_updated_at) order by t.field_updated_at desc) = 1
+    order by 1, 2, 3
 ),
 
-status_valid_snapshot as (
-    select
-        issue_id,
-        created_at,
-        last_assignee_id,
-        last_assignee,
-        last_team_assigned,
-        last_issue_type,
-        ops_sd_subcategory,
-        date_trunc('day', date_status) as valid_from,
-        last_daily_status as status,
-        last_status_category as status_category,
-        lead(date_trunc('day', date_status)) over (partition by issue_id order by date_status asc) as valid_to
-
-    from
-        last_daily_status
-),
-
-jira_issues as (
+daily_aggregation as (
     select
         dates.d_date,
         dates.d_day_number,
         sv.issue_id,
-        sv.status,
-        sv.status_category,
-        sv.last_assignee_id as assignee_id,
-        sv.last_assignee as assignee,
-        sv.last_team_assigned as team_assigned,
-        sv.ops_sd_subcategory,
-        datediff('days', sv.created_at, dates.d_date) as days_since_created,
-        iff(ts.sla_breached_at is not null and ts.sla_name = 'Total Processing Time', 1, 0) as is_tpt_sla_breached
+        max(sv.created_at) as created_at,
+        max(iff(sv.field_name = 'Status', sv.status_update, null)) as last_daily_status,
+        max(iff(sv.field_name = 'Status', sv.field_misc_name, null)) as last_daily_status_category,
+        max(iff(sv.field_name = 'Assignee', sv.field_value_updated, null)) as last_daily_assignee_id,
+        max(iff(sv.field_name = 'Assignee', sv.field_misc_name, null)) as last_daily_assignee,
+        max(iff(sv.field_name = 'Team owning the request', sv.field_option_name, null)) as last_daily_team_assigned,
+        max(iff(sv.field_name = 'Issue Type', sv.field_misc_name, null)) as last_daily_issue_type
 
     from
         dates
-        left join status_valid_snapshot as sv
+        left join daily_valid_snapshot as sv
             on sv.valid_from < dateadd(day, 1, dates.d_date) and (sv.valid_to > dates.d_date or sv.valid_to is null)
-        left join issues_sla_metrics as ts
-            on ts.issue_id = sv.issue_id
-        and date_trunc('day', ts.sla_breached_at) < dateadd(day, 1, dates.d_date)
-        qualify
-            sv.valid_from = max(sv.valid_from) over (partition by sv.issue_id, dates.d_date)
+        group by 1, 2, 3
+        having last_daily_status_category != 'Done'
+        order by 1 asc, 3 desc
+),
+
+jira_issues as (
+    select
+        p.d_date,
+        p.d_day_number,
+        p.issue_id,
+        p.last_daily_status as status,
+        p.last_daily_status_category as status_category,
+        p.last_daily_assignee_id as assignee_id,
+        p.last_daily_assignee as assignee,
+        p.last_daily_team_assigned as team_assigned,
+        case
+            when p.last_daily_issue_type ilike '%TechOps%' and p.last_daily_issue_type not in ('TechOps - Deposit Refunds')
+                then 'TechOps - Product Bug Reporting & Technical Operations Request'
+            when p.last_daily_issue_type like any('%EX%', '%HRX%')
+                then 'Employee Experience Service Desk'
+            when p.last_daily_issue_type ilike '%Fintech%' and p.last_daily_issue_type not ilike ('%FinTech - FinCrime%')
+                then 'Fintech Service Desk'
+            when p.last_daily_issue_type ilike '%FinTech - FinCrime%'
+                then 'FinCrime Service Desk'
+            when p.last_daily_issue_type ilike '%Core Operations%' or p.last_daily_issue_type in ('TechOps - Deposit Refunds')
+                then 'Core Operations Service Desk'
+            when p.last_daily_issue_type ilike '%Expansion Operations%'
+                then 'Expansion Operations Service Desk'
+            when p.last_daily_issue_type ilike '%Legal%' and p.last_daily_issue_type != 'Legal - GDPR, Privacy and Compliance'
+                then 'Legal Service Desk'
+            when p.last_daily_issue_type = 'Legal - GDPR, Privacy and Compliance'
+                then 'Data Privacy Service Desk'
+            when p.last_daily_issue_type ilike '%Immigration and Mobility%'
+                then 'Immigration and Mobility Service Desk'
+            when p.last_daily_issue_type ilike '%Customer Success %'
+                then 'Customer Success Service Desk'
+            when p.last_daily_issue_type ilike '%Finance %'
+                then 'Finance Service Desk'
+        end as ops_sd_subcategory,
+        datediff('days', p.created_at, p.d_date) as days_since_created,
+        iff(ts.sla_breached_at is not null, 1, 0) as is_tpt_sla_breached
+
+    from daily_aggregation as p
+    left join issues_sla_metrics as ts
+        on ts.issue_id = p.issue_id
+        and date_trunc('day', ts.sla_breached_at) < dateadd(day, 1, p.d_date)
+    order by 1 asc, 3 desc
 ),
 
 final as (
