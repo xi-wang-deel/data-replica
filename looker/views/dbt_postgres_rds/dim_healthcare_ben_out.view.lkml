@@ -132,6 +132,10 @@ view: dim_healthcare_ben_out {
     type: zipcode
     sql: ${TABLE}."ZIP" ;;
   }
+  dimension: insurance_plans {
+    type: string
+    sql: concat(${life_insurance}, ' ', ${health_insurance}) ;;
+  }
   measure: count {
     type: count
     drill_fields: [middle_name, first_name, bank_name, last_name, company_name]
