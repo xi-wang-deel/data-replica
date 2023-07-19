@@ -426,6 +426,10 @@ Timestamp when step Deposit refund was confirmed (finished)
 Reason why termination was requested
 {% enddocs %}
 
+{% docs stg_deel_eor_experience__termination_flows_request_additional__reason %}
+Additional reason why termination was requested
+{% enddocs %}
+
 {% docs stg_deel_eor_experience__termination_flows_request_step__reason_detail %}
 Detailed reason / open comment why termination was requested
 {% enddocs %}
