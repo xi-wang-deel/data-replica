@@ -94,7 +94,7 @@ def process_file(file: file_atts, s3):
                 "One or more file names were already used. Please check"
                 f" {file.filename}"
             )
-        except: # noqa
+        except:  # noqa
             logging.info(f"Found new file {file.filename}")
 
     try:
