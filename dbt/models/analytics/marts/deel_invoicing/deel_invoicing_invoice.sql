@@ -26,7 +26,6 @@ select
     language,
     issuer_email,
     currency,
-    issuer_billing_address,
     issuer_phone,
     payment_method,
     issuer_name,
@@ -58,9 +57,8 @@ select
     created_at,
     updated_at,
     voided_at,
-    issued_at,
+    issued_at
 
     -- Semi-structured data
-    recipient_billing_address
 
 from {{ ref('int_deel_invoicing__invoice') }}

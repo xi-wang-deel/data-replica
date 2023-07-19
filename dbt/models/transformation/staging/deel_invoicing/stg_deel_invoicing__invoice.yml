@@ -67,10 +67,6 @@ models:
         description: |
           {{ doc("deel_invoicing_invoice__currency") }}
 
-      - name: issuer_billing_address
-        description: |
-          {{ doc("deel_invoicing_invoice__issuer_billing_address") }}
-
       - name: amount_due
         description: |
           {{ doc("deel_invoicing_invoice__amount_due") }}
@@ -119,10 +115,6 @@ models:
         description: |
           {{ doc("deel_invoicing_invoice__issued_on") }}
 
-      - name: recipient_billing_address
-        description: |
-          {{ doc("deel_invoicing_invoice__recipient_billing_address") }}
-
       - name: issuer_tax_id
         description: |
           {{ doc("deel_invoicing_invoice__issuer_tax_id") }}
@@ -138,3 +130,11 @@ models:
       - name: recipient_tax_id
         description: |
           {{ doc("deel_invoicing_invoice__recipient_tax_id") }}
+
+      - name: recipient_billing_address
+        description: |
+          {{ doc("deel_invoicing_invoice__recipient_billing_address") }}
+
+      - name: issuer_billing_address
+        description: |
+          {{ doc("deel_invoicing_invoice__issuer_billing_address") }}

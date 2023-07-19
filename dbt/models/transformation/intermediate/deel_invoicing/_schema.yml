@@ -20,7 +20,6 @@ models:
           - unique
           - not_null
 
-
       - name: tax_amount
         description: |
           {{ doc("deel_invoicing_invoice__tax_amount") }}
@@ -69,10 +68,6 @@ models:
         description: |
           {{ doc("deel_invoicing_invoice__currency") }}
 
-      - name: issuer_billing_address
-        description: |
-          {{ doc("deel_invoicing_invoice__issuer_billing_address") }}
-
       - name: amount_due
         description: |
           {{ doc("deel_invoicing_invoice__amount_due") }}
@@ -120,10 +115,6 @@ models:
       - name: issued_at
         description: |
           {{ doc("deel_invoicing_invoice__issued_on") }}
-
-      - name: recipient_billing_address
-        description: |
-          {{ doc("deel_invoicing_invoice__recipient_billing_address") }}
 
       - name: issuer_tax_id
         description: |

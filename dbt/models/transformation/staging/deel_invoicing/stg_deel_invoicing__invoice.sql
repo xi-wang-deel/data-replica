@@ -25,7 +25,6 @@ with final as (
         language,
         issuer_email,
         currency,
-        issuer_billing_address,
         issuer_phone,
         payment_method,
         issuer_name,
@@ -54,6 +53,7 @@ with final as (
         issued_on as issued_at,
 
         -- Semi-structured data
+        issuer_billing_address,
         recipient_billing_address
 
     from {{ source('deel_invoicing', 'invoice') }}

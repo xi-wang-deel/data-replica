@@ -80,7 +80,6 @@ final as (
         i.language,
         i.issuer_email,
         i.currency,
-        i.issuer_billing_address,
         i.issuer_phone,
         i.payment_method,
         i.issuer_name,
@@ -113,10 +112,9 @@ final as (
         i.created_at,
         i.updated_at,
         i.voided_at,
-        i.issued_at,
+        i.issued_at
 
         -- Semi-structured data
-        i.recipient_billing_address
 
     from invoices_with_emails i
 

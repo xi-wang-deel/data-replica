@@ -84,11 +84,6 @@ view: deel_invoicing_invoice {
     sql: CAST(${TABLE}."ISSUED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
-  dimension: issuer_billing_address {
-    type: string
-    sql: ${TABLE}."ISSUER_BILLING_ADDRESS" ;;
-  }
-
   dimension: issuer_email {
     type: string
     sql: ${TABLE}."ISSUER_EMAIL" ;;
@@ -132,11 +127,6 @@ view: deel_invoicing_invoice {
   dimension: payment_method {
     type: string
     sql: ${TABLE}."PAYMENT_METHOD" ;;
-  }
-
-  dimension: recipient_billing_address {
-    type: string
-    sql: ${TABLE}."RECIPIENT_BILLING_ADDRESS" ;;
   }
 
   dimension: recipient_name {
