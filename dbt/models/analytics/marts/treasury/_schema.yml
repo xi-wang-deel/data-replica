@@ -153,9 +153,6 @@ models:
         - name: account_number
           description: Unique number for the Bank Account
 
-        - name: metadata
-          description: JSON with the account Metadata
-
         - name: created_at
           description: Timestamp for financial account creation
 
@@ -591,9 +588,6 @@ models:
         - name: forecast_date
           description: Shows the forecast date
 
-        - name: metadata
-          description: JSON with metadata
-
         - name: created_at
           description: Timestamp for financial account creation
 
@@ -633,9 +627,6 @@ models:
 
         - name: forecast_date
           description: Shows the forecast date
-
-        - name: metadata
-          description: JSON with metadata
 
         - name: created_at
           description: Timestamp for financial account creation

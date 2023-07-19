@@ -23,12 +23,7 @@ view: treasury_forecast_facts {
       sql: ${TABLE}."FORECAST_TYPE" ;;
     }
 
-    dimension: metadata {
-      type: string
-      sql: ${TABLE}."METADATA" ;;
-    }
-
-    dimension: amount {
+  dimension: amount {
       type: number
       sql: ${TABLE}."AMOUNT" ;;
     }

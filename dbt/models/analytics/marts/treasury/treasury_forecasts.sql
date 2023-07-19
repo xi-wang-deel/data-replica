@@ -27,7 +27,6 @@ select
         else c.fx_rate
     end as fx_rate,
     f.forecast_date,
-    f.metadata,
     f.created_at
 from {{ active_snapshot('treasury_forecasts_snapshot') }} as f
 left join {{ ref('dim_treasury_account') }} as ta
