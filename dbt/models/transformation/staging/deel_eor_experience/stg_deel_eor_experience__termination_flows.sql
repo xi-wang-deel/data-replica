@@ -39,6 +39,7 @@ with final as (
         documents_data['status']::string as documents_step__status,
         legal_review_data['severanceType']::string as legal_review_step__severance_type,
         request_data['reason']::string as request_step__reason,
+        request_data['additionalReason']::varchar as request_additional__reason,
         request_data['reasonDetail']::string as request_step__reason_detail,
         request_data['severanceType']::string as request_step__severance_type,
 
