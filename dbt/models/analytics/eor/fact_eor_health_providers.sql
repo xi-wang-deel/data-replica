@@ -1,12 +1,19 @@
+-- fact_eor_health_providers.sql
+
 {{ config(
-    materialized = "table",
+    materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = "eor",
-    tags = ["hourly", "eor"]
+    schema = 'eor',
+    tags = ['hourly', 'eor']
 ) }}
 
-select
-    eor_id,
-    health_provider_id
-from
-    {{ active_snapshot('eor_health_providers_snapshot') }}
+with final as (
+    select
+        eor_id,
+        health_provider_id
+    from
+        {{ ref('stg_deel_public__eor_health_providers') }}
+)
+
+select *
+from final
