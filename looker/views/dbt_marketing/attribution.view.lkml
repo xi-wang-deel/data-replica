@@ -686,6 +686,8 @@ view: attribution {
   }
 
   measure: num_prospects {
+    label: "# Prospect"
+    description: "Count of Prospect created"
     group_label: "Prospect Conversions"
     type: sum
     sql: ${prospect_attribution_model} ;;
@@ -693,6 +695,8 @@ view: attribution {
   }
 
   measure: num_marketing_qualified {
+    label: "# MQL"
+    description: "Count of Marketing Qualified Leads"
     group_label: "Prospect Conversions"
     type: sum
     sql:
@@ -704,6 +708,8 @@ view: attribution {
     }
 
   measure: num_sales_working {
+    label: "# SWL"
+    description: "Count of Sales Working Leads"
     group_label: "Prospect Conversions"
     type: sum
     sql:
@@ -715,6 +721,8 @@ view: attribution {
   }
 
   measure: num_demo_booked {
+    label: "# Demo Booked"
+    description: "Count of Demos Booked"
     group_label: "Prospect Conversions"
     type: sum
     sql:
@@ -726,6 +734,8 @@ view: attribution {
   }
 
   measure: num_sales_qualified {
+    label: "# SQO"
+    description: "Count of Sales Qualified Opportunities"
     group_label: "Opportunity Conversions"
     type: sum
     sql:
@@ -737,6 +747,8 @@ view: attribution {
   }
 
   measure: num_closed_won {
+    label: "# Closed Won"
+    description: "Count of Closed Won Opportunities"
     group_label: "Opportunity Conversions"
     type: sum
     sql:
@@ -748,6 +760,8 @@ view: attribution {
   }
 
   measure: num_prospects_mtd {
+    label: "# Prospect MtD"
+    description: "Count of Prospect created - Month to Date"
     group_label: "Prospect Conversions"
     type: sum
     sql: ${prospect_attribution_model} ;;
@@ -756,6 +770,8 @@ view: attribution {
   }
 
   measure: num_marketing_qualified_mtd {
+    label: "# MQL MtD"
+    description: "Count of Marketing Qualified Leads - Month to Date"
     group_label: "Prospect Conversions"
     type: sum
     sql:
@@ -768,6 +784,8 @@ view: attribution {
   }
 
   measure: num_sales_working_mtd {
+    label: "# SWL MtD"
+    description: "Count of Sales Working Leads - Month to Date"
     group_label: "Prospect Conversions"
     type: sum
     sql:
@@ -780,6 +798,8 @@ view: attribution {
   }
 
   measure: num_demo_booked_mtd {
+    label: "# Demo Booked MtD"
+    description: "Count of Demos Booked - Month to Date"
     group_label: "Prospect Conversions"
     type: sum
     sql:
@@ -792,6 +812,8 @@ view: attribution {
   }
 
   measure: num_sales_qualified_mtd {
+    label: "# SQO MtD"
+    description: "Count of Sales Qualified Opportunities - Month to Date"
     group_label: "Opportunity Conversions"
     type: sum
     sql:
@@ -804,6 +826,8 @@ view: attribution {
   }
 
   measure: num_closed_won_mtd {
+    label: "# Closed Won MtD"
+    description: "Count of Closed Won Opportunities - Month to Date"
     group_label: "Opportunity Conversions"
     type: sum
     sql:
@@ -820,9 +844,10 @@ view: attribution {
   ######################
 
   measure: d_num_prospects {
+    label: "# D Prospect"
     type: number
     group_label: "Dynamic Measures"
-    description: "This measure is updated by Period Component parameter."
+    description: "Dynamic count of prospect created. This measure is updated by Period Component parameter."
     label_from_parameter: metric_aggregation_level
     sql:
       {% if metric_aggregation_level._parameter_value == 'MTD' %}
@@ -834,8 +859,9 @@ view: attribution {
   }
 
   measure: d_num_marketing_qualified {
+    label: "# D MQL"
     type: number
-    description: "This measure is updated by Period Component parameter."
+    description: "Dynamic count of marketing qualified leads. This measure is updated by Period Component parameter."
     group_label: "Dynamic Measures"
     label_from_parameter: metric_aggregation_level
     sql:
@@ -848,8 +874,9 @@ view: attribution {
   }
 
   measure: d_num_sales_working {
+    label: "# D SWL"
     type: number
-    description: "This measure is updated by Period Component parameter."
+    description: "Dynamic count of sales working leads. This measure is updated by Period Component parameter."
     group_label: "Dynamic Measures"
     label_from_parameter: metric_aggregation_level
     sql:
@@ -862,8 +889,9 @@ view: attribution {
   }
 
   measure: d_num_demo_booked {
+    label: "# D Demo Booked"
     type: number
-    description: "This measure is updated by Period Component parameter."
+    description: "Dynamic count of demos booked. This measure is updated by Period Component parameter."
     group_label: "Dynamic Measures"
     label_from_parameter: metric_aggregation_level
     sql:
@@ -876,8 +904,9 @@ view: attribution {
   }
 
   measure: d_num_sales_qualified {
+    label: "# D SQO"
     type: number
-    description: "This measure is updated by Period Component parameter."
+    description: "Dynamic count of sales qualified opportunities. This measure is updated by Period Component parameter."
     group_label: "Dynamic Measures"
     label_from_parameter: metric_aggregation_level
     sql:
@@ -890,8 +919,9 @@ view: attribution {
   }
 
   measure: d_num_closed_won {
+    label: "# D Closed Won"
     type: number
-    description: "This measure is updated by Period Component parameter."
+    description: "Dynamic count of closed won opportunities. This measure is updated by Period Component parameter."
     group_label: "Dynamic Measures"
     label_from_parameter: metric_aggregation_level
     sql:

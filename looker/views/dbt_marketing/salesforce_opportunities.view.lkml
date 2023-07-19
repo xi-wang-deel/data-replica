@@ -423,12 +423,16 @@ view: salesforce_opportunities {
 
   measure: num_opportunities {
     type: count
+    label: "# Opportunity"
+    description: "Count of Opportunities created"
     group_label: "Counts"
     drill_fields: [drill_set*]
   }
 
   measure: num_closed_opportunities {
     type: count
+    label: "# Closed Opportunity"
+    description: "Count of Opportunities closed"
     group_label: "Counts"
     drill_fields: [drill_set*]
     filters: [opportunity_close_date: "-NULL",
@@ -437,6 +441,8 @@ view: salesforce_opportunities {
 
   measure: num_closed_won_opportunities {
     type: count
+    label: "# Closed Won Opportunity"
+    description: "Count of Opportunities closed as Won"
     group_label: "Counts"
     drill_fields: [drill_set*]
     filters: [opportunity_close_date: "-NULL",
@@ -445,6 +451,8 @@ view: salesforce_opportunities {
 
   measure: num_opportunities_mtd {
     type: count
+    label: "# Opportunity MtD"
+    description: "Count of Opportunities created, month to date"
     group_label: "Counts"
     filters: [mtd_created_flag: "Yes"]
     drill_fields: [drill_set*]
@@ -452,6 +460,8 @@ view: salesforce_opportunities {
 
   measure: num_closed_opportunities_mtd {
     type: count
+    label: "# Closed Opportunity MtD"
+    description: "Count of Opportunities closed, month to date"
     group_label: "Counts"
     drill_fields: [drill_set*]
     filters: [opportunity_close_date: "-NULL",
@@ -461,6 +471,8 @@ view: salesforce_opportunities {
 
   measure: num_closed_won_opportunities_mtd {
     type: count
+    label: "# Closed Won Opportunity MtD"
+    description: "Count of Opportunities closed as Won, month to date"
     group_label: "Counts"
     drill_fields: [drill_set*]
     filters: [opportunity_close_date: "-NULL",
@@ -471,6 +483,8 @@ view: salesforce_opportunities {
 
   measure: num_sales_qualified_opportunities {
     type: count
+    label: "# SQO"
+    description: "Count of sales qualified Opportunities"
     group_label: "Counts"
     drill_fields: [drill_set*]
     filters: [
@@ -488,7 +502,7 @@ view: salesforce_opportunities {
   }
   measure: sum_ic_product_mtd {
     group_label: "Counts"
-    label: "Sum of IC Products MTD"
+    label: "Sum of IC Products MtD"
     type: sum
     #description: "The total number of expected ICs, given for each opportunity at creation time"
     sql: case when date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${TABLE}."OPPORTUNITY_CREATED_AT" )
@@ -507,7 +521,7 @@ view: salesforce_opportunities {
 
   measure: sum_eor_product_mtd {
     group_label: "Counts"
-    label: "Sum of EOR Products MTD"
+    label: "Sum of EOR Products MtD"
     type: sum
     #description: "The total number of expected EORs, given for each opportunity at creation time"
     sql: case when date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${TABLE}."OPPORTUNITY_CREATED_AT" )
@@ -538,21 +552,21 @@ view: salesforce_opportunities {
   }
 
   measure: num_opportunities_created_from_prospects {
-    label: "# Created From Prospect"
+    label: "# Opps Created From Prospect"
     group_label: "Counts"
     type: count
     filters: [is_created_from_prospect: "Yes"]
   }
 
   measure: num_opportunities_created_from_scratch {
-    label: "# Created From Scratch"
+    label: "# Opps Created From Scratch"
     group_label: "Counts"
     type: count
     filters: [is_created_from_prospect: "No"]
   }
 
   measure: perc_created_from_prospects {
-    label: "% Created From Prospect"
+    label: "% Opps Created From Prospect"
     group_label: "Ratios"
     type: number
     sql: 1.0 * ${num_opportunities_created_from_prospects} / nullif(${num_opportunities}, 0) ;;
@@ -560,7 +574,7 @@ view: salesforce_opportunities {
   }
 
   measure: perc_created_from_scratch {
-    label: "% Created From Scratch"
+    label: "% Opps Created From Scratch"
     group_label: "Ratios"
     type: number
     sql: 1.0 * ${num_opportunities_created_from_scratch} / nullif(${num_opportunities}, 0) ;;
@@ -704,19 +718,19 @@ view: salesforce_opportunities {
   #---   USER FILTERS  ---#
   #########################
 
-  filter: first_period_filter {
-    view_label: "_PoP"
-    group_label: "Arbitrary Period Comparisons"
-    description: "Choose the first date range to compare against."
-    type: date
-  }
+  #filter: first_period_filter {
+  #  view_label: "_PoP"
+  #  group_label: "Arbitrary Period Comparisons"
+  #  description: "Choose the first date range to compare against."
+  #  type: date
+  #}
 
-  filter: second_period_filter {
-    view_label: "_PoP"
-    group_label: "Arbitrary Period Comparisons"
-    description: "Choose the second date range to compare to."
-    type: date
-  }
+  #filter: second_period_filter {
+  #  view_label: "_PoP"
+  #  group_label: "Arbitrary Period Comparisons"
+  #  description: "Choose the second date range to compare to."
+  #  type: date
+  #}
 
 
 }

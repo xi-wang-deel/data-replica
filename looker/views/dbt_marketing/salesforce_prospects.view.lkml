@@ -558,14 +558,14 @@ view: salesforce_prospects {
 
   measure: num_prospects {
     type: count
-    label: "# Prospects"
-    description: "Number of prospects"
+    label: "# Prospect"
+    description: "Count of Prospect created"
     drill_fields: [drill_set*]
   }
 
   measure: num_prospects_mtd {
     type: count
-    label: "# Prospects MTD"
+    label: "# Prospect MtD"
     description: "Number of prospects month to date"
     filters: [mtd_prospect_flag: "yes"]
     drill_fields: [drill_set*]
@@ -583,7 +583,7 @@ view: salesforce_prospects {
 
   measure: num_marketing_qualified {
     type: count
-    label: "# Marketing Qualified"
+    label: "# MQL"
     description: "Number of prospects that have at some point become marketing qualified"
     filters: [
       marketing_qualified_date: "-NULL"
@@ -593,7 +593,7 @@ view: salesforce_prospects {
 
   measure: num_marketing_qualified_mtd {
     type: count
-    label: "# Marketing Qualified MTD"
+    label: "# MQL MtD"
     description: "Number of prospects that have at some point become marketing qualified, month to date"
     filters: [
       marketing_qualified_date: "-NULL",
@@ -604,7 +604,7 @@ view: salesforce_prospects {
 
   measure: num_sales_working {
     type: count
-    label: "# Sales Working"
+    label: "# SWL"
     description: "Number of prospects that have at some point had status Sales Working"
     filters: [
       sales_working_date: "-NULL"
@@ -614,7 +614,7 @@ view: salesforce_prospects {
 
   measure: num_sales_working_mtd {
     type: count
-    label: "# Sales Working MTD"
+    label: "# SWL MtD"
     description: "Number of prospects that have at some point had status Sales Working, month to date"
     filters: [
       sales_working_date: "-NULL",
@@ -681,7 +681,7 @@ view: salesforce_prospects {
   }
 
   measure: num_sales_qualified {
-    label: "# Sales Qualified"
+    label: "# SQO"
     description: "Number of prospects that have been sales qualified"
     type: count
     filters: [
