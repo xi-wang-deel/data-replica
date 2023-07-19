@@ -4,7 +4,14 @@
 # More information can be found here: https://docs.google.com/document/d/11sC8bKNIjU1eLOyLdbJyQ3Qxy_4nQn5u_vHx2ufZkcs/edit?usp=sharing
 
 
-# All adhic airflow sql changes require AE approval
-/airflow/dags/sql/adhoc/ @letsdeel/analytics-engineer-data-team
+# All dbt model changes require AE approval
+/dbt/models/ @letsdeel/analytics-engineer-data-team
 
+# All dbt snapshot changes require AE approval
+/dbt/snapshots/ @letsdeel/analytics-engineer-data-team
 
+# All dbt data model changes require AE approval
+/dbt/data/ @letsdeel/analytics-engineer-data-team
+
+# All dbt macro changes require AE approval
+/dbt/macros/ @letsdeel/analytics-engineer-data-team
