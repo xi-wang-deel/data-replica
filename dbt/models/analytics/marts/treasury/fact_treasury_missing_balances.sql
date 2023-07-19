@@ -25,6 +25,7 @@ treasury_balances as (
     select
         financial_account_id,
         balance_id,
+        creator_type,
         case
             when date_trunc(day, date) = date_trunc(day, created_at) then 'balance_created_on_the_same_day_or_the_day_after'
             when datediff(day, date_trunc(day, date), date_trunc(day, created_at)) = 1 then 'balance_created_on_the_same_day_or_the_day_after'
@@ -60,7 +61,8 @@ final as (
         end as balance_creation_status,
         tb.balance_creation_status_agg,
         tb.currency,
-         tb.balance_usd,
+        tb.balance_usd,
+        tb.creator_type,
         coalesce(tb.balance_id is null, false) as has_missing_balance,
         ds.date_spine as delayed_date
     from

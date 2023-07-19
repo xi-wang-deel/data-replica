@@ -648,32 +648,29 @@ models:
         Description: Capture unreconciled transactions as a metric of operational capacity and quality
 
       columns:
-        - name: reconciliation_id
-          description: daily total of reconciliation ids
+        - name: surrogate_key
+          description: financial_account_id, reconciliation_id, date_time
           tests:
             - unique
             - not_null
 
-        - name: external_financial_account_id
+        - name: financial_account_id
           description: unique financial account id
 
         - name: is_reconciled
           description: boolean flag demonstrat
 
-        - name: deel_platform_type
-          description: platform type; such as invoice, withdrawal, invoice payment transaction or payslip
-
-        - name: deel_platform_id
-          description: unique deel platform id
-
-        - name: update_date
-          description: updated date field
-
-        - name: created_date
+        - name: tms_loaded_at
           description: date transaction was created at
 
-        - name: delayed_date
-          description: updated_at timestamp minus seven days to account for delayed transactions added
+        - name: date_time
+          description: Reference date of the table. For this table, it will always be tms_loaded_at + 7
+
+        - name: treasury_account_name
+          description: Name of the account
+
+        - name: creator_type
+          description: String that identifies if the transaction was created by a admin or system
 
     - name: fact_treasury_missing_balances.sql
       description: | 
@@ -710,6 +707,9 @@ models:
 
         - name: delayed_date
           description: Date timestamp that is used to ensure there is a date for each financial_account_id daily regardless of presence in joining tables. Requested 7 days delayed
+
+        - name: creator_type
+          description: String that identifies if the transaction was created by a admin or system
 
     - name: fact_deel_treasury_financial_account_balances_transactions_diffs
       description: | 
