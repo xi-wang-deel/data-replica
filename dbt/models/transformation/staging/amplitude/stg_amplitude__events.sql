@@ -18,7 +18,8 @@ final as (
         amplitude_id,
         device_id,
         session_id,
-        event_properties:profile_id as profile_id,
+        case when user_properties:account = 'CONTRACTOR' then event_properties:profile_id end as contractor_profile_id,
+        case when user_properties:account = 'CLIENT' then event_properties:profile_id end as client_profile_id,
         user_id,
 
         -- Strings

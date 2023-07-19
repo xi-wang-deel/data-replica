@@ -25,7 +25,8 @@ final as (
         amplitude_id,
         session_id,
         user_id,
-        profile_id,
+        contractor_profile_id,
+        client_profile_id,
 
         -- Strings
         page_domain,

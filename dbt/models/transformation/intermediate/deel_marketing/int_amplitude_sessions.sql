@@ -22,8 +22,10 @@ with_first_utms as (
     select
         session_id,
         device_id,
-        first_value(profile_id) over (partition by session_id, event_at::date
-                                      order by event_at) as profile_id,
+        first_value(contractor_profile_id) over (partition by session_id, event_at::date
+                                      order by event_at) as contractor_profile_id,
+        first_value(client_profile_id) over (partition by session_id, event_at::date
+                                      order by event_at) as client_profile_id,
         first_value(user_id) over (partition by session_id, event_at::date
                                       order by event_at) as user_id,
         first_value(utm_source) over (partition by session_id, event_at::date
@@ -47,7 +49,8 @@ sessions as (
     select
         session_id,
         device_id,
-        profile_id,
+        contractor_profile_id,
+        client_profile_id,
         user_id,
         utm_source,
         utm_medium,
@@ -59,7 +62,7 @@ sessions as (
         min(event_at) as session_started_at,
         max(event_at) as session_completed_at
     from with_first_utms
-    {{ dbt_utils.group_by(n=11) }}
+    {{ dbt_utils.group_by(n=12) }}
 ),
 
 final as (
