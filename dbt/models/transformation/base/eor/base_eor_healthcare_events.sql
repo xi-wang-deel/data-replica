@@ -1,7 +1,9 @@
+-- base_eor_healthcare_events.sql
+
 {{ config(
-    materialized = "table",
-    schema = "base",
-    tags = ["hourly", "eor"]
+    materialized = 'table',
+    schema = 'base',
+    tags = ['hourly', 'eor']
 ) }}
 
 with conversion as (
@@ -54,8 +56,8 @@ healthcare_enrollments_monthly as (
         csv.health_plan_id as employee_selected_health_plan_id,
         csv.status as enrollment_status
     from {{ ref('healthcare_ingest_file') }} csv
-    left join {{ active_snapshot('contract_snapshot') }} fc on fc.contract_oid = csv.contract_oid
-    left join {{ active_snapshot('eor_contract_snapshot') }} eor on eor.contract_id = fc.contract_id
+    left join {{ ref('stg_deel_public__contract') }} fc on fc.contract_oid = csv.contract_oid
+    left join {{ ref('stg_deel_public__eor_contracts') }} eor on eor.contract_id = fc.contract_id
     where date_month < '2022-07-01'
 
     union all
@@ -92,7 +94,7 @@ healthcare_enrollments_monthly as (
         ecb.status as enrollment_status
     from
         {{ ref('eor_contract_benefits_snapshot') }} ecb  -- first created_at field on '2023-01-09'
-        left join {{ active_snapshot('eor_contract_snapshot') }} ec 
+        left join {{ ref('stg_deel_public__eor_contracts') }} ec
             on ec.eor_contract_id = ecb.eor_contract_id
         left join {{ ref('dim_provider_plans') }} pp
             on ecb.client_selected_plan_id = pp.provider_plan_id
@@ -261,7 +263,7 @@ select
         when merged.event_timestamp >= '2022-08-01' and merged.event_timestamp <= '2022-12-31' and fc.country = 'PT' then merged.premium_paid / fx.monthly_fx_rate * 0.015 --Median - Portugal
     else 0 end as revenue_premium_share_usd
 from merged
-    left join {{ active_snapshot('contract_snapshot') }} fc
+    left join {{ ref('stg_deel_public__contract') }} fc
         on fc.contract_id = merged.contract_id
     left join conversion fx
         on fc.currency = fx.to_currency
@@ -298,14 +300,14 @@ select
         when merged.event_timestamp >= '2023-01-01' and fc.country = 'PT' then merged.premium_paid / fx.monthly_fx_rate * 0.015 --Median - Portugal
     else 0 end as revenue_premium_share_usd
 from merged
-    left join {{ active_snapshot('contract_snapshot') }} fc
+    left join {{ ref('stg_deel_public__contract') }} fc
         on fc.contract_id = merged.contract_id
     left join conversion fx
         on fc.currency = fx.to_currency
         and date_trunc(month, merged.event_timestamp) = fx.conversion_month
-    left join {{ active_snapshot('provider_plans_snapshot') }} hp
+    left join {{ ref('stg_deel_public__provider_plans') }} hp
         on merged.employee_selected_health_plan_id = hp.provider_plan_id
-    left join {{ active_snapshot('benefit_providers_snapshot') }} hprov
+    left join {{ ref('stg_deel_public__benefit_providers') }} hprov
         on hp.benefit_provider_id = hprov.benefit_provider_id
     where merged.event_timestamp >= '2023-01-01'
 

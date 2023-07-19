@@ -1,0 +1,19 @@
+version: 2
+
+models:
+
+  - name: stg_deel_public__benefit_providers
+    description: |
+      Data Owner: Elijah Evans, Platform Team
+      Slack Channel ID: C05B5SLE8CX
+
+      DEV Owner: TBD
+
+      This model is for storing the current records of benefit _roviders from deel.public.
+
+    columns:
+      - name: benefit_provider_id
+        description: "Primary key for table"
+        tests:
+          - unique
+          - not_null
