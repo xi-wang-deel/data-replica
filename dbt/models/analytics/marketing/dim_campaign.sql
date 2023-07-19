@@ -433,7 +433,7 @@ platform_camp_type_region as (
             else 'other'
         end as campaign_type,
     case when channel_group = 'other_paid' and channel = 'peoplemanagingpeople' then 'Display'
-         when channel_group = 'paid-listicles' then 'Paid Listicles'
+         when channel_group = 'paid-listicle' then 'Paid Listicle'
          when channel_group = 'review-sites' then 'Review Sites'
          when channel_group = 'email-newsletter' then 'Email Newsletter'
          when campaign_name ilike '%FB^-LGF%' escape '^' then 'Facebook Lead Gen Form'
