@@ -7,6 +7,32 @@ view: deel_pto_employee_status {
     sql: ${TABLE}."EMPLOYEE_DEEL_EMAIL" ;;
   }
 
+  dimension_group: first_past_pto {
+    type: time
+    timeframes: [
+      raw,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."FIRST_PAST_PTO_DATE" ;;
+  }
+
+  dimension_group: first_future_pto {
+    type: time
+    timeframes: [
+      raw,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."FIRST_FUTURE_PTO_DATE" ;;
+  }
+
   dimension: has_pto_in_next_5_days {
     type: yesno
     sql: ${TABLE}."HAS_PTO_IN_NEXT_5_DAYS" ;;
