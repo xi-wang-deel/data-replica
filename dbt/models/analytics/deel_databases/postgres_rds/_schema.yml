@@ -609,9 +609,6 @@ models:
       - name: contract_type
         description: "Contract type of the contract draft"
 
-      - name: data
-        description: "JSON with additional data points relating to the draft contract"
-
       - name: created_at
         description: "Contract draft creation date"
 

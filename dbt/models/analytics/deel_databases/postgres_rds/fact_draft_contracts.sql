@@ -16,9 +16,8 @@ select
         when integration_type = 'ASHBYHQ' then 'Ashby'
         when integration_type = 'HIBOB' then 'Hibob'
     end as integration_type,
-    draft_name,
-    contract_type,
-    data,
+    draft_name::text as draft_name,
+    contract_type::text as contract_type,
     created_at,
     updated_at,
     deleted_at
