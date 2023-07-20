@@ -386,6 +386,38 @@ explore: deel_mobility_additional_immigration_fees {
     sql_on: ${deel_mobility_additional_immigration_fees.quote_id} = ${deel_mobility_quote_line_items.quote_id} ;;
   }
 
+  join: deel_mobility_work_authorization_verifications {
+    from: deel_mobility_work_authorization_verifications
+    view_label: "Work Authorization Verifications"
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${deel_mobility_additional_immigration_fees.related_ticket_id} = ${deel_mobility_work_authorization_verifications.id} and ${deel_mobility_additional_immigration_fees.related_ticket_type} = 'WORK_AUTHORIZATION_VERIFICATION' ;;
+  }
+
+  join: deel_mobility_visa_immigration_assessments {
+    from: deel_mobility_visa_immigration_assessments
+    view_label: "Visa Immigration Assessments"
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${deel_mobility_additional_immigration_fees.related_ticket_id} = ${deel_mobility_visa_immigration_assessments.id} and ${deel_mobility_additional_immigration_fees.related_ticket_type} = 'VISA_IMMIGRATION_ASSESSMENT' ;;
+  }
+
+  join: dim_profile {
+    from: dim_profile
+    view_label: "WAV Agent Information"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${deel_mobility_work_authorization_verifications.agent_profile_id} = ${dim_profile.profile_id} ;;
+  }
+
+  join: dim_profile_via {
+    from: dim_profile
+    view_label: "VIA Agent Information"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${deel_mobility_visa_immigration_assessments.agent_profile_id} = ${dim_profile.profile_id} ;;
+  }
+
   join: fact_contracts {
     view_label: "Fact Contracts"
     type: left_outer
