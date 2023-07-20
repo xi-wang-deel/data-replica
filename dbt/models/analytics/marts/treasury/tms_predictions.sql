@@ -254,7 +254,12 @@ invoices as (
     select 
         i.contract_id,
         date_trunc('month', i.issued_at) as issued_at_month,
-        coalesce(round(sum(i.amount), 2), 0) as total_amount
+        sum(case when i.type not in ('EOR_DEPOSIT', 'CREDIT_NOTE', 'REFUND_STATEMENT')
+            then coalesce(round(i.amount, 2), 0)
+        end) as total_amount,
+        sum(case when i.type in ('EOR_DEPOSIT', 'CREDIT_NOTE', 'REFUND_STATEMENT')
+            then coalesce(round(i.amount, 2), 0)
+        end) as total_amount_refund
     from
         {{ ref('fact_eor_contracts') }} ec
         left join {{ ref('fact_contracts') }} c
@@ -270,72 +275,35 @@ invoices as (
         and empc.client_signed_at is not null
         and empc.contractor_signed_at is not null
         and i.status in ('preprocessing', 'pending', 'processing', 'paid')
-        and i.type not in ('EOR_DEPOSIT', 'CREDIT_NOTE', 'REFUND_STATEMENT')
         and i.issued_at between '2022-01-01' and date_trunc('month', current_date()) + interval '2 month' - interval '1 day'
         and (i.description not ilike 'off-cycle invoice%'
             or i.description is null)
     group by 1,2
     order by 1, 2 desc
 ),
-
-invoices_deposit_refund as (
-    select 
-        i.contract_id,
-        date_trunc('month', i.issued_at) as issued_at_month,
-        coalesce(round(sum(i.amount), 2), 0) as total_amount
-    from
-        {{ ref('fact_eor_contracts') }} ec
-        left join {{ ref('fact_contracts') }} c
-            on ec.contract_id = c.contract_id
-        left join {{ ref('fact_contracts') }} empc
-            on ec.employee_contract_id = empc.contract_id
-        left join {{ ref('fact_invoices') }} i
-            on c.contract_id = i.contract_id
-            -- TODO: join on active period for each SOW
-    where 
-        c.client_signed_at is not null
-        and c.contractor_signed_at is not null
-        and empc.client_signed_at is not null
-        and empc.contractor_signed_at is not null
-        and i.status in ('preprocessing', 'pending', 'processing', 'paid')
-        and i.type in ('EOR_DEPOSIT', 'CREDIT_NOTE', 'REFUND_STATEMENT')
-        and i.issued_at between '2022-01-01' and date_trunc('month', current_date()) + interval '2 month' - interval '1 day'
-        and (i.description not ilike 'off-cycle invoice%'
-            or i.description is null)
-    group by 1,2
-    order by 1, 2 desc
-),
-
 -- Payrolls
 
-payroll_base as ( -- get unique report by contract_oid and pay_cycle
+payrolls as (
     select 
         c.contract_id,
-        prr.*
-    from 
+        case 
+            when date_part('day', prr.pay_cycle_end) <= 15 then date_trunc('month', prr.pay_cycle_end) + interval '14 day'
+            else last_day(prr.pay_cycle_end)
+        end as reported_cycle,
+        sum(coalesce(prr.net_payment, 0)) as total_net_payment,
+        sum(coalesce(prr.pay_period_salary, 0)) as total_pay_period_salary
+    from
         {{ ref('stg_deel_public_eor__payroll_report_rows') }} prr
         left join {{ ref('stg_deel_public_eor__payroll_reports') }} pr 
             on pr.id = prr.payroll_report_id
-        left join {{ ref('fact_contracts') }} c
+        inner join {{ ref('fact_contracts') }} c
             on prr.contract_oid = c.contract_oid
     where 
         (pr.icp_id not in (6, 77)
             or pr.icp_id is null)
         and c.contract_type = 'eor'
-    qualify row_number() over (partition by prr.contract_oid, prr.pay_cycle_start order by prr.created_at desc) = 1
-),
-
-payrolls as (
-    select 
-        contract_id,
-        pay_cycle_end,
-        sum(coalesce(net_payment, 0)) as total_net_payment,
-        sum(coalesce(pay_period_salary, 0)) as total_pay_period_salary
-    from
-        payroll_base
-    where pay_cycle_end between '2022-01-01' and date_trunc('month', current_date()) + interval '2 month' - interval '1 day'
+        and prr.pay_cycle_end between '2022-01-01' and date_trunc('month', current_date()) + interval '2 month' - interval '1 day'
     group by 1,2
-    qualify row_number() over (partition by contract_id order by pay_cycle_end desc) = 1
 )
 
 select
@@ -374,7 +342,7 @@ select
          -- Starts that month
         when date_trunc('month', c.contract_start_date) = dd.month
             then round(
-                    (datediff('day', c.contract_start_date, last_day(dd.month)) + 1) / 
+                    (datediff('day', c.contract_start_date, last_day(dd.month)) + 1) /
                     (datediff('day', dd.month, last_day(dd.month)) + 1), 2)
         -- Ends that month
         when date_trunc('month', c.contract_end_date) = dd.month
@@ -397,7 +365,7 @@ select
     iff(hrmon1.total_management_fee > 0, 1, 0) + iff(hrmon2.total_management_fee > 0, 1, 0) + iff(hrmon3.total_management_fee > 0, 1, 0) as management_fee_notnull_last_3_months,
     round(iff(management_fee_notnull_last_3_months = 0, null, management_fee_last_3_months / management_fee_notnull_last_3_months), 2) as management_fee_prediction,
     -- Deposit + Refund
-    idr.total_amount as total_deposit_refund,
+    i0.total_amount_refund as total_deposit_refund,
     -- PAYIN
     case 
         when date_part('day', dd.start_date) = 16 then i0.total_amount
@@ -551,20 +519,17 @@ from
         and hrbimon.reported_cycle between dd.start_date and dd.end_date
     left join payrolls p0
         on c.contract_id = p0.contract_id
-        and p0.pay_cycle_end between dd.start_date and dd.end_date
+        and p0.reported_cycle between dd.start_date and dd.end_date
     left join payrolls p1
         on c.contract_id = p1.contract_id
-        and p1.pay_cycle_end + interval '1 month' between dd.start_date and dd.end_date
+        and p1.reported_cycle + interval '1 month' between dd.start_date and dd.end_date
     left join payrolls p2
         on c.contract_id = p2.contract_id
-        and p2.pay_cycle_end + interval '2 month' between dd.start_date and dd.end_date
+        and p2.reported_cycle + interval '2 month' between dd.start_date and dd.end_date
     left join payrolls p3
         on c.contract_id = p3.contract_id
-        and p3.pay_cycle_end + interval '3 month' between dd.start_date and dd.end_date
+        and p3.reported_cycle + interval '3 month' between dd.start_date and dd.end_date
     left join invoices i0
         on c.contract_id = i0.contract_id
         and i0.issued_at_month = dd.month
-    left join invoices_deposit_refund idr
-        on c.contract_id = idr.contract_id
-        and idr.issued_at_month = dd.month
 order by 2 desc, 4
