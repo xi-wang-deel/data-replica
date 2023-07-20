@@ -259,6 +259,10 @@ models:
         description: |
           {{ doc("stg_deel_eor_experience__termination_flows_request_step__reason") }}
 
+      - name: request_step__additional_reason
+        description: |
+          {{ doc("stg_deel_eor_experience__termination_flows_request_step__additional_reason") }}
+
       - name: request_step__reason_detail
         description: |
           {{ doc("stg_deel_eor_experience__termination_flows_request_step__reason_detail") }}
