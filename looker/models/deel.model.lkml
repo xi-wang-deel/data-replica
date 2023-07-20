@@ -1190,6 +1190,15 @@ explore: client_balance_transactions {
   }
 }
 
+
+explore: auto_billing_configurations {
+  join: organization {
+    from: dim_organization
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${auto_billing_configurations.organization_id} = ${organization.id} ;;
+  }
+
 explore: dim_healthcare_ben_out {
   label: "ThankBen Export"
 }
