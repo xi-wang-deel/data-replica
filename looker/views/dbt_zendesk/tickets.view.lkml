@@ -1743,6 +1743,13 @@ view: tickets{
     description: "Tickets Escalated by CX to dlocal."
   }
 
+  dimension: is_cx_escalated_to_mobility {
+    group_label: "CX dimensions"
+    type: yesno
+    sql: ${TABLE}."IS_CX_ESCALATED_TO_MOBILITY" >= 1 ;;
+    description: "Tickets Escalated by CX to Mobility."
+  }
+
   dimension: is_norah_escalated_by_cx {
     group_label: "CX dimensions"
     type: yesno

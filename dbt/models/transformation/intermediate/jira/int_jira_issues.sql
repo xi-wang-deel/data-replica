@@ -2648,6 +2648,7 @@ select distinct
     oshd_gap_type,
     oshd_is_bug,
     first_status_update_at,
+    first_status_update,
     first_status_updated_by_user,
     last_status_updated_by_user,
     is_reporter_employee_experience,
