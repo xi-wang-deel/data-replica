@@ -574,9 +574,15 @@ dimension_group: sla_start_timer{
     timeframes: [
       raw,
       time,
-      date
+      date,
+      week
     ]
     sql: ${TABLE}."FIRST_STATUS_UPDATE_AT" ;;
+  }
+
+  dimension: first_status_update {
+    type: string
+    sql: ${TABLE}."FIRST_STATUS_UPDATE" ;;
   }
 
   dimension: first_status_updated_by_user {

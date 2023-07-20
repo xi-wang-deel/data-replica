@@ -1116,9 +1116,11 @@ first_status_update as (
     select
         jcl.issue_id,
         jcl.field_updated_at as first_status_update_at,
+        jcl.status_update as first_status_update,
         jcl.user_name as first_status_updated_by_user
     from int_jira_changelogs as jcl
     where jcl.field_name = 'Status'
+        and jcl.created_at != jcl.field_updated_at
     qualify row_number() over (partition by jcl.issue_id order by jcl.field_updated_at asc) = 1
 ),
 
@@ -2160,6 +2162,7 @@ combine as (
         ogt.name as oshd_gap_type,
         coalesce(oib.is_bug, false) as oshd_is_bug,
         fsu.first_status_update_at,
+        fsu.first_status_update,
         fsu.first_status_updated_by_user,
         lsu.last_status_updated_by_user,
         ilsp.is_reporter_employee_experience,
