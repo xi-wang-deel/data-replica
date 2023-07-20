@@ -79,3 +79,8 @@ models:
         - name: sales_qualified_date
           description: |
             {{ doc("stg_salesforce_deel_opportunities__sales_qualified_date") }}
+
+        - name: opportunity_revenue_usd
+          description: |
+            {{ doc("int_salesforce_opportunity_revenue__opportunity_revenue_usd") }}
+            

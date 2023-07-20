@@ -70,6 +70,10 @@ models:
           description: | 
             {{ doc("stg_salesforce_deel_contacts__partner_lead_source") }}
 
+        - name: forecasting_category
+          description: |
+            {{ doc("stg_salesforce_deel_opportunities__forecasting_category") }} 
+
         - name: inbound_product_interest
           description: | 
             {{ doc("stg_salesforce_deel_contacts__inbound_product_interest") }}

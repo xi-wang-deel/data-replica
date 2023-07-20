@@ -71,6 +71,13 @@ More detailed reason of why the opportunity was lost
 The main lead source for the opportunity, based on unknown logic inside Salesforce 
 {% enddocs %}
 
+{% docs stg_salesforce_deel_opportunities__forecasting_category %}
+"Potential to Close" in Salesforce, possible values (if included):
+- Pipeline
+- Best Case
+- Commit
+{% enddocs %}
+
 {% docs stg_salesforce_deel_opportunities__opportunity_created_at %}
 The time of when the opportunity was created
 {% enddocs %}

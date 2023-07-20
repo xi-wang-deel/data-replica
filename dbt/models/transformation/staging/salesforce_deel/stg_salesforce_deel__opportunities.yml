@@ -50,7 +50,11 @@ models:
 
         - name: opportunity_lead_source
           description: |
-            {{ doc("stg_salesforce_deel_opportunities__opportunity_lead_source") }} 
+            {{ doc("stg_salesforce_deel_opportunities__opportunity_lead_source") }}
+
+        - name: forecasting_category
+          description: |
+            {{ doc("stg_salesforce_deel_opportunities__forecasting_category") }} 
 
         - name: num_expected_ic
           description: | 

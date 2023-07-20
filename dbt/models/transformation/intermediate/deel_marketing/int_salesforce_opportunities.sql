@@ -31,6 +31,10 @@ opportunity_line_items as (
 
 opportunity_contact_roles as (
     select distinct opportunity_id from {{ ref('stg_salesforce_deel__opportunity_contact_roles') }}
+),
+
+opportunity_revenue as (
+    select * from {{ ref('int_salesforce_opportunity_revenue') }}
 )
 
 select
@@ -48,6 +52,7 @@ select
     opportunities.lost_reason,
     opportunities.lost_sub_reason,
     opportunities.opportunity_lead_source,
+    opportunities.forecasting_category,
     opportunity_line_items.product_code_list,
 
     -- Booleans
@@ -60,6 +65,7 @@ select
     opportunity_line_items.gp_quantity,
     opportunity_line_items.shd_quantity,
     opportunity_line_items.dhr_quantity,
+    opportunity_revenue.opportunity_revenue_usd,
 
     -- Dates
     opportunities.first_demo_date,
@@ -86,3 +92,5 @@ from opportunities
         on opportunities.opportunity_id = opportunity_line_items.opportunity_id
     left join accounts
         on opportunities.account_id = accounts.account_id
+    left join opportunity_revenue
+        on opportunities.opportunity_id = opportunity_revenue.opportunity_id

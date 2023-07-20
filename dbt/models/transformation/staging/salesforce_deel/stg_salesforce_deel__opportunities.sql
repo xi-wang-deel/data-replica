@@ -24,6 +24,7 @@ with final as (
         loss_reason_c as lost_reason,
         sub_loss_reason_c as lost_sub_reason,
         lead_source as opportunity_lead_source,
+        potential_to_close_c as forecasting_category,
 
         -- Booleans
         is_won,
