@@ -928,6 +928,17 @@ explore: nda_activity {
   }
 }
 
+explore: contractor_file_requirements_and_uploads {
+  label: "Doc Repo"
+  view_label: "Worker Document Requirements"
+  join: dim_organization {
+    view_label: "Organizations"
+    type:  left_outer
+    relationship: many_to_one
+    sql_on: ${contractor_file_requirements_and_uploads.organization_id} = ${dim_organization.organization_id} ;;
+  }
+}
+
 explore: fact_payment_transactions {
   label: "Direct Transactions"
 }
