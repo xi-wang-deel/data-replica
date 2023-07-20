@@ -87,7 +87,7 @@ with final as (
             deletedat as deleted_at,
 
             -- Semi-structured data
-            amended_fields
+            amended_fields::text as amended_fields
 
     from {{ source('deel_public', 'workstatements') }}
     where

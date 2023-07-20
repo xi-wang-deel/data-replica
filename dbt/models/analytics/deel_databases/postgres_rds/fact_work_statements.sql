@@ -29,6 +29,7 @@ select
     currency,
     attachment,
     custom_name,
+    amended_fields,
 
     -- Numerics
     rate,
@@ -56,10 +57,7 @@ select
     signed_at,
     created_at,
     updated_at,
-    deleted_at,
-
-    -- Semi-structured data
-    amended_fields
+    deleted_at
 
 from
     {{ ref('int_work_statements') }}
