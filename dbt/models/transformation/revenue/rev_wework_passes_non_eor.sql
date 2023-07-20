@@ -49,13 +49,11 @@ wework_fees_non_eor as (
                 on ww.wework_id = sr.wework_access_id
                 -- filtering for wework
                 and sr.type = 'wework_access'
-                and sr.status = 'paid'
+                and sr.status in ('pending', 'preprocessing', 'processing', 'paid', 'open')
 
             join {{ date_snapshot('invoices_snapshot', 'invoice_id') }} inv
                 on sr.invoice_id = inv.invoice_id
-                and (inv.status = 'paid'
-                or (inv.status = 'processing'
-                    and inv.paid_at is not null))
+                and inv.status in ('pending', 'preprocessing', 'processing', 'paid', 'open')
                     -- the (inv.processed_at is not null) has been commented out as it would include refunds
                     --or (inv.processed_at is not null))
                 -- filtering for wework contract_ids (should be redundant given filter above but keeping to be sure)

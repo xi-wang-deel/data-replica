@@ -48,23 +48,21 @@ hofy_fees as (
 
             join {{ date_snapshot('hourly_report_snapshot', 'hourly_report_id') }} hr
                 on sr.servicereports_id = hr.service_report_id
-                and hr.type = 'hofy_equipment'
-                and hr.status = 'paid'
+                    and hr.type = 'hofy_equipment'
+                    and hr.status in ('pending', 'preprocessing', 'processing', 'paid', 'open')
 
             join {{ date_snapshot('invoices_snapshot', 'invoice_id') }} inv
                 on hr.invoice_id = inv.invoice_id
-                and (inv.status = 'paid'
-                or (inv.status = 'processing'
-                    and inv.paid_at is not null)
-                or (inv.processed_at is not null))
+                    and inv.status in ('pending', 'preprocessing', 'processing', 'paid', 'open')
 
-            join {{ date_snapshot('transactions_snapshot', 'transaction_id') }} tr
+            left join {{ date_snapshot('transactions_snapshot', 'transaction_id') }} tr --adding left join to bring the invoices not paid without transactions
                 on tr.invoice_id = inv.invoice_id
-                and tr.transaction_type = 'pay_out'
+                    and (tr.transaction_type = 'pay_out'
+                        or tr.transaction_type is null)
 
             join {{ date_snapshot('teams_snapshot', 'team_id') }} te
                 on inv.team_id = te.team_id
-                and te.organization_id != 34305
+                    and te.organization_id != 34305
     group by
         1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 18, 19, 20, 21
 )

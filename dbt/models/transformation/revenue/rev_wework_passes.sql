@@ -48,14 +48,11 @@ wework_fees as (
             join {{ date_snapshot('hourly_report_snapshot', 'hourly_report_id') }} hr
                 on sr.servicereports_id = hr.service_report_id
                 and hr.type = 'wework_access'
-                and hr.status = 'paid'
+                and hr.status in ('pending', 'preprocessing', 'processing', 'paid', 'open')
 
             join {{ date_snapshot('invoices_snapshot', 'invoice_id') }} inv
                 on hr.invoice_id = inv.invoice_id
-                and (inv.status = 'paid'
-                or (inv.status = 'processing'
-                    and inv.paid_at is not null)
-                    or (inv.processed_at is not null))
+                and inv.status in ('pending', 'preprocessing', 'processing', 'paid', 'open')
 
             join {{ date_snapshot('transactions_snapshot', 'transaction_id') }} tr
                 on tr.invoice_id = inv.invoice_id

@@ -32,7 +32,7 @@ hofy_fees_non_eor as (
         tr.currency,
 
         -- should we take the amount from transactions or somewhere else?
-        abs(tr.amount) as rev_amount,
+        abs(coalesce(tr.amount, sr.amount)) as rev_amount, --adding amounts from service_reports when we don't have a transaction
         coalesce(inv.currency_rates['rates'][tr.currency],1)::numeric(38,8) as rate,
         inv.currency_rates['risks'][tr.currency]::numeric(38,8) as fx_risks,
         inv.currency_rates['risk']::numeric(38,8) as fx_risk,
@@ -43,32 +43,31 @@ hofy_fees_non_eor as (
             join {{ date_snapshot('contract_snapshot', 'contract_id') }} c
                 on he.contract_id = c.contract_id
                 -- cleaning old mismatched contracts
-                and c.contract_id not in (526984, 536055)
+                    and c.contract_id not in (526984, 536055)
 
             join {{ ref('stg_deel_public__service_reports') }} sr
                 on he.hofy_equipment_id = sr.hofy_equipment_id
                 -- filtering for hofy
-                and sr.type = 'hofy_equipment'
-                and sr.status = 'paid'
+                    and sr.type = 'hofy_equipment'
+                    and sr.status in ('pending', 'preprocessing', 'processing', 'paid', 'open')
 
             join {{ date_snapshot('invoices_snapshot', 'invoice_id') }} inv
                 on sr.invoice_id = inv.invoice_id
-                and (inv.status = 'paid'
-                or (inv.status = 'processing'
-                    and inv.paid_at is not null))
+                    and inv.status in ('pending', 'preprocessing', 'processing', 'paid', 'open')
                     -- the (inv.processed_at is not null) has been commented out as it would include refunds
                     --or (inv.processed_at is not null))
                 -- filtering for hofy contract_ids (should be redundant given filter above but keeping to be sure)
-                and inv.contract_id in (-224, -227)
+                    and inv.contract_id in (-224, -227)
 
-            join {{ date_snapshot('transactions_snapshot', 'transaction_id') }} tr
+            left join {{ date_snapshot('transactions_snapshot', 'transaction_id') }} tr --adding left join to bring the invoices not paid without transactions
                 on tr.invoice_id = inv.invoice_id
-                and tr.transaction_type = 'pay_out'
+                    and (tr.transaction_type = 'pay_out'
+                        or tr.transaction_type is null) --once we are adding pending and open, there is no transaction for them
 
             -- cannot join because the team_id from the
             join {{ date_snapshot('teams_snapshot', 'team_id') }} te
                 on coalesce(c.team_id, tr.team_id, inv.team_id) = te.team_id
-                and te.organization_id != 34305
+                    and te.organization_id != 34305
     group by
         1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19
 )
