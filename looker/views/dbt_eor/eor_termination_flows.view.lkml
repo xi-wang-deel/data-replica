@@ -389,6 +389,11 @@ view: eor_termination_flows {
     sql: ${TABLE}."REQUEST_STEP__REASON" ;;
   }
 
+  dimension: request_step__additional_reason {
+    type: string
+    sql: ${TABLE}."REQUEST_STEP__ADDITIONAL_REASON" ;;
+  }
+
   dimension: request_step__reason_detail {
     type: string
     sql: ${TABLE}."REQUEST_STEP__REASON_DETAIL" ;;
@@ -1309,6 +1314,7 @@ view: eor_termination_flows {
       status,
       type,
       request_step__reason,
+      request_step__additional_reason,
       country.country,
       organization.company_name,
       organization.csm,
