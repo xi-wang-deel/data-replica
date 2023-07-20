@@ -1,7 +1,9 @@
+-- base_eor_employee_onboarding_flows.sql
+
 {{ config(
-    materialized = "table",
-    schema = "base",
-    tags = ["hourly", "eor"]
+    materialized = 'table',
+    schema = 'base',
+    tags = ['hourly', 'eor']
 ) }}
 
 with logs as (
@@ -82,232 +84,243 @@ current_general_status as (
     where s.parent_id is null
     qualify
         row_number() over(partition by fs.eor_employee_onboarding_flow_id order by status_name) = 1
+),
+
+final as (
+    select
+        eof.onboarding_id,
+        eof.eor_contract_id,
+        case
+            when eof.state_machine_instance['value'] = 'NotStarted' then 'NotStarted'
+            when eof.state_machine_instance['value'] = 'Cancelled' then 'Cancelled'
+            when eof.state_machine_instance['value'] = 'PostOnboarding' then 'PostOnboarding'
+            when eof.state_machine_instance['value'] = 'Onboarded' then 'Onboarded'
+            when eof.state_machine_instance['value'] ilike '%Active%' then 'Active'
+            when eof.state_machine_instance['value']['PostOnboarding'] is not null then 'PostOnboarding'
+            when eof.state_machine_instance['value']['Onboarding'] is not null then 'Onboarding'
+            when eof.state_machine_instance['value']['AwaitingEACounterSign'] is not null then 'AwaitingEACounterSign'
+            else 'Other'
+        end as current_step,
+        case
+            when cgs.status_name = 'PostOnboarding' then 'https://admin.deel.network/dashboards/employees/' || eor.employment_country || '/status/' || cgs.status_name || '.PENSION_BENEFITS/contract/' || fc.contract_oid
+            else 'https://admin.deel.network/dashboards/employees/' || eor.employment_country || '/status/' || cgs.status_name || '/contract/' || fc.contract_oid
+        end as employee_manager_link,
+
+    --Onboarding step
+        eof.state_machine_instance['done'] as is_completed,
+        eof.state_machine_instance['historyValue']['states']['Onboarding']['states']['ComplianceDocs']['current']::text as onboarding_compliance_docs_status,
+        eof.state_machine_instance['historyValue']['states']['Onboarding']['states']['PayrollComplianceDetails']['current']::text as onboarding_payroll_and_compliance_details_status,
+        eof.state_machine_instance['historyValue']['states']['Onboarding']['states']['WorkEligibility']['current']::text as onboarding_work_eligibility_status,
+        eof.state_machine_instance['historyValue']['states']['Onboarding']['states']['EA']['current']::text as onboarding_ea_general_status,
+        eof.state_machine_instance['historyValue']['states']['Onboarding']['states']['EA']['states']['EAAdditionalDetails']['current']::text as onboarding_ea_additional_details_status,
+        eof.state_machine_instance['historyValue']['states']['Onboarding']['states']['EA']['states']['EASigning']['current']::text as onboarding_ea_signing_status,
+
+    --Awaiting Countersign step
+        eof.state_machine_instance['historyValue']['states']['AwaitingEACounterSign']['current']['AffiliateCountersign']::text as awaiting_countersign_affiliate_status,
+        eof.state_machine_instance['historyValue']['states']['AwaitingEACounterSign']['current']['BankDetails']::text as awaiting_countersign_bank_details_status,
+        eof.state_machine_instance['historyValue']['states']['AwaitingEACounterSign']['current']['Deposit']::text as awaiting_countersign_deposit_status,
+        eof.created_at,
+        eof.updated_at,
+
+    -- Work Eligibility data
+        eof.work_eligibility_data['mobilityReviewIssue']['url']::text as work_eligibility_data_issue_url,
+        eof.work_eligibility_data['mobilityReviewIssue']['key']::text as work_eligibility_data_issue_key,
+        eof.work_eligibility_data['onHoldDescription']::text as work_eligibility_data_onhold_description,
+        eof.work_eligibility_data['onHoldEtaResumeDate']::text as work_eligibility_data_onhold_eta_resume_date,
+        eof.work_eligibility_data['onHoldReason']::text as work_eligibility_data_onhold_reason,
+
+    -- EA signing paused
+        case when
+            eof.ea_signing_data['pausedReason']::text is null and eof.state_machine_instance['historyValue']['states']['Onboarding']['states']['WorkEligibility']['current']::text = 'OnHold'
+            then 'REDLINED - WORK ELIGIBILITY ONHOLD' else eof.ea_signing_data['pausedReason']::text
+        end as ea_signing_paused_reason,
+        case
+            when onboarding_ea_signing_status = 'Paused' and current_step = 'Onboarding' then eof.ea_signing_data['estimatedResumeDate']::date
+        end as ea_signing_paused_estimated_resume_date,
+
+    -- Post - active steps
+        eof.state_machine_instance['historyValue']['current']['Active']['ComplianceDocs']::text as active_compliance_docs_status,
+        eof.state_machine_instance['historyValue']['current']['Active']['EmploymentInfoUpdate']::text as active_employment_info_update_status,
+        eof.state_machine_instance['historyValue']['current']['Active']['PayrollInfoUpdate']::text as active_payroll_info_update_status,
+        eof.state_machine_instance['historyValue']['current']['Active']['MissingOnboardingData']::text as active_missing_onboarding_data_status,
+
+    -- Onboarding logs - timestamps (most recent per event)
+
+        logs.employee_clicked_activation_link_timestamp,
+        logs.employee_provided_additional_info_timestamp_first_attempt,
+        logs.employee_provided_additional_info_timestamp_last_attempt,
+        logs.employee_provided_payroll_compliance_details_timestamp_first_attempt,
+        logs.employee_provided_payroll_compliance_details_timestamp_last_attempt,
+        logs.employee_provided_work_eligibility_details_timestamp_first_attempt,
+        logs.employee_provided_work_eligibility_details_timestamp_last_attempt,
+        logs.employee_provided_compliance_docs_timestamp_first_attempt,
+        logs.employee_provided_compliance_docs_timestamp_last_attempt,
+        logs.employee_provided_bank_details_timestamp_first_attempt,
+        logs.employee_provided_bank_details_timestamp_last_attempt,
+        logs.ex_approved_additonal_info_timestamp,
+        logs.ex_approved_payroll_compliance_details_timestamp,
+        logs.ex_approved_compliance_docs_timestamp,
+        logs.ex_approved_work_eligibility_details_timestamp,
+        logs.ex_sent_ea_timestamp_first_attempt,
+        logs.ex_sent_ea_timestamp_last_attempt,
+        logs.employee_signed_ea_timestamp,
+        logs.deposit_marked_as_paid_timestamp,
+        logs.all_docs_approved_waiting_for_ea_countersign_timestamp,
+        logs.employee_onboarded_timestamp,
+        logs.deel_countersigned_ea_timestamp,
+        coalesce(logs.count_ea_sent, 0) as number_of_employee_agreements_sent,
+        coalesce(logs.number_of_total_rejections, 0) as number_of_total_rejections,
+        coalesce(logs.number_of_additional_details_rejections, 0) as number_of_additional_details_rejections,
+        coalesce(logs.number_of_compliance_docs_rejections, 0) as number_of_compliance_docs_rejections,
+        coalesce(logs.number_of_work_eligibility_rejections, 0) as number_of_work_eligibility_rejections,
+        coalesce(logs.number_of_payroll_details_rejections, 0) as number_of_payroll_details_rejections,
+        logs.work_eligibility_put_onhold_timestamp,
+        logs.ea_signing_paused_timestamp,
+        logs.cancelled_timestamp,
+        logs.ex_rejected_additonal_info_timestamp,
+        logs.ex_rejected_payroll_compliance_details_timestamp,
+        logs.ex_rejected_compliance_docs_timestamp,
+        logs.ex_rejected_work_eligibility_details_timestamp,
+        logs.active_employee_provided_compliance_docs_timestamp_last_attempt,
+        logs.active_employee_updated_employment_info_timestamp_last_attempt,
+        logs.active_employee_updated_payroll_info_timestamp_last_attempt,
+        logs.active_employee_provided_mising_data_timestamp_last_attempt,
+        logs.active_ex_approved_compliance_docs_timestamp_last_attempt,
+        logs.active_ex_approved_employment_info_timestamp_last_attempt,
+        logs.active_ex_approved_payroll_info_timestamp_last_attempt,
+        logs.active_ex_approved_mising_data_timestamp_last_attempt,
+        iff(logs.count_ea_sent > 1, true, false) as has_more_than_one_employee_agreement_sent,
+        iff(current_step != 'NotStarted', 1, 0)
+            + iff(onboarding_ea_additional_details_status in ('EAAdditionalDetailsApproved'), 1, 0)
+            + iff(onboarding_payroll_and_compliance_details_status in ('PayrollComplianceDetailsApproved'), 1, 0)
+            + iff(onboarding_compliance_docs_status in ('ComplianceDocsApproved'), 1, 0)
+            + iff(onboarding_ea_signing_status in ('EASigned'), 1, 0) || '/5' as onboarding_checklist_items_done,
+        efc.invited_contractor_email as invited_employee_email,
+        iff(onboarding_ea_signing_status = 'EASigned', true, false) as is_ea_signed_by_employee,
+        case
+            when la.last_actioner_email ilike any ('%@deel.com', '%@letsdeel.com') then la.last_actioner_email
+            when la.last_actioner_email is null then null
+            else 'client'
+        end as last_actioner_email,
+        iff(onboarding_ea_additional_details_status in ('AwaitingReview', 'EAAdditionalDetailsApproved'), true, false) as has_additional_info_provided,
+        iff(onboarding_compliance_docs_status in ('AwaitingReview', 'ComplianceDocsApproved'), true, false) as has_compliance_docs_provided,
+        iff(onboarding_payroll_and_compliance_details_status in ('AwaitingReview', 'PayrollComplianceDetailsApproved'), true, false) as has_payroll_and_compliance_details_provided,
+        iff(onboarding_work_eligibility_status in ('AwaitingReview', 'WorkEligibilityApproved'), true, false) as has_work_eligibility_provided,
+        datediff('hour', eof.created_at, logs.deel_countersigned_ea_timestamp) / 24 as onboarding_duration_days,
+        {{ datediff_hours_excluding_weekends('eof.created_at', 'logs.deel_countersigned_ea_timestamp') }} / 24 as onboarding_duration_business_days,
+        iff(logs.deel_countersigned_ea_timestamp is not null and onboarding_ea_signing_status = 'EASigned' and current_step not in ('AwaitingEACounterSign', 'Cancelled', 'Onboarding'), true, false) as is_ea_countersigned,
+      -- How much time onboarding waits on current status?
+
+        -- Actionable by Deel
+            -- ONBOARDING TASKS
+            -- HRX to review additional info
+            iff(onboarding_ea_additional_details_status = 'AwaitingReview' and current_step = 'Onboarding', datediff(minute, logs.employee_provided_additional_info_timestamp_last_attempt, current_timestamp()) / 60, null) as duration_hours_since_employee_provided_additional_info_last_attempt,
+            iff(onboarding_ea_additional_details_status = 'AwaitingReview' and current_step = 'Onboarding', {{ datediff_hours_excluding_weekends('logs.employee_provided_additional_info_timestamp_last_attempt', current_timestamp()) }}, null) as duration_business_hours_since_employee_provided_additional_info_last_attempt,
+            -- HRX to review work eligibility
+
+            iff(onboarding_compliance_docs_status = 'AwaitingReview' and current_step = 'Onboarding', datediff(minute, logs.employee_provided_compliance_docs_timestamp_last_attempt, current_timestamp()) / 60, null) as duration_hours_since_employee_provided_compliance_docs_last_attempt,
+            iff(onboarding_compliance_docs_status = 'AwaitingReview' and current_step = 'Onboarding', {{ datediff_hours_excluding_weekends('logs.employee_provided_compliance_docs_timestamp_last_attempt', current_timestamp()) }}, null) as duration_business_hours_since_employee_provided_compliance_docs_last_attempt,
+            -- HRX to review compliance documents
+
+            iff(onboarding_payroll_and_compliance_details_status = 'AwaitingReview' and current_step = 'Onboarding', datediff(minute, logs.employee_provided_payroll_compliance_details_timestamp_last_attempt, current_timestamp()) / 60, null) as duration_hours_since_employee_provided_payroll_compliance_details_last_attempt,
+            iff(onboarding_payroll_and_compliance_details_status = 'AwaitingReview' and current_step = 'Onboarding', {{ datediff_hours_excluding_weekends('logs.employee_provided_payroll_compliance_details_timestamp_last_attempt', current_timestamp()) }}, null) as duration_business_hours_since_employee_provided_payroll_compliance_details_last_attempt,
+            -- HRX to review payroll & compliance details
+
+            iff(onboarding_work_eligibility_status = 'AwaitingReview' and current_step = 'Onboarding', datediff(minute, logs.employee_provided_work_eligibility_details_timestamp_last_attempt, current_timestamp()) / 60, null) as duration_hours_since_employee_provided_work_eligibility_details_last_attempt,
+            iff(onboarding_work_eligibility_status = 'AwaitingReview' and current_step = 'Onboarding', {{ datediff_hours_excluding_weekends('logs.employee_provided_work_eligibility_details_timestamp_last_attempt', current_timestamp()) }}, null) as duration_business_hours_since_employee_provided_work_eligibility_details_last_attempt,
+            -- HRX to send employee agreement
+
+            iff(onboarding_ea_general_status = '{"EASigning":"AwaitingToSendEA"}' and current_step = 'Onboarding', datediff(minute, eof.updated_at, current_timestamp()) / 60, null) as duration_hours_since_awaiting_to_send_employee_agreement_last_attempt,
+            iff(onboarding_ea_general_status = '{"EASigning":"AwaitingToSendEA"}' and current_step = 'Onboarding', {{ datediff_hours_excluding_weekends('eof.updated_at', current_timestamp()) }}, null) as duration_business_hours_since_awaiting_to_send_employee_agreement_last_attempt,
+
+            -- Oldest onboarding task actionable by HRX
+            greatest(coalesce(duration_business_hours_since_employee_provided_additional_info_last_attempt, 0), coalesce(duration_business_hours_since_employee_provided_compliance_docs_last_attempt, 0), coalesce(duration_business_hours_since_employee_provided_payroll_compliance_details_last_attempt, 0), coalesce(duration_business_hours_since_employee_provided_work_eligibility_details_last_attempt, 0), coalesce(duration_business_hours_since_awaiting_to_send_employee_agreement_last_attempt, 0)) as duration_business_hours_since_oldest_event_actionable_by_deel,
+
+            -- POST - ACTIVE TASKS
+            -- Active contract - HRX to review compliance_docs
+            iff(active_compliance_docs_status = 'AwaitingReview' and current_step = 'Active', datediff(minute, logs.active_employee_provided_compliance_docs_timestamp_last_attempt, current_timestamp()) / 60, null) as active_duration_hours_since_employee_provided_compliance_docs_last_attempt,
+            iff(active_compliance_docs_status = 'AwaitingReview' and current_step = 'Active', {{ datediff_hours_excluding_weekends('logs.active_employee_provided_compliance_docs_timestamp_last_attempt', current_timestamp()) }}, null) as active_duration_business_hours_since_employee_provided_compliance_docs_last_attempt,
+
+            -- Active contract - HRX to review compliance_docs
+            iff(active_employment_info_update_status = 'AwaitingReview' and current_step = 'Active', datediff(minute, logs.active_employee_updated_employment_info_timestamp_last_attempt, current_timestamp()) / 60, null) as active_duration_hours_since_employee_updated_employment_info_last_attempt,
+            iff(active_employment_info_update_status = 'AwaitingReview' and current_step = 'Active', {{ datediff_hours_excluding_weekends('logs.active_employee_updated_employment_info_timestamp_last_attempt', current_timestamp()) }}, null) as active_duration_business_hours_since_employee_updated_employment_info_last_attempt,
+
+            -- Active contract - HRX to review compliance_docs
+            iff(active_payroll_info_update_status = 'AwaitingReview' and current_step = 'Active', datediff(minute, logs.active_employee_updated_payroll_info_timestamp_last_attempt, current_timestamp()) / 60, null) as active_duration_hours_since_employee_updated_payroll_info_last_attempt,
+            iff(active_payroll_info_update_status = 'AwaitingReview' and current_step = 'Active', {{ datediff_hours_excluding_weekends('logs.active_employee_updated_payroll_info_timestamp_last_attempt', current_timestamp()) }}, null) as active_duration_business_hours_since_employee_updated_payroll_info_last_attempt,
+
+            -- Active contract - HRX to review compliance_docs
+            iff(active_missing_onboarding_data_status = 'AwaitingReview' and current_step = 'Active', datediff(minute, logs.active_employee_provided_mising_data_timestamp_last_attempt, current_timestamp()) / 60, null) as active_duration_hours_since_employee_provided_mising_data_last_attempt,
+            iff(active_missing_onboarding_data_status = 'AwaitingReview' and current_step = 'Active', {{ datediff_hours_excluding_weekends('logs.active_employee_provided_mising_data_timestamp_last_attempt', current_timestamp()) }}, null) as active_duration_business_hours_since_employee_provided_mising_data_last_attempt,
+
+            -- Oldest active task actionable by HRX
+            greatest(coalesce(active_duration_hours_since_employee_provided_compliance_docs_last_attempt, 0), coalesce(active_duration_hours_since_employee_updated_employment_info_last_attempt, 0), coalesce(active_duration_hours_since_employee_updated_payroll_info_last_attempt, 0), coalesce(active_duration_hours_since_employee_provided_mising_data_last_attempt, 0)) as active_duration_hours_since_oldest_event_actionable_by_deel,
+            greatest(coalesce(active_duration_business_hours_since_employee_provided_compliance_docs_last_attempt, 0), coalesce(active_duration_business_hours_since_employee_updated_employment_info_last_attempt, 0), coalesce(active_duration_business_hours_since_employee_updated_payroll_info_last_attempt, 0), coalesce(active_duration_business_hours_since_employee_provided_mising_data_last_attempt, 0)) as active_duration_business_hours_since_oldest_event_actionable_by_deel,
+
+
+        --Actionable by employee
+            iff(current_step = 'NotStarted', datediff(minute, eof.created_at, current_timestamp()) / 60, null) as duration_hours_since_welcome_email_sent,
+            iff(onboarding_ea_signing_status = 'AwaitingEmployeeSignature' and current_step = 'Onboarding', datediff(minute, logs.ex_sent_ea_timestamp_last_attempt, current_timestamp()) / 60, null) as duration_hours_since_ex_sent_ea_last_attempt,
+            iff(onboarding_ea_additional_details_status = 'AwaitingEmployeeSubmit' and current_step = 'Onboarding', datediff(minute, logs.employee_clicked_activation_link_timestamp, current_timestamp()) / 60, null) as duration_hours_since_awaiting_additional_info_submit,
+            iff(onboarding_compliance_docs_status = 'AwaitingEmployeeSubmit' and current_step = 'Onboarding', datediff(minute, logs.employee_clicked_activation_link_timestamp, current_timestamp()) / 60, null) as duration_hours_since_awaiting_compliance_docs_submit,
+            iff(onboarding_payroll_and_compliance_details_status = 'AwaitingEmployeeSubmit' and current_step = 'Onboarding', datediff(minute, logs.employee_clicked_activation_link_timestamp, current_timestamp()) / 60, null) as duration_hours_since_awaiting_payroll_and_compliance_details_submit,
+            iff(onboarding_work_eligibility_status = 'AwaitingEmployeeSubmit' and current_step = 'Onboarding', datediff(minute, logs.employee_clicked_activation_link_timestamp, current_timestamp()) / 60, null) as duration_hours_since_awaiting_work_eligibility_submit,
+            iff(onboarding_ea_additional_details_status = 'EAAdditionalDetailsRejected' and current_step = 'Onboarding', datediff(minute, logs.ex_rejected_additonal_info_timestamp, current_timestamp()) / 60, null) as duration_hours_since_additional_info_rejected,
+            iff(onboarding_compliance_docs_status = 'ComplianceDocsRejected' and current_step = 'Onboarding', datediff(minute, logs.ex_rejected_compliance_docs_timestamp, current_timestamp()) / 60, null) as duration_hours_since_compliance_docs_rejected,
+            iff(onboarding_payroll_and_compliance_details_status = 'PayrollComplianceDetailsRejected' and current_step = 'Onboarding', datediff(minute, logs.ex_rejected_payroll_compliance_details_timestamp, current_timestamp()) / 60, null) as duration_hours_since_payroll_and_compliance_details_rejected,
+            iff(onboarding_work_eligibility_status = 'WorkEligibilityRejected' and current_step = 'Onboarding', datediff(minute, logs.ex_rejected_work_eligibility_details_timestamp, current_timestamp()) / 60, null) as duration_hours_since_work_eligibility_rejected,
+
+        --Onhold or paused
+            iff(onboarding_work_eligibility_status = 'OnHold' and current_step = 'Onboarding', datediff(minute, logs.work_eligibility_put_onhold_timestamp, current_timestamp()) / 60, null) as duration_hours_since_work_eligibility_put_onhold,
+            iff(onboarding_ea_signing_status = 'Paused' and current_step = 'Onboarding', datediff(minute, logs.ea_signing_paused_timestamp, current_timestamp()) / 60, null) as duration_hours_since_ea_signing_paused,
+
+        -- Dimensions for HRX Daily Tasks dashboard
+            iff(current_step = 'Onboarding', datediff(minute, eof.updated_at, current_timestamp()) / 60, null) as duration_hours_since_last_onboarding_update,
+            iff(current_step = 'Onboarding', {{ datediff_hours_excluding_weekends('eof.updated_at', current_timestamp()) }}, null) as duration_business_hours_since_last_onboarding_update,
+            case
+                when iff(duration_hours_since_work_eligibility_put_onhold is not null, duration_hours_since_work_eligibility_put_onhold, 0) / 24 > 30 then true
+                when iff(duration_hours_since_ea_signing_paused is not null, duration_hours_since_ea_signing_paused, 0) / 24 > 30 then true
+                when iff(duration_hours_since_ea_signing_paused is null and duration_hours_since_work_eligibility_put_onhold is null and current_step = 'Onboarding', duration_hours_since_last_onboarding_update, 0) / 24 > 20 then true
+                else false
+            end as is_aged_or_expired,
+            case
+                when iff(duration_hours_since_work_eligibility_put_onhold is not null, duration_hours_since_work_eligibility_put_onhold, 0) / 24 > 30 then 'OnHold for over 30 days'
+                when iff(duration_hours_since_ea_signing_paused is not null, duration_hours_since_ea_signing_paused, 0) / 24 > 30 then 'Paused for over 30 days'
+                when iff(duration_hours_since_ea_signing_paused is null and duration_hours_since_work_eligibility_put_onhold is null and current_step = 'Onboarding', duration_hours_since_last_onboarding_update, 0) / 24 > 20 then 'No activity for over 20 days'
+            end as aged_or_expired_category,
+            iff(current_step = 'Onboarding' and
+                (onboarding_ea_additional_details_status = 'AwaitingReview'
+                  or onboarding_compliance_docs_status = 'AwaitingReview'
+                  or onboarding_payroll_and_compliance_details_status = 'AwaitingReview'
+                  or onboarding_work_eligibility_status = 'AwaitingReview'
+                  or onboarding_ea_general_status = '{"EASigning":"AwaitingToSendEA"}'), true, false) as is_actionable_by_deel,
+
+    -- Post - active tasks
+            iff(current_step = 'Active' and
+                (active_compliance_docs_status = 'AwaitingReview'
+                  or active_employment_info_update_status = 'AwaitingReview'
+                  or active_payroll_info_update_status = 'AwaitingReview'
+                  or active_missing_onboarding_data_status = 'AwaitingReview'), true, false) as is_active_actionable_by_deel,
+            eof.state_machine_instance['historyValue']['current']['Active'] as post_active_tasks
+
+    from
+        {{ ref('stg_deel_public__eor_employee_onboarding_flows') }} as eof
+        left join logs
+            on logs.onboarding_flow_id = eof.onboarding_id
+        left join current_general_status as cgs
+            on cgs.eor_employee_onboarding_flow_id = eof.onboarding_id
+        left join last_actioner as la
+            on la.onboarding_flow_id = eof.onboarding_id
+        left join {{ ref('base_eor_contracts') }} as eor
+            on eor.eor_contract_id = eof.eor_contract_id
+        left join {{ ref('stg_deel_public__contract') }} as fc
+            on fc.contract_id = eor.contract_id
+        left join {{ ref('stg_deel_public__contract') }} as efc
+            on efc.contract_id = eor.employee_contract_id
+
+    where
+        eof.xstate_template_id != 404
 )
 
-select
-    eof.onboarding_id,
-    eof.eor_contract_id,
-    case
-        when eof.state_machine_instance['value'] = 'NotStarted' then 'NotStarted'
-        when eof.state_machine_instance['value'] = 'Cancelled' then 'Cancelled'
-        when eof.state_machine_instance['value'] = 'PostOnboarding' then 'PostOnboarding'
-        when eof.state_machine_instance['value'] = 'Onboarded' then 'Onboarded'
-        when eof.state_machine_instance['value'] ilike '%Active%' then 'Active'
-        when eof.state_machine_instance['value']['PostOnboarding'] is not null then 'PostOnboarding'
-        when eof.state_machine_instance['value']['Onboarding'] is not null then 'Onboarding'
-        when eof.state_machine_instance['value']['AwaitingEACounterSign'] is not null then 'AwaitingEACounterSign'
-        else 'Other'
-    end as current_step,
-    case
-        when cgs.status_name = 'PostOnboarding' then 'https://admin.deel.network/dashboards/employees/' || eor.employment_country || '/status/' || cgs.status_name || '.PENSION_BENEFITS/contract/' || fc.contract_oid
-        else 'https://admin.deel.network/dashboards/employees/' || eor.employment_country || '/status/' || cgs.status_name || '/contract/' || fc.contract_oid
-    end as employee_manager_link,
-
---Onboarding step
-    eof.state_machine_instance['done'] as is_completed,
-    eof.state_machine_instance['historyValue']['states']['Onboarding']['states']['ComplianceDocs']['current']::text as onboarding_compliance_docs_status,
-    eof.state_machine_instance['historyValue']['states']['Onboarding']['states']['PayrollComplianceDetails']['current']::text as onboarding_payroll_and_compliance_details_status,
-    eof.state_machine_instance['historyValue']['states']['Onboarding']['states']['WorkEligibility']['current']::text as onboarding_work_eligibility_status,
-    eof.state_machine_instance['historyValue']['states']['Onboarding']['states']['EA']['current']::text as onboarding_ea_general_status,
-    eof.state_machine_instance['historyValue']['states']['Onboarding']['states']['EA']['states']['EAAdditionalDetails']['current']::text as onboarding_ea_additional_details_status,
-    eof.state_machine_instance['historyValue']['states']['Onboarding']['states']['EA']['states']['EASigning']['current']::text as onboarding_ea_signing_status,
-
---Awaiting Countersign step
-    eof.state_machine_instance['historyValue']['states']['AwaitingEACounterSign']['current']['AffiliateCountersign']::text as awaiting_countersign_affiliate_status,
-    eof.state_machine_instance['historyValue']['states']['AwaitingEACounterSign']['current']['BankDetails']::text as awaiting_countersign_bank_details_status,
-    eof.state_machine_instance['historyValue']['states']['AwaitingEACounterSign']['current']['Deposit']::text as awaiting_countersign_deposit_status,
-    eof.created_at,
-    eof.updated_at,
-
--- Work Eligibility data
-    eof.work_eligibility_data['mobilityReviewIssue']['url']::text as work_eligibility_data_issue_url,
-    eof.work_eligibility_data['mobilityReviewIssue']['key']::text as work_eligibility_data_issue_key,
-    eof.work_eligibility_data['onHoldDescription']::text as work_eligibility_data_onhold_description,
-    eof.work_eligibility_data['onHoldEtaResumeDate']::text as work_eligibility_data_onhold_eta_resume_date,
-    eof.work_eligibility_data['onHoldReason']::text as work_eligibility_data_onhold_reason,
-
--- EA signing paused
-    case when
-        eof.ea_signing_data['pausedReason']::text is null and eof.state_machine_instance['historyValue']['states']['Onboarding']['states']['WorkEligibility']['current']::text = 'OnHold'
-        then 'REDLINED - WORK ELIGIBILITY ONHOLD' else eof.ea_signing_data['pausedReason']::text
-    end as ea_signing_paused_reason,
-    case
-        when onboarding_ea_signing_status = 'Paused' and current_step = 'Onboarding' then eof.ea_signing_data['estimatedResumeDate']::date
-    end as ea_signing_paused_estimated_resume_date,
-
--- Post - active steps
-    eof.state_machine_instance['historyValue']['current']['Active']['ComplianceDocs']::text as active_compliance_docs_status,
-    eof.state_machine_instance['historyValue']['current']['Active']['EmploymentInfoUpdate']::text as active_employment_info_update_status,
-    eof.state_machine_instance['historyValue']['current']['Active']['PayrollInfoUpdate']::text as active_payroll_info_update_status,
-    eof.state_machine_instance['historyValue']['current']['Active']['MissingOnboardingData']::text as active_missing_onboarding_data_status,
-
--- Onboarding logs - timestamps (most recent per event)
-
-    logs.employee_clicked_activation_link_timestamp,
-    logs.employee_provided_additional_info_timestamp_first_attempt,
-    logs.employee_provided_additional_info_timestamp_last_attempt,
-    logs.employee_provided_payroll_compliance_details_timestamp_first_attempt,
-    logs.employee_provided_payroll_compliance_details_timestamp_last_attempt,
-    logs.employee_provided_work_eligibility_details_timestamp_first_attempt,
-    logs.employee_provided_work_eligibility_details_timestamp_last_attempt,
-    logs.employee_provided_compliance_docs_timestamp_first_attempt,
-    logs.employee_provided_compliance_docs_timestamp_last_attempt,
-    logs.employee_provided_bank_details_timestamp_first_attempt,
-    logs.employee_provided_bank_details_timestamp_last_attempt,
-    logs.ex_approved_additonal_info_timestamp,
-    logs.ex_approved_payroll_compliance_details_timestamp,
-    logs.ex_approved_compliance_docs_timestamp,
-    logs.ex_approved_work_eligibility_details_timestamp,
-    logs.ex_sent_ea_timestamp_first_attempt,
-    logs.ex_sent_ea_timestamp_last_attempt,
-    logs.employee_signed_ea_timestamp,
-    logs.deposit_marked_as_paid_timestamp,
-    logs.all_docs_approved_waiting_for_ea_countersign_timestamp,
-    logs.employee_onboarded_timestamp,
-    logs.deel_countersigned_ea_timestamp,
-    coalesce(logs.count_ea_sent, 0) as number_of_employee_agreements_sent,
-    coalesce(logs.number_of_total_rejections, 0) as number_of_total_rejections,
-    coalesce(logs.number_of_additional_details_rejections, 0) as number_of_additional_details_rejections,
-    coalesce(logs.number_of_compliance_docs_rejections, 0) as number_of_compliance_docs_rejections,
-    coalesce(logs.number_of_work_eligibility_rejections, 0) as number_of_work_eligibility_rejections,
-    coalesce(logs.number_of_payroll_details_rejections, 0) as number_of_payroll_details_rejections,
-    logs.work_eligibility_put_onhold_timestamp,
-    logs.ea_signing_paused_timestamp,
-    logs.cancelled_timestamp,
-    logs.ex_rejected_additonal_info_timestamp,
-    logs.ex_rejected_payroll_compliance_details_timestamp,
-    logs.ex_rejected_compliance_docs_timestamp,
-    logs.ex_rejected_work_eligibility_details_timestamp,
-    logs.active_employee_provided_compliance_docs_timestamp_last_attempt,
-    logs.active_employee_updated_employment_info_timestamp_last_attempt,
-    logs.active_employee_updated_payroll_info_timestamp_last_attempt,
-    logs.active_employee_provided_mising_data_timestamp_last_attempt,
-    logs.active_ex_approved_compliance_docs_timestamp_last_attempt,
-    logs.active_ex_approved_employment_info_timestamp_last_attempt,
-    logs.active_ex_approved_payroll_info_timestamp_last_attempt,
-    logs.active_ex_approved_mising_data_timestamp_last_attempt,
-    iff(logs.count_ea_sent > 1, true, false) as has_more_than_one_employee_agreement_sent,
-    iff(current_step != 'NotStarted', 1, 0)
-        + iff(onboarding_ea_additional_details_status in ('EAAdditionalDetailsApproved'), 1, 0)
-        + iff(onboarding_payroll_and_compliance_details_status in ('PayrollComplianceDetailsApproved'), 1, 0)
-        + iff(onboarding_compliance_docs_status in ('ComplianceDocsApproved'), 1, 0)
-        + iff(onboarding_ea_signing_status in ('EASigned'), 1, 0) || '/5' as onboarding_checklist_items_done,
-    efc.invited_contractor_email as invited_employee_email,
-    iff(onboarding_ea_signing_status = 'EASigned', true, false) as is_ea_signed_by_employee,
-    case
-        when la.last_actioner_email ilike any ('%@deel.com', '%@letsdeel.com') then la.last_actioner_email
-        when la.last_actioner_email is null then null
-        else 'client'
-    end as last_actioner_email,
-    iff(onboarding_ea_additional_details_status in ('AwaitingReview', 'EAAdditionalDetailsApproved'), true, false) as has_additional_info_provided,
-    iff(onboarding_compliance_docs_status in ('AwaitingReview', 'ComplianceDocsApproved'), true, false) as has_compliance_docs_provided,
-    iff(onboarding_payroll_and_compliance_details_status in ('AwaitingReview', 'PayrollComplianceDetailsApproved'), true, false) as has_payroll_and_compliance_details_provided,
-    iff(onboarding_work_eligibility_status in ('AwaitingReview', 'WorkEligibilityApproved'), true, false) as has_work_eligibility_provided,
-    datediff('hour', eof.created_at, logs.deel_countersigned_ea_timestamp) / 24 as onboarding_duration_days,
-    {{ datediff_hours_excluding_weekends('eof.created_at', 'logs.deel_countersigned_ea_timestamp') }} / 24 as onboarding_duration_business_days,
-    iff(logs.deel_countersigned_ea_timestamp is not null and onboarding_ea_signing_status = 'EASigned' and current_step not in ('AwaitingEACounterSign', 'Cancelled', 'Onboarding'), true, false) as is_ea_countersigned,
-  -- How much time onboarding waits on current status?
-
-    -- Actionable by Deel
-        -- ONBOARDING TASKS
-        -- HRX to review additional info
-        iff(onboarding_ea_additional_details_status = 'AwaitingReview' and current_step = 'Onboarding', datediff(minute, logs.employee_provided_additional_info_timestamp_last_attempt, current_timestamp()) / 60, null) as duration_hours_since_employee_provided_additional_info_last_attempt,
-        iff(onboarding_ea_additional_details_status = 'AwaitingReview' and current_step = 'Onboarding', {{ datediff_hours_excluding_weekends('logs.employee_provided_additional_info_timestamp_last_attempt', current_timestamp()) }}, null) as duration_business_hours_since_employee_provided_additional_info_last_attempt,
-        -- HRX to review work eligibility
-
-        iff(onboarding_compliance_docs_status = 'AwaitingReview' and current_step = 'Onboarding', datediff(minute, logs.employee_provided_compliance_docs_timestamp_last_attempt, current_timestamp()) / 60, null) as duration_hours_since_employee_provided_compliance_docs_last_attempt,
-        iff(onboarding_compliance_docs_status = 'AwaitingReview' and current_step = 'Onboarding', {{ datediff_hours_excluding_weekends('logs.employee_provided_compliance_docs_timestamp_last_attempt', current_timestamp()) }}, null) as duration_business_hours_since_employee_provided_compliance_docs_last_attempt,
-        -- HRX to review compliance documents
-
-        iff(onboarding_payroll_and_compliance_details_status = 'AwaitingReview' and current_step = 'Onboarding', datediff(minute, logs.employee_provided_payroll_compliance_details_timestamp_last_attempt, current_timestamp()) / 60, null) as duration_hours_since_employee_provided_payroll_compliance_details_last_attempt,
-        iff(onboarding_payroll_and_compliance_details_status = 'AwaitingReview' and current_step = 'Onboarding', {{ datediff_hours_excluding_weekends('logs.employee_provided_payroll_compliance_details_timestamp_last_attempt', current_timestamp()) }}, null) as duration_business_hours_since_employee_provided_payroll_compliance_details_last_attempt,
-        -- HRX to review payroll & compliance details
-
-        iff(onboarding_work_eligibility_status = 'AwaitingReview' and current_step = 'Onboarding', datediff(minute, logs.employee_provided_work_eligibility_details_timestamp_last_attempt, current_timestamp()) / 60, null) as duration_hours_since_employee_provided_work_eligibility_details_last_attempt,
-        iff(onboarding_work_eligibility_status = 'AwaitingReview' and current_step = 'Onboarding', {{ datediff_hours_excluding_weekends('logs.employee_provided_work_eligibility_details_timestamp_last_attempt', current_timestamp()) }}, null) as duration_business_hours_since_employee_provided_work_eligibility_details_last_attempt,
-        -- HRX to send employee agreement
-
-        iff(onboarding_ea_general_status = '{"EASigning":"AwaitingToSendEA"}' and current_step = 'Onboarding', datediff(minute, eof.updated_at, current_timestamp()) / 60, null) as duration_hours_since_awaiting_to_send_employee_agreement_last_attempt,
-        iff(onboarding_ea_general_status = '{"EASigning":"AwaitingToSendEA"}' and current_step = 'Onboarding', {{ datediff_hours_excluding_weekends('eof.updated_at', current_timestamp()) }}, null) as duration_business_hours_since_awaiting_to_send_employee_agreement_last_attempt,
-
-        -- Oldest onboarding task actionable by HRX
-        greatest(coalesce(duration_business_hours_since_employee_provided_additional_info_last_attempt, 0), coalesce(duration_business_hours_since_employee_provided_compliance_docs_last_attempt, 0), coalesce(duration_business_hours_since_employee_provided_payroll_compliance_details_last_attempt, 0), coalesce(duration_business_hours_since_employee_provided_work_eligibility_details_last_attempt, 0), coalesce(duration_business_hours_since_awaiting_to_send_employee_agreement_last_attempt, 0)) as duration_business_hours_since_oldest_event_actionable_by_deel,
-
-        -- POST - ACTIVE TASKS
-        -- Active contract - HRX to review compliance_docs
-        iff(active_compliance_docs_status = 'AwaitingReview' and current_step = 'Active', datediff(minute, logs.active_employee_provided_compliance_docs_timestamp_last_attempt, current_timestamp()) / 60, null) as active_duration_hours_since_employee_provided_compliance_docs_last_attempt,
-        iff(active_compliance_docs_status = 'AwaitingReview' and current_step = 'Active', {{ datediff_hours_excluding_weekends('logs.active_employee_provided_compliance_docs_timestamp_last_attempt', current_timestamp()) }}, null) as active_duration_business_hours_since_employee_provided_compliance_docs_last_attempt,
-
-        -- Active contract - HRX to review compliance_docs
-        iff(active_employment_info_update_status = 'AwaitingReview' and current_step = 'Active', datediff(minute, logs.active_employee_updated_employment_info_timestamp_last_attempt, current_timestamp()) / 60, null) as active_duration_hours_since_employee_updated_employment_info_last_attempt,
-        iff(active_employment_info_update_status = 'AwaitingReview' and current_step = 'Active', {{ datediff_hours_excluding_weekends('logs.active_employee_updated_employment_info_timestamp_last_attempt', current_timestamp()) }}, null) as active_duration_business_hours_since_employee_updated_employment_info_last_attempt,
-
-        -- Active contract - HRX to review compliance_docs
-        iff(active_payroll_info_update_status = 'AwaitingReview' and current_step = 'Active', datediff(minute, logs.active_employee_updated_payroll_info_timestamp_last_attempt, current_timestamp()) / 60, null) as active_duration_hours_since_employee_updated_payroll_info_last_attempt,
-        iff(active_payroll_info_update_status = 'AwaitingReview' and current_step = 'Active', {{ datediff_hours_excluding_weekends('logs.active_employee_updated_payroll_info_timestamp_last_attempt', current_timestamp()) }}, null) as active_duration_business_hours_since_employee_updated_payroll_info_last_attempt,
-
-        -- Active contract - HRX to review compliance_docs
-        iff(active_missing_onboarding_data_status = 'AwaitingReview' and current_step = 'Active', datediff(minute, logs.active_employee_provided_mising_data_timestamp_last_attempt, current_timestamp()) / 60, null) as active_duration_hours_since_employee_provided_mising_data_last_attempt,
-        iff(active_missing_onboarding_data_status = 'AwaitingReview' and current_step = 'Active', {{ datediff_hours_excluding_weekends('logs.active_employee_provided_mising_data_timestamp_last_attempt', current_timestamp()) }}, null) as active_duration_business_hours_since_employee_provided_mising_data_last_attempt,
-
-        -- Oldest active task actionable by HRX
-        greatest(coalesce(active_duration_hours_since_employee_provided_compliance_docs_last_attempt, 0), coalesce(active_duration_hours_since_employee_updated_employment_info_last_attempt, 0), coalesce(active_duration_hours_since_employee_updated_payroll_info_last_attempt, 0), coalesce(active_duration_hours_since_employee_provided_mising_data_last_attempt, 0)) as active_duration_hours_since_oldest_event_actionable_by_deel,
-        greatest(coalesce(active_duration_business_hours_since_employee_provided_compliance_docs_last_attempt, 0), coalesce(active_duration_business_hours_since_employee_updated_employment_info_last_attempt, 0), coalesce(active_duration_business_hours_since_employee_updated_payroll_info_last_attempt, 0), coalesce(active_duration_business_hours_since_employee_provided_mising_data_last_attempt, 0)) as active_duration_business_hours_since_oldest_event_actionable_by_deel,
-
-
-    --Actionable by employee
-        iff(current_step = 'NotStarted', datediff(minute, eof.created_at, current_timestamp()) / 60, null) as duration_hours_since_welcome_email_sent,
-        iff(onboarding_ea_signing_status = 'AwaitingEmployeeSignature' and current_step = 'Onboarding', datediff(minute, logs.ex_sent_ea_timestamp_last_attempt, current_timestamp()) / 60, null) as duration_hours_since_ex_sent_ea_last_attempt,
-        iff(onboarding_ea_additional_details_status = 'AwaitingEmployeeSubmit' and current_step = 'Onboarding', datediff(minute, logs.employee_clicked_activation_link_timestamp, current_timestamp()) / 60, null) as duration_hours_since_awaiting_additional_info_submit,
-        iff(onboarding_compliance_docs_status = 'AwaitingEmployeeSubmit' and current_step = 'Onboarding', datediff(minute, logs.employee_clicked_activation_link_timestamp, current_timestamp()) / 60, null) as duration_hours_since_awaiting_compliance_docs_submit,
-        iff(onboarding_payroll_and_compliance_details_status = 'AwaitingEmployeeSubmit' and current_step = 'Onboarding', datediff(minute, logs.employee_clicked_activation_link_timestamp, current_timestamp()) / 60, null) as duration_hours_since_awaiting_payroll_and_compliance_details_submit,
-        iff(onboarding_work_eligibility_status = 'AwaitingEmployeeSubmit' and current_step = 'Onboarding', datediff(minute, logs.employee_clicked_activation_link_timestamp, current_timestamp()) / 60, null) as duration_hours_since_awaiting_work_eligibility_submit,
-        iff(onboarding_ea_additional_details_status = 'EAAdditionalDetailsRejected' and current_step = 'Onboarding', datediff(minute, logs.ex_rejected_additonal_info_timestamp, current_timestamp()) / 60, null) as duration_hours_since_additional_info_rejected,
-        iff(onboarding_compliance_docs_status = 'ComplianceDocsRejected' and current_step = 'Onboarding', datediff(minute, logs.ex_rejected_compliance_docs_timestamp, current_timestamp()) / 60, null) as duration_hours_since_compliance_docs_rejected,
-        iff(onboarding_payroll_and_compliance_details_status = 'PayrollComplianceDetailsRejected' and current_step = 'Onboarding', datediff(minute, logs.ex_rejected_payroll_compliance_details_timestamp, current_timestamp()) / 60, null) as duration_hours_since_payroll_and_compliance_details_rejected,
-        iff(onboarding_work_eligibility_status = 'WorkEligibilityRejected' and current_step = 'Onboarding', datediff(minute, logs.ex_rejected_work_eligibility_details_timestamp, current_timestamp()) / 60, null) as duration_hours_since_work_eligibility_rejected,
-
-    --Onhold or paused
-        iff(onboarding_work_eligibility_status = 'OnHold' and current_step = 'Onboarding', datediff(minute, logs.work_eligibility_put_onhold_timestamp, current_timestamp()) / 60, null) as duration_hours_since_work_eligibility_put_onhold,
-        iff(onboarding_ea_signing_status = 'Paused' and current_step = 'Onboarding', datediff(minute, logs.ea_signing_paused_timestamp, current_timestamp()) / 60, null) as duration_hours_since_ea_signing_paused,
-
-    -- Dimensions for HRX Daily Tasks dashboard
-        iff(current_step = 'Onboarding', datediff(minute, eof.updated_at, current_timestamp()) / 60, null) as duration_hours_since_last_onboarding_update,
-        iff(current_step = 'Onboarding', {{ datediff_hours_excluding_weekends('eof.updated_at', current_timestamp()) }}, null) as duration_business_hours_since_last_onboarding_update,
-        case
-            when iff(duration_hours_since_work_eligibility_put_onhold is not null, duration_hours_since_work_eligibility_put_onhold, 0) / 24 > 30 then true
-            when iff(duration_hours_since_ea_signing_paused is not null, duration_hours_since_ea_signing_paused, 0) / 24 > 30 then true
-            when iff(duration_hours_since_ea_signing_paused is null and duration_hours_since_work_eligibility_put_onhold is null and current_step = 'Onboarding', duration_hours_since_last_onboarding_update, 0) / 24 > 20 then true
-            else false
-        end as is_aged_or_expired,
-        case
-            when iff(duration_hours_since_work_eligibility_put_onhold is not null, duration_hours_since_work_eligibility_put_onhold, 0) / 24 > 30 then 'OnHold for over 30 days'
-            when iff(duration_hours_since_ea_signing_paused is not null, duration_hours_since_ea_signing_paused, 0) / 24 > 30 then 'Paused for over 30 days'
-            when iff(duration_hours_since_ea_signing_paused is null and duration_hours_since_work_eligibility_put_onhold is null and current_step = 'Onboarding', duration_hours_since_last_onboarding_update, 0) / 24 > 20 then 'No activity for over 20 days'
-        end as aged_or_expired_category,
-        iff(current_step = 'Onboarding' and
-            (onboarding_ea_additional_details_status = 'AwaitingReview'
-              or onboarding_compliance_docs_status = 'AwaitingReview'
-              or onboarding_payroll_and_compliance_details_status = 'AwaitingReview'
-              or onboarding_work_eligibility_status = 'AwaitingReview'
-              or onboarding_ea_general_status = '{"EASigning":"AwaitingToSendEA"}'), true, false) as is_actionable_by_deel,
-
--- Post - active tasks
-        iff(current_step = 'Active' and
-            (active_compliance_docs_status = 'AwaitingReview'
-              or active_employment_info_update_status = 'AwaitingReview'
-              or active_payroll_info_update_status = 'AwaitingReview'
-              or active_missing_onboarding_data_status = 'AwaitingReview'), true, false) as is_active_actionable_by_deel,
-        eof.state_machine_instance['historyValue']['current']['Active'] as post_active_tasks
-
-from
-    {{ active_snapshot('eor_employee_onboarding_flows_snapshot') }} eof
-left join logs on logs.onboarding_flow_id = eof.onboarding_id
-left join current_general_status cgs on cgs.eor_employee_onboarding_flow_id = eof.onboarding_id
-left join last_actioner la on la.onboarding_flow_id = eof.onboarding_id
-left join {{ ref('base_eor_contracts') }} eor on eor.eor_contract_id = eof.eor_contract_id
-left join {{ active_snapshot('contract_snapshot') }} fc on fc.contract_id = eor.contract_id
-left join {{ active_snapshot('contract_snapshot') }} efc on efc.contract_id = eor.employee_contract_id
-
-where
-    eof.xstate_template_id != 404
+select *
+from final

@@ -1,7 +1,9 @@
+-- base_eor_employee_onboarding_logs.sql
+
 {{ config(
-    materialized = "table",
-    schema = "base",
-    tags = ["hourly", "eor"]
+    materialized = 'table',
+    schema = 'base',
+    tags = ['hourly', 'eor']
 ) }}
 
 with logs as (
@@ -19,18 +21,18 @@ with logs as (
         datediff(minutes, previous_status_timestamp, next_status_timestamp) as duration_in_minutes,
         round(datediff(minutes, previous_status_timestamp, next_status_timestamp) / 60, 2) as duration_in_hours
     from
-        {{ source('deel_public', 'eor_employee_onboarding_state_logs') }} sl
-            left join {{ active_snapshot('eor_employee_onboarding_flows_snapshot') }} f
+        {{ ref('stg_deel_public__eor_employee_onboarding_state_logs') }} sl
+            left join {{ ref('stg_deel_public__eor_employee_onboarding_flows') }} f
                 on f.onboarding_id = sl.onboarding_flow_id
-            left join {{ active_snapshot('eor_employee_onboarding_statuses_snapshot') }} prev_os
+            left join {{ ref('stg_deel_public__eor_employee_onboarding_statuses') }} prev_os
                 on sl.previous_status_id = prev_os.status_id
-            left join {{ active_snapshot('eor_employee_onboarding_statuses_snapshot') }} next_os
+            left join {{ ref('stg_deel_public__eor_employee_onboarding_statuses') }} next_os
                 on sl.next_status_id = next_os.status_id
-            left join {{ source('deel_public', 'eor_employee_onboarding_state_logs') }} slp
+            left join {{ ref('stg_deel_public__eor_employee_onboarding_state_logs') }} slp
                 on sl.previous_status_id = slp.next_status_id
                     and sl.onboarding_flow_id = slp.onboarding_flow_id
                     and slp.created_at < sl.created_at
-            left join {{ active_snapshot('user_snapshot') }} u on u.user_id = sl.actioner_user_id
+            left join {{ ref('stg_deel_public__users') }} u on u.user_id = sl.actioner_user_id
     qualify max(slp.created_at)
                 over (partition by sl.onboarding_flow_id, slp.next_status_id order by sl.created_at) =
             slp.created_at
@@ -184,23 +186,28 @@ select
     from
         logs_active
     where event_name is not null
+),
+
+final as (
+    select
+        onboarding_flow_id,
+        previous_status,
+        previous_id,
+        previous_status_timestamp,
+        next_status,
+        next_id,
+        next_status_timestamp,
+        actioner_user_id,
+        actioner_email,
+        duration_in_minutes,
+        duration_in_hours,
+        event_name,
+        hrx_actionable_event_name,
+        profile_events_category,
+        onboarding_checklist_category,
+        iff(row_number() over(partition by onboarding_flow_id, event_name order by next_status_timestamp desc) = 1, true, false) as is_most_recent_event_type
+    from merged
 )
 
-select
-    onboarding_flow_id,
-    previous_status,
-    previous_id,
-    previous_status_timestamp,
-    next_status,
-    next_id,
-    next_status_timestamp,
-    actioner_user_id,
-    actioner_email,
-    duration_in_minutes,
-    duration_in_hours,
-    event_name,
-    hrx_actionable_event_name,
-    profile_events_category,
-    onboarding_checklist_category,
-    iff(row_number() over(partition by onboarding_flow_id, event_name order by next_status_timestamp desc) = 1, true, false) as is_most_recent_event_type
-from merged
+select *
+from final

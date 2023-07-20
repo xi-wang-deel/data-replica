@@ -1,8 +1,10 @@
+-- base_team.sql
+
 {{ config(
-    materialized = "table",
-    schema = "base",
-    tags = ["hourly"],
-    unique_key = "team_id",
+    materialized = 'table',
+    schema = 'base',
+    tags = ['hourly'],
+    unique_key = 'team_id',
 ) }}
 
 -- Description:
@@ -15,30 +17,35 @@ with pivoted_saasfees as ( -- this could be moved to the analytics team table, o
         max(case when type = 'free' then amount end) as amount_free,
         max(case when type = 'per_contract' then amount end) as amount_per_contract,
         max(case when type = 'per_equipment' then amount end) as amount_per_equipment
-    from {{ active_snapshot('saasfees_snapshot') }}
+    from {{ ref('stg_deel_public__saas_fees') }}
     group by 1
+),
+
+final as (
+    select
+        te.team_id,
+        te.company_id,
+        te.organization_id,
+        te.owner_id,
+        te.name,
+        te.company,
+        te.country,
+        te.pic_url,
+        te.deel_fee_percent,
+        te.invoicereviewdays,
+        te.is_auto_pay_enabled,
+        te.is_deel_shield,
+        pivotsaas.amount_flat,
+        pivotsaas.amount_free,
+        pivotsaas.amount_per_contract,
+        pivotsaas.amount_per_equipment,
+        te.created_at,
+        te.updated_at
+    from
+        {{ ref('stg_deel_public__teams') }} te
+        left join pivoted_saasfees pivotsaas
+            on te.team_id = pivotsaas.team_id
 )
 
-select
-    te.team_id,
-    te.company_id,
-    te.organization_id,
-    te.owner_id,
-    te.name,
-    te.company,
-    te.country,
-    te.pic_url,
-    te.deel_fee_percent,
-    te.invoicereviewdays,
-    te.is_auto_pay_enabled,
-    te.is_deel_shield,
-    pivotsaas.amount_flat,
-    pivotsaas.amount_free,
-    pivotsaas.amount_per_contract,
-    pivotsaas.amount_per_equipment,
-    te.created_at,
-    te.updated_at
-from
-    {{ active_snapshot('teams_snapshot') }} te
-    left join pivoted_saasfees pivotsaas
-        on te.team_id = pivotsaas.team_id
+select *
+from final
