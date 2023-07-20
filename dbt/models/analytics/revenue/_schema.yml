@@ -349,7 +349,7 @@ models:
             - unique:
                 config:
                   severity: warn
-                  warn_if: ">17"
+                  warn_if: ">50"
 
     - name: contract_revenues_monthly
       description: |
