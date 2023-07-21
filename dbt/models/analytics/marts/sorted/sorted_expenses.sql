@@ -1,3 +1,4 @@
+-- sorted_expenses.sql
 {{
   config(
     materialized = 'table',
@@ -24,7 +25,6 @@ select
     -- Dates
 
     -- Numerics
-    vat,
     total_amount,
     conversion_rate_total_amount,
     total_amount_usd,
