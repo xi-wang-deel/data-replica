@@ -26,11 +26,6 @@ view: sorted_subscription_item {
     sql: CAST(${TABLE}."CREATED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
-  dimension: metadata {
-    type: string
-    sql: ${TABLE}."METADATA" ;;
-  }
-
   dimension: plan_id {
     type: string
     sql: ${TABLE}."PLAN_ID" ;;
