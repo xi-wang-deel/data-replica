@@ -140,6 +140,12 @@ dimension_group: sla_start_timer{
     description: "Project Key & Ticket ID number in Jira"
   }
 
+  dimension: fincrime_type_of_review_requested {
+    type: string
+    sql: ${TABLE}."FINCRIME_TYPE_OF_REVIEW_REQUESTED"  ;;
+    description: "Categorical field which indicates the type of fincrime review requested on a ticket"
+  }
+
   dimension: team_name {
       type: string
       sql: ${TABLE}."PROJECT_NAME" ;;
