@@ -832,13 +832,18 @@ explore: fact_late_payments_last_3_months {}
 explore: fact_pro_rata_payments {}
 
 explore: fact_hofy_equipments {
+  case_sensitive: no
+  label: "Hofy Equipment"
+  view_label: "Hofy Equipment"
   join: fact_contracts {
+    view_label: "Contracts"
     type: inner
     relationship: many_to_one
     sql_on: ${fact_hofy_equipments.contract_id}=${fact_contracts.contract_id} ;;
   }
 
   join: dim_team {
+    view_label: "Teams"
     type: inner
     relationship: many_to_one
     sql_on: ${fact_contracts.team_id} = ${dim_team.team_id} ;;
@@ -849,6 +854,13 @@ explore: fact_hofy_equipments {
     type:  inner
     relationship: many_to_one
     sql_on:  ${dim_team.organization_id}=${organizations.id};;
+  }
+
+  join: deel_service_reports {
+    view_label: "Service Reports"
+    type:  inner
+    relationship: one_to_many
+    sql_on:  ${deel_service_reports.hofy_equipment_id}=${fact_hofy_equipments.hofy_equipment_id};;
   }
 }
 
