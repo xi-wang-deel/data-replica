@@ -25,7 +25,7 @@ manager_sequence_number as (
         created_at,
         row_number() over (partition by organization_id order by created_at) as sequence_number_of_manager_per_org
     from organization_profile
-    where role = 'MANAGER'
+    where lower(role) like '%admin%'
 ),
 
 final as (

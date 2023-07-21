@@ -1085,6 +1085,12 @@ explore: organization {
     sql_on: ${organization.id} = ${dim_organization_profiles.organization_id} ;;
   }
 
+  join: dim_team_profiles {
+    from: dim_team_profiles
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${organization.id} = ${dim_team_profiles.organization_id} ;;
+  }
 }
 
 
