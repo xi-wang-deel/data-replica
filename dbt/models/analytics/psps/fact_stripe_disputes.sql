@@ -46,7 +46,6 @@ select
     evidence_details_submission_count,
     reason,
     status,
-    metadata,
 
     is_charge_refundable,
     livemode as is_livemode,

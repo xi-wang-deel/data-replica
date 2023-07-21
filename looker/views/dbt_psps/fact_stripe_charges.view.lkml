@@ -159,9 +159,9 @@ view: fact_stripe_charges {
     sql: ${TABLE}."IS_REFUNDED" ;;
   }
 
-  dimension: metadata {
+  dimension: invoice_id {
     type: string
-    sql: ${TABLE}."METADATA" ;;
+    sql: ${TABLE}."INVOICE_ID" ;;
   }
 
   dimension: on_behalf_of {

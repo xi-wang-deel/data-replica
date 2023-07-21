@@ -19,7 +19,6 @@ select
     billing_detail_name,
     billing_detail_phone,
     type,
-    metadata,
 
     livemode as is_livemode,
 

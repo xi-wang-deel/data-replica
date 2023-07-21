@@ -16,8 +16,8 @@ select
     payment_method_id as stripe_payment_method_id,
     source_id as stripe_source_id,
     transfer_id as stripe_transfer_id,
-
     connected_account_id,
+    metadata:invoice_id::string as invoice_id,
 
     amount,
     amount_refunded,
@@ -65,7 +65,6 @@ select
     status,
     transfer_data_destination,
     transfer_group,
-    metadata,
 
     captured as is_captured,
     livemode as is_livemode,

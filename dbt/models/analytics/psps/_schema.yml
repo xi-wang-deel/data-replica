@@ -181,8 +181,8 @@ models:
       - name: transfer_group
         description: "null"
 
-      - name: metadata
-        description: "json containing externral invoice id ref"
+      - name: inovice_id
+        description: "external invoice id ref"
 
       - name: is_captured
         description: "True/False, is transaction captured"
@@ -325,9 +325,6 @@ models:
       - name: status
         description: "'lost', or 'warning_closed'"
 
-      - name: metadata
-        description: "empty json"
-
       - name: is_charge_refundable
         description: "True/False"
 
@@ -381,9 +378,6 @@ models:
 
       - name: type
         description: "'sepa_debit', 'bacs_debit', or 'card'"
-
-      - name: metadata
-        description: "empty json"
 
       - name: is_livemode
         description: "True/False, is transaction performed live (production)"
