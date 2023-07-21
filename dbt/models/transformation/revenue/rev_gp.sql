@@ -15,7 +15,8 @@ with conversion as (
 ),
 
 gp_invoices as (
-  select 
+  select
+    hr.hourly_report_id as report_id,
     inv.invoice_id,
     inv.invoice_oid,
     inv.contract_id,
@@ -50,6 +51,7 @@ gp_invoices as (
 )
 
 select
+    si.report_id,
     si.transaction_id,
     si.invoice_id,
     si.invoice_oid,

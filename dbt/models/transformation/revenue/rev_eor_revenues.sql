@@ -36,6 +36,7 @@ with conversion as (
 
 eor_invoices as (
   select
+    hr.hourly_report_id as report_id,
     inv.invoice_id,
     inv.invoice_oid,
     inv.contract_id,
@@ -108,12 +109,13 @@ eor_invoices as (
     where
         inv.status in ('pending', 'preprocessing', 'processing', 'paid', 'open')
         and inv.type not in ('EOR_DEPOSIT', 'CREDIT_NOTE')
-    group by
-        1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28
+
+    {{ dbt_utils.group_by(29) }}
 ),
 
 eor_conversion as (
     select
+        e.report_id,
         e.transaction_id,
         e.invoice_id,
         e.invoice_oid,
@@ -193,6 +195,7 @@ eor_conversion as (
 )
 
 select
+    report_id,
     transaction_id,
     invoice_id,
     invoice_oid,

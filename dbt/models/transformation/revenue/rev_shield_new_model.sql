@@ -15,7 +15,8 @@ with conversion as (
 ),
 
 shield_invoices as (
-  select 
+  select
+    hr.hourly_report_id as report_id,
     inv.invoice_id,
     inv.invoice_oid,
     inv.contract_id as msa_contract_id,
@@ -49,11 +50,12 @@ shield_invoices as (
         inv.status in ('pending', 'preprocessing', 'processing', 'paid', 'open')
         and inv.type not in ('EOR_DEPOSIT', 'CREDIT_NOTE')
         and hr.type = 'management_fee'
-    group by
-        1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17
+
+    {{ dbt_utils.group_by(21) }}
 )
 
 select
+    si.report_id,
     si.transaction_id,
     si.invoice_id,
     si.invoice_oid,

@@ -14,7 +14,8 @@ with conversion as (
 ),
 
 hofy_fees_non_eor as (
-    select
+    select distinct
+        sr.servicereports_id as report_id,
         tr.transaction_id,
         inv.invoice_id,
         inv.invoice_oid,
@@ -30,8 +31,6 @@ hofy_fees_non_eor as (
         inv.issued_at,
         inv.status,
         tr.currency,
-
-        -- should we take the amount from transactions or somewhere else?
         abs(coalesce(tr.amount, sr.amount)) as rev_amount, --adding amounts from service_reports when we don't have a transaction
         coalesce(inv.currency_rates['rates'][tr.currency],1)::numeric(38,8) as rate,
         inv.currency_rates['risks'][tr.currency]::numeric(38,8) as fx_risks,
@@ -68,11 +67,10 @@ hofy_fees_non_eor as (
             join {{ date_snapshot('teams_snapshot', 'team_id') }} te
                 on coalesce(c.team_id, tr.team_id, inv.team_id) = te.team_id
                     and te.organization_id != 34305
-    group by
-        1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19
 )
 
 select
+    hfne.report_id,
     hfne.transaction_id,
     hfne.invoice_id,
     hfne.invoice_oid,

@@ -16,6 +16,7 @@ with conversion as (
 
 hofy_fees as (
     select
+        coalesce(hr.hourly_report_id, sr.servicereports_id) as report_id,
         tr.transaction_id,
         inv.invoice_id,
         inv.invoice_oid,
@@ -32,11 +33,11 @@ hofy_fees as (
         inv.issued_at,
         inv.status,
         c.currency,
-        sum(abs(hr.total)) as rev_amount,
         coalesce(inv.currency_rates['rates'][c.currency],1)::numeric(38,8) as rate,
         inv.currency_rates['risks'][c.currency]::numeric(38,8) as fx_risks,
         inv.currency_rates['risk']::numeric(38,8) as fx_risk,
-        rate * (1 + coalesce(fx_risks, fx_risk, 0)) as _fx_rate
+        rate * (1 + coalesce(fx_risks, fx_risk, 0)) as _fx_rate,
+        sum(abs(hr.total)) as rev_amount
     from
            {{ ref('stg_deel_public__hofy_equipment') }} he
 
@@ -63,11 +64,12 @@ hofy_fees as (
             join {{ date_snapshot('teams_snapshot', 'team_id') }} te
                 on inv.team_id = te.team_id
                     and te.organization_id != 34305
-    group by
-        1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 18, 19, 20, 21
+
+    {{ dbt_utils.group_by(21) }}
 )
 
 select
+    hf.report_id,
     hf.transaction_id,
     hf.invoice_id,
     hf.invoice_oid,

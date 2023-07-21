@@ -16,6 +16,7 @@ with conversion as (
 
 invoice_data as (
     select
+        hr.hourly_report_id as report_id,
         inv.invoice_id,
         inv.invoice_oid,
         inv.contract_id,
@@ -54,7 +55,8 @@ invoice_data as (
         inv.status in ('pending', 'preprocessing', 'processing', 'paid', 'open')
         and (hr.type in ('health_benefit', 'pension', 'pension_fee', 'health_insurance_fee', 'health_allowance')
         or (hr.type = 'other' and lower(hr.description) in ('insurance fee', 'health insurance fee')))
-    group by 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16
+
+    {{ dbt_utils.group_by(17) }}
 ),
 
 union_health_insurance_amount_realized as (
@@ -82,6 +84,7 @@ union_health_insurance_amount_realized as (
 )
 
 select
+    inv.report_id,
     inv.invoice_id,
     inv.invoice_oid,
     inv.contract_id,

@@ -38,6 +38,7 @@
 
 with revenue_union as (
     select
+        null as report_id,
         transaction_id,
         invoice_id,
         null as invoice_oid,
@@ -66,6 +67,7 @@ with revenue_union as (
 
     union all
     select
+        null as report_id,
         transaction_id,
         null as invoice_id,
         null as invoice_oid,
@@ -97,6 +99,7 @@ with revenue_union as (
 
     union all
     select
+        null as report_id,
         transaction_id,
         null as invoice_id,
         null as invoice_oid,
@@ -125,6 +128,7 @@ with revenue_union as (
 
     union all
     select
+        null as report_id,
         transaction_id,
         invoice_id,
         invoice_oid,
@@ -153,6 +157,7 @@ with revenue_union as (
 
     union all
     select
+        null as report_id,
         transaction_id,
         invoice_id,
         invoice_oid,
@@ -184,6 +189,7 @@ with revenue_union as (
 
     union all
     select
+        null as report_id,
         transaction_id,
         invoice_id,
         invoice_oid,
@@ -212,6 +218,7 @@ with revenue_union as (
 
     union all
     select
+        report_id,
         transaction_id,
         invoice_id,
         invoice_oid,
@@ -242,6 +249,7 @@ with revenue_union as (
 
     union all
     select
+        null as report_id,
         transaction_id,
         invoice_id,
         invoice_oid,
@@ -272,6 +280,7 @@ with revenue_union as (
     union all
 
     select
+        report_id,
         transaction_id,
         invoice_id,
         invoice_oid,
@@ -302,6 +311,7 @@ with revenue_union as (
     union all
 
     select
+        report_id,
         transaction_id,
         invoice_id,
         invoice_oid,
@@ -332,6 +342,7 @@ with revenue_union as (
     union all
 
     select
+        report_id,
         transaction_id,
         invoice_id,
         invoice_oid,
@@ -362,6 +373,7 @@ with revenue_union as (
     union all
 
     select
+        report_id,
         transaction_id,
         invoice_id,
         invoice_oid,
@@ -392,6 +404,7 @@ with revenue_union as (
     union all
 
     select
+        report_id,
         transaction_id,
         invoice_id,
         invoice_oid,
@@ -421,6 +434,7 @@ with revenue_union as (
 
     union all
     select
+        report_id,
         transaction_id,
         invoice_id,
         invoice_oid,
@@ -450,6 +464,7 @@ with revenue_union as (
 
     union all
     select
+        null as report_id,
         transaction_id,
         invoice_id,
         invoice_oid,
@@ -478,6 +493,7 @@ with revenue_union as (
 
     union all
     select
+        null as report_id,
         transaction_id,
         null as invoice_id,
         null as invoice_oid,
@@ -509,6 +525,7 @@ with revenue_union as (
 
     union all
     select
+        null as report_id,
         transaction_id,
         invoice_id,
         invoice_oid,
@@ -537,6 +554,7 @@ with revenue_union as (
 
     union all
     select
+        null as report_id,
         transaction_id,
         invoice_id,
         invoice_oid,
@@ -565,6 +583,7 @@ with revenue_union as (
 
     union all
     select
+        null as report_id,
         transaction_id,
         invoice_id,
         invoice_oid,
@@ -599,6 +618,7 @@ with revenue_union as (
 
     union all
     select
+        null as report_id,
         transaction_id,
         invoice_id,
         invoice_oid,
@@ -630,6 +650,7 @@ with revenue_union as (
 
     union all
     select
+        null as report_id,
         transaction_id,
         invoice_id,
         invoice_oid,
@@ -658,6 +679,7 @@ with revenue_union as (
 
     union all
     select
+        null as report_id,
         transaction_id,
         invoice_id,
         invoice_oid,
@@ -690,6 +712,7 @@ with revenue_union as (
 
     union all
     select
+        null as report_id,
         transaction_id,
         invoice_id,
         invoice_oid,
@@ -718,6 +741,7 @@ with revenue_union as (
 
     union all
     select
+        null as report_id,
         transaction_id,
         invoice_id,
         invoice_oid,
@@ -746,6 +770,7 @@ with revenue_union as (
 
     union all
     select
+        report_id,
         transaction_id,
         invoice_id,
         invoice_oid,
@@ -774,6 +799,7 @@ with revenue_union as (
 
     union all
     select
+        null as report_id,
         transaction_id,
         invoice_id,
         invoice_oid,
@@ -802,6 +828,7 @@ with revenue_union as (
 
     union all
     select
+        null as report_id,
         transaction_id,
         invoice_id,
         invoice_oid,
@@ -831,6 +858,7 @@ with revenue_union as (
     union all
 
     select
+        report_id,
         transaction_id,
         invoice_id,
         invoice_oid,
@@ -860,6 +888,7 @@ with revenue_union as (
     union all
 
     select
+        report_id,
         transaction_id,
         invoice_id,
         invoice_oid,
@@ -889,6 +918,7 @@ with revenue_union as (
     union all
 
     select
+        report_id,
         transaction_id,
         invoice_id,
         invoice_oid,
@@ -918,6 +948,7 @@ with revenue_union as (
     union all
 
     select
+        report_id,
         transaction_id,
         invoice_id,
         invoice_oid,
@@ -947,6 +978,7 @@ with revenue_union as (
     union all
 
     select
+        null as report_id,
         null as transaction_id,
         invoice_id,
         invoice_oid,
@@ -975,6 +1007,7 @@ with revenue_union as (
 
     union all
     select
+        null as report_id,
         transaction_id,
         invoice_id,
         invoice_oid,
@@ -1003,6 +1036,7 @@ with revenue_union as (
 {# note: commented-out until finance team have a clear vision around GP revenues
     union all
     select
+        report_id,
         transaction_id,
         invoice_id,
         invoice_oid,
@@ -1047,7 +1081,7 @@ profiles_to_split_input as ( -- prevention in case base_profile_team_mapping wil
     group by 1,2,3,4
 )
 
-select
+select distinct
     ru.revenue_date::date as revenue_date,
     ru.sales_revenue_date,
     ru.revenue_stream_id,
@@ -1058,6 +1092,7 @@ select
     ifnull(ru.team_id, ptsi.team_id) as team_id,
     ru.is_card_transaction,
     ru.profile_id::int as profile_id,
+    ru.report_id,
     case
         when ru.revenue_stream_id = 5 and ifnull(ru.team_id, ptsi.team_id) = 28804 then 7594
         when ru.revenue_stream_id = 5 and ifnull(ru.team_id, ptsi.team_id) = 110111 then 25710
@@ -1078,7 +1113,7 @@ select
     ru.fx_rate,
     ru.status,
     ru.modification_category,
-    {{ dbt_utils.surrogate_key(['ru.transaction_id', 'ru.invoice_id', 'ru.contract_id', 'ru.revenue_date', 'ru.revenue_stream_id', 'ifnull(ru.team_id, ptsi.team_id)', 'ru.type']) }} as revenue_key
+    {{ dbt_utils.surrogate_key(['ru.transaction_id', 'ru.invoice_id', 'ru.contract_id', 'ru.revenue_date', 'ru.revenue_stream_id', 'ifnull(ru.team_id, ptsi.team_id)', 'ru.type', 'ru.report_id', 'ru.amount_in_local_currency']) }} as revenue_key
 from
     revenue_union ru
     left join {{ date_snapshot('deel_public__profile_snapshot', 'id') }} p

@@ -15,6 +15,7 @@ with conversion as (
 
 wework_fees as (
     select
+        coalesce(hr.hourly_report_id, sr.servicereports_id) as report_id,
         tr.transaction_id,
         inv.invoice_id,
         inv.invoice_oid,
@@ -61,11 +62,12 @@ wework_fees as (
             join {{ date_snapshot('teams_snapshot', 'team_id') }} te
                 on coalesce(tr.team_id, inv.team_id) = te.team_id
                 and te.organization_id != 34305
-    group by
-        1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20
+
+    {{ dbt_utils.group_by(21) }}
 )
 
 select
+    wf.report_id,
     wf.transaction_id,
     wf.invoice_id,
     wf.invoice_oid,
