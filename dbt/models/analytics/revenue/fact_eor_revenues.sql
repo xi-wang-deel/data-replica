@@ -32,6 +32,7 @@ rev_eor_revenues as ( -- only import revenue records for eor where related to ma
 )
 
 select
+    r.report_id,
     r.invoice_id,
     r.invoice_issued_at,
     r.invoice_amount,
