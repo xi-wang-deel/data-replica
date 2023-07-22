@@ -2,9 +2,15 @@ view: fact_eor_revenues {
   sql_table_name: "DBT_REVENUE"."FACT_EOR_REVENUES"
     ;;
 
-  dimension: invoice_id {
+
+  dimension: report_id {
     type: number
     primary_key: yes
+    sql: ${TABLE}."REPORT_ID" ;;
+  }
+
+  dimension: invoice_id {
+    type: number
     sql: ${TABLE}."INVOICE_ID" ;;
   }
 
