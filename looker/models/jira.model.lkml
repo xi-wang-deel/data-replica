@@ -328,6 +328,14 @@ explore: fact_jira_sprints_history {
     and ${fact_jira_sprints_history.sprint_id} = ${jira_issue_status_history.sprint_id} ;;
     relationship: one_to_many
   }
+
+  join: product_roadmap_labels {
+    from: product_roadmap_labels
+    type: left_outer
+    sql_on: ${fact_jira_issues.id} = ${product_roadmap_labels.issue_id} ;;
+    relationship: one_to_many
+  }
+
 }
 
 explore: legal_jiras {
