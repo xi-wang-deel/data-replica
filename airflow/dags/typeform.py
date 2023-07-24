@@ -11,7 +11,6 @@ from airflow_utils import make_request, write_dict_csv
 
 
 class TypeformOpperator(BaseOperator):
-
     base_url = "https://api.typeform.com/forms/{form_id}/responses?page_size=1000&since={since_date}"
 
     def execute(self, context: dict):
@@ -102,7 +101,16 @@ class TypeformOpperator(BaseOperator):
         last_updated_at = last_updated_at if last_updated_at else ""
         final_rsl = []
         column_list = set()
-        for endpoint in ["mgUwvsKu", "dMKUxHlw", "fiTacGjM", "uCQtcNoh", "No8lb4eB", "qxOCY3x6"]:
+        for endpoint in [
+            "mgUwvsKu",
+            "dMKUxHlw",
+            "fiTacGjM",
+            "uCQtcNoh",
+            "No8lb4eB",
+            "qxOCY3x6",
+            "dkXv5BrB",
+            "mChFUBrz",
+        ]:
             endpoint_url = self.base_url.format(
                 form_id=endpoint, since_date=last_updated_at
             )

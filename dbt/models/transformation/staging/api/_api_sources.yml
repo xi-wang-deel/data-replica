@@ -40,6 +40,7 @@ sources:
       - name: zd_metric_events
       - name: vitally_api_notes_archived
       - name: vitally_api_tasks_archived
+      - name: vitally_api_projects
       - name: openreplay_api_assist_sessions
       - name: speedcurve
       - name: stripe_charges_api_data

@@ -10,8 +10,7 @@ from aws_utils import S3Interface, aws_secret, prep_copy_file
 from airflow_utils import make_request, write_dict_csv
 
 
-class VitallyOpperator(BaseOperator):
-
+class VitallyOperator(BaseOperator):
     tables = {}
     base_url = "https://rest.vitally.io/resources"
 
@@ -72,6 +71,7 @@ class VitallyOpperator(BaseOperator):
         table_name = f"vitally_api_{endpoint}{archived_str}"
         self.existing_columns = get_table_column_names(self.raw_db, "api", table_name)
         cursor = ""
+        # updated_at_col = "createdAt" if endpoint == "projects" else "updatedAt"
         last_updated_at = datetime.strptime(
             "2000-01-01T00:00:00.000Z", "%Y-%m-%dT%H:%M:%S.%fZ"
         ).replace(tzinfo=timezone.utc)
