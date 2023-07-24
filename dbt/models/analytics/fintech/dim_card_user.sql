@@ -16,7 +16,6 @@ with final as (
         delivery_address_id,
         first_name,
         last_name,
-        integrations,
         date_of_birth,
         nationality,
         email,
@@ -24,8 +23,8 @@ with final as (
         country_code,
         is_active,
         is_verified,
-        integrations['NIUM']['complianceStatus']::varchar as nium_compliance_status,
-        integrations['NIUM']['customerHashId']::varchar as customer_hash_id,
+        compliance_status,
+        customer_hash_id,
         created_at,
         updated_at
     from {{ ref('stg_deel_cards__users') }}

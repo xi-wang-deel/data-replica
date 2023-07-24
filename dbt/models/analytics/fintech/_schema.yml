@@ -60,9 +60,6 @@ models:
       - name: last_name
         description: "User last name"
 
-      - name: integrations
-        description: "json of NIUM integration details"
-
       - name: date_of_birth
         description: "User date of birth"
 
@@ -84,7 +81,7 @@ models:
       - name: is_verified
         description: "True/False"
 
-      - name: nium_compliance_status
+      - name: compliance_status
         description: "Whether NIUM compliance steps are 'COMPLETED'"
 
       - name: customer_hash_id

@@ -22,7 +22,6 @@ with final as (
         email,
         mobile,
         countrycode as country_code,
-        integrations,
         integrations['NIUM']['customerHashId']::varchar as customer_hash_id,
         integrations['NIUM']['complianceStatus']::varchar as compliance_status,
         active as is_active,
