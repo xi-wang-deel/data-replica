@@ -91,6 +91,58 @@ models:
       - name: child_external_id
         description: |
           {{ doc("revops_monthly_product_metrics__child_external_id") }}
+          
+
+  - name: sales_product_signals_syncari
+    description: |
+      This model takes the most recently created product signals and creates a table for Syncari ingestion.
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("sales_product_signals__unique_key") }}
+
+      - name: signal_id
+        description: |
+          {{ doc("sales_product_signals__signal_id") }}
+
+      - name: sf_account_id
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_id") }}
+
+      - name: sf_owner_user_id
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_owner_id") }}
+
+      - name: organization_id
+        description: ''
+
+      - name: organization_name
+        description: ''
+
+      - name: signal_name
+        description: |
+          {{ doc("sales_product_signals__signal_name") }}
+
+      - name: unit_ct
+        description: |
+          {{ doc("sales_product_signals__unit_ct") }}
+
+      - name: unit_details
+        description: |
+          {{ doc("sales_product_signals__unit_details") }}
+
+      - name: recommended_product
+        description: |
+          {{ doc("sales_product_signals__recommended_product") }}
+
+      - name: created_at
+        description: |
+          {{ doc("sales_product_signals__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("sales_product_signals__updated_at") }}
+
 
 exposures:
 
