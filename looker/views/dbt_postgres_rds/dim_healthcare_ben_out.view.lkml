@@ -134,7 +134,7 @@ view: dim_healthcare_ben_out {
   }
   dimension: insurance_plans {
     type: string
-    sql: concat(ifnull(${life_insurance},''), ' ', ifnull(${health_insurance},'')) ;;
+    sql: concat(ifnull(${life_insurance},''), ', ', ifnull(${health_insurance},'')) ;;
   }
   measure: count {
     type: count
