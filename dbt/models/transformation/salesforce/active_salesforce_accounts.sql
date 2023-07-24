@@ -12,6 +12,7 @@ select
     a.created_date as created_date,
     iff(a.owner_id = '0056Q000007YfVzQAK', '0056Q000007YgC0QAK', a.owner_id) as owner_id,
     a.sdr_owner_user_c as sdr_owner,
+    a.main_poc_c as main_poc_id,
     a.user_c as csm_id,
     a.onboarding_manager_account_owner_c as sf_onboarding_manager_id, -- OBM field CS
     a.vitally_onboarding_status_c as sf_onboarding_status,
