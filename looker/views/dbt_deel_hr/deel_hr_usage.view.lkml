@@ -48,11 +48,6 @@ view: deel_hr_usage {
     sql: ${TABLE}."SNAPSHOT_DATE" ;;
   }
 
-  dimension: user_ids {
-    type: string
-    sql: ${TABLE}."USER_IDS" ;;
-  }
-
   measure: count {
     type: count
     drill_fields: []
