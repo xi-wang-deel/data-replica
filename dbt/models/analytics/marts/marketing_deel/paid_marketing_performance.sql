@@ -28,6 +28,7 @@ final as (
         conversions.num_prospects,
         conversions.num_marketing_qualified,
         conversions.num_sales_working,
+        conversions.num_downloads,
         conversions.num_opportinities,
         conversions.num_sales_qualified,
         conversions.num_closed_won

@@ -159,6 +159,7 @@ select
     marketing_qualified,
     demo_booked,
     sales_working,
+    downloads,
 
     -- Milestones
     touched_at,

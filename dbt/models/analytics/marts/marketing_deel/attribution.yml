@@ -132,6 +132,10 @@ models:
         description: |
           {{ doc("deel_marketing_int_attribution_prospects__sales_working") }}
 
+      - name: downloads
+        description: |
+          {{ doc("deel_marketing_int_attribution_touchpoints__downloads") }}
+
       - name: sales_qualified
         description: |
           {{ doc("deel_marketing_int_attribution_opportunities__sales_qualified") }}

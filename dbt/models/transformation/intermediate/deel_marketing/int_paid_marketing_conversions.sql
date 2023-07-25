@@ -26,6 +26,7 @@ aggregated as (
         sum(attribution.prospect_multiplier) as num_prospects,
         sum(attribution.prospect_multiplier * attribution.marketing_qualified) as num_marketing_qualified,
         sum(attribution.prospect_multiplier * attribution.sales_working) as num_sales_working,
+        sum(attribution.downloads) as num_downloads,
 
         sum(attribution.opportunity_multiplier) as num_opportinities,
         sum(attribution.opportunity_multiplier * attribution.sales_qualified) as num_sales_qualified,

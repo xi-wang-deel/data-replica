@@ -351,6 +351,10 @@ models:
           description: |
             {{ doc("deel_marketing_int_attribution_prospects__sales_working") }}
 
+        - name: downloads
+          description: |
+            {{ doc("deel_marketing_int_attribution_touchpoints__downloads") }}
+
         - name: prospect_created_at
           description: |
             {{ doc("stg_salesforce_deel_contacts__contact_created_at") }} if not null, otherwise
