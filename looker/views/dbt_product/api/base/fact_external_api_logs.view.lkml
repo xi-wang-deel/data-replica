@@ -91,7 +91,7 @@ view: fact_external_api_logs {
   }
 
   dimension: status_code {
-    type: string
+    type: number
     sql: ${TABLE}."STATUS_CODE" ;;
   }
 

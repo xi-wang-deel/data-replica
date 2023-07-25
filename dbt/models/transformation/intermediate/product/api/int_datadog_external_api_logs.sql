@@ -63,7 +63,7 @@ final as (
         resource,
 
         -- Numerics
-        status_code,
+        status_code::number as status_code, -- Todo: Casting this here because the stg file is an incremental model and doesn't allow for casting anymore
         resource_amount,
 
         -- Booleans
