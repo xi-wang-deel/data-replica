@@ -65,6 +65,7 @@ sources:
       - name: invoicepaymentcycles
       - name: invoice_payments_transactions
       - name: legalentities
+      - name: mass_edit_request_snapshots
       - name: ndas
       - name: off_cycles
       - name: organizations
