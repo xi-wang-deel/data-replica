@@ -311,6 +311,7 @@ select distinct
     ssu_ao.user_email as account_owner_email,
     ssu_all.user_name as alliance_manager,
     ssa_all.account_name as alliance_account_name,
+    ssa.main_poc_id as sf_main_poc_id,
     ssa.csm_id,
     ssa.sf_onboarding_manager_id, -- OBM field CS
     ssa.sf_onboarding_status,

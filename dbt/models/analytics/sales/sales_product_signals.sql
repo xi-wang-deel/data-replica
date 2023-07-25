@@ -24,7 +24,8 @@ organizations as ( -- get organization and salesforce data
         organization_id,
         name as organization_name,
         account_id as sf_account_id,
-        owner_id as sf_owner_user_id
+        owner_id as sf_owner_user_id,
+        sf_main_poc_id
     from
         {{ ref('dim_organization') }}
 ),
@@ -224,6 +225,7 @@ final as (
         a.signal_id,
         o.sf_account_id,
         o.sf_owner_user_id,
+        o.sf_main_poc_id,
         o.organization_id,
         o.organization_name,
         a.signal_name,

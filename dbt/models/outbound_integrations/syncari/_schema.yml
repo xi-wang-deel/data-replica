@@ -4,8 +4,10 @@ models:
 
   - name: dim_organization_syncari
     description: |
-      Data Owner: Marketing & Revenue Analytics
-
+      Data Owner: Trevor Pahigian, Revenue & Growth
+      
+      Slack Channel ID: C05B2CB4THD
+      
       DEV Owner: Rev-Ops
       
       This model is for surfacing the latest dim_organization records with a timestamp of last update. This is intended for use within the Syncari tool.
@@ -95,6 +97,10 @@ models:
 
   - name: sales_product_signals_syncari
     description: |
+      Data Owner: Trevor Pahigian, Revenue & Growth
+      
+      Slack Channel ID: C05B2CB4THD
+      
       This model takes the most recently created product signals and creates a table for Syncari ingestion.
     columns:
       - name: unique_key
@@ -112,6 +118,9 @@ models:
       - name: sf_owner_user_id
         description: |
           {{ doc("stg_salesforce_deel_accounts__account_owner_id") }}
+
+      - name: sf_main_poc_id
+        description: ''
 
       - name: organization_id
         description: ''

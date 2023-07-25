@@ -51,6 +51,10 @@ models:
 
     - name: sales_product_signals
       description: |
+        Data Owner: Trevor Pahigian, Revenue & Growth
+      
+        Slack Channel ID: C05B2CB4THD
+        
         This model is for defining and generating product signals for passing from Syncari into Salesforce. This model will create a new set of signals each time it runs. Each row represents a signal created for an organization during a scheduled run. 
         
         Signal Logic:
@@ -78,6 +82,9 @@ models:
         - name: sf_owner_user_id
           description: |
             {{ doc("stg_salesforce_deel_accounts__account_owner_id") }}
+
+        - name: sf_main_poc_id
+          description: ''
 
         - name: organization_id
           description: ''

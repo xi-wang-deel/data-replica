@@ -24,6 +24,7 @@ final as (
         s.signal_id,
         s.sf_account_id,
         s.sf_owner_user_id,
+        s.sf_main_poc_id,
         s.organization_id,
         s.organization_name,
         s.signal_name,

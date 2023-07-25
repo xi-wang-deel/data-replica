@@ -9,7 +9,7 @@ models:
     description: |
       Data Owner: Trevor Pahigian, Revenue & Growth
       
-      Slack Channel ID: TBD     
+      Slack Channel ID: C05B2CB4THD     
       
       This table is designed to output the individual contracts that could contribute to the PTS metric for onboarding. A row in this table represents a contract at an organization. We include all contracts that were active on the organization's Target Active Start Date. 
       
