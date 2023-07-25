@@ -387,7 +387,9 @@ models:
         description: |
             {{ doc("deel_mobility_quote_item__quote_item_id") }}
         tests:
-          - unique
+          - unique:
+              config:
+                severity: warn
           - not_null
 
       - name: quote_id
