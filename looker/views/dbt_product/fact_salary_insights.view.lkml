@@ -44,11 +44,6 @@ view: fact_salary_insights {
       sql: ${TABLE}."D9" ;;
     }
 
-    dimension: histogram {
-      type: string
-      sql: ${TABLE}."HISTOGRAM" ;;
-    }
-
     dimension: job_title {
       type: string
       sql: ${TABLE}."JOB_TITLE" ;;

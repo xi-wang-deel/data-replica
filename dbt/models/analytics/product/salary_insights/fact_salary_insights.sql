@@ -20,7 +20,6 @@ with final as (
         d1,
         median,
         d9,
-        histogram,
 
         created_at,
         updated_at
