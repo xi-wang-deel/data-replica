@@ -32,7 +32,7 @@ with final as (
         -- Semi-structured data
 
     from
-        {{ ref('stg_deel_hr__mass_edit_requests') }} as me
+        {{ ref('stg_deel_hr__mass_edit_requests') }}
 )
 
 select *
