@@ -51,7 +51,13 @@ with final as (
     from {{ ref('typeform_api_data') }}
     where
         organization_id is not null
-        and endpoint in ('dMKUxHlw', 'fiTacGjM', 'mgUwvsKu')
+        and endpoint in (
+            'dMKUxHlw',
+            'fiTacGjM',
+            'mgUwvsKu',
+            'dkXv5BrB',
+            'mChFUBrz'
+        )
 )
 
 select *
