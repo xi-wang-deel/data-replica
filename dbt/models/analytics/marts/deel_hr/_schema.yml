@@ -78,6 +78,7 @@ models:
   - name: deel_hr_mass_edit_usage
     description: |
       Owner: Guillermo Garcia, Deel HR Data Team
+      Slack Channel ID: C053J8H89K2
 
       Table used by Deel HR product team to understand Deel HR mass edit feature. This includes a row for each mass edit request.
 
