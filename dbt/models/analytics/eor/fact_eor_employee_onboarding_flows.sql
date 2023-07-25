@@ -12,7 +12,6 @@ select
     employee_manager_link,
 
 --Onboarding step
-    is_completed,
     onboarding_compliance_docs_status,
     onboarding_payroll_and_compliance_details_status,
     onboarding_work_eligibility_status,
@@ -175,7 +174,6 @@ select
         is_aged_or_expired,
         aged_or_expired_category,
         is_actionable_by_deel,
-        is_active_actionable_by_deel,
-        post_active_tasks
+        is_active_actionable_by_deel
 
 from {{ ref('base_eor_employee_onboarding_flows') }}

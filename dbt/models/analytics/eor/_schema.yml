@@ -1443,11 +1443,6 @@ models:
         tests:
           - not_null
 
-      - name: is_completed
-        description: "T/F - is the onboarding fully completed?"
-        tests:
-          - not_null
-
       - name: onboarding_compliance_docs_status
         description: "Current status of compliance_docs check."
 

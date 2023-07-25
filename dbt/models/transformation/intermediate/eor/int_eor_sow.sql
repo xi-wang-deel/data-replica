@@ -60,7 +60,7 @@ select
     -- Booleans
     sow.is_initial,
     sow.is_created_by_admin,
-    nullif(array_to_string(sow.amended_items_for_legal_review, ', '), '') is not null as is_legal_amendment,
+    nullif(sow.amended_items_for_legal_review, '') is not null as is_legal_amendment,
 
     -- Dates
     sow.start_date,

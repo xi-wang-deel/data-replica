@@ -79,9 +79,9 @@ with final as (
         employeesignedat as employee_signed_at,
 
         -- Variants
-        amendeditems as amended_items,
-        workschedule as work_schedule,
-        amendeditemsforlegalreview as amended_items_for_legal_review
+        amendeditems::string as amended_items,
+        workschedule::string as work_schedule,
+        amendeditemsforlegalreview::string as amended_items_for_legal_review
 
     from {{ source('deel_public', 'eorsow') }}
     where

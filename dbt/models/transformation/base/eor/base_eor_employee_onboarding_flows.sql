@@ -107,7 +107,6 @@ final as (
         end as employee_manager_link,
 
     --Onboarding step
-        eof.state_machine_instance['done'] as is_completed,
         eof.state_machine_instance['historyValue']['states']['Onboarding']['states']['ComplianceDocs']['current']::text as onboarding_compliance_docs_status,
         eof.state_machine_instance['historyValue']['states']['Onboarding']['states']['PayrollComplianceDetails']['current']::text as onboarding_payroll_and_compliance_details_status,
         eof.state_machine_instance['historyValue']['states']['Onboarding']['states']['WorkEligibility']['current']::text as onboarding_work_eligibility_status,
@@ -300,8 +299,7 @@ final as (
                 (active_compliance_docs_status = 'AwaitingReview'
                   or active_employment_info_update_status = 'AwaitingReview'
                   or active_payroll_info_update_status = 'AwaitingReview'
-                  or active_missing_onboarding_data_status = 'AwaitingReview'), true, false) as is_active_actionable_by_deel,
-            eof.state_machine_instance['historyValue']['current']['Active'] as post_active_tasks
+                  or active_missing_onboarding_data_status = 'AwaitingReview'), true, false) as is_active_actionable_by_deel
 
     from
         {{ ref('stg_deel_public__eor_employee_onboarding_flows') }} as eof
