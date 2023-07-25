@@ -13,21 +13,21 @@
 with final as (
     select
         -- IDs
-        me.mass_edit_request_id,
-        me.organization_id,
-        me.requester_profile_id,
+        mass_edit_request_id,
+        organization_id,
+        requester_profile_id,
 
         -- Strings
 
         -- Numerics
-        me.number_of_workers,
+        number_of_workers,
 
         -- Booleans
 
         -- Dates
 
         -- Timestamps
-        me.created_at
+        created_at
 
         -- Semi-structured data
 
