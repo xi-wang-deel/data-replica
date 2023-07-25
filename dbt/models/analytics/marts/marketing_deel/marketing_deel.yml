@@ -182,3 +182,58 @@ models:
         - name: created_at
           description: |
             {{ doc("int_salesforce_accounts_daily__account_onboarding_manager_id") }}
+
+
+
+
+    - name: salesforce_opportunity_line_items
+      description: |
+        Data Owner: Petter Premberg, Revenue & Growth
+      
+        Slack Channel ID: C05B2CB4THD
+        
+        Model for Salesforce line items, with information of estimated quantity and price set for each opportunity. Note
+        that these values are estimates set by Sales when the opportunity is created, and we currently have no way of 
+        confirming how many items were actually used, or at what price.
+
+      columns:
+        - name: opportunity_id
+          description: |
+            {{ doc("stg_salesforce_deel_opportunity_line_items__opportunity_id") }}
+
+        - name: line_item_id
+          description: |
+            {{ doc("stg_salesforce_deel_opportunity_line_items__line_item_id") }}
+
+        - name: product_code
+          description: |
+            {{ doc("stg_salesforce_deel_opportunity_line_items__product_code") }}
+
+        - name: line_item_name
+          description: |
+            {{ doc("stg_salesforce_deel_opportunity_line_items__line_item_name") }}
+
+        - name: line_item_quantity
+          description: |
+            {{ doc("stg_salesforce_deel_opportunity_line_items__line_item_quantity") }}
+
+        - name: line_item_unit_price
+          description: |
+            {{ doc("stg_salesforce_deel_opportunity_line_items__line_item_unit_price") }}
+
+        - name: line_item_list_price
+          description: |
+            {{ doc("stg_salesforce_deel_opportunity_line_items__line_item_list_price") }}
+
+        - name: line_item_country_name
+          description: |
+            {{ doc("stg_salesforce_deel_opportunity_line_items__line_item_country_name") }}
+
+        - name: line_item_created_at
+          description: |
+            {{ doc("stg_salesforce_deel_opportunity_line_items__line_item_created_at") }}
+
+        - name: line_item_last_modified_at
+          description: |
+            {{ doc("stg_salesforce_deel_opportunity_line_items__line_item_last_modified_at") }}
+    

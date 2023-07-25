@@ -37,14 +37,18 @@ models:
           description: | 
             {{ doc("stg_salesforce_deel_opportunity_line_items__line_item_unit_price") }}
 
+        - name: line_item_list_price
+          description: | 
+            {{ doc("stg_salesforce_deel_opportunity_line_items__line_item_list_price") }}
+
         - name: line_item_country_name
           description: | 
             {{ doc("stg_salesforce_deel_opportunity_line_items__line_item_country_name") }}
 
-        - name: created_at
+        - name: line_item_created_at
           description: | 
             {{ doc("stg_salesforce_deel_opportunity_line_items__line_item_created_at") }}
 
-        - name: last_modified_at
+        - name: line_item_last_modified_at
           description: | 
             {{ doc("stg_salesforce_deel_opportunity_line_items__line_item_last_modified_at") }}

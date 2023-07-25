@@ -32,6 +32,10 @@ Unique identifier for a touchpoint (the event of a prospect interacting with a m
 'heap' for website sessions, 'salesforce' for on-site conversions tracked in Salesforce
 {% enddocs %}
 
+{% docs deel_marketing_int_attribution_touchpoints__downloads %}
+Number of touchpoints that belong to a Download campaign ("Download" or "Guide" in the name, case insensitive), 
+meaning the user has downloaded some content
+{% enddocs %}
 
 
 {% docs deel_marketing_int_attribution_prospects__heap_id %}

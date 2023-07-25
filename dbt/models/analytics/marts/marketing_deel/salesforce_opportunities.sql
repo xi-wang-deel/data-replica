@@ -1,3 +1,5 @@
+-- salesforce_opportunities.sql
+
 {{ config(
     schema = "marketing",
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
@@ -5,4 +7,8 @@
     tags = ["salesforce"]
 ) }}
 
-select * from {{ ref('int_salesforce_opportunities') }}
+with final as (
+    select * from {{ ref('int_salesforce_opportunities') }}
+)
+
+select * from final

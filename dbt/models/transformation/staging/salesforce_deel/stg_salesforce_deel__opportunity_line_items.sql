@@ -15,6 +15,7 @@ with final as (
         name as line_item_name,
         quantity as line_item_quantity,
         unit_price as line_item_unit_price,
+        list_price as line_item_list_price,
         location_c as line_item_country_name,
         created_date as line_item_created_at,
         last_modified_date as line_item_last_modified_at
