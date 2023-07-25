@@ -277,6 +277,23 @@ explore:  deel_mobility_visa_immigration_assessments {
     relationship: one_to_many
     sql_on: ${deel_mobility_quotes.quote_id} = ${deel_mobility_quote_line_items.quote_id} ;;
   }
+
+  join: fact_invoices {
+    from: fact_invoices
+    view_label: "Invoices"
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${deel_mobility_quotes.invoice_id} = ${fact_invoices.invoice_id} ;;
+    fields: [fact_invoices.amount_usd, fact_invoices.sum_amount_usd]
+  }
+
+  join: dim_country {
+    from: dim_country
+    view_label: "Applicant Work Country"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${deel_mobility_visa_immigration_assessments.applicant_residence_country} = ${dim_country.alpha_2} ;;
+  }
 }
 
 explore: deel_mobility_support_requests {
