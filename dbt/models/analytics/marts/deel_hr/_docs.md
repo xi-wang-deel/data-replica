@@ -1,4 +1,4 @@
-# deel_hr__mass_edit_usage
+# deel_hr_mass_edit_usage
 
 {% docs deel_hr__mass_edit_usage__mass_edit_request_id %}
 Primary Key
