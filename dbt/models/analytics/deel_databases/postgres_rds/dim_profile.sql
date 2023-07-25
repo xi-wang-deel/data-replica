@@ -25,7 +25,8 @@ deduping_organization_profile as (
     select
         ops.profile_id,
         ops.organization_id,
-        bo.creator_profile_id
+        bo.creator_profile_id,
+        bo.deel_hr_enabled
     from
         {{ ref('stg_deel_public__organization_profiles') }} ops
         left join {{ ref('base_organization') }} bo
@@ -306,13 +307,13 @@ select distinct
         when fri.invitee_profile_id is not null then 'referral'
         when fl.email is not null then 'firstbase'
     end as user_source_type,
-    bp.is_hris_beta_flag,
     iff(ui.email is not null, true, false) as is_unsubscribed,
     (bc.profile_id is not null) as is_contractor_blocked,
     bc.profile_blocked_at,
     bp.archived_at,
     ebp.employee_has_contractor_profile,
-    dc.profile_id is not null as is_deel_community_user
+    dc.profile_id is not null as is_deel_community_user,
+    dop.deel_hr_enabled
 from
     {{ ref('stg_deel_public__profile') }} bp
     -- Clients
@@ -357,3 +358,4 @@ from
         on bc.profile_id = bp.profile_id
     left join deel_community as dc
         on dc.profile_id = bp.profile_id
+
