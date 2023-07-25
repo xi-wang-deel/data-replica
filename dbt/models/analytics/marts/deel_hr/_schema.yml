@@ -85,23 +85,23 @@ models:
     columns:
       - name: mass_edit_request_id
         description: |
-          {% docs deel_hr__mass_edit_usage__mass_edit_request_id %}
+          {{ doc("deel_hr_mass_edit_usage__mass_edit_request_id") }}
         tests:
           - unique
           - not_null
 
       - name: organization_id
         description: |
-          {% docs deel_hr__mass_edit_usage__organization_id %}
+          {{ doc("deel_hr_mass_edit_usage__organization_id") }}
 
       - name: requester_profile_id
         description: |
-          {% docs deel_hr__mass_edit_usage__requester_profile_id %}
+          {{ doc("deel_hr_mass_edit_usage__requester_profile_id") }}
 
       - name: number_of_workers
         description: |
-          {% docs deel_hr__mass_edit_usage__number_of_workers %}
+          {{ doc("deel_hr_mass_edit_usage__number_of_workers") }}
 
       - name: created_at
         description: |
-          {% docs deel_hr__mass_edit_usage__created_at %}
+          {{ doc("deel_hr_mass_edit_usage__created_at") }}
