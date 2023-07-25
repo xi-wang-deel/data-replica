@@ -73,3 +73,17 @@ models:
         tests:
           - unique
           - not_null
+
+
+  - name: deel_hr_mass_edit_usage
+    description: |
+      Owner: Guillermo Garcia, Deel HR Data Team
+
+      Table used by Deel HR product team to understand Deel HR mass edit feature. This includes a row for each mass edit request.
+
+    columns:
+      - name: mass_edit_request_id
+        description: "Unique identifier of each row"
+        tests:
+          - unique
+          - not_null
