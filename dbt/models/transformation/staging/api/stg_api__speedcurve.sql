@@ -17,11 +17,11 @@ with final as (
         total_blocking_time / 1000.0 as total_blocking_time_secs,
         speedindex / 1000.0 as speed_index_secs,
         cumulative_layout_shift as cumulative_layout_shift,
-        lighthouse_performance,
+        try_to_numeric(lighthouse_performance) as lighthouse_performance,
         cast(timestamp as timestamp) as created_at
     from {{ source('api', 'speedcurve') }}
     where cast(timestamp as timestamp) >= '2023-03-07'
 )
 
-select *
-from final
+select * from final
+
