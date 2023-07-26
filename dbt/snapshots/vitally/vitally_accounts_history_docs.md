@@ -26,6 +26,10 @@ Date of the first paid invoice, only considering type PAYMENT.
 Date of the most recently paid invoice, only considering type PAYMENT.
 {% enddocs %}
 
+{% docs vitally_accounts_history__org_age_in_months %}
+The age of the organization in months based on current_date and first_payment_date_including_deposits
+{% enddocs %}
+
 {% docs vitally_accounts_history__name %}
 Organization name in Deel platform.
 {% enddocs %}
@@ -445,3 +449,5 @@ Annual recurring revenue where the revenue stream has is_saas as false.
 
 {% docs vitally_accounts_history__updated_at %}
 {% enddocs %}
+
+

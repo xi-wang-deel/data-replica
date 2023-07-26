@@ -256,6 +256,7 @@ select
        po.created_date,
        po.first_payment_date,
        po.last_payment_date,
+       po.org_age_in_months,
        po.name,
        po.domain,
        po.billing_country_code,
