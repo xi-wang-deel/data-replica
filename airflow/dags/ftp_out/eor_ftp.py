@@ -173,11 +173,10 @@ eor_healthcare_sterling = PythonOperator(
     python_callable=load_provider_ftp,
     op_kwargs={"provider": "Sterling"},
 )
-"""
+
 eor_healthcare_ben = PythonOperator(
     task_id="sftp_ben",
     dag=dag,
     python_callable=load_provider_ftp,
     op_kwargs={"provider": "Ben"},
 )
-"""

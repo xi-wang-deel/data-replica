@@ -132,7 +132,7 @@ view: dim_healthcare_ben_out {
     type: zipcode
     sql: ${TABLE}."ZIP" ;;
   }
-  dimension: insurance_plans {
+  dimension: plan_type {
     type: string
     sql:
       case
