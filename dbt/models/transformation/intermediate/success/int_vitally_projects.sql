@@ -29,6 +29,7 @@ final as (
     select
         p.project_id,
         p.organization_id,
+        p.entity_id,
         p.owner_id,
         p.project_category_id,
         p.project_status_id,
@@ -45,8 +46,12 @@ final as (
         -- Numerics
         p.duration_in_days,
         p.employees_onboarded,
+        datediff(day, p.created_at, p.actual_go_live_date) as days_to_go_live,
+        datediff(day, p.created_at, p.actual_completion_date) as days_to_onboard,
+        datediff(month, p.planned_go_live_date, current_date) as months_since_pgl,
 
         -- Booleans
+        p.is_project_completed,
         p.is_project_planned,
         p.is_project_go_live,
         p.is_project_go_live_by_pgl,
@@ -62,7 +67,6 @@ final as (
         p.actual_go_live_date,
 
         -- Timestamps
-        p.archived_at,
         p.created_at
     from
         projects as p
