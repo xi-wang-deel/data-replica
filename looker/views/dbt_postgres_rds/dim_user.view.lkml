@@ -176,6 +176,14 @@ view: dim_user {
     drill_fields: []
   }
 
+  dimension: user_contract_classifier {
+    type: string
+    label: "User Contract Classifier Contractor/EOR"
+    description: "This metric shows the active/inactive contractors with active/inactive EOR contracts at the same time"
+    sql: ${TABLE}."USER_CONTRACT_CLASSIFIER" ;;
+  }
+
+
   ##### MEASURES #####
 
   measure: count {
