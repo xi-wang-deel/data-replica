@@ -547,6 +547,11 @@ view: fact_contracts {
     sql: ${TABLE}."CURRENT_TAGS"::text ;;
   }
 
+  dimension: national_register_number {
+    type: string
+    sql: ${TABLE}."NATIONAL_REGISTER_NUMBER";;
+  }
+
   dimension: has_start_date_on_creation {
     type: yesno
     sql: ${TABLE}."HAS_START_DATE_ON_CREATION" ;;
