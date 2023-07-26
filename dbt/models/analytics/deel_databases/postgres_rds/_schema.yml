@@ -1078,7 +1078,7 @@ models:
         description: "Date of the last paid invoice per organization (only consider type PAYMENT)"
 
       - name: org_age_in_months
-        description: "The age of the organization in months"
+        description: "The age of the organization in months based on current_date and first_payment_date_including_deposits"
 
       - name: is_fake_org
         description: "True/False - organizations with revenue generated only in one month, lower than $10, from domains listed by Shuo "
