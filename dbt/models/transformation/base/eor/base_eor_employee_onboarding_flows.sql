@@ -107,6 +107,7 @@ final as (
         end as employee_manager_link,
 
     --Onboarding step
+        eof.state_machine_instance['done']::boolean as is_completed,
         eof.state_machine_instance['historyValue']['states']['Onboarding']['states']['ComplianceDocs']['current']::text as onboarding_compliance_docs_status,
         eof.state_machine_instance['historyValue']['states']['Onboarding']['states']['PayrollComplianceDetails']['current']::text as onboarding_payroll_and_compliance_details_status,
         eof.state_machine_instance['historyValue']['states']['Onboarding']['states']['WorkEligibility']['current']::text as onboarding_work_eligibility_status,

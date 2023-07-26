@@ -12,6 +12,7 @@ select
     employee_manager_link,
 
 --Onboarding step
+    is_completed,
     onboarding_compliance_docs_status,
     onboarding_payroll_and_compliance_details_status,
     onboarding_work_eligibility_status,
