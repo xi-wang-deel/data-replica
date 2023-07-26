@@ -21,6 +21,18 @@ with repayments as (
     group by 1
 ),
 
+withdrawals as (
+    select
+        advance_id,
+        created_at
+    from {{ ref('fact_transactions') }}
+    where true
+        and transaction_type = 'pay_in'
+        and advance_id is not null
+    qualify row_number() over (partition by advance_id order by created_at asc) = 1
+
+),
+
 advance_timestamps as (
     select
         advance_id,
@@ -41,6 +53,7 @@ final as (
         adv.updated_at,
         adv.agreed_at,
         adv.approved_at,
+        w.created_at as withdrawn_at,
         adv.settled_at,
         adv.declined_at,
         adv.status,
@@ -66,7 +79,10 @@ final as (
         case
             when adv.status not in ('declined', 'new') then datediff('day', to_date(adv.due_date), to_date(settled_or_current_date)) <= {{ grace_period_in_days }}
         end as is_within_grace_period,
+        iff(adv.approved_at is not null and adv.status not in ('declined', 'new'), row_number() over(partition by adv.profile_id order by adv.approved_at asc), null) as approved_advance_index,
+        (approved_advance_index = 1) as is_new_advance_user,
         case when adv.status = 'paid' then datediff('day', adv.due_date, adv.settled_at) end as days_to_repay_against_due_date,
+        case when adv.status = 'paid' then datediff('day', withdrawn_at, adv.settled_at) end as days_to_repay_against_withdrawn_date,
         adv.due_date,
         adv.advance_amount,
         adv.discount_amount,
@@ -88,13 +104,22 @@ final as (
         end as created_date_category, --Column for back-office cleanliness dashboard
         adv.limit_amount,
         adv.limit_version,
-        adv.tos_version
+        adv.tos_version,
+        iff(adv.approved_at is not null and adv.status != 'declined',
+            case when adv.status in ('paid', 'lost') then adv.status
+                 when adv.status = 'active' then 'in progress'
+                 when datediff('day', adv.due_date, settled_or_current_date) <= 30 then 'overdue'
+                 when datediff('day', adv.due_date, settled_or_current_date) > 30 then 'probably lost'
+                end,
+        'not approved/declined') as custom_status
     from
         {{ ref('stg_deel_public__advances') }} adv
         left join repayments rep
             on rep.advance_id = adv.advance_id
         left join advance_timestamps as at
             on at.advance_id = adv.advance_id
+        left join withdrawals w
+            on adv.advance_id = w.advance_id
 )
 
 select *

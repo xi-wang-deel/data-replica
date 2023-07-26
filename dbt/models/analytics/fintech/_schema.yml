@@ -205,6 +205,18 @@ models:
       - name: created_date_category
         description: "'30+' if more than 30 days ago else created_at"
 
+      - name: approved_advance_index
+        description: "Index of approved advances or advances with status not equal to declined/new over contractor_id ordered by approved_at ascending"
+
+      - name: is_new_advance_user
+        description: "True for the first approved advance for contractor_id"
+
+      - name: custom_status
+        description: "Custom status for the advances dashboard requested in dr-9097"
+
+      - name: days_to_repay_against_withdrawn_date
+        description: "Days until the advance gets fully repaid after withdrawn date"
+
 
   - name: fact_cards
     description: |

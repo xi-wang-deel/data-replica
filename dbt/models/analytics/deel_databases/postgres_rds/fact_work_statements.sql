@@ -53,6 +53,7 @@ select
     invite_sent_at,
     contractor_signed_at,
     effective_date,
+    next_or_current_effective_date,
     completion_date,
     signed_at,
     created_at,

@@ -1784,3 +1784,11 @@ models:
       - name: delivered_at
         description: |
           {{ doc("deel_public_hofy_equipment__collection_delivered_at") }}
+
+  - name: fact_work_statements
+    description: |
+      Final model for storing work statements.
+
+    columns:
+      - name: next_or_current_effective_date
+        description: "Payment cycle can be changed in the contract, so this field shows till what date payment cycle is valid"
