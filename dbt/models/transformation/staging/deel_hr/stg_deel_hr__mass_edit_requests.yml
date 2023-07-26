@@ -1,0 +1,31 @@
+version: 2
+
+models:
+
+  - name: stg_deel_hr__mass_edit_requests
+    description: |
+      Data Owner: Guillermo Garcia, Deel HR Data Team
+      
+      DEV Owner: Gadi Maizler
+      This model is for staging our deel_public.mass_edit_requests data source in PostgreSQL.
+
+    columns:
+      - name: mass_edit_request_id
+        description: |
+          {{ doc("deel_hr__mass_edit_requests__mass_edit_request_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("deel_hr__mass_edit_requests__organization_id") }}
+      - name: requester_profile_id
+        description: |
+          {{ doc("deel_hr__mass_edit_requests__requester_profile_id") }}
+      - name: number_of_workers
+        description: |
+          {{ doc("deel_hr__mass_edit_requests__number_of_workers") }}
+      - name: created_at
+        description: |
+          {{ doc("deel_hr__mass_edit_requests__created_at") }}
