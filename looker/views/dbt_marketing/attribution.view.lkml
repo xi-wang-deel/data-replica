@@ -44,12 +44,12 @@ view: attribution {
 
   dimension: utm_medium_paid_nonpaid_group {
     group_label: "UTM Parameters"
-    description: "Paid mediums are display, native-ads, paid-company-listing, paid-content-syndication, paid-listicle, paid-search, paid-social and paid-video."
+    description: "Paid mediums are article, display, native-ads, paid-company-listing, paid-content-syndication, paid-listicle, paid-search, paid-social and paid-video, sponsored-newsletter."
     type: string
     sql:case --new mediums
         when ${TABLE}."UTM_MEDIUM" in ('contributed-content', 'email-sequence', 'email', 'intent-data', 'podcast', 'webinar', 'tradeshow', 'tradeshow-sponsorship', 'tradeshow-attendance-only', 'event', 'hosted-deel-event', 'partner', 'in-app', 'self-signup') then 'nonpaid'
         when ${TABLE}."UTM_MEDIUM" in ('free-company-profile', 'organic-social', 'pdf') then 'organic'
-        when ${TABLE}."UTM_MEDIUM" in ('display', 'native-ads', 'paid-company-listing', 'paid-content-syndication', 'paid-listicle', 'paid-search', 'paid-social', 'paid-video', 'sponsored-newsletter', 'article') then 'paid'
+        when ${TABLE}."UTM_MEDIUM" in ('article', 'display', 'native-ads', 'paid-company-listing', 'paid-content-syndication', 'paid-listicle', 'paid-search', 'paid-social', 'paid-video', 'sponsored-newsletter') then 'paid'
         --old mediums. They will be supported until 1st of August.
         when ${TABLE}."UTM_MEDIUM" in ('nonpaid', 'referral', 'email sequence', 'email-blast', 'copy_mail', 'survey') then 'nonpaid'
         when ${TABLE}."UTM_MEDIUM" in ('direct', 'organic', 'social', 'content', 'banner') then 'organic'
@@ -66,9 +66,11 @@ view: attribution {
         when ${TABLE}."UTM_MEDIUM" = 'free-company-profile' and ${TABLE}."UTM_SOURCE" = 'g2' then 'free-company-profile / g2'
         when ${TABLE}."UTM_MEDIUM" = 'free-company-profile' and ${TABLE}."UTM_SOURCE" = 'trustpilot' then 'free-company-profile / trustpilot'
         when ${TABLE}."UTM_MEDIUM" = 'free-company-profile' and ${TABLE}."UTM_SOURCE" = 'globalpayrollassociation' then 'free-company-profile / globalpayrollassociation'
+        when ${TABLE}."UTM_MEDIUM" = 'free-company-profile' and ${TABLE}."UTM_SOURCE" = 'producthunt' then 'free-company-profile / producthunt'
         when ${TABLE}."UTM_MEDIUM" = 'contributed-content' and ${TABLE}."UTM_SOURCE" = 'hubspot.com' then 'contributed-content / hubspot.com'
         when ${TABLE}."UTM_MEDIUM" = 'display' and ${TABLE}."UTM_SOURCE" = 'google' then 'display / google'
         when ${TABLE}."UTM_MEDIUM" = 'display' and ${TABLE}."UTM_SOURCE" = 'thetradedesk' then 'display / thetradedesk'
+        when ${TABLE}."UTM_MEDIUM" = 'display' and ${TABLE}."UTM_SOURCE" = 'yahoo-jp' then 'display / yahoo-jp'
         when ${TABLE}."UTM_MEDIUM" = 'email-sequence' and ${TABLE}."UTM_SOURCE" = 'outreach' then 'email-sequence / outreach'
         when ${TABLE}."UTM_MEDIUM" = 'email' and ${TABLE}."UTM_SOURCE" = 'hs_automation' then 'email / hs_automation'
         when ${TABLE}."UTM_MEDIUM" = 'email' and ${TABLE}."UTM_SOURCE" = 'hs_email' then 'email / hs_email'
@@ -86,6 +88,7 @@ view: attribution {
         when ${TABLE}."UTM_MEDIUM" = 'organic-social' and ${TABLE}."UTM_SOURCE" = 'twitter' then 'organic-social / twitter'
         when ${TABLE}."UTM_MEDIUM" = 'organic-social' and ${TABLE}."UTM_SOURCE" = 'youtube' then 'organic-social / youtube'
         when ${TABLE}."UTM_MEDIUM" = 'organic-social' and ${TABLE}."UTM_SOURCE" = 'quora' then 'organic-social / quora'
+        when ${TABLE}."UTM_MEDIUM" = 'organic-social' and ${TABLE}."UTM_SOURCE" = 'threads' then 'organic-social / threads'
         when ${TABLE}."UTM_MEDIUM" = 'paid-company-listing' and ${TABLE}."UTM_SOURCE" = 'capterra' then 'paid-company-listing / capterra'
         when ${TABLE}."UTM_MEDIUM" = 'paid-company-listing' and ${TABLE}."UTM_SOURCE" = 'g2' then 'paid-company-listing / g2'
         when ${TABLE}."UTM_MEDIUM" = 'paid-company-listing' and ${TABLE}."UTM_SOURCE" = 'sourceforge' then 'paid-company-listing / sourceforge'
@@ -108,7 +111,6 @@ view: attribution {
         when ${TABLE}."UTM_MEDIUM" = 'paid-social' and ${TABLE}."UTM_SOURCE" = 'reddit' then 'paid-social / reddit'
         when ${TABLE}."UTM_MEDIUM" = 'paid-social' and ${TABLE}."UTM_SOURCE" = 'tiktok' then 'paid-social / tiktok'
         when ${TABLE}."UTM_MEDIUM" = 'paid-social' and ${TABLE}."UTM_SOURCE" = 'twitter' then 'paid-social / twitter'
-        when ${TABLE}."UTM_MEDIUM" = 'paid-social' and ${TABLE}."UTM_SOURCE" = 'youtube' then 'paid-social / youtube'
         when ${TABLE}."UTM_MEDIUM" = 'paid-video' and ${TABLE}."UTM_SOURCE" = 'youtube' then 'paid-video / youtube'
         when ${TABLE}."UTM_MEDIUM" = 'pdf' and ${TABLE}."UTM_SOURCE" = 'gated_assets' then 'pdf / gated_assets'
         when ${TABLE}."UTM_MEDIUM" = 'pdf' and ${TABLE}."UTM_SOURCE" = 'external_invoice' then 'pdf / external_invoice'
@@ -132,6 +134,7 @@ view: attribution {
         when ${TABLE}."UTM_MEDIUM" = 'sponsored-newsletter' and ${TABLE}."UTM_SOURCE" = 'enterprisewebpro' then 'sponsored-newsletter / enterprisewebpro'
         when ${TABLE}."UTM_MEDIUM" = 'sponsored-newsletter' and ${TABLE}."UTM_SOURCE" = 'ere' then 'sponsored-newsletter / ere'
         when ${TABLE}."UTM_MEDIUM" = 'sponsored-newsletter' and ${TABLE}."UTM_SOURCE" = 'eemagazine' then 'sponsored-newsletter / eemagazine'
+        when ${TABLE}."UTM_MEDIUM" = 'sponsored-newsletter' and ${TABLE}."UTM_SOURCE" = 'dch' then 'sponsored-newsletter / dch'
         when ${TABLE}."UTM_MEDIUM" = 'webinar' and ${TABLE}."UTM_SOURCE" = 'webinar' then 'webinar / webinar'
         when ${TABLE}."UTM_MEDIUM" = 'tradeshow' and ${TABLE}."UTM_SOURCE" = 'tradeshow' then 'tradeshow / tradeshow'
         when ${TABLE}."UTM_MEDIUM" = 'tradeshow-sponsorship' and ${TABLE}."UTM_SOURCE" = 'tradeshow-sponsorship' then 'tradeshow-sponsorship / tradeshow-sponsorship'
@@ -683,6 +686,14 @@ view: attribution {
   measure: count {
     type: count
     drill_fields: []
+  }
+
+  measure: num_dowloads {
+    label: "# Downloads"
+    description: "Count of Gated Asset Downloads"
+    group_label: "Prospect Conversions"
+    type: sum
+    sql: ${TABLE}."DOWNLOADS" ;;
   }
 
   measure: num_prospects {

@@ -165,6 +165,23 @@ view: paid_marketing_performance {
     filters: [mtd_flag: "yes"]
   }
 
+  measure: downloads {
+    label: "# Downloads"
+    description: "Sum of Downloads"
+    group_label: "Attribution Metrics"
+    type: sum
+    sql: ${TABLE}."NUM_DOWNLOADS" ;;
+  }
+
+  measure: downloads_mtd {
+    label: "# Downloads MtD"
+    description: "Sum of Downloads - Month to Date"
+    group_label: "Attribution Metrics"
+    type: sum
+    sql: ${TABLE}."NUM_DOWNLOADS" ;;
+    filters: [mtd_flag: "yes"]
+  }
+
   measure: num_prospects {
     label: "# Prospect"
     description: "Count of Prospect created"

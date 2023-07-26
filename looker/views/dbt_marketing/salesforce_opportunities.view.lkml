@@ -135,7 +135,7 @@ view: salesforce_opportunities {
 
   dimension: eor_quantity {
     group_label: "Opportunity Products"
-    label: "# of EOR Products"
+    label: "# EOR Products"
     description: "Count of EOR products related to opportunity"
     type: number
     sql: ${TABLE}."EOR_QUANTITY" ;;
