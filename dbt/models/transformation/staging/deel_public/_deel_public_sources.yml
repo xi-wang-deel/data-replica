@@ -170,3 +170,4 @@ sources:
       - name: worker_document_acknowledgements
       - name: worker_document_views
       - name: timeoffs
+      - name: document_templates
