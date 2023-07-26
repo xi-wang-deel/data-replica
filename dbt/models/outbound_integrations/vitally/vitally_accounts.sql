@@ -19,6 +19,7 @@ select
     created_date,
     first_payment_date,
     last_payment_date,
+    org_age_in_months,
     name,
     domain,
     billing_country_code,
