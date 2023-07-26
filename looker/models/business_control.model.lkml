@@ -51,7 +51,9 @@ explore: eor_monthly_checks {
   sql_always_where: ${contract_id} is not null ;;
 }
 
-explore: contractor_withdrawals_fintech_margin {}
+explore: contractor_withdrawals_fintech_margin {
+  hidden: yes
+}
 
 explore: fintech_invoice_monthly_checks {
   sql_always_where: ${analysed_month_month} is not null ;;

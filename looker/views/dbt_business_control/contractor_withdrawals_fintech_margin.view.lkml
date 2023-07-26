@@ -498,12 +498,6 @@ view: contractor_withdrawals_fintech_margin {
     sql: ${payment_platform_conversion_live_rate};;
   }
 
-  measure: sum_fintech_cost_usd {
-    type: sum
-    value_format_name: decimal_2
-    sql: ${fintech_cost_usd};;
-  }
-
   measure: ratio_provider_live_rate__payment_plataform_conversion_live_rate {
     type: number
     group_label: "Impact diff"
@@ -515,9 +509,9 @@ view: contractor_withdrawals_fintech_margin {
   measure: ratio_impact_diff_rate_plataform_plus_provider_fx_fee_diff_live_rate__total_cost_usd {
     type: number
     group_label: "Impact diff"
-    description: "${impact_diff_rate_plataform_plus_provider_fx_fee_diff_live_rate} / ${fintech_cost_usd}"
+    description: "${impact_diff_rate_plataform_plus_provider_fx_fee_diff_live_rate} / ${total_fintech_cost_usd}"
     value_format_name: percent_2
-    sql: DIV0(${sum_impact_diff_rate_plataform_plus_provider_fx_fee_diff_live_rate}, ${sum_fintech_cost_usd}) ;;
+    sql: DIV0(${sum_impact_diff_rate_plataform_plus_provider_fx_fee_diff_live_rate}, ${total_fintech_cost_usd}) ;;
   }
 #}
 

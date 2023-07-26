@@ -12,6 +12,7 @@ include: "../views/dbt_finance/*.view.lkml"
 
 explore: fintech__margin_payin {
   from: fintech__margin_payin
+  hidden: yes
   description: "A table that summarizes our Pay-in movements and help capture both Fintech revenue and costs from these transactions"
 }
 
