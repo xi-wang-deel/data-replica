@@ -76,6 +76,11 @@ view: salesforce_opportunities {
     sql: ${TABLE}."ORGANIZATION_ID" ;;
   }
 
+  dimension: forecasting_category {
+    type: string
+    sql: ${TABLE}."FORECASTING_CATEGORY" ;;
+  }
+
   dimension: opportunity_id {
     group_label: "IDs"
     type: string
@@ -732,5 +737,52 @@ view: salesforce_opportunities {
   #  type: date
   #}
 
+  set: opportunities_dimensions {
+    fields: [
+      opportunity_close_raw,
+      opportunity_close_date,
+      opportunity_close_week,
+      opportunity_close_month,
+      opportunity_close_quarter,
+      opportunity_close_year,
+      opportunity_created_raw,
+      opportunity_created_time,
+      opportunity_created_date,
+      opportunity_created_week,
+      opportunity_created_month,
+      opportunity_created_quarter,
+      opportunity_created_year,
+      first_demo_date,
+      first_demo_week,
+      first_demo_month,
+      first_demo_quarter,
+      first_demo_year,
+      sales_qualified_date,
+      sales_qualified_day_of_month,
+      sales_qualified_week,
+      sales_qualified_month,
+      sales_qualified_quarter,
+      sales_qualified_year,
+      account_id,
+      is_won,
+      organization_id,
+      opportunity_id,
+      opportunity_name,
+      opportunity_type,
+      opportunity_lead_source,
+      lost_reason,
+      is_created_from_prospect,
+      lost_sub_reason,
+      account_billing_country_name,
+      product_code_list,
+      is_multiple_product,
+      opportunity_owner_id,
+      stage_name,
+      d_opportunity_created_date,
+      d_opportunity_close_date,
+      period_component,
+      forecasting_category
+      ]
+  }
 
 }

@@ -145,6 +145,16 @@ explore: salesforce_prospects {
   }
 }
 
+explore: salesforce_opportunity_line_items {
+  join: salesforce_opportunities {
+  relationship: many_to_one
+  sql_on: ${salesforce_opportunity_line_items.opportunity_id} = ${salesforce_opportunities.opportunity_id} ;;
+  fields: [
+      salesforce_opportunities.opportunities_dimensions*
+    ]
+  }
+}
+
 explore: gtm_funnel_action_date {
   join: dim_client_country {
     type: left_outer
