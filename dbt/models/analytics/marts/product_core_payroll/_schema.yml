@@ -3,7 +3,9 @@ version: 2
 models:
   - name: data_changes_management_logs
     description: |
-      Data Owner: Yujun Liu
+      Data Owner: Joao Ducatti, Payroll Data
+      
+      Slack Channel ID: C05BGTUMZ9Q
 
       DEV Owner: Core Payroll
 
@@ -55,7 +57,9 @@ models:
 
   - name: employee_tax_documents
     description: |
-      Data Owner: Yujun Liu
+      Data Owner: Joao Ducatti, Payroll Data
+      
+      Slack Channel ID: C05BGTUMZ9Q
 
       DEV Owner: Core Payroll
 
@@ -65,6 +69,40 @@ models:
       - name: employee_tax_document_id
         description: |
           {{ doc("deel_public__employee_tax_documents__employee_tax_document_id") }}
+        tests:
+          - unique
+          - not_null
+
+  - name: gross_to_net_payroll_report_items
+    description: |
+      Data Owner: Joao Ducatti, Payroll Data
+      
+      Slack Channel ID: C05BGTUMZ9Q
+
+      DEV Owner: Core Payroll
+
+      This model is for surfacing the Gross to Net Payroll Report Items in the Analytics database.
+
+    columns:
+      - name: g2n_report_item_id
+        description: 'Unique key for each row'
+        tests:
+          - unique
+          - not_null
+
+  - name: gross_to_net_payroll_reports
+    description: |
+      Data Owner: Joao Ducatti, Payroll Data
+      
+      Slack Channel ID: C05BGTUMZ9Q
+
+      DEV Owner: Core Payroll
+
+      This model is for surfacing the Gross to Net Payroll Report data in the Analytics database.
+
+    columns:
+      - name: g2n_report_id
+        description: 'Unique key for each row'
         tests:
           - unique
           - not_null

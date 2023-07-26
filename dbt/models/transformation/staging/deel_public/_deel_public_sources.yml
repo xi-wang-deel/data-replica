@@ -44,6 +44,8 @@ sources:
       - name: employeebankinfo
       - name: equities
       - name: guarantees
+      - name: g2n_report
+      - name: g2n_report_items
       - name: health_plan_groups
       - name: health_plans
       - name: health_providers
