@@ -24,7 +24,12 @@ with final as (
         billing_country as account_billing_country_name,
         partner_type_c_c as partner_type,
         partner_priority_c as partner_priority,
-        team_size_segment_c as account_company_size, -- I think this is what it actually is?  "team" seems weird on account level
+        team_size_segment_c as account_company_size,
+        case
+            when team_size_segment_c in ('1-50', '51-200') then 'SMB'
+            when team_size_segment_c = '201-2000' then 'MM'
+            when team_size_segment_c = '2000+' then 'ENT'
+        end as account_company_size_segment,
         industry as account_industry,
 
         -- Numerics
@@ -38,6 +43,7 @@ with final as (
 
     from {{ source('salesforce', 'account') }}
     where not is_deleted
+        and not _fivetran_deleted
 )
 
 select * from final

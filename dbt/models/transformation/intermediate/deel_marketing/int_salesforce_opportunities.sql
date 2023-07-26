@@ -51,6 +51,7 @@ select
     opportunities.stage_name,
     opportunities.lost_reason,
     opportunities.lost_sub_reason,
+    opportunities.loss_detail,
     opportunities.opportunity_lead_source,
     opportunities.forecasting_category,
     opportunity_line_items.product_code_list,

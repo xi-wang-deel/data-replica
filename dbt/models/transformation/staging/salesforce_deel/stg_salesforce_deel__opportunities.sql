@@ -23,6 +23,7 @@ with final as (
         stage_name,
         loss_reason_c as lost_reason,
         sub_loss_reason_c as lost_sub_reason,
+        loss_detail_c as loss_detail,
         lead_source as opportunity_lead_source,
         potential_to_close_c as forecasting_category,
 
@@ -42,7 +43,9 @@ with final as (
     from -- raw.salesforce.opportunity
         {{ source('salesforce', 'opportunity') }}
 
-    where is_deleted = false
+    where not is_deleted
+        and not _fivetran_deleted
 )
 
-select * from final
+select *
+from final

@@ -15,6 +15,7 @@ with final as (
         current_date as partition_date
     from {{ source('salesforce', 'account') }}
     where not is_deleted
+        and not _fivetran_deleted
         and current_date > (select max(partition_date) from {{ this }})
 )
 
