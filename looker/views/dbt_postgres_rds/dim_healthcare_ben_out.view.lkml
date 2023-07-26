@@ -134,7 +134,13 @@ view: dim_healthcare_ben_out {
   }
   dimension: insurance_plans {
     type: string
-    sql: concat(ifnull(${life_insurance},''), ', ', ifnull(${health_insurance},'')) ;;
+    sql:
+      case
+        when ${life_insurance} is not null and ${health_insurance} is not null then concat(ifnull(${life_insurance},''), ' ; ', ifnull(${health_insurance},''))
+        when ${life_insurance} is null and ${health_insurance} is not null then ${health_insurance}
+        when ${life_insurance} is not null and ${health_insurance} is null then ${life_insurance}
+        else null
+      end;;
   }
   measure: count {
     type: count
