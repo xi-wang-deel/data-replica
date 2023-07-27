@@ -18,6 +18,7 @@ include: "../views/dbt_admin/*.view.lkml"
 include: "../views/dbt_deel_extra/*.view.lkml"
 include: "../views/dbt_deel_shield/*.view.lkml"
 include: "../views/dbt_contracts/*.view.lkml"
+include: "../views/dbt_deel_framework/*.view.lkml"
 #include: "../views/dbt_zendesk/*.view.lkml"
 
 ################
@@ -941,7 +942,7 @@ explore: nda_activity {
 }
 
 explore: contractor_file_requirements_and_uploads {
-  label: "Doc Repo"
+  label: "Doc Requests"
   view_label: "Worker Document Requirements"
   join: dim_organization {
     view_label: "Organizations"
@@ -1205,6 +1206,16 @@ explore: client_balance_transactions {
     type: left_outer
     relationship: many_to_one
     sql_on: ${fact_invoices.team_id} = ${team.team_id} ;;
+  }
+}
+
+explore: document_templates {
+  view_label: "Doc Templates"
+  join: dim_organization {
+    view_label: "Organizations"
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${document_templates.organization_id} = ${dim_organization.organization_id} ;;
   }
 }
 
