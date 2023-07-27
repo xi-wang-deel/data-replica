@@ -1,7 +1,9 @@
 -- stg_salesforce_deel__opportunities_daily.sql
 
 {{ config(
-    materialized = 'table',
+    materialized = 'incremental',
+    full_refresh = false,
+    on_schema_change='append_new_columns',
     schema = 'salesforce_deel',
     tags = ['salesforce']
   )
@@ -14,7 +16,7 @@ with final as (
     from {{ source('salesforce', 'opportunity') }}
     where not is_deleted
         and not _fivetran_deleted
---         and current_date > (select max(partition_date) from {{ this }})
+        and current_date > (select max(partition_date) from {{ this }})
 )
 
 select *
