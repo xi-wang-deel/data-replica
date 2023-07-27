@@ -382,6 +382,11 @@ select
     t.custom_timezone,
     t.was_manager_involved,
     t.custom_why_sla_missed,
+    t.custom_how_easy_difficult_was_this_to_handle,
+    t.custom_how_difficult_was_this_to_resolve,
+    t.custom_is_there_a_relevant_open_deel_article,
+    t.custom_was_screen_sharing_used,
+
 
     substring(t.description, position('Amount: **', t.description) + 10, position('USD', t.description) + -11) as advance_amount,
     substring(t.description, position('Contract ID', t.description) + 15, 7) as quote_contract_id,

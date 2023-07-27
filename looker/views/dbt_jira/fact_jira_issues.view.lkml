@@ -146,6 +146,12 @@ dimension_group: sla_start_timer{
     description: "Categorical field which indicates the type of fincrime review requested on a ticket"
   }
 
+    dimension: fincrime_type_of_fraud_incident {
+    type: string
+    sql: ${TABLE}."FINCRIME_TYPE_OF_FRAUD_INCIDENT"  ;;
+    description: "Categorical field which indicates the type of fincrime fraud incident on a ticket"
+  }
+
   dimension: team_name {
       type: string
       sql: ${TABLE}."PROJECT_NAME" ;;

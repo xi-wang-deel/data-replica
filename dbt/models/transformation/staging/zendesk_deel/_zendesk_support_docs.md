@@ -1419,3 +1419,19 @@ HRX Form to flag if Manager was Involved
 {% docs zendesk_support_deel_tickets__custom_why_sla_missed_ %} 
 Indicate reason why sla was missed
 {% enddocs %}
+
+{% docs zendesk_support_deel_tickets__custom_how_easy_difficult_was_this_to_handle_ %} 
+Indicate agent input of ticket difficulty
+{% enddocs %}
+
+{% docs zendesk_support_deel_tickets__custom_how_difficult_was_this_to_resolve_ %} 
+Agent input of why the ticket is considered difficult
+{% enddocs %}
+
+{% docs zendesk_support_deel_tickets__custom_is_there_a_relevant_open_deel_article_ %} 
+Agent input if there is any OpenDeel article related to the request 
+{% enddocs %}
+
+{% docs zendesk_support_deel_tickets__custom_was_screen_sharing_used_ %} 
+Agent input if screenshare was used with customer 
+{% enddocs %}

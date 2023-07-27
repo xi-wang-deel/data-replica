@@ -282,3 +282,19 @@ models:
       - name: custom_why_sla_missed_
         description: |
           {{ doc("zendesk_support_deel_tickets__custom_why_sla_missed_") }}
+
+      - name: custom_how_easy_difficult_was_this_to_handle_
+        description: |
+          {{ doc("zendesk_support_deel_tickets__custom_how_easy_difficult_was_this_to_handle_") }}
+
+      - name: custom_how_difficult_was_this_to_resolve_
+        description: |
+          {{ doc("zendesk_support_deel_tickets__custom_how_difficult_was_this_to_resolve_") }}
+
+      - name: custom_is_there_a_relevant_open_deel_article_
+        description: |
+          {{ doc("zendesk_support_deel_tickets__custom_is_there_a_relevant_open_deel_article_") }}
+
+      - name: custom_was_screen_sharing_used_
+        description: |
+          {{ doc("zendesk_support_deel_tickets__custom_was_screen_sharing_used_") }}

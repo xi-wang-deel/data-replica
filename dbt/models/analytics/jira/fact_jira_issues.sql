@@ -413,7 +413,8 @@ select
     li.count_linked_hoesd_issues,
     li.has_linked_hoesd_issues,
     ji.is_this_for_eor_or_gp,
-    ji.fincrime_type_of_review_requested
+    ji.fincrime_type_of_review_requested,
+    ji.fincrime_type_of_fraud_incident
 
 from {{ ref('int_jira_issues') }} ji
     left join escalated_info ei

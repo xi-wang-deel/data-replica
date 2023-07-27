@@ -619,6 +619,26 @@ view: tickets{
     sql: ${TABLE}.custom_internal_help_reason ;;
   }
 
+    dimension: custom_how_easy_difficult_was_this_to_handle {
+    type: string
+    sql: ${TABLE}.custom_how_easy_difficult_was_this_to_handle ;;
+  }
+
+    dimension: custom_how_difficult_was_this_to_resolve {
+    type: string
+    sql: ${TABLE}.custom_how_difficult_was_this_to_resolve ;;
+  }
+
+    dimension: custom_is_there_a_relevant_open_deel_article {
+    type: string
+    sql: ${TABLE}.custom_is_there_a_relevant_open_deel_article ;;
+  }
+
+    dimension: custom_was_screen_sharing_used {
+    type: string
+    sql: ${TABLE}.custom_was_screen_sharing_used ;;
+  }
+
   dimension: domain_product_team {
     type: string
     group_label: "CX dimensions"

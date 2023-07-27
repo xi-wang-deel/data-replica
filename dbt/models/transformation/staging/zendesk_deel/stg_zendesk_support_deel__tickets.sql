@@ -69,6 +69,10 @@ with final as (
         tic.custom_domain,
         tic.custom_internal_help_reason,
         tic.custom_why_sla_missed_ as custom_why_sla_missed,
+        tic.custom_how_easy_difficult_was_this_to_handle_ as custom_how_easy_difficult_was_this_to_handle,
+        tic.custom_how_difficult_was_this_to_resolve_ as custom_how_difficult_was_this_to_resolve,
+        tic.custom_is_there_a_relevant_open_deel_article_ as custom_is_there_a_relevant_open_deel_article,
+        tic.custom_was_screen_sharing_used_ as custom_was_screen_sharing_used,
 
         case
             when extract('minute', tic.created_at) >= 30 then time(date_trunc('hour', tic.created_at)) + interval '30 minute'
