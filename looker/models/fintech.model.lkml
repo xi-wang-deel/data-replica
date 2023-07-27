@@ -39,7 +39,7 @@ explore: fact_advances {
     type: left_outer
     relationship: one_to_one
     sql_on: ${fact_advances.contract_id} = ${work_statements.contract_id}
-     AND ${fact_advances.created_at} BETWEEN ${work_statements.effective_date} AND ${work_statements.next_or_current_effective_date};;
+     AND ${fact_advances.created_at_date} BETWEEN ${work_statements.effective_date} AND ${work_statements.next_or_current_effective_date};;
   }
 }
 

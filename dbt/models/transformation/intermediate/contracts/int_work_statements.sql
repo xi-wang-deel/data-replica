@@ -53,7 +53,6 @@ select
         ws.contractor_sign_notes,
         ws.client_sign_status,
         ws.sign_status,
-        ws.amended_fields,
 
         -- Numerics
         ws.custom_payment_due_days,
@@ -95,8 +94,9 @@ select
         ws.expected_delete_as_declined_at,
         ws.expected_remind_to_approve_at,
         ws.reminded_to_approve_at,
-        ws.deleted_at
-
+        ws.deleted_at,
+        -- Semi-structured data
+        ws.amended_fields
 
 from
     {{ ref('stg_deel_public__work_statements') }} as ws
