@@ -383,8 +383,9 @@ select
     t.was_manager_involved,
     t.custom_why_sla_missed,
     t.custom_how_easy_difficult_was_this_to_handle,
-    t.custom_how_difficult_was_this_to_resolve,
+    t.custom_agent_feedback,
     t.custom_is_there_a_relevant_open_deel_article,
+    t.custom_link_to_open_deel_article_used,
     t.custom_was_screen_sharing_used,
 
 
