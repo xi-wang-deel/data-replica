@@ -812,6 +812,34 @@ with base_stream_union as (
         false as is_arr,
         '2023-06-01' as valid_from,
         '2999-12-31' as valid_to
+
+    union all
+
+    select
+        60 as revenue_stream_id,
+        'eorWetInkFee' as revenue_stream,
+        'EOR' as revenue_category,
+        'Not SaaS EOR' as bod_revenue_category,
+        'Company' as revenue_type,
+        1 as active,
+        false as is_mrr,
+        false as is_arr,
+        '2023-07-01' as valid_from,
+        '2999-12-31' as valid_to
+
+    union all
+
+    select
+        61 as revenue_stream_id,
+        'gpAccruals' as revenue_stream,
+        'Global payroll' as revenue_category,
+        'Global payroll' as bod_revenue_category,
+        'Company' as revenue_type,
+        1 as active,
+        true as is_mrr,
+        true as is_arr,
+        '2023-06-01' as valid_from,
+        '2999-12-31' as valid_to
 )
 
 select
