@@ -30,6 +30,8 @@ with final as (
             when survey_type = 'mgUwvsKu' then 'Scale CSAT'
             when survey_type = 'dMKUxHlw' then 'CSM CSAT'
             when survey_type = 'fiTacGjM' then 'OBM CSAT'
+            when survey_type = 'mChFUBrz' then 'OBM CSAT 4th Phase - GP'
+            when survey_type = 'dkXv5BrB' then 'OBM CSAT 6th Phase - GP'
         end as survey_type,
         answer_field_type as answer_type,
         type as answer_type_category,
