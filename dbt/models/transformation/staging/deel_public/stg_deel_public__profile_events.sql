@@ -15,14 +15,15 @@ with final as (
         actorid as actor_id,
         actortype as actor_type,
         type,
-        payload,
-
+        payload['previous']::varchar as previous_event_value,
+        payload['present']::varchar as new_event_value,
+        payload['paymentsTransactionId']::int as payment_transaction_id,
         createdat as created_at,
         updatedat as updated_at,
         null as deleted_at,
-
         _fivetran_deleted,
-        _fivetran_synced
+        _fivetran_synced,
+        payload
     from {{ source('deel_public', 'profileevents') }}
     where _fivetran_deleted = false
 )

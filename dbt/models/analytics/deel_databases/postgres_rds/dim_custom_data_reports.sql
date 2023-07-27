@@ -1,8 +1,8 @@
 {{ config(
-    materialized = "table",
+    materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = "postgres_rds",
-    tags = ["postgres_rds_dimensions", "hourly", "transform"]
+    schema = 'postgres_rds',
+    tags = ['postgres_rds_dimensions', 'hourly', 'transform']
 ) }}
 
 with base as (
@@ -15,17 +15,22 @@ with base as (
         created_at,
         updated_at,
         deleted_at
-    from {{ active_snapshot('custom_data_reports_snapshot') }}
+    from {{ ref('stg_deel_public__custom_data_reports') }}
+),
+
+final as (
+    select
+        b.custom_data_reports_id,
+        b.source_report_id,
+        b.client_profile_id,
+        b.report_name,
+        b.created_at,
+        b.updated_at,
+        b.deleted_at,
+        xo.value::string as column_type
+    from base as b,
+        lateral flatten(cell_names_to_include) as xo
 )
 
-select
-    b.custom_data_reports_id,
-    b.source_report_id,
-    b.client_profile_id,
-    b.report_name,
-    b.created_at,
-    b.updated_at,
-    b.deleted_at,
-    xo.value::string as column_type
-from base as b,
-    lateral flatten(cell_names_to_include) as xo
+select *
+from final
