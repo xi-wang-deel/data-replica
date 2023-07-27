@@ -2,7 +2,8 @@
 
 {{ config(
     materialized = 'table',
-    schema = 'salesforce_deel',
+    schema = 'marketing',
+    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     tags = ['salesforce']
   )
 }}
