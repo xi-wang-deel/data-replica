@@ -3,7 +3,7 @@ version: 2
 models:
   - name: stg_deel_employment__payout_packages
     description: |
-      Data Owner: Yujun Liu, Payroll Analytics
+      Data Owner: Joao Ducatti, Payroll Analytics
       Slack Channel ID: C05BGTUMZ9Q
 
       DEV Owner: ...
@@ -15,8 +15,7 @@ models:
         description: |
           {{ doc("deel_employment_payout_packages__id") }}
         tests:
-          - unique:
-              where: "dbt_valid_to is null"
+          - unique
           - not_null
 
       - name: name

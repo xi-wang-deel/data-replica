@@ -32,6 +32,7 @@ with final as (
         sample_ea_file_name,
         healthinsurance_old as health_insurance_status,
         paydaytype as pay_day_type,
+        one_off_payment_buffer,
 
         -- Booleans
         isdeel as is_deel,

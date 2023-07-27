@@ -23,6 +23,11 @@ view: eor_adjustment_requests {
     sql: ${TABLE}."ADJUSTMENT_REQUEST_ID" ;;
   }
 
+  dimension: one_off_payment_id {
+    type: string
+    sql: ${TABLE}."ONE_OFF_PAYMENT_ID" ;;
+  }
+
   dimension: amount {
     type: number
     sql: ${TABLE}."AMOUNT" ;;
@@ -98,6 +103,11 @@ view: eor_adjustment_requests {
   dimension: is_recurring {
     type: yesno
     sql: ${TABLE}."IS_RECURRING" ;;
+  }
+
+  dimension: is_payout_package_completed {
+    type: yesno
+    sql: ${TABLE}."IS_PAYOUT_PACKAGE_COMPLETED" ;;
   }
 
   dimension: original_currency {

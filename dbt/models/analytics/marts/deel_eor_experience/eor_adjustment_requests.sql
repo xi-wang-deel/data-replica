@@ -1,3 +1,5 @@
+-- eor_adjustment_requests.sql
+
 {{
   config(
     materialized = 'table',
@@ -46,6 +48,7 @@ select
     ieor.recurring_adjustment_request_id,
     ieor.fixed_adjustment_id,
     ieor.adjustment_category_id,
+    ieor.one_off_payment_id,
 
     -- Strings
     eorc.currency as contract_currency,
@@ -72,6 +75,8 @@ select
 
     -- Booleans
     ieor.is_recurring,
+    ieor.is_payout_package_completed,
+
     -- Dates
 
     -- Timestamps

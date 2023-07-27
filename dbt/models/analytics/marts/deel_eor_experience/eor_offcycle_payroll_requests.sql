@@ -51,6 +51,7 @@ final as (
         -- Strings
         offcycle_payments.status as request_status,
         offcycle_payments.employment_country,
+        offcycle_payments.one_off_payment_initiated_by,
         offcycle_payroll_events.state as payroll_event_state,
         payment_request.status as payment_request_status,
 

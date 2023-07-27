@@ -1,4 +1,5 @@
 -- int_eor_one_off_payments.sql
+
 {{
   config(
     materialized = 'table',
@@ -16,6 +17,7 @@ with one_off_payments as (
         submitted_by_profile_id,
         status,
         is_active,
+        one_off_payment_initiated_by,
         estimated_payday,
         deel_reviewed_at,
         submitted_at,
@@ -25,11 +27,13 @@ with one_off_payments as (
 ),
 
 adjustment_request as (
-    select
+    select distinct
         one_off_payment_id,
         payroll_event_id
     from {{ ref('stg_deel_eor_experience__eor_adjustment_requests') }}
-    qualify row_number() over(partition by one_off_payment_id order by created_at desc) = 1
+    where
+        one_off_payment_id is not null
+        and payroll_event_id is not null
 ),
 
 eor_contracts as (
@@ -44,9 +48,9 @@ eor_contracts as (
 -- TODO: update snapshot and add staging (snapshot is missing new columns)
 eor as (
     select
-        id,
+        eor_id,
         one_off_payment_buffer
-    from {{ source('deel_public', 'eors') }}
+    from {{ ref('stg_deel_public_eor__eors') }}
 ),
 
 contract as (
@@ -69,6 +73,7 @@ final as (
         -- Strings
         one_off_payments.status,
         eor_contracts.employment_country,
+        one_off_payments.one_off_payment_initiated_by,
 
         -- Numerics
         eor.one_off_payment_buffer * 24 as total_sla_hours,
@@ -92,7 +97,7 @@ final as (
     left join eor_contracts
         on one_off_payments.eor_contract_id = eor_contracts.eor_contract_id
     left join eor
-        on eor_contracts.eor_id = eor.id
+        on eor_contracts.eor_id = eor.eor_id
     left join contract
         on eor_contracts.contract_id = contract.contract_id
     where one_off_payments.one_off_payment_id != '103'
