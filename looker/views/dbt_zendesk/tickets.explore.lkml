@@ -5,6 +5,7 @@ include: "../../views/dbt_eor/*.view.lkml"
 # Specific includes, order alphabetically
 include: "../../views/dbt_aml/*.view.lkml"
 include: "../../views/dbt_jira/*.view.lkml"
+include: "../../views/dbt_sales/*.view.lkml"
 include: "../../views/dbt_zendesk/*.view.lkml"
 include: "../../views/dbt_zendesk/playvox/*.view.lkml"
 include: "../../views/dbt_zendesk/chat_loads/*.view.lkml"
@@ -78,6 +79,14 @@ explore: tickets {
     sql_on: ${tickets.organization_id} = ${dim_organization.organization_id};;
     relationship: many_to_one
   }
+
+  join: dim_salesforce_user {
+    view_label: "Salesforce User (Manager Details)"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${dim_organization.sf_onboarding_manager_id} = ${dim_salesforce_user.user_id} ;;
+  }
+
 
   join: organizations_member {
     type: left_outer
