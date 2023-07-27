@@ -34,6 +34,13 @@ explore: fact_advances {
     relationship: many_to_one
     sql_on: ${organization.id} = ${contract.organization_id} ;;
   }
+  join: work_statements {
+    from: fact_work_statements
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${fact_advances.contract_id} = ${work_statements.contract_id}
+     AND ${fact_advances.created_at} BETWEEN ${work_statements.effective_date} AND ${work_statements.next_or_current_effective_date};;
+  }
 }
 
 explore: fact_cards {

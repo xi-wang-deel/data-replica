@@ -91,6 +91,12 @@ view: fact_advances {
     description: "Advances that ARE or NOT exceeding 14 days grace period since its due date (excluding new and declined advances)"
   }
 
+  dimension: is_new_advance_user {
+    type: yesno
+    sql: ${TABLE}."IS_NEW_ADVANCE_USER";;
+    description: "True for the first approved advance for contractor_id."
+  }
+
   dimension: has_been_overdue {
     type: yesno
     sql: ${TABLE}."HAS_BEEN_OVERDUE";;
@@ -129,6 +135,12 @@ view: fact_advances {
     description: "Number of days that can be negative (advance is repaid before due date) or positive (advance repaid after due date)."
   }
 
+  dimension: days_to_repay_against_withdrawn_date {
+    type: number
+    sql: ${TABLE}."DAYS_TO_REPAY_AGAINST_WITHDRAWN_DATE" ;;
+    description: "Number of days until the advance gets fully repaid after withdrawn date."
+  }
+
   dimension: advance_amount {
     type: number
     sql: ${TABLE}."ADVANCE_AMOUNT" ;;
@@ -139,6 +151,12 @@ view: fact_advances {
     type: number
     sql: ${TABLE}."DISCOUNT_AMOUNT" ;;
     description: "Cost to advance user in USD."
+  }
+
+  dimension: approved_advance_index {
+    type: number
+    sql: ${TABLE}."APPROVED_ADVANCE_INDEX" ;;
+    description: "Index of approved advances or advances with status not equal to declined/new over contractor_id ordered by approved_at ascending."
   }
 
   dimension: discount_rate {
@@ -212,6 +230,12 @@ view: fact_advances {
     WHEN {% parameter timeframe_picker %} = 'Month' THEN ${created_at_month}
     WHEN {% parameter timeframe_picker %} = 'Quarter' THEN ${created_at_quarter}
     END ;;
+  }
+
+  dimension: custom_status {
+    type: string
+    sql: ${TABLE}."CUSTOM_STATUS" ;;
+    description: "Suppose the advance was approved and not declined. In that case, custom_status shows status = active —> in progress, the advance wasn't paid within 30 days after due_date —> overdue, the advance wasn't paid >30 days after due date —> probably lost, else it shows statuses like: active, paid, lost, not approved/declined."
   }
 
   ######################
@@ -518,12 +542,27 @@ view: fact_advances {
     description: "Time in minutes to approve or declined from pending_at."
   }
 
-  measure: avg_days_to_repay {
+  measure: avg_days_to_repay_since_approved {
     type: average
     sql: datediff('day', ${approved_at_date}, ${settled_at_date});;
     value_format: "00.00"
     drill_fields: [contractor_id, status]
     description: "Time in days to settle after apporved_at."
+  }
+
+  measure: count_new_users {
+    type: count_distinct
+    sql:  ${contractor_id} ;;
+    filters: [is_new_advance_user: "yes"]
+    drill_fields: [contractor_id, status]
+  }
+
+  measure: avg_days_to_repay_since_withdrawn {
+    type: average
+    sql: ${days_to_repay_against_withdrawn_date} ;;
+    value_format: "00.00"
+    drill_fields: [contractor_id, status]
+    description: "Time in days to settle after withdrawn_at."
   }
 
   set: detail {
