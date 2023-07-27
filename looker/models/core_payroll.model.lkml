@@ -8,6 +8,7 @@ include: "../views/dbt_eor/*/*.view.lkml"
 include: "../views/dbt_eor/*.view.lkml"
 include: "../views/dbt_product/core_payroll/*/*.view.lkml"
 include: "../views/dbt_postgres_rds/dim_team.view.lkml"
+include: "../views/dbt_deel_employment/*.view.lkml"
 
 
 ################
@@ -38,5 +39,23 @@ explore: employee_tax_documents {
     type: left_outer
     relationship: many_to_one
     sql_on: ${employee_tax_documents.client_legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
+  }
+}
+
+explore: gross_to_net_payroll_reports {
+  label: "G2N Reports"
+
+  join: gross_to_net_payroll_report_items {
+    view_label: "G2N Report Items"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${gross_to_net_payroll_reports.g2_n_report_id} = ${gross_to_net_payroll_report_items.g2_n_report_id} ;;
+  }
+
+  join: dim_deel_employment_entities {
+    view_label: "Employment Entities"
+    type: left_outer
+    relationship: many_to_many
+    sql_on: ${gross_to_net_payroll_reports.client_legal_entity_id} = ${dim_deel_employment_entities.payroll_legal_entity_id} ;;
   }
 }
