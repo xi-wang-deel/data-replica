@@ -428,6 +428,25 @@ models:
       - name: tags
         description: |
           {{ doc("stg_vitally_deel_notes__tags") }}
+          
+          
+
+  - name: vitally_entities
+    description: |
+      Data Owner: Trevor Pahigian, Revenue & Growth
+      
+      Slack Channel ID: C05B2CB4THD
+      
+      DEV Owner: N/A
+      
+      TBD
+
+    columns:
+      - name: unique_key
+        description: ''
+        tests:
+          - unique
+          - not_null
 
 
 #------------------------------

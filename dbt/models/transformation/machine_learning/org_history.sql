@@ -678,7 +678,7 @@ vitally_metrics as (
             end) as vitally_notes_created_3_months
     from
         org_monthly_analysis as oma
-        left join {{ ref('int_cs_leaderboard') }} as csl
+        left join {{ ref('cs_leaderboard') }} as csl
             on csl.organization_id = oma.organization_id
     where csl.created_at < oma.analysed_month
     group by 1, 2
