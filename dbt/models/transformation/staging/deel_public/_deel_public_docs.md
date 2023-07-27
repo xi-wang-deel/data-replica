@@ -2698,7 +2698,91 @@ Timestamp when the file was uploaded
 {% docs  deel_public_worker_document_files__archived_at %}
 Indicates if and when worker archived the document
 {% enddocs %}
+# stg_deel_public__ba_contract_benefits
 
+{% docs  stg_deel_public__ba_contract_benefits__ba_contract_benefit_id %}
+Id of the ContractBenefit.
+{% enddocs %}
+
+{% docs  stg_deel_public__ba_contract_benefits__selected_benefit_provider_id %}
+The benefit provider selected by the client.
+{% enddocs %}
+
+{% docs  stg_deel_public__ba_contract_benefits__selected_benefit_provider_plan_id %}
+The BenefitProviderPlan selected by the Employee.
+{% enddocs %}
+
+{% docs  stg_deel_public__ba_contract_benefits__rejection_reason %}
+The reason why the benefit was rejected.
+{% enddocs %}
+
+{% docs  stg_deel_public__ba_contract_benefits__status %}
+ContractBenefit status.
+{% enddocs %}
+
+{% docs  stg_deel_public__ba_contract_benefits__client_contribution_type %}
+Stores the client contribution type at the moment of enrollment.
+{% enddocs %}
+
+{% docs  stg_deel_public__ba_contract_benefits__client_total_contribution %}
+This is the total value the client committed to pay for the employee benefit. This total is the result of adding all client periodical contributions over the contract_benefit duration.
+{% enddocs %}
+
+{% docs  stg_deel_public__ba_contract_benefits__employee_total_contribution %}
+This is the anual value the employee committed to pay for the benefit. This total is the result of adding all employee periodical contributions over a full year duration.
+{% enddocs %}
+
+{% docs  stg_deel_public__ba_contract_benefits__ended_at %}
+The time since the benefit completed its cycle and is no longer available for the user.
+{% enddocs %}
+
+{% docs  stg_deel_public__ba_contract_benefits__enrolled_at %}
+The time from the moment the Employee enrolls into an offered benefit.
+{% enddocs %}
+
+{% docs  stg_deel_public__ba_contract_benefits__benefit_enrollment_window_starts_at %}
+The time the benefit becomes available to enroll in.
+{% enddocs %}
+
+{% docs  stg_deel_public__ba_contract_benefits__benefit_enrollment_window_ends_at %}
+The time the benefit is no longer available to enroll or make changes in.
+{% enddocs %}
+
+{% docs  stg_deel_public__ba_contract_benefits__first_billing_at %}
+The time when the employee benefit billing will first commence.
+{% enddocs %}
+
+# stg_deel_public__ba_contract_benefit_dependents
+
+{% docs  stg_deel_public__ba_contract_benefit_dependents__ba_contract_benefit_dependent_id %}
+Id of the ContractBenefitDependent.
+{% enddocs %}
+
+{% docs  stg_deel_public__ba_contract_benefit_dependents__dependent_id %}
+Id of the dependent
+{% enddocs %}
+
+# stg_deel_public__ba_benefit_dependents
+
+{% docs  stg_deel_public__ba_benefit_dependents__beneficiary_type %}
+Whether the person is a Primary or Contingent beneficiary. This affects the priority order when receiving insurance.
+{% enddocs %}
+
+{% docs  stg_deel_public__ba_benefit_dependents__dependent_type %}
+Whether the person is an “insurance beneficiary” or a “benefit dependent”.
+{% enddocs %}
+
+{% docs  stg_deel_public__ba_benefit_dependents__relation_type %}
+The type of relation between Employee and Dependent, whether this person is their Spouse or Child.
+{% enddocs %}
+
+{% docs  stg_deel_public__ba_benefit_dependents__benefit_precedence %}
+The order of precedence of the dependent when receiving the benefit.
+{% enddocs %}
+
+{% docs  stg_deel_public__ba_benefit_dependents__benefit_percent %}
+The percentage of the benefit that the dependent will receive.
+{% enddocs %}
 # stg_deel_public__document_templates
 
 {% docs  deel_public_document_templates__document_template_id %}
@@ -2744,4 +2828,3 @@ Timestamp when the template was updated
 {% docs  deel_public_document_templates__disabled_at %}
 Timestamp when the template was disabled
 {% enddocs %}
-

@@ -172,4 +172,7 @@ sources:
       - name: worker_document_acknowledgements
       - name: worker_document_views
       - name: timeoffs
+      - name: ba_contract_benefits
+      - name: ba_contract_benefit_dependents
+      - name: ba_benefit_dependents
       - name: document_templates
