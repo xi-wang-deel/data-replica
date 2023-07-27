@@ -15,8 +15,10 @@ with final as (
         quote_id,
 
         --strings
+        fee['currency'] as transaction_currency,
 
         --numerics
+        fee['amount']::string as amount,
 
         --dates
 

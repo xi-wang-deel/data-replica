@@ -26,11 +26,6 @@ view: deel_mobility_quote_line_items {
     sql: ${TABLE}."INVOICE_ID" ;;
   }
 
-  dimension: hourly_report_id {
-    type: string
-    sql: ${TABLE}."HOURLY_REPORT_ID" ;;
-  }
-
   dimension: name {
     type: string
     sql: ${TABLE}."NAME" ;;
@@ -52,9 +47,14 @@ view: deel_mobility_quote_line_items {
     sql: ${TABLE}."REPORT_TYPE" ;;
   }
 
-  dimension: total_usd {
+  dimension: amount {
     type: string
-    sql: ${TABLE}."TOTAL_USD" ;;
+    sql: ${TABLE}."AMOUNT" ;;
+  }
+
+  dimension: transaction_currency {
+    type: string
+    sql: ${TABLE}."TRANSACTION_CURRENCY" ;;
   }
 
   dimension_group: updated {
@@ -78,15 +78,15 @@ view: deel_mobility_quote_line_items {
     drill_fields: [quote_line_drill*]
   }
 
-  measure: sum_revenue {
+  measure: sum_fees_local_currency {
     type: sum
     drill_fields: [quote_line_drill*]
-    sql: ${total_usd} ;;
+    sql: ${amount} ;;
   }
 
 ##### SETS #####
 
   set: quote_line_drill {
-    fields: [quote_id, invoice_id, total_usd, name]
+    fields: [quote_id, invoice_id, amount, transaction_currency, name]
   }
 }
