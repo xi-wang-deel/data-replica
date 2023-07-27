@@ -186,4 +186,5 @@ from
     left join cte_to_flag_deel_contractors as c
         on c.contractor_profile_id = w.withdrawer_profile_id
     where w.status = 'paid'
+        and w.purpose not in ('client_refund')
 
