@@ -43,6 +43,10 @@ models:
         description: |
           {{ doc("google_sheets_deel_master_country_teams__visa_immigration_assessment") }}
 
+      - name: payroll_regional_lead
+        description: |
+          {{ doc("google_sheets_deel_master_country_teams__payroll_regional_lead") }}
+
   - name: dim_country
     description: |
       Data Owner: Analytics Engineering Team

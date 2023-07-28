@@ -43,3 +43,51 @@ models:
       - name: visa_immigration_assessment
         description: |
           {{ doc("google_sheets_deel_master_country_teams__visa_immigration_assessment") }}
+
+      - name: hrx_regional_team_lead_
+        description: |
+          {{ doc("google_sheets_deel_master_country_teams__hrx_regional_team_lead") }}
+
+      - name: fintech_backup_
+        description: |
+          {{ doc("google_sheets_deel_master_country_teams__fintech_backup") }}
+
+      - name: legal_commercial_
+        description: |
+          {{ doc("google_sheets_deel_master_country_teams__legal_commercial") }}
+
+      - name: treasury_owners_
+        description: |
+          {{ doc("google_sheets_deel_master_country_teams__treasury_owners") }}
+
+      - name: payroll_team_lead_
+        description: |
+          {{ doc("google_sheets_deel_master_country_teams__payroll_team_lead") }}
+
+      - name: treasury_backup_
+        description: |
+          {{ doc("google_sheets_deel_master_country_teams__treasury_backup") }}
+
+      - name: legal_employment_contractors_
+        description: |
+          {{ doc("google_sheets_deel_master_country_teams__legal_employment_contractors") }}
+
+      - name: support_country_specialist_back_up_
+        description: |
+          {{ doc("google_sheets_deel_master_country_teams__support_country_specialist_back_up") }}
+
+      - name: mobility_invoicing_
+        description: |
+          {{ doc("google_sheets_deel_master_country_teams__mobility_invoicing") }}
+
+      - name: mobility_specialists_backup_
+        description: |
+          {{ doc("google_sheets_deel_master_country_teams__mobility_specialists_backup") }}
+
+      - name: visa_immigration_assessment_back_up_
+        description: |
+          {{ doc("google_sheets_deel_master_country_teams__visa_immigration_assessment_back_up") }}
+
+      - name: payroll_regional_lead
+        description: |
+          {{ doc("google_sheets_deel_master_country_teams__payroll_regional_lead") }}
