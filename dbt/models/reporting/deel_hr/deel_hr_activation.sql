@@ -12,8 +12,8 @@ with pre_data as (
         organization_id,
         snapshot_date,
         active_count,
-        lag(active_count, 1, 0) over (partition by organization_id  order by snapshot_date asc) as last_active_count,
-        case when last_active_count = 0 then null else active_count-last_active_count end as diff
+        lag(active_count, 1, 0) over (partition by organization_id order by snapshot_date asc) as last_active_count,
+        case when last_active_count = 0 then null else active_count - last_active_count end as diff
     from {{ ref('deel_hr_usage') }}
 ),
 
@@ -56,11 +56,12 @@ time_off_request_data as (
 ),
 
 time_off_request_approved_data as (
-         select organization_id,
-                date_trunc(day, approved_at) as request_approved_date
-         from {{ ref('time_off_requests') }}
-         where status in ('USED','APPROVED')
-         qualify row_number() over (partition by organization_id order by created_at asc) = 1
+     select
+        organization_id,
+        date_trunc(day, approved_at) as request_approved_date
+     from {{ ref('time_off_requests') }}
+     where status in ('USED','APPROVED')
+     qualify row_number() over (partition by organization_id order by created_at asc) = 1
      ),
 
 workflow_data as (
@@ -89,12 +90,12 @@ current_workers as (
 
 org_chart_transform as (
     select
-        date_trunc(day, created_at) as date,
+        date_trunc(day, hr.created_at) as date,
         hr.organization_id,
         dhu.active_count,
         count(distinct hr.hris_relationship_id) as count_relationships,
         sum(count_relationships) over (partition by hr.organization_id order by date asc rows between unbounded preceding and current row) as running_sum_relationships,
-        case when active_count != 0 then running_sum_relationships/dhu.active_count else 0 end as ratio
+        case when dhu.active_count != 0 then running_sum_relationships / dhu.active_count else 0 end as ratio
     from
         {{ ref('int_deel_hr__hris_relationships') }} as hr
     left join {{ ref('deel_hr_usage') }} as dhu
@@ -118,20 +119,20 @@ final as (
     select
         org.organization_id,
         org.company_size_segment,
-        case when to_number(regexp_substr(org.company_size_segment, ' \\d+')) = 1 then 10 else to_number(regexp_substr(org.company_size_segment, ' \\d+')) end AS lower_bound_workers,
-        to_number(regexp_substr(org.company_size_segment, '-(\\d+)'))*-1 AS upper_bound_workers,
+        case when to_number(regexp_substr(org.company_size_segment, ' \\d+')) = 1 then 10 else to_number(regexp_substr(org.company_size_segment, ' \\d+')) end as lower_bound_workers,
+        to_number(regexp_substr(org.company_size_segment, '-(\\d+)')) * -1 as upper_bound_workers,
         cw.current_active_workers,
-        case when current_active_workers >= upper_bound_workers then 'Likely'
-            when current_active_workers >= upper_bound_workers and current_active_workers >= lower_bound_workers then 'Likely'
-            when lower_bound_workers = 2000 and current_active_workers > lower_bound_workers then 'Likely'
-            when current_active_workers < lower_bound_workers then 'Unlikely'
-            when current_active_workers >= lower_bound_workers and current_active_workers < upper_bound_workers then 'Maybe'
-            when (lower_bound_workers is null and upper_bound_workers is null) or current_active_workers is null then 'No data' end as is_all_workforce_in_deel,
+        case when cw.current_active_workers >= upper_bound_workers then 'Likely'
+            when cw.current_active_workers >= upper_bound_workers and cw.current_active_workers >= lower_bound_workers then 'Likely'
+            when lower_bound_workers = 2000 and cw.current_active_workers > lower_bound_workers then 'Likely'
+            when cw.current_active_workers < lower_bound_workers then 'Unlikely'
+            when cw.current_active_workers >= lower_bound_workers and cw.current_active_workers < upper_bound_workers then 'Maybe'
+            when (lower_bound_workers is null and upper_bound_workers is null) or cw.current_active_workers is null then 'No data' end as is_all_workforce_in_deel,
         date_trunc(day, org.deel_hr_access_status_changed_at) as dhr_enabled_date,
-        case when is_all_workforce_in_deel in ('Maybe','Likely') then sd.snapshot_date else null end as setup_date,
-        case when is_all_workforce_in_deel in ('Maybe','Likely') then sd.diff else null end as worker_diff_on_setup_date,
+        case when is_all_workforce_in_deel in ('Maybe', 'Likely') then sd.snapshot_date end as setup_date,
+        case when is_all_workforce_in_deel in ('Maybe', 'Likely') then sd.diff end as worker_diff_on_setup_date,
         td.diff as worker_diff_on_termination_date,
-        case when is_all_workforce_in_deel in ('Maybe','Likely') then datediff(day, dhr_enabled_date, setup_date) else null end as days_between_enable_and_setup,
+        case when is_all_workforce_in_deel in ('Maybe', 'Likely') then datediff(day, dhr_enabled_date, setup_date) end as days_between_enable_and_setup,
         td.snapshot_date as largest_termination_date,
         tod.policy_created_at as first_time_off_policy_date,
         tord.request_created_date as first_time_off_request_date,
@@ -150,14 +151,14 @@ final as (
     from
         {{ ref('dim_organization') }} as org
         left join setup_data as sd on org.organization_id = sd.organization_id
-        left join termination_data td on org.ORGANIZATION_ID = td.ORGANIZATION_ID
-        left join time_off_data tod on org.ORGANIZATION_ID = tod.ORGANIZATION_ID
-        left join time_off_request_data tord on org.ORGANIZATION_ID = tord.ORGANIZATION_ID
-        left join time_off_request_approved_data torad on org.ORGANIZATION_ID = torad.ORGANIZATION_ID
-        left join workflow_data wod on org.ORGANIZATION_ID = wod.ORGANIZATION_ID
-        left join custom_field_data cfd on org.ORGANIZATION_ID = cfd.ORGANIZATION_ID
-        left join org_chart_data ocd on org.ORGANIZATION_ID = ocd.ORGANIZATION_ID
-        left join current_workers cw on org.ORGANIZATION_ID = cw.ORGANIZATION_ID
+        left join termination_data td on org.organization_id = td.organization_id
+        left join time_off_data tod on org.organization_id = tod.organization_id
+        left join time_off_request_data tord on org.organization_id = tord.organization_id
+        left join time_off_request_approved_data torad on org.organization_id = torad.organization_id
+        left join workflow_data wod on org.organization_id = wod.organization_id
+        left join custom_field_data cfd on org.organization_id = cfd.organization_id
+        left join org_chart_data ocd on org.organization_id = ocd.organization_id
+        left join current_workers cw on org.organization_id = cw.organization_id
     where org.deel_hr_enabled
 )
 
