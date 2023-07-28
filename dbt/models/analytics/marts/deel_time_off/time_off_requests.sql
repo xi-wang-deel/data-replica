@@ -27,6 +27,7 @@ with final as (
         bp.profile_type,
         t.status,
         t.description as time_off_description,
+        tt.time_off_type,
         tt.can_allow_half_day as time_off_can_allow_half_day,
         tt.can_allow_unpaid_time_off as time_off_can_allow_unpaid_time_off,
         tt.requires_description as time_off_type_requires_description_for_time_off,
