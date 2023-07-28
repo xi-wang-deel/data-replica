@@ -68,7 +68,7 @@ workflow_data as (
         organization_id,
         created_at
     from {{ ref('deel_hr_workflows') }}
-    QUALIFY row_number() over (partition by organization_id order by created_at asc) = 1
+    qualify row_number() over (partition by organization_id order by created_at asc) = 1
 ),
 
 custom_field_data as (
@@ -76,7 +76,7 @@ custom_field_data as (
         organization_id,
         created_at
     from {{ ref('deel_hr_custom_field_usage') }}
-    QUALIFY row_number() over (partition by organization_id order by created_at asc) = 1
+    qualify row_number() over (partition by organization_id order by created_at asc) = 1
 ),
 
 current_workers as (
@@ -91,7 +91,7 @@ org_chart_transform as (
     select
         date_trunc(day, created_at) as date,
         hr.organization_id,
-        dhu.ACTIVE_COUNT,
+        dhu.active_count,
         count(distinct hr.hris_relationship_id) as count_relationships,
         sum(count_relationships) over (partition by hr.organization_id order by date asc rows between unbounded preceding and current row) as running_sum_relationships,
         case when active_count != 0 then running_sum_relationships/dhu.active_count else 0 end as ratio
