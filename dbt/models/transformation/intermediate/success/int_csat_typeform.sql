@@ -10,7 +10,13 @@
 with typeform_api_data as (
     select *
     from {{ ref('stg_typeform_deel__api_data') }}
-    where endpoint in ('dMKUxHlw', 'fiTacGjM', 'mgUwvsKu') -- filter to only include intended surveys
+    where endpoint in (
+            'dMKUxHlw',
+            'fiTacGjM',
+            'mgUwvsKu',
+            'dkXv5BrB',
+            'mChFUBrz'
+    ) -- filter to only include intended surveys
 ),
 
 dim_typeform_questions as (
@@ -30,6 +36,7 @@ final as (
         dtq.endpoint,
 
         -- Strings
+        tad.country_name,
         tad.profile_email,
         tad.obm_email,
         tad.csm_email,

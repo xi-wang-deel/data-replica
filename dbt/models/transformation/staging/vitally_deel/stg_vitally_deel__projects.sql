@@ -23,17 +23,17 @@ final as (
         -- IDs
         id as project_id,
         account_parsed['externalId']::int as organization_id,
-        traits_parsed['vitally.custom.entityId']::int as entity_id,
-        ownedbyvitallyuserid as owner_id,
+        traits_parsed['vitally.custom.entityId']::int as project_entity_id,
+        ownedbyvitallyuserid as project_owner_id,
         projectcategoryid as project_category_id,
         projectstatusid as project_status_id,
-        'https://deel.vitally.io/work/team/projects/' || project_id as vitally_link,
+        'https://deel.vitally.io/work/team/projects/' || project_id as project_vitally_link,
 
         -- Strings
         name as project_name,
         project_status_parsed['name']::varchar as project_status,
-        project_category_parsed['name']::varchar as project_category,
-        traits_parsed['vitally.custom.gp']::varchar as country_name,
+        project_category_parsed['name']::varchar as project_category_name,
+        traits_parsed['vitally.custom.gp']::varchar as project_country_name,
 
         -- Numerics
         durationindays as duration_in_days,
@@ -56,7 +56,7 @@ final as (
         project_status = 'On Track' as is_project_active,
 
         -- Timestamps
-        createdat::timestamp as created_at
+        createdat::timestamp as project_created_at
 
     from projects_parsed
 )

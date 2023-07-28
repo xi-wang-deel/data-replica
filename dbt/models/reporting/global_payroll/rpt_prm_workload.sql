@@ -216,10 +216,10 @@ l2_country_pods as (
 gp_onboarding as (
     select
         date_trunc(month, current_date()) as date_month,
-        country_code,
+        project_country_code,
         count(distinct organization_id) as count_gp_organization_onboarding,
         sum(employees_onboarded) as count_gp_employees_onboarding
-    from {{ ref('int_vitally_projects') }}
+    from {{ ref('vitally_projects_api') }}
     where is_project_active = true
         and project_category_id = 'cbdddb48-6774-438f-b6a6-a3256d815e0d'
     group by 1,2
@@ -282,7 +282,7 @@ final as (
             and mct.date_month = cp.d_date_month
 
          left join gp_onboarding
-            on mct.country_code = gp_onboarding.country_code
+            on mct.country_code = gp_onboarding.project_country_code
             and mct.date_month = gp_onboarding.date_month
 )
 

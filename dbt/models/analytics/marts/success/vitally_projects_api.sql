@@ -1,9 +1,11 @@
--- int_vitally_projects.sql
+-- vitally_projects_api.sql
 
 {{
   config(
     materialized = 'table',
     schema = 'success',
+    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
+    unique_key = 'project_id',
     tags = ['hourly']
   )
 }}
@@ -29,25 +31,25 @@ final as (
     select
         p.project_id,
         p.organization_id,
-        p.entity_id,
-        p.owner_id,
+        p.project_entity_id,
+        p.project_owner_id,
         p.project_category_id,
         p.project_status_id,
-        p.vitally_link,
+        p.project_vitally_link,
 
         -- Strings
-        a.email as owner_email,
+        a.email as project_owner_email,
         p.project_name,
         p.project_status,
-        p.project_category,
-        p.country_name,
-        c.alpha_2 as country_code,
+        p.project_category_name,
+        p.project_country_name,
+        c.alpha_2 as project_country_code,
 
         -- Numerics
         p.duration_in_days,
         p.employees_onboarded,
-        datediff(day, p.created_at, p.actual_go_live_date) as days_to_go_live,
-        datediff(day, p.created_at, p.actual_completion_date) as days_to_onboard,
+        datediff(day, p.project_created_at, p.actual_go_live_date) as days_to_go_live,
+        datediff(day, p.project_created_at, p.actual_completion_date) as days_to_onboard,
         datediff(month, p.planned_go_live_date, current_date) as months_since_pgl,
 
         -- Booleans
@@ -67,13 +69,13 @@ final as (
         p.actual_go_live_date,
 
         -- Timestamps
-        p.created_at
+        p.project_created_at
     from
         projects as p
         left join admins as a
-            on p.owner_id = a.user_id
+            on p.project_owner_id = a.user_id
         left join country_data as c
-            on p.country_name = c.name
+            on p.project_country_name = c.name
 )
 
 select *

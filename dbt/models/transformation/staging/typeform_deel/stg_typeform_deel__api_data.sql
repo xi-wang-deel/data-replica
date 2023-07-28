@@ -18,6 +18,7 @@ with final as (
         survey_type as endpoint,
 
         -- Strings
+        iff(question_id = 'Z4UkPtMbLFfX', value, null) as country_name,
         coalesce(nullif(hidden_user_email, ''),nullif(hidden_email, '')) as profile_email,
         trim(nullif(hidden_obm_email, '')) as obm_email,
         trim(nullif(hidden_csm_email, '')) as csm_email,
