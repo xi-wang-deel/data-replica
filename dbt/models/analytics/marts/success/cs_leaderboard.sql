@@ -1,9 +1,10 @@
--- int_cs_leaderboard
+-- cs_leaderboard
 
 {{
   config(
     materialized = 'table',
     schema = 'success',
+    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     unique_key = 'cs_leaderboard_id',
     tags = ['hourly']
   )
@@ -13,6 +14,11 @@ with vitally_accounts as (
     select *
     from {{ ref('stg_vitally_deel__accounts') }}
     where organization_id is not null
+),
+
+vitally_categories as (
+    select *
+    from {{ ref('stg_vitally_deel__category') }}
 ),
 
 vitally_admins as (
@@ -27,23 +33,30 @@ salesforce_users as (
     from {{ ref('active_salesforce_users') }}
 ),
 
-vitally_objects as (
-    select *
-    from {{ ref('int_vitally_objects') }}
-
+vitally_objects as ( -- bring in email to the objects table because we use email from admin again in final cte
+    select
+        vo.*,
+        vad.email,
+        vac.organization_id
+    from {{ ref('int_vitally_objects') }} as vo
+        left join vitally_admins as vad
+            on vad.user_id = vo.assignee_id
+        left join vitally_accounts as vac
+            on vac.account_id = vo.account_id
+    where vo.archived_at is null -- remove archived notes and tasks from fact table
 ),
 
 vo_unioned as (
     select
         'csm' as leaderboard_type,
         vo.*,
-        coalesce(vo.assignee_email, vac.sf_csm_email) as email_combined,
+        coalesce(vo.email, vac.sf_csm_email) as email_combined,
         coalesce(vo.organization_id, vac.organization_id) as organization_combined,
-        vac.sf_csm_email = coalesce(vac.sf_csm_email, vo.assignee_email) as is_current_assignment
+        vac.sf_csm_email = coalesce(vac.sf_csm_email, vo.email) as is_current_assignment
     from vitally_accounts as vac
         full outer join vitally_objects as vo
             on vac.account_id = vo.account_id
-            and vac.sf_csm_email = vo.assignee_email
+            and vac.sf_csm_email = vo.email
         inner join salesforce_users sf
             on sf.user_email = email_combined
             and sf.sub_department = 'Customer Success'
@@ -53,13 +66,13 @@ vo_unioned as (
     select
         'obm' as leaderboard_type,
         vo.*,
-        coalesce(vo.assignee_email, vac.obm_email) as email_combined,
+        coalesce(vo.email, vac.obm_email) as email_combined,
         coalesce(vo.organization_id, vac.organization_id) as organization_combined,
-        vac.obm_email = coalesce(vac.obm_email, vo.assignee_email) as is_current_assignment
+        vac.obm_email = coalesce(vac.obm_email, vo.email) as is_current_assignment
     from vitally_accounts as vac
         full outer join vitally_objects as vo
             on vac.account_id = vo.account_id
-            and vac.obm_email = vo.assignee_email
+            and vac.obm_email = vo.email
         inner join salesforce_users sf
             on sf.user_email = email_combined
             and sf.sub_department = 'Onboarding'
@@ -69,13 +82,13 @@ vo_unioned as (
     select
         'support' as leaderboard_type,
         vo.*,
-        coalesce(vo.assignee_email, vac.obm_email) as email_combined,
+        coalesce(vo.email, vac.obm_email) as email_combined,
         coalesce(vo.organization_id, vac.organization_id) as organization_combined,
-        vac.obm_email = coalesce(vac.obm_email, vo.assignee_email) as is_current_assignment
+        vac.obm_email = coalesce(vac.obm_email, vo.email) as is_current_assignment
     from vitally_accounts as vac
         full outer join vitally_objects as vo
             on vac.account_id = vo.account_id
-            and vac.obm_email = vo.assignee_email
+            and vac.obm_email = vo.email
         inner join salesforce_users sf
             on sf.user_email = email_combined
             and sf.sub_department = 'Support'
@@ -93,6 +106,7 @@ final as (
         vad.name as assignee_name,
         vad.email as assignee_email, -- include emails for join to internal Deel employees
         vac.obm_manager_email,
+        vcat.name as category_name,
         vo.type,
         vo.vitally_link,
         vo.title,
@@ -140,6 +154,8 @@ final as (
         left join vitally_accounts as vac
             on vac.organization_id = vo.organization_combined
             and vo.is_current_assignment = true
+        left join vitally_categories as vcat
+            on vcat.category_id = vo.category_id
         left join vitally_admins as vad
             on vad.email = vo.email_combined
     where assignee_email is not null

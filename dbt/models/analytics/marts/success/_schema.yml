@@ -442,7 +442,7 @@ models:
       TBD
 
     columns:
-      - name: unique_key
+      - name: proj_id
         description: ''
         tests:
           - unique

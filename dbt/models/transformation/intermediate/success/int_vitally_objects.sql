@@ -1,10 +1,10 @@
--- int_vitally_objects.sql
+-- int_vitally_objects
 
 {{
   config(
     materialized = 'table',
     schema = 'success',
-    unique_key = 'unique_key',
+    unique_key = 'vitally_object_id',
     tags = ['hourly']
   )
 }}
@@ -19,26 +19,9 @@ notes as (
     from {{ ref('stg_vitally_deel__notes') }}
 ),
 
-vitally_accounts as (
-    select *
-    from {{ ref('stg_vitally_deel__accounts') }}
-    where organization_id is not null
-),
-
-vitally_admins as (
-    select *
-    from {{ ref('stg_vitally_deel__admins') }}
-),
-
-vitally_categories as (
-    select *
-    from {{ ref('stg_vitally_deel__category') }}
-),
-
 tasks_and_notes_union as (
     select
         task_id as vitally_object_id,
-        project_id,
         account_id,
         category_id,
         assignee_id,
@@ -63,7 +46,6 @@ tasks_and_notes_union as (
 
     select
         note_id as vitally_object_id,
-        null as project_id,
         account_id,
         category_id,
         assignee_id,
@@ -85,7 +67,7 @@ tasks_and_notes_union as (
     from notes
 ),
 
-union_filtered as (
+final as (
     select *
     from tasks_and_notes_union
     where
@@ -114,22 +96,6 @@ union_filtered as (
             '%Live Onboarding Webinars%',
             '%Live Webinars Hosted by Onboarding%'
         ))
-),
-
-final as (
-    select
-        vo.*,
-        vad.email as assignee_email,
-        vac.organization_id,
-        vcat.name as category_name
-    from union_filtered as vo
-        left join vitally_admins as vad
-            on vad.user_id = vo.assignee_id
-        left join vitally_accounts as vac
-            on vac.account_id = vo.account_id
-        left join vitally_categories as vcat
-            on vcat.category_id = vo.category_id
-    where vo.archived_at is null -- remove archived notes and tasks from fact table
 )
 
 select *
