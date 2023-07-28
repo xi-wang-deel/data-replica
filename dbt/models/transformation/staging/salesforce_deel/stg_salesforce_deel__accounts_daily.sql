@@ -12,11 +12,11 @@
 with final as (
     select
         *,
-        current_date as partition_date
+        current_date - 1 as partition_date
     from {{ source('salesforce', 'account') }}
     where not is_deleted
         and not _fivetran_deleted
-        and current_date > (select max(partition_date) from {{ this }})
+        and current_date > (select max(partition_date) from {{ this }}) - 1
 )
 
 select * from final
