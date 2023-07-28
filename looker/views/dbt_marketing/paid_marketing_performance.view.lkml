@@ -34,9 +34,10 @@ view: paid_marketing_performance {
     sql: ${TABLE}."UTM_SOURCE" ;;
   }
 
-  dimension: campaign_name {
+  dimension: utm_campaign {
+    group_label: "UTM Parameters"
     type: string
-    sql: ${TABLE}."CAMPAIGN_NAME" ;;
+    sql: ${TABLE}."UTM_CAMPAIGN" ;;
   }
 
   dimension: iso_country_code_2 {
