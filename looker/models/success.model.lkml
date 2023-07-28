@@ -113,27 +113,33 @@ explore: time_to_reply {
   }
 }
 
-explore: vitally_entities {
-  label: "Vitally Entities (DO NOT USE)"
-  view_label: "Vitally Entities (DO NOT USE)"
+explore: vitally_projects_api {
+  label: "Vitally Projects"
+  view_label: "Vitally Projects"
+  join: vitally_tasks_api {
+    view_label: "Vitally Tasks"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${vitally_projects_api.project_id} = ${vitally_tasks_api.project_id} ;;
+  }
   join: dim_organization {
     view_label: "Organization"
     type: left_outer
     relationship: many_to_one
-    sql_on: ${dim_organization.id} = ${vitally_entities.organization_id} ;;
+    sql_on: ${vitally_projects_api.organization_id} = ${dim_organization.id} ;;
   }
   join: dim_salesforce_user {
     view_label: "Vitally Project Owner"
     type: left_outer
     relationship: many_to_one
-    sql_on: ${vitally_entities.proj_owner_email} = ${dim_salesforce_user.user_email} ;;
+    sql_on: ${vitally_projects_api.project_owner_email} = ${dim_salesforce_user.user_email} ;;
   }
   join: dim_salesforce_user_b {
     from: dim_salesforce_user
-    view_label: "Vitally Object Assignee"
+    view_label: "Vitally Task Assignee"
     type: left_outer
     relationship: many_to_one
-    sql_on: ${vitally_entities.obj_assignee_email} = ${dim_salesforce_user.user_email} ;;
+    sql_on: ${vitally_tasks_api.task_assignee_id} = ${dim_salesforce_user.user_email} ;;
   }
 }
 
