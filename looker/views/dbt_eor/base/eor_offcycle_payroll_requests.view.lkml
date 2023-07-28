@@ -120,6 +120,7 @@ view: eor_offcycle_payroll_requests {
 
   dimension: one_off_payment_id {
     type: number
+    primary_key: yes
     sql: ${TABLE}."ONE_OFF_PAYMENT_ID" ;;
   }
 

@@ -12,12 +12,20 @@
 with repayments as (
     select
         adv.advance_id,
-        sum(abs(t.amount)) as repayment_amount
+        sum(abs(t.amount)) as repayment_amount,
+        count(distinct t.repayment_id) as repayments_count,
+        sum(abs(iff(r.advance_external_repayment_id is not null, t.amount, 0))) as external_repayment_amount,
+        count(distinct iff(r.advance_external_repayment_id is not null, t.repayment_id, null)) as external_repayments_count,
+        sum(abs(iff(r.advance_external_repayment_id is null, t.amount, 0))) as internal_repayment_amount,
+        count(distinct iff(r.advance_external_repayment_id is null, t.repayment_id, null)) as internal_repayments_count
     from
         {{ ref('stg_deel_public__advances') }} adv
         left join {{ active_snapshot('transactions_snapshot') }} t
             on t.advance_id = adv.advance_id
             and t.transaction_type = 'pay_out'
+        left join {{ active_snapshot('repayments_snapshot') }} r
+            on adv.advance_id = r.advance_id
+            and t.repayment_id = r.repayment_id
     group by 1
 ),
 
@@ -31,6 +39,16 @@ withdrawals as (
         and advance_id is not null
     qualify row_number() over (partition by advance_id order by created_at asc) = 1
 
+),
+
+revenue as (
+    select
+        advance_id,
+        sum(amount_usd) as revenue_usd
+    from {{ ref('rev_fx_advance_fee') }}
+    where true
+        and advance_id is not null
+    group by 1
 ),
 
 advance_timestamps as (
@@ -79,8 +97,14 @@ final as (
         case
             when adv.status not in ('declined', 'new') then datediff('day', to_date(adv.due_date), to_date(settled_or_current_date)) <= {{ grace_period_in_days }}
         end as is_within_grace_period,
-        iff(adv.approved_at is not null and adv.status not in ('declined', 'new'), row_number() over(partition by adv.profile_id order by adv.approved_at asc), null) as approved_advance_index,
+        iff(adv.approved_at is not null
+            and adv.status not in ('declined', 'new'), row_number() over(partition by adv.profile_id order by adv.approved_at asc), null) as approved_advance_index,
         (approved_advance_index = 1) as is_new_advance_user,
+        iff(adv.approved_at is not null
+            and adv.status not in ('declined', 'new')
+            and adv.discount_amount > 0
+            and adv.advance_amount > 50, row_number() over(partition by adv.profile_id order by adv.approved_at asc), null) as approved_paid_advance_index,
+        (approved_paid_advance_index = 1) as is_new_paying_advance_user,
         case when adv.status = 'paid' then datediff('day', adv.due_date, adv.settled_at) end as days_to_repay_against_due_date,
         case when adv.status = 'paid' then datediff('day', withdrawn_at, adv.settled_at) end as days_to_repay_against_withdrawn_date,
         adv.due_date,
@@ -89,6 +113,11 @@ final as (
         adv.discount_rate,
         adv.purchased_amount,
         coalesce(rep.repayment_amount, 0) as repayment_amount,
+        coalesce(rep.repayments_count, 0) as repayments_count,
+        coalesce(rep.external_repayment_amount, 0) as external_repayment_amount,
+        coalesce(rep.external_repayments_count, 0) as external_repayments_count,
+        coalesce(rep.internal_repayment_amount, 0) as internal_repayment_amount,
+        coalesce(rep.internal_repayments_count, 0) as internal_repayments_count,
         datediff('day', current_timestamp(), adv.due_date) as days_until_due,
         case
             when adv.advance_amount <= 50 then '1. 0-50'
@@ -104,6 +133,13 @@ final as (
         end as created_date_category, --Column for back-office cleanliness dashboard
         adv.limit_amount,
         adv.limit_version,
+        div0(adv.advance_amount, adv.limit_amount) as out_of_limit_pct,
+        case when out_of_limit_pct < 0.25 then '1. <25%'
+             when out_of_limit_pct < 0.5 then '2. 25-49%'
+             when out_of_limit_pct < 0.75 then '3. 50-74%'
+             when out_of_limit_pct < 1 then '4. 75-99%'
+             when out_of_limit_pct >= 1 then '5. 100%'
+        end as out_of_limit_bucket,
         adv.tos_version,
         iff(adv.approved_at is not null and adv.status != 'declined',
             case when adv.status in ('paid', 'lost') then adv.status
@@ -111,7 +147,8 @@ final as (
                  when datediff('day', adv.due_date, settled_or_current_date) <= 30 then 'overdue'
                  when datediff('day', adv.due_date, settled_or_current_date) > 30 then 'probably lost'
                 end,
-        'not approved/declined') as custom_status
+        'not approved/declined') as custom_status,
+        rev.revenue_usd
     from
         {{ ref('stg_deel_public__advances') }} adv
         left join repayments rep
@@ -120,6 +157,8 @@ final as (
             on at.advance_id = adv.advance_id
         left join withdrawals w
             on adv.advance_id = w.advance_id
+        left join revenue rev
+            on adv.advance_id = rev.advance_id
 )
 
 select *
