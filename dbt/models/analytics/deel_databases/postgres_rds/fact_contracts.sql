@@ -293,7 +293,6 @@ select
     cs.is_active_now,
     bec.has_work_visa,
     bec.has_mobility_management_fee_subscription,
-    cs.data,
     cs.national_register_number,
     cs.created_at,
     cs.updated_at,
