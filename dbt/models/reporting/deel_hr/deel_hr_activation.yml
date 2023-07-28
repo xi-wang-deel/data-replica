@@ -2,7 +2,7 @@ version: 2
 
 models:
 
-  - name: rpt_prm_workload
+  - name: deel_hr_activation
     description: |
       Data Owner: Guillermo Garcia, Deel HR Data Team
       Slack Channel ID: C053J8H89K2
