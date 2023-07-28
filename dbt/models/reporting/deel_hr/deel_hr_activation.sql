@@ -60,7 +60,7 @@ time_off_request_approved_data as (
         organization_id,
         date_trunc(day, approved_at) as request_approved_date
      from {{ ref('time_off_requests') }}
-     where status in ('USED','APPROVED')
+     where status in ('USED', 'APPROVED')
      qualify row_number() over (partition by organization_id order by created_at asc) = 1
      ),
 
