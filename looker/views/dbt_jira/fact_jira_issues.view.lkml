@@ -2740,6 +2740,24 @@ measure: count_qualified_leads {
     drill_fields: [issue_detail*]
   }
 
+  measure: count_escalated {
+    type: sum
+    sql: case
+          when ${was_escalated} = true then 1
+          else 0
+        end;;
+    drill_fields: [issue_detail*]
+  }
+
+  measure: escalated_pct {
+    label: "Escalated %"
+    type: number
+    value_format: "0.0%"
+    sql: ${count_escalated}* 1.0 /NULLIF(${count},0) ;;
+    drill_fields: [issue_detail*]
+    description: "% tickets ever were in Escalated Status"
+  }
+
   measure: count_escalated_to_payments_team {
     type: sum
     sql: case

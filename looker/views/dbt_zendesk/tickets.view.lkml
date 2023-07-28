@@ -621,32 +621,58 @@ view: tickets{
 
     dimension: custom_how_easy_difficult_was_this_to_handle {
     label: "How easy/difficult was this to handle?"
+    group_label: "CX DTS"
     type: string
     sql: ${TABLE}.custom_how_easy_difficult_was_this_to_handle ;;
   }
 
     dimension: custom_agent_feedback {
     label: "Why was difficult to handle - Agent Feedback"
+      group_label: "CX DTS"
     type: string
     sql: ${TABLE}.custom_agent_feedback ;;
   }
 
     dimension: custom_is_there_a_relevant_open_deel_article {
     label: "Is there a relevant OpenDeel article?"
+      group_label: "CX DTS"
     type: string
     sql: ${TABLE}.custom_is_there_a_relevant_open_deel_article ;;
   }
 
   dimension: custom_link_to_open_deel_article_used {
     label: "Link to OpenDeel article used"
+    group_label: "CX DTS"
     type: string
     sql: ${TABLE}.custom_link_to_open_deel_article_used ;;
   }
 
-    dimension: custom_was_screen_sharing_used {
+  dimension: custom_was_screen_sharing_used {
     label: "Was screen sharing used?"
+      group_label: "CX DTS"
     type: string
     sql: ${TABLE}.custom_was_screen_sharing_used ;;
+  }
+
+  dimension: agent_filling_ticket_name {
+    label: "DTS Agent"
+    group_label: "CX DTS"
+    type: string
+    sql: ${TABLE}.agent_filling_ticket_name ;;
+  }
+
+  dimension: agent_filling_ticket_team {
+    label: "DTS Team"
+    group_label: "CX DTS"
+    type: string
+    sql: ${TABLE}.agent_filling_ticket_team ;;
+  }
+
+  dimension: agent_filling_ticket_pod {
+    label: "DTS POD"
+    group_label: "CX DTS"
+    type: string
+    sql: ${TABLE}.agent_filling_ticket_pod ;;
   }
 
   dimension: domain_product_team {
@@ -5295,6 +5321,86 @@ view: tickets{
     drill_fields: [score_detail*]
   }
 
+  dimension: is_dts_difficult {
+    group_label: "CX DTS measures"
+    type: yesno
+    hidden: yes
+    sql: ${custom_how_easy_difficult_was_this_to_handle} in ('4 - difficult', '5 - very difficult');;
+    drill_fields: [dts_detail*]
+  }
+
+  measure: count_dts_score_4_or_5  {
+    group_label: "CX DTS measures"
+    label: "Count Difficult (4&5)"
+    type: count_distinct
+    filters: {
+      field: is_dts_difficult
+      value: "Yes"
+    }
+    sql: ${id};;
+    drill_fields: [dts_detail*]
+  }
+
+  measure: count_dts_responses {
+    type: count_distinct
+    group_label: "CX DTS measures"
+    sql: case
+            when ${custom_how_easy_difficult_was_this_to_handle} is not null then ${id}
+         end ;;
+    html: {{ rendered_value }} ({{ count_percent._rendered_value }});;
+    drill_fields: [dts_detail*]
+  }
+
+  measure: pct_dts_difficult {
+    group_label: "CX DTS measures"
+    label: "% DTS Difficult (4&5)"
+    value_format: "0.00\%"
+    type: number
+    sql: 1.00 * ${count_dts_score_4_or_5}/nullif(${count_dts_responses},0) * 100 ;;
+    drill_fields: [dts_detail*]
+  }
+
+  measure: count_screen_shared  {
+    group_label: "CX DTS measures"
+    label: "Count Screenshared"
+    type: count_distinct
+    filters: {
+      field: custom_was_screen_sharing_used
+      value: "Yes"
+    }
+    sql: ${id};;
+    drill_fields: [dts_detail*]
+  }
+
+  measure: count_screenshared_responses {
+    type: count_distinct
+    group_label: "CX DTS measures"
+    sql: case
+            when ${custom_was_screen_sharing_used} is not null then ${id}
+         end ;;
+    html: {{ rendered_value }} ({{ count_percent._rendered_value }});;
+    drill_fields: [dts_detail*]
+  }
+
+  measure: pct_screenshared {
+    group_label: "CX DTS measures"
+    label: "% Screenshared"
+    value_format: "0.00\%"
+    type: number
+    sql: 1.00 * ${count_screen_shared}/nullif(${count_screenshared_responses},0) * 100 ;;
+    drill_fields: [dts_detail*]
+  }
+
+  measure: count_is_there_relevant_opendeel_article_responses {
+    type: count_distinct
+    group_label: "CX DTS measures"
+    sql: case
+            when ${custom_is_there_a_relevant_open_deel_article} is not null then ${id}
+         end ;;
+    html: {{ rendered_value }} ({{ count_percent._rendered_value }});;
+    drill_fields: [dts_detail*]
+  }
+
   dimension: is_chats_breach_higher_1m {
     group_label: "CX measures"
     type: yesno
@@ -6042,6 +6148,10 @@ view: tickets{
       groups.name,
       csm_minutes_seconds_to_first_response
     ]
+  }
+
+    set: dts_detail {
+    fields: [ticket_link , created_date, status, via_channel, requester.name, agent_filling_ticket_name, custom_was_screen_sharing_used, custom_how_easy_difficult_was_this_to_handle, custom_is_there_a_relevant_open_deel_article, custom_link_to_open_deel_article_used, custom_agent_feedback]
   }
 
   set: breached_at_detail {

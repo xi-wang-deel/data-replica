@@ -69,7 +69,13 @@ with final as (
         tic.custom_domain,
         tic.custom_internal_help_reason,
         tic.custom_why_sla_missed_ as custom_why_sla_missed,
-        iff(tic.custom_how_easy_difficult_was_this_to_handle_ in ('ticket_very_easy', 'ticket_easy', 'ticket_neutral', 'ticket_difficult', 'ticket_very_difficult'), tic.custom_how_easy_difficult_was_this_to_handle_, null) as custom_how_easy_difficult_was_this_to_handle,
+        case
+            when tic.custom_how_easy_difficult_was_this_to_handle_ = 'ticket_very_easy' then '1 - very easy'
+            when tic.custom_how_easy_difficult_was_this_to_handle_ = 'ticket_easy' then '2 - easy'
+            when tic.custom_how_easy_difficult_was_this_to_handle_ = 'ticket_neutral' then '3 - neutral'
+            when tic.custom_how_easy_difficult_was_this_to_handle_ = 'ticket_difficult' then '4 - difficult'
+            when tic.custom_how_easy_difficult_was_this_to_handle_ = 'ticket_very_difficult' then '5 - very difficult'
+        end as custom_how_easy_difficult_was_this_to_handle,
         tic.custom_agent_feedback,
         case
             when tic.custom_is_there_a_relevant_open_deel_article_ = 'open_deel_used_yes' then 'Yes'

@@ -45,6 +45,21 @@ deel_decision_on_root_cause as (----esto deberia ser en mart
     group by 1
 ),
 
+agents_filling_in_ticket as (
+select
+    t.ticket_id,
+    max(iff(t.field_name = 'How easy/difficult was this to handle?', t.user_id, null)) as agent_filling_difficulty,
+    max(iff(t.field_name = 'Agent Feedback', t.user_id, null)) as agent_filling_feedback,
+    max(iff(t.field_name = 'Is there a relevant OpenDeel article?', t.user_id, null)) as agent_filling_if_article,
+    max(iff(t.field_name = 'Link to OpenDeel article used', t.user_id, null)) as agent_filling_article_link,
+    max(iff(t.field_name = 'Was screen sharing used?', t.user_id, null)) as agent_filling_screemsharing
+from
+    zd_tickets_field_history as t
+where t.field_name in ('How easy/difficult was this to handle?', 'Agent Feedback', 'Is there a relevant OpenDeel article?', 'Link to OpenDeel article used', 'Was screen sharing used?')
+  and t.is_update_active = 'Yes'
+group by 1
+),
+
 last_comment as (
     select
         ticket_id,
@@ -247,6 +262,9 @@ select
     t.custom_is_there_a_relevant_open_deel_article,
     t.custom_link_to_open_deel_article_used,
     t.custom_was_screen_sharing_used,
+    ur7.name as agent_filling_ticket_name,
+    ur7.support_team_lead as agent_filling_ticket_team,
+    ur7.pod_affiliation as agent_filling_ticket_pod,
     t.hrx_form_sla_breached_explain_what_happened,
     t.hrx_form_why_was_sla_breached,
     dar.deel_advance_decision,
@@ -528,4 +546,7 @@ left join count_comments as tc
     on tc.ticket_id = t.ticket_id
 left join count_l2_escalated_tickets as l2e
     on l2e.ticket_id = t.ticket_id
-
+left join agents_filling_in_ticket as afi
+    on afi.ticket_id = t.ticket_id
+left join zd_users as ur7
+    on ur7.user_id = coalesce(afi.agent_filling_difficulty, afi.agent_filling_feedback, afi.agent_filling_if_article, afi.agent_filling_article_link, afi.agent_filling_screemsharing)

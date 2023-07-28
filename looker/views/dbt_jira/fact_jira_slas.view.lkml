@@ -133,6 +133,37 @@ view: fact_jira_slas {
   }
 
 ######## MEASURES ##########
+  measure: count {
+    label: "Count SLA"
+    type: count
+    drill_fields: [sla_detail*]
+  }
+
+  measure: count_percent {
+    type: percent_of_total
+    hidden: yes
+    sql: ${count} ;;
+  }
+
+  measure: count_sla_breached {
+    label: "Count SLA Breached"
+    type: count_distinct
+    sql: case
+            when ${is_sla_breached} = 'Yes' then ${issue_id}
+         end ;;
+    drill_fields: [sla_detail*]
+  }
+
+  measure: pct_sla_breached {
+    label: "% SLA Breached"
+    value_format: "0.00\%"
+    type: number
+    sql: 1.00 * ${count_sla_breached}/nullif(${count},0) * 100 ;;
+    drill_fields: [sla_detail*]
+  }
+
+
+
 
   measure: avg_hs_sla_open {
     type: average
@@ -194,6 +225,17 @@ view: fact_jira_slas {
     WHEN {% parameter timeframe_picker %} = 'Week' THEN to_char(${sla_breached_at_week})
     WHEN {% parameter timeframe_picker %} = 'Month' THEN to_char(${sla_breached_at_month})
     WHEN {% parameter timeframe_picker %} = 'Quarter' THEN to_char(${sla_breached_at_quarter})
+    END ;;
+  }
+
+  dimension: dynamic_timeframe_sla_start_time {
+    type: string
+    sql:
+    CASE
+    WHEN {% parameter timeframe_picker %} = 'Date' THEN to_char(${sla_start_time_date})
+    WHEN {% parameter timeframe_picker %} = 'Week' THEN to_char(${sla_start_time_week})
+    WHEN {% parameter timeframe_picker %} = 'Month' THEN to_char(${sla_start_time_month})
+    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN to_char(${sla_start_time_quarter})
     END ;;
   }
 
