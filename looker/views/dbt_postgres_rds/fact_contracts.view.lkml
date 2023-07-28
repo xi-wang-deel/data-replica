@@ -404,12 +404,7 @@ view: fact_contracts {
     type: string
     sql: ${TABLE}."COUNTRY_SPECIFIC_CHECK_ITEMS_DONE" ;;
   }
-
-  dimension: data {
-    type: string
-    sql: ${TABLE}."DATA" ;;
-  }
-
+  
   dimension_group: created_at {
     type: time
     sql: ${TABLE}."CREATED_AT" ;;

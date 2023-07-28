@@ -1,7 +1,8 @@
 # general
 
 {% docs stg_salesforce_deel__partition_date %}
-For daily snapshot, the date when the snapshot was taken
+For daily snapshot, at the end of the day when the snapshot was taken. Since we take the snapshot at the end of the day, 
+objects created on the partition date itself will be included
 {% enddocs %}
 
 # stg_salesforce_deel__accounts

@@ -512,9 +512,6 @@ models:
       - name: is_active_now
         description: "Boolean flag to identify if contract is currently active"
 
-      - name: data
-        description: "JSON with additional information (Mandatory documents, main income and using sav "
-
       - name: created_at
         description: "Contract creation date"
 

@@ -40,6 +40,11 @@ view: time_off_requests {
     sql: ${TABLE}."DESCRIPTION" ;;
   }
 
+  dimension: type {
+    type: string
+    sql: ${TABLE}."TIME_OFF_TYPE" ;;
+  }
+
   dimension_group: event {
     type: time
     timeframes: [
