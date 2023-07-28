@@ -38,6 +38,7 @@ with base_sessions as (
             when s.referrer ilike '%blog%' and utm_source is null and utm_medium is null then 'content'
             when coalesce(landing_page_query, referrer, utm_medium, utm_source, utm_campaign, utm_content, utm_term) is null and landing_page = 'www.deel.com/' then 'organic'
             when coalesce(landing_page_query, utm_medium, utm_source, utm_campaign, utm_content, utm_term) is null and (referrer ilike '%letsdeel%' or referrer ilike '%deel%') and referrer not ilike '%?%' then 'organic'
+            when coalesce(landing_page_query, utm_medium, utm_source, utm_campaign, utm_content, utm_term) is null and (referrer like '%google%' or referrer like '%bing%' or referrer like '%duckduckgo%' or referrer like '%yahoo%') then 'organic'
         end as utm_medium,
         --s.utm_source,
         case
@@ -46,6 +47,7 @@ with base_sessions as (
             when s.referrer ilike '%blog%' and utm_source is null and utm_medium is null then 'organic'
             when coalesce(landing_page_query, referrer, utm_medium, utm_source, utm_campaign, utm_content, utm_term) is null and landing_page = 'www.deel.com/' then 'direct'
             when coalesce(landing_page_query, utm_medium, utm_source, utm_campaign, utm_content, utm_term) is null and (referrer ilike '%letsdeel%' or referrer ilike '%deel%') and referrer not ilike '%?%' then 'self-referrer'
+            when coalesce(landing_page_query, utm_medium, utm_source, utm_campaign, utm_content, utm_term) is null and (referrer like '%google%' or referrer like '%bing%' or referrer like '%duckduckgo%' or referrer like '%yahoo%') then 'organic'
         end as utm_source,
         --s.utm_term,
         case
