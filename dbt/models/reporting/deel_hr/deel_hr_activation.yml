@@ -1,0 +1,18 @@
+version: 2
+
+models:
+
+  - name: rpt_prm_workload
+    description: |
+      Data Owner: Guillermo Garcia, Deel HR Data Team
+      Slack Channel ID: C053J8H89K2
+      
+      Description: Part of the Deel HR Activation project, this model generates a list of all Deel HR organizations with important data points to analyze activation into Deel HR.
+
+    columns:
+      - name: organization_id
+        description: |
+          {{ doc("deel_hr_deel_hr_activation__organization_id") }}
+        tests:
+          - unique
+          - not_null
