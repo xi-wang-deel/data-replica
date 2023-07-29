@@ -42,20 +42,33 @@ tickets as (
         t.custom_employee_country,
         zd.last_chat_load_root_cause,
         count(t.ticket_id) as tickets,
-        count_if(zd.last_chat_load_root_cause ilike ('%pension%')) as count_l1_pension_tickets,
-        count_if(zd.last_chat_load_root_cause ilike ('%pension%') and t.tags_escalated_from_support = 1) as count_l2_pension_tickets,
-        count_if(zd.last_chat_load_root_cause ilike ('%benefit%')
-            and zd.last_chat_load_root_cause not ilike ('%pension%')) as count_l1_health_tickets,
-        count_if(zd.last_chat_load_root_cause ilike ('%benefit%')
-            and zd.last_chat_load_root_cause not ilike ('%pension%') and t.tags_escalated_from_support = 1)
+        count_if(
+            zd.last_chat_load_root_cause ilike ('%pension%')
+            and g.group_category = 'L1 Support')
+        as count_l1_pension_tickets,
+        count_if(
+            zd.last_chat_load_root_cause ilike ('%pension%')
+            and g.group_category = 'L2 Support')
+        as count_l2_pension_tickets,
+        count_if(
+            zd.last_chat_load_root_cause ilike ('%benefit%')
+            and zd.last_chat_load_root_cause not ilike ('%pension%')
+            and g.group_category = 'L1 Support')
+        as count_l1_health_tickets,
+        count_if(
+            zd.last_chat_load_root_cause ilike ('%benefit%')
+            and zd.last_chat_load_root_cause not ilike ('%pension%')
+            and g.group_category = 'L2 Support')
         as count_l2_health_tickets
     from {{ ref('zendesk_support_deel__tickets') }} as t
+        left join {{ ref('zendesk_support_deel__groups') }} as g
+            on g.group_id = t.group_id
+            and g.group_category in ('L1 Support', 'L2 Support')
         left join {{ ref('zd_chatloads_per_active') }} as zd
             on zd.ticket_id = t.ticket_id
             and zd.last_chat_load_root_cause ilike ('%benefits%') -- pension / health
             and t.custom_employee_country is not null
             and t.via_channel != 'side_conversation'
-            and zd.group_name in ('Support L1', 'Norah')
     group by 1,2,3
 ),
 
