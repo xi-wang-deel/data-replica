@@ -34,6 +34,7 @@ final as (
         a.partner_type,
         a.partner_priority,
         a.account_company_size,
+        a.account_company_size_segment,
         a.account_industry,
 
         -- Numerics
