@@ -41,6 +41,8 @@ select
     -- IDs
     opportunities.opportunity_id,
     opportunities.opportunity_owner_id,
+    opportunities.opportunity_sdr_owner_id,
+    opportunities.opportunity_main_contact_id,
     opportunities.account_id,
     accounts.organization_id,
 
@@ -82,6 +84,7 @@ select
     -- Owner Fields
     {{ dbt_utils.star(from=ref('int_salesforce_opportunity_owners'), except=['opportunity_id',
                                                                       'opportunity_owner_id',
+                                                                      'opportunity_sdr_owner_id',
                                                                       'opportunity_created_at']) }}
 
 from opportunities

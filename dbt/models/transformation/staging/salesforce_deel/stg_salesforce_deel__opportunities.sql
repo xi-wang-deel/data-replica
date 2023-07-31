@@ -13,8 +13,8 @@ with final as (
         id as opportunity_id,
         owner_id as opportunity_owner_id,
         account_id,
-        contact_id as main_contact_id,
-        sdr_owner_user_c as sdr_owner_id,
+        contact_id as opportunity_main_contact_id,
+        sdr_owner_user_c as opportunity_sdr_owner_id,
 
         -- Strings
         name as opportunity_name,

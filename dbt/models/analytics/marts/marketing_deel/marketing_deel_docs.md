@@ -26,7 +26,7 @@ The first time a user opted out from being contacted from an email
 The first time a user marked an email as spam
 {% enddocs %}
 
-
+# paid_marketing_performance
 {% docs marketing_deel_paid_marketing_performance__date_campaign_country_id %}
 Hash of traffic_date, utm_source, utm_medium, campaign_name + iso_country_code_2, the grain of the 
 paid_marketing_performance model
@@ -67,4 +67,26 @@ On Deel's side:
 {% docs marketing_deel_paid_marketing_performance__num_prospects %}
 Number of attributed prospects, using:
 doc("deel_marketing_int_attribution__prospect_multiplier")
+{% enddocs %}
+
+# salesforce_opportunities
+{% docs salesforce_opportunities__opportunity_owner_id_account_creation %}
+User ID of the owner of the opportunity at the time it was created
+{% enddocs %}
+
+{% docs salesforce_opportunities__opportunity_main_contact_id_account_creation %}
+User ID of the main contact at the time of opportunity creation
+{% enddocs %}
+
+{% docs salesforce_opportunities__opportunity_sdr_owner_id_account_creation %}
+User ID of the SDR Owner at the time of opportunity creation
+{% enddocs %}
+
+# salesforce_accounts
+{% docs salesforce_accounts__account_owner_id_current %}
+User ID of the current account owner
+{% enddocs %}
+
+{% docs salesforce_accounts__account_owner_id_account_creation %}
+User ID of the account owner at the time when the account was created
 {% enddocs %}

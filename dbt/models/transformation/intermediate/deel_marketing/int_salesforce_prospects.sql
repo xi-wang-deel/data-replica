@@ -42,7 +42,7 @@ contact_opportunity as (
             when opportunities.sales_qualified_date is not null then 1
             else 0
         end as priority,
-        case when contact_roles.contact_id = opportunities.main_contact_id then 1 else 0 end as main_contact
+        case when contact_roles.contact_id = opportunities.opportunity_main_contact_id then 1 else 0 end as main_contact
     from contact_roles
         join opportunities
             on contact_roles.opportunity_id = opportunities.opportunity_id
