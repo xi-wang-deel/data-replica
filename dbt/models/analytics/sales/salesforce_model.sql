@@ -180,8 +180,8 @@ select
     oli.has_ever_hr_product,
     oli.has_mobility_product,
     -- OPPORTUNITY TEAM MEMBER SECTION
-    coalesce(otm.team_member_name, ppm.partnership_manager) as opportunity_partnership_manager,
-    coalesce(otm.team_member_name, pricebook.partnership_manager) as true_partner_manager,
+    coalesce(pm.opportunity_team_partnership_manager, ppm.partnership_manager) as opportunity_partnership_manager,
+    coalesce(pm.opportunity_team_partnership_manager, pricebook.partnership_manager) as true_partner_manager,
     o.op_created_by_user_name,
     -- ACCOUNTS SECTION
     a.account_id,
