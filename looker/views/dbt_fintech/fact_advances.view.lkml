@@ -97,6 +97,12 @@ view: fact_advances {
     description: "True for the first approved advance for contractor_id."
   }
 
+  dimension: is_new_paying_advance_user {
+    type: yesno
+    sql: ${TABLE}."IS_NEW_PAYING_ADVANCE_USER";;
+    description: "True for the first approved advance where advance amount > $50 and discount amount > $0 for contractor_id."
+  }
+
   dimension: has_been_overdue {
     type: yesno
     sql: ${TABLE}."HAS_BEEN_OVERDUE";;
@@ -157,6 +163,12 @@ view: fact_advances {
     type: number
     sql: ${TABLE}."APPROVED_ADVANCE_INDEX" ;;
     description: "Index of approved advances or advances with status not equal to declined/new over contractor_id ordered by approved_at ascending."
+  }
+
+  dimension: paid_advance_index {
+    type: number
+    sql: ${TABLE}."PAID_ADVANCE_INDEX" ;;
+    description: "Index of paid advances or advances with status not equal to declined/new and advance amount > $50 and discount amount > $0 over contractor_id ordered by approved_at ascending."
   }
 
   dimension: discount_rate {
@@ -236,6 +248,13 @@ view: fact_advances {
     type: string
     sql: ${TABLE}."CUSTOM_STATUS" ;;
     description: "Suppose the advance was approved and not declined. In that case, custom_status shows status = active —> in progress, the advance wasn't paid within 30 days after due_date —> overdue, the advance wasn't paid >30 days after due date —> probably lost, else it shows statuses like: active, paid, lost, not approved/declined."
+  }
+
+  dimension: out_of_limit_bucket {
+    type: string
+    label: "% of Advance Limit Taken Bucket"
+    sql: ${TABLE}."OUT_OF_LIMIT_BUCKET" ;;
+    description: "The percentage of advance limit taken in buckets."
   }
 
   ######################
@@ -411,7 +430,7 @@ view: fact_advances {
     drill_fields: [contractor_id, status]
   }
 
-  measure: total_revenue_amount {
+  measure: total_projected_revenue_amount {
     type: sum
     sql: case
           when ${status} not in ('new', 'pending', 'declined') then ${discount_amount}
@@ -419,6 +438,18 @@ view: fact_advances {
         end;;
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0.00,\"K\";$0.00"
     drill_fields: [contractor_id, status]
+    description: "The sum of discount amount where status != new, pending or declined."
+  }
+
+  measure: total_actual_revenue_amount {
+    type: sum
+    sql: case
+          when ${status} in ('paid') then ${discount_amount}
+          else 0
+        end;;
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0.00,\"K\";$0.00"
+    drill_fields: [contractor_id, status]
+    description: "The sum of discount amount where status = paid."
   }
 
   measure: total_purchased_amount_paid {
@@ -555,6 +586,15 @@ view: fact_advances {
     sql:  ${contractor_id} ;;
     filters: [is_new_advance_user: "yes"]
     drill_fields: [contractor_id, status]
+    description: "The number of users who took their 1st approved advance."
+  }
+
+  measure: count_new_paying_users {
+    type: count_distinct
+    sql:  ${contractor_id} ;;
+    filters: [is_new_paying_advance_user: "yes"]
+    drill_fields: [contractor_id, status]
+    description: "The number of users who paid their 1st advance."
   }
 
   measure: avg_days_to_repay_since_withdrawn {
@@ -564,6 +604,83 @@ view: fact_advances {
     drill_fields: [contractor_id, status]
     description: "Time in days to settle after withdrawn_at."
   }
+
+  measure: count_external_repayments {
+    type: sum
+    sql:  ${external_repayments_count} ;;
+    drill_fields: [contractor_id, status]
+    description: "The number of external repayments user did to repay the advance."
+  }
+
+  measure: total_amount_external_repayments {
+    type: sum
+    sql:  ${external_repayment_amount} ;;
+    drill_fields: [contractor_id, status]
+    description: "The amount of external repayments."
+  }
+
+  measure: count_internal_repayments {
+    type: sum
+    sql:  ${internal_repayments_count} ;;
+    drill_fields: [contractor_id, status]
+    description: "The number of internal repayments user did to repay the advance."
+  }
+
+  measure: total_amount_internal_repayments {
+    type: sum
+    sql:  ${internal_repayment_amount} ;;
+    drill_fields: [contractor_id, status]
+    description: "The amount of internal repayments."
+  }
+
+  measure: total_advance_limit_amount {
+    type: sum
+    sql: case
+          when ${status} not in ('new', 'pending', 'declined') then ${limit_amount}
+          else 0
+        end;;
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0.00,\"K\";$0.00"
+    drill_fields: [contractor_id, status]
+  }
+
+  measure: pct_out_of_limit_approved {
+    type: number
+    label: "% of Advance Limit Taken"
+    sql: ${total_advance_amount} / nullif(${total_advance_limit_amount}, 0) ;;
+    drill_fields: [contractor_id, status]
+    value_format: "0.0%"
+    drill_fields: [contractor_id, status]
+    description: "The percentage of advance limit taken."
+  }
+
+  measure: total_actual_fx_revenue_amount {
+    type: sum
+    sql: case
+          when ${status} in ('paid') then ${fx_revenue_usd}
+          else 0
+        end;;
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0.00,\"K\";$0.00"
+    drill_fields: [contractor_id, status]
+    description: "Total fx revenue in USD."
+  }
+
+  measure: total_actual_loss_amount {
+    type: sum
+    sql:  ${advance_amount} ;;
+    filters: [days_in_overdue: ">30", status = "overdue"]
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0.00,\"K\";$0.00"
+    drill_fields: [contractor_id, status]
+    description: "The advance amount of overdue advances for more than 30 days."
+  }
+
+  measure: total_actual_profit_amount {
+    type: sum
+    sql: ${total_actual_revenue_amount} - ${total_actual_loss_amount} ;;
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0.00,\"K\";$0.00"
+    drill_fields: [contractor_id, status]
+    description: "Discount amount of paid advances excluding advance amount of overdue advances for more than 30 days."
+  }
+
 
   set: detail {
     fields: [

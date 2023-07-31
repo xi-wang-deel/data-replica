@@ -44,7 +44,7 @@ withdrawals as (
 revenue as (
     select
         advance_id,
-        sum(amount_usd) as revenue_usd
+        sum(amount_usd) as fx_revenue_usd
     from {{ ref('rev_fx_advance_fee') }}
     where true
         and advance_id is not null
@@ -103,8 +103,8 @@ final as (
         iff(adv.approved_at is not null
             and adv.status not in ('declined', 'new')
             and adv.discount_amount > 0
-            and adv.advance_amount > 50, row_number() over(partition by adv.profile_id order by adv.approved_at asc), null) as approved_paid_advance_index,
-        (approved_paid_advance_index = 1) as is_new_paying_advance_user,
+            and adv.advance_amount > 50, row_number() over(partition by adv.profile_id order by adv.approved_at asc), null) as paid_advance_index,
+        (paid_advance_index = 1) as is_new_paying_advance_user,
         case when adv.status = 'paid' then datediff('day', adv.due_date, adv.settled_at) end as days_to_repay_against_due_date,
         case when adv.status = 'paid' then datediff('day', withdrawn_at, adv.settled_at) end as days_to_repay_against_withdrawn_date,
         adv.due_date,
@@ -148,7 +148,7 @@ final as (
                  when datediff('day', adv.due_date, settled_or_current_date) > 30 then 'probably lost'
                 end,
         'not approved/declined') as custom_status,
-        rev.revenue_usd
+        rev.fx_revenue_usd
     from
         {{ ref('stg_deel_public__advances') }} adv
         left join repayments rep
