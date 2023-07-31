@@ -122,15 +122,16 @@ class VitallyOperator(BaseOperator):
                         break
 
                 table_names = self._get_tables(list(result.keys()))
-                [
-                    self._holder(
-                        f"vitally_api_{table}{archived_str}", result.pop(table)
-                    )
-                    if table.lower()
-                    not in ["assignedto", "completedby", "author", "account"]
-                    else result.pop(table)
-                    for table in table_names
-                ]
+                if endpoint.lower() not in ("projects"):
+                    [
+                        self._holder(
+                            f"vitally_api_{table}{archived_str}", result.pop(table)
+                        )
+                        if table.lower()
+                        not in ["assignedto", "completedby", "author", "account"]
+                        else result.pop(table)
+                        for table in table_names
+                    ]
 
                 self._holder(table_name, result)
         return
