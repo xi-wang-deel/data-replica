@@ -1,8 +1,10 @@
+-- fact_jira_issues.sql
+
 {{ config(
-    materialized = "table",
+    materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = "jira",
-    tags = ["jira"]
+    schema = 'jira',
+    tags = ['jira']
 ) }}
 
 with int_jira_issues as (
@@ -374,7 +376,8 @@ final as (
         ji.last_comment_date,
         ji.last_field_update_date,
         ji.first_status_update_at,
-        ji.release_date,
+        ji.first_release_date,
+        ji.current_release_date,
         ji.gm_visa_issuance_date,
         ji.gm_visa_expiration_date,
         ji.gm_pa_fee_invoice_issued_date,

@@ -1,7 +1,9 @@
+-- int_jira_issues.sql
+
 {{ config(
-    materialized = "table",
-    schema = "jira",
-    tags = ["jira"]
+    materialized = 'table',
+    schema = 'jira',
+    tags = ['jira']
 ) }}
 
 {% set custom_field_id_list = ('assignee', 'customfield_11196', 'customfield_11195', 'customfield_11145', 'customfield_11108', 'customfield_11192', 'customfield_11109', 'customfield_11193' , 'customfield_11194', 'customfield_10079', 'customfield_10316', 'customfield_10000', 'customfield_10893', 'customfield_10012', 'customfield_10931', 'customfield_10932', 'customfield_10892', 'customfield_10894', 'customfield_10895', 'customfield_10891', 'customfield_11181', 'customfield_10927', 'customfield_10808', 'customfield_10732', 'customfield_11154', 'customfield_10011', 'customfield_10014', 'customfield_11048', 'customfield_11049', 'customfield_10672', 'customfield_11136', 'customfield_11053', 'customfield_10010', 'customfield_10010', 'customfield_10010', 'customfield_10026', 'customfield_10080', 'customfield_10485', 'customfield_10172', 'customfield_10015', 'customfield_10393', 'customfield_10391', 'customfield_10390', 'customfield_10203', 'customfield_10412', 'customfield_10413', 'customfield_10411', 'customfield_10403', 'customfield_10405', 'customfield_10445', 'customfield_10446', 'customfield_10458', 'customfield_10439', 'customfield_10460', 'customfield_10461', 'customfield_10440', 'customfield_10443', 'customfield_10462', 'customfield_10466', 'customfield_10463', 'customfield_10441', 'customfield_10449', 'customfield_10438', 'customfield_10444', 'customfield_10442', 'customfield_10453', 'customfield_10454', 'customfield_10665', 'customfield_10705', 'customfield_10749', 'customfield_10706', 'customfield_10748', 'customfield_10747', 'customfield_10708', 'customfield_10714', 'customfield_10709', 'customfield_10712', 'customfield_10717', 'customfield_10707', 'customfield_10711', 'customfield_10716', 'customfield_10713', 'customfield_10715', 'customfield_10828', 'customfield_10411', 'customfield_10437', 'customfield_10136', 'customfield_10197', 'customfield_10416', 'customfield_10494', 'customfield_10808', 'customfield_10645', 'customfield_10010', 'customfield_10459', 'customfield_10685', 'customfield_10627', 'customfield_10702', 'customfield_10736', 'customfield_10910', 'customfield_10213', 'customfield_10745', 'customfield_11249', 'customfield_10384', 'customfield_10678', 'customfield_11253', 'customfield_10410', 'customfield_10310', 'customfield_10903', 'customfield_10835', 'customfield_10879', 'customfield_10938', 'customfield_10777', 'customfield_11226', 'customfield_12417', 'customfield_12384', 'customfield_10023',
@@ -226,7 +228,7 @@ active_issue_field_history_fields as ( --retrieve all active_issue_field_history
                                 and ifh.l2_and_l3_main_or_sub_category_field_updated_order_asc = 1, fo.field_option_name, null)) as l2_and_l3_main_or_sub_category,
         min(iff(ifh.field_id = 'customfield_12417', fo.field_option_name, null)) as issue_domain,
          --go_to_market_project
-         min(iff(ifh.field_id = 'customfield_10893', ifh.value, null)) as release_date,
+         min(iff(ifh.field_id = 'customfield_10893', ifh.value, null))::date as current_release_date,
          min(iff(ifh.field_id = 'customfield_10012', fo.field_option_name, null)) as release_status,
          min(iff(ifh.field_id = 'customfield_10931', ifh.value, null)) as release_pm,
          min(iff(ifh.field_id = 'customfield_10932', ifh.value, null)) as product_ops,
@@ -482,7 +484,8 @@ int_jira_changelogs_fields as (--retrieve all int_jira_changelogs fields
          max(ijc.field_updated_at) as last_field_update_date,
          max(iff(ijc.field_name = 'Status' and ijc.status_update ilike 'reopened', ijc.field_updated_at, null)) as last_reopening,
          sum(iff(ijc.field_name = 'Status' and ijc.status_update ilike 'reopened', 1, null)) as times_reopened,
-         min(iff(ijc.status_update = 'Enquiry', true, null)) as was_ever_on_3rd_party_enquiry_status
+         min(iff(ijc.status_update = 'Enquiry', true, null)) as was_ever_on_3rd_party_enquiry_status,
+         min(iff(ijc.field_name = 'Release date GTM', ijc.field_value_updated, null))::date as first_release_date
 
     from
      int_jira_changelogs as ijc
@@ -657,7 +660,8 @@ final as ( -- final to combine all CTEs
         aifhf.issue_domain,
         aifhf.l2_and_l3_main_or_sub_category,
         ---go_to_market_project
-        aifhf.release_date,
+        ijcf.first_release_date,
+        aifhf.current_release_date,
         aifhf.release_status,
         aifhf.release_pm,
         aifhf.product_ops,
@@ -1000,7 +1004,5 @@ final as ( -- final to combine all CTEs
         on sst.issue_id = ilsp.issue_id
 )
 
-select
-    *
-from
-    final
+select *
+from final
