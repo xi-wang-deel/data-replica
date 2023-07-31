@@ -120,3 +120,5 @@ explore: hris_termination_details {
     sql_on: ${fact_contracts.client_legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
   }
 }
+
+explore: deel_hr_activation {}
