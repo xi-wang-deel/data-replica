@@ -20,12 +20,19 @@ class VitallyOperator(BaseOperator):
         [
             self._fetch_records(endpoint)
             # for endpoint in ["conversations", "tasks", "accounts", "notes", "users"]
-            for endpoint in ["conversations", "tasks", "accounts", "notes", "admins"]
+            for endpoint in [
+                "conversations",
+                "tasks",
+                "accounts",
+                "notes",
+                "admins",
+                "projects",
+            ]
         ]
 
         [
             self._fetch_records(endpoint, archived_flag=True)
-            for endpoint in ["tasks", "notes"]
+            for endpoint in ["tasks", "notes", "projects"]
         ]
 
         if not self.tables:

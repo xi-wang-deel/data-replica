@@ -1,5 +1,6 @@
 import os
 import logging
+
 # from datetime import datetime, timezone
 from typing import Any, Dict, List, Tuple
 from airflow.models.baseoperator import BaseOperator
@@ -21,6 +22,8 @@ class VitallyProjectsOperator(BaseOperator):
             # for endpoint in ["conversations", "tasks", "accounts", "notes", "users"]
             for endpoint in ["projects"]
         ]
+
+        [self._fetch_records(endpoint, archived_flag=True) for endpoint in ["projects"]]
 
         if not self.tables:
             logging.info("There is no new data to process")
