@@ -39,6 +39,11 @@ view: employee_tax_documents {
     sql: ${TABLE}."COUNTRY" ;;
   }
 
+   dimension: contract_oid {
+    type: string
+    sql: ${TABLE}."CONTRACT_OID" ;;
+  }
+
   dimension_group: created {
     type: time
     timeframes: [

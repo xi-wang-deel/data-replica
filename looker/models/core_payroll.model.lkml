@@ -48,6 +48,14 @@ explore: employee_tax_documents {
     relationship: many_to_one
     sql_on: ${employee_tax_documents.client_legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
   }
+
+  join: dim_profile {
+    view_label: "Approver Profile Info"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${employee_tax_documents.approved_by_id} = ${dim_profile.profile_id} ;;
+    fields: [dim_profile.email, dim_profile.name]
+  }
 }
 
 explore: gross_to_net_payroll_reports {
