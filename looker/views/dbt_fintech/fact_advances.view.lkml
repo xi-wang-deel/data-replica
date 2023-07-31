@@ -189,6 +189,36 @@ view: fact_advances {
     description: "Amount repaid to date."
   }
 
+  dimension: fx_revenue_usd {
+    type: number
+    sql: coalesce(${TABLE}."FX_REVENUE_USD", 0) ;;
+    description: "Amount of fx revenue."
+  }
+
+  dimension: external_repayments_count {
+    type: number
+    sql: coalesce(${TABLE}."EXTERNAL_REPAYMENTS_COUNT", 0) ;;
+    description: "Amount of fx revenue."
+  }
+
+  dimension: internal_repayments_count {
+    type: number
+    sql: coalesce(${TABLE}."INTERNAL_REPAYMENTS_COUNT", 0) ;;
+    description: "Amount of fx revenue."
+  }
+
+  dimension: external_repayment_amount {
+    type: number
+    sql: coalesce(${TABLE}."EXTERNAL_REPAYMENTS_AMOUNT", 0) ;;
+    description: "Amount of fx revenue."
+  }
+
+  dimension: internal_repayments_amount {
+    type: number
+    sql: coalesce(${TABLE}."INTERNAL_REPAYMENTS_AMOUNT", 0) ;;
+    description: "Amount of fx revenue."
+  }
+
   dimension: days_until_due {
     type: number
     sql: ${TABLE}."DAYS_UNTIL_DUE" ;;
@@ -647,7 +677,6 @@ view: fact_advances {
     type: number
     label: "% of Advance Limit Taken"
     sql: ${total_advance_amount} / nullif(${total_advance_limit_amount}, 0) ;;
-    drill_fields: [contractor_id, status]
     value_format: "0.0%"
     drill_fields: [contractor_id, status]
     description: "The percentage of advance limit taken."
@@ -667,7 +696,7 @@ view: fact_advances {
   measure: total_actual_loss_amount {
     type: sum
     sql:  ${advance_amount} ;;
-    filters: [days_in_overdue: ">30", status = "overdue"]
+    filters: [days_in_overdue: ">30", status: "overdue"]
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0.00,\"K\";$0.00"
     drill_fields: [contractor_id, status]
     description: "The advance amount of overdue advances for more than 30 days."
