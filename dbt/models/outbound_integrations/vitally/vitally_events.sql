@@ -395,7 +395,7 @@ with all_events as (
             'Jira Link', 'https://letsdeel.atlassian.net/browse/' || ji.issue_key,
             'Client Name', dc.name,
             'Client Email', dc.email,
-            'Request Type', ji.request_type_v2,
+            'Request Type', ji.oshd_request_type2,
             'Country', dc.country,
             'Assignee', ji.assignee_name
         ) as meta_data
@@ -416,7 +416,7 @@ with all_events as (
             'Jira Link', 'https://letsdeel.atlassian.net/browse/' || ji.issue_key,
             'Contractor/Employee Name', dcn.name,
             'Contractor/Employee Email', dcn.email,
-            'Request Type', ji.request_type_v2,
+            'Request Type', ji.oshd_request_type2,
             'Country', dcn.country,
             'Assignee', ji.assignee_name
         ) as meta_data

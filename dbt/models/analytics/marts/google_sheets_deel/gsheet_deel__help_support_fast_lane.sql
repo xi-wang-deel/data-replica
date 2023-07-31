@@ -47,7 +47,7 @@ select
     gr.name as zd_group_name,
     ji.status_category as ji_status_category,
     ji.oshd_subcategory,
-    ji.request_type_v2,
+    ji.oshd_request_type2,
 
     -- Numerics
 

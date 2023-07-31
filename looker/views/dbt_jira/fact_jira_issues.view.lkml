@@ -527,7 +527,7 @@ dimension_group: sla_start_timer{
 
   dimension: oshd_request_type {
     type: string
-    sql: ${TABLE}."REQUEST_TYPE_V2" ;;
+    sql: ${TABLE}."oshd_request_type2" ;;
     description: "Indicates the request type of Jira ticket."
   }
 
