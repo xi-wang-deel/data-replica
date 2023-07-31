@@ -174,6 +174,7 @@ final as (
         ji.first_status_updated_by_user,
         ji.last_status_updated_by_user,
         ji.employment_country,
+        ji.oshd_country,
         ji.high_value,
         ji.admin_link_to_the_profile,
         ji.oshd_request_type2,
@@ -238,6 +239,7 @@ final as (
         ji.rr_product_area,
         ji.rr_team,
         ji.rr_slack_channel,
+        ji.rr_department_team,
         ji.onhold_on_other_team,
         ji.manual_redlines_ea_change_required,
         ji.off_platform_redlining_level,
@@ -351,6 +353,8 @@ final as (
         ji.label_was_escalated_to_engineering,
         ji.label_was_escalated_to_fintechops,
         ji.label_was_escalated_to_techops,
+        ji.label_was_declined,
+        ji.label_was_reopened,
         ji.has_linked_hoesd_issues,
         core_ops_slas.is_coreops_sla_response_breached,
         core_ops_slas.is_coreops_sla_resolution_breached,
@@ -383,6 +387,7 @@ final as (
         ji.l3_breached_at,
         ji.pf_due_date,
         ji.pf_timestamp,
+        ji.was_escalated_at,
 
         -- Semi-structured data
         ji.stakeholders,

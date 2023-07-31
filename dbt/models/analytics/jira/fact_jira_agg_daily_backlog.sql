@@ -112,6 +112,8 @@ jira_issues as (
                 then 'Customer Success Service Desk'
             when p.last_daily_issue_type ilike '%Finance %'
                 then 'Finance Service Desk'
+            when p.last_daily_issue_type ilike '%RevOps - %'
+                then 'RevOps Service Desk'
         end as ops_sd_subcategory,
         datediff('days', p.created_at, p.d_date) as days_since_created,
         iff(ts.sla_name = 'Total Processing Time' and ts.sla_breached_at is not null, 1, 0) as is_tpt_sla_breached

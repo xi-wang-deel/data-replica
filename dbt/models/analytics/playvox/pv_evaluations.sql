@@ -24,6 +24,7 @@ with users as (
 
 select
     pe.zendesk_ticket_id,
+    pe.jira_issue_key_id,
     pe.agent_id,
     u1.full_name as agent,
     u1.support_team_lead,

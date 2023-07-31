@@ -279,6 +279,42 @@ explore: fact_jira_issues {
     relationship: many_to_one
   }
 
+  join: evaluations {
+    from: evaluations
+    view_label: "Playvox"
+    type: left_outer
+    sql_on: ${evaluations.jira_issue_key} = ${fact_jira_issues.issue_key} ;;
+    relationship: one_to_one
+  }
+
+  join: sections {
+    from: sections
+    view_label: "Playvox"
+    type: left_outer
+    sql_on: ${sections.evaluation_id} = ${evaluations.evaluation_id}
+      and ${sections.scorecard_id} = ${evaluations.scorecard_id};;
+    relationship: one_to_many
+  }
+
+  join: questions {
+    from: questions
+    view_label: "Playvox"
+    type: left_outer
+    sql_on: ${questions.evaluation_id} = ${sections.evaluation_id}
+            and ${questions.scorecard_id} = ${sections.scorecard_id}
+            and ${questions.section_id} = ${sections.section_id} ;;
+    relationship: one_to_many
+  }
+
+  join: feedbacks {
+    from: feedbacks
+    view_label: "Playvox"
+    type: left_outer
+    sql_on: ${feedbacks.evaluation_id} = ${questions.evaluation_id}
+      and ${feedbacks.answer_id} = ${questions.answer_id} ;;
+    relationship: one_to_many
+  }
+
 }
 
 explore: dim_jira_bugs {

@@ -17,6 +17,21 @@ view: evaluations {
     html: <a href="https://letsdeel.zendesk.com/agent/tickets/{{ value }}" target="_blank"><img src="http://www.google.com/s2/favicons?domain=www.zendesk.com" height=16 width=16> {{ value }}</a> ;;
   }
 
+  dimension: jira_issue_key {
+    hidden: yes
+    type: number
+    group_label: "Evaluations"
+    sql: ${TABLE}."JIRA_ISSUE_KEY_ID" ;;
+  }
+
+  dimension: jira_issue_link {
+    group_label: "Evaluations"
+    type: string
+    sql: ${jira_issue_key}  ;;
+    html: <a href="http://letsdeel.atlassian.net/browse/{{ value }}" target="_blank"><img src="http://www.google.com/s2/favicons?domain=www.atlassian.com" height=16 width=16> {{ value }}</a> ;;
+    label: "Jira Link"
+  }
+
   dimension: evaluation_id {
     type: string
     hidden: no
@@ -410,12 +425,12 @@ view: evaluations {
   ######### SETS ################
 
     set: detail {
-      fields: [ZD_ticket_link, agent_name, workload_name, team_leader_name, team_name, points, QA_score, is_goal_achieved, evaluator_name, evaluated_at_date, ]
+      fields: [ZD_ticket_link, jira_issue_link, agent_name, workload_name, team_leader_name, team_name, points, QA_score, is_goal_achieved, evaluator_name, evaluated_at_date, ]
 
     }
 
   set: risk_score_detail {
-    fields: [ZD_ticket_link, category_prioritization, evaluated_at_date, tickets.requester_name, requester_organization_postgres_db_details.company_name, tickets.zd_profile_type, tickets.sf_tier, agent_DSAT_impact, public_escalation_risk_score, tickets.solved_date]
+    fields: [ZD_ticket_link, jira_issue_link, category_prioritization, evaluated_at_date, tickets.requester_name, requester_organization_postgres_db_details.company_name, tickets.zd_profile_type, tickets.sf_tier, agent_DSAT_impact, public_escalation_risk_score, tickets.solved_date]
 
   }
 

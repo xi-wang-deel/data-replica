@@ -357,6 +357,46 @@ dimension_group: sla_start_timer{
     description: "Is true if issue had status Escalated in Jira"
   }
 
+  dimension_group: was_escalated_at{
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."WAS_ESCALATED_AT" ;;
+  }
+
+  dimension_group: time_from_created_to_escalated {
+    type: duration
+    intervals: [minute,hour,day]
+    sql_start: ${created_day_raw} ;;
+    sql_end: ${was_escalated_at_raw};;
+    description: "Time from ticket was created to escalated"
+  }
+
+  measure: avg_minutes_from_created_to_escalated {
+    type: average
+    label: "Avg minutes from created to escalated"
+    group_label: "Time since created"
+    value_format: "0.0"
+    sql: datediff('minute', ${sla_start_timer_raw}, ${was_escalated_at_raw}) ;;
+    drill_fields: [issue_detail*]
+  }
+
+  measure: median_minutes_from_created_to_escalated {
+    type: number
+    label: "Median minutes from created to escalated"
+    group_label: "Time since created"
+    value_format: "0.0"
+    sql: median(datediff('minute', ${sla_start_timer_raw}, ${was_escalated_at_raw})) ;;
+    drill_fields: [issue_detail*]
+  }
+
   dimension: story_points {
     type: number
     sql: ${TABLE}."STORY_POINTS" ;;
@@ -527,7 +567,7 @@ dimension_group: sla_start_timer{
 
   dimension: oshd_request_type {
     type: string
-    sql: ${TABLE}."oshd_request_type2" ;;
+    sql: ${TABLE}."OSHD_REQUEST_TYPE2" ;;
     description: "Indicates the request type of Jira ticket."
   }
 
@@ -637,6 +677,11 @@ dimension_group: sla_start_timer{
     sql: ${TABLE}."IS_REPORTER_EMPLOYEE_EXPERIENCE" ;;
   }
 
+  dimension: oshd_country {
+    type: string
+    sql: ${TABLE}."OSHD_COUNTRY" ;;
+  }
+
   dimension: employment_country {
     type: string
     sql: ${TABLE}."EMPLOYMENT_COUNTRY" ;;
@@ -739,6 +784,66 @@ dimension_group: sla_start_timer{
     type: yesno
     sql: ${TABLE}."LABEL_WAS_ESCALATED_TO_TECHOPS";;
     description: "When ticket labeled as escalated to Techops"
+  }
+
+  dimension: was_declined {
+    label: "Was Declined?"
+    type: yesno
+    sql: ${TABLE}."LABEL_WAS_DECLINED";;
+    description: "When ticket labeled as declined"
+  }
+
+  measure: count_declined {
+    label: "Count Declined"
+    type: count_distinct
+    sql: case
+          when ${was_declined} = true then ${id}
+    end;;
+    description: "When ticket labeled as declined"
+    filters: {
+      field: was_declined
+      value: "Yes"
+    }
+    drill_fields: [issue_detail*]
+  }
+
+  measure: count_perc_declined {
+    label: "% Declined"
+    type: number
+    value_format: "0.0%"
+    description: "When ticket labeled as declined"
+    sql: ${count_declined}* 1.0 /NULLIF(${count},0);;
+    drill_fields: [issue_detail*]
+  }
+
+  dimension: was_reopened {
+    label: "Was Reopened"
+    type: yesno
+    sql: ${TABLE}."LABEL_WAS_REOPENED";;
+    description: "When ticket labeled as re-opened"
+  }
+
+  measure: count_reopened {
+    label: "Count Reopened"
+    type: count_distinct
+    sql: case
+          when ${was_reopened} = true then ${id}
+    end;;
+    description: "When ticket labeled as re-opened"
+    filters: {
+      field: was_reopened
+      value: "Yes"
+    }
+    drill_fields: [issue_detail*]
+  }
+
+  measure: count_perc_reopened {
+    label: "% Reopened"
+    type: number
+    value_format: "0.0%"
+    sql: ${count_reopened}* 1.0 /NULLIF(${count},0);;
+    description: "When ticket labeled as re-opened"
+    drill_fields: [issue_detail*]
   }
 
   dimension: contractor_name {
@@ -1428,6 +1533,13 @@ measure: count_qualified_leads {
     label: "Risk Due Date"
     group_label: "Risk Reporting"
     sql: ${TABLE}.rr_due_date ;;
+  }
+
+  dimension: rr_department_team {
+    type: string
+    label: "Risk Department/Team"
+    group_label: "Risk Reporting"
+    sql: ${TABLE}.rr_department_team ;;
   }
 
 ################################
