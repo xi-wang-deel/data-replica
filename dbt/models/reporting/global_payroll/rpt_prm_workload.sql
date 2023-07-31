@@ -27,7 +27,6 @@ master_country_teams as (
         iff(dim_date.date_month = date_trunc(month, current_date()), prm_number, null) as count_prm
     from {{ ref('master_country_teams') }} as m
     cross join dim_date
-    where m.country_code in ('SG', 'CO', 'MX', 'BR', 'IT', 'FR', 'AU', 'PH', 'NL', 'PT', 'ES', 'IN', 'GB', 'US', 'CA', 'SE', 'DE', 'IE', 'PL')
 ),
 
 eor_volume as (
