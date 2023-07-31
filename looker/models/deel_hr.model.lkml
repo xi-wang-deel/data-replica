@@ -122,3 +122,10 @@ explore: hris_termination_details {
 }
 
 explore: deel_hr_activation {}
+
+explore: deel_hr_mass_edit_usage {
+  view_label: "Bulk Edit Usage"
+  join: dim_organization {
+    view_label: "Organization"
+  }
+}
