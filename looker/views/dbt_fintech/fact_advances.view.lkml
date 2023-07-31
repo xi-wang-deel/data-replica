@@ -213,7 +213,7 @@ view: fact_advances {
     description: "Amount of fx revenue."
   }
 
-  dimension: internal_repayments_amount {
+  dimension: internal_repayment_amount {
     type: number
     sql: coalesce(${TABLE}."INTERNAL_REPAYMENTS_AMOUNT", 0) ;;
     description: "Amount of fx revenue."
@@ -703,7 +703,7 @@ view: fact_advances {
   }
 
   measure: total_actual_profit_amount {
-    type: sum
+    type: number
     sql: ${total_actual_revenue_amount} - ${total_actual_loss_amount} ;;
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0.00,\"K\";$0.00"
     drill_fields: [contractor_id, status]
