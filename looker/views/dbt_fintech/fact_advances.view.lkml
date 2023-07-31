@@ -198,25 +198,25 @@ view: fact_advances {
   dimension: external_repayments_count {
     type: number
     sql: coalesce(${TABLE}."EXTERNAL_REPAYMENTS_COUNT", 0) ;;
-    description: "Amount of fx revenue."
+    description: "The number of external repayments."
   }
 
   dimension: internal_repayments_count {
     type: number
     sql: coalesce(${TABLE}."INTERNAL_REPAYMENTS_COUNT", 0) ;;
-    description: "Amount of fx revenue."
+    description: "The number of internal repayments."
   }
 
   dimension: external_repayment_amount {
     type: number
-    sql: coalesce(${TABLE}."EXTERNAL_REPAYMENTS_AMOUNT", 0) ;;
-    description: "Amount of fx revenue."
+    sql: coalesce(${TABLE}."EXTERNAL_REPAYMENT_AMOUNT", 0) ;;
+    description: "Amount of external repayments."
   }
 
   dimension: internal_repayment_amount {
     type: number
-    sql: coalesce(${TABLE}."INTERNAL_REPAYMENTS_AMOUNT", 0) ;;
-    description: "Amount of fx revenue."
+    sql: coalesce(${TABLE}."INTERNAL_REPAYMENT_AMOUNT", 0) ;;
+    description: "Amount of internal repayments."
   }
 
   dimension: days_until_due {
