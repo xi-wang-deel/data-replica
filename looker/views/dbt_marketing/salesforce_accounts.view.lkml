@@ -1,0 +1,104 @@
+view: salesforce_accounts {
+  sql_table_name: "DBT_MARKETING"."SALESFORCE_ACCOUNTS" ;;
+
+  dimension: account_alliance_manager_id {
+    group_label: "IDs"
+    type: string
+    sql: ${TABLE}."ACCOUNT_ALLIANCE_MANAGER_ID" ;;
+  }
+
+  dimension: account_billing_country_name {
+    type: string
+    sql: ${TABLE}."ACCOUNT_BILLING_COUNTRY_NAME" ;;
+    map_layer_name: countries
+  }
+
+  dimension: account_company_size {
+    type: string
+    sql: ${TABLE}."ACCOUNT_COMPANY_SIZE" ;;
+  }
+
+  dimension_group: account_created {
+    type: time
+    timeframes: [raw, time, date, week, month, quarter, year]
+    sql: CAST(${TABLE}."ACCOUNT_CREATED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension: account_csm_segment {
+    type: string
+    sql: ${TABLE}."ACCOUNT_CSM_SEGMENT" ;;
+  }
+
+  dimension: account_id {
+    group_label: "IDs"
+    type: string
+    sql: ${TABLE}."ACCOUNT_ID" ;;
+  }
+
+  dimension: account_industry {
+    type: string
+    sql: ${TABLE}."ACCOUNT_INDUSTRY" ;;
+  }
+
+  dimension: account_initial_mrr {
+    type: number
+    sql: ${TABLE}."ACCOUNT_INITIAL_MRR" ;;
+  }
+
+  dimension: account_name {
+    type: string
+    sql: ${TABLE}."ACCOUNT_NAME" ;;
+  }
+
+  dimension: account_onboarding_manager_id {
+    group_label: "IDs"
+    type: string
+    sql: ${TABLE}."ACCOUNT_ONBOARDING_MANAGER_ID" ;;
+  }
+
+  dimension: account_owner_id_account_creation {
+    type: string
+    sql: ${TABLE}."ACCOUNT_OWNER_ID_ACCOUNT_CREATION" ;;
+  }
+
+  dimension: account_owner_id_current {
+    type: string
+    sql: ${TABLE}."ACCOUNT_OWNER_ID_CURRENT" ;;
+  }
+
+  dimension: account_website {
+    type: string
+    sql: ${TABLE}."ACCOUNT_WEBSITE" ;;
+  }
+
+  dimension: is_reseller {
+    type: yesno
+    sql: ${TABLE}."IS_RESELLER" ;;
+  }
+
+  # dimension: organization_id {
+  #   type: string
+  #   sql: ${TABLE}."ORGANIZATION_ID" ;;
+  # }
+
+  dimension: partner_priority {
+    type: string
+    sql: ${TABLE}."PARTNER_PRIORITY" ;;
+  }
+
+  dimension: partner_type {
+    type: string
+    sql: ${TABLE}."PARTNER_TYPE" ;;
+  }
+
+  dimension: record_type_id {
+    group_label: "IDs"
+    type: string
+    sql: ${TABLE}."RECORD_TYPE_ID" ;;
+  }
+
+  measure: count {
+    type: count
+    drill_fields: [account_name, account_billing_country_name]
+  }
+}

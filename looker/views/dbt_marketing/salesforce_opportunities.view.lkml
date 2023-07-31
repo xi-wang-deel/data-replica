@@ -117,6 +117,12 @@ view: salesforce_opportunities {
     sql: ${TABLE}."LOST_SUB_REASON" ;;
   }
 
+  dimension: loss_detail {
+    type: string
+    sql: ${TABLE}."LOSS_DETAIL" ;;
+  }
+
+
   dimension: account_billing_country_name {
     label: "Account Billing Country"
     type: string
@@ -176,6 +182,24 @@ view: salesforce_opportunities {
     description: "Count of DHR products related to opportunity"
     type: number
     sql: ${TABLE}."DHR_QUANTITY" ;;
+  }
+
+  dimension: opportunity_owner_id_account_creation {
+    group_label: "Opportunity Owner Details"
+    type: string
+    sql: ${TABLE}."OPPORTUNITY_OWNER_ID_ACCOUNT_CREATION" ;;
+  }
+
+  dimension: opportunity_main_contact_id_account_creation {
+    group_label: "Opportunity Owner Details"
+    type: string
+    sql: ${TABLE}."OPPORTUNITY_MAIN_CONTACT_ID_ACCOUNT_CREATION" ;;
+  }
+
+  dimension: opportunity_sdr_owner_id_account_creation {
+    group_label: "Opportunity Owner Details"
+    type: string
+    sql: ${TABLE}."OPPORTUNITY_SDR_OWNER_ID_ACCOUNT_CREATION" ;;
   }
 
   dimension: opportunity_owner_country {

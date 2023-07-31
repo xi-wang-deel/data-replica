@@ -103,7 +103,7 @@ view: fact_dbt_model_executions {
 
   dimension: schema {
     type: string
-    sql: ${TABLE}."SCHEMA" ;;
+    sql: lower(${TABLE}."SCHEMA") ;;
     link: {
       label: "Schema Deep-Dive"
       url: "https://deel.cloud.looker.com/dashboards/1526?Dbt+Run+Started+Date={{ _filters['fact_dbt_model_executions.dbt_run_started_date'] | url_encode }}&Breakdown+Parameter={{ _filters['fact_dbt_model_executions.breakdown_parameter'] | url_encode }}&Resource+Type={{ _filters['fact_dbt_model_executions.resource_type'] | url_encode }}&Schema={{ value }}"
@@ -200,6 +200,9 @@ view: fact_dbt_model_executions {
     allowed_value: {
       value: "Model"
     }
+    allowed_value: {
+      value: "Schema"
+    }
   }
 
   dimension: breakdown {
@@ -211,6 +214,7 @@ view: fact_dbt_model_executions {
       when {% parameter breakdown_parameter %} = 'Materialization' then ${materialization}
       when {% parameter breakdown_parameter %} = 'Resource Type' then ${resource_type}
       when {% parameter breakdown_parameter %} = 'Model' then ${model}
+      when {% parameter breakdown_parameter %} = 'Schema' then ${schema}
       when {% parameter breakdown_parameter %} = 'No Breakdown' then null
       end
     ;;
