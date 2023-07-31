@@ -6,14 +6,21 @@
 ) }}
 
 select
-    id,
-    profile_id,
-    contract_id,
-    organization_id,
-    creator_id,
-    tag_assigned_at,
-    tag_id,
-    tag_name,
-    tag_description,
-    tag_created_at
-from {{ ref('product_admin_tags') }}
+    pat.id,
+    pat.profile_id,
+    pat.contract_id,
+    pat.organization_id,
+    dor.legal_company_name_clean as organization_name,
+    pat.creator_id,
+    pat.tag_assigned_at,
+    pat.tag_id,
+    pat.tag_name,
+    pat.tag_description,
+    pat.tag_created_at
+from {{ ref('product_admin_tags') }} as pat
+-- We are joining the dim_organization model as there is a tag for which we want get the company name,
+-- but in Looker the dim_organization view is filtered to contain only orgs with at least one contract,
+-- and the tag which Dan wants to use in this model contains only orgs with no contracts, so this was not
+-- possible to be done in Looker, so we had to do it on dbt level. For reference ticket - DR-9528
+left join {{ ref('dim_organization') }} as dor
+    on dor.organization_id = pat.organization_id

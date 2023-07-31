@@ -527,6 +527,13 @@ explore: dim_equities {
 
 explore: fact_admin_tags {
   label: "Admin Tags"
+
+  join: dim_organization {
+    from: dim_organization
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${dim_organization.organization_id} = ${fact_admin_tags.organization_id} ;;
+  }
 }
 
 
