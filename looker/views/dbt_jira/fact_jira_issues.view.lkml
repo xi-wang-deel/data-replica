@@ -2287,15 +2287,15 @@ measure: count_qualified_leads {
   }
 
 
-  measure: count_reopened {
-    type: count_distinct
-    sql: case when ${is_reopened} = 'Yes' then ${id} end ;;
-    filters: {
-      field: is_reopened
-      value: "yes"
-    }
-    drill_fields: [reopen_detail*]
-  }
+#  measure: count_reopened {
+#    type: count_distinct
+#    sql: case when ${is_reopened} = 'Yes' then ${id} end ;;
+#    filters: {
+#      field: is_reopened
+#      value: "yes"
+#    }
+#    drill_fields: [reopen_detail*]
+#  }
 
   measure: reopen_rate {
     type: number
