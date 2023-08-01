@@ -47,9 +47,14 @@ view: deel_mobility_quote_line_items {
     sql: ${TABLE}."REPORT_TYPE" ;;
   }
 
-  dimension: amount {
+  dimension: local_amount {
     type: string
-    sql: ${TABLE}."AMOUNT" ;;
+    sql: ${TABLE}."LOCAL_AMOUNT" ;;
+  }
+
+  dimension: amount_usd {
+    type: string
+    sql: ${TABLE}."AMOUNT_USD" ;;
   }
 
   dimension: transaction_currency {
@@ -82,6 +87,12 @@ view: deel_mobility_quote_line_items {
     type: sum
     drill_fields: [quote_line_drill*]
     sql: ${amount} ;;
+  }
+
+   measure: sum_fees_usd {
+    type: sum
+    drill_fields: [quote_line_drill*]
+    sql: ${amount_usd} ;;
   }
 
 ##### SETS #####

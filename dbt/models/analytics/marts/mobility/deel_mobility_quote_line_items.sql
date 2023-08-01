@@ -10,7 +10,16 @@
   )
 }}
 
-with final as (
+with conversion as (
+    select
+        conversion_date,
+        from_currency,
+        to_currency,
+        fx_rate
+    from {{ ref('int_forex') }}
+),
+
+final as (
     select distinct
         qi.quote_item_id,
         qi.quote_id,
@@ -19,8 +28,9 @@ with final as (
         qit.name,
         qit.description,
         qit.report_type,
-        qi.amount,
+        qi.amount as local_amount,
         qi.transaction_currency,
+        abs(qi.amount) / fx.fx_rate as amount_usd,
 
         qi.created_at,
         qi.updated_at
@@ -32,7 +42,10 @@ with final as (
             on qitc.quote_item_type_id = qit.quote_item_type_id
         left join {{ ref('stg_deel_mobility__quote') }} as q
             on q.quote_id = qi.quote_id
-)
+        left join conversion as fx
+            on qi.transaction_currency = fx.to_currency
+            and qi.created_at::date = fx.conversion_date
+    )
 
 select *
 from final
