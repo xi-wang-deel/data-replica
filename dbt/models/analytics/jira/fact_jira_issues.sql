@@ -218,6 +218,8 @@ final as (
         ji.des_documentation_status,
         ji.gm_country,
         ji.gm_internal_visa,
+        ji.gm_request_type,
+        ji.gm_request_subtype,
         ji.escalation_onhold_on_other_team,
         ji.rr_department,
         ji.rr_what_kind_of_op_risk,
