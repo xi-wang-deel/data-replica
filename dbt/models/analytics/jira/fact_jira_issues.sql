@@ -203,6 +203,7 @@ final as (
         ji.gtm_item,
         ji.financial_implications,
         ji.caused_by_issue_financial_implications,
+        ji.gtm_product_vertical,
         ji.all_countries,
         ji.payroll_product_area,
         ji.global_payroll_area,

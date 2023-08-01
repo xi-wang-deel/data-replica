@@ -1003,6 +1003,12 @@ dimension_group: sla_start_timer{
     sql: ${TABLE}."CAUSED_BY_ISSUE_FINANCIAL_IMPLICATIONS";;
   }
 
+  dimension: gtm_product_vertical {
+    label: "GTM Product Vertical"
+    type: string
+    sql: ${TABLE}."GTM_PRODUCT_VERTICAL";;
+  }
+
   dimension: gtm_stakeholders {
     label: "GTM Stakeholders"
     type: string
