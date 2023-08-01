@@ -15,3 +15,17 @@
 
 # All dbt macro changes require AE approval
 /dbt/macros/ @letsdeel/analytics-engineer-data-team
+
+# All jira dbt model and looker changes require Javier approval
+/dbt/models/analytics/jira/ @letsdeel/analytics-engineer-data-team
+
+/dbt/models/transformation/jira/ @JaviDeel
+
+/looker/views/dbt_jira/ @JaviDeel
+
+# All zendesk dbt model and looker changes require Javier approval
+/dbt/models/analytics/zendesk/ @JaviDeel
+
+/dbt/models/transformation/zendesk/ @JaviDeel
+
+/looker/views/dbt_zendesk/ @JaviDeel
