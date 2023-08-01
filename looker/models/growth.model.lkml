@@ -109,13 +109,22 @@ explore: outbound_leads {
 
 explore: salesforce_opportunities {
   label: "Salesforce Opportunities"
+
+  join: opportunity_owner_opportunity_creation {
+    view_label: "User: Opportunity Owner - Opportunity Creation"
+    from: salesforce_users_daily
+    relationship: many_to_one
+    sql_on: ${salesforce_opportunities.opportunity_owner_id_opportunity_creation} = ${opportunity_owner_opportunity_creation.user_id}
+      and ${salesforce_opportunities.opportunity_created_date} = ${opportunity_owner_opportunity_creation.partition_date} ;;
+  }
+
   join: revops_new_logo_targets {
     view_label: "Sales Targets"
     relationship: many_to_one
     sql_on: ${salesforce_opportunities.opportunity_created_month} = ${revops_new_logo_targets.target_month}
-      and ${salesforce_opportunities.opportunity_owner_region} = ${revops_new_logo_targets.region}
-      and ${salesforce_opportunities.opportunity_owner_sub_region} = ${revops_new_logo_targets.sub_region}
-      and ${salesforce_opportunities.opportunity_owner_segment} = ${revops_new_logo_targets.segment};;
+      and ${opportunity_owner_opportunity_creation.region} = ${revops_new_logo_targets.region}
+      and ${opportunity_owner_opportunity_creation.sub_region} = ${revops_new_logo_targets.sub_region}
+      and ${opportunity_owner_opportunity_creation.segment} = ${revops_new_logo_targets.segment};;
   }
 
   join: dim_country {
@@ -162,30 +171,21 @@ explore: salesforce_opportunities {
           and current_date - 1 = ${opportunity_owner_current.partition_date} ;;
   }
 
-  join: opportunity_owner_account_creation {
-    view_label: "User: Opportunity Owner - Account Creation"
+  join: opportunity_sdr_owner_opportunity_creation {
+    view_label: "User: Opportunity SDR Owner - Opportunity Creation"
     from: salesforce_users_daily
     relationship: many_to_one
-    sql_on: ${salesforce_opportunities.opportunity_owner_id_account_creation} = ${opportunity_owner_account_creation.user_id}
-      and ${salesforce_opportunities.opportunity_created_date} = ${opportunity_owner_account_creation.partition_date} ;;
+    sql_on: ${salesforce_opportunities.opportunity_sdr_owner_id_opportunity_creation} = ${opportunity_sdr_owner_opportunity_creation.user_id}
+      and ${salesforce_opportunities.opportunity_created_date} = ${opportunity_sdr_owner_opportunity_creation.partition_date} ;;
   }
 
-  join: opportunity_sdr_owner_account_creation {
-    view_label: "User: Opportunity SDR Owner - Account Creation"
+  join: opportunity_main_contact_opportunity_creation {
+    view_label: "User: Opportunity Main Contact - Opportunity Creation"
     from: salesforce_users_daily
     relationship: many_to_one
-    sql_on: ${salesforce_opportunities.opportunity_sdr_owner_id_account_creation} = ${opportunity_sdr_owner_account_creation.user_id}
-      and ${salesforce_opportunities.opportunity_created_date} = ${opportunity_sdr_owner_account_creation.partition_date} ;;
+    sql_on: ${salesforce_opportunities.opportunity_main_contact_id_opportunity_creation} = ${opportunity_main_contact_opportunity_creation.user_id}
+      and ${salesforce_opportunities.opportunity_created_date} = ${opportunity_main_contact_opportunity_creation.partition_date} ;;
   }
-
-  join: opportunity_main_contact_account_creation {
-    view_label: "User: Opportunity Main Contact - Account Creation"
-    from: salesforce_users_daily
-    relationship: many_to_one
-    sql_on: ${salesforce_opportunities.opportunity_main_contact_id_account_creation} = ${opportunity_main_contact_account_creation.user_id}
-      and ${salesforce_opportunities.opportunity_created_date} = ${opportunity_main_contact_account_creation.partition_date} ;;
-  }
-
 }
 
 explore: salesforce_prospects {

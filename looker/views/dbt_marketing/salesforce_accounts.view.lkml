@@ -18,6 +18,11 @@ view: salesforce_accounts {
     sql: ${TABLE}."ACCOUNT_COMPANY_SIZE" ;;
   }
 
+  dimension: account_company_size_segment {
+    type: string
+    sql: ${TABLE}."ACCOUNT_COMPANY_SIZE_SEGMENT" ;;
+  }
+
   dimension_group: account_created {
     type: time
     timeframes: [raw, time, date, week, month, quarter, year]
