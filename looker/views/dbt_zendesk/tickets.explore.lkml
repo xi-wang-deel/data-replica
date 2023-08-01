@@ -80,14 +80,6 @@ explore: tickets {
     relationship: many_to_one
   }
 
-  join: dim_salesforce_user {
-    view_label: "Salesforce User (Manager Details)"
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${dim_organization.sf_onboarding_manager_id} = ${dim_salesforce_user.user_id} ;;
-  }
-
-
   join: organizations_member {
     type: left_outer
     sql_on: ${organizations.id} = ${organizations_member.organization_id} ;;
@@ -119,6 +111,13 @@ explore: tickets {
     type: left_outer
     sql_on: ${requester.profile_organization_id} = ${organization.id} ;;
     relationship: one_to_one
+  }
+
+  join: customer_success_manager {
+    from: customer_success_manager
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${organization.csm_id} = ${customer_success_manager.user_id} ;;
   }
 
   join: enduser_profile {
@@ -276,6 +275,9 @@ explore: tickets {
     sql_on: ${clustering.cluster_id} = ${clustering_representative_words.cluster_id} ;;
     relationship: many_to_one
   }
+
+
+
 
   # join: eor_employee_onboarding_flows {
   #   from: fact_eor_employee_onboarding_flows

@@ -101,6 +101,13 @@ explore: fact_jira_issues {
     relationship: many_to_one
   }
 
+  join: customer_success_manager {
+    from: customer_success_manager
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${contract_organization.csm_id} = ${customer_success_manager.user_id} ;;
+  }
+
   join: zd_jira_links {
     view_label: "Ι Linked ZD Tickets"
     type: left_outer
@@ -211,13 +218,6 @@ explore: fact_jira_issues {
       type: left_outer
       sql_on: ${requester.profile_organization_id} = ${organization.id} ;;
       relationship: one_to_one
-    }
-
-    join: dim_salesforce_user {
-      view_label: "Salesforce User (Manager Details)"
-      type: left_outer
-      relationship: many_to_one
-      sql_on: ${organization.sf_onboarding_manager_id} = ${dim_salesforce_user.user_id} ;;
     }
 
     join: enduser_profile {
