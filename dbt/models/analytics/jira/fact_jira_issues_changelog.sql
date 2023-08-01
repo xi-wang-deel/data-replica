@@ -16,6 +16,7 @@ with final as (
         c.field_name,
         c.field_value_updated as new_field_value,
         c.field_option_name,
+        c.field_misc_name, ---dimension coalescing value names for all other miscellaneous fields that have a dedicated table
         c.status_update,
         c.update_is_active,
         c.user_name as field_changed_by,

@@ -1,3 +1,5 @@
+-- stg_deel_public__contract_terminations
+
 {{
   config(
     materialized = 'view',
@@ -6,26 +8,32 @@
   )
 }}
 
-select
-    -- IDs
-    id as contract_termination_id,
-    termination_reason_id,
-    initiated_by_profile_id,
-    contract_id,
+with final as (
+    select
+        -- IDs
+        id as contract_termination_id,
+        termination_reason_id,
+        initiated_by_profile_id,
+        contract_id,
 
-    -- Strings
-    initiated_by_side,
-    description,
-    -- Numerics
+        -- Strings
+        initiated_by_side,
+        description,
+        -- Numerics
 
-    -- Booleans
+        -- Booleans
 
-    -- Dates
+        -- Dates
 
-    -- Timestamps
-    created_at,
-    updated_at
+        -- Timestamps
+        created_at,
+        updated_at
 
-    -- Semi-structured data
+        -- Semi-structured data
 
-from {{ active_snapshot('deel_public__contract_terminations_snapshot') }}
+    from {{ source('deel_public', 'contract_terminations') }}
+    where _fivetran_deleted = false
+)
+
+select *
+from final

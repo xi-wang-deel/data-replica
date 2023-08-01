@@ -44,7 +44,6 @@ select
     e.email_template_name,
     coalesce(et.subject, et_sendgrid.subject) as email_template_subject,
     e.email_subject,
-    e.other_recipients,
     e.is_transactional,
 
     coalesce(eed.has_sent, true) as has_sent,

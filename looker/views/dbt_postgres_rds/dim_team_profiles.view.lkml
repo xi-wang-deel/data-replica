@@ -2,6 +2,13 @@ view: dim_team_profiles {
   sql_table_name: "DBT_POSTGRES_RDS"."DIM_TEAM_PROFILES"
     ;;
 
+  dimension: organization_team_profile_id {
+    type: number
+    primary_key: yes
+    hidden: yes
+    sql: CONCAT(${TABLE}."ORGANIZATION_ID", ${TABLE}."PROFILE_ID", ${TABLE}."TEAM_ID");;
+  }
+
   dimension: organization_id {
     type: number
     sql: ${TABLE}."ORGANIZATION_ID" ;;

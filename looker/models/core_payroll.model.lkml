@@ -7,8 +7,8 @@ include: "../views/dbt_postgres_rds/*.view.lkml"
 include: "../views/dbt_eor/*/*.view.lkml"
 include: "../views/dbt_eor/*.view.lkml"
 include: "../views/dbt_product/core_payroll/*/*.view.lkml"
-include: "../views/dbt_deel_public/*.view.lkml"
 include: "../views/dbt_postgres_rds/dim_team.view.lkml"
+include: "../views/dbt_deel_employment/*.view.lkml"
 
 
 ################
@@ -28,5 +28,50 @@ explore: eor_offcycle_payroll_requests {
     sql_on: ${eor_offcycle_payroll_requests.invoice_id} = ${fact_invoices.invoice_id} ;;
     fields: [fact_invoices.invoice_id, fact_invoices.admin_dash_link,  fact_invoices.created_date,
       fact_invoices.issued_date, fact_invoices.issued_week, fact_invoices.issued_month , fact_invoices.issued_quarter, fact_invoices.paid_date]
+  }
+
+  join: eor_adjustment_requests {
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${eor_offcycle_payroll_requests.one_off_payment_id} = ${eor_adjustment_requests.one_off_payment_id} ;;
+    fields: [adjustment_request_id, payroll_report_column_system_name, created_date, verified_date, verified_by, adjustment_category_group_name, escalation_description, escalation_reason]
+  }
+
+}
+
+explore: employee_tax_documents {
+  label: "Employee Tax Documents"
+
+  join: dim_legal_entity {
+    view_label: "Client Legal Entity"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${employee_tax_documents.client_legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
+  }
+
+  join: dim_profile {
+    view_label: "Approver Profile Info"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${employee_tax_documents.approved_by_id} = ${dim_profile.profile_id} ;;
+    fields: [dim_profile.email, dim_profile.name]
+  }
+}
+
+explore: gross_to_net_payroll_reports {
+  label: "G2N Reports"
+
+  join: gross_to_net_payroll_report_items {
+    view_label: "G2N Report Items"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${gross_to_net_payroll_reports.g2_n_report_id} = ${gross_to_net_payroll_report_items.g2_n_report_id} ;;
+  }
+
+  join: dim_deel_employment_entities {
+    view_label: "Employment Entities"
+    type: left_outer
+    relationship: many_to_many
+    sql_on: ${gross_to_net_payroll_reports.client_legal_entity_id} = ${dim_deel_employment_entities.payroll_legal_entity_id} ;;
   }
 }

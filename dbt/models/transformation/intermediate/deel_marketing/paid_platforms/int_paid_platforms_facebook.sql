@@ -29,6 +29,7 @@ final as (
         campaign_stats.iso_country_code_2,
         current_names.campaign_id,
         campaign_stats.campaign_name,
+        campaign_stats.campaign_name as campaign_join_key,
         'facebook' as platform_source,
         'paid-social' as platform_medium,
         campaign_stats.num_clicks,
@@ -37,6 +38,7 @@ final as (
     from campaign_stats
     left join current_names
         on campaign_stats.campaign_name = current_names.campaign_name
+    where campaign_stats.traffic_date is not null
 )
 
 select * from final

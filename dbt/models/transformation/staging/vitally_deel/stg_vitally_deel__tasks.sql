@@ -12,6 +12,7 @@ with final as (
     select
         -- IDs
         task_id,
+        trim(replace(get_path(projects, '[0]:id'), '"')) as project_id, -- pull out project name from variant - projects
         account_id,
         category_id,
         assigned_to as assignee_id,

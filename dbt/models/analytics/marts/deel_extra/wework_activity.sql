@@ -5,29 +5,33 @@
     tags = ['wework', 'hourly']
 ) }}
 
+with final as (
+    select
+        -- IDs
+        unique_key,
+        wework_id,
+        contract_id,
+        organization_id,
 
-select
-    -- IDs
-    unique_key,
-    wework_id,
-    contract_id,
-    organization_id,
+        -- Strings
 
-    -- Strings
+        -- Numerics
 
-    -- Numerics
+        -- Booleans
+        is_month_last_day_or_now,
 
-    -- Booleans
-    is_month_last_day_or_now,
+        -- Dates
+        date,
 
-    -- Dates
-    date,
+        -- Timestamps
+        created_at,
+        activated_at,
+        cancelled_at
 
-    -- Timestamps
-    created_at,
-    activated_at,
-    cancelled_at
+        -- Semi-structured data
 
-    -- Semi-structured data
+    from {{ ref('int_wework_activity') }}
+)
 
-from {{ ref('int_wework_activity') }}
+select *
+from final

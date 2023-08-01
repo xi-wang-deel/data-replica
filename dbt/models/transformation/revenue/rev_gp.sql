@@ -10,12 +10,13 @@ with conversion as (
         conversion_date,
         from_currency,
         to_currency,
-        fx_rate
+        fx_rate as fx_rate_from_forex
     from {{ ref('int_forex') }}
 ),
 
 gp_invoices as (
-  select 
+  select
+    hr.hourly_report_id as report_id,
     inv.invoice_id,
     inv.invoice_oid,
     inv.contract_id,
@@ -50,6 +51,7 @@ gp_invoices as (
 )
 
 select
+    si.report_id,
     si.transaction_id,
     si.invoice_id,
     si.invoice_oid,
@@ -67,7 +69,8 @@ select
     si.invoice_item_type,
     si.invoice_item_description,
     si.gp_fee,
-    coalesce(si.fx_rate_from_invoice, fxt.fx_rate) as c_fx_rate,
+    fxt.fx_rate_from_forex,
+    coalesce(si.fx_rate_from_invoice, fxt.fx_rate_from_forex) as c_fx_rate,
     round(si.gp_fee / c_fx_rate, 2) as gp_fee_usd
 from
     gp_invoices si

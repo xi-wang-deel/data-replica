@@ -1,0 +1,19 @@
+version: 2
+
+models:
+  - name: stg_deel_public__payment_cycle
+    description: |
+      Data Owner: Daniel Horvath, Connectivity & Fintech
+      
+      Slack Channel ID: C05BE04PLTF
+
+      DEV Owner:
+
+      Staging file for the deel_public.payment_cycle source.
+
+    columns:
+      - name: payment_cycle_id
+        description: ''
+        tests:
+          - unique
+          - not_null

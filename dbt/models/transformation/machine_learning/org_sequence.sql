@@ -1,7 +1,9 @@
+-- org_sequence.sql
+
 {{ config(
-    materialized = "table",
-    schema = "machine_learning",
-    tags = ["ml"]
+    materialized = 'table',
+    schema = 'machine_learning',
+    tags = ['ml']
 ) }}
 
 with my_series as (
@@ -44,8 +46,8 @@ contract_series as (
         sum(case when c.contract_type != 'eor' then 1 else 0 end) as total_contracts_created,
         sum(case when c.contract_type = 'eor' then 1 else 0 end) as total_eor_created
     from 
-        {{ active_snapshot('contract_snapshot') }} c
-        left join {{ active_snapshot('teams_snapshot') }} te 
+        {{ ref('stg_deel_public__contract') }} c
+        left join {{ ref('stg_deel_public__teams') }} te 
             on c.team_id = te.team_id
         left join last_invoice_paid lip 
             on te.organization_id = lip.organization_id
@@ -61,8 +63,8 @@ contract_completed_series as (
         sum(case when c.contract_type != 'eor' then 1 else 0 end) as total_contracts_completed,
         sum(case when c.contract_type = 'eor' then 1 else 0 end) as total_eor_completed
     from 
-        {{ active_snapshot('contract_snapshot') }} c
-        left join {{ active_snapshot('teams_snapshot') }} te 
+        {{ ref('stg_deel_public__contract') }} c
+        left join {{ ref('stg_deel_public__teams') }} te 
             on c.team_id = te.team_id
         left join last_invoice_paid lip 
             on te.organization_id = lip.organization_id
@@ -79,9 +81,9 @@ transaction_series as (
         sum(case when t.transaction_type = 'pay_out' then 1 else 0 end) as total_payout_transactions
     from
         {{ active_snapshot('transactions_snapshot') }} t
-        left join {{ active_snapshot('contract_snapshot') }} c
+        left join {{ ref('stg_deel_public__contract') }} c
             on c.contract_id = t.contract_id
-        left join {{ active_snapshot('teams_snapshot') }} te 
+        left join {{ ref('stg_deel_public__teams') }} te 
             on c.team_id = te.team_id
         left join last_invoice_paid lip 
             on te.organization_id = lip.organization_id
@@ -160,11 +162,11 @@ chat_ticket_series as (
             on zsu.id = zst.requester_id
         left join {{ ref('stg_deel_public__profile') }} p
             on p.email = zsu.email
-        left join {{ active_snapshot('contract_snapshot') }} c
+        left join {{ ref('stg_deel_public__contract') }} c
             on coalesce(c.client_profile_id, c.contractor_profile_id) = p.profile_id
             and c.client_signed_at is not null
             and c.contractor_signed_at is not null
-        left join {{ active_snapshot('teams_snapshot') }} te 
+        left join {{ ref('stg_deel_public__teams') }} te 
             on c.team_id = te.team_id
         left join last_invoice_paid lip 
             on te.organization_id = lip.organization_id
@@ -179,14 +181,14 @@ custom_report_series as (
         row_number() over (partition by te.organization_id order by month desc) as month_no,
         count(*) as total_custom_reports
     from 
-        {{ active_snapshot('custom_data_reports_snapshot') }} cdr
+        {{ ref('stg_deel_public__custom_data_reports') }} cdr
         left join {{ ref('stg_deel_public__profile') }} p
             on p.profile_id = cdr.profile_id
-        left join {{ active_snapshot('contract_snapshot') }} c
+        left join {{ ref('stg_deel_public__contract') }} c
             on coalesce(c.client_profile_id, c.contractor_profile_id) = p.profile_id
             and c.client_signed_at is not null
             and c.contractor_signed_at is not null
-        left join {{ active_snapshot('teams_snapshot') }} te 
+        left join {{ ref('stg_deel_public__teams') }} te 
             on c.team_id = te.team_id
         left join last_invoice_paid lip 
             on te.organization_id = lip.organization_id
@@ -201,8 +203,8 @@ custom_field_series as (
         row_number() over (partition by te.organization_id order by month desc) as month_no,
         count(*) as total_custom_fields
     from 
-        {{ active_snapshot('custom_fields_snapshot') }} cf
-        left join {{ active_snapshot('teams_snapshot') }} te 
+        {{ ref('stg_deel_public__custom_fields') }} cf
+        left join {{ ref('stg_deel_public__teams') }} te 
             on cf.team_id = te.team_id
         left join last_invoice_paid lip 
             on te.organization_id = lip.organization_id
@@ -220,10 +222,10 @@ stock_options_series as (
         row_number() over (partition by te.organization_id order by month desc) as month_no,
         count(*) as total_options_granted
     from 
-        {{ active_snapshot('equities_snapshot') }} eq
-        left join {{ active_snapshot('contract_snapshot') }} c
+        {{ ref('stg_deel_public__equities') }} eq
+        left join {{ ref('stg_deel_public__contract') }} c
             on c.contract_id = eq.contract_id
-        left join {{ active_snapshot('teams_snapshot') }} te 
+        left join {{ ref('stg_deel_public__teams') }} te 
             on c.team_id = te.team_id
         left join last_invoice_paid lip 
             on te.organization_id = lip.organization_id
@@ -240,10 +242,10 @@ stock_options_series_created as (
         row_number() over (partition by te.organization_id order by month desc) as month_no,
         count(*) as total_options_created
     from 
-        {{ active_snapshot('equities_snapshot') }} eq
-        left join {{ active_snapshot('contract_snapshot') }} c
+        {{ ref('stg_deel_public__equities') }} eq
+        left join {{ ref('stg_deel_public__contract') }} c
             on c.contract_id = eq.contract_id
-        left join {{ active_snapshot('teams_snapshot') }} te 
+        left join {{ ref('stg_deel_public__teams') }} te 
             on c.team_id = te.team_id
         left join last_invoice_paid lip 
             on te.organization_id = lip.organization_id
@@ -260,7 +262,7 @@ teams_created_series as (
         row_number() over (partition by te.organization_id order by month desc) as month_no,
         count(*) as total_teams_created
     from 
-        {{ active_snapshot('teams_snapshot') }} te
+        {{ ref('stg_deel_public__teams') }} te
         left join last_invoice_paid lip 
             on te.organization_id = lip.organization_id
     where te.created_at < lip.data_cutoff_at
@@ -292,10 +294,10 @@ advances_series as (
         sum(adv.advance_amount) as total_advance_amount_usd,
         sum(case when adv.status = 'lost' then adv.advance_amount else 0 end) as total_advance_lost_amount_usd
     from 
-        {{ active_snapshot('advances_snapshot') }} adv
-        left join {{ active_snapshot('contract_snapshot') }} c
+        {{ ref('stg_deel_public__advances') }} adv
+        left join {{ ref('stg_deel_public__contract') }} c
             on adv.contract_id = c.contract_id
-        left join {{ active_snapshot('teams_snapshot') }} te 
+        left join {{ ref('stg_deel_public__teams') }} te 
             on c.team_id = te.team_id
         left join last_invoice_paid lip 
             on te.organization_id = lip.organization_id
@@ -311,10 +313,10 @@ advances_created_series as (
         count(*) as total_requested_advances,
         sum(adv.advance_amount) as total_requested_advance_amount_usd
     from 
-        {{ active_snapshot('advances_snapshot') }} adv
-        left join {{ active_snapshot('contract_snapshot') }} c
+        {{ ref('stg_deel_public__advances') }} adv
+        left join {{ ref('stg_deel_public__contract') }} c
             on adv.contract_id = c.contract_id
-        left join {{ active_snapshot('teams_snapshot') }} te 
+        left join {{ ref('stg_deel_public__teams') }} te 
             on c.team_id = te.team_id
         left join last_invoice_paid lip 
             on te.organization_id = lip.organization_id
@@ -333,11 +335,11 @@ cards_series as (
         sum(case when ct.type = 'pos_tx' and ct.status = 'approved' then 1 else 0 end) as total_card_transactions,
         sum(case when ct.type = 'pos_tx' and ct.status = 'approved' then ct.account_amount else 0 end) as total_card_transaction_amount_usd
     from {{ active_snapshot('card_transactions_snapshot') }} ct
-        left join {{ active_snapshot('contract_snapshot') }} c
+        left join {{ ref('stg_deel_public__contract') }} c
             on c.contractor_profile_id = ct.contractor_id
             and c.client_signed_at is not null
             and c.contractor_signed_at is not null
-        left join {{ active_snapshot('teams_snapshot') }} te 
+        left join {{ ref('stg_deel_public__teams') }} te 
             on c.team_id = te.team_id
         left join last_invoice_paid lip 
             on te.organization_id = lip.organization_id

@@ -15,6 +15,7 @@ select
     deel_internal as heap_internal,
 
     -- additional parameters
-    google_optimize_dsywoj3qqtkxegzjwn2bza as parameter_ab_coverage_picker
+    google_optimize_dsywoj3qqtkxegzjwn2bza as parameter_ab_coverage_picker,
+    google_optimize_nfjvbqofqvwr4qz23evg3g as parameter_ab_premium_pricing
 from
     {{ source('heap', 'users') }}

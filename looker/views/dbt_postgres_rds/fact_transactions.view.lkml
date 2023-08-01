@@ -141,19 +141,55 @@ view: fact_transactions {
     drill_fields: []
   }
 
-  measure: sum_transactions_amount_local_currency {
+  measure: sum_pay_in_transactions_amount_local_currency {
     type: sum
-    precision: 2
-    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
-    sql: ${amount_local_currency};;
+    group_label: "Local Currency"
+    value_format_name: currency_value_format
+    filters: [transaction_type: "pay_in"]
+    sql: ${amount_local_currency} ;;
+    drill_fields: []
+  }
+
+  measure: sum_pay_out_transactions_amount_local_currency {
+    type: sum
+    group_label: "Local Currency"
+    value_format_name: currency_value_format
+    filters: [transaction_type: "pay_out"]
+    sql: ${amount_local_currency} ;;
+    drill_fields: []
+  }
+
+  measure: sum_transactions_amount_local_currency {
+    type: number
+    group_label: "Local Currency"
+    value_format_name: currency_value_format
+    sql: ${sum_pay_in_transactions_amount_local_currency} - ${sum_pay_out_transactions_amount_local_currency};;
+    drill_fields: []
+  }
+
+  measure: sum_pay_in_transactions_amount_usd {
+    type: sum
+    group_label: "USD"
+    value_format_name: currency_value_format
+    filters: [transaction_type: "pay_in"]
+    sql: ${amount_usd};;
+    drill_fields: []
+  }
+
+  measure: sum_pay_out_transactions_amount_usd {
+    type: sum
+    group_label: "USD"
+    value_format_name: currency_value_format
+    filters: [transaction_type: "pay_out"]
+    sql: ${amount_usd};;
     drill_fields: []
   }
 
   measure: sum_transactions_amount_usd {
-    type: sum
-    precision: 2
-    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
-    sql: ${amount_usd};;
+    type: number
+    group_label: "USD"
+    value_format_name: currency_value_format
+    sql: ${sum_pay_in_transactions_amount_usd} - ${sum_pay_out_transactions_amount_usd};;
     drill_fields: []
   }
 

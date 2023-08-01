@@ -23,7 +23,9 @@ join: dim_country {
 
   join: marketing_campaigns {
     relationship: many_to_one
-    sql_on: ${attribution.utm_campaign} = ${marketing_campaigns.campaign_name};;
+    sql_on: ${attribution.utm_medium} = ${marketing_campaigns.utm_medium}
+          AND ${attribution.utm_source} = ${marketing_campaigns.utm_source}
+          AND ${attribution.utm_campaign} = ${marketing_campaigns.campaign_join_key};;
   }
 }
 
@@ -39,7 +41,7 @@ explore: paid_marketing_performance {
     relationship: many_to_one
     sql_on: ${paid_marketing_performance.utm_medium} = ${marketing_campaigns.utm_medium}
           AND ${paid_marketing_performance.utm_source} = ${marketing_campaigns.utm_source}
-          AND ${paid_marketing_performance.campaign_name} = ${marketing_campaigns.campaign_name};;
+          AND ${paid_marketing_performance.utm_campaign} = ${marketing_campaigns.campaign_join_key};;
   }
 }
 
@@ -107,27 +109,100 @@ explore: outbound_leads {
 
 explore: salesforce_opportunities {
   label: "Salesforce Opportunities"
+
+  join: opportunity_owner_opportunity_creation {
+    view_label: "User: Opportunity Owner - Opportunity Creation"
+    from: salesforce_users_daily
+    relationship: many_to_one
+    sql_on: ${salesforce_opportunities.opportunity_owner_id_opportunity_creation} = ${opportunity_owner_opportunity_creation.user_id}
+      and ${salesforce_opportunities.opportunity_created_date} = ${opportunity_owner_opportunity_creation.partition_date} ;;
+  }
+
   join: revops_new_logo_targets {
+    view_label: "Sales Targets"
     relationship: many_to_one
     sql_on: ${salesforce_opportunities.opportunity_created_month} = ${revops_new_logo_targets.target_month}
-      and ${salesforce_opportunities.opportunity_owner_region} = ${revops_new_logo_targets.region}
-      and ${salesforce_opportunities.opportunity_owner_sub_region} = ${revops_new_logo_targets.sub_region}
-      and ${salesforce_opportunities.opportunity_owner_segment} = ${revops_new_logo_targets.segment};;
+      and ${opportunity_owner_opportunity_creation.region} = ${revops_new_logo_targets.region}
+      and ${opportunity_owner_opportunity_creation.sub_region} = ${revops_new_logo_targets.sub_region}
+      and ${opportunity_owner_opportunity_creation.segment} = ${revops_new_logo_targets.segment};;
+  }
+
+  join: dim_country {
+    view_label: "Billing Geo Info"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${salesforce_opportunities.account_billing_country_name} = ${dim_country.country} ;;
+  }
+
+  join: salesforce_accounts {
+    relationship: many_to_one
+    sql_on: ${salesforce_opportunities.account_id} = ${salesforce_accounts.account_id} ;;
+  }
+
+  join: account_owner_id_current {
+    view_label: "User: Account Owner - Current"
+    from: salesforce_users_daily
+    relationship: many_to_one
+    sql_on: ${salesforce_accounts.account_owner_id_account_creation} = ${account_owner_id_current.user_id}
+              and current_date - 1 = ${account_owner_id_current.partition_date};;
+  }
+
+  join: account_owner_account_creation {
+    view_label: "User: Account Owner - Account Creation"
+    from: salesforce_users_daily
+    relationship: many_to_one
+    sql_on: ${salesforce_accounts.account_owner_id_account_creation} = ${account_owner_account_creation.user_id}
+            and ${salesforce_accounts.account_created_date} = ${account_owner_account_creation.partition_date} ;;
+  }
+
+  join: account_onboarding_manager {
+    view_label: "User: Account Onboarding Manager"
+    from: salesforce_users_daily
+    relationship: many_to_one
+    sql_on: ${salesforce_accounts.account_onboarding_manager_id} = ${account_onboarding_manager.user_id}
+            and ${salesforce_accounts.account_created_date} = ${account_onboarding_manager.partition_date} ;;
+  }
+
+  join: opportunity_owner_current {
+    view_label: "User: Opportunity Owner - Current"
+    from: salesforce_users_daily
+    relationship: many_to_one
+    sql_on: ${salesforce_opportunities.opportunity_owner_id} = ${opportunity_owner_current.user_id}
+          and current_date - 1 = ${opportunity_owner_current.partition_date} ;;
+  }
+
+  join: opportunity_sdr_owner_opportunity_creation {
+    view_label: "User: Opportunity SDR Owner - Opportunity Creation"
+    from: salesforce_users_daily
+    relationship: many_to_one
+    sql_on: ${salesforce_opportunities.opportunity_sdr_owner_id_opportunity_creation} = ${opportunity_sdr_owner_opportunity_creation.user_id}
+      and ${salesforce_opportunities.opportunity_created_date} = ${opportunity_sdr_owner_opportunity_creation.partition_date} ;;
+  }
+
+  join: opportunity_main_contact_opportunity_creation {
+    view_label: "User: Opportunity Main Contact - Opportunity Creation"
+    from: salesforce_users_daily
+    relationship: many_to_one
+    sql_on: ${salesforce_opportunities.opportunity_main_contact_id_opportunity_creation} = ${opportunity_main_contact_opportunity_creation.user_id}
+      and ${salesforce_opportunities.opportunity_created_date} = ${opportunity_main_contact_opportunity_creation.partition_date} ;;
   }
 }
 
 explore: salesforce_prospects {
   label: "Salesforce Prospects"
-  join: opportunity_owner_geo {
-    from: dim_country
+  join: prospect_owner {
+    view_label: "Users: Prospect Owner - Current"
+    from: salesforce_users_daily
     relationship: many_to_one
-    sql_on: ${salesforce_prospects.opportunity_owner_country} = ${opportunity_owner_geo.alpha_2} ;;
+    sql_on: ${salesforce_prospects.owner_id} = ${prospect_owner.user_id}
+            and ${salesforce_prospects.prospect_created_date} = ${prospect_owner.partition_date};;
   }
 
-  join: sdr_owner_geo {
+  join: prospect_owner_geo {
+    view_label: "Prospect Owner Geo"
     from: dim_country
     relationship: many_to_one
-    sql_on: ${salesforce_prospects.opportunity_owner_country} = ${opportunity_owner_geo.alpha_2} ;;
+    sql_on: ${prospect_owner.country} = ${prospect_owner_geo.country} ;;
   }
 
   join: dim_country {
@@ -135,6 +210,16 @@ explore: salesforce_prospects {
     type: left_outer
     relationship: many_to_one
     sql_on: ${salesforce_prospects.country_name} = ${dim_country.country} ;;
+  }
+}
+
+explore: salesforce_opportunity_line_items {
+  join: salesforce_opportunities {
+  relationship: many_to_one
+  sql_on: ${salesforce_opportunity_line_items.opportunity_id} = ${salesforce_opportunities.opportunity_id} ;;
+  fields: [
+      salesforce_opportunities.opportunities_dimensions*
+    ]
   }
 }
 
@@ -219,6 +304,8 @@ explore: heap_website_sessions {
     sql_on: ${heap_website_sessions.country} = ${session_country.country}  ;;
   }
 }
+
+explore: organization_monthly_growth_revenue {}
 
 explore: search_keywords {}
 

@@ -18,3 +18,22 @@ Latest date between client signature and contractor signature
 Organization tied to the contract id
 {% enddocs %}
 
+{% docs int_dpa_activity__activated_at %}
+Date of contractor signature
+{% enddocs %}
+
+{% docs int_equipment_activity__any_equipment_id %}
+ID of any equipment (hofy or the provided equipment by the client)
+{% enddocs %}
+
+{% docs int_equipment_activity__any_equipment_contract_id %}
+Contract ID of any equipment (hofy or the provided equipment by the client)
+{% enddocs %}
+
+{% docs int_equipment_activity__any_equipment_activated_at %}
+Activation timestamp of any equipment (hofy or the provided equipment by the client)
+{% enddocs %}
+
+{% docs int_equipment_activity__any_equipment_deactivated_at %}
+Deactivation timestamp of any equipment (hofy or the provided equipment by the client)
+{% enddocs %}

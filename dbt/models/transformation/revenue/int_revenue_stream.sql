@@ -4,8 +4,6 @@
     tags = ['hourly', 'revenue']
 ) }}
 
--- does this need to run hourly? it seems like a manual update to perform, so could we just full refresh the table when needed?
-
 with base_stream_union as (
     select
         1 as revenue_stream_id,
@@ -771,6 +769,76 @@ with base_stream_union as (
         true as is_mrr,
         true as is_arr,
         '2023-03-01' as valid_from,
+        '2999-12-31' as valid_to
+
+    union all
+
+    select
+        57 as revenue_stream_id,
+        'offBoardingFee' as revenue_stream,
+        'EOR' as revenue_category,
+        'SaaS EOR' as bod_revenue_category,
+        'Company' as revenue_type,
+        1 as active,
+        true as is_mrr,
+        true as is_arr,
+        '2022-11-01' as valid_from,
+        '2999-12-31' as valid_to
+
+    union all
+
+    select
+        58 as revenue_stream_id,
+        'offcyclePayrollFee' as revenue_stream,
+        'EOR' as revenue_category,
+        'SaaS EOR' as bod_revenue_category,
+        'Company' as revenue_type,
+        1 as active,
+        true as is_mrr,
+        true as is_arr,
+        '2023-04-01' as valid_from,
+        '2999-12-31' as valid_to
+
+    union all
+
+    select
+        59 as revenue_stream_id,
+        'eorSetupFee' as revenue_stream,
+        'EOR' as revenue_category,
+        'Not SaaS EOR' as bod_revenue_category,
+        'Company' as revenue_type,
+        1 as active,
+        false as is_mrr,
+        false as is_arr,
+        '2023-06-01' as valid_from,
+        '2999-12-31' as valid_to
+
+    union all
+
+    select
+        60 as revenue_stream_id,
+        'eorWetInkFee' as revenue_stream,
+        'EOR' as revenue_category,
+        'Not SaaS EOR' as bod_revenue_category,
+        'Company' as revenue_type,
+        1 as active,
+        false as is_mrr,
+        false as is_arr,
+        '2023-07-01' as valid_from,
+        '2999-12-31' as valid_to
+
+    union all
+
+    select
+        61 as revenue_stream_id,
+        'gpAccruals' as revenue_stream,
+        'Global payroll' as revenue_category,
+        'Global payroll' as bod_revenue_category,
+        'Company' as revenue_type,
+        1 as active,
+        true as is_mrr,
+        true as is_arr,
+        '2023-06-01' as valid_from,
         '2999-12-31' as valid_to
 )
 

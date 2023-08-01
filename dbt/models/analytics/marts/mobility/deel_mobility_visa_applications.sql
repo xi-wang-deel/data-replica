@@ -45,21 +45,22 @@ final as (
         cs.contract_oid,
         c.company_name,
         va.status,
+        bec.employment_country,
         htcf.hours_to_process_visa_application,
         htcf.visa_application_decision_date,
         va.created_at,
         va.updated_at
     from
-        {{ ref("stg_deel_mobility__visa_applications") }} as va
+        {{ ref('stg_deel_mobility__visa_applications') }} as va
         left join hours_to_complete_final as htcf
             on htcf.id = va.id
-        left join {{ ref("stg_deel_mobility__companies") }} as c
+        left join {{ ref('stg_deel_mobility__companies') }} as c
             on c.company_id = va.company_id
-        left join {{ ref("stg_deel_mobility__contracts") }} as cs
+        left join {{ ref('stg_deel_mobility__contracts') }} as cs
             on cs.applicant_id = va.applicant_id
-        left join {{ ref("stg_public__contract") }} as stg_c
+        left join {{ ref('stg_deel_public__contract') }} as stg_c
             on stg_c.contract_oid = cs.contract_oid
-        left join {{ ref("base_eor_contracts") }} as bec
+        left join {{ ref('base_eor_contracts') }} as bec
             on bec.contract_id = stg_c.contract_id
 )
 

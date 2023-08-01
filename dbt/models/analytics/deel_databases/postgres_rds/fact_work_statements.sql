@@ -29,6 +29,7 @@ select
     currency,
     attachment,
     custom_name,
+    amended_fields,
 
     -- Numerics
     rate,
@@ -52,14 +53,12 @@ select
     invite_sent_at,
     contractor_signed_at,
     effective_date,
+    next_or_current_effective_date,
     completion_date,
     signed_at,
     created_at,
     updated_at,
-    deleted_at,
-
-    -- Semi-structured data
-    amended_fields
+    deleted_at
 
 from
     {{ ref('int_work_statements') }}

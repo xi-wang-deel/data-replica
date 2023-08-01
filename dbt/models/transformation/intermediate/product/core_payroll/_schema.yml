@@ -1,6 +1,6 @@
 version: 2
 
-snapshots:
+models:
   - name: int_change_log_data_points_joined
     description: |
       Data Owner: Yujun Liu

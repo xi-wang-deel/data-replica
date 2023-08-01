@@ -68,6 +68,7 @@ select
     notice_period_during_probation,
     is_created_by_admin,
     document_type,
+    timeofftype as time_off_type,
     createdat as created_at,
     updatedat as updated_at,
     deletedat as deleted_at,

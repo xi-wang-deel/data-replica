@@ -4,8 +4,10 @@ models:
 
     - name: stg_salesforce_deel__opportunities
       description: |
-        Data Owner: Petter Premberg
+        Data Owner: Petter Premberg, Revenue & Growth
       
+        Slack Channel ID: C05B2CB4THD
+        
         Opportunities in Salesforce
 
       columns:
@@ -48,7 +50,11 @@ models:
 
         - name: opportunity_lead_source
           description: |
-            {{ doc("stg_salesforce_deel_opportunities__opportunity_lead_source") }} 
+            {{ doc("stg_salesforce_deel_opportunities__opportunity_lead_source") }}
+
+        - name: forecasting_category
+          description: |
+            {{ doc("stg_salesforce_deel_opportunities__forecasting_category") }} 
 
         - name: num_expected_ic
           description: | 

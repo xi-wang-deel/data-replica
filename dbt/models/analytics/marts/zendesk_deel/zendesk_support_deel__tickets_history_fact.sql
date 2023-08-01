@@ -26,6 +26,9 @@ select
     -- Numerics
     sum(case when tfh.field_name = 'assignee_id' and tfh.value is not null then 1 else 0 end) as number_of_assignee_changes,
     count(distinct case when tfh.field_name = 'assignee_id' then tfh.value end) as number_of_distinct_assignees,
+    count(distinct case when tfh.field_name = 'assignee_id'
+                        and tfh.group_assigned in ('Support L1', 'Norah', 'People', 'Payments', 'Platform', 'People Emails and Jira', 'People Emails and Jira - Priority', 'Payments Emails and Jira', 'Payments Emails and Jira - Priority', 'Platform Emails and Jira', 'Platform Emails and Jira - Priority')
+                        then tfh.value end) as number_of_cx_distinct_assignees,
     count(distinct case when tfh.field_name = 'group_id' then tfh.value end) as number_of_distinct_groups,
 
     -- Booleans
@@ -37,7 +40,7 @@ select
     -- Timestamps
     coalesce(min(case when tfh.field_name = 'assignee_id' then tfh.updated end), tc.created, max(case when tfh.field_name = 'status' and tfh.value = 'solved' then tfh.updated end)) as chats_proxy_first_assigment,
     coalesce(min(tc.created), max(case when tfh.field_name = 'status' and tfh.value = 'solved' then tfh.updated end), max(case when tfh.field_name = 'status' and tfh.value = 'closed' then tfh.updated end)) as first_response,
-    min(case when tfh.field_name = 'status' and tfh.value in ('hold', 'closed', 'solved' ) and (tfh.user_role = 'agent' or tfh.is_support_l1_group = 'Yes') then tfh.updated end) as first_updated_status,
+    min(case when tfh.field_name = 'status' and tfh.value in ('hold', 'closed', 'solved') and (tfh.user_role = 'agent' or tfh.is_support_l1_group = 'Yes') then tfh.updated end) as first_updated_status,
     max(case when tfh.field_name = 'status' then tfh.updated end) as last_updated_status,
     max(case when tfh.field_name = 'assignee_id' then tfh.updated end) as last_updated_by_assignee,
     max(case when tfh.field_name = 'requester_id' then tfh.updated end) as last_updated_by_requester,

@@ -1,0 +1,19 @@
+version: 2
+
+models:
+
+  - name: stg_deel_public__provider_plans
+    description: |
+      Data Owner: Elijah Evans, Platform Team
+      Slack Channel ID: C05B5SLE8CX
+
+      DEV Owner: TBD
+
+      This model is for storing the current records of provider_plans from deel.public.
+
+    columns:
+      - name: provider_plan_id
+        description: "Primary key for table"
+        tests:
+          - unique
+          - not_null

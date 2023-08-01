@@ -1,13 +1,15 @@
 version: 2
 
-snapshots:
+models:
   - name: stg_deel_invoicing__invoice
     description: |
-      Data Owner: Niccolo Massei, Sorted Team
-
+      Data Owner: Isin Pesch, Contractor Data Team
+      
+      Slack Channel ID: C05BA8N8F70
+      
       DEV Owner: Victor Lombardi, Sorted Team
 
-      This staging table is for performing minor changes to the deel_invoicing__invoice_snapshot.
+      This staging table is for surfacing the data from the deel_invoicing.invoice source.
 
     columns:
       - name: invoice_id
@@ -65,10 +67,6 @@ snapshots:
         description: |
           {{ doc("deel_invoicing_invoice__currency") }}
 
-      - name: issuer_billing_address
-        description: |
-          {{ doc("deel_invoicing_invoice__issuer_billing_address") }}
-
       - name: amount_due
         description: |
           {{ doc("deel_invoicing_invoice__amount_due") }}
@@ -117,10 +115,6 @@ snapshots:
         description: |
           {{ doc("deel_invoicing_invoice__issued_on") }}
 
-      - name: recipient_billing_address
-        description: |
-          {{ doc("deel_invoicing_invoice__recipient_billing_address") }}
-
       - name: issuer_tax_id
         description: |
           {{ doc("deel_invoicing_invoice__issuer_tax_id") }}
@@ -136,3 +130,11 @@ snapshots:
       - name: recipient_tax_id
         description: |
           {{ doc("deel_invoicing_invoice__recipient_tax_id") }}
+
+      - name: recipient_billing_address
+        description: |
+          {{ doc("deel_invoicing_invoice__recipient_billing_address") }}
+
+      - name: issuer_billing_address
+        description: |
+          {{ doc("deel_invoicing_invoice__issuer_billing_address") }}

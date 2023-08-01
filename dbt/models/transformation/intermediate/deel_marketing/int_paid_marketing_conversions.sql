@@ -17,7 +17,7 @@ aggregated as (
         attribution.touched_at::date as touched_date,
         attribution.utm_medium,
         attribution.utm_source,
-        attribution.utm_campaign,
+        lower(attribution.utm_campaign) as utm_campaign,
         case
             when attribution.utm_source in ('linkedin', 'quora', 'twitter', 'peoplemanagingpeople', 'bing')
                 then null
@@ -26,6 +26,7 @@ aggregated as (
         sum(attribution.prospect_multiplier) as num_prospects,
         sum(attribution.prospect_multiplier * attribution.marketing_qualified) as num_marketing_qualified,
         sum(attribution.prospect_multiplier * attribution.sales_working) as num_sales_working,
+        sum(attribution.downloads) as num_downloads,
 
         sum(attribution.opportunity_multiplier) as num_opportinities,
         sum(attribution.opportunity_multiplier * attribution.sales_qualified) as num_sales_qualified,
@@ -34,6 +35,11 @@ aggregated as (
         attribution
         left join dim_country
             on attribution.prospect_country_name = dim_country.name
+    where attribution.utm_medium in ('display', 'native-ads', 'paid-company-listing', 'paid-content-syndication',
+                                     'paid-listicle', 'paid-search', 'paid-social', 'paid-video',
+                                     'sponsored-newsletter', 'article')
+        and attribution.utm_source in ('bing', 'blind-ads', 'capterra', 'facebook', 'instagram', 'linkedin', 'google',
+                                       'peoplemanagingpeople', 'quora', 'tiktok', 'twitter')
     {{ dbt_utils.group_by(n=5) }}
 ),
 

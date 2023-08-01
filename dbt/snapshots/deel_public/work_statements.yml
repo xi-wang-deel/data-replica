@@ -4,6 +4,8 @@ snapshots:
   - name: deel_public__work_statements_snapshot
     description: |
       Data Owner: Isin Pesch, Contractor Data Team
+      
+      Slack Channel ID: C05BA8N8F70      
 
       DEV Owner: Herman Havrysh, Contractor Team
 

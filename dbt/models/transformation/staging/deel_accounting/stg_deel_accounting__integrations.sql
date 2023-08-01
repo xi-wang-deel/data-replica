@@ -1,16 +1,17 @@
+-- stg_deel_accounting__integrations.sql
+
 {{ config(
     materialized = "view",
     schema = "deel_accounting",
     tags = ["hourly", "transform"]
 ) }}
 
-with integration_activation as (
+with integration_activation as ( -- CTE for grabbing the first timestamp where an integration was updated to ready status (historical data present since 2022-11-21)
     select
         accounting_integration_id,
         updated_at as activated_at
     from {{ ref('deel_accounting__integrations_snapshot') }}
-    -- reliable data from Dec22 when the snapshot was setup
-    where status = 'ready' and created_at >= '2022-12-01'
+    where status = 'ready'
     qualify rank() over (partition by accounting_integration_id order by dbt_valid_from asc) = 1
 ),
 

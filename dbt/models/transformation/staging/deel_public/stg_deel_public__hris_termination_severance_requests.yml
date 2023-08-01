@@ -1,0 +1,46 @@
+version: 2
+
+models:
+
+  - name: stg_deel_public__hris_termination_severance_requests
+    description: |
+      Data Owner: Isin Pesch, Contractor Data Team
+      
+      Slack Channel ID: C05BA8N8F70
+      
+      DEV Owner: Gadi Maizler
+
+      This model is for staging our deel_public.hris_termination_severance_request data source in PostgreSQL.
+      
+
+    columns:
+      - name: hris_termination_severance_request_id
+        description: |
+          {{ doc("deel_public__hris_termination_severance_requests_hris_termination_severance_request_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: termination_details_id
+        description: |
+          {{ doc("deel_public__hris_termination_severance_requests_termination_details_id") }}
+
+      - name: currency
+        description: |
+          {{ doc("deel_public__hris_termination_severance_requests_currency") }}
+
+      - name: time_unit
+        description: |
+          {{ doc("deel_public__hris_termination_severance_requests_time_unit") }}
+
+      - name: state
+        description: |
+          {{ doc("deel_public__hris_termination_severance_requests_state") }}
+
+      - name: type
+        description: |
+          {{ doc("deel_public__hris_termination_severance_requests_type") }}
+
+      - name: amount
+        description: |
+          {{ doc("deel_public__hris_termination_severance_requests_amount") }}

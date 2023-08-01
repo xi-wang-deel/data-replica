@@ -60,6 +60,7 @@ final as (
         ag.profile_id as agent_profile_id,
         ee.profile_id as employee_experience_profile_id,
         csm.profile_id as customer_success_profile_id,
+        co.contract_oid,
         pa.full_name as applicant_full_name,
         pa.type as applicant_profile_type,
         ap.residence_country as applicant_residence_country,
@@ -67,6 +68,7 @@ final as (
         c.company_name,
         via.status,
         via.note,
+        via.via_type,
         vsd.hours_in_waiting_assignment,
         vsd.hours_in_backlog,
         vsd.hours_in_waiting_fee_payment,
@@ -90,6 +92,8 @@ final as (
             on ap.id = via.applicant_id
         left join {{ ref('stg_deel_mobility__companies') }} as c
             on c.company_id = via.company_id
+        left join {{ ref('stg_deel_mobility__contracts') }} as co
+            on co.id = via.contract_id
         left join {{ ref('stg_deel_mobility__agents') }} as a
             on a.agent_id = via.agent_id
         left join {{ ref('stg_deel_mobility__profiles') }} as ag

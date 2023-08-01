@@ -1,0 +1,74 @@
+view: salesforce_opportunity_line_items {
+  sql_table_name: "DBT_MARKETING"."SALESFORCE_OPPORTUNITY_LINE_ITEMS" ;;
+
+  dimension: line_item_country_name {
+    type: string
+    sql: ${TABLE}."LINE_ITEM_COUNTRY_NAME" ;;
+  }
+
+  dimension_group: line_item_created {
+    type: time
+    timeframes: [raw, time, date, week, month, quarter, year]
+    sql: CAST(${TABLE}."LINE_ITEM_CREATED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension: line_item_id {
+    type: string
+    sql: ${TABLE}."LINE_ITEM_ID" ;;
+  }
+
+  dimension_group: line_item_last_modified {
+    type: time
+    timeframes: [raw, time, date, week, month, quarter, year]
+    sql: CAST(${TABLE}."LINE_ITEM_LAST_MODIFIED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
+  measure: line_item_list_price {
+    type: sum
+    sql: ${TABLE}."LINE_ITEM_LIST_PRICE" ;;
+    value_format_name: usd
+  }
+
+  dimension: line_item_name {
+    type: string
+    sql: ${TABLE}."LINE_ITEM_NAME" ;;
+  }
+
+  measure: line_item_quantity {
+    type: sum
+    sql: ${TABLE}."LINE_ITEM_QUANTITY" ;;
+  }
+
+  measure: line_item_unit_price {
+    type: sum
+    sql: ${TABLE}."LINE_ITEM_UNIT_PRICE" ;;
+    value_format_name: usd
+  }
+
+  measure: total_unit_price {
+    type: sum
+    sql: ${TABLE}."LINE_ITEM_UNIT_PRICE" * ${TABLE}."LINE_ITEM_QUANTITY" ;;
+    value_format_name: usd
+  }
+
+  measure: discount {
+    type: sum
+    sql: ${TABLE}."LINE_ITEM_LIST_PRICE" - ${TABLE}."LINE_ITEM_UNIT_PRICE" ;;
+    value_format_name: usd
+  }
+
+  dimension: opportunity_id {
+    type: string
+    sql: ${TABLE}."OPPORTUNITY_ID" ;;
+  }
+
+  dimension: product_code {
+    type: string
+    sql: ${TABLE}."PRODUCT_CODE" ;;
+  }
+
+  measure: num_line_items {
+    type: count
+    drill_fields: [line_item_name, line_item_country_name]
+  }
+}

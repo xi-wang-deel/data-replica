@@ -3,9 +3,9 @@ version: 2
 models:
   - name: stg_deel_cards__replacement_cards
     description: |
-      Data Owner: Daniel Horvath
-
-      DEV Owner: Deel Cards
+      Data Owner: Daniel Horvath, Connectivity & Fintech
+      
+      Slack Channel ID: C05BE04PLTF
 
       Deel Card replacements.
 

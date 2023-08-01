@@ -1,35 +1,57 @@
+-- stg_zendesk_support_deel__groups.sql
+
 {{ config(
-    materialized = "view",
-    schema = "zendesk_support",
-    tags = ["zendesk_support"]
+    materialized = 'view',
+    schema = 'zendesk_support',
+    tags = ['zendesk_support']
 ) }}
 
-select
+with final as (
+    select
 
-    -- IDs
-    id as group_id,
+        -- IDs
+        id as group_id,
 
-    -- Strings
-    name,
-    url,
+        -- Strings
+        name,
+        url,
+        case
+            when name in ('Support L1', 'Watchmen', 'Norah', 'Layla', 'Platform', 'Isaac', 'People', 'Payments', 'Reviews', 'Platform - Priority', 'Phone Support')
+                        or name like '% Support Team' or name like '%mails and Jira%' or name like '% - Priority' then 'L1 Support'
+            when name in ('Support L2') or name like '% L2 Support' then 'L2 Support'
+            when name like '% - NOT SUPPORT' then 'Not Support'
+            when name like '% - CSM Inbox' then 'CSM Inbox'
+            when name like '% - OBM Inbox' then 'OBM Inbox'
+            when name like '% - Core Ops' then 'Core Ops'
+            when lower(name) like '%testing%' then 'Testing'
+            when lower(name) like '%bop%' then 'BOP'
+            when lower(name) like '%temp%' then 'Temp'
+            when lower(name) like '%hr experience%' or name in ('Employee Experience L2') then 'HR Experience'
+            when lower(name) like '%payroll%' then 'Payroll'
+            when lower(name) like '%mobility%' then 'Mobility'
+            when lower(name) like '%do not use%' then 'DO NOT USE'
+            when lower(name) like '%sorted%' then 'Sorted'
+            when lower(name) like '%scale%' then 'Scale'
+            when name = 'Temp - GP Klarna Penny Tests' then 'Other'
+            else 'Other'
+        end as group_category,
 
-    -- Numerics
+        -- Numerics
 
+        -- Booleans
 
-    -- Booleans
+        -- Dates
 
+        -- Timestamps
+        created_at,
+        updated_at
 
-    -- Dates
+        -- Semi-structured data
 
+    /*from {{ source('zendesk_support', 'group') }}*/
+    from raw.zendesk_support."GROUP" ---jinja for group fails so we use this
 
-    -- Timestamps
-    created_at,
-    updated_at
+)
 
-    -- Semi-structured data
-
-
-/*from {{ source('zendesk_support', 'group') }}*/
-from
-     raw.zendesk_support."GROUP" ---jinja for group fails so we use this
-
+select *
+from final

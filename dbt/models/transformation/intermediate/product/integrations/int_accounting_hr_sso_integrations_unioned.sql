@@ -1,3 +1,5 @@
+-- int_accounting_hr_sso_integrations_unioned.sql
+
 {{
   config(
     materialized = 'table',
@@ -48,8 +50,13 @@ int_union as (
         organization_id,
         type,
         status,
+        sync_status,
         category,
         is_time_off_plugin_enabled,
+        is_enabled_notification_plugin,
+        is_adjustment_pending_for_approval_enabled,
+        is_contract_amendment_ready_to_sign_enabled,
+        is_adjustment_contract_ready_to_sign_enabled,
         created_at,
         updated_at,
         deleted_at,
@@ -62,8 +69,13 @@ int_union as (
         organization_id_enriched as organization_id,
         type,
         status,
+        null as sync_status,
         category,
         null as is_time_off_plugin_enabled,
+        null as is_enabled_notification_plugin,
+        null as is_adjustment_pending_for_approval_enabled,
+        null as is_contract_amendment_ready_to_sign_enabled,
+        null as is_adjustment_contract_ready_to_sign_enabled,
         created_at,
         updated_at,
         deleted_at,
@@ -77,8 +89,13 @@ int_union as (
         organization_id,
         sso_type as type,
         'ready' as status,
+        null as sync_status,
         'sso' as category,
         null as is_time_off_plugin_enabled,
+        null as is_enabled_notification_plugin,
+        null as is_adjustment_pending_for_approval_enabled,
+        null as is_contract_amendment_ready_to_sign_enabled,
+        null as is_adjustment_contract_ready_to_sign_enabled,
         dbt_valid_from as created_at,
         updated_at,
         dbt_valid_to as deleted_at,
@@ -99,10 +116,15 @@ final as (
         -- Strings
         type,
         status,
+        sync_status,
         category,
 
         -- Booleans
         is_time_off_plugin_enabled,
+        is_enabled_notification_plugin,
+        is_adjustment_pending_for_approval_enabled,
+        is_contract_amendment_ready_to_sign_enabled,
+        is_adjustment_contract_ready_to_sign_enabled,
 
         -- Timestamps
         created_at,

@@ -4,7 +4,8 @@
   config(
     materialized = 'view',
     schema = 'sales_legalpad',
-    tags = ['legalpad']
+    tags = ['legalpad'],
+    enabled = false
   )
 }}
 

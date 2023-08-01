@@ -418,8 +418,15 @@ models:
       - name: completion_date
         description: "Date of (estimated) contract completion"
 
+      - name: eor_expected_pay_date
+        description: "expected pay date for eor entity"
+
       - name: effective_date
         description: "Date when contract becomes effective (start date)"
+
+      - name: initial_effective_date
+        description: |
+          {{ doc("deel_public_contract__initial_effective_date") }}
 
       - name: client_signed_at
         description: "Client signature date"
@@ -504,9 +511,6 @@ models:
 
       - name: is_active_now
         description: "Boolean flag to identify if contract is currently active"
-
-      - name: data
-        description: "JSON with additional information (Mandatory documents, main income and using sav "
 
       - name: created_at
         description: "Contract creation date"
@@ -601,9 +605,6 @@ models:
 
       - name: contract_type
         description: "Contract type of the contract draft"
-
-      - name: data
-        description: "JSON with additional data points relating to the draft contract"
 
       - name: created_at
         description: "Contract draft creation date"
@@ -1074,7 +1075,7 @@ models:
         description: "Date of the last paid invoice per organization (only consider type PAYMENT)"
 
       - name: org_age_in_months
-        description: "The age of the organization in months"
+        description: "The age of the organization in months based on current_date and first_payment_date_including_deposits"
 
       - name: is_fake_org
         description: "True/False - organizations with revenue generated only in one month, lower than $10, from domains listed by Shuo "
@@ -1222,6 +1223,9 @@ models:
 
       - name: is_offboarding_fee_waived
         description: "True/False - organization has offboarding fee waived."
+
+      - name: is_tfour_release
+        description: "Is the organization part of the tier 4 release from the growth team."
 
   - name: dim_profile
     description: |
@@ -1659,6 +1663,8 @@ models:
     description: |
       Data Owner: Isin Pesch, Contractor Data Team
 
+      Slack Channel ID: C05BA8N8F70
+
       DEV Owner: Egor Yatsuk, Extra Team
 
       Final model for storing WeWork access requests.
@@ -1709,6 +1715,8 @@ models:
   - name: fact_hofy_equipment
     description: |
       Data Owner: Isin Pesch, Contractor Data Team
+
+      Slack Channel ID: C05BA8N8F70
 
       DEV Owner: Egor Yatsuk, Extra Team
 
@@ -1773,3 +1781,11 @@ models:
       - name: delivered_at
         description: |
           {{ doc("deel_public_hofy_equipment__collection_delivered_at") }}
+
+  - name: fact_work_statements
+    description: |
+      Final model for storing work statements.
+
+    columns:
+      - name: next_or_current_effective_date
+        description: "Payment cycle can be changed in the contract, so this field shows till what date payment cycle is valid"

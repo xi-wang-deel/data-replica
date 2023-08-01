@@ -15,7 +15,7 @@ with churn_and_retention as (
 
 contracts as (
     select *
-    from {{ ref('stg_public__contract') }}
+    from {{ ref('stg_deel_public__contract') }}
 ),
 
 vitally_churn_reasons as (
@@ -49,13 +49,14 @@ wework_activity as (
 ),
 
 -- Todo: refactor
-hofy_activity as (
+equipment_activity as (
     select
         date_trunc('month', date) as activity_month,
-        organization_id
-    from {{ ref('int_hofy_activity') }}
+        hofy_organization_id,
+        provided_equipment_organization_id
+    from {{ ref('int_equipment_activity') }}
     where is_month_last_day_or_now = true
-    group by 1,2
+    group by 1,2,3
 ),
 
 nda_activity as (
@@ -63,6 +64,15 @@ nda_activity as (
         date_trunc('month', date) as activity_month,
         organization_id
     from {{ ref('int_nda_activity') }}
+    where is_month_last_day_or_now = true
+    group by 1,2
+),
+
+dpa_agreement_activity as (
+    select
+        date_trunc('month', date) as activity_month,
+        organization_id
+    from {{ ref('int_dpa_agreement_activity') }}
     where is_month_last_day_or_now = true
     group by 1,2
 ),
@@ -90,12 +100,12 @@ onboarding_assignments as ( -- Todo: remove this section once the sf historical 
 
 --------------
 
-stg_deel_public_eor__eor_contracts as (
+stg_deel_public__eor_contracts as (
     select
         ec.contract_id,
         ec.has_work_visa,
         ec.was_migrated_to_gp
-    from {{ ref('stg_deel_public_eor__eor_contracts') }} as ec
+    from {{ ref('stg_deel_public__eor_contracts') }} as ec
 ),
 
 final as (
@@ -132,8 +142,10 @@ final as (
         ia.organization_id is not null as is_org_integrated,
         ia.org_integration_types,
         wa.organization_id is not null as is_org_wework,
-        ha.organization_id is not null as is_org_hofy,
+        ea.provided_equipment_organization_id is not null as is_org_provided,
+        ea2.hofy_organization_id is not null as is_org_hofy,
         na.organization_id is not null as is_org_nda,
+        da.organization_id is not null as is_org_dpa,
         sa.organization_id is not null as is_org_shield,
         oa.onboarding_assignment_id is not null as has_onboarding_assignment,
         cc.org_first_month,
@@ -191,18 +203,24 @@ final as (
         left join wework_activity as wa
             on cc.organization_id = wa.organization_id
             and cc.analysed_month = wa.activity_month
-        left join hofy_activity as ha
-            on cc.organization_id = ha.organization_id
-            and cc.analysed_month = ha.activity_month
+        left join equipment_activity as ea
+            on cc.organization_id = ea.provided_equipment_organization_id
+            and cc.analysed_month = ea.activity_month
+        left join equipment_activity as ea2
+            on cc.organization_id = ea2.hofy_organization_id
+            and cc.analysed_month = ea2.activity_month
         left join nda_activity as na
             on cc.organization_id = na.organization_id
             and cc.analysed_month = na.activity_month
+        left join dpa_agreement_activity as da
+            on cc.organization_id = da.organization_id
+            and cc.analysed_month = da.activity_month
         left join shield_activity as sa
             on cc.organization_id = sa.organization_id
             and cc.analysed_month = sa.activity_month
         left join onboarding_assignments as oa
             on oa.organization_id = cc.organization_id
-        left join stg_deel_public_eor__eor_contracts as ec
+        left join stg_deel_public__eor_contracts as ec
             on ec.contract_id = cc.contract_id
 )
 

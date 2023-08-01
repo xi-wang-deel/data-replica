@@ -2,6 +2,15 @@ view: contractor_balances {
   sql_table_name: "DBT_FINANCE"."CONTRACTOR_BALANCES"
     ;;
 
+  dimension: admin_link_to_profile {
+    type: string
+    sql: ${TABLE}."ADMIN_LINK_TO_PROFILE" ;;
+    link: {
+      label: "Admin link to profile"
+      url: "{{ admin_link_to_profile }}"
+    }
+  }
+
   dimension: amount_local_currency {
     type: number
     sql: ${TABLE}."AMOUNT_LOCAL_CURRENCY" ;;
@@ -11,6 +20,11 @@ view: contractor_balances {
     type: number
     sql: ${TABLE}."AMOUNT_USD" ;;
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+  }
+
+  dimension: blocked_for_days {
+    type: number
+    sql: ${TABLE}."BLOCKED_FOR_DAYS" ;;
   }
 
   dimension_group: created {
@@ -27,6 +41,20 @@ view: contractor_balances {
     sql: ${TABLE}."CREATED_AT" ;;
   }
 
+  dimension_group: profile_blocked {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."PROFILE_BLOCKED_AT" ;;
+  }
+
   dimension: cumulative_sum_amount_local_currency {
     type: number
     sql: ${TABLE}."CUMULATIVE_SUM_AMOUNT_LOCAL_CURRENCY" ;;
@@ -36,6 +64,16 @@ view: contractor_balances {
     type: number
     sql: ${TABLE}."CUMULATIVE_SUM_AMOUNT_USD" ;;
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+  }
+
+  dimension: currently_active_contract_oids {
+    type: string
+    sql: ${TABLE}."CURRENTLY_ACTIVE_CONTRACT_OIDS" ;;
+  }
+
+  dimension: email {
+    type: string
+    sql: ${TABLE}."EMAIL" ;;
   }
 
   dimension: is_contractor_blocked {
@@ -48,9 +86,19 @@ view: contractor_balances {
     sql: ${TABLE}."IS_CURRENT_BALANCE" ;;
   }
 
-  dimension: negative_local_currency_balance_occurence_counter {
+  dimension: has_currently_active_contract {
+    type: yesno
+    sql: ${TABLE}."HAS_CURRENTLY_ACTIVE_CONTRACT" ;;
+  }
+
+  dimension: negative_local_currency_balance_occurrence_counter {
     type: number
-    sql: ${TABLE}."NEGATIVE_LOCAL_CURRENCY_BALANCE_OCCURENCE_COUNTER" ;;
+    sql: ${TABLE}."NEGATIVE_LOCAL_CURRENCY_BALANCE_OCCURRENCE_COUNTER" ;;
+  }
+
+  dimension: consecutively_negative_balance_in_days {
+    type: number
+    sql: ${TABLE}."CONSECUTIVELY_NEGATIVE_BALANCE_IN_DAYS" ;;
   }
 
   dimension: profile_id {
@@ -73,6 +121,9 @@ view: contractor_balances {
     sql: ${TABLE}."TRANSACTION_TYPE" ;;
   }
 
+
+
+
 ############
 #---SETS---#
 ############
@@ -87,7 +138,7 @@ view: contractor_balances {
       amount_usd,
       cumulative_sum_amount_local_currency,
       cumulative_sum_amount_usd,
-      negative_local_currency_balance_occurence_counter,
+      negative_local_currency_balance_occurrence_counter,
       is_current_balance,
       is_contractor_blocked,
       created_time

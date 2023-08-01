@@ -335,7 +335,8 @@ models:
           tests:
             - unique:
                 config:
-                  severity: warn #TODO
+                  severity: warn
+                  warn_if: ">1"
             - not_null
 
     - name: fact_revenues_base
@@ -348,6 +349,7 @@ models:
             - unique:
                 config:
                   severity: warn
+                  warn_if: ">1"
 
     - name: contract_revenues_monthly
       description: |

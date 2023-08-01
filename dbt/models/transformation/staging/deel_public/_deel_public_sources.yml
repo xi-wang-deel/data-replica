@@ -5,9 +5,12 @@ sources:
     database: RAW
     tables:
       - name: advances
+      - name: auto_billing_configurations
       - name: automation_approval_results
       - name: automationrules
+      - name: abandoned_contracts
       - name: benefit_providers
+      - name: background_checks
       - name: client_methods
       - name: client_balance_transactions
       - name: contract
@@ -41,6 +44,8 @@ sources:
       - name: employeebankinfo
       - name: equities
       - name: guarantees
+      - name: g2n_report
+      - name: g2n_report_items
       - name: health_plan_groups
       - name: health_plans
       - name: health_providers
@@ -48,11 +53,21 @@ sources:
       - name: hofy_equipments
       - name: hris_usage_snapshots
       - name: hris_termination_details
+      - name: hris_termination_request_notes
+      - name: hris_termination_severance_requests
+      - name: hris_termination_checks
+      - name: hris_termination_steps
+      - name: hris_termination_reasons
+      - name: hris_termination_requests_prms
       - name: hris_profiles_custom_fields
+      - name: hris_relationships
+      - name: hris_relationship_types
+      - name: hris_employment_sow
       - name: invoice
       - name: invoicepaymentcycles
       - name: invoice_payments_transactions
       - name: legalentities
+      - name: mass_edit_request_snapshots
       - name: ndas
       - name: off_cycles
       - name: organizations
@@ -82,6 +97,7 @@ sources:
       - name: shield_approvals
       - name: shieldagreementdata
       - name: shieldagreementdatumcontractconnections
+      - name: spreadsheet_import_rows
       - name: taxforms
       - name: taxformextras
       - name: taxform1099s
@@ -108,6 +124,7 @@ sources:
       - name: eor_employee_onboarding_flow_notes
       - name: eor_employee_onboarding_statuses
       - name: eor_employee_flow_statuses
+      - name: eor_employee_post_onboardings
       - name: legalentityadditionaldata
       - name: legalentityadditionaldataprofiles
       - name: shieldsows
@@ -119,7 +136,6 @@ sources:
       - name: referral_invitation_rewards
       - name: product_review_topics
       - name: background_check_accounts
-      - name: background_checks
       - name: wework_accesses
       - name: integration_survey_answers
       - name: integration_survey_answer_items
@@ -147,3 +163,18 @@ sources:
       - name: wait_list_subscriptions
       - name: hris_workflow_histories
       - name: hris_workflows
+      - name: equipmentcontracts
+      - name: dpaagreements
+      - name: wav_review_requests
+      - name: contract_variable_compensations
+      - name: variable_compensations_work_statements
+      - name: templates
+      - name: worker_document_acknowledgements
+      - name: worker_document_views
+      - name: timeoffs
+      - name: ba_contract_benefits
+      - name: ba_contract_benefit_dependents
+      - name: ba_benefit_dependents
+      - name: document_templates
+      - name: ba_benefit_provider_plans
+      - name: ba_benefit_providers

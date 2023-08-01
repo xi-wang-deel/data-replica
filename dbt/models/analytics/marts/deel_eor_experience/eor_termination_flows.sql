@@ -1,3 +1,5 @@
+-- eor_termination_flows.sql
+
 {{
   config(
     materialized = 'table',
@@ -38,6 +40,7 @@ select
         documents_step__status,
         legal_review_step__severance_type,
         request_step__reason,
+        request_step__additional_reason,
         request_step__reason_detail,
         request_step__severance_type,
         ex_assignee_email,

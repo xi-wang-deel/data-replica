@@ -39,19 +39,9 @@ view: sorted_tax_registration {
     sql: CAST(${TABLE}."CREATED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
-  dimension: data {
-    type: string
-    sql: ${TABLE}."DATA" ;;
-  }
-
   dimension: is_correction {
     type: yesno
     sql: ${TABLE}."IS_CORRECTION" ;;
-  }
-
-  dimension: pages_validity {
-    type: string
-    sql: ${TABLE}."PAGES_VALIDITY" ;;
   }
 
   dimension_group: reported {

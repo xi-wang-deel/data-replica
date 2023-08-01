@@ -1,0 +1,20 @@
+version: 2
+
+models:
+
+  - name: stg_deel_public__timeoffs
+    description: |
+      Data Owner: Isin Pesch, Contractor Data Team
+      
+      Slack Channel ID: C05BA8N8F70
+      
+      DEV Owner: 
+
+      This model is for staging the deel_public.timeoffs table.
+
+    columns:
+      - name: id
+        description: ''
+        tests:
+          - unique
+          - not_null

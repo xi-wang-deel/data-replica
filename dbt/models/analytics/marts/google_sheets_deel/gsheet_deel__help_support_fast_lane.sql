@@ -47,7 +47,7 @@ select
     gr.name as zd_group_name,
     ji.status_category as ji_status_category,
     ji.oshd_subcategory,
-    ji.request_type_v2,
+    ji.oshd_request_type2,
 
     -- Numerics
 
@@ -68,7 +68,7 @@ select
 
 
 from
-     {{ ref('stg_gsheet_deel__help_support_fast_lane') }} as fl
+     {{ ref('stg_zendesk_support_deel__help_support_fast_lane') }} as fl
 left join {{ ref('int_zendesk_support_deel__tickets') }} as t
     on fl.zendesk_ticket_link::string = t.ticket_id::string
 left join {{ ref('fact_jira_issues') }} as ji

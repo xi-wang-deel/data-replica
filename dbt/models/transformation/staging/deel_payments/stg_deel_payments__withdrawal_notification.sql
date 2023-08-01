@@ -1,3 +1,5 @@
+-- stg_deel_payments__withdrawal_notification
+
 {{
   config(
     materialized = 'view',
@@ -6,35 +8,43 @@
   )
 }}
 
-select
-    -- IDs
-    id as withdrawal_notification_id,
-    payment_id,
-    external_ref,
+with final as (
+    select
+        -- IDs
+        id as withdrawal_notification_id,
+        payment_id,
+        external_ref,
 
-    -- Strings
-    provider,
-    notification_type,
-    ops_review_status,
-    notes,
-    rfi_type,
-    payment_status,
-    payment_type,
-    data['duration']::text as provider_delay_duration,
+        -- Strings
+        provider,
+        notification_type,
+        ops_review_status,
+        notes,
+        rfi_type,
+        payment_status,
+        payment_type,
+        data['duration']::text as provider_delay_duration,
 
-    -- Numerics
+        -- Numerics
 
-    -- Booleans
-    is_known_error,
+        -- Booleans
+        is_known_error,
 
-    -- Dates
+        -- Dates
 
-    -- Timestamps
-    data['eta']['timestamp']::timestamp_ntz as eta_at,
-    completed_at,
-    created_at,
-    updated_at,
+        -- Timestamps
+        data['eta']['timestamp']::timestamp_ntz as eta_at,
+        completed_at,
+        created_at,
+        updated_at,
 
-    -- Semi-structured data
-    data
-from {{ active_snapshot('deel_payments__withdrawal_notification_snapshot') }}
+        -- Semi-structured data
+        data
+    from {{ source('deel_payments', 'withdrawalnotification') }}
+    where
+        _fivetran_deleted = false
+        and deleted_at is null
+)
+
+select *
+from final

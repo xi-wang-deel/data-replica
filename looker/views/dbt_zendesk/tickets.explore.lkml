@@ -68,23 +68,23 @@ explore: tickets {
     sql_on: ${tickets_history_fact.ticket_id} = ${tickets.id} ;;
   }
 
-  join: organizations {
-    type: left_outer
-    sql_on: ${tickets.organization_id} = ${organizations.id} ;;
-    relationship: many_to_one
-  }
+join: organizations {
+  type: left_outer
+  sql_on: ${tickets.organization_id} = ${organizations.id} ;;
+  relationship: many_to_one
+}
 
-  join: dim_organization {
-    type: left_outer
-    sql_on: ${tickets.organization_id} = ${dim_organization.organization_id};;
-    relationship: many_to_one
-  }
+#join: dim_organization {
+#  type: left_outer
+#  sql_on: ${tickets.organization_id} = ${dim_organization.organization_id};;
+#  relationship: many_to_one
+#}
 
-  join: organizations_member {
-    type: left_outer
-    sql_on: ${organizations.id} = ${organizations_member.organization_id} ;;
-    relationship: one_to_many
-  }
+join: organizations_member {
+  type: left_outer
+  sql_on: ${organizations.id} = ${organizations_member.organization_id} ;;
+  relationship: one_to_many
+}
 
   join: groups {
     type: left_outer
@@ -260,24 +260,13 @@ explore: tickets {
     relationship: one_to_one
   }
 
-  join: clustering {
-    from: clustering
+  join: rca_groups {
+    from: rca_groups
     view_label: "Clustering for Auto RCA"
     type: left_outer
-    sql_on: ${clustering.ticket_id} = ${tickets.id} ;;
+    sql_on: ${rca_groups.ticket_id} = ${tickets.id} ;;
     relationship: one_to_one
   }
-
-  join: clustering_representative_words {
-    from: clustering_representative_words
-    view_label: "Clustering Representative Words"
-    type: left_outer
-    sql_on: ${clustering.cluster_id} = ${clustering_representative_words.cluster_id} ;;
-    relationship: many_to_one
-  }
-
-
-
 
   # join: eor_employee_onboarding_flows {
   #   from: fact_eor_employee_onboarding_flows

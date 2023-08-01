@@ -88,6 +88,7 @@ select
     o.opportunity_id,
     o.account_id as opp_account_id,
     o.opp_created_date,
+    c.contact_status_c as contact_status,
     o.sales_qualified_date,
     o.opp_type,
     iff(c.meeting_type_cp_c = 'HRIS - Inbound Demo' or e.id is not null, true, false) as has_hr_demo,
@@ -129,4 +130,4 @@ where c.name not ilike '%test%'
     and c.email not ilike '%test%'
     and c.email not ilike '%deel%'
     and c.is_deleted = false
-{{ dbt_utils.group_by(n=36) }}
+{{ dbt_utils.group_by(n=37) }}

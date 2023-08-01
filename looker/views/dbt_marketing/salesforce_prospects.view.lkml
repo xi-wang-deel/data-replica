@@ -36,15 +36,10 @@ view: salesforce_prospects {
   }
 
   dimension: country_name {
+    map_layer_name: countries
     type: string
     sql: ${TABLE}."PROSPECT_COUNTRY_NAME" ;;
   }
-
-  # dimension: email {
-  #   group_label: "Prospect Details"
-  #   type: string
-  #   sql: ${TABLE}."EMAIL" ;;
-  # }
 
   dimension: hubspot_id {
     group_label: "IDs"
@@ -93,12 +88,6 @@ view: salesforce_prospects {
     sql: ${TABLE}."LEAD_SOURCE_TYPE" ;;
   }
 
-  # dimension: name {
-  #   group_label: "Prospect Details"
-  #   type: string
-  #   sql: ${TABLE}."NAME" ;;
-  # }
-
   dimension: owner_id {
     group_label: "IDs"
     type: string
@@ -110,12 +99,6 @@ view: salesforce_prospects {
     type: string
     sql: ${TABLE}."PARTNER_LEAD_SOURCE" ;;
   }
-
-  # dimension: phone {
-  #   group_label: "Prospect Details"
-  #   type: string
-  #   sql: ${TABLE}."PHONE" ;;
-  # }
 
   dimension: prospect_id {
     group_label: "IDs"
@@ -176,104 +159,6 @@ view: salesforce_prospects {
     group_label: "Opportunity Details"
     type: string
     sql: ${TABLE}."LOST_SUB_REASON" ;;
-  }
-
-  dimension: opportunity_owner_id {
-    group_label: "Opportunity Owner Details"
-    type: string
-    sql: ${TABLE}."OPPORTUNITY_OWNER_ID" ;;
-  }
-
-  dimension: opportunity_owner_name {
-    group_label: "Opportunity Owner Details"
-    type: string
-    sql: ${TABLE}."OPPORTUNITY_OWNER_NAME" ;;
-  }
-
-  dimension: opportunity_owner_title {
-    group_label: "Opportunity Owner Details"
-    type: string
-    sql: ${TABLE}."OPPORTUNITY_OWNER_TITLE" ;;
-  }
-
-  dimension: opportunity_owner_country {
-    group_label: "Opportunity Owner Details"
-    type: string
-    sql: ${TABLE}."OPPORTUNITY_OWNER_COUNTRY" ;;
-  }
-
-  dimension: opportunity_owner_segment {
-    group_label: "Opportunity Owner Details"
-    type: string
-    sql: ${TABLE}."OPPORTUNITY_OWNER_SEGMENT" ;;
-  }
-
-  dimension: opportunity_owner_team {
-    group_label: "Opportunity Owner Details"
-    type: string
-    sql: ${TABLE}."OPPORTUNITY_OWNER_TEAM" ;;
-  }
-
-  dimension: opportunity_owner_sales_lead {
-    group_label: "Opportunity Owner Details"
-    type: string
-    sql: ${TABLE}."OPPORTUNITY_OWNER_SALES_LEAD" ;;
-  }
-
-  dimension: opportunity_sdr_owner_id {
-    group_label: "SDR Owner Details"
-    label: "SDR Owner ID"
-    type: string
-    sql: ${TABLE}."OPPORTUNITY_SDR_OWNER_ID" ;;
-  }
-
-  dimension: opportunity_sdr_owner_name {
-    group_label: "SDR Owner Details"
-    label: "SDR Owner Name"
-    type: string
-    sql: ${TABLE}."OPPORTUNITY_SDR_OWNER_NAME" ;;
-  }
-
-  dimension: opportunity_sdr_owner_title {
-    group_label: "SDR Owner Details"
-    label: "SDR Owner Title"
-    type: string
-    sql: ${TABLE}."OPPORTUNITY_SDR_OWNER_TITLE" ;;
-  }
-
-  # dimension: opportunity_sdr_owner_manager {
-  #   group_label: "SDR Owner Details"
-  #   label: "SDR Owner Manager"
-  #   type: string
-  #   sql: ${TABLE}."OPPORTUNITY_SDR_OWNER_MANAGER" ;;
-  # }
-
-  dimension: opportunity_sdr_owner_country {
-    group_label: "SDR Owner Details"
-    label: "SDR Owner Country"
-    type: string
-    sql: ${TABLE}."OPPORTUNITY_SDR_OWNER_COUNTRY" ;;
-  }
-
-  dimension: opportunity_sdr_owner_segment {
-    group_label: "SDR Owner Details"
-    label: "SDR Owner Segment"
-    type: string
-    sql: ${TABLE}."OPPORTUNITY_SDR_OWNER_SEGMENT" ;;
-  }
-
-  dimension: opportunity_sdr_owner_team {
-    group_label: "SDR Owner Details"
-    label: "SDR Owner Team"
-    type: string
-    sql: ${TABLE}."OPPORTUNITY_SDR_OWNER_TEAM" ;;
-  }
-
-  dimension: opportunity_sdr_owner_sales_lead {
-    group_label: "SDR Owner Details"
-    label: "SDR Owner Sales Lead"
-    type: string
-    sql: ${TABLE}."OPPORTUNITY_SDR_OWNER_SALES_LEAD" ;;
   }
 
   dimension: has_completed_demo {
@@ -353,22 +238,6 @@ view: salesforce_prospects {
       year
     ]
     sql: CAST(${TABLE}."CONTACT_CREATED_AT" AS TIMESTAMP_NTZ) ;;
-  }
-
-  dimension_group: marketing_engaged {
-    view_label: "Milestones"
-    type: time
-    timeframes: [
-      date,
-      day_of_month,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    convert_tz: no
-    datatype: date
-    sql: ${TABLE}."MARKETING_ENGAGED_DATE" ;;
   }
 
   dimension_group: marketing_qualified {
@@ -524,9 +393,9 @@ view: salesforce_prospects {
     group_label: "Dynamic Dimension"
     sql:
       case
-        when {% parameter salesforce_prospects.period_component %} = 'Day' then  ${prospect_created_date}
-        when {% parameter salesforce_prospects.period_component %} = 'Month' then ${prospect_created_month}
-        when {% parameter salesforce_prospects.period_component %} = 'Quarter' then ${prospect_created_quarter}
+        when {% parameter salesforce_prospects.period_component %} = 'Day' then  to_char(${prospect_created_date})
+        when {% parameter salesforce_prospects.period_component %} = 'Month' then to_char(${prospect_created_month})
+        when {% parameter salesforce_prospects.period_component %} = 'Quarter' then to_char(${prospect_created_quarter})
       end ;;
   }
 
@@ -534,9 +403,9 @@ view: salesforce_prospects {
     group_label: "Dynamic Dimension"
     sql:
       case
-        when {% parameter salesforce_prospects.period_component %} = 'Day' then  ${marketing_qualified_date}
-        when {% parameter salesforce_prospects.period_component %} = 'Month' then ${marketing_qualified_month}
-        when {% parameter salesforce_prospects.period_component %} = 'Quarter' then ${marketing_qualified_quarter}
+        when {% parameter salesforce_prospects.period_component %} = 'Day' then  to_char(${marketing_qualified_date})
+        when {% parameter salesforce_prospects.period_component %} = 'Month' then to_char(${marketing_qualified_month})
+        when {% parameter salesforce_prospects.period_component %} = 'Quarter' then to_char(${marketing_qualified_quarter})
       end ;;
   }
 
@@ -544,9 +413,9 @@ view: salesforce_prospects {
     group_label: "Dynamic Dimension"
     sql:
       case
-        when {% parameter salesforce_prospects.period_component %} = 'Day' then  ${sales_working_date}
-        when {% parameter salesforce_prospects.period_component %} = 'Month' then ${sales_working_month}
-        when {% parameter salesforce_prospects.period_component %} = 'Quarter' then ${sales_working_quarter}
+        when {% parameter salesforce_prospects.period_component %} = 'Day' then  to_char(${sales_working_date})
+        when {% parameter salesforce_prospects.period_component %} = 'Month' then to_char(${sales_working_month})
+        when {% parameter salesforce_prospects.period_component %} = 'Quarter' then to_char(${sales_working_quarter})
       end ;;
   }
 
@@ -558,32 +427,22 @@ view: salesforce_prospects {
 
   measure: num_prospects {
     type: count
-    label: "# Prospects"
-    description: "Number of prospects"
+    label: "# Prospect"
+    description: "Count of Prospect created"
     drill_fields: [drill_set*]
   }
 
   measure: num_prospects_mtd {
     type: count
-    label: "# Prospects MTD"
+    label: "# Prospect MtD"
     description: "Number of prospects month to date"
     filters: [mtd_prospect_flag: "yes"]
     drill_fields: [drill_set*]
   }
 
-  measure: num_marketing_engaged {
-    type: count
-    label: "# Marketing Engaged"
-    description: "Number of prospects that have at some point become marketing engaged"
-    filters: [
-      marketing_engaged_date: "-NULL"
-    ]
-    drill_fields: [drill_set*]
-  }
-
   measure: num_marketing_qualified {
     type: count
-    label: "# Marketing Qualified"
+    label: "# MQL"
     description: "Number of prospects that have at some point become marketing qualified"
     filters: [
       marketing_qualified_date: "-NULL"
@@ -593,7 +452,7 @@ view: salesforce_prospects {
 
   measure: num_marketing_qualified_mtd {
     type: count
-    label: "# Marketing Qualified MTD"
+    label: "# MQL MtD"
     description: "Number of prospects that have at some point become marketing qualified, month to date"
     filters: [
       marketing_qualified_date: "-NULL",
@@ -604,7 +463,7 @@ view: salesforce_prospects {
 
   measure: num_sales_working {
     type: count
-    label: "# Sales Working"
+    label: "# SWL"
     description: "Number of prospects that have at some point had status Sales Working"
     filters: [
       sales_working_date: "-NULL"
@@ -614,7 +473,7 @@ view: salesforce_prospects {
 
   measure: num_sales_working_mtd {
     type: count
-    label: "# Sales Working MTD"
+    label: "# SWL MtD"
     description: "Number of prospects that have at some point had status Sales Working, month to date"
     filters: [
       sales_working_date: "-NULL",
@@ -654,22 +513,6 @@ view: salesforce_prospects {
     drill_fields: [drill_set*]
   }
 
-  # measure: num_completed_demos {
-  #   description: "The total number of demos completed"
-  #   label: "Total # Demos Completed"
-  #   group_label: "Demos"
-  #   type: sum
-  #   sql: ${TABLE}."NUM_COMPLETED_DEMOS" ;;
-  # }
-
-  # measure: num_scheduled_demos {
-  #   description: "The total number of demos completed"
-  #   label: "Total # Demos Scheduled"
-  #   group_label: "Demos"
-  #   type: sum
-  #   sql: ${TABLE}."NUM_SCHEDULED_DEMOS" ;;
-  # }
-
   measure: num_converted_to_opp {
     label: "# Converted to Opp"
     description: "Number of prospects that have an opportunity associated in Salesforce"
@@ -681,7 +524,7 @@ view: salesforce_prospects {
   }
 
   measure: num_sales_qualified {
-    label: "# Sales Qualified"
+    label: "# SQO"
     description: "Number of prospects that have been sales qualified"
     type: count
     filters: [
@@ -764,7 +607,6 @@ view: salesforce_prospects {
       hubspot_id,
       company,
       prospect_created_time,
-      marketing_engaged_date,
       marketing_qualified_time,
       sales_working_time,
       first_demo_date

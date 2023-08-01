@@ -2,11 +2,6 @@ view: sorted_business {
   sql_table_name: "DBT_SORTED_PUBLIC"."SORTED_BUSINESS"
     ;;
 
-  dimension: address {
-    type: string
-    sql: ${TABLE}."ADDRESS" ;;
-  }
-
   dimension: assigned_tax_advisor_id {
     type: string
     sql: ${TABLE}."ASSIGNED_TAX_ADVISOR_ID" ;;
@@ -26,11 +21,6 @@ view: sorted_business {
   dimension: company_name {
     type: string
     sql: ${TABLE}."COMPANY_NAME" ;;
-  }
-
-  dimension: completed_onboarding_steps {
-    type: string
-    sql: ${TABLE}."COMPLETED_ONBOARDING_STEPS" ;;
   }
 
   dimension: country_code {

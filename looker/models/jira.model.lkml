@@ -258,6 +258,14 @@ explore: fact_jira_issues {
     relationship: many_to_one
   }
 
+  join: ops_sd_country {
+    view_label: "Dim OPS SD Country"
+    from: dim_country
+    type: left_outer
+    sql_on: ${fact_jira_issues.ops_sd_country} = ${ops_sd_country.country} ;;
+    relationship: many_to_one
+  }
+
   join: dim_profile {
     from: dim_profile
     type: left_outer
@@ -277,6 +285,50 @@ explore: fact_jira_issues {
     type: left_outer
     sql_on: ${fact_jira_issues.standardised_employment_country}::text = ${master_country_teams.country_name}::text ;;
     relationship: many_to_one
+  }
+
+  join: eor_redline_requests {
+    from: eor_redline_requests
+    fields: [is_applied_to_all_eor_employees]
+    type: left_outer
+    sql_on: ${eor_redline_requests.jira_issue_id} = ${fact_jira_issues.issue_key} ;;
+    relationship: many_to_one
+  }
+
+  join: evaluations {
+    from: evaluations
+    view_label: "Playvox"
+    type: left_outer
+    sql_on: ${evaluations.jira_issue_key} = ${fact_jira_issues.issue_key} ;;
+    relationship: one_to_one
+  }
+
+  join: sections {
+    from: sections
+    view_label: "Playvox"
+    type: left_outer
+    sql_on: ${sections.evaluation_id} = ${evaluations.evaluation_id}
+      and ${sections.scorecard_id} = ${evaluations.scorecard_id};;
+    relationship: one_to_many
+  }
+
+  join: questions {
+    from: questions
+    view_label: "Playvox"
+    type: left_outer
+    sql_on: ${questions.evaluation_id} = ${sections.evaluation_id}
+            and ${questions.scorecard_id} = ${sections.scorecard_id}
+            and ${questions.section_id} = ${sections.section_id} ;;
+    relationship: one_to_many
+  }
+
+  join: feedbacks {
+    from: feedbacks
+    view_label: "Playvox"
+    type: left_outer
+    sql_on: ${feedbacks.evaluation_id} = ${questions.evaluation_id}
+      and ${feedbacks.answer_id} = ${questions.answer_id} ;;
+    relationship: one_to_many
   }
 
 }
@@ -314,12 +366,28 @@ explore: fact_jira_sprints_history {
     relationship: one_to_many
   }
 
-  join: jira_changelog {
-    from:  fact_jira_issues_changelog
-    type:  left_outer
-    sql_on: ${fact_jira_issues.id} = ${jira_changelog.issue_id} ;;
-    relationship:  one_to_many
+  # join: jira_changelog {
+  #   from:  fact_jira_issues_changelog
+  #   type:  left_outer
+  #   sql_on: ${fact_jira_issues.id} = ${jira_changelog.issue_id} ;;
+  #   relationship:  one_to_many
+  # }
+
+  join: jira_issue_status_history {
+    from:fact_jira_sprint_issue_status_history
+    type: left_outer
+    sql_on: ${fact_jira_sprints_history.issue_id} = ${jira_issue_status_history.issue_id}
+    and ${fact_jira_sprints_history.sprint_id} = ${jira_issue_status_history.sprint_id} ;;
+    relationship: one_to_many
   }
+
+  join: product_roadmap_labels {
+    from: product_roadmap_labels
+    type: left_outer
+    sql_on: ${fact_jira_issues.id} = ${product_roadmap_labels.issue_id} ;;
+    relationship: one_to_many
+  }
+
 }
 
 explore: legal_jiras {
@@ -339,3 +407,23 @@ explore: legal_jiras {
     relationship: one_to_many
   }
 }
+
+  explore: jira_agg_daily_backlog {
+    label: "Jira Daily Backlog"
+    join: fact_jira_issues {
+      view_label: "Jira Issues Details"
+      from: fact_jira_issues
+      type: left_outer
+      sql_on: ${jira_agg_daily_backlog.issue_id} = ${fact_jira_issues.id} ;;
+      relationship: many_to_one
+      fields: [fact_jira_issues.issues_view_pure_set*]
+    }
+
+    join: jira_slas {
+      from: fact_jira_slas
+      type: left_outer
+      sql_on: ${fact_jira_issues.id} = ${jira_slas.issue_id} ;;
+      relationship: one_to_many
+    }
+
+  }

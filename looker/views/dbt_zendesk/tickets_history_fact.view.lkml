@@ -287,6 +287,12 @@ view: tickets_history_fact {
     description: "Number of distinct assignees for a ticket"
   }
 
+  dimension: number_of_cx_distinct_assignees {
+    type: number
+    sql: ${TABLE}.number_of_cx_distinct_assignees ;;
+    description: "Number of distinct CX assignees for a ticket"
+  }
+
   dimension: number_of_distinct_groups {
     type: number
     sql: ${TABLE}.number_of_distinct_groups ;;
@@ -329,6 +335,21 @@ view: tickets_history_fact {
     type: percentile
     percentile: 95
     sql: ${number_of_distinct_assignees};;
+    drill_fields: [detail*]
+  }
+
+  measure: average_number_of_cx_distinct_assignees {
+    group_label: "Distinct Assignees"
+    type: average
+    sql: ${number_of_cx_distinct_assignees} ;;
+    value_format_name: decimal_2
+    drill_fields: [detail*]
+  }
+
+  measure: median_number_of_cx_distinct_assignees {
+    group_label: "Distinct Assignees"
+    type: median
+    sql: ${number_of_cx_distinct_assignees} ;;
     drill_fields: [detail*]
   }
 

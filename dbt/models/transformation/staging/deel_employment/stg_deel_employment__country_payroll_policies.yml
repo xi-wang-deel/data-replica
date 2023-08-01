@@ -1,0 +1,17 @@
+version: 2
+
+models:
+  - name: stg_deel_employment__country_payroll_policies
+    description: |
+      Data Owner: Payroll Analytics
+      Slack Channel ID: C05BGTUMZ9Q
+
+      DEV Owner: N/A
+
+      This staging file is for preparing the country_payroll_policies data for downstream data modeling.
+
+    columns:
+      - name: country_payroll_policies_id
+        tests:
+          - unique
+          - not_null

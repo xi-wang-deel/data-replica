@@ -1,34 +1,34 @@
+-- stg_zendesk_support_deel__tickets_field_sf_team_size_category.sql
+
 {{ config(
-    materialized = "view",
-    schema = "zendesk_support",
-    tags = ["zendesk_support"]
+    materialized = 'view',
+    schema = 'zendesk_support',
+    tags = ['zendesk_support']
 ) }}
 
-select
+with final as (
+    select
 
-    -- IDs
-    t.field_id as sf_team_size_category_id,
-    t.ticket_id,
+        -- IDs
+        t.field_id as sf_team_size_category_id,
+        t.ticket_id,
 
-    -- Strings
-    t.value,
+        -- Strings
+        t.value,
 
-    -- Numerics
-    t.index
+        -- Numerics
+        t.index
 
-    -- Booleans
+        -- Booleans
 
+        -- Dates
 
-    -- Dates
+        -- Timestamps
 
+        -- Semi-structured data
 
-    -- Timestamps
+    from {{ source('zendesk_support', 'ticket_field_sf_team_size_category') }} as t
+)
 
-
-    -- Semi-structured data
-
-
-from
-     {{ source('zendesk_support', 'ticket_field_sf_team_size_category') }} as t
-
-
+select *
+from final

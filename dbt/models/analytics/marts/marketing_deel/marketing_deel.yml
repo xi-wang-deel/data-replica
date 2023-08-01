@@ -1,0 +1,340 @@
+version: 2
+
+models:
+
+    - name: salesforce_users_daily
+      description: |
+        Data Owner: Petter Premberg, Revenue & Growth
+      
+        Slack Channel ID: C05B2CB4THD
+        
+        Daily snapshot of Salesforce Users (internal Deel employees): team membership, manager etc. Note: will cause
+        fan-outs if joined on user_id only. We need to also join on partition_date, e.g. partition_date = current_date
+        to see current values.
+
+      columns:
+        - name: user_id
+          description: | 
+            {{ doc("int_salesforce_users_daily__user_id") }}
+
+        - name: name
+          description: | 
+            {{ doc("int_salesforce_users_daily__name") }}
+
+        - name: email
+          description: | 
+            {{ doc("int_salesforce_users_daily__email") }}
+
+        - name: title
+          description: | 
+            {{ doc("int_salesforce_users_daily__title") }}
+
+        - name: country
+          description: | 
+            {{ doc("int_salesforce_users_daily__country") }}
+
+        - name: region
+          description: | 
+            {{ doc("int_salesforce_users_daily__region") }}
+
+        - name: sub_region
+          description: | 
+            {{ doc("int_salesforce_users_daily__sub_region") }}
+
+        - name: region_tier
+          description: | 
+            {{ doc("int_salesforce_users_daily__region_tier") }}
+
+        - name: deel_department
+          description: | 
+            {{ doc("int_salesforce_users_daily__deel_department") }}
+
+        - name: sub_department
+          description: | 
+            {{ doc("int_salesforce_users_daily__sub_department") }}
+
+        - name: segment
+          description: | 
+            {{ doc("int_salesforce_users_daily__segment") }}
+
+        - name: team
+          description: | 
+            {{ doc("int_salesforce_users_daily__team") }}
+
+        - name: sales_lead
+          description: | 
+            {{ doc("int_salesforce_users_daily__sales_lead") }}
+
+        - name: manager
+          description: | 
+            {{ doc("int_salesforce_users_daily__manager") }}
+
+        - name: role
+          description: | 
+            {{ doc("int_salesforce_users_daily__role") }}
+
+        - name: seniority_level
+          description: | 
+            {{ doc("int_salesforce_users_daily__seniority_level") }}
+
+        - name: products
+          description: | 
+            {{ doc("int_salesforce_users_daily__products") }}
+
+        - name: is_manager
+          description: | 
+            {{ doc("int_salesforce_users_daily__is_manager") }}
+
+        - name: created_at
+          description: | 
+            {{ doc("int_salesforce_users_daily__user_created_at") }}
+
+        - name: last_modified_at
+          description: | 
+            {{ doc("int_salesforce_users_daily__user_last_modified_at") }}
+
+        - name: partition_date
+          description: | 
+            {{ doc("stg_salesforce_deel__partition_date") }}
+
+    - name: salesforce_accounts
+      description: |
+        Data Owner: Petter Premberg, Revenue & Growth
+      
+        Slack Channel ID: C05B2CB4THD
+        
+        Model for Salesforce accounts; one row for each account. Account Owner is included both based on current value
+        and the time when the account was created, Onboarding Manager is only included for account creation time.
+
+      columns:
+        - name: account_id
+          description: |
+            {{ doc("stg_salesforce_deel_accounts__account_id") }}
+
+        - name: organization_id
+          description: |
+            {{ doc("stg_salesforce_deel_accounts__organization_id") }}
+
+        - name: account_owner_id_current
+          description: |
+            {{ doc("int_salesforce_accounts_daily__account_owner_id") }}
+
+        - name: account_owner_id_account_creation
+          description: |
+            {{ doc("int_salesforce_accounts_daily__account_owner_id") }}
+
+        - name: account_onboarding_manager_id
+          description: |
+            {{ doc("int_salesforce_accounts_daily__account_onboarding_manager_id") }}
+
+        - name: account_alliance_manager_id
+          description: |
+            {{ doc("stg_salesforce_deel_accounts__account_alliance_manager_id") }}
+
+        - name: record_type_id
+          description: |
+            {{ doc("stg_salesforce_deel_accounts__record_type_id") }}
+
+        - name: account_name
+          description: |
+            {{ doc("stg_salesforce_deel_accounts__account_name") }}
+
+        - name: account_website
+          description: |
+            {{ doc("stg_salesforce_deel_accounts__account_website") }}
+
+        - name: account_billing_country_name
+          description: |
+            {{ doc("stg_salesforce_deel_accounts__account_billing_country_name") }}
+
+        - name: partner_type
+          description: |
+            {{ doc("stg_salesforce_deel_accounts__partner_type") }}
+
+        - name: partner_priority
+          description: |
+            {{ doc("stg_salesforce_deel_accounts__partner_priority") }}
+
+        - name: account_company_size
+          description: |
+            {{ doc("stg_salesforce_deel_accounts__account_company_size") }}
+
+        - name: account_industry
+          description: |
+            {{ doc("stg_salesforce_deel_accounts__account_industry") }}
+
+        - name: account_initial_mrr
+          description: |
+            {{ doc("stg_salesforce_deel_accounts__account_initial_mrr") }}
+
+        - name: is_reseller
+          description: |
+            {{ doc("stg_salesforce_deel_accounts__is_reseller") }}
+
+        - name: created_at
+          description: |
+            {{ doc("stg_salesforce_deel_accounts__created_at") }}
+
+        - name: account
+          description: |
+            {{ doc("int_salesforce_accounts_daily__account_owner_id") }}
+
+        - name: account_onboarding_manager_id
+          description: |
+            {{ doc("int_salesforce_accounts_daily__account_onboarding_manager_id") }}
+
+        - name: account_owner_id_current
+          description: |
+            {{ doc("salesforce_accounts__account_owner_id_current") }}
+
+        - name: account_owner_id_account_creation
+          description: |
+            {{ doc("salesforce_accounts__account_owner_id_account_creation") }}
+            
+
+    - name: salesforce_opportunity_line_items
+      description: |
+        Data Owner: Petter Premberg, Revenue & Growth
+      
+        Slack Channel ID: C05B2CB4THD
+        
+        Model for Salesforce line items, with information of estimated quantity and price set for each opportunity. Note
+        that these values are estimates set by Sales when the opportunity is created, and we currently have no way of 
+        confirming how many items were actually used, or at what price.
+
+      columns:
+        - name: opportunity_id
+          description: |
+            {{ doc("stg_salesforce_deel_opportunity_line_items__opportunity_id") }}
+
+        - name: line_item_id
+          description: |
+            {{ doc("stg_salesforce_deel_opportunity_line_items__line_item_id") }}
+
+        - name: product_code
+          description: |
+            {{ doc("stg_salesforce_deel_opportunity_line_items__product_code") }}
+
+        - name: line_item_name
+          description: |
+            {{ doc("stg_salesforce_deel_opportunity_line_items__line_item_name") }}
+
+        - name: line_item_quantity
+          description: |
+            {{ doc("stg_salesforce_deel_opportunity_line_items__line_item_quantity") }}
+
+        - name: line_item_unit_price
+          description: |
+            {{ doc("stg_salesforce_deel_opportunity_line_items__line_item_unit_price") }}
+
+        - name: line_item_list_price
+          description: |
+            {{ doc("stg_salesforce_deel_opportunity_line_items__line_item_list_price") }}
+
+        - name: line_item_country_name
+          description: |
+            {{ doc("stg_salesforce_deel_opportunity_line_items__line_item_country_name") }}
+
+        - name: line_item_created_at
+          description: |
+            {{ doc("stg_salesforce_deel_opportunity_line_items__line_item_created_at") }}
+
+        - name: line_item_last_modified_at
+          description: |
+            {{ doc("stg_salesforce_deel_opportunity_line_items__line_item_last_modified_at") }}
+    
+
+    - name: salesforce_opportunities
+      description: |
+        Data Owner: Petter Premberg, Revenue & Growth
+        Slack Channel ID: C05B2CB4THD
+
+        This model holds info about opportunities created in Salesforce. Note: Opportunity owner and SDR owner fields 
+        are based on the creation time of the opportunity. Those fields are described by the names,
+        not documented specifically here
+
+      columns:
+        - name: opportunity_id
+          description: | 
+            {{ doc("stg_salesforce_deel_opportunities__opportunity_id") }}
+
+        - name: opportunity_owner_id
+          description: |
+            {{ doc("stg_salesforce_deel_opportunities__opportunity_owner_id") }}
+
+        - name: account_id
+          description: |
+            {{ doc("stg_salesforce_deel_opportunities__account_id") }}
+
+        - name: opportunity_close_date
+          description: |
+            {{ doc("stg_salesforce_deel_opportunities__opportunity_close_date") }}
+
+        - name: opportunity_is_won
+          description: |
+            {{ doc("stg_salesforce_deel_opportunities__is_won") }}
+
+        - name: opportunity_name
+          description: |
+            {{ doc("stg_salesforce_deel_opportunities__opportunity_name") }}
+
+        - name: opportunity_type
+          description: |
+            {{ doc("stg_salesforce_deel_opportunities__opportunity_type") }}
+
+        - name: stage_name
+          description: |
+            {{ doc("stg_salesforce_deel_opportunities__stage_name") }}
+
+        - name: lost_reason
+          description: |
+            {{ doc("stg_salesforce_deel_opportunities__lost_reason") }}
+
+        - name: lost_sub_reason
+          description: |
+            {{ doc("stg_salesforce_deel_opportunities__lost_sub_reason") }}
+
+        - name: opportunity_lead_source
+          description: |
+            {{ doc("stg_salesforce_deel_opportunities__opportunity_lead_source") }}
+
+        - name: num_expected_ic
+          description: |
+            {{ doc("stg_salesforce_deel_opportunities__num_expected_ic") }}
+
+        - name: num_expected_eor
+          description: |
+            {{ doc("stg_salesforce_deel_opportunities__num_expected_eor") }}
+
+        - name: opportunity_created_at
+          description: |
+            {{ doc("stg_salesforce_deel_opportunities__opportunity_created_at") }}
+
+        - name: first_demo_date
+          description: |
+            {{ doc("stg_salesforce_deel_opportunities__first_demo_date") }}
+
+        - name: closed_won_date
+          description: |
+            For Closed Won opportunities: {{ doc("stg_salesforce_deel_opportunities__opportunity_close_date") }}, null 
+            for others
+
+        - name: sales_qualified_date
+          description: |
+            {{ doc("stg_salesforce_deel_opportunities__sales_qualified_date") }}
+
+        - name: opportunity_revenue_usd
+          description: |
+            {{ doc("int_salesforce_opportunity_revenue__opportunity_revenue_usd") }}
+
+        - name: opportunity_owner_id_opportunity_creation
+          description: |
+            {{ doc("salesforce_opportunities__opportunity_owner_id_opportunity_creation") }}
+
+        - name: opportunity_main_contact_id_opportunity_creation
+          description: |
+            {{ doc("salesforce_opportunities__opportunity_main_contact_id_opportunity_creation") }}
+
+        - name: opportunity_sdr_owner_id_opportunity_creation
+          description: |
+            {{ doc("salesforce_opportunities__opportunity_sdr_owner_id_opportunity_creation") }}

@@ -7,6 +7,7 @@
 
 
 select
+    r.report_id,
     r.transaction_id,
     r.invoice_id,
     r.contract_id,

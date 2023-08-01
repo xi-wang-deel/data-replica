@@ -1,8 +1,10 @@
+-- dim_profile.sql
+
 {{ config(
-    materialized = "table",
+    materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = "postgres_rds",
-    tags = ["postgres_rds_dimensions", "hourly", "transform"]
+    schema = 'postgres_rds',
+    tags = ['postgres_rds_dimensions', 'hourly', 'transform']
 ) }}
 
 -- CLIENTS
@@ -13,7 +15,7 @@ with deduping_team_profile as (
         tps.team_id,
         bt.owner_id
     from
-        {{ active_snapshot('team_profile_snapshot') }} tps
+        {{ ref('stg_deel_public__team_profiles') }} tps
         left join {{ ref('base_team') }} bt
             on tps.team_id = bt.team_id
     qualify row_number() over (partition by tps.profile_id order by tps._fivetran_synced asc) = 1
@@ -23,9 +25,10 @@ deduping_organization_profile as (
     select
         ops.profile_id,
         ops.organization_id,
-        bo.creator_profile_id
+        bo.creator_profile_id,
+        bo.deel_hr_enabled
     from
-        {{ active_snapshot('organization_profile_snapshot') }} ops
+        {{ ref('stg_deel_public__organization_profiles') }} ops
         left join {{ ref('base_organization') }} bo
             on ops.organization_id = bo.organization_id
     qualify row_number() over (partition by ops.profile_id order by ops._fivetran_synced asc) = 1
@@ -35,7 +38,7 @@ last_client_org as (
     select distinct
         tps.profile_id,
         first_value(bt.organization_id) over(partition by tps.profile_id order by bt.created_at desc) as last_organization_id
-    from {{ active_snapshot('team_profile_snapshot') }} tps
+    from {{ ref('stg_deel_public__team_profiles') }} tps
         join {{ ref('base_team') }} bt
             on bt.team_id = tps.team_id
 ),
@@ -107,7 +110,7 @@ contractor_advances as (
     select
         profile_id,
         count(*) as total_advances
-    from {{ active_snapshot('advances_snapshot') }}
+    from {{ ref('stg_deel_public__advances') }}
     where approved_at is not null
     group by 1
 ),
@@ -117,7 +120,7 @@ contractor_withdrawal_method as (
         wms.profile_id,
         first_value(wms.payment_method) over(partition by wms.profile_id order by wms.created_at desc) as preferred_withdrawal_method,
         first_value(wms.payload['currency']) over(partition by wms.profile_id order by wms.created_at desc) as preferred_withdrawal_currency
-    from {{ active_snapshot('withdraw_method_snapshot') }} as wms
+    from {{ ref('stg_deel_public__withdraw_method') }} as wms
     where wms.is_default = true
 ),
 
@@ -125,7 +128,7 @@ contractor_files_count as (
     select
         cf.profile_id,
         count(*) as total_contractor_uploaded_files
-    from {{ active_snapshot('contractor_files_snapshot') }} as cf
+    from {{ ref('stg_deel_public__contractor_files') }} as cf
     group by 1
 ),
 
@@ -191,12 +194,18 @@ dispute_duration_2 as (
 ),
 
 blocked_contractors as (
-    select entity_id as profile_id
+    select
+        entity_id as profile_id,
+        created_at as profile_blocked_at
     from {{ ref('fact_screenings') }}
     where true
         and status = 'blocked'
         and type = 'userBlock'
         and entity_type = 'Profile'
+),
+
+deel_community as (
+    select distinct profile_id from {{ ref('stg_deel_community__community_bulk_data') }}
 )
 
 select distinct
@@ -298,11 +307,13 @@ select distinct
         when fri.invitee_profile_id is not null then 'referral'
         when fl.email is not null then 'firstbase'
     end as user_source_type,
-    bp.is_hris_beta_flag,
     iff(ui.email is not null, true, false) as is_unsubscribed,
     (bc.profile_id is not null) as is_contractor_blocked,
+    bc.profile_blocked_at,
     bp.archived_at,
-    ebp.employee_has_contractor_profile
+    ebp.employee_has_contractor_profile,
+    dc.profile_id is not null as is_deel_community_user,
+    dop.deel_hr_enabled
 from
     {{ ref('stg_deel_public__profile') }} bp
     -- Clients
@@ -331,7 +342,7 @@ from
     left join dispute_duration_2 dd2
         on dd2.profileid = bp.profile_id
     -- Contractors
-    left join {{ active_snapshot('card_user_snapshot') }} as cu
+    left join {{ ref('stg_deel_cards__users') }} as cu
         on cu.contractor_id = bp.profile_id
     left join contractor_advances as cadv
         on cadv.profile_id = bp.profile_id
@@ -345,3 +356,6 @@ from
         on ebp.profile_id = bp.profile_id
     left join blocked_contractors as bc
         on bc.profile_id = bp.profile_id
+    left join deel_community as dc
+        on dc.profile_id = bp.profile_id
+

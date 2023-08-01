@@ -63,6 +63,7 @@ select
     prospects.sales_working,
     opportunities.sales_qualified,
     opportunities.closed_won,
+    prospects.downloads,
 
     -- Timestamps
     prospects.touched_at,

@@ -10,7 +10,7 @@ with conversion as (
         conversion_date,
         from_currency,
         to_currency,
-        fx_rate
+        fx_rate as fx_rate_from_forex
     from {{ ref('int_forex') }}
 ),
 
@@ -27,7 +27,8 @@ payout as (
         tr.currency, 
         tr.profile_id,
         coalesce(w.rates['rates'][tr.currency], 1)::numeric(38,8) as tr_rate,
-        iff(tr.currency not like 'USD%' and tr_rate = 1, c.fx_rate, tr_rate) as fx_rate,
+        c.fx_rate_from_forex,
+        iff(tr.currency not like 'USD%' and tr_rate = 1, c.fx_rate_from_forex, tr_rate) as fx_rate,
         p.provider,
         p.fees['fxSpread']::numeric(38, 8) as fx_spread,
         p.fees['exchangeFixed']::numeric(38, 8) as exchange_fixed,
@@ -72,6 +73,7 @@ payout as (
         currency, 
         profile_id,
         {{ type }} as amount,
+        fx_rate_from_forex,
         fx_rate,
         provider,
         {{ type }} / fx_rate as amount_usd

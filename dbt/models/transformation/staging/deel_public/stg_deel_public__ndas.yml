@@ -4,11 +4,11 @@ models:
 
   - name: stg_deel_public__ndas
     description: |
-      Data Owner: Niccolo Massei
+      Data Owner: Isin Pesch, Contractor Data Team
+      
+      Slack Channel ID: C05BA8N8F70
 
-      DEV Owner: Egor Yatsuk
-
-      This staging table is for performing minor changes to the deel_public__ndas_snapshot.
+      This staging table is for performing minor changes to the deel_public.ndas source.
 
     columns:
       - name: nda_id

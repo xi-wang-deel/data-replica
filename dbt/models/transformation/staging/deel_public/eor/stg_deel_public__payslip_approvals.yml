@@ -1,0 +1,19 @@
+version: 2
+
+models:
+  - name: stg_deel_public__payslip_approvals
+    description: |
+      Data Owner: Maciej Szturo, Data EOR Analytics Team
+
+      Slack Channel ID: C05C6K760TA
+
+      DEV Owner: 
+
+      Staging file containing source data from deel_public.payslips
+
+    columns:
+      - name: unique_key
+        description: ''
+        tests:
+          - unique
+          - not_null

@@ -4,7 +4,8 @@
   config(
     materialized = 'view',
     schema = 'hubspot_legalpad',
-    tags = ['legalpad']
+    tags = ['legalpad'],
+    enabled = false
   )
 }}
 

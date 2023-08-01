@@ -51,6 +51,10 @@ models:
         description: |
           {{ doc("deel_employment_payroll_events__state") }}
 
+      - name: employee_number
+        description: |
+          {{ doc("deel_employment_employments__employee_number") }} 
+
       - name: cycle_start_date
         description: |
           {{ doc("deel_employment_payroll_events__start") }}
@@ -86,6 +90,10 @@ models:
       - name: gp_contract_id
         description: |
           {{ doc("deel_employment_employments__gp_contract_id") }}
+
+      - name: employee_number
+        description: |
+          {{ doc("deel_employment_employments__employee_number") }} 
 
       - name: is_payroll_entity_active
         description: |
@@ -156,3 +164,7 @@ models:
         tests:
           - not_null
           - unique
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_employment_payroll_calendar__updated_at") }}

@@ -84,11 +84,6 @@ view: deel_invoicing_invoice {
     sql: CAST(${TABLE}."ISSUED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
-  dimension: issuer_billing_address {
-    type: string
-    sql: ${TABLE}."ISSUER_BILLING_ADDRESS" ;;
-  }
-
   dimension: issuer_email {
     type: string
     sql: ${TABLE}."ISSUER_EMAIL" ;;
@@ -132,11 +127,6 @@ view: deel_invoicing_invoice {
   dimension: payment_method {
     type: string
     sql: ${TABLE}."PAYMENT_METHOD" ;;
-  }
-
-  dimension: recipient_billing_address {
-    type: string
-    sql: ${TABLE}."RECIPIENT_BILLING_ADDRESS" ;;
   }
 
   dimension: recipient_name {
@@ -202,6 +192,41 @@ view: deel_invoicing_invoice {
     sql: CAST(${TABLE}."VOIDED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
+  dimension: org_company_name {
+    type: string
+    sql: ${TABLE}."ORG_COMPANY_NAME" ;;
+  }
+
+  dimension: recipient_email {
+    type: string
+    sql: ${TABLE}."RECIPIENT_EMAIL" ;;
+  }
+
+  dimension: is_paid {
+    type: yesno
+    sql: ${TABLE}."IS_PAID" ;;
+  }
+
+  dimension: has_become_deel_client {
+    type: yesno
+    sql: ${TABLE}."HAS_BECOME_DEEL_CLIENT" ;;
+  }
+
+  dimension: has_become_sf_lead {
+    type: yesno
+    sql: ${TABLE}."HAS_BECOME_SF_LEAD" ;;
+  }
+
+  dimension: is_non_closed_sf_qualified_lead {
+    type: yesno
+    sql: ${TABLE}."IS_NON_CLOSED_SF_QUALIFIED_LEAD" ;;
+  }
+
+  dimension: has_marketing_interaction_but_not_deel_client {
+    type: yesno
+    sql: ${TABLE}."HAS_MARKETING_INTERACTION_BUT_NOT_DEEL_CLIENT" ;;
+  }
+
   measure: count {
     label: "Count Distinct Invoices"
     type: count
@@ -221,7 +246,7 @@ view: deel_invoicing_invoice {
     type: count_distinct
     sql: ${recipient_name} ;;
     drill_fields: [invoice_id, created_raw, issuer_name, sorted_auth_user.deel_profile_id, recipient_name, dim_organization.organization_id, dim_organization.company_name]
-    filters: [dim_organization.company_name: "-NULL"]
+    filters: [has_become_deel_client: "yes"]
   }
 
   measure: count_recipients_converted_sf_leads {
@@ -230,7 +255,7 @@ view: deel_invoicing_invoice {
     type: count_distinct
     sql: ${recipient_name} ;;
     drill_fields: [invoice_id, created_raw, issuer_name, sorted_auth_user.deel_profile_id, recipient_name, salesforce_prospects.company]
-    filters: [salesforce_prospects.company: "-NULL"]
+    filters: [has_become_sf_lead: "yes"]
   }
 
   measure: count_recipients_non_closed_sf_qualified_account {
@@ -239,7 +264,7 @@ view: deel_invoicing_invoice {
     type: count_distinct
     sql: ${recipient_name} ;;
     drill_fields: [invoice_id, created_raw, issuer_name, sorted_auth_user.deel_profile_id, recipient_name, salesforce_model.account_name]
-    filters: [salesforce_model.account_name: "-NULL"]
+    filters: [is_non_closed_sf_qualified_lead: "yes"]
   }
 
 
@@ -249,6 +274,6 @@ view: deel_invoicing_invoice {
     type: count_distinct
     sql: ${recipient_name} ;;
     drill_fields: [invoice_id, created_raw, issuer_name, sorted_auth_user.deel_profile_id, recipient_name, marketing_interaction.company]
-    filters: [marketing_interaction.company: "-NULL"]
+    filters: [has_marketing_interaction_but_not_deel_client: "yes"]
   }
 }

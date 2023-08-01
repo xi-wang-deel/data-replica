@@ -107,13 +107,19 @@ explore: integrations_activity {
     sql_on: ${organization.csm_id} = ${customer_success_manager.user_id};;
   }
 
+  join: fact_resources_slack {
+    type: left_outer
+    relationship: many_to_many
+    sql_on: ${fact_resources_slack.integration_id} = ${integrations_activity.integration_id} ;;
+  }
+
   join: account_owner {
     from: dim_salesforce_user
     type: left_outer
     relationship: many_to_one
     sql_on: ${organization.owner_id} = ${account_owner.user_id} ;;
   }
-}
+  }
 
 explore: integrations_churn_and_retention{
   from: fact_integrations_churn_and_retention
@@ -521,6 +527,13 @@ explore: dim_equities {
 
 explore: fact_admin_tags {
   label: "Admin Tags"
+
+  join: dim_organization {
+    from: dim_organization
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${dim_organization.organization_id} = ${fact_admin_tags.organization_id} ;;
+  }
 }
 
 
@@ -666,6 +679,10 @@ explore: fact_background_checks {
   }
 }
 
+explore: dim_background_check_retention {
+label: "Background Checks Retention"
+}
+
 explore : fact_integration_survey_answers {
 label: "SuperCharge - Integration survey"
    join: dim_integration_survey_answer_items {
@@ -726,6 +743,19 @@ explore: fact_heap_events {
     relationship: many_to_one
     sql_on: ${fact_heap_events.parameter_contract_oid} = ${fact_contracts.contract_oid} ;;
   }
+
+  join: msa_contracts {
+    from: fact_contracts
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_contracts.shield_msa_contract_id} = ${msa_contracts.contract_id};;
+  }
+
+  join: ip_ct {
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_heap_events.heap_user_id} = ${ip_ct.heap_user_id};;
+  }
 }
 
 explore: total_products_per_organization{
@@ -772,6 +802,10 @@ explore: new_roles_per_organization{
 
 explore: total_org_and_team_roles{
   description: "This explore shows if the total roles (team and organization) with their respective org and profile count and total orgs. This explore will be used for Platform team OKRs for Q2.2023"
+}
+
+explore: fact_user_activity{
+  description: "This explore shows the number of active and blocked users over time in Deel"
 }
 
 explore: deel_pto_zendesk_assignments {
@@ -1046,5 +1080,35 @@ explore: deel_pto_jira_reassignments {
     type: left_outer
     sql_on: ${jira_tickets.id} = ${jira_slas.issue_id} ;;
     relationship: one_to_many
+  }
+}
+
+
+explore: tax_form_summaries {
+  from: tax_form_summaries
+
+  join: tax_forms {
+    from: tax_forms
+    type: left_outer
+    relationship: many_to_many
+    sql_on: ${tax_forms.contractor_id} = ${tax_form_summaries.contractor_id}
+          and ${tax_forms.legal_entity_id} = ${tax_form_summaries.legal_entity_id}
+          and ${tax_forms.deleted_raw} is null;;
+  }
+
+  join: tax_form_1099 {
+    from: tax_form_1099
+    type: left_outer
+    relationship: many_to_many
+    sql_on: ${tax_form_1099.tax_form_id} = ${tax_forms.tax_form_id}
+            and ${tax_form_1099.tax_year} = ${tax_form_summaries.year}
+            and ${tax_form_1099.deleted_raw} is null;;
+  }
+
+  join: legal_entity {
+    from: dim_legal_entity
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${legal_entity_id} = ${legal_entity.legal_entity_id};;
   }
 }

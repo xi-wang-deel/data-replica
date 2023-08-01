@@ -101,6 +101,11 @@ view: fact_payment_requests {
     sql: ${TABLE}."PACKAGE_NAME" ;;
   }
 
+  dimension: package_id {
+    type: string
+    sql: ${TABLE}."PAYOUT_PACKAGE_ID" ;;
+  }
+
   dimension: payment_reference {
     type: string
     sql: ${TABLE}."PAYMENT_REFERENCE" ;;
@@ -318,6 +323,12 @@ view: fact_payment_requests {
   measure: count_distinct_country {
     type: count_distinct
     sql: ${employment_country}  ;;
+  }
+
+  measure: count_packages {
+    type: count_distinct
+    sql: ${package_id}  ;;
+    description: "Distinct count of payout_package_id"
   }
 
   measure: amount_paid {

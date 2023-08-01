@@ -1,0 +1,46 @@
+-- stg_deel_public__advances.sql
+
+{{
+  config(
+    materialized = 'view',
+    schema = 'deel_public',
+    tags = ['hourly']
+  )
+}}
+
+with final as (
+    select
+        id as advance_id,
+        profileid as profile_id,
+        contractid as contract_id,
+        automationruleid as automation_rule_id,
+
+        status,
+        approvalrequiredreason as approval_required_reason,
+        limit_version,
+        tos_version,
+
+        limit_amount,
+        purchasedamount as purchased_amount,
+        advanceamount as advance_amount,
+        discountrate as discount_rate,
+        discountamount as discount_amount,
+
+        agreedat as agreed_at,
+        pendingat as pending_at,
+        approvedat as approved_at,
+        settledat as settled_at,
+        declinedat as declined_at,
+        duedate as due_date,
+
+        createdat as created_at,
+        updatedat as updated_at,
+
+        _fivetran_deleted,
+        _fivetran_synced
+    from {{ source('deel_public', 'advances') }}
+    where _fivetran_deleted = false
+)
+
+select *
+from final

@@ -3,7 +3,14 @@
     schema = 'deel',
     tags = ['hourly'],
     unique_key = 'contract_key',
+    enabled = false
 ) }}
+
+
+-- -- -- -- --
+-- This model is deprecated and disabled, we store the data - however we are no longer updating records in our hourly job
+-- -- -- -- --
+
 
 /********************************************
 Contracts at a daily level.

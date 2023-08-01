@@ -4,7 +4,9 @@ models:
 
     - name: stg_paid_platforms__capterra
       description:  |
-        Data Owner: Petter Premberg
+        Data Owner: Petter Premberg, Revenue & Growth
+
+        Slack Channel ID: C05B2CB4THD
         
         Platform data from Capterra, used for paid performance reporting. Source: Funnel.io
 

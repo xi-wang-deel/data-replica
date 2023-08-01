@@ -5,7 +5,8 @@
     materialized = 'view',
     schema = 'sales_legalpad',
     unique_key = 'cac_surrogate_key',
-    tags = ['legalpad']
+    tags = ['legalpad'],
+    enabled = false
   )
 }}
 

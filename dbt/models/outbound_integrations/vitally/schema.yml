@@ -296,6 +296,10 @@ models:
         description: |
           {{ doc("vitally_accounts_history__last_payment_date") }}
 
+      - name: org_age_in_months
+        description: |
+          {{ doc("vitally_accounts_history__org_age_in_months") }}
+
       - name: name
         description: |
           {{ doc("vitally_accounts_history__name") }}
@@ -315,6 +319,10 @@ models:
       - name: integrations
         description: |
           {{ doc("vitally_accounts_history__integrations") }}
+
+      - name: first_integration_date
+        description: |
+          {{ doc("vitally_accounts_history__first_integration_date") }}
 
       - name: source
         description: |
@@ -403,6 +411,10 @@ models:
       - name: churn_predicted_at
         description: |
           {{ doc("vitally_accounts_history__churn_predicted_at") }}
+
+      - name: average_ticket_sentiment
+        description: |
+          {{ doc("vitally_accounts_history__average_ticket_sentiment") }}
 
       - name: pts_target_first_payment_date
         description: |

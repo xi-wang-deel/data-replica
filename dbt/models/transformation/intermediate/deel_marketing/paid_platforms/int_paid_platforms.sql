@@ -14,10 +14,6 @@ bench as (
     select * from {{ ref('int_paid_platforms_bench') }}
 ),
 
-blind as (
-    select * from {{ ref('int_paid_platforms_blind') }}
-),
-
 capterra as (
     select * from {{ ref('int_paid_platforms_capterra') }}
 ),
@@ -46,16 +42,10 @@ tiktok as (
     select * from {{ ref('int_paid_platforms_tiktok') }}
 ),
 
-twitter as (
-    select * from {{ ref('int_paid_platforms_twitter') }}
-),
-
 unioned as (
     select * from bing
     union
     select * from bench
-    union
-    select * from blind
     union
     select * from capterra
     union
@@ -70,22 +60,14 @@ unioned as (
     select * from quora
     union
     select * from tiktok
-    union
-    select * from twitter
 ),
 
-final as (
+aggregated as (
     select
-        {{ dbt_utils.surrogate_key(['traffic_date',
-                                    'platform_source',
-                                    'platform_medium',
-                                    'campaign_name',
-                                    'iso_country_code_2'
-                                    ]
-                                      ) }} as date_campaign_country_id,
         traffic_date,
         iso_country_code_2,
-        campaign_name,
+        lower(campaign_name) as campaign_name,
+        lower(campaign_join_key) as campaign_join_key,
         platform_source,
         platform_medium,
         max(campaign_id) as campaign_id,
@@ -94,6 +76,19 @@ final as (
         sum(cost) as cost
     from unioned
     {{ dbt_utils.group_by(n=6) }}
+),
+
+final as (
+    select
+        {{ dbt_utils.surrogate_key(['traffic_date',
+                                    'platform_source',
+                                    'platform_medium',
+                                    'campaign_join_key',
+                                    'iso_country_code_2'
+                                    ]
+                                      ) }} as date_campaign_country_id,
+        *
+    from aggregated
 )
 
 select * from final

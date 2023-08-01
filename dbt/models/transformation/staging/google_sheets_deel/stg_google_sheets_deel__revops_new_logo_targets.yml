@@ -4,7 +4,9 @@ models:
 
   - name: stg_google_sheets_deel__revops_new_logo_targets
     description: |
-      Data Owner: Petter Premberg
+      Data Owner: Petter Premberg, Revenue & Growth
+      
+      Slack Channel ID: C05B2CB4THD
 
       Ingestion of this sheet, owned by hardik.saraiya@deel.com : 
       https://docs.google.com/spreadsheets/d/1FrT0yBAwyVY8ZbvTdq0BwtXpHRJiYzgArwqL7A3j8wU/edit#gid=1767874502

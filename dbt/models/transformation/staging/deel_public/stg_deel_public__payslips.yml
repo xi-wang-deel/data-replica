@@ -1,0 +1,85 @@
+version: 2
+
+models:
+
+  - name: stg_deel_public__payslips
+    description: |
+      Data Owner: Elijah Evans, Platform Team
+      
+      Slack Channel ID: C053J8H89K2
+      
+      Dev Owner: 
+      
+      This model contains payslip data from deel public for eor
+
+    columns:
+      - name: payslip_id
+        description: |
+          {{ doc("deel_public__payslips_payslip_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: eor_contract_id
+        description: |
+          {{ doc("deel_public__payslips_eor_contract_id") }}
+
+      - name: employee_profile_id
+        description: |
+          {{ doc("deel_public__payslips_employee_profile_id") }}
+
+      - name: global_payroll_details_id
+        description: |
+          {{ doc("deel_public__payslips_global_payroll_details_id") }}
+
+      - name: global_payroll_contract_id
+        description: |
+          {{ doc("deel_public__payslips_global_payroll_contract_id") }}
+
+      - name: rejected_by_user_id
+        description: |
+          {{ doc("deel_public__payslips_rejected_by_user_id") }}
+
+      - name: uploader_user_id
+        description: |
+          {{ doc("deel_public__payslips_uploader_user_id") }}
+
+      - name: published_by
+        description: |
+          {{ doc("deel_public__payslips_published_by") }}
+
+      - name: from_date
+        description: |
+          {{ doc("deel_public__payslips_from_date") }}
+
+      - name: to_date
+        description: |
+          {{ doc("deel_public__payslips_to_date") }}
+
+      - name: filename
+        description: |
+          {{ doc("deel_public__payslips_filename") }}
+
+      - name: status
+        description: |
+          {{ doc("deel_public__payslips_status") }}
+
+      - name: rejected_reason
+        description: |
+          {{ doc("deel_public__payslips_rejected_reason") }}
+
+      - name: rejected_at
+        description: |
+          {{ doc("deel_public__payslips_rejected_at") }}
+
+      - name: uploaded_at
+        description: |
+          {{ doc("deel_public__payslips_uploaded_at") }}
+
+      - name: published_at
+        description: |
+          {{ doc("deel_public__payslips_published_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_public__payslips_created_at") }}

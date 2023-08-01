@@ -1,0 +1,19 @@
+version: 2
+
+models:
+  - name: stg_deel_public__off_cycles
+    description: |
+      Data Owner: Maciej Szturo, Data EOR Analytics Team
+
+      Slack Channel ID: C05C6K760TA
+
+      DEV Owner: 
+
+      Staging file containing source data from deel_public.off_cycles
+
+    columns:
+      - name: eor_off_cycle_id
+        description: ''
+        tests:
+          - unique
+          - not_null

@@ -1,68 +1,82 @@
+-- int_eor_adjustment_requests.sql
+
 {{
   config(
     materialized = 'table',
     unique_key = 'adjustment_request_id',
-    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'deel_eor_experience',
     tags = ['hourly']
   )
 }}
 
-select
-    -- IDs
-    ar.adjustment_request_id,
-    ar.eor_contract_id,
-    ar.hourly_report_id,
-    ar.adjuster_profile_id,
-    ar.reviewer_profile_id,
-    ar.payroll_verification_detail_id,
-    ar.expensify_id,
-    ar.s3_file_id,
-    ar.payroll_report_column_id,
-    ar.payroll_event_id,
-    ar.recurring_adjustment_request_id,
-    ar.fixed_adjustment_id,
-    ar.adjustment_category_id,
-    pvd.verified_by_user_id,
+with final as (
+    select
+        -- IDs
+        ar.adjustment_request_id,
+        ar.eor_contract_id,
+        ar.hourly_report_id,
+        ar.adjuster_profile_id,
+        ar.reviewer_profile_id,
+        ar.payroll_verification_detail_id,
+        ar.expensify_id,
+        ar.s3_file_id,
+        ar.payroll_report_column_id,
+        ar.payroll_event_id,
+        ar.recurring_adjustment_request_id,
+        ar.fixed_adjustment_id,
+        fa.fixed_adjustment_id is not null as has_fixed_adjustment_from_quote_flow,
+        ar.adjustment_category_id,
+        pvd.verified_by_user_id,
+        ar.one_off_payment_id,
 
-    -- Strings
-    ar.original_currency,
-    ar.original_value,
-    ar.description,
-    ar.adjuster_type,
-    ar.status,
-    ar.payroll_event_reference,
-    ar.title,
-    ar.payroll_verification_status,
-    ar.decline_reason,
-    ac.adjustment_category_name,
-    acg.adjustment_category_group_name,
-    acg.payroll_report_column_system_name,
-    pvd.escalation_reason,
-    pvd.escalation_description,
-    u.email as verified_by,
+        -- Strings
+        ar.original_currency,
+        ar.original_value,
+        ar.description,
+        ar.adjuster_type,
+        ar.status,
+        ar.payroll_event_reference,
+        ar.title,
+        ar.payroll_verification_status,
+        ar.decline_reason,
+        ac.adjustment_category_name,
+        acg.adjustment_category_group_name,
+        acg.payroll_report_column_system_name,
+        pvd.escalation_reason,
+        pvd.escalation_description,
+        u.email as verified_by,
 
-    -- Numerics
-    ar.amount,
+        -- Numerics
+        ar.amount,
 
-    -- Booleans
-    ar.is_recurring,
-    -- Dates
+        -- Booleans
+        ar.is_recurring,
+        pp.is_completed as is_payout_package_completed,
 
-    -- Timestamps
-    ar.reviewed_at,
-    ar.created_at,
-    ar.updated_at,
-    pvd.verified_at
+        -- Dates
 
-    -- Semi-structured data
+        -- Timestamps
+        ar.reviewed_at,
+        ar.created_at,
+        ar.updated_at,
+        pvd.verified_at
 
-from {{ ref('stg_deel_eor_experience__eor_adjustment_requests') }} ar
-left join {{ ref('stg_deel_eor_experience__adjustment_categories') }} ac
-    on ac.adjustment_category_id = ar.adjustment_category_id
-left join {{ ref('stg_deel_eor_experience__adjustment_category_groups') }} acg
-    on acg.adjustment_category_group_id = ac.adjustment_category_group_id
-left join {{ ref('stg_deel_eor_experience__payroll_verification_details') }} pvd
-    on ar.payroll_verification_detail_id = pvd.payroll_verification_detail_id
-left join {{ ref('stg_deel_public__users') }} u
-    on pvd.verified_by_user_id = u.user_id
+        -- Semi-structured data
+
+    from {{ ref('stg_deel_eor_experience__eor_adjustment_requests') }} ar
+    left join {{ ref('stg_deel_eor_experience__fixed_adjustments') }} fa
+        on fa.fixed_adjustment_id = ar.fixed_adjustment_id
+    left join {{ ref('stg_deel_eor_experience__adjustment_categories') }} ac
+        on ac.adjustment_category_id = ar.adjustment_category_id
+    left join {{ ref('stg_deel_eor_experience__adjustment_category_groups') }} acg
+        on acg.adjustment_category_group_id = ac.adjustment_category_group_id
+    left join {{ ref('stg_deel_eor_experience__payroll_verification_details') }} pvd
+        on ar.payroll_verification_detail_id = pvd.payroll_verification_detail_id
+    left join {{ ref('stg_deel_public__users') }} u
+        on pvd.verified_by_user_id = u.user_id
+    left join {{ ref('stg_deel_employment__payout_packages') }} as pp
+        on pp.payroll_event_id = ar.payroll_event_id
+)
+
+select *
+from final

@@ -1,3 +1,5 @@
+-- dim_gp_entities.sql
+
 {{ config(
     materialized = "table",
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
@@ -22,6 +24,14 @@ active_entities as (
     where actual_contract_status = 'in_progress'
 ),
 
+payment_method_update as (
+    select
+        legal_entity_id,
+        min(case when payment_method = 'DEEL' then updated_at::date end) as switched_to_deel_payment_at
+    from entities
+    group by 1
+),
+
 final as (
     select
         -- IDs
@@ -40,14 +50,17 @@ final as (
         active_entities.payroll_legal_entity_id is not null as is_payroll_entity_active,
 
         -- Dates
+        payment_method_update.switched_to_deel_payment_at,
         entities.created_at,
         entities.updated_at
 
     from gp_entity_settings
-    left join entities
-        on gp_entity_settings.payroll_legal_entity_id = entities.legal_entity_id
-    left join active_entities
-        on gp_entity_settings.payroll_legal_entity_id = active_entities.payroll_legal_entity_id
+        left join entities
+            on gp_entity_settings.payroll_legal_entity_id = entities.legal_entity_id
+        left join active_entities
+            on gp_entity_settings.payroll_legal_entity_id = active_entities.payroll_legal_entity_id
+        left join payment_method_update
+            on gp_entity_settings.payroll_legal_entity_id = payment_method_update.legal_entity_id
 )
 
 select *

@@ -1,0 +1,19 @@
+version: 2
+
+models:
+  - name: stg_deel_public__eor_tax_data
+    description: |
+      Data Owner: Maciej Szturo, Data EOR Analytics Team
+
+      Slack Channel ID: C05C6K760TA
+
+      DEV Owner: 
+
+      Staging file containing source data from deel_public.eor_tax_data
+
+    columns:
+      - name: eor_tax_data_id
+        description: ''
+        tests:
+          - unique
+          - not_null

@@ -121,10 +121,10 @@ view: fact_eor_employee_onboarding_logs {
     group_label: "Dynamic timeframes"
     sql:
     CASE
-    WHEN {% parameter timeframe_picker %} = 'Date' THEN ${next_status_timestamp_date}
-    WHEN {% parameter timeframe_picker %} = 'Week' THEN ${next_status_timestamp_week}
-    WHEN {% parameter timeframe_picker %} = 'Month' THEN ${next_status_timestamp_month}
-    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN ${next_status_timestamp_quarter}
+    WHEN {% parameter timeframe_picker %} = 'Date' THEN to_char(${next_status_timestamp_date})
+    WHEN {% parameter timeframe_picker %} = 'Week' THEN to_char(${next_status_timestamp_week})
+    WHEN {% parameter timeframe_picker %} = 'Month' THEN to_char(${next_status_timestamp_month})
+    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN to_char(${next_status_timestamp_quarter})
     END ;;
   }
 
@@ -133,6 +133,22 @@ view: fact_eor_employee_onboarding_logs {
 
   measure: count {
     type: count
+    drill_fields: [detail*]
+  }
+
+  measure: count_distinct_contracts_with_reviewed_docs {
+    type: count_distinct
+    sql: ${onboarding_flow_id} ;;
+    filters: [event_name: "EX reviewed and rejected additional details,
+      EX reviewed and approved additional details,
+      EX reviewed and approved Compliance Docs,
+      EX reviewed and rejected Compliance Docs,
+      EX reviewed Compliance Docs and needs additional employee submit,
+      EX reviewed and approved Work Eligibility,
+      EX reviewed and rejected Work Eligibility,
+      EX reviewed and approved Work Eligibility after on-hold,
+      EX reviewed and approved Payroll and compliance details,
+    EX reviewed and rejected Payroll and compliance details"]
     drill_fields: [detail*]
   }
 
@@ -151,18 +167,18 @@ view: fact_eor_employee_onboarding_logs {
     filters: [event_name: "EX Sends EA"]
     drill_fields: [detail*]
     description: "Count following events:
-      EX Sends EA"
+    EX Sends EA"
   }
 
   measure: count_additional_details_checks {
     type: count
     label: "Count actions - Additional info checks"
     filters: [event_name: "EX reviewed and approved additional details,
-      EX reviewed and rejected additional details"]
+    EX reviewed and rejected additional details"]
     drill_fields: [detail*]
     description: "Count following events:
-      EX reviewed and approved additional details,
-      EX reviewed and rejected additional details"
+    EX reviewed and approved additional details,
+    EX reviewed and rejected additional details"
   }
 
   measure: count_work_eligibility_checks {
@@ -170,12 +186,12 @@ view: fact_eor_employee_onboarding_logs {
     label: "Count actions - Work Eligibility checks"
     filters: [event_name: "EX reviewed and approved Work Eligibility,
       EX reviewed and rejected Work Eligibility,
-      EX reviewed and approved Work Eligibility after on-hold"]
+    EX reviewed and approved Work Eligibility after on-hold"]
     drill_fields: [detail*]
     description: "Count following events:
-      EX reviewed and approved Work Eligibility,
-      EX reviewed and rejected Work Eligibility,
-      EX reviewed and approved Work Eligibility after on-hold"
+    EX reviewed and approved Work Eligibility,
+    EX reviewed and rejected Work Eligibility,
+    EX reviewed and approved Work Eligibility after on-hold"
   }
 
   measure: count_compliance_docs_checks {
@@ -183,24 +199,174 @@ view: fact_eor_employee_onboarding_logs {
     label: "Count actions - Compliance Docs checks"
     filters: [event_name: "EX reviewed and approved Compliance Docs,
       EX reviewed and rejected Compliance Docs,
-      EX reviewed Compliance Docs and needs additional employee submit"]
+    EX reviewed Compliance Docs and needs additional employee submit"]
     drill_fields: [detail*]
     description: "Count following events:
-      EX reviewed and approved Compliance Docs,
-      EX reviewed and rejected Compliance Docs,
-      EX reviewed Compliance Docs and needs additional employee submit"
+    EX reviewed and approved Compliance Docs,
+    EX reviewed and rejected Compliance Docs,
+    EX reviewed Compliance Docs and needs additional employee submit"
   }
 
   measure: count_payroll_checks {
     type: count
     label: "Count actions - Payroll checks"
-    filters: [event_name: "EX reviewed and approved Payroll and compliance details"]
+    filters: [event_name: "EX reviewed and approved Payroll and compliance details,
+    EX reviewed and rejected Payroll and compliance details"]
     drill_fields: [detail*]
     description: "Count following events:
-      EX reviewed and approved Payroll and compliance details"
+    EX reviewed and approved Payroll and compliance details,
+    EX reviewed and rejected Payroll and compliance details"
   }
 
+  # Rejections per document category
 
+  measure: count_additional_details_rejected {
+    type: count
+    label: "Count actions - Additional info rejections"
+    group_label: "Docs measures"
+    filters: [event_name: "EX reviewed and rejected additional details"]
+    drill_fields: [detail*]
+    description: "Count following events:,
+    EX reviewed and rejected additional details"
+  }
+
+  measure: count_work_eligibility_rejected {
+    type: count
+    label: "Count actions - Work Eligibility rejections"
+    group_label: "Docs measures"
+    filters: [event_name: "EX reviewed and rejected Work Eligibility"]
+    drill_fields: [detail*]
+    description: "Count following events:
+    EX reviewed and rejected Work Eligibility"
+  }
+
+  measure: count_compliance_docs_rejected {
+    type: count
+    label: "Count actions - Compliance Docs rejections"
+    group_label: "Docs measures"
+    filters: [event_name: "EX reviewed and rejected Compliance Docs"]
+    drill_fields: [detail*]
+    description: "Count following events:
+    EX reviewed and rejected Compliance Docs"
+  }
+
+  measure: count_payroll_details_rejected {
+    type: count
+    label: "Count actions - Payroll details rejections"
+    group_label: "Docs measures"
+    filters: [event_name: "EX reviewed and rejected Payroll and compliance details"]
+    drill_fields: [detail*]
+    description: "Count following events:
+    EX reviewed and rejected Payroll and compliance details"
+  }
+
+  measure: pct_additional_details_rejected {
+    type: number
+    label: "% additional details rejected"
+    group_label: "Docs measures"
+    sql: ${count_additional_details_rejected} / nullif(${count_additional_details_checks}, 0);;
+    description: "% of additional details rejected out of all reviewed additional details"
+    value_format_name: percent_1
+    drill_fields: [detail*]
+  }
+
+  measure: pct_work_eligibility_rejected {
+    type: number
+    label: "% work eligibility rejected"
+    group_label: "Docs measures"
+    sql: ${count_work_eligibility_rejected} / nullif(${count_work_eligibility_checks}, 0);;
+    description: "% of work eligibility docs rejected out of all reviewed work eligibility docs"
+    value_format_name: percent_1
+    drill_fields: [detail*]
+  }
+
+  measure: pct_compliance_docs_rejected {
+    type: number
+    label: "% compliance docs rejected"
+    group_label: "Docs measures"
+    sql: ${count_compliance_docs_rejected} / nullif(${count_compliance_docs_checks}, 0);;
+    description: "% of compliance docs rejected out of all reviewed compliance docs"
+    value_format_name: percent_1
+    drill_fields: [detail*]
+  }
+
+  measure: pct_payroll_details_rejected {
+    type: number
+    label: "% payroll details rejected"
+    group_label: "Docs measures"
+    sql: ${count_payroll_details_rejected} / nullif(${count_payroll_checks}, 0);;
+    description: "% of payroll details rejected out of all reviewed payroll details"
+    value_format_name: percent_1
+    drill_fields: [detail*]
+  }
+
+  # General GCS measures - all docs reviews
+
+  measure: count_docs_rejected {
+    type: count
+    label: "Count actions - docs rejections"
+    group_label: "Docs measures"
+    filters: [event_name: "EX reviewed and rejected additional details,
+      EX reviewed and rejected Compliance Docs,
+      EX reviewed and rejected Work Eligibility,
+    EX reviewed and rejected Payroll and compliance details"]
+    description: "Count following events:
+    EX reviewed and rejected additional details,
+    EX reviewed and rejected Compliance Docs,
+    EX reviewed and rejected Work Eligibility,
+    EX reviewed and rejected Payroll and compliance details"
+    drill_fields: [detail*]
+  }
+
+  measure: count_docs_reviewed {
+    type: count
+    label: "Count actions - docs reviews"
+    group_label: "Docs measures"
+    filters: [event_name: "EX reviewed and rejected additional details,
+      EX reviewed and approved additional details,
+      EX reviewed and approved Compliance Docs,
+      EX reviewed and rejected Compliance Docs,
+      EX reviewed Compliance Docs and needs additional employee submit,
+      EX reviewed and approved Work Eligibility,
+      EX reviewed and rejected Work Eligibility,
+      EX reviewed and approved Work Eligibility after on-hold,
+      EX reviewed and approved Payroll and compliance details,
+    EX reviewed and rejected Payroll and compliance details"]
+    description: "Count following events:
+    EX reviewed and rejected additional details,
+    EX reviewed and approved additional details
+    EX reviewed and approved Compliance Docs,
+    EX reviewed and rejected Compliance Docs,
+    EX reviewed Compliance Docs and needs additional employee submit,
+    EX reviewed and approved Work Eligibility,
+    EX reviewed and rejected Work Eligibility,
+    EX reviewed and approved Work Eligibility after on-hold,
+    EX reviewed and approved Payroll and compliance details,
+    EX reviewed and rejected Payroll and compliance details"
+    drill_fields: [detail*]
+  }
+
+  measure: pct_docs_rejected {
+    type: number
+    label: "% Docs rejected"
+    group_label: "Docs measures"
+    sql: ${count_docs_rejected} / nullif(${count_docs_reviewed}, 0);;
+    description: "% of docs rejected out of all reviewed documents:
+    - additional details
+    - compliance docs
+    - work eligibility
+    - payroll and compliance details"
+    value_format_name: percent_1
+    drill_fields: [detail*]
+  }
+
+  measure: avg_docs_rejected_per_contract {
+    type: number
+    label: "AVG rejections per contract"
+    group_label: "Docs measures"
+    sql: ${count_docs_rejected} / nullif(${count_distinct_contracts_with_reviewed_docs}, 0);;
+    drill_fields: [detail*]
+  }
 
 # First and last timestamps
 
@@ -216,8 +382,8 @@ view: fact_eor_employee_onboarding_logs {
       &f[eor_employee_onboarding_logs.event_name]=Employee provided additional details - 1st attempt, Employee provided additional details - next attempts, EX reviewed and approved additional details, EX reviewed and rejected additional details&"
     }
     description: "First timestamp out of following events:
-      Employee provided additional details - 1st attempt,
-      Employee provided additional details - next attempts"
+    Employee provided additional details - 1st attempt,
+    Employee provided additional details - next attempts"
 
   }
 
@@ -233,8 +399,8 @@ view: fact_eor_employee_onboarding_logs {
       &f[eor_employee_onboarding_logs.event_name]=Employee provided additional details - 1st attempt, Employee provided additional details - next attempts, EX reviewed and approved additional details, EX reviewed and rejected additional details&"
     }
     description: "Last timestamp out of following events:
-      Employee provided additional details - 1st attempt,
-      Employee provided additional details - next attempts"
+    Employee provided additional details - 1st attempt,
+    Employee provided additional details - next attempts"
   }
 
   measure: employee_provided_payroll_compliance_details_timestamp_first_attempt {
@@ -249,8 +415,8 @@ view: fact_eor_employee_onboarding_logs {
       &f[eor_employee_onboarding_logs.event_name]=Employee provided payroll compliance details - 1st attempt, Employee provided payroll compliance details - next attempts, EX reviewed and approved Payroll and compliance details&"
     }
     description: "First timestamp out of following events:
-      Employee provided payroll compliance details - 1st attempt,
-      Employee provided payroll compliance details - next attempts"
+    Employee provided payroll compliance details - 1st attempt,
+    Employee provided payroll compliance details - next attempts"
   }
 
   measure: employee_provided_payroll_compliance_details_timestamp_last_attempt {
@@ -281,8 +447,8 @@ view: fact_eor_employee_onboarding_logs {
       &f[eor_employee_onboarding_logs.event_name]=Employee provided work eligibility details - 1st attempt, Employee provided work eligibility details - next attempts, EX reviewed and approved Work Eligibility, EX reviewed and rejected Work Eligibility, Work Eligibility put on-hold, EX reviewed and approved Work Eligibility after on-hold&"
     }
     description: "First timestamp out of following events:
-      Employee provided work eligibility details - 1st attempt,
-      Employee provided work eligibility details - next attempts"
+    Employee provided work eligibility details - 1st attempt,
+    Employee provided work eligibility details - next attempts"
   }
 
   measure: employee_provided_work_eligibility_details_timestamp_last_attempt {
@@ -313,8 +479,8 @@ view: fact_eor_employee_onboarding_logs {
       &f[eor_employee_onboarding_logs.event_name]=Employee provided compliance docs details - 1st attempt, Employee provided compliance docs details - next attempts, EX reviewed and approved Compliance Docs, EX reviewed and rejected Compliance Docs, EX reviewed Compliance Docs and needs additional employee submit&"
     }
     description: "First timestamp out of following events:
-      Employee provided compliance docs details - 1st attempt,
-      Employee provided compliance docs details - next attempts"
+    Employee provided compliance docs details - 1st attempt,
+    Employee provided compliance docs details - next attempts"
   }
 
   measure: employee_provided_compliance_docs_timestamp_last_attempt {
@@ -345,7 +511,7 @@ view: fact_eor_employee_onboarding_logs {
       &f[eor_employee_onboarding_logs.event_name]=Employee provided bank details&"
     }
     description: "First timestamp out of following events:
-      Employee provided bank details"
+    Employee provided bank details"
   }
 
   measure: employee_provided_bank_details_timestamp_last_attempt {
@@ -497,19 +663,19 @@ view: fact_eor_employee_onboarding_logs {
       EX reviewed and approved Payroll and compliance details,
       EX reviewed and approved additional details,
       EX reviewed and rejected additional details,
-      EX Sends EA"]
+    EX Sends EA"]
     drill_fields: [detail*]
     description: "Average processing time in hours based on following events:
-      EX reviewed and approved Work Eligibility,
-      EX reviewed and rejected Work Eligibility,
-      EX reviewed and approved Work Eligibility after on-hold,
-      EX reviewed and approved Compliance Docs,
-      EX reviewed and rejected Compliance Docs,
-      EX reviewed Compliance Docs and needs additional employee submit,
-      EX reviewed and approved Payroll and compliance details,
-      EX reviewed and approved additional details,
-      EX reviewed and rejected additional details,
-      EX Sends EA"
+    EX reviewed and approved Work Eligibility,
+    EX reviewed and rejected Work Eligibility,
+    EX reviewed and approved Work Eligibility after on-hold,
+    EX reviewed and approved Compliance Docs,
+    EX reviewed and rejected Compliance Docs,
+    EX reviewed Compliance Docs and needs additional employee submit,
+    EX reviewed and approved Payroll and compliance details,
+    EX reviewed and approved additional details,
+    EX reviewed and rejected additional details,
+    EX Sends EA"
   }
 
   measure: median_duration_ex_checks_hours {
@@ -529,16 +695,16 @@ view: fact_eor_employee_onboarding_logs {
     value_format_name: duration_hours
     drill_fields: [detail*]
     description: "Median processing time in hours based on following events:
-      EX reviewed and approved Work Eligibility,
-      EX reviewed and rejected Work Eligibility,
-      EX reviewed and approved Work Eligibility after on-hold,
-      EX reviewed and approved Compliance Docs,
-      EX reviewed and rejected Compliance Docs,
-      EX reviewed Compliance Docs and needs additional employee submit,
-      EX reviewed and approved Payroll and compliance details,
-      EX reviewed and approved additional details,
-      EX reviewed and rejected additional details,
-      EX Sends EA"
+    EX reviewed and approved Work Eligibility,
+    EX reviewed and rejected Work Eligibility,
+    EX reviewed and approved Work Eligibility after on-hold,
+    EX reviewed and approved Compliance Docs,
+    EX reviewed and rejected Compliance Docs,
+    EX reviewed Compliance Docs and needs additional employee submit,
+    EX reviewed and approved Payroll and compliance details,
+    EX reviewed and approved additional details,
+    EX reviewed and rejected additional details,
+    EX Sends EA"
   }
 
 
@@ -552,7 +718,7 @@ view: fact_eor_employee_onboarding_logs {
     filters: [event_name: "EX Sends EA"]
     drill_fields: [detail*]
     description: "Average processing time in hours based on following events:
-      EX Sends EA"
+    EX Sends EA"
   }
 
   measure: median_duration_ea_sent_hours {
@@ -563,7 +729,7 @@ view: fact_eor_employee_onboarding_logs {
     value_format_name: duration_hours
     drill_fields: [detail*]
     description: "Median processing time in hours based on following events:
-      EX Sends EA"
+    EX Sends EA"
   }
 
   # Additional details check - processing time
@@ -574,11 +740,11 @@ view: fact_eor_employee_onboarding_logs {
     sql: ${duration_in_hours} ;;
     value_format_name: duration_hours
     filters: [event_name: "EX reviewed and approved additional details,
-      EX reviewed and rejected additional details"]
+    EX reviewed and rejected additional details"]
     drill_fields: [detail*]
     description: "Average processing time in hours based on following events:
-      EX reviewed and approved additional details,
-      EX reviewed and rejected additional details"
+    EX reviewed and approved additional details,
+    EX reviewed and rejected additional details"
   }
 
   measure: median_duration_additional_details_check_hours {
@@ -589,8 +755,8 @@ view: fact_eor_employee_onboarding_logs {
     value_format_name: duration_hours
     drill_fields: [detail*]
     description: "Median processing time in hours based on following events:
-      EX reviewed and approved additional details,
-      EX reviewed and rejected additional details"
+    EX reviewed and approved additional details,
+    EX reviewed and rejected additional details"
   }
 
   # Work eligibility check - processing time
@@ -602,12 +768,12 @@ view: fact_eor_employee_onboarding_logs {
     value_format_name: duration_hours
     filters: [event_name: "EX reviewed and approved Work Eligibility,
       EX reviewed and rejected Work Eligibility,
-      EX reviewed and approved Work Eligibility after on-hold"]
+    EX reviewed and approved Work Eligibility after on-hold"]
     drill_fields: [detail*]
     description: "Average processing time in hours based on following events:
-      EX reviewed and approved Work Eligibility,
-      EX reviewed and rejected Work Eligibility,
-      EX reviewed and approved Work Eligibility after on-hold"
+    EX reviewed and approved Work Eligibility,
+    EX reviewed and rejected Work Eligibility,
+    EX reviewed and approved Work Eligibility after on-hold"
   }
 
   measure: median_duration_work_eligibility_check_hours {
@@ -620,9 +786,9 @@ view: fact_eor_employee_onboarding_logs {
     value_format_name: duration_hours
     drill_fields: [detail*]
     description: "Median processing time in hours based on following events:
-      EX reviewed and approved Work Eligibility,
-      EX reviewed and rejected Work Eligibility,
-      EX reviewed and approved Work Eligibility after on-hold"
+    EX reviewed and approved Work Eligibility,
+    EX reviewed and rejected Work Eligibility,
+    EX reviewed and approved Work Eligibility after on-hold"
   }
 
   # Compliance docs check - processing time
@@ -634,12 +800,12 @@ view: fact_eor_employee_onboarding_logs {
     value_format_name: duration_hours
     filters: [event_name: "EX reviewed and approved Compliance Docs,
       EX reviewed and rejected Compliance Docs,
-      EX reviewed Compliance Docs and needs additional employee submit"]
+    EX reviewed Compliance Docs and needs additional employee submit"]
     drill_fields: [detail*]
     description: "Average processing time in hours based on following events:
-      EX reviewed and approved Compliance Docs,
-      EX reviewed and rejected Compliance Docs,
-      EX reviewed Compliance Docs and needs additional employee submit"
+    EX reviewed and approved Compliance Docs,
+    EX reviewed and rejected Compliance Docs,
+    EX reviewed Compliance Docs and needs additional employee submit"
   }
 
   measure: median_duration_compliance_docs_check_hours {
@@ -652,9 +818,9 @@ view: fact_eor_employee_onboarding_logs {
     value_format_name: duration_hours
     drill_fields: [detail*]
     description: "Median processing time in hours based on following events:
-      EX reviewed and approved Compliance Docs,
-      EX reviewed and rejected Compliance Docs,
-      EX reviewed Compliance Docs and needs additional employee submit"
+    EX reviewed and approved Compliance Docs,
+    EX reviewed and rejected Compliance Docs,
+    EX reviewed Compliance Docs and needs additional employee submit"
   }
 
   # Payroll check - processing time
@@ -667,7 +833,7 @@ view: fact_eor_employee_onboarding_logs {
     filters: [event_name: "EX reviewed and approved Payroll and compliance details"]
     drill_fields: [detail*]
     description: "Average processing time in hours based on following events:
-      EX reviewed and approved Payroll and compliance details"
+    EX reviewed and approved Payroll and compliance details"
   }
 
   measure: median_duration_payroll_check_hours {
@@ -678,7 +844,7 @@ view: fact_eor_employee_onboarding_logs {
     value_format_name: duration_hours
     drill_fields: [detail*]
     description: "Median processing time in hours based on following events:
-      EX reviewed and approved Payroll and compliance details"
+    EX reviewed and approved Payroll and compliance details"
   }
 
 ################

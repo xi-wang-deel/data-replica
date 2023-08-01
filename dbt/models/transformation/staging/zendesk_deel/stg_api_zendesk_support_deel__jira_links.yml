@@ -1,0 +1,43 @@
+version: 2
+
+models:
+
+  - name: stg_api_zendesk_support_deel__jira_links
+    description: |
+      Data Owner: Javier Gamboa, CX Data
+      
+      Slack Channel ID: C0514AZSN9Z
+      
+      Table from API request with Zendesk tickets id connected to a JIRA issue.
+
+    columns:
+
+      - name: link_id
+        description: |
+          {{ doc("stg_zendesk_support_deel_jira_links__link_id") }}
+        tests:
+          - not_null
+
+      - name: created_at
+        description: |
+          {{ doc("stg_zendesk_support_deel_jira_links__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_zendesk_support_deel_jira_links__updated_at") }}
+
+      - name: ticket_id
+        description: |
+          {{ doc("stg_zendesk_support_deel_jira_links__ticket_id") }}
+
+      - name: issue_id
+        description: |
+          {{ doc("stg_zendesk_support_deel_jira_links__issue_id") }}
+
+      - name: issue_key
+        description: |
+          {{ doc("stg_zendesk_support_deel_jira_links__issue_key") }}
+
+      - name: url
+        description: |
+          {{ doc("stg_zendesk_support_deel_jira_links__url") }}

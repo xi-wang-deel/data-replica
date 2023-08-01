@@ -140,6 +140,18 @@ dimension_group: sla_start_timer{
     description: "Project Key & Ticket ID number in Jira"
   }
 
+  dimension: fincrime_type_of_review_requested {
+    type: string
+    sql: ${TABLE}."FINCRIME_TYPE_OF_REVIEW_REQUESTED"  ;;
+    description: "Categorical field which indicates the type of fincrime review requested on a ticket"
+  }
+
+    dimension: fincrime_type_of_fraud_incident {
+    type: string
+    sql: ${TABLE}."FINCRIME_TYPE_OF_FRAUD_INCIDENT"  ;;
+    description: "Categorical field which indicates the type of fincrime fraud incident on a ticket"
+  }
+
   dimension: team_name {
       type: string
       sql: ${TABLE}."PROJECT_NAME" ;;
@@ -345,6 +357,46 @@ dimension_group: sla_start_timer{
     description: "Is true if issue had status Escalated in Jira"
   }
 
+  dimension_group: was_escalated_at{
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."WAS_ESCALATED_AT" ;;
+  }
+
+  dimension_group: time_from_created_to_escalated {
+    type: duration
+    intervals: [minute,hour,day]
+    sql_start: ${created_day_raw} ;;
+    sql_end: ${was_escalated_at_raw};;
+    description: "Time from ticket was created to escalated"
+  }
+
+  measure: avg_minutes_from_created_to_escalated {
+    type: average
+    label: "Avg minutes from created to escalated"
+    group_label: "Time since created"
+    value_format: "0.0"
+    sql: datediff('minute', ${sla_start_timer_raw}, ${was_escalated_at_raw}) ;;
+    drill_fields: [issue_detail*]
+  }
+
+  measure: median_minutes_from_created_to_escalated {
+    type: number
+    label: "Median minutes from created to escalated"
+    group_label: "Time since created"
+    value_format: "0.0"
+    sql: median(datediff('minute', ${sla_start_timer_raw}, ${was_escalated_at_raw})) ;;
+    drill_fields: [issue_detail*]
+  }
+
   dimension: story_points {
     type: number
     sql: ${TABLE}."STORY_POINTS" ;;
@@ -515,7 +567,7 @@ dimension_group: sla_start_timer{
 
   dimension: oshd_request_type {
     type: string
-    sql: ${TABLE}."REQUEST_TYPE_V2" ;;
+    sql: ${TABLE}."OSHD_REQUEST_TYPE2" ;;
     description: "Indicates the request type of Jira ticket."
   }
 
@@ -569,6 +621,27 @@ dimension_group: sla_start_timer{
     sql: ${TABLE}."ASSIGNEES" ;;
   }
 
+  dimension_group: first_status_update_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week
+    ]
+    sql: ${TABLE}."FIRST_STATUS_UPDATE_AT" ;;
+  }
+
+  dimension: first_status_update {
+    type: string
+    sql: ${TABLE}."FIRST_STATUS_UPDATE" ;;
+  }
+
+  dimension: first_status_updated_by_user {
+    type: string
+    sql: ${TABLE}."FIRST_STATUS_UPDATED_BY_USER" ;;
+  }
+
   dimension: last_status_updated_by_user {
     type: string
     sql: ${TABLE}."LAST_STATUS_UPDATED_BY_USER" ;;
@@ -602,6 +675,12 @@ dimension_group: sla_start_timer{
   dimension:   is_reporter_team_employee_experience {
     type: yesno
     sql: ${TABLE}."IS_REPORTER_EMPLOYEE_EXPERIENCE" ;;
+  }
+
+  dimension: ops_sd_country {
+    type: string
+    sql: ${TABLE}."OSHD_COUNTRY" ;;
+    description: "Merged Country field for all OPS SD (COHD, OSHD)"
   }
 
   dimension: employment_country {
@@ -708,6 +787,66 @@ dimension_group: sla_start_timer{
     description: "When ticket labeled as escalated to Techops"
   }
 
+  dimension: was_declined {
+    label: "Was Declined?"
+    type: yesno
+    sql: ${TABLE}."LABEL_WAS_DECLINED";;
+    description: "When ticket labeled as declined"
+  }
+
+  measure: count_declined {
+    label: "Count Declined"
+    type: count_distinct
+    sql: case
+          when ${was_declined} = true then ${id}
+    end;;
+    description: "When ticket labeled as declined"
+    filters: {
+      field: was_declined
+      value: "Yes"
+    }
+    drill_fields: [issue_detail*]
+  }
+
+  measure: count_perc_declined {
+    label: "% Declined"
+    type: number
+    value_format: "0.0%"
+    description: "When ticket labeled as declined"
+    sql: ${count_declined}* 1.0 /NULLIF(${count},0);;
+    drill_fields: [issue_detail*]
+  }
+
+  dimension: was_reopened {
+    label: "Was Reopened"
+    type: yesno
+    sql: ${TABLE}."LABEL_WAS_REOPENED";;
+    description: "When ticket labeled as re-opened"
+  }
+
+  measure: count_reopened {
+    label: "Count Reopened"
+    type: count_distinct
+    sql: case
+          when ${was_reopened} = true then ${id}
+    end;;
+    description: "When ticket labeled as re-opened"
+    filters: {
+      field: was_reopened
+      value: "Yes"
+    }
+    drill_fields: [issue_detail*]
+  }
+
+  measure: count_perc_reopened {
+    label: "% Reopened"
+    type: number
+    value_format: "0.0%"
+    sql: ${count_reopened}* 1.0 /NULLIF(${count},0);;
+    description: "When ticket labeled as re-opened"
+    drill_fields: [issue_detail*]
+  }
+
   dimension: contractor_name {
     type: string
     sql: ${TABLE}."CONTRACTOR_NAME" ;;
@@ -776,7 +915,45 @@ dimension_group: sla_start_timer{
   dimension: release_date {
     label: "GTM Release Date"
     type: date
-    sql: ${TABLE}."RELEASE_DATE";;
+    sql: ${TABLE}."CURRENT_RELEASE_DATE";;
+  }
+
+    dimension_group: latest_release_date_group{
+    type: time
+    datatype: datetime
+    label: "GTM Latest Release Date"
+    timeframes: [
+      raw,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    #convert_tz: no
+    sql: ${TABLE}."CURRENT_RELEASE_DATE" ;;
+  }
+
+  dimension_group: first_release_date_group{
+    type: time
+    datatype: datetime
+    label: "GTM Original Release Date"
+    timeframes: [
+      raw,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    #convert_tz: no
+    sql: ${TABLE}."FIRST_RELEASE_DATE" ;;
+  }
+
+  dimension: release_date_change {
+    label: "Change in release date - days"
+    type: number
+    sql: datediff(day,${latest_release_date_group_date},${first_release_date_group_date});;
   }
 
   dimension: release_pm {
@@ -832,19 +1009,19 @@ dimension_group: sla_start_timer{
     sql: array_to_string(${TABLE}."STAKEHOLDERS", ', ') ;;
   }
 
-  dimension: caused_by_issue_id {
+  dimension: caused_by_issue_ids {
     type: string
-    sql: ${TABLE}."CAUSED_BY_ISSUE_ID";;
+    sql: ${TABLE}."CAUSED_BY_ISSUE_IDS";;
   }
 
-  dimension: caused_by_issue_key {
+  dimension: caused_by_issue_keys {
     type: string
-    sql: ${TABLE}."CAUSED_BY_ISSUE_KEY";;
+    sql: ${TABLE}."CAUSED_BY_ISSUE_KEYS";;
   }
 
-  dimension: caused_by_issue_status {
+  dimension: caused_by_issue_statuses {
     type: string
-    sql: ${TABLE}."CAUSED_BY_ISSUE_STATUS";;
+    sql: ${TABLE}."CAUSED_BY_ISSUE_STATUSES";;
   }
 
   dimension: ea_redlines {
@@ -894,7 +1071,7 @@ dimension_group: sla_start_timer{
 
   dimension: gtm_issue_link {
     type: string
-    sql: ${TABLE}."CAUSED_BY_ISSUE_KEY"  ;;
+    sql: array_to_string(${TABLE}."CAUSED_BY_ISSUE_KEYS", ', ')  ;;
     html: <a href="http://letsdeel.atlassian.net/browse/{{ value }}" target="_blank"><img src="http://www.google.com/s2/favicons?domain=www.atlassian.com" height=16 width=16> {{ value }}</a> ;;
     label: "View GTM project issue in Jira"
   }
@@ -931,6 +1108,12 @@ dimension_group: sla_start_timer{
     group_label: "SLAs - Core OPS"
     sql: ${TABLE}."IS_ANY_COREOPS_SLA_BREACHED";;
     description: "Calculate if any CoreOps SLA is breached."
+  }
+
+  dimension: is_this_for_eor_or_gp {
+    type: string
+    sql: ${TABLE}."IS_THIS_FOR_EOR_OR_GP";;
+    description: "Output: null, gp or eor"
   }
 
   dimension: escalation_onhold_on_other_team {
@@ -1026,6 +1209,18 @@ dimension_group: sla_start_timer{
     label: "Automations Root Cause Comment"
     group_label: "Automations Team"
     sql: ${TABLE}.cxaa_root_cause_comment ;;
+  }
+
+  dimension: count_linked_hoesd_issues {
+    type: number
+    sql: ${TABLE}.count_linked_hoesd_issues ;;
+    description: "How many HOESD tickets ae linked to the issue?"
+  }
+
+  dimension: has_linked_hoesd_issues {
+    type: yesno
+    sql: ${TABLE}.has_linked_hoesd_issues ;;
+    description: "Flag (Y/N) - are there any linked HOESD issues?"
   }
 
 ################################
@@ -1379,6 +1574,299 @@ measure: count_qualified_leads {
     sql: ${TABLE}.rr_due_date ;;
   }
 
+  dimension: rr_department_team {
+    type: string
+    label: "Risk Department/Team"
+    group_label: "Risk Reporting"
+    sql: ${TABLE}.rr_department_team ;;
+  }
+
+################################
+#  PRODUCT FEEDBACK DIMENSIONS  #
+################################
+
+    dimension: pf_client {
+        type: string
+        label: "Client"
+        group_label: "Product Feedback"
+        sql: ${TABLE}.pf_client ;;
+      }
+
+    dimension: pf_client_admin_link {
+        type: string
+        label: "Client Admin Link"
+        group_label: "Product Feedback"
+        sql: ${TABLE}.pf_client_admin_link ;;
+      }
+
+    dimension: pf_client_tier {
+        type: string
+        label: "Client Tier"
+        group_label: "Product Feedback"
+        sql: ${TABLE}.pf_client_tier ;;
+      }
+
+    dimension: pf_client_arr {
+        type: string
+        label: "Client ARR"
+        group_label: "Product Feedback"
+        sql: ${TABLE}.pf_client_arr ;;
+      }
+
+    dimension: pf_churn_risk_score {
+        type: string
+        label: "Churn Risk Score"
+        group_label: "Product Feedback"
+        sql: ${TABLE}.pf_churn_risk_score ;;
+      }
+
+    dimension: pf_churn_risk_justification {
+        type: string
+        label: "Churn Risk Justification"
+        group_label: "Product Feedback"
+        sql: ${TABLE}.pf_churn_risk_justification ;;
+      }
+
+    dimension: pf_description {
+        type: string
+        label: "Description"
+        group_label: "Product Feedback"
+        sql: ${TABLE}.pf_description ;;
+      }
+
+    dimension: pf_desired_solution {
+        type: string
+        label: "Desired Solution"
+        group_label: "Product Feedback"
+        sql: ${TABLE}.pf_desired_solution ;;
+      }
+
+    dimension: pf_csm_piority_score {
+        type: string
+        label: "CSM Priority Score"
+        group_label: "Product Feedback"
+        sql: ${TABLE}.pf_csm_piority_score ;;
+      }
+
+    dimension: pf_csm_piority_justification {
+        type: string
+        label: "CSM Priority Justification"
+        group_label: "Product Feedback"
+        sql: ${TABLE}.pf_csm_piority_justification ;;
+      }
+
+    dimension: pf_product_vertical {
+        type: string
+        label: "Product Vertical"
+        group_label: "Product Feedback"
+        sql: ${TABLE}.pf_product_vertical ;;
+      }
+
+    dimension: pf_business_unit {
+        type: string
+        label: "Business Unit"
+        group_label: "Product Feedback"
+        sql: ${TABLE}.pf_business_unit ;;
+      }
+
+    dimension: pf_feature_location {
+        type: string
+        label: "Feature location/page/link"
+        group_label: "Product Feedback"
+        sql: ${TABLE}.pf_feature_location ;;
+      }
+
+    dimension: pf_possible_disadvantages {
+        type: string
+        label: "Possible Disadvantages"
+        group_label: "Product Feedback"
+        sql: ${TABLE}.pf_possible_disadvantages ;;
+      }
+
+    dimension: pf_jira_zd_link {
+        type: string
+        label: "JIRA/ZD/Slack/Loom link"
+        group_label: "Product Feedback"
+        sql: ${TABLE}.pf_jira_zd_link ;;
+      }
+
+    dimension: pf_growth_opp {
+        type: string
+        label: "Growth opportunity"
+        group_label: "Product Feedback"
+        sql: ${TABLE}.pf_growth_opp ;;
+      }
+
+    dimension_group: pf_due_date {
+      type: time
+        timeframes: [
+          raw,
+          time,
+          hour,
+          hour_of_day,
+          date,
+          day_of_week,
+          week,
+          month,
+          quarter,
+          year
+        ]
+        label: "Due Date"
+        group_label: "Product Feedback"
+        sql: ${TABLE}.pf_due_date ;;
+      }
+
+    dimension_group: pf_timestamp {
+      type: time
+        timeframes: [
+          raw,
+          time,
+          hour,
+          hour_of_day,
+          date,
+          day_of_week,
+          week,
+          month,
+          quarter,
+          year
+        ]
+        label: "Timestamp"
+        group_label: "Product Feedback"
+        sql: ${TABLE}.pf_timestamp ;;
+      }
+
+    dimension: pf_product_category {
+        type: string
+        label: "Product Category"
+        group_label: "Product Feedback"
+        sql: ${TABLE}.pf_product_category ;;
+      }
+
+      dimension: pf_reporter_team {
+        type: string
+        label: "Reporter Team"
+        group_label: "Product Feedback"
+        sql: ${TABLE}.pf_reporter_team ;;
+      }
+
+      dimension: pf_status_grouping {
+        type: string
+        label: "Status Grouping"
+        group_label: "Product Feedback"
+        sql: case
+                  when ${status_name} in ('Open', 'Incorrect vertical') then '1 - Open'
+                  when ${status_name} in ('Initial review', 'Review by PM', 'Getting more info from reporter', 'Scoping with the team') then '2 - Review in progress'
+                  when ${status_name} in ('This / next sprint') then '3 - Coming out this/next sprint'
+                  when ${status_name} in ('On the roadmap', 'Recorded for future', 'Parked', 'Alternative solution') then '4 - Reviewed & added to the roadmap'
+                  when ${status_name} in ('Complete') then '5 - Completed'
+                  when ${status_name} in ('Declined') then '6 - Declined'
+              end;;
+  }
+
+################################
+#  OPS FEEDBACK DIMENSIONS  #
+################################
+
+    dimension: opsf_business_unit {
+        type: string
+        label: "Business Unit/Functional Team"
+        group_label: "OPS Feedback"
+        sql: ${TABLE}.opsf_business_unit ;;
+      }
+
+    dimension: opsf_churn_risk_score {
+        type: string
+        label: "Churn Risk Score"
+        group_label: "OPS Feedback"
+        sql: ${TABLE}.opsf_churn_risk_score ;;
+      }
+
+    dimension: opsf_type_of_issue {
+        type: string
+        label: "Type of Issue"
+        group_label: "OPS Feedback"
+        sql: ${TABLE}.opsf_type_of_issue ;;
+      }
+
+    dimension: opsf_issue_manager {
+        type: string
+        label: "Issue Manager"
+        group_label: "OPS Feedback"
+        sql: ${TABLE}.opsf_issue_manager ;;
+      }
+
+    dimension: opsf_issue_owner {
+        type: string
+        label: "Issue Owner"
+        group_label: "OPS Feedback"
+        sql: ${TABLE}.opsf_issue_owner ;;
+      }
+
+    dimension: opsf_program {
+        type: string
+        label: "Program"
+        group_label: "OPS Feedback"
+        sql: ${TABLE}.opsf_program ;;
+      }
+
+    dimension: opsf_simplesat_id {
+        type: string
+        label: "Simplesat ID"
+        group_label: "OPS Feedback"
+        sql: ${TABLE}.opsf_simplesat_id ;;
+      }
+
+    dimension: opsf_nps_issue_type {
+        type: string
+        label: "NPS Issue Type"
+        group_label: "OPS Feedback"
+        sql: ${TABLE}.opsf_nps_issue_type ;;
+      }
+
+    dimension: opsf_nps_score {
+        type: string
+        label: "NPS Score"
+        group_label: "OPS Feedback"
+        sql: ${TABLE}.opsf_nps_score ;;
+      }
+
+    dimension: opsf_nps_status {
+        type: string
+        label: "NPS Status"
+        group_label: "OPS Feedback"
+        sql: ${TABLE}.opsf_nps_status ;;
+      }
+
+    dimension: opsf_nps_user_comment {
+        type: string
+        label: "NPS User Comment"
+        group_label: "OPS Feedback"
+        sql: ${TABLE}.opsf_nps_user_comment ;;
+      }
+
+#####################################
+#  Payroll Service Desk DIMENSIONS  #
+#####################################
+    dimension: psd_payroll_root_cause {
+        type: string
+        label: "Payroll Root Cause"
+        group_label: "Payroll Service Desk"
+        sql: ${TABLE}.psd_payroll_root_cause ;;
+      }
+
+    dimension: psd_initial_ticket_quality {
+        type: string
+        label: "Initial Ticket Quality"
+        group_label: "Payroll Service Desk"
+        sql: ${TABLE}.psd_initial_ticket_quality ;;
+    }
+
+    dimension: psd_quality_label_reason {
+        type: string
+        label: "Quality label reason"
+        group_label: "Payroll Service Desk"
+        sql: ${TABLE}.psd_quality_label_reason ;;
+    }
 #######################
 #  CUSTOM DIMENSIONS  #
 #######################
@@ -1612,10 +2100,10 @@ measure: count_qualified_leads {
     type: string
     sql:
     CASE
-    WHEN {% parameter timeframe_picker %} = 'Date' THEN ${sla_start_timer_date}
-    WHEN {% parameter timeframe_picker %} = 'Week' THEN ${sla_start_timer_week}
-    WHEN {% parameter timeframe_picker %} = 'Month' THEN ${sla_start_timer_month}
-    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN ${sla_start_timer_quarter}
+    WHEN {% parameter timeframe_picker %} = 'Date' THEN to_char(${sla_start_timer_date})
+    WHEN {% parameter timeframe_picker %} = 'Week' THEN to_char(${sla_start_timer_week})
+    WHEN {% parameter timeframe_picker %} = 'Month' THEN to_char(${sla_start_timer_month})
+    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN to_char(${sla_start_timer_quarter})
     END ;;
   }
 
@@ -1623,10 +2111,10 @@ measure: count_qualified_leads {
     type: string
     sql:
     CASE
-    WHEN {% parameter timeframe_picker %} = 'Date' THEN ${resolution_day_date}
-    WHEN {% parameter timeframe_picker %} = 'Week' THEN ${resolution_day_week}
-    WHEN {% parameter timeframe_picker %} = 'Month' THEN ${resolution_day_month}
-    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN ${resolution_day_quarter}
+    WHEN {% parameter timeframe_picker %} = 'Date' THEN to_char(${resolution_day_date})
+    WHEN {% parameter timeframe_picker %} = 'Week' THEN to_char(${resolution_day_week})
+    WHEN {% parameter timeframe_picker %} = 'Month' THEN to_char(${resolution_day_month})
+    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN to_char(${resolution_day_quarter})
     END ;;
   }
 
@@ -1634,10 +2122,10 @@ measure: count_qualified_leads {
     type: string
     sql:
     CASE
-    WHEN {% parameter timeframe_picker %} = 'Date' THEN ${first_assigned_date}
-    WHEN {% parameter timeframe_picker %} = 'Week' THEN ${first_assigned_week}
-    WHEN {% parameter timeframe_picker %} = 'Month' THEN ${first_assigned_month}
-    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN ${first_assigned_quarter}
+    WHEN {% parameter timeframe_picker %} = 'Date' THEN to_char(${first_assigned_date})
+    WHEN {% parameter timeframe_picker %} = 'Week' THEN to_char(${first_assigned_week})
+    WHEN {% parameter timeframe_picker %} = 'Month' THEN to_char(${first_assigned_month})
+    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN to_char(${first_assigned_quarter})
     END ;;
   }
 
@@ -1645,10 +2133,10 @@ measure: count_qualified_leads {
     type: string
     sql:
     CASE
-    WHEN {% parameter timeframe_picker %} = 'Date' THEN ${created_day_date}
-    WHEN {% parameter timeframe_picker %} = 'Week' THEN ${created_day_week}
-    WHEN {% parameter timeframe_picker %} = 'Month' THEN ${created_day_month}
-    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN ${created_day_quarter}
+    WHEN {% parameter timeframe_picker %} = 'Date' THEN to_char(${created_day_date})
+    WHEN {% parameter timeframe_picker %} = 'Week' THEN to_char(${created_day_week})
+    WHEN {% parameter timeframe_picker %} = 'Month' THEN to_char(${created_day_month})
+    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN to_char(${created_day_quarter})
     END ;;
   }
 
@@ -1675,19 +2163,42 @@ measure: count_qualified_leads {
     group_label: "HRX dimensions"
     sql: case
           -- verif letter
-            when ${OPS_SD_SubCategory} = 'Employee Experience Service Desk' and ${issue_type} = 'HRX - Verification Letter' then 'HRX - Verification Letter - Actionable'
+            when ${issue_type} = 'HRX - Verification Letter' and ${status_category} in ('In Progress', 'To Do') and ${status_name} != 'Pending Another Team' and ${has_linked_hoesd_issues} = 'No'
+              then 'HRX - Verification Letter - Actionable'
+            when ${issue_type} = 'HRX - Verification Letter' and ${status_category} in ('In Progress', 'To Do') and ${status_name} = 'Pending Another Team' and ${has_linked_hoesd_issues} = 'No'
+              then 'HRX - Verification Letter - Not Actionable'
+
           -- redlines
-            when ${OPS_SD_SubCategory} = 'Employee Experience Service Desk' and ${issue_summary} ilike '%New Escalation from Legal Operations%' then 'HRX - Redlines - Actionable' --Subtask is owned by legal but escalated to HRX, so all are actionable
+            when ${issue_type} = 'Subtask' and ${issue_summary} ilike '%HR to Execute%' and ${team} = 'HR Experience' and ${status_category} in ('In Progress', 'To Do') and ${status_name} != 'Pending Another Team'
+              then 'HRX - Redlines - Actionable'
+            when ${redlining_type} in ('off_plaform', 'on_platform') and ${issue_description} not ilike '%admin.deel.training%' and ${issue_description} not ilike '%Deel QA%' and ${status_category} in ('In Progress', 'To Do')
+              then 'HRX - Redlines - Not Actionable'
+
           -- terminations
-            when ${issue_type} = 'Legal - Terminations' and ${status_name} in ('HRX Review', 'Client Approval', 'EOR Signing', 'Pending wet ink', 'Pending affiliate', 'Pending end date') then 'HRX - Terminations - Actionable'
-            when ${issue_type} = 'Legal - Terminations' then 'HRX - Terminations - Not Actionable'
+            when ${issue_type} = 'Legal - Terminations' and ${status_name} in ('HRX Review', 'Client Approval', 'EOR Signing', 'Pending wet ink', 'Pending affiliate', 'Pending end date') and ${status_category} in ('In Progress', 'To Do')
+              then 'HRX - Terminations - Actionable'
+            when ${issue_type} = 'Legal - Terminations' and ${status_category} in ('In Progress', 'To Do')
+              then 'HRX - Terminations - Not Actionable'
+
           -- resignations
-            when ${issue_type} = 'HRX - Resignations' and ${status_name} in ('HRX Review', 'Client Approval', 'EOR Signing', 'Pending wet ink', 'Pending affiliate', 'Pending end date') then 'HRX - Resignations - Actionable'
-            when ${issue_type} = 'HRX - Resignations' then 'HRX - Resignations - Not Actionable'
+            when ${issue_type} = 'HRX - Resignations' and ${status_name} in ('HRX Review', 'Client Approval', 'EOR Signing', 'Pending wet ink', 'Pending affiliate', 'Pending end date') and ${status_category} in ('In Progress', 'To Do')
+              then 'HRX - Resignations - Actionable'
+            when ${issue_type} = 'HRX - Resignations' and ${status_category} in ('In Progress', 'To Do')
+              then 'HRX - Resignations - Not Actionable'
+
+          -- GSC Requests
+            when ${issue_project_key} in ('HRX', 'COHD', 'OSHD') and ${issue_type} = 'QES Request' and ${status_category} in ('In Progress', 'To Do')
+              then 'HRX - GSC Request - Actionable'
+            when ${issue_type} = 'HRX - Verification Letter' and ${status_category} in ('In Progress', 'To Do') and ${status_name} != 'Pending Another Team' and ${has_linked_hoesd_issues} = 'Yes'
+              then 'HRX - GSC Request - Actionable'
+            when ${issue_type} = 'HRX - Verification Letter' and ${status_category} in ('In Progress', 'To Do') and ${status_name} = 'Pending Another Team' and ${has_linked_hoesd_issues} = 'Yes'
+              then 'HRX - GSC Request - Not Actionable'
 
           -- other
-            when ${OPS_SD_SubCategory} = 'Employee Experience Service Desk' then 'HRX - Other - Actionable'
-
+            when ${OPS_SD_SubCategory} = 'Employee Experience Service Desk' and ${status_category} in ('In Progress', 'To Do') and ${status_name} != 'Pending Another Team'
+              then 'HRX - Other - Actionable'
+            when ${OPS_SD_SubCategory} = 'Employee Experience Service Desk' and ${status_category} in ('In Progress', 'To Do') and ${status_name} = 'Pending Another Team'
+              then 'HRX - Other - Not Actionable'
           end
     ;;
   }
@@ -1777,15 +2288,15 @@ measure: count_qualified_leads {
   }
 
 
-  measure: count_reopened {
-    type: count_distinct
-    sql: case when ${is_reopened} = 'Yes' then ${id} end ;;
-    filters: {
-      field: is_reopened
-      value: "yes"
-    }
-    drill_fields: [reopen_detail*]
-  }
+#  measure: count_reopened {
+#    type: count_distinct
+#    sql: case when ${is_reopened} = 'Yes' then ${id} end ;;
+#    filters: {
+#      field: is_reopened
+#      value: "yes"
+#    }
+#    drill_fields: [reopen_detail*]
+#  }
 
   measure: reopen_rate {
     type: number
@@ -2380,6 +2891,24 @@ measure: count_qualified_leads {
     drill_fields: [issue_detail*]
   }
 
+  measure: count_escalated {
+    type: sum
+    sql: case
+          when ${was_escalated} = true then 1
+          else 0
+        end;;
+    drill_fields: [issue_detail*]
+  }
+
+  measure: escalated_pct {
+    label: "Escalated %"
+    type: number
+    value_format: "0.0%"
+    sql: ${count_escalated}* 1.0 /NULLIF(${count},0) ;;
+    drill_fields: [issue_detail*]
+    description: "% tickets ever were in Escalated Status"
+  }
+
   measure: count_escalated_to_payments_team {
     type: sum
     sql: case
@@ -2545,4 +3074,11 @@ measure: count_qualified_leads {
       jira_status_duration.total_business_hours_processing_by_ex
     ]
   }
+
+  set: issues_view_pure_set {
+    fields: [created_day_raw, sla_start_timer_raw, first_response_time_raw , first_assigned_raw , resolution_day_raw , due_date_raw , issue_project_key, jira_issue_link , jira_epic_link, issue_key, team_name, label_tag, priority, priority_order, project_category, status_category, status_sop_category, epic_name, epic_key, top_epic_name, top_epic_key, top_epic_issue_id, epic_issue_id, team_handling, team_handling_group, status_name, issue_type, resolution_comment, assignee, assignee_email, team_lead, project_name, issue_type_is_task, issue_type_is_bug, issue_type_is_task_subtask, issue_category, issue_description, issue_summary, bug_discovered_on, has_code_changes, was_escalated, story_points, times_reopened, is_reopened, issue_reopened, is_cs_dev_bug, hs_to_resolution, client_name_requester, legal_request_type, days_open, region_legal, created_date_category, sla_start_timer_category, contractor_email, OPS_SD_SubCategory, team_owning_the_request, number_of_assignees, number_of_comments , oshd_main_or_escalated_type , oshd_number_of_escalated_tickets, oshd_duration_min_of_escalated_tickets , oshd_duration_hours_of_escalated_tickets, last_comment_date_raw, last_field_update_date_raw, oshd_tier, oshd_subcategory, oshd_subcategory_2, oshd_request_type, oshd_gap_type, oshd_is_bug, payments_oshd_tier, incorrectly_requested_where_should_have_been_created_instead, is_incorrectly_requested, corresponding_type_of_this_request, decline_reason, assignees, reporter, reporter_groups, employment_country, standardised_employment_country, withdrawal_provider, eor_main_category, withdrawal_currency, what_is_lacking_escalation_reason, what_is_lacking_author_name, what_type_of_access_is_required, what_type_of_access_is_required_author_name, reasons_for_handover, reasons_for_handover_author_name, payroll_product_area, global_payroll_area, main_category_global_payroll, does_the_fix_require_deployment, was_escalated_to_enginnering, was_escalated_to_fintechops, was_escalated_to_techops, contractor_name, amount_to_be_refunded, deel_user_profile_id, admin_link_to_the_profile, product_line_assignment, payroll_month, was_this_false_alarm, zd_escalator,zd_escalator_team, zd_escalator_pod, zd_escalator_age, release_date, release_pm, product_ops, release_tier, release_product_area, release_type, gtm_item, financial_implications, caused_by_issue_financial_implications, gtm_stakeholders, caused_by_issue_ids, caused_by_issue_keys, caused_by_issue_statuses, ea_redlines, customer_tier, redlining_type, ea_redlining_organization_id, ea_redlining_contract_oid,admin_contract_link, contract_oid, issue_domain, is_l3_escalated, gtm_issue_link, all_countries, is_customer_request, is_coreops_sla_response_breached,is_coreops_sla_resolution_breached,is_any_coreops_sla_breached, is_this_for_eor_or_gp, escalation_onhold_on_other_team, target_end_raw,is_resolved_before_target_end, on_hold_on_other_team,was_ever_onhold_on_3rd_party,was_ever_on_3rd_party_enquiry_status, form_name, size, manual_redlines_ea_change_required, off_platform_redlining_level,l2_and_l3_main_or_sub_category, team, escalate_to,cxaa_request_type, cxaa_root_cause, cxaa_root_cause_comment,count_linked_hoesd_issues, has_linked_hoesd_issues
+      ,gm_contract_id, gm_country, gm_visa_type_array, gm_internal_visa,gm_visa_issuance_date_raw, gm_visa_expiration_date_raw,gm_primary_applicant_fee_invoice_issued_date_raw,gm_dependent_fee_invoice_issued_date_raw, gm_documentation_fee_invoice_issued_date_raw,gm_cancellation_fee_invoice_issued_date_raw,days_gm_days_until_visa_expiration, rr_department, rr_what_kind_of_op_risk, rr_data_breach_has_occured , rr_kind_of_third_party_risk, rr_kind_of_tech_risk, rr_kind_of_data_risk,rr_kind_of_regulotaroy_risk, rr_kind_of_data_breach,rr_description_of_impact, rr_usd_amount_financial_impact,rr_number_of_users_affected, rr_impact_type, rr_risk_severity , rr_risk_probability, rr_actions_taken_to_remedy, rr_describe_actions_taken,rr_describe_planned_actions, rr_final_risk_event_score,rr_risk_manager_name, rr_risk_owner_name, rr_mass_terminations, rr_risk_type, rr_product_area, rr_team, rr_slack_channel, rr_due_date, pf_client,pf_client_admin_link, pf_client_tier, pf_client_arr, pf_churn_risk_score,pf_churn_risk_justification, pf_description, pf_desired_solution,pf_csm_piority_score, pf_csm_piority_justification, pf_product_vertical, pf_business_unit, pf_feature_location, pf_possible_disadvantages, pf_jira_zd_link,pf_growth_opp, pf_due_date_raw, pf_timestamp_raw, pf_product_category, pf_reporter_team, pf_status_grouping, opsf_business_unit, opsf_churn_risk_score, opsf_type_of_issue, opsf_issue_manager, opsf_issue_owner, opsf_program, opsf_simplesat_id , opsf_nps_issue_type, opsf_nps_score, opsf_nps_status, opsf_nps_user_comment,psd_payroll_root_cause, psd_initial_ticket_quality,psd_quality_label_reason, days_time_since_created ,custom_cx_level_category, days_time_since_assigned, status_category_modified,created_month_half, is_resolved_before_due_date, is_resolved_before_or_on_due_date, hrx_daily_tasks_category, total_story_points, count_is_any_coreops_sla_breached,count_is_coreops_sla_response_breached, count_is_coreops_sla_resolution_breached, count_and_percentage_hovering, number_of_open_issues, number_of_closed_issues, distinct_issues , count_l3_escalated,count
+]
+  }
+
 }

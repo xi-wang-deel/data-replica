@@ -9,12 +9,13 @@ with conversion as (
         conversion_date,
         from_currency,
         to_currency,
-        fx_rate
+        fx_rate as fx_rate_from_forex
     from {{ ref('int_forex') }}
 ),
 
 wework_fees_non_eor as (
     select
+        sr.servicereports_id as report_id,
         tr.transaction_id,
         inv.invoice_id,
         inv.invoice_oid,
@@ -49,13 +50,11 @@ wework_fees_non_eor as (
                 on ww.wework_id = sr.wework_access_id
                 -- filtering for wework
                 and sr.type = 'wework_access'
-                and sr.status = 'paid'
+                and sr.status in ('pending', 'preprocessing', 'processing', 'paid', 'open')
 
             join {{ date_snapshot('invoices_snapshot', 'invoice_id') }} inv
                 on sr.invoice_id = inv.invoice_id
-                and (inv.status = 'paid'
-                or (inv.status = 'processing'
-                    and inv.paid_at is not null))
+                and inv.status in ('pending', 'preprocessing', 'processing', 'paid', 'open')
                     -- the (inv.processed_at is not null) has been commented out as it would include refunds
                     --or (inv.processed_at is not null))
                 -- filtering for wework contract_ids (should be redundant given filter above but keeping to be sure)
@@ -68,11 +67,12 @@ wework_fees_non_eor as (
             join {{ date_snapshot('teams_snapshot', 'team_id') }} te
                 on coalesce(c.team_id, tr.team_id, inv.team_id) = te.team_id
                 and te.organization_id != 34305
-    group by
-        1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19
+
+    {{ dbt_utils.group_by(21) }}
 )
 
 select
+    wfne.report_id,
     wfne.transaction_id,
     wfne.invoice_id,
     wfne.invoice_oid,
@@ -94,8 +94,9 @@ select
     wfne.fx_risks,
     wfne.fx_risk,
     wfne._fx_rate,
-    iff(wfne.currency not like 'USD%' and wfne.rate = 1, c.fx_rate, wfne._fx_rate) as fx_rate,
-    wfne.rev_amount / iff(wfne.currency not like 'USD%' and wfne.rate = 1, c.fx_rate, wfne._fx_rate) as amount_usd
+    c.fx_rate_from_forex,
+    iff(wfne.currency not like 'USD%' and wfne.rate = 1, c.fx_rate_from_forex, wfne._fx_rate) as fx_rate,
+    wfne.rev_amount / iff(wfne.currency not like 'USD%' and wfne.rate = 1, c.fx_rate_from_forex, wfne._fx_rate) as amount_usd
 from
     wework_fees_non_eor wfne
     left join conversion c

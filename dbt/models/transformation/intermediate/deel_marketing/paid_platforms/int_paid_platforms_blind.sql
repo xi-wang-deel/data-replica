@@ -2,8 +2,7 @@
 
 {{ config(
     schema = 'marketing',
-    materialized = 'view',
-    tags = ['salesforce']
+    materialized = 'view'
   ) }}
 
 with campaign_stats as (
@@ -16,6 +15,7 @@ final as (
         iso_country_code_2,
         null as campaign_id,
         campaign_name,
+        campaign_name as campaign_join_key,
         'blind-ads' as platform_source,
         'paid-social' as platform_medium,
         num_clicks,

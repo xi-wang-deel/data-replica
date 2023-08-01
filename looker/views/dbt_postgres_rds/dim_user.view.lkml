@@ -122,6 +122,12 @@ view: dim_user {
     sql: CAST(${TABLE}."UPDATED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
+  dimension: is_blocked {
+    type: string
+    label: "Is Blocked"
+    sql: ${TABLE}."IS_BLOCKED" ;;
+  }
+
   dimension: user_id {
     type: number
     primary_key: yes
@@ -142,11 +148,39 @@ view: dim_user {
     sql: CAST(${TABLE}."VERIFIED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
-    dimension: first_deployment_users_filter {
+  dimension: first_deployment_users_filter {
     type: string
     label: "Is users part of first MFA deployment - 1%"
     sql: case when right(${user_id},2) = '00' then true else false end ;;
     drill_fields: []
+  }
+
+  dimension: second_deployment_users_filter {
+    type: string
+    label: "Is user part of second MFA deployment - 10%"
+    sql: case when right(${user_id},2) between '00' and '09' then true else false end ;;
+    drill_fields: []
+  }
+
+  dimension: third_deployment_users_filter {
+    type: string
+    label: "Is user part of third MFA deployment - 50%"
+    sql: case when right(${user_id},2) between '00' and '49' then true else false end ;;
+    drill_fields: []
+  }
+
+  dimension: fourth_deployment_users_filter {
+    type: string
+    label: "Is user part of fourth MFA deployment - 75%"
+    sql: case when right(${user_id},2) between '00' and '74' then true else false end ;;
+    drill_fields: []
+  }
+
+  dimension: user_contract_classifier {
+    type: string
+    label: "User Contract Classifier Contractor/EOR"
+    description: "This metric shows the active/inactive contractors with active/inactive EOR contracts at the same time"
+    sql: ${TABLE}."USER_CONTRACT_CLASSIFIER" ;;
   }
 
 

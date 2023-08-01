@@ -1,0 +1,90 @@
+version: 2
+
+models:
+  - name: stg_deel_public__dpa_agreements
+    description: |
+      Data Owner: Isin Pesch, Contractor Data Team
+      
+      Slack Channel ID: C05BA8N8F70
+      
+      DEV Owner: Egor Yatsuk, Extra Team
+
+      Staging model for dpa agreements.
+
+    columns:
+      - name: dpa_agreement_id
+        description: |
+          {{ doc("deel_public_dpa_agreements__dpa_agreement_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: client_id
+        description: |
+          {{ doc("deel_public_dpa_agreements__client_id") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("deel_public_dpa_agreements__contract_id") }}
+
+      - name: contractor_id
+        description: |
+          {{ doc("deel_public_dpa_agreements__contractor_id") }}
+
+      - name: client_legal_entity_id
+        description: |
+          {{ doc("deel_public_dpa_agreements__client_legal_entity_id") }}
+
+      - name: status
+        description: |
+          {{ doc("deel_public_dpa_agreements__status") }}
+
+      - name: idemnification_clause
+        description: |
+          {{ doc("deel_public_dpa_agreements__idemnification_clause") }}
+
+      - name: client_role
+        description: |
+          {{ doc("deel_public_dpa_agreements__client_role") }}
+
+      - name: client_signature
+        description: |
+          {{ doc("deel_public_dpa_agreements__client_signature") }}
+
+      - name: contractor_signature
+        description: |
+          {{ doc("deel_public_dpa_agreements__contractor_signature") }}
+
+      - name: rejection_reason
+        description: |
+          {{ doc("deel_public_dpa_agreements__rejection_reason") }}
+
+      - name: version
+        description: |
+          {{ doc("deel_public_dpa_agreements__version") }}
+
+      - name: last_reminded_to_sign_at
+        description: |
+          {{ doc("deel_public_dpa_agreements__last_reminded_to_sign_at") }}
+
+      - name: client_signed_at
+        description: |
+          {{ doc("deel_public_dpa_agreements__client_signed_at") }}
+
+      - name: contractor_signed_at
+        description: |
+          {{ doc("deel_public_dpa_agreements__contractor_signed_at") }}
+
+      - name: rejected_at
+        description: |
+          {{ doc("deel_public_dpa_agreements__rejected_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_public_dpa_agreements__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_public_dpa_agreements__updated_at") }}
+
+

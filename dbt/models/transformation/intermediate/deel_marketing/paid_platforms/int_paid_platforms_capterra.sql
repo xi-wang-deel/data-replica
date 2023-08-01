@@ -16,6 +16,7 @@ final as (
         iso_country_code_2,
         null as campaign_id,
         campaign_name,
+        campaign_name as campaign_join_key,
         'capterra' as platform_source,
         'paid-company-listing' as platform_medium,
         num_clicks,

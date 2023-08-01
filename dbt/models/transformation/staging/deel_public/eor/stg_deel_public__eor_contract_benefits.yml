@@ -1,0 +1,19 @@
+version: 2
+
+models:
+  - name: stg_deel_public__eor_contract_benefits
+    description: |
+      Data Owner: Maciej Szturo, Data EOR Analytics Team
+
+      Slack Channel ID: C05C6K760TA
+
+      DEV Owner: 
+
+      Staging file containing source data from eor_contract_benefit
+
+    columns:
+      - name: eor_contract_benefit_id
+        description: "Unique key"
+        tests:
+          - unique
+          - not_null

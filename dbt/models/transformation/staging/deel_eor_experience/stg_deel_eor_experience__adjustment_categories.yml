@@ -1,0 +1,47 @@
+version: 2
+
+models:
+  - name: stg_deel_eor_experience__adjustment_categories
+    description: |
+      Data Owner: Maciej Szturo, EOR Data Team
+      Slack Channel ID: C05C6K760TA
+
+      DEV Owner: EOR
+
+      This staging file is for preparing the adjustment_categories data for downstream data modeling.
+
+    columns:
+      - name: adjustment_category_id
+        description: |
+          {{ doc("deel_eor_experience_adjustment_categories__adjustment_category_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("deel_eor_experience_adjustment_categories__organization_id") }}
+
+      - name: adjustment_category_group_id
+        description: |
+          {{ doc("deel_eor_experience_adjustment_categories__adjustment_category_group_id") }}
+
+      - name: adjustment_category_name
+        description: |
+          {{ doc("deel_eor_experience_adjustment_categories__adjustment_category_name") }}
+
+      - name: allow_recurring_submissions
+        description: |
+          {{ doc("deel_eor_experience_adjustment_categories__allow_recurring_submissions") }}
+
+      - name: is_attachment_required
+        description: |
+          {{ doc("deel_eor_experience_adjustment_categories__is_attachment_required") }}
+
+      - name: client_only
+        description: |
+          {{ doc("deel_eor_experience_adjustment_categories__client_only") }}
+
+      - name: force_name_as_description
+        description: |
+          {{ doc("deel_eor_experience_adjustment_categories__force_name_as_description") }}

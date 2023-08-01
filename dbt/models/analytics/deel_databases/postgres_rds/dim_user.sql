@@ -1,14 +1,79 @@
+-- dim_user.sql
+
 {{ config(
-    materialized = "table",
+    materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = "postgres_rds",
-    tags = ["postgres_rds_dimensions", "hourly", "transform"]
+    schema = 'postgres_rds',
+    tags = ['postgres_rds_dimensions', 'hourly', 'transform']
 ) }}
 
-with users_used_totp as (
+with ic_contracts_by_user as (
+    select
+        dp.user_id,
+        sum(case when fc.client_signed_at is not null and fc.contractor_signed_at is not null and fc.completed_at is not null then 1 else 0 end) as count_completed_ic_contracts,
+        sum(case when fc.client_signed_at is not null and fc.contractor_signed_at is not null and fc.completed_at is null then 1 else 0 end) as count_in_progress_ic_contracts
+
+    from
+        {{ ref('stg_deel_public__profile') }} as dp
+        left join {{ ref('fact_contracts') }} as fc
+            on fc.contractor_profile_id = dp.profile_id
+    where true
+        and fc.contract_id is not null
+        and dp.user_id > 0
+        and fc.contract_type in ('ongoing_time_based', 'payg_milestones', 'payg_tasks', 'pay_as_you_go_time_based')
+    group by 1
+),
+
+eor_contracts_by_user as (
+    select
+        dp.user_id,
+        sum(case when ec.deel_countersign_ea_at is not null and fc.status not in ('in_progress', 'processing_payment') then 1 else 0 end) as count_completed_eor_contracts,
+        sum(case when fc.status in ('in_progress', 'processing_payment') and fc.completed_at is null then 1 else 0 end) as count_in_progress_eor_contracts
+    from
+        {{ ref('stg_deel_public__profile') }} as dp
+        left join {{ ref('fact_eor_contracts') }} as ec
+            on ec.employee_profile_id = dp.profile_id
+        left join {{ ref('fact_contracts') }} as fc
+            on fc.contract_id = ec.contract_id
+        left join {{ ref('fact_contracts') }} as fce
+            on fce.contract_id = ec.employee_contract_id
+    where true
+        and fc.contract_id is not null
+        and dp.user_id > 0
+        and fc.contract_type = 'eor'
+    group by 1
+),
+
+all_users_with_contract_classifier as (
+    select
+        u.user_id,
+        case
+            when coalesce(ec.count_in_progress_eor_contracts, 0) > 0
+                and coalesce(ic.count_in_progress_ic_contracts, 0) > 0 then 'active_eor_active_contractor'
+            when coalesce(ec.count_in_progress_eor_contracts, 0) > 0
+                and coalesce(ic.count_in_progress_ic_contracts, 0) = 0
+                and coalesce(ic.count_completed_ic_contracts, 0) > 0 then 'active_eor_inactive_contractor'
+            when coalesce(ec.count_in_progress_eor_contracts, 0) = 0
+                and coalesce(ec.count_completed_eor_contracts, 0) > 0
+                and coalesce(ic.count_in_progress_ic_contracts, 0) > 0 then 'inactive_eor_active_contractor'
+            else 'other'
+        end as user_contract_classifier
+    from
+        {{ ref('stg_deel_public__users') }} as u
+        left join eor_contracts_by_user as ec
+            on ec.user_id = u.user_id
+        left join ic_contracts_by_user as ic
+            on ic.user_id = u.user_id
+
+),
+
+users_used_totp as ( -- this CTE is for grabbing a user that ever had totp secret as not null - need to ref historical data points in snapshot
     select distinct user_id
     from {{ ref('user_snapshot') }}
-    where totp_secret is not null
+    where
+        totp_secret is not null
+        and _fivetran_deleted = false
+
 ),
 
 used_and_then_disabled_totp as (
@@ -16,82 +81,95 @@ used_and_then_disabled_totp as (
         du.user_id,
         du.totp_secret,
         du.totp_secret is null as totp_used_and_then_disabled
-    from {{ ref('user_snapshot') }} du
-    join users_used_totp tot on tot.user_id = du.user_id -- get only the users which used totp at any point in time
-    where du.dbt_valid_to is null -- get the last record
+    from
+        {{ ref('stg_deel_public__users') }} du
+        join users_used_totp tot
+            on tot.user_id = du.user_id -- get only the users which used totp at any point in time
+
 ),
 
 users_login_data as (
-select
-    user_id,
-    lastlogindata,
-    case
-        when lastlogindata['password']::timestamp is not null then lastlogindata['password']::timestamp
-        else '1900-01-01'::timestamp
-    end as password,
-    case
-        when lastlogindata['google']::timestamp is not null then lastlogindata['google']::timestamp
-        else '1900-01-01'::timestamp
-    end as google,
-    case
-        when lastlogindata['totp']::timestamp is not null then lastlogindata['totp']::timestamp
-        else '1900-01-01'::timestamp
-    end as totp,
-    case
-        when lastlogindata['okta']::timestamp is not null then lastlogindata['okta']::timestamp
-        else '1900-01-01'::timestamp
-    end as okta,
-    greatest(password,google,totp,okta) as last_login_timestamp_preliminary,
-    case
-        when lastlogindata is null then null
-        when last_login_timestamp_preliminary = password then 'password'
-        when last_login_timestamp_preliminary = google then 'google'
-        when last_login_timestamp_preliminary = totp then 'totp'
-        when last_login_timestamp_preliminary = okta then 'okta'
-    end as last_login_method,
-    case when last_login_timestamp_preliminary = '1900-01-01 00:00:00.000000000' then null else last_login_timestamp_preliminary end as last_login_timestamp
-from {{ ref('stg_deel_public__users') }}
+    select
+        user_id,
+        lastlogindata,
+        case
+            when lastlogindata['password']::timestamp is not null then lastlogindata['password']::timestamp
+            else '1900-01-01'::timestamp
+        end as password,
+        case
+            when lastlogindata['google']::timestamp is not null then lastlogindata['google']::timestamp
+            else '1900-01-01'::timestamp
+        end as google,
+        case
+            when lastlogindata['totp']::timestamp is not null then lastlogindata['totp']::timestamp
+            else '1900-01-01'::timestamp
+        end as totp,
+        case
+            when lastlogindata['okta']::timestamp is not null then lastlogindata['okta']::timestamp
+            else '1900-01-01'::timestamp
+        end as okta,
+        greatest(password,google,totp,okta) as last_login_timestamp_preliminary,
+        case
+            when lastlogindata is null then null
+            when last_login_timestamp_preliminary = password then 'password'
+            when last_login_timestamp_preliminary = google then 'google'
+            when last_login_timestamp_preliminary = totp then 'totp'
+            when last_login_timestamp_preliminary = okta then 'okta'
+        end as last_login_method,
+        case when last_login_timestamp_preliminary = '1900-01-01 00:00:00.000000000' then null else last_login_timestamp_preliminary end as last_login_timestamp
+    from {{ ref('stg_deel_public__users') }}
+),
+
+final as (
+    select
+
+        -- IDs
+        u.user_id,
+
+        -- Strings
+        u.email,
+        u.password_digest,
+        u.salt,
+        u.firebase,
+        u.normalized_email,
+        u.source,
+        u.other_source_input,
+        u.ip,
+        u.user_agent,
+        u.finger_print,
+        u.totp_secret,
+        u.affiliate,
+        u.reason_blocked,
+        uld.last_login_method,
+        ucc.user_contract_classifier,
+
+        -- Booleans
+        u.can_fallback_to_email_otp,
+        u.is_blocked,
+        ud.totp_used_and_then_disabled,
+
+        -- Integers
+        u.totp_retry,
+        u.attempts,
+
+        -- Timestamps
+        u.created_at,
+        u.updated_at,
+        u.verified_at,
+        u.logged_out_at,
+        u.resetted_at,
+        u.password_changed_at,
+        uld.last_login_timestamp
+
+    from
+        {{ ref('stg_deel_public__users') }} as u
+        left join used_and_then_disabled_totp as ud
+            on ud.user_id = u.user_id
+        left join users_login_data as uld
+            on uld.user_id = u.user_id
+        left join all_users_with_contract_classifier as ucc
+            on ucc.user_id = u.user_id
 )
 
-select
-
-    -- IDs
-    u.user_id,
-
-    -- Strings
-    u.email,
-    u.password_digest,
-    u.salt,
-    u.firebase,
-    u.normalized_email,
-    u.source,
-    u.other_source_input,
-    u.ip,
-    u.user_agent,
-    u.finger_print,
-    u.totp_secret,
-    u.affiliate,
-    u.reason_blocked,
-    uld.last_login_method,
-
-    -- Booleans
-    u.can_fallback_to_email_otp,
-    u.is_blocked,
-    ud.totp_used_and_then_disabled,
-
-    -- Integers
-    u.totp_retry,
-    u.attempts,
-
-    -- Timestamps
-    u.created_at,
-    u.updated_at,
-    u.verified_at,
-    u.logged_out_at,
-    u.resetted_at,
-    u.password_changed_at,
-    uld.last_login_timestamp
-
-from {{ ref('stg_deel_public__users') }} u
-left join used_and_then_disabled_totp ud on ud.user_id = u.user_id
-left join users_login_data uld on uld.user_id = u.user_id
+select *
+from final

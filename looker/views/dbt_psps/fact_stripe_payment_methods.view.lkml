@@ -75,11 +75,6 @@ view: fact_stripe_payment_methods {
     sql: ${TABLE}."IS_LIVEMODE" ;;
   }
 
-  dimension: metadata {
-    type: string
-    sql: ${TABLE}."METADATA" ;;
-  }
-
   dimension: stripe_customer_id {
     group_label: "Foreign keys"
     type: string

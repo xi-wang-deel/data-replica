@@ -62,7 +62,7 @@ view: total_org_and_team_roles {
 
   measure: average_managers_per_organization {
     type: number
-    value_format: "0.00%"
+    value_format: "0.0"
     sql: ${total_profiles_with_role} / ${total_organizations} ;;
   }
 

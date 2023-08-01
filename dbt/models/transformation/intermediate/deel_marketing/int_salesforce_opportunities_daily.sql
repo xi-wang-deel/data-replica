@@ -1,0 +1,30 @@
+-- int_salesforce_accounts_daily.sql
+
+{{ config(
+    schema = 'marketing',
+    materialized = 'incremental',
+    unique_key = 'opportunity_date_id',
+    tags = ['salesforce']
+) }}
+
+with opportunities as (
+    select *
+    from {{ ref('stg_salesforce_deel__opportunities_daily') }}
+
+    {% if is_incremental() %}
+    where partition_date > (select max(partition_date) from {{ this }})
+    {% endif %}
+),
+
+final as (
+    select
+        {{ dbt_utils.surrogate_key(['id', 'partition_date']) }} as opportunity_date_id,
+        id as opportunity_id,
+        partition_date,
+        owner_id as opportunity_owner_id,
+        contact_id as opportunity_main_contact_id,
+        sdr_owner_user_c as opportunity_sdr_owner_id
+    from opportunities
+)
+
+select * from final

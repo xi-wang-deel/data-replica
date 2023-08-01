@@ -8,21 +8,30 @@
   )
 }}
 
-with final as (
+with last_update_at as (
+    select
+        profile_id,
+        requirement_id,
+        max(dbt_updated_at) as last_updated_at
+    from {{ ref('contractor_files_snapshot') }}
+    group by 1, 2
+),
+
+final as (
     select
         -- IDs
-        id as file_id,
-        profileid as profile_id,
-        requirementid as requirement_id,
+        cf.id as file_id,
+        cf.profileid as profile_id,
+        cf.requirementid as requirement_id,
 
         -- Strings
-        filename as file_name,
-        filenames as file_names,
-        status,
-        rejectionreason as rejection_reason,
-        update_notes,
-        source,
-        documenttype as document_type,
+        cf.filename as file_name,
+        cf.filenames as file_names,
+        cf.status,
+        cf.rejectionreason as rejection_reason,
+        cf.update_notes,
+        cf.source,
+        cf.documenttype as document_type,
 
         -- Numerics
 
@@ -31,13 +40,18 @@ with final as (
         -- Dates
 
         -- Timestamps
-        createdat as created_at,
-        approvedat as approved_at
+        cf.createdat as created_at,
+        cf.approvedat as approved_at,
+        l.last_updated_at
 
         -- Semi-structured data
 
-    from {{ source('deel_public', 'contractorfiles') }}
-    where _fivetran_deleted = false
+    from
+        {{ source('deel_public', 'contractorfiles') }} as cf
+        left join last_update_at as l
+            on l.profile_id = cf.profileid
+            and l.requirement_id = cf.requirementid
+    where cf._fivetran_deleted = false
 )
 
 select *

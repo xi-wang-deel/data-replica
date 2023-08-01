@@ -11,7 +11,7 @@ with conversion as (
         conversion_date,
         from_currency,
         to_currency,
-        fx_rate
+        fx_rate as fx_rate_from_forex
     from {{ ref('int_forex') }}
 ),
 
@@ -41,7 +41,8 @@ fees as (
         cf.transfer_type,
         abs(tr.amount) as amount,
         ifnull(w.rates['rates'][tr.currency], 1)::numeric(38,8) as tr_rate,
-        iff(tr.currency not like 'USD%' and tr_rate = 1, c.fx_rate, tr_rate) as fx_rate
+        c.fx_rate_from_forex,
+        iff(tr.currency not like 'USD%' and tr_rate = 1, c.fx_rate_from_forex, tr_rate) as fx_rate
     from 
         {{ date_snapshot('transactions_snapshot', 'transaction_id') }} tr
         join fee_types cf
@@ -75,6 +76,7 @@ select
     f.payload,
     cf.transaction_currency,
     f.amount,
+    f.fx_rate_from_forex,
     f.fx_rate,
     case
         when f.transfer_type like 'transferwise20201001%' and f.revenue is not null then f.revenue

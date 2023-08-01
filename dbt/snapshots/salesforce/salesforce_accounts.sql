@@ -197,7 +197,7 @@ select
     referrer_first_name_c,
     referrer_last_name_c,
     zendesk_record_id_c,
-
+    client_segment_c,
     _fivetran_synced,
     is_deleted,
     created_date,

@@ -2,9 +2,15 @@ view: fact_eor_revenues {
   sql_table_name: "DBT_REVENUE"."FACT_EOR_REVENUES"
     ;;
 
-  dimension: invoice_id {
+
+  dimension: report_id {
     type: number
     primary_key: yes
+    sql: ${TABLE}."REPORT_ID" ;;
+  }
+
+  dimension: invoice_id {
+    type: number
     sql: ${TABLE}."INVOICE_ID" ;;
   }
 
@@ -151,16 +157,16 @@ view: fact_eor_revenues {
     group_label: "Revenue - Immigration and mobility"
   }
 
-  measure: government_fees {
+  measure: expense_fees {
     type: sum
-    sql: ${TABLE}."GOVERNMENT_FEES" ;;
+    sql: ${TABLE}."EXPENSE_FEES" ;;
     value_format: "[>=1000000]0.00,,\"M\";[>=1000]0,\"K\";0"
     group_label: "Revenue - Immigration and mobility"
   }
 
-  measure: government_fees_usd {
+  measure: expense_fees_usd {
     type: sum
-    sql: ${TABLE}."GOVERNMENT_FEES_USD" ;;
+    sql: ${TABLE}."EXPENSE_FEES_USD" ;;
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
     group_label: "Revenue - Immigration and mobility"
   }

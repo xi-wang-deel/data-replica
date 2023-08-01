@@ -4,9 +4,11 @@ models:
 
   - name: stg_jira_deel__issue_board
     description: |
-      Data Owner:
+      Data Owner: Data Team
+      
+      Slack Channel ID: C0514AZSN9Z
 
-      DEV Owner:
+      DEV Owner: N/A
 
       This model is for storing the active records for the JIRA's issue_board table from Deel's instance.
       Bridge table between issue and board tables.

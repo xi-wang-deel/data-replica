@@ -6,7 +6,19 @@
 
 {%- set risky_withdrawal_methods = "('pay_pal', 'binance', 'coinbase')" -%}
 
-with country_info as (
+with advances_info as (
+    select
+        profile_id,
+        1 as score_overdue_advances
+    from
+        {{ ref('advances_snapshot') }}
+    where
+        status = 'overdue'
+    group by
+        profile_id
+),
+
+country_info as (
     select
         case
             when rating = 'Low' then -1
@@ -30,9 +42,7 @@ balances as (
     join
         raw.deel_public.profile p on p.id = t.user_id
     where
-        t.deleted_at is null
-        and p.profile_type = 'contractor'
-        and p.id >= 0
+        t.deleted_at is null and p.profile_type = 'contractor' and p.id >= 0
     group by 1,2,3
 ),
 
@@ -58,8 +68,8 @@ card_eligibility as (
     select
         profile_id,
         case
-            when status = 'approved' then 1
-            when status = 'rejected' then -1
+            when status = 'approved' then -1
+            when status = 'rejected' then 1
             else 0
         end as score_card_eligibility
     from
@@ -71,10 +81,10 @@ duplicate_profiles as (
     select
         d.profile_id,
         max(case when p.profile_type = 'client' then 1 else 0 end) as score_duplicate_client,
-        max(case when (p.profile_type = 'contractor' and p.is_eor = false) then 1 else 0 end) as score_duplicate_ic,
-        max(case when (p.profile_type = 'contractor' and p.is_eor = true) then 1 else 0 end) as score_duplicate_eor
+        max(case when p.profile_type = 'contractor' then 1 else 0 end) as score_duplicate_ic,
+        max(case when p.is_eor = true then 1 else 0 end) as score_duplicate_eor
     from
-        {{ source('machine_learning', 'fincrime_duplicate_profiles') }} d
+        {{ source('machine_learning_analytics_deel', 'fincrime_duplicate_profiles') }} d
         join {{ ref('stg_deel_public__profile') }} p on d.duplicate_id = p.profile_id
     where
         p.profile_type in ('client', 'contractor')
@@ -149,7 +159,7 @@ rfi_info as (
     group by
         tr.profile_id
     having
-        count(tr.profile_id) > 1
+        count(tr.profile_id) > 3
 ),
 
 -- Offcycles scoring
@@ -173,7 +183,7 @@ invoices_info as (
                 when 
                     i.status = 'failed'
                     and i.charge_back is not null
-                    then 1
+                    then 1.5
             else 0 
         end) as score_failed_charge_back,
         case -- assumption that it is unlikely that a contractor has 3 new contracts at once
@@ -183,16 +193,14 @@ invoices_info as (
         end as score_payment_cycles,
         max(case -- max will give a risk point and ignore reliable one if both exist
                 when
-                    i.payment_method in ('transferwise', 'mercury_wire', 'bank_transfer')
-                    then -1
-                when
                     i.payment_method in ('stripe_ach', 'stripe_sepa_debit', 'stripe_bacs_debit', 'stripe_card', 'bt_card')
                     then 1
+                else 0
         end) as score_payment_method,
         case -- if more than 2 aborted in that period
             when sum(case when 
                         i.status in ('refunded', 'failed', 'cancelled')
-                        then 1 else 0 end) > 2
+                        then 1 else 0 end) > 3
                     then 1
             else 0
         end as score_aborted_payments,
@@ -259,7 +267,7 @@ withdrawal_method_info as (
 withdrawal_info as (
     select
         withdrawer_profile_id,
-        max(case when payment_method in {{ risky_withdrawal_methods }} then 1 else 0 end) as score_withdrawal_payment_method,
+        max(case when payment_method in {{ risky_withdrawal_methods }} then 1 else 0 end) as score_risky_withdrawal_method_used,
         case when sum(case when status = 'paid' then 1 else 0 end) > 3 then -1 else 1 end as score_successful_withdrawals,
         min(created_at) as first_withdrawal
     from
@@ -347,10 +355,10 @@ screening_parsing as (
 screening_info as (
     select 
         entity_id,
-        max(case when type = 'manually' then 1 else 0 end) as score_screening_type, --highest risk for veriff
+        max(case when type = 'customVerification' then 1 else 0 end) as score_screening_type, --highest risk for veriff
         max(case when (type = 'sanctionsIO' and status = 'failed') then 1 else 0 end) as score_screening_sanctions, --highest risk for sanction if failed
         max(case when kyc_doc_expiration > dateadd(year, +3, current_date()) then 1 else 0 end) as score_kyc_doc_expiration,
-        max(case when kyc_doc_type in ('ID_CARD', 'PASSPORT') then 0 else 1 end) as score_kyc_doc_type
+        max(case when kyc_doc_type = 'OTHER' then 1 else 0 end) as score_kyc_doc_type
     from 
         screening_parsing
     group by entity_id
@@ -360,7 +368,7 @@ screening_info as (
 onboarding_info as (
     select
         profile_id,
-        case when funnel_steps_number < 3 then -1 else 0 end as score_user_verified, -- step 3 = USER_VERIFIED
+        case when funnel_steps_number >= 3 then -1 else 0 end as score_user_verified, -- step 3 = USER_VERIFIED
         case when current_step = 'ONBOARDING_COMPLETED' then -1 else 0 end as score_onboarding_completed,
         row_number() over (partition by profile_id order by funnel_steps_number desc) as row_num
     from 
@@ -376,10 +384,10 @@ profile_info as (
         profile_id,
         user_id,
         case when has_auto_approve_withdrawal = true then -1 else 0 end as score_auto_approve_withdrawal,
-        case when created_at > dateadd(month, -1, current_date()) then 1 else 0 end as score_recent,
-        case when last_login < dateadd(month, -1, current_date()) then 1 else 0 end as score_login_recent,
+        case when created_at > dateadd(month, -1, current_date()) then 1 else -1 end as score_recent,
+        case when last_login > dateadd(month, -1, current_date()) then -1 else 0 end as score_login_recent,
         case when kyc = 'approved' then -1 when kyc = 'rejected' then 1 else 0 end as score_kyc_status,
-        case when company_type != 'individual' then 1 else 0 end as score_legal_status,
+        case when company_type != 'individual' then 0.5 else 0 end as score_legal_status,
         created_at,
         tax_residence_country,
         residential_country,
@@ -436,7 +444,7 @@ scoring as (
         ifnull(c.score_contract_status, 0) as score_contract_status,
         ifnull(c.score_number_of_active_contracts, 0) as score_number_of_active_contracts,
         ifnull(p.score_successful_withdrawals, 0) as score_successful_withdrawals,
-        ifnull(p.score_withdrawal_payment_method, 0) as score_withdrawal_payment_method,
+        ifnull(p.score_risky_withdrawal_method_used, 0) as score_risky_withdrawal_method_used,
         ifnull(p.score_early_withdrawal, 0) as score_early_withdrawal,
         ifnull(p.score_tax_residence_country, 0) as score_tax_residence_country,
         ifnull(p.score_address_country, 0) as score_address_country,
@@ -462,6 +470,7 @@ scoring as (
         ifnull(d.score_duplicate_eor, 0) as score_duplicate_eor,
         ifnull(ce.score_card_eligibility, 0) as score_card_eligibility,
         ifnull(bi.score_negative_balance, 0) as score_negative_balance,
+        ifnull(ai.score_overdue_advances, 0) as score_overdue_advances,
         -- Risk Score
             (
             p.score_recent
@@ -481,7 +490,7 @@ scoring as (
             + coalesce(c.score_contract_status, 0)
             + coalesce(c.score_number_of_active_contracts, 0)
             + coalesce(p.score_successful_withdrawals, 0)
-            + coalesce(p.score_withdrawal_payment_method, 0)
+            + coalesce(p.score_risky_withdrawal_method_used, 0)
             + coalesce(p.score_early_withdrawal, 0)
             + coalesce(p.score_tax_residence_country, 0)
             + coalesce(p.score_address_country, 0)
@@ -507,6 +516,7 @@ scoring as (
             + coalesce(d.score_duplicate_eor, 0)
             + coalesce(ce.score_card_eligibility, 0)
             + coalesce(bi.score_negative_balance, 0)
+            + coalesce(ai.score_overdue_advances, 0)
             )
         as risk_score
     from
@@ -526,6 +536,7 @@ scoring as (
         left join duplicate_profiles d on p.profile_id = d.profile_id
         left join card_eligibility ce on p.profile_id = ce.profile_id
         left join balance_info bi on p.profile_id = bi.profile_id
+        left join advances_info ai on p.profile_id = ai.profile_id
 ),
 
 -- Get all scoring columns & calculate min and max (See above ECT for included columns)

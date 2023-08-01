@@ -3,7 +3,9 @@ version: 2
 models:
   - name: stg_stripe_sorted__payment_intent
     description: |
-      Owner:
+      Data Owner: Isin Pesch, Contractor Data Team
+      
+      Slack Channel ID: C05BA8N8F70
       
       Table storing sorted payment intents records from Stripe.
 

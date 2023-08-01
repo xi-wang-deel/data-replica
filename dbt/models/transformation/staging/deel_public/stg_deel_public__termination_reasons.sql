@@ -1,3 +1,5 @@
+-- stg_deel_public__termination_reasons
+
 {{
   config(
     materialized = 'view',
@@ -6,23 +8,29 @@
   )
 }}
 
-select
-    -- IDs
-    id as termination_reason_id,
+with final as (
+    select
+        -- IDs
+        id as termination_reason_id,
 
-    -- Strings
-    name as termination_reason,
-    type as termination_type,
-    frequency
+        -- Strings
+        name as termination_reason,
+        type as termination_type,
+        frequency
 
-    -- Numerics
+        -- Numerics
 
-    -- Booleans
+        -- Booleans
 
-    -- Dates
+        -- Dates
 
-    -- Timestamps
+        -- Timestamps
 
-    -- Semi-structured data
+        -- Semi-structured data
 
-from {{ active_snapshot('deel_public__termination_reasons_snapshot') }}
+    from {{ source('deel_public', 'termination_reasons') }}
+    where _fivetran_deleted = false
+)
+
+select *
+from final

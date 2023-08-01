@@ -4,8 +4,10 @@ models:
     - name: stg_paid_platforms__twitter_ads_line_item_history
 
       description:  |
-        Data Owner: Petter Premberg
+        Data Owner: Petter Premberg, Revenue & Growth
 
+        Slack Channel ID: C05B2CB4THD
+        
         Mapping table from line item ID to line item name, used for Twitter reporting. Source: Fivetran
 
       columns:

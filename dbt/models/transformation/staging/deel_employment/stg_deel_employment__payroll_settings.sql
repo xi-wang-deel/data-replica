@@ -1,3 +1,5 @@
+-- stg_deel_employment__payroll_settings.sql
+
 {{
   config(
     materialized = 'view',
@@ -6,31 +8,35 @@
   )
 }}
 
-select
-    -- IDs
-    id as payroll_settings_id,
-    icp_id,
-    payroll_legal_entity_id,
+with final as (
+    select
+        -- IDs
+        id as payroll_settings_id,
+        icp_id,
+        payroll_legal_entity_id,
 
-    -- Strings
-    experience_type,
-    cycle_type,
+        -- Strings
+        experience_type,
+        cycle_type,
 
-    -- Numerics
+        -- Numerics
 
-    -- Booleans
-    embedded_payroll_enabled as has_embedded_payroll_enabled,
-    is_active as is_payroll_entity_setting_active,
+        -- Booleans
+        embedded_payroll_enabled as has_embedded_payroll_enabled,
+        is_active as is_payroll_entity_setting_active,
 
-    -- Dates
+        -- Dates
 
-    -- Timestamps
-    created_at,
-    updated_at,
-    dbt_valid_from,
-    dbt_valid_to,
-    _fivetran_synced
+        -- Timestamps
+        created_at,
+        updated_at,
+        _fivetran_synced
 
-    -- Semi-structured data
+        -- Semi-structured data
 
-from {{ active_snapshot('deel_employment__payroll_settings_snapshot') }}
+    from {{ source('deel_employment', 'payroll_settings') }}
+    where _fivetran_deleted = false
+)
+
+select *
+from final

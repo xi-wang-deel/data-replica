@@ -15,8 +15,10 @@ include: "../views/dbt_sales/*.view.lkml"
 include: "../views/dbt_treasury/*.view.lkml"
 include: "../views/dbt_treasury/*/*.view.lkml"
 include: "../views/dbt_admin/*.view.lkml"
-include: "../views/dbt_deel_public/*.view.lkml"
 include: "../views/dbt_deel_extra/*.view.lkml"
+include: "../views/dbt_deel_shield/*.view.lkml"
+include: "../views/dbt_contracts/*.view.lkml"
+include: "../views/dbt_deel_framework/*.view.lkml"
 #include: "../views/dbt_zendesk/*.view.lkml"
 
 ################
@@ -232,7 +234,7 @@ explore: fact_contracts {
     relationship: many_to_one
   }
   join: shield_approvals {
-    from: fact_shield_approvals
+    from: shield_approvals
     type: left_outer
     relationship: one_to_one
     sql_on: ${fact_contracts.contract_id} = ${shield_approvals.contract_id} ;;
@@ -769,6 +771,14 @@ explore: fact_edd2_screenings {
      type: left_outer
      sql_on: ${transactions.reconciliation_id} = ${reconciliations.reconciliation_id};;
    }
+
+  join: dim_profile {
+    from: dim_profile
+    view_label: "Profile"
+    relationship: one_to_many
+    type: left_outer
+    sql_on: ${fact_transactions.profile_id} = ${dim_profile.profile_id};;
+  }
  }
 
 explore: payment_methods {
@@ -823,13 +833,18 @@ explore: fact_late_payments_last_3_months {}
 explore: fact_pro_rata_payments {}
 
 explore: fact_hofy_equipments {
+  case_sensitive: no
+  label: "Hofy Equipment"
+  view_label: "Hofy Equipment"
   join: fact_contracts {
+    view_label: "Contracts"
     type: inner
     relationship: many_to_one
     sql_on: ${fact_hofy_equipments.contract_id}=${fact_contracts.contract_id} ;;
   }
 
   join: dim_team {
+    view_label: "Teams"
     type: inner
     relationship: many_to_one
     sql_on: ${fact_contracts.team_id} = ${dim_team.team_id} ;;
@@ -840,6 +855,13 @@ explore: fact_hofy_equipments {
     type:  inner
     relationship: many_to_one
     sql_on:  ${dim_team.organization_id}=${organizations.id};;
+  }
+
+  join: deel_service_reports {
+    view_label: "Service Reports"
+    type:  inner
+    relationship: one_to_many
+    sql_on:  ${deel_service_reports.hofy_equipment_id}=${fact_hofy_equipments.hofy_equipment_id};;
   }
 }
 
@@ -869,14 +891,19 @@ explore: wework_activity {
   }
 }
 
-explore: hofy_activity {
-  label: "Hofy Activity"
-  view_label: "Hofy Activity"
+explore: equipment_activity {
+  label: "Equipment Activity"
+  view_label: "Equipment Activity"
+}
+
+explore: dpa_activity {
+  label: "DPA Activity"
+  view_label: "DPA Activity"
   join: fact_contracts {
     view_label: "Contracts"
     type:  left_outer
     relationship: many_to_one
-    sql_on: ${hofy_activity.contract_id} = ${fact_contracts.contract_id} ;;
+    sql_on: ${dpa_activity.contract_id} = ${fact_contracts.contract_id} ;;
   }
 }
 
@@ -900,6 +927,28 @@ explore: fact_ndas {
     type: left_outer
     relationship: many_to_one
     sql_on:  ${dim_team.organization_id} = ${dim_organization.id};;
+  }
+}
+
+explore: nda_activity {
+  label: "NDA Activity"
+  view_label: "NDA Activity"
+  join: fact_contracts {
+    view_label: "Contracts"
+    type:  left_outer
+    relationship: many_to_one
+    sql_on: ${nda_activity.contract_id} = ${fact_contracts.contract_id} ;;
+  }
+}
+
+explore: contractor_file_requirements_and_uploads {
+  label: "Doc Requests"
+  view_label: "Worker Document Requirements"
+  join: dim_organization {
+    view_label: "Organizations"
+    type:  left_outer
+    relationship: many_to_one
+    sql_on: ${contractor_file_requirements_and_uploads.organization_id} = ${dim_organization.organization_id} ;;
   }
 }
 
@@ -1049,6 +1098,12 @@ explore: organization {
     sql_on: ${organization.id} = ${dim_organization_profiles.organization_id} ;;
   }
 
+  join: dim_team_profiles {
+    from: dim_team_profiles
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${organization.id} = ${dim_team_profiles.organization_id} ;;
+  }
 }
 
 
@@ -1067,6 +1122,13 @@ explore: deel_service_reports {
     sql_on: ${deel_service_reports.servicereports_id} = ${fact_hourly_report.service_report_id} ;;
   }
 
+  join: fact_payment_cycle {
+    view_label: "Payment Cycle"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_hourly_report.payment_cycle_id} = ${fact_payment_cycle.payment_cycle_id} ;;
+  }
+
   join: fact_contracts {
     view_label: "Contracts"
     type: left_outer
@@ -1082,6 +1144,17 @@ explore: deel_service_reports {
   }
 }
 
+explore: deel_abandoned_contracts {
+  label: "Abandoned Contracts"
+  view_label: "Abandoned Contracts"
+
+  join: fact_contracts {
+    view_label: "Contracts Info"
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${deel_abandoned_contracts.contract_id} = ${fact_contracts.contract_id} ;;
+  }
+}
 
 explore: share_authorizations {}
 
@@ -1103,6 +1176,8 @@ explore: dim_user {
     sql_on: ${fact_trusted_devices.user_id} = ${dim_user.user_id} ;;
   }
 }
+
+explore: variable_compensation_activity {}
 
 explore: client_balance_transactions {
   join: withdrawals {
@@ -1134,6 +1209,30 @@ explore: client_balance_transactions {
   }
 }
 
+explore: document_templates {
+  view_label: "Doc Templates"
+  join: dim_organization {
+    view_label: "Organizations"
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${document_templates.organization_id} = ${dim_organization.organization_id} ;;
+  }
+}
+
+explore: auto_billing_configurations {
+  description: "Organization can have several configurations per include_contract_types and include_legal_entities. Measures from dim_organization will be duplicated for organizations with multiple configurations."
+  join: organization {
+    from: dim_organization
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${auto_billing_configurations.organization_id} = ${organization.id} ;;
+  }
+}
+
+explore: dim_healthcare_ben_out {
+  label: "ThankBen Export"
+}
+
 # VALUE FORMATS
 
 named_value_format: currency_value_format {
@@ -1142,4 +1241,12 @@ named_value_format: currency_value_format {
 
 named_value_format: negative_currency_value_format {
   value_format: "[<=1000000]$0.00,,\"M\";[<=1000]$0,\"K\";$0"
+}
+
+named_value_format: million_thousand_value_format {
+  value_format: "[>=1000000]0.00,,\"M\";[>=1000]0,\"K\";0"
+}
+
+named_value_format: negative_million_thousand_value_format {
+  value_format: "[<=1000000]0.00,,\"M\";[<=1000]0,\"K\";0"
 }

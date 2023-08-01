@@ -1,3 +1,5 @@
+-- eor_adjustment_requests.sql
+
 {{
   config(
     materialized = 'table',
@@ -8,52 +10,84 @@
   )
 }}
 
+with forex as (
+
+  select
+
+    conversion_date,
+    from_currency,
+    to_currency,
+    fx_rate
+
+  from {{ ref('int_forex') }}
+
+),
+
+  eor_contract as (
+
+  select 
+
+    eor_contract_id,
+    currency
+
+  from {{ ref('base_eor_contracts') }}
+)
+
 select
     -- IDs
-    adjustment_request_id,
-    eor_contract_id,
-    hourly_report_id,
-    adjuster_profile_id,
-    reviewer_profile_id,
-    payroll_verification_detail_id,
-    expensify_id,
-    s3_file_id,
-    payroll_report_column_id,
-    payroll_event_id,
-    recurring_adjustment_request_id,
-    fixed_adjustment_id,
-    adjustment_category_id,
+    ieor.adjustment_request_id,
+    ieor.eor_contract_id,
+    ieor.hourly_report_id,
+    ieor.adjuster_profile_id,
+    ieor.reviewer_profile_id,
+    ieor.payroll_verification_detail_id,
+    ieor.expensify_id,
+    ieor.s3_file_id,
+    ieor.payroll_report_column_id,
+    ieor.payroll_event_id,
+    ieor.recurring_adjustment_request_id,
+    ieor.fixed_adjustment_id,
+    ieor.adjustment_category_id,
+    ieor.one_off_payment_id,
 
     -- Strings
-    original_currency,
-    original_value,
-    description,
-    adjuster_type,
-    status,
-    payroll_event_reference,
-    title,
-    payroll_verification_status,
-    decline_reason,
-    adjustment_category_name,
-    adjustment_category_group_name,
-    payroll_report_column_system_name,
-    escalation_reason,
-    escalation_description,
-    verified_by,
+    eorc.currency as contract_currency,
+    ieor.original_currency,
+    ieor.original_value,
+    ieor.description,
+    ieor.adjuster_type,
+    ieor.status,
+    ieor.payroll_event_reference,
+    ieor.title,
+    ieor.payroll_verification_status,
+    ieor.decline_reason,
+    ieor.adjustment_category_name,
+    ieor.adjustment_category_group_name,
+    ieor.payroll_report_column_system_name,
+    ieor.escalation_reason,
+    ieor.escalation_description,
+    ieor.verified_by,
 
     -- Numerics
-    amount,
+    ieor.amount,
+    ieor.amount / forex.fx_rate as amount_usd,
+
 
     -- Booleans
-    is_recurring,
+    ieor.is_recurring,
+    ieor.is_payout_package_completed,
+
     -- Dates
 
     -- Timestamps
-    reviewed_at,
-    created_at,
-    updated_at,
-    verified_at
+    ieor.reviewed_at,
+    ieor.created_at,
+    ieor.updated_at,
+    ieor.verified_at
 
     -- Semi-structured data
 
-from {{ ref('int_eor_adjustment_requests') }}
+from {{ ref('int_eor_adjustment_requests') }} ieor
+left join eor_contract as eorc on eorc.eor_contract_id = ieor.eor_contract_id
+left join forex on forex.to_currency = eorc.currency
+  and forex.conversion_date = date(ieor.created_at)

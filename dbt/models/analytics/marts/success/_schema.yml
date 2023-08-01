@@ -56,9 +56,17 @@ models:
         description: |
           {{ doc("fact_churn_and_retention__is_org_hofy") }}
 
+      - name: is_org_provided
+        description: |
+          {{ doc("fact_churn_and_retention__is_org_provided") }}
+
       - name: is_org_nda
         description: |
           {{ doc("fact_churn_and_retention__is_org_nda") }}
+
+      - name: is_org_dpa
+        description: |
+          {{ doc("fact_churn_and_retention__is_org_dpa") }}
 
       - name: is_org_shield
         description: |
@@ -74,7 +82,7 @@ models:
 
       - name: was_migrated_to_gp
         description: | 
-          {{ doc("deel_public_eor_eor_contracts__was_migrated_to_gp") }}
+          {{ doc("deel_public_eor_contracts__was_migrated_to_gp") }}
 
       - name: is_discount_end
         description: |
@@ -260,7 +268,7 @@ models:
     columns:
       - name: cs_leaderboard_id
         description: |
-          {{ doc("int_cs_leaderboard__cs_leaderboard_id") }}
+          {{ doc("cs_leaderboard__cs_leaderboard_id") }}
         tests:
           - unique
           - not_null
@@ -335,7 +343,7 @@ models:
 
       - name: leaderboard_type
         description: |
-          {{ doc("int_cs_leaderboard__leaderboard_type") }}
+          {{ doc("cs_leaderboard__leaderboard_type") }}
 
       - name: number_of_eors
         description: |
@@ -367,7 +375,7 @@ models:
 
       - name: is_current_assignment
         description: |
-          {{ doc("int_cs_leaderboard__is_current_assignment") }}
+          {{ doc("cs_leaderboard__is_current_assignment") }}
 
       - name: is_onboarding_abandoned
         description: |
@@ -420,6 +428,81 @@ models:
       - name: tags
         description: |
           {{ doc("stg_vitally_deel_notes__tags") }}
+          
+          
+
+  - name: vitally_accounts_api
+    description: |
+      Data Owner: Trevor Pahigian, Revenue & Growth
+      
+      Slack Channel ID: C05B2CB4THD
+      
+      DEV Owner: N/A
+      
+      TBD
+
+    columns:
+      - name: account_id
+        description: ''
+        tests:
+          - unique
+          - not_null
+
+
+  - name: vitally_tasks_api
+    description: |
+      Data Owner: Trevor Pahigian, Revenue & Growth
+      
+      Slack Channel ID: C05B2CB4THD
+      
+      DEV Owner: N/A
+      
+      TBD
+
+    columns:
+      - name: task_id
+        description: ''
+        tests:
+          - unique
+          - not_null
+
+  - name: vitally_notes_api
+    description: |
+      Data Owner: Trevor Pahigian, Revenue & Growth
+      
+      Slack Channel ID: C05B2CB4THD
+      
+      DEV Owner: N/A
+      
+      TBD
+
+    columns:
+      - name: note_id
+        description: ''
+        tests:
+          - unique
+          - not_null
+
+
+  - name: vitally_projects_api
+    description: |
+      Data Owner: Trevor Pahigian, Revenue & Growth
+      
+      Slack Channel ID: C05B2CB4THD
+      
+      DEV Owner: N/A
+      
+      TBD
+
+    columns:
+      - name: project_id
+        description: ''
+        tests:
+          - unique
+          - not_null
+      - name: proj_id
+        description: ''
+
 
 
 #------------------------------

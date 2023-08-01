@@ -4,7 +4,9 @@ models:
 
     - name: stg_salesforce_deel__leads
       description: |
-        Data Owner: Petter Premberg
+        Data Owner: Petter Premberg, Revenue & Growth
+        
+        Slack Channel ID: C05B2CB4THD
         
         Leads from Salesforce
   

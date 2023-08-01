@@ -1,37 +1,36 @@
+-- stg_api_zendesk_support_deel__ticket_audit.sql
+
 {{ config(
-    materialized = "view",
-    schema = "zendesk_support",
-    tags = ["zendesk_support"],
-    unique_key = "audit_key",
+    materialized = 'view',
+    schema = 'zendesk_support',
+    tags = ['zendesk_support'],
+    unique_key = 'audit_key',
 ) }}
 
-select
+with final as (
+    select
+        -- IDs
+        audit_id,
+        ticket_id,
+        audit_key,
+        author_id,
 
-    -- IDs
-    audit_id,
-    ticket_id,
-    audit_key,
-    author_id,
+        -- Strings
+        channel,
 
-    -- Strings
-    channel,
+        -- Numerics
 
-    -- Numerics
+        -- Booleans
 
+        -- Dates
 
-    -- Booleans
+        -- Timestamps
+        created_at
 
+        -- Semi-structured data
 
-    -- Dates
+    from {{ ref('zd_ticket_audit') }}
+)
 
-
-    -- Timestamps
-    created_at
-
-    -- Semi-structured data
-
-
-from
-    {{ ref('zd_ticket_audit') }}
-
-
+select *
+from final

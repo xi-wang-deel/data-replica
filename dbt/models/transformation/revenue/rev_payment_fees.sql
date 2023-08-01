@@ -10,7 +10,7 @@ with conversion as (
         conversion_date,
         from_currency,
         to_currency,
-        fx_rate
+        fx_rate as fx_rate_from_forex
     from {{ ref('int_forex') }}
 )
 
@@ -27,7 +27,8 @@ select
     inv.payment_currency as currency,
     abs(inv.fee) as amount,
     ifnull(inv.currency_rates['rates'][tr.currency], 1)::numeric(38, 8) as inv_rate,
-    iff(tr.currency not like 'USD%' and inv_rate = 1, c.fx_rate, inv_rate) as fx_rate,
+    c.fx_rate_from_forex,
+    iff(tr.currency not like 'USD%' and inv_rate = 1, c.fx_rate_from_forex, inv_rate) as fx_rate,
     abs(inv.fee) / fx_rate as amount_usd
 from 
     {{ date_snapshot('transactions_snapshot', 'transaction_id') }} tr

@@ -79,7 +79,6 @@ ticket_created_time as (
         qualify row_number() over(partition by t.ticket_id order by t.updated asc) = 1
 ),
 
-
 reopening_status as (
 select
         t.ticket_id,
@@ -105,8 +104,8 @@ select
         case
             when t.value = 'open' and previous_status in ('solved') and (ur.role = 'end-user' or t.user_id = -1) then 'end_user'
             when t.value = 'open' and previous_status in ('hold') and (ur.role = 'end-user' or t.user_id = -1) and tth.tag is null and tsh.tag is null then 'end_user'
-            when t.value = 'open' and previous_status in ('solved') and ur.role in ('agent', 'admin') and t.user_id not in ('384010408438', '384005931138') then 'agent'
-            when t.value = 'open' and previous_status in ('hold', 'solved') and t.user_id in ('384010408438', '384005931138') then 'jira'
+            when t.value = 'open' and previous_status in ('solved') and ur.role in ('agent', 'admin') and t.user_id not in ('384010408438', '384005931138', '4957301690897', '9663047298449') then 'agent'
+            when t.value = 'open' and previous_status in ('hold', 'solved') and t.user_id in ('384010408438', '384005931138', '4957301690897', '9663047298449') then 'jira'
             when t.value = 'open' and previous_status in ('hold') and t.user_id = -1 and tth.tag = 'long_hold_exit' then 'long_on_hold'
             when t.value = 'open' and previous_status in ('hold') and t.user_id = -1 and tsh.tag = 'short_hold_exit' then 'short_on_hold'
         end as reopened_by,
@@ -244,15 +243,18 @@ select
     ur.role as user_role,
     al.support_team_lead,
     g.name as group_name,
+    g.group_category as group_category,
     case when g.name is not null then t.updated end as group_updated_at,
     last_value(group_name ignore nulls) over (partition by t.ticket_id order by t.updated, group_name rows between unbounded preceding and current row) as group_assigned,
+    last_value(group_category ignore nulls) over (partition by t.ticket_id order by t.updated, group_category rows between unbounded preceding and current row) as group_assigned_category,
     iff(sp.support_user_id is not null and t.user_id not in ('387334646758', '384010408438'), 'Yes', null) as is_support_l1_group,
     iff(sp2.support_user_id is not null, 'Yes', null) as is_agent_support_l1_group,
     --iff(ca.new_status = 'reopened' and ca.reopened_by = 'end_user' and uc.user_comment_time is null, null, ca.new_status) as new_status,
     case
-        when ca.new_status = 'reopened' and ca.reopened_by = 'end_user' and uc.user_comment_time is null
-            or group_assigned not in ('Support L1', 'Support L2', 'Russel Support Team', 'Alicja Support Team', 'Alyne Support Team', 'Rich Support Team', 'Cleiver Support Team', 'Watchmen', 'Norah', 'Layla', 'Reviews', 'Platform - Priority', 'Platform', 'Isaac', 'Phone Support') then null
-            --or ur2.pod_affiliation is null then null
+        when ca.new_status = 'reopened'
+            and ca.reopened_by = 'end_user'
+            and uc.user_comment_time is null
+            or group_assigned_category not in ('L1 Support', 'L2 Support') then null
         else ca.new_status
     end as new_status,
     ca.previous_status,

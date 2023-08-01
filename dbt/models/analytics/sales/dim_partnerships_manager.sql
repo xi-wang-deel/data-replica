@@ -48,7 +48,7 @@ users as (
 
 ref_code_partnership_manager as (
     select
-        asa.partner_ref_code,
+        lower(asa.partner_ref_code) as partner_ref_code,
         max(u.partner_manager) as ref_code_partnership_manager,
         max(asa.partner_priority) as ref_code_partner_priority
     from
@@ -62,7 +62,7 @@ ref_code_partnership_manager as (
     select distinct
         asa.account_id,
         asa.account_name,
-        asa.partner_ref_code,
+        lower(asa.partner_ref_code) as partner_ref_code,
         asa.partner_channel,
         asa.partner_type,
         asa.account_type,
@@ -84,5 +84,5 @@ ref_code_partnership_manager as (
         left join account_team as at
             on at.account_id = asa.account_id
         left join ref_code_partnership_manager as rcpm
-            on asa.partner_ref_code = rcpm.partner_ref_code
+            on lower(asa.partner_ref_code) = rcpm.partner_ref_code
     qualify row_number() over (partition by asa.account_id order by asa.created_date desc) = 1

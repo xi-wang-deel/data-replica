@@ -111,6 +111,15 @@ base_revenues as (
     order by 1, 2
 ),
 
+one_off_setup_fees as (
+    select distinct i.invoice_id
+    from {{ ref('base_invoices') }} as i
+    join {{ ref('fact_hourly_report') }} as hr
+        on i.invoice_id = hr.invoice_id
+        and hr.type = 'setup_fee'
+        and hr.description = 'Contract duration shorter than 6 months'
+),
+
 -- first taking all invoices to mark contracts as new or existing
 base_contract_invoices as (
     select
@@ -134,8 +143,10 @@ base_contract_invoices as (
         on i.contract_id = c.contract_id
     left join {{ active_snapshot('teams_snapshot') }} as t
         on t.team_id = coalesce(i.team_id, c.team_id)
-    left join {{ ref('broken_invoices_feb23_dr7510') }} binv
+    left join {{ ref('broken_invoices_feb23_dr7510') }} as binv
             on binv.invoice_id = i.invoice_id
+    left join one_off_setup_fees as oosf
+            on oosf.invoice_id = i.invoice_id
     where
         iff(c.contract_type = 'eor' or t.name like '%Deel Shield%' or t.is_deel_shield = true,
             i.status in ('pending', 'preprocessing', 'processing', 'paid', 'open'),
@@ -144,6 +155,7 @@ base_contract_invoices as (
             or (binv.invoice_id is not null and i.status in ('pending', 'processing', 'paid')))) -- contractors revenue we recognise once invoice goes into processing state, so we have to be consistent here too
         and i.type not in ('EOR_DEPOSIT', 'SHIELD_DEPOSIT', 'REFUND_STATEMENT', 'CREDIT_NOTE')
         and combined_paid_at is not null
+        and oosf.invoice_id is null --exclude setup fees for old contracts
 ),
 
 -- payable contracts based on invoice

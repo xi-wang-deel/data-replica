@@ -4,8 +4,10 @@ models:
 
   - name: stg_api_zendesk_support_deel__ticket_audit
     description: |
-      Data Owner: Javier Gamboa
-
+      Data Owner: Javier Gamboa, CX Data
+      
+      Slack Channel ID: C0514AZSN9Z
+      
       OPS Owner: Lolu Olaoye (jesuloluwa@deel.com)
 
       user to retrieve the chats datapoint that are missing from Fivetran Connector.

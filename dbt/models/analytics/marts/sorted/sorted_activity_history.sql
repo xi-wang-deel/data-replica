@@ -1,3 +1,4 @@
+-- sorted_activity_history.sql
 {{
   config(
     materialized = 'table',
@@ -32,7 +33,7 @@ final as (
         sh.*
 
     from date_base as db
-    left join {{ ref('int_stripe_sorted_subscription_history') }} as sh
+    left join {{ ref('stg_stripe_sorted__subscription_history') }} as sh
 
         -- counting as active if the dim_date falls within the span when the subscription was active
         on db.date between date(sh.created_at) and coalesce(date(sh.canceled_at), current_date())

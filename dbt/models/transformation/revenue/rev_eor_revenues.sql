@@ -4,18 +4,39 @@
     tags = ['hourly', 'revenue']
 ) }}
 
+-- Mobility Hourly Report Types
+{% set immigration_fee_types = ('mobility_immigration_work_permit',
+    'mobility_immigration_fast_track', 'mobility_immigration_employer_transfer', 'mobility_immigration_renewal_extension',
+    'mobility_immigration_nomad_visa', 'mobility_immigration_dependant', 'mobility_immigration_dependant_renewal',
+    'mobility_immigration_package', 'mobility_immigration_visa_cancellation', 'mobility_business_visa_travel_letter',
+    'mobility_business_visa_document_preparation', 'mobility_business_visa_issuance', 'mobility_immigration_consultation')
+    %}
+
+{% set documentation_fee_types = ('mobility_document_preparation', 'mobility_document_management',
+    'mobility_notification_general', 'mobility_notification_change_of_employer', 'mobility_notification_prefecture_notification',
+    'mobility_document_issuance', 'mobility_document_collection', 'mobility_document_a1_certificate')
+    %}
+
+/* {% set standalone_fee_type = ('mobility_standalone_general')
+    %} */
+
+{% set expense_fee_types = ('mobility_expense_government_fees', 'mobility_expense_mail_transportation',
+    'mobility_expense_printing', 'mobility_expense_translation', 'mobility_expense_other')
+    %}
+
 -- 9
 with conversion as (
     select
         conversion_date,
         from_currency,
         to_currency,
-        fx_rate
+        fx_rate as fx_rate_from_forex
     from {{ ref('int_forex') }}
 ),
 
 eor_invoices as (
-  select 
+  select
+    hr.hourly_report_id as report_id,
     inv.invoice_id,
     inv.invoice_oid,
     inv.contract_id,
@@ -53,10 +74,22 @@ eor_invoices as (
     sum(iff(hr.type = 'management_fee', hr.total, 0))
        + sum(iff(hr.type in ('other', 'additional_fee') and lower(hr.description) in ('extra management fee for local payment', 'management fee'), hr.total, 0)) as management_fee, -- DR-2140, DR-4426 off cycle revenues generating data in a dedicated revenue column
     sum(ifnull(hr.deel_commission, 0)) as adjustments,
-    sum(iff(hr.type not in ('expense', 'bonus', 'allowance') and lower(hr.description) like any ('%immigration%processing%fee%', '%immigration%business%letter%'), hr.total, 0)) + sum(iff(hr.type = 'mobility_immigration_processing_fee' and lower(hr.description) like any ('%applicant%cost%', '%dependent%cost%'), hr.total, 0)) as immigration_fees,
-    sum(iff(hr.type not in ('expense', 'bonus', 'allowance') and lower(hr.description) like any ('%government%statutory%legal%', '%government%fee%'), hr.total, 0)) as government_fees,
-    sum(iff(hr.type not in ('expense', 'bonus', 'allowance') and lower(hr.description) like any ('%documentation%fee%'), hr.total, 0)) as documentation_fee,
-    sum(iff(hr.type = 'local_collection_fee', hr.total, 0)) as local_collection_fee
+    sum(iff(hr.type not in ('expense', 'bonus', 'allowance') and lower(hr.description) like any ('%immigration%processing%fee%', '%immigration%business%letter%'), hr.total, 0)) +
+        sum(iff(hr.type = 'mobility_immigration_processing_fee' and lower(hr.description) like any ('%applicant%cost%', '%dependent%cost%'), hr.total, 0)) +
+        sum(iff(hr.type in {{ immigration_fee_types }}, hr.total, 0)) as immigration_fees,
+    sum(iff(hr.type not in ('expense', 'bonus', 'allowance') and lower(hr.description) like any ('%government%statutory%legal%', '%government%fee%'), hr.total, 0)) +
+        sum(iff(hr.type in {{ expense_fee_types }}, hr.total, 0)) as expense_fees,
+    sum(iff(hr.type not in ('expense', 'bonus', 'allowance') and lower(hr.description) like any ('%documentation%fee%'), hr.total, 0)) +
+        sum(iff(hr.type in {{ documentation_fee_types }}, hr.total, 0)) as documentation_fees,
+    -- sum(iff(hr.type = {{ standalone_fee_type }}, hr.total, 0)) as standalone_fees,
+    sum(iff(hr.type = 'local_collection_fee', hr.total, 0)) as local_collection_fee,
+    sum(iff(hr.type = 'off_boarding_fee', hr.total, 0)) as off_boarding_fee,
+    sum(iff(hr.type = 'anytime_payroll_fee', hr.total, 0)) as anytime_payroll_fee,
+    sum(case
+            when hr.type = 'setup_fee'
+                and date_trunc('month', invoice_issued_at) >= '2023-07-01' then hr.total --request from business to use this revenue stream automated starting July23 and June using manual revenue stream
+        else 0 end) as setup_fee,
+    sum(iff(hr.type = 'wet_ink_fee', hr.total, 0)) as wet_ink_fee
 
   from
     {{ date_snapshot('invoices_snapshot', 'invoice_id') }} inv
@@ -77,12 +110,13 @@ eor_invoices as (
     where
         inv.status in ('pending', 'preprocessing', 'processing', 'paid', 'open')
         and inv.type not in ('EOR_DEPOSIT', 'CREDIT_NOTE')
-    group by
-        1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28
+
+    {{ dbt_utils.group_by(29) }}
 ),
 
 eor_conversion as (
     select
+        e.report_id,
         e.transaction_id,
         e.invoice_id,
         e.invoice_oid,
@@ -102,7 +136,9 @@ eor_conversion as (
         e.employee_email,
         e.eor_email,
         e.eor_name,
-        coalesce(e.fx_rate_from_invoice, fxt.fx_rate) as fx_rate,
+        e.fx_rate_from_invoice,
+        fxt.fx_rate_from_forex,
+        coalesce(e.fx_rate_from_invoice, fxt.fx_rate_from_forex) as fx_rate,
         e.has_management_line_item,
         e.has_local_collection_line_item,
         e.management_fee,
@@ -113,12 +149,22 @@ eor_conversion as (
         case when e.management_fee > 0 then e.mobility_management_fee_usd else 0 end as mobility_management_fee_usd,
         coalesce(e.immigration_fees, 0) as imm_fees,
         coalesce(e.immigration_fees / fx_rate, 0) as imm_fees_usd,
-        coalesce(e.government_fees, 0) as government_fees,
-        coalesce(e.government_fees / fx_rate, 0) as government_fees_usd,
-        coalesce(e.documentation_fee, 0) as documentation_fee,
-        coalesce(e.documentation_fee / fx_rate, 0) as documentation_fee_usd,
+        coalesce(e.expense_fees, 0) as expense_fees,
+        coalesce(e.expense_fees / fx_rate, 0) as expense_fees_usd,
+        coalesce(e.documentation_fees, 0) as documentation_fee,
+        coalesce(e.documentation_fees / fx_rate, 0) as documentation_fee_usd,
+        -- coalesce(e.standalone_fees, 0) as standalone_fees,
+        -- coalesce(e.standalone_fees / fx_rate, 0) as standalone_fees_usd,
         coalesce(e.local_collection_fee, 0) as local_collection_fee,
         coalesce(e.local_collection_fee / fx_rate, 0) as local_collection_fee_usd,
+        coalesce(e.off_boarding_fee, 0) as off_boarding_fee,
+        coalesce(e.off_boarding_fee / fx_rate, 0) as off_boarding_fee_usd,
+        coalesce(e.anytime_payroll_fee, 0) as anytime_payroll_fee,
+        coalesce(e.anytime_payroll_fee / fx_rate, 0) as anytime_payroll_fee_usd,
+        coalesce(e.setup_fee, 0) as setup_fee,
+        coalesce(e.setup_fee / fx_rate, 0) as setup_fee_usd,
+        coalesce(e.wet_ink_fee, 0) as wet_ink_fee,
+        coalesce(e.wet_ink_fee / fx_rate, 0) as wet_ink_fee_usd,
         e.original_eor_management_commission,
         e.has_work_visa,
         e.mgmt_fee_from_eor_sow,
@@ -152,6 +198,7 @@ eor_conversion as (
 )
 
 select
+    report_id,
     transaction_id,
     invoice_id,
     invoice_oid,
@@ -171,6 +218,8 @@ select
     employee_email,
     eor_email,
     eor_name,
+    fx_rate_from_invoice,
+    fx_rate_from_forex,
     fx_rate,
     has_management_line_item,
     has_local_collection_line_item,
@@ -191,16 +240,37 @@ select
     imm_fees_usd + mobility_management_fee_usd as immigration_fees_usd,
     imm_fees as immigration_fees_split,
     imm_fees_usd as immigration_fees_usd_split,
-    government_fees,
-    government_fees_usd,
+    expense_fees,
+    expense_fees_usd,
     documentation_fee,
     documentation_fee_usd,
+    -- standalone_fees,
+    -- standalone_fees_usd,
+    -- revenue stream id 56
     local_collection_fee,
     local_collection_fee_usd,
 
-    immigration_fees + government_fees + documentation_fee as mobility_revenue,
-    immigration_fees_usd + government_fees_usd + documentation_fee_usd as mobility_revenue_usd,
+    -- revenue stream id 38
+    immigration_fees + expense_fees + documentation_fee as mobility_revenue,
+    immigration_fees_usd + expense_fees_usd + documentation_fee_usd as mobility_revenue_usd,
 
+    -- revenue stream id 57
+    off_boarding_fee,
+    off_boarding_fee_usd,
+
+    -- revenue stream id 58
+    anytime_payroll_fee,
+    anytime_payroll_fee_usd,
+
+    -- revenue stream id 59
+    setup_fee,
+    setup_fee_usd,
+
+    -- revenue stream id 60
+    wet_ink_fee,
+    wet_ink_fee_usd,
+
+    -- revenue stream id 9
     management_fee * eor_management_commission + adjustments -
         iff(has_work_visa and mgmt_fee_from_eor_sow = 899 and management_fee_usd > 300, 300 * fx_rate, 0) as amount,
     management_fee_usd * eor_management_commission + adjustments_usd -

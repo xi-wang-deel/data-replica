@@ -1,0 +1,40 @@
+version: 2
+
+models:
+  - name: stg_deel_public__worker_document_views
+    description: |
+      Data Owner: Isin Pesch, Contractor Data Team
+      
+      Slack Channel ID: C05BA8N8F70      
+
+      DEV Owner: Egor Yatsuk
+
+      This model is for staging the records from the deel_public.worker_document_views source which stores the views of documents by the worker.
+
+    columns:
+      - name: worker_document_views_id
+        description: |
+          {{ doc("deel_public_worker_document_views__worker_document_views_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: worker_document_requirement_id
+        description: |
+          {{ doc("deel_public_worker_document_views___worker_document_requirement_id") }}
+
+      - name: hris_profile_id
+        description: |
+          {{ doc("deel_public_worker_document_views__hris_profile_id") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("deel_public_worker_document_views__contract_id") }}
+
+      - name: ip
+        description: |
+          {{ doc("deel_public_worker_document_views__ip") }}
+
+      - name: view_date_time
+        description: |
+          {{ doc("deel_public_worker_document_views__view_date_time") }}

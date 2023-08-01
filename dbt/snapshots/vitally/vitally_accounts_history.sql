@@ -145,7 +145,7 @@ pts_contracts as ( -- pull in pts table and aggregate per org by contract type
         sum(iff(is_pts_complete = true and is_shielded = false and contract_type_group = 'milestone', 1, 0)) as pts_target_active_contracts_complete_milestone,
         sum(iff(is_pts_complete = true and is_shielded = false and contract_type_group = 'fixed', 1, 0)) as pts_target_active_contracts_complete_fixed,
         sum(iff(is_pts_complete = true and is_shielded = false and contract_type_group not in ('fixed', 'milestone', 'payg', 'eor'), 1, 0)) as pts_target_active_contracts_complete_other
-    from {{ ref('int_pts_contracts') }}
+    from {{ ref('pts_contracts') }}
     group by 1, 2
 ),
 
@@ -158,9 +158,31 @@ integrations_list as ( --latest active integration status per org
     group by 1
 ),
 
+integrations_first_active as ( -- minimum activated_at for any integration per org
+    select
+        organization_id,
+        min(activated_at)::date as first_integration_date
+    from {{ ref('fact_integrations') }}
+    group by 1
+),
+
+ticket_sentiment_indicator as (
+    select
+        organization_id,
+        avg(ticket_sentiment) as average_ticket_sentiment
+    from {{ ref('int_zd_sentiment') }}
+    where created_at >= current_date() - interval '3 months'
+    group by organization_id
+),
+
 org_churn_prediction as (
-    select *
+    select
+        organization_id,
+        churn_predicted_probability,
+        analysed_month,
+        churn_predicted_at
     from {{ ref('stg_machine_learning_deel__org_churn_prediction') }}
+    where analysed_month = date_trunc(month, current_date()) - interval '1 month'
 ),
 
 last_churn_month as (
@@ -209,6 +231,7 @@ rolling_eor_terminations as (
         inner join {{ ref('eor_termination_flows') }} as etf
             on etf.eor_contract_id = ec.eor_contract_id
             and etf.status != 'CANCELLED'
+            and etf.cancelled_at is null
     where etf.created_at::date >= current_date - interval '30 days'
     group by 1
 ),
@@ -233,11 +256,13 @@ select
        po.created_date,
        po.first_payment_date,
        po.last_payment_date,
+       po.org_age_in_months,
        po.name,
        po.domain,
        po.billing_country_code,
        po.has_early_invoice_processing,
        il.integrations,
+       ia.first_integration_date,
        po.source,
        po.company_segment,
        po.owner_id as sf_account_owner_id,
@@ -264,6 +289,9 @@ select
        lcm.last_churn_month,
        ocp.churn_predicted_probability,
        ocp.churn_predicted_at,
+
+       -- Tickets sentiment
+       tsi.average_ticket_sentiment,
 
        -- PTS Sections
        pts.pts_target_first_payment_date,
@@ -374,6 +402,8 @@ from
         on pts.organization_id = po.organization_id
     left join integrations_list as il
         on il.organization_id = po.organization_id
+    left join integrations_first_active as ia
+        on ia.organization_id = po.organization_id
     left join current_payg_no_work_submitted as nws
         on nws.organization_id = po.organization_id
     left join org_churn_prediction as ocp
@@ -390,5 +420,7 @@ from
         on ret.organization_id = po.organization_id
     left join rolling_ic_terminations as rit
         on rit.organization_id = po.organization_id
+    left join ticket_sentiment_indicator as tsi
+        on tsi.organization_id = po.organization_id
 
 {% endsnapshot %}

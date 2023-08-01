@@ -1,0 +1,40 @@
+version: 2
+
+models:
+  - name: stg_deel_public_eor__amendment_items
+    description: |
+      Data Owner: Maciej Szturo, Data EOR Analytics Team
+
+      Slack Channel ID: C05C6K760TA
+
+      DEV Owner: EOR Team
+
+      Staging file containing data from the raw table public.eor_sow_amendment_items.
+
+    columns:
+      - name: item_id
+        description: |
+          {{ doc("deel_public_eor__amendment_items_item_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: eor_sow_id
+        description: |
+          {{ doc("deel_public_eor__amendment_items_eor_sow_id") }}
+
+      - name: amended_item
+        description: |
+          {{ doc("deel_public_eor__amendment_items_amended_item") }}
+
+      - name: previous_value
+        description: |
+          {{ doc("deel_public_eor__amendment_items_previous_value") }}
+
+      - name: new_value
+        description: |
+          {{ doc("deel_public_eor__amendment_items_new_value") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_public_eor__amendment_items_created_at") }}

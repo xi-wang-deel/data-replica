@@ -170,6 +170,7 @@ final as (
         left join {{ ref('eor_termination_flows') }} term
             on term.eor_contract_id = ec.eor_contract_id
                 and term.status != 'CANCELLED'
+                and term.cancelled_at is null
     where
         fq.analysed_mth <= date_trunc('month', current_date())
 )

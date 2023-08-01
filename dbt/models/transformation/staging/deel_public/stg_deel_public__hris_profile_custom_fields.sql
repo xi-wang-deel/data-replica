@@ -22,7 +22,8 @@ with final as (
         -- Timestamps
         created_at,
         updated_at
-    from {{ active_snapshot('deel_public__hris_profiles_custom_fields_snapshot') }}
+    from {{ source('deel_public', 'hris_profiles_custom_fields') }}
+    where _fivetran_deleted = false
 )
 
 select *

@@ -60,6 +60,7 @@ select
     -- Booleans
     sow.is_initial,
     sow.is_created_by_admin,
+    nullif(sow.amended_items_for_legal_review, '') is not null as is_legal_amendment,
 
     -- Dates
     sow.start_date,
@@ -76,10 +77,12 @@ select
     sow.eor_employee_signed_at,
     sow.client_signed_at,
     sow.employee_signed_at,
+    c.deel_countersign_ea_at,
 
     -- Variants
     sow.amended_items,
     sow.work_schedule,
+    sow.amended_items_for_legal_review,
 
     -- Custom
     row_number() over(partition by sow.eor_contract_id order by sow.created_at asc) as amendments_order,
@@ -91,6 +94,8 @@ select
     {{ datediff_hours_excluding_weekends('sow.updated_at', current_timestamp()) }} as business_hours_since_last_sow_update,
     business_hours_since_last_sow_update / 24 as business_days_since_last_sow_update,
     coalesce(sow.eor_client_signed_at, current_timestamp()) as countersinged_at_or_now,
+    iff(c.deel_countersign_ea_at is not null, true, false) as is_ea_countersigned,
+    iff(sow.created_at < c.deel_countersign_ea_at, true, false) as is_amendment_pre_ea_countersignature,
 
     -- Custom processing times
     iff(sow.sent_to_client_at < sow.client_signed_at, datediff(minute, sow.sent_to_client_at, sow.client_signed_at) / 60, null) as time_amendment_sent_to_client_to_signed_by_client_hours,
@@ -108,3 +113,4 @@ from
     {{ ref('stg_deel_public_eor__eor_sow') }} sow
 left join {{ ref('stg_deel_public__users') }} u on u.user_id = sow.actioned_by
 left join {{ ref('stg_deel_public__profile') }} p on p.profile_id = sow.requested_by
+left join {{ ref('base_eor_contracts') }} c on c.eor_contract_id = sow.eor_contract_id

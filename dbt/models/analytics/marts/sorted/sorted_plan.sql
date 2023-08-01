@@ -1,3 +1,4 @@
+-- sorted_plan.sql
 {{
   config(
     materialized = 'table',
@@ -10,36 +11,33 @@
 select
 
     -- IDs
-    p.plan_id,
-    p.product_id,
+    plan_id,
+    product_id,
 
     -- Strings
-    p.aggregate_usage,
-    p.billing_scheme,
-    p.currency,
-    p.interval,
-    p.nickname,
-    p.tiers_mode,
-    p.transform_usage_round,
-    p.usage_type,
+    aggregate_usage,
+    billing_scheme,
+    currency,
+    interval,
+    nickname,
+    tiers_mode,
+    transform_usage_round,
+    usage_type,
 
     -- Numerics
-    p.amount,
-    p.interval_count,
-    p.transform_usage_divide_by,
-    p.trial_period_days,
+    amount,
+    interval_count,
+    transform_usage_divide_by,
+    trial_period_days,
 
     -- Booleans
-    p.active,
-    p.livemode,
-    p.is_deleted,
+    active,
+    livemode,
+    is_deleted,
 
     -- Dates
 
     -- Timestamps
-    p.created_at,
+    created_at
 
-    -- Semi-structured data
-    p.metadata
-
-from {{ ref('int_stripe_sorted_plan') }} as p
+from {{ ref('stg_stripe_sorted__plan') }}

@@ -1,3 +1,5 @@
+-- stg_jira_deel__issue_field_history.sql
+
 {{
   config(
     materialized = 'table',
@@ -27,7 +29,7 @@ issue_fields_that_matter as (
     group by 1, 2
 ),
 
-issue_field_history_that_matters as (
+final as (
     select ifh.*
     from
         issue_field_history as ifh
@@ -37,4 +39,4 @@ issue_field_history_that_matters as (
 )
 
 select *
-from issue_field_history_that_matters
+from final

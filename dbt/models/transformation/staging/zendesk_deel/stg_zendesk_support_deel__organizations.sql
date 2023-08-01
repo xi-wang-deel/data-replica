@@ -1,40 +1,41 @@
+-- stg_zendesk_support_deel__organizations.sql
+
 {{ config(
-    materialized = "view",
-    schema = "zendesk_support",
-    tags = ["zendesk_support"]
+    materialized = 'view',
+    schema = 'zendesk_support',
+    tags = ['zendesk_support']
 ) }}
 
-select
+with final as (
+    select
 
-    -- IDs
-    id as organization_id,
-    external_id,
-    group_id,
+        -- IDs
+        id as organization_id,
+        external_id,
+        group_id,
 
-    -- Strings
-    details,
-    name,
-    notes,
-    url,
+        -- Strings
+        details,
+        name,
+        notes,
+        url,
 
-    -- Numerics
+        -- Numerics
 
+        -- Booleans
+        shared_comments as is_shared_comments,
+        shared_tickets as is_shared_tickets,
 
-    -- Booleans
-    shared_comments as is_shared_comments,
-    shared_tickets as is_shared_tickets,
+        -- Dates
 
-    -- Dates
+        -- Timestamps
+        created_at,
+        updated_at
 
+        -- Semi-structured data
 
-    -- Timestamps
-    created_at,
-    updated_at
+    from {{ source('zendesk_support', 'organization') }}
+)
 
-    -- Semi-structured data
-
-
-from
-     {{ source('zendesk_support', 'organization') }}
-
-
+select *
+from final

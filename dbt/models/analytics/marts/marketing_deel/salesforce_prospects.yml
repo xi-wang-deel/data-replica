@@ -3,13 +3,14 @@ version: 2
 models:
     - name: salesforce_prospects
       description: |
-        Data Owner: Petter Premberg
+        Data Owner: Petter Premberg, Revenue & Growth
+        Slack Channel ID: C05B2CB4THD
 
         This model holds customer lifecycle data for Deel prospects (leads/contacts). Each field will be taken from the 
         contact object if there is one, from lead if not. Some additional info:
-        
+
         https://docs.google.com/presentation/d/1O7gRghLeyB3IkRf9eRIeOMD2b5QP85S7K1RdYboHiAw/
-        
+
         Note: Opportunity owner and SDR owner fields are based on the creation time of the opportunity. Those fields
         are described by the names, not documented specifically here
 

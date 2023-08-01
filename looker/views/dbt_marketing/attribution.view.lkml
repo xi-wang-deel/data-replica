@@ -14,6 +14,108 @@ view: attribution {
     sql: ${TABLE}."UTM_SOURCE" ;;
   }
 
+  dimension: is_acceptable_medium {
+    group_label: "UTM Parameters"
+    description: "Filter to check if medium is one of mediums that are defined in campaign name generator"
+    type: yesno
+    sql: ${utm_medium} in ('organic','referral','nonpaid','article','free-company-profile','contributed-content','display','email-sequence','email','intent-data','native-ads','organic-social','paid-company-listing','paid-content-syndication','paid-listicle','paid-search',
+    'paid-social','paid-video','pdf','podcast','sponsored-newsletter','webinar','tradeshow','tradeshow-sponsorship','tradeshow-attendance-only','event','hosted-deel-event','partner','in-app','self-signup') ;;
+  }
+
+  dimension: is_acceptable_source {
+    group_label: "UTM Parameters"
+    description: "Filter to check if source is one of mediums that are defined in campaign name generator"
+    type: yesno
+    sql: ${utm_source} in ('direct','self-referrer','organic','quora','capterra','g2','trustpilot','globalpayrollassociation','producthunt', 'hubspot.com','google','thetradedesk','yahoo-jp','outreach','hs_automation','hs_email','sendgrid','clearbit','outbrain','taboola','yahoo-ads',
+    'facebook','instagram','linkedin','reddit','tiktok','twitter','youtube','threads','sourceforge','madison-logic','matchr','mvf-global','natural_intelligence','peoplemanagingpeople','selectsoftwarereviews','shortlister','hrlineup',
+    'recruiterslineup','bing','blind-ads','gated_assets','external_invoice','20vc','cfotrends','cooupdate','digitalworkplacetrends','hitechedge','hr-morning','hrpronews','inside.com','insideoffice','owler','paved','personnel-today','slidebean',
+    'smartbriefcfos','trendsvc','hrbrew','ceotrends', 'enterprisewebpro','ere','eemagazine','dch','webinar','tradeshow','tradeshow-sponsorship','tradeshow-attendance-only','event','hosted-deel-event','partner','in-app','self-signup') ;;
+  }
+
+  dimension: is_with_spending_medium {
+    group_label: "UTM Parameters"
+    type: yesno
+    sql: ${utm_medium} in ('paid-search','paid-social','paid-company-listing','paid-listicle','display','native-ads')
+        AND ${utm_source} in ('peoplemanagingpeople','quora','facebook','taboola','bing','thetradedesk','tiktok','google','yahoo-ads','capterra','linkedin') ;;
+  }
+
+  dimension: is_paid_medium_source {
+    group_label: "UTM Parameters"
+    description: "Filter to check if medium is reported on paid marketing performance explore. Please use that explore for this kind of medium"
+    type: yesno
+    sql: ${utm_medium} in ('article','display','native-ads','paid-company-listing','paid-content-syndication','paid-listicle','paid-search','paid-social','paid-video','podcast','sponsored-newsletter')
+        AND ${utm_source} in ('quora','google','thetradedesk','yahoo-jp','outbrain','taboola','yahoo-ads','capterra','g2','sourceforge','trustpilot','madison-logic','matchr','mvf-global','natural_intelligence','peoplemanagingpeople',
+        'selectsoftwarereviews','shortlister','hrlineup','recruiterslineup','bing','blind-ads','facebook','linkedin','reddit','tiktok','twitter','youtube','20vc','cfotrends','cooupdate','digitalworkplacetrends','hitechedge','hr-morning',
+        'hrpronews','inside.com','insideoffice','owler','paved','personnel-today','slidebean','smartbriefcfos','trendsvc','hrbrew','ceotrends','enterprisewebpro','ere','eemagazine','dch') ;;
+  }
+
+  dimension: utm_medium_group {
+    group_label: "UTM Parameters"
+    type: string
+    sql:case when ${utm_medium} is null then 'not-stamped'
+             when not ${is_acceptable_medium} then 'wrongly-stamped'
+             else ${utm_medium}
+        end ;;
+  }
+
+  dimension: utm_medium_paid_nonpaid_group {
+    group_label: "UTM Parameters"
+    description: "Paid mediums are article, display, native-ads, paid-company-listing, paid-content-syndication, paid-listicle, paid-search, paid-social and paid-video, sponsored-newsletter."
+    type: string
+    sql:case --new mediums
+        when ${TABLE}."UTM_MEDIUM" in ('contributed-content', 'email-sequence', 'email', 'intent-data', 'podcast', 'webinar', 'tradeshow', 'tradeshow-sponsorship', 'tradeshow-attendance-only', 'event', 'hosted-deel-event', 'partner', 'in-app', 'self-signup') then 'nonpaid'
+        when ${TABLE}."UTM_MEDIUM" in ('free-company-profile', 'organic-social', 'pdf') then 'organic'
+        when ${TABLE}."UTM_MEDIUM" in ('article', 'display', 'native-ads', 'paid-company-listing', 'paid-content-syndication', 'paid-listicle', 'paid-search', 'paid-social', 'paid-video', 'sponsored-newsletter') then 'paid'
+        --old mediums. They will be supported until 1st of August.
+        when ${TABLE}."UTM_MEDIUM" in ('nonpaid', 'referral', 'email sequence', 'email-blast', 'copy_mail', 'survey') then 'nonpaid'
+        when ${TABLE}."UTM_MEDIUM" in ('direct', 'organic', 'social', 'content', 'banner') then 'organic'
+        when ${TABLE}."UTM_MEDIUM" in ('cpc', 'cpm', 'email-newsletter', 'ppc', 'company_profile') then 'paid'
+        when ${TABLE}."UTM_MEDIUM" is null then 'not-stamped'
+        else 'other' end;;
+  }
+
+  dimension: utm_medium_source_group {
+    group_label: "UTM Parameters"
+    type: string
+    sql:case when ${utm_medium} is null and ${utm_source} is null then 'not-stamped'
+             when not ${is_acceptable_medium} or not ${is_acceptable_source} then 'wrongly-stamped'
+             else CONCAT(${utm_medium}, ' / ', ${utm_source})
+        end ;;
+  }
+
+  dimension: utm_medium_source {
+    group_label: "UTM Parameters"
+    type: string
+    sql: CONCAT(${TABLE}."UTM_MEDIUM", ' / ', ${TABLE}."UTM_SOURCE") ;;
+  }
+
+  dimension: utm_source_pl_group {
+    group_label: "UTM Parameters"
+    description: "facebook, linkedin, google,bing, paid listicles, review sites, newsletters, content syndication, all other paid sources are grouped for P&L analysis."
+    type: string
+    sql:case --new utm sources
+        when ${TABLE}."UTM_MEDIUM" = 'paid-social' and ${TABLE}."UTM_SOURCE" = 'facebook' then 'paid-social / facebook'
+        when ${TABLE}."UTM_MEDIUM" = 'paid-social' and ${TABLE}."UTM_SOURCE" = 'linkedin' then 'paid-social / linkedin'
+        when ${TABLE}."UTM_MEDIUM" = 'paid-social' then 'other_paid-social'
+        when ${TABLE}."UTM_MEDIUM" = 'paid-search' and ${TABLE}."UTM_SOURCE" = 'google' then 'paid-search / google'
+        when ${TABLE}."UTM_MEDIUM" = 'paid-search' and ${TABLE}."UTM_SOURCE" = 'bing' then 'paid-search / bing'
+        when ${TABLE}."UTM_MEDIUM" = 'paid-listicle' and ${TABLE}."UTM_SOURCE" = 'matchr' then 'paid-listicle'
+        when ${TABLE}."UTM_MEDIUM" = 'paid-company-listing' then 'paid-company-listing'
+        when ${TABLE}."UTM_MEDIUM" = 'sponsored-newsletter' then 'sponsored-newsletter'
+        when ${TABLE}."UTM_MEDIUM" = 'paid-content-syndication' then 'paid-content-syndication'
+        when ${TABLE}."UTM_MEDIUM" in ('paid-video', 'article', 'display', 'native-ads') then 'other_paid'
+        --old utm sources. They will be supported until 1st of August.
+        when ${TABLE}."UTM_MEDIUM" = 'cpc' and ${TABLE}."UTM_SOURCE" = 'google' then 'paid-search / google'
+        when (${TABLE}."UTM_MEDIUM" = 'cpc' or ${TABLE}."UTM_MEDIUM" = 'cpm') and ${TABLE}."UTM_SOURCE" = 'facebook' then 'paid-social / facebook'
+        when ${TABLE}."UTM_MEDIUM" = 'cpc' and ${TABLE}."UTM_SOURCE" = 'bing' then 'paid-search / bing'
+        when (${TABLE}."UTM_MEDIUM" = 'cpc' or ${TABLE}."UTM_MEDIUM" = 'cpm') and ${TABLE}."UTM_SOURCE" = 'linkedin' then 'paid-social / linkedin'
+        when ${TABLE}."UTM_SOURCE" in ('selectsoftwarereviews', 'mvf-global', 'peoplemanagingpeople', 'naturalint', 'recruiterslineup') then 'paid-listicle'
+        when ${TABLE}."UTM_MEDIUM" = 'cpc' and ${TABLE}."UTM_SOURCE" = 'capterra' then 'paid-company-listing'
+        when ${TABLE}."UTM_MEDIUM" = 'email-newsletter' then 'sponsored-newsletter'
+        when ${TABLE}."UTM_MEDIUM" = 'company_profile' then 'paid-company-listing'
+        else 'other' end;;
+  }
+
   dimension: utm_campaign {
     group_label: "UTM Parameters"
     type: string
@@ -48,6 +150,7 @@ view: attribution {
   }
 
   dimension: prospect_country_name {
+    map_layer_name: countries
     type: string
     sql: ${TABLE}."PROSPECT_COUNTRY_NAME" ;;
   }
@@ -78,22 +181,10 @@ view: attribution {
     sql: ${TABLE}."SF_CAMPAIGN_NAME" ;;
   }
 
-  dimension: prospect_fifty_fifty_multiplier {
-    hidden: yes
-    type: number
-    sql: ${TABLE}."PROSPECT_FIFTY_FIFTY_MULTIPLIER" ;;
-  }
-
   dimension: prospect_multiplier {
     hidden: yes
     type: number
     sql: ${TABLE}."PROSPECT_MULTIPLIER" ;;
-  }
-
-  dimension: opportunity_fifty_fifty_multiplier {
-    hidden: yes
-    type: number
-    sql: ${TABLE}."OPPORTUNITY_FIFTY_FIFTY_MULTIPLIER" ;;
   }
 
   dimension: opportunity_multiplier {
@@ -154,31 +245,31 @@ view: attribution {
   dimension: cohort_mql_flag  {
     type: number
     hidden: yes
-    sql: case when date_trunc('month', ${TABLE}."PROSPECT_CREATED_AT") = date_trunc('month', ${TABLE}."MARKETING_QUALIFIED_AT") then 1 else 0 end ;;
+    sql: case when date_trunc('month', ${TABLE}."PROSPECT_CREATED_AT") = date_trunc('month', ${TABLE}."MARKETING_QUALIFIED_AT") then 1 end ;;
   }
 
   dimension: cohort_swl_flag  {
     type: number
     hidden: yes
-    sql: case when date_trunc('month', ${TABLE}."PROSPECT_CREATED_AT") = date_trunc('month', ${TABLE}."SALES_WORKING_AT") then 1 else 0 end  ;;
+    sql: case when date_trunc('month', ${TABLE}."PROSPECT_CREATED_AT") = date_trunc('month', ${TABLE}."SALES_WORKING_AT") then 1 end  ;;
   }
 
   dimension: cohort_demo_booked_flag  {
     type: number
     hidden: yes
-    sql: case when date_trunc('month', ${TABLE}."PROSPECT_CREATED_AT") = date_trunc('month', ${TABLE}."FIRST_DEMO_DATE") then 1 else 0 end  ;;
+    sql: case when date_trunc('month', ${TABLE}."PROSPECT_CREATED_AT") = date_trunc('month', ${TABLE}."FIRST_DEMO_DATE") then 1 end  ;;
   }
 
   dimension: cohort_sqo_flag  {
     type: number
     hidden: yes
-    sql: case when date_trunc('month', ${TABLE}."PROSPECT_CREATED_AT") = date_trunc('month', ${TABLE}."SALES_QUALIFIED_DATE") then 1 else 0 end  ;;
+    sql: case when date_trunc('month', ${TABLE}."PROSPECT_CREATED_AT") = date_trunc('month', ${TABLE}."SALES_QUALIFIED_DATE") then 1 end  ;;
   }
 
-  dimension: cohort_closed_won_flag  {
+  dimension: cohort_closed_flag  {
     type: number
     hidden: yes
-    sql: case when date_trunc('month', ${TABLE}."PROSPECT_CREATED_AT") = date_trunc('month', ${TABLE}."OPPORTUNITY_CLOSE_DATE") then 1 else 0 end  ;;
+    sql: case when date_trunc('month', ${TABLE}."PROSPECT_CREATED_AT") = date_trunc('month', ${TABLE}."OPPORTUNITY_CLOSE_DATE") then 1 end  ;;
   }
 
   #########
@@ -190,12 +281,6 @@ view: attribution {
     group_label: "IDs"
     type: string
     sql: ${TABLE}."TOUCHPOINT_ID" ;;
-  }
-
-  dimension: surrogate_campaign_id {
-    group_label: "IDs"
-    type: string
-    sql: ${TABLE}."SURROGATE_CAMPAIGN_ID" ;;
   }
 
   dimension: sf_campaign_id {
@@ -275,7 +360,6 @@ view: attribution {
       raw,
       time,
       date,
-      day_of_month,
       week,
       month,
       quarter,
@@ -301,17 +385,18 @@ view: attribution {
 
   dimension_group: sales_qualified {
     view_label: "Milestones"
-    description: "The time the prospect's furthest advanced opportunity reached Sales Qualified status, if it did"
+    description: "The date the prospect's furthest advanced opportunity reached Sales Qualified status, if it did"
     type: time
     timeframes: [
       date,
-      day_of_month,
       week,
       month,
       quarter,
       year
     ]
-    sql: CAST(${TABLE}."SALES_QUALIFIED_DATE" AS TIMESTAMP_NTZ) ;;
+    convert_tz: no
+    datatype: date
+    sql: ${TABLE}."SALES_QUALIFIED_DATE";;
   }
 
   dimension_group: opportunity_close {
@@ -320,18 +405,19 @@ view: attribution {
     type: time
     timeframes: [
       date,
-      day_of_month,
       week,
       month,
       quarter,
       year
     ]
-    sql: CAST(${TABLE}."OPPORTUNITY_CLOSE_DATE" AS TIMESTAMP_NTZ) ;;
+    convert_tz: no
+    datatype: date
+    sql: ${TABLE}."OPPORTUNITY_CLOSE_DATE";;
   }
 
   dimension_group: touched {
     view_label: "Milestones"
-    description: "The date when the prospect is exposed to marketing activity"
+    description: "The time when the prospect is exposed to marketing activity"
     type: time
     timeframes: [
       raw,
@@ -342,20 +428,12 @@ view: attribution {
       quarter,
       year
     ]
-    sql: CAST(${TABLE}."TOUCHED_AT" AS TIMESTAMP_NTZ) ;;
+    sql: ${TABLE}."TOUCHED_AT";;
   }
 
   ################
   #--PARAMETERS--#
   ################
-
-  parameter: attribution_model {
-    group_label: "Parameters"
-    description: "Selection of attribution model between old (50-50) and new (weighted position decay). New attribution model is default value. Only select if you want to use old attribution model"
-    type: string
-    allowed_value: {value: "50-50"}
-    allowed_value: {value: "Weighted Position Decay"}
-  }
 
   parameter: metric_aggregation_level {
     group_label: "Parameters"
@@ -375,6 +453,19 @@ view: attribution {
     allowed_value: {label: "Quarter" value: "Quarter"}
   }
 
+  parameter: utm_component {
+    group_label: "Parameters"
+    description: "Selection of granularity of utm parameters"
+    type: string
+    allowed_value: {label: "Medium Paid-Nonpaid Grouping" value: "medium-paid"}
+    allowed_value: {label: "Medium Group" value: "medium-group"}
+    allowed_value: {label: "Medium" value: "medium"}
+    allowed_value: {label: "Medium & Source Group" value: "medium-source-group"}
+    allowed_value: {label: "Medium & Source" value: "medium-source"}
+    allowed_value: {label: "Source P&L Group" value: "source-pl-group"}
+    allowed_value: {label: "Source" value: "source"}
+  }
+
   parameter: date_approach {
     group_label: "Parameters"
     description: "Selection of metric counting approaches. Funnel date registers all metrics to prospect creation date. Action date registers all metrics to metric creation date.
@@ -389,20 +480,19 @@ view: attribution {
   #--DYNAMIC DIMENSIONS--#
   ########################
 
-  dimension: prospect_attribution_model {
-    hidden: yes
-    type: number
-    sql:case when {% parameter attribution_model %} = '50-50' then ${prospect_fifty_fifty_multiplier}
-        else ${prospect_multiplier}
-    end;;
-  }
-
-  dimension: opportunity_attribution_model {
-    hidden: yes
-    type: number
-    sql:case when {% parameter attribution_model %} = '50-50' then ${opportunity_fifty_fifty_multiplier}
-        else ${opportunity_multiplier}
-    end;;
+  dimension: d_utm_medium_source {
+    group_label: "Dynamic Dimension"
+    description: "Dynamic UTM grouping. It will be updated with UTM Component parameter."
+    sql:
+      case
+        when {% parameter utm_component %} = 'medium-paid' then  ${utm_medium_paid_nonpaid_group}
+        when {% parameter utm_component %} = 'medium-group' then  ${utm_medium_group}
+        when {% parameter utm_component %} = 'medium' then ${utm_medium}
+        when {% parameter utm_component %} = 'medium-source-group' then ${utm_medium_source_group}
+        when {% parameter utm_component %} = 'medium-source' then ${utm_medium_source}
+        when {% parameter utm_component %} = 'source-pl-group' then ${utm_source_pl_group}
+        when {% parameter utm_component %} = 'source' then ${utm_source}
+      end ;;
   }
 
   dimension: d_propect_created_date {
@@ -410,10 +500,10 @@ view: attribution {
     description: "Dynamic Prospect creation date. It will be updated with Period Component parameter."
     sql:
       case
-        when {% parameter period_component %} = 'Day' then  ${prospect_created_date}
-        when {% parameter period_component %} = 'Week' then  ${prospect_created_week}
-        when {% parameter period_component %} = 'Month' then ${prospect_created_month}
-        when {% parameter period_component %} = 'Quarter' then ${prospect_created_quarter}
+        when {% parameter period_component %} = 'Day' then  to_char(${prospect_created_date})
+        when {% parameter period_component %} = 'Week' then  to_char(${prospect_created_week})
+        when {% parameter period_component %} = 'Month' then to_char(${prospect_created_month})
+        when {% parameter period_component %} = 'Quarter' then to_char(${prospect_created_quarter})
       end ;;
   }
 
@@ -422,10 +512,10 @@ view: attribution {
     description: "Dynamic marketing qualified date. It will be updated with Period Component parameter."
     sql:
       case
-        when {% parameter period_component %} = 'Day' then  ${marketing_qualified_date}
-        when {% parameter period_component %} = 'Week' then  ${marketing_qualified_week}
-        when {% parameter period_component %} = 'Month' then ${marketing_qualified_month}
-        when {% parameter period_component %} = 'Quarter' then ${marketing_qualified_quarter}
+        when {% parameter period_component %} = 'Day' then  to_char(${marketing_qualified_date})
+        when {% parameter period_component %} = 'Week' then  to_char(${marketing_qualified_week})
+        when {% parameter period_component %} = 'Month' then to_char(${marketing_qualified_month})
+        when {% parameter period_component %} = 'Quarter' then to_char(${marketing_qualified_quarter})
       end ;;
   }
 
@@ -434,10 +524,10 @@ view: attribution {
     description: "Dynamic sales working date. It will be updated with Period Component parameter."
     sql:
       case
-        when {% parameter period_component %} = 'Day' then  ${sales_working_date}
-        when {% parameter period_component %} = 'Week' then  ${sales_working_week}
-        when {% parameter period_component %} = 'Month' then ${sales_working_month}
-        when {% parameter period_component %} = 'Quarter' then ${sales_working_quarter}
+        when {% parameter period_component %} = 'Day' then  to_char(${sales_working_date})
+        when {% parameter period_component %} = 'Week' then  to_char(${sales_working_week})
+        when {% parameter period_component %} = 'Month' then to_char(${sales_working_month})
+        when {% parameter period_component %} = 'Quarter' then to_char(${sales_working_quarter})
       end ;;
   }
 
@@ -446,10 +536,10 @@ view: attribution {
     description: "Dynamic demo booked date. It will be updated with Period Component parameter."
     sql:
       case
-        when {% parameter period_component %} = 'Day' then  ${demo_booked_date}
-        when {% parameter period_component %} = 'Week' then  ${demo_booked_week}
-        when {% parameter period_component %} = 'Month' then ${demo_booked_month}
-        when {% parameter period_component %} = 'Quarter' then ${demo_booked_quarter}
+        when {% parameter period_component %} = 'Day' then  to_char(${demo_booked_date})
+        when {% parameter period_component %} = 'Week' then  to_char(${demo_booked_week})
+        when {% parameter period_component %} = 'Month' then to_char(${demo_booked_month})
+        when {% parameter period_component %} = 'Quarter' then to_char(${demo_booked_quarter})
       end ;;
   }
 
@@ -458,10 +548,10 @@ view: attribution {
     description: "Dynamic sales qualified opportunity date. It will be updated with Period Component parameter."
     sql:
       case
-        when {% parameter period_component %} = 'Day' then  ${sales_qualified_date}
-        when {% parameter period_component %} = 'Week' then  ${sales_qualified_week}
-        when {% parameter period_component %} = 'Month' then ${sales_qualified_month}
-        when {% parameter period_component %} = 'Quarter' then ${sales_qualified_quarter}
+        when {% parameter period_component %} = 'Day' then  to_char(${sales_qualified_date})
+        when {% parameter period_component %} = 'Week' then  to_char(${sales_qualified_week})
+        when {% parameter period_component %} = 'Month' then to_char(${sales_qualified_month})
+        when {% parameter period_component %} = 'Quarter' then to_char(${sales_qualified_quarter})
       end ;;
   }
 
@@ -470,10 +560,10 @@ view: attribution {
     description: "Dynamic opportunity closed date. It will be updated with Period Component parameter."
     sql:
       case
-        when {% parameter period_component %} = 'Day' then  ${opportunity_close_date}
-        when {% parameter period_component %} = 'Week' then  ${opportunity_close_week}
-        when {% parameter period_component %} = 'Month' then ${opportunity_close_month}
-        when {% parameter period_component %} = 'Quarter' then ${opportunity_close_quarter}
+        when {% parameter period_component %} = 'Day' then  to_char(${opportunity_close_date})
+        when {% parameter period_component %} = 'Week' then  to_char(${opportunity_close_week})
+        when {% parameter period_component %} = 'Month' then to_char(${opportunity_close_month})
+        when {% parameter period_component %} = 'Quarter' then to_char(${opportunity_close_quarter})
       end ;;
   }
 
@@ -486,131 +576,163 @@ view: attribution {
     drill_fields: []
   }
 
-  measure: num_prospects {
+  measure: num_dowloads {
+    label: "# Downloads"
+    description: "Count of Gated Asset Downloads"
     group_label: "Prospect Conversions"
     type: sum
-    sql: ${prospect_attribution_model} ;;
+    sql: ${TABLE}."DOWNLOADS" ;;
+  }
+
+  measure: num_prospects {
+    label: "# Prospect"
+    description: "Count of Prospect created"
+    group_label: "Prospect Conversions"
+    type: sum
+    sql: ${prospect_multiplier} ;;
     value_format_name: decimal_1
   }
 
   measure: num_marketing_qualified {
+    label: "# MQL"
+    description: "Count of Marketing Qualified Leads"
     group_label: "Prospect Conversions"
     type: sum
     sql:
       case
-          when {% parameter date_approach %} = 'cohort' then ${TABLE}."MARKETING_QUALIFIED" * ${prospect_attribution_model} * ${cohort_mql_flag}
-          else ${TABLE}."MARKETING_QUALIFIED" * ${prospect_attribution_model}
+          when {% parameter date_approach %} = 'cohort' then ${TABLE}."MARKETING_QUALIFIED" * ${prospect_multiplier} * ${cohort_mql_flag}
+          else ${TABLE}."MARKETING_QUALIFIED" * ${prospect_multiplier}
       end ;;
     value_format_name: decimal_1
     }
 
   measure: num_sales_working {
+    label: "# SWL"
+    description: "Count of Sales Working Leads"
     group_label: "Prospect Conversions"
     type: sum
     sql:
       case
-        when {% parameter date_approach %} = 'cohort' then ${TABLE}."SALES_WORKING" * ${prospect_attribution_model} * ${cohort_swl_flag}
-        else ${TABLE}."SALES_WORKING" * ${prospect_attribution_model}
+        when {% parameter date_approach %} = 'cohort' then ${TABLE}."SALES_WORKING" * ${prospect_multiplier} * ${cohort_swl_flag}
+        else ${TABLE}."SALES_WORKING" * ${prospect_multiplier}
       end ;;
     value_format_name: decimal_1
   }
 
   measure: num_demo_booked {
+    label: "# Demo Booked"
+    description: "Count of Demos Booked"
     group_label: "Prospect Conversions"
     type: sum
     sql:
       case
-        when {% parameter date_approach %} = 'cohort' then ${TABLE}."DEMO_BOOKED" * ${prospect_attribution_model} * ${cohort_demo_booked_flag}
-        else ${TABLE}."DEMO_BOOKED" * ${prospect_attribution_model}
+        when {% parameter date_approach %} = 'cohort' then ${TABLE}."DEMO_BOOKED" * ${prospect_multiplier} * ${cohort_demo_booked_flag}
+        else ${TABLE}."DEMO_BOOKED" * ${prospect_multiplier}
       end ;;
     value_format_name: decimal_1
   }
 
   measure: num_sales_qualified {
+    label: "# SQO"
+    description: "Count of Sales Qualified Opportunities"
     group_label: "Opportunity Conversions"
     type: sum
     sql:
       case
-        when {% parameter date_approach %} = 'cohort' then ${TABLE}."SALES_QUALIFIED" * ${opportunity_attribution_model} * ${cohort_sqo_flag}
-        else ${TABLE}."SALES_QUALIFIED" * ${opportunity_attribution_model}
+        when {% parameter date_approach %} = 'cohort' then ${TABLE}."SALES_QUALIFIED" * ${opportunity_multiplier} * ${cohort_sqo_flag}
+        else ${TABLE}."SALES_QUALIFIED" * ${opportunity_multiplier}
       end ;;
     value_format_name: decimal_1
   }
 
   measure: num_closed_won {
+    label: "# Closed Won"
+    description: "Count of Closed Won Opportunities"
     group_label: "Opportunity Conversions"
     type: sum
     sql:
       case
-        when {% parameter date_approach %} = 'cohort' then ${TABLE}."CLOSED_WON" * ${opportunity_attribution_model} * ${cohort_closed_won_flag}
-        else ${TABLE}."CLOSED_WON" * ${opportunity_attribution_model}
+        when {% parameter date_approach %} = 'cohort' then ${TABLE}."CLOSED_WON" * ${opportunity_multiplier} * ${cohort_closed_flag}
+        else ${TABLE}."CLOSED_WON" * ${opportunity_multiplier}
       end ;;
     value_format_name: decimal_1
   }
 
   measure: num_prospects_mtd {
+    label: "# Prospect MtD"
+    description: "Count of Prospect created - Month to Date"
     group_label: "Prospect Conversions"
     type: sum
-    sql: ${prospect_attribution_model} ;;
+    sql: ${prospect_multiplier} ;;
     value_format_name: decimal_1
     filters: [mtd_prospect_flag: "yes"]
   }
 
   measure: num_marketing_qualified_mtd {
+    label: "# MQL MtD"
+    description: "Count of Marketing Qualified Leads - Month to Date"
     group_label: "Prospect Conversions"
     type: sum
     sql:
       case
-        when {% parameter date_approach %} = 'cohort' then ${TABLE}."MARKETING_QUALIFIED" * ${prospect_attribution_model} * ${cohort_mql_flag}
-        else ${TABLE}."MARKETING_QUALIFIED" * ${prospect_attribution_model}
+        when {% parameter date_approach %} = 'cohort' then ${TABLE}."MARKETING_QUALIFIED" * ${prospect_multiplier} * ${cohort_mql_flag}
+        else ${TABLE}."MARKETING_QUALIFIED" * ${prospect_multiplier}
       end ;;
     value_format_name: decimal_1
     filters: [mtd_mql_flag: "yes"]
   }
 
   measure: num_sales_working_mtd {
+    label: "# SWL MtD"
+    description: "Count of Sales Working Leads - Month to Date"
     group_label: "Prospect Conversions"
     type: sum
     sql:
       case
-        when {% parameter date_approach %} = 'cohort' then ${TABLE}."SALES_WORKING" * ${prospect_attribution_model} * ${cohort_swl_flag}
-        else ${TABLE}."SALES_WORKING" * ${prospect_attribution_model}
+        when {% parameter date_approach %} = 'cohort' then ${TABLE}."SALES_WORKING" * ${prospect_multiplier} * ${cohort_swl_flag}
+        else ${TABLE}."SALES_WORKING" * ${prospect_multiplier}
       end ;;
     value_format_name: decimal_1
     filters: [mtd_swl_flag: "yes"]
   }
 
   measure: num_demo_booked_mtd {
+    label: "# Demo Booked MtD"
+    description: "Count of Demos Booked - Month to Date"
     group_label: "Prospect Conversions"
     type: sum
     sql:
       case
-        when {% parameter date_approach %} = 'cohort' then ${TABLE}."DEMO_BOOKED" * ${prospect_attribution_model} * ${cohort_demo_booked_flag}
-        else ${TABLE}."DEMO_BOOKED" * ${prospect_attribution_model}
+        when {% parameter date_approach %} = 'cohort' then ${TABLE}."DEMO_BOOKED" * ${prospect_multiplier} * ${cohort_demo_booked_flag}
+        else ${TABLE}."DEMO_BOOKED" * ${prospect_multiplier}
       end ;;
     value_format_name: decimal_1
     filters: [mtd_demo_booked_flag: "yes"]
   }
 
   measure: num_sales_qualified_mtd {
+    label: "# SQO MtD"
+    description: "Count of Sales Qualified Opportunities - Month to Date"
     group_label: "Opportunity Conversions"
     type: sum
     sql:
       case
-        when {% parameter date_approach %} = 'cohort' then ${TABLE}."SALES_QUALIFIED" * ${opportunity_attribution_model} * ${cohort_sqo_flag}
-        else ${TABLE}."SALES_QUALIFIED" * ${opportunity_attribution_model}
+        when {% parameter date_approach %} = 'cohort' then ${TABLE}."SALES_QUALIFIED" * ${opportunity_multiplier} * ${cohort_sqo_flag}
+        else ${TABLE}."SALES_QUALIFIED" * ${opportunity_multiplier}
       end ;;
     value_format_name: decimal_1
     filters: [mtd_sqo_flag: "yes"]
   }
 
   measure: num_closed_won_mtd {
+    label: "# Closed Won MtD"
+    description: "Count of Closed Won Opportunities - Month to Date"
     group_label: "Opportunity Conversions"
     type: sum
     sql:
     case
-      when {% parameter date_approach %} = 'cohort' then ${TABLE}."CLOSED_WON" * ${opportunity_attribution_model} * ${cohort_closed_won_flag}
-      else ${TABLE}."CLOSED_WON" * ${opportunity_attribution_model}
+      when {% parameter date_approach %} = 'cohort' then ${TABLE}."CLOSED_WON" * ${opportunity_multiplier} * ${cohort_closed_flag}
+      else ${TABLE}."CLOSED_WON" * ${opportunity_multiplier}
     end ;;
     value_format_name: decimal_1
     filters: [mtd_closed_won_flag: "yes"]
@@ -621,9 +743,10 @@ view: attribution {
   ######################
 
   measure: d_num_prospects {
+    label: "# D Prospect"
     type: number
     group_label: "Dynamic Measures"
-    description: "This measure is updated by Period Component parameter."
+    description: "Dynamic count of prospect created. This measure is updated by Period Component parameter."
     label_from_parameter: metric_aggregation_level
     sql:
       {% if metric_aggregation_level._parameter_value == 'MTD' %}
@@ -635,8 +758,9 @@ view: attribution {
   }
 
   measure: d_num_marketing_qualified {
+    label: "# D MQL"
     type: number
-    description: "This measure is updated by Period Component parameter."
+    description: "Dynamic count of marketing qualified leads. This measure is updated by Period Component parameter."
     group_label: "Dynamic Measures"
     label_from_parameter: metric_aggregation_level
     sql:
@@ -649,8 +773,9 @@ view: attribution {
   }
 
   measure: d_num_sales_working {
+    label: "# D SWL"
     type: number
-    description: "This measure is updated by Period Component parameter."
+    description: "Dynamic count of sales working leads. This measure is updated by Period Component parameter."
     group_label: "Dynamic Measures"
     label_from_parameter: metric_aggregation_level
     sql:
@@ -663,8 +788,9 @@ view: attribution {
   }
 
   measure: d_num_demo_booked {
+    label: "# D Demo Booked"
     type: number
-    description: "This measure is updated by Period Component parameter."
+    description: "Dynamic count of demos booked. This measure is updated by Period Component parameter."
     group_label: "Dynamic Measures"
     label_from_parameter: metric_aggregation_level
     sql:
@@ -677,8 +803,9 @@ view: attribution {
   }
 
   measure: d_num_sales_qualified {
+    label: "# D SQO"
     type: number
-    description: "This measure is updated by Period Component parameter."
+    description: "Dynamic count of sales qualified opportunities. This measure is updated by Period Component parameter."
     group_label: "Dynamic Measures"
     label_from_parameter: metric_aggregation_level
     sql:
@@ -691,8 +818,9 @@ view: attribution {
   }
 
   measure: d_num_closed_won {
+    label: "# D Closed Won"
     type: number
-    description: "This measure is updated by Period Component parameter."
+    description: "Dynamic count of closed won opportunities. This measure is updated by Period Component parameter."
     group_label: "Dynamic Measures"
     label_from_parameter: metric_aggregation_level
     sql:
@@ -756,11 +884,113 @@ view: attribution {
     value_format_name: percent_2
   }
 
+  measure: swl_to_sqo {
+    label: "% SWL to SQO"
+    group_label: "Ratios"
+    type: number
+    sql: 1.0 * ${d_num_sales_qualified} / nullif(${d_num_sales_working}, 0) ;;
+    value_format_name: percent_2
+  }
+
   measure: mql_to_closed_won {
     label: "% MQL to Closed Won"
     group_label: "Ratios"
     type: number
     sql: 1.0 * ${d_num_closed_won} / nullif(${d_num_marketing_qualified}, 0) ;;
     value_format_name: percent_2
+  }
+
+  ##############
+  #--AVERAGES--#
+  ##############
+
+  measure: prospect_to_mql_day_diff {
+    group_label: "Averages"
+    label: "Prospect to MQL day diff"
+    description: "Average Number of days between Prospect Created Date and Marketing Qualified Date. Only prospects that are created and mql'ed in the same month are taken into consideration."
+    type: average
+    value_format_name: decimal_1
+    sql: DATEDIFF(day, ${prospect_created_date}, ${marketing_qualified_date}) ;;
+    filters: [cohort_mql_flag: "1"]
+  }
+
+  measure: mql_to_swl_day_diff {
+    group_label: "Averages"
+    label: "MQL to SWL day diff"
+    description: "Average Number of days between Marketing Qualified Date and Sales Working Date. Only prospects that are mql'ed and swl'ed in the same month are taken into consideration."
+    type: average
+    value_format_name: decimal_1
+    sql: DATEDIFF(day, ${marketing_qualified_date}, ${sales_working_date}) ;;
+    filters: [cohort_swl_flag: "1"]
+  }
+
+  measure: swl_to_demo_day_diff {
+    group_label: "Averages"
+    label: "SWL to First Demo day diff"
+    description: "Average Number of days between Sales Working Date and First Demo Date. Only prospects that are swl'ed and had demo in the same month are taken into consideration."
+    type: average
+    value_format_name: decimal_1
+    sql: DATEDIFF(day, ${sales_working_date}, ${demo_booked_date}) ;;
+    filters: [cohort_demo_booked_flag: "1"]
+  }
+
+  measure: demo_to_sqo_day_diff {
+    group_label: "Averages"
+    label: "First Demo to SQO day diff"
+    description: "Average Number of days between First Demo Date and Sales Qualified Opp Date. Only prospects that had demo and sqo'ed in the same month are taken into consideration."
+    type: average
+    value_format_name: decimal_1
+    sql: DATEDIFF(day, ${demo_booked_date}, ${sales_qualified_date}) ;;
+    filters: [cohort_sqo_flag: "1"]
+  }
+
+  measure: sqo_to_closed_day_diff {
+    group_label: "Averages"
+    label: "SQL to Opp Closed day diff"
+    description: "Average Number of days between Sales Qualified Opportunity Date and Opp Closed Date. Only prospects that are sqo'ed and closed in the same month are taken into consideration."
+    type: average
+    value_format_name: decimal_1
+    sql: DATEDIFF(day, ${sales_qualified_date}, ${opportunity_close_date}) ;;
+    filters: [cohort_closed_flag: "1"]
+  }
+
+  measure: prospect_to_swl_day_diff {
+    group_label: "Averages"
+    label: "Prospect to SWL day diff"
+    description: "Average Number of days between Prospect Created Date and Sales Working Date. Only prospects that are created and swl'ed in the same month are taken into consideration."
+    type: average
+    value_format_name: decimal_1
+    sql: DATEDIFF(day, ${prospect_created_date}, ${sales_working_date}) ;;
+    filters: [cohort_swl_flag: "1"]
+  }
+
+  measure: prospect_to_sqo_day_diff {
+    group_label: "Averages"
+    label: "Prospect to SQO day diff"
+    description: "Average Number of days between Prospect Created Date and Sales Qualified Opp Date. Only prospects that are created and sqo'ed in the same month are taken into consideration."
+    type: average
+    value_format_name: decimal_1
+    sql: DATEDIFF(day, ${prospect_created_date}, ${sales_qualified_date}) ;;
+    filters: [cohort_sqo_flag: "1"]
+  }
+
+  measure: mql_to_sqo_day_diff {
+    group_label: "Averages"
+    label: "MQL to SQO day diff"
+    description: "Average Number of days between Marketing Qualified Date and Sales Qualified Opp Date. Only prospects that are mql'ed and sqo'ed in the same month are taken into consideration."
+    type: average
+    value_format_name: decimal_1
+    sql: DATEDIFF(day, ${marketing_qualified_date}, ${sales_qualified_date}) ;;
+    filters: [cohort_sqo_flag: "1"]
+  }
+
+  measure: swl_to_sqo_day_diff {
+    group_label: "Averages"
+    label: "SWL to SQO day diff"
+    description: "Average Number of days between Sales Working Date and Sales Qualified Opp Date. Only prospects that are swl'ed and sqo'ed in the same month are taken into consideration."
+    type: average
+    value_format_name: decimal_1
+    sql: DATEDIFF(day, ${sales_working_date}, ${sales_qualified_date}) ;;
+    filters: [cohort_sqo_flag: "1"]
   }
 }

@@ -2,11 +2,12 @@
     materialized = "incremental",
     schema = "heap",
     tags = ["daily", "heap"],
-    unique_key = "heap_event_id",
+    unique_key = "unique_key",
     on_schema_change = "sync_all_columns"
 ) }}
 
 select
+    event_id || '-' || user_id as unique_key,
     user_id as heap_user_id,
     event_id as heap_event_id,
     concat(event_area, ' - ', event_category, ' - ', event_product, ' - ', event_action) as event_name,
@@ -94,7 +95,9 @@ select
     type_of_worker as parameter_type_of_worker,
     proposed_offer as parameter_proposed_offer,
     type as parameter_type,
-    contractor_type as parameter_contractor_type
+    contractor_type as parameter_contractor_type,
+    contract_country as parameter_contract_country,
+    selected_coverage_price as parameter_selected_coverage_price
 from
     {{ source('heap', 'interaction') }}
 {% if is_incremental() %}

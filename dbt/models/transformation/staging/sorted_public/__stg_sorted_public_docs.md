@@ -354,6 +354,14 @@ The country code of the supplier
 The category of the expense
 {% enddocs %}
 
+{% docs sorted_public__total_amount %}
+The total value of the expense including taxes
+{% enddocs %}
+
+{% docs sorted_public__expense_date %}
+Timestamp of the date the expense was incurred
+{% enddocs %}
+
 {% docs sorted_public__currency %}
 The currency that the total_amount field is in
 {% enddocs %}
@@ -362,10 +370,30 @@ The currency that the total_amount field is in
 Object mapping vat percentages to the amount of the total_amount that is taxed at that percentage
 {% enddocs %}
 
-{% docs sorted_public__total_amount %}
-The total value of the expense including taxes
+{% docs sorted_public__business_customer_id %}
+Id of the customer
 {% enddocs %}
 
-{% docs sorted_public__expense_date %}
-Timestamp of the date the expense was incurred
+{% docs sorted_public__business_name %}
+Name of the customer s business
+{% enddocs %}
+
+{% docs sorted_public__city %}
+City part of the customer address
+{% enddocs %}
+
+{% docs sorted_public__street %}
+Street part of the customer address
+{% enddocs %}
+
+{% docs sorted_public__country %}
+Country part of the customer address
+{% enddocs %}
+
+{% docs sorted_public__zipcode %}
+Zipcode part of the customer address
+{% enddocs %}
+
+{% docs sorted_public__is_private_person %}
+Indicates whether the customer is a private person
 {% enddocs %}

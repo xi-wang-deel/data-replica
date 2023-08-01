@@ -10,12 +10,13 @@ with conversion as (
         conversion_date,
         from_currency,
         to_currency,
-        fx_rate
+        fx_rate as fx_rate_from_forex
     from {{ ref('int_forex') }}
 ),
 
 shield_invoices as (
-  select 
+  select
+    hr.hourly_report_id as report_id,
     inv.invoice_id,
     inv.invoice_oid,
     inv.contract_id as msa_contract_id,
@@ -49,11 +50,12 @@ shield_invoices as (
         inv.status in ('pending', 'preprocessing', 'processing', 'paid', 'open')
         and inv.type not in ('EOR_DEPOSIT', 'CREDIT_NOTE')
         and hr.type = 'management_fee'
-    group by
-        1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17
+
+    {{ dbt_utils.group_by(21) }}
 )
 
 select
+    si.report_id,
     si.transaction_id,
     si.invoice_id,
     si.invoice_oid,
@@ -70,9 +72,10 @@ select
     si.shield_source_contract_id,
     -- si.shield_source_invoice_id,
     si.invoice_item_currency,
-    coalesce(si.fx_rate_from_invoice, fxt.fx_rate) as fx_rate,
+    fxt.fx_rate_from_forex,
+    coalesce(si.fx_rate_from_invoice, fxt.fx_rate_from_forex) as fx_rate,
     si.management_fee,
-    round(si.management_fee / coalesce(si.fx_rate_from_invoice, fxt.fx_rate), 2) as management_fee_usd
+    round(si.management_fee / coalesce(si.fx_rate_from_invoice, fxt.fx_rate_from_forex), 2) as management_fee_usd
 from
     shield_invoices si
     left join conversion fxt

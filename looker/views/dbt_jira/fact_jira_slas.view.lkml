@@ -42,6 +42,8 @@ view: fact_jira_slas {
       timeframes: [
         raw,
         time,
+        hour,
+        hour_of_day,
         date,
         week,
         month,
@@ -131,6 +133,37 @@ view: fact_jira_slas {
   }
 
 ######## MEASURES ##########
+  measure: count {
+    label: "Count SLA"
+    type: count
+    drill_fields: [sla_detail*]
+  }
+
+  measure: count_percent {
+    type: percent_of_total
+    hidden: yes
+    sql: ${count} ;;
+  }
+
+  measure: count_sla_breached {
+    label: "Count SLA Breached"
+    type: count_distinct
+    sql: case
+            when ${is_sla_breached} = 'Yes' then ${issue_id}
+         end ;;
+    drill_fields: [sla_detail*]
+  }
+
+  measure: pct_sla_breached {
+    label: "% SLA Breached"
+    value_format: "0.00\%"
+    type: number
+    sql: 1.00 * ${count_sla_breached}/nullif(${count},0) * 100 ;;
+    drill_fields: [sla_detail*]
+  }
+
+
+
 
   measure: avg_hs_sla_open {
     type: average
@@ -170,6 +203,42 @@ view: fact_jira_slas {
   set: sla_detail {
     fields: [fact_jira_issues.jira_issue_link, fact_jira_issues.OPS_SD_SubCategory, fact_jira_issues.issue_type, fact_jira_issues.team_handling, fact_jira_issues.assignee, sla_name, sla_start_time_time, sla_stop_time_time, elapsed_time_business_hs_open  ]
   }
+
+##############Dynamic Fields ####################
+
+  parameter: timeframe_picker {
+    label: "Date Aggregation"
+    type: string
+    allowed_value: { value: "Date" }
+    allowed_value: { value: "Week" }
+    allowed_value: { value: "Month" }
+    allowed_value: { value: "Quarter"}
+    default_value: "Date"
+  }
+
+
+  dimension: dynamic_timeframe_breached {
+    type: string
+    sql:
+    CASE
+    WHEN {% parameter timeframe_picker %} = 'Date' THEN to_char(${sla_breached_at_date})
+    WHEN {% parameter timeframe_picker %} = 'Week' THEN to_char(${sla_breached_at_week})
+    WHEN {% parameter timeframe_picker %} = 'Month' THEN to_char(${sla_breached_at_month})
+    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN to_char(${sla_breached_at_quarter})
+    END ;;
+  }
+
+  dimension: dynamic_timeframe_sla_start_time {
+    type: string
+    sql:
+    CASE
+    WHEN {% parameter timeframe_picker %} = 'Date' THEN to_char(${sla_start_time_date})
+    WHEN {% parameter timeframe_picker %} = 'Week' THEN to_char(${sla_start_time_week})
+    WHEN {% parameter timeframe_picker %} = 'Month' THEN to_char(${sla_start_time_month})
+    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN to_char(${sla_start_time_quarter})
+    END ;;
+  }
+
 
 
 }

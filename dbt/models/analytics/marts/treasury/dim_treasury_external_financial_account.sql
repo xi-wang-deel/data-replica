@@ -12,8 +12,6 @@ select
     name,
     swift,
     account_number,
-    metadata,
-
     created_at,
     updated_at
 from {{ active_snapshot('treasury_external_financial_accounts_snapshot') }}

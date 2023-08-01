@@ -289,6 +289,20 @@ view: dim_profile {
     group_label: "Contractor dimensions"
   }
 
+  dimension_group: profile_blocked {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."PROFILE_BLOCKED_AT" ;;
+  }
+
   dimension: profile_id {
     type: number
     sql: ${TABLE}."PROFILE_ID" ;;

@@ -24,3 +24,18 @@ macros:
     description: |
       A macro centralizes the custom mapping logic with which we generate payment method options names
       based on data from payments and withdrawals.
+
+  - name: generate_admin_link
+    description: |
+      Centralizes the logic for admin link generation based on the entity.
+    arguments:
+      - name: entity
+        description: |
+          Currently the following entities can be selected:
+            * `user`,
+            * `organization`,
+            * `invoice`,
+            * `contract`, or
+            * `contracts_new`
+      - name: identifier
+        description: "Identifier for the selected entity, e.g., `profile_id`"

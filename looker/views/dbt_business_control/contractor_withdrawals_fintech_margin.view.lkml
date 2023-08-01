@@ -1,5 +1,5 @@
 view: contractor_withdrawals_fintech_margin {
-  sql_table_name: "DBT_BUSINESS_CONTROL"."CONTRACTOR_WITHDRAWALS_FINTECH_MARGIN"
+  sql_table_name: "DBT_FINANCE"."CONTRACTOR_WITHDRAWALS_FINTECH_MARGIN"
     ;;
 
 
@@ -108,6 +108,7 @@ view: contractor_withdrawals_fintech_margin {
 
   dimension: impact_diff_rate_platform_vs_tms {
     type: number
+    value_format_name: decimal_2
     description: "Fx Impact caused by difference of live rates, Deel platform vs. TMS"
     sql: ${TABLE}."IMPACT_DIFF_RATE_PLATFORM_VS_TMS" ;;
   }
@@ -274,16 +275,27 @@ view: contractor_withdrawals_fintech_margin {
     sql: ${TABLE}."TMS_PROVIDER_FIXED_FEE_USD" ;;
   }
 
-  dimension: tms_provider_fx_rate {
+  dimension: provider_applied_rate {
     type: number
     description: "Rate applied by the provider"
-    sql: ${TABLE}."TMS_PROVIDER_FX_RATE" ;;
+    sql: ${TABLE}."PROVIDER_APPLIED_RATE" ;;
+  }
+
+  dimension: provider_live_rate {
+    type: number
+    description: "Rate applied by the provider"
+    sql: ${TABLE}."PROVIDER_LIVE_RATE" ;;
   }
 
   dimension: tms_provider_name {
     type: string
     description: "Provider used to process the withdrawal"
     sql: ${TABLE}."TMS_PROVIDER_NAME" ;;
+  }
+
+  dimension: payment_provider_name {
+    type: string
+    sql: ${TABLE}."PAYMENT_PROVIDER_NAME" ;;
   }
 
   dimension: tms_provider_tax_fee {
@@ -339,6 +351,17 @@ view: contractor_withdrawals_fintech_margin {
     description: "Status of the withdrawal"
     sql: ${TABLE}."WITHDRAWAL_STATUS" ;;
   }
+
+  dimension: withdrawal_custom_payment_method {
+    type: string
+    sql: ${TABLE}."WITHDRAWAL_CUSTOM_PAYMENT_METHOD" ;;
+  }
+
+  dimension: withdrawal_country {
+    type: string
+    sql: ${TABLE}."WITHDRAWAL_COUNTRY" ;;
+  }
+
 # }
 
 
@@ -349,6 +372,11 @@ view: contractor_withdrawals_fintech_margin {
     type: count
     description: "Count of IDs"
     drill_fields: [tms_provider_name]
+  }
+
+  measure: count_transactions {
+    type: count_distinct
+    sql: ${transaction_id} ;;
   }
 
   measure: total_initial_withdrawal_amount_usd {
@@ -415,8 +443,76 @@ view: contractor_withdrawals_fintech_margin {
     sql: ${total_fintech_margin_usd}/NULLIF(${total_fintech_revenue_usd},0) ;;
   }
 
+  measure: total_withdrawal_status_paid {
+    type:  count_distinct
+    group_label: "Paid Withdrawal"
+    label: "Total withdrawal - Status Paid"
+    description: "withdrawal_status = paid and payment_status = 'SUCCEEDED'"
+    value_format_name: decimal_0
+    sql: case when ${withdrawal_status} = 'paid' and ${payment_status} = 'SUCCEEDED' then ${transaction_id} end;;
+  }
 
+  measure: total_withdrawal_status_paid_without_tms_transaction {
+    type:  count_distinct
+    group_label: "Paid Withdrawal"
+    label: "Total withdrawal - Status Paid without tms transaction"
+    description: "withdrawal_status = paid and payment_status = 'SUCCEEDED' AND tms_financial_transaction_id is null"
+    value_format_name: decimal_0
+    sql: case when ${withdrawal_status} = 'paid' and ${payment_status} = 'SUCCEEDED' and ${tms_financial_transaction_id} is null then ${transaction_id} end;;
+  }
 
+  measure: percent_without_tms_transaction_total_paid {
+    type:  number
+    group_label: "Paid Withdrawal"
+    label: "Percent without tms transaction - total paid"
+    value_format_name: percent_2
+    sql: div0(${total_withdrawal_status_paid_without_tms_transaction},${total_withdrawal_status_paid}) ;;
+  }
+
+  measure: percent_total_paid_total_transactions {
+    type:  number
+    group_label: "Paid Withdrawal"
+    label: "Percent total paid - total transactions"
+    value_format_name: percent_2
+    sql: div0(${total_withdrawal_status_paid},${count_transactions}) ;;
+  }
+
+  measure: sum_impact_diff_rate_plataform_plus_provider_fx_fee_diff_live_rate {
+    type: sum
+    group_label: "Impact diff"
+    description: "${impact_diff_rate_platform_vs_tms} + ${provider_fx_fee_diff_live_rate}"
+    value_format_name: decimal_2
+    sql: (coalesce(${impact_diff_rate_platform_vs_tms},0) + coalesce(${provider_fx_fee_diff_live_rate},0)) ;;
+  }
+
+  measure: sum_impact_diff_rate_platform_vs_tms {
+    type: sum
+    group_label: "Impact diff"
+    value_format_name: decimal_2
+    sql: ${impact_diff_rate_platform_vs_tms};;
+  }
+
+  measure: sum_payment_platform_conversion_live_rate {
+    type: sum
+    value_format_name: decimal_2
+    sql: ${payment_platform_conversion_live_rate};;
+  }
+
+  measure: ratio_provider_live_rate__payment_plataform_conversion_live_rate {
+    type: number
+    group_label: "Impact diff"
+    description: "${provider_live_rate} / ${payment_platform_conversion_live_rate} "
+    value_format_name: percent_2
+    sql: DIV0(${sum_impact_diff_rate_platform_vs_tms}, ${sum_payment_platform_conversion_live_rate}) ;;
+  }
+
+  measure: ratio_impact_diff_rate_plataform_plus_provider_fx_fee_diff_live_rate__total_cost_usd {
+    type: number
+    group_label: "Impact diff"
+    description: "${impact_diff_rate_plataform_plus_provider_fx_fee_diff_live_rate} / ${total_fintech_cost_usd}"
+    value_format_name: percent_2
+    sql: DIV0(${sum_impact_diff_rate_plataform_plus_provider_fx_fee_diff_live_rate}, ${total_fintech_cost_usd}) ;;
+  }
 #}
 
 }

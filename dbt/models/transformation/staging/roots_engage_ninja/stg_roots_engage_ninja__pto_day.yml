@@ -1,0 +1,51 @@
+version: 2
+
+models:
+  - name: stg_roots_engage_ninja__pto_day
+    description: |
+      Data Owner: Elijah Evans, Platform Data Team
+      Slack Channel ID: C05B5SLE8CX
+
+      DEV Owner: Douglas Franklin, Roots
+
+      This model is for storing the current records of PTO Day table from the Roots Engage Ninja db.
+
+    columns:
+      - name: engage_ninja_pto_day_id
+        description: |
+          {{ doc("roots_engage_ninja__pto_day_engage_ninja_pto_day_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: engage_ninja_pto_request_id
+        description: |
+          {{ doc("roots_engage_ninja__pto_day_engage_ninja_pto_request_id") }}
+
+      - name: local_timezone
+        description: |
+          {{ doc("roots_engage_ninja__pto_day_local_timezone") }}
+
+      - name: hours
+        description: |
+          {{ doc("roots_engage_ninja__pto_day_hours") }}
+
+      - name: adjusted_hours
+        description: |
+          {{ doc("roots_engage_ninja__pto_day_adjusted_hours") }}
+
+      - name: pto_date
+        description: |
+          {{ doc("roots_engage_ninja__pto_day_pto_date") }}
+
+      - name: personal_start_time_at
+        description: |
+          {{ doc("roots_engage_ninja__pto_day_personal_start_time_at") }}
+
+      - name: personal_end_time_at
+        description: |
+          {{ doc("roots_engage_ninja__pto_day_personal_end_time_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("roots_engage_ninja__pto_day_created_at") }}

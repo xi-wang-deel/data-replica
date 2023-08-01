@@ -57,6 +57,12 @@ view: salesforce_contacts {
     sql: ${TABLE}."CONTACT_EMAIL" ;;
   }
 
+  dimension: contact_status {
+    type: string
+    group_label: "Contact Info"
+    sql: ${TABLE}."CONTACT_STATUS" ;;
+  }
+
   dimension: contact_name {
     type: string
     group_label: "Contact Info"

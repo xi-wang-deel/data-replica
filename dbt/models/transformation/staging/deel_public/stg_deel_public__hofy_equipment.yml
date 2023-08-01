@@ -1,9 +1,11 @@
 version: 2
 
-snapshots:
+models:
   - name: stg_deel_public__hofy_equipment
     description: |
       Data Owner: Isin Pesch, Contractor Data Team
+
+      Slack Channel ID: C05BA8N8F70
 
       DEV Owner: Egor Yatsuk, Extra Team
 
@@ -55,11 +57,11 @@ snapshots:
 
       - name: created_at
         description: |
-          {{ doc("deel_public_hofy_equipment__created_at") }}    
+          {{ doc("deel_public_hofy_equipment__created_at") }}
 
       - name: updated_at
         description: |
-          {{ doc("deel_public_hofy_equipment__updated_at") }}          
+          {{ doc("deel_public_hofy_equipment__updated_at") }}
 
       - name: collection_requested_at
         description: |
@@ -68,7 +70,3 @@ snapshots:
       - name: delivered_at
         description: |
           {{ doc("deel_public_hofy_equipment__collection_delivered_at") }}
-
-
-
-

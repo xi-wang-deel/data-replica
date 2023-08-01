@@ -1,11 +1,11 @@
 {{
   config(
-    materialized = 'table'
-
+    materialized = 'table',
+    enabled = false
   )
 }}
 
-with empty_table as (
+with empty_table_error as (
     select
         null as result_id,
         null as invocation_id,

@@ -3,7 +3,7 @@ from airflow import DAG
 from airflow.operators.bash import BashOperator
 from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
 
-from vitally import VitallyOpperator
+from vitally import VitallyOperator
 from slack_utils import slack_alert
 from dbt_utils import DBT_CONFIG
 
@@ -26,7 +26,7 @@ dag = DAG(
     catchup=False,
 )
 
-extract = VitallyOpperator(task_id="fetch_endpoints", dag=dag)
+extract = VitallyOperator(task_id="fetch_endpoints", dag=dag)
 
 load = SnowflakeOperator(
     task_id="stage_data",
@@ -39,7 +39,7 @@ transform = BashOperator(
     dag=dag,
     task_id="dbt_build",
     bash_command=f"dbt --use-experimental-parser "
-                 f"--no-write-json build -s tag:vitally_api {DBT_CONFIG}",
+    f"--no-write-json build -s tag:vitally_api {DBT_CONFIG}",
 )
 
 # alter = SQLTestOperator(

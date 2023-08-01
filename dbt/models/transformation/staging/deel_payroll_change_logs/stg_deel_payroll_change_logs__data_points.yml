@@ -1,10 +1,11 @@
 version: 2
 
 models:
-
   - name: stg_deel_payroll_change_logs__data_points
     description: |
-      Data Owner: Yujun Liu
+      Data Owner: Payroll Analytics
+      
+      Slack Channel ID: C05BGTUMZ9Q
 
       DEV Owner: Core Payroll
 

@@ -4,8 +4,10 @@ models:
 
   - name: stg_deel_public__contractor_files
     description: |
-      Data Owner: 
-
+      Data Owner: Isin Pesch, Contractor Data Team
+      
+      Slack Channel ID: C05BA8N8F70
+      
       DEV Owner: 
 
       This model is for storing the source version of contractor files.

@@ -2,10 +2,12 @@ version: 2
 
 models:
 
-    - name: stg_paid_platforms_bing_campaign_history
+    - name: stg_paid_platforms__bing_campaign_history
       description:  |
-        Data Owner: Petter Premberg
+        Data Owner: Petter Premberg, Revenue & Growth
 
+        Slack Channel ID: C05B2CB4THD
+        
         Mapping table from adset ID to adset name, used for Bing reporting. Source: Fivetran
 
       columns:

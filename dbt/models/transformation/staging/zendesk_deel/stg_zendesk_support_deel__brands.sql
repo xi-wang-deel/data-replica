@@ -1,37 +1,36 @@
+-- stg_zendesk_support_deel__brands.sql
+
 {{ config(
-    materialized = "view",
-    schema = "zendesk_support",
-    tags = ["zendesk_support"]
+    materialized = 'view',
+    schema = 'zendesk_support',
+    tags = ['zendesk_support']
 ) }}
 
-select
+with final as (
+    select
+        -- IDs
+        b.id as brand_id,
 
-    -- IDs
-    b.id as brand_id,
+        -- Strings
+        b.brand_url,
+        b.name,
+        b.subdomain,
+        b.url,
 
-    -- Strings
-    b.brand_url,
-    b.name,
-    b.subdomain,
-    b.url,
+        -- Numerics
 
-    -- Numerics
+        -- Booleans
+        b.active as is_active,
+        b.default as is_default
 
+        -- Dates
 
-    -- Booleans
-    b.active as is_active,
-    b.default as is_default
+        -- Timestamps
 
-    -- Dates
+        -- Semi-structured data
 
+    from {{ source('zendesk_support', 'brand') }} as b
+)
 
-    -- Timestamps
-
-
-    -- Semi-structured data
-
-
-from
-     {{ source('zendesk_support', 'brand') }} as b
-
-
+select *
+from final

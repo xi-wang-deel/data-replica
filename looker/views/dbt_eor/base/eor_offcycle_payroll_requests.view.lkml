@@ -120,7 +120,13 @@ view: eor_offcycle_payroll_requests {
 
   dimension: one_off_payment_id {
     type: number
+    primary_key: yes
     sql: ${TABLE}."ONE_OFF_PAYMENT_ID" ;;
+  }
+
+  dimension: one_off_payment_initiated_by {
+    type: string
+    sql: ${TABLE}."ONE_OFF_PAYMENT_INITIATED_BY" ;;
   }
 
   dimension_group: payment_completed {
