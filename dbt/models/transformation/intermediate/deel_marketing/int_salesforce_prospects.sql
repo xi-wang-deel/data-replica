@@ -24,16 +24,6 @@ opportunities as (
     from {{ ref('stg_salesforce_deel__opportunities') }}
 ),
 
-opportunity_owners as (
-    select *
-    from {{ ref('int_salesforce_opportunity_owners') }}
-),
-
-accounts as (
-    select *
-    from {{ ref('stg_salesforce_deel__accounts') }}
-),
-
 contact_opportunity as (
     select
         contact_roles.contact_id,
@@ -56,12 +46,11 @@ lead_contact as (
         c.contact_id,
         l.lead_id,
         co.account_id,
-        a.organization_id,
         coalesce(c.hubspot_id, l.hubspot_id) as hubspot_id,
         coalesce(c.owner_id, l.owner_id) as owner_id,
         coalesce(c.heap_id, l.heap_id) as heap_id,
 
-        -- Lead / Contact Info
+        -- Strings
         coalesce(c.email, l.email) as email,
         coalesce(c.name, l.name) as name,
         coalesce(c.title, l.title) as title,
@@ -73,61 +62,39 @@ lead_contact as (
         coalesce(c.status, l.status) as status,
         coalesce(c.sub_status, l.sub_status) as sub_status,
         coalesce(c.status_details, l.status_details) as status_details,
-        c.is_no_show,
-
-        -- Opportunity Info
         co.opportunity_type,
-        co.is_won,
         co.lost_reason,
         co.lost_sub_reason,
-        co.num_expected_ic,
-        co.num_expected_eor,
-
-        -- Ints
-        coalesce(c.num_scheduled_demos, l.num_scheduled_demos) as num_scheduled_demos,
-        coalesce(c.num_completed_demos, l.num_completed_demos) as num_completed_demos,
-
-        -- Company Info
         l.industry,
         coalesce(c.country_name, l.country_name) as prospect_country_name,
         l.company as prospect_company,
         l.website as prospect_website,
+
+        -- Numerics
+        co.num_expected_ic,
+        co.num_expected_eor,
+        coalesce(c.num_scheduled_demos, l.num_scheduled_demos) as num_scheduled_demos,
+        coalesce(c.num_completed_demos, l.num_completed_demos) as num_completed_demos,
         coalesce(c.company_size, l.company_size) as prospect_company_size,
 
-        -- Opportunity Owner Info
-        oo.opportunity_owner_id,
-        oo.opportunity_owner_name,
-        oo.opportunity_owner_title,
-        oo.opportunity_owner_country,
-        oo.opportunity_owner_region,
-        oo.opportunity_owner_sub_region,
-        oo.opportunity_owner_segment,
-        oo.opportunity_owner_team,
-        oo.opportunity_owner_sales_lead,
+        -- Booleans
+        co.is_won,
+        c.is_no_show,
 
-        -- Opportunity SDR Owner Info
-        oo.opportunity_sdr_owner_id,
-        oo.opportunity_sdr_owner_name,
-        oo.opportunity_sdr_owner_title,
-        oo.opportunity_sdr_owner_country,
-        oo.opportunity_sdr_owner_region,
-        oo.opportunity_sdr_owner_sub_region,
-        oo.opportunity_sdr_owner_segment,
-        oo.opportunity_sdr_owner_team,
-        oo.opportunity_sdr_owner_sales_lead,
-
-        -- Status Change Timestamps
-        l.lead_created_at,
-        c.contact_created_at,
+        -- Dates
         coalesce(c.marketing_engaged_date, l.marketing_engaged_date) as marketing_engaged_date,
-        coalesce(c.marketing_qualified_at, l.marketing_qualified_at) as marketing_qualified_at,
-        coalesce(c.sales_working_at, l.sales_working_at) as sales_working_at,
         coalesce(c.first_demo_date, l.first_demo_date) as first_demo_date,
-        coalesce(c.nurtured_at, l.nurtured_at) as nurtured_at,
-        co.opportunity_created_at,
         co.sales_qualified_date,
         co.opportunity_close_date,
-        case when co.stage_name = 'Closed Won' then co.opportunity_close_date end as closed_won_date
+        case when co.stage_name = 'Closed Won' then co.opportunity_close_date end as closed_won_date,
+
+        -- Timestamps
+        l.lead_created_at,
+        c.contact_created_at,
+        coalesce(c.marketing_qualified_at, l.marketing_qualified_at) as marketing_qualified_at,
+        coalesce(c.sales_working_at, l.sales_working_at) as sales_working_at,
+        coalesce(c.nurtured_at, l.nurtured_at) as nurtured_at,
+        co.opportunity_created_at
 
     from contacts c
 
@@ -136,12 +103,6 @@ lead_contact as (
 
         left join contact_opportunity co
             on c.contact_id = co.contact_id
-
-        left join opportunity_owners oo
-            on co.opportunity_id = oo.opportunity_id
-
-        left join accounts a
-            on co.account_id = a.account_id
 )
 
 select
