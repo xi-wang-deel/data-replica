@@ -250,6 +250,14 @@ explore: fact_jira_issues {
     relationship: many_to_one
   }
 
+  join: ops_sd_country {
+    view_label: "Dim OPS SD Country"
+    from: dim_country
+    type: left_outer
+    sql_on: ${fact_jira_issues.ops_sd_country} = ${ops_sd_country.country} ;;
+    relationship: many_to_one
+  }
+
   join: dim_profile {
     from: dim_profile
     type: left_outer

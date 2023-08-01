@@ -67,23 +67,23 @@ explore: tickets {
     sql_on: ${tickets_history_fact.ticket_id} = ${tickets.id} ;;
   }
 
-  join: organizations {
-    type: left_outer
-    sql_on: ${tickets.organization_id} = ${organizations.id} ;;
-    relationship: many_to_one
-  }
+join: organizations {
+  type: left_outer
+  sql_on: ${tickets.organization_id} = ${organizations.id} ;;
+  relationship: many_to_one
+}
 
-  join: dim_organization {
-    type: left_outer
-    sql_on: ${tickets.organization_id} = ${dim_organization.organization_id};;
-    relationship: many_to_one
-  }
+#join: dim_organization {
+#  type: left_outer
+#  sql_on: ${tickets.organization_id} = ${dim_organization.organization_id};;
+#  relationship: many_to_one
+#}
 
-  join: organizations_member {
-    type: left_outer
-    sql_on: ${organizations.id} = ${organizations_member.organization_id} ;;
-    relationship: one_to_many
-  }
+join: organizations_member {
+  type: left_outer
+  sql_on: ${organizations.id} = ${organizations_member.organization_id} ;;
+  relationship: one_to_many
+}
 
   join: groups {
     type: left_outer

@@ -677,9 +677,10 @@ dimension_group: sla_start_timer{
     sql: ${TABLE}."IS_REPORTER_EMPLOYEE_EXPERIENCE" ;;
   }
 
-  dimension: oshd_country {
+  dimension: ops_sd_country {
     type: string
     sql: ${TABLE}."OSHD_COUNTRY" ;;
+    description: "Merged Country field for all OPS SD (COHD, OSHD)"
   }
 
   dimension: employment_country {
