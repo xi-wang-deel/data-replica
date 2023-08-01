@@ -36,15 +36,10 @@ view: salesforce_prospects {
   }
 
   dimension: country_name {
+    map_layer_name: countries
     type: string
     sql: ${TABLE}."PROSPECT_COUNTRY_NAME" ;;
   }
-
-  # dimension: email {
-  #   group_label: "Prospect Details"
-  #   type: string
-  #   sql: ${TABLE}."EMAIL" ;;
-  # }
 
   dimension: hubspot_id {
     group_label: "IDs"
@@ -93,12 +88,6 @@ view: salesforce_prospects {
     sql: ${TABLE}."LEAD_SOURCE_TYPE" ;;
   }
 
-  # dimension: name {
-  #   group_label: "Prospect Details"
-  #   type: string
-  #   sql: ${TABLE}."NAME" ;;
-  # }
-
   dimension: owner_id {
     group_label: "IDs"
     type: string
@@ -110,12 +99,6 @@ view: salesforce_prospects {
     type: string
     sql: ${TABLE}."PARTNER_LEAD_SOURCE" ;;
   }
-
-  # dimension: phone {
-  #   group_label: "Prospect Details"
-  #   type: string
-  #   sql: ${TABLE}."PHONE" ;;
-  # }
 
   dimension: prospect_id {
     group_label: "IDs"
@@ -255,22 +238,6 @@ view: salesforce_prospects {
       year
     ]
     sql: CAST(${TABLE}."CONTACT_CREATED_AT" AS TIMESTAMP_NTZ) ;;
-  }
-
-  dimension_group: marketing_engaged {
-    view_label: "Milestones"
-    type: time
-    timeframes: [
-      date,
-      day_of_month,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    convert_tz: no
-    datatype: date
-    sql: ${TABLE}."MARKETING_ENGAGED_DATE" ;;
   }
 
   dimension_group: marketing_qualified {
@@ -473,16 +440,6 @@ view: salesforce_prospects {
     drill_fields: [drill_set*]
   }
 
-  measure: num_marketing_engaged {
-    type: count
-    label: "# Marketing Engaged"
-    description: "Number of prospects that have at some point become marketing engaged"
-    filters: [
-      marketing_engaged_date: "-NULL"
-    ]
-    drill_fields: [drill_set*]
-  }
-
   measure: num_marketing_qualified {
     type: count
     label: "# MQL"
@@ -555,22 +512,6 @@ view: salesforce_prospects {
     ]
     drill_fields: [drill_set*]
   }
-
-  # measure: num_completed_demos {
-  #   description: "The total number of demos completed"
-  #   label: "Total # Demos Completed"
-  #   group_label: "Demos"
-  #   type: sum
-  #   sql: ${TABLE}."NUM_COMPLETED_DEMOS" ;;
-  # }
-
-  # measure: num_scheduled_demos {
-  #   description: "The total number of demos completed"
-  #   label: "Total # Demos Scheduled"
-  #   group_label: "Demos"
-  #   type: sum
-  #   sql: ${TABLE}."NUM_SCHEDULED_DEMOS" ;;
-  # }
 
   measure: num_converted_to_opp {
     label: "# Converted to Opp"
@@ -666,7 +607,6 @@ view: salesforce_prospects {
       hubspot_id,
       company,
       prospect_created_time,
-      marketing_engaged_date,
       marketing_qualified_time,
       sales_working_time,
       first_demo_date

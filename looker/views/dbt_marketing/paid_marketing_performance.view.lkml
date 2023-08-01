@@ -51,6 +51,12 @@ view: paid_marketing_performance {
     sql: date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${TABLE}."TRAFFIC_DATE" )  ;;
   }
 
+  dimension: acq_camp_flag  {
+    type: yesno
+    hidden: yes
+    sql: iff(${marketing_campaigns.campaign_group} = 'acq', true, false)  ;;
+  }
+
   #####################################
   #--PARAMETERS & DYNAMIC DIMENSIONS--#
   #####################################
@@ -164,6 +170,26 @@ view: paid_marketing_performance {
     sql: ${TABLE}."COST" ;;
     value_format: "$###,###.00"
     filters: [mtd_flag: "yes"]
+  }
+
+  measure: amound_spend_usd_acq {
+    label: "$ Cost Acq"
+    description: "Sum of Amount Spend of Acq camps"
+    group_label: "Platform Metrics"
+    type: sum
+    sql: ${TABLE}."COST" ;;
+    value_format: "$###,###.00"
+    filters: [acq_camp_flag: "yes"]
+  }
+
+  measure: amound_spend_usd_acq_mtd {
+    label: "$ Cost Acq MtD"
+    description: "Sum of Amount Spend of Acq camps - Month to Date"
+    group_label: "Platform Metrics"
+    type: sum
+    sql: ${TABLE}."COST" ;;
+    value_format: "$###,###.00"
+    filters: [acq_camp_flag: "yes", mtd_flag: "yes"]
   }
 
   measure: downloads {
@@ -325,6 +351,36 @@ view: paid_marketing_performance {
     value_format: "$###,###.00"
   }
 
+  measure: d_amount_spend_usd_acq {
+    label: "$ D Cost Acq"
+    type: number
+    group_label: "Dynamic Measures"
+    description: "Dynamic sum of amount spent of Acquisition campaigns. This measure is updated by Period Component parameter."
+    label_from_parameter: metric_aggregation_level
+    sql:
+      {% if metric_aggregation_level._parameter_value == 'MTD' %}
+        ${amound_spend_usd_acq_mtd}
+      {% else %}
+        ${amound_spend_usd_acq}
+      {% endif %};;
+    value_format: "$###,###.00"
+  }
+
+  measure: d_downloads {
+    label: "# D Download"
+    type: number
+    group_label: "Dynamic Measures"
+    description: "Dynamic count of download. This measure is updated by Period Component parameter."
+    label_from_parameter: metric_aggregation_level
+    sql:
+      {% if metric_aggregation_level._parameter_value == 'MTD' %}
+        ${downloads_mtd}
+      {% else %}
+        ${downloads}
+      {% endif %};;
+    value_format_name: decimal_1
+  }
+
   measure: d_num_prospects {
     label: "# D Prospect"
     type: number
@@ -415,6 +471,13 @@ view: paid_marketing_performance {
     type:  number
     group_label: "Cost per Metric"
     sql: ${d_amount_spend_usd}/NULLIF((${d_impressions}/1000),0) ;;
+    value_format: "$###,###.00"
+  }
+
+  measure: cost_per_download {
+    type:  number
+    group_label: "Cost per Metric"
+    sql: ${d_amount_spend_usd}/NULLIF(${d_downloads},0) ;;
     value_format: "$###,###.00"
   }
 
