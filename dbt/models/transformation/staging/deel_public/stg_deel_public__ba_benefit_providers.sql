@@ -1,0 +1,36 @@
+-- stg_deel_public__ba_benefit_providers.sql
+
+{{
+  config(
+    materialized = 'view',
+    schema = 'deel_public',
+    tags = ['hourly']
+  )
+}}
+
+with final as (
+    select
+        -- IDs
+        id as ba_benefit_provider_id,
+        legal_entity_id,
+        payroll_report_column_id,
+        -- Strings
+        benefit_type,
+        name as benefit_provider_name,
+        country,
+        -- Numerics
+        billing_period_rule,
+        eligibility_rule,
+        eligibility_value,
+        -- Booleans
+        -- Dates
+        -- Timestamps
+        created_at,
+        updated_at
+        -- Semi-structured data
+    from {{ source('deel_public', 'ba_benefit_providers') }}
+    where _fivetran_deleted = false
+)
+
+select *
+from final

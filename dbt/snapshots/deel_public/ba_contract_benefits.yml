@@ -1,0 +1,69 @@
+version: 2
+
+snapshots:
+  - name: deel_public__ba_contract_benefits_snapshot
+    description: |
+      Data Owner: Charles Verrell
+
+      DEV Owner: EOR
+
+      This snapshot is for tracking historical logs from our deel_public.ba_contracts_benefits data source in PostgreSQL.
+
+      Table for storing client balances
+
+    columns:
+      - name: id
+        description: |
+          {{ doc("stg_deel_public__ba_contract_benefits__ba_contract_benefit_id") }}
+        tests:
+          - unique:
+              where: "dbt_valid_to is null"
+          - not_null
+
+      - name: selected_benefit_provider_id
+        description: |
+          {{ doc("stg_deel_public__ba_contract_benefits__selected_benefit_provider_id") }}
+
+      - name: selected_benefit_provider_plan_id
+        description: |
+          {{ doc("stg_deel_public__ba_contract_benefits__selected_benefit_provider_plan_id") }}
+
+      - name: rejection_reason
+        description: |
+          {{ doc("stg_deel_public__ba_contract_benefits__rejection_reason") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_public__ba_contract_benefits__status") }}
+
+      - name: client_contribution_type
+        description: |
+          {{ doc("stg_deel_public__ba_contract_benefits__client_contribution_type") }}
+
+      - name: client_total_contribution
+        description: |
+          {{ doc("stg_deel_public__ba_contract_benefits__client_total_contribution") }}
+
+      - name: employee_total_contribution
+        description: |
+          {{ doc("stg_deel_public__ba_contract_benefits__employee_total_contribution") }}
+
+      - name: ended_at
+        description: |
+          {{ doc("stg_deel_public__ba_contract_benefits__ended_at") }}
+
+      - name: enrolled_at
+        description: |
+          {{ doc("stg_deel_public__ba_contract_benefits__enrolled_at") }}
+
+      - name: benefit_enrollment_window_starts_at
+        description: |
+          {{ doc("stg_deel_public__ba_contract_benefits__benefit_enrollment_window_starts_at") }}
+
+      - name: benefit_enrollment_window_ends_at
+        description: |
+          {{ doc("stg_deel_public__ba_contract_benefits__benefit_enrollment_window_ends_at") }}
+      
+      - name: first_billing_at
+        description: |
+          {{ doc("stg_deel_public__ba_contract_benefits__first_billing_at") }}

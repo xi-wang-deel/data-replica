@@ -176,3 +176,5 @@ sources:
       - name: ba_contract_benefit_dependents
       - name: ba_benefit_dependents
       - name: document_templates
+      - name: ba_benefit_provider_plans
+      - name: ba_benefit_providers
