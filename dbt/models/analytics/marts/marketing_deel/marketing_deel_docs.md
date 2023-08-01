@@ -70,15 +70,15 @@ doc("deel_marketing_int_attribution__prospect_multiplier")
 {% enddocs %}
 
 # salesforce_opportunities
-{% docs salesforce_opportunities__opportunity_owner_id_account_creation %}
+{% docs salesforce_opportunities__opportunity_owner_id_opportunity_creation %}
 User ID of the owner of the opportunity at the time it was created
 {% enddocs %}
 
-{% docs salesforce_opportunities__opportunity_main_contact_id_account_creation %}
+{% docs salesforce_opportunities__opportunity_main_contact_id_opportunity_creation %}
 User ID of the main contact at the time of opportunity creation
 {% enddocs %}
 
-{% docs salesforce_opportunities__opportunity_sdr_owner_id_account_creation %}
+{% docs salesforce_opportunities__opportunity_sdr_owner_id_opportunity_creation %}
 User ID of the SDR Owner at the time of opportunity creation
 {% enddocs %}
 

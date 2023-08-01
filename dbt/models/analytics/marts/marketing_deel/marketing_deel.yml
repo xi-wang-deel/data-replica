@@ -327,14 +327,14 @@ models:
           description: |
             {{ doc("int_salesforce_opportunity_revenue__opportunity_revenue_usd") }}
 
-        - name: opportunity_owner_id_account_creation
+        - name: opportunity_owner_id_opportunity_creation
           description: |
-            {{ doc("salesforce_opportunities__opportunity_owner_id_account_creation") }}
+            {{ doc("salesforce_opportunities__opportunity_owner_id_opportunity_creation") }}
 
-        - name: opportunity_main_contact_id_account_creation
+        - name: opportunity_main_contact_id_opportunity_creation
           description: |
-            {{ doc("salesforce_opportunities__opportunity_main_contact_id_account_creation") }}
+            {{ doc("salesforce_opportunities__opportunity_main_contact_id_opportunity_creation") }}
 
-        - name: opportunity_sdr_owner_id_account_creation
+        - name: opportunity_sdr_owner_id_opportunity_creation
           description: |
-            {{ doc("salesforce_opportunities__opportunity_sdr_owner_id_account_creation") }}
+            {{ doc("salesforce_opportunities__opportunity_sdr_owner_id_opportunity_creation") }}

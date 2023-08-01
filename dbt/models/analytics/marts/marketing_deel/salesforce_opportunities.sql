@@ -18,9 +18,9 @@ opportunities_daily as (
 final as (
 select
     o.*,
-    od.opportunity_owner_id as opportunity_owner_id_account_creation,
-    od.opportunity_main_contact_id as opportunity_main_contact_id_account_creation,
-    od.opportunity_sdr_owner_id as opportunity_sdr_owner_id_account_creation
+    od.opportunity_owner_id as opportunity_owner_id_opportunity_creation,
+    od.opportunity_main_contact_id as opportunity_main_contact_id_opportunity_creation,
+    od.opportunity_sdr_owner_id as opportunity_sdr_owner_id_opportunity_creation
 
 from
     opportunities o
