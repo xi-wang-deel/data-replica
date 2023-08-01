@@ -5,6 +5,7 @@ include: "../../views/dbt_eor/*.view.lkml"
 # Specific includes, order alphabetically
 include: "../../views/dbt_aml/*.view.lkml"
 include: "../../views/dbt_jira/*.view.lkml"
+include: "../../views/dbt_sales/*.view.lkml"
 include: "../../views/dbt_zendesk/*.view.lkml"
 include: "../../views/dbt_zendesk/playvox/*.view.lkml"
 include: "../../views/dbt_zendesk/chat_loads/*.view.lkml"
@@ -110,6 +111,13 @@ join: organizations_member {
     type: left_outer
     sql_on: ${requester.profile_organization_id} = ${organization.id} ;;
     relationship: one_to_one
+  }
+
+  join: customer_success_manager {
+    from: customer_success_manager
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${organization.csm_id} = ${customer_success_manager.user_id} ;;
   }
 
   join: enduser_profile {

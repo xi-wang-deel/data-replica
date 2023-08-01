@@ -9,6 +9,7 @@ include: "../views/dbt_product/*.view.lkml"
 # Specific includes, order alphabetically
 include: "../views/dbt_jira/*.view.lkml"
 include: "../views/dbt_jira/*/*.view.lkml"
+include: "../views/dbt_sales/*.view.lkml"
 include: "../views/dbt_zendesk/*.view.lkml"
 include: "../views/dbt_zendesk/chat_loads/*.view.lkml"
 
@@ -98,6 +99,13 @@ explore: fact_jira_issues {
     type: left_outer
     sql_on: ${contract.organization_id} = ${contract_organization.organization_id} or ${fact_jira_issues.ea_redlining_organization_id} = ${contract_organization.organization_id};;
     relationship: many_to_one
+  }
+
+  join: customer_success_manager {
+    from: customer_success_manager
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${contract_organization.csm_id} = ${customer_success_manager.user_id} ;;
   }
 
   join: zd_jira_links {
