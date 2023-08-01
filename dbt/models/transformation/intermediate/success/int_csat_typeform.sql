@@ -30,6 +30,11 @@ final as (
         tad.unique_record_id,
         tad.survey_id,
         tad.organization_id,
+        case
+            when tad.country_name is not null
+                then {{ dbt_utils.surrogate_key(['tad.organization_id', 'tad.country_name']) }}
+            else null
+        end as org_country_key,
         tad.profile_id,
         dtq.question_id,
         tad.answer_id,

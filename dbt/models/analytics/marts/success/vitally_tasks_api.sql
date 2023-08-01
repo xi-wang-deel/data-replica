@@ -16,18 +16,24 @@ with vitally_tasks as (
 ),
 
 vitally_accounts as (
-    select *
+    select
+        account_id,
+        organization_id
     from {{ ref('stg_vitally_deel__accounts') }}
     where organization_id is not null
 ),
 
 vitally_admins as (
-    select *
+    select
+        user_id,
+        email
     from {{ ref('stg_vitally_deel__admins') }}
 ),
 
 vitally_categories as (
-    select *
+    select
+        category_id,
+        name
     from {{ ref('stg_vitally_deel__category') }}
 ),
 
@@ -38,32 +44,31 @@ final as (
         vt.project_id,
         vt.account_id,
         vac.organization_id,
-        vt.category_id,
-        vt.assignee_id,
+        vt.task_category_id,
+        vt.task_assignee_id,
 
         -- Strings
-        vt.vitally_link,
-        vad.email as assignee_email,
-        vt.title,
-        vt.description,
-        vcat.name as category_name,
+        vt.task_vitally_link,
+        vad.email as task_assignee_email,
+        vt.task_name,
+        vt.task_description,
+        vcat.name as task_category_name,
         vt.project_name,
 
         -- Dates
-        vt.due_date,
-        vt.completed_date,
+        vt.task_due_date,
+        vt.task_completed_date,
 
         -- Timestamps
-        vt.created_at,
-        vt.tags
+        vt.task_created_at,
+        vt.task_tags
     from vitally_tasks as vt
         left join vitally_admins as vad
-            on vad.user_id = vt.assignee_id
+            on vad.user_id = vt.task_assignee_id
         left join vitally_accounts as vac
             on vac.account_id = vt.account_id
         left join vitally_categories as vcat
-            on vcat.category_id = vt.category_id
-    where vt.archived_at is null -- remove archived notes and tasks from fact table
+            on vcat.category_id = vt.task_category_id
 )
 
 select *

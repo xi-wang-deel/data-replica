@@ -43,7 +43,6 @@ vitally_objects as ( -- bring in email to the objects table because we use email
             on vad.user_id = vo.assignee_id
         left join vitally_accounts as vac
             on vac.account_id = vo.account_id
-    where vo.archived_at is null -- remove archived notes and tasks from fact table
 ),
 
 vo_unioned as (

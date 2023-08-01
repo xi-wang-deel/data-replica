@@ -439,14 +439,184 @@ models:
       
       DEV Owner: N/A
       
-      TBD
+      This model is for presenting the vitally accounts data in the analytics database.
 
     columns:
+      - name: organization_id
+        description: |
+          {{ doc("stg_vitally_deel_accounts__organization_id") }}
+
       - name: account_id
-        description: ''
-        tests:
-          - unique
-          - not_null
+        description: |
+          {{ doc("stg_vitally_deel_accounts__account_id") }}
+
+      - name: account_owner_id
+        description: |
+          {{ doc("stg_vitally_deel_accounts__account_owner_id") }}
+
+      - name: csm_id
+        description: |
+          {{ doc("stg_vitally_deel_accounts__csm_id") }}
+
+      - name: sf_csm_id
+        description: |
+          {{ doc("stg_vitally_deel_accounts__sf_csm_id") }}
+
+      - name: account_executive_id
+        description: |
+          {{ doc("stg_vitally_deel_accounts__account_executive_id") }}
+
+      - name: poc_profile_id
+        description: |
+          {{ doc("stg_vitally_deel_accounts__poc_profile_id") }}
+
+      - name: account_name
+        description: |
+          {{ doc("stg_vitally_deel_accounts__account_name") }}
+
+      - name: sf_csm_name
+        description: |
+          {{ doc("stg_vitally_deel_accounts__sf_csm_name") }}
+
+      - name: sf_csm_email
+        description: |
+          {{ doc("stg_vitally_deel_accounts__sf_csm_email") }}
+
+      - name: obm_email
+        description: |
+          {{ doc("stg_vitally_deel_accounts__obm_email") }}
+
+      - name: obm_manager_email
+        description: |
+          {{ doc("stg_vitally_deel_accounts__obm_manager_email") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_vitally_deel_accounts__status") }}
+
+      - name: handoff_tier
+        description: |
+          {{ doc("stg_vitally_deel_accounts__handoff_tier") }}
+
+      - name: cs_customer_tier
+        description: |
+          {{ doc("stg_vitally_deel_accounts__cs_customer_tier") }}
+
+      - name: onboarding_status
+        description: |
+          {{ doc("stg_vitally_deel_accounts__onboarding_status") }}
+
+      - name: mrr
+        description: |
+          {{ doc("stg_vitally_deel_accounts__mrr") }}
+
+      - name: health_score
+        description: |
+          {{ doc("stg_vitally_deel_accounts__health_score") }}
+
+      - name: eors_first_pay_cycle
+        description: |
+          {{ doc("stg_vitally_deel_accounts__eors_first_pay_cycle") }}
+
+      - name: ics_first_pay_cycle
+        description: |
+          {{ doc("stg_vitally_deel_accounts__ics_first_pay_cycle") }}
+
+      - name: shield_first_pay_cycle
+        description: |
+          {{ doc("stg_vitally_deel_accounts__shield_first_pay_cycle") }}
+
+      - name: hris_first_pay_cycle
+        description: |
+          {{ doc("stg_vitally_deel_accounts__hris_first_pay_cycle") }}
+
+      - name: pts_target_active_contracts
+        description: |
+          {{ doc("stg_vitally_deel_accounts__pts_target_active_contracts") }}
+
+      - name: initial_mrr
+        description: |
+          {{ doc("stg_vitally_deel_accounts__initial_mrr") }}
+
+      - name: is_contacted_in_last_30d
+        description: |
+          {{ doc("stg_vitally_deel_accounts__is_contacted_in_last_30d") }}
+
+      - name: has_responded_in_last_30d
+        description: |
+          {{ doc("stg_vitally_deel_accounts__has_responded_in_last_30d") }}
+
+      - name: has_csm_sent_in_last_30d
+        description: |
+          {{ doc("stg_vitally_deel_accounts__has_csm_sent_in_last_30d") }}
+
+      - name: has_csm_received_in_last_30d
+        description: |
+          {{ doc("stg_vitally_deel_accounts__has_csm_received_in_last_30d") }}
+
+      - name: is_organization_churned_vitally
+        description: |
+          {{ doc("stg_vitally_deel_accounts__is_organization_churned_vitally") }}
+
+      - name: is_onboarding_abandoned
+        description: |
+          {{ doc("stg_vitally_deel_accounts__is_onboarding_abandoned") }}
+
+      - name: is_onboarding_abandonment_addressable
+        description: |
+          {{ doc("stg_vitally_deel_accounts__is_onboarding_abandonment_addressable") }}          
+
+      - name: pts_target_first_payment_date
+        description: |
+          {{ doc("stg_vitally_deel_accounts__pts_target_first_payment_date") }}
+
+      - name: obm_assigned_date
+        description: |
+          {{ doc("stg_vitally_deel_accounts__obm_assigned_date") }}
+
+      - name: onboarding_complete_date
+        description: |
+          {{ doc("stg_vitally_deel_accounts__onboarding_complete_date") }}
+
+      - name: onboarding_abandonment_date
+        description: |
+          {{ doc("stg_vitally_deel_accounts__onboarding_abandonment_date") }}
+
+      - name: churned_at
+        description: |
+          {{ doc("stg_vitally_deel_accounts__churned_at") }}
+
+      - name: first_seen_at
+        description: |
+          {{ doc("stg_vitally_deel_accounts__first_seen_at") }}
+
+      - name: last_outbound_message_at
+        description: |
+          {{ doc("stg_vitally_deel_accounts__last_outbound_message_at") }}
+
+      - name: last_seen_at
+        description: |
+          {{ doc("stg_vitally_deel_accounts__last_seen_at") }}
+
+      - name: last_inbound_message_at
+        description: |
+          {{ doc("stg_vitally_deel_accounts__last_inbound_message_at") }}
+
+      - name: last_csm_message_received_at
+        description: |
+          {{ doc("stg_vitally_deel_accounts__last_csm_message_received_at") }}
+
+      - name: last_csm_message_sent_at
+        description: |
+          {{ doc("stg_vitally_deel_accounts__last_csm_message_sent_at") }}
+
+      - name: onboarding_check_list_completed_at
+        description: |
+          {{ doc("stg_vitally_deel_accounts__onboarding_check_list_completed_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_vitally_deel_accounts__created_at") }}
 
 
   - name: vitally_tasks_api
@@ -457,14 +627,57 @@ models:
       
       DEV Owner: N/A
       
-      TBD
+      This model is for presenting the vitally task data in the analytics database.
 
     columns:
       - name: task_id
-        description: ''
-        tests:
-          - unique
-          - not_null
+        description: |
+          {{ doc("stg_vitally_deel_tasks__task_id") }}
+
+      - name: account_id
+        description: |
+          {{ doc("stg_vitally_deel_tasks__account_id") }}
+
+      - name: task_category_id
+        description: |
+          {{ doc("stg_vitally_deel_tasks__category_id") }}
+
+      - name: task_assignee_id
+        description: |
+          {{ doc("stg_vitally_deel_tasks__assigned_to") }}
+
+      - name: task_vitally_link
+        description: |
+          {{ doc("stg_vitally_deel_tasks__vitally_link") }}
+
+      - name: task_name
+        description: |
+          {{ doc("stg_vitally_deel_tasks__name") }}
+
+      - name: task_description
+        description: |
+          {{ doc("stg_vitally_deel_tasks__description") }}
+
+      - name: project_name
+        description: |
+          {{ doc("stg_vitally_deel_tasks__project_name") }}
+
+      - name: task_due_date
+        description: |
+          {{ doc("stg_vitally_deel_tasks__due_date") }}
+
+      - name: task_completed_date
+        description: |
+          {{ doc("stg_vitally_deel_tasks__completed_date") }}
+
+      - name: task_created_at
+        description: |
+          {{ doc("stg_vitally_deel_tasks__created_at") }}
+
+      - name: task_tags
+        description: |
+          {{ doc("stg_vitally_deel_tasks__tags") }}
+          
 
   - name: vitally_notes_api
     description: |
@@ -474,14 +687,74 @@ models:
       
       DEV Owner: N/A
       
-      TBD
+      This model is for presenting the vitally notes data in the analytics database.
 
     columns:
       - name: note_id
-        description: ''
-        tests:
-          - unique
-          - not_null
+        description: |
+          {{ doc("stg_vitally_deel_notes__note_id") }}
+
+      - name: account_id
+        description: |
+          {{ doc("stg_vitally_deel_notes__account_id") }}
+
+      - name: note_category_id
+        description: |
+          {{ doc("stg_vitally_deel_notes__category_id") }}
+
+      - name: note_assignee_id
+        description: |
+          {{ doc("stg_vitally_deel_notes__author_id") }}
+
+      - name: note_vitally_link
+        description: |
+          {{ doc("stg_vitally_deel_notes__vitally_link") }}
+
+      - name: note_subject
+        description: |
+          {{ doc("stg_vitally_deel_notes__subject") }}
+
+      - name: note_description
+        description: |
+          {{ doc("stg_vitally_deel_notes__note") }}
+
+      - name: note_stage
+        description: |
+          {{ doc("stg_vitally_deel_notes__stage") }}
+
+      - name: note_false_handoff_reason
+        description: |
+          {{ doc("stg_vitally_deel_notes__false_handoff_reason") }}
+
+      - name: note_number_of_eors
+        description: |
+          {{ doc("stg_vitally_deel_notes__number_of_eors") }}
+
+      - name: is_note_qbr_declined
+        description: |
+          {{ doc("stg_vitally_deel_notes__is_qbr_declined") }}
+
+      - name: note_offboarding_date
+        description: |
+          {{ doc("stg_vitally_deel_notes__offboarding_date") }}
+
+      - name: note_due_date
+        description: |
+          {{ doc("stg_vitally_deel_notes__note_date") }}
+
+      - name: note_completed_date
+        description: |
+          {{ doc("stg_vitally_deel_notes__completed_date") }}
+
+      - name: note_created_at
+        description: |
+          {{ doc("stg_vitally_deel_notes__created_at") }}
+
+      - name: note_tags
+        description: |
+          {{ doc("stg_vitally_deel_notes__tags") }}
+
+
 
 
   - name: vitally_projects_api
@@ -492,16 +765,107 @@ models:
       
       DEV Owner: N/A
       
-      TBD
+      This model is for presenting the vitally project data in the analytics database.
 
     columns:
       - name: project_id
-        description: ''
+        description: |
+          {{ doc("stg_vitally_deel_projects__project_id") }}
         tests:
           - unique
-          - not_null
-      - name: proj_id
-        description: ''
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_vitally_deel_projects__organization_id") }}
+
+      - name: project_owner_id
+        description: |
+          {{ doc("stg_vitally_deel_projects__owner_id") }}
+
+      - name: project_category_id
+        description: |
+          {{ doc("stg_vitally_deel_projects__project_category_id") }}
+
+      - name: project_status_id
+        description: |
+          {{ doc("stg_vitally_deel_projects__project_status_id") }}
+
+      - name: project_vitally_link
+        description: |
+          {{ doc("stg_vitally_deel_projects__vitally_link") }}
+
+      - name: project_name
+        description: |
+          {{ doc("stg_vitally_deel_projects__project_name") }}
+
+      - name: project_status_name
+        description: |
+          {{ doc("stg_vitally_deel_projects__project_status") }}
+
+      - name: project_category_name
+        description: |
+          {{ doc("stg_vitally_deel_projects__project_category") }}
+
+      - name: project_country_name
+        description: |
+          {{ doc("stg_vitally_deel_projects__country") }}
+
+      - name: project_duration_in_days
+        description: |
+          {{ doc("stg_vitally_deel_projects__duration_in_days") }}
+
+      - name: project_employees_onboarded
+        description: |
+          {{ doc("stg_vitally_deel_projects__employees_onboarded") }}
+
+      - name: project_target_start_date
+        description: |
+          {{ doc("stg_vitally_deel_projects__target_start_date") }}
+
+      - name: project_actual_start_date
+        description: |
+          {{ doc("stg_vitally_deel_projects__actual_start_date") }}
+
+      - name: project_actual_completion_date
+        description: |
+          {{ doc("stg_vitally_deel_projects__actual_completion_date") }}
+
+      - name: project_target_completion_date
+        description: |
+          {{ doc("stg_vitally_deel_projects__target_completion_date") }}
+
+      - name: project_planned_go_live_date
+        description: |
+          {{ doc("stg_vitally_deel_projects__planned_go_live_date") }}
+
+      - name: project_actual_go_live_date
+        description: |
+          {{ doc("stg_vitally_deel_projects__actual_go_live_date") }}
+
+      - name: is_project_planned
+        description: |
+          {{ doc("stg_vitally_deel_projects__is_project_planned") }}
+
+      - name: is_project_go_live
+        description: |
+          {{ doc("stg_vitally_deel_projects__is_project_go_live") }}
+
+      - name: is_project_go_live_by_pgl
+        description: |
+          {{ doc("stg_vitally_deel_projects__is_project_go_live_by_pgl") }}          
+
+      - name: is_project_abandoned
+        description: |
+          {{ doc("stg_vitally_deel_projects__is_project_abandoned") }}          
+
+      - name: is_project_active
+        description: |
+          {{ doc("stg_vitally_deel_projects__is_project_active") }}          
+
+      - name: project_created_at
+        description: |
+          {{ doc("stg_vitally_deel_projects__created_at") }}
+
 
 
 
@@ -837,7 +1201,9 @@ models:
 
       - name: _fivetran_synced
         description: |
-          {{ doc("stg_time_to_reply_deel_emails___fivetran_synced") }}          
+          {{ doc("stg_time_to_reply_deel_emails___fivetran_synced") }}         
+          
+          
 
 
 exposures:
@@ -871,6 +1237,18 @@ exposures:
       This page is dedicated to the Looker explore derived from the PTS Contracts Model. We connect to the pts_contracts model for this explore to build our BI visualizations.
     depends_on:
       - ref('pts_contracts')
+    owner:
+      name: Trevor Pahigian
+      email: trevor.pahigian@deel.com
+
+  - name: vitally_projects
+    type: dashboard
+    url: https://deel.cloud.looker.com/explore/success/vitally_projects
+    description: 'This page is dedicated for the Vitally Projects explore which is built from the Projects, Tasks, and CSAT data models.'
+    depends_on:
+      - ref('vitally_projects_api')
+      - ref('vitally_tasks_api')
+      - ref('csat_typeform')
     owner:
       name: Trevor Pahigian
       email: trevor.pahigian@deel.com

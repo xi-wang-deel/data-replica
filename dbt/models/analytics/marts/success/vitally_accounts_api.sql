@@ -34,12 +34,7 @@ with final as (
 
         -- Numerics
         mrr,
-        nps_promoter_count,
-        nps_passive_count,
-        nps_detractor_count,
-        user_count,
         health_score,
-        nps_score,
         eors_first_pay_cycle,
         ics_first_pay_cycle,
         shield_first_pay_cycle,
@@ -57,8 +52,6 @@ with final as (
         is_onboarding_abandonment_addressable,
 
         -- Dates
-        trial_end_date,
-        next_renewal_date,
         pts_target_first_payment_date,
         obm_assigned_date,
         onboarding_complete_date,

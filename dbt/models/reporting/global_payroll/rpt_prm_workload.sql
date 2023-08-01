@@ -217,7 +217,7 @@ gp_onboarding as (
         date_trunc(month, current_date()) as date_month,
         project_country_code,
         count(distinct organization_id) as count_gp_organization_onboarding,
-        sum(employees_onboarded) as count_gp_employees_onboarding
+        sum(project_employees_onboarded) as count_gp_employees_onboarding
     from {{ ref('vitally_projects_api') }}
     where is_project_active = true
         and project_category_id = 'cbdddb48-6774-438f-b6a6-a3256d815e0d'

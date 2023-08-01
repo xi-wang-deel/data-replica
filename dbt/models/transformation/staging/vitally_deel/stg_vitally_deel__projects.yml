@@ -19,6 +19,7 @@ models:
           {{ doc("stg_vitally_deel_projects__project_id") }}
         tests:
           - unique
+          - not_null
 
       - name: organization_id
         description: |
@@ -36,7 +37,7 @@ models:
         description: |
           {{ doc("stg_vitally_deel_projects__project_status_id") }}
 
-      - name: vitally_link
+      - name: project_vitally_link
         description: |
           {{ doc("stg_vitally_deel_projects__vitally_link") }}
 
@@ -52,39 +53,39 @@ models:
         description: |
           {{ doc("stg_vitally_deel_projects__project_category") }}
 
-      - name: country_name
+      - name: project_country_name
         description: |
           {{ doc("stg_vitally_deel_projects__country") }}
 
-      - name: duration_in_days
+      - name: project_duration_in_days
         description: |
           {{ doc("stg_vitally_deel_projects__duration_in_days") }}
 
-      - name: employees_onboarded
+      - name: project_employees_onboarded
         description: |
           {{ doc("stg_vitally_deel_projects__employees_onboarded") }}
 
-      - name: target_start_date
+      - name: project_target_start_date
         description: |
           {{ doc("stg_vitally_deel_projects__target_start_date") }}
 
-      - name: actual_start_date
+      - name: project_actual_start_date
         description: |
           {{ doc("stg_vitally_deel_projects__actual_start_date") }}
 
-      - name: actual_completion_date
+      - name: project_actual_completion_date
         description: |
           {{ doc("stg_vitally_deel_projects__actual_completion_date") }}
 
-      - name: target_completion_date
+      - name: project_target_completion_date
         description: |
           {{ doc("stg_vitally_deel_projects__target_completion_date") }}
 
-      - name: planned_go_live_date
+      - name: project_planned_go_live_date
         description: |
           {{ doc("stg_vitally_deel_projects__planned_go_live_date") }}
 
-      - name: actual_go_live_date
+      - name: project_actual_go_live_date
         description: |
           {{ doc("stg_vitally_deel_projects__actual_go_live_date") }}
           
@@ -108,10 +109,6 @@ models:
         description: |
           {{ doc("stg_vitally_deel_projects__is_project_active") }}          
 
-      - name: archived_at
-        description: |
-          {{ doc("stg_vitally_deel_projects__archived_at") }}
-
-      - name: created_at
+      - name: project_created_at
         description: |
           {{ doc("stg_vitally_deel_projects__created_at") }}

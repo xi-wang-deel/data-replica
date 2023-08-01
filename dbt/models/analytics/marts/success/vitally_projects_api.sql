@@ -15,6 +15,13 @@ with projects as (
     from {{ ref('stg_vitally_deel__projects') }}
 ),
 
+admins as (
+    select
+        user_id,
+        email
+    from {{ ref('stg_vitally_deel__admins') }}
+),
+
 country_data as (
     select
         name,
@@ -22,15 +29,15 @@ country_data as (
     from {{ ref('countries') }}
 ),
 
-admins as (
-    select *
-    from {{ ref('stg_vitally_deel__admins') }}
-),
-
 final as (
     select
         p.project_id,
         p.organization_id,
+        case
+            when p.project_country_name is not null
+                then {{ dbt_utils.surrogate_key(['p.organization_id', 'p.project_country_name']) }}
+            else null
+        end as project_org_country_key,
         p.project_entity_id,
         p.project_owner_id,
         p.project_category_id,
@@ -40,17 +47,17 @@ final as (
         -- Strings
         a.email as project_owner_email,
         p.project_name,
-        p.project_status,
+        p.project_status_name,
         p.project_category_name,
         p.project_country_name,
         c.alpha_2 as project_country_code,
 
         -- Numerics
-        p.duration_in_days,
-        p.employees_onboarded,
-        datediff(day, p.project_created_at, p.actual_go_live_date) as days_to_go_live,
-        datediff(day, p.project_created_at, p.actual_completion_date) as days_to_onboard,
-        datediff(month, p.planned_go_live_date, current_date) as months_since_pgl,
+        p.project_duration_in_days,
+        p.project_employees_onboarded,
+        datediff(day, p.project_created_at, p.project_actual_go_live_date) as project_days_to_go_live,
+        datediff(day, p.project_created_at, p.project_actual_completion_date) as project_days_to_onboard,
+        datediff(month, p.project_planned_go_live_date, current_date) as project_months_since_pgl,
 
         -- Booleans
         p.is_project_completed,
@@ -61,12 +68,12 @@ final as (
         p.is_project_active,
 
         -- Dates
-        p.target_start_date,
-        p.actual_start_date,
-        p.actual_completion_date,
-        p.target_completion_date,
-        p.planned_go_live_date,
-        p.actual_go_live_date,
+        p.project_target_start_date,
+        p.project_actual_start_date,
+        p.project_actual_completion_date,
+        p.project_target_completion_date,
+        p.project_planned_go_live_date,
+        p.project_actual_go_live_date,
 
         -- Timestamps
         p.project_created_at

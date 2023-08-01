@@ -30,7 +30,7 @@ final as (
         cct.question_id,
         cct.answer_id,
         cct.endpoint,
-        {{ dbt_utils.surrogate_key(['cct.organization_id', 'cct.country_name']) }} as org_country_key,
+        cct.org_country_key,
 
         -- Strings
         cct.country_name,
