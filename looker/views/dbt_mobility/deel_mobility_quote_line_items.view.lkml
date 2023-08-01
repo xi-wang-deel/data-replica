@@ -86,7 +86,7 @@ view: deel_mobility_quote_line_items {
   measure: sum_fees_local_currency {
     type: sum
     drill_fields: [quote_line_drill*]
-    sql: ${amount} ;;
+    sql: ${local_amount} ;;
   }
 
    measure: sum_fees_usd {
@@ -98,6 +98,6 @@ view: deel_mobility_quote_line_items {
 ##### SETS #####
 
   set: quote_line_drill {
-    fields: [quote_id, invoice_id, amount, transaction_currency, name]
+    fields: [quote_id, invoice_id, local_amount, transaction_currency, name]
   }
 }

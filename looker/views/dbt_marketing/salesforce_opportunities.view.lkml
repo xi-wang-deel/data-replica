@@ -263,6 +263,16 @@ view: salesforce_opportunities {
       end ;;
   }
 
+  dimension: d_opportunity_sales_qualified_date {
+    group_label: "Dynamic Dimension"
+    sql:
+      case
+        when {% parameter salesforce_opportunities.period_component %} = 'Day' then  to_char(${sales_qualified_date})
+        when {% parameter salesforce_opportunities.period_component %} = 'Month' then to_char(${sales_qualified_month})
+        when {% parameter salesforce_opportunities.period_component %} = 'Quarter' then to_char(${sales_qualified_quarter})
+      end ;;
+  }
+
   dimension: d_opportunity_close_date {
     group_label: "Dynamic Dimension"
     sql:
@@ -440,7 +450,7 @@ view: salesforce_opportunities {
   }
 
   set: drill_set {
-    fields: [organization_id, opportunity_name, opportunity_created_date, opportunity_close_date, opportunity_owner_id, stage_name, opportunity_sdr_owner_id]
+    fields: [organization_id, opportunity_name, opportunity_created_date, sales_qualified_date, opportunity_close_date, opportunity_owner_id, stage_name, opportunity_sdr_owner_id]
   }
 
   ########################
