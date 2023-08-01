@@ -442,3 +442,15 @@ explore: deel_mobility_additional_immigration_fees {
     sql_on: ${deel_mobility_additional_immigration_fees.contract_oid} = ${fact_contracts.contract_oid} ;;
   }
 }
+
+explore: mobility_tickets_over_time_by_type {
+  view_label: "Mobility Jira vs. Platform Tickets"
+
+  join: fact_jira_issues {
+    view_label: "Jira Issues"
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${mobility_tickets_over_time_by_type.id} = ${fact_jira_issues.id} and ${mobility_tickets_over_time_by_type.process} = "jira";;
+    fields: [fact_jira_issues.id, fact_jira_issues.assignee, fact_jira_issues.issue_description, fact_jira_issues.created_day_date]
+  }
+}

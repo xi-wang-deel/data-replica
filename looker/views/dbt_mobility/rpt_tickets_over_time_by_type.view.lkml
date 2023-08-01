@@ -17,7 +17,7 @@ view: mobility_tickets_over_time_by_type {
       year
     ]
     datatype: date
-    sql: ${TABLE}."CREATED_AT" ;;
+    sql: ${TABLE}."CREATED_DATE" ;;
   }
 
   dimension_group: closed {
@@ -56,8 +56,40 @@ view: mobility_tickets_over_time_by_type {
     sql: ${TABLE}."STATUS" ;;
   }
 
+  dimension: project_key {
+    type: string
+    sql: ${TABLE}."PROJECT_KEY" ;;
+  }
+
+  dimension: ticket_url {
+    type: string
+    sql: ${TABLE}."TICKET_URL" ;;
+  }
+
+  dimension: reporter_name {
+    type: string
+    sql: ${TABLE}."REPORTER_NAME" ;;
+  }
+
   measure: count {
     type: count
-    drill_fields: [id]
+    drill_fields: [drills*]
   }
+
+  measure: count_jira {
+    type: count
+    filters: [type: "jira"]
+    drill_fields: [drills*]
+  }
+
+  measure: count_platform {
+    type: count
+    filters: [type: "platform"]
+    drill_fields: [drills*]
+  }
+
+set: drills {
+  fields: [id, type, process, status, project_key, reporter_name, ticket_url, created_date, closed_date ]
+}
+
 }
