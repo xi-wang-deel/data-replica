@@ -914,7 +914,45 @@ dimension_group: sla_start_timer{
   dimension: release_date {
     label: "GTM Release Date"
     type: date
-    sql: ${TABLE}."RELEASE_DATE";;
+    sql: ${TABLE}."CURRENT_RELEASE_DATE";;
+  }
+
+    dimension_group: latest_release_date_group{
+    type: time
+    datatype: datetime
+    label: "GTM Latest Release Date"
+    timeframes: [
+      raw,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    #convert_tz: no
+    sql: ${TABLE}."CURRENT_RELEASE_DATE" ;;
+  }
+
+  dimension_group: first_release_date_group{
+    type: time
+    datatype: datetime
+    label: "GTM Original Release Date"
+    timeframes: [
+      raw,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    #convert_tz: no
+    sql: ${TABLE}."FIRST_RELEASE_DATE" ;;
+  }
+
+  dimension: release_date_change {
+    label: "Change in release date - days"
+    type: number
+    sql: datediff(day,${latest_release_date_group_date},${first_release_date_group_date});;
   }
 
   dimension: release_pm {
