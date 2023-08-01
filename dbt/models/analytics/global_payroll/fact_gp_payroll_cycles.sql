@@ -1,3 +1,5 @@
+-- fact_gp_payroll_cycles.sql
+
 {{ config(
     materialized = "table",
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
@@ -107,7 +109,9 @@ final as (
         gp_calendar.last_payroll_processed_at,
         gp_calendar.first_payroll_approved_at,
         gp_calendar.last_payroll_approved_at,
-        gp_calendar.calendar_updated_at
+        gp_calendar.calendar_updated_at,
+        gp_calendar.first_payslip_published_at,
+        gp_calendar.last_payslip_published_at
 
     from gp_calendar
     left join calendar_comparison

@@ -1,3 +1,5 @@
+-- int_payroll_calendar_steps_mapped.sql
+
 {{
   config(
     materialized = 'table',
@@ -20,6 +22,16 @@ cycle_steps as (
 gp_calendar as (
     select *
     from {{ ref('stg_deel_employment__payroll_calendar') }}
+),
+
+gp_packages as (
+    select
+        payroll_event_external_id,
+        min(published_at) as first_payslip_published_at,
+        iff(max(published_at) = min(published_at), null, max(published_at)) as last_payslip_published_at
+    from {{ ref('stg_deel_public__payroll_packages') }}
+    where package_type = 'GPPayslips'
+    group by 1
 ),
 
 final as (
@@ -62,7 +74,9 @@ final as (
         cycle_steps.last_payroll_processed_at,
         cycle_steps.first_payroll_approved_at,
         cycle_steps.last_payroll_approved_at,
-        gp_calendar.updated_at as calendar_updated_at
+        gp_calendar.updated_at as calendar_updated_at,
+        gp_packages.first_payslip_published_at,
+        gp_packages.last_payslip_published_at
 
     from gp_payroll_events
     left join gp_calendar
@@ -70,6 +84,8 @@ final as (
         and gp_calendar.cycle_start_date = gp_payroll_events.cycle_start_date
     left join cycle_steps
         on gp_payroll_events.payroll_event_id = cycle_steps.payroll_event_id
+    left join gp_packages
+        on gp_payroll_events.payroll_event_id = gp_packages.payroll_event_external_id
 )
 
 select *
