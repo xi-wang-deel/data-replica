@@ -154,11 +154,11 @@ view: fact_eor_employee_onboarding_logs {
 
   measure: pct_event_duration_above_x_hours {
     type: number
-    label: "% actions breaching SLA (24h)"
-    sql: count(case when ${duration_in_hours} > 24 then 1 end) / nullif(${count}, 0) ;;
+    label: "% actions breaching SLA (24h or use sla_hours parameter)"
+    sql: count(case when ${duration_in_hours} > {% parameter sla_hours %} then 1 end) / nullif(${count}, 0) ;;
     value_format_name: percent_1
     drill_fields: [detail*]
-    description: "Percantage of actions processed above 24 hours."
+    description: "Percantage of actions processed above number of hours set in the sla_hours parameter (dafault = 24h)."
   }
 
   measure: count_ea_sent {
@@ -881,5 +881,11 @@ view: fact_eor_employee_onboarding_logs {
     allowed_value: { value: "Month" }
     allowed_value: { value: "Quarter" }
     default_value: "Month"
+  }
+
+  parameter: sla_hours {
+    label: "SLA hours"
+    type: number
+    default_value: "24"
   }
 }

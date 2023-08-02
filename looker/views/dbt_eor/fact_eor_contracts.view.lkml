@@ -30,7 +30,6 @@ view: fact_eor_contracts {
     type: string
     default_value: "Current Day - MTD"
     allowed_value: {value: "Current Day - MTD"}
-    allowed_value: {value: "Current Day"}
     allowed_value: {value: "End of the month"}
     allowed_value: {value: "1"}
     allowed_value: {value: "2"}
@@ -766,6 +765,39 @@ view: fact_eor_contracts {
     sql:  ${TABLE}."HAS_FIXED_ADJUSTMENT_FROM_QUOTE_FLOW" ;;
     description: "Whether contract is a definite one"
   }
+
+  # ONBOARDING CANCELLATION OR DELAYS
+
+  dimension: is_tenure_shorter_than_6_months {
+    group_label: "Tenure"
+    type: yesno
+    sql:  ${TABLE}."IS_TENURE_SHORTER_THAN_6_MONTHS" ;;
+  }
+
+  dimension: termination_end_date {
+    group_label: "Tenure"
+    type: yesno
+    sql:  ${TABLE}."TERMINATION_END_DATE" ;;
+  }
+
+  dimension: cancellation_reason {
+    group_label: "Onboarding related"
+    type: string
+    sql:  ${TABLE}."CANCELLATION_REASON" ;;
+  }
+
+  dimension: cancellation_message {
+    group_label: "Onboarding related"
+    type: string
+    sql:  ${TABLE}."CANCELLATION_MESSAGE" ;;
+  }
+
+  dimension: is_employee_onboarding_delayed {
+    group_label: "Onboarding related"
+    type: yesno
+    sql:  ${TABLE}."IS_EMPLOYEE_ONBOARDING_DELAYED" ;;
+  }
+
 
   ################
   #---  SETS  ---#

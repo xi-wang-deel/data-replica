@@ -252,6 +252,16 @@ view: fact_eor_employee_onboarding_flows {
     sql: ${TABLE}."EA_SIGNING_PAUSED_ESTIMATED_RESUME_DATE" ;;
   }
 
+  dimension: cancellation_actioner_email {
+    type: string
+    sql: ${TABLE}."CANCELLATION_ACTIONER_EMAIL" ;;
+  }
+
+  dimension: cancellation_actioner_type {
+    type: string
+    sql: ${TABLE}."CANCELLATION_ACTIONER_TYPE" ;;
+  }
+
 
 #####################################
 #    ONBOARDING STEPS - TIMESTAMPS  #
@@ -1564,6 +1574,14 @@ view: fact_eor_employee_onboarding_flows {
       eor.eor_name,
       eor_contracts_base.start_date,
       eor_contracts_base.actual_start_date,
+      organization.organization_id,
+      organization.company_name,
+      organization.csm_tier,
+      organization.csm_email,
+      eor_contracts_base.cancellation_reason,
+      eor_contracts_base.cancellation_message,
+      cancellation_actioner_type,
+      cancellation_actioner_email,
       created_time,
       deel_countersigned_ea_timestamp_time,
       cancelled_time,
