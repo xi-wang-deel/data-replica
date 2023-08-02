@@ -247,6 +247,12 @@ view: salesforce_opportunities {
     sql: date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${TABLE}."OPPORTUNITY_CREATED_AT" )  ;;
   }
 
+  dimension: mtd_sales_qualified_flag  {
+    type: yesno
+    hidden: yes
+    sql: date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${TABLE}."SALES_QUALIFIED_DATE" )  ;;
+  }
+
 
   ##########################
   #---DYNAMIC DIMENSIONS---#
@@ -357,6 +363,18 @@ view: salesforce_opportunities {
     filters: [
       sales_qualified_date: "-NULL"
       ]
+  }
+
+  measure: num_sales_qualified_opportunities_mtd {
+    type: count
+    label: "# SQO MtD"
+    description: "Count of sales qualified Opportunities, month to date"
+    group_label: "Counts"
+    drill_fields: [drill_set*]
+    filters: [
+      sales_qualified_date: "-NULL",
+      mtd_sales_qualified_flag: "Yes"
+    ]
   }
 
   measure: sum_ic_product {
@@ -482,6 +500,19 @@ view: salesforce_opportunities {
         ${num_closed_opportunities_mtd}
       {% else %}
         ${num_closed_opportunities}
+      {% endif %};;
+    drill_fields: [drill_set*]
+  }
+
+  measure: d_sqo {
+    type: number
+    group_label: "Dynamic Measures"
+    label_from_parameter: metric_aggregation_level
+    sql:
+      {% if  metric_aggregation_level._parameter_value == 'MTD' %}
+        ${num_sales_qualified_opportunities_mtd}
+      {% else %}
+        ${num_sales_qualified_opportunities}
       {% endif %};;
     drill_fields: [drill_set*]
   }
