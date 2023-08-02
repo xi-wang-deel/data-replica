@@ -3,7 +3,7 @@ version: 2
 models:
   - name: stg_deel_employment__payroll_event_steps
     description: |
-      Data Owner: Yujun Liu, Payroll Analytics
+      Data Owner: Joao Ducatti, Payroll Analytics
       Slack Channel ID: C05BGTUMZ9Q
 
       DEV Owner: N/A

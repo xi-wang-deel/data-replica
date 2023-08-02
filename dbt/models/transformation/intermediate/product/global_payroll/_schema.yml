@@ -4,7 +4,7 @@ models:
 
   - name: int_gp_employment_payroll_events_joined
     description: |
-      Data Owner: Payroll Analytics
+      Data Owner: Joao Ducatti, Payroll Analytics
 
       DEV Owner: GP
 
@@ -65,7 +65,7 @@ models:
 
   - name: int_gp_employments_enriched
     description: |
-      Data Owner: Payroll Analytics
+      Data Owner: Joao Ducatti, Payroll Analytics
 
       DEV Owner: GP
 
@@ -125,7 +125,7 @@ models:
 
   - name: int_payroll_event_steps_mapped
     description: |
-      Data Owner: Payroll Analytics
+      Data Owner: Joao Ducatti, Payroll Analytics
 
       DEV Owner: GP
 
@@ -139,7 +139,7 @@ models:
 
   - name: int_gp_payroll_events
     description: |
-      Data Owner: Payroll Analytics
+      Data Owner: Joao Ducatti, Payroll Analytics
 
       DEV Owner: GP
 
@@ -153,7 +153,7 @@ models:
 
   - name: int_payroll_calendar_steps_mapped
     description: |
-      Data Owner: Payroll Analytics
+      Data Owner: Joao Ducatti, Payroll Analytics
 
       DEV Owner: GP
 
