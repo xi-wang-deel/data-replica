@@ -790,7 +790,7 @@ dimension_group: sla_start_timer{
   dimension: was_declined {
     label: "Was Declined?"
     type: yesno
-    sql: ${TABLE}."LABEL_WAS_DECLINED";;
+    sql: ${TABLE}."RESOLUTION" = 'Declined';;
     description: "When ticket labeled as declined"
   }
 

@@ -6176,7 +6176,7 @@ view: tickets{
 
 
   set: tickets_view_pure_set {
-    fields: [created_date, custom_root_cause_support, custom_root_cause_employee_experience, core_ops_program, ticket_escalated_from, escalated_side_ticket_id, is_resolution_sla_breached, is_requester_wait_time_sla_breached, is_first_reply_sla_breached,
+    fields: [created_date, created_month, priority, last_chat_load_root_cause, custom_root_cause_support, custom_root_cause_employee_experience, core_ops_program, ticket_escalated_from, escalated_side_ticket_id, is_resolution_sla_breached, is_requester_wait_time_sla_breached, is_first_reply_sla_breached,
             is_resolution_or_frt_breached, is_next_reply_sla_breached, average_minutes_first_reply_time, average_minutes_next_reply_time, resolution_time_breached_at_raw, requester_wait_time_breached_at_raw, root_cause_team, domain, domain_product_team, custom_employee_country, standardised_custom_employee_country, days_since_updated,
             group_id, last_updated_raw, organization_id, priority_raw, priority_rank, recipient, status, subject, submitter_name, ticket_form_id, ticket_link, type, updated_raw, via_channel, via_channel_category, first_group_ever, second_group_ever, last_group_ever, form_name, request_type,
             last_agent_comment_created_at_raw, last_requestor_comment_created_at_raw, hours_since_last_agent_comment, last_employee_experience_comment_created_at_raw, last_payroll_comment_created_at_raw, last_customer_support_comment_created_at_raw, last_ex_or_payroll_comment_created_at_raw, number_of_comments, number_of_ex_comments, times_reopened, times_l2_escalated,
