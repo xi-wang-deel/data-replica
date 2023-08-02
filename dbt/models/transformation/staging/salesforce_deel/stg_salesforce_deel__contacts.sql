@@ -28,7 +28,7 @@ with final as (
         partner_lead_source_c as partner_lead_source,
         contact_status_details_c as status_details,
         sub_status_details_c as sub_status,
-        company_size_c as company_size,
+        team_size_segment_c as contact_company_size,
 
         -- Ints
         of_scheduled_demos_c as num_scheduled_demos,

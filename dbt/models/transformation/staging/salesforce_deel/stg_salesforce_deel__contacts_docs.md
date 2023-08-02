@@ -64,7 +64,7 @@ Product that the contact has shown interest in
 {% enddocs %}
 
 {% docs stg_salesforce_deel_contacts__company_size %}
-Number of employees in the contact's company, according to form input
+Number of employees in the contact's company, according to form input. From the Contact object
 {% enddocs %}
 
 {% docs stg_salesforce_deel_contacts__hubspot_id %}
