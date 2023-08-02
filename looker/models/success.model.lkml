@@ -141,12 +141,12 @@ explore: vitally_projects_api {
     relationship: many_to_one
     sql_on: ${vitally_projects_api.project_owner_email} = ${dim_salesforce_user.user_email} ;;
   }
-  join: dim_salesforce_user_b {
+  join: dim_salesforce_user__task {
     from: dim_salesforce_user
     view_label: "Vitally Task Assignee"
     type: left_outer
     relationship: many_to_one
-    sql_on: ${vitally_tasks_api.task_assignee_id} = ${dim_salesforce_user.user_email} ;;
+    sql_on: ${vitally_tasks_api.task_assignee_email} = ${dim_salesforce_user__task.user_email} ;;
   }
 }
 
