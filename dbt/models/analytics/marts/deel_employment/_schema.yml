@@ -64,7 +64,12 @@ models:
 
       - name: last_cycle_generated_start_date
         description: |
-          {{ doc("deel_employment__dim_deel_employment_employments__last_cycle_generated_start_date") }} 
+          {{ doc("deel_employment__dim_deel_employment_employments__last_cycle_generated_start_date") }}
+
+      - name: last_payment_at
+        description: |
+          {{ doc("deel_employment__dim_deel_employment_employments__last_payment_at") }}          
+          
 
   - name: fact_deel_employment_payroll_cycles
     description: |

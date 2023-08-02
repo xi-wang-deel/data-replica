@@ -40,6 +40,7 @@ final as (
 
         -- Dates
         contracts.eor_expected_pay_date,
+        contracts.last_payment_at,
         employments.starter_cycle_start_date,
         employments.leaver_cycle_start_date,
         employments.first_cycle_generated_start_date,

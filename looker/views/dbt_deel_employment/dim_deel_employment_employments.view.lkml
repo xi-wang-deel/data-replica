@@ -40,6 +40,13 @@ view: dim_deel_employment_employments {
     datatype: date
     sql: ${TABLE}."FIRST_CYCLE_GENERATED_START_DATE" ;;
   }
+  dimension_group: last_payment_at {
+    type: time
+    timeframes: [raw, date, week, month, quarter, year]
+    convert_tz: no
+    datatype: date
+    sql: ${TABLE}."LAST_PAYMENT_AT" ;;
+  }
   dimension: gp_contract_id {
     type: number
     sql: ${TABLE}."GP_CONTRACT_ID" ;;
