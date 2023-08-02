@@ -287,6 +287,7 @@ final as (
         ji.is_this_for_eor_or_gp,
         ji.fincrime_type_of_review_requested,
         ji.fincrime_type_of_fraud_incident,
+        ji.fincrime_accounts_count,
         cea.assignees,
         case
             when ji.project_key in ('OSHD', 'COHD') and ji.issue_type = 'Subtask' and ji.escalated_to in ('Employee Experience', 'HR Experience') then 'Employee Experience Service Desk'
