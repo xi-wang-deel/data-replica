@@ -355,7 +355,7 @@ final as (
         msa.is_offboarding_fee_required,
         -- Termination end date
         ted.end_date::timestamp_ntz as termination_end_date,
-        ted.end_date::timestamp_ntz - interval '6 months' < actual_start_date as is_tenure_shorter_than_6_months
+        ted.end_date::timestamp_ntz - interval '6 months' + interval '1 day' < actual_start_date::timestamp_ntz as is_tenure_shorter_than_6_months
 
 
     from
