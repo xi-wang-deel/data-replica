@@ -6,8 +6,11 @@
     unique_key = 'client_method_id',
     strategy = 'check',
     check_cols = 'all',
+    enabled = false,
   )
 }}
+
+-- this snapshot is disabled
 
 select
     id as client_method_id,
