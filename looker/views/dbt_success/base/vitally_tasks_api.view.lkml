@@ -7,97 +7,115 @@ view: vitally_tasks_api {
     sql: ${TABLE}."ACCOUNT_ID" ;;
   }
   dimension: task_assignee_email {
+    description: "The email of the Vitally Admin who is assigned to the Task"
     type: string
-    sql: ${TABLE}."ASSIGNEE_EMAIL" ;;
+    sql: ${TABLE}."TASK_ASSIGNEE_EMAIL" ;;
   }
   dimension: task_assignee_id {
+    description: "The ID of the Vitally Admin who is assigned to the Task"
     type: string
-    sql: ${TABLE}."ASSIGNEE_ID" ;;
+    sql: ${TABLE}."TASK_ASSIGNEE_ID" ;;
   }
   dimension: task_category_id {
+    description: "The ID of the Vitally Category the task belongs to"
     type: string
-    sql: ${TABLE}."CATEGORY_ID" ;;
+    sql: ${TABLE}."TASK_CATEGORY_ID" ;;
   }
   dimension: task_category_name {
+    description: "The name of the Vitally Note Category the Note belongs to"
     type: string
-    sql: ${TABLE}."CATEGORY_NAME" ;;
+    sql: ${TABLE}."TASK_CATEGORY_NAME" ;;
   }
   dimension_group: task_completed {
+    description: "The timestamp of when the Task was completed"
     type: time
     timeframes: [raw, date, week, month, quarter, year]
     convert_tz: no
     datatype: date
-    sql: ${TABLE}."COMPLETED_DATE" ;;
+    sql: ${TABLE}."TASK_COMPLETED_DATE" ;;
   }
   dimension_group: task_created {
+    description: "The timestamp for when the task was created"
     type: time
     timeframes: [raw, time, date, week, month, quarter, year]
-    sql: CAST(${TABLE}."CREATED_AT" AS TIMESTAMP_NTZ) ;;
+    sql: ${TABLE}."TASK_CREATED_AT" ;;
   }
   dimension: task_description {
+    description: "The body of the Task, may include HTML"
     type: string
-    sql: ${TABLE}."DESCRIPTION" ;;
+    sql: ${TABLE}."TASK_DESCRIPTION" ;;
   }
   dimension_group: task_due {
+    description: "The date-time of when the object is due"
     type: time
     timeframes: [raw, date, week, month, quarter, year]
     convert_tz: no
     datatype: date
-    sql: ${TABLE}."DUE_DATE" ;;
+    sql: ${TABLE}."TASK_DUE_DATE" ;;
   }
   dimension: organization_id {
+    description: "Internal Deel organization ID"
     type: number
     sql: ${TABLE}."ORGANIZATION_ID" ;;
   }
   dimension: project_id {
+    description: "Extracted ID to the task's project"
     type: string
     sql: ${TABLE}."PROJECT_ID" ;;
   }
   dimension: project_name {
+    description: "Extracted title to the task's project"
     type: string
     sql: ${TABLE}."PROJECT_NAME" ;;
   }
   dimension: task_tags {
+    description: "An array of string tags to associate to the task"
     type: string
-    sql: ${TABLE}."TAGS" ;;
+    sql: ${TABLE}."TASK_TAGS" ;;
   }
   dimension: task_id {
+    description: "Vitally's unique ID for the Task"
     primary_key: yes
     type: string
     sql: ${TABLE}."TASK_ID" ;;
   }
-  dimension: task_title {
+  dimension: task_name {
+    description: "The subject or title of the Task"
     type: string
-    sql: ${TABLE}."TITLE" ;;
+    sql: ${TABLE}."TASK_NAME" ;;
   }
   dimension: task_vitally_link {
+    description: "Link to the task in Vitally's external UI"
     type: string
-    sql: ${TABLE}."VITALLY_LINK" ;;
+    sql: ${TABLE}."TASK_VITALLY_LINK" ;;
+    link: {
+      label: "Vitally Task"
+      url: "{{ value }}"
+    }
   }
 
-
-
   dimension: is_task_completed {
-    description: "Returns TRUE if there completed date is present for a task."
+    description: "Returns TRUE if there completed date is present for a task"
     type: yesno
     sql: ${task_completed_date} is not null ;;
   }
 
 
-
-
   measure: count_tasks {
+    description: "Count of tasks in the dataset"
     type: count
     drill_fields: [object_details*]
   }
 
   measure: count_tasks_completed {
+    description: "Count of tasks where is_task_completed is true"
     type: count
     filters: [is_task_completed: "Yes"]
     drill_fields: [object_details*]
   }
 
   measure: pct_tasks_completed {
+    description: "Percent of tasks completed out of all tasks"
     type: number
     value_format_name: percent_0
     sql: (${count_tasks_completed}) / nullif(${count_tasks}, 0) ;;
@@ -109,7 +127,7 @@ view: vitally_tasks_api {
       task_vitally_link,
       task_assignee_email,
       task_category_id,
-      task_title,
+      task_name,
       task_tags,
       project_name,
       task_created_date,

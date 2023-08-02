@@ -122,6 +122,13 @@ explore: vitally_projects_api {
     relationship: one_to_many
     sql_on: ${vitally_projects_api.project_id} = ${vitally_tasks_api.project_id} ;;
   }
+  join: csat_typeform {
+    view_label: "CSAT Typeform"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${vitally_projects_api.project_org_country_key} = ${csat_typeform.org_country_key}
+            and ${vitally_projects_api.project_category_id} = 'cbdddb48-6774-438f-b6a6-a3256d815e0d' ;;
+  }
   join: dim_organization {
     view_label: "Organization"
     type: left_outer

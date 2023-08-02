@@ -5,88 +5,92 @@ view: vitally_notes_api {
     type: string
     sql: ${TABLE}."ACCOUNT_ID" ;;
   }
-  dimension: assignee_email {
+  dimension: note_assignee_email {
     type: string
-    sql: ${TABLE}."ASSIGNEE_EMAIL" ;;
+    sql: ${TABLE}."NOTE_ASSIGNEE_EMAIL" ;;
   }
-  dimension: assignee_id {
+  dimension: note_assignee_id {
     type: string
-    sql: ${TABLE}."ASSIGNEE_ID" ;;
+    sql: ${TABLE}."NOTE_ASSIGNEE_ID" ;;
   }
-  dimension: category_id {
+  dimension: note_category_id {
     type: string
-    sql: ${TABLE}."CATEGORY_ID" ;;
+    sql: ${TABLE}."NOTE_CATEGORY_ID" ;;
   }
-  dimension: category_name {
+  dimension: note_category_name {
     type: string
-    sql: ${TABLE}."CATEGORY_NAME" ;;
+    sql: ${TABLE}."NOTE_CATEGORY_NAME" ;;
   }
-  dimension: completed_date {
+  dimension: note_completed_date {
     type: date
-    sql: ${TABLE}."COMPLETED_DATE" ;;
+    sql: ${TABLE}."NOTE_COMPLETED_DATE" ;;
   }
-  dimension_group: created {
+  dimension_group: note_created {
     type: time
     timeframes: [raw, time, date, week, month, quarter, year]
-    sql: ${TABLE}."CREATED_AT" ;;
+    sql: ${TABLE}."NOTE_CREATED_AT" ;;
   }
-  dimension: description {
+  dimension: note_description {
     type: string
-    sql: ${TABLE}."DESCRIPTION" ;;
+    sql: ${TABLE}."NOTE_DESCRIPTION" ;;
   }
-  dimension: due_date {
+  dimension: note_due_date {
     type: string
-    sql: ${TABLE}."DUE_DATE" ;;
+    sql: ${TABLE}."NOTE_DUE_DATE" ;;
   }
-  dimension: false_handoff_reason {
+  dimension: note_false_handoff_reason {
     type: string
-    sql: ${TABLE}."FALSE_HANDOFF_REASON" ;;
+    sql: ${TABLE}."NOTE_FALSE_HANDOFF_REASON" ;;
   }
   dimension: note_id {
     primary_key: yes
     type: string
     sql: ${TABLE}."NOTE_ID" ;;
   }
-  dimension: number_of_eors {
+  dimension: note_number_of_eors {
     type: number
-    sql: ${TABLE}."NUMBER_OF_EORS" ;;
+    sql: ${TABLE}."NOTE_NUMBER_OF_EORS" ;;
   }
-  dimension_group: offboarding {
+  dimension_group: note_offboarding {
     type: time
     timeframes: [raw, date, week, month, quarter, year]
     convert_tz: no
     datatype: date
-    sql: ${TABLE}."OFFBOARDING_DATE" ;;
+    sql: ${TABLE}."NOTE_OFFBOARDING_DATE" ;;
   }
   dimension: organization_id {
     type: number
     sql: ${TABLE}."ORGANIZATION_ID" ;;
   }
-  dimension: stage {
+  dimension: note_stage {
     type: string
-    sql: ${TABLE}."STAGE" ;;
+    sql: ${TABLE}."NOTE_STAGE" ;;
   }
-  dimension: tags {
+  dimension: note_tags {
     type: string
-    sql: ${TABLE}."TAGS" ;;
+    sql: ${TABLE}."NOTE_TAGS" ;;
   }
-  dimension: title {
+  dimension: note_subject {
     type: string
-    sql: ${TABLE}."TITLE" ;;
+    sql: ${TABLE}."NOTE_SUBJECT" ;;
   }
-  dimension: vitally_link {
+  dimension: note_vitally_link {
     type: string
-    sql: ${TABLE}."VITALLY_LINK" ;;
+    sql: ${TABLE}."NOTE_VITALLY_LINK" ;;
+    link: {
+      label: "Vitally Note"
+      url: "{{ value }}"
+    }
   }
   measure: count {
     type: count
-    drill_fields: [category_name]
+    drill_fields: [note_category_name]
   }
 
   dimension: is_completed {
     description: "Returns TRUE if there completed date is present for a note."
     type: yesno
-    sql: ${completed_date} is not null ;;
+    sql: ${note_completed_date} is not null ;;
   }
 
   measure: count_notes_completed {
@@ -98,14 +102,14 @@ view: vitally_notes_api {
   set: object_details {
     fields: [
       note_id,
-      vitally_link,
-      assignee_email,
-      category_name,
-      title,
-      tags,
-      created_date,
-      due_date,
-      completed_date
+      note_vitally_link,
+      note_assignee_email,
+      note_category_name,
+      note_subject,
+      note_tags,
+      note_created_date,
+      note_due_date,
+      note_completed_date
     ]
   }
 

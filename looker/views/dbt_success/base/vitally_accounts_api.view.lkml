@@ -20,12 +20,12 @@ view: vitally_accounts_api {
   dimension_group: churned {
     type: time
     timeframes: [raw, time, date, week, month, quarter, year]
-    sql: CAST(${TABLE}."CHURNED_AT" AS TIMESTAMP_NTZ) ;;
+    sql: ${TABLE}."CHURNED_AT" ;;
   }
   dimension_group: created {
     type: time
     timeframes: [raw, time, date, week, month, quarter, year]
-    sql: CAST(${TABLE}."CREATED_AT" AS TIMESTAMP_NTZ) ;;
+    sql: ${TABLE}."CREATED_AT" ;;
   }
   dimension: cs_customer_tier {
     type: string
@@ -42,7 +42,7 @@ view: vitally_accounts_api {
   dimension_group: first_seen {
     type: time
     timeframes: [raw, time, date, week, month, quarter, year]
-    sql: CAST(${TABLE}."FIRST_SEEN_AT" AS TIMESTAMP_NTZ) ;;
+    sql: ${TABLE}."FIRST_SEEN_AT" ;;
   }
   dimension: handoff_tier {
     type: string
@@ -101,17 +101,17 @@ view: vitally_accounts_api {
   dimension_group: last_inbound_message {
     type: time
     timeframes: [raw, time, date, week, month, quarter, year]
-    sql: CAST(${TABLE}."LAST_INBOUND_MESSAGE_AT" AS TIMESTAMP_NTZ) ;;
+    sql: ${TABLE}."LAST_INBOUND_MESSAGE_AT" ;;
   }
   dimension_group: last_outbound_message {
     type: time
     timeframes: [raw, time, date, week, month, quarter, year]
-    sql: CAST(${TABLE}."LAST_OUTBOUND_MESSAGE_AT" AS TIMESTAMP_NTZ) ;;
+    sql: ${TABLE}."LAST_OUTBOUND_MESSAGE_AT" ;;
   }
   dimension_group: last_seen {
     type: time
     timeframes: [raw, time, date, week, month, quarter, year]
-    sql: CAST(${TABLE}."LAST_SEEN_AT" AS TIMESTAMP_NTZ) ;;
+    sql: ${TABLE}."LAST_SEEN_AT" ;;
   }
   dimension: mrr {
     type: number

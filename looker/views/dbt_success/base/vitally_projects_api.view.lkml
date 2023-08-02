@@ -1,12 +1,20 @@
 view: vitally_projects_api {
   sql_table_name: "DBT_SUCCESS"."VITALLY_PROJECTS_API" ;;
 
+  dimension: project_org_country_key {
+    description: "This is a join key for joining GP projects to the CSAT submissions for GP onboarding phases"
+    hidden: yes
+    type: string
+    sql: ${TABLE}."PROJECT_ORG_COUNTRY_KEY" ;;
+  }
+
   dimension_group: project_actual_completion {
+    description: "The date the Project was actually completed"
     type: time
     timeframes: [raw, date, week, month, quarter, year]
     convert_tz: no
     datatype: date
-    sql: ${TABLE}."ACTUAL_COMPLETION_DATE" ;;
+    sql: ${TABLE}."PROJECT_ACTUAL_COMPLETION_DATE" ;;
   }
   dimension_group: project_actual_go_live {
     description: "Actual Go Live Date recorded as a custom trait on project object. From custom trait - vitally.custom.actualGoLiveDate"
@@ -14,14 +22,15 @@ view: vitally_projects_api {
     timeframes: [raw, date, week, month, quarter, year]
     convert_tz: no
     datatype: date
-    sql: ${TABLE}."ACTUAL_GO_LIVE_DATE" ;;
+    sql: ${TABLE}."PROJECT_ACTUAL_GO_LIVE_DATE" ;;
   }
   dimension_group: project_actual_start {
+    description: "The date the Project was actually started"
     type: time
     timeframes: [raw, date, week, month, quarter, year]
     convert_tz: no
     datatype: date
-    sql: ${TABLE}."ACTUAL_START_DATE" ;;
+    sql: ${TABLE}."PROJECT_ACTUAL_START_DATE" ;;
   }
   dimension: project_category_id {
     description: "The ID of the Vitally Project Category"
@@ -29,19 +38,18 @@ view: vitally_projects_api {
     sql: ${TABLE}."PROJECT_CATEGORY_ID" ;;
   }
   dimension: project_category_name {
+    description: "The name of the Project's category"
     type: string
     sql: ${TABLE}."PROJECT_CATEGORY_NAME" ;;
   }
-  dimension: project_country_code {
-    type: string
-    sql: ${TABLE}."PROJECT_COUNTRY_CODE" ;;
-  }
+
   dimension: project_country_name {
     description: "Country Name recorded as a custom trait on project object. Recorded through custom trait - vitally.custom.gp"
     type: string
     sql: ${TABLE}."PROJECT_COUNTRY_NAME" ;;
   }
   dimension_group: project_created {
+    description: "Timestamp for when the project was created"
     type: time
     timeframes: [raw, time, date, week, month, quarter, year]
     sql: ${TABLE}."PROJECT_CREATED_AT" ;;
@@ -49,25 +57,26 @@ view: vitally_projects_api {
   dimension: project_days_to_go_live {
     description: "Number of days betwee the created_date and the actual_go_live_date"
     type: number
-    sql: ${TABLE}."DAYS_TO_GO_LIVE" ;;
+    sql: ${TABLE}."PROJECT_DAYS_TO_GO_LIVE" ;;
   }
   dimension: project_days_to_onboard {
     description: "Number of days betwee the created_date and the actual_complete_date"
     type: number
-    sql: ${TABLE}."DAYS_TO_ONBOARD" ;;
+    sql: ${TABLE}."PROJECT_DAYS_TO_ONBOARD" ;;
   }
   dimension: project_duration_in_days {
+    description: "The number of days between the project's start date and its completion date. If the project is not completed yet, then the current date is used."
     type: string
-    sql: ${TABLE}."DURATION_IN_DAYS" ;;
+    sql: ${TABLE}."PROJECT_DURATION_IN_DAYS" ;;
   }
   dimension: project_employees_onboarded {
     description: "Count of employee onboarded in a GP project. Custom trait from - vitally.custom.onboarded"
     type: number
-    sql: ${TABLE}."EMPLOYEES_ONBOARDED" ;;
+    sql: ${TABLE}."PROJECT_EMPLOYEES_ONBOARDED" ;;
   }
   dimension: project_entity_id {
     type: number
-    sql: ${TABLE}."PROJECT_ENTITY_ID" ;;
+    sql: ${TABLE}."PROJECT_PROJECT_ENTITY_ID" ;;
   }
   dimension: is_project_abandoned {
     description: "Returns YES if status of project is 'Cancelled'"
@@ -102,9 +111,10 @@ view: vitally_projects_api {
   dimension: project_months_since_pgl {
     description: "Number of months between the planned_go_live_date and the current date"
     type: number
-    sql: ${TABLE}."MONTHS_SINCE_PGL" ;;
+    sql: ${TABLE}."PROJECT_MONTHS_SINCE_PGL" ;;
   }
   dimension: project_name {
+    description: "The name of the project"
     type: string
     sql: ${TABLE}."PROJECT_NAME" ;;
   }
@@ -129,7 +139,7 @@ view: vitally_projects_api {
     timeframes: [raw, date, week, month, quarter, year]
     convert_tz: no
     datatype: date
-    sql: ${TABLE}."PLANNED_GO_LIVE_DATE" ;;
+    sql: ${TABLE}."PROJECT_PLANNED_GO_LIVE_DATE" ;;
   }
   dimension: project_id {
     description: "Vitally's unique ID for the Project"
@@ -138,8 +148,9 @@ view: vitally_projects_api {
     sql: ${TABLE}."PROJECT_ID" ;;
   }
   dimension: project_status {
+    description: "Name of status that the project is in"
     type: string
-    sql: ${TABLE}."PROJECT_STATUS" ;;
+    sql: ${TABLE}."PROJECT_STATUS_NAME" ;;
   }
   dimension: project_status_id {
     hidden: yes
@@ -147,23 +158,29 @@ view: vitally_projects_api {
     sql: ${TABLE}."PROJECT_STATUS_ID" ;;
   }
   dimension_group: project_target_completion {
+    description: "The date the Project is targeted to complete"
     type: time
     timeframes: [raw, date, week, month, quarter, year]
     convert_tz: no
     datatype: date
-    sql: ${TABLE}."TARGET_COMPLETION_DATE" ;;
+    sql: ${TABLE}."PROJECT_TARGET_COMPLETION_DATE" ;;
   }
   dimension_group: project_target_start {
+    description: "The date the Project was actually started"
     type: time
     timeframes: [raw, date, week, month, quarter, year]
     convert_tz: no
     datatype: date
-    sql: ${TABLE}."TARGET_START_DATE" ;;
+    sql: ${TABLE}."PROJECT_TARGET_START_DATE" ;;
   }
   dimension: project_vitally_link {
     description: "Custom link to the Vitally Project external UI"
     type: string
     sql: ${TABLE}."PROJECT_VITALLY_LINK" ;;
+    link: {
+      label: "Vitally Project"
+      url: "{{ value }}"
+    }
   }
 
 
@@ -176,6 +193,7 @@ view: vitally_projects_api {
   # To move to refinement...
 
   measure: count_projects {
+    description: "Count of projects in the dataset"
     type: count
     drill_fields: [base_proj_fields*]
   }
