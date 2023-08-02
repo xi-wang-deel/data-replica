@@ -1560,7 +1560,11 @@ models:
       - name: deel_countersigned_ea_timestamp
         description: "Timestamp from onboarding logs - Deel countersigned EA."
 
+      - name: cancellation_actioner_email
+        description: "Actioner email who cancelled an onboarding."
 
+      - name: cancellation_actioner_type
+        description: "Type of an actioner who cancelled an onboarding - internal or external."
 
 
   - name: fact_eor_employee_onboarding_logs

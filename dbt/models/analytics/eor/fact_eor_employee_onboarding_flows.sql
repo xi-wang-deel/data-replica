@@ -74,6 +74,8 @@ select
     number_of_compliance_docs_rejections,
     number_of_work_eligibility_rejections,
     number_of_payroll_details_rejections,
+    cancellation_actioner_email,
+    cancellation_actioner_type,
     has_more_than_one_employee_agreement_sent,
     work_eligibility_put_onhold_timestamp,
     ea_signing_paused_timestamp,

@@ -59,7 +59,10 @@ with logs as (
         count(case when event_name in ('EX reviewed and rejected additional details') then 1 end) as number_of_additional_details_rejections,
         count(case when event_name in ('EX reviewed and rejected Compliance Docs') then 1 end) as number_of_compliance_docs_rejections,
         count(case when event_name in ('EX reviewed and rejected Work Eligibility') then 1 end) as number_of_work_eligibility_rejections,
-        count(case when event_name in ('EX reviewed and rejected Payroll and compliance details') then 1 end) as number_of_payroll_details_rejections
+        count(case when event_name in ('EX reviewed and rejected Payroll and compliance details') then 1 end) as number_of_payroll_details_rejections,
+
+        --Cancellation actioner
+        max(case when next_id = 7 then actioner_email end) as cancellation_actioner_email
 
     from {{ ref('base_eor_employee_onboarding_logs') }}
     group by 1
@@ -189,6 +192,12 @@ final as (
         logs.active_ex_approved_employment_info_timestamp_last_attempt,
         logs.active_ex_approved_payroll_info_timestamp_last_attempt,
         logs.active_ex_approved_mising_data_timestamp_last_attempt,
+        logs.cancellation_actioner_email,
+        case
+            when logs.cancellation_actioner_email is null then null
+            when logs.cancellation_actioner_email ilike '%deel.com%' then 'internal_deel'
+            else 'external_client'
+        end as cancellation_actioner_type,
         iff(logs.count_ea_sent > 1, true, false) as has_more_than_one_employee_agreement_sent,
         iff(current_step != 'NotStarted', 1, 0)
             + iff(onboarding_ea_additional_details_status in ('EAAdditionalDetailsApproved'), 1, 0)
