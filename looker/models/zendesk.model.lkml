@@ -20,9 +20,13 @@ include: "../views/dbt_zendesk/playvox/*.view.lkml"
 ################
 
 explore: daily_alerts {}
-explore: zd_chatloads_per_active {}
+explore: zd_chatloads_per_active {
+  label: "Chatloads per Active"
+}
 explore: help_support_fast_lane {}
-explore: zendesk_issue_reporting {}
+explore: zendesk_issue_reporting {
+  label: "Issue Reporting"
+}
 explore: chatbot_deflection {}
 explore: zendesk_support_deel__country_tickets {
   label: "Benefits Chatload by Month and Country"
@@ -41,7 +45,7 @@ explore: zendesk_support_deel__country_tickets {
 }
 
 explore: zendesk_agg_daily_backlog {
-  label: "Zendesk Daily Backlog"
+  label: "Daily Backlog"
   join: tickets {
     view_label: "Tickets Details"
     from: tickets

@@ -21,7 +21,7 @@ include: "../views/dbt_zendesk/playvox/*.view.lkml"
 explore: product_roadmap_labels {}
 
 explore: fact_jira_issues {
-  label: "Jira Issues"
+  label: "Issues"
   join: fact_jira_sprints_history {
     from: fact_jira_sprints_history
     type: left_outer
@@ -336,25 +336,25 @@ explore: fact_jira_issues {
 
 }
 
-explore: dim_jira_bugs {
-  join: fact_jira_issues {
-    from: fact_jira_issues
-    type: left_outer
-    sql_on: ${dim_jira_bugs.id} = ${fact_jira_issues.id} ;;
-    relationship: many_to_one
-  }
-
-  join: jira_slas {
-    from: fact_jira_slas
-    type: left_outer
-    sql_on: ${fact_jira_issues.id} = ${jira_slas.issue_id} ;;
-    relationship: one_to_many
-  }
-}
+# explore: dim_jira_bugs {
+#   join: fact_jira_issues {
+#     from: fact_jira_issues
+#     type: left_outer
+#     sql_on: ${dim_jira_bugs.id} = ${fact_jira_issues.id} ;;
+#     relationship: many_to_one
+#   }
+#
+#   join: jira_slas {
+#     from: fact_jira_slas
+#     type: left_outer
+#     sql_on: ${fact_jira_issues.id} = ${jira_slas.issue_id} ;;
+#     relationship: one_to_many
+#   }
+# }
 
 
 explore: fact_jira_sprints_history {
-  label: "Jira Sprints History"
+  label: "Sprints History"
   join: fact_jira_issues {
     from: fact_jira_issues
     type: left_outer
@@ -393,26 +393,26 @@ explore: fact_jira_sprints_history {
 
 }
 
-explore: legal_jiras {
-  label: "Legal Jira"
-  from: fact_jira_issues
-  join: dim_jira_status_aggregations {
-    from: dim_jira_status_aggregations
-    type: left_outer
-    sql_on: ${legal_jiras.id} = ${dim_jira_status_aggregations.id} ;;
-    relationship: one_to_one
-  }
-
-  join: jira_slas {
-    from: fact_jira_slas
-    type: left_outer
-    sql_on: ${legal_jiras.id} = ${jira_slas.issue_id} ;;
-    relationship: one_to_many
-  }
-}
+ #explore: legal_jiras {
+ #  label: "Legal Jira"
+ #  from: fact_jira_issues
+ #  join: dim_jira_status_aggregations {
+ #    from: dim_jira_status_aggregations
+ #    type: left_outer
+ #    sql_on: ${legal_jiras.id} = ${dim_jira_status_aggregations.id} ;;
+ #    relationship: one_to_one
+ #  }
+ #
+ #  join: jira_slas {
+ #    from: fact_jira_slas
+ #    type: left_outer
+ #    sql_on: ${legal_jiras.id} = ${jira_slas.issue_id} ;;
+ #    relationship: one_to_many
+ #  }
+ #}
 
   explore: jira_agg_daily_backlog {
-    label: "Jira Daily Backlog"
+    label: "Daily Backlog"
     join: fact_jira_issues {
       view_label: "Jira Issues Details"
       from: fact_jira_issues
