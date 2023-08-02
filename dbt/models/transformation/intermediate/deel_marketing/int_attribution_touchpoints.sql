@@ -1,3 +1,5 @@
+-- int_attribution_touchpoints.sql
+
 {{ config(
     schema = "marketing",
     materialized = "view",

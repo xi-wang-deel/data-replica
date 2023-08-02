@@ -1,3 +1,5 @@
+-- int_salesforce_opportunities_attribution.sql
+
 {{ config(
     schema = "marketing",
     materialized = "view",

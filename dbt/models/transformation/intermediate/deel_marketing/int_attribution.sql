@@ -1,3 +1,5 @@
+-- int_attribution.sql
+
 {{ config(
     schema = "marketing",
     materialized = "view",

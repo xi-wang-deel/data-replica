@@ -1,3 +1,5 @@
+--int_paid_marketing_conversions.sql
+
 {{ config(
     schema = "marketing",
     materialized = "table",

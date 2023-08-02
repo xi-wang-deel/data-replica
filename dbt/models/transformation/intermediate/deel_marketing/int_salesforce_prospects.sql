@@ -1,3 +1,5 @@
+-- int_salesforce_prospects.sql
+
 {{ config(
     schema = "marketing",
     materialized = "view",

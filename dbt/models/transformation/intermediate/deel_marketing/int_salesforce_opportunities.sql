@@ -1,3 +1,5 @@
+-- int_salesforce_opportunities.sql
+
 {{ config(
     schema = "marketing",
     materialized = "table",
