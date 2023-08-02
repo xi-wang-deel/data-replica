@@ -60,10 +60,10 @@ platform_camp_type_region as (
         channel,
         --paid_performance
         case
-            when (campaign_name ilike '%nam%' and campaign_name ilike '%emea%')
-                    or (campaign_name ilike '%nam%' and campaign_name ilike '%apac%')
-                    or (campaign_name ilike '%nam%' and campaign_name ilike '%latam%')
-                    or (campaign_name ilike '%nam%' and campaign_name ilike '%africa%')
+            when (campaign_name ilike 'nam%' and campaign_name ilike '%emea%')
+                    or (campaign_name ilike 'nam%' and campaign_name ilike '%apac%')
+                    or (campaign_name ilike 'nam%' and campaign_name ilike '%latam%')
+                    or (campaign_name ilike 'nam%' and campaign_name ilike '%africa%')
                     or (campaign_name ilike '%emea%' and campaign_name ilike '%apac%')
                     or (campaign_name ilike '%emea%' and campaign_name ilike '%latam%')
                     or (campaign_name ilike '%emea%' and campaign_name ilike '%africa%')
@@ -71,7 +71,7 @@ platform_camp_type_region as (
                     or (campaign_name ilike '%apac%' and campaign_name ilike '%africa%')
                     or (campaign_name ilike '%latam%' and campaign_name ilike '%africa%') then 'Worldwide'
             when campaign_name = 'no_name_provided' then 'not_matched'
-            when (campaign_name ilike '%nam%' or campaign_name like '%NA%' or campaign_name like 'US%'
+            when ((campaign_name ilike '%nam%' and campaign_name not ilike '%dynamic%') or campaign_name like '%NA%' or campaign_name like 'US%'
                     or campaign_name in ('RS_Prosp_FB_LAL1')) and campaign_name not ilike '%name%' then 'NAM'
             when (campaign_name ilike '%apac%' or campaign_name in ('Search_Competitors_Japan-JA')) then 'APAC'
             when campaign_name ilike '%emea%' or campaign_name like '%EU%' or campaign_name ilike '%baltic%'
