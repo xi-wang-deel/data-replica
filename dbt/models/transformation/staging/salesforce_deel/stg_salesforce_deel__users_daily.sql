@@ -14,7 +14,7 @@ with final as (
         *,
         current_date - 1 as partition_date
     from {{ source('salesforce', 'user') }}
-    where current_date > (select max(partition_date) from {{ this }}) - 1
+    where current_date > (select max(partition_date) from {{ this }}) + 1
 )
 
 select * from final
