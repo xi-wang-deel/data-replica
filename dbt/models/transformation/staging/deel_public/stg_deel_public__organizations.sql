@@ -1,0 +1,42 @@
+-- stg_deel_public__organizations.sql
+
+{{
+  config(
+    materialized = 'view',
+    schema = 'deel_public',
+    tags = ['hourly']
+  )
+}}
+
+with final as (
+    select
+        id as organization_id,
+        creatorid as creator_profile_id,
+        name,
+        extractedlegalcompanyname as extracted_legal_company_name,
+        extracteddomain as extracted_domain,
+        type,
+        extractedname as extracted_name,
+        financial_poc_full_name,
+        financial_poc_email,
+        canskipdeposit as can_skip_deposit,
+        earlyinvoiceprocessing as has_early_invoice_processing,
+        ea_review_allowed as is_ea_review_allowed,
+        ea_review_default as ea_review_default_value,
+        ea_redlining_allowed as is_ea_redlining_allowed,
+        hris_enabled as deel_hr_enabled,
+        hris_access_status_changed_at as deel_hr_access_status_changed_at,
+        offboarding_fee_waived as is_offboarding_fee_waived,
+        createdat as created_at,
+        updatedat as updated_at
+    from {{ source('deel_public', 'organizations') }}
+    where
+        _fivetran_deleted = false
+        and deletedat is null
+        and {{ filter_out_test_profile_id('creatorid') }} -- TODO: this should be only in one place before/after snapshot
+        and {{ filter_out_test_org_id('id') }} -- TODO: this should be only in one place before/after snapshot
+
+)
+
+select *
+from final

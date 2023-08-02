@@ -19,8 +19,8 @@ from
         and t.organization_id is not null
 where
     not exists (select 1 from {{ ref('base_organization') }} where domain ilike '%deel.com' and organization_id = t.organization_id)
-    and not exists (select 1 from {{ active_snapshot('contract_snapshot') }} where profile_type = 'client' and client_profile_id = m.profile_id)
-    and not exists (select 1 from {{ active_snapshot('contract_snapshot') }} where profile_type = 'contractor' and contractor_profile_id = m.profile_id)
+    and not exists (select 1 from {{ ref('stg_deel_public__contract') }} where profile_type = 'client' and client_profile_id = m.profile_id)
+    and not exists (select 1 from {{ ref('stg_deel_public__contract') }} where profile_type = 'contractor' and contractor_profile_id = m.profile_id)
     
 -- At the moment of writing profile 156661 had two orgs
 qualify row_number() over (partition by m.profile_id order by t.organization_id desc) = 1
@@ -34,7 +34,7 @@ select
     'client' as profile_type,
     'contract' as source
 from
-    {{ active_snapshot('contract_snapshot') }} c
+    {{ ref('stg_deel_public__contract') }} c
     join {{ ref('base_team') }} t
         on c.team_id = t.team_id
         and t.organization_id is not null
@@ -50,7 +50,7 @@ select
     'contractor' as profile_type,
     'contract' as source
 from
-    {{ active_snapshot('contract_snapshot') }} c
+    {{ ref('stg_deel_public__contract') }} c
     join {{ ref('base_team') }} t
         on c.team_id = t.team_id
         and t.organization_id is not null

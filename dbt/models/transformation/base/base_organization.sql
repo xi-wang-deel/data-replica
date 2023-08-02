@@ -1,8 +1,9 @@
+-- base_organization.sql
+
 {{ config(
-    materialized = "table",
-    schema = "base",
-    tags = ["hourly"],
-    unique_key = "organization_id",
+    materialized = 'table',
+    schema = 'base',
+    tags = ['hourly'],
 ) }}
 
 -- Description:
@@ -16,7 +17,7 @@ with first_and_last_paid_invoice_per_org as (
         max(iff(ins.is_paid = true and ins.type = 'PAYMENT', ins.paid_at, null))::date as last_payment_date,
         min(ins.first_due_date) as first_due_date
     from {{ ref('base_invoices') }} ins
-        join {{ ref('dim_team') }} dt
+        join {{ ref('stg_deel_public__teams') }} dt
             on dt.team_id = ins.team_id
     group by 1
 ),
@@ -113,7 +114,7 @@ select
     org_team_managers.team_manager_emails,
     mfcsd.msa_client_first_signature_timestamp
 from
-    {{ active_snapshot('organizations_snapshot') }} org
+    {{ ref('stg_deel_public__organizations') }} org
     left join first_and_last_paid_invoice_per_org falpipo
         on falpipo.organization_id = org.organization_id
     left join ea_redlining_enabled_date ered
@@ -126,7 +127,3 @@ from
         on org.organization_id = aopt.organization_id
     left join msa_first_client_signature_date as mfcsd
         on org.organization_id = mfcsd.organization_id
-
-where
-    {{ filter_out_test_profile_id('org.creator_profile_id') }} -- TODO: this should be only in one place before/after snapshot
-    and {{ filter_out_test_org_id('org.organization_id') }} -- TODO: this should be only in one place before/after snapshot
