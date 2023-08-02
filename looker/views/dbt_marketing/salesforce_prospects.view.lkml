@@ -92,22 +92,22 @@ view: salesforce_prospects {
     sql: ${TABLE}."PROSPECT_ID" ;;
   }
 
-  dimension: status {
+  dimension: prospect_status {
     group_label: "Status"
     type: string
-    sql: ${TABLE}."STATUS" ;;
+    sql: ${TABLE}."PROSPECT_STATUS" ;;
   }
 
-  dimension: status_details {
+  dimension: prospect_status_details {
     group_label: "Status"
     type: string
-    sql: ${TABLE}."STATUS_DETAILS" ;;
+    sql: ${TABLE}."PROSPECT_STATUS_DETAILS" ;;
   }
 
-  dimension: sub_status {
+  dimension: prospect_sub_status {
     group_label: "Status"
     type: string
-    sql: ${TABLE}."SUB_STATUS" ;;
+    sql: ${TABLE}."PROSPECT_SUB_STATUS" ;;
   }
 
   dimension: prospect_title {
