@@ -127,16 +127,16 @@ explore: salesforce_opportunities {
       and ${opportunity_owner_opportunity_creation.segment} = ${revops_new_logo_targets.segment};;
   }
 
+  join: salesforce_accounts {
+    relationship: many_to_one
+    sql_on: ${salesforce_opportunities.account_id} = ${salesforce_accounts.account_id} ;;
+  }
+
   join: dim_country {
     view_label: "Billing Geo Info"
     type: left_outer
     relationship: many_to_one
-    sql_on: ${salesforce_opportunities.account_billing_country_name} = ${dim_country.country} ;;
-  }
-
-  join: salesforce_accounts {
-    relationship: many_to_one
-    sql_on: ${salesforce_opportunities.account_id} = ${salesforce_accounts.account_id} ;;
+    sql_on: ${salesforce_accounts.account_billing_country_name} = ${dim_country.country} ;;
   }
 
   join: account_owner_id_current {
@@ -194,7 +194,7 @@ explore: salesforce_prospects {
     view_label: "Users: Prospect Owner - Current"
     from: salesforce_users_daily
     relationship: many_to_one
-    sql_on: ${salesforce_prospects.owner_id} = ${prospect_owner.user_id}
+    sql_on: ${salesforce_prospects.prospect_owner_id} = ${prospect_owner.user_id}
             and ${salesforce_prospects.prospect_created_date} = ${prospect_owner.partition_date};;
   }
 
@@ -209,7 +209,7 @@ explore: salesforce_prospects {
     view_label: "Prospect Geo"
     type: left_outer
     relationship: many_to_one
-    sql_on: ${salesforce_prospects.country_name} = ${dim_country.country} ;;
+    sql_on: ${salesforce_prospects.prospect_country_name} = ${dim_country.country} ;;
   }
 }
 

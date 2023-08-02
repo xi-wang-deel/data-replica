@@ -3,13 +3,13 @@ view: salesforce_prospects {
   sql_table_name: "DBT_MARKETING"."SALESFORCE_PROSPECTS"
     ;;
 
-  dimension: company {
+  dimension: prospect_company {
     group_label: "Company Details"
     type: string
     sql: ${TABLE}."PROSPECT_COMPANY" ;;
   }
 
-  dimension: company_size {
+  dimension: prospect_company_size {
     group_label: "Company Details"
     type: string
     sql: ${TABLE}."PROSPECT_COMPANY_SIZE" ;;
@@ -21,21 +21,7 @@ view: salesforce_prospects {
     sql: ${TABLE}."CONTACT_ID" ;;
   }
 
-  dimension: organization_id {
-    group_label: "IDs"
-    description: "DEEL_COMPANY_ID_C on Account in Salesforce"
-    type: string
-    sql: ${TABLE}."ORGANIZATION_ID" ;;
-  }
-
-  dimension: account_id {
-    group_label: "IDs"
-    description: "Based on the opportunity connected to each prospect if one exists, null otherwise"
-    type: string
-    sql: ${TABLE}."ACCOUNT_ID" ;;
-  }
-
-  dimension: country_name {
+  dimension: prospect_country_name {
     map_layer_name: countries
     type: string
     sql: ${TABLE}."PROSPECT_COUNTRY_NAME" ;;
@@ -52,10 +38,10 @@ view: salesforce_prospects {
     sql: ${TABLE}."INBOUND_PRODUCT_INTEREST" ;;
   }
 
-  dimension: industry {
+  dimension: prospect_company_industry {
     group_label: "Company Details"
     type: string
-    sql: ${TABLE}."INDUSTRY" ;;
+    sql: ${TABLE}."PROSPECT_COMPANY_INDUSTRY" ;;
   }
 
   dimension: is_no_show {
@@ -88,10 +74,10 @@ view: salesforce_prospects {
     sql: ${TABLE}."LEAD_SOURCE_TYPE" ;;
   }
 
-  dimension: owner_id {
+  dimension: prospect_owner_id {
     group_label: "IDs"
     type: string
-    sql: ${TABLE}."OWNER_ID" ;;
+    sql: ${TABLE}."PROSPECT_OWNER_ID" ;;
   }
 
   dimension: partner_lead_source {
@@ -124,17 +110,17 @@ view: salesforce_prospects {
     sql: ${TABLE}."SUB_STATUS" ;;
   }
 
-  dimension: title {
+  dimension: prospect_title {
     hidden: yes
     group_label: "Prospect Details"
     type: string
-    sql: ${TABLE}."TITLE" ;;
+    sql: ${TABLE}."PROSPECT_TITLE" ;;
   }
 
-  dimension: website {
+  dimension: prospect_company_website {
     group_label: "Company Details"
     type: string
-    sql: ${TABLE}."WEBSITE" ;;
+    sql: ${TABLE}."PROSPECT_COMPANY_WEBSITE" ;;
   }
 
   dimension: opportunity_type {
@@ -149,18 +135,6 @@ view: salesforce_prospects {
     sql: ${TABLE}."IS_WON" ;;
   }
 
-  dimension: lost_reason {
-    group_label: "Opportunity Details"
-    type: string
-    sql: ${TABLE}."LOST_REASON" ;;
-  }
-
-  dimension: lost_sub_reason {
-    group_label: "Opportunity Details"
-    type: string
-    sql: ${TABLE}."LOST_SUB_REASON" ;;
-  }
-
   dimension: has_completed_demo {
     type: yesno
     sql: ${TABLE}."NUM_COMPLETED_DEMOS" > 0 ;;
@@ -169,22 +143,6 @@ view: salesforce_prospects {
   dimension: has_scheduled_demo {
     type: yesno
     sql: ${TABLE}."NUM_SCHEDULED_DEMOS" > 0 ;;
-  }
-
-  dimension: num_expected_ic {
-    group_label: "Opportunity Expected Values"
-    label: "Total # Expected IC"
-    description: "The total number of expected ICs, given for each opportunity at creation time"
-    type: number
-    sql: ${TABLE}."NUM_EXPECTED_IC" ;;
-  }
-
-  dimension: num_expected_EOR {
-    group_label: "Opportunity Expected Values"
-    label: "Total # Expected EOR"
-    description: "The total number of expected EORs, given for each opportunity at creation time"
-    type: number
-    sql: ${TABLE}."NUM_EXPECTED_EOR" ;;
   }
 
   ################
@@ -605,7 +563,7 @@ view: salesforce_prospects {
       lead_id,
       contact_id,
       hubspot_id,
-      company,
+      prospect_company,
       prospect_created_time,
       marketing_qualified_time,
       sales_working_time,

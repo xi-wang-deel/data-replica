@@ -58,7 +58,7 @@ explore: deel_invoicing_line_item {
     view_label: ""
     type: left_outer
     relationship: many_to_many
-    sql_on: lower(${deel_invoicing_invoice.recipient_name}) = lower(${salesforce_prospects.company})
+    sql_on: lower(${deel_invoicing_invoice.recipient_name}) = lower(${salesforce_prospects.prospect_company})
       AND ${deel_invoicing_invoice.created_raw} < ${salesforce_prospects.prospect_created_raw};;
   }
 
@@ -80,7 +80,7 @@ explore: deel_invoicing_line_item {
     view_label: ""
     type: left_outer
     relationship: many_to_many
-    sql_on: lower(${deel_invoicing_invoice.recipient_name}) = lower(${salesforce_prospects.company})
+    sql_on: lower(${deel_invoicing_invoice.recipient_name}) = lower(${salesforce_prospects.prospect_company})
       AND ${deel_invoicing_invoice.created_raw} < ${salesforce_prospects.prospect_created_raw}
       -- excluding prospects that might be clients
       AND ${salesforce_prospects.is_won} = false

@@ -70,12 +70,6 @@ view: salesforce_opportunities {
     sql: ${TABLE}."SALES_QUALIFIED_DATE" ;;
   }
 
-  dimension: organization_id {
-    group_label: "IDs"
-    type: string
-    sql: ${TABLE}."ORGANIZATION_ID" ;;
-  }
-
   dimension: forecasting_category {
     type: string
     sql: ${TABLE}."FORECASTING_CATEGORY" ;;
@@ -124,14 +118,6 @@ view: salesforce_opportunities {
     type: string
     sql: ${TABLE}."LOSS_DETAIL" ;;
   }
-
-
-  dimension: account_billing_country_name {
-    label: "Account Billing Country"
-    type: string
-    sql: ${TABLE}."ACCOUNT_BILLING_COUNTRY_NAME" ;;
-  }
-
 
   dimension: product_code_list {
     group_label: "Opportunity Products"
@@ -468,7 +454,7 @@ view: salesforce_opportunities {
   }
 
   set: drill_set {
-    fields: [organization_id, opportunity_name, opportunity_created_date, sales_qualified_date, opportunity_close_date, opportunity_owner_id, stage_name, opportunity_sdr_owner_id]
+    fields: [opportunity_name, opportunity_created_date, sales_qualified_date, opportunity_close_date, opportunity_owner_id, stage_name, opportunity_sdr_owner_id]
   }
 
   ########################
@@ -488,7 +474,7 @@ view: salesforce_opportunities {
       {% else %}
         ${days_sales_cycle}
       {% endif %};;
-    drill_fields: [organization_id, opportunity_name, opportunity_created_date, opportunity_close_date, days_sales_cycle, stage_name, opportunity_owner_id]
+    drill_fields: [opportunity_name, opportunity_created_date, opportunity_close_date, days_sales_cycle, stage_name, opportunity_owner_id]
   }
 
   measure: d_closed {
@@ -658,7 +644,6 @@ view: salesforce_opportunities {
       sales_qualified_year,
       account_id,
       is_won,
-      organization_id,
       opportunity_id,
       opportunity_name,
       opportunity_type,
@@ -666,7 +651,6 @@ view: salesforce_opportunities {
       lost_reason,
       is_created_from_prospect,
       lost_sub_reason,
-      account_billing_country_name,
       product_code_list,
       is_multiple_product,
       opportunity_owner_id,
@@ -674,7 +658,8 @@ view: salesforce_opportunities {
       d_opportunity_created_date,
       d_opportunity_close_date,
       period_component,
-      forecasting_category
+      forecasting_category,
+      loss_detail
       ]
   }
 

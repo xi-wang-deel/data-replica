@@ -81,10 +81,10 @@ view: salesforce_accounts {
     sql: ${TABLE}."IS_RESELLER" ;;
   }
 
-  # dimension: organization_id {
-  #   type: string
-  #   sql: ${TABLE}."ORGANIZATION_ID" ;;
-  # }
+  dimension: organization_id {
+    type: string
+    sql: ${TABLE}."ORGANIZATION_ID" ;;
+  }
 
   dimension: partner_priority {
     type: string
