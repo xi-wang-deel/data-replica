@@ -17,7 +17,7 @@
 /dbt/macros/ @letsdeel/analytics-engineer-data-team
 
 # All jira dbt model and looker changes require Javier approval
-/dbt/models/analytics/jira/ @letsdeel/analytics-engineer-data-team
+/dbt/models/analytics/jira/ @JaviDeel
 
 /dbt/models/transformation/jira/ @JaviDeel
 
