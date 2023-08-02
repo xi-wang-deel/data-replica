@@ -164,3 +164,16 @@ models:
       - name: resignation_letter_signature
         description: | 
           {{ doc("deel_public_eor_contracts__resignation_letter_signature") }}
+
+      - name: cancellation_reason
+        description: |
+          {{ doc("deel_public_eor_contracts__cancellation_reason") }}
+
+      - name: cancellation_message
+        description: |
+          {{ doc("deel_public_eor_contracts__cancellation_message") }}
+
+      - name: is_employee_onboarding_delayed
+        description: |
+          {{ doc("deel_public_eor_contracts__is_employee_onboarding_delayed") }}
+

@@ -760,6 +760,21 @@ models:
       - name: is_offboarding_fee_required
         description: "Flag (T/F) whether MSA template is either deel_shield_msa or deel_msa_v202208. In both templates offboarding fees are required."
 
+      - name: cancellation_reason
+        description: "A reason behind contract onboarding cancellation."
+
+      - name: cancellation_message
+        description: "A detailed reasoning (free text) behind contract onboarding cancellation."
+
+      - name: is_employee_onboarding_delayed
+        description: "Flag indicating if employee onboarding is delayed."
+
+      - name: is_tenure_shorter_than_6_months
+        description: "Flag indicating if contract was terminated before 6 months of tenure."
+
+      - name: termination_end_date
+        description: "End date for a terminated contracts.."
+
   - name: dim_eors
     description: |
 

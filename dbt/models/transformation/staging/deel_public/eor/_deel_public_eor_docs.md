@@ -564,3 +564,15 @@ Months left to accrue
 
 {% docs deel_public_eor__eors_pay_day %}
 {% enddocs %}
+
+{% docs deel_public_eor_contracts__cancellation_reason %}
+A reason behind contract onboarding cancellation.
+{% enddocs %}
+
+{% docs deel_public_eor_contracts__cancellation_message %}
+A detailed reasoning (free text) behind contract onboarding cancellation.
+{% enddocs %}
+
+{% docs deel_public_eor_contracts__is_employee_onboarding_delayed %}
+Flag indicating if employee onboarding is delayed. 
+{% enddocs %}

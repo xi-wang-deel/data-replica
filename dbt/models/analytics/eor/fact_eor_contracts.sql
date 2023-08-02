@@ -446,7 +446,7 @@ final as (
         cae.quote_sent_to_client_at,
         ec.start_date,  -- ec.start_date subset of es.start_date
         ec.late_start_date,
-        coalesce(ec.late_start_date,ec.start_date) as actual_start_date,
+        ec.actual_start_date,
         ec.end_date,
         ec.eor_expected_pay_date,
         ec.exclusivity_end,
@@ -506,7 +506,7 @@ final as (
         ec.probation_period_type,
         ec.probation_period,
         ec.probation_period is not null as has_probation_period,
-        dateadd(day, ec.probation_period, actual_start_date) as end_of_probation_period,
+        dateadd(day, ec.probation_period, ec.actual_start_date) as end_of_probation_period,
         ec.time_off_type,
         ec.is_definite_contract,
         ec.is_ea_review_enabled,
@@ -528,10 +528,15 @@ final as (
         ec.is_final_invoice_paid,
         ec.was_migrated_to_gp,
         ec.is_payroll_eligible,
+        ec.cancellation_reason,
+        ec.cancellation_message,
+        ec.is_employee_onboarding_delayed,
         ec.deel_sign_sow_at,
         ec.client_sign_sow_at,
         ec.employee_sign_ea_at,
         ec.deel_countersign_ea_at,
+        ec.is_tenure_shorter_than_6_months,
+        ec.termination_end_date,
         -- MSA fields
         ec.msa_template_name,
         ec.msa_has_attachment,
@@ -645,7 +650,7 @@ final as (
                 when 'America/Punta_Arenas' then 'America/Santiago'
                 else ifnull(ec.timezone, 'UTC')
             end, cesd.salary_effective_at) as salary_effective_timezone,
-        iff(salary_effective_timezone < actual_start_date, actual_start_date, salary_effective_timezone) as salary_effective_at,
+        iff(salary_effective_timezone < ec.actual_start_date, ec.actual_start_date, salary_effective_timezone) as salary_effective_at,
         {{ dbt_greatest(['ec.eor_contract_updated_at', 'lesc.eor_sow_updated_at']) }} as updated_at,
         {{ dbt_greatest(['lecc.eor_contract_updated_at', 'lesc.eor_sow_updated_at', 'lcc.contract_updated_at', 'lconc.contractor_updated_at']) }} as start_end_date_updated_at
     from

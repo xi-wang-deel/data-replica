@@ -61,6 +61,9 @@ with final as (
         proof_of_work_status,
         proof_of_work_expiration_date,
         data,
+        cancellation_reason,
+        cancellation_message,
+        is_employee_onboarding_delayed,
 
         --Health insurance enrollment dimensions
         healthallowance as health_allowance,
