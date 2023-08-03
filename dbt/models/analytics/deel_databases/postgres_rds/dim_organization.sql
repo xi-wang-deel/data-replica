@@ -243,9 +243,10 @@ previous_month_mrr as ( -- pull in previous month for comparison revenue values
     where month_date = date_trunc(month, current_date) - interval '1 Month'
 ),
 
-vitally_main_user_poc as (
+vitally_accounts as (
     select
         a.organization_id,
+        a.is_organization_churned_vitally,
         a.poc_profile_id,
         p.first_name as poc_first_name,
         p.last_name as poc_last_name,
@@ -322,11 +323,11 @@ select distinct
     ssu_csm.user_email as csm_email,
     ssa.cs_customer_tier,
     ssa.main_poc_territory,
-    vmup.poc_profile_id,
-    vmup.poc_first_name,
-    vmup.poc_last_name,
-    vmup.poc_email,
-    vmup.poc_phone_number,
+    va.poc_profile_id,
+    va.poc_first_name,
+    va.poc_last_name,
+    va.poc_email,
+    va.poc_phone_number,
     bo.financial_poc_full_name,
     bo.financial_poc_email,
     chi.last_saas_revenue_date,
@@ -335,6 +336,7 @@ select distinct
         when date_trunc('month', chi.last_saas_revenue_date) < date_trunc('month', current_timestamp() - interval '2 months') then true
         else false
     end as is_churn,
+    va.is_organization_churned_vitally,
     ci.eor_contracts_count,
     ci.noneor_contracts_count,
     ci.total_contracts_ever,
@@ -430,7 +432,7 @@ from {{ ref('base_organization') }} bo
         on gpc.organization_id = bo.organization_id
     left join previous_month_mrr mrr
         on mrr.organization_id = bo.organization_id
-    left join vitally_main_user_poc vmup
-        on vmup.organization_id = bo.organization_id
+    left join vitally_accounts as va
+        on va.organization_id = bo.organization_id
     left join tier_four_release_tag tfrt
         on tfrt.organization_id = bo.organization_id
