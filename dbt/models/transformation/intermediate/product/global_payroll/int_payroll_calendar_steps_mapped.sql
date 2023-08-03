@@ -39,11 +39,11 @@ gp_payslip_published as (
 gp_packages as (
     select
         payroll_event_external_id,
-        max(case when PACKAGE_TYPE = 'liabilityPayment' THEN TRUE ELSE FALSE end) as is_liability_payment_uploaded,
-        max(case when PACKAGE_TYPE = 'salaryPayments' THEN TRUE ELSE FALSE end) as is_salary_payment_uploaded,
-        max(case when PACKAGE_TYPE = 'generalLedger' THEN TRUE ELSE FALSE end) as is_gl_report_uploaded,
-        max(case when PACKAGE_TYPE = 'liabilities' THEN TRUE ELSE FALSE end) as is_liabilities_report_uploaded,
-        max(case when PACKAGE_TYPE = 'G2N' THEN TRUE ELSE FALSE end) as is_g2n_report_uploaded
+        coalesce(max(package_type = 'liabilityPayment'), false) as is_liability_payment_uploaded,
+        coalesce(max(package_type = 'salaryPayments'), false) as is_salary_payment_uploaded,
+        coalesce(max(package_type = 'generalLedger'), false) as is_gl_report_uploaded,
+        coalesce(max(package_type = 'liabilities'), false) as is_liabilities_report_uploaded,
+        coalesce(max(package_type = 'G2N'), false) as is_g2n_report_uploaded
     from {{ ref('stg_deel_public__payroll_packages') }}
     group by payroll_event_external_id
 ),
