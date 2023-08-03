@@ -44,7 +44,7 @@ gp_packages as (
         max(case when PACKAGE_TYPE = 'generalLedger' THEN TRUE ELSE FALSE end) as is_gl_report_uploaded,
         max(case when PACKAGE_TYPE = 'liabilities' THEN TRUE ELSE FALSE end) as is_liabilities_report_uploaded,
         max(case when PACKAGE_TYPE = 'G2N' THEN TRUE ELSE FALSE end) as is_g2n_report_uploaded
-    from TRANSFORMATION.deel_public.stg_deel_public__payroll_packages
+    from {{ ref('stg_deel_public__payroll_packages') }}
     group by payroll_event_external_id
 ),
 
