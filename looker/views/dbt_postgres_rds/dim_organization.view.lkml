@@ -455,6 +455,19 @@ view: dim_organization {
     sql: ${TABLE}."IS_TFOUR_RELEASE" ;;
   }
 
+  dimension: is_churn {
+    label: "Is Organization Churned"
+    description: "Returns TRUE when the the last_saas_revenue_date for an organization is more than 2 month ago"
+    type:  yesno
+    sql: ${TABLE}."IS_CHURN" ;;
+  }
+
+  dimension: is_organization_churned_vitally {
+    description: "Returns TRUE when an organization has a churned_at value set in Vitally"
+    type: yesno
+    sql: ${TABLE}."IS_ORGANIZATION_CHURNED_VITALLY" ;;
+  }
+
   dimension: is_ea_review_allowed {
     group_label: "EA Client Review"
     type: yesno
