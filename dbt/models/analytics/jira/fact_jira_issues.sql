@@ -244,7 +244,6 @@ final as (
         ji.rr_product_area,
         ji.rr_team,
         ji.rr_slack_channel,
-        ji.rr_department_team,
         ji.onhold_on_other_team,
         ji.manual_redlines_ea_change_required,
         ji.off_platform_redlining_level,

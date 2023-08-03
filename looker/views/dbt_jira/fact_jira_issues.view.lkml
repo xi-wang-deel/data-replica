@@ -1580,13 +1580,6 @@ measure: count_qualified_leads {
     sql: ${TABLE}.rr_due_date ;;
   }
 
-  dimension: rr_department_team {
-    type: string
-    label: "Risk Department/Team"
-    group_label: "Risk Reporting"
-    sql: ${TABLE}.rr_department_team ;;
-  }
-
 ################################
 #  PRODUCT FEEDBACK DIMENSIONS  #
 ################################
