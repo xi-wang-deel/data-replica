@@ -177,6 +177,7 @@ final as (
         ji.last_status_updated_by_user,
         ji.employment_country,
         ji.oshd_country,
+        ji.post_client_name,
         ji.high_value,
         ji.admin_link_to_the_profile,
         ji.oshd_request_type2,

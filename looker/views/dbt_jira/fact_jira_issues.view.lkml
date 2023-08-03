@@ -1763,6 +1763,17 @@ measure: count_qualified_leads {
   }
 
 ################################
+#  PRODUCT FEEDBACK DIMENSIONS  #
+################################
+
+    dimension: post_client_name {
+        type: string
+        label: "Client Name"
+        group_label: "Issue Log"
+        sql: ${TABLE}.post_client_name ;;
+      }
+
+################################
 #  OPS FEEDBACK DIMENSIONS  #
 ################################
 
