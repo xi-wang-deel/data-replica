@@ -5,7 +5,8 @@ models:
   - name: int_gp_employment_payroll_events_joined
     description: |
       Data Owner: Joao Ducatti, Payroll Analytics
-
+      Slack Channel ID: C05BGTUMZ9Q
+      
       DEV Owner: GP
 
       This model is for storing transformed employment payroll events data that joins employments, employment_payroll_events and payroll_events.
@@ -66,7 +67,8 @@ models:
   - name: int_gp_employments_enriched
     description: |
       Data Owner: Joao Ducatti, Payroll Analytics
-
+      Slack Channel ID: C05BGTUMZ9Q
+      
       DEV Owner: GP
 
       This model is for storing transformed gp employments data that has the first/last cycle info for each employment.
@@ -126,7 +128,8 @@ models:
   - name: int_payroll_event_steps_mapped
     description: |
       Data Owner: Joao Ducatti, Payroll Analytics
-
+      Slack Channel ID: C05BGTUMZ9Q
+      
       DEV Owner: GP
 
       This model is for storing transformed payroll event steps data that's on payroll event level and dimensionalizes steps mapped to payroll calendar.
@@ -140,7 +143,8 @@ models:
   - name: int_gp_payroll_events
     description: |
       Data Owner: Joao Ducatti, Payroll Analytics
-
+      Slack Channel ID: C05BGTUMZ9Q
+      
       DEV Owner: GP
 
       This model is a base gp model that includes only GP payroll events
@@ -154,6 +158,7 @@ models:
   - name: int_payroll_calendar_steps_mapped
     description: |
       Data Owner: Joao Ducatti, Payroll Analytics
+      Slack Channel ID: C05BGTUMZ9Q
 
       DEV Owner: GP
 
