@@ -133,13 +133,13 @@ contractor_files_count as (
 ),
 
 firstbase_leads as (
-select
-    sf.lead_id,
-    sf.email,
-    sf.partner_lead_source_c
-from {{ sf_active_snapshot('sf_leads_snapshot') }} as sf
-where sf.partner_lead_source_c = 'firstbaseapi'
-and sf.email not like '%deel%'
+    select
+        sf.lead_id,
+        sf.lead_email,
+        sf.partner_ref_code
+    from {{ ref('active_salesforce_leads') }} as sf
+    where sf.partner_ref_code = 'firstbaseapi'
+        and sf.lead_email not like '%deel%'
 ),
 
 unsubscribe_info as (
@@ -305,7 +305,7 @@ select distinct
     cf.total_contractor_uploaded_files,
     case
         when fri.invitee_profile_id is not null then 'referral'
-        when fl.email is not null then 'firstbase'
+        when fl.lead_email is not null then 'firstbase'
     end as user_source_type,
     iff(ui.email is not null, true, false) as is_unsubscribed,
     (bc.profile_id is not null) as is_contractor_blocked,
@@ -338,7 +338,7 @@ from
     left join {{ ref('fact_referral_invitations') }} fri
         on fri.invitee_profile_id = bp.profile_id
     left join firstbase_leads fl
-        on fl.email = bp.email
+        on fl.lead_email = bp.email
     left join dispute_duration_2 dd2
         on dd2.profileid = bp.profile_id
     -- Contractors
@@ -358,4 +358,3 @@ from
         on bc.profile_id = bp.profile_id
     left join deel_community as dc
         on dc.profile_id = bp.profile_id
-

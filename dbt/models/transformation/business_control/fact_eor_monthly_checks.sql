@@ -1,3 +1,5 @@
+-- fact_eor_monthly_checks.sql
+
 {{
   config(
     materialized = 'table',
@@ -91,7 +93,7 @@ base_model as (
         on te.eor_id = de.eor_id
     left join {{ ref('dim_country') }} as dc
         on dc.alpha_2 = de.country
-    left join {{ active_snapshot('payment_cycle_snapshot') }} as pc
+    left join {{ ref('stg_deel_public__payment_cycle') }} as pc
         on pc.contract_id = fc.contract_id
         and fc.invoice_issued_date between pc.start_at and pc.end_at
 ),

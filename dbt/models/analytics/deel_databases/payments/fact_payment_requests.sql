@@ -90,7 +90,7 @@ select
     prs.payment_request_payload,
     prs.beneficiary_details,
     prs.debtor_details
-from {{ ref('stg_payments_admin__payment_requests') }} as prs
+from {{ ref('stg_deel_payments_admin__payment_requests') }} as prs
 left join base_payment_request_timestamps as bprt
     on prs.request_id = bprt.request_id
 left join conversion as c
@@ -98,4 +98,3 @@ left join conversion as c
     and prs.request_created_at::date = c.conversion_date
 left join payout_packages as pp
     on pp.payout_package_id = prs.payout_package_id
-

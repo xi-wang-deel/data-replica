@@ -5,8 +5,6 @@
     tags = ["hourly", "transform"]
 ) }}
 
--- TODO: Use fact_contract_history as the base for these queries
-
 with active_client_contracts as (
     select 
         d.date,
@@ -68,7 +66,7 @@ with active_client_contracts as (
                 or (c.status in ('completed', 'cancelled', 'user_cancelled')
                     and c.completed_at >= d.date)
                 )
-        left join {{ active_snapshot('eor_contract_snapshot') }} ec 
+        left join {{ ref('stg_deel_public__eor_contracts') }} ec
             on c.contract_id = ec.contract_id
         left join {{ ref('dim_eors') }} eor
             on eor.eor_id = ec.eor_id
@@ -100,7 +98,7 @@ active_client_contracts_effective as (
                 or (c.status in ('completed', 'cancelled', 'user_cancelled')
                     and c.completed_at >= d.date)
                 )
-        left join {{ active_snapshot('eor_contract_snapshot') }} ec 
+        left join {{ ref('stg_deel_public__eor_contracts') }} ec
             on c.contract_id = ec.contract_id
     -- no date filter, want everything in future also
     where 

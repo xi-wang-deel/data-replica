@@ -38,7 +38,7 @@ with active_contractor_contracts as (
                 or (c.status in ('completed', 'cancelled', 'user_cancelled')
                     and c.completed_at >= d.date)
                 )
-        left join {{ active_snapshot('eor_contract_snapshot') }} ec 
+        left join {{ ref('stg_deel_public__eor_contracts') }} ec
             on c.contract_id = ec.contract_id
     where 
         d.date <= current_date()
@@ -69,7 +69,7 @@ active_contractor_contracts_effective as (
                 or (c.status in ('completed', 'cancelled', 'user_cancelled')
                     and c.completed_at >= d.date)
                 )
-        left join {{ active_snapshot('eor_contract_snapshot') }} ec 
+        left join {{ ref('stg_deel_public__eor_contracts') }} ec
             on c.contract_id = ec.contract_id
     where 
         d.date <= current_date() + interval '3 month'
