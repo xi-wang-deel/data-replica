@@ -407,19 +407,19 @@ Revenue recorded in the last completed month. Including all streams.
 Revenue mapped to revenue streams where is_saas is true, and recorded in the last completed month.
 {% enddocs %}
 
-{% docs vitally_accounts_history__last_3month_saas_revenue_in_usd_change %}
+{% docs vitally_accounts_history__latest_saas_revenue_3month_diff %}
 Difference between the last completed month saas_revenue and previous completed 3 month saas_revenue in usd
 {% enddocs %}
 
-{% docs vitally_accounts_history__last_3month_saas_revenue_pct_change %}
+{% docs vitally_accounts_history__latest_saas_revenue_3month_change %}
 Pct % Change difference between the last completed month saas_revenue and previous completed 3 month saas_revenue
 {% enddocs %}
 
-{% docs vitally_accounts_history__last_6month_saas_revenue_in_usd_change %}
+{% docs vitally_accounts_history__latest_saas_revenue_6month_diff %}
 Difference between the last completed month saas_revenue and previous completed 6 month saas_revenue in usd
 {% enddocs %}
 
-{% docs vitally_accounts_history__last_6month_saas_revenue_pct_change %}
+{% docs vitally_accounts_history__latest_saas_revenue_6month_change %}
 Pct % Change difference between the last completed month saas_revenue and previous completed 6 month saas_revenue
 {% enddocs %}
 
