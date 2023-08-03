@@ -44,6 +44,14 @@ models:
       - name: endpoint
         description: |
           {{ doc("stg_typeform_deel_api_data__endpoint") }}    
+          
+      - name: country_answer
+        description: |
+          {{ doc("stg_typeform_deel_api_data__country_answer") }}    
+
+      - name: country_name
+        description: |
+          {{ doc("stg_typeform_deel_api_data__country_name") }}    
 
       - name: answer_type
         description: |

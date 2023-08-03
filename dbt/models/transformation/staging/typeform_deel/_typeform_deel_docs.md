@@ -83,3 +83,13 @@ Timestamp that the survey record was submitted.
 {% docs stg_typeform_deel_api_data__updated_at %}
 The timestamp that the survey last had an update in our DB.
 {% enddocs %}
+
+{% docs stg_typeform_deel_api_data__country_answer %}
+Answers submitted on questions IDs - Z4UkPtMbLFfX, KG11A6BEAL5n. This is for GP CSAT surveys, where we send surveys for 4th and 6th month phases.
+
+This is utilized to perform a join back to the Vitally Projects data.
+{% enddocs %}
+
+{% docs stg_typeform_deel_api_data__country_name %}
+This field is for storing the country name provided per survey ID, so each answer on the survey has an associated country name.
+{% enddocs %}

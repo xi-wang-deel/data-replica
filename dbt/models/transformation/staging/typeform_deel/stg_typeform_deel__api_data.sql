@@ -18,7 +18,7 @@ with final as (
         survey_type as endpoint,
 
         -- Strings
-        iff(question_id = 'Z4UkPtMbLFfX', value, null) as country_answer, -- country is added as a question/answer
+        iff(question_id in ('Z4UkPtMbLFfX', 'KG11A6BEAL5n'), value, null) as country_answer, -- country is added as a question/answer
         max(country_answer) over (partition by survey_id) as country_name, -- use the answer for the country of the survey
         coalesce(nullif(hidden_user_email, ''),nullif(hidden_email, '')) as profile_email,
         trim(nullif(hidden_obm_email, '')) as obm_email,

@@ -557,6 +557,10 @@ models:
         description: |
           {{ doc("stg_typeform_deel_api_data__organization_id") }}
 
+      - name: org_country_key
+        description: |
+          {{ doc("int_csat_typeform__org_country_key") }}
+
       - name: profile_id
         description: |
           {{ doc("stg_typeform_deel_api_data__profile_id") }}
@@ -572,6 +576,10 @@ models:
       - name: endpoint
         description: |
           {{ doc("stg_typeform_deel_api_data__endpoint") }}    
+
+      - name: country_name
+        description: |
+          {{ doc("stg_typeform_deel_api_data__country_name") }}              
 
       - name: profile_email
         description: |

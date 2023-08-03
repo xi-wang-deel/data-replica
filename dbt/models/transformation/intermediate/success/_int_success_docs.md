@@ -301,8 +301,10 @@ Returns TRUE if the following conditions are met:
 
 
 
-
-
+  
+{% docs int_csat_typeform__org_country_key %}
+For instances where we have a country_name from a GP survey, we create a JOIN key for combinations between organization and country.
+{% enddocs %}
 
 
 {% docs int_csat_typeform__question_title %}
