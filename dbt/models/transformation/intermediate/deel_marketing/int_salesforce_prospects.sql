@@ -73,7 +73,7 @@ lead_contact as (
         -- Numerics
         coalesce(c.num_scheduled_demos, l.num_scheduled_demos) as num_scheduled_demos,
         coalesce(c.num_completed_demos, l.num_completed_demos) as num_completed_demos,
-        c.contact_company_size as prospect_company_size,
+        coalesce(c.contact_company_size, l.lead_company_size) as prospect_company_size,
 
         -- Booleans
         co.is_won,

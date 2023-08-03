@@ -31,7 +31,7 @@ with final as (
         lead_source_detail_c as lead_source_details,
         partner_lead_source_c as partner_lead_source,
         inbound_product_interest_c as inbound_product_interest,
-        no_of_contractors_c as company_size,
+        no_of_contractors_c as lead_company_size,
 
         -- Ints
         of_scheduled_demos_c as num_scheduled_demos,
