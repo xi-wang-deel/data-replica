@@ -567,6 +567,18 @@ view: attribution {
       end ;;
   }
 
+  dimension: d_touched_date {
+    group_label: "Dynamic Dimension"
+    description: "Dynamic touched date. It will be updated with Period Component parameter."
+    sql:
+      case
+        when {% parameter period_component %} = 'Day' then  to_char(${touched_date})
+        when {% parameter period_component %} = 'Week' then  to_char(${touched_week})
+        when {% parameter period_component %} = 'Month' then to_char(${touched_month})
+        when {% parameter period_component %} = 'Quarter' then to_char(${touched_quarter})
+      end ;;
+  }
+
   ##############
   #--MEASURES--#
   ##############
