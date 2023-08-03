@@ -388,11 +388,12 @@ select
        -- METRICS FROM REVENUE
        round(pmrc.revenue_in_usd, 2) as last_month_revenue,
        round(pmrc.saas_revenue_in_usd, 2) as last_month_saas_revenue,
-       round(pmrc.non_saas_revenue_in_usd, 2) as last_month_non_saas_revenue,
        round(pmrcc.completed_month_saas_revenue_in_usd - pmrcc.previous_3month_saas_revenue_in_usd,2) as last_3month_saas_revenue_in_usd_change,
        round((pmrcc.completed_month_saas_revenue_in_usd - pmrcc.previous_3month_saas_revenue_in_usd) / nullif(pmrcc.previous_3month_saas_revenue_in_usd, 0),2) as last_3month_saas_revenue_pct_change,
        round(pmrcc.completed_month_saas_revenue_in_usd - pmrcc.previous_6month_saas_revenue_in_usd,2) as last_6month_saas_revenue_in_usd_change,
        round((pmrcc.completed_month_saas_revenue_in_usd - pmrcc.previous_6month_saas_revenue_in_usd) / nullif(pmrcc.previous_6month_saas_revenue_in_usd, 0),2) as last_6month_saas_revenue_pct_change,
+       round(pmrc.non_saas_revenue_in_usd, 2) as last_month_non_saas_revenue,
+
 
        round(cmrs.total_revenue_in_usd, 2) as total_revenue,
        round(cmrs.total_eor_revenue_in_usd, 2) as total_eor_revenue,
