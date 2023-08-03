@@ -6,7 +6,11 @@
     unique_key = 'poa_document_id',
     strategy = 'check',
     check_cols = 'all',
-) }}
+    enabled = false
+  )
+}}
+
+-- this snapshot is disabled
 
 select
     id as poa_document_id,

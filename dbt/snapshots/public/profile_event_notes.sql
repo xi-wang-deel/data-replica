@@ -6,8 +6,11 @@
     unique_key = 'profile_event_note_id',
     strategy = 'check',
     check_cols = 'all',
+    enabled = false
   )
 }}
+
+-- this snapshot is disabled
 
 -- Table is empty today 2022-05-10 so won't push downstream to analytics
 

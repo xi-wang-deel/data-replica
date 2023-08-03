@@ -5,9 +5,12 @@
     target_schema = 'deel_public',
     unique_key = 'provider_plan_id',
     strategy = 'check',
-    check_cols = 'all'
+    check_cols = 'all',
+    enabled = false
   )
 }}
+
+-- this snapshot is disabled
 
 select 
     id as provider_plan_id,

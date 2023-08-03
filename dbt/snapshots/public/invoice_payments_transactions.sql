@@ -6,8 +6,11 @@
     unique_key = "invoice_id || ' - ' || payments_transaction_id",
     strategy = 'check',
     check_cols = 'all',
+    enabled = false
   )
 }}
+
+-- this snapshot is disabled
 
 select 
     invoice_id,
