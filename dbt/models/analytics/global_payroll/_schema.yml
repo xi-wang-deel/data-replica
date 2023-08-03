@@ -5,6 +5,8 @@ models:
   - name: fact_gp_activity
     description: |
       Owner: Joao Ducatti, Payroll Analytics
+      Slack Channel ID: C05BGTUMZ9Q
+      
       Table storing active global payroll contracts on any given day
     columns:
       - name: date
@@ -37,6 +39,8 @@ models:
   - name: dim_gp_employments
     description: |
       Owner: Joao Ducatti, Payroll Analytics
+      Slack Channel ID: C05BGTUMZ9Q
+      
       Employment level table storing current state of all gp employees
     columns:
       - name: employment_id
@@ -100,6 +104,7 @@ models:
   - name: fact_gp_payroll_cycles
     description: |
       Owner: Joao Ducatti, Payroll Analytics
+      Slack Channel ID: C05BGTUMZ9Q
       Payroll event level table storing expected dates and actual dates of each payroll event (cycle)
     columns:
       - name: payroll_event_id
