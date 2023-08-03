@@ -250,6 +250,30 @@ view: fact_eor_contracts {
         ;;
   }
 
+  dimension: is_new_i9_process {
+    type: yesno
+    sql: iff(${deel_countersign_ea_at_time} >= '2023-08-01'::date, true, false) ;;
+  }
+
+  dimension: i9_deadline {
+    type: date
+    sql: case
+            when ${is_new_i9_process} = 'no' and (${i9_sections_2.status} != 'approved' or ${i9_sections_2.status} is null) then '2023-08-31'::date
+            when ${is_new_i9_process} = 'yes' and (${i9_sections_2.status} != 'approved' or ${i9_sections_2.status} is null) then dateadd('day', 3, ${actual_start_date}::date)
+         end;;
+  }
+
+  dimension: i9_days_left_before_deadline {
+    type: number
+    value_format_name: decimal_1
+    sql: datediff('hour', current_timestamp(), ${i9_deadline}) / 24 ;;
+  }
+
+  dimension: i9_deadline_missed {
+    type: yesno
+    sql: iff(${i9_days_left_before_deadline} < 0, true, false) ;;
+  }
+
 
   # FIELDS FOR INSURER VALUES
 
@@ -633,6 +657,21 @@ view: fact_eor_contracts {
     type: yesno
     sql:  ${TABLE}."HAS_MOBILITY_MANAGEMENT_FEE_SUBSCRIPTION" ;;
     description: "Indicates whether a contract has a related mobility management fee subscription, but doesn't necessarily indicate revenue."
+  }
+
+
+
+  dimension_group: deel_countersign_ea_at {
+    type: time
+    timeframes: [
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."DEEL_COUNTERSIGN_EA_AT" ;;
   }
 
   # QUOTE REJECTION FIELDS
