@@ -1182,6 +1182,10 @@ models:
       - name: is_churn
         description: "True/False - if the the last payment for this organization was made more than 2 month ago then it is considered churned"
 
+      - name: is_organization_churned_vitally
+        description: |
+          {{ doc("stg_vitally_deel_accounts__is_organization_churned_vitally") }}
+
       - name: eor_contracts_count
         description: "Total number of EOR contracts for the organization"
 
