@@ -93,10 +93,10 @@ previous_3_6_month_revenue_comparison as ( -- pull in last completed month, prev
         coalesce(lead(saas_revenue_in_usd,6) over
             (partition by organization_id order by month_date desc),0) as previous_6month_saas_revenue_in_usd,
         row_number() over
-            (partition BY organization_id order BY (month_date) desc) as rn
+            (partition by organization_id order BY (month_date) desc) as rn
 
     from {{ ref('organization_revenues_monthly') }}
-    where  is_latest_month = false
+    where is_latest_month = false
 ),
 
 previous_3_6_month_revenue_comparison_current as ( -- retrieve each organisation last completed month, previous 3 month and previous 6month saas revenue for comparison revenue values
