@@ -1,8 +1,8 @@
 {{ config(
-    materialized = "table",
+    materialized = 'table"',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = "product",
-    tags = ["hourly", "product"]
+    schema = 'product',
+    tags = ['hourly', 'product']
 ) }}
 
 with dim_month as (

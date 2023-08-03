@@ -24,7 +24,8 @@ gp_calendar as (
     from {{ ref('stg_deel_employment__payroll_calendar') }}
 ),
 
-gp_packages as (
+-- CTE to define the first and last date of payslip package
+gp_payslip_published as (
     select
         payroll_event_external_id,
         min(published_at) as first_payslip_published_at,
@@ -32,6 +33,19 @@ gp_packages as (
     from {{ ref('stg_deel_public__payroll_packages') }}
     where package_type = 'GPPayslips'
     group by 1
+),
+
+-- CTE to define if payroll event contain some packages uploaded
+gp_packages as (
+    select
+        payroll_event_external_id,
+        max(case when PACKAGE_TYPE = 'liabilityPayment' THEN TRUE ELSE FALSE end) as is_liability_payment_uploaded,
+        max(case when PACKAGE_TYPE = 'salaryPayments' THEN TRUE ELSE FALSE end) as is_salary_payment_uploaded,
+        max(case when PACKAGE_TYPE = 'generalLedger' THEN TRUE ELSE FALSE end) as is_gl_report_uploaded,
+        max(case when PACKAGE_TYPE = 'liabilities' THEN TRUE ELSE FALSE end) as is_liabilities_report_uploaded,
+        max(case when PACKAGE_TYPE = 'G2N' THEN TRUE ELSE FALSE end) as is_g2n_report_uploaded
+    from TRANSFORMATION.deel_public.stg_deel_public__payroll_packages
+    group by payroll_event_external_id
 ),
 
 final as (
@@ -54,6 +68,11 @@ final as (
         -- Numerics
         -- Booleans
         gp_payroll_events.is_payroll_entity_setting_active,
+        gp_packages.is_liability_payment_uploaded,
+        gp_packages.is_salary_payment_uploaded,
+        gp_packages.is_gl_report_uploaded,
+        gp_packages.is_liabilities_report_uploaded,
+        gp_packages.is_g2n_report_uploaded,
 
         -- Dates
         gp_payroll_events.cycle_start_date,
@@ -75,8 +94,8 @@ final as (
         cycle_steps.first_payroll_approved_at,
         cycle_steps.last_payroll_approved_at,
         gp_calendar.updated_at as calendar_updated_at,
-        gp_packages.first_payslip_published_at,
-        gp_packages.last_payslip_published_at
+        gp_payslip_published.first_payslip_published_at,
+        gp_payslip_published.last_payslip_published_at
 
     from gp_payroll_events
     left join gp_calendar
@@ -84,6 +103,8 @@ final as (
         and gp_calendar.cycle_start_date = gp_payroll_events.cycle_start_date
     left join cycle_steps
         on gp_payroll_events.payroll_event_id = cycle_steps.payroll_event_id
+    left join gp_payslip_published
+        on gp_payroll_events.payroll_event_id = gp_payslip_published.payroll_event_external_id
     left join gp_packages
         on gp_payroll_events.payroll_event_id = gp_packages.payroll_event_external_id
 )
