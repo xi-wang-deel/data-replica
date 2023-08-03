@@ -118,3 +118,23 @@ models:
       - name: last_payslip_published_at
         description: |
           {{ doc("int_last_payslip_published_at") }}
+
+      - name: is_liability_payment_uploaded
+        description: |
+          {{ doc("int_is_liability_payment_uploaded") }}
+
+      - name: is_salary_payment_uploaded
+        description: |
+          {{ doc("int_is_salary_payment_uploaded") }}
+
+      - name: is_gl_report_uploaded
+        description: |
+          {{ doc("int_is_gl_report_uploaded") }}
+
+      - name: is_liabilities_report_uploaded
+        description: |
+          {{ doc("int_is_liabilities_report_uploaded") }}
+
+      - name: is_g2n_report_uploaded
+        description: |
+          {{ doc("int_is_g2n_report_uploaded") }}
