@@ -1,0 +1,79 @@
+version: 2
+
+models:
+  - name: stg_deel_treasury__legal_entities
+    description: |
+      Data Owner: Aaron Hockey, Connectivity & Fintech Team
+      
+      Slack Channel ID: C05BE04PLTF  
+
+      DEV Owner: Felix Weizman, R&D - Engineering 
+
+      Description:
+
+    columns:
+      - name: treasury_legal_entity_id
+        description: |
+          {{ doc("deel_treasury__legal_entities__treasury_legal_entity_id") }}
+        tests:
+          - not_null
+
+      - name: owner_user_id
+        description: |
+          {{ doc("deel_treasury__legal_entities__owner_user_id") }}
+
+      - name: legal_entity_id
+        description: |
+          {{ doc("deel_treasury__legal_entities__legal_entity_id") }}
+
+      - name: vat_id
+        description: |
+          {{ doc("deel_treasury__legal_entities__vat_id") }}
+
+      - name: address
+        description: |
+          {{ doc("deel_treasury__legal_entities__address") }}
+
+      - name: city
+        description: |
+          {{ doc("deel_treasury__legal_entities__city") }}
+
+      - name: display_name
+        description: |
+          {{ doc("deel_treasury__legal_entities__display_name") }}
+
+      - name: legal_name
+        description: |
+          {{ doc("deel_treasury__legal_entities__legal_name") }}
+
+      - name: country
+        description: |
+          {{ doc("deel_treasury__legal_entities__country") }}
+
+      - name: state
+        description: |
+          {{ doc("deel_treasury__legal_entities__state") }}
+
+      - name: tax_code
+        description: |
+          {{ doc("deel_treasury__legal_entities__tax_code") }}
+
+      - name: zip_code
+        description: |
+          {{ doc("deel_treasury__legal_entities__zip_code") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_treasury__legal_entities__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_treasury__legal_entities__updated_at") }}
+
+      - name: deleted_at
+        description: |
+          {{ doc("deel_treasury__legal_entities__deleted_at") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("deel_treasury__legal_entities__fivetran_synced") }}

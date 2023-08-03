@@ -22,12 +22,8 @@ with final as (
         calculation_day,
 
         -- Timestamps
-        created_at,
-        _fivetran_deleted,
-        _fivetran_synced
-
+        created_at
     from {{ source('deel_treasury', 'financial_account_balances_transactions_diffs') }}
-    where _fivetran_deleted = false
 )
 
 select *

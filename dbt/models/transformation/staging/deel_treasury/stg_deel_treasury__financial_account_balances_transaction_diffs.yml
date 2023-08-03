@@ -31,9 +31,3 @@ models:
       - name: created_at
         description: |
           {{ doc("deel_treasury__financial_account_balances_transaction_diffs__created_at") }}
-      - name: _fivetran_deleted
-        description: |
-          {{ doc("deel_treasury__financial_account_balances_transaction_diffs__fivetran_deleted") }}
-      - name: _fivetran_synced
-        description: |
-          {{ doc("deel_treasury__financial_account_balances_transaction_diffs__fivetran_synced") }}

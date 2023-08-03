@@ -1,0 +1,67 @@
+version: 2
+
+models:
+  - name: stg_deel_treasury__institutions
+    description: |
+      Data Owner: Aaron Hockey, Connectivity & Fintech Team
+      
+      Slack Channel ID: C05BE04PLTF  
+
+      DEV Owner: Felix Weizman, R&D - Engineering 
+
+      Description:
+
+    columns:
+      - name: financial_institution_id
+        description: |
+          {{ doc("deel_treasury__institutions__financial_institution_id") }}
+        tests:
+          - not_null
+
+      - name: country
+        description: |
+          {{ doc("deel_treasury__institutions__country") }}
+
+      - name: address
+        description: |
+          {{ doc("deel_treasury__institutions__address") }}
+
+      - name: city
+        description: |
+          {{ doc("deel_treasury__institutions__city") }}
+
+      - name: type
+        description: |
+          {{ doc("deel_treasury__institutions__type") }}
+
+      - name: legal_name
+        description: |
+          {{ doc("deel_treasury__institutions__legal_name") }}
+
+      - name: provider
+        description: |
+          {{ doc("deel_treasury__institutions__provider") }}
+
+      - name: state
+        description: |
+          {{ doc("deel_treasury__institutions__state") }}
+
+      - name: zip_code
+        description: |
+          {{ doc("deel_treasury__institutions__zip_code") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_treasury__institutions__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_treasury__institutions__updated_at") }}
+
+      - name: deleted_at
+        description: |
+          {{ doc("deel_treasury__institutions__deleted_at") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("deel_treasury__institutions___fivetran_synced") }}

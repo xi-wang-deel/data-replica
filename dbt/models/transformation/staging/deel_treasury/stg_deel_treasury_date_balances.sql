@@ -34,15 +34,13 @@ with final as (
 
         -- Timestamps
         created_at as created_at,
-        cast(null as timestamptz) as deleted_at,
         date as balance_date,
-        _fivetran_deleted,
         _fivetran_synced
 
 
     from
          {{ source('deel_treasury', 'date_balances') }}
-    where _fivetran_deleted = false
+    where not _fivetran_deleted
 )
 
 select *

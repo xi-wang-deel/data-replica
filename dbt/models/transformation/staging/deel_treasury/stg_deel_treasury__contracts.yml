@@ -1,0 +1,207 @@
+version: 2
+
+models:
+  - name: stg_deel_treasury__contracts
+    description: |
+      Data Owner: Aaron Hockey, Connectivity & Fintech Team
+      
+      Slack Channel ID: C05BE04PLTF  
+
+      DEV Owner: Felix Weizman, R&D - Engineering 
+
+      Description:
+
+    columns:
+      - name: contract_id
+        description: |
+          {{ doc("deel_treasury__contracts__contract_id") }}
+        tests:
+          - not_null
+
+      - name: client_profile_id
+        description: |
+          {{ doc("deel_treasury__contracts__client_profile_id") }}
+
+      - name: creator_profile_id
+        description: |
+          {{ doc("deel_treasury__contracts__creator_profile_id") }}
+
+      - name: contractor_profile_id
+        description: |
+          {{ doc("deel_treasury__contracts__contractor_profile_id") }}
+
+      - name: hris_profile_id
+        description: |
+          {{ doc("deel_treasury__contracts__hris_profile_id") }}
+
+      - name: team_id
+        description: |
+          {{ doc("deel_treasury__contracts__team_id") }}
+
+      - name: eor_team_id
+        description: |
+          {{ doc("deel_treasury__contracts__eor_team_id") }}
+
+      - name: template_id
+        description: |
+          {{ doc("deel_treasury__contracts__template_id") }}
+
+      - name: job_title_id
+        description: |
+          {{ doc("deel_treasury__contracts__job_title_id") }}
+
+      - name: seniority_id
+        description: |
+          {{ doc("deel_treasury__contracts__seniority_id") }}
+      
+      - name: contract_oid
+        description: |
+          {{ doc("deel_treasury__contracts__contract_oid") }}
+
+      - name: client_legal_entity_id
+        description: |
+          {{ doc("deel_treasury__contracts__client_legal_entity_id") }}
+
+      - name: name
+        description: |
+          {{ doc("deel_treasury__contracts__name") }}
+
+      - name: state
+        description: |
+          {{ doc("deel_treasury__contracts__state") }}
+
+      - name: job_title_name
+        description: |
+          {{ doc("deel_treasury__contracts__job_title_name") }}
+
+      - name: contract_type
+        description: |
+          {{ doc("deel_treasury__contracts__contract_type") }}
+
+      - name: first_sign
+        description: |
+          {{ doc("deel_treasury__contracts__first_sign") }}
+
+      - name: status
+        description: |
+          {{ doc("deel_treasury__contracts__status") }}
+
+      - name: currency
+        description: |
+          {{ doc("deel_treasury__contracts__currency") }}
+
+      - name: country
+        description: |
+          {{ doc("deel_treasury__contracts__country") }}
+
+      - name: timezone
+        description: |
+          {{ doc("deel_treasury__contracts__timezone") }}
+
+      - name: invited_client_email
+        description: |
+          {{ doc("deel_treasury__contracts__invited_client_email") }}
+
+      - name: note
+        description: |
+          {{ doc("deel_treasury__contracts__note") }}
+
+      - name: who_reports
+        description: |
+          {{ doc("deel_treasury__contracts__who_reports") }}
+
+      - name: invited_contractor_email
+        description: |
+          {{ doc("deel_treasury__contracts__invited_contractor_email") }}
+
+      - name: description
+        description: |
+          {{ doc("deel_treasury__contracts__description") }}
+
+      - name: special_clause
+        description: |
+          {{ doc("deel_treasury__contracts__special_clause") }}
+
+      - name: client_signature
+        description: |
+          {{ doc("deel_treasury__contracts__client_signature") }}
+
+      - name: pdf
+        description: |
+          {{ doc("deel_treasury__contracts__pdf") }}
+
+      - name: attachment
+        description: |
+          {{ doc("deel_treasury__contracts__attachment") }}
+
+      - name: termination_notice_days
+        description: |
+          {{ doc("deel_treasury__contracts__termination_notice_days") }}
+
+      - name: withholding_tax_percentage
+        description: |
+          {{ doc("deel_treasury__contracts__withholding_tax_percentage") }}
+
+      - name: approves
+        description: |
+          {{ doc("deel_treasury__contracts__approves") }}
+
+      - name: may_have_equity
+        description: |
+          {{ doc("deel_treasury__contracts__may_have_equity") }}
+
+      - name: is_main_income
+        description: |
+          {{ doc("deel_treasury__contracts__is_main_income") }}
+
+      - name: country_specific_check_items_done
+        description: |
+          {{ doc("deel_treasury__contracts__country_specific_check_items_done") }}
+
+      - name: signed_completion_date
+        description: |
+          {{ doc("deel_treasury__contracts__signed_completion_date") }}
+
+      - name: effective_date
+        description: |
+          {{ doc("deel_treasury__contracts__effective_date") }}
+
+      - name: additional_information_reviewed_at
+        description: |
+          {{ doc("deel_treasury__contracts__additional_information_reviewed_at") }}
+
+      - name: contractor_signature
+        description: |
+          {{ doc("deel_treasury__contracts__contractor_signature") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_treasury__contracts__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_treasury__contracts__updated_at") }}
+
+      - name: deleted_at
+        description: |
+          {{ doc("deel_treasury__contracts__deleted_at") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("deel_treasury__contracts___fivetran_synced") }}
+
+      - name: completed_at
+        description: |
+          {{ doc("deel_treasury__contracts__completed_at") }}
+
+      - name: completion_date
+        description: |
+          {{ doc("deel_treasury__contracts__completion_date") }}
+
+      - name: client_signed_at
+        description: |
+          {{ doc("deel_treasury__contracts__client_signed_at") }}
+
+      - name: contractor_signed_at
+        description: |
+          {{ doc("deel_treasury__contracts__contractor_signed_at") }}

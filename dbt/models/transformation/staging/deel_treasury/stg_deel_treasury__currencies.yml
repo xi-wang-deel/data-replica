@@ -1,0 +1,44 @@
+version: 2
+
+models:
+  - name: stg_deel_treasury__currencies
+    description: |
+      Data Owner: Aaron Hockey, Connectivity & Fintech Team
+      
+      Slack Channel ID: C05BE04PLTF  
+
+      DEV Owner: Felix Weizman, R&D - Engineering 
+
+      Description:
+
+    columns:
+      - name: currency_id
+        description: |
+          {{ doc("deel_treasury__currencies__currency_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: code
+        description: |
+          {{ doc("deel_treasury__currencies__code") }}
+
+      - name: name
+        description: |
+          {{ doc("deel_treasury__currencies__name") }}
+
+      - name: type
+        description: |
+          {{ doc("deel_treasury__currencies__type") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_treasury__currencies__created_at") }}
+
+      - name: deleted_at
+        description: |
+          {{ doc("deel_treasury__currencies__deleted_at") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("deel_treasury__currencies___fivetran_synced") }}

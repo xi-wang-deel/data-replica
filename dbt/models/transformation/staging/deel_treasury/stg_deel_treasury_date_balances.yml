@@ -57,17 +57,9 @@ models:
         description: |
           {{ doc("deel_treasury__deel_treasury_date_balances__created_at") }}
 
-      - name: deleted_at
-        description: |
-          {{ doc("deel_treasury__deel_treasury_date_balances__deleted_at") }}
-
       - name: balance_date
         description: |
           {{ doc("deel_treasury__deel_treasury_date_balances__balance_date") }}
-
-      - name: _fivetran_deleted
-        description: |
-          {{ doc("deel_treasury__deel_treasury_date_balances___fivetran_deleted") }}
 
       - name: _fivetran_synced
         description: |

@@ -1,0 +1,35 @@
+version: 2
+
+models:
+  - name: stg_deel_treasury__users
+    description: |
+      Data Owner: Aaron Hockey, Connectivity & Fintech Team
+      
+      Slack Channel ID: C05BE04PLTF  
+
+      DEV Owner: Felix Weizman, R&D - Engineering 
+
+      Description:
+
+    columns:
+      - name: user_id
+        description: |
+          {{ doc("deel_treasury__treasury_users__user_id") }}
+        tests:
+          - not_null
+
+      - name: email
+        description: |
+          {{ doc("deel_treasury__treasury_users__email") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_treasury__treasury_users__created_at") }}
+
+      - name: deleted_at
+        description: |
+          {{ doc("deel_treasury__treasury_users__deleted_at") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("deel_treasury__treasury_users___fivetran_synced") }}

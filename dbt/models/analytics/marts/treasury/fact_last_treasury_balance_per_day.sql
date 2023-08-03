@@ -45,8 +45,7 @@ select
 
     -- Timestamps
     balance_date as date,
-    created_at,
-    deleted_at
+    created_at
 
 
 from

@@ -1,0 +1,76 @@
+version: 2
+
+models:
+  - name: stg_deel_treasury__transaction
+    description: |
+      Data Owner: Aaron Hockey, Connectivity & Fintech Team
+      
+      Slack Channel ID: C05BE04PLTF  
+
+      DEV Owner: Felix Weizman, R&D - Engineering 
+
+      Description:
+
+    columns:
+      - name: transaction_id
+        description: |
+          {{ doc("deel_treasury__treasury_transaction__transaction_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: contract_id
+        description: |
+          {{ doc("deel_treasury__treasury_transaction__contract_id") }}
+
+      - name: advance_id
+        description: |
+          {{ doc("deel_treasury__treasury_transaction__advance_id") }}
+
+      - name: item_id
+        description: |
+          {{ doc("deel_treasury__treasury_transaction__item_id") }}
+
+      - name: deel_card_tx_id
+        description: |
+          {{ doc("deel_treasury__treasury_transaction__deel_card_tx_id") }}
+
+      - name: repayment_id
+        description: |
+          {{ doc("deel_treasury__treasury_transaction__repayment_id") }}
+
+      - name: transaction_type
+        description: |
+          {{ doc("deel_treasury__treasury_transaction__transaction_type") }}
+
+      - name: amount
+        description: |
+          {{ doc("deel_treasury__treasury_transaction__amount") }}
+
+      - name: currency
+        description: |
+          {{ doc("deel_treasury__treasury_transaction__currency") }}
+
+      - name: pending
+        description: |
+          {{ doc("deel_treasury__treasury_transaction__pending") }}
+
+      - name: completed_at
+        description: |
+          {{ doc("deel_treasury__treasury_transaction__completed_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_treasury__treasury_transaction__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_treasury__treasury_transaction__updated_at") }}
+
+      - name: deleted_at
+        description: |
+          {{ doc("deel_treasury__treasury_transaction__deleted_at") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("deel_treasury__treasury_transaction___fivetran_synced") }}

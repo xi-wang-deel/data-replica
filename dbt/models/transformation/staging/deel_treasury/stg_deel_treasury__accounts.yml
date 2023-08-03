@@ -1,0 +1,83 @@
+version: 2
+
+models:
+  - name: stg_deel_treasury__accounts
+    description: |
+      Data Owner: Aaron Hockey, Connectivity & Fintech Team
+
+      Slack Channel ID: C05BE04PLTF
+
+      DEV Owner: Felix Weizman, R&D - Engineering
+
+      Description:
+
+    columns:
+      - name: financial_account_id
+        description: |
+          {{ doc("deel_treasury__accounts__financial_account_id") }}
+        tests:
+          - not_null
+
+      - name: treasury_legal_entity_id
+        description: |
+          {{ doc("deel_treasury__accounts__treasury_legal_entity_id") }}
+
+      - name: currency_id
+        description: |
+          {{ doc("deel_treasury__accounts__currency_id") }}
+
+      - name: financial_institution_id
+        description: |
+          {{ doc("deel_treasury__accounts__financial_institution_id") }}
+
+      - name: account_use
+        description: |
+          {{ doc("deel_treasury__accounts__account_use") }}
+
+      - name: account_type
+        description: |
+          {{ doc("deel_treasury__accounts__account_type") }}
+
+      - name: account_status
+        description: |
+          {{ doc("deel_treasury__accounts__account_status") }}
+
+      - name: name
+        description: |
+          {{ doc("deel_treasury__accounts__name") }}
+
+      - name: iban
+        description: |
+          {{ doc("deel_treasury__accounts__iban") }}
+
+      - name: swift
+        description: |
+          {{ doc("deel_treasury__accounts__swift") }}
+
+      - name: account_number
+        description: |
+          {{ doc("deel_treasury__accounts__account_number") }}
+
+      - name: routing_number
+        description: |
+          {{ doc("deel_treasury__accounts__routing_number") }}
+
+      - name: opened_at
+        description: |
+          {{ doc("deel_treasury__accounts__opened_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_treasury__accounts__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_treasury__accounts__updated_at") }}
+
+      - name: deleted_at
+        description: |
+          {{ doc("deel_treasury__accounts__deleted_at") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("deel_treasury__accounts___fivetran_synced") }}

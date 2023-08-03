@@ -1,0 +1,42 @@
+-- stg_deel_treasury__legal_entities.sql
+
+{{
+  config(
+    materialized = 'view',
+    schema = 'deel_treasury',
+    tags = ['hourly']
+  )
+}}
+
+with final as (
+    select
+        -- IDs
+        id as treasury_legal_entity_id,
+        ownedby as owner_user_id,
+        platformlegalentityid as legal_entity_id,
+        vatid as vat_id,
+        -- Strings
+        address,
+        city,
+        displayname as display_name,
+        legalname as legal_name,
+        country,
+        state,
+        taxcode as tax_code,
+        -- Numerics
+        zipcode as zip_code,
+
+        -- Booleans
+        -- Dates
+        -- Timestamps
+        createdat as created_at,
+        updatedat as updated_at,
+        deletedat as deleted_at,
+        _fivetran_synced
+        -- Semi-structured data
+    from {{ source('deel_treasury', 'deel_legal_entities') }}
+    where not _fivetran_deleted
+)
+
+select *
+from final
