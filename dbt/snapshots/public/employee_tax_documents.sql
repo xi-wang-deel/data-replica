@@ -7,8 +7,11 @@
     unique_key = 'id',
     strategy = 'check',
     check_cols = 'all',
+    enabled = false
   )
 }}
+
+-- snapshot is disabled
 
 select
     {{ dbt_utils.star(source('deel_public', 'employee_tax_documents')) }}

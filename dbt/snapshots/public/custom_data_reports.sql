@@ -6,8 +6,11 @@
     unique_key = 'custom_data_reports_id',
     strategy = 'check',
     check_cols = 'all',
+    enabled = false
   )
 }}
+
+-- snapshot is disabled
 
 select
     id as custom_data_reports_id,

@@ -6,8 +6,11 @@
     unique_key = 'health_provider_id',
     strategy = 'check',
     check_cols = 'all',
+    enabled = false
   )
 }}
+
+-- snapshot is disabled
 
 
 select 
