@@ -1,3 +1,5 @@
+-- int_eor_time_offs_time_off_resources_joined.sql
+
 {{
   config(
     materialized = 'table',
@@ -26,7 +28,8 @@ resources_flattened as (
 
 eor_time_offs as (
     select *
-    from {{ current_snapshot('eor_time_offs_snapshot') }}
+    from {{ ref('eor_time_offs_snapshot') }}
+    where dbt_valid_to is null
 ),
 
 final as (

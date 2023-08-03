@@ -33,7 +33,7 @@ w9_tax_forms as (
     select
         contractor_id,
         tax_form_type
-    from {{ active_snapshot('tax_forms_snapshot') }}
+    from {{ ref('stg_deel_public__tax_forms') }}
     where true
         and tax_form_type = 'W9'
 ),
@@ -42,7 +42,7 @@ legal_entities as (
     select
         legal_entity_id,
         country_code
-    from {{ active_snapshot('legal_entities_snapshot') }}
+    from {{ ref('stg_deel_public__legal_entities') }}
 ),
 
 us_legal_entities as (
