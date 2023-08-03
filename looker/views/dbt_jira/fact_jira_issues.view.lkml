@@ -152,6 +152,12 @@ dimension_group: sla_start_timer{
     description: "Categorical field which indicates the type of fincrime fraud incident on a ticket"
   }
 
+  dimension: fincrime_accounts_count {
+    type: number
+    sql: ${TABLE}."FINCRIME_ACCOUNTS_COUNT"  ;;
+    description: "Numerical field which indicates the number of accounts being reviewed in the ticket"
+  }
+
   dimension: team_name {
       type: string
       sql: ${TABLE}."PROJECT_NAME" ;;
@@ -2601,6 +2607,12 @@ measure: count_qualified_leads {
     value_format: "0.0"
     sql: median(datediff('minute', ${sla_start_timer_raw}, ${resolution_day_raw})/60 - coalesce(${oshd_duration_min_of_escalated_tickets},0)/60) ;;
     drill_fields: [issue_detail*]
+  }
+
+  measure: count_fincrime_accounts {
+    type: sum
+    sql: ${fincrime_accounts_count} ;;
+    description: "Numerical field which indicates the number of accounts being reviewed in the ticket"
   }
 
 ### TIME FROM NEW TO RESOLUTION (including escalated tickets) - GENERAL MEASURE ###

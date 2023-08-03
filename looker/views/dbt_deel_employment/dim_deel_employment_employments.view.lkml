@@ -91,4 +91,12 @@ view: dim_deel_employment_employments {
   measure: count {
     type: count
   }
+  measure: max_last_payment_at {
+    type: date
+    sql:  max(${last_payment_at_raw});;
+  }
+  measure: min_last_payment_at {
+    type: date
+    sql:  min(${last_payment_at_raw});;
+  }
 }
