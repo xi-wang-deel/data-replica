@@ -82,6 +82,29 @@ previous_month_revenue_comparison as ( -- pull in previous month for comparison 
     where month_date = date_trunc(month, current_date) - interval '1 Month'
 ),
 
+previous_3_6_month_revenue_comparison as ( -- pull in last completed month, previous 3 month and previous 6month saas revenue for comparison revenue values
+    select
+        month_date,
+        organization_id,
+        saas_revenue_in_usd as completed_month_saas_revenue_in_usd,
+
+        coalesce(lead(saas_revenue_in_usd,3) over
+            (partition by organization_id order by month_date desc),0) as previous_3month_saas_revenue_in_usd,
+        coalesce(lead(saas_revenue_in_usd,6) over
+            (partition by organization_id order by month_date desc),0) as previous_6month_saas_revenue_in_usd,
+        row_number() over
+            (partition BY organization_id order BY (month_date) desc) as rn
+
+    from {{ ref('organization_revenues_monthly') }}
+    where  is_latest_month = false
+),
+
+previous_3_6_month_revenue_comparison_current as ( -- retrieve each organisation last completed month, previous 3 month and previous 6month saas revenue for comparison revenue values
+    select *
+    from previous_3_6_month_revenue_comparison
+    where rn = 1
+),
+
 last_month_active_contracts as ( -- cte for grabbing the contract active from the last day of the previous month / will be used to compare to current value on maind table
     select
         fca.organization_id,
@@ -366,6 +389,10 @@ select
        round(pmrc.revenue_in_usd, 2) as last_month_revenue,
        round(pmrc.saas_revenue_in_usd, 2) as last_month_saas_revenue,
        round(pmrc.non_saas_revenue_in_usd, 2) as last_month_non_saas_revenue,
+       round(pmrcc.completed_month_saas_revenue_in_usd - pmrcc.previous_3month_saas_revenue_in_usd,2) as last_3month_saas_revenue_in_usd_change,
+       round((pmrcc.completed_month_saas_revenue_in_usd - pmrcc.previous_3month_saas_revenue_in_usd) / nullif(pmrcc.previous_3month_saas_revenue_in_usd, 0),2) as last_3month_saas_revenue_pct_change,
+       round(pmrcc.completed_month_saas_revenue_in_usd - pmrcc.previous_6month_saas_revenue_in_usd,2) as last_6month_saas_revenue_in_usd_change,
+       round((pmrcc.completed_month_saas_revenue_in_usd - pmrcc.previous_6month_saas_revenue_in_usd) / nullif(pmrcc.previous_6month_saas_revenue_in_usd, 0),2) as last_6month_saas_revenue_pct_change,
 
        round(cmrs.total_revenue_in_usd, 2) as total_revenue,
        round(cmrs.total_eor_revenue_in_usd, 2) as total_eor_revenue,
@@ -388,6 +415,8 @@ from
         on cmrs.organization_id = po.organization_id
     left join previous_month_revenue_comparison as pmrc
         on pmrc.organization_id = po.organization_id
+    left join previous_3_6_month_revenue_comparison_current as pmrcc
+        on pmrcc.organization_id = po.organization_id
     left join last_month_active_contracts as lmac
         on lmac.organization_id = po.organization_id
     left join latest_paid_contracts_comparison as lpcc
