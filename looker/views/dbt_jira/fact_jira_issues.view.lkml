@@ -114,10 +114,10 @@ dimension_group: sla_start_timer{
     }
 
 
-  dimension: issue_project_key {
-    type: string
-    sql: ${TABLE}."PROJECT_KEY" ;;
-  }
+ dimension: issue_project_key {
+   type: string
+   sql: ${TABLE}."PROJECT_KEY" ;;
+ }
 
 
   dimension: jira_issue_link {

@@ -54,6 +54,15 @@ explore: zendesk_agg_daily_backlog {
     relationship: many_to_one
     fields: [tickets.tickets_view_pure_set*]
 }
+
+  join: employee_country {
+    view_label: "Dim OPS SD Country"
+    from: dim_country
+    type: left_outer
+    sql_on: ${tickets.standardised_custom_employee_country} = ${employee_country.country} ;;
+    relationship: many_to_one
+  }
+
 }
 
 explore: tickets {
@@ -250,6 +259,7 @@ explore: tickets {
   }
 
   join: employee_country {
+    view_label: "Dim OPS SD Country"
     from: dim_country
     type: left_outer
     sql_on: ${tickets.standardised_custom_employee_country} = ${employee_country.country} ;;
