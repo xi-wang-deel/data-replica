@@ -639,6 +639,22 @@ models:
         description: |
           {{ doc("vitally_accounts_history__last_month_saas_revenue") }}
 
+      - name: latest_saas_revenue_3month_diff
+        description: |
+          {{ doc("vitally_accounts_history__latest_saas_revenue_3month_diff") }}
+
+      - name: latest_saas_revenue_3month_change
+        description: |
+          {{ doc("vitally_accounts_history__latest_saas_revenue_3month_change") }}
+
+      - name: latest_saas_revenue_6month_diff
+        description: |
+          {{ doc("vitally_accounts_history__latest_saas_revenue_6month_diff") }}
+
+      - name: latest_saas_revenue_6month_change
+        description: |
+          {{ doc("vitally_accounts_history__latest_saas_revenue_6month_change") }}
+
       - name: last_month_non_saas_revenue
         description: |
           {{ doc("vitally_accounts_history__last_month_non_saas_revenue") }}

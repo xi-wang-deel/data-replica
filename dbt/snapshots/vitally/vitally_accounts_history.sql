@@ -82,6 +82,24 @@ previous_month_revenue_comparison as ( -- pull in previous month for comparison 
     where month_date = date_trunc(month, current_date) - interval '1 Month'
 ),
 
+previous_3_month_revenue_comparison as ( -- pull in previous 3 month for comparison revenue values
+    select
+        month_date,
+        organization_id,
+        saas_revenue_in_usd as saas_revenue_previous_3months
+    from {{ ref('organization_revenues_monthly') }}
+    where month_date = date_trunc(month, current_date) - interval '3 Month'
+),
+
+previous_6_month_revenue_comparison as ( -- pull in previous 6 month for comparison revenue values
+    select
+        month_date,
+        organization_id,
+        saas_revenue_in_usd as saas_revenue_previous_6months
+    from {{ ref('organization_revenues_monthly') }}
+    where month_date = date_trunc(month, current_date) - interval '6 Month'
+),
+
 last_month_active_contracts as ( -- cte for grabbing the contract active from the last day of the previous month / will be used to compare to current value on maind table
     select
         fca.organization_id,
@@ -365,7 +383,12 @@ select
        -- METRICS FROM REVENUE
        round(pmrc.revenue_in_usd, 2) as last_month_revenue,
        round(pmrc.saas_revenue_in_usd, 2) as last_month_saas_revenue,
+       round(pmrc.saas_revenue_in_usd - pmrc3.saas_revenue_previous_3months,2) as latest_saas_revenue_3month_diff,
+       round((pmrc.saas_revenue_in_usd - pmrc3.saas_revenue_previous_3months) / nullif(pmrc3.saas_revenue_previous_3months, 0),2) as latest_saas_revenue_3month_change,
+       round(pmrc.saas_revenue_in_usd - pmrc6.saas_revenue_previous_6months,2) as latest_saas_revenue_6month_diff,
+       round((pmrc.saas_revenue_in_usd - pmrc6.saas_revenue_previous_6months) / nullif(pmrc6.saas_revenue_previous_6months, 0),2) as latest_saas_revenue_6month_change,
        round(pmrc.non_saas_revenue_in_usd, 2) as last_month_non_saas_revenue,
+
 
        round(cmrs.total_revenue_in_usd, 2) as total_revenue,
        round(cmrs.total_eor_revenue_in_usd, 2) as total_eor_revenue,
@@ -388,6 +411,10 @@ from
         on cmrs.organization_id = po.organization_id
     left join previous_month_revenue_comparison as pmrc
         on pmrc.organization_id = po.organization_id
+    left join previous_3_month_revenue_comparison as pmrc3
+        on pmrc3.organization_id = po.organization_id
+    left join previous_6_month_revenue_comparison as pmrc6
+        on pmrc6.organization_id = po.organization_id
     left join last_month_active_contracts as lmac
         on lmac.organization_id = po.organization_id
     left join latest_paid_contracts_comparison as lpcc
