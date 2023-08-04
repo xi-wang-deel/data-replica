@@ -39,24 +39,17 @@ final as (
         end as down_or_upgrade,
         g.eligible,
         g.assessment,
-        g.answers,
-        case when g.answers[0]['contractor-agreement-reflecting-contractor-relation'] = 'Yes'
-                  and g.answers[1]['work-characteristic'] = 'None of the above'
-                  and g.answers[2]['decisions-freedom'] = 'Yes'
-                  and g.answers[3]['essential-work'] = 'No'
-                then 'First 4 Questions Passed'
-            else 'First 4 Questions Rejected'
-        end as questionnaire_status,
-        g.answers[0]['contractor-agreement-reflecting-contractor-relation'] as question_one_answer,
-        g.answers[1]['work-characteristic'] as question_to_answer,
-        g.answers[2]['decisions-freedom'] as question_three_answer,
-        g.answers[3]['essential-work'] as question_four_answer,
-        g.answers[4]['contractor-usage'] as question_five_answer,
-        g.answers[5]['employee-work-comparison'] as question_six_answer,
-        g.answers[6]['meetings'] as question_seven_answer,
-        g.answers[7]['majority-worker-time'] as question_eight_answer,
-        g.answers[8]['similar-work-with-company'] as question_nine_answer,
-        g.answers[9]['similar-nature-recent-work'] as question_ten_answer,
+        g.questionnaire_status,
+        g.question_one_answer,
+        g.question_to_answer,
+        g.question_three_answer,
+        g.question_four_answer,
+        g.question_five_answer,
+        g.question_six_answer,
+        g.question_seven_answer,
+        g.question_eight_answer,
+        g.question_nine_answer,
+        g.question_ten_answer,
         g.plan,
         g.plan_notice_period,
         c.created_at as contract_created_at,

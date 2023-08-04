@@ -13,9 +13,25 @@ with final as (
         id as guarantees_id,
         contractid as contract_id,
         policyid as policy_id,
-        answers as answers,
+        case when answers[0]['contractor-agreement-reflecting-contractor-relation'] = 'Yes'
+                  and answers[1]['work-characteristic'] = 'None of the above'
+                  and answers[2]['decisions-freedom'] = 'Yes'
+                  and answers[3]['essential-work'] = 'No'
+                then 'First 4 Questions Passed'
+            else 'First 4 Questions Rejected'
+        end as questionnaire_status,
+        answers[0]['contractor-agreement-reflecting-contractor-relation']::text as question_one_answer,
+        answers[1]['work-characteristic']::text as question_to_answer,
+        answers[2]['decisions-freedom']::text as question_three_answer,
+        answers[3]['essential-work']::text as question_four_answer,
+        answers[4]['contractor-usage']::text as question_five_answer,
+        answers[5]['employee-work-comparison']::text as question_six_answer,
+        answers[6]['meetings']::text as question_seven_answer,
+        answers[7]['majority-worker-time']::text as question_eight_answer,
+        answers[8]['similar-work-with-company']::text as question_nine_answer,
+        answers[9]['similar-nature-recent-work']::text as question_ten_answer,
         eligible as eligible,
-        plan as plan,
+        plan::text as plan,
         assessment as assessment,
         plannoticeperiod as plan_notice_period,
         createdat as created_at,
