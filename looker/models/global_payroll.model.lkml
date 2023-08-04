@@ -64,6 +64,14 @@ explore: dim_gp_employments {
     relationship: one_to_many
     sql_on:${dim_gp_entities.payroll_legal_entity_id} = ${fact_gp_payroll_cycles.payroll_legal_entity_id} ;;
   }
+
+  join: dim_country {
+    view_label: "Go-Live Status by Country"
+    type: full_outer
+    relationship: many_to_one
+    sql_on: ${dim_country.alpha_2} = ${dim_gp_entities.country_code} ;;
+    fields: [dim_country.country, dim_country.count]
+  }
 }
 
 explore: fact_gp_employments_activity {
