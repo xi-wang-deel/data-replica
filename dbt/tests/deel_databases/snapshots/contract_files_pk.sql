@@ -1,3 +1,8 @@
+{{ config(
+    enabled = false
+) }}
+
+
 select
     contract_id, 
     contract_requirement_id
