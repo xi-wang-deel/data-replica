@@ -27,6 +27,12 @@ view: tickets{
     html: <a href="https://letsdeel.zendesk.com/agent/tickets/{{ value }}" target="_blank"><img src="http://www.google.com/s2/favicons?domain=www.zendesk.com" height=16 width=16> {{ value }}</a> ;;
   }
 
+    dimension: ticket_linked_organization_id {
+    type: number
+    sql: ${TABLE}.ticket_linked_organization_id ;;
+    description: "Organization ID tag inserted in ticket"
+  }
+
   dimension: dash_title {
     hidden: yes
     type: string

@@ -152,7 +152,7 @@ explore: tickets {
     from: dim_organization
     view_label: "Requester Organization Postgres DB Details"
     type: left_outer
-    sql_on: ${requester.profile_organization_id} = ${organization.id} ;;
+    sql_on: coalesce(${requester.profile_organization_id}, ${tickets.ticket_linked_organization_id}) = ${organization.id} ;;
     relationship: one_to_one
   }
 

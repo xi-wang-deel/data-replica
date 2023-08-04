@@ -96,7 +96,8 @@ norah_spam_tagged_or_csm as (
         sum(case when tg.tag in ('deescalate_to_support_incorrect_missing_info', 'l1_incorrect_level_raise_incorrect_missing_info') then 1 else 0 end) as tags_incorrect_level_raise_missing_info,
         sum(case when tg.tag in ('deescalate_to_support_incorrect_l2', 'l1_incorrect_level_raise_incorrect_l2') then 1 else 0 end) as tags_incorrect_level_raise_incorrect_l2,
         sum(case when tg.tag in ('deescalate_to_support_info_available', 'l1_incorrect_level_raise_info_available') then 1 else 0 end) as tags_incorrect_level_raise_info_available,
-        sum(case when tg.tag in ('frt_is_breached') then 1 else 0 end) as tags_frt_is_breached
+        sum(case when tg.tag in ('frt_is_breached') then 1 else 0 end) as tags_frt_is_breached,
+        min(iff(tg.tag like 'organization_id_%', right(tag, charindex('_',reverse(tag)) - 1), null)) as ticket_linked_organization_id
 
     from
         zd_tickets_tag as tg
@@ -499,6 +500,7 @@ select
     tg.tags_l2_misescalated,
     tg.tags_l2_confirmed,
     tg.tags_frt_is_breached,
+    tg.ticket_linked_organization_id,
     case
         when tg.tags_coaching_escalation_unclear_request = 1 then 'Escalation - Unclear request'
         when tg.tags_coaching_escalation_lack_of_investigation = 1 then 'Escalation - Lack of investigation'
