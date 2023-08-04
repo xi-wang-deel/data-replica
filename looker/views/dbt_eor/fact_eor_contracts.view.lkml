@@ -926,6 +926,7 @@ view: fact_eor_contracts {
       employee_legal_name,
       contractor.email,
       contractor.phone_number,
+      employee_profile_id,
       eor.eor_type,
       organization.csm,
       organization.csm_email,
