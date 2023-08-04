@@ -1578,6 +1578,8 @@ view: fact_eor_employee_onboarding_flows {
       organization.company_name,
       organization.csm_tier,
       organization.csm_email,
+      organization.account_owner,
+      organization.account_owner_email,
       eor_contracts_base.cancellation_reason,
       eor_contracts_base.cancellation_message,
       cancellation_actioner_type,

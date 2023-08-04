@@ -88,11 +88,14 @@ view: i9_sections_2 {
   }
   dimension: status {
     type: string
+    label: "I9 section 2 status"
     sql: ${TABLE}."STATUS" ;;
     html:
-      {% if value == 'approved' %}
-      <p style="color: black; background-color: lightgreen; font-size:100%; text-align:center">{{ rendered_value }}</p>
-      {% endif %} ;;
+    {% if value == 'approved' %}
+      <div style="color: black; background-color: #9CBA69; font-size:100%; text-align:center">{{ rendered_value }}</div>
+    {% else %}
+      <div style="color: black; font-size:100%; text-align:center">{{ rendered_value }}</div>
+    {% endif %} ;;
   }
   dimension: supporting_document_type {
     type: string

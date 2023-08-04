@@ -250,28 +250,74 @@ view: fact_eor_contracts {
         ;;
   }
 
+  # FIELDS FOR I9 US VERIFICATION
+
   dimension: is_new_i9_process {
+    group_label: "I9 dimensions - US only"
     type: yesno
     sql: iff(${deel_countersign_ea_at_time} >= '2023-08-01'::date, true, false) ;;
   }
 
+  dimension: is_i9_section_2_approved {
+    group_label: "I9 dimensions - US only"
+    type: yesno
+    sql: iff(${i9_sections_2.status} = 'approved', true, false) ;;
+  }
+
   dimension: i9_deadline {
+    group_label: "I9 dimensions - US only"
     type: date
     sql: case
-            when ${is_new_i9_process} = 'no' and (${i9_sections_2.status} != 'approved' or ${i9_sections_2.status} is null) then '2023-08-31'::date
-            when ${is_new_i9_process} = 'yes' and (${i9_sections_2.status} != 'approved' or ${i9_sections_2.status} is null) then dateadd('day', 3, ${actual_start_date}::date)
+            when ${employment_country}= 'US' and ${is_new_i9_process} = 'no' and (${i9_sections_2.status} != 'approved' or ${i9_sections_2.status} is null) then '2023-08-31'::date
+            when ${employment_country}= 'US' and ${is_new_i9_process} = 'yes' and (${i9_sections_2.status} != 'approved' or ${i9_sections_2.status} is null) then dateadd('day', 3, ${actual_start_date}::date)
          end;;
   }
 
   dimension: i9_days_left_before_deadline {
+    group_label: "I9 dimensions - US only"
     type: number
     value_format_name: decimal_1
-    sql: datediff('hour', current_timestamp(), ${i9_deadline}) / 24 ;;
+    sql: iff(${employment_country}= 'US', datediff('hour', current_timestamp(), ${i9_deadline}) / 24, null) ;;
   }
 
   dimension: i9_deadline_missed {
+    group_label: "I9 dimensions - US only"
     type: yesno
     sql: iff(${i9_days_left_before_deadline} < 0, true, false) ;;
+    html:
+    {% if value == 'Yes' %}
+      <div style="color: black; background-color: #e38b78; font-size:100%; text-align:center">{{ rendered_value }}</div>
+    {% else %}
+      <div style="color: black; font-size:100%; text-align:center">{{ rendered_value }}</div>
+    {% endif %} ;;
+  }
+
+  measure: count_i9_section_2_approved {
+    type: count
+    group_label: "I9 measures - US only"
+    filters: [is_i9_section_2_approved: "Yes"]
+    drill_fields: [i9_detail*]
+  }
+
+  measure: count_i9_section_2_not_approved {
+    type: count
+    group_label: "I9 measures - US only"
+    filters: [is_i9_section_2_approved: "No"]
+    drill_fields: [i9_detail*]
+  }
+
+  measure: count_i9_section_2_not_approved_deadline_missed {
+    type: count
+    group_label: "I9 measures - US only"
+    filters: [is_i9_section_2_approved: "No", i9_deadline_missed: "Yes"]
+    drill_fields: [i9_detail*]
+  }
+
+  measure: count_i9_section_2_not_approved_deadline_in_3_days {
+    type: count
+    group_label: "I9 measures - US only"
+    filters: [is_i9_section_2_approved: "No", i9_deadline_missed: "No", i9_days_left_before_deadline: "<=3"]
+    drill_fields: [i9_detail*]
   }
 
 
@@ -870,6 +916,28 @@ view: fact_eor_contracts {
       employee_contract.client_signed_raw,
       actual_start_date,
       end_date
+    ]
+  }
+
+  set: i9_detail {
+    fields: [
+      contract.contract_oid,
+      contract.admin_dash_link,
+      employee_legal_name,
+      contractor.email,
+      contractor.phone_number,
+      eor.eor_type,
+      organization.csm,
+      organization.csm_email,
+      organization.legal_company_name_clean,
+      client.name,
+      client.email,
+      actual_start_date,
+      i9_sections_1.status,
+      i9_sections_2.status,
+      i9_deadline,
+      i9_days_left_before_deadline,
+      i9_deadline_missed
     ]
   }
 
