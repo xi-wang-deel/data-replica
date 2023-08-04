@@ -375,6 +375,7 @@ view: fact_gp_payroll_cycles {
   }
 
   dimension: payroll_event_id {
+    primary_key: yes
     type: string
     sql: ${TABLE}."PAYROLL_EVENT_ID" ;;
   }
@@ -398,4 +399,26 @@ view: fact_gp_payroll_cycles {
     type: count
     drill_fields: []
   }
+
+  measure: count_cycle_biweekly {
+    type: count
+    label: "Count Cycle Biweekly"
+    description: "Volume of payrolls events with BIWEEKLY cycle"
+    filters: [cycle_type: "BIWEEKLY"]
+  }
+
+  measure: count_cycle_monthly {
+    type: count
+    label: "Count Cycle Monthly"
+    description: "Volume of payrolls events with MONTHLY cycle"
+    filters: [cycle_type: "MONTHLY"]
+  }
+
+  measure: count_cycle_bimonthly {
+    type: count
+    label: "Count Cycle Bimonthly"
+    description: "Volume of payrolls events with BIMONTHLY cycle"
+    filters: [cycle_type: "BIMONTHLY"]
+  }
+
 }
