@@ -4,8 +4,9 @@ models:
 
   - name: int_gp_employment_payroll_events_joined
     description: |
-      Data Owner: Yujun Liu
-
+      Data Owner: Joao Ducatti, Payroll Analytics
+      Slack Channel ID: C05BGTUMZ9Q
+      
       DEV Owner: GP
 
       This model is for storing transformed employment payroll events data that joins employments, employment_payroll_events and payroll_events.
@@ -65,8 +66,9 @@ models:
 
   - name: int_gp_employments_enriched
     description: |
-      Data Owner: Yujun Liu
-
+      Data Owner: Joao Ducatti, Payroll Analytics
+      Slack Channel ID: C05BGTUMZ9Q
+      
       DEV Owner: GP
 
       This model is for storing transformed gp employments data that has the first/last cycle info for each employment.
@@ -125,8 +127,9 @@ models:
 
   - name: int_payroll_event_steps_mapped
     description: |
-      Data Owner: Yujun Liu
-
+      Data Owner: Joao Ducatti, Payroll Analytics
+      Slack Channel ID: C05BGTUMZ9Q
+      
       DEV Owner: GP
 
       This model is for storing transformed payroll event steps data that's on payroll event level and dimensionalizes steps mapped to payroll calendar.
@@ -139,8 +142,9 @@ models:
 
   - name: int_gp_payroll_events
     description: |
-      Data Owner: Yujun Liu
-
+      Data Owner: Joao Ducatti, Payroll Analytics
+      Slack Channel ID: C05BGTUMZ9Q
+      
       DEV Owner: GP
 
       This model is a base gp model that includes only GP payroll events
@@ -153,7 +157,8 @@ models:
 
   - name: int_payroll_calendar_steps_mapped
     description: |
-      Data Owner: Yujun Liu
+      Data Owner: Joao Ducatti, Payroll Analytics
+      Slack Channel ID: C05BGTUMZ9Q
 
       DEV Owner: GP
 
@@ -168,3 +173,31 @@ models:
       - name: updated_at
         description: |
           {{ doc("deel_employment_payroll_calendar__updated_at") }}
+
+      - name: first_payslip_published_at
+        description: |
+          {{ doc("int_first_payslip_published_at") }}    
+
+      - name: last_payslip_published_at
+        description: |
+          {{ doc("int_last_payslip_published_at") }}    
+
+      - name: is_liability_payment_uploaded
+        description: |
+          {{ doc("int_is_liability_payment_uploaded") }}
+
+      - name: is_salary_payment_uploaded
+        description: |
+          {{ doc("int_is_salary_payment_uploaded") }}
+
+      - name: is_gl_report_uploaded
+        description: |
+          {{ doc("int_is_gl_report_uploaded") }}
+
+      - name: is_liabilities_report_uploaded
+        description: |
+          {{ doc("int_is_liabilities_report_uploaded") }}
+
+      - name: is_g2n_report_uploaded
+        description: |
+          {{ doc("int_is_g2n_report_uploaded") }}

@@ -4,7 +4,9 @@ models:
 
   - name: fact_gp_activity
     description: |
-      Owner: Yujun Liu
+      Owner: Joao Ducatti, Payroll Analytics
+      Slack Channel ID: C05BGTUMZ9Q
+      
       Table storing active global payroll contracts on any given day
     columns:
       - name: date
@@ -36,7 +38,9 @@ models:
 
   - name: dim_gp_employments
     description: |
-      Owner: Yujun Liu
+      Owner: Joao Ducatti, Payroll Analytics
+      Slack Channel ID: C05BGTUMZ9Q
+      
       Employment level table storing current state of all gp employees
     columns:
       - name: employment_id
@@ -99,7 +103,8 @@ models:
 
   - name: fact_gp_payroll_cycles
     description: |
-      Owner: Yujun Liu
+      Owner: Joao Ducatti, Payroll Analytics
+      Slack Channel ID: C05BGTUMZ9Q
       Payroll event level table storing expected dates and actual dates of each payroll event (cycle)
     columns:
       - name: payroll_event_id
@@ -110,3 +115,31 @@ models:
       - name: updated_at
         description: |
           {{ doc("deel_employment_payroll_calendar__updated_at") }}
+
+      - name: first_payslip_published_at
+        description: |
+          {{ doc("int_first_payslip_published_at") }}
+
+      - name: last_payslip_published_at
+        description: |
+          {{ doc("int_last_payslip_published_at") }}
+
+      - name: is_liability_payment_uploaded
+        description: |
+          {{ doc("int_is_liability_payment_uploaded") }}
+
+      - name: is_salary_payment_uploaded
+        description: |
+          {{ doc("int_is_salary_payment_uploaded") }}
+
+      - name: is_gl_report_uploaded
+        description: |
+          {{ doc("int_is_gl_report_uploaded") }}
+
+      - name: is_liabilities_report_uploaded
+        description: |
+          {{ doc("int_is_liabilities_report_uploaded") }}
+
+      - name: is_g2n_report_uploaded
+        description: |
+          {{ doc("int_is_g2n_report_uploaded") }}

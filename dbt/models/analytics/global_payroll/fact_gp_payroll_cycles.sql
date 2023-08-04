@@ -1,8 +1,10 @@
+-- fact_gp_payroll_cycles.sql
+
 {{ config(
-    materialized = "table",
+    materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = "product",
-    tags = ["hourly", "product"]
+    schema = 'product',
+    tags = ['hourly', 'product']
 ) }}
 
 with gp_calendar as (
@@ -87,6 +89,11 @@ final as (
 
         -- Booleans
         gp_calendar.is_payroll_entity_setting_active,
+        gp_calendar.is_liability_payment_uploaded,
+        gp_calendar.is_salary_payment_uploaded,
+        gp_calendar.is_gl_report_uploaded,
+        gp_calendar.is_liabilities_report_uploaded,
+        gp_calendar.is_g2n_report_uploaded,
 
         -- Dates
         gp_calendar.cycle_start_date,
@@ -107,7 +114,9 @@ final as (
         gp_calendar.last_payroll_processed_at,
         gp_calendar.first_payroll_approved_at,
         gp_calendar.last_payroll_approved_at,
-        gp_calendar.calendar_updated_at
+        gp_calendar.calendar_updated_at,
+        gp_calendar.first_payslip_published_at,
+        gp_calendar.last_payslip_published_at
 
     from gp_calendar
     left join calendar_comparison
