@@ -120,6 +120,16 @@ users_login_data as (
     from {{ ref('stg_deel_public__users') }}
 ),
 
+number_profiles as (
+    select
+        bp.user_id,
+        count(distinct bp.profile_id) as unique_profiles_per_user
+    from
+        {{ ref('stg_deel_public__profile') }} bp
+    group by
+        1
+),
+
 final as (
     select
 
@@ -151,6 +161,7 @@ final as (
         -- Integers
         u.totp_retry,
         u.attempts,
+        np.unique_profiles_per_user,
 
         -- Timestamps
         u.created_at,
@@ -169,6 +180,8 @@ final as (
             on uld.user_id = u.user_id
         left join all_users_with_contract_classifier as ucc
             on ucc.user_id = u.user_id
+        left join number_profiles as np
+            on np.user_id = u.user_id
 )
 
 select *

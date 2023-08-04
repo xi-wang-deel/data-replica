@@ -1499,6 +1499,9 @@ models:
       - name: resetted_at
         description: "Timestamp of resetting the user"
 
+      - name: unique_profiles_per_user
+        description: "Number of unique profiles the user has"
+
   - name: fact_edd1_screenings
     description: |
       Owner: Penko Atanaschev
