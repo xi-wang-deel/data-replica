@@ -214,6 +214,7 @@ select
     t.status,
     t.subject,
     t.form_name,
+    t.first_ever_form_name,
     t.custom_root_cause_employee_experience_,
     t.custom_role,
     t.via_source_from_title,

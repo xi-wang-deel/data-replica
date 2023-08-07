@@ -230,6 +230,20 @@ ticket_form as (
     qualify row_number() over(partition by tf.form_id order by tf.created_at asc) = 1
 ),
 
+first_ever_form as (
+     select
+        t.ticket_id,
+        t.value as first_form_id,
+        tf.form_name as first_ever_form_name
+
+    from
+        zd_tickets_field_history as t
+    left join ticket_form as tf
+        on t.value = tf.form_id
+    where t.field_name = 'ticket_form_id'
+    qualify row_number() over(partition by t.ticket_id order by t.updated asc) = 1
+),
+
 zd_profile_type as (
     select
         pt.ticket_id,
@@ -428,6 +442,7 @@ select
         when tf.form_name = 'Support Internal requests' and t.external_id is not null
         then nullif(substring(t.external_id, position('ticket:',t.external_id) + 7), '')
     end as internal_request_original_ticket_id,
+    fef.first_ever_form_name,
 
     --Tickets tagging for different flows
     tags.all_tags_aggregated,
@@ -626,6 +641,8 @@ left join hrx_form_sla_breached_explain_what_happened as ewh
     on ewh.ticket_id = t.ticket_id
 left join hrx_form_why_was_sla_breached as wwb
     on wwb.ticket_id = t.ticket_id
+left join first_ever_form as fef
+    on fef.ticket_id = t.ticket_id
 
 
 

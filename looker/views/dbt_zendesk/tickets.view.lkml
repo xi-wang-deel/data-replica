@@ -1030,6 +1030,18 @@ view: tickets{
     sql: ${TABLE}.form_name ;;
   }
 
+  dimension: first_ever_form_name {
+    type: string
+    sql: ${TABLE}.first_ever_form_name ;;
+  }
+
+  dimension: is_binance_ticket {
+    type: yesno
+    sql: ${organization_id} = '5888207063953' or ${requester.email} ilike '%@binance.com' or ${first_ever_form_name} in ('Binance Client Support', 'Binance Employee Support') or ${tags} ilike 'binance_%' ;;
+    drill_fields: [ticket_detail*]
+    description: "Custom Filter to capture tickets coming from Binance Form, ticket has a binance tag or requester has a binance email"
+  }
+
   dimension: request_type {
     label: "What is your request or inquiry related to?"
     type: string
