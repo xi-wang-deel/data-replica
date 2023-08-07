@@ -143,6 +143,22 @@ fake_org_definition as (
         and count(distinct to_char(re.revenue_date, 'YYYY-MM')) = 1
 ),
 
+-- saas revenue in usd generated in past 6 months requested by Shuo
+organization_saas_revenue_latest_6months as (
+    select
+        frb.organization_id,
+        sum(frb.revenue_in_usd) as saas_revenue_latest_6months
+    from
+        {{ ref('fact_revenues_base') }} frb
+        left join {{ ref('dim_revenue_stream') }} drs
+            on frb.revenue_stream_id = drs.revenue_stream_id
+    where
+        drs.is_saas = true
+        and frb.revenue_date >= date_trunc(month, current_date) - interval '6 Month'
+        and frb.revenue_date < date_trunc(month, current_date)
+    group by 1
+),
+
 churn_input as (
     select
         fr.organization_id,
@@ -374,6 +390,7 @@ select distinct
     mrr.payg_mrr_in_usd as sum_payg_mrr,
     mrr.shield_mrr_in_usd as sum_shield_mrr,
     mrr.other_mrr_in_usd as sum_other_mrr,
+    osr.saas_revenue_latest_6months as saas_revenue_latest_6months,
     -- mrr.gp_mrr -- TODO to be added later once invoices for GP are there, or after revising MRR
 
     -- TODO: Remove window functions
@@ -418,6 +435,8 @@ from {{ ref('base_organization') }} bo
         on bo.organization_id = ocfle.organization_id
     left join fake_org_definition fod
         on fod.organization_id = bo.organization_id
+    left join organization_saas_revenue_latest_6months osr
+        on osr.organization_id = bo.organization_id
     left join churn_input chi
         on chi.organization_id = bo.organization_id
     left join contracts_input ci
