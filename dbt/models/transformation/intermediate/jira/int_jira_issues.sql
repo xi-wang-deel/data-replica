@@ -305,8 +305,8 @@ active_issue_field_history_fields as ( --retrieve all active_issue_field_history
          min(iff(ifh.field_id = 'customfield_12814', fo.field_option_name, null)) as opsf_business_unit,
          min(iff(ifh.field_id = 'customfield_12817', fo.field_option_name, null)) as opsf_churn_risk_score,
          min(iff(ifh.field_id = 'customfield_12890', fo.field_option_name, null)) as opsf_type_of_issue,
-         min(iff(ifh.field_id = 'customfield_12918', u.user_name, null)) as opsf_issue_manager,
-         min(iff(ifh.field_id = 'customfield_12917', u.user_name, null)) as opsf_issue_owner,
+         min(iff(ifh.field_id = 'customfield_12918', u3.user_name, null)) as opsf_issue_manager,
+         min(iff(ifh.field_id = 'customfield_12917', u3.user_name, null)) as opsf_issue_owner,
          min(iff(ifh.field_id = 'customfield_12921', fo.field_option_name, null)) as opsf_program,
          min(iff(ifh.field_id = 'customfield_12944', ifh.value, null)) as opsf_simplesat_id,
          min(iff(ifh.field_id = 'customfield_12942', fo.field_option_name, null)) as opsf_nps_issue_type,
@@ -404,6 +404,8 @@ active_issue_field_history_fields as ( --retrieve all active_issue_field_history
            on fo.id::string = ifh.value::string
     left join jira_user as u
            on ifh.author_id = u.id
+    left join jira_user as u3
+           on ifh.value = u3.id
     left join {{ ref('stg_zendesk_support_deel__users') }} as u2
            on u2.user_id::string = ifh.value::string
     where ifh.field_id in ('customfield_10460', 'customfield_10461', 'customfield_10440', 'customfield_10443', 'customfield_10462', 'customfield_10466', 'customfield_10441', 'customfield_10449', 'customfield_10438', 'customfield_10444', 'customfield_10442', 'customfield_10453', 'customfield_10665', 'customfield_10705', ---OSHD_SubCategory
