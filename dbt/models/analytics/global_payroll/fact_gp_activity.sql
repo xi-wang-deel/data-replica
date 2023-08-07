@@ -43,6 +43,7 @@ final as (
     select
         -- IDs
         gp_contracts.contract_id,
+        gp_contracts.contract_oid,
         gp_contracts.organization_id,
         gp_contracts.client_legal_entity_id as global_payroll_entity_id,
         gp_contracts.contractor_profile_id,
