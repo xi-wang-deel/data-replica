@@ -67,5 +67,5 @@ from values -- noqa
 
 as a (rule_id, type, logical_group, variable_name, rule, is_active, created_at, updated_at)
 {% if is_incremental() %}
-where not exists (select 1 as v from {{ this }} i where i.rule_id = a.rule_id and i.monitoring_key = {{ dbt_utils.surrogate_key(['a.type', 'a.logical_group' 'a.variable_name', 'a.rule', 'a.is_active']) }})
+where not exists (select 1 as v from {{ this }} i where i.rule_id = a.rule_id and i.monitoring_key = {{ dbt_utils.surrogate_key(['a.type', 'a.logical_group', 'a.variable_name', 'a.rule', 'a.is_active']) }})
 {% endif %}
