@@ -1201,6 +1201,9 @@ models:
       - name: sum_expected_ftes
         description: "Expected FTEs based on Salesforce data for opportunities for this organization"
 
+      - name: saas_revenue_latest_6months
+        description: "Total saas revenue in past 6 completed months for this organization"
+
       - name: marketing_channel_first
         description: "From which Marketing channel we touched the organization first"
 
