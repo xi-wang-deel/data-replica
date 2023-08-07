@@ -41,12 +41,25 @@ gp_contracts as (
 
 final as (
     select
-        date_til_today.date,
-        date_til_today.is_month_last_day_or_now,
+        -- IDs
         gp_contracts.contract_id,
-        gp_contracts.contract_type,
         gp_contracts.organization_id,
-        gp_contracts.client_legal_entity_id as global_payroll_entity_id
+        gp_contracts.client_legal_entity_id as global_payroll_entity_id,
+        gp_contracts.contractor_profile_id,
+
+        -- Strings
+        gp_contracts.contract_type,
+
+        -- Numerics
+        -- Booleans
+        date_til_today.is_month_last_day_or_now,
+
+        -- Dates
+        date_til_today.date,
+
+        -- Timestamps
+        gp_contracts.effective_date
+
     from date_til_today
     join gp_contracts
         on
