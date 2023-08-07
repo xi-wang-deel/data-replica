@@ -15,6 +15,7 @@ view: fact_jira_sprints_history {
     convert_tz: no
     datatype: date
     sql: ${TABLE}."SPRINT_START_DATE" ;;
+    description: "Sprint start timestamp"
   }
 
   dimension_group: sprint_end_date{
@@ -30,11 +31,13 @@ view: fact_jira_sprints_history {
     convert_tz: no
     datatype: date
     sql: ${TABLE}."SPRINT_END_DATE" ;;
+    description: "Sprint end timestamp"
   }
 
   dimension: issue_id {
     type: number
     sql: ${TABLE}."ISSUE_ID" ;;
+    description: "JIRA Issue identifier"
   }
 
   dimension: SPRINT_PK_ID {
@@ -48,6 +51,7 @@ view: fact_jira_sprints_history {
     type: number
     hidden: yes
     sql: ${TABLE}."SPRINT_ID" ;;
+    description: "JIRA Sprint identifier"
   }
 
   dimension: sprint_name {
@@ -97,6 +101,7 @@ view: fact_jira_sprints_history {
   measure: count {
     type: count
     drill_fields: [sprint_detail*]
+    description: "Counts"
   }
 
   measure: number_of_open_issues {
@@ -107,6 +112,7 @@ view: fact_jira_sprints_history {
       value: "yes"
     }
     drill_fields: [sprint_detail*]
+    description: "Counts open JIRA Issues in sprint"
   }
 
   measure: number_of_created_issues {
@@ -117,6 +123,7 @@ view: fact_jira_sprints_history {
       value: "yes"
     }
     drill_fields: [sprint_detail*]
+    description: "Counts created JIRA Issues in sprint"
   }
 
   measure: number_of_closed_issues {
@@ -127,18 +134,21 @@ view: fact_jira_sprints_history {
       value: "yes"
     }
     drill_fields: [sprint_detail*]
+    description: "Counts closed JIRA Issues in sprint"
   }
 
   measure: distinct_issues {
     type: count_distinct
     sql: ${issue_id} ;;
     drill_fields: [sprint_detail*]
+    description: "Counts distinct Issues"
   }
 
   measure: total_story_points {
     type: sum
     sql: ${fact_jira_issues.story_points} ;;
     drill_fields: [sprint_detail*]
+    description: "Sums story points"
   }
 
   measure: total_story_points_csdev {
@@ -152,6 +162,7 @@ view: fact_jira_sprints_history {
        ##field: fact_jira_issues.project_name
       #value: "CS-DEV"
     drill_fields: [sprint_detail*]
+    description: "Sums CS DEV story points"
   }
 
   measure: total_story_points_csdev_bugs {
@@ -162,6 +173,7 @@ view: fact_jira_sprints_history {
       value: "Yes"
     }
     drill_fields: [sprint_detail*]
+    description: "Sums CS DEV Bugs story points"
   }
 
 
@@ -170,6 +182,7 @@ view: fact_jira_sprints_history {
     value_format: "0.0%"
     sql: ${total_story_points_csdev}* 1.0 /NULLIF(${count},0) ;;
     drill_fields: [sprint_detail*]
+    description: " CS DEV story points rate"
   }
 
   measure: cs_dev_production_bugs_story_points_rate {
@@ -177,6 +190,7 @@ view: fact_jira_sprints_history {
     value_format: "0.0%"
     sql: ${total_story_points_csdev_bugs}* 1.0 /NULLIF(${count},0) ;;
     drill_fields: [sprint_detail*]
+    description: " CS DEV Production Bugs story points rate"
   }
 
   measure: total_story_points_created {
@@ -187,6 +201,7 @@ view: fact_jira_sprints_history {
     }
     sql: ${fact_jira_issues.story_points} ;;
     drill_fields: [sprint_detail*]
+    description: " Sums story points Created in Sprint"
   }
 
   measure: total_story_points_open {
@@ -197,6 +212,7 @@ view: fact_jira_sprints_history {
     }
     sql: ${fact_jira_issues.story_points} ;;
     drill_fields: [sprint_detail*]
+    description: " Sums story points Open in Sprint"
   }
 
   measure: total_story_points_closed {
@@ -207,6 +223,7 @@ view: fact_jira_sprints_history {
     }
     sql: ${fact_jira_issues.story_points} ;;
     drill_fields: [sprint_detail*]
+    description: " Sums story points Closed in Sprint"
   }
 
   measure: closed_vs_open_rate {
@@ -214,6 +231,7 @@ view: fact_jira_sprints_history {
     value_format: "0.0%"
     sql: ${number_of_closed_issues}/NULLIF(${number_of_open_issues},0) ;;
     drill_fields: [sprint_detail*]
+    description: " Closed vs Open Issues Rate"
   }
 
 

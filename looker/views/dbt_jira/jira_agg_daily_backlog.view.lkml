@@ -16,7 +16,7 @@ view: jira_agg_daily_backlog {
   dimension: issue_id {
     type: number
     sql: ${TABLE}.issue_id ;;
-    description: "Issue ID"
+    description: "JIRA Issue Identifier"
   }
 
   dimension: assignee_id {
@@ -126,6 +126,7 @@ view: jira_agg_daily_backlog {
 
   dimension: is_month_last_day_or_now {
     type: yesno
+    hidden: yes
     sql: case
             when ${calendar_date_date} = last_day(${calendar_date_date}::date) and date_trunc('month', ${calendar_date_date}::date) != date_trunc('month', current_date()) then true
             when ${calendar_date_date} = dateadd(day, -1, current_date()) then true
@@ -135,6 +136,7 @@ view: jira_agg_daily_backlog {
 
   dimension: is_week_last_day_or_now {
     type: yesno
+    hidden: yes
     sql:  case
             when date_part( dayofweek,d_date::date) = 0 and date_trunc('week', d_date::date) != date_trunc('week', current_date()) then true
                when d_date = dateadd(day, -1, current_date()) then true

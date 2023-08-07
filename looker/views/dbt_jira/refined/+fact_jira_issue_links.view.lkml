@@ -4,7 +4,7 @@ view: +fact_jira_issue_links {
   measure: count_related_issues {
     type: count_distinct
     sql: ${related_issue_id} ;;
-    description: "distinct count of related issues"
+    description: "Distinct count of related issues"
 
   }
 
@@ -15,7 +15,7 @@ view: +fact_jira_issue_links {
         when ${related_issue_project_key} = 'GM' then 1
         else 0
       end ;;
-    description: "sum of related Global Mobility issues"
+    description: "Sum of related Global Mobility issues (Project_key = GM)"
 
   }
 

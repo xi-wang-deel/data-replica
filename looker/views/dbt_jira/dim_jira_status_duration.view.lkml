@@ -6,6 +6,7 @@ view: dim_jira_status_duration {
     type: number
     primary_key: yes
     sql: ${TABLE}."ISSUE_ID" ;;
+    description: "Primary Key: JIRA identifier"
   }
 
   dimension: total_hours_as_awaiting_feedback {
@@ -13,6 +14,7 @@ view: dim_jira_status_duration {
     group_label: "Time on status - hours"
     sql: coalesce(${TABLE}."TOTAL_HOURS_AS_AWAITING_FEEDBACK",0) ;;
     value_format_name: duration_hours
+    description: "Hours a ticket was in Awaiting Feedback Status"
   }
 
   dimension: total_hours_as_backlog {
@@ -20,6 +22,7 @@ view: dim_jira_status_duration {
     group_label: "Time on status - hours"
     sql: coalesce(${TABLE}."TOTAL_HOURS_AS_BACKLOG",0) ;;
     value_format_name: duration_hours
+    description: "Hours a ticket was in Backlog status"
   }
 
   dimension: total_hours_as_new {
@@ -27,6 +30,7 @@ view: dim_jira_status_duration {
     group_label: "Time on status - hours"
     sql: coalesce(${TABLE}."TOTAL_HOURS_AS_NEW",0) ;;
     value_format_name: duration_hours
+    description: "Hours a ticket was in new status"
   }
 
   dimension: total_hours_as_in_progress {
@@ -34,6 +38,7 @@ view: dim_jira_status_duration {
     group_label: "Time on status - hours"
     sql: coalesce(${TABLE}."TOTAL_HOURS_AS_IN_PROGRESS",0) ;;
     value_format_name: duration_hours
+    description: "Hours a ticket was in In Progress status"
   }
 
   dimension: total_hours_as_onhold {
@@ -41,6 +46,7 @@ view: dim_jira_status_duration {
     group_label: "Time on status - hours"
     sql: coalesce(${TABLE}."TOTAL_HOURS_AS_ONHOLD",0) ;;
     value_format_name: duration_hours
+    description: "Hours a ticket was in On Hold status"
   }
 
   dimension: total_hours_as_open {
@@ -48,6 +54,7 @@ view: dim_jira_status_duration {
     group_label: "Time on status - hours"
     sql: coalesce(${TABLE}."TOTAL_HOURS_AS_OPEN",0) ;;
     value_format_name: duration_hours
+    description: "Hours a ticket was in Open status"
   }
 
   dimension: total_hours_as_pending_external {
@@ -55,6 +62,7 @@ view: dim_jira_status_duration {
     group_label: "Time on status - hours"
     sql: coalesce(${TABLE}."TOTAL_HOURS_AS_PENDING_EXTERNAL",0) ;;
     value_format_name: duration_hours
+    description: "Hours a ticket was in Pending External status"
   }
 
   dimension: total_hours_as_pending_internal {
@@ -62,6 +70,7 @@ view: dim_jira_status_duration {
     group_label: "Time on status - hours"
     sql: coalesce(${TABLE}."TOTAL_HOURS_AS_PENDING_INTERNAL",0) ;;
     value_format_name: duration_hours
+    description: "Hours a ticket was in Pending Internal status"
   }
 
   dimension: total_hours_as_reopened {
@@ -69,6 +78,7 @@ view: dim_jira_status_duration {
     group_label: "Time on status - hours"
     sql: coalesce(${TABLE}."TOTAL_HOURS_AS_REOPENED",0) ;;
     value_format_name: duration_hours
+    description: "Hours a ticket was in Reopened status"
   }
 
   dimension: total_hours_until_solved {
@@ -77,6 +87,7 @@ view: dim_jira_status_duration {
     group_label: "Time on status - hours"
     sql: coalesce(${TABLE}."TOTAL_HOURS_UNTIL_FINAL_SOLVED_WITHOUT_INBETWEEN_TEMPORARY_SOLVED",0) ;;
     value_format_name: duration_hours
+    description: "Total hs since created until solved (Excludes the time spent in inbetween Solved)"
   }
 
   dimension: total_hours_as_priority_triage {
@@ -84,6 +95,7 @@ view: dim_jira_status_duration {
     group_label: "Time on status - hours"
     sql: coalesce(${TABLE}."TOTAL_HOURS_AS_PRIORITY_TRIAGE",0) ;;
     value_format_name: duration_hours
+    description: "Hours a ticket was in Priority Triage status"
   }
 
   dimension: total_hours_as_selected_for_dev {
@@ -91,6 +103,7 @@ view: dim_jira_status_duration {
     group_label: "Time on status - hours"
     sql: coalesce(${TABLE}."TOTAL_HOURS_AS_SELECTED_FOR_DEV",0) ;;
     value_format_name: duration_hours
+    description: "Hours a ticket was in Selected for Dev status"
   }
 
   dimension: total_hours_as_ready_for_dev {
@@ -98,6 +111,7 @@ view: dim_jira_status_duration {
     group_label: "Time on status - hours"
     sql: coalesce(${TABLE}."TOTAL_HOURS_AS_READY_FOR_DEV",0) ;;
     value_format_name: duration_hours
+    description: "Hours a ticket was in Ready for Dev status"
   }
 
   dimension: total_hours_as_pending {
@@ -105,6 +119,7 @@ view: dim_jira_status_duration {
     group_label: "Time on status - hours"
     sql: coalesce(${TABLE}."TOTAL_HOURS_AS_PENDING",0) ;;
     value_format_name: duration_hours
+    description: "Hours a ticket was in Pending status"
   }
 
   dimension: total_hours_as_pending_call {
@@ -112,6 +127,7 @@ view: dim_jira_status_duration {
     group_label: "Time on status - hours"
     sql: coalesce(${TABLE}."TOTAL_HOURS_AS_PENDING_CALL",0) ;;
     value_format_name: duration_hours
+    description: "Hours a ticket was in Pending Call status"
   }
 
   dimension: total_hours_as_pending_requestor {
@@ -119,6 +135,7 @@ view: dim_jira_status_duration {
     group_label: "Time on status - hours"
     sql: coalesce(${TABLE}."TOTAL_HOURS_AS_PENDING_REQUESTOR",0) ;;
     value_format_name: duration_hours
+    description: "Hours a ticket was in Pending Requestor status"
   }
 
   dimension: total_hours_as_in_review {
@@ -126,6 +143,7 @@ view: dim_jira_status_duration {
     group_label: "Time on status - hours"
     sql: coalesce(${TABLE}."TOTAL_HOURS_AS_IN_REVIEW",0) ;;
     value_format_name: duration_hours
+    description: "Hours a ticket was in In Review status"
   }
 
   dimension: total_hours_as_pending_merge {
@@ -133,6 +151,7 @@ view: dim_jira_status_duration {
     group_label: "Time on status - hours"
     sql: coalesce(${TABLE}."TOTAL_HOURS_AS_PENDING_MERGE",0) ;;
     value_format_name: duration_hours
+    description: "Hours a ticket was in Pending Merge status"
   }
 
   dimension: total_hours_as_ready_to_deploy {
@@ -140,6 +159,7 @@ view: dim_jira_status_duration {
     group_label: "Time on status - hours"
     sql: coalesce(${TABLE}."TOTAL_HOURS_AS_READY_TO_DEPLOY",0) ;;
     value_format_name: duration_hours
+    description: "Hours a ticket was in Ready to Deploy status"
   }
 
   dimension: total_hours_as_pending_customer {
@@ -147,6 +167,7 @@ view: dim_jira_status_duration {
     group_label: "Time on status - hours"
     sql: coalesce(${TABLE}."TOTAL_HOURS_AS_PENDING_CUSTOMER",0) ;;
     value_format_name: duration_hours
+    description: "Hours a ticket was in Pending Customer status"
   }
 
 
@@ -157,6 +178,7 @@ view: dim_jira_status_duration {
     group_label: "Time on status - business hours"
     sql: coalesce(${TABLE}."TOTAL_BUSINESS_HOURS_AS_AWAITING_FEEDBACK",0) ;;
     value_format_name: duration_hours
+    description: "Business Hours a ticket was in Awaiting Feedback status"
   }
 
   dimension: total_business_hours_as_backlog {
@@ -164,6 +186,7 @@ view: dim_jira_status_duration {
     group_label: "Time on status - business hours"
     sql: coalesce(${TABLE}."TOTAL_BUSINESS_HOURS_AS_BACKLOG",0) ;;
     value_format_name: duration_hours
+    description: "Business Hours a ticket was in Backlog status"
   }
 
   dimension: total_business_hours_as_new {
@@ -171,6 +194,7 @@ view: dim_jira_status_duration {
     group_label: "Time on status - business hours"
     sql: coalesce(${TABLE}."TOTAL_BUSINESS_HOURS_AS_NEW",0) ;;
     value_format_name: duration_hours
+    description: "Business Hours a ticket was in New status"
   }
 
   dimension: total_business_hours_as_in_progress {
@@ -178,6 +202,7 @@ view: dim_jira_status_duration {
     group_label: "Time on status - business hours"
     sql: coalesce(${TABLE}."TOTAL_BUSINESS_HOURS_AS_IN_PROGRESS",0) ;;
     value_format_name: duration_hours
+    description: "Business Hours a ticket was in In Progress status"
   }
 
   dimension: total_business_hours_as_onhold {
@@ -185,6 +210,7 @@ view: dim_jira_status_duration {
     group_label: "Time on status - business hours"
     sql: coalesce(${TABLE}."TOTAL_BUSINESS_HOURS_AS_ONHOLD",0) ;;
     value_format_name: duration_hours
+    description: "Business Hours a ticket was in On Hold status"
   }
 
   dimension: total_business_hours_as_open {
@@ -192,6 +218,7 @@ view: dim_jira_status_duration {
     group_label: "Time on status - business hours"
     sql: coalesce(${TABLE}."TOTAL_BUSINESS_HOURS_AS_OPEN",0) ;;
     value_format_name: duration_hours
+    description: "Business Hours a ticket was in Open status"
   }
 
   dimension: total_business_hours_as_pending_external {
@@ -199,6 +226,7 @@ view: dim_jira_status_duration {
     group_label: "Time on status - business hours"
     sql: coalesce(${TABLE}."TOTAL_BUSINESS_HOURS_AS_PENDING_EXTERNAL",0) ;;
     value_format_name: duration_hours
+    description: "Business Hours a ticket was in Pending External status"
   }
 
   dimension: total_business_hours_as_pending_internal {
@@ -206,6 +234,7 @@ view: dim_jira_status_duration {
     group_label: "Time on status - business hours"
     sql: coalesce(${TABLE}."TOTAL_BUSINESS_HOURS_AS_PENDING_INTERNAL",0) ;;
     value_format_name: duration_hours
+    description: "Business Hours a ticket was in Pending Internal status"
   }
 
   dimension: total_business_hours_as_reopened {
@@ -213,6 +242,7 @@ view: dim_jira_status_duration {
     group_label: "Time on status - business hours"
     sql: coalesce(${TABLE}."TOTAL_BUSINESS_HOURS_AS_REOPENED",0) ;;
     value_format_name: duration_hours
+    description: "Business Hours a ticket was in Reopened status"
   }
 
   dimension: total_business_hours_until_solved {
@@ -221,6 +251,7 @@ view: dim_jira_status_duration {
     group_label: "Time on status - business hours"
     sql: coalesce(${TABLE}."TOTAL_BUSINESS_HOURS_UNTIL_FINAL_SOLVED_WITHOUT_INBETWEEN_TEMPORARY_SOLVED",0) ;;
     value_format_name: duration_hours
+    description: "Business Hours since created until solved (Excludes the time spent in inbetween Solved)"
   }
 
   dimension: total_business_hours_as_priority_triage {
@@ -228,6 +259,7 @@ view: dim_jira_status_duration {
     group_label: "Time on status - business hours"
     sql: coalesce(${TABLE}."TOTAL_BUSINESS_HOURS_AS_PRIORITY_TRIAGE",0) ;;
     value_format_name: duration_hours
+    description: "Business Hours a ticket was in Priority Triage status"
   }
 
   dimension: total_business_hours_as_selected_for_dev {
@@ -235,6 +267,7 @@ view: dim_jira_status_duration {
     group_label: "Time on status - business hours"
     sql: coalesce(${TABLE}."TOTAL_BUSINESS_HOURS_AS_SELECTED_FOR_DEV",0) ;;
     value_format_name: duration_hours
+    description: "Business Hours a ticket was in Selected for Dev status"
   }
 
   dimension: total_business_hours_as_ready_for_dev {
@@ -242,6 +275,7 @@ view: dim_jira_status_duration {
     group_label: "Time on status - business hours"
     sql: coalesce(${TABLE}."TOTAL_BUSINESS_HOURS_AS_READY_FOR_DEV",0) ;;
     value_format_name: duration_hours
+    description: "Business Hours a ticket was in Ready for Dev status"
   }
 
   dimension: total_business_hours_as_pending {
@@ -249,6 +283,7 @@ view: dim_jira_status_duration {
     group_label: "Time on status - business hours"
     sql: coalesce(${TABLE}."TOTAL_BUSINESS_HOURS_AS_PENDING",0) ;;
     value_format_name: duration_hours
+    description: "Business Hours a ticket was in Pending status"
   }
 
   dimension: total_business_hours_as_pending_call {
@@ -256,6 +291,7 @@ view: dim_jira_status_duration {
     group_label: "Time on status - business hours"
     sql: coalesce(${TABLE}."TOTAL_BUSINESS_HOURS_AS_PENDING_CALL",0) ;;
     value_format_name: duration_hours
+    description: "Business Hours a ticket was in Pending Call status"
   }
 
   dimension: total_business_hours_as_pending_requestor {
@@ -263,6 +299,7 @@ view: dim_jira_status_duration {
     group_label: "Time on status - business hours"
     sql: coalesce(${TABLE}."TOTAL_BUSINESS_HOURS_AS_PENDING_REQUESTOR",0) ;;
     value_format_name: duration_hours
+    description: "Business Hours a ticket was in Pending Requestor status"
   }
 
   dimension: total_business_hours_as_in_review {
@@ -270,6 +307,7 @@ view: dim_jira_status_duration {
     group_label: "Time on status - business hours"
     sql: coalesce(${TABLE}."TOTAL_BUSINESS_HOURS_AS_IN_REVIEW",0) ;;
     value_format_name: duration_hours
+    description: "Business Hours a ticket was in In Review status"
   }
 
   dimension: total_business_hours_as_pending_merge {
@@ -277,6 +315,7 @@ view: dim_jira_status_duration {
     group_label: "Time on status - business hours"
     sql: coalesce(${TABLE}."TOTAL_BUSINESS_HOURS_AS_PENDING_MERGE",0) ;;
     value_format_name: duration_hours
+    description: "Business Hours a ticket was in Pending Merge status"
   }
 
   dimension: total_business_hours_as_ready_to_deploy {
@@ -284,6 +323,7 @@ view: dim_jira_status_duration {
     group_label: "Time on status - business hours"
     sql: coalesce(${TABLE}."TOTAL_BUSINESS_HOURS_AS_READY_TO_DEPLOY",0) ;;
     value_format_name: duration_hours
+    description: "Business Hours a ticket was in Ready to Deploy status"
   }
 
   dimension: total_business_hours_as_pending_customer {
@@ -291,6 +331,7 @@ view: dim_jira_status_duration {
     group_label: "Time on status - hours"
     sql: coalesce(${TABLE}."TOTAL_BUSINESS_HOURS_AS_PENDING_CUSTOMER",0) ;;
     value_format_name: duration_hours
+    description: "Business Hours a ticket was in Pending Customer status"
   }
 
 ############  CUSTOM DIMENSIONS   ##################
@@ -300,6 +341,7 @@ view: dim_jira_status_duration {
     group_label: "HRX dimensions"
     sql:  ${total_hours_as_backlog} + ${total_hours_as_in_progress} + ${total_hours_as_open} + ${total_hours_as_reopened} ;;
     value_format_name: duration_hours
+    description: "Dimension created for EX purposes (EX Performance dashboard). Hours to resolve considering only actionable EX status."
   }
 
   dimension: total_hours_processing_by_non_ex {
@@ -307,6 +349,7 @@ view: dim_jira_status_duration {
     group_label: "HRX dimensions"
     sql: ${total_hours_as_awaiting_feedback} + ${total_hours_as_onhold} + ${total_hours_as_pending_external} + ${total_hours_as_pending_internal} ;;
     value_format_name: duration_hours
+    description: "Dimension created for EX purposes (EX Performance dashboard). Hours to resolve excluding non actionable EX status."
   }
 
   dimension: total_business_hours_processing_by_ex {
@@ -314,6 +357,7 @@ view: dim_jira_status_duration {
     group_label: "HRX dimensions"
     sql:  ${total_business_hours_as_backlog} + ${total_business_hours_as_in_progress} + ${total_business_hours_as_open} + ${total_business_hours_as_reopened} ;;
     value_format_name: duration_hours
+    description: "Dimension created for EX purposes (EX Performance dashboard). Business Hours to resolve considering only actionable EX status."
   }
 
   dimension: total_business_hours_processing_by_non_ex {
@@ -321,6 +365,7 @@ view: dim_jira_status_duration {
     group_label: "HRX dimensions"
     sql: ${total_business_hours_as_awaiting_feedback} + ${total_business_hours_as_onhold} + ${total_business_hours_as_pending_external} + ${total_business_hours_as_pending_internal} ;;
     value_format_name: duration_hours
+    description: "Dimension created for EX purposes (EX Performance dashboard). Business Hours to resolve excluding non actionable EX status."
   }
 
   dimension: hours_to_resolve_from_new {
@@ -328,6 +373,7 @@ view: dim_jira_status_duration {
     label: "Hours to resolve from reopened"
     value_format_name: duration_hours
     sql: datediff('minute', ${fact_jira_issues.created_day_time}, ${fact_jira_issues.resolution_day_raw}) / 60;;
+    description: "Dimension created for EX purposes (EX Performance dashboard). Hours to resolve excluding Reopened status."
   }
 
   dimension: hours_to_resolve_from_new_excl_onhold {
@@ -335,6 +381,7 @@ view: dim_jira_status_duration {
     label: "Hours to resolve excluding onhold"
     value_format_name: duration_hours
     sql: datediff('minute', ${fact_jira_issues.created_day_time}, ${fact_jira_issues.resolution_day_raw}) / 60 - ${total_hours_as_onhold} ;;
+    description: "Dimension created for EX purposes (EX Performance dashboard). Hours to resolve excluding Onhold status."
   }
 
   dimension: is_general_duration_sla_breached {
@@ -420,7 +467,7 @@ view: dim_jira_status_duration {
   measure: avg_total_hours_as_awaiting_feedback {
     type: average
     sql: ${total_hours_as_awaiting_feedback} ;;
-    description: "Total time in hours on status awaiting feedback"
+    description: "Average hours on status Awaiting Feedback"
     drill_fields: [details*]
     value_format_name: duration_hours
   }
@@ -428,7 +475,7 @@ view: dim_jira_status_duration {
   measure: avg_total_hours_as_backlog {
     type: average
     sql: ${total_hours_as_backlog} ;;
-    description: "Total time in hours on status backlog"
+    description: "Average hours on status Backlog"
     drill_fields: [details*]
     value_format_name: duration_hours
   }
@@ -436,7 +483,7 @@ view: dim_jira_status_duration {
   measure: avg_total_hours_as_new {
     type: average
     sql: ${total_hours_as_new} ;;
-    description: "Total time in hours on status New"
+    description: "Average hours on status New"
     drill_fields: [details*]
     value_format_name: duration_hours
   }
@@ -444,7 +491,7 @@ view: dim_jira_status_duration {
   measure: avg_total_hours_as_in_progress {
     type: average
     sql: ${total_hours_as_in_progress} ;;
-    description: "Total time in hours on status in progress"
+    description: "Average hours on status In Progress"
     drill_fields: [details*]
     value_format_name: duration_hours
   }
@@ -452,7 +499,7 @@ view: dim_jira_status_duration {
   measure: avg_total_hours_as_onhold {
     type: average
     sql: ${total_hours_as_onhold} ;;
-    description: "Total time in hours on status onhold"
+    description: "Average hours on status Onhold"
     drill_fields: [details*]
     value_format_name: duration_hours
   }
@@ -460,7 +507,7 @@ view: dim_jira_status_duration {
   measure: avg_total_hours_as_open {
     type: average
     sql: ${total_hours_as_open} ;;
-    description: "Total time in hours on status open"
+    description: "Average hours on status Open"
     drill_fields: [details*]
     value_format_name: duration_hours
   }
@@ -468,7 +515,7 @@ view: dim_jira_status_duration {
   measure: avg_total_hours_as_pending_external {
     type: average
     sql: ${total_hours_as_pending_external} ;;
-    description: "Total time in hours on status pending external"
+    description: "Average hours on status Pending External"
     drill_fields: [details*]
     value_format_name: duration_hours
   }
@@ -476,7 +523,7 @@ view: dim_jira_status_duration {
   measure: avg_total_hours_as_pending_internal {
     type: average
     sql: ${total_hours_as_pending_internal} ;;
-    description: "Total time in hours on status pending internal"
+    description: "Average hours on status Pending Internal"
     drill_fields: [details*]
     value_format_name: duration_hours
   }
@@ -484,7 +531,7 @@ view: dim_jira_status_duration {
   measure: avg_total_hours_as_reopened {
     type: average
     sql: ${total_hours_as_reopened} ;;
-    description: "Total time in hours on status reopened"
+    description: "Average hours on status Reopened"
     drill_fields: [details*]
     value_format_name: duration_hours
   }
@@ -492,7 +539,7 @@ view: dim_jira_status_duration {
   measure: avg_total_hours_until_solved {
     type: average
     sql: ${total_hours_until_solved} ;;
-    description: "Total AVG time in hours on statuses being actionable"
+    description: "Average hours on statuses that are actionable(not Solved)"
     drill_fields: [details*]
     value_format_name: duration_hours
   }
@@ -500,7 +547,7 @@ view: dim_jira_status_duration {
   measure: median_total_hours_until_solved {
     type: number
     sql: median(${total_hours_until_solved}) ;;
-    description: "Total median time in hours on statuses being actionable"
+    description: "Median hours on statuses that are actionable(not Solved)"
     drill_fields: [details*]
     value_format_name: duration_hours
   }
@@ -508,7 +555,7 @@ view: dim_jira_status_duration {
   measure: avg_total_hours_as_priority_triage {
     type: average
     sql: ${total_hours_as_priority_triage} ;;
-    description: "Total time in hours on status Priority Triage"
+    description: "Average hours on status Priority Triage"
     drill_fields: [details*]
     value_format_name: duration_hours
   }
@@ -516,7 +563,7 @@ view: dim_jira_status_duration {
   measure: median_total_hours_as_priority_triage {
     type: number
     sql: median(${total_hours_as_priority_triage}) ;;
-    description: "Total median time in hours on status Priority Triage (first touch CXSD)"
+    description: "Median hours on status Priority Triage (first touch CXSD)"
     drill_fields: [details*]
     value_format_name: duration_hours
   }
@@ -524,7 +571,7 @@ view: dim_jira_status_duration {
   measure: avg_total_hours_as_selected_for_dev {
     type: average
     sql: ${total_hours_as_selected_for_dev} ;;
-    description: "Total time in hours on status Selected for Development"
+    description: "Average hours on status Selected for Development"
     drill_fields: [details*]
     value_format_name: duration_hours
   }
@@ -532,7 +579,7 @@ view: dim_jira_status_duration {
   measure: avg_total_hours_as_ready_for_dev {
     type: average
     sql: ${total_hours_as_ready_for_dev} ;;
-    description: "Total time in hours on status Ready for Development"
+    description: "Average hours on status Ready for Development"
     drill_fields: [details*]
     value_format_name: duration_hours
   }
@@ -540,7 +587,7 @@ view: dim_jira_status_duration {
   measure: avg_total_hours_as_pending {
     type: average
     sql: ${total_hours_as_pending} ;;
-    description: "Total time in hours on status Pending"
+    description: "Average hours on status Pending"
     drill_fields: [details*]
     value_format_name: duration_hours
   }
@@ -548,7 +595,7 @@ view: dim_jira_status_duration {
   measure: avg_total_hours_as_pending_call {
     type: average
     sql: ${total_hours_as_pending_call} ;;
-    description: "Total time in hours on status Pending Call"
+    description: "Average hours on status Pending Call"
     drill_fields: [details*]
     value_format_name: duration_hours
   }
@@ -556,7 +603,7 @@ view: dim_jira_status_duration {
   measure: avg_total_hours_as_pending_requestor {
     type: average
     sql: ${total_hours_as_pending_requestor} ;;
-    description: "Total time in hours on status Pending Requestor"
+    description: "Average hours on status Pending Requestor"
     drill_fields: [details*]
     value_format_name: duration_hours
   }
@@ -567,7 +614,7 @@ view: dim_jira_status_duration {
     type: average
     group_label: "HRX measures"
     sql: ${total_hours_processing_by_ex} ;;
-    description: "Total AVG time in hours on statuses being actionable by EX"
+    description: "Average hours on statuses that are actionable by EX"
     drill_fields: [details*]
     value_format_name: duration_hours
   }
@@ -576,7 +623,7 @@ view: dim_jira_status_duration {
     type: number
     group_label: "HRX measures"
     sql: median(${total_hours_processing_by_ex}) ;;
-    description: "Total median time in hours on statuses being actionable by EX"
+    description: "Median hours on statuses that are actionable by EX"
     drill_fields: [details*]
     value_format_name: duration_hours
   }
@@ -585,7 +632,7 @@ view: dim_jira_status_duration {
     type: average
     group_label: "HRX measures"
     sql: ${total_business_hours_processing_by_ex} ;;
-    description: "Total AVG time in business hours on statuses being actionable by EX"
+    description: "Average business hours on statuses that are actionable by EX"
     drill_fields: [details*]
     value_format_name: duration_hours
   }
@@ -594,7 +641,7 @@ view: dim_jira_status_duration {
     type: number
     group_label: "HRX measures"
     sql: median(${total_business_hours_processing_by_ex}) ;;
-    description: "Total median time in business hours on statuses being actionable by EX"
+    description: "Median business hours on statuses that are actionable by EX"
     drill_fields: [details*]
     value_format_name: duration_hours
   }
@@ -602,7 +649,7 @@ view: dim_jira_status_duration {
   measure: avg_total_hours_processing_by_non_ex {
     type: average
     sql: ${total_hours_processing_by_non_ex} ;;
-    description: "Total time in hours on statuses being not actionable by EX"
+    description: "Average hours on statuses that are not actionable by EX"
     drill_fields: [details*]
     value_format_name: duration_hours
   }
@@ -611,6 +658,7 @@ view: dim_jira_status_duration {
     type: average
     label: "Avg hours to resolve - onhold status excluded"
     sql: ${hours_to_resolve_from_new_excl_onhold};;
+    description: "Average hours to solve the ticket excluding time spent in On Hold Status"
     drill_fields: [details*]
     value_format_name: duration_hours
   }
@@ -618,7 +666,7 @@ view: dim_jira_status_duration {
   measure: median_total_hours_to_resolve_from_new {
     type: number
     sql: median(${hours_to_resolve_from_new}) ;;
-    description: "Total median time in hours to solve the ticket"
+    description: "Median hours to solve the ticket"
     drill_fields: [details*]
     value_format_name: duration_hours
   }
@@ -629,14 +677,16 @@ view: dim_jira_status_duration {
     precision: 2
     value_format: "0.00"
     sql: ${hs_to_resolution_minus_pending_customer} ;;
+    description: "Average hours to Resolution do not counting the time the ticket spent in Pending Customer status"
     drill_fields: [details*]
   }
 
   measure: median_hs_to_resolution_minus_pending_customer {
-    label: "TPT - median hours to resuluion minus pending customer"
+    label: "TPT - median hours to resolution minus pending customer"
     type: number
     value_format: "0.00"
     sql: median(${hs_to_resolution_minus_pending_customer}) ;;
+    description: "Median hours to Resolution do not counting the time the ticket spent in Pending Customer status"
     drill_fields: [details*]
   }
 

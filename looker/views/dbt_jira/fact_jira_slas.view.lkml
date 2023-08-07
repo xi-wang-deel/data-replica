@@ -57,27 +57,32 @@ view: fact_jira_slas {
     dimension: issue_id {
       type: number
       sql: ${TABLE}."ISSUE_ID" ;;
+      description: "JIRA Issue Primary Key identifier"
     }
 
 
     dimension: sla_name {
       type: string
       sql: ${TABLE}."SLA_NAME" ;;
+      description: "Name of the SLA applied"
     }
 
   dimension: is_sla_breached {
     type: yesno
     sql: ${TABLE}."IS_SLA_BREACHED" ;;
+    description: "Indicates if SLA was breached"
   }
 
   dimension: is_sla_paused {
     type: yesno
     sql: ${TABLE}."IS_SLA_PAUSED";;
+    description: "Indicates if SLA was paused"
   }
 
   dimension: sla_goal_duration_hs {
     type: number
     sql: ${TABLE}."SLA_GOAL_DURATION_HS" ;;
+    description: "Indicates SLA completion target in hours"
   }
 
   dimension: sla_remaining_time_in_hs {
@@ -88,6 +93,7 @@ view: fact_jira_slas {
             then ${TABLE}."SLA_REMAINING_TIME_HS"
             else 0
         end ;;
+    description: "Indicates remaining hours until the SLA is breached"
   }
 
 
@@ -99,6 +105,7 @@ view: fact_jira_slas {
             then (${TABLE}."SLA_REMAINING_TIME_HS"*-1)
             else 0
         end ;;
+    description: "Indicates hours since the SLA was breached"
   }
 
 
@@ -115,12 +122,14 @@ view: fact_jira_slas {
   dimension: elapsed_time_business_hs_open {
     type: number
     sql: ${TABLE}."ELAPSED_TIME_BUSINESS_HS_OPEN" ;;
+    description: "Spent business hours until the SLA clock was stopped"
   }
 
 
   dimension: elapsed_time_calendar_hs_open {
     type: number
     sql: ${TABLE}."ELAPSED_TIME_CALENDAR_HS_OPEN" ;;
+    description: "Spent hours until the SLA clock was stopped"
   }
 
 
@@ -137,6 +146,7 @@ view: fact_jira_slas {
     label: "Count SLA"
     type: count
     drill_fields: [sla_detail*]
+    description: "Count of SLAs for the selected issue(s)"
   }
 
   measure: count_percent {
@@ -151,6 +161,7 @@ view: fact_jira_slas {
     sql: case
             when ${is_sla_breached} = 'Yes' then ${issue_id}
          end ;;
+    description: "Count SLAs breached"
     drill_fields: [sla_detail*]
   }
 
@@ -159,6 +170,7 @@ view: fact_jira_slas {
     value_format: "0.00\%"
     type: number
     sql: 1.00 * ${count_sla_breached}/nullif(${count},0) * 100 ;;
+    description: "Percentage of SLAs breached"
     drill_fields: [sla_detail*]
   }
 
@@ -170,6 +182,7 @@ view: fact_jira_slas {
     value_format: "0.0"
     group_label: "SLA Elapsed Time in Business Hs"
     sql: ${elapsed_time_business_hs_open} ;;
+    description: "Average hours an SLA was open"
     drill_fields: [sla_detail*]
   }
 
@@ -178,6 +191,7 @@ view: fact_jira_slas {
     value_format: "0.0"
     group_label: "SLA Elapsed Time in Business Hs"
     sql: median(${elapsed_time_business_hs_open}) ;;
+    description: "Median hours an SLA was open"
     drill_fields: [sla_detail*]
   }
 
@@ -186,6 +200,7 @@ view: fact_jira_slas {
     value_format: "0.0"
     group_label: "SLA Elapsed Time in Business Hs"
     sql: (${elapsed_time_business_hs_open} * 60) ;;
+    description: "Average minutes an SLA was open"
     drill_fields: [sla_detail*]
   }
 
@@ -194,6 +209,7 @@ view: fact_jira_slas {
     value_format: "0.0"
     group_label: "SLA Elapsed Time in Business Hs"
     sql: median(${elapsed_time_business_hs_open} * 60) ;;
+    description: "Median Minutes an SLA was open"
     drill_fields: [sla_detail*]
   }
 

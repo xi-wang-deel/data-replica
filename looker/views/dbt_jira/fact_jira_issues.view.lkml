@@ -20,6 +20,7 @@ view: fact_jira_issues {
     #convert_tz: no
     #datatype: date
     sql: ${TABLE}."CREATED_AT" ;;
+    description: "Issue Creation"
   }
 
 dimension_group: sla_start_timer{
@@ -40,6 +41,12 @@ dimension_group: sla_start_timer{
   sql: ${TABLE}."SLA_STARTING_TIMER" ;;
   description: "Considers latest Creation/Reopening Date to start timing SLA Calculation"
 }
+
+  dimension: sla_start_timer_category {
+    type: string
+    sql: ${TABLE}."SLA_STARTING_TIMER_CATEGORY" ;;
+    description: "SLA Start Date for the last 30days or 30 days +"
+  }
 
 
  dimension_group: first_response_time{
@@ -73,6 +80,7 @@ dimension_group: sla_start_timer{
     #convert_tz: no
     #datatype: date
     sql: ${TABLE}."FIRST_ASSIGNED_AT" ;;
+    description: "Issue First time Assigned Timestamp"
   }
 
   dimension_group: resolution_day{
@@ -89,6 +97,7 @@ dimension_group: sla_start_timer{
     #convert_tz: no
     #datatype: date
     sql: ${TABLE}."RESOLVED_AT" ;;
+    description: "Issue Resolution Timestamp"
   }
 
   dimension_group: due_date{
@@ -105,18 +114,21 @@ dimension_group: sla_start_timer{
     #convert_tz: no
     #datatype: date
     sql: ${TABLE}."DUE_DATE" ;;
+    description: "Issue Due Date Timestamp"
   }
 
     dimension: id {
       type: number
       primary_key: yes
       sql: ${TABLE}."ISSUE_ID" ;;
+      description: "JIRA Issue Identifier"
     }
 
 
  dimension: issue_project_key {
    type: string
    sql: ${TABLE}."PROJECT_KEY" ;;
+  description: "JIRA Project Key Identifier"
  }
 
 
@@ -125,6 +137,7 @@ dimension_group: sla_start_timer{
     sql: ${TABLE}."ISSUE_KEY"  ;;
       html: <a href="http://letsdeel.atlassian.net/browse/{{ value }}" target="_blank"><img src="http://www.google.com/s2/favicons?domain=www.atlassian.com" height=16 width=16> {{ value }}</a> ;;
       label: "View in Jira"
+    description: "JIRA Issue Hyperlink"
   }
 
   dimension: jira_epic_link {
@@ -132,12 +145,13 @@ dimension_group: sla_start_timer{
     sql: ${TABLE}."EPIC_KEY"  ;;
       html: <a href="http://letsdeel.atlassian.net/browse/{{ value }}" target="_blank"><img src="http://www.google.com/s2/favicons?domain=www.atlassian.com" height=16 width=16> {{ value }}</a> ;;
       label: "View EPIC in Jira"
+    description: "JIRA Epic Hyperlink"
   }
 
   dimension: issue_key {
     type: string
     sql: ${TABLE}."ISSUE_KEY"  ;;
-    description: "Project Key & Ticket ID number in Jira"
+    description: "Issue Key identifier in Jira"
   }
 
   dimension: fincrime_type_of_review_requested {
@@ -300,67 +314,73 @@ dimension_group: sla_start_timer{
   dimension: assignee_email {
     type: string
     sql: substring(${TABLE}."ASSIGNEE_EMAIL", 0, position('@' in ${TABLE}."ASSIGNEE_EMAIL") - 1) || '@deel.com' ;;
-    description: "Person Assigned."
+    description: "Assignee Email."
   }
 
   dimension: team_lead {
     type: string
     sql: ${TABLE}."LEAD_NAME" ;;
-    description: "Person Assigned."
+    description: "Assignee Lead."
   }
 
   dimension: project_name {
     type: string
     sql: ${TABLE}."PROJECT_NAME" ;;
-    description: "Project involved."
+    description: "Project Name defined in JIRA."
   }
 
   dimension: issue_type_is_task {
     type: yesno
     sql: ${TABLE}."ISSUE_TYPE" = 'Task' ;;
+    description: "Filter Tasks Issue Type."
   }
 
   dimension: issue_type_is_bug {
     type: yesno
     sql: ${TABLE}."ISSUE_TYPE" = 'Bug' ;;
+    description: "Filter Bug Issue Type."
   }
 
   dimension: issue_type_is_task_subtask {
     type: yesno
     sql: ${TABLE}."ISSUE_TYPE" in ('Task', 'Subtask');;
+    description: "Filter Tasks&Subtasks Issue Type."
   }
 
   dimension: issue_category {
     type: string
     sql: ${TABLE}."ISSUE_CATEGORY";;
+    description: "Issue Category defined in JIRA."
   }
 
   dimension: issue_description {
     type: string
     sql: ${TABLE}."ISSUE_DESCRIPTION";;
+    description: "Issue description"
   }
 
   dimension: issue_summary {
     type: string
     sql: ${TABLE}."ISSUE_SUMMARY";;
+    description: "Issue Summary"
   }
 
   dimension: bug_discovered_on {
     type: string
     sql: ${TABLE}."BUG_DISCOVERED_ON";;
-    description: "Indicates environment where the bug was found"
+    description: "Indicates the environment where the bug was found"
   }
 
   dimension: has_code_changes {
     type: yesno
     sql: ${TABLE}."HAS_CODE_CHANGES" = 1   ;;
-    description: "Is true if bug had any pull request linked in Jira"
+    description: "Is true if Issue has any pull request linked in Jira"
   }
 
   dimension: was_escalated {
     type: yesno
     sql: ${TABLE}."WAS_ESCALATED" = 'Escalated'   ;;
-    description: "Is true if issue had status Escalated in Jira"
+    description: "Is true if issue had Escalated status in Jira"
   }
 
   dimension_group: was_escalated_at{
@@ -375,6 +395,7 @@ dimension_group: sla_start_timer{
       year
     ]
     sql: ${TABLE}."WAS_ESCALATED_AT" ;;
+    description: "Escalation timestamp"
   }
 
   dimension_group: time_from_created_to_escalated {
@@ -391,6 +412,7 @@ dimension_group: sla_start_timer{
     group_label: "Time since created"
     value_format: "0.0"
     sql: datediff('minute', ${sla_start_timer_raw}, ${was_escalated_at_raw}) ;;
+    description: "Average Minutes from ticket was created to escalated"
     drill_fields: [issue_detail*]
   }
 
@@ -400,24 +422,26 @@ dimension_group: sla_start_timer{
     group_label: "Time since created"
     value_format: "0.0"
     sql: median(datediff('minute', ${sla_start_timer_raw}, ${was_escalated_at_raw})) ;;
+    description: "Median Minutes from ticket was created to escalated"
     drill_fields: [issue_detail*]
   }
 
   dimension: story_points {
     type: number
     sql: ${TABLE}."STORY_POINTS" ;;
+    description: "Story Points assigned to the Issue"
   }
 
   dimension: times_reopened {
     type: number
     sql: ${TABLE}."TIMES_REOPENED" ;;
-    description: "Indicates the number of times an issue was reoponed in Jira"
+    description: "Indicates the number of times an Issue was Reoponed"
   }
 
   dimension: is_reopened {
     type: yesno
     sql: ${TABLE}."TIMES_REOPENED" > 0  ;;
-    description: "Indicates if issues were reopened"
+    description: "Yes if issues were reopened"
   }
 
   dimension: issue_reopened {
@@ -429,31 +453,31 @@ dimension_group: sla_start_timer{
   dimension: is_cs_dev_bug {
     type: yesno
     sql: ${TABLE}."PRODUCTION_BUG" in ('CS Production Bug')   ;;
-    description: "Indicates issues of type Bug, with Code Changes/PR in Github and assigned to CS-Dev"
+    description: "Yes for issues_type = 'Bug', with Code Changes/PR in Github and assigned to CS-Dev"
   }
 
   dimension: hs_to_resolution {
     type: number
     sql: ${TABLE}."HOURS_TO_RESOLUTION" ;;
-    description: "Indicates the number of hours from ticket creation to resolution"
+    description: "Hours from ticket creation to resolution"
   }
 
   dimension: user_is_dev {
     type: yesno
     sql: ${TABLE}."USER_GROUP_DEV" in ('dev')  ;;
-    description: "Indicates if the user is from dev group"
+    description: "Yes if user is from dev group"
   }
 
   dimension: client_name_requester {
     type: string
     sql: ${TABLE}."CLIENT_NAME_REQUESTER"  ;;
-    description: "Indicates the client name of the requester from Legal Customfield"
+    description: "Client name of the requester from Legal Customfield"
   }
 
   dimension: legal_request_type {
     type: string
     sql: ${TABLE}."LEGAL_REQUEST_TYPE"  ;;
-    description: "Indicates the type of request from Legal Customfield"
+    description: "Type of request from Legal Customfield"
   }
 
   dimension: days_open {
@@ -465,32 +489,36 @@ dimension_group: sla_start_timer{
   dimension: region_legal {
     type: string
     sql: ${TABLE}."ASSIGNED_REGION_LEGAL"  ;;
-    description: "Ticket assigned Region by Legal"
+    description: "Ticket Region from Legal Customfield"
   }
 
   dimension: created_date_category {
     type: string
     sql: ${TABLE}."CREATED_DATE_CATEGORY" ;;
+    description: "Creation Date for the last 30days or 30 days +"
   }
 
-  dimension: sla_start_timer_category {
-    type: string
-    sql: ${TABLE}."SLA_STARTING_TIMER_CATEGORY" ;;
-  }
+  #dimension: sla_start_timer_category {
+  #  type: string
+  #  sql: ${TABLE}."SLA_STARTING_TIMER_CATEGORY" ;;
+  #}
 
     dimension: contractor_email {
     type: string
     sql: ${TABLE}."CONTRACTOR_EMAIL" ;;
+    description: "Contractor email defined inside the Issue"
   }
 
   dimension: OPS_SD_SubCategory {
     type: string
     sql: ${TABLE}."OPS_SERVICE_HELP_DESK_SUBGROUP" ;;
+  description: "Categorized based on Issue Type"
   }
 
   dimension: team_owning_the_request {
     type: string
     sql: ${TABLE}."TEAM_OWNING_THE_REQUEST" ;;
+    description: "Team Owner defined inside Issue"
   }
 
   dimension: number_of_assignees {
@@ -539,6 +567,7 @@ dimension_group: sla_start_timer{
     #convert_tz: no
     #datatype: date
     sql: ${TABLE}."LAST_COMMENT_DATE" ;;
+    description: "Last Comment Timestamp"
   }
 
   dimension_group: last_field_update_date {
@@ -551,6 +580,7 @@ dimension_group: sla_start_timer{
     #convert_tz: no
     #datatype: date
     sql: ${TABLE}."LAST_FIELD_UPDATE_DATE" ;;
+    description: "Last Field Update Timestamp"
   }
 
   dimension: oshd_tier {
@@ -586,11 +616,13 @@ dimension_group: sla_start_timer{
   dimension: oshd_is_bug {
     type: string
     sql: ${TABLE}."OSHD_IS_BUG" ;;
+  description: "Field in OSHD to determine if issue is a Bug"
   }
 
   dimension: payments_oshd_tier {
     type: string
     sql: ${TABLE}."PAYMENTS_OSHD_TIER";;
+    description: "Payments OSHD Tier"
   }
 
   dimension: incorrectly_requested_where_should_have_been_created_instead {
@@ -610,21 +642,25 @@ dimension_group: sla_start_timer{
   dimension: corresponding_type_of_this_request {
     type: string
     sql: ${TABLE}."CORRESPONDING_TYPE_OF_THIS_REQUEST" ;;
+    description: "Type of Request defined in Issue"
   }
 
   dimension: decline_reason {
     type: string
     sql: ${TABLE}."DECLINE_REASON" ;;
+  description: "Reason for Declining the issue"
   }
 
   dimension: high_value {
     type: string
     sql: ${TABLE}."HIGH_VALUE" ;;
+  description: "Value: Internal or External"
   }
 
   dimension: assignees {
     type: string
     sql: ${TABLE}."ASSIGNEES" ;;
+    description: "List of all assignees the Issue Had"
   }
 
   dimension_group: first_status_update_at {
@@ -636,26 +672,31 @@ dimension_group: sla_start_timer{
       week
     ]
     sql: ${TABLE}."FIRST_STATUS_UPDATE_AT" ;;
+    description: "First Status Update Timestamp"
   }
 
   dimension: first_status_update {
     type: string
     sql: ${TABLE}."FIRST_STATUS_UPDATE" ;;
+    description: "First Status selected"
   }
 
   dimension: first_status_updated_by_user {
     type: string
     sql: ${TABLE}."FIRST_STATUS_UPDATED_BY_USER" ;;
+    description: "User who selected the first Status"
   }
 
   dimension: last_status_updated_by_user {
     type: string
     sql: ${TABLE}."LAST_STATUS_UPDATED_BY_USER" ;;
+    description: "User who selected the Last Status"
   }
 
   dimension: reporter {
     type: string
     sql: ${TABLE}."REPORTER_NAME" ;;
+    description: "Reporter Name"
   }
 
   # Dummy fields added so that a single dashboard can be used to filter by 3 different user types
@@ -676,11 +717,13 @@ dimension_group: sla_start_timer{
   dimension: reporter_groups {
     type: string
     sql: ${TABLE}."REPORTER_GROUPS" ;;
+    description: "All Groups Reporter Belongs To"
   }
 
   dimension:   is_reporter_team_employee_experience {
     type: yesno
     sql: ${TABLE}."IS_REPORTER_EMPLOYEE_EXPERIENCE" ;;
+    description: "Yes if Reporter is from EX group"
   }
 
   dimension: ops_sd_country {
@@ -692,6 +735,7 @@ dimension_group: sla_start_timer{
   dimension: employment_country {
     type: string
     sql: ${TABLE}."EMPLOYMENT_COUNTRY" ;;
+    description: "Employment Country Customfield"
   }
 
   dimension: standardised_employment_country {
@@ -710,94 +754,108 @@ dimension_group: sla_start_timer{
   dimension: withdrawal_provider {
     type: string
     sql: ${TABLE}."WITHDRAWAL_PROVIDER" ;;
+    description: "Withdrawal Provider - JIRA Project Customfield"
   }
 
   dimension: eor_main_category {
     type: string
     sql: ${TABLE}."EOR_MAIN_CATEGORY" ;;
+    description: "EOR Main Category - JIRA Project Customfield"
   }
 
   dimension: withdrawal_currency {
     type: string
     sql: ${TABLE}."WITHDRAWAL_CURRENCY" ;;
+    description: "Withdrawal Currency - JIRA Project Customfield"
   }
 
   dimension: what_is_lacking_escalation_reason {
     type: string
     sql: ${TABLE}."WHAT_IS_LACKING_ESCALATION_REASON" ;;
+  description: "What is Lacking Escalation Reason - JIRA Project Customfield"
   }
 
   dimension: what_is_lacking_author_name {
     type: string
     sql: ${TABLE}."WHAT_IS_LACKING_AUTHOR_NAME" ;;
+    description: "User who completed What is Lacking - JIRA Project Customfield"
   }
 
   dimension: what_type_of_access_is_required {
     type: string
     sql: ${TABLE}."WHAT_TYPE_OF_ACCESS_IS_REQUIRED" ;;
+    description: "What Type of Access is Required - JIRA Project Customfield"
   }
 
   dimension: what_type_of_access_is_required_author_name {
     type: string
     sql: ${TABLE}."WHAT_TYPE_OF_ACCESS_IS_REQUIRED_AUTHOR_NAME" ;;
+    description: "User who Compelted What Type of Access is Required - JIRA Project Customfield"
   }
 
   dimension: reasons_for_handover {
     type: string
     sql: ${TABLE}."REASONS_FOR_HANDOVER" ;;
+  description: "Reasons for Handover - JIRA Project Customfield"
+
   }
 
   dimension: reasons_for_handover_author_name {
     type: string
     sql: ${TABLE}."REASONS_FOR_HANDOVER_AUTHOR_NAME" ;;
+  description: "User who completed Reasons for Handover - JIRA Project Customfield"
   }
 
   dimension: payroll_product_area {
     type: string
     sql: ${TABLE}."PAYROLL_PRODUCT_AREA" ;;
+  description: "Payroll Product Area - JIRA Project Customfield"
   }
 
   dimension: global_payroll_area {
     type: string
     sql: ${TABLE}."GLOBAL_PAYROLL_AREA" ;;
+    description: "Global Payroll Area - JIRA Project Customfield"
   }
 
   dimension: main_category_global_payroll {
     type: string
     sql: ${TABLE}."MAIN_CATEGORY_GLOBAL_PAYROLL" ;;
+  description: "Main Category Global Payroll - JIRA Project Customfield"
   }
 
   dimension: does_the_fix_require_deployment {
     type: string
     sql: ${TABLE}."DOES_THE_FIX_REQUIRE_DEPLOYMENT" ;;
+  description: "Main Category Global Payroll - JIRA Project Customfield"
   }
 
   dimension: was_escalated_to_enginnering {
     label: "Was Escalated to Engineering"
     type: yesno
     sql: ${TABLE}."LABEL_WAS_ESCALATED_TO_ENGINEERING";;
-    description: "When ticket labeled as escalated to Engineering Team"
+    description: "Yes When ticket labeled as escalated to Engineering Team"
   }
 
   dimension: was_escalated_to_fintechops {
     label: "Was Escalated to Fintechops"
     type: yesno
     sql: ${TABLE}."LABEL_WAS_ESCALATED_TO_FINTECHOPS";;
-    description: "When ticket labeled as escalated to Fintechops"
+    description: "Yes When ticket labeled as escalated to Fintechops"
   }
 
   dimension: was_escalated_to_techops {
     label: "Was Escalated to Techops"
     type: yesno
     sql: ${TABLE}."LABEL_WAS_ESCALATED_TO_TECHOPS";;
-    description: "When ticket labeled as escalated to Techops"
+    description: "Yes When ticket labeled as escalated to Techops"
   }
 
   dimension: was_declined {
     label: "Was Declined?"
     type: yesno
     sql: ${TABLE}."RESOLUTION" = 'Declined';;
-    description: "When ticket labeled as declined"
+    description: "Yes When ticket labeled as declined"
   }
 
   measure: count_declined {
@@ -806,7 +864,7 @@ dimension_group: sla_start_timer{
     sql: case
           when ${was_declined} = true then ${id}
     end;;
-    description: "When ticket labeled as declined"
+    description: "Counts when ticket labeled as declined"
     filters: {
       field: was_declined
       value: "Yes"
@@ -818,7 +876,7 @@ dimension_group: sla_start_timer{
     label: "% Declined"
     type: number
     value_format: "0.0%"
-    description: "When ticket labeled as declined"
+    description: "% of tickets labeled as declined over total"
     sql: ${count_declined}* 1.0 /NULLIF(${count},0);;
     drill_fields: [issue_detail*]
   }
@@ -827,7 +885,7 @@ dimension_group: sla_start_timer{
     label: "Was Reopened"
     type: yesno
     sql: ${TABLE}."LABEL_WAS_REOPENED";;
-    description: "When ticket labeled as re-opened"
+    description: "Yes when ticket labeled as re-opened"
   }
 
   measure: count_reopened {
@@ -836,7 +894,7 @@ dimension_group: sla_start_timer{
     sql: case
           when ${was_reopened} = true then ${id}
     end;;
-    description: "When ticket labeled as re-opened"
+    description: "Counts tickets labeled as re-opened"
     filters: {
       field: was_reopened
       value: "Yes"
@@ -849,28 +907,32 @@ dimension_group: sla_start_timer{
     type: number
     value_format: "0.0%"
     sql: ${count_reopened}* 1.0 /NULLIF(${count},0);;
-    description: "When ticket labeled as re-opened"
+    description: "% of tickets labeled as re-opened Over total"
     drill_fields: [issue_detail*]
   }
 
   dimension: contractor_name {
     type: string
     sql: ${TABLE}."CONTRACTOR_NAME" ;;
+    description: "Contractor Name - JIRA Project Customfield"
   }
 
   dimension: amount_to_be_refunded {
     type: string
     sql: ${TABLE}."AMOUNT_TO_BE_REFUNDED" ;;
+    description: "Amount to be Refunded - JIRA Project Customfield"
   }
 
   dimension: deel_user_profile_id {
     type: string
     sql: ${TABLE}."DEEL_USER_PROFILE_ID" ;;
+    description: "Deel User Profile ID - JIRA Project Customfield"
   }
 
   dimension: admin_link_to_the_profile {
     type: string
     sql: ${TABLE}."ADMIN_LINK_TO_THE_PROFILE" ;;
+    description: "Admin Link to the profile ID - JIRA Project Customfield"
     link: {
       label: "Go to admin"
       url: "{{ value }}"
@@ -881,47 +943,57 @@ dimension_group: sla_start_timer{
   dimension: product_line_assignment {
     type: string
     sql: ${TABLE}."PRODUCT_LINE_ASSIGNMENT";;
+    description: "Product Line Assignement - JIRA Project Customfield"
+
   }
 
   dimension: payroll_month {
     type: string
     sql: ${TABLE}."PAYROLL_MONTH";;
+  description: "Payroll Month - JIRA Project Customfield"
   }
 
   dimension: payroll_year {
     type: string
     sql: ${TABLE}."PAYROLL_YEAR";;
+  description: "Payroll Year - JIRA Project Customfield"
   }
 
   dimension: was_this_false_alarm {
     type: string
     sql: ${TABLE}."WAS_THIS_FALSE_ALARM";;
+    description: "Was this False Alamar - JIRA Project Customfield"
   }
 
   dimension: zd_escalator {
     type: string
     sql: ${TABLE}."ZD_ESCALATOR";;
+    description: "User who Escalated Zendesk Ticket - JIRA Project Customfield"
   }
 
   dimension: zd_escalator_team {
     type: string
     sql: ${TABLE}."ZD_ESCALATOR_TEAM";;
+    description: "Team of user who Escalated Zendesk Ticket - JIRA Project Customfield"
   }
 
   dimension: zd_escalator_pod {
     type: string
     sql: ${TABLE}."ZD_ESCALATOR_POD";;
+    description: "POD of user who Escalated Zendesk Ticket - JIRA Project Customfield"
   }
 
   dimension: zd_escalator_age {
     type: string
     sql: ${TABLE}."ZD_ESCALATOR_AGE";;
+    description: "Months working at deel of the user who Escalated Zendesk Ticket - JIRA Project Customfield"
   }
 
   dimension: release_date {
     label: "GTM Release Date"
     type: date
     sql: ${TABLE}."CURRENT_RELEASE_DATE";;
+    description: "GTM Release Date - JIRA Project Customfield"
   }
 
     dimension_group: latest_release_date_group{
@@ -938,6 +1010,7 @@ dimension_group: sla_start_timer{
     ]
     #convert_tz: no
     sql: ${TABLE}."CURRENT_RELEASE_DATE" ;;
+  description: "GTM Latest Release Date - JIRA Project Customfield"
   }
 
   dimension_group: first_release_date_group{
@@ -954,12 +1027,14 @@ dimension_group: sla_start_timer{
     ]
     #convert_tz: no
     sql: ${TABLE}."FIRST_RELEASE_DATE" ;;
+  description: "GTM First original Release Date - JIRA Project Customfield"
   }
 
   dimension: release_date_change {
     label: "Change in release date - days"
     type: number
     sql: datediff(day,${latest_release_date_group_date},${first_release_date_group_date});;
+  description: "GTM Changed Release Date - Latest Date between original release & Latest"
   }
 
   dimension: release_pm {
