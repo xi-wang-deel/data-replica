@@ -49,6 +49,7 @@ final as (
 
         -- Strings
         gp_contracts.contract_type,
+        gp_contracts.country,
 
         -- Numerics
         -- Booleans
