@@ -140,10 +140,13 @@ eor_adjustments as (
     select
 
         date_trunc('month', er.created_at) as month,
-        count(adjustment_request_id) as expense_adjustment_count
+        count(adjustment_request_id) as adjustment_count
 
     from {{ ref('eor_adjustment_requests') }} as er
-    where payroll_report_column_system_name = 'EXPENSE'
+    where recurring_adjustment_request_id is null --remove recurring adjustments
+    and expensify_id is null --remove expensify expenses
+    and adjuster_type != 'EOR' --remove expenses added by HRX
+    and fixed_adjustment_id is null --remove fixed adjustments added in contract creation
     group by 1
 
 ),
@@ -184,7 +187,7 @@ select
     a.count_active_contracts_with_benefits,
     c.total_active_clients,
     d.total_active_contractors,
-    ea.expense_adjustment_count,
+    ea.adjustment_count,
     f.count_total_terminations,
     f.count_regular_terminations,
     f.count_resignations,

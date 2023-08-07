@@ -367,10 +367,10 @@ view: zd_chatloads_per_active {
     sql: ${TABLE}."ZD_CARDS_ESCALATED_TO_PAYMENTS_ENG" ;;
   }
 
-  dimension: expense_adjustment_count {
+  dimension: adjustment_count {
     type: number
     hidden: yes
-    sql: ${TABLE}."EXPENSE_ADJUSTMENT_COUNT" ;;
+    sql: ${TABLE}."ADJUSTMENT_COUNT" ;;
   }
 
   ################# MEASURES ##################
@@ -734,10 +734,10 @@ measure: overall_contractors_active {
     drill_fields: [issue_details*]
   }
 
-  measure: chatload_per_expense_adjustments {
+  measure: chatload_per_adjustments {
     type: sum
     value_format: "0.00%"
-    sql: ${ticket_counts}/NULLIF(${expense_adjustment_count}, 0) ;;
+    sql: ${ticket_counts}/NULLIF(${adjustment_count}, 0) ;;
     drill_fields: [issue_details*]
   }
 
