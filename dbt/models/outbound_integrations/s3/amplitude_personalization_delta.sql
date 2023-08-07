@@ -4,8 +4,8 @@
     materialized = 'table',
     transient = true,
     database = env_var('SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB'),
-    schema = 's3_dumps',
-    tags = ['s3_dumps_daily']
+    schema = 's3_unload',
+    tags = ['s3_unload_daily']
 ) }}
 
 with final as (
