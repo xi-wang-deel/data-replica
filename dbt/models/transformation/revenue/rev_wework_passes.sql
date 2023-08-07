@@ -53,11 +53,12 @@ wework_fees as (
 
             join {{ date_snapshot('invoices_snapshot', 'invoice_id') }} inv
                 on hr.invoice_id = inv.invoice_id
-                and inv.status in ('pending', 'preprocessing', 'processing', 'paid', 'open')
+                and inv.status in ('pending', 'preprocessing', 'processing', 'paid', 'open', 'credited')
 
-            join {{ date_snapshot('transactions_snapshot', 'transaction_id') }} tr
+            left join {{ date_snapshot('transactions_snapshot', 'transaction_id') }} tr
                 on tr.invoice_id = inv.invoice_id
-                and tr.transaction_type = 'pay_out'
+                and (tr.transaction_type = 'pay_out'
+                        or tr.transaction_type is null)
 
             join {{ date_snapshot('teams_snapshot', 'team_id') }} te
                 on coalesce(tr.team_id, inv.team_id) = te.team_id

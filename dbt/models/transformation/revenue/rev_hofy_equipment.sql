@@ -54,7 +54,7 @@ hofy_fees as (
 
             join {{ date_snapshot('invoices_snapshot', 'invoice_id') }} inv
                 on hr.invoice_id = inv.invoice_id
-                    and inv.status in ('pending', 'preprocessing', 'processing', 'paid', 'open')
+                    and inv.status in ('pending', 'preprocessing', 'processing', 'paid', 'open', 'credited')
 
             left join {{ date_snapshot('transactions_snapshot', 'transaction_id') }} tr --adding left join to bring the invoices not paid without transactions
                 on tr.invoice_id = inv.invoice_id

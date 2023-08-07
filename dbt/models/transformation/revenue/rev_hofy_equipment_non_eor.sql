@@ -52,7 +52,7 @@ hofy_fees_non_eor as (
 
             join {{ date_snapshot('invoices_snapshot', 'invoice_id') }} inv
                 on sr.invoice_id = inv.invoice_id
-                    and inv.status in ('pending', 'preprocessing', 'processing', 'paid', 'open')
+                    and inv.status in ('pending', 'preprocessing', 'processing', 'paid', 'open', 'credited')
                     -- the (inv.processed_at is not null) has been commented out as it would include refunds
                     --or (inv.processed_at is not null))
                 -- filtering for hofy contract_ids (should be redundant given filter above but keeping to be sure)
