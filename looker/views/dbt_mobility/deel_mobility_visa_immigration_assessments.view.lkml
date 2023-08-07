@@ -3,6 +3,16 @@ view: deel_mobility_visa_immigration_assessments {
     ;;
   drill_fields: [id]
 
+  parameter: timeframe_picker {
+    label: "Date Aggregation"
+    type: string
+    allowed_value: { value: "Date" }
+    allowed_value: { value: "Week" }
+    allowed_value: { value: "Month" }
+    allowed_value: { value: "Quarter" }
+    default_value: "Date"
+  }
+
   dimension: id {
     primary_key: yes
     type: string
@@ -65,6 +75,17 @@ view: deel_mobility_visa_immigration_assessments {
       year
     ]
     sql: ${TABLE}."CREATED_AT" ;;
+  }
+
+  dimension: dynamic_timeframe_created {
+    type: string
+    sql:
+      case
+        when {% parameter timeframe_picker %} = 'Date' then to_char(${created_date})
+        when {% parameter timeframe_picker %} = 'Week' then to_char(${created_week})
+        when {% parameter timeframe_picker %} = 'Month' then to_char(${created_month})
+        when {% parameter timeframe_picker %} = 'Quarter' then to_char(${created_quarter})
+      end ;;
   }
 
   dimension: customer_success_profile_id {
@@ -182,6 +203,17 @@ view: deel_mobility_visa_immigration_assessments {
       year
     ]
     sql: ${TABLE}."VIA_DECISION_DATE" ;;
+  }
+
+  dimension: dynamic_timeframe_via_decision {
+    type: string
+    sql:
+      case
+        when {% parameter timeframe_picker %} = 'Date' then to_char(${via_decision_date})
+        when {% parameter timeframe_picker %} = 'Week' then to_char(${via_decision_week})
+        when {% parameter timeframe_picker %} = 'Month' then to_char(${via_decision_month})
+        when {% parameter timeframe_picker %} = 'Quarter' then to_char(${via_decision_quarter})
+      end ;;
   }
 
 ############### MEASURES #########################
