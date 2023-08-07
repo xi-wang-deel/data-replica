@@ -705,6 +705,30 @@ view: dim_organization {
     sql: ${TABLE}."TOTAL_EOR_CONTRACTS_EVER" ;;
   }
 
+  dimension: saas_revenue_latest_6months {
+    type: number
+    sql: ${TABLE}."SAAS_REVENUE_LATEST_6MONTHS";;
+    description: "saas revenue in past 6months"
+  }
+
+  dimension: is_smb_saas_revenue_latest_6months_less_than_50 {
+    type: yesno
+    sql: ${saas_revenue_latest_6months} <50 and ${company_segment} = 'SMB';;
+    description: "SMB organisations that generate less than $50 total saas revenue in past 6months"
+  }
+
+  dimension: is_smb_saas_revenue_latest_6months_less_than_100 {
+    type: yesno
+    sql: ${saas_revenue_latest_6months} <100 and ${company_segment} = 'SMB';;
+    description: "SMB organisations that generate less than $150 total saas revenue in past 6months"
+  }
+
+  dimension: is_smb_saas_revenue_latest_6months_less_than_150 {
+    type: yesno
+    sql: ${saas_revenue_latest_6months} <150 and ${company_segment} = 'SMB';;
+    description: "SMB organisations that generate less than $150 total saas revenue in past 6months"
+  }
+
   measure: sum_total_contracts_ever {
     type: sum
     sql: ${total_contracts_ever} ;;
