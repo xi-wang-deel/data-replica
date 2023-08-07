@@ -6,3 +6,4 @@ sources:
     tables:
       - name: paymentrequests
       - name: payout_packages
+      - name: payment_request_parts

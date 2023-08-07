@@ -1,0 +1,51 @@
+-- stg_deel_payments_admin__payment_request_parts.sql
+
+{{ config(
+    materialized = 'view',
+    schema = 'deel_payments_admin',
+    tags = ['hourly', 'transform']
+) }}
+
+with final as (
+    select
+        -- IDs
+        id as payment_request_part_id,
+        payment_request_id::integer as payment_request_id,
+        request_id::varchar(100) as request_id,
+        external_id::varchar(100) as external_id,
+        method_chain_id::varchar(100) as method_chain_id,
+        method_uuid,
+
+        -- Strings
+        manual_psp::varchar(100) as manual_psp,
+        provider_ref::varchar(100) as provider_ref,
+        status,
+
+        -- Numerics
+        amount::number(17,4) as amount,
+        funds_distribution::integer as funds_distribution,
+        retried_with::integer as retried_with,
+
+        -- Booleans
+        is_manually_paid::boolean as is_manually_paid,
+
+        -- Dates
+
+        -- Timestamps
+        created_at::timestampntz as created_at,
+        updated_at::timestampntz as updated_at,
+
+        -- JSON
+        beneficiary_details,
+        debtor_details,
+        payment_request_payload,
+        psp_request_payload,
+        psp_response_payload
+    from {{ source('deel_payments_admin', 'payment_request_parts') }}
+    where true
+        and _fivetran_deleted = false
+        and deleted_at is null
+)
+
+select *
+from final
