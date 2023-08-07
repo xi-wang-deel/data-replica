@@ -490,6 +490,12 @@ explore: eor_contracts {
     sql_on: ${eor_contracts_base.eor_contract_id} = ${eor_employee_post_onboarding_tasks.eor_contract_id} ;;
     relationship: one_to_many
   }
+  join: dim_legal_entity {
+    from: dim_legal_entity
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${contract.client_legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
+  }
 
 }
 
