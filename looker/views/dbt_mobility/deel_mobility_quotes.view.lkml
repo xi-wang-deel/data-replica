@@ -60,6 +60,14 @@ view: deel_mobility_quotes {
     sql: ${TABLE}."QUOTE_ACCEPTED_AT" ;;
   }
 
+  dimension: is_quote_accepted {
+    type: yesno
+    sql: case when ${TABLE}."QUOTE_ACCEPTED_AT" is null then false
+          else true
+    end ;;
+    description: "Whether the quote was accepted or not"
+  }
+
   dimension: quote_id {
     primary_key: yes
     type: string
@@ -100,6 +108,16 @@ view: deel_mobility_quotes {
     sql: ${TABLE}."RELATED_TICKET_TYPE" ;;
   }
 
+  dimension: is_invoice_paid {
+    type: yesno
+    sql: ${TABLE}."IS_INVOICE_PAID" ;;
+  }
+
+  dimension: is_invoice_issued {
+    type: yesno
+    sql: ${TABLE}."IS_INVOICE_ISSUED" ;;
+  }
+
   dimension_group: updated {
     type: time
     timeframes: [
@@ -112,6 +130,34 @@ view: deel_mobility_quotes {
       year
     ]
     sql: ${TABLE}."UPDATED_AT" ;;
+  }
+
+  dimension_group: invoice_issued {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."INVOICE_ISSUED_AT" ;;
+  }
+
+  dimension_group: invoice_paid {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."INVOICE_PAID_AT" ;;
   }
 
 ####### MEASURES #######

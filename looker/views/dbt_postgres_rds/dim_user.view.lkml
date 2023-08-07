@@ -134,6 +134,11 @@ view: dim_user {
     sql: ${TABLE}."USER_ID" ;;
   }
 
+  dimension: number_unique_profiles {
+    type: number
+    sql: ${TABLE}."UNIQUE_PROFILES_PER_USER" ;;
+  }
+
   dimension_group: verified {
     type: time
     timeframes: [

@@ -85,12 +85,14 @@ view: deel_mobility_quote_line_items {
 
   measure: sum_fees_local_currency {
     type: sum
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
     drill_fields: [quote_line_drill*]
     sql: ${local_amount} ;;
   }
 
    measure: sum_fees_usd {
     type: sum
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
     drill_fields: [quote_line_drill*]
     sql: ${amount_usd} ;;
   }
