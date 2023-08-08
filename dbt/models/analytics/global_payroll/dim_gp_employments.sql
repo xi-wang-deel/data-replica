@@ -29,11 +29,13 @@ onboarding_completed_at as (
 gp_contracts as (
     select
         fc.contract_oid,
+        fc.contractor_profile_id,
         fc.status,
         fc.organization_id,
         fc.name,
         o.onboarding_completed_at,
-        fc.created_at
+        fc.created_at,
+        fc.completion_date
     from
         {{ ref('fact_contracts') }} as fc
         left join onboarding_completed_at as o
@@ -50,6 +52,7 @@ final as (
         gp_employments.gp_contract_id,
         gp_employments.client_team_id,
         gp_contracts.organization_id,
+        gp_contracts.contractor_profile_id,
 
         -- Strings
         gp_contracts.status as contract_status,
@@ -74,7 +77,8 @@ final as (
         gp_employments.first_cycle_generated_start_date,
         gp_employments.last_cycle_generated_start_date,
         gp_employments.onboarding_due_date,
-        gp_contracts.onboarding_completed_at
+        gp_contracts.onboarding_completed_at,
+        gp_contracts.completion_date
 
     from gp_employments
     left join gp_contracts
