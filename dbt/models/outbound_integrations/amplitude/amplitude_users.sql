@@ -11,14 +11,14 @@ with dim_profile as (
     select * from {{ ref('dim_profile') }}
 ),
 
-amplitude_sessions_contractors as (
+amplitude_events_contractors as (
     select distinct contractor_profile_id
-    from {{ ref('int_amplitude_sessions') }}
+    from {{ ref('int_amplitude_events') }}
 ),
 
-amplitude_sessions_clients as (
+amplitude_events_clients as (
     select distinct client_profile_id
-    from {{ ref('int_amplitude_sessions') }}
+    from {{ ref('int_amplitude_events') }}
 ),
 
 final as (
@@ -28,14 +28,14 @@ final as (
                          'org_status', dim_profile.org_status) as group_properties
     from
         dim_profile
-        left join amplitude_sessions_contractors
-            on dim_profile.profile_id = amplitude_sessions_contractors.contractor_profile_id
+        left join amplitude_events_contractors
+            on dim_profile.profile_id = amplitude_events_contractors.contractor_profile_id
             and dim_profile.profile_type = 'contractor'
-        left join amplitude_sessions_clients
-            on dim_profile.profile_id = amplitude_sessions_clients.client_profile_id
+        left join amplitude_events_clients
+            on dim_profile.profile_id = amplitude_events_clients.client_profile_id
             and dim_profile.profile_type = 'client'
-    where amplitude_sessions_contractors.contractor_profile_id is not null
-        or amplitude_sessions_clients.client_profile_id is not null
+    where amplitude_events_contractors.contractor_profile_id is not null
+        or amplitude_events_clients.client_profile_id is not null
 )
 
 select * from final

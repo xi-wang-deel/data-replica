@@ -18,8 +18,8 @@ final as (
         amplitude_id,
         device_id,
         session_id,
-        case when user_properties:account = 'CONTRACTOR' then event_properties:profile_id end as contractor_profile_id,
-        case when user_properties:account = 'CLIENT' then event_properties:profile_id end as client_profile_id,
+        user_properties:CONTRACTOR as contractor_profile_id,
+        user_properties:CLIENT as client_profile_id,
         user_id,
 
         -- Strings
@@ -27,20 +27,20 @@ final as (
         region,
         city,
         event_type,
-        user_properties:utm_source::varchar as utm_source,
-        user_properties:utm_medium::varchar as utm_medium,
-        user_properties:utm_campaign::varchar as utm_campaign,
-        user_properties:utm_content::varchar as utm_content,
-        user_properties:utm_term::varchar as utm_term,
-        user_properties:account as account_type,
-        event_properties:page_domain::varchar as page_domain,
-        event_properties:page_location::varchar as page_location,
-        event_properties:page_path::varchar as page_path,
-        event_properties:page_url::varchar as page_url,
-        event_properties:page_title::varchar as page_title,
+        user_properties['utm_source']::varchar as utm_source,
+        user_properties['utm_medium']::varchar as utm_medium,
+        user_properties['utm_campaign']::varchar as utm_campaign,
+        user_properties['utm_content']::varchar as utm_content,
+        user_properties['utm_term']::varchar as utm_term,
+        user_properties['account'] as account_type,
+        event_properties['page_domain']::varchar as page_domain,
+        event_properties['page_location']::varchar as page_location,
+        event_properties['page_path']::varchar as page_path,
+        event_properties['page_url']::varchar as page_url,
+        event_properties['page_title']::varchar as page_title,
 
         -- Booleans
-        event_properties:deel_internal::varchar as is_deel_internal,
+        event_properties['deel_internal']::boolean as is_deel_internal,
 
         -- Timestamps
         event_time as event_at,
