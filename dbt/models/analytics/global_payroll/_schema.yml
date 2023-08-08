@@ -101,6 +101,11 @@ models:
         description:
           Start date of employee's last generated payroll cycle at deel, including one-off payments after termination
 
+      - name: completion_date
+        description:
+          End date of employee's contract
+
+
   - name: fact_gp_payroll_cycles
     description: |
       Owner: Joao Ducatti, Payroll Analytics

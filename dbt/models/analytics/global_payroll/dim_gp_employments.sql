@@ -34,7 +34,7 @@ gp_contracts as (
         fc.name,
         o.onboarding_completed_at,
         fc.created_at,
-        fc.completed_at
+        fc.completion_date
     from
         {{ ref('fact_contracts') }} as fc
         left join onboarding_completed_at as o
@@ -75,7 +75,8 @@ final as (
         gp_employments.first_cycle_generated_start_date,
         gp_employments.last_cycle_generated_start_date,
         gp_employments.onboarding_due_date,
-        gp_contracts.onboarding_completed_at
+        gp_contracts.onboarding_completed_at,
+        gp_contracts.completion_date
 
     from gp_employments
     left join gp_contracts
