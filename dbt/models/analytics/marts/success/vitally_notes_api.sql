@@ -58,6 +58,9 @@ final as (
         -- Numbers
         vn.note_number_of_eors,
 
+        -- Booleans
+        vn.is_note_qbr_declined,
+
         -- Dates
         vn.note_offboarding_date,
         vn.note_due_date,

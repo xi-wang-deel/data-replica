@@ -25,9 +25,13 @@ models:
         description: |
           {{ doc("stg_vitally_deel_projects__organization_id") }}
 
-      - name: owner_id
+      - name: project_owner_id
         description: |
           {{ doc("stg_vitally_deel_projects__owner_id") }}
+
+      - name: project_entity_id
+        description: |
+          {{ doc("stg_vitally_deel_projects__project_entity_id") }}          
 
       - name: project_category_id
         description: |
@@ -45,11 +49,11 @@ models:
         description: |
           {{ doc("stg_vitally_deel_projects__project_name") }}
 
-      - name: project_status
+      - name: project_status_name
         description: |
           {{ doc("stg_vitally_deel_projects__project_status") }}
 
-      - name: project_category
+      - name: project_category_name
         description: |
           {{ doc("stg_vitally_deel_projects__project_category") }}
 
@@ -92,6 +96,10 @@ models:
       - name: is_project_planned
         description: |
           {{ doc("stg_vitally_deel_projects__is_project_planned") }}
+
+      - name: is_project_completed
+        description: |
+          {{ doc("stg_vitally_deel_projects__is_project_completed") }}
 
       - name: is_project_go_live
         description: |

@@ -284,6 +284,7 @@ The current license status of the Admin
 {% enddocs %}
 
 {% docs stg_vitally_deel_admins__dbt_updated_at %}
+Timestamp that the last record was last updated in our database.
 {% enddocs %}
 
 
@@ -312,6 +313,7 @@ Timestamp the Vitally Category was last altered
 {% enddocs %}
 
 {% docs stg_vitally_deel_category__dbt_updated_at %}
+Timestamp that the record was last updated in our database.
 {% enddocs %}
 
 
@@ -337,12 +339,15 @@ The subject of the Conversation.
 {% enddocs %}
 
 {% docs stg_vitally_deel_conversations__created_at %}
+Timestamp that the conversation was created in Vitally.
 {% enddocs %}
 
 {% docs stg_vitally_deel_conversations__updated_at %}
+Timestamp that the conversation was last updated in Vitally.
 {% enddocs %}
 
 {% docs stg_vitally_deel_conversations__dbt_updated_at %}
+Timestamp that the conversation was last updated in our database.
 {% enddocs %}
 
 
@@ -422,6 +427,7 @@ Datetime the Note was deleted
 {% enddocs %}
 
 {% docs stg_vitally_deel_notes__dbt_updated_at %}
+Timestamp that the record was last updated in our database.
 {% enddocs %}
 
 {% docs stg_vitally_deel_notes__traits %}
@@ -500,9 +506,6 @@ Datetime the Task was last updated
 Datetime the Task was deleted
 {% enddocs %}
 
-{% docs stg_vitally_deel_tasks__dbt_updated_at %}
-{% enddocs %}
-
 {% docs stg_vitally_deel_tasks__tags %}
 An array of string tags to associate to the note
 {% enddocs %}
@@ -513,6 +516,14 @@ A key-value JSON object of custom note traits. See below for more details.
 
 {% docs stg_vitally_deel_tasks__projects %}
 An array of project IDs and names { id, name }[]
+{% enddocs %}
+
+{% docs stg_vitally_deel_tasks__dbt_updated_at %}
+Timestamp that the record was last updated in our database.
+{% enddocs %}
+
+{% docs stg_vitally_deel_tasks__project_id %}
+Project ID that the task is connected to in Vitally.
 {% enddocs %}
 
 
@@ -709,4 +720,12 @@ Datetime the Project was deleted.
 
 {% docs stg_vitally_deel_projects__created_at %}
 Datetime the Project was created.
+{% enddocs %}
+
+{% docs stg_vitally_deel_projects__is_project_completed %}
+Returns TRUE if the actual_completion_date is not null.
+{% enddocs %}
+
+{% docs stg_vitally_deel_projects__project_entity_id %}
+The Deel Entity ID passed to the project through custom trait - vitally.custom.entityId.
 {% enddocs %}

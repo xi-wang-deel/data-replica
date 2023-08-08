@@ -16,10 +16,15 @@ models:
       - name: organization_id
         description: |
           {{ doc("stg_vitally_deel_accounts__organization_id") }}
+        tests:
+          - unique
 
       - name: account_id
         description: |
           {{ doc("stg_vitally_deel_accounts__account_id") }}
+        tests:
+          - unique
+          - not_null
 
       - name: account_owner_id
         description: |

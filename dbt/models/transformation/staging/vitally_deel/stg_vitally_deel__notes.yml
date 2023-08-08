@@ -44,9 +44,13 @@ models:
         description: |
           {{ doc("stg_vitally_deel_notes__note") }}
 
-      - name: note_description
+      - name: note_stage
         description: |
           {{ doc("stg_vitally_deel_notes__stage") }}
+
+      - name: note_description
+        description: |
+          {{ doc("stg_vitally_deel_notes__note") }}
 
       - name: note_false_handoff_reason
         description: |
