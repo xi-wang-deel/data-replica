@@ -186,6 +186,42 @@ explore: salesforce_opportunities {
     sql_on: ${salesforce_opportunities.opportunity_main_contact_id_opportunity_creation} = ${opportunity_main_contact_opportunity_creation.user_id}
       and ${salesforce_opportunities.opportunity_created_date} = ${opportunity_main_contact_opportunity_creation.partition_date} ;;
   }
+
+  join: partnership_manager {
+    view_label: "User: Partner Managers"
+    from: salesforce_users_daily
+    relationship: many_to_one
+    fields: [partnership_manager.name]
+    sql_on: ${salesforce_accounts.partnership_manager_id} = ${partnership_manager.user_id}
+      and current_date - 1 = ${partnership_manager.partition_date};;
+  }
+
+  join: opportunity_team_partnership_manager {
+    view_label: "User: Partner Managers"
+    from:  salesforce_users_daily
+    fields: [opportunity_team_partnership_manager.name]
+    relationship: many_to_one
+    sql_on: ${salesforce_accounts.opportunity_team_partnership_manager_id} = ${opportunity_team_partnership_manager.user_id}
+      and current_date - 1 = ${opportunity_team_partnership_manager.partition_date};;
+  }
+
+  join: account_team_partnership_manager {
+    view_label: "User: Partner Managers"
+    from:  salesforce_users_daily
+    fields: [account_team_partnership_manager.name]
+    relationship: many_to_one
+    sql_on: ${salesforce_accounts.account_team_partnership_manager_id} = ${account_team_partnership_manager.user_id}
+      and current_date - 1 = ${account_team_partnership_manager.partition_date};;
+  }
+
+  join: true_partner_manager {
+    view_label: "User: Partner Managers"
+    from:  salesforce_users_daily
+    fields: [true_partner_manager.name]
+    relationship: many_to_one
+    sql_on: ${salesforce_accounts.true_partner_manager_id} = ${true_partner_manager.user_id}
+      and current_date - 1 = ${true_partner_manager.partition_date};;
+  }
 }
 
 explore: salesforce_prospects {
@@ -220,6 +256,10 @@ explore: salesforce_opportunity_line_items {
   fields: [
       salesforce_opportunities.opportunities_dimensions*
     ]
+  }
+  join: salesforce_accounts {
+    relationship: many_to_one
+    sql_on: ${salesforce_opportunities.account_id} = ${salesforce_accounts.account_id} ;;
   }
 }
 

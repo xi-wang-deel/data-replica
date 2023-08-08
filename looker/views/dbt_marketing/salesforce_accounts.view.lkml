@@ -40,9 +40,51 @@ view: salesforce_accounts {
     sql: ${TABLE}."ACCOUNT_ID" ;;
   }
 
+  dimension: partnership_manager_id {
+    group_label: "IDs"
+    type: string
+    sql: ${TABLE}."PARTNERSHIP_MANAGER_ID" ;;
+  }
+
+  dimension: partnership_team_opportunity_id {
+    group_label: "IDs"
+    type: string
+    sql: ${TABLE}."PARTNERSHIP_TEAM_OPPORTUNITY_ID" ;;
+  }
+
+  dimension: opportunity_team_partnership_manager_id {
+    group_label: "IDs"
+    type: string
+    sql: ${TABLE}."OPPORTUNITY_TEAM_PARTNERSHIP_MANAGER_ID" ;;
+  }
+
+  dimension: account_team_partnership_manager_id {
+    group_label: "IDs"
+    type: string
+    sql: ${TABLE}."ACCOUNT_TEAM_PARTNERSHIP_MANAGER_ID" ;;
+  }
+
+  dimension: true_partner_manager_id {
+    group_label: "IDs"
+    type: string
+    sql: ${TABLE}."TRUE_PARTNER_MANAGER_ID" ;;
+  }
+
+  dimension: ref_code_partner_priority {
+    group_label: "IDs"
+    type: string
+    sql: ${TABLE}."REF_CODE_PARTNER_PRIORITY" ;;
+  }
+
   dimension: account_industry {
     type: string
     sql: ${TABLE}."ACCOUNT_INDUSTRY" ;;
+  }
+
+  dimension: partner_ref_code {
+    group_label: "IDs"
+    type: string
+    sql: ${TABLE}."PARTNER_REF_CODE" ;;
   }
 
   dimension: account_initial_mrr {
@@ -74,6 +116,11 @@ view: salesforce_accounts {
   dimension: account_website {
     type: string
     sql: ${TABLE}."ACCOUNT_WEBSITE" ;;
+  }
+
+  dimension: account_type {
+    type: string
+    sql: ${TABLE}."ACCOUNT_TYPE" ;;
   }
 
   dimension: is_reseller {

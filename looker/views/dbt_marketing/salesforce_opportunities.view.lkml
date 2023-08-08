@@ -453,6 +453,14 @@ view: salesforce_opportunities {
     drill_fields: [drill_set*]
   }
 
+  measure: expected_mrr {
+    label: "Expected MRR"
+    type: sum
+    sql:${TABLE}."EXPECTED_MRR" ;;
+    value_format_name: usd
+  }
+
+
   set: drill_set {
     fields: [opportunity_name, opportunity_created_date, sales_qualified_date, opportunity_close_date, opportunity_owner_id, stage_name, opportunity_sdr_owner_id]
   }

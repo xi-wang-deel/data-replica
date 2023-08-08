@@ -29,6 +29,7 @@ view: salesforce_users_daily {
 
   dimension: name {
     type: string
+    label: "{% assign words = _view._name | split: '_' %} {% for word in words %}{{ word | capitalize }} {% endfor %} Name"
     sql: ${TABLE}."NAME" ;;
   }
 

@@ -39,9 +39,20 @@ view: salesforce_opportunity_line_items {
     sql: ${TABLE}."LINE_ITEM_QUANTITY" ;;
   }
 
+  measure: line_item_quantity_first_pay_cycle {
+    type: sum
+    sql: ${TABLE}."LINE_ITEM_QUANTITY_FIRST_PAY_CYCLE" ;;
+  }
+
   measure: line_item_unit_price {
     type: sum
     sql: ${TABLE}."LINE_ITEM_UNIT_PRICE" ;;
+    value_format_name: usd
+  }
+
+  measure: total_price_first_pay_cycle {
+    type: sum
+    sql: ${TABLE}."LINE_ITEM_QUANTITY_FIRST_PAY_CYCLE" * ${TABLE}."LINE_ITEM_QUANTITY" ;;
     value_format_name: usd
   }
 
