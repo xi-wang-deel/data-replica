@@ -67,7 +67,7 @@ view: fact_gp_activity {
   dimension: contractor_profile_id {
     type: number
     description: "Employee`s profile ID"
-    sql: ${TABLE}."ORGANIZATION_ID" ;;
+    sql: ${TABLE}."CONTRACTOR_PROFILE_ID" ;;
   }
 
   measure: count {
