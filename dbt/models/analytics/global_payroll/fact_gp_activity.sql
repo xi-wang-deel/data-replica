@@ -60,7 +60,7 @@ final as (
         date_til_today.date,
 
         -- Timestamps
-        gp_contracts.effective_date
+        gp_contracts.effective_date as start_effective_date
 
     from date_til_today
     join gp_contracts
