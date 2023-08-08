@@ -16,6 +16,10 @@ explore: fintech__margin_payin {
   description: "A table that summarizes our Pay-in movements and help capture both Fintech revenue and costs from these transactions"
 }
 
+explore: contractor_withdrawals_fintech_margin {
+  description: "This model calculates the Finance margin checks for contractors paid withdrawals "
+}
+
 # VALUE FORMATS
 named_value_format: currency_value_format {
   value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
