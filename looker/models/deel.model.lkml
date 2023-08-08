@@ -37,6 +37,11 @@ explore: contractor_activity {
     relationship: many_to_one
     sql_on: ${contractor.country} = ${contractor_country.alpha_2} ;;
   }
+  join: active_contractors_30d {
+    from: active_contractors_30d
+    relationship: many_to_one
+    sql_on: ${contractor_activity.day_date} = ${active_contractors_30d.window_end_date} ;;
+  }
 }
 
 explore: dim_date {
@@ -61,6 +66,12 @@ explore: client_activity {
     type: left_outer
     sql_on: ${client_activity.organization_id} = ${organization.id} ;;
     relationship: many_to_one
+  }
+
+  join: active_clients_30d {
+    from: active_clients_30d
+    relationship: many_to_one
+    sql_on: ${client_activity.day_date} = ${active_clients_30d.window_end_date} ;;
   }
 }
 
