@@ -38,12 +38,21 @@ models:
         - name: account_billing_country_name
           description: |
             {{ doc("stg_salesforce_deel_accounts__account_billing_country_name") }}
-        - name: partner_type
+        - name: account_type
           description: |
-            {{ doc("stg_salesforce_deel_accounts__partner_type") }}
+            {{ doc("stg_salesforce_deel_accounts__account_type") }}
         - name: partner_priority
           description: |
             {{ doc("stg_salesforce_deel_accounts__partner_priority") }}
+        - name: partner_type
+          description: |
+            {{ doc("stg_salesforce_deel_accounts__partner_type") }}
+        - name: partner_channel
+          description: |
+            {{ doc("stg_salesforce_deel_accounts__partner_channel") }}
+        - name: partner_ref_code
+          description: |
+            {{ doc("stg_salesforce_deel_accounts__partner_ref_code") }}
         - name: account_company_size
           description: |
             {{ doc("stg_salesforce_deel_accounts__account_company_size") }}

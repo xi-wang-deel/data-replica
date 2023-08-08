@@ -22,8 +22,11 @@ with final as (
         website as account_website,
         cs_customer_tier_c as account_csm_segment,
         billing_country as account_billing_country_name,
+        type as account_type,
+        partner_channel_c_c as partner_channel,
         partner_type_c_c as partner_type,
         partner_priority_c as partner_priority,
+        lower(partner_lead_source_c) as partner_ref_code,
         team_size_segment_c as account_company_size,
         case
             when team_size_segment_c in ('1-50', '51-200') then 'SMB'

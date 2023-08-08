@@ -39,6 +39,17 @@ Name of an account in Salesforce
 The company's website
 {% enddocs %}
 
+{% docs stg_salesforce_deel_accounts__account_type %}
+Categorization of account, eg:
+- Prospect
+- Customer
+- Partner
+{% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__partner_channel %}
+Channel associated with the partner account
+{% enddocs %}
+
 {% docs stg_salesforce_deel_accounts__account_billing_country_name %}
 The name of the account's billing country
 {% enddocs %}
@@ -54,7 +65,12 @@ The type of partner associated with the account:
 {% enddocs %}
 
 {% docs stg_salesforce_deel_accounts__partner_priority %}
-Prioity of partner associated with the account, 1-3 or null
+Priority of partner associated with the account, 1-3 or null
+{% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__partner_ref_code %}
+Reference code set up for a partner account. Meant to be unique for each account, but set up manually and some have 
+been reused a lot
 {% enddocs %}
 
 {% docs stg_salesforce_deel_accounts__account_company_size %}
@@ -261,6 +277,38 @@ The time when the user was created
 
 {% docs stg_salesforce_deel_users_daily__user_last_modified_at %}
 The time when the user was last modified (eg team / region changed)
+{% enddocs %}
+
+# stg_salesforce_deel__account_team_members
+
+{% docs stg_salesforce_deel__account_team_members__account_team_member_id %}
+User ID of the account team member
+{% enddocs %}
+
+{% docs stg_salesforce_deel_account_team_members__account_team_member_id %}
+User ID of the account team member
+{% enddocs %}
+
+{% docs stg_salesforce_deel_account_team_members__team_member_role %}
+Role of the user, on the account in question
+{% enddocs %}
+
+{% docs stg_salesforce_deel_account_team_members__account_team_member_created_at %}
+Time when the team member was created in Salesforce
+{% enddocs %}
+
+# stg_salesforce_deel__opportunity_team_members
+
+{% docs stg_salesforce_deel_opportunity_team_members__opportunity_team_member_id %}
+User ID of the opportunity team member
+{% enddocs %}
+
+{% docs stg_salesforce_deel__opportunity_team_members__team_member_role %}
+Role of the user, on the opportunity in question
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunity_team_members__opportunity_team_member_created_at %}
+Time when the team member was created in Salesforce
 {% enddocs %}
 
 # stg_salesforce_deel_opportunity_line_items

@@ -39,6 +39,7 @@ final as (
         role_c as role,
         seniority_level_c as seniority_level,
         products_c as products,
+        department,
 
         -- Booleans
         is_manager_c as is_manager,
