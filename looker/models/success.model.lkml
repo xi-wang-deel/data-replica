@@ -123,7 +123,7 @@ explore: vitally_projects_api {
     sql_on: ${vitally_projects_api.project_id} = ${vitally_tasks_api.project_id} ;;
   }
   join: csat_typeform {
-    view_label: "CSAT Typeform"
+    view_label: "CSAT Typeform (Global Payroll ONLY)"
     type: left_outer
     relationship: one_to_many
     sql_on: ${vitally_projects_api.project_org_country_key} = ${csat_typeform.org_country_key}
