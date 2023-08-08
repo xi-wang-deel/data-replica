@@ -40,7 +40,7 @@ explore: contractor_activity {
   join: active_contractors_30d {
     from: active_contractors_30d
     relationship: many_to_one
-    sql_on: ${contractor_activity.day_date} = ${active_contractors_30d.window_end_date} ;;
+    sql_on: ${contractor_activity.day_date} = ${active_contractors_30d.date} ;;
   }
 }
 
@@ -71,7 +71,7 @@ explore: client_activity {
   join: active_clients_30d {
     from: active_clients_30d
     relationship: many_to_one
-    sql_on: ${client_activity.day_date} = ${active_clients_30d.window_end_date} ;;
+    sql_on: ${client_activity.day_date} = ${active_clients_30d.date} ;;
   }
 }
 

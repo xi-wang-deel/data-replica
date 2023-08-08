@@ -6,6 +6,13 @@ view: active_contractors_30d {
     sql: ${TABLE}."RUNNING_30D_ACTIVE_CONTRACTORS" ;;
   }
 
+  dimension: date {
+    type: date
+    primary_key: yes
+    sql: ${TABLE}."WINDOW_END_DATE" ;;
+    description: "The last date, which rolling calculation takes to calculate the distinct count of clients for each date in the past 30 days."
+  }
+    
   dimension_group: window_end {
     type: time
     timeframes: [
