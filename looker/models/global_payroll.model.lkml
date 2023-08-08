@@ -40,6 +40,12 @@ explore: global_payroll_activity {
 
 explore: dim_gp_employments {
   label: "Global Payroll Base"
+  join: fact_gp_payroll_cycles {
+    type: left_outer
+    relationship: one_to_many
+    sql_on:${dim_gp_entities.payroll_legal_entity_id} = ${fact_gp_payroll_cycles.payroll_legal_entity_id} ;;
+  }
+
   join: dim_gp_entities {
     type: left_outer
     relationship: many_to_one
@@ -52,17 +58,17 @@ explore: dim_gp_employments {
     sql_on: ${dim_gp_entities.organization_id} = ${dim_organization.organization_id} ;;
   }
 
+  join: dim_profile {
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${dim_profile.profile_id} = ${dim_gp_employments.contractor_profile_id} ;;
+  }
+
   join: customer_success_manager {
     from: customer_success_manager
     type: left_outer
     relationship: many_to_one
     sql_on: ${dim_organization.csm_id} = ${customer_success_manager.user_id} ;;
-  }
-
-  join: fact_gp_payroll_cycles {
-    type: left_outer
-    relationship: one_to_many
-    sql_on:${dim_gp_entities.payroll_legal_entity_id} = ${fact_gp_payroll_cycles.payroll_legal_entity_id} ;;
   }
 }
 
@@ -84,5 +90,4 @@ explore: fact_gp_employments_activity {
     relationship: many_to_one
     sql_on: ${fact_gp_employments_activity.organization_id} = ${dim_organization.organization_id} ;;
   }
-
 }
