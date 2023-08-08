@@ -33,7 +33,8 @@ gp_contracts as (
         fc.organization_id,
         fc.name,
         o.onboarding_completed_at,
-        fc.created_at
+        fc.created_at,
+        fc.completed_at
     from
         {{ ref('fact_contracts') }} as fc
         left join onboarding_completed_at as o
