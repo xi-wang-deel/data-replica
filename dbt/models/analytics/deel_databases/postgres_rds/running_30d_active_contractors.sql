@@ -14,6 +14,9 @@ with daily_contractors as (
         fca.day,
         fca.contractor_id
     from {{ ref('fact_contractor_activity') }} as fca
+    where
+        true
+        and fca.count_total_invoices_paid_at > 0
 ),
 
 final as (
