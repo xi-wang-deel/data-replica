@@ -290,7 +290,7 @@ select
     cs.contractor_signature,
     cs.is_main_income,
     cs.country_specific_check_items_done,
-    cs.is_active_now,
+    cs.is_active_now, -- !!! outdated, should no longer be used, is_contract_currently_active_now contains the updated activity logic
     bec.has_work_visa,
     bec.has_mobility_management_fee_subscription,
     cs.national_register_number,
@@ -359,7 +359,11 @@ select
     coalesce(w9rc.has_w9_tax_form_uploaded, false) as has_w9_tax_form_uploaded,
     coalesce(hbf.has_benefits, false) as has_benefits,
     coalesce(wmu.was_in_mass_upload, false) as was_in_mass_upload,
-    coalesce(hbc.has_background_check, false) as has_background_check
+    coalesce(hbc.has_background_check, false) as has_background_check,
+    -- Activity info for contracts
+    cad.activated_at,
+    cad.deactivated_at,
+    cad.is_active_now as is_contract_currently_active_now
 from
     contracts_with_last_info as cs
     left join {{ ref('base_team') }} as bt
@@ -442,3 +446,5 @@ from
         on cs.contract_id = wmu.contract_id
     left join has_background_check as hbc
         on cs.contract_oid = hbc.contract_oid
+    left join {{ ref('int_all_contracts_activation_dates') }} as cad
+        on cs.contract_oid = cad.contract_oid
