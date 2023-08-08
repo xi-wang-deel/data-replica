@@ -103,7 +103,7 @@ models:
 
       - name: completion_date
         description:
-          End date of employee's contract
+          End date of GP employee's contract
 
 
   - name: fact_gp_payroll_cycles
