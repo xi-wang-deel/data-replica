@@ -12,29 +12,34 @@ include: "../views/dbt_sales/*.view.lkml"
 #---EXPLORES---#
 ################
 
-## to deprecate
-explore: global_payroll_activity {
-  label: "Global Payroll Activity (deprecated)"
-  from: fact_gp_activity
+## TO-DO: understand if need to deprecated the below explore
+explore: fact_gp_activity {
+  label: "Global Payroll Activity"
   join: contracts {
     from: fact_contracts
     type: left_outer
     relationship: many_to_one
-    sql_on: ${global_payroll_activity.contract_id} = ${contracts.contract_id} ;;
+    sql_on: ${fact_gp_activity.contract_id} = ${contracts.contract_id} ;;
+  }
+
+  join: dim_profile {
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${dim_profile.profile_id} = ${fact_gp_activity.contractor_profile_id} ;;
   }
 
   join: organizations {
     from: dim_organization
     type: left_outer
     relationship: many_to_one
-    sql_on: ${global_payroll_activity.organization_id} = ${organizations.id} ;;
+    sql_on: ${fact_gp_activity.organization_id} = ${organizations.id} ;;
   }
 
   join: entities {
     from: dim_legal_entity
     type: left_outer
     relationship: many_to_one
-    sql_on: ${global_payroll_activity.global_payroll_entity_id} = ${entities.legal_entity_id} ;;
+    sql_on: ${fact_gp_activity.global_payroll_entity_id} = ${entities.legal_entity_id} ;;
   }
 }
 
@@ -73,7 +78,7 @@ explore: dim_gp_employments {
 }
 
 explore: fact_gp_employments_activity {
-  label: "Global Payroll Activity"
+  label: "Global Payroll Employments Activity"
   join: dim_gp_employments {
     type: left_outer
     relationship: many_to_one
