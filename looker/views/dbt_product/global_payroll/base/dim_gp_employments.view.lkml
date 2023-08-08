@@ -52,6 +52,12 @@ view: dim_gp_employments {
     sql: ${TABLE}."CLIENT_TEAM_ID" ;;
   }
 
+  dimension: contractor_profile_id {
+    type: string
+    description: "Employee`s profile ID"
+    sql: ${TABLE}."CONTRACTOR_PROFILE_ID" ;;
+  }
+
   dimension: contract_oid {
     type: string
     sql: ${TABLE}."CONTRACT_OID" ;;
@@ -187,6 +193,21 @@ view: dim_gp_employments {
     sql: ${TABLE}."STARTER_CYCLE_START_DATE" ;;
   }
 
+  dimension_group: completion_date {
+    type: time
+    description: "End date of GP employee's contract"
+    timeframes: [
+      raw,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    convert_tz: no
+    datatype: date
+    sql: ${TABLE}."COMPLETION_DATE" ;;
+  }
 
   measure: count {
     type: count
