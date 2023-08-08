@@ -4670,6 +4670,18 @@ view: tickets{
     #link: {label: "p90"  url: "{{ minutes_to_solve_p90._link }}&f[tickets.minutes_to_solve_p90]>p90&sorts=tickets.minutes_to_solve+desc"}
   }
 
+  measure: days_to_solve_p90 {
+    type: percentile
+    percentile: 90
+    label: "Days to Solve p90"
+    group_label: "Time to Solve"
+    value_format: "[>=1]d\"days\" h\"h\" m\"m\" s\"s\";h\"h\" m\"m\" s\"s\"; 0s"
+    sql: ${minutes_to_solve}/60/24;;
+    filters: [is_solved: "Yes"]
+    drill_fields: [response_detail3*]
+    #link: {label: "p90"  url: "{{ minutes_to_solve_p90._link }}&f[tickets.minutes_to_solve_p90]>p90&sorts=tickets.minutes_to_solve+desc"}
+  }
+
   measure: minutes_to_solve_p95 {
     type: percentile
     percentile: 95
@@ -5123,8 +5135,19 @@ view: tickets{
     type: percentile
     percentile: 90
     label: "p90"
+    #value_format: "[>=1]d\"days\" h\"h\" m\"m\" s\"s\";h\"h\" m\"m\" s\"s\""
     group_label: "Time to FTR [minutes]"
     sql: ${minutes_to_first_response};;
+    drill_fields: [ticket_detail*]
+  }
+
+  measure: days_to_first_response_p90 {
+    type: percentile
+    percentile: 90
+    label: "p90"
+    value_format: "[>=1]d\"days\" h\"h\" m\"m\" s\"s\";h\"h\" m\"m\" s\"s\"; 0s"
+    group_label: "Time to FTR [days]"
+    sql: ${minutes_to_first_response}/60/24;;
     drill_fields: [ticket_detail*]
   }
 
