@@ -60,6 +60,7 @@ select
     opportunity_line_items.gp_quantity,
     opportunity_line_items.shd_quantity,
     opportunity_line_items.dhr_quantity,
+    opportunities.expected_mrr,
     opportunity_revenue.opportunity_revenue_usd,
 
     -- Dates

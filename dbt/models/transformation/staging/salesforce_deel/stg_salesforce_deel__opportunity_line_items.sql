@@ -9,14 +9,22 @@
 
 with final as (
     select
+        -- IDs
         opportunity_id,
         id as line_item_id,
+
+        -- Strings
         product_code,
         name as line_item_name,
+        location_c as line_item_country_name,
+
+        -- Numerics
         quantity as line_item_quantity,
+        quantity_first_pay_cycle_c as line_item_quantity_first_pay_cycle,
         unit_price as line_item_unit_price,
         list_price as line_item_list_price,
-        location_c as line_item_country_name,
+
+        -- Timestamps
         created_date as line_item_created_at,
         last_modified_date as line_item_last_modified_at
 
@@ -24,6 +32,7 @@ with final as (
         {{ source('salesforce', 'opportunity_line_item') }}
 
     where not is_deleted
+        and not _fivetran_deleted
 )
 
 select * from final

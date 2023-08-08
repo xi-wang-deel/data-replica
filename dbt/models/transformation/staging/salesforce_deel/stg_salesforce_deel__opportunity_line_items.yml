@@ -33,6 +33,11 @@ models:
           description: | 
             {{ doc("stg_salesforce_deel_opportunity_line_items__line_item_quantity") }}
 
+        - name: line_item_quantity_first_pay_cycle
+          description: | 
+            {{ doc("stg_salesforce_deel_opportunity_line_items__line_item_quantity_first_pay_cycle") }}
+
+
         - name: line_item_unit_price
           description: | 
             {{ doc("stg_salesforce_deel_opportunity_line_items__line_item_unit_price") }}

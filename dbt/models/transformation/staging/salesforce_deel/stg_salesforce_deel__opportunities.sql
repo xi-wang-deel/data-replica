@@ -33,6 +33,7 @@ with final as (
         -- Numeric
         expected_contractors_c as num_expected_ic,
         expected_ftes_c as num_expected_eor,
+        amount as expected_mrr,
 
         -- Timestamps
         created_date as opportunity_created_at,

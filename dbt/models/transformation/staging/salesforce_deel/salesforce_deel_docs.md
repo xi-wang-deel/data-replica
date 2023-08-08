@@ -77,6 +77,110 @@ True if the account represents a re-seller
 Time when the account was created
 {% enddocs %}
 
+# stg_salesforce_deel_opportunities
+
+{% docs stg_salesforce_deel_opportunities__opportunity_id %}
+Identifier for an opportunity in Salesforce
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__opportunity_owner_id %}
+The owner of the opportunity
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__account_id %}
+The Salesforce account associated with the opportunity
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__main_contact_id %}
+The main contact associated with the opportunity
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__sdr_owner_email %}
+The email address of the SDR responsible for the opportunity
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__opportunity_name %}
+The name of the opportunity
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__opportunity_type %}
+One of:
+- New Business
+- Existing Business
+- Expansion CSM
+- Partner Referral
+- Partnership Opportunity
+- Alliance Opportunity
+- Latam Partnership
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__stage_name %}
+The current stage of the opp, typically one of:
+- Closed Lost
+- Closed Won
+- Evaluation
+- Sales Qualified
+- Pre-Qualification
+- Interest
+- Proposal \ Negotiation
+- Mutual Agreement
+- Onboarding
+- Unqualified
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__is_won %}
+True if stage_name is 'Closed Won'
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__num_expected_ic %}
+The number of ICs expected for the opportunity
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__num_expected_eor %}
+The number of EORs expected for the opportunity
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__expected_mrr %}
+The sum of total line item price for all product codes, i.e. the forecasted revenue for the opportunity. "amount" in 
+Salesforce
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__lost_reason %}
+The reason the opportunity was lost
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__lost_sub_reason %}
+More detailed reason of why the opportunity was lost
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__opportunity_lead_source %}
+The main lead source for the opportunity, based on unknown logic inside Salesforce 
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__forecasting_category %}
+"Potential to Close" in Salesforce, possible values (if included):
+- Pipeline
+- Best Case
+- Commit
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__opportunity_created_at %}
+The time of when the opportunity was created
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__first_demo_date %}
+The date of the first demo being held for the opportunity
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__sales_qualified_date %}
+The date of when the opportunity was converted into a Sales Qualified Stage
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__opportunity_close_date %}
+The date of when the opportunity was closed (with any outcome)
+{% enddocs %}
+
+
 # stg_salesforce_deel__users_daily
 
 {% docs stg_salesforce_deel_users_daily__user_id %}
@@ -157,4 +261,52 @@ The time when the user was created
 
 {% docs stg_salesforce_deel_users_daily__user_last_modified_at %}
 The time when the user was last modified (eg team / region changed)
+{% enddocs %}
+
+# stg_salesforce_deel_opportunity_line_items
+
+{% docs stg_salesforce_deel_opportunity_line_items__opportunity_id %}
+Identifier for an opportunity in Salesforce
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunity_line_items__line_item_id %}
+Identifier for a line item (i.e. a product) under an opportunity in Salesforce
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunity_line_items__product_code %}
+The type of product the line item is for, eg "EOR", "IC"
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunity_line_items__line_item_name %}
+The name of the line item
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunity_line_items__line_item_quantity %}
+The number of forecasted items needed for this opportunity. Note: this is set by sales when the opportunity is created, 
+and we currently have no way of confirming how many items were actually used 
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunity_line_items__line_item_quantity_first_pay_cycle %}
+The number of forecasted items needed for this opportunity during the first pay cycle only. Note: This is not always 
+fulfilled
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunity_line_items__line_item_unit_price %}
+The price per unit paid by the customer in question, after discounts
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunity_line_items__line_item_list_price %}
+The list price per unit before discounts, may change for individual customers 
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunity_line_items__line_item_country_name %}
+The country that the line item applies to
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunity_line_items__line_item_created_at %}
+The time when the line item was created
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunity_line_items__line_item_last_modified_at %}
+The last time the line item was modified
 {% enddocs %}

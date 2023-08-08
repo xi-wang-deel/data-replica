@@ -64,6 +64,10 @@ models:
           description: | 
             {{ doc("stg_salesforce_deel_opportunities__num_expected_eor") }} 
 
+        - name: expected_mrr
+          description: | 
+            {{ doc("stg_salesforce_deel_opportunities__expected_mrr") }} 
+
         - name: opportunity_created_at
           description: | 
             {{ doc("stg_salesforce_deel_opportunities__opportunity_created_at") }} 

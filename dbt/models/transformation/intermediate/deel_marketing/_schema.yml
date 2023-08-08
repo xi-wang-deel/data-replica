@@ -112,11 +112,15 @@ models:
 
         - name: num_expected_ic
           description: | 
-            Total number of expected ICs for the opportunity
+            {{ doc("stg_salesforce_deel_opportunities__num_expected_ic") }} 
 
         - name: num_expected_eor
           description: | 
-            Total number of expected EORs for the opportunity 
+            {{ doc("stg_salesforce_deel_opportunities__num_expected_eor") }} 
+
+        - name: expected_mrr
+          description: | 
+            {{ doc("stg_salesforce_deel_opportunities__expected_mrr") }} 
 
         - name: lead_created_at
           description: | 
