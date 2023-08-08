@@ -840,6 +840,20 @@ with base_stream_union as (
         true as is_arr,
         '2023-06-01' as valid_from,
         '2999-12-31' as valid_to
+
+    union all
+
+    select
+        62 as revenue_stream_id,
+        'foreign_currency_contract_fee' as revenue_stream,
+        'US payroll' as revenue_category,
+        'US payroll' as bod_revenue_category,
+        'Company' as revenue_type,
+        1 as active,
+        true as is_mrr,
+        true as is_arr,
+        '2023-06-01' as valid_from,
+        '2999-12-31' as valid_to
 )
 
 select

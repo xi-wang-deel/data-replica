@@ -1037,6 +1037,36 @@ with revenue_union as (
     {% endif %}
 
     union all
+
+    select
+        report_id,
+        transaction_id,
+        invoice_id,
+        invoice_oid,
+        contract_id,
+        62 as revenue_stream_id,
+        null as payment_method,
+        profile_id,
+        team_id,
+        organization_id,
+        false as is_card_transaction,
+        issued_at::date as revenue_date,
+        paid_at::date as sales_revenue_date,
+        invoice_item_type as type,
+        invoice_currency as currency,
+        foreign_currency_contract_fee_usd as amount_usd,
+        foreign_currency_contract_fee as amount_in_local_currency,
+        c_fx_rate as fx_rate,
+        status,
+        'Regular revenue' as modification_category
+    from {{ ref('rev_us_payroll') }}
+    where
+        foreign_currency_contract_fee > 0 -- dynamic calculation only from 1st of Jan'23 - Finance decision
+    {% if is_incremental() %}
+        and revenue_date >= '{{ processing_date }}'
+    {% endif %}
+
+    union all
     select
         null as report_id,
         transaction_id,
