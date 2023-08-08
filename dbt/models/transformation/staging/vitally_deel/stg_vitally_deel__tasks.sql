@@ -12,15 +12,16 @@ with final as (
     select
         -- IDs
         task_id,
+        trim(replace(get_path(projects, '[0]:id'), '"')) as project_id, -- pull out project name from variant - projects
         account_id,
-        category_id,
-        assigned_to as assignee_id,
-        completed_by as completed_by_id,
-        'https://deel.vitally.io/work/team/tasks/' || task_id as vitally_link,
+        category_id as task_category_id,
+        assigned_to as task_assignee_id,
+        completed_by as task_completed_by_id,
+        'https://deel.vitally.io/work/team/tasks/' || task_id as task_vitally_link,
 
         -- Strings
-        trim(regexp_replace(name, '[^[:ascii:]]')) as title, -- remove emojis
-        description,
+        trim(regexp_replace(name, '[^[:ascii:]]')) as task_name, -- remove emojis
+        description as task_description,
         trim(replace(get_path(projects, '[0]:name'), '"')) as project_name, -- pull out project name from variant - projects
 
         -- Numerics
@@ -28,21 +29,22 @@ with final as (
         -- Booleans
 
         -- Dates
-        due_date,
-        completed_at::date as completed_date,
+        due_date as task_due_date,
+        completed_at::date as task_completed_date,
 
         -- Timestamps
-        completed_at,
-        created_at,
-        updated_at,
-        archived_at,
+        completed_at as task_completed_at,
+        created_at as task_created_at,
+        updated_at as task_updated_at,
+        archived_at as task_archived_at,
         dbt_updated_at,
 
         -- JSON
-        trim(trim(replace(trim(regexp_replace(tags, '[^[:ascii:]]')), '","', ', '), '"[]')) as tags, -- remove emojis and quotations to create a list of strings by comma
+        trim(trim(replace(trim(regexp_replace(tags, '[^[:ascii:]]')), '","', ', '), '"[]')) as task_tags, -- remove emojis and quotations to create a list of strings by comma
         traits,
         projects
     from {{ ref('vitally_api_tasks_active_or_archived') }}
+    where task_archived_at is null
 )
 
 select *

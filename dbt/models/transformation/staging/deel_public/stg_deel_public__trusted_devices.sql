@@ -1,3 +1,5 @@
+-- stg_deel_public__trusted_devices.sql
+
 {{
     config(
     materialized = 'view',
@@ -6,28 +8,34 @@
     )
 }}
 
-select
+with final as (
+    select
 
-    -- IDs
-    id as trusted_device_id,
-    user_id,
+        -- IDs
+        id as trusted_device_id,
+        user_id,
 
-    -- Strings
-    country,
-    city,
-    ip,
-    latitude,
-    type,
-    browser,
-    fingerprint,
-    device,
-    user_agent,
-    longitude,
+        -- Strings
+        country,
+        city,
+        ip,
+        latitude,
+        type,
+        browser,
+        fingerprint,
+        device,
+        user_agent,
+        longitude,
 
-    -- Timestamps
-    created_at,
-    updated_at,
-    logged_out_at,
-    trusted_at
+        -- Timestamps
+        created_at,
+        updated_at,
+        logged_out_at,
+        trusted_at
 
-from {{ active_snapshot('deel_public__trusted_devices_snapshot') }}
+    from {{ source('deel_public', 'trusted_devices') }}
+    where _fivetran_deleted = false
+)
+
+select *
+from final

@@ -19,7 +19,7 @@ termination_reasons as (
 
 contracts as (
     select *
-    from {{ ref('stg_public__contract') }}
+    from {{ ref('stg_deel_public__contract') }}
 ),
 
 teams as (

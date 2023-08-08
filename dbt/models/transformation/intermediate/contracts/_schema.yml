@@ -71,7 +71,9 @@ models:
     description: |
       DEV Owner: Herman Havrysh (Contracts Team)
 
-      Data Owner: Niccolo Massei
+      Data Owner: Isin Pesch, Contractor Data Team
+      
+      Slack Channel ID: C05BA8N8F70
 
       This model is for storing incremental contract action events.
 
@@ -203,6 +205,8 @@ models:
   - name: int_work_statements
     description: |
       Data Owner: Isin Pesch, Contractor Data Team
+
+      Slack Channel ID: C05BA8N8F70
 
       DEV Owner: Herman Havrysh, Contractor Team
 
@@ -447,3 +451,165 @@ models:
       - name: updatedat
         description: |
           {{ doc("deel_public__work_statements__updatedat") }}
+
+
+  - name: int_variable_compensation_activity
+    description: |
+      Data Owner: Isin Pesch, Contractor Data Team
+      
+      Slack Channel ID: C05BA8N8F70      
+
+      DEV Owner: Georgiana Calancea, Framework Team
+
+      Staging model showing variable compensations that are associated with contracts
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_variable_compensation_activity__unique_key") }}
+        test:
+          - unique
+          - not_null
+
+      - name: date
+        description: |
+          {{ doc("int_variable_compensation_activity__date") }}
+
+      - name: contract_id
+        description: |
+
+      - name: variable_compensation_id
+        description: |
+          {{ doc("deel_public_contract_variable_compensations__variable_compensation_id") }}
+
+      - name: title
+        description: |
+          {{ doc("deel_public_contract_variable_compensations__title") }}
+
+      - name: type
+        description: |
+          {{ doc("deel_public_contract_variable_compensations__type") }}
+
+      - name: frequency
+        description: |
+          {{ doc("deel_public_contract_variable_compensations__frequency") }}
+
+      - name: attachment_key
+        description: |
+          {{ doc("deel_public_contract_variable_compensations__attachment_key") }}
+
+      - name: compensation_amount
+        description: |
+          {{ doc("deel_public_contract_variable_compensations__compensation_amount") }}
+
+      - name: effective_date
+        description: |
+          {{ doc("deel_public_contract_variable_compensations__effective_date") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_public_contract_variable_compensations__created_at") }}
+
+      - name: activated_at
+        description: |
+          {{ doc("int_variable_compensation_activity__activated_at") }}
+
+      - name: deactivated_at
+        description: |
+          {{ doc("int_variable_compensation_activity__deactivated_at") }}
+
+
+  - name: int_hris_termination_step_duration
+    description: |
+      Data Owner: Isin Pesch, Contractor Data Team
+      
+      Slack Channel ID: C05BA8N8F70      
+
+      DEV Owner: 
+
+      Staging model showing minutes in step for HRIS terminations
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_hris_termination_step_duration_unique_key") }}
+        test:
+          - unique
+          - not_null
+
+      - name: termination_details_id
+        description: |
+          {{ doc("int_hris_termination_step_duration_termination_details_id") }}
+
+      - name: action
+        description: |
+          {{ doc("int_hris_termination_step_duration_action") }}
+
+      - name: is_current_step
+        description: |
+          {{ doc("int_hris_termination_step_duration_is_current_step") }}
+
+      - name: is_final_step
+        description: |
+          {{ doc("int_hris_termination_step_duration_is_final_step") }}
+
+      - name: created_at
+        description: |
+          {{ doc("int_hris_termination_step_duration_created_at") }}
+
+      - name: minutes_in_step
+        description: |
+          {{ doc("int_hris_termination_step_duration_minutes_in_step") }}
+
+  - name: int_all_contracts_activation_dates
+    description: |
+      Data Owner: Isin Pesch, Contractor Data Team
+
+      Slack Channel ID: C05BA8N8F70
+
+      DEV Owner: Herman Havrysh, Contractor Team
+
+      Intermediate model to calculate the activation and deactivation dates of all contract types.
+      
+      Activity rules for contract types (agreed with product teams):
+      (More info -> https://docs.google.com/document/d/1HkM1Vo3c27ekheivobUVoaseitcItxmccpxnCXoTzN4/edit?pli=1)
+      
+      1. IC Contracts ( Fixed term contract, Pay as you go, Milestone, Shield)
+        Activity start criteria: Signed by both the client and the contractor
+        Activity end criteria: The contract has a completed date
+      
+      2. EOR Contracts
+        Activity start criteria: Contract is both signed by the client and the employee.
+        Activity end criteria: Contract is terminated or ended
+      
+      3. Direct Employee Contracts
+        a. Global Payroll
+          Activity start criteria: start date of employee’s first payroll cycle at deel
+          Activity end criteria: last day of the month of employee's last generated payroll cycle at deel, including one-off payments.
+        b. HRIS
+          Activity start criteria: Contract is onboarded to the deel HR platform.
+          Activity end criteria: Contract is ended or terminated   
+
+    columns:
+      - name: contract_oid
+        description: |
+          {{ doc("int_all_contracts_activation_dates__contract_oid") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: contract_type
+        description: |
+          {{ doc("int_all_contracts_activation_dates__contract_type") }}
+
+      - name: activated_at
+        description: |
+          {{ doc("int_all_contracts_activation_dates__activated_at") }}
+
+      - name: deactivated_at
+        description: |
+          {{ doc("int_all_contracts_activation_dates__deactivated_at") }}
+
+      - name: is_active_now
+        description: |
+          {{ doc("int_all_contracts_activation_dates__is_active_now") }}

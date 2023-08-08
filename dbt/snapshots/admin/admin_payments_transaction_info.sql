@@ -9,6 +9,7 @@
   )
 }}
 
+
 select
     payments_transaction_id,
     payment_type,

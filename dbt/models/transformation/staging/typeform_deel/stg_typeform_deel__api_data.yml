@@ -44,13 +44,21 @@ models:
       - name: endpoint
         description: |
           {{ doc("stg_typeform_deel_api_data__endpoint") }}    
+          
+      - name: country_answer
+        description: |
+          {{ doc("stg_typeform_deel_api_data__country_answer") }}    
+
+      - name: country_name
+        description: |
+          {{ doc("stg_typeform_deel_api_data__country_name") }}    
 
       - name: answer_type
         description: |
           {{ doc("stg_typeform_deel_api_data__answer_type") }}
         tests:
           - accepted_values:
-              values: ['opinion_scale', 'long_text', 'email', 'yes_no']
+              values: ['opinion_scale', 'long_text', 'dropdown', 'email', 'yes_no']
               config:
                 severity: warn
 
@@ -59,7 +67,7 @@ models:
           {{ doc("stg_typeform_deel_api_data__survey_type") }}
         tests:
           - accepted_values:
-              values: ['CSM CSAT', 'OBM CSAT', 'Scale CSAT']
+              values: ['CSM CSAT', 'OBM CSAT', 'Scale CSAT', 'OBM CSAT 4th Phase - GP', 'OBM CSAT 6th Phase - GP']
               config:
                 severity: warn
 

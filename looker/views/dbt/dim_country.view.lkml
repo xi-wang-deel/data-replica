@@ -95,4 +95,8 @@ view: dim_country {
     sql: ${TABLE}."REGION_TIER" ;;
   }
 
+  measure: count {
+    type: count
+  }
+
 }

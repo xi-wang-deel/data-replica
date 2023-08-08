@@ -20,6 +20,7 @@ with final as (
 
         -- Strings
         status,
+        initiated_by as one_off_payment_initiated_by,
 
         -- Numerics
 

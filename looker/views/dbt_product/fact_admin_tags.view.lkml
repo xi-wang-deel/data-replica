@@ -24,6 +24,18 @@ view: fact_admin_tags {
     sql: ${TABLE}."ORGANIZATION_ID" ;;
   }
 
+  dimension: admin_org_link {
+    type: string
+    sql: ${TABLE}."ORGANIZATION_ID"  ;;
+    html: <a href="https://admin.deel.network/organizations/{{ value }}" target="_blank"><img src="http://www.google.com/s2/favicons?domain=www.deel.com" height=16 width=16> {{ value }}</a> ;;
+    label: "Admin Org Link"
+  }
+
+  dimension: organization_name {
+    type: string
+    sql: ${TABLE}."ORGANIZATION_NAME" ;;
+  }
+
   dimension: profile_id {
     type: number
     sql: ${TABLE}."PROFILE_ID" ;;

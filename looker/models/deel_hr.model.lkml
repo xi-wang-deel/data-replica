@@ -7,6 +7,7 @@ include: "../views/dbt_postgres_rds/*.view.lkml"
 include: "../views/dbt_deel_hr/*.view.lkml"
 include: "../views/dbt_success/*.view.lkml"
 include: "../views/dbt_success/*/*.view.lkml"
+include: "../views/dbt_contracts/*.view.lkml"
 
 ################
 #---EXPLORES---#
@@ -84,5 +85,47 @@ explore: deel_hr_workflows {
     type: left_outer
     relationship: one_to_many
     sql_on: ${deel_hr_workflow_executions.hris_workflow_id} = ${deel_hr_workflows.hris_workflow_id} ;;
+  }
+}
+
+explore: hris_termination_steps {
+  from: fact_hris_termination_steps
+  join: hris_termination_details {
+    from: fact_hris_termination_details
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${hris_termination_details.termination_id} = ${hris_termination_steps.termination_details_id};;
+  }
+}
+
+explore: hris_termination_details {
+  from: fact_hris_termination_details
+  join: fact_contracts {
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${fact_contracts.contract_id} = ${hris_termination_details.contract_id} ;;
+  }
+
+  join: organization {
+    from: dim_organization
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${fact_contracts.organization_id} = ${organization.organization_id} ;;
+  }
+
+  join: dim_legal_entity {
+    view_label: "Legal Entity"
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${fact_contracts.client_legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
+  }
+}
+
+explore: deel_hr_activation {}
+
+explore: deel_hr_mass_edit_usage {
+  view_label: "Bulk Edit Usage"
+  join: dim_organization {
+    view_label: "Organization"
   }
 }

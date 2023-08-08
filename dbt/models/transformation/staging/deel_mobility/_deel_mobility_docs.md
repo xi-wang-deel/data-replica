@@ -115,7 +115,6 @@ Timestamp when profile was updated
 
 
 
-
 {% docs deel_mobility_visa_applicants__id %}
 Visa applicant id
 {% enddocs %}
@@ -163,7 +162,6 @@ Timestamp when visa applicant was created
 {% docs deel_mobility_visa_applicants__updated_at %}
 Timestamp when visa applicant was updated
 {% enddocs %}
-
 
 
 
@@ -485,4 +483,165 @@ Timestamp when notification event was created
 
 {% docs deel_mobility_notification_log__updated_at %}
 Timestamp when notification event was updated
+{% enddocs %}
+
+
+
+
+{% docs deel_mobility_quote__quote_id %}
+Quote identifier
+{% enddocs %}
+
+{% docs deel_mobility_quote__invoice_id %}
+Generated invoice ID for the quote
+{% enddocs %}
+
+{% docs deel_mobility_quote__contract_id %}
+contract id , a foreign key for the contracts model
+{% enddocs %}
+
+{% docs deel_mobility_quote__process_id %}
+process identifier
+{% enddocs %}
+
+{% docs deel_mobility_quote__process_type %}
+Process type identifier
+{% enddocs %}
+
+{% docs deel_mobility_quote__status %}
+Quote status, see ServiceQuoteStatus enum for values
+{% enddocs %}
+
+{% docs deel_mobility_quote__description %}
+Description or additional information about the quote
+{% enddocs %}
+
+{% docs deel_mobility_quote__note %}
+Note for the rejection or removal of the quote
+{% enddocs %}
+
+{% docs deel_mobility_quote__monthly_fee %}
+The subscription amount for the monthly management fee
+{% enddocs %}
+
+{% docs deel_mobility_quote__quote_accepted_at %}
+Timestamp when the quote was accepted
+{% enddocs %}
+
+{% docs deel_mobility_quote__created_at %}
+Timestamp when record was created
+{% enddocs %}
+
+{% docs deel_mobility_quote__updated_at %}
+Timestamp when record was last updated
+{% enddocs %}
+
+{% docs deel_mobility_quote__quote_processed_at %}
+Timestamp when the invoice was processed or paid
+{% enddocs %}
+
+
+
+
+{% docs deel_mobility_quote_item__quote_item_id %}
+Quote Item identifier
+{% enddocs %}
+
+{% docs deel_mobility_quote_item__quote_item_type_id %}
+Quote Item type identifier, a foreign key for the Quote Item type model
+{% enddocs %}
+
+{% docs deel_mobility_quote_item__quote_id %}
+Quote Id, a foreign key for the Quote model
+{% enddocs %}
+
+{% docs deel_mobility_quote_item__fee %}
+Unit cost of the quote item
+{% enddocs %}
+
+{% docs deel_mobility_quote_item__created_at %}
+Timestamp when record was created
+{% enddocs %}
+
+{% docs deel_mobility_quote_item__updated_at %}
+Timestamp when record was last updated
+{% enddocs %}
+
+
+
+
+{% docs deel_mobility_quote_item_type__quote_item_type_id %}
+Quote Item Type identifier
+{% enddocs %}
+
+{% docs deel_mobility_quote_item_type__name %}
+Quote Item Type name
+{% enddocs %}
+
+{% docs deel_mobility_quote_item_type__description %}
+Quote Item Type description
+{% enddocs %}
+
+{% docs deel_mobility_quote_item_type__report_type %}
+Quote Item type report type
+{% enddocs %}
+
+{% docs deel_mobility_quote_item_type__created_at %}
+Timestamp when record was created
+{% enddocs %}
+
+{% docs deel_mobility_quote_item_type__updated_at %}
+Timestamp when record was last updated
+{% enddocs %}
+
+
+
+
+{% docs deel_mobility_quote_category__quote_category_id %}
+Quote Category identifier
+{% enddocs %}
+
+{% docs deel_mobility_quote_category__quote_category_parent_id %}
+Quote Category parent identifier (optional)
+{% enddocs %}
+
+{% docs deel_mobility_quote_category__name %}
+Quote Category name
+{% enddocs %}
+
+{% docs deel_mobility_quote_category__tag %}
+Quote Category tag.
+{% enddocs %}
+
+{% docs deel_mobility_quote_category__created_at %}
+Timestamp when record was created
+{% enddocs %}
+
+{% docs deel_mobility_quote_category__updated_at %}
+Timestamp when record was last updated
+{% enddocs %}
+
+
+
+
+{% docs deel_mobility_quote_item_type_category__quote_item_type_id %}
+Quote Item Type identifier, a forigen key for the quote item type model.
+{% enddocs %}
+
+{% docs deel_mobility_quote_item_type_category__quote_category_id %}
+Quote Category identifier, a forigen key for the quote category model.
+{% enddocs %}
+
+{% docs deel_mobility_quote_item_type_category__service_quote_type %}
+{% enddocs %}
+
+{% docs deel_mobility_quote_item_type_category__category %}
+{% enddocs %}
+
+{% docs deel_mobility_quote_item_type_category__created_at %}
+Timestamp when record was created
+{% enddocs %}
+
+{% docs deel_mobility_quote_item_type_category__updated_at %}
+Timestamp when record was last updated
 {% enddocs %}

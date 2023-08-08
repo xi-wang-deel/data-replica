@@ -19,7 +19,7 @@ with requirement_spine as (
         is_required_for_payroll,
         is_required_in_30_days,
         description
-    from {{ ref('base_contract_requirements') }}
+    from {{ ref('stg_deel_public__contract_requirements') }}
     where
         type in ('individual', 'company')
         and is_obsolete = false
@@ -83,7 +83,7 @@ profiles_with_contracts as (
         c.created_at
     from
         profiles as p
-        left join {{ ref('stg_public__contract') }} as c
+        left join {{ ref('stg_deel_public__contract') }} as c
             on c.contractor_profile_id = p.profile_id
     where
         c.contract_type_group != 'eor'

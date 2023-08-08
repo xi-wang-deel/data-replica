@@ -1,3 +1,5 @@
+-- stg_data_dog__external_api_logs.sql
+
 {{
   config(
     materialized = 'view',
@@ -17,7 +19,7 @@ with parsed_prod_logs as (
         data['request']['reqHeaders']['x-client-id']::string as oauth_client_id,
         data['request']['body']['data']['amount']::float as resource_amount,
         data['response']['body']['data']['id']::string as resource_id,
-        data['response']['status'] as status_code,
+        data['response']['status']::number as status_code,
         ts as response_at
     from {{ source('data_dog','external_apis_logs') }}
     where data:stage::string = 'prod'

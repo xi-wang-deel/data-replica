@@ -1,0 +1,19 @@
+version: 2
+
+models:
+  - name: stg_deel_public__payment_methods
+    description: |
+      Data Owner: Connectivity & Fintech
+      
+      Slack Channel ID: C05BE04PLTF
+
+      DEV Owner:
+
+      Staging file for the deel_public.paymentmethods source.
+
+    columns:
+      - name: method_id
+        description: ''
+        tests:
+          - unique
+          - not_null

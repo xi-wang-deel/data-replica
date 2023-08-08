@@ -37,9 +37,7 @@ class DeelCommunitiesOperator(BaseOperator):
         self.client_id = aws_secret("DEEL_COMMUNITIES_CLIENT_ID")
         self.from_date = from_date
         self.to_date = to_date
-        self.existing_columns = get_table_column_names(
-            self.db, self.schema, self.table_name
-        )
+        self.existing_columns = []
         self.missing_columns = []
         self.csv_path = "/tmp/DEEL_COMMUNITIES_BULK_DATA_DELTA.csv"
         logging.info(kwargs)
@@ -109,6 +107,9 @@ class DeelCommunitiesOperator(BaseOperator):
         return prep_copy_file(s3, csv_files, "deel_communities", do_truncate=False)
 
     def check_columns(self, csv_headers):
+        self.existing_columns = get_table_column_names(
+            self.db, self.schema, self.table_name
+        )
         self.missing_columns = [
             col for col in csv_headers if col.upper() not in self.existing_columns
         ]

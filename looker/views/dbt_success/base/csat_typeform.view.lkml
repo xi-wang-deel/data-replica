@@ -2,6 +2,12 @@ view: csat_typeform {
   sql_table_name: "DBT_SUCCESS"."CSAT_TYPEFORM"
     ;;
 
+  dimension: org_country_key {
+    hidden: yes
+    type: string
+    sql: ${TABLE}."ORG_COUNTRY_KEY" ;;
+  }
+
   dimension: answer_id {
     group_label: "Answer Dimensions"
     type: string
@@ -154,6 +160,7 @@ view: csat_typeform {
 
   dimension: unique_record_id {
     hidden: yes
+    primary_key: yes
     type: string
     sql: ${TABLE}."UNIQUE_RECORD_ID" ;;
   }
@@ -259,7 +266,7 @@ view: csat_typeform {
   }
 
   set: answer_details {
-    fields: [survey_id, organization_id, organization.company_name, profile_id, dim_salesforce_user.user_name, manager_email, manager_type, question_category, answer_value, submitted_at_date]
+    fields: [survey_id, answer_id, organization_id, organization.company_name, profile_id, dim_salesforce_user.user_name, manager_email, manager_type, question_category, answer_value, submitted_at_date]
   }
 
   set: survey_details {

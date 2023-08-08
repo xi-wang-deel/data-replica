@@ -2,6 +2,12 @@ view: fact_eor_revenue_grid {
   sql_table_name: "DBT_REVENUE"."FACT_EOR_REVENUE_GRID"
     ;;
 
+  dimension: report_id {
+    type: number
+    primary_key: yes
+    sql: ${TABLE}."REPORT_ID" ;;
+  }
+
   dimension: transaction_id {
     type: number
     sql: ${TABLE}."TRANSACTION_ID" ;;
@@ -9,7 +15,6 @@ view: fact_eor_revenue_grid {
 
   dimension: invoice_id {
     type: number
-    primary_key: yes
     sql: ${TABLE}."INVOICE_ID" ;;
   }
 

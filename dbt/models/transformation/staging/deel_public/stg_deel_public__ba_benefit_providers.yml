@@ -1,0 +1,49 @@
+version: 2
+
+models:
+
+  - name: stg_deel_public__ba_benefit_providers
+    description: |
+      Data Owner: Charles Verrell, EOR
+      
+      Slack Channel ID: C05C6K760TA
+
+      DEV Owner: EOR
+
+      [DESCRIPTION]
+
+    columns:
+      - name: ba_benefit_provider_id
+        description: |
+          {{ doc("stg_deel_public__ba_benefit_providers__ba_benefit_provider_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: legal_entity_id
+        description: |
+          {{ doc("stg_deel_public__ba_benefit_providers__legal_entity_id") }}
+
+      - name: payroll_report_column_id
+        description: |
+          {{ doc("stg_deel_public__ba_benefit_providers__payroll_report_column_id") }}
+
+      - name: benefit_type
+        description: |
+          {{ doc("stg_deel_public__ba_benefit_providers__benefit_type") }}
+
+      - name: country
+        description: |
+          {{ doc("stg_deel_public__ba_benefit_providers__country") }}
+
+      - name: billing_period_rule
+        description: |
+          {{ doc("stg_deel_public__ba_benefit_providers__billing_period_rule") }}
+
+      - name: eligibility_rule
+        description: |
+          {{ doc("stg_deel_public__ba_benefit_providers__eligibility_rule") }}
+
+      - name: eligibility_value
+        description: |
+          {{ doc("stg_deel_public__ba_benefit_providers__eligibility_value") }}

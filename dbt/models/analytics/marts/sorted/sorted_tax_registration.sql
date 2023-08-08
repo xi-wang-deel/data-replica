@@ -1,3 +1,4 @@
+-- sorted_tax_registration.sql
 {{
   config(
     materialized = 'table',
@@ -10,30 +11,26 @@
 select
 
     -- IDs
-    tr.tax_registration_id,
-    tr.confirmation_document_id,
-    tr.business_id,
+    tax_registration_id,
+    confirmation_document_id,
+    business_id,
 
     -- Strings
-    tr.tax_registration_country,
+    tax_registration_country,
     -- Numerics
 
     -- Booleans
-    tr.sent_with_sorted,
-    tr.started_submission_process,
-    tr.is_correction,
+    sent_with_sorted,
+    started_submission_process,
+    is_correction,
 
     -- Dates
-    tr.approval_receive_date,
+    approval_receive_date,
 
     -- Timestamps
-    tr.reported_date,
-    tr.created_at,
-    tr.updated_at,
+    reported_date,
+    created_at,
+    updated_at
 
-    -- Semi-structured data
-    tr.pages_validity,
-    tr.data
-
-from {{ ref('stg_sorted_public__tax_registration') }} as tr
+from {{ ref('stg_sorted_public__tax_registration') }}
 

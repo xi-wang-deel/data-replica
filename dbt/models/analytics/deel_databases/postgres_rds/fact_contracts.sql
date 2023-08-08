@@ -1,15 +1,17 @@
+-- fact_contracts
+
 {{ config(
-    materialized = "table",
+    materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = "postgres_rds",
-    tags = ["postgres_rds_dimensions", "hourly", "transform"]
+    schema = 'postgres_rds',
+    tags = ['hourly', 'postgres_rds_dimensions', 'transform']
 ) }}
 
 with contracts_with_last_info as (
     select
         *,
         iff(row_number() over (partition by contractor_profile_id order by created_at desc) = 1, true, false) as is_latest_contract_for_contractor
-    from {{ ref('stg_public__contract') }}
+    from {{ ref('stg_deel_public__contract') }}
     where
         {{ filter_out_test_profile_id('contractor_profile_id') }} -- TODO: this should be only in one place before/after snapshot
         and {{ filter_out_test_profile_id('client_profile_id') }} -- TODO: this should be only in one place before/after snapshot
@@ -71,8 +73,8 @@ payment_cycle_status as (
         contract_id,
         due_at as next_payment_due_at,
         status as payment_cycle_status
-    from {{ active_snapshot('payment_cycle_snapshot') }}
-    qualify row_number() over (partition by contract_id order by created_at desc, start_at desc, dbt_valid_from desc, dbt_updated_at desc) = 1
+    from {{ ref('stg_deel_public__payment_cycle') }}
+    qualify row_number() over (partition by contract_id order by created_at desc, start_at desc) = 1
 ),
 
 last_status_change as (
@@ -97,8 +99,8 @@ tags as (
     select
         et.contract_id,
         array_agg(t.name) as current_tags
-    from {{ active_snapshot('entity_tags_snapshot') }} et
-    left join {{ active_snapshot('tags_snapshot') }} t on et.tag_id = t.id
+    from {{ ref('stg_deel_public__entity_tags') }} et
+    left join {{ ref('stg_deel_public__tags') }} t on et.tag_id = t.id
     where et.contract_id is not null
     group by 1
 ),
@@ -149,7 +151,7 @@ premium_contracts as (
     select distinct contract_id
 
     -- taking from Guarantees rather than guarantees_snapshot rather than deel_premium because otherwise it creates a circular logic and it does not compile
-    from {{ active_snapshot('guarantees_snapshot') }}
+    from {{ ref('stg_deel_public__guarantees') }}
 
     -- filters indicating Premium contracts
     where eligible = 'TRUE' and assessment = 'APPROVED' and plan is not null
@@ -190,9 +192,29 @@ has_benefit_flag as (
         c.contract_id,
         coalesce(b.contract_id is not null, false) as has_benefits
     from
-        {{ ref('stg_public__contract') }} as c
+        {{ ref('stg_deel_public__contract') }} as c
         left join {{ ref('base_eor_healthcare_events') }} as b
             on b.contract_id = c.contract_id
+),
+
+was_mass_upload_contract_flag as (
+    select distinct
+        c.contract_id,
+        coalesce(mu.contract_id is not null, false) as was_in_mass_upload
+    from
+        {{ ref('stg_deel_public__contract') }} as c
+        left join {{ ref('stg_deel_public__spreadsheet_import_jobs') }} as mu
+            on mu.contract_id = c.contract_id
+),
+
+has_background_check as (
+    select distinct
+        c.contract_oid,
+        coalesce(bc.contract_oid is not null, false) as has_background_check
+    from
+        {{ ref('stg_deel_public__contract') }} as c
+        left join {{ ref('stg_deel_public__background_checks') }} as bc
+            on bc.contract_oid = c.contract_oid
 )
 
 select
@@ -225,7 +247,9 @@ select
     cs.completed_at,
     cs.completion_date,
 
+    bec.eor_expected_pay_date,
     cs.effective_date,
+    cs.initial_effective_date,
     cs.client_signed_at,
     cs.contractor_signed_at,
     cs.first_sign,
@@ -266,10 +290,10 @@ select
     cs.contractor_signature,
     cs.is_main_income,
     cs.country_specific_check_items_done,
-    cs.is_active_now,
+    cs.is_active_now, -- !!! outdated, should no longer be used, is_contract_currently_active_now contains the updated activity logic
     bec.has_work_visa,
     bec.has_mobility_management_fee_subscription,
-    cs.data,
+    cs.national_register_number,
     cs.created_at,
     cs.updated_at,
     i.first_payment_at,
@@ -308,6 +332,7 @@ select
         when ws.scale = 'semimonthly' then 2
         when ws.scale = 'monthly' then 1
     end as month_scaling,
+    ws.cycle_scale as payment_cycle_scale,
     case
         when (ws.rate / fxcs.fx_rate) * month_scaling * 12 < ((smn.d1 / fxsmn.fx_rate) / fxsmn.fx_rate) then 0
         when (ws.rate / fxcs.fx_rate) * month_scaling * 12 <= (smn.d1 / fxsmn.fx_rate) + (((smn.d9 / fxsmn.fx_rate) - (smn.d1 / fxsmn.fx_rate)) / 10) then 1
@@ -332,7 +357,13 @@ select
     coalesce(ipw.ic_paid_work_last_complete_month, 0) as ic_paid_work_last_complete_month,
     coalesce(w9rc.is_w9_tax_form_required, false) as is_w9_tax_form_required,
     coalesce(w9rc.has_w9_tax_form_uploaded, false) as has_w9_tax_form_uploaded,
-    coalesce(hbf.has_benefits, false) as has_benefits
+    coalesce(hbf.has_benefits, false) as has_benefits,
+    coalesce(wmu.was_in_mass_upload, false) as was_in_mass_upload,
+    coalesce(hbc.has_background_check, false) as has_background_check,
+    -- Activity info for contracts
+    cad.activated_at,
+    cad.deactivated_at,
+    cad.is_active_now as is_contract_currently_active_now
 from
     contracts_with_last_info as cs
     left join {{ ref('base_team') }} as bt
@@ -345,7 +376,7 @@ from
         on cs.contract_id = i.contract_id
     left join payment_cycle_status as pc
         on cs.contract_id = pc.contract_id
-    left join {{ active_snapshot('seniority_snapshot') }} as ss
+    left join {{ ref('stg_deel_public__seniority') }} as ss
         on cs.seniority_id = ss.seniority_id
     left join update_of_contractor_signed_date uocsd
         on uocsd.contract_id = cs.contract_id
@@ -386,10 +417,8 @@ from
         on lsc.contract_id = cs.contract_id
     left join {{ ref('stg_deel_public__shield_contracts') }} scs
         on scs.contract_id = cs.contract_id
-    left join {{ active_snapshot('shield_agreement_contract_connections_snapshot') }} sacc
-        on sacc.contract_id = cs.contract_id
-    left join {{ active_snapshot('shield_agreement_snapshot') }} sas
-        on sas.shield_agreement_id = sacc.shield_agreement_datum_id
+    left join {{ ref('stg_deel_public__shield_agreements') }} sas
+        on sas.shield_agreement_id = scs.shield_agreement_datum_id
     left join start_date_buffer sdb
         on sdb.country_code = cs.country
         and cs.contract_type in ('eor', 'employee')
@@ -413,3 +442,9 @@ from
         on cs.contract_id = w9rc.contract_id
     left join has_benefit_flag as hbf
         on cs.contract_id = hbf.contract_id
+    left join was_mass_upload_contract_flag as wmu
+        on cs.contract_id = wmu.contract_id
+    left join has_background_check as hbc
+        on cs.contract_oid = hbc.contract_oid
+    left join {{ ref('int_all_contracts_activation_dates') }} as cad
+        on cs.contract_oid = cad.contract_oid

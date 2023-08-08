@@ -1,0 +1,20 @@
+version: 2
+
+models:
+
+  - name: stg_deel_public__contract_files
+    description: |
+      Data Owner: Isin Pesch, Contractor Data Team
+      
+      Slack Channel ID: C05BA8N8F70
+      
+      DEV Owner: 
+
+      This model is for storing the source version of contract files.
+
+    columns:
+      - name: contract_file_id
+        description: "Unique key"
+        tests:
+          - unique
+          - not_null

@@ -124,16 +124,16 @@ explore: eor_contracts_base {
     sql_on: ${eor_contracts_base.eor_contract_id} = ${eor_contract_benefits.eor_contract_id} ;;
     relationship: many_to_one
   }
+  join: benefit_provider {
+    from: dim_benefit_providers
+    type: left_outer
+    sql_on: ${benefit_provider.benefit_provider_id} = ${eor_contract_benefits.client_selected_provider_id} ;;
+    relationship: many_to_one
+  }
   join: provider_plan {
     from: dim_provider_plans
     type: left_outer
     sql_on: ${eor_contract_benefits.client_selected_plan_id} = ${provider_plan.provider_plan_id} ;;
-    relationship: many_to_one
-  }
-  join: benefit_provider {
-    from: dim_benefit_providers
-    type: left_outer
-    sql_on: ${benefit_provider.benefit_provider_id} = ${provider_plan.benefit_provider_id} ;;
     relationship: many_to_one
   }
   join: benefit {
@@ -197,6 +197,20 @@ explore: eor_contracts_base {
     from: eor_adjustment_requests
     type: left_outer
     sql_on: ${eor_contracts_base.eor_contract_id} = ${eor_adjustment_requests.eor_contract_id} ;;
+    relationship: one_to_many
+  }
+  join: i9_sections_1 {
+    from: i9_sections_1
+    view_label: "I9 section 1"
+    type: left_outer
+    sql_on: ${eor_contracts_base.employee_contract_id} = ${i9_sections_1.contract_id} ;;
+    relationship: one_to_many
+  }
+  join: i9_sections_2 {
+    from: i9_sections_2
+    view_label: "I9 section 2"
+    type: left_outer
+    sql_on: ${eor_contracts_base.employee_contract_id} = ${i9_sections_2.contract_id} ;;
     relationship: one_to_many
   }
 
@@ -272,6 +286,13 @@ explore: eor_contracts {
     type: left_outer
     sql_on: ${eor_contracts_base.eor_contract_id} = ${eor_deposit_refunds.eor_contract_id};;
     relationship: one_to_many
+  }
+  join: eor_deposit_refund_invoice_status {
+    from: fact_invoices
+    type: left_outer
+    relationship: one_to_one
+    fields: [status]
+    sql_on: ${eor_deposit_refund_invoice_status.invoice_id} = ${eor_deposit_refunds.refund_invoice_id} ;;
   }
   join: eor_off_cycles {
     from: fact_eor_off_cycles
@@ -455,6 +476,26 @@ explore: eor_contracts {
     sql_on: ${eor_contracts_base.eor_contract_id} = ${employee_tax_documents.eor_contract_id} ;;
     relationship: one_to_many
   }
+  join: eor_tax_reduction {
+    from: eor_tax_reduction
+    view_label: "EOR tax reduction"
+    type: left_outer
+    sql_on: ${eor_contracts_base.eor_contract_id} = ${eor_tax_reduction.eor_contract_id} ;;
+    relationship: one_to_many
+  }
+  join: eor_employee_post_onboarding_tasks {
+    from: eor_employee_post_onboarding_tasks
+    view_label: "Post onboarding tasks"
+    type: left_outer
+    sql_on: ${eor_contracts_base.eor_contract_id} = ${eor_employee_post_onboarding_tasks.eor_contract_id} ;;
+    relationship: one_to_many
+  }
+  join: dim_legal_entity {
+    from: dim_legal_entity
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${contract.client_legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
+  }
 
 }
 
@@ -589,6 +630,14 @@ named_value_format: currency_value_format {
 
 named_value_format: negative_currency_value_format {
   value_format: "[<=1000000]$0.00,,\"M\";[<=1000]$0,\"K\";$0"
+}
+
+named_value_format: million_thousand_value_format {
+  value_format: "[>=1000000]0.00,,\"M\";[>=1000]0,\"K\";0"
+}
+
+named_value_format: negative_million_thousand_value_format {
+  value_format: "[<=1000000]0.00,,\"M\";[<=1000]0,\"K\";0"
 }
 
 named_value_format: duration_minutes {

@@ -6,8 +6,11 @@
     unique_key = 'legal_entity_additional_data_id',
     strategy = 'check',
     check_cols = 'all',
+    enabled = false
   )
 }}
+
+-- snapshot is disabled
 
 select
     id as legal_entity_additional_data_id,

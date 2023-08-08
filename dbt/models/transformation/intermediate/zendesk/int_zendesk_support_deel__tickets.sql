@@ -36,14 +36,16 @@ norah_spam_tagged_or_csm as (
         sum(case when tg.tag = 'norahspm' then 1 else 0 end) as tag_norah_spam,
         sum(case when tg.tag = 'csm_email' then 1 else 0 end) as tag_csm_email,
         sum(case when tg.tag = 'halp' then 1 else 0 end) as tag_halp,
-        sum(case when tg.tag in ('escalate_to_kyc', 'escalate_to_emp_exp', 'sent_to_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'escalate_to_sales', 'escalate_to_csm', 'sent_to_csm', 'escalated_to_payroll', 'jira_escalated') then 1 else 0 end) as tag_cx_escalated,
+        sum(case when tg.tag in ('escalate_to_kyc', 'escalate_to_emp_exp', 'sent_to_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'escalate_to_sales', 'escalate_to_csm', 'sent_to_csm', 'escalated_to_payroll', 'jira_escalated', 'pop_request_dlocal', 'escalated_to_mobility') then 1 else 0 end) as tag_cx_escalated,
         sum(case when tg.tag = 'escalate_to_kyc' then 1 else 0 end) as tag_cx_escalated_to_fincrime,
-        sum(case when tg.tag in ('escalate_to_emp_exp', 'sent_to_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1') then 1 else 0 end) as tag_cx_escalated_to_ex,
-        sum(case when tg.tag in ('escalated_to_payroll', 'escalated_to_employee_exp', 'jira_escalated') then 1 else 0 end) as tag_cx_escalated_l1_to_l2,
+        sum(case when tg.tag in ('escalate_to_emp_exp', 'sent_to_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'escalated_to_mobility') then 1 else 0 end) as tag_cx_escalated_to_ex,
+        sum(case when tg.tag in ('escalated_to_payroll', 'escalated_to_employee_exp', 'jira_escalated', 'escalated_to_mobility') then 1 else 0 end) as tag_cx_escalated_l1_to_l2,
         sum(case when tg.tag = 'escalate_to_sales' then 1 else 0 end) as tag_cx_escalated_to_sales,
         sum(case when tg.tag in ('escalate_to_csm', 'sent_to_csm') then 1 else 0 end) as tag_cx_escalated_to_csm,
         sum(case when tg.tag = 'escalated_to_payroll' then 1 else 0 end) as tag_cx_escalated_to_payroll,
         sum(case when tg.tag = 'jira_escalated' then 1 else 0 end) as tag_cx_escalated_to_jira,
+        sum(case when tg.tag = 'pop_request_dlocal' then 1 else 0 end) as tag_cx_escalated_to_dlocal,
+        sum(case when tg.tag = 'escalated_to_mobility' then 1 else 0 end) as tag_cx_escalated_to_mobility,
         sum(case when tg.tag = 'assigned_to_isaac' then 1 else 0 end) as tag_isaac,
         sum(case when tg.tag = 'assigned_to_layla' then 1 else 0 end) as tag_layla,
         sum(case when tg.tag = 'long_hold_exit' then 1 else 0 end) as tag_long_hold_exit,
@@ -93,8 +95,9 @@ norah_spam_tagged_or_csm as (
         sum(case when tg.tag in ('deescalate_to_support_incorrect_country', 'l1_incorrect_level_raise_incorrect_country') then 1 else 0 end) as tags_incorrect_level_raise_country,
         sum(case when tg.tag in ('deescalate_to_support_incorrect_missing_info', 'l1_incorrect_level_raise_incorrect_missing_info') then 1 else 0 end) as tags_incorrect_level_raise_missing_info,
         sum(case when tg.tag in ('deescalate_to_support_incorrect_l2', 'l1_incorrect_level_raise_incorrect_l2') then 1 else 0 end) as tags_incorrect_level_raise_incorrect_l2,
-        sum(case when tg.tag in ('deescalate_to_support_info_available', 'l1_incorrect_level_raise_info_available') then 1 else 0 end) as tags_incorrect_level_raise_info_available
-
+        sum(case when tg.tag in ('deescalate_to_support_info_available', 'l1_incorrect_level_raise_info_available') then 1 else 0 end) as tags_incorrect_level_raise_info_available,
+        sum(case when tg.tag in ('frt_is_breached') then 1 else 0 end) as tags_frt_is_breached,
+        min(iff(tg.tag like 'organization_id_%', right(tag, charindex('_',reverse(tag)) - 1), null)) as ticket_linked_organization_id
 
     from
         zd_tickets_tag as tg
@@ -149,7 +152,7 @@ first_escalated_at as (
         min(tg.updated) as first_escalated_at
     from
         zd_tickets_tag_history as tg
-    where tg.tag in ('escalate_to_kyc', 'escalate_to_emp_exp', 'sent_to_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'escalate_to_sales', 'escalate_to_csm', 'sent_to_csm', 'escalated_to_payroll', 'jira_escalated')
+    where tg.tag in ('escalate_to_kyc', 'escalate_to_emp_exp', 'sent_to_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'escalate_to_sales', 'escalate_to_csm', 'sent_to_csm', 'escalated_to_payroll', 'jira_escalated', 'pop_request_dlocal', 'escalated_to_mobility')
     and tg.is_tagged = true
     group by 1
 ),
@@ -225,6 +228,20 @@ ticket_form as (
         end as form_name
     from {{ ref('stg_zendesk_support_deel__tickets_form_history') }} as tf
     qualify row_number() over(partition by tf.form_id order by tf.created_at asc) = 1
+),
+
+first_ever_form as (
+     select
+        t.ticket_id,
+        t.value as first_form_id,
+        tf.form_name as first_ever_form_name
+
+    from
+        zd_tickets_field_history as t
+    left join ticket_form as tf
+        on t.value = tf.form_id
+    where t.field_name = 'ticket_form_id'
+    qualify row_number() over(partition by t.ticket_id order by t.updated asc) = 1
 ),
 
 zd_profile_type as (
@@ -362,7 +379,7 @@ select
     t.custom_legal_escalated_ticket,
     t.custom_mobility_escalated_ticket,
     t.custom_global_payroll_escalated_ticket,
-    coalesce(t.custom_ex_escalated_ticket, t.custom_fin_crime_escalated_ticket, t.custom_payroll_escalated_ticket, t.custom_payroll_escalated_ticket, t.custom_legal_escalated_ticket, t.custom_mobility_escalated_ticket, t.custom_ticket_escalated_from) as escalated_side_ticket,
+    t.escalated_side_ticket,
     t.custom_escalator_id,
     t.custom_side_ticket_id,
     t.custom_domain,
@@ -380,6 +397,12 @@ select
     t.custom_timezone,
     t.was_manager_involved,
     t.custom_why_sla_missed,
+    t.custom_how_easy_difficult_was_this_to_handle,
+    t.custom_agent_feedback,
+    t.custom_is_there_a_relevant_open_deel_article,
+    t.custom_link_to_open_deel_article_used,
+    t.custom_was_screen_sharing_used,
+
 
     substring(t.description, position('Amount: **', t.description) + 10, position('USD', t.description) + -11) as advance_amount,
     substring(t.description, position('Contract ID', t.description) + 15, 7) as quote_contract_id,
@@ -419,6 +442,7 @@ select
         when tf.form_name = 'Support Internal requests' and t.external_id is not null
         then nullif(substring(t.external_id, position('ticket:',t.external_id) + 7), '')
     end as internal_request_original_ticket_id,
+    fef.first_ever_form_name,
 
     --Tickets tagging for different flows
     tags.all_tags_aggregated,
@@ -434,6 +458,8 @@ select
     tg.tag_cx_escalated_to_csm as is_cx_escalated_to_csm,
     tg.tag_cx_escalated_to_payroll as is_cx_escalated_to_payroll,
     tg.tag_cx_escalated_to_jira as is_cx_escalated_to_jira,
+    tg.tag_cx_escalated_to_dlocal as is_cx_escalated_to_dlocal,
+    tg.tag_cx_escalated_to_mobility as is_cx_escalated_to_mobility,
     tg.tag_isaac as is_isaac,
     tg.tag_layla as is_layla,
     tg.tag_long_hold_exit as is_long_hold_exit,
@@ -488,6 +514,8 @@ select
     tg.tags_fastlane_declined as is_fastlane_declined,
     tg.tags_l2_misescalated,
     tg.tags_l2_confirmed,
+    tg.tags_frt_is_breached,
+    tg.ticket_linked_organization_id,
     case
         when tg.tags_coaching_escalation_unclear_request = 1 then 'Escalation - Unclear request'
         when tg.tags_coaching_escalation_lack_of_investigation = 1 then 'Escalation - Lack of investigation'
@@ -546,6 +574,8 @@ select
     feg.first_group_ever,
     seg.second_group_ever,
     leg.last_group_ever,
+    eleg.last_group_ever as escalated_ticket_last_group_ever,
+    coalesce(eleg.last_group_ever, leg.last_group_ever) as last_group_ever_incl_escalated_ticket,
     ewh.hrx_form_sla_breached_explain_what_happened,
     wwb.hrx_form_why_was_sla_breached,
 
@@ -601,6 +631,8 @@ left join second_ever_group as seg
     on seg.ticket_id = t.ticket_id
 left join last_ever_group as leg
     on leg.ticket_id = t.ticket_id
+left join last_ever_group as eleg
+    on eleg.ticket_id = t.escalated_side_ticket
 left join first_ever_assignee as fea
     on fea.ticket_id = t.ticket_id
 left join first_ever_solver as fes
@@ -609,6 +641,8 @@ left join hrx_form_sla_breached_explain_what_happened as ewh
     on ewh.ticket_id = t.ticket_id
 left join hrx_form_why_was_sla_breached as wwb
     on wwb.ticket_id = t.ticket_id
+left join first_ever_form as fef
+    on fef.ticket_id = t.ticket_id
 
 
 

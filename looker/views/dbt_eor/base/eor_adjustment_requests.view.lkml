@@ -19,12 +19,31 @@ view: eor_adjustment_requests {
 
   dimension: adjustment_request_id {
     type: string
+    primary_key: yes
     sql: ${TABLE}."ADJUSTMENT_REQUEST_ID" ;;
+  }
+
+  dimension: one_off_payment_id {
+    type: string
+    sql: ${TABLE}."ONE_OFF_PAYMENT_ID" ;;
   }
 
   dimension: amount {
     type: number
     sql: ${TABLE}."AMOUNT" ;;
+  }
+
+  dimension: amount_usd {
+    type: number
+    sql: ${TABLE}."AMOUNT_USD" ;;
+    value_format: "$#.00;($#.00)"
+  }
+
+  dimension: amount_usd_buckets {
+    type: tier
+    tiers: [0,21,50,1000, 5000, 10000, 20000, 50000]
+    sql: ${amount_usd} ;;
+    style: integer
   }
 
   dimension_group: created {
@@ -86,6 +105,11 @@ view: eor_adjustment_requests {
     sql: ${TABLE}."IS_RECURRING" ;;
   }
 
+  dimension: is_payout_package_completed {
+    type: yesno
+    sql: ${TABLE}."IS_PAYOUT_PACKAGE_COMPLETED" ;;
+  }
+
   dimension: original_currency {
     type: string
     sql: ${TABLE}."ORIGINAL_CURRENCY" ;;
@@ -119,6 +143,11 @@ view: eor_adjustment_requests {
   dimension: payroll_verification_status {
     type: string
     sql: ${TABLE}."PAYROLL_VERIFICATION_STATUS" ;;
+  }
+
+  dimension: is_expense_reclasified {
+    type: yesno
+    sql: IFF(${payroll_verification_status} = 'RECLASSIFIED_AS_ALLOWANCE',TRUE,ELSE) ;;
   }
 
   dimension: recurring_adjustment_request_id {
@@ -210,12 +239,91 @@ view: eor_adjustment_requests {
 
   dimension: expense_admin_link {
     type: string
-    sql: concat('https://admin.deel.network/dashboards/payroll_documents/expenses/', ${adjustment_request_id}) ;;
+    sql: concat('https://admin.deel.network/payroll/eor/expenses/', ${adjustment_request_id}) ;;
+  }
+
+  dimension: is_verified_by_bop {
+    type: yesno
+    label: "Is verified by BOP"
+    description: "Flag (Y/N) indicating whether adjustment was verified by BOP team."
+    sql: ${verified_date} is not null ;;
+  }
+
+  dimension_group: from_client_approved_to_verified {
+    group_label: "Processing times"
+    type: duration
+    intervals: [minute, hour]
+    sql_start: iff(${reviewed_time} < ${verified_time} or ${verified_time} is null, ${reviewed_time}, ${verified_time}) ;;
+    sql_end: coalesce(${verified_time}, current_timestamp()) ;;
+    description: "Duration from client approved an adjustment to adjustment verified by backoffice team or to now if it."
+    drill_fields: [request_details*, expense_request_details*]
+  }
+
+  dimension: is_backoffice_processing_time_sla_breached {
+    type: yesno
+    label: "Is backoffice processing SLA breached (72h)"
+    sql: case
+            when ${hours_from_client_approved_to_verified} >= 72 then true
+            when ${hours_from_client_approved_to_verified} < 72 then false
+          end ;;
+  }
+
+  measure: avg_minutes_from_client_approved_to_verified {
+    group_label: "Processing times"
+    type: average
+    sql: ${minutes_from_client_approved_to_verified} ;;
+    value_format: "0.0 \" min\""
+    description: "AVG Duration in minutes from client approved an adjustment to adjustment verified by backoffice team."
+  }
+
+  measure: avg_hours_from_client_approved_to_verified {
+    group_label: "Processing times"
+    type: average
+    sql: ${hours_from_client_approved_to_verified} ;;
+    value_format: "0.0 \" h\""
+    description: "AVG Duration in hours from client approved an adjustment to adjustment verified by backoffice team."
+  }
+
+  measure: count_processing_sla_breached {
+    label: "Count backoffice processing SLA breached (>72h)"
+    type: count
+    filters: [is_backoffice_processing_time_sla_breached: "yes"]
+    drill_fields: [request_details*, expense_request_details*]
+  }
+
+  measure: count_processing_sla_not_breached {
+    label: "Count backoffice processing SLA not breached (<72h)"
+    type: count
+    filters: [is_backoffice_processing_time_sla_breached: "no"]
+    drill_fields: [request_details*, expense_request_details*]
+  }
+
+  measure: count_requesters {
+    label: "Adjustment Requesters"
+    type: count_distinct
+    drill_fields: [request_details*, expense_request_details*]
+    sql: ${adjuster_profile_id} ;;
+  }
+
+  measure: count_contracts {
+    label: "Contracts with Adjustment Requests"
+    type: count_distinct
+    drill_fields: [request_details*, expense_request_details*]
+    sql: ${eor_contract_id} ;;
   }
 
   measure: count {
+    label: "Adjustment Count"
     type: count
     drill_fields: [request_details*, expense_request_details*]
+  }
+
+  measure: total_amount_usd {
+    label: "Total Amount USD"
+    type: sum
+    sql: ${amount_usd} ;;
+    drill_fields: [request_details*, expense_request_details*]
+    value_format: "$#.00;($#.00)"
   }
 
   set: request_details {

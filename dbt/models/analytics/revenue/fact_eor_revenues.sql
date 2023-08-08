@@ -32,6 +32,7 @@ rev_eor_revenues as ( -- only import revenue records for eor where related to ma
 )
 
 select
+    r.report_id,
     r.invoice_id,
     r.invoice_issued_at,
     r.invoice_amount,
@@ -61,8 +62,8 @@ select
     iff(r.contract_currency in ('USD', 'USDC'), 1, coalesce(r.fx_rate, fxt.fx_rate)) as latest_fx_rate,
     coalesce(r.amount_usd, r.amount / latest_fx_rate) as revenue_amount_usd_latest_rate,
     -- mobility revenues
-    r.government_fees,
-    r.government_fees_usd,
+    r.expense_fees,
+    r.expense_fees_usd,
     r.documentation_fee,
     r.documentation_fee_usd,
     r.mobility_management_fee,

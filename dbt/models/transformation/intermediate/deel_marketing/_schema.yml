@@ -70,6 +70,10 @@ models:
           description: | 
             {{ doc("stg_salesforce_deel_contacts__partner_lead_source") }}
 
+        - name: forecasting_category
+          description: |
+            {{ doc("stg_salesforce_deel_opportunities__forecasting_category") }} 
+
         - name: inbound_product_interest
           description: | 
             {{ doc("stg_salesforce_deel_contacts__inbound_product_interest") }}
@@ -108,11 +112,15 @@ models:
 
         - name: num_expected_ic
           description: | 
-            Total number of expected ICs for the opportunity
+            {{ doc("stg_salesforce_deel_opportunities__num_expected_ic") }} 
 
         - name: num_expected_eor
           description: | 
-            Total number of expected EORs for the opportunity 
+            {{ doc("stg_salesforce_deel_opportunities__num_expected_eor") }} 
+
+        - name: expected_mrr
+          description: | 
+            {{ doc("stg_salesforce_deel_opportunities__expected_mrr") }} 
 
         - name: lead_created_at
           description: | 
@@ -346,6 +354,10 @@ models:
         - name: sales_working
           description: |
             {{ doc("deel_marketing_int_attribution_prospects__sales_working") }}
+
+        - name: downloads
+          description: |
+            {{ doc("deel_marketing_int_attribution_touchpoints__downloads") }}
 
         - name: prospect_created_at
           description: |

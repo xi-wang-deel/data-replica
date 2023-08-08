@@ -3,7 +3,9 @@ version: 2
 models:
   - name: wework_activity
     description:  |
-      Data Owner: Niccolo Massei, Contractor Data Team
+      Data Owner: Isin Pesch, Contractor Data Team
+
+      Slack Channel ID: C05BA8N8F70
 
       DEV Owner: Egor Yatsuk, Extra Team
 
@@ -48,20 +50,22 @@ models:
         description: |
           {{ doc("int_nda_activity__organization_id") }}
 
-  - name: hofy_activity
+  - name: equipment_activity
     description: |
-      Data Owner: Niccolo Massei, Contractor Data Team
-  
+      Data Owner: Isin Pesch, Contractor Data Team
+
+      Slack Channel ID: C05BA8N8F70
+
       DEV Owner: Egor Yatsuk, Extra Team
-  
-      Hofy activity table. Each row is: day + id of the Hofy equipment that was active on that day
+
+      Equipment activity table containing info for both hofy equipments and equipments provided by the client externally. Each row is: day + id of the equipment that was active on that day
     columns:
       - name: unique_key
         description: |
           {{ doc("int_nda_activity__unique_key") }}
         tests:
-          - unique
           - not_null
+          - unique
 
       - name: date
         description: |
@@ -83,11 +87,11 @@ models:
         description: |
           {{ doc("deel_public_hofy_equipment__collection_requested_at") }}
 
-      - name: contract_id
+      - name: hofy_equipment_contract_id
         description: |
           {{ doc("deel_public_hofy_equipment__contract_id") }}
 
-      - name: created_at
+      - name: hofy_equipment_created_at
         description: |
           {{ doc("deel_public_hofy_equipment__created_at") }}
 
@@ -95,7 +99,303 @@ models:
         description: |
           {{ doc("deel_public_hofy_equipment__monthly_invoicing_start_date") }}
 
+      - name: hofy_organization_id
+        description: |
+          {{ doc("int_nda_activity__organization_id") }}
+
+      - name: provided_equipment_id
+        description: |
+          {{ doc("deel_public_equipment_contracts__provided_equipment_id") }}
+
+      - name: completed_at
+        description: |
+          {{ doc("deel_public_equipment_contracts__completed_at") }}
+
+      - name: contractor_signed_at
+        description: |
+          {{ doc("deel_public_equipment_contracts__contractor_signed_at") }}
+
+      - name: provided_equipment_contract_id
+        description: |
+          {{ doc("deel_public_equipment_contracts__contract_id") }}
+
+      - name: provided_equipment_created_at
+        description: |
+          {{ doc("deel_public_equipment_contracts__created_at") }}
+
+      - name: provided_equipment_organization_id
+        description: |
+          {{ doc("int_nda_activity__organization_id") }}   
+
+      - name: any_equipment_id
+        description: |
+          {{ doc("int_equipment_activity__any_equipment_id") }}
+
+      - name: any_equipment_contract_id
+        description: |
+          {{ doc("int_equipment_activity__any_equipment_contract_id") }}
+
+      - name: any_equipment_activated_at
+        description: |
+          {{ doc("int_equipment_activity__any_equipment_activated_at") }}
+
+      - name: any_equipment_deactivated_at
+        description: |
+          {{ doc("int_equipment_activity__any_equipment_deactivated_at") }}
+
+      - name: any_equipment_organization_id
+        description: |
+          {{ doc("int_nda_activity__organization_id") }}
+
+  - name: dpa_agreement_activity
+    description: |
+      Data Owner: Isin Pesch, Contractor Data Team
+      
+      Slack Channel ID: C05BA8N8F70
+
+      DEV Owner: Egor Yatsuk, Extra Team
+
+      DPA agreement activity table. Each row is: day + id of the DPA that was active on that day
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_nda_activity__unique_key") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: date
+        description: |
+          {{ doc("int_nda_activity__date") }}
+
+      - name: is_month_last_day_or_now
+        description: |
+          {{ doc("int_nda_activity__is_month_last_day_or_now") }}
+
+      - name: dpa_agreement_id
+        description: |
+          {{ doc("deel_public_dpa_agreements__dpa_agreement_id") }}
+
+      - name: activated_at
+        description: |
+          {{ doc("int_dpa_activity__activated_at") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("deel_public_dpa_agreements__contract_id") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_public_dpa_agreements__created_at") }}
+
       - name: organization_id
         description: |
           {{ doc("int_nda_activity__organization_id") }}
 
+  - name: nda_activity
+    description: |
+      Data Owner: Isin Pesch, Contractor Data Team
+      
+      Slack Channel ID: C05BA8N8F70
+
+      DEV Owner: Egor Yatsuk, Extra Team
+
+      NDA activity table. Each row is: day + id of the NDA that was active on that day
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_nda_activity__unique_key") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: date
+        description: |
+          {{ doc("int_nda_activity__date") }}
+
+      - name: is_month_last_day_or_now
+        description: |
+          {{ doc("int_nda_activity__is_month_last_day_or_now") }}
+
+      - name: nda_id
+        description: |
+          {{ doc("deel_public_ndas__id") }}
+
+      - name: activated_at
+        description: |
+          {{ doc("int_nda_activity__activated_at") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("deel_public_ndas__contract_id") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_public_ndas__created_at") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("int_nda_activity__organization_id") }}
+
+  - name: contractor_file_requirements_and_uploads
+    description: |
+      Data Owner: Isin Pesch, Contractor Data Team
+      
+      Slack Channel ID: C05BA8N8F70
+
+      DEV Owner: Egor Yatsuk
+
+    columns:
+      - name: unique_key
+        description: |
+        tests:
+          - not_null
+          - unique
+
+      - name: worker_document_requirement_id
+        description: |
+          {{ doc("deel_public_worker_document_requirements__worker_document_requirement_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("deel_public_worker_document_requirements__organization_id") }}
+
+      - name: creator_id
+        description: |
+          {{ doc("deel_public_worker_document_requirements__creator_id") }}
+
+      - name: name
+        description: |
+          {{ doc("deel_public_worker_document_requirements__name") }}
+
+      - name: description
+        description: |
+          {{ doc("deel_public_worker_document_requirements__description") }}
+
+      - name: hiring_types
+        description: |
+          {{ doc("deel_public_worker_document_requirements__hiring_types") }}
+
+      - name: action_required
+        description: |
+          {{ doc("deel_public_worker_document_requirements__action_required") }}
+
+      - name: document_type
+        description: |
+          {{ doc("deel_public_worker_document_requirements__document_type") }}
+
+      - name: ip
+        description: |
+          {{ doc("deel_public_worker_document_requirements__ip") }}
+
+      - name: expected_quantity_of_files
+        description: |
+          {{ doc("deel_public_worker_document_requirements__expected_quantity_of_files") }}
+
+      - name: is_required
+        description: |
+          {{ doc("deel_public_worker_document_requirements__is_required") }}
+
+      - name: required_since
+        description: |
+          {{ doc("deel_public_worker_document_requirements__required_since") }}
+
+      - name: requirement_disabled_at
+        description: |
+          {{ doc("deel_public_worker_document_requirements__disabled_at") }}
+
+      - name: requirement_created_at
+        description: |
+          {{ doc("deel_public_worker_document_requirements__created_at") }}
+
+      - name: requirement_updated_at
+        description: |
+          {{ doc("deel_public_worker_document_requirements__updated_at") }}
+
+      - name: template_id
+        description: |
+          {{ doc("deel_public_templates__template_id") }}
+
+      - name: client_template_title
+        description: |
+          {{ doc("deel_public_templates__title") }}
+
+      - name: client_template_status
+        description: |
+          {{ doc("deel_public_templates__status") }}
+
+      - name: file_id
+        description: |
+          {{ doc("deel_public_files__file_id") }}
+
+      - name: file_key
+        description: |
+          {{ doc("deel_public_files__key") }}
+
+      - name: file_content_type
+        description: |
+          {{ doc("deel_public_files__content_type") }}
+
+      - name: original_file_name
+        description: |
+          {{ doc("deel_public_files__original_file_name") }}
+
+      - name: file_uploader_id
+        description: |
+          {{ doc("deel_public_files__uploader_id") }}
+
+      - name: file_comment
+        description: |
+          {{ doc("deel_public_files__comment") }}
+
+      - name: file_created_at
+        description: |
+          {{ doc("deel_public_files__created_at") }}
+
+      - name: worker_document_file_id
+        description: |
+          {{ doc("deel_public_worker_document_files__worker_document_file_id") }}
+
+      - name: worker_file_profile_id
+        description: |
+          {{ doc("deel_public_worker_document_files__profile_id") }}
+
+      - name: worker_file_created_at
+        description: |
+          {{ doc("deel_public_worker_document_files__created_at") }}
+
+      - name: worker_document_acknowledgement_id
+        description: |
+          {{ doc("deel_public_worker_document_acknowledgements__worker_document_acknowledgement_id") }}
+
+      - name: acknowledgment_hris_profile_id
+        description: |
+          {{ doc("deel_public_worker_document_acknowledgements__hris_profile_id") }}
+
+      - name: acknowledgment_contract_id
+        description: |
+          {{ doc("deel_public_worker_document_acknowledgements__contract_id") }}
+
+      - name: acknowledgment_profile_id
+        description: |
+          {{ doc("deel_public_worker_document_acknowledgements__profile_id") }}
+
+      - name: acknowledgement_date_time
+        description: |
+          {{ doc("deel_public_worker_document_acknowledgements__acknowledgement_date_time") }}
+
+      - name: worker_document_views_id
+        description: |
+          {{ doc("deel_public_worker_document_views__worker_document_views_id") }}
+
+      - name: view_hris_profile_id
+        description: |
+          {{ doc("deel_public_worker_document_views__hris_profile_id") }}
+
+      - name: view_contract_id
+        description: |
+          {{ doc("deel_public_worker_document_views__contract_id") }}
+
+      - name: view_date_time
+        description: |
+          {{ doc("deel_public_worker_document_views__view_date_time") }}

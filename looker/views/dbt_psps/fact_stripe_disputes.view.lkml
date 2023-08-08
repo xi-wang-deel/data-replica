@@ -243,11 +243,6 @@ view: fact_stripe_disputes {
     sql: ${TABLE}."IS_LIVEMODE" ;;
   }
 
-  dimension: metadata {
-    type: string
-    sql: ${TABLE}."METADATA" ;;
-  }
-
   dimension: reason {
     type: string
     sql: ${TABLE}."REASON" ;;

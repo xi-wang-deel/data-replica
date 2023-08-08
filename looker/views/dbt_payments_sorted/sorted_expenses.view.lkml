@@ -108,12 +108,6 @@ view: sorted_expenses {
     sql: CAST(${TABLE}."UPDATED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
-  dimension: vat {
-    description: "VAT of the expense"
-    type: string
-    sql: ${TABLE}."VAT" ;;
-  }
-
   measure: count {
     label: "Count Distinct Expenses"
     type: count

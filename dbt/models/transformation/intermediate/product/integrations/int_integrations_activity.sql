@@ -37,10 +37,15 @@ final as (
         -- Strings
         integrations.type,
         integrations.status,
+        integrations.sync_status,
         integrations.category,
         -- Numerics
         -- Booleans
         integrations.is_time_off_plugin_enabled,
+        integrations.is_enabled_notification_plugin,
+        integrations.is_adjustment_pending_for_approval_enabled,
+        integrations.is_contract_amendment_ready_to_sign_enabled,
+        integrations.is_adjustment_contract_ready_to_sign_enabled,
         -- Dates
         calendar.date,
         calendar.is_month_last_day_or_now,

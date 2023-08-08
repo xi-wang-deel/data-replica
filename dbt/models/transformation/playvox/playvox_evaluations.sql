@@ -21,6 +21,7 @@ with dummy as (
 select distinct
     _id as evaluation_id,
     try_cast(reference as int) as zendesk_ticket_id,
+    right(reference, charindex('/',reverse(reference)) - 1) as jira_issue_key_id,
     nullif(workload_id, '') as workload_id,
     nullif(monitor_id, '') as monitor_id,
     parse_json(replace(nullif(calibration_id, ''), 'None', 'null')) as calibration_id,

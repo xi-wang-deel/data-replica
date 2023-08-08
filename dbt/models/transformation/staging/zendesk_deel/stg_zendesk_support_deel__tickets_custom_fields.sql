@@ -1,34 +1,33 @@
+-- stg_zendesk_support_deel__tickets_custom_fields.sql
+
 {{ config(
-    materialized = "view",
-    schema = "zendesk_support",
-    tags = ["zendesk_support"]
+    materialized = 'view',
+    schema = 'zendesk_support',
+    tags = ['zendesk_support']
 ) }}
 
-select
+with final as (
+    select
 
-    -- IDs
-    id as custom_field_id,
+        -- IDs
+        id as custom_field_id,
 
+        -- Strings
+        title,
+        type
 
-    -- Strings
-    title,
-    type
+        -- Numerics
 
-    -- Numerics
+        -- Booleans
 
+        -- Dates
 
-    -- Booleans
+        -- Timestamps
 
+        -- Semi-structured data
 
-    -- Dates
+    from {{ source('zendesk_support', 'ticket_custom_field') }}
+)
 
-
-    -- Timestamps
-
-
-    -- Semi-structured data
-
-
-from {{ source('zendesk_support', 'ticket_custom_field') }}
-
-
+select *
+from final

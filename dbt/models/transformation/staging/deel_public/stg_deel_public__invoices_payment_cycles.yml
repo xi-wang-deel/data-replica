@@ -1,0 +1,19 @@
+version: 2
+
+models:
+  - name: stg_deel_public__invoices_payment_cycles
+    description: |
+      Data Owner: Connectivity & Fintech
+      
+      Slack Channel ID: C05BE04PLTF
+
+      DEV Owner:
+
+      Staging file for the deel_public.invoicespaymentcycles source.
+
+    columns:
+      - name: unique_key
+        description: ''
+        tests:
+          - unique
+          - not_null

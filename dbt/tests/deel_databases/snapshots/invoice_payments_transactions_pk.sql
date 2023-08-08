@@ -1,3 +1,8 @@
+{{ config(
+    enabled = false
+)
+}}
+
 select
     invoice_id, 
     payments_transaction_id

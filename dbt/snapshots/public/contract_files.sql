@@ -6,8 +6,11 @@
     unique_key = "contract_id || ' - ' || contract_requirement_id",
     strategy = 'check',
     check_cols = 'all',
+    enabled = false
   )
 }}
+
+-- this snapshot is disabled
 
 select 
     contractid as contract_id,

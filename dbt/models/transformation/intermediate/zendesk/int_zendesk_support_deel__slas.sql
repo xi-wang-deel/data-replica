@@ -67,10 +67,10 @@ select
 
     -- Strings
     a.metric,
-    parse_json(replace(a.sla, 'None', 'null')):policy:title as sla_name,
+    parse_json(replace(a.sla, 'None', 'null')):policy:title::text as sla_name,
 
     -- Numerics
-    parse_json(replace(a.sla, 'None', 'null')):target as sla_target_in_minutes,
+    parse_json(replace(a.sla, 'None', 'null')):target::number as sla_target_in_minutes,
     parse_json(replace(a.status, 'None', 'null')):calendar::number as calendar_minutes_used_to_fullfill_sla,
     parse_json(replace(a.status, 'None', 'null')):business::number as business_minutes_used_to_fulfill_sla,
 

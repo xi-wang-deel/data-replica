@@ -1,0 +1,114 @@
+
+version: 2
+
+models:
+
+  - name: stg_vitally_deel__projects
+    description: |
+      Data Owner: Trevor Pahigian, Revenue & Growth
+      
+      Slack Channel ID: C05B2CB4THD
+      
+      DEV Owner: N/A
+      
+      This model is for staging the data from the Vitally API table for Projects.
+
+    columns:
+      - name: project_id
+        description: |
+          {{ doc("stg_vitally_deel_projects__project_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_vitally_deel_projects__organization_id") }}
+
+      - name: owner_id
+        description: |
+          {{ doc("stg_vitally_deel_projects__owner_id") }}
+
+      - name: project_category_id
+        description: |
+          {{ doc("stg_vitally_deel_projects__project_category_id") }}
+
+      - name: project_status_id
+        description: |
+          {{ doc("stg_vitally_deel_projects__project_status_id") }}
+
+      - name: project_vitally_link
+        description: |
+          {{ doc("stg_vitally_deel_projects__vitally_link") }}
+
+      - name: project_name
+        description: |
+          {{ doc("stg_vitally_deel_projects__project_name") }}
+
+      - name: project_status
+        description: |
+          {{ doc("stg_vitally_deel_projects__project_status") }}
+
+      - name: project_category
+        description: |
+          {{ doc("stg_vitally_deel_projects__project_category") }}
+
+      - name: project_country_name
+        description: |
+          {{ doc("stg_vitally_deel_projects__country") }}
+
+      - name: project_duration_in_days
+        description: |
+          {{ doc("stg_vitally_deel_projects__duration_in_days") }}
+
+      - name: project_employees_onboarded
+        description: |
+          {{ doc("stg_vitally_deel_projects__employees_onboarded") }}
+
+      - name: project_target_start_date
+        description: |
+          {{ doc("stg_vitally_deel_projects__target_start_date") }}
+
+      - name: project_actual_start_date
+        description: |
+          {{ doc("stg_vitally_deel_projects__actual_start_date") }}
+
+      - name: project_actual_completion_date
+        description: |
+          {{ doc("stg_vitally_deel_projects__actual_completion_date") }}
+
+      - name: project_target_completion_date
+        description: |
+          {{ doc("stg_vitally_deel_projects__target_completion_date") }}
+
+      - name: project_planned_go_live_date
+        description: |
+          {{ doc("stg_vitally_deel_projects__planned_go_live_date") }}
+
+      - name: project_actual_go_live_date
+        description: |
+          {{ doc("stg_vitally_deel_projects__actual_go_live_date") }}
+          
+      - name: is_project_planned
+        description: |
+          {{ doc("stg_vitally_deel_projects__is_project_planned") }}
+
+      - name: is_project_go_live
+        description: |
+          {{ doc("stg_vitally_deel_projects__is_project_go_live") }}
+
+      - name: is_project_go_live_by_pgl
+        description: |
+          {{ doc("stg_vitally_deel_projects__is_project_go_live_by_pgl") }}          
+
+      - name: is_project_abandoned
+        description: |
+          {{ doc("stg_vitally_deel_projects__is_project_abandoned") }}          
+
+      - name: is_project_active
+        description: |
+          {{ doc("stg_vitally_deel_projects__is_project_active") }}          
+
+      - name: project_created_at
+        description: |
+          {{ doc("stg_vitally_deel_projects__created_at") }}

@@ -6,8 +6,11 @@
     unique_key = 'draft_contract_id',
     strategy = 'check',
     check_cols = 'all',
+    enabled = false
   )
 }}
+
+-- this snapshot is disabled
 
 select
     id as draft_contract_id,

@@ -4,11 +4,13 @@ models:
 
   - name: stg_deel_public__shielded_contract_refund_methods
     description: |
-      Data Owner: Niccolo Massei
+      Data Owner: Isin Pesch, Contractor Data Team
+      
+      Slack Channel ID: C05BA8N8F70
 
       DEV Owner: Hansel Mendoza
       
-      This model is for storing the active records for the deel_public__shielded_contract_refund_methods_snapshot. Light transformations are performed here to make the data ready for further data modeling.
+      This model is for staging the records from the deel_public.shielded_contract_refund_methods source. Light transformations are performed here to make the data ready for further data modeling.
 
     columns:
       - name: shielded_contract_refund_method_id

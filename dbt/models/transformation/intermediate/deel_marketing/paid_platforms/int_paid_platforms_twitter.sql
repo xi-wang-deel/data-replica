@@ -2,8 +2,7 @@
 
 {{ config(
     schema = 'marketing',
-    materialized = 'view',
-    tags = ['salesforce']
+    materialized = 'view'
   ) }}
 
 
@@ -29,6 +28,7 @@ final as (
         null as iso_country_code_2,
         null as campaign_id,
         current_names.campaign_name,
+        current_names.campaign_name as campaign_join_key,
         'twitter' as platform_source,
         'paid-social' as platform_medium,
         campaign_stats.num_clicks,

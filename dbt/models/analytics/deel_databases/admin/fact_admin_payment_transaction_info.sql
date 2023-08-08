@@ -1,13 +1,20 @@
+-- fact_admin_payment_transaction_info.sql
+
 {{ config(
-    materialized = "table",
+    materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = "admin",
-    tags = ["admin", "hourly", "transform"]
+    schema = 'admin',
+    tags = ['admin', 'hourly', 'transform']
 ) }}
 
-select
-    payments_transaction_id,
-    payment_type,
-    review_status
-from
-    {{ active_snapshot('admin_payments_transaction_info_snapshot') }}
+with final as (
+    select
+        payments_transaction_id,
+        payment_type,
+        review_status
+    from
+        {{ ref('stg_deel_admin__payments_transaction_info') }}
+)
+
+select *
+from final

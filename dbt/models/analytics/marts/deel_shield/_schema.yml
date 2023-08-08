@@ -5,6 +5,8 @@ models:
     description: |
       Data Owner: Isin Pesch, Contractor Data Team
 
+      Slack Channel ID: C05BA8N8F70
+
       DEV Owner: Hansel Mendoza, Shield Team
 
       This model is for storing data of all shield contracts.
@@ -84,9 +86,11 @@ models:
 
   - name: shield_msas
     description: |
-      Data Owner: Guillermo Garcia
+      Data Owner: Isin Pesch, Contractor Data Team
       
-      DEV Owner: 
+      Slack Channel ID: C05BA8N8F70
+      
+      DEV Owner: Hansel Mendoza, Shield Team
       
       This model is for storing transformed shield msa data.
 
@@ -100,75 +104,314 @@ models:
 
       - name: shield_msa_datum_id
         description: |
-          
+          {{ doc("deel_public_shield_msa_data__shield_msa_datum_id") }}
 
       - name: shield_sow_id
         description: |
+          {{ doc("deel_public_shield_sow__shield_sow_id") }}
 
       - name: document_file_id
         description: |
-          
+          {{ doc("deel_public_shield_sow__document_file_id") }}
 
-      - name: remove_user_id
+      - name: remover_user_id
         description: |
-          
-
-      - name: shield_msa_datum_id
-        description: |
+          {{ doc("deel_public_shield_sow__remover_user_id") }}
 
       - name: platform_fee_type
         description: |
+          {{ doc("deel_public_shield_sow__platform_fee_type") }}
 
-      - name: delete_reason
+      - name: deleted_reason
         description: |
-          
+          {{ doc("deel_public_shield_sow__deleted_reason") }}
 
       - name: deposit_fee_type
         description: |
-          
+          {{ doc("deel_public_shield_sow__deposit_fee_type") }}
 
       - name: renewal_term
         description: |
-          
+          {{ doc("deel_public_shield_msa_data__next_renewal_at") }}
 
       - name: interest_rate_calculation_type
         description: |
+          {{ doc("deel_public_shield_msa_data__interest_rate_calculation_type") }}
 
       - name: initial_term
+        description: |
+          {{ doc("deel_public_shield_msa_data__initial_term") }}
+
+      - name: admin_dash_link
+        description: |
+
+      - name: contract_oid
+        description: |
+
+      - name: name
+        description: |
+
+      - name: state
+        description: |
+
+      - name: description
+        description: |
+
+      - name: special_clause
+        description: |
+
+      - name: attachment
         description: |
 
       - name: interest_rate
         description: |
+          {{ doc("deel_public_shield_msa_data__interest_rate") }}
 
       - name: consulting_fee
         description: |
+          {{ doc("deel_public_shield_sow__consulting_fee") }}
 
       - name: deposit_fee
         description: |
+          {{ doc("deel_public_shield_sow__deposit_fee") }}  
 
       - name: platform_fee
         description: |
+          {{ doc("deel_public_shield_sow__platform_fee") }}
 
       - name: additional_fee
         description: |
+          {{ doc("deel_public_shield_sow__additional_fee") }}
 
       - name: setup_fee
         description: |
-
-      - name: minimum_deposit_fee
-        description: |
-
-      - name: minimum_platform_fee
-        description: |
+          {{ doc("deel_public_shield_sow__setup_fee") }}
 
       - name: next_renewal_at
         description: |
+          {{ doc("deel_public_shield_msa_data__next_renewal_at") }}
 
       - name: sow_created_at
         description: |
+          {{ doc("deel_public_shield_sow__sow_created_at") }}
 
-      - name: sow_effective_date
+      - name: sow_effective_at
+        description: |
+          {{ doc("deel_public_shield_sow__sow_effective_at") }}
+
+      - name: completed_at
         description: |
 
-      - name: deleted_at
-        description: | 
+      - name: completion_date
+        description: |
+
+      - name: client_signed_at
+        description: |
+
+      - name: effective_date
+        description: |
+
+      - name: status
+        description: |
+
+      - name: created_at
+        description: |
+
+  - name: shield_agreements_data
+    description: |
+      Data Owner: Isin Pesch, Contractor Data Team
+      
+      Slack Channel ID: C05BA8N8F70      
+
+      DEV Owner: Hansel Mendoza, Shield Team
+
+      Final model of the deel_public.shield_agreements source.
+
+    columns:
+      - name: shield_agreement_id
+        description: |
+          {{ doc("deel_public_shield_agreements__shield_agreement_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: msa_contract_id
+        description: |
+          {{ doc("deel_public_shield_agreements__msa_contract_id") }}
+
+      - name: provider_legal_entity_id
+        description: |
+          {{ doc("deel_public_shield_agreements__provider_legal_entity_id") }}
+
+      - name: provider_organization_id
+        description: |
+          {{ doc("deel_public_shield_agreements__provider_organization_id") }}
+
+      - name: client_legal_entity_id
+        description: |
+          {{ doc("deel_public_shield_agreements__client_legal_entity_id") }}
+
+      - name: client_organization_id
+        description: |
+          {{ doc("deel_public_shield_agreements__client_organization_id") }}
+
+      - name: agreement_id
+        description: |
+          {{ doc("deel_public_shield_agreements__agreement_id") }}
+
+      - name: provider_id
+        description: |
+          {{ doc("deel_public_shield_agreements__provider_id") }}
+
+      - name: shielded_min_termination_notice_days
+        description: |
+          {{ doc("deel_public_shield_agreements__shielded_min_termination_notice_days") }}
+
+      - name: is_auto_sign_contracts_by_provider
+        description: |
+          {{ doc("deel_public_shield_agreements__is_auto_sign_contracts_by_provider") }}
+
+      - name: is_signed_off_platform
+        description: |
+          {{ doc("deel_public_shield_agreements__is_signed_off_platform") }}
+
+      - name: last_client_invitation_sent_at
+        description: |
+          {{ doc("deel_public_shield_agreements__last_client_invitation_sent_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_public_shield_agreements__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_public_shield_agreements__updated_at") }}
+
+  - name: shield_approvals
+    description: |
+      Data Owner: Isin Pesch, Contractor Data Team
+      
+      Slack Channel ID: C05BA8N8F70      
+
+      DEV Owner: Hansel Mendoza, Shield Team
+
+      Final model of the deel_public.shield_approvals source.
+
+    columns:
+      - name: shield_approval_id
+        description: |
+          {{ doc("deel_public_shield_approvals__shield_agreement_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: contract_id
+        description: |
+          {{ doc("deel_public_shield_approvals__contract_id") }}
+
+      - name: type
+        description: |
+          {{ doc("deel_public_shield_approvals__type") }}
+
+      - name: contract_name
+        description: |
+          {{ doc("deel_public_shield_approvals__contract_name") }}
+
+      - name: job_title
+        description: |
+          {{ doc("deel_public_shield_approvals__job_title") }}
+
+      - name: contract_scope
+        description: |
+          {{ doc("deel_public_shield_approvals__contract_scope") }}
+
+      - name: notice_period
+        description: |
+          {{ doc("deel_public_shield_approvals__notice_period") }}
+
+      - name: special_clauses
+        description: |
+          {{ doc("deel_public_shield_approvals__special_clauses") }}
+
+      - name: additional_documents
+        description: |
+          {{ doc("deel_public_shield_approvals__additional_documents") }}
+
+      - name: seniority_level
+        description: |
+          {{ doc("deel_public_shield_approvals__seniority_level") }}
+
+      - name: wav_review
+        description: |
+          {{ doc("deel_public_shield_approvals__wav_review") }}
+
+      - name: is_active
+        description: |
+          {{ doc("deel_public_shield_approvals__is_active") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_public_shield_approvals__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_public_shield_approvals__updated_at") }}
+
+  - name: deel_wav_review_requests
+    description: |
+      Data Owner: Isin Pesch, Contractor Data Team
+      
+      Slack Channel ID: C05BA8N8F70      
+
+      DEV Owner: Hansel Mendoza, Shield Team
+
+      This final model is for tracking wav request reviews for contracts.
+
+    columns:
+      - name: wav_review_request_id
+        description: |
+          {{ doc("deel_public_wav_review_requests__wav_review_request_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: contract_id
+        description: |
+          {{ doc("deel_public_wav_review_requests__contract_id") }}
+
+      - name: uploader_id
+        description: |
+          {{ doc("deel_public_wav_review_requests__uploader_id") }}
+
+      - name: reviewer_id
+        description: |
+          {{ doc("deel_public_wav_review_requests__reviewer_id") }}
+
+      - name: content_type
+        description: |
+          {{ doc("deel_public_wav_review_requests__content_type") }}
+
+      - name: original_filename
+        description: |
+          {{ doc("deel_public_wav_review_requests__original_filename") }}
+
+      - name: comment
+        description: |
+          {{ doc("deel_public_wav_review_requests__comment") }}
+
+      - name: uploader_type
+        description: |
+          {{ doc("deel_public_wav_review_requests__uploader_type") }}
+
+      - name: review_result
+        description: |
+          {{ doc("deel_public_wav_review_requests__review_result") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_public_wav_review_requests__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_public_wav_review_requests__updated_at") }}
+

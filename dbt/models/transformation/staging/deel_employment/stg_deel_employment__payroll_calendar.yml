@@ -1,9 +1,10 @@
 version: 2
 
-snapshots:
+models:
   - name: stg_deel_employment__payroll_calendar
     description: |
-      Data Owner: Yujun Liu
+      Data Owner: Yujun Liu, Payroll Analytics
+      Slack Channel ID: C05BGTUMZ9Q
 
       DEV Owner: N/A
 
@@ -14,3 +15,7 @@ snapshots:
         tests:
           - unique
           - not_null
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_employment_payroll_calendar__updated_at") }}

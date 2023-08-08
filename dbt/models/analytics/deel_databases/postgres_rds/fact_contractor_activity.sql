@@ -1,8 +1,10 @@
+-- fact_contractor_activity.sql
+
 {{ config(
-    materialized = "table",
+    materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = "postgres_rds",
-    tags = ["hourly", "transform"]
+    schema = 'postgres_rds',
+    tags = ['hourly']
 ) }}
 
 -- TODO: Use fact_contract_history as the base for these queries
@@ -12,17 +14,18 @@ with active_contractor_contracts as (
         d.date,
         c.contractor_profile_id as contractor_id,
         c.organization_id,
-        sum(case when c.contract_type != 'employee' then 1 else 0 end) as count_total_contracts_active,  -- eor and employee are duplicated
+        sum(case when c.contract_type != 'employee' then 1 else 0 end) as count_total_contracts_active, -- eor and employee are duplicated
         count(distinct c.client_profile_id) as count_unique_contracts_active,
         sum(case when c.contract_type = 'eor' then 1 else 0 end) as count_eor_contracts_active,
         sum(case when c.contract_type = 'eor' and ec.exclusivity_end > current_date() then 1 else 0 end) as count_exclusive_eor_contracts_active,
-        sum(case when c.contract_type = 'eor' 
+        sum(case when c.contract_type = 'eor'
             and (ec.exclusivity_end < current_date() or ec.exclusivity_end is null)
             then 1 else 0 end) as count_nonexclusive_eor_contracts_active,
         sum(case when c.contract_type = 'payg_milestones' then 1 else 0 end) as count_milestone_contracts_active,
         sum(case when c.contract_type = 'ongoing_time_based' then 1 else 0 end) as count_fixed_contracts_active,
         sum(case when c.contract_type in ('pay_as_you_go_time_based', 'payg_tasks') then 1 else 0 end) as count_payg_contracts_active,
-        sum(case when c.is_shielded = true then 1 else 0 end) as count_active_shielded_contracts
+        sum(case when c.is_shielded = true then 1 else 0 end) as count_active_shielded_contracts,
+        sum(case when c.contract_type in ('shield_msa', 'global_payroll', 'hris_direct_employee') then 1 else 0 end) as count_gp_contracts_active
     from 
         {{ ref('dim_date') }} d
         left join {{ ref('fact_contracts') }} c
@@ -31,11 +34,11 @@ with active_contractor_contracts as (
             and c.contract_id > 0
             and (
                 (c.status in ('in_progress', 'processing_payment', 'waiting_for_client_payment')  -- finished or still 'in_progress'
-                    and c.completed_at is null)  
+                    and c.completed_at is null)
                 or (c.status in ('completed', 'cancelled', 'user_cancelled')
                     and c.completed_at >= d.date)
                 )
-        left join {{ active_snapshot('eor_contract_snapshot') }} ec 
+        left join {{ ref('stg_deel_public__eor_contracts') }} ec
             on c.contract_id = ec.contract_id
     where 
         d.date <= current_date()
@@ -51,7 +54,7 @@ active_contractor_contracts_effective as (
         c.organization_id,
         sum(case when c.contract_type = 'eor' then 1 else 0 end) as count_eor_contracts_effective,
         sum(case when c.contract_type = 'eor' and ec.exclusivity_end > current_date() then 1 else 0 end) as count_exclusive_eor_contracts_effective,
-        sum(case when c.contract_type = 'eor' 
+        sum(case when c.contract_type = 'eor'
             and (ec.exclusivity_end < current_date() or ec.exclusivity_end is null)
             then 1 else 0 end) as count_nonexclusive_eor_contracts_effective
     from 
@@ -62,11 +65,11 @@ active_contractor_contracts_effective as (
             and c.contract_id > 0
             and (
                 (c.status in ('in_progress', 'processing_payment', 'waiting_for_client_payment')  -- finished or still 'in_progress'
-                    and c.completed_at is null)  
+                    and c.completed_at is null)
                 or (c.status in ('completed', 'cancelled', 'user_cancelled')
                     and c.completed_at >= d.date)
                 )
-        left join {{ active_snapshot('eor_contract_snapshot') }} ec 
+        left join {{ ref('stg_deel_public__eor_contracts') }} ec
             on c.contract_id = ec.contract_id
     where 
         d.date <= current_date() + interval '3 month'
@@ -201,6 +204,7 @@ first_full_outer as (
         coalesce(acc.count_fixed_contracts_active, 0) as count_fixed_contracts_active,
         coalesce(acc.count_payg_contracts_active, 0) as count_payg_contracts_active,
         coalesce(acc.count_active_shielded_contracts, 0) as count_active_shielded_contracts,
+        coalesce(acc.count_gp_contracts_active, 0) as count_gp_contracts_active,
         -- Contracts effective
         coalesce(acce.count_eor_contracts_effective, 0) as count_eor_contracts_effective,
         coalesce(acce.count_exclusive_eor_contracts_effective, 0) as count_exclusive_eor_contracts_effective,
@@ -230,6 +234,7 @@ second_full_outer as (
         ffo.count_fixed_contracts_active,
         ffo.count_payg_contracts_active,
         ffo.count_active_shielded_contracts,
+        ffo.count_gp_contracts_active,
         -- Contracts effective
         ffo.count_eor_contracts_effective,
         ffo.count_exclusive_eor_contracts_effective,
@@ -282,6 +287,7 @@ select
     sfo.count_fixed_contracts_active,
     sfo.count_payg_contracts_active,
     sfo.count_active_shielded_contracts,
+    sfo.count_gp_contracts_active,
     -- Contracts effective
     sfo.count_eor_contracts_effective,
     sfo.count_exclusive_eor_contracts_effective,

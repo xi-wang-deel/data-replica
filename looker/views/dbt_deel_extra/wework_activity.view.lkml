@@ -29,6 +29,7 @@ view: wework_activity {
   }
 
   dimension_group: activated_at {
+    group_label: "Activated At"
     type: time
     timeframes: [
       raw,
@@ -43,6 +44,7 @@ view: wework_activity {
   }
 
   dimension_group: cancelled_at {
+    group_label: "Cancelled At"
     type: time
     timeframes: [
       raw,
@@ -62,6 +64,7 @@ view: wework_activity {
   }
 
   dimension_group: created_at {
+    group_label: "Created At"
     type: time
     timeframes: [
       raw,
@@ -76,6 +79,7 @@ view: wework_activity {
   }
 
   dimension_group: date {
+    label: "Date"
     type: time
     timeframes: [
       raw,

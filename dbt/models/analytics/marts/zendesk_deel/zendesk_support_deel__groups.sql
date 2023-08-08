@@ -13,6 +13,7 @@ select
     -- Strings
     name,
     url,
+    group_category,
 
     -- Numerics
 

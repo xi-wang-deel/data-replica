@@ -6,8 +6,11 @@
     unique_key = 'referral_reward_id',
     strategy = 'check',
     check_cols = 'all',
+    enabled = false
   )
 }}
+
+-- this snapshot is disabled
 
 select
     id as referral_reward_id,

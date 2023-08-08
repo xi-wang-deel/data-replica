@@ -1,12 +1,18 @@
+-- fact_invoice_payments_transactions.sql
+
 {{ config(
-    materialized = "table",
+    materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = "postgres_rds",
-    tags = ["hourly", "transform"]
+    schema = 'postgres_rds',
+    tags = ['hourly', 'transform']
 ) }}
 
-select 
-    invoice_id,
-    payments_transaction_id
-from 
-    {{ active_snapshot('invoice_payments_transactions_snapshot') }}
+with final as (
+    select
+        invoice_id,
+        payments_transaction_id
+    from {{ ref('stg_deel_public__invoice_payments_transactions') }}
+)
+
+select *
+from final

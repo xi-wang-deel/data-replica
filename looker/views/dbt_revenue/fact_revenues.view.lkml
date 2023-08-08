@@ -164,6 +164,15 @@ view: revenues {
     sql: ${TABLE}."SALES_REVENUE_DATE" ;;
   }
 
+  dimension: is_delayed_revenue {
+    type: yesno
+    sql:
+      case
+        when date_trunc('month', ${TABLE}."REVENUE_DATE") != date_trunc('month', ${TABLE}."SALES_REVENUE_DATE") then TRUE
+        else FALSE
+      end ;;
+  }
+
   dimension_group: rev_day_of_month {
     type: time
     view_label: "_PoP"

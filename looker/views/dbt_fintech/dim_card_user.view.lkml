@@ -109,9 +109,9 @@ view: dim_card_user {
     sql: ${TABLE}."SERVICE_ID" ;;
   }
 
-  dimension: nium_compliance_status {
+  dimension: compliance_status {
     type: string
-    sql: ${TABLE}."NIUM_COMPLIANCE_STATUS" ;;
+    sql: ${TABLE}."COMPLIANCE_STATUS" ;;
   }
 
   dimension: customer_hash_id {

@@ -70,10 +70,9 @@ view: salesforce_opportunities {
     sql: ${TABLE}."SALES_QUALIFIED_DATE" ;;
   }
 
-  dimension: organization_id {
-    group_label: "IDs"
+  dimension: forecasting_category {
     type: string
-    sql: ${TABLE}."ORGANIZATION_ID" ;;
+    sql: ${TABLE}."FORECASTING_CATEGORY" ;;
   }
 
   dimension: opportunity_id {
@@ -98,6 +97,7 @@ view: salesforce_opportunities {
   }
 
   dimension: lost_reason {
+    group_label: "Loss Reason/Details"
     type: string
     sql: ${TABLE}."LOST_REASON" ;;
   }
@@ -108,16 +108,16 @@ view: salesforce_opportunities {
   }
 
   dimension: lost_sub_reason {
+    group_label: "Loss Reason/Details"
     type: string
     sql: ${TABLE}."LOST_SUB_REASON" ;;
   }
 
-  dimension: account_billing_country_name {
-    label: "Account Billing Country"
+  dimension: loss_detail {
+    group_label: "Loss Reason/Details"
     type: string
-    sql: ${TABLE}."ACCOUNT_BILLING_COUNTRY_NAME" ;;
+    sql: ${TABLE}."LOSS_DETAIL" ;;
   }
-
 
   dimension: product_code_list {
     group_label: "Opportunity Products"
@@ -128,14 +128,14 @@ view: salesforce_opportunities {
 
   dimension: is_multiple_product {
     group_label: "Opportunity Products"
-    description: "Distinct count of products related to opportunity. True if multiple different products are related to opportunity."
+    description: "True if the opportunity has more than one product code (e.g. EOR + GP)."
     type: yesno
     sql: CONTAINS(${TABLE}."PRODUCT_CODE_LIST", '|') ;;
   }
 
   dimension: eor_quantity {
     group_label: "Opportunity Products"
-    label: "# of EOR Products"
+    label: "# EOR Products"
     description: "Count of EOR products related to opportunity"
     type: number
     sql: ${TABLE}."EOR_QUANTITY" ;;
@@ -173,196 +173,39 @@ view: salesforce_opportunities {
     sql: ${TABLE}."DHR_QUANTITY" ;;
   }
 
-  dimension: opportunity_owner_country {
-    group_label: "Opportunity Owner Details"
+  dimension: opportunity_owner_id_opportunity_creation {
+    label: "Opportunity Owner ID - Opportunity Creation"
+    group_label: "IDs"
     type: string
-    sql: ${TABLE}."OPPORTUNITY_OWNER_COUNTRY" ;;
+    sql: ${TABLE}."OPPORTUNITY_OWNER_ID_OPPORTUNITY_CREATION" ;;
   }
 
   dimension: opportunity_owner_id {
-    group_label: "Opportunity Owner Details"
+    label: "Opportunity Owner ID - Current"
+    group_label: "IDs"
     type: string
     sql: ${TABLE}."OPPORTUNITY_OWNER_ID" ;;
   }
 
-  dimension: opportunity_owner_manager {
-    group_label: "Opportunity Owner Details"
+  dimension: opportunity_main_contact_id_opportunity_creation {
+    label: "Opportunity Main Contact ID - Opportunity Creation"
+    group_label: "IDs"
     type: string
-    sql: ${TABLE}."OPPORTUNITY_OWNER_MANAGER" ;;
+    sql: ${TABLE}."OPPORTUNITY_MAIN_CONTACT_ID_OPPORTUNITY_CREATION" ;;
   }
 
-  dimension: opportunity_owner_name {
-    group_label: "Opportunity Owner Details"
+  dimension: opportunity_sdr_owner_id_opportunity_creation {
+    label: "Opportunity SDR Owner ID - Opportunity Creation"
+    group_label: "IDs"
     type: string
-    sql: ${TABLE}."OPPORTUNITY_OWNER_NAME" ;;
-  }
-
-  dimension: opportunity_owner_region {
-    group_label: "Opportunity Owner Details"
-    type: string
-    sql: ${TABLE}."OPPORTUNITY_OWNER_REGION" ;;
-  }
-
-  dimension: opportunity_owner_sales_lead {
-    group_label: "Opportunity Owner Details"
-    type: string
-    sql: ${TABLE}."OPPORTUNITY_OWNER_SALES_LEAD" ;;
-  }
-
-  dimension: opportunity_owner_segment {
-    group_label: "Opportunity Owner Details"
-    type: string
-    sql: ${TABLE}."OPPORTUNITY_OWNER_SEGMENT" ;;
-  }
-
-  dimension: opportunity_owner_sub_region {
-    group_label: "Opportunity Owner Details"
-    type: string
-    sql: ${TABLE}."OPPORTUNITY_OWNER_SUB_REGION" ;;
-  }
-
-  dimension: opportunity_owner_team {
-    group_label: "Opportunity Owner Details"
-    type: string
-    sql: ${TABLE}."OPPORTUNITY_OWNER_TEAM" ;;
-  }
-
-  dimension: opportunity_owner_title {
-    group_label: "Opportunity Owner Details"
-    type: string
-    sql: ${TABLE}."OPPORTUNITY_OWNER_TITLE" ;;
-  }
-
-  dimension: opportunity_owner_role {
-    group_label: "Opportunity Owner Details"
-    type: string
-    sql: ${TABLE}."OPPORTUNITY_OWNER_ROLE" ;;
-  }
-
-  dimension: opportunity_owner_deel_department {
-    group_label: "Opportunity Owner Details"
-    type: string
-    sql: ${TABLE}."OPPORTUNITY_OWNER_DEEL_DEPARTMENT" ;;
-  }
-
-  dimension: opportunity_owner_seniority_level {
-    group_label: "Opportunity Owner Details"
-    type: string
-    sql: ${TABLE}."OPPORTUNITY_OWNER_SENIORITY_LEVEL" ;;
-  }
-
-  dimension: opportunity_owner_is_manager {
-    group_label: "Opportunity Owner Details"
-    type: string
-    sql: ${TABLE}."OPPORTUNITY_OWNER_IS_MANAGER" ;;
-  }
-
-  dimension: opportunity_owner_products {
-    group_label: "Opportunity Owner Details"
-    type: string
-    sql: ${TABLE}."OPPORTUNITY_OWNER_PRODUCTS" ;;
-  }
-
-  dimension: opportunity_owner_region_tier {
-    group_label: "Opportunity Owner Details"
-    type: string
-    sql: ${TABLE}."OPPORTUNITY_OWNER_REGION_TIER" ;;
-  }
-
-  dimension: opportunity_sdr_owner_country {
-    group_label: "SDR Owner Details"
-    type: string
-    sql: ${TABLE}."OPPORTUNITY_SDR_OWNER_COUNTRY" ;;
+    sql: ${TABLE}."OPPORTUNITY_SDR_OWNER_ID_OPPORTUNITY_CREATION" ;;
   }
 
   dimension: opportunity_sdr_owner_id {
+    label: "Opportunity SDR Owner ID - Current"
     group_label: "IDs"
     type: string
     sql: ${TABLE}."OPPORTUNITY_SDR_OWNER_ID" ;;
-  }
-
-  dimension: opportunity_sdr_owner_name {
-    group_label: "SDR Owner Details"
-    type: string
-    sql: ${TABLE}."OPPORTUNITY_SDR_OWNER_NAME" ;;
-  }
-
-  dimension: opportunity_sdr_owner_region {
-    group_label: "SDR Owner Details"
-    type: string
-    sql: ${TABLE}."OPPORTUNITY_SDR_OWNER_REGION" ;;
-  }
-
-  dimension: opportunity_sdr_owner_sales_lead {
-    group_label: "SDR Owner Details"
-    type: string
-    sql: ${TABLE}."OPPORTUNITY_SDR_OWNER_SALES_LEAD" ;;
-  }
-
-  dimension: opportunity_sdr_owner_manager {
-    group_label: "SDR Owner Details"
-    type: string
-    sql: ${TABLE}."OPPORTUNITY_SDR_OWNER_MANAGER" ;;
-  }
-
-  dimension: opportunity_sdr_owner_segment {
-    group_label: "SDR Owner Details"
-    type: string
-    sql: ${TABLE}."OPPORTUNITY_SDR_OWNER_SEGMENT" ;;
-  }
-
-  dimension: opportunity_sdr_owner_sub_region {
-    group_label: "SDR Owner Details"
-    type: string
-    sql: ${TABLE}."OPPORTUNITY_SDR_OWNER_SUB_REGION" ;;
-  }
-
-  dimension: opportunity_sdr_owner_team {
-    group_label: "SDR Owner Details"
-    type: string
-    sql: ${TABLE}."OPPORTUNITY_SDR_OWNER_TEAM" ;;
-  }
-
-  dimension: opportunity_sdr_owner_title {
-    group_label: "SDR Owner Details"
-    type: string
-    sql: ${TABLE}."OPPORTUNITY_SDR_OWNER_TITLE" ;;
-  }
-
-  dimension: opportunity_sdr_owner_role {
-    group_label: "SDR Owner Details"
-    type: string
-    sql: ${TABLE}."OPPORTUNITY_SDR_OWNER_ROLE" ;;
-  }
-
-  dimension: opportunity_sdr_owner_deel_department {
-    group_label: "SDR Owner Details"
-    type: string
-    sql: ${TABLE}."OPPORTUNITY_SDR_OWNER_DEEL_DEPARTMENT" ;;
-  }
-
-  dimension: opportunity_sdr_owner_seniority_level {
-    group_label: "SDR Owner Details"
-    type: string
-    sql: ${TABLE}."OPPORTUNITY_SDR_OWNER_SENIORITY_LEVEL" ;;
-  }
-
-  dimension: opportunity_sdr_owner_is_manager {
-    group_label: "SDR Owner Details"
-    type: string
-    sql: ${TABLE}."OPPORTUNITY_SDR_OWNER_IS_MANAGER" ;;
-  }
-
-  dimension: opportunity_sdr_owner_products {
-    group_label: "SDR Owner Details"
-    type: string
-    sql: ${TABLE}."OPPORTUNITY_SDR_OWNER_PRODUCTS" ;;
-  }
-
-  dimension: opportunity_sdr_owner_region_tier {
-    group_label: "SDR Owner Details"
-    type: string
-    sql: ${TABLE}."OPPORTUNITY_SDR_OWNER_REGION_TIER" ;;
   }
 
   dimension: stage_name {
@@ -390,6 +233,12 @@ view: salesforce_opportunities {
     sql: date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${TABLE}."OPPORTUNITY_CREATED_AT" )  ;;
   }
 
+  dimension: mtd_sales_qualified_flag  {
+    type: yesno
+    hidden: yes
+    sql: date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${TABLE}."SALES_QUALIFIED_DATE" )  ;;
+  }
+
 
   ##########################
   #---DYNAMIC DIMENSIONS---#
@@ -400,9 +249,19 @@ view: salesforce_opportunities {
     group_label: "Dynamic Dimension"
     sql:
       case
-        when {% parameter salesforce_opportunities.period_component %} = 'Day' then  ${opportunity_created_date}
-        when {% parameter salesforce_opportunities.period_component %} = 'Month' then ${opportunity_created_month}
-        when {% parameter salesforce_opportunities.period_component %} = 'Quarter' then ${opportunity_created_quarter}
+        when {% parameter salesforce_opportunities.period_component %} = 'Day' then  to_char(${opportunity_created_date})
+        when {% parameter salesforce_opportunities.period_component %} = 'Month' then to_char(${opportunity_created_month})
+        when {% parameter salesforce_opportunities.period_component %} = 'Quarter' then to_char(${opportunity_created_quarter})
+      end ;;
+  }
+
+  dimension: d_opportunity_sales_qualified_date {
+    group_label: "Dynamic Dimension"
+    sql:
+      case
+        when {% parameter salesforce_opportunities.period_component %} = 'Day' then  to_char(${sales_qualified_date})
+        when {% parameter salesforce_opportunities.period_component %} = 'Month' then to_char(${sales_qualified_month})
+        when {% parameter salesforce_opportunities.period_component %} = 'Quarter' then to_char(${sales_qualified_quarter})
       end ;;
   }
 
@@ -410,9 +269,9 @@ view: salesforce_opportunities {
     group_label: "Dynamic Dimension"
     sql:
         case
-          when {% parameter salesforce_opportunities.period_component %} = 'Day' then  ${opportunity_close_date}
-          when {% parameter salesforce_opportunities.period_component %} = 'Month' then ${opportunity_close_month}
-          when {% parameter salesforce_opportunities.period_component %} = 'Quarter' then ${opportunity_close_quarter}
+          when {% parameter salesforce_opportunities.period_component %} = 'Day' then  to_char(${opportunity_close_date})
+          when {% parameter salesforce_opportunities.period_component %} = 'Month' then to_char(${opportunity_close_month})
+          when {% parameter salesforce_opportunities.period_component %} = 'Quarter' then to_char(${opportunity_close_quarter})
         end ;;
   }
 
@@ -423,12 +282,16 @@ view: salesforce_opportunities {
 
   measure: num_opportunities {
     type: count
+    label: "# Opportunity"
+    description: "Count of Opportunities created"
     group_label: "Counts"
     drill_fields: [drill_set*]
   }
 
   measure: num_closed_opportunities {
     type: count
+    label: "# Closed Opportunity"
+    description: "Count of Opportunities closed"
     group_label: "Counts"
     drill_fields: [drill_set*]
     filters: [opportunity_close_date: "-NULL",
@@ -437,6 +300,8 @@ view: salesforce_opportunities {
 
   measure: num_closed_won_opportunities {
     type: count
+    label: "# Closed Won Opportunity"
+    description: "Count of Opportunities closed as Won"
     group_label: "Counts"
     drill_fields: [drill_set*]
     filters: [opportunity_close_date: "-NULL",
@@ -445,6 +310,8 @@ view: salesforce_opportunities {
 
   measure: num_opportunities_mtd {
     type: count
+    label: "# Opportunity MtD"
+    description: "Count of Opportunities created, month to date"
     group_label: "Counts"
     filters: [mtd_created_flag: "Yes"]
     drill_fields: [drill_set*]
@@ -452,6 +319,8 @@ view: salesforce_opportunities {
 
   measure: num_closed_opportunities_mtd {
     type: count
+    label: "# Closed Opportunity MtD"
+    description: "Count of Opportunities closed, month to date"
     group_label: "Counts"
     drill_fields: [drill_set*]
     filters: [opportunity_close_date: "-NULL",
@@ -461,6 +330,8 @@ view: salesforce_opportunities {
 
   measure: num_closed_won_opportunities_mtd {
     type: count
+    label: "# Closed Won Opportunity MtD"
+    description: "Count of Opportunities closed as Won, month to date"
     group_label: "Counts"
     drill_fields: [drill_set*]
     filters: [opportunity_close_date: "-NULL",
@@ -471,11 +342,25 @@ view: salesforce_opportunities {
 
   measure: num_sales_qualified_opportunities {
     type: count
+    label: "# SQO"
+    description: "Count of sales qualified Opportunities"
     group_label: "Counts"
     drill_fields: [drill_set*]
     filters: [
       sales_qualified_date: "-NULL"
       ]
+  }
+
+  measure: num_sales_qualified_opportunities_mtd {
+    type: count
+    label: "# SQO MtD"
+    description: "Count of sales qualified Opportunities, month to date"
+    group_label: "Counts"
+    drill_fields: [drill_set*]
+    filters: [
+      sales_qualified_date: "-NULL",
+      mtd_sales_qualified_flag: "Yes"
+    ]
   }
 
   measure: sum_ic_product {
@@ -488,7 +373,7 @@ view: salesforce_opportunities {
   }
   measure: sum_ic_product_mtd {
     group_label: "Counts"
-    label: "Sum of IC Products MTD"
+    label: "Sum of IC Products MtD"
     type: sum
     #description: "The total number of expected ICs, given for each opportunity at creation time"
     sql: case when date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${TABLE}."OPPORTUNITY_CREATED_AT" )
@@ -507,7 +392,7 @@ view: salesforce_opportunities {
 
   measure: sum_eor_product_mtd {
     group_label: "Counts"
-    label: "Sum of EOR Products MTD"
+    label: "Sum of EOR Products MtD"
     type: sum
     #description: "The total number of expected EORs, given for each opportunity at creation time"
     sql: case when date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${TABLE}."OPPORTUNITY_CREATED_AT" )
@@ -538,21 +423,21 @@ view: salesforce_opportunities {
   }
 
   measure: num_opportunities_created_from_prospects {
-    label: "# Created From Prospect"
+    label: "# Opps Created From Prospect"
     group_label: "Counts"
     type: count
     filters: [is_created_from_prospect: "Yes"]
   }
 
   measure: num_opportunities_created_from_scratch {
-    label: "# Created From Scratch"
+    label: "# Opps Created From Scratch"
     group_label: "Counts"
     type: count
     filters: [is_created_from_prospect: "No"]
   }
 
   measure: perc_created_from_prospects {
-    label: "% Created From Prospect"
+    label: "% Opps Created From Prospect"
     group_label: "Ratios"
     type: number
     sql: 1.0 * ${num_opportunities_created_from_prospects} / nullif(${num_opportunities}, 0) ;;
@@ -560,7 +445,7 @@ view: salesforce_opportunities {
   }
 
   measure: perc_created_from_scratch {
-    label: "% Created From Scratch"
+    label: "% Opps Created From Scratch"
     group_label: "Ratios"
     type: number
     sql: 1.0 * ${num_opportunities_created_from_scratch} / nullif(${num_opportunities}, 0) ;;
@@ -569,7 +454,7 @@ view: salesforce_opportunities {
   }
 
   set: drill_set {
-    fields: [organization_id, opportunity_name, opportunity_created_date, opportunity_close_date, opportunity_owner_name, stage_name, opportunity_sdr_owner_name]
+    fields: [opportunity_name, opportunity_created_date, sales_qualified_date, opportunity_close_date, opportunity_owner_id, stage_name, opportunity_sdr_owner_id]
   }
 
   ########################
@@ -589,7 +474,7 @@ view: salesforce_opportunities {
       {% else %}
         ${days_sales_cycle}
       {% endif %};;
-    drill_fields: [organization_id, opportunity_name, opportunity_created_date, opportunity_close_date, days_sales_cycle, stage_name, opportunity_owner_name]
+    drill_fields: [opportunity_name, opportunity_created_date, opportunity_close_date, days_sales_cycle, stage_name, opportunity_owner_id]
   }
 
   measure: d_closed {
@@ -601,6 +486,19 @@ view: salesforce_opportunities {
         ${num_closed_opportunities_mtd}
       {% else %}
         ${num_closed_opportunities}
+      {% endif %};;
+    drill_fields: [drill_set*]
+  }
+
+  measure: d_sqo {
+    type: number
+    group_label: "Dynamic Measures"
+    label_from_parameter: metric_aggregation_level
+    sql:
+      {% if  metric_aggregation_level._parameter_value == 'MTD' %}
+        ${num_sales_qualified_opportunities_mtd}
+      {% else %}
+        ${num_sales_qualified_opportunities}
       {% endif %};;
     drill_fields: [drill_set*]
   }
@@ -704,19 +602,65 @@ view: salesforce_opportunities {
   #---   USER FILTERS  ---#
   #########################
 
-  filter: first_period_filter {
-    view_label: "_PoP"
-    group_label: "Arbitrary Period Comparisons"
-    description: "Choose the first date range to compare against."
-    type: date
-  }
+  #filter: first_period_filter {
+  #  view_label: "_PoP"
+  #  group_label: "Arbitrary Period Comparisons"
+  #  description: "Choose the first date range to compare against."
+  #  type: date
+  #}
 
-  filter: second_period_filter {
-    view_label: "_PoP"
-    group_label: "Arbitrary Period Comparisons"
-    description: "Choose the second date range to compare to."
-    type: date
-  }
+  #filter: second_period_filter {
+  #  view_label: "_PoP"
+  #  group_label: "Arbitrary Period Comparisons"
+  #  description: "Choose the second date range to compare to."
+  #  type: date
+  #}
 
+  set: opportunities_dimensions {
+    fields: [
+      opportunity_close_raw,
+      opportunity_close_date,
+      opportunity_close_week,
+      opportunity_close_month,
+      opportunity_close_quarter,
+      opportunity_close_year,
+      opportunity_created_raw,
+      opportunity_created_time,
+      opportunity_created_date,
+      opportunity_created_week,
+      opportunity_created_month,
+      opportunity_created_quarter,
+      opportunity_created_year,
+      first_demo_date,
+      first_demo_week,
+      first_demo_month,
+      first_demo_quarter,
+      first_demo_year,
+      sales_qualified_date,
+      sales_qualified_day_of_month,
+      sales_qualified_week,
+      sales_qualified_month,
+      sales_qualified_quarter,
+      sales_qualified_year,
+      account_id,
+      is_won,
+      opportunity_id,
+      opportunity_name,
+      opportunity_type,
+      opportunity_lead_source,
+      lost_reason,
+      is_created_from_prospect,
+      lost_sub_reason,
+      product_code_list,
+      is_multiple_product,
+      opportunity_owner_id,
+      stage_name,
+      d_opportunity_created_date,
+      d_opportunity_close_date,
+      period_component,
+      forecasting_category,
+      loss_detail
+      ]
+  }
 
 }

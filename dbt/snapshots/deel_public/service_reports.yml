@@ -5,6 +5,8 @@ snapshots:
     description: |
       Data Owner: Isin Pesch, Contractor Data Team
 
+      Slack Channel ID: C05BA8N8F70
+
       DEV Owner: Egor Yatsuk, Contracts Extra Team
 
       Snapshot of the service reports table to keep a record of the slowly changing variables in the table (e.g. status) 
@@ -89,4 +91,3 @@ snapshots:
       - name: status
         description: |
           {{ doc("deel_public_service_reports__public_id") }}
-

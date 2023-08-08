@@ -6,8 +6,11 @@
     unique_key = 'payroll_event_id',
     strategy = 'check',
     check_cols = 'all',
+    enabled = false
   )
 }}
+
+-- this snapshot is disabled
 
 select
     id as payroll_event_id,

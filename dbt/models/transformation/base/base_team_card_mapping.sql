@@ -11,9 +11,9 @@ with contractor_team as (
         team_id,
         created_at::date as start_date,
         dbt_valid_to::date as end_date
-    from 
+    from
         {{ ref('contract_snapshot') }}
-    where 
+    where
         team_id is not null
         and contractor_profile_id is not null
     qualify row_number() over (partition by contract_id order by dbt_valid_from) = 1

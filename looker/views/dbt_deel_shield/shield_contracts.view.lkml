@@ -180,4 +180,33 @@ view: shield_contracts {
     sql: ${hours_deel_signs_after_last_party} ;;
     value_format: "0.00"
   }
+
+  parameter: created_at_parameter {
+    type: unquoted
+    allowed_value: {
+      label: "Break down by Month"
+      value: "month"
+    }
+    allowed_value: {
+      label: "Break down by Week"
+      value: "week"
+    }
+    allowed_value: {
+      label: "Break down by Day"
+      value: "day"
+    }
+  }
+
+  dimension: created_at_dynamic {
+    sql:
+    {% if created_at_parameter._parameter_value == 'month' %}
+      ${created_month}
+    {% elsif created_at_parameter._parameter_value == 'week' %}
+      ${created_week}
+    {% elsif created_at_parameter._parameter_value == 'day' %}
+      ${created_date}
+    {% else %}
+      ${created_date}
+    {% endif %};;
+  }
 }

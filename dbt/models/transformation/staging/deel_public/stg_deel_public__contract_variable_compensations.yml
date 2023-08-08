@@ -1,0 +1,72 @@
+version: 2
+
+models:
+  - name: stg_deel_public__contract_variable_compensations
+    description: |
+      Data Owner: Isin Pesch, Contractor Data Team
+      
+      Slack Channel ID: C05BA8N8F70      
+
+      DEV Owner: Georgiana Calancea, Framework Team
+
+      Staging model showing variable compensations that are associated with contracts
+
+    columns:
+      - name: variable_compensation_id
+        description: |
+          {{ doc("deel_public_contract_variable_compensations__variable_compensation_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: original_variable_compensation_id
+        description: |
+          {{ doc("deel_public_contract_variable_compensations__original_variable_compensation_id") }}
+
+      - name: title
+        description: |
+          {{ doc("deel_public_contract_variable_compensations__title") }}
+
+      - name: currency
+        description: |
+          {{ doc("deel_public_contract_variable_compensations__currency") }}
+
+      - name: conditions
+        description: |
+          {{ doc("deel_public_contract_variable_compensations__conditions") }}
+
+      - name: type
+        description: |
+          {{ doc("deel_public_contract_variable_compensations__type") }}
+
+      - name: frequency
+        description: |
+          {{ doc("deel_public_contract_variable_compensations__frequency") }}
+
+      - name: attachment_key
+        description: |
+          {{ doc("deel_public_contract_variable_compensations__attachment_key") }}
+
+      - name: attachment_file_name
+        description: |
+          {{ doc("deel_public_contract_variable_compensations__attachment_file_name") }}
+
+      - name: status
+        description: |
+          {{ doc("deel_public_contract_variable_compensations__status") }}
+
+      - name: compensation_amount
+        description: |
+          {{ doc("deel_public_contract_variable_compensations__compensation_amount") }}
+
+      - name: effective_date
+        description: |
+          {{ doc("deel_public_contract_variable_compensations__effective_date") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_public_contract_variable_compensations__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_public_contract_variable_compensations__updated_at") }}

@@ -1,4 +1,4 @@
-include: "tickets.explore.lkml"
+#include: "tickets.explore.lkml"
 
 # Calculates the "Closed Date" for each ticket (i.e. date diff between when status was last changed to "closed" and ticket created date)
 view: tickets_close_dates {
@@ -71,10 +71,10 @@ view: tickets_close_dates {
     type: string
     sql:
     CASE
-    WHEN {% parameter timeframe_picker %} = 'Date' THEN ${close_date}
-    WHEN {% parameter timeframe_picker %} = 'Week' THEN ${close_week}
-    WHEN {% parameter timeframe_picker %} = 'Month' THEN ${close_month}
-    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN ${close_quarter}
+    WHEN {% parameter timeframe_picker %} = 'Date' THEN to_char(${close_date})
+    WHEN {% parameter timeframe_picker %} = 'Week' THEN to_char(${close_week})
+    WHEN {% parameter timeframe_picker %} = 'Month' THEN to_char(${close_month})
+    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN to_char(${close_quarter})
     END ;;
   }
 ########################

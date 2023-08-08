@@ -10,7 +10,7 @@ with conversion as (
         conversion_date,
         from_currency,
         to_currency,
-        fx_rate
+        fx_rate as fx_rate_from_forex
     from {{ ref('int_forex') }}
 ),
 
@@ -28,7 +28,8 @@ base as (
         tr.currency,
         abs(tr.amount)::numeric(38,8) as rev_amount,
         coalesce(inv.currency_rates['rates'][tr.currency], 1)::numeric(38,8) as tr_rate,
-        iff(tr.currency not like 'USD%' and tr_rate = 1, c.fx_rate, tr_rate) as rate,
+        c.fx_rate_from_forex,
+        iff(tr.currency not like 'USD%' and tr_rate = 1, c.fx_rate_from_forex, tr_rate) as rate,
         inv.currency_rates['risks'][tr.currency]::numeric(38,8) as fx_risks,
         inv.currency_rates['risk']::numeric(38,8) as fx_risk,
         rate * (1 + coalesce(fx_risks, fx_risk, 0)) as fx_rate
@@ -56,6 +57,7 @@ select
     paid_at,
     status,
     currency,
+    fx_rate_from_forex,
     fx_rate,
     fx_risks,
     fx_risk,

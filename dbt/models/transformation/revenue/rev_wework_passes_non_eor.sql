@@ -9,12 +9,13 @@ with conversion as (
         conversion_date,
         from_currency,
         to_currency,
-        fx_rate
+        fx_rate as fx_rate_from_forex
     from {{ ref('int_forex') }}
 ),
 
 wework_fees_non_eor as (
     select
+        sr.servicereports_id as report_id,
         tr.transaction_id,
         inv.invoice_id,
         inv.invoice_oid,
@@ -32,7 +33,7 @@ wework_fees_non_eor as (
         tr.currency,
 
         -- should we take the amount from transactions or somewhere else?
-        abs(tr.amount) as rev_amount,
+        abs(coalesce(tr.amount, sr.amount)) as rev_amount,
         coalesce(inv.currency_rates['rates'][tr.currency],1)::numeric(38,8) as rate,
         inv.currency_rates['risks'][tr.currency]::numeric(38,8) as fx_risks,
         inv.currency_rates['risk']::numeric(38,8) as fx_risk,
@@ -49,30 +50,30 @@ wework_fees_non_eor as (
                 on ww.wework_id = sr.wework_access_id
                 -- filtering for wework
                 and sr.type = 'wework_access'
-                and sr.status = 'paid'
+                and sr.status in ('pending', 'preprocessing', 'processing', 'paid', 'open')
 
             join {{ date_snapshot('invoices_snapshot', 'invoice_id') }} inv
                 on sr.invoice_id = inv.invoice_id
-                and (inv.status = 'paid'
-                or (inv.status = 'processing'
-                    and inv.paid_at is not null))
+                and inv.status in ('pending', 'preprocessing', 'processing', 'paid', 'open', 'credited')
                     -- the (inv.processed_at is not null) has been commented out as it would include refunds
                     --or (inv.processed_at is not null))
                 -- filtering for wework contract_ids (should be redundant given filter above but keeping to be sure)
                 and inv.contract_id in (-225, -228)
 
-            join {{ date_snapshot('transactions_snapshot', 'transaction_id') }} tr
+            left join {{ date_snapshot('transactions_snapshot', 'transaction_id') }} tr
                 on tr.invoice_id = inv.invoice_id
-                and tr.transaction_type = 'pay_out'
+                and (tr.transaction_type = 'pay_out'
+                        or tr.transaction_type is null)
 
             join {{ date_snapshot('teams_snapshot', 'team_id') }} te
                 on coalesce(c.team_id, tr.team_id, inv.team_id) = te.team_id
                 and te.organization_id != 34305
-    group by
-        1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19
+
+    {{ dbt_utils.group_by(21) }}
 )
 
 select
+    wfne.report_id,
     wfne.transaction_id,
     wfne.invoice_id,
     wfne.invoice_oid,
@@ -94,8 +95,9 @@ select
     wfne.fx_risks,
     wfne.fx_risk,
     wfne._fx_rate,
-    iff(wfne.currency not like 'USD%' and wfne.rate = 1, c.fx_rate, wfne._fx_rate) as fx_rate,
-    wfne.rev_amount / iff(wfne.currency not like 'USD%' and wfne.rate = 1, c.fx_rate, wfne._fx_rate) as amount_usd
+    c.fx_rate_from_forex,
+    iff(wfne.currency not like 'USD%' and wfne.rate = 1, c.fx_rate_from_forex, wfne._fx_rate) as fx_rate,
+    wfne.rev_amount / iff(wfne.currency not like 'USD%' and wfne.rate = 1, c.fx_rate_from_forex, wfne._fx_rate) as amount_usd
 from
     wework_fees_non_eor wfne
     left join conversion c

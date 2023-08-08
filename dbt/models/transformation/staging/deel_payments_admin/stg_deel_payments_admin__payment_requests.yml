@@ -1,0 +1,19 @@
+version: 2
+
+models:
+  - name: stg_deel_payments_admin__payment_requests
+    description: |
+      Data Owner: Connectivity & Fintech
+      
+      Slack Channel ID: C05BE04PLTF
+      
+      DEV Owner: ...
+
+      This staging file is for prearing the deel_payments_admin.paymentrequests source.
+
+    columns:
+      - name: request_id
+        description: ''
+        tests:
+          - unique
+          - not_null

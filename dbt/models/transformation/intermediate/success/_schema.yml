@@ -9,7 +9,7 @@ models:
     description: |
       Data Owner: Trevor Pahigian, Revenue & Growth
       
-      Slack Channel ID: TBD     
+      Slack Channel ID: C05B2CB4THD     
       
       This table is designed to output the individual contracts that could contribute to the PTS metric for onboarding. A row in this table represents a contract at an organization. We include all contracts that were active on the organization's Target Active Start Date. 
       
@@ -34,10 +34,6 @@ models:
         description: |
           {{ doc("int_pts_contracts__contract_type") }}
 
-      - name: contract_type_group
-        description: |
-          {{ doc("contract_type_group") }}
-
       - name: eors_first_pay_cycle
         description: |
           {{ doc("stg_vitally_deel_accounts__eors_first_pay_cycle") }}
@@ -57,10 +53,6 @@ models:
       - name: pts_target_active_contracts
         description: |
           {{ doc("stg_vitally_deel_accounts__pts_target_active_contracts") }}
-
-      - name: is_shielded
-        description: |
-          {{ doc("int_pts_contracts__is_shielded") }}
 
       - name: is_active_on_target_date
         description: |
@@ -338,6 +330,10 @@ models:
         description: |
           {{ doc("fact_churn_and_retention__is_org_wework") }}
 
+      - name: is_org_provided
+        description: |
+          {{ doc("fact_churn_and_retention__is_org_provided") }}
+
       - name: is_org_hofy
         description: |
           {{ doc("fact_churn_and_retention__is_org_hofy") }}
@@ -345,6 +341,10 @@ models:
       - name: is_org_nda
         description: |
           {{ doc("fact_churn_and_retention__is_org_nda") }}
+
+      - name: is_org_dpa
+        description: |
+          {{ doc("fact_churn_and_retention__is_org_dpa") }}
 
       - name: is_org_shield
         description: |
@@ -360,7 +360,7 @@ models:
 
       - name: was_migrated_to_gp
         description: | 
-          {{ doc("deel_public_eor_eor_contracts__was_migrated_to_gp") }}
+          {{ doc("deel_public_eor_contracts__was_migrated_to_gp") }}
 
       - name: is_discount_end
         description: |
@@ -557,6 +557,10 @@ models:
         description: |
           {{ doc("stg_typeform_deel_api_data__organization_id") }}
 
+      - name: org_country_key
+        description: |
+          {{ doc("int_csat_typeform__org_country_key") }}
+
       - name: profile_id
         description: |
           {{ doc("stg_typeform_deel_api_data__profile_id") }}
@@ -572,6 +576,10 @@ models:
       - name: endpoint
         description: |
           {{ doc("stg_typeform_deel_api_data__endpoint") }}    
+
+      - name: country_name
+        description: |
+          {{ doc("stg_typeform_deel_api_data__country_name") }}              
 
       - name: profile_email
         description: |
@@ -806,181 +814,6 @@ models:
 # Vitally API Models
 #------------------------------
 
-
-  - name: int_cs_leaderboard
-    description: |
-      Data Owner: Trevor Pahigian, Revenue & Growth
-      
-      Slack Channel ID: C05B2CB4THD
-            
-      This model is designed to output the records from the Vitally API needed to create the CS leaderboard. This will provide a record per OBM and CSM assignment, as well as any notes and taks that an OBM or CSM has associated with them. 
-      
-      For both CSM and OBM records, we filter to ONLY include where the assignee has either a Customer Success, Onboarding, or Support sub_department field in Salesforce.
-    columns:
-      - name: cs_leaderboard_id
-        description: |
-          {{ doc("int_cs_leaderboard__cs_leaderboard_id") }}
-        tests:
-          - unique
-          - not_null
-
-      - name: vitally_object_id
-        description: |
-          {{ doc("int_vitally_objects__vitally_object_id") }}
-
-      - name: organization_id
-        description: |
-          {{ doc("stg_vitally_deel_accounts__organization_id") }}
-
-      - name: category_id
-        description: |
-          {{ doc("stg_vitally_deel_category__category_id") }}
-
-      - name: assignee_name
-        description: |
-          {{ doc("stg_vitally_deel_admins__name") }}
-
-      - name: assignee_email
-        description: |
-          {{ doc("stg_vitally_deel_admins__email") }}
-
-      - name: obm_manager_email
-        description: |
-          {{ doc("stg_vitally_deel_accounts__obm_manager_email") }}
-
-      - name: category_name
-        description: |
-          {{ doc("stg_vitally_deel_category__name") }}
-
-      - name: type
-        description: |
-          {{ doc("int_vitally_objects__type") }}
-
-      - name: vitally_link
-        description: |
-          {{ doc("stg_vitally_deel_notes__vitally_link") }}
-
-      - name: title
-        description: |
-          {{ doc("stg_vitally_deel_notes__subject") }}
-
-      - name: description
-        description: |
-          {{ doc("stg_vitally_deel_notes__note") }}
-
-      - name: project_name
-        description: |
-          {{ doc("stg_vitally_deel_tasks__project_name") }}
-
-      - name: stage
-        description: |
-          {{ doc("stg_vitally_deel_notes__stage") }}
-
-      - name: false_handoff_reason
-        description: |
-          {{ doc("stg_vitally_deel_notes__false_handoff_reason") }}          
-
-      - name: onboarding_status
-        description: |
-          {{ doc("stg_vitally_deel_accounts__onboarding_status") }}
-
-      - name: handoff_tier
-        description: |
-          {{ doc("stg_vitally_deel_accounts__handoff_tier") }}
-
-      - name: cs_customer_tier
-        description: |
-          {{ doc("stg_vitally_deel_accounts__cs_customer_tier") }}
-
-      - name: leaderboard_type
-        description: |
-          {{ doc("int_cs_leaderboard__leaderboard_type") }}
-
-      - name: number_of_eors
-        description: |
-          {{ doc("stg_vitally_deel_notes__number_of_eors") }}
-
-      - name: health_score
-        description: |
-          {{ doc("stg_vitally_deel_accounts__health_score") }}
-
-      - name: initial_mrr
-        description: |
-          {{ doc("stg_vitally_deel_accounts__initial_mrr") }}          
-
-      - name: has_csm_sent_in_last_30d
-        description: |
-          {{ doc("stg_vitally_deel_accounts__has_csm_sent_in_last_30d") }}
-
-      - name: has_csm_received_in_last_30d
-        description: |
-          {{ doc("stg_vitally_deel_accounts__has_csm_received_in_last_30d") }}        
-
-      - name: is_qbr_declined
-        description: |
-          {{ doc("stg_vitally_deel_notes__is_qbr_declined") }}
-
-      - name: is_organization_churned_vitally
-        description: |
-          {{ doc("stg_vitally_deel_accounts__is_organization_churned_vitally") }}
-
-      - name: is_current_assignment
-        description: |
-          {{ doc("int_cs_leaderboard__is_current_assignment") }}
-
-      - name: is_onboarding_abandoned
-        description: |
-          {{ doc("stg_vitally_deel_accounts__is_onboarding_abandoned") }}
-
-      - name: is_onboarding_abandonment_addressable
-        description: |
-          {{ doc("stg_vitally_deel_accounts__is_onboarding_abandonment_addressable") }}          
-
-      - name: offboarding_date
-        description: |
-          {{ doc("stg_vitally_deel_notes__offboarding_date") }}
-
-      - name: onboarding_complete_date
-        description: |
-          {{ doc("stg_vitally_deel_accounts__onboarding_complete_date") }}
-
-      - name: onboarding_abandonment_date
-        description: |
-          {{ doc("stg_vitally_deel_accounts__onboarding_abandonment_date") }}
-
-      - name: due_date
-        description: |
-          {{ doc("stg_vitally_deel_tasks__due_date") }}
-
-      - name: completed_date
-        description: |
-          {{ doc("stg_vitally_deel_notes__completed_date") }}
-
-      - name: obm_assigned_date
-        description: |
-          {{ doc("stg_vitally_deel_accounts__obm_assigned_date") }}
-
-      - name: last_csm_message_sent_at
-        description: |
-          {{ doc("stg_vitally_deel_accounts__last_csm_message_sent_at") }}
-
-      - name: last_csm_message_received_at
-        description: |
-          {{ doc("stg_vitally_deel_accounts__last_csm_message_received_at") }}
-
-      - name: onboarding_check_list_completed_at
-        description: |
-          {{ doc("stg_vitally_deel_accounts__onboarding_check_list_completed_at") }}
-
-      - name: created_at
-        description: |
-          {{ doc("stg_vitally_deel_notes__created_at") }}
-
-      - name: tags
-        description: |
-          {{ doc("stg_vitally_deel_notes__tags") }}
-
-
   - name: int_vitally_objects
     description: |
       Data Owner: Trevor Pahigian, Revenue & Growth
@@ -1061,10 +894,6 @@ models:
       - name: created_at
         description: |
           {{ doc("stg_vitally_deel_notes__created_at") }}
-
-      - name: archived_at
-        description: |
-          {{ doc("stg_vitally_deel_notes__archived_at") }}
 
       - name: tags
         description: |

@@ -16,12 +16,14 @@ final as (
         null as iso_country_code_2,
         campaign_id,
         campaign_name,
+        campaign_name as campaign_join_key,
         'linkedin' as platform_source,
         'paid-social' as platform_medium,
         num_clicks,
         num_impressions,
         cost
     from campaign_stats
+    where traffic_date is not null
 )
 
 select * from final

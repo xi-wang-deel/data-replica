@@ -9,7 +9,7 @@
     5. `hris_first_pay_cycle`
     6. The sum of the numeric fields above gives us `pts_target_active_contracts`
     7. NOTE: An account must have the `target_first_payment_date` set in salesforce to be considered for PTS metrics.
-2. Query for all contracts that were active on the `pts_target_first_payment_date`, using the `fact_contract_history` model.
+2. Query for all contracts that were active on the `pts_target_first_payment_date`, using the `contract_snapshot` model.
 3. Query for all invoices, type PAYMENT, that were paid on **or** before the `pts_target_first_payment_date`.
 4. Create a contract level table for all organizations with a valid target date value.
     1. This will display all contracts active on the `pts_target_first_payment_date` per organization.
@@ -31,7 +31,7 @@ select
     sum(iff(is_pts_complete = true and is_shielded = false and contract_type_group = 'milestone', 1, 0)) as pts_target_active_contracts_complete_milestone,
     sum(iff(is_pts_complete = true and is_shielded = false and contract_type_group = 'fixed', 1, 0)) as pts_target_active_contracts_complete_fixed,
     sum(iff(is_pts_complete = true and is_shielded = false and contract_type_group not in ('fixed', 'milestone', 'payg', 'eor'), 1, 0)) as pts_target_active_contracts_complete_other
-from transformation.dbt_success.int_pts_contracts
+from analytics.dbt_success.pts_contracts
 group by 1, 2
 ```
 

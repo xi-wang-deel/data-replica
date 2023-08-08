@@ -4,8 +4,10 @@ models:
 
   - name: stg_zendesk_support_deel__tickets
     description: |
-      Data Owner: Javier Gamboa
-
+      Data Owner: Javier Gamboa, CX Data
+      
+      Slack Channel ID: C0514AZSN9Z
+      
       OPS Owner: Lolu Olaoye (jesuloluwa@deel.com)
 
       This model is for storing the zendesk tickets current details.
@@ -280,3 +282,19 @@ models:
       - name: custom_why_sla_missed_
         description: |
           {{ doc("zendesk_support_deel_tickets__custom_why_sla_missed_") }}
+
+      - name: custom_how_easy_difficult_was_this_to_handle_
+        description: |
+          {{ doc("zendesk_support_deel_tickets__custom_how_easy_difficult_was_this_to_handle_") }}
+
+      - name: custom_how_difficult_was_this_to_resolve_
+        description: |
+          {{ doc("zendesk_support_deel_tickets__custom_agent_feedback") }}
+
+      - name: custom_is_there_a_relevant_open_deel_article_
+        description: |
+          {{ doc("zendesk_support_deel_tickets__custom_is_there_a_relevant_open_deel_article_") }}
+
+      - name: custom_was_screen_sharing_used_
+        description: |
+          {{ doc("zendesk_support_deel_tickets__custom_was_screen_sharing_used_") }}

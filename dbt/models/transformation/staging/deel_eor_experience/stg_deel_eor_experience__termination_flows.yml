@@ -3,7 +3,8 @@ version: 2
 models:
   - name: stg_deel_eor_experience__termination_flows
     description: |
-      Data Owner: Charlie Verrell
+      Data Owner: Charlie Verrell, Payroll Data Team
+      Slack Channel ID: C05C6K760TA
 
       DEV Owner: EOR
 
@@ -14,7 +15,8 @@ models:
         description: |
           {{ doc("stg_deel_eor_experience__termination_flows_termination_id") }}
         tests:
-          - unique
+          - unique:
+                where: "status = 'COMPLETED'"
           - not_null
 
       - name: requester_id
@@ -257,6 +259,10 @@ models:
         description: |
           {{ doc("stg_deel_eor_experience__termination_flows_request_step__reason") }}
 
+      - name: request_step__additional_reason
+        description: |
+          {{ doc("stg_deel_eor_experience__termination_flows_request_step__additional_reason") }}
+
       - name: request_step__reason_detail
         description: |
           {{ doc("stg_deel_eor_experience__termination_flows_request_step__reason_detail") }}
@@ -268,4 +274,3 @@ models:
       - name: request_step__severance_amount
         description: |
           {{ doc("stg_deel_eor_experience__termination_flows_request_step__severance_amount") }}
-

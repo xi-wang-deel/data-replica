@@ -1,0 +1,1004 @@
+# stg_deel_treasury__financial_account_balances_transaction_diffs
+
+{% docs deel_treasury__financial_account_balances_transaction_diffs__id %}
+Financial account transaction balance difference unique identifier 
+{% enddocs %}
+
+{% docs deel_treasury__financial_account_balances_transaction_diffs__financial_account_id %}
+Financial account unique id
+{% enddocs %}
+
+{% docs deel_treasury__financial_account_balances_transaction_diffs__transactions_sum %}
+Transaction sum
+{% enddocs %}
+
+{% docs deel_treasury__financial_account_balances_transaction_diffs__balance_diff %}
+Transaction difference
+{% enddocs %}
+
+{% docs deel_treasury__financial_account_balances_transaction_diffs__calculation_day %}
+Date that record was calculated
+{% enddocs %}
+
+{% docs deel_treasury__financial_account_balances_transaction_diffs__created_at %}
+Date record was created
+{% enddocs %}
+
+{% docs deel_treasury__financial_account_balances_transaction_diffs__fivetran_deleted %}
+Fivetran deleted timestamp
+{% enddocs %}
+
+{% docs deel_treasury__financial_account_balances_transaction_diffs__fivetran_synced %}
+Fivetran synced timestamp
+{% enddocs %}
+
+# stg_deel_treasury_date_balances
+
+{% docs deel_treasury__deel_treasury_date_balances__balance_id %}
+Id
+{% enddocs %}
+
+{% docs deel_treasury__deel_treasury_date_balances__creator_user_id %}
+Added by type
+{% enddocs %}
+
+{% docs deel_treasury__deel_treasury_date_balances__creator_type %}
+Added by type
+{% enddocs %}
+
+{% docs deel_treasury__deel_treasury_date_balances__financial_account_key %}
+Surrogate key made up of provider, name and currency, else financial account id
+{% enddocs %}
+
+{% docs deel_treasury__deel_treasury_date_balances__provider %}
+Provider name
+{% enddocs %}
+
+{% docs deel_treasury__deel_treasury_date_balances__name %}
+Account name
+{% enddocs %}
+
+{% docs deel_treasury__deel_treasury_date_balances__currency %}
+Denomination of balance
+{% enddocs %}
+
+{% docs deel_treasury__deel_treasury_date_balances__balance %}
+Balance of financial account on given date in denominated currency
+{% enddocs %}
+
+{% docs deel_treasury__deel_treasury_date_balances__balance_usd %}
+Balance of financial account on given date in USD
+{% enddocs %}
+
+{% docs deel_treasury__deel_treasury_date_balances__created_at %}
+Timestamp at which recorded was created
+{% enddocs %}
+
+{% docs deel_treasury__deel_treasury_date_balances__deleted_at %}
+Casting of null as a timestamp 
+{% enddocs %}
+
+{% docs deel_treasury__deel_treasury_date_balances__balance_date %}
+Date in which balance record occurred. Not to be confused for when record was created as a data point
+{% enddocs %}
+
+{% docs deel_treasury__deel_treasury_date_balances___fivetran_deleted %}
+Boolean value for value deleted from fivetran deleting record
+{% enddocs %}
+
+{% docs deel_treasury__deel_treasury_date_balances___fivetran_synced %}
+Timestamp for fivetran syncing data
+{% enddocs %}
+
+# stg_deel_treasury__transaction
+
+{% docs deel_treasury__treasury_transaction__transaction_id %}
+Id
+{% enddocs %}
+
+{% docs deel_treasury__treasury_transaction__contract_id %}
+Contract id
+{% enddocs %}
+
+{% docs deel_treasury__treasury_transaction__advance_id %}
+
+{% enddocs %}
+
+{% docs deel_treasury__treasury_transaction__item_id %}
+Optional id of any entity related to transaction Invoice->id|Profile->id|uuid
+{% enddocs %}
+
+{% docs deel_treasury__treasury_transaction__deel_card_tx_id %}
+
+{% enddocs %}
+
+{% docs deel_treasury__treasury_transaction__repayment_id %}
+
+{% enddocs %}
+
+{% docs deel_treasury__treasury_transaction__transaction_type %}
+Pay in or pay out type of transaction
+{% enddocs %}
+
+{% docs deel_treasury__treasury_transaction__amount %}
+Amount in USD
+{% enddocs %}
+
+{% docs deel_treasury__treasury_transaction__currency %}
+Currency of transaction
+{% enddocs %}
+
+{% docs deel_treasury__treasury_transaction__pending %}
+
+{% enddocs %}
+
+{% docs deel_treasury__treasury_transaction__completed_at %}
+Datetime when transaction is completed
+{% enddocs %}
+
+{% docs deel_treasury__treasury_transaction__created_at %}
+
+{% enddocs %}
+
+{% docs deel_treasury__treasury_transaction__updated_at %}
+Updated at timestamp
+{% enddocs %}
+
+{% docs deel_treasury__treasury_transaction__deleted_at %}
+Timestamp deleted at
+{% enddocs %}
+
+{% docs deel_treasury__treasury_transaction___fivetran_deleted %}
+Boolean deleted
+{% enddocs %}
+
+{% docs deel_treasury__treasury_transaction___fivetran_synced %}
+Timestamp fivetran sync
+{% enddocs %}
+
+# stg_deel_treasury__contracts
+
+{% docs deel_treasury__contracts__contract_id %}
+Contract id
+{% enddocs %}
+
+{% docs deel_treasury__contracts__client_profile_id %}
+Client profile ID
+{% enddocs %}
+
+{% docs deel_treasury__contracts__creator_profile_id %}
+Contract creator profile ID
+{% enddocs %}
+
+{% docs deel_treasury__contracts__contractor_profile_id %}
+Profile ID of the contractor that is present on the platform
+{% enddocs %}
+
+{% docs deel_treasury__contracts__hris_profile_id %}
+Related key to hris profile table
+{% enddocs %}
+
+{% docs deel_treasury__contracts__team_id %}
+Team id
+{% enddocs %}
+
+{% docs deel_treasury__contracts__eor_team_id %}
+Eor team id
+{% enddocs %}
+
+{% docs deel_treasury__contracts__template_id %}
+Contract template ID
+{% enddocs %}
+
+{% docs deel_treasury__contracts__job_title_id %}
+Job title ID
+{% enddocs %}
+
+{% docs deel_treasury__contracts__seniority_id %}
+
+{% enddocs %}
+
+{% docs deel_treasury__contracts__contract_oid %}
+Hashid for using as a slug name
+{% enddocs %}
+
+{% docs deel_treasury__contracts__client_legal_entity_id %}
+
+{% enddocs %}
+
+{% docs deel_treasury__contracts__name %}
+Display name
+{% enddocs %}
+
+{% docs deel_treasury__contracts__state %}
+State of country for this contract
+{% enddocs %}
+
+{% docs deel_treasury__contracts__job_title_name %}
+
+{% enddocs %}
+
+{% docs deel_treasury__contracts__contract_type %}
+Contract's type
+{% enddocs %}
+
+{% docs deel_treasury__contracts__first_sign %}
+
+{% enddocs %}
+
+{% docs deel_treasury__contracts__status %}
+Contract''s current status
+{% enddocs %}
+
+{% docs deel_treasury__contracts__currency %}
+Currency to use for this contract
+{% enddocs %}
+
+{% docs deel_treasury__contracts__country %}
+Country for this contract
+{% enddocs %}
+
+{% docs deel_treasury__contracts__timezone %}
+Selected timezone of contract
+{% enddocs %}
+
+{% docs deel_treasury__contracts__invited_client_email %}
+Email of client when sending an invitation
+{% enddocs %}
+
+{% docs deel_treasury__contracts__note %}
+Extra notes for contract, can be changed at any given moment
+{% enddocs %}
+
+{% docs deel_treasury__contracts__who_reports %}
+
+{% enddocs %}
+
+{% docs deel_treasury__contracts__invited_contractor_email %}
+
+{% enddocs %}
+
+{% docs deel_treasury__contracts__description %}
+Description of contract
+{% enddocs %}
+
+{% docs deel_treasury__contracts__special_clause %}
+
+{% enddocs %}
+
+{% docs deel_treasury__contracts__client_signature %}
+Client''s signature
+{% enddocs %}
+
+{% docs deel_treasury__contracts__pdf %}
+If not empty - name of uploaded pdf file
+{% enddocs %}
+
+{% docs deel_treasury__contracts__attachment %}
+
+{% enddocs %}
+
+{% docs deel_treasury__contracts__data %}
+
+{% enddocs %}
+
+{% docs deel_treasury__contracts__termination_notice_days %}
+When contract termination was requested
+{% enddocs %}
+
+{% docs deel_treasury__contracts__withholding_tax_percentage %}
+
+{% enddocs %}
+
+{% docs deel_treasury__contracts__approves %}
+
+{% enddocs %}
+
+{% docs deel_treasury__contracts__may_have_equity %}
+True if for contractor potentially will be allocated equity
+{% enddocs %}
+
+{% docs deel_treasury__contracts__is_main_income %}
+True if yearly contractor income from this contract > 75% valid for Spain
+{% enddocs %}
+
+{% docs deel_treasury__contracts__country_specific_check_items_done %}
+
+{% enddocs %}
+
+{% docs deel_treasury__contracts__signed_completion_date %}
+When will this contract end
+{% enddocs %}
+
+{% docs deel_treasury__contracts__effective_date %}
+When should this contract start
+{% enddocs %}
+
+{% docs deel_treasury__contracts__additional_information_reviewed_at %}
+
+{% enddocs %}
+
+{% docs deel_treasury__contracts__contractor_signature %}
+Contractor''s signature
+{% enddocs %}
+
+{% docs deel_treasury__contracts__created_at %}
+
+{% enddocs %}
+
+{% docs deel_treasury__contracts__updated_at %}
+
+{% enddocs %}
+
+{% docs deel_treasury__contracts__deleted_at %}
+Timestamp for deleted status
+{% enddocs %}
+
+{% docs deel_treasury__contracts___fivetran_deleted %}
+Boolean deleted at field
+{% enddocs %}
+
+{% docs deel_treasury__contracts___fivetran_synced %}
+Timestamp fivetran synced
+{% enddocs %}
+
+{% docs deel_treasury__contracts__completed_at %}
+When was this contract completed 
+{% enddocs %}
+
+{% docs deel_treasury__contracts__completion_date %}
+When did this contract end
+{% enddocs %}
+
+{% docs deel_treasury__contracts__client_signed_at %}
+When did client signed the contract
+{% enddocs %}
+
+{% docs deel_treasury__contracts__contractor_signed_at %}
+When did contractor signed the contract
+{% enddocs %}
+
+# stg_deel_treasury__currencies
+
+{% docs deel_treasury__currencies__currency_id %}
+Currency id
+{% enddocs %}
+
+{% docs deel_treasury__currencies__code %}
+Currency code
+{% enddocs %}
+
+{% docs deel_treasury__currencies__name %}
+Name of currency
+{% enddocs %}
+
+{% docs deel_treasury__currencies__type %}
+
+{% enddocs %}
+
+{% docs deel_treasury__currencies__created_at %}
+
+{% enddocs %}
+
+{% docs deel_treasury__currencies__deleted_at %}
+Timestamp deleted at
+{% enddocs %}
+
+{% docs deel_treasury__currencies___fivetran_deleted %}
+Boolean fivetran deleted field 
+{% enddocs %}
+
+{% docs deel_treasury__currencies___fivetran_synced %}
+Timestamp fivetran synced
+{% enddocs %}
+
+# stg_deel_treasury__external_accounts
+
+{% docs deel_treasury__external_accounts__external_financial_account_id %}
+External financial Id
+{% enddocs %}
+
+{% docs deel_treasury__external_accounts__external_legal_entity_id %}
+External Legal Entity Id
+{% enddocs %}
+
+{% docs deel_treasury__external_accounts__name %}
+Name
+{% enddocs %}
+
+{% docs deel_treasury__external_accounts__metadata %}
+Metadata
+{% enddocs %}
+
+{% docs deel_treasury__external_accounts__swift %}
+SWIFT
+{% enddocs %}
+
+{% docs deel_treasury__external_accounts__account_number %}
+Account Number
+{% enddocs %}
+
+{% docs deel_treasury__external_accounts__iban %}
+IBAN
+{% enddocs %}
+
+{% docs deel_treasury__external_accounts___fivetran_deleted %}
+Boolean fivetran deleted
+{% enddocs %}
+
+{% docs deel_treasury__external_accounts__created_at %}
+
+{% enddocs %}
+
+{% docs deel_treasury__external_accounts__updated_at %}
+
+{% enddocs %}
+
+{% docs deel_treasury__external_accounts__deleted_at %}
+Timestamp for deleted fields
+{% enddocs %}
+
+{% docs deel_treasury__external_accounts___fivetran_synced %}
+Timestamp fivetran sync
+{% enddocs %}
+
+# stg_deel_treasury__accounts
+
+{% docs deel_treasury__accounts__financial_account_id %}
+
+{% enddocs %}
+
+{% docs deel_treasury__accounts__treasury_legal_entity_id %}
+Deel Entity
+{% enddocs %}
+
+{% docs deel_treasury__accounts__currency_id %}
+Currency
+{% enddocs %}
+
+{% docs deel_treasury__accounts__financial_institution_id %}
+Financial Institution
+{% enddocs %}
+
+{% docs deel_treasury__accounts__account_use %}
+Account Use
+{% enddocs %}
+
+{% docs deel_treasury__accounts__account_type %}
+Account Type
+{% enddocs %}
+
+{% docs deel_treasury__accounts__account_status %}
+
+{% enddocs %}
+
+{% docs deel_treasury__accounts__name %}
+Friendly Name
+{% enddocs %}
+
+{% docs deel_treasury__accounts__iban %}
+IBAN
+{% enddocs %}
+
+{% docs deel_treasury__accounts__swift %}
+SWIFT
+{% enddocs %}
+
+{% docs deel_treasury__accounts__account_number %}
+Account Number
+{% enddocs %}
+
+{% docs deel_treasury__accounts__routing_number %}
+Routing Number/ABA
+{% enddocs %}
+
+{% docs deel_treasury__accounts___fivetran_deleted %}
+Boolean fivetran deleted field
+{% enddocs %}
+
+{% docs deel_treasury__accounts__opened_at %}
+Opening Date
+{% enddocs %}
+
+{% docs deel_treasury__accounts__created_at %}
+
+{% enddocs %}
+
+{% docs deel_treasury__accounts__updated_at %}
+Updated at timestamp
+{% enddocs %}
+
+{% docs deel_treasury__accounts__deleted_at %}
+Timestamp for deleted field
+{% enddocs %}
+
+{% docs deel_treasury__accounts___fivetran_synced %}
+Timestamp for fivetran sync
+{% enddocs %}
+
+# stg_deel_treasury__institutions
+
+{% docs deel_treasury__institutions__financial_institution_id %}
+
+{% enddocs %}
+
+{% docs deel_treasury__institutions__country %}
+
+{% enddocs %}
+
+{% docs deel_treasury__institutions__address %}
+
+{% enddocs %}
+
+{% docs deel_treasury__institutions__city %}
+
+{% enddocs %}
+
+{% docs deel_treasury__institutions__type %}
+Type
+{% enddocs %}
+
+{% docs deel_treasury__institutions__legal_name %}
+Legal name
+{% enddocs %}
+
+{% docs deel_treasury__institutions__provider %}
+
+{% enddocs %}
+
+{% docs deel_treasury__institutions__state %}
+State
+{% enddocs %}
+
+{% docs deel_treasury__institutions__zip_code %}
+Zipe code
+{% enddocs %}
+
+{% docs deel_treasury__institutions___fivetran_deleted %}
+Boolean deleted at field
+{% enddocs %}
+
+{% docs deel_treasury__institutions__created_at %}
+Created at timestamp
+{% enddocs %}
+
+{% docs deel_treasury__institutions__updated_at %}
+Updated at timestamp
+{% enddocs %}
+
+{% docs deel_treasury__institutions__deleted_at %}
+Deleted at timestamp
+{% enddocs %}
+
+{% docs deel_treasury__institutions___fivetran_synced %}
+Timestamp fivetran synced
+{% enddocs %}
+
+# stg_deel_treasury__financial_transactions
+
+{% docs deel_treasury__financial_transactions__financial_transaction_id %}
+
+{% enddocs %}
+
+{% docs deel_treasury__financial_transactions__financial_account_id %}
+Financial Account
+{% enddocs %}
+
+{% docs deel_treasury__financial_transactions__reconciliation_id %}
+Reconciliation
+{% enddocs %}
+
+{% docs deel_treasury__financial_transactions__creator_id %}
+Added by
+{% enddocs %}
+
+{% docs deel_treasury__financial_transactions__currency %}
+
+{% enddocs %}
+
+{% docs deel_treasury__financial_transactions__creator_type %}
+Added by type
+{% enddocs %}
+
+{% docs deel_treasury__financial_transactions__provider_ref %}
+
+{% enddocs %}
+
+{% docs deel_treasury__financial_transactions__description %}
+
+{% enddocs %}
+
+{% docs deel_treasury__financial_transactions__provider %}
+
+{% enddocs %}
+
+{% docs deel_treasury__financial_transactions__direction %}
+Direction of transaction
+{% enddocs %}
+
+{% docs deel_treasury__financial_transactions__counter_party_currency %}
+The currency the other party gets/sent
+{% enddocs %}
+
+{% docs deel_treasury__financial_transactions__provider_tax_fee %}
+
+{% enddocs %}
+
+{% docs deel_treasury__financial_transactions__provider_tax_fee_currency %}
+
+{% enddocs %}
+
+{% docs deel_treasury__financial_transactions__provider_official_fx_rate %}
+
+{% enddocs %}
+
+{% docs deel_treasury__financial_transactions__provider_fx_rate %}
+
+{% enddocs %}
+
+{% docs deel_treasury__financial_transactions__amount %}
+
+{% enddocs %}
+
+{% docs deel_treasury__financial_transactions__account_no %}
+
+{% enddocs %}
+
+{% docs deel_treasury__financial_transactions__usd_amount %}
+
+{% enddocs %}
+
+{% docs deel_treasury__financial_transactions__counter_party_amount %}
+The amount the other party gets/sent after/before fx and fees
+{% enddocs %}
+
+{% docs deel_treasury__financial_transactions__fee %}
+Applied fees on transaction, included in amount
+{% enddocs %}
+
+{% docs deel_treasury__financial_transactions__tax_fee %}
+Tax fee
+{% enddocs %}
+
+{% docs deel_treasury__financial_transactions__market_fx_rate %}
+Market FX rate at transaction date
+{% enddocs %}
+
+{% docs deel_treasury__financial_transactions__provider_rate %}
+FX rate set by provider
+{% enddocs %}
+
+{% docs deel_treasury__financial_transactions___fivetran_deleted %}
+Boolean fivetran deleted
+{% enddocs %}
+
+{% docs deel_treasury__financial_transactions__created_at %}
+Created at timestamp
+{% enddocs %}
+
+{% docs deel_treasury__financial_transactions__deleted_at %}
+Deleted field timestamp
+{% enddocs %}
+
+{% docs deel_treasury__financial_transactions___fivetran_synced %}
+Timestamp fivetran synced
+{% enddocs %}
+
+# stg_deel_treasury__forecast_facts
+
+{% docs deel_treasury__forecast_facts__forecast_fact_id %}
+
+{% enddocs %}
+
+{% docs deel_treasury__forecast_facts__financial_account_id %}
+Financial account id
+{% enddocs %}
+
+{% docs deel_treasury__forecast_facts__forecast_category_id %}
+ID for the prediction subject, ie GER-EUR. Used for de-duplication
+{% enddocs %}
+
+{% docs deel_treasury__forecast_facts__metadata %}
+Variant data
+{% enddocs %}
+
+{% docs deel_treasury__forecast_facts__forecast_type %}
+What are we predicting, ie EOR_NET_SALARY
+{% enddocs %}
+
+{% docs deel_treasury__forecast_facts__amount %}
+Predicted amount. Negative for Debit, Positive for Credit
+{% enddocs %}
+
+{% docs deel_treasury__forecast_facts__deleted_at %}
+Deleted at timestamp
+{% enddocs %}
+
+{% docs deel_treasury__forecast_facts__created_at %}
+Created at timestamp
+{% enddocs %}
+
+{% docs deel_treasury__forecast_facts__forecast_date %}
+
+{% enddocs %}
+
+{% docs deel_treasury__forecast_facts___fivetran_deleted %}
+Timestamp fivetran deleted
+{% enddocs %}
+
+{% docs deel_treasury__forecast_facts___fivetran_synced %}
+Timestamp for fivetran sync
+{% enddocs %}
+
+# stg_deel_treasury__forecasts
+
+{% docs deel_treasury__forecasts__forecast_fact_id %}
+
+{% enddocs %}
+
+{% docs deel_treasury__forecasts__financial_account_id %}
+
+{% enddocs %}
+
+{% docs deel_treasury__forecasts__forecast_category_id %}
+ID for the prediction subject, ie GER-EUR. Used for de-duplication
+{% enddocs %}
+
+{% docs deel_treasury__forecasts__forecast_type %}
+What are we predicting, ie EOR_NET_SALARY
+{% enddocs %}
+
+{% docs deel_treasury__forecasts__amount %}
+Predicted amount. Negative for Debit, Positive for Credit
+{% enddocs %}
+
+{% docs deel_treasury__forecasts__deleted_at %}
+
+{% enddocs %}
+
+{% docs deel_treasury__forecasts__created_at %}
+
+{% enddocs %}
+
+{% docs deel_treasury__forecasts__forecast_date %}
+
+{% enddocs %}
+
+{% docs deel_treasury__forecasts___fivetran_deleted %}
+Timestamp fivetran deleted
+{% enddocs %}
+
+{% docs deel_treasury__forecasts___fivetran_synced %}
+Timestamp for fivetran sync
+{% enddocs %}
+
+
+# stg_deel_treasury__legal_entities
+
+{% docs deel_treasury__legal_entities__treasury_legal_entity_id %}
+
+{% enddocs %}
+
+{% docs deel_treasury__legal_entities__owner_user_id %}
+
+{% enddocs %}
+
+{% docs deel_treasury__legal_entities__legal_entity_id %}
+
+{% enddocs %}
+
+{% docs deel_treasury__legal_entities__vat_id %}
+
+{% enddocs %}
+
+{% docs deel_treasury__legal_entities__address %}
+
+{% enddocs %}
+
+{% docs deel_treasury__legal_entities__city %}
+
+{% enddocs %}
+
+{% docs deel_treasury__legal_entities__display_name %}
+Display Name
+{% enddocs %}
+
+{% docs deel_treasury__legal_entities__legal_name %}
+
+{% enddocs %}
+
+{% docs deel_treasury__legal_entities__country %}
+
+{% enddocs %}
+
+{% docs deel_treasury__legal_entities__state %}
+
+{% enddocs %}
+
+{% docs deel_treasury__legal_entities__tax_code %}
+
+{% enddocs %}
+
+{% docs deel_treasury__legal_entities__zip_code %}
+Zip Code
+{% enddocs %}
+
+{% docs deel_treasury__legal_entities___fivetran_deleted %}
+
+{% enddocs %}
+
+{% docs deel_treasury__legal_entities__created_at %}
+
+{% enddocs %}
+
+{% docs deel_treasury__legal_entities__updated_at %}
+
+{% enddocs %}
+
+{% docs deel_treasury__legal_entities__deleted_at %}
+Timestamp fivetran deleted
+{% enddocs %}
+
+{% docs deel_treasury__legal_entities__fivetran_synced %}
+Timestamp for fivetran sync
+{% enddocs %}
+
+# stg_deel_treasury__reconciliation_transaction_tags
+
+{% docs deel_treasury__reconciliation_transaction_tags__reconciliation_transaction_tag_id %}
+
+{% enddocs %}
+
+{% docs deel_treasury__reconciliation_transaction_tags__tag_id %}
+
+{% enddocs %}
+
+{% docs deel_treasury__reconciliation_transaction_tags__reconciliation_id %}
+
+{% enddocs %}
+
+{% docs deel_treasury__reconciliation_transaction_tags___fivetran_deleted %}
+
+{% enddocs %}
+
+{% docs deel_treasury__reconciliation_transaction_tags__deleted_at %}
+Timestamp fivetran deleted
+{% enddocs %}
+
+{% docs deel_treasury__reconciliation_transaction_tags___fivetran_synced %}
+Timestamp for fivetran sync
+{% enddocs %}
+
+# stg_deel_treasury__reconciliations
+
+{% docs deel_treasury__treasury__reconciliations__reconciliation_id %}
+
+{% enddocs %}
+
+{% docs deel_treasury__treasury__reconciliations__external_financial_account_id %}
+External Financial Account
+{% enddocs %}
+
+{% docs deel_treasury__treasury__reconciliations__receiver_id %}
+
+{% enddocs %}
+
+{% docs deel_treasury__treasury__reconciliations__netsuite_journal_entry_id %}
+
+{% enddocs %}
+
+{% docs deel_treasury__treasury__reconciliations__deel_platform_id %}
+
+{% enddocs %}
+
+{% docs deel_treasury__treasury__reconciliations__explanation %}
+Explanation
+{% enddocs %}
+
+{% docs deel_treasury__treasury__reconciliations__type %}
+Reconciliation type
+{% enddocs %}
+
+{% docs deel_treasury__treasury__reconciliations__attachment_counter_party_amount %}
+
+{% enddocs %}
+
+{% docs deel_treasury__treasury__reconciliations__attachment_counter_party_currency %}
+
+{% enddocs %}
+
+{% docs deel_treasury__treasury__reconciliations__attachment_amount %}
+
+{% enddocs %}
+
+{% docs deel_treasury__treasury__reconciliations__attachment_fx_rate %}
+
+{% enddocs %}
+
+{% docs deel_treasury__treasury__reconciliations__attachment_currency %}
+
+{% enddocs %}
+
+{% docs deel_treasury__treasury__reconciliations__deel_platform_type %}
+Deel Platform type
+{% enddocs %}
+
+{% docs deel_treasury__treasury__reconciliations___fivetran_deleted %}
+Boolean deleted field
+{% enddocs %}
+
+{% docs deel_treasury__treasury__reconciliations__is_reconciled %}
+
+{% enddocs %}
+
+{% docs deel_treasury__treasury__reconciliations__created_at %}
+
+{% enddocs %}
+
+{% docs deel_treasury__treasury__reconciliations__deleted_at %}
+Timestamp fivetran deleted
+{% enddocs %}
+
+{% docs deel_treasury__treasury__reconciliations___fivetran_synced %}
+Timestamp for fivetran sync
+{% enddocs %}
+
+# stg_deel_treasury__tags
+
+{% docs deel_treasury__treasury_tags__tag_id %}
+
+{% enddocs %}
+
+{% docs deel_treasury__treasury_tags__name %}
+Name
+{% enddocs %}
+
+{% docs deel_treasury__treasury_tags__comment %}
+Comment
+{% enddocs %}
+
+{% docs deel_treasury__treasury_tags__fivetran_deleted %}
+Boolean deleted field
+{% enddocs %}
+
+{% docs deel_treasury__treasury_tags__created_at %}
+
+{% enddocs %}
+
+{% docs deel_treasury__treasury_tags__updated_at %}
+
+{% enddocs %}
+
+{% docs deel_treasury__treasury_tags__deleted_at %}
+Timestamp fivetran deleted
+{% enddocs %}
+
+{% docs deel_treasury__treasury_tags__fivetran_synced %}
+Timestamp for fivetran sync
+{% enddocs %}
+
+# stg_deel_treasury__users
+
+{% docs deel_treasury__treasury_users__user_id %}
+
+{% enddocs %}
+
+{% docs deel_treasury__treasury_users__email %}
+Email
+{% enddocs %}
+
+{% docs deel_treasury__treasury_users___fivetran_deleted %}
+Boolean deleted field
+{% enddocs %}
+
+{% docs deel_treasury__treasury_users__created_at %}
+
+{% enddocs %}
+
+{% docs deel_treasury__treasury_users__deleted_at %}
+Timestamp fivetran deleted
+{% enddocs %}
+
+{% docs deel_treasury__treasury_users___fivetran_synced %}
+Timestamp for fivetran sync
+{% enddocs %}

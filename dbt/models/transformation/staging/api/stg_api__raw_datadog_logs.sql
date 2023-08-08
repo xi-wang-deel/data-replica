@@ -1,10 +1,12 @@
+-- stg_api__raw_datadog_logs.sql
+
 {{
   config(
     materialized = 'incremental',
     schema = 'api',
     tags = ['hourly'],
-    unique_key = "request_id",
-    on_schema_change = "sync_all_columns",
+    unique_key = 'request_id',
+    on_schema_change = 'sync_all_columns',
   )
 }}
 

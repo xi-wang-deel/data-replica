@@ -12,6 +12,7 @@
 select
     id as repayment_id,
     advanceid as advance_id,
+    advance_external_repayment_id,
     lefttopay as left_to_pay,
     rates as currency_rates,
     createdat as created_at,

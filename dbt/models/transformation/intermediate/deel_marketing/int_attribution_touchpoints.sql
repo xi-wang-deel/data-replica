@@ -1,3 +1,5 @@
+-- int_attribution_touchpoints.sql
+
 {{ config(
     schema = "marketing",
     materialized = "view",
@@ -37,6 +39,7 @@ heap_touchpoints as (
         null as sf_campaign_id,
         null as sf_campaign_name,
         null as sf_campaign_type,
+        null as downloads,
         heap_sessions.heap_session_time as touched_at
     from prospects
             join heap_sessions
@@ -50,12 +53,13 @@ campaign_touchpoints as (
         'salesforce' as touchpoint_source,
         sf_touches.utm_source,
         sf_touches.utm_medium,
+        sf_touches.utm_campaign,
         sf_touches.utm_content,
         sf_touches.utm_term,
-        sf_touches.utm_campaign,
         sf_campaigns.campaign_id as sf_campaign_id,
         sf_campaigns.campaign_name as sf_campaign_name,
         sf_campaigns.campaign_type as sf_campaign_type,
+        case when sf_campaigns.is_download_campaign then 1 end as downloads,
         sf_touches.created_at as touched_at
     from sf_touches
         join sf_campaigns

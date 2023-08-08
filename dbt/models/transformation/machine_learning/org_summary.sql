@@ -1,7 +1,9 @@
+-- org_summary.sql
+
 {{ config(
-    materialized = "table",
-    schema = "machine_learning",
-    tags = ["ml"]
+    materialized = 'table',
+    schema = 'machine_learning',
+    tags = ['ml']
 ) }}
 
 with last_invoice_paid as (
@@ -36,7 +38,7 @@ legal_entities as (
         sum(case when le.legal_type = 'company' then 1 else 0 end) as total_company_entities,
         sum(case when le.registration_number is not null then 1 else 0 end) as total_entities_with_registration
     from 
-        {{ active_snapshot('legal_entities_snapshot') }} le
+        {{ ref('stg_deel_public__legal_entities') }} le
         left join last_invoice_paid lip 
             on le.organization_id = lip.organization_id
     where le.created_at < lip.data_cutoff_at
@@ -158,8 +160,8 @@ last_contract_created as (
         sum(case when c.created_at >= (lip.data_cutoff_at - interval '6 months') then 1 else 0 end) as contracts_created_6_months,
         sum(case when c.created_at >= (lip.data_cutoff_at - interval '12 months') then 1 else 0 end) as contracts_created_12_months
     from 
-        {{ active_snapshot('contract_snapshot') }} c
-        left join {{ active_snapshot('teams_snapshot') }} te 
+        {{ ref('stg_deel_public__contract') }} c
+        left join {{ ref('stg_deel_public__teams') }} te
             on c.team_id = te.team_id
         left join last_invoice_paid lip 
             on te.organization_id = lip.organization_id
@@ -174,7 +176,7 @@ last_team_created as (
         count(*) as total_teams,
         array_agg(te.company['country']) as team_countries_array
     from 
-        {{ active_snapshot('teams_snapshot') }} te
+        {{ ref('stg_deel_public__teams') }} te
         left join last_invoice_paid lip 
             on te.organization_id = lip.organization_id
     where te.created_at < lip.data_cutoff_at
@@ -189,12 +191,12 @@ last_profile_created as (
         sum(case when p.kyc in ('trusted', 'verified') then 1 else 0 end) as total_kyc_profiles,
         sum(case when u.is_blocked = 'true' then 1 else 0 end) as total_blocked_profiles
     from 
-        {{ active_snapshot('team_profile_snapshot') }} tp
-        left join {{ active_snapshot('teams_snapshot') }} te 
+        {{ ref('stg_deel_public__team_profiles') }} tp
+        left join {{ ref('stg_deel_public__teams') }} te
             on tp.team_id = te.team_id
         left join {{ ref('stg_deel_public__profile') }} p 
             on tp.profile_id = p.profile_id
-        left join {{ active_snapshot('user_snapshot') }} u 
+        left join {{ ref('stg_deel_public__users') }} u
             on p.user_id = u.user_id
         left join last_invoice_paid lip 
             on te.organization_id = lip.organization_id
@@ -208,7 +210,7 @@ accounting_integrations_synced as (
         count(distinct acci.type) as total_synced_integrations, 
         count(*) as total_synced_contractors
     from 
-        {{ active_snapshot('teams_snapshot') }} te
+        {{ ref('stg_deel_public__teams') }} te
         left join {{ active_snapshot('accounting_vendors_snapshot') }} accv
             on accv.team_id = te.team_id::varchar
         left join {{ active_snapshot('deel_accounting__integrations_snapshot') }} acci
@@ -226,7 +228,7 @@ hr_integrations_synced as (
         count(distinct hri.type) as total_synced_integrations, 
         count(*) as total_synced_contractors
     from 
-        {{ active_snapshot('teams_snapshot') }} te
+        {{ ref('stg_deel_public__teams') }} te
         left join {{ active_snapshot('hr_employee_mappings_snapshot') }} hrem
             on hrem.team_id = te.team_id::varchar
         left join {{ active_snapshot('deel_hr__integrations_snapshot') }} hri

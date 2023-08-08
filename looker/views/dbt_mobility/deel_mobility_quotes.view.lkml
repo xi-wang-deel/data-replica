@@ -1,0 +1,181 @@
+view: deel_mobility_quotes {
+  sql_table_name: "DBT_MOBILITY"."DEEL_MOBILITY_QUOTES"
+    ;;
+
+  dimension: contract_oid {
+    type: string
+    sql: ${TABLE}."CONTRACT_OID" ;;
+  }
+
+  dimension_group: created {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."CREATED_AT" ;;
+  }
+
+  dimension: description {
+    type: string
+    sql: ${TABLE}."DESCRIPTION" ;;
+  }
+
+  dimension: invoice_id {
+    type: number
+    sql: ${TABLE}."INVOICE_ID" ;;
+  }
+
+  dimension: monthly_fee {
+    type: number
+    sql: ${TABLE}."MONTHLY_FEE" ;;
+  }
+
+  dimension: note {
+    type: string
+    sql: ${TABLE}."NOTE" ;;
+  }
+
+  dimension: process_type {
+    type: string
+    sql: ${TABLE}."PROCESS_TYPE" ;;
+  }
+
+  dimension_group: quote_accepted {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."QUOTE_ACCEPTED_AT" ;;
+  }
+
+  dimension: is_quote_accepted {
+    type: yesno
+    sql: case when ${TABLE}."QUOTE_ACCEPTED_AT" is null then false
+          else true
+    end ;;
+    description: "Whether the quote was accepted or not"
+  }
+
+  dimension: quote_id {
+    primary_key: yes
+    type: string
+    sql: ${TABLE}."QUOTE_ID" ;;
+  }
+
+  dimension_group: quote_processed {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."QUOTE_PROCESSED_AT" ;;
+  }
+
+  dimension: status {
+    type: string
+    sql: ${TABLE}."STATUS" ;;
+  }
+
+  dimension: ticket_status_on_creation {
+    type: string
+    sql: ${TABLE}."RELATED_TICKET_STATUS_ON_QUOTE_CREATION" ;;
+  }
+
+  dimension: related_ticket_id {
+    type: string
+    sql: ${TABLE}."RELATED_TICKET_ID" ;;
+  }
+
+  dimension: related_ticket_type {
+    type: string
+    sql: ${TABLE}."RELATED_TICKET_TYPE" ;;
+  }
+
+  dimension: is_invoice_paid {
+    type: yesno
+    sql: ${TABLE}."IS_INVOICE_PAID" ;;
+  }
+
+  dimension: is_invoice_issued {
+    type: yesno
+    sql: ${TABLE}."IS_INVOICE_ISSUED" ;;
+  }
+
+  dimension_group: updated {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."UPDATED_AT" ;;
+  }
+
+  dimension_group: invoice_issued {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."INVOICE_ISSUED_AT" ;;
+  }
+
+  dimension_group: invoice_paid {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."INVOICE_PAID_AT" ;;
+  }
+
+####### MEASURES #######
+
+  measure: count {
+    type: count
+    drill_fields: [quote_drill*]
+  }
+
+  measure: sum_fee {
+    type: sum
+    sql: ${monthly_fee} ;;
+  drill_fields: [quote_drill*]
+}
+
+############### SETS #########################
+
+set: quote_drill {
+  fields: [quote_id, contract_oid, status, monthly_fee ]
+}
+}

@@ -16,6 +16,7 @@ final as (
         iso_country_code_2,
         null as campaign_id,
         campaign_name,
+        campaign_stats.campaign_name as campaign_join_key,
         case
             when platform = 'Yahoo DSP' then 'yahoo-ads'
             when platform = 'Taboola Ads' then 'taboola'
@@ -34,6 +35,7 @@ final as (
         num_impressions,
         cost
     from campaign_stats
+    where traffic_date is not null
 )
 
 select * from final

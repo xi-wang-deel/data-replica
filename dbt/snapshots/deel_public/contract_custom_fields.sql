@@ -7,8 +7,11 @@
     unique_key = "customfieldid || ' - ' || contractid || ' - ' || coalesce(deletedat, '2999-12-31')",
     strategy = 'check',
     check_cols = 'all',
+    enabled = false
   )
 }}
+
+-- this snapshot is disabled
 
 select
     {{ dbt_utils.star(source('deel_public', 'contractcustomfields')) }},

@@ -1,0 +1,19 @@
+version: 2
+
+models:
+  - name: stg_deel_public__hourly_report
+    description: |
+      Data Owner: Daniel Horvath, Connectivity & Fintech
+
+      Slack Channel ID: C05BE04PLTF
+
+      DEV Owner: 
+
+      Staging model for deel_public.hourly_report source.
+
+    columns:
+      - name: hourly_report_id
+        description: ''
+        tests:
+          - unique
+          - not_null

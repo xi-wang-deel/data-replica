@@ -12,7 +12,6 @@ select
     forecast_type,
     amount,
     forecast_date,
-    metadata,
     created_at
 
 from {{ active_snapshot('treasury_forecast_facts_snapshot') }}

@@ -4,7 +4,9 @@ models:
 
     - name: stg_paid_platforms__google_geo_target
       description:  |
-        Data Owner: Petter Premberg
+        Data Owner: Petter Premberg, Revenue & Growth
+        
+        Slack Channel ID: C05B2CB4THD
         
         Mapping table from ID to country code, used for Google ads reporting. Source: Fivetran
 

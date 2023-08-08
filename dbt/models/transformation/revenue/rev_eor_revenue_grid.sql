@@ -10,12 +10,13 @@ with conversion as (
         conversion_date,
         from_currency,
         to_currency,
-        fx_rate
+        fx_rate as fx_rate_from_forex
     from {{ ref('int_forex') }}
 ),
 
 invoice_data as (
     select
+        hr.hourly_report_id as report_id,
         inv.invoice_id,
         inv.invoice_oid,
         inv.contract_id,
@@ -29,7 +30,8 @@ invoice_data as (
         inv.organization_id,
         inv.currency as invoice_currency,
         ifnull(inv.currency_rates['rates'][inv.currency], 1)::numeric(38, 8) as inv_rate,
-        iff(inv.currency not like 'USD%' and inv_rate = 1, c.fx_rate, inv_rate) as fx_rate,
+        c.fx_rate_from_forex,
+        iff(inv.currency not like 'USD%' and inv_rate = 1, c.fx_rate_from_forex, inv_rate) as fx_rate,
         inv.currency_rates['risks'][inv.currency]::numeric(38, 8) as fx_risks,
         sum(iff(hr.type = 'health_benefit', hr.total / fx_rate, 0)) as health_benefit_usd,
         sum(iff(hr.type = 'health_allowance', hr.total / fx_rate, 0)) as health_allowance_usd,
@@ -53,7 +55,8 @@ invoice_data as (
         inv.status in ('pending', 'preprocessing', 'processing', 'paid', 'open')
         and (hr.type in ('health_benefit', 'pension', 'pension_fee', 'health_insurance_fee', 'health_allowance')
         or (hr.type = 'other' and lower(hr.description) in ('insurance fee', 'health insurance fee')))
-    group by 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15
+
+    {{ dbt_utils.group_by(17) }}
 ),
 
 union_health_insurance_amount_realized as (
@@ -81,6 +84,7 @@ union_health_insurance_amount_realized as (
 )
 
 select
+    inv.report_id,
     inv.invoice_id,
     inv.invoice_oid,
     inv.contract_id,
@@ -94,6 +98,7 @@ select
     inv.organization_id,
     inv.invoice_currency,
     inv.fx_risks,
+    inv.fx_rate_from_forex,
     inv.fx_rate,
     c.contract_oid,
     c.currency as contract_currency,

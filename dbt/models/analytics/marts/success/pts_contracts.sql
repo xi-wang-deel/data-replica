@@ -10,31 +10,50 @@
   )
 }}
 
-select
-    -- IDs
-    pts_contracts_id,
-    organization_id,
-    contract_id,
+with pts_contracts as (
+    select *
+    from {{ ref('int_pts_contracts') }}
+),
 
-    -- Strings
-    contract_type,
-    contract_type_group,
+contracts as (
+    select *
+    from {{ ref('fact_contracts') }}
+),
 
-    -- Numerics
-    eors_first_pay_cycle,
-    ics_first_pay_cycle,
-    shield_first_pay_cycle,
-    hris_first_pay_cycle,
-    pts_target_active_contracts,
+final as (
+    select
+        -- IDs
+        pts.pts_contracts_id,
+        pts.organization_id,
+        pts.contract_id,
 
-    -- Booleans
-    is_shielded,
-    is_active_on_target_date,
-    is_pts_complete,
+        -- Strings
+        pts.contract_type,
+        c.contract_type_group,
 
-    -- Dates
-    pts_target_first_payment_date
+        -- Numerics
+        pts.eors_first_pay_cycle,
+        pts.ics_first_pay_cycle,
+        pts.shield_first_pay_cycle,
+        pts.hris_first_pay_cycle,
+        pts.pts_target_active_contracts,
 
-    -- Timestamps
-    -- Semi-structured data
-from {{ ref('int_pts_contracts') }}
+        -- Booleans
+        c.is_shielded,
+        pts.is_active_on_target_date,
+        pts.is_pts_complete,
+
+        -- Dates
+        pts.pts_target_first_payment_date
+
+        -- Timestamps
+        -- Semi-structured data
+    from
+        pts_contracts as pts
+        left join contracts as c
+            on pts.contract_id = c.contract_id
+
+)
+
+select *
+from final

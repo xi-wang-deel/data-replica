@@ -1,3 +1,5 @@
+-- stg_deel_payroll_change_logs__change_log.sql
+
 {{
   config(
     materialized = 'view',
@@ -19,30 +21,31 @@ with checked_changes as (
 final as (
     select
         -- IDs
-        snapshot.id as change_log_id,
-        snapshot.legal_entity_id,
-        snapshot.pkey,
-        snapshot.employee_contract_oid,
-        snapshot.data_point_id,
+        s.id as change_log_id,
+        s.legal_entity_id,
+        s.pkey,
+        s.employee_contract_oid,
+        s.data_point_id,
 
         -- Strings
-        snapshot.legal_entity_name,
-        snapshot.country as employment_country_code,
+        s.legal_entity_name,
+        s.country as employment_country_code,
 
         -- Numerics
         -- Booleans
-        snapshot.is_checked_by_prm,
+        s.is_checked_by_prm,
 
         -- Dates
         -- Timestamps
-        snapshot.created_at,
+        s.created_at,
         checked_changes.last_checked_at
 
         -- Semi-structured data
 
-    from {{ active_snapshot('deel_payroll_change_logs__change_log_snapshot') }} snapshot
+    from {{ source('deel_payroll_change_logs', 'change_log') }} as s
     left join checked_changes
-        on snapshot.id = checked_changes.id
+        on s.id = checked_changes.id
+    where s._fivetran_deleted = false
 )
 
 select *

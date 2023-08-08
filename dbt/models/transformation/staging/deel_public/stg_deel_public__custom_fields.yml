@@ -9,7 +9,7 @@ models:
 
       DEV Owner: TBD
 
-      This model is for storing the active snapshot of custom_fields from deel.public.
+      This model is for storing the deel_public.customfields source.
 
     columns:
       - name: custom_field_id

@@ -1,3 +1,5 @@
+-- fact_payment_requests.sql
+
 {{ config(
     materialized = "table",
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
@@ -14,6 +16,15 @@ with base_payment_request_timestamps as (
         request_approved_at,
         request_completed_at
     from {{ ref('base_deel_payments_admin__payment_requests') }}
+),
+
+payment_request_parts as (
+    select
+        payment_request_id,
+        external_id
+    from {{ ref('stg_deel_payments_admin__payment_request_parts') }}
+    -- This filter insures that we only have the most up-to-date row / payment_request_id
+    qualify row_number() over (partition by payment_request_id order by updated_at desc) = 1
 ),
 
 conversion as (
@@ -37,7 +48,8 @@ payout_packages as (
 select
     -- IDs
     prs.request_id,
-    prs.external_id,
+    -- This data has been migrated to a different table and this logic handles that transition
+    coalesce(prs.external_id, prp.external_id) as external_id,
     prs.legal_entity_id,
     prs.payroll_id,
     prs.beneficiary_id,
@@ -90,12 +102,13 @@ select
     prs.payment_request_payload,
     prs.beneficiary_details,
     prs.debtor_details
-from {{ ref('stg_payments_admin__payment_requests') }} as prs
+from {{ ref('stg_deel_payments_admin__payment_requests') }} as prs
 left join base_payment_request_timestamps as bprt
     on prs.request_id = bprt.request_id
+left join payment_request_parts as prp
+    on prs.request_id = prp.payment_request_id
 left join conversion as c
     on prs.currency = c.to_currency
     and prs.request_created_at::date = c.conversion_date
 left join payout_packages as pp
     on pp.payout_package_id = prs.payout_package_id
-

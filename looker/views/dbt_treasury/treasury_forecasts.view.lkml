@@ -23,11 +23,6 @@ view: treasury_forecasts {
       sql: ${TABLE}."FORECAST_TYPE" ;;
     }
 
-  dimension: metadata {
-    type: string
-    sql: ${TABLE}."METADATA" ;;
-  }
-
   dimension: currency_code {
     type: string
     sql: ${TABLE}."CURRENCY_CODE" ;;

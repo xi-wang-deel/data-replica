@@ -6,8 +6,11 @@
     unique_key = 'contract_termination_id',
     strategy = 'check',
     check_cols = 'all',
+    enabled = false
   )
 }}
+
+-- this model is disabled - refer to deel_public__contract_terminations_snapshot for current snapshot
 
 select
     id as contract_termination_id,

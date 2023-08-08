@@ -6,10 +6,10 @@
   )
 }}
 
-with issue_field_history as (
+with issue_field_history as ( -- noqa: PRS
     select
         *
-    from {{ ref('stg_jira_deel__issue_field_history') }}
+    from {{ ref('stg_jira_deel__issue_field_history') }} -- noqa: PRS
 ),
 
 issue as (
@@ -21,6 +21,11 @@ issue as (
 status as (
     select *
     from {{ ref('stg_jira_deel__status') }}
+),
+
+status_category as (
+    select *
+    from {{ ref('stg_jira_deel__status_category') }}
 ),
 
 field_option as (
@@ -39,6 +44,11 @@ user as (
     from {{ ref('stg_jira_deel__user') }}
 ),
 
+issue_type as (
+    select *
+    from {{ ref('stg_jira_deel__issue_type') }}
+),
+
 final as (
     select distinct
         ji.issue_id,
@@ -49,6 +59,7 @@ final as (
         ifh.is_active as update_is_active,
         ifh.value as field_value_updated,
         fo.field_option_name,
+        coalesce(u2.user_name, sc.name, it.name) as field_misc_name, ---dimension coalescing value names for all other miscellaneous fields that have a dedicated table
         u.user_name
     from
         issue_field_history as ifh
@@ -62,6 +73,13 @@ final as (
             on fi.id = ifh.field_id
         left join user as u
             on u.id = ifh.author_id
+        left join user as u2
+            on u2.id = ifh.value
+        left join status_category as sc
+            on sc.id = st.status_category_id
+            and fi.field_name = 'Status'
+        left join issue_type as it
+            on it.id::string = ifh.value::string
 )
 
 select *

@@ -17,6 +17,7 @@
     c.contact_email,
     c.owner_id,
     c.contact_name,
+    c.contact_status,
     c.last_login,
     c.last_login_google,
     c.last_login_password,

@@ -3,7 +3,8 @@ version: 2
 models:
   - name: attribution
     description: |
-      Data Owner: Petter Premberg
+      Data Owner: Petter Premberg, Revenue & Growth
+      Slack Channel ID: C05B2CB4THD
 
       Fact table to be used for attribution analysis. The grain here is Touchpoint; an event triggered by a user 
       interacting with one of our advertising elements (ads/on-site content). We assign a weight (multiplier) to each 
@@ -130,6 +131,10 @@ models:
       - name: sales_working
         description: |
           {{ doc("deel_marketing_int_attribution_prospects__sales_working") }}
+
+      - name: downloads
+        description: |
+          {{ doc("deel_marketing_int_attribution_touchpoints__downloads") }}
 
       - name: sales_qualified
         description: |

@@ -249,6 +249,36 @@ view: fact_gp_payroll_cycles {
     description: "First time client submitted the payroll report"
   }
 
+  dimension_group: first_payslip_published {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."FIRST_PAYSLIP_PUBLISHED_AT" ;;
+    description: "After a payroll is closed, this is the first timestamp of when the payslip has been published on entity + cycle level"
+  }
+
+  dimension_group: last_payslip_published_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."LAST_PAYSLIP_PUBLISHED_AT" ;;
+    description: "After a payroll is closed, this is the last timestamp of when the payslip has been published on entity + cycle level"
+  }
+
   dimension: icp_id {
     type: number
     sql: ${TABLE}."ICP_ID" ;;
@@ -257,6 +287,36 @@ view: fact_gp_payroll_cycles {
   dimension: is_payroll_entity_setting_active {
     type: yesno
     sql: ${TABLE}."IS_PAYROLL_ENTITY_SETTING_ACTIVE" ;;
+  }
+
+  dimension: is_liability_payment_uploaded {
+    type: yesno
+    description: "TRUE value if a payroll event has generated Liability Payment package"
+    sql: ${TABLE}."IS_LIABILITY_PAYMENT_UPLOADED" ;;
+  }
+
+  dimension: is_salary_payment_uploaded {
+    type: yesno
+    description: "TRUE value if a payroll event has generated Salary Payment package"
+    sql: ${TABLE}."IS_SALARY_PAYMENT_UPLOADED" ;;
+  }
+
+  dimension: is_gl_report_uploaded {
+    type: yesno
+    description: "TRUE value if a payroll event has uploaded General Ledger report"
+    sql: ${TABLE}."IS_GL_REPORT_UPLOADED" ;;
+  }
+
+  dimension: is_liabilities_report_uploaded {
+    type: yesno
+    description: "TRUE value if a payroll event has uploaded Liabilities report"
+    sql: ${TABLE}."IS_LIABILITIES_REPORT_UPLOADAD" ;;
+  }
+
+  dimension: is_g2n_report_uploaded {
+    type: yesno
+    description: "TRUE value if a payroll event has uploaded G2N report"
+    sql: ${TABLE}."IS_G2N_REPORT_UPLOADED" ;;
   }
 
   dimension_group: last_payroll_approved {
@@ -315,6 +375,7 @@ view: fact_gp_payroll_cycles {
   }
 
   dimension: payroll_event_id {
+    primary_key: yes
     type: string
     sql: ${TABLE}."PAYROLL_EVENT_ID" ;;
   }
@@ -338,4 +399,26 @@ view: fact_gp_payroll_cycles {
     type: count
     drill_fields: []
   }
+
+  measure: count_cycle_biweekly {
+    type: count
+    label: "Count Cycle Biweekly"
+    description: "Volume of payrolls events with BIWEEKLY cycle"
+    filters: [cycle_type: "BIWEEKLY"]
+  }
+
+  measure: count_cycle_monthly {
+    type: count
+    label: "Count Cycle Monthly"
+    description: "Volume of payrolls events with MONTHLY cycle"
+    filters: [cycle_type: "MONTHLY"]
+  }
+
+  measure: count_cycle_bimonthly {
+    type: count
+    label: "Count Cycle Bimonthly"
+    description: "Volume of payrolls events with BIMONTHLY cycle"
+    filters: [cycle_type: "BIMONTHLY"]
+  }
+
 }

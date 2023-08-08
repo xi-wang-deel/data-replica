@@ -30,7 +30,6 @@ final as (
     e.currency,
 
     -- Numerics
-    e.vat,
     e.total_amount,
     iff(e.currency = 'USD', 1, c.fx_rate)::numeric(38, 8) as conversion_rate_total_amount,
     round(e.total_amount / conversion_rate_total_amount, 2) as total_amount_usd,

@@ -43,7 +43,9 @@ final as (
         median(month_tenure) as median_months_tenure_per_org,
         sum(monthly_rev_growth) as total_monthly_revenue_growth,
         avg(monthly_rev_growth) as avg_monthly_revenue_growth_per_organization,
-        median(monthly_rev_growth) as median_monthly_revenue_growth_per_organization
+        median(monthly_rev_growth) as median_monthly_revenue_growth_per_organization,
+        avg(revenue_in_usd) as avg_revenue_in_usd,
+        sum(revenue_in_usd) as total_revenue_in_usd
     from base_org_revenues
     group by 1, 2
 )

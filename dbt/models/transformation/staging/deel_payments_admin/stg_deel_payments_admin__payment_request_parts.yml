@@ -1,0 +1,89 @@
+version: 2
+
+models:
+  - name: stg_deel_payments_admin__payment_request_parts
+    description: |
+      Data Owner: Connectivity & Fintech
+
+      Slack Channel ID: C05BE04PLTF
+
+      DEV Owner: Pay Outs
+
+      This staging file is for prearing the deel_payments_admin.payment_request_parts source.
+
+    columns:
+      - name: payment_request_part_id
+        description: '{{ doc("stg_deel_payments_admin__payment_request_parts__payment_request_part_id") }}'
+        tests:
+          - unique
+          - not_null
+
+      - name: payment_request_id
+        description: '{{ doc("stg_deel_payments_admin__payment_request_parts__payment_request_id") }}'
+        tests:
+          - not_null
+
+      - name: request_id
+        description: '{{ doc("stg_deel_payments_admin__payment_request_parts__request_id") }}'
+        tests:
+          - not_null
+
+      - name: external_id
+        description: '{{ doc("stg_deel_payments_admin__payment_request_parts__external_id") }}'
+
+      - name: method_chain_id
+        description: '{{ doc("stg_deel_payments_admin__payment_request_parts__method_chain_id") }}'
+
+      - name: method_uuid
+        description: '{{ doc("stg_deel_payments_admin__payment_request_parts__method_uuid") }}'
+
+      - name: manual_psp
+        description: '{{ doc("stg_deel_payments_admin__payment_request_parts__manual_psp") }}'
+
+      - name: provider_ref
+        description: '{{ doc("stg_deel_payments_admin__payment_request_parts__provider_ref") }}'
+
+      - name: status
+        description: '{{ doc("stg_deel_payments_admin__payment_request_parts__status") }}'
+        tests:
+        - not_null
+        - accepted_values:
+              values: [ 'COMPLETED', 'CANCELLED', 'PENDING', 'FAILED', 'IN_PROGRESS', 'REQUEST_FAILED', 'RETRIED' ]
+              config:
+                severity: warn
+
+      - name: amount
+        description: '{{ doc("stg_deel_payments_admin__payment_request_parts__amount") }}'
+
+      - name: funds_distribution
+        description: '{{ doc("stg_deel_payments_admin__payment_request_parts__funds_distribution") }}'
+
+      - name: retried_with
+        description: '{{ doc("stg_deel_payments_admin__payment_request_parts__retried_with") }}'
+
+      - name: is_manually_paid
+        description: '{{ doc("stg_deel_payments_admin__payment_request_parts__is_manually_paid") }}'
+
+      - name: created_at
+        description: '{{ doc("stg_deel_payments_admin__payment_request_parts__created_at") }}'
+
+      - name: updated_at
+        description: '{{ doc("stg_deel_payments_admin__payment_request_parts__updated_at") }}'
+
+      - name: deleted_at
+        description: '{{ doc("stg_deel_payments_admin__payment_request_parts__deleted_at") }}'
+
+      - name: beneficiary_details
+        description: '{{ doc("stg_deel_payments_admin__payment_request_parts__beneficiary_details") }}'
+
+      - name: debtor_details
+        description: '{{ doc("stg_deel_payments_admin__payment_request_parts__debtor_details") }}'
+
+      - name: payment_request_payload
+        description: '{{ doc("stg_deel_payments_admin__payment_request_parts__payment_request_payload") }}'
+
+      - name: psp_request_payload
+        description: '{{ doc("stg_deel_payments_admin__payment_request_parts__psp_request_payload") }}'
+
+      - name: psp_response_payload
+        description: '{{ doc("stg_deel_payments_admin__payment_request_parts__psp_response_payload") }}'

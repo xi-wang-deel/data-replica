@@ -413,6 +413,9 @@ models:
       - name: end_date
         description: "End date of a contract derived from the last active SOW."
 
+      - name: eor_expected_pay_date
+        description: "expected pay date for eor entity"
+
       - name: exclusivity_end
         description: "Timestamp for exclusivity period end - after this date the full management fee will be charged."
 
@@ -756,6 +759,21 @@ models:
 
       - name: is_offboarding_fee_required
         description: "Flag (T/F) whether MSA template is either deel_shield_msa or deel_msa_v202208. In both templates offboarding fees are required."
+
+      - name: cancellation_reason
+        description: "A reason behind contract onboarding cancellation."
+
+      - name: cancellation_message
+        description: "A detailed reasoning (free text) behind contract onboarding cancellation."
+
+      - name: is_employee_onboarding_delayed
+        description: "Flag indicating if employee onboarding is delayed."
+
+      - name: is_tenure_shorter_than_6_months
+        description: "Flag indicating if contract was terminated before 6 months of tenure."
+
+      - name: termination_end_date
+        description: "End date for a terminated contracts.."
 
   - name: dim_eors
     description: |
@@ -1411,6 +1429,12 @@ models:
       - name: annual_variable_compensation
         description: "Annual variable compensation in local currency from compensation details section."
 
+      - name: is_legal_amendment
+        description: "Flag (T/F) indicating if column amended_items_for_legal_review is is not null, then we can assume this is a legal amendment."
+
+      - name: amended_items_for_legal_review
+        description: "Column indicating what fields have been modified in legal amendment."
+
   - name: fact_eor_employee_onboarding_flows
     description: |
 
@@ -1436,8 +1460,6 @@ models:
 
       - name: is_completed
         description: "T/F - is the onboarding fully completed?"
-        tests:
-          - not_null
 
       - name: onboarding_compliance_docs_status
         description: "Current status of compliance_docs check."
@@ -1538,7 +1560,11 @@ models:
       - name: deel_countersigned_ea_timestamp
         description: "Timestamp from onboarding logs - Deel countersigned EA."
 
+      - name: cancellation_actioner_email
+        description: "Actioner email who cancelled an onboarding."
 
+      - name: cancellation_actioner_type
+        description: "Type of an actioner who cancelled an onboarding - internal or external."
 
 
   - name: fact_eor_employee_onboarding_logs

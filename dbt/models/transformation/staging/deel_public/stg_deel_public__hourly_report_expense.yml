@@ -1,0 +1,19 @@
+version: 2
+
+models:
+
+  - name: stg_deel_public__hourly_report_expense
+    description: |
+      Data Owner: Yujun Liu, Embedded Payroll & Global Payroll
+      
+      Slack Channel ID: C05BGTUMZ9Q
+
+      DEV Owner: 
+
+      This model is for staging the deel_public.hourly_report source. Light transformations are performed here to make the data ready for further data modeling.
+
+    columns:
+      - name: hourly_report_id
+        tests:
+          - not_null
+          - unique

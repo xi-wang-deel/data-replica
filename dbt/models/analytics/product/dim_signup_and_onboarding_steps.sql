@@ -1,8 +1,10 @@
+-- dim_signup_and_onboarding_steps.sql
+
 {{ config(
-    materialized = "table",
+    materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = "product",
-    tags = ["hourly", "product"]
+    schema = 'product',
+    tags = ['hourly', 'product']
 ) }}
 
 with remove_duplicates as (
@@ -12,7 +14,7 @@ with remove_duplicates as (
         pe.payload,
         trim(pe.payload['current'], '"') as current_step,
         pe.created_at as current_step_completed_datetime
-    from {{ active_snapshot('profile_events_snapshot') }} pe
+    from {{ ref('stg_deel_public__profile_events') }} pe
     where
         type = 'onboarding.step_completed'
         and pe.created_at > '2022-07-07 06:00:00.000000000' -- datetime of implementing the onboarding steps

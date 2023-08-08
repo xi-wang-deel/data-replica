@@ -1,3 +1,5 @@
+-- stg_deel_public__teams.sql
+
 {{
   config(
     materialized = 'view',
@@ -7,33 +9,45 @@
 }}
 -- To Do: Once refactored snapshot is ready, update staging file to pull refactored columns and refactored snapshot data.
 -- To Do: Add .yaml file, documentation and testing
-select
-    -- IDs
-    team_id,
-    company_id,
-    organization_id,
-    owner_id,
 
-    -- Strings
-    name,
-    country,
-    pic_url,
 
-    -- Numerics
-    deel_fee_percent,
-    invoicereviewdays,
+with final as (
 
-    -- Booleans
-    is_auto_pay_enabled,
-    is_deel_shield,
+{%- set shield_ids = "(28804, 110111, 110113, 110116, 110293, 110447, 112149, 112592)" -%}
 
-    -- Dates
+    select
+        -- IDs
+        id as team_id,
+        companyid as company_id,
+        organizationid as organization_id,
+        ownerid as owner_id,
+        debuglegalentityid as legal_entity_id,
 
-    -- Timestamps
-    created_at,
-    updated_at,
+        -- Strings
+        name,
+        country,
+        picurl as pic_url,
 
-    -- Semi-structured data
-    company
+        -- Numerics
+        deelfeepercent as deel_fee_percent,
+        invoicereviewdays,
 
-from {{ active_snapshot('teams_snapshot') }}
+        -- Booleans
+        isautopayenabled as is_auto_pay_enabled,
+        iff(name ilike '%shield%' or id in {{ shield_ids }}, true, isdeelshield) as is_deel_shield,
+
+        -- Dates
+
+        -- Timestamps
+        createdat as created_at,
+        updatedat as updated_at,
+
+        -- Semi-structured data
+        company
+
+    from {{ source('deel_public', 'teams') }}
+    where _fivetran_deleted = false
+)
+
+select *
+from final

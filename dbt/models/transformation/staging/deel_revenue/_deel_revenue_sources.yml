@@ -1,0 +1,12 @@
+version: 2
+
+sources:
+  - name: deel_revenue
+    database: RAW
+    tables:
+      - name: revenue_entries
+      - name: revenue_streams
+      - name: revenue_stream_categories
+
+    freshness:
+      warn_after: {count: 24, period: hour}

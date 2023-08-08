@@ -5,6 +5,8 @@ snapshots:
     description: |
       Data Owner: Isin Pesch, Contractor Data Team
 
+      Slack Channel ID: C05BA8N8F70
+
       DEV Owner: Hansel Mendoza, Shield Team
 
       Snapshot of the ShieldAgreementDatumContractConnections table to keep a record of the slowly changing dimensions of the contracts that are shielded. 
@@ -49,7 +51,3 @@ snapshots:
       - name: client_signature_audit
         description: |
           {{ doc("deel_public_shield_contracts__client_signature_audit") }}
-
-
-
-

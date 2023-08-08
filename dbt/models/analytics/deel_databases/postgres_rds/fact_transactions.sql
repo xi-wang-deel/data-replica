@@ -1,3 +1,5 @@
+-- fact_transactions.sql
+
 {{
   config(
     materialized = 'table',
@@ -54,11 +56,11 @@ from
     {{ ref('stg_transactions') }} as tr
     left join {{ ref('base_invoices') }} as i
         on i.invoice_id = tr.invoice_id
-    left join {{ active_snapshot('deel_public__withdrawal_snapshot') }} as wi
-        on wi.internal_tx_id = tr.transaction_id
-    left join {{ active_snapshot('withdraw_method_snapshot') }} as wm
-        on wm.withdraw_method_id = wi.internal_tx_id
-    left join {{ active_snapshot('contract_snapshot') }} as c
+    left join {{ ref('stg_deel_public__withdrawal') }} as wi
+        on wi.transaction_id = tr.transaction_id
+    left join {{ ref('stg_deel_public__withdraw_method') }} as wm
+        on wm.withdraw_method_id = wi.transaction_id
+    left join {{ ref('stg_deel_public__contract') }} as c
         on c.contract_id = tr.contract_id
     left join conversion as fx
         on tr.transaction_currency = fx.to_currency

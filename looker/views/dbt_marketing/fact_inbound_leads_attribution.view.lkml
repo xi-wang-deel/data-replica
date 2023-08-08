@@ -352,10 +352,10 @@ view: inbound_leads {
     type: string
     sql:
     CASE
-    WHEN {% parameter timeframe_picker %} = 'Date' THEN ${created_date_date}
-    WHEN {% parameter timeframe_picker %} = 'Week' THEN ${created_date_week}
-    WHEN {% parameter timeframe_picker %} = 'Month' THEN ${created_date_month}
-    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN ${created_date_quarter}
+    WHEN {% parameter timeframe_picker %} = 'Date' THEN to_char(${created_date_date})
+    WHEN {% parameter timeframe_picker %} = 'Week' THEN to_char(${created_date_week})
+    WHEN {% parameter timeframe_picker %} = 'Month' THEN to_char(${created_date_month})
+    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN to_char(${created_date_quarter})
     END ;;
   }
 

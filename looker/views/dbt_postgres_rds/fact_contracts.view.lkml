@@ -99,6 +99,11 @@ view: fact_contracts {
     sql: ${TABLE}."CONTRACT_OID" ;;
   }
 
+  dimension: shield_msa_contract_id {
+    type: number
+    sql: ${TABLE}."SHIELD_MSA_CONTRACT_ID" ;;
+  }
+
   dimension: admin_dash_link {
     type: string
     sql: ${TABLE}."ADMIN_DASH_LINK";;
@@ -167,6 +172,11 @@ view: fact_contracts {
   dimension_group: effective_date {
     type: time
     sql: ${TABLE}."EFFECTIVE_DATE" ;;
+  }
+
+  dimension_group: initial_effective_date {
+    type: time
+    sql: ${TABLE}."INITIAL_EFFECTIVE_DATE" ;;
   }
 
   dimension_group: client_signed {
@@ -394,12 +404,7 @@ view: fact_contracts {
     type: string
     sql: ${TABLE}."COUNTRY_SPECIFIC_CHECK_ITEMS_DONE" ;;
   }
-
-  dimension: data {
-    type: string
-    sql: ${TABLE}."DATA" ;;
-  }
-
+  
   dimension_group: created_at {
     type: time
     sql: ${TABLE}."CREATED_AT" ;;
@@ -485,6 +490,11 @@ view: fact_contracts {
     sql: ${TABLE}."MONTH_SCALING" ;;
   }
 
+  dimension: payment_cycle_scale {
+    type: string
+    sql: ${TABLE}."PAYMENT_CYCLE_SCALE" ;;
+  }
+
   dimension: salary_histogram_bucket {
     type: number
     sql: ${TABLE}."SALARY_HISTOGRAM_BUCKET" ;;
@@ -532,6 +542,11 @@ view: fact_contracts {
     sql: ${TABLE}."CURRENT_TAGS"::text ;;
   }
 
+  dimension: national_register_number {
+    type: string
+    sql: ${TABLE}."NATIONAL_REGISTER_NUMBER";;
+  }
+
   dimension: has_start_date_on_creation {
     type: yesno
     sql: ${TABLE}."HAS_START_DATE_ON_CREATION" ;;
@@ -555,6 +570,16 @@ view: fact_contracts {
   dimension: has_w9_tax_form_uploaded {
     type: yesno
     sql: ${TABLE}."HAS_W9_TAX_FORM_UPLOADED" ;;
+  }
+
+  dimension: was_mass_upload {
+    type: yesno
+    sql: ${TABLE}."WAS_IN_MASS_UPLOAD" ;;
+  }
+
+  dimension: has_background_check {
+    type: yesno
+    sql: ${TABLE}."HAS_BACKGROUND_CHECK" ;;
   }
 
   ################

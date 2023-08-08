@@ -40,7 +40,7 @@ view: +eor_offcycle_payroll_requests {
 
   dimension: hours_until_prm_sla_breach {
     type: number
-    sql: case when ${is_payroll_cycle_closed} = false then ${half_sla_hours} - ${hours_open_prm} else 0 end ;;
+    sql: case when ${is_payroll_cycle_closed} = false or ${payroll_event_state} is null then ${half_sla_hours} - ${hours_open_prm} else 0 end ;;
   }
 
   dimension: hours_until_payment_sla_breach {
@@ -58,10 +58,10 @@ view: +eor_offcycle_payroll_requests {
     description: "Custom categories for ODP requests based on both status and payroll event state"
     sql:
       case
-        when ${request_status} not in ('APPROVED', 'REJECTED') and ${payroll_event_state} != 'CLOSED' then 'Pending'
-        when ${request_status} = 'APPROVED' and ${payroll_event_id} is not null and ${payroll_event_state} != 'CLOSED' then 'Deel Processing'
-        when ${payroll_event_state} = 'CLOSED' then 'Closed'
-        else 'Other'
+        when ${request_status} not in ('APPROVED', 'AWAITING_DEEL_PROCESSING') then 'Other'
+        when ${request_status} = 'AWAITING_DEEL_PROCESSING' and ${payroll_event_id} is null then 'Pending'
+        when ${request_status} = 'APPROVED' and ${payroll_event_state} != 'CLOSED' then 'Deel Processing'
+        when ${request_status} = 'APPROVED' and ${payroll_event_state} = 'CLOSED' then 'Closed'
       end;;
   }
 
@@ -79,7 +79,15 @@ view: +eor_offcycle_payroll_requests {
     drill_fields: [drill_set*]
   }
 
-  measure: count_payroll_closed {
+  measure: count_closed_payroll_cycles {
+    type: count_distinct
+    description: "A filtered distinct count of Offcycles defined by unique occurence of the payroll event id with a payroll event state of Closed"
+    sql: ${payroll_event_id} ;;
+    filters: [payroll_event_state: "CLOSED"]
+    drill_fields: [drill_set*]
+  }
+
+  measure: count_request_payroll_closed {
     type: count
     description: "A filtered count of records with a payroll event state of Closed"
     filters: [payroll_event_state: "CLOSED"]
@@ -182,9 +190,17 @@ view: +eor_offcycle_payroll_requests {
     value_format: "0.00%"
   }
 
+  measure: average_request_processed_per_cycle {
+    type: number
+    description: "For requests that are in a closed cycle, average number of requests per cycle"
+    sql: iff(${count_closed_payroll_cycles} = 0, null, ${count_request_payroll_closed}/${count_closed_payroll_cycles}) ;;
+    drill_fields: [count_request_payroll_closed, count_closed_payroll_cycles]
+    value_format: "0"
+  }
+
 ############## SETS ###################
 
   set:  drill_set {
-    fields: [one_off_payment_id, request_status, employment_country, submitted_date, payroll_event_state, cycle_closed_date, payment_request_status, payment_completed_date]
+    fields: [one_off_payment_id, request_status, employment_country, submitted_time, payroll_event_state, cycle_closed_time, payment_request_status, payment_completed_time]
   }
 }

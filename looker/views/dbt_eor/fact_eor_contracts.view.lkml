@@ -30,7 +30,6 @@ view: fact_eor_contracts {
     type: string
     default_value: "Current Day - MTD"
     allowed_value: {value: "Current Day - MTD"}
-    allowed_value: {value: "Current Day"}
     allowed_value: {value: "End of the month"}
     allowed_value: {value: "1"}
     allowed_value: {value: "2"}
@@ -249,6 +248,76 @@ view: fact_eor_contracts {
           else coalesce(${eor_termination_flows.end_date_raw}, ${contract.completed_at_time})
         end
         ;;
+  }
+
+  # FIELDS FOR I9 US VERIFICATION
+
+  dimension: is_new_i9_process {
+    group_label: "I9 dimensions - US only"
+    type: yesno
+    sql: iff(${deel_countersign_ea_at_time} >= '2023-08-01'::date, true, false) ;;
+  }
+
+  dimension: is_i9_section_2_approved {
+    group_label: "I9 dimensions - US only"
+    type: yesno
+    sql: iff(${i9_sections_2.status} = 'approved', true, false) ;;
+  }
+
+  dimension: i9_deadline {
+    group_label: "I9 dimensions - US only"
+    type: date
+    sql: case
+            when ${employment_country}= 'US' and ${is_new_i9_process} = 'no' and (${i9_sections_2.status} != 'approved' or ${i9_sections_2.status} is null) then '2023-08-31'::date
+            when ${employment_country}= 'US' and ${is_new_i9_process} = 'yes' and (${i9_sections_2.status} != 'approved' or ${i9_sections_2.status} is null) then dateadd('day', 3, ${actual_start_date}::date)
+         end;;
+  }
+
+  dimension: i9_days_left_before_deadline {
+    group_label: "I9 dimensions - US only"
+    type: number
+    value_format_name: decimal_1
+    sql: iff(${employment_country}= 'US', datediff('hour', current_timestamp(), ${i9_deadline}) / 24, null) ;;
+  }
+
+  dimension: i9_deadline_missed {
+    group_label: "I9 dimensions - US only"
+    type: yesno
+    sql: iff(${i9_days_left_before_deadline} < 0, true, false) ;;
+    html:
+    {% if value == 'Yes' %}
+      <div style="color: black; background-color: #e38b78; font-size:100%; text-align:center">{{ rendered_value }}</div>
+    {% else %}
+      <div style="color: black; font-size:100%; text-align:center">{{ rendered_value }}</div>
+    {% endif %} ;;
+  }
+
+  measure: count_i9_section_2_approved {
+    type: count
+    group_label: "I9 measures - US only"
+    filters: [is_i9_section_2_approved: "Yes"]
+    drill_fields: [i9_detail*]
+  }
+
+  measure: count_i9_section_2_not_approved {
+    type: count
+    group_label: "I9 measures - US only"
+    filters: [is_i9_section_2_approved: "No"]
+    drill_fields: [i9_detail*]
+  }
+
+  measure: count_i9_section_2_not_approved_deadline_missed {
+    type: count
+    group_label: "I9 measures - US only"
+    filters: [is_i9_section_2_approved: "No", i9_deadline_missed: "Yes"]
+    drill_fields: [i9_detail*]
+  }
+
+  measure: count_i9_section_2_not_approved_deadline_in_3_days {
+    type: count
+    group_label: "I9 measures - US only"
+    filters: [is_i9_section_2_approved: "No", i9_deadline_missed: "No", i9_days_left_before_deadline: "<=3"]
+    drill_fields: [i9_detail*]
   }
 
 
@@ -636,6 +705,21 @@ view: fact_eor_contracts {
     description: "Indicates whether a contract has a related mobility management fee subscription, but doesn't necessarily indicate revenue."
   }
 
+
+
+  dimension_group: deel_countersign_ea_at {
+    type: time
+    timeframes: [
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."DEEL_COUNTERSIGN_EA_AT" ;;
+  }
+
   # QUOTE REJECTION FIELDS
 
   dimension: quote_rejection_reason {
@@ -653,7 +737,7 @@ view: fact_eor_contracts {
    # CLIENT EA REVIEW FIELDS
 
   dimension: is_ea_review_enabled {
-    group_label: "EA Client Review"
+    group_label: "EOR Contract Type Flags"
     type: yesno
     sql:  ${TABLE}."IS_EA_REVIEW_ENABLED" ;;
     description: "Indicates whether the client has requested to review the EA before Deel sends to employee"
@@ -683,12 +767,122 @@ view: fact_eor_contracts {
   # FX CONTRACTS FEATURE FIELD
 
   dimension: is_fx_contract {
-    group_label: "FX Contracts"
+    group_label: "EOR Contract Type Flags"
     type: yesno
     sql:  ${TABLE}."IS_FX_CONTRACT" ;;
     description: "Whether contract currency is different to local employement country currency"
-
   }
+
+  # REDLINE REQUESTS
+
+  dimension: has_redline_request {
+    group_label: "EOR Contract Type Flags"
+    type: yesno
+    sql:  ${TABLE}."HAS_REDLINE_REQUEST" ;;
+    description: "Whether contract has a redline request"
+  }
+
+  dimension: redline_request_count {
+    group_label: "Redline Requests"
+    type: number
+    sql:  ${TABLE}."REDLINE_REQUEST_COUNT" ;;
+    description: "THe number of redline requests"
+  }
+
+  dimension_group: first_redline_requested_at {
+    group_label: "Redline Requests"
+    type: time
+    timeframes: [
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."FIRST_REDLINE_REQUESTED_AT" ;;
+  }
+
+  # WENT INK CONTRACTS
+
+  dimension: is_ea_wet_ink_signature_required {
+    group_label: "EOR Contract Type Flags"
+    type: yesno
+    sql:  ${TABLE}."IS_EA_WET_INK_SIGNATURE_REQUIRED" ;;
+    description: "Whether the contract requires a wet ink signature"
+  }
+
+  # EOR CONTRACTS FLAGS
+
+  dimension: has_signing_bonus {
+    group_label: "EOR Contract Type Flags"
+    type: yesno
+    sql:  ${TABLE}."HAS_SIGNING_BONUS" ;;
+    description: "Whether the contract has a signing bonus included"
+  }
+
+  dimension: has_variable_compensation {
+    type: yesno
+    sql:  ${TABLE}."HAS_VARIABLE_COMPENSATION" ;;
+    description: "Whether the contract has variable compensation included"
+  }
+
+  dimension: has_probation_period {
+    type: yesno
+    sql:  ${TABLE}."HAS_PROBATION_PERIOD" ;;
+    description: "Whether the contract has a probation period"
+  }
+
+  dimension: is_definite_contract {
+    type: yesno
+    sql:  ${TABLE}."IS_DEFINITE_CONTRACT" ;;
+    description: "Whether contract is a definite one"
+  }
+
+  dimension: time_off_type {
+    type: string
+    sql:  ${TABLE}."TIME_OFF_TYPE" ;;
+    description: "Standard of specific time off"
+  }
+
+  dimension: has_fixed_adjustment_from_quote_flow {
+    type: yesno
+    sql:  ${TABLE}."HAS_FIXED_ADJUSTMENT_FROM_QUOTE_FLOW" ;;
+    description: "Whether contract is a definite one"
+  }
+
+  # ONBOARDING CANCELLATION OR DELAYS
+
+  dimension: is_tenure_shorter_than_6_months {
+    group_label: "Tenure"
+    type: yesno
+    sql:  ${TABLE}."IS_TENURE_SHORTER_THAN_6_MONTHS" ;;
+  }
+
+  dimension: termination_end_date {
+    group_label: "Tenure"
+    type: yesno
+    sql:  ${TABLE}."TERMINATION_END_DATE" ;;
+  }
+
+  dimension: cancellation_reason {
+    group_label: "Onboarding related"
+    type: string
+    sql:  ${TABLE}."CANCELLATION_REASON" ;;
+  }
+
+  dimension: cancellation_message {
+    group_label: "Onboarding related"
+    type: string
+    sql:  ${TABLE}."CANCELLATION_MESSAGE" ;;
+  }
+
+  dimension: is_employee_onboarding_delayed {
+    group_label: "Onboarding related"
+    type: yesno
+    sql:  ${TABLE}."IS_EMPLOYEE_ONBOARDING_DELAYED" ;;
+  }
+
 
   ################
   #---  SETS  ---#
@@ -722,6 +916,29 @@ view: fact_eor_contracts {
       employee_contract.client_signed_raw,
       actual_start_date,
       end_date
+    ]
+  }
+
+  set: i9_detail {
+    fields: [
+      contract.contract_oid,
+      contract.admin_dash_link,
+      employee_legal_name,
+      contractor.email,
+      contractor.phone_number,
+      employee_profile_id,
+      eor.eor_type,
+      organization.csm,
+      organization.csm_email,
+      organization.legal_company_name_clean,
+      client.name,
+      client.email,
+      actual_start_date,
+      i9_sections_1.status,
+      i9_sections_2.status,
+      i9_deadline,
+      i9_days_left_before_deadline,
+      i9_deadline_missed
     ]
   }
 
@@ -925,6 +1142,22 @@ view: fact_eor_contracts {
   measure: count_distinct_employment_country {
     type: count_distinct
     sql: ${employment_country};;
+  }
+
+  measure: count_contracts_redline_requests {
+    group_label: "Redline Requests"
+    type: count
+    filters: [has_redline_request: "True"]
+    drill_fields: [detail*]
+    description: "Number of contracts with redline requests"
+  }
+
+  measure: redlines_requested {
+    group_label: "Redline Requests"
+    type: sum
+    drill_fields: [detail*]
+    sql: ${redline_request_count} ;;
+    description: "Number of redlines requested "
   }
 
 
@@ -1261,10 +1494,20 @@ view: fact_eor_contracts {
 
 # EOR EX DASHBOARD: TIME FROM QUOTE REQUESTED TO EA SIGNED BY BOTH PARTIES [HOURS]
 
+  measure: time_quote_requested_to_ea_sign_by_both_parties_median_days {
+    type: median
+    label: "p50 (median) days"
+    group_label: "Time from quote requested to EA signed by both parties"
+    sql: case when datediff(millisecond, coalesce(${quote_requested_time},${contract.created_at_time}), ${employee_contract.client_signed_time}) > 0 then
+                   datediff(day, coalesce(${quote_requested_time},${contract.created_at_time}), ${employee_contract.client_signed_time})
+              end;;
+    drill_fields: [detail*]
+  }
+
   measure: time_quote_requested_to_ea_sign_by_both_parties_median {
     type: median
-    label: "p50 (median)"
-    group_label: "Time from quote requested to EA signed by both parties [hours]"
+    label: "p50 (median) hours"
+    group_label: "Time from quote requested to EA signed by both parties"
     sql: case when datediff(millisecond, coalesce(${quote_requested_time},${contract.created_at_time}), ${employee_contract.client_signed_time}) > 0 then
                    datediff(hour, coalesce(${quote_requested_time},${contract.created_at_time}), ${employee_contract.client_signed_time})
               end;;

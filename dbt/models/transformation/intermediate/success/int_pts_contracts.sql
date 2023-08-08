@@ -23,21 +23,33 @@ with vitally_accounts as (
 
 ),
 
-contracts_active as ( -- gather all contracts active on an organizations given target date
+contracts_active as ( -- gather all contracts active on an organizations given target date (Todo: refactor to align with active logic)
     select distinct
-        ch.organization_id,
-        ch.contract_id,
-        ch.contract_type,
-        ch.contract_type_group,
-        ch.is_shielded,
-        ch.is_active as is_active_on_target_date
-    from {{ ref('fact_contract_history') }} ch -- using fact_contract_history as this is currently used in MRR calc
-        join vitally_accounts o
-            on o.organization_id = ch.organization_id
-    where
-        ch.is_active = true
-        and ch.date = o.pts_target_first_payment_date
-        and ch.contract_id is not null
+        t.organization_id,
+        c.contract_id,
+        c.contract_type,
+        true as is_active_on_target_date
+    from
+        {{ ref('contract_snapshot') }} as c
+        left join {{ ref('base_team') }} as t
+            on t.team_id = c.team_id
+        inner join vitally_accounts as va
+            on va.organization_id = t.organization_id
+    where true
+        -- logic pulled from fact_contract_history for is_active
+        and iff(c.contract_type = 'shield_msa', c.created_at, ifnull(greatest(c.client_signed_at, c.contractor_signed_at), current_date + interval '1 day'))::date <= current_date
+            and ((c.status in ('in_progress', 'processing_payment', 'waiting_for_client_payment') and c.completed_at is null)
+                or (c.status in ('completed', 'cancelled', 'user_cancelled') and c.completed_at::date > current_date)) = true
+        -- Check if all criteria was met during the period that the target date occurred
+        and c.dbt_valid_from::date <= va.pts_target_first_payment_date
+        and (c.dbt_valid_to::date >= va.pts_target_first_payment_date
+            or c.dbt_valid_to is null)
+        and c.contract_id is not null
+        -- only include where pts target date is today or prior
+        and va.pts_target_first_payment_date <= current_date
+        -- snapshot filtering
+        and c._fivetran_deleted = false
+        and c.deleted_at is null
 ),
 
 invoices_paid_by_target_date as ( -- gather all invoices type payment, and paid by target date per org
@@ -61,7 +73,6 @@ final as ( -- join org, opp, and contract data into final table - at contract le
 
         -- Strings
         c.contract_type,
-        c.contract_type_group,
 
         -- Numerics
         o.eors_first_pay_cycle,
@@ -71,7 +82,6 @@ final as ( -- join org, opp, and contract data into final table - at contract le
         o.pts_target_active_contracts,
 
         -- Booleans
-        c.is_shielded,
         c.is_active_on_target_date,
         c.is_active_on_target_date = true and exists (select 1 from invoices_paid_by_target_date i where i.contract_id = c.contract_id) as is_pts_complete,
 

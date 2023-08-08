@@ -1,0 +1,19 @@
+version: 2
+
+models:
+  - name: stg_deel_public__g2n_report_items
+    description: |
+      Data Owner: Joao Ducatti, Payroll Data
+
+      Slack Channel ID: C05BGTUMZ9Q
+
+      DEV Owner: Core Payroll
+
+      Staging model for deel_public.g2n_report_items source.
+
+    columns:
+      - name: g2n_report_item_id
+        description: 'Unique key for each row'
+        tests:
+          - unique
+          - not_null

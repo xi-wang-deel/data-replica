@@ -1,3 +1,5 @@
+-- stg_deel_employment__employments.sql
+
 {{
   config(
     materialized = 'view',
@@ -6,47 +8,52 @@
   )
 }}
 
-select
-    -- IDs
-    id as employment_id,
-    client_team_id,
-    icp_id,
-    payroll_legal_entity_id,
-    employee_id,
-    eor_contract_id,
-    gp_contract_id,
-    contract_oid,
-    cost_center_id,
-    employee_number,
+with final as (
+    select
+        -- IDs
+        id as employment_id,
+        client_team_id,
+        icp_id,
+        payroll_legal_entity_id,
+        employee_id,
+        eor_contract_id,
+        gp_contract_id,
+        contract_oid,
+        cost_center_id,
+        employee_number,
 
-    -- Strings
-    country as employment_country,
-    state as employement_state,
-    status as employment_status,
-    email,
-    icp_status,
+        -- Strings
+        country as employment_country,
+        state as employement_state,
+        status as employment_status,
+        email,
+        icp_status,
 
-    -- Numerics
-    pto_yearly_allowance,
+        -- Numerics
+        pto_yearly_allowance,
 
-    -- Booleans
-    registered_by_icp as is_registered_by_icp,
-    work_visa as has_work_visa,
-    migrated_from_previous_payroll_provider as is_migrated_from_previous_payroll_provider,
-    _fivetran_deleted as is_deleted,
+        -- Booleans
+        registered_by_icp as is_registered_by_icp,
+        work_visa as has_work_visa,
+        migrated_from_previous_payroll_provider as is_migrated_from_previous_payroll_provider,
+        is_start_date_finalized,
+        _fivetran_deleted as is_deleted,
 
-    -- Dates
-    pto_accrual_start_date,
+        -- Dates
+        pto_accrual_start_date,
+        onboarding_due_date,
 
-    -- Timestamps
-    created_at,
-    updated_at,
-    registered_by_icp_at,
-    dbt_updated_at,
-    dbt_valid_to,
-    dbt_valid_from,
-    _fivetran_synced
+        -- Timestamps
+        created_at,
+        updated_at,
+        registered_by_icp_at,
+        _fivetran_synced
 
-    -- Semi-structured data
+        -- Semi-structured data
 
-from {{ active_snapshot('deel_employment__employments_snapshot') }}
+    from {{ source('deel_employment', 'employments') }}
+    where _fivetran_deleted = false
+)
+
+select *
+from final

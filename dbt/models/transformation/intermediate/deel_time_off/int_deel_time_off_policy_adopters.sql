@@ -46,7 +46,7 @@ legal_entities as (
         le.legal_entity_id
     from
         {{ ref('stg_deel_time_off__policy_adopters') }} as pa
-        left join {{ active_snapshot('legal_entities_snapshot') }} as le
+        left join {{ ref('stg_deel_public__legal_entities') }} as le
             on le.legal_entity_id = pa.adopter_id
     where pa.adopter_type = 'LEGAL_ENTITIES'
 ),

@@ -10,7 +10,13 @@
 with typeform_api_data as (
     select *
     from {{ ref('stg_typeform_deel__api_data') }}
-    where endpoint in ('dMKUxHlw', 'fiTacGjM', 'mgUwvsKu') -- filter to only include intended surveys
+    where endpoint in (
+            'dMKUxHlw',
+            'fiTacGjM',
+            'mgUwvsKu',
+            'dkXv5BrB',
+            'mChFUBrz'
+    ) -- filter to only include intended surveys
 ),
 
 dim_typeform_questions as (
@@ -24,12 +30,18 @@ final as (
         tad.unique_record_id,
         tad.survey_id,
         tad.organization_id,
+        case
+            when tad.country_name is not null
+                then {{ dbt_utils.surrogate_key(['tad.organization_id', 'tad.country_name']) }}
+            else null
+        end as org_country_key,
         tad.profile_id,
         dtq.question_id,
         tad.answer_id,
         dtq.endpoint,
 
         -- Strings
+        tad.country_name,
         tad.profile_email,
         tad.obm_email,
         tad.csm_email,

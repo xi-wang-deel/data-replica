@@ -74,6 +74,7 @@ select
         ws.first_pay_date,
         ws.completion_date,
         ws.effective_date,
+        coalesce(lead(ws.effective_date) over (partition by ws.contract_id order by ws.effective_date asc), current_date) as next_or_current_effective_date,
         ws.first_pay_plain_date,
         ws.completion_plain_date,
         ws.effective_plain_date,

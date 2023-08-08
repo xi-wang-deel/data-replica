@@ -2,10 +2,12 @@ version: 2
 
 models:
   - name: stg_sorted_public__business
-    description: |
-      Dev Owner: Victor Lombardi
+    description: |    
+      Data Owner: Isin Pesch, Contractor Data Team
       
-      Data Owner: Niccolo Massei
+      Slack Channel ID: C05BA8N8F70
+      
+      Dev Owner: Victor Lombardi
       
       Table storing the Sorted business data.
 

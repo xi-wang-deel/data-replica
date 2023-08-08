@@ -1,8 +1,10 @@
+-- base_payment_transactions.sql
+
 {{ config(
-    materialized = "table",
+    materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = "payments",
-    tags = ["payments", "hourly", "transform"]
+    schema = 'payments',
+    tags = ['payments', 'hourly', 'transform']
 ) }}
 
 with conversion as (
@@ -22,7 +24,7 @@ agent_profile_events as (
         max(case when pe.payload['present'] = 'in_progress' then pe.created_at end) as status_changed_by_agent_to_in_progress_timestamp,
         max(case when pe.payload['present'] = 'skipped' then pe.created_at end) as status_changed_by_agent_to_skipped_timestamp,
         max(case when pe.payload['present'] = 'pending' then pe.created_at end) as status_changed_by_agent_to_pending_timestamp
-    from {{ active_snapshot('profile_events_snapshot') }} pe
+    from {{ ref('stg_deel_public__profile_events') }} pe
     where pe.payload['paymentsTransactionId'] is not null
         and pe.actor_type = 'AdminAgent'
         and pe.type in ('payments.transaction.linked', 'payments.transaction.review_status_changed')
@@ -53,11 +55,11 @@ select
     datediff(minute, t.created_at, pe.status_changed_by_agent_to_completed_timestamp) / 60 as hours_to_completed_by_agent,
     iff(hours_to_completed_by_agent >= 24, true, false) as is_completed_duration_sla_breached
 from
-    {{ active_snapshot('payment_transactions_snapshot') }} as t
+    {{ ref('stg_deel_payments__transaction') }} as t
     left join conversion as cs
         on t.created_at::date = cs.conversion_date
         and t.currency = cs.to_currency
-    left join {{ active_snapshot('admin_payments_transaction_info_snapshot') }} apti
+    left join {{ ref('stg_deel_admin__payments_transaction_info') }} apti
         on apti.payments_transaction_id = t.payment_transaction_id
     left join agent_profile_events pe
         on pe.payments_transaction_id = t.payment_transaction_id

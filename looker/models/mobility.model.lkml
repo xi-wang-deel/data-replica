@@ -11,9 +11,7 @@ include: "../views/dbt_sales_legalpad/*.view.lkml"
 include: "../views/dbt_emails/*.view.lkml"
 include: "../views/dbt_eor/*.view.lkml"
 include: "../views/dbt_sales/*.view.lkml"
-include: "../views/dbt_jira/*.view.lkml"
-include: "../views/dbt_jira/base/*.view.lkml"
-include: "../views/dbt_jira/refined/*.view.lkml"
+include: "../views/dbt_jira/*/*.view.lkml"
 
 ################
 #---EXPLORES---#
@@ -152,6 +150,28 @@ explore:  deel_mobility_work_authorization_verifications {
     sql_on: ${deel_mobility_work_authorization_verifications.applicant_residence_country} = ${master_country_teams.country_code} ;;
   }
 
+  join: salesforce_model {
+    type:  left_outer
+    relationship: one_to_many
+    sql_on:  ${dim_organization.account_id} = ${salesforce_model.account_id};;
+  }
+
+  join: deel_mobility_quotes {
+    from: deel_mobility_quotes
+    view_label: "Quotes"
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${deel_mobility_work_authorization_verifications.id} = ${deel_mobility_quotes.related_ticket_id} ;;
+  }
+
+  join: deel_mobility_quote_line_items {
+    from: deel_mobility_quote_line_items
+    view_label: "Quote Line Items"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${deel_mobility_quotes.quote_id} = ${deel_mobility_quote_line_items.quote_id} ;;
+  }
+
 }
 
 explore:  deel_mobility_visas {
@@ -207,7 +227,7 @@ explore:  deel_mobility_visa_immigration_assessments {
     view_label: "Applicant Organization"
     type: left_outer
     relationship: many_to_one
-    sql_on: ${dim_profile.last_organization_id} = ${dim_organization.id} ;;
+    sql_on: ${deel_mobility_visa_immigration_assessments.organization_id} = ${dim_organization.id} ;;
   }
 
   join: deel_mobility_via_additional_questions {
@@ -232,6 +252,45 @@ explore:  deel_mobility_visa_immigration_assessments {
     type: left_outer
     relationship: many_to_one
     sql_on: ${deel_mobility_visa_immigration_assessments.applicant_residence_country} = ${master_country_teams.country_code} ;;
+  }
+
+  join: salesforce_model {
+    type:  left_outer
+    relationship: one_to_many
+    sql_on:  ${dim_organization.account_id} = ${salesforce_model.account_id};;
+  }
+
+  join: deel_mobility_quotes {
+    from: deel_mobility_quotes
+    view_label: "Quotes"
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${deel_mobility_visa_immigration_assessments.id} = ${deel_mobility_quotes.related_ticket_id} ;;
+  }
+
+  join: deel_mobility_quote_line_items {
+    from: deel_mobility_quote_line_items
+    view_label: "Quote Line Items"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${deel_mobility_quotes.quote_id} = ${deel_mobility_quote_line_items.quote_id} ;;
+  }
+
+  join: fact_invoices {
+    from: fact_invoices
+    view_label: "Invoices"
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${deel_mobility_quotes.invoice_id} = ${fact_invoices.invoice_id} ;;
+    fields: [fact_invoices.amount_usd, fact_invoices.sum_amount_usd]
+  }
+
+  join: dim_country {
+    from: dim_country
+    view_label: "Applicant Work Country"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${deel_mobility_visa_immigration_assessments.applicant_residence_country} = ${dim_country.alpha_2} ;;
   }
 }
 
@@ -326,5 +385,70 @@ explore: deel_mobility_wait_list_requests {
     type: left_outer
     relationship: many_to_one
     sql_on: ${nationality_country.alpha_2} = ${deel_mobility_wait_list_requests.recipient_nationality}::text ;;
+  }
+}
+
+explore: deel_mobility_additional_immigration_fees {
+  from: deel_mobility_quotes
+  label: "Mobility Additional Immigration Fees"
+  view_label: "Mobility Additional Immigration Fees"
+
+  join: deel_mobility_quote_line_items {
+    from: deel_mobility_quote_line_items
+    view_label: "Quote Line Items"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${deel_mobility_additional_immigration_fees.quote_id} = ${deel_mobility_quote_line_items.quote_id} ;;
+  }
+
+  join: deel_mobility_work_authorization_verifications {
+    from: deel_mobility_work_authorization_verifications
+    view_label: "Work Authorization Verifications"
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${deel_mobility_additional_immigration_fees.related_ticket_id} = ${deel_mobility_work_authorization_verifications.id} and ${deel_mobility_additional_immigration_fees.related_ticket_type} = 'WORK_AUTHORIZATION_VERIFICATION' ;;
+  }
+
+  join: deel_mobility_visa_immigration_assessments {
+    from: deel_mobility_visa_immigration_assessments
+    view_label: "Visa Immigration Assessments"
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${deel_mobility_additional_immigration_fees.related_ticket_id} = ${deel_mobility_visa_immigration_assessments.id} and ${deel_mobility_additional_immigration_fees.related_ticket_type} = 'VISA_IMMIGRATION_ASSESSMENT' ;;
+  }
+
+  join: dim_profile {
+    from: dim_profile
+    view_label: "WAV Agent Information"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${deel_mobility_work_authorization_verifications.agent_profile_id} = ${dim_profile.profile_id} ;;
+  }
+
+  join: dim_profile_via {
+    from: dim_profile
+    view_label: "VIA Agent Information"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${deel_mobility_visa_immigration_assessments.agent_profile_id} = ${dim_profile.profile_id} ;;
+  }
+
+  join: fact_contracts {
+    view_label: "Fact Contracts"
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${deel_mobility_additional_immigration_fees.contract_oid} = ${fact_contracts.contract_oid} ;;
+  }
+}
+
+explore: mobility_tickets_over_time_by_type {
+  view_label: "Mobility Jira vs. Platform Tickets"
+
+  join: fact_jira_issues {
+    view_label: "Jira Issues"
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${mobility_tickets_over_time_by_type.id} = ${fact_jira_issues.id} and ${mobility_tickets_over_time_by_type.process} = "jira";;
+    fields: [fact_jira_issues.id, fact_jira_issues.assignee, fact_jira_issues.issue_description, fact_jira_issues.created_day_date]
   }
 }

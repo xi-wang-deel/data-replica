@@ -1,0 +1,19 @@
+version: 2
+
+models:
+  - name: stg_deel_public_eor__payroll_reports
+    description: |
+      Data Owner: Maciej Szturo, Data EOR Analytics Team
+
+      Slack Channel ID: C05C6K760TA
+
+      DEV Owner: Dmitry Shamshurin, EOR OC Team
+
+      Staging file containing data from the raw table payroll_reports.
+
+    columns:
+      - name: id
+        description: "Unique key"
+        tests:
+          - unique
+          - not_null

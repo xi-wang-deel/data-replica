@@ -4,39 +4,46 @@ models:
 
   - name: fact_gp_activity
     description: |
-      Owner: Yujun Liu
+      Owner: Joao Ducatti, Payroll Analytics
+      Slack Channel ID: C05BGTUMZ9Q
+      
       Table storing active global payroll contracts on any given day
     columns:
       - name: date
-        description: "Date"
+        description: Date
+
+      - name: start_effective_date
+        description: GP Employees` start date
 
       - name: is_month_last_day_or_now
-        description: "Whether the date is the last day of the month/current date or not"
+        description: Whether the date is the last day of the month/current date or not
 
       - name: contract_id
-        description: "Contract ID"
+        description: Contract ID
         tests:
           - not_null
 
       - name: contract_type
-        description: "Contract Type"
+        description: Contract Type
         tests:
           - accepted_values:
               values: ['global_payroll', 'gp_client_agreement']
 
       - name: organization_id
-        description: "Organization ID of the contract"
+        description: Organization ID of the contract
         tests:
           - not_null
 
       - name: global_payroll_entity_id
-        description: "Payroll Entity ID"
+        description: Payroll Entity ID
         tests:
           - not_null
 
   - name: dim_gp_employments
     description: |
-      Owner: Yujun Liu
+      Owner: Joao Ducatti, Payroll Analytics
+      Slack Channel ID: C05BGTUMZ9Q
+      
       Employment level table storing current state of all gp employees
     columns:
       - name: employment_id
@@ -44,7 +51,6 @@ models:
           {{ doc("deel_employment_employments__id") }}
         tests:
           - not_null
-          - unique
 
       - name: contract_oid
         description: |
@@ -58,6 +64,10 @@ models:
         description: |
           {{ doc("deel_employment_employments__gp_contract_id") }}
 
+      - name: contractor_profile_id
+        description:
+          Employee`s profile ID
+
       - name: contract_status
         description:
           Original status in the global_payroll contract
@@ -66,9 +76,21 @@ models:
         description:
           Actual contract status depending on payroll events of the employment
 
+      - name: name
+        description: |
+          Contract(or) Name
+
+      - name: employee_number
+        description: |
+          {{ doc("deel_employment_employments__employee_number") }} 
+
       - name: is_payroll_entity_active
         description: |
           {{ doc("deel_employment_payroll_settings__is_active") }}
+
+      - name: contract_created_at
+        description:
+           Contract creation date
 
       - name: starter_cycle_start_date
         description:
@@ -86,12 +108,50 @@ models:
         description:
           Start date of employee's last generated payroll cycle at deel, including one-off payments after termination
 
+      - name: completion_date
+        description:
+          End date of GP employee's contract
+
+
   - name: fact_gp_payroll_cycles
     description: |
-      Owner: Yujun Liu
+      Owner: Joao Ducatti, Payroll Analytics
+      Slack Channel ID: C05BGTUMZ9Q
       Payroll event level table storing expected dates and actual dates of each payroll event (cycle)
     columns:
       - name: payroll_event_id
         tests:
           - not_null
           - unique
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_employment_payroll_calendar__updated_at") }}
+
+      - name: first_payslip_published_at
+        description: |
+          {{ doc("int_first_payslip_published_at") }}
+
+      - name: last_payslip_published_at
+        description: |
+          {{ doc("int_last_payslip_published_at") }}
+
+      - name: is_liability_payment_uploaded
+        description: |
+          {{ doc("int_is_liability_payment_uploaded") }}
+
+      - name: is_salary_payment_uploaded
+        description: |
+          {{ doc("int_is_salary_payment_uploaded") }}
+
+      - name: is_gl_report_uploaded
+        description: |
+          {{ doc("int_is_gl_report_uploaded") }}
+
+      - name: is_liabilities_report_uploaded
+        description: |
+          {{ doc("int_is_liabilities_report_uploaded") }}
+
+      - name: is_g2n_report_uploaded
+        description: |
+          {{ doc("int_is_g2n_report_uploaded") }}

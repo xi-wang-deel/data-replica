@@ -1,8 +1,10 @@
+-- dim_organization.sql
+
 {{ config(
-    materialized = "table",
+    materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = "postgres_rds",
-    tags = ["postgres_rds_dimensions", "hourly", "transform"]
+    schema = 'postgres_rds',
+    tags = ['postgres_rds_dimensions', 'hourly', 'transform']
 ) }}
 
 with first_date_for_organization_profiles_input as ( -- noqa: PRS
@@ -11,7 +13,7 @@ with first_date_for_organization_profiles_input as ( -- noqa: PRS
         min(bp.created_at) as first_profile_date
     from
         {{ ref('base_team') }} bt
-        join {{ active_snapshot('team_profile_snapshot') }} ptp
+        join {{ ref('stg_deel_public__team_profiles') }} ptp
             on ptp.team_id = bt.team_id
         join {{ ref('stg_deel_public__profile') }} bp
             on bp.profile_id = ptp.profile_id
@@ -68,15 +70,15 @@ first_date_for_organization as (
 
 legal_entities_active_contracts as (
     select
-        t.debuglegalentityid as legal_entity_id, -- revisit: this is pointing directly at source rather than adding this to base_team
+        t.legal_entity_id, -- revisit: this is pointing directly at source rather than adding this to base_team
         count(distinct cs.contract_id) as active_contracts
-    from {{ active_snapshot('contract_snapshot') }} as cs
-        join {{ source('deel_public', 'teams') }} as t
-            on cs.team_id = t.id
+    from {{ ref('stg_deel_public__contract') }} as cs
+        join {{ ref('stg_deel_public__teams') }} as t
+            on cs.team_id = t.team_id
     where
         cs.team_id is not null
         and greatest(cs.client_signed_at, cs.contractor_signed_at) <= current_date
-        and t.debuglegalentityid is not null
+        and t.legal_entity_id is not null
         and (cs.client_signed_at is not null and cs.contractor_signed_at is not null) -- contract started
         and cs.contract_id > 0
         and (
@@ -139,6 +141,22 @@ fake_org_definition as (
     having
         sum(re.revenue_in_usd) < 10
         and count(distinct to_char(re.revenue_date, 'YYYY-MM')) = 1
+),
+
+-- saas revenue in usd generated in past 6 months requested by Shuo
+organization_saas_revenue_latest_6months as (
+    select
+        frb.organization_id,
+        sum(frb.revenue_in_usd) as saas_revenue_latest_6months
+    from
+        {{ ref('fact_revenues_base') }} frb
+        left join {{ ref('dim_revenue_stream') }} drs
+            on frb.revenue_stream_id = drs.revenue_stream_id
+    where
+        drs.is_saas = true
+        and frb.revenue_date >= date_trunc(month, current_date) - interval '6 Month'
+        and frb.revenue_date < date_trunc(month, current_date)
+    group by 1
 ),
 
 churn_input as (
@@ -241,9 +259,10 @@ previous_month_mrr as ( -- pull in previous month for comparison revenue values
     where month_date = date_trunc(month, current_date) - interval '1 Month'
 ),
 
-vitally_main_user_poc as (
+vitally_accounts as (
     select
         a.organization_id,
+        a.is_organization_churned_vitally,
         a.poc_profile_id,
         p.first_name as poc_first_name,
         p.last_name as poc_last_name,
@@ -253,6 +272,16 @@ vitally_main_user_poc as (
         {{ ref('stg_vitally_deel__accounts') }} a
         left join {{ ref('stg_deel_public__profile') }} p
             on p.profile_id = a.poc_profile_id
+),
+
+tier_four_release_tag as (
+    select distinct a.organization_id
+    from
+        {{ ref('stg_deel_public__entity_tags') }} a
+        join {{ ref('stg_deel_public__tags') }} t
+            on a.tag_id = t.id
+    where
+        t.name = 'Deel HR onboarding - 10% release'
 )
 
 select distinct
@@ -292,12 +321,14 @@ select distinct
     ssa.source,
     coalesce(ssa.company_size_segment, 'No SF Data') as company_size_segment,
     ssa.company_segment,
+    ssa.account_csm_segment, -- this is a segmenting specific to cs team
     ssa.industry as industry,
     ssa.owner_id,
     ssu_ao.user_name as account_owner,
     ssu_ao.user_email as account_owner_email,
     ssu_all.user_name as alliance_manager,
     ssa_all.account_name as alliance_account_name,
+    ssa.main_poc_id as sf_main_poc_id,
     ssa.csm_id,
     ssa.sf_onboarding_manager_id, -- OBM field CS
     ssa.sf_onboarding_status,
@@ -308,11 +339,11 @@ select distinct
     ssu_csm.user_email as csm_email,
     ssa.cs_customer_tier,
     ssa.main_poc_territory,
-    vmup.poc_profile_id,
-    vmup.poc_first_name,
-    vmup.poc_last_name,
-    vmup.poc_email,
-    vmup.poc_phone_number,
+    va.poc_profile_id,
+    va.poc_first_name,
+    va.poc_last_name,
+    va.poc_email,
+    va.poc_phone_number,
     bo.financial_poc_full_name,
     bo.financial_poc_email,
     chi.last_saas_revenue_date,
@@ -321,6 +352,7 @@ select distinct
         when date_trunc('month', chi.last_saas_revenue_date) < date_trunc('month', current_timestamp() - interval '2 months') then true
         else false
     end as is_churn,
+    va.is_organization_churned_vitally,
     ci.eor_contracts_count,
     ci.noneor_contracts_count,
     ci.total_contracts_ever,
@@ -331,6 +363,7 @@ select distinct
     ecfo.sum_expected_shield,
     ecfo.sum_expected_ftes,
     scw.crediting_window_start_dt,
+    iff(tfrt.organization_id is not null, true, false) as is_tfour_release,
 
     -- Net Payment terms
     bo.organization_payment_terms_id,
@@ -357,6 +390,7 @@ select distinct
     mrr.payg_mrr_in_usd as sum_payg_mrr,
     mrr.shield_mrr_in_usd as sum_shield_mrr,
     mrr.other_mrr_in_usd as sum_other_mrr,
+    osr.saas_revenue_latest_6months as saas_revenue_latest_6months,
     -- mrr.gp_mrr -- TODO to be added later once invoices for GP are there, or after revising MRR
 
     -- TODO: Remove window functions
@@ -374,7 +408,7 @@ select distinct
         first_value(fol.ad_last_touch) over(partition by bo.organization_id order by fol.created_date desc)) as marketing_ad_last,
     first_value(sso.shared_partner_ref_code) ignore nulls over(partition by bo.organization_id order by sso.opportunity_created_date asc) as partner_ref_code
 from {{ ref('base_organization') }} bo
-    left join {{ active_snapshot('salesforce_accounts_snapshot') }} psa
+    left join {{ ref('stg_deel_public__salesforce_accounts') }} psa
         on psa.organization_id = bo.organization_id
     left join {{ ref('active_salesforce_accounts') }} ssa
         on ssa.account_id = psa.sf_account_id
@@ -401,6 +435,8 @@ from {{ ref('base_organization') }} bo
         on bo.organization_id = ocfle.organization_id
     left join fake_org_definition fod
         on fod.organization_id = bo.organization_id
+    left join organization_saas_revenue_latest_6months osr
+        on osr.organization_id = bo.organization_id
     left join churn_input chi
         on chi.organization_id = bo.organization_id
     left join contracts_input ci
@@ -415,5 +451,7 @@ from {{ ref('base_organization') }} bo
         on gpc.organization_id = bo.organization_id
     left join previous_month_mrr mrr
         on mrr.organization_id = bo.organization_id
-    left join vitally_main_user_poc vmup
-        on vmup.organization_id = bo.organization_id
+    left join vitally_accounts as va
+        on va.organization_id = bo.organization_id
+    left join tier_four_release_tag tfrt
+        on tfrt.organization_id = bo.organization_id

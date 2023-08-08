@@ -4,11 +4,13 @@ models:
 
   - name: stg_deel_public__withdrawal
     description: |
-      Data Owner: Anthony Li
+      Data Owner: Daniel Horvath, Connectivity & Fintech
+
+      Slack Channel ID: C05BE04PLTF
 
       DEV Owner: Pay-out
 
-      This model is for storing the active records for the deel_public__withdrawal_snapshot. Light transformations are performed here to make the withdrawal data ready for further data modeling.
+      This model is for staging the records from the deel_public.withdrawal source. Light transformations are performed here to make the data ready for further data modeling.
 
     columns:
       - name: withdrawal_id

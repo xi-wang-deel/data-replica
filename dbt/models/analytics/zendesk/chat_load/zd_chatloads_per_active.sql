@@ -34,14 +34,15 @@ oshd_tickets as (
         cast(date_trunc('month', oshd.created_at) as date) as month,
         sum(case when oshd.payments_oshd_tier = 'Tier 3' then 1 else 0 end) as payments_oshd_tickets,
         sum(case when oshd.payments_oshd_tier = 'Tier 2' then 1 else 0 end) as payments_oshd_tier2_tickets,
-        sum(case when oshd.payin_oshd_tier = 'Tier 3' then 1 else 0 end) as payin_oshd_tickets,
+        sum(case when oshd.payin_oshd_tier_3 = 'Tier 3' then 1 else 0 end) as payin_oshd_tickets,
         sum(case when oshd.payin_oshd_tier = 'Tier 2' then 1 else 0 end) as payin_oshd_tier2_tickets,
-        sum(case when oshd.payout_oshd_tier = 'Tier 3' then 1 else 0 end) as payout_oshd_tickets,
+        sum(case when oshd.payout_oshd_tier_3 = 'Tier 3' then 1 else 0 end) as payout_oshd_tickets,
         sum(case when oshd.payout_oshd_tier = 'Tier 2' then 1 else 0 end) as payout_oshd_tier2_tickets,
-        sum(case when oshd.deel_card_oshd_tier = 'Tier 3' then 1 else 0 end) as deel_card_oshd_tickets,
+        sum(case when oshd.deel_card_oshd_tier_3 = 'Tier 3' then 1 else 0 end) as deel_card_oshd_tickets,
         sum(case when oshd.deel_card_oshd_tier = 'Tier 2' then 1 else 0 end) as deel_card_oshd_tier2_tickets,
-        sum(case when oshd.deel_advance_oshd_tier = 'Tier 3' then 1 else 0 end) as deel_advance_oshd_tickets,
+        sum(case when oshd.deel_advance_oshd_tier_3 = 'Tier 3' then 1 else 0 end) as deel_advance_oshd_tickets,
         sum(case when oshd.deel_advance_oshd_tier = 'Tier 2' then 1 else 0 end) as deel_advance_oshd_tier2_tickets,
+        sum(case when oshd.deel_undefined_card_and_advance_oshd_tier_3 = 'Tier 3' then 1 else 0 end) as deel_undefined_card_and_advance_oshd_tier_3_tickets,
         sum(case when oshd.contracts_core_oshd_tier = 'Tier 3' then 1 else 0 end) as contracts_core_oshd_tickets,
         sum(case when oshd.contracts_core_oshd_tier = 'Tier 2' then 1 else 0 end) as contracts_core_oshd_tier2_tickets,
         sum(case when oshd.extra_oshd_tier = 'Tier 3' then 1 else 0 end) as extra_oshd_tickets,
@@ -134,6 +135,22 @@ card_tickets_ever_escalated_to as ( -- CTE for Fintech card users - they wanna c
     order by 1 desc
 ),
 
+eor_adjustments as (
+
+    select
+
+        date_trunc('month', er.created_at) as month,
+        count(adjustment_request_id) as adjustment_count
+
+    from {{ ref('eor_adjustment_requests') }} as er
+    where recurring_adjustment_request_id is null --remove recurring adjustments
+    and expensify_id is null --remove expensify expenses
+    and adjuster_type != 'EOR' --remove expenses added by HRX
+    and fixed_adjustment_id is null --remove fixed adjustments added in contract creation
+    group by 1
+
+),
+
 eor_terminations as (
 
     select
@@ -145,6 +162,7 @@ eor_terminations as (
 
     from {{ ref('eor_termination_flows') }} as et
     where status != 'CANCELLED'
+    and cancelled_at is null
     group by 1
     order by 1
 )
@@ -169,6 +187,7 @@ select
     a.count_active_contracts_with_benefits,
     c.total_active_clients,
     d.total_active_contractors,
+    ea.adjustment_count,
     f.count_total_terminations,
     f.count_regular_terminations,
     f.count_resignations,
@@ -182,6 +201,7 @@ select
     e.deel_card_oshd_tier2_tickets,
     e.deel_advance_oshd_tickets,
     e.deel_advance_oshd_tier2_tickets,
+    e.deel_undefined_card_and_advance_oshd_tier_3_tickets,
     e.eor_oshd_tickets,
     e.eor_oshd_tier2_tickets,
     e.contracts_core_oshd_tickets,
@@ -223,3 +243,5 @@ from
         on a.month = cee.month
     left join eor_terminations f
         on a.month = f.month
+    left join eor_adjustments ea
+        on ea.month = a.month

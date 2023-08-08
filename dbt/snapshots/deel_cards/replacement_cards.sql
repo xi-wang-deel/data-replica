@@ -6,9 +6,12 @@
     target_schema = 'deel_cards',
     unique_key = 'id',
     strategy = 'check',
-    check_cols = 'all'
+    check_cols = 'all',
+    enabled = false
   )
 }}
+
+-- this snapshot is disabled
 
 select
     {{ dbt_utils.star(source('deel_cards', 'replacement_cards')) }},

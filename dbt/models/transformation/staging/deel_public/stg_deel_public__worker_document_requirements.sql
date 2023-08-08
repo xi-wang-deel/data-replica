@@ -1,3 +1,5 @@
+-- stg_deel_public__worker_document_requirements.sql
+
 {{
   config(
     materialized = 'view',
@@ -6,19 +8,41 @@
   )
 }}
 
-select
-    id as worker_document_requirement_id,
-    organization_id,
-    name,
-    description,
-    created_at,
-    disabled_at,
-    hiring_types,
-    expected_quantity_of_files,
-    is_required,
-    template_file_id,
-    required_since,
-    updated_at,
-    _fivetran_deleted,
-    _fivetran_synced
-from {{ source('deel_public', 'worker_document_requirements') }}
+with final as (
+    select
+
+        --IDs
+        id as worker_document_requirement_id,
+        organization_id,
+        file_id,
+        template_id,
+        creator_id,
+
+        -- Strings
+        name,
+        description,
+        hiring_types,
+        action_required,
+        document_type,
+        ip,
+
+        -- Numerics
+        expected_quantity_of_files,
+
+        -- Booeleans
+        is_required,
+
+        -- Dates
+
+        -- Timestamps
+        required_since,
+        disabled_at,
+        created_at,
+        updated_at
+
+    from {{ source('deel_public', 'worker_document_requirements') }}
+    where _fivetran_deleted = false
+)
+
+select *
+from final

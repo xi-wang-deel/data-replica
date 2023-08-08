@@ -1,0 +1,19 @@
+version: 2
+
+models:
+
+  - name: stg_deel_public__custom_data_reports
+    description: |
+      Data Owner: Elijah Evans, Platform Team
+      Slack Channel ID: C053J8H89K2
+
+      DEV Owner: TBD
+
+      This model is for storing the deel_public.customdatareports source.
+
+    columns:
+      - name: custom_data_reports_id
+        description: ''
+        tests:
+          - unique
+          - not_null

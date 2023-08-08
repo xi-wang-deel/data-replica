@@ -75,10 +75,10 @@ view: gtm_funnel_action_date {
     type: string
     sql:
     CASE
-    WHEN {% parameter timeframe_picker %} = 'Date' THEN ${date_date}
-    WHEN {% parameter timeframe_picker %} = 'Week' THEN ${date_week}
-    WHEN {% parameter timeframe_picker %} = 'Month' THEN ${date_month}
-    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN ${date_quarter}
+    WHEN {% parameter timeframe_picker %} = 'Date' THEN to_char(${date_date})
+    WHEN {% parameter timeframe_picker %} = 'Week' THEN to_char(${date_week})
+    WHEN {% parameter timeframe_picker %} = 'Month' THEN to_char(${date_month})
+    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN to_char(${date_quarter})
     END ;;
   }
 

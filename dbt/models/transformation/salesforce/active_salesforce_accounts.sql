@@ -12,6 +12,7 @@ select
     a.created_date as created_date,
     iff(a.owner_id = '0056Q000007YfVzQAK', '0056Q000007YgC0QAK', a.owner_id) as owner_id,
     a.sdr_owner_user_c as sdr_owner,
+    a.main_poc_c as main_poc_id,
     a.user_c as csm_id,
     a.onboarding_manager_account_owner_c as sf_onboarding_manager_id, -- OBM field CS
     a.vitally_onboarding_status_c as sf_onboarding_status,
@@ -20,6 +21,8 @@ select
     iff(a.account_source_detail_c is null, 'not-set', a.account_source_detail_c) as account_source_details,
     a.vitally_target_first_payment_date_c as target_first_payment_date,
     a.cs_customer_tier_c as cs_customer_tier,
+    a.csm_region_c as csm_region,
+    a.client_segment_c as account_csm_segment, -- this is a segmenting specific to cs team
     a.main_poc_territory_c as main_poc_territory,
     a.ex_owner_c as experience_owner,
     a.type as account_type,

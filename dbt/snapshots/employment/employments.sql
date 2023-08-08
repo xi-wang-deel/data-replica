@@ -6,8 +6,11 @@
     unique_key = 'employment_id',
     strategy = 'check',
     check_cols = 'all',
+    enabled = false
   )
 }}
+
+-- snapshot is disabled
 
 select
     id as employment_id,

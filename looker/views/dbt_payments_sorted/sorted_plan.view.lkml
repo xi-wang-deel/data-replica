@@ -61,11 +61,6 @@ view: sorted_plan {
     sql: ${TABLE}."LIVEMODE" ;;
   }
 
-  dimension: metadata {
-    type: string
-    sql: ${TABLE}."METADATA" ;;
-  }
-
   dimension: nickname {
     type: string
     sql: ${TABLE}."NICKNAME" ;;

@@ -1,0 +1,250 @@
+view: fact_hris_termination_details {
+  sql_table_name: "DBT_CONTRACTS"."FACT_HRIS_TERMINATION_DETAILS"
+    ;;
+
+##################
+#---PARAMETERS---#
+##################
+
+  parameter: timeframe_picker {
+    label: "Date Aggregation"
+    type: string
+    allowed_value: { value: "Date" }
+    allowed_value: { value: "Week" }
+    allowed_value: { value: "Month" }
+    allowed_value: { value: "Quarter" }
+    default_value: "Date"
+  }
+
+##################
+#---DIMENSIONS---#
+##################
+
+  dimension: additional_details {
+    type: string
+    sql: ${TABLE}."ADDITIONAL_DETAILS" ;;
+  }
+
+  dimension: agent_profile_id {
+    type: number
+    sql: ${TABLE}."AGENT_PROFILE_ID" ;;
+  }
+
+  dimension: icp_profile_id {
+    type: number
+    sql: ${TABLE}."ICP_PROFILE_ID" ;;
+  }
+
+  dimension: confirmed_client_notification {
+    type: yesno
+    sql: ${TABLE}."CONFIRMED_CLIENT_NOTIFICATION" ;;
+  }
+
+  dimension: confirmed_vacation_days_used {
+    type: number
+    sql: ${TABLE}."CONFIRMED_VACATION_DAYS_USED" ;;
+  }
+
+  dimension: contract_id {
+    type: number
+    sql: ${TABLE}."CONTRACT_ID" ;;
+  }
+
+  dimension_group: created_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."CREATED_AT" ;;
+  }
+
+
+  dimension_group: desired_end {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."DESIRED_END_DATE" ;;
+  }
+
+  dimension_group: effective_from {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."EFFECTIVE_FROM" ;;
+  }
+
+  dimension: executed_by {
+    type: number
+    sql: ${TABLE}."EXECUTED_BY" ;;
+  }
+
+  dimension: is_voluntary {
+    type: yesno
+    sql: ${TABLE}."IS_VOLUNTARY" ;;
+  }
+
+  dimension_group: last_date_of_work {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."LAST_DATE_OF_WORK" ;;
+  }
+
+  dimension: payroll_type {
+    type: string
+    sql: ${TABLE}."PAYROLL_TYPE" ;;
+  }
+
+  dimension: profile_id {
+    type: number
+    sql: ${TABLE}."PROFILE_ID" ;;
+  }
+
+  dimension: responsibility_assignee {
+    type: number
+    sql: ${TABLE}."RESPONSIBILITY_ASSIGNEE" ;;
+  }
+
+  dimension: state {
+    type: string
+    sql: ${TABLE}."STATE" ;;
+  }
+
+  dimension: status {
+    type: string
+    sql: ${TABLE}."STATUS" ;;
+  }
+
+  dimension: termination_id {
+    primary_key: yes
+    type: number
+    sql: ${TABLE}."TERMINATION_ID" ;;
+  }
+
+  dimension: termination_reason_id {
+    type: number
+    sql: ${TABLE}."TERMINATION_REASON_ID" ;;
+  }
+
+  dimension: type {
+    type: string
+    sql: ${TABLE}."TYPE" ;;
+  }
+
+  dimension: total_processing_minutes {
+    type: number
+    sql: ${TABLE}."TOTAL_PROCESSING_MINUTES" ;;
+  }
+
+  dimension: is_vacation_days_confirmed_with_client {
+    type: yesno
+    sql: ${TABLE}."IS_VACATION_DAYS_CONFIRMED_WITH_CLIENT" ;;
+  }
+
+  dimension: is_severance_confirmed_with_icp {
+    type: yesno
+    sql: ${TABLE}."IS_SEVERANCE_CONFIRMED_WITH_ICP" ;;
+  }
+
+  dimension: is_termination_marked_open {
+    type: yesno
+    sql: ${TABLE}."IS_TERMINATION_MARKED_OPEN" ;;
+  }
+
+  dimension: is_end_date_confirmed_with_client {
+    type: yesno
+    sql: ${TABLE}."IS_END_DATE_CONFIRMED_WITH_CLIENT" ;;
+  }
+
+  dimension: dynamic_timeframe_created {
+    group_label: "Dynamic timeframes"
+    type: string
+    sql:
+      case
+        when {% parameter timeframe_picker %} = 'Date' then ${created_at_date}
+        when {% parameter timeframe_picker %} = 'Week' then ${created_at_week}
+        when {% parameter timeframe_picker %} = 'Month' then ${created_at_month}
+        when {% parameter timeframe_picker %} = 'Quarter' then ${created_at_quarter}
+      end ;;
+  }
+
+  dimension: severance_currency {
+    type: string
+    sql: ${TABLE}."SEVERANCE_CURRENCY" ;;
+  }
+
+  dimension: severance_amount {
+    type: number
+    sql: ${TABLE}."SEVERANCE_AMOUNT" ;;
+  }
+
+  dimension: termination_reason {
+    type: string
+    sql: ${TABLE}."TERMINATION_REASON" ;;
+  }
+
+  dimension: minutes_to_submit_termination_request {
+    type: string
+    sql: ${TABLE}."MINUTES_TO_SUBMIT_TERMINATION_REQUEST" ;;
+  }
+
+##################
+#--- MEASURES ---#
+##################
+
+  measure: count {
+    type: count
+    drill_fields: []
+  }
+
+  measure: average_total_processing_hours {
+    type: average
+    value_format: "0.0"
+    sql:  ${total_processing_minutes}/60;;
+  }
+
+  measure: average_total_processing_days {
+    type: average
+    value_format: "0.0"
+    sql:  ${total_processing_minutes}/60/24;;
+  }
+
+  measure: average_minutes_to_submit_termination_request {
+    type: average
+    value_format: "0"
+    sql: ${minutes_to_submit_termination_request} ;;
+  }
+
+  measure: average_hours_to_submit_termination_request {
+    type: average
+    value_format: "0.0"
+    sql: ${minutes_to_submit_termination_request}/60 ;;
+  }
+}

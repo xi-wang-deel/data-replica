@@ -45,6 +45,21 @@ deel_decision_on_root_cause as (----esto deberia ser en mart
     group by 1
 ),
 
+agents_filling_in_ticket as (
+select
+    t.ticket_id,
+    max(iff(t.field_name = 'How easy/difficult was this to handle?', t.user_id, null)) as agent_filling_difficulty,
+    max(iff(t.field_name = 'Agent Feedback', t.user_id, null)) as agent_filling_feedback,
+    max(iff(t.field_name = 'Is there a relevant OpenDeel article?', t.user_id, null)) as agent_filling_if_article,
+    max(iff(t.field_name = 'Link to OpenDeel article used', t.user_id, null)) as agent_filling_article_link,
+    max(iff(t.field_name = 'Was screen sharing used?', t.user_id, null)) as agent_filling_screemsharing
+from
+    zd_tickets_field_history as t
+where t.field_name in ('How easy/difficult was this to handle?', 'Agent Feedback', 'Is there a relevant OpenDeel article?', 'Link to OpenDeel article used', 'Was screen sharing used?')
+  and t.is_update_active = 'Yes'
+group by 1
+),
+
 last_comment as (
     select
         ticket_id,
@@ -132,6 +147,17 @@ count_reopens as (
     having times_reopened > 0
 ),
 
+count_l2_escalated_tickets as (
+    select
+        ticket_id,
+        count(*) as times_l2_escalated
+    from zd_tickets_field_history
+    where field_name in ('Payroll Escalated ticket', 'Ex escalated ticket')
+    and value != ''
+    group by 1
+    having times_l2_escalated > 0
+),
+
 count_comments as (
     select
         ticket_id,
@@ -188,6 +214,7 @@ select
     t.status,
     t.subject,
     t.form_name,
+    t.first_ever_form_name,
     t.custom_root_cause_employee_experience_,
     t.custom_role,
     t.via_source_from_title,
@@ -220,6 +247,8 @@ select
     t.first_group_ever,
     t.second_group_ever,
     t.last_group_ever,
+    t.escalated_ticket_last_group_ever,
+    t.last_group_ever_incl_escalated_ticket,
     t.zd_profile_type,
     t.admin_tag,
     t.sf_tier,
@@ -229,6 +258,14 @@ select
     t.first_assignee_pod_affiliation,
     t.first_solver_name,
     t.custom_why_sla_missed,
+    t.custom_how_easy_difficult_was_this_to_handle,
+    t.custom_agent_feedback,
+    t.custom_is_there_a_relevant_open_deel_article,
+    t.custom_link_to_open_deel_article_used,
+    t.custom_was_screen_sharing_used,
+    ur7.name as agent_filling_ticket_name,
+    ur7.support_team_lead as agent_filling_ticket_team,
+    ur7.pod_affiliation as agent_filling_ticket_pod,
     t.hrx_form_sla_breached_explain_what_happened,
     t.hrx_form_why_was_sla_breached,
     dar.deel_advance_decision,
@@ -264,6 +301,7 @@ select
     tr.times_reopened,
     tc.number_of_comments,
     tc.number_of_ex_comments,
+    l2e.times_l2_escalated,
     ame.count_agent_work_time,
     ame.count_requester_wait_time,
     ame.count_first_reply_time,
@@ -311,6 +349,8 @@ select
     t.is_cx_escalated_to_csm,
     t.is_cx_escalated_to_payroll,
     t.is_cx_escalated_to_jira,
+    t.is_cx_escalated_to_dlocal,
+    t.is_cx_escalated_to_mobility,
     t.is_isaac,
     t.is_layla,
     t.is_long_hold_exit,
@@ -326,6 +366,8 @@ select
     t.is_fastlane_declined,
     t.tags_l2_misescalated,
     t.tags_l2_confirmed,
+    t.tags_frt_is_breached,
+    t.ticket_linked_organization_id,
     t.ih_reason_coaching_opportunity,
     t.ih_reason_enablement_opportunity,
     t.incorrect_level_raise_reason,
@@ -410,7 +452,7 @@ select
     coalesce(ur5.user_age, ur3.user_age, ur2.user_age) as csat_agent_age,
     coalesce(ur5.agent_cohort, ur3.agent_cohort, ur2.agent_cohort) as csat_agent_cohort,
     coalesce(ur5.agent_cohort_starting_flag, ur3.agent_cohort_starting_flag, ur2.agent_cohort_starting_flag) as csat_cohort_starting_flag,
-    iff(t.created_at > coalesce(ur3.agent_cohort_starting_flag, ur2.agent_cohort_starting_flag), true, false) as csat_agent_cohort_flag,
+    iff(t.created_at > coalesce(ur5.agent_cohort_starting_flag, ur3.agent_cohort_starting_flag, ur2.agent_cohort_starting_flag), true, false) as csat_agent_cohort_flag,
     coalesce(cocx.csat_reason, ss.agent_csta_reason, t.custom_csat_reason) as custom_csat_reason,
     coalesce(ss.agent_resolution, t.custom_agent_resolution) as custom_agent_resolution,
     coalesce(cocx.csat_other_feedback, ss.other_feedback, t.custom_other_feedback) as custom_other_feedback,
@@ -504,4 +546,9 @@ left join count_reopens as tr
     on tr.ticket_id = t.ticket_id
 left join count_comments as tc
     on tc.ticket_id = t.ticket_id
-
+left join count_l2_escalated_tickets as l2e
+    on l2e.ticket_id = t.ticket_id
+left join agents_filling_in_ticket as afi
+    on afi.ticket_id = t.ticket_id
+left join zd_users as ur7
+    on ur7.user_id = coalesce(afi.agent_filling_difficulty, afi.agent_filling_feedback, afi.agent_filling_if_article, afi.agent_filling_article_link, afi.agent_filling_screemsharing)

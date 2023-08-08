@@ -6,8 +6,11 @@
     unique_key = 'accounting_bill_id',
     strategy = 'check',
     check_cols = 'all',
+    enabled = false
   )
 }}
+
+-- this snapshot is disabled
 
 select
     id as accounting_bill_id,

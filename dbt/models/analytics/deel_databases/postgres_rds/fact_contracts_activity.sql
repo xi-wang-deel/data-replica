@@ -1,8 +1,10 @@
+-- fact_contracts_activity.sql
+
 {{ config(
-    materialized = "table",
+    materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = "postgres_rds",
-    tags = ["hourly", "transform"]
+    schema = 'postgres_rds',
+    tags = ['daily']
 ) }}
 
 -- This should probably read from contract_snapshots instead of fact_contracts. Will look into re-write
@@ -19,7 +21,6 @@ with active_eor_payrolls as (
         and p.deleted_at is null
         and p.eor_contract_id is not null
 ),
-
 
 conversion as (
     select
@@ -220,7 +221,8 @@ active_contracts as (
         coalesce(iff(org.billing_country_code = 'Unknown', null, org.billing_country_code),
                 iff(org.legal_entity_country_code = 'Unknown', null, org.legal_entity_country_code), 
                 cli.country) as hiring_country,
-        csal.annual_salary_usd
+        csal.annual_salary_usd,
+        coalesce(bc.contract_id is not null, false) as has_background_check
     from 
         {{ ref('dim_date') }} d
         left join {{ ref('fact_contracts') }} c
@@ -254,6 +256,10 @@ active_contracts as (
         left join {{ ref('eor_termination_flows') }} et
             on et.eor_contract_id = ec.eor_contract_id
             and et.status != 'CANCELLED'
+        left join {{ ref('fact_background_checks') }} as bc
+            on bc.contract_id = c.contract_id
+            and d.date >= bc.created_at
+            and c.status not in ('completed', 'user_cancelled', 'cancelled')
     where 
         d.date <= current_date()
         and c.contract_id > 0
@@ -286,6 +292,7 @@ select
     company_name,
     previous_date,
     next_date,
+    has_background_check,
     -- EOR Fields
     employment_country,
     employment_state,

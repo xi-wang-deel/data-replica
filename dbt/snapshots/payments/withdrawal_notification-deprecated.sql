@@ -5,9 +5,12 @@
     target_schema = 'deel_payment',
     unique_key = ' withdrawal_notification_id',
     strategy = 'check',
-    check_cols = 'all'
+    check_cols = 'all',
+    enabled = false
   )
 }}
+
+-- this snapshot is disabled
 
 
 select

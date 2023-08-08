@@ -14,6 +14,7 @@ with final as (
     select
         d.employee_tax_document_id,
         d.eor_contract_id,
+        c.contract_oid,
         d.tax_document_package_id,
         dp.client_legal_entity_id,
         d.rejected_by_id,
@@ -39,6 +40,10 @@ with final as (
             and da.employee_tax_document_id = d.employee_tax_document_id
         left join {{ ref('stg_deel_public__employee_tax_document_packages') }} as dp
             on dp.employee_tax_document_package_id = d.tax_document_package_id
+        left join {{ ref('stg_deel_public__eor_contracts') }} as ec
+            on ec.eor_contract_id = d.eor_contract_id
+        left join {{ ref('stg_deel_public__contract') }} as c
+            on c.contract_id = ec.contract_id
 )
 
 select *

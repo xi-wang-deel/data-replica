@@ -17,6 +17,21 @@ view: evaluations {
     html: <a href="https://letsdeel.zendesk.com/agent/tickets/{{ value }}" target="_blank"><img src="http://www.google.com/s2/favicons?domain=www.zendesk.com" height=16 width=16> {{ value }}</a> ;;
   }
 
+  dimension: jira_issue_key {
+    hidden: yes
+    type: number
+    group_label: "Evaluations"
+    sql: ${TABLE}."JIRA_ISSUE_KEY_ID" ;;
+  }
+
+  dimension: jira_issue_link {
+    group_label: "Evaluations"
+    type: string
+    sql: ${jira_issue_key}  ;;
+    html: <a href="http://letsdeel.atlassian.net/browse/{{ value }}" target="_blank"><img src="http://www.google.com/s2/favicons?domain=www.atlassian.com" height=16 width=16> {{ value }}</a> ;;
+    label: "Jira Link"
+  }
+
   dimension: evaluation_id {
     type: string
     hidden: no
@@ -247,6 +262,30 @@ view: evaluations {
     sql: ${TABLE}."DEEL_DEPARTMENT" ;;
   }
 
+  parameter: timeframe_picker {
+    label: "Date Aggregation"
+    group_label: "Evaluations"
+    type: string
+    allowed_value: { value: "Date" }
+    allowed_value: { value: "Week" }
+    allowed_value: { value: "Month" }
+    allowed_value: { value: "Quarter" }
+    default_value: "Date"
+  }
+
+  dimension: dynamic_timeframe_evaluation_created {
+    group_label: "Evaluations"
+    type: string
+    sql:
+    CASE
+    WHEN {% parameter timeframe_picker %} = 'Date' THEN to_char(${evaluated_at_date})
+    WHEN {% parameter timeframe_picker %} = 'Week' THEN to_char(${evaluated_at_week})
+    WHEN {% parameter timeframe_picker %} = 'Month' THEN to_char(${evaluated_at_month})
+    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN to_char(${evaluated_at_quarter})
+    END ;;
+    description: "Dynamic timeframe allowing date agregation in filters - created_at."
+  }
+
   ######### CUSTOM DIMENSIONS ################
 
   parameter: date_selector {
@@ -410,12 +449,12 @@ view: evaluations {
   ######### SETS ################
 
     set: detail {
-      fields: [ZD_ticket_link, agent_name, workload_name, team_leader_name, team_name, points, QA_score, is_goal_achieved, evaluator_name, evaluated_at_date, ]
+      fields: [ZD_ticket_link, jira_issue_link, agent_name, workload_name, team_leader_name, team_name, points, QA_score, is_goal_achieved, evaluator_name, evaluated_at_date, ]
 
     }
 
   set: risk_score_detail {
-    fields: [ZD_ticket_link, category_prioritization, evaluated_at_date, tickets.requester_name, requester_organization_postgres_db_details.company_name, tickets.zd_profile_type, tickets.sf_tier, agent_DSAT_impact, public_escalation_risk_score, tickets.solved_date]
+    fields: [ZD_ticket_link, jira_issue_link, category_prioritization, evaluated_at_date, tickets.requester_name, requester_organization_postgres_db_details.company_name, tickets.zd_profile_type, tickets.sf_tier, agent_DSAT_impact, public_escalation_risk_score, tickets.solved_date]
 
   }
 

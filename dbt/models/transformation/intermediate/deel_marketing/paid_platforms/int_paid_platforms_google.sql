@@ -20,8 +20,15 @@ final as (
         geo.iso_country_code_2,
         campaign_stats.campaign_id,
         campaign_stats.campaign_name,
-        'google' as platform_source,
-        'paid-search' as platform_medium,
+        campaign_stats.campaign_id::varchar as campaign_join_key,
+        case
+            when split_part(campaign_stats.campaign_name, '_', 4) = 'ytube' then 'youtube' else 'google'
+        end as platform_source,
+        case
+            when split_part(campaign_stats.campaign_name, '_', 4) = 'ytube' then 'paid-video'
+            when split_part(campaign_stats.campaign_name, '_', 5) = 'dis' then 'display'
+            else 'paid-search'
+        end as platform_medium,
         campaign_stats.num_clicks,
         campaign_stats.num_impressions,
         campaign_stats.cost

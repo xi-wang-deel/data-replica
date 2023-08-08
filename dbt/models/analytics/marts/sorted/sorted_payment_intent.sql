@@ -1,3 +1,4 @@
+-- sorted_payment_intent.sql
 {{
   config(
     materialized = 'table',
@@ -10,51 +11,50 @@
 select
 
     -- IDs
-    pi.payment_intent_id,
-    pi.connected_account_id,
-    pi.last_payment_error_source_id,
-    pi.last_payment_error_charge_id,
-    pi.payment_method_id,
-    pi.customer_id,
-    pi.source_id,
+    payment_intent_id,
+    connected_account_id,
+    last_payment_error_source_id,
+    last_payment_error_charge_id,
+    payment_method_id,
+    customer_id,
+    source_id,
 
     -- Strings
-    pi.payment_method_types,
-    pi.application,
-    pi.currency,
-    pi.description,
-    pi.last_payment_error_type,
-    pi.last_payment_error_code,
-    pi.last_payment_error_decline_code,
-    pi.last_payment_error_doc_url,
-    pi.last_payment_error_message,
-    pi.last_payment_error_param,
+    application,
+    currency,
+    description,
+    last_payment_error_type,
+    last_payment_error_code,
+    last_payment_error_decline_code,
+    last_payment_error_doc_url,
+    last_payment_error_message,
+    last_payment_error_param,
 
     -- Numerics
-    pi.amount,
-    pi.amount_capturable,
-    pi.amount_received,
-    pi.application_fee_amount,
-    pi.cancellation_reason,
-    pi.capture_method,
-    pi.confirmation_method,
-    pi.on_behalf_of,
-    pi.receipt_email,
-    pi.statement_descriptor,
-    pi.status,
-    pi.transfer_data_destination,
-    pi.transfer_group,
+    amount,
+    amount_capturable,
+    amount_received,
+    application_fee_amount,
+    cancellation_reason,
+    capture_method,
+    confirmation_method,
+    on_behalf_of,
+    receipt_email,
+    statement_descriptor,
+    status,
+    transfer_data_destination,
+    transfer_group,
 
 
     -- Booleans
-    pi.is_livemode,
+    is_livemode,
 
     -- Dates
 
     -- Timestamps
-    pi.canceled_at,
-    pi.created_at
+    canceled_at,
+    created_at
 
     -- Semi-structured data
 
-from {{ ref('int_stripe_sorted_payment_intent') }} as pi
+from {{ ref('stg_stripe_sorted__payment_intent') }}

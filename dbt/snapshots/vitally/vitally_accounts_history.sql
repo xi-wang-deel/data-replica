@@ -82,6 +82,24 @@ previous_month_revenue_comparison as ( -- pull in previous month for comparison 
     where month_date = date_trunc(month, current_date) - interval '1 Month'
 ),
 
+previous_3_month_revenue_comparison as ( -- pull in previous 3 month for comparison revenue values
+    select
+        month_date,
+        organization_id,
+        saas_revenue_in_usd as saas_revenue_previous_3months
+    from {{ ref('organization_revenues_monthly') }}
+    where month_date = date_trunc(month, current_date) - interval '3 Month'
+),
+
+previous_6_month_revenue_comparison as ( -- pull in previous 6 month for comparison revenue values
+    select
+        month_date,
+        organization_id,
+        saas_revenue_in_usd as saas_revenue_previous_6months
+    from {{ ref('organization_revenues_monthly') }}
+    where month_date = date_trunc(month, current_date) - interval '6 Month'
+),
+
 last_month_active_contracts as ( -- cte for grabbing the contract active from the last day of the previous month / will be used to compare to current value on maind table
     select
         fca.organization_id,
@@ -145,7 +163,7 @@ pts_contracts as ( -- pull in pts table and aggregate per org by contract type
         sum(iff(is_pts_complete = true and is_shielded = false and contract_type_group = 'milestone', 1, 0)) as pts_target_active_contracts_complete_milestone,
         sum(iff(is_pts_complete = true and is_shielded = false and contract_type_group = 'fixed', 1, 0)) as pts_target_active_contracts_complete_fixed,
         sum(iff(is_pts_complete = true and is_shielded = false and contract_type_group not in ('fixed', 'milestone', 'payg', 'eor'), 1, 0)) as pts_target_active_contracts_complete_other
-    from {{ ref('int_pts_contracts') }}
+    from {{ ref('pts_contracts') }}
     group by 1, 2
 ),
 
@@ -158,9 +176,31 @@ integrations_list as ( --latest active integration status per org
     group by 1
 ),
 
+integrations_first_active as ( -- minimum activated_at for any integration per org
+    select
+        organization_id,
+        min(activated_at)::date as first_integration_date
+    from {{ ref('fact_integrations') }}
+    group by 1
+),
+
+ticket_sentiment_indicator as (
+    select
+        organization_id,
+        avg(ticket_sentiment) as average_ticket_sentiment
+    from {{ ref('int_zd_sentiment') }}
+    where created_at >= current_date() - interval '3 months'
+    group by organization_id
+),
+
 org_churn_prediction as (
-    select *
+    select
+        organization_id,
+        churn_predicted_probability,
+        analysed_month,
+        churn_predicted_at
     from {{ ref('stg_machine_learning_deel__org_churn_prediction') }}
+    where analysed_month = date_trunc(month, current_date()) - interval '1 month'
 ),
 
 last_churn_month as (
@@ -209,6 +249,7 @@ rolling_eor_terminations as (
         inner join {{ ref('eor_termination_flows') }} as etf
             on etf.eor_contract_id = ec.eor_contract_id
             and etf.status != 'CANCELLED'
+            and etf.cancelled_at is null
     where etf.created_at::date >= current_date - interval '30 days'
     group by 1
 ),
@@ -233,11 +274,13 @@ select
        po.created_date,
        po.first_payment_date,
        po.last_payment_date,
+       po.org_age_in_months,
        po.name,
        po.domain,
        po.billing_country_code,
        po.has_early_invoice_processing,
        il.integrations,
+       ia.first_integration_date,
        po.source,
        po.company_segment,
        po.owner_id as sf_account_owner_id,
@@ -264,6 +307,9 @@ select
        lcm.last_churn_month,
        ocp.churn_predicted_probability,
        ocp.churn_predicted_at,
+
+       -- Tickets sentiment
+       tsi.average_ticket_sentiment,
 
        -- PTS Sections
        pts.pts_target_first_payment_date,
@@ -337,7 +383,12 @@ select
        -- METRICS FROM REVENUE
        round(pmrc.revenue_in_usd, 2) as last_month_revenue,
        round(pmrc.saas_revenue_in_usd, 2) as last_month_saas_revenue,
+       round(pmrc.saas_revenue_in_usd - pmrc3.saas_revenue_previous_3months,2) as latest_saas_revenue_3month_diff,
+       round((pmrc.saas_revenue_in_usd - pmrc3.saas_revenue_previous_3months) / nullif(pmrc3.saas_revenue_previous_3months, 0),2) as latest_saas_revenue_3month_change,
+       round(pmrc.saas_revenue_in_usd - pmrc6.saas_revenue_previous_6months,2) as latest_saas_revenue_6month_diff,
+       round((pmrc.saas_revenue_in_usd - pmrc6.saas_revenue_previous_6months) / nullif(pmrc6.saas_revenue_previous_6months, 0),2) as latest_saas_revenue_6month_change,
        round(pmrc.non_saas_revenue_in_usd, 2) as last_month_non_saas_revenue,
+
 
        round(cmrs.total_revenue_in_usd, 2) as total_revenue,
        round(cmrs.total_eor_revenue_in_usd, 2) as total_eor_revenue,
@@ -360,6 +411,10 @@ from
         on cmrs.organization_id = po.organization_id
     left join previous_month_revenue_comparison as pmrc
         on pmrc.organization_id = po.organization_id
+    left join previous_3_month_revenue_comparison as pmrc3
+        on pmrc3.organization_id = po.organization_id
+    left join previous_6_month_revenue_comparison as pmrc6
+        on pmrc6.organization_id = po.organization_id
     left join last_month_active_contracts as lmac
         on lmac.organization_id = po.organization_id
     left join latest_paid_contracts_comparison as lpcc
@@ -374,6 +429,8 @@ from
         on pts.organization_id = po.organization_id
     left join integrations_list as il
         on il.organization_id = po.organization_id
+    left join integrations_first_active as ia
+        on ia.organization_id = po.organization_id
     left join current_payg_no_work_submitted as nws
         on nws.organization_id = po.organization_id
     left join org_churn_prediction as ocp
@@ -390,5 +447,7 @@ from
         on ret.organization_id = po.organization_id
     left join rolling_ic_terminations as rit
         on rit.organization_id = po.organization_id
+    left join ticket_sentiment_indicator as tsi
+        on tsi.organization_id = po.organization_id
 
 {% endsnapshot %}

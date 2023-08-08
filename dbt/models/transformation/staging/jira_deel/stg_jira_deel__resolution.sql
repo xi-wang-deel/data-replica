@@ -1,3 +1,5 @@
+-- stg_jira_deel__resolution.sql
+
 {{
   config(
     materialized = 'view',
@@ -6,9 +8,14 @@
   )
 }}
 
-select
-    id,
-    name,
-    description,
-    _fivetran_synced
-from {{ source('jira', 'resolution') }}
+with final as (
+    select
+        id,
+        name,
+        description,
+        _fivetran_synced
+    from {{ source('jira', 'resolution') }}
+)
+
+select *
+from final

@@ -36,12 +36,18 @@ with base_sessions as (
             when s.utm_medium is not null then s.utm_medium
             when s.referrer ilike '%utm_medium%' then split_part(split_part(s.referrer, 'utm_medium=', 2), '&', 1)
             when s.referrer ilike '%blog%' and utm_source is null and utm_medium is null then 'content'
+            when coalesce(landing_page_query, referrer, utm_medium, utm_source, utm_campaign, utm_content, utm_term) is null and landing_page = 'www.deel.com/' then 'organic'
+            when coalesce(landing_page_query, utm_medium, utm_source, utm_campaign, utm_content, utm_term) is null and (referrer ilike '%letsdeel%' or referrer ilike '%deel%') and referrer not ilike '%?%' then 'organic'
+            when coalesce(landing_page_query, utm_medium, utm_source, utm_campaign, utm_content, utm_term) is null and (referrer like '%google%' or referrer like '%bing%' or referrer like '%duckduckgo%' or referrer like '%yahoo%') then 'organic'
         end as utm_medium,
         --s.utm_source,
         case
             when s.utm_source is not null then s.utm_source
             when s.referrer ilike '%utm_source%' then split_part(split_part(s.referrer, 'utm_source=', 2), '&', 1)
             when s.referrer ilike '%blog%' and utm_source is null and utm_medium is null then 'organic'
+            when coalesce(landing_page_query, referrer, utm_medium, utm_source, utm_campaign, utm_content, utm_term) is null and landing_page = 'www.deel.com/' then 'direct'
+            when coalesce(landing_page_query, utm_medium, utm_source, utm_campaign, utm_content, utm_term) is null and (referrer ilike '%letsdeel%' or referrer ilike '%deel%') and referrer not ilike '%?%' then 'self-referrer'
+            when coalesce(landing_page_query, utm_medium, utm_source, utm_campaign, utm_content, utm_term) is null and (referrer like '%google%' or referrer like '%bing%' or referrer like '%duckduckgo%' or referrer like '%yahoo%') then 'organic'
         end as utm_source,
         --s.utm_term,
         case
@@ -149,7 +155,9 @@ with base_sessions as (
             when referrer ilike '%deel.training%' or referrer ilike '%dev.deel%' or referrer ilike '%deel.team%' then 'internal_deel_testing'
             when s.referrer ilike '%blog%' and utm_source is null and utm_medium is null then 'blog_content'
             when utm_medium = 'referral' and (utm_source in ('linkedin.com', 'linktr.ee') or split_part(split_part(s.referrer, 'utm_campaign=', 2), '&', 1) = 'FB_Profile-Button') then 'organic_social'
-            when (referrer is null and landing_page_query is null) or ((referrer ilike '%letsdeel%' or referrer ilike '%deel%') and referrer not ilike '%?%' and landing_page_query is null) then 'other'
+            when coalesce(landing_page_query, referrer, utm_medium, utm_source, utm_campaign, utm_content, utm_term, utm_place) is null and landing_page = 'www.deel.com/' then 'direct'
+            when coalesce(landing_page_query, utm_medium, utm_source, utm_campaign, utm_content, utm_term, utm_place) is null and (referrer ilike '%letsdeel%' or referrer ilike '%deel%') and referrer not ilike '%?%' then 'self-referrer'
+            when coalesce(landing_page_query, referrer, utm_medium, utm_source, utm_campaign, utm_content, utm_term, utm_place) is null then 'other'
             else 'long_tail'
         end as channel,
         case --transition period fix
@@ -199,14 +207,14 @@ with base_sessions as (
             when utm_medium = 'podcast' then 'podcast'
             when utm_source = '20vc' then 'podcast'
             when utm_campaign ilike '%^_TT^_%' escape '^' then 'other_paid_social'
-            when utm_source = 'naturalint' and utm_medium = 'cpc' then 'paid-listicles'
+            when utm_source = 'naturalint' and utm_medium = 'cpc' then 'paid-listicle'
             when (utm_source = 'peoplemanagingpeople' and utm_medium = 'display') or (split_part(split_part(s.referrer, 'utm_source=', 2), '&', 1) = 'peoplemanagingpeople' and utm_medium = 'display') then 'other_paid'
-            when utm_source = 'peoplemanagingpeople' or split_part(split_part(s.referrer, 'utm_source=', 2), '&', 1) = 'peoplemanagingpeople' then 'paid-listicles'
-            when utm_source = 'shortlister' then 'paid-listicles'
-            when utm_source = 'matchr' then 'paid-listicles'
-            when utm_source = 'consumervoice' then 'paid-listicles'
-            when utm_source in ('selectsoftwarereviews', 'selectsoftwarereviews.com') or split_part(split_part(s.referrer, 'utm_source=', 2), '&', 1) = 'selectsoftwarereviews' then 'paid-listicles'
-            when utm_source = 'mvf-global' then 'paid-listicles'
+            when utm_source = 'peoplemanagingpeople' or split_part(split_part(s.referrer, 'utm_source=', 2), '&', 1) = 'peoplemanagingpeople' then 'paid-listicle'
+            when utm_source = 'shortlister' then 'paid-listicle'
+            when utm_source = 'matchr' then 'paid-listicle'
+            when utm_source = 'consumervoice' then 'paid-listicle'
+            when utm_source in ('selectsoftwarereviews', 'selectsoftwarereviews.com') or split_part(split_part(s.referrer, 'utm_source=', 2), '&', 1) = 'selectsoftwarereviews' then 'paid-listicle'
+            when utm_source = 'mvf-global' then 'paid-listicle'
             when utm_medium = 'email-newsletter' or utm_source = 'startupbuffer.com' then 'email-newsletter'
             when utm_source = 'paved' then 'email-newsletter'
             when utm_source = 'yahoo-ads' then 'native'
@@ -249,7 +257,9 @@ with base_sessions as (
             when referrer ilike '%deel.training%' or referrer ilike '%dev.deel%' or referrer ilike '%deel.team%' then 'internal_deel_testing'
             when s.referrer ilike '%blog%' and utm_source is null and utm_medium is null then 'organic'
             when utm_medium = 'referral' and (utm_source in ('linkedin.com', 'linktr.ee') or split_part(split_part(s.referrer, 'utm_campaign=', 2), '&', 1) = 'FB_Profile-Button') then 'organic'
-            when (referrer is null and landing_page_query is null) or ((referrer ilike '%letsdeel%' or referrer ilike '%deel%') and referrer not ilike '%?%' and landing_page_query is null) then 'other'
+            when coalesce(landing_page_query, referrer, utm_medium, utm_source, utm_campaign, utm_content, utm_term, utm_place) is null and landing_page = 'www.deel.com/' then 'organic'
+            when coalesce(landing_page_query, utm_medium, utm_source, utm_campaign, utm_content, utm_term, utm_place) is null and (referrer ilike '%letsdeel%' or referrer ilike '%deel%') and referrer not ilike '%?%' then 'organic'
+            when coalesce(landing_page_query, referrer, utm_medium, utm_source, utm_campaign, utm_content, utm_term, utm_place) is null then 'other'
             else 'nonpaid'
         end as channel_group
     from {{ source('heap','sessions') }} s

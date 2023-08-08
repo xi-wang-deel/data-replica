@@ -52,15 +52,16 @@ transactions_table as (
         sum(ftt.amount) as total_trs_lc,
         sum(iff(ftr.is_reconciled,1,0)) as total_is_reconciled,
         count(ftt.financial_transaction_id) as total_transactions,
-        sum(case when ftt.direction = 'INCOMING' then ftt.amount end) as incoming_amount,
-        sum(case when ftt.direction = 'OUTGOING' then ftt.amount end) as outgoing_amount,
+        sum(case when ftt.direction = 'INCOMING' then ftt.amount else 0 end) as incoming_amount,
+        sum(case when ftt.direction = 'OUTGOING' then ftt.amount else 0 end) as outgoing_amount,
         sum(iff(ftt.direction = 'INCOMING',1,0)) as total_incoming_transactions,
         sum(iff(ftt.direction = 'OUTGOING',1,0)) as total_outgoing_transactions,
         sum(iff(ftt.direction = 'INCOMING' and ftr.is_reconciled = TRUE, 1,0)) as total_incoming_is_reconciled,
         sum(iff(ftt.direction = 'OUTGOING' and ftr.is_reconciled = TRUE, 1,0)) as total_outgoing_is_reconciled,
         sum(case when ftt.direction = 'INCOMING' then ftt.amount end) as incoming_total_trs_lc,
         sum(case when ftt.direction = 'OUTGOING' then ftt.amount end) as outgoing_total_trs_lc,
-        (incoming_amount - outgoing_amount) as trs_lc
+        (incoming_amount - outgoing_amount) as trs_lc,
+        max(ftt.uploaded_at) as time_last_uploaded_transaction
     from {{ ref('fact_treasury_transactions') }} as ftt
         left join {{ ref('fact_treasury_reconciliations') }} as ftr
         on ftt.reconciliation_id = ftr.reconciliation_id
@@ -70,24 +71,35 @@ transactions_table as (
 
 final as (
     select
+        -- IDs
         {{ dbt_utils.surrogate_key(['ltb.financial_account_id','ltb.date']) }} as balance_diff_id,
         ltb.financial_account_id,
-        ltb.date as balance_at,
+        -- Strings
+        -- Numerics
         ltb.balance as closing_balance_local_currency,
         ltb.opening_balance_local_currency as opening_balance_local_currency,
         (ltb.balance - ltb.opening_balance_local_currency) as close_open_diff,
         coalesce(t.incoming_amount, 0) as incoming_amount,
         coalesce(t.outgoing_amount, 0) as outgoing_amount,
-        t.total_incoming_transactions,
-        t.total_outgoing_transactions,
+        coalesce(t.total_incoming_transactions,0) as total_incoming_transactions,
+        coalesce(t.total_outgoing_transactions,0) as total_outgoing_transactions,
         coalesce(t.total_transactions, 0) as total_transactions,
         t.total_incoming_is_reconciled,
         t.total_outgoing_is_reconciled,
         coalesce(t.total_is_reconciled,0) as total_is_reconciled,
-        coalesce(t.trs_lc,0) as trs_lc,
-        (t.trs_lc - (ltb.balance - ltb.opening_balance_local_currency)) as balance_diff,
+        coalesce(t.trs_lc,0) as net_amount,
+        case
+            when close_open_diff is null then NULL
+            else (coalesce(close_open_diff,0) - coalesce(net_amount,0))
+        end as balance_diff,
         ftd.transactions_sum as tms_transactions_sum,
-        ftd.balance_diff as tms_balance_diff
+        ftd.balance_diff as tms_balance_diff,
+        -- Booleans
+        -- Dates
+        ltb.date as balance_at,
+        -- Timestamps
+        ltb.created_at,
+        t.time_last_uploaded_transaction
     from last_treasury_balance as ltb
     left join financial_transactions_diffs as ftd
         on ltb.financial_account_id = ftd.financial_account_id

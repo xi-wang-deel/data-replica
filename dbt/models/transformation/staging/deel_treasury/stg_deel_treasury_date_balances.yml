@@ -1,0 +1,66 @@
+version: 2
+
+models:
+
+  - name: stg_deel_treasury_date_balances
+    description: |
+        Data Owner: Aaron Hockey, Connectivity & Fintech Team
+        Slack Channel ID: C05BE04PLTF
+        DEV Owner: Felix Weizman, R&D - Engineering
+        Description: staging model used to build treasury balances per day at the financial_account_id granularity level
+
+    columns:
+      - name: balance_id
+        description: |
+          {{ doc("deel_treasury__deel_treasury_date_balances__balance_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: creator_user_id
+        description: |
+          {{ doc("deel_treasury__deel_treasury_date_balances__creator_user_id") }}
+
+      - name: financial_account_id
+        description: |
+          {{ doc("deel_treasury__financial_account_balances_transaction_diffs__financial_account_id") }}
+
+      - name: creator_type
+        description: |
+          {{ doc("deel_treasury__deel_treasury_date_balances__creator_type") }}
+
+      - name: financial_account_key
+        description: |
+          {{ doc("deel_treasury__deel_treasury_date_balances__financial_account_key") }}
+
+      - name: provider
+        description: |
+          {{ doc("deel_treasury__deel_treasury_date_balances__provider") }}
+
+      - name: name
+        description: |
+          {{ doc("deel_treasury__deel_treasury_date_balances__name") }}
+
+      - name: currency
+        description: |
+          {{ doc("deel_treasury__deel_treasury_date_balances__currency") }}
+
+      - name: balance
+        description: |
+          {{ doc("deel_treasury__deel_treasury_date_balances__balance") }}
+
+      - name: balance_usd
+        description: |
+          {{ doc("deel_treasury__deel_treasury_date_balances__balance_usd") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_treasury__deel_treasury_date_balances__created_at") }}
+
+      - name: balance_date
+        description: |
+          {{ doc("deel_treasury__deel_treasury_date_balances__balance_date") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("deel_treasury__deel_treasury_date_balances___fivetran_synced") }}

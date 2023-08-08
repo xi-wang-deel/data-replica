@@ -1,8 +1,10 @@
+-- fact_integration_survey_answers.sql
+
 {{ config(
-    materialized = "table",
+    materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = "product",
-    tags = ["hourly", "product"]
+    schema = 'product',
+    tags = ['hourly', 'product']
 ) }}
 
 select
@@ -12,4 +14,4 @@ select
     skipped,
     created_at,
     updated_at
-from {{ active_snapshot('integration_survey_answers_snapshot') }}
+from {{ ref('stg_deel_public__integration_survey_answers') }}

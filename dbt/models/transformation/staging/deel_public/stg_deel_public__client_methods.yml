@@ -1,0 +1,19 @@
+version: 2
+
+models:
+  - name: stg_deel_public__client_methods
+    description: |
+      Data Owner: Connectivity & Fintech
+      
+      Slack Channel ID: C05BE04PLTF
+      
+      DEV Owner: TBD
+
+      This model is for storing the records for the deel_public.client_methods source.
+
+    columns:
+      - name: client_method_id
+        description: ''
+        tests:
+          - unique
+          - not_null

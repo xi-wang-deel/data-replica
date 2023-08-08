@@ -10,7 +10,7 @@ with conversion as (
         conversion_date,
         from_currency,
         to_currency,
-        fx_rate
+        fx_rate as fx_rate_from_forex
     from {{ ref('int_forex') }}
 )
 
@@ -28,13 +28,14 @@ select
     inv.currency,
     inv.status,
     coalesce(inv.currency_rates['rates'][inv.currency], 1)::numeric(38,8) as inv_rate,
-    iff(inv.currency not like 'USD%' and inv_rate = 1, c.fx_rate, inv_rate) as fx_rate,
+    c.fx_rate_from_forex,
+    iff(inv.currency not like 'USD%' and inv_rate = 1, c.fx_rate_from_forex, inv_rate) as fx_rate,
     round(abs(inv.deel_fee) /
             iff(count(distinct cs.contract_oid) over(partition by inv.invoice_id, inv.team_id) = 0,
                 1,
                 count(distinct cs.contract_oid) over(partition by inv.invoice_id, inv.team_id)),8) as deel_fee,
     round(abs(inv.deel_fee /
-            coalesce(c.fx_rate, inv_rate)) /
+            coalesce(c.fx_rate_from_forex, inv_rate)) /
             iff(count(distinct cs.contract_oid) over(partition by inv.invoice_id, inv.team_id) = 0,
                 1,
                count(distinct cs.contract_oid) over(partition by inv.invoice_id, inv.team_id)),8) as amount_usd,

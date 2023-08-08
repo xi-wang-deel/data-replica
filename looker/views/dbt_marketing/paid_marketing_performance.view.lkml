@@ -17,18 +17,27 @@ view: paid_marketing_performance {
   }
 
   dimension: utm_medium {
+    group_label: "UTM Parameters"
     type: string
     sql: ${TABLE}."UTM_MEDIUM" ;;
   }
 
+  dimension: utm_medium_source {
+    group_label: "UTM Parameters"
+    type: string
+    sql: CONCAT(${TABLE}."UTM_MEDIUM", ' / ', ${TABLE}."UTM_SOURCE") ;;
+  }
+
   dimension: utm_source {
+    group_label: "UTM Parameters"
     type: string
     sql: ${TABLE}."UTM_SOURCE" ;;
   }
 
-  dimension: campaign_name {
+  dimension: utm_campaign {
+    group_label: "UTM Parameters"
     type: string
-    sql: ${TABLE}."CAMPAIGN_NAME" ;;
+    sql: ${TABLE}."UTM_CAMPAIGN" ;;
   }
 
   dimension: iso_country_code_2 {
@@ -42,12 +51,18 @@ view: paid_marketing_performance {
     sql: date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${TABLE}."TRAFFIC_DATE" )  ;;
   }
 
+  dimension: acq_camp_flag  {
+    type: yesno
+    hidden: yes
+    sql: iff(${marketing_campaigns.campaign_group} = 'acq', true, false)  ;;
+  }
+
   #####################################
   #--PARAMETERS & DYNAMIC DIMENSIONS--#
   #####################################
 
   parameter: metric_aggregation_level {
-    group_label: "Parameters & Dynamic Dimensions"
+    group_label: "Parameter"
     description: "Selection of aggregation level between full month and month to date"
     type: unquoted
     allowed_value: {label: "Full Month" value: "TotalMonth"}
@@ -55,26 +70,44 @@ view: paid_marketing_performance {
   }
 
   parameter: period_component {
-    group_label: "Parameters & Dynamic Dimensions"
+    group_label: "Parameter"
     description: "Selection of granularity of date from day to quarter"
     type: string
     allowed_value: {label: "Day" value: "Day"}
     allowed_value: {label: "Week" value: "Week"}
     allowed_value: {label: "Month" value: "Month"}
     allowed_value: {label: "Quarter" value: "Quarter"}
-    allowed_value: {label: "Year" value: "Year"}
+  }
+
+  parameter: utm_component {
+    group_label: "Parameter"
+    description: "Selection of granularity of utm parameters"
+    type: string
+    allowed_value: {label: "Medium" value: "medium"}
+    allowed_value: {label: "Medium & Source" value: "medium-source"}
+    allowed_value: {label: "Source" value: "source"}
   }
 
   dimension: d_traffic_date {
-    group_label: "Parameters & Dynamic Dimensions"
+    group_label: "Dynamic Dimension"
     description: "Dynamic traffic date. It will be updated with Period Component parameter."
     sql:
       case
-        when {% parameter period_component %} = 'Day' then  ${traffic_date}
-        when {% parameter period_component %} = 'Week' then  ${traffic_week}
-        when {% parameter period_component %} = 'Month' then ${traffic_month}
-        when {% parameter period_component %} = 'Quarter' then ${traffic_quarter}
-        when {% parameter period_component %} = 'Year' then ${traffic_year}
+        when {% parameter period_component %} = 'Day' then to_char(${traffic_date})
+        when {% parameter period_component %} = 'Week' then to_char(${traffic_week})
+        when {% parameter period_component %} = 'Month' then to_char(${traffic_month})
+        when {% parameter period_component %} = 'Quarter' then to_char(${traffic_quarter})
+      end ;;
+  }
+
+  dimension: d_utm_medium_source {
+    group_label: "Dynamic Dimension"
+    description: "Dynamic UTM grouping. It will be updated with UTM Component parameter."
+    sql:
+      case
+        when {% parameter utm_component %} = 'medium' then ${utm_medium}
+        when {% parameter utm_component %} = 'medium-source' then ${utm_medium_source}
+        when {% parameter utm_component %} = 'source' then ${utm_source}
       end ;;
   }
 
@@ -87,12 +120,16 @@ view: paid_marketing_performance {
   }
 
   measure: clicks {
+    label: "# Clicks"
+    description: "Sum of Clicks"
     group_label: "Platform Metrics"
     type: sum
     sql: ${TABLE}."NUM_CLICKS" ;;
   }
 
   measure: clicks_mtd {
+    label: "# Clicks MtD"
+    description: "Sum of Clicks - Month to Date"
     group_label: "Platform Metrics"
     type: sum
     sql: ${TABLE}."NUM_CLICKS" ;;
@@ -100,12 +137,16 @@ view: paid_marketing_performance {
   }
 
   measure: impressions {
+    label: "# Impressions"
+    description: "Sum of Impressions"
     group_label: "Platform Metrics"
     type: sum
     sql: ${TABLE}."NUM_IMPRESSIONS" ;;
   }
 
   measure: impressions_mtd {
+    label: "# Impressions MtD"
+    description: "Sum of Impressions - Month to Date"
     group_label: "Platform Metrics"
     type: sum
     sql: ${TABLE}."NUM_IMPRESSIONS" ;;
@@ -113,6 +154,8 @@ view: paid_marketing_performance {
   }
 
   measure: amound_spend_usd {
+    label: "$ Cost"
+    description: "Sum of Amount Spend"
     group_label: "Platform Metrics"
     type: sum
     sql: ${TABLE}."COST" ;;
@@ -120,6 +163,8 @@ view: paid_marketing_performance {
   }
 
   measure: amound_spend_usd_mtd {
+    label: "$ Cost MtD"
+    description: "Sum of Amount Spent - Month to Date"
     group_label: "Platform Metrics"
     type: sum
     sql: ${TABLE}."COST" ;;
@@ -127,7 +172,46 @@ view: paid_marketing_performance {
     filters: [mtd_flag: "yes"]
   }
 
+  measure: amound_spend_usd_acq {
+    label: "$ Cost Acq"
+    description: "Sum of Amount Spend of Acq camps"
+    group_label: "Platform Metrics"
+    type: sum
+    sql: ${TABLE}."COST" ;;
+    value_format: "$###,###.00"
+    filters: [acq_camp_flag: "yes"]
+  }
+
+  measure: amound_spend_usd_acq_mtd {
+    label: "$ Cost Acq MtD"
+    description: "Sum of Amount Spend of Acq camps - Month to Date"
+    group_label: "Platform Metrics"
+    type: sum
+    sql: ${TABLE}."COST" ;;
+    value_format: "$###,###.00"
+    filters: [acq_camp_flag: "yes", mtd_flag: "yes"]
+  }
+
+  measure: downloads {
+    label: "# Downloads"
+    description: "Sum of Downloads"
+    group_label: "Attribution Metrics"
+    type: sum
+    sql: ${TABLE}."NUM_DOWNLOADS" ;;
+  }
+
+  measure: downloads_mtd {
+    label: "# Downloads MtD"
+    description: "Sum of Downloads - Month to Date"
+    group_label: "Attribution Metrics"
+    type: sum
+    sql: ${TABLE}."NUM_DOWNLOADS" ;;
+    filters: [mtd_flag: "yes"]
+  }
+
   measure: num_prospects {
+    label: "# Prospect"
+    description: "Count of Prospect created"
     group_label: "Attribution Metrics"
     type: sum
     sql: ${TABLE}."NUM_PROSPECTS" ;;
@@ -135,6 +219,8 @@ view: paid_marketing_performance {
   }
 
   measure: num_prospects_mtd {
+    label: "# Prospect MtD"
+    description: "Count of Prospect created - Month to Date"
     group_label: "Attribution Metrics"
     type: sum
     sql: ${TABLE}."NUM_PROSPECTS" ;;
@@ -143,6 +229,8 @@ view: paid_marketing_performance {
   }
 
   measure: num_marketing_qualified {
+    label: "# MQL"
+    description: "Count of Marketing Qualified Leads"
     group_label: "Attribution Metrics"
     type: sum
     sql: ${TABLE}."NUM_MARKETING_QUALIFIED" ;;
@@ -150,6 +238,8 @@ view: paid_marketing_performance {
   }
 
   measure: num_marketing_qualified_mtd {
+    label: "# MQL MtD"
+    description: "Count of Marketing Qualified Leads - Month to Date"
     group_label: "Attribution Metrics"
     type: sum
     sql: ${TABLE}."NUM_MARKETING_QUALIFIED" ;;
@@ -158,6 +248,8 @@ view: paid_marketing_performance {
   }
 
   measure: num_sales_working {
+    label: "# SWL"
+    description: "Count of Sales Working Leads"
     group_label: "Attribution Metrics"
     type: sum
     sql: ${TABLE}."NUM_SALES_WORKING" ;;
@@ -165,6 +257,8 @@ view: paid_marketing_performance {
   }
 
   measure: num_sales_working_mtd {
+    label: "# SWL MtD"
+    description: "Count of Sales Working Leads - Month to Date"
     group_label: "Attribution Metrics"
     type: sum
     sql: ${TABLE}."NUM_SALES_WORKING" ;;
@@ -173,6 +267,8 @@ view: paid_marketing_performance {
   }
 
   measure: num_sales_qualified {
+    label: "# SQO"
+    description: "Count of Sales Qualified Opportunities"
     group_label: "Attribution Metrics"
     type: sum
     sql: ${TABLE}."NUM_SALES_QUALIFIED" ;;
@@ -180,6 +276,8 @@ view: paid_marketing_performance {
   }
 
   measure: num_sales_qualified_mtd {
+    label: "# SQO MtD"
+    description: "Count of Sales Qualified Opportunities - Month to Date"
     group_label: "Attribution Metrics"
     type: sum
     sql: ${TABLE}."NUM_SALES_QUALIFIED" ;;
@@ -188,6 +286,8 @@ view: paid_marketing_performance {
   }
 
   measure: num_closed_won {
+    label: "# Closed Won"
+    description: "Count of Closed Won Opportunities"
     group_label: "Attribution Metrics"
     type: sum
     sql: ${TABLE}."NUM_CLOSED_WON" ;;
@@ -195,6 +295,8 @@ view: paid_marketing_performance {
   }
 
   measure: num_closed_won_mtd {
+    label: "# Closed Won MtD"
+    description: "Count of Closed Won Opportunities - Month to Date"
     group_label: "Attribution Metrics"
     type: sum
     sql: ${TABLE}."NUM_CLOSED_WON" ;;
@@ -207,9 +309,10 @@ view: paid_marketing_performance {
   ######################
 
   measure: d_clicks {
+    label: "# D Clicks"
     type: number
     group_label: "Dynamic Measures"
-    description: "This measure is updated by Period Component parameter."
+    description: "Dynamic sum of clicks. This measure is updated by Period Component parameter."
     label_from_parameter: metric_aggregation_level
     sql:
       {% if metric_aggregation_level._parameter_value == 'MTD' %}
@@ -220,9 +323,10 @@ view: paid_marketing_performance {
   }
 
   measure: d_impressions {
+    label: "# D Impressions"
     type: number
     group_label: "Dynamic Measures"
-    description: "This measure is updated by Period Component parameter."
+    description: "Dynamic sum of impressions. This measure is updated by Period Component parameter."
     label_from_parameter: metric_aggregation_level
     sql:
       {% if metric_aggregation_level._parameter_value == 'MTD' %}
@@ -233,9 +337,10 @@ view: paid_marketing_performance {
   }
 
   measure: d_amount_spend_usd {
+    label: "$ D Cost"
     type: number
     group_label: "Dynamic Measures"
-    description: "This measure is updated by Period Component parameter."
+    description: "Dynamic sum of amount spent. This measure is updated by Period Component parameter."
     label_from_parameter: metric_aggregation_level
     sql:
       {% if metric_aggregation_level._parameter_value == 'MTD' %}
@@ -246,10 +351,41 @@ view: paid_marketing_performance {
     value_format: "$###,###.00"
   }
 
-  measure: d_num_prospects {
+  measure: d_amount_spend_usd_acq {
+    label: "$ D Cost Acq"
     type: number
     group_label: "Dynamic Measures"
-    description: "This measure is updated by Period Component parameter."
+    description: "Dynamic sum of amount spent of Acquisition campaigns. This measure is updated by Period Component parameter."
+    label_from_parameter: metric_aggregation_level
+    sql:
+      {% if metric_aggregation_level._parameter_value == 'MTD' %}
+        ${amound_spend_usd_acq_mtd}
+      {% else %}
+        ${amound_spend_usd_acq}
+      {% endif %};;
+    value_format: "$###,###.00"
+  }
+
+  measure: d_downloads {
+    label: "# D Download"
+    type: number
+    group_label: "Dynamic Measures"
+    description: "Dynamic count of download. This measure is updated by Period Component parameter."
+    label_from_parameter: metric_aggregation_level
+    sql:
+      {% if metric_aggregation_level._parameter_value == 'MTD' %}
+        ${downloads_mtd}
+      {% else %}
+        ${downloads}
+      {% endif %};;
+    value_format_name: decimal_1
+  }
+
+  measure: d_num_prospects {
+    label: "# D Prospect"
+    type: number
+    group_label: "Dynamic Measures"
+    description: "Dynamic count of prospect created. This measure is updated by Period Component parameter."
     label_from_parameter: metric_aggregation_level
     sql:
       {% if metric_aggregation_level._parameter_value == 'MTD' %}
@@ -261,9 +397,10 @@ view: paid_marketing_performance {
   }
 
   measure: d_num_marketing_qualified {
+    label: "# D MQL"
     type: number
     group_label: "Dynamic Measures"
-    description: "This measure is updated by Period Component parameter."
+    description: "Dynamic count of marketing qualified leads. This measure is updated by Period Component parameter."
     label_from_parameter: metric_aggregation_level
     sql:
       {% if metric_aggregation_level._parameter_value == 'MTD' %}
@@ -275,9 +412,10 @@ view: paid_marketing_performance {
   }
 
   measure: d_num_sales_working {
+    label: "# D SWL"
     type: number
     group_label: "Dynamic Measures"
-    description: "This measure is updated by Period Component parameter."
+    description: "Dynamic count of sales working leads. This measure is updated by Period Component parameter."
     label_from_parameter: metric_aggregation_level
     sql:
       {% if metric_aggregation_level._parameter_value == 'MTD' %}
@@ -289,9 +427,10 @@ view: paid_marketing_performance {
   }
 
   measure: d_num_sales_qualified {
+    label: "# D SQO"
     type: number
     group_label: "Dynamic Measures"
-    description: "This measure is updated by Period Component parameter."
+    description: "Dynamic count of sales qualified opportunities. This measure is updated by Period Component parameter."
     label_from_parameter: metric_aggregation_level
     sql:
       {% if metric_aggregation_level._parameter_value == 'MTD' %}
@@ -303,9 +442,10 @@ view: paid_marketing_performance {
   }
 
   measure: d_num_closed_won {
+    label: "# D Closed Won"
     type: number
     group_label: "Dynamic Measures"
-    description: "This measure is updated by Period Component parameter."
+    description: "Dynamic count of closed won opportunities. This measure is updated by Period Component parameter."
     label_from_parameter: metric_aggregation_level
     sql:
       {% if metric_aggregation_level._parameter_value == 'MTD' %}
@@ -334,6 +474,13 @@ view: paid_marketing_performance {
     value_format: "$###,###.00"
   }
 
+  measure: cost_per_download {
+    type:  number
+    group_label: "Cost per Metric"
+    sql: ${d_amount_spend_usd}/NULLIF(${d_downloads},0) ;;
+    value_format: "$###,###.00"
+  }
+
   measure: cost_per_prospect {
     type:  number
     group_label: "Cost per Metric"
@@ -342,6 +489,7 @@ view: paid_marketing_performance {
   }
 
   measure: cost_per_mql {
+    label: "Cost per MQL"
     type:  number
     group_label: "Cost per Metric"
     sql: ${d_amount_spend_usd}/NULLIF(${d_num_marketing_qualified},0) ;;
@@ -349,6 +497,7 @@ view: paid_marketing_performance {
   }
 
   measure: cost_per_swl {
+    label: "Cost per SWL"
     type:  number
     group_label: "Cost per Metric"
     sql: ${d_amount_spend_usd}/NULLIF(${d_num_sales_working},0) ;;
@@ -356,6 +505,7 @@ view: paid_marketing_performance {
   }
 
   measure: cost_per_sqo {
+    label: "Cost per SQO"
     type:  number
     group_label: "Cost per Metric"
     sql: ${d_amount_spend_usd}/NULLIF(${d_num_sales_qualified},0) ;;
@@ -449,6 +599,14 @@ view: paid_marketing_performance {
     group_label: "Ratios"
     type: number
     sql: 1.0 * ${d_num_sales_qualified} / nullif(${d_num_marketing_qualified}, 0) ;;
+    value_format_name: percent_2
+  }
+
+  measure: swl_to_sqo {
+    label: "% SWL to SQO"
+    group_label: "Ratios"
+    type: number
+    sql: 1.0 * ${d_num_sales_qualified} / nullif(${d_num_sales_working}, 0) ;;
     value_format_name: percent_2
   }
 

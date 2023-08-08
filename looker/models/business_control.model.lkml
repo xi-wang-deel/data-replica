@@ -51,8 +51,42 @@ explore: eor_monthly_checks {
   sql_always_where: ${contract_id} is not null ;;
 }
 
-explore: contractor_withdrawals_fintech_margin {}
+explore: contractor_withdrawals_fintech_margin {
+  hidden: yes
+}
 
-explore: fintech_invoice_monthly_checks {}
+explore: fintech_invoice_monthly_checks {
+  sql_always_where: ${analysed_month_month} is not null ;;
+  join: child_invoices {
+    from: fact_invoices
+    type: full_outer
+    relationship: many_to_one
+    sql_on: ${child_invoices.parent_invoice_id} = ${fintech_invoice_monthly_checks.parent_invoice_id} ;;
+    sql_where: ${child_invoices.is_parent_invoice} = false;;
+    }
+
+    join: parent_invoices {
+      from: fact_invoices
+      type: full_outer
+      relationship: many_to_one
+      sql_on: ${child_invoices.parent_invoice_id} = ${parent_invoices.invoice_id} ;;
+      sql_where: ${parent_invoices.is_parent_invoice} = true ;;
+    }
+
+    join: organization {
+      from: dim_organization
+      relationship: many_to_one
+      sql_on: ${organization.id} = ${parent_invoices.organization_id} ;;
+    }
+
+  join: team {
+    from: dim_team
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${parent_invoices.team_id} = ${team.team_id} ;;
+    }
+  }
+
+
 
 explore: contractor_failed_reactivated_invoices_paid_to_contractors  {}

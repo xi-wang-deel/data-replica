@@ -2,9 +2,12 @@ version: 2
 
 models:
     - name: mailing_list
-      description: >
-        Owner: Petter Premberg. List of emails of client/contractor/prospect.
-        Growth team uses these lists for marketing email campaigns.
+      description: |     
+        Data Owner: Petter Premberg, Revenue & Growth
+        Slack Channel ID: C05B2CB4THD
+        
+        List of emails of client/contractor/prospect. Growth team uses these lists for marketing email campaigns.
+
       columns:
         - name: profile_email_id
           description: Primary key, hash of profile id and email address (leads don't have profile_id)

@@ -1,3 +1,5 @@
+-- fact_jira_sprints_history.sql
+
 {{ config(
     materialized = "table",
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),

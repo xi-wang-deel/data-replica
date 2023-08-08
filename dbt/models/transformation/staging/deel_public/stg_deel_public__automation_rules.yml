@@ -1,0 +1,19 @@
+version: 2
+
+models:
+
+  - name: stg_deel_public__automation_rules
+    description: |
+      Data Owner: Connectivity & Fintech
+      
+      Slack Channel ID: C05BE04PLTF
+
+      DEV Owner: Pay-in
+
+      This model is for staging the records from the deel_public.automationrules source
+
+    columns:
+      - name: automation_rule_id
+        tests:
+          - unique
+          - not_null

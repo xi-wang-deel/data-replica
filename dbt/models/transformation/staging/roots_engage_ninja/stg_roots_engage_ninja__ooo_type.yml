@@ -1,0 +1,55 @@
+version: 2
+
+models:
+  - name: stg_roots_engage_ninja__ooo_type
+    description: |
+      Data Owner: Elijah Evans, Platform Data Team
+      Slack Channel ID: C05B5SLE8CX
+
+      DEV Owner: Douglas Franklin, Roots
+
+      This model is for storing the current records of OOO Types from the Roots Engage Ninja db.
+
+    columns:
+      - name: engage_ninja_ooo_type_id
+        description: |
+          {{ doc("roots_engage_ninja__ooo_type_engage_ninja_ooo_type_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: company_id
+        description: |
+          {{ doc("roots_engage_ninja__ooo_type_company_id") }}
+
+      - name: hris_id
+        description: |
+          {{ doc("roots_engage_ninja__ooo_type_hris_id") }}
+
+      - name: name
+        description: |
+          {{ doc("roots_engage_ninja__ooo_type_name") }}
+
+      - name: hris_units
+        description: |
+          {{ doc("roots_engage_ninja__ooo_type_hris_units") }}
+
+      - name: is_active
+        description: |
+          {{ doc("roots_engage_ninja__ooo_type_is_active") }}
+
+      - name: is_archived
+        description: |
+          {{ doc("roots_engage_ninja__ooo_type_is_archived") }}
+
+      - name: is_public_holiday
+        description: |
+          {{ doc("roots_engage_ninja__ooo_type_is_public_holiday") }}
+
+      - name: is_pto
+        description: |
+          {{ doc("roots_engage_ninja__ooo_type_is_pto") }}
+
+      - name: created_at
+        description: |
+          {{ doc("roots_engage_ninja__ooo_type_created_at") }}

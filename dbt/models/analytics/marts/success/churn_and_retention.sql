@@ -28,8 +28,7 @@ eor_terminations as (
         join {{ ref('eor_termination_flows') }} et
             on et.eor_contract_id = ec.eor_contract_id
                 and et.status = 'COMPLETED'
-    qualify row_number() over (partition by et.eor_contract_id order by et.last_step_confirmed_at desc nulls last) = 1
-
+                and et.cancelled_at is null
 ),
 
 final as (
@@ -62,7 +61,9 @@ final as (
         c.is_org_integrated,
         c.is_org_wework,
         c.is_org_hofy,
+        c.is_org_provided,
         c.is_org_nda,
+        c.is_org_dpa,
         c.is_org_shield,
         c.org_integration_types,
         c.has_onboarding_assignment,

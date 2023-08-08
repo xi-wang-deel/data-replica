@@ -19,7 +19,9 @@ sendgrid_campaigns as (
         'email' as utm_medium,
         email_campaign_id as campaign_id,
         email_campaign_name as campaign_name,
-        null as created_at
+        email_campaign_id::varchar as campaign_join_key,
+        null as created_at,
+        null as last_seen_at
     from sendgrid_raw_campaigns
 ),
 
@@ -29,7 +31,9 @@ hubspot_campaigns as (
         'email' as utm_medium,
         email_campaign_id as campaign_id,
         email_campaign_name as campaign_name,
-        null as created_at
+        email_campaign_id::varchar as campaign_join_key,
+        null as created_at,
+        null as last_seen_at
     from hubspot_raw_campaigns
 ),
 

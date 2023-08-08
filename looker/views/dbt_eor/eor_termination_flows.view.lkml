@@ -389,6 +389,11 @@ view: eor_termination_flows {
     sql: ${TABLE}."REQUEST_STEP__REASON" ;;
   }
 
+  dimension: request_step__additional_reason {
+    type: string
+    sql: ${TABLE}."REQUEST_STEP__ADDITIONAL_REASON" ;;
+  }
+
   dimension: request_step__reason_detail {
     type: string
     sql: ${TABLE}."REQUEST_STEP__REASON_DETAIL" ;;
@@ -947,6 +952,7 @@ view: eor_termination_flows {
     drill_fields: [detail*]
     link: {label: "Deel actionable - HRX Daily Tasks - detailed list"  url: "{{ offboarding_hrx_performance._link }}&sorts=eor_termination_flows.employee_experience_processing_time_business_hours+desc"}
     link: {label: "Deel actionable - HRX Daily Tasks - Aged / Expired"  url: "{{ offboarding_hrx_performance_aged._link }}&sorts=eor_termination_flows.days_since_created+desc"}
+    link: {label: "Deel actionable - Payroll OPS - detailed list"  url: "{{ offboarding_payroll_ops._link }}&sorts=eor_termination_flows.end_date_date+asc"}
   }
 
   measure: count_resignations {
@@ -1295,6 +1301,12 @@ view: eor_termination_flows {
     sql: 1=1 ;;
   }
 
+  measure: offboarding_payroll_ops {
+    drill_fields: [detail_payroll_ops*]
+    hidden:yes
+    sql: 1=1 ;;
+  }
+
 
 ############
 #---SETS---#
@@ -1309,6 +1321,7 @@ view: eor_termination_flows {
       status,
       type,
       request_step__reason,
+      request_step__additional_reason,
       country.country,
       organization.company_name,
       organization.csm,
@@ -1328,6 +1341,22 @@ view: eor_termination_flows {
       deposit_refund_step__confirmed_time,
       hours_from_request_to_unenrollment_confirmed,
       employee_experience_processing_time_business_hours
+    ]
+  }
+
+  set: detail_payroll_ops {
+    fields: [
+      contract.admin_dash_link,
+      offboarding_admin_link,
+      eor_contracts_base.employee_legal_name,
+      eor_contracts_base.employee_email,
+      status,
+      type,
+      country.country,
+      organization.company_name,
+      organization.csm,
+      final_invoice_type,
+      end_date_date
     ]
   }
 

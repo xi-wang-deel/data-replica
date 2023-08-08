@@ -1,0 +1,19 @@
+version: 2
+
+models:
+  - name: stg_deel_public__country_employer_work_items
+    description: |
+      Data Owner: Maciej Szturo, Data EOR Analytics Team
+
+      Slack Channel ID: C05C6K760TA
+
+      DEV Owner: EOR Team
+
+      Staging file containing data from the raw table deel_public.countryemployerworkitems.
+
+    columns:
+      - name: item_id
+        description: ''
+        tests:
+          - unique
+          - not_null

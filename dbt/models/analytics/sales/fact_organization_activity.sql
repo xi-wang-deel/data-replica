@@ -1,8 +1,10 @@
+-- fact_organization_activity.sql
+
 {{ config(
-    materialized = "table",
+    materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = "sales",
-    tags = ["hourly", "revenue"]
+    schema = 'sales',
+    tags = ['hourly', 'revenue']
 ) }}
 
 with one_owner_per_month_base as (
@@ -111,6 +113,15 @@ base_revenues as (
     order by 1, 2
 ),
 
+one_off_setup_fees as (
+    select distinct i.invoice_id
+    from {{ ref('base_invoices') }} as i
+    join {{ ref('fact_hourly_report') }} as hr
+        on i.invoice_id = hr.invoice_id
+        and hr.type = 'setup_fee'
+        and hr.description = 'Contract duration shorter than 6 months'
+),
+
 -- first taking all invoices to mark contracts as new or existing
 base_contract_invoices as (
     select
@@ -130,12 +141,14 @@ base_contract_invoices as (
             else 'Error'
         end as new_or_existing_contract
     from {{ ref('base_invoices') }} as i
-    left join {{ active_snapshot('contract_snapshot') }} as c
+    left join {{ ref('stg_deel_public__contract') }} as c
         on i.contract_id = c.contract_id
-    left join {{ active_snapshot('teams_snapshot') }} as t
+    left join {{ ref('stg_deel_public__teams') }} as t
         on t.team_id = coalesce(i.team_id, c.team_id)
-    left join {{ ref('broken_invoices_feb23_dr7510') }} binv
+    left join {{ ref('broken_invoices_feb23_dr7510') }} as binv
             on binv.invoice_id = i.invoice_id
+    left join one_off_setup_fees as oosf
+            on oosf.invoice_id = i.invoice_id
     where
         iff(c.contract_type = 'eor' or t.name like '%Deel Shield%' or t.is_deel_shield = true,
             i.status in ('pending', 'preprocessing', 'processing', 'paid', 'open'),
@@ -144,6 +157,7 @@ base_contract_invoices as (
             or (binv.invoice_id is not null and i.status in ('pending', 'processing', 'paid')))) -- contractors revenue we recognise once invoice goes into processing state, so we have to be consistent here too
         and i.type not in ('EOR_DEPOSIT', 'SHIELD_DEPOSIT', 'REFUND_STATEMENT', 'CREDIT_NOTE')
         and combined_paid_at is not null
+        and oosf.invoice_id is null --exclude setup fees for old contracts
 ),
 
 -- payable contracts based on invoice
@@ -376,13 +390,13 @@ base_contracts as (
             end
         ) as new_shield_contracts_payable_mtd
     from base_contract_invoices as i
-        left join {{ active_snapshot('contract_snapshot') }} as c
+        left join {{ ref('stg_deel_public__contract') }} as c
             on c.contract_id = i.contract_id
         left join {{ ref('fact_eor_contracts') }} as fec
             on fec.contract_id = i.contract_id
         left join {{ ref('dim_eors') }} eor
             on eor.eor_id = fec.eor_id
-        left join {{ active_snapshot('teams_snapshot') }} as t
+        left join {{ ref('stg_deel_public__teams') }} as t
             on i.team_id = t.team_id
         left join {{ ref('stg_deel_public__shield_contracts') }} scs
             on scs.contract_id = c.contract_id
@@ -449,7 +463,7 @@ base_invoices_paid_at as (
             end) as sum_mass_pay_fx_invoices_paid_at_usd
     from 
         {{ ref('base_invoices') }} i
-        left join {{ active_snapshot('teams_snapshot') }} te
+        left join {{ ref('stg_deel_public__teams') }} te
             on te.team_id = i.team_id
         left join one_owner_per_month a
             on a.organization_id = te.organization_id

@@ -26,6 +26,10 @@ Date of the first paid invoice, only considering type PAYMENT.
 Date of the most recently paid invoice, only considering type PAYMENT.
 {% enddocs %}
 
+{% docs vitally_accounts_history__org_age_in_months %}
+The age of the organization in months based on current_date and first_payment_date_including_deposits
+{% enddocs %}
+
 {% docs vitally_accounts_history__name %}
 Organization name in Deel platform.
 {% enddocs %}
@@ -44,6 +48,12 @@ True/False flag representing if an organization has early invoice processing is 
 
 {% docs vitally_accounts_history__integrations %}
 A list aggregation for distinct combinations of integrations and their related status.
+{% enddocs %}
+
+{% docs vitally_accounts_history__first_integration_date %}
+The minimum activated_at for any integration per organisation. Activated_at uses the updated_at when an integration status is "ready".
+
+Note, historical data started collection on Nov 21st 2022.
 {% enddocs %}
 
 {% docs vitally_accounts_history__source %}
@@ -148,6 +158,11 @@ Probability that an organization is going to churn in an upcoming month.
 
 {% docs vitally_accounts_history__churn_predicted_at %}
 Timestamp that the predicted churn probability was recorded in our database.
+{% enddocs %}
+
+{% docs vitally_accounts_history__average_ticket_sentiment %}
+Average user sentiment of the Zendesk support tickets associated to this organization (client, employees, contractors) 
+over the past 3 months.
 {% enddocs %}
 
 {% docs vitally_accounts_history__pts_target_first_payment_date %}
@@ -392,6 +407,22 @@ Revenue recorded in the last completed month. Including all streams.
 Revenue mapped to revenue streams where is_saas is true, and recorded in the last completed month.
 {% enddocs %}
 
+{% docs vitally_accounts_history__latest_saas_revenue_3month_diff %}
+Difference between the last completed month saas_revenue and previous completed 3 month saas_revenue in usd
+{% enddocs %}
+
+{% docs vitally_accounts_history__latest_saas_revenue_3month_change %}
+Pct % Change difference between the last completed month saas_revenue and previous completed 3 month saas_revenue
+{% enddocs %}
+
+{% docs vitally_accounts_history__latest_saas_revenue_6month_diff %}
+Difference between the last completed month saas_revenue and previous completed 6 month saas_revenue in usd
+{% enddocs %}
+
+{% docs vitally_accounts_history__latest_saas_revenue_6month_change %}
+Pct % Change difference between the last completed month saas_revenue and previous completed 6 month saas_revenue
+{% enddocs %}
+
 {% docs vitally_accounts_history__last_month_non_saas_revenue %}
 Revenue mapped to revenue streams where is_saas is false, and recorded in the last completed month.
 {% enddocs %}
@@ -434,3 +465,5 @@ Annual recurring revenue where the revenue stream has is_saas as false.
 
 {% docs vitally_accounts_history__updated_at %}
 {% enddocs %}
+
+

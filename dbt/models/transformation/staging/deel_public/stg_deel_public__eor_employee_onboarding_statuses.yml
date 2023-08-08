@@ -1,0 +1,19 @@
+version: 2
+
+models:
+  - name: stg_deel_public__eor_employee_onboarding_statuses
+    description: |
+      Data Owner: Charlie Verrell 
+      
+      Slack Channel ID: C05C6K760TA
+
+      DEV Owner: 
+
+      Staging file containing source data for eor_employee_onboarding_statuses. Light Transformations have been performed in this layer.
+
+    columns:
+      - name: status_id
+        description: ''
+        tests:
+          - unique
+          - not_null

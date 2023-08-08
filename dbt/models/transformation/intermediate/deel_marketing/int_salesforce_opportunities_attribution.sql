@@ -1,3 +1,5 @@
+-- int_salesforce_opportunities_attribution.sql
+
 {{ config(
     schema = "marketing",
     materialized = "view",
@@ -65,10 +67,10 @@ touchpoints_opportunities as (
                                          )
         and touchpoints.touched_at < dateadd('hour',
                                              1,
-                                             coalesce(prospects_contacts.marketing_qualified_at,
-                                                      prospects_contacts.sales_working_at,
-                                                      prospects_leads.marketing_qualified_at,
+                                             coalesce(prospects_contacts.sales_working_at,
+                                                      prospects_contacts.marketing_qualified_at,
                                                       prospects_leads.sales_working_at,
+                                                      prospects_leads.marketing_qualified_at,
                                                       current_timestamp)
                                              )
 ),

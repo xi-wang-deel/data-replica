@@ -38,9 +38,9 @@ pricebook_partnership_manager as (
     select
         partner_ref_code,
         partnership_manager,
-        partner_priority
+        partner_priority,
+        account_record_type
     from {{ ref('dim_partnerships_manager') }}
-    where account_type = 'Partner'
 qualify row_number() over(partition by partner_ref_code order by partner_ref_code) = 1
 ),
 
@@ -134,6 +134,7 @@ select
         else least(ifnull(l.first_demo_date, '2999-01-01'),ifnull(o.first_demo_date, '2999-01-01'))
     end as shared_first_demo_date,
     lower(coalesce(l.partner_ref_code,o.partner_ref_code,a.partner_ref_code)) as shared_partner_ref_code,
+    lower(l.partner_ref_code) as partner_lead_source_ref_code,
     coalesce(o.owner_id,l.lead_owner,a.owner_id) as shared_owner_id,
     coalesce(o.created_date,shared_first_demo_date,l.lead_created_date) as opp_created_or_demo_date,
     iff((o.opportunity_id is not null and (l.is_converted = true or o.is_sales_qualified = true)),true,false) as is_converted_or_sales_qualified,
@@ -179,7 +180,9 @@ select
     oli.has_ever_hr_product,
     oli.has_mobility_product,
     -- OPPORTUNITY TEAM MEMBER SECTION
-    coalesce(otm.team_member_name, ppm.partnership_manager) as opportunity_partnership_manager,
+    coalesce(pm.opportunity_team_partnership_manager, ppm.partnership_manager) as opportunity_partnership_manager,
+    coalesce(pm.opportunity_team_partnership_manager, pricebook.partnership_manager) as true_partner_manager,
+    o.op_created_by_user_name,
     -- ACCOUNTS SECTION
     a.account_id,
     a.deel_organization_id,
@@ -230,3 +233,9 @@ from
         on o.opportunity_id = oli.opportunity_id
     left join pricebook_partnership_manager as ppm
         on ppm.partner_ref_code = a.partner_ref_code
+            and ppm.account_record_type = 'Partner/Alliance'
+    left join {{ ref('dim_partnerships_manager') }} as pm
+        on pm.account_id = a.account_id
+    left join pricebook_partnership_manager as pricebook
+        on lower(coalesce(l.partner_ref_code, o.partner_ref_code, a.partner_ref_code)) = pricebook.partner_ref_code
+            and pricebook.partner_ref_code is not null

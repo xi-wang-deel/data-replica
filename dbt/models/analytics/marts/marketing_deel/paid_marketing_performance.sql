@@ -20,7 +20,7 @@ final as (
         coalesce(platform_stats.traffic_date, conversions.touched_date) as traffic_date,
         coalesce(platform_stats.platform_medium, conversions.utm_medium) as utm_medium,
         coalesce(platform_stats.platform_source, conversions.utm_source) as utm_source,
-        coalesce(platform_stats.campaign_name, conversions.utm_campaign) as campaign_name,
+        coalesce(platform_stats.campaign_join_key, conversions.utm_campaign) as utm_campaign,
         coalesce(platform_stats.iso_country_code_2, conversions.iso_country_code_2) as iso_country_code_2,
         platform_stats.num_clicks,
         platform_stats.num_impressions,
@@ -28,6 +28,7 @@ final as (
         conversions.num_prospects,
         conversions.num_marketing_qualified,
         conversions.num_sales_working,
+        conversions.num_downloads,
         conversions.num_opportinities,
         conversions.num_sales_qualified,
         conversions.num_closed_won

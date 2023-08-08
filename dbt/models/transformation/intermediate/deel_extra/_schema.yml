@@ -3,7 +3,9 @@ version: 2
 models:
   - name: int_wework_activity
     description:  |
-      Data Owner: Niccolo Massei, Contractor Data Team
+      Data Owner: Isin Pesch, Contractor Data Team
+
+      Slack Channel ID: C05BA8N8F70
 
       DEV Owner: Egor Yatsuk, Extra Team
 
@@ -48,20 +50,22 @@ models:
         description: |
           {{ doc("int_nda_activity__organization_id") }}
 
-  - name: int_hofy_activity
+  - name: int_equipment_activity
     description: |
-      Data Owner: Niccolo Massei, Contractor Data Team
+      Data Owner: Isin Pesch, Contractor Data Team
+
+      Slack Channel ID: C05BA8N8F70
 
       DEV Owner: Egor Yatsuk, Extra Team
 
-      Hofy activity table. Each row is: day + id of the Hofy equipment that was active on that day
+      Equipment activity table containing info for both hofy equipments and equipments provided by the client externally. Each row is: day + id of the equipment that was active on that day
     columns:
       - name: unique_key
         description: |
           {{ doc("int_nda_activity__unique_key") }}
         tests:
-          - unique
           - not_null
+          - unique
 
       - name: date
         description: |
@@ -83,11 +87,11 @@ models:
         description: |
           {{ doc("deel_public_hofy_equipment__collection_requested_at") }}
 
-      - name: contract_id
+      - name: hofy_equipment_contract_id
         description: |
           {{ doc("deel_public_hofy_equipment__contract_id") }}
 
-      - name: created_at
+      - name: hofy_equipment_created_at
         description: |
           {{ doc("deel_public_hofy_equipment__created_at") }}
 
@@ -95,13 +99,61 @@ models:
         description: |
           {{ doc("deel_public_hofy_equipment__monthly_invoicing_start_date") }}
 
-      - name: organization_id
+      - name: hofy_organization_id
+        description: |
+          {{ doc("int_nda_activity__organization_id") }}
+
+      - name: provided_equipment_id
+        description: |
+          {{ doc("deel_public_equipment_contracts__provided_equipment_id") }}
+
+      - name: completed_at
+        description: |
+          {{ doc("deel_public_equipment_contracts__completed_at") }}
+
+      - name: contractor_signed_at
+        description: |
+          {{ doc("deel_public_equipment_contracts__contractor_signed_at") }}
+
+      - name: provided_equipment_contract_id
+        description: |
+          {{ doc("deel_public_equipment_contracts__contract_id") }}
+
+      - name: provided_equipment_created_at
+        description: |
+          {{ doc("deel_public_equipment_contracts__created_at") }}
+
+      - name: provided_equipment_organization_id
+        description: |
+          {{ doc("int_nda_activity__organization_id") }}   
+
+      - name: any_equipment_id
+        description: |
+          {{ doc("int_equipment_activity__any_equipment_id") }}
+
+      - name: any_equipment_contract_id
+        description: |
+          {{ doc("int_equipment_activity__any_equipment_contract_id") }}
+
+      - name: any_equipment_activated_at
+        description: |
+          {{ doc("int_equipment_activity__any_equipment_activated_at") }}
+
+      - name: any_equipment_deactivated_at
+        description: |
+          {{ doc("int_equipment_activity__any_equipment_deactivated_at") }}
+
+      - name: any_equipment_organization_id
         description: |
           {{ doc("int_nda_activity__organization_id") }}
 
   - name: int_nda_activity
     description: |
       Data Owner: Isin Pesch, Contractor Data Team
+      
+      Slack Channel ID: C05BA8N8F70
+
+      Slack Channel ID: C05BA8N8F70
 
       DEV Owner: Egor Yatsuk, Extra Team
 
@@ -141,3 +193,49 @@ models:
       - name: organization_id
         description: |
           {{ doc("int_nda_activity__organization_id") }}
+
+  - name: int_dpa_agreement_activity
+    description: |
+      Data Owner: Isin Pesch, Contractor Data Team
+      
+      Slack Channel ID: C05BA8N8F70
+
+      DEV Owner: Egor Yatsuk, Extra Team
+
+      DPA agreement activity table. Each row is: day + id of the DPA that was active on that day
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_nda_activity__unique_key") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: date
+        description: |
+          {{ doc("int_nda_activity__date") }}
+
+      - name: is_month_last_day_or_now
+        description: |
+          {{ doc("int_nda_activity__is_month_last_day_or_now") }}
+
+      - name: dpa_agreement_id
+        description: |
+          {{ doc("deel_public_dpa_agreements__dpa_agreement_id") }}
+
+      - name: activated_at
+        description: |
+          {{ doc("int_dpa_activity__activated_at") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("deel_public_dpa_agreements__contract_id") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_public_dpa_agreements__created_at") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("int_nda_activity__organization_id") }}
+

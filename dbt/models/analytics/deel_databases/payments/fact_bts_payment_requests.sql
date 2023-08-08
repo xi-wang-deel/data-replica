@@ -1,18 +1,25 @@
+-- fact_bts_payment_requests.sql
+
 {{ config(
-    materialized = "table",
+    materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = "payments",
-    tags = ["payments", "hourly", "transform"]
+    schema = 'payments',
+    tags = ['payments', 'hourly', 'transform']
 ) }}
 
-select
-    request_id as bts_request_id,
-    uuid,
-    created_at as bts_request_created_at,
-    updated_at as bts_request_updated_at,
-    amount as bts_amount,
-    currency as bts_currency,
-    purpose as bts_purpose,
-    status as bts_status
-from
-    {{ active_snapshot('bts_payment_request_snapshot') }}
+with final as (
+    select
+        bts_request_id,
+        uuid,
+        bts_currency,
+        bts_status,
+        bts_purpose,
+        bts_amount,
+        bts_request_created_at,
+        bts_request_updated_at
+    from
+        {{ ref('stg_deel_bts__payment_requests') }}
+)
+
+select *
+from final

@@ -30,8 +30,10 @@ final as (
         cct.question_id,
         cct.answer_id,
         cct.endpoint,
+        cct.org_country_key,
 
         -- Strings
+        cct.country_name,
         cct.profile_email,
         cct.obm_email,
         cct.csm_email,

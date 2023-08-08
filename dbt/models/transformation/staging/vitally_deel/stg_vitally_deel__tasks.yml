@@ -17,28 +17,31 @@ models:
       - name: task_id
         description: |
           {{ doc("stg_vitally_deel_tasks__task_id") }}
+        tests:
+          - unique
+          - not_null
 
       - name: account_id
         description: |
           {{ doc("stg_vitally_deel_tasks__account_id") }}
 
-      - name: category_id
+      - name: task_category_id
         description: |
           {{ doc("stg_vitally_deel_tasks__category_id") }}
 
-      - name: assignee_id
+      - name: task_assignee_id
         description: |
           {{ doc("stg_vitally_deel_tasks__assigned_to") }}
 
-      - name: completed_by_id
+      - name: task_completed_by_id
         description: |
           {{ doc("stg_vitally_deel_tasks__completed_by") }}
 
-      - name: vitally_link
+      - name: task_vitally_link
         description: |
           {{ doc("stg_vitally_deel_tasks__vitally_link") }}
 
-      - name: title
+      - name: task_name
         description: |
           {{ doc("stg_vitally_deel_tasks__name") }}
 
@@ -50,27 +53,27 @@ models:
         description: |
           {{ doc("stg_vitally_deel_tasks__project_name") }}
 
-      - name: due_date
+      - name: task_due_date
         description: |
           {{ doc("stg_vitally_deel_tasks__due_date") }}
 
-      - name: completed_date
+      - name: task_completed_date
         description: |
           {{ doc("stg_vitally_deel_tasks__completed_date") }}
 
-      - name: completed_at
+      - name: task_completed_at
         description: |
           {{ doc("stg_vitally_deel_tasks__completed_at") }}
 
-      - name: created_at
+      - name: task_created_at
         description: |
           {{ doc("stg_vitally_deel_tasks__created_at") }}
 
-      - name: updated_at
+      - name: task_updated_at
         description: |
           {{ doc("stg_vitally_deel_tasks__updated_at") }}
 
-      - name: archived_at
+      - name: task_archived_at
         description: |
           {{ doc("stg_vitally_deel_tasks__archived_at") }}
 
@@ -78,7 +81,7 @@ models:
         description: |
           {{ doc("stg_vitally_deel_tasks__dbt_updated_at") }}
 
-      - name: tags
+      - name: task_tags
         description: |
           {{ doc("stg_vitally_deel_tasks__tags") }}
 

@@ -1,0 +1,19 @@
+version: 2
+
+models:
+
+  - name: stg_deel_public__background_check_accounts
+    description: |
+      Data Owner: Elijah Evans, Platform Team
+      Slack Channel ID: C05B5SLE8CX
+
+      DEV Owner: TBD
+
+      This model is for storing the current records of background_checks_accounts from deel.public.
+
+    columns:
+      - name: background_check_account_id
+        description: ''
+        tests:
+          - unique
+          - not_null

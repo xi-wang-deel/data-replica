@@ -1,56 +1,63 @@
+-- stg_deel_public__hourly_report_expense.sql
+
 {{ config(
-    materialized = "view",
-    schema = "deel_public",
-    tags = ["hourly", "transform"]
+    materialized = 'view',
+    schema = 'deel_public',
+    tags = ['hourly']
 ) }}
 
-select
-    -- Primary Key
-    hourly_report_id::string as hourly_report_id,
+with final as (
+    select
+        -- Primary Key
+        id::string as hourly_report_id,
 
-    -- Foreign Keys
-    contract_id::string as contract_id,
-    invoice_id,
-    shield_source_invoice_id,
-    shield_source_contract_id,
-    reporter_profile_id,
-    reviewer_profile_id,
-    remover_profile_id,
-    deposit_id,
-    payment_cycle_id,
-    recurring_report_id,
-    invoice_report_category_id,
+        -- Foreign Keys
+        contract_id::string as contract_id,
+        invoice_id,
+        shield_source_invoice_id,
+        shield_source_contract_id,
+        reporter_id as reporter_profile_id,
+        reviewer_profile_id,
+        remover_profile_id,
+        deposit_id,
+        payment_cycle_id,
+        recurring_report_id,
+        invoice_report_category_id,
 
-    -- Strings
-    description,
-    status,
-    currency,
-    filename,
-    title,
-    review_reason,
-    type,
-    delete_reason,
+        -- Strings
+        description,
+        status,
+        currency,
+        filename,
+        title,
+        review_reason,
+        type,
+        delete_reason,
 
-    -- Numerics
-    bonus_amount,
-    amount,
-    total,
-    revenue,
-    deel_commission,
+        -- Numerics
+        bonus as bonus_amount,
+        amount,
+        total,
+        revenue,
+        deel_commission,
 
-    -- Booleans
-    is_confirmed,
+        -- Booleans
+        confirmed as is_confirmed,
 
-    -- Dates
-    -- Timestamps
-    reported_at,
-    reviewed_at,
-    created_at,
-    deleted_at,
-    _fivetran_deleted,
-    _fivetran_synced,
+        -- Dates
+        -- Timestamps
+        "WHEN" as reported_at,
+        reviewed_at,
+        created_at,
+        deleted_at,
+        _fivetran_deleted,
+        _fivetran_synced,
 
-    -- Semi-structured data
-    accounting_integrations_data
-from {{ ref('hourly_report_snapshot') }}
-where lower(type) = 'expense' and dbt_valid_to is null
+        -- Semi-structured data
+        accounting_integrations_data
+    from {{ source('deel_public', 'hourly_report') }}
+    where lower(type) = 'expense'
+)
+
+select *
+from final

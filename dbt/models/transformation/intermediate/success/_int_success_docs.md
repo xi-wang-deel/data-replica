@@ -249,21 +249,21 @@ Boolean to mark whether the organization had at least 1 active wework pass at a 
 Boolean to mark whether the organization had at least 1 active hofy equipment at a given point in time.
 {% enddocs %}
 
+{% docs fact_churn_and_retention__is_org_provided %}
+Boolean to mark whether the organization had at least 1 active provided equipment at a given point in time. Non-hofy equipment given by the client externally.
+{% enddocs %}
+
 {% docs fact_churn_and_retention__is_org_nda %}
 Boolean to mark whether the organization had at least 1 active nda at a given point in time.
+{% enddocs %}
+
+{% docs fact_churn_and_retention__is_org_dpa %}
+Boolean to mark whether the organization had at least 1 active dpa at a given point in time.
 {% enddocs %}
 
 {% docs fact_churn_and_retention__is_org_shield %}
 Boolean to mark whether the organization had at least 1 active shield contract at a given point in time.
 {% enddocs %}
-
-
-
-
-
-
-
-
 
 
 
@@ -301,8 +301,10 @@ Returns TRUE if the following conditions are met:
 
 
 
-
-
+  
+{% docs int_csat_typeform__org_country_key %}
+For instances where we have a country_name from a GP survey, we create a JOIN key for combinations between organization and country.
+{% enddocs %}
 
 
 {% docs int_csat_typeform__question_title %}
@@ -455,21 +457,6 @@ Type of object, including notes and tasks.
 
 
 
-
-
-
-
-{% docs int_cs_leaderboard__leaderboard_type %}
-Type of leaderboard record, based on sub-department in salesforce. Either csm or obm value.
-{% enddocs %}
-
-{% docs int_cs_leaderboard__is_current_assignment %}
-Returns TRUE where the assignee email value matches either the current CSM or OBM email. Using the SF_CSM_EMAIL and the sfdc.Onboarding_Manager_Account_Owner__r.Email field.
-{% enddocs %}
-
-{% docs int_cs_leaderboard__cs_leaderboard_id %}
-Surrogate key representing a current assigned organization per CSM/OBM, or a task or note from Vitally.
-{% enddocs %}
 
 
 

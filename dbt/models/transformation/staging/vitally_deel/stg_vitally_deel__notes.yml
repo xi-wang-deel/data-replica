@@ -16,68 +16,71 @@ models:
       - name: note_id
         description: |
           {{ doc("stg_vitally_deel_notes__note_id") }}
+        tests:
+          - unique
+          - not_null
 
       - name: account_id
         description: |
           {{ doc("stg_vitally_deel_notes__account_id") }}
 
-      - name: category_id
+      - name: note_category_id
         description: |
           {{ doc("stg_vitally_deel_notes__category_id") }}
 
-      - name: assignee_id
+      - name: note_assignee_id
         description: |
           {{ doc("stg_vitally_deel_notes__author_id") }}
 
-      - name: vitally_link
+      - name: note_vitally_link
         description: |
           {{ doc("stg_vitally_deel_notes__vitally_link") }}
 
-      - name: title
+      - name: note_subject
         description: |
           {{ doc("stg_vitally_deel_notes__subject") }}
 
-      - name: description
+      - name: note_description
         description: |
           {{ doc("stg_vitally_deel_notes__note") }}
 
-      - name: stage
+      - name: note_description
         description: |
           {{ doc("stg_vitally_deel_notes__stage") }}
 
-      - name: false_handoff_reason
+      - name: note_false_handoff_reason
         description: |
           {{ doc("stg_vitally_deel_notes__false_handoff_reason") }}
 
-      - name: number_of_eors
+      - name: note_number_of_eors
         description: |
           {{ doc("stg_vitally_deel_notes__number_of_eors") }}
 
-      - name: is_qbr_declined
+      - name: is_note_qbr_declined
         description: |
           {{ doc("stg_vitally_deel_notes__is_qbr_declined") }}
 
-      - name: offboarding_date
+      - name: note_offboarding_date
         description: |
           {{ doc("stg_vitally_deel_notes__offboarding_date") }}
 
-      - name: due_date
+      - name: note_due_date
         description: |
           {{ doc("stg_vitally_deel_notes__note_date") }}
 
-      - name: completed_date
+      - name: note_completed_date
         description: |
           {{ doc("stg_vitally_deel_notes__completed_date") }}
 
-      - name: created_at
+      - name: note_created_at
         description: |
           {{ doc("stg_vitally_deel_notes__created_at") }}
 
-      - name: updated_at
+      - name: note_updated_at
         description: |
           {{ doc("stg_vitally_deel_notes__updated_at") }}
 
-      - name: archived_at
+      - name: note_archived_at
         description: |
           {{ doc("stg_vitally_deel_notes__archived_at") }}
 
@@ -89,6 +92,6 @@ models:
         description: |
           {{ doc("stg_vitally_deel_notes__traits") }}
 
-      - name: tags
+      - name: note_tags
         description: |
           {{ doc("stg_vitally_deel_notes__tags") }}

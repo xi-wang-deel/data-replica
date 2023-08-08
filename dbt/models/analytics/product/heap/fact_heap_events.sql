@@ -8,6 +8,7 @@
 select
     e.*,
     u.parameter_ab_coverage_picker,
+    u.parameter_ab_premium_pricing,
     u.heap_join_date
 from {{ ref('events') }} as e
     left join {{ ref('users') }} as u

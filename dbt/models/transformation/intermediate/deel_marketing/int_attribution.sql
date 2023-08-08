@@ -1,3 +1,5 @@
+-- int_attribution.sql
+
 {{ config(
     schema = "marketing",
     materialized = "view",
@@ -63,6 +65,7 @@ select
     prospects.sales_working,
     opportunities.sales_qualified,
     opportunities.closed_won,
+    prospects.downloads,
 
     -- Timestamps
     prospects.touched_at,

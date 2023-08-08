@@ -3,8 +3,14 @@ version: 2
 models:
   - name: stg_deel_hr__integrations
     description: |
-      Owner: Yujun Liu
-      Table storing current snapshots of hr.integrations
+      Data Owner: Connectivity Data Team
+      
+      Slack Channel ID: C05BE04PLTF
+      
+      DEV Owner: TBD
+      
+      Table storing source data of deel_hr.integrations
+
     columns:
       - name: integration_id
         tests:
@@ -13,4 +19,4 @@ models:
       - name: category
         tests:
           - accepted_values:
-              values: [ 'hris', 'ats', 'expense management', 'company communications', 'roots' ]
+              values: [ 'hris', 'ats', 'expense management', 'company communications', 'roots', 'sso' ]

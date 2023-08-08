@@ -1,0 +1,360 @@
+# general
+
+{% docs stg_salesforce_deel__partition_date %}
+For daily snapshot, at the end of the day when the snapshot was taken. Since we take the snapshot at the end of the day, 
+objects created on the partition date itself will be included
+{% enddocs %}
+
+# stg_salesforce_deel__accounts
+
+{% docs stg_salesforce_deel_accounts__account_id %}
+Identifier for an account in Salesforce
+{% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__organization_id %}
+ID of an organization; a higher level entity above Salesforce account
+{% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__account_owner_id %}
+User ID of the account owner, mapping to Salesforce Users
+{% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__account_onboarding_manager_id %}
+User ID of the account's onboarding manager, mapping to Salesforce Users
+{% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__account_alliance_manager_id %}
+User ID of the account's alliance manager, mapping to Salesforce Users
+{% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__record_type_id %}
+Identifier of a record type
+{% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__account_name %}
+Name of an account in Salesforce
+{% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__account_website %}
+The company's website
+{% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__account_type %}
+Categorization of account, eg:
+- Prospect
+- Customer
+- Partner
+{% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__partner_channel %}
+Channel associated with the partner account
+{% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__account_billing_country_name %}
+The name of the account's billing country
+{% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__partner_type %}
+The type of partner associated with the account:
+- Perk
+- Reseller
+- Referral
+- P3 Program Referral
+- Revenue Share
+- Affiliate
+{% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__partner_priority %}
+Priority of partner associated with the account, 1-3 or null
+{% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__partner_ref_code %}
+Reference code set up for a partner account. Meant to be unique for each account, but set up manually and some have 
+been reused a lot
+{% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__account_company_size %}
+Employee count of the company, as registered on account level in Salesforce
+{% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__account_industry %}
+The industry the account's company is in
+{% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__account_initial_mrr %}
+The initial MRR agreed for the account when they became a customer of Deel
+{% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__is_reseller %}
+True if the account represents a re-seller
+{% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__created_at %}
+Time when the account was created
+{% enddocs %}
+
+# stg_salesforce_deel_opportunities
+
+{% docs stg_salesforce_deel_opportunities__opportunity_id %}
+Identifier for an opportunity in Salesforce
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__opportunity_owner_id %}
+The owner of the opportunity
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__account_id %}
+The Salesforce account associated with the opportunity
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__main_contact_id %}
+The main contact associated with the opportunity
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__sdr_owner_email %}
+The email address of the SDR responsible for the opportunity
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__opportunity_name %}
+The name of the opportunity
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__opportunity_type %}
+One of:
+- New Business
+- Existing Business
+- Expansion CSM
+- Partner Referral
+- Partnership Opportunity
+- Alliance Opportunity
+- Latam Partnership
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__stage_name %}
+The current stage of the opp, typically one of:
+- Closed Lost
+- Closed Won
+- Evaluation
+- Sales Qualified
+- Pre-Qualification
+- Interest
+- Proposal \ Negotiation
+- Mutual Agreement
+- Onboarding
+- Unqualified
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__is_won %}
+True if stage_name is 'Closed Won'
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__num_expected_ic %}
+The number of ICs expected for the opportunity
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__num_expected_eor %}
+The number of EORs expected for the opportunity
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__expected_mrr %}
+The sum of total line item price for all product codes, i.e. the forecasted revenue for the opportunity. "amount" in 
+Salesforce
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__lost_reason %}
+The reason the opportunity was lost
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__lost_sub_reason %}
+More detailed reason of why the opportunity was lost
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__opportunity_lead_source %}
+The main lead source for the opportunity, based on unknown logic inside Salesforce 
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__forecasting_category %}
+"Potential to Close" in Salesforce, possible values (if included):
+- Pipeline
+- Best Case
+- Commit
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__opportunity_created_at %}
+The time of when the opportunity was created
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__first_demo_date %}
+The date of the first demo being held for the opportunity
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__sales_qualified_date %}
+The date of when the opportunity was converted into a Sales Qualified Stage
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__opportunity_close_date %}
+The date of when the opportunity was closed (with any outcome)
+{% enddocs %}
+
+
+# stg_salesforce_deel__users_daily
+
+{% docs stg_salesforce_deel_users_daily__user_id %}
+Identifier for a user (Deel employee) in Salesforce
+{% enddocs %}
+
+{% docs stg_salesforce_deel_users_daily__name %}
+The user's name
+{% enddocs %}
+
+{% docs stg_salesforce_deel_users_daily__email %}
+The user's email
+{% enddocs %}
+
+{% docs stg_salesforce_deel_users_daily__title %}
+The user's title
+{% enddocs %}
+
+{% docs stg_salesforce_deel_users_daily__country %}
+The user's country
+{% enddocs %}
+
+{% docs stg_salesforce_deel_users_daily__region %}
+The user's region (note: stamped when the user was created; regional definitions can change over time)
+{% enddocs %}
+
+{% docs stg_salesforce_deel_users_daily__sub_region %}
+The user's sub_region (note: based on current value; regional definitions can change over time)
+{% enddocs %}
+
+{% docs stg_salesforce_deel_users_daily__deel_department %}
+The user's department
+{% enddocs %}
+
+{% docs stg_salesforce_deel_users_daily__sub_department %}
+The users sub_department (note: currently utilized by CS team to distinguish between teams)
+{% enddocs %}
+
+{% docs stg_salesforce_deel_users_daily__segment %}
+The user's sales segment (note: based on current value; regional definitions can change over time)
+{% enddocs %}
+
+{% docs stg_salesforce_deel_users_daily__team %}
+The user's current team
+{% enddocs %}
+
+{% docs stg_salesforce_deel_users_daily__sales_lead %}
+The lead of the user's current sales org
+{% enddocs %}
+
+{% docs stg_salesforce_deel_users_daily__manager %}
+The user's current manager
+{% enddocs %}
+
+{% docs stg_salesforce_deel_users_daily__role %}
+The user's current role
+{% enddocs %}
+
+{% docs stg_salesforce_deel_users_daily__seniority_level %}
+The user's current seniority level
+{% enddocs %}
+
+{% docs stg_salesforce_deel_users_daily__products %}
+The products the user is currently responsible (EG EOR/IC)
+{% enddocs %}
+
+{% docs stg_salesforce_deel_users_daily__region_tier %}
+The tier of the user's current region
+{% enddocs %}
+
+{% docs stg_salesforce_deel_users_daily__is_manager %}
+True if the user currently holds a managerial position
+{% enddocs %}
+
+{% docs stg_salesforce_deel_users_daily__user_created_at %}
+The time when the user was created
+{% enddocs %}
+
+{% docs stg_salesforce_deel_users_daily__user_last_modified_at %}
+The time when the user was last modified (eg team / region changed)
+{% enddocs %}
+
+# stg_salesforce_deel__account_team_members
+
+{% docs stg_salesforce_deel__account_team_members__account_team_member_id %}
+User ID of the account team member
+{% enddocs %}
+
+{% docs stg_salesforce_deel_account_team_members__account_team_member_id %}
+User ID of the account team member
+{% enddocs %}
+
+{% docs stg_salesforce_deel_account_team_members__team_member_role %}
+Role of the user, on the account in question
+{% enddocs %}
+
+{% docs stg_salesforce_deel_account_team_members__account_team_member_created_at %}
+Time when the team member was created in Salesforce
+{% enddocs %}
+
+# stg_salesforce_deel__opportunity_team_members
+
+{% docs stg_salesforce_deel_opportunity_team_members__opportunity_team_member_id %}
+User ID of the opportunity team member
+{% enddocs %}
+
+{% docs stg_salesforce_deel__opportunity_team_members__team_member_role %}
+Role of the user, on the opportunity in question
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunity_team_members__opportunity_team_member_created_at %}
+Time when the team member was created in Salesforce
+{% enddocs %}
+
+# stg_salesforce_deel_opportunity_line_items
+
+{% docs stg_salesforce_deel_opportunity_line_items__opportunity_id %}
+Identifier for an opportunity in Salesforce
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunity_line_items__line_item_id %}
+Identifier for a line item (i.e. a product) under an opportunity in Salesforce
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunity_line_items__product_code %}
+The type of product the line item is for, eg "EOR", "IC"
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunity_line_items__line_item_name %}
+The name of the line item
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunity_line_items__line_item_quantity %}
+The number of forecasted items needed for this opportunity. Note: this is set by sales when the opportunity is created, 
+and we currently have no way of confirming how many items were actually used 
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunity_line_items__line_item_quantity_first_pay_cycle %}
+The number of forecasted items needed for this opportunity during the first pay cycle only. Note: This is not always 
+fulfilled
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunity_line_items__line_item_unit_price %}
+The price per unit paid by the customer in question, after discounts
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunity_line_items__line_item_list_price %}
+The list price per unit before discounts, may change for individual customers 
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunity_line_items__line_item_country_name %}
+The country that the line item applies to
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunity_line_items__line_item_created_at %}
+The time when the line item was created
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunity_line_items__line_item_last_modified_at %}
+The last time the line item was modified
+{% enddocs %}

@@ -158,6 +158,20 @@ view: fact_work_statements {
     sql: CAST(${TABLE}."EFFECTIVE_DATE" AS TIMESTAMP_NTZ) ;;
   }
 
+  dimension_group: next_or_current_effective {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."NEXT_OR_CURRENT_EFFECTIVE_DATE" AS TIMESTAMP_NTZ) ;;
+  }
+
   dimension: first_cycle_day {
     type: number
     sql: ${TABLE}."FIRST_CYCLE_DAY" ;;

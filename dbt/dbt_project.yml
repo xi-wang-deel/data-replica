@@ -86,5 +86,7 @@ vars:
                 'Earned Traffic', 'Word of mouth', 'AE Prospecting', 'O-1 Paid Campaign', 'Outbound Email', null, 'Parachutelist', 'Cyberleads-Winrose')
   # The `enable_invoice_snapshot_backfill` variable control the filtering for refreshing historical records
   enable_historical_records_for_invoice_snapshot: false
+  start_date: '2000-01-01' # Date variable for Airflow Amplitude model
+  end_date: '2000-01-01' # Date variable for Airflow Amplitude model
 
 on-run-end: "{% if target.database in ('TRANSFORMATION', 'ANALYTICS') %}{{ dbt_artifacts.upload_results(results) }}{% endif %}"

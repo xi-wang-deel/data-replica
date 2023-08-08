@@ -15,4 +15,11 @@ include: "../views/dbt_deel_shield/*.view.lkml"
 explore: shield_contracts {
   label: "Shield Contracts"
   view_label: "Shield Contracts"
+
+  join: deel_wav_review_requests {
+    view_label: "Wav Review Requests"
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${shield_contracts.contract_id} = ${deel_wav_review_requests.contract_id} ;;
+    }
 }

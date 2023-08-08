@@ -12,7 +12,6 @@ select
     aws.email_address,
     aws.email_template_name,
     aws.email_subject,
-    aws.other_recipients,
     true as is_transactional -- all from AWS are transactional
 from {{ ref('stg_aws_emails') }} aws
 
@@ -25,7 +24,6 @@ select
     sd.email_address,
     sd.campaign_title as email_template_name,
     sd.email_subject,
-    null as other_recipients,
     sd.is_transactional
 from {{ ref('stg_sendgrid_emails') }} sd
 
@@ -38,7 +36,6 @@ select
     hb.email_address,
     hb.campaign_name as email_template_name,
     hb.email_subject,
-    null as other_recipients,
     false as is_transactional -- all from hubspot are not transactional
 from {{ ref('stg_hubspot_emails') }} hb
 
@@ -51,6 +48,5 @@ select
     oe.email as email_address,
     oe.template_name as email_template_name,
     oe.subject as email_subject,
-    null as other_recipients,
     false as is_transactional
 from {{ ref('stg_outreach_emails') }} oe

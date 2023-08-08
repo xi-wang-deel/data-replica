@@ -1,3 +1,5 @@
+-- stg_deel_public__service_reports.sql
+
 {{
   config(
     materialized = 'view',
@@ -6,39 +8,43 @@
   )
 }}
 
-select
+with final as (
+    select
 
-    -- IDs
-    id as servicereports_id,
-    profileid as profile_id,
-    periodid as period_id,
-    equipmentid as equipment_id,
-    contractid as contract_id,
-    organizationid as organization_id,
-    invoiceid as invoice_id,
-    teamid as team_id,
-    dpaagreementid as dpa_agreement_id,
-    guaranteeid as guarantee_id,
-    hofy_equipment_id,
-    wework_access_id,
-    hris_monthly_snapshot_id,
-    public_id,
+        -- IDs
+        id as servicereports_id,
+        profileid as profile_id,
+        periodid as period_id,
+        equipmentid as equipment_id,
+        contractid as contract_id,
+        organizationid as organization_id,
+        invoiceid as invoice_id,
+        teamid as team_id,
+        dpaagreementid as dpa_agreement_id,
+        guaranteeid as guarantee_id,
+        hofy_equipment_id,
+        wework_access_id,
+        hris_monthly_snapshot_id,
+        public_id,
 
-    -- Strings
-    description,
-    type,
-    status,
+        -- Strings
+        description,
+        type,
+        status,
 
-    -- Numerics
-    amount,
-    count,
+        -- Numerics
+        amount,
+        count,
 
-    -- Timestamps
-    createdat as created_at,
-    deletedat as deleted_at
+        -- Timestamps
+        createdat as created_at,
+        deletedat as deleted_at
 
-    -- Semi-structured data
+        -- Semi-structured data
 
-from {{ active_snapshot('deel_public__service_reports_snapshot') }}
+    from {{ source('deel_public', 'servicereports') }}
+    where _fivetran_deleted = false
+)
 
-
+select *
+from final

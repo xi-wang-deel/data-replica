@@ -1,3 +1,5 @@
+-- stg_deel_public__employee_document_data.sql
+
 {{
   config(
     materialized = 'view',
@@ -6,22 +8,27 @@
   )
 }}
 
-select
-    --primarykey
-    id as document_id,
+with final as (
+    select
+        --primarykey
+        id as document_id,
 
-    --ids
-    requirement_id as contract_requirement_id,
-    profile_id,
+        --ids
+        requirement_id as contract_requirement_id,
+        profile_id,
 
-    --timestamps
-    created_at,
-    updated_at,
-    _fivetran_synced,
-    _fivetran_deleted,
+        --timestamps
+        created_at,
+        updated_at,
+        _fivetran_synced,
+        _fivetran_deleted,
 
-    --semi structured data
-    metadata
+        --semi structured data
+        metadata
 
-from {{ source('deel_public', 'employee_document_data') }}
-where _fivetran_deleted = false
+    from {{ source('deel_public', 'employee_document_data') }}
+    where _fivetran_deleted = false
+)
+
+select *
+from final

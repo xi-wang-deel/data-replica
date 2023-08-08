@@ -1,6 +1,6 @@
 {{
   config(
-    materialized = 'view',
+    materialized = 'table',
     database = env_var ('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'business_control',
     tags = ['hourly', 'business_control'],
@@ -25,7 +25,7 @@ with final as (
         payment_cycle_end,
         currency,
         invoice_fx_rate,
-        invoice_description,
+        eor_management_commission,
         exclusivity_end,
         organization_name,
         termination_type,

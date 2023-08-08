@@ -10,7 +10,7 @@ with conversion as (
         conversion_date,
         from_currency,
         to_currency,
-        fx_rate
+        fx_rate as fx_rate_from_forex
     from {{ ref('int_forex') }}
 ),
 
@@ -207,13 +207,14 @@ select
     fees.currency,
     fees.saas_type,
     fees._fx_rate,
-    iff(fees.currency not like 'USD%' and fees.rate = 1, c.fx_rate, fees._fx_rate) as fx_rate,
+    c.fx_rate_from_forex,
+    iff(fees.currency not like 'USD%' and fees.rate = 1, c.fx_rate_from_forex, fees._fx_rate) as fx_rate,
     fees.fx_risks,
     fees.fx_risk,
     fees.is_deel_shield,
     fees.rev_amount,
     -- fx_rate exists inside fact_invoices so can't use snowflake alias
-    fees.rev_amount / iff(fees.currency not like 'USD%' and fees.rate = 1, c.fx_rate, fees._fx_rate) as amount_usd,
+    fees.rev_amount / iff(fees.currency not like 'USD%' and fees.rate = 1, c.fx_rate_from_forex, fees._fx_rate) as amount_usd,
     fees.is_manually_modified,
     lpd.day_latest_paid_at_before_mistake_in_feb23,
     fees.modification_category

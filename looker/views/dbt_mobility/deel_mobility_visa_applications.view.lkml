@@ -72,6 +72,11 @@ view: deel_mobility_visa_applications {
     sql: ${TABLE}."HOURS_TO_PROCESS_VISA_APPLICATION" ;;
   }
 
+  dimension: employment_country {
+    type: string
+    sql: ${TABLE}."EMPLOYMENT_COUNTRY" ;;
+  }
+
   dimension_group: visa_application_completion {
     type: time
     timeframes: [

@@ -1,18 +1,25 @@
+-- fact_eor_off_cycles.sql
+
 {{ config(
-    materialized = "table",
+    materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = "eor",
-    tags = ["hourly", "eor"]
+    schema = 'eor',
+    tags = ['hourly', 'eor']
 ) }}
 
-select
-    eor_off_cycle_id,
-    contract_id,
-    invoice_id,
-    type,
-    invoice_type,
-    due,
-    created_at,
-    updated_at
-from
-    {{ active_snapshot('eor_off_cycles_snapshot') }}
+with final as (
+    select
+        eor_off_cycle_id,
+        contract_id,
+        invoice_id,
+        type,
+        invoice_type,
+        due,
+        created_at,
+        updated_at
+    from
+        {{ ref('stg_deel_public__off_cycles') }}
+)
+
+select *
+from final

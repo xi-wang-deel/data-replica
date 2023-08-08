@@ -28,6 +28,11 @@ view: fact_treasury_missing_balances {
     sql: ${TABLE}."BALANCE_USD" ;;
   }
 
+  dimension: creator_type {
+    type: string
+    sql: ${TABLE}."CREATOR_TYPE" ;;
+  }
+
   dimension: currency {
     type: string
     sql: ${TABLE}."CURRENCY" ;;

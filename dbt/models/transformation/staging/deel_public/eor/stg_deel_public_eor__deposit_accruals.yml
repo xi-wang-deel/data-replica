@@ -1,0 +1,56 @@
+version: 2
+
+models:
+
+  - name: stg_deel_public_eor__deposit_accruals
+    description: |
+      Data Owner: Elijah Evans, Platform Team
+      Slack Channel ID: C053J8H89K2
+
+      DEV Owner: TBD
+
+      This model is for storing the most current version of deposit accruals from deel.public.
+
+    columns:
+      - name: deposit_accrual_id
+        description: |
+          {{ doc("deel_public_eor__deposit_accruals_deposit_accrual_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: eor_contract_id
+        description: |
+          {{ doc("deel_public_eor__deposit_accruals_eor_contract_id") }}
+
+      - name: status
+        description: |
+          {{ doc("deel_public_eor__deposit_accruals_status") }}
+
+      - name: reference
+        description: |
+          {{ doc("deel_public_eor__deposit_accruals_reference") }}
+
+      - name: type
+        description: |
+          {{ doc("deel_public_eor__deposit_accruals_type") }}
+
+      - name: total
+        description: |
+          {{ doc("deel_public_eor__deposit_accruals_total") }}
+
+      - name: total_months
+        description: |
+          {{ doc("deel_public_eor__deposit_accruals_total_months") }}
+
+      - name: months_left
+        description: |
+          {{ doc("deel_public_eor__deposit_accruals_months_left") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_public_eor__deposit_accruals_updated_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_public_eor__deposit_accruals_created_at") }}

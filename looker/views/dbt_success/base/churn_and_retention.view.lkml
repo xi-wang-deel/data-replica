@@ -196,11 +196,25 @@ view: churn_and_retention {
     sql: ${TABLE}."IS_ORG_HOFY" ;;
   }
 
+  dimension: is_org_equipment_provided {
+    group_label: "Organization Dimensions"
+    description: "Boolean that displays if the organization has any active provided equipment in the given month."
+    type: yesno
+    sql: ${TABLE}."IS_ORG_PROVIDED" ;;
+  }
+
   dimension: is_org_nda {
     group_label: "Organization Dimensions"
     description: "Boolean that displays if the organization has any active NDA in the given month."
     type: yesno
     sql: ${TABLE}."IS_ORG_NDA" ;;
+  }
+
+  dimension: is_org_dpa {
+    group_label: "Organization Dimensions"
+    description: "Boolean that displays if the organization has any active DPA contract in the given month."
+    type: yesno
+    sql: ${TABLE}."IS_ORG_DPA" ;;
   }
 
   dimension: is_org_shield {

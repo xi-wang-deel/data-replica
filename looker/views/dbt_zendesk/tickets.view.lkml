@@ -27,6 +27,12 @@ view: tickets{
     html: <a href="https://letsdeel.zendesk.com/agent/tickets/{{ value }}" target="_blank"><img src="http://www.google.com/s2/favicons?domain=www.zendesk.com" height=16 width=16> {{ value }}</a> ;;
   }
 
+    dimension: ticket_linked_organization_id {
+    type: number
+    sql: ${TABLE}.ticket_linked_organization_id ;;
+    description: "Organization ID tag inserted in ticket"
+  }
+
   dimension: dash_title {
     hidden: yes
     type: string
@@ -619,6 +625,62 @@ view: tickets{
     sql: ${TABLE}.custom_internal_help_reason ;;
   }
 
+    dimension: custom_how_easy_difficult_was_this_to_handle {
+    label: "How easy/difficult was this to handle?"
+    group_label: "CX DTS"
+    type: string
+    sql: ${TABLE}.custom_how_easy_difficult_was_this_to_handle ;;
+  }
+
+    dimension: custom_agent_feedback {
+    label: "Why was difficult to handle - Agent Feedback"
+      group_label: "CX DTS"
+    type: string
+    sql: ${TABLE}.custom_agent_feedback ;;
+  }
+
+    dimension: custom_is_there_a_relevant_open_deel_article {
+    label: "Is there a relevant OpenDeel article?"
+      group_label: "CX DTS"
+    type: string
+    sql: ${TABLE}.custom_is_there_a_relevant_open_deel_article ;;
+  }
+
+  dimension: custom_link_to_open_deel_article_used {
+    label: "Link to OpenDeel article used"
+    group_label: "CX DTS"
+    type: string
+    sql: ${TABLE}.custom_link_to_open_deel_article_used ;;
+  }
+
+  dimension: custom_was_screen_sharing_used {
+    label: "Was screen sharing used?"
+      group_label: "CX DTS"
+    type: string
+    sql: ${TABLE}.custom_was_screen_sharing_used ;;
+  }
+
+  dimension: agent_filling_ticket_name {
+    label: "DTS Agent"
+    group_label: "CX DTS"
+    type: string
+    sql: ${TABLE}.agent_filling_ticket_name ;;
+  }
+
+  dimension: agent_filling_ticket_team {
+    label: "DTS Team"
+    group_label: "CX DTS"
+    type: string
+    sql: ${TABLE}.agent_filling_ticket_team ;;
+  }
+
+  dimension: agent_filling_ticket_pod {
+    label: "DTS POD"
+    group_label: "CX DTS"
+    type: string
+    sql: ${TABLE}.agent_filling_ticket_pod ;;
+  }
+
   dimension: domain_product_team {
     type: string
     group_label: "CX dimensions"
@@ -948,14 +1010,36 @@ view: tickets{
     sql: ${TABLE}.second_group_ever ;;
   }
 
-    dimension: last_group_ever {
+  dimension: last_group_ever {
     type: string
     sql: ${TABLE}.last_group_ever ;;
+  }
+
+  dimension: escalated_ticket_last_group_ever {
+    type: string
+    sql: ${TABLE}.escalated_ticket_last_group_ever ;;
+  }
+
+  dimension: last_group_ever_incl_escalated_ticket {
+    type: string
+    sql: ${TABLE}.last_group_ever_incl_escalated_ticket ;;
   }
 
   dimension: form_name {
     type: string
     sql: ${TABLE}.form_name ;;
+  }
+
+  dimension: first_ever_form_name {
+    type: string
+    sql: ${TABLE}.first_ever_form_name ;;
+  }
+
+  dimension: is_binance_ticket {
+    type: yesno
+    sql: ${organization_id} = '5888207063953' or ${requester.email} ilike '%@binance.com' or ${first_ever_form_name} in ('Binance Client Support', 'Binance Employee Support') or ${tags} ilike 'binance_%' ;;
+    drill_fields: [ticket_detail*]
+    description: "Custom Filter to capture tickets coming from Binance Form, ticket has a binance tag or requester has a binance email"
   }
 
   dimension: request_type {
@@ -1091,6 +1175,12 @@ view: tickets{
   dimension: times_reopened {
     type: number
     sql: ${TABLE}.times_reopened ;;
+  }
+
+  dimension: times_l2_escalated {
+    type: number
+    sql: ${TABLE}.times_l2_escalated ;;
+    description: "Counts how many times a Ticket was escalated to Payroll or HRX."
   }
 
   measure: median_times_reopened {
@@ -1720,6 +1810,20 @@ view: tickets{
     description: "Tickets Escalated by CX through JIRA."
   }
 
+  dimension: is_cx_escalated_to_dlocal {
+    group_label: "CX dimensions"
+    type: yesno
+    sql: ${TABLE}."IS_CX_ESCALATED_TO_DLOCAL" >= 1 ;;
+    description: "Tickets Escalated by CX to dlocal."
+  }
+
+  dimension: is_cx_escalated_to_mobility {
+    group_label: "CX dimensions"
+    type: yesno
+    sql: ${TABLE}."IS_CX_ESCALATED_TO_MOBILITY" >= 1 ;;
+    description: "Tickets Escalated by CX to Mobility."
+  }
+
   dimension: is_norah_escalated_by_cx {
     group_label: "CX dimensions"
     type: yesno
@@ -1969,6 +2073,19 @@ view: tickets{
     sql: ${id};;
     drill_fields: [ticket_detail*]
     description: "Count tickets with tag 'l2_misescalated'"
+  }
+
+  measure: count_tickets_with_tag_frt_is_breached{
+    group_label: "CX measures"
+    label: "Count FRT Breached - SoP v2"
+    type: count_distinct
+    filters: {
+      field: has_tags_frt_is_breached
+      value: "Yes"
+    }
+    sql: ${id};;
+    drill_fields: [ticket_detail*]
+    description: "Count tickets with tag 'frt_is_breached'"
   }
 
   measure: count_cx_escalated_to_fincrime {
@@ -3527,12 +3644,25 @@ view: tickets{
     type: string
     sql:
     CASE
-    WHEN {% parameter timeframe_picker %} = 'Date' THEN ${created_date}
-    WHEN {% parameter timeframe_picker %} = 'Week' THEN ${created_week}
-    WHEN {% parameter timeframe_picker %} = 'Month' THEN ${created_month}
-    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN ${created_quarter}
+    WHEN {% parameter timeframe_picker %} = 'Date' THEN to_char(${created_date})
+    WHEN {% parameter timeframe_picker %} = 'Week' THEN to_char(${created_week})
+    WHEN {% parameter timeframe_picker %} = 'Month' THEN to_char(${created_month})
+    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN to_char(${created_quarter})
     END ;;
     description: "Dynamic timeframe allowing date agregation in filters - created_at."
+  }
+
+  dimension: dynamic_timeframe_ticket_solved {
+    group_label: "CX dimensions"
+    type: string
+    sql:
+    CASE
+    WHEN {% parameter timeframe_picker %} = 'Date' THEN to_char(${solved_date})
+    WHEN {% parameter timeframe_picker %} = 'Week' THEN to_char(${solved_week})
+    WHEN {% parameter timeframe_picker %} = 'Month' THEN to_char(${solved_month})
+    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN to_char(${solved_quarter})
+    END ;;
+    description: "Dynamic timeframe allowing date agregation in filters - solved_at."
   }
 
 
@@ -3541,10 +3671,10 @@ view: tickets{
     type: string
     sql:
     CASE
-    WHEN {% parameter timeframe_picker %} = 'Date' THEN ${created_date}
-    WHEN {% parameter timeframe_picker %} = 'Week' THEN ${created_week}
-    WHEN {% parameter timeframe_picker %} = 'Month' THEN ${created_month}
-    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN ${created_quarter}
+    WHEN {% parameter timeframe_picker %} = 'Date' THEN to_char(${created_date})
+    WHEN {% parameter timeframe_picker %} = 'Week' THEN to_char(${created_week})
+    WHEN {% parameter timeframe_picker %} = 'Month' THEN to_char(${created_month})
+    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN to_char(${created_quarter})
     END ;;
     description: "Dynamic timeframe allowing date agregation in filters - created_at."
   }
@@ -3554,10 +3684,10 @@ view: tickets{
     type: string
     sql:
     CASE
-    WHEN {% parameter timeframe_picker %} = 'Date' THEN ${updated_date}
-    WHEN {% parameter timeframe_picker %} = 'Week' THEN ${updated_week}
-    WHEN {% parameter timeframe_picker %} = 'Month' THEN ${updated_month}
-    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN ${updated_quarter}
+    WHEN {% parameter timeframe_picker %} = 'Date' THEN to_char(${updated_date})
+    WHEN {% parameter timeframe_picker %} = 'Week' THEN to_char(${updated_week})
+    WHEN {% parameter timeframe_picker %} = 'Month' THEN to_char(${updated_month})
+    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN to_char(${updated_quarter})
     END ;;
     description: "Dynamic timeframe allowing date agregation in filters - updated date."
   }
@@ -3567,10 +3697,10 @@ view: tickets{
     type: string
     sql:
     CASE
-    WHEN {% parameter timeframe_picker %} = 'Date' THEN ${ex_resolution_date}
-    WHEN {% parameter timeframe_picker %} = 'Week' THEN ${ex_resolution_week}
-    WHEN {% parameter timeframe_picker %} = 'Month' THEN ${ex_resolution_month}
-    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN ${ex_resolution_quarter}
+    WHEN {% parameter timeframe_picker %} = 'Date' THEN to_char(${ex_resolution_date})
+    WHEN {% parameter timeframe_picker %} = 'Week' THEN to_char(${ex_resolution_week})
+    WHEN {% parameter timeframe_picker %} = 'Month' THEN to_char(${ex_resolution_month})
+    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN to_char(${ex_resolution_quarter})
     END ;;
     description: "Dynamic timeframe allowing date agregation in filters - resolution date."
   }
@@ -3955,6 +4085,14 @@ view: tickets{
     type: yesno
     sql: ${TABLE}.tags_l2_confirmed = 1;;
     description: "Tickets with a tag of l2_confirmed."
+  }
+
+  dimension: has_tags_frt_is_breached{
+    group_label: "CX dimensions"
+    label: "Is FRT Breached - SoP v2"
+    type: yesno
+    sql: ${TABLE}.tags_frt_is_breached = 1;;
+    description: "Tickets with tag frt_is_breached."
   }
 
   dimension: ih_reason_coaching_opportunity{
@@ -4532,6 +4670,18 @@ view: tickets{
     #link: {label: "p90"  url: "{{ minutes_to_solve_p90._link }}&f[tickets.minutes_to_solve_p90]>p90&sorts=tickets.minutes_to_solve+desc"}
   }
 
+  measure: days_to_solve_p90 {
+    type: percentile
+    percentile: 90
+    label: "Days to Solve p90"
+    group_label: "Time to Solve"
+    value_format: "[>=1]d\"days\" h\"h\" m\"m\" s\"s\";h\"h\" m\"m\" s\"s\"; 0s"
+    sql: ${minutes_to_solve}/60/24;;
+    filters: [is_solved: "Yes"]
+    drill_fields: [response_detail3*]
+    #link: {label: "p90"  url: "{{ minutes_to_solve_p90._link }}&f[tickets.minutes_to_solve_p90]>p90&sorts=tickets.minutes_to_solve+desc"}
+  }
+
   measure: minutes_to_solve_p95 {
     type: percentile
     percentile: 95
@@ -4985,8 +5135,19 @@ view: tickets{
     type: percentile
     percentile: 90
     label: "p90"
+    #value_format: "[>=1]d\"days\" h\"h\" m\"m\" s\"s\";h\"h\" m\"m\" s\"s\""
     group_label: "Time to FTR [minutes]"
     sql: ${minutes_to_first_response};;
+    drill_fields: [ticket_detail*]
+  }
+
+  measure: days_to_first_response_p90 {
+    type: percentile
+    percentile: 90
+    label: "p90"
+    value_format: "[>=1]d\"days\" h\"h\" m\"m\" s\"s\";h\"h\" m\"m\" s\"s\"; 0s"
+    group_label: "Time to FTR [days]"
+    sql: ${minutes_to_first_response}/60/24;;
     drill_fields: [ticket_detail*]
   }
 
@@ -5199,6 +5360,86 @@ view: tickets{
     value_format: "0.00\%"
     sql: ${count_deel_csat_score_1_or_2}/ nullif(${count_deel_cs_csat_responses}, 0) * 100 ;;
     drill_fields: [score_detail*]
+  }
+
+  dimension: is_dts_difficult {
+    group_label: "CX DTS measures"
+    type: yesno
+    hidden: yes
+    sql: ${custom_how_easy_difficult_was_this_to_handle} in ('4 - difficult', '5 - very difficult');;
+    drill_fields: [dts_detail*]
+  }
+
+  measure: count_dts_score_4_or_5  {
+    group_label: "CX DTS measures"
+    label: "Count Difficult (4&5)"
+    type: count_distinct
+    filters: {
+      field: is_dts_difficult
+      value: "Yes"
+    }
+    sql: ${id};;
+    drill_fields: [dts_detail*]
+  }
+
+  measure: count_dts_responses {
+    type: count_distinct
+    group_label: "CX DTS measures"
+    sql: case
+            when ${custom_how_easy_difficult_was_this_to_handle} is not null then ${id}
+         end ;;
+    html: {{ rendered_value }} ({{ count_percent._rendered_value }});;
+    drill_fields: [dts_detail*]
+  }
+
+  measure: pct_dts_difficult {
+    group_label: "CX DTS measures"
+    label: "% DTS Difficult (4&5)"
+    value_format: "0.00\%"
+    type: number
+    sql: 1.00 * ${count_dts_score_4_or_5}/nullif(${count_dts_responses},0) * 100 ;;
+    drill_fields: [dts_detail*]
+  }
+
+  measure: count_screen_shared  {
+    group_label: "CX DTS measures"
+    label: "Count Screenshared"
+    type: count_distinct
+    filters: {
+      field: custom_was_screen_sharing_used
+      value: "Yes"
+    }
+    sql: ${id};;
+    drill_fields: [dts_detail*]
+  }
+
+  measure: count_screenshared_responses {
+    type: count_distinct
+    group_label: "CX DTS measures"
+    sql: case
+            when ${custom_was_screen_sharing_used} is not null then ${id}
+         end ;;
+    html: {{ rendered_value }} ({{ count_percent._rendered_value }});;
+    drill_fields: [dts_detail*]
+  }
+
+  measure: pct_screenshared {
+    group_label: "CX DTS measures"
+    label: "% Screenshared"
+    value_format: "0.00\%"
+    type: number
+    sql: 1.00 * ${count_screen_shared}/nullif(${count_screenshared_responses},0) * 100 ;;
+    drill_fields: [dts_detail*]
+  }
+
+  measure: count_is_there_relevant_opendeel_article_responses {
+    type: count_distinct
+    group_label: "CX DTS measures"
+    sql: case
+            when ${custom_is_there_a_relevant_open_deel_article} is not null then ${id}
+         end ;;
+    html: {{ rendered_value }} ({{ count_percent._rendered_value }});;
+    drill_fields: [dts_detail*]
   }
 
   dimension: is_chats_breach_higher_1m {
@@ -5950,6 +6191,10 @@ view: tickets{
     ]
   }
 
+    set: dts_detail {
+    fields: [ticket_link , created_date, status, via_channel, requester.name, agent_filling_ticket_name, custom_was_screen_sharing_used, custom_how_easy_difficult_was_this_to_handle, custom_is_there_a_relevant_open_deel_article, custom_link_to_open_deel_article_used, custom_agent_feedback]
+  }
+
   set: breached_at_detail {
     fields: [ticket_link , created_date, status, via_channel, requester.name, subject, assignee.name, groups.name, first_reply_time_breached_at_time, resolution_time_breached_at_time, requester_wait_time_breached_at_time ]
   }
@@ -5969,6 +6214,20 @@ view: tickets{
   set: sla_next_reply_detail {
     fields: [ticket_link , created_date, status, via_channel, requester.name, count_responses_next_reply_sla, count_responses_next_reply_sla_breached, pct_next_reply_sla_responses_breached ]
   }
+
+
+  set: tickets_view_pure_set {
+    fields: [created_date, created_month, priority, last_chat_load_root_cause, custom_root_cause_support, custom_root_cause_employee_experience, core_ops_program, ticket_escalated_from, escalated_side_ticket_id, is_resolution_sla_breached, is_requester_wait_time_sla_breached, is_first_reply_sla_breached,
+            is_resolution_or_frt_breached, is_next_reply_sla_breached, average_minutes_first_reply_time, average_minutes_next_reply_time, resolution_time_breached_at_raw, requester_wait_time_breached_at_raw, root_cause_team, domain, domain_product_team, custom_employee_country, standardised_custom_employee_country, days_since_updated,
+            group_id, last_updated_raw, organization_id, priority_raw, priority_rank, recipient, status, subject, submitter_name, ticket_form_id, ticket_link, type, updated_raw, via_channel, via_channel_category, first_group_ever, second_group_ever, last_group_ever, form_name, request_type,
+            last_agent_comment_created_at_raw, last_requestor_comment_created_at_raw, hours_since_last_agent_comment, last_employee_experience_comment_created_at_raw, last_payroll_comment_created_at_raw, last_customer_support_comment_created_at_raw, last_ex_or_payroll_comment_created_at_raw, number_of_comments, number_of_ex_comments, times_reopened, times_l2_escalated,
+             is_hold, is_pending, is_new, is_open, is_closed , is_deleted, deel_advance_decision, poa_decision, eor_quote_decision, is_deel_advance_approved, is_poa_approved, is_eor_quote_approved, is_isaac, is_layla, is_platform, pod_name, is_long_hold_exit, is_fastlane_approved, is_fastlane_declined, is_sent_to_fastlane, product_area, has_tag_client_churn_risk, has_tag_csm_to_call_client_or_request_to_call_client, has_tag_upset_client, has_tag_reviews_no_response_from_user, has_tag_dsat_no_involvement, has_tag_admin_reduced_trust, has_tag_dsat_remediation, has_tag_country_l2_escalated, has_poa_tag, has_advance_tag, has_eor_quote_tag, has_eor_amendment_tag, has_eor_quote_or_amendment_tag, has_tags_to_exclude_for_cx, first_escalated_raw, is_jira_active, custom_issue_type, manual_kyc_root_cause, country, escalator_name, escalator_team_lead, escalator_pod, what_is_your_request_or_inquiry_related_to_, why_did_the_user_reach_out, zd_profile_type, admin_tag, tags, agent_who_first_solved, first_ever_assignee_name, first_assignee_support_team_lead, first_assignee_pod_affiliation,
+             first_assignee_age, count_incorrectly_escalated, has_tags_user_non_responsive, has_tags_escalated_from_support, has_tags_deescalated_to_support, has_tags_l2_misescalated, has_tags_l2_confirmed, has_tags_frt_is_breached, incorrect_level_raise_reason, was_incorrectly_escalated, has_incorrect_level_raise_reason,
+             count, count_percent, count_and_percentage_hovering, count_distinct_tickets, is_escalated_by_cx
+
+            ]
+  }
+
 
   # Customize: Configure your ticket priority settings
   dimension: priority{

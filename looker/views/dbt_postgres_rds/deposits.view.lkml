@@ -467,7 +467,7 @@ view: deposits {
     group_label: "Expected standard EOR deposits"
     sql: ${standard_deposit_amount} ;;
     drill_fields: [detail*]
-    value_format_name: currency_value_format
+    value_format_name: million_thousand_value_format
   }
 
   measure: sum_accrual_deposit_amount_usd {
@@ -483,7 +483,7 @@ view: deposits {
     group_label: "Accrual and severance deposits"
     sql: ${accrual_deposit_amount} ;;
     drill_fields: [detail*]
-    value_format_name: currency_value_format
+    value_format_name: million_thousand_value_format
   }
 
   measure: sum_severance_deposit_amount_usd {
@@ -499,7 +499,7 @@ view: deposits {
     sql: ${severance_deposit_amount} ;;
     group_label: "Accrual and severance deposits"
     drill_fields: [detail*]
-    value_format_name: currency_value_format
+    value_format_name: million_thousand_value_format
   }
 
   measure: sum_shield_deposit_amount_usd {
@@ -515,7 +515,7 @@ view: deposits {
     group_label: "Shield deposits"
     sql: ${shield_deposit_amount} ;;
     drill_fields: [detail*]
-    value_format_name: currency_value_format
+    value_format_name: million_thousand_value_format
   }
 
   measure: sum_expected_standard_deposit_amount_usd {
@@ -531,7 +531,7 @@ view: deposits {
     group_label: "Expected standard EOR deposits"
     sql: ${expected_standard_deposit_amount} ;;
     drill_fields: [detail*]
-    value_format_name: currency_value_format
+    value_format_name: million_thousand_value_format
   }
 
   measure: sum_standard_deposit_refund_amount_usd {
@@ -547,7 +547,7 @@ view: deposits {
     group_label: "Standard EOR deposits"
     sql: ${standard_deposit_refund_amount} ;;
     drill_fields: [detail*]
-    value_format_name: negative_currency_value_format
+    value_format_name: negative_million_thousand_value_format
   }
 
   measure: sum_accrual_and_severance_deposit_refund_amount_usd {
@@ -563,7 +563,7 @@ view: deposits {
     group_label: "Accrual and severance deposits"
     sql: ${accrual_and_severance_deposit_refund_amount} ;;
     drill_fields: [detail*]
-    value_format_name: negative_currency_value_format
+    value_format_name: negative_million_thousand_value_format
   }
 
   measure: sum_shield_deposit_refund_amount_usd {
@@ -579,7 +579,7 @@ view: deposits {
     group_label: "Shield deposits"
     sql: ${shield_deposit_refund_amount} ;;
     drill_fields: [detail*]
-    value_format_name: negative_currency_value_format
+    value_format_name: negative_million_thousand_value_format
   }
 
   measure: sum_standard_deposit_net_position_amount_usd {

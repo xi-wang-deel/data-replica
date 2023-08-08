@@ -1,0 +1,102 @@
+view: dim_deel_employment_employments {
+  sql_table_name: "DBT_DEEL_EMPLOYMENT"."DIM_DEEL_EMPLOYMENT_EMPLOYMENTS" ;;
+
+  dimension: actual_contract_status {
+    type: string
+    sql: ${TABLE}."ACTUAL_CONTRACT_STATUS" ;;
+  }
+  dimension: client_team_id {
+    type: number
+    sql: ${TABLE}."CLIENT_TEAM_ID" ;;
+  }
+  dimension: contract_oid {
+    type: string
+    sql: ${TABLE}."CONTRACT_OID" ;;
+  }
+  dimension: contract_status {
+    type: string
+    sql: ${TABLE}."CONTRACT_STATUS" ;;
+  }
+  dimension: contract_type {
+    type: string
+    sql: ${TABLE}."CONTRACT_TYPE" ;;
+  }
+
+  #comment line for testing purpose -- looker support-2nd change
+
+  dimension_group: eor_expected_pay {
+    type: time
+    timeframes: [raw, time, date, week, month, quarter, year]
+    sql: CAST(${TABLE}."EOR_EXPECTED_PAY_DATE" AS TIMESTAMP_NTZ) ;;
+  }
+  dimension: employment_id {
+    type: string
+    sql: ${TABLE}."EMPLOYMENT_ID" ;;
+  }
+  dimension_group: first_cycle_generated_start {
+    type: time
+    timeframes: [raw, date, week, month, quarter, year]
+    convert_tz: no
+    datatype: date
+    sql: ${TABLE}."FIRST_CYCLE_GENERATED_START_DATE" ;;
+  }
+  dimension_group: last_payment_at {
+    type: time
+    timeframes: [raw, date, week, month, quarter, year]
+    convert_tz: no
+    datatype: date
+    sql: ${TABLE}."LAST_PAYMENT_AT" ;;
+  }
+  dimension: gp_contract_id {
+    type: number
+    sql: ${TABLE}."GP_CONTRACT_ID" ;;
+  }
+  dimension: is_migrated_from_previous_payroll_provider {
+    type: yesno
+    sql: ${TABLE}."IS_MIGRATED_FROM_PREVIOUS_PAYROLL_PROVIDER" ;;
+  }
+  dimension: is_payroll_entity_setting_active {
+    type: yesno
+    sql: ${TABLE}."IS_PAYROLL_ENTITY_SETTING_ACTIVE" ;;
+  }
+  dimension_group: last_cycle_generated_start {
+    type: time
+    timeframes: [raw, date, week, month, quarter, year]
+    convert_tz: no
+    datatype: date
+    sql: ${TABLE}."LAST_CYCLE_GENERATED_START_DATE" ;;
+  }
+  dimension_group: leaver_cycle_start {
+    type: time
+    timeframes: [raw, date, week, month, quarter, year]
+    convert_tz: no
+    datatype: date
+    sql: ${TABLE}."LEAVER_CYCLE_START_DATE" ;;
+  }
+  dimension: organization_id {
+    type: number
+    sql: ${TABLE}."ORGANIZATION_ID" ;;
+  }
+  dimension: payroll_legal_entity_id {
+    type: number
+    sql: ${TABLE}."PAYROLL_LEGAL_ENTITY_ID" ;;
+  }
+  dimension_group: starter_cycle_start {
+    type: time
+    timeframes: [raw, date, week, month, quarter, year]
+    convert_tz: no
+    datatype: date
+    sql: ${TABLE}."STARTER_CYCLE_START_DATE" ;;
+  }
+  measure: count {
+    type: count
+  }
+  measure: max_last_payment_at {
+    type: date
+    sql:  max(${last_payment_at_raw});;
+  }
+  measure: min_last_payment_at {
+    type: date
+    sql:  min(${last_payment_at_raw});;
+  }
+}

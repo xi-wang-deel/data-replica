@@ -1,0 +1,84 @@
+version: 2
+
+models:
+  - name: stg_deel_treasury__reconciliations
+    description: |
+      Data Owner: Aaron Hockey, Connectivity & Fintech Team
+      
+      Slack Channel ID: C05BE04PLTF  
+
+      DEV Owner: Felix Weizman, R&D - Engineering 
+
+      Description:
+
+    columns:
+      - name: reconciliation_id
+        description: |
+          {{ doc("deel_treasury__treasury__reconciliations__reconciliation_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: external_financial_account_id
+        description: |
+          {{ doc("deel_treasury__treasury__reconciliations__external_financial_account_id") }}
+
+      - name: receiver_id
+        description: |
+          {{ doc("deel_treasury__treasury__reconciliations__receiver_id") }}
+
+      - name: netsuite_journal_entry_id
+        description: |
+          {{ doc("deel_treasury__treasury__reconciliations__netsuite_journal_entry_id") }}
+
+      - name: deel_platform_id
+        description: |
+          {{ doc("deel_treasury__treasury__reconciliations__deel_platform_id") }}
+
+      - name: explanation
+        description: |
+          {{ doc("deel_treasury__treasury__reconciliations__explanation") }}
+
+      - name: type
+        description: |
+          {{ doc("deel_treasury__treasury__reconciliations__type") }}
+
+      - name: attachment_counter_party_amount
+        description: |
+          {{ doc("deel_treasury__treasury__reconciliations__attachment_counter_party_amount") }}
+
+      - name: attachment_counter_party_currency
+        description: |
+          {{ doc("deel_treasury__treasury__reconciliations__attachment_counter_party_currency") }}
+
+      - name: attachment_amount
+        description: |
+          {{ doc("deel_treasury__treasury__reconciliations__attachment_amount") }}
+
+      - name: attachment_fx_rate
+        description: |
+          {{ doc("deel_treasury__treasury__reconciliations__attachment_fx_rate") }}
+
+      - name: attachment_currency
+        description: |
+          {{ doc("deel_treasury__treasury__reconciliations__attachment_currency") }}
+
+      - name: deel_platform_type
+        description: |
+          {{ doc("deel_treasury__treasury__reconciliations__deel_platform_type") }}
+
+      - name: is_reconciled
+        description: |
+          {{ doc("deel_treasury__treasury__reconciliations__is_reconciled") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_treasury__treasury__reconciliations__created_at") }}
+
+      - name: deleted_at
+        description: |
+          {{ doc("deel_treasury__treasury__reconciliations__deleted_at") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("deel_treasury__treasury__reconciliations___fivetran_synced") }}

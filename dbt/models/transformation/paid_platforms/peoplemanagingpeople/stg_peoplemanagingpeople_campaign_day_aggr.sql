@@ -123,7 +123,7 @@ select
                 then 'ww_acq_prosp_pmp_paidlist_contractormgmt-crozdesk-_ghic_all'
         end as campaign_name,
     null as campaign_id,
-    'paid-listicles' as channel_group,
+    'paid-listicle' as channel_group,
     'peoplemanagingpeople' as channel,
     sum(clicks) as clicks,
     sum(impressions) as impressions,

@@ -9,12 +9,13 @@ with conversion as (
         conversion_date,
         from_currency,
         to_currency,
-        fx_rate
+        fx_rate as fx_rate_from_forex
     from {{ ref('int_forex') }}
 ),
 
 wework_fees as (
     select
+        coalesce(hr.hourly_report_id, sr.servicereports_id) as report_id,
         tr.transaction_id,
         inv.invoice_id,
         inv.invoice_oid,
@@ -48,27 +49,26 @@ wework_fees as (
             join {{ date_snapshot('hourly_report_snapshot', 'hourly_report_id') }} hr
                 on sr.servicereports_id = hr.service_report_id
                 and hr.type = 'wework_access'
-                and hr.status = 'paid'
+                and hr.status in ('pending', 'preprocessing', 'processing', 'paid', 'open')
 
             join {{ date_snapshot('invoices_snapshot', 'invoice_id') }} inv
                 on hr.invoice_id = inv.invoice_id
-                and (inv.status = 'paid'
-                or (inv.status = 'processing'
-                    and inv.paid_at is not null)
-                    or (inv.processed_at is not null))
+                and inv.status in ('pending', 'preprocessing', 'processing', 'paid', 'open', 'credited')
 
-            join {{ date_snapshot('transactions_snapshot', 'transaction_id') }} tr
+            left join {{ date_snapshot('transactions_snapshot', 'transaction_id') }} tr
                 on tr.invoice_id = inv.invoice_id
-                and tr.transaction_type = 'pay_out'
+                and (tr.transaction_type = 'pay_out'
+                        or tr.transaction_type is null)
 
             join {{ date_snapshot('teams_snapshot', 'team_id') }} te
                 on coalesce(tr.team_id, inv.team_id) = te.team_id
                 and te.organization_id != 34305
-    group by
-        1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20
+
+    {{ dbt_utils.group_by(21) }}
 )
 
 select
+    wf.report_id,
     wf.transaction_id,
     wf.invoice_id,
     wf.invoice_oid,
@@ -90,8 +90,9 @@ select
     wf.fx_risks,
     wf.fx_risk,
     wf._fx_rate,
-    iff(wf.currency not like 'USD%' and wf.rate = 1, c.fx_rate, wf._fx_rate) as fx_rate,
-    wf.rev_amount / iff(wf.currency not like 'USD%' and wf.rate = 1, c.fx_rate, wf._fx_rate) as amount_usd
+    c.fx_rate_from_forex,
+    iff(wf.currency not like 'USD%' and wf.rate = 1, c.fx_rate_from_forex, wf._fx_rate) as fx_rate,
+    wf.rev_amount / iff(wf.currency not like 'USD%' and wf.rate = 1, c.fx_rate_from_forex, wf._fx_rate) as amount_usd
 from
     wework_fees wf
     left join conversion c

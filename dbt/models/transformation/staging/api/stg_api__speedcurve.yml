@@ -4,8 +4,10 @@ models:
 
   - name: stg_api__speedcurve
     description: |
-      Data Owner: Petter Premberg
-
+      Data Owner: Petter Premberg, Revenue & Growth
+      
+      Slack Channel ID: C05B2CB4THD
+      
       Site speed index metrics
 
     columns:

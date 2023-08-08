@@ -1,13 +1,15 @@
 version: 2
 
-snapshots:
+models:
   - name: stg_deel_invoicing__line_item
     description: |
-      Data Owner: Niccolo Massei, Sorted Team
-
+      Data Owner: Isin Pesch, Contractor Data Team
+      
+      Slack Channel ID: C05BA8N8F70
+      
       DEV Owner: Victor Lombardi, Sorted Team
 
-      This staging table is for performing minor changes to the deel_invoicing__line_item_snapshot.
+      This staging table is for surfacing the data from the deel_invoicing.line_item source.
 
     columns:
       - name: line_item_id

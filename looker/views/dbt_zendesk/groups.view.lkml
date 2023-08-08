@@ -41,6 +41,12 @@ view: groups {
     description: "The name of the group"
   }
 
+  dimension: group_category {
+    type: string
+    sql: ${TABLE}.group_category ;;
+    description: "The Custom Category assigned to the group"
+  }
+
   dimension_group: updated {
     type: time
     timeframes: [

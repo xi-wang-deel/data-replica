@@ -10,12 +10,13 @@ with conversion as (
         conversion_date,
         from_currency,
         to_currency,
-        fx_rate
+        fx_rate as fx_rate_from_forex
     from {{ ref('int_forex') }}
 ),
 
 hofy_fees as (
     select
+        coalesce(hr.hourly_report_id, sr.servicereports_id) as report_id,
         tr.transaction_id,
         inv.invoice_id,
         inv.invoice_oid,
@@ -32,11 +33,11 @@ hofy_fees as (
         inv.issued_at,
         inv.status,
         c.currency,
-        sum(abs(hr.total)) as rev_amount,
         coalesce(inv.currency_rates['rates'][c.currency],1)::numeric(38,8) as rate,
         inv.currency_rates['risks'][c.currency]::numeric(38,8) as fx_risks,
         inv.currency_rates['risk']::numeric(38,8) as fx_risk,
-        rate * (1 + coalesce(fx_risks, fx_risk, 0)) as _fx_rate
+        rate * (1 + coalesce(fx_risks, fx_risk, 0)) as _fx_rate,
+        sum(abs(hr.total)) as rev_amount
     from
            {{ ref('stg_deel_public__hofy_equipment') }} he
 
@@ -48,28 +49,27 @@ hofy_fees as (
 
             join {{ date_snapshot('hourly_report_snapshot', 'hourly_report_id') }} hr
                 on sr.servicereports_id = hr.service_report_id
-                and hr.type = 'hofy_equipment'
-                and hr.status = 'paid'
+                    and hr.type = 'hofy_equipment'
+                    and hr.status in ('pending', 'preprocessing', 'processing', 'paid', 'open')
 
             join {{ date_snapshot('invoices_snapshot', 'invoice_id') }} inv
                 on hr.invoice_id = inv.invoice_id
-                and (inv.status = 'paid'
-                or (inv.status = 'processing'
-                    and inv.paid_at is not null)
-                or (inv.processed_at is not null))
+                    and inv.status in ('pending', 'preprocessing', 'processing', 'paid', 'open', 'credited')
 
-            join {{ date_snapshot('transactions_snapshot', 'transaction_id') }} tr
+            left join {{ date_snapshot('transactions_snapshot', 'transaction_id') }} tr --adding left join to bring the invoices not paid without transactions
                 on tr.invoice_id = inv.invoice_id
-                and tr.transaction_type = 'pay_out'
+                    and (tr.transaction_type = 'pay_out'
+                        or tr.transaction_type is null)
 
             join {{ date_snapshot('teams_snapshot', 'team_id') }} te
                 on inv.team_id = te.team_id
-                and te.organization_id != 34305
-    group by
-        1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 18, 19, 20, 21
+                    and te.organization_id != 34305
+
+    {{ dbt_utils.group_by(21) }}
 )
 
 select
+    hf.report_id,
     hf.transaction_id,
     hf.invoice_id,
     hf.invoice_oid,
@@ -91,8 +91,9 @@ select
     hf.fx_risks,
     hf.fx_risk,
     hf._fx_rate,
-    iff(hf.currency not like 'USD%' and hf.rate = 1, c.fx_rate, hf._fx_rate) as fx_rate,
-    hf.rev_amount / iff(hf.currency not like 'USD%' and hf.rate = 1, c.fx_rate, hf._fx_rate) as amount_usd
+    c.fx_rate_from_forex,
+    iff(hf.currency not like 'USD%' and hf.rate = 1, c.fx_rate_from_forex, hf._fx_rate) as fx_rate,
+    hf.rev_amount / iff(hf.currency not like 'USD%' and hf.rate = 1, c.fx_rate_from_forex, hf._fx_rate) as amount_usd
 from 
     hofy_fees hf
     left join conversion c

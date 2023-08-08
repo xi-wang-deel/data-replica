@@ -286,6 +286,12 @@ view: dim_organization {
     sql: ${TABLE}."COMPANY_SEGMENT" ;;
   }
 
+  dimension: account_csm_segment {
+    type: string
+    description: "This is a field for CS team to tier/segment accounts based on ARR and company size."
+    sql: ${TABLE}."ACCOUNT_CSM_SEGMENT" ;;
+  }
+
   dimension: industry {
     type: string
     sql: ${TABLE}."INDUSTRY" ;;
@@ -442,6 +448,24 @@ view: dim_organization {
   dimension: partner_ref_code {
     type: string
     sql: ${TABLE}."PARTNER_REF_CODE" ;;
+  }
+
+  dimension: is_tier_four_release {
+    type: yesno
+    sql: ${TABLE}."IS_TFOUR_RELEASE" ;;
+  }
+
+  dimension: is_churn {
+    label: "Is Organization Churned"
+    description: "Returns TRUE when the the last_saas_revenue_date for an organization is more than 2 month ago"
+    type:  yesno
+    sql: ${TABLE}."IS_CHURN" ;;
+  }
+
+  dimension: is_organization_churned_vitally {
+    description: "Returns TRUE when an organization has a churned_at value set in Vitally"
+    type: yesno
+    sql: ${TABLE}."IS_ORGANIZATION_CHURNED_VITALLY" ;;
   }
 
   dimension: is_ea_review_allowed {
@@ -703,6 +727,30 @@ view: dim_organization {
   dimension: total_eor_contracts_ever {
     type: number
     sql: ${TABLE}."TOTAL_EOR_CONTRACTS_EVER" ;;
+  }
+
+  dimension: saas_revenue_latest_6months {
+    type: number
+    sql: ${TABLE}."SAAS_REVENUE_LATEST_6MONTHS";;
+    description: "saas revenue in past 6months"
+  }
+
+  dimension: is_smb_saas_revenue_latest_6months_less_than_50 {
+    type: yesno
+    sql: ${saas_revenue_latest_6months} <50 and ${company_segment} = 'SMB';;
+    description: "SMB organisations that generate less than $50 total saas revenue in past 6months"
+  }
+
+  dimension: is_smb_saas_revenue_latest_6months_less_than_100 {
+    type: yesno
+    sql: ${saas_revenue_latest_6months} <100 and ${company_segment} = 'SMB';;
+    description: "SMB organisations that generate less than $150 total saas revenue in past 6months"
+  }
+
+  dimension: is_smb_saas_revenue_latest_6months_less_than_150 {
+    type: yesno
+    sql: ${saas_revenue_latest_6months} <150 and ${company_segment} = 'SMB';;
+    description: "SMB organisations that generate less than $150 total saas revenue in past 6months"
   }
 
   measure: sum_total_contracts_ever {

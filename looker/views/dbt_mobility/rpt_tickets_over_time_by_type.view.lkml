@@ -1,0 +1,95 @@
+view: mobility_tickets_over_time_by_type {
+  sql_table_name: "DBT_MOBILITY"."RPT_TICKETS_OVER_TIME_BY_TYPE"
+    ;;
+
+  dimension: id {
+    type: string
+    sql: ${TABLE}."ID" ;;
+  }
+
+  dimension_group: created {
+    type: time
+    timeframes: [
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    datatype: date
+    sql: ${TABLE}."CREATED_DATE" ;;
+  }
+
+  dimension_group: closed {
+    type: time
+    timeframes: [
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    convert_tz: no
+    datatype: date
+    sql: ${TABLE}."CLOSE_DATE" ;;
+  }
+
+  dimension: unique_key {
+    type: string
+    primary_key: yes
+    hidden: yes
+    sql: ${TABLE}."UNIQUE_KEY" ;;
+  }
+
+  dimension: type {
+    type: string
+    sql: ${TABLE}."TYPE" ;;
+  }
+
+  dimension: process {
+    type: string
+    sql: ${TABLE}."PROCESS" ;;
+  }
+
+  dimension: status {
+    type: string
+    sql: ${TABLE}."STATUS" ;;
+  }
+
+  dimension: project_key {
+    type: string
+    sql: ${TABLE}."PROJECT_KEY" ;;
+  }
+
+  dimension: ticket_url {
+    type: string
+    sql: ${TABLE}."TICKET_URL" ;;
+  }
+
+  dimension: reporter_name {
+    type: string
+    sql: ${TABLE}."REPORTER_NAME" ;;
+  }
+
+  measure: count {
+    type: count
+    drill_fields: [drills*]
+  }
+
+  measure: count_jira {
+    type: count
+    filters: [type: "jira"]
+    drill_fields: [drills*]
+  }
+
+  measure: count_platform {
+    type: count
+    filters: [type: "platform"]
+    drill_fields: [drills*]
+  }
+
+set: drills {
+  fields: [id, type, process, status, project_key, reporter_name, ticket_url, created_date, closed_date ]
+}
+
+}

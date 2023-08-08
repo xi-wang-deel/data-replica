@@ -20,37 +20,38 @@ final as (
         -- IDs
         note_id,
         accountid as account_id,
-        category_id,
-        author_id as assignee_id,
-        'https://deel.vitally.io/work/team/notes/' || note_id as vitally_link,
+        category_id as note_category_id,
+        author_id as note_assignee_id,
+        'https://deel.vitally.io/work/team/notes/' || note_id as note_vitally_link,
 
         -- Strings
-        trim(regexp_replace(subject, '[^[:ascii:]]')) as title, -- remove emojis
-        note as description,
-        trim(traits_casted['vitally.custom.stage']::varchar) as stage,
-        array_to_string(traits['vitally.custom.falseHandoffReason']::array, ', ') as false_handoff_reason,
+        trim(regexp_replace(subject, '[^[:ascii:]]')) as note_subject, -- remove emojis
+        note as note_description,
+        trim(traits_casted['vitally.custom.stage']::varchar) as note_stage,
+        array_to_string(traits['vitally.custom.falseHandoffReason']::array, ', ') as note_false_handoff_reason,
 
         -- Numerics
-        traits_casted['vitally.custom.ofEoRsMovingToEntity']::numeric as number_of_eors,
+        traits_casted['vitally.custom.ofEoRsMovingToEntity']::numeric as note_number_of_eors,
 
         -- Booleans
-        traits_casted['vitally.custom.declinedQbrMeeting']::boolean as is_qbr_declined,
+        traits_casted['vitally.custom.declinedQbrMeeting']::boolean as is_note_qbr_declined,
 
         -- Dates
-        traits_casted['vitally.custom.offBoardingDate']::date as offboarding_date,
-        note_date as due_date,
-        iff(note_date <= current_date, note_date, null) as completed_date,
+        traits_casted['vitally.custom.offBoardingDate']::date as note_offboarding_date,
+        note_date as note_due_date,
+        iff(note_date <= current_date, note_date, null) as note_completed_date,
 
         -- Timestamps
-        created_at,
-        updated_at,
-        archived_at,
+        created_at as note_created_at,
+        updated_at as note_updated_at,
+        archived_at as note_archived_at,
         dbt_updated_at,
 
         -- JSON
-        traits_casted as traits,
-        trim(trim(replace(trim(regexp_replace(tags, '[^[:ascii:]]')), '","', ', '), '"[]')) as tags -- remove emojis and quotations to create a list of strings by comma
+        trim(trim(replace(trim(regexp_replace(tags, '[^[:ascii:]]')), '","', ', '), '"[]')) as note_tags, -- remove emojis and quotations to create a list of strings by comma
+        traits_casted as traits
     from notes_casted
+    where archived_at is null
 )
 
 select *

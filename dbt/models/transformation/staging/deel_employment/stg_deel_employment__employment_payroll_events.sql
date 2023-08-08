@@ -1,3 +1,5 @@
+-- stg_deel_employment__employment_payroll_events.sql
+
 {{
   config(
     materialized = 'view',
@@ -6,29 +8,34 @@
   )
 }}
 
-select
-    -- IDs
-    id as employment_payroll_event_id,
-    employment_id,
-    payroll_event_id,
+with final as (
+    select
+        -- IDs
+        id as employment_payroll_event_id,
+        employment_id,
+        payroll_event_id,
 
-    -- Strings
-    created_by,
-    lower(employee_status) as employee_status,
+        -- Strings
+        created_by,
+        lower(employee_status) as employee_status,
 
-    -- Numerics
+        -- Numerics
 
-    -- Booleans
+        -- Booleans
 
-    -- Dates
+        -- Dates
 
-    -- Timestamps
-    created_at,
-    updated_at,
-    dbt_valid_from,
-    dbt_valid_to,
-    _fivetran_synced
+        -- Timestamps
+        created_at,
+        updated_at,
+        _fivetran_synced
 
-    -- Semi-structured data
+        -- Semi-structured data
 
-from {{ active_snapshot('deel_employment__employment_payroll_events_snapshot') }}
+    from {{ source('deel_employment', 'employment_payroll_events') }}
+    where _fivetran_deleted = false
+
+)
+
+select *
+from final

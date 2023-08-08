@@ -4,7 +4,9 @@ models:
 
     - name: stg_paid_platforms__tiktok
       description:  |
-        Data Owner: Petter Premberg
+        Data Owner: Petter Premberg, Revenue & Growth
+        
+        Slack Channel ID: C05B2CB4THD
         
         Ad platform data from TikTok. Source: Funnel.io
 

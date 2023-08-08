@@ -36,12 +36,7 @@ view: dim_treasury_external_financial_account {
     sql: ${TABLE}."IBAN" ;;
   }
 
-  dimension: metadata {
-    type: string
-    sql: ${TABLE}."METADATA" ;;
-  }
-
-  dimension: name {
+ dimension: name {
     type: string
     sql: ${TABLE}."NAME" ;;
   }
