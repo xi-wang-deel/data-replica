@@ -1,0 +1,18 @@
+version: 2
+
+models:
+  - name: stg_deel_employment__employment_terms
+    description: |
+      Data Owner: Joao Ducatti, Payroll Analytics
+      Slack Channel ID: C05BGTUMZ9Q
+
+      DEV Owner: N/A
+
+      This staging file is for preparing the employment_terms data for downstream data modeling.
+
+    columns:
+      - name: employment_terms_id
+        description: 'Unique key for each row'
+        tests:
+          - unique
+          - not_null
