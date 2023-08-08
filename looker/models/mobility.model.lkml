@@ -11,9 +11,7 @@ include: "../views/dbt_sales_legalpad/*.view.lkml"
 include: "../views/dbt_emails/*.view.lkml"
 include: "../views/dbt_eor/*.view.lkml"
 include: "../views/dbt_sales/*.view.lkml"
-include: "../views/dbt_jira/*.view.lkml"
-include: "../views/dbt_jira/base/*.view.lkml"
-include: "../views/dbt_jira/refined/*.view.lkml"
+include: "../views/dbt_jira/*/*.view.lkml"
 
 ################
 #---EXPLORES---#
