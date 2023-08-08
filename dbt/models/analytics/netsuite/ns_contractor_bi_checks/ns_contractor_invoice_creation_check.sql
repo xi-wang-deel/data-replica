@@ -1,8 +1,10 @@
+-- ns_contractor_invoice_creation_check.sql
+
 {{ config(
-    materialized = "table",
+    materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = "netsuite",
-    tags = ["netsuite", "hourly"]
+    schema = 'netsuite',
+    tags = ['netsuite', 'hourly']
 ) }}
 
 --  Contractor Invoice Creation to Client (row 4 - event 1)
@@ -46,11 +48,11 @@ from
     {{ ref('ns_transactions') }} as ci
     left join {{ ref('fact_invoices') }} as fi
         on fi.invoice_id = ci.entity_id
-    left join {{ active_snapshot('teams_snapshot') }} as ts
+    left join {{ ref('stg_deel_public__teams') }} as ts
         on fi.team_id = ts.team_id
-    left join {{ active_snapshot('legal_entities_snapshot') }} as le
+    left join {{ ref('stg_deel_public__legal_entities') }} as le
         on ci.deel_platform_legal_entity_id = le.legal_entity_id
-    left join {{ active_snapshot('organizations_snapshot') }} as os
+    left join {{ ref('stg_deel_public__organizations') }} as os
         on le.organization_id = os.organization_id
         and os.organization_id = ts.organization_id
 where

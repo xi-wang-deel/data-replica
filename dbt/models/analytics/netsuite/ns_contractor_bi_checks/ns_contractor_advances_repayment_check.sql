@@ -1,8 +1,10 @@
+-- ns_contractor_advances_repayment_check.sql
+
 {{ config(
-    materialized = "table",
+    materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = "netsuite",
-    tags = ["netsuite", "hourly"]
+    schema = 'netsuite',
+    tags = ['netsuite', 'hourly']
 ) }}
 
 -- test for Contractor Advances RE Payment Request - Client Pays Deel  ( Row 300 Event 3)
@@ -47,7 +49,7 @@ select
     iff(ci.deel_platform_legal_entity_id = fa.contractor_id, true, false) as contractor_id_check
 from
     {{ ref('ns_transactions') }} as ci
-    left join {{ active_snapshot('repayments_snapshot') }} as rs
+    left join {{ ref('stg_deel_public__repayments') }} as rs
         on rs.repayment_id = ci.entity_id
         and ci.je_event_type = 'CONTRACTOR_ADVANCE_REPAYMENT'
     left join {{ ref('fact_advances') }} as fa
@@ -56,4 +58,3 @@ where
     ci.journal_type_id = 23
     and ci.account_number in ('132001', '200104', '400006')
     and ci.deleted_at is null
-    

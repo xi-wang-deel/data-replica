@@ -1,8 +1,10 @@
+-- ns_contractor_payment_check.sql
+
 {{ config(
-    materialized = "table",
+    materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = "netsuite",
-    tags = ["netsuite", "hourly"]
+    schema = 'netsuite',
+    tags = ['netsuite', 'hourly']
 ) }}
 
 -- Event 3 Payment to Contractor Services (row 103 - Event 3) & Early Withdrawal Payment to contractor ( row 329 - Event 2)
@@ -38,7 +40,7 @@ select
     case
         when ci.account_number = '131006' then iff(((fi.amount + coalesce(fi.adjustment,0) = abs(ci.transaction_amount_foreign)) or fi.payment_amount = abs(ci.transaction_amount_foreign)), true, false)
         when ci.account_number = '132001' then iff((fi.amount + coalesce(fi.adjustment,0) + coalesce(fi.early_payout_fee,0) = abs(ci.transaction_amount_foreign)), true, false)
-        when ci.account_number = '400007' then iff( -fi.early_payout_fee = abs(ci.transaction_amount_foreign), true, false)
+        when ci.account_number = '400007' then iff(-fi.early_payout_fee = abs(ci.transaction_amount_foreign), true, false)
     end as amount_check,
     iff((ci.transaction_date::date = fi.paid_at::date or ci.transaction_date::date = fi.paid_at::date + 1), true, false) as date_check,
     iff(ci.currency_name = fi.currency, true, false) as currency_check,
@@ -54,7 +56,7 @@ from
     left join {{ ref('fact_invoices') }} as fi
         on fi.invoice_id = ci.entity_id
         and ci.je_event_type = 'INVOICE_PAID_TO_CONTRACTOR'
-    left join {{ active_snapshot('legal_entities_snapshot') }} as le
+    left join {{ ref('stg_deel_public__legal_entities') }} as le
         on ci.deel_platform_legal_entity_id = le.legal_entity_id
         and fi.organization_id = le.organization_id
 where 
@@ -62,5 +64,3 @@ where
     and ci.account_number in ('131006', '400007', '132001')
     and ci.deleted_at is null
     --and ci.je_event_type is not null
-
-    
