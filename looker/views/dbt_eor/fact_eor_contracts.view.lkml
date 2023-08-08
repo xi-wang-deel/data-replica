@@ -1494,10 +1494,20 @@ view: fact_eor_contracts {
 
 # EOR EX DASHBOARD: TIME FROM QUOTE REQUESTED TO EA SIGNED BY BOTH PARTIES [HOURS]
 
+  measure: time_quote_requested_to_ea_sign_by_both_parties_median_days {
+    type: median
+    label: "p50 (median) days"
+    group_label: "Time from quote requested to EA signed by both parties"
+    sql: case when datediff(millisecond, coalesce(${quote_requested_time},${contract.created_at_time}), ${employee_contract.client_signed_time}) > 0 then
+                   datediff(day, coalesce(${quote_requested_time},${contract.created_at_time}), ${employee_contract.client_signed_time})
+              end;;
+    drill_fields: [detail*]
+  }
+
   measure: time_quote_requested_to_ea_sign_by_both_parties_median {
     type: median
-    label: "p50 (median)"
-    group_label: "Time from quote requested to EA signed by both parties [hours]"
+    label: "p50 (median) hours"
+    group_label: "Time from quote requested to EA signed by both parties"
     sql: case when datediff(millisecond, coalesce(${quote_requested_time},${contract.created_at_time}), ${employee_contract.client_signed_time}) > 0 then
                    datediff(hour, coalesce(${quote_requested_time},${contract.created_at_time}), ${employee_contract.client_signed_time})
               end;;
