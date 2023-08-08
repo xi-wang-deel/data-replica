@@ -29,6 +29,7 @@ onboarding_completed_at as (
 gp_contracts as (
     select
         fc.contract_oid,
+        fc.contractor_profile_id,
         fc.status,
         fc.organization_id,
         fc.name,
@@ -51,6 +52,7 @@ final as (
         gp_employments.gp_contract_id,
         gp_employments.client_team_id,
         gp_contracts.organization_id,
+        gp_contracts.contractor_profile_id,
 
         -- Strings
         gp_contracts.status as contract_status,

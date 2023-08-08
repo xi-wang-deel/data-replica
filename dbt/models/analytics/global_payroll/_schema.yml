@@ -61,6 +61,10 @@ models:
         description: |
           {{ doc("deel_employment_employments__gp_contract_id") }}
 
+      - name: contractor_profile_id
+        description:
+          Employee`s profile ID
+
       - name: contract_status
         description:
           Original status in the global_payroll contract
