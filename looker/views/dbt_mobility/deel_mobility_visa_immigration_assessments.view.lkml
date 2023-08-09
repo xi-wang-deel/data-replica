@@ -186,6 +186,12 @@ view: deel_mobility_visa_immigration_assessments {
     sql: ${TABLE}."HOURS_IN_DONE" ;;
   }
 
+  dimension: hours_in_reopened {
+    type: number
+    value_format: "0.##"
+    sql: ${TABLE}."HOURS_IN_REOPENED" ;;
+  }
+
   dimension: hours_to_process_via {
     type: number
     value_format: "0.##"
@@ -282,6 +288,13 @@ view: deel_mobility_visa_immigration_assessments {
     type: average
     value_format: "0.##"
     sql: ${hours_in_ineligible} ;;
+    drill_fields: [via_drill*]
+  }
+
+  measure: avg_hours_in_reopened {
+    type: average
+    value_format: "0.##"
+    sql: ${hours_in_reopened} ;;
     drill_fields: [via_drill*]
   }
 

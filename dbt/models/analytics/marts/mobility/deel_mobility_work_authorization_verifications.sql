@@ -40,16 +40,17 @@ pivot_wav_stage_duration as (
         ifnull(max(in_progress), 0) as hours_in_in_progress,
         ifnull(max(rejected), 0) as hours_in_rejected,
         ifnull(max(approved), 0) as hours_in_approved,
+        ifnull(max(reopened), 0) as hours_in_reopened,
         hours_in_waiting_assignment + hours_in_backlog + hours_in_waiting_legal + hours_in_waiting_employee_info +
             hours_in_waiting_employee_document + hours_in_waiting_partner + hours_in_in_progress + hours_in_rejected
-            + hours_in_approved
+            + hours_in_approved + hours_in_reopened
         as total_hours_to_process_wav
     from int_wav_sd
         pivot(sum(hours_to_process) for
             status in ('WAITING_ASSIGNMENT', 'BACKLOG', 'WAITING_LEGAL', 'WAITING_EMPLOYEE_INFO', 'WAITING_EMPLOYEE_DOCUMENT', 'WAITING_PARTNER',
-            'EMPLOYEE_UPDATE', 'IN_PROGRESS', 'REJECTED', 'APPROVED')
+            'EMPLOYEE_UPDATE', 'IN_PROGRESS', 'REJECTED', 'APPROVED', 'REOPENED')
             ) as cols (id, waiting_assignment, backlog, waiting_legal, waiting_employee_info, waiting_employee_document,
-            waiting_partner, in_progress, rejected, approved
+            waiting_partner, in_progress, rejected, approved, reopened
             )
     group by 1
 ),
@@ -77,6 +78,7 @@ final as (
         wsd.hours_in_in_progress,
         wsd.hours_in_rejected,
         wsd.hours_in_approved,
+        wsd.hours_in_reopened,
         wsd.total_hours_to_process_wav,
         wdd.wav_decision_date,
         wav.created_at,

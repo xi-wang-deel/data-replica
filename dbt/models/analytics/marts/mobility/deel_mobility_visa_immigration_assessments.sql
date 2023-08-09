@@ -38,16 +38,17 @@ pivot_via_stage_duration as (
         ifnull(max(in_progress), 0) as hours_in_in_progress,
         ifnull(max(ineligible), 0) as hours_in_ineligible,
         ifnull(max(done), 0) as hours_in_done,
+        ifnull(max(reopened), 0) as hours_in_reopened,
         hours_in_waiting_assignment + hours_in_backlog + hours_in_waiting_fee_payment +
             hours_in_waiting_fee_approval + hours_in_waiting_information + hours_in_employee_update + hours_in_in_progress +
-            hours_in_ineligible + hours_in_done
+            hours_in_ineligible + hours_in_done + hours_in_reopened
         as total_hours_to_process_via
     from int_via_sd
         pivot(sum(hours_to_process) for
             status in ('WAITING_ASSIGNMENT', 'BACKLOG', 'WAITING_FEE_PAYMENT', 'WAITING_FEE_APPROVAL', 'WAITING_INFORMATION',
-            'EMPLOYEE_UPDATE', 'IN_PROGRESS', 'INELIGIBLE', 'DONE', 'CANCELLED')
+            'EMPLOYEE_UPDATE', 'IN_PROGRESS', 'INELIGIBLE', 'DONE', 'CANCELLED', 'REOPENED')
             ) as cols (id, waiting_assignment, backlog, waiting_fee_payment, waiting_fee_approval,
-                waiting_information, employee_update, in_progress, ineligible, done
+                waiting_information, employee_update, in_progress, ineligible, done, reopened
             )
     group by 1
 ),
@@ -78,6 +79,7 @@ final as (
         vsd.hours_in_in_progress,
         vsd.hours_in_ineligible,
         vsd.hours_in_done,
+        vsd.hours_in_reopened,
         vsd.total_hours_to_process_via,
         vdd.via_decision_date,
         via.created_at,
