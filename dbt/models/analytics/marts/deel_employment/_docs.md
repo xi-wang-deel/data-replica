@@ -12,6 +12,10 @@ Actual contract status depending on payroll events of the employment
 
 {% enddocs %}
 
+{% docs deel_employment__dim_deel_employment_employments__eor_pay_day %}
+Date (number, day of month) the EOR is paid 
+{% enddocs %}
+
 {% docs deel_employment__dim_deel_employment_employments__starter_cycle_start_date %}
 Start date of employee's payroll cycle with starter label
 {% enddocs %}

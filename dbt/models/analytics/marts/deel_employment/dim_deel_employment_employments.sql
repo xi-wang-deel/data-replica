@@ -18,6 +18,14 @@ contracts as (
     where contract_type in ('global_payroll', 'eor')
 ),
 
+base_eor_contracts as (
+    select
+        contract_id,
+        pay_day as eor_pay_day
+    from
+        {{ ref('base_eor_contracts') }}
+),
+
 final as (
     select
         -- IDs
@@ -34,6 +42,9 @@ final as (
            to be replaced by original contract status in contracts table after product fixes the gap */
         employments.actual_contract_status,
         contracts.contract_type,
+        -- Numerics
+        base_eor_contracts.eor_pay_day,
+
         -- Booleans
         employments.is_payroll_entity_setting_active,
         employments.is_migrated_from_previous_payroll_provider,
@@ -49,6 +60,8 @@ final as (
     from employments
         left join contracts
             on employments.contract_oid = contracts.contract_oid
+        left join base_eor_contracts
+            on base_eor_contracts.contract_id = contracts.contract_id
 )
 
 select *
