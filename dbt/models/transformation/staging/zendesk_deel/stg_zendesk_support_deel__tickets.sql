@@ -148,6 +148,7 @@ with final as (
             when tic.custom_root_cause_support ilike 'gp__%' then 'Global Payroll'
         end as core_ops_program,
         tic.custom_timezone,
+        tic.custom_destination_country,
 
         -- Numerics
 

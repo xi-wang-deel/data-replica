@@ -1439,3 +1439,7 @@ Link to OpenDeel article used
 {% docs zendesk_support_deel_tickets__custom_was_screen_sharing_used_ %} 
 Agent input if screenshare was used with customer 
 {% enddocs %}
+
+{% docs zendesk_support_deel_tickets__custom_destination_country_ %} 
+Destination country for mobility team
+{% enddocs %}

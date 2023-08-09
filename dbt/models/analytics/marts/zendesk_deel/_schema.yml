@@ -350,6 +350,8 @@ models:
           description: Shows the category selected by requester
         - name: inbound_or_outbound
           description: Shows the ticket direction
+        - name: custom_destination_country
+          description: Destination country for mobility team
     - name: zendesk_support_deel__organizations
       description: "Organization  details from zendesk support"
       columns:

@@ -402,6 +402,7 @@ select
     t.custom_is_there_a_relevant_open_deel_article,
     t.custom_link_to_open_deel_article_used,
     t.custom_was_screen_sharing_used,
+    t.custom_destination_country,
 
 
     substring(t.description, position('Amount: **', t.description) + 10, position('USD', t.description) + -11) as advance_amount,

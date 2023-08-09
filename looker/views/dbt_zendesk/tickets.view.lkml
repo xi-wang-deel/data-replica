@@ -1063,6 +1063,12 @@ view: tickets{
     sql: ${TABLE}.custom_role;;
   }
 
+  dimension: custom_destination_country {
+    type: string
+    sql: ${TABLE}.custom_destination_country;;
+    description: "Destination country for mobility team"
+  }
+
   #### CUSTOM DIMENSIONS ####
 
   dimension: status_description_ordered {
