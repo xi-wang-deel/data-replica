@@ -7,14 +7,16 @@ include: "../views/dbt_postgres_rds/*.view.lkml"
 include: "../views/dbt_global_payroll/*.view.lkml" ##to deprecate
 include: "../views/dbt_product/global_payroll/*/*.view.lkml"
 include: "../views/dbt_sales/*.view.lkml"
+include: "../views/dbt_eor/*.view.lkml"
 
 ################
 #---EXPLORES---#
 ################
 
-## TO-DO: understand if need to deprecated the below explore
+## TO-DO: understand whether or not to deprecate
 explore: fact_gp_activity {
-  label: "Global Payroll Activity"
+  view_label: "Global Payroll Activity"
+  group_label: "Global Payroll Activity"
   join: contracts {
     from: fact_contracts
     type: left_outer
@@ -40,6 +42,13 @@ explore: fact_gp_activity {
     type: left_outer
     relationship: many_to_one
     sql_on: ${fact_gp_activity.global_payroll_entity_id} = ${entities.legal_entity_id} ;;
+  }
+
+  join: payslips {  # model fact_eor_payslips is EOR and GP. Refactoring and fixing nomenclature is WIP
+    from: fact_eor_payslips
+    type: left_outer
+    sql_on: ${fact_gp_activity.contract_id} = ${payslips.eor_contract_id} ;;
+    relationship: one_to_many
   }
 }
 
