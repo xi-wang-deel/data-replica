@@ -478,6 +478,8 @@ int_jira_changelogs_fields as (--retrieve all int_jira_changelogs fields
          min(iff(ijc.field_name = 'Status' and ijc.status_update_order_asc = 2, ijc.status_update , null)) as first_status_update,
          min(iff(ijc.field_name = 'Status' and ijc.status_update_order_asc = 2, ijc.user_name , null)) as first_status_updated_by_user,
          min(iff(ijc.field_name = 'Status' and ijc.status_update_order_desc = 1, ijc.user_name , null)) as last_status_updated_by_user,
+         min(iff(ijc.field_name = 'Status' and lower(ijc.status_update) != 'to do', ijc.field_updated_at, null)) as custom_mobility_status_start_at,
+         max(iff(ijc.status_update in ('Done', 'Closed', 'Released', 'Resolved'), ijc.field_updated_at, null)) as custom_mobility_status_done_at,
          min(iff(ijc.field_name = 'Escalated to' and ijc.update_is_active = 'TRUE' and ijc.field_option_name is not null, ijc.field_option_name , null)) as escalated_to,
          min(iff(ijc.field_name = 'High Value' and ijc.field_option_name is not null, ijc.field_option_name , null)) as high_value,
          min(iff(ijc.field_name = 'Main-category - Payments' and ijc.update_is_active = 'TRUE' and ijc.field_option_name is not null, ijc.field_option_name, null)) as main_category__payments,
@@ -522,10 +524,14 @@ parent_child_issues_fields as (--retrieve all aggregations by parent_id
     select
         ji.parent_id,
         count(ji.issue_id) as ct_child_issues,
-        count(case when ji.status_name in ('Closed', 'Ready to Deploy', 'Done') then ji.issue_id end) as ct_closed_child_issues
+        count(case when ji.status_name in ('Closed', 'Ready to Deploy', 'Done') then ji.issue_id end) as ct_closed_child_issues,
+        min(ijcf.custom_mobility_status_start_at) as epic_child_earliest_start_date,
+        max(ijcf.custom_mobility_status_done_at) as epic_child_Latest_end_date
 
     from
         issues_preliminary as ji
+    left join int_jira_changelogs_fields as ijcf
+        on ji.issue_id = ijcf.issue_id
     group by 1
 ),
 
@@ -887,6 +893,8 @@ final as ( -- final to combine all CTEs
         lif.has_linked_hoesd_issues,
         pcif.ct_child_issues,
         pcif.ct_closed_child_issues,
+        pcif.epic_child_earliest_start_date,
+        pcif.epic_child_latest_end_date,
         sst.sla_starting_timer,
         sst.sla_starting_timer_category,
         frt.first_response_time,
@@ -1004,7 +1012,7 @@ final as ( -- final to combine all CTEs
     left join parent_child_issues_fields as pcif
         on pcif.parent_id = ilsp.issue_id
     left join breach_tags_inserted_at as bti
-            on bti.issue_id = ilsp.issue_id
+        on bti.issue_id = ilsp.issue_id
     left join epics_fields as ef
         on ilsp.issue_id = ef.epic_issue_id
     left join first_response_time as frt
