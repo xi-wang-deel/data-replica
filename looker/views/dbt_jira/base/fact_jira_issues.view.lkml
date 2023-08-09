@@ -1001,7 +1001,7 @@ dimension_group: sla_start_timer{
   dimension: size {
     type: string
     sql: ${TABLE}.ticket_size ;;
-  description: "Team size (customfield_10390)"
+  description: "Ticket size (customfield_10390)"
   }
 
   dimension: manual_redlines_ea_change_required {

@@ -246,6 +246,26 @@ view: +fact_jira_issues {
               end;;
   }
 
+  dimension: cxaa_size_workload {
+    type: string
+    label: "Size Workload"
+    group_label: "Automations Team"
+    sql: case
+                  when ${size} in ('XS') then '1'
+                  when ${size} in ('S') then '2'
+                  when ${size} in ('M') then '4'
+                  when ${size} in ('L') then '8'
+              end;;
+    description: "CXAA Project Custom Workload Mapping (XS = 1, S = 2, M = 4, L = 8)"
+  }
+
+  measure: sum_size_workload {
+    type: sum
+    label: "Sum Workload"
+    group_label: "Automations Team"
+    sql: ${cxaa_size_workload};;
+  }
+
   dimension_group: time_from_created_to_escalated {
     type: duration
     intervals: [minute,hour,day]
