@@ -15,6 +15,7 @@ include: "../views/dbt_eor/*.view.lkml"
 
 ## TO-DO: understand whether or not to deprecate
 explore: fact_gp_activity {
+  label: "Global Payroll Activity"
   view_label: "Global Payroll Activity"
   group_label: "Global Payroll Activity"
   join: contracts {
@@ -47,7 +48,7 @@ explore: fact_gp_activity {
   join: payslips {  # model fact_eor_payslips is EOR and GP. Refactoring and fixing nomenclature is WIP
     from: fact_eor_payslips
     type: left_outer
-    sql_on: ${fact_gp_activity.contract_id} = ${payslips.eor_contract_id} ;;
+    sql_on: ${fact_gp_activity.contract_id} = ${payslips.global_payroll_contract_id} ;;
     relationship: one_to_many
   }
 }
