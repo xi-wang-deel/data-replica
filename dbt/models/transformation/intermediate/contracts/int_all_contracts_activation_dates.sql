@@ -59,7 +59,7 @@ gp_activation_deactivation as (
         c.contract_type,
         to_timestamp_ntz(gp.first_cycle_generated_start_date) as activated_at, -- activation date based on deel starts doing payroll
         to_timestamp_ntz(last_day(gp.last_cycle_generated_start_date)) as deactivated_at, -- deactivation date based on deel stops doing payroll
-        iff(gp.first_cycle_generated_start_date is null and last_day(gp.last_cycle_generated_start_date) <= current_timestamp(), true, false) as is_active_now
+        iff(gp.first_cycle_generated_start_date is not null and last_day(gp.last_cycle_generated_start_date) <= current_timestamp(), true, false) as is_active_now
     from {{ ref('int_gp_employments_enriched') }} gp
         left join all_contracts c
             on c.contract_oid = gp.contract_oid
