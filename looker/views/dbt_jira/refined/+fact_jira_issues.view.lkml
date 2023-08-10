@@ -158,6 +158,13 @@ view: +fact_jira_issues {
     description: "GTM Changed Release Date - Latest Date between original release & Latest"
   }
 
+  dimension: epic_completion_time {
+    type: number
+    label: "Epic Completion Time - hours"
+    sql: datediff(hour,${epic_start_date_issues_date},${epic_end_date_issues_date});;
+    description: "Time it takes from the first issue being picked by the team until the last issue is closed for an epic"
+  }
+
   dimension: release_product_area {
     label: "GTM Release Product Area"
     type: string
@@ -1428,6 +1435,29 @@ view: +fact_jira_issues {
       sql: median(${hs_to_resolution}) ;;
       drill_fields: [issue_detail*]
     }
+
+
+  measure: avg_hs_to_epic_completion {
+    type: average
+    precision: 2
+    value_format: "0.00"
+    sql: ${epic_completion_time} ;;
+    drill_fields: [issue_detail*]
+  }
+
+  measure: median_hs_to_epic_completion {
+    type: number
+    value_format: "0.00"
+    sql: median(${epic_completion_time}) ;;
+    drill_fields: [issue_detail*]
+  }
+
+  measure: total_hs_to_epic_completion {
+    type: number
+    value_format: "0.00"
+    sql: sum(${epic_completion_time}) ;;
+    drill_fields: [issue_detail*]
+  }
 
     measure: avg_number_of_assignees {
       type: average

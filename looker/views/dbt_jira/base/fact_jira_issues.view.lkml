@@ -298,6 +298,36 @@ dimension_group: sla_start_timer{
     description: "Escalation timestamp"
   }
 
+  dimension_group: epic_start_date_issues{
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."EPIC_CHILD_EARLIEST_START_DATE" ;;
+    description: "The first time an epic issue was picked up"
+  }
+
+  dimension_group: epic_end_date_issues{
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."EPIC_CHILD_LATEST_END_DATE" ;;
+    description: "The last time an epic issue was closed"
+  }
+
   dimension: story_points {
     type: number
     sql: ${TABLE}."STORY_POINTS" ;;
@@ -1069,6 +1099,7 @@ dimension_group: sla_start_timer{
     sql: ${TABLE}.has_linked_hoesd_issues ;;
     description: "Flag (Y/N) - are there any linked HOESD issues?"
   }
+
 
 ################################
 #  GLOBAL MOBILITY DIMENSIONS  #
