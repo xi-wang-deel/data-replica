@@ -583,9 +583,14 @@ view: attribution {
   #--MEASURES--#
   ##############
 
+  set: drill_set {
+    fields: [touchpoint_id, prospect_id, contact_id, lead_id, opportunity_id, utm_medium, utm_source, marketing_campaigns.campaign_name, lead_source, lead_source_details, prospect_country_name, prospect_company_size,
+      prospect_multiplier, opportunity_multiplier, prospect_created_date, marketing_qualified_date, sales_working_date, sales_qualified_date, opportunity_close_date]
+  }
+
   measure: count {
     type: count
-    drill_fields: []
+    drill_fields: [drill_set*]
   }
 
   measure: num_dowloads {
@@ -594,6 +599,7 @@ view: attribution {
     group_label: "Prospect Conversions"
     type: sum
     sql: ${TABLE}."DOWNLOADS" ;;
+    drill_fields: [drill_set*]
   }
 
   measure: num_prospects {
@@ -603,6 +609,7 @@ view: attribution {
     type: sum
     sql: ${prospect_multiplier} ;;
     value_format_name: decimal_1
+    drill_fields: [drill_set*]
   }
 
   measure: num_marketing_qualified {
@@ -616,6 +623,7 @@ view: attribution {
           else ${TABLE}."MARKETING_QUALIFIED" * ${prospect_multiplier}
       end ;;
     value_format_name: decimal_1
+    drill_fields: [drill_set*]
     }
 
   measure: num_sales_working {
@@ -629,6 +637,7 @@ view: attribution {
         else ${TABLE}."SALES_WORKING" * ${prospect_multiplier}
       end ;;
     value_format_name: decimal_1
+    drill_fields: [drill_set*]
   }
 
   measure: num_demo_booked {
@@ -642,6 +651,7 @@ view: attribution {
         else ${TABLE}."DEMO_BOOKED" * ${prospect_multiplier}
       end ;;
     value_format_name: decimal_1
+    drill_fields: [drill_set*]
   }
 
   measure: num_sales_qualified {
@@ -655,6 +665,7 @@ view: attribution {
         else ${TABLE}."SALES_QUALIFIED" * ${opportunity_multiplier}
       end ;;
     value_format_name: decimal_1
+    drill_fields: [drill_set*]
   }
 
   measure: num_closed_won {
@@ -668,6 +679,7 @@ view: attribution {
         else ${TABLE}."CLOSED_WON" * ${opportunity_multiplier}
       end ;;
     value_format_name: decimal_1
+    drill_fields: [drill_set*]
   }
 
   measure: num_prospects_mtd {
@@ -678,6 +690,7 @@ view: attribution {
     sql: ${prospect_multiplier} ;;
     value_format_name: decimal_1
     filters: [mtd_prospect_flag: "yes"]
+    drill_fields: [drill_set*]
   }
 
   measure: num_marketing_qualified_mtd {
@@ -692,6 +705,7 @@ view: attribution {
       end ;;
     value_format_name: decimal_1
     filters: [mtd_mql_flag: "yes"]
+    drill_fields: [drill_set*]
   }
 
   measure: num_sales_working_mtd {
@@ -706,6 +720,7 @@ view: attribution {
       end ;;
     value_format_name: decimal_1
     filters: [mtd_swl_flag: "yes"]
+    drill_fields: [drill_set*]
   }
 
   measure: num_demo_booked_mtd {
@@ -720,6 +735,7 @@ view: attribution {
       end ;;
     value_format_name: decimal_1
     filters: [mtd_demo_booked_flag: "yes"]
+    drill_fields: [drill_set*]
   }
 
   measure: num_sales_qualified_mtd {
@@ -734,6 +750,7 @@ view: attribution {
       end ;;
     value_format_name: decimal_1
     filters: [mtd_sqo_flag: "yes"]
+    drill_fields: [drill_set*]
   }
 
   measure: num_closed_won_mtd {
@@ -748,6 +765,7 @@ view: attribution {
     end ;;
     value_format_name: decimal_1
     filters: [mtd_closed_won_flag: "yes"]
+    drill_fields: [drill_set*]
   }
 
   ######################
@@ -767,6 +785,7 @@ view: attribution {
         ${num_prospects}
       {% endif %};;
     value_format_name: decimal_1
+    drill_fields: [drill_set*]
   }
 
   measure: d_num_marketing_qualified {
@@ -782,6 +801,7 @@ view: attribution {
         ${num_marketing_qualified}
       {% endif %};;
     value_format_name: decimal_1
+    drill_fields: [drill_set*]
   }
 
   measure: d_num_sales_working {
@@ -797,6 +817,7 @@ view: attribution {
         ${num_sales_working}
       {% endif %};;
     value_format_name: decimal_1
+    drill_fields: [drill_set*]
   }
 
   measure: d_num_demo_booked {
@@ -812,6 +833,7 @@ view: attribution {
         ${num_demo_booked}
       {% endif %};;
     value_format_name: decimal_1
+    drill_fields: [drill_set*]
   }
 
   measure: d_num_sales_qualified {
@@ -827,6 +849,7 @@ view: attribution {
         ${num_sales_qualified}
       {% endif %};;
     value_format_name: decimal_1
+    drill_fields: [drill_set*]
   }
 
   measure: d_num_closed_won {
@@ -842,6 +865,7 @@ view: attribution {
         ${num_closed_won}
       {% endif %};;
     value_format_name: decimal_1
+    drill_fields: [drill_set*]
   }
 
   ############
