@@ -18,35 +18,21 @@ view: attribution {
     group_label: "UTM Parameters"
     description: "Filter to check if medium is one of mediums that are defined in campaign name generator"
     type: yesno
-    sql: ${utm_medium} in ('organic','referral','nonpaid','article','free-company-profile','contributed-content','display','email-sequence','email','intent-data','native-ads','organic-social','paid-company-listing','paid-content-syndication','paid-listicle','paid-search',
-    'paid-social','paid-video','pdf','podcast','sponsored-newsletter','webinar','tradeshow','tradeshow-sponsorship','tradeshow-attendance-only','event','hosted-deel-event','partner','in-app','self-signup') ;;
+    sql: ${utm_medium} in ('organic','referral','nonpaid','article','free-company-profile','contributed-content','display','email-sequence','email','intent-data','native-ads','organic-social','paid-company-listing','paid-content-syndication','paid-listicle','paid-search','paid-social','paid-video','pdf','podcast','sponsored-newsletter','webinar','tradeshow','tradeshow-sponsorship','tradeshow-attendance-only','event','hosted-deel-event','partner','in-app','self-signup','organic-community') ;;
   }
 
   dimension: is_acceptable_source {
     group_label: "UTM Parameters"
     description: "Filter to check if source is one of mediums that are defined in campaign name generator"
     type: yesno
-    sql: ${utm_source} in ('direct','self-referrer','organic','quora','capterra','g2','trustpilot','globalpayrollassociation','producthunt', 'hubspot.com','google','thetradedesk','yahoo-jp','outreach','hs_automation','hs_email','sendgrid','clearbit','outbrain','taboola','yahoo-ads',
-    'facebook','instagram','linkedin','reddit','tiktok','twitter','youtube','threads','sourceforge','madison-logic','matchr','mvf-global','natural_intelligence','peoplemanagingpeople','selectsoftwarereviews','shortlister','hrlineup',
-    'recruiterslineup','bing','blind-ads','gated_assets','external_invoice','20vc','cfotrends','cooupdate','digitalworkplacetrends','hitechedge','hr-morning','hrpronews','inside.com','insideoffice','owler','paved','personnel-today','slidebean',
-    'smartbriefcfos','trendsvc','hrbrew','ceotrends', 'enterprisewebpro','ere','eemagazine','dch','webinar','tradeshow','tradeshow-sponsorship','tradeshow-attendance-only','event','hosted-deel-event','partner','in-app','self-signup') ;;
-  }
-
-  dimension: is_with_spending_medium {
-    group_label: "UTM Parameters"
-    type: yesno
-    sql: ${utm_medium} in ('paid-search','paid-social','paid-company-listing','paid-listicle','display','native-ads')
-        AND ${utm_source} in ('peoplemanagingpeople','quora','facebook','taboola','bing','thetradedesk','tiktok','google','yahoo-ads','capterra','linkedin') ;;
+    sql: ${utm_source} in ('direct','self-referrer','organic','quora','capterra','g2','trustpilot','globalpayrollassociation','producthunt','hubspot.com','google','thetradedesk','yahoo-jp','outreach','hs_automation','hs_email','sendgrid','clearbit','outbrain','taboola','yahoo-ads','facebook','instagram','linkedin','reddit','tiktok','twitter','youtube','threads','sourceforge','madison-logic','matchr','mvf-global','natural_intelligence','peoplemanagingpeople','selectsoftwarereviews','shortlister','hrlineup','recruiterslineup','bing','blind-ads','gated_assets','external_invoice','20vc','cfotrends','cooupdate','digitalworkplacetrends','hitechedge','hr-morning','hrpronews','inside.com','insideoffice','owler','paved','personnel-today','slidebean','smartbriefcfos','trendsvc','hrbrew','ceotrends','enterprisewebpro','ere','eemagazine','dch','hrm','hr-nz','webinar','tradeshow','tradeshow-sponsorship','tradeshow-attendance-only','event','hosted-deel-event','partner','in-app','self-signup','slack') ;;
   }
 
   dimension: is_paid_medium_source {
     group_label: "UTM Parameters"
     description: "Filter to check if medium is reported on paid marketing performance explore. Please use that explore for this kind of medium"
     type: yesno
-    sql: ${utm_medium} in ('article','display','native-ads','paid-company-listing','paid-content-syndication','paid-listicle','paid-search','paid-social','paid-video','podcast','sponsored-newsletter')
-        AND ${utm_source} in ('quora','google','thetradedesk','yahoo-jp','outbrain','taboola','yahoo-ads','capterra','g2','sourceforge','trustpilot','madison-logic','matchr','mvf-global','natural_intelligence','peoplemanagingpeople',
-        'selectsoftwarereviews','shortlister','hrlineup','recruiterslineup','bing','blind-ads','facebook','linkedin','reddit','tiktok','twitter','youtube','20vc','cfotrends','cooupdate','digitalworkplacetrends','hitechedge','hr-morning',
-        'hrpronews','inside.com','insideoffice','owler','paved','personnel-today','slidebean','smartbriefcfos','trendsvc','hrbrew','ceotrends','enterprisewebpro','ere','eemagazine','dch') ;;
+    sql: ${utm_medium} in ('article','display','native-ads','paid-company-listing','paid-content-syndication','paid-listicle','paid-search','paid-social','paid-video','podcast','sponsored-newsletter') ;;
   }
 
   dimension: utm_medium_group {
@@ -65,7 +51,7 @@ view: attribution {
     sql:case --new mediums
         when ${TABLE}."UTM_MEDIUM" in ('contributed-content', 'email-sequence', 'email', 'intent-data', 'podcast', 'webinar', 'tradeshow', 'tradeshow-sponsorship', 'tradeshow-attendance-only', 'event', 'hosted-deel-event', 'partner', 'in-app', 'self-signup') then 'nonpaid'
         when ${TABLE}."UTM_MEDIUM" in ('free-company-profile', 'organic-social', 'pdf') then 'organic'
-        when ${TABLE}."UTM_MEDIUM" in ('article', 'display', 'native-ads', 'paid-company-listing', 'paid-content-syndication', 'paid-listicle', 'paid-search', 'paid-social', 'paid-video', 'sponsored-newsletter') then 'paid'
+        when ${TABLE}."UTM_MEDIUM" in ('article','display','native-ads','paid-company-listing','paid-content-syndication','paid-listicle','paid-search','paid-social','paid-video','podcast','sponsored-newsletter') then 'paid'
         --old mediums. They will be supported until 1st of August.
         when ${TABLE}."UTM_MEDIUM" in ('nonpaid', 'referral', 'email sequence', 'email-blast', 'copy_mail', 'survey') then 'nonpaid'
         when ${TABLE}."UTM_MEDIUM" in ('direct', 'organic', 'social', 'content', 'banner') then 'organic'
