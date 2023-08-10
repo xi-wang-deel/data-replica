@@ -1,5 +1,5 @@
-view: fact_eor_payslips {
-  sql_table_name: "DBT_EOR"."FACT_EOR_PAYSLIPS"
+view: fact_payslips {
+  sql_table_name: "DBT_CORE_PAYROLL"."FACT_PAYSLIPS"
     ;;
 
   dimension_group: created {
@@ -178,7 +178,7 @@ view: fact_eor_payslips {
     timeframes: [
       date
     ]
-    sql: CAST(${TABLE}."LAST_PUBLISHED_PAYSLIP_UPLOADED_DATE" AS TIMESTAMP_NTZ) ;;
+    sql: CAST(${TABLE}."LAST_PUBLISHED_PAYSLIP_UPLOADED_DATE_AT" AS TIMESTAMP_NTZ) ;;
   }
 
   dimension_group: published {
