@@ -1,10 +1,11 @@
--- fact_eor_payslips.sql
+-- fact_payslips.sql
 
 {{ config(
     materialized = 'table',
+    unique_key = 'payslip_id',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = 'eor',
-    tags = ['hourly', 'eor']
+    schema = 'core_payroll',
+    tags = ['hourly']
 ) }}
 
 with last_published as (
@@ -23,35 +24,48 @@ with last_published as (
 
 final as (
     select
+        -- IDs
         eps.payslip_id,
         eps.eor_contract_id,
+        eps.global_payroll_contract_id,
         eps.employee_profile_id,
-        eps.from_date as cycle_start,
-        iff(eps.to_date is null, dateadd(day, -1, add_months(date_trunc(month, eps.from_date), 1)), eps.to_date) as cycle_end,
+        eps.rejected_by_user_id,
+        eps.uploader_user_id,
+        eps.global_payroll_details_id,
+
+        -- Strings
         eps.filename,
         eps.status,
-        eps.rejected_by_user_id,
-        eps.rejected_at,
         eps.rejected_reason,
-        eps.uploader_user_id,
-        eps.uploaded_at,
-        eps.published_by,
-        eps.published_at,
-        eps.global_payroll_details_id,
-        eps.global_payroll_contract_id,
-        eps.created_at,
-        eps.updated_at,
-        eps.deleted_at,
-        iff(row_number() over (partition by eps.eor_contract_id order by eps.created_at desc) = 1, true, false) as is_most_recent,
         case
             when datediff('day', eps.created_at, current_date()) > 30 then ' 30 days +'
             else to_char(eps.created_at, 'yyyy-mm-dd')
         end as created_date_category,
+
         case
             when eps.eor_contract_id is not null then 'EOR'
             when eps.global_payroll_contract_id is not null then 'Global Payroll'
         end as payslip_type,
+
+        -- Numerics
+        eps.published_by,
+
+        -- Booleans
+        iff(row_number() over (partition by eps.eor_contract_id order by eps.created_at desc) = 1, true, false) as is_most_recent,
+
+        -- Dates
+        eps.from_date as cycle_start,
+        iff(eps.to_date is null, dateadd(day, -1, add_months(date_trunc(month, eps.from_date), 1)), eps.to_date) as cycle_end,
+
+        -- Timestamps
+        eps.published_at,
+        eps.created_at,
+        eps.updated_at,
+        eps.deleted_at,
+        eps.rejected_at,
+        eps.uploaded_at,
         coalesce(lp_eor.last_published_payslip_uploaded_date, lp_gp.last_published_payslip_uploaded_date) as last_published_payslip_uploaded_date
+
     from
         {{ ref('stg_deel_public__payslips') }} eps
         left join last_published lp_eor
