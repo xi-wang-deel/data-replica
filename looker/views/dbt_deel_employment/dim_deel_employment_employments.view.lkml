@@ -26,9 +26,10 @@ view: dim_deel_employment_employments {
     timeframes: [raw, time, date, week, month, quarter, year]
     sql: CAST(${TABLE}."EOR_EXPECTED_PAY_DATE" AS TIMESTAMP_NTZ) ;;
   }
-  dimension_group: eor_pay_day {
+  dimension: eor_pay_day {
+    label: "eor pay day"
     type: number
-    sql: ${TABLE}."EOR_PAY_DAY";;
+    sql: ${TABLE}."EOR_PAY_DAY" ;;
   }
   dimension: employment_id {
     type: string
