@@ -188,7 +188,7 @@ explore: eor_contracts_base {
       and ${payroll_hourly_report.hourly_report_id} = ${contract_hourly_report.hourly_report_id} ;;
   }
   join: payslips {
-    from: fact_eor_payslips
+    from: fact_payslips
     type: left_outer
     sql_on: ${eor_contracts_base.eor_contract_id} = ${payslips.eor_contract_id} ;;
     relationship: one_to_many
@@ -571,7 +571,7 @@ explore: eor_payslip_approvals {
     sql_on: ${eor_payslip_approvals.approver_user_id} = ${users.user_id} ;;
   }
   join: payslips {
-    from: fact_eor_payslips
+    from: fact_payslips
     type: left_outer
     relationship: many_to_one
     sql_on: ${eor_payslip_approvals.payslip_id} = ${payslips.payslip_id} ;;
