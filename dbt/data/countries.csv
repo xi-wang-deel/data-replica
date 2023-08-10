@@ -36,7 +36,7 @@ BN,BRN,Brunei Darussalam,Brunei Darussalam,96,,,APAC,APAC,TRUE,Brunei Dollar,BND
 BG,BGR,Bulgaria,Bulgaria,100,Republic of Bulgaria,,EMEA,Europe,TRUE,Bulgarian Lev,BGN,975,Low,EU,EMEA-T3,bulgaria
 BF,BFA,Burkina Faso,Burkina Faso,854,,,EMEA,Africa,TRUE,CFA Franc BCEAO,XOF,952,High,MEA,Africa,burkina_faso
 BI,BDI,Burundi,Burundi,108,Republic of Burundi,,EMEA,Africa,FALSE,Burundi Franc,BIF,108,Extreme,MEA,Africa,
-CV,CPV,Cabo Verde,Cabo Verde,132,Republic of Cabo Verde,,EMEA,Africa,TRUE,Cape Verde Escudo,CVE,132,Low,MEA,Africa,
+CV,CPV,Cabo Verde,Cabo Verde,132,Republic of Cabo Verde,,EMEA,Africa,TRUE,Cape Verde Escudo,CVE,132,Low,MEA,Africa,cape_verde
 KH,KHM,Cambodia,Cambodia,116,Kingdom of Cambodia,,APAC,APAC,TRUE,Riel,KHR,116,High,APAC,APAC-T2,cambodia
 CM,CMR,Cameroon,Cameroon,120,Republic of Cameroon,,EMEA,Africa,TRUE,CFA Franc BEAC,XAF,950,Medium,MEA,Africa,cameroon
 CA,CAN,Canada,Canada,124,,,NAM,NAM,TRUE,Canadian Dollar,CAD,124,Low,NAMI,NAM-T1,canada
@@ -69,7 +69,7 @@ SV,SLV,El Salvador,El Salvador,222,Republic of El Salvador,,LATAM,LATAM,TRUE,El 
 GQ,GNQ,Equatorial Guinea,Equatorial Guinea,226,Republic of Equatorial Guinea,,EMEA,Africa,FALSE,CFA Franc BEAC,XAF,950,Low,MEA,Africa,
 ER,ERI,Eritrea,Eritrea,232,the State of Eritrea,,EMEA,Africa,FALSE,Nakfa,ERN,232,Extreme,MEA,Africa,eritrea
 EE,EST,Estonia,Estonia,233,Republic of Estonia,,EMEA,Europe,TRUE,Kroon,EEK,233,Low,EU,EMEA-T1,estonia
-SZ,SWZ,Eswatini,Eswatini,748,Kingdom of Eswatini,,EMEA,Africa,TRUE,Lilangeni,SZL,748,Low,MEA,Africa,
+SZ,SWZ,Eswatini,Eswatini,748,Kingdom of Eswatini,,EMEA,Africa,TRUE,Lilangeni,SZL,748,Low,MEA,Africa,swaziland
 ET,ETH,Ethiopia,Ethiopia,231,Federal Democratic Republic of Ethiopia,,EMEA,Africa,TRUE,Ethiopian Birr,ETB,230,High,MEA,Africa,ethiopia
 FK,FLK,Falkland Islands (Malvinas),Falkland Islands (Malvinas),238,,,LATAM,LATAM,TRUE,Falkland Islands Pound,FKP,238,Low,LATAM,LATAM-T2,
 FO,FRO,Faroe Islands,Faroe Islands,234,,,EMEA,Europe,TRUE,Danish Krone,DKK,208,Low,EU,EMEA-T3,faroe_islands
