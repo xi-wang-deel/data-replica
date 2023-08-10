@@ -18,6 +18,8 @@ named_value_format: currency_value_format {
 
 explore: month_metrics {}
 
+explore: eor_contractor_revenue_activation {}
+
 explore: contractor_fee_monthly_checks {
   view_name: contractor_fee_monthly_checks
   join: organization {
