@@ -581,6 +581,9 @@ models:
       - name: has_pending_ws
         description: "Boolean flag to identify if the contract has pending work statement"
 
+      - name: discount_for_trial_end_at
+        description: "Timestamp where the trial period ends and thus the discounted rate is no longer applied"
+
       - name: activated_at
         description: |
           {{ doc("int_all_contracts_activation_dates__activated_at") }}

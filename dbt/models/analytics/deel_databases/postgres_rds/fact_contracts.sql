@@ -360,6 +360,7 @@ select
     coalesce(hbf.has_benefits, false) as has_benefits,
     coalesce(wmu.was_in_mass_upload, false) as was_in_mass_upload,
     coalesce(hbc.has_background_check, false) as has_background_check,
+    sf.trial_end_at as discount_for_trial_end_at,
     -- Activity info for contracts
     cad.activated_at,
     cad.deactivated_at,
@@ -446,5 +447,7 @@ from
         on cs.contract_id = wmu.contract_id
     left join has_background_check as hbc
         on cs.contract_oid = hbc.contract_oid
+    left join {{ ref('stg_deel_public__saas_fees') }} as sf
+        on sf.contract_id = cs.contract_id
     left join {{ ref('int_all_contracts_activation_dates') }} as cad
         on cs.contract_oid = cad.contract_oid
