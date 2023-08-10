@@ -64,7 +64,7 @@ final as (
         eps.deleted_at,
         eps.rejected_at,
         eps.uploaded_at,
-        coalesce(lp_eor.last_published_payslip_uploaded_date, lp_gp.last_published_payslip_uploaded_date) as last_published_payslip_uploaded_date
+        coalesce(lp_eor.last_published_payslip_uploaded_date, lp_gp.last_published_payslip_uploaded_date) as last_published_payslip_uploaded_at
 
     from
         {{ ref('stg_deel_public__payslips') }} eps
