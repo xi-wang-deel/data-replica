@@ -1250,6 +1250,15 @@ models:
       - name: is_tfour_release
         description: "Is the organization part of the tier 4 release from the growth team."
 
+      - name: has_integration
+        description: "True if organization added 1+ integrations."
+
+      - name: has_active_integration
+        description: "True if organization activated 1+ integrations."
+
+      - name: is_using_api
+        description: "True if organization uses API."
+
   - name: dim_profile
     description: |
       Owner: Penko Atanaschev
