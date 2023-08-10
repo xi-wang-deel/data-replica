@@ -245,6 +245,7 @@ select
     g.name as group_name,
     g.group_category as group_category,
     case when g.name is not null then t.updated end as group_updated_at,
+    last_value(iff(t.field_name = 'assignee_id', t.value, null) ignore nulls) over (partition by t.ticket_id order by t.updated, t.value rows between unbounded preceding and current row) as agent_assigned_id,
     last_value(group_name ignore nulls) over (partition by t.ticket_id order by t.updated, group_name rows between unbounded preceding and current row) as group_assigned,
     last_value(group_category ignore nulls) over (partition by t.ticket_id order by t.updated, group_category rows between unbounded preceding and current row) as group_assigned_category,
     iff(sp.support_user_id is not null and t.user_id not in ('387334646758', '384010408438'), 'Yes', null) as is_support_l1_group,

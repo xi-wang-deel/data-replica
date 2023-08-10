@@ -149,6 +149,9 @@ with final as (
         end as core_ops_program,
         tic.custom_timezone,
         tic.custom_destination_country,
+        tic.custom_incident_type as incident_type,
+        tic.custom_reason_for_incident_action as reason_for_incident_and_action,
+        tic.custom_incident_comment as incident_comment,
 
         -- Numerics
 
@@ -158,6 +161,7 @@ with final as (
         tic.is_public,
         tic.custom_jira_active_ as is_custom_jira_active_,
         tic.custom_manager_involved as was_manager_involved,
+        tic.custom_manager_reviewed as has_manager_reviewed,
 
         -- Dates
 
