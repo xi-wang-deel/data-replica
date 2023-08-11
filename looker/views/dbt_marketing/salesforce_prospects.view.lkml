@@ -343,6 +343,12 @@ view: salesforce_prospects {
     sql: date_part('day', CURRENT_TIMESTAMP) >= date_part('day', CAST(${TABLE}."SALES_WORKING_AT" AS TIMESTAMP_NTZ) )  ;;
   }
 
+  dimension: mtd_demo_booked_flag  {
+    type: yesno
+    hidden: yes
+    sql: date_part('day', CURRENT_TIMESTAMP) >= date_part('day', CAST(${TABLE}."FIRST_DEMO_DATE" AS TIMESTAMP_NTZ) )  ;;
+  }
+
   ##########################
   #---DYNAMIC DIMENSIONS---#
   ##########################
@@ -446,6 +452,17 @@ view: salesforce_prospects {
     description: "Number of prospects that have had a demo booked"
     filters: [
       first_demo_date: "-NULL"
+    ]
+    drill_fields: [drill_set*]
+  }
+
+  measure: num_demo_booked_mtd {
+    type: count
+    label: "# Demo Booked MtD"
+    description: "Number of prospects that have had a demo booked, month to date"
+    filters: [
+      first_demo_date: "-NULL",
+      mtd_demo_booked_flag: "yes"
     ]
     drill_fields: [drill_set*]
   }
@@ -612,6 +629,19 @@ view: salesforce_prospects {
         ${num_sales_working_mtd}
       {% else %}
         ${num_sales_working}
+      {% endif %};;
+    drill_fields: [drill_set*]
+  }
+
+  measure: d_demo_booked_count {
+    type: number
+    group_label: "Dynamic Measures"
+    label_from_parameter: metric_aggregation_level
+    sql:
+      {% if  metric_aggregation_level._parameter_value == 'MTD' %}
+        ${num_demo_booked_mtd}
+      {% else %}
+        ${num_demo_booked}
       {% endif %};;
     drill_fields: [drill_set*]
   }
