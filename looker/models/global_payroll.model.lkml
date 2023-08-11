@@ -8,6 +8,7 @@ include: "../views/dbt_global_payroll/*.view.lkml" ##to deprecate
 include: "../views/dbt_product/global_payroll/*/*.view.lkml"
 include: "../views/dbt_sales/*.view.lkml"
 include: "../views/dbt_eor/*.view.lkml"
+include: "../views/dbt_product/core_payroll/base/*.view.lkml"
 
 ################
 #---EXPLORES---#
@@ -46,7 +47,7 @@ explore: fact_gp_activity {
   }
 
   join: payslips {  # model fact_eor_payslips is EOR and GP. Refactoring and fixing nomenclature is WIP
-    from: fact_eor_payslips
+    from: fact_payslips
     type: left_outer
     sql_on: ${fact_gp_activity.contract_id} = ${payslips.global_payroll_contract_id} ;;
     relationship: one_to_many
