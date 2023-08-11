@@ -87,9 +87,10 @@ eor_invoices as (
     sum(iff(hr.type = 'anytime_payroll_fee', hr.total, 0)) as anytime_payroll_fee,
     sum(case
             when hr.type = 'setup_fee'
-                and date_trunc('month', invoice_issued_at) >= '2023-07-01' then hr.total --request from business to use this revenue stream automated starting July23 and June using manual revenue stream
+                and date_trunc('month', invoice_issued_at) >= '2023-08-01' then hr.total ---- dynamic calculation only from 1st of Aug'23 - Executive decision
         else 0 end) as setup_fee,
-    sum(iff(hr.type = 'wet_ink_fee', hr.total, 0)) as wet_ink_fee
+    sum(iff(hr.type = 'wet_ink_fee', hr.total, 0)) as wet_ink_fee,
+    sum(iff(hr.type = 'foreign_currency_contract_fee', hr.total, 0)) as foreign_currency_contract_fee
 
   from
     {{ date_snapshot('invoices_snapshot', 'invoice_id') }} inv
@@ -165,6 +166,9 @@ eor_conversion as (
         coalesce(e.setup_fee / fx_rate, 0) as setup_fee_usd,
         coalesce(e.wet_ink_fee, 0) as wet_ink_fee,
         coalesce(e.wet_ink_fee / fx_rate, 0) as wet_ink_fee_usd,
+        coalesce(e.foreign_currency_contract_fee, 0) as foreign_currency_contract_fee,
+        coalesce(e.foreign_currency_contract_fee / fx_rate, 0) as foreign_currency_contract_fee_usd,
+
         e.original_eor_management_commission,
         e.has_work_visa,
         e.mgmt_fee_from_eor_sow,
@@ -269,6 +273,10 @@ select
     -- revenue stream id 60
     wet_ink_fee,
     wet_ink_fee_usd,
+
+     -- revenue stream id 62
+    foreign_currency_contract_fee,
+    foreign_currency_contract_fee_usd,
 
     -- revenue stream id 9
     management_fee * eor_management_commission + adjustments -

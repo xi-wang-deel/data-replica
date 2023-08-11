@@ -846,12 +846,54 @@ with base_stream_union as (
     select
         62 as revenue_stream_id,
         'foreign_currency_contract_fee' as revenue_stream,
-        'US payroll' as revenue_category,
-        'US payroll' as bod_revenue_category,
+        'EOR' as revenue_category,
+        'Not SaaS EOR' as bod_revenue_category,
+        'Company' as revenue_type,
+        1 as active,
+        false as is_mrr,
+        false as is_arr,
+        '2023-06-01' as valid_from,
+        '2999-12-31' as valid_to
+
+    union all
+
+    select
+        63 as revenue_stream_id,
+        'us_payroll_platform_fee' as revenue_stream,
+        'US Payroll' as revenue_category,
+        'US Payroll' as bod_revenue_category,
         'Company' as revenue_type,
         1 as active,
         true as is_mrr,
         true as is_arr,
+        '2023-07-01' as valid_from,
+        '2999-12-31' as valid_to
+
+    union all
+
+    select
+        64 as revenue_stream_id,
+        'us_payroll_payroll_registration_setup_fee' as revenue_stream,
+        'US Payroll' as revenue_category,
+        'US Payroll' as bod_revenue_category,
+        'Company' as revenue_type,
+        1 as active,
+        false as is_mrr,
+        false as is_arr,
+        '2023-07-01' as valid_from,
+        '2999-12-31' as valid_to
+
+    union all
+
+    select
+        65 as revenue_stream_id,
+        'us_payroll_franchise_registration_setup_fee' as revenue_stream,
+        'US Payroll' as revenue_category,
+        'US Payroll' as bod_revenue_category,
+        'Company' as revenue_type,
+        1 as active,
+        false as is_mrr,
+        false as is_arr,
         '2023-06-01' as valid_from,
         '2999-12-31' as valid_to
 )
