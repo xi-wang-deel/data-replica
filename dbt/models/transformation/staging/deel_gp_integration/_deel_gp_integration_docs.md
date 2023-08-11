@@ -9,6 +9,9 @@ Primary Key
 FK for entity model
 {% enddocs %}
 
+{% docs deel_gp_integration__integration_steps_logs__contract_oid %}
+Contract OID
+{% enddocs %}
 
 {% docs deel_gp_integration__integration_steps_logs__integration_name %}
 {% enddocs %}

@@ -21,6 +21,10 @@ models:
         description: |
           {{ doc("deel_gp_integration__integration_steps_logs__entity_id") }}
 
+      - name: contract_oid
+        description: |
+          {{ doc("deel_gp_integration__integration_steps_logs__contract_oid") }}
+
       - name: integration_name
         description: |
           {{ doc("deel_gp_integration__integration_steps_logs__integration_name") }}

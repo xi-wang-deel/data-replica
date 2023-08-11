@@ -18,6 +18,7 @@ select
     -- IDs
         integration_steps_logs_id,
         entity_id,
+        contract_oid,
 
         -- Strings
         integration_name,

@@ -26,6 +26,7 @@ final as (
     select
         -- IDs
         eps.payslip_id,
+        eps.payroll_package_id,
         eps.eor_contract_id,
         eps.global_payroll_contract_id,
         eps.employee_profile_id,

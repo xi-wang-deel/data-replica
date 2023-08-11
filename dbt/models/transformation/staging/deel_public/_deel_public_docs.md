@@ -2278,6 +2278,11 @@ Timestamp for record creation
 PK showing the unique id of each row
 {% enddocs %}
 
+{% docs deel_public__payslips_payroll_package_id %}
+FK to payroll package table 
+{% enddocs %}
+
+
 {% docs deel_public__payslips_eor_contract_id %}
 Foreign key to eor contract table
 {% enddocs %}

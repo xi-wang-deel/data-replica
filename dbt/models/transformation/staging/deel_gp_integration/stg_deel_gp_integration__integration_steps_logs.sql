@@ -14,6 +14,10 @@ with final as (
         -- IDs
         id as integration_steps_logs_id,
         entity_id,
+        case
+            when entity_name = 'CONTRACT' then entity_id
+            else null
+        end as contract_oid,
 
         -- Strings
         lower(integration_name) as integration_name,
