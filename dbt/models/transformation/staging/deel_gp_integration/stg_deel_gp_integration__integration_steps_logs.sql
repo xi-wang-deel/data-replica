@@ -1,0 +1,41 @@
+-- stg_deel_gp_integration__integration_steps_logs.sql
+
+{{ config(
+    materialized = 'view',
+    schema = 'deel_gp_integration',
+    unique_key = 'contract_id',
+    tags = ['hourly']
+) }}
+
+
+with final as (
+    select
+
+        -- IDs
+        id as integration_steps_logs_id,
+        entity_id,
+
+        -- Strings
+        lower(integration_name) as integration_name,
+        lower(entity_name) as entity_name,
+        lower(response) as response,
+        lower(step) as integration_step,
+        lower(status) as integration_status,
+        message,
+
+        -- Numerics
+
+        -- Booleans
+
+        -- Timestamps
+        timestamp as integration_at,
+        checked_at
+
+        -- Semi-structured data
+
+    from {{ source('deel_gp_integration', 'integration_steps_logs') }}
+    where _fivetran_deleted = false
+)
+
+select *
+from final
