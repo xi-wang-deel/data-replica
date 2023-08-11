@@ -104,6 +104,7 @@ view: +fact_jira_issues {
     type: string
     sql: min(${TABLE}."PRIORITY_ORDER");;
     group_label: "Priority metrics"
+    description: "Higher Priority Order"
   }
 
   measure: avg_priority_order {
@@ -111,6 +112,7 @@ view: +fact_jira_issues {
     value_format: "0.0"
     sql: split_part(${TABLE}."PRIORITY_ORDER", ')', 1)::number;;
     group_label: "Priority metrics"
+    description: "Average Priority Order"
   }
 
   dimension: team_handling {
@@ -142,6 +144,7 @@ view: +fact_jira_issues {
             when ${TABLE}."EMPLOYMENT_COUNTRY" = 'Vietnam' then 'Viet Nam'
             else ${TABLE}."EMPLOYMENT_COUNTRY"
         end;;
+    description: "Custom Standarised names for employment country"
   }
 
   dimension: was_declined {
@@ -251,6 +254,7 @@ view: +fact_jira_issues {
                   when ${status_name} in ('Complete') then '5 - Completed'
                   when ${status_name} in ('Declined') then '6 - Declined'
               end;;
+    description: "Custom Status Grouping Categories"
   }
 
   dimension: cxaa_size_workload {
@@ -271,6 +275,7 @@ view: +fact_jira_issues {
     label: "Sum Workload"
     group_label: "Automations Team"
     sql: ${cxaa_size_workload};;
+    description: "Total Workload"
   }
 
   dimension_group: time_from_created_to_escalated {
@@ -299,24 +304,6 @@ view: +fact_jira_issues {
     ;;
     description: "CX Current SOP Level for JIRA issues"
   }
-
-# dimension_group: time_since_sla_started {
-#   type: duration
-#   hidden:yes
-#   intervals: [minute,hour,day]
-#   sql_start: ${sla_start_timer_day_raw} ;;
-#   sql_end: CURRENT_TIMESTAMP::TIMESTAMP;;
-#   description: "Time since ticket SLA timer started"
-# }
-
-# dimension_group: first_response_time_calculation {
-#   type: duration
-#   hidden: yes
-#   intervals: [minute,hour,day]
-#   sql_start: ${sla_start_timer_day_raw} ;;
-#   sql_end: coalesce(${first_response_time_raw},CURRENT_TIMESTAMP::TIMESTAMP);;
-#   description: "Time since ticket SLA timer started until FRT"
-# }
 
   dimension_group: time_since_assigned {
     type: duration
@@ -464,23 +451,6 @@ view: +fact_jira_issues {
     description: "Calculate if ticket resolution is inside/outside SLA for 'L3 Processing Time'"
   }
 
-# dimension: sla_frt {
-#   type: string
-#   label: "SLA First Response Time"
-#   sql: case
-#         when  (${issue_project_key} in ('OSHD','ESD','FSD','CSD','EEXEOR','FRSD','IPO','LSD') AND ${priority} = 'Urgent' AND ${hours_first_response_time_calculation} > 1)
-#               then 'Outside SLA'
-#         when  (${issue_project_key} in ('OSHD','ESD','FSD','CSD','EEXEOR','FRSD','IPO','LSD') AND ${priority} = 'High' AND ${hours_first_response_time_calculation} > 4)
-#               then 'Outside SLA'
-#         when  (${issue_project_key} in ('OSHD','ESD','FSD','CSD','EEXEOR','FRSD','IPO','LSD') AND ${priority} = 'Medium' AND ${hours_first_response_time_calculation} > 12)
-#               then 'Outside SLA'
-#         when  (${issue_project_key} in ('OSHD','ESD','FSD','CSD','EEXEOR','FRSD','IPO','LSD') AND ${priority} = 'Low' AND ${days_first_response_time_calculation} > 1)
-#               then 'Outside SLA'
-#         else 'Inside SLA'
-#         end;;
-#   description: "Calculate if ticket FRT is inside/outside SLA"
-# }
-#
   dimension: created_month_half {
     type: string
     sql:  case
@@ -547,6 +517,7 @@ view: +fact_jira_issues {
     type: yesno
     sql:  case
       when ${resolution_day_raw} < ${due_date_raw} then true end;;
+    description: "True if resolution date is before due date"
   }
 
 
@@ -613,14 +584,14 @@ view: +fact_jira_issues {
     sql: datediff('minute', ${created_day_time}, current_timestamp()) / 60 / 24 > 14 ;;
   }
 
-  dimension: is_created_day_between_5_days_end_of_month {
-    type: yesno
-    sql: case
-              when ${created_day_date} > last_day(${created_day_date}::date) - interval '5 days'
-              or ${created_day_date} < last_day(dateadd(month, -1,${created_day_date})::date) + interval '6 days'
-            then true
-          end ;;
-  }
+# dimension: is_created_day_between_5_days_end_of_month {
+#   type: yesno
+#   sql: case
+#             when ${created_day_date} > last_day(${created_day_date}::date) - interval '5 days'
+#             or ${created_day_date} < last_day(dateadd(month, -1,${created_day_date})::date) + interval '6 days'
+#           then true
+#         end ;;
+# }
 
 #######################
 #      MEASURES       #
@@ -650,6 +621,7 @@ view: +fact_jira_issues {
     type: count_distinct
     sql: case when ${is_incorrectly_requested} = 'Yes' then ${id} end ;;
     drill_fields: [issue_detail*]
+    description: "Total Incorretly Escalated"
   }
 
   measure: incorrectly_requested_percentage {
@@ -657,73 +629,62 @@ view: +fact_jira_issues {
     value_format: "0.0%"
     sql: ${count_incorrectly_requested}* 1.0 /NULLIF(${count},0) ;;
     drill_fields: [issue_detail*]
+    description: "% Incorretly Requested"
   }
 
-  measure: bug_percentage {
-    type: number
-    value_format: "0.0%"
-    sql: ${count_bugs}* 1.0 /NULLIF(${count},0) ;;
-    drill_fields: [issue_detail*]
-  }
+ measure: bug_percentage {
+   type: number
+   value_format: "0.0%"
+   sql: ${count_bugs}* 1.0 /NULLIF(${count},0) ;;
+   drill_fields: [issue_detail*]
+  description: "% issue type = 'bug' Over total"
+ }
 
 
   measure: count_cs_dev_bug {
     type: count_distinct
     sql: case when ${is_cs_dev_bug} = 'Yes' then ${id} end ;;
+    description: "Total CS-DEV & issue type = 'bug'"
   }
 
-  measure: count_cs_dev_tickets {
-    type: count_distinct
-    sql: case
-            when ${project_name} = 'CS-DEV' then ${id}
-            when ${OPS_SD_SubCategory} = 'TechOps - Product Bug Reporting & Technical Operations Request' then ${id}
-        end ;;
-    #filters: {
-    #  field: project_name
-    #  value: "CS-DEV"
-    #}
-      drill_fields: [csdev_detail*]
-    }
+measure: count_cs_dev_tickets {
+  type: count_distinct
+  sql: case
+          when ${project_name} = 'CS-DEV' then ${id}
+          when ${OPS_SD_SubCategory} = 'TechOps - Product Bug Reporting & Technical Operations Request' then ${id}
+      end ;;
+    drill_fields: [csdev_detail*]
+  description: "Total CS-DEV"
+  }
 
+   measure: cs_dev_tickets_rate {
+     type: number
+     value_format: "0.0%"
+     sql: ${count_cs_dev_tickets}* 1.0 /NULLIF(${count},0) ;;
+     drill_fields: [csdev_detail*]
+    description: "% CS-DEV Over total"
+   }
 
+   measure: cs_dev_production_bug_rate {
+     type: number
+     value_format: "0.0%"
+     sql: ${count_cs_dev_bug}* 1.0 /NULLIF(${count},0) ;;
+     drill_fields: [csdev_detail*]
+    description: "% production bug Over total"
+   }
 
-
-    measure: cs_dev_tickets_rate {
-      type: number
-      value_format: "0.0%"
-      sql: ${count_cs_dev_tickets}* 1.0 /NULLIF(${count},0) ;;
-      drill_fields: [csdev_detail*]
-    }
-
-    measure: cs_dev_production_bug_rate {
-      type: number
-      value_format: "0.0%"
-      sql: ${count_cs_dev_bug}* 1.0 /NULLIF(${count},0) ;;
-      drill_fields: [csdev_detail*]
-    }
-
-
-    measure: count_bugs {
-      type: count_distinct
-      sql: case when ${issue_type_is_bug} = 'Yes' then ${id} end ;;
-      drill_fields: [issue_detail*]
-    }
-
-
-#  measure: count_reopened {
-#    type: count_distinct
-#    sql: case when ${is_reopened} = 'Yes' then ${id} end ;;
-#    filters: {
-#      field: is_reopened
-#      value: "yes"
-#    }
-#    drill_fields: [reopen_detail*]
-#  }
+   measure: count_bugs {
+     type: count_distinct
+     sql: case when ${issue_type_is_bug} = 'Yes' then ${id} end ;;
+     drill_fields: [issue_detail*]
+    description: "Total with issue type = 'bug'"
+   }
 
     measure: reopen_rate {
       type: number
       value_format: "0.0%"
       sql: ${count_reopened}* 1.0 /NULLIF(${count},0) ;;
+      description: "% Reopened Over total"
 
     }
 
@@ -732,21 +693,8 @@ view: +fact_jira_issues {
       type: count_distinct
       sql: ${created_day_date} ;;
       drill_fields: [issue_detail* ]
+      description: "Count Distinct Dates"
     }
-
-
-#
-#measure: count_reopened {
-#  type: sum
-#  sql: CASE
-#          WHEN times_reopened is not null THEN 1
-#          ELSE 0
-#       END;;
-#  drill_fields: [issue_detail*]
-#}
-#
-#
-
 
     measure: count {
       type: count
@@ -779,6 +727,7 @@ view: +fact_jira_issues {
     measure: total_story_points {
       type: sum
       sql: ${TABLE}."STORY_POINTS" ;;
+      description: "Total Story Points"
     }
 
     measure: count_outside_sla {
@@ -792,6 +741,7 @@ view: +fact_jira_issues {
         value: "Outside SLA"
       }
       drill_fields: [issue_detail*]
+      description: "Total TTR SLA Breached"
     }
 
     measure: count_outside_sla_frt {
@@ -805,6 +755,7 @@ view: +fact_jira_issues {
         value: "Outside SLA"
       }
       drill_fields: [issue_detail*]
+      description: "Total FRT SLA Breached"
     }
 
     measure: count_outside_sla_frt_ttr {
@@ -818,20 +769,22 @@ view: +fact_jira_issues {
         value: "Outside SLA"
       }
       drill_fields: [issue_detail*]
+      description: "Total FRT & TTR SLA Breached"
+
     }
 
-    measure: count_outside_sla_temporary {
-      type: count_distinct
-      label: "Count Outside SLA OSHD (Questions & Issues/ Customer Requests) "
-      sql: case
-          when ${sla_calculation_temporary} = 'Outside SLA' then ${id}
-    end;;
-      filters: {
-        field: sla_calculation_temporary
-        value: "Outside SLA"
-      }
-      drill_fields: [issue_detail*]
-    }
+   measure: count_outside_sla_temporary {
+     type: count_distinct
+     label: "Count Outside SLA OSHD (Questions & Issues/ Customer Requests) "
+     sql: case
+         when ${sla_calculation_temporary} = 'Outside SLA' then ${id}
+   end;;
+     filters: {
+       field: sla_calculation_temporary
+       value: "Outside SLA"
+     }
+     drill_fields: [issue_detail*]
+   }
 
     measure: count_outside_sla_total_processing_time {
       type: count_distinct
@@ -844,6 +797,7 @@ view: +fact_jira_issues {
         value: "Outside SLA"
       }
       drill_fields: [issue_detail*]
+      description: "Total TPT SLA Breached"
     }
 
     measure: count_outside_sla_total_resolution_time {
@@ -857,6 +811,7 @@ view: +fact_jira_issues {
         value: "Outside SLA"
       }
       drill_fields: [issue_detail*]
+      description: "Total with Total Resolution Time SLA Breached"
     }
 
     measure: count_outside_sla_pending_requestor_sla {
@@ -870,6 +825,7 @@ view: +fact_jira_issues {
         value: "Outside SLA"
       }
       drill_fields: [issue_detail*]
+      description: "Total Pending Requestor SLA Breached"
     }
 
     measure: count_outside_l3_processing_time {
@@ -883,6 +839,7 @@ view: +fact_jira_issues {
         value: "Outside SLA"
       }
       drill_fields: [issue_detail*]
+      description: "Total L3 Processing Time SLA Breached"
     }
 
     measure: count_is_any_coreops_sla_breached {
@@ -897,6 +854,7 @@ view: +fact_jira_issues {
         value: "Yes"
       }
       drill_fields: [issue_detail*]
+      description: "Total Any CoreOps SLA Breached"
     }
 
     measure: count_is_coreops_sla_response_breached {
@@ -911,6 +869,7 @@ view: +fact_jira_issues {
         value: "Yes"
       }
       drill_fields: [issue_detail*]
+      description: "Total CoreOps SLA Response Breached"
     }
 
     measure: count_is_coreops_sla_resolution_breached {
@@ -925,12 +884,14 @@ view: +fact_jira_issues {
         value: "Yes"
       }
       drill_fields: [issue_detail*]
+      description: "Total CoreOps SLA Resolution Breached"
     }
 
     measure: count_and_percentage_hovering {
       type: count
       drill_fields: [issue_detail*]
       html: {{ rendered_value }} ({{ count_percent._rendered_value }});;
+      description: "Total & shows % when hovering"
     }
 
     measure: number_of_open_issues {
@@ -940,6 +901,7 @@ view: +fact_jira_issues {
         field: status_category
         value: "-Done"
       }
+      description: "Total not in closed category"
       drill_fields: [issue_detail*]
     }
 
@@ -950,12 +912,14 @@ view: +fact_jira_issues {
         field: status_category
         value: "Done"
       }
+      description: "Total in closed category"
       drill_fields: [issue_detail*]
     }
 
     measure: distinct_issues {
       type: count_distinct
       sql: ${id} ;;
+      description: "Counts distinct"
       drill_fields: [issue_detail*]
     }
 
@@ -966,6 +930,7 @@ view: +fact_jira_issues {
         field: is_l3_escalated
         value: "yes"
       }
+      description: "Counts tickets with tag l3_escalated"
       drill_fields: [issue_detail*]
     }
 
@@ -976,6 +941,7 @@ view: +fact_jira_issues {
       value_format: "0.0%"
       sql: ${count_l3_escalated}* 1.0 /NULLIF(${count},0) ;;
       drill_fields: [issue_detail*]
+      description: "% with L3_escalated tag Over total"
     }
 
   measure: count_declined {
@@ -1009,11 +975,11 @@ view: +fact_jira_issues {
     sql: case
           when ${was_reopened} = true then ${id}
     end;;
-    description: "Counts tickets labeled as re-opened"
     filters: {
       field: was_reopened
       value: "Yes"
     }
+    description: "Counts tickets labeled as re-opened"
     drill_fields: [issue_detail*]
   }
 
@@ -1365,6 +1331,7 @@ view: +fact_jira_issues {
           else 0
         end;;
       drill_fields: [issue_detail*]
+      description: "Total where team_handling = 'Service OPS'"
     }
 
     measure: count_escalated {
@@ -1374,6 +1341,7 @@ view: +fact_jira_issues {
           else 0
         end;;
       drill_fields: [issue_detail*]
+      description: "Total that where ever in escalated status"
     }
 
     measure: escalated_pct {
@@ -1392,6 +1360,7 @@ view: +fact_jira_issues {
           else 0
         end;;
       drill_fields: [issue_detail*]
+      description: "Total where team_handling = 'Payments team'"
     }
 
     measure: number_of_tasks {
@@ -1401,6 +1370,7 @@ view: +fact_jira_issues {
       THEN ${id}
       END ;;
       drill_fields: [issue_detail*]
+      description: "Total with issue_type = 'Task'"
     }
 
     measure: done_vs_total_issues {
@@ -1408,17 +1378,19 @@ view: +fact_jira_issues {
       value_format: "0.0%"
       sql:${number_of_closed_issues}/NULLIF(${distinct_issues},0);;
       drill_fields: [issue_detail*]
+      description: "% Closed Over Total"
     }
 
-    measure: closed_vs_open_rate {
-      type: number
-
-    }
+   # measure: closed_vs_open_rate {
+   #   type: number
+#
+   # }
 
     measure: count_percent {
       type: percent_of_total
       sql: ${count} ;;
       drill_fields: [issue_detail*]
+      description: "Displays % over Total"
     }
 
     measure: avg_hs_to_resolution {
@@ -1494,6 +1466,7 @@ view: +fact_jira_issues {
         value: "Yes"
       }
       drill_fields: [issue_detail*]
+      description: "Total resolved before target end date"
     }
 
     measure: count_perc_resolved_before_target_end {
@@ -1502,15 +1475,16 @@ view: +fact_jira_issues {
       value_format: "0.0%"
       sql: ${count_resolved_before_target_end}* 1.0 /NULLIF(${count},0);;
       drill_fields: [issue_detail*]
+      description: "% resolved before target end date"
     }
 
-    measure: count_created_near_eom {
-      type: count_distinct
-      label: "Count Created near EOM (±5 days)"
-      sql: case when ${is_created_day_between_5_days_end_of_month} = true then ${id} end ;;
-      filters: [is_created_day_between_5_days_end_of_month: "Yes"]
-      drill_fields: [issue_detail*]
-    }
+ #  measure: count_created_near_eom {
+ #    type: count_distinct
+ #    label: "Count Created near EOM (±5 days)"
+ #    sql: case when ${is_created_day_between_5_days_end_of_month} = true then ${id} end ;;
+ #    filters: [is_created_day_between_5_days_end_of_month: "Yes"]
+ #    drill_fields: [issue_detail*]
+ #  }
 
     measure: count_created_mtd {
       type: count_distinct
@@ -1555,10 +1529,10 @@ view: +fact_jira_issues {
 
     # SETS
 
-    set: csdev_detail {
-      fields: [jira_issue_link, created_day_date, times_reopened, status_name,status_category, priority,issue_category,team_handling, assignee,issue_type, project_name, issue_summary ]
+   set: csdev_detail {
+     fields: [jira_issue_link, created_day_date, times_reopened, status_name,status_category, priority,issue_category,team_handling, assignee,issue_type, project_name, issue_summary ]
 
-    }
+   }
 
 
     set: reopen_detail {

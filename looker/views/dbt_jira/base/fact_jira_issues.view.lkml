@@ -5,6 +5,7 @@ view: fact_jira_issues {
 
   dimension_group: created_day{
     type: time
+    label: "Created At"
     timeframes: [
       raw,
       time,
@@ -20,11 +21,12 @@ view: fact_jira_issues {
     #convert_tz: no
     #datatype: date
     sql: ${TABLE}."CREATED_AT" ;;
-    description: "Issue Creation"
+    description: "This dimension represents the timestamp when an issue was created. It provides information about the exact date and time an issue was initially reported or registered within the system. The dimension offers various timeframes for analysis, from raw timestamp to higher-level time units like hour, day, week, month, quarter, and year. This information is valuable for understanding the distribution of issue creation over different time intervals and identifying any patterns or trends in issue creation over time."
   }
 
 dimension_group: sla_start_timer{
   type: time
+  label: "SLA Started At"
   timeframes: [
     raw,
     time,
@@ -39,11 +41,12 @@ dimension_group: sla_start_timer{
   #convert_tz: no
   #datatype: date
   sql: ${TABLE}."SLA_STARTING_TIMER" ;;
-  description: "Considers latest Creation/Reopening Date to start timing SLA Calculation"
+  description: "Timestamp when the SLA (Service Level Agreement) calculation for an issue started. The timestamp considers the latest creation or reopening date to start the SLA timing"
 }
 
   dimension: sla_start_timer_category {
     type: string
+    label: "SLA Started at Category"
     sql: ${TABLE}."SLA_STARTING_TIMER_CATEGORY" ;;
     description: "SLA Start Date for the last 30days or 30 days +"
   }
@@ -51,6 +54,7 @@ dimension_group: sla_start_timer{
 
  dimension_group: first_response_time{
    type: time
+   label: "First Response at"
    timeframes: [
      raw,
      time,
@@ -68,6 +72,7 @@ dimension_group: sla_start_timer{
 
   dimension_group: first_assigned {
     type: time
+    label: "First Assigned at"
     timeframes: [
       raw,
       time,
@@ -85,6 +90,7 @@ dimension_group: sla_start_timer{
 
   dimension_group: resolution_day{
     type: time
+    label: "Resolved at"
     timeframes: [
       raw,
       time,
@@ -102,6 +108,7 @@ dimension_group: sla_start_timer{
 
   dimension_group: due_date{
     type: time
+    label: "Due Date at"
     timeframes: [
       raw,
       time,
@@ -126,18 +133,21 @@ dimension_group: sla_start_timer{
 
 
  dimension: issue_project_key {
+   label: "Project Key"
    type: string
    sql: ${TABLE}."PROJECT_KEY" ;;
   description: "JIRA Project Key Identifier"
  }
 
   dimension: issue_key {
+    label: "Issue Key"
     type: string
     sql: ${TABLE}."ISSUE_KEY"  ;;
     description: "Issue Key identifier in Jira"
   }
 
   dimension: fincrime_type_of_review_requested {
+    label: "Fincrime Type of Review Requested"
     type: string
     sql: ${TABLE}."FINCRIME_TYPE_OF_REVIEW_REQUESTED"  ;;
     description: "Categorical field which indicates the type of fincrime review requested on a ticket"
@@ -145,23 +155,27 @@ dimension_group: sla_start_timer{
 
     dimension: fincrime_type_of_fraud_incident {
     type: string
+      label: "Fincrime Type of Fraud Incident"
     sql: ${TABLE}."FINCRIME_TYPE_OF_FRAUD_INCIDENT"  ;;
     description: "Categorical field which indicates the type of fincrime fraud incident on a ticket"
   }
 
   dimension: fincrime_accounts_count {
+    label: "Fincrime Account Count"
     type: number
     sql: ${TABLE}."FINCRIME_ACCOUNTS_COUNT"  ;;
     description: "Numerical field which indicates the number of accounts being reviewed in the ticket"
   }
 
   dimension: team_name {
+      label: "Team Name"
       type: string
       sql: ${TABLE}."PROJECT_NAME" ;;
       description: "Indicates Team/Project Name"
     }
 
   dimension: priority {
+      label: "Priority"
       type: string
       sql: ${TABLE}."PRIORITY" ;;
       description: "Urgent, high, medium, low or no priority"
@@ -169,6 +183,7 @@ dimension_group: sla_start_timer{
   }
 
   dimension: priority_order {
+      label: "Priority Order"
       type: string
       sql: ${TABLE}."PRIORITY_ORDER" ;;
       description: "1) Urgent, 2) High, 3) Medium, 4) Low, 5) No priority"
@@ -176,36 +191,42 @@ dimension_group: sla_start_timer{
   }
 
   dimension: project_category {
+    label: "Priority Category"
     type: string
     sql: ${TABLE}."PROJECT_CATEGORY" ;;
     description: "If project is related to product."
   }
 
   dimension: status_category {
+    label: "Status Category"
     type: string
     sql: ${TABLE}."STATUS_CATEGORY" ;;
     description: "To Do, In Progress, Done."
   }
 
   dimension: epic_name {
+    label: "Epic Name"
     type: string
     sql: ${TABLE}."EPIC_NAME" ;;
     description: "Epic Issue name"
   }
 
   dimension: epic_key {
+    label: "Epic Key"
     type: string
     sql: ${TABLE}."EPIC_KEY" ;;
     description: "Epic key"
   }
 
   dimension: top_epic_name {
+    label: "Top Epic Name"
     type: string
     sql: ${TABLE}."TOP_EPIC_NAME" ;;
     description: "Top epic name"
   }
 
    dimension: top_epic_key {
+    label: "Top Epic Key"
     type: string
     sql: ${TABLE}."TOP_EPIC_KEY" ;;
     description: "Top epic key"

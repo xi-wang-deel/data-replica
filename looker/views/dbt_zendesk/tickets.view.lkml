@@ -18,6 +18,7 @@ view: tickets{
       url: "/dashboards/zendesk::ticket_lookup?Ticket={{ value }}"
       icon_url: "http://www.looker.com/favicon.ico"
     }
+    description: "Primary Key Ticket identifier used by Zendesk"
   }
 
   dimension: id_direct_link {
@@ -25,6 +26,7 @@ view: tickets{
     sql: ${id} ;;
     hidden: no
     html: <a href="https://letsdeel.zendesk.com/agent/tickets/{{ value }}" target="_blank"><img src="http://www.google.com/s2/favicons?domain=www.zendesk.com" height=16 width=16> {{ value }}</a> ;;
+    description: "Hyperlink to view ticket in Zendesk"
   }
 
   dimension: ticket_linked_organization_id {
@@ -78,12 +80,14 @@ view: tickets{
       month_name
     ]
     sql: ${TABLE}.created_at ;;
+    description: "This dimension represents the timestamp when an issue was created. It provides information about the exact date and time an issue was initially reported or registered within the system. The dimension offers various timeframes for analysis, from raw timestamp to higher-level time units like hour, day, week, month, quarter, and year. This information is valuable for understanding the distribution of issue creation over different time intervals and identifying any patterns or trends in issue creation over time."
   }
 
   dimension: created_30m_interval {
     type: date_time
     sql: ${TABLE}.created_half_interval ;;
     html: {{ rendered_value | date: "%R" }};;
+    description: "This dimension groups the creating timestamp in 30 minutes intervals."
   }
 
   dimension: custom_root_cause_support {
@@ -1799,15 +1803,15 @@ view: tickets{
 
   dimension: has_hygiene_incident {
     group_label: "CX hygiene dimensions"
-    hidden: yes
+    #hidden: yes
     type: yesno
-    sql: ${incident_type} is not null ;;
+    sql: ${tag_l1_incident_at_raw} is not null ;;
   }
 
   dimension: has_manager_reviewed {
     group_label: "CX hygiene dimensions"
     type: yesno
-    sql: ${TABLE}.has_manager_reviewed ;;
+    sql: ${TABLE}.has_manager_reviewed is not null and ${TABLE}.has_manager_reviewed != false ;;
   }
 
   dimension: reason_for_incident_and_action {
@@ -4799,7 +4803,6 @@ view: tickets{
     sql: ${minutes_to_solve};;
     filters: [is_solved: "Yes"]
     drill_fields: [response_detail3*]
-    #link: {label: "p90"  url: "{{ minutes_to_solve_p90._link }}&f[tickets.minutes_to_solve_p90]>p90&sorts=tickets.minutes_to_solve+desc"}
   }
 
   measure: days_to_solve_p90 {
@@ -5016,27 +5019,6 @@ view: tickets{
     }
     drill_fields: [response_detail*]
   }
-
-#####proxy temporary calculations for
-
-# measure: avg_minutes_to_chats_proxy_first_assigment {
-#   type: average
-#   sql: ${minutes_to_chats_proxy_first_assigment} ;;
-#   value_format_name: decimal_2
-#   filters: {
-#     field: is_responded_to
-#     value: "Yes"
-#   }
-#   drill_fields: [response_detail*]
-# }
-
-# measure: avg_hours_to_chats_proxy_first_assigment {
-#   type: average
-#   sql: ${hours_to_chats_proxy_first_assigment} ;;
-#   value_format_name: decimal_2
-#   drill_fields: [response_detail*]
-# }
-############
 
   measure: avg_hs_to_first_assigment {
     type: average
@@ -6147,6 +6129,7 @@ view: tickets{
     filters: [has_hygiene_incident: "Yes"]
     sql:case when ${has_hygiene_incident} = 'Yes' then ${id} end;;
     drill_fields: [hygiene_detail*]
+    description: "Total Hygiene Incidents (with incident tag)"
   }
 
   measure: count_hygiene_incidents_reviewed {
@@ -6157,6 +6140,7 @@ view: tickets{
     filters: [has_manager_reviewed: "Yes"]
     sql:case when ${has_manager_reviewed} = 'Yes' then ${id} end;;
     drill_fields: [hygiene_detail*]
+    description: "Total Hygiene Incidents Reviewed by Manager (checkbox in ticket is marked)"
   }
 
   measure: count_hygiene_incidents_not_reviewed {
@@ -6167,6 +6151,7 @@ view: tickets{
     filters: [has_manager_reviewed: "No"]
     sql:case when ${has_manager_reviewed} = 'No' then ${id} end;;
     drill_fields: [hygiene_detail*]
+    description: "Total Hygiene Incidents Reviewed by Manager (checkbox in ticket is blank)"
   }
 
 
