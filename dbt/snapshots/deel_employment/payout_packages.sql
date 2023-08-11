@@ -2,7 +2,7 @@
 
 {{
   config(
-    tags = ['daily'],
+    tags = ['bi_daily'],
     target_schema = 'deel_employment',
     unique_key = 'id',
     strategy = 'check',

@@ -6,9 +6,11 @@
     unique_key = 'payments_transaction_id',
     strategy = 'check',
     check_cols = 'all',
+    enabled = false,
   )
 }}
 
+-- this snapshot is disabled
 
 select
     payments_transaction_id,
