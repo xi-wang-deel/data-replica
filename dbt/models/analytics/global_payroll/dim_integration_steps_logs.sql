@@ -3,19 +3,19 @@
 {{ config(
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = 'gp_integration',
+    schema = 'global_payroll',
     unique_key = 'integration_steps_logs_id',
     tags = ['hourly']
 ) }}
 
 with gp_integration_steps_logs as (
-    select
-        *
+    select *
     from {{ ref('stg_deel_gp_integration__integration_steps_logs') }}
-)
+),
 
-select
-    -- IDs
+final as (
+    select
+        -- IDs
         integration_steps_logs_id,
         entity_id,
         contract_oid,
@@ -37,4 +37,8 @@ select
         checked_at
 
         -- Semi-structured data
-from gp_integration_steps_logs
+    from gp_integration_steps_logs
+)
+
+select *
+from final
