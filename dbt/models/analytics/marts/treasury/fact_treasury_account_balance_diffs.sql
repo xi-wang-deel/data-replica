@@ -19,7 +19,7 @@ with date_spine as (
     where
         d.date >= '2021-01-01'
         and d.date <= current_date()
-        and d.date >= a.opening_date
+        and d.date >= date_trunc(day, a.opening_date)
 ),
 
 last_treasury_balance as (

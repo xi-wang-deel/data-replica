@@ -187,5 +187,5 @@ from
         on c.contractor_profile_id = w.withdrawer_profile_id
     where w.status = 'paid'
         and w.purpose not in ('client_refund')
-        and p.created_at <= dateadd(day, -14, current_date())
+
 

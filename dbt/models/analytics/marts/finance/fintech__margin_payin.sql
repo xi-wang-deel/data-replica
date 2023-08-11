@@ -119,7 +119,6 @@ final as (
         and i.is_parent_invoice = true
         and i.type not in ('REFUND_STATEMENT', 'CREDIT_NOTE')
         and i.status = 'paid'
-        and i.paid_at <= dateadd(day, -14, current_date())
 )
 
 select *
