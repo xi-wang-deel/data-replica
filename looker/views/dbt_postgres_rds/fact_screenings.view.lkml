@@ -45,11 +45,6 @@ view: fact_screenings {
     sql: ${TABLE}."IS_MANUAL_UPDATE" ;;
   }
 
-  dimension: parameters {
-    type: string
-    sql: ${TABLE}."PARAMETERS" ;;
-  }
-
   dimension: response {
     type: string
     sql: ${TABLE}."RESPONSE" ;;

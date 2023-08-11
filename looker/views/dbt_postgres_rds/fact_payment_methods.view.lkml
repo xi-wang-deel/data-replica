@@ -41,11 +41,6 @@ view: fact_payment_methods {
     sql: ${TABLE}."ORGANIZATION_ID" ;;
   }
 
-  dimension: payload {
-    type: string
-    sql: ${TABLE}."PAYLOAD" ;;
-  }
-
   dimension: payment_method {
     type: string
     sql: ${TABLE}."PAYMENT_METHOD" ;;

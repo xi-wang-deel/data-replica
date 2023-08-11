@@ -13,7 +13,6 @@ with final as (
         profile_id,
         is_default,
         payment_method,
-        payload,
         bank_details_name,
         bank_details_email,
         bank_details_currency,

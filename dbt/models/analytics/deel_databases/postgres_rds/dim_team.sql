@@ -15,6 +15,7 @@ with final as (
         owner_id,
         name,
         company,
+        team_countries_array,
         country,
         pic_url,
         deel_fee_percent,

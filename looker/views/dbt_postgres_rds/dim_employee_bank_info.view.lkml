@@ -67,11 +67,6 @@ view: dim_employee_bank_info {
     sql: ${TABLE}."EMPLOYEE_PROFILE_ID" ;;
   }
 
-  dimension: payload {
-    type: string
-    sql: ${TABLE}."PAYLOAD" ;;
-  }
-
   dimension: status {
     type: string
     sql: ${TABLE}."STATUS" ;;

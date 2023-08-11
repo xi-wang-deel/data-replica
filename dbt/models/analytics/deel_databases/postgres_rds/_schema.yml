@@ -42,9 +42,6 @@ models:
       - name: payment_method
         description: "'bank_transfer'"
 
-      - name: payload
-        description: "json of payment method info"
-
       - name: bank_details_name
         description: "Bank payee name"
 
@@ -817,9 +814,6 @@ models:
       - name: is_cross_border
         description: "True if the payment method is a cross border method"
 
-      - name: payload
-        description: "json of payment method info"
-
       - name: verification_status
         description: "'completed', 'new', 'verified', 'verification_failed'"
 
@@ -855,9 +849,6 @@ models:
 
       - name: type
         description: "Type of the change"
-
-      - name: payload
-        description: "json of the profile change info"
 
       - name: created_at
         description: ""
@@ -1663,9 +1654,6 @@ models:
 
       - name: type
         description: "Type of the screening"
-
-      - name: parameters
-        description: "Parameters we send to the third party verification"
 
       - name: response
         description: "The response from the third party verification"

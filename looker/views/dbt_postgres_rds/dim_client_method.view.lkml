@@ -52,11 +52,6 @@ view: dim_client_method {
     sql: ${TABLE}."IS_DEFAULT" ;;
   }
 
-  dimension: payload {
-    type: string
-    sql: ${TABLE}."PAYLOAD" ;;
-  }
-
   dimension: payment_method {
     type: string
     sql: ${TABLE}."PAYMENT_METHOD" ;;
