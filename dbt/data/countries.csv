@@ -153,10 +153,10 @@ MA,MAR,Morocco,Morocco,504,Kingdom of Morocco,,EMEA,Africa,TRUE,Moroccan Dirham,
 MZ,MOZ,Mozambique,Mozambique,508,Republic of Mozambique,,EMEA,Africa,TRUE,Metical,MZM,508,Medium,MEA,Africa,mozambique
 MM,MMR,Myanmar,Myanmar,104,Republic of Myanmar,,APAC,APAC,FALSE,Kyat,MMK,104,Extreme,APAC,APAC-T2,myanmar
 NA,NAM,Namibia,Namibia,516,Republic of Namibia,,EMEA,Africa,TRUE,Namibia Dollar,NAD,516,High,MEA,Africa,namibia
-NR,NRU,Nauru,Nauru,520,Republic of Nauru,,APAC,APAC,TRUE,Australian Dollar,AUD,36,Low,APAC,APAC-T2,
-NP,NPL,Nepal,Nepal,524,Federal Democratic Republic of Nepal,,APAC,APAC,TRUE,Nepalese Rupee,NPR,524,Medium,APAC,APAC-T2,
-NL,NLD,Netherlands,Netherlands,528,Kingdom of the Netherlands,,EMEA,Europe,TRUE,Euro,EUR,978,Low,EU,EMEA-T1,nepal
-NC,NCL,New Caledonia,New Caledonia,540,,,APAC,APAC,TRUE,CFP Franc,XPF,953,Low,APAC,APAC-T2,netherlands
+NR,NRU,Nauru,Nauru,520,Republic of Nauru,,APAC,APAC,TRUE,Australian Dollar,AUD,36,Low,APAC,APAC-T2,nauru
+NP,NPL,Nepal,Nepal,524,Federal Democratic Republic of Nepal,,APAC,APAC,TRUE,Nepalese Rupee,NPR,524,Medium,APAC,APAC-T2,nepal
+NL,NLD,Netherlands,Netherlands,528,Kingdom of the Netherlands,,EMEA,Europe,TRUE,Euro,EUR,978,Low,EU,EMEA-T1,netherlands
+NC,NCL,New Caledonia,New Caledonia,540,,,APAC,APAC,TRUE,CFP Franc,XPF,953,Low,APAC,APAC-T2,new_caledonia
 NZ,NZL,New Zealand,New Zealand,554,,,APAC,APAC,TRUE,New Zealand Dollar,NZD,554,Low,APAC,APAC-T1,new_zealand
 NI,NIC,Nicaragua,Nicaragua,558,Republic of Nicaragua,,LATAM,LATAM,TRUE,Cordoba Oro,NIO,558,High,LATAM,LATAM-T2,nicaragua
 NE,NER,Niger,Niger,562,Republic of the Niger,,EMEA,Africa,TRUE,CFA Franc BCEAO,XOF,952,Medium,MEA,Africa,niger
@@ -236,7 +236,7 @@ UG,UGA,Uganda,Uganda,800,Republic of Uganda,,EMEA,Africa,TRUE,Uganda Shilling,UG
 UA,UKR,Ukraine,Ukraine,804,,,EMEA,Europe,TRUE,Hryvnia,UAH,980,High,EU,EMEA-T3,ukraine
 AE,ARE,United Arab Emirates,United Arab Emirates,784,,,EMEA,Middle East,TRUE,UAE Dirham,AED,784,Low,MEA,EMEA-T2,united_arab_emirates
 GB,GBR,United Kingdom,United Kingdom,826,United Kingdom of Great Britain and Northern Ireland,,EMEA,Europe,TRUE,Pound Sterling,GBP,826,Low,EU,EMEA-T1,united_kingdom
-UM,UMI,United States Minor Outlying Islands,United States Minor Outlying Islands,581,,,APAC,APAC,FALSE,US Dollar,USD,840,Low,APAC,NAM-T2,united_states
+UM,UMI,United States Minor Outlying Islands,United States Minor Outlying Islands,581,,,APAC,APAC,FALSE,US Dollar,USD,840,Low,APAC,NAM-T2,
 UY,URY,Uruguay,Uruguay,858,Eastern Republic of Uruguay,,LATAM,LATAM,TRUE,Peso Uruguayo,UYU,858,Low,LATAM,LATAM-T2,uruguay
 UZ,UZB,Uzbekistan,Uzbekistan,860,Republic of Uzbekistan,,APAC,APAC,FALSE,Uzbekistan Sum,UZS,860,High,APAC,APAC-T2,uzbekistan
 VU,VUT,Vanuatu,Vanuatu,548,Republic of Vanuatu,,APAC,APAC,FALSE,Vatu,VUV,548,Extreme,APAC,APAC-T2,
