@@ -7,7 +7,7 @@ models:
       
       Slack Channel ID: C05BGTUMZ9Q
       
-      Staging model of integration steps logs model. Shows the integration steps of onboarding
+      Staging model of integration steps logs model. Shows the integration steps of onboarding process
 
     columns:
       - name: integration_steps_logs_id
