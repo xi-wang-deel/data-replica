@@ -3,7 +3,7 @@
 {{ config(
     materialized = 'view',
     schema = 'deel_gp_integration',
-    unique_key = 'contract_id',
+    unique_key = 'integration_steps_logs_id',
     tags = ['hourly']
 ) }}
 
