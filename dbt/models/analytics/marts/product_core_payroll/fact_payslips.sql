@@ -62,7 +62,7 @@ final as (
 
         -- Booleans
         iff(row_number() over (partition by eps.eor_contract_id order by eps.created_at desc) = 1, true, false) as is_most_recent,
-        iff(pp.uploader_id='-100', true, false) as is_integrated_api,
+        iff(pp.uploader_id = '-100', true, false) as is_api_integration,
 
 
         -- Dates
