@@ -184,6 +184,15 @@ integrations_first_active as ( -- minimum activated_at for any integration per o
     group by 1
 ),
 
+org_ic_discount_end_dates as ( -- latest IC discount end date per org
+    select
+        organization_id,
+        max(trial_end_at)::date as discount_ic_end_date
+    from {{ ref('fact_saas_fees') }}
+    where type = 'per_contract'
+    group by 1
+),
+
 ticket_sentiment_indicator as (
     select
         organization_id,
@@ -281,6 +290,7 @@ select
        po.has_early_invoice_processing,
        il.integrations,
        ia.first_integration_date,
+       oid.discount_ic_end_date,
        po.source,
        po.company_segment,
        po.owner_id as sf_account_owner_id,
@@ -447,6 +457,8 @@ from
         on ret.organization_id = po.organization_id
     left join rolling_ic_terminations as rit
         on rit.organization_id = po.organization_id
+    left join org_ic_discount_end_dates as oid
+        on oid.organization_id = po.organization_id
     left join ticket_sentiment_indicator as tsi
         on tsi.organization_id = po.organization_id
 
