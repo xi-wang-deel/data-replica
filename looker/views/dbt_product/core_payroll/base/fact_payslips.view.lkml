@@ -86,6 +86,11 @@ view: fact_payslips {
     sql: ${TABLE}."PAYSLIP_ID" ;;
   }
 
+  dimension: payroll_package_id {
+    type: number
+    sql: ${TABLE}."PAYROLL_PACKAGE_ID" ;;
+  }
+
   dimension_group: rejected {
     type: time
     timeframes: [
