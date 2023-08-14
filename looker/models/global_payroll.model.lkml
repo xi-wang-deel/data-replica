@@ -7,6 +7,8 @@ include: "../views/dbt_postgres_rds/*.view.lkml"
 include: "../views/dbt_global_payroll/*.view.lkml" ##to deprecate
 include: "../views/dbt_product/global_payroll/*/*.view.lkml"
 include: "../views/dbt_sales/*.view.lkml"
+include: "../views/dbt_product/core_payroll/*/*.view.lkml"
+include: "../views/dbt_eor/*.view.lkml"
 
 ################
 #---EXPLORES---#
@@ -103,4 +105,30 @@ explore: fact_gp_employments_activity {
     relationship: many_to_one
     sql_on: ${fact_gp_employments_activity.organization_id} = ${dim_organization.organization_id} ;;
   }
+}
+
+explore: fact_payslips {
+  label: "GP Payslips"
+
+  join: fact_eor_payslip_approvals {
+    view_label: "Payslip Approvals"
+    type: inner
+    relationship: one_to_one
+    sql_on: ${fact_payslips.payslip_id} = ${fact_eor_payslip_approvals.payslip_id} ;;
+  }
+
+  join: fact_contracts {
+    view_label: "Contracts"
+    type: inner
+    relationship: many_to_one
+    sql_on: ${fact_payslips.global_payroll_contract_id} = ${fact_contracts.contract_id} ;;
+  }
+
+  join: dim_legal_entity {
+    view_label: "Entity"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_contracts.client_legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
+  }
+
 }
