@@ -491,13 +491,13 @@ view: dim_organization {
   dimension: has_integration {
     type: yesno
     sql: ${TABLE}."HAS_INTEGRATION" ;;
-    description: "True if the organization added 1+ integrations."
+    description: "True if the organization added an integration."
   }
 
   dimension: has_active_integration {
     type: yesno
     sql: ${TABLE}."HAS_ACTIVE_INTEGRATION" ;;
-    description: "True if the organization activated 1+ integrations."
+    description: "True if the organization activated an integration."
   }
 
   dimension: is_using_api {
