@@ -973,6 +973,8 @@ final as ( -- final to combine all CTEs
                 then 'Finance Service Desk'
             when ilsp.project_key in ('OSHD', 'COHD') and coalesce(ilsp.issue_type, aifhf.oshd_request_type2) ilike '%RevOps - %'
                 then 'RevOps Service Desk'
+            when ilsp.project_key in ('OSHD', 'COHD') and coalesce(ilsp.issue_type, aifhf.oshd_request_type2) ilike '%Legal Corp - %'
+                then 'Legal Corp Service Desk'
         end as ops_service_help_desk_subgroup,
         case
             when ilsp.issue_type = 'Legal - EA/Redline' and ilsp.reporter_name = 'Deel Platform Bot' then 'on_platform'
