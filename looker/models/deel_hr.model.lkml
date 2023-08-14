@@ -128,7 +128,7 @@ explore: deel_hr_mass_edit_usage {
   join: dim_organization {
     view_label: "Organization"
     type: left_outer
-    relationship: many_to_many
+    relationship: many_to_one
     sql_on: ${deel_hr_mass_edit_usage.organization_id} = ${dim_organization.organization_id} ;;
   }
 }
