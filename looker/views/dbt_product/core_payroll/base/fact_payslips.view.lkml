@@ -153,6 +153,7 @@ view: fact_payslips {
     sql: ${TABLE}."UPLOADER_USER_ID" ;;
   }
 
+
   dimension: created_date_category {
     type: string
     sql: ${TABLE}."CREATED_DATE_CATEGORY" ;;
@@ -203,6 +204,12 @@ view: fact_payslips {
   dimension: is_uploaded_5_days_before_cycle_end {
     type: yesno
     sql: datediff(days, ${uploaded_time}, ${cycle_end_date}) >= 5 ;;
+  }
+
+  dimension: is_api_integration {
+    type: yesno
+    description: "Identifies whether the integration of payslips between payroll platforms was done via API"
+    sql: ${TABLE}."IS_API_INTEGRATION" ;;
   }
 
   #####################
