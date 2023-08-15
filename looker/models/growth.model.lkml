@@ -23,9 +23,9 @@ join: dim_country {
 
   join: marketing_campaigns {
     relationship: many_to_one
-    sql_on: ${attribution.utm_medium} = ${marketing_campaigns.utm_medium}
-          AND ${attribution.utm_source} = ${marketing_campaigns.utm_source}
-          AND ${attribution.utm_campaign} = ${marketing_campaigns.campaign_join_key};;
+    sql_on: lower(${attribution.utm_medium}) = lower(${marketing_campaigns.utm_medium})
+          AND lower(${attribution.utm_source}) = lower(${marketing_campaigns.utm_source})
+          AND lower(${attribution.utm_campaign}) = lower(${marketing_campaigns.campaign_join_key});;
   }
 }
 
@@ -39,9 +39,9 @@ explore: paid_marketing_performance {
 
   join: marketing_campaigns {
     relationship: many_to_one
-    sql_on: ${paid_marketing_performance.utm_medium} = ${marketing_campaigns.utm_medium}
-          AND ${paid_marketing_performance.utm_source} = ${marketing_campaigns.utm_source}
-          AND ${paid_marketing_performance.utm_campaign} = ${marketing_campaigns.campaign_join_key};;
+    sql_on: lower(${paid_marketing_performance.utm_medium}) = lower(${marketing_campaigns.utm_medium})
+          AND lower(${paid_marketing_performance.utm_source}) = lower(${marketing_campaigns.utm_source})
+          AND lower(${paid_marketing_performance.utm_campaign}) = lower(${marketing_campaigns.campaign_join_key});;
   }
 }
 
