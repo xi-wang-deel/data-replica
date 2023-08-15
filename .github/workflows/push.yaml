@@ -8,6 +8,7 @@ permissions:
   contents: read
 jobs:
   data:
+
     runs-on: [ global-general ]
     env:
       GITHUB_PULL_REQUEST: ${{ github.event.number }}
@@ -87,7 +88,10 @@ jobs:
           DBT_TARGET: /tmp/dbt_target
       - name: run adhoc sql
         run: |
-          export DATA_PROD_DOPPLER_SNOWFLAKE_DRONE_USER_PRIVATE_KEY_PASSPHRASE=${{env.DATA_PROD_DOPPLER_SNOWFLAKE_DRONE_USER_PRIVATE_KEY_PASSPHRASE}}
+          export DATA_PROD_DOPPLER_SNOWFLAKE_DRONE_USER_PRIVATE_KEY_PASSPHRASE=${{ env.DATA_PROD_DOPPLER_SNOWFLAKE_DRONE_USER_PRIVATE_KEY_PASSPHRASE }}
+          echo ${{ env.DATA_PROD_DOPPLER_SNOWFLAKE_DRONE_USER_PRIVATE_KEY_PASSPHRASE }}
+          echo $DATA_PROD_DOPPLER_SNOWFLAKE_DRONE_USER_PRIVATE_KEY_PASSPHRASE
+          echo "${{ env.DATA_PROD_DOPPLER_SNOWFLAKE_DRONE_USER_PRIVATE_KEY }}" >> "${{ env.PRIVATE_KEY_PATH }}"
           export PYTHONPATH=./orchestration
           pip3 install -r orchestration/adhoc_sql/requirements.txt
           python3 orchestration/adhoc_sql/run_sql.py adhoc
