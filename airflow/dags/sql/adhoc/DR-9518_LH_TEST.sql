@@ -1,0 +1,1 @@
+CREATE TABLE RAW.DATA_TEAM.LH_TESTO (a varchar);
