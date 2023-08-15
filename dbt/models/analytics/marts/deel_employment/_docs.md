@@ -40,6 +40,9 @@ Last payment date for the contract
 Expected pay date for eor entity. We take the min() end date from raw here in case there are multiple records
 {% enddocs %}
 
+{% docs deel_employment__dim_deel_employment_employments__registered_by_icp_date %}
+Date of employee's registered in the ICP system. It can be used as a employee`s onboarding date
+{% enddocs %}
 
 
 # fact_deel_employment_payroll_cycles

@@ -14,6 +14,7 @@ with employments as (
         e.employment_id,
         e.is_registered_by_icp,
         e.onboarding_due_date,
+        date_trunc('day',e.registered_by_icp_at) as registered_by_icp_date,
         cpp.registration_lead_time
     from
         {{ ref('stg_deel_employment__employments') }} as e
@@ -64,6 +65,7 @@ employment_cycle_flag as (
         emp.is_registered_by_icp,
         emp.onboarding_due_date,
         emp.registration_lead_time,
+        emp.registered_by_icp_date,
         first_cycle.cycle_start_date as starter_cycle_start_date,
         last_cycle.cycle_start_date as leaver_cycle_start_date,
         min(employment_cycles.cycle_start_date) as first_cycle_generated_start_date,
@@ -75,7 +77,7 @@ employment_cycle_flag as (
         on employment_cycles.employment_id = first_cycle.employment_id
     left join employments as emp
         on emp.employment_id = employment_cycles.employment_id
-    {{ dbt_utils.group_by(n=13) }}
+    {{ dbt_utils.group_by(n=14) }}
 ),
 
 employment_activity as (
@@ -93,6 +95,7 @@ employment_activity as (
         leaver_cycle_start_date,
         first_cycle_generated_start_date,
         last_cycle_generated_start_date,
+        registered_by_icp_date,
         date_trunc('month', first_cycle_generated_start_date) as activity_start_month,
         -- termination cycle (leaver) takes precedence in case of severance payment after
         date_trunc('month', coalesce(leaver_cycle_start_date, last_cycle_generated_start_date)) as activity_end_month
@@ -131,7 +134,8 @@ final as (
         employment_activity.first_cycle_generated_start_date,
         employment_activity.last_cycle_generated_start_date,
         employment_activity.activity_start_month,
-        employment_activity.activity_end_month
+        employment_activity.activity_end_month,
+        employment_activity.registered_by_icp_date
 
     from employment_activity
         left join entity_settings
