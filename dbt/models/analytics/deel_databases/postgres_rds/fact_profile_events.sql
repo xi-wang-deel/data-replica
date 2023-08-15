@@ -14,6 +14,7 @@ with final as (
         actor_id,
         actor_type,
         type,
+        to_varchar(payload) as payload,
         previous_event_value,
         new_event_value,
         payment_transaction_id,
