@@ -30,10 +30,20 @@ payroll_packages as (
     {{ ref('stg_deel_public__payroll_packages') }}
 ),
 
+employment as (
+    select
+        contract_oid,
+        eor_contract_id,
+        gp_contract_id
+    from
+    {{ ref('stg_deel_employment__employments') }}
+),
+
 final as (
     select
         -- IDs
         eps.payslip_id,
+        coalesce(ee_eor.contract_oid,ee_gp.contract_oid) as contract_oid,
         eps.payroll_package_id,
         eps.eor_contract_id,
         eps.global_payroll_contract_id,
@@ -86,6 +96,10 @@ final as (
             on lp_gp.global_payroll_contract_id = eps.global_payroll_contract_id
         left join payroll_packages as pp
             on pp.payroll_package_id = eps.payroll_package_id
+        left join employment as ee_eor
+            on ee_eor.eor_contract_id = eps.eor_contract_id
+        left join employment as ee_gp
+             on ee_gp.gp_contract_id = eps.global_payroll_contract_id
     where
         eps.eor_contract_id is not null
         or eps.global_payroll_contract_id is not null
