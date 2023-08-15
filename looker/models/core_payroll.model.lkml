@@ -36,6 +36,20 @@ explore: eor_offcycle_payroll_requests {
     fields: [adjustment_request_id, payroll_report_column_system_name, created_date, verified_date, verified_by, adjustment_category_group_name, escalation_description, escalation_reason]
   }
 
+  join: fact_contracts {
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${eor_offcycle_payroll_requests.contract_oid} = ${fact_contracts.contract_oid} ;;
+    fields: [fact_contracts.client_legal_entity_id]
+  }
+
+  join: dim_legal_entity {
+    view_label: "Legal Entity Name"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_contracts.client_legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
+    fields: [dim_legal_entity.legal_entity_name]
+  }
 }
 
 explore: employee_tax_documents {

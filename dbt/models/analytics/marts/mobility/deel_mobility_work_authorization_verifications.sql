@@ -10,8 +10,6 @@
   )
 }}
 
-
-
 with int_wav_sd as (
     select
         id,
@@ -60,6 +58,7 @@ final as (
         wav.id,
         pa.profile_id as applicant_profile_id,
         c.organization_id,
+        cs.contract_oid,
         ag.profile_id as agent_profile_id,
         ee.profile_id as employee_experience_profile_id,
         csm.profile_id as customer_success_profile_id,
@@ -84,24 +83,26 @@ final as (
         wav.created_at,
         wav.updated_at
     from
-        {{ ref("stg_deel_mobility__work_authorization_verifications") }} as wav
+        {{ ref('stg_deel_mobility__work_authorization_verifications') }} as wav
+        left join {{ ref('stg_deel_mobility__contracts') }} as cs
+            on cs.id = wav.contract_id
         left join pivot_wav_stage_duration as wsd
             on wsd.id = wav.id
         left join wav_decision_date as wdd
             on wdd.id = wav.id
-        left join {{ ref("stg_deel_mobility__visa_applicants") }} as ap
+        left join {{ ref('stg_deel_mobility__visa_applicants') }} as ap
             on ap.id = wav.applicant_id
-        left join {{ ref("stg_deel_mobility__companies") }} as c
+        left join {{ ref('stg_deel_mobility__companies') }} as c
             on c.company_id = wav.company_id
-        left join {{ ref("stg_deel_mobility__agents") }} as a
+        left join {{ ref('stg_deel_mobility__agents') }} as a
             on a.agent_id = wav.agent_id
         left join {{ ref('stg_deel_mobility__profiles') }} as ag
             on ag.id = a.profile_id
-        left join {{ ref("stg_deel_mobility__profiles") }} as pa
+        left join {{ ref('stg_deel_mobility__profiles') }} as pa
             on pa.id = ap.profile_id
-        left join {{ ref("stg_deel_mobility__profiles") }} as csm
+        left join {{ ref('stg_deel_mobility__profiles') }} as csm
             on csm.id = wav.customer_success_id
-        left join {{ ref("stg_deel_mobility__profiles") }} as ee
+        left join {{ ref('stg_deel_mobility__profiles') }} as ee
             on ee.id = wav.employee_experience_id
 )
 

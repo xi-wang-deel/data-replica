@@ -57,7 +57,7 @@ from contracts as c
         on do.organization_id = c.organization_id
     left join profiles p
         on p.profile_id = c.contractor_profile_id
-where do.entity_name = ('Deel (Master Org)')
+where do.entity_name = ('Deel Internal')
     and c.status = 'in_progress'
 )
 

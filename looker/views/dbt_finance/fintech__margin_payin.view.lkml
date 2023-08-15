@@ -26,6 +26,12 @@ view: fintech__margin_payin {
     description: "Currency of the parent invoice"
     sql: ${TABLE}."CURRENCY" ;;
   }
+  dimension: diff_paid_at_and_current_date{
+    type: number
+    label: "Diff: Paid Date - Current Date"
+    description: "difference between the paid date and the current date"
+    sql: datediff(day, ${paid_date}, current_date()) ;;
+  }
   dimension: financial_account_id {
     type: string
     description: "TMS Financial account ID"

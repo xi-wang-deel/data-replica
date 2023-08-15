@@ -74,4 +74,9 @@ view: fact_gp_activity {
     type: count
     drill_fields: []
   }
+
+  set: employee_drill_set {
+    fields: [entities.legal_entity_name, entities.country_code, organizations.company_name, contract_id, contract_type]
+  }
+
 }

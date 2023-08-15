@@ -15,7 +15,7 @@ with conversion as (
 
 payroll_invoices as (
   select
-    hr.hourly_report_id as report_id,
+    sr.servicereports_id as report_id,
     inv.invoice_id,
     inv.invoice_oid,
     inv.contract_id,
@@ -29,24 +29,28 @@ payroll_invoices as (
     inv.paid_at,
     inv.issued_at,
     inv.status,
-    iff(inv.currency_rates['rates'][hr.currency] is null and hr.currency like 'USD%', 1, inv.currency_rates['rates'][inv.currency]::numeric(38,8)) as rate,
+    1 as rate, --all US Payroll invoices works in USD
     inv.currency_rates['risks'][inv.currency]::numeric(38, 8) as fx_risks,
     inv.currency_rates['risk']::numeric(38, 8) as fx_risk,
     rate * (1 + coalesce(fx_risks, fx_risk, 0)) as fx_rate_from_invoice,
-    hr.currency as invoice_item_currency,
-    hr.contract_id as invoice_item_contract,
-    hr.type as invoice_item_type,
-    hr.description as invoice_item_description,
-    sum(iff(hr.type = 'foreign_currency_contract_fee', hr.total, 0)) as foreign_currency_contract_fee
+    'USD' as invoice_item_currency,
+    sr.contract_id as invoice_item_contract,
+    sr.type as invoice_item_type,
+    sr.description as invoice_item_description,
+    sum(iff(sr.type = 'us_payroll_platform_fee', sr.amount, 0)) as us_payroll_platform_fee,
+    sum(iff(sr.type = 'us_payroll_payroll_registration_setup_fee', sr.amount, 0)) as us_payroll_payroll_registration_setup_fee,
+    sum(iff(sr.type = 'us_payroll_franchise_registration_setup_fee', sr.amount, 0)) as us_payroll_franchise_registration_setup_fee
+
   from
     {{ ref('fact_invoices') }} as inv
-    inner join {{ ref('int_hourly_report') }} as hr
-        on hr.invoice_id = inv.invoice_id
+    inner join {{ ref('stg_deel_public__service_reports') }} as sr
+        on sr.invoice_id = inv.invoice_id
     where
         (inv.is_paid = true
-        or (inv.status = 'processing')
-        or (inv.processed_at is not null))
+            or (inv.status = 'processing')
+            or (inv.processed_at is not null))
         and inv.type in ('PAYMENT')
+        and sr.type in ('us_payroll_platform_fee', 'us_payroll_payroll_registration_setup_fee', 'us_payroll_franchise_registration_setup_fee')
 
     {{ dbt_utils.group_by(22) }}
 )
@@ -69,10 +73,15 @@ select
     pi.invoice_item_contract,
     pi.invoice_item_type,
     pi.invoice_item_description,
-    pi.foreign_currency_contract_fee,
     fxt.fx_rate_from_forex,
     coalesce(pi.fx_rate_from_invoice, fxt.fx_rate_from_forex) as c_fx_rate,
-    round(pi.foreign_currency_contract_fee / c_fx_rate, 2) as foreign_currency_contract_fee_usd
+    pi.us_payroll_platform_fee,
+    round(pi.us_payroll_platform_fee / c_fx_rate, 2) as us_payroll_platform_fee_usd,
+    pi.us_payroll_payroll_registration_setup_fee,
+    round(pi.us_payroll_payroll_registration_setup_fee / c_fx_rate, 2) as us_payroll_payroll_registration_setup_fee_usd,
+    pi.us_payroll_franchise_registration_setup_fee,
+    round(pi.us_payroll_franchise_registration_setup_fee / c_fx_rate, 2) as us_payroll_franchise_registration_setup_fee_usd
+
 from
     payroll_invoices as pi
     left join conversion fxt

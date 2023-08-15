@@ -61,7 +61,7 @@ salesforce_model as (
         account_created_date
     from {{ ref('salesforce_model') }}
     where true and stage_name not in ('Closed Won')
-    qualify row_number() over(partition by account_name order by account_created_date asc) = 1
+    qualify row_number() over(partition by lower(account_name) order by account_created_date asc) = 1
 ),
 
 final as (

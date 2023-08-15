@@ -13,8 +13,7 @@ with eor_contracts as (
         fc.hris_profile_id,
         ec.employee_email,
         ec.job_title,
-        fce.seniority_name as seniority,
-        fce.seniority_level,
+        sow.seniority_id,
         fc.organization_id,
         fc.country as contract_country,
         fc.contract_type,
@@ -26,6 +25,7 @@ with eor_contracts as (
         {{ ref('fact_eor_contracts') }} as ec
         join {{ ref('fact_contracts') }} as fc on fc.contract_id = ec.contract_id
         join {{ ref('fact_contracts') }} as fce on fce.contract_id = ec.employee_contract_id
+        left join {{ ref('fact_eor_sow') }} as sow on sow.eor_contract_id = ec.eor_contract_id and sow.status = 'active'
 ),
 
 
@@ -34,7 +34,9 @@ worker_info as (
         first_name,
         last_name,
         email as worker_email,
-        profile_id as worker_profile_id
+        profile_id as worker_profile_id,
+        city as worker_city,
+        country as worker_country
     from {{ ref('dim_profile') }}
     where profile_type != 'client'
     -- to remove deups when multiple accounts created with the same email
@@ -106,14 +108,26 @@ eor_salaries as (
     qualify row_number() over (partition by ec.contract_id order by et.created_at desc) = 1
 ),
 
+seniority as (
+    select
+        seniority_id,
+        seniority_level,
+        seniority_name
+    from {{ ref('dim_seniority') }}
+),
+
 final as (
     select
         c.profile_id,
         c.contract_id,
         c.job_title,
+        wi.worker_city,
+        wi.worker_country,
         c.contract_country,
         c.contract_type,
         c.contract_status,
+        s.seniority_name,
+        s.seniority_level,
         c.created_at as contract_created_at,
         c.effective_date as contract_effective_date,
         c.completed_at as contract_completed_at,
@@ -144,6 +158,8 @@ final as (
             on c.contract_id = ei.contract_id
         left join eor_salaries as es
             on es.contract_id = c.contract_id
+        left join seniority as s
+            on s.seniority_id = c.seniority_id
 
 )
 

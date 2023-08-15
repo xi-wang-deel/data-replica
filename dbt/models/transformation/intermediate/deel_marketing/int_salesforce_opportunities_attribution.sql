@@ -47,17 +47,18 @@ touchpoints_opportunities as (
         opportunities.opportunity_id,
         opportunities.sales_qualified,
         opportunities.closed_won
-    from touchpoints
+    from
+        touchpoints
         left join contact_roles_distinct
             on touchpoints.contact_id = contact_roles_distinct.contact_id
         left join opportunities
             on contact_roles_distinct.opportunity_id = opportunities.opportunity_id
         left join prospects prospects_contacts
             on touchpoints.contact_id is not null
-                and touchpoints.contact_id = prospects_contacts.contact_id
+            and touchpoints.contact_id = prospects_contacts.contact_id
         left join prospects prospects_leads
             on touchpoints.contact_id is null
-                and touchpoints.lead_id = prospects_leads.lead_id
+            and touchpoints.lead_id = prospects_leads.lead_id
 
         where
         touchpoints.touched_at > dateadd('days',
@@ -104,23 +105,27 @@ with_attribution as (
         end as fifty_fifty_multiplier,
         1.0 * unweighted_position_decay / (total_rank + 1) as multiplier
     from with_first_touch_boost
+),
+
+final as (
+    select
+        -- IDs
+        touchpoint_id,
+        opportunity_id,
+
+        -- Attribution multipliers
+        fifty_fifty_multiplier,
+        multiplier,
+
+        -- Conversions
+        sales_qualified,
+        closed_won,
+
+        -- Milestones
+        sales_qualified_date,
+        opportunity_close_date
+
+    from with_attribution
 )
 
-select
-    -- IDs
-    touchpoint_id,
-    opportunity_id,
-
-    -- Attribution multipliers
-    fifty_fifty_multiplier,
-    multiplier,
-
-    -- Conversions
-    sales_qualified,
-    closed_won,
-
-    -- Milestones
-    sales_qualified_date,
-    opportunity_close_date
-
-from with_attribution
+select * from final

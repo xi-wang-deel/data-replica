@@ -482,6 +482,30 @@ view: dim_organization {
      description: "Default boolean value as to whether reviewing the EA before sending to the employee is allowed or not"
   }
 
+  dimension: is_gp_enabled {
+    type: yesno
+    sql: ${gp_contracts_active} > 0 ;;
+    description: "True if the organization has active GP contract(s)."
+  }
+
+  dimension: has_integration {
+    type: yesno
+    sql: ${TABLE}."HAS_INTEGRATION" ;;
+    description: "True if the organization added an integration."
+  }
+
+  dimension: has_active_integration {
+    type: yesno
+    sql: ${TABLE}."HAS_ACTIVE_INTEGRATION" ;;
+    description: "True if the organization activated an integration."
+  }
+
+  dimension: is_using_api {
+    type: yesno
+    sql: ${TABLE}."IS_USING_API" ;;
+    description: "True if the organization is using API."
+  }
+
   dimension: total_contracts_active {
     type: number
      group_label: "Active contracts - dimension"

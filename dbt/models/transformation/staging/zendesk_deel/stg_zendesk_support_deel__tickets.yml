@@ -298,3 +298,7 @@ models:
       - name: custom_was_screen_sharing_used_
         description: |
           {{ doc("zendesk_support_deel_tickets__custom_was_screen_sharing_used_") }}
+
+      - name: custom_destination_country
+        description: |
+          {{ doc("zendesk_support_deel_tickets__custom_destination_country_") }}

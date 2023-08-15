@@ -8,6 +8,7 @@ view: deel_hr_mass_edit_usage {
   }
   dimension: mass_edit_request_id {
     type: number
+    primary_key: yes
     sql: ${TABLE}."MASS_EDIT_REQUEST_ID" ;;
   }
   dimension: number_of_workers {

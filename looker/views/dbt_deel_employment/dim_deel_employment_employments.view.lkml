@@ -21,13 +21,15 @@ view: dim_deel_employment_employments {
     type: string
     sql: ${TABLE}."CONTRACT_TYPE" ;;
   }
-
-  #comment line for testing purpose -- looker support-2nd change
-
   dimension_group: eor_expected_pay {
     type: time
     timeframes: [raw, time, date, week, month, quarter, year]
     sql: CAST(${TABLE}."EOR_EXPECTED_PAY_DATE" AS TIMESTAMP_NTZ) ;;
+  }
+  dimension: eor_pay_day {
+    label: "eor pay day"
+    type: number
+    sql: ${TABLE}."EOR_PAY_DAY" ;;
   }
   dimension: employment_id {
     type: string

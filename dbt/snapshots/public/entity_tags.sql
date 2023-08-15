@@ -1,7 +1,7 @@
 {% snapshot entity_tags_snapshot %}
 
 {{ config(
-    tags = ['hourly', 'entity_tags_snapshot', 'snapshot'],
+    tags = ['bi_daily', 'snapshot'],
     target_schema = 'deel_public',
     unique_key = 'id',
     strategy = 'check',

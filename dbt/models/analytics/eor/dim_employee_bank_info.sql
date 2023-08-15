@@ -242,7 +242,6 @@ with final as (
             when payload['account_type']::text is not null then payload['account_type']::text
             when payload['accountType']::text is not null then payload['accountType']::text
         end as account_type,
-        payload,
         created_at,
         updated_at
 

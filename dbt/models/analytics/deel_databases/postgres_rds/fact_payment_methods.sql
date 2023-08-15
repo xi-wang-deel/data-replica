@@ -17,7 +17,6 @@ with final as (
         is_active,
         is_default,
         is_cross_border,
-        payload,
         verification_status,
         refreshed_at,
         created_at,

@@ -296,6 +296,14 @@ explore: tickets {
     relationship: one_to_one
   }
 
+  join: destination_country {
+    from: dim_country
+    view_label: "Destination Country"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${tickets.custom_destination_country} = ${destination_country.zendesk_destination_country} ;;
+  }
+
 
 }
 

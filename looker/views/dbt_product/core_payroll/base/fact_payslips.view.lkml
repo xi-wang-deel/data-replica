@@ -159,7 +159,6 @@ view: fact_payslips {
     sql: ${TABLE}."UPLOADER_USER_ID" ;;
   }
 
-
   dimension: created_date_category {
     type: string
     sql: ${TABLE}."CREATED_DATE_CATEGORY" ;;
@@ -217,7 +216,7 @@ view: fact_payslips {
     description: "Identifies whether the integration of payslips between payroll platforms was done via API"
     sql: ${TABLE}."IS_API_INTEGRATION" ;;
   }
-
+  
   #####################
   #       MEASURES    #
   #####################

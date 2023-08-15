@@ -12,6 +12,7 @@ with final as (
     select
         -- Ids
         id as payslip_id,
+        payroll_package_id,
         eorcontractid as eor_contract_id,
         employeeid as employee_profile_id,
         global_payroll_details_id,

@@ -344,9 +344,10 @@ team_metrics as (
     select
         te.organization_id,
         oma.analysed_month,
+        te.team_countries_array,
         max(te.created_at) as last_team_created_at,
         count(*) as total_teams,
-        array_agg(te.company['country']) as team_countries_array,
+
         sum(case when te.created_at >= (oma.analysed_month - interval '1 month') then 1 else 0 end)
             as teams_created_lag_1,
         sum(case
@@ -372,7 +373,7 @@ team_metrics as (
         left join {{ ref('dim_team') }} te
             on te.organization_id = oma.organization_id
     where te.created_at < oma.analysed_month
-    group by 1, 2
+    group by 1, 2, 3
 ),
 
 profile_metrics as (

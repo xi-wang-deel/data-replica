@@ -4,9 +4,9 @@ models:
 
   - name: stg_deel_public__payslips
     description: |
-      Data Owner: Elijah Evans, Platform Team
+      Data Owner: Joao Ducatti, Platform Team
       
-      Slack Channel ID: C053J8H89K2
+      Slack Channel ID: C05BGTUMZ9Q
       
       Dev Owner: 
       
@@ -19,6 +19,10 @@ models:
         tests:
           - unique
           - not_null
+
+      - name: payroll_package_id
+        description: |
+          {{ doc("deel_public__payslips_payroll_package_id") }}
 
       - name: eor_contract_id
         description: |

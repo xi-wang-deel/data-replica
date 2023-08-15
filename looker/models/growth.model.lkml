@@ -129,6 +129,7 @@ explore: salesforce_opportunities {
 
   join: salesforce_accounts {
     relationship: many_to_one
+    type: full_outer
     sql_on: ${salesforce_opportunities.account_id} = ${salesforce_accounts.account_id} ;;
   }
 

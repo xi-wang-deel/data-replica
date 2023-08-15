@@ -836,6 +836,15 @@ view: fact_eor_sow {
     drill_fields: [detail*]
   }
 
+  measure: time_amendment_sent_to_client_to_signed_by_client_MEDIAN {
+    type: median
+    label: "2) MEDIAN Time from amendment sent to client to signed by client [hours]"
+    group_label: "Processing times"
+    sql: ${time_amendment_sent_to_client_to_signed_by_client} ;;
+    value_format_name: duration_hours
+    drill_fields: [detail*]
+  }
+
 # 3) EOR EX DASHBOARD: TIME FROM AMENDMENT SIGNED BY CLIENT TO SENT TO EMPLOYEE [MINUTES]
 
   measure: time_amendment_signed_by_client_to_sent_to_employee_AVG {
@@ -887,7 +896,7 @@ view: fact_eor_sow {
     label: "AVG Total processing time [hours]"
     group_label: "Processing times"
     sql: ${total_processing_time} ;;
-    value_format_name: decimal_1
+    value_format_name: duration_hours
     drill_fields: [detail*]
   }
 
@@ -896,7 +905,7 @@ view: fact_eor_sow {
     label: "Median Total processing time [hours]"
     group_label: "Processing times"
     sql: median(${total_processing_time});;
-    value_format_name: decimal_1
+    value_format_name: duration_hours
     drill_fields: [detail*]
   }
 

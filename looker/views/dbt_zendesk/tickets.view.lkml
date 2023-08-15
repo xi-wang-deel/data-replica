@@ -18,6 +18,7 @@ view: tickets{
       url: "/dashboards/zendesk::ticket_lookup?Ticket={{ value }}"
       icon_url: "http://www.looker.com/favicon.ico"
     }
+    description: "Primary Key Ticket identifier used by Zendesk"
   }
 
   dimension: id_direct_link {
@@ -25,9 +26,10 @@ view: tickets{
     sql: ${id} ;;
     hidden: no
     html: <a href="https://letsdeel.zendesk.com/agent/tickets/{{ value }}" target="_blank"><img src="http://www.google.com/s2/favicons?domain=www.zendesk.com" height=16 width=16> {{ value }}</a> ;;
+    description: "Hyperlink to view ticket in Zendesk"
   }
 
-    dimension: ticket_linked_organization_id {
+  dimension: ticket_linked_organization_id {
     type: number
     sql: ${TABLE}.ticket_linked_organization_id ;;
     description: "Organization ID tag inserted in ticket"
@@ -78,12 +80,14 @@ view: tickets{
       month_name
     ]
     sql: ${TABLE}.created_at ;;
+    description: "This dimension represents the timestamp when an issue was created. It provides information about the exact date and time an issue was initially reported or registered within the system. The dimension offers various timeframes for analysis, from raw timestamp to higher-level time units like hour, day, week, month, quarter, and year. This information is valuable for understanding the distribution of issue creation over different time intervals and identifying any patterns or trends in issue creation over time."
   }
 
   dimension: created_30m_interval {
     type: date_time
     sql: ${TABLE}.created_half_interval ;;
     html: {{ rendered_value | date: "%R" }};;
+    description: "This dimension groups the creating timestamp in 30 minutes intervals."
   }
 
   dimension: custom_root_cause_support {
@@ -625,23 +629,23 @@ view: tickets{
     sql: ${TABLE}.custom_internal_help_reason ;;
   }
 
-    dimension: custom_how_easy_difficult_was_this_to_handle {
+  dimension: custom_how_easy_difficult_was_this_to_handle {
     label: "How easy/difficult was this to handle?"
     group_label: "CX DTS"
     type: string
     sql: ${TABLE}.custom_how_easy_difficult_was_this_to_handle ;;
   }
 
-    dimension: custom_agent_feedback {
+  dimension: custom_agent_feedback {
     label: "Why was difficult to handle - Agent Feedback"
-      group_label: "CX DTS"
+    group_label: "CX DTS"
     type: string
     sql: ${TABLE}.custom_agent_feedback ;;
   }
 
-    dimension: custom_is_there_a_relevant_open_deel_article {
+  dimension: custom_is_there_a_relevant_open_deel_article {
     label: "Is there a relevant OpenDeel article?"
-      group_label: "CX DTS"
+    group_label: "CX DTS"
     type: string
     sql: ${TABLE}.custom_is_there_a_relevant_open_deel_article ;;
   }
@@ -655,7 +659,7 @@ view: tickets{
 
   dimension: custom_was_screen_sharing_used {
     label: "Was screen sharing used?"
-      group_label: "CX DTS"
+    group_label: "CX DTS"
     type: string
     sql: ${TABLE}.custom_was_screen_sharing_used ;;
   }
@@ -679,6 +683,27 @@ view: tickets{
     group_label: "CX DTS"
     type: string
     sql: ${TABLE}.agent_filling_ticket_pod ;;
+  }
+
+  dimension: agent_assigned_atm_incident_raised {
+    label: "Agent Assigned when Incident Raised"
+    group_label: "CX hygiene dimensions"
+    type: string
+    sql: ${TABLE}.agent_assigned_atm_incident_raised ;;
+  }
+
+  dimension: team_assigned_atm_incident_raised {
+    label: "Team Assigned when Incident Raised"
+    group_label: "CX hygiene dimensions"
+    type: string
+    sql: ${TABLE}.team_assigned_atm_incident_raised ;;
+  }
+
+  dimension: pod_agent_assigned_atm_incident_raised {
+    label: "POD Assigned when Incident Raised"
+    group_label: "CX hygiene dimensions"
+    type: string
+    sql: ${TABLE}.pod_agent_assigned_atm_incident_raised ;;
   }
 
   dimension: domain_product_team {
@@ -924,17 +949,17 @@ view: tickets{
     description: "Enterprise only. The ID of the ticket form to render for the ticket"
   }
 
- #dimension: ticket_link {
- #  hidden: no
- #  type: string
- #  sql: ${TABLE}.ticket_id ;;
- #  html: <img src="http://www.google.com/s2/favicons?domain=www.zendesk.com" height=16 width=16> {{ value }} ;;
- #  link: {
- #    label: "Zendesk Ticket"
- #    url: "https://letsdeel.zendesk.com/agent/tickets/{{ value }}"
- #    icon_url: "https://d1eipm3vz40hy0.cloudfront.net/images/logos/zendesk-favicon.ico"
- #  }
- #}
+  #dimension: ticket_link {
+  #  hidden: no
+  #  type: string
+  #  sql: ${TABLE}.ticket_id ;;
+  #  html: <img src="http://www.google.com/s2/favicons?domain=www.zendesk.com" height=16 width=16> {{ value }} ;;
+  #  link: {
+  #    label: "Zendesk Ticket"
+  #    url: "https://letsdeel.zendesk.com/agent/tickets/{{ value }}"
+  #    icon_url: "https://d1eipm3vz40hy0.cloudfront.net/images/logos/zendesk-favicon.ico"
+  #  }
+  #}
 
 
   dimension: ticket_link {
@@ -1061,6 +1086,12 @@ view: tickets{
   dimension: custom_role {
     type: string
     sql: ${TABLE}.custom_role;;
+  }
+
+  dimension: custom_destination_country {
+    type: string
+    sql: ${TABLE}.custom_destination_country;;
+    description: "Destination country for mobility team"
   }
 
   #### CUSTOM DIMENSIONS ####
@@ -1704,6 +1735,95 @@ view: tickets{
     ]
     sql: ${TABLE}.tag_l1_incorrect_level_raise_at ;;
     description: "Tickets with tag 'deescalate_to_support'or 'l1_incorrect_level_raise' "
+  }
+
+  dimension_group: tag_escalated_to_phone_support_at {
+    label: "L1 Tagged escalated_to_phone_support at"
+    type: time
+    datatype: timestamp
+    timeframes: [
+      raw,
+      time,
+      minute30,
+      date,
+      week,
+      month,
+      quarter,
+      year,
+      hour_of_day,
+      day_of_week,
+      day_of_month,
+      month_name
+    ]
+    sql: ${TABLE}.tag_escalated_to_phone_support_at ;;
+    description: "Tickets with tag escalated_to_phone_support "
+  }
+
+  dimension_group: tag_l1_incident_at {
+    group_label: "CX hygiene dimensions"
+    label: "Tagged L1_ZD_Incident at"
+    type: time
+    datatype: timestamp
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year,
+    ]
+    sql: ${TABLE}.tag_l1_incident_at ;;
+    description: "Tickets with tag l1_zd_incident "
+  }
+
+  dimension_group: tag_l1_incident_reviewed_at {
+    group_label: "CX hygiene dimensions"
+    label: "Tagged L1_ZD_Incident_Reviewed at"
+    type: time
+    datatype: timestamp
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year,
+    ]
+    sql: ${TABLE}.tag_l1_incident_reviewed_at ;;
+    description: "Tickets with tag l1_zd_incident_reviewed "
+  }
+
+  dimension: incident_type {
+    group_label: "CX hygiene dimensions"
+    type: string
+    sql: ${TABLE}.incident_type ;;
+  }
+
+  dimension: has_hygiene_incident {
+    group_label: "CX hygiene dimensions"
+    #hidden: yes
+    type: yesno
+    sql: ${tag_l1_incident_at_raw} is not null ;;
+  }
+
+  dimension: has_manager_reviewed {
+    group_label: "CX hygiene dimensions"
+    type: yesno
+    sql: ${TABLE}.has_manager_reviewed is not null and ${TABLE}.has_manager_reviewed != false ;;
+  }
+
+  dimension: reason_for_incident_and_action {
+    group_label: "CX hygiene dimensions"
+    type: string
+    sql: ${TABLE}.reason_for_incident_and_action ;;
+  }
+
+  dimension: incident_comment {
+    group_label: "CX hygiene dimensions"
+    type: string
+    sql: ${TABLE}.incident_comment ;;
   }
 
   dimension: internal_request_original_ticket_id {
@@ -4095,6 +4215,22 @@ view: tickets{
     description: "Tickets with tag frt_is_breached."
   }
 
+  dimension: has_tags_escalated_to_phone_support{
+    group_label: "CX dimensions"
+    label: "Is Escalated to Phone Support"
+    type: yesno
+    sql: ${TABLE}.tags_escalated_to_phone_support = 1;;
+    description: "Tickets with tag escalated_to_phone_support."
+  }
+
+  dimension: has_tags_2fa_call_back{
+    group_label: "CX dimensions"
+    label: "Is Tagged with 2FA Call Back"
+    type: yesno
+    sql: ${TABLE}.tags_2fa_call_back = 1;;
+    description: "Tickets with tag 2fa_call_back."
+  }
+
   dimension: ih_reason_coaching_opportunity{
     group_label: "CX dimensions"
     label: "IH reason - coaching opportunity"
@@ -4667,7 +4803,6 @@ view: tickets{
     sql: ${minutes_to_solve};;
     filters: [is_solved: "Yes"]
     drill_fields: [response_detail3*]
-    #link: {label: "p90"  url: "{{ minutes_to_solve_p90._link }}&f[tickets.minutes_to_solve_p90]>p90&sorts=tickets.minutes_to_solve+desc"}
   }
 
   measure: days_to_solve_p90 {
@@ -4884,27 +5019,6 @@ view: tickets{
     }
     drill_fields: [response_detail*]
   }
-
-#####proxy temporary calculations for
-
-# measure: avg_minutes_to_chats_proxy_first_assigment {
-#   type: average
-#   sql: ${minutes_to_chats_proxy_first_assigment} ;;
-#   value_format_name: decimal_2
-#   filters: {
-#     field: is_responded_to
-#     value: "Yes"
-#   }
-#   drill_fields: [response_detail*]
-# }
-
-# measure: avg_hours_to_chats_proxy_first_assigment {
-#   type: average
-#   sql: ${hours_to_chats_proxy_first_assigment} ;;
-#   value_format_name: decimal_2
-#   drill_fields: [response_detail*]
-# }
-############
 
   measure: avg_hs_to_first_assigment {
     type: average
@@ -5986,6 +6100,60 @@ view: tickets{
     value_format_name: percent_1
   }
 
+### TIME FROM Incident TO INcident ASSIGNED ###
+  measure: avg_minutes_incident_to_review {
+    type: average
+    label: "AVG minutes from Incident to Review"
+    group_label: "CX Hygiene"
+    value_format: "[hh]:mm:ss"
+    sql: datediff('seconds', ${tag_l1_incident_at_raw}, ${tag_l1_incident_reviewed_at_raw})/ 86400.0 ;;
+    drill_fields: [hygiene_detail*]
+    description: "Average time between incident flagged & review done by Manager"
+  }
+
+  measure: median_minutes_incident_to_review {
+    type: number
+    label: "Median minutes from Incident to Review"
+    group_label: "CX Hygiene"
+    value_format: "[hh]:mm:ss"
+    sql: median(datediff('second', ${tag_l1_incident_at_raw}, ${tag_l1_incident_reviewed_at_raw})/ 86400.0) ;;
+    drill_fields: [hygiene_detail*]
+    description: "Median time between incident flagged & review done by Manager"
+  }
+
+  measure: count_hygiene_incidents {
+    type: count_distinct
+    label: "Count Incidents"
+    group_label: "CX Hygiene"
+    value_format: "0"
+    filters: [has_hygiene_incident: "Yes"]
+    sql:case when ${has_hygiene_incident} = 'Yes' then ${id} end;;
+    drill_fields: [hygiene_detail*]
+    description: "Total Hygiene Incidents (with incident tag)"
+  }
+
+  measure: count_hygiene_incidents_reviewed {
+    type: count_distinct
+    label: "Count Incidents Reviewed"
+    group_label: "CX Hygiene"
+    value_format: "0"
+    filters: [has_manager_reviewed: "Yes"]
+    sql:case when ${has_manager_reviewed} = 'Yes' then ${id} end;;
+    drill_fields: [hygiene_detail*]
+    description: "Total Hygiene Incidents Reviewed by Manager (checkbox in ticket is marked)"
+  }
+
+  measure: count_hygiene_incidents_not_reviewed {
+    type: count_distinct
+    label: "Count Incidents Not Reviewed"
+    group_label: "CX Hygiene"
+    value_format: "0"
+    filters: [has_manager_reviewed: "No"]
+    sql:case when ${has_manager_reviewed} = 'No' then ${id} end;;
+    drill_fields: [hygiene_detail*]
+    description: "Total Hygiene Incidents Reviewed by Manager (checkbox in ticket is blank)"
+  }
+
 
 
   ########################## Cohort CX EndUser Ager - LifeCycle Tickets ###############
@@ -6191,8 +6359,12 @@ view: tickets{
     ]
   }
 
-    set: dts_detail {
+  set: dts_detail {
     fields: [ticket_link , created_date, status, via_channel, requester.name, agent_filling_ticket_name, custom_was_screen_sharing_used, custom_how_easy_difficult_was_this_to_handle, custom_is_there_a_relevant_open_deel_article, custom_link_to_open_deel_article_used, custom_agent_feedback]
+  }
+
+  set: hygiene_detail {
+    fields: [ticket_link , created_date, status, via_channel, agent_assigned_atm_incident_raised, team_assigned_atm_incident_raised, pod_agent_assigned_atm_incident_raised, incident_type, reason_for_incident_and_action, incident_comment, tag_l1_incident_at_time , tag_l1_incident_reviewed_at_time, avg_minutes_incident_to_review]
   }
 
   set: breached_at_detail {
@@ -6218,14 +6390,14 @@ view: tickets{
 
   set: tickets_view_pure_set {
     fields: [created_date, created_month, priority, last_chat_load_root_cause, custom_root_cause_support, custom_root_cause_employee_experience, core_ops_program, ticket_escalated_from, escalated_side_ticket_id, is_resolution_sla_breached, is_requester_wait_time_sla_breached, is_first_reply_sla_breached,
-            is_resolution_or_frt_breached, is_next_reply_sla_breached, average_minutes_first_reply_time, average_minutes_next_reply_time, resolution_time_breached_at_raw, requester_wait_time_breached_at_raw, root_cause_team, domain, domain_product_team, custom_employee_country, standardised_custom_employee_country, days_since_updated,
-            group_id, last_updated_raw, organization_id, priority_raw, priority_rank, recipient, status, subject, submitter_name, ticket_form_id, ticket_link, type, updated_raw, via_channel, via_channel_category, first_group_ever, second_group_ever, last_group_ever, form_name, request_type,
-            last_agent_comment_created_at_raw, last_requestor_comment_created_at_raw, hours_since_last_agent_comment, last_employee_experience_comment_created_at_raw, last_payroll_comment_created_at_raw, last_customer_support_comment_created_at_raw, last_ex_or_payroll_comment_created_at_raw, number_of_comments, number_of_ex_comments, times_reopened, times_l2_escalated,
-             is_hold, is_pending, is_new, is_open, is_closed , is_deleted, deel_advance_decision, poa_decision, eor_quote_decision, is_deel_advance_approved, is_poa_approved, is_eor_quote_approved, is_isaac, is_layla, is_platform, pod_name, is_long_hold_exit, is_fastlane_approved, is_fastlane_declined, is_sent_to_fastlane, product_area, has_tag_client_churn_risk, has_tag_csm_to_call_client_or_request_to_call_client, has_tag_upset_client, has_tag_reviews_no_response_from_user, has_tag_dsat_no_involvement, has_tag_admin_reduced_trust, has_tag_dsat_remediation, has_tag_country_l2_escalated, has_poa_tag, has_advance_tag, has_eor_quote_tag, has_eor_amendment_tag, has_eor_quote_or_amendment_tag, has_tags_to_exclude_for_cx, first_escalated_raw, is_jira_active, custom_issue_type, manual_kyc_root_cause, country, escalator_name, escalator_team_lead, escalator_pod, what_is_your_request_or_inquiry_related_to_, why_did_the_user_reach_out, zd_profile_type, admin_tag, tags, agent_who_first_solved, first_ever_assignee_name, first_assignee_support_team_lead, first_assignee_pod_affiliation,
-             first_assignee_age, count_incorrectly_escalated, has_tags_user_non_responsive, has_tags_escalated_from_support, has_tags_deescalated_to_support, has_tags_l2_misescalated, has_tags_l2_confirmed, has_tags_frt_is_breached, incorrect_level_raise_reason, was_incorrectly_escalated, has_incorrect_level_raise_reason,
-             count, count_percent, count_and_percentage_hovering, count_distinct_tickets, is_escalated_by_cx
+      is_resolution_or_frt_breached, is_next_reply_sla_breached, average_minutes_first_reply_time, average_minutes_next_reply_time, resolution_time_breached_at_raw, requester_wait_time_breached_at_raw, root_cause_team, domain, domain_product_team, custom_employee_country, standardised_custom_employee_country, days_since_updated,
+      group_id, last_updated_raw, organization_id, priority_raw, priority_rank, recipient, status, subject, submitter_name, ticket_form_id, ticket_link, type, updated_raw, via_channel, via_channel_category, first_group_ever, second_group_ever, last_group_ever, form_name, request_type,
+      last_agent_comment_created_at_raw, last_requestor_comment_created_at_raw, hours_since_last_agent_comment, last_employee_experience_comment_created_at_raw, last_payroll_comment_created_at_raw, last_customer_support_comment_created_at_raw, last_ex_or_payroll_comment_created_at_raw, number_of_comments, number_of_ex_comments, times_reopened, times_l2_escalated,
+      is_hold, is_pending, is_new, is_open, is_closed , is_deleted, deel_advance_decision, poa_decision, eor_quote_decision, is_deel_advance_approved, is_poa_approved, is_eor_quote_approved, is_isaac, is_layla, is_platform, pod_name, is_long_hold_exit, is_fastlane_approved, is_fastlane_declined, is_sent_to_fastlane, product_area, has_tag_client_churn_risk, has_tag_csm_to_call_client_or_request_to_call_client, has_tag_upset_client, has_tag_reviews_no_response_from_user, has_tag_dsat_no_involvement, has_tag_admin_reduced_trust, has_tag_dsat_remediation, has_tag_country_l2_escalated, has_poa_tag, has_advance_tag, has_eor_quote_tag, has_eor_amendment_tag, has_eor_quote_or_amendment_tag, has_tags_to_exclude_for_cx, first_escalated_raw, is_jira_active, custom_issue_type, manual_kyc_root_cause, country, escalator_name, escalator_team_lead, escalator_pod, what_is_your_request_or_inquiry_related_to_, why_did_the_user_reach_out, zd_profile_type, admin_tag, tags, agent_who_first_solved, first_ever_assignee_name, first_assignee_support_team_lead, first_assignee_pod_affiliation,
+      first_assignee_age, count_incorrectly_escalated, has_tags_user_non_responsive, has_tags_escalated_from_support, has_tags_deescalated_to_support, has_tags_l2_misescalated, has_tags_l2_confirmed, has_tags_frt_is_breached, incorrect_level_raise_reason, was_incorrectly_escalated, has_incorrect_level_raise_reason,
+      count, count_percent, count_and_percentage_hovering, count_distinct_tickets, is_escalated_by_cx
 
-            ]
+    ]
   }
 
 
