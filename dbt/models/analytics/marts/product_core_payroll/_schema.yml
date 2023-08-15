@@ -123,3 +123,6 @@ models:
         tests:
           - unique
           - not_null
+
+      - name: contract_oid
+        description: 'Foreign key for multiple models. It is the contract OID'
