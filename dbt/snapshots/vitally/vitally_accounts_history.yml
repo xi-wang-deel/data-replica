@@ -66,6 +66,10 @@ snapshots:
         description: |
           {{ doc("vitally_accounts_history__first_integration_date") }}
 
+      - name: discount_ic_end_date
+        description: |
+          {{ doc("vitally_accounts_history__discount_ic_end_date") }}
+
       - name: source
         description: |
           {{ doc("vitally_accounts_history__source") }}

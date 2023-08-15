@@ -26,6 +26,7 @@ select
     has_early_invoice_processing,
     integrations,
     first_integration_date,
+    discount_ic_end_date,
     source,
     company_segment,
     sf_account_owner_id,

@@ -56,6 +56,10 @@ The minimum activated_at for any integration per organisation. Activated_at uses
 Note, historical data started collection on Nov 21st 2022.
 {% enddocs %}
 
+{% docs vitally_accounts_history__discount_ic_end_date %}
+The latest discount end date per organisation if the organisation has an IC pricing discount applied to one of its contracts.
+{% enddocs %}
+
 {% docs vitally_accounts_history__source %}
 Lead source from which we acquired this organization (coming from salesforce accounts object).
 * Example:
