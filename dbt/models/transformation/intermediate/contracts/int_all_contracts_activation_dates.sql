@@ -22,6 +22,7 @@ ic_activation_deactivation as (
     from all_contracts
     where
         contract_type in ('ongoing_time_based', 'pay_as_you_go_time_based', 'payg_tasks', 'payg_milestones')
+        -- the above contracts can be shielded or not-shielded, we are not making that separation at this point
 ),
 
 eor_activation_deactivation as (
