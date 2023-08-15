@@ -87,12 +87,12 @@ jobs:
           DBT_TARGET: /tmp/dbt_target
       - name: run adhoc sql
         run: |
+          export DATA_PROD_DOPPLER_SNOWFLAKE_DRONE_USER_PRIVATE_KEY_PASSPHRASE=${{env.DATA_PROD_DOPPLER_SNOWFLAKE_DRONE_USER_PRIVATE_KEY_PASSPHRASE}}
           export PYTHONPATH=./orchestration
           pip3 install -r orchestration/adhoc_sql/requirements.txt
           python3 orchestration/adhoc_sql/run_sql.py adhoc
         env:
           PRIVATE_KEY_PATH: ./airflow/dags/dbt/rsa_dbt_enc_key.p8
-          DATA_PROD_DOPPLER_SNOWFLAKE_DRONE_USER_PRIVATE_KEY_PASSPHRASE: ${{env.DATA_PROD_DOPPLER_SNOWFLAKE_DRONE_USER_PRIVATE_KEY_PASSPHRASE}}
           GITHUB_AUTH_TOKEN: ${{ secrets.GH_PAT }}
           AWS_REGION: eu-west-1
           AWS_BUCKET: deel-data
