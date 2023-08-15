@@ -173,6 +173,8 @@ select
     o.client_first_payment_date,
     o.amount,
     o.last_activity_date as opportunity_last_activity_date,
+    o.potential_to_close,
+    o.partner_stack_lead_key,
     oli.line_item_mrr_expected as total_sf_mrr_expected,
     oli.hr_mrr_expected as total_hr_mrr_expected,
     oli.mobility_mrr_expected as total_mobility_mrr_expected,

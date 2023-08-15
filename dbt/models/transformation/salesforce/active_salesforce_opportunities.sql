@@ -49,6 +49,8 @@
         o.main_value_c,
         o.amount,
         o.last_activity_date,
+        o.potential_to_close_c as potential_to_close,
+        o.partner_stack_lead_key_c as partner_stack_lead_key,
         --days in each stage
         period_stages.days_in_prequalification,
         period_stages.days_in_salesqualified,
