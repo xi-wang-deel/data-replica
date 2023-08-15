@@ -262,6 +262,11 @@ view: fact_invoices {
     sql: ${TABLE}."IS_PAID_TO_CONTRACTOR" ;;
   }
 
+  dimension: is_invoice_amount_adjusted_after_issued {
+    type: yesno
+    sql: ${TABLE}."IS_INVOICE_AMOUNT_ADJUSTED_AFTER_ISSUED" ;;
+  }
+
   dimension: is_paid {
     type: yesno
     sql: ${TABLE}."IS_PAID" ;;
@@ -544,11 +549,6 @@ view: fact_invoices {
   dimension: flag_salary_changed_over_50_pct {
     type: yesno
     sql: ${TABLE}."FLAG_SALARY_CHANGED_OVER_50_PCT" ;;
-  }
-
-  dimension: is_invoice_amount_adjusted_after_issued {
-    type: yesno
-    sql: ${TABLE}."IS_INVOICE_AMOUNT_ADJUSTED_AFTER_ISSUED" ;;
   }
 
   dimension: saas_fees_contract_id {

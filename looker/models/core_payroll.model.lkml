@@ -66,7 +66,7 @@ explore: employee_tax_documents {
     view_label: "Approver Profile Info"
     type: left_outer
     relationship: many_to_one
-    sql_on: ${employee_tax_documents.approved_by_id} = ${dim_profile.profile_id} ;;
+    sql_on: ${employee_tax_documents.approved_by_id} = ${dim_profile.users_id} ;;
     fields: [dim_profile.email, dim_profile.name]
   }
 }
