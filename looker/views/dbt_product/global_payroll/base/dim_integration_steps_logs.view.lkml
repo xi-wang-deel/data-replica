@@ -2,6 +2,10 @@ view: dim_integration_steps_logs {
   sql_table_name: "DBT_GLOBAL_PAYROLL"."DIM_INTEGRATION_STEPS_LOGS"
     ;;
 
+  #####################
+  #       DIMENSIONS  #
+  #####################
+
   dimension: integration_steps_logs_id {
     primary_key: yes
     type: number
