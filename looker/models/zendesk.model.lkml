@@ -12,7 +12,7 @@ include: "../views/dbt_zendesk/cohere/*.view.lkml"
 include: "../views/dbt_aml/*.view.lkml"
 include: "../views/dbt_jira/*/*.view.lkml"
 include: "../views/dbt_sales/*.view.lkml"
-include: "../views/dbt_zendesk/*.view.lkml"
+include: "../views/dbt_zendesk/*/*.view.lkml"
 include: "../views/dbt_zendesk/playvox/*.view.lkml"
 
 ################
@@ -82,11 +82,11 @@ explore: tickets {
     relationship: one_to_many
   }
 
-  join: tickets_tag {
-    type: left_outer
-    sql_on: ${tickets.id} = ${tickets_tag.ticket_id} ;;
-    relationship: many_to_many
-  }
+ join: tickets_tag {
+   type: left_outer
+   sql_on: ${tickets.id} = ${tickets_tag.ticket_id} ;;
+   relationship: many_to_many
+ }
 
   join: tickets_close_dates {
     type: left_outer

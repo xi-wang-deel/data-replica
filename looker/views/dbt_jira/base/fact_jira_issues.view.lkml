@@ -21,7 +21,7 @@ view: fact_jira_issues {
     #convert_tz: no
     #datatype: date
     sql: ${TABLE}."CREATED_AT" ;;
-    description: "This dimension represents the timestamp when an issue was created. It provides information about the exact date and time an issue was initially reported or registered within the system. The dimension offers various timeframes for analysis, from raw timestamp to higher-level time units like hour, day, week, month, quarter, and year. This information is valuable for understanding the distribution of issue creation over different time intervals and identifying any patterns or trends in issue creation over time."
+    description: "This dimension represents the timestamp when an issue was created. It provides information about the exact date and time an issue was initially reported or registered within the system. The dimension offers various timeframes for analysis, from raw timestamp to higher-level time units like hour, day, week, month, quarter, and year. This information is valuable for understanding the distribution of issue creation over different time intervals and identifying any patterns or trends over time."
   }
 
 dimension_group: sla_start_timer{
@@ -41,14 +41,14 @@ dimension_group: sla_start_timer{
   #convert_tz: no
   #datatype: date
   sql: ${TABLE}."SLA_STARTING_TIMER" ;;
-  description: "Timestamp when the SLA (Service Level Agreement) calculation for an issue started. The timestamp considers the latest creation or reopening date to start the SLA timing"
+  description: "Timestamp when the SLA (Service Level Agreement) calculation for an issue started. The field considers the issue creation or latest reopening as the SLA starting timestamp. The dimension offers various timeframes for analysis, from raw timestamp to higher-level time units like hour, day, week, month, quarter, and year. This information is valuable for understanding the distribution of issue sla starting time over different time intervals and identifying any patterns or trends over time."
 }
 
   dimension: sla_start_timer_category {
     type: string
     label: "SLA Started at Category"
     sql: ${TABLE}."SLA_STARTING_TIMER_CATEGORY" ;;
-    description: "SLA Start Date for the last 30days or 30 days +"
+    description: "Defines categories to classify the starting point for Service Level Agreement (SLA). It consider as categories the events that have occurred within the past 30 days  or a separate category for events older than 30 days +"
   }
 
 

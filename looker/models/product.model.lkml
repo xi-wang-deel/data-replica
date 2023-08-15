@@ -3,7 +3,7 @@ connection: "snowflake_analytics"
 # Standard includes
 include: "../views/dbt/*.view.lkml"
 include: "../views/dbt_postgres_rds/*.view.lkml"
-include: "../views/dbt_zendesk/*.view.lkml"
+include: "../views/dbt_zendesk/*/*.view.lkml"
 include: "../views/dbt_jira/*/*.view.lkml"
 # Specific includes, order alphabetically
 include: "../views/dbt_product/*.view.lkml"

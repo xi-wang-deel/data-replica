@@ -1,0 +1,2239 @@
+include: "tickets.view.lkml"
+
+view: tickets{
+  sql_table_name: dbt_zendesk_support.zendesk_support_deel__tickets ;;
+
+  ### Field descriptions source: https://developer.zendesk.com/rest_api/docs/support/tickets
+
+  dimension: id {
+    primary_key: yes
+    type: number
+    sql: ${TABLE}.ticket_id ;;
+    link: {
+      label: "Zendesk Ticket Lookup"
+      url: "/dashboards/zendesk::ticket_lookup?Ticket={{ value }}"
+      icon_url: "http://www.looker.com/favicon.ico"
+    }
+    description: "Primary Key Ticket identifier used by Zendesk"
+  }
+
+ dimension: id_direct_link {
+   type: number
+   sql: ${id} ;;
+   hidden: no
+   html: <a href="https://letsdeel.zendesk.com/agent/tickets/{{ value }}" target="_blank"><img src="http://www.google.com/s2/favicons?domain=www.zendesk.com" height=16 width=16> {{ value }}</a> ;;
+   description: "Hyperlink to view ticket in Zendesk"
+ }
+
+  dimension: assignee_id {
+    type: number
+    sql: ${TABLE}.assignee_id ;;
+    description: "The agent currently assigned to the ticket"
+  }
+
+  dimension: brand_id {
+    type: number
+    # hidden: yes
+    sql: ${TABLE}.brand_id ;;
+    description: "Enterprise only. The ID of the brand a ticket is associated with"
+  }
+
+  dimension: ticket_linked_organization_id {
+    type: number
+    sql: ${TABLE}.ticket_linked_organization_id ;;
+    description: "Organization ID tag inserted in ticket"
+  }
+
+  dimension: external_id {
+    type: string
+    sql: ${TABLE}.external_id ;;
+    description: "An ID you can use to link Zendesk Support tickets to local records"
+  }
+
+  dimension: forum_topic_id {
+    type: number
+    # hidden: yes
+    sql: ${TABLE}.forum_topic_id ;;
+    description: "The topic a ticket originated from, if any"
+  }
+
+  dimension: group_id {
+    type: number
+    # hidden: yes
+    sql: ${TABLE}.group_id ;;
+    description: "The group a ticket is assigned to"
+  }
+
+
+  dimension: allow_channelback {
+    type: yesno
+    sql: ${TABLE}.is_allow_channelback ;;
+    description: "Is false if channelback is disabled, true otherwise. Only applicable for channels framework ticket"
+  }
+
+  dimension_group: created {
+    type: time
+    datatype: timestamp
+    timeframes: [
+      raw,
+      time,
+      minute30,
+      date,
+      week,
+      week_of_year,
+      month,
+      quarter,
+      year,
+      hour_of_day,
+      day_of_week,
+      day_of_month,
+      month_name
+    ]
+    sql: ${TABLE}.created_at ;;
+    description: "This dimension represents the timestamp when an issue was created. It provides information about the exact date and time an issue was initially reported or registered within the system. The dimension offers various timeframes for analysis, from raw timestamp to higher-level time units like hour, day, week, month, quarter, and year. This information is valuable for understanding the distribution of issue creation over different time intervals and identifying any patterns or trends in issue creation over time."
+  }
+
+  dimension: created_30m_interval {
+    type: date_time
+    sql: ${TABLE}.created_half_interval ;;
+    html: {{ rendered_value | date: "%R" }};;
+    description: "This dimension groups the creating timestamp in 30 minutes intervals."
+  }
+
+  dimension: custom_root_cause_support {
+    type: string
+    sql: ${TABLE}.custom_root_cause_support ;;
+    description: "L1 Support assignes a root cause to identify and address the underlying issues related to the ticket"
+  }
+
+  dimension: custom_root_cause_employee_experience {
+    type: string
+    sql: ${TABLE}.custom_root_cause_employee_experience_ ;;
+    description: "L2 HRX assignes a root cause to identify and address the underlying issues related to the ticket"
+  }
+
+  dimension: core_ops_program {
+    type: string
+    sql: ${TABLE}.core_ops_program ;;
+    description: "Core Ops Program linked to the ticket Root Cause"
+  }
+
+  dimension: timezone {
+    type: string
+    sql: ${TABLE}.custom_timezone ;;
+    description: "Core Ops Program linked to the ticket Root Cause"
+  }
+
+  dimension: ex_escalated_ticket {
+    type: string
+    sql: ${TABLE}.custom_ex_escalated_ticket ;;
+    description: "Indicates the Ticket ID for the HRX escalation"
+  }
+
+  dimension: ticket_escalated_from {
+    type: string
+    sql: ${TABLE}.custom_ticket_escalated_from ;;
+    html: <img src="http://www.google.com/s2/favicons?domain=www.zendesk.com" height=16 width=16> {{ value }} ;;
+    link: {
+      label: "Zendesk Ticket"
+      url: "https://letsdeel.zendesk.com/agent/tickets/{{ value }}"
+      icon_url: "https://d1eipm3vz40hy0.cloudfront.net/images/logos/zendesk-favicon.ico"
+    }
+    description: "Indicates the Ticket ID for the original escalated ticket"
+  }
+
+  dimension: ticket_escalated_from_priority {
+    type: string
+    sql: ${TABLE}.ticket_escalated_from_priority ;;
+    description: "Indicates the Priority for the original escalated ticket"
+  }
+
+  dimension_group: ticket_escalated_from_created {
+    type: time
+    datatype: timestamp
+    timeframes: [
+      raw,
+      time,
+      minute30,
+      date,
+      week,
+      week_of_year,
+      month,
+      quarter,
+      year,
+      hour_of_day,
+      day_of_week,
+      day_of_month,
+      month_name
+    ]
+    sql: ${TABLE}.ticket_escalated_from_created_at ;;
+    description: "Indicates the creation timestamp for the original escalated ticket"
+  }
+
+  dimension: fin_crime_escalated_ticket {
+    type: string
+    sql: ${TABLE}.custom_fin_crime_escalated_ticket ;;
+    description: "Indicates the Ticket ID for the Fincrime escalation"
+  }
+
+  dimension: payroll_escalated_ticket {
+    type: string
+    sql: ${TABLE}.custom_payroll_escalated_ticket ;;
+    description: "Indicates the Ticket ID for the Payroll escalation"
+  }
+
+  dimension: legal_escalated_ticket {
+    type: string
+    sql: ${TABLE}.custom_legal_escalated_ticket ;;
+    description: "Indicates the Ticket ID for the Legal escalation"
+  }
+
+  dimension: mobility_escalated_ticket {
+    type: string
+    sql: ${TABLE}.custom_mobility_escalated_ticket ;;
+    description: "Indicates the Ticket ID for the Mobility escalation"
+  }
+
+  dimension: global_payroll_escalated_ticket {
+    type: string
+    sql: ${TABLE}.custom_global_payroll_escalated_ticket ;;
+    description: "Indicates the Ticket ID for the GP escalation"
+  }
+
+  dimension: escalated_side_ticket_id {
+    type: string
+    sql: ${TABLE}.escalated_side_ticket ;;
+    html: <img src="http://www.google.com/s2/favicons?domain=www.zendesk.com" height=16 width=16> {{ value }} ;;
+    link: {
+      label: "Zendesk Ticket"
+      url: "https://letsdeel.zendesk.com/agent/tickets/{{ value }}"
+      icon_url: "https://d1eipm3vz40hy0.cloudfront.net/images/logos/zendesk-favicon.ico"
+    }
+    description: "Indicates the Ticket ID for the side ticket escalation"
+  }
+
+  dimension: escalated_side_ticket_status {
+    type: string
+    sql: ${TABLE}.escalated_side_ticket_status ;;
+    description: "Indicates the status for the side ticket escalation"
+  }
+
+  dimension: escalated_side_ticket_priority {
+    type: string
+    sql: ${TABLE}.escalated_side_ticket_priority ;;
+    description: "Indicates the piority for the side ticket escalation"
+  }
+
+  dimension: escalated_ticket_assignee {
+    type: string
+    sql: ${TABLE}.escalated_ticket_assignee ;;
+    description: "Indicates the assignee for the side ticket escalation"
+  }
+
+
+### this dimension is to know the group the escalated ticket was assigned to and calculate measures
+  dimension: escalated_ticket_handoffed_to {
+    type: string
+    sql: ${TABLE}.escalated_ticket_handoffed_to ;;
+    description: "Indicates the destination for the ticket escalation"
+  }
+
+  dimension_group: escalated_at {
+    type: time
+    datatype: timestamp
+    timeframes: [
+      raw,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.max_escalated_at ;;
+    description: "Indicates the escalation timestamp for the ticket escalated"
+  }
+
+  dimension_group: claimed_at {
+    type: time
+    datatype: timestamp
+    timeframes: [
+      raw,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.claimed_at ;;
+    description: "Indicates the claim timestamp for the ticket escalated"
+  }
+
+  dimension_group: handoff_at {
+    type: time
+    datatype: timestamp
+    timeframes: [
+      raw,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.last_handoff_at ;;
+    description: "Indicates the hand-off timestamp for the ticket escalated"
+  }
+
+  dimension: handoff_destination {
+    type: string
+    sql: ${TABLE}.handoff_destination ;;
+    description: "Indicates the destination for the handoff escalation"
+  }
+
+  dimension: is_delayed_handoff {
+    type: yesno
+    sql: ${TABLE}.is_delayed_handoff ;;
+    description: "Is true if a ticket has been escalated and on-hold for more than 24hs"
+  }
+
+  dimension: is_handoffed {
+    type: yesno
+    sql: ${TABLE}.handoff_destination is not null ;;
+    description: "Is true if a ticket has been escalated internally in ZD"
+  }
+
+  dimension: is_jira_escalated {
+    type: yesno
+    sql: ${TABLE}.jira_escalated_at is not null ;;
+    description: "Is true if a ticket has been escalated to JIRA in ZD"
+  }
+
+  dimension: is_submitted_during_employee_onboarding {
+    type: yesno
+    sql: ${TABLE}.is_submitted_during_employee_onboarding ;;
+    description: "Ticket was created between starting employee onboarding and last update of onboarding or onbording completion."
+  }
+
+  dimension_group: jira_escalated_at {
+    type: time
+    datatype: timestamp
+    timeframes: [
+      raw,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.jira_escalated_at ;;
+    description: "Timestamp for the Jira escalation"
+  }
+
+  dimension: jira_escalated_team_owner {
+    type: string
+    sql: ${TABLE}.jira_escalated_team_owner ;;
+    description: "Team Owner for the Jira escalation"
+  }
+
+  dimension: is_l2_handoff_confirmed {
+    type: yesno
+    sql: ${TABLE}.is_l2_handoff_confirmed ;;
+    description: "Is true if a handoff ticket has been confirmed by L2"
+  }
+
+  dimension: is_handoff_breached {
+    type: yesno
+    sql: ${TABLE}.is_handoff_breached ;;
+    description: "Is true if a handoff ticket has been breached"
+  }
+
+  dimension_group: handoff_breach_at {
+    type: time
+    datatype: timestamp
+    timeframes: [
+      raw,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.tag_handoff_breach_at ;;
+    description: "Breach Timestamp for the handoffed escalation"
+  }
+
+  dimension: is_internally_breached {
+    type: yesno
+    sql: ${TABLE}.is_internally_breached ;;
+    description: "Is true if a ticket has been internally breached (1st level)"
+  }
+
+  dimension_group: internal_breach_at {
+    type: time
+    datatype: timestamp
+    timeframes: [
+      raw,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.tag_internal_breach_at ;;
+    description: "Internal Breach Timestamp"
+  }
+
+  dimension: is_externally_breached {
+    type: yesno
+    sql: ${TABLE}.is_externally_breached ;;
+    description: "Is true if a ticket has been externally breached (2nd level)"
+  }
+
+  dimension_group: externally_breach_at {
+    type: time
+    datatype: timestamp
+    timeframes: [
+      raw,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.tag_external_breach_at ;;
+    description: "Externally Breach Timestamp"
+  }
+
+  dimension: is_extendedly_breached {
+    type: yesno
+    sql: ${TABLE}.is_extendedly_breached ;;
+    description: "Is true if a ticket has been extendedly breached (3rd level)"
+  }
+
+  dimension_group: extendedly_breach_at {
+    type: time
+    datatype: timestamp
+    timeframes: [
+      raw,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.tag_extended_breach_at ;;
+    description: "Extendedly Breach Timestamp"
+  }
+
+  dimension: is_resolution_sla_breached {
+    type: yesno
+    sql: ${TABLE}.is_resolution_sla_breached ;;
+    description: "Is true if agent work time was breached at least once."
+  }
+
+  dimension: is_requester_wait_time_sla_breached {
+    type: yesno
+    sql: ${TABLE}.is_requester_wait_time_sla_breached ;;
+    description: "Is true if agent requester wait time was breached at least once."
+  }
+
+  dimension: is_first_reply_sla_breached {
+    type: yesno
+    sql: ${TABLE}.is_first_reply_sla_breached ;;
+    description: "Is true if First Reply Time was breached at least once."
+  }
+
+  dimension: is_next_reply_sla_breached {
+    type: yesno
+    sql: ${TABLE}.is_next_reply_sla_breached ;;
+    description: "Is true if Next Reply Time was breached at least once."
+  }
+
+  dimension: avg_minutes_first_reply_time {
+    type: number
+    hidden: yes
+    sql: ${TABLE}.avg_min_first_reply_time ;;
+    description: "Avg First Reply Time SLA Response."
+  }
+
+  dimension: avg_minutes_next_reply_time {
+    type: number
+    sql: ${TABLE}.avg_min_next_reply_time ;;
+    description: "Avg Minutes Next Reply Time SLA Response."
+  }
+
+  dimension_group: resolution_time_breached_at {
+    type: time
+    datatype: timestamp
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.agent_work_time_breached_at ;;
+    description: "Resolution Time SLA breach Timestamp"
+  }
+
+  dimension_group: requester_wait_time_breached_at {
+    type: time
+    datatype: timestamp
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.requester_wait_time_breached_at ;;
+    description: "Requester Wait Time SLA breach Timestamp"
+  }
+
+  dimension_group: first_reply_time_breached_at {
+    type: time
+    datatype: timestamp
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.first_reply_time_breached_at ;;
+    description: "First Reply Time SLA breach Timestamp"
+  }
+
+  dimension_group: next_reply_time_breached_at {
+    type: time
+    datatype: timestamp
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.next_reply_time_breached_at ;;
+    description: "First Reply Time SLA breach Timestamp"
+  }
+
+  dimension: agent_work_time_sla_name {
+    type: string
+    sql: ${TABLE}.agent_work_time_sla_name ;;
+    description: "SLA Name assigned to Agent Work Time metric"
+  }
+
+  dimension: first_reply_time_sla_name {
+    type: string
+    sql: ${TABLE}.first_reply_time_sla_name ;;
+    description: "SLA Name assigned to First Reply Time metric"
+  }
+
+  dimension: next_reply_time_sla_name {
+    type: string
+    sql: ${TABLE}.next_reply_time_sla_name ;;
+    description: "SLA Name assigned to Next Reply Time metric"
+  }
+
+  dimension: last_chat_load_root_cause {
+    type: string
+    sql: ${TABLE}.LAST_CHAT_LOAD_ROOT_CAUSE ;;
+    description: "Custom Logic for Support Rate calculations to define the Last Root Cause assigned to a ticket"
+  }
+
+  dimension: root_cause_team {
+    type: string
+    sql: ${TABLE}.ROOT_CAUSE_TEAM ;;
+    description: "Custom Logic for Support Rate calculations to define the Root Cause Team assigned to a ticket"
+  }
+
+  dimension_group: last_root_cuase {
+    label: "Last Root Cause at"
+    type: time
+    datatype: timestamp
+    timeframes: [
+      raw,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.last_root_cause_date ;;
+    description: "Custom Logic for Support Rate calculations to define the Root Cause Timestamp"
+  }
+
+  dimension: domain {
+    type: string
+    group_label: "CX dimensions"
+    sql: case
+            when ${TABLE}.custom_domain = '' then null
+            else ${TABLE}.custom_domain
+          end;;
+    description: "Domain linked to the root cause to identify and address the underlying issues related to the ticket"
+  }
+
+  dimension: custom_internal_help_reason {
+    type: string
+    sql: ${TABLE}.custom_internal_help_reason ;;
+    description: "Reason Agent requests Internal Help from another team member"
+  }
+
+  dimension: custom_how_easy_difficult_was_this_to_handle {
+    label: "How easy/difficult was this to handle?"
+    group_label: "CX DTS"
+    type: string
+    sql: ${TABLE}.custom_how_easy_difficult_was_this_to_handle ;;
+    description: "Agent defines ticket difficulty"
+  }
+
+  dimension: custom_agent_feedback {
+    label: "Why was difficult to handle - Agent Feedback"
+    group_label: "CX DTS"
+    type: string
+    sql: ${TABLE}.custom_agent_feedback ;;
+    description: "Agent explains why ticket was difficult"
+  }
+
+  dimension: custom_is_there_a_relevant_open_deel_article {
+    label: "Is there a relevant OpenDeel article?"
+    group_label: "CX DTS"
+    type: string
+    sql: ${TABLE}.custom_is_there_a_relevant_open_deel_article ;;
+    description: "Agent confirms if there is an open deel article related to the ticket issue"
+  }
+
+  dimension: custom_link_to_open_deel_article_used {
+    label: "Link to OpenDeel article used"
+    group_label: "CX DTS"
+    type: string
+    sql: ${TABLE}.custom_link_to_open_deel_article_used ;;
+    description: "Agent shares the open deel article related to the ticket issue"
+  }
+
+  dimension: custom_was_screen_sharing_used {
+    label: "Was screen sharing used?"
+    group_label: "CX DTS"
+    type: string
+    sql: ${TABLE}.custom_was_screen_sharing_used ;;
+    description: "Agent confirms if screensharing function was used with customer"
+  }
+
+  dimension: agent_filling_ticket_name {
+    label: "DTS Agent"
+    group_label: "CX DTS"
+    type: string
+    sql: ${TABLE}.agent_filling_ticket_name ;;
+    description: "Agent filling in the CX DTS fields in ticket"
+  }
+
+  dimension: agent_filling_ticket_team {
+    label: "DTS Team"
+    group_label: "CX DTS"
+    type: string
+    sql: ${TABLE}.agent_filling_ticket_team ;;
+    description: "Team of Agents' filling in the CX DTS fields in ticket"
+  }
+
+  dimension: agent_filling_ticket_pod {
+    label: "DTS POD"
+    group_label: "CX DTS"
+    type: string
+    sql: ${TABLE}.agent_filling_ticket_pod ;;
+    description: "POD of Agents' filling in the CX DTS fields in ticket"
+  }
+
+  dimension: agent_assigned_atm_incident_raised {
+    label: "Agent Assigned when Incident Raised"
+    group_label: "CX hygiene dimensions"
+    type: string
+    sql: ${TABLE}.agent_assigned_atm_incident_raised ;;
+    description: "Indicates Agent assigned the moment the incident was raised"
+  }
+
+  dimension: team_assigned_atm_incident_raised {
+    label: "Team Assigned when Incident Raised"
+    group_label: "CX hygiene dimensions"
+    type: string
+    sql: ${TABLE}.team_assigned_atm_incident_raised ;;
+    description: "Indicates team of Agent assigned the moment the incident was raised"
+  }
+
+  dimension: pod_agent_assigned_atm_incident_raised {
+    label: "POD Assigned when Incident Raised"
+    group_label: "CX hygiene dimensions"
+    type: string
+    sql: ${TABLE}.pod_agent_assigned_atm_incident_raised ;;
+    description: "Indicates POD of Agent assigned the moment the incident was raised"
+  }
+
+  dimension: domain_product_team {
+    type: string
+    group_label: "CX dimensions"
+    sql: ${TABLE}.domain_product_team_mapping ;;
+    description: "Product Team linked to the domain & root cause to identify and address the underlying issues related to the ticket"
+  }
+
+  dimension: custom_employee_country {
+    type: string
+    sql: ${TABLE}.custom_employee_country ;;
+    description: "Employee Country field used by HRX"
+  }
+
+  dimension: description {
+    type: string
+    sql: ${TABLE}.description ;;
+    description: "The first comment on a ticket"
+  }
+
+  dimension_group: due {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.due_at ;;
+    description: "Due Date Timestamp"
+  }
+
+  dimension: has_incidents {
+    type: yesno
+    sql: ${TABLE}.has_incidents ;;
+    description: "Is true if a ticket has been marked as a problem, false otherwise"
+  }
+
+  dimension: is_public {
+    type: yesno
+    sql: ${TABLE}.is_public ;;
+    description: "Is true if any comments are public, false otherwise"
+  }
+
+  dimension_group: last_updated {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.updated_at ;;
+    description: "Timestamp for last status update"
+  }
+
+  dimension: organization_id {
+    type: number
+    # hidden: yes
+    sql: ${TABLE}.organization_id ;;
+    description: "The organization ID of the requester."
+  }
+
+  # dimension: priority is exposed in the config file and is formatted; priority_raw used in the priority_rank dimension
+  dimension: priority_raw {
+    type: string
+    sql: ${TABLE}.priority ;;
+    description: "The urgency with which the ticket should be addressed. Possible values: 'urgent', 'high', 'normal', 'low'"
+  }
+
+  dimension: problem_id {
+    type: number
+    sql: ${TABLE}.problem_id ;;
+    description: "For tickets of type 'incident', the ID of the problem the incident is linked to"
+  }
+
+  dimension: recipient {
+    type: string
+    sql: ${TABLE}.recipient ;;
+    description: "The original recipient e-mail address of the ticket"
+  }
+
+  dimension: requester_id {
+    type: number
+    sql: ${TABLE}.requester_id ;;
+    description: "The ID of the user who requested the ticket"
+  }
+
+  dimension: status {
+    type: string
+    sql: ${TABLE}.status ;;
+    description: "The state of the ticket. Possible values: 'new', 'open', pending, 'hold', 'solved', 'closed'"
+  }
+
+  dimension: subject {
+    type: string
+    sql: ${TABLE}.subject ;;
+    description: "The value of the subject field for this ticket"
+  }
+
+  dimension: submitter_id {
+    type: number
+    sql: ${TABLE}.submitter_id ;;
+    description: "The ID of the user who submitted the ticket. The submitter always becomes the author of the first comment on the ticket"
+  }
+
+  dimension: submitter_name {
+    type: string
+    sql: ${TABLE}.submitter_name ;;
+    description: "The name of the user who submitted the ticket. The submitter always becomes the author of the first comment on the ticket"
+  }
+
+  dimension: is_submitter_agent {
+    type: yesno
+    sql: ${TABLE}.is_submitter_agent ;;
+    description: "The ID of the user who submitted the ticket. The submitter always becomes the author of the first comment on the ticket"
+  }
+
+  dimension: submitter_team_lead {
+    type: string
+    sql: ${TABLE}.submitter_team_lead ;;
+    description: "The Team of the internal user who raised the ticket"
+  }
+
+  dimension: submitter_pod {
+    type: string
+    sql: ${TABLE}.submitter_pod ;;
+    description: "The POD of the internal user who raised the ticket."
+  }
+
+  dimension: internal_help_requester_team_lead {
+    type: string
+    sql: ${TABLE}.internal_help_requester_team_lead ;;
+    description: "The Team of the user who requested help"
+  }
+
+  dimension: internal_help_requester_pod {
+    type: string
+    sql: ${TABLE}.internal_help_requester_pod ;;
+    description: "The POD of the user who requested help."
+  }
+
+  dimension_group: internal_help_requester_cohort {
+    type: time
+    sql: ${TABLE}.internal_help_requester_cohort ;;
+    description: "Cohort for the agent requesting internal help"
+  }
+
+  dimension_group: internal_help_requester_cohort_starting_flag {
+    type: time
+    sql: ${TABLE}.internal_help_requester_cohort_starting_flag ;;
+    description: "Custom calculation to calculate the Cohort starting date for the agent requesting internal help"
+  }
+
+  dimension: internal_help_requester_cohort_flag_created {
+    type: yesno
+    sql: ${TABLE}.internal_help_requester_cohort_flag ;;
+    description: "True if Cohort starting date for the agent requesting internal help is greather than the ticket created date"
+  }
+
+  dimension: ticket_form_id {
+    type: number
+    sql: ${TABLE}.ticket_form_id ;;
+    description: "Enterprise only. The ID of the ticket form to render for the ticket"
+  }
+
+  dimension: ticket_link {
+    type: string
+    sql: ${TABLE}.ticket_id  ;;
+    html: <a href="https://letsdeel.zendesk.com/agent/tickets/{{ value }}" target="_blank"><img src="https://d1eipm3vz40hy0.cloudfront.net/images/logos/zendesk-favicon.ico" height=16 width=16> {{ value }}</a> ;;
+    description: "Hyperlink to Zendesk Ticket UI"
+  }
+
+  dimension: type {
+    type: string
+    sql: ${TABLE}.type ;;
+    description: "The type of ticket. Possible values: 'problem', 'incident', 'question' or 'task'"
+  }
+
+  dimension_group: updated {
+    type: time
+    timeframes: [
+      raw,
+      hour_of_day,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.updated_at ;;
+    description: "Status Update Timestamp"
+  }
+
+  dimension: url {
+    type: string
+    sql: ${TABLE}.url ;;
+    description: "The API URL of this ticket"
+  }
+
+  dimension: via_channel {
+    type: string
+    sql: ${TABLE}.via_channel ;;
+    description: "Channel where the converstation occurred"
+  }
+
+  dimension: via_channel_category {
+    type: string
+    sql: ${TABLE}.via_channel_category ;;
+    description: "Channel Category where the converstation occurred"
+  }
+
+  dimension: via_source_from_id {
+    type: number
+    sql: ${TABLE}.via_source_from_id ;;
+    description: "ID of original source ticket"
+  }
+
+  dimension: via_source_from_title {
+    type: string
+    sql: ${TABLE}.via_source_from_title ;;
+    description: "Title of original source ticket"
+  }
+
+  dimension: via_source_rel {
+    type: string
+    sql: ${TABLE}.via_source_rel ;;
+    description: "Relationship of original source ticket"
+  }
+
+  dimension: created_date_category {
+    type: string
+    sql: ${TABLE}."CREATED_DATE_CATEGORY" ;;
+    description: "Custom creation category - last 30 days or 30 days+"
+  }
+
+  dimension: first_group_ever {
+    type: string
+    sql: ${TABLE}.first_group_ever ;;
+    description: "First Group ever assigned to ticket"
+  }
+
+  dimension: second_group_ever {
+    type: string
+    sql: ${TABLE}.second_group_ever ;;
+    description: "2nd Group ever assigned to ticket"
+  }
+
+  dimension: last_group_ever {
+    type: string
+    sql: ${TABLE}.last_group_ever ;;
+    description: "Last Group ever assigned to ticket"
+  }
+
+  dimension: escalated_ticket_last_group_ever {
+    type: string
+    sql: ${TABLE}.escalated_ticket_last_group_ever ;;
+    description: "Escalated ticket last Group ever assigned to ticket"
+  }
+
+  dimension: last_group_ever_incl_escalated_ticket {
+    type: string
+    sql: ${TABLE}.last_group_ever_incl_escalated_ticket ;;
+    description: "Last Group ever assigned to ticket including escalated ticket"
+  }
+
+  dimension: form_name {
+    type: string
+    sql: ${TABLE}.form_name ;;
+    description: "Current Form used in the ticket"
+  }
+
+  dimension: first_ever_form_name {
+    type: string
+    sql: ${TABLE}.first_ever_form_name ;;
+    description: "Form used in the ticket creation"
+  }
+
+  dimension: request_type {
+    label: "What is your request or inquiry related to?"
+    type: string
+    sql: ${TABLE}.request_type ;;
+    description: "Ticket field indicating what is the request about"
+  }
+
+  dimension: inbound_or_outbound {
+    type: string
+    sql: ${TABLE}.inbound_or_outbound;;
+    description: "Indicates if Ticket is originated from inside or outside the organization"
+  }
+
+  dimension: support_internal_help_request_type {
+    type: string
+    sql: ${TABLE}.custom_support_internal_help_request_type;;
+    description: "Internal Help Type Field"
+  }
+
+  dimension: custom_role {
+    type: string
+    sql: ${TABLE}.custom_role;;
+    description: "User Custom Role"
+  }
+
+  dimension: custom_destination_country {
+    type: string
+    sql: ${TABLE}.custom_destination_country;;
+    description: "Destination country for mobility team"
+  }
+
+  dimension_group: last_agent_comment_created_at {
+    type: time
+    datatype: timestamp
+    timeframes: [
+      raw,
+      date,
+      time
+    ]
+    sql: ${TABLE}.last_agent_comment_created_at ;;
+    description: "Timestamp for last Agent Comment"
+  }
+
+  dimension_group: last_requestor_comment_created_at {
+    type: time
+    datatype: timestamp
+    timeframes: [
+      raw,
+      date,
+      time
+    ]
+    sql: ${TABLE}.last_requestor_comment_created_at ;;
+    description: "Timestamp for last Requestor Comment"
+  }
+
+  dimension_group: last_employee_experience_comment_created_at {
+    type: time
+    datatype: timestamp
+    timeframes: [
+      raw,
+      date,
+      time
+    ]
+    sql: ${TABLE}.last_employee_experience_comment_created_at ;;
+    description: "Timestamp for last HRX Agent Comment"
+  }
+
+  dimension_group: last_payroll_comment_created_at {
+    type: time
+    datatype: timestamp
+    timeframes: [
+      raw,
+      date,
+      time
+    ]
+    sql: ${TABLE}.last_payroll_comment_created_at ;;
+    description: "Timestamp for last Payroll Agent Comment"
+  }
+
+  dimension_group: last_customer_support_comment_created_at {
+    type: time
+    datatype: timestamp
+    timeframes: [
+      raw,
+      date,
+      time
+    ]
+    sql: ${TABLE}.last_customer_support_comment_created_at ;;
+    description: "Timestamp for last CX Agent Comment"
+  }
+
+  dimension_group: last_ex_or_payroll_comment_created_at {
+    type: time
+    datatype: timestamp
+    timeframes: [
+      raw,
+      date,
+      time
+    ]
+
+    sql: case
+            when greatest(coalesce(${TABLE}.last_employee_experience_comment_created_at, '1901-01-01'::timestamp_ntz), coalesce(${TABLE}.last_payroll_comment_created_at, '1901-01-01'::timestamp_ntz)) = '1901-01-01'
+            then null
+            else greatest(coalesce(${TABLE}.last_employee_experience_comment_created_at, '1901-01-01'::timestamp_ntz), coalesce(${TABLE}.last_payroll_comment_created_at, '1901-01-01'::timestamp_ntz))
+        end
+            ;;
+    description: "Timestamp for last HRX or Payroll Agent Comment"
+  }
+
+  dimension: number_of_comments {
+    type: number
+    sql: ${TABLE}.number_of_comments;;
+    description: "Total number of public comments in ticket"
+  }
+
+  dimension: number_of_ex_comments {
+    type: number
+    sql: ${TABLE}.number_of_ex_comments ;;
+    description: "Total number of HRX public comments in ticket"
+  }
+
+  dimension: times_reopened {
+    type: number
+    sql: ${TABLE}.times_reopened ;;
+    description: "Total number of status reopened in ticket"
+  }
+
+  dimension: times_l2_escalated {
+    type: number
+    sql: ${TABLE}.times_l2_escalated ;;
+    description: "Counts how many times a Ticket was escalated to Payroll or HRX."
+  }
+
+  dimension: deel_advance_decision {
+    group_label: "BO dimensions"
+    type: string
+    sql: ${TABLE}.deel_advance_decision ;;
+    description: "Deel Advance final decision to grant it or not"
+  }
+
+  dimension: poa_decision {
+    group_label: "BO dimensions"
+    type: string
+    sql: ${TABLE}.poa_decision ;;
+    description: "Proof of Address final decision to grant it or not"
+  }
+
+  dimension: eor_quote_decision {
+    group_label: "BO dimensions"
+    type: string
+    sql:${TABLE}.eor_quote_decision ;;
+    description: "EOR Quote final decision to grant it or not"
+  }
+
+  dimension: is_deel_advance_approved {
+    group_label: "BO dimensions"
+    type: yesno
+    sql: ${TABLE}.is_deel_advance_approved ;;
+    description: "True if Deel Advance was approved"
+
+  }
+
+  dimension: is_poa_approved {
+    group_label: "BO dimensions"
+    type: yesno
+    sql:${TABLE}.is_poa_approved ;;
+    description: "True if POA was approved"
+  }
+
+  dimension: is_eor_quote_approved {
+    group_label: "BO dimensions"
+    type: yesno
+    sql: ${TABLE}.is_eor_quote_approved ;;
+    description: "True if EOR Quote was approved"
+  }
+
+  dimension: is_isaac {
+    group_label: "CX dimensions"
+    label: "Is Payment (Isaac) tickets"
+    type: yesno
+    sql: ${TABLE}."IS_ISAAC" = 1 ;;
+    description: "Tickets handled by Isaac Team(Payment) in ZD."
+  }
+
+  dimension: is_layla {
+    group_label: "CX dimensions"
+    label: "Is People (Layla) tickets"
+    type: yesno
+    sql: ${TABLE}."IS_LAYLA" = 1 ;;
+    description: "Tickets handled by Layla Team(People) in ZD."
+  }
+
+  dimension: is_platform {
+    group_label: "CX dimensions"
+    label: "Is Platform tickets"
+    type: yesno
+    sql: ${is_layla} = false and ${is_isaac} = false and ${is_norah} = false ;;
+    description: "Other Tickets that are neither handled by Norah/Isaac/Layla Teams in ZD."
+  }
+
+  dimension: is_long_hold_exit {
+    group_label: "CX dimensions"
+    label: "Has Long_Hold_ Exit Tag"
+    type: yesno
+    sql: ${TABLE}."IS_LONG_HOLD_EXIT" = 1 ;;
+    description: "Tickets that has Long Hold Exit Tag."
+  }
+
+  dimension: is_fastlane_approved {
+    group_label: "CX dimensions"
+    type: yesno
+    sql: ${TABLE}."IS_FASTLANE_APPROVED" = 1 ;;
+    description: "Tickets that have Fastlane Approved Tag."
+  }
+
+  dimension: is_fastlane_declined {
+    group_label: "CX dimensions"
+    type: yesno
+    sql: ${TABLE}."IS_FASTLANE_DECLINED" = 1 ;;
+    description: "Tickets that have Fastlane Declined Tag."
+  }
+
+  dimension: is_sent_to_fastlane {
+    group_label: "CX dimensions"
+    type: yesno
+    sql: ${is_fastlane_approved} = 'Yes' or ${is_fastlane_declined} = 'Yes' ;;
+    description: "Tickets that were to Fastlane Slack Channel."
+  }
+
+  dimension: product_area {
+    type: string
+    sql:${TABLE}.product_area;;
+    description: "Product Area linked to Ticket Root Cause"
+  }
+
+  dimension: has_tag_client_churn_risk {
+    group_label: "CX dimensions"
+    type: yesno
+    sql: ${TABLE}."HAS_TAG_CLIENT_CHURN_RISK" = 1 ;;
+    description: "True if tickets has tag client_churn_risk."
+  }
+
+  dimension: has_tag_csm_to_call_client_or_request_to_call_client {
+    group_label: "CX dimensions"
+    type: yesno
+    sql: ${TABLE}."HAS_TAG_CSM_TO_CALL_CLIENT_OR_REQUEST_TO_CALL_CLIENT" = 1 ;;
+    description: "True if tickets has tag csm_to_call_client or request_to_call_client."
+  }
+
+  dimension: has_tag_upset_client {
+    group_label: "CX dimensions"
+    type: yesno
+    sql: ${TABLE}."HAS_TAG_UPSET_CLIENT" = 1 ;;
+    description: "True if tickets has tag upset_client."
+  }
+
+  dimension: has_tag_reviews_no_response_from_user {
+    group_label: "CX dimensions"
+    type: yesno
+    sql: ${TABLE}."HAS_TAG_REVIEWS_NO_RESPONSE_FROM_USER" = 1 ;;
+    description: "True if tickets has tag reviews_no_response_from_user."
+  }
+
+  dimension: has_tag_dsat_no_involvement {
+    group_label: "CX dimensions"
+    type: yesno
+    sql: ${TABLE}."HAS_TAG_DSAT_NO_INVOLVEMENT" = 1 ;;
+    description: "True if tickets has tag dsat_no_involvement."
+  }
+
+  dimension: has_tag_admin_reduced_trust {
+    group_label: "CX dimensions"
+    type: yesno
+    sql: ${TABLE}."TAGS_ADMIN_REDUCED_TRUST" = 1 ;;
+    description: "True if tickets has tag admin_reduced_trust."
+  }
+
+  dimension: has_tag_dsat_remediation {
+    group_label: "CX dimensions"
+    type: yesno
+    sql: ${TABLE}."HAS_TAG_DSAT_REMEDIATION" = 1 ;;
+    description: "True if tickets has tag dsat_remediation."
+  }
+
+  dimension: has_tag_country_l2_escalated {
+    group_label: "CX dimensions"
+    type: yesno
+    sql: ${TABLE}."HAS_TAG_COUNTRY_L2_ESCALATED" >= 1 ;;
+    description: "True if tickets has a tag {country}_l2_support."
+  }
+
+  dimension: has_poa_tag {
+    group_label: "BO dimensions"
+    type: yesno
+    sql: ${TABLE}."TAG_POA" = 1 ;;
+    description: "True if tickets has tag poa_verification."
+  }
+
+  dimension: has_advance_tag {
+    group_label: "BO dimensions"
+    type: yesno
+    sql: ${TABLE}."TAG_ADVANCE" = 1 ;;
+    description: "True if tickets has tag deel_advance."
+  }
+
+  dimension: has_eor_quote_tag {
+    group_label: "BO dimensions"
+    type: yesno
+    sql: ${TABLE}."TAG_EOR_QUOTE" = 1 ;;
+    description: "True if tickets has tag quote_requested."
+  }
+
+  dimension: has_eor_amendment_tag {
+    group_label: "BO dimensions"
+    type: yesno
+    sql: ${TABLE}."TAG_EOR_AMENDMENT" = 1 ;;
+    description: "True if tickets has tag amendment_requested."
+  }
+
+  dimension: has_eor_quote_or_amendment_tag {
+    group_label: "BO dimensions"
+    type: yesno
+    sql: ${TABLE}."TAG_EOR_QUOTE_AND_AMENDMENT" = 1 ;;
+    description: "True if tickets has tag quote_requested or tag amendment_requested."
+  }
+
+  dimension: has_tags_to_exclude_for_cx {
+    group_label: "CX dimensions"
+    type: yesno
+    sql: ${TABLE}."TAGS_TO_EXCLUDE_FOR_CX" = 1 ;;
+    description: "True if tickets has a tag requested to be excluded by CX."
+  }
+
+  dimension_group: first_escalated {
+    type: time
+    datatype: timestamp
+    timeframes: [
+      raw,
+      time,
+      minute30,
+      date,
+      week,
+      month,
+      quarter,
+      year,
+      hour_of_day,
+      day_of_week,
+      day_of_month,
+      month_name
+    ]
+    sql: ${TABLE}.first_escalated_at ;;
+    description: "Timestamp for First Escalation"
+  }
+
+  dimension_group: tag_dsat_no_involvement_at {
+    type: time
+    datatype: timestamp
+    timeframes: [
+      raw,
+      time,
+      minute30,
+      date,
+      week,
+      month,
+      quarter,
+      year,
+      hour_of_day,
+      day_of_week,
+      day_of_month,
+      month_name
+    ]
+    sql: ${TABLE}.tag_dsat_no_involvement_at ;;
+    description: "Timestamp for Tag dsat_no_involvement"
+  }
+
+  dimension_group: tag_dsat_remediation_at {
+    type: time
+    datatype: timestamp
+    timeframes: [
+      raw,
+      time,
+      minute30,
+      date,
+      week,
+      month,
+      quarter,
+      year,
+      hour_of_day,
+      day_of_week,
+      day_of_month,
+      month_name
+    ]
+    sql: ${TABLE}.tag_dsat_remediation_at ;;
+    description: "Timestamp for Tag dsat_remediation"
+  }
+
+  dimension_group: tag_l1_incorrect_level_raise_at {
+    label: "L1 Incorrect Level Raise Tagged at"
+    type: time
+    datatype: timestamp
+    timeframes: [
+      raw,
+      time,
+      minute30,
+      date,
+      week,
+      month,
+      quarter,
+      year,
+      hour_of_day,
+      day_of_week,
+      day_of_month,
+      month_name
+    ]
+    sql: ${TABLE}.tag_l1_incorrect_level_raise_at ;;
+    description: "Timestamp tag for 'deescalate_to_support'or 'l1_incorrect_level_raise' "
+  }
+
+  dimension_group: tag_escalated_to_phone_support_at {
+    label: "L1 Tagged escalated_to_phone_support at"
+    type: time
+    datatype: timestamp
+    timeframes: [
+      raw,
+      time,
+      minute30,
+      date,
+      week,
+      month,
+      quarter,
+      year,
+      hour_of_day,
+      day_of_week,
+      day_of_month,
+      month_name
+    ]
+    sql: ${TABLE}.tag_escalated_to_phone_support_at ;;
+    description: "Timestamp for tag escalated_to_phone_support "
+  }
+
+  dimension_group: tag_l1_incident_at {
+    group_label: "CX hygiene dimensions"
+    label: "Tagged L1_ZD_Incident at"
+    type: time
+    datatype: timestamp
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year,
+    ]
+    sql: ${TABLE}.tag_l1_incident_at ;;
+    description: "Timestamp for tag l1_zd_incident "
+  }
+
+  dimension_group: tag_l1_incident_reviewed_at {
+    group_label: "CX hygiene dimensions"
+    label: "Tagged L1_ZD_Incident_Reviewed at"
+    type: time
+    datatype: timestamp
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year,
+    ]
+    sql: ${TABLE}.tag_l1_incident_reviewed_at ;;
+    description: "Timestamp tag l1_zd_incident_reviewed "
+  }
+
+  dimension: incident_type {
+    group_label: "CX hygiene dimensions"
+    type: string
+    sql: ${TABLE}.incident_type ;;
+    description: "Hygiene Field to monitor incident types - Owner: Anamarija Tkalec"
+  }
+
+  dimension: has_hygiene_incident {
+    group_label: "CX hygiene dimensions"
+    #hidden: yes
+    type: yesno
+    sql: ${tag_l1_incident_at_raw} is not null ;;
+    description: "True if Hygiene Field to monitor incident types is not null - Owner: Anamarija Tkalec"
+  }
+
+  dimension: has_manager_reviewed {
+    group_label: "CX hygiene dimensions"
+    type: yesno
+    sql: ${TABLE}.has_manager_reviewed is not null and ${TABLE}.has_manager_reviewed != false ;;
+    description: "True if Hygiene Field for manager reviewed is not null - Owner: Anamarija Tkalec"
+  }
+
+  dimension: reason_for_incident_and_action {
+    group_label: "CX hygiene dimensions"
+    type: string
+    sql: ${TABLE}.reason_for_incident_and_action ;;
+    description: "Field to monitor reason for incident - Owner: Anamarija Tkalec"
+  }
+
+  dimension: incident_comment {
+    group_label: "CX hygiene dimensions"
+    type: string
+    sql: ${TABLE}.incident_comment ;;
+    description: "Hygiene Field to monitor incident comennets - Owner: Anamarija Tkalec"
+  }
+
+  dimension: internal_request_original_ticket_id {
+    group_label: "CX dimensions"
+    type: string
+    sql: ${TABLE}.internal_request_original_ticket_id ;;
+    description: "ID for original ticket where the agent requested internal help"
+  }
+
+  dimension: original_ticket_was_incorrectly_escalated {
+    group_label: "CX dimensions"
+    type: yesno
+    sql: ${TABLE}.original_ticket_was_incorrectly_escalated ;;
+    description: "True if original ticket was marked as incorrectly escalated in escalation ticket"
+  }
+
+  dimension: pod_priority_case {
+    group_label: "CX dimensions"
+    type: string
+    sql: ${TABLE}.pod_priority_case ;;
+    description: "POD assigned Priority Case Level"
+  }
+
+  dimension: was_platform_tagged {
+    group_label: "CX dimensions"
+    type: yesno
+    sql: ${TABLE}.tag_platform_project_at is not null ;;
+    description: "True if ticket has platform tag"
+  }
+
+  dimension: was_first_assigned_to_platform_and_internally_escalated {
+    group_label: "CX dimensions"
+    type: yesno
+    sql: ${TABLE}.was_first_assigned_to_platform_and_internally_escalated ;;
+    description: "True if ticket was 1st assigned to platform pod and was internally escalated to L2"
+  }
+
+  dimension: platform_internally_escalated_to {
+    group_label: "CX dimensions"
+    type: string
+    sql: ${TABLE}.platform_internally_escalated_to ;;
+    description: "Destination Team where the platform L1 ticket was internally escalated to"
+  }
+
+  dimension: brand_name {
+    type: string
+    sql: ${TABLE}.brand_name ;;
+    description: "Brand Name indicated inside the ticket"
+  }
+
+  dimension: is_brand_active {
+    type: yesno
+    sql: ${TABLE}.brand_is_active ;;
+    description: "True if brand is active"
+  }
+
+  dimension: is_brand_default {
+    type: yesno
+    sql: ${TABLE}.brand_is_default ;;
+    description: "True if brand is default"
+  }
+
+  ##############################################################
+  #          DIMENSIONS FOR CX NORAH      #
+  ##############################################################
+
+  dimension: is_escalated_by_cx {
+    group_label: "CX dimensions"
+    type: yesno
+    sql: ${first_escalated_date} is not null ;;
+    description: "Tickets Escalated by CX to any team."
+  }
+
+  dimension: is_cx_escalated_to_fincrime {
+    group_label: "CX dimensions"
+    type: yesno
+    sql: ${TABLE}."IS_CX_ESCALATED_TO_FINCRIME" >= 1 ;;
+    description: "Tickets Escalated by CX to Fincrime."
+  }
+
+  dimension: is_cx_escalated_to_ex {
+    group_label: "CX dimensions"
+    type: yesno
+    sql: ${TABLE}."IS_CX_ESCALATED_TO_EX" >= 1 ;;
+    description: "Tickets Escalated by CX to Employee Experience."
+  }
+
+  dimension: is_cx_escalated_to_sales {
+    group_label: "CX dimensions"
+    type: yesno
+    sql: ${TABLE}."IS_CX_ESCALATED_TO_SALES" >= 1 ;;
+    description: "Tickets Escalated by CX to Sales."
+  }
+
+  dimension: is_cx_escalated_to_csm {
+    group_label: "CX dimensions"
+    type: yesno
+    sql: ${TABLE}."IS_CX_ESCALATED_TO_CSM" >= 1 ;;
+    description: "Tickets Escalated by CX to CSM."
+  }
+
+  dimension: is_cx_escalated_to_payroll {
+    group_label: "CX dimensions"
+    type: yesno
+    sql: ${TABLE}."IS_CX_ESCALATED_TO_PAYROLL" >= 1 ;;
+    description: "Tickets Escalated by CX to Payroll Managers."
+  }
+
+  dimension: is_cx_escalated_to_jira {
+    group_label: "CX dimensions"
+    type: yesno
+    sql: ${TABLE}."IS_CX_ESCALATED_TO_JIRA" >= 1 ;;
+    description: "Tickets Escalated by CX through JIRA."
+  }
+
+  dimension: is_cx_escalated_to_dlocal {
+    group_label: "CX dimensions"
+    type: yesno
+    sql: ${TABLE}."IS_CX_ESCALATED_TO_DLOCAL" >= 1 ;;
+    description: "Tickets Escalated by CX to dlocal."
+  }
+
+  dimension: is_cx_escalated_to_mobility {
+    group_label: "CX dimensions"
+    type: yesno
+    sql: ${TABLE}."IS_CX_ESCALATED_TO_MOBILITY" >= 1 ;;
+    description: "Tickets Escalated by CX to Mobility."
+  }
+
+  dimension: is_norah_escalated_by_cx {
+    group_label: "CX dimensions"
+    type: yesno
+    sql: ${TABLE}."IS_CX_ESCALATED" >= 1 and ${TABLE}."IS_NORAH" ;;
+    description: "Norah Tickets Escalated by CX to any team."
+  }
+
+  dimension: is_cx_escalated_l1_to_l2 {
+    group_label: "CX dimensions"
+    type: yesno
+    sql: ${TABLE}."IS_CX_ESCALATED_L1_TO_L2" >= 1 ;;
+    description: "Tickets Escalated by CX to Payroll Managers."
+  }
+
+  dimension: is_norah {
+    group_label: "CX dimensions"
+    type: yesno
+    sql: ${TABLE}."IS_NORAH" = 1 ;;
+    description: "Tickets Fwd to Norah Help Desk in ZD."
+  }
+
+  dimension: is_csm_email {
+    group_label: "CX dimensions"
+    type: yesno
+    sql: ${TABLE}."IS_CSM_EMAIL" = 1 ;;
+    description: "Tickets Fwd to Norah Help Desk in ZD."
+  }
+
+  dimension: is_csm_email_to_norah {
+    group_label: "CX dimensions"
+    type: yesno
+    sql: ${TABLE}."IS_CSM_EMAIL" = 1 and ${TABLE}."IS_NORAH" = 1 and ${groups.name} in ('Norah', 'Employee Experience L1', 'Support L1') ;;
+    description: "Tickets Fwd to Norah Help Desk in ZD."
+  }
+
+  dimension: is_csm_email_to_norah_ex1 {
+    group_label: "CX dimensions"
+    type: yesno
+    hidden:  yes
+    sql:${TABLE}."IS_CSM_EMAIL" = 1 and ${TABLE}."IS_NORAH" = 1 and ${groups.name} = 'Employee Experience L1' ;;
+    description: "Tickets Fwd to Norah EX Help Desk in ZD."
+  }
+
+  dimension: is_slack_norah {
+    group_label: "CX dimensions"
+    type: yesno
+    sql: ${TABLE}."IS_SLACK_NORAH" = 1 ;;
+    description: "Tickets Fwd to Norah from Slak into ZD."
+  }
+
+  dimension: is_csm_owned{
+    group_label: "CX dimensions"
+    type: yesno
+    hidden:  yes
+    sql: ${TABLE}."IS_CSM_EMAIL" = 1 and ${groups.name} not in ('Norah', 'Employee Experience L1', 'Support L1') ;;
+    description: "Tickets Fwd to Norah in ZD."
+  }
+
+  dimension: is_norah_spam {
+    type: yesno
+    sql: ${TABLE}."IS_NORAH_SPAM" = 1 ;;
+    description: "Flag for Tickets with norahspm tag"
+  }
+
+
+  ##############################################################
+  #          DIMENSIONS FOR CX      #
+  ##############################################################
+
+  dimension: is_jira_active {
+    group_label: "CX dimensions"
+    type: yesno
+    sql: ${TABLE}.is_custom_jira_active_ ;;
+    description: "True if JIRA linked ticket is active"
+  }
+
+  dimension: custom_issue_type {
+    group_label: "CX dimensions"
+    type: string
+    sql: ${TABLE}.custom_issue_type ;;
+    description: "Issue Type defined in Ticket"
+  }
+
+  dimension: manual_kyc_root_cause {
+    group_label: "CX dimensions"
+    type: string
+    sql: ${TABLE}.custom_manual_kyc_root_cause ;;
+    description: "KYC Root Cause"
+  }
+
+  dimension: country {
+    group_label: "CX dimensions"
+    type: string
+    sql: ${TABLE}.custom_country ;;
+    description: "Country Defined in Ticket"
+  }
+
+  dimension: new_kyc_request_root_cause {
+    group_label: "CX dimensions"
+    type: string
+    sql: ${TABLE}.custom_new_kyc_request_root_cause ;;
+    description: "New KYC Root Cause"
+  }
+
+  dimension: sunshine_user_id {
+    group_label: "CX dimensions"
+    type: number
+    sql: ${TABLE}.custom_sunshine_user_id ;;
+    description: "Identifier for Sunshine user"
+  }
+
+  dimension: sunshine_conversation_id {
+    group_label: "CX dimensions"
+    type: number
+    sql: ${TABLE}.custom_sunshine_conversation_id ;;
+    description: "Identifier for Sunshine conversation"
+  }
+
+  dimension: agent_csat_score {
+    group_label: "CX CSAT"
+    type: number
+    sql: ${TABLE}.custom_agent_csat_score ;;
+    description: "Score given by customer to agent"
+  }
+
+  dimension: csat_source {
+    group_label: "CX CSAT"
+    type: string
+    sql: ${TABLE}.csat_source ;;
+    description: "Indicates the tool the score is coming from"
+  }
+
+  dimension: cohere_csat_status {
+    group_label: "CX CSAT"
+    type: string
+    sql: ${TABLE}.cohere_csat_status ;;
+    description: "Indicates the cohere status for the score"
+  }
+
+  dimension: cohere_channel {
+    group_label: "CX CSAT"
+    type: string
+    sql: ${TABLE}.cohere_channel ;;
+    description: "Indicates the cohere channel in the CSAT"
+  }
+
+  dimension: cohere_enduser_profile_type {
+    group_label: "CX CSAT"
+    type: string
+    sql: ${TABLE}.cohere_enduser_profile_type ;;
+    description: "Indicates the cohere enduser profile in the CSAT"
+  }
+
+  dimension: agent_csat_score_categories {
+    group_label: "CX CSAT"
+    type: number
+    sql: case
+            when ${TABLE}.custom_agent_csat_score in ('1','2') then 'Negative'
+            when ${TABLE}.custom_agent_csat_score in ('3') then 'Neutral'
+            when ${TABLE}.custom_agent_csat_score in ('4','5') then 'Positive'
+            end;;
+    description: "Defines Negative, Neutral & Positive Categories for CSAT"
+  }
+
+  dimension: deel_cs_csat_score {
+    group_label: "CX CSAT"
+    type: number
+    sql: ${TABLE}.custom_deel_cs_csat_score ;;
+    description: "Indicates deel internal CSAT score"
+  }
+
+  dimension: csat_reason {
+    group_label: "CX CSAT"
+    type: string
+    sql: ${TABLE}.custom_csat_reason ;;
+    description: "Indicates reason behind CSAT score"
+  }
+
+  dimension: agent_empathy_score {
+    group_label: "CX CSAT"
+    type: number
+    sql: ${TABLE}.custom_agent_empathy_score ;;
+    description: "Indicates deel agent empathy score"
+  }
+
+  dimension: agent_resolution {
+    group_label: "CX CSAT"
+    type: string
+    sql: ${TABLE}.custom_agent_resolution ;;
+    description: "Indicates deel agent resolution score"
+  }
+
+  dimension: csat_other_feedback {
+    group_label: "CX CSAT"
+    type: string
+    sql: ${TABLE}.custom_other_feedback ;;
+    description: "Indicates csat other feedback"
+  }
+
+  dimension: agent_csat_followup {
+    group_label: "CX CSAT"
+    type: string
+    sql: ${TABLE}.custom_agent_csat_followup ;;
+    description: "Indicates csat followup"
+  }
+
+  dimension: csat_resolved_question_seen {
+    group_label: "CX CSAT"
+    hidden: yes
+    type: yesno
+    sql: ${TABLE}.resolution_question1_seen ;;
+    description: "Flags if the enduser sees the question Has the agent fully resolved your issue?"
+  }
+
+  dimension: csat_resolved_question_answer {
+    group_label: "CX CSAT"
+    type: string
+    sql: ${TABLE}.resolution_question1_answer ;;
+    description: "Answer if the enduser sees the question Has the agent fully resolved your issue?"
+  }
+
+  dimension: csat_reconnect_question_seen {
+    group_label: "CX CSAT"
+    hidden: yes
+    type: yesno
+    sql: ${TABLE}.resolution_question2_seen ;;
+    description: "Flags if the enduser sees the question We're sorry to hear that. Would you like to chat with another agent?"
+  }
+
+  dimension: csat_reconnect_question_answer {
+    group_label: "CX CSAT"
+    type: string
+    sql: ${TABLE}.resolution_question2_answer ;;
+    description: "Answer if the enduser sees the question We're sorry to hear that. Would you like to chat with another agent?"
+  }
+
+  dimension: agent_owning_csat {
+    group_label: "CX CSAT"
+    type: string
+    sql: ${TABLE}.custom_agent_owning_csat ;;
+    description: "Agent who received the CSAT"
+  }
+
+  dimension: csat_agent_team_lead {
+    group_label: "CX CSAT"
+    type: string
+    sql: ${TABLE}.csat_agent_team_lead ;;
+    description: "Team who received the CSAT"
+  }
+
+  dimension: csat_agent_pod {
+    group_label: "CX CSAT"
+    type: string
+    sql: ${TABLE}.csat_agent_pod ;;
+    description: "POD who received the CSAT"
+  }
+
+  dimension: csat_agent_age {
+    group_label: "CX CSAT"
+    type: string
+    sql: ${TABLE}.csat_agent_age ;;
+    description: "Age of Agent who received the CSAT"
+  }
+
+  dimension_group: csat_agent_cohort {
+    group_label: "CX CSAT"
+    type: time
+    sql: ${TABLE}.csat_agent_cohort ;;
+    description: "Cohort of Agent who received the CSAT"
+  }
+
+  dimension_group: csat_cohort_starting_flag {
+    group_label: "CX CSAT"
+    type: time
+    sql: ${TABLE}.csat_cohort_starting_flag ;;
+    description: "Cohort starting timestamp for agent who received the CSAT"
+  }
+
+  dimension: csat_agent_cohort_flag_created {
+    group_label: "CX CSAT"
+    type: yesno
+    sql: ${TABLE}.csat_agent_cohort_flag ;;
+    description: "True if Cohort starting timestamp for agent who received the CSAT is before the ticket was created (3 weeks bandwith)"
+  }
+
+  ###### HRX CSAT ########
+
+  dimension: hrx_csat_score {
+    group_label: "HRX dimensions"
+    type: number
+    sql: ${TABLE}.hrx_csat_score ;;
+    description: "HRX CSAT Score"
+  }
+
+  dimension: hrx_agent_csat_score_categories {
+    group_label: "HRX dimensions"
+    type: string
+    sql: case
+            when ${hrx_csat_score} in ('1','2') then 'Negative'
+            when ${hrx_csat_score} in ('3') then 'Neutral'
+            when ${hrx_csat_score} in ('4','5') then 'Positive'
+            end;;
+    description: "HRX CSAT Categories: Negative, Neutral & Positive"
+  }
+
+  dimension: hrx_csat_agent_name {
+    group_label: "HRX dimensions"
+    type: string
+    sql: ${TABLE}.hrx_csat_agent_name ;;
+    description: "Agent who received the HRX CSAT"
+  }
+
+  dimension: hrx_csat_follow_up_answer {
+    group_label: "HRX dimensions"
+    type: string
+    sql: ${TABLE}.hrx_csat_follow_up_answer ;;
+    description: "HRX CSAT followup answer"
+  }
+
+  ##############
+
+  dimension: escalator_name {
+    group_label: "CX dimensions"
+    type: string
+    sql: ${TABLE}.escalator_name ;;
+    description: "Agent who Escalated the ticket"
+  }
+
+  dimension: escalator_team_lead {
+    group_label: "CX dimensions"
+    type: string
+    sql: ${TABLE}.escalator_team_lead ;;
+    description: "Team who Escalated the ticket"
+  }
+
+  dimension: escalator_pod {
+    group_label: "CX dimensions"
+    type: string
+    sql: ${TABLE}.escalator_pod ;;
+    description: "POD who Escalated the ticket"
+  }
+
+  dimension: escalator_age {
+    group_label: "CX dimensions"
+    type: string
+    sql: ${TABLE}.escalator_age ;;
+    description: "Age of Agent who Escalated the ticket"
+  }
+
+  dimension_group: escalator_cohort {
+    group_label: "CX dimensions"
+    type: time
+    sql: ${TABLE}.escalator_cohort ;;
+    description: "Cohort of Agent who Escalated the ticket"
+  }
+
+  dimension_group: escalator_cohort_starting_flag {
+    group_label: "CX dimensions"
+    type: time
+    sql: ${TABLE}.escalator_cohort_starting_flag ;;
+    description: "Cohort starting timestamp for Agent who Escalated the ticket"
+    }
+
+  dimension_group: escalator_cohort_week_number {
+    group_label: "CX dimensions"
+    type: duration
+    intervals: [week]
+    sql_start: ${escalator_cohort_starting_flag_raw};;
+    sql_end: ${created_raw};;
+    description: "The week age between the Agent finished Oboarding and the tickets creation"
+  }
+
+  dimension: escalator_cohort_flag {
+    group_label: "CX dimensions"
+    type: yesno
+    sql: ${TABLE}.escalator_cohort_flag ;;
+  }
+
+  dimension: opening_team_identity {
+    type: string
+    sql: ${TABLE}.opening_team_identity ;;
+    description: "Opening team identity field"
+  }
+
+  dimension: what_is_your_request_or_inquiry_related_to_ {
+    type: string
+    sql: ${TABLE}.custom_what_is_your_request_or_inquiry_related_to_ ;;
+    description: "Custom Field for request type"
+  }
+
+  dimension: why_did_the_user_reach_out {
+    type: string
+    sql: ${TABLE}.custom_why_did_the_user_reach_out ;;
+  }
+
+  dimension: zd_profile_type {
+    type: string
+    sql: ${TABLE}.zd_profile_type ;;
+    description: "Enduser profile tag assigned in ticket"
+  }
+
+  dimension: admin_tag {
+    type: string
+    sql: ${TABLE}.admin_tag ;;
+    description: "Admin category tag assigned in ticket"
+  }
+
+  dimension: tags {
+    type: string
+    sql: ${TABLE}.all_tags_aggregated ;;
+    description: "All tickets tags aggregated"
+  }
+
+  dimension: agent_who_first_solved {
+    type: string
+    sql: ${TABLE}.first_solver_name ;;
+    description: "The 1st assignee who resolved the ticket"
+  }
+
+  dimension: first_ever_assignee_name {
+    type: string
+    sql: ${TABLE}.first_assignee_name ;;
+    description: "The 1st ever assignee name"
+  }
+
+  dimension: first_assignee_support_team_lead {
+    type: string
+    sql: ${TABLE}.first_assignee_support_team_lead ;;
+    description: "Agents CX Support Team"
+  }
+
+  dimension: first_assignee_pod_affiliation {
+    type: string
+    sql: ${TABLE}.first_assignee_pod_affiliation ;;
+    description: "Agents CX POD Team"
+  }
+
+  dimension: first_assignee_age {
+    type: string
+    sql: ${TABLE}.first_assignee_age ;;
+    description: "Agents CX Age in Team"
+  }
+
+  dimension_group: first_assignee_cohort {
+    type: time
+    sql: ${TABLE}.first_assignee_cohort ;;
+    description: "Agents CX Cohort in Team"
+  }
+
+  dimension_group: first_assignee_cohort_starting_flag {
+    type: time
+    hidden:yes
+    sql: ${TABLE}.first_assignee_cohort_starting_flag ;;
+    description: "Agents CX Cohort in Team"
+  }
+
+  dimension: first_assignee_cohort_flag {
+    type: yesno
+    sql:  case
+              when ${TABLE}.first_assignee_cohort_starting_flag < ${tickets.created_raw}  then 'true'
+              else 'false'
+          end;;
+  }
+
+  dimension_group: first_assignee_cohort_week_number {
+    type: duration
+    intervals: [week]
+    sql_start: ${first_assignee_cohort_starting_flag_raw};;
+    sql_end: ${tickets.created_raw};;
+    description: "The week age between the Agent finished Oboarding and the tickets creation"
+  }
+
+  dimension: sf_tier {
+    type: string
+    sql: ${TABLE}.sf_tier ;;
+    description: "Salesforce tier tag in ticket"
+  }
+
+  dimension: sf_team_size {
+    type: string
+    sql: ${TABLE}.sf_team_size ;;
+    description: "Salesforce Team Size tag in ticket"
+  }
+
+  dimension: time_from_created_to_now_business_hours {
+    type: number
+    sql: ${TABLE}.time_from_created_to_now_business_hours ;;
+    group_label: "HRX dimensions"
+    value_format_name: duration_hours
+    description: "Time in business hours (weekends excluded) from created to now."
+  }
+
+
+  dimension: time_from_created_to_now_hours {
+    type: number
+    sql: ${TABLE}.time_from_created_to_now_hours ;;
+    group_label: "HRX dimensions"
+    value_format_name: duration_hours
+    description: "Time in hours from created to now."
+  }
+
+  dimension: hrx_form_was_manager_involved {
+    type: yesno
+    group_label: "HRX dimensions"
+    label: "HRX Form - Manager Involved?"
+    sql: ${TABLE}.was_manager_involved ;;
+    description: "Flag if manager was involved."
+  }
+
+  dimension: hrx_form_why_was_sla_breached {
+    type: string
+    group_label: "HRX dimensions"
+    label: "HRX Form - Why was SLA breached?"
+    sql: ${TABLE}.hrx_form_why_was_sla_breached ;;
+    description: "Dropdown indicating reason for breach."
+  }
+
+  dimension: hrx_form_sla_breached_explain_what_happened {
+    type: string
+    group_label: "HRX dimensions"
+    label: "HRX Form - Briefly explain what happened"
+    sql: ${TABLE}.hrx_form_sla_breached_explain_what_happened ;;
+    description: "Freetext to explain what happened."
+  }
+
+  dimension: has_tags_user_non_responsive {
+    group_label: "CX dimensions"
+    type: yesno
+    sql: ${TABLE}.tags_non_responsive = 1;;
+    description: "Tickets with a tag of User non-responsive from the initial_message."
+  }
+
+  dimension: has_tags_escalated_from_support {
+    group_label: "CX dimensions"
+    type: yesno
+    sql: ${TABLE}.tags_escalated_from_support = 1;;
+    description: "Tickets with a tag of escalated_from_support."
+  }
+
+  dimension: has_tags_deescalated_to_support {
+    group_label: "CX dimensions"
+    type: yesno
+    sql: ${TABLE}.tags_deescalate_to_support = 1;;
+    description: "Tickets with a tag of deescalate_to_support."
+  }
+
+  dimension: has_tags_l2_misescalated {
+    group_label: "CX dimensions"
+    type: yesno
+    sql: ${TABLE}.tags_l2_misescalated = 1;;
+    description: "Tickets with a tag of l2_misecalated."
+  }
+
+  dimension: has_tags_l2_confirmed{
+    group_label: "CX dimensions"
+    type: yesno
+    sql: ${TABLE}.tags_l2_confirmed = 1;;
+    description: "Tickets with a tag of l2_confirmed."
+  }
+
+  dimension: has_tags_frt_is_breached{
+    group_label: "CX dimensions"
+    label: "Is FRT Breached - SoP v2"
+    type: yesno
+    sql: ${TABLE}.tags_frt_is_breached = 1;;
+    description: "Tickets with tag frt_is_breached."
+  }
+
+  dimension: has_tags_escalated_to_phone_support{
+    group_label: "CX dimensions"
+    label: "Is Escalated to Phone Support"
+    type: yesno
+    sql: ${TABLE}.tags_escalated_to_phone_support = 1;;
+    description: "Tickets with tag escalated_to_phone_support."
+  }
+
+  dimension: has_tags_2fa_call_back{
+    group_label: "CX dimensions"
+    label: "Is Tagged with 2FA Call Back"
+    type: yesno
+    sql: ${TABLE}.tags_2fa_call_back = 1;;
+    description: "Tickets with tag 2fa_call_back."
+  }
+
+  dimension: ih_reason_coaching_opportunity{
+    group_label: "CX dimensions"
+    label: "IH reason - coaching opportunity"
+    type: string
+    sql: ${TABLE}.ih_reason_coaching_opportunity;;
+    description: "Tickets with a Internal Help tag for TLs to follow up."
+  }
+
+  dimension: ih_reason_enablement_opportunity{
+    group_label: "CX dimensions"
+    label: "IH reason - enablement opportunity"
+    type: string
+    sql: ${TABLE}.ih_reason_enablement_opportunity;;
+    description: "Tickets with a Internal Help tag for Enablement to follow up."
+  }
+
+  dimension: incorrect_level_raise_reason{
+    group_label: "CX dimensions"
+    label: "Incorrect Level 1 Raise Reason"
+    type: string
+    sql: ${TABLE}.incorrect_level_raise_reason;;
+    description: "Tickets with a incorrect_level_raise tag for CX to follow up."
+  }
+
+  dimension: was_incorrectly_escalated {
+    group_label: "CX dimensions"
+    type: yesno
+    sql: ${TABLE}.was_incorrectly_escalated;;
+    description: "Tickets that were incorrectly escalated to other teams."
+  }
+
+  dimension: has_incorrect_level_raise_reason {
+    group_label: "CX dimensions"
+    type: yesno
+    sql: ${incorrect_level_raise_reason} is not null;;
+    description: "Tickets that were incorrectly escalated to other teams."
+  }
+
+
+  dimension: is_on_hold_with_jira_escalated_closed {
+    group_label: "CX dimensions"
+    type: yesno
+    sql: ${TABLE}.zd_on_hold_with_jira_escalated_already_closed;;
+    description: "Tickets that were incorrectly escalated to other teams."
+  }
+
+  dimension: is_chat_abandoned_by_enduser_after_5m_rt {
+    label: "End-User Abandoned chat after Waiting 5m "
+    group_label: "CX dimensions"
+    type: yesno
+    sql: ${TABLE}.enduser_abandoned_after_5m_frt;;
+    description: "Tickets with a tag of User non-responsive from the initial_message."
+  }
+
+}

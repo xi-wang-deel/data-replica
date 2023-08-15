@@ -9,7 +9,7 @@ include: "../views/dbt_product/*.view.lkml"
 # Specific includes, order alphabetically
 include: "../views/dbt_jira/*/*.view.lkml"
 include: "../views/dbt_sales/*.view.lkml"
-include: "../views/dbt_zendesk/*.view.lkml"
+include: "../views/dbt_zendesk/*/*.view.lkml"
 include: "../views/dbt_zendesk/chat_loads/*.view.lkml"
 include: "../views/dbt_zendesk/playvox/*.view.lkml"
 
