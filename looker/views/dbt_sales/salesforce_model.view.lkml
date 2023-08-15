@@ -453,6 +453,18 @@ view: salesforce_model {
     sql: ${TABLE}."EOR_PRICING" ;;
   }
 
+  dimension: potential_to_close {
+    group_label: "Opportunities"
+    type: string
+    sql: ${TABLE}."POTENTIAL_TO_CLOSE" ;;
+  }
+
+  dimension: partner_stack_lead_key {
+    group_label: "Opportunities"
+    type: string
+    sql: ${TABLE}."PARTNER_STACK_LEAD_KEY" ;;
+  }
+
   dimension: eor_partner {
     group_label: "Opportunities"
     type: string
