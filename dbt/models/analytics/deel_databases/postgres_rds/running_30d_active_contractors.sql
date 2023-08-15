@@ -21,13 +21,13 @@ with daily_contractors as (
 
 final as (
     select
-        dateadd('day', -30, dd.date) as window_start_date,
+        dateadd('day', -29, dd.date) as window_start_date,
         dd.date as window_end_date,
         count(distinct dc.contractor_id) as running_30d_active_contractors
     from
         {{ ref('dim_date') }} as dd
         inner join daily_contractors as dc
-            on dc.day >= window_start_date and dc.day < window_end_date
+            on dc.day between window_start_date and window_end_date
     where
         true
         and dd.date <= current_date
