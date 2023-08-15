@@ -395,6 +395,8 @@ final as (
         ji.pf_due_date,
         ji.pf_timestamp,
         ji.was_escalated_at,
+        ji.epic_child_earliest_start_date,
+        ji.epic_child_latest_end_date,
 
         -- Semi-structured data
         ji.stakeholders,

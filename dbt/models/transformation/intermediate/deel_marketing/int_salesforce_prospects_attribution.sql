@@ -52,7 +52,8 @@ touchpoints_prospects as (
         coalesce(prospects_contacts.marketing_qualified_at, prospects_leads.marketing_qualified_at) as marketing_qualified_at,
         coalesce(prospects_contacts.sales_working_at, prospects_leads.sales_working_at) as sales_working_at,
         coalesce(prospects_contacts.first_demo_date, prospects_leads.first_demo_date) as first_demo_date
-    from touchpoints
+    from
+        touchpoints
         left join prospects prospects_contacts
             on touchpoints.contact_id is not null
                 and touchpoints.contact_id = prospects_contacts.contact_id
@@ -80,9 +81,10 @@ with_rank as (
         *,
         row_number() over (partition by prospect_id order by touched_at) as event_rank_asc,
         row_number() over (partition by prospect_id order by touched_at desc) as event_rank_desc,
-        count(sf_campaign_type) over (partition by prospect_id
-                                   order by touched_at
-                                   rows between unbounded preceding and current row) as conversion_rank,
+        count(case when touchpoint_source = 'salesforce' then 1 end)
+            over (partition by prospect_id
+                  order by touched_at
+                  rows between unbounded preceding and current row) as conversion_rank,
         count(touchpoint_id) over (partition by prospect_id) as num_touches
     from touchpoints_prospects
 ),
@@ -94,8 +96,8 @@ with_categories as (
             when num_touches = 1 and touchpoint_source = 'heap' then 'Only Touch - Heap'
             when num_touches = 1 and touchpoint_source = 'salesforce' then 'Only Touch - SF'
             when event_rank_asc = 1 then 'Awareness'
-            when sf_campaign_type = 'Demo Signup / Trial' then 'Conversion Touch'
-            when sf_campaign_type is not null then 'Consideration Touch'
+            when demo_signups = 1 then 'Conversion Touch'
+            when touchpoint_source = 'salesforce' then 'Consideration Touch'
             when days_since_last_touch >= 7 then 'Reactivation'
             when conversion_rank > 0 then 'Consideration Session'
             else 'Engagement Session'
@@ -103,71 +105,62 @@ with_categories as (
     from with_rank
 ),
 
-with_first_touch_boost as (
+with_attribution as (
     select
         *,
         sum(event_rank_asc) over (partition by prospect_id) as total_rank,
         case when event_rank_asc = 1 then 2
             else event_rank_asc
-        end as unweighted_position_decay
+        end as unweighted_position_decay,
+        1.0 * unweighted_position_decay / (total_rank + 1) as multiplier
     from with_categories
 ),
 
-with_attribution as (
+final as (
     select
-        *,
-        case when num_touches = 1 then 1.0
-            when event_rank_asc = 1 or event_rank_desc = 1 then 0.5
-            else 0.0
-        end as fifty_fifty_multiplier,
-        1.0 * unweighted_position_decay / (total_rank + 1) as multiplier
-    from with_first_touch_boost
+        -- IDs
+        touchpoint_id,
+        prospect_id,
+        lead_id,
+        contact_id,
+        heap_id,
+
+        -- Sources
+        lead_source,
+        lead_source_type,
+        lead_source_details,
+        touchpoint_source,
+        touchpoint_category,
+
+        -- UTMs
+        utm_medium,
+        utm_source,
+        utm_campaign,
+        utm_content,
+        utm_term,
+
+        -- Other touchpoint info
+        prospect_country_name,
+        prospect_company_size,
+        days_since_last_touch,
+
+        -- Attribution multipliers
+        multiplier,
+
+        -- Conversions
+        marketing_qualified,
+        demo_booked,
+        sales_working,
+        downloads,
+
+        -- Milestones
+        touched_at,
+        prospect_created_at,
+        marketing_qualified_at,
+        sales_working_at,
+        first_demo_date
+
+    from with_attribution
 )
 
-select
-    -- IDs
-    touchpoint_id,
-    prospect_id,
-    lead_id,
-    contact_id,
-    sf_campaign_id,
-    heap_id,
-
-    -- Sources
-    lead_source,
-    lead_source_type,
-    lead_source_details,
-    touchpoint_source,
-
-    -- UTMs
-    utm_medium,
-    utm_source,
-    utm_campaign,
-    utm_content,
-    utm_term,
-
-    -- Other touchpoint info
-    sf_campaign_name,
-    touchpoint_category,
-    prospect_country_name,
-    prospect_company_size,
-    days_since_last_touch,
-
-    -- Attribution multipliers
-    fifty_fifty_multiplier,
-    multiplier,
-
-    -- Conversions
-    marketing_qualified,
-    demo_booked,
-    sales_working,
-    downloads,
-
-    -- Milestones
-    touched_at,
-    prospect_created_at,
-    marketing_qualified_at,
-    sales_working_at,
-    first_demo_date
-
-from with_attribution
+select * from final

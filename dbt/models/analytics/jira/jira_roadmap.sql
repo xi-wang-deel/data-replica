@@ -10,7 +10,7 @@ with epic_issues_count as (
     select
         epic_issue_id,
         count(distinct issue_id) as ct_issues,
-        count(distinct case when status_name in ('Closed', 'Ready to Deploy', 'Done', 'Pending Merge') then issue_id end) as ct_closed_issues
+        count(distinct case when status_name in ('Closed', 'Ready to Deploy', 'Done', 'Pending Merge', 'Resolved') then issue_id end) as ct_closed_issues
     from {{ ref('fact_jira_issues') }}
     group by 1
 ),

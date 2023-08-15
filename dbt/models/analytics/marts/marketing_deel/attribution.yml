@@ -92,14 +92,6 @@ models:
         description: |
           {{ doc("deel_marketing_int_attribution_touchpoints__touchpoint_source") }}
 
-      - name: sf_campaign_id
-        description: |
-          {{ doc("deel_marketing_int_attribution__sf_campaign_id") }}
-
-      - name: touchpoint_category
-        description: |
-          {{ doc("deel_marketing_int_attribution_prospects__touchpoint_category") }}
-
       - name: days_since_last_touch
         description: |
           {{ doc("deel_marketing_int_attribution__days_since_last_touch") }}

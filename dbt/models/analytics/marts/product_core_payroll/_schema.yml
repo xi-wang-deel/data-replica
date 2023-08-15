@@ -106,3 +106,20 @@ models:
         tests:
           - unique
           - not_null
+
+  - name: fact_payslips
+    description: |
+      Data Owner: Joao Ducatti, Payroll Data
+
+      Slack Channel ID: C05BGTUMZ9Q
+
+      DEV Owner: Core Payroll
+
+      This model is for surfacing payslips for EOR and GP contracts in the Analytics database.
+
+    columns:
+      - name: payslip_id
+        description: 'Unique key for each row'
+        tests:
+          - unique
+          - not_null

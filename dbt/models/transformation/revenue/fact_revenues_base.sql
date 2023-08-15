@@ -440,6 +440,37 @@ with revenue_union as (
         invoice_id,
         invoice_oid,
         contract_id,
+        62 as revenue_stream_id,
+        null as payment_method,
+        profile_id,
+        team_id,
+        organization_id,
+        false as is_card_transaction,
+        invoice_issued_at::date as revenue_date,
+        invoice_issued_at::date as sales_revenue_date,
+        'eor_foreign_currency_contract_fee' as type,
+        contract_currency,
+        foreign_currency_contract_fee_usd,
+        foreign_currency_contract_fee as amount_in_local_currency,
+        fx_rate as fx_rate,
+        invoice_status as status,
+        'Regular revenue' as modification_category
+    from {{ ref('rev_eor_revenues') }}
+    where
+        foreign_currency_contract_fee > 0
+        and revenue_date <= '{{ max_date }}'
+    {% if is_incremental() %}
+        and revenue_date >= '{{ processing_date }}'
+    {% endif %}
+
+    union all
+
+    select
+        report_id,
+        transaction_id,
+        invoice_id,
+        invoice_oid,
+        contract_id,
         10 as revenue_stream_id,
         null as payment_method,
         profile_id,
@@ -1044,7 +1075,7 @@ with revenue_union as (
         invoice_id,
         invoice_oid,
         contract_id,
-        62 as revenue_stream_id,
+        63 as revenue_stream_id,
         null as payment_method,
         profile_id,
         team_id,
@@ -1052,21 +1083,85 @@ with revenue_union as (
         false as is_card_transaction,
         issued_at::date as revenue_date,
         paid_at::date as sales_revenue_date,
-        invoice_item_type as type,
-        invoice_currency as currency,
-        foreign_currency_contract_fee_usd as amount_usd,
-        foreign_currency_contract_fee as amount_in_local_currency,
+        'us_payroll_platform_fee' as type,
+        contract_currency,
+        us_payroll_platform_fee_usd,
+        us_payroll_platform_fee as amount_in_local_currency,
         c_fx_rate as fx_rate,
         status,
         'Regular revenue' as modification_category
     from {{ ref('rev_us_payroll') }}
     where
-        foreign_currency_contract_fee > 0 -- dynamic calculation only from 1st of Jan'23 - Finance decision
+        us_payroll_platform_fee > 0
+        and revenue_date <= '{{ max_date }}'
     {% if is_incremental() %}
         and revenue_date >= '{{ processing_date }}'
     {% endif %}
 
     union all
+
+    select
+        report_id,
+        transaction_id,
+        invoice_id,
+        invoice_oid,
+        contract_id,
+        64 as revenue_stream_id,
+        null as payment_method,
+        profile_id,
+        team_id,
+        organization_id,
+        false as is_card_transaction,
+        issued_at::date as revenue_date,
+        paid_at::date as sales_revenue_date,
+        'us_payroll_payroll_registration_setup_fee' as type,
+        contract_currency,
+        us_payroll_payroll_registration_setup_fee_usd,
+        us_payroll_payroll_registration_setup_fee as amount_in_local_currency,
+        c_fx_rate as fx_rate,
+        status,
+        'Regular revenue' as modification_category
+    from {{ ref('rev_us_payroll') }}
+    where
+        us_payroll_payroll_registration_setup_fee > 0
+        and revenue_date <= '{{ max_date }}'
+    {% if is_incremental() %}
+        and revenue_date >= '{{ processing_date }}'
+    {% endif %}
+
+    union all
+
+    select
+        report_id,
+        transaction_id,
+        invoice_id,
+        invoice_oid,
+        contract_id,
+        65 as revenue_stream_id,
+        null as payment_method,
+        profile_id,
+        team_id,
+        organization_id,
+        false as is_card_transaction,
+        issued_at::date as revenue_date,
+        paid_at::date as sales_revenue_date,
+        'us_payroll_franchise_registration_setup_fee' as type,
+        contract_currency,
+        us_payroll_franchise_registration_setup_fee_usd,
+        us_payroll_franchise_registration_setup_fee as amount_in_local_currency,
+        c_fx_rate as fx_rate,
+        status,
+        'Regular revenue' as modification_category
+    from {{ ref('rev_us_payroll') }}
+    where
+        us_payroll_franchise_registration_setup_fee > 0
+        and revenue_date <= '{{ max_date }}'
+    {% if is_incremental() %}
+        and revenue_date >= '{{ processing_date }}'
+    {% endif %}
+
+    union all
+
     select
         null as report_id,
         transaction_id,

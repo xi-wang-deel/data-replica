@@ -31,11 +31,6 @@ view: fact_profile_events {
     sql: ${TABLE}."NEW_EVENT_VALUE" ;;
   }
 
-  dimension: payload {
-    type: string
-    sql: ${TABLE}."PAYLOAD" ;;
-  }
-
   dimension: payment_transaction_id {
     type: string
     sql: ${TABLE}."PAYMENT_TRANSACTION_ID" ;;

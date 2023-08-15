@@ -2,11 +2,6 @@ view: fact_poa_verifications {
   sql_table_name: "DBT_POSTGRES_RDS"."FACT_POA_VERIFICATIONS"
     ;;
 
-  dimension: billing_address {
-    type: string
-    sql: ${TABLE}."BILLING_ADDRESS" ;;
-  }
-
   dimension_group: created {
     type: time
     timeframes: [
@@ -19,11 +14,6 @@ view: fact_poa_verifications {
       year
     ]
     sql: CAST(${TABLE}."CREATED_AT" AS TIMESTAMP_NTZ) ;;
-  }
-
-  dimension: personal_info {
-    type: string
-    sql: ${TABLE}."PERSONAL_INFO" ;;
   }
 
   dimension: poa_verification_id {
@@ -97,7 +87,6 @@ view: fact_poa_verifications {
       poa_verification_id,
       created_date,
       profile_id,
-      personal_info,
       status
     ]
   }

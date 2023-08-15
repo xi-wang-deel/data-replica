@@ -17,9 +17,12 @@ with base as (
     from {{ ref('int_jira_changelogs') }} as cl
         left join {{ ref('int_jira_issues') }} as ji
             on ji.issue_id = cl.issue_id
-    where cl.field_name = 'Status'
-    and ji.legal_request_type is not null
-    order by cl.issue_id desc, cl.field_updated_at asc
+    where
+        cl.field_name = 'Status'
+    and
+        ji.legal_request_type is not null
+    order by
+        cl.issue_id desc, cl.field_updated_at asc
 ),
 
 date_diff_calculation as (
@@ -45,6 +48,7 @@ status_duration as (
         -- Duration in hours (including weekends)
         sum(case when status = 'New' then date_diff_hours end) as total_hours_as_new,
         sum(case when status = 'Backlog' then date_diff_hours end) as total_hours_as_backlog,
+        sum(case when status = 'Blocked' then date_diff_hours end) as total_hours_as_blocked,
         sum(case when status in ('In  Progress', 'In Progress', 'Work in progress') then date_diff_hours end) as total_hours_as_in_progress,
         sum(case when status = 'Pending External' then date_diff_hours end) as total_hours_as_pending_external,
         sum(case when status = 'Awaiting Feedback' then date_diff_hours end) as total_hours_as_awaiting_feedback,
@@ -60,6 +64,7 @@ status_duration as (
         sum(case when status = 'Pending Requestor' then date_diff_hours end) as total_hours_as_pending_requestor,
         sum(case when status not in ('Resolved', 'Solved') then date_diff_hours end) as total_hours_until_final_solved_without_inbetween_temporary_solved,
         sum(case when status = 'In Review' then date_diff_hours end) as total_hours_as_in_review,
+        sum(case when status = 'In Testing' then date_diff_hours end) as total_hours_as_in_testing,
         sum(case when status = 'Pending Merge' then date_diff_hours end) as total_hours_as_pending_merge,
         sum(case when status = 'Ready to Deploy' then date_diff_hours end) as total_hours_as_ready_to_deploy,
         sum(case when status = 'Pending Customer' then date_diff_hours end) as total_hours_as_pending_customer,
@@ -68,6 +73,7 @@ status_duration as (
         -- Duration in business hours (excluding weekends)
         sum(case when status = 'New' then date_diff_business_hours end) as total_business_hours_as_new,
         sum(case when status = 'Backlog' then date_diff_business_hours end) as total_business_hours_as_backlog,
+        sum(case when status = 'Blocked' then date_diff_business_hours end) as total_business_hours_as_blocked,
         sum(case when status in ('In  Progress', 'In Progress', 'Work in progress') then date_diff_business_hours end) as total_business_hours_as_in_progress,
         sum(case when status = 'Pending External' then date_diff_business_hours end) as total_business_hours_as_pending_external,
         sum(case when status = 'Awaiting Feedback' then date_diff_business_hours end) as total_business_hours_as_awaiting_feedback,
@@ -83,6 +89,7 @@ status_duration as (
         sum(case when status = 'Pending Requestor' then date_diff_business_hours end) as total_business_hours_as_pending_requestor,
         sum(case when status not in ('Resolved', 'Solved') then date_diff_business_hours end) as total_business_hours_until_final_solved_without_inbetween_temporary_solved,
         sum(case when status = 'In Review' then date_diff_business_hours end) as total_business_hours_as_in_review,
+        sum(case when status = 'In Testing' then date_diff_business_hours end) as total_business_hours_as_in_testing,
         sum(case when status = 'Pending Merge' then date_diff_business_hours end) as total_business_hours_as_pending_merge,
         sum(case when status = 'Ready to Deploy' then date_diff_business_hours end) as total_business_hours_as_ready_to_deploy,
         sum(case when status = 'Pending Customer' then date_diff_business_hours end) as total_business_hours_as_pending_customer

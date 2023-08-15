@@ -13,6 +13,7 @@ with final as (
         name as campaign_name,
         type as campaign_type,
         lower(name) like '%download%' or lower(name) like '%guide%' as is_download_campaign,
+        type = 'Demo Signup / Trial' as is_demo_signup_campaign,
         created_date as campaign_created_at
     from {{ source('salesforce', 'campaign') }}
     where not is_deleted and not _fivetran_deleted

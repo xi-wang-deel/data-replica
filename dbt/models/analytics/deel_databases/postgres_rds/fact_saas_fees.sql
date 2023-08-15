@@ -12,7 +12,7 @@ with final as (
         t.saasfees_id as saas_fees_id,
         t.contract_id,
         t.team_id,
-        t.organization_id,
+        coalesce(t.organization_id,te.organization_id) as organization_id,
         t.profile_id,
         t.type,
         t.amount,

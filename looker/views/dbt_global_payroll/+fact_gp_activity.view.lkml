@@ -5,7 +5,7 @@ view: +fact_gp_activity {
     type: count_distinct
     sql: ${TABLE}."CONTRACT_ID" ;;
     filters: [contract_type:"global_payroll"]
-    drill_fields: [organization_id, organizations.company_name, global_payroll_entity_id, entities.country_code, contract_id]
+    drill_fields: [employee_drill_set*]
   }
 
   measure: active_organization_count {
@@ -17,7 +17,7 @@ view: +fact_gp_activity {
   measure: active_payroll_entity_count {
     type: count_distinct
     sql: ${TABLE}."GLOBAL_PAYROLL_ENTITY_ID" ;;
-    drill_fields: [global_payroll_entity_id,entities.country_code, active_organization_count, active_employee_count]
+    drill_fields: [global_payroll_entity_id, entities.legal_entity_name, entities.country_code, active_organization_count, active_employee_count]
   }
 
 }

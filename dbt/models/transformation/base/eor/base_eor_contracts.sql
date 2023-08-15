@@ -81,7 +81,8 @@ eor_revs as (
             when eor.country = 'IL' and ec.exclusivity_end is not null then 1
             when eor.country = 'IL' then 0
             else 0
-        end as eor_management_commission
+        end as eor_management_commission,
+        eor.pay_day
     from 
         {{ ref('stg_deel_public__eor_contracts') }} as ec
         left join {{ ref('stg_deel_public_eor__eors') }} as eor
@@ -341,6 +342,7 @@ final as (
         ed.total_deposit_paid_usd,
         -- Rev fields
         erev.eor_management_commission,
+        erev.pay_day,
         -- Severance accruals fields
         sa.amount_paid as severance_accrual_amount_paid,
         sa.total_amount as severance_accrual_total_amount,
@@ -509,6 +511,7 @@ select
     total_deposit_paid_usd,
     -- Rev fields
     eor_management_commission,
+    pay_day,
     -- Severance accruals fields
     severance_accrual_amount_paid,
     severance_accrual_total_amount,

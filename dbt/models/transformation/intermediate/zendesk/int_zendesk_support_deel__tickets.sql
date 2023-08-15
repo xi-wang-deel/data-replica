@@ -4,9 +4,9 @@
     tags = ["zendesk_support"]
 ) }}
 
-with zd_tickets_field_history as (
+with zd_tickets_field_history as (-- noqa: PRS
     select *
-    from {{ ref('stg_zendesk_support_deel__tickets_field_history') }}
+    from {{ ref('stg_zendesk_support_deel__tickets_field_history') }} -- noqa: PRS
 ),
 
 zd_tickets_tag as (
@@ -97,7 +97,9 @@ norah_spam_tagged_or_csm as (
         sum(case when tg.tag in ('deescalate_to_support_incorrect_l2', 'l1_incorrect_level_raise_incorrect_l2') then 1 else 0 end) as tags_incorrect_level_raise_incorrect_l2,
         sum(case when tg.tag in ('deescalate_to_support_info_available', 'l1_incorrect_level_raise_info_available') then 1 else 0 end) as tags_incorrect_level_raise_info_available,
         sum(case when tg.tag in ('frt_is_breached') then 1 else 0 end) as tags_frt_is_breached,
-        min(iff(tg.tag like 'organization_id_%', right(tag, charindex('_',reverse(tag)) - 1), null)) as ticket_linked_organization_id
+        min(iff(tg.tag like 'organization_id_%', right(tag, charindex('_',reverse(tag)) - 1), null)) as ticket_linked_organization_id,
+        sum(case when tg.tag = 'escalated_to_phone_support' then 1 else 0 end) as tags_escalated_to_phone_support,
+        sum(case when tg.tag = '2fa-call-back' then 1 else 0 end) as tags_2fa_call_back
 
     from
         zd_tickets_tag as tg
@@ -133,14 +135,17 @@ tags_inserted_at as (
        min(case when tg.tag in ('assigned_to_layla') then tg.updated end) as tag_assigned_to_layla_at,
        min(case when tg.tag in ('dsat_no_involvement') then tg.updated end) as tag_dsat_no_involvement_at,
        min(case when tg.tag in ('dsat_remediation') then tg.updated end) as tag_dsat_remediation_at,
-       min(case when tg.tag in ('deescalate_to_support', 'l1_incorrect_level_raise') then tg.updated end) as tag_l1_incorrect_level_raise_at
+       min(case when tg.tag in ('deescalate_to_support', 'l1_incorrect_level_raise') then tg.updated end) as tag_l1_incorrect_level_raise_at,
+       min(case when tg.tag = 'escalated_to_phone_support' then tg.updated end) as tag_escalated_to_phone_support_at,
+       min(case when tg.tag = 'l1_zd_incident' then tg.updated end) as tag_l1_incident_at,
+       min(case when tg.tag = 'l1_zd_incident_reviewed' then tg.updated end) as tag_l1_incident_reviewed_at
 
     from
         zd_tickets_tag_history as tg
     where tg.tag in ('sent_to_exp', 'sent_to_payroll', 'claim_ticket', 'escalated_to_payroll', 'escalate_to_kyc', 'escalate_to_emp_exp',
                 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'jira_escalated', 'support_internal_sla_breach',
                 'support_external_sla_breach', 'support_extended_sla_breach', 'support_handoff_breach', 'l2_confirmed', 'platform_project', 'deescalate_to_support', 'l1_incorrect_level_raise',
-                'assigned_to_isaac', 'assigned_to_layla', 'sent_to_exp', 'escalate_to_sales', 'escalate_to_csm', 'sent_to_csm', 'escalated_from_support', 'dsat_no_involvement', 'dsat_remediation')
+                'assigned_to_isaac', 'assigned_to_layla', 'sent_to_exp', 'escalate_to_sales', 'escalate_to_csm', 'sent_to_csm', 'escalated_from_support', 'dsat_no_involvement', 'dsat_remediation', 'escalated_to_phone_support', 'l1_zd_incident', 'l1_zd_incident_reviewed')
     and tg.is_tagged = true
     and tg.user_id not in (387334646758, 9673283190289)
     group by 1
@@ -402,6 +407,11 @@ select
     t.custom_is_there_a_relevant_open_deel_article,
     t.custom_link_to_open_deel_article_used,
     t.custom_was_screen_sharing_used,
+    t.custom_destination_country,
+    t.incident_type,
+    t.has_manager_reviewed,
+    t.reason_for_incident_and_action,
+    t.incident_comment,
 
 
     substring(t.description, position('Amount: **', t.description) + 10, position('USD', t.description) + -11) as advance_amount,
@@ -516,6 +526,8 @@ select
     tg.tags_l2_confirmed,
     tg.tags_frt_is_breached,
     tg.ticket_linked_organization_id,
+    tg.tags_escalated_to_phone_support,
+    tg.tags_2fa_call_back,
     case
         when tg.tags_coaching_escalation_unclear_request = 1 then 'Escalation - Unclear request'
         when tg.tags_coaching_escalation_lack_of_investigation = 1 then 'Escalation - Lack of investigation'
@@ -570,6 +582,9 @@ select
     tia.tag_dsat_no_involvement_at,
     tia.tag_dsat_remediation_at,
     tia.tag_l1_incorrect_level_raise_at,
+    tia.tag_escalated_to_phone_support_at,
+    tia.tag_l1_incident_at,
+    tia.tag_l1_incident_reviewed_at,
 
     feg.first_group_ever,
     seg.second_group_ever,

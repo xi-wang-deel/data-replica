@@ -211,21 +211,28 @@ view: dim_gp_employments {
 
   measure: count {
     type: count
-    drill_fields: []
+    drill_fields: [employment_drill_fields*]
   }
 
   measure: count_registered {
     type: count
     filters: [is_registered_by_icp: "yes"]
+    drill_fields: [employment_drill_fields*]
   }
 
   measure: count_onboarded {
     type: count
     filters: [is_onboarded: "yes"]
+    drill_fields: [employment_drill_fields*]
   }
 
   measure: count_late_onboardings {
     type: count
     filters: [is_late_onboarding: "yes"]
+    drill_fields: [employment_drill_fields*]
+  }
+
+  set: employment_drill_fields {
+    fields: [dim_gp_entities.legal_entity_name, dim_gp_entities.country_code, name, contract_status, is_onboarded, onboarding_due_date_date, onboarding_completed_at_date]
   }
 }

@@ -188,3 +188,4 @@ from
     where w.status = 'paid'
         and w.purpose not in ('client_refund')
 
+

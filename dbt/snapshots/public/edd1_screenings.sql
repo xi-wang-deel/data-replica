@@ -6,8 +6,11 @@
     unique_key = 'screening_id',
     strategy = 'check',
     check_cols = 'all',
+    enabled = false,
   )
 }}
+
+-- this snapshot is disabled
 
 select
     id as screening_id,

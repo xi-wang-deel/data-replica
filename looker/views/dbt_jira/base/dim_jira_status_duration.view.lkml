@@ -162,6 +162,22 @@ view: dim_jira_status_duration {
     description: "Hours a ticket was in Ready to Deploy status"
   }
 
+  dimension: total_hours_as_in_testing {
+    type: number
+    group_label: "Time on status - hours"
+    sql: coalesce(${TABLE}."TOTAL_HOURS_AS_IN_TESTING",0) ;;
+    value_format_name: duration_hours
+    description: "Hours a ticket was in in testing status"
+  }
+
+  dimension: total_hours_as_blocked {
+    type: number
+    group_label: "Time on status - hours"
+    sql: coalesce(${TABLE}."TOTAL_HOURS_AS_BLOCKED",0) ;;
+    value_format_name: duration_hours
+    description: "Hours a ticket was in blocked status"
+  }
+
   dimension: total_hours_as_pending_customer {
     type: number
     group_label: "Time on status - hours"
@@ -326,6 +342,22 @@ view: dim_jira_status_duration {
     description: "Business Hours a ticket was in Ready to Deploy status"
   }
 
+  dimension: total_business_hours_as_in_testing {
+    type: number
+    group_label: "Time on status - hours"
+    sql: coalesce(${TABLE}."TOTAL_BUSINESS_HOURS_AS_IN_TESTING",0) ;;
+    value_format_name: duration_hours
+    description: "Business Hours a ticket was in in testing status"
+  }
+
+  dimension: total_business_hours_as_blocked {
+    type: number
+    group_label: "Time on status - hours"
+    sql: coalesce(${TABLE}."TOTAL_BUSINESS_HOURS_AS_BLOCKED",0) ;;
+    value_format_name: duration_hours
+    description: "Business Hours a ticket was in blocked status"
+  }
+
   dimension: total_business_hours_as_pending_customer {
     type: number
     group_label: "Time on status - hours"
@@ -413,6 +445,13 @@ view: dim_jira_status_duration {
     type: number
     sql: coalesce(${fact_jira_issues.hs_to_resolution}, 0) - coalesce(${total_hours_as_pending_customer}, 0);;
     description: "Indicates the number of hours from ticket creation to resolution minus time spent on pending customer status"
+  }
+
+  dimension: hs_to_resolution_mobility_team {
+    label: "Hours to resolution for the Mobility Team"
+    type: number
+    sql: coalesce(${total_hours_as_open}, 0) + coalesce(${total_hours_as_reopened}, 0 + coalesce(${total_hours_as_blocked}, 0) + coalesce(${total_hours_as_in_progress}, 0;;
+    description: "Indicates the number of hours from ticket creation until the ticket is on resolved on branch or further status, this is how mobility team tracks completion"
   }
 
 
@@ -687,6 +726,24 @@ view: dim_jira_status_duration {
     value_format: "0.00"
     sql: median(${hs_to_resolution_minus_pending_customer}) ;;
     description: "Median hours to Resolution do not counting the time the ticket spent in Pending Customer status"
+    drill_fields: [details*]
+  }
+
+  measure: average_hs_to_resolution_mobility_team {
+    label: "Average hours to resolution Mobility Team"
+    type: number
+    value_format: "0.00"
+    sql: avg(${hs_to_resolution_mobility_team}) ;;
+    description: "Avg number of hours from ticket creation until the ticket is on resolved on branch or further status, this is how mobility team tracks completion"
+    drill_fields: [details*]
+  }
+
+  measure: total_hs_to_resolution_mobility_team {
+    label: "Average hours to resolution Mobility Team"
+    type: number
+    value_format: "0.00"
+    sql: sum(${hs_to_resolution_mobility_team}) ;;
+    description: "total number of hours from ticket creation until the ticket is on resolved on branch or further status, this is how mobility team tracks completion"
     drill_fields: [details*]
   }
 

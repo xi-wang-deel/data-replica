@@ -95,6 +95,17 @@ view: dim_country {
     sql: ${TABLE}."REGION_TIER" ;;
   }
 
+  dimension: zendesk_employee_country {
+    type: string
+    sql: ${TABLE}."ZENDESK_EMPLOYEE_COUNTRY" ;;
+  }
+
+  dimension: zendesk_destination_country {
+    type: string
+    sql: 'mobility_'||${TABLE}."ZENDESK_EMPLOYEE_COUNTRY" ;;
+  }
+
+
   measure: count {
     type: count
   }

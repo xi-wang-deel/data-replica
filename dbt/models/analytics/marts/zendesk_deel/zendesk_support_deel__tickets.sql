@@ -52,10 +52,12 @@ select
     max(iff(t.field_name = 'Agent Feedback', t.user_id, null)) as agent_filling_feedback,
     max(iff(t.field_name = 'Is there a relevant OpenDeel article?', t.user_id, null)) as agent_filling_if_article,
     max(iff(t.field_name = 'Link to OpenDeel article used', t.user_id, null)) as agent_filling_article_link,
-    max(iff(t.field_name = 'Was screen sharing used?', t.user_id, null)) as agent_filling_screemsharing
+    max(iff(t.field_name = 'Was screen sharing used?', t.user_id, null)) as agent_filling_screemsharing,
+    max(iff(t.field_name = 'Incident Type', t.agent_assigned_id, null)) as agent_assigned_atm_incident_raised
+
 from
     zd_tickets_field_history as t
-where t.field_name in ('How easy/difficult was this to handle?', 'Agent Feedback', 'Is there a relevant OpenDeel article?', 'Link to OpenDeel article used', 'Was screen sharing used?')
+where t.field_name in ('How easy/difficult was this to handle?', 'Agent Feedback', 'Is there a relevant OpenDeel article?', 'Link to OpenDeel article used', 'Was screen sharing used?', 'Incident Type')
   and t.is_update_active = 'Yes'
 group by 1
 ),
@@ -263,9 +265,17 @@ select
     t.custom_is_there_a_relevant_open_deel_article,
     t.custom_link_to_open_deel_article_used,
     t.custom_was_screen_sharing_used,
+    t.custom_destination_country,
+    t.incident_type,
+    t.has_manager_reviewed,
+    t.reason_for_incident_and_action,
+    t.incident_comment,
     ur7.name as agent_filling_ticket_name,
     ur7.support_team_lead as agent_filling_ticket_team,
     ur7.pod_affiliation as agent_filling_ticket_pod,
+    ur8.name as agent_assigned_atm_incident_raised,
+    ur8.support_team_lead as team_assigned_atm_incident_raised,
+    ur8.pod_affiliation as pod_agent_assigned_atm_incident_raised,
     t.hrx_form_sla_breached_explain_what_happened,
     t.hrx_form_why_was_sla_breached,
     dar.deel_advance_decision,
@@ -368,6 +378,8 @@ select
     t.tags_l2_confirmed,
     t.tags_frt_is_breached,
     t.ticket_linked_organization_id,
+    t.tags_escalated_to_phone_support,
+    t.tags_2fa_call_back,
     t.ih_reason_coaching_opportunity,
     t.ih_reason_enablement_opportunity,
     t.incorrect_level_raise_reason,
@@ -425,6 +437,9 @@ select
     t.tag_dsat_no_involvement_at,
     t.tag_dsat_remediation_at,
     t.tag_l1_incorrect_level_raise_at,
+    t.tag_escalated_to_phone_support_at,
+    t.tag_l1_incident_at,
+    t.tag_l1_incident_reviewed_at,
 
     t.first_escalated_at,
 
@@ -552,3 +567,5 @@ left join agents_filling_in_ticket as afi
     on afi.ticket_id = t.ticket_id
 left join zd_users as ur7
     on ur7.user_id = coalesce(afi.agent_filling_difficulty, afi.agent_filling_feedback, afi.agent_filling_if_article, afi.agent_filling_article_link, afi.agent_filling_screemsharing)
+left join zd_users as ur8
+    on ur8.user_id = afi.agent_assigned_atm_incident_raised

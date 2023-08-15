@@ -282,6 +282,22 @@ tier_four_release_tag as (
             on a.tag_id = t.id
     where
         t.name = 'Deel HR onboarding - 10% release'
+),
+
+connected_integrations as (
+    select
+        organization_id,
+        count(distinct integration_id) as integrations_count,
+        count(distinct iff(activated_at is not null, integration_id, null)) as integrations_activated_count,
+        integrations_count > 0 as has_integration,
+        integrations_activated_count > 0 as has_active_integration
+    from {{ ref('fact_integrations') }}
+    group by 1
+),
+
+api_usage as (
+    select distinct organization_id
+    from {{ ref('int_datadog_external_api_logs') }}
 )
 
 select distinct
@@ -364,6 +380,13 @@ select distinct
     ecfo.sum_expected_ftes,
     scw.crediting_window_start_dt,
     iff(tfrt.organization_id is not null, true, false) as is_tfour_release,
+
+    -- Integrations info
+    cint.has_integration,
+    cint.has_active_integration,
+
+    -- Api info
+    au.organization_id is not null as is_using_api,
 
     -- Net Payment terms
     bo.organization_payment_terms_id,
@@ -455,3 +478,7 @@ from {{ ref('base_organization') }} bo
         on va.organization_id = bo.organization_id
     left join tier_four_release_tag tfrt
         on tfrt.organization_id = bo.organization_id
+    left join connected_integrations cint
+        on cint.organization_id = bo.organization_id
+    left join api_usage au
+        on au.organization_id = bo.organization_id

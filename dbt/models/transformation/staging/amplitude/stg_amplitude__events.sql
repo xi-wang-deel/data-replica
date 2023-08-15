@@ -38,6 +38,12 @@ final as (
         event_properties['page_path']::varchar as page_path,
         event_properties['page_url']::varchar as page_url,
         event_properties['page_title']::varchar as page_title,
+        event_properties['contract_type']::varchar as contract_type,
+        event_properties['contract_oid']::varchar as contract_oid,
+        event_properties['ending_type']::varchar as ending_type, 
+        event_properties['ending_reason']::varchar as ending_reason,
+        event_properties['ending_reason_detail']::varchar as ending_reason_detail,
+        to_timestamp_ntz(event_properties['csm_call_time']::text) as csm_call_time,
 
         -- Booleans
         event_properties['deel_internal']::boolean as is_deel_internal,

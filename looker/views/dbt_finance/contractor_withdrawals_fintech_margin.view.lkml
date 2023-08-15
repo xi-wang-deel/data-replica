@@ -70,6 +70,13 @@ view: contractor_withdrawals_fintech_margin {
     sql: ${TABLE}."CONTRACTOR_PROFILE_ID" ;;
   }
 
+  dimension: diff_created_at_and_current_date{
+    type: number
+    label: "Diff: Created Date - Current Date"
+    description: "difference between the created date and the current date"
+    sql: datediff(day, ${payment_created_date}, current_date()) ;;
+  }
+
   dimension: final_cash_gap_reconciliation_usd {
     type: number
     description: "Cash reconciliation of Fintech Margin vs. change in Deel balances (Contractor's balance and Deel bank account balance)"

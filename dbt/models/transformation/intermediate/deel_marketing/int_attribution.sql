@@ -31,7 +31,6 @@ select
     prospects.lead_id,
     opportunities.opportunity_id,
     prospects.heap_id,
-    prospects.sf_campaign_id,
 
     -- Sources
     prospects.utm_medium,
@@ -47,16 +46,11 @@ select
     prospects.touchpoint_source,
 
     -- Other touchpoint info
-    prospects.sf_campaign_name,
-    prospects.touchpoint_category,
     prospects.days_since_last_touch,
 
     -- Attribution Multipliers
-    1.0 * prospects.fifty_fifty_multiplier
-        / opportunities_by_touchpoint.num_opportunities_divider as prospect_fifty_fifty_multiplier,
     1.0 * prospects.multiplier
-        / opportunities_by_touchpoint.num_opportunities_divider as prospect_multiplier,
-    opportunities.fifty_fifty_multiplier as opportunity_fifty_fifty_multiplier,
+        / coalesce(opportunities_by_touchpoint.num_opportunities_divider, 1) as prospect_multiplier,
     opportunities.multiplier as opportunity_multiplier,
 
     -- Conversions
@@ -76,7 +70,8 @@ select
     opportunities.sales_qualified_date,
     opportunities.opportunity_close_date
 
-from prospects
+from
+    prospects
     left join opportunities
         on prospects.touchpoint_id = opportunities.touchpoint_id
     left join opportunities_by_touchpoint

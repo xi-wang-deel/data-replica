@@ -172,6 +172,31 @@ explore:  deel_mobility_work_authorization_verifications {
     sql_on: ${deel_mobility_quotes.quote_id} = ${deel_mobility_quote_line_items.quote_id} ;;
   }
 
+  join: fact_contracts {
+    from: fact_contracts
+    view_label: "Contracts"
+    fields: [contract_id, contract_oid]
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${deel_mobility_work_authorization_verifications.contract_oid} = ${fact_contracts.contract_oid} ;;
+  }
+
+  join: fact_eor_contracts {
+    from: fact_eor_contracts
+    view_label: "EOR Contracts"
+    fields: [contract_id, employment_country]
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_contracts.contract_id} = ${fact_eor_contracts.contract_id} ;;
+  }
+
+  join: employment_country {
+    from: dim_country
+    view_label: "Employment Country"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_eor_contracts.employment_country} = ${employment_country.alpha_2} ;;
+  }
 }
 
 explore:  deel_mobility_visas {
@@ -291,6 +316,32 @@ explore:  deel_mobility_visa_immigration_assessments {
     type: left_outer
     relationship: many_to_one
     sql_on: ${deel_mobility_visa_immigration_assessments.applicant_residence_country} = ${dim_country.alpha_2} ;;
+  }
+
+  join: fact_contracts {
+    from: fact_contracts
+    view_label: "Contracts"
+    fields: [contract_id, contract_oid]
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${deel_mobility_visa_immigration_assessments.contract_oid} = ${fact_contracts.contract_oid} ;;
+  }
+
+  join: fact_eor_contracts {
+    from: fact_eor_contracts
+    view_label: "EOR Contracts"
+    fields: [contract_id, employment_country]
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_contracts.contract_id} = ${fact_eor_contracts.contract_id} ;;
+  }
+
+  join: employment_country {
+    from: dim_country
+    view_label: "Employment Country"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_eor_contracts.employment_country} = ${employment_country.alpha_2} ;;
   }
 }
 
@@ -451,4 +502,34 @@ explore: mobility_tickets_over_time_by_type {
     sql_on: ${mobility_tickets_over_time_by_type.id} = ${fact_jira_issues.id} and ${mobility_tickets_over_time_by_type.process} = "jira";;
     fields: [fact_jira_issues.id, fact_jira_issues.assignee, fact_jira_issues.issue_description, fact_jira_issues.created_day_date]
   }
+}
+
+# VALUE FORMATS
+
+  named_value_format: currency_value_format {
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+  }
+
+  named_value_format: negative_currency_value_format {
+    value_format: "[<=1000000]$0.00,,\"M\";[<=1000]$0,\"K\";$0"
+  }
+
+  named_value_format: million_thousand_value_format {
+    value_format: "[>=1000000]0.00,,\"M\";[>=1000]0,\"K\";0"
+  }
+
+  named_value_format: negative_million_thousand_value_format {
+    value_format: "[<=1000000]0.00,,\"M\";[<=1000]0,\"K\";0"
+  }
+
+  named_value_format: duration_minutes {
+    value_format: "0.0 \" min\""
+  }
+
+  named_value_format: duration_hours {
+    value_format: "0.0 \" h\""
+  }
+
+  named_value_format: duration_days {
+    value_format: "0.0 \" d\""
 }

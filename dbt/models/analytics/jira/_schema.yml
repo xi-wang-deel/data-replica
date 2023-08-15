@@ -63,12 +63,16 @@ models:
             - not_null
         - name: total_hours_as_backlog
           description: Hours a ticket was in Backlog status
+        - name: total_hours_as_blocked
+          description: Hours a ticket was in Blocked status
         - name: total_hours_as_pending_internal
           description: Hours a ticket was in Pending Internal status (waiting for some action that is up to Deel)
         - name: total_hours_as_pending_external
           description: Hours a ticket was in Pending External status (waiting for some external actions)
         - name: total_hours_as_in_progress
           description: Hours a ticket was in Progress status
+        - name: total_hours_as_in_testing
+          description: Hours a ticket was in Testing status
         - name: total_hours_as_awaiting_feedback
           description: Hours a ticket was in Awaiting Feedback Status
         - name: total_hours_as_onhold
@@ -191,6 +195,12 @@ models:
 
         - name: top_epic_key
           description: Epic key assigned to Parent Ticket
+
+        - name: epic_child_earliest_start_date
+          description: The first date an issue was opened for the epic
+
+        - name: epic_child_latest_end_date
+          description: The last date an issue was closed for the epic
 
         - name: has_code_changes
           description: Flags if a branch from github was merged into master using the ticket name
