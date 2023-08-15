@@ -513,6 +513,18 @@ view: +fact_jira_issues {
     END ;;
   }
 
+  dimension: dynamic_timeframe_gtm_released {
+    type: string
+    description: "Dynamic timeframe which uses a parameter to track the different date aggregations of the GTM Release date"
+    sql:
+    CASE
+    WHEN {% parameter timeframe_picker %} = 'Date' THEN to_char(${latest_release_date_group_date})
+    WHEN {% parameter timeframe_picker %} = 'Week' THEN to_char(${latest_release_date_group_week})
+    WHEN {% parameter timeframe_picker %} = 'Month' THEN to_char(${latest_release_date_group_month})
+    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN to_char(${latest_release_date_group_quarter})
+    END ;;
+  }
+
   dimension: is_resolved_before_due_date  {
     type: yesno
     sql:  case
