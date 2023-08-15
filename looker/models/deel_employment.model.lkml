@@ -39,6 +39,30 @@ explore: dim_deel_employment_employments {
     relationship: one_to_many
     sql_on:${dim_deel_employment_entities.payroll_legal_entity_id} = ${fact_deel_employment_payroll_cycles.payroll_legal_entity_id} ;;
   }
+
+  join: fact_contracts {
+    view_label: "Contracts"
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${dim_deel_employment_employments.contract_oid} = ${fact_contracts.contract_oid} ;;
+  }
+
+  join: dim_legal_entity {
+    view_label: "Entity"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_contracts.client_legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
+  }
+
+  join: dim_integration_steps_logs {
+    view_label: "Integration Steps Logs"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${fact_contracts.contract_oid} = ${dim_integration_steps_logs.contract_oid} ;;
+  }
+
+
+
 }
 
 explore: dim_internal_employees {}
