@@ -101,4 +101,15 @@ view: dim_deel_employment_employments {
     type: date
     sql:  min(${last_payment_at_raw});;
   }
+
+ #####################
+  #       MEASURES    #
+  #####################
+
+  measure: count_contract_oid {
+    type: count_distinct
+    description: "Count distinct of contract_oid"
+    sql: ${contract_oid} ;;
+  }
+
 }

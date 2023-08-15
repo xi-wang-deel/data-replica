@@ -10,7 +10,6 @@ include: "../views/dbt_product/core_payroll/*/*.view.lkml"
 include: "../views/dbt_postgres_rds/dim_team.view.lkml"
 include: "../views/dbt_deel_employment/*.view.lkml"
 
-
 ################
 #---EXPLORES---#
 ################
@@ -88,4 +87,30 @@ explore: gross_to_net_payroll_reports {
     relationship: many_to_many
     sql_on: ${gross_to_net_payroll_reports.client_legal_entity_id} = ${dim_deel_employment_entities.payroll_legal_entity_id} ;;
   }
+}
+
+explore: fact_payslips {
+  label: "Payslips"
+
+  join: fact_eor_payslip_approvals {
+    view_label: "Payslip Approvals"
+    type: inner
+    relationship: one_to_one
+    sql_on: ${fact_payslips.payslip_id} = ${fact_eor_payslip_approvals.payslip_id} ;;
+  }
+
+  join: fact_contracts {
+    view_label: "Contracts"
+    type: inner
+    relationship: many_to_one
+    sql_on: ${fact_payslips.contract_oid} = ${fact_contracts.contract_oid} ;;
+  }
+
+  join: dim_legal_entity {
+    view_label: "Entity"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_contracts.client_legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
+  }
+
 }

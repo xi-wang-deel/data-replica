@@ -60,6 +60,12 @@ view: fact_payslips {
     sql: CAST(${TABLE}."DELETED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
+  dimension: contract_oid {
+    type: number
+    description: "Contract OID"
+    sql: ${TABLE}."CONTRACT_OID" ;;
+  }
+
   dimension: employee_profile_id {
     type: number
     sql: ${TABLE}."EMPLOYEE_PROFILE_ID" ;;
@@ -84,6 +90,11 @@ view: fact_payslips {
     primary_key: yes
     type: number
     sql: ${TABLE}."PAYSLIP_ID" ;;
+  }
+
+  dimension: payroll_package_id {
+    type: number
+    sql: ${TABLE}."PAYROLL_PACKAGE_ID" ;;
   }
 
   dimension_group: rejected {
@@ -200,6 +211,12 @@ view: fact_payslips {
     sql: datediff(days, ${uploaded_time}, ${cycle_end_date}) >= 5 ;;
   }
 
+  dimension: is_api_integration {
+    type: yesno
+    description: "Identifies whether the integration of payslips between payroll platforms was done via API"
+    sql: ${TABLE}."IS_API_INTEGRATION" ;;
+  }
+  
   #####################
   #       MEASURES    #
   #####################
