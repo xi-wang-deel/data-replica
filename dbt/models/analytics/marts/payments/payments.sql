@@ -20,7 +20,6 @@ select
     status,
     provider,
     country,
-    bank_data_currency,
     currency,
     to_currency,
     fx_rate_currency,

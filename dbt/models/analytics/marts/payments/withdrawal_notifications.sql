@@ -1,3 +1,5 @@
+-- withdrawal_notifications.sql
+
 {{
   config(
     materialized = 'table',
@@ -54,7 +56,7 @@ select
     wn.first_completion_time,
     wn.eta_at,
 
-    -- Semi-structured data
+    -- semi structured data
     wn.data
 
 from

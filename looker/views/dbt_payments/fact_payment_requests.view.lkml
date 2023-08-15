@@ -12,11 +12,6 @@ view: fact_payment_requests {
     sql: ${TABLE}."AMOUNT_USD" ;;
   }
 
-  dimension: beneficiary_details {
-    type: string
-    sql: ${TABLE}."BENEFICIARY_DETAILS" ;;
-  }
-
   dimension: beneficiary_id {
     type: string
     sql: ${TABLE}."BENEFICIARY_ID" ;;
@@ -111,11 +106,6 @@ view: fact_payment_requests {
     sql: ${TABLE}."PAYMENT_REFERENCE" ;;
   }
 
-  dimension: payment_request_payload {
-    type: string
-    sql: ${TABLE}."PAYMENT_REQUEST_PAYLOAD" ;;
-  }
-
   dimension_group: payroll_cycle_end {
     type: time
     timeframes: [
@@ -159,16 +149,6 @@ view: fact_payment_requests {
   dimension: product {
     type: string
     sql: ${TABLE}."PRODUCT" ;;
-  }
-
-  dimension: psp_request_payload {
-    type: string
-    sql: ${TABLE}."PSP_REQUEST_PAYLOAD" ;;
-  }
-
-  dimension: psp_response_payload {
-    type: string
-    sql: ${TABLE}."PSP_RESPONSE_PAYLOAD" ;;
   }
 
   dimension: purpose_code {

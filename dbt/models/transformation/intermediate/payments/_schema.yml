@@ -336,7 +336,6 @@ models:
         description: |
           {{ doc("deel_payments_withdrawal_notification__payment_status") }}
 
-
   - name: fact_payments
     description: |
       Data Owner: Anthony Li

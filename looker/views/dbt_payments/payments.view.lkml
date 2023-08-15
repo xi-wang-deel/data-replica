@@ -7,11 +7,6 @@ view: payments {
     sql: ${TABLE}."AMOUNT" ;;
   }
 
-  dimension: bank_data_currency {
-    type: string
-    sql: ${TABLE}."BANK_DATA_CURRENCY" ;;
-  }
-
   dimension: beneficiary_swift {
     type: string
     sql: ${TABLE}."BENEFICIARY_SWIFT" ;;

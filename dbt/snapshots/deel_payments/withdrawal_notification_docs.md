@@ -66,3 +66,7 @@ Used to specify payment type, depends on notification_type value.
 {% docs deel_payments_withdrawal_notification__payment_status %}
 Updated status of the linked payment, used with status_updates
 {% enddocs %}
+
+{% docs deel_payments_withdrawal_notification__eta_label %}
+ETA label extracted from list
+{% enddocs %}

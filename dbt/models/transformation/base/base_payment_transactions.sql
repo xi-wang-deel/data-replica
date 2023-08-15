@@ -40,7 +40,7 @@ select
     (t.amount * -1) as amount,
     t.currency,
     t.description,
-    t.data,
+    to_varchar(t.data) as data,
     t.created_at,
     cs.fx_rate as fixerio_rate,
     apti.payment_type,

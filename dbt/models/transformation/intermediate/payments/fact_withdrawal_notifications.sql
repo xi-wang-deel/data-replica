@@ -1,3 +1,5 @@
+-- fact_withdrawal_notifications.sql
+
 {{
   config(
     materialized = 'table',
