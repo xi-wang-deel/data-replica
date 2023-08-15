@@ -4,10 +4,11 @@ connection: "snowflake_analytics"
 include: "../views/dbt/*.view.lkml"
 include: "../views/dbt_postgres_rds/*.view.lkml"
 # Specific includes, order alphabetically
+include: "../views/dbt_deel_employment/*.view.lkml"
+include: "../views/dbt_eor/*.view.lkml"
 include: "../views/dbt_global_payroll/*.view.lkml" ##to deprecate
 include: "../views/dbt_product/global_payroll/*/*.view.lkml"
 include: "../views/dbt_sales/*.view.lkml"
-include: "../views/dbt_deel_employment/*.view.lkml"
 
 ################
 #---EXPLORES---#
@@ -60,9 +61,6 @@ explore: dim_deel_employment_employments {
     relationship: one_to_many
     sql_on: ${fact_contracts.contract_oid} = ${dim_integration_steps_logs.contract_oid} ;;
   }
-
-
-
 }
 
 explore: dim_internal_employees {}
