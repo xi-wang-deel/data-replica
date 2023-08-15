@@ -4,8 +4,8 @@ models:
 
   - name: dim_deel_employment_employments
     description: |
-      Data Owner: Aaron Hockey, Connectivity & Fintech Team
-      Slack Channel ID: C05BE04PLTF
+      Data Owner: Joao Ducatti, Payroll Team
+      Slack Channel ID: C05BGTUMZ9Q
       
       Dev Owner: GP & EOR
       
@@ -73,12 +73,15 @@ models:
       - name: last_payment_at
         description: |
           {{ doc("deel_employment__dim_deel_employment_employments__last_payment_at") }}          
-          
+
+      - name: registered_by_icp_date
+        description: |
+          {{ doc("deel_employment__dim_deel_employment_employments__registered_by_icp_date") }}    
 
   - name: fact_deel_employment_payroll_cycles
     description: |
-      Data Owner: Aaron Hockey, Connectivity & Fintech Team
-      Slack Channel ID: C05BE04PLTF
+      Data Owner: Joao Ducatti, Payroll Team
+      Slack Channel ID: C05BGTUMZ9Q
       
       Dev Owner: GP & EOR
       
@@ -222,8 +225,8 @@ models:
 
   - name: dim_deel_employment_entities
     description: |
-      Data Owner: Aaron Hockey, Connectivity & Fintech Team
-      Slack Channel ID: C05BE04PLTF
+      Data Owner: Joao Ducatti, Payroll Team
+      Slack Channel ID: C05BGTUMZ9Q
     
       Dev Owner: GP & EOR
 
@@ -282,9 +285,9 @@ models:
 
   - name: dim_internal_employees
     description: |
-      Data Owner: Aaron Hockey, Connectivity & Fintech Team
-      Slack Channel ID: C05BE04PLTF
-    
+      Data Owner: Joao Ducatti, Payroll Team
+      Slack Channel ID: C05BGTUMZ9Q
+      
       Dev Owner: GP & EOR
 
       Description: This model captures all deel employees under each contract type namely our major EOR + GP groups.

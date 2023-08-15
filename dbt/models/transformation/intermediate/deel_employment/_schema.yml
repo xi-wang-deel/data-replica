@@ -4,8 +4,8 @@ models:
 
   - name: int_deel_employment_enriched
     description: |
-      Data Owner: Aaron Hockey, Connectivity & Fintech Team
-      Slack Channel ID: C05BE04PLTF
+      Data Owner: Joao Ducatti, Payroll Team
+      Slack Channel ID: C05BGTUMZ9Q
       
       Dev Owner: GP & EOR
 
@@ -52,10 +52,13 @@ models:
       - name: activity_end_month
         description: Month of employee's last normal payroll cycle at deel (leaver cycle), or last generated cycle if there is no leaver cycle
 
+      - name: registered_by_icp_date
+        description: Date of employee's registered in the ICP system. It can be used as a employee`s onboarding date
+
   - name: int_deel_employment_payroll_events_joined
     description: |
-      Data Owner: Aaron Hockey, Connectivity & Fintech Team
-      Slack Channel ID: C05BE04PLTF
+      Data Owner: Joao Ducatti, Payroll Team
+      Slack Channel ID: C05BGTUMZ9Q
       
       Dev Owner: GP & EOR
       
@@ -112,8 +115,8 @@ models:
 
   - name: int_deel_employment_payroll_events
     description: |
-      Data Owner: Aaron Hockey, Connectivity & Fintech Team
-      Slack Channel ID: C05BE04PLTF
+      Data Owner: Joao Ducatti, Payroll Team
+      Slack Channel ID: C05BGTUMZ9Q
 
       Dev Owner: GP & EOR
 

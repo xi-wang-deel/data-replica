@@ -55,7 +55,8 @@ final as (
         employments.starter_cycle_start_date,
         employments.leaver_cycle_start_date,
         employments.first_cycle_generated_start_date,
-        employments.last_cycle_generated_start_date
+        employments.last_cycle_generated_start_date,
+        employments.registered_by_icp_date
 
     from employments
         left join contracts
