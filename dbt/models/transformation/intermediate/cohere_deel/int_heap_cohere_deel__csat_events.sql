@@ -1,7 +1,7 @@
 {{ config(
     materialized = "table",
     schema = "cohere",
-    tags = ["hourly"],
+    tags = ["daily"],
 ) }}
 
 with csat_events as (

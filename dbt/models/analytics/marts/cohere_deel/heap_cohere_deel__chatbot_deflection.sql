@@ -2,7 +2,7 @@
     materialized = "table",
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = "cohere",
-    tags = ["hourly"],
+    tags = ["daily"],
 ) }}
 
 with importing_cte_filtered as (
