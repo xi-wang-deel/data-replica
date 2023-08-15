@@ -54,7 +54,7 @@ view: paid_marketing_performance {
   dimension: acq_camp_flag  {
     type: yesno
     hidden: yes
-    sql: iff(${marketing_campaigns.campaign_group} = 'acq', true, false)  ;;
+    sql: iff(${marketing_campaigns.campaign_group} in ('acq', 'consider'), true, false)  ;;
   }
 
   #####################################
