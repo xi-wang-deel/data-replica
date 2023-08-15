@@ -9,7 +9,6 @@ include: "../views/dbt_eor/*.view.lkml"
 include: "../views/dbt_product/core_payroll/*/*.view.lkml"
 include: "../views/dbt_postgres_rds/dim_team.view.lkml"
 include: "../views/dbt_deel_employment/*.view.lkml"
-include: "../views/dbt_product/global_payroll/*/*.view.lkml"
 
 ################
 #---EXPLORES---#
@@ -77,7 +76,7 @@ explore: gross_to_net_payroll_reports {
 }
 
 explore: fact_payslips {
-  label: "EOR Payslips"
+  label: "Payslips"
 
   join: fact_eor_payslip_approvals {
     view_label: "Payslip Approvals"
@@ -90,7 +89,7 @@ explore: fact_payslips {
     view_label: "Contracts"
     type: inner
     relationship: many_to_one
-    sql_on: ${fact_payslips.eor_contract_id} = ${fact_contracts.contract_id} ;;
+    sql_on: ${fact_payslips.contract_oid} = ${fact_contracts.contract_oid} ;;
   }
 
   join: dim_legal_entity {

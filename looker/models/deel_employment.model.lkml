@@ -58,7 +58,7 @@ explore: dim_deel_employment_employments {
   join: dim_integration_steps_logs {
     view_label: "Integration Steps Logs"
     type: left_outer
-    relationship: one_to_many
+    relationship: one_to_one
     sql_on: ${fact_contracts.contract_oid} = ${dim_integration_steps_logs.contract_oid} ;;
   }
 }

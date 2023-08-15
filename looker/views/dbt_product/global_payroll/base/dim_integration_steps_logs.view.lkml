@@ -83,4 +83,18 @@ view: dim_integration_steps_logs {
     sql: ${TABLE}."CHECKED_AT" ;;
   }
 
+  #####################
+  #       MEASURES    #
+  #####################
+
+  measure: count {
+    type: count
+    drill_fields: [contract_oid, entity_name, integration_status]
+  }
+
+  measure: count_contract_oid {
+    type: count_distinct
+    sql: ${contract_oid} ;;
+  }
+
 }

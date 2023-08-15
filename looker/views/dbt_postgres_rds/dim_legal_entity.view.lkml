@@ -5,14 +5,12 @@ view: dim_legal_entity {
 
   dimension: legal_entity_id {
     primary_key: yes
-    hidden:  yes
     type: number
     sql: ${TABLE}."LEGAL_ENTITY_ID" ;;
   }
 
   dimension: organization_id {
     type: number
-    hidden:  yes
     sql: ${TABLE}."ORGANIZATION_ID" ;;
   }
 

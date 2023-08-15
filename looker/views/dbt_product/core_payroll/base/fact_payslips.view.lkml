@@ -60,6 +60,12 @@ view: fact_payslips {
     sql: CAST(${TABLE}."DELETED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
+  dimension: contract_oid {
+    type: number
+    description: "Contract OID"
+    sql: ${TABLE}."CONTRACT_OID" ;;
+  }
+
   dimension: employee_profile_id {
     type: number
     sql: ${TABLE}."EMPLOYEE_PROFILE_ID" ;;
