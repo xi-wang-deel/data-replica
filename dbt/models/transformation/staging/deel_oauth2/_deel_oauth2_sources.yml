@@ -1,0 +1,13 @@
+version: 2
+
+sources:
+  - name: oauth2_public
+    database: RAW
+    tables:
+      - name: data_access_tokens_compliance
+      - name: data_clients_compliance
+
+  - name: oauth2_webhooks
+    database: RAW
+    tables:
+      - name: webhooks

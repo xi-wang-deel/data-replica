@@ -17,3 +17,157 @@ models:
         tests:
           - unique
           - not_null
+
+  - name: webhooks
+    description: |
+      Data Owner: Bohdan Karasov, Fintech
+      
+      Slack Channel ID: C058D578R51
+
+      DEV Owner: 
+
+      This model is for storing information about webhooks.
+
+    columns:
+      - name: webhook_id
+        description: |
+          {{ doc("deel_oauth2__webhooks__webhook_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("deel_oauth2__webhooks__organization_id") }}
+
+      - name: signing_key
+        description: |
+          {{ doc("deel_oauth2__webhooks__signing_key") }}
+
+      - name: is_hidden
+        description: |
+          {{ doc("deel_oauth2__webhooks__is_hidden") }}
+
+      - name: is_internal
+        description: |
+          {{ doc("deel_oauth2__webhooks__is_internal") }}
+
+      - name: description
+        description: |
+          {{ doc("deel_oauth2__webhooks__description") }}
+
+      - name: api_version
+        description: |
+          {{ doc("deel_oauth2__webhooks__api_version") }}
+
+      - name: url
+        description: |
+          {{ doc("deel_oauth2__webhooks__url") }}
+
+      - name: name
+        description: |
+          {{ doc("deel_oauth2__webhooks__name") }}
+
+      - name: events
+        description: |
+          {{ doc("deel_oauth2__webhooks__events") }}
+
+      - name: status
+        description: |
+          {{ doc("deel_oauth2__webhooks__status") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_oauth2__webhooks__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_oauth2__webhooks__updated_at") }}
+
+  - name: data_access_tokens_compliance
+    description: |
+      Data Owner: Bohdan Karasov, Fintech
+      
+      Slack Channel ID: C058D578R51
+
+      DEV Owner: 
+      
+      This model is for storing information about access tokens compliance.
+
+    columns:
+      - name: access_token_id
+        description: |
+          {{ doc("deel_oauth2__data_access_tokens_compliance__access_token_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("deel_oauth2__data_access_tokens_compliance__organization_id") }}
+
+      - name: user_id
+        description: |
+          {{ doc("deel_oauth2__data_access_tokens_compliance__user_id") }}
+
+      - name: profile_id
+        description: |
+          {{ doc("deel_oauth2__data_access_tokens_compliance__profile_id") }}
+
+      - name: client_id
+        description: |
+          {{ doc("deel_oauth2__data_access_tokens_compliance__client_id") }}
+
+      - name: status
+        description: |
+          {{ doc("deel_oauth2__data_access_tokens_compliance__status") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_oauth2__data_access_tokens_compliance__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_oauth2__data_access_tokens_compliance__updated_at") }}
+
+  - name: data_clients_compliance
+    description: |
+      Data Owner: Bohdan Karasov, Fintech
+      
+      Slack Channel ID: C058D578R51
+
+      DEV Owner: 
+      
+      This model is for storing information about clients compliance.
+
+    columns:
+      - name: client_id
+        description: |
+          {{ doc("deel_oauth2__data_clients_compliance__client_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("deel_oauth2__data_clients_compliance__organization_id") }}
+
+      - name: consumer_id
+        description: |
+          {{ doc("deel_oauth2__data_clients_compliance__consumer_id") }}
+
+      - name: name
+        description: |
+          {{ doc("deel_oauth2__data_clients_compliance__name") }}
+
+      - name: status
+        description: |
+          {{ doc("deel_oauth2__data_clients_compliance__status") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_oauth2__data_clients_compliance__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_oauth2__data_clients_compliance__updated_at") }}
