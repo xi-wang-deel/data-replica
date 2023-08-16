@@ -15,6 +15,39 @@ default_args = {
     "retry_delay": timedelta(minutes=1),
 }
 
+dedup_query = """
+create or replace temp table RAW.API.SIMPLESAT_DUPS_TEMP AS
+select distinct *
+                from RAW.API.SIMPLESAT_API_DATA where ID IN(select ID
+from RAW.api.simplesat_api_data
+group by ID
+having count(1) > 1);
+
+delete
+from RAW.API.SIMPLESAT_API_DATA
+where id in (select id from RAW.API.SIMPLESAT_DUPS_TEMP);
+
+insert into RAW.API.SIMPLESAT_API_DATA
+select * from RAW.API.SIMPLESAT_DUPS_TEMP;
+
+create or replace temp table RAW.API.SIMPLESAT_DUPS_TEMP AS
+select max(id) as id, concat(question_id,ticket_external_id) as concat_key
+                from RAW.API.SIMPLESAT_API_DATA A
+                where concat(question_id,ticket_external_id)
+                    IN(select concat(question_id,ticket_external_id)
+from RAW.api.simplesat_api_data B
+where ticket_external_id <> ''
+group by ticket_external_id,question_id
+having count(1) > 1)
+group by ticket_external_id,question_id;
+
+delete from RAW.API.SIMPLESAT_API_DATA A
+where exists  (select concat(question_id,ticket_external_id)
+                from RAW.API.SIMPLESAT_DUPS_TEMP B
+                where concat(A.question_id,A.ticket_external_id) = B.concat_key
+                    and A.id <> B.id  )
+"""
+
 dag = DAG(
     dag_id="read_simplesat_api",
     schedule_interval="0 */4 * * *",
@@ -41,4 +74,11 @@ load = SnowflakeOperator(
     dag=dag,
 )
 
-api_task >> load >> dbt_build
+remove_duplicates = SnowflakeOperator(
+    task_id="remove_duplicates",
+    snowflake_conn_id="snowflake_load_conn",
+    sql=dedup_query,
+    dag=dag,
+)
+
+api_task >> load >> remove_duplicates >> dbt_build
