@@ -896,6 +896,21 @@ with base_stream_union as (
         false as is_arr,
         '2023-06-01' as valid_from,
         '2999-12-31' as valid_to
+
+    union all
+
+    select
+        66 as revenue_stream_id,
+        'PaygroupAccruals' as revenue_stream,
+        'PayGroup' as revenue_category,
+        'PayGroup' as bod_revenue_category,
+        'Company' as revenue_type,
+        1 as active,
+        true as is_mrr,
+        true as is_arr,
+        '2023-06-01' as valid_from,
+        '2999-12-31' as valid_to
+
 )
 
 select
