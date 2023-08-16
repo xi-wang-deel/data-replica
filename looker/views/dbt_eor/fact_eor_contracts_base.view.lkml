@@ -317,6 +317,20 @@ view: fact_eor_contracts_base {
     sql: ${TABLE}."EOR_CONTRACT_UPDATED_AT" ;;
   }
 
+  dimension_group: registered_by_icp_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."REGISTERED_BY_ICP_AT" ;;
+  }
+
   dimension: eor_id {
     type: number
     sql: ${TABLE}."EOR_ID" ;;
@@ -1171,6 +1185,12 @@ view: fact_eor_contracts_base {
   dimension: is_payroll_eligible {
     type:  yesno
     sql: ${TABLE}."IS_PAYROLL_ELIGIBLE" ;;
+    group_label: "True/false flags"
+  }
+
+  dimension: is_registered_by_icp {
+    type:  yesno
+    sql: ${TABLE}."REGISTERED_BY_ICP" ;;
     group_label: "True/false flags"
   }
 

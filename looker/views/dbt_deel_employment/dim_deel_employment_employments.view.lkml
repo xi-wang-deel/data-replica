@@ -49,6 +49,13 @@ view: dim_deel_employment_employments {
     datatype: date
     sql: ${TABLE}."LAST_PAYMENT_AT" ;;
   }
+  dimension_group: registered_by_icp_date {
+    type: time
+    timeframes: [date, week, month, year]
+    convert_tz: no
+    datatype: date
+    sql: ${TABLE}."REGISTERED_BY_ICP_DATE" ;;
+  }
   dimension: gp_contract_id {
     type: number
     sql: ${TABLE}."GP_CONTRACT_ID" ;;
@@ -90,8 +97,17 @@ view: dim_deel_employment_employments {
     datatype: date
     sql: ${TABLE}."STARTER_CYCLE_START_DATE" ;;
   }
+
+ #####################
+  #       MEASURES    #
+  #####################
   measure: count {
     type: count
+  }
+  measure: count_contract_oid {
+    type: count_distinct
+    description: "Count distinct of contract_oid"
+    sql: ${contract_oid} ;;
   }
   measure: max_last_payment_at {
     type: date
@@ -101,15 +117,4 @@ view: dim_deel_employment_employments {
     type: date
     sql:  min(${last_payment_at_raw});;
   }
-
- #####################
-  #       MEASURES    #
-  #####################
-
-  measure: count_contract_oid {
-    type: count_distinct
-    description: "Count distinct of contract_oid"
-    sql: ${contract_oid} ;;
-  }
-
 }

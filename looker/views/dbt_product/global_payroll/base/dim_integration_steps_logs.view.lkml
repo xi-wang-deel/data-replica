@@ -13,7 +13,7 @@ view: dim_integration_steps_logs {
     }
 
   dimension: entity_id {
-    type: number
+    type: string
     description: "ID of entity. It is the FK for entity model"
     sql: ${TABLE}."ENTITY_ID" ;;
   }
