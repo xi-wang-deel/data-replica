@@ -111,10 +111,10 @@ last_month_active_contracts as ( -- cte for grabbing the contract active from th
     group by 1
 ),
 
-last_6_month_active_contracts as ( -- cte for grabbing the total number of active contracts in the past 6 completed months
+last_6_month_active_contracts as ( -- cte for grabbing the total number of active contracts created in the past 6 completed months
     select
         organization_id,
-        count(distinct contract_oid) as count_total_six_month_contracts_active,
+        count(distinct contract_oid) as count_total_six_month_created_contracts_active,
     from {{ ref('fact_contracts') }}
     where
         is_active_now = TRUE
@@ -353,7 +353,7 @@ select
        nws.count_payg_contracts_no_work,
        iat.count_ic_addressable_terminations,
        cs.count_total_contracts_active,
-       lsmac.count_total_six_month_contracts_active,
+       lsmac.count_total_six_month_created_contracts_active,
        cs.count_eor_contracts_active,
        cs.count_milestone_contracts_active,
        cs.count_fixed_contracts_active,

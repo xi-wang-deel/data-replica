@@ -231,6 +231,10 @@ Number of IC terminations created in the last completed day. Only counting for a
 Total number of active contracts in a given month (active = both parties signed, contract status 'in_progress', 'processing_payment', 'waiting_for_client_payment').
 {% enddocs %}
 
+{% docs vitally_accounts_history__count_total_six_month_created_contracts_active %}
+Total number of active contracts created and started in the past 6 completed months per org.
+{% enddocs %}
+
 {% docs vitally_accounts_history__count_eor_contracts_active %}
 Total number of active contracts in a given month (active = both parties signed, contract status 'in_progress', 'processing_payment', 'waiting_for_client_payment').
 * Only for EOR contracts
