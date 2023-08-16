@@ -14,7 +14,37 @@ include: "../views/dbt_product/integrations/*/*.view.lkml"
 ################
 
 explore: churn_and_retention {
-  view_label: "Churn Metrics"
+  view_label: "Churn Metrics Monthly"
+  join: churn_and_retention_quarterly {
+    view_label: "Churn Metrics Quarterly (AVG) (WIP)"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${churn_and_retention.organization_id} = ${churn_and_retention_quarterly.organization_id}
+              and ${churn_and_retention.contract_id} = ${churn_and_retention_quarterly.contract_id}
+              and ${churn_and_retention.analysed_month_quarter} = ${churn_and_retention_quarterly.analysed_quarter_quarter};;
+  }
+  join: churn_and_retention_quarterly_aggregate {
+    view_label: "Churn Metrics Quarterly (Aggregate) (WIP)"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${churn_and_retention.organization_id} = ${churn_and_retention_quarterly_aggregate.organization_id}
+              and ${churn_and_retention.contract_id} = ${churn_and_retention_quarterly_aggregate.contract_id}
+              and ${churn_and_retention.analysed_month_quarter} = ${churn_and_retention_quarterly_aggregate.analysed_quarter_quarter};;
+  }
+  join: churn_and_retention_yearly {
+    view_label: "Churn Metrics Yearly (AVG) (WIP)"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${churn_and_retention.organization_id} = ${churn_and_retention_yearly.organization_id}
+              and ${churn_and_retention.contract_id} = ${churn_and_retention_yearly.contract_id}
+              and ${churn_and_retention.analysed_month_year} = ${churn_and_retention_yearly.analysed_year_year};;}
+  join: churn_and_retention_yearly_aggregate {
+    view_label: "Churn Metrics Yearly (Aggregate) (WIP)"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${churn_and_retention.organization_id} = ${churn_and_retention_yearly_aggregate.organization_id}
+              and ${churn_and_retention.contract_id} = ${churn_and_retention_yearly_aggregate.contract_id}
+              and ${churn_and_retention.analysed_month_year} = ${churn_and_retention_yearly_aggregate.analysed_year_year};;}
   join: dim_organization {
     view_label: "Organization"
     type: left_outer
