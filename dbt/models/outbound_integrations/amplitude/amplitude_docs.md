@@ -9,5 +9,6 @@ A dictionary to map profile type to Deel user ID on the format:
 A dictionary to map status to value, based on dim_profile:
 {
     team_status: team_status,
-    org_status: org_status
+    org_status: org_status,
+    created_at: created_at
 {% enddocs %}
