@@ -114,10 +114,10 @@ last_month_active_contracts as ( -- cte for grabbing the contract active from th
 last_6_month_active_contracts as ( -- cte for grabbing the total number of active contracts created in the past 6 completed months
     select
         organization_id,
-        count(distinct contract_oid) as count_total_six_month_created_contracts_active,
+        count(distinct contract_oid) as count_total_six_month_created_contracts_active
     from {{ ref('fact_contracts') }}
     where
-        is_active_now = TRUE
+        is_active_now = true
         and created_at between date_trunc(month, current_date) - interval '6 Month' and date_trunc(month, current_date) - interval '1 day'
         and effective_date between date_trunc(month, current_date) - interval '6 Month' and date_trunc(month, current_date) - interval '1 day'
     group by 1
