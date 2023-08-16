@@ -34,6 +34,10 @@ models:
         description: |
           {{ doc("deel_employment_payroll_settings__is_active") }}
 
+      - name: is_registered_by_icp
+        description: |
+          Boolean flag to identify if employee is registered n ICP system
+
       - name: starter_cycle_start_date
         description: Start date of employee's payroll cycle with starter label
 

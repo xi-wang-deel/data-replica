@@ -90,7 +90,7 @@ employment_activity as (
         client_team_id,
         icp_id,
         is_migrated_from_previous_payroll_provider,
-
+        is_registered_by_icp,
         starter_cycle_start_date,
         leaver_cycle_start_date,
         first_cycle_generated_start_date,
@@ -127,6 +127,7 @@ final as (
         -- Booleans
         entity_settings.is_payroll_entity_setting_active,
         employment_activity.is_migrated_from_previous_payroll_provider,
+        employment_activity.is_registered_by_icp,
 
         -- Dates
         employment_activity.starter_cycle_start_date,

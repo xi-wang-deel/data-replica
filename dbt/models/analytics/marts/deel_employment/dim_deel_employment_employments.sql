@@ -48,6 +48,7 @@ final as (
         -- Booleans
         employments.is_payroll_entity_setting_active,
         employments.is_migrated_from_previous_payroll_provider,
+        employments.is_registered_by_icp,
 
         -- Dates
         contracts.eor_expected_pay_date,
