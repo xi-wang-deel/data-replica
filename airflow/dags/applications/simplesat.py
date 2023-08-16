@@ -17,11 +17,11 @@ default_args = {
 
 dedup_query = """
 create or replace temp table RAW.API.SIMPLESAT_DUPS_TEMP AS
-select distinct *
+select *
                 from RAW.API.SIMPLESAT_API_DATA where ID IN(select ID
 from RAW.api.simplesat_api_data
 group by ID
-having count(1) > 1);
+having count(1) > 1) QUALIFY ROW_NUMBER() OVER (PARTITION BY id ORDER BY question_modified desc) = 1;
 
 delete
 from RAW.API.SIMPLESAT_API_DATA
