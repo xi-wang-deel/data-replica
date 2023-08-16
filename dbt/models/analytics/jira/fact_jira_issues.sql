@@ -272,6 +272,7 @@ final as (
         ji.pf_growth_opp,
         ji.pf_product_category,
         ji.pf_reporter_team,
+        ji.pf_product_team,
         ji.opsf_business_unit,
         ji.opsf_churn_risk_score,
         ji.opsf_type_of_issue,

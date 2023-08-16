@@ -1690,6 +1690,16 @@ dimension_group: sla_start_timer{
                   Business Owner: Jaafar Al Tell"
   }
 
+  dimension: pf_product_team {
+    type: string
+    label: "Product Team"
+    group_label: "Product Feedback"
+    sql: ${TABLE}.pf_product_team ;;
+    description: "PF Project: Product Team  -
+                  Source: JIRA customfield_12773 -
+                  Business Owner: Jaafar Al Tell"
+  }
+
 ################################
 #  OPS FEEDBACK DIMENSIONS  #
 ################################
