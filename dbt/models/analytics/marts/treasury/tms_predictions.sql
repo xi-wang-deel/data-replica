@@ -130,10 +130,10 @@ contracts as (
 hourly_report_monthly as (
     select
         hr.contract_id,
-        date_trunc('month', i.issued_at) as reported_month,  -- changed from hr.reported_at due to invoicing edge effects
-        sum(case when hr.type = 'work' then coalesce(hr.total, 0) else 0 end) as total_salary,
-        sum(case when hr.type = 'employer_cost' then coalesce(hr.total, 0) else 0 end) as total_employer_cost,
-        sum(case when hr.type = 'management_fee' then coalesce(hr.total, 0) else 0 end) as total_management_fee,
+        date_trunc('month', coalesce(pc.start_at, hr.reported_at, hr.created_at)) as reported_month,  -- changed from hr.reported_at due to invoicing edge effects
+        sum(case when hr.type = 'work' and i.invoice_id is not null then coalesce(hr.total, 0) else 0 end) as total_salary,
+        sum(case when hr.type = 'employer_cost' and i.invoice_id is not null then coalesce(hr.total, 0) else 0 end) as total_employer_cost,
+        sum(case when hr.type = 'management_fee' and i.invoice_id is not null then coalesce(hr.total, 0) else 0 end) as total_management_fee,
         sum(case when hr.type in ('health_allowance', 'health_benefit') then coalesce(hr.total, 0) else 0 end) as total_health_allowance_benefit,
         sum(case when hr.type in ('bonus', 'allowance', 'expense', 'commission') then coalesce(hr.total, 0) else 0 end) as total_bonus_allowance_expense,
         sum(case when hr.type in ('severance') then coalesce(hr.total, 0) else 0 end) as total_severance,
@@ -172,16 +172,19 @@ hourly_report_monthly as (
         total_payout_non_recurr + total_payout_recurr as total_payout
     from 
         {{ ref('fact_hourly_report') }} hr
-        join {{ ref('fact_invoices') }} i
+        left join {{ ref('fact_payment_cycle') }} pc
+            on hr.payment_cycle_id = pc.payment_cycle_id
+        left join {{ ref('fact_invoices') }} i
             on hr.invoice_id = i.invoice_id
+            and i.status in ('preprocessing', 'pending', 'processing', 'paid')
+            and i.type not in ('EOR_DEPOSIT', 'CREDIT_NOTE', 'REFUND_STATEMENT')
+            and i.issued_at between '2022-01-01' and date_trunc('month', current_date()) + interval '2 month' - interval '1 day'
+            and (i.description not ilike 'off-cycle invoice%'
+                or i.description is null)
     where 
-        (hr.status not in ('declined', 'not_payable')
-            or hr.status is null)
-        and i.status in ('preprocessing', 'pending', 'processing', 'paid')
-        and i.type not in ('EOR_DEPOSIT', 'CREDIT_NOTE', 'REFUND_STATEMENT')
-        and i.issued_at between '2022-01-01' and date_trunc('month', current_date()) + interval '2 month' - interval '1 day'
-        and (i.description not ilike 'off-cycle invoice%'
-            or i.description is null)
+        hr.status in ('approved', 'pending', 'processing', 'paid')
+        and hr.total > 0
+        and coalesce(pc.start_at, hr.reported_at, hr.created_at) between '2022-01-01' and date_trunc('month', current_date()) + interval '2 month' - interval '1 day'
     group by 1,2
     order by 1
 ),
@@ -190,12 +193,12 @@ hourly_report_bimonthly as (
     select
         hr.contract_id,
         case 
-            when date_part('day', hr.reported_at) <= 15 then date_trunc('month', hr.reported_at)
-            else date_trunc('month', hr.reported_at) + interval '15 day'
+            when date_part('day', coalesce(pc.start_at, hr.reported_at, hr.created_at)) <= 15 then date_trunc('month', coalesce(pc.start_at, hr.reported_at, hr.created_at))
+            else date_trunc('month', coalesce(pc.start_at, hr.reported_at, hr.created_at)) + interval '15 day'
         end as reported_cycle,
-                sum(case when hr.type = 'work' then coalesce(hr.total, 0) else 0 end) as total_salary,
-        sum(case when hr.type = 'employer_cost' then coalesce(hr.total, 0) else 0 end) as total_employer_cost,
-        sum(case when hr.type = 'management_fee' then coalesce(hr.total, 0) else 0 end) as total_management_fee,
+        sum(case when hr.type = 'work' and i.invoice_id is not null then coalesce(hr.total, 0) else 0 end) as total_salary,
+        sum(case when hr.type = 'employer_cost' and i.invoice_id is not null then coalesce(hr.total, 0) else 0 end) as total_employer_cost,
+        sum(case when hr.type = 'management_fee' and i.invoice_id is not null then coalesce(hr.total, 0) else 0 end) as total_management_fee,
         sum(case when hr.type in ('health_allowance', 'health_benefit') then coalesce(hr.total, 0) else 0 end) as total_health_allowance_benefit,
         sum(case when hr.type in ('bonus', 'allowance', 'expense', 'commission') then coalesce(hr.total, 0) else 0 end) as total_bonus_allowance_expense,
         sum(case when hr.type in ('severance') then coalesce(hr.total, 0) else 0 end) as total_severance,
@@ -234,16 +237,19 @@ hourly_report_bimonthly as (
         total_payout_non_recurr + total_payout_recurr as total_payout
     from 
         {{ ref('fact_hourly_report') }} hr
-        join {{ ref('fact_invoices') }} i
+        left join {{ ref('fact_payment_cycle') }} pc
+            on hr.payment_cycle_id = pc.payment_cycle_id
+        left join {{ ref('fact_invoices') }} i
             on hr.invoice_id = i.invoice_id
+            and i.status in ('preprocessing', 'pending', 'processing', 'paid')
+            and i.type not in ('EOR_DEPOSIT', 'CREDIT_NOTE', 'REFUND_STATEMENT')
+            and i.issued_at between '2022-01-01' and date_trunc('month', current_date()) + interval '2 month' - interval '1 day'
+            and (i.description not ilike 'off-cycle invoice%'
+                or i.description is null)
     where 
-        (hr.status not in ('declined', 'not_payable')
-            or hr.status is null)
-        and i.status in ('preprocessing', 'pending', 'processing', 'paid')
-        and i.type not in ('EOR_DEPOSIT', 'CREDIT_NOTE', 'REFUND_STATEMENT')
-        and i.issued_at between '2022-01-01' and date_trunc('month', current_date()) + interval '2 month' - interval '1 day'
-        and (i.description not ilike 'off-cycle invoice%'
-            or i.description is null)
+        hr.status in ('approved', 'pending', 'processing', 'paid')
+        and hr.total > 0
+        and coalesce(pc.start_at, hr.reported_at, hr.created_at) between '2022-01-01' and date_trunc('month', current_date()) + interval '2 month' - interval '1 day'
     group by 1,2
     order by 1
 ),
