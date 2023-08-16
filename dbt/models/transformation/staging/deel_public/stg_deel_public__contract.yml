@@ -21,3 +21,7 @@ models:
       - name: initial_effective_date
         description: |
           {{ doc("deel_public_contract__initial_effective_date") }}
+
+      - name: document_template_id
+        description: |
+          {{ doc("deel_public_contract__document_template_id") }}

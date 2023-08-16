@@ -404,7 +404,7 @@ view: fact_contracts {
     type: string
     sql: ${TABLE}."COUNTRY_SPECIFIC_CHECK_ITEMS_DONE" ;;
   }
-  
+
   dimension_group: created_at {
     type: time
     sql: ${TABLE}."CREATED_AT" ;;
@@ -580,6 +580,12 @@ view: fact_contracts {
   dimension: has_background_check {
     type: yesno
     sql: ${TABLE}."HAS_BACKGROUND_CHECK" ;;
+  }
+
+  dimension: custom_template_id {
+    type: number
+    description: "ID of the custom templated used to create the contract"
+    sql: ${TABLE}."CUSTOM_TEMPLATE_ID" ;;
   }
 
   ################

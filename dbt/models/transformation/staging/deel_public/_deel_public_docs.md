@@ -1660,6 +1660,10 @@ TO DO
 The start date when the contract was first signed
 {% enddocs %}
 
+{% docs deel_public_contract__document_template_id %}
+Id of the custom agreement used to create the contract
+{% enddocs %}
+
 # stg_deel_public__contract_custom_fields
 
 {% docs deel_public_contract_custom_fields__contract_custom_field_id %}

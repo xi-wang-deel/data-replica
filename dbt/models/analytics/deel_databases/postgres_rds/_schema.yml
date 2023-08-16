@@ -578,6 +578,10 @@ models:
       - name: has_pending_ws
         description: "Boolean flag to identify if the contract has pending work statement"
 
+      - name: custom_template_id
+        description: |
+          {{ doc("deel_public_contract__document_template_id") }}
+
       - name: activated_at
         description: |
           {{ doc("int_all_contracts_activation_dates__activated_at") }}

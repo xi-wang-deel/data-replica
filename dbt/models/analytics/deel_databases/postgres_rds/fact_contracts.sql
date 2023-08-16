@@ -360,6 +360,7 @@ select
     coalesce(hbf.has_benefits, false) as has_benefits,
     coalesce(wmu.was_in_mass_upload, false) as was_in_mass_upload,
     coalesce(hbc.has_background_check, false) as has_background_check,
+    cs.custom_template_id,
     -- Activity info for contracts
     cad.activated_at,
     cad.deactivated_at,

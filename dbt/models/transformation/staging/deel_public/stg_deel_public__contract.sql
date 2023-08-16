@@ -105,7 +105,8 @@ with final as (
             when datediff('day', current_timestamp(), effective_date) between 4 and 5 then 'c) Starting in 5 days'
             when datediff('day', current_timestamp(), effective_date) between 6 and 10 then 'd) Starting in 10 days'
             when datediff('day', current_timestamp(), effective_date) > 10 then 'e) Starting after 10 days'
-        end as days_to_start_bucket
+        end as days_to_start_bucket,
+        document_template_id as custom_template_id
 
     from {{ source('deel_public', 'contract') }}
     where
