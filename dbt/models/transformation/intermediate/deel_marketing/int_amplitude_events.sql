@@ -27,6 +27,8 @@ final as (
         user_id,
         contractor_profile_id,
         client_profile_id,
+        employee_profile_id,
+        direct_employee_profile_id,
 
         -- Strings
         page_domain,

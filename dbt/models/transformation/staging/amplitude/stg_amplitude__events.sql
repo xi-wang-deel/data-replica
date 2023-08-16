@@ -20,6 +20,8 @@ final as (
         session_id,
         user_properties:CONTRACTOR as contractor_profile_id,
         user_properties:CLIENT as client_profile_id,
+        user_properties:EMPLOYEE as employee_profile_id,
+        user_properties:DIRECT_EMPLOYEE as direct_employee_profile_id,
         user_id,
 
         -- Strings

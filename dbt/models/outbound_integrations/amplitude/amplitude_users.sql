@@ -21,6 +21,16 @@ amplitude_events_clients as (
     from {{ ref('int_amplitude_events') }}
 ),
 
+amplitude_events_direct_employees as (
+    select distinct direct_employee_profile_id
+    from {{ ref('int_amplitude_events') }}
+),
+
+amplitude_events_employees as (
+    select distinct employee_profile_id
+    from {{ ref('int_amplitude_events') }}
+),
+
 final as (
     select
         object_construct(upper(dim_profile.profile_type), dim_profile.profile_id::varchar) as groups,
@@ -34,8 +44,16 @@ final as (
         left join amplitude_events_clients
             on dim_profile.profile_id = amplitude_events_clients.client_profile_id
             and dim_profile.profile_type = 'client'
+        left join amplitude_events_direct_employees
+            on dim_profile.profile_id = amplitude_events_direct_employees.direct_employee_profile_id
+            and dim_profile.profile_type = 'direct_employee'
+        left join amplitude_events_employees
+            on dim_profile.profile_id = amplitude_events_employees.employee_profile_id
+            and dim_profile.profile_type = 'employee'
     where amplitude_events_contractors.contractor_profile_id is not null
         or amplitude_events_clients.client_profile_id is not null
+        or amplitude_events_direct_employees.direct_employee_profile_id is not null
+        or amplitude_events_employees.employee_profile_id is not null
 )
 
 select * from final
