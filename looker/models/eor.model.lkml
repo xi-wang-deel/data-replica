@@ -12,6 +12,7 @@ include: "../models/eor.model.lkml"
 include: "../views/dbt_treasury/*.view.lkml"
 include: "../views/dbt_treasury/*/*.view.lkml"
 include: "../views/dbt_payments/*.view.lkml"
+include: "../views/dbt_product/*.view.lkml"
 include: "../views/dbt_revenue/*.view.lkml"
 include: "../views/dbt_product/core_payroll/base/*.view.lkml"
 
@@ -439,6 +440,12 @@ explore: eor_contracts {
     type: left_outer
     sql_on: coalesce(${organization.billing_country_code}, ${organization.legal_entity_country_code}) = ${organization_country.alpha_2};;
     relationship: many_to_one
+  }
+  join: organization_tags {
+    from: fact_admin_tags
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${organization.organization_id} = ${organization_tags.organization_id} ;;
   }
   join: customer_success_manager {
     type: left_outer
