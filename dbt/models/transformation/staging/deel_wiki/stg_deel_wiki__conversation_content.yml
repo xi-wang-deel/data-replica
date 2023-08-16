@@ -1,0 +1,80 @@
+version: 2
+
+models:
+  - name: stg_deel_wiki__conversation_content
+    description: |
+      Data Owner: Isin Pesch, Contractor Data Team
+      
+      Dev Owner: Aviv Haim | Knowledge Base - Insights Dev Team
+      
+      Slack Channel ID: C05BA8N8F70
+      
+      Description: This table shows the content of conversations in Deel IQ.
+
+    columns:
+      - name: conversation_content_id
+        description: |
+          {{ doc("deel_wiki_conversation_content__conversation_content_id") }}
+        tests:
+          - not_null
+          - unique
+
+      - name: conversation_id
+        description: |
+          {{ doc("deel_wiki_conversation_content__conversation_id") }}
+
+      - name: feedback
+        description: |
+          {{ doc("deel_wiki_conversation_content__feedback") }}
+
+      - name: question
+        description: |
+          {{ doc("deel_wiki_conversation_content__question") }}
+
+      - name: answer
+        description: |
+          {{ doc("deel_wiki_conversation_content__answer") }}
+
+      - name: feedback_type
+        description: |
+          {{ doc("deel_wiki_conversation_content__feedback_type") }}
+
+      - name: resolution
+        description: |
+          {{ doc("deel_wiki_conversation_content__resolution") }}
+
+      - name: status
+        description: |
+          {{ doc("deel_wiki_conversation_content__status") }}
+
+      - name: answer_type
+        description: |
+          {{ doc("deel_wiki_conversation_content__answer_type") }}
+
+      - name: feedback_score
+        description: |
+          {{ doc("deel_wiki_conversation_content__feedback_score") }}
+
+      - name: feedback_last_response_time
+        description: |
+          {{ doc("deel_wiki_conversation_content__feedback_last_response_time") }}
+
+      - name: feedback_total_response_time
+        description: |
+          {{ doc("deel_wiki_conversation_content__feedback_total_response_time") }}
+
+      - name: feedback_close_time
+        description: |
+          {{ doc("deel_wiki_conversation_content__feedback_close_time") }}
+
+      - name: is_reviewed
+        description: |
+          {{ doc("deel_wiki_conversation_content__reviewed") }}
+
+      - name: feedback_opened_at
+        description: |
+          {{ doc("deel_wiki_conversation_content__feedback_opened_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_wiki_conversation_content__created_at") }}

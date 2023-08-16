@@ -1,0 +1,8 @@
+version: 2
+
+sources:
+  - name: wiki_deel
+    database: RAW
+    tables:
+      - name: conversations
+      - name: conversation_content

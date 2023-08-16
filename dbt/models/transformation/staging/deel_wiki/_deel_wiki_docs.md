@@ -1,0 +1,98 @@
+# stg_deel_wiki__conversation_content
+
+{% docs deel_wiki_conversation_content__conversation_content_id %}
+PK of the table
+{% enddocs %}
+
+{% docs deel_wiki_conversation_content__conversation_id %}
+Id of the conversations, link to the conversations table
+{% enddocs %}
+
+{% docs deel_wiki_conversation_content__feedback %}
+Feedback text
+{% enddocs %}
+
+{% docs deel_wiki_conversation_content__question %}
+Question text
+{% enddocs %}
+
+{% docs deel_wiki_conversation_content__answer %}
+Answer text
+{% enddocs %}
+
+{% docs deel_wiki_conversation_content__feedback_type %}
+Type of feedback
+{% enddocs %}
+
+{% docs deel_wiki_conversation_content__resolution %}
+Current resolution of the state
+{% enddocs %}
+
+{% docs deel_wiki_conversation_content__status %}
+Status of the conversation
+{% enddocs %}
+
+{% docs deel_wiki_conversation_content__answer_type %}
+Type of answer given
+{% enddocs %}
+
+{% docs deel_wiki_conversation_content__feedback_score %}
+Score given for provided answer
+{% enddocs %}
+
+{% docs deel_wiki_conversation_content__feedback_last_response_time %}
+Time since last feedback response
+{% enddocs %}
+
+{% docs deel_wiki_conversation_content__feedback_total_response_time%}
+Total time for feedback response
+{% enddocs %}
+
+{% docs deel_wiki_conversation_content__feedback_close_time %}
+Time to close the feedback
+{% enddocs %}
+
+{% docs deel_wiki_conversation_content__reviewed %}
+Whether the feedback is reviewed
+{% enddocs %}
+
+{% docs deel_wiki_conversation_content__feedback_opened_at %}
+Timestamp when feedback is opened
+{% enddocs %}
+
+{% docs deel_wiki_conversation_content__created_at %}
+Timestamp when the conversation is created
+{% enddocs %}
+
+
+# stg_deel_wiki__conversations
+
+{% docs deel_wiki_conversations__conversation_id %}
+PK of the table
+{% enddocs %}
+
+{% docs deel_wiki_conversations__organization_id %}
+Id of the organization
+{% enddocs %}
+
+{% docs deel_wiki_conversations__user_type %}
+Specifies the type of user (eg. deel internal user)
+{% enddocs %}
+
+{% docs deel_wiki_conversations__title %}
+Title of the conversation
+{% enddocs %}
+
+{% docs deel_wiki_conversations__user_ref %}
+Reference to the user id
+{% enddocs %}
+
+{% docs deel_wiki_conversations__user_email %}
+Email of the user
+{% enddocs %} 
+
+{% docs deel_wiki_conversations__created_at %}
+Timestamp when the conversation was created
+{% enddocs %}
+
+
