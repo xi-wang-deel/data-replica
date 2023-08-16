@@ -49,6 +49,7 @@ final as (
         cc.contracts_no_payment,
         cc.contracts_realized,
         cc.contracts_retained,
+        cc.current_months,
         cc.mrr_expected,
         cc.mrr_new,
         cc.mrr_upsell,
