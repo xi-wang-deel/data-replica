@@ -89,7 +89,9 @@ view: mobility_tickets_over_time_by_type {
   }
 
 set: drills {
-  fields: [id, type, process, status, project_key, reporter_name, ticket_url, created_date, closed_date ]
+  fields: [id, type, process, status, project_key, reporter_name, ticket_url, created_date, closed_date , fact_jira_issues.id, fact_jira_issues.assignee, fact_jira_issues.issue_summary, fact_jira_issues.issue_type,
+      fact_jira_issues.issue_description, fact_jira_issues.all_countries, fact_jira_issues.gm_country , fact_jira_issues.gm_contract_id ,
+      fact_jira_issues.gm_request_type , fact_jira_issues.gm_request_subtype , fact_jira_issues.gm_visa_type_array , fact_jira_issues.created_day_date ]
 }
 
 }

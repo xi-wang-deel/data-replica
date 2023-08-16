@@ -1142,6 +1142,22 @@ dimension_group: sla_start_timer{
     description: "Country for visa being serviced by GM"
   }
 
+  dimension: gm_request_type {
+    type: string
+    label: "GM Request Type"
+    group_label: "Global Mobility"
+    sql: ${TABLE}."GM_REQUEST_TYPE" ;;
+    description: "Main-category for Mobility Tickets"
+  }
+
+  dimension: gm_request_subtype {
+    type: string
+    label: "GM Request Sub-Type"
+    group_label: "Global Mobility"
+    sql: ${TABLE}."GM_REQUEST_SUBTYPE" ;;
+    description: "Sub-category for Mobility Tickets"
+  }
+
   dimension: gm_visa_type_array {
     type: string
     label: "Visa Type"
