@@ -41,26 +41,69 @@ explore: dim_deel_employment_employments {
     sql_on:${dim_deel_employment_entities.payroll_legal_entity_id} = ${fact_deel_employment_payroll_cycles.payroll_legal_entity_id} ;;
   }
 
-  join: fact_contracts {
-    view_label: "Contracts"
+  join: contract {
+    from: fact_contracts
+    view_label: "Fact Contracts"
     type: left_outer
     relationship: one_to_one
-    sql_on: ${dim_deel_employment_employments.contract_oid} = ${fact_contracts.contract_oid} ;;
+    sql_on: ${dim_deel_employment_employments.contract_oid} = ${contract.contract_oid} ;;
+  }
+
+  join: fact_eor_contracts_base {
+    view_label: "Fact EOR Contracts"
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${contract.contract_id} = ${fact_eor_contracts_base.contract_id} ;;
+  }
+
+  join: eor {
+    from: dim_eors
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_eor_contracts_base.eor_id} = ${eor.eor_id} ;;
+  }
+
+  join: eor_sow {
+    from: fact_eor_sow
+    type: left_outer
+    sql_on: ${fact_eor_contracts_base.eor_contract_id} = ${eor_sow.eor_contract_id} ;;
+    relationship: one_to_many
+  }
+
+  join: eor_time_offs {
+    from: fact_eor_time_offs
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${fact_eor_contracts_base.eor_contract_id} = ${eor_time_offs.eor_contract_id} or ${contract.contract_id} = ${eor_time_offs.contract_id};;
   }
 
   join: dim_legal_entity {
     view_label: "Entity"
     type: left_outer
     relationship: many_to_one
-    sql_on: ${fact_contracts.client_legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
+    sql_on: ${contract.client_legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
   }
 
   join: dim_integration_steps_logs {
     view_label: "Integration Steps Logs"
     type: left_outer
     relationship: one_to_one
-    sql_on: ${fact_contracts.contract_oid} = ${dim_integration_steps_logs.contract_oid} ;;
+    sql_on: ${contract.contract_oid} = ${dim_integration_steps_logs.contract_oid} ;;
   }
 }
 
 explore: dim_internal_employees {}
+
+# VALUE FORMATS
+
+named_value_format: duration_minutes {
+  value_format: "0.0 \" min\""
+}
+
+named_value_format: duration_hours {
+  value_format: "0.0 \" h\""
+}
+
+named_value_format: duration_days {
+  value_format: "0.0 \" d\""
+}
