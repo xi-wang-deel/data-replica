@@ -43,14 +43,14 @@ explore: dim_deel_employment_employments {
 
   join: contract {
     from: fact_contracts
-    view_label: "Contracts"
+    view_label: "Fact Contracts"
     type: left_outer
     relationship: one_to_one
     sql_on: ${dim_deel_employment_employments.contract_oid} = ${contract.contract_oid} ;;
   }
 
   join: fact_eor_contracts_base {
-    view_label: "EOR Contracts"
+    view_label: "Fact EOR Contracts"
     type: left_outer
     relationship: one_to_one
     sql_on: ${contract.contract_id} = ${fact_eor_contracts_base.contract_id} ;;
