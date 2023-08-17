@@ -44,7 +44,7 @@ unioned as (
 deduped as (
     select *
     from unioned
-    qualify row_number() over (partition by utm_source, utm_medium, campaign_join_key
+    qualify row_number() over (partition by utm_source, utm_medium, lower(campaign_join_key)
                                order by priority asc, last_seen_at desc) = 1
 ),
 
@@ -70,7 +70,7 @@ final as (
         split_part(geo_info, '-', 3) as country_code,
         split_part(campaign_details, '-', 1) as audience,
         split_part(campaign_details, '-', 2) as targeting,
-        split_part(campaign_details, '-', 1) as other_details
+        split_part(campaign_details, '-', 3) as other_details
     from with_extracted_fields
 )
 
