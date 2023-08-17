@@ -4,6 +4,7 @@ connection: "snowflake_analytics"
 include: "../views/dbt/*.view.lkml"
 include: "../views/dbt_postgres_rds/*.view.lkml"
 # Specific includes, order alphabetically
+include: "../views/dbt_contracts/*.view.lkml"
 include: "../views/dbt_eor/*.view.lkml"
 include: "../views/dbt_fintech/*.view.lkml"
 include: "../views/dbt_finance/*.view.lkml"
@@ -949,6 +950,17 @@ explore: nda_activity {
     type:  left_outer
     relationship: many_to_one
     sql_on: ${nda_activity.contract_id} = ${fact_contracts.contract_id} ;;
+  }
+}
+
+# New unified contracts activity model for all contract types with the updated logic
+
+explore: all_contracts_activity {
+  join: fact_contracts {
+    view_label: "Contracts"
+    type:  left_outer
+    relationship: many_to_one
+    sql_on: ${all_contracts_activity.contract_id} = ${fact_contracts.contract_id} ;;
   }
 }
 
