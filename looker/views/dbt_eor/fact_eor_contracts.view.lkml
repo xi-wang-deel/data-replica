@@ -242,10 +242,17 @@ view: fact_eor_contracts {
       date,
     ]
     sql: case
-          when ${eor_contract_benefits.ended_raw} is not null then ${eor_contract_benefits.ended_raw}
-          when ${eor_termination_flows.status} = 'CANCELLED' then null
-          when ${end_raw} < current_date() then coalesce(${eor_termination_flows.end_date_raw}, ${end_raw})
-          else coalesce(${eor_termination_flows.end_date_raw}, ${contract.completed_at_time})
+          when ${contract.completion_date_raw} < current_date() then nullif(least(
+            ifnull(${eor_contract_benefits.ended_raw}, '12/31/9000'),
+            ifnull(${eor_termination_flows.end_date_raw}, '12/31/9000'),
+            ifnull(${contract.completed_at_raw}, '12/31/9000'),
+            ifnull(${contract.completion_date_raw}, '12/31/9000')
+          ), '12/31/9000')
+          else nullif(least(
+            ifnull(${eor_contract_benefits.ended_raw}, '12/31/9000'),
+            ifnull(${eor_termination_flows.end_date_raw}, '12/31/9000'),
+            ifnull(${contract.completed_at_raw}, '12/31/9000')
+          ), '12/31/9000')
         end
         ;;
   }
