@@ -42,6 +42,9 @@ select
     prospects.lead_source_type,
     prospects.lead_source_details,
     prospects.prospect_country_name,
+    prospects.prospect_company,
+    prospects.prospect_company_website,
+    prospects.prospect_company_industry,
     prospects.prospect_company_size,
     prospects.touchpoint_source,
 

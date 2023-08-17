@@ -141,7 +141,26 @@ view: attribution {
     sql: ${TABLE}."PROSPECT_COUNTRY_NAME" ;;
   }
 
+  dimension: prospect_company_name {
+    group_label: "Prospect Company Details"
+    type: string
+    sql: ${TABLE}."PROSPECT_COMPANY" ;;
+  }
+
+  dimension: prospect_company_website {
+    group_label: "Prospect Company Details"
+    type: string
+    sql: ${TABLE}."PROSPECT_COMPANY_WEBSITE" ;;
+  }
+
+  dimension: prospect_company_industry {
+    group_label: "Prospect Company Details"
+    type: string
+    sql: ${TABLE}."PROSPECT_COMPANY_INDUSTRY" ;;
+  }
+
   dimension: prospect_company_size {
+    group_label: "Prospect Company Details"
     type: string
     sql: ${TABLE}."PROSPECT_COMPANY_SIZE" ;;
   }

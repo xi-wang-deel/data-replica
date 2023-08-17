@@ -20,6 +20,9 @@ prospects as (
         lead_source_type,
         lead_source_details,
         prospect_country_name,
+        prospect_company,
+        prospect_company_website,
+        prospect_company_industry,
         prospect_company_size,
         prospect_created_at,
         marketing_qualified_at,
@@ -44,6 +47,9 @@ touchpoints_prospects as (
         coalesce(prospects_contacts.lead_source_type, prospects_leads.lead_source_type) as lead_source_type,
         coalesce(prospects_contacts.lead_source_details, prospects_leads.lead_source_details) as lead_source_details,
         coalesce(prospects_contacts.prospect_country_name, prospects_leads.prospect_country_name) as prospect_country_name,
+        coalesce(prospects_contacts.prospect_company, prospects_leads.prospect_company) as prospect_company,
+        coalesce(prospects_contacts.prospect_company_website, prospects_leads.prospect_company_website) as prospect_company_website,
+        coalesce(prospects_contacts.prospect_company_industry, prospects_leads.prospect_company_industry) as prospect_company_industry,
         coalesce(prospects_contacts.prospect_company_size, prospects_leads.prospect_company_size) as prospect_company_size,
         coalesce(prospects_contacts.marketing_qualified, prospects_leads.marketing_qualified) as marketing_qualified,
         coalesce(prospects_contacts.demo_booked, prospects_leads.demo_booked) as demo_booked,
@@ -141,6 +147,9 @@ final as (
 
         -- Other touchpoint info
         prospect_country_name,
+        prospect_company,
+        prospect_company_website,
+        prospect_company_industry,
         prospect_company_size,
         days_since_last_touch,
 
