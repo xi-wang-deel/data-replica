@@ -2,11 +2,6 @@ view: fact_hourly_report {
   sql_table_name: "DBT_POSTGRES_RDS"."FACT_HOURLY_REPORT"
     ;;
 
-  dimension: accounting_integrations_data {
-    type: string
-    sql: ${TABLE}."ACCOUNTING_INTEGRATIONS_DATA" ;;
-  }
-
   dimension: amount {
     type: number
     sql: ${TABLE}."AMOUNT" ;;

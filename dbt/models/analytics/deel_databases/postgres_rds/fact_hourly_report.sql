@@ -51,7 +51,6 @@ select
     deleted_at,
 
     -- Semi-structured data
-    accounting_integrations_data,
 
     -- Custom dimensions
     total_usd,
