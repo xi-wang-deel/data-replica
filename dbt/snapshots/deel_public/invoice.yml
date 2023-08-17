@@ -1,0 +1,20 @@
+version: 2
+
+snapshots:
+  - name: deel_public__invoice_snapshot
+    description: |
+      Data Owner: Elijah Evans, Platform Team
+      
+      Slack Channel ID: C05B5SLE8CX
+
+      DEV Owner: Kai
+
+      This snapshot is for tracking historical logs for certain fields from our deel_public.invoice data source in PostgreSQL.
+
+    columns:
+      - name: invoice_id
+        description: ''
+        tests:
+          - unique:
+              where: "dbt_valid_to is null"
+          - not_null
