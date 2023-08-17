@@ -979,14 +979,14 @@ final as ( -- final to combine all CTEs
                 then 'Legal Corp Service Desk'
         end as ops_service_help_desk_subgroup,
         case
-            when ilsp.issue_type = 'Legal - EA/Redline' and ilsp.reporter_name = 'Deel Platform Bot' then 'on_platform'
+            when ilsp.issue_type = 'Legal - EA/Redline' and ilsp.reporter_name = 'Jira Admin' then 'on_platform'
             when ilsp.issue_type = 'Legal - EA/Redline' and (aifhf.manual_redlines_ea_change_required = 'Yes' or aifhf.manual_redlines_ea_change_required is null) then 'off_platform'
             when aifhf.ea_redlines = 'Yes' then 'off_platform'
         end as redlining_type,
         case
-            when ilsp.issue_type = 'Legal - EA/Redline' and ilsp.reporter_name != 'Deel Platform Bot' and aifhf.manual_redlines_ea_change_required = 'Yes' and aifhf.team_owning_the_request = 'HR Experience' then 'Level 3 - Escalated to HRX'
-            when ilsp.issue_type = 'Legal - EA/Redline' and ilsp.reporter_name != 'Deel Platform Bot' and aifhf.manual_redlines_ea_change_required = 'Yes' then 'Level 2 - EA change required'
-            when ilsp.issue_type = 'Legal - EA/Redline' and ilsp.reporter_name != 'Deel Platform Bot' then 'Level 1 - Manual redline request'
+            when ilsp.issue_type = 'Legal - EA/Redline' and ilsp.reporter_name != 'Jira Admin' and aifhf.manual_redlines_ea_change_required = 'Yes' and aifhf.team_owning_the_request = 'HR Experience' then 'Level 3 - Escalated to HRX'
+            when ilsp.issue_type = 'Legal - EA/Redline' and ilsp.reporter_name != 'Jira Admin' and aifhf.manual_redlines_ea_change_required = 'Yes' then 'Level 2 - EA change required'
+            when ilsp.issue_type = 'Legal - EA/Redline' and ilsp.reporter_name != 'Jira Admin' then 'Level 1 - Manual redline request'
         end as off_platform_redlining_level,
         case
             --when oid.organization_id is not null then oid.organization_id
