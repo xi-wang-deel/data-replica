@@ -218,6 +218,10 @@ snapshots:
         description: |
           {{ doc("vitally_accounts_history__count_total_contracts_active") }}
 
+      - name: count_total_six_month_created_contracts_active
+        description: |
+          {{ doc("vitally_accounts_history__count_total_six_month_created_contracts_active") }}
+
       - name: count_eor_contracts_active
         description: |
           {{ doc("vitally_accounts_history__count_eor_contracts_active") }}
