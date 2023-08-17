@@ -208,3 +208,25 @@ explore: fact_fx_exposure {
       sql_on:  ${fact_treasury_account_balance_diffs.financial_account_id} = ${treasury_account.financial_account_id} ;;
     }
   }
+
+#
+
+#######################
+#--- VALUE FORMATS ---#
+#######################
+
+named_value_format: currency_value_format {
+  value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+}
+
+named_value_format: negative_currency_value_format {
+  value_format: "[<=1000000]$0.00,,\"M\";[<=1000]$0,\"K\";$0"
+}
+
+named_value_format: million_thousand_value_format {
+  value_format: "[>=1000000]0.00,,\"M\";[>=1000]0,\"K\";0"
+}
+
+named_value_format: negative_million_thousand_value_format {
+  value_format: "[<=1000000]0.00,,\"M\";[<=1000]0,\"K\";0"
+}

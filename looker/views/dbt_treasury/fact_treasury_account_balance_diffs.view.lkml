@@ -149,6 +149,18 @@ view: fact_treasury_account_balance_diffs {
     sql: ${TABLE}."NET_AMOUNT" ;;
   }
 
+  dimension: is_end_of_month {
+    type: yesno
+    description: "Bool if the balance_at is the last day of month"
+    sql: LAST_DAY(${balance_at_raw}) = ${balance_at_raw};;
+  }
+
+  dimension: is_balance_current_month {
+    type: yesno
+    description: "Bool if the balance_at is in current month"
+    sql: date_trunc(month, ${balance_at_raw}) = date_trunc(month, current_date());;
+  }
+
   measure: count {
     type: count
     drill_fields: []
@@ -158,4 +170,17 @@ view: fact_treasury_account_balance_diffs {
     type: sum
     sql:${total_is_not_reconciled} ;;
   }
+
+  measure: sum_opening_balance_local_currency {
+    type: sum
+    value_format_name: decimal_0
+    sql: ${opening_balance_local_currency} ;;
+  }
+
+  measure: sum_closing_balance_local_currency {
+    type: sum
+    value_format_name: decimal_0
+    sql: ${closing_balance_local_currency} ;;
+  }
+
 }
