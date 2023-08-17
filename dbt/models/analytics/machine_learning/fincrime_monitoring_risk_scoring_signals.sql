@@ -1,5 +1,8 @@
+-- fincrime_monitoring_risk_scoring_signals.sql
+
 {{ config(
     materialized = 'incremental',
+    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = "machine_learning",
     tags = ['daily'],
     unique_key = 'rule_id',
