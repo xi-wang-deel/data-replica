@@ -167,6 +167,7 @@ exposures:
       - ref('fact_integration_survey_answers_syncari')
       - ref('revops_monthly_product_metrics_syncari')
       - ref('dim_organization_syncari')
+      - ref('sales_product_signals_syncari')
     owner:
       name: Marketing & Revenue Analytics
       email: N/A

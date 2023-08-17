@@ -5,10 +5,9 @@
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'sales',
     on_schema_change = 'append_new_columns',
-    full_refresh = false
+    full_refresh = false,
+    tags = ['quarterly']
 ) }}
-
--- Todo: No tag is specified as this will be manually updated for now. We will need to set up a quarterly schedule.
 
 -- ----------------------
 -- Pull in sources

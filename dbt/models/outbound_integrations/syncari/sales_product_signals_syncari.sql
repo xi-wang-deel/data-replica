@@ -3,10 +3,9 @@
 {{ config(
     materialized = 'table',
     database = env_var('SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB'),
-    schema = 'syncari'
+    schema = 'syncari',
+    tags = ['quarterly']
 ) }}
-
--- Todo: No tag is specified as this will be manually updated for now. We will need to set up a quarterly schedule.
 
 with signals as ( -- pull in all signals
     select *
