@@ -7,22 +7,29 @@ view: tickets_field_history {
   dimension: field_name {
     type: string
     sql: ${TABLE}.field_name ;;
+    description: "Shows the name for the updated field"
   }
 
-  dimension: root_cause {
+  dimension: value {
     type: string
-    sql: ${TABLE}.root_cause ;;
+    sql: ${TABLE}.value ;;
+    description: "Value selected for the updated field"
   }
 
-  dimension: root_cause_team {
-    type: string
-    sql: ${TABLE}.root_cause_team ;;
-  }
+ #dimension: root_cause {
+ #  type: string
+ #  sql: ${TABLE}.root_cause ;;
+ #}
 
-  dimension: country {
-    type: string
-    sql: ${TABLE}.custom_country ;;
-  }
+ #dimension: root_cause_team {
+ #  type: string
+ #  sql: ${TABLE}.root_cause_team ;;
+ #}
+
+ #dimension: country {
+ #  type: string
+ #  sql: ${TABLE}.custom_country ;;
+ #}
 
   dimension: ticket_id {
     type: number
@@ -40,6 +47,7 @@ view: tickets_field_history {
       url: "https://letsdeel.zendesk.com/agent/tickets/{{ value }}"
       icon_url: "https://d1eipm3vz40hy0.cloudfront.net/images/logos/zendesk-favicon.ico"
     }
+    description: "Hyperlink to view ticket in Zendesk"
   }
 
   dimension_group: updated {
@@ -59,12 +67,14 @@ view: tickets_field_history {
       year
     ]
     sql: ${TABLE}.updated ;;
+    description: "Timestamp for the moment the update happened"
   }
 
  dimension: updated_30m_interval {
   type: date_time
    sql: ${TABLE}.updated_half_interval ;;
   html: {{ rendered_value | date: "%R" }};;
+  description: "Categorize Timestamp in intervals of 30 minutes for the moment the update happened"
  }
 
   dimension_group: cx_volume_updated {
@@ -86,59 +96,59 @@ view: tickets_field_history {
     sql: case when ${cx_ticket_status} = 'new' then ${TABLE}.created_at
               when ${cx_ticket_status} = 'reopened' then ${TABLE}.updated
          end;;
+    description: "Custom Logic to consider a ticket interaction in CX volumne as handled only when is new or reopened. Other statuses combinations are not taken into account - Owner: Yoav Le Ran"
   }
 
-  dimension: user_id {
-    type: number
-     hidden: yes
-    sql: ${TABLE}.user_id ;;
-  }
+ dimension: user_id {
+   type: number
+    hidden: yes
+   sql: ${TABLE}.user_id ;;
+ }
 
-  dimension: user_name {
-    type: string
-    # hidden: yes
-    sql: ${TABLE}.user_name ;;
-  }
+ dimension: user_name {
+   type: string
+   # hidden: yes
+   sql: ${TABLE}.user_name ;;
+  description: "User who did the update in the field"
+ }
 
-  dimension: user_role {
-    type: string
-    # hidden: yes
-    sql: ${TABLE}.user_role ;;
-  }
+# dimension: user_role {
+#   type: string
+#   # hidden: yes
+#   sql: ${TABLE}.user_role ;;
+# }
 
-  dimension: user_is_agent {
-    type: yesno
-    # hidden: yes
-    sql: ${TABLE}.user_role = 'agent' ;;
-  }
-
-  dimension: value {
-    type: string
-    sql: ${TABLE}.value ;;
-  }
+ dimension: user_is_agent {
+   type: yesno
+   # hidden: yes
+   sql: ${TABLE}.user_role = 'agent' ;;
+  description: "True if User who did the update in the field is a Deel Agent"
+ }
 
   dimension: cx_ticket_status {
     type: string
     sql: ${TABLE}.new_status ;;
+    description: "Custom Logic to consider a ticket interaction in CX volumne only when is new or reopened. Other statuses combinations are not taken into account - Owner: Yoav Le Ran"
   }
 
-  dimension_group: following_status_update{
-    type: time
-    datatype: timestamp
-    timeframes: [
-      raw,
-      time,
-      hour_of_day,
-      day_of_week,
-      day_of_month,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: ${TABLE}.following_status_update ;;
-  }
+ dimension_group: following_status_update{
+  hidden: yes
+   type: time
+   datatype: timestamp
+   timeframes: [
+     raw,
+     time,
+     hour_of_day,
+     day_of_week,
+     day_of_month,
+     date,
+     week,
+     month,
+     quarter,
+     year
+   ]
+   sql: ${TABLE}.following_status_update ;;
+ }
 
 
   dimension: time_handling_in_seconds_minutes {
@@ -146,83 +156,99 @@ view: tickets_field_history {
     hidden: yes
     value_format: "[hh]:mm:ss"
     sql: ${TABLE}.time_handling / 86400.0 ;;
+    description: "Time between statuses"
   }
 
-  dimension: time_handling_in_minutes{
-    type: number
-    value_format: "0.00"
-    sql: 1.00 * TIMESTAMPDIFF(minute, ${updated_raw}, ${following_status_update_raw}) ;;
-  }
+ dimension: time_handling_in_minutes{
+   type: number
+   value_format: "0.00"
+   sql: 1.00 * TIMESTAMPDIFF(minute, ${updated_raw}, ${following_status_update_raw}) ;;
+  description: "Minutes between statuses"
+ }
 
   dimension: support_team {
     type: string
     sql: ${TABLE}.SUPPORT_TEAM_LEAD ;;
-    description: "Agents CX Support Team"
+    description: "Agents CX Support Team. Assigned manually in Zendesk. Owner: Yoav Le Ran"
   }
 
   dimension: was_reopened {
     type: yesno
     sql: ${TABLE}.was_reopened ;;
+    description: "True if ticket is reopened by a customer reply, by an agent after the ticket was already marked as solved, by the jira automation or by the 'long_on_hold'/'short_on_hold' automation macro"
   }
 
   dimension: reopened_by {
     type: string
     sql: ${TABLE}.reopened_by ;;
+    description: "Indicates who reopened the ticket: end_user/customer, agent, jira automation or onhold automation. Is reopened by a customer reply, by an agent after the ticket was already marked as solved, by the jira automation or by the 'long_on_hold'/'short_on_hold' automation macro"
+
   }
 
   dimension: group_assigned {
     type: string
     sql: ${TABLE}.group_assigned ;;
+    description: "Group assigned to the ticket at the moment the update took place"
   }
 
   dimension: group_assigned_category {
     type: string
     sql: ${TABLE}.group_assigned_category ;;
+    description: "Group Category for the Group assigned to the ticket at the moment the update took place"
   }
 
   dimension: assigned_agent_id {
     type: string
+    hidden: yes
     sql: ${TABLE}.assigned_agent_id ;;
   }
 
   dimension: assigned_agent {
     type: string
     sql: ${TABLE}.assigned_agent ;;
+    description: "Assigned agent to the ticket at the moment the update took place"
   }
 
   dimension: assigned_agent_role {
     type: string
     sql: ${TABLE}.assigned_agent_role ;;
+    description: "Role of the Assigned agent to the ticket at the moment the update took place"
   }
 
   dimension: assigned_agent_team_lead {
     type: string
     sql: ${TABLE}.assigned_agent_team_lead ;;
+    description: "Team of the Assigned agent to the ticket at the moment the update took place"
   }
 
   dimension: assigned_agent_pod {
     type: string
     sql: ${TABLE}.assigned_agent_pod ;;
+    description: "POD of the Assigned agent to the ticket at the moment the update took place"
   }
 
   dimension: assigned_agent_age {
     type: string
     sql: ${TABLE}.assigned_agent_age ;;
+    description: "Age of the Assigned agent to the ticket at the moment the update took place"
   }
 
   dimension_group: assigned_agent_cohort {
     type: time
     sql: ${TABLE}.assigned_agent_cohort ;;
+    description: "Cohort of the Assigned agent to the ticket at the moment the update took place"
   }
 
   dimension_group: agent_cohort_starting_flag {
     type: time
     sql: ${TABLE}.agent_cohort_starting_flag ;;
+    description: "Role of the Assigned agent  to the ticket at the moment the update took place"
   }
 
   dimension: assigned_agent_cohort_flag {
     type: yesno
     sql: ${TABLE}.assigned_agent_cohort_flag ;;
+    description: "Time when agents' cohort training period ends"
   }
 
   dimension_group: agent_cohort_week_number {
@@ -239,6 +265,7 @@ view: tickets_field_history {
               when ${TABLE}.agent_cohort_starting_flag < ${tickets.created_raw}  then true
               else false
           end;;
+    description: "Custom Filter to capture tickets handled by agent once the cohort training period ends. True if Cohort starting date for the agent is greather than the ticket created date"
   }
   dimension: assigned_agent_cohort_flag_solved {
     type: yesno
@@ -253,16 +280,18 @@ view: tickets_field_history {
               when ${TABLE}.agent_cohort_starting_flag < ${tickets_history_fact.closed_raw}  then true
               else false
           end;;
-  }
-  dimension: assigned_agent_timezone {
-    type: string
-    sql: ${TABLE}.assigned_agent_timezone ;;
+    description: "Custom Filter to capture tickets handled by agent once the cohort training period ends. True if Cohort starting date for the agent requesting internal help is greather than the ticket closed date"
   }
 
-  dimension: is_agent_support_l1_group {
-    type: yesno
-    sql: ${TABLE}.is_agent_support_l1_group = 'Yes' ;;
-  }
+# dimension: assigned_agent_timezone {
+#   type: string
+#   sql: ${TABLE}.assigned_agent_timezone ;;
+# }
+
+# dimension: is_agent_support_l1_group {
+#   type: yesno
+#   sql: ${TABLE}.is_agent_support_l1_group = 'Yes' ;;
+# }
 
   dimension: cx_volume_status {
     type: string
@@ -273,6 +302,8 @@ view: tickets_field_history {
               when ${TABLE}.new_status = 'reopened' and ${TABLE}.reopened_by = 'jira' then 'Reopened - jira'
               when ${TABLE}.new_status = 'reopened' and ${TABLE}.reopened_by = 'long_on_hold' then 'Reopened - long_on_hold'
           end;;
+    description: "Custom Logic to consider a ticket interaction in CX volumne only when is new or reopened. Other statuses combinations are not taken into account - Owner: Yoav Le Ran"
+
   }
 
   dimension: time_to_response_in_seconds_minutes {
@@ -280,15 +311,18 @@ view: tickets_field_history {
     hidden: yes
     value_format: "[hh]:mm:ss"
     sql: ${TABLE}.time_to_response_seconds / 86400.0 ;;
+    description: "Time to respond"
   }
 
   dimension: time_to_response_in_minutes {
     type: number
     value_format: "[hh]:mm:ss"
     sql: ${TABLE}.time_to_response_seconds / 60 ;;
+    description: "Time to respond in minutes"
   }
 
   dimension_group: response {
+    hidden: yes
     type: time
     datatype: timestamp
     timeframes: [
@@ -314,6 +348,7 @@ view: tickets_field_history {
           then (${TABLE}.waiting_time_seconds / 86400.0)
           else 0
           end;;
+    description: "Waiting Time: time between assignment and response/status change"
   }
 
   dimension: waiting_time_in_minutes {
@@ -323,9 +358,11 @@ view: tickets_field_history {
           then (${TABLE}.waiting_time_seconds / 60)
           else 0
           end;;
+    description: "Waiting Time: time between assignment and response/status change"
   }
 
   dimension_group: assignment_time {
+    hidden: yes
     type: time
     datatype: timestamp
     timeframes: [
@@ -366,28 +403,32 @@ view: tickets_field_history {
     value_format: "[hh]:mm:ss"
     sql:iff(${TABLE}.time_from_assignment_to_status_change_seconds <=0, 0 , ${TABLE}.time_from_assignment_to_status_change_seconds)
       ;;
+    description: "Time between assignment and status change"
   }
 
 
   dimension: assigned_agent_requested_internal_help {
     type: yesno
     sql: ${TABLE}.requested_internal_help ;;
+    description: "Agent who requested internal help"
   }
 
   dimension: internal_help_request_type {
     type: string
     sql: ${TABLE}.internal_help_request_type ;;
+    description: "Category for the internal help request"
   }
 
   dimension: internal_help_request_type_assistance {
     type: yesno
     sql: case when ${TABLE}.internal_help_request_type = 'assistance_request' then true end ;;
+    description: "True if the Category for the internal help request = 'assistance_request'"
   }
 
-  dimension: is_support_l1 {
-    type: yesno
-    sql: ${TABLE}.is_support_l1_group = 'Yes' ;;
-  }
+# dimension: is_support_l1 {
+#   type: yesno
+#   sql: ${TABLE}.is_support_l1_group = 'Yes' ;;
+# }
 
   dimension: is_cx_volume_rt_higher_2m {
     hidden: yes
@@ -405,61 +446,72 @@ view: tickets_field_history {
     group_label: "CX Breach"
     type: yesno
     sql: ${is_cx_volume_new_tickets} = 'Yes' and (${TABLE}.time_to_response_seconds/60>2)  ;;
+    description: "True if response time for CX Interaction is higher than 2 minutes"
   }
 
   dimension: is_cx_volume_new_tickets_rt_higher_8hs {
     group_label: "CX Breach"
     type: yesno
     sql: ${is_cx_volume_new_tickets} = 'Yes' and (${TABLE}.time_to_response_seconds/60>480)  ;;
+    description: "True if response time for CX Interaction is higher than 8 hours"
   }
 
   dimension: is_cx_volume_reopened_tickets_rt_higher_24hs {
     group_label: "CX Breach"
     type: yesno
     sql: ${is_cx_volume_reopened_tickets} = 'Yes' and (${TABLE}.time_to_response_seconds/60>1440)  ;;
+    description: "True if response time for a reopened CX Interaction is higher than 24 hours"
   }
 
   dimension: is_cx_volume {
     group_label: "CX Breach"
     type: yesno
     sql: ${cx_ticket_status} is not null  ;;
+    description: "True if ticket is considered as CX Interaction"
   }
 
   dimension: is_cx_volume_new_tickets {
     group_label: "CX Breach"
     type: yesno
     sql: ${cx_ticket_status} = 'new'  ;;
+    description: "True if ticket is considered 'new' as CX Interaction"
   }
 
   dimension: is_cx_volume_reopened_tickets {
     group_label: "CX Breach"
     type: yesno
     sql: ${cx_ticket_status} = 'reopened'  ;;
+    description: "True if ticket is considered 'reopened' as CX Interaction"
   }
 
   dimension: is_ticket_last_daily_status {
     type: yesno
     sql: ${TABLE}.is_last_daily_status = 'Yes'  ;;
+    description: "True if ticket status update is the last of the day"
   }
 
   dimension: days_since_ticket_created {
     type: number
     sql: ${TABLE}.days_since_created  ;;
+    description: "Days between ticket creation & today"
   }
 
   dimension: incremental_count_assignees {
     type: number
     sql: ${TABLE}.incremental_count_assignees  ;;
+    description: "Counts each assignee change in the ticket"
   }
 
   dimension: incremental_count_cx_assignees {
     type: number
     sql: ${TABLE}.incremental_count_cx_assignees  ;;
+    description: "Counts each CX assignee change in the ticket"
   }
 
   dimension: incremental_count_distinct_cx_assignees {
     type: number
     sql: ${TABLE}.incremental_count_distinct_cx_assignees  ;;
+    description: "Counts each different CX assignee change in the ticket"
   }
 
   dimension: sla_name {
@@ -499,25 +551,21 @@ view: tickets_field_history {
     type: count
     drill_fields: [volume_detail*]
     link: {label: "Status/Days Open Detail"  url: "{{ open_detail._link }}&sorts=tickets_field_history.days_since_ticket_created+desc"}
+    description: "Count total cases"
   }
 
   measure: average {
     type: average
     drill_fields: [volume_detail*]
+    description: "Count Average of total cases"
   }
 
-
- #measure: sum_count {
- #  type: sum
- #  sql:  sum(case when ${was_reopened} = true then 1 else 0 end) ;;
- #  drill_fields: [tickets.ticket_link, field_name, user_name, updated_raw]
- #}
-#
   measure: count_new_tickets {
     label: "New Tickets Count"
     type: count_distinct
     sql: case when ${field_name} = 'status' and ${value} = 'new' then ${ticket_id} end;;
     drill_fields: [volume_detail*]
+    description: "Count tickets updated to status 'new'"
   }
 
   measure: count_reopened_tickets {
@@ -525,6 +573,7 @@ view: tickets_field_history {
     type: count_distinct
     sql: case when ${was_reopened} = true then ${ticket_id} end;;
     drill_fields: [volume_detail*]
+    description: "Count tickets considered in CX custom interaction logic as status 'reopened' - Owner: Yoav Le Ran"
   }
 
   measure: count_distinct_tickets {
@@ -532,6 +581,7 @@ view: tickets_field_history {
     type: count_distinct
     sql: ${ticket_id} ;;
     drill_fields: [volume_detail*]
+    description: "Count distinct cases"
   }
 
   measure: percent_reopened_tickets {
@@ -546,26 +596,29 @@ view: tickets_field_history {
     Count Total: {{count_distinct_tickets._rendered_value}}<br>
     <br>
     {{count_new_tickets._rendered_value}} New Tickets;;
+    description: "Percentage of tickets considered in CX custom interaction logic as status 'reopened' - Owner: Yoav Le Ran"
   }
 
 
-  measure: count_distinct_agents {
-    label: "Count Distinct Agents"
-    type: count_distinct
-    sql: case when ${user_is_agent} = 'Yes' then ${user_id} end ;;
-    filters: {
-      field: user_is_agent
-      value: "yes"
-    }
-    drill_fields: [tickets.ticket_detail*]
-  }
+ measure: count_distinct_agents {
+   label: "Count Distinct Agents"
+   type: count_distinct
+   sql: case when ${user_is_agent} = 'Yes' then ${user_id} end ;;
+   filters: {
+     field: user_is_agent
+     value: "yes"
+   }
+   drill_fields: [tickets.ticket_detail*]
+   description: "Count distinct cases where user role is agent"
+ }
 
-  measure: count_distinct_assigned_agents {
-    label: "Count Distinct Assigned Agents"
-    type: count_distinct
-    sql: ${assigned_agent} ;;
-    drill_fields: [ticket_id ,assigned_agent]
-  }
+ measure: count_distinct_assigned_agents {
+   label: "Count Distinct Assigned Agents"
+   type: count_distinct
+   sql: ${assigned_agent} ;;
+   drill_fields: [ticket_id ,assigned_agent]
+   description: "Count distinct assigned agents"
+ }
 
   measure: count_requested_internal_help_tickets {
     label: "Count Internal Help Requested Tickets (any Type) "
@@ -576,6 +629,7 @@ view: tickets_field_history {
       value: "yes"
     }
     drill_fields: [volume_detail*]
+    description: "Count Internal Help Requested Tickets"
   }
 
   measure: count_requested_internal_help_assistance_tickets {
@@ -587,6 +641,7 @@ view: tickets_field_history {
       value: "yes"
     }
     drill_fields: [tickets.ticket_link, cx_ticket_status, assigned_agent, internal_help_request_type, updated_raw]
+    description: "Count Internal tickets where Help Requested was of type 'assistance_request'"
   }
 
   measure: agent_assistance_rate {
@@ -612,6 +667,7 @@ view: tickets_field_history {
     type: date
     sql: MAX(${updated_raw}) ;;
     convert_tz: no
+    description: "Ticket Maximum Updated Time"
   }
 
   measure: avg_handle_time {
@@ -621,7 +677,7 @@ view: tickets_field_history {
     sql: ${time_handling_in_minutes} ;;
     value_format_name: decimal_2
     drill_fields: [volume_detail*, avg_handle_time]
-    description: "Time between status changes"
+    description: "Average Time between status changes"
   }
 
   measure: median_handle_time {
@@ -631,7 +687,7 @@ view: tickets_field_history {
     sql: ${time_handling_in_minutes} ;;
     value_format_name: decimal_2
     drill_fields: [volume_detail*, avg_handle_time]
-    description: "Time between status changes"
+    description: "Median Time between status changes"
   }
 
   measure: avg_time_between_assignment_and_status_change_in_seconds_minutes {
@@ -642,7 +698,7 @@ view: tickets_field_history {
     sql: ${time_between_assignment_and_status_change_in_seconds_minutes} ;;
     value_format_name: decimal_2
     drill_fields: [volume_detail*, time_between_assignment_and_status_change_in_seconds_minutes]
-    description: "Time between assignement & status change"
+    description: "Average minutes between assignement & status change"
   }
 
   measure: median_time_between_assignment_and_status_change_in_seconds_minutes {
@@ -653,7 +709,7 @@ view: tickets_field_history {
     sql: ${time_between_assignment_and_status_change_in_seconds_minutes} ;;
     value_format_name: decimal_2
     drill_fields: [volume_detail*, time_between_assignment_and_status_change_in_seconds_minutes]
-    description: "Time between assignement & status change"
+    description: "Median minutes between assignement & status change"
   }
 
   measure: p95_time_between_assignment_and_status_change_in_seconds_minutes {
@@ -664,7 +720,7 @@ view: tickets_field_history {
     filters:[is_cx_volume: "Yes"]
     sql: ${time_between_assignment_and_status_change_in_seconds_minutes} ;;
     drill_fields: [volume_detail*, time_between_assignment_and_status_change_in_seconds_minutes]
-    description: "Time between assignement & status change"
+    description: "95 percentile Time between assignement & status change"
   }
 
   measure: count_distinct_dates {
@@ -672,6 +728,7 @@ view: tickets_field_history {
     type: count_distinct
     sql: ${updated_date} ;;
     drill_fields: [volume_detail*, updated_date ]
+    description: "Count distinct dates for the cases filtered"
   }
 
    measure: avg_response_time {
@@ -680,6 +737,7 @@ view: tickets_field_history {
     sql: ${time_to_response_in_minutes} ;;
     value_format_name: decimal_2
     drill_fields: [volume_detail*, avg_response_time]
+    description: "Average time to respond"
   }
 
   measure: median_response_time {
@@ -688,6 +746,7 @@ view: tickets_field_history {
     sql: ${time_to_response_in_minutes} ;;
     value_format_name: decimal_2
     drill_fields: [volume_detail*, median_response_time]
+    description: "Median time to respond"
   }
 
   measure: median_minutes_seconds_to_response_time {
@@ -696,6 +755,7 @@ view: tickets_field_history {
     sql:${time_to_response_in_seconds_minutes};;
     value_format: "[hh]:mm:ss"
     drill_fields: [cx_response_detail*]
+    description: "Median time to respond"
   }
 
   measure: avg_minutes_seconds_to_response_time {
@@ -704,6 +764,7 @@ view: tickets_field_history {
     sql: ${time_to_response_in_seconds_minutes} ;;
     value_format: "[hh]:mm:ss"
     drill_fields: [cx_response_detail*]
+    description: "Average time to respond"
   }
 
   measure: avg_waiting_time {
@@ -712,6 +773,7 @@ view: tickets_field_history {
     sql: ${waiting_time_in_minutes} ;;
     value_format_name: decimal_2
     drill_fields: [volume_detail*, avg_waiting_time]
+    description: "Average waiting time in minutes: time between assignment and response/status change"
   }
 
   measure: median_waiting_time {
@@ -720,6 +782,7 @@ view: tickets_field_history {
     sql: ${waiting_time_in_minutes} ;;
     value_format_name: decimal_2
     drill_fields: [volume_detail*, median_waiting_time]
+    description: "Median waiting time in minutes: time between assignment and response/status change"
   }
 
   measure: median_minutes_seconds_waiting_time {
@@ -728,6 +791,7 @@ view: tickets_field_history {
     sql: ${waiting_time_in_seconds_minutes} ;;
     value_format: "[hh]:mm:ss"
     drill_fields: [volume_detail*, median_waiting_time]
+    description: "Median waiting time: time between assignment and response/status change"
   }
 
   measure: avg_minutes_seconds_waiting_time {
@@ -736,6 +800,7 @@ view: tickets_field_history {
     sql: ${waiting_time_in_seconds_minutes} ;;
     value_format: "[hh]:mm:ss"
     drill_fields: [volume_detail*, median_waiting_time]
+    description: "Average waiting time: time between assignment and response/status change"
   }
 
 
@@ -746,6 +811,7 @@ view: tickets_field_history {
    filters:  [is_cx_volume_rt_higher_2m: "Yes"]
   sql:case when  ${is_cx_volume_rt_higher_2m} = 'Yes' then 1 end;;
   drill_fields: [cx_response_detail*]
+  description: "Count tickets where response time for CX Interaction is higher than 2 minutes"
  }
 
   measure: count_rt_breach_higher_8hs {
@@ -755,6 +821,7 @@ view: tickets_field_history {
     filters:  [is_cx_volume_rt_higher_8hs: "Yes"]
     sql:case when  ${is_cx_volume_rt_higher_8hs} = 'Yes' then 1 end;;
     drill_fields: [cx_response_detail*]
+    description: "Count tickets where response time for CX Interaction is higher than 8 hours"
   }
 
   measure: count_new_tickets_rt_breach_higher_2m {
@@ -764,6 +831,7 @@ view: tickets_field_history {
     filters:  [is_cx_volume_new_tickets_rt_higher_2m: "Yes"]
     sql:case when  ${is_cx_volume_new_tickets_rt_higher_2m} = 'Yes' then 1 end;;
     drill_fields: [cx_response_detail*]
+    description: "Count new tickets where response time for CX Interaction is higher than 2 minutes"
   }
 
   measure: count_new_tickets_rt_breach_higher_8hs {
@@ -773,6 +841,7 @@ view: tickets_field_history {
     filters:  [is_cx_volume_new_tickets_rt_higher_8hs: "Yes"]
     sql:case when  ${is_cx_volume_new_tickets_rt_higher_8hs} = 'Yes' then 1 end;;
     drill_fields: [cx_response_detail*]
+    description: "Count new tickets where response time for CX Interaction is higher than 8 hours"
   }
 
   measure: count_reopened_tickets_rt_breach_higher_24hs {
@@ -782,6 +851,7 @@ view: tickets_field_history {
     filters:  [is_cx_volume_reopened_tickets_rt_higher_24hs: "Yes"]
     sql:case when  ${is_cx_volume_reopened_tickets_rt_higher_24hs} = 'Yes' then 1 end;;
     drill_fields: [cx_response_detail*]
+    description: "Count reopened tickets where response time for CX Interaction is higher than 24 hours"
   }
 
   measure: count_cx_volume {
@@ -790,6 +860,7 @@ view: tickets_field_history {
     filters:  [is_cx_volume: "Yes"]
     sql:case when  ${is_cx_volume} = 'Yes' then 1 end;;
     drill_fields: [cx_response_detail*]
+    description: "Count tickets considered as an CX Interaction (new or reopened)"
   }
 
   measure: count_cx_new_volume {
@@ -798,6 +869,7 @@ view: tickets_field_history {
     filters:  [is_cx_volume_new_tickets: "Yes"]
     sql:case when  ${is_cx_volume_new_tickets} = 'Yes' then 1 end;;
     drill_fields: [cx_response_detail*]
+    description: "Count tickets considered as new in an CX Interaction"
   }
 
   measure: count_cx_reopened_volume {
@@ -806,6 +878,7 @@ view: tickets_field_history {
     filters:  [is_cx_volume_reopened_tickets: "Yes"]
     sql:case when  ${is_cx_volume_reopened_tickets} = 'Yes' then 1 end;;
     drill_fields: [cx_response_detail*]
+    description: "Count tickets considered as reopened in an CX Interaction"
   }
 
 
@@ -816,6 +889,7 @@ view: tickets_field_history {
     value_format: "0.00\%"
     sql: coalesce(${count_rt_breach_higher_2m}/nullif(${count_cx_volume},0),0) * 100;;
     drill_fields: [cx_response_detail*]
+    description: "Percentage of tickets where response time for CX Interaction is higher than 2 minutes"
   }
 
   measure: pct_breach_frt_higher_8hs {
@@ -825,6 +899,7 @@ view: tickets_field_history {
     value_format: "0.00\%"
     sql: coalesce(${count_rt_breach_higher_8hs}/nullif(${count_cx_volume},0),0) * 100;;
     drill_fields: [cx_response_detail*]
+    description: "Percentage of tickets where response time for CX Interaction is higher than 8 hours"
   }
 
   measure: pct_new_tickets_breach_higher_2m {
@@ -834,6 +909,7 @@ view: tickets_field_history {
     value_format: "0.00\%"
     sql: coalesce(${count_new_tickets_rt_breach_higher_2m}/nullif(${count_cx_volume},0),0) * 100;;
     drill_fields: [cx_response_detail*]
+    description: "Percentage of new tickets where response time for CX Interaction is higher than 2 minutes"
   }
 
   measure: pct_new_tickets_breach_frt_higher_8hs {
@@ -843,6 +919,7 @@ view: tickets_field_history {
     value_format: "0.00\%"
     sql: coalesce(${count_new_tickets_rt_breach_higher_8hs}/nullif(${count_cx_volume},0),0) * 100;;
     drill_fields: [cx_response_detail*]
+    description: "Percentage of new tickets where response time for CX Interaction is higher than 8 hours over total volume"
   }
 
   measure: pct_new_tickets_breach_frt_higher_8hs_over_new_volume {
@@ -852,6 +929,7 @@ view: tickets_field_history {
     value_format: "0.00\%"
     sql: coalesce(${count_new_tickets_rt_breach_higher_8hs}/nullif(${count_cx_new_volume},0),0) * 100;;
     drill_fields: [cx_response_detail*]
+    description: "Percentage of new tickets where response time for CX Interaction is higher than 8 hours over only 'new' volume"
   }
 
   measure: pct_reopened_tickets_breach_frt_higher_24hs_over_reopened_volume {
@@ -861,6 +939,7 @@ view: tickets_field_history {
     value_format: "0.00\%"
     sql: coalesce(${count_reopened_tickets_rt_breach_higher_24hs}/nullif(${count_cx_reopened_volume},0),0) * 100;;
     drill_fields: [cx_response_detail*]
+    description: "Percentage of reopened tickets where response time for CX Interaction is higher than 24 hours over only 'reopened' volume"
   }
 
   ########### SETS #################
@@ -947,6 +1026,7 @@ view: tickets_field_history {
             then 'true'
             else 'false'
           end;;
+    description: "Custom Filter to capture tickets that were updated in the following 7 days of the 'updated' date selected"
   }
 
   dimension: is_updated_last_14_days {
@@ -958,6 +1038,7 @@ view: tickets_field_history {
             and date_trunc('day', {% parameter date_selector %}) + interval '1 day'  then 'true'
             else 'false'
           end;;
+    description: "Custom Filter to capture tickets that were updated in the following 14 days of the 'updated' date selected"
   }
 
   dimension: is_updated_last_7_weeks {
@@ -969,6 +1050,7 @@ view: tickets_field_history {
             and date_trunc('week', {% parameter date_selector %}) + interval '1 week'  then 'true'
             else 'false'
           end;;
+    description: "Custom Filter to capture tickets that were updated in the last 7 weeks of the 'updated' date selected"
   }
 
   dimension: is_updated_last_7_days {
@@ -980,7 +1062,9 @@ view: tickets_field_history {
               and date_trunc('day', {% parameter date_selector %}) + interval '1 day'  then 'true'
               else 'false'
             end;;
+    description: "Custom Filter to capture tickets that were updated in the last 7 days of the 'updated' date selected"
       }
+
 
   dimension: is_cx_updated_last_7_days {
     type: yesno
@@ -991,6 +1075,7 @@ view: tickets_field_history {
               and date_trunc('day', {% parameter date_selector %}) + interval '1 day'  then 'true'
               else 'false'
             end;;
+    description: "Custom Filter to capture tickets that are considered CX volume in the last 7 days of the 'updated' date selected"
   }
 
   dimension: is_cx_updated_following_7_days {
@@ -1003,6 +1088,7 @@ view: tickets_field_history {
             then 'true'
             else 'false'
           end;;
+    description: "Custom Filter to capture tickets that are considered CX volume in the following 7 days of the 'updated' date selected"
   }
 
   dimension: is_cx_updated_last_14_days {
@@ -1014,6 +1100,7 @@ view: tickets_field_history {
             and date_trunc('day', {% parameter date_selector %}) + interval '1 day'  then 'true'
             else 'false'
           end;;
+    description: "Custom Filter to capture tickets that are considered CX volume in the last 14 days of the 'updated' date selected"
   }
 
   dimension: is_cx_updated_last_7_weeks {
@@ -1025,6 +1112,7 @@ view: tickets_field_history {
             and date_trunc('week', {% parameter date_selector %}) + interval '1 week'  then 'true'
             else 'false'
           end;;
+    description: "Custom Filter to capture tickets that are considered CX volume in the last 7 weeks of the 'updated' date selected"
   }
 
 

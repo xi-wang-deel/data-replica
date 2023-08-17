@@ -1362,7 +1362,7 @@ measure: count_cs_dev_tickets {
       value_format: "0.0%"
       sql: ${count_escalated}* 1.0 /NULLIF(${count},0) ;;
       drill_fields: [issue_detail*]
-      description: "% tickets ever were in Escalated Status"
+      description: "% tickets that were ever in Escalated Status"
     }
 
     measure: count_escalated_to_payments_team {
@@ -1420,28 +1420,75 @@ measure: count_cs_dev_tickets {
       drill_fields: [issue_detail*]
     }
 
+    measure: hours_to_resolution_p90 {
+      type: percentile
+      percentile: 90
+      label: "Hours to Solve p90"
+      group_label: "Time to Solve"
+      value_format: "[hh]:mm:ss"
+      sql: ${hs_to_resolution}/24;;
+      filters: [status_category: "Done"]
+      drill_fields: [issue_detail*]
+      description: "90 percentile hours from created to solved"
+    }
 
-  measure: avg_hs_to_epic_completion {
-    type: average
-    precision: 2
-    value_format: "0.00"
-    sql: ${epic_completion_time} ;;
+    measure: days_to_resolution_p90 {
+      type: percentile
+      percentile: 90
+      label: "Time to Solve p90"
+      group_label: "Time to Solve"
+      value_format: "[>=1]d\"days\" h\"h\" m\"m\" s\"s\";h\"h\" m\"m\" s\"s\"; 0s"
+      sql: ${hs_to_resolution}/24;;
+      filters: [status_category: "Done"]
+      drill_fields: [issue_detail*]
+      description: "90 percentile time from created to solved"
+    }
+
+  measure: days_to_resolution_p95 {
+    type: percentile
+    percentile: 95
+    label: "Hours to Solve p95"
+    group_label: "Time to Solve"
+    value_format: "[hh]:mm:ss"
+    sql: ${hs_to_resolution}/24;;
+    filters: [status_category: "Done"]
     drill_fields: [issue_detail*]
+    description: "95 percentile time from created to solved"
   }
 
-  measure: median_hs_to_epic_completion {
-    type: number
-    value_format: "0.00"
-    sql: median(${epic_completion_time}) ;;
-    drill_fields: [issue_detail*]
-  }
+    measure: days_to_resolution_p95 {
+      type: percentile
+      percentile: 95
+      label: "Time to Solve p95"
+      group_label: "Time to Solve"
+      value_format: "[>=1]d\"days\" h\"h\" m\"m\" s\"s\";h\"h\" m\"m\" s\"s\"; 0s"
+      sql: ${hs_to_resolution}/24;;
+      filters: [status_category: "Done"]
+      drill_fields: [issue_detail*]
+      description: "95 percentile time from created to solved"
+    }
 
-  measure: total_hs_to_epic_completion {
-    type: number
-    value_format: "0.00"
-    sql: sum(${epic_completion_time}) ;;
-    drill_fields: [issue_detail*]
-  }
+    measure: avg_hs_to_epic_completion {
+      type: average
+      precision: 2
+      value_format: "0.00"
+      sql: ${epic_completion_time} ;;
+      drill_fields: [issue_detail*]
+    }
+
+    measure: median_hs_to_epic_completion {
+      type: number
+      value_format: "0.00"
+      sql: median(${epic_completion_time}) ;;
+      drill_fields: [issue_detail*]
+    }
+
+    measure: total_hs_to_epic_completion {
+      type: number
+      value_format: "0.00"
+      sql: sum(${epic_completion_time}) ;;
+      drill_fields: [issue_detail*]
+    }
 
     measure: avg_number_of_assignees {
       type: average
