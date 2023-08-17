@@ -1,14 +1,15 @@
 import datetime
 from airflow import DAG
-from dbt_utils import DbtTaskGenerator
+from airflow.operators.bash import BashOperator
+from dbt_utils import DBT_CONFIG
 from slack_utils import slack_alert
 
 
 default_args = {
-    "owner": "Panos",
+    "owner": "Trevor",
     "depends_on_past": False,
-    "start_date": datetime.datetime(2023, 4, 13),
-    "email": ["panayiotis.kattides@deel.com"],
+    "start_date": datetime.datetime(2023, 8, 13),
+    "email": ["trevor.pahigian@deel.com"],
     "email_on_failure": False,
     "on_failure_callback": slack_alert,
 }
@@ -22,6 +23,8 @@ dag = DAG(
     catchup=False,
 )
 
-ml_tasks = DbtTaskGenerator(dag=dag, tag="weekly")
-
-ml_tasks.map_tasks()
+dbt_build_quarterly = BashOperator(
+    dag=dag,
+    task_id="dbt_build_weekly",
+    bash_command=f"dbt --use-experimental-parser --no-write-json build -s tag:weekly {DBT_CONFIG}",
+)

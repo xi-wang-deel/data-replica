@@ -1,0 +1,30 @@
+import datetime
+from airflow import DAG
+from airflow.operators.bash import BashOperator
+from dbt_utils import DBT_CONFIG
+from slack_utils import slack_alert
+
+
+default_args = {
+    "owner": "Trevor",
+    "depends_on_past": False,
+    "start_date": datetime.datetime(2023, 7, 1),
+    "email": ["trevor.pahigian@deel.com"],
+    "email_on_failure": False,
+    "on_failure_callback": slack_alert,
+}
+
+dag = DAG(
+    dag_id="quarterly",
+    schedule_interval="0 0 1 */3 *",
+    tags=["quarterly"],
+    default_args=default_args,
+    description="DAG for runs once a quarter",
+    catchup=False,
+)
+
+dbt_build_quarterly = BashOperator(
+    dag=dag,
+    task_id="dbt_build_quarterly",
+    bash_command=f"dbt --use-experimental-parser --no-write-json build -s tag:quarterly {DBT_CONFIG}",
+)
