@@ -4,7 +4,9 @@ connection: "snowflake_analytics"
 include: "../views/dbt/*.view.lkml"
 include: "../views/dbt_postgres_rds/*.view.lkml"
 # Specific includes, order alphabetically
+include: "../views/dbt_marketing/*.view.lkml"
 include: "../views/reporting/*.view.lkml"
+
 
 
 ################
@@ -25,4 +27,25 @@ explore: rpt_high_salary_contracts {
 explore: rpt_large_adhoc_payments {
   description: "One-off payments greater than $40k USD"
   label: "Large Ad Hoc Payments (> $40k USD)"
+}
+
+explore: rpt_deel_user_conversations {
+  label: "Deel IQ User Conversations"
+  view_label: "Deel IQ User Conversations"
+  join: salesforce_accounts {
+    view_label: "Salesforce Accounts"
+    fields: [account_owner_id_current]
+    type:  left_outer
+    relationship: many_to_one
+    sql_on: ${salesforce_accounts.organization_id} = cast(${rpt_deel_user_conversations.organization_id} as varchar) ;;
+  }
+
+  join: salesforce_users_daily {
+    view_label: "Salesforce Users Properties"
+    fields: [name, region, sub_region, segment, team, manager]
+    type:  left_outer
+    relationship: many_to_one
+    sql_on: ${salesforce_accounts.account_owner_id_current} = ${salesforce_users_daily.user_id}
+      and ${salesforce_users_daily.partition_date} = current_date - 1;;
+  }
 }
