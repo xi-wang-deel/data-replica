@@ -5,46 +5,71 @@ view: rpt_deel_user_conversations {
     type: string
     sql: ${TABLE}."ANSWER" ;;
   }
+
   dimension: conversation_content_id {
     primary_key: yes
     type: string
     sql: ${TABLE}."CONVERSATION_CONTENT_ID" ;;
   }
+
   dimension: conversation_id {
     type: number
     sql: ${TABLE}."CONVERSATION_ID" ;;
   }
+
   dimension: feedback {
     type: string
     sql: ${TABLE}."FEEDBACK" ;;
   }
+
   dimension: feedback_score {
     type: number
     sql: ${TABLE}."FEEDBACK_SCORE" ;;
   }
+
   dimension: is_reviewed {
     type: yesno
     sql: ${TABLE}."IS_REVIEWED" ;;
   }
+
   dimension: organization_id {
     type: string
     sql: ${TABLE}."ORGANIZATION_ID" ;;
   }
+
   dimension: question {
     type: string
     sql: ${TABLE}."QUESTION" ;;
   }
+
   dimension: status {
     type: string
     sql: ${TABLE}."STATUS" ;;
   }
+
   dimension: user_id {
     type: number
     sql: ${TABLE}."USER_ID" ;;
   }
+
   dimension: user_type {
     type: string
     sql: ${TABLE}."USER_TYPE" ;;
+  }
+
+  dimension: user_name {
+    type: string
+    sql: ${TABLE}."USER_NAME" ;;
+  }
+
+  dimension: user_email {
+    type: string
+    sql: ${TABLE}."USER_EMAIL" ;;
+  }
+
+  dimension: organization_name {
+    type: string
+    sql: ${TABLE}."ORGANIZATION_NAME" ;;
   }
 
   dimension: is_score_given_flag  {

@@ -14,7 +14,8 @@ models:
 
     columns:
       - name: conversation_content_id
-        description: "Unique key"
+        description: |
+          {{ doc("deel_wiki_conversation_content__conversation_content_id") }}
         tests:
           - unique
           - not_null
