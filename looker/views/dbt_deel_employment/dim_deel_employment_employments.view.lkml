@@ -68,6 +68,10 @@ view: dim_deel_employment_employments {
     type: yesno
     sql: ${TABLE}."IS_PAYROLL_ENTITY_SETTING_ACTIVE" ;;
   }
+  dimension: is_registered_by_icp {
+    type: yesno
+    sql: ${TABLE}."IS_REGISTERED_BY_ICP" ;;
+  }
   dimension_group: last_cycle_generated_start {
     type: time
     timeframes: [raw, date, week, month, quarter, year]
