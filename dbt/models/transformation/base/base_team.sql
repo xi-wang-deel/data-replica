@@ -40,6 +40,7 @@ final as (
         pivotsaas.amount_free,
         pivotsaas.amount_per_contract,
         pivotsaas.amount_per_equipment,
+        te.is_hris_approve_enabled,
         te.created_at,
         te.updated_at
     from

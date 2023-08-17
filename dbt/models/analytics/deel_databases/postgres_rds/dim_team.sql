@@ -22,6 +22,7 @@ with final as (
         invoicereviewdays,
         is_auto_pay_enabled,
         is_deel_shield,
+        is_hris_approve_enabled,
         amount_flat,
         amount_free,
         amount_per_contract,

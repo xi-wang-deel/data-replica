@@ -17,3 +17,8 @@ models:
         tests:
           - unique
           - not_null
+
+      - name: is_hris_approve_enabled
+        description: |
+          {{ doc("stg_deel_public_teams__is_hris_approve_enabled") }}
+          

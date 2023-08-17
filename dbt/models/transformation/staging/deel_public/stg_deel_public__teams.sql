@@ -35,6 +35,7 @@ with final as (
         -- Booleans
         isautopayenabled as is_auto_pay_enabled,
         iff(name ilike '%shield%' or id in {{ shield_ids }}, true, isdeelshield) as is_deel_shield,
+        is_hris_approve_enabled,
 
         -- Dates
 

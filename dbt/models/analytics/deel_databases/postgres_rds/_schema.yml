@@ -1461,6 +1461,10 @@ models:
       - name: is_deel_shield
         description: "True/False - True if Deel shield"
 
+      - name: is_hris_approve_enabled
+        description: |
+          {{ doc("stg_deel_public_teams__is_hris_approve_enabled") }}
+
       - name: amount_flat
         description: "Saas flat fee for the team"
 
@@ -1478,6 +1482,8 @@ models:
 
       - name: updated_at
         description: "Timestamp - when the team data was last updated"
+
+
 
   - name: dim_user
     description:  |
