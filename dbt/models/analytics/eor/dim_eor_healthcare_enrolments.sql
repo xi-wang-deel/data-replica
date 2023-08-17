@@ -32,9 +32,8 @@ select
     pp.name as health_plan, 
     coalesce(ec.actual_start_date, c.effective_date) as benefit_start_date,
     case
-        when ecb.ended_at is not null then ecb.ended_at
-        when ec.end_date < current_date() then coalesce(term.end_date, ec.end_date)
-        else coalesce(term.end_date, c.completed_at)
+        when c.completion_date < current_date() then {{ dbt_least(['ecb.ended_at', 'term.end_date', 'c.completed_at', 'c.completion_date']) }}
+        else {{ dbt_least(['ecb.ended_at', 'term.end_date', 'c.completed_at']) }}
     end as confirmed_benefit_end_date,
     c.status in ('in_progress', 'processing_payment', 'waiting_for_client_payment', 'completed', 'cancelled', 'user_cancelled') as is_insurer_list,
     case
