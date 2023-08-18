@@ -18,7 +18,7 @@ view: attribution {
     group_label: "UTM Parameters"
     description: "Filter to check if medium is one of mediums that are defined in campaign name generator"
     type: yesno
-    sql: ${utm_medium} in ('organic','referral','nonpaid','article','free-company-profile','contributed-content','display','email-sequence','email','intent-data','native-ads','organic-social','paid-company-listing','paid-content-syndication','paid-listicle','paid-search','paid-social','paid-video','pdf','podcast','sponsored-newsletter','webinar','tradeshow','tradeshow-sponsorship','tradeshow-attendance-only','event','hosted-deel-event','partner','in-app','self-signup','organic-community') ;;
+    sql: ${utm_medium} in ('organic','referral','nonpaid','article','free-company-profile','contributed-content','display','email-sequence','email','intent-data','native-ads','organic-social','paid-company-listing','paid-content-syndication','paid-listicle','paid-lead-buy','paid-search','paid-social','paid-video','pdf','podcast','sponsored-newsletter','webinar','tradeshow','tradeshow-sponsorship','tradeshow-attendance-only','event','hosted-deel-event','partner','in-app','self-signup','organic-community') ;;
   }
 
   dimension: is_acceptable_source {
@@ -32,7 +32,7 @@ view: attribution {
     group_label: "UTM Parameters"
     description: "Filter to check if medium is reported on paid marketing performance explore. Please use that explore for this kind of medium"
     type: yesno
-    sql: ${utm_medium} in ('article','display','native-ads','paid-company-listing','paid-content-syndication','paid-listicle','paid-search','paid-social','paid-video','podcast','sponsored-newsletter') ;;
+    sql: ${utm_medium} in ('article','display','native-ads','paid-company-listing','paid-content-syndication','paid-listicle','paid-lead-buy','paid-search','paid-social','paid-video','podcast','sponsored-newsletter') ;;
   }
 
   dimension: utm_medium_group {
@@ -46,12 +46,12 @@ view: attribution {
 
   dimension: utm_medium_paid_nonpaid_group {
     group_label: "UTM Parameters"
-    description: "Paid mediums are article, display, native-ads, paid-company-listing, paid-content-syndication, paid-listicle, paid-search, paid-social and paid-video, sponsored-newsletter."
+    description: "Paid mediums are article, display, native-ads, paid-company-listing, paid-content-syndication, paid-listicle, paid-lead-buy, paid-search, paid-social and paid-video, sponsored-newsletter."
     type: string
     sql:case --new mediums
         when ${TABLE}."UTM_MEDIUM" in ('contributed-content', 'email-sequence', 'email', 'intent-data', 'podcast', 'webinar', 'tradeshow', 'tradeshow-sponsorship', 'tradeshow-attendance-only', 'event', 'hosted-deel-event', 'partner', 'in-app', 'self-signup') then 'nonpaid'
         when ${TABLE}."UTM_MEDIUM" in ('free-company-profile', 'organic-social', 'pdf') then 'organic'
-        when ${TABLE}."UTM_MEDIUM" in ('article','display','native-ads','paid-company-listing','paid-content-syndication','paid-listicle','paid-search','paid-social','paid-video','podcast','sponsored-newsletter') then 'paid'
+        when ${TABLE}."UTM_MEDIUM" in ('article','display','native-ads','paid-company-listing','paid-content-syndication','paid-listicle','paid-lead-buy','paid-search','paid-social','paid-video','podcast','sponsored-newsletter') then 'paid'
         --old mediums. They will be supported until 1st of August.
         when ${TABLE}."UTM_MEDIUM" in ('nonpaid', 'referral', 'email sequence', 'email-blast', 'copy_mail', 'survey') then 'nonpaid'
         when ${TABLE}."UTM_MEDIUM" in ('direct', 'organic', 'social', 'content', 'banner') then 'organic'

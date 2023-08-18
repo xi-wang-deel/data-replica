@@ -37,7 +37,7 @@ aggregated as (
         attribution
         left join dim_country
             on attribution.prospect_country_name = dim_country.name
-    where attribution.utm_medium in ('article', 'display', 'native-ads', 'paid-company-listing', 'paid-content-syndication', 'paid-listicle', 'paid-search', 'paid-social', 'paid-video', 'podcast', 'sponsored-newsletter')
+    where attribution.utm_medium in ('article', 'display', 'native-ads', 'paid-company-listing', 'paid-content-syndication', 'paid-listicle', 'paid-lead-buy', 'paid-search', 'paid-social', 'paid-video', 'podcast', 'sponsored-newsletter')
     {{ dbt_utils.group_by(n=5) }}
 ),
 
