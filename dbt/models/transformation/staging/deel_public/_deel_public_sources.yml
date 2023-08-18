@@ -63,6 +63,7 @@ sources:
       - name: hris_relationships
       - name: hris_relationship_types
       - name: hris_employment_sow
+      - name: hris_change_request_fields
       - name: invoice
       - name: invoicepaymentcycles
       - name: invoice_payments_transactions

@@ -105,3 +105,88 @@ models:
       - name: created_at
         description: |
           {{ doc("deel_hr_mass_edit_usage__created_at") }}
+
+  - name: deel_hr_hris_change_requests
+    description: |
+      Data Owner: Data Owner: Isin Pesch, Contractor Data Team
+      
+      Slack Channel ID: C05BA8N8F70
+      
+      DEV Owner: Nick Papirniy | Contracts
+      
+      Table storing data for hris change requests.
+
+    columns:
+      - name: hris_change_request_id
+        description: |
+          {{ doc("deel_public_hris_change_request_fields__hris_change_request_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: created_by_id
+        description: |
+          {{ doc("deel_public_hris_change_request_fields__created_by_id") }}
+
+      - name: processed_by_id
+        description: |
+          {{ doc("deel_public_hris_change_request_fields__processed_by_id") }}
+
+      - name: hris_profile_id
+        description: |
+          {{ doc("deel_public_hris_change_request_fields__hris_profile_id") }}
+
+      - name: transaction_id
+        description: |
+          {{ doc("deel_public_hris_change_request_fields__transaction_id") }}
+
+      - name: status
+        description: |
+          {{ doc("deel_public_hris_change_request_fields__status") }}
+
+      - name: name
+        description: |
+          {{ doc("deel_public_hris_change_request_fields__name") }}
+
+      - name: value
+        description: |
+          {{ doc("deel_public_hris_change_request_fields__value") }}
+
+      - name: previous_value
+        description: |
+          {{ doc("deel_public_hris_change_request_fields__previous_value") }}
+
+      - name: type
+        description: |
+          {{ doc("deel_public_hris_change_request_fields__type") }}
+
+      - name: on_deny_comment
+        description: |
+          {{ doc("deel_public_hris_change_request_fields__on_deny_comment") }}
+
+      - name: email_sent_to_employee_at
+        description: |
+          {{ doc("deel_public_hris_change_request_fields__email_sent_to_employee_at") }}
+
+      - name: email_sent_to_creator_at
+        description: |
+          {{ doc("deel_public_hris_change_request_fields__email_sent_to_creator_at") }}
+
+      - name: email_sent_to_approvers_at
+        description: |
+          {{ doc("deel_public_hris_change_request_fields__email_sent_to_approvers_at") }}
+
+      - name: processed_at
+        description: |
+          {{ doc("deel_public_hris_change_request_fields__processed_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_public_hris_change_request_fields__created_at") }}          
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_public_hris_change_request_fields__updated_at") }}          
+                    
+          
+
