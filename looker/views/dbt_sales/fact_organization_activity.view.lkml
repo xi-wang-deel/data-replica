@@ -1152,7 +1152,7 @@ view: fact_organization_activity {
 
   ## ORGANIZATIONS WITH CONTRACTS ACTIVE
   measure: total_orgs_active {
-    type: count_distinct
+    type: sum
     group_label: "Organizations active - Totals"
     sql:
       CASE WHEN
@@ -1160,20 +1160,7 @@ view: fact_organization_activity {
                   OR ${h_total_eor_contracts_active} > 0
                   OR ${h_contractor_contracts_active} > 0
                   OR ${h_shield_contracts_active} >0
-          THEN ${primary_key} ELSE null END ;;
-    drill_fields: [invoices_detail*]
-  }
-
-  measure: total_distint_orgs_active {
-    type: count_distinct
-    group_label: "Organizations active - Totals"
-    sql:
-      CASE WHEN
-                  ${h_total_contracts_active} > 0
-                  OR ${h_total_eor_contracts_active} > 0
-                  OR ${h_contractor_contracts_active} > 0
-                  OR ${h_shield_contracts_active} >0
-          THEN ${organization_id} ELSE null END ;;
+          THEN 1 ELSE 0 END ;;
     drill_fields: [invoices_detail*]
   }
 
