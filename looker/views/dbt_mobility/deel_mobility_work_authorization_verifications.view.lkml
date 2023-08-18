@@ -222,6 +222,102 @@ view: deel_mobility_work_authorization_verifications {
       end ;;
   }
 
+  dimension_group: approved_first_timestamp {
+    type: time
+    timeframes: [raw, time, date, week, month, quarter, year]
+    sql: ${TABLE}."APPROVED_FIRST_TIMESTAMP" ;;
+  }
+
+  dimension_group: backlog_first_timestamp {
+    type: time
+    timeframes: [raw, time, date, week, month, quarter, year]
+    sql: ${TABLE}."BACKLOG_FIRST_TIMESTAMP" ;;
+  }
+
+  dimension_group: backlog_last_timestamp {
+    type: time
+    timeframes: [raw, time, date, week, month, quarter, year]
+    sql: ${TABLE}."BACKLOG_LAST_TIMESTAMP" ;;
+  }
+
+  dimension_group: cancelled_first_timestamp {
+    type: time
+    timeframes: [raw, time, date, week, month, quarter, year]
+    sql: ${TABLE}."CANCELLED_FIRST_TIMESTAMP" ;;
+  }
+
+  dimension_group: in_progress_first_timestamp {
+    type: time
+    timeframes: [raw, time, date, week, month, quarter, year]
+    sql: ${TABLE}."IN_PROGRESS_FIRST_TIMESTAMP" ;;
+  }
+
+  dimension_group: in_progress_last_timestamp {
+    type: time
+    timeframes: [raw, time, date, week, month, quarter, year]
+    sql: ${TABLE}."IN_PROGRESS_LAST_TIMESTAMP" ;;
+  }
+
+  dimension_group: rejected_first_timestamp {
+    type: time
+    timeframes: [raw, time, date, week, month, quarter, year]
+    sql: ${TABLE}."REJECTED_FIRST_TIMESTAMP" ;;
+  }
+
+  dimension_group: rejected_last_timestamp {
+    type: time
+    timeframes: [raw, time, date, week, month, quarter, year]
+    sql: ${TABLE}."REJECTED_LAST_TIMESTAMP" ;;
+  }
+
+  dimension_group: waiting_assignment_first_timestamp {
+    type: time
+    timeframes: [raw, time, date, week, month, quarter, year]
+    sql: ${TABLE}."WAITING_ASSIGNMENT_FIRST_TIMESTAMP" ;;
+  }
+
+  dimension_group: waiting_assignment_last_timestamp {
+    type: time
+    timeframes: [raw, time, date, week, month, quarter, year]
+    sql: ${TABLE}."WAITING_ASSIGNMENT_LAST_TIMESTAMP" ;;
+  }
+
+  dimension_group: waiting_employee_document_first_timestamp {
+    type: time
+    timeframes: [raw, time, date, week, month, quarter, year]
+    sql: ${TABLE}."WAITING_EMPLOYEE_DOCUMENT_FIRST_TIMESTAMP" ;;
+  }
+
+  dimension_group: waiting_employee_document_last_timestamp {
+    type: time
+    timeframes: [raw, time, date, week, month, quarter, year]
+    sql: ${TABLE}."WAITING_EMPLOYEE_DOCUMENT_LAST_TIMESTAMP" ;;
+  }
+
+  dimension_group: waiting_employee_info_first_timestamp {
+    type: time
+    timeframes: [raw, time, date, week, month, quarter, year]
+    sql: ${TABLE}."WAITING_EMPLOYEE_INFO_FIRST_TIMESTAMP" ;;
+  }
+
+  dimension_group: waiting_employee_info_last_timestamp {
+    type: time
+    timeframes: [raw, time, date, week, month, quarter, year]
+    sql: ${TABLE}."WAITING_EMPLOYEE_INFO_LAST_TIMESTAMP" ;;
+  }
+
+  dimension_group: waiting_partner_first_timestamp {
+    type: time
+    timeframes: [raw, time, date, week, month, quarter, year]
+    sql: ${TABLE}."WAITING_PARTNER_FIRST_TIMESTAMP" ;;
+  }
+
+  dimension_group: waiting_partner_last_timestamp {
+    type: time
+    timeframes: [raw, time, date, week, month, quarter, year]
+    sql: ${TABLE}."WAITING_PARTNER_LAST_TIMESTAMP" ;;
+  }
+
 ############### MEASURES ################
 
 

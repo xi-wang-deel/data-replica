@@ -222,6 +222,102 @@ view: deel_mobility_visa_immigration_assessments {
       end ;;
   }
 
+  dimension_group: cancelled_first_timestamp {
+    type: time
+    timeframes: [raw, time, date, week, month, quarter, year]
+    sql: ${TABLE}."CANCELLED_FIRST_TIMESTAMP" ;;
+  }
+
+  dimension_group: completed_first_timestamp {
+    type: time
+    timeframes: [raw, time, date, week, month, quarter, year]
+    sql: ${TABLE}."COMPLETED_FIRST_TIMESTAMP" ;;
+  }
+
+  dimension_group: fee_rejected_first_timestamp {
+    type: time
+    timeframes: [raw, time, date, week, month, quarter, year]
+    sql: ${TABLE}."FEE_REJECTED_FIRST_TIMESTAMP" ;;
+  }
+
+  dimension_group: fee_rejected_last_timestamp {
+    type: time
+    timeframes: [raw, time, date, week, month, quarter, year]
+    sql: ${TABLE}."FEE_REJECTED_LAST_TIMESTAMP" ;;
+  }
+
+  dimension_group: in_progress_first_timestamp {
+    type: time
+    timeframes: [raw, time, date, week, month, quarter, year]
+    sql: ${TABLE}."IN_PROGRESS_FIRST_TIMESTAMP" ;;
+  }
+
+  dimension_group: in_progress_last_timestamp {
+    type: time
+    timeframes: [raw, time, date, week, month, quarter, year]
+    sql: ${TABLE}."IN_PROGRESS_LAST_TIMESTAMP" ;;
+  }
+
+  dimension_group: ineligible_first_timestamp {
+    type: time
+    timeframes: [raw, time, date, week, month, quarter, year]
+    sql: ${TABLE}."INELIGIBLE_FIRST_TIMESTAMP" ;;
+  }
+
+  dimension_group: ineligible_last_timestamp {
+    type: time
+    timeframes: [raw, time, date, week, month, quarter, year]
+    sql: ${TABLE}."INELIGIBLE_LAST_TIMESTAMP" ;;
+  }
+
+  dimension_group: waiting_assignment_first_timestamp {
+    type: time
+    timeframes: [raw, time, date, week, month, quarter, year]
+    sql: ${TABLE}."WAITING_ASSIGNMENT_FIRST_TIMESTAMP" ;;
+  }
+
+  dimension_group: waiting_assignment_last_timestamp {
+    type: time
+    timeframes: [raw, time, date, week, month, quarter, year]
+    sql: ${TABLE}."WAITING_ASSIGNMENT_LAST_TIMESTAMP" ;;
+  }
+
+  dimension_group: waiting_fee_approval_first_timestamp {
+    type: time
+    timeframes: [raw, time, date, week, month, quarter, year]
+    sql: ${TABLE}."WAITING_FEE_APPROVAL_FIRST_TIMESTAMP" ;;
+  }
+
+  dimension_group: waiting_fee_approval_last_timestamp {
+    type: time
+    timeframes: [raw, time, date, week, month, quarter, year]
+    sql: ${TABLE}."WAITING_FEE_APPROVAL_LAST_TIMESTAMP" ;;
+  }
+
+  dimension_group: waiting_fee_payment_first_timestamp {
+    type: time
+    timeframes: [raw, time, date, week, month, quarter, year]
+    sql: ${TABLE}."WAITING_FEE_PAYMENT_FIRST_TIMESTAMP" ;;
+  }
+
+  dimension_group: waiting_fee_payment_last_timestamp {
+    type: time
+    timeframes: [raw, time, date, week, month, quarter, year]
+    sql: ${TABLE}."WAITING_FEE_PAYMENT_LAST_TIMESTAMP" ;;
+  }
+
+  dimension_group: waiting_information_first_timestamp {
+    type: time
+    timeframes: [raw, time, date, week, month, quarter, year]
+    sql: ${TABLE}."WAITING_INFORMATION_FIRST_TIMESTAMP" ;;
+  }
+
+  dimension_group: waiting_information_last_timestamp {
+    type: time
+    timeframes: [raw, time, date, week, month, quarter, year]
+    sql: ${TABLE}."WAITING_INFORMATION_LAST_TIMESTAMP" ;;
+  }
+
 ############### MEASURES #########################
 
   measure: count {
