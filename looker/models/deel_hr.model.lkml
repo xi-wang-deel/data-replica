@@ -132,3 +132,5 @@ explore: deel_hr_mass_edit_usage {
     sql_on: ${deel_hr_mass_edit_usage.organization_id} = ${dim_organization.organization_id} ;;
   }
 }
+
+explore: deel_hr_hris_change_requests {}

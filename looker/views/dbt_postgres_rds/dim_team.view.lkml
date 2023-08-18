@@ -97,6 +97,11 @@ view: dim_team {
     sql: ${TABLE}."TEAM_ID" ;;
   }
 
+  dimension: is_hris_approve_enabled {
+    type: yesno
+    sql: ${TABLE}."IS_HRIS_APPROVE_ENABLED" ;;
+  }
+
   dimension_group: updated {
     type: time
     timeframes: [
