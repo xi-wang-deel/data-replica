@@ -88,7 +88,7 @@ explore: data_access_tokens_compliance  {
   join: dim_organization {
     type: left_outer
     relationship: many_to_one
-    sql_on: ${data_clients_compliance.organization_id} = ${dim_organization.organization_id} ;;
+    sql_on: ${data_access_tokens_compliance.organization_id} = ${dim_organization.organization_id} ;;
   }
 
   join: data_clients_compliance {

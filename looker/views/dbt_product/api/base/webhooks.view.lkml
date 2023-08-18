@@ -90,11 +90,11 @@ view: webhooks {
   }
   dimension: url {
     type: string
-    sql: ${TABLE}."URL"
+    sql: ${TABLE}."URL";;
     link: {
     label: "Webhook link"
     url: "{{ url }}"
-  };;
+  }
   }
   measure: count_distinct_webhook_id{
     type: count_distinct
