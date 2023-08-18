@@ -72,7 +72,9 @@ issue_last_status_in_sprint as (
         case
             when ji.created_at between ls.sprint_start_date and ls.sprint_end_date
                 then 'Created'
-        end as issue_sprint_status_created
+        end as issue_sprint_status_created,
+        ji.first_sprint_added_time,
+        coalesce(ji.first_sprint_added_time between timeadd(hour, 1, ls.sprint_start_date) and ls.sprint_end_date, false) as issue_added_during_sprint
     from
         sprint_field_history as ls
         left join {{ ref('int_jira_issues') }} as ji

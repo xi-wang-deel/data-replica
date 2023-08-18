@@ -13,7 +13,8 @@ with base as (
         cl.status_update,
         cl.field_updated_at,
         cl.update_is_active,
-        ji.legal_request_type
+        ji.legal_request_type,
+        ji.first_sprint_added_time
     from {{ ref('int_jira_changelogs') }} as cl
         left join {{ ref('int_jira_issues') }} as ji
             on ji.issue_id = cl.issue_id
@@ -21,8 +22,6 @@ with base as (
         cl.field_name = 'Status'
     and
         ji.legal_request_type is not null
-    order by
-        cl.issue_id desc, cl.field_updated_at asc
 ),
 
 date_diff_calculation as (
@@ -30,13 +29,16 @@ date_diff_calculation as (
         issue_id,
         created_at,
         field_name,
+        first_sprint_added_time,
         status_update as status,
         field_updated_at as status_updated_at,
+        greatest(field_updated_at, first_sprint_added_time) as status_updated_at_after_sprint_add,
         update_is_active,
         lag(field_updated_at) over (partition by issue_id order by field_updated_at desc) as next_status_updated_at,
         lag(status_update) over (partition by issue_id order by field_updated_at desc) as next_status,
         coalesce(next_status_updated_at,current_timestamp()) as next_status_updated_at_or_now,
         datediff(minutes, status_updated_at, next_status_updated_at_or_now) / 60 as date_diff_hours,
+        iff((datediff(minutes, status_updated_at_after_sprint_add, next_status_updated_at_or_now) / 60) < 0, 0, datediff(minutes, status_updated_at_after_sprint_add, next_status_updated_at_or_now) / 60) as date_diff_hours_after_sprint_add,
         {{ datediff_hours_excluding_weekends('status_updated_at', 'next_status_updated_at_or_now') }} as date_diff_business_hours
     from base
 ),
@@ -101,6 +103,13 @@ status_duration as (
         sum(case when status = 'HRX to Execute' then date_diff_business_hours end) as total_business_hours_as_hrx_to_execute,
         sum(case when status = 'Escalated' then date_diff_business_hours end) as total_business_hours_as_escalated,
         sum(case when status = 'Approval Required' then date_diff_business_hours end) as total_business_hours_as_approval_required,
+        -- MORE STATUSES TO ADD HERE.
+
+        -- Duration in hours (including weekends) only after the issue is added to a sprint
+        sum(case when status = 'New' then date_diff_hours_after_sprint_add end) as total_hours_as_new_in_sprint,
+        sum(case when status = 'Backlog' then date_diff_hours_after_sprint_add end) as total_hours_as_backlog_in_sprint,
+        sum(case when status = 'Blocked' then date_diff_hours_after_sprint_add end) as total_hours_as_blocked_in_sprint,
+        sum(case when status in ('In  Progress', 'In Progress', 'Work in progress') then date_diff_hours end) as total_hours_as_in_progress_in_sprint,
         -- MORE STATUSES TO ADD HERE.
 
         count(case when status = 'New' then date_diff_hours end) as total_times_as_new,

@@ -21,7 +21,8 @@ select distinct
     jsp.issue_sprint_status_closed,
     jsp.issue_sprint_status_open,
     jsp.issue_sprint_status_created,
-    jsp.diff_to_newest_sprint
+    jsp.diff_to_newest_sprint,
+    jsp.issue_added_during_sprint
 from {{ ref('jira_sprints_history') }} as jsp
 
 

@@ -202,6 +202,9 @@ models:
         - name: epic_child_latest_end_date
           description: The last date an issue was closed for the epic
 
+        - name: first_sprint_added_time
+          description: The first time the issue was added to a sprint
+
         - name: has_code_changes
           description: Flags if a branch from github was merged into master using the ticket name
 

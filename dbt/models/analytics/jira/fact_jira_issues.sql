@@ -408,6 +408,7 @@ final as (
         ji.was_escalated_at,
         ji.epic_child_earliest_start_date,
         ji.epic_child_latest_end_date,
+        ji.first_sprint_added_time,
 
         -- Semi-structured data
         ji.stakeholders,

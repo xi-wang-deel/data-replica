@@ -35,10 +35,10 @@ active_issue_multiselect_history as (
     where is_active = true
 ),
 
-issue_multiselect_history_all_labels as (
+issue_multiselect_history as (
     select *
     from {{ ref('stg_jira_deel__issue_multiselect_history') }}
-    where field_id = 'labels'
+    where field_id in ('labels', 'customfield_10020')
 ),
 
 int_jira_changelogs as (
@@ -634,15 +634,16 @@ active_labels_array as (--retrieve aggregated Labels
     group by 1
 ),
 
-breach_tags_inserted_at as (--retrieve sla breached time using Labels timestamp
+multiselect_events_inserted_at as (--retrieve sla breached time using Labels timestamp
     select
         multi2.issue_id,
         min(iff(multi2.value = 'TPT_Breached', time, null)) as tpt_breached_at,
         min(iff(multi2.value = 'Pending_Requestor_Breached', time, null)) as pending_requestor_breached_at,
-        min(iff(multi2.value = 'l3-sla-breached', time, null)) as l3_breached_at
+        min(iff(multi2.value = 'l3-sla-breached', time, null)) as l3_breached_at,
+        min(iff(multi2.field_id = 'customfield_10020' and multi2.value is not null, multi2.time, null)) as first_sprint_added_time
+
     from
-        issue_multiselect_history_all_labels as multi2
-    where multi2.value in ('TPT_Breached', 'Pending_Requestor_Breached', 'l3-sla-breached')
+        issue_multiselect_history as multi2
     group by 1
 ),
 
@@ -897,6 +898,7 @@ final as ( -- final to combine all CTEs
         ijcf.first_status_update,
         ijcf.first_status_updated_by_user,
         ijcf.last_status_updated_by_user,
+        bti.first_sprint_added_time,
 
         --Others
         ala.labels_array,
@@ -1035,7 +1037,7 @@ final as ( -- final to combine all CTEs
         on lif.issue_id = ilsp.issue_id
     left join parent_child_issues_fields as pcif
         on pcif.parent_id = ilsp.issue_id
-    left join breach_tags_inserted_at as bti
+    left join multiselect_events_inserted_at as bti
         on bti.issue_id = ilsp.issue_id
     left join epics_fields as ef
         on ilsp.issue_id = ef.epic_issue_id

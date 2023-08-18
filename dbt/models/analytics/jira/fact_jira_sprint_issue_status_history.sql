@@ -9,17 +9,27 @@
 ) }}
 
 
-with sprints as (
+with status_changelogs as (
+    select c.*
+    from
+        {{ ref('fact_jira_issues_changelog') }} c
+    where
+        c.field_name = 'Status'
+),
+
+
+sprints as (
     select distinct
         sh.sprint_id,
         sh.sprint_start_date,
         sh.sprint_end_date,
         sh.issue_id,
+        sh.first_sprint_added_time,
         c.status_update,
         c.field_updated_at
     from
         {{ ref('jira_sprints_history') }} as sh
-        left join {{ ref('fact_jira_issues_changelog') }} as c
+        left join status_changelogs as c
            on c.sprint_id = sh.sprint_id
                and c.issue_id = sh.issue_id
     where
@@ -37,10 +47,11 @@ date_spine_crossjoin as (
     from
         sprints as s
         cross join {{ ref('dim_date') }} as d
-            where cast(d.date as date) >= cast(s.sprint_start_date as date)
-                and cast(d.date as date) <= cast(s.sprint_end_date as date)
-                    and cast(d.date as date) < current_date()
-                        and s.issue_id is not null
+            where cast(d.date as date) >= cast(s.first_sprint_added_time as date)
+                and cast(d.date as date) >= cast(s.sprint_start_date as date)
+                    and cast(d.date as date) <= cast(s.sprint_end_date as date)
+                        and cast(d.date as date) < current_date()
+                            and s.issue_id is not null
 ),
 
 issues as (
@@ -80,7 +91,7 @@ final as (
         date,
         sprint_id,
         issue_id,
-        coalesce(lag(status_end_day, 1) over(partition by sprint_id, issue_id order by date asc), status_end_day) as status_beginning_day,
+        coalesce(lag(status_end_day, 1) over(partition by sprint_id, issue_id order by date asc), 'To Do') as status_beginning_day,
         status_end_day,
         sprint_start_date,
         sprint_end_date
