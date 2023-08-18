@@ -53,6 +53,11 @@ pivot_via_stage_duration as (
     group by 1
 ),
 
+timestamps as (
+    select *
+    from {{ ref('int_deel_mobility__via_status_timestamps') }}
+),
+
 final as (
     select
         via.id,
@@ -82,6 +87,22 @@ final as (
         vsd.hours_in_reopened,
         vsd.total_hours_to_process_via,
         vdd.via_decision_date,
+        t.waiting_assignment_first_timestamp,
+        t.waiting_assignment_last_timestamp,
+        t.in_progress_first_timestamp,
+        t.in_progress_last_timestamp,
+        t.waiting_fee_approval_first_timestamp,
+        t.waiting_fee_approval_last_timestamp,
+        t.waiting_information_first_timestamp,
+        t.waiting_information_last_timestamp,
+        t.waiting_fee_payment_first_timestamp,
+        t.waiting_fee_payment_last_timestamp,
+        t.fee_rejected_first_timestamp,
+        t.fee_rejected_last_timestamp,
+        t.ineligible_first_timestamp,
+        t.ineligible_last_timestamp,
+        t.completed_first_timestamp,
+        t.cancelled_first_timestamp,
         via.created_at,
         via.updated_at
     from
@@ -106,6 +127,8 @@ final as (
             on csm.id = via.customer_success_id
         left join {{ ref('stg_deel_mobility__profiles') }} as ee
             on ee.id = via.employee_experience_id
+        left join timestamps as t
+            on t.ticket_id = via.id
 )
 
 select *

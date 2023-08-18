@@ -53,6 +53,11 @@ pivot_wav_stage_duration as (
     group by 1
 ),
 
+timestamps as (
+    select *
+    from {{ ref('int_deel_mobility__wav_status_timestamps') }}
+),
+
 final as (
     select
         wav.id,
@@ -80,6 +85,22 @@ final as (
         wsd.hours_in_reopened,
         wsd.total_hours_to_process_wav,
         wdd.wav_decision_date,
+        t.waiting_assignment_first_timestamp,
+        t.waiting_assignment_last_timestamp,
+        t.backlog_first_timestamp,
+        t.backlog_last_timestamp,
+        t.in_progress_first_timestamp,
+        t.in_progress_last_timestamp,
+        t.waiting_employee_info_first_timestamp,
+        t.waiting_employee_info_last_timestamp,
+        t.waiting_employee_document_first_timestamp,
+        t.waiting_employee_document_last_timestamp,
+        t.waiting_partner_first_timestamp,
+        t.waiting_partner_last_timestamp,
+        t.rejected_first_timestamp,
+        t.rejected_last_timestamp,
+        t.approved_first_timestamp,
+        t.cancelled_first_timestamp,
         wav.created_at,
         wav.updated_at
     from
@@ -104,6 +125,8 @@ final as (
             on csm.id = wav.customer_success_id
         left join {{ ref('stg_deel_mobility__profiles') }} as ee
             on ee.id = wav.employee_experience_id
+        left join timestamps as t
+            on t.ticket_id = wav.id
 )
 
 select *
