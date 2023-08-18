@@ -29,7 +29,10 @@ with final as (
         cc.feedback_score,
 
         -- Booleans
-        cc.is_reviewed
+        cc.is_reviewed,
+
+        -- Timestamps
+        cc.created_at
 
     from {{ ref('stg_deel_wiki__conversation_content') }} cc
         left join {{ ref('stg_deel_wiki__conversations') }} c
@@ -39,7 +42,8 @@ with final as (
         left join {{ ref('dim_organization') }} o
             on o.organization_id = c.organization_id
     where c.user_type = 'DEEL_USER' -- filtering for only internal deel users
-     and c.organization_id is not null
+        and c.organization_id is not null
+        and o.name != 'Deel Internal' -- we don't want to expose this
 )
 
 select *

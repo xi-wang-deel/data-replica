@@ -72,6 +72,12 @@ view: rpt_deel_user_conversations {
     sql: ${TABLE}."ORGANIZATION_NAME" ;;
   }
 
+  dimension_group: created {
+    type: time
+    timeframes: [raw, time, date, week, month, quarter, year]
+    sql: ${TABLE}."CREATED_AT" ;;
+  }
+
   dimension: is_score_given_flag  {
     type: yesno
     hidden: yes
