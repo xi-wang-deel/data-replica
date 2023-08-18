@@ -3,6 +3,7 @@ on:
   push:
     branches:
       - master
+      - DEVOPS-212/fix-run-adhoc-sql
 permissions:
   id-token: write
   contents: read
