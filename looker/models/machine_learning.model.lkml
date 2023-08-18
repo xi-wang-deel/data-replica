@@ -18,3 +18,8 @@ explore: fincrime_unique_pairs {
   view_name:  fincrime_duplicate_profiles
   sql_always_where: ${fincrime_duplicate_profiles.profile_id} > ${fincrime_duplicate_profiles.duplicate_id} ;;
 }
+
+# Fincrime risk scoring
+explore: fincrime_monitoring_risk_scoring_signals {}
+explore: fincrime_risk_scoring_contractor {}
+explore: fincrime_risk_scoring_eor {}
