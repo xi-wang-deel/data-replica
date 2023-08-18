@@ -109,7 +109,7 @@ final as (
               and (cast(ec.contractor_signed_at as timestamp_ntz)) is not null
           ) and (eor.eor_type in ('affiliate', 'deel')) and (((benefit_provider.name) like '%Ben%' or (benefit_provider.name)
             like '%ben%' or ((benefit_provider.name) like '%AdvanceCare%' or (benefit_provider.name) like '%advancecare%')
-            or ((benefit_provider.name) like '%soderberg%' or (benefit_provider.name) like '%Soderberg%' or ((benefit_provider.name)
+            or ((benefit_provider.name) like '%Allianz Health%' or (benefit_provider.name) like '%Allianz%Health%' or ((benefit_provider.name)
             like '%Tokio Marine%' or ((benefit_provider.name) like '%Great Eastern Life Insurance%' or (benefit_provider.name)
             like '%Canada Life%')))) and ((benefit.name) is null or (benefit.name) = 'Healthcare' or (benefit.name) = 'Life Insurance')
             and ((ct.profile_id) is not null and (provider_plan.provider_plan_id) is not null)))
