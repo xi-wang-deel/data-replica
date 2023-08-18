@@ -52,6 +52,14 @@ explore: fact_organization_activity {
     sql_on: ${organization.legal_entity_country_code} = ${organization_country.alpha_2} ;;
   }
 
+  join: legal_entity {
+    from:  dim_legal_entity
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${legal_entity.organization_id} = ${fact_organization_activity.organization_id}
+      and ${legal_entity.created_at_month} <= ${fact_organization_activity.activity_month};;
+  }
+
 }
 
 explore: salesforce_activities {
