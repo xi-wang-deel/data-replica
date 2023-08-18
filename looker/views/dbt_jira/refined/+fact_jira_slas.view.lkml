@@ -102,11 +102,21 @@ view: +fact_jira_slas {
     drill_fields: [sla_detail*]
   }
 
+  measure: max_hs_between_sla_breached_and_sla_resolved {
+    type: max
+    value_format: "0.0"
+    label: "Max Time Between SLA Breached & SLA Resolved in Business Hs"
+    group_label: "Time Between SLA Breached & SLA Resolved in Business Hs"
+    sql: (${elapsed_time_business_hs_open} - ${sla_goal_duration_hs}) ;;
+    description: "Max Time Between SLA Breached & SLA Resolved in Business Hs"
+    drill_fields: [sla_detail*]
+  }
+
 
 ####### SETS
 
   set: sla_detail {
-    fields: [fact_jira_issues.jira_issue_link, fact_jira_issues.OPS_SD_SubCategory, fact_jira_issues.issue_type, fact_jira_issues.team_handling, fact_jira_issues.assignee, sla_name, sla_start_time_time, sla_stop_time_time, elapsed_time_business_hs_open  ]
+    fields: [fact_jira_issues.jira_issue_link, fact_jira_issues.OPS_SD_SubCategory, fact_jira_issues.issue_type, fact_jira_issues.team_handling, fact_jira_issues.assignee, sla_name, sla_start_time_time, sla_stop_time_time, elapsed_time_business_hs_open, sla_goal_duration_hs, avg_hs_between_sla_breached_and_sla_resolved ]
   }
 
 ##############Dynamic Fields ####################

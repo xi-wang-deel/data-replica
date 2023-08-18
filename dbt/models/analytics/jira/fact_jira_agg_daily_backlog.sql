@@ -102,7 +102,7 @@ jira_issues as (
                 then 'Core Operations Service Desk'
             when p.last_daily_issue_type ilike '%Expansion Operations%'
                 then 'Expansion Operations Service Desk'
-            when p.last_daily_issue_type ilike '%Legal%' and p.last_daily_issue_type != 'Legal - GDPR, Privacy and Compliance'
+            when p.last_daily_issue_type ilike '%Legal - %' and p.last_daily_issue_type != 'Legal - GDPR, Privacy and Compliance'
                 then 'Legal Service Desk'
             when p.last_daily_issue_type = 'Legal - GDPR, Privacy and Compliance'
                 then 'Data Privacy Service Desk'

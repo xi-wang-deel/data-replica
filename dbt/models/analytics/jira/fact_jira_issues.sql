@@ -177,7 +177,7 @@ final as (
         ji.last_status_updated_by_user,
         ji.employment_country,
         ji.oshd_country,
-        ji.post_client_name,
+        ji.customer_size,
         ji.high_value,
         ji.admin_link_to_the_profile,
         ji.oshd_request_type2,
@@ -282,6 +282,7 @@ final as (
         ji.opsf_nps_issue_type,
         ji.opsf_nps_status,
         ji.opsf_nps_user_comment,
+        ji.opsf_client_name,
         ji.psd_payroll_root_cause,
         ji.psd_initial_ticket_quality,
         ji.psd_quality_label_reason,
@@ -289,6 +290,12 @@ final as (
         ji.fincrime_type_of_review_requested,
         ji.fincrime_type_of_fraud_incident,
         ji.fincrime_accounts_count,
+        ji.opsf_client_segment,
+        ji.opsf_issue_category,
+        ji.opsf_admin_org_link,
+        ji.opsf_account_owner_manager,
+        ji.opsf_vitally_note_link,
+        ji.opsf_escalation_outcome,
         cea.assignees,
         case
             when ji.project_key in ('OSHD', 'COHD') and ji.issue_type = 'Subtask' and ji.escalated_to in ('Employee Experience', 'HR Experience') then 'Employee Experience Service Desk'
@@ -338,8 +345,11 @@ final as (
         ji.ct_closed_child_issues,
         ji.rr_usd_amount_financial_impact,
         ji.rr_number_of_users_affected,
+        ji.rr_number_of_due_date_extensions,
         ji.count_linked_hoesd_issues,
         ji.opsf_nps_score,
+        ji.opsf_arr,
+        ji.opsf_org_id,
         case
             when ji.project_key = 'OSHD' and ji.issue_type != 'Subtask' then ece.number_of_escalated_tickets
         end as oshd_number_of_escalated_tickets,

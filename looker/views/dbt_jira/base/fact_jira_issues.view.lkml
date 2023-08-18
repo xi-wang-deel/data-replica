@@ -613,6 +613,12 @@ dimension_group: sla_start_timer{
     description: "Merged Country field for all OPS SD (COHD, OSHD)"
   }
 
+  dimension: customer_size {
+    type: string
+    sql: ${TABLE}.customer_size ;;
+    description: "Customer_size, JIRA customfield customfield_11306"
+  }
+
   dimension: employment_country {
     type: string
     sql: ${TABLE}."EMPLOYMENT_COUNTRY" ;;
@@ -1478,6 +1484,16 @@ dimension_group: sla_start_timer{
                   Business Owner: Jaafar Al Tell"
   }
 
+  dimension: rr_number_of_due_date_extensions {
+    type: string
+    label: "Number of Due Date Extensions"
+    group_label: "Risk Reporting"
+    sql: ${TABLE}.rr_number_of_due_date_extensions ;;
+    description: "RR Project: Number of Due Date Extensions  -
+                  Source: JIRA customfield_13678 -
+                  Business Owner: Jaafar Al Tell"
+  }
+
 ################################
 #  PRODUCT FEEDBACK DIMENSIONS  #
 ################################
@@ -1831,13 +1847,93 @@ dimension_group: sla_start_timer{
                   Business Owner: Jaafar Al Tell"
     }
 
-  dimension: post_client_name {
+  dimension: opsf_client_name {
     type: string
     label: "Client Name"
     group_label: "OPS Feedback"
-    sql: ${TABLE}.post_client_name ;;
+    sql: ${TABLE}.opsf_client_name ;;
     description: "POST Project: Client Name  -
                   Source: JIRA customfield_10577 -
+                  Business Owner: Jaafar Al Tell"
+  }
+
+  dimension: opsf_client_segment {
+    type: string
+    label: "Client Segment"
+    group_label: "OPS Feedback"
+    sql: ${TABLE}.opsf_client_segment ;;
+    description: "POST Project: Client Segment  -
+                  Source: JIRA customfield_13699 -
+                  Business Owner: Jaafar Al Tell"
+  }
+
+  dimension: opsf_issue_category {
+    type: string
+    label: "Issue Category"
+    group_label: "OPS Feedback"
+    sql: ${TABLE}.opsf_issue_category ;;
+    description: "POST Project: Issue Category  -
+                  Source: JIRA customfield_13167 -
+                  Business Owner: Jaafar Al Tell"
+  }
+
+  dimension: opsf_arr {
+    type: number
+    label: "ARR"
+    group_label: "OPS Feedback"
+    sql: ${TABLE}.opsf_arr ;;
+    description: "POST Project: ARR  -
+                  Source: JIRA customfield_12196 -
+                  Business Owner: Jaafar Al Tell"
+  }
+
+  dimension: opsf_org_id {
+    type: number
+    label: "Org ID"
+    group_label: "OPS Feedback"
+    sql: ${TABLE}.opsf_org_id ;;
+    description: "POST Project: Org ID  -
+                  Source: JIRA customfield_12837 -
+                  Business Owner: Jaafar Al Tell"
+  }
+
+  dimension: opsf_admin_org_link {
+    type: number
+    label: "Admin Organization Link"
+    group_label: "OPS Feedback"
+    sql: ${TABLE}.opsf_admin_org_link ;;
+    description: "POST Project: Admin Organization Link  -
+                  Source: JIRA customfield_12869 -
+                  Business Owner: Jaafar Al Tell"
+  }
+
+  dimension: opsf_account_owner_manager {
+    type: string
+    label: "Account Owner/Manager"
+    group_label: "OPS Feedback"
+    sql: ${TABLE}.opsf_account_owner_manager ;;
+    description: "POST Project: Account Owner/Manager  -
+                  Source: JIRA customfield_13706 -
+                  Business Owner: Jaafar Al Tell"
+  }
+
+  dimension: opsf_vitally_note_link {
+    type: string
+    label: "Vitally Note Link"
+    group_label: "OPS Feedback"
+    sql: ${TABLE}.opsf_vitally_note_link ;;
+    description: "POST Project: Vitally Note Link  -
+                  Source: JIRA customfield_13708 -
+                  Business Owner: Jaafar Al Tell"
+  }
+
+  dimension: opsf_escalation_outcome {
+    type: string
+    label: "Escalation Outcome"
+    group_label: "OPS Feedback"
+    sql: ${TABLE}.opsf_escalation_outcome ;;
+    description: "POST Project: Escalation Outcome  -
+                  Source: JIRA customfield_13753 -
                   Business Owner: Jaafar Al Tell"
   }
 

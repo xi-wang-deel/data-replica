@@ -68,6 +68,10 @@ status_duration as (
         sum(case when status = 'Pending Merge' then date_diff_hours end) as total_hours_as_pending_merge,
         sum(case when status = 'Ready to Deploy' then date_diff_hours end) as total_hours_as_ready_to_deploy,
         sum(case when status = 'Pending Customer' then date_diff_hours end) as total_hours_as_pending_customer,
+        sum(case when status = 'Pending External Party' then date_diff_hours end) as total_hours_as_pending_external_party,
+        sum(case when status = 'HRX to Execute' then date_diff_hours end) as total_hours_as_hrx_to_execute,
+        sum(case when status = 'Escalated' then date_diff_hours end) as total_hours_as_escalated,
+        sum(case when status = 'Approval Required' then date_diff_hours end) as total_hours_as_approval_required,
         -- MORE STATUSES TO ADD HERE.
 
         -- Duration in business hours (excluding weekends)
@@ -92,8 +96,17 @@ status_duration as (
         sum(case when status = 'In Testing' then date_diff_business_hours end) as total_business_hours_as_in_testing,
         sum(case when status = 'Pending Merge' then date_diff_business_hours end) as total_business_hours_as_pending_merge,
         sum(case when status = 'Ready to Deploy' then date_diff_business_hours end) as total_business_hours_as_ready_to_deploy,
-        sum(case when status = 'Pending Customer' then date_diff_business_hours end) as total_business_hours_as_pending_customer
+        sum(case when status = 'Pending Customer' then date_diff_business_hours end) as total_business_hours_as_pending_customer,
+        sum(case when status = 'Pending External Party' then date_diff_business_hours end) as total_business_hours_as_pending_external_party,
+        sum(case when status = 'HRX to Execute' then date_diff_business_hours end) as total_business_hours_as_hrx_to_execute,
+        sum(case when status = 'Escalated' then date_diff_business_hours end) as total_business_hours_as_escalated,
+        sum(case when status = 'Approval Required' then date_diff_business_hours end) as total_business_hours_as_approval_required,
         -- MORE STATUSES TO ADD HERE.
+
+        count(case when status = 'New' then date_diff_hours end) as total_times_as_new,
+        count(case when status = 'In Progress' then date_diff_hours end) as total_times_as_in_progress,
+        count(case when status = 'Pending Requestor' then date_diff_hours end) as total_times_as_pending_requestor,
+        count(case when status = 'Pending Customer' then date_diff_hours end) as total_times_as_pending_customer
 
     from date_diff_calculation
     group by 1

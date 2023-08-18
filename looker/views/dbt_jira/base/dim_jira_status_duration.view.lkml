@@ -186,6 +186,38 @@ view: dim_jira_status_duration {
     description: "Hours a ticket was in Pending Customer status"
   }
 
+  dimension: total_hours_as_pending_external_party {
+    type: number
+    group_label: "Time on status - hours"
+    sql: coalesce(${TABLE}."TOTAL_HOURS_AS_PENDING_EXTERNAL_PARTY",0) ;;
+    value_format_name: duration_hours
+    description: "Hours a ticket was in Pending External Party status"
+  }
+
+  dimension: total_hours_as_hrx_to_execute {
+    type: number
+    group_label: "Time on status - hours"
+    sql: coalesce(${TABLE}."TOTAL_HOURS_AS_HRX_TO_EXECUTE",0) ;;
+    value_format_name: duration_hours
+    description: "Hours a ticket was in HRX To Execute status"
+  }
+
+  dimension: total_hours_as_escalated {
+    type: number
+    group_label: "Time on status - hours"
+    sql: coalesce(${TABLE}."TOTAL_HOURS_AS_ESCALATED",0) ;;
+    value_format_name: duration_hours
+    description: "Hours a ticket was in Escalated status"
+  }
+
+  dimension: total_hours_as_approval_required {
+    type: number
+    group_label: "Time on status - hours"
+    sql: coalesce(${TABLE}."TOTAL_HOURS_AS_APPROVAL_REQUIRED",0) ;;
+    value_format_name: duration_hours
+    description: "Hours a ticket was in Approval Required status"
+  }
+
 
   # Business hours (weekends excluded)
 
@@ -364,6 +396,68 @@ view: dim_jira_status_duration {
     sql: coalesce(${TABLE}."TOTAL_BUSINESS_HOURS_AS_PENDING_CUSTOMER",0) ;;
     value_format_name: duration_hours
     description: "Business Hours a ticket was in Pending Customer status"
+  }
+
+  dimension: total_business_hours_as_pending_external_party {
+    type: number
+    group_label: "Time on status - hours"
+    sql: coalesce(${TABLE}."TOTAL_BUSINESS_HOURS_AS_PENDING_EXTERNAL_PARTY",0) ;;
+    value_format_name: duration_hours
+    description: "Business Hours a ticket was in Pending External Party status"
+  }
+
+  dimension: total_business_hours_as_hrx_to_execute {
+    type: number
+    group_label: "Time on status - hours"
+    sql: coalesce(${TABLE}."TOTAL_BUSINESS_HOURS_AS_HRX_TO_EXECUTE",0) ;;
+    value_format_name: duration_hours
+    description: "Business Hours a ticket was in HRX To Execute status"
+  }
+
+  dimension: total_business_hours_as_escalated {
+    type: number
+    group_label: "Time on status - hours"
+    sql: coalesce(${TABLE}."TOTAL_BUSINESS_HOURS_AS_ESCALATED",0) ;;
+    value_format_name: duration_hours
+    description: "Business Hours a ticket was in Escalated status"
+  }
+
+  dimension: total_business_hours_as_approval_required {
+    type: number
+    group_label: "Time on status - hours"
+    sql: coalesce(${TABLE}."TOTAL_BUSINESS_HOURS_AS_APPROVAL_REQUIRED",0) ;;
+    value_format_name: duration_hours
+    description: "Business Hours a ticket was in Approval Required status"
+  }
+
+  ############  Count DIMENSIONS   ##################
+
+  dimension: total_times_as_new {
+    type: number
+    group_label: "Times on 'new' status"
+    sql: coalesce(${TABLE}."TOTAL_TIMES_AS_NEW",0) ;;
+    description: "Times a ticket was in 'New' status"
+  }
+
+  dimension: total_times_as_in_progress {
+    type: number
+    group_label: "Times on 'in progress' status"
+    sql: coalesce(${TABLE}."TOTAL_TIMES_AS_IN_PROGRESS",0) ;;
+    description: "Times a ticket was in 'in progress' status"
+  }
+
+  dimension: total_times_as_pending_requestor {
+    type: number
+    group_label: "Times on 'Pending Requestor' status"
+    sql: coalesce(${TABLE}."TOTAL_TIMES_AS_PENDING_REQUESTOR",0) ;;
+    description: "Times a ticket was in 'Pending Requestor' status"
+  }
+
+  dimension: total_times_as_pending_customer {
+    type: number
+    group_label: "Times on 'Pending Customer' status"
+    sql: coalesce(${TABLE}."TOTAL_TIMES_AS_PENDING_CUSTOMER",0) ;;
+    description: "Times a ticket was in 'Pending Customer' status"
   }
 
 ############  CUSTOM DIMENSIONS   ##################
