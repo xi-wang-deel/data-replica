@@ -10,5 +10,6 @@ A dictionary to map status to value, based on dim_profile:
 {
     team_status: team_status,
     org_status: org_status,
+    deel_hr_enabled: deel_hr_enabled,
     created_at: created_at
 {% enddocs %}
