@@ -110,17 +110,17 @@ view: dim_legal_entity {
 
   ##### MEASURES #####
 
-  measure: count {
+  measure: count_entities {
     type: count
     drill_fields: [legal_entity_name]
   }
 
-  measure: count_entities {
+  measure: count_distinct_entities {
     type: count_distinct
     sql: ${legal_entity_id} ;;
   }
 
-  measure: count_organizations {
+  measure: count_distinct_organizations {
     type: count_distinct
     sql: ${organization_id} ;;
   }
@@ -128,7 +128,7 @@ view: dim_legal_entity {
   measure: entities_per_organization {
     type: number
     value_format: "0.00"
-    sql: ${count_entities} / nullif(${count_organizations},0);;
+    sql: ${count_distinct_entities} / nullif(${count_distinct_organizations},0);;
   }
 
 }
