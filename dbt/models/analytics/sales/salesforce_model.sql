@@ -64,7 +64,7 @@ atm as (
 qualify row_number() over(partition by account_id order by account_id) = 1
 )
 
-select
+select distinct
     -- LEADS SECTION
     l.lead_id,
     l.lead_created_date,
@@ -91,6 +91,8 @@ select
     -- SHARED SECTION
     l.lead_source as lead_source,
     l.last_activity_date as lead_last_activity_date,
+    o.potential_to_close,
+    o.partner_stack_lead_key,
     o.lead_source as opp_lead_source,
     a.source as account_source,
     coalesce(l.lead_source,o.lead_source,a.source) as shared_source,
@@ -173,8 +175,6 @@ select
     o.client_first_payment_date,
     o.amount,
     o.last_activity_date as opportunity_last_activity_date,
-    o.potential_to_close,
-    o.partner_stack_lead_key,
     oli.line_item_mrr_expected as total_sf_mrr_expected,
     oli.hr_mrr_expected as total_hr_mrr_expected,
     oli.mobility_mrr_expected as total_mobility_mrr_expected,
@@ -238,6 +238,7 @@ from
             and ppm.account_record_type = 'Partner/Alliance'
     left join {{ ref('dim_partnerships_manager') }} as pm
         on pm.account_id = a.account_id
-    left join pricebook_partnership_manager as pricebook
+    left join {{ ref('dim_partnerships_manager') }} as pricebook
         on lower(coalesce(l.partner_ref_code, o.partner_ref_code, a.partner_ref_code)) = pricebook.partner_ref_code
             and pricebook.partner_ref_code is not null
+            and pricebook.account_record_type = 'Partner/Alliance'
