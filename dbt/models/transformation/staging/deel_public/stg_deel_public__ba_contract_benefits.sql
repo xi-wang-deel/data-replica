@@ -10,7 +10,7 @@
 
 with final as (
   select
-		-- IDs
+    -- IDs
     id as ba_contract_benefit_id,
     selected_benefit_provider_id,
     selected_benefit_provider_plan_id,
@@ -45,12 +45,12 @@ with final as (
     created_at,
     updated_at,
     enrolled_at,
+    deleted_at,
     benefit_enrollment_window_starts_at,
     benefit_enrollment_window_ends_at,
     first_billing_date as first_billing_at
     -- Semi-structured data
-	from
-		{{ source('deel_public', 'ba_contract_benefits') }}
+  from {{ source('deel_public', 'ba_contract_benefits') }}
   where _fivetran_deleted = false
 )
 

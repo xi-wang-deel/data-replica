@@ -2938,13 +2938,17 @@ Whether the plan is HSA compatible or not. This means that an employee enrolled 
 This column provides coverage limit details for insurance plans, helping users compare and select the best plan based on their needs
 {% enddocs %}
 
-
 # stg_deel_public__teams
 
 {% docs  stg_deel_public_teams__is_hris_approve_enabled %}
 when true - requires edits on HRIS to be approved by HRIS approver
 {% enddocs %}
 
+# stg_deel_public__ba_contract_benefit_offerings
+
+{% docs  stg_deel_public__ba_contract_benefit_offerings__ba_contract_benefit_offering_id %}
+The contract benefit this offering is for on the client selection side
+{% enddocs %}
 
 # stg_deel_public__hris_change_request_fields
 
