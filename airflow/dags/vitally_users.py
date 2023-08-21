@@ -11,6 +11,7 @@ from airflow_utils import make_request, write_dict_csv
 
 
 class VitallyUsersOpperator(BaseOperator):
+
     tables = {}
     base_url = "https://rest.vitally.io/resources"
 
@@ -50,7 +51,7 @@ class VitallyUsersOpperator(BaseOperator):
             "false",
             'Set to "true" to fully refresh the vitally api dataset',
         )
-        query = prep_copy_file(s3, csv_files, "vitally", create_new_columns=True)
+        query = prep_copy_file(s3, csv_files, "vitally")
 
         # Add api notes if not in the list - (This is needed to avoid sending
         # repeated termination ontes notifications)
