@@ -105,7 +105,7 @@ select
     p.kyc as kyc_status,
     -- Other statuses
     ci.has_active_contract,
-    ls.status = 'blocked' as is_blocked,
+    u.is_blocked,
     split_part(p.email, '@', -1) = 'deel.com' as is_deeler,
     u.verified_at is not null as is_verified
 from
@@ -125,11 +125,8 @@ from
     -- profile filters
     left join attackers_ids att
         on att.profile_id = p.profile_id
-    left join {{ ref('stg_test_profiles') }} testp
-        on testp.test_profile_id = p.profile_id
 where 
     att.profile_id is null
-    and testp.test_profile_id is null
     {% if is_incremental() %}
     and p.created_at > (select max(created_at) from {{ this }})
     {% endif %}
