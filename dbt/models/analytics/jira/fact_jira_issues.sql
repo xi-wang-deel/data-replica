@@ -313,15 +313,24 @@ final as (
             when ji.project_key = 'OSHD' and ji.issue_type != 'Subtask' then 'main'
         end as oshd_main_or_escalated,
         otm.payments_oshd_tier,
+
         otm.payin_oshd_tier,
         otm.payin_oshd_tier_3,
         otm.payout_oshd_tier,
+
+        -- TODO: Add these in a later PR
+        --otm.payouts_contractors_oshd_tier,
+        --otm.payouts_eor_gp_payouts_oshd_tier,
+        --otm.payouts_contractors_oshd_tier_3,
+        --otm.payouts_eor_gp_payouts_oshd_tier_3,
         otm.payout_oshd_tier_3,
+
         otm.deel_card_oshd_tier,
         otm.deel_card_oshd_tier_3,
         otm.deel_advance_oshd_tier,
         otm.deel_advance_oshd_tier_3,
         otm.deel_undefined_card_and_advance_oshd_tier_3,
+
         otm.onboarding_oshd_tier,
         otm.platform_oshd_tier,
         otm.contracts_core_oshd_tier,

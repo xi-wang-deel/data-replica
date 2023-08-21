@@ -4,13 +4,23 @@
     tags = ["jira"]
 ) }}
 
-{% set custom_field_id_list = ('customfield_12417', 'customfield_10777', 'customfield_12443', 'customfield_10627', 'customfield_11213', 'customfield_12413', 'customfield_10779', 'customfield_10883', 'customfield_10980', 'customfield_10460', 'customfield_10461', 'customfield_10463', 'customfield_10675', 'customfield_10441', 'customfield_10788', 'customfield_10787', 'customfield_10438', 'customfield_10444', 'customfield_10442', 'customfield_10453', 'customfield_10454', 'customfield_10615', 'customfield_12456', 'customfield_10937', 'customfield_10611', 'customfield_10010', 'customfield_12657', 'customfield_12656') %}
-
-
 with active_issue_field_history as ( -- noqa: PRS
     select *
     from {{ ref('stg_jira_deel__issue_field_history') }} -- noqa: PRS
-    where field_id in {{ custom_field_id_list }}
+    where field_id in (
+            -- Escalate to
+            'customfield_12656',
+            -- L1<>L2 Domain Custom Field
+            'customfield_12417',
+            -- Main-category
+            'customfield_10777', 'customfield_12443', 'customfield_10627', 'customfield_11213', 'customfield_12413', 'customfield_10779', 'customfield_10883', 'customfield_10980',
+            -- Request Type
+            'customfield_10010',
+            -- Sub-category
+            'customfield_10460', 'customfield_10461', 'customfield_10675', 'customfield_10463', 'customfield_10441', 'customfield_10788', 'customfield_10787', 'customfield_10438', 'customfield_10444', 'customfield_10442', 'customfield_10453', 'customfield_10454', 'customfield_10615', 'customfield_12456', 'customfield_10937', 'customfield_10611',
+            -- Team
+            'customfield_12657'
+        )
     and is_active = true
 ),
 
@@ -21,9 +31,14 @@ int_jira_changelogs_fields as (
         min(iff(ijc.field_name = 'Team Handling', ijc.field_option_name, null)) as team_handling,
         min(iff(ijc.field_name = 'Team  Handling', ijc.field_option_name, null)) as team__handling,
         min(iff(ijc.field_name = 'Team Handling', ijc.field_option_name, null)) as team_handling_last_update_at,
-        min(iff(ijc.field_name = 'Team  Handling', ijc.field_option_name, null)) as team__handling_last_update_at
+        min(iff(ijc.field_name = 'Team  Handling', ijc.field_option_name, null)) as team__handling_last_update_at,
+        min(iff(ijc.field_name = 'Team resolved the issue', ijc.field_option_name, null)) as team_resolved_the_issue,
+        min(iff(ijc.field_name = 'Team', ijc.field_option_name, null)) as team,
+        min(iff(ijc.field_name = 'Domain', ijc.field_option_name, null)) as domain,
+        min(iff(ijc.field_name = 'L1<>L2 Domain Custom Field', ijc.field_option_name, null)) as l1_l2_domain_custom_field
     from {{ ref('int_jira_changelogs') }} as ijc
-    where ijc.field_name in ('Main-category - Payments', 'Team Handling', 'Team  Handling', 'Team Handling', 'Team  Handling')
+    where ijc.field_name in ('Main-category - Payments', 'Team Handling', 'Team  Handling', 'Team Handling', 'Team  Handling',
+                            'Team resolved the issue', 'Team', 'Domain', 'L1<>L2 Domain Custom Field')
         and ijc.update_is_active = 'TRUE'
         and ijc.field_option_name is not null
     group by 1
@@ -178,19 +193,13 @@ payments_oshd_tier as (
 payin_oshd_tier as (
     select
         th.issue_id,
-        case when (
-                (issue_type in ('FinTech - Invoices', 'FinTech - Fraudulent Contractor Invoice Reversal')
-                    AND (th.team__handling in ('FinTech Operations Team', 'Technical Operations Team', 'Fintech Customer Operations Team', 'Payments Operations Team')
-                        OR th.team_handling in ('Fintech Ops', 'Technical Operations')))
-                    OR
-                (issue_type in ('TechOps - Contracts','TechOps - Invoices','TechOps - Deposit Refunds','TechOps - EOR','TechOps - Other')
-                    AND (th.team__handling in ('Cards Operations Team', 'FinTech Operations Team', 'Payments Operations Team')
-                        OR th.team_handling in ('Fintech Ops')))
-                    OR
-                (issue_type = 'TechOps - Payments'
-                    AND th.main_category__payments in ('Client Invoices & Payment')
-                    AND (th.team_handling in ('Technical Operations', 'Fintech Ops')))
-                    )
+        case when true
+                and issue_type in ('FinTech - Invoices') or (issue_type in ('TechOps - Payments') and main_category__payments = 'Client Invoices & Payment')
+                and (th.team__handling in ('FinTech Operations Team', 'Technical Operations Team', 'Fintech Customer Operations Team')
+                    or th.team_handling in ('Fintech Ops', 'Technical Operations')
+                    or th.team_resolved_the_issue in ('Fintech Customer Operations')
+                    or th.team in ('Fintech Support')
+                )
             then 'Tier 2' end as payin_oshd_tier
     from
         int_jira_changelogs_fields as th
@@ -223,6 +232,8 @@ updated_oshd_tiers as (
 
         -- TIER 3 definitions (updated):
         case when aifhf.sop_team = 'Pay-Ins' and aifhf.sop_escalate_to = 'Pay-Ins' then 'Tier 3' end as payin_oshd_tier_3,
+
+        -- We have to further split Pay-Outs to Contractors and EOR/GP Payouts
         case when aifhf.sop_team = 'Pay-Outs' and aifhf.sop_escalate_to = 'Pay-Outs' then 'Tier 3' end as payout_oshd_tier_3,
         -- This is not enough here, we'll need to further split Deel Card & Advance to separate categories with further mapping:
         --case when aifhf.sop_team = 'Deel Card & Advance' and aifhf.sop_escalate_to = 'Deel Card & Advance' then 'Tier 3' end as deel_card_and_advance_oshd_tier_3,
@@ -260,34 +271,30 @@ deel_card_oshd_tier as (
     select
         th.issue_id,
         -- TIER 2 definition:
-        case when (
-                (issue_type in ('FinTech - Deel Card')
-                    AND (th.team__handling in ('FinTech Operations Team', 'Technical Operations Team', 'Fintech Customer Operations Team', 'Payments Operations Team', 'Cards Operations Team')
-                        OR th.team_handling in ('Fintech Ops', 'Technical Operations')))
-                    OR
-                (issue_type = 'TechOps - Payments'
-                    AND th.main_category__payments in ('Deel Card')
-                    AND (th.team__handling in ('Cards Operations Team', 'Fintech Customer Operations Team', 'FinTech Operations Team', 'Technical Operations Team') or th.team_handling in ('Technical Operations', 'Fintech Ops')))
-                    )
+        case when true
+                and issue_type in ('FinTech - Deel Card') or (issue_type in ('TechOps - Payments') and main_category__payments = 'Deel Card')
+                and (th.team__handling in ('FinTech Operations Team', 'Technical Operations Team', 'Fintech Customer Operations Team')
+                    or th.team_handling in ('Fintech Ops', 'Technical Operations')
+                    or th.team_resolved_the_issue in ('Fintech Customer Operations')
+                    or th.team in ('Fintech Support')
+                )
             then 'Tier 2' end as deel_card_oshd_tier
     from
         int_jira_changelogs_fields as th
         left join issues as i
-            on th.issue_id = i.issue_id
+           on th.issue_id = i.issue_id
 ),
 
 deel_advance_oshd_tier as (
     select
         th.issue_id,
-        case when (
-                (issue_type in ('FinTech - Deel Advance')
-                    AND (th.team__handling in ('FinTech Operations Team', 'Technical Operations Team', 'Fintech Customer Operations Team', 'Payments Operations Team')
-                        OR th.team_handling in ('Fintech Ops', 'Technical Operations')))
-                    OR
-                (issue_type = 'TechOps - Payments'
-                    AND th.main_category__payments in ('Deel Advance')
-                    AND (th.team__handling in ('Technical Operations') or th.team_handling in ('Fintech Ops')))
-                    )
+        case when true
+                and issue_type in ('FinTech - Deel Advance') or (issue_type in ('TechOps - Payments') and main_category__payments = 'Deel Advance')
+                and (th.team__handling in ('FinTech Operations Team', 'Technical Operations Team', 'Fintech Customer Operations Team')
+                    or th.team_handling in ('Fintech Ops', 'Technical Operations')
+                    or th.team_resolved_the_issue in ('Fintech Customer Operations')
+                    or th.team in ('Fintech Support')
+                )
             then 'Tier 2' end as deel_advance_oshd_tier
     from
         int_jira_changelogs_fields as th
@@ -484,30 +491,14 @@ shield_oshd_tier as (
 integrations_oshd_tier as (
     select
         th.issue_id,
-        case
-        -- If both "Team Handling" and "Team  Handling" are relevant, the team that updated last is the relevant
-        when (team_handling_last_update_at is not null) and (team__handling_last_update_at is not null) then
-            case
-            when team__handling_last_update_at > team_handling_last_update_at then
-                -- TIER 3 definitions:
-                    case when i.issue_type in ('TechOps - Contracts', 'TechOps - Deposit Refunds', 'TechOps - EOR', 'TechOps - Home', 'TechOps - Integrations', 'TechOps - Invoices', 'TechOps - Onboarding', 'TechOps - Other', 'TechOps - Platform', 'TechOps - Sorted', 'Subtask') and th.team_handling = 'Integrations Team' then 'Tier 3' end
-            else
-             coalesce(
-                -- TIER 2 definitions:
-                    case when i.issue_type = 'TechOps - Integrations' and th.team_handling = 'Technical Operations' then 'Tier 2' end,
-                -- TIER 3 definitions:
-                    case when i.issue_type in ('TechOps - Contracts', 'TechOps - Deposit Refunds', 'TechOps - EOR', 'TechOps - Home', 'TechOps - Integrations', 'TechOps - Invoices', 'TechOps - Onboarding', 'TechOps - Other', 'TechOps - Platform', 'TechOps - Sorted', 'Subtask') and th.team_handling = 'Integrations Team' then 'Tier 3' end
-                    )
-            end
-        -- In any other case, we use the following definition:
-        else
-            coalesce(
-                -- TIER 3 definitions:
-                case when i.issue_type in ('TechOps - Contracts', 'TechOps - Deposit Refunds', 'TechOps - EOR', 'TechOps - Home', 'TechOps - Integrations', 'TechOps - Invoices', 'TechOps - Onboarding', 'TechOps - Other', 'TechOps - Platform', 'TechOps - Sorted', 'Subtask') and th.team_handling = 'Integrations Team' then 'Tier 3' end,
-                -- TIER 2 definitions:
-                case when i.issue_type = 'TechOps - Integrations' and th.team_handling = 'Technical Operations' then 'Tier 2' end
-                )
-        end as integrations_oshd_tier
+        -- Here, TIER 3 should take precedence as per Guilherme Viana
+        coalesce(
+            -- TIER 3 definition:
+            case when issue_type = 'TechOps - Integrations' and (th.team_handling in ('Integrations Team') or th.team = 'Integrations') then 'Tier 3' end,
+            -- TIER 2 definition:
+            case when issue_type = 'TechOps - Integrations' and (th.team_handling in ('Technical Operations') or th.team = 'Technical Support') then 'Tier 2' end
+            )
+        as integrations_oshd_tier
     from
         int_jira_changelogs_fields as th
         left join issues as i
@@ -519,9 +510,9 @@ api_oshd_tier as (
         th.issue_id,
         coalesce(
             -- TIER 3 definitions:
-            case when i.issue_type = 'TechOps - Product API' and th.team_handling = 'Product API Team' then 'Tier 3' end,
+            case when (i.issue_type = 'TechOps - Product API' and th.team_handling = 'Product API Team') or th.team = 'Product API' then 'Tier 3' end,
             -- TIER 2 definitions:
-            case when i.issue_type = 'TechOps - Product API' and th.team_handling = 'Technical Operations' then 'Tier 2' end
+            case when i.issue_type = 'TechOps - Product API' and (th.team_handling = 'Technical Operations' or th.team = 'Technical Support') then 'Tier 2' end
         ) as api_oshd_tier
     from
         int_jira_changelogs_fields as th
@@ -571,24 +562,50 @@ combine as (
     select
         ilsp.issue_id,
         pot.payments_oshd_tier,
+
+        -- Pay-Ins
         piot.payin_oshd_tier,
+        --piot.payin_oshd_tier_3,
         uot.payin_oshd_tier_3,
+
+        -- Pay-Outs
+        poot.payout_oshd_tier,
+        --poot.payouts_contractors_oshd_tier, -- TODO: Add these later
+        --poot.payouts_eor_gp_payouts_oshd_tier,
         uot.payout_oshd_tier_3,
+        --poot.payouts_contractors_oshd_tier_3,
+        --poot.payouts_eor_gp_payouts_oshd_tier_3,
+
+        -- Deel Card & Advance
+        daot.deel_advance_oshd_tier,
+        dcot.deel_card_oshd_tier,
         uot.deel_advance_oshd_tier_3,
         uot.deel_card_oshd_tier_3,
         uot.deel_undefined_card_and_advance_oshd_tier_3,
-        poot.payout_oshd_tier,
-        dcot.deel_card_oshd_tier,
-        daot.deel_advance_oshd_tier,
-        oot.onboarding_oshd_tier,
-        plot.platform_oshd_tier,
-        ccot.contracts_core_oshd_tier,
-        eot.extra_oshd_tier,
-        sot.shield_oshd_tier,
-        iot.integrations_oshd_tier,
-        aot.api_oshd_tier,
-        eort.eor_oshd_tier
 
+        -- Onboarding
+        oot.onboarding_oshd_tier,
+
+        -- Platform
+        plot.platform_oshd_tier,
+
+        -- Contracts Core
+        ccot.contracts_core_oshd_tier,
+
+        -- Extra
+        eot.extra_oshd_tier,
+
+        -- Shield
+        sot.shield_oshd_tier,
+
+        -- Integrations
+        iot.integrations_oshd_tier,
+
+        -- API
+        aot.api_oshd_tier,
+
+        -- EOR
+        eort.eor_oshd_tier
     from
         issues as ilsp
     left join payments_oshd_tier as pot

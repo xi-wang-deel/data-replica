@@ -38,6 +38,8 @@ oshd_tickets as (
         sum(case when oshd.payin_oshd_tier = 'Tier 2' then 1 else 0 end) as payin_oshd_tier2_tickets,
         sum(case when oshd.payout_oshd_tier_3 = 'Tier 3' then 1 else 0 end) as payout_oshd_tickets,
         sum(case when oshd.payout_oshd_tier = 'Tier 2' then 1 else 0 end) as payout_oshd_tier2_tickets,
+        --sum(case when oshd.payouts_contractors_oshd_tier = 'Tier 2' then 1 else 0 end) as payouts_contractors_oshd_tier2_tickets, -- TODO: Add these later
+        --sum(case when oshd.payouts_eor_gp_payouts_oshd_tier = 'Tier 2' then 1 else 0 end) as payouts_eor_gp_payouts_oshd_tier2_tickets,
         sum(case when oshd.deel_card_oshd_tier_3 = 'Tier 3' then 1 else 0 end) as deel_card_oshd_tickets,
         sum(case when oshd.deel_card_oshd_tier = 'Tier 2' then 1 else 0 end) as deel_card_oshd_tier2_tickets,
         sum(case when oshd.deel_advance_oshd_tier_3 = 'Tier 3' then 1 else 0 end) as deel_advance_oshd_tickets,
@@ -196,6 +198,8 @@ select
     e.payin_oshd_tickets,
     e.payin_oshd_tier2_tickets,
     e.payout_oshd_tickets,
+    --e.payouts_contractors_oshd_tier2_tickets, -- TODO: Add these later
+    --e.payouts_eor_gp_payouts_oshd_tier2_tickets,
     e.payout_oshd_tier2_tickets,
     e.deel_card_oshd_tickets,
     e.deel_card_oshd_tier2_tickets,
