@@ -594,6 +594,12 @@ models:
         description: |
           {{ doc("int_all_contracts_activation_dates__is_active_now") }}
 
+      - name: i9_sections_1_status
+        description: "I9 section 2 status"
+
+      - name: i9_sections_2_status
+        description: "I9 section 2 status"
+
 
   - name: fact_draft_contracts
     description: "Fact table for contract drafts"

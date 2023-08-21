@@ -379,7 +379,10 @@ select
     -- Activity info for contracts
     cad.activated_at,
     cad.deactivated_at,
-    cad.is_active_now as is_contract_currently_active_now
+    cad.is_active_now as is_contract_currently_active_now,
+    -- I9 statuses
+    i9_sections_2.status as i9_sections_2_status,
+    i9_sections_1.status as i9_sections_1_status
 from
     contracts_with_last_info as cs
     left join {{ ref('base_team') }} as bt
@@ -464,5 +467,10 @@ from
         on cs.contract_oid = hbc.contract_oid
     left join {{ ref('int_all_contracts_activation_dates') }} as cad
         on cs.contract_oid = cad.contract_oid
+    left join {{ ref('i9_sections_2') }} as i9_sections_2
+        on i9_sections_2.contract_id = cs.contract_id
+    left join {{ ref('i9_sections_1') }} as i9_sections_1
+        on i9_sections_1.contract_id = cs.contract_id
     left join gp_contract_start_date as gp
         on gp.contract_oid = cs.contract_oid
+
