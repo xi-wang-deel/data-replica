@@ -42,7 +42,6 @@ with final as (
     where
         true
         and _fivetran_deleted = false
-        and deleted_at is null
 )
 
 select *
