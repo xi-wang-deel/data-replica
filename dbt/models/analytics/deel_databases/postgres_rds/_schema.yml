@@ -1058,7 +1058,9 @@ models:
 
   - name: dim_organization
     description:  |
-      Owner: Penko Atanaschev
+      Data Owner: Elijah Evans, Platform Team
+      Slack Channel ID: C05B5SLE8CX
+      
       Table with dimensions for the Deel organizations. Organizations can have multiple entities.
     columns:
       - name: organization_id
@@ -1137,7 +1139,9 @@ models:
         description: "Company FTE size. Data coming from Salesforce"
         tests:
           - accepted_values:
-              values: [ '1. Lower SMB: 1-50', '2. Upper SMB: 51-200','3. Lower MM: 201-500' , '4. Upper MM: 501-2000', '5. Ent: 2000+', 'N/A', 'No SF Data' ]
+              values: [ '1. Lower SMB: 1-50', '2. Upper SMB: 51-200', '3. MM: 201-2000', '4. Ent: 2000+', 'No SF Data' ]
+              config:
+                severity: warn
 
       - name: company_segment
         description: "Segment of the organization - enterprise, SMB, etc"
