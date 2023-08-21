@@ -85,20 +85,22 @@ view: attribution {
         when ${TABLE}."UTM_MEDIUM" = 'paid-social' then 'other_paid-social'
         when ${TABLE}."UTM_MEDIUM" = 'paid-search' and ${TABLE}."UTM_SOURCE" = 'google' then 'paid-search / google'
         when ${TABLE}."UTM_MEDIUM" = 'paid-search' and ${TABLE}."UTM_SOURCE" = 'bing' then 'paid-search / bing'
-        when ${TABLE}."UTM_MEDIUM" = 'paid-listicle' and ${TABLE}."UTM_SOURCE" = 'matchr' then 'paid-listicle'
+        when ${TABLE}."UTM_MEDIUM" = 'paid-listicle' then 'paid-listicle'
         when ${TABLE}."UTM_MEDIUM" = 'paid-company-listing' then 'paid-company-listing'
         when ${TABLE}."UTM_MEDIUM" = 'sponsored-newsletter' then 'sponsored-newsletter'
         when ${TABLE}."UTM_MEDIUM" = 'paid-content-syndication' then 'paid-content-syndication'
         when ${TABLE}."UTM_MEDIUM" in ('paid-video', 'article', 'display', 'native-ads') then 'other_paid'
         --old utm sources. They will be supported until 1st of August.
         when ${TABLE}."UTM_MEDIUM" = 'cpc' and ${TABLE}."UTM_SOURCE" = 'google' then 'paid-search / google'
-        when (${TABLE}."UTM_MEDIUM" = 'cpc' or ${TABLE}."UTM_MEDIUM" = 'cpm') and ${TABLE}."UTM_SOURCE" = 'facebook' then 'paid-social / facebook'
+        when ${TABLE}."UTM_MEDIUM" in ('cpc', 'cpm', 'paid') and ${TABLE}."UTM_SOURCE" = 'facebook' then 'paid-social / facebook'
+        when ${TABLE}."UTM_MEDIUM" = 'facebook' and ${TABLE}."UTM_SOURCE" = 'paid-social' then 'paid-social / facebook'
         when ${TABLE}."UTM_MEDIUM" = 'cpc' and ${TABLE}."UTM_SOURCE" = 'bing' then 'paid-search / bing'
-        when (${TABLE}."UTM_MEDIUM" = 'cpc' or ${TABLE}."UTM_MEDIUM" = 'cpm') and ${TABLE}."UTM_SOURCE" = 'linkedin' then 'paid-social / linkedin'
+        when ${TABLE}."UTM_MEDIUM" in ('cpc', 'cpm', 'paid') and ${TABLE}."UTM_SOURCE" = 'linkedin' then 'paid-social / linkedin'
         when ${TABLE}."UTM_SOURCE" in ('selectsoftwarereviews', 'mvf-global', 'peoplemanagingpeople', 'naturalint', 'recruiterslineup') then 'paid-listicle'
         when ${TABLE}."UTM_MEDIUM" = 'cpc' and ${TABLE}."UTM_SOURCE" = 'capterra' then 'paid-company-listing'
-        when ${TABLE}."UTM_MEDIUM" = 'email-newsletter' then 'sponsored-newsletter'
+        when ${TABLE}."UTM_MEDIUM" = 'email-newsletter' or ${TABLE}."UTM_SOURCE" = 'hrgrapevine' then 'sponsored-newsletter'
         when ${TABLE}."UTM_MEDIUM" = 'company_profile' then 'paid-company-listing'
+        when ${TABLE}."UTM_MEDIUM" = 'other_paid' then 'other_paid'
         else 'other' end;;
   }
 
@@ -590,7 +592,7 @@ view: attribution {
 
   set: drill_set {
     fields: [touchpoint_id, prospect_id, contact_id, lead_id, opportunity_id, utm_medium, utm_source, marketing_campaigns.campaign_name, lead_source, lead_source_details, prospect_country_name, prospect_company_size,
-      prospect_multiplier, opportunity_multiplier, prospect_created_date, marketing_qualified_date, sales_working_date, sales_qualified_date, opportunity_close_date]
+      prospect_multiplier, opportunity_multiplier, touched_date,  prospect_created_date, marketing_qualified_date, sales_working_date, sales_qualified_date, opportunity_close_date]
   }
 
   measure: count {
