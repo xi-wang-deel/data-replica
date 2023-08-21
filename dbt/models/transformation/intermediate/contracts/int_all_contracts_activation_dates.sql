@@ -48,7 +48,7 @@ hris_activation_deactivation as (
         contract_type,
         created_at as activated_at, -- activation date when contract is loaded to the HR platform
         to_timestamp_ntz(case when completion_date <= current_timestamp() then completion_date end) as deactivated_at,
-        iff(completion_date <= current_timestamp() and created_at is not null, true, false) as is_active_now
+        iff(current_timestamp() between created_at and completion_date, true, false) as is_active_now
     from all_contracts
     where
         contract_type = 'hris_direct_employee'
@@ -60,7 +60,7 @@ gp_activation_deactivation as (
         c.contract_type,
         to_timestamp_ntz(gp.first_cycle_generated_start_date) as activated_at, -- activation date based on deel starts doing payroll
         to_timestamp_ntz(last_day(gp.last_cycle_generated_start_date)) as deactivated_at, -- deactivation date based on deel stops doing payroll
-        iff(gp.first_cycle_generated_start_date is not null and last_day(gp.last_cycle_generated_start_date) <= current_timestamp(), true, false) as is_active_now
+        iff(current_timestamp() between gp.first_cycle_generated_start_date and last_day(gp.last_cycle_generated_start_date), true, false) as is_active_now
     from {{ ref('int_gp_employments_enriched') }} gp
         left join all_contracts c
             on c.contract_oid = gp.contract_oid
