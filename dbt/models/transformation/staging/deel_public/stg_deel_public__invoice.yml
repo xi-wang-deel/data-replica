@@ -2,3 +2,18 @@ version: 2
 
 models:
   - name: stg_deel_public__invoice
+    description: |
+      Data Owner: Trevor Pahigian, Revenue & Growth
+      
+      Slack Channel ID: C05B2CB4THD
+
+      DEV Owner: 
+
+      Staging model for deel_public.invoice source.
+
+    columns:
+      - name: invoice_id
+        description: ''
+        tests:
+          - unique
+          - not_null
