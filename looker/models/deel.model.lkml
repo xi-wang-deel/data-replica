@@ -308,6 +308,20 @@ explore: fact_contracts {
     relationship: one_to_one
     sql_on: ${fact_eor_contracts.eor_id} = ${dim_eors.eor_id} ;;
   }
+  join: i9_sections_1 {
+    from: i9_sections_1
+    view_label: "I9 section 1"
+    type: left_outer
+    sql_on: ${fact_contracts.contract_id} = ${i9_sections_1.contract_id} ;;
+    relationship: one_to_many
+  }
+  join: i9_sections_2 {
+    from: i9_sections_2
+    view_label: "I9 section 2"
+    type: left_outer
+    sql_on: ${fact_contracts.contract_id} = ${i9_sections_2.contract_id} ;;
+    relationship: one_to_many
+  }
 }
 
 explore: child_invoices {

@@ -203,6 +203,11 @@ view: dim_organization {
     sql: ${TABLE}."LEGAL_COMPANY_NAME_CLEAN" ;;
   }
 
+  dimension: is_deel_inc {
+    type: yesno
+    sql: iff(${TABLE}."LEGAL_COMPANY_NAME_CLEAN" = 'Deel Inc', true, false) ;;
+  }
+
   dimension: is_fake_org {
     type: yesno
     sql: ${TABLE}."IS_FAKE_ORG" ;;

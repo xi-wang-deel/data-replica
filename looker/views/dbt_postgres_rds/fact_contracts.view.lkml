@@ -38,6 +38,39 @@ view: fact_contracts {
     sql: ${TABLE}."IS_ACTIVE_NOW" ;;
   }
 
+  dimension: is_contract_currently_active_now {
+    type: yesno
+    sql: ${TABLE}."IS_CONTRACT_CURRENTLY_ACTIVE_NOW" ;;
+  }
+
+  dimension_group: activated {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."ACTIVATED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: deactivated {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."DEACTIVATED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
   dimension: is_shielded {
     type: yesno
     sql: ${TABLE}."IS_SHIELDED" ;;
@@ -588,6 +621,26 @@ view: fact_contracts {
     sql: ${TABLE}."CUSTOM_TEMPLATE_ID" ;;
   }
 
+  dimension: created_date_category {
+    type: string
+    sql: ${TABLE}."CREATED_DATE_CATEGORY" ;;
+  }
+
+  dimension_group: gp_start {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."GP_START_DATE" AS TIMESTAMP_NTZ) ;;
+    description: "Date of GP contract start."
+  }
+
   ################
   # SETS
   ################
@@ -627,10 +680,6 @@ view: fact_contracts {
     ]
   }
 
-  dimension: created_date_category {
-    type: string
-    sql: ${TABLE}."CREATED_DATE_CATEGORY" ;;
-  }
 
   #####################
   # CUSTOM DIMENSIONS
@@ -858,6 +907,103 @@ view: fact_contracts {
     type: number
     value_format: "0.00"
     sql: datediff('hour', ${invited_contractor_at_raw}, ${contractor_signed_raw}) ;;
+  }
+
+
+  # FIELDS FOR I9 US VERIFICATION
+
+  dimension: i9_sections_1_status {
+    type: string
+    label: "I9 section 1 status"
+    sql: ${TABLE}."I9_SECTIONS_1_STATUS" ;;
+    html:
+    {% if value == 'approved' %}
+      <div style="color: black; background-color: #9CBA69; font-size:100%; text-align:center">{{ rendered_value }}</div>
+    {% else %}
+      <div style="color: black; font-size:100%; text-align:center">{{ rendered_value }}</div>
+    {% endif %} ;;
+  }
+
+  dimension: i9_sections_2_status {
+    type: string
+    label: "I9 section 2 status"
+    sql: ${TABLE}."I9_SECTIONS_2_STATUS" ;;
+    html:
+    {% if value == 'approved' %}
+      <div style="color: black; background-color: #9CBA69; font-size:100%; text-align:center">{{ rendered_value }}</div>
+    {% else %}
+      <div style="color: black; font-size:100%; text-align:center">{{ rendered_value }}</div>
+    {% endif %} ;;
+  }
+
+  dimension: is_new_i9_process {
+    group_label: "I9 dimensions - US only"
+    type: yesno
+    sql: case
+          when ${contract_type} = 'employee' and ${client_signed_date} >= '2023-08-01'::date then true
+          when ${contract_type} = 'global_payroll' and ${gp_start_date} >= '2023-08-16'::date then true
+          else false
+         end
+          ;;
+  }
+
+  dimension: is_i9_section_2_approved {
+    group_label: "I9 dimensions - US only"
+    type: yesno
+    sql: iff(${i9_sections_2_status} = 'approved', true, false) ;;
+  }
+
+  dimension: i9_deadline {
+    group_label: "I9 dimensions - US only"
+    type: date
+    sql: case
+            when ${country} = 'US' and ${is_new_i9_process} = 'no' and (${i9_sections_2_status} != 'approved' or ${i9_sections_2_status} is null) then '2023-08-31'::date
+            when ${contract_type} = 'employee' and ${country} = 'US' and ${is_new_i9_process} = 'yes' and (${i9_sections_2_status} != 'approved' or ${i9_sections_2_status} is null) then dateadd('day', 3, ${client_signed_date}::date)
+            when ${contract_type} = 'global_payroll' and ${country} = 'US' and ${is_new_i9_process} = 'yes' and (${i9_sections_2_status} != 'approved' or ${i9_sections_2_status} is null) then dateadd('day', 3, ${gp_start_date}::date)
+         end;;
+  }
+
+  dimension: i9_days_left_before_deadline {
+    group_label: "I9 dimensions - US only"
+    type: number
+    value_format_name: decimal_1
+    sql: iff(${country}= 'US', datediff('hour', current_timestamp(), ${i9_deadline}) / 24, null) ;;
+  }
+
+  dimension: i9_deadline_missed {
+    group_label: "I9 dimensions - US only"
+    type: yesno
+    sql: iff(${i9_days_left_before_deadline} < 0, true, false) ;;
+    html:
+    {% if value == 'Yes' %}
+      <div style="color: black; background-color: #e38b78; font-size:100%; text-align:center">{{ rendered_value }}</div>
+    {% else %}
+      <div style="color: black; font-size:100%; text-align:center">{{ rendered_value }}</div>
+    {% endif %} ;;
+  }
+
+  measure: count_i9_section_2_approved {
+    type: count
+    group_label: "I9 measures - US only"
+    filters: [is_i9_section_2_approved: "Yes"]
+  }
+
+  measure: count_i9_section_2_not_approved {
+    type: count
+    group_label: "I9 measures - US only"
+    filters: [is_i9_section_2_approved: "No", contract_type: "employee, global_payroll"]
+  }
+
+  measure: count_i9_section_2_not_approved_deadline_missed {
+    type: count
+    group_label: "I9 measures - US only"
+    filters: [is_i9_section_2_approved: "No", i9_deadline_missed: "Yes"]
+  }
+
+  measure: count_i9_section_2_not_approved_deadline_in_3_days {
+    type: count
+    group_label: "I9 measures - US only"
+    filters: [is_i9_section_2_approved: "No", i9_deadline_missed: "No", i9_days_left_before_deadline: "<=3"]
   }
 
   ###############
