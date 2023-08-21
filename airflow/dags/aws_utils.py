@@ -9,6 +9,7 @@ from airflow.models import Variable
 from airflow.hooks.base import BaseHook
 from airflow.providers.amazon.aws.hooks.s3 import S3Hook
 from airflow.providers.amazon.aws.hooks.base_aws import AwsBaseHook
+from snowflake_utils import get_table_column_names, add_column
 
 
 logging.basicConfig(
@@ -139,8 +140,8 @@ def prep_copy_file(
     archive_folder: str = None,
     archive: bool = True,
     do_truncate=True,
+    create_new_columns=False,
 ):
-
     # Remove the default after rebooking airflow
     raw_db = os.getenv("SNOWFLAKE_RAW_DB", "RAW")
     copy_sql = f"use schema {raw_db}.api;"
@@ -153,6 +154,17 @@ def prep_copy_file(
         filename = os.path.basename(file_path)
         table_name = filename.replace(".csv", "")
         headers = get_csv_headers(file_path)
+        if create_new_columns:
+            existing_columns = get_table_column_names(raw_db, "api", table_name)
+            headers_list = headers.replace('"', "").lower().split(",")
+            for x in existing_columns:
+                if x.lower() not in headers_list:
+                    add_column(
+                        database=raw_db,
+                        schema_name="api",
+                        table_name=table_name,
+                        col_name=x,
+                    )
         s3_stage = (
             "s3_stage" if Variable.get("is_prod", "false") == "true" else "dev_s3_stage"
         )
