@@ -86,7 +86,7 @@ final as (
         and (employee_bank_info.status) = 'approved'
     left join {{ ref('dim_employee_contract_additional_info') }} as employee_contract_additional_info
         on (ecb.employee_contract_id) = (employee_contract_additional_info.employee_contract_id)
-    where (ecb.employment_country) in ('DK', 'GB', 'ID', 'PT', 'SG') and (((
+    where (ecb.employment_country) in ('GB', 'ID', 'PT', 'SG', 'TH') and (((
               (to_date(case
               when (cast(eor_contract_benefits.ended_at as timestamp_ntz)) is not null then (cast(eor_contract_benefits.ended_at as timestamp_ntz))
               when (eor_termination_flows.status) = 'CANCELLED' then null
@@ -107,12 +107,19 @@ final as (
               and (cast(c.contractor_signed_at as timestamp_ntz)) is not null
               and (cast(ec.client_signed_at as timestamp_ntz)) is not null
               and (cast(ec.contractor_signed_at as timestamp_ntz)) is not null
-          ) and (eor.eor_type in ('affiliate', 'deel')) and (((benefit_provider.name) like '%Ben%' or (benefit_provider.name)
-            like '%ben%' or ((benefit_provider.name) like '%AdvanceCare%' or (benefit_provider.name) like '%advancecare%')
-            or ((benefit_provider.name) like '%Allianz Health%' or (benefit_provider.name) like '%Allianz%Health%' or ((benefit_provider.name)
-            like '%Tokio Marine%' or ((benefit_provider.name) like '%Great Eastern Life Insurance%' or (benefit_provider.name)
-            like '%Canada Life%')))) and ((benefit.name) is null or (benefit.name) = 'Healthcare' or (benefit.name) = 'Life Insurance')
-            and ((ct.profile_id) is not null and (provider_plan.provider_plan_id) is not null)))
+          ) and (eor.eor_type in ('affiliate', 'deel')) and
+            (
+                ((benefit_provider.name) like '%Ben%' or (benefit_provider.name) like '%ben%')
+                or ((benefit_provider.name) ilike '%AdvanceCare%' or (benefit_provider.name) like '%advancecare%')
+                or ((benefit_provider.name) like '%Allianz Health%' or (benefit_provider.name) like '%Allianz%Health%')
+                or ((benefit_provider.name) like '%Tokio Marine%')
+                or ((benefit_provider.name) like '%Great Eastern Life Insurance%')
+                or ((benefit_provider.name) like '%Canada Life%')
+            )
+            and
+                ((benefit.name) is null or (benefit.name) = 'Healthcare' or (benefit.name) = 'Life Insurance')
+            and (ct.profile_id) is not null
+            and (provider_plan.provider_plan_id) is not null)
     group by all -- noqa
 )
 
