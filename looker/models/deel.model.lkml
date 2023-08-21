@@ -1270,6 +1270,16 @@ explore: dim_healthcare_ben_out {
   label: "ThankBen Export"
 }
 
+explore: prepaid_billing_client_contracts {
+  label: "Prepaid Billing Client Contracts"
+  join: organization {
+    from: dim_organization
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${prepaid_billing_client_contracts.organization_id} = ${organization.id} ;;
+  }
+}
+
 # VALUE FORMATS
 
 named_value_format: currency_value_format {

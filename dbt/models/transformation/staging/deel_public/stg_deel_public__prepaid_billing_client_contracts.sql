@@ -1,0 +1,43 @@
+-- stg_deel_public__prepaid_billing_client_contracts.sql
+
+{{
+  config(
+    materialized = 'view',
+    schema = 'deel_public',
+    tags = ['daily']
+  )
+}}
+
+with final as (
+    select
+        -- IDs
+        id::int as prepaid_billing_client_contract_id,
+        organization_id::int as organization_id,
+        invoice_id::int as invoice_id,
+
+        -- Strings
+        contract_pdf_url::varchar(1000) as contract_pdf_url,
+        currency::varchar(4) as currency,
+        status as status,
+
+        -- Numerics
+        prepaid_amount_total::number(16,2) as prepaid_amount_total,
+        amount_granted::number(10,2) as amount_granted,
+
+        -- Booleans
+
+        -- Dates
+        start_date::timestamp_tz as start_date,
+        end_date::timestamp_tz as end_date,
+
+        -- Timestamps
+        created_at::timestamp_tz as created_at,
+        canceled_at::timestamp_tz as canceled_at,
+        updated_at::timestamp_tz as updated_at
+
+        -- Semi structured data
+    from {{ source('deel_public', 'prepaid_billing_client_contracts') }}
+)
+
+select *
+from final

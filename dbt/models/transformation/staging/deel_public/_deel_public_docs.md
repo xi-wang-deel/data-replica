@@ -2337,6 +2337,56 @@ FK to profile table for employee
 {% docs deel_public__payslips_created_at %}
 {% enddocs %}
 
+# stg_deel_public__prepaid_billing_client_contracts
+
+{% docs deel_public__prepaid_billing_client_contract_id %}
+Primary Key for the table
+{% enddocs %}
+
+{% docs deel_public__organization_id %}
+Reference to the organization that owns the contract
+{% enddocs %}
+
+{% docs deel_public__invoice_id %}
+Reference to the invoice created to charge the client
+{% enddocs %}
+
+{% docs deel_public__contract_pdf_url %}
+URL to the place where pdf contract signed by client is saved
+{% enddocs %}
+
+{% docs deel_public__currency %}
+Currency on which the client have to paid the prepaid amount
+{% enddocs %}
+
+{% docs deel_public__status %}
+At the creation of the contract it will be active, when the end date is reached it will be completed, if the contract is cancelled at any moment before completion it will be cancelled
+{% enddocs %}
+
+{% docs deel_public__prepaid_amount_total %}
+How much the client agreed to pay for the whole contract, it will be forecasted by sales depending on products usage
+{% enddocs %}
+
+{% docs deel_public__amount_granted %}
+The total amount granted to the client, the client will receive this amount plus the prepaid as credit for fees
+{% enddocs %}
+
+{% docs deel_public__start_date %}
+The contract is going to have this date as start date. At this date the invoice must be created. It could be the same or after the creation date
+{% enddocs %}
+
+{% docs deel_public__end_date %}
+Contracts have a duration length, the end date is calculated from the start date
+{% enddocs %}
+
+{% docs deel_public__created_at %}
+{% enddocs %}
+
+{% docs deel_public__canceled_at %}
+{% enddocs %}
+
+{% docs deel_public__updated_at %}
+{% enddocs %}
 
 
 # stg_deel_public__hris_termination_requests_prms
