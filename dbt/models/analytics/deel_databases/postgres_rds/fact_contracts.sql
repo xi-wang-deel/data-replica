@@ -215,6 +215,20 @@ has_background_check as (
         {{ ref('stg_deel_public__contract') }} as c
         left join {{ ref('stg_deel_public__background_checks') }} as bc
             on bc.contract_oid = c.contract_oid
+),
+
+gp_contract_start_date as (
+    select
+        de.contract_oid,
+        et.start_date as gp_start_date
+    from
+        {{ ref('stg_deel_employment__employments') }} as de
+        left join {{ ref('stg_deel_employment__employment_terms') }} as et
+            on et.employment_id = de.employment_id
+    where
+        de.gp_contract_id is not null
+        and et.status = 'ACTIVE'
+    qualify row_number() over (partition by de.contract_oid order by et.created_at desc) = 1
 )
 
 select
@@ -253,6 +267,7 @@ select
     cs.client_signed_at,
     cs.contractor_signed_at,
     cs.first_sign,
+    gp.gp_start_date,
     cs.status,
     scs.contract_id is not null as is_shielded,
     sas.msa_contract_id as shield_msa_contract_id,
@@ -449,3 +464,5 @@ from
         on cs.contract_oid = hbc.contract_oid
     left join {{ ref('int_all_contracts_activation_dates') }} as cad
         on cs.contract_oid = cad.contract_oid
+    left join gp_contract_start_date as gp
+        on gp.contract_oid = cs.contract_oid
