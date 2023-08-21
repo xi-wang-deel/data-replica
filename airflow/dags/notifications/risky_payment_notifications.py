@@ -27,24 +27,10 @@ def process_results(results, results_name, context):
 
 def execute_queries_and_notify(**context):
     alert_msg = (
-        "These contracts / ad hoc payments have been created today, meeting the following criteria: "
-        "annual salary / contract rate greater than $300k USD or ad hoc payment greater than $40k USD"
+        "These contracts have been created today, meeting the following criteria: "
+        "annual salary / contract rate greater than $300k USD"
     )
     sql = """select
-               'adhoc_payment' as TYPE,
-               contract_id as "CONTRACT ID",
-               contract_oid "CONTRACT OID",
-               payment_type "PAYMENT TYPE",
-               payment_status as "STATUS",
-               organization_name as "ORGANIZATION",
-               employment_country as "EMPLOYMENT COUNTRY",
-               TO_CHAR(amount_usd, 'FM$999,999,999') as "AMOUNT",
-               admin_dash_link "ADMIN DASH LINK",
-               to_varchar(created_at, 'YYYY-MM-DD HH24:MI:SS') as "CREATED AT"
-        from analytics.dbt_payments.rpt_large_adhoc_payments
-        where inserted_at::date = current_date
-        union all
-        select
                'high_salary_contract' as TYPE,
                contract_id,
                contract_oid,
