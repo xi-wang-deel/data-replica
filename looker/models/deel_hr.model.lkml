@@ -60,6 +60,12 @@ explore: time_off_requests {
     relationship: one_to_one
     sql_on: ${time_off_requests.organization_id} = ${dim_organization.organization_id} ;;
   }
+
+  join: fact_contracts {
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${time_off_requests.requestor_profile_id} = ${fact_contracts.contractor_profile_id} and ${fact_contracts.is_latest_contract_for_contractor} ;;
+  }
 }
 
 explore: deel_hr_dynamic_fields {
