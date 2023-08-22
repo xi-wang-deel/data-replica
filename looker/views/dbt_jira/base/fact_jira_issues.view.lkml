@@ -899,6 +899,55 @@ dimension_group: sla_start_timer{
     description: "GTM Product Vertical"
   }
 
+  dimension: gtm_product_sla_compliance {
+    label: "GTM Product SLA Compliance"
+    type: string
+    sql: ${TABLE}."GTM_PRODUCT_SLA_COMPLIANCE";;
+    description: "This field is one out of three responsible to define the Successful GTM compliance epic. It relates to when product provids documentation, confirms and involves stakeholders on time as per process's mandatory notice periods."
+  }
+
+  dimension: gtm_product_governance_compliance {
+    label: "GTM Product Governance Compliance"
+    type: string
+    sql: ${TABLE}."GTM_PRODUCT_GOVERNANCE_COMPLIANCE";;
+    description: "This field is one out of three responsible to define the Successful GTM compliance epic. The logic for it is when product closed all product tickets before gtm epic went live and gtm epic transited into Live status without delay"
+  }
+
+  dimension: gtm_product_governance_epic_delays {
+    label: "GTM Product Governance Epic Delays"
+    type: string
+    sql: ${TABLE}."GTM_PRODUCT_GOVERNANCE_EPIC_DELAYS";;
+    description: "This dimension is one of the 2 which define the GTM_PRODUCT_GOVERNANCE_COMPLIANCE (check this one for more info)"
+  }
+
+  dimension: gtm_product_governance_closed_tickets {
+    label: "GTM Product Governance Closed Tickets"
+    type: string
+    sql: ${TABLE}."GTM_PRODUCT_GOVERNANCE_CLOSED_TICKETS";;
+    description: "This dimension is one of the 2 which define the GTM_PRODUCT_GOVERNANCE_COMPLIANCE (check this one for more info)"
+  }
+
+  dimension: gtm_stakeholder_governance_closed_tickets {
+    label: "GTM Stakeholder Governance Closed Tickets"
+    type: string
+    sql: ${TABLE}."GTM_STAKEHOLDER_GOVERNANCE_CLOSED_TICKETS";;
+    description: "This field is one out of three responsible to define the Successful GTM compliance epic. The logic for it is to track if stakeholder tickets were closed before the gtm epic went live."
+  }
+
+  dimension: gtm_successful_compliance {
+    label: "GTM Successful Compliance"
+    type: string
+    sql: ${TABLE}."GTM_SUCCESSFUL_COMPLIANCE";;
+    description: "This field defines if the GTM epic was compliant or not. It is defined based on the following fields : gtm_product_governance_compliance, gtm_product_governance_epic_delays and gtm_stakeholder_governance_closed_tickets"
+  }
+
+  dimension: gtm_stakeholder_ticket_type {
+    label: "GTM Stakeholder Ticket Type"
+    type: string
+    sql: ${TABLE}."GTM_STAKEHOLDER_TICKET_TYPE";;
+    description: "This filed is used to identify the type of stakeholder this ticket relates to. Currently used only for the GTM JIRA project."
+  }
+
   dimension: caused_by_issue_ids {
     type: string
     sql: ${TABLE}."CAUSED_BY_ISSUE_IDS";;
