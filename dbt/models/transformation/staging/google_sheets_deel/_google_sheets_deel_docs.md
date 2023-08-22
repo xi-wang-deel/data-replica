@@ -109,3 +109,28 @@ contact email address of the visa immigration assessment back up
 contact email address of the payroll regional lead
 {% enddocs %}
 
+# stg_google_sheets_deel__revops_country_tier
+
+{% docs google_sheets_deel__revops_country_tier__alpha_2 %}
+2 letter country code
+{% enddocs %}
+
+{% docs google_sheets_deel__revops_country_tier__country_name %}
+Country name, string literal
+{% enddocs %}
+
+{% docs google_sheets_deel__revops_country_tier__sales_tier %}
+1 to 5 tier of countries by sales team
+{% enddocs %}
+
+{% docs google_sheets_deel__revops_country_tier__sales_subregion %}
+Subregion of countries by sales team
+{% enddocs %}
+
+{% docs google_sheets_deel__revops_country_tier__sales_region %}
+Region of countries by sales team
+{% enddocs %}
+
+{% docs google_sheets_deel__revops_country_tier__sales_team %}
+Sales team of countries
+{% enddocs %}

@@ -8,24 +8,30 @@
 
 with final as (
     select
-        alpha_2,
-        alpha_3,
-        name,
-        webflow_name,
-        numeric as country_id,
-        official_name,
-        common_name,
-        deel_mobility_region,
-        deel_region,
-        sub_region,
-        deel_supported,
-        currency,
-        currency_code,
-        currency_number as currency_id,
-        rating,
-        region_tier,
-        zendesk_employee_country
-    from {{ ref('countries') }}
+        c.alpha_2,
+        c.alpha_3,
+        c.name,
+        c.webflow_name,
+        c.numeric as country_id,
+        c.official_name,
+        c.common_name,
+        c.deel_mobility_region,
+        c.deel_region,
+        c.sub_region,
+        c.deel_supported,
+        c.currency,
+        c.currency_code,
+        c.currency_number as currency_id,
+        c.rating,
+        c.region_tier,
+        c.zendesk_employee_country,
+        r.sales_region,
+        r.sales_subregion,
+        r.sales_tier,
+        r.sales_team
+    from {{ ref('countries') }} c
+    left join {{ ref('stg_google_sheets_deel__revops_country_tier') }} r
+        on c.alpha_2 = r.alpha_2
     order by 1
 )
 

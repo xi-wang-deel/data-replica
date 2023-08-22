@@ -105,6 +105,29 @@ view: dim_country {
     sql: 'mobility_'||${TABLE}."ZENDESK_EMPLOYEE_COUNTRY" ;;
   }
 
+  dimension: sales_region {
+    type: string
+    group_label: "Sales Team's Definitions"
+    sql: ${TABLE}."SALES_REGION" ;;
+  }
+
+  dimension: sales_subregion {
+    type: string
+    group_label: "Sales Team's Definitions"
+    sql: ${TABLE}."SALES_SUBREGION" ;;
+  }
+
+  dimension: sales_tier {
+    type: string
+    group_label: "Sales Team's Definitions"
+    sql: ${TABLE}."SALES_TIER" ;;
+  }
+
+  dimension: sales_team {
+    type: string
+    group_label: "Sales Team's Definitions"
+    sql: ${TABLE}."SALES_TEAM" ;;
+  }
 
   measure: count {
     type: count
