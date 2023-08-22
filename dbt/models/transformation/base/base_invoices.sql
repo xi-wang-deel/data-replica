@@ -29,8 +29,8 @@ active_organization_payment_terms as (
         netx_type,
         netx_days_until_payment_due
     from {{ ref('stg_deel_public__organization_payment_terms') }}
-    where true
-        and netx_status = 'ACTIVE'
+    where
+        netx_status = 'ACTIVE'
         and netx_type != 'NA'
 ),
 
@@ -45,11 +45,11 @@ conversion as (
 
 saas_fee_service_report as (
     select
-        invoiceid,
-        periodid
-    from {{ source('deel_public', 'servicereports') }}
+        invoice_id,
+        period_id
+    from {{ ref('stg_deel_public__service_reports') }}
     where type = 'saas_per_contract'
-    qualify row_number() over (partition by invoiceid order by periodid desc) = 1
+    qualify row_number() over (partition by invoice_id order by period_id desc) = 1
 ),
 
 -- Parent invoices
@@ -79,11 +79,11 @@ parent_invoice_due_dates as (
         max(pc.due_at) as last_due_date
     from
         invoice_root_ids i
-        left join {{ active_snapshot('invoices_payment_cycles_snapshot') }} ipc
+        left join {{ ref('stg_deel_public__invoices_payment_cycles') }} ipc
             on ipc.invoice_id = i.invoice_id
-        left join {{ active_snapshot('payment_cycle_snapshot') }} pc
+        left join {{ ref('stg_deel_public__payment_cycle') }} pc
             on pc.payment_cycle_id = ipc.payment_cycle_id
-        left join {{ active_snapshot('eor_off_cycles_snapshot') }} oc
+        left join {{ ref('stg_deel_public__off_cycles') }} oc
             on oc.invoice_id = i.invoice_id
     group by 1
 ),
@@ -96,11 +96,11 @@ child_invoice_due_dates as (
         max(pc.due_at) as last_due_date
     from
         {{ ref('stg_deel_public__invoice') }} i
-        left join {{ active_snapshot('invoices_payment_cycles_snapshot') }} ipc
+        left join {{ ref('stg_deel_public__invoices_payment_cycles') }} ipc
             on ipc.invoice_id = i.invoice_id
-        left join {{ active_snapshot('payment_cycle_snapshot') }} pc
+        left join {{ ref('stg_deel_public__payment_cycle') }} pc
             on pc.payment_cycle_id = ipc.payment_cycle_id
-        left join {{ active_snapshot('eor_off_cycles_snapshot') }} oc
+        left join {{ ref('stg_deel_public__off_cycles') }} oc
             on oc.invoice_id = i.invoice_id
     where
         i.root_invoice_id is not null
@@ -139,7 +139,7 @@ earliest_profile_compliance_review_approved as (
 -- Flags indicating currency change or amount change higher than 50%
 
 sum_work_invoices as (
-        select
+    select
         i.invoice_id,
         i.contract_id,
         i.currency as invoice_currency,
@@ -148,9 +148,11 @@ sum_work_invoices as (
         i.paid_at,
         sum(hr.total) as invoice_work_amount
     from
-         {{ ref('stg_deel_public__invoice') }} i
-        join {{ active_snapshot('hourly_report_snapshot') }} hr
-            on i.invoice_id = hr.invoice_id and hr.type = 'work' and hr.total > 0
+        {{ ref('stg_deel_public__invoice') }} i
+        join {{ ref('stg_deel_public__hourly_report') }} hr
+            on i.invoice_id = hr.invoice_id
+            and hr.type = 'work'
+            and hr.total > 0
     where i.invoice_id > 0
     group by 1, 2, 3, 4, 5, 6
 
@@ -306,7 +308,7 @@ final as (
         i.due_date,
         eps.updated_at as first_processing_at_status,
         ecra.updated_at as first_client_compliance_review_approved_at,
-        to_date(sfsr.periodid, 'yyyy-mm') as saas_fee_service_report_period,
+        to_date(sfsr.period_id, 'yyyy-mm') as saas_fee_service_report_period,
         iff(i._fivetran_deleted = true, i._fivetran_synced, i.deleted_at) as deleted_at
     from
         {{ ref('stg_deel_public__invoice') }} i
@@ -335,7 +337,7 @@ final as (
         left join earliest_profile_compliance_review_approved ecra
             on i.profile_id = ecra.profile_id
         left join saas_fee_service_report sfsr
-            on sfsr.invoiceid = i.invoice_id
+            on sfsr.invoice_id = i.invoice_id
         left join {{ ref('stg_deel_public__invoice') }} refund
             on i.refund_for = refund.invoice_id
         left join invoice_amount_was_updated_after_issued as iau
