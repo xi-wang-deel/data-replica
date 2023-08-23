@@ -2,29 +2,29 @@ view: agent_handling_time {
   view_label: "Agent Handling Time"
   sql_table_name: dbt_zendesk_support.zendesk_support_deel__agent_handling_time ;;
 
-    dimension: key {
-      group_label: "PK"
-      hidden: yes
-      primary_key: yes
-      type: number
-      sql: ${TABLE}.key ;;
-      description: "Primary Key"
-    }
+  dimension: key {
+    group_label: "PK"
+    hidden: yes
+    primary_key: yes
+    type: number
+    sql: ${TABLE}.key ;;
+    description: "Primary Key"
+  }
 
 
-    dimension: ticket_id {
-      type: number
-      sql: ${TABLE}.ticket_id ;;
-      hidden: yes
-      description: "Zendesk Unique Identifier"
-    }
+  dimension: ticket_id {
+    type: number
+    sql: ${TABLE}.ticket_id ;;
+    hidden: yes
+    description: "Zendesk Unique Identifier"
+  }
 
-    dimension: agent_id {
-      type: number
-      hidden: yes
-      sql: ${TABLE}.agent_id ;;
-      description: "Zendesk Agent/User Identifier"
-    }
+  dimension: agent_id {
+    type: number
+    hidden: yes
+    sql: ${TABLE}.agent_id ;;
+    description: "Zendesk Agent/User Identifier"
+  }
 
   dimension: group_assigned {
     type: string
@@ -38,62 +38,62 @@ view: agent_handling_time {
     description: "Category (L1,L2, etc) of Group Assigned to the ticket at the moment of handling"
   }
 
-    dimension_group: handled_at {
-      label: "Handling Started at"
-      type: time
-      datatype: timestamp
-      timeframes: [
-        raw,
-        time,
-        date,
-        week,
-        week_of_year,
-        month,
-        quarter,
-        year
-      ]
-      sql: ${TABLE}.handled_at ;;
-      description: "Moment where the handling starts.
-                    Agent handling starts when the Agent is assigned or when the agent was already assigned and the Ticket is reopened.
-                    If a ticket is reopened when an agent is OOO, the interaction wont be considered as a ticket handling"
-    }
+  dimension_group: handled_at {
+    label: "Handling Started at"
+    type: time
+    datatype: timestamp
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      week_of_year,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.handled_at ;;
+    description: "Moment where the handling starts.
+    Agent handling starts when the Agent is assigned or when the agent was already assigned and the Ticket is reopened.
+    If a ticket is reopened when an agent is OOO, the interaction wont be considered as a ticket handling"
+  }
 
 
-    dimension_group: handling_ended_at {
-      label: "Handling Ended at"
-      type: time
-      datatype: timestamp
-      timeframes: [
-        raw,
-        time,
-        date,
-        week,
-        week_of_year,
-        month,
-        quarter,
-        year
-      ]
-      sql: ${TABLE}.handling_ended_at ;;
-      description: "Moment where the handling ends. Agent handling ends when the Ticket Status is updated or a new agent is assigned."
-    }
+  dimension_group: handling_ended_at {
+    label: "Handling Ended at"
+    type: time
+    datatype: timestamp
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      week_of_year,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.handling_ended_at ;;
+    description: "Moment where the handling ends. Agent handling ends when the Ticket Status is updated or a new agent is assigned."
+  }
 
-    dimension_group: response_time_at {
-      label: "Response Time"
-      type: time
-      datatype: timestamp
-      timeframes: [
-        raw,
-        time,
-        date,
-        week,
-        week_of_year,
-        month,
-        quarter,
-        year
-      ]
-      sql: ${TABLE}.response_time_at ;;
-      description: "Moment where the agent replies after the ticket is opened/reopened."
-    }
+  dimension_group: response_time_at {
+    label: "Response Time"
+    type: time
+    datatype: timestamp
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      week_of_year,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.response_time_at ;;
+    description: "Moment where the agent replies after the ticket is opened/reopened."
+  }
 
   dimension: is_agent_ooo {
     label: "Is Agent OOO? (Yes/No)"
@@ -103,9 +103,9 @@ view: agent_handling_time {
   }
 
 
-    ####### CUSTOM DIMENSIONS #########
+  ####### CUSTOM DIMENSIONS #########
 
-    dimension: is_responded_to {
+  dimension: is_responded_to {
     type: yesno
     sql: ${response_time_at_raw} is not null ;;
     description: "True if handling has at least one comment or response"
@@ -129,7 +129,7 @@ view: agent_handling_time {
 
 
 
-   ########## #####   MEASURES    ####################
+  ########## #####   MEASURES    ####################
 
   measure: count {
     label: "Count Handlings"
@@ -187,9 +187,9 @@ view: agent_handling_time {
   }
 
 
-    set: detail {
-      fields: [tickets.ticket_link, agent.name, handled_at_time, handling_ended_at_time, avg_hs_to_handle, response_time_at_time, avg_hs_to_response]
-    }
+  set: detail {
+    fields: [tickets.ticket_link, agent.name, handled_at_time, handling_ended_at_time, avg_hs_to_handle, response_time_at_time, avg_hs_to_response]
+  }
 
 
-   }
+}

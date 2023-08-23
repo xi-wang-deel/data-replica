@@ -196,6 +196,7 @@ view: simplesat_hrx_nps_surveys {
 
   set: details {
     fields: [ id,
+              simplesat_survey_link,
               customer_name,
               customer_company_name,
               survey_name,

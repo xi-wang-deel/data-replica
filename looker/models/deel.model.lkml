@@ -323,6 +323,7 @@ explore: fact_contracts {
     type: left_outer
     sql_on: ${simplesat_hrx_nps_client_surveys.customer_email} = ${client.email} ;;
     relationship: many_to_one
+  }
 
   join: i9_sections_1 {
     from: i9_sections_1
