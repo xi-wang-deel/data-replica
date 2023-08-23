@@ -15,15 +15,18 @@ with final as (
         v.id,
         v.applicant_id,
         v.type_id,
+        stg_c.contract_id,
         vt.name as visa_type,
         v.expiration_date,
         v.created_at,
         v.updated_at
-    from
-        {{ ref("stg_deel_mobility__visas") }} as v
-        left join
-            {{ ref("stg_deel_mobility__visa_types") }} as vt
-                on vt.id = v.type_id
+    from {{ ref('stg_deel_mobility__visas') }} as v
+        left join {{ ref("stg_deel_mobility__visa_types") }} as vt
+            on vt.id = v.type_id
+        left join {{ ref('stg_deel_mobility__contracts') }} as cs
+            on v.contract_id = cs.id
+        left join {{ ref('stg_deel_public__contract') }} as stg_c
+            on stg_c.contract_oid = cs.contract_oid
 )
 
 select *

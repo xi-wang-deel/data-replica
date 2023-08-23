@@ -107,6 +107,20 @@ proof_of_work_details as (
         row_number() over(partition by cf.profile_id, r.country order by cf.created_at desc) = 1
 ),
 
+proof_of_work_details_mobility as (
+    select
+        vi.expiration_date,
+        vi.status,
+        stg_c.contract_id
+    from {{ ref('stg_deel_mobility__visas') }} vi
+        left join {{ ref('stg_deel_mobility__contracts') }} as cs
+                on vi.contract_id = cs.id
+        left join {{ ref('stg_deel_public__contract') }} as stg_c
+                on stg_c.contract_oid = cs.contract_oid
+    qualify
+        row_number() over(partition by stg_c.contract_id order by vi.expiration_date desc nulls last) = 1
+),
+
 eor_final_payments as (
     select
         efp.eor_contract_id,
@@ -279,6 +293,11 @@ final as (
         ec.quote,
         coalesce(
             case
+                when powm.status = 'APPROVED' and powm.expiration_date is not null then 'APPROVED WITH EXPIRATION'
+                when powm.status = 'APPROVED' and powm.expiration_date is null then 'APPROVED WITHOUT EXPIRATION'
+                else powm.status
+            end,
+            case
                 when pow.pow_status = 'APPROVED' and pow.pow_expiration_date is not null then 'APPROVED WITH EXPIRATION'
                 when pow.pow_status = 'APPROVED' and pow.pow_expiration_date is null then 'APPROVED WITHOUT EXPIRATION'
                 else pow.pow_status
@@ -289,7 +308,7 @@ final as (
                 when ec.proof_of_work_status = 'not_reviewed' then 'AWAITING_EX_REVIEW'
                 else ec.proof_of_work_status
             end) as proof_of_work_status,
-        coalesce(pow.pow_expiration_date, ec.proof_of_work_expiration_date) as proof_of_work_expiration_date,
+        coalesce(powm.expiration_date, pow.pow_expiration_date, ec.proof_of_work_expiration_date) as proof_of_work_expiration_date,
         round(coalesce(es.management_fee_usd, iff(c.currency ilike 'USD%', es.management_fee, es.management_fee / cfpa.fx_rate))) as management_fee_usd,
         es.management_fee,
         es.health_benefit,
@@ -384,6 +403,8 @@ final as (
             on ec.eor_contract_id = erev.eor_contract_id
         left join proof_of_work_details pow
             on pow.profile_id = ec.employee_profile_id and pow.country = ec.employment_country
+        left join proof_of_work_details_mobility powm
+            on ec.contract_id = powm.contract_id
         left join eor_final_payments efp
             on efp.eor_contract_id = ec.eor_contract_id
         left join severance_accruals sa

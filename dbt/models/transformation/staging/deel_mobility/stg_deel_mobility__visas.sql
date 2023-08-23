@@ -12,9 +12,9 @@ with final as (
         id,
         applicant_id,
         type_id,
-
+        contract_id,
         --strings
-
+        status,
         --numerics
 
         --dates
