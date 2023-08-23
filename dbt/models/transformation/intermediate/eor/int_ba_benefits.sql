@@ -100,6 +100,15 @@ ba_benefit_provider_plans as (
     from {{ ref('stg_deel_public__ba_benefit_provider_plans') }} 
 ),
 
+contract_start_date as (
+
+    select
+        eor_contract_id,
+        contract_id,
+        actual_start_date 
+    from {{ ref('base_eor_contracts') }} 
+),
+
 final as (
 
     select
@@ -147,11 +156,12 @@ final as (
         b.is_employee_tobacco_user,
         b.has_employee_disability,
         b.ended_at,
-        b.created_at as start_at,
+        b.created_at,
         b.updated_at,
         b.enrolled_at,
         b.deleted_at,
-        coalesce(b.ended_at, b.deleted_at) as end_at,
+        iff(row_number() over (partition by b.contract_id, b.client_selected_provider_id order by b.created_at asc) > 0, b.created_at, csd.actual_start_date) as start_at,
+        coalesce(b.deleted_at, b.ended_at) as end_at,
         b.benefit_enrollment_window_starts_at,
         b.benefit_enrollment_window_ends_at,
         b.first_billing_at,
@@ -166,6 +176,8 @@ final as (
         on esp.ba_benefit_provider_id = b.employee_selected_provider_id
     left join ba_benefit_provider_plans as espp
         on espp.ba_benefit_provider_plan_id = b.employee_selected_plan_id
+    left join contract_start_date as csd
+        on csd.contract_id = b.contract_id
 )
 
 select *
