@@ -93,21 +93,21 @@ models:
         description: |
           {{ doc("stg_vitally_deel_projects__actual_go_live_date") }}
           
-      - name: is_project_planned
+      - name: is_project_planned_go_live_set
         description: |
-          {{ doc("stg_vitally_deel_projects__is_project_planned") }}
+          {{ doc("stg_vitally_deel_projects__is_project_planned_go_live_set") }}
 
       - name: is_project_completed
         description: |
           {{ doc("stg_vitally_deel_projects__is_project_completed") }}
 
-      - name: is_project_go_live
+      - name: is_project_actual_go_live_set
         description: |
-          {{ doc("stg_vitally_deel_projects__is_project_go_live") }}
+          {{ doc("stg_vitally_deel_projects__is_project_actual_go_live_set") }}
 
-      - name: is_project_go_live_by_pgl
+      - name: is_project_actual_go_live_by_planned_go_live
         description: |
-          {{ doc("stg_vitally_deel_projects__is_project_go_live_by_pgl") }}          
+          {{ doc("stg_vitally_deel_projects__is_project_actual_go_live_by_planned_go_live") }}          
 
       - name: is_project_abandoned
         description: |

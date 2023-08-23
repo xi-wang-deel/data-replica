@@ -473,5 +473,3 @@ Annual recurring revenue where the revenue stream has is_saas as false.
 
 {% docs vitally_accounts_history__updated_at %}
 {% enddocs %}
-
-

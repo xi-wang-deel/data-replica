@@ -694,15 +694,15 @@ Planned Go Live Date recorded as a custom trait on project object. From custom t
 Actual Go Live Date recorded as a custom trait on project object. From custom trait - vitally.custom.actualGoLiveDate.
 {% enddocs %}
 
-{% docs stg_vitally_deel_projects__is_project_planned %}
+{% docs stg_vitally_deel_projects__is_project_planned_go_live_set %}
 True if the planned_go_live_date is not null.
 {% enddocs %}
 
-{% docs stg_vitally_deel_projects__is_project_go_live %}
+{% docs stg_vitally_deel_projects__is_project_actual_go_live_set %}
 True if the actual_go_live_date field is not null.
 {% enddocs %}
 
-{% docs stg_vitally_deel_projects__is_project_go_live_by_pgl %}
+{% docs stg_vitally_deel_projects__is_project_actual_go_live_by_planned_go_live %}
 True if the actual_go_live_date is less than or equal to the planned_go_live_date.
 {% enddocs %}
 

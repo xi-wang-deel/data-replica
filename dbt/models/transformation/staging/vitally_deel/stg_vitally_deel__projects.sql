@@ -49,9 +49,9 @@ final as (
 
         -- Booleans -- positioned after date fields, due to aliasing of extracted fields
         project_actual_completion_date is not null as is_project_completed,
-        project_planned_go_live_date is not null as is_project_planned,
-        project_actual_go_live_date is not null as is_project_go_live,
-        project_actual_go_live_date <= project_planned_go_live_date as is_project_go_live_by_pgl,
+        project_planned_go_live_date is not null as is_project_planned_go_live_set,
+        project_actual_go_live_date is not null as is_project_actual_go_live_set,
+        project_actual_go_live_date <= project_planned_go_live_date as is_project_actual_go_live_by_planned_go_live,
         project_status_name = 'Cancelled' as is_project_abandoned,
         project_status_name = 'On Track' as is_project_active,
 
