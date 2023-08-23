@@ -1,0 +1,33 @@
+version: 2
+
+models:
+
+  - name: gainsight_profiles
+    description: |
+      Data Owner: Trevor Pahigian, Revenue & Growth
+      
+      Slack Channel ID: C05B2CB4THD
+      
+      This model is in testing currently, please do not utilize for reporting until further notice.
+
+    columns:
+      - name: profile_key
+        description: ''
+        tests:
+          - unique
+          - not_null
+
+  - name: gainsight_organizations
+    description: |
+      Data Owner: Trevor Pahigian, Revenue & Growth
+      
+      Slack Channel ID: C05B2CB4THD
+      
+      This model is in testing currently, please do not utilize for reporting until further notice.
+
+    columns:
+      - name: organization_id
+        description: ''
+        tests:
+          - unique
+          - not_null
