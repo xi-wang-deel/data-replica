@@ -1,0 +1,17 @@
+version: 2
+
+models:
+  - name: stg_deel_engage__plugins
+    description: |
+      Data Owner: Elijah Evans, Platform Team
+      Slack Channel ID: C053J8H89K2
+
+      DEV Owner: N/A
+
+      This staging file is for preparing the deel engage plugin description data for downstream data modeling.
+
+    columns:
+      - name: plugin_id
+        tests:
+          - unique
+          - not_null
