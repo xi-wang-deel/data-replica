@@ -948,6 +948,13 @@ dimension_group: sla_start_timer{
     description: "This filed is used to identify the type of stakeholder this ticket relates to. Currently used only for the GTM JIRA project."
   }
 
+  dimension: gtm_stakeholder_governance_team_level_compliance {
+    label: "GTM Stakeholder Governance - Team Level Compliance"
+    type: string
+    sql: ${TABLE}."GTM_STAKEHOLDER_GOVERNANCE_TEAM_LEVEL_COMPLIANCE";;
+    description: "This field is used only in the GTM JIRA project and with it we can identify on ticket level, if the responsible stakeholder met the compliance criteria or not."
+  }
+
   dimension: caused_by_issue_ids {
     type: string
     sql: ${TABLE}."CAUSED_BY_ISSUE_IDS";;

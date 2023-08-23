@@ -1688,6 +1688,50 @@ measure: count_cs_dev_tickets {
     drill_fields: [issue_detail*]
   }
 
+## GTM Stakeholders JIRA Governance - ticket level per team metrics
+
+  measure: count_gtm_stakeholder_governance_team_level_compliant{
+    type: count_distinct
+    label: "GTM Stakeholder Governance Team level - Compliant"
+    sql: CASE WHEN ${gtm_stakeholder_governance_team_level_compliance} = 'Compliant' then ${issue_key} end;;
+    description: "Count the total compliant Stakeholder Governance tickets per GTM release."
+    filters: {
+      field: gtm_stakeholder_governance_team_level_compliance
+      value: "Compliant"
+    }
+    drill_fields: [issue_detail*]
+  }
+
+  measure: count_gtm_stakeholder_governance_team_level_non_compliant{
+    type: count_distinct
+    label: "GTM Stakeholder Governance Team Level - Non-Compliant"
+    sql: CASE WHEN ${gtm_stakeholder_governance_team_level_compliance} = 'Non-compliant' then ${issue_key} end;;
+    description: "Count the total NON compliant Stakeholder Governance tickets per GTM release."
+    filters: {
+      field: gtm_stakeholder_governance_team_level_compliance
+      value: "Non-compliant"
+    }
+    drill_fields: [issue_detail*]
+  }
+
+  measure: count_gtm_stakeholder_governance_team_level_compliant_ratio{
+    type: number
+    value_format: "0.0%"
+    label: "GTM Stakeholder Governance Team Level Compliant - Ratio %"
+    sql: ${count_gtm_stakeholder_governance_team_level_compliant} / ${count};;
+    description: "Ratio between the GTM Stakeholder Governance compliant tickets and the total GTM stakeholder tickets"
+    drill_fields: [issue_detail*]
+  }
+
+  measure: count_gtm_stakeholder_governance_team_level_non_compliant_ratio{
+    type: number
+    value_format: "0.0%"
+    label: "GTM Stakeholder Governance Team Level Non-compliant - Ratio %"
+    sql: ${count_gtm_stakeholder_governance_team_level_non_compliant} / ${count};;
+    description: "Ratio between the GTM Stakeholder Governance NON compliant tickets and the total GTM stakeholder tickets"
+    drill_fields: [issue_detail*]
+  }
+
 ## GTM Product JIRA Governance
 
   measure: count_gtm_product_jira_governance_compliant{

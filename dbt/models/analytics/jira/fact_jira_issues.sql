@@ -212,6 +212,7 @@ final as (
         ji.gtm_stakeholder_governance_closed_tickets,
         ji.gtm_successful_compliance,
         ji.gtm_stakeholder_ticket_type,
+        ji.gtm_stakeholder_governance_team_level_compliance,
         ji.all_countries,
         ji.payroll_product_area,
         ji.global_payroll_area,
