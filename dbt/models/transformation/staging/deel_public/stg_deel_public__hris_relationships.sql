@@ -13,8 +13,8 @@ with final as (
         -- IDs
         id as hris_relationship_id,
         hris_relationship_type_id,
-        from_hris_profile_id,
-        to_hris_profile_id,
+        parent_hris_profile_id,
+        child_hris_profile_id,
 
         -- Timestamps
         created_at,

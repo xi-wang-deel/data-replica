@@ -68,8 +68,8 @@ with final as (
         left join {{ ref('stg_deel_time_off__approval_rules') }} as ar
             on ar.id = ta.approval_rule_id
         left join {{ ref('int_deel_hr__hris_relationships') }} as ihr
-            on ihr.to_profile_id = requestor_profile_id
-            and ihr.from_profile_id = recipient_profile_id
+            on ihr.child_profile_id = requestor_profile_id
+            and ihr.parent_profile_id = recipient_profile_id
     qualify row_number() over (partition by hp.user_id order by bp.profile_type desc) = 1
 )
 
