@@ -12,9 +12,13 @@
 select distinct
     nullif(id, '') as task_id,
     nullif(accountid, '') as account_id,
+    parse_json(replace(nullif(account, ''), 'None', 'Null')) as account,
     nullif(categoryid, '') as category_id,
+    parse_json(replace(nullif(category, ''), 'None', 'Null')) as category,
     nullif(assignedtoid, '') as assigned_to,
+    parse_json(replace(nullif(assignedto, ''), 'None', 'Null')) as assigned_to_detail,
     nullif(completedbyid, '') as completed_by,
+    parse_json(replace(nullif(completedby, ''), 'None', 'Null')) as completed_by_detail,
     nullif(organizationid, '') as organization_id,
     nullif(externalid, '') as external_id,
     nullif(name, '') as name,
