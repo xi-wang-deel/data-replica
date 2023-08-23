@@ -112,19 +112,19 @@ view: vitally_projects_api {
     group_label: "GP Onboarding Dimensions"
     description: "Returns YES if project has a actual_go_live_date set"
     type: yesno
-    sql: ${TABLE}."IS_PROJECT_GO_LIVE" ;;
+    sql: ${TABLE}."IS_PROJECT_ACTUAL_GO_LIVE_SET" ;;
   }
   dimension: is_project_actual_go_live_by_planned_go_live {
     group_label: "GP Onboarding Dimensions"
     description: "Returns YES if project has an actual_go_live_date equal to or before the planned_go_live_date"
     type: yesno
-    sql: ${TABLE}."IS_PROJECT_GO_LIVE_BY_PGL" ;;
+    sql: ${TABLE}."IS_PROJECT_ACTUAL_GO_LIVE_BY_PLANNED_GO_LIVE" ;;
   }
   dimension: is_project_planned_go_live_set {
     group_label: "GP Onboarding Dimensions"
     description: "Returns YES if project has a planned_go_live_date set"
     type: yesno
-    sql: ${TABLE}."IS_PROJECT_PLANNED" ;;
+    sql: ${TABLE}."IS_PROJECT_PLANNED_GO_LIVE_SET" ;;
   }
   dimension: is_project_gp_onboarding{
     group_label: "GP Onboarding Dimensions"
@@ -178,7 +178,7 @@ view: vitally_projects_api {
     type: string
     sql: ${TABLE}."PROJECT_ID" ;;
   }
-  dimension: project_status {
+  dimension: project_status_name {
     group_label: "Project Dimensions"
     description: "Name of status that the project is in"
     type: string
