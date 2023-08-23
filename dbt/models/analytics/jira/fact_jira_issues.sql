@@ -320,15 +320,15 @@ final as (
             when ji.project_key = 'OSHD' and ji.issue_type = 'Subtask' and ji.escalated_to is not null then 'escalated'
             when ji.project_key = 'OSHD' and ji.issue_type != 'Subtask' then 'main'
         end as oshd_main_or_escalated,
-        otm.payments_oshd_tier,
+        otm.fintech_and_connectivity_team,
+        otm.fintech_and_connectivity_oshd_tier,
 
         otm.payin_oshd_tier,
         otm.payin_oshd_tier_3,
-        otm.payout_oshd_tier,
 
+        otm.payouts_contractors_oshd_tier,
+        otm.payouts_eor_gp_payouts_oshd_tier,
         -- TODO: Add these in a later PR
-        --otm.payouts_contractors_oshd_tier,
-        --otm.payouts_eor_gp_payouts_oshd_tier,
         --otm.payouts_contractors_oshd_tier_3,
         --otm.payouts_eor_gp_payouts_oshd_tier_3,
         otm.payout_oshd_tier_3,
