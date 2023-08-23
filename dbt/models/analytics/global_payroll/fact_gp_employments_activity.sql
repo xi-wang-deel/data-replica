@@ -1,12 +1,14 @@
+-- fact_gp_employments_activity.sql
+
 {{ config(
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = 'product',
-    tags = ['hourly', 'product']
+    schema = 'global_payroll',
+    tags = ['hourly']
 ) }}
 
-with dim_month as (
-    select distinct date_trunc('month', date) as month
+with dim_date as (
+    select distinct date as date
     from {{ ref('dim_date') }}
     where date <= current_date()
 ),
@@ -35,12 +37,12 @@ final as (
         -- Numerics
         -- Booleans
         -- Dates
-        dim_month.month as activity_month
+        dim_date.date as activity_date
 
-    from dim_month
+    from dim_date
     inner join gp_employments
-        on dim_month.month >= gp_employments.activity_start_month
-            and dim_month.month <= gp_employments.activity_end_month
+        on dim_date.date >= gp_employments.activity_start_date
+            and dim_date.date <= gp_employments.activity_end_date
     left join gp_contracts
         on gp_employments.contract_oid = gp_contracts.contract_oid
 )

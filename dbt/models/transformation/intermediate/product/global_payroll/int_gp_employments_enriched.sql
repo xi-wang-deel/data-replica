@@ -19,12 +19,12 @@ with employments as (
         {{ ref('stg_deel_employment__employments') }} as e
         left join {{ ref('stg_deel_employment__country_payroll_policies') }} as cpp
             on cpp.country = e.employment_country
-),
+), --DONE
 
 employment_cycles as (
     select *
     from {{ ref('int_gp_employment_payroll_events_joined') }}
-),
+), --DONE
 
 gp_entity_settings as (
     select *
@@ -53,7 +53,7 @@ employment_cycle_flag as (
         left join employments
             on employments.employment_id = employment_cycles.employment_id
     {{ dbt_utils.group_by(n=11) }}
-),
+), --DONE
 
 employment_activity as (
     select
@@ -73,15 +73,9 @@ employment_activity as (
         leaver_cycle_start_date,
         first_cycle_generated_start_date,
         last_cycle_generated_start_date,
-        date_trunc(
-            'month',
-            first_cycle_generated_start_date
-        ) as activity_start_month,
+        first_cycle_generated_start_date as activity_start_date,
         -- termination cycle (leaver) takes precedence in case of severance payment after
-        date_trunc(
-            'month',
-            coalesce(leaver_cycle_start_date, last_cycle_generated_start_date)
-        ) as activity_end_month
+        coalesce(leaver_cycle_start_date, last_cycle_generated_start_date) as activity_end_date
     from employment_cycle_flag
 ),
 
@@ -102,11 +96,11 @@ final as (
         /* custom logic to reflect gp contract status in reality based on payroll events
            to be replaced by original contract status in contracts table after product fixes the gap */
         case
-            when date_trunc('month', current_date()) < employment_activity.activity_start_month
+            when current_date() < employment_activity.activity_start_date
                 then 'scheduled'
-            when date_trunc('month', current_date()) <= employment_activity.activity_end_month
+            when current_date() <= employment_activity.activity_end_date
                 then 'in_progress'
-            when date_trunc('month', current_date()) > employment_activity.activity_end_month
+            when current_date() > employment_activity.activity_end_date
                 then 'completed'
         end as actual_contract_status,
         employment_activity.employee_number,
@@ -121,8 +115,8 @@ final as (
         employment_activity.leaver_cycle_start_date,
         employment_activity.first_cycle_generated_start_date,
         employment_activity.last_cycle_generated_start_date,
-        employment_activity.activity_start_month,
-        employment_activity.activity_end_month
+        employment_activity.activity_start_date,
+        employment_activity.activity_end_date
 
     from employment_activity
     left join gp_entity_settings
