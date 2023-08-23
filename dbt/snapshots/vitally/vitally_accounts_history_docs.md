@@ -46,6 +46,10 @@ Billing country code (from salesforce accounts object).
 True/False flag representing if an organization has early invoice processing is enabled.
 {% enddocs %}
 
+{% docs vitally_accounts_history__is_auto_billing_enabled %}
+True/False flag representing if an organization has an auto billing configuration present.
+{% enddocs %}
+
 {% docs vitally_accounts_history__integrations %}
 A list aggregation for distinct combinations of integrations and their related status.
 {% enddocs %}

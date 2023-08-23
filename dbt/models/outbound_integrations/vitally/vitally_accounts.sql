@@ -24,6 +24,7 @@ select
     domain,
     billing_country_code,
     has_early_invoice_processing,
+    is_auto_billing_enabled,
     integrations,
     first_integration_date,
     discount_ic_end_date,

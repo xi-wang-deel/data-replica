@@ -58,6 +58,10 @@ snapshots:
         description: |
           {{ doc("vitally_accounts_history__has_early_invoice_processing") }}
 
+      - name: is_auto_billing_enabled
+        description: |
+          {{ doc("vitally_accounts_history__is_auto_billing_enabled") }}
+
       - name: integrations
         description: |
           {{ doc("vitally_accounts_history__integrations") }}

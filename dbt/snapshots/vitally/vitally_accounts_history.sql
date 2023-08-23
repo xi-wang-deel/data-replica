@@ -300,6 +300,7 @@ select
        po.domain,
        po.billing_country_code,
        po.has_early_invoice_processing,
+       po.is_auto_billing_enabled,
        il.integrations,
        ia.first_integration_date,
        oid.discount_ic_end_date,

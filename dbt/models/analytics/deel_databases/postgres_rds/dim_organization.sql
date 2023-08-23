@@ -329,6 +329,7 @@ select distinct
     bo.team_manager_emails,
     bo.msa_client_first_signature_timestamp,
     bo.is_offboarding_fee_waived,
+    bo.is_auto_billing_enabled,
     ssa.account_name,
     ssa.billing_country_code,
     coalesce(ocfle.country_code, 'Unknown') as legal_entity_country_code,
