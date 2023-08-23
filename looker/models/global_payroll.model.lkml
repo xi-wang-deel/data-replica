@@ -94,6 +94,13 @@ explore: dim_gp_employments {
     sql_on: ${dim_country.alpha_2} = ${dim_gp_entities.country_code} ;;
     fields: [dim_country.country, dim_country.count]
   }
+
+   join: simplesat_hrx_nps_surveys {
+    from: simplesat_hrx_nps_surveys
+    type: left_outer
+    sql_on: ${simplesat_hrx_nps_surveys.customer_email} = ${dim_profile.email} ;;
+    relationship: many_to_one
+  }
 }
 
 explore: fact_gp_employments_activity {

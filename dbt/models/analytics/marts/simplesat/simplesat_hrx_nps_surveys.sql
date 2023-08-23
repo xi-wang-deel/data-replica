@@ -52,4 +52,4 @@ select
 
 from {{ ref('stg_simplesat__simplesat') }}
 where question_metric = 'nps'
-and survey_name ilike '%HRX%'
+and survey_name ilike '%NPS%'

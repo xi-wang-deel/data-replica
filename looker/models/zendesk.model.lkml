@@ -65,6 +65,30 @@ explore: zendesk_agg_daily_backlog {
 
 }
 
+explore: agent_handling_time {
+  label: "Agent Handling Time"
+  description: "This Explore is for CX Agent Performance aggregated by Handling time (Agent handling starts when the Agent is assigned or when the agent was already assigned and the Ticket is reopened.)"
+
+  join: tickets {
+    from: tickets
+    view_label: "Tickets Details"
+    type: left_outer
+    sql_on:${agent_handling_time.ticket_id} = ${tickets.id};;
+    relationship: one_to_many
+    fields: [tickets.tickets_view_pure_set*]
+  }
+
+  join: agent {
+    from: users
+    view_label: "Agent Details"
+    type: left_outer
+    sql_on:${agent_handling_time.agent_id} = ${agent.id};;
+    relationship: one_to_many
+    fields: [agent.name,agent.support_team, agent.pod_affiliation]
+  }
+
+}
+
 explore: tickets {
   persist_for: "3 hours"
   sql_always_where: ${is_deleted} = FALSE;;

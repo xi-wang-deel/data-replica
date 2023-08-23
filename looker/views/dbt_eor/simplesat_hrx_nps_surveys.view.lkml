@@ -145,6 +145,14 @@ view: simplesat_hrx_nps_surveys {
     sql: ${TABLE}."SESSION" ;;
   }
 
+   dimension: simplesat_survey_link {
+    type: string
+    sql: ${session}  ;;
+    html: <a href="https://app.simplesat.io/responses/{{ value }}" target="_blank"><img src="http://www.google.com/s2/favicons?domain=app.simplesat.io" height=16 width=16> {{ value }}</a> ;;
+    label: "Survey Link"
+    description: "Simplesat Survey Hyperlink"
+  }
+
   dimension: survey_id {
     type: string
     sql: ${TABLE}."SURVEY_ID" ;;
