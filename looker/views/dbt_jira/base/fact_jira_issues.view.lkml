@@ -507,10 +507,16 @@ dimension_group: sla_start_timer{
   description: "Field in OSHD to determine if issue is a Bug"
   }
 
-  dimension: payments_oshd_tier {
+  dimension: fintech_and_connectivity_team {
     type: string
-    sql: ${TABLE}."PAYMENTS_OSHD_TIER";;
-    description: "Payments OSHD Tier"
+    sql: ${TABLE}."FINTECH_AND_CONNECTIVITY_TEAM";;
+    description: "Fintech & Connectivity Teams"
+  }
+
+  dimension: fintech_and_connectivity_oshd_tier {
+    type: string
+    sql: ${TABLE}."FINTECH_AND_CONNECTIVITY_OSHD_TIER";;
+    description: "Fintech & Connectivity OSHD Tier"
   }
 
   dimension: incorrectly_requested_where_should_have_been_created_instead {
