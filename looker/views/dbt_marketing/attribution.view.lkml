@@ -123,18 +123,27 @@ view: attribution {
   }
 
   dimension: lead_source_type {
+    group_label: "Prospect Lead Source"
     type: string
     sql: ${TABLE}."LEAD_SOURCE_TYPE" ;;
   }
 
   dimension: lead_source {
+    group_label: "Prospect Lead Source"
     type: string
     sql: ${TABLE}."LEAD_SOURCE" ;;
   }
 
   dimension: lead_source_details {
+    group_label: "Prospect Lead Source"
     type: string
     sql: ${TABLE}."LEAD_SOURCE_DETAILS" ;;
+  }
+
+  dimension: lead_source_assets {
+    group_label: "Prospect Lead Source"
+    type: string
+    sql: ${TABLE}."LEAD_SOURCE_ASSETS" ;;
   }
 
   dimension: prospect_country_name {
@@ -324,6 +333,16 @@ view: attribution {
     group_label: "IDs"
     type: string
     sql: ${TABLE}."OPPORTUNITY_ID" ;;
+  }
+
+  dimension: opportunity_name {
+    type: string
+    sql: ${TABLE}."OPPORTUNITY_NAME" ;;
+  }
+
+  dimension: opportunity_type {
+    type: string
+    sql: ${TABLE}."OPPORTUNITY_TYPE" ;;
   }
 
   ################

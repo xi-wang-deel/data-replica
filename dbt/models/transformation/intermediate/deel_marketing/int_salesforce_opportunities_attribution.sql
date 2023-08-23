@@ -25,6 +25,8 @@ prospects as (
 opportunities as (
     select
         opportunity_id,
+        opportunity_name,
+        opportunity_type,
         sales_qualified_date,
         opportunity_close_date,
         iff(sales_qualified_date is not null, 1, 0) as sales_qualified,
@@ -45,6 +47,8 @@ touchpoints_opportunities as (
         opportunities.sales_qualified_date,
         opportunities.opportunity_close_date,
         opportunities.opportunity_id,
+        opportunities.opportunity_name,
+        opportunities.opportunity_type,
         opportunities.sales_qualified,
         opportunities.closed_won
     from
@@ -112,6 +116,10 @@ final as (
         -- IDs
         touchpoint_id,
         opportunity_id,
+
+        --Strings
+        opportunity_name,
+        opportunity_type,
 
         -- Attribution multipliers
         fifty_fifty_multiplier,

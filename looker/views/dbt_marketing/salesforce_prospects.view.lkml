@@ -68,6 +68,12 @@ view: salesforce_prospects {
     sql: ${TABLE}."LEAD_SOURCE_DETAILS" ;;
   }
 
+  dimension: lead_source_assets {
+    group_label: "Lead Source"
+    type: string
+    sql: ${TABLE}."LEAD_SOURCE_ASSETS" ;;
+  }
+
   dimension: lead_source_type {
     group_label: "Lead Source"
     type: string
