@@ -14,6 +14,11 @@ view: deel_mobility_visas {
     sql: ${TABLE}."APPLICANT_ID" ;;
   }
 
+  dimension: contract_id {
+    type: number
+    sql: ${TABLE}."CONTRACT_ID" ;;
+  }
+
   dimension_group: created {
     type: time
     timeframes: [

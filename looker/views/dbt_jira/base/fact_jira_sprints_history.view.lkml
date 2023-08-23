@@ -90,6 +90,12 @@ view: fact_jira_sprints_history {
     description: "Is true if issue was closed in sprint"
   }
 
+  dimension: issue_added_during_sprint {
+    type: yesno
+    sql: ${TABLE}."ISSUE_ADDED_DURING_SPRINT"  ;;
+    description: "Is true if issue was added at least one hour after the sprint start date"
+  }
+
   dimension: sprint_goal {
     type: string
     sql: ${TABLE}."SPRINT_GOAL"   ;;

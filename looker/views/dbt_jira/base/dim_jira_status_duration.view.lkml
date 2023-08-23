@@ -430,6 +430,38 @@ view: dim_jira_status_duration {
     description: "Business Hours a ticket was in Approval Required status"
   }
 
+  dimension: total_hours_as_new_in_sprint {
+    type: number
+    group_label: "Time on status in sprint - hours"
+    sql: coalesce(${TABLE}."TOTAL_HOURS_AS_NEW_IN_SPRINT",0) ;;
+    value_format_name: duration_hours
+    description: "Business Hours a ticket was in New only counting after the ticket was added to a sprint"
+  }
+
+  dimension: total_hours_as_backlog_in_sprint {
+    type: number
+    group_label: "Time on status in sprint - hours"
+    sql: coalesce(${TABLE}."TOTAL_HOURS_AS_BACKLOG_IN_SPRINT",0) ;;
+    value_format_name: duration_hours
+    description: "Business Hours a ticket was in Backlog only counting after the ticket was added to a sprint"
+  }
+
+  dimension: total_hours_as_blocked_in_sprint {
+    type: number
+    group_label: "Time on status in sprint - hours"
+    sql: coalesce(${TABLE}."TOTAL_HOURS_AS_BLOCKED_IN_SPRINT",0) ;;
+    value_format_name: duration_hours
+    description: "Business Hours a ticket was in Blocked only counting after the ticket was added to a sprint"
+  }
+
+  dimension: total_hours_as_in_progress_in_sprint {
+    type: number
+    group_label: "Time on status in sprint - hours"
+    sql: coalesce(${TABLE}."TOTAL_HOURS_AS_IN_PROGRESS_IN_SPRINT",0) ;;
+    value_format_name: duration_hours
+    description: "Business Hours a ticket was in Blocked only counting after the ticket was added to a sprint"
+  }
+
   ############  Count DIMENSIONS   ##################
 
   dimension: total_times_as_new {
@@ -544,7 +576,7 @@ view: dim_jira_status_duration {
   dimension: hs_to_resolution_mobility_team {
     label: "Hours to resolution for the Mobility Team"
     type: number
-    sql: coalesce(${total_hours_as_open}, 0) + coalesce(${total_hours_as_reopened}, 0 + coalesce(${total_hours_as_blocked}, 0) + coalesce(${total_hours_as_in_progress}, 0;;
+    sql: coalesce(${total_hours_as_new_in_sprint}, 0) + coalesce(${total_hours_as_backlog_in_sprint}, 0) + coalesce(${total_hours_as_blocked_in_sprint}, 0) + coalesce(${total_hours_as_in_progress_in_sprint}, 0);;
     description: "Indicates the number of hours from ticket creation until the ticket is on resolved on branch or further status, this is how mobility team tracks completion"
   }
 

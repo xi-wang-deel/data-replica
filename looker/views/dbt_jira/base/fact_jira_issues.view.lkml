@@ -349,6 +349,21 @@ dimension_group: sla_start_timer{
     description: "The last time an epic issue was closed"
   }
 
+  dimension_group: first_sprint_added_time{
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."FIRST_SPRINT_ADDED_TIME" ;;
+    description: "The first time an issue was added to a sprint"
+  }
+
   dimension: story_points {
     type: number
     sql: ${TABLE}."STORY_POINTS" ;;
