@@ -99,6 +99,34 @@ view: time_off_requests {
     sql: ${TABLE}."TIME_OFF_DESCRIPTION" ;;
   }
 
+  dimension_group: start_date {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."START_DATE";;
+  }
+
+  dimension_group: end_date {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."END_DATE";;
+  }
+
   dimension: time_off_event_id {
     type: number
     sql: ${TABLE}."TIME_OFF_EVENT_ID" ;;
