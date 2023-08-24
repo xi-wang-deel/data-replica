@@ -63,7 +63,8 @@ with final as (
         benefit_enrollment_window_starts_at,
         benefit_enrollment_window_ends_at,
         first_billing_at,
-        has_admin_benefit_change
+        has_admin_benefit_change,
+        has_admin_benefit_change_pre_contract_start_date
 
     from {{ ref('int_ba_benefits') }}
 )

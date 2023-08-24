@@ -160,12 +160,16 @@ final as (
         b.updated_at,
         b.enrolled_at,
         b.deleted_at,
-        iff(row_number() over (partition by b.contract_id, b.client_selected_provider_id order by b.created_at asc) > 0, b.created_at, csd.actual_start_date) as start_at,
+        case when row_number() over (partition by b.contract_id, b.client_selected_provider_id order by b.created_at asc) > 1 and b.created_at <= to_timestamp_ntz(csd.actual_start_date) then to_timestamp_ntz(csd.actual_start_date) --if admin change before actual start date
+            when row_number() over (partition by b.contract_id, b.client_selected_provider_id order by b.created_at asc) > 1 then b.created_at --if admin change after start date
+            else to_timestamp_ntz(csd.actual_start_date) --take the actual start date from when the original benefit was created 
+        end as start_at, 
         coalesce(b.deleted_at, b.ended_at) as end_at,
         b.benefit_enrollment_window_starts_at,
         b.benefit_enrollment_window_ends_at,
         b.first_billing_at,
-        iff(max(b.deleted_at) over (partition by b.contract_id, b.client_selected_provider_id order by b.created_at asc) is not null, true, false) as has_admin_benefit_change
+        iff(max(b.deleted_at) over (partition by b.contract_id, b.client_selected_provider_id order by b.created_at asc) is not null, true, false) as has_admin_benefit_change,
+        iff(b.deleted_at < to_timestamp_ntz(csd.actual_start_date), true, false) as is_admin_benefit_change_pre_contract_start_date
 
     from ba_contract_benefits as b
     left join ba_benefit_providers as csp 
