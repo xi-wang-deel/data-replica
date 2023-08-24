@@ -40,6 +40,8 @@ select
     financial_poc_email,
     netx_days_until_payment_due,
     onboarding_check_list_completed_at,
+    positive_csat_ratings,
+    client_positive_csat_ratings,
     last_saas_revenue_date,
     status,
     latest_saas_change,
