@@ -8,6 +8,7 @@ include: "../views/dbt_deel_hr/*.view.lkml"
 include: "../views/dbt_success/*.view.lkml"
 include: "../views/dbt_success/*/*.view.lkml"
 include: "../views/dbt_contracts/*.view.lkml"
+include: "../views/dbt_eor/*.view.lkml"
 
 ################
 #---EXPLORES---#
@@ -61,10 +62,17 @@ explore: time_off_requests {
     sql_on: ${time_off_requests.organization_id} = ${dim_organization.organization_id} ;;
   }
 
-  join: fact_contracts {
+  join: fact_eor_contracts {
     type: left_outer
     relationship: many_to_one
-    sql_on: ${time_off_requests.requestor_profile_id} = ${fact_contracts.contractor_profile_id} and ${fact_contracts.is_latest_contract_for_contractor} ;;
+    sql_on: ${time_off_requests.requestor_profile_id} = ${fact_eor_contracts.employee_profile_id} ;;
+  }
+
+  join: fact_contracts{
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${fact_eor_contracts.contract_id} = ${fact_contracts.contract_id} ;;
+
   }
 }
 
