@@ -4,25 +4,14 @@
   config(
     materialized = 'table',
     unique_key = 'employment_id',
-    schema = 'global_payroll',
+    schema = 'product',
     tags = ['hourly']
   )
 }}
 
-/*
-    CTE with data imported from other models
- */
-
 with employments as (
     select
         e.employment_id,
-        e.contract_oid,
-        e.payroll_legal_entity_id,
-        e.gp_contract_id,
-        e.client_team_id,
-        e.icp_id,
-        e.employee_number,
-        e.is_migrated_from_previous_payroll_provider,
         e.is_registered_by_icp,
         e.onboarding_due_date,
         cpp.registration_lead_time
@@ -30,24 +19,11 @@ with employments as (
         {{ ref('stg_deel_employment__employments') }} as e
         left join {{ ref('stg_deel_employment__country_payroll_policies') }} as cpp
             on cpp.country = e.employment_country
-    where gp_contract_id is not null
 ),
 
-employment_payroll_events as (
-    select
-        employment_id,
-        employment_payroll_event_id,
-        payroll_event_id,
-        employee_status
-    from {{ ref('stg_deel_employment__employment_payroll_events') }}
-),
-
-payroll_events as (
-    select
-        payroll_event_id,
-        cycle_start_date,
-        cycle_end_date
-    from {{ ref('stg_deel_employment__payroll_events') }}
+employment_cycles as (
+    select *
+    from {{ ref('int_gp_employment_payroll_events_joined') }}
 ),
 
 gp_entity_settings as (
@@ -56,85 +32,102 @@ gp_entity_settings as (
     where experience_type = 'GP'
 ),
 
-/*
-    Middle CTE with some transformations
- */
-
 employment_cycle_flag as (
     select
-        employment_payroll_events.employment_id,
-        min(payroll_events.cycle_start_date) as first_cycle_generated_start_date,
-        max(payroll_events.cycle_start_date) as last_cycle_generated_start_date,
-        min(case when employment_payroll_events.employee_status = 'leaver' then payroll_events.cycle_start_date end) as leaver_cycle_start_date,
-        min(case when employment_payroll_events.employee_status = 'starter' then payroll_events.cycle_start_date end) as starter_cycle_start_date
-    from employment_payroll_events
-        left join payroll_events
-            on employment_payroll_events.payroll_event_id = payroll_events.payroll_event_id
-    {{ dbt_utils.group_by(n=1) }}
+        employment_cycles.employment_id,
+        employment_cycles.contract_oid,
+        employment_cycles.payroll_legal_entity_id,
+        employment_cycles.gp_contract_id,
+        employment_cycles.client_team_id,
+        employment_cycles.employee_number,
+        employment_cycles.icp_id,
+        employment_cycles.is_migrated_from_previous_payroll_provider,
+        employments.is_registered_by_icp,
+        employments.onboarding_due_date,
+        employments.registration_lead_time,
+        min(employment_cycles.cycle_start_date) as first_cycle_generated_start_date,
+        max(employment_cycles.cycle_start_date) as last_cycle_generated_start_date,
+        min(case when employment_cycles.employee_status = 'leaver' then employment_cycles.cycle_start_date end) as leaver_cycle_start_date,
+        min(case when employment_cycles.employee_status = 'starter' then employment_cycles.cycle_start_date end) as starter_cycle_start_date
+    from employment_cycles
+        left join employments
+            on employments.employment_id = employment_cycles.employment_id
+    {{ dbt_utils.group_by(n=11) }}
 ),
 
 employment_activity as (
     select
         employment_id,
+        contract_oid,
+        payroll_legal_entity_id,
+        gp_contract_id,
+        client_team_id,
+        icp_id,
+        employee_number,
+        is_migrated_from_previous_payroll_provider,
+        is_registered_by_icp,
+        onboarding_due_date,
+        registration_lead_time,
+
+        starter_cycle_start_date,
+        leaver_cycle_start_date,
         first_cycle_generated_start_date,
         last_cycle_generated_start_date,
-        leaver_cycle_start_date,
-        starter_cycle_start_date,
-        first_cycle_generated_start_date as activity_start_date,
+        date_trunc(
+            'month',
+            first_cycle_generated_start_date
+        ) as activity_start_month,
         -- termination cycle (leaver) takes precedence in case of severance payment after
-        coalesce(leaver_cycle_start_date, last_cycle_generated_start_date) as activity_end_date
+        date_trunc(
+            'month',
+            coalesce(leaver_cycle_start_date, last_cycle_generated_start_date)
+        ) as activity_end_month
     from employment_cycle_flag
 ),
-
-/*
-    Final CTE
- */
 
 final as (
     select
         -- IDs
-        employments.employment_id,
-        employments.contract_oid,
-        employments.payroll_legal_entity_id,
-        employments.gp_contract_id,
-        employments.client_team_id,
-        employments.icp_id,
+        employment_activity.employment_id,
+        employment_activity.contract_oid,
+        employment_activity.payroll_legal_entity_id,
+        employment_activity.gp_contract_id,
+        employment_activity.client_team_id,
+        employment_activity.icp_id,
+        employment_activity.is_registered_by_icp,
+        employment_activity.onboarding_due_date,
+        employment_activity.registration_lead_time,
 
         -- Strings
-        employments.employee_number,
-        employments.registration_lead_time,
-
         /* custom logic to reflect gp contract status in reality based on payroll events
            to be replaced by original contract status in contracts table after product fixes the gap */
         case
-            when current_date() < employment_activity.activity_start_date
+            when date_trunc('month', current_date()) < employment_activity.activity_start_month
                 then 'scheduled'
-            when current_date() <= employment_activity.activity_end_date
+            when date_trunc('month', current_date()) <= employment_activity.activity_end_month
                 then 'in_progress'
-            when current_date() > employment_activity.activity_end_date
+            when date_trunc('month', current_date()) > employment_activity.activity_end_month
                 then 'completed'
         end as actual_contract_status,
+        employment_activity.employee_number,
+
 
         -- Booleans
         gp_entity_settings.is_payroll_entity_setting_active,
-        employments.is_migrated_from_previous_payroll_provider,
-        employments.is_registered_by_icp,
+        employment_activity.is_migrated_from_previous_payroll_provider,
 
         -- Dates
         employment_activity.starter_cycle_start_date,
         employment_activity.leaver_cycle_start_date,
         employment_activity.first_cycle_generated_start_date,
         employment_activity.last_cycle_generated_start_date,
-        employment_activity.activity_start_date,
-        employment_activity.activity_end_date,
-        employments.onboarding_due_date
+        employment_activity.activity_start_month,
+        employment_activity.activity_end_month
 
-from employments
-    left join employment_activity
-        on employments.employment_id = employment_activity.employment_id
+    from employment_activity
     left join gp_entity_settings
-        on employments.payroll_legal_entity_id = gp_entity_settings.payroll_legal_entity_id
-        and employments.icp_id = gp_entity_settings.icp_id
+        on employment_activity.payroll_legal_entity_id = gp_entity_settings.payroll_legal_entity_id
+        and employment_activity.icp_id = gp_entity_settings.icp_id
 )
 
 select *
