@@ -213,3 +213,37 @@ models:
       - name: checked_at
         description: |
           {{ doc("deel_gp_integration__integration_steps_logs__checked_at") }}
+
+  - name: fact_gp_employments_activity
+    description: |
+      Owner: Joao Ducatti, Payroll Analytics
+      Slack Channel ID: C05BGTUMZ9Q
+      
+      Table storing active global payroll contracts in day granularity.
+    columns:
+      - name: activity_date
+        description: Date of active GP contracts in the format 'YYYY-MM-DD'
+
+      - name: employment_id
+        description: Employment ID of the contract
+        tests:
+          - not_null
+          - unique
+
+      - name: contract_oid
+        description: Contract OID
+        tests:
+          - not_null
+          - unique
+
+      - name: payroll_legal_entity_id
+        description: Entity ID of the contract
+
+      - name: gp_contract_id
+        description: GP contract ID
+        tests:
+          - not_null
+          - unique
+
+      - name: organization_id
+        description: Client ID
