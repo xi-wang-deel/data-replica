@@ -10,7 +10,7 @@
 }}
 
 /*
-    CTE with importing data
+    CTE with data imported from other models
  */
 
 with employments as (
@@ -50,11 +50,6 @@ payroll_events as (
     from {{ ref('stg_deel_employment__payroll_events') }}
 ),
 
--- employment_cycles as (
---     select *
---     from {{ ref('int_gp_employment_payroll_events_joined') }}
--- ), --DONE
-
 gp_entity_settings as (
     select *
     from {{ ref('stg_deel_employment__payroll_settings') }}
@@ -77,53 +72,6 @@ employment_cycle_flag as (
             on employment_payroll_events.payroll_event_id = payroll_events.payroll_event_id
     {{ dbt_utils.group_by(n=1) }}
 ),
-
--- employment_cycle_flag as (
---     select
---         employment_cycles.employment_id,
---         employment_cycles.contract_oid,
---         employment_cycles.payroll_legal_entity_id,
---         employment_cycles.gp_contract_id,
---         employment_cycles.client_team_id,
---         employment_cycles.employee_number,
---         employment_cycles.icp_id,
---         employment_cycles.is_migrated_from_previous_payroll_provider,
---         employments.is_registered_by_icp,
---         employments.onboarding_due_date,
---         employments.registration_lead_time,
---         min(employment_cycles.cycle_start_date) as first_cycle_generated_start_date,
---         max(employment_cycles.cycle_start_date) as last_cycle_generated_start_date,
---         min(case when employment_cycles.employee_status = 'leaver' then employment_cycles.cycle_start_date end) as leaver_cycle_start_date,
---         min(case when employment_cycles.employee_status = 'starter' then employment_cycles.cycle_start_date end) as starter_cycle_start_date
---     from employment_cycles
---         left join employments
---             on employments.employment_id = employment_cycles.employment_id
---     {{ dbt_utils.group_by(n=11) }}
--- ),
-
--- employment_activity as (
---     select
---         employment_id,
---         contract_oid,
---         payroll_legal_entity_id,
---         gp_contract_id,
---         client_team_id,
---         icp_id,
---         employee_number,
---         is_migrated_from_previous_payroll_provider,
---         is_registered_by_icp,
---         onboarding_due_date,
---         registration_lead_time,
---
---         starter_cycle_start_date,
---         leaver_cycle_start_date,
---         first_cycle_generated_start_date,
---         last_cycle_generated_start_date,
---         first_cycle_generated_start_date as activity_start_date,
---         -- termination cycle (leaver) takes precedence in case of severance payment after
---         coalesce(leaver_cycle_start_date, last_cycle_generated_start_date) as activity_end_date
---     from employment_cycle_flag
--- ),
 
 employment_activity as (
     select
