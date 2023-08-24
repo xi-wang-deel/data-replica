@@ -27,6 +27,12 @@ view: +fact_jira_issues {
     description: "Label tag"
   }
 
+  dimension: assignee_email2 {
+    type: string
+    sql: ${TABLE}."ASSIGNEE_EMAIL";;
+    description: "Assignee Email."
+  }
+
   dimension: assignee_email {
     type: string
     sql: substring(${TABLE}."ASSIGNEE_EMAIL", 0, position('@' in ${TABLE}."ASSIGNEE_EMAIL") - 1) || '@deel.com' ;;

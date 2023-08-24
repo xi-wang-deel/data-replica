@@ -2,6 +2,7 @@ connection: "snowflake_analytics"
 
 # Standard includes
 include: "../views/dbt/*.view.lkml"
+include: "../views/dbt_admin/*.view.lkml"
 include: "../views/dbt_postgres_rds/*.view.lkml"
 include: "../views/dbt_eor/*.view.lkml"
 # Specific includes, order alphabetically
@@ -63,6 +64,24 @@ explore: zendesk_agg_daily_backlog {
     relationship: many_to_one
   }
 
+  join: users {
+    view_label: ""
+    from: users
+    type: left_outer
+    sql_on: ${users.id} = ${zendesk_agg_daily_backlog.assigned_agent_id} ;;
+    relationship: many_to_one
+    fields: [users.email]
+  }
+
+  join: dim_deel_org_chart_relationships {
+    view_label: "Zendesk Aggregated Daily Backlog"
+    from: dim_deel_org_chart_relationships
+    type: left_outer
+    sql_on: ${users.email} = ${dim_deel_org_chart_relationships.child_profile_work_email} ;;
+    relationship: many_to_one
+    fields: [dim_deel_org_chart_relationships.ops_view_pure_set*]
+  }
+
 }
 
 explore: agent_handling_time {
@@ -122,6 +141,15 @@ explore: tickets {
     from: users
     relationship: many_to_one
     sql_on: ${tickets.assignee_id} = ${assignee.id} ;;
+  }
+
+  join: dim_deel_org_chart_relationships {
+    view_label: "Assignee"
+    from: dim_deel_org_chart_relationships
+    type: left_outer
+    sql_on: ${assignee.email} = ${dim_deel_org_chart_relationships.child_profile_work_email} ;;
+    relationship: many_to_one
+    fields: [dim_deel_org_chart_relationships.ops_view_pure_set*]
   }
 
   join: requester {
