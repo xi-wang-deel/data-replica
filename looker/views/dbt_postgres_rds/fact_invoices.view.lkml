@@ -262,11 +262,6 @@ view: fact_invoices {
     sql: ${TABLE}."IS_PAID_TO_CONTRACTOR" ;;
   }
 
-  dimension: is_invoice_amount_adjusted_after_issued {
-    type: yesno
-    sql: ${TABLE}."IS_INVOICE_AMOUNT_ADJUSTED_AFTER_ISSUED" ;;
-  }
-
   dimension: is_paid {
     type: yesno
     sql: ${TABLE}."IS_PAID" ;;
@@ -539,16 +534,6 @@ view: fact_invoices {
       year
     ]
     sql: ${TABLE}."UPDATED_AT" ;;
-  }
-
-  dimension: flag_currency_changed {
-    type: yesno
-    sql: ${TABLE}."FLAG_CURRENCY_CHANGED" ;;
-  }
-
-  dimension: flag_salary_changed_over_50_pct {
-    type: yesno
-    sql: ${TABLE}."FLAG_SALARY_CHANGED_OVER_50_PCT" ;;
   }
 
   dimension: saas_fees_contract_id {
@@ -1539,13 +1524,6 @@ view: fact_invoices {
     type: count_distinct
     filters: [is_full_credit_note: "Yes"]
     sql:case when ${is_full_credit_note} = 'Yes' then ${invoice_id} end;;
-    drill_fields: [detail*]
-  }
-
-  measure: count_invoices_with_amount_adjusted_after_issued {
-    type: count_distinct
-    filters: [is_invoice_amount_adjusted_after_issued: "Yes"]
-    sql: ${invoice_id};;
     drill_fields: [detail*]
   }
 
