@@ -42,6 +42,19 @@ with clients_stats as (
     group by 1
 ),
 
+client_ratings as ( -- pull in the organisation's csat ratings
+    select
+        vu.vitally_accounts_id,
+        avg(case when cs.rating = 'good' then 1 else 0 end) as positive_csat_ratings,
+        sum(case when cs.rating = 'good' and cs.category in ('client', 'profile_client') then 1 else 0 end)/
+        nullif(sum(case when cs.category in ('client', 'profile_client') then 1 else 0 end),0) as client_positive_csat_ratings
+    from
+        {{ ref('fact_csat_ratings') }} as cs
+        left join {{ ref('vitally_users') }} as vu
+            on cs.profile_id = vu.profile_id
+    group by 1
+),
+
 invoice_report_organization as (
     select *
     from {{ ref('invoice_report_organization') }}
@@ -316,6 +329,10 @@ select
        po.financial_poc_email,
        po.netx_days_until_payment_due,
        oo.onboarding_check_list_completed_at,
+       -- CSAT
+       csat.positive_csat_ratings,
+       csat.client_positive_csat_ratings,
+
        -- CHURN
        po.last_saas_revenue_date,
        case
@@ -477,5 +494,7 @@ from
         on oid.organization_id = po.organization_id
     left join ticket_sentiment_indicator as tsi
         on tsi.organization_id = po.organization_id
+    left join client_ratings as csat
+        on csat.vitally_accounts_id = po.organization_id
 
 {% endsnapshot %}
