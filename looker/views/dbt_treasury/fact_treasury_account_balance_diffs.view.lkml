@@ -189,4 +189,11 @@ view: fact_treasury_account_balance_diffs {
     value_format_name: decimal_0
     sql: iff(${opening_balance_local_currency} is not null, 1, 0) ;;
   }
+
+  measure: count_not_null_closing_balance_local_currency {
+    type: sum
+    description: "Count of not null closing balances"
+    value_format_name: decimal_0
+    sql: iff(${closing_balance_local_currency} is not null, 1, 0) ;;
+  }
 }
