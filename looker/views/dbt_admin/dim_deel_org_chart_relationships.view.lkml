@@ -121,7 +121,7 @@ view: dim_deel_org_chart_relationships {
   }
 
   set: ops_view_pure_set {
-    fields: [parent_profile_work_email, child_profile_work_email]
+    fields: [parent_profile_work_email]
   }
 
 

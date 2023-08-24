@@ -2190,7 +2190,7 @@ view: tickets{
     group_label: "CX dimensions"
     label: "Is FRT Breached - SoP v2"
     type: yesno
-    sql: ${TABLE}.tags_frt_is_breached = 1;;
+    sql: ${TABLE}.tags_frt_is_breached >= 1;;
     description: "True if tickets have the following tags: frt_is_breached, notify_control_1."
   }
 
