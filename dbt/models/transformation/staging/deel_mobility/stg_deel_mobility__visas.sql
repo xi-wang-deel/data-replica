@@ -19,6 +19,8 @@ with final as (
 
         --dates
         expiration_date,
+        --booleans
+        sponsored_by_deel as is_sponsored_by_deel,
 
         --timestamps
         created_at,

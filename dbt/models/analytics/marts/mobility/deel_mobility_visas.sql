@@ -16,8 +16,10 @@ with final as (
         v.applicant_id,
         v.type_id,
         stg_c.contract_id,
+        v.status,
         vt.name as visa_type,
         v.expiration_date,
+        v.is_sponsored_by_deel,
         v.created_at,
         v.updated_at
     from {{ ref('stg_deel_mobility__visas') }} as v
