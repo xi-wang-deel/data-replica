@@ -2014,6 +2014,16 @@ dimension_group: sla_start_timer{
                   Business Owner: Jaafar Al Tell"
   }
 
+  dimension: opsf_employee_full_name {
+    type: string
+    label: "Employee Full Name"
+    group_label: "OPS Feedback"
+    sql: ${TABLE}.opsf_employee_full_name ;;
+    description: "POST Project: Employee Full Name  -
+                  Source: JIRA customfield_10513 -
+                  Business Owner: Jaafar Al Tell"
+  }
+
 #####################################
 #  Payroll Service Desk DIMENSIONS  #
 #####################################

@@ -724,7 +724,17 @@ view: +tickets {
     }
     sql: ${id};;
     drill_fields: [ticket_detail*]
-    description: "Count tickets with tag 'frt_is_breached'"
+    description: "Count tickets with tag 'frt_is_breached' & 'notify_control_1'"
+  }
+
+  measure: pct_with_tag_frt_is_breached {
+    group_label: "CX measures"
+    label: "% FRT Breached - SoP v2"
+    type: number
+    sql: ${count_tickets_with_tag_frt_is_breached} / nullif(${count}, 0) ;;
+    value_format_name: percent_1
+    drill_fields: [ticket_detail*]
+    description: "Percentage of tickets with tag 'frt_is_breached' & 'notify_control_1'
   }
 
   measure: count_cx_escalated_to_fincrime {
