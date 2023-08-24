@@ -11,12 +11,12 @@ with final as (
     select
         invoice_id,
         status,
-        min(updated_at) as updated_at,
+        min(dbt_valid_from)::timestamp_ntz as updated_at,
         current_timestamp as inserted_at
     from {{ ref('invoices_snapshot') }}
     where true
     {% if is_incremental() %}
-        and dbt_valid_from > (select max(inserted_at) from {{ this }})
+        and invoice_id not in (select distinct invoice_id from {{ this }})
     {% endif %}
         and status = 'processing'
         and deleted_at is null
