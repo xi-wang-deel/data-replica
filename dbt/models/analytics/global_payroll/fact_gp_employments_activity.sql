@@ -14,12 +14,21 @@ with dim_date as (
 ),
 
 gp_employments as (
-    select *
-    from {{ ref('int_gp_employments_enriched') }}
+    select
+        employment_id,
+        contract_oid,
+        payroll_legal_entity_id,
+        gp_contract_id,
+        payroll_start_date,
+        payroll_end_date
+    from {{ ref('int_deel_employment_enriched') }}
+    where gp_contract_id is not null
 ),
 
 gp_contracts as (
-    select *
+    select
+        contract_oid,
+        organization_id
     from {{ ref('fact_contracts') }}
     where contract_type = 'global_payroll'
 ),
@@ -41,8 +50,8 @@ final as (
 
     from dim_date
     inner join gp_employments
-        on dim_date.date >= gp_employments.activity_start_date
-            and dim_date.date <= gp_employments.activity_end_date
+        on dim_date.date >= gp_employments.payroll_start_date
+            and dim_date.date <= gp_employments.payroll_end_date
     left join gp_contracts
         on gp_employments.contract_oid = gp_contracts.contract_oid
 )
