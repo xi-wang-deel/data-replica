@@ -39,12 +39,14 @@ view: fact_contracts {
   }
 
   dimension: is_contract_currently_active_now {
+    group_label: "WIP"
     description: "WIP - Please don't use this field"
     type: yesno
     sql: ${TABLE}."IS_CONTRACT_CURRENTLY_ACTIVE_NOW" ;;
   }
 
   dimension_group: activated {
+    group_label: "WIP"
     type: time
     description: "WIP - Please don't use this field"
     timeframes: [
@@ -61,6 +63,7 @@ view: fact_contracts {
 
   dimension_group: deactivated {
     description: "WIP - Please don't use this field"
+    group_label: "WIP"
     type: time
     timeframes: [
       raw,
