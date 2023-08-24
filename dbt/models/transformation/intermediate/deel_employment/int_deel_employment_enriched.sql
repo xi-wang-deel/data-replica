@@ -84,9 +84,9 @@ employment_activity as (
         last_cycle_generated_start_date,
         leaver_cycle_start_date,
         starter_cycle_start_date,
-        first_cycle_generated_start_date as activity_start_date,
+        first_cycle_generated_start_date as payroll_start_date,
         -- termination cycle (leaver) takes precedence in case of severance payment after
-        coalesce(leaver_cycle_start_date, last_cycle_generated_start_date) as activity_end_date
+        coalesce(leaver_cycle_start_date, last_cycle_generated_start_date) as payroll_end_date
     from employment_cycle_flag
 ),
 
@@ -112,11 +112,11 @@ final as (
         /* custom logic to reflect gp contract status in reality based on payroll events
            to be replaced by original contract status in contracts table after product fixes the gap */
         case
-            when current_date() < employment_activity.activity_start_date
+            when current_date() < employment_activity.payroll_start_date
                 then 'scheduled'
-            when current_date() <= employment_activity.activity_end_date
+            when current_date() <= employment_activity.payroll_end_date
                 then 'in_progress'
-            when current_date() > employment_activity.activity_end_date
+            when current_date() > employment_activity.payroll_end_date
                 then 'completed'
         end as actual_contract_status,
 
@@ -130,8 +130,8 @@ final as (
         employment_activity.leaver_cycle_start_date,
         employment_activity.first_cycle_generated_start_date,
         employment_activity.last_cycle_generated_start_date,
-        employment_activity.activity_start_date,
-        employment_activity.activity_end_date,
+        employment_activity.payroll_start_date,
+        employment_activity.payroll_end_date,
         employments.registered_by_icp_date,
         employments.onboarding_due_date
 
