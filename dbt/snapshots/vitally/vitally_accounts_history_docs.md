@@ -125,7 +125,7 @@ Date the organization has completed all onboarding steps on the platform.
 The percentage of positive csat ratings for an organisation. 
 A user in a organisation gives a customer satisfaction rating for a Deel product. 
 Every 'good' rating is counted towards the organisation overall csat rating. 
-i.e. Total 'good' ratings/total ratings tied to an organisation
+i.e. Total 'good' ratings/total ratings tied to an organisation.
 {% enddocs %}
 
 {% docs vitally_accounts_history__client_positive_csat_ratings %}
