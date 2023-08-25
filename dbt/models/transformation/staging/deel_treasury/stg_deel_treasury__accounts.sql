@@ -30,6 +30,7 @@ with final as (
         -- Dates
         -- Timestamps
         openingdate as opening_date,
+        closing_date,
         createdat as created_at,
         updatedat as updated_at,
         deletedat as deleted_at
