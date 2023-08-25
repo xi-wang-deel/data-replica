@@ -14,4 +14,4 @@ select
     account_number,
     created_at,
     updated_at
-from {{ active_snapshot('treasury_external_financial_accounts_snapshot') }}
+from {{ ref('stg_deel_treasury__external_accounts') }}

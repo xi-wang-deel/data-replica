@@ -26,14 +26,16 @@ with final as (
         accountnumber as account_number,
         routingnumber as routing_number,
         -- Booleans
+        null as is_active,
         -- Dates
         -- Timestamps
-        openingdate as opened_at,
+        openingdate as opening_date,
         createdat as created_at,
         updatedat as updated_at,
         deletedat as deleted_at
     from {{ source('deel_treasury', 'financial_accounts') }}
     where not _fivetran_deleted
+    and deletedat is null
 )
 
 select *

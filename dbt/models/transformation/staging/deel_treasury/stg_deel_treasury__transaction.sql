@@ -36,6 +36,7 @@ with final as (
     from
         {{ source('deel_public', 'transaction') }}
     where not _fivetran_deleted
+    and deleted_at is null
 )
 
 select *

@@ -2,7 +2,7 @@ version: 2
 
 models:
 
-  - name: stg_deel_treasury_date_balances
+  - name: stg_deel_treasury__date_balances
     description: |
         Data Owner: Aaron Hockey, Connectivity & Fintech Team
         Slack Channel ID: C05BE04PLTF
