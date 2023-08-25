@@ -1,5 +1,3 @@
-connection: "snowflake_analytics"
-
 # Standard includes
 include: "../views/dbt/*.view.lkml"
 include: "../views/dbt_postgres_rds/*.view.lkml"
@@ -8,6 +6,11 @@ include: "../views/dbt_deel_hr/*.view.lkml"
 include: "../views/dbt_success/*.view.lkml"
 include: "../views/dbt_success/*/*.view.lkml"
 include: "../views/dbt_contracts/*.view.lkml"
+include: "../views/dbt_admin/*.view.lkml"
+include: "../views/dbt_eor/*.view.lkml"
+include: "../views/dbt_eor/*/*.view.lkml"
+include: "../models/eor.model.lkml"
+
 
 ################
 #---EXPLORES---#
@@ -61,10 +64,18 @@ explore: time_off_requests {
     sql_on: ${time_off_requests.organization_id} = ${dim_organization.organization_id} ;;
   }
 
-  join: fact_contracts {
+  join: fact_eor_contracts {
     type: left_outer
     relationship: many_to_one
-    sql_on: ${time_off_requests.requestor_profile_id} = ${fact_contracts.contractor_profile_id} and ${fact_contracts.is_latest_contract_for_contractor} ;;
+    fields: [fact_eor_contracts.employment_country, fact_eor_contracts.employment_state, fact_eor_contracts.employee_legal_name]
+    sql_on: ${time_off_requests.requestor_profile_id} = ${fact_eor_contracts.employee_profile_id} ;;
+  }
+
+  join: fact_contracts {
+    type: left_outer
+    relationship: one_to_one
+    fields: [fact_contracts.contract_oid, fact_contracts.contract_type]
+    sql_on: ${fact_eor_contracts.contract_id} = ${fact_contracts.contract_id} ;;
   }
 }
 
