@@ -66,6 +66,7 @@ select
     pts_pct_achieved as pts_percent_achieved,
     count_payg_contracts_no_work,
     count_ic_addressable_terminations,
+    count_of_distinct_products_active,
     count_total_contracts_active,
     count_total_six_month_created_contracts_active,
     count_eor_contracts_active,

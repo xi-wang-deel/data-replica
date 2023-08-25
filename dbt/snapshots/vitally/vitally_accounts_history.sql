@@ -42,6 +42,13 @@ with clients_stats as (
     group by 1
 ),
 
+number_of_products as ( -- pull in number of active distinct products from client_stats cte
+    select
+        vitally_accounts_id,
+        (case when count_eor_contracts_active > 0 then 1 else 0 end) + (case when count_milestone_contracts_active > 0 then 1 else 0 end) + (case when count_fixed_contracts_active > 0 then 1 else 0 end) + (case when count_payg_contracts_active > 0 then 1 else 0 end) + (case when count_shielded_contracts_active > 0 then 1 else 0 end) as count_of_distinct_products_active
+    from clients_stats
+),
+
 client_ratings as ( -- pull in the organisation's csat ratings
     select
         vu.vitally_accounts_id,
@@ -369,6 +376,7 @@ select
        -- CONTRACT STATS
        nws.count_payg_contracts_no_work,
        iat.count_ic_addressable_terminations,
+       nop.count_of_distinct_products_active,
        cs.count_total_contracts_active,
        lsmac.count_total_six_month_created_contracts_active,
        cs.count_eor_contracts_active,
@@ -447,6 +455,8 @@ from
     {{ ref('dim_organization') }} as po
     left join clients_stats as cs
         on cs.vitally_accounts_id = po.organization_id
+    left join number_of_products as nop
+        on nop.vitally_accounts_id = po.organization_id
     left join current_revenue_stats as cmrs
         on cmrs.organization_id = po.organization_id
     left join previous_month_revenue_comparison as pmrc
