@@ -245,6 +245,11 @@ Number of payg contracts with no work submitted during current month.
 Number of IC terminations created in the last completed day. Only counting for addressable terminations (11, 12), and milestone, payg, and fixed contracts.
 {% enddocs %}
 
+{% docs vitally_accounts_history__count_of_distinct_products_active %}
+Total number of active product types for an organisation
+i.e. how many different contract types are they using between EOR, Milestone, Fixed, PAYG, Shield
+{% enddocs %}
+
 {% docs vitally_accounts_history__count_total_contracts_active %}
 Total number of active contracts in a given month (active = both parties signed, contract status 'in_progress', 'processing_payment', 'waiting_for_client_payment').
 {% enddocs %}

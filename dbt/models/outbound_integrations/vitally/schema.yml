@@ -483,6 +483,10 @@ models:
         description: |
           {{ doc("vitally_accounts_history__count_ic_addressable_terminations") }}
 
+      - name: count_of_distinct_products_active
+        description: |
+          {{ doc("vitally_accounts_history__count_of_distinct_products_active") }}
+
       - name: count_total_contracts_active
         description: |
           {{ doc("vitally_accounts_history__count_total_contracts_active") }}
