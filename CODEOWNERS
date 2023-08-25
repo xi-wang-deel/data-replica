@@ -35,3 +35,6 @@
 /dbt/models/analytics/marts/zendesk_deel/ @JaviDeel @elijahsnave1 @trevor-pahigian
 
 /dbt/models/transformation/intermediate/zendesk/ @JaviDeel @elijahsnave1 @trevor-pahigian
+
+# All staging dbt model changes to Vitally require Trevor approval
+/dbt/models/transformation/staging/vitally_deel/ @trevor-pahigian
