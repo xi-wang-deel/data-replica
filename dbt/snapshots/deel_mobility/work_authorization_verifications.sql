@@ -11,8 +11,7 @@
 }}
 
 select
-    {{ dbt_utils.star(source('deel_mobility', 'work_authorization_verifications')) }},
-    cast(null as timestamptz) as deleted_at
+    {{ dbt_utils.star(source('deel_mobility', 'work_authorization_verifications')) }}
 from
     {{ source('deel_mobility', 'work_authorization_verifications') }}
 
