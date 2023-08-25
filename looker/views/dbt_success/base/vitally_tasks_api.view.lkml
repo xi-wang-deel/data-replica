@@ -22,7 +22,7 @@ view: vitally_tasks_api {
     sql: ${TABLE}."TASK_CATEGORY_ID" ;;
   }
   dimension: task_category_name {
-    description: "The name of the Vitally Note Category the Note belongs to"
+    description: "The name of the Vitally Category the task belongs to"
     type: string
     sql: ${TABLE}."TASK_CATEGORY_NAME" ;;
   }
