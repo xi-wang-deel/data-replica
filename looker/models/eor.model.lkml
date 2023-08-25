@@ -224,7 +224,7 @@ explore: eor_contracts_base {
   join: fact_ba_benefits {
     view_label: "Benefits Admin Contracts"
     type: left_outer
-    sql: ${fact_ba_benefits.contract_id} = ${eor_contracts_base.contract_id} ;;
+    sql_on: ${fact_ba_benefits.contract_id} = ${eor_contracts_base.contract_id} ;;
     relationship: one_to_many
   }
 
