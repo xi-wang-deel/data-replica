@@ -100,7 +100,6 @@ view: dim_treasury_account {
 
   dimension_group: closing {
     type: time
-    description: Timestamp with the account closing date
     timeframes: [
       raw,
       time,
