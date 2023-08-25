@@ -178,7 +178,7 @@ view: +vitally_objects {
     link: {label: "Organization Details"      url: "{{ drill_pct_orgs_onboarding_complete_under_14d_by_organization._link }}&sorts=vitally_objects.assignee_name+asc"}
   }
   measure: drill_pct_orgs_onboarding_complete_under_14d_by_organization {
-    drill_fields: [organization_id, organization.company_name, assignee_name, assignee_email, obm_assigned_date, onboarding_complete_date, pct_orgs_onboarding_complete_under_14d]
+    drill_fields: [organization_id, organization.company_name, assignee_name, assignee_email, obm_assigned_date, onboarding_complete_date, days_in_onboarding, is_onboarding_under_14d]
     hidden:yes
     type: sum
     filters: [is_current_assignment: "Yes", is_onboarding_complete: "Yes"]
