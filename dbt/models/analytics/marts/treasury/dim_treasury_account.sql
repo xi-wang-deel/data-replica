@@ -22,6 +22,7 @@ select
     tfa.routing_number,
     tfa.name,
     tfa.opening_date,
+    tfa.closing_date,
     tfa.account_status
 from {{ ref('stg_deel_treasury__accounts') }} tfa
     left join {{ ref('stg_deel_treasury__currencies') }} tc

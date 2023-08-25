@@ -98,6 +98,21 @@ view: dim_treasury_account {
     sql: CAST(${TABLE}."OPENING_DATE" AS TIMESTAMP_NTZ) ;;
   }
 
+  dimension_group: closing {
+    type: time
+    description: Timestamp with the account closing date
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."CLOSING_DATE" AS TIMESTAMP_NTZ) ;;
+  }
+
   dimension: account_status {
     type: string
     sql: ${TABLE}."ACCOUNT_STATUS" ;;
