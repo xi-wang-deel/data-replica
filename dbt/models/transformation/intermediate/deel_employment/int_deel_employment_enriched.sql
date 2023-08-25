@@ -32,7 +32,7 @@ with employments as (
         {{ ref('stg_deel_employment__employments') }} as e
         left join {{ ref('stg_deel_employment__country_payroll_policies') }} as cpp
             on cpp.country = e.employment_country
-    where e.payroll_legal_entity_id NOT IN ('62505', '70764', '68730') --ID of test Entities in PROD
+    where e.payroll_legal_entity_id not in ('62505', '70764', '68730') --ID of test Entities in PROD
 ),
 
 employment_payroll_events as (
@@ -113,13 +113,12 @@ final as (
         /* custom logic to reflect gp contract status in reality based on payroll events
            to be replaced by original contract status in contracts table after product fixes the gap */
         case
-            when gp_contract_id is not null and current_date() < employment_activity.payroll_start_date
+            when employments.gp_contract_id is not null and current_date() < employment_activity.payroll_start_date
                 then 'scheduled'
-            when gp_contract_id is not null and current_date() <= employment_activity.payroll_end_date
+            when employments.gp_contract_id is not null and current_date() <= employment_activity.payroll_end_date
                 then 'in_progress'
-            when gp_contract_id is not null and current_date() > employment_activity.payroll_end_date
+            when employments.gp_contract_id is not null and current_date() > employment_activity.payroll_end_date
                 then 'completed'
-            else null
         end as actual_contract_status,
 
         -- Booleans
