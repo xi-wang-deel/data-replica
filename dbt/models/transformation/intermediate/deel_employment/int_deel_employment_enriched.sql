@@ -113,12 +113,13 @@ final as (
         /* custom logic to reflect gp contract status in reality based on payroll events
            to be replaced by original contract status in contracts table after product fixes the gap */
         case
-            when current_date() < employment_activity.payroll_start_date
+            when gp_contract_id is not null and current_date() < employment_activity.payroll_start_date
                 then 'scheduled'
-            when current_date() <= employment_activity.payroll_end_date
+            when gp_contract_id is not null and current_date() <= employment_activity.payroll_end_date
                 then 'in_progress'
-            when current_date() > employment_activity.payroll_end_date
+            when gp_contract_id is not null and current_date() > employment_activity.payroll_end_date
                 then 'completed'
+            else null
         end as actual_contract_status,
 
         -- Booleans
