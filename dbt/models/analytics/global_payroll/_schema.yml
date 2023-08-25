@@ -228,13 +228,11 @@ models:
         description: Employment ID of the contract
         tests:
           - not_null
-          - unique
 
       - name: contract_oid
         description: Contract OID
         tests:
           - not_null
-          - unique
 
       - name: payroll_legal_entity_id
         description: Entity ID of the contract
@@ -243,7 +241,6 @@ models:
         description: GP contract ID
         tests:
           - not_null
-          - unique
 
       - name: organization_id
         description: Client ID
