@@ -1,4 +1,4 @@
--- stg_deel_treasury_date_balances.sql
+-- stg_deel_treasury__date_balances.sql
 
 {{ config(
     materialized = 'view',

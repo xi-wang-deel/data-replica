@@ -33,9 +33,10 @@ with final as (
         updatedat as updated_at,
         deletedat as deleted_at,
         _fivetran_synced
-        -- Semi-structured data
+        -- semi-structured data
     from {{ source('deel_treasury', 'deel_legal_entities') }}
     where not _fivetran_deleted
+    and deletedat is null
 )
 
 select *

@@ -77,6 +77,9 @@ models:
         - name: opening_date
           description: Timestamp with the account opening date
 
+        - name: closing_date
+          description: Timestamp with the account closing date
+
     - name: dim_treasury_deel_entity
       description: |
         Data Owner: Aaron Hockey, Connectivity & Fintech Team

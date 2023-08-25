@@ -206,6 +206,15 @@ blocked_contractors as (
 
 deel_community as (
     select distinct profile_id from {{ ref('stg_deel_community__community_bulk_data') }}
+),
+
+eligible_for_advance as (
+    select distinct
+        ei.contractor_id,
+        ei.validity_start_at::date as validity_start_date,
+        ei.validity_end_at::date as validity_end_date
+    from {{ ref('fact_advance_eligibility_intervals') }} as ei
+    where ei.validity_end_at is null
 )
 
 select distinct
@@ -313,7 +322,8 @@ select distinct
     bp.archived_at,
     ebp.employee_has_contractor_profile,
     dc.profile_id is not null as is_deel_community_user,
-    dop.deel_hr_enabled
+    dop.deel_hr_enabled,
+    ea.contractor_id is not null as is_eligible_for_advance
 from
     {{ ref('stg_deel_public__profile') }} bp
     -- Clients
@@ -358,3 +368,5 @@ from
         on bc.profile_id = bp.profile_id
     left join deel_community as dc
         on dc.profile_id = bp.profile_id
+    left join eligible_for_advance as ea
+        on bp.profile_id = ea.contractor_id

@@ -25,6 +25,6 @@ select
     tle.vat_id,
     tle.tax_code,
     tle.state
-from {{ active_snapshot('treasury_legal_entities_snapshot') }} tle
-    left join {{ active_snapshot('treasury_users_snapshot') }} tu
+from {{ ref('stg_deel_treasury__legal_entities') }} tle
+    left join {{ ref('stg_deel_treasury__users') }} tu
         on tu.user_id = tle.owner_user_id

@@ -15,6 +15,17 @@ with health_fee_revenue as (
     group by 1, 2, 3, 5
 ),
 
+health_fee_revenue_sr as (
+    select
+        contract_id,
+        'health_fee_revenue' as revenue_type,
+        date_trunc('month', invoice_issued_at) as date_month,
+        sum(health_fee_usd) as revenue_usd,
+        0 as premium_usd
+    from {{ ref('rev_eor_revenue_grid_service_reports') }}
+    group by 1, 2, 3, 5
+),
+
 pension_fee_revenue as (
     select
         contract_id,
@@ -23,6 +34,17 @@ pension_fee_revenue as (
         sum(pension_fee_usd) as revenue_usd,
         0 as premium_usd
     from {{ ref('rev_eor_revenue_grid') }}
+    group by 1, 2, 3, 5
+),
+
+pension_fee_revenue_sr as (
+    select
+        contract_id,
+        'pension_fee_revenue' as revenue_type,
+        date_trunc('month', invoice_issued_at) as date_month,
+        sum(pension_fee_usd) as revenue_usd,
+        0 as premium_usd
+    from {{ ref('rev_eor_revenue_grid_service_reports') }}
     group by 1, 2, 3, 5
 ),
 
@@ -45,7 +67,17 @@ merged as (
     union all
 
     select *
+    from health_fee_revenue_sr
+
+    union all
+
+    select *
     from pension_fee_revenue
+
+    union all
+
+    select *
+    from pension_fee_revenue_sr
 
     union all
 

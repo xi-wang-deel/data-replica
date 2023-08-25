@@ -600,6 +600,9 @@ models:
       - name: i9_sections_2_status
         description: "I9 section 2 status"
 
+      - name: is_eligible_for_advance
+        description: "True if contractor is eligible for deel advance"
+
 
   - name: fact_draft_contracts
     description: "Fact table for contract drafts"
@@ -1424,6 +1427,9 @@ models:
         tests:
           - accepted_values:
               values: [ 'referral', 'firstbase' ]
+
+      - name: is_eligible_for_advance
+        description: "True if contractor is eligible for deel advance"
 
   - name: dim_team
     description: |

@@ -18,6 +18,16 @@ view: deel_mobility_visas {
     type: number
     sql: ${TABLE}."CONTRACT_ID" ;;
   }
+  
+  dimension: status {
+    type: string
+    sql: ${TABLE}."STATUS" ;;
+  }
+
+  dimension: is_sponsored_by_deel {
+    type: yesno
+    sql: ${TABLE}."IS_SPONSORED_BY_DEEL" ;;
+  }
 
   dimension_group: created {
     type: time

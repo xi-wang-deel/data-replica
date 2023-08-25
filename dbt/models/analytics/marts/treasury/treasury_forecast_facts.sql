@@ -14,4 +14,4 @@ select
     forecast_date,
     created_at
 
-from {{ active_snapshot('treasury_forecast_facts_snapshot') }}
+from {{ ref('stg_deel_treasury__forecast_facts') }}

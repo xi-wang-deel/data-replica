@@ -47,8 +47,8 @@ hris_activation_deactivation as (
         contract_oid,
         contract_type,
         created_at as activated_at, -- activation date when contract is loaded to the HR platform
-        to_timestamp_ntz(case when completion_date <= current_timestamp() then completion_date end) as deactivated_at,
-        iff(current_timestamp() between created_at and completion_date, true, false) as is_active_now
+        to_timestamp_ntz(case when completed_at <= current_timestamp() then completed_at end) as deactivated_at,
+        iff((completed_at is null or completed_at > current_timestamp()) and created_at is not null, true, false) as is_active_now
     from all_contracts
     where
         contract_type = 'hris_direct_employee'

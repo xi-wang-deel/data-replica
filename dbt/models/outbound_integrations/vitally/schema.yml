@@ -380,6 +380,14 @@ models:
         description: |
           {{ doc("vitally_accounts_history__onboarding_check_list_completed_at") }} 
 
+      - name: positive_csat_ratings
+        description: |
+          {{ doc("vitally_accounts_history__positive_csat_ratings") }} 
+
+      - name: client_positive_csat_ratings
+        description: |
+          {{ doc("vitally_accounts_history__client_positive_csat_ratings") }}   
+
       - name: last_saas_revenue_date
         description: |
           {{ doc("vitally_accounts_history__last_saas_revenue_date") }}
