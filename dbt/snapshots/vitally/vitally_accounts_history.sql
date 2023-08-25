@@ -46,7 +46,7 @@ client_ratings as ( -- pull in the organisation's csat ratings
     select
         vu.vitally_accounts_id,
         avg(case when cs.rating = 'good' then 1 else 0 end) as positive_csat_ratings,
-        sum(case when cs.rating = 'good' and cs.category in ('client', 'profile_client') then 1 else 0 end)/nullif(sum(case when cs.category in ('client', 'profile_client') then 1 else 0 end),0) as client_positive_csat_ratings
+        sum(case when cs.rating = 'good' and cs.category in ('client', 'profile_client') then 1 else 0 end) / nullif(sum(case when cs.category in ('client', 'profile_client') then 1 else 0 end),0) as client_positive_csat_ratings
     from
         {{ ref('fact_csat_ratings') }} as cs
         left join {{ ref('vitally_users') }} as vu
