@@ -908,6 +908,22 @@ explore: fact_hofy_equipments {
   }
 }
 
+explore: travel_insurances {
+  join: fact_contracts {
+    type: inner
+    relationship: one_to_one
+    sql_on: ${fact_contracts.contract_id} = ${travel_insurances.contract_id};;
+  }
+
+  join: organizations {
+    from: dim_organization
+    type: inner
+    relationship: many_to_one
+    sql_on: ${fact_contracts.organization_id} = ${organizations.id} ;;
+  }
+}
+
+
 explore: fact_wework_accesses {
   join: fact_contracts {
     type: inner
@@ -931,6 +947,16 @@ explore: wework_activity {
     type:  left_outer
     relationship: many_to_one
     sql_on: ${wework_activity.contract_id} = ${fact_contracts.contract_id} ;;
+  }
+}
+
+explore: travel_insurance_activity {
+  label: "Travel Insurance Activity"
+  join: fact_contracts {
+    view_label: "Contracts"
+    type:  left_outer
+    relationship: many_to_one
+    sql_on: ${travel_insurance_activity.contract_id} = ${fact_contracts.contract_id} ;;
   }
 }
 

@@ -184,3 +184,4 @@ sources:
       - name: ba_contract_benefit_offerings
       - name: advance_eligibility_intervals
       - name: prepaid_billing_client_contracts
+      - name: travel_insurances
