@@ -438,6 +438,14 @@ A key-value JSON object of custom note traits. See below for more details.
 An array of string tags to associate to the note
 {% enddocs %}
 
+{% docs stg_vitally_deel_notes__note_outcome %}
+Outcome of collaboration with client captured in the vitally.custom.outcome field
+{% enddocs %}
+
+{% docs stg_vitally_deel_notes__note_integrations_recommended %}
+Array of recommended integrations captured in the vitally.custom.integrationsRecommended field
+{% enddocs %}
+
 
 
 
