@@ -143,7 +143,7 @@ revenue_metrics as (
             end) as total_saas_rev_usd_12_months
     from
         {{ ref('fact_revenues_base') }} fr
-        join {{ ref('dim_revenue_stream') }} rs
+        left join {{ ref('dim_revenue_stream') }} rs
             on rs.revenue_stream_id = fr.revenue_stream_id
         left join last_invoice_paid lip 
             on fr.organization_id = lip.organization_id
