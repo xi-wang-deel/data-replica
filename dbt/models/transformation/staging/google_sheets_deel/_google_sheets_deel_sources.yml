@@ -19,3 +19,4 @@ sources:
       - name: master_country_teams
       - name: cnty_tier_revops
       - name: jira_users
+      - name: revops_sales_targets

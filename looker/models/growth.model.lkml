@@ -127,6 +127,15 @@ explore: salesforce_opportunities {
       and ${opportunity_owner_opportunity_creation.segment} = ${revops_new_logo_targets.segment};;
   }
 
+  join: revops_sales_targets {
+    view_label: "RevOps Sales Targets 2023"
+    relationship: many_to_one
+    sql_on: ${salesforce_opportunities.opportunity_created_month} = ${revops_sales_targets.target_month}
+      and ${dim_country.sales_region} = ${revops_sales_targets.region}
+      and ${dim_country.sales_subregion} = ${revops_sales_targets.sub_region}
+      and ${salesforce_accounts.account_company_size_segment} = ${revops_sales_targets.segment};;
+  }
+
   join: salesforce_accounts {
     relationship: many_to_one
     type: full_outer
