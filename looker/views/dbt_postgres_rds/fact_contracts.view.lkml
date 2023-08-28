@@ -611,6 +611,12 @@ view: fact_contracts {
     sql: ${TABLE}."HAS_W9_TAX_FORM_UPLOADED" ;;
   }
 
+  dimension: is_eligible_for_advance {
+    type: yesno
+    sql: ${TABLE}."IS_ELIGIBLE_FOR_ADVANCE" ;;
+    description: "If contractor is eligible for deel advance"
+  }
+
   dimension: was_mass_upload {
     type: yesno
     sql: ${TABLE}."WAS_IN_MASS_UPLOAD" ;;
@@ -1193,5 +1199,13 @@ view: fact_contracts {
     value_format: "0.00"
     sql: ${time_invited_contractor_at_to_contractor_signed} ;;
     drill_fields: [detail*]
+  }
+
+  measure: count_eligible_contractors_for_advance {
+    type: count_distinct
+    sql: ${contractor_profile_id} ;;
+    drill_fields: [detail*]
+    filters: [is_eligible_for_advance: "yes"]
+    description: "The number of contractors eligible for deel advance"
   }
 }
