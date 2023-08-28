@@ -1,57 +1,75 @@
 view: vitally_notes_api {
   sql_table_name: "DBT_SUCCESS"."VITALLY_NOTES_API" ;;
 
-  dimension: account_id {
-    type: string
-    sql: ${TABLE}."ACCOUNT_ID" ;;
-  }
   dimension: note_assignee_email {
+    description: "The email of the Admin assigned to the note"
     type: string
     sql: ${TABLE}."NOTE_ASSIGNEE_EMAIL" ;;
   }
   dimension: note_assignee_id {
+    description: "The ID of the Vitally Admin who is assigned the note"
     type: string
     sql: ${TABLE}."NOTE_ASSIGNEE_ID" ;;
   }
   dimension: note_category_id {
+    description: "The ID of the Vitally Note Category the Note belongs to"
     type: string
     sql: ${TABLE}."NOTE_CATEGORY_ID" ;;
   }
   dimension: note_category_name {
+    description: "The full name of the Category"
     type: string
     sql: ${TABLE}."NOTE_CATEGORY_NAME" ;;
   }
   dimension: note_completed_date {
+    description: "Displays the note_date (due_date) if the note_date is prior to the current date. Under the assumption that notes are rescheduled when incomplete."
     type: date
     sql: ${TABLE}."NOTE_COMPLETED_DATE" ;;
   }
+  dimension: note_integrations_recommended {
+    description: "List of recommended integrations captured in the vitally.custom.integrationsRecommended field"
+    type: string
+    sql: ${TABLE}."NOTE_INTEGRATIONS_RECOMMENDED" ;;
+  }
+  dimension: note_outcome {
+    description: "Outcome of collaboration with client captured in the vitally.custom.outcome field"
+    type: string
+    sql: ${TABLE}."NOTE_OUTCOME" ;;
+  }
   dimension_group: note_created {
+    description: "Datetime the Note was created"
     type: time
     timeframes: [raw, time, date, week, month, quarter, year]
     sql: ${TABLE}."NOTE_CREATED_AT" ;;
   }
   dimension: note_description {
+    description: "The text body of the object, may include HTML"
     type: string
     sql: ${TABLE}."NOTE_DESCRIPTION" ;;
   }
   dimension: note_due_date {
+    description: "The date-time of when the Note was created"
     type: string
     sql: ${TABLE}."NOTE_DUE_DATE" ;;
   }
   dimension: note_false_handoff_reason {
+    description: "String value pulled from the vitally.custom.falseHandoffReason field in Vitally"
     type: string
     sql: ${TABLE}."NOTE_FALSE_HANDOFF_REASON" ;;
   }
   dimension: note_id {
     primary_key: yes
+    description: "Vitally's unique ID for the Note"
     type: string
     sql: ${TABLE}."NOTE_ID" ;;
   }
   dimension: note_number_of_eors {
+    description: "Forecasted EORs to off-board, pulled from the vitally.custom.ofEoRsMovingToEntity field in Vitally"
     type: number
     sql: ${TABLE}."NOTE_NUMBER_OF_EORS" ;;
   }
   dimension_group: note_offboarding {
+    description: "Date value pulled from the vitally.custom.offBoardingDate field in Vitally"
     type: time
     timeframes: [raw, date, week, month, quarter, year]
     convert_tz: no
@@ -59,22 +77,27 @@ view: vitally_notes_api {
     sql: ${TABLE}."NOTE_OFFBOARDING_DATE" ;;
   }
   dimension: organization_id {
+    description: "Deel's unique ID for the account"
     type: number
     sql: ${TABLE}."ORGANIZATION_ID" ;;
   }
   dimension: note_stage {
+    description: "CSQL stage pulled from the vitally.custom.stage field in Vitally"
     type: string
     sql: ${TABLE}."NOTE_STAGE" ;;
   }
   dimension: note_tags {
+    description: "An array of string tags to associate to the note"
     type: string
     sql: ${TABLE}."NOTE_TAGS" ;;
   }
   dimension: note_subject {
+    description: "The subject or title of the object"
     type: string
     sql: ${TABLE}."NOTE_SUBJECT" ;;
   }
   dimension: note_vitally_link {
+    description: "External link to view the object in the Vitally UI"
     type: string
     sql: ${TABLE}."NOTE_VITALLY_LINK" ;;
     link: {
@@ -82,21 +105,30 @@ view: vitally_notes_api {
       url: "{{ value }}"
     }
   }
-  measure: count {
+  measure: count_notes {
+    description: "Count of note records in the dataset"
     type: count
-    drill_fields: [note_category_name]
+    drill_fields: [object_details*]
   }
 
-  dimension: is_completed {
-    description: "Returns TRUE if there completed date is present for a note."
+  dimension: is_note_completed {
+    description: "Returns TRUE if there completed date is present for a note"
     type: yesno
     sql: ${note_completed_date} is not null ;;
   }
 
   measure: count_notes_completed {
+    description: "Count of notes where is_note_completed is true"
     type: count
-    filters: [is_completed: "Yes"]
+    filters: [is_note_completed: "Yes"]
     drill_fields: [object_details*]
+  }
+
+  measure: pct_notes_completed {
+    description: "Percent of notes completed out of all notes"
+    type: number
+    value_format_name: percent_0
+    sql: (${count_notes_completed}) / nullif(${count_notes}, 0) ;;
   }
 
   set: object_details {
