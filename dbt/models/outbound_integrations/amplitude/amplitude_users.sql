@@ -36,6 +36,7 @@ final as (
         object_construct(upper(dim_profile.profile_type), dim_profile.profile_id::varchar) as groups,
         object_construct('team_status', dim_profile.team_status,
                          'org_status', dim_profile.org_status,
+                         'country', dim_profile.country,
                          'deel_hr_enabled', dim_profile.deel_hr_enabled,
                          'created_at', dim_profile.created_at) as group_properties
     from
