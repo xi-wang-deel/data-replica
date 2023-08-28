@@ -1,5 +1,4 @@
 -- fact_gp_employments_activity.sql
--- test
 
 {{ config(
     materialized = 'table',
