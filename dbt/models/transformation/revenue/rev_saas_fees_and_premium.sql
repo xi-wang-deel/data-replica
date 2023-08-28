@@ -1,3 +1,5 @@
+-- rev_saas_fees_and_premium.sql
+
 {{ config(
     materialized = 'table',
     schema = 'revenue',
@@ -53,8 +55,8 @@ fees as (
         false as is_manually_modified,
         'Regular revenue' as modification_category
     from
-        {{ date_snapshot('invoices_snapshot', 'invoice_id') }} inv
-        left join {{ date_snapshot('teams_snapshot', 'team_id') }} te
+        {{ ref('stg_deel_public__invoice') }} inv
+        left join {{ ref('stg_deel_public__teams') }} te
             on inv.team_id = te.team_id
     where
         inv.created_at >= '2019-01-01'
@@ -98,10 +100,10 @@ fees as (
             else 'Regular revenue'
         end as modification_category
     from
-        {{ date_snapshot('invoices_snapshot', 'invoice_id') }} inv
-        left join {{ date_snapshot('teams_snapshot', 'team_id') }} te
+        {{ ref('stg_deel_public__invoice') }} inv
+        left join {{ ref('stg_deel_public__teams') }} te
             on inv.team_id = te.team_id
-        left join {{ date_snapshot('contract_snapshot', 'contract_id') }} cs
+        left join {{ ref('stg_deel_public__contract') }} cs
             on cs.team_id = te.team_id
             and cs.contract_type not in ('eor', 'employee')
             and ifnull(inv.issued_at, inv.created_at) between cs.effective_date and ifnull(cs.completed_at, '2999-12-12')
@@ -156,10 +158,10 @@ fees as (
             else 'Regular revenue'
         end as modification_category
     from
-        {{ date_snapshot('invoices_snapshot', 'invoice_id') }} inv
-        left join {{ date_snapshot('teams_snapshot', 'team_id') }} te
+        {{ ref('stg_deel_public__invoice') }} inv
+        left join {{ ref('stg_deel_public__teams') }} te
             on inv.team_id = te.team_id
-        left join {{ date_snapshot('contract_snapshot', 'contract_id') }} cs
+        left join {{ ref('stg_deel_public__contract') }} cs
             on cs.contract_oid = case
                                     when inv.contract_id = -208 then trim(split_part(inv.description, 'for contract ', 2))
                                     when inv.contract_id = -221 then trim(replace(split_part(inv.description, 'for contract ', 2), ' plus remainder of the notice period', ''))
@@ -185,45 +187,50 @@ latest_paid_date_for_modified_invoices as (
     where
         paid_at < '2023-02-01'
     group by 1
+),
+
+final as (
+    select
+        fees.transaction_id,
+        fees.invoice_id,
+        fees.invoice_oid,
+        fees.root_invoice_id,
+        fees.contract_id,
+        fees.description,
+        fees.real_contract_oid,
+        fees.real_contract_id,
+        fees.profile_id,
+        fees.team_id,
+        fees.organization_id,
+        fees.status,
+        fees.version,
+        iff(fees.is_manually_modified = false, fees.paid_at,
+            ('2023-02-' || coalesce(lpd.day_latest_paid_at_before_mistake_in_feb23, '27'))::date) as paid_at,
+        coalesce(fees.issued_at, fc.issued_at) as issued_at, -- coalesce(fc.first_due_date, fc.last_due_date, fees.issued_at) this dates were giving wrong results
+        fees.currency,
+        fees.saas_type,
+        fees._fx_rate,
+        c.fx_rate_from_forex,
+        iff(fees.currency not like 'USD%' and fees.rate = 1, c.fx_rate_from_forex, fees._fx_rate) as fx_rate,
+        fees.fx_risks,
+        fees.fx_risk,
+        fees.is_deel_shield,
+        fees.rev_amount,
+        -- fx_rate exists inside fact_invoices so can't use snowflake alias
+        fees.rev_amount / iff(fees.currency not like 'USD%' and fees.rate = 1, c.fx_rate_from_forex, fees._fx_rate) as amount_usd,
+        fees.is_manually_modified,
+        lpd.day_latest_paid_at_before_mistake_in_feb23,
+        fees.modification_category
+    from
+        fees
+        left join {{ ref('fact_invoices') }} fc
+            on fc.invoice_id = fees.root_invoice_id
+        left join conversion c
+            on fees.currency = c.to_currency
+            and fees.paid_at::date = c.conversion_date
+        left join latest_paid_date_for_modified_invoices lpd
+            on lpd.real_contract_id = fees.real_contract_id
 )
 
-select
-    fees.transaction_id,
-    fees.invoice_id,
-    fees.invoice_oid,
-    fees.root_invoice_id,
-    fees.contract_id,
-    fees.description,
-    fees.real_contract_oid,
-    fees.real_contract_id,
-    fees.profile_id,
-    fees.team_id,
-    fees.organization_id,
-    fees.status,
-    fees.version,
-    iff(fees.is_manually_modified = false, fees.paid_at,
-        ('2023-02-' || coalesce(lpd.day_latest_paid_at_before_mistake_in_feb23, '27'))::date) as paid_at,
-    coalesce(fees.issued_at, fc.issued_at) as issued_at, -- coalesce(fc.first_due_date, fc.last_due_date, fees.issued_at) this dates were giving wrong results
-    fees.currency,
-    fees.saas_type,
-    fees._fx_rate,
-    c.fx_rate_from_forex,
-    iff(fees.currency not like 'USD%' and fees.rate = 1, c.fx_rate_from_forex, fees._fx_rate) as fx_rate,
-    fees.fx_risks,
-    fees.fx_risk,
-    fees.is_deel_shield,
-    fees.rev_amount,
-    -- fx_rate exists inside fact_invoices so can't use snowflake alias
-    fees.rev_amount / iff(fees.currency not like 'USD%' and fees.rate = 1, c.fx_rate_from_forex, fees._fx_rate) as amount_usd,
-    fees.is_manually_modified,
-    lpd.day_latest_paid_at_before_mistake_in_feb23,
-    fees.modification_category
-from
-    fees
-    left join {{ ref('fact_invoices') }} fc
-        on fc.invoice_id = fees.root_invoice_id
-    left join conversion c
-        on fees.currency = c.to_currency
-        and fees.paid_at::date = c.conversion_date
-    left join latest_paid_date_for_modified_invoices lpd
-        on lpd.real_contract_id = fees.real_contract_id
+select *
+from final
