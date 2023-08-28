@@ -722,6 +722,10 @@ Datetime the Project was deleted.
 Datetime the Project was created.
 {% enddocs %}
 
+{% docs stg_vitally_deel_projects__updated_at %}
+Timestamp the Project was last updated.
+{% enddocs %}
+
 {% docs stg_vitally_deel_projects__is_project_completed %}
 Returns TRUE if the actual_completion_date is not null.
 {% enddocs %}

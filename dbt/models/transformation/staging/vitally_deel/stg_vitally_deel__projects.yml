@@ -120,3 +120,11 @@ models:
       - name: project_created_at
         description: |
           {{ doc("stg_vitally_deel_projects__created_at") }}
+
+      - name: project_updated_at
+        description: |
+          {{ doc("stg_vitally_deel_projects__updated_at") }}
+        tests:
+          - warn_if_timestamp_prior_to_value:
+              value: 6
+              period: hour

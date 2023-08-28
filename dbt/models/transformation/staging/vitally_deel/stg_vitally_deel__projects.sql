@@ -56,7 +56,8 @@ final as (
         project_status_name = 'On Track' as is_project_active,
 
         -- Timestamps
-        created_at as project_created_at
+        created_at as project_created_at,
+        updated_at as project_updated_at
 
     from projects_parsed
     where archived_at is null
