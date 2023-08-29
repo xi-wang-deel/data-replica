@@ -2,9 +2,8 @@
 
 {{
   config(
-    materialized = 'incremental',
+    materialized = 'table',
     unique_key = 'invoice_id',
-    on_schema_change = 'append_new_columns',
     schema = 'deel_public',
     tags = ['hourly']
   )
@@ -116,6 +115,3 @@ with final as (
 
 select *
 from final
-{% if is_incremental() %}
-where _fivetran_synced >= (select max(_fivetran_synced) from {{ this }})
-{% endif %}
