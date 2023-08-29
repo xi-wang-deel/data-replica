@@ -752,10 +752,24 @@ measure: overall_contractors_active {
     drill_fields: [issue_details*]
   }
 
-  measure: chatload_per_eor_terminations{
+  measure: chatload_per_eor_contract_end {
     type: sum
     value_format: "0.00%"
     sql: ${ticket_counts}/NULLIF(${count_total_terminations}, 0) ;;
+    drill_fields: [issue_details*]
+  }
+
+  measure: chatload_per_eor_resignation{
+    type: sum
+    value_format: "0.00%"
+    sql: ${ticket_counts}/NULLIF(${count_resignation_terminations}, 0) ;;
+    drill_fields: [issue_details*]
+  }
+
+  measure: chatload_per_eor_terminations {
+    type: sum
+    value_format: "0.00%"
+    sql: ${ticket_counts}/NULLIF(${count_regular_terminations}, 0) ;;
     drill_fields: [issue_details*]
   }
 
