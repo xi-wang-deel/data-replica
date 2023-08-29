@@ -693,36 +693,37 @@ select
     end as root_cause_domain_mapping,
 
     case
-        when root_cause_domain_mapping = 'API' then 'API'
-        when root_cause_domain_mapping in ('Contracts - Core', 'Contracts Invoices', 'Contracts - Shield') then 'Contracts Core'
-        when root_cause_domain_mapping in ('Deel Advance', 'Deel Card') then 'Deel Card & Advance'
-        when root_cause_domain_mapping in ('EOR Amendements') then 'EOR Contract Management & Compliance'
-        when root_cause_domain_mapping = 'Benefits' then 'EOR Benefits & Scale'
-        when root_cause_domain_mapping = 'Contracts - Extra' then 'Extra'
-        when root_cause_domain_mapping = 'Global Payroll' then 'Global Payroll'
-        when root_cause_domain_mapping = 'Growth' then 'Growth'
+        when root_cause_domain_mapping = 'API' or t.custom_product_team = 'api_product_team' then 'API'
+        when root_cause_domain_mapping in ('Contracts - Core', 'Contracts Invoices', 'Contracts - Shield') or t.custom_product_team = 'contracts_core_product_team' then 'Contracts Core'
+        when root_cause_domain_mapping in ('Deel Advance', 'Deel Card') or t.custom_product_team = 'deel_card___advance_product_team' then 'Deel Card & Advance'
+        when root_cause_domain_mapping in ('EOR Amendements') or t.custom_product_team = 'eor_contract_management____compliance_product_team' then 'EOR Contract Management & Compliance'
+        when root_cause_domain_mapping = 'Benefits' or t.custom_product_team = 'eor_benefits_product_team' then 'EOR Benefits & Scale'
+        when root_cause_domain_mapping = 'Contracts - Extra' or t.custom_product_team = 'extra_product_team' then 'Extra'
+        when root_cause_domain_mapping = 'Global Payroll' or t.custom_product_team = 'global_payroll_product_team' then 'Global Payroll'
+        when root_cause_domain_mapping = 'Growth' or t.custom_product_team = 'growth_product_team' then 'Growth'
         when root_cause_domain_mapping = 'HRIS Automation' then 'HRIS Automation'
         when root_cause_domain_mapping = 'HRIS Core' then 'HRIS Core'
-        when root_cause_domain_mapping = 'Integrations' then 'Integrations'
-        when root_cause_domain_mapping = 'EOR Mobility' then 'Mobility'
-        when root_cause_domain_mapping in ('Account Onboarding', 'Log-in & Email') then 'Onboarding'
-        when root_cause_domain_mapping = 'Client Invoices' then 'Pay-ins'
-        when root_cause_domain_mapping in ('Early Withdrawals', 'EOR Payout', 'Withdrawals') then 'Pay-outs'
-        when root_cause_domain_mapping in ('Payroll Invoices', 'Payroll Payouts', 'Payroll Payslips', 'Payroll Taxes', 'Payroll Calculations') then 'Payroll'
-        when root_cause_domain_mapping in ('Organization Management', 'Platform') then 'Platform'
-        when root_cause_domain_mapping in ('Deel HR Automation') then 'Deel HR Automation'
-        when root_cause_domain_mapping in ('Deel HR Core') then 'Deel HR Core'
-        when root_cause_domain_mapping in ('Deel Engage') then 'Deel HR Plugins'
-        when root_cause_domain_mapping in ('Deel Time Off') then 'Deel Time Off'
-        when root_cause_domain_mapping in ('Verification') then 'Verification'
-        when root_cause_domain_mapping in ('Contractor Experience') then 'Contractor Experience'
-        when root_cause_domain_mapping in ('Time Tracking') then 'Time Tracking'
+        when root_cause_domain_mapping = 'Integrations' or t.custom_product_team = 'integrations_product_team' then 'Integrations'
+        when root_cause_domain_mapping = 'EOR Mobility' or t.custom_product_team = 'mobility_product_team' then 'Mobility'
+        when root_cause_domain_mapping in ('Account Onboarding', 'Log-in & Email') or t.custom_product_team = 'onboarding_product_team' then 'Onboarding'
+        when root_cause_domain_mapping = 'Client Invoices' or t.custom_product_team = 'pay-ins_product_team' then 'Pay-ins'
+        when root_cause_domain_mapping in ('Early Withdrawals', 'EOR Payout', 'Withdrawals') or t.custom_product_team = 'pay-outs_product_team' then 'Pay-outs'
+        when root_cause_domain_mapping in ('Payroll Invoices', 'Payroll Payouts', 'Payroll Payslips', 'Payroll Taxes', 'Payroll Calculations') or t.custom_product_team = 'payroll_product_team' then 'Payroll'
+        when root_cause_domain_mapping in ('Organization Management', 'Platform') or t.custom_product_team = 'platform_product_team' then 'Platform'
+        when root_cause_domain_mapping in ('Deel HR Automation') or t.custom_product_team = 'deel_hr_automation_product_team' then 'Deel HR Automation'
+        when root_cause_domain_mapping in ('Deel HR Core') or t.custom_product_team = 'deel_hr_core_product_team' then 'Deel HR Core'
+        when root_cause_domain_mapping in ('Deel Engage') or t.custom_product_team = 'deel_hr_plugins_product_team' then 'Deel HR Plugins'
+        when root_cause_domain_mapping in ('Deel Time Off') or t.custom_product_team = 'deel_time_off_product_team' then 'Deel Time Off'
+        when root_cause_domain_mapping in ('Verification') or t.custom_product_team = 'verification_product_team' then 'Verification'
+        when root_cause_domain_mapping in ('Contractor Experience') or t.custom_product_team = 'contractor_experience_product_team' then 'Contractor Experience'
+        when root_cause_domain_mapping in ('Time Tracking') or t.custom_product_team = 'time_tracking_product_team' then 'Time Tracking'
 
         when root_cause_domain_mapping in ('EOR Onboarding')
             and tfh.value in ('eor__before_the_setup__providing_ea_templates', 'eor__setup_stage__employee_onboarding__employee_agreement__qualified_electronic_signature', 'eor__setup_stage__initial_setup__employee_agreement_amendment_request__redlining_', 'eor__setup_stage__initial_setup__employee_agreement_clauses_clarification', 'eor__setup_stage__initial_setup__msa/sow_clarification')
             then 'EOR Contract Management & Compliance'
         when root_cause_domain_mapping in ('EOR Onboarding')
             and tfh.value not in ('eor__before_the_setup__providing_ea_templates', 'eor__setup_stage__employee_onboarding__employee_agreement__qualified_electronic_signature', 'eor__setup_stage__initial_setup__employee_agreement_amendment_request__redlining_', 'eor__setup_stage__initial_setup__employee_agreement_clauses_clarification', 'eor__setup_stage__initial_setup__msa/sow_clarification')
+            or t.custom_product_team = 'eor_onboarding_product_team'
             then 'EOR Onboarding'
         when root_cause_domain_mapping in ('Payroll Adjustments')
             and tfh.value not in ('eor__managing_existing_contract__payroll__payroll_adjustment__grossup_request', 'eor__managing_existing_contract__payroll_taxes__tax_breakdown__allowances_and_bonuses', 'eor__managing_existing_contract__payroll_taxes__tax_breakdown__expenses')
@@ -732,14 +733,20 @@ select
             then 'Payroll'
         when root_cause_domain_mapping in ('EOR Active contracts & Terminations')
             and tfh.value in ('eor__managing_existing_contract__additional_services_and_extra__reports', 'eor__managing_existing_contract__payslip__item_salary_calculation_pro_rated')
+            or t.custom_product_team = 'eor_active_contract_product_team'
             then 'EOR Active Contract'
         when root_cause_domain_mapping in ('EOR Active contracts & Terminations')
             and tfh.value not in ('eor__managing_existing_contract__additional_services_and_extra__reports', 'eor__managing_existing_contract__payslip__item_salary_calculation_pro_rated')
+            or t.custom_product_team = 'eor_terminations_and_fees_product_team'
             then 'EOR Terminations and Fees'
         when root_cause_domain_mapping in ('Other', 'Customer Success')
-            and tfh.value not in ('account__log_in__system_downtime', 'roots__set_up', 'roots__syncing_issues') then 'Other'
+            and tfh.value not in ('account__log_in__system_downtime', 'roots__set_up', 'roots__syncing_issues')
+            or t.custom_product_team = 'other_product_team'
+            then 'Other'
         when root_cause_domain_mapping = 'Other'
-            and tfh.value in ('account__log_in__system_downtime') then 'Infrastructure'
+            and tfh.value in ('account__log_in__system_downtime')
+            or t.custom_product_team = 'infrastructure_product_team'
+            then 'Infrastructure'
         when root_cause_domain_mapping = 'Other'
             and tfh.value in ('roots__set_up', 'roots__syncing_issues') then 'Roots'
     end as domain_product_team_mapping

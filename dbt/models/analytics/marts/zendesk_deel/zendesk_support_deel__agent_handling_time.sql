@@ -68,7 +68,8 @@ final as (
     -- Timestamps
     t.updated as handled_at,
     t.following_status_or_assignee_update as handling_ended_at,
-    min(bc.created) as response_time_at
+    min(bc.created) as response_time_at,
+    rank() over (partition by t.ticket_id order by t.updated) as handling_rank
 
     -- Semi-structured data
 

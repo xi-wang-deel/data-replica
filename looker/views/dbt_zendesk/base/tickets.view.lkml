@@ -253,6 +253,38 @@ view: tickets{
     description: "Indicates the escalation timestamp for the ticket escalated"
   }
 
+  dimension_group: escalated_to_fintech_at {
+    type: time
+    datatype: timestamp
+    timeframes: [
+      raw,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.escalated_to_fintech_at ;;
+    description: "Indicates the timestamp for the ticket escalation: 'escalated_to_fintech'"
+  }
+
+  dimension_group: fintech_frt_at {
+    type: time
+    datatype: timestamp
+    timeframes: [
+      raw,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.fintech_frt_at ;;
+    description: "Indicates the timestamp for Fintechs' FRT (First Reply Time) after the ticket was escalated to them with the macro: 'escalated_to_fintech'.
+                    The ticket is escalated and handled within the same conversation/ticket, this is a custom separate calculation to track this timestamp.
+                    CX Owner: Anamarija Tkalec. "
+  }
+
   dimension_group: claimed_at {
     type: time
     datatype: timestamp
@@ -1572,6 +1604,13 @@ view: tickets{
     type: yesno
     sql: ${TABLE}."IS_CX_ESCALATED_TO_FINCRIME" >= 1 ;;
     description: "Tickets Escalated by CX to Fincrime. These tags are considered as a CX Escalation to FinCrime: 'escalate_to_kyc'"
+  }
+
+  dimension: is_cx_escalated_to_fintech {
+    group_label: "CX dimensions"
+    type: yesno
+    sql: ${TABLE}."IS_CX_ESCALATED_TO_FINTECH" >= 1 ;;
+    description: "Tickets Escalated by CX to Fintech. These tags are considered as a CX Escalation to FinCrime: 'escalated_to_fintech'"
   }
 
   dimension: is_cx_escalated_to_ex {

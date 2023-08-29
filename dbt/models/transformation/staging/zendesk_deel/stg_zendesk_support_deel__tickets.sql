@@ -67,6 +67,7 @@ with final as (
         tic.custom_deel_cs_csat_score,
         tic.custom_agent_empathy_score,
         tic.custom_domain,
+        tic.custom_product_team,
         tic.custom_internal_help_reason,
         tic.custom_why_sla_missed_ as custom_why_sla_missed,
         case

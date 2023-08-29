@@ -12,6 +12,7 @@ with base_conversation as (
             when tc.user_id = t.requester_id or u.role = 'end-user' then 'end-user'
             else 'agent'
         end as role,
+        tc.user_id,
         row_number() over (partition by tc.ticket_id order by tc.created asc) as comment_sequence
     from
          {{ ref('stg_zendesk_support_deel__tickets_comments') }} as tc
@@ -25,6 +26,7 @@ with base_conversation as (
         tchat.ticket_id,
         tchat.timestamp as created,
         tchat.actor_type as role,
+        tchat.actor_id as user_id,
         row_number() over (partition by tchat.ticket_id order by tchat.timestamp asc) as comment_sequence
     from
         {{ ref('stg_api_zendesk_support_deel__ticket_audit_event_history') }} as tchat
@@ -37,6 +39,7 @@ select
 
     -- IDs
     ticket_id,
+    user_id,
 
 
     -- Strings
