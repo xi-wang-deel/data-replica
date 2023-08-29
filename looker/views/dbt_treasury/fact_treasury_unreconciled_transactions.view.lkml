@@ -3,6 +3,28 @@ view: fact_treasury_unreconciled_transactions {
     ;;
 
 
+  ################
+  #---  SETS  ---#
+  ################
+
+  set: detail {
+    fields: [
+      financial_account_id,
+      reconciliation_id,
+      financial_transaction_id,
+      creator_type,
+      treasury_account_name,
+      is_reconciled,
+      date_time_date,
+      created_at_date
+    ]
+  }
+
+  ######################
+  #---  dimensions  ---#
+  ######################
+
+
   dimension: surrogate_key {
     type: string
     primary_key: yes
@@ -41,6 +63,8 @@ view: fact_treasury_unreconciled_transactions {
 
   dimension_group: date_time  {
     type: time
+    label: "Ref"
+    description: "Reference date of the table date spine"
     timeframes: [
       raw,
       time,
@@ -70,17 +94,36 @@ view: fact_treasury_unreconciled_transactions {
 
   measure: count {
     type: count
-    drill_fields: []
+    drill_fields: [detail*]
   }
 
   measure: count_reconciled_transactions {
     type: sum
+    description: "Count of reconciled transactions (is_reconciled = true)"
     sql: iff(${is_reconciled} = 'Yes',1,0) ;;
+    drill_fields: [detail*]
   }
 
   measure: percentage_reconciled_transactions {
     type: number
     value_format_name: percent_1
+    description: "Percentage of reconciled transactions (count_reconciled_transactions / Total)"
     sql: ${count_reconciled_transactions}/${count} ;;
+    drill_fields: [detail*]
+  }
+
+  measure: count_unreconciled_transactions {
+    type: sum
+    description: "Count of unreconciled transactions (is_reconciled = false)"
+    sql: iff(${is_reconciled} = 'No',1,0) ;;
+    drill_fields: [detail*]
+  }
+
+  measure: percentage_unreconciled_transactions {
+    type: number
+    value_format_name: percent_1
+    description: "Percentage of unreconciled transactions (count_unreconciled_transactions / Total)"
+    sql: ${count_unreconciled_transactions}/${count} ;;
+    drill_fields: [detail*]
   }
 }
