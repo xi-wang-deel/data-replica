@@ -16,6 +16,7 @@ with chat_loads as (
         tic.via_channel as channel,
         tic.custom_domain,
         tic.domain_product_team_mapping,
+        tic.program_mapping,
         zd_groups.name as group_name,
         zd_users.profile_organization_id as organization_id,
         1 as ticket_counts
@@ -175,6 +176,7 @@ select
     b.channel,
     b.custom_domain,
     b.domain_product_team_mapping,
+    b.program_mapping,
     b.last_chat_load_root_cause,
     b.ticket_counts,
     a.count_total_contracts_active,

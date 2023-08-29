@@ -90,6 +90,11 @@ view: zd_chatloads_per_active {
     sql: ${TABLE}."DOMAIN_PRODUCT_TEAM_MAPPING" ;;
   }
 
+  dimension: program_mapping {
+    type: string
+    sql: ${TABLE}."PROGRAM_MAPPING" ;;
+  }
+
   dimension: count_total_contracts_active {
     type: number
     hidden: yes
