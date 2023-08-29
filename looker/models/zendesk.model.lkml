@@ -86,7 +86,8 @@ explore: zendesk_agg_daily_backlog {
 
 explore: agent_handling_time {
   label: "Agent Handling Time"
-  description: "This Explore is for CX Agent Performance aggregated by Handling time (Agent handling starts when the Agent is assigned or when the agent was already assigned and the Ticket is reopened.)"
+  view_label: "» Agent Handling Time"
+  description: "https://deel.cloud.looker.com/projects/deel/documents/looker/views/dbt_zendesk/explore_agent_handling.md"
 
   join: tickets {
     from: tickets

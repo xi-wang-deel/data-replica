@@ -95,11 +95,29 @@ view: agent_handling_time {
     description: "Moment where the agent replies after the ticket is opened/reopened."
   }
 
+  dimension: handling_starting_event {
+    type: string
+    sql: ${TABLE}.handling_starting_event ;;
+    description: "Indicates the event(status name or assignment) that initiated the agent interaction at the moment of handling"
+  }
+
+  dimension: handling_ending_event {
+    type: string
+    sql: ${TABLE}.handling_ending_event ;;
+    description: "Indicates the event(status name or assignment) that ended the agent interaction at the moment of handling"
+  }
+
   dimension: is_agent_ooo {
     label: "Is Agent OOO? (Yes/No)"
     type: yesno
     sql: ${TABLE}.is_agent_ooo ;;
     description: "True if handling agent is OOO. Filter created to exclude/include these cases as necessary"
+  }
+
+  dimension: handling_rank {
+    type: number
+    sql: ${TABLE}.handling_rank ;;
+    description: "Indicates the handling interaction order"
   }
 
 
@@ -108,21 +126,27 @@ view: agent_handling_time {
   dimension: is_responded_to {
     type: yesno
     sql: ${response_time_at_raw} is not null ;;
+    description: "True if ticket handling was the first interaction by an agent"
+  }
+
+  dimension: is_first_handling {
+    type: yesno
+    sql: ${handling_rank} = 1 ;;
     description: "True if handling has at least one comment or response"
   }
 
   dimension: minutes_to_handle {
     type: number
-    #value_format: "0.00"
-    sql: 1.00 * TIMESTAMPDIFF(minute,${handled_at_raw}, ${handling_ended_at_raw}) ;;
+    value_format: "[hh]:mm:ss"
+    sql: 1.00 * TIMESTAMPDIFF(seconds,${handled_at_raw}, ${handling_ended_at_raw})/ 86400.0 ;;
     group_label: "Processing times"
     description: "Minutes between ticket handling started(Status Open/Assigment) & handling ended(Status Update or Reassigment)"
   }
 
   dimension: minutes_to_response {
     type: number
-    #value_format: "0.00"
-    sql: 1.00 * TIMESTAMPDIFF(minute,${handled_at_raw}, ${response_time_at_raw}) ;;
+    value_format: "[hh]:mm:ss"
+    sql: 1.00 * TIMESTAMPDIFF(seconds,${handled_at_raw}, ${response_time_at_raw})/ 86400.0 ;;
     group_label: "Processing times"
     description: "Minutes between ticket handling started(Status Open/Assigment) & Response"
   }
@@ -160,7 +184,7 @@ view: agent_handling_time {
     value_format: "[hh]:mm:ss"
     group_label: "Time to Handle [hs]"
     label: "Median hs to Handle"
-    sql: median(${minutes_to_handle}/60/24);;
+    sql: median(${minutes_to_handle});;
     drill_fields: [detail*]
     description: "Median Hours between ticket handling started(Status Open/Assigment) & handling ended(Status Update or Reassigment)"
   }
@@ -171,7 +195,7 @@ view: agent_handling_time {
     value_format: "[hh]:mm:ss"
     group_label: "Time to Response [hs]"
     label: "Average hs to Reponse"
-    sql: ${minutes_to_response}/60/24;;
+    sql: ${minutes_to_response};;
     drill_fields: [detail*]
     description: "Average Hours between ticket handling started(Status Open/Assigment) & Response"
   }
@@ -181,7 +205,7 @@ view: agent_handling_time {
     value_format: "[hh]:mm:ss"
     group_label: "Time to Response [hs]"
     label: "Median hs to Reponse"
-    sql: median(${minutes_to_response}/60/24);;
+    sql: median(${minutes_to_response});;
     drill_fields: [detail*]
     description: "Median Hours between ticket handling started(Status Open/Assigment) & Response"
   }

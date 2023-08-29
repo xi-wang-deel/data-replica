@@ -291,6 +291,35 @@ view: +tickets {
     description: "Time between ticket creation & FRT"
   }
 
+  dimension: minutes_to_fintech_first_response {
+    label: "Fintech FRT after CX escalation"
+    type: number
+    value_format: "[hh]:mm:ss"
+    sql: 1.00 * TIMESTAMPDIFF(seconds,${escalated_to_fintech_at_raw}, ${fintech_frt_at_raw})/ 86400.0);;
+    group_label: "Processing times"
+    description: "Time between ticket esccalated to Fintech & FRT by a Fintech agent"
+  }
+
+  measure: avg_fintech_hs_to_first_response {
+    type: average
+    value_format: "[hh]:mm:ss"
+    group_label: "Time to Response [hs]"
+    label: "Average Fintech hs to Reponse after CX escalation"
+    sql: ${minutes_to_fintech_first_response};;
+    drill_fields: [response_detail3*]
+    description: "Average Hours between ticket escalated to Finetch & First Response by a Fintech Agent"
+  }
+
+  measure: median_fintech_hs_to_first_response {
+    type: number
+    value_format: "[hh]:mm:ss"
+    group_label: "Time to Response [hs]"
+    label: "Median Fintech hs to Reponse after CX Escalation"
+    sql: median(${minutes_to_fintech_first_response});;
+    drill_fields: [response_detail3*]
+    description: "Median Hours between ticket escalated to Finetch & First Response by a Fintech Agent"
+  }
+
   dimension: hours_to_first_response {
     type: number
     sql: 1.00 * TIMESTAMPDIFF(hour,coalesce(${tickets_norah_history_fact.first_sent_to_norah_raw},${created_raw}), coalesce(${tickets_norah_history_fact.first_response_raw},${tickets_history_fact.first_response_raw})) ;;
@@ -1969,6 +1998,7 @@ view: +tickets {
     type: count
     drill_fields: [ticket_detail*]
     link: {label: "HRX Daily Tasks - detailed list"  url: "{{ HRX_daily_tasks._link }}&sorts=tickets.time_from_created_to_now_business_hours+desc"}
+    link: {label: "Side Escalated Ticket Detail"  url: "{{ side_escalated_tickets._link }}&sorts=tickets.time_from_created_to_now_business_hours+desc"}
   }
 
   measure: count_percent {
@@ -4340,6 +4370,12 @@ view: +tickets {
     sql: 1=1 ;;
   }
 
+  measure: side_escalated_tickets {
+    drill_fields: [ticket_escalated_detail*]
+    hidden:yes
+    sql: 1=1 ;;
+  }
+
 
 
   #######################
@@ -4460,6 +4496,10 @@ view: +tickets {
     fields: [ticket_link , created_date, status, via_channel, requester.name, subject, assignee.name, groups.name, was_incorrectly_escalated, escalator_name  ]
   }
 
+  set: side_ticket_escalated_detail {
+    fields: [ticket_link , created_date, status, assignee.name, groups.name, custom_root_cause_support, escalated_side_ticket_id, escalated_side_ticket_status, escalated_ticket_assignee, escalated_at_raw, escalated_ticket_handoffed_to]
+  }
+
   set: cs_aggregates {
     fields: [first_cs_group, count_csm_emails, count_csm_internal, count_csm_client, count_csm_owned, count_csm_partner, count_csm_to_norah, rate_csm_to_norah, count_csm_norah_to_ex, count_csm_to_other
     ]
@@ -4483,6 +4523,7 @@ view: +tickets {
       minutes_seconds_between_first_assigment_and_first_response,
       minutes_seconds_to_first_response,
       hours_minutes_seconds_to_solve
+
     ]
   }
 
@@ -4515,7 +4556,8 @@ view: +tickets {
       minutes_seconds_to_first_response,
       hours_minutes_seconds_to_solve,
       minutes_to_solve,
-      tickets_history_fact.total_number_of_distinct_assignees
+      tickets_history_fact.total_number_of_distinct_assignees,
+      minutes_to_fintech_first_response
 
     ]
   }
@@ -4529,30 +4571,6 @@ view: +tickets {
 
     ]
   }
-
-  measure: sort_by_p90 {
-    drill_fields: [response_detail3*, minutes_to_solve]
-    hidden:yes
-    sql: 1=1 ;;
-  }
-
-
-#set: norah_response_detail {
-#  fields: [
-#    ticket_link,
-#    created_date,
-#    status,
-#    via_channel,
-#    requester.name,
-#    subject,
-#    assignee.name,
-#    groups.name,
-#    norah_minutes_seconds_to_first_assigment,
-#    norah_minutes_seconds_between_first_assigment_and_first_response,
-#    norah_minutes_seconds_to_first_response,
-#    norah_hours_minutes_seconds_to_solve
-#  ]
-#}
 
   set: csm_response_detail {
     fields: [
