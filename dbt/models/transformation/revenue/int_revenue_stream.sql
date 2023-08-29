@@ -133,7 +133,7 @@ with base_stream_union as (
 
     select
         10 as revenue_stream_id,
-        'eorRevenuesGrid' as revenue_stream,
+        'eorBenefitsAdmin' as revenue_stream,
         'EOR' as revenue_category,
         'SaaS EOR' as bod_revenue_category,
         'Company' as revenue_type,

@@ -35,7 +35,7 @@ with contracts as (
         case
             when fc.contract_type = 'eor'
                 and (dim_eor.eor_type = 'deel'
-                    or ((dim_eor.eor_type = 'partner' or dim_eor.eor_type = 'affiliate' )
+                    or ((dim_eor.eor_type = 'partner' or dim_eor.eor_type = 'affiliate')
                     and (dim_eor.country = 'DE' or dim_eor.country = 'IL')))
                 and fec.exclusivity_end is null then 'deel_eor'
             when fc.contract_type = 'eor'
@@ -92,8 +92,6 @@ modeling_rev_table_without_eor as (
         {{ ref('fact_revenues') }} as fr
         left outer join {{ ref('dim_revenue_stream') }} as rs
             on fr.revenue_stream_id = rs.revenue_stream_id
-        left outer join {{ ref('fact_eor_revenue_grid') }} as erg
-            on fr.invoice_id = erg.invoice_id
         left outer join {{ ref('fact_invoices') }} as fi
             on fr.invoice_id = fi.invoice_id
     where
@@ -118,7 +116,7 @@ modeling_rev_table_without_eor as (
 
 eor_rev_table as (
     select
-        to_date( coalesce(tc.first_deposit_paid_at, tc.actual_start_date)) as revenue_date,
+        to_date(coalesce(tc.first_deposit_paid_at, tc.actual_start_date)) as revenue_date,
         tc.contract_id,
         null as invoice_id,
         tc.organization_id,
@@ -156,11 +154,31 @@ rev_table_without_eor_final as (
 
 
 revenues as (
-select * from rev_table_without_eor_final where payment_rank = 1
+    select
+        revenue_date,
+        contract_id,
+        organization_id,
+        invoice_id,
+        revenue_stream_id,
+        revenue_category,
+        revenue_stream,
+        rev_in_usd,
+        payment_rank
+    from rev_table_without_eor_final where payment_rank = 1
 
-union all
+    union all
 
-select * from eor_rev_table where payment_rank = 1
+    select
+        revenue_date,
+        contract_id,
+        organization_id,
+        invoice_id,
+        revenue_stream_id,
+        revenue_category,
+        revenue_stream,
+        rev_in_usd,
+        payment_rank
+    from eor_rev_table where payment_rank = 1
 ),
 
 final as (
@@ -175,7 +193,7 @@ final as (
        tc.region,
        tc.sub_region,
        case
-            when tc.contract_category = 'eor' then to_date( coalesce(tc.first_deposit_paid_at, tc.actual_start_date))
+            when tc.contract_category = 'eor' then to_date(coalesce(tc.first_deposit_paid_at, tc.actual_start_date))
             else tr.revenue_date end as payment_received_date,
        case
             when tr.revenue_stream_id = 9 then 'EOR'

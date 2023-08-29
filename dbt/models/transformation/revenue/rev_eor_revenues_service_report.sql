@@ -103,7 +103,7 @@ with eor_invoices as (
         on pi.reactivated_invoice_id = inv.invoice_id
         and pi.invoice_id != 2022772    -- TODO: #806 Remove this filter -> https://letsdeel.slack.com/archives/C67KH2S7J/p1642081082347700
     where
-        inv.contract_id = -234
+        inv.contract_id in (-234, -235)
         and inv.status in ('pending', 'preprocessing', 'processing', 'paid', 'open')
         and inv.type not in ('EOR_DEPOSIT', 'CREDIT_NOTE')
 

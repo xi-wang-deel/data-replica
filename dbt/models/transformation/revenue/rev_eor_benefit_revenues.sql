@@ -11,7 +11,7 @@ with health_fee_revenue as (
         date_trunc('month', invoice_issued_at) as date_month,
         sum(health_fee_usd) as revenue_usd,
         0 as premium_usd
-    from {{ ref('rev_eor_revenue_grid') }}
+    from {{ ref('rev_eor_benefit_hourly_reports') }}
     group by 1, 2, 3, 5
 ),
 
@@ -22,7 +22,7 @@ health_fee_revenue_sr as (
         date_trunc('month', invoice_issued_at) as date_month,
         sum(health_fee_usd) as revenue_usd,
         0 as premium_usd
-    from {{ ref('rev_eor_revenue_grid_service_reports') }}
+    from {{ ref('rev_eor_benefit_service_reports') }}
     group by 1, 2, 3, 5
 ),
 
@@ -33,7 +33,7 @@ pension_fee_revenue as (
         date_trunc('month', invoice_issued_at) as date_month,
         sum(pension_fee_usd) as revenue_usd,
         0 as premium_usd
-    from {{ ref('rev_eor_revenue_grid') }}
+    from {{ ref('rev_eor_benefit_hourly_reports') }}
     group by 1, 2, 3, 5
 ),
 
@@ -44,7 +44,7 @@ pension_fee_revenue_sr as (
         date_trunc('month', invoice_issued_at) as date_month,
         sum(pension_fee_usd) as revenue_usd,
         0 as premium_usd
-    from {{ ref('rev_eor_revenue_grid_service_reports') }}
+    from {{ ref('rev_eor_benefit_service_reports') }}
     group by 1, 2, 3, 5
 ),
 

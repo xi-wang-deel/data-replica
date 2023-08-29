@@ -118,11 +118,11 @@ models:
         - name: valid_to
           description: "Last moment of generating that revenue stream"
 
-    - name: fact_eor_revenue_grid
+    - name: fact_eor_benefit_revenues
       description: |
         Owner: Piotr Rosiak
 
-        Table contains details around one revenue stream - eor grid (pension and health benefits).
+        Table contains details around one revenue stream - eor benefits admin (pension and health benefits).
         Fact_revenues table contains only high level info about all revenue streams, but sometimes it's required to go deeper
         and analyse pension / healtf benefits separately, apart from that with a split into client countries / comployment countries /
         job titles and different dimensions.

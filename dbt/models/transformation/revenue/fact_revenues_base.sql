@@ -486,7 +486,7 @@ with revenue_union as (
         fx_rate,
         invoice_status as status,
         'Regular revenue' as modification_category
-    from {{ ref('rev_eor_revenue_grid') }}
+    from {{ ref('rev_eor_benefit_hourly_reports') }}
     where
         pension_fee_usd > 0
         and revenue_date <= '{{ max_date }}'
@@ -516,7 +516,7 @@ with revenue_union as (
         fx_rate,
         invoice_status as status,
         'Regular revenue' as modification_category
-    from {{ ref('rev_eor_revenue_grid') }}
+    from {{ ref('rev_eor_benefit_hourly_reports') }}
     where
         health_fee_usd > 0
         and revenue_date <= '{{ max_date }}'
@@ -795,7 +795,7 @@ with revenue_union as (
         1 as fx_rate,
         invoice_status as status,
         'Regular revenue' as modification_category
-    from {{ ref('rev_eor_revenue_grid_service_reports') }}
+    from {{ ref('rev_eor_benefit_service_reports') }}
     where
         pension_fee_usd > 0
         and revenue_date <= '{{ max_date }}'
@@ -826,7 +826,7 @@ with revenue_union as (
         1 as fx_rate,
         invoice_status as status,
         'Regular revenue' as modification_category
-    from {{ ref('rev_eor_revenue_grid_service_reports') }}
+    from {{ ref('rev_eor_benefit_service_reports') }}
     where
         health_fee_usd > 0
         and revenue_date <= '{{ max_date }}'

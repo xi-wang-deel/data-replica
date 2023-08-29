@@ -1,4 +1,4 @@
---rev_eor_revenue_grid_service_reports.sql
+--rev_eor_benefit_service_reports.sql
 {{ config(
     materialized = 'table',
     schema = 'revenue',
