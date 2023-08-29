@@ -1,4 +1,4 @@
-include: "/looker/views/dbt_global_payroll/fact_gp_activity.view.lkml"
+include: "/looker/views/dbt_global_payroll/base/fact_gp_activity.view.lkml"
 view: +fact_gp_activity {
 
   measure: active_employee_count {
