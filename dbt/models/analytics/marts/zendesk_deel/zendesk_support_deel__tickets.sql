@@ -315,6 +315,7 @@ select
     rci.root_cause_team,
     rci.root_cause_domain_mapping as custom_domain,
     rci.domain_product_team_mapping,
+    rci.program_mapping,
     jto.team_owning_the_request as jira_escalated_team_owner,
     coalesce(t.custom_root_cause_support, ti.custom_root_cause_support) as custom_root_cause_support,
     ti2.status as escalated_side_ticket_status,

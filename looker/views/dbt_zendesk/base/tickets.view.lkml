@@ -714,6 +714,13 @@ view: tickets{
     description: "Product Team linked to the domain & root cause to identify and address the underlying issues related to the ticket"
   }
 
+  dimension: program_mapping {
+    type: string
+    group_label: "CX dimensions"
+    sql: ${TABLE}.program_mapping ;;
+    description: "Program or business area linked to root cause to identify and address the underlying issues related to the ticket"
+  }
+
   dimension: custom_employee_country {
     type: string
     sql: ${TABLE}.custom_employee_country ;;
