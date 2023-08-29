@@ -33,10 +33,12 @@ final as (
         payroll_events.state,
         payroll_events.action_state,
         payroll_settings.cycle_type,
+        payroll_events.payroll_event_type,
 
         -- Numerics
         -- Booleans
         payroll_settings.is_payroll_entity_setting_active,
+        payroll_events.is_created_by_admin,
 
         -- Dates
         payroll_events.cycle_start_date,

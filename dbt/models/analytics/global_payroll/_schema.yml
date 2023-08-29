@@ -213,3 +213,19 @@ models:
       - name: checked_at
         description: |
           {{ doc("deel_gp_integration__integration_steps_logs__checked_at") }}
+          
+
+  - name: fact_gp_offcycle_payroll_requests
+    description: |
+      Data Owner: Joao Ducatti, Payroll Analytics
+
+      Slack Channel ID: C05BGTUMZ9Q
+
+      Fact model with facts about each GP offcycle payroll request
+
+    columns:
+      - name: employment_payroll_event_id
+        description: "Unique Key"
+        tests:
+          - unique
+          - not_null
