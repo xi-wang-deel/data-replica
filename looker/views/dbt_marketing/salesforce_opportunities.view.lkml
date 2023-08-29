@@ -603,26 +603,27 @@ view: salesforce_opportunities {
     allowed_value: {label: "Quarter" value: "Quarter"}
   }
 
+  ############################
+  #--FUNNEL STEPS DATE DIFF--#
+  ############################
 
+  measure: creation_to_sqo_date_diff {
+    group_label: "Funnel Steps Date Diffs"
+    label: "Opp Creation to SQO day diff"
+    description: "Average number of days between Opportunity Creation and Sales Qualified Date."
+    type: average
+    value_format_name: decimal_1
+    sql: DATEDIFF(day, ${opportunity_created_date}, ${sales_qualified_date}) ;;
+  }
 
-## ------------------ Pipeline Coverage Filters  ------------------ ##
-  #########################
-  #---   USER FILTERS  ---#
-  #########################
-
-  #filter: first_period_filter {
-  #  view_label: "_PoP"
-  #  group_label: "Arbitrary Period Comparisons"
-  #  description: "Choose the first date range to compare against."
-  #  type: date
-  #}
-
-  #filter: second_period_filter {
-  #  view_label: "_PoP"
-  #  group_label: "Arbitrary Period Comparisons"
-  #  description: "Choose the second date range to compare to."
-  #  type: date
-  #}
+  measure: sqo_to_closed_date_diff {
+    group_label: "Funnel Steps Date Diffs"
+    label: "SQO to Opp Closed day diff"
+    description: "Average number of days between Sales Qualified and Opportunity Close Date."
+    type: average
+    value_format_name: decimal_1
+    sql: DATEDIFF(day, ${sales_qualified_date}, ${opportunity_close_date}) ;;
+  }
 
   set: opportunities_dimensions {
     fields: [
