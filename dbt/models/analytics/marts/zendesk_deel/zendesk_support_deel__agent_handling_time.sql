@@ -38,6 +38,7 @@ ticket_handling as (
         last_value(iff(t.field_name = 'status', t.value, null) ignore nulls) over (partition by t.ticket_id order by t.updated, t.value rows between unbounded preceding and current row) as current_status,
         last_value(iff(t.field_name = 'assignee_id', t.value, null) ignore nulls) over (partition by t.ticket_id order by t.updated, t.value rows between unbounded preceding and current row) as curent_agent_assigned_id,
         lead(t.updated) over (partition by t.ticket_id order by t.updated asc) as following_status_or_assignee_update,
+        lead(t.value) over (partition by t.ticket_id order by t.updated asc) as following_status_or_assignee_value,
         tth.tag
 
     from
@@ -57,6 +58,8 @@ final as (
     -- Strings
     t.group_assigned,
     t.group_assigned_category,
+    iff((t.value) not in ('open', 'hold', 'pending', 'solved', 'closed', 'deleted'), 'assignment', t.value) as handling_starting_event,
+    iff((t.following_status_or_assignee_value) not in ('open', 'hold', 'pending', 'solved', 'closed', 'deleted'), 'assignment', t.following_status_or_assignee_value) as handling_ending_event,
 
     -- Numerics
 
@@ -81,7 +84,7 @@ left join base_conversation as bc
     and bc.created <= t.following_status_or_assignee_update)
 where t.current_status not in ('new', 'pending', 'hold', 'solved', 'closed')
     --and t.tag is null
-group by 1, 2, 3, 4, 5, 6, 7, 8
+group by 1, 2, 3, 4, 5, 6, 7, 8, 9, 10
 order by t.updated asc
 )
 

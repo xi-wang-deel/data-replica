@@ -640,6 +640,14 @@ dimension_group: sla_start_timer{
     description: "Customer_size, JIRA customfield customfield_11306"
   }
 
+  dimension: eor_compliance_team {
+    group_label: "EOR Compliance Team"
+    label: "EC Team"
+    type: string
+    sql: ${TABLE}.ec_team ;;
+    description: "EC Team for EC Project, JIRA customfield customfield_13780. Owner: Karl Hellström"
+  }
+
   dimension: employment_country {
     type: string
     sql: ${TABLE}."EMPLOYMENT_COUNTRY" ;;

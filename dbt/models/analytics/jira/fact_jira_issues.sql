@@ -178,6 +178,7 @@ final as (
         ji.employment_country,
         ji.oshd_country,
         ji.customer_size,
+        ji.ec_team,
         ji.high_value,
         ji.admin_link_to_the_profile,
         ji.oshd_request_type2,
