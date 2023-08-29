@@ -71,7 +71,7 @@ models:
 
     columns:
 
-      - name: hris_relationship_id
+      - name: engage_org_profile_id
         description: "Unique Key"
         tests:
           - unique

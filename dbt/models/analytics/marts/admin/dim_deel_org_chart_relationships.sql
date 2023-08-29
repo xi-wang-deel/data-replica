@@ -9,17 +9,12 @@
 
 with final as (
     select
-        hris_relationship_id,
-        parent_profile_id,
-        parent_profile_work_email,
-        child_profile_id,
-        child_profile_work_email,
-        organization_id,
-        name as relationship_type,
-        created_at,
-        updated_at
-    from {{ ref('int_deel_hr__hris_relationships') }}
-    where organization_id = '3536'
+        engage_org_profile_id,
+        deel_work_email,
+        manager_deel_work_email,
+        work_relationship
+    from {{ ref('int_deel_engage_deel_org_chart') }}
+    where deel_work_email is not null
 )
 
 select *
