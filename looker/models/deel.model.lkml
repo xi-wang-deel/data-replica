@@ -1015,7 +1015,7 @@ explore: nda_activity {
 explore: all_contracts_activity {
 
   # default to having internal deel eors excluded.
-  sql_always_where: ${dim_eors.is_internal} = false;;
+  sql_always_where: ${dim_eors.is_internal} is null or ${dim_eors.is_internal} = false;;
   join: fact_contracts {
     view_label: "Contracts"
     type:  left_outer
@@ -1033,7 +1033,7 @@ explore: all_contracts_activity {
     type: left_outer
     fields: [dim_eors.is_internal]
     relationship: many_to_one
-    sql_on: ${eor_contracts.contract_id} = ${dim_eors.eor_id} ;;
+    sql_on: ${eor_contracts.eor_id} = ${dim_eors.eor_id} ;;
   }
 }
 
