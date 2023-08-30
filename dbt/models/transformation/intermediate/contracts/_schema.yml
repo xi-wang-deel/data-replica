@@ -598,9 +598,9 @@ models:
           - unique
           - not_null
 
-      - name: contract_type
+      - name: contract_type_group
         description: |
-          {{ doc("int_all_contracts_activation_dates__contract_type") }}
+          {{ doc("int_all_contracts_activation_dates__contract_type_group") }}
 
       - name: activated_at
         description: |

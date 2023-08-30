@@ -16,7 +16,7 @@ Whether the date is the last day of the given month or the current date
 ID of the contract
 {% enddocs %}
 
-{% docs all_contracts_activity__sub_contract_type %}
+{% docs all_contracts_activity__contract_type_group %}
 Sub contract type:
 1. IC
     a. Pay as you go: pay_as_you_go_time_based, payg_tasks
@@ -28,7 +28,7 @@ Sub contract type:
     b. HRIS: hris_direct_employee
 {% enddocs %}
 
-{% docs all_contracts_activity__main_contract_type %}
+{% docs all_contracts_activity__contract_type_main %}
 Main contract type:
 1. IC: Pay as you go or Fixed-term or Milestone (shielded contracts are also included)
 2. EOR

@@ -468,11 +468,11 @@ models:
         description: |
           {{ doc("all_contracts_activity__contract_id") }}
 
-      - name: sub_contract_type
+      - name: contract_type_group
         description: |
-          {{ doc("all_contracts_activity__sub_contract_type") }}
+          {{ doc("all_contracts_activity__contract_type_group") }}
 
-      - name: main_contract_type
+      - name: contract_type_main
         description: |
-          {{ doc("all_contracts_activity__main_contract_type") }}
+          {{ doc("all_contracts_activity__contract_type_main") }}
 

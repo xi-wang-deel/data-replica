@@ -38,17 +38,16 @@ view: fact_contracts {
     sql: ${TABLE}."IS_ACTIVE_NOW" ;;
   }
 
+
+  # this field also includes the internal deel eors
   dimension: is_contract_currently_active_now {
-    group_label: "WIP"
-    description: "WIP - Please don't use this field"
+    description: "Shows whether the contract is active atm. Deel internal eors are also included"
     type: yesno
     sql: ${TABLE}."IS_CONTRACT_CURRENTLY_ACTIVE_NOW" ;;
   }
 
   dimension_group: activated {
-    group_label: "WIP"
     type: time
-    description: "WIP - Please don't use this field"
     timeframes: [
       raw,
       time,
@@ -62,8 +61,6 @@ view: fact_contracts {
   }
 
   dimension_group: deactivated {
-    description: "WIP - Please don't use this field"
-    group_label: "WIP"
     type: time
     timeframes: [
       raw,

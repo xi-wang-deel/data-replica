@@ -1013,11 +1013,27 @@ explore: nda_activity {
 # New unified contracts activity model for all contract types with the updated logic
 
 explore: all_contracts_activity {
+
+  # default to having internal deel eors excluded.
+  sql_always_where: ${dim_eors.is_internal} = false;;
   join: fact_contracts {
     view_label: "Contracts"
     type:  left_outer
     relationship: many_to_one
     sql_on: ${all_contracts_activity.contract_id} = ${fact_contracts.contract_id} ;;
+  }
+  join: eor_contracts {
+    from: fact_eor_contracts
+    fields: [eor_contracts.eor_id]
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${all_contracts_activity.contract_id} = ${eor_contracts.contract_id} ;;
+  }
+  join: dim_eors {
+    type: left_outer
+    fields: [dim_eors.is_internal]
+    relationship: many_to_one
+    sql_on: ${eor_contracts.contract_id} = ${dim_eors.eor_id} ;;
   }
 }
 
