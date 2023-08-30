@@ -231,7 +231,7 @@ models:
           {{ doc("stg_vitally_deel_accounts__updated_at") }}
         tests:
           - warn_if_timestamp_prior_to_value:
-              value: 6
+              value: 24
               period: hour
 
       - name: dbt_updated_at

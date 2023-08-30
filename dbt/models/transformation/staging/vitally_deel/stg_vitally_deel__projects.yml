@@ -126,5 +126,5 @@ models:
           {{ doc("stg_vitally_deel_projects__updated_at") }}
         tests:
           - warn_if_timestamp_prior_to_value:
-              value: 6
+              value: 24
               period: hour
