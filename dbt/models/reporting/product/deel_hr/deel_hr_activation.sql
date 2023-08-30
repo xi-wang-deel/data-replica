@@ -117,18 +117,18 @@ org_chart_data as (
 
 mass_upload_data as (
     select
-        ORGANIZATION_ID,
-        date_trunc(day, CREATED_AT) as first_mass_upload_date
+        organization_id,
+        date_trunc(day, created_at) as first_mass_upload_date
     from {{ ref('fact_contracts') }}
-    where WAS_IN_MASS_UPLOAD
+    where was_in_mass_Upload
     qualify row_number() over (partition by organization_id order by first_mass_upload_date asc) = 1
 ),
 
 org_activity as (
     select
-        ORGANIZATION_ID,
+        organization_id,
         day,
-        sum(COUNT_TOTAL_CONTRACTS_ACTIVE) as COUNT_TOTAL_CONTRACTS_ACTIVE
+        sum(count_total_contracts_active) as count_total_contracts_active
     from {{ ref('fact_client_activity') }}
     where day <= current_date
     group by 1,2
@@ -136,13 +136,13 @@ org_activity as (
 
 new_existing_client_flag as (
     select
-        org.ORGANIZATION_ID,
-        iff(oa.COUNT_TOTAL_CONTRACTS_ACTIVE = 0, 'New Client', 'Existing Client') as new_existing_client_flag
+        org.organization_id,
+        iff(oa.count_total_contracts_active = 0, 'New Client', 'Existing Client') as new_existing_client_flag
     from {{ ref('dim_organization') }} as org
     left join org_activity oa
-            on org.ORGANIZATION_ID = oa.ORGANIZATION_ID
-            and oa.day = dateadd(day,-1,date_trunc(day, org.DEEL_HR_ACCESS_STATUS_CHANGED_AT))
-    where DEEL_HR_ENABLED
+            on org.organization_id = oa.organization_id
+            and oa.day = dateadd(day,-1,date_trunc(day, org.deel_hr_access_status_changed_at))
+    where org.deel_hr_enabled
 ),
 
 final as (
@@ -180,7 +180,7 @@ final as (
         case when first_custom_field_date is not null then 1 else 0 end as has_used_custom_fields,
         case when org_chart_threshold_reached_date is not null then 1 else 0 end as has_reached_org_chart_threshold,
         case when first_mass_upload_date is not null then 1 else 0 end as has_used_mass_upload,
-        has_timeoff_policy+has_created_timeoff_request+has_approved_timeoff_request+has_used_workflow+has_used_custom_fields+has_reached_org_chart_threshold+has_used_mass_upload as count_features_used
+        has_timeoff_policy + has_created_timeoff_request + has_approved_timeoff_request + has_used_workflow + has_used_custom_fields + has_reached_org_chart_threshold + has_used_mass_upload as count_features_used
 
     from
         {{ ref('dim_organization') }} as org
