@@ -445,20 +445,11 @@ explore: fact_jira_sprints_history {
       relationship: many_to_one
     }
 
-    join: users {
-      view_label: ""
-      from: users
-      type: left_outer
-      sql_on: ${users.id} = ${jira_agg_daily_backlog.assignee_id} ;;
-      relationship: many_to_one
-      fields: [users.email]
-    }
-
     join: dim_deel_org_chart_relationships {
       view_label: "Jira Aggregated Daily Backlog"
       from: dim_deel_org_chart_relationships
       type: left_outer
-      sql_on: ${users.email} = ${dim_deel_org_chart_relationships.child_profile_work_email} ;;
+      sql_on: ${jira_agg_daily_backlog.assignee_email} = ${dim_deel_org_chart_relationships.child_profile_work_email} ;;
       relationship: many_to_one
       fields: [dim_deel_org_chart_relationships.ops_view_pure_set*]
     }

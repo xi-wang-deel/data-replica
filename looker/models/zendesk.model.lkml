@@ -110,6 +110,7 @@ explore: agent_handling_time {
 }
 
 explore: tickets {
+  view_label: "» Tickets"
   persist_for: "3 hours"
   sql_always_where: ${is_deleted} = FALSE;;
   #extension: required
@@ -246,6 +247,14 @@ explore: tickets {
     type: left_outer
     sql_on: ${tickets_status_duration.ticket_id} = ${tickets.id};;
     relationship: one_to_one
+  }
+
+  join: agent_handling_time {
+    from: agent_handling_time
+    view_label: "Agent Handling Time"
+    type: left_outer
+    sql_on: ${agent_handling_time.ticket_id} = ${tickets.id};;
+    relationship: one_to_many
   }
 
   join: zd_jira_links {
