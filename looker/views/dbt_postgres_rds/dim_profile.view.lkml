@@ -244,6 +244,11 @@ view: dim_profile {
     sql: ${TABLE}."COMPANY_TYPE" ;;
   }
 
+  dimension: has_accepted_get_hired_program {
+    type: yesno
+    sql: ${TABLE}."HAS_ACCEPTED_GET_HIRED_PROGRAM" ;;
+  }
+
   dimension: name {
     type: string
     sql: ${TABLE}."NAME" ;;
