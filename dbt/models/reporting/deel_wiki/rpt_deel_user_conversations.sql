@@ -1,4 +1,4 @@
--- rpt_deel_user_conversations.sql
+-- .sql
 
 {{ config(
     materialized = 'table',
@@ -44,6 +44,7 @@ with final as (
     where c.user_type = 'DEEL_USER' -- filtering for only internal deel users
         and c.organization_id is not null
         and o.name != 'Deel Internal' -- we don't want to expose this
+        and p.profile_type = 'client'
 )
 
 select *
