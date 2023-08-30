@@ -1,4 +1,5 @@
 import snowflake.connector
+from concurrent.futures import ThreadPoolExecutor
 from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.backends import default_backend
 
@@ -38,7 +39,7 @@ def clone_db_for_pull_request() -> str:
     """
     Clone the production databases to use for the PR
     """
-    con = snowflake_connection()
+
     prefix = f"PR{PR_NUMBER}_"
     base_qry = """
     create database if not exists {prefix}{db};
@@ -55,7 +56,7 @@ def clone_db_for_pull_request() -> str:
     grant ownership on all functions in database {prefix}{db} to role cloner revoke current grants;
     """
 
-    for db in PROD_DBS:
+    def execute_sql(db):
         for query in base_qry.split(";"):
             con.cursor().execute(
                 query.format(
@@ -64,25 +65,26 @@ def clone_db_for_pull_request() -> str:
                 )
             )
 
-    # Grant permissions to the looker user role
-    base_qry = """
-    grant usage on database {prefix}analytics to reporter;
+    with snowflake_connection() as con:
+        #  Make it run in parallel
+        with ThreadPoolExecutor() as executor:
+            executor.map(execute_sql, PROD_DBS)
 
-    grant usage on all schemas in database {prefix}analytics to role reporter;
-    grant select on all tables in database {prefix}analytics to role reporter;
-    grant select on all views in database {prefix}analytics to role reporter;
+        # Grant permissions to the looker user role
+        base_qry = """
+        grant usage on database {prefix}analytics to reporter;
+        grant usage on all schemas in database {prefix}analytics to role reporter;
+        grant select on all tables in database {prefix}analytics to role reporter;
+        grant select on all views in database {prefix}analytics to role reporter;
+        grant usage on future schemas in database {prefix}analytics to role reporter;
+        grant select on future tables in database {prefix}analytics to role reporter;
+        grant select on future views in database {prefix}analytics to role reporter;
+        """
 
-    grant usage on future schemas in database {prefix}analytics to role reporter;
-    grant select on future tables in database {prefix}analytics to role reporter;
-    grant select on future views in database {prefix}analytics to role reporter;
-    """
-
-    for query in base_qry.split(";"):
-        con.cursor().execute(
-            query.format(
-                prefix=prefix,
+        for query in base_qry.split(";"):
+            con.cursor().execute(
+                query.format(
+                    prefix=prefix,
+                )
             )
-        )
-
-    con.close()
     return prefix
