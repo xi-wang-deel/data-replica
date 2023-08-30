@@ -138,7 +138,15 @@ explore: hris_termination_details {
   }
 }
 
-explore: deel_hr_activation {}
+explore: deel_hr_activation {
+  view_label: "Deel HR Activation"
+  join: dim_organization {
+    view_label: "Organization"
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${deel_hr_activation.organization_id} = ${dim_organization.organization_id} ;;
+  }
+}
 
 explore: deel_hr_mass_edit_usage {
   view_label: "Bulk Edit Usage"
