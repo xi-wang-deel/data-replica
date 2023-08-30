@@ -93,6 +93,8 @@ norah_spam_tagged_or_csm as (
         sum(case when tg.tag = 'assistance_requests__necessary_assistance__spekit_-_missing/unclear_info' then 1 else 0 end) as tags_enablement_assistance_spekit_missing_unclear_info,
         sum(case when tg.tag = 'assistance_requests__necessary_assistance__ckb_-_missing/unclear_info' then 1 else 0 end) as tags_enablement_assistance_cbk_missing_unclear_info,
         sum(case when tg.tag = 'assistance_requests__necessary_assistance__no_defined_process' then 1 else 0 end) as tags_enablement_assistance_no_defined,
+        sum(case when tg.tag = 'escalation_requests__unnecessary_escalation__opendeel_-_missing/unclear_info' then 1 else 0 end) as tags_enablement_escalation_opendeel,
+        sum(case when tg.tag = 'assistance_requests__necessary_assistance__opendeel_-_missing/unclear_info' then 1 else 0 end) as tags_enablement_assistance_opendeel,
         sum(case when tg.tag in ('deescalate_to_support_incorrect_country', 'l1_incorrect_level_raise_incorrect_country') then 1 else 0 end) as tags_incorrect_level_raise_country,
         sum(case when tg.tag in ('deescalate_to_support_incorrect_missing_info', 'l1_incorrect_level_raise_incorrect_missing_info') then 1 else 0 end) as tags_incorrect_level_raise_missing_info,
         sum(case when tg.tag in ('deescalate_to_support_incorrect_l2', 'l1_incorrect_level_raise_incorrect_l2') then 1 else 0 end) as tags_incorrect_level_raise_incorrect_l2,
@@ -548,6 +550,8 @@ select
         when tg.tags_enablement_assistance_spekit_missing_unclear_info = 1 then 'Assistance - Spekit - missing/unnecessary info'
         when tg.tags_enablement_assistance_cbk_missing_unclear_info = 1 then 'Assistance - CKB - unclear/missing info'
         when tg.tags_enablement_assistance_no_defined = 1 then 'Assistance - no defined process '
+        when tg.tags_enablement_escalation_opendeel = 1 then 'Escalation - OpenDeel - unclear/missing info'
+        when tg.tags_enablement_assistance_opendeel = 1 then 'Assistance - OpenDeel - unclear/missing info'
     end as ih_reason_enablement_opportunity,
     case
         when tg.tags_incorrect_level_raise_country >= 1 then 'Country'
