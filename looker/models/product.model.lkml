@@ -637,6 +637,22 @@ explore: fact_emails {
     sql_on: ${dim_profile.profile_id} = ${fact_emails.last_profile_id} ;;
   }
 
+  join: team_roles {
+    from: dim_team_profiles
+    type: left_outer
+    relationship: many_to_many
+    sql_on: ${team_roles.profile_id} = ${fact_emails.last_profile_id} ;;
+  }
+
+  join: organization_roles {
+    from: dim_organization_profiles
+    type: left_outer
+    relationship: many_to_many
+    sql_on: ${organization_roles.organization_id} = ${fact_emails.last_organization_id};;
+  }
+
+
+
 }
 
 explore: growth_tools_events {
