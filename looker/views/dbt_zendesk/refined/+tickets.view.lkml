@@ -4371,7 +4371,7 @@ view: +tickets {
   }
 
   measure: side_escalated_tickets {
-    drill_fields: [ticket_escalated_detail*]
+    drill_fields: [side_ticket_escalated_detail*]
     hidden:yes
     sql: 1=1 ;;
   }

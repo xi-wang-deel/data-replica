@@ -265,6 +265,7 @@ select
     ss.seniority_name as seniority_name,
     cs.contract_type,
     cs.contract_type_group,
+    cs.contract_type_main,
 
     cs.is_latest_contract_for_contractor,
     cs.completed_at,
@@ -388,7 +389,7 @@ select
     -- Activity info for contracts
     cad.activated_at,
     cad.deactivated_at,
-    cad.is_active_now as is_contract_currently_active_now,
+    cad.is_active_now as is_contract_currently_active_now, -- this includes internal eors as well
     -- I9 statuses
     i9_sections_2.status as i9_sections_2_status,
     i9_sections_1.status as i9_sections_1_status,

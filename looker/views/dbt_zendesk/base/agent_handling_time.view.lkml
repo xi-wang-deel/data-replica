@@ -108,7 +108,7 @@ view: agent_handling_time {
   }
 
   dimension: is_agent_ooo {
-    label: "Is Agent OOO? (Yes/No)"
+    label: "Is Agent OOO?"
     type: yesno
     sql: ${TABLE}.is_agent_ooo ;;
     description: "True if handling agent is OOO. Filter created to exclude/include these cases as necessary"
@@ -132,7 +132,7 @@ view: agent_handling_time {
   dimension: is_first_handling {
     type: yesno
     sql: ${handling_rank} = 1 ;;
-    description: "True if handling has at least one comment or response"
+    description: "True if handling was the first interaction the ticket had"
   }
 
   dimension: minutes_to_handle {

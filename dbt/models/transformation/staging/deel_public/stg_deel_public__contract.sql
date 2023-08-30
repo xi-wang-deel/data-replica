@@ -28,12 +28,19 @@ with final as (
         job_title_name,
         contract_type,
         case
-            when contract_type in ('payg_milestones') then 'milestone'
-            when contract_type in ('ongoing_time_based') then 'fixed'
+            when contract_type = 'payg_milestones' then 'milestone'
+            when contract_type = 'ongoing_time_based' then 'fixed'
             when contract_type in ('pay_as_you_go_time_based', 'payg_tasks') then 'payg'
             when contract_type in ('eor', 'employee') then 'eor'
-            else 'other'
+            when contract_type = 'hris_direct_employee' then 'hris'
+            when contract_type = 'global_payroll' then 'gp'
         end as contract_type_group,
+        case
+            when contract_type in ('pay_as_you_go_time_based', 'payg_tasks', 'ongoing_time_based', 'payg_milestones') then 'ic'
+            when contract_type = 'eor' then 'eor'
+            when contract_type = 'hris_direct_employee' then 'hris'
+            when contract_type = 'global_payroll' then 'gp'
+        end as contract_type_main,
         to_timestamp_ntz(case
             when status in ('in_progress', 'processing_payment', 'waiting_for_client_payment') then null
             else completed_at

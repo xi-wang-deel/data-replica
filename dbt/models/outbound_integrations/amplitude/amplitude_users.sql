@@ -31,6 +31,15 @@ amplitude_events_employees as (
     from {{ ref('int_amplitude_events') }}
 ),
 
+active_contracts as (
+    select
+        contractor_profile_id as profile_id,
+        count(distinct contract_id) as num_active_contracts
+    from {{ ref('fact_contracts') }}
+    where is_active_now
+    group by 1
+),
+
 final as (
     select
         object_construct(upper(dim_profile.profile_type), dim_profile.profile_id::varchar) as groups,
@@ -38,9 +47,12 @@ final as (
                          'org_status', dim_profile.org_status,
                          'country', dim_profile.country,
                          'deel_hr_enabled', dim_profile.deel_hr_enabled,
+                         'num_active_contracts', active_contracts.num_active_contracts,
                          'created_at', dim_profile.created_at) as group_properties
     from
         dim_profile
+        left join active_contracts
+            on dim_profile.profile_id = active_contracts.profile_id
         left join amplitude_events_contractors
             on dim_profile.profile_id = amplitude_events_contractors.contractor_profile_id
             and dim_profile.profile_type = 'contractor'
