@@ -167,6 +167,7 @@ final as (
     from
         jira_issues as j
     left join {{ ref('stg_jira_deel__user') }} as u
+        on j.assignee_id = u.id
     where j.status_category not in ('Done')
     order by j.d_date asc, j.issue_id asc
 )
