@@ -48,7 +48,8 @@ payroll_events as (
     select
         payroll_event_id,
         cycle_start_date,
-        cycle_end_date
+        cycle_end_date,
+        payroll_event_type
     from {{ ref('stg_deel_employment__payroll_events') }}
 ),
 
@@ -71,7 +72,10 @@ employment_cycle_flag as (
         min(payroll_events.cycle_start_date) as first_cycle_generated_start_date,
         max(payroll_events.cycle_start_date) as last_cycle_generated_start_date,
         min(case when employment_payroll_events.employee_status = 'leaver' then payroll_events.cycle_start_date end) as leaver_cycle_start_date,
-        min(case when employment_payroll_events.employee_status = 'starter' then payroll_events.cycle_start_date end) as starter_cycle_start_date
+        min(case when employment_payroll_events.employee_status = 'starter' then payroll_events.cycle_start_date end) as starter_cycle_start_date,
+        min(case when payroll_events.payroll_event_type <> 'OFFCYCLE' or payroll_events.payroll_event_type is null  then payroll_events.cycle_start_date end) as first_cycle_generated_start_date_no_offcycle,
+        max(case when payroll_events.payroll_event_type <> 'OFFCYCLE' or payroll_events.payroll_event_type is null then payroll_events.cycle_start_date end) as last_cycle_generated_start_date_no_offcycle,
+        min(case when (payroll_events.payroll_event_type <> 'OFFCYCLE' or payroll_events.payroll_event_type is null) and employment_payroll_events.employee_status = 'leaver' then payroll_events.cycle_start_date end) as leaver_cycle_start_date_no_offcycle
     from employment_payroll_events
         left join payroll_events
             on employment_payroll_events.payroll_event_id = payroll_events.payroll_event_id
@@ -83,11 +87,15 @@ employment_activity as (
         employment_id,
         first_cycle_generated_start_date,
         last_cycle_generated_start_date,
+        last_cycle_generated_start_date_no_offcycle,
         leaver_cycle_start_date,
+        leaver_cycle_start_date_no_offcycle,
         starter_cycle_start_date,
         first_cycle_generated_start_date as payroll_start_date,
+        first_cycle_generated_start_date_no_offcycle as payroll_start_date_no_offcycle,
         -- termination cycle (leaver) takes precedence in case of severance payment after
-        coalesce(leaver_cycle_start_date, last_cycle_generated_start_date) as payroll_end_date
+        coalesce(leaver_cycle_start_date, last_cycle_generated_start_date) as payroll_end_date,
+        coalesce(leaver_cycle_start_date_no_offcycle, last_cycle_generated_start_date_no_offcycle) as payroll_end_date_no_offcycle
     from employment_cycle_flag
 ),
 
@@ -132,7 +140,9 @@ final as (
         employment_activity.first_cycle_generated_start_date,
         employment_activity.last_cycle_generated_start_date,
         employment_activity.payroll_start_date,
+        employment_activity.payroll_start_date_no_offcycle,
         employment_activity.payroll_end_date,
+        employment_activity.payroll_end_date_no_offcycle,
         employments.registered_by_icp_date,
         employments.onboarding_due_date
 
