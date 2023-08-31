@@ -10,6 +10,7 @@
 with wav_tickets as (
     select
         id,
+        applicant_id,
         lower(status) as status,
         created_at,
         wav_decision_date as close_date,
@@ -21,6 +22,7 @@ with wav_tickets as (
 via_tickets as (
     select
         id,
+        applicant_id,
         lower(status) as status,
         created_at,
         via_decision_date as close_date,
@@ -32,6 +34,7 @@ via_tickets as (
 visas_tickets as (
     select
         visa_application_id,
+        applicant_id,
         lower(status) as status,
         created_at,
         visa_application_decision_date as close_date,
@@ -43,6 +46,7 @@ visas_tickets as (
 jira_tickets as (
     select
         issue_id,
+        null as applicant_id,
         lower(status_category) as status,
         project_key,
         case
@@ -65,6 +69,7 @@ jira_tickets as (
 final as (
     select
         cast(id as string) as id,
+        applicant_id,
         'platform' as type,
         'wav' as process,
         null as project_key,
@@ -79,6 +84,7 @@ final as (
 
     select
         cast(id as string) as id,
+        applicant_id,
         'platform' as type,
         'via' as process,
         null as project_key,
@@ -93,6 +99,7 @@ final as (
 
     select
         cast(visa_application_id as string) as id,
+        applicant_id,
         'platform' as type,
         'visa' as process,
         null as project_key,
@@ -107,6 +114,7 @@ final as (
 
     select
         cast(issue_id as string) as id,
+        applicant_id,
         'jira' as type,
         process,
         project_key,

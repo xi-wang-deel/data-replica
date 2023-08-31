@@ -9,32 +9,32 @@
 with final as (
     select
         --ids
-        id,
-        profile_id,
+        v.id,
+        v.profile_id,
 
         --strings
-        highest_education_level,
-        residence_country,
-        nationality,
-        linked_in_url,
-        ARRAY_TO_STRING(citizenship, ',') as citizenship,
+        v.highest_education_level,
+        v.residence_country,
+        v.nationality,
+        v.linked_in_url,
+        array_to_string(v.citizenship, ',') as citizenship,
 
         --numerics
-        dependents,
+        v.dependents,
 
         --dates
-        birth_date,
+        v.birth_date,
 
         --timestamps
-        created_at,
-        updated_at,
-        _fivetran_synced,
+        v.created_at,
+        v.updated_at,
+        v._fivetran_synced,
 
         --semi-structured data
-        additional_details
+        v.additional_details
 
-    from {{ source('deel_mobility', 'visa_applicants') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_mobility', 'visa_applicants') }} v
+    where v._fivetran_deleted = false
 )
 
 select *

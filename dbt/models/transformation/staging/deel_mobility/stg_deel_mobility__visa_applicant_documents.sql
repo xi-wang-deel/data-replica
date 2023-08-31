@@ -14,6 +14,7 @@ with final as (
         visa_type_id,
         requirement_id,
         contractor_file_id,
+        contract_id,
 
         --strings
         status,
