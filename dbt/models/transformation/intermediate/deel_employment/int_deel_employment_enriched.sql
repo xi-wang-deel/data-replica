@@ -73,7 +73,7 @@ employment_cycle_flag as (
         max(payroll_events.cycle_start_date) as last_cycle_generated_start_date,
         min(case when employment_payroll_events.employee_status = 'leaver' then payroll_events.cycle_start_date end) as leaver_cycle_start_date,
         min(case when employment_payroll_events.employee_status = 'starter' then payroll_events.cycle_start_date end) as starter_cycle_start_date,
-        min(case when payroll_events.payroll_event_type <> 'OFFCYCLE' or payroll_events.payroll_event_type is null  then payroll_events.cycle_start_date end) as first_cycle_generated_start_date_no_offcycle,
+        min(case when payroll_events.payroll_event_type <> 'OFFCYCLE' or payroll_events.payroll_event_type is null then payroll_events.cycle_start_date end) as first_cycle_generated_start_date_no_offcycle,
         max(case when payroll_events.payroll_event_type <> 'OFFCYCLE' or payroll_events.payroll_event_type is null then payroll_events.cycle_start_date end) as last_cycle_generated_start_date_no_offcycle,
         min(case when (payroll_events.payroll_event_type <> 'OFFCYCLE' or payroll_events.payroll_event_type is null) and employment_payroll_events.employee_status = 'leaver' then payroll_events.cycle_start_date end) as leaver_cycle_start_date_no_offcycle
     from employment_payroll_events
