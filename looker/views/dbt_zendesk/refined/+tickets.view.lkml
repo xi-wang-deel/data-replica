@@ -295,7 +295,7 @@ view: +tickets {
     label: "Fintech FRT after CX escalation"
     type: number
     value_format: "[hh]:mm:ss"
-    sql: 1.00 * TIMESTAMPDIFF(seconds,${escalated_to_fintech_at_raw}, ${fintech_frt_at_raw})/ 86400.0);;
+    sql: (1.00 * TIMESTAMPDIFF(seconds,${escalated_to_fintech_at_raw}, ${fintech_frt_at_raw})/ 86400.0);;
     group_label: "Processing times"
     description: "Time between ticket esccalated to Fintech & FRT by a Fintech agent"
   }

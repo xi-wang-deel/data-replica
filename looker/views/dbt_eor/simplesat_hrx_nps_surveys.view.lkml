@@ -182,9 +182,30 @@ view: simplesat_hrx_nps_surveys {
     sql: ${TABLE}."TICKET_ID" ;;
   }
 
+  #######CUSTOM DIMENSIONS #####################
+
+  dimension: is_nps_score_positive {
+    type: yesno
+    hidden: yes
+    sql: ${sentiment} in ('positive');;
+    description: "Flags if NPS score is positive"
+  }
+
+  dimension: is_nps_score_negative {
+    type: yesno
+    hidden: yes
+    sql: ${sentiment} in ('negative');;
+    description: "Flags if NPS score is negative"
+  }
+
+##############################################################
+#                            MEASURES                        #
+##############################################################
+
   measure: count {
     type: count
     drill_fields: [details*]
+    description: "Counts  cases"
   }
 
   measure: avg_rating {
@@ -192,7 +213,67 @@ view: simplesat_hrx_nps_surveys {
     sql: ${rating} ;;
     drill_fields: [details*]
     value_format_name: decimal_1
+    description: "Average rating for all cases filtered"
   }
+
+ ##############################################################
+#                        CUSTOM    MEASURES                  #
+##############################################################
+
+  measure: count_nps_score_positive  {
+    label: "Count Positive NPS"
+    type: count_distinct
+    filters: {
+      field: is_nps_score_positive
+      value: "Yes"
+    }
+    sql: ${id};;
+    drill_fields: [details*]
+    description: "Counts if NPS score is positive"
+  }
+
+  measure: count_nps_score_negative  {
+    label: "Count Negative NPS"
+    type: count_distinct
+    filters: {
+      field: is_nps_score_negative
+      value: "Yes"
+    }
+    sql: ${id};;
+    drill_fields: [details*]
+    description: "Counts if NPS score is negative"
+  }
+
+  measure: pct_nps_positive {
+    label: "% Positive NPS "
+    type: number
+    value_format: "0.00\%"
+    sql: 1.00 * ${count_nps_score_positive}/nullif(${count},0) ;;
+    drill_fields: [details*]
+    description: "Percentage of cases where NPS Score = positive"
+  }
+
+  measure: pct_nps_negative {
+    label: "% Negative NPS "
+    type: number
+    value_format: "0.00\%"
+    sql: 1.00 * ${count_nps_score_negative}/nullif(${count},0) ;;
+    drill_fields: [details*]
+    description: "Percentage of cases where NPS Score = negative"
+  }
+
+  measure: nps_overall_score {
+    label: "NPS Score "
+    type: number
+    value_format: "0.00"
+    sql: 100*(${count_nps_score_positive}/nullif(${count},0) - ${count_nps_score_negative}/nullif(${count},0)) ;;
+    drill_fields: [details*]
+    description: "NPS score = ((Positive/Total)-(Negative/Total))*100 - Business Owner: Albert Luque Strażecki"
+  }
+
+##############################################################
+#                            SETS                            #
+##############################################################
 
   set: details {
     fields: [ id,

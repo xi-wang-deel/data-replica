@@ -34,8 +34,8 @@ navigation:
 <h2 id="introduction">1 - Introduction:</h2>
 <br><u><strong>Description:</strong></u> Model to monitor CX Agent Performance in Zendesk Tickets. Aggregates tickets interactions by Handling time.
 <br><u><strong>Use Case:</strong></u> Track Agents Active time working on a Zendesk Ticket. The model calculates the time elapsed from when an agent is assigned to a ticket until the ticket's status is changed or the ticket is reassigned.
-<br><u><strong>Business Owner:</strong></u> Yoav Lev Ran.
-<br><u><strong>Data Owner:</strong></u> Javier Gamboa.
+<br><u><strong>Business Owner:</strong></u> <a href="https://letsdeel.slack.com/team/U01N0K075NH" target="_blank"><img src="http://www.google.com/s2/favicons?domain=www.slack.com" height=16 width=16>Yoav Lev Ran</a>
+<br><u><strong>Data Owner:</strong></u> <a href="https://letsdeel.slack.com/team/U029CCD9F0R" target="_blank"><img src="http://www.google.com/s2/favicons?domain=www.slack.com" height=16 width=16>Javier Gamboa</a>
 
 <h2 id="explore-tables">2 - Tables & Views:</h2>
 <p><H4><u><strong>Main Table:</strong></u> Agent Handling Time</H4>
@@ -78,12 +78,12 @@ navigation:
 
 <h2 id="contact">6 - Contact Information:</h2>
 <p> <a href="https://letsdeel.atlassian.net/servicedesk/customer/portal/41" target="_blank"><img src="http://www.google.com/s2/favicons?domain=www.atlassian.com" height=16 width=16>Data Team Service Desk</a> </p>
-<a href="#deel-data" target="_blank"><img src="http://www.google.com/s2/favicons?domain=www.slack.com" height=16 width=16>#deel-data</a>
+<a href="https://letsdeel.slack.com/archives/CMESHSQLV" target="_blank"><img src="http://www.google.com/s2/favicons?domain=www.slack.com" height=16 width=16>#deel-data</a>
 
 
 <h2 id="feedback">7 - Feedback and Improvement:</h2>
 <p>We highly value your input and experience as users of our explore. Your feedback on the clarity and usefulness of this document is essential to us. By sharing your thoughts, you play a vital role in shaping the quality of our resources.</p>
-<a href="#proj-support-bi" target="_blank"><img src="http://www.google.com/s2/favicons?domain=www.slack.com" height=16 width=16>#proj-support-bi</a>
+<a href="https://letsdeel.slack.com/archives/C02TEJDKLD7" target="_blank"><img src="http://www.google.com/s2/favicons?domain=www.slack.com" height=16 width=16>#proj-support-bi</a>
 
 
 </body>
