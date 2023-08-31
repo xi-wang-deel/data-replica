@@ -1,3 +1,5 @@
+-- rev_pay_in_provider.sql
+
 {{ config(
     materialized = 'table',
     schema = 'revenue',
@@ -34,7 +36,7 @@ providers as (
         try_cast(inv.payment_method_fees['variable']::text as numeric(38,8)) as providerVariable
     from 
         {{ date_snapshot('transactions_snapshot', 'transaction_id') }} tr
-        join {{ date_snapshot('invoices_snapshot', 'invoice_id') }} inv 
+        join {{ ref('stg_deel_public__invoice') }} inv
             on inv.transaction_id = tr.transaction_id
         left join conversion c
             on tr.currency = c.to_currency
