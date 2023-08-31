@@ -262,7 +262,7 @@ view: fact_eor_contracts {
   dimension: is_new_i9_process {
     group_label: "I9 dimensions - US only"
     type: yesno
-    sql: iff(${deel_countersign_ea_at_time} >= '2023-08-01'::date, true, false) ;;
+    sql: iff(${actual_start_date}::date >= '2023-08-01'::date, true, false) ;;
   }
 
   dimension: is_i9_section_2_approved {
