@@ -39,6 +39,11 @@ view: dim_legal_entity {
     sql: ${TABLE}."IS_DEEL_SHIELD" ;;
   }
 
+  dimension: is_gp_expenses_enabled {
+    type: yesno
+    sql: ${TABLE}."IS_GP_EXPENSES_ENABLED" ;;
+  }
+
   dimension: country_code {
     type: string
     sql: ${TABLE}."COUNTRY_CODE" ;;

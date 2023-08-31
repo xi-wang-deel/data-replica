@@ -144,3 +144,29 @@ explore: fact_gp_offcycle_payroll_requests {
     sql_on: ${fact_gp_offcycle_payroll_requests.payroll_legal_entity_id} = ${dim_deel_employment_entities.payroll_legal_entity_id} ;;
   }
 }
+
+explore: dim_gp_expenses {
+  label: "Global Payroll Expense Requests"
+
+  join: dim_deel_employment_entities {
+    view_label: "Entities"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${dim_deel_employment_entities.payroll_legal_entity_id} = ${dim_gp_expenses.client_legal_entity_id} ;;
+  }
+
+  join: dim_deel_employment_employments {
+    view_label: "GP Employments"
+    type: full_outer
+    relationship: many_to_one
+    sql_on: ${dim_deel_employment_employments.contract_oid} = ${dim_gp_expenses.contract_oid} ;;
+    sql_where: ${dim_deel_employment_employments.gp_contract_id} is not null ;;
+  }
+
+  join: dim_organization {
+    view_label: "Organization"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${dim_organization.organization_id} = ${dim_deel_employment_employments.organization_id} ;;
+  }
+}

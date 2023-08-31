@@ -26,6 +26,10 @@ view: dim_deel_employment_entities {
     type: yesno
     sql: ${TABLE}."IS_PAYROLL_ENTITY_SETTING_ACTIVE" ;;
   }
+  dimension: is_gp_expenses_enabled {
+    type: yesno
+    sql: ${TABLE}."IS_GP_EXPENSES_ENABLED" ;;
+  }
   dimension: legal_entity_name {
     type: string
     sql: ${TABLE}."LEGAL_ENTITY_NAME" ;;
