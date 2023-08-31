@@ -42,6 +42,7 @@ select
     prospects.lead_source_type,
     prospects.lead_source_details,
     prospects.lead_source_assets,
+    prospects.prospect_status,
     prospects.prospect_country_name,
     prospects.prospect_company,
     prospects.prospect_company_website,

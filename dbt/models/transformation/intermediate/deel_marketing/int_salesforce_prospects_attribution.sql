@@ -20,6 +20,7 @@ prospects as (
         lead_source_type,
         lead_source_details,
         lead_source_assets,
+        prospect_status,
         prospect_country_name,
         prospect_company,
         prospect_company_website,
@@ -48,6 +49,7 @@ touchpoints_prospects as (
         coalesce(prospects_contacts.lead_source_type, prospects_leads.lead_source_type) as lead_source_type,
         coalesce(prospects_contacts.lead_source_details, prospects_leads.lead_source_details) as lead_source_details,
         coalesce(prospects_contacts.lead_source_assets, prospects_leads.lead_source_assets) as lead_source_assets,
+        coalesce(prospects_contacts.prospect_status, prospects_leads.prospect_status) as prospect_status,
         coalesce(prospects_contacts.prospect_country_name, prospects_leads.prospect_country_name) as prospect_country_name,
         coalesce(prospects_contacts.prospect_company, prospects_leads.prospect_company) as prospect_company,
         coalesce(prospects_contacts.prospect_company_website, prospects_leads.prospect_company_website) as prospect_company_website,
@@ -147,6 +149,7 @@ final as (
         utm_term,
 
         -- Other touchpoint info
+        prospect_status,
         prospect_country_name,
         prospect_company,
         prospect_company_website,

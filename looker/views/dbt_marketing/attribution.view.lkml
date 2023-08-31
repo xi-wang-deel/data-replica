@@ -146,6 +146,11 @@ view: attribution {
     sql: ${TABLE}."LEAD_SOURCE_ASSETS" ;;
   }
 
+  dimension: prospect_status {
+    type: string
+    sql: ${TABLE}."PROSPECT_STATUS" ;;
+  }
+
   dimension: prospect_country_name {
     map_layer_name: countries
     type: string
@@ -177,6 +182,7 @@ view: attribution {
   }
 
   dimension: prospect_company_size_group {
+    group_label: "Prospect Company Details"
     type: string
     sql: case when ${TABLE}."PROSPECT_COMPANY_SIZE" in ('1-50', '51-200', '201-2000', '2000+') then ${TABLE}."PROSPECT_COMPANY_SIZE"
          else 'wrongly-populated' end;;
