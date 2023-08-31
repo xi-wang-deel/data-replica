@@ -43,6 +43,7 @@ sources:
       - name: employee_tax_document_packages
       - name: employeebankinfo
       - name: equities
+      - name: expense_requests
       - name: guarantees
       - name: g2n_report
       - name: g2n_report_items

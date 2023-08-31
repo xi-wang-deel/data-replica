@@ -23,6 +23,7 @@ with final as (
         zip,
         phone as phone_number,
         payment_method,
+        is_gp_expenses_enabled,
         created_at,
         updated_at,
         deleted_at,

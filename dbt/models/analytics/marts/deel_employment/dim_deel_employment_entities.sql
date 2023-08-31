@@ -48,6 +48,7 @@ final as (
         -- Booleans
         entity_settings.is_payroll_entity_setting_active,
         active_entities.payroll_legal_entity_id is not null as is_payroll_entity_active,
+        entities.is_gp_expenses_enabled,
 
         -- Dates
         payment_method_update.switched_to_deel_payment_at,

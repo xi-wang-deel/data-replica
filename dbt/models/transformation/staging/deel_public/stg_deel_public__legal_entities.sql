@@ -28,6 +28,7 @@ with final as (
         replace(address['street'], '"', '') as street,
         replace(address['zip'], '"', '') as zip,
         useaddressaspostaladdress as is_use_addressas_postal_address,
+        is_gp_expenses_enabled,
 
         email,
         phone,
