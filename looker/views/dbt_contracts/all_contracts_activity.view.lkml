@@ -35,11 +35,11 @@ view: all_contracts_activity {
 
   dimension: contract_type_group {
     type: string
-    sql: ${TABLE}."SUB_CONTRACT_GROUP" ;;
+    sql: ${TABLE}."CONTRACT_TYPE_GROUP" ;;
   }
 
   dimension_group: date {
-    label: "Calendar Date"
+    label: "Calendar"
     type: time
     timeframes: [
       raw,
