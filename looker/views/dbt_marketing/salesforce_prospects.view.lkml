@@ -161,7 +161,9 @@ view: salesforce_prospects {
     timeframes: [
       raw,
       time,
+      hour_of_day,
       date,
+      day_of_week,
       day_of_month,
       week,
       month,
