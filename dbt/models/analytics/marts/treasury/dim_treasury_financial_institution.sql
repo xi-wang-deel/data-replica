@@ -5,7 +5,7 @@
     tags = ["postgres_rds_dimensions", "hourly", "transform"]
 ) }}
 
-select 
+select
     financial_institution_id,
     created_at,
     country,
@@ -16,4 +16,4 @@ select
     legal_name,
     provider,
     state
-from {{ active_snapshot('treasury_financial_institutions_snapshot') }}
+from {{ ref('stg_deel_treasury__institutions') }}

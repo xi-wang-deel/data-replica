@@ -486,7 +486,7 @@ with revenue_union as (
         fx_rate,
         invoice_status as status,
         'Regular revenue' as modification_category
-    from {{ ref('rev_eor_revenue_grid') }}
+    from {{ ref('rev_eor_benefit_hourly_reports') }}
     where
         pension_fee_usd > 0
         and revenue_date <= '{{ max_date }}'
@@ -516,7 +516,7 @@ with revenue_union as (
         fx_rate,
         invoice_status as status,
         'Regular revenue' as modification_category
-    from {{ ref('rev_eor_revenue_grid') }}
+    from {{ ref('rev_eor_benefit_hourly_reports') }}
     where
         health_fee_usd > 0
         and revenue_date <= '{{ max_date }}'
@@ -525,6 +525,317 @@ with revenue_union as (
     {% endif %}
 
     union all
+
+    select
+        report_id,
+        transaction_id,
+        invoice_id,
+        invoice_oid,
+        contract_id,
+        9 as revenue_stream_id,
+        null as payment_method,
+        profile_id,
+        team_id,
+        organization_id,
+        false as is_card_transaction,
+        invoice_issued_at::date as revenue_date,
+        invoice_issued_at::date as sales_revenue_date,
+        'eor' as type,
+        contract_currency,
+        amount_usd,
+        amount_usd as amount_in_local_currency,
+        1 as fx_rate,
+        invoice_status as status,
+        'Regular revenue' as modification_category
+    from {{ ref('rev_eor_revenues_service_report') }}
+    where
+        (amount_usd > 0 or (amount_usd = 0 and mobility_revenue_usd = 0))
+        and has_management_line_item = true
+        and revenue_date <= '{{ max_date }}'
+    {% if is_incremental() %}
+        and revenue_date >= '{{ processing_date }}'
+    {% endif %}
+
+    union all
+    select
+        null as report_id,
+        transaction_id,
+        invoice_id,
+        invoice_oid,
+        contract_id,
+        38 as revenue_stream_id,
+        null as payment_method,
+        profile_id,
+        team_id,
+        organization_id,
+        false as is_card_transaction,
+        invoice_issued_at::date as revenue_date,
+        invoice_issued_at::date as sales_revenue_date,
+        'eor_mobility' as type,
+        contract_currency,
+        mobility_revenue_usd,
+        mobility_revenue_usd as amount_in_local_currency,
+        1 as fx_rate,
+        invoice_status as status,
+        'Regular revenue' as modification_category
+    from {{ ref('rev_eor_revenues_service_report') }}
+    where
+        mobility_revenue_usd > 0
+        and revenue_date <= '{{ max_date }}'
+    {% if is_incremental() %}
+       and revenue_date >= '{{ processing_date }}'
+    {% endif %}
+
+    union all
+
+    select
+        report_id,
+        transaction_id,
+        invoice_id,
+        invoice_oid,
+        contract_id,
+        56 as revenue_stream_id,
+        null as payment_method,
+        profile_id,
+        team_id,
+        organization_id,
+        false as is_card_transaction,
+        invoice_issued_at::date as revenue_date,
+        invoice_issued_at::date as sales_revenue_date,
+        'eor_local_collection' as type,
+        contract_currency,
+        local_collection_fee_usd,
+        local_collection_fee_usd as amount_in_local_currency,
+        fx_rate as fx_rate,
+        invoice_status as status,
+        'Regular revenue' as modification_category
+    from {{ ref('rev_eor_revenues_service_report') }}
+    where
+        local_collection_fee_usd > 0
+        and revenue_date <= '{{ max_date }}'
+    {% if is_incremental() %}
+        and revenue_date >= '{{ processing_date }}'
+    {% endif %}
+
+    union all
+
+    select
+        report_id,
+        transaction_id,
+        invoice_id,
+        invoice_oid,
+        contract_id,
+        57 as revenue_stream_id,
+        null as payment_method,
+        profile_id,
+        team_id,
+        organization_id,
+        false as is_card_transaction,
+        invoice_issued_at::date as revenue_date,
+        invoice_issued_at::date as sales_revenue_date,
+        'eor_offboarding_fee' as type,
+        contract_currency,
+        off_boarding_fee_usd,
+        off_boarding_fee_usd as amount_in_local_currency,
+        1 as fx_rate,
+        invoice_status as status,
+        'Regular revenue' as modification_category
+    from {{ ref('rev_eor_revenues_service_report') }}
+    where
+        off_boarding_fee_usd > 0
+        and revenue_date <= '{{ max_date }}'
+    {% if is_incremental() %}
+         and revenue_date >= '{{ processing_date }}'
+    {% endif %}
+
+    union all
+
+    select
+        report_id,
+        transaction_id,
+        invoice_id,
+        invoice_oid,
+        contract_id,
+        58 as revenue_stream_id,
+        null as payment_method,
+        profile_id,
+        team_id,
+        organization_id,
+        false as is_card_transaction,
+        invoice_issued_at::date as revenue_date,
+        invoice_issued_at::date as sales_revenue_date,
+        'eor_offcycle_payroll_fee' as type,
+        contract_currency,
+        anytime_payroll_fee_usd,
+        anytime_payroll_fee_usd as amount_in_local_currency,
+        1 as fx_rate,
+        invoice_status as status,
+        'Regular revenue' as modification_category
+    from {{ ref('rev_eor_revenues_service_report') }}
+    where
+        anytime_payroll_fee_usd > 0
+        and revenue_date <= '{{ max_date }}'
+    {% if is_incremental() %}
+         and revenue_date >= '{{ processing_date }}'
+    {% endif %}
+
+    union all
+
+    select
+        report_id,
+        transaction_id,
+        invoice_id,
+        invoice_oid,
+        contract_id,
+        59 as revenue_stream_id,
+        null as payment_method,
+        profile_id,
+        team_id,
+        organization_id,
+        false as is_card_transaction,
+        invoice_issued_at::date as revenue_date,
+        invoice_issued_at::date as sales_revenue_date,
+        'eor_setup_fee' as type,
+        contract_currency,
+        setup_fee_usd,
+        setup_fee_usd as amount_in_local_currency,
+        1 as fx_rate,
+        invoice_status as status,
+        'Regular revenue' as modification_category
+    from {{ ref('rev_eor_revenues_service_report') }}
+    where
+        setup_fee_usd > 0
+        and revenue_date <= '{{ max_date }}'
+    {% if is_incremental() %}
+         and revenue_date >= '{{ processing_date }}'
+    {% endif %}
+
+    union all
+
+    select
+        report_id,
+        transaction_id,
+        invoice_id,
+        invoice_oid,
+        contract_id,
+        60 as revenue_stream_id,
+        null as payment_method,
+        profile_id,
+        team_id,
+        organization_id,
+        false as is_card_transaction,
+        invoice_issued_at::date as revenue_date,
+        invoice_issued_at::date as sales_revenue_date,
+        'eor_wet_ink_fee' as type,
+        contract_currency,
+        wet_ink_fee_usd,
+        wet_ink_fee_usd as amount_in_local_currency,
+        1 as fx_rate,
+        invoice_status as status,
+        'Regular revenue' as modification_category
+    from {{ ref('rev_eor_revenues_service_report') }}
+    where
+        wet_ink_fee_usd > 0
+        and revenue_date <= '{{ max_date }}'
+    {% if is_incremental() %}
+         and revenue_date >= '{{ processing_date }}'
+    {% endif %}
+
+    union all
+
+    select
+        report_id,
+        transaction_id,
+        invoice_id,
+        invoice_oid,
+        contract_id,
+        62 as revenue_stream_id,
+        null as payment_method,
+        profile_id,
+        team_id,
+        organization_id,
+        false as is_card_transaction,
+        invoice_issued_at::date as revenue_date,
+        invoice_issued_at::date as sales_revenue_date,
+        'eor_foreign_currency_contract_fee' as type,
+        contract_currency,
+        foreign_currency_contract_fee_usd,
+        foreign_currency_contract_fee_usd as amount_in_local_currency,
+        1 as fx_rate,
+        invoice_status as status,
+        'Regular revenue' as modification_category
+    from {{ ref('rev_eor_revenues_service_report') }}
+    where
+        foreign_currency_contract_fee_usd > 0
+        and revenue_date <= '{{ max_date }}'
+    {% if is_incremental() %}
+         and revenue_date >= '{{ processing_date }}'
+    {% endif %}
+
+    union all
+
+    select
+        report_id,
+        transaction_id,
+        invoice_id,
+        invoice_oid,
+        contract_id,
+        10 as revenue_stream_id,
+        null as payment_method,
+        profile_id,
+        team_id,
+        organization_id,
+        false as is_card_transaction,
+        invoice_issued_at::date as revenue_date,
+        invoice_issued_at::date as sales_revenue_date,
+        'pension' as type,
+        invoice_currency as currency,
+        pension_fee_usd,
+        pension_fee_usd as amount_in_local_currency,
+        1 as fx_rate,
+        invoice_status as status,
+        'Regular revenue' as modification_category
+    from {{ ref('rev_eor_benefit_service_reports') }}
+    where
+        pension_fee_usd > 0
+        and revenue_date <= '{{ max_date }}'
+    {% if is_incremental() %}
+         and revenue_date >= '{{ processing_date }}'
+    {% endif %}
+
+    union all
+
+    select
+        report_id,
+        transaction_id,
+        invoice_id,
+        invoice_oid,
+        contract_id,
+        10 as revenue_stream_id,
+        null as payment_method,
+        profile_id,
+        team_id,
+        organization_id,
+        false as is_card_transaction,
+        invoice_issued_at::date as revenue_date,
+        invoice_issued_at::date as sales_revenue_date,
+        'health_fee' as type,
+        invoice_currency as currency,
+        health_fee_usd,
+        health_fee_usd as amount_in_local_currency,
+        1 as fx_rate,
+        invoice_status as status,
+        'Regular revenue' as modification_category
+    from {{ ref('rev_eor_benefit_service_reports') }}
+    where
+        health_fee_usd > 0
+        and revenue_date <= '{{ max_date }}'
+    {% if is_incremental() %}
+         and revenue_date >= '{{ processing_date }}'
+    {% endif %}
+
+    union all
+
     select
         null as report_id,
         transaction_id,

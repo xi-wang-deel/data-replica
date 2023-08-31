@@ -123,18 +123,32 @@ view: attribution {
   }
 
   dimension: lead_source_type {
+    group_label: "Prospect Lead Source"
     type: string
     sql: ${TABLE}."LEAD_SOURCE_TYPE" ;;
   }
 
   dimension: lead_source {
+    group_label: "Prospect Lead Source"
     type: string
     sql: ${TABLE}."LEAD_SOURCE" ;;
   }
 
   dimension: lead_source_details {
+    group_label: "Prospect Lead Source"
     type: string
     sql: ${TABLE}."LEAD_SOURCE_DETAILS" ;;
+  }
+
+  dimension: lead_source_assets {
+    group_label: "Prospect Lead Source"
+    type: string
+    sql: ${TABLE}."LEAD_SOURCE_ASSETS" ;;
+  }
+
+  dimension: prospect_status {
+    type: string
+    sql: ${TABLE}."PROSPECT_STATUS" ;;
   }
 
   dimension: prospect_country_name {
@@ -168,6 +182,7 @@ view: attribution {
   }
 
   dimension: prospect_company_size_group {
+    group_label: "Prospect Company Details"
     type: string
     sql: case when ${TABLE}."PROSPECT_COMPANY_SIZE" in ('1-50', '51-200', '201-2000', '2000+') then ${TABLE}."PROSPECT_COMPANY_SIZE"
          else 'wrongly-populated' end;;
@@ -326,6 +341,16 @@ view: attribution {
     sql: ${TABLE}."OPPORTUNITY_ID" ;;
   }
 
+  dimension: opportunity_name {
+    type: string
+    sql: ${TABLE}."OPPORTUNITY_NAME" ;;
+  }
+
+  dimension: opportunity_type {
+    type: string
+    sql: ${TABLE}."OPPORTUNITY_TYPE" ;;
+  }
+
   ################
   #--TIMESTAMPS--#
   ################
@@ -336,7 +361,10 @@ view: attribution {
     timeframes: [
       raw,
       time,
+      hour_of_day,
       date,
+      day_of_week,
+      day_of_month,
       week,
       month,
       quarter,

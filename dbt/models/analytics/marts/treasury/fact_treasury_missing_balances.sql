@@ -51,26 +51,50 @@ treasury_balances as (
         {{ ref('fact_last_treasury_balance_per_day') }}
 ),
 
+treasury_first_creator_type as (
+    select
+        financial_account_id,
+        min(date) as first_system_creator_type_at
+    from {{ ref('fact_last_treasury_balance_per_day') }}
+    where creator_type = 'System'
+    group by 1
+),
+
 final as (
     select
+        -- IDs
         ds.financial_account_id,
         tb.balance_id,
+        -- Strings
         case
             when tb.balance_id is null then 'missing_balance'
             else tb.balance_creation_status
         end as balance_creation_status,
         tb.balance_creation_status_agg,
         tb.currency,
-        tb.balance_usd,
         tb.creator_type,
+        -- Numerics
+        tb.balance_usd,
+        -- Booleans
         coalesce(tb.balance_id is null, false) as has_missing_balance,
-        ds.date_spine as delayed_date
+        iff(dateadd(day, 7, ds.date_spine) >= treasury_first_creator_type.first_system_creator_type_at, true, false) as has_system_creator_type,
+        -- Dates
+        ds.date_spine as delayed_date,
+        treasury_first_creator_type.first_system_creator_type_at,
+        dateadd(day, 7, ds.date_spine) as ref_date
+        -- Timestamps
+        -- Semi-structured data
+
     from
         date_spine as ds
         left join treasury_balances as tb
-        on delayed_date = tb.delayed_date_at
-        and ds.financial_account_id = tb.financial_account_id
+            on delayed_date = tb.delayed_date_at
+            and ds.financial_account_id = tb.financial_account_id
+        left join treasury_first_creator_type
+            on ds.financial_account_id = treasury_first_creator_type.financial_account_id
     where delayed_date <= (select max(delayed_date_at) from treasury_balances)
+    order by
+        ds.date_spine desc
 )
 
 select *

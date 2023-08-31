@@ -1,3 +1,5 @@
+-- rev_gp.sql
+
 {{ config(
     materialized = 'table',
     schema = 'revenue',
@@ -16,7 +18,7 @@ with conversion as (
 
 gp_invoices as (
   select
-    hr.hourly_report_id as report_id,
+    hr.hourly_report_id::number(38,0) as report_id,
     inv.invoice_id,
     inv.invoice_oid,
     inv.contract_id,
@@ -35,45 +37,50 @@ gp_invoices as (
     inv.currency_rates['risk']::numeric(38, 8) as fx_risk,
     rate * (1 + coalesce(fx_risks, fx_risk, 0)) as fx_rate_from_invoice,
     hr.currency as invoice_item_currency,
-    hr.contract_id as invoice_item_contract,
+    hr.contract_id::number(38,0) as invoice_item_contract,
     hr.type as invoice_item_type,
     hr.description as invoice_item_description,
     hr.total as gp_fee
   from
-    {{ date_snapshot('invoices_snapshot', 'invoice_id') }} inv
-    join {{ date_snapshot('hourly_report_snapshot', 'hourly_report_id') }} hr
+    {{ ref('stg_deel_public__invoice') }} inv
+    join {{ ref('stg_deel_public__hourly_report') }} hr
         on hr.invoice_id = inv.invoice_id
     where
         (inv.is_paid = true
         or (inv.status = 'processing')
         or (inv.processed_at is not null))
         and inv.type in ('GLOBAL_PAYROLL_FEES')
+),
+
+final as (
+    select
+        si.report_id,
+        si.transaction_id,
+        si.invoice_id,
+        si.invoice_oid,
+        si.contract_id,
+        si.paid_at,
+        si.issued_at,
+        si.status,
+        si.invoice_currency,
+        si.contract_currency,
+        si.profile_id,
+        si.team_id,
+        si.organization_id,
+        si.invoice_item_currency,
+        si.invoice_item_contract,
+        si.invoice_item_type,
+        si.invoice_item_description,
+        si.gp_fee,
+        fxt.fx_rate_from_forex,
+        coalesce(si.fx_rate_from_invoice, fxt.fx_rate_from_forex) as c_fx_rate,
+        round(si.gp_fee / c_fx_rate, 2) as gp_fee_usd
+    from
+        gp_invoices si
+        left join conversion fxt
+            on si.invoice_item_currency = fxt.to_currency
+            and fxt.conversion_date = si.paid_at::date
 )
 
-select
-    si.report_id,
-    si.transaction_id,
-    si.invoice_id,
-    si.invoice_oid,
-    si.contract_id,
-    si.paid_at,
-    si.issued_at,
-    si.status,
-    si.invoice_currency,
-    si.contract_currency,
-    si.profile_id,
-    si.team_id,
-    si.organization_id,
-    si.invoice_item_currency,
-    si.invoice_item_contract,
-    si.invoice_item_type,
-    si.invoice_item_description,
-    si.gp_fee,
-    fxt.fx_rate_from_forex,
-    coalesce(si.fx_rate_from_invoice, fxt.fx_rate_from_forex) as c_fx_rate,
-    round(si.gp_fee / c_fx_rate, 2) as gp_fee_usd
-from
-    gp_invoices si
-    left join conversion fxt
-        on si.invoice_item_currency = fxt.to_currency
-        and fxt.conversion_date = si.paid_at::date
+select *
+from final

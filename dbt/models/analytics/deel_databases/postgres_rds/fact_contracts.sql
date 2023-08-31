@@ -229,6 +229,15 @@ gp_contract_start_date as (
         de.gp_contract_id is not null
         and et.status = 'ACTIVE'
     qualify row_number() over (partition by de.contract_oid order by et.created_at desc) = 1
+),
+
+eligible_for_advance as (
+    select distinct
+        ei.contractor_id,
+        ei.validity_start_at::date as validity_start_date,
+        ei.validity_end_at::date as validity_end_date
+    from {{ ref('fact_advance_eligibility_intervals') }} as ei
+    where ei.validity_end_at is null
 )
 
 select
@@ -256,6 +265,7 @@ select
     ss.seniority_name as seniority_name,
     cs.contract_type,
     cs.contract_type_group,
+    cs.contract_type_main,
 
     cs.is_latest_contract_for_contractor,
     cs.completed_at,
@@ -379,10 +389,11 @@ select
     -- Activity info for contracts
     cad.activated_at,
     cad.deactivated_at,
-    cad.is_active_now as is_contract_currently_active_now,
+    cad.is_active_now as is_contract_currently_active_now, -- this includes internal eors as well
     -- I9 statuses
     i9_sections_2.status as i9_sections_2_status,
-    i9_sections_1.status as i9_sections_1_status
+    i9_sections_1.status as i9_sections_1_status,
+    ea.contractor_id is not null as is_eligible_for_advance
 from
     contracts_with_last_info as cs
     left join {{ ref('base_team') }} as bt
@@ -473,4 +484,6 @@ from
         on i9_sections_1.contract_id = cs.contract_id
     left join gp_contract_start_date as gp
         on gp.contract_oid = cs.contract_oid
+    left join eligible_for_advance as ea
+        on cs.contractor_profile_id = ea.contractor_id
 

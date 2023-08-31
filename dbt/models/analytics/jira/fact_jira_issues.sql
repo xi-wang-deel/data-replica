@@ -178,6 +178,7 @@ final as (
         ji.employment_country,
         ji.oshd_country,
         ji.customer_size,
+        ji.ec_team,
         ji.high_value,
         ji.admin_link_to_the_profile,
         ji.oshd_request_type2,
@@ -212,6 +213,7 @@ final as (
         ji.gtm_stakeholder_governance_closed_tickets,
         ji.gtm_successful_compliance,
         ji.gtm_stakeholder_ticket_type,
+        ji.gtm_stakeholder_governance_team_level_compliance,
         ji.all_countries,
         ji.payroll_product_area,
         ji.global_payroll_area,
@@ -303,6 +305,7 @@ final as (
         ji.opsf_account_owner_manager,
         ji.opsf_vitally_note_link,
         ji.opsf_escalation_outcome,
+        ji.opsf_employee_full_name,
         cea.assignees,
         case
             when ji.project_key in ('OSHD', 'COHD') and ji.issue_type = 'Subtask' and ji.escalated_to in ('Employee Experience', 'HR Experience') then 'Employee Experience Service Desk'
@@ -319,15 +322,15 @@ final as (
             when ji.project_key = 'OSHD' and ji.issue_type = 'Subtask' and ji.escalated_to is not null then 'escalated'
             when ji.project_key = 'OSHD' and ji.issue_type != 'Subtask' then 'main'
         end as oshd_main_or_escalated,
-        otm.payments_oshd_tier,
+        otm.fintech_and_connectivity_team,
+        otm.fintech_and_connectivity_oshd_tier,
 
         otm.payin_oshd_tier,
         otm.payin_oshd_tier_3,
-        otm.payout_oshd_tier,
 
+        otm.payouts_contractors_oshd_tier,
+        otm.payouts_eor_gp_payouts_oshd_tier,
         -- TODO: Add these in a later PR
-        --otm.payouts_contractors_oshd_tier,
-        --otm.payouts_eor_gp_payouts_oshd_tier,
         --otm.payouts_contractors_oshd_tier_3,
         --otm.payouts_eor_gp_payouts_oshd_tier_3,
         otm.payout_oshd_tier_3,

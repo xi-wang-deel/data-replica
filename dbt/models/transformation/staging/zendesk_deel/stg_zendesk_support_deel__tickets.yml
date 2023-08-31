@@ -235,6 +235,10 @@ models:
         description: |
           {{ doc("zendesk_support_deel_tickets__custom_domain") }}
 
+      - name: custom_product_team
+        description: |
+          {{ doc("zendesk_support_deel_tickets__custom_product_team") }}
+
       - name: custom_internal_help_reason
         description: |
           {{ doc("zendesk_support_deel_tickets__custom_internal_help_reason") }}

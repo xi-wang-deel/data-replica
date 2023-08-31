@@ -41,12 +41,16 @@ select
     prospects.lead_source,
     prospects.lead_source_type,
     prospects.lead_source_details,
+    prospects.lead_source_assets,
+    prospects.prospect_status,
     prospects.prospect_country_name,
     prospects.prospect_company,
     prospects.prospect_company_website,
     prospects.prospect_company_industry,
     prospects.prospect_company_size,
     prospects.touchpoint_source,
+    opportunities.opportunity_name,
+    opportunities.opportunity_type,
 
     -- Other touchpoint info
     prospects.days_since_last_touch,

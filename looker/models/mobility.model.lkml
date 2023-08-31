@@ -408,6 +408,20 @@ explore: deel_mobility_visa_quotes {
     sql_on: ${dim_profile.last_organization_id} = ${dim_organization.id} ;;
   }
 
+  join: fact_invoices {
+    from: fact_invoices
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${deel_mobility_visa_quotes.invoice_id} = ${fact_invoices.invoice_id} ;;
+  }
+
+  join: team {
+    from: dim_team
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${fact_invoices.team_id} = ${team.team_id} ;;
+  }
+
 }
 
 explore: deel_mobility_wait_list_requests {

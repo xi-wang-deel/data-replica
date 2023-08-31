@@ -1,0 +1,9 @@
+version: 2
+
+sources:
+  - name: engage_engage
+    database: "RAW"
+    tables:
+      - name: roots_appconnection
+      - name: roots_appcredentials
+      - name: roots_company

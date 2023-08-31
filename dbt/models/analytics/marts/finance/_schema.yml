@@ -465,3 +465,16 @@ models:
         description: |
             {{ doc("contractor_withdrawals_fintech_margin__tms_transaction_date") }}
 
+  - name: eor_deposits
+    description: |
+        Data Owner: Aaron Hockey, Connectivity & Fintech Team
+        Slack Channel ID: C05BE04PLTF
+
+        Description: This model is an un-aggregated table of deposits around EOR - line by line at the invoice id granularity 
+
+    columns:
+      - name: contract_id
+        description: |
+            {{ doc("contractor_withdrawals_fintech_margin__contractor_profile_id") }}
+        tests:
+          - not_null

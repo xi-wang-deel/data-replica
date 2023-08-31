@@ -62,6 +62,7 @@ final as (
     select
         via.id,
         pa.profile_id as applicant_profile_id,
+        via.applicant_id,
         c.organization_id,
         ag.profile_id as agent_profile_id,
         ee.profile_id as employee_experience_profile_id,

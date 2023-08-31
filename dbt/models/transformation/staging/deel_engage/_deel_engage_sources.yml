@@ -1,0 +1,8 @@
+version: 2
+
+sources:
+  - name: deel_engage
+    database: RAW
+    tables:
+      - name: plugins
+      - name: plugin_installations

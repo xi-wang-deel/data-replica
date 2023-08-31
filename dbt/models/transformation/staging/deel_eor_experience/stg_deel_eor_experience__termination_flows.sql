@@ -57,6 +57,7 @@ with final as (
         documents_data['isEmployeeInformed']::boolean as documents_step__is_employee_informed,
         machine_instance['event']['type']::string = 'MIGRATION_TRANSITION' as is_migrated,
         offboarding_payments_data['severanceConfirmation']::boolean as offboarding_payments_step__is_severance_confirmed,
+        ifnull(request_data['hasClientProvidedConsentToGetHired']::boolean,false) as has_client_provided_consent_to_get_hired, 
 
       --dates
         desired_end_date,

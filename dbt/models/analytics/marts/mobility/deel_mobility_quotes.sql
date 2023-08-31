@@ -31,7 +31,6 @@ wav_via_events as (
         {{ ref('stg_deel_mobility__work_authorization_verifications') }} as wav
         left join events as e
             on e.process_id = wav.id
-    where e.status is not null
 
     union
 
@@ -45,7 +44,6 @@ wav_via_events as (
         {{ ref('stg_deel_mobility__visa_immigration_assessments') }} as via
         left join events as e
             on e.process_id = via.id
-    where e.status is not null
 ),
 
 status_on_quote_creation as (
@@ -64,15 +62,15 @@ status_on_quote_creation as (
         left join wav_via_events as wve
             on wve.applicant_id = a.id
             and wve.process_type = q.process_type
-            and wve.status_changed_at <= q.created_at
-    where wve.status_changed_at is not null
-    qualify row_number() over (partition by q.quote_id order by wve.status_changed_at desc) = 1
+            and (wve.status_changed_at <= q.created_at or wve.status_changed_at is null)
+    qualify row_number() over (partition by q.quote_id order by wve.status_changed_at desc nulls last) = 1
 ),
 
 final as (
     select
         q.quote_id,
         c.contract_oid,
+        stg_c.contract_id,
         q.invoice_id,
         sqc.id as related_ticket_id,
         sqc.process_type as related_ticket_type,
@@ -94,6 +92,8 @@ final as (
         {{ ref('stg_deel_mobility__quote') }} as q
         left join {{ ref('stg_deel_mobility__contracts') }} as c
             on c.id = q.contract_id
+        left join {{ ref('stg_deel_public__contract') }} as stg_c
+            on stg_c.contract_oid = c.contract_oid
         left join status_on_quote_creation as sqc
             on sqc.quote_id = q.quote_id
         left join {{ ref('fact_invoices') }} as fi

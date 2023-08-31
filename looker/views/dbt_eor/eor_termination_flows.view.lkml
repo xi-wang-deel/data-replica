@@ -234,6 +234,11 @@ view: eor_termination_flows {
     sql: ${TABLE}."FINAL_INVOICE_TYPE" ;;
   }
 
+  dimension: has_client_provided_consent_to_get_hired {
+    type: yesno
+    sql: ${TABLE}."HAS_CLIENT_PROVIDED_CONSENT_TO_GET_HIRED" ;;
+  }
+
   dimension: is_migrated {
     group_label: "Flags (Y/N)"
     type: yesno

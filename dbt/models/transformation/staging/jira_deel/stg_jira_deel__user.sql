@@ -10,14 +10,16 @@
 
 with final as (
     select
-        id,
-        locale,
-        time_zone,
-        email,
-        name as user_name,
-        username,
-        _fivetran_synced
-    from {{ source('jira', 'user') }}
+        u.id,
+        u.locale,
+        u.time_zone,
+        coalesce(u.email, g.email) as email,
+        u.name as user_name,
+        u.username,
+        u._fivetran_synced
+    from {{ source('jira', 'user') }} as u
+    left join {{ source('google_sheets', 'jira_users') }} as g --to retrieve missing emails bcs of JIRA default PII settings
+        on u.id = g.user_id
 )
 
 select *

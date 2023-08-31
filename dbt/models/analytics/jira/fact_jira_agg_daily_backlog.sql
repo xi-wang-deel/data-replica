@@ -131,30 +131,31 @@ final as (
     select
 
         -- Primary key
-        {{ dbt_utils.surrogate_key(['d_date', 'issue_id']) }} as key,
+        {{ dbt_utils.surrogate_key(['j.d_date', 'j.issue_id']) }} as key,
 
         -- IDs
-        issue_id,
-        assignee_id,
+        j.issue_id,
+        j.assignee_id,
 
         -- Strings
-        status,
-        status_category,
-        team_assigned,
-        ops_sd_subcategory,
-        assignee,
+        j.status,
+        j.status_category,
+        j.team_assigned,
+        j.ops_sd_subcategory,
+        j.assignee,
+        u.email as assignee_email,
 
         -- Numerics
-        d_day_number,
-        days_since_created,
+        j.d_day_number,
+        j.days_since_created,
 
 
         -- Booleans
-        is_tpt_sla_breached,
+        j.is_tpt_sla_breached,
 
 
         -- Dates
-        d_date
+        j.d_date
 
 
         -- Timestamps
@@ -164,9 +165,11 @@ final as (
 
 
     from
-        jira_issues
-    where status_category not in ('Done')
-    order by d_date asc, issue_id asc
+        jira_issues as j
+    left join {{ ref('stg_jira_deel__user') }} as u
+        on j.assignee_id = u.id
+    where j.status_category not in ('Done')
+    order by j.d_date asc, j.issue_id asc
 )
 
 select

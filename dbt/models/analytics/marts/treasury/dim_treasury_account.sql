@@ -22,7 +22,8 @@ select
     tfa.routing_number,
     tfa.name,
     tfa.opening_date,
+    tfa.closing_date,
     tfa.account_status
-from {{ active_snapshot('treasury_financial_accounts_snapshot') }} tfa
-    left join {{ active_snapshot('treasury_currencies_snapshot') }} tc
+from {{ ref('stg_deel_treasury__accounts') }} tfa
+    left join {{ ref('stg_deel_treasury__currencies') }} tc
         on tc.currency_id = tfa.currency_id

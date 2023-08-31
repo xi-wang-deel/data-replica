@@ -42,6 +42,25 @@ with clients_stats as (
     group by 1
 ),
 
+number_of_products as ( -- pull in number of active distinct products from client_stats cte
+    select
+        vitally_accounts_id,
+        (case when count_eor_contracts_active > 0 then 1 else 0 end) + (case when count_milestone_contracts_active > 0 then 1 else 0 end) + (case when count_fixed_contracts_active > 0 then 1 else 0 end) + (case when count_payg_contracts_active > 0 then 1 else 0 end) + (case when count_shielded_contracts_active > 0 then 1 else 0 end) as count_of_distinct_products_active
+    from clients_stats
+),
+
+client_ratings as ( -- pull in the organisation's csat ratings
+    select
+        vu.vitally_accounts_id,
+        avg(case when cs.rating = 'good' then 1 else 0 end) as positive_csat_ratings,
+        sum(case when cs.rating = 'good' and cs.category in ('client', 'profile_client') then 1 else 0 end) / nullif(sum(case when cs.category in ('client', 'profile_client') then 1 else 0 end),0) as client_positive_csat_ratings
+    from
+        {{ ref('fact_csat_ratings') }} as cs
+        left join {{ ref('vitally_users') }} as vu
+            on cs.profile_id = vu.profile_id
+    group by 1
+),
+
 invoice_report_organization as (
     select *
     from {{ ref('invoice_report_organization') }}
@@ -300,6 +319,7 @@ select
        po.domain,
        po.billing_country_code,
        po.has_early_invoice_processing,
+       po.is_auto_billing_enabled,
        il.integrations,
        ia.first_integration_date,
        oid.discount_ic_end_date,
@@ -315,6 +335,10 @@ select
        po.financial_poc_email,
        po.netx_days_until_payment_due,
        oo.onboarding_check_list_completed_at,
+       -- CSAT
+       csat.positive_csat_ratings,
+       csat.client_positive_csat_ratings,
+
        -- CHURN
        po.last_saas_revenue_date,
        case
@@ -352,6 +376,7 @@ select
        -- CONTRACT STATS
        nws.count_payg_contracts_no_work,
        iat.count_ic_addressable_terminations,
+       nop.count_of_distinct_products_active,
        cs.count_total_contracts_active,
        lsmac.count_total_six_month_created_contracts_active,
        cs.count_eor_contracts_active,
@@ -430,6 +455,8 @@ from
     {{ ref('dim_organization') }} as po
     left join clients_stats as cs
         on cs.vitally_accounts_id = po.organization_id
+    left join number_of_products as nop
+        on nop.vitally_accounts_id = po.organization_id
     left join current_revenue_stats as cmrs
         on cmrs.organization_id = po.organization_id
     left join previous_month_revenue_comparison as pmrc
@@ -476,5 +503,7 @@ from
         on oid.organization_id = po.organization_id
     left join ticket_sentiment_indicator as tsi
         on tsi.organization_id = po.organization_id
+    left join client_ratings as csat
+        on csat.vitally_accounts_id = po.organization_id
 
 {% endsnapshot %}

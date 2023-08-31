@@ -59,6 +59,10 @@ One of:
 - Madison Logic
 {% enddocs %}
 
+{% docs stg_salesforce_deel_contacts__lead_source_assets %}
+Third level details of lead source
+{% enddocs %}
+
 {% docs stg_salesforce_deel_contacts__inbound_product_interest %}
 Product that the contact has shown interest in
 {% enddocs %}

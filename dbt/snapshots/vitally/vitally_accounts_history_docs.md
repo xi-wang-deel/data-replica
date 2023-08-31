@@ -46,6 +46,10 @@ Billing country code (from salesforce accounts object).
 True/False flag representing if an organization has early invoice processing is enabled.
 {% enddocs %}
 
+{% docs vitally_accounts_history__is_auto_billing_enabled %}
+True/False flag representing if an organization has an auto billing configuration present.
+{% enddocs %}
+
 {% docs vitally_accounts_history__integrations %}
 A list aggregation for distinct combinations of integrations and their related status.
 {% enddocs %}
@@ -115,6 +119,20 @@ This field flags clients who have payment terms enabled on platform & type of te
 
 {% docs vitally_accounts_history__onboarding_check_list_completed_at %}
 Date the organization has completed all onboarding steps on the platform.
+{% enddocs %}
+
+{% docs vitally_accounts_history__positive_csat_ratings %}
+The percentage of positive csat ratings for an organisation. 
+A user in a organisation gives a customer satisfaction rating for a Deel product. 
+Every 'good' rating is counted towards the organisation overall csat rating. 
+i.e. Total 'good' ratings/total ratings tied to an organisation.
+{% enddocs %}
+
+{% docs vitally_accounts_history__client_positive_csat_ratings %}
+The percentage of positive csat ratings for an organisation specifically by the client. 
+The client in the organisation (i.e. category = client) gives a customer satisfaction rating for a Deel product. 
+Every 'good' rating is counted towards the organisation overall csat rating. 
+i.e. Total 'good' ratings where category = client/total ratings tied to an organisation where category = client
 {% enddocs %}
 
 {% docs vitally_accounts_history__last_saas_revenue_date %}
@@ -225,6 +243,11 @@ Number of payg contracts with no work submitted during current month.
 
 {% docs vitally_accounts_history__count_ic_addressable_terminations %}
 Number of IC terminations created in the last completed day. Only counting for addressable terminations (11, 12), and milestone, payg, and fixed contracts.
+{% enddocs %}
+
+{% docs vitally_accounts_history__count_of_distinct_products_active %}
+Total number of active product types for an organisation
+i.e. how many different contract types are they using between EOR, Milestone, Fixed, PAYG, Shield
 {% enddocs %}
 
 {% docs vitally_accounts_history__count_total_contracts_active %}
@@ -473,5 +496,3 @@ Annual recurring revenue where the revenue stream has is_saas as false.
 
 {% docs vitally_accounts_history__updated_at %}
 {% enddocs %}
-
-

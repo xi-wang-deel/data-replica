@@ -92,6 +92,7 @@ base_termination_flows as (
         tf.documents_step__is_employee_informed,
         tf.is_migrated,
         tf.offboarding_payments_step__is_severance_confirmed,
+        tf.has_client_provided_consent_to_get_hired,
 
       --dates
         tf.desired_end_date,
@@ -339,6 +340,7 @@ select
         btf.documents_step__is_employee_informed,
         btf.is_migrated,
         btf.offboarding_payments_step__is_severance_confirmed,
+        btf.has_client_provided_consent_to_get_hired,
 
       --dates
         btf.desired_end_date,

@@ -12,13 +12,15 @@ with final as (
         id,
         applicant_id,
         type_id,
-
+        contract_id,
         --strings
-
+        status,
         --numerics
 
         --dates
         expiration_date,
+        --booleans
+        sponsored_by_deel as is_sponsored_by_deel,
 
         --timestamps
         created_at,

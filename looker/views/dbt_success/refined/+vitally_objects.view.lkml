@@ -18,6 +18,13 @@ view: +vitally_objects {
     sql: ${days_in_onboarding} <= 10 ;;
   }
 
+  dimension: is_onboarding_under_14d {
+    group_label: "Onboarding Dimensions"
+    description: "Returns TRUE when days in onboarding is less than or equal to 14."
+    type: yesno
+    sql: ${days_in_onboarding} <= 14 ;;
+  }
+
   dimension: is_onboarding_complete {
     group_label: "Onboarding Dimensions"
     description: "Returns TRUE when onboarding status is in ('Onboarding Complete', 'Onboarding Complete - Never Paid')"
@@ -121,6 +128,22 @@ view: +vitally_objects {
     sql: 1=1 ;;
   }
 
+  measure: count_unique_orgs_onboarding_complete_under_14d {
+    group_label: "Onboarding Measures"
+    description: "Count of unique organization with onboarding complete and onboarding completed in 14 days or less. Only accounting for currently assigned organizations."
+    type: count_distinct
+    value_format: "0.00"
+    filters: [is_current_assignment: "Yes", is_onboarding_under_14d: "Yes", is_onboarding_complete: "Yes"]
+    sql: ${organization_id} ;;
+    drill_fields: [organization_id, organization.company_name, assignee_name, assignee_email, obm_assigned_date, onboarding_complete_date, count_unique_orgs_onboarding_complete_under_14d]
+    link: {label: "Orgs Onboarded Under 14D by CSM"      url: "{{ count_unique_orgs_onboarding_complete_under_14d_by_csm._link }}&sorts=vitally_objects.count_unique_orgs_onboarding_complete_under_14d+desc"}
+  }
+  measure: count_unique_orgs_onboarding_complete_under_14d_by_csm {
+    drill_fields: [assignee_name, assignee_email, count_unique_orgs_onboarding_complete_under_14d]
+    hidden:yes
+    sql: 1=1 ;;
+  }
+
   measure: pct_orgs_onboarding_complete_under_10d {
     group_label: "Onboarding Measures"
     description: "Percent of organization onboarded in 10 days or less, out of onboarding organizations."
@@ -129,7 +152,7 @@ view: +vitally_objects {
     sql:  (${count_unique_orgs_onboarding_complete_under_10d}) / nullif(${count_unique_orgs_onboarding_complete}, 0) ;;
     link: {label: "Pct Onboarded Under 10D by CSM"      url: "{{ drill_pct_orgs_onboarding_complete_under_10d_by_csm._link }}&sorts=vitally_objects.pct_orgs_onboarding_complete_under_10d+desc"}
     link: {label: "Organization Details"      url: "{{ drill_pct_orgs_onboarding_complete_under_10d_by_organization._link }}&sorts=vitally_objects.assignee_name+asc"}
-    }
+  }
   measure: drill_pct_orgs_onboarding_complete_under_10d_by_organization {
     drill_fields: [organization_id, organization.company_name, assignee_name, assignee_email, obm_assigned_date, onboarding_complete_date, pct_orgs_onboarding_complete_under_10d]
     hidden:yes
@@ -139,6 +162,30 @@ view: +vitally_objects {
   }
   measure: drill_pct_orgs_onboarding_complete_under_10d_by_csm {
     drill_fields: [assignee_name, assignee_email, count_unique_orgs_onboarding_complete, count_unique_orgs_onboarding_complete_under_10d, pct_orgs_onboarding_complete_under_10d]
+    hidden:yes
+    type: sum
+    filters: [is_current_assignment: "Yes", is_onboarding_complete: "Yes"]
+    sql: 1 ;;
+  }
+
+  measure: pct_orgs_onboarding_complete_under_14d {
+    group_label: "Onboarding Measures"
+    description: "Percent of organization onboarded in 14 days or less, out of onboarding organizations."
+    type: number
+    value_format_name: percent_0
+    sql:  (${count_unique_orgs_onboarding_complete_under_14d}) / nullif(${count_unique_orgs_onboarding_complete}, 0) ;;
+    link: {label: "Pct Onboarded Under 14D by CSM"      url: "{{ drill_pct_orgs_onboarding_complete_under_14d_by_csm._link }}&sorts=vitally_objects.pct_orgs_onboarding_complete_under_14d+desc"}
+    link: {label: "Organization Details"      url: "{{ drill_pct_orgs_onboarding_complete_under_14d_by_organization._link }}&sorts=vitally_objects.assignee_name+asc"}
+  }
+  measure: drill_pct_orgs_onboarding_complete_under_14d_by_organization {
+    drill_fields: [organization_id, organization.company_name, assignee_name, assignee_email, obm_assigned_date, onboarding_complete_date, days_in_onboarding, is_onboarding_under_14d]
+    hidden:yes
+    type: sum
+    filters: [is_current_assignment: "Yes", is_onboarding_complete: "Yes"]
+    sql: 1 ;;
+  }
+  measure: drill_pct_orgs_onboarding_complete_under_14d_by_csm {
+    drill_fields: [assignee_name, assignee_email, count_unique_orgs_onboarding_complete, count_unique_orgs_onboarding_complete_under_14d, pct_orgs_onboarding_complete_under_14d]
     hidden:yes
     type: sum
     filters: [is_current_assignment: "Yes", is_onboarding_complete: "Yes"]
@@ -348,7 +395,7 @@ view: +vitally_objects {
     description: "Returns TRUE when a vitally object is completed after its due date, OR if it is incomplete and past its due date."
     type: yesno
     sql: (${vitally_objects.is_completed} = 'No'and ${vitally_objects.due_date} < current_date())
-          or (${vitally_objects.due_date} < ${vitally_objects.completed_date} and ${vitally_objects.is_completed} = 'Yes') ;;
+      or (${vitally_objects.due_date} < ${vitally_objects.completed_date} and ${vitally_objects.is_completed} = 'Yes') ;;
   }
 
   measure: count_tasks {

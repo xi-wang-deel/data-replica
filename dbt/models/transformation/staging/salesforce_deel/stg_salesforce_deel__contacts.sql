@@ -24,6 +24,7 @@ with final as (
         contact_status_c as status,
         lead_source,
         lead_source_detail_c as lead_source_details,
+        lead_source_asset_c as lead_source_assets,
         inbound_product_interest_c as inbound_product_interest,
         partner_lead_source_c as partner_lead_source,
         contact_status_details_c as status_details,

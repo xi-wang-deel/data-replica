@@ -125,6 +125,7 @@ with final as (
         company is not null as has_company,
         ifnull(dashboard['isPeopleListEnabled']::boolean, false) as is_hris_beta_flag,
         _fivetran_deleted,
+        ifnull(has_accepted_get_hired_program, false) as has_accepted_get_hired_program,
 
         -- Dates
         current_onboarding_step_date,

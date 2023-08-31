@@ -61,9 +61,9 @@ final as (
 
         -- Booleans
         p.is_project_completed,
-        p.is_project_planned,
-        p.is_project_go_live,
-        p.is_project_go_live_by_pgl,
+        p.is_project_planned_go_live_set,
+        p.is_project_actual_go_live_set,
+        p.is_project_actual_go_live_by_planned_go_live,
         p.is_project_abandoned,
         p.is_project_active,
 

@@ -244,6 +244,11 @@ view: dim_profile {
     sql: ${TABLE}."COMPANY_TYPE" ;;
   }
 
+  dimension: has_accepted_get_hired_program {
+    type: yesno
+    sql: ${TABLE}."HAS_ACCEPTED_GET_HIRED_PROGRAM" ;;
+  }
+
   dimension: name {
     type: string
     sql: ${TABLE}."NAME" ;;
@@ -483,6 +488,12 @@ view: dim_profile {
     sql: ${TABLE}."EMPLOYEE_HAS_CONTRACTOR_PROFILE" ;;
   }
 
+  dimension: is_eligible_for_advance {
+    type: yesno
+    description: "If contractor is eligible for deel advance"
+    sql: ${TABLE}."IS_ELIGIBLE_FOR_ADVANCE" ;;
+  }
+
   dimension: days_from_dispute_to_edd1_approval {
     type: number
     sql: ${TABLE}."DAYS_FROM_DISPUTE_TO_EDD1_APPROVAL" ;;
@@ -583,6 +594,14 @@ view: dim_profile {
     sql: ${profile_id} ;;
     drill_fields: [detail*]
     filters: [profile_type: "eor_employee"]
+  }
+
+  measure: count_eligible_contractors_for_advance {
+    type: count_distinct
+    sql: ${profile_id} ;;
+    drill_fields: [detail*]
+    filters: [is_eligible_for_advance: "yes"]
+    description: "The number of contractors eligible for deel advance"
   }
 
   measure: contractor_profiles {

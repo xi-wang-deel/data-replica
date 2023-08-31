@@ -168,19 +168,35 @@ view: fact_treasury_account_balance_diffs {
 
   measure: count_not_reconceiled {
     type: sum
+    description: "Sum of not reconciled transactions"
     sql:${total_is_not_reconciled} ;;
   }
 
   measure: sum_opening_balance_local_currency {
     type: sum
     value_format_name: decimal_0
+    description: "Sum of opening balance in local currency"
     sql: ${opening_balance_local_currency} ;;
   }
 
   measure: sum_closing_balance_local_currency {
     type: sum
     value_format_name: decimal_0
+    description: "Sum of closing balance in local currency"
     sql: ${closing_balance_local_currency} ;;
   }
 
+  measure: count_not_null_opening_balance_local_currency {
+    type: sum
+    description: "Count of not null opening balances"
+    value_format_name: decimal_0
+    sql: iff(${opening_balance_local_currency} is not null, 1, 0) ;;
+  }
+
+  measure: count_not_null_closing_balance_local_currency {
+    type: sum
+    description: "Count of not null closing balances"
+    value_format_name: decimal_0
+    sql: iff(${closing_balance_local_currency} is not null, 1, 0) ;;
+  }
 }

@@ -1,8 +1,10 @@
+-- fact_invoices.sql
+
 {{ config(
-    materialized = "table",
+    materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = "postgres_rds",
-    tags = ["hourly", "transform"]
+    schema = 'postgres_rds',
+    tags = ['hourly', 'invoices']
 ) }}
 
 {% set hourly_report_cols = [
@@ -224,10 +226,6 @@ select
     i.last_due_date,
 
     i.first_processing_at_status,
-    i.first_client_compliance_review_approved_at,
-    i.flag_currency_changed,
-    i.flag_salary_changed_over_50_pct,
-    i.is_invoice_amount_adjusted_after_issued,
     i.netx_description,
     i.netx_type,
     i.netx_days_until_payment_due,

@@ -24,6 +24,7 @@ with final as (
         -- Numerics
 
         -- Booleans
+        is_created_by_admin,
 
         -- Dates
         "START" as cycle_start_date,

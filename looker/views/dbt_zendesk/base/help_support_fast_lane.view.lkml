@@ -266,6 +266,12 @@ view: help_support_fast_lane {
     description: "Is the request Approved?"
   }
 
+  dimension: is_declined_by_reviews_team {
+    type: yesno
+    sql: ${reviews_team_approval_status} = 'Declined'  ;;
+    description: "Is the request Declined by Review Team?"
+  }
+
 # dimension_group: time_between_escalation_and_resolution {
 #   type: duration
 #   intervals: [second, minute, hour, minute , day, week, month, quarter,year]
@@ -337,6 +343,34 @@ view: help_support_fast_lane {
       value_format: "0.00\%"
       sql: 1.00 * ${count_approved} /nullif(${count},0) * 100 ;;
       drill_fields: [request_detail*]
+    }
+
+    measure: count_declined_by_reviews_team{
+    type: count_distinct
+    filters: {
+      field: is_declined_by_reviews_team
+      value: "Yes"
+    }
+    sql: ${id};;
+    drill_fields: [request_detail*]
+  }
+
+  measure: count_approved_by_reviews_team{
+    type: count_distinct
+    filters: {
+      field: is_declined_by_reviews_team
+      value: "No"
+    }
+    sql: ${id};;
+    drill_fields: [request_detail*]
+  }
+
+  measure: pct_declined_by_reviews_team {
+    label: "% Declined by Reviews Team"
+    type: number
+    value_format: "0.00\%"
+    sql: 1.00 * ${count_declined_by_reviews_team} /nullif(${count},0) * 100 ;;
+    drill_fields: [request_detail*]
     }
 
   measure: avg_minutes_to_resolution {

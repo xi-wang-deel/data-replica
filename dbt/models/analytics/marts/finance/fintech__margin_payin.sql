@@ -33,7 +33,7 @@ aggregated_payin_revenue as (
         sum(iff(revenue_category = 'Fintech invoice', revenue_local_currency, 0)) as fintech_revenue,
         sum(iff(revenue_category = 'Fintech invoice', revenue_usd, 0)) as fintech_revenue_usd
     from payin_revenues
-    where revenue_category = 'Fintech invoice' or revenue_stream_id = 29
+    where revenue_category = 'Fintech invoice' or revenue_stream_id in (5,29)
     group by 1
 ),
 
@@ -119,6 +119,7 @@ final as (
         and i.is_parent_invoice = true
         and i.type not in ('REFUND_STATEMENT', 'CREDIT_NOTE')
         and i.status = 'paid'
+        and i.payment_method not in ('internal', 'client_balance')
 )
 
 select *

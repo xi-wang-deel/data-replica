@@ -29,6 +29,7 @@ with final as (
         lead_status_details_c as status_details,
         lead_source,
         lead_source_detail_c as lead_source_details,
+        lead_source_asset_c as lead_source_assets,
         partner_lead_source_c as partner_lead_source,
         inbound_product_interest_c as inbound_product_interest,
         no_of_contractors_c as lead_company_size,

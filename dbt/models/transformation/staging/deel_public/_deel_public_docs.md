@@ -3069,3 +3069,132 @@ Value of the field
 {% docs deel_public_hris_change_request_fields__status %}
 Status of change request field
 {% enddocs %}
+
+# stg_deel_public__advance_eligibility_intervals
+
+{% docs deel_public__advance_eligibility_intervals__eligibility_check_id %}
+Id of eligibility check.
+{% enddocs %}
+
+{% docs deel_public__advance_eligibility_intervals__contractor_id %}
+Link to profile table where profile_type = 'contractor'.
+{% enddocs %}
+
+{% docs deel_public__advance_eligibility_intervals__contract_id %}
+Link to contracts table.
+{% enddocs %}
+
+{% docs deel_public__advance_eligibility_intervals__client_name %}
+Name of client.
+{% enddocs %}
+
+{% docs deel_public__advance_eligibility_intervals__contract_type %}
+Type of contract.
+{% enddocs %}
+
+{% docs deel_public__advance_eligibility_intervals__current_payment_cycle_length %}
+Contract payment cycle at the moment of eligibility check.
+{% enddocs %}
+
+{% docs deel_public__advance_eligibility_intervals__max_payment_cycle_length_threshold %}
+Payment cycle threshold defined by eligibility rules.
+{% enddocs %}
+
+{% docs deel_public__advance_eligibility_intervals__payments_count %}
+The number of payments contractor received.
+{% enddocs %}
+
+{% docs deel_public__advance_eligibility_intervals__min_payments_threshold %}
+The number of payments threshold defined by eligibility rules.
+{% enddocs %}
+
+{% docs deel_public__advance_eligibility_intervals__has_eligible_cycle_length %}
+True if payment cycle ≤ 1 month.
+{% enddocs %}
+
+{% docs deel_public__advance_eligibility_intervals__has_payment_continuity %}
+True if contractor is in continuous engagement with their organization for at least 2 months. The 2 months period starts from the first payment start date, not contract creation. 
+{% enddocs %}
+
+{% docs deel_public__advance_eligibility_intervals__is_eligible_contract_type %}
+True if contractor is on a fixed or PAYG contract (if PAYG, must be time-based).
+{% enddocs %}
+
+{% docs deel_public__advance_eligibility_intervals__is_not_pending_termination %}
+True if contract was not terminated or pending termination. If pending termination, the termination date should be at least 1 cycle out.
+{% enddocs %}
+
+{% docs deel_public__advance_eligibility_intervals__is_eligible_organization %}
+True if organization is not on the blacklist for Deel Advance.
+{% enddocs %}
+
+{% docs deel_public__advance_eligibility_intervals__is_contract_eligible_for_advance %}
+Sums up (logical AND) all contract related criteria — the ones that are grouped under contract property. If all criteria are true, then it is true. If at least one is false, then it is false.
+{% enddocs %}
+
+{% docs deel_public__advance_eligibility_intervals__is_kyc_verified %}
+True if contractor is KYC verified.
+{% enddocs %}
+
+{% docs deel_public__advance_eligibility_intervals__contract_end_at %}
+Timestamp when contract ends.
+{% enddocs %}
+
+{% docs deel_public__advance_eligibility_intervals__created_at %}
+Timestamp when eligibility check was initiated.
+{% enddocs %}
+
+{% docs deel_public__advance_eligibility_intervals__validity_start_at %}
+Timestamp when contractor became eligible for advance.
+{% enddocs %}
+
+{% docs deel_public__advance_eligibility_intervals__validity_end_at %}
+Timestamp when eligibility for advance ended. Open rows (validity_end = NULL) would describe currently eligible contractors, closed rows intervals of eligibility that happened in the past.
+{% enddocs %}
+
+{% docs deel_public__advance_eligibility_intervals__last_checked_at %}
+Check can be initiated several times for contractor. Timestamp when last check was initiated.
+{% enddocs %}
+
+
+# stg_deel_public__travel_insurances
+
+{% docs deel_public_travel_insurances__travel_insurance_id %}
+PK of the table
+{% enddocs %}
+
+{% docs deel_public_travel_insurances__public_id %}
+System public unique identifier
+{% enddocs %}
+
+{% docs deel_public_travel_insurances__hris_profile_id %}
+Reference to hris_profiles table
+{% enddocs %}
+
+{% docs deel_public_travel_insurances__contract_id %}
+Reference to the contract for which the insurance was added.
+{% enddocs %}
+
+{% docs deel_public_travel_insurances__pricing_plan %}
+Insurance pricing plan
+{% enddocs %}
+
+{% docs deel_public_travel_insurances__status %}
+Insurance status
+{% enddocs %}
+
+{% docs deel_public_travel_insurances__next_invoicing_date %}
+Date when the next invoicing should happen
+{% enddocs %}
+
+{% docs deel_public_travel_insurances__activated_at %}
+Date when the insurance was activated
+{% enddocs %}
+
+{% docs deel_public_travel_insurances__created_at %}
+Date when the insurance record was created
+{% enddocs %}
+
+{% docs deel_public_travel_insurances__cancelled_at %}
+Date of cancellation of the insurance
+{% enddocs %}

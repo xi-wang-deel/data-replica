@@ -71,6 +71,10 @@ models:
           description: | 
             {{ doc("stg_salesforce_deel_leads__lead_source_detail") }}
 
+        - name: lead_source_assets
+          description: | 
+            {{ doc("stg_salesforce_deel_leads__lead_source_assets") }}
+
         - name: partner_lead_source
           description: | 
             {{ doc("stg_salesforce_deel_leads__partner_lead_source") }}

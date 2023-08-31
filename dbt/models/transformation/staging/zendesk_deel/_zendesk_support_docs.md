@@ -1372,6 +1372,10 @@ Shows the user id of the agent who escalated the ticket
 Shows the domain associated to the root cause
 {% enddocs %}
 
+{% docs zendesk_support_deel_tickets__custom_product_team %} 
+Shows the Product team associated to the root cause & domain
+{% enddocs %}
+
 {% docs zendesk_support_deel_tickets__custom_internal_help_reason %} 
 Shows the reason for asking internal help
 {% enddocs %}

@@ -62,6 +62,7 @@ final as (
     select
         wav.id,
         pa.profile_id as applicant_profile_id,
+        wav.applicant_id,
         c.organization_id,
         cs.contract_oid,
         ag.profile_id as agent_profile_id,

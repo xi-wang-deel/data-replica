@@ -28,7 +28,7 @@ select
     end as fx_rate,
     f.forecast_date,
     f.created_at
-from {{ active_snapshot('treasury_forecasts_snapshot') }} as f
+from {{ ref('stg_deel_treasury__forecasts') }} as f
 left join {{ ref('dim_treasury_account') }} as ta
     on ta.financial_account_id = f.financial_account_id
 left join conversion as c

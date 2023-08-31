@@ -2,6 +2,7 @@ connection: "snowflake_analytics"
 
 # Standard includes
 include: "../views/dbt/*.view.lkml"
+include: "../views/dbt_admin/*.view.lkml"
 include: "../views/dbt_postgres_rds/*.view.lkml"
 include: "../views/dbt_zendesk/*/*.view.lkml"
 include: "../views/dbt_jira/*/*.view.lkml"
@@ -636,6 +637,22 @@ explore: fact_emails {
     sql_on: ${dim_profile.profile_id} = ${fact_emails.last_profile_id} ;;
   }
 
+  join: team_roles {
+    from: dim_team_profiles
+    type: left_outer
+    relationship: many_to_many
+    sql_on: ${team_roles.profile_id} = ${fact_emails.last_profile_id} ;;
+  }
+
+  join: organization_roles {
+    from: dim_organization_profiles
+    type: left_outer
+    relationship: many_to_many
+    sql_on: ${organization_roles.organization_id} = ${fact_emails.last_organization_id};;
+  }
+
+
+
 }
 
 explore: growth_tools_events {
@@ -838,6 +855,15 @@ explore: deel_pto_zendesk_assignments {
     sql_on: ${deel_pto_zendesk_assignments.employee_deel_email} = ${zendesk_users.email} ;;
   }
 
+  join: dim_deel_org_chart_relationships {
+    view_label: "Deel Pto Zendesk Assignments"
+    from: dim_deel_org_chart_relationships
+    type: left_outer
+    sql_on: ${deel_pto_zendesk_assignments.employee_deel_email} = ${dim_deel_org_chart_relationships.child_profile_work_email} ;;
+    relationship: many_to_one
+    fields: [dim_deel_org_chart_relationships.ops_view_pure_set*]
+  }
+
   join: tickets {
     type: left_outer
     relationship: many_to_one
@@ -874,6 +900,16 @@ explore: deel_pto_jira_reassignments {
     relationship: one_to_one
     sql_on: ${deel_pto_jira_reassignments.profile_id} = ${deel_employee_profile.profile_id} ;;
   }
+
+  join: dim_deel_org_chart_relationships {
+    view_label: "Deel Pto Jira Reassignments"
+    from: dim_deel_org_chart_relationships
+    type: left_outer
+    sql_on: ${deel_pto_jira_reassignments.employee_deel_email} = ${dim_deel_org_chart_relationships.child_profile_work_email} ;;
+    relationship: many_to_one
+    fields: [dim_deel_org_chart_relationships.ops_view_pure_set*]
+  }
+
   join: jira_tickets {
     from: fact_jira_issues
     type: left_outer

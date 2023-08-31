@@ -23,6 +23,16 @@ macros:
       - name: value_limit
         description: "A numeric limit to test if any record is above the value specified."
 
+  - name: warn_if_timestamp_prior_to_value
+    description: "A test that returns a warning if a timestamp value in a column is before the specified duration from the current date."
+    arguments:
+      - name: column_name
+        description: "The name of the column to test."
+      - name: value
+        description: "A numeric value for the number of periods in the interval."
+      - name: period
+        description: 'The date granularity in the interval.'
+
   - name: test_warn_if_array_is_empty
     description: "A test that returns a warning if there are no elements in an array."
     arguments:

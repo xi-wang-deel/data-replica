@@ -49,4 +49,4 @@ select
 
 
 from
-     {{ ref('stg_deel_treasury_date_balances') }}
+     {{ ref('stg_deel_treasury__date_balances') }}

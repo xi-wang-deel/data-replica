@@ -100,6 +100,27 @@ ba_benefit_provider_plans as (
     from {{ ref('stg_deel_public__ba_benefit_provider_plans') }} 
 ),
 
+contract_start_date as (
+
+    select
+        eor.eor_contract_id,
+        eor.contract_id,
+        eor.actual_start_date
+    from {{ ref('base_eor_contracts') }} as eor
+),
+
+contract_end_date as (
+
+    select
+        eor.eor_contract_id,
+        eor.contract_id,
+        coalesce(c.completion_date, t.end_date, sow.end_date) as contract_end_date --completion date in contracts = end date in termination flows / terminations flows data is not fully historical / sow end date is for fixed contracts
+    from {{ ref('base_eor_contracts') }} as eor
+    left join {{ ref('stg_deel_public__contract') }} as c on c.contract_id = eor.contract_id
+    left join {{ ref('stg_deel_public_eor__eor_sow') }} as sow on sow.eor_contract_id = eor.eor_contract_id and sow.status = 'active'
+    left join {{ ref('stg_deel_eor_experience__termination_flows') }} as t on t.eor_contract_id = eor.eor_contract_id and t.status != 'CANCELLED'
+),
+
 final as (
 
     select
@@ -147,15 +168,20 @@ final as (
         b.is_employee_tobacco_user,
         b.has_employee_disability,
         b.ended_at,
-        b.created_at as start_at,
+        b.created_at,
         b.updated_at,
         b.enrolled_at,
         b.deleted_at,
-        coalesce(b.ended_at, b.deleted_at) as end_at,
+        case when row_number() over (partition by b.contract_id, csp.benefit_type order by b.created_at asc) > 1 and b.created_at <= to_timestamp_ntz(csd.actual_start_date) then to_timestamp_ntz(csd.actual_start_date) --if admin change before actual start date
+            when row_number() over (partition by b.contract_id, csp.benefit_type order by b.created_at asc) > 1 then b.created_at --if admin change after start date
+            else to_timestamp_ntz(csd.actual_start_date) --take the actual start date from when the original benefit was created 
+        end as start_at,
+        coalesce(b.deleted_at, ced.contract_end_date) as end_at,
         b.benefit_enrollment_window_starts_at,
         b.benefit_enrollment_window_ends_at,
         b.first_billing_at,
-        iff(max(b.deleted_at) over (partition by b.contract_id, b.client_selected_provider_id order by b.created_at asc) is not null, true, false) as has_admin_benefit_change
+        iff(max(b.deleted_at) over (partition by b.contract_id, csp.benefit_type order by b.created_at asc) is not null, true, false) as has_admin_benefit_change,
+        iff(b.deleted_at < to_timestamp_ntz(csd.actual_start_date), true, false) as is_admin_benefit_change_pre_contract_start_date
 
     from ba_contract_benefits as b
     left join ba_benefit_providers as csp 
@@ -166,6 +192,10 @@ final as (
         on esp.ba_benefit_provider_id = b.employee_selected_provider_id
     left join ba_benefit_provider_plans as espp
         on espp.ba_benefit_provider_plan_id = b.employee_selected_plan_id
+    left join contract_start_date as csd
+        on csd.contract_id = b.contract_id
+    left join contract_end_date as ced
+        on ced.contract_id = b.contract_id
 )
 
 select *

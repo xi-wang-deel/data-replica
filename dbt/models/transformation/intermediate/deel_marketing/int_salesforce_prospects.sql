@@ -59,6 +59,7 @@ lead_contact as (
         coalesce(c.phone, l.phone) as prospect_phone_number,
         coalesce(c.lead_source, l.lead_source) as lead_source,
         coalesce(c.lead_source_details, l.lead_source_details) as lead_source_details,
+        coalesce(c.lead_source_assets, l.lead_source_assets) as lead_source_assets,
         coalesce(c.partner_lead_source, l.partner_lead_source) as partner_lead_source,
         coalesce(c.inbound_product_interest, l.inbound_product_interest) as inbound_product_interest,
         coalesce(c.status, l.status) as prospect_status,

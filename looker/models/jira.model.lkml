@@ -108,6 +108,15 @@ explore: fact_jira_issues {
     sql_on: ${contract_organization.csm_id} = ${customer_success_manager.user_id} ;;
   }
 
+  join: dim_deel_org_chart_relationships {
+    view_label: "Fact Jira Issues"
+    from: dim_deel_org_chart_relationships
+    type: left_outer
+    sql_on: ${fact_jira_issues.assignee_email} = ${dim_deel_org_chart_relationships.child_profile_work_email} ;;
+    relationship: many_to_one
+    fields: [dim_deel_org_chart_relationships.ops_view_pure_set*]
+  }
+
   join: zd_jira_links {
     view_label: "Ι Linked ZD Tickets"
     type: left_outer
@@ -434,6 +443,15 @@ explore: fact_jira_sprints_history {
       type: left_outer
       sql_on: ${fact_jira_issues.ops_sd_country} = ${ops_sd_country.country} ;;
       relationship: many_to_one
+    }
+
+    join: dim_deel_org_chart_relationships {
+      view_label: "Jira Aggregated Daily Backlog"
+      from: dim_deel_org_chart_relationships
+      type: left_outer
+      sql_on: ${jira_agg_daily_backlog.assignee_email} = ${dim_deel_org_chart_relationships.child_profile_work_email} ;;
+      relationship: many_to_one
+      fields: [dim_deel_org_chart_relationships.ops_view_pure_set*]
     }
 
   }

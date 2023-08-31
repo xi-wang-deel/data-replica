@@ -27,6 +27,8 @@ with final as (
         bp.profile_type,
         t.status,
         t.description as time_off_description,
+        t.start_date,
+        t.end_date,
         tt.time_off_type,
         tt.can_allow_half_day as time_off_can_allow_half_day,
         tt.can_allow_unpaid_time_off as time_off_can_allow_unpaid_time_off,
@@ -68,8 +70,8 @@ with final as (
         left join {{ ref('stg_deel_time_off__approval_rules') }} as ar
             on ar.id = ta.approval_rule_id
         left join {{ ref('int_deel_hr__hris_relationships') }} as ihr
-            on ihr.to_profile_id = requestor_profile_id
-            and ihr.from_profile_id = recipient_profile_id
+            on ihr.child_profile_id = requestor_profile_id
+            and ihr.parent_profile_id = recipient_profile_id
     qualify row_number() over (partition by hp.user_id order by bp.profile_type desc) = 1
 )
 

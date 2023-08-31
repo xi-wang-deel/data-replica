@@ -346,6 +346,8 @@ explore: heap_website_sessions {
   }
 }
 
+explore: revops_sales_targets {}
+
 explore: organization_monthly_growth_revenue {}
 
 explore: search_keywords {}

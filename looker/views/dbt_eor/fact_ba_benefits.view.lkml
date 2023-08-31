@@ -1,0 +1,254 @@
+view: fact_ba_benefits {
+  sql_table_name: "DBT_EOR"."FACT_BA_BENEFITS" ;;
+
+  dimension: ba_contract_benefit_id {
+    type: string
+    sql: ${TABLE}."BA_CONTRACT_BENEFIT_ID" ;;
+  }
+  dimension_group: benefit_enrollment_window_ends {
+    type: time
+    timeframes: [raw, time, date, week, month, quarter, year]
+    sql: CAST(${TABLE}."BENEFIT_ENROLLMENT_WINDOW_ENDS_AT" AS TIMESTAMP_NTZ) ;;
+  }
+  dimension_group: benefit_enrollment_window_starts {
+    type: time
+    timeframes: [raw, time, date, week, month, quarter, year]
+    sql: CAST(${TABLE}."BENEFIT_ENROLLMENT_WINDOW_STARTS_AT" AS TIMESTAMP_NTZ) ;;
+  }
+  dimension: benefit_type {
+    description: "The type of benefit the provider offers e.g. Healthcare/Life Insurance etc."
+    type: string
+    sql: ${TABLE}."BENEFIT_TYPE" ;;
+  }
+  dimension: client_contribution_type {
+    type: string
+    sql: ${TABLE}."CLIENT_CONTRIBUTION_TYPE" ;;
+  }
+  dimension: client_contribution_value {
+    type: number
+    sql: ${TABLE}."CLIENT_CONTRIBUTION_VALUE" ;;
+  }
+  dimension: client_max_contribution {
+    type: number
+    sql: ${TABLE}."CLIENT_MAX_CONTRIBUTION" ;;
+  }
+  dimension: client_min_contribution {
+    type: number
+    sql: ${TABLE}."CLIENT_MIN_CONTRIBUTION" ;;
+  }
+  dimension: client_period_contribution {
+    type: number
+    sql: ${TABLE}."CLIENT_PERIOD_CONTRIBUTION" ;;
+  }
+  dimension: client_selected_plan_description {
+    type: string
+    sql: ${TABLE}."CLIENT_SELECTED_PLAN_DESCRIPTION" ;;
+  }
+  dimension: client_selected_plan_id {
+    type: string
+    sql: ${TABLE}."CLIENT_SELECTED_PLAN_ID" ;;
+  }
+  dimension: client_selected_plan_name {
+    type: string
+    sql: ${TABLE}."CLIENT_SELECTED_PLAN_NAME" ;;
+  }
+  dimension: client_selected_plan_policy_number {
+    type: string
+    sql: ${TABLE}."CLIENT_SELECTED_PLAN_POLICY_NUMBER" ;;
+  }
+  dimension: client_selected_provider_billing_period_rule {
+    type: string
+    sql: ${TABLE}."CLIENT_SELECTED_PROVIDER_BILLING_PERIOD_RULE" ;;
+  }
+  dimension: client_selected_provider_eligibility_rule {
+    type: string
+    sql: ${TABLE}."CLIENT_SELECTED_PROVIDER_ELIGIBILITY_RULE" ;;
+  }
+  dimension: client_selected_provider_eligibility_value {
+    type: number
+    sql: ${TABLE}."CLIENT_SELECTED_PROVIDER_ELIGIBILITY_VALUE" ;;
+  }
+  dimension: client_selected_provider_id {
+    type: string
+    sql: ${TABLE}."CLIENT_SELECTED_PROVIDER_ID" ;;
+  }
+  dimension: client_selected_provider_name {
+    description: "Plan name the client offered with the benefit"
+    type: string
+    sql: ${TABLE}."CLIENT_SELECTED_PROVIDER_NAME" ;;
+  }
+  dimension: client_selectedplan_price_period {
+    type: string
+    sql: ${TABLE}."CLIENT_SELECTEDPLAN_PRICE_PERIOD" ;;
+  }
+  dimension: client_total_contribution {
+    type: number
+    sql: ${TABLE}."CLIENT_TOTAL_CONTRIBUTION" ;;
+  }
+  dimension: contract_id {
+    type: number
+    sql: ${TABLE}."CONTRACT_ID" ;;
+  }
+  dimension: contribution_period {
+    type: string
+    sql: ${TABLE}."CONTRIBUTION_PERIOD" ;;
+  }
+  dimension_group: created {
+    description: "When the client offered the benefit (this happens when the quote was requested) or the timestamp on the new benefit post an admin change"
+    type: time
+    timeframes: [raw, time, date, week, month, quarter, year]
+    sql: CAST(${TABLE}."CREATED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+  dimension_group: deleted_at {
+    description: "When the benefit was changed in admin"
+    type: time
+    timeframes: [raw, time, date, week, month, quarter, year]
+    sql: CAST(${TABLE}."DELETED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+  dimension: dependents_coverage_cost {
+    type: number
+    sql: ${TABLE}."DEPENDENTS_COVERAGE_COST" ;;
+  }
+  dimension: does_allow_dependents {
+    type: yesno
+    sql: ${TABLE}."DOES_ALLOW_DEPENDENTS" ;;
+  }
+  dimension: employee_age {
+    type: number
+    sql: ${TABLE}."EMPLOYEE_AGE" ;;
+  }
+  dimension: employee_contribution_type {
+    type: string
+    sql: ${TABLE}."EMPLOYEE_CONTRIBUTION_TYPE" ;;
+  }
+  dimension: employee_contribution_value {
+    type: number
+    sql: ${TABLE}."EMPLOYEE_CONTRIBUTION_VALUE" ;;
+  }
+  dimension: employee_coverage_cost {
+    type: number
+    sql: ${TABLE}."EMPLOYEE_COVERAGE_COST" ;;
+  }
+  dimension: employee_gender {
+    type: string
+    sql: ${TABLE}."EMPLOYEE_GENDER" ;;
+  }
+  dimension: employee_max_contribution {
+    type: number
+    sql: ${TABLE}."EMPLOYEE_MAX_CONTRIBUTION" ;;
+  }
+  dimension: employee_min_contribution {
+    type: number
+    sql: ${TABLE}."EMPLOYEE_MIN_CONTRIBUTION" ;;
+  }
+  dimension: employee_period_contribution {
+    type: number
+    sql: ${TABLE}."EMPLOYEE_PERIOD_CONTRIBUTION" ;;
+  }
+  dimension: employee_selected_plan_description {
+    type: string
+    sql: ${TABLE}."EMPLOYEE_SELECTED_PLAN_DESCRIPTION" ;;
+  }
+  dimension: employee_selected_plan_id {
+    type: string
+    sql: ${TABLE}."EMPLOYEE_SELECTED_PLAN_ID" ;;
+  }
+  dimension: employee_selected_plan_name {
+    type: string
+    sql: ${TABLE}."EMPLOYEE_SELECTED_PLAN_NAME" ;;
+  }
+  dimension: employee_selected_plan_policy_number {
+    type: string
+    sql: ${TABLE}."EMPLOYEE_SELECTED_PLAN_POLICY_NUMBER" ;;
+  }
+  dimension: employee_selected_provider_id {
+    type: string
+    sql: ${TABLE}."EMPLOYEE_SELECTED_PROVIDER_ID" ;;
+  }
+  dimension: employee_selected_provider_name {
+    description: "Name of the provider plan the employee selected"
+    type: string
+    sql: ${TABLE}."EMPLOYEE_SELECTED_PROVIDER_NAME" ;;
+  }
+  dimension: employee_total_contribution {
+    type: number
+    sql: ${TABLE}."EMPLOYEE_TOTAL_CONTRIBUTION" ;;
+  }
+  dimension_group: end_at {
+    group_label: "Provider Report Timestamps"
+    description: "Either deleted_at of old benefit (when benefit is changed in admin) or timestamp when a contract is terminated/fixed contract ends or null"
+    type: time
+    timeframes: [raw, time, date, week, month, quarter, year]
+    sql: CAST(${TABLE}."END_AT" AS TIMESTAMP_NTZ) ;;
+  }
+  dimension_group: ended {
+    type: time
+    timeframes: [raw, time, date, week, month, quarter, year]
+    sql: CAST(${TABLE}."ENDED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+  dimension_group: enrolled {
+    type: time
+    timeframes: [raw, time, date, week, month, quarter, year]
+    sql: CAST(${TABLE}."ENROLLED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+  dimension_group: first_billing {
+    type: time
+    timeframes: [raw, time, date, week, month, quarter, year]
+    sql: CAST(${TABLE}."FIRST_BILLING_AT" AS TIMESTAMP_NTZ) ;;
+  }
+  dimension: has_admin_benefit_change {
+    description: "Whether the contract have an admin benefit change"
+    type: yesno
+    sql: ${TABLE}."HAS_ADMIN_BENEFIT_CHANGE" ;;
+  }
+  dimension: has_employee_disability {
+    type: yesno
+    sql: ${TABLE}."HAS_EMPLOYEE_DISABILITY" ;;
+  }
+  dimension: is_admin_benefit_change_pre_contract_start_date {
+    description: "Wether this benefit has been changed in admin change and it happened before the employee actual start date"
+    type: yesno
+    sql: ${TABLE}."IS_ADMIN_BENEFIT_CHANGE_PRE_CONTRACT_START_DATE" ;;
+  }
+  dimension: is_employee_tobacco_user {
+    type: yesno
+    sql: ${TABLE}."IS_EMPLOYEE_TOBACCO_USER" ;;
+  }
+  dimension: is_hsa_compatible {
+    type: yesno
+    sql: ${TABLE}."IS_HSA_COMPATIBLE" ;;
+  }
+  dimension: provider_country {
+    type: string
+    sql: ${TABLE}."PROVIDER_COUNTRY" ;;
+  }
+  dimension: rejection_reason {
+    type: string
+    sql: ${TABLE}."REJECTION_REASON" ;;
+  }
+  dimension_group: start_at {
+    group_label: "Provider Report Timestamps"
+    description: "Either actual start date for employee OR new offered Date (created_at) as a result of an admin benefit change"
+    type: time
+    timeframes: [raw, time, date, week, month, quarter, year]
+    sql: CAST(${TABLE}."START_AT" AS TIMESTAMP_NTZ) ;;
+  }
+  dimension: status {
+    type: string
+    sql: ${TABLE}."STATUS" ;;
+  }
+  dimension_group: updated {
+    hidden: yes
+    type: time
+    timeframes: [raw, time, date, week, month, quarter, year]
+    sql: CAST(${TABLE}."UPDATED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+  measure: benefit_count {
+    type: count
+    drill_fields: [client_selected_plan_name, client_selected_provider_name, employee_selected_plan_name, employee_selected_provider_name]
+  }
+  measure: contract_count {
+    type: count_distinct
+    sql: ${contract_id} ;;
+  }
+}

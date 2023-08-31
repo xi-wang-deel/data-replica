@@ -349,6 +349,21 @@ dimension_group: sla_start_timer{
     description: "The last time an epic issue was closed"
   }
 
+  dimension_group: first_sprint_added_time{
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."FIRST_SPRINT_ADDED_TIME" ;;
+    description: "The first time an issue was added to a sprint"
+  }
+
   dimension: story_points {
     type: number
     sql: ${TABLE}."STORY_POINTS" ;;
@@ -507,10 +522,16 @@ dimension_group: sla_start_timer{
   description: "Field in OSHD to determine if issue is a Bug"
   }
 
-  dimension: payments_oshd_tier {
+  dimension: fintech_and_connectivity_team {
     type: string
-    sql: ${TABLE}."PAYMENTS_OSHD_TIER";;
-    description: "Payments OSHD Tier"
+    sql: ${TABLE}."FINTECH_AND_CONNECTIVITY_TEAM";;
+    description: "Fintech & Connectivity Teams"
+  }
+
+  dimension: fintech_and_connectivity_oshd_tier {
+    type: string
+    sql: ${TABLE}."FINTECH_AND_CONNECTIVITY_OSHD_TIER";;
+    description: "Fintech & Connectivity OSHD Tier"
   }
 
   dimension: incorrectly_requested_where_should_have_been_created_instead {
@@ -617,6 +638,14 @@ dimension_group: sla_start_timer{
     type: string
     sql: ${TABLE}.customer_size ;;
     description: "Customer_size, JIRA customfield customfield_11306"
+  }
+
+  dimension: eor_compliance_team {
+    group_label: "EOR Compliance Team"
+    label: "EC Team"
+    type: string
+    sql: ${TABLE}.ec_team ;;
+    description: "EC Team for EC Project, JIRA customfield customfield_13780. Owner: Karl Hellström"
   }
 
   dimension: employment_country {
@@ -946,6 +975,13 @@ dimension_group: sla_start_timer{
     type: string
     sql: ${TABLE}."GTM_STAKEHOLDER_TICKET_TYPE";;
     description: "This filed is used to identify the type of stakeholder this ticket relates to. Currently used only for the GTM JIRA project."
+  }
+
+  dimension: gtm_stakeholder_governance_team_level_compliance {
+    label: "GTM Stakeholder Governance - Team Level Compliance"
+    type: string
+    sql: ${TABLE}."GTM_STAKEHOLDER_GOVERNANCE_TEAM_LEVEL_COMPLIANCE";;
+    description: "This field is used only in the GTM JIRA project and with it we can identify on ticket level, if the responsible stakeholder met the compliance criteria or not."
   }
 
   dimension: caused_by_issue_ids {
@@ -1983,6 +2019,16 @@ dimension_group: sla_start_timer{
     sql: ${TABLE}.opsf_escalation_outcome ;;
     description: "POST Project: Escalation Outcome  -
                   Source: JIRA customfield_13753 -
+                  Business Owner: Jaafar Al Tell"
+  }
+
+  dimension: opsf_employee_full_name {
+    type: string
+    label: "Employee Full Name"
+    group_label: "OPS Feedback"
+    sql: ${TABLE}.opsf_employee_full_name ;;
+    description: "POST Project: Employee Full Name  -
+                  Source: JIRA customfield_10513 -
                   Business Owner: Jaafar Al Tell"
   }
 

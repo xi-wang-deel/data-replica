@@ -68,6 +68,12 @@ view: salesforce_prospects {
     sql: ${TABLE}."LEAD_SOURCE_DETAILS" ;;
   }
 
+  dimension: lead_source_assets {
+    group_label: "Lead Source"
+    type: string
+    sql: ${TABLE}."LEAD_SOURCE_ASSETS" ;;
+  }
+
   dimension: lead_source_type {
     group_label: "Lead Source"
     type: string
@@ -155,7 +161,9 @@ view: salesforce_prospects {
     timeframes: [
       raw,
       time,
+      hour_of_day,
       date,
+      day_of_week,
       day_of_month,
       week,
       month,
@@ -665,6 +673,34 @@ view: salesforce_prospects {
     allowed_value: {label: "Quarter" value: "Quarter"}
   }
 
+  ############################
+  #--FUNNEL STEPS DATE DIFF--#
+  ############################
 
+  measure: mql_to_swl_date_diff {
+    group_label: "Funnel Steps Date Diffs"
+    label: "MQL to SWL day diff"
+    description: "Average number of days between Marketing Qualified Date and Sales Working Date."
+    type: average
+    value_format_name: decimal_1
+    sql: DATEDIFF(day, ${marketing_qualified_date}, ${sales_working_date}) ;;
+  }
 
+  measure: swl_to_sqo_date_diff {
+    group_label: "Funnel Steps Date Diffs"
+    label: "SWL to SQO day diff"
+    description: "Average number of days between Sales Working Date and Sales Qualified Date."
+    type: average
+    value_format_name: decimal_1
+    sql: DATEDIFF(day, ${sales_working_date}, ${sales_qualified_date}) ;;
+  }
+
+  measure: sqo_to_closed_won_date_diff {
+    group_label: "Funnel Steps Date Diffs"
+    label: "SQO to Closed Won day diff"
+    description: "Average number of days between Sales Qualified Date and Close Won Date."
+    type: average
+    value_format_name: decimal_1
+    sql: DATEDIFF(day, ${sales_qualified_date}, ${closed_won_date}) ;;
+  }
 }

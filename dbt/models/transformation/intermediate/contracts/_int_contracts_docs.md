@@ -58,7 +58,7 @@ Number of minutes that termination was in that step
 Contract_oid from contracts table
 {% enddocs %}
 
-{% docs int_all_contracts_activation_dates__contract_type %}
+{% docs int_all_contracts_activation_dates__contract_type_group %}
 Shows the type of contract. There are 3 main contract types deel has;
 1. IC
     a. Pay as you go: pay_as_you_go_time_based, payg_tasks

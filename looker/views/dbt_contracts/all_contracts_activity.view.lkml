@@ -6,8 +6,8 @@ view: all_contracts_activity {
     fields: [
       contract_id,
       contract_oid,
-      main_contract_type,
-      sub_contract_type
+      contract_type_main,
+      contract_type_group
     ]
   }
 
@@ -28,18 +28,18 @@ view: all_contracts_activity {
     sql: ${TABLE}."CONTRACT_OID" ;;
   }
 
-  dimension: main_contract_type {
+  dimension: contract_type_main {
     type: string
-    sql: ${TABLE}."MAIN_CONTRACT_TYPE" ;;
+    sql: ${TABLE}."CONTRACT_TYPE_MAIN" ;;
   }
 
-  dimension: sub_contract_type {
+  dimension: contract_type_group {
     type: string
-    sql: ${TABLE}."SUB_CONTRACT_TYPE" ;;
+    sql: ${TABLE}."CONTRACT_TYPE_GROUP" ;;
   }
 
   dimension_group: date {
-    label: "Calendar Date"
+    label: "Calendar"
     type: time
     timeframes: [
       raw,

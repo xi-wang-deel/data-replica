@@ -1,3 +1,5 @@
+
+# int_nda_activity 
 {% docs int_nda_activity__unique_key %}
 Primary key
 {% enddocs %}
@@ -22,6 +24,7 @@ Organization tied to the contract id
 Date of contractor signature
 {% enddocs %}
 
+# int_equipment_activity 
 {% docs int_equipment_activity__any_equipment_id %}
 ID of any equipment (hofy or the provided equipment by the client)
 {% enddocs %}

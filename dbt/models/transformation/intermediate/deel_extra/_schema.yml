@@ -238,4 +238,3 @@ models:
       - name: organization_id
         description: |
           {{ doc("int_nda_activity__organization_id") }}
-

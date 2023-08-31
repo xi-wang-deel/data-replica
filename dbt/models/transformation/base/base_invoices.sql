@@ -3,7 +3,7 @@
 {{ config(
     materialized = 'table',
     schema = 'base',
-    tags = ['hourly'],
+    tags = ['hourly', 'invoices'],
 ) }}
 
 with base_team as (
@@ -29,8 +29,8 @@ active_organization_payment_terms as (
         netx_type,
         netx_days_until_payment_due
     from {{ ref('stg_deel_public__organization_payment_terms') }}
-    where true
-        and netx_status = 'ACTIVE'
+    where
+        netx_status = 'ACTIVE'
         and netx_type != 'NA'
 ),
 
@@ -45,11 +45,11 @@ conversion as (
 
 saas_fee_service_report as (
     select
-        invoiceid,
-        periodid
-    from {{ source('deel_public', 'servicereports') }}
+        invoice_id,
+        period_id
+    from {{ ref('stg_deel_public__service_reports') }}
     where type = 'saas_per_contract'
-    qualify row_number() over (partition by invoiceid order by periodid desc) = 1
+    qualify row_number() over (partition by invoice_id order by period_id desc) = 1
 ),
 
 -- Parent invoices
@@ -79,11 +79,11 @@ parent_invoice_due_dates as (
         max(pc.due_at) as last_due_date
     from
         invoice_root_ids i
-        left join {{ active_snapshot('invoices_payment_cycles_snapshot') }} ipc
+        left join {{ ref('stg_deel_public__invoices_payment_cycles') }} ipc
             on ipc.invoice_id = i.invoice_id
-        left join {{ active_snapshot('payment_cycle_snapshot') }} pc
+        left join {{ ref('stg_deel_public__payment_cycle') }} pc
             on pc.payment_cycle_id = ipc.payment_cycle_id
-        left join {{ active_snapshot('eor_off_cycles_snapshot') }} oc
+        left join {{ ref('stg_deel_public__off_cycles') }} oc
             on oc.invoice_id = i.invoice_id
     group by 1
 ),
@@ -96,106 +96,14 @@ child_invoice_due_dates as (
         max(pc.due_at) as last_due_date
     from
         {{ ref('stg_deel_public__invoice') }} i
-        left join {{ active_snapshot('invoices_payment_cycles_snapshot') }} ipc
+        left join {{ ref('stg_deel_public__invoices_payment_cycles') }} ipc
             on ipc.invoice_id = i.invoice_id
-        left join {{ active_snapshot('payment_cycle_snapshot') }} pc
+        left join {{ ref('stg_deel_public__payment_cycle') }} pc
             on pc.payment_cycle_id = ipc.payment_cycle_id
-        left join {{ active_snapshot('eor_off_cycles_snapshot') }} oc
+        left join {{ ref('stg_deel_public__off_cycles') }} oc
             on oc.invoice_id = i.invoice_id
     where
         i.root_invoice_id is not null
-    group by 1
-),
-
-earliest_processing_status as (
-    -- this CTE checks the snapshot for invoices to show the first record for an invoice in the processing status
-    select
-        profile_id,
-        invoice_id,
-        status,
-        updated_at
-    from {{ ref('invoices_snapshot') }}
-    where status = 'processing'
-        and deleted_at is null
-        and _fivetran_deleted = false
-    qualify ifnull(lag(status) over (partition by invoice_id order by dbt_valid_from), '') != status
-    order by 2,1
-),
-
-earliest_profile_compliance_review_approved as (
-    -- this CTE checks the snapshot for invoices to show the first record for an invoice in the processing status
-    select
-        id as profile_id,
-        compliance_review_confirmed as is_compliance_review_confirmed,
-        updated_at
-    from {{ ref('deel_public__profile_snapshot') }}
-    where is_compliance_review_confirmed = true
-        and deleted_at is null
-        and _fivetran_deleted = false
-    qualify row_number() over (partition by id order by dbt_valid_from) = 1
-    order by 2,1
-),
-
--- Flags indicating currency change or amount change higher than 50%
-
-sum_work_invoices as (
-        select
-        i.invoice_id,
-        i.contract_id,
-        i.currency as invoice_currency,
-        i.status as invoice_status,
-        i.issued_at,
-        i.paid_at,
-        sum(hr.total) as invoice_work_amount
-    from
-         {{ ref('stg_deel_public__invoice') }} i
-        join {{ active_snapshot('hourly_report_snapshot') }} hr
-            on i.invoice_id = hr.invoice_id and hr.type = 'work' and hr.total > 0
-    where i.invoice_id > 0
-    group by 1, 2, 3, 4, 5, 6
-
-),
-
-previous_paid_invoices as (
-    select
-        i.invoice_id,
-        i.contract_id,
-        i.invoice_work_amount,
-        i.invoice_currency,
-        i.invoice_status,
-        i.issued_at,
-        i.paid_at,
-        lag(i.invoice_work_amount) over(partition by i.contract_id order by i.issued_at) as previous_invoice_work_amount,
-        lag(i.invoice_currency) over(partition by i.contract_id order by i.issued_at) as previous_invoice_currency,
-        lag(i.invoice_status) over(partition by i.contract_id order by i.issued_at) as previous_invoice_status,
-        lag(i.issued_at) over(partition by i.contract_id order by i.issued_at) as previous_issued_at
-    from sum_work_invoices i
-    qualify lag(i.invoice_status) over(partition by i.contract_id order by i.issued_at, i.invoice_id) = 'paid' -- added invoice_id in order by to sort invoices issued at same timestamp
-),
-
-flags as (
-    select
-        invoice_id,
-        invoice_currency != previous_invoice_currency as flag_currency_changed,
-        invoice_work_amount >= previous_invoice_work_amount * 1.5 and invoice_currency = previous_invoice_currency as flag_salary_changed_over_50_pct
-    from previous_paid_invoices
-),
-
-filtering_invoice_amount_in_updates_after_issued as (           --CTE for Ops Payroll KPI Stakeholder: Maria.Guidoli
-    select
-        invoice_id,
-        amount
-    from {{ ref('invoices_snapshot') }}
-    where updated_at >= issued_at
-    group by 1, 2
-),
-
-invoice_amount_was_updated_after_issued as (                    --CTE for Ops Payroll KPI Stakeholder: Maria.Guidoli
-    select
-        fi.invoice_id,
-        (count(fi.amount) - 1) as invoice_amount_modifications_after_issued,
-        iff(invoice_amount_modifications_after_issued > 0, true, false) as is_invoice_amount_adjusted_after_issued
-    from filtering_invoice_amount_in_updates_after_issued as fi
     group by 1
 ),
 
@@ -289,9 +197,6 @@ final as (
         case
             when i.amount = abs(refund.amount) then true
         end as is_full_refund,
-        f.flag_currency_changed,
-        f.flag_salary_changed_over_50_pct,
-        iau.is_invoice_amount_adjusted_after_issued,
 
         -- Fields related to NetX payment terms
         aopt.netx_description,
@@ -305,8 +210,7 @@ final as (
         coalesce(pidd.last_due_date, cidd.last_due_date) as last_due_date,
         i.due_date,
         eps.updated_at as first_processing_at_status,
-        ecra.updated_at as first_client_compliance_review_approved_at,
-        to_date(sfsr.periodid, 'yyyy-mm') as saas_fee_service_report_period,
+        to_date(sfsr.period_id, 'yyyy-mm') as saas_fee_service_report_period,
         iff(i._fivetran_deleted = true, i._fivetran_synced, i.deleted_at) as deleted_at
     from
         {{ ref('stg_deel_public__invoice') }} i
@@ -328,18 +232,12 @@ final as (
             on pidd.parent_invoice_id = i.invoice_id
         left join child_invoice_due_dates cidd
             on cidd.invoice_id = i.invoice_id
-        left join flags f
-            on f.invoice_id = i.invoice_id
-        left join earliest_processing_status eps
+        left join {{ ref('int_invoice_earliest_processing_status') }} as eps
             on i.invoice_id = eps.invoice_id
-        left join earliest_profile_compliance_review_approved ecra
-            on i.profile_id = ecra.profile_id
         left join saas_fee_service_report sfsr
-            on sfsr.invoiceid = i.invoice_id
+            on sfsr.invoice_id = i.invoice_id
         left join {{ ref('stg_deel_public__invoice') }} refund
             on i.refund_for = refund.invoice_id
-        left join invoice_amount_was_updated_after_issued as iau
-            on iau.invoice_id = i.invoice_id
 
         -- NetX terms
         left join active_organization_payment_terms as aopt

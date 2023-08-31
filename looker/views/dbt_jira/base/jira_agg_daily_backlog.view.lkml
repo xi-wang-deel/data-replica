@@ -21,10 +21,18 @@ view: jira_agg_daily_backlog {
 
   dimension: assignee_id {
     group_label: "Assignee"
-    type: number
+    type: string
     hidden: yes
     sql: ${TABLE}.assignee_id ;;
     description: "Agent assigned to the Ticket at EOD"
+  }
+
+  dimension: assignee_email {
+    group_label: "Assignee"
+    type: string
+    hidden: yes
+    sql: ${TABLE}.assignee_email ;;
+    description: "Email of the Agent assigned to the Ticket at EOD"
   }
 
   dimension_group: calendar_date {

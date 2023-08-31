@@ -90,6 +90,11 @@ view: zd_chatloads_per_active {
     sql: ${TABLE}."DOMAIN_PRODUCT_TEAM_MAPPING" ;;
   }
 
+  dimension: program_mapping {
+    type: string
+    sql: ${TABLE}."PROGRAM_MAPPING" ;;
+  }
+
   dimension: count_total_contracts_active {
     type: number
     hidden: yes
@@ -180,10 +185,16 @@ view: zd_chatloads_per_active {
     sql: ${TABLE}."PAYOUT_OSHD_TICKETS" ;;
   }
 
-  dimension: payout_oshd_tier2_tickets {
+  dimension: payouts_contractors_oshd_tier2_tickets {
     type: number
     hidden: yes
-    sql: ${TABLE}."PAYOUT_OSHD_TIER2_TICKETS" ;;
+    sql: ${TABLE}."PAYOUTS_CONTRACTORS_OSHD_TIER2_TICKETS" ;;
+  }
+
+  dimension: payouts_eor_gp_payouts_oshd_tier2_tickets {
+    type: number
+    hidden: yes
+    sql: ${TABLE}."PAYOUTS_EOR_GP_PAYOUTS_OSHD_TIER2_TICKETS" ;;
   }
 
   dimension: deel_card_oshd_tickets {
@@ -405,9 +416,15 @@ view: zd_chatloads_per_active {
     drill_fields: [issue_details*]
   }
 
-  measure: overall_payout_oshd_tier2_tickets {
+  measure: overall_payouts_contractors_oshd_tier2_tickets {
     type: average
-    sql: ${payout_oshd_tier2_tickets};;
+    sql: ${payouts_contractors_oshd_tier2_tickets};;
+    drill_fields: [issue_details*]
+  }
+
+  measure: overall_payouts_eor_gp_payouts_oshd_tier2_tickets {
+    type: average
+    sql: ${payouts_eor_gp_payouts_oshd_tier2_tickets};;
     drill_fields: [issue_details*]
   }
 
@@ -700,7 +717,6 @@ measure: overall_contractors_active {
     value_format: "0.00%"
     sql: CASE
          WHEN ${TABLE}."TEAM_NAME" = 'Pay-in' THEN ${payin_oshd_tier2_tickets}/NULLIF(${total_active_clients} + ${total_active_contractors}, 0)
-         WHEN ${TABLE}."TEAM_NAME" = 'Pay-out' THEN ${payout_oshd_tier2_tickets}/NULLIF(${total_active_clients} + ${total_active_contractors}, 0)
          WHEN ${TABLE}."TEAM_NAME" = 'Deel Card' THEN ${deel_card_oshd_tier2_tickets}/NULLIF(${total_active_clients} + ${total_active_contractors}, 0)
          WHEN ${TABLE}."TEAM_NAME" = 'Deel Advance' THEN ${deel_advance_oshd_tier2_tickets}/NULLIF(${total_active_clients} + ${total_active_contractors}, 0)
          WHEN ${TABLE}."TEAM_NAME" = 'Onboarding' THEN ${onboarding_oshd_tier2_tickets}/NULLIF(${total_active_clients} + ${total_active_contractors}, 0)
@@ -710,6 +726,20 @@ measure: overall_contractors_active {
          WHEN ${TABLE}."TEAM_NAME" = 'Integrations' THEN ${integrations_oshd_tier2_tickets}/NULLIF(${count_total_contracts_active}, 0)
          WHEN ${TABLE}."TEAM_NAME" = 'EOR' THEN ${eor_oshd_tier2_tickets}/NULLIF(${count_eor_contracts_active}, 0)
         END ;;
+    drill_fields: [month_month, payments_oshd_tickets, contracts_core_oshd_tickets, eor_oshd_tickets, platform_oshd_tickets, hris_oshd_tickets, onboarding_oshd_tickets, extra_oshd_tickets, integrations_oshd_tickets]
+  }
+
+  measure: payouts_contractors_oshd_tier2_pct {
+    type: average
+    value_format: "0.00%"
+    sql: ${payouts_contractors_oshd_tier2_tickets}/NULLIF(${total_active_clients} + ${total_active_contractors}, 0);;
+    drill_fields: [month_month, payments_oshd_tickets, contracts_core_oshd_tickets, eor_oshd_tickets, platform_oshd_tickets, hris_oshd_tickets, onboarding_oshd_tickets, extra_oshd_tickets, integrations_oshd_tickets]
+  }
+
+  measure: payouts_eor_gp_payouts_oshd_tier2_pct {
+    type: average
+    value_format: "0.00%"
+    sql: ${payouts_eor_gp_payouts_oshd_tier2_tickets}/NULLIF(${total_active_clients} + ${total_active_contractors}, 0);;
     drill_fields: [month_month, payments_oshd_tickets, contracts_core_oshd_tickets, eor_oshd_tickets, platform_oshd_tickets, hris_oshd_tickets, onboarding_oshd_tickets, extra_oshd_tickets, integrations_oshd_tickets]
   }
 
@@ -727,10 +757,24 @@ measure: overall_contractors_active {
     drill_fields: [issue_details*]
   }
 
-  measure: chatload_per_eor_terminations{
+  measure: chatload_per_eor_contract_end {
     type: sum
     value_format: "0.00%"
     sql: ${ticket_counts}/NULLIF(${count_total_terminations}, 0) ;;
+    drill_fields: [issue_details*]
+  }
+
+  measure: chatload_per_eor_resignation{
+    type: sum
+    value_format: "0.00%"
+    sql: ${ticket_counts}/NULLIF(${count_resignation_terminations}, 0) ;;
+    drill_fields: [issue_details*]
+  }
+
+  measure: chatload_per_eor_terminations {
+    type: sum
+    value_format: "0.00%"
+    sql: ${ticket_counts}/NULLIF(${count_regular_terminations}, 0) ;;
     drill_fields: [issue_details*]
   }
 

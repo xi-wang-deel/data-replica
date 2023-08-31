@@ -34,6 +34,14 @@ explore: financial_account {
     sql_on: ${financial_account.financial_account_id} = ${all_balances.financial_account_id} ;;
   }
 
+  join: treasury_missing_balances {
+    from:  fact_treasury_missing_balances
+    relationship: many_to_one
+    type: full_outer
+    sql_on: ${all_balances.financial_account_id} = ${treasury_missing_balances.financial_account_id}
+            and ${all_balances.created_date} = ${treasury_missing_balances.ref_date} ;;
+  }
+
   join: last_balance_per_day {
     from:  fact_last_treasury_balance_per_day
     relationship: one_to_many
@@ -191,11 +199,40 @@ explore: fact_fx_exposure {
   explore: fact_treasury_unreconciled_transactions {
     label: "Treasury Unreconciled Transactions"
     description: "Explore to calculate the volume of Unreconciled transactions over time"
+    join: treasury_account {
+      from:  dim_treasury_account
+      relationship: many_to_one
+      type: left_outer
+      sql_on:  ${fact_treasury_unreconciled_transactions.financial_account_id} = ${treasury_account.financial_account_id} ;;
+    }
   }
 
   explore: fact_treasury_missing_balances {
     label: "Treasury Missing Balances"
+    view_label: "01. Treasury Missing Balances"
     description: "Explore to calculate the volume of missing balances over time"
+    join: treasury_account {
+      from:  dim_treasury_account
+      view_label: "04. Treasury Account"
+      relationship: many_to_one
+      type: left_outer
+      sql_on:  ${fact_treasury_missing_balances.financial_account_id} = ${treasury_account.financial_account_id} ;;
+    }
+    join: treasury_account_balance_diffs {
+      from: fact_treasury_account_balance_diffs
+      view_label: "02. Treasury Account Balance Diffs"
+      relationship: one_to_one
+      type: left_outer
+      sql_on:  ${fact_treasury_missing_balances.financial_account_id} = ${treasury_account.financial_account_id}
+              and ${fact_treasury_missing_balances.ref_date} = ${treasury_account_balance_diffs.balance_at_date} ;;
+    }
+    join: legal_entity {
+      from:  dim_treasury_deel_entity
+      view_label: "03. Treasury Legal Entity"
+      relationship: many_to_one
+      type: left_outer
+      sql_on: ${treasury_account.treasury_legal_entity_id} = ${legal_entity.treasury_legal_entity_id} ;;
+    }
   }
 
   explore: fact_treasury_account_balance_diffs {

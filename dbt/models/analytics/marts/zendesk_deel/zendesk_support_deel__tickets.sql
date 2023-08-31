@@ -30,6 +30,16 @@ zd_jira_links as (
     from {{ ref('int_zendesk_support_deel__jira_links') }}
 ),
 
+base_conversation as (
+    select *
+    from {{ ref('int_zendesk_support_deel__tickets_base_conversation') }}
+),
+
+group_members as (
+    select *
+    from {{ ref('stg_zendesk_support_deel__groups_members') }}
+),
+
 deel_decision_on_root_cause as (----esto deberia ser en mart
     select
         t.ticket_id,
@@ -168,6 +178,22 @@ count_comments as (
     from
         zd_tickets_comments
     group by 1
+),
+
+fintech_first_reply as (
+    select
+        bc.ticket_id,
+        bc.user_id as fintech_frt_user_id,
+        bc.created as fintech_frt_at
+    from
+        zd_tickets as t
+    left join base_conversation as bc
+        on bc.ticket_id = t.ticket_id
+        and bc.created >= t.escalated_to_fintech_at
+    left join group_members as gm
+        on gm.user_id = bc.user_id
+    where gm.group_id = 9073098537745 --- need ot check that the person who answered belongs to group FinTech Support
+    qualify row_number() over(partition by bc.ticket_id order by bc.created asc) = 1
 )
 
 select
@@ -201,6 +227,7 @@ select
     t.quote_contract_id,
     t.internal_request_original_ticket_id,
     t.custom_agent_owning_csat_id,
+    ffr.fintech_frt_user_id,
 
     -- Strings
     t.created_date_category,
@@ -276,6 +303,7 @@ select
     ur8.name as agent_assigned_atm_incident_raised,
     ur8.support_team_lead as team_assigned_atm_incident_raised,
     ur8.pod_affiliation as pod_agent_assigned_atm_incident_raised,
+    ur9.name as fintech_frt_user_name,
     t.hrx_form_sla_breached_explain_what_happened,
     t.hrx_form_why_was_sla_breached,
     dar.deel_advance_decision,
@@ -287,6 +315,7 @@ select
     rci.root_cause_team,
     rci.root_cause_domain_mapping as custom_domain,
     rci.domain_product_team_mapping,
+    rci.program_mapping,
     jto.team_owning_the_request as jira_escalated_team_owner,
     coalesce(t.custom_root_cause_support, ti.custom_root_cause_support) as custom_root_cause_support,
     ti2.status as escalated_side_ticket_status,
@@ -353,6 +382,7 @@ select
     t.is_slack_norah,
     t.is_cx_escalated,
     t.is_cx_escalated_to_fincrime,
+    t.is_cx_escalated_to_fintech,
     t.is_cx_escalated_to_ex,
     t.is_cx_escalated_l1_to_l2,
     t.is_cx_escalated_to_sales,
@@ -428,6 +458,8 @@ select
     t.claimed_at,
     t.jira_escalated_at,
     t.last_handoff_at,   --- For SOP L2 only
+    t.escalated_to_fintech_at,
+    ffr.fintech_frt_at,
     t.tag_handoff_breach_at,
     t.tag_internal_breach_at,
     t.tag_external_breach_at,
@@ -569,3 +601,7 @@ left join zd_users as ur7
     on ur7.user_id = coalesce(afi.agent_filling_difficulty, afi.agent_filling_feedback, afi.agent_filling_if_article, afi.agent_filling_article_link, afi.agent_filling_screemsharing)
 left join zd_users as ur8
     on ur8.user_id = afi.agent_assigned_atm_incident_raised
+left join fintech_first_reply as ffr
+    on ffr.ticket_id = t.ticket_id
+left join zd_users as ur9
+    on ur9.user_id = ffr.fintech_frt_user_id

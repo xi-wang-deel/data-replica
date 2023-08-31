@@ -1,3 +1,5 @@
+-- rev_fx_pay_in_spread.sql
+
 {{ config(
     materialized = 'table',
     schema = 'revenue',
@@ -48,7 +50,7 @@ spread as (
       end as version
     from
         {{ date_snapshot('transactions_snapshot', 'transaction_id') }} tr
-        join {{ date_snapshot('invoices_snapshot', 'invoice_id') }} inv
+        join {{ ref('stg_deel_public__invoice') }} inv
             on inv.transaction_id = tr.transaction_id
         left join conversion c
             on tr.currency = c.to_currency
@@ -60,31 +62,36 @@ spread as (
         and inv.paid_at is not null)
       or (inv.processed_at is not null))
       and inv.root_invoice_id is null
+),
+
+final as (
+    select
+        transaction_id,
+        invoice_id,
+        invoice_oid,
+        created_at,
+        profile_id,
+        team_id,
+        organization_id,
+        paid_at,
+        currency,
+        exchange_fee,
+        refunded_exchange_fee,
+        fx_rate_from_forex,
+        fx_rate,
+        fx_risks,
+        fx_risk,
+        version,
+        case version
+            when 'v1' then amount * coalesce(fx_risks, fx_risk, 0)
+            when 'v2' then exchange_fee - refunded_exchange_fee
+        end as rev_amount,
+        rev_amount / fx_rate as amount_usd
+    from spread
+    where
+        version is not null
+        and (amount != 0 or exchange_fee != 0)
 )
 
-select 
-    transaction_id, 
-    invoice_id,
-    invoice_oid,
-    created_at, 
-    profile_id, 
-    team_id,
-    organization_id,
-    paid_at, 
-    currency,
-    exchange_fee,
-    refunded_exchange_fee,
-    fx_rate_from_forex,
-    fx_rate,
-    fx_risks,
-    fx_risk,
-    version,
-    case version 
-        when 'v1' then amount * coalesce(fx_risks, fx_risk, 0)
-        when 'v2' then exchange_fee - refunded_exchange_fee
-    end as rev_amount,
-    rev_amount / fx_rate as amount_usd
-from spread
-where
-    version is not null
-    and (amount != 0 or exchange_fee != 0)
+select *
+from final

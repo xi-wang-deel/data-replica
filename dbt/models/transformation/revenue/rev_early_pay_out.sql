@@ -1,3 +1,5 @@
+-- rev_early_pay_out.sql
+
 {{ config(
     materialized = 'table',
     schema = 'revenue',
@@ -35,7 +37,7 @@ base as (
         rate * (1 + coalesce(fx_risks, fx_risk, 0)) as fx_rate
     from 
         {{ date_snapshot('transactions_snapshot', 'transaction_id') }} tr
-        join {{ date_snapshot('invoices_snapshot', 'invoice_id') }} inv 
+        join {{ ref('stg_deel_public__invoice') }} inv
             on inv.invoice_id = tr.invoice_id
         left join conversion c
             on tr.currency = c.to_currency
@@ -44,27 +46,31 @@ base as (
         tr.contract_id = -204
         and tr.transaction_type = 'pay_out'
         and inv.status not in ('failed')
+),
+
+final as (
+    select
+        transaction_id,
+        created_at,
+        profile_id,
+        team_id,
+        organization_id,
+        invoice_id,
+        invoice_oid,
+        paid_at,
+        status,
+        currency,
+        fx_rate_from_forex,
+        fx_rate,
+        fx_risks,
+        fx_risk,
+        rev_amount,
+        rev_amount / fx_rate as amount_usd
+    from base
 )
 
-select
-    transaction_id, 
-    created_at, 
-    profile_id, 
-    team_id,
-    organization_id,
-    invoice_id,
-    invoice_oid,
-    paid_at,
-    status,
-    currency,
-    fx_rate_from_forex,
-    fx_rate,
-    fx_risks,
-    fx_risk,
-    rev_amount,
-    rev_amount / fx_rate as amount_usd
-from base
-
+select *
+from final
 
 /*
 -- COMPARISON new VS old

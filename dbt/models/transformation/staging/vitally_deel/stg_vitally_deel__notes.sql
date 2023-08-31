@@ -29,6 +29,8 @@ final as (
         note as note_description,
         trim(traits_casted['vitally.custom.stage']::varchar) as note_stage,
         array_to_string(traits['vitally.custom.falseHandoffReason']::array, ', ') as note_false_handoff_reason,
+        array_to_string(traits['vitally.custom.integrationsRecommended']::array, ', ') as note_integrations_recommended,
+        traits['vitally.custom.outcome']::varchar as note_outcome,
 
         -- Numerics
         traits_casted['vitally.custom.ofEoRsMovingToEntity']::numeric as note_number_of_eors,

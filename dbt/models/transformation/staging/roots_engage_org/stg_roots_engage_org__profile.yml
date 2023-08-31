@@ -1,0 +1,18 @@
+version: 2
+
+models:
+  - name: stg_roots_engage_org__profile
+    description: |
+      Data Owner: Elijah Evans, Platform Data Team
+      Slack Channel ID: C05B5SLE8CX
+
+      DEV Owner: Douglas Franklin, Roots
+
+      This model is for storing the current records of Profile table from the Roots Engage Org db.
+
+    columns:
+      - name: engage_org_profile_id
+        description: "Unique Key"
+        tests:
+          - unique
+          - not_null

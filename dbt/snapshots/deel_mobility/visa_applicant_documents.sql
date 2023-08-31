@@ -11,8 +11,7 @@
 }}
 
 select
-    {{ dbt_utils.star(source('deel_mobility', 'visa_applicant_documents')) }},
-    cast(null as timestamptz) as deleted_at
+    {{ dbt_utils.star(source('deel_mobility', 'visa_applicant_documents')) }}
 from
     {{ source('deel_mobility', 'visa_applicant_documents') }}
 

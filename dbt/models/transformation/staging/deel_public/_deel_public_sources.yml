@@ -182,4 +182,6 @@ sources:
       - name: i9_sections_1
       - name: i9_sections_2
       - name: ba_contract_benefit_offerings
+      - name: advance_eligibility_intervals
       - name: prepaid_billing_client_contracts
+      - name: travel_insurances

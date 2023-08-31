@@ -54,6 +54,8 @@ final as (
         vcat.name as note_category_name,
         vn.note_stage,
         vn.note_false_handoff_reason,
+        vn.note_integrations_recommended,
+        vn.note_outcome,
 
         -- Numbers
         vn.note_number_of_eors,

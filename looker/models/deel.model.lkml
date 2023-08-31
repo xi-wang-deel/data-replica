@@ -308,6 +308,23 @@ explore: fact_contracts {
     relationship: one_to_one
     sql_on: ${fact_eor_contracts.eor_id} = ${dim_eors.eor_id} ;;
   }
+
+  join: simplesat_hrx_nps_contractor_surveys {
+    view_label: "Contractor NPS Surveys"
+    from: simplesat_hrx_nps_surveys
+    type: left_outer
+    sql_on: ${simplesat_hrx_nps_contractor_surveys.customer_email} = ${contractor.email} ;;
+    relationship: many_to_one
+  }
+
+  join: simplesat_hrx_nps_client_surveys {
+    view_label: "Client NPS Surveys"
+    from: simplesat_hrx_nps_surveys
+    type: left_outer
+    sql_on: ${simplesat_hrx_nps_client_surveys.customer_email} = ${client.email} ;;
+    relationship: many_to_one
+  }
+
   join: i9_sections_1 {
     from: i9_sections_1
     view_label: "I9 section 1"
@@ -891,6 +908,22 @@ explore: fact_hofy_equipments {
   }
 }
 
+explore: travel_insurances {
+  join: fact_contracts {
+    type: inner
+    relationship: one_to_one
+    sql_on: ${fact_contracts.contract_id} = ${travel_insurances.contract_id};;
+  }
+
+  join: organizations {
+    from: dim_organization
+    type: inner
+    relationship: many_to_one
+    sql_on: ${fact_contracts.organization_id} = ${organizations.id} ;;
+  }
+}
+
+
 explore: fact_wework_accesses {
   join: fact_contracts {
     type: inner
@@ -914,6 +947,16 @@ explore: wework_activity {
     type:  left_outer
     relationship: many_to_one
     sql_on: ${wework_activity.contract_id} = ${fact_contracts.contract_id} ;;
+  }
+}
+
+explore: travel_insurance_activity {
+  label: "Travel Insurance Activity"
+  join: fact_contracts {
+    view_label: "Contracts"
+    type:  left_outer
+    relationship: many_to_one
+    sql_on: ${travel_insurance_activity.contract_id} = ${fact_contracts.contract_id} ;;
   }
 }
 
@@ -970,11 +1013,27 @@ explore: nda_activity {
 # New unified contracts activity model for all contract types with the updated logic
 
 explore: all_contracts_activity {
+
+  # default to having internal deel eors excluded.
+  sql_always_where: ${dim_eors.is_internal} is null or ${dim_eors.is_internal} = false;;
   join: fact_contracts {
     view_label: "Contracts"
     type:  left_outer
     relationship: many_to_one
     sql_on: ${all_contracts_activity.contract_id} = ${fact_contracts.contract_id} ;;
+  }
+  join: eor_contracts {
+    from: fact_eor_contracts
+    fields: [eor_contracts.eor_id]
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${all_contracts_activity.contract_id} = ${eor_contracts.contract_id} ;;
+  }
+  join: dim_eors {
+    type: left_outer
+    fields: [dim_eors.is_internal]
+    relationship: many_to_one
+    sql_on: ${eor_contracts.eor_id} = ${dim_eors.eor_id} ;;
   }
 }
 
@@ -1260,7 +1319,7 @@ explore: auto_billing_configurations {
   description: "Organization can have several configurations per include_contract_types and include_legal_entities. Measures from dim_organization will be duplicated for organizations with multiple configurations."
   join: organization {
     from: dim_organization
-    type: left_outer
+    type: inner
     relationship: many_to_one
     sql_on: ${auto_billing_configurations.organization_id} = ${organization.id} ;;
   }

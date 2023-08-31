@@ -44,6 +44,7 @@ with final as (
 
     from {{ source('deel_public', 'servicereports') }}
     where _fivetran_deleted = false
+        and deleted_at is null
 )
 
 select *

@@ -180,6 +180,40 @@ explore: vitally_projects_api {
   }
 }
 
+explore: vitally_tasks_api {
+  label: "Vitally Tasks"
+  view_label: "Vitally Tasks"
+  join: dim_organization {
+    view_label: "Organization"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${vitally_tasks_api.organization_id} = ${dim_organization.id} ;;
+  }
+  join: dim_salesforce_user {
+    view_label: "Vitally Task Assignee"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${vitally_tasks_api.task_assignee_email} = ${dim_salesforce_user.user_email} ;;
+  }
+}
+
+explore: vitally_notes_api {
+  label: "Vitally Notes"
+  view_label: "Vitally Notes"
+  join: dim_organization {
+    view_label: "Organization"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${vitally_notes_api.organization_id} = ${dim_organization.id} ;;
+  }
+  join: dim_salesforce_user {
+    view_label: "Vitally Note Assignee"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${vitally_notes_api.note_assignee_email} = ${dim_salesforce_user.user_email} ;;
+  }
+}
+
 named_value_format: currency_value_format {
   value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
 }

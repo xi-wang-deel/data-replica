@@ -253,6 +253,38 @@ view: tickets{
     description: "Indicates the escalation timestamp for the ticket escalated"
   }
 
+  dimension_group: escalated_to_fintech_at {
+    type: time
+    datatype: timestamp
+    timeframes: [
+      raw,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.escalated_to_fintech_at ;;
+    description: "Indicates the timestamp for the ticket escalation: 'escalated_to_fintech'"
+  }
+
+  dimension_group: fintech_frt_at {
+    type: time
+    datatype: timestamp
+    timeframes: [
+      raw,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.fintech_frt_at ;;
+    description: "Indicates the timestamp for Fintechs' FRT (First Reply Time) after the ticket was escalated to them with the macro: 'escalated_to_fintech'.
+                    The ticket is escalated and handled within the same conversation/ticket, this is a custom separate calculation to track this timestamp.
+                    CX Owner: Anamarija Tkalec. "
+  }
+
   dimension_group: claimed_at {
     type: time
     datatype: timestamp
@@ -680,6 +712,13 @@ view: tickets{
     group_label: "CX dimensions"
     sql: ${TABLE}.domain_product_team_mapping ;;
     description: "Product Team linked to the domain & root cause to identify and address the underlying issues related to the ticket"
+  }
+
+  dimension: program_mapping {
+    type: string
+    group_label: "CX dimensions"
+    sql: ${TABLE}.program_mapping ;;
+    description: "Program or business area linked to root cause to identify and address the underlying issues related to the ticket"
   }
 
   dimension: custom_employee_country {
@@ -1574,6 +1613,13 @@ view: tickets{
     description: "Tickets Escalated by CX to Fincrime. These tags are considered as a CX Escalation to FinCrime: 'escalate_to_kyc'"
   }
 
+  dimension: is_cx_escalated_to_fintech {
+    group_label: "CX dimensions"
+    type: yesno
+    sql: ${TABLE}."IS_CX_ESCALATED_TO_FINTECH" >= 1 ;;
+    description: "Tickets Escalated by CX to Fintech. These tags are considered as a CX Escalation to FinCrime: 'escalated_to_fintech'"
+  }
+
   dimension: is_cx_escalated_to_ex {
     group_label: "CX dimensions"
     type: yesno
@@ -2190,8 +2236,8 @@ view: tickets{
     group_label: "CX dimensions"
     label: "Is FRT Breached - SoP v2"
     type: yesno
-    sql: ${TABLE}.tags_frt_is_breached = 1;;
-    description: "True if tickets have the following tags: frt_is_breached."
+    sql: ${TABLE}.tags_frt_is_breached >= 1;;
+    description: "True if tickets have the following tags: frt_is_breached, notify_control_1."
   }
 
   dimension: has_tags_escalated_to_phone_support{

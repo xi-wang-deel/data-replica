@@ -53,16 +53,18 @@ with final as (
         employee_age,
         is_employee_tobacco_user,
         has_employee_disability,
+        created_at,
         ended_at,
-        start_at,
         updated_at,
         enrolled_at,
+        start_at,
         end_at,
         deleted_at,
         benefit_enrollment_window_starts_at,
         benefit_enrollment_window_ends_at,
         first_billing_at,
-        has_admin_benefit_change
+        has_admin_benefit_change,
+        is_admin_benefit_change_pre_contract_start_date
 
     from {{ ref('int_ba_benefits') }}
 )

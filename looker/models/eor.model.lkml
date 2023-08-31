@@ -7,6 +7,7 @@ include: "../views/dbt_postgres_rds/*.view.lkml"
 include: "../views/dbt_admin/*.view.lkml"
 include: "../views/dbt_eor/*.view.lkml"
 include: "../views/dbt_eor/*/*.view.lkml"
+include: "../views/dbt_mobility/*.view.lkml"
 include: "../views/dbt_sales/*.view.lkml"
 include: "../models/eor.model.lkml"
 include: "../views/dbt_treasury/*.view.lkml"
@@ -219,6 +220,12 @@ explore: eor_contracts_base {
     type: left_outer
     sql_on: ${eor_termination_upsell.contract_oid} =  ${contract.contract_oid} ;;
     relationship: many_to_one
+  }
+  join: fact_ba_benefits {
+    view_label: "Benefits Admin Contracts"
+    type: left_outer
+    sql_on: ${fact_ba_benefits.contract_id} = ${eor_contracts_base.contract_id} ;;
+    relationship: one_to_many
   }
 
 }
@@ -508,6 +515,12 @@ explore: eor_contracts {
     type: left_outer
     relationship: many_to_one
     sql_on: ${contract.client_legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
+  }
+  join: deel_mobility_visas {
+    from: deel_mobility_visas
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${eor_contracts_base.contract_id} = ${deel_mobility_visas.contract_id} ;;
   }
 
 }

@@ -316,6 +316,10 @@ models:
         description: |
           {{ doc("vitally_accounts_history__has_early_invoice_processing") }}
 
+      - name: is_auto_billing_enabled
+        description: |
+          {{ doc("vitally_accounts_history__is_auto_billing_enabled") }}
+
       - name: integrations
         description: |
           {{ doc("vitally_accounts_history__integrations") }}
@@ -375,6 +379,14 @@ models:
       - name: onboarding_check_list_completed_at
         description: |
           {{ doc("vitally_accounts_history__onboarding_check_list_completed_at") }} 
+
+      - name: positive_csat_ratings
+        description: |
+          {{ doc("vitally_accounts_history__positive_csat_ratings") }} 
+
+      - name: client_positive_csat_ratings
+        description: |
+          {{ doc("vitally_accounts_history__client_positive_csat_ratings") }}   
 
       - name: last_saas_revenue_date
         description: |
@@ -470,6 +482,10 @@ models:
       - name: count_ic_addressable_terminations
         description: |
           {{ doc("vitally_accounts_history__count_ic_addressable_terminations") }}
+
+      - name: count_of_distinct_products_active
+        description: |
+          {{ doc("vitally_accounts_history__count_of_distinct_products_active") }}
 
       - name: count_total_contracts_active
         description: |

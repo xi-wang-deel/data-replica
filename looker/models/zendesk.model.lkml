@@ -2,6 +2,7 @@ connection: "snowflake_analytics"
 
 # Standard includes
 include: "../views/dbt/*.view.lkml"
+include: "../views/dbt_admin/*.view.lkml"
 include: "../views/dbt_postgres_rds/*.view.lkml"
 include: "../views/dbt_eor/*.view.lkml"
 # Specific includes, order alphabetically
@@ -63,9 +64,53 @@ explore: zendesk_agg_daily_backlog {
     relationship: many_to_one
   }
 
+  join: users {
+    view_label: ""
+    from: users
+    type: left_outer
+    sql_on: ${users.id} = ${zendesk_agg_daily_backlog.assigned_agent_id} ;;
+    relationship: many_to_one
+    fields: [users.email]
+  }
+
+  join: dim_deel_org_chart_relationships {
+    view_label: "Zendesk Aggregated Daily Backlog"
+    from: dim_deel_org_chart_relationships
+    type: left_outer
+    sql_on: ${users.email} = ${dim_deel_org_chart_relationships.child_profile_work_email} ;;
+    relationship: many_to_one
+    fields: [dim_deel_org_chart_relationships.ops_view_pure_set*]
+  }
+
+}
+
+explore: agent_handling_time {
+  label: "Agent Handling Time"
+  view_label: "» Agent Handling Time"
+  description: "https://deel.cloud.looker.com/projects/deel/documents/looker/views/dbt_zendesk/explore_agent_handling.md"
+
+  join: tickets {
+    from: tickets
+    view_label: "Tickets Details"
+    type: left_outer
+    sql_on:${agent_handling_time.ticket_id} = ${tickets.id};;
+    relationship: one_to_many
+    fields: [tickets.tickets_view_pure_set*]
+  }
+
+  join: agent {
+    from: users
+    view_label: "Agent Details"
+    type: left_outer
+    sql_on:${agent_handling_time.agent_id} = ${agent.id};;
+    relationship: one_to_many
+    fields: [agent.name,agent.support_team, agent.pod_affiliation]
+  }
+
 }
 
 explore: tickets {
+  view_label: "» Tickets"
   persist_for: "3 hours"
   sql_always_where: ${is_deleted} = FALSE;;
   #extension: required
@@ -98,6 +143,15 @@ explore: tickets {
     from: users
     relationship: many_to_one
     sql_on: ${tickets.assignee_id} = ${assignee.id} ;;
+  }
+
+  join: dim_deel_org_chart_relationships {
+    view_label: "Assignee"
+    from: dim_deel_org_chart_relationships
+    type: left_outer
+    sql_on: ${assignee.email} = ${dim_deel_org_chart_relationships.child_profile_work_email} ;;
+    relationship: many_to_one
+    fields: [dim_deel_org_chart_relationships.ops_view_pure_set*]
   }
 
   join: requester {
@@ -193,6 +247,14 @@ explore: tickets {
     type: left_outer
     sql_on: ${tickets_status_duration.ticket_id} = ${tickets.id};;
     relationship: one_to_one
+  }
+
+  join: agent_handling_time {
+    from: agent_handling_time
+    view_label: "Agent Handling Time"
+    type: left_outer
+    sql_on: ${agent_handling_time.ticket_id} = ${tickets.id};;
+    relationship: one_to_many
   }
 
   join: zd_jira_links {

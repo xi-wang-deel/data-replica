@@ -41,10 +41,12 @@ with final as (
         -- Timestamps
         createdat as created_at,
         deletedat as deleted_at,
-        _fivetran_synced
-        -- Semi-structured data
+        _fivetran_synced,
+        -- semi-structured data
+        data
     from {{ source('deel_treasury', 'financial_transactions') }}
     where not _fivetran_deleted
+    and deletedat is null
 )
 
 select *
