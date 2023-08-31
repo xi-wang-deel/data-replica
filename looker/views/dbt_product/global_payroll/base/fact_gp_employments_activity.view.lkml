@@ -49,7 +49,7 @@ view: fact_gp_employments_activity {
   }
 
   measure: count {
-    description: "Total count of OID contracts or employment ID. They are the same value as each employment_id has only one contracT_oid"
+    description: "Total count of OID contracts or employment ID. They are the same value as each employment_id has only one contract_oid"
     type: count
     drill_fields: []
   }

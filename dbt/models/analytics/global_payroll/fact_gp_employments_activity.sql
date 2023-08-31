@@ -36,6 +36,7 @@ gp_contracts as (
 final as (
     select
         -- IDs
+        {{ dbt_utils.surrogate_key(['dim_date.date', 'gp_employments.contract_oid']) }} as _surrogate_key,
         gp_employments.employment_id,
         gp_employments.contract_oid,
         gp_employments.payroll_legal_entity_id,

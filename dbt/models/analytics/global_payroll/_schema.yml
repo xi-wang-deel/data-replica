@@ -221,6 +221,12 @@ models:
       
       Table storing active global payroll contracts in day granularity.
     columns:
+      - name: _surrogate_key
+        description: Surrogate key generated with the fields "activity_date" and "contract_oid"
+        tests:
+          - not_null
+          - unique
+
       - name: activity_date
         description: Date of active GP contracts in the format 'YYYY-MM-DD'
 
