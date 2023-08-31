@@ -44,7 +44,7 @@ final as (
 
         -- Strings
         -- Numerics
-        -- Booleans
+        -- Booleanss
         -- Dates
         dim_date.date as activity_date
 
