@@ -33,8 +33,7 @@ clean: ## Remove the virtual environment directory
 ####################################################################################################################
 # Setup dbt Environment
 
-setup-local: ## Create the files required to run dbt locally
-	setup-local-dbt setup-zshrc
+setup-local: setup-local-dbt setup-zshrc ## Create the files required to run dbt locally
 
 setup-local-dbt: 
 	@echo "creating .dbt directory" && \
@@ -44,6 +43,7 @@ setup-local-dbt:
 	@echo "to edit the profiles.yml file, run `code ~/.dbt/profiles.yml`"
 
 setup-zshrc:
+	@test -f ~/.zshrc || (echo "Creating ~/.zshrc file..." && touch ~/.zshrc)
 	@echo "export SNOWFLAKE_ANALYTICS_DB=$(SNOWFLAKE_ANALYTICS_DB)" >> ~/.zshrc
 	@echo "export SNOWFLAKE_TRANSFORMATION_DB=$(SNOWFLAKE_TRANSFORMATION_DB)" >> ~/.zshrc
 	@echo "export SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB=$(SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB)" >> ~/.zshrc
