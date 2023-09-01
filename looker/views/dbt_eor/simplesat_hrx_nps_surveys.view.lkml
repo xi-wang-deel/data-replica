@@ -223,6 +223,7 @@ view: simplesat_hrx_nps_surveys {
   }
 
   measure: avg_rating {
+    label: " Average NPS rating"
     type: average
     sql: ${rating} ;;
     drill_fields: [details*]
@@ -277,12 +278,21 @@ view: simplesat_hrx_nps_surveys {
   }
 
   measure: nps_overall_score {
-    label: "NPS Score "
+    label: "NPS Overall Score"
     type: number
     value_format: "0.00"
     sql: 100*(${count_nps_score_positive}/nullif(${count},0) - ${count_nps_score_negative}/nullif(${count},0)) ;;
     drill_fields: [details*]
     description: "NPS score = ((Positive/Total)-(Negative/Total))*100 - Business Owner: Albert Luque Strażecki"
+  }
+
+  measure: average_nps_overall_score {
+    label: "Average NPS Overall Score"
+    type: number
+    value_format: "0.00"
+    sql: average(100*(${count_nps_score_positive}/nullif(${count},0) - ${count_nps_score_negative}/nullif(${count},0))) ;;
+    drill_fields: [details*]
+    description: "Average NPS score = ((Positive/Total)-(Negative/Total))*100 - Business Owner: Albert Luque Strażecki"
   }
 
 ##############################################################
