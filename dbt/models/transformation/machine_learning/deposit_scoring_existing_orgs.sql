@@ -488,6 +488,93 @@ not_paid_invoices as (
     group by 1, 2
 ),
 
+advances as (
+    select
+        oma.organization_id,
+        oma.analysed_month,
+        count(*) as total_created_advances,
+        sum(case when fa.created_at >= oma.analysed_month - interval '1 month' then 1 else 0 end)
+            as advances_created_lag_1,
+        sum(case
+                when fa.created_at >= oma.analysed_month - interval '2 months'
+                    and fa.created_at < oma.analysed_month - interval '1 month'
+                    then 1
+            end) as advances_created_lag_2,
+        sum(case
+            when fa.created_at >= oma.analysed_month - interval '3 months'
+                and fa.created_at < oma.analysed_month - interval '2 months'
+                then 1
+            end) as advances_created_lag_3,
+        sum(case when fa.created_at >= oma.analysed_month - interval '3 months' then 1 else 0 end)
+            as advances_created_3_months,
+        sum(case when fa.created_at >= oma.analysed_month - interval '6 months' then 1 else 0 end)
+            as advances_created_6_months,
+        sum(case when fa.created_at >= oma.analysed_month - interval '12 months' then 1 else 0 end)
+            as advances_created_12_months,
+        sum(case when fa.settled_at::date > fa.due_date::date then 1 else 0 end) as total_overdue_advances,
+        sum(case when fa.settled_at::date > fa.due_date::date
+                    and fa.due_date >= oma.analysed_month - interval '1 month' then 1 else 0 end)
+            as advances_overdue_lag_1,
+        sum(case
+                when fa.settled_at::date > fa.due_date::date
+                    and fa.due_date >= oma.analysed_month - interval '2 months'
+                    and fa.due_date < oma.analysed_month - interval '1 month'
+                    then 1 end)
+            as advances_overdue_lag_2,
+        sum(case
+            when fa.settled_at::date > fa.due_date::date
+                    and fa.due_date >= oma.analysed_month - interval '3 months'
+                    and fa.due_date < oma.analysed_month - interval '2 months'
+                    then 1 end)
+            as advances_overdue_lag_3,
+        sum(case when fa.settled_at::date > fa.due_date::date
+                    and fa.due_date >= oma.analysed_month - interval '3 months' then 1 else 0 end)
+            as advances_overdue_3_months,
+        sum(case when fa.settled_at::date > fa.due_date::date
+                    and fa.due_date >= oma.analysed_month - interval '6 months' then 1 else 0 end)
+            as advances_overdue_6_months,
+        sum(case when fa.settled_at::date > fa.due_date::date
+                    and fa.due_date >= oma.analysed_month - interval '12 months' then 1 else 0 end)
+            as advances_overdue_12_months,
+        count(case when (datediff('day', fa.due_date, fa.settled_at) >= 14 or fa.settled_at is null) then 1 else 0 end)
+            as total_not_paid_advances,
+        sum(case when (datediff('day', fa.due_date, fa.settled_at) >= 14 or fa.settled_at is null)
+                and fa.due_date >= oma.analysed_month - interval '1 month' then 1 else 0 end)
+            as advances_not_paid_lag_1,
+        sum(case
+                when (datediff('day', fa.due_date, fa.settled_at) >= 14 or fa.settled_at is null)
+                    and fa.due_date >= oma.analysed_month - interval '2 months'
+                    and fa.due_date < oma.analysed_month - interval '1 month'
+                    then 1
+            end) as advances_not_paid_lag_2,
+        sum(case
+            when (datediff('day', fa.due_date, fa.settled_at) >= 14 or fa.settled_at is null)
+                and fa.due_date >= oma.analysed_month - interval '3 months'
+                and fa.due_date < oma.analysed_month - interval '2 months'
+                then 1
+            end) as advances_not_paid_lag_3,
+        sum(case when (datediff('day', fa.due_date, fa.settled_at) >= 14 or fa.settled_at is null)
+                and fa.due_date >= oma.analysed_month - interval '3 months' then 1 else 0 end)
+            as advances_not_paid_3_months,
+        sum(case when (datediff('day', fa.due_date, fa.settled_at) >= 14 or fa.settled_at is null)
+                and fa.due_date >= oma.analysed_month - interval '6 months' then 1 else 0 end)
+            as advances_not_paid_6_months,
+        sum(case when (datediff('day', fa.due_date, fa.settled_at) >= 14 or fa.settled_at is null)
+                and fa.due_date >= oma.analysed_month - interval '12 months' then 1 else 0 end)
+            as advances_not_paid_12_months
+    from
+        org_monthly_analysis as oma
+        left join {{ ref('dim_team') }} as te
+            on te.organization_id = oma.organization_id
+        left join {{ ref('stg_deel_public__contract') }} as c
+            on te.team_id = c.team_id
+        left join {{ ref('fact_advances') }} as fa
+            on c.contract_id = fa.contract_id
+    where
+        fa.created_at < oma.analysed_month
+    group by 1, 2
+),
+
 target as (
     select
         oma.organization_id,
@@ -621,6 +708,27 @@ select
     coalesce(npi.invoices_not_paid_3_months / ii.total_issued_invoices, 0) as ivoices_not_paid_3_months_share,
     coalesce(npi.invoices_not_paid_6_months / ii.total_issued_invoices, 0) as ivoices_not_paid_6_months_share,
     coalesce(npi.invoices_not_paid_12_months / ii.total_issued_invoices, 0) as ivoices_not_paid_12_months_share,
+    coalesce(a.total_created_advances, 0) as total_created_advances,
+    coalesce(a.advances_created_lag_1, 0) as advances_created_lag_1,
+    coalesce(a.advances_created_lag_2, 0) as advances_created_lag_2,
+    coalesce(a.advances_created_lag_3, 0) as advances_created_lag_3,
+    coalesce(a.advances_created_3_months, 0) as advances_created_3_months,
+    coalesce(a.advances_created_6_months, 0) as advances_created_6_months,
+    coalesce(a.advances_created_12_months, 0) as advances_created_12_months,
+    coalesce(a.total_overdue_advances, 0) as total_overdue_advances,
+    coalesce(a.advances_overdue_lag_1, 0) as advances_overdue_lag_1,
+    coalesce(a.advances_overdue_lag_2, 0) as advances_overdue_lag_2,
+    coalesce(a.advances_overdue_lag_3, 0) as advances_overdue_lag_3,
+    coalesce(a.advances_overdue_3_months, 0) as advances_overdue_3_months,
+    coalesce(a.advances_overdue_6_months, 0) as advances_overdue_6_months,
+    coalesce(a.advances_overdue_12_months, 0) as advances_overdue_12_months,
+    coalesce(a.total_not_paid_advances, 0) as total_not_paid_advances,
+    coalesce(a.advances_not_paid_lag_1, 0) as advances_not_paid_lag_1,
+    coalesce(a.advances_not_paid_lag_2, 0) as advances_not_paid_lag_2,
+    coalesce(a.advances_not_paid_lag_3, 0) as advances_not_paid_lag_3,
+    coalesce(a.advances_not_paid_3_months, 0) as advances_not_paid_3_months,
+    coalesce(a.advances_not_paid_6_months, 0) as advances_not_paid_6_months,
+    coalesce(a.advances_not_paid_12_months, 0) as advances_not_paid_12_months,
     coalesce(t.target_due_invoices, 0) as target_due_invoices,
     coalesce(t.target_overdue_invoices, 0) as target_overdue_invoices,
     coalesce(t.target_not_paid_invoices, 0) as target_not_paid_invoices,
@@ -671,7 +779,9 @@ left join overdue_invoices as oi
 left join not_paid_invoices as npi
     on oma.organization_id = npi.organization_id
     and oma.analysed_month = npi.analysed_month
+left join advances as a
+    on oma.organization_id = a.organization_id
+    and oma.analysed_month = a.analysed_month
 left join target as t
     on oma.organization_id = t.organization_id
     and oma.analysed_month = t.analysed_month
-
