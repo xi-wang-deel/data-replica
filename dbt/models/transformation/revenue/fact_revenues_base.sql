@@ -249,7 +249,7 @@ with revenue_union as (
 
     union all
     select
-        null as report_id,
+        report_id,
         transaction_id,
         invoice_id,
         invoice_oid,
@@ -558,7 +558,7 @@ with revenue_union as (
 
     union all
     select
-        null as report_id,
+        report_id,
         transaction_id,
         invoice_id,
         invoice_oid,
