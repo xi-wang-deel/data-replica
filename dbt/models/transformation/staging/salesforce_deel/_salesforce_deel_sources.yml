@@ -25,6 +25,7 @@ sources:
       - name: opportunity_line_items
       - name: campaign_member
       - name: campaigns
+      - name: product_2
 
     freshness:
       warn_after: {count: 24, period: hour}

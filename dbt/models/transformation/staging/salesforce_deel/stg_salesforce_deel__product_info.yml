@@ -1,0 +1,60 @@
+version: 2
+
+models:
+
+    - name: stg_salesforce_deel__product_info
+      description:  |
+        Data Owner: Kevyn Borges, Revenue 
+        
+        Slack Channel ID: C05B2CB4THD
+        
+        Staging model for product info from Salesforce. We use this to clarify the product in opportunity line items models.
+
+      columns:
+        - name: product_name_id
+          description: |
+            {{ doc("stg_salesforce_deel_product_info__product_name_id") }}
+
+        - name: product_name
+          description: |
+            {{ doc("stg_salesforce_deel_product_info__product_name") }}
+
+        - name: product_code
+          description: |
+            {{ doc("stg_salesforce_deel_product_info__product_code") }}
+
+        - name: description
+          description: |
+            {{ doc("stg_salesforce_deel_opportunity_contact_roles__description") }}
+
+        - name: is_active
+          description: |
+            {{ doc("stg_salesforce_deel_opportunity_contact_roles__is_active") }}
+
+        - name: created_by_id
+          description: |
+            {{ doc("stg_salesforce_deel_opportunity_contact_roles__created_by_id") }}
+
+        - name: product_created_at
+          description: |
+            {{ doc("stg_salesforce_deel_opportunity_contact_roles__product_created_at") }}
+
+        - name: product_last_modified_date
+          description: |
+            {{ doc("stg_salesforce_deel_opportunity_contact_roles__product_last_modified_date") }}
+
+        - name: last_modified_by_id
+          description: |
+            {{ doc("stg_salesforce_deel_opportunity_contact_roles__last_modified_by_id") }}
+
+        - name: family
+          description: |
+            {{ doc("stg_salesforce_deel_opportunity_contact_roles__family") }}
+
+        - name: billing
+          description: |
+            {{ doc("stg_salesforce_deel_opportunity_contact_roles__billing") }}
+
+        - name: product_type
+          description: |
+            {{ doc("stg_salesforce_deel_opportunity_contact_roles__product_type") }}
