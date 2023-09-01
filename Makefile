@@ -36,18 +36,18 @@ clean: ## Remove the virtual environment directory
 prepare-dbt: init-dbt-dir setup-env-vars ## Prepare the environment to run dbt locally
 
 init-dbt-dir:
-	@echo "Creating .dbt directory if it doesn't exist..." && \
-	test -d ~/.dbt || mkdir ~/.dbt && \
-	@echo "Creating or verifying profiles.yml..." && \
-	test -f ~/.dbt/profiles.yml || touch ~/.dbt/profiles.yml && \
+	@echo "Creating .dbt directory if it doesn't exist..." 
+	test -d ~/.dbt || mkdir ~/.dbt 
+	@echo "Creating or verifying profiles.yml..." 
+	test -f ~/.dbt/profiles.yml || touch ~/.dbt/profiles.yml 
 	@echo "To edit the profiles.yml file, run `code ~/.dbt/profiles.yml`"
 
 setup-env-vars: verify-zshrc
-	@echo "Exporting Snowflake environment variables to ~/.zshrc..." && \
-	echo "export SNOWFLAKE_ANALYTICS_DB=$(SNOWFLAKE_ANALYTICS_DB)" >> ~/.zshrc && \
-	echo "export SNOWFLAKE_TRANSFORMATION_DB=$(SNOWFLAKE_TRANSFORMATION_DB)" >> ~/.zshrc && \
-	echo "export SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB=$(SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB)" >> ~/.zshrc && \
-	echo "Updated ~/.zshrc with Snowflake environment variables"
+	@echo "Exporting Snowflake environment variables to ~/.zshrc..." 
+	@echo "export SNOWFLAKE_ANALYTICS_DB=$(SNOWFLAKE_ANALYTICS_DB)" >> ~/.zshrc 
+	@echo "export SNOWFLAKE_TRANSFORMATION_DB=$(SNOWFLAKE_TRANSFORMATION_DB)" >> ~/.zshrc 
+	@echo "export SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB=$(SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB)" >> ~/.zshrc 
+	@echo "Updated ~/.zshrc with Snowflake environment variables"
 
 verify-zshrc:
 	@test -f ~/.zshrc || (echo "Creating ~/.zshrc file..." && touch ~/.zshrc)
@@ -55,9 +55,9 @@ verify-zshrc:
 ####################################################################################################################
 # Setup sqlfluff
 
-prepare-sqlfluff:
-	@echo "Copying .sqlfluff file to user directory..."
-	cp dbt/.sqlfluff ~/
-	@echo "Modifying .sqlfluff in user directory..."
-	sed -i.bak '/\[sqlfluff:templater:dbt\]/,/\[/{/project_dir/ s/=.*/= dbt\//; /profiles_dir/d;}' ~/.sqlfluff
+prepare-sqlfluff: ## Prepare the environment to run sqlfluff locally
+	@echo "Copying .sqlfluff file to user directory..." 
+	cp dbt/.sqlfluff ~/ 
+	@echo "Modifying .sqlfluff in user directory..." 
+	sed -i.bak '/\[sqlfluff:templater:dbt\]/,/\[/{/project_dir/ s/=.*/= dbt\//; /profiles_dir/d;}' ~/.sqlfluff 
 	@echo "Modification done"
