@@ -12,6 +12,7 @@ with final as (
         id,
         applicant_id,
         company_id,
+        contract_id,
 
         --strings
         status,

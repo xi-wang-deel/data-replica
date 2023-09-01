@@ -57,7 +57,7 @@ final as (
         left join {{ ref('stg_deel_mobility__companies') }} as c
             on c.company_id = va.company_id
         left join {{ ref('stg_deel_mobility__contracts') }} as cs
-            on cs.applicant_id = va.applicant_id
+            on cs.id = va.contract_id
         left join {{ ref('stg_deel_public__contract') }} as stg_c
             on stg_c.contract_oid = cs.contract_oid
         left join {{ ref('base_eor_contracts') }} as bec
