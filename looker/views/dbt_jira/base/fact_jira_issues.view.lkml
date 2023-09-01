@@ -761,6 +761,13 @@ dimension_group: sla_start_timer{
     description: "Yes when ticket labeled as re-opened"
   }
 
+  dimension: is_oshd_related_to_gp_onboarding_hris {
+    label: "Is it related to GP Onboarding Integration (HRIS)?"
+    type: yesno
+    sql: ${TABLE}."IS_OSHD_RELATED_TO_GP_ONBOARDING_HRIS";;
+    description: "Value inserted in OSHD form to flag issues related to GP Onboarding- JIRA customfield_10429"
+  }
+
   dimension: contractor_name {
     type: string
     sql: ${TABLE}."CONTRACTOR_NAME" ;;

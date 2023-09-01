@@ -140,6 +140,20 @@ view: simplesat_hrx_nps_surveys {
     sql: ${TABLE}."SENTIMENT" ;;
   }
 
+  dimension: previous_customer_sentiment_in_survey {
+    label: "Previous Customers' Sentiment"
+    type: string
+    sql: ${TABLE}."PREVIOUS_CUSTOMER_SENTIMENT_IN_SURVEY" ;;
+    description: "Indicates the Customers' previous sentiment submitted in precedent survey"
+  }
+
+  dimension: is_converted_customer {
+    label: "Previous Customers' Sentiment"
+    type: yesno
+    sql: ${TABLE}."IS_CONVERTED_CUSTOMER";;
+    description: "Flags if a customer changed their sentiment from Positive to Negative/Neutral or from Negative/Neutral to Positive"
+  }
+
   dimension: session {
     type: string
     sql: ${TABLE}."SESSION" ;;

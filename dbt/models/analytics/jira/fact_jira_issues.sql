@@ -392,6 +392,7 @@ final as (
         ji.label_was_declined,
         ji.label_was_reopened,
         ji.has_linked_hoesd_issues,
+        ji.is_oshd_related_to_gp_onboarding_hris,
         core_ops_slas.is_coreops_sla_response_breached,
         core_ops_slas.is_coreops_sla_resolution_breached,
         core_ops_slas.is_any_coreops_sla_breached,
