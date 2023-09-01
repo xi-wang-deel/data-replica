@@ -99,8 +99,7 @@ final as (
 
     from gp_payroll_events
     left join gp_calendar
-        on gp_calendar.payroll_settings_id = gp_payroll_events.payroll_settings_id
-        and gp_calendar.cycle_start_date = gp_payroll_events.cycle_start_date
+        on gp_calendar.payroll_calendar_id = gp_payroll_events.payroll_calendar_id
     left join cycle_steps
         on gp_payroll_events.payroll_event_id = cycle_steps.payroll_event_id
     left join gp_payslip_published

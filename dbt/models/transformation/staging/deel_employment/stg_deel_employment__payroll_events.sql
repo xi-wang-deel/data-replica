@@ -15,6 +15,7 @@ with final as (
         payroll_settings_id,
         reference as payroll_cycle_reference,
         payroll_schedule_id,
+        payroll_calendar_id,
 
         -- Strings
         state,

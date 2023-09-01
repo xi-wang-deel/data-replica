@@ -24,6 +24,7 @@ final as (
         payroll_events.payroll_settings_id,
         payroll_events.payroll_cycle_reference,
         payroll_events.payroll_schedule_id,
+        payroll_events.payroll_calendar_id,
         payroll_settings.payroll_legal_entity_id,
         payroll_settings.icp_id,
 
