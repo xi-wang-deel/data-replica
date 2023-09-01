@@ -1,23 +1,34 @@
+-- fact_gp_employments_activity.sql
+
 {{ config(
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = 'product',
-    tags = ['hourly', 'product']
+    schema = 'global_payroll',
+    tags = ['hourly']
 ) }}
 
-with dim_month as (
-    select distinct date_trunc('month', date) as month
+with dim_date as (
+    select distinct date as date
     from {{ ref('dim_date') }}
     where date <= current_date()
 ),
 
 gp_employments as (
-    select *
-    from {{ ref('int_gp_employments_enriched') }}
+    select
+        employment_id,
+        contract_oid,
+        payroll_legal_entity_id,
+        gp_contract_id,
+        payroll_start_date_no_offcycle,
+        payroll_end_date_no_offcycle
+    from {{ ref('int_deel_employment_enriched') }}
+    where gp_contract_id is not null
 ),
 
 gp_contracts as (
-    select *
+    select
+        contract_oid,
+        organization_id
     from {{ ref('fact_contracts') }}
     where contract_type = 'global_payroll'
 ),
@@ -25,6 +36,7 @@ gp_contracts as (
 final as (
     select
         -- IDs
+        {{ dbt_utils.surrogate_key(['dim_date.date', 'gp_employments.contract_oid']) }} as _surrogate_key,
         gp_employments.employment_id,
         gp_employments.contract_oid,
         gp_employments.payroll_legal_entity_id,
@@ -35,12 +47,12 @@ final as (
         -- Numerics
         -- Booleans
         -- Dates
-        dim_month.month as activity_month
+        dim_date.date as activity_date
 
-    from dim_month
+    from dim_date
     inner join gp_employments
-        on dim_month.month >= gp_employments.activity_start_month
-            and dim_month.month <= gp_employments.activity_end_month
+        on dim_date.date >= gp_employments.payroll_start_date_no_offcycle
+            and dim_date.date <= gp_employments.payroll_end_date_no_offcycle
     left join gp_contracts
         on gp_employments.contract_oid = gp_contracts.contract_oid
 )

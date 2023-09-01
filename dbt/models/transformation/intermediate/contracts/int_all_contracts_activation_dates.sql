@@ -81,10 +81,10 @@ gp_activation_deactivation as (
     select
         c.contract_oid,
         c.contract_type_group,
-        to_timestamp_ntz(gp.first_cycle_generated_start_date) as activated_at, -- activation date based on deel starts doing payroll
-        to_timestamp_ntz(last_day(gp.last_cycle_generated_start_date)) as deactivated_at, -- deactivation date based on deel stops doing payroll
-        iff(current_timestamp() between gp.first_cycle_generated_start_date and last_day(gp.last_cycle_generated_start_date), true, false) as is_active_now
-    from {{ ref('int_gp_employments_enriched') }} gp
+        to_timestamp_ntz(gp.payroll_start_date_no_offcycle) as activated_at, -- activation date based on deel starts doing payroll
+        to_timestamp_ntz(gp.payroll_end_date_no_offcycle) as deactivated_at, -- deactivation date based on deel stops doing payroll
+        iff(current_timestamp() between gp.payroll_start_date_no_offcycle and gp.payroll_end_date_no_offcycle, true, false) as is_active_now
+    from {{ ref('int_deel_employment_enriched') }} gp
         left join all_contracts c
             on c.contract_oid = gp.contract_oid
     where
