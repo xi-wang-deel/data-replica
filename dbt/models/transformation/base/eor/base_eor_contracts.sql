@@ -309,8 +309,8 @@ final as (
                 else ec.proof_of_work_status
             end) as proof_of_work_status,
         coalesce(powm.expiration_date, pow.pow_expiration_date, ec.proof_of_work_expiration_date) as proof_of_work_expiration_date,
-        round(coalesce(es.management_fee_usd, iff(c.currency ilike 'USD%', es.management_fee, es.management_fee / cfpa.fx_rate))) as management_fee_usd,
-        es.management_fee,
+        round(coalesce(es.eor_management_fee_usd, es.management_fee_usd, iff(c.currency ilike 'USD%', es.management_fee, es.management_fee / cfpa.fx_rate))) as management_fee_usd,
+        coalesce(es.eor_management_fee, es.management_fee) as management_fee,
         es.health_benefit,
         es.variable,
         es.annual_variable_compensation,
