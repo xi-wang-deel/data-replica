@@ -244,6 +244,12 @@ explore: fact_fx_exposure {
       type: left_outer
       sql_on:  ${fact_treasury_account_balance_diffs.financial_account_id} = ${treasury_account.financial_account_id} ;;
     }
+    join: legal_entity {
+      from:  dim_treasury_deel_entity
+      relationship: many_to_one
+      type: left_outer
+      sql_on: ${treasury_account.treasury_legal_entity_id} = ${legal_entity.treasury_legal_entity_id} ;;
+    }
   }
 
 #
