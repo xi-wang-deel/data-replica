@@ -704,7 +704,7 @@ models:
   - name: dim_public_files
     description: |
       Owner: Orest Tokovenko, Platform Team
-      Slack Channel ID: U05NJ753JQK
+      Slack Channel ID: C05B5SLE8CX
       
       Table used by Platform to understand what kind of actions are applied to files and what files are generally used for
 
