@@ -213,7 +213,7 @@ explore: fact_fx_exposure {
     description: "Explore to calculate the volume of missing balances over time"
     join: treasury_account {
       from:  dim_treasury_account
-      view_label: "04. Treasury Account"
+      view_label: "03. Treasury Account"
       relationship: many_to_one
       type: left_outer
       sql_on:  ${fact_treasury_missing_balances.financial_account_id} = ${treasury_account.financial_account_id} ;;
@@ -228,28 +228,46 @@ explore: fact_fx_exposure {
     }
     join: legal_entity {
       from:  dim_treasury_deel_entity
-      view_label: "03. Treasury Legal Entity"
+      view_label: "04. Treasury Legal Entity"
       relationship: many_to_one
       type: left_outer
       sql_on: ${treasury_account.treasury_legal_entity_id} = ${legal_entity.treasury_legal_entity_id} ;;
+    }
+    join: treasury_financial_institution {
+      from: dim_treasury_financial_institution
+      view_label: "05. Treasury Financial Institution"
+      relationship: many_to_one
+      type: left_outer
+      sql_on: ${treasury_financial_institution.financial_institution_id} = ${treasury_account.financial_institution_id} ;;
     }
   }
 
   explore: fact_treasury_account_balance_diffs {
     label: "Treasury Account Balance Diff"
+    view_label: "01. Treasury Account Balance Diff"
     description: "Capturing treasury account balance differences"
     join: treasury_account {
       from:  dim_treasury_account
+      view_label: "02. Treasury Account"
       relationship: many_to_one
       type: left_outer
       sql_on:  ${fact_treasury_account_balance_diffs.financial_account_id} = ${treasury_account.financial_account_id} ;;
     }
     join: legal_entity {
       from:  dim_treasury_deel_entity
+      view_label: "03. Treasury Entity Deel"
       relationship: many_to_one
       type: left_outer
       sql_on: ${treasury_account.treasury_legal_entity_id} = ${legal_entity.treasury_legal_entity_id} ;;
     }
+    join: treasury_financial_institution {
+      from: dim_treasury_financial_institution
+      view_label: "04. Treasury Financial Institution"
+      relationship: many_to_one
+      type: left_outer
+      sql_on: ${treasury_financial_institution.financial_institution_id} = ${treasury_account.financial_institution_id} ;;
+    }
+
   }
 
 #
