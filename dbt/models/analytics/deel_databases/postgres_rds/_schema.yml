@@ -1065,6 +1065,12 @@ models:
       - name: city
         description: "In which city the entity has been registered"
 
+      - name: is_gp_plugin_enabled
+        description: "True if legal entity enabled GP plugin integration"
+
+      - name: gp_plugin_enabled_at
+        description: "Time when legal entity enabled GP plugin integration"
+
   - name: dim_organization
     description:  |
       Data Owner: Elijah Evans, Platform Team

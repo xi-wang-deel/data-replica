@@ -29,3 +29,10 @@ models:
             - profile_id
             - team_id
             - profile_type
+
+  - name: base_legal_entities
+    description: Base legal entities table
+    columns:
+      - name: legal_entity_id
+        tests:
+          - unique
