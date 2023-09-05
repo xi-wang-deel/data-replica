@@ -198,6 +198,18 @@ view: deel_mobility_visa_immigration_assessments {
     sql: ${TABLE}."TOTAL_HOURS_TO_PROCESS_VIA" ;;
   }
 
+  dimension: hours_to_process_via_actionable_by_deel {
+    type: number
+    value_format_name: decimal_2
+    sql: ${TABLE}."HOURS_TO_PROCESS_VIA_ACTIONABLE_BY_DEEL" ;;
+  }
+
+  dimension: hours_to_first_response {
+    type: number
+    value_format_name: decimal_1
+    sql: ${TABLE}."HOURS_TO_FIRST_RESPONSE" ;;
+  }
+
   dimension_group: via_decision {
     type: time
     timeframes: [

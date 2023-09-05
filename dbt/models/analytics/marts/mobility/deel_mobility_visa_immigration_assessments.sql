@@ -42,7 +42,8 @@ pivot_via_stage_duration as (
         hours_in_waiting_assignment + hours_in_backlog + hours_in_waiting_fee_payment +
             hours_in_waiting_fee_approval + hours_in_waiting_information + hours_in_employee_update + hours_in_in_progress +
             hours_in_ineligible + hours_in_done + hours_in_reopened
-        as total_hours_to_process_via
+        as total_hours_to_process_via,
+        hours_in_backlog + hours_in_in_progress as hours_to_process_via_actionable_by_deel
     from int_via_sd
         pivot(sum(hours_to_process) for
             status in ('WAITING_ASSIGNMENT', 'BACKLOG', 'WAITING_FEE_PAYMENT', 'WAITING_FEE_APPROVAL', 'WAITING_INFORMATION',
@@ -87,6 +88,7 @@ final as (
         vsd.hours_in_done,
         vsd.hours_in_reopened,
         vsd.total_hours_to_process_via,
+        vsd.hours_to_process_via_actionable_by_deel,
         vdd.via_decision_date,
         t.waiting_assignment_first_timestamp,
         t.waiting_assignment_last_timestamp,
@@ -105,7 +107,8 @@ final as (
         t.completed_first_timestamp,
         t.cancelled_first_timestamp,
         via.created_at,
-        via.updated_at
+        via.updated_at,
+        round(datediff(minutes, via.created_at, t.in_progress_first_timestamp) / 60, 1) as hours_to_first_response
     from
         {{ ref('stg_deel_mobility__visa_immigration_assessments') }} as via
         left join pivot_via_stage_duration as vsd

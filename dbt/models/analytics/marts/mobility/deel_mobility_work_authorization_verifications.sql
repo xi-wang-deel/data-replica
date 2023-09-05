@@ -43,7 +43,8 @@ pivot_wav_stage_duration as (
         hours_in_waiting_assignment + hours_in_backlog + hours_in_waiting_legal + hours_in_waiting_employee_info +
             hours_in_waiting_employee_document + hours_in_waiting_partner + hours_in_in_progress + hours_in_rejected
             + hours_in_approved + hours_in_reopened + hours_in_waiting_submission
-        as total_hours_to_process_wav
+        as total_hours_to_process_wav,
+        hours_in_backlog + hours_in_in_progress as hours_to_process_wav_actionable_by_deel
     from int_wav_sd
         pivot(sum(hours_to_process) for
             status in ('WAITING_ASSIGNMENT', 'BACKLOG', 'WAITING_LEGAL', 'WAITING_EMPLOYEE_INFO', 'WAITING_SUBMISSION', 'WAITING_EMPLOYEE_DOCUMENT', 'WAITING_PARTNER',
@@ -87,6 +88,7 @@ final as (
         wsd.hours_in_reopened,
         wsd.hours_in_waiting_submission,
         wsd.total_hours_to_process_wav,
+        wsd.hours_to_process_wav_actionable_by_deel,
         wdd.wav_decision_date,
         t.waiting_assignment_first_timestamp,
         t.waiting_assignment_last_timestamp,
@@ -105,7 +107,8 @@ final as (
         t.approved_first_timestamp,
         t.cancelled_first_timestamp,
         wav.created_at,
-        wav.updated_at
+        wav.updated_at,
+        round(datediff(minutes, wav.created_at, t.in_progress_first_timestamp) / 60, 1) as hours_to_first_response
     from
         {{ ref('stg_deel_mobility__work_authorization_verifications') }} as wav
         left join {{ ref('stg_deel_mobility__contracts') }} as cs

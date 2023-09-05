@@ -204,6 +204,18 @@ view: deel_mobility_work_authorization_verifications {
     sql: ${TABLE}."TOTAL_HOURS_TO_PROCESS_WAV" ;;
   }
 
+  dimension: hours_to_process_wav_actionable_by_deel {
+    type: number
+    value_format_name: decimal_2
+    sql: ${TABLE}."HOURS_TO_PROCESS_WAV_ACTIONABLE_BY_DEEL" ;;
+  }
+
+  dimension: hours_to_first_response {
+    type: number
+    value_format_name: decimal_1
+    sql: ${TABLE}."HOURS_TO_FIRST_RESPONSE" ;;
+  }
+
   dimension_group:  wav_decision {
     type: time
     timeframes: [
