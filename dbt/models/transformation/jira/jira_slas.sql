@@ -4,6 +4,7 @@
     tags = ["jira"]
 ) }}
 
+with original_query as (
 select distinct
     ji.id as issue_id,
     fd.name as sla_name,
@@ -28,3 +29,41 @@ from -- noqa: PRS
     left join {{ source('jira','field') }} as fd
         on fd.id = ifh.field_id
 where ji._fivetran_deleted = false
+),
+
+sla_initial_product_review as (
+    select
+        *,
+        row_number() over (partition by issue_id,sla_name order by sla_start_time desc) as row_number -- to get the latest record as 1
+        from original_query
+    where sla_name = 'Initial product review'
+),
+
+sla_initial_product_review_last_record as (
+    select
+        issue_id,
+        sla_name,
+        sla_start_time,
+        sla_stop_time,
+        is_sla_breached,
+        sla_goal_duration_hs,
+        sla_remaining_time_hs,
+        elapsed_time_business_hs_open,
+        elapsed_time_calendar_hs_open,
+        is_sla_paused
+    from sla_initial_product_review
+    where row_number = 1
+),
+
+union_all as (
+    select *
+    from original_query
+    where sla_name != 'Initial product review'
+        or sla_name is null
+    union all
+    select *
+    from sla_initial_product_review_last_record
+)
+
+select *
+from union_all

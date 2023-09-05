@@ -1805,6 +1805,44 @@ measure: count_cs_dev_tickets {
     drill_fields: [issue_detail*]
   }
 
+# Product Feedback Program - Metrics
+
+  measure: count_product_feedback_initial_product_review_breached{
+    type: count_distinct
+    label: "Product Feedback - Initial Product Review - SLA breached"
+    sql: CASE WHEN ${jira_slas.sla_name} = 'Initial product review' and ${jira_slas.is_sla_breached} = 'Yes' then ${issue_key} end;;
+    description: "Count the distinct Product feedback tickets for which the initial product review was breached"
+    filters: [jira_slas.sla_name: "Initial product review", jira_slas.is_sla_breached: "Yes"]
+    drill_fields: [issue_detail*]
+  }
+
+  measure: count_product_feedback_initial_product_review_not_breached{
+    type: count_distinct
+    label: "Product Feedback - Initial Product Review - SLA NOT breached"
+    sql: CASE WHEN ${jira_slas.sla_name} = 'Initial product review' and ${jira_slas.is_sla_breached} = 'No' then ${issue_key} end;;
+    description: "Count the distinct Product feedback tickets for which the initial product review was NOT breached"
+    filters: [jira_slas.sla_name: "Initial product review", jira_slas.is_sla_breached: "No"]
+    drill_fields: [issue_detail*]
+  }
+
+  measure: product_feedback_initial_product_review_sla_not_breached_ratio{
+    type: number
+    value_format: "0.0%"
+    label: "Product Feedback - Initial Product Review SLA NOT breached - Ratio %"
+    sql: ${count_product_feedback_initial_product_review_not_breached} / ${count};;
+    description: "Ratio between the Initial Product Review SLA tickets which were not breached and total ticket"
+    drill_fields: [issue_detail*]
+  }
+
+  measure: product_feedback_initial_product_review_sla_breached_ratio{
+    type: number
+    value_format: "0.0%"
+    label: "Product Feedback - Initial Product Review SLA breached - Ratio %"
+    sql: ${count_product_feedback_initial_product_review_breached} / ${count};;
+    description: "Ratio between the breached Initial Product Review SLA tickets and total ticket"
+    drill_fields: [issue_detail*]
+  }
+
 ################################
 #  GLOBAL MOBILITY MEASURES    #
 ################################
