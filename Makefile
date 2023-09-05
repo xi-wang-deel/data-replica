@@ -40,7 +40,7 @@ init-dbt-dir:
 	test -d ~/.dbt || mkdir ~/.dbt 
 	@echo "Creating or verifying profiles.yml..." 
 	test -f ~/.dbt/profiles.yml || touch ~/.dbt/profiles.yml 
-	@echo "To edit the profiles.yml file, run `code ~/.dbt/profiles.yml`"
+	@echo "To edit the profiles.yml file, run `open ~/.dbt/profiles.yml`"
 
 setup-env-vars: verify-zshrc
 	@echo "Exporting Snowflake environment variables to ~/.zshrc..." 
