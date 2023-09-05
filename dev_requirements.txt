@@ -1,4 +1,4 @@
-snowflake-connector-python==2.7.9
+snowflake-connector-python[secure-local-storage]==2.7.9
 markupsafe==1.1.1
 dbt-core==1.2.4
 dbt-snowflake==1.2.0
