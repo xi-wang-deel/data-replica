@@ -4,12 +4,6 @@ sources:
   - name: salesforce
     database: RAW
     tables:
-      - name: campaign
-      - name: opportunity_line_item
-
-  - name: salesforce
-    database: RAW
-    tables:
       - name: lead
       - name: opportunity
       - name: account
@@ -22,9 +16,9 @@ sources:
       - name: account_team_member
       - name: record_type
       - name: opportunity_contact_role
-      - name: opportunity_line_items
+      - name: opportunity_line_item
       - name: campaign_member
-      - name: campaigns
+      - name: campaign
       - name: product_2
 
     freshness:
