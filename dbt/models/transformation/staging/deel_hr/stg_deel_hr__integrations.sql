@@ -61,7 +61,10 @@ final as (
             coalesce(i.deletedat, i._fivetran_synced),
             null
         ) as deleted_at,
-        ia.activated_at
+        ia.activated_at,
+
+        -- Semi-structured data
+        i.settings
 
     from
         {{ source('deel_hr', 'integrations') }} as i

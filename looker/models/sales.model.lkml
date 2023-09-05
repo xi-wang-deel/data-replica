@@ -292,11 +292,11 @@ explore: RevOps_DP_rev {
     sql_where: ${revenue_stream.revenue_stream_id} = 9 ;;
   }
 
-  join: eor_grid_revenue_details {
-    from: fact_eor_revenue_grid
+  join: eor_benefit_revenue_details {
+    from: fact_eor_benefit_revenues_extend
     type: left_outer
     relationship: many_to_one
-    sql_on: ${revenues.invoice_id} = ${eor_grid_revenue_details.invoice_id} ;;
+    sql_on: ${revenues.invoice_id} = ${eor_benefit_revenue_details.invoice_id} ;;
     sql_where: ${revenue_stream.revenue_stream_id} = 10 ;;
   }
   join: eor_contracts {
@@ -304,7 +304,7 @@ explore: RevOps_DP_rev {
     fields: [eor_contracts.health_plan_enrolled_month, eor_contracts.health_insurance_plan_status, eor_contracts.end_month]
     type: left_outer
     relationship: many_to_one
-    sql_on: ${eor_grid_revenue_details.contract_id} = ${eor_contracts.contract_id} ;;
+    sql_on: ${eor_benefit_revenue_details.contract_id} = ${eor_contracts.contract_id} ;;
   }
 
   join: contracts {

@@ -1,0 +1,41 @@
+version: 2
+
+models:
+
+  - name: rpt_net_revenue_retention_agg
+    description: |
+      Data Owner: Trevor Pahigian, Revenue & Growth
+      
+      Slack Channel ID: C05B2CB4THD
+      
+      This model is in development.
+      
+      The purpose of this reporting model is to provide different aggregate perspectives for net revenue retention. A record represents a given month of MRR activity for a given organization.      
+
+    columns:
+      - name: unique_key
+        description: "Unique Key for each row"
+        tests:
+          - unique
+          - not_null
+
+      - name: analysed_month
+        description: 'Month of revenue activity, using revenue date from the revenues table'
+
+      - name: organization_id
+        description: 'Unique identifier on Deel Admin'
+
+      - name: mrr_in_usd
+        description: 'Revenues realized from revenue streams labeled as Monthly Recurring Revenue'
+
+      - name: mrr_expected_quarter
+        description: 'Total from multiplying the MRR realized 2 months prior by 3'
+
+      - name: mrr_expected_year
+        description: 'Total from multiplying the MRR realized 11 months prior by 12'
+
+      - name: mrr_realized_quarter
+        description: 'Total MRR realized in the rolling 3 months, presented for every month of activity'
+
+      - name: mrr_realized_year
+        description: 'Total MRR realized in the rolling 12 months, presented for every month of activity'

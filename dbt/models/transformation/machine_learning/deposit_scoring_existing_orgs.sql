@@ -383,25 +383,25 @@ issued_invoices as (
         i.organization_id,
         oma.analysed_month,
         count(*) as total_issued_invoices,
-        min(i.issued_at) as first_invoice_issued_at,
-        max(i.issued_at) as last_invoice_issued_at,
-        sum(case when i.issued_at >= oma.analysed_month - interval '1 month' then 1 else 0 end)
+        min(i.due_date) as first_invoice_issued_at,
+        max(i.due_date) as last_invoice_issued_at,
+        sum(case when i.due_date::date >= oma.analysed_month - interval '1 month' then 1 else 0 end)
             as invoices_issued_lag_1,
         sum(case
-                when i.issued_at >= oma.analysed_month - interval '2 months'
-                    and i.issued_at < oma.analysed_month - interval '1 month'
+                when i.due_date::date >= oma.analysed_month - interval '2 months'
+                    and i.due_date::date < oma.analysed_month - interval '1 month'
                     then 1
             end) as invoices_issued_lag_2,
         sum(case
-            when i.issued_at >= oma.analysed_month - interval '3 months'
-                and i.issued_at < oma.analysed_month - interval '2 months'
+            when i.due_date::date >= oma.analysed_month - interval '3 months'
+                and i.due_date::date < oma.analysed_month - interval '2 months'
                 then 1
             end) as invoices_issued_lag_3,
-        sum(case when i.issued_at >= oma.analysed_month - interval '3 months' then 1 else 0 end)
+        sum(case when i.due_date::date >= oma.analysed_month - interval '3 months' then 1 else 0 end)
             as invoices_issued_3_months,
-        sum(case when i.issued_at >= oma.analysed_month - interval '6 months' then 1 else 0 end)
+        sum(case when i.due_date::date >= oma.analysed_month - interval '6 months' then 1 else 0 end)
             as invoices_issued_6_months,
-        sum(case when i.issued_at >= oma.analysed_month - interval '12 months' then 1 else 0 end)
+        sum(case when i.due_date::date >= oma.analysed_month - interval '12 months' then 1 else 0 end)
             as invoices_issued_12_months
     from
         org_monthly_analysis as oma
@@ -410,7 +410,7 @@ issued_invoices as (
     where
         i.type = 'PAYMENT'
         and i.is_parent_invoice = false
-        and i.issued_at < oma.analysed_month
+        and i.due_date::date < oma.analysed_month
     group by 1, 2
 ),
 
@@ -421,23 +421,23 @@ overdue_invoices as (
         count(*) as total_overdue_invoices,
         min(i.due_date) as first_invoice_overdue_at,
         max(i.due_date) as last_invoice_overdue_at,
-        sum(case when i.due_date >= oma.analysed_month - interval '1 month' then 1 else 0 end)
+        sum(case when i.due_date::date >= oma.analysed_month - interval '1 month' then 1 else 0 end)
             as invoices_overdue_lag_1,
         sum(case
-                when i.due_date >= oma.analysed_month - interval '2 months'
-                    and i.due_date < oma.analysed_month - interval '1 month'
+                when i.due_date::date >= oma.analysed_month - interval '2 months'
+                    and i.due_date::date < oma.analysed_month - interval '1 month'
                     then 1
             end) as invoices_overdue_lag_2,
         sum(case
-            when i.due_date >= oma.analysed_month - interval '3 months'
-                and i.due_date < oma.analysed_month - interval '2 months'
+            when i.due_date::date >= oma.analysed_month - interval '3 months'
+                and i.due_date::date < oma.analysed_month - interval '2 months'
                 then 1
             end) as invoices_overdue_lag_3,
-        sum(case when i.due_date >= oma.analysed_month - interval '3 months' then 1 else 0 end)
+        sum(case when i.due_date::date >= oma.analysed_month - interval '3 months' then 1 else 0 end)
             as invoices_overdue_3_months,
-        sum(case when i.due_date >= oma.analysed_month - interval '6 months' then 1 else 0 end)
+        sum(case when i.due_date::date >= oma.analysed_month - interval '6 months' then 1 else 0 end)
             as invoices_overdue_6_months,
-        sum(case when i.due_date >= oma.analysed_month - interval '12 months' then 1 else 0 end)
+        sum(case when i.due_date::date >= oma.analysed_month - interval '12 months' then 1 else 0 end)
             as invoices_overdue_12_months,
         avg(datediff('day', i.due_date, i.paid_at)) as avg_days_overdue_invoice,
         avg(datediff('day', i.due_date, i.paid_at)) as median_days_overdue_invoice
@@ -449,7 +449,7 @@ overdue_invoices as (
         i.paid_at::date > i.due_date::date
         and i.type = 'PAYMENT'
         and i.is_parent_invoice = false
-        and i.due_date < oma.analysed_month
+        and i.due_date::date < oma.analysed_month
     group by 1, 2
 ),
 
@@ -460,23 +460,23 @@ not_paid_invoices as (
         count(*) as total_not_paid_invoices,
         min(i.due_date) as first_invoice_not_paid_at,
         max(i.due_date) as last_invoice_not_paid_at,
-        sum(case when i.due_date >= oma.analysed_month - interval '1 month' then 1 else 0 end)
+        sum(case when i.due_date::date >= oma.analysed_month - interval '1 month' then 1 else 0 end)
             as invoices_not_paid_lag_1,
         sum(case
-                when i.due_date >= oma.analysed_month - interval '2 months'
-                    and i.due_date < oma.analysed_month - interval '1 month'
+                when i.due_date::date >= oma.analysed_month - interval '2 months'
+                    and i.due_date::date < oma.analysed_month - interval '1 month'
                     then 1
             end) as invoices_not_paid_lag_2,
         sum(case
-            when i.due_date >= oma.analysed_month - interval '3 months'
-                and i.due_date < oma.analysed_month - interval '2 months'
+            when i.due_date::date >= oma.analysed_month - interval '3 months'
+                and i.due_date::date < oma.analysed_month - interval '2 months'
                 then 1
             end) as invoices_not_paid_lag_3,
-        sum(case when i.due_date >= oma.analysed_month - interval '3 months' then 1 else 0 end)
+        sum(case when i.due_date::date >= oma.analysed_month - interval '3 months' then 1 else 0 end)
             as invoices_not_paid_3_months,
-        sum(case when i.due_date >= oma.analysed_month - interval '6 months' then 1 else 0 end)
+        sum(case when i.due_date::date >= oma.analysed_month - interval '6 months' then 1 else 0 end)
             as invoices_not_paid_6_months,
-        sum(case when i.due_date >= oma.analysed_month - interval '12 months' then 1 else 0 end)
+        sum(case when i.due_date::date >= oma.analysed_month - interval '12 months' then 1 else 0 end)
             as invoices_not_paid_12_months
     from
         org_monthly_analysis as oma
@@ -486,7 +486,7 @@ not_paid_invoices as (
         (datediff('day', i.due_date, i.paid_at) >= 14 or i.paid_at is null)
         and i.type = 'PAYMENT'
         and i.is_parent_invoice = false
-        and i.due_date < oma.analysed_month
+        and i.due_date::date < oma.analysed_month
     group by 1, 2
 ),
 

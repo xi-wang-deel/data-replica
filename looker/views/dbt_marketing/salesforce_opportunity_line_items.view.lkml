@@ -34,6 +34,11 @@ view: salesforce_opportunity_line_items {
     sql: ${TABLE}."LINE_ITEM_NAME" ;;
   }
 
+  dimension: product_name {
+    type: string
+    sql: ${TABLE}."PRODUCT_NAME" ;;
+  }
+
   measure: line_item_quantity {
     type: sum
     sql: ${TABLE}."LINE_ITEM_QUANTITY" ;;

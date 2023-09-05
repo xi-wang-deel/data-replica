@@ -145,11 +145,11 @@ explore: revenues {
     sql_on: ${revenues.invoice_id} = ${eor_revenue_details.invoice_id} AND ${revenue_stream.revenue_stream_id} in (9, 38);;
   }
 
-  join: eor_grid_revenue_details {
-    from: fact_eor_revenue_grid
+  join: eor_benefit_revenue_details {
+    from: fact_eor_benefit_revenues_extend
     type: full_outer
     relationship: many_to_one
-    sql_on: ${revenues.invoice_id} = ${eor_grid_revenue_details.invoice_id} and ${revenue_stream.revenue_stream_id} = 10 ;;
+    sql_on: ${revenues.invoice_id} = ${eor_benefit_revenue_details.invoice_id} and ${revenue_stream.revenue_stream_id} = 10 ;;
   }
 
   join: eor_contracts {

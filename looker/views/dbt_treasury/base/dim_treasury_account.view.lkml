@@ -24,7 +24,6 @@ view: dim_treasury_account {
 
   dimension: financial_institution_id {
     type: number
-    hidden: yes
     sql: ${TABLE}."FINANCIAL_INSTITUTION_ID" ;;
   }
 

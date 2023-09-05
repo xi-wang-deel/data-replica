@@ -1,4 +1,4 @@
--- fincrime_individual_risk_scoring_features.sql
+-- fincrime_profile_risk_scoring_features.sql
 
 {{ config(
     materialized = 'table',
@@ -361,7 +361,7 @@ onboarding_info as (
     from 
         {{ ref('dim_signup_and_onboarding_steps') }}
     where 
-        profile_type = 'contractor'
+        profile_type in ('contractor', 'client')
     qualify row_num = 1 -- for every onboarding status keep the last one
 ),
 
@@ -370,6 +370,7 @@ profile_info as (
     select
         profile_id,
         user_id,
+        profile_type,
         case when created_at > dateadd(month, -1, current_date()) then 1 else -1 end as score_recent,
         case when last_login > dateadd(month, -1, current_date()) then -1 else 0 end as score_login_recent,
         case when kyc = 'approved' then -1 when kyc = 'rejected' then 1 else 0 end as score_kyc_status,
@@ -382,7 +383,7 @@ profile_info as (
     from
         {{ ref('stg_deel_public__profile') }}
     where
-        profile_type = 'contractor' --and profile_id > 800000
+        profile_type in ('contractor', 'client') --and profile_id > 800000
 ),
 
 -- Profile pre-combined information
@@ -412,6 +413,7 @@ profile_pre_combined_info as (
 select
     -- General
     p.profile_id,
+    p.profile_type,
     u.is_blocked, -- To give max risk if blocked
     -- Helper
     p.created_at,

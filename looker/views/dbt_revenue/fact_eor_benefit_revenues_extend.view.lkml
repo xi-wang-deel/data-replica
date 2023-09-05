@@ -1,5 +1,5 @@
-view: fact_eor_revenue_grid {
-  sql_table_name: "DBT_REVENUE"."FACT_EOR_REVENUE_GRID"
+view: fact_eor_benefit_revenues_extend {
+  sql_table_name: "DBT_REVENUE"."FACT_EOR_BENEFIT_REVENUES"
     ;;
 
   dimension: report_id {

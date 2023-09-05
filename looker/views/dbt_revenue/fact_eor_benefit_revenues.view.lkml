@@ -14,7 +14,7 @@ view: fact_eor_benefit_revenues {
       quarter,
       year
     ]
-    sql: CAST(${TABLE}."DATE_MONTH" AS TIMESTAMP_NTZ) ;;
+    sql: CAST(${TABLE}."INVOICE_ISSUED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
   dimension: health_fee_usd {
@@ -26,18 +26,6 @@ view: fact_eor_benefit_revenues {
   dimension: pension_fee_usd {
     type: number
     sql: ${TABLE}."PENSION_FEE_USD" ;;
-    value_format_name: currency_value_format
-  }
-
-  dimension: revenue_premium_share_usd {
-    type: number
-    sql: ${TABLE}."REVENUE_PREMIUM_SHARE_USD" ;;
-    value_format_name: currency_value_format
-  }
-
-  dimension: premium_usd {
-    type: number
-    sql: ${TABLE}."PREMIUM_USD" ;;
     value_format_name: currency_value_format
   }
 
@@ -53,15 +41,9 @@ view: fact_eor_benefit_revenues {
     hidden: yes
   }
 
-  dimension: premium_share_contract {
-    type: string
-    sql: case when ${revenue_premium_share_usd} != 0 then ${contract_id} else null end ;;
-    hidden: yes
-  }
-
   dimension: total_benefits_revenue_usd {
     type: number
-    sql: coalesce(${pension_fee_usd}, 0) + coalesce(${health_fee_usd}, 0) + coalesce(${revenue_premium_share_usd}, 0) ;;
+    sql: coalesce(${pension_fee_usd}, 0) + coalesce(${health_fee_usd}, 0)  ;;
     value_format_name: currency_value_format
   }
 
@@ -74,12 +56,6 @@ view: fact_eor_benefit_revenues {
   measure: count_pension_contracts {
     type: count_distinct
     sql: ${pension_contract} ;;
-    drill_fields: [detail*]
-  }
-
-  measure: count_premium_share_contracts {
-    type: count_distinct
-    sql: ${premium_share_contract} ;;
     drill_fields: [detail*]
   }
 
@@ -97,12 +73,6 @@ view: fact_eor_benefit_revenues {
     drill_fields: [detail*]
   }
 
-  measure: sum_revenue_premium_share_usd {
-    type: sum
-    sql: ${revenue_premium_share_usd} ;;
-    value_format_name: currency_value_format
-    drill_fields: [detail*]
-  }
 
   measure: sum_total_benefits_revenue_usd {
     type: sum
@@ -132,8 +102,6 @@ view: fact_eor_benefit_revenues {
       date_month_month,
       health_fee_usd,
       pension_fee_usd,
-      revenue_premium_share_usd,
-      premium_usd,
       sum_total_benefits_revenue_usd
     ]
   }

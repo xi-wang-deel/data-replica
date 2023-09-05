@@ -206,11 +206,11 @@ explore: revenue {
     sql_on: ${fact_revenue_ro_extend.invoice_id} = ${eor_revenue_details.invoice_id} AND ${revenue_stream.revenue_stream_id} = 9;;
   }
 
-  join: eor_grid_revenue_details {
-    from: fact_eor_revenue_grid
+  join: eor_benefit_revenue_details {
+    from: fact_eor_benefit_revenues_extend
     type: full_outer
     relationship: many_to_one
-    sql_on: ${fact_revenue_ro_extend.invoice_id} = ${eor_grid_revenue_details.invoice_id} and ${revenue_stream.revenue_stream_id} = 10 ;;
+    sql_on: ${fact_revenue_ro_extend.invoice_id} = ${eor_benefit_revenue_details.invoice_id} and ${revenue_stream.revenue_stream_id} = 10 ;;
   }
 
   join: eor_contracts {
@@ -218,7 +218,7 @@ explore: revenue {
     fields: [eor_contracts.health_plan_enrolled_month, eor_contracts.health_insurance_plan_status, eor_contracts.end_month]
     type: left_outer
     relationship: many_to_one
-    sql_on: ${eor_grid_revenue_details.contract_id} = ${eor_contracts.contract_id} ;;
+    sql_on: ${eor_benefit_revenue_details.contract_id} = ${eor_contracts.contract_id} ;;
   }
 
   join: contracts {
@@ -226,7 +226,7 @@ explore: revenue {
     fields: [contracts.status, contracts.is_active_now, contracts.contract_type, contracts.contract_type_group, contracts.contract_label]
     type: left_outer
     relationship: many_to_one
-    sql_on: ${eor_grid_revenue_details.contract_id} = ${contracts.contract_id} ;;
+    sql_on: ${eor_benefit_revenue_details.contract_id} = ${contracts.contract_id} ;;
   }
 
   join: saas_fees_details {
