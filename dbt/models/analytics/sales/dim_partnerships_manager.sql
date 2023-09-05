@@ -70,9 +70,7 @@ ref_code_partnership_manager as (
         coalesce(u.partner_manager,rcpm.ref_code_partnership_manager) as partnership_manager,
         coalesce(asa.partner_priority, rcpm.ref_code_partner_priority) as partner_priority,
         ot.opportunity_id as partnership_team_opportunity_id,
-        coalesce(ot.op_team_partnership_manager,
-            u.partner_manager,
-            rcpm.ref_code_partnership_manager) as opportunity_team_partnership_manager,
+        ot.op_team_partnership_manager as opportunity_team_partnership_manager,
         at.account_team_partnership_manager,
         coalesce(opportunity_team_partnership_manager, partnership_manager) as true_partner_manager
     from
