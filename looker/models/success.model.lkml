@@ -214,6 +214,17 @@ explore: vitally_notes_api {
   }
 }
 
+explore: rpt_net_revenue_retention_agg {
+  label: "Net Revenue Retention (TESTING)"
+  view_label: "Net Revenue Retention"
+  join: dim_organization {
+    view_label: "Organization"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${rpt_net_revenue_retention_agg.organization_id} = ${dim_organization.id} ;;
+  }
+}
+
 named_value_format: currency_value_format {
   value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
 }
