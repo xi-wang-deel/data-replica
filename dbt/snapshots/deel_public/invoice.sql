@@ -18,9 +18,15 @@ with final as (
         contract_id,
         contractor_id as contractor_profile_id,
         user_id as profile_id,
+        recipient_legal_entity_id,
+        sender_legal_entity_id,
         status,
         shield_shielded_status,
         amount,
+        currency,
+        payment_currency,
+        due_date,
+        issued_at,
         created_at,
         updated_at,
         deleted_at,
@@ -31,5 +37,6 @@ with final as (
 
 select *
 from final
+where 1 = 2
 
 {% endsnapshot %}
