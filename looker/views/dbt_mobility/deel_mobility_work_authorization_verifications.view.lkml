@@ -187,6 +187,12 @@ view: deel_mobility_work_authorization_verifications {
     sql: ${TABLE}."HOURS_IN_REOPENED" ;;
   }
 
+  dimension: hours_in_waiting_submission {
+    type: number
+    value_format: "0.##"
+    sql: ${TABLE}."HOURS_IN_WAITING_SUBMISSION" ;;
+  }
+
   dimension: hours_to_process_via {
     type: number
     value_format: "0.##"
@@ -404,6 +410,13 @@ view: deel_mobility_work_authorization_verifications {
     type: average
     value_format: "0.##"
     sql: ${hours_in_reopened} ;;
+    drill_fields: [wav_drill_set*]
+  }
+
+  measure: avg_hours_in_waiting_submission {
+    type: average
+    value_format: "0.##"
+    sql: ${hours_in_waiting_submission} ;;
     drill_fields: [wav_drill_set*]
   }
 
