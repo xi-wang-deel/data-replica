@@ -4,7 +4,8 @@
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'netsuite',
-    tags = ['netsuite', 'hourly']
+    tags = ['netsuite', 'hourly'],
+    enabled = false
 ) }}
 
 --  Contractor Invoice Creation to Client (row 4 - event 1)

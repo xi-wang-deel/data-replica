@@ -4,7 +4,8 @@
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'netsuite',
-    tags = ['netsuite', 'hourly']
+    tags = ['netsuite', 'hourly'],
+    enabled = false
 ) }}
 
 --  EOR Revenue recognition in the subsidiary - (row 44 - event 2)

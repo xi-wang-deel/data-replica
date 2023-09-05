@@ -7,7 +7,7 @@
 with fx_rates as (
     select
         i.invoice_id,
-        i.conversion_rate as fx_rate
+        i.fx_rate
     from {{ ref('base_invoices') }} i
 )
 

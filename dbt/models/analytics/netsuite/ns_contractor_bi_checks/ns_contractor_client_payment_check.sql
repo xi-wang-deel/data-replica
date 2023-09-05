@@ -2,7 +2,8 @@
     materialized = "table",
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = "netsuite",
-    tags = ["netsuite", "hourly"]
+    tags = ["netsuite", "hourly"],
+    enabled = false
 ) }}
 
 -- test for Contractor Invoice  Client Payment (row 39 - event 2)

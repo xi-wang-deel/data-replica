@@ -4,7 +4,8 @@
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'netsuite',
-    tags = ['netsuite', 'hourly']
+    tags = ['netsuite', 'hourly'],
+    enabled = false
 ) }}
 
 -- Event 3 Payment to Contractor Services (row 103 - Event 3) & Early Withdrawal Payment to contractor ( row 329 - Event 2)

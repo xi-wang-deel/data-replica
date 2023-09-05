@@ -6,7 +6,60 @@
     tags = ['hourly', 'invoices'],
 ) }}
 
-with base_team as (
+-- Importing cte for invoices stg table...eventually replace with logic directly in this model
+with invoices as (
+    select *
+    from {{ ref('stg_deel_public__invoice') }}
+),
+
+conversion as (
+    select
+        conversion_date,
+        from_currency,
+        to_currency,
+        fx_rate
+    from {{ ref('int_forex') }}
+),
+
+invoice_amt_conversion as (
+    select
+        i.invoice_id,
+        i.contract_id,
+        i.root_invoice_id,
+        i.amount,
+        iff(i.currency in ('USD', 'USDC'), 1, ifnull(i.currency_rates['rates'][i.currency], c.fx_rate))::numeric(38, 8) as conversion_rate,
+        iff(i.payment_currency in ('USD', 'USDC'), 1, ifnull(i.currency_rates['rates'][i.payment_currency], c2.fx_rate))::numeric(38, 8) as payment_conversion_rate,
+        i.amount / conversion_rate as amount_usd,
+        i.payment_amount / payment_conversion_rate as payment_amount_usd
+    from
+        invoices as i
+        left join conversion as c
+            on i.currency = c.to_currency
+            and coalesce(i.paid_at, i.updated_at)::date = c.conversion_date
+        left join conversion as c2
+            on i.payment_currency = c2.to_currency
+            and coalesce(i.paid_at, i.updated_at)::date = c2.conversion_date
+),
+
+-- importing CTE for contract stg file
+contracts as (
+    select *
+    from {{ ref('stg_deel_public__contract') }}
+),
+
+-- cte gets invoice id's for EOR contracts
+eor_invoices as (
+    select i.invoice_id
+    from
+        invoices as i
+        left join contracts as c
+            on c.contract_id = i.contract_id
+    where
+        c.contract_type in ('eor', 'employee')
+        or i.type in ('EOR_DEPOSIT', 'EOR_FIRST_PAYMENT', 'EOR_TAX_RULING', 'EOR_TERMINATION_OFFCYCLE', 'EOR_MANAGEMENT_FEE')
+), -- TODO: Do we need to EOR_MANAGEMENT_FEE to this in statement?
+
+base_team as (
     select
         team_id,
         organization_id
@@ -34,15 +87,6 @@ active_organization_payment_terms as (
         and netx_type != 'NA'
 ),
 
-conversion as (
-    select
-        conversion_date,
-        from_currency,
-        to_currency,
-        fx_rate
-    from {{ ref('int_forex') }}
-),
-
 saas_fee_service_report as (
     select
         invoice_id,
@@ -58,7 +102,7 @@ invoice_root_ids as (
     select
         i.root_invoice_id as parent_invoice_id,
         i.invoice_id
-    from {{ ref('stg_deel_public__invoice') }} i
+    from invoices as i
     where
         i.root_invoice_id is not null
 
@@ -67,7 +111,7 @@ invoice_root_ids as (
     select
         i.invoice_id as parent_invoice_id,
         i.invoice_id
-    from {{ ref('stg_deel_public__invoice') }} i
+    from invoices as i
     where
         i.root_invoice_id is null
 ),
@@ -95,7 +139,7 @@ child_invoice_due_dates as (
         min(coalesce(pc.due_at, oc.due)) as first_due_date,
         max(pc.due_at) as last_due_date
     from
-        {{ ref('stg_deel_public__invoice') }} i
+        invoices as i
         left join {{ ref('stg_deel_public__invoices_payment_cycles') }} ipc
             on ipc.invoice_id = i.invoice_id
         left join {{ ref('stg_deel_public__payment_cycle') }} pc
@@ -104,6 +148,127 @@ child_invoice_due_dates as (
             on oc.invoice_id = i.invoice_id
     where
         i.root_invoice_id is not null
+    group by 1
+),
+
+-- Early Payout logic for early payout amount fields
+early_payout_transaction as (
+    select
+        t.transaction_id,
+        i.invoice_id,
+        t.amount as early_payout_fee
+    from
+        {{ ref('stg_deel_public__transactions') }} as t
+        left join invoices as i
+            on try_to_number(t.item_id) = i.invoice_id
+    where
+        t.contract_id = -204 -- early payout
+        and t.transaction_type = 'pay_out'
+),
+
+tms_amount_cross_check as (
+    select
+        r.deel_platform_id,
+        round(sum(tt.amount),2) as tms_amount_in_lc,
+        round(sum(tt.fee),2) as tms_fee_in_lc
+    from
+        {{ ref('stg_deel_treasury__reconciliations') }} as r
+    left join {{ ref('stg_deel_treasury__financial_transactions') }} as tt
+        on r.reconciliation_id = tt.reconciliation_id
+    where r.deel_platform_type = 'Invoice'
+    group by 1
+),
+
+parent_paid_invoice_number_per_client as (
+    select
+        i.invoice_id,
+        count(case when i.status = 'paid' then 1 end) over(partition by i.profile_id) as number_of_paid_parent_invoice_per_client,
+        min(i.paid_at) over(partition by i.profile_id order by i.invoice_id) as first_paid_date_per_client
+    from invoices as i
+    where
+        i.root_invoice_id is null
+        and i.status = 'paid'
+),
+
+-- Deel Internal Fees aggregated by type
+child_invoices_deel_fees_aggregated as (
+    select
+        pi.invoice_id,
+        sum(case when ci.contract_id in ('-208', '-207') then ci.amount else 0 end) as total_saas_fee_local_currency,
+        sum(case when ci.contract_id = -211 then ci.amount else 0 end) as total_custom_domain_fee_local_currency,
+        sum(case when ci.contract_id = -214 then ci.amount else 0 end) as total_equipment_fee_local_currency,
+        sum(case when ci.contract_id = -215 then ci.amount else 0 end) as total_dpa_fee_local_currency,
+        sum(case when ci.contract_id = -217 then ci.amount else 0 end) as total_outstanding_balance_local_currency,
+        sum(case when ci.contract_id = -221 then ci.amount else 0 end) as total_deel_premium_fee_local_currency,
+        sum(case when ci.contract_id < 0 then ci.amount else 0 end) as total_deel_fees_local_currency,
+        sum(case when ci.contract_id > 0 then ci.amount else 0 end) as total_contractor_services_local_currency,
+        sum(case when ci.contract_id in ('-208', '-207') then ci.amount_usd else 0 end) as total_saas_fee_usd,
+        sum(case when ci.contract_id = -211 then ci.amount_usd else 0 end) as total_custom_domain_fee_usd,
+        sum(case when ci.contract_id = -214 then ci.amount_usd else 0 end) as total_equipment_fee_usd,
+        sum(case when ci.contract_id = -215 then ci.amount_usd else 0 end) as total_dpa_fee_usd,
+        sum(case when ci.contract_id = -217 then ci.amount_usd else 0 end) as total_outstanding_balance_usd,
+        sum(case when ci.contract_id = -221 then ci.amount_usd else 0 end) as total_deel_premium_fee_usd,
+        sum(case when ci.contract_id < 0 then ci.amount_usd else 0 end) as total_deel_fees_usd,
+        round(sum(case when ci.contract_id > 0 then ci.amount_usd else 0 end), 2) as total_contractor_services_usd
+    from
+        invoices as pi
+        left join invoice_amt_conversion as ci
+            on pi.invoice_id = ci.root_invoice_id
+    group by 1
+),
+
+-- Extracting the related contract oid from invoices for Deel Fees
+deel_fees_related_contract_id as (
+    select distinct
+        i.invoice_id,
+        case
+            when i.contract_id in ('-207', '-208') then substring(i.description, position('for contract', i.description) + 13, position('for contract', i.description) + 21)
+        end as saas_fees_contract_oid,
+        case
+            when i.contract_id in ('-214') then substring(i.description, position('for contract', i.description) + 13, position('for contract', i.description) + 21)
+        end as equipment_fees_contract_oid,
+        case
+            when i.contract_id in ('-215') then substring(i.description, position('for contract', i.description) + 13, position('for contract', i.description) + 21)
+        end as dpa_fees_contract_oid,
+        case
+            when i.contract_id in ('-217') then substring(i.description, position('from Payment', i.description) + 14, position('from Payment', i.description) + 21)
+        end as outstanding_balance_payment_id,
+        case
+            when i.contract_id in ('-221') then substring(i.description, position('for contract', i.description) + 13, position('for contract', i.description) + 21)
+        end as premium_fees_contract_oid,
+
+        coalesce(saas_fees_contract_oid, equipment_fees_contract_oid, dpa_fees_contract_oid, premium_fees_contract_oid, cs.contract_oid) as transformed_contract_oid
+    from
+        invoices as i
+        left join contracts as cs
+            on cs.contract_id = i.contract_id
+    where i.contract_id in ('-207', '-208', '-214', '-215', '-217', '-221')
+),
+
+-- This CTE is needed to have the correct contract_id on SaaS invoices (they have contract_id of -207, -208)
+work_related_deel_fee as (
+    select
+        i.invoice_id,
+        i.contract_id,
+        i.issued_at,
+        date_trunc('month', i.issued_at) as issued_month,
+        cs.contract_id as saas_fees_contract_id,
+        cs.contract_type as saas_fees_contract_type
+    from
+        invoices as i
+        inner join deel_fees_related_contract_id as dfrci
+            on i.invoice_id = dfrci.invoice_id
+        inner join contracts as cs
+            on dfrci.transformed_contract_oid = cs.contract_oid
+    where dfrci.saas_fees_contract_oid is not null
+),
+
+pro_rata_calculation as (
+    select
+        invoice_id,
+        sum(total) as pro_rata
+    from {{ ref('stg_deel_public__hourly_report') }}
+    where type in ('pro_rata')
     group by 1
 ),
 
@@ -152,10 +317,10 @@ final as (
         i.status,
         i.shield_shielded_status,
         i.amount,
-        iff(i.currency in ('USD', 'USDC'), 1, ifnull(i.currency_rates['rates'][i.currency], c.fx_rate))::numeric(38, 8) as conversion_rate,
-        iff(i.payment_currency in ('USD', 'USDC'), 1, ifnull(i.currency_rates['rates'][i.payment_currency], c2.fx_rate))::numeric(38, 8) as payment_conversion_rate,
-        i.amount / conversion_rate as amount_usd,
-        i.payment_amount / payment_conversion_rate as payment_amount_usd,
+        iac.conversion_rate as fx_rate,
+        iac.payment_conversion_rate as fx_rate_payment,
+        iac.amount_usd,
+        iac.payment_amount_usd,
         i.payment_amount,
         i.actual_amount_paid,
         i.currency,
@@ -197,12 +362,103 @@ final as (
         case
             when i.amount = abs(refund.amount) then true
         end as is_full_refund,
+        prc.pro_rata,
+        (i.amount / nullif((i.amount + abs(prc.pro_rata)),0)) as pro_rata_percentage,
+
+        -- Deel Fees Contract Oid Fields
+        rci.transformed_contract_oid,
+        rci.outstanding_balance_payment_id,
+
+        -- Transformed Profile IDs
+        coalesce(cs_internal.contractor_profile_id, i.contractor_profile_id) as transformed_contractor_profile_id,
+        coalesce(cs_internal.client_profile_id, i.profile_id) as transformed_client_profile_id,
 
         -- Fields related to NetX payment terms
         aopt.netx_description,
         aopt.netx_type,
         aopt.netx_days_until_payment_due,
         case when i.organization_payment_terms_id is not null then i.due_date end as netx_due_date,
+
+        -- Early Payout Fields
+        t.early_payout_fee,
+        t.early_payout_fee / iac.conversion_rate as early_payout_fee_usd,
+
+        -- TMS Amount Check Fields
+        round(tmsc.tms_amount_in_lc + tmsc.tms_fee_in_lc - i.payment_amount, 2) as tms_vs_invoice_lc_amount_delta,
+        case
+            when tms_vs_invoice_lc_amount_delta > 5 then 'Overpaid'
+            when tms_vs_invoice_lc_amount_delta < -5 then 'Underpaid'
+            when tms_vs_invoice_lc_amount_delta is null then 'No TMS Tx'
+            else 'TMS Fully Paid'
+        end as tms_vs_invoice_lc_amount_check_category,
+
+        -- First Time Parent Invoice Flag Fields
+        iff(pinpc.number_of_paid_parent_invoice_per_client = 0
+            or (pinpc.number_of_paid_parent_invoice_per_client = 1
+                and i.status = 'paid'),
+            true, false)
+        as is_first_time_parent_invoice_per_client,
+        iff(pinpc.number_of_paid_parent_invoice_per_client = 0
+            or (pinpc.number_of_paid_parent_invoice_per_client = 1
+                and i.status = 'paid')
+            or i.paid_at = pinpc.first_paid_date_per_client
+            or i.cancelled_at < pinpc.first_paid_date_per_client
+            or i.updated_at < pinpc.first_paid_date_per_client,
+            true, false) as was_ever_first_time_parent_invoice_per_client,
+
+        -- EOR Invoice Flag
+        coalesce(eori.invoice_id is not null, false) as is_eor_invoice,
+
+        -- Receivable Statuses - mirrors Client front-end, fields used by CSMs
+        case
+            when (i.status = 'processing'
+                    or (i.status = 'pending'
+                        and i.shield_shielded_status = 'processing'))
+                and i.contract_id > 0
+                and i.amount > 0
+                then 'processing'
+            when i.status = 'pending'
+                and i.shield_shielded_status = 'pending'
+                and i.contract_id > 0
+                and i.amount > 0
+                and (current_timestamp() <= i.due_date
+                    or i.due_date is null)
+                then 'pending'
+            -- overdue if pending and past due date
+            when i.status = 'pending'
+                and i.shield_shielded_status = 'pending'
+                and i.contract_id > 0
+                and i.amount > 0
+                and current_timestamp() > i.due_date then 'overdue'
+        end as initial_receivable_status,
+        case
+            when cs.contract_type in ('shield_msa', 'gp_client_agreement') and initial_receivable_status in ('pending', 'overdue') then null
+            when cs.contract_type = 'gp_client_agreement' and initial_receivable_status = 'processing' then null
+            else initial_receivable_status
+        end as receivable_status,
+        iff(receivable_status = 'overdue', true, false) as is_overdue,
+
+        -- Deel Internal Fees aggregated by type
+        dfa.total_saas_fee_local_currency,
+        dfa.total_custom_domain_fee_local_currency,
+        dfa.total_equipment_fee_local_currency,
+        dfa.total_dpa_fee_local_currency,
+        dfa.total_outstanding_balance_local_currency,
+        dfa.total_deel_premium_fee_local_currency,
+        dfa.total_contractor_services_local_currency,
+        dfa.total_deel_fees_local_currency,
+        dfa.total_saas_fee_usd,
+        dfa.total_custom_domain_fee_usd,
+        dfa.total_equipment_fee_usd,
+        dfa.total_dpa_fee_usd,
+        dfa.total_outstanding_balance_usd,
+        dfa.total_deel_premium_fee_usd,
+        dfa.total_deel_fees_usd,
+        round(dfa.total_contractor_services_usd, 2) as total_contractor_services_usd,
+
+        -- Saas Fees Contract ID + Type
+        wrdf.saas_fees_contract_id,
+        wrdf.saas_fees_contract_type,
 
         -- invoice can have multiple payment cycles
         -- when payment cycle goes overdue we get the same invoice, and generate a new payment cycle
@@ -213,35 +469,79 @@ final as (
         to_date(sfsr.period_id, 'yyyy-mm') as saas_fee_service_report_period,
         iff(i._fivetran_deleted = true, i._fivetran_synced, i.deleted_at) as deleted_at
     from
-        {{ ref('stg_deel_public__invoice') }} i
-        left join {{ ref('stg_deel_public__invoice') }} root
+        invoices as i
+        left join invoices as root
             on i.root_invoice_id = root.invoice_id
         left join base_team as t1
             on i.team_id = t1.team_id
         left join base_team_without_team_id as t2
             on i.team_id = root.team_id
-        left join conversion as c
-            on i.currency = c.to_currency
-            and coalesce(i.paid_at, i.updated_at)::date = c.conversion_date
-        left join conversion as c2
-            on i.payment_currency = c2.to_currency
-            and coalesce(i.paid_at, i.updated_at)::date = c2.conversion_date
+        left join invoice_amt_conversion as iac
+            on iac.invoice_id = i.invoice_id
 
         -- Due dates
         left join parent_invoice_due_dates pidd
             on pidd.parent_invoice_id = i.invoice_id
         left join child_invoice_due_dates cidd
             on cidd.invoice_id = i.invoice_id
+
+        -- Earliest Invoice Processing Status
         left join {{ ref('int_invoice_earliest_processing_status') }} as eps
             on i.invoice_id = eps.invoice_id
+
+        -- Saas Fees from Service report table
         left join saas_fee_service_report sfsr
             on sfsr.invoice_id = i.invoice_id
-        left join {{ ref('stg_deel_public__invoice') }} refund
+
+        -- Refunded invoice flag
+        left join invoices as refund
             on i.refund_for = refund.invoice_id
 
         -- NetX terms
         left join active_organization_payment_terms as aopt
             on aopt.organization_payment_terms_id = i.organization_payment_terms_id
+
+        -- Early Payout Join
+        left join early_payout_transaction as t
+            on t.invoice_id = i.invoice_id
+
+        -- TMS Amount Cross Check
+        left join tms_amount_cross_check as tmsc
+            on tmsc.deel_platform_id = i.invoice_id
+
+        -- First Time Parent Invoice Flag
+        left join parent_paid_invoice_number_per_client as pinpc
+            on pinpc.invoice_id = i.invoice_id
+
+        -- EOR Invoice Flag
+        left join eor_invoices as eori
+            on eori.invoice_id = i.invoice_id
+
+        -- Deel Internal Fees by Type
+        left join child_invoices_deel_fees_aggregated as dfa
+            on dfa.invoice_id = i.invoice_id
+
+        -- Saas Contract Id + Type for Work Related Deel Fees
+        left join work_related_deel_fee as wrdf
+            on wrdf.invoice_id = i.invoice_id
+
+        -- Deel Fees Transformed OIDs
+        left join deel_fees_related_contract_id as rci
+            on rci.invoice_id = i.invoice_id
+
+        -- Transformed Profile Ids
+        left join contracts as cs_internal
+            on cs_internal.contract_oid = rci.transformed_contract_oid
+
+        -- Contract Join
+        left join contracts as cs
+            on cs.contract_id = i.contract_id
+            and cs.contract_id > 0
+
+        -- Pro Rata
+        left join pro_rata_calculation as prc
+            on prc.invoice_id = i.invoice_id
+
 )
 
 select *

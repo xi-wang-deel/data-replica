@@ -87,7 +87,7 @@ eor_contract_accruing_deposits as (
         min(i.paid_at) as first_acrrual_deposit_paid_at,
         count(*) as count_accrual_deposits,
         sum(hr.total) as total_acrrual_deposit_paid,
-        sum(hr.total / i.conversion_rate) as total_acrrual_deposit_paid_usd
+        sum(hr.total / i.fx_rate) as total_acrrual_deposit_paid_usd
     from 
         {{ ref('base_eor_contracts') }} as ec
         join {{ ref('stg_deel_public__hourly_report') }} as hr

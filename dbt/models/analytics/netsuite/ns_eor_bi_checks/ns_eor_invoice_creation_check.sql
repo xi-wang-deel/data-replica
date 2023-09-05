@@ -4,7 +4,8 @@
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'netsuite',
-    tags = ['netsuite', 'hourly']
+    tags = ['netsuite', 'hourly'],
+    enabled = false
 ) }}
 
 --  EOR Invoice Creation Event one – Invoice Creation Triggered when Deel EOR Subsidiary issues EOR invoice to client  Date Triggered - Invoice date  (row 6 - event 1)
