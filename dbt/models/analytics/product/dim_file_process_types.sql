@@ -20,8 +20,6 @@ select *,
 from {{ ref('stg_deel_public__files') }}
 )
 
-
-
 , final as (
     select
     gp_organization_id,
