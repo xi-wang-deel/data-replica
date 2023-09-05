@@ -116,4 +116,5 @@ select
         else 0
     end as score_citizen_country
 from
-    {{ ref('fincrime_individual_risk_scoring_features') }}
+    {{ ref('fincrime_profile_risk_scoring_features') }}
+where profile_type = 'contractor'
