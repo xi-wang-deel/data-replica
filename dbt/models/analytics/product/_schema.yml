@@ -700,3 +700,14 @@ models:
     columns:
       - name: tax_form_id
         description: "Primary key, tests not necessary right now, because we're just selecting from stg"
+
+  - name: 1099_tax_forms
+    description: |
+      Owner: Orest Tokovenko, Platform Team
+      Slack Channel ID: ???
+      
+      Table used ???
+
+    columns:
+      - name: test
+        description: "test"
