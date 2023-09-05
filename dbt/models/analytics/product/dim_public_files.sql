@@ -8,7 +8,8 @@
 ) }}
 
 with filter_cte as (
-select *,
+select
+*,
     case
     when key like 'msa/%_msa.pdf'
     -- this regex extracts 5 consecutive digits
@@ -18,11 +19,9 @@ select *,
     regexp_substr(key, '^[^/]+') as process_type
 
 from {{ ref('stg_deel_public__files') }}
-)
+),
 
-
-
-, final as (
+final as (
     select
     file_id,
     gp_organization_id,
