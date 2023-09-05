@@ -13,11 +13,9 @@ with regex_filter as (
         *,
     case
         when key like 'msa/%_msa.pdf'
-        -- this regex extracts 5 consecutive digits
-        then regexp_substr(key, '\\d{5}')::int
+        then regexp_substr(key, '\\d{5}')::int -- this regex extracts 5 consecutive digits
     end as gp_organization_id,
-    -- this regex captures and returns all characters at the beginning of the string until the first "/" is encountered.
-    regexp_substr(key, '^[^/]+') as process_type
+    regexp_substr(key, '^[^/]+') as process_type -- this regex captures and returns all characters at the beginning of the string until the first "/" is encountered
     from 
         {{ ref('stg_deel_public__files') }}
 
