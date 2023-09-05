@@ -8,7 +8,7 @@ large_file_skip_byte_limit = 0
 
 [sqlfluff:templater:dbt]
 project_dir = .
-profiles_dir = .
+; profiles_dir = .
 profile = snowflake
 
 [tool.sqlfluff.templater.jinja]
