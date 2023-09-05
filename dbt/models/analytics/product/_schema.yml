@@ -701,7 +701,7 @@ models:
       - name: tax_form_id
         description: "Primary key, tests not necessary right now, because we're just selecting from stg"
 
-  - name: 1099_tax_forms
+  - name: dim_msa_gp_activity
     description: |
       Owner: Orest Tokovenko, Platform Team
       Slack Channel ID: ???
@@ -709,5 +709,11 @@ models:
       Table used ???
 
     columns:
-      - name: test
+      - name: pecr_with_msa
+        description: "test"
+
+      - name: msas
+        description: "test"
+
+      - name: date
         description: "test"
