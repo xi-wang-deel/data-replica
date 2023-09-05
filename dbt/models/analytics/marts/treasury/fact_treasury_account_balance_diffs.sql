@@ -13,13 +13,14 @@
 with date_spine as (
     select
         a.financial_account_id as financial_account_id,
-        to_timestamp_tz(d.date) as date
+        to_timestamp_tz(d.date) as date,
+        a.opening_date
     from {{ ref('dim_date') }} as d
         cross join {{ ref('dim_treasury_account') }} as a
     where
-        d.date >= '2021-01-01'
+        d.date >= '2020-12-31'
         and d.date <= current_date()
-        and d.date >= date_trunc(day, a.opening_date)
+        and d.date >= dateadd(day, -1, date_trunc(day, a.opening_date))
 ),
 
 last_treasury_balance as (
@@ -33,6 +34,9 @@ last_treasury_balance as (
         left join {{ ref('fact_last_treasury_balance_per_day') }} as ltb
             on ltb.date = d.date
             and d.financial_account_id = ltb.financial_account_id
+    qualify
+        d.date >= date_trunc(day, d.opening_date)
+        and d.date >= '2021-01-01'
     order by 2
 ),
 
