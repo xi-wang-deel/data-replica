@@ -397,3 +397,16 @@ models:
           {{ doc("deel_mobility_quote__quote_id") }}
         tests:
           - not_null
+
+  - name: deel_mobility_subscriptions
+    description: |
+      Data Owner: Javier Diez, Platform Team
+      Slack Channel ID: C053J8H89K2
+
+      This model is for storing the mobility subscriptions.
+
+    columns:
+      - name: subscription_id
+        tests:
+          - unique
+          - not_null
