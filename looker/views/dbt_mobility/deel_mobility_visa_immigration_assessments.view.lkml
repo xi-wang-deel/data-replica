@@ -33,6 +33,11 @@ view: deel_mobility_visa_immigration_assessments {
     sql: ${TABLE}."CONTRACT_OID" ;;
   }
 
+  dimension: applicant_id {
+    type: string
+    sql: ${TABLE}."APPLICANT_ID" ;;
+  }
+
   dimension: applicant_full_name {
     type: string
     sql: ${TABLE}."APPLICANT_FULL_NAME" ;;

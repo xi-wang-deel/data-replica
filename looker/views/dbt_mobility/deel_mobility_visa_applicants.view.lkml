@@ -78,6 +78,11 @@ view: deel_mobility_visa_applicants {
     sql: ${TABLE}."PROFILE_ID" ;;
   }
 
+  dimension: contract_id {
+    type: number
+    sql: ${TABLE}."CONTRACT_ID" ;;
+  }
+
   dimension: residence_country {
     type: string
     sql: ${TABLE}."RESIDENCE_COUNTRY" ;;

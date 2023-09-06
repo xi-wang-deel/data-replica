@@ -7,6 +7,11 @@ view: mobility_tickets_over_time_by_type {
     sql: ${TABLE}."ID" ;;
   }
 
+  dimension: applicant_id {
+    type: string
+    sql: ${TABLE}."APPLICANT_ID" ;;
+  }
+
   dimension_group: created {
     type: time
     timeframes: [

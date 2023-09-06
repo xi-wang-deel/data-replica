@@ -7,6 +7,11 @@ view: deel_mobility_quotes {
     sql: ${TABLE}."CONTRACT_OID" ;;
   }
 
+  dimension: contract_id {
+    type: string
+    sql: ${TABLE}."CONTRACT_ID" ;;
+  }
+
   dimension_group: created {
     type: time
     timeframes: [
