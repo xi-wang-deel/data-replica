@@ -37,6 +37,5 @@ with final as (
 
 select *
 from final
-where 1 = 2
 
 {% endsnapshot %}
