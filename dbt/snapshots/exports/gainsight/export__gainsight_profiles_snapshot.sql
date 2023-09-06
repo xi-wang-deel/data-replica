@@ -10,29 +10,20 @@
     )
 }}
 
-with active_contract_stats as (
-    select
-        ca.client_id as profile_id,
-        ca.organization_id,
-        'client' as profile_type,
-        ca.count_total_contracts_active,
-        ca.count_eor_contracts_active,
-        ca.count_milestone_contracts_active,
-        ca.count_fixed_contracts_active,
-        ca.count_payg_contracts_active,
-        ca.count_active_shielded_contracts as count_shielded_contracts_active
-    from {{ ref('fact_client_activity') }} ca
-    where
-        to_char(ca.day, 'YYYY-MM') = to_char(current_timestamp(), 'YYYY-MM')
-        and ca.is_month_last_day_or_now = 1
-),
-
-users as ( -- keeping legacy code from vitally - need to revisit our internal mapping tables
+with users as ( -- keeping legacy code from vitally - need to revisit our internal mapping tables
     select
         p.profile_id,
         p.profile_type,
         ifnull(m.organization_id, p.last_organization_id) as organization_id,
-        p.name
+        {{ dbt_utils.surrogate_key(['p.profile_id','ifnull(m.organization_id, p.last_organization_id)','p.profile_type']) }} as profile_key,
+        p.last_sf_contact_id,
+        p.created_at,
+        p.email,
+        p.domain,
+        p.domain_type,
+        p.country as country_code,
+        p.last_paid_invoice,
+        p.last_login
     from
         {{ ref('dim_profile') }} p
         left join {{ ref('base_profile_organization_mapping') }} m
@@ -41,27 +32,66 @@ users as ( -- keeping legacy code from vitally - need to revisit our internal ma
     where p.profile_type = 'client'
 ),
 
+invoice_report_profile as (
+    select *
+    from {{ ref('invoice_report_profile') }}
+),
+
+organizations as (
+    select
+        organization_id,
+        name
+    from {{ ref('stg_deel_public__organizations') }}
+),
+
 final as (
     select
-        {{ dbt_utils.surrogate_key(['u.profile_id','u.organization_id','u.profile_type']) }} as profile_key,
+
+    -- IDs
         u.profile_id,
-        u.profile_type,
         u.organization_id,
-        u.name as profile_name,
-        acs.count_total_contracts_active,
-        acs.count_eor_contracts_active,
-        acs.count_milestone_contracts_active,
-        acs.count_fixed_contracts_active,
-        acs.count_payg_contracts_active,
-        acs.count_shielded_contracts_active
+        u.last_sf_contact_id,
+        u.profile_key,
+
+    -- Strings
+        u.profile_type,
+        org.name as organization_name,
+        u.email,
+        u.domain,
+        u.domain_type,
+        u.country_code,
+
+    -- Numbers
+        datediff(day, cast(irp.min_eor_overdue_start as date), current_date) as count_days_eor_outstanding,
+        irp.count_eor_overdue_invoices as count_eor_outstanding_invoices,
+        irp.usd_amount_eor_overdue_invoices as total_invoice_amount_usd_eor_outstanding_invoices,
+        datediff(day, cast(irp.min_overdue_start as date), current_date) as count_days_outstanding,
+        irp.count_overdue_invoices as count_outstanding_invoices,
+        irp.usd_amount_overdue_invoices as total_invoice_amount_usd_outstanding_invoices,
+        datediff(day, cast(irp.min_pending_start as date), current_date) as count_days_pending,
+        irp.count_pending_invoices,
+        irp.usd_amount_pending_invoices,
+        datediff(day, cast(irp.min_processing_start as date), current_date) as count_days_processing,
+        irp.count_processing_invoices,
+        irp.usd_amount_processing_invoices,
+
+    -- Timestamps
+        irp.min_eor_overdue_start as min_eor_outstanding_start,
+        irp.min_overdue_start as min_outstanding_start,
+        irp.min_pending_start,
+        irp.min_processing_start,
+        u.created_at,
+        u.last_paid_invoice,
+        u.last_login
+
     from
-        users u
-        left join {{ ref('dim_organization') }} org
+        users as u
+        left join organizations as org
             on org.organization_id = u.organization_id
-        left join active_contract_stats acs
-            on acs.profile_id = u.profile_id
-            and acs.profile_type = u.profile_type
-            and acs.organization_id = u.organization_id
+        left join invoice_report_profile as irp
+            on irp.profile_id = u.profile_id
+            and irp.organization_id = u.organization_id
+
     where u.organization_id is not null
 
 )

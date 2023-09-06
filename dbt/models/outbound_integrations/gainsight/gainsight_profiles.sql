@@ -45,19 +45,46 @@ unioned_profiles as (
 
 final as (
     select
-        profile_key,
+
+    -- IDs
         profile_id,
         organization_id,
-        profile_name,
+        last_sf_contact_id,
+        profile_key,
+
+    -- Strings
         profile_type,
-        count_total_contracts_active,
-        count_eor_contracts_active,
-        count_milestone_contracts_active,
-        count_fixed_contracts_active,
-        count_payg_contracts_active,
-        count_shielded_contracts_active,
+        organization_name,
+        email,
+        domain,
+        domain_type,
+        country_code,
+
+    -- Numbers
+        count_days_eor_outstanding,
+        count_eor_outstanding_invoices,
+        total_invoice_amount_usd_eor_outstanding_invoices,
+        count_days_outstanding,
+        count_outstanding_invoices,
+        total_invoice_amount_usd_outstanding_invoices,
+        count_days_pending,
+        count_pending_invoices,
+        usd_amount_pending_invoices,
+        count_days_processing,
+        count_processing_invoices,
+        usd_amount_processing_invoices,
+
+    -- Timestamps
+        created_at,
+        last_paid_invoice,
+        last_login,
+        min_eor_outstanding_start,
+        min_outstanding_start,
+        min_pending_start,
+        min_processing_start,
         greatest(deleted_at, dbt_valid_from) as updated_at,
         deleted_at
+
     from unioned_profiles
 )
 
