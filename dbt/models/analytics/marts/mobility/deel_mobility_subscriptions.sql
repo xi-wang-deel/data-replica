@@ -22,25 +22,25 @@ with fee_discount as (
 ),
 
 final as (
-select
-    sub.subscription_id,
-    sub.profile_id,
-    sub.contract_oid,
-    fc.contract_id,
-    iff(fd.organization_id is null, true, false) as has_visa_management_fee_discount,
-    sub.management_fee_amount,
-    sub.management_fee_amount_usd,
-    sub.management_fee_local_currency,
-    sub.created_at,
-    sub.updated_at
-from
-    {{ ref('stg_deel_mobility__subscriptions') }} as sub
-    left join {{ ref('stg_deel_public__contract') }} as fc
-        on sub.contract_oid = fc.contract_oid
-    left join {{ ref('base_team') }} as bt
-        on fc.team_id = bt.team_id
-    left join fee_discount as fd
-        on bt.organization_id = fd.organization_id
+    select
+        sub.subscription_id,
+        sub.profile_id,
+        sub.contract_oid,
+        fc.contract_id,
+        iff(fd.organization_id is null, true, false) as has_visa_management_fee_discount,
+        sub.management_fee_amount,
+        sub.management_fee_amount_usd,
+        sub.management_fee_local_currency,
+        sub.created_at,
+        sub.updated_at
+    from
+        {{ ref('stg_deel_mobility__subscriptions') }} as sub
+        left join {{ ref('stg_deel_public__contract') }} as fc
+            on sub.contract_oid = fc.contract_oid
+        left join {{ ref('base_team') }} as bt
+            on fc.team_id = bt.team_id
+        left join fee_discount as fd
+            on bt.organization_id = fd.organization_id
 )
 
 select *

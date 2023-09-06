@@ -24,8 +24,8 @@ with final as (
         min(case when fc.contract_type = 'shield_msa' then fc.created_at end) as shield_first_contract_at
 
     from
-        {{ ref('dim_organization') }} org
-        left join {{ ref('fact_contracts') }} fc
+        {{ ref('dim_organization') }} as org
+        left join {{ ref('fact_contracts') }} as fc
             on org.organization_id = fc.organization_id
     group by
         1
