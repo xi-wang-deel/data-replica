@@ -20,6 +20,7 @@ include: "../views/dbt_deel_extra/*.view.lkml"
 include: "../views/dbt_deel_shield/*.view.lkml"
 include: "../views/dbt_contracts/*.view.lkml"
 include: "../views/dbt_deel_framework/*.view.lkml"
+include: "../views/dbt_product/global_payroll/base/*.view.lkml"
 #include: "../views/dbt_zendesk/*.view.lkml"
 
 ################
@@ -1179,7 +1180,6 @@ explore: organization {
     sql_on: ${organization.id} = ${contracts.organization_id} ;;
   }
 
-
   join: dim_legal_entity {
     from: dim_legal_entity
     type: left_outer
@@ -1199,6 +1199,14 @@ explore: organization {
     type: left_outer
     relationship: many_to_one
     sql_on: ${organization.id} = ${dim_team_profiles.organization_id} ;;
+  }
+
+  join: gp_payroll_cycles {
+    from: fact_gp_payroll_cycles
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${dim_legal_entity.legal_entity_id} = ${gp_payroll_cycles.payroll_legal_entity_id}
+            and ${dim_legal_entity.gp_plugin_enabled_at_date} <= ${gp_payroll_cycles.cycle_start_date};;
   }
 }
 

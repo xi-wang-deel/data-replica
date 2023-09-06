@@ -44,6 +44,12 @@ view: dim_legal_entity {
     sql: ${TABLE}."IS_GP_EXPENSES_ENABLED" ;;
   }
 
+  dimension: is_gp_plugin_enabled {
+    type: yesno
+    sql: ${TABLE}."IS_GP_PLUGIN_ENABLED" ;;
+    description: "True if legal entity enabled GP plugin integration."
+  }
+
   dimension: country_code {
     type: string
     sql: ${TABLE}."COUNTRY_CODE" ;;
@@ -93,6 +99,20 @@ view: dim_legal_entity {
       year
     ]
     sql: CAST(${TABLE}."UPDATED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: gp_plugin_enabled_at {
+    type: time
+    timeframes: [
+      raw,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."GP_PLUGIN_ENABLED_AT" AS TIMESTAMP_NTZ) ;;
+    description: "Time when legal entity enabled GP plugin integration."
   }
 
   dimension_group: deleted_at {
