@@ -93,6 +93,14 @@ view: fact_ba_benefits {
     type: string
     sql: ${TABLE}."CONTRIBUTION_PERIOD" ;;
   }
+  dimension: cover_all {
+    type: yesno
+    sql: ${TABLE}."COVER_ALL" ;;
+  }
+  dimension: cover_dependents {
+    type: yesno
+    sql: ${TABLE}."COVER_DEPENDENTS" ;;
+  }
   dimension_group: created {
     description: "When the client offered the benefit (this happens when the quote was requested) or the timestamp on the new benefit post an admin change"
     type: time
