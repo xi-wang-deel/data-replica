@@ -39,12 +39,14 @@ view: fact_treasury_missing_balances {
 
   dimension: balance_id {
     type: number
+    group_label: "IDs"
     description: "Unique treasury balance identifier for each balance record"
     sql: ${TABLE}."BALANCE_ID" ;;
   }
 
   dimension: balance_id_financial_account_id_date {
     type: string
+    group_label: "IDs"
     primary_key: yes
     hidden: yes
     sql: concat(coalesce(${balance_id},0), coalesce(${financial_account_id},0), ${delayed_date}) ;;
@@ -115,18 +117,21 @@ view: fact_treasury_missing_balances {
 
   dimension: financial_account_id {
     type: number
+    group_label: "IDs"
     description: "Unique identifier of each TMS financial account"
     sql: ${TABLE}."FINANCIAL_ACCOUNT_ID" ;;
   }
 
   dimension: has_system_creator_type {
     type: yesno
+    group_label: "Booleans"
     description: "boolean flag which indicates if a financial account had a creator_type = 'System'"
     sql: ${TABLE}."HAS_SYSTEM_CREATOR_TYPE" ;;
   }
 
   dimension: has_missing_balance {
     type: yesno
+    group_label: "Booleans"
     description: "Boolean flag which incates if the Financial account + date had a balance"
     sql: ${TABLE}."HAS_MISSING_BALANCE" ;;
   }
@@ -139,6 +144,7 @@ view: fact_treasury_missing_balances {
 
   measure: total_balance_usd {
     type: sum
+    group_label: "Financial"
     description: "Sum of balance USD"
     sql: ${balance_usd} ;;
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
@@ -147,14 +153,32 @@ view: fact_treasury_missing_balances {
 
   measure: total_missing_or_late_balances {
     type: count_distinct
+    group_label: "Count of balances"
     description: "Count of missing or late balances"
     sql: iff(${balance_creation_status} = 'missing_balance'
             OR ${balance_creation_status} = 'balance_created_after_reference_date_after_7_or_more_days',${balance_id_financial_account_id_date},null) ;;
     drill_fields: [detail*]
   }
 
+  measure: total_missing_balances {
+    type: count_distinct
+    group_label: "Count of balances"
+    description: "Count of missing balances"
+    sql: iff(${balance_creation_status} = 'missing_balance',${balance_id_financial_account_id_date},null) ;;
+    drill_fields: [detail*]
+  }
+
+  measure: total_late_balances {
+    type: count_distinct
+    group_label: "Count of balances"
+    description: "Count of late balances"
+    sql: iff(${balance_creation_status} = 'balance_created_after_reference_date_after_7_or_more_days',${balance_id_financial_account_id_date},null) ;;
+    drill_fields: [detail*]
+  }
+
   measure: total_on_time_balances {
     type: number
+    group_label: "Count of balances"
     description: "Total - Total_missing_or_late_balances"
     sql: ${count} - ${total_missing_or_late_balances};;
     drill_fields: [detail*]
@@ -170,6 +194,7 @@ view: fact_treasury_missing_balances {
 
   measure: count_fin_accounts_without_system_upload {
     type: count_distinct
+    group_label: "Count of balances"
     description: "Count of accounts without at least one creator_type = 'System'"
     sql: iff(${has_system_creator_type}=true,null,${financial_account_id});;
     drill_fields: [detail*]
@@ -177,6 +202,7 @@ view: fact_treasury_missing_balances {
 
   measure: count_distinct_financial_account_id {
     type: count_distinct
+    group_label: "Count of balances"
     description: "Count of accounts without at least one creator_type = 'System'"
     sql: ${financial_account_id};;
     drill_fields: [detail*]
