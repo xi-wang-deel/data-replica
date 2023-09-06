@@ -29,22 +29,40 @@ master_country_teams as (
     cross join dim_date
 ),
 
+active_eor_payrolls as (
+    select distinct
+        d.date,
+        p.eor_contract_id
+    from {{ ref('eor_payrolls_snapshot') }} as p
+    join {{ ref('dim_date') }} as d
+        on d.date between p.start_at and p.ends_at
+    where
+        p.status in ('completed', 'locked', 'active')
+        and p.deleted_at is null
+        and p.eor_contract_id is not null
+),
+
 eor_volume as (
     select
-        contract.country as country_code,
-        date_trunc('month', contracts_activity.date) as date_month,
-        count(distinct contract.contract_id) as count_of_eors
+        fc.country as country_code,
+        date_trunc('month', aca.date) as date_month,
+        count(distinct aca.contract_id) as count_of_eors
     from
-        {{ ref('fact_contracts_activity') }} as contracts_activity
-        left join {{ ref('fact_contracts') }} as contract
-            on contracts_activity.contract_id = contract.contract_id
+        {{ ref('all_contracts_activity') }} aca
+        inner join {{ ref('fact_contracts') }} fc
+            on aca.contract_oid = fc.contract_oid
+        left join {{ ref('stg_deel_public__eor_contracts') }} ec
+            on aca.contract_id = ec.contract_id
+        left join active_eor_payrolls p
+            on p.eor_contract_id = ec.eor_contract_id
+            and p.date = aca.date
     where
-        contracts_activity.date >= '2023-01-01'
-        and contracts_activity.date <= current_date
-        and contracts_activity.contract_type = 'eor'
-        and contracts_activity.is_month_last_day_or_now = 1
-        and (contracts_activity.is_payroll_active
-            or ((case when contracts_activity.is_payroll_active then 1 else 0 end) = 0))
+        aca.date >= '2023-01-01'
+        and aca.date <= current_date
+        and aca.contract_type_main = 'eor'
+        and aca.is_month_last_day_or_now = 1
+        and (p.eor_contract_id is not null
+            or ((case when p.eor_contract_id is not null then 1 else 0 end) = 0))
     group by
         1, 2
 ),
