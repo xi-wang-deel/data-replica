@@ -1,7 +1,7 @@
 {% snapshot treasury_tags_snapshot %}
 
 {{ config(
-    tags = ['hourly', 'deel_snapshot', 'snapshot'],
+    tags = ['daily', 'deel_snapshot', 'snapshot'],
     target_schema = 'deel_treasury',
     unique_key = 'tag_id',
     strategy = 'check',
