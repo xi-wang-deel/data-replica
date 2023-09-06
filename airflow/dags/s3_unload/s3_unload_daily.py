@@ -30,6 +30,8 @@ def extract_delta(start_date, end_date, table_name, s3_path):
     )
     dbt_cmd = f"dbt run --vars '{dbt_vars}' -m {table_name} {DBT_CONFIG}"
     csv_file_name = f"{table_name}_{start_date.replace('-','')}.csv"
+
+    # max file size = 100 MB
     unload_sql = f"""
         COPY INTO @S3_STAGE_LOOKER_EXPORTS/{s3_path}/{csv_file_name}
         from {outbound_integrations_db}.dbt_s3_unload.{table_name}
@@ -37,7 +39,7 @@ def extract_delta(start_date, end_date, table_name, s3_path):
         SINGLE=true
         OVERWRITE = TRUE
         HEADER=TRUE
-        max_file_size=1048576000;
+        max_file_size=104857600;
     """
     logging.info(f"DBT Command:  {dbt_cmd}")
     return_code, output = exe_cmd(dbt_cmd)
@@ -50,7 +52,7 @@ def extract_delta(start_date, end_date, table_name, s3_path):
 default_args = {
     "depends_on_past": False,
     "wait_for_downstream": False,
-    "start_date": datetime(2023, 6, 30),
+    "start_date": datetime(2023, 9, 5),
     "on_failure_callback": slack_alert,
     "retries": 0,
     "retry_delay": timedelta(minutes=1),
