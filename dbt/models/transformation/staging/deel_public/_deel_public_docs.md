@@ -3199,6 +3199,48 @@ Date when the insurance record was created
 Date of cancellation of the insurance
 {% enddocs %}
 
+# stg_deel_public__invoice_sanity_checks
+
+{% docs deel_public__invoice_sanity_checks__sanity_check_id %}
+Invoice sanity check primary key
+{% enddocs %}
+
+{% docs deel_public__invoice_sanity_checks__ran_at %}
+Date when sanity check was started
+{% enddocs %}
+
+{% docs deel_public__invoice_sanity_checks__subset %}
+Invoice sanity check subset
+{% enddocs %}
+
+{% docs deel_public__invoice_sanity_checks__created_at_from %}
+Minimum backend invoice creation timestamp
+{% enddocs %}
+
+{% docs deel_public__invoice_sanity_checks__created_at_to %}
+Maximum backend invoice creation timestamp
+{% enddocs %}
+
+{% docs deel_public__invoice_sanity_checks__found_invoice_count %}
+Number of backend invoices found in the check
+{% enddocs %}
+
+{% docs deel_public__invoice_sanity_checks__compared_invoice_count %}
+Number of backend/invoicing invoices compared in the check
+{% enddocs %}
+
+{% docs deel_public__invoice_sanity_checks__mismatch_count %}
+Number of data mismatches between Backend DB and Invoicing DB
+{% enddocs %}
+
+{% docs deel_public__invoice_sanity_checks__mismatch_data %}
+List of objects containing mismatches fields between Backend DB and Invoicing DB
+{% enddocs %}
+
+{% docs deel_public__invoice_sanity_checks__missing_ids %}
+List of backend invoice ids that are not present in Invoicing DB
+{% enddocs %}
+
 # stg_deel_public__ba_qualifying_life_events
 
 {% docs stg_deel_public__ba_qualifying_life_events__ba_qualifying_life_event_id %}

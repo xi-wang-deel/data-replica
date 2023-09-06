@@ -11,7 +11,7 @@ with gp_integrations as (
     select
         hi.integration_id,
         pay_groups_mapping.value:legalEntityId as legal_entity_id,
-        hi.settings['onboardingGPPlugin']['isEnabled'] as is_gp_plugin_enabled,
+        hi.settings['onboardingGPPlugin']['isEnabled']::boolean as is_gp_plugin_enabled,
         min(iff(is_gp_plugin_enabled = true, hi.created_at, null)) over(partition by legal_entity_id) as gp_plugin_enabled_at
     from {{ ref('stg_deel_hr__integrations') }} hi,
         table(flatten(input => parse_json(hi.settings['onboardingGPPlugin']['payGroupsMapping']), outer => true)) as pay_groups_mapping
@@ -36,7 +36,7 @@ final as (
         le.phone as phone_number,
         le.payment_method,
         le.is_gp_expenses_enabled,
-        gi.is_gp_plugin_enabled,
+        ifnull(gi.is_gp_plugin_enabled, false) as is_gp_plugin_enabled,
         gi.gp_plugin_enabled_at,
         le.created_at,
         le.updated_at,

@@ -1,0 +1,18 @@
+version: 2
+
+models:
+  - name: stg_deel_public__invoice_sanity_checks
+    description: |
+      Data Owner: Bohdan Karasov, Connectivity & Fintech
+      
+      Slack Channel ID: C05BE04PLTF
+
+      DEV Owner: Maksim Kobozev, Invoices Team
+
+      Staging file for the deel_public.invoice_sanity_checks source, table to save results from the sanity check comparing data between Backend DB and Invoicing DB.
+
+    columns:
+      - name: sanity_check_id
+        tests:
+          - unique
+          - not_null
