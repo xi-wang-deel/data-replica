@@ -186,3 +186,4 @@ sources:
       - name: advance_eligibility_intervals
       - name: prepaid_billing_client_contracts
       - name: travel_insurances
+      - name: ba_qualifying_life_events
