@@ -180,3 +180,8 @@ explore: payment_classifier_automation_rate {}
 explore: deel_card_deliveries {}
 
 explore: deel_card_replacement_cards {}
+
+explore: invoices_sanity_checks {
+  from: fact_invoice_sanity_checks
+  description: "This model save results from the sanity check comparing data between Backend DB and Invoicing DB."
+}
