@@ -11,8 +11,7 @@
 }}
 
 with fee_discount as (
-    select
-        a.organization_id
+    select a.organization_id
     from
         {{ ref('stg_deel_public__entity_tags') }} a
         join {{ ref('stg_deel_public__tags') }} t
