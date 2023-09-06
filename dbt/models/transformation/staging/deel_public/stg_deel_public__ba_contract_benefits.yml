@@ -68,4 +68,12 @@ models:
         description: |
           {{ doc("stg_deel_public__ba_contract_benefits__first_billing_at") }}
 
+      - name: cover_all
+        description: |
+          {{ doc("stg_deel_public__ba_contract_benefits__cover_all") }}
+      
+      - name: cover_dependents
+        description: |
+          {{ doc("stg_deel_public__ba_contract_benefits__cover_dependents") }}
+
       

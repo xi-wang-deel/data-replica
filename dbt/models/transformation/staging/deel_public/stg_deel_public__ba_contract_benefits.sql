@@ -39,6 +39,8 @@ with final as (
     -- Booleans
     employee_is_tobacco_user as is_employee_tobacco_user,
     employee_has_disability as has_employee_disability,
+    cover_dependents,
+    cover_all,
     -- Dates
     -- Timestamps
     ended_at,

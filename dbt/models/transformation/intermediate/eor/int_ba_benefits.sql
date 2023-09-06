@@ -41,6 +41,8 @@ with ba_contract_benefits as (
         -- Booleans
         ba_contract_benefit.is_employee_tobacco_user,
         ba_contract_benefit.has_employee_disability,
+        ba_contract_benefit.cover_all, 
+        ba_contract_benefit.cover_dependents,
         -- Dates
         -- Timestamps
         ba_contract_benefit.ended_at,
@@ -142,6 +144,8 @@ final as (
         cspp.price_period as client_selectedplan_price_period, 
         cspp.does_allow_dependents,
         cspp.is_hsa_compatible,
+        b.cover_all,
+        b.cover_dependents,
         b.employee_selected_provider_id,
         b.employee_selected_plan_id,
         esp.benefit_provider_name as employee_selected_provider_name,

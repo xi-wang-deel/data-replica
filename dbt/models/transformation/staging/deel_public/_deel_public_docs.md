@@ -2811,6 +2811,14 @@ The time the benefit is no longer available to enroll or make changes in.
 The time when the employee benefit billing will first commence.
 {% enddocs %}
 
+{% docs  stg_deel_public__ba_contract_benefits__cover_all %}
+Flag indicating if benefit will fully cover the employee
+{% enddocs %}
+
+{% docs  stg_deel_public__ba_contract_benefits__cover_dependents %}
+Flag indicating if benefit will cover dependents
+{% enddocs %}
+
 # stg_deel_public__ba_contract_benefit_dependents
 
 {% docs  stg_deel_public__ba_contract_benefit_dependents__ba_contract_benefit_dependent_id %}

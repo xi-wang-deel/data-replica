@@ -28,6 +28,8 @@ with final as (
         client_selectedplan_price_period,
         does_allow_dependents,
         is_hsa_compatible,
+        cover_all,
+        cover_dependents,
         employee_selected_provider_id,
         employee_selected_plan_id,
         employee_selected_provider_name,
