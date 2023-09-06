@@ -11,18 +11,30 @@
 
 with deel_profiles as (
     select
-        engage_org_profile_id,
-        external_id as deel_work_email,
-        reports_to_id
-    from {{ ref('stg_roots_engage_org__profile') }}
-    where company_id = '9c944a1b-d86c-4b8f-921a-ee0ebe5525ff'
+        p.engage_org_profile_id,
+        p.external_id as deel_work_email,
+        p.reports_to_id,
+        p.first_name || ' ' || p.last_name as name,
+        p.job_title,
+        cd.name as department
+    from
+        {{ ref('stg_roots_engage_org__profile') }} as p
+        left join {{ ref('stg_roots_engage_org__company_department') }} as cd
+            on p.department_id = cd.engage_org_department_id
+    where p.company_id = '9c944a1b-d86c-4b8f-921a-ee0ebe5525ff'
 ),
 
 final as (
     select
         f.engage_org_profile_id,
         f.deel_work_email,
+        f.name,
+        f.job_title,
+        f.department,
         f2.deel_work_email as manager_deel_work_email,
+        f2.name as manager_name,
+        f2.job_title as manager_job_title,
+        f2.department as manager_department,
         'direct_manager' as work_relationship
     from
         deel_profiles as f

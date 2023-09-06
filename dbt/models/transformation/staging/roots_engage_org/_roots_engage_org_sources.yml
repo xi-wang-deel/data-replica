@@ -5,3 +5,4 @@ sources:
     database: "RAW"
     tables:
       - name: org_profile
+      - name: org_companydepartment
