@@ -262,6 +262,13 @@ explore: salesforce_opportunity_line_items {
     relationship: many_to_one
     sql_on: ${salesforce_opportunities.account_id} = ${salesforce_accounts.account_id} ;;
   }
+  join: opportunity_owner_current {
+    view_label: "User: Opportunity Owner - Current"
+    from: salesforce_users_daily
+    relationship: many_to_one
+    sql_on: ${salesforce_opportunities.opportunity_owner_id} = ${opportunity_owner_current.user_id}
+      and current_date - 1 = ${opportunity_owner_current.partition_date} ;;
+  }
 }
 
 explore: gtm_funnel_action_date {
