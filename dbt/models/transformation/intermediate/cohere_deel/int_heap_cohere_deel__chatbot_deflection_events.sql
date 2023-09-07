@@ -7,8 +7,7 @@
 with chatbot_events as (
     select *
     from {{ ref('stg_heap_cohere_deel__chatbot_events') }}
-    where _user_id != 'ssa9LnArfxRW9n8unw-uz' -- HOTFIX: On 2023-09-07 (YYYY-DD-MM), a user value led to a pipeline error
-    and try_cast(_user_id as varchar) is not null
+    where try_cast(_user_id as int) is not null -- HOTFIX: On 2023-09-07 (YYYY-DD-MM), a user value led to a pipeline error : user_id = 'ssa9LnArfxRW9n8unw-uz'
 ),
 
 events as (
