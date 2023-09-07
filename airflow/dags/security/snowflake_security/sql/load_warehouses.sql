@@ -1,0 +1,74 @@
+{% from 'vars.jinja' import warehouse_, warehouse_table, warehouse_active_view with context %}
+
+{% set warehouse_ = warehouse_ | default("placeholder") %}
+{% set warehouse_table = warehouse_table | default("placeholder") %}
+{% set warehouse_active_view = warehouse_active_view | default("placeholder") %}
+
+use role monitoring;
+use warehouse {{ warehouse_ }};
+
+show warehouses;
+
+insert into {{ warehouse_table }}
+(
+    name,
+    state,
+    type,
+    size,
+    running,
+    queued,
+    is_default,
+    is_current,
+    auto_suspend,
+    auto_resume,
+    available,
+    provisioning,
+    quiescing,
+    other,
+    created_on,
+    resumed_on,
+    updated_on,
+    owner,
+    comment,
+    resource_monitor,
+    actives,
+    pendings,
+    failed,
+    suspended,
+    uuid,
+    run_id,
+    run_timestamp
+)
+select
+    "name",
+    "state",
+    "type",
+    "size",
+    "running",
+    "queued",
+    "is_default",
+    "is_current",
+    "auto_suspend",
+    "auto_resume",
+    "available",
+    "provisioning",
+    "quiescing",
+    "other",
+    "created_on",
+    "resumed_on",
+    "updated_on",
+    "owner",
+    "comment",
+    "resource_monitor",
+    "actives",
+    "pendings",
+    "failed",
+    "suspended",
+    "uuid",
+    'AIRFLOW',
+    current_timestamp
+from table(result_scan(last_query_id()));
+
+
+select name as "name"
+from {{ warehouse_active_view }};
