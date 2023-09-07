@@ -14,6 +14,14 @@ with attackers_ids as (
         and company_personal_citizen is null
 ),
 
+attackers_ids_20230903 as (
+    select id as user_id
+    from
+        {{ source('deel_public', 'users') }}
+    where
+        blocked_comment = 'blocked by Mor 20230903 spamming'
+),
+
 profile_screening as (
     select
         screening_id,
@@ -125,8 +133,14 @@ from
     -- profile filters
     left join attackers_ids att
         on att.profile_id = p.profile_id
+    left join {{ ref('stg_test_profiles') }} testp
+        on testp.test_profile_id = p.profile_id
+    left join attackers_ids_20230903 att2
+        on att2.user_id = u.user_id
 where 
     att.profile_id is null
+    and testp.test_profile_id is null
+    and att2.user_id is null
     {% if is_incremental() %}
     and p.created_at > (select max(created_at) from {{ this }})
     {% endif %}
