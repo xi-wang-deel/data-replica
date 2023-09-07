@@ -37,15 +37,26 @@ rev_stats as (
     order by 1
 ),
 
+daily_eor_count as (
+    select
+        date as day,
+        is_month_last_day_or_now,
+        count(distinct contract_id) as count_eor_contracts_active
+    from
+        {{ ref('all_contracts_activity') }}
+    where
+        contract_type_main = 'eor'
+        and date >= date_trunc('month', current_timestamp - interval '3 months')
+    group by 1,2
+),
+
 eor_contracts_input as (
     select
         sum(case when day < date_trunc('month', current_timestamp) then count_eor_contracts_active else 0 end) as count_eor_contracts_active_in_last_3_mths,
         sum(case when day > date_trunc('month', current_timestamp) then count_eor_contracts_active else 0 end) as count_eor_contracts_active_this_month
-    from
-        {{ ref('fact_client_activity') }} ca
+    from daily_eor_count
     where
-        ca.is_month_last_day_or_now = 1
-        and count_eor_contracts_active > 0
+        is_month_last_day_or_now = 1
         and day >= date_trunc('month', current_timestamp - interval '3 months')
 ),
 
