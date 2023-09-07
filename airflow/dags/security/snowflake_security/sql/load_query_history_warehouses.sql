@@ -1,11 +1,10 @@
-{% from 'vars.jinja' import warehouse_, query_history_table, query_history_view, date_from, date_to with context %}
+{% from 'vars.jinja' import warehouse_, query_history_table, query_history_view with context %}
 {% set warehouse_ = warehouse_ | default("placeholder") %}
 {% set query_history_table = query_history_table | default("placeholder") %}
 {% set query_history_view = query_history_view | default("placeholder") %}
 
 {% set _type = ti.task_id.split(".")[0] | default("placeholder") %}
 {% set name_list = ti.xcom_pull(task_ids=_type ~ ".ingest_" ~ _type) | default("placeholder") %}
-
 
 use role monitoring;
 use warehouse {{ warehouse_ }};
