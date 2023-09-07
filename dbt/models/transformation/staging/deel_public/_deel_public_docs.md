@@ -2819,6 +2819,10 @@ Flag indicating if benefit will fully cover the employee
 Flag indicating if benefit will cover dependents
 {% enddocs %}
 
+{% docs  stg_deel_public__ba_contract_benefits__contract_type %}
+Type of contract e.g. gp/eor etc.
+{% enddocs %}
+
 # stg_deel_public__ba_contract_benefit_dependents
 
 {% docs  stg_deel_public__ba_contract_benefit_dependents__ba_contract_benefit_dependent_id %}

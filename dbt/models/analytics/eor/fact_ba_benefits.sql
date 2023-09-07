@@ -12,6 +12,7 @@ with final as (
     select
         ba_contract_benefit_id,
         contract_id,
+        contract_type,
         rejection_reason,
         status,
         client_selected_provider_id,

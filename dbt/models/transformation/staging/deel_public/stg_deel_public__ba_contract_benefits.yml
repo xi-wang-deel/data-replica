@@ -76,4 +76,8 @@ models:
         description: |
           {{ doc("stg_deel_public__ba_contract_benefits__cover_dependents") }}
 
+      - name: contract_type
+        description: |
+          {{ doc("stg_deel_public__ba_contract_benefits__contract_type") }}
+
       

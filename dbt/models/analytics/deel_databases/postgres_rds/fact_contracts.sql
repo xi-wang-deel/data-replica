@@ -220,7 +220,8 @@ has_background_check as (
 gp_contract_start_date as (
     select
         de.contract_oid,
-        et.start_date as gp_start_date
+        et.start_date as gp_start_date,
+        et.rate
     from
         {{ ref('stg_deel_employment__employments') }} as de
         left join {{ ref('stg_deel_employment__employment_terms') }} as et
@@ -371,6 +372,7 @@ select
         when (ws.rate / fxcs.fx_rate) * month_scaling * 12 <= (smn.d9 / fxsmn.fx_rate) then 10
         when (ws.rate / fxcs.fx_rate) * month_scaling * 12 > (smn.d9 / fxsmn.fx_rate) then 11
     end as salary_histogram_bucket,
+    gp.rate,
     -- Other Columns
     lsc.last_status_updated_at,
     sdb.start_date_buffer as eor_start_date_buffer,

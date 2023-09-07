@@ -95,6 +95,7 @@ with final as (
                 and contractor_signed_at is not null, true, false)
         end as is_active_now,
         ifnull(data['docsAreMandatory']::string, 'true') as has_required_docs,
+        data['additionalInfo']['gender']::string as gender,
         data['additionalInfo']['nrn']::string as national_register_number,
         data,
         to_timestamp_ntz(created_at) as created_at,

@@ -18,6 +18,7 @@ with ba_contract_benefits as (
         ba_contract_benefit.selected_benefit_provider_plan_id as employee_selected_plan_id,
         ba_contract_benefit.contract_id,
         -- Strings
+        ba_contract_benefit.contract_type,
         ba_contract_benefit.rejection_reason,
         ba_contract_benefit.status,
         ba_contract_benefit.employee_gender,
@@ -128,6 +129,7 @@ final as (
     select
         b.ba_contract_benefit_id,
         b.contract_id,
+        b.contract_type,
         b.rejection_reason,
         b.status,
         b.client_selected_provider_id,

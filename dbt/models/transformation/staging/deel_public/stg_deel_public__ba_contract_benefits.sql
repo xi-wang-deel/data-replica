@@ -16,6 +16,7 @@ with final as (
     selected_benefit_provider_plan_id,
     contract_id,
     -- Strings
+    contract_type,
     rejection_reason,
     status,
     employee_gender,
