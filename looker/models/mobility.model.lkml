@@ -722,6 +722,14 @@ explore:  deel_mobility_visa_applicants {
 
   ######## Mobility #########
 
+    join: subscriptions {
+      from: deel_mobility_subscriptions
+      view_label: "MBP Subscriptions"
+      type: left_outer
+      relationship: one_to_one
+      sql_on: ${contract.contract_oid} = ${subscriptions.contract_oid};;
+    }
+
   join: visas {
     from: deel_mobility_visas
     view_label: "MBP Visas"

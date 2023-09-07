@@ -3,16 +3,6 @@ view: deel_mobility_work_authorization_verifications {
     ;;
   drill_fields: [id]
 
-  parameter: timeframe_picker {
-    label: "Date Aggregation"
-    type: string
-    allowed_value: { value: "Date" }
-    allowed_value: { value: "Week" }
-    allowed_value: { value: "Month" }
-    allowed_value: { value: "Quarter" }
-    default_value: "Date"
-  }
-
   dimension: id {
     primary_key: yes
     type: string
@@ -21,6 +11,7 @@ view: deel_mobility_work_authorization_verifications {
       label: "Internal Website Link"
       url: "https://admin.deel.network/mobility/work-authorization-verifications/{{ value }}"
     }
+    label: "WAV ID"
   }
 
   dimension: agent_profile_id {
@@ -31,66 +22,6 @@ view: deel_mobility_work_authorization_verifications {
   dimension: contract_oid {
     type: string
     sql: ${TABLE}."CONTRACT_OID" ;;
-  }
-
-  dimension: applicant_id {
-    type: string
-    sql: ${TABLE}."APPLICANT_ID" ;;
-  }
-
-  dimension: applicant_full_name {
-    type: string
-    sql: ${TABLE}."APPLICANT_FULL_NAME" ;;
-  }
-
-  dimension: applicant_nationality {
-    type: string
-    sql: ${TABLE}."APPLICANT_NATIONALITY" ;;
-  }
-
-  dimension: applicant_profile_id {
-    type: number
-    sql: ${TABLE}."APPLICANT_PROFILE_ID" ;;
-  }
-
-  dimension: applicant_profile_type {
-    type: string
-    sql: ${TABLE}."APPLICANT_PROFILE_TYPE" ;;
-  }
-
-  dimension: applicant_residence_country {
-    type: string
-    sql: ${TABLE}."APPLICANT_RESIDENCE_COUNTRY" ;;
-  }
-
-  dimension: company_name {
-    type: string
-    sql: ${TABLE}."COMPANY_NAME" ;;
-  }
-
-  dimension_group: created {
-    type: time
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: ${TABLE}."CREATED_AT" ;;
-  }
-
-  dimension: dynamic_timeframe_created {
-    type: string
-    sql:
-      case
-        when {% parameter timeframe_picker %} = 'Date' then to_char(${created_date})
-        when {% parameter timeframe_picker %} = 'Week' then to_char(${created_week})
-        when {% parameter timeframe_picker %} = 'Month' then to_char(${created_month})
-        when {% parameter timeframe_picker %} = 'Quarter' then to_char(${created_quarter})
-      end ;;
   }
 
   dimension: customer_success_profile_id {
@@ -108,14 +39,66 @@ view: deel_mobility_work_authorization_verifications {
     sql: ${TABLE}."ORGANIZATION_ID" ;;
   }
 
-  dimension: status {
+  dimension: applicant_id {
     type: string
-    sql: ${TABLE}."STATUS" ;;
+    sql: ${TABLE}."APPLICANT_ID" ;;
   }
 
-  dimension: is_complete {
-    type: yesno
-    sql: coalesce(${status} IN ("APPROVED", "REJECTED", "CANCELLED"), FALSE) ;;
+  dimension: applicant_profile_id {
+    type: number
+    sql: ${TABLE}."APPLICANT_PROFILE_ID" ;;
+  }
+
+  dimension: dynamic_timeframe_wav_decision {
+    type: string
+    sql:
+      case
+        when {% parameter timeframe_picker %} = 'Date' then to_char(${wav_decision_date})
+        when {% parameter timeframe_picker %} = 'Week' then to_char(${wav_decision_week})
+        when {% parameter timeframe_picker %} = 'Month' then to_char(${wav_decision_month})
+        when {% parameter timeframe_picker %} = 'Quarter' then to_char(${wav_decision_quarter})
+      end ;;
+      description: "Label to choose the time frame for the wav decision date"
+  }
+
+  dimension: dynamic_timeframe_created {
+    type: string
+    sql:
+      case
+        when {% parameter timeframe_picker %} = 'Date' then to_char(${created_date})
+        when {% parameter timeframe_picker %} = 'Week' then to_char(${created_week})
+        when {% parameter timeframe_picker %} = 'Month' then to_char(${created_month})
+        when {% parameter timeframe_picker %} = 'Quarter' then to_char(${created_quarter})
+      end ;;
+    description: "Label to choose the time frame for the wav created date"
+  }
+
+  dimension_group: created {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."CREATED_AT" ;;
+  }
+
+  dimension_group:  wav_decision {
+    type: time
+    timeframes: [
+      raw,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."WAV_DECISION_DATE" ;;
+    description: "The date the WAV was closed with a decision"
   }
 
   dimension_group: updated {
@@ -130,119 +113,6 @@ view: deel_mobility_work_authorization_verifications {
       year
     ]
     sql: ${TABLE}."UPDATED_AT" ;;
-  }
-
-  dimension: hours_in_waiting_assignment {
-    type: number
-    value_format: "0.##"
-    sql: ${TABLE}."HOURS_IN_WAITING_ASSIGNMENT" ;;
-  }
-
-  dimension: hours_in_backlog {
-    type: number
-    value_format: "0.##"
-    sql: ${TABLE}."HOURS_IN_BACKLOG" ;;
-  }
-
-  dimension: hours_in_waiting_legal {
-    type: number
-    value_format: "0.##"
-    sql: ${TABLE}."HOURS_IN_WAITING_LEGAL" ;;
-  }
-
-  dimension: hours_in_waiting_employee_info {
-    type: number
-    value_format: "0.##"
-    sql: ${TABLE}."HOURS_IN_WAITING_EMPLOYEE_INFO" ;;
-  }
-
-  dimension: hours_in_waiting_employee_document {
-    type: number
-    value_format: "0.##"
-    sql: ${TABLE}."HOURS_IN_WAITING_EMPLOYEE_DOCUMENT" ;;
-  }
-
-  dimension: hours_in_waiting_partner{
-    type: number
-    value_format: "0.##"
-    sql: ${TABLE}."HOURS_IN_WAITING_PARTNER" ;;
-  }
-
-  dimension: hours_in_in_progress {
-    type: number
-    value_format: "0.##"
-    sql: ${TABLE}."HOURS_IN_IN_PROGRESS" ;;
-  }
-
-  dimension: hours_in_rejected {
-    type: number
-    value_format: "0.##"
-    sql: ${TABLE}."HOURS_IN_REJECTED" ;;
-  }
-
-  dimension: hours_in_approved {
-    type: number
-    value_format: "0.##"
-    sql: ${TABLE}."HOURS_IN_APPROVED" ;;
-  }
-
-  dimension: hours_in_reopened {
-    type: number
-    value_format: "0.##"
-    sql: ${TABLE}."HOURS_IN_REOPENED" ;;
-  }
-
-  dimension: hours_in_waiting_submission {
-    type: number
-    value_format: "0.##"
-    sql: ${TABLE}."HOURS_IN_WAITING_SUBMISSION" ;;
-  }
-
-  dimension: hours_to_process_via {
-    type: number
-    value_format: "0.##"
-    sql: ${TABLE}."TOTAL_HOURS_TO_PROCESS_VIA" ;;
-  }
-
-  dimension: hours_to_process_wav {
-    type: number
-    sql: ${TABLE}."TOTAL_HOURS_TO_PROCESS_WAV" ;;
-  }
-
-  dimension: hours_to_process_wav_actionable_by_deel {
-    type: number
-    value_format_name: decimal_2
-    sql: ${TABLE}."HOURS_TO_PROCESS_WAV_ACTIONABLE_BY_DEEL" ;;
-  }
-
-  dimension: hours_to_first_response {
-    type: number
-    value_format_name: decimal_1
-    sql: ${TABLE}."HOURS_TO_FIRST_RESPONSE" ;;
-  }
-
-  dimension_group:  wav_decision {
-    type: time
-    timeframes: [
-      raw,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: ${TABLE}."WAV_DECISION_DATE" ;;
-  }
-
-  dimension: dynamic_timeframe_wav_decision {
-    type: string
-    sql:
-      case
-        when {% parameter timeframe_picker %} = 'Date' then to_char(${wav_decision_date})
-        when {% parameter timeframe_picker %} = 'Week' then to_char(${wav_decision_week})
-        when {% parameter timeframe_picker %} = 'Month' then to_char(${wav_decision_month})
-        when {% parameter timeframe_picker %} = 'Quarter' then to_char(${wav_decision_quarter})
-      end ;;
   }
 
   dimension_group: approved_first_timestamp {
@@ -341,6 +211,143 @@ view: deel_mobility_work_authorization_verifications {
     sql: ${TABLE}."WAITING_PARTNER_LAST_TIMESTAMP" ;;
   }
 
+  dimension: applicant_full_name {
+    type: string
+    sql: ${TABLE}."APPLICANT_FULL_NAME" ;;
+  }
+
+  dimension: applicant_nationality {
+    type: string
+    sql: ${TABLE}."APPLICANT_NATIONALITY" ;;
+  }
+
+  dimension: applicant_profile_type {
+    type: string
+    sql: ${TABLE}."APPLICANT_PROFILE_TYPE" ;;
+  }
+
+  dimension: applicant_residence_country {
+    type: string
+    sql: ${TABLE}."APPLICANT_RESIDENCE_COUNTRY" ;;
+  }
+
+  dimension: company_name {
+    type: string
+    sql: ${TABLE}."COMPANY_NAME" ;;
+  }
+
+  dimension: status {
+    type: string
+    sql: ${TABLE}."STATUS" ;;
+  }
+
+  dimension: is_complete {
+    type: yesno
+    sql: coalesce(${status} IN ("APPROVED", "REJECTED", "CANCELLED"), FALSE) ;;
+    description: "Whether the WAV is in approved, rejected or cancelled status"
+  }
+
+  dimension: hours_in_waiting_assignment {
+    type: number
+    value_format_name: decimal_2
+    sql: ${TABLE}."HOURS_IN_WAITING_ASSIGNMENT" ;;
+  }
+
+  dimension: hours_in_backlog {
+    type: number
+    value_format_name: decimal_2
+    sql: ${TABLE}."HOURS_IN_BACKLOG" ;;
+  }
+
+  dimension: hours_in_waiting_legal {
+    type: number
+    value_format_name: decimal_2
+    sql: ${TABLE}."HOURS_IN_WAITING_LEGAL" ;;
+  }
+
+  dimension: hours_in_waiting_employee_info {
+    type: number
+    value_format_name: decimal_2
+    sql: ${TABLE}."HOURS_IN_WAITING_EMPLOYEE_INFO" ;;
+  }
+
+  dimension: hours_in_waiting_employee_document {
+    type: number
+    value_format_name: decimal_2
+    sql: ${TABLE}."HOURS_IN_WAITING_EMPLOYEE_DOCUMENT" ;;
+  }
+
+  dimension: hours_in_waiting_partner{
+    type: number
+    value_format_name: decimal_2
+    sql: ${TABLE}."HOURS_IN_WAITING_PARTNER" ;;
+  }
+
+  dimension: hours_in_in_progress {
+    type: number
+    value_format_name: decimal_2
+    sql: ${TABLE}."HOURS_IN_IN_PROGRESS" ;;
+  }
+
+  dimension: hours_in_rejected {
+    type: number
+    value_format_name: decimal_2
+    sql: ${TABLE}."HOURS_IN_REJECTED" ;;
+  }
+
+  dimension: hours_in_approved {
+    type: number
+    value_format_name: decimal_2
+    sql: ${TABLE}."HOURS_IN_APPROVED" ;;
+  }
+
+  dimension: hours_in_reopened {
+    type: number
+    value_format_name: decimal_2
+    sql: ${TABLE}."HOURS_IN_REOPENED" ;;
+  }
+
+  dimension: hours_in_waiting_submission {
+    type: number
+    value_format_name: decimal_2
+    sql: ${TABLE}."HOURS_IN_WAITING_SUBMISSION" ;;
+  }
+
+  dimension: hours_to_process_via {
+    type: number
+    value_format_name: decimal_2
+    sql: ${TABLE}."TOTAL_HOURS_TO_PROCESS_VIA" ;;
+  }
+
+  dimension: hours_to_process_wav {
+    type: number
+    sql: ${TABLE}."TOTAL_HOURS_TO_PROCESS_WAV" ;;
+  }
+
+  dimension: hours_to_process_wav_actionable_by_deel {
+    type: number
+    value_format_name: decimal_2
+    sql: ${TABLE}."HOURS_TO_PROCESS_WAV_ACTIONABLE_BY_DEEL" ;;
+  }
+
+  dimension: hours_to_first_response {
+    type: number
+    value_format_name: decimal_1
+    sql: ${TABLE}."HOURS_TO_FIRST_RESPONSE" ;;
+  }
+
+############### PARAMETERS ################
+
+  parameter: timeframe_picker {
+    label: "Date Aggregation"
+    type: string
+    allowed_value: { value: "Date" }
+    allowed_value: { value: "Week" }
+    allowed_value: { value: "Month" }
+    allowed_value: { value: "Quarter" }
+    default_value: "Date"
+  }
+
 ############### MEASURES ################
 
 
@@ -369,70 +376,70 @@ view: deel_mobility_work_authorization_verifications {
 
   measure: avg_hours_in_waiting_assignment {
     type: average
-    value_format: "0.##"
+    value_format_name: decimal_2
     sql: ${hours_in_waiting_assignment} ;;
     drill_fields: [wav_drill_set*]
   }
 
   measure: avg_hours_in_backlog {
     type: average
-    value_format: "0.##"
+    value_format_name: decimal_2
     sql: ${hours_in_backlog} ;;
     drill_fields: [wav_drill_set*]
   }
 
   measure: avg_hours_in_waiting_legal {
     type: average
-    value_format: "0.##"
+    value_format_name: decimal_2
     sql: ${hours_in_waiting_legal} ;;
     drill_fields: [wav_drill_set*]
   }
 
   measure: avg_hours_in_waiting_employee_info {
     type: average
-    value_format: "0.##"
+    value_format_name: decimal_2
     sql: ${hours_in_waiting_employee_info} ;;
     drill_fields: [wav_drill_set*]
   }
 
   measure: avg_hours_in_waiting_employee_document {
     type: average
-    value_format: "0.##"
+    value_format_name: decimal_2
     sql: ${hours_in_waiting_employee_document} ;;
     drill_fields: [wav_drill_set*]
   }
 
   measure: avg_hours_in_waiting_partner{
     type: average
-    value_format: "0.##"
+    value_format_name: decimal_2
     sql: ${hours_in_waiting_partner} ;;
     drill_fields: [wav_drill_set*]
   }
 
   measure: avg_hours_in_inprogress {
     type: average
-    value_format: "0.##"
+    value_format_name: decimal_2
     sql: ${hours_in_in_progress} ;;
     drill_fields: [wav_drill_set*]
   }
 
   measure: avg_hours_in_rejected {
     type: average
-    value_format: "0.##"
+    value_format_name: decimal_2
     sql: ${hours_in_rejected} ;;
     drill_fields: [wav_drill_set*]
   }
 
   measure: avg_hours_in_reopened {
     type: average
-    value_format: "0.##"
+    value_format_name: decimal_2
     sql: ${hours_in_reopened} ;;
     drill_fields: [wav_drill_set*]
   }
 
   measure: avg_hours_in_waiting_submission {
     type: average
-    value_format: "0.##"
+    value_format_name: decimal_2
     sql: ${hours_in_waiting_submission} ;;
     drill_fields: [wav_drill_set*]
   }
@@ -449,7 +456,7 @@ view: deel_mobility_work_authorization_verifications {
     drill_fields: [wav_drill_set*]
   }
 
-  ############### MEASURES ################
+  ############### SETS ################
   set: wav_drill_set {
     fields: [id, company_name, applicant_full_name, applicant_nationality, applicant_profile_id, wav_decision_date, hours_to_process_wav]
   }

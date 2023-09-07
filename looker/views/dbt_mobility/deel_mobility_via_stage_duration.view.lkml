@@ -4,6 +4,11 @@ view: deel_mobility_via_stage_duration {
   drill_fields: [id]
 
 ######## DIMENSIONS ###################################
+  dimension: unique_key {
+    type: string
+    primary_key: yes
+    sql: ${TABLE}."UNIQUE_KEY" ;;
+  }
 
   dimension: id {
     type: string
@@ -12,16 +17,7 @@ view: deel_mobility_via_stage_duration {
       label: "Internal Website Link"
       url: "https://admin.deel.network/mobility/visa-immigration-assessments/{{ value }}"
     }
-  }
-
-  dimension: hours_to_process {
-    type: number
-    sql: ${TABLE}."HOURS_TO_PROCESS" ;;
-  }
-
-  dimension: is_last_stage {
-    type: yesno
-    sql: ${TABLE}."IS_LAST_STAGE" ;;
+    label: "VIA ID"
   }
 
   dimension: status {
@@ -29,10 +25,17 @@ view: deel_mobility_via_stage_duration {
     sql: ${TABLE}."STATUS" ;;
   }
 
-  dimension: unique_key {
-    type: string
-    primary_key: yes
-    sql: ${TABLE}."UNIQUE_KEY" ;;
+  dimension: hours_to_process {
+    type: number
+    sql: ${TABLE}."HOURS_TO_PROCESS" ;;
+    label: "Stage Hours to Process"
+    description: "Number of hours to finish the stage"
+  }
+
+  dimension: is_last_stage {
+    type: yesno
+    sql: ${TABLE}."IS_LAST_STAGE" ;;
+    label: "Is VIA Last Stage"
   }
 
 ######## MEASURES ###################################

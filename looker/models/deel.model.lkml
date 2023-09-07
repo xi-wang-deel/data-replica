@@ -1208,6 +1208,28 @@ explore: organization {
     sql_on: ${dim_legal_entity.legal_entity_id} = ${gp_payroll_cycles.payroll_legal_entity_id}
             and ${dim_legal_entity.gp_plugin_enabled_at_date} <= ${gp_payroll_cycles.cycle_start_date};;
   }
+
+  join: dim_signup_and_onboarding_steps_organizations {
+    from: dim_signup_and_onboarding_steps_organizations
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${organization.organization_id} = ${dim_signup_and_onboarding_steps_organizations.organization_id};;
+  }
+
+  join: fact_signup_and_onboarding_organizations {
+    from: fact_signup_and_onboarding_organizations
+    type: left_outer
+    sql_on: ${organization.organization_id} = ${fact_signup_and_onboarding_organizations.organization_id} ;;
+    relationship: one_to_one
+  }
+
+  join: first_contract_type_per_organization {
+    from: first_contract_type_per_organization
+    type: left_outer
+    sql_on: ${organization.organization_id} = ${first_contract_type_per_organization.organization_id} ;;
+    relationship: one_to_one
+  }
+
 }
 
 

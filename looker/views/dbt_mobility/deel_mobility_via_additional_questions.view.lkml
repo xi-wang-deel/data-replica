@@ -7,16 +7,12 @@ view: deel_mobility_via_additional_questions {
     primary_key: yes
     type: string
     sql: ${TABLE}."ID" ;;
+    label: "VIA Additional Question ID"
   }
 
-  dimension: answer {
+  dimension: assessment_id {
     type: string
-    sql: ${TABLE}."ANSWER" ;;
-  }
-
-  dimension: is_answered {
-    type: yesno
-    sql: case when ${answered_date} is not null then true else false end ;;
+    sql: ${TABLE}."ASSESSMENT_ID" ;;
   }
 
   dimension_group: answered {
@@ -33,11 +29,6 @@ view: deel_mobility_via_additional_questions {
     sql: ${TABLE}."ANSWERED_AT" ;;
   }
 
-  dimension: assessment_id {
-    type: string
-    sql: ${TABLE}."ASSESSMENT_ID" ;;
-  }
-
   dimension_group: created {
     type: time
     timeframes: [
@@ -50,11 +41,6 @@ view: deel_mobility_via_additional_questions {
       year
     ]
     sql: ${TABLE}."CREATED_AT" ;;
-  }
-
-  dimension: question {
-    type: string
-    sql: ${TABLE}."QUESTION" ;;
   }
 
   dimension_group: updated {
@@ -71,6 +57,21 @@ view: deel_mobility_via_additional_questions {
     sql: ${TABLE}."UPDATED_AT" ;;
   }
 
+  dimension: answer {
+    type: string
+    sql: ${TABLE}."ANSWER" ;;
+  }
+
+  dimension: question {
+    type: string
+    sql: ${TABLE}."QUESTION" ;;
+  }
+
+  dimension: is_answered {
+    type: yesno
+    sql: case when ${answered_date} is not null then true else false end ;;
+  }
+
 ############ Measures ###################
 
   measure: count {
@@ -81,10 +82,12 @@ view: deel_mobility_via_additional_questions {
   measure: count_answered {
     type: count
     filters: [is_answered: "true"]
+    label: "Number of answered questions"
   }
 
   measure: time_to_answer {
     type: number
     sql: datediff(hour,${created_date}, ${answered_date}) ;;
+    description: "Number of hours from question created date and question answered date"
   }
 }

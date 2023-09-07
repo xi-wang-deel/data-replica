@@ -17,22 +17,24 @@ view: deel_mobility_wav_stage_duration {
       label: "Internal Website Link"
       url: "https://admin.deel.network/mobility/work-authorization-verifications/{{ value }}"
     }
+    label: "WAV ID"
+  }
+
+  dimension: status {
+    type: string
+    sql: ${TABLE}."STATUS" ;;
+  }
+
+  dimension: is_last_stage {
+    type: yesno
+    sql: ${TABLE}."IS_LAST_STAGE" ;;
+    description: "Is it the last stage the WAV is currently on"
   }
 
   dimension: hours_to_process {
     type: number
     sql: ${TABLE}."HOURS_TO_PROCESS" ;;
     drill_fields: [wav_stage_duration_set*]
-  }
-
-  dimension: is_last_stage {
-    type: yesno
-    sql: ${TABLE}."IS_LAST_STAGE" ;;
-  }
-
-  dimension: status {
-    type: string
-    sql: ${TABLE}."STATUS" ;;
   }
 
 

@@ -7,6 +7,7 @@ view: deel_mobility_visa_applications {
     primary_key: yes
     type: string
     sql: ${TABLE}."ID" ;;
+    label: "Visa Application ID"
   }
 
   dimension: applicant_id {
@@ -29,11 +30,6 @@ view: deel_mobility_visa_applications {
     sql: ${TABLE}."EOR_CONTRACT_ID" ;;
   }
 
-  dimension: company_name {
-    type: string
-    sql: ${TABLE}."COMPANY_NAME" ;;
-  }
-
   dimension_group: created {
     type: time
     timeframes: [
@@ -46,11 +42,6 @@ view: deel_mobility_visa_applications {
       year
     ]
     sql: ${TABLE}."CREATED_AT" ;;
-  }
-
-  dimension: status {
-    type: string
-    sql: ${TABLE}."STATUS" ;;
   }
 
   dimension_group: updated {
@@ -67,16 +58,6 @@ view: deel_mobility_visa_applications {
     sql: ${TABLE}."UPDATED_AT" ;;
   }
 
-  dimension: hours_to_process_visa_application {
-    type: number
-    sql: ${TABLE}."HOURS_TO_PROCESS_VISA_APPLICATION" ;;
-  }
-
-  dimension: employment_country {
-    type: string
-    sql: ${TABLE}."EMPLOYMENT_COUNTRY" ;;
-  }
-
   dimension_group: visa_application_completion {
     type: time
     timeframes: [
@@ -88,6 +69,28 @@ view: deel_mobility_visa_applications {
       year
     ]
     sql: ${TABLE}."VISA_APPLICATION_DECISION_DATE" ;;
+    description: "The date the visa application reached a decision"
+  }
+
+  dimension: status {
+    type: string
+    sql: ${TABLE}."STATUS" ;;
+  }
+
+  dimension: company_name {
+    type: string
+    sql: ${TABLE}."COMPANY_NAME" ;;
+  }
+
+  dimension: employment_country {
+    type: string
+    sql: ${TABLE}."EMPLOYMENT_COUNTRY" ;;
+  }
+
+  dimension: hours_to_process_visa_application {
+    type: number
+    sql: ${TABLE}."HOURS_TO_PROCESS_VISA_APPLICATION" ;;
+    description: "Number of hours from visa created date to visa completed date"
   }
 
 ############### MEASURES ####################
