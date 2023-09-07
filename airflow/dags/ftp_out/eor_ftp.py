@@ -85,7 +85,7 @@ def load_provider_ftp(**kwargs) -> str:
 
 def create_looker_csv(look_id: str, target_file: str) -> None:
     """Env variables or looker.ini, then run look."""
-    sdk = looker_sdk.init31()
+    sdk = looker_sdk.init40()
     look = sdk.run_look(
         look_id=look_id,
         limit=-1,
