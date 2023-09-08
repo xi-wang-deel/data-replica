@@ -9,6 +9,7 @@ from airflow import DAG
 from airflow.models.baseoperator import chain
 from airflow.utils.task_group import TaskGroup
 from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
+from slack_utils import slack_alert
 
 
 OWNER = "Bilal"
@@ -20,7 +21,9 @@ default_args = {
     "tags": ["snowflake", "security"],
     "schedule": "@daily",
     "retry_delay": timedelta(seconds=30),
+    "depends_on_past": False,
     "execution_timeout": timedelta(minutes=120),
+    "on_failure_callback": slack_alert,
     "params": {
         "date_from": pendulum.today(tz="UTC").subtract(days=1).strftime("%Y-%m-%d"),
         "date_to": pendulum.today(tz="UTC").strftime("%Y-%m-%d"),
