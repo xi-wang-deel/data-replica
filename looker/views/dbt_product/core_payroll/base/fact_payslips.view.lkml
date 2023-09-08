@@ -216,15 +216,17 @@ view: fact_payslips {
     description: "Identifies whether the integration of payslips between payroll platforms was done via API"
     sql: ${TABLE}."IS_API_INTEGRATION" ;;
   }
-  
+
   #####################
   #       MEASURES    #
   #####################
 
   measure: count {
+    label: "Count of Payslips"
     type: count
     drill_fields: [contract.admin_payslip_link, payslip_id, created_date, cycle_start_date, cycle_end_date, status]
   }
+
 
   measure: count_uploaded_5_days_before_cycle_end {
     type: count
