@@ -126,3 +126,53 @@ models:
 
       - name: contract_oid
         description: 'Foreign key for multiple models. It is the contract OID'
+
+  - name: payroll_packages
+    description: |
+      Data Owner: Joao Ducatti, Payroll Data
+
+      Slack Channel ID: C05BGTUMZ9Q
+
+      DEV Owner: Core Payroll
+
+      This model is for surfacing the payroll package data and G2N uploaded from a third party payroll in the Analytics database. 
+
+    columns:
+      - name: payroll_package_id
+        description: |
+          {{ doc("deel_employment_payout_packages__id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: payroll_settings_id
+        description: |
+          {{ doc("deel_employment_payroll_settings__id") }}
+
+      - name: legal_entity_id
+        description: |
+          {{ doc("deel_employment_payout_packages__legal_entity_id") }}
+
+      - name: payroll_event_id
+        description: |
+          {{ doc("deel_employment_payroll_events__id") }}
+
+      - name: icp_id
+        description: |
+          {{ doc("deel_employment_payroll_settings__icp_id") }}
+
+      - name: cycle_type
+        description: |
+          {{ doc("deel_employment_payroll_settings__cycle_type") }}
+
+      - name: is_soft_gp_enabled
+        description: |
+          {{ doc("deel_employment_payroll_settings__is_soft_gp_enabled") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_employment_payout_packages__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_employment_payout_packages__updated_at") }}
