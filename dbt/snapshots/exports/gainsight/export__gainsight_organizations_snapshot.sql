@@ -43,9 +43,7 @@ clients_stats as (
         {{ ref('all_contracts_activity') }} aca
         inner join {{ ref('fact_contracts') }} fc
             on aca.contract_oid = fc.contract_oid
-    where
-        to_char(aca.date, 'YYYY-MM') = to_char(current_timestamp(), 'YYYY-MM')
-        and aca.is_month_last_day_or_now = 1
+    where aca.date = current_date()
     group by 1
 ),
 

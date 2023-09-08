@@ -82,7 +82,7 @@ final as (
         min_outstanding_start,
         min_pending_start,
         min_processing_start,
-        greatest(deleted_at, dbt_valid_from) as updated_at,
+        greatest(coalesce(deleted_at, '1999-9-1'), dbt_valid_from) as updated_at,
         deleted_at
 
     from unioned_profiles

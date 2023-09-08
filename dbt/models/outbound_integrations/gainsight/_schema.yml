@@ -31,3 +31,18 @@ models:
         tests:
           - unique
           - not_null
+
+  - name: gainsight_events
+    description: |
+      Data Owner: Trevor Pahigian, Revenue & Growth
+      
+      Slack Channel ID: C05B2CB4THD
+      
+      This model is in testing currently, please do not utilize for reporting until further notice.
+
+    columns:
+      - name: unique_key
+        description: ''
+        tests:
+          - unique
+          - not_null

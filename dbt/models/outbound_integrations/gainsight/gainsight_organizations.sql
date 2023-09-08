@@ -133,7 +133,7 @@ final as (
         min_processing_start,
         onboarding_check_list_completed_at,
         churn_predicted_at,
-        greatest(deleted_at, dbt_valid_from) as updated_at,
+        greatest(coalesce(deleted_at, '1999-9-1'), dbt_valid_from) as updated_at,
         deleted_at
 
     from unioned_organizations
