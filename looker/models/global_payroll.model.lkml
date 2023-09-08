@@ -19,7 +19,7 @@ include: "../views/dbt_deel_employment/*.view.lkml"
 ################
 
 ## TO-DO: understand whether or not to deprecate
-explore: fact_gp_activity {
+explore: fact_gp_activity { ## TO-DO: depecreate this model
   label: "Global Payroll Activity"
   view_label: "Global Payroll Activity"
   group_label: "Global Payroll Activity"
@@ -124,6 +124,37 @@ explore: fact_gp_employments_activity {
     type: left_outer
     relationship: many_to_one
     sql_on: ${fact_gp_employments_activity.organization_id} = ${dim_organization.organization_id} ;;
+  }
+
+  join: payslips{
+    view_label: "Payslips of Active Contracts"
+    from: fact_payslips
+    type: left_outer
+    sql_on: ${fact_gp_employments_activity.gp_contract_id} = ${payslips.global_payroll_contract_id} ;;
+    relationship: many_to_many
+  }
+
+}
+
+explore: fact_payslips {
+  label: "Global Payroll Payslips"
+  sql_always_where: ${payslip_type}='Global Payroll' ;;
+  join: fact_contracts  {
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_payslips.contract_oid} =  ${fact_contracts.contract_oid};;
+  }
+
+  join: dim_deel_employment_entities {
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${fact_contracts.client_legal_entity_id} = ${dim_deel_employment_entities.payroll_legal_entity_id} ;;
+  }
+
+  join: dim_organization {
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${fact_contracts.organization_id} = ${dim_organization.organization_id} ;;
   }
 }
 
