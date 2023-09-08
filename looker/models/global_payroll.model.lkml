@@ -136,28 +136,6 @@ explore: fact_gp_employments_activity {
 
 }
 
-explore: fact_payslips {
-  label: "Global Payroll Payslips"
-  sql_always_where: ${payslip_type}='Global Payroll' ;;
-  join: fact_contracts  {
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${fact_payslips.contract_oid} =  ${fact_contracts.contract_oid};;
-  }
-
-  join: dim_deel_employment_entities {
-    type: left_outer
-    relationship: one_to_one
-    sql_on: ${fact_contracts.client_legal_entity_id} = ${dim_deel_employment_entities.payroll_legal_entity_id} ;;
-  }
-
-  join: dim_organization {
-    type: left_outer
-    relationship: one_to_one
-    sql_on: ${fact_contracts.organization_id} = ${dim_organization.organization_id} ;;
-  }
-}
-
 explore: fact_gp_offcycle_payroll_requests {
   label: "GP Offcycle Payroll Requests"
 
