@@ -916,9 +916,9 @@ dimension_group: sla_start_timer{
   }
 
   dimension: gtm_item {
-    type: yesno
-    sql: ${TABLE}."GTM_ITEM" = 'Yes';;
-  description: "True if GTM Item customfield = 'Yes'"
+    type: string
+    sql: ${TABLE}."GTM_ITEM";;
+  description: " GTM Item customfield "
   }
 
   dimension: financial_implications {
