@@ -112,6 +112,7 @@ select
     round(p.fees_fx_spread / w.transaction_amount, 4) as calculated_deel_variable_fx_spread_pct,
     --------------------------------------------------
     p.amount as final_withdrawal_amount,
+    p.amount_usd as final_withdrawal_amount_usd,
     case
         when p.currency = t.currency then 1
         when t.provider = 'dlocal' then t.provider_fx_rate
@@ -161,7 +162,7 @@ select
     iff(r.revenue_in_usd > 0, r.revenue_in_usd, 0) as fintech_revenue_usd,
     (tms_provider_fixed_fee_usd + tms_provider_tax_fee_usd + provider_fx_spread_fee + provider_fx_fee_diff_live_rate + impact_diff_rate_platform_vs_tms) as fintech_cost_usd,
     (fintech_revenue_usd - fintech_cost_usd) as fintech_margin_usd,
-    (initial_withdrawal_amount_usd - total_cashout_usd - fintech_margin_usd) as final_cash_gap_reconciliation_usd,
+    round((initial_withdrawal_amount_usd - total_cashout_usd - fintech_margin_usd), 2) as final_cash_gap_reconciliation_usd,
 
     -- Booleans
     t.is_reconciled as tms_is_reconciled,

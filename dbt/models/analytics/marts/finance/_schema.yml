@@ -381,6 +381,10 @@ models:
         description: |
             {{ doc("contractor_withdrawals_fintech_margin__final_withdrawal_amount") }}
 
+      - name: final_withdrawal_amount_usd
+        description: |
+            {{ doc("contractor_withdrawals_fintech_margin__final_withdrawal_amount_usd") }}          
+
       - name: tms_provider_fx_rate
         description: |
             {{ doc("contractor_withdrawals_fintech_margin__tms_provider_fx_rate") }}
