@@ -52,7 +52,7 @@ def extract_delta(start_date, end_date, table_name, s3_path):
 default_args = {
     "depends_on_past": False,
     "wait_for_downstream": False,
-    "start_date": datetime(2023, 9, 5),
+    "start_date": datetime(2023, 6, 29),
     "on_failure_callback": slack_alert,
     "retries": 0,
     "retry_delay": timedelta(minutes=1),
