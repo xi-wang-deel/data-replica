@@ -36,7 +36,6 @@ def extract_delta(start_date, end_date, table_name, s3_path):
         COPY INTO @S3_STAGE_LOOKER_EXPORTS/{s3_path}/{csv_file_name}
         from {outbound_integrations_db}.dbt_s3_unload.{table_name}
         FILE_FORMAT = (FORMAT_NAME ='csv_pipe_separated' )
-        SINGLE=true
         OVERWRITE = TRUE
         HEADER=TRUE
         max_file_size=104857600;
