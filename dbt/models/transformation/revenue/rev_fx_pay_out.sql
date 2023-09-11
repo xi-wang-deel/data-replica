@@ -1,3 +1,5 @@
+-- rev_fx_pay_out.sql
+
 {{ config(
     materialized = 'table',
     schema = 'revenue',
@@ -37,10 +39,10 @@ payout as (
         p.fees['providerVariable']::numeric(38, 8) as provider_variable
     from 
         {{ date_snapshot('transactions_snapshot', 'transaction_id') }} tr
-        join {{ date_snapshot('withdrawal_snapshot', 'withdrawal_id') }} w 
+        join {{ ref('stg_deel_public__withdrawal') }} w
             on w.transaction_id = tr.transaction_id
-        join {{ date_snapshot('payment_snapshot', 'payment_id') }} p 
-            on tr.transaction_id = try_to_number(p.client_ref)
+        join {{ ref('stg_deel_payments__payment') }} p
+            on tr.transaction_id = try_to_number(p.transaction_id)
         left join conversion c
             on tr.currency = c.to_currency
             and w.paid_at::date = c.conversion_date
