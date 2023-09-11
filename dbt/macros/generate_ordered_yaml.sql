@@ -4,7 +4,12 @@
 
 {% do model_yaml.append('\n') %}
 {% do model_yaml.append('  - name: ' ~ model_name | lower) %}
-{% do model_yaml.append('    description: ""') %}
+{% do model_yaml.append('    description:  |
+        Data Owner: First Last, Vertical Name
+        Slack Channel ID: XXXXXXXXX
+        
+        Table description 
+') %}
 {% do model_yaml.append('    columns:') %}
 
 {% set relation=ref(model_name) %}
