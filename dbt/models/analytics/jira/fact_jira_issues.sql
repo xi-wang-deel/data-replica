@@ -306,6 +306,9 @@ final as (
         ji.opsf_vitally_note_link,
         ji.opsf_escalation_outcome,
         ji.opsf_employee_full_name,
+        ji.bug_type,
+        ji.work_type,
+        ji.quarter,
         cea.assignees,
         case
             when ji.project_key in ('OSHD', 'COHD') and ji.issue_type = 'Subtask' and ji.escalated_to in ('Employee Experience', 'HR Experience') then 'Employee Experience Service Desk'
