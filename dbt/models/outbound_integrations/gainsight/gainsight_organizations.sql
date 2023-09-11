@@ -4,7 +4,7 @@
     materialized = 'table',
     database = env_var('SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB'),
     schema = 'gainsight',
-    tags = ['daily']
+    tags = ['gainsight']
 ) }}
 
 with source_with_active_flag as (
