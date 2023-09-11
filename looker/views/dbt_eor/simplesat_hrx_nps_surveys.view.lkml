@@ -140,10 +140,10 @@ view: simplesat_hrx_nps_surveys {
     sql: ${TABLE}."SENTIMENT" ;;
   }
 
-  dimension: previous_customer_sentiment_in_survey {
+  dimension: previous_customer_sentiment {
     label: "Previous Customers' Sentiment"
     type: string
-    sql: ${TABLE}."PREVIOUS_CUSTOMER_SENTIMENT_IN_SURVEY" ;;
+    sql: ${TABLE}."PREVIOUS_CUSTOMER_SENTIMENT" ;;
     description: "Indicates the Customers' previous sentiment submitted in precedent survey"
   }
 
