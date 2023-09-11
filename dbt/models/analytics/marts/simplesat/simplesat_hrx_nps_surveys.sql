@@ -20,7 +20,7 @@ select
     question_metric,
     question_type,
     sentiment,
-    lag(sentiment) over (partition by customer_id, survey_id order by created) as previous_customer_sentiment_in_survey,
+    lag(sentiment) over (partition by customer_id order by created) as previous_customer_sentiment,
     channel,
     iff(survey_name in ('HRX NPS 2023', 'HRX NPS Feb 2023'), 'HRX Onboarding NPS Survey', survey_name) as survey_name,
     answer_label,
@@ -38,8 +38,8 @@ select
 
     -- Booleans
     is_primary,
-    iff(previous_customer_sentiment_in_survey in ('negative', 'neutral') and sentiment = 'positive'
-        or previous_customer_sentiment_in_survey = 'positive' and sentiment in ('negative', 'neutral'), true, null) as is_converted_customer,
+    iff(previous_customer_sentiment in ('negative', 'neutral') and sentiment = 'positive'
+        or previous_customer_sentiment = 'positive' and sentiment in ('negative', 'neutral'), true, null) as is_converted_customer,
 
     -- Dates
 

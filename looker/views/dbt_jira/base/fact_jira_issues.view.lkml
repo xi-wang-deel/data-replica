@@ -765,7 +765,14 @@ dimension_group: sla_start_timer{
     label: "Is it related to GP Onboarding Integration (HRIS)?"
     type: yesno
     sql: ${TABLE}."IS_OSHD_RELATED_TO_GP_ONBOARDING_HRIS" = 'Yes';;
-    description: "Value inserted in OSHD form to flag issues related to GP Onboarding- JIRA customfield_10429"
+    description: "Value inserted in OSHD form to flag issues related to GP Onboarding- JIRA customfield_13819"
+  }
+
+  dimension: is_oshd_request_related_to_zd_ticket {
+    label: "Is this request related to Zendesk ticket?"
+    type: yesno
+    sql: ${TABLE}."IS_OSHD_REQUEST_RELATED_TO_ZD_TICKET" = 'Yes';;
+    description: "Value inserted in OSHD form to flag issues related to a Zendesk Ticket- JIRA customfield_10429"
   }
 
   dimension: contractor_name {
@@ -910,8 +917,8 @@ dimension_group: sla_start_timer{
 
   dimension: gtm_item {
     type: yesno
-    sql: ${TABLE}."GTM_ITEM";;
-  description: "GTM Item"
+    sql: ${TABLE}."GTM_ITEM" = 'Yes';;
+  description: "True if GTM Item customfield = 'Yes'"
   }
 
   dimension: financial_implications {

@@ -148,7 +148,7 @@ view: simplesat_hrx_nps_surveys {
   }
 
   dimension: is_converted_customer {
-    label: "Previous Customers' Sentiment"
+    label: "Is Customer Sentiment Converted?"
     type: yesno
     sql: ${TABLE}."IS_CONVERTED_CUSTOMER";;
     description: "Flags if a customer changed their sentiment from Positive to Negative/Neutral or from Negative/Neutral to Positive"
