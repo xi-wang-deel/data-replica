@@ -712,6 +712,19 @@ view: fact_eor_contracts {
     description: "Indicates whether a contract has a related mobility management fee subscription, but doesn't necessarily indicate revenue."
   }
 
+  dimension_group: client_sign_sow_at {
+    type: time
+    timeframes: [
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."CLIENT_SIGN_SOW_AT" ;;
+  }
+
 
 
   dimension_group: deel_countersign_ea_at {
@@ -890,6 +903,21 @@ view: fact_eor_contracts {
     sql:  ${TABLE}."IS_EMPLOYEE_ONBOARDING_DELAYED" ;;
   }
 
+# EOR PRICING EXPERIMENT FLAG
+
+dimension: is_quote_sitting {
+  group_label: "EOR Pricing Experiment"
+  description: "If the quote has been sitting for more than 4 days without the SOW being signed by the client"
+  type: yesno
+  sql: iff(datediff('day', ${TABLE}."CREATED_AT", current_date) > 4 AND ${client_sign_sow_at_date} IS null, true, false) ;;
+}
+
+  dimension: quote_sitting_period {
+    group_label: "EOR Pricing Experiment"
+    description: "How long the quote has been sitting for where is_quote_sitting dimension is true i.e. has been sitting for more than 4 days"
+    type: number
+    sql: iff(${is_quote_sitting} = TRUE, datediff('day', ${TABLE}."CREATED_AT", current_date), null) ;;
+  }
 
   ################
   #---  SETS  ---#
