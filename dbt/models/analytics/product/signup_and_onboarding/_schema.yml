@@ -60,3 +60,75 @@ models:
 
       - name: eor_first_contract_at
         description: "The first date a individual contractor contract was created for the company"
+
+  - name: first_contract_type_per_country
+    description: |
+      Owner: Orest Tokovenko, Platform Team
+      Slack Channel ID: C053J8H89K2
+      
+      This table captures the earliest contract creation date for each contract type, organized by organization id and contract country
+
+    columns:
+      - name: unique_key
+        description: ""
+        tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("first_contract_type_per_country__organization_id") }}
+
+      - name: country
+        description: |
+          {{ doc("first_contract_type_per_country__country") }}
+
+      - name: first_contract_created
+        description: |
+          {{ doc("first_contract_type_per_country__first_contract_created") }}
+
+      - name: hris_activated_at
+        description: |
+          {{ doc("first_contract_type_per_country__hris_activated_at") }}
+
+      - name: hris_first_contract_at
+        description: |
+          {{ doc("first_contract_type_per_country__hris_first_contract_at") }}
+
+      - name: gp_activated_at
+        description: |
+          {{ doc("first_contract_type_per_country__gp_activated_at") }}
+
+      - name: gp_first_contract_at
+        description: |
+          {{ doc("first_contract_type_per_country__gp_first_contract_at") }}
+
+      - name: eor_first_contract_at
+        description: |
+          {{ doc("first_contract_type_per_country__eor_first_contract_at") }}
+
+      - name: ic_first_contract_at
+        description: |
+          {{ doc("first_contract_type_per_country__ic_first_contract_at") }}
+
+      - name: hofy_first_contract_at
+        description: |
+          {{ doc("first_contract_type_per_country__hofy_first_contract_at") }}
+
+      - name: benefits_first_contract_at
+        description: |
+          {{ doc("first_contract_type_per_country__benefits_first_contract_at") }}
+
+      - name: peo_first_contract_at
+        description: |
+          {{ doc("first_contract_type_per_country__peo_first_contract_at") }}
+
+      - name: engage_first_contract_at
+        description: |
+          {{ doc("first_contract_type_per_country__engage_first_contract_at") }}
+
+      - name: shield_first_contract_at
+        description: |
+          {{ doc("first_contract_type_per_country__shield_first_contract_at") }}
+
+      - name: rn
