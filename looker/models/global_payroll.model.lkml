@@ -134,6 +134,15 @@ explore: fact_gp_employments_activity {
     relationship: many_to_many
   }
 
+  join: dim_public_files{
+    view_label: "GP MSAs"
+    from: dim_public_files
+    type: left_outer
+    sql_on: ${fact_gp_employments_activity.organization_id} = ${dim_public_files.organization_id} and ${dim_public_files.public_file_key} like '%_msa.pdf%';;
+    relationship: many_to_many
+  }
+
+
 }
 
 explore: fact_gp_offcycle_payroll_requests {

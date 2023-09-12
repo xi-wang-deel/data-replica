@@ -1,4 +1,6 @@
-{{ 
+-- fintech_driver_tree.sql
+
+{{
   config(
     materialized = 'table',
     database = env_var ('SNOWFLAKE_ANALYTICS_DB'),
@@ -20,8 +22,8 @@ with invoice as (
         sum(i.exchange_fee) as exchange_fee,
         avg(child.fx_rate) as fx_rate
     from
-        {{ ref('fact_invoices') }} as i
-        join {{ ref('fact_invoices') }} as child
+        {{ ref('base_invoices') }} as i
+        join {{ ref('base_invoices') }} as child
             on i.invoice_id = child.parent_invoice_id
     where
         i.is_parent_invoice = true

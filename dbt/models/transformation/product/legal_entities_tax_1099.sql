@@ -8,7 +8,7 @@
 		where not exists (
 			select 1
 			from
-				{{ ref('fact_invoices') }} i
+				{{ ref('base_invoices') }} i
 				join {{ ref('fact_contracts') }} c
 					on i.contract_id = c.contract_id
 			where c.client_legal_entity_id = t.legal_entity_id
