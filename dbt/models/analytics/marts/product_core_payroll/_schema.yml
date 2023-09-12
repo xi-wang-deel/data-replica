@@ -153,10 +153,6 @@ models:
         description: |
           {{ doc("deel_employment_payout_packages__legal_entity_id") }}
 
-      - name: payroll_event_id
-        description: |
-          {{ doc("deel_employment_payroll_events__id") }}
-
       - name: icp_id
         description: |
           {{ doc("deel_employment_payroll_settings__icp_id") }}

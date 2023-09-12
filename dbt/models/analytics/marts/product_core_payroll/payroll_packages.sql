@@ -41,7 +41,6 @@ final as (
         packages.payroll_package_id,
         payroll_settings.payroll_settings_id,
         packages.legal_entity_id,
-        payroll_events.payroll_event_id,
         packages.payroll_event_external_id,
         packages.icp_id,
         packages.uploader_id,
