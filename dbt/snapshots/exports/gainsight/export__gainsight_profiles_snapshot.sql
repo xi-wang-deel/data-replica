@@ -1,7 +1,7 @@
 {% snapshot export__gainsight_profiles_snapshot %}
 
 {{ config(
-    tags = ['daily'],
+    tags = ['gainsight'],
     target_schema = 'export_gainsight',
     unique_key = 'profile_key',
     strategy = 'check',

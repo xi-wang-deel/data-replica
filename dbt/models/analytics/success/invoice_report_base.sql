@@ -27,8 +27,8 @@ with base_invoice_report as (
         parent_inv.payment_amount_usd as parent_payment_amount_usd,
         parent_inv.payment_method as parent_payment_method,
         parent_inv.status as parent_status
-    from {{ ref('fact_invoices') }} inv
-        left join {{ ref('fact_invoices') }} parent_inv
+    from {{ ref('base_invoices') }} inv
+        left join {{ ref('base_invoices') }} parent_inv
             on parent_inv.invoice_id = inv.parent_invoice_id
         join {{ ref('stg_deel_public__team_profiles') }} tp
             on tp.team_id = inv.team_id
@@ -58,7 +58,7 @@ count_processing_per_parent as (
     select
         parent_invoice_id,
         count(distinct invoice_oid) as count_per_parent
-    from {{ ref('fact_invoices') }}
+    from {{ ref('base_invoices') }}
     where receivable_status = 'processing'
     group by 1
 )

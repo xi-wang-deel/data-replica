@@ -108,7 +108,7 @@ modeling_rev_table_without_eor as (
         'Deel shield' as revenue_category,
         'deelShield' as revenue_stream,
         300 as rev_in_usd
-    from {{ ref('fact_invoices') }}
+    from {{ ref('base_invoices') }}
     where
         type = 'SHIELD_DEPOSIT'
         and status = 'paid'
