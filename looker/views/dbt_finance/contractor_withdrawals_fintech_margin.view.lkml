@@ -2,8 +2,33 @@ view: contractor_withdrawals_fintech_margin {
   sql_table_name: "DBT_FINANCE"."CONTRACTOR_WITHDRAWALS_FINTECH_MARGIN"
     ;;
 
+##################
+#---PARAMETERS---#
+##################
 
-## Date dimensions
+#{
+  parameter: timeframe_picker {
+    label: "Date Aggregation"
+    type: string
+    allowed_value: { value: "Date" }
+    allowed_value: { value: "Week" }
+    allowed_value: { value: "Month" }
+    allowed_value: { value: "Quarter" }
+    default_value: "Date"
+  }
+#}
+
+############
+#---SETS---#
+############
+
+#{
+
+#}
+
+##################
+#---DIMENSIONS---#
+##################
 
 #{
   dimension_group: tms_transaction {
@@ -35,46 +60,40 @@ view: contractor_withdrawals_fintech_margin {
     ]
     sql: CAST(${TABLE}."PAYMENT_CREATED_AT" AS TIMESTAMP_NTZ) ;;
   }
-#}
 
-## Dimensions
-
-# {
   dimension: calculated_deel_variable_fx_spread_pct {
     type: number
+    group_label: "Calculated Dimensions"
     description: "Variable Fx spread revenue percentage applied by Deel (deducted from revenue realized)"
     sql: ${TABLE}."CALCULATED_DEEL_VARIABLE_FX_SPREAD_PCT" ;;
   }
 
   dimension: calculated_exchanged_variable_pct {
     type: number
+    group_label: "Calculated Dimensions"
     description: "Exchange variable revenue percentage applied by Deel (deducted from revenue realized)"
     sql: ${TABLE}."CALCULATED_EXCHANGED_VARIABLE_PCT" ;;
   }
 
   dimension: calculated_provider_variable_fx_spread_pct {
     type: number
+    group_label: "Calculated Dimensions"
     description: "Variable Fx spread fee percentage applied by Provider (deducted from fee charged)"
     sql: ${TABLE}."CALCULATED_PROVIDER_VARIABLE_FX_SPREAD_PCT" ;;
   }
 
   dimension: cashout_currency {
     type: string
+    group_label: "Currency"
     description: "Currency of deel bank account used to process the withdrawal"
     sql: ${TABLE}."CASHOUT_CURRENCY" ;;
   }
 
   dimension: contractor_profile_id {
     type: number
+    group_label: "IDs"
     description: "Contractor Profile ID"
     sql: ${TABLE}."CONTRACTOR_PROFILE_ID" ;;
-  }
-
-  dimension: diff_created_at_and_current_date{
-    type: number
-    label: "Diff: Created Date - Current Date"
-    description: "difference between the created date and the current date"
-    sql: datediff(day, ${payment_created_date}, current_date()) ;;
   }
 
   dimension: final_cash_gap_reconciliation_usd {
@@ -89,8 +108,15 @@ view: contractor_withdrawals_fintech_margin {
     sql: ${TABLE}."FINAL_WITHDRAWAL_AMOUNT" ;;
   }
 
+  dimension: final_withdrawal_amount_usd {
+    type: number
+    description: "Amount to be received by contractor, in USD"
+    sql: ${TABLE}."FINAL_WITHDRAWAL_AMOUNT_USD" ;;
+  }
+
   dimension: final_withdrawal_currency {
     type: string
+    group_label: "Currency"
     description: "Currency desired by the contractor when withdrawing from his balance"
     sql: ${TABLE}."FINAL_WITHDRAWAL_CURRENCY" ;;
   }
@@ -134,18 +160,21 @@ view: contractor_withdrawals_fintech_margin {
 
   dimension: initial_withdrawal_currency {
     type: string
+    group_label: "Currency"
     description: "Currency of the contract, i.e. currency of the balance of the contractor"
     sql: ${TABLE}."INITIAL_WITHDRAWAL_CURRENCY" ;;
   }
 
   dimension: is_internal_deel_contractor {
     type: yesno
+    group_label: "Booleans"
     description: "Boolean, True if the withdrawal is requested by Deel internal contractor"
     sql: ${TABLE}."IS_INTERNAL_DEEL_CONTRACTOR" ;;
   }
 
   dimension: is_provider_running_fx_conversion {
     type: yesno
+    group_label: "Booleans"
     description: "Boolean, True if the provider is requested to process a withdrawal under a currency different from the bank account"
     sql: ${TABLE}."IS_PROVIDER_RUNNING_FX_CONVERSION" ;;
   }
@@ -254,18 +283,21 @@ view: contractor_withdrawals_fintech_margin {
 
   dimension: tms_financial_account_id {
     type: number
+    group_label: "IDs"
     description: "TMS Financial account ID"
     sql: ${TABLE}."TMS_FINANCIAL_ACCOUNT_ID" ;;
   }
 
   dimension: tms_financial_transaction_id {
     type: number
+    group_label: "IDs"
     description: "TMS Financial Transaction ID"
     sql: ${TABLE}."TMS_FINANCIAL_TRANSACTION_ID" ;;
   }
 
   dimension: tms_is_reconciled {
     type: yesno
+    group_label: "Booleans"
     description: "Boolean, True if the TMS transaction related to the withdrawal is flagged 'reconciled'"
     sql: ${TABLE}."TMS_IS_RECONCILED" ;;
   }
@@ -337,6 +369,7 @@ view: contractor_withdrawals_fintech_margin {
 
   dimension: transaction_id {
     type: number
+    group_label: "IDs"
     description: "Platform Transaction ID"
     sql: ${TABLE}."TRANSACTION_ID" ;;
   }
@@ -349,6 +382,7 @@ view: contractor_withdrawals_fintech_margin {
 
   dimension: withdrawal_id {
     type: number
+    group_label: "IDs"
     description: "Withdrawal ID"
     sql: ${TABLE}."WITHDRAWAL_ID" ;;
   }
@@ -369,20 +403,59 @@ view: contractor_withdrawals_fintech_margin {
     sql: ${TABLE}."WITHDRAWAL_COUNTRY" ;;
   }
 
-# }
+#}
 
+#########################
+#---CUSTOM DIMENSIONS---#
+#########################
 
-## Measures
+#{
+  dimension: diff_created_at_and_current_date{
+    type: number
+    group_label: "Calculated Dimensions"
+    label: "Diff: Created Date - Current Date"
+    description: "difference between the created date and the current date"
+    sql: datediff(day, ${payment_created_date}, current_date()) ;;
+  }
+  dimension: dynamic_timeframe_payment_created {
+    group_label: " Dynamic timeframes"
+    type: string
+    sql:
+      case
+        when {% parameter timeframe_picker %} = 'Date' then ${payment_created_date}
+        when {% parameter timeframe_picker %} = 'Week' then ${payment_created_week}
+        when {% parameter timeframe_picker %} = 'Month' then ${payment_created_month}
+        when {% parameter timeframe_picker %} = 'Quarter' then ${payment_created_quarter}
+      end ;;
+  }
+  dimension: dynamic_timeframe_tms_transaction {
+    group_label: " Dynamic timeframes"
+    type: string
+    sql:
+      case
+        when {% parameter timeframe_picker %} = 'Date' then ${tms_transaction_date}
+        when {% parameter timeframe_picker %} = 'Week' then ${tms_transaction_week}
+        when {% parameter timeframe_picker %} = 'Month' then ${tms_transaction_month}
+        when {% parameter timeframe_picker %} = 'Quarter' then ${tms_transaction_quarter}
+      end ;;
+  }
 
-# {
+#}
+
+#################
+#--- MEASURES ---#
+#################
+
+#{
   measure: count {
     type: count
-    description: "Count of IDs"
+    group_label: "Count of IDs"
     drill_fields: [tms_provider_name]
   }
 
   measure: count_transactions {
     type: count_distinct
+    group_label: "Count of IDs"
     sql: ${transaction_id} ;;
   }
 
@@ -452,7 +525,7 @@ view: contractor_withdrawals_fintech_margin {
 
   measure: total_withdrawal_status_paid {
     type:  count_distinct
-    group_label: "Paid Withdrawal"
+    group_label: "Count of IDs"
     label: "Total withdrawal - Status Paid"
     description: "withdrawal_status = paid and payment_status = 'SUCCEEDED'"
     value_format_name: decimal_0
@@ -461,7 +534,7 @@ view: contractor_withdrawals_fintech_margin {
 
   measure: total_withdrawal_status_paid_without_tms_transaction {
     type:  count_distinct
-    group_label: "Paid Withdrawal"
+    group_label: "Count of IDs"
     label: "Total withdrawal - Status Paid without tms transaction"
     description: "withdrawal_status = paid and payment_status = 'SUCCEEDED' AND tms_financial_transaction_id is null"
     value_format_name: decimal_0
@@ -520,6 +593,14 @@ view: contractor_withdrawals_fintech_margin {
     value_format_name: percent_2
     sql: DIV0(${sum_impact_diff_rate_plataform_plus_provider_fx_fee_diff_live_rate}, ${total_fintech_cost_usd}) ;;
   }
+#}
+
+#########################################
+#---DUMMY MEASURES - FOR DRILL DOWN SETS---#
+#########################################
+
+#{
+
 #}
 
 }
