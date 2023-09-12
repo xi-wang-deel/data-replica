@@ -223,7 +223,7 @@ final as (
         fees.modification_category
     from
         fees
-        left join {{ ref('fact_invoices') }} fc
+        left join {{ ref('base_invoices') }} fc
             on fc.invoice_id = fees.root_invoice_id
         left join conversion c
             on fees.currency = c.to_currency

@@ -17,7 +17,7 @@ with fee as ( -- noqa: PRS
         split_part(fi.description, 'for contract ', 2) as contract_oid,
         fi.amount_usd
     from
-        {{ ref('fact_invoices') }} as fi
+        {{ ref('base_invoices') }} as fi
         left join
         {{ ref('fact_contracts') }} as contracts
             on split_part(fi.description, 'for contract ', 2) = contracts.contract_oid
