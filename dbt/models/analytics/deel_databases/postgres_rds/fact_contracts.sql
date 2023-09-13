@@ -239,6 +239,14 @@ eligible_for_advance as (
         ei.validity_end_at::date as validity_end_date
     from {{ ref('fact_advance_eligibility_intervals') }} as ei
     where ei.validity_end_at is null
+),
+
+salesforce_owner as (
+    select
+        account_owner_id,
+        try_to_numeric(organization_id) as organization_id
+    from {{ ref('stg_salesforce_deel__accounts') }}
+    qualify row_number() over (partition by try_to_numeric(organization_id) order by account_created_at desc) = 1
 )
 
 select
@@ -251,7 +259,7 @@ select
     cs.team_id,
     cs.eor_team_id,
     bt.organization_id,
-    saoh.owner_id,
+    saoh.account_owner_id as owner_id,
 
     cs.template_id,
     cs.job_title_id,
@@ -442,9 +450,8 @@ from
     left join conversion fxsmn
         on fxsmn.to_currency = smn.currency
         and fxsmn.conversion_date = '2021-11-29'
-    left join {{ ref('sf_account_owner_history') }} as saoh
+    left join salesforce_owner as saoh
         on bt.organization_id = saoh.organization_id
-        and iff(cs.contract_type = 'eor',coalesce(bec.first_deposit_paid_at::date, cs.effective_date::date), cs.effective_date::date) = saoh.date
     left join last_status_change lsc
         on lsc.contract_id = cs.contract_id
     left join {{ ref('stg_deel_public__shield_contracts') }} scs
