@@ -74,6 +74,7 @@ with final as (
         churned_at is not null as is_organization_churned_vitally,
         coalesce(traits['vitally.custom.onboardingAbandonment']::boolean, false) as is_onboarding_abandoned,
         coalesce(traits['vitally.custom.onboardingAbandonmentAddressable']::boolean, false) as is_onboarding_abandonment_addressable,
+        dayofweek(current_date) not in (0,7) as is_current_date_weekday,
 
         -- JSON
         key_roles,
