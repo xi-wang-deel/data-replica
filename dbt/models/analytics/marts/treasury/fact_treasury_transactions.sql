@@ -2,7 +2,7 @@
     materialized = "table",
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = "treasury",
-    tags = ["postgres_rds_dimensions", "hourly", "transform"]
+    tags = ["postgres_rds_dimensions", "transform", "quicksync"]
 ) }}
 
 select 
