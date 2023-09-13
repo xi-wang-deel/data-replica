@@ -274,6 +274,30 @@ dimension_group: sla_start_timer{
     description: "Assignee Lead."
   }
 
+  dimension: assignee_department {
+    label: "Assignee Department"
+    group_label: "Deel Org Chart"
+    type: string
+    sql: ${TABLE}.assignee_department ;;
+    description: "Asignee Department defined in the Deel platform"
+  }
+
+  dimension: assignee_direct_manager_email {
+    label: "Assignee Direct Manager Email"
+    group_label: "Deel Org Chart"
+    type: string
+    sql: ${TABLE}.assignee_direct_manager_email ;;
+    description: "Direct Manager email defined in the Deel platform"
+  }
+
+  dimension: assignee_direct_manager_name {
+    label: "Assignee Direct Manager Name"
+    group_label: "Deel Org Chart"
+    type: string
+    sql: ${TABLE}.assignee_direct_manager_name ;;
+    description: "Direct Manager Name defined in the Deel platform"
+  }
+
   dimension: project_name {
     type: string
     sql: ${TABLE}."PROJECT_NAME" ;;
@@ -599,6 +623,30 @@ dimension_group: sla_start_timer{
     type: string
     sql: ${TABLE}."REPORTER_NAME" ;;
     description: "Reporter Name"
+  }
+
+  dimension: reporter_department {
+    label: "Reporter Department"
+    group_label: "Deel Org Chart"
+    type: string
+    sql: ${TABLE}.reporter_department ;;
+    description: "Reporter Department defined in the Deel platform"
+  }
+
+  dimension: reporter_direct_manager_email {
+    label: "Reporter Direct Manager Email"
+    group_label: "Deel Org Chart"
+    type: string
+    sql: ${TABLE}.reporter_direct_manager_email ;;
+    description: "Reporter Direct Manager email defined in the Deel platform"
+  }
+
+  dimension: reporter_direct_manager_name {
+    label: "Reporter Direct Manager Name"
+    group_label: "Deel Org Chart"
+    type: string
+    sql: ${TABLE}.reporter_direct_manager_name ;;
+    description: "Reporter Direct Manager Name defined in the Deel platform"
   }
 
   # Dummy fields added so that a single dashboard can be used to filter by 3 different user types
