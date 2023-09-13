@@ -99,6 +99,8 @@ norah_spam_tagged_or_csm as (
         sum(case when tg.tag in ('deescalate_to_support_incorrect_missing_info', 'l1_incorrect_level_raise_incorrect_missing_info') then 1 else 0 end) as tags_incorrect_level_raise_missing_info,
         sum(case when tg.tag in ('deescalate_to_support_incorrect_l2', 'l1_incorrect_level_raise_incorrect_l2') then 1 else 0 end) as tags_incorrect_level_raise_incorrect_l2,
         sum(case when tg.tag in ('deescalate_to_support_info_available', 'l1_incorrect_level_raise_info_available') then 1 else 0 end) as tags_incorrect_level_raise_info_available,
+        sum(case when tg.tag in ('l1_incorrect_level_raise_master_ticket') then 1 else 0 end) as tags_incorrect_level_raise_master_ticket,
+        sum(case when tg.tag in ('l1_incorrect_level_raise_different_team_jira') then 1 else 0 end) as tags_incorrect_level_different_team_jira,
         sum(case when tg.tag in ('frt_is_breached', 'notify_control_1') then 1 else 0 end) as tags_frt_is_breached,
         min(iff(tg.tag like 'organization_id_%', right(tag, charindex('_',reverse(tag)) - 1), null)) as ticket_linked_organization_id,
         sum(case when tg.tag = 'escalated_to_phone_support' then 1 else 0 end) as tags_escalated_to_phone_support,
@@ -558,6 +560,8 @@ select
         when tg.tags_incorrect_level_raise_missing_info >= 1 then 'Missing Info'
         when tg.tags_incorrect_level_raise_incorrect_l2 >= 1 then 'Incorrect L2'
         when tg.tags_incorrect_level_raise_info_available >= 1 then 'Info Available'
+        when tg.tags_incorrect_level_raise_master_ticket >= 1 then 'Not Linked to Master'
+        when tg.tags_incorrect_level_different_team_jira >= 1 then 'JIRA to different Team'
     end as incorrect_level_raise_reason,
 
     tia.max_escalated_at, --This has all Escalations Stamps

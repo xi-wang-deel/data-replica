@@ -1,8 +1,10 @@
+-- transactional_revenue.sql
+
 {{ config(
-    materialized = "table",
+    materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = "revenue",
-    tags = ["hourly", "revenue"],
+    schema = 'revenue',
+    tags = ['hourly', 'revenue'],
 ) }}
 
 with cards_fee_id as (
@@ -40,7 +42,7 @@ from
         on r.transaction_id = t.transaction_id
     left join {{ ref('fact_withdrawals') }} w
         on r.transaction_id = w.transaction_id
-    left join {{ ref('fact_invoices') }} fi
+    left join {{ ref('base_invoices') }} fi
         on r.invoice_id = fi.invoice_id
     left join cards_fee_id as cf
         on cf.transaction_id = r.card_transaction_id

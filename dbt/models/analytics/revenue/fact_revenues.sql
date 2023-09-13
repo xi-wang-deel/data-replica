@@ -1,5 +1,3 @@
--- fact_revenues.sql
-
 {{ config(
     materialized = "table",
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
@@ -45,7 +43,7 @@ with base as (
         left join {{ ref('sf_account_owner_history') }} a
             on r.organization_id = a.organization_id
             and r.revenue_date::date = a.date::date
-        left join {{ ref('fact_invoices') }} i
+        left join {{ ref('base_invoices') }} i
             on r.invoice_id = i.invoice_id
     where
        (r.revenue_stream_id = 16 and ifnull(r.organization_id, 0) in (3536, 18019, 24217)) = false

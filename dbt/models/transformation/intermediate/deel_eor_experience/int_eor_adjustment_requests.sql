@@ -76,6 +76,7 @@ with final as (
         on pvd.verified_by_user_id = u.user_id
     left join {{ ref('stg_deel_employment__payout_packages') }} as pp
         on pp.payroll_event_id = ar.payroll_event_id
+        and pp.payout_type != 'EOR_LIABILITIES'
 )
 
 select *

@@ -63,7 +63,7 @@ client_ratings as ( -- pull in the organisation's csat ratings
 
 invoice_report_organization as (
     select *
-    from {{ ref('invoice_report_organization') }}
+    from {{ ref('int_invoice_report_organization') }}
 ),
 
 contracts_req_sign as (

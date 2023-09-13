@@ -909,7 +909,7 @@ dimension: is_quote_sitting {
   group_label: "EOR Pricing Experiment"
   description: "If the quote has been sitting for more than 4 days without the SOW being signed by the client"
   type: yesno
-  sql: iff(datediff('day', ${TABLE}."CREATED_AT", current_date) > 4 AND ${client_sign_sow_at_date} IS null, true, false) ;;
+  sql: iff(datediff('day', ${TABLE}."CREATED_AT", current_date) >= 4 AND ${client_sign_sow_at_date} IS null, true, false) ;;
 }
 
   dimension: quote_sitting_period {

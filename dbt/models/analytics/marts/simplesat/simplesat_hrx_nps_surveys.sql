@@ -20,6 +20,7 @@ select
     question_metric,
     question_type,
     sentiment,
+    lag(session) over (partition by customer_id order by created) as previous_customer_session,
     lag(sentiment) over (partition by customer_id order by created) as previous_customer_sentiment,
     channel,
     iff(survey_name in ('HRX NPS 2023', 'HRX NPS Feb 2023'), 'HRX Onboarding NPS Survey', survey_name) as survey_name,

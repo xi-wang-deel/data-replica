@@ -1,7 +1,7 @@
 {% snapshot export__gainsight_organizations_snapshot %}
 
 {{ config(
-    tags = ['daily'],
+    tags = ['gainsight'],
     target_schema = 'export_gainsight',
     unique_key = 'organization_id',
     strategy = 'check',
@@ -139,7 +139,7 @@ org_ic_discount_end_dates as ( -- latest IC discount end date per org
 
 invoice_report_organization as (
     select *
-    from {{ ref('invoice_report_organization') }}
+    from {{ ref('int_invoice_report_organization') }}
 ),
 
 integrations_first_active as ( -- minimum activated_at for any integration per org

@@ -127,6 +127,7 @@ final as (
         ji.assignee_name,
         ji.assignee_email,
         ji.reporter_name,
+        ji.reporter_email,
         ji.reporter_groups,
         ji.form_name,
         ji.lead_name,
@@ -306,6 +307,12 @@ final as (
         ji.opsf_vitally_note_link,
         ji.opsf_escalation_outcome,
         ji.opsf_employee_full_name,
+        orga.department as assignee_department,
+        orga.manager_deel_work_email as assignee_direct_manager_email,
+        orga.manager_name as assignee_direct_manager_name,
+        orgr.department as reporter_department,
+        orgr.manager_deel_work_email as reporter_direct_manager_email,
+        orgr.manager_name as reporter_direct_manager_name,
         cea.assignees,
         case
             when ji.project_key in ('OSHD', 'COHD') and ji.issue_type = 'Subtask' and ji.escalated_to in ('Employee Experience', 'HR Experience') then 'Employee Experience Service Desk'
@@ -444,6 +451,10 @@ final as (
     from int_jira_issues as ji
         left join {{ ref('int_jira_oshd_tier_mapping') }} as otm
             on otm.issue_id = ji.issue_id
+        left join {{ ref('int_deel_engage_deel_org_chart') }} as orga
+            on orga.deel_work_email = ji.assignee_email
+        left join {{ ref('int_deel_engage_deel_org_chart') }} as orgr
+            on orgr.deel_work_email = ji.reporter_email
         left join zd_escalated_domain as zdd
             on zdd.jira_issue_id = ji.issue_id
         left join core_ops_slas

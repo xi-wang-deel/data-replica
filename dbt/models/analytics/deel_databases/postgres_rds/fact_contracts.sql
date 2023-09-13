@@ -239,6 +239,29 @@ eligible_for_advance as (
         ei.validity_end_at::date as validity_end_date
     from {{ ref('fact_advance_eligibility_intervals') }} as ei
     where ei.validity_end_at is null
+),
+
+salesforce_owner as (
+    select
+        account_owner_id,
+        try_to_numeric(organization_id) as organization_id
+    from {{ ref('stg_salesforce_deel__accounts') }}
+    qualify row_number() over (partition by try_to_numeric(organization_id) order by account_created_at desc) = 1
+),
+
+employee_organization as (
+    select
+        cs_employee.contract_id,
+        bt.team_id,
+        bt.organization_id
+    from contracts_with_last_info cs_employee
+    left join {{ ref('base_eor_contracts') }} bec
+        on bec.employee_contract_id = cs_employee.contract_id
+    left join contracts_with_last_info cs_eor
+        on cs_eor.contract_id = bec.contract_id
+    left join {{ ref('base_team') }} as bt
+        on cs_eor.team_id = bt.team_id
+    where cs_employee.contract_type = 'employee'
 )
 
 select
@@ -248,10 +271,10 @@ select
     cs.hris_profile_id,
     cs.client_legal_entity_id,
     cs.creator_profile_id,
-    cs.team_id,
+    coalesce(cs.team_id, eo.team_id) as team_id,
     cs.eor_team_id,
-    bt.organization_id,
-    saoh.owner_id,
+    coalesce(bt.organization_id, eo.organization_id) as organization_id,
+    saoh.account_owner_id as owner_id,
 
     cs.template_id,
     cs.job_title_id,
@@ -396,6 +419,7 @@ select
     i9_sections_2.status as i9_sections_2_status,
     i9_sections_1.status as i9_sections_1_status,
     ea.contractor_id is not null as is_eligible_for_advance
+
 from
     contracts_with_last_info as cs
     left join {{ ref('base_team') }} as bt
@@ -412,6 +436,8 @@ from
         on cs.seniority_id = ss.seniority_id
     left join update_of_contractor_signed_date uocsd
         on uocsd.contract_id = cs.contract_id
+     left join employee_organization eo
+        on eo.contract_id = cs.contract_id
 
     -- Salary insight joins
     left join {{ ref('fact_salary_insights') }} as smn
@@ -442,9 +468,8 @@ from
     left join conversion fxsmn
         on fxsmn.to_currency = smn.currency
         and fxsmn.conversion_date = '2021-11-29'
-    left join {{ ref('sf_account_owner_history') }} as saoh
+    left join salesforce_owner as saoh
         on bt.organization_id = saoh.organization_id
-        and iff(cs.contract_type = 'eor',coalesce(bec.first_deposit_paid_at::date, cs.effective_date::date), cs.effective_date::date) = saoh.date
     left join last_status_change lsc
         on lsc.contract_id = cs.contract_id
     left join {{ ref('stg_deel_public__shield_contracts') }} scs
