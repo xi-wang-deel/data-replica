@@ -9,22 +9,7 @@
   )
 }}
 
-with employment_payout_packages_count_not_completed as ( -- introduce CTE to group payout packages by payroll event - caused an issue on 9/11/2023
-    select
-        payroll_event_id,
-        count_if(is_completed = false) as count_not_completed
-    from {{ ref('stg_deel_employment__payout_packages') }}
-    group by 1
-),
-
-employment_payout_packages_relabeled as ( -- CTE to label any payroll event with NO incomplete packages as complete. If any are incomplete, label event incomplete.
-    select
-        payroll_event_id,
-        iff(count_not_completed = 0, true, false) as is_completed
-    from employment_payout_packages_count_not_completed
-),
-
-final as (
+with final as (
     select
         -- IDs
         ar.adjustment_request_id,
@@ -89,8 +74,9 @@ final as (
         on ar.payroll_verification_detail_id = pvd.payroll_verification_detail_id
     left join {{ ref('stg_deel_public__users') }} u
         on pvd.verified_by_user_id = u.user_id
-    left join employment_payout_packages_relabeled as pp
+    left join {{ ref('stg_deel_employment__payout_packages') }} as pp
         on pp.payroll_event_id = ar.payroll_event_id
+        and pp.payout_type != 'EOR_LIABILITIES'
 )
 
 select *
