@@ -1,0 +1,48 @@
+version: 2
+
+models:
+  - name: stg_roots_engage__company_billing_info
+    description: ""
+    columns:
+      - name: billing_id
+        description: ""
+
+      - name: company_id
+        description: ""
+
+      - name: stripe_customer_id
+        description: ""
+
+      - name: stripe_subscription_id
+        description: ""
+
+      - name: status
+        description: ""
+
+      - name: override_status
+        description: ""
+
+      - name: billing_email
+        description: ""
+
+      - name: override_max_bot_count
+        description: ""
+
+      - name: billed_seats
+        description: ""
+
+      - name: is_referrer_given_credit
+        description: ""
+
+      - name: is_launched
+        description: ""
+
+      - name: cancel_subscription_date
+        description: ""
+
+      - name: account_start_time_at
+        description: ""
+
+      - name: created_at
+        description: ""
+
