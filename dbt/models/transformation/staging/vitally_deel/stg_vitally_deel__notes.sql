@@ -37,6 +37,7 @@ final as (
 
         -- Booleans
         traits_casted['vitally.custom.declinedQbrMeeting']::boolean as is_note_qbr_declined,
+        dayofweek(current_date) not in (0,7) as is_current_date_weekday,
 
         -- Dates
         traits_casted['vitally.custom.offBoardingDate']::date as note_offboarding_date,

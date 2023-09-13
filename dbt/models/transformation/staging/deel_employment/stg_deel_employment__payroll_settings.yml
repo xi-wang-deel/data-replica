@@ -3,7 +3,7 @@ version: 2
 models:
   - name: stg_deel_employment__payroll_settings
     description: |
-      Data Owner: Yujun Liu, Payroll Analytics
+      Data Owner: Joao Ducatti, Payroll Analytics
       Slack Channel ID: C05BGTUMZ9Q
 
       DEV Owner: N/A
@@ -41,3 +41,7 @@ models:
       - name: is_payroll_entity_setting_active
         description: |
           {{ doc("deel_employment_payroll_settings__is_active") }}
+
+      - name: is_soft_gp_enabled
+        description: |
+          {{ doc("deel_employment_payroll_settings__is_soft_gp_enabled") }}    

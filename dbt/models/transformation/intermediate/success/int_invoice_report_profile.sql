@@ -1,6 +1,7 @@
+-- int_invoice_report_profile.sql
+
 {{ config(
     materialized = 'table',
-    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'success',
     unique_key = 'invoice_report_profile_id',
     tags = ['hourly', 'success']
@@ -14,7 +15,7 @@ with processing_parents as (
         min(min_status_change_at) as min_status_change_at,
         avg(parent_payment_amount_usd) as payment_amount_usd
     from
-        {{ ref('invoice_report_base') }}
+        {{ ref('int_invoice_report_base') }}
     where receivable_status = 'processing'
     group by 1,2,3
     having avg(count_per_parent) = count(distinct invoice_id)
@@ -44,7 +45,7 @@ profile_pending_overdue as (
         min(iff(receivable_status = 'pending', min_status_change_at, null)) as min_pending_start,
         count(distinct iff(receivable_status = 'pending', invoice_id, null)) as count_pending_invoices,
         round(sum(iff(receivable_status = 'pending', amount_usd, 0)), 2) as usd_amount_pending_invoices
-    from {{ ref('invoice_report_base') }}
+    from {{ ref('int_invoice_report_base') }}
     group by 1, 2
 ),
 

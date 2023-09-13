@@ -35,7 +35,7 @@ with final as (
         _fivetran_synced,
         -- Semi-structured data
         attachments
-    from {{ source('deel_treasury', 'reconciliations') }}
+    from {{ source('deelquicksync_treasury', 'reconciliations') }}
     where not _fivetran_deleted
     and deletedat is null
 )
