@@ -5,816 +5,824 @@ models:
   - name: int_jira_issues
     description: ""
     columns:
-      
       - name: issue_id
-        description: "" 
         tests:
-          - not_null
           - unique
-
-      - name: deel_user_profile_id
-        description: "" 
-
-      - name: ea_redlining_organization_id
-        description: "" 
-
-      - name: epic_issue_id
-        description: "" 
-
-      - name: gm_contract_id
-        description: "" 
-
-      - name: opsf_org_id
-        description: "" 
-
-      - name: opsf_simplesat_id
-        description: "" 
-
-      - name: reporter_id
-        description: "" 
-
-      - name: top_epic_issue_id
-        description: "" 
-
-      - name: admin_contract_link
-        description: "" 
-
-      - name: admin_link_to_the_profile
-        description: "" 
-
-      - name: all_countries
-        description: "" 
-
-      - name: amount_to_be_refunded
-        description: "" 
-
-      - name: assigned_region_legal
-        description: "" 
-
-      - name: assignee_email
-        description: "" 
-
-      - name: assignee_name
-        description: "" 
-
-      - name: bug_discovered_on
-        description: "" 
-
-      - name: caused_by_issue_financial_implications
-        description: "" 
-
-      - name: caused_by_issue_ids
-        description: "" 
-
-      - name: caused_by_issue_keys
-        description: "" 
-
-      - name: caused_by_issue_statuses
-        description: "" 
-
-      - name: client_name_requester
-        description: "" 
-
-      - name: components_health
-        description: "" 
-
-      - name: contract_oid
-        description: "" 
-
-      - name: contractor_email
-        description: "" 
-
-      - name: contractor_name
-        description: "" 
-
-      - name: corresponding_type_of_this_request
-        description: "" 
-
-      - name: count_linked_hoesd_issues
-        description: "" 
-
-      - name: created_date_category
-        description: "" 
-
-      - name: ct_child_issues
-        description: "" 
-
-      - name: ct_closed_child_issues
-        description: "" 
-
-      - name: customer_size
-        description: "" 
-
-      - name: customer_tier
-        description: "" 
-
-      - name: cxaa_request_type
-        description: "" 
-
-      - name: cxaa_root_cause
-        description: "" 
-
-      - name: cxaa_root_cause_comment
-        description: "" 
-
-      - name: days_open
-        description: "" 
-
-      - name: decline_reason
-        description: "" 
-
-      - name: des_deel_ui_status
-        description: "" 
-
-      - name: des_documentation_status
-        description: "" 
-
-      - name: des_figma_status
-        description: "" 
-
-      - name: does_the_fix_require_deployment
-        description: "" 
-
-      - name: ea_redlines
-        description: "" 
-
-      - name: ea_redlining_contract_oid
-        description: "" 
-
-      - name: ec_team
-        description: "" 
-
-      - name: employment_country
-        description: "" 
-
-      - name: eor_main_category
-        description: "" 
-
-      - name: epic_key
-        description: "" 
-
-      - name: epic_name
-        description: "" 
-
-      - name: escalated_to
-        description: "" 
-
-      - name: escalation_onhold_on_other_team
-        description: "" 
-
-      - name: financial_implications
-        description: "" 
-
-      - name: fincrime_accounts_count
-        description: "" 
-
-      - name: fincrime_type_of_fraud_incident
-        description: "" 
-
-      - name: fincrime_type_of_review_requested
-        description: "" 
-
-      - name: first_response_time
-        description: "" 
-
-      - name: first_sprint_added_time
-        description: "" 
-
-      - name: first_status_update
-        description: "" 
-
-      - name: first_status_updated_by_user
-        description: "" 
-
-      - name: form_name
-        description: "" 
-
-      - name: global_payroll_area
-        description: "" 
-
-      - name: gm_country
-        description: "" 
-
-      - name: gm_internal_visa
-        description: "" 
-
-      - name: gm_request_subtype
-        description: "" 
-
-      - name: gm_request_type
-        description: "" 
-
-      - name: gm_visa_type_array
-        description: "" 
-
-      - name: gtm_item
-        description: "" 
-
-      - name: gtm_product_governance_closed_tickets
-        description: "" 
-
-      - name: gtm_product_governance_compliance
-        description: "" 
-
-      - name: gtm_product_governance_epic_delays
-        description: "" 
-
-      - name: gtm_product_sla_compliance
-        description: "" 
-
-      - name: gtm_product_vertical
-        description: "" 
-
-      - name: gtm_stakeholder_governance_closed_tickets
-        description: "" 
-
-      - name: gtm_stakeholder_governance_team_level_compliance
-        description: "" 
-
-      - name: gtm_stakeholder_ticket_type
-        description: "" 
-
-      - name: gtm_successful_compliance
-        description: "" 
-
-      - name: has_code_changes
-        description: "" 
-
-      - name: has_linked_hoesd_issues
-        description: "" 
-
-      - name: high_value
-        description: "" 
-
-      - name: hours_to_resolution
-        description: "" 
-
-      - name: impact_field
-        description: "" 
-
-      - name: incorrectly_requested
-        description: "" 
-
-      - name: is_customer_request
-        description: "" 
-
-      - name: is_l3_escalated
-        description: "" 
-
-      - name: is_oshd_related_to_gp_onboarding_hris
-        description: "" 
-
-      - name: is_oshd_request_related_to_zd_ticket
-        description: "" 
-
-      - name: is_reporter_employee_experience
-        description: "" 
-
-      - name: is_this_for_eor_or_gp
-        description: "" 
-
-      - name: issue_category
-        description: "" 
-
-      - name: issue_description
-        description: "" 
-
-      - name: issue_domain
-        description: "" 
-
-      - name: issue_key
-        description: "" 
-
-      - name: issue_summary
-        description: "" 
-
-      - name: issue_type
-        description: "" 
-
-      - name: l2_and_l3_main_or_sub_category
-        description: "" 
-
-      - name: label_was_declined
-        description: "" 
-
-      - name: label_was_escalated_to_engineering
-        description: "" 
-
-      - name: label_was_escalated_to_fintechops
-        description: "" 
-
-      - name: label_was_escalated_to_techops
-        description: "" 
-
-      - name: label_was_reopened
-        description: "" 
-
-      - name: labels_array
-        description: "" 
-
-      - name: last_status_updated_by_user
-        description: "" 
-
-      - name: lead_name
-        description: "" 
-
-      - name: legal_request_type
-        description: "" 
-
-      - name: main_category_global_payroll
-        description: "" 
-
-      - name: manual_redlines_ea_change_required
-        description: "" 
-
-      - name: number_of_assignees
-        description: "" 
-
-      - name: number_of_comments
-        description: "" 
-
-      - name: off_platform_redlining_level
-        description: "" 
-
-      - name: onhold_on_other_team
-        description: "" 
-
-      - name: ops_service_help_desk_subgroup
-        description: "" 
-
-      - name: opsf_account_owner_manager
-        description: "" 
-
-      - name: opsf_admin_org_link
-        description: "" 
-
-      - name: opsf_arr
-        description: "" 
-
-      - name: opsf_business_unit
-        description: "" 
-
-      - name: opsf_churn_risk_score
-        description: "" 
-
-      - name: opsf_client_name
-        description: "" 
-
-      - name: opsf_client_segment
-        description: "" 
-
-      - name: opsf_employee_full_name
-        description: "" 
-
-      - name: opsf_escalation_outcome
-        description: "" 
-
-      - name: opsf_issue_category
-        description: "" 
-
-      - name: opsf_issue_manager
-        description: "" 
-
-      - name: opsf_issue_owner
-        description: "" 
-
-      - name: opsf_nps_issue_type
-        description: "" 
-
-      - name: opsf_nps_score
-        description: "" 
-
-      - name: opsf_nps_status
-        description: "" 
-
-      - name: opsf_nps_user_comment
-        description: "" 
-
-      - name: opsf_program
-        description: "" 
-
-      - name: opsf_type_of_issue
-        description: "" 
-
-      - name: opsf_vitally_note_link
-        description: "" 
-
-      - name: oshd_cause
-        description: "" 
-
-      - name: oshd_country
-        description: "" 
-
-      - name: oshd_gap_type
-        description: "" 
-
-      - name: oshd_is_bug
-        description: "" 
-
-      - name: oshd_issue_sub_category
-        description: "" 
-
-      - name: oshd_notes
-        description: "" 
-
-      - name: oshd_request_type2
-        description: "" 
-
-      - name: oshd_subcategory
-        description: "" 
-
-      - name: oshd_subcategory_2
-        description: "" 
-
-      - name: oshd_team_handling
-        description: "" 
-
-      - name: oshd_tier
-        description: "" 
-
-      - name: payroll_month
-        description: "" 
-
-      - name: payroll_product_area
-        description: "" 
-
-      - name: payroll_year
-        description: "" 
-
-      - name: pf_business_unit
-        description: "" 
-
-      - name: pf_churn_risk_justification
-        description: "" 
-
-      - name: pf_churn_risk_score
-        description: "" 
-
-      - name: pf_client
-        description: "" 
-
-      - name: pf_client_admin_link
-        description: "" 
-
-      - name: pf_client_arr
-        description: "" 
-
-      - name: pf_client_tier
-        description: "" 
-
-      - name: pf_csm_piority_justification
-        description: "" 
-
-      - name: pf_csm_piority_score
-        description: "" 
-
-      - name: pf_description
-        description: "" 
-
-      - name: pf_desired_solution
-        description: "" 
-
-      - name: pf_feature_location
-        description: "" 
-
-      - name: pf_growth_opp
-        description: "" 
-
-      - name: pf_jira_zd_link
-        description: "" 
-
-      - name: pf_possible_disadvantages
-        description: "" 
-
-      - name: pf_product_category
-        description: "" 
-
-      - name: pf_product_team
-        description: "" 
-
-      - name: pf_product_vertical
-        description: "" 
-
-      - name: pf_reporter_team
-        description: "" 
-
-      - name: pf_timestamp
-        description: "" 
-
-      - name: priority
-        description: "" 
-
-      - name: priority_order
-        description: "" 
-
-      - name: product_bug_type
-        description: "" 
-
-      - name: product_line_assignment
-        description: "" 
-
-      - name: product_ops
-        description: "" 
-
-      - name: product_team_owning_oshd_issue
-        description: "" 
-
-      - name: production_bug
-        description: "" 
-
-      - name: project_category
-        description: "" 
-
-      - name: project_key
-        description: "" 
-
-      - name: project_name
-        description: "" 
-
-      - name: psd_initial_ticket_quality
-        description: "" 
-
-      - name: psd_payroll_root_cause
-        description: "" 
-
-      - name: psd_quality_label_reason
-        description: "" 
-
-      - name: reasons_for_handover
-        description: "" 
-
-      - name: reasons_for_handover_author_name
-        description: "" 
-
-      - name: redlining_type
-        description: "" 
-
-      - name: release_pm
-        description: "" 
-
-      - name: release_product_area
-        description: "" 
-
-      - name: release_status
-        description: "" 
-
-      - name: release_tier
-        description: "" 
-
-      - name: release_type
-        description: "" 
-
-      - name: reporter_email
-        description: "" 
-
-      - name: reporter_groups
-        description: "" 
-
-      - name: reporter_name
-        description: "" 
-
-      - name: resolution
-        description: "" 
-
-      - name: rr_actions_taken_to_remedy
-        description: "" 
-
-      - name: rr_data_breach_has_occured
-        description: "" 
-
-      - name: rr_department
-        description: "" 
-
-      - name: rr_describe_actions_taken
-        description: "" 
-
-      - name: rr_describe_planned_actions
-        description: "" 
-
-      - name: rr_description_of_impact
-        description: "" 
-
-      - name: rr_final_risk_event_score
-        description: "" 
-
-      - name: rr_impact_type
-        description: "" 
-
-      - name: rr_kind_of_data_breach
-        description: "" 
-
-      - name: rr_kind_of_data_risk
-        description: "" 
-
-      - name: rr_kind_of_regulotaroy_risk
-        description: "" 
-
-      - name: rr_kind_of_tech_risk
-        description: "" 
-
-      - name: rr_kind_of_third_party_risk
-        description: "" 
-
-      - name: rr_mass_terminations
-        description: "" 
-
-      - name: rr_number_of_due_date_extensions
-        description: "" 
-
-      - name: rr_number_of_users_affected
-        description: "" 
-
-      - name: rr_product_area
-        description: "" 
-
-      - name: rr_risk_manager_name
-        description: "" 
-
-      - name: rr_risk_owner_name
-        description: "" 
-
-      - name: rr_risk_probability
-        description: "" 
-
-      - name: rr_risk_severity
-        description: "" 
-
-      - name: rr_risk_type
-        description: "" 
-
-      - name: rr_slack_channel
-        description: "" 
-
-      - name: rr_team
-        description: "" 
-
-      - name: rr_usd_amount_financial_impact
-        description: "" 
-
-      - name: rr_what_kind_of_op_risk
-        description: "" 
-
-      - name: sla_starting_timer
-        description: "" 
-
-      - name: sla_starting_timer_category
-        description: "" 
-
-      - name: sla_target_end
-        description: "" 
-
-      - name: sop_escalate_to
-        description: "" 
-
-      - name: sop_team
-        description: "" 
-
-      - name: stakeholders
-        description: "" 
-
-      - name: status_category
-        description: "" 
-
-      - name: status_name
-        description: "" 
-
-      - name: story_points
-        description: "" 
-
-      - name: target_kpi
-        description: "" 
-
-      - name: team_handling
-        description: "" 
-
-      - name: team_owning_the_request
-        description: "" 
-
-      - name: ticket_size
-        description: "" 
-
-      - name: times_reopened
-        description: "" 
-
-      - name: top_epic_key
-        description: "" 
-
-      - name: top_epic_name
-        description: "" 
-
-      - name: user_group_dev
-        description: "" 
-
-      - name: was_escalated
-        description: "" 
-
-      - name: was_ever_on_3rd_party_enquiry_status
-        description: "" 
-
-      - name: was_ever_onhold_on_3rd_party
-        description: "" 
-
-      - name: was_this_false_alarm
-        description: "" 
-
-      - name: what_is_lacking_author_name
-        description: "" 
-
-      - name: what_is_lacking_escalation_reason
-        description: "" 
-
-      - name: what_type_of_access_is_required
-        description: "" 
-
-      - name: what_type_of_access_is_required_author_name
-        description: "" 
-
-      - name: withdrawal_currency
-        description: "" 
-
-      - name: withdrawal_provider
-        description: "" 
-
-      - name: zd_escalator
-        description: "" 
-
-      - name: zd_escalator_age
-        description: "" 
-
-      - name: zd_escalator_pod
-        description: "" 
-
-      - name: zd_escalator_team
-        description: "" 
+          - not_null
 
       - name: created_at
-        description: "" 
+        description: ""
 
-      - name: current_release_date
-        description: "" 
+      - name: issue_key
+        description: ""
 
-      - name: due_date
-        description: "" 
+      - name: issue_summary
+        description: ""
 
-      - name: epic_child_earliest_start_date
-        description: "" 
+      - name: issue_description
+        description: ""
 
-      - name: epic_child_latest_end_date
-        description: "" 
-
-      - name: first_assigned_at
-        description: "" 
-
-      - name: first_release_date
-        description: "" 
-
-      - name: first_status_update_at
-        description: "" 
-
-      - name: gm_cancellation_fee_invoice_issued_date
-        description: "" 
-
-      - name: gm_dep_fee_invoice_issued_date
-        description: "" 
-
-      - name: gm_doc_fee_invoice_issued_date
-        description: "" 
-
-      - name: gm_pa_fee_invoice_issued_date
-        description: "" 
-
-      - name: gm_visa_expiration_date
-        description: "" 
-
-      - name: gm_visa_issuance_date
-        description: "" 
-
-      - name: l3_breached_at
-        description: "" 
-
-      - name: last_comment_date
-        description: "" 
-
-      - name: last_field_update_date
-        description: "" 
-
-      - name: pending_requestor_breached_at
-        description: "" 
-
-      - name: pf_due_date
-        description: "" 
+      - name: resolution
+        description: ""
 
       - name: resolved_at
-        description: "" 
+        description: ""
+
+      - name: due_date
+        description: ""
+
+      - name: project_key
+        description: ""
+
+      - name: project_name
+        description: ""
+
+      - name: project_category
+        description: ""
+
+      - name: assignee_name
+        description: ""
+
+      - name: assignee_email
+        description: ""
+
+      - name: lead_name
+        description: ""
+
+      - name: reporter_id
+        description: ""
+
+      - name: reporter_name
+        description: ""
+
+      - name: reporter_email
+        description: ""
+
+      - name: user_group_dev
+        description: ""
+
+      - name: priority
+        description: ""
+
+      - name: priority_order
+        description: ""
+
+      - name: status_category
+        description: ""
+
+      - name: status_name
+        description: ""
+
+      - name: issue_type
+        description: ""
+
+      - name: reporter_groups
+        description: ""
+
+      - name: form_name
+        description: ""
+
+      - name: is_reporter_employee_experience
+        description: ""
+
+      - name: created_date_category
+        description: ""
+
+      - name: days_open
+        description: ""
+
+      - name: hours_to_resolution
+        description: ""
+
+      - name: oshd_subcategory
+        description: ""
+
+      - name: oshd_subcategory_2
+        description: ""
+
+      - name: issue_domain
+        description: ""
+
+      - name: l2_and_l3_main_or_sub_category
+        description: ""
+
+      - name: first_release_date
+        description: ""
+
+      - name: current_release_date
+        description: ""
+
+      - name: release_status
+        description: ""
+
+      - name: release_pm
+        description: ""
+
+      - name: product_ops
+        description: ""
+
+      - name: release_tier
+        description: ""
+
+      - name: gtm_item
+        description: ""
+
+      - name: financial_implications
+        description: ""
+
+      - name: gtm_product_vertical
+        description: ""
+
+      - name: release_product_area
+        description: ""
+
+      - name: release_type
+        description: ""
+
+      - name: stakeholders
+        description: ""
+
+      - name: gtm_product_sla_compliance
+        description: ""
+
+      - name: gtm_product_governance_compliance
+        description: ""
+
+      - name: gtm_product_governance_epic_delays
+        description: ""
+
+      - name: gtm_product_governance_closed_tickets
+        description: ""
+
+      - name: gtm_stakeholder_governance_closed_tickets
+        description: ""
+
+      - name: gtm_successful_compliance
+        description: ""
+
+      - name: gtm_stakeholder_ticket_type
+        description: ""
+
+      - name: gtm_stakeholder_governance_team_level_compliance
+        description: ""
+
+      - name: gm_contract_id
+        description: ""
+
+      - name: gm_country
+        description: ""
+
+      - name: gm_internal_visa
+        description: ""
+
+      - name: gm_visa_issuance_date
+        description: ""
+
+      - name: gm_visa_expiration_date
+        description: ""
+
+      - name: gm_pa_fee_invoice_issued_date
+        description: ""
+
+      - name: gm_dep_fee_invoice_issued_date
+        description: ""
+
+      - name: gm_doc_fee_invoice_issued_date
+        description: ""
+
+      - name: gm_cancellation_fee_invoice_issued_date
+        description: ""
+
+      - name: gm_visa_type_array
+        description: ""
+
+      - name: gm_request_type
+        description: ""
+
+      - name: gm_request_subtype
+        description: ""
+
+      - name: rr_department
+        description: ""
+
+      - name: rr_what_kind_of_op_risk
+        description: ""
+
+      - name: rr_data_breach_has_occured
+        description: ""
+
+      - name: rr_kind_of_third_party_risk
+        description: ""
+
+      - name: rr_kind_of_tech_risk
+        description: ""
+
+      - name: rr_kind_of_data_risk
+        description: ""
+
+      - name: rr_kind_of_regulotaroy_risk
+        description: ""
+
+      - name: rr_kind_of_data_breach
+        description: ""
+
+      - name: rr_description_of_impact
+        description: ""
+
+      - name: rr_usd_amount_financial_impact
+        description: ""
+
+      - name: rr_number_of_users_affected
+        description: ""
+
+      - name: rr_impact_type
+        description: ""
+
+      - name: rr_risk_severity
+        description: ""
+
+      - name: rr_risk_probability
+        description: ""
+
+      - name: rr_actions_taken_to_remedy
+        description: ""
+
+      - name: rr_describe_actions_taken
+        description: ""
+
+      - name: rr_describe_planned_actions
+        description: ""
+
+      - name: rr_final_risk_event_score
+        description: ""
+
+      - name: rr_risk_manager_name
+        description: ""
+
+      - name: rr_risk_owner_name
+        description: ""
+
+      - name: rr_mass_terminations
+        description: ""
+
+      - name: rr_risk_type
+        description: ""
+
+      - name: rr_product_area
+        description: ""
+
+      - name: rr_team
+        description: ""
+
+      - name: rr_slack_channel
+        description: ""
 
       - name: rr_due_date
-        description: "" 
+        description: ""
+
+      - name: rr_number_of_due_date_extensions
+        description: ""
+
+      - name: cxaa_request_type
+        description: ""
+
+      - name: cxaa_root_cause
+        description: ""
+
+      - name: cxaa_root_cause_comment
+        description: ""
+
+      - name: pf_client
+        description: ""
+
+      - name: pf_client_admin_link
+        description: ""
+
+      - name: pf_client_tier
+        description: ""
+
+      - name: pf_client_arr
+        description: ""
+
+      - name: pf_churn_risk_score
+        description: ""
+
+      - name: pf_churn_risk_justification
+        description: ""
+
+      - name: pf_description
+        description: ""
+
+      - name: pf_desired_solution
+        description: ""
+
+      - name: pf_csm_piority_score
+        description: ""
+
+      - name: pf_csm_piority_justification
+        description: ""
+
+      - name: pf_product_vertical
+        description: ""
+
+      - name: pf_business_unit
+        description: ""
+
+      - name: pf_feature_location
+        description: ""
+
+      - name: pf_possible_disadvantages
+        description: ""
+
+      - name: pf_jira_zd_link
+        description: ""
+
+      - name: pf_growth_opp
+        description: ""
+
+      - name: pf_due_date
+        description: ""
+
+      - name: pf_timestamp
+        description: ""
+
+      - name: pf_reporter_team
+        description: ""
+
+      - name: pf_product_team
+        description: ""
+
+      - name: pf_product_category
+        description: ""
+
+      - name: opsf_business_unit
+        description: ""
+
+      - name: opsf_churn_risk_score
+        description: ""
+
+      - name: opsf_type_of_issue
+        description: ""
+
+      - name: opsf_issue_manager
+        description: ""
+
+      - name: opsf_issue_owner
+        description: ""
+
+      - name: opsf_program
+        description: ""
+
+      - name: opsf_simplesat_id
+        description: ""
+
+      - name: opsf_nps_issue_type
+        description: ""
+
+      - name: opsf_nps_score
+        description: ""
+
+      - name: opsf_nps_status
+        description: ""
+
+      - name: opsf_nps_user_comment
+        description: ""
+
+      - name: opsf_client_name
+        description: ""
+
+      - name: opsf_client_segment
+        description: ""
+
+      - name: opsf_issue_category
+        description: ""
+
+      - name: opsf_arr
+        description: ""
+
+      - name: opsf_org_id
+        description: ""
+
+      - name: opsf_admin_org_link
+        description: ""
+
+      - name: opsf_account_owner_manager
+        description: ""
+
+      - name: opsf_vitally_note_link
+        description: ""
+
+      - name: opsf_escalation_outcome
+        description: ""
+
+      - name: opsf_employee_full_name
+        description: ""
+
+      - name: psd_payroll_root_cause
+        description: ""
+
+      - name: psd_initial_ticket_quality
+        description: ""
+
+      - name: payroll_product_area
+        description: ""
+
+      - name: global_payroll_area
+        description: ""
+
+      - name: main_category_global_payroll
+        description: ""
+
+      - name: does_the_fix_require_deployment
+        description: ""
+
+      - name: payroll_month
+        description: ""
+
+      - name: payroll_year
+        description: ""
+
+      - name: psd_quality_label_reason
+        description: ""
+
+      - name: bug_discovered_on
+        description: ""
+
+      - name: manual_redlines_ea_change_required
+        description: ""
+
+      - name: assigned_region_legal
+        description: ""
+
+      - name: all_countries
+        description: ""
+
+      - name: is_customer_request
+        description: ""
+
+      - name: ea_redlines
+        description: ""
+
+      - name: has_code_changes
+        description: ""
+
+      - name: oshd_tier
+        description: ""
+
+      - name: product_team_owning_oshd_issue
+        description: ""
+
+      - name: oshd_cause
+        description: ""
+
+      - name: oshd_issue_sub_category
+        description: ""
+
+      - name: oshd_notes
+        description: ""
+
+      - name: sop_team
+        description: ""
+
+      - name: sop_escalate_to
+        description: ""
+
+      - name: is_this_for_eor_or_gp
+        description: ""
+
+      - name: oshd_team_handling
+        description: ""
+
+      - name: client_name_requester
+        description: ""
 
       - name: ticket_start_date
-        description: "" 
+        description: ""
 
-      - name: tpt_breached_at
-        description: "" 
+      - name: impact_field
+        description: ""
+
+      - name: target_kpi
+        description: ""
+
+      - name: ticket_size
+        description: ""
+
+      - name: legal_request_type
+        description: ""
+
+      - name: incorrectly_requested
+        description: ""
+
+      - name: corresponding_type_of_this_request
+        description: ""
+
+      - name: oshd_gap_type
+        description: ""
+
+      - name: oshd_is_bug
+        description: ""
+
+      - name: team_owning_the_request
+        description: ""
+
+      - name: deel_user_profile_id
+        description: ""
+
+      - name: admin_link_to_the_profile
+        description: ""
+
+      - name: oshd_request_type2
+        description: ""
+
+      - name: withdrawal_currency
+        description: ""
+
+      - name: eor_main_category
+        description: ""
+
+      - name: what_is_lacking_escalation_reason
+        description: ""
+
+      - name: what_is_lacking_author_name
+        description: ""
+
+      - name: what_type_of_access_is_required
+        description: ""
+
+      - name: what_type_of_access_is_required_author_name
+        description: ""
+
+      - name: reasons_for_handover
+        description: ""
+
+      - name: reasons_for_handover_author_name
+        description: ""
+
+      - name: contractor_name
+        description: ""
+
+      - name: amount_to_be_refunded
+        description: ""
+
+      - name: contract_oid
+        description: ""
+
+      - name: admin_contract_link
+        description: ""
+
+      - name: customer_tier
+        description: ""
+
+      - name: product_line_assignment
+        description: ""
+
+      - name: was_this_false_alarm
+        description: ""
+
+      - name: components_health
+        description: ""
+
+      - name: des_figma_status
+        description: ""
+
+      - name: des_deel_ui_status
+        description: ""
+
+      - name: des_documentation_status
+        description: ""
+
+      - name: escalation_onhold_on_other_team
+        description: ""
+
+      - name: onhold_on_other_team
+        description: ""
+
+      - name: story_points
+        description: ""
+
+      - name: issue_category
+        description: ""
+
+      - name: contractor_email
+        description: ""
+
+      - name: withdrawal_provider
+        description: ""
+
+      - name: zd_escalator
+        description: ""
+
+      - name: zd_escalator_team
+        description: ""
+
+      - name: zd_escalator_pod
+        description: ""
+
+      - name: zd_escalator_age
+        description: ""
+
+      - name: sla_target_end
+        description: ""
+
+      - name: fincrime_type_of_review_requested
+        description: ""
+
+      - name: fincrime_type_of_fraud_incident
+        description: ""
+
+      - name: fincrime_accounts_count
+        description: ""
+
+      - name: decline_reason
+        description: ""
+
+      - name: employment_country
+        description: ""
+
+      - name: oshd_country
+        description: ""
+
+      - name: customer_size
+        description: ""
+
+      - name: ec_team
+        description: ""
+
+      - name: is_oshd_request_related_to_zd_ticket
+        description: ""
+
+      - name: is_oshd_related_to_gp_onboarding_hris
+        description: ""
+
+      - name: quarter
+        description: ""
+
+      - name: work_type
+        description: ""
+
+      - name: bug_type
+        description: ""
+
+      - name: first_assigned_at
+        description: ""
+
+      - name: was_ever_onhold_on_3rd_party
+        description: ""
+
+      - name: was_escalated
+        description: ""
 
       - name: was_escalated_at
-        description: "" 
+        description: ""
+
+      - name: times_reopened
+        description: ""
+
+      - name: was_ever_on_3rd_party_enquiry_status
+        description: ""
+
+      - name: last_field_update_date
+        description: ""
+
+      - name: number_of_assignees
+        description: ""
+
+      - name: team_handling
+        description: ""
+
+      - name: high_value
+        description: ""
+
+      - name: escalated_to
+        description: ""
+
+      - name: first_status_update_at
+        description: ""
+
+      - name: first_status_update
+        description: ""
+
+      - name: first_status_updated_by_user
+        description: ""
+
+      - name: last_status_updated_by_user
+        description: ""
+
+      - name: first_sprint_added_time
+        description: ""
+
+      - name: labels_array
+        description: ""
+
+      - name: is_l3_escalated
+        description: ""
+
+      - name: label_was_escalated_to_engineering
+        description: ""
+
+      - name: label_was_escalated_to_fintechops
+        description: ""
+
+      - name: label_was_escalated_to_techops
+        description: ""
+
+      - name: label_was_declined
+        description: ""
+
+      - name: label_was_reopened
+        description: ""
+
+      - name: caused_by_issue_financial_implications
+        description: ""
+
+      - name: caused_by_issue_ids
+        description: ""
+
+      - name: caused_by_issue_keys
+        description: ""
+
+      - name: caused_by_issue_statuses
+        description: ""
+
+      - name: count_linked_hoesd_issues
+        description: ""
+
+      - name: has_linked_hoesd_issues
+        description: ""
+
+      - name: ct_child_issues
+        description: ""
+
+      - name: ct_closed_child_issues
+        description: ""
+
+      - name: epic_child_earliest_start_date
+        description: ""
+
+      - name: epic_child_latest_end_date
+        description: ""
+
+      - name: sla_starting_timer
+        description: ""
+
+      - name: sla_starting_timer_category
+        description: ""
+
+      - name: first_response_time
+        description: ""
+
+      - name: number_of_comments
+        description: ""
+
+      - name: last_comment_date
+        description: ""
+
+      - name: tpt_breached_at
+        description: ""
+
+      - name: pending_requestor_breached_at
+        description: ""
+
+      - name: l3_breached_at
+        description: ""
+
+      - name: epic_name
+        description: ""
+
+      - name: epic_issue_id
+        description: ""
+
+      - name: epic_key
+        description: ""
+
+      - name: top_epic_name
+        description: ""
+
+      - name: top_epic_issue_id
+        description: ""
+
+      - name: top_epic_key
+        description: ""
+
+      - name: product_bug_type
+        description: ""
+
+      - name: production_bug
+        description: ""
+
+      - name: ops_service_help_desk_subgroup
+        description: ""
+
+      - name: redlining_type
+        description: ""
+
+      - name: off_platform_redlining_level
+        description: ""
+
+      - name: ea_redlining_organization_id
+        description: ""
+
+      - name: ea_redlining_contract_oid
+        description: ""
+
