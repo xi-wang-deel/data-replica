@@ -317,7 +317,6 @@ final as (
         orgr.manager_deel_work_email as reporter_direct_manager_email,
         orgr.manager_name as reporter_direct_manager_name,
         cea.assignees,
-        cea.assignees,
         case
             when ji.project_key in ('OSHD', 'COHD') and ji.issue_type = 'Subtask' and ji.escalated_to in ('Employee Experience', 'HR Experience') then 'Employee Experience Service Desk'
             when ji.project_key in ('OSHD', 'COHD') and ji.issue_type = 'Subtask' and ji.escalated_to = 'Engineering' then 'TechOps - Product Bug Reporting & Technical Operations Request'
