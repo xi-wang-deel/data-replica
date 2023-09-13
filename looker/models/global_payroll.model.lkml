@@ -9,6 +9,7 @@ include: "../views/dbt_global_payroll/refined/*.view.lkml" ##to deprecate
 include: "../views/dbt_product/global_payroll/*/*.view.lkml"
 include: "../views/dbt_product/global_payroll/base/*.view.lkml"
 include: "../views/dbt_product/global_payroll/refined/*.view.lkml"
+include: "../views/dbt_product/*.view.lkml"
 include: "../views/dbt_sales/*.view.lkml"
 include: "../views/dbt_eor/*.view.lkml"
 include: "../views/dbt_product/core_payroll/base/*.view.lkml"
