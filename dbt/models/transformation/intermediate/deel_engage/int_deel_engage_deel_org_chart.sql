@@ -21,7 +21,7 @@ with deel_profiles as (
         {{ ref('stg_roots_engage_org__profile') }} as p
         left join {{ ref('stg_roots_engage_org__company_department') }} as cd
             on p.department_id = cd.engage_org_department_id
-    where p.company_id = '9c944a1b-d86c-4b8f-921a-ee0ebe5525ff'
+    where p.company_id = '9c944a1b-d86c-4b8f-921a-ee0ebe5525ff' and p.is_authorized = true
 ),
 
 final as (
@@ -45,3 +45,4 @@ final as (
 
 select *
 from final
+where deel_work_email is not null
