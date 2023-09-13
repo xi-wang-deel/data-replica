@@ -307,18 +307,9 @@ final as (
         ji.opsf_vitally_note_link,
         ji.opsf_escalation_outcome,
         ji.opsf_employee_full_name,
-<<<<<<< HEAD
         ji.bug_type,
         ji.work_type,
         ji.quarter,
-=======
-        orga.department as assignee_department,
-        orga.manager_deel_work_email as assignee_direct_manager_email,
-        orga.manager_name as assignee_direct_manager_name,
-        orgr.department as reporter_department,
-        orgr.manager_deel_work_email as reporter_direct_manager_email,
-        orgr.manager_name as reporter_direct_manager_name,
->>>>>>> master
         cea.assignees,
         case
             when ji.project_key in ('OSHD', 'COHD') and ji.issue_type = 'Subtask' and ji.escalated_to in ('Employee Experience', 'HR Experience') then 'Employee Experience Service Desk'
