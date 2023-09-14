@@ -1394,13 +1394,7 @@ models:
         description: "True/False - checks if this is the first profile for this domain"
 
       - name: is_self_signup
-        description: |
-        True/False - checks if the profile was self signed up. To be True, the check has to pass the following conditions -
-        domain_type = 'professional_domain' and
-        team_status in ('no_team', 'team_owner') and
-        org_status in ('no_org', 'org_owner') and
-        is_opportunity_with_that_domain = false and
-        is_first_profile_with_domain = true
+        description: "True/False - checks if the profile was self signed up. To be True, the check has to pass the following conditions domain_type = 'professional_domain' and team_status in ('no_team', 'team_owner') and org_status in ('no_org', 'org_owner') and is_opportunity_with_that_domain = false and is_first_profile_with_domain = true"
 
       - name: card_user_id
         description: "Deel card user id"
