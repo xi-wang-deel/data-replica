@@ -298,6 +298,22 @@ connected_integrations as (
 api_usage as (
     select distinct organization_id
     from {{ ref('int_datadog_external_api_logs') }}
+),
+
+roots_engage_status as (
+select      
+    engage_company.deel_organization_id as organization_id, 
+    engage_company_billing.status as engage_status,     
+    case
+        when engage_company_billing.status = 'NW' then 'New'     
+        when engage_company_billing.status = 'TR' then 'Trial'     
+        when engage_company_billing.status = 'FR' then 'Free'     
+        when engage_company_billing.status = 'AC' then 'Active'         
+        else 'Inactive' 
+    end as engage_billing_status 
+    from {{ ref('stg_roots_engage__company') }} as engage_company
+    left join {{ ref('stg_roots_engage__company_billing_info') }} as engage_company_billing on engage_company.company_id = engage_company_billing.company_id 
+    where deel_organization_id is not null
 )
 
 select distinct
@@ -381,6 +397,7 @@ select distinct
     ecfo.sum_expected_ftes,
     scw.crediting_window_start_dt,
     iff(tfrt.organization_id is not null, true, false) as is_tfour_release,
+    res.engage_billing_status,
 
     -- Integrations info
     cint.has_integration,
@@ -483,3 +500,5 @@ from {{ ref('base_organization') }} bo
         on cint.organization_id = bo.organization_id
     left join api_usage au
         on au.organization_id = bo.organization_id
+    left join roots_engage_status res
+        on res.organization_id = bo.organization_id
