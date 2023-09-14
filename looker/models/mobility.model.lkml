@@ -15,6 +15,7 @@ include: "../views/dbt_sales/*.view.lkml"
 include: "../views/dbt_jira/*/*.view.lkml"
 include: "../views/dbt_success/*.view.lkml"
 include: "../views/dbt_success/*/*.view.lkml"
+include: "../views/dbt_revenue/*.view.lkml"
 
 ################
 #---EXPLORES---#
@@ -579,6 +580,24 @@ explore:  deel_mobility_visa_applicants {
     }
 
 
+  ######## REVENUE #########
+
+    join: revenues{
+      view_label: "REV Contract Revenues"
+      type: left_outer
+      relationship: one_to_many
+      sql_on: ${revenues.contract_id} = ${contract.contract_id} ;;
+    }
+
+      join: revenue_stream {
+        view_label: "REV Contract Revenue Streams"
+        from: dim_revenue_stream
+        type: full_outer
+        relationship: many_to_one
+        sql_on: ${revenues.revenue_stream_id} = ${revenue_stream.revenue_stream_id} ;;
+      }
+
+
   ######## EOR #########
 
     join: fact_eor_contracts {
@@ -605,14 +624,6 @@ explore:  deel_mobility_visa_applicants {
         sql_on: ${eor_contracts_base.eor_id} = ${eor.eor_id} ;;
       }
 
-      join: eor_time_offs {
-        from: fact_eor_time_offs
-        view_label: "EOR Time Offs"
-        type: left_outer
-        relationship: one_to_many
-        sql_on: ${eor_contracts_base.eor_contract_id} = ${eor_time_offs.eor_contract_id} or ${contract.contract_id} = ${eor_time_offs.contract_id};;
-      }
-
       join: eor_sow {
         from: fact_eor_sow
         view_label: "EOR Sow"
@@ -620,64 +631,6 @@ explore:  deel_mobility_visa_applicants {
         sql_on: ${eor_contracts_base.eor_contract_id} = ${eor_sow.eor_contract_id} ;;
         relationship: one_to_many
       }
-
-      join: eor_termination_flows {
-        from: eor_termination_flows
-        view_label: "EOR Termination Flows"
-        type: left_outer
-        sql_on: ${eor_contracts_base.eor_contract_id} = ${eor_termination_flows.eor_contract_id}
-          and ${eor_termination_flows.status} != 'CANCELLED' ;;
-        relationship: one_to_many
-      }
-
-      join: contract_hourly_report {
-        from: fact_hourly_report
-        view_label: "EOR Contract Hourly Report"
-        type: left_outer
-        sql_on: ${eor_contracts_base.contract_id} = ${contract_hourly_report.contract_id} ;;
-        relationship: one_to_many
-      }
-
-      join: payrolls {
-        from: fact_eor_payrolls
-        view_label: "EOR Payrolls"
-        type: left_outer
-        sql_on: ${eor_contracts_base.eor_contract_id} = ${payrolls.eor_contract_id} ;;
-        relationship: one_to_many
-      }
-
-        join: payroll_hourly_report  {
-          from: fact_eor_payroll_hourly_report
-          view_label: "EOR Payroll Hourly Report"
-          type: left_outer
-          relationship: many_to_one
-          sql_on: ${payroll_hourly_report.payroll_id} = ${payrolls.payroll_id}
-            and ${payroll_hourly_report.hourly_report_id} = ${contract_hourly_report.hourly_report_id} ;;
-        }
-
-      join: eor_contract_benefits {
-        from: fact_eor_contract_benefits
-        view_label: "EOR Contract Benefits"
-        type: left_outer
-        sql_on: ${eor_contracts_base.eor_contract_id} = ${eor_contract_benefits.eor_contract_id} ;;
-        relationship: many_to_one
-      }
-
-        join: benefit_provider {
-          from: dim_benefit_providers
-          view_label: "EOR Benefit Provider"
-          type: left_outer
-          sql_on: ${benefit_provider.benefit_provider_id} = ${eor_contract_benefits.client_selected_provider_id} ;;
-          relationship: many_to_one
-        }
-
-        join: provider_plan {
-          from: dim_provider_plans
-          view_label: "EOR Provider Plan"
-          type: left_outer
-          sql_on: ${eor_contract_benefits.client_selected_plan_id} = ${provider_plan.provider_plan_id} ;;
-          relationship: many_to_one
-        }
 
       join: employee_contract {
         from: fact_contracts
@@ -703,22 +656,104 @@ explore:  deel_mobility_visa_applicants {
         relationship: many_to_one
       }
 
+      join: eor_time_offs {
+        from: fact_eor_time_offs
+        view_label: "EOR SP Time Offs"
+        type: left_outer
+        relationship: one_to_many
+        sql_on: ${eor_contracts_base.eor_contract_id} = ${eor_time_offs.eor_contract_id};;
+        fields: [start_raw]
+      }
+
+      join: eor_termination_flows {
+        from: eor_termination_flows
+        view_label: "EOR SP Termination Flows"
+        type: left_outer
+        sql_on: ${eor_contracts_base.eor_contract_id} = ${eor_termination_flows.eor_contract_id}
+          and ${eor_termination_flows.status} != 'CANCELLED' ;;
+        relationship: one_to_many
+        fields: [status, end_date_raw]
+      }
+
+      join: contract_hourly_report {
+        from: fact_hourly_report
+        view_label: "EOR SP Contract Hourly Report"
+        type: left_outer
+        sql_on: ${eor_contracts_base.contract_id} = ${contract_hourly_report.contract_id} ;;
+        relationship: one_to_many
+        fields: [reviewed_raw, created_raw, hourly_report_id]
+      }
+
+      join: payrolls {
+        from: fact_eor_payrolls
+        view_label: "EOR SP Payrolls"
+        type: left_outer
+        sql_on: ${eor_contracts_base.eor_contract_id} = ${payrolls.eor_contract_id} ;;
+        relationship: one_to_many
+        fields: [lock_time]
+      }
+
+        join: payroll_hourly_report  {
+          from: fact_eor_payroll_hourly_report
+          view_label: "EOR SP Payroll Hourly Report"
+          type: left_outer
+          relationship: many_to_one
+          sql_on: ${payroll_hourly_report.payroll_id} = ${payrolls.payroll_id}
+            and ${payroll_hourly_report.hourly_report_id} = ${contract_hourly_report.hourly_report_id} ;;
+          fields: [payroll_id]
+        }
+
+      join: eor_contract_benefits {
+        from: fact_eor_contract_benefits
+        view_label: "EOR SP Contract Benefits"
+        type: left_outer
+        sql_on: ${eor_contracts_base.eor_contract_id} = ${eor_contract_benefits.eor_contract_id} ;;
+        relationship: many_to_one
+        fields: [ended_raw]
+      }
+
+        join: benefit_provider {
+          from: dim_benefit_providers
+          view_label: "EOR SP Benefit Provider"
+          type: left_outer
+          sql_on: ${benefit_provider.benefit_provider_id} = ${eor_contract_benefits.client_selected_provider_id} ;;
+          relationship: many_to_one
+          fields: [name]
+        }
+
+        join: provider_plan {
+          from: dim_provider_plans
+          view_label: "EOR SP Provider Plan"
+          type: left_outer
+          sql_on: ${eor_contract_benefits.client_selected_plan_id} = ${provider_plan.provider_plan_id} ;;
+          relationship: many_to_one
+          fields: [name]
+        }
+
       join: i9_sections_1 {
         from: i9_sections_1
-        view_label: "EOR I9 section 1"
+        view_label: "EOR SP I9 section 1"
         type: left_outer
         sql_on: ${eor_contracts_base.employee_contract_id} = ${i9_sections_1.contract_id} ;;
         relationship: one_to_many
+        fields: [status]
       }
 
       join: i9_sections_2 {
         from: i9_sections_2
-        view_label: "EOR I9 section 2"
+        view_label: "EOR SP I9 section 2"
         type: left_outer
         sql_on: ${eor_contracts_base.employee_contract_id} = ${i9_sections_2.contract_id} ;;
         relationship: one_to_many
+        fields: [status]
       }
 
+  join: fact_ba_benefits {
+    view_label: "Benefits Admin Contracts"
+    type: left_outer
+    sql_on: ${fact_ba_benefits.contract_id} = ${eor_contracts_base.contract_id} ;;
+    relationship: one_to_many
+  }
 
   ######## Mobility #########
 
@@ -833,7 +868,7 @@ explore:  deel_mobility_visa_applicants {
       view_label: "MBP VIA Quotes"
       type: left_outer
       relationship: one_to_one
-      sql_on: ${visa_immigration_assessments.id} = ${via_quotes.related_ticket_id} and ${via_quotes.related_ticket_id} = "VISA_IMMIGRATION_ASSESSMENT";;
+      sql_on: ${visa_immigration_assessments.id} = ${via_quotes.related_ticket_id} and ${via_quotes.related_ticket_type} = 'VISA_IMMIGRATION_ASSESSMENT';;
     }
 
       join: via_quote_line_items {
@@ -906,7 +941,7 @@ explore:  deel_mobility_visa_applicants {
       view_label: "MBP WAV Quotes"
       type: left_outer
       relationship: one_to_one
-      sql_on: ${work_authorization_verifications.id} = ${wav_quotes.related_ticket_id} and ${wav_quotes.related_ticket_id} = "WORK_AUTHORIZATION_VERIFICATION";;
+      sql_on: ${work_authorization_verifications.id} = ${wav_quotes.related_ticket_id} and ${wav_quotes.related_ticket_type} = 'WORK_AUTHORIZATION_VERIFICATION';;
     }
 
       join: wav_quote_line_items {

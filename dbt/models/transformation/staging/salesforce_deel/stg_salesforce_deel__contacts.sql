@@ -14,6 +14,15 @@ with final as (
         hubspot_id_c as hubspot_id,
         owner_id,
         heap_id_c as heap_id,
+        case
+            when amp_sessions_id_c = 'deleted' then null
+            when amp_sessions_id_c like '% | %' then split_part(amp_sessions_id_c, ' | ', 1)
+            else split_part(amp_sessions_id_c, '%20%7C%20', 1)
+        end as amplitude_session_id,
+        case
+            when amp_sessions_id_c like '% | %' then split_part(amp_sessions_id_c, ' | ', 2)
+            else split_part(amp_sessions_id_c, '%20%7C%20', 2)
+        end as amplitude_device_id,
 
         -- Strings
         name,

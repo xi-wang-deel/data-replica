@@ -230,6 +230,10 @@ view: fact_ba_benefits {
     type: string
     sql: ${TABLE}."PROVIDER_COUNTRY" ;;
   }
+  dimension: provider_custom_status {
+    type: string
+    sql: ${TABLE}."PROVIDER_CUSTOM_STATUS" ;;
+  }
   dimension: rejection_reason {
     type: string
     sql: ${TABLE}."REJECTION_REASON" ;;

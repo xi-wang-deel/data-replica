@@ -990,6 +990,13 @@ dimension_group: sla_start_timer{
     description: "GTM Product Vertical"
   }
 
+  dimension: release_product_area {
+    label: "GTM Product Team"
+    type: string
+    sql: ${TABLE}."GTM_PRODUCT_TEAM" ;;
+    description: "The GTM Product team"
+  }
+
   dimension: gtm_product_sla_compliance {
     label: "GTM Product SLA Compliance"
     type: string

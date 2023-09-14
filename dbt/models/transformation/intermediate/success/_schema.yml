@@ -326,6 +326,10 @@ models:
         description: |
           {{ doc("int_churn_and_retention__organization_activity_type") }}
 
+      - name: is_org_jira_client_escalated
+        description: |
+          {{ doc("fact_churn_and_retention__is_org_jira_client_escalated") }}          
+
       - name: is_org_wework
         description: |
           {{ doc("fact_churn_and_retention__is_org_wework") }}

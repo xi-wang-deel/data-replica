@@ -471,7 +471,7 @@ view: fact_advances {
     description: "The sum of discount amount where status != new, pending or declined."
   }
 
-  measure: total_actual_revenue_amount {
+  measure: total_actual_discount_revenue_amount {
     type: sum
     sql: case
           when ${status} in ('paid') then ${discount_amount}
@@ -645,6 +645,7 @@ view: fact_advances {
   measure: total_amount_external_repayments {
     type: sum
     sql:  ${external_repayment_amount} ;;
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0.00,\"K\";$0.00"
     drill_fields: [contractor_id, status]
     description: "The amount of external repayments."
   }
@@ -659,8 +660,17 @@ view: fact_advances {
   measure: total_amount_internal_repayments {
     type: sum
     sql:  ${internal_repayment_amount} ;;
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0.00,\"K\";$0.00"
     drill_fields: [contractor_id, status]
     description: "The amount of internal repayments."
+  }
+
+  measure: total_amount_repayments {
+    type: sum
+    sql:  ${repayment_amount} ;;
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0.00,\"K\";$0.00"
+    drill_fields: [contractor_id, status]
+    description: "The amount of repayments."
   }
 
   measure: total_advance_limit_amount {
@@ -693,13 +703,21 @@ view: fact_advances {
     description: "Total fx revenue in USD."
   }
 
+  measure: total_actual_revenue_amount {
+    type: number
+    sql: ${total_actual_discount_revenue_amount} + ${total_actual_fx_revenue_amount};;
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0.00,\"K\";$0.00"
+    drill_fields: [contractor_id, status]
+    description: "The sum of discount amount and fx revenue."
+  }
+
   measure: total_actual_loss_amount {
     type: sum
-    sql:  ${advance_amount} ;;
+    sql:  ${purchased_amount} - ${repayment_amount} ;;
     filters: [days_in_overdue: ">30", status: "overdue"]
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0.00,\"K\";$0.00"
     drill_fields: [contractor_id, status]
-    description: "The advance amount of overdue advances for more than 30 days."
+    description: "The advance amount of overdue advances for more than 30 days minus repayments."
   }
 
   measure: total_actual_profit_amount {
@@ -707,7 +725,7 @@ view: fact_advances {
     sql: ${total_actual_revenue_amount} - ${total_actual_loss_amount} ;;
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0.00,\"K\";$0.00"
     drill_fields: [contractor_id, status]
-    description: "Discount amount of paid advances excluding advance amount of overdue advances for more than 30 days."
+    description: "Discount amount and fx fees of paid advances excluding advance amount of overdue advances for more than 30 days."
   }
 
 
