@@ -145,14 +145,14 @@ explore: tickets {
     sql_on: ${tickets.assignee_id} = ${assignee.id} ;;
   }
 
- join: dim_deel_org_chart_relationships {
-   view_label: "Assignee"
-   from: dim_deel_org_chart_relationships
-   type: left_outer
-   sql_on: ${assignee.email} = ${dim_deel_org_chart_relationships.child_profile_work_email} ;;
-   relationship: many_to_one
-   fields: [dim_deel_org_chart_relationships.ops_view_pure_set*]
- }
+ #join: dim_deel_org_chart_relationships {
+ #  view_label: "Assignee"
+ #  from: dim_deel_org_chart_relationships
+ #  type: left_outer
+ #  sql_on: ${assignee.email} = ${dim_deel_org_chart_relationships.child_profile_work_email} ;;
+ #  relationship: many_to_one
+ #  fields: [dim_deel_org_chart_relationships.ops_view_pure_set*]
+ #}
 
   join: requester {
     from: users
