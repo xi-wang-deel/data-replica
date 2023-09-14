@@ -39,6 +39,7 @@
 {% do model_yaml.append('    description:  |
         Data Owner: First Last, ' ~ vertical ~ '
         Slack Channel ID: ' ~ vertical_id ~ '
+        Dev Owner: N/A
         
         Table description 
 ') %}
@@ -52,7 +53,7 @@
 {% set other_columns = [] %}
 {% set fivetran_columns = [] %}
 {% for column in columns %}
-    {% if column.name.lower().endswith('_id') %}
+    {% if column.name.lower().endswith('_id') or column.name.lower().endswith('id')%}
         {% do id_columns.append(column) %}
     {% elif column.name.lower().endswith('_date') or column.name.lower().endswith('_at') %}
         {% do date_columns.append(column) %}
