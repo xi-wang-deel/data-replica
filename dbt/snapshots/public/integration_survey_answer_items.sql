@@ -6,8 +6,11 @@
     unique_key = 'answer_item_id',
     strategy = 'check',
     check_cols = 'all',
+    enabled = false,
   )
 }}
+
+-- this snapshot is disabled
 
 select
     id as answer_item_id,

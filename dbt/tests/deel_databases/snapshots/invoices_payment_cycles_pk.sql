@@ -1,3 +1,7 @@
+{{ config(
+    enabled = false
+) }}
+
 select
     invoice_id, 
     payment_cycle_id

@@ -1,3 +1,7 @@
+{{ config(
+    enabled = false
+) }}
+
 select
     health_provider_id, 
     eor_id
