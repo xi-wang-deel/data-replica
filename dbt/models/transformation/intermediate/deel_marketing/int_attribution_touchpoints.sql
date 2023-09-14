@@ -7,7 +7,14 @@
 ) }}
 
 with prospects as (
-    select * from {{ ref('salesforce_prospects') }}
+    select
+        *,
+        case
+            when nullif(amplitude_device_id, 'deleted') is not null and amplitude_session_id is not null
+                then amplitude_session_id || ' | ' || amplitude_device_id
+            else heap_id
+        end as session_join_key
+    from {{ ref('int_salesforce_prospects') }}
 ),
 
 sf_campaigns as (
@@ -20,12 +27,6 @@ sf_touches as (
     where created_at >= '2023-01-01'
 ),
 
-heap_sessions as (
-    select *
-    from {{ ref('base_sessions') }}
-    where heap_session_time >= '2023-01-01'
-),
-
 sf_campaigns_aggregated as (
     select
         campaign_id,
@@ -36,23 +37,27 @@ sf_campaigns_aggregated as (
     where campaign_type != 'Operational'
 ),
 
-heap_touchpoints as (
+website_sessions as (
+    select * from {{ ref('int_website_sessions') }}
+),
+
+website_touchpoints as (
     select
         prospects.lead_id,
         prospects.contact_id,
-        'heap' as touchpoint_source,
-        heap_sessions.utm_source,
-        heap_sessions.utm_medium,
-        heap_sessions.utm_campaign,
-        heap_sessions.utm_content,
-        heap_sessions.utm_term,
-        heap_sessions.heap_session_time as touched_at,
+        website_sessions.session_source as touchpoint_source,
+        website_sessions.utm_source,
+        website_sessions.utm_medium,
+        website_sessions.utm_campaign,
+        website_sessions.utm_content,
+        website_sessions.utm_term,
+        website_sessions.session_started_at as touched_at,
         null as downloads,
         null as demo_signups
     from
         prospects
-        inner join heap_sessions
-            on prospects.heap_id = heap_sessions.heap_user_id
+        inner join website_sessions
+            on prospects.session_join_key = website_sessions.session_join_key
 ),
 
 campaign_touchpoints as (
@@ -78,7 +83,7 @@ campaign_touchpoints as (
 unioned as (
     select * from campaign_touchpoints
     union
-    select * from heap_touchpoints
+    select * from website_touchpoints
 )
 
 select
