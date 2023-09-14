@@ -47,9 +47,13 @@ models:
           description: | 
             {{ doc("stg_paid_platforms__cost") }}
 
-        - name: cost
+        - name: num_platform_engagements
           description: | 
-            {{ doc("stg_paid_platforms__cost") }}
+            {{ doc("stg_paid_platforms__num_platform_engagements") }}
+
+        - name: num_platform_form_submissions
+          description: | 
+            {{ doc("stg_paid_platforms__num_platform_form_submissions") }}
 
         - name: num_prospects
           description: | 

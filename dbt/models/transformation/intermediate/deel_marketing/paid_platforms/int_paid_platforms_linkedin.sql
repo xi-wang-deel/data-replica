@@ -21,7 +21,10 @@ final as (
         'paid-social' as platform_medium,
         num_clicks,
         num_impressions,
-        cost
+        cost,
+        num_platform_engagements,
+        num_platform_form_submissions,
+        num_platform_video_views
     from campaign_stats
     where traffic_date is not null
 )

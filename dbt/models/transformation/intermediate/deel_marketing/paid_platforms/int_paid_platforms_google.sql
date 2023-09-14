@@ -31,7 +31,10 @@ final as (
         end as platform_medium,
         campaign_stats.num_clicks,
         campaign_stats.num_impressions,
-        campaign_stats.cost
+        campaign_stats.cost,
+        null as num_platform_engagements,
+        null as num_platform_form_submissions,
+        null as num_platform_video_views
     from campaign_stats
     left join geo
         on campaign_stats.country_criterion_id = geo.country_criterion_id
