@@ -25,7 +25,7 @@
 {% set verticals_dict = {
     "Platform & HR": "C05B5SLE8CX",
     "Connectivity & Fintech": "C05BE04PLTF",
-    "Embedded Payroll & Global Payroll": "C05BGTUMZ9Q",
+    "Payroll": "C05BGTUMZ9Q",
     "EOR": "C05C6K760TA",
     "Contractors": "C05BA8N8F70",
     "GTM Analytics": "C05B2CB4THD",
