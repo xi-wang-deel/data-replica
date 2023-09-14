@@ -305,15 +305,15 @@ select
     engage_company.deel_organization_id as organization_id, 
     engage_company_billing.status as engage_status,     
     case
-        when engage_company_billing.status = 'NW' then 'New'     
-        when engage_company_billing.status = 'TR' then 'Trial'     
-        when engage_company_billing.status = 'FR' then 'Free'     
-        when engage_company_billing.status = 'AC' then 'Active'         
-        else 'Inactive' 
+        when engage_company_billing.status = 'NW' then 'New'
+        when engage_company_billing.status = 'TR' then 'Trial'
+        when engage_company_billing.status = 'FR' then 'Free'
+        when engage_company_billing.status = 'AC' then 'Active'
+        else 'Inactive'
     end as engage_billing_status 
     from {{ ref('stg_roots_engage__company') }} as engage_company
     left join {{ ref('stg_roots_engage__company_billing_info') }} as engage_company_billing on engage_company.company_id = engage_company_billing.company_id 
-    where deel_organization_id is not null
+    where engage_company.deel_organization_id is not null
 )
 
 select distinct
