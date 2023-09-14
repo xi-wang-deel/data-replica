@@ -241,9 +241,14 @@ view: deel_mobility_work_authorization_verifications {
     sql: ${TABLE}."STATUS" ;;
   }
 
+  dimension: type {
+    type: string
+    sql: ${TABLE}."TYPE" ;;
+  }
+
   dimension: is_complete {
     type: yesno
-    sql: coalesce(${status} IN ("APPROVED", "REJECTED", "CANCELLED"), FALSE) ;;
+    sql: coalesce(${status} IN ('APPROVED', 'REJECTED', 'CANCELLED'), FALSE) ;;
     description: "Whether the WAV is in approved, rejected or cancelled status"
   }
 
@@ -446,12 +451,14 @@ view: deel_mobility_work_authorization_verifications {
 
   measure: avg_hours_to_process_wav {
     type: average
+    value_format_name: decimal_2
     sql: ${hours_to_process_wav} ;;
     drill_fields: [wav_drill_set*]
   }
 
   measure: avg_wav_tickets_complete {
     type: average
+    value_format_name: decimal_2
     sql: sum(case when ${is_complete} = TRUE then 1 else 0 end)  ;;
     drill_fields: [wav_drill_set*]
   }
