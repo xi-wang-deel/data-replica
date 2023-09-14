@@ -906,9 +906,9 @@ final as ( -- final to combine all CTEs
         aifhf.ec_team,
         aifhf.is_oshd_request_related_to_zd_ticket,
         aifhf.is_oshd_related_to_gp_onboarding_hris,
-        aifhf.quarter,
-        aifhf.work_type,
-        aifhf.bug_type,
+        aifhf.global_mobility_quarter,
+        aifhf.global_mobility_work_type,
+        aifhf.global_mobility_bug_type,
 
         -----issue_field_history_fields
         ifhf.first_assigned_at,

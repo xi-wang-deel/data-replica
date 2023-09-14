@@ -655,13 +655,13 @@ models:
       - name: is_oshd_related_to_gp_onboarding_hris
         description: ""
 
-      - name: quarter
+      - name: global_mobility_quarter
         description: ""
 
-      - name: work_type
+      - name: global_mobility_work_type
         description: ""
 
-      - name: bug_type
+      - name: global_mobility_bug_type
         description: ""
 
       - name: first_assigned_at

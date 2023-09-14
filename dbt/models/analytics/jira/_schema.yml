@@ -322,13 +322,13 @@ models:
         - name: oshd_is_bug
           description: Flags if an OSHD ticket is a bug
 
-        - name: quarter
+        - name: global_mobility_quarter
           description: The fiscal quarter that the ticket is assigned to - ex. Q3_2023
 
-        - name: work_type
+        - name: global_mobility_work_type
           description: Indicates the type of work the ticket is scoped for - ex. Frontend, Backend, Analytics, etc.
 
-        - name: bug_type
+        - name: global_mobility_bug_type
           description: Indicates the type of bug the ticket is scoped for
 
         - name: last_status_updated_by_user
