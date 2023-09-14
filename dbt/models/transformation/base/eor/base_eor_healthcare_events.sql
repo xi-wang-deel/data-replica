@@ -93,7 +93,8 @@ healthcare_enrollments_monthly as (
         ecb.employee_selected_plan_id as employee_selected_health_plan_id,
         ecb.status as enrollment_status
     from
-        {{ ref('eor_contract_benefits_snapshot') }} ecb  -- first created_at field on '2023-01-09'
+        transformation.deel_public.eor_contract_benefits_snapshot ecb  -- adding hardcoded refs as snapshot is disabled
+        -- first created_at field on '2023-01-09'
         left join {{ ref('stg_deel_public__eor_contracts') }} ec
             on ec.eor_contract_id = ecb.eor_contract_id
         left join {{ ref('dim_provider_plans') }} pp
@@ -109,7 +110,7 @@ healthcare_enrollments_monthly as (
         and ecb._fivetran_deleted = false
         and ecb.dbt_valid_from = (
             select max(i.dbt_valid_from)
-            from {{ ref('eor_contract_benefits_snapshot') }} i
+            from transformation.deel_public.eor_contract_benefits_snapshot i -- adding hardcoded refs as snapshot is disabled
             where ecb.eor_contract_id = i.eor_contract_id and i.dbt_valid_from <= last_day(dates.date_month)::timestamp)
         and ecb.last_ingest_at between dates.date_month and last_day(dates.date_month)
         --and dates.date_month >= '2023-01-01'

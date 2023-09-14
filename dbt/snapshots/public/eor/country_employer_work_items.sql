@@ -1,7 +1,7 @@
 {% snapshot country_employer_work_items_snapshot %}
 
 {{ config(
-    tags = ['hourly', 'deel_snapshot', 'snapshot'],
+    tags = ['bi_daily', 'deel_snapshot', 'snapshot'],
     target_schema = 'deel_public',
     unique_key = 'item_id',
     strategy = 'check',
