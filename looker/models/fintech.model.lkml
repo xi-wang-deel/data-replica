@@ -21,8 +21,8 @@ explore: dim_profile {
   }
   join: contracts {
     from: fact_contracts
-    relationship: one_to_many
-    sql_on: ${dim_profile.profile_id} = ${contracts.contractor_profile_id} ;;
+    relationship: many_to_one
+    sql_on: ${advances.contract_id} = ${contracts.contract_id} ;;
   }
   join: clients {
     from: dim_profile

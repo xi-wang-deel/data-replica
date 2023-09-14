@@ -90,7 +90,7 @@ previous_month_revenue_comparison as ( -- pull in previous month for comparison 
 
 invoice_report_profile as (
     select *
-    from {{ ref('invoice_report_profile') }}
+    from {{ ref('int_invoice_report_profile') }}
 ),
 
 int_csat_typeform_profile_latest as (
@@ -236,23 +236,23 @@ select
 
     -- INVOICES
     irp.min_eor_overdue_start as min_eor_outstanding_start,
-    datediff(day, irp.min_eor_overdue_start::date, current_date) as count_days_eor_outstanding,
+    datediff(day, cast(irp.min_eor_overdue_start as date), current_date) as count_days_eor_outstanding,
     irp.count_eor_overdue_invoices as count_eor_outstanding_invoices,
     irp.usd_amount_eor_overdue_invoices as total_invoice_amount_usd_eor_outstanding_invoices,
     irp.min_overdue_start as min_outstanding_start,
-    datediff(day, irp.min_overdue_start::date, current_date) as count_days_outstanding,
+    datediff(day, cast(irp.min_overdue_start as date), current_date) as count_days_outstanding,
     irp.count_overdue_invoices as count_outstanding_invoices,
     irp.usd_amount_overdue_invoices as total_invoice_amount_usd_outstanding_invoices,
     irp.min_pending_start,
-    datediff(day, irp.min_pending_start::date, current_date) as count_days_pending,
+    datediff(day, cast(irp.min_pending_start as date), current_date) as count_days_pending,
     irp.count_pending_invoices,
     irp.usd_amount_pending_invoices,
     irp.min_processing_start,
-    datediff(day, irp.min_processing_start::date, current_date) as count_days_processing,
+    datediff(day, cast(irp.min_processing_start as date), current_date) as count_days_processing,
     irp.count_processing_invoices,
     irp.usd_amount_processing_invoices,
     u.is_active,
-    null::timestamp as deleted_at
+    null::timestamp as deleted_at -- noqa: L067
 
 from
     users u

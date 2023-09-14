@@ -54,6 +54,7 @@ final as (
         project_actual_go_live_date <= project_planned_go_live_date as is_project_actual_go_live_by_planned_go_live,
         project_status_name = 'Cancelled' as is_project_abandoned,
         project_status_name = 'On Track' as is_project_active,
+        dayofweek(current_date) not in (0,7) as is_current_date_weekday,
 
         -- Timestamps
         created_at as project_created_at,

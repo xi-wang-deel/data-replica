@@ -28,6 +28,31 @@ view: all_contracts_activity {
     sql: ${TABLE}."CONTRACT_OID" ;;
   }
 
+  dimension: client_profile_id {
+    type: string
+    sql: ${TABLE}."CLIENT_PROFILE_ID" ;;
+  }
+
+  dimension: client_legal_entity_id {
+    type: string
+    sql: ${TABLE}."CLIENT_LEGAL_ENTITY_ID" ;;
+  }
+
+  dimension: organization_id {
+    type: string
+    sql: ${TABLE}."ORGANIZATION_ID" ;;
+  }
+
+  dimension: is_shielded {
+    type: yesno
+    sql: ${TABLE}."IS_SHIELDED" ;;
+  }
+
+  dimension: is_internal {
+    type: yesno
+    sql: ${TABLE}."IS_INTERNAL" ;;
+  }
+
   dimension: contract_type_main {
     type: string
     sql: ${TABLE}."CONTRACT_TYPE_MAIN" ;;

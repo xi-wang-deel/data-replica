@@ -104,6 +104,11 @@ view: eor_deposits {
     timeframes: [raw, time, date, week, month, quarter, year]
     sql: ${TABLE}."PAID_AT" ;;
   }
+  dimension: parent_invoice_id {
+    type: number
+    group_label: "IDs"
+    sql: ${TABLE}."PARENT_INVOICE_ID" ;;
+  }
   dimension: transaction_id {
     type: number
     group_label: "IDs"
@@ -185,6 +190,20 @@ view: eor_deposits {
     group_label: "Count of IDs"
     description: "sum of contract_id"
     sql: ${contract_id} ;;
+    drill_fields: [detail*]
+  }
+  measure: sum_deposits_usd {
+    type: sum
+    filters: [category: "deposit"]
+    description: ""
+    sql: ${amount_usd} ;;
+    drill_fields: [detail*]
+  }
+  measure: sum_refund_usd {
+    type: sum
+    filters: [category: "refund"]
+    description: ""
+    sql: ${amount_usd} ;;
     drill_fields: [detail*]
   }
 #}

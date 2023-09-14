@@ -31,6 +31,8 @@ select
     prospects.lead_id,
     opportunities.opportunity_id,
     prospects.heap_id,
+    prospects.amplitude_device_id,
+    prospects.amplitude_session_id,
 
     -- Sources
     prospects.utm_medium,

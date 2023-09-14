@@ -167,6 +167,14 @@ view: simplesat_hrx_nps_surveys {
     description: "Simplesat Survey Hyperlink"
   }
 
+  dimension: customer_previous_simplesat_survey_link {
+    type: string
+    sql: ${TABLE}."PREVIOUS_CUSTOMER_SESSION"  ;;
+    html: <a href="https://app.simplesat.io/responses/{{ value }}" target="_blank"><img src="http://www.google.com/s2/favicons?domain=app.simplesat.io" height=16 width=16> {{ value }}</a> ;;
+    label: "Previous Customers' Survey Link"
+    description: "Previous Customers' Simplesat Survey Hyperlink"
+  }
+
   dimension: survey_id {
     type: string
     sql: ${TABLE}."SURVEY_ID" ;;

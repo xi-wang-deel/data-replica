@@ -7,8 +7,31 @@
     tags = ['daily']
 ) }}
 
-with dim_profile as (
-    select * from {{ ref('dim_profile') }}
+with profiles as (
+    select *
+    from {{ ref('dim_profile') }}
+),
+
+contracts as (
+    select *
+    from {{ ref('fact_contracts') }}
+    where is_active_now
+),
+
+active_contractor_contracts as (
+    select
+        contractor_profile_id as profile_id,
+        count(distinct contract_id) as num_active_contractor_contracts
+    from contracts
+    group by 1
+),
+
+active_client_contracts as (
+    select
+        client_profile_id as profile_id,
+        count(distinct contract_id) as num_active_client_contracts
+    from contracts
+    group by 1
 ),
 
 amplitude_events_contractors as (
@@ -31,40 +54,36 @@ amplitude_events_employees as (
     from {{ ref('int_amplitude_events') }}
 ),
 
-active_contracts as (
-    select
-        contractor_profile_id as profile_id,
-        count(distinct contract_id) as num_active_contracts
-    from {{ ref('fact_contracts') }}
-    where is_active_now
-    group by 1
-),
-
 final as (
     select
-        object_construct(upper(dim_profile.profile_type), dim_profile.profile_id::varchar) as groups,
-        object_construct('team_status', dim_profile.team_status,
-                         'org_status', dim_profile.org_status,
-                         'country', dim_profile.country,
-                         'deel_hr_enabled', dim_profile.deel_hr_enabled,
-                         'num_active_contracts', active_contracts.num_active_contracts,
-                         'created_at', dim_profile.created_at) as group_properties
+        object_construct(upper(profiles.profile_type), profiles.profile_id::varchar) as groups,
+        object_construct('team_status', profiles.team_status,
+                         'org_status', profiles.org_status,
+                         'country', profiles.country,
+                         'deel_hr_enabled', profiles.deel_hr_enabled,
+                         'num_active_contractor_contracts', active_contractor_contracts.num_active_contractor_contracts,
+                         'num_active_client_contracts', active_client_contracts.num_active_client_contracts,
+                         'created_at', profiles.created_at) as group_properties
     from
-        dim_profile
-        left join active_contracts
-            on dim_profile.profile_id = active_contracts.profile_id
+        profiles
+        left join active_contractor_contracts
+            on profiles.profile_id = active_contractor_contracts.profile_id
+            and profiles.profile_type = 'contractor'
+        left join active_client_contracts
+            on profiles.profile_id = active_client_contracts.profile_id
+            and profiles.profile_type = 'client'
         left join amplitude_events_contractors
-            on dim_profile.profile_id = amplitude_events_contractors.contractor_profile_id
-            and dim_profile.profile_type = 'contractor'
+            on profiles.profile_id = amplitude_events_contractors.contractor_profile_id
+            and profiles.profile_type = 'contractor'
         left join amplitude_events_clients
-            on dim_profile.profile_id = amplitude_events_clients.client_profile_id
-            and dim_profile.profile_type = 'client'
+            on profiles.profile_id = amplitude_events_clients.client_profile_id
+            and profiles.profile_type = 'client'
         left join amplitude_events_direct_employees
-            on dim_profile.profile_id = amplitude_events_direct_employees.direct_employee_profile_id
-            and dim_profile.profile_type = 'direct_employee'
+            on profiles.profile_id = amplitude_events_direct_employees.direct_employee_profile_id
+            and profiles.profile_type = 'direct_employee'
         left join amplitude_events_employees
-            on dim_profile.profile_id = amplitude_events_employees.employee_profile_id
-            and dim_profile.profile_type = 'employee'
+            on profiles.profile_id = amplitude_events_employees.employee_profile_id
+            and profiles.profile_type = 'employee'
     where amplitude_events_contractors.contractor_profile_id is not null
         or amplitude_events_clients.client_profile_id is not null
         or amplitude_events_direct_employees.direct_employee_profile_id is not null

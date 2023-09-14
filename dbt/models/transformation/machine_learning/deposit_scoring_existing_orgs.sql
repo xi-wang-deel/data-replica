@@ -135,7 +135,7 @@ org_risk_scoring as (
         join {{ ref ('fincrime_organization_risk_scoring_features_history') }} as f
             on oma.organization_id = f.organization_id
     where
-        date_trunc('month', f.saved_at) = oma.analysed_month
+        f.saved_at::date = oma.analysed_month
 ),
 
 churn_before as (

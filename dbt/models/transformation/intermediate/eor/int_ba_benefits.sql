@@ -183,6 +183,11 @@ final as (
             else to_timestamp_ntz(csd.actual_start_date) --take the actual start date from when the original benefit was created 
         end as start_at,
         coalesce(b.deleted_at, ced.contract_end_date) as end_at,
+        case
+            when end_at is null or end_at > current_date() then 'Active'
+            when end_at <= current_date() then 'Terminated'
+            else 'Inactive'
+        end as provider_custom_status,
         b.benefit_enrollment_window_starts_at,
         b.benefit_enrollment_window_ends_at,
         b.first_billing_at,

@@ -1,6 +1,7 @@
+-- int_invoice_report_organization.sql
+
 {{ config(
     materialized = 'table',
-    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'success',
     unique_key = 'organization_id',
     tags = ['hourly', 'success']
@@ -24,7 +25,7 @@ with report_deduped as ( -- remove duplicate records from base table so that sum
         amount_usd,
         parent_payment_amount_usd,
         min_status_change_at
-    from {{ ref('invoice_report_base') }}
+    from {{ ref('int_invoice_report_base') }}
 ),
 
 processing_parents as (

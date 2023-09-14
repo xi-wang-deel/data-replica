@@ -104,7 +104,7 @@ explore: agent_handling_time {
     type: left_outer
     sql_on:${agent_handling_time.agent_id} = ${agent.id};;
     relationship: one_to_many
-    fields: [agent.name,agent.support_team, agent.pod_affiliation]
+    fields: [agent.name,agent.support_team, agent.pod_affiliation, agent.user_age]
   }
 
 }
@@ -145,14 +145,14 @@ explore: tickets {
     sql_on: ${tickets.assignee_id} = ${assignee.id} ;;
   }
 
-  join: dim_deel_org_chart_relationships {
-    view_label: "Assignee"
-    from: dim_deel_org_chart_relationships
-    type: left_outer
-    sql_on: ${assignee.email} = ${dim_deel_org_chart_relationships.child_profile_work_email} ;;
-    relationship: many_to_one
-    fields: [dim_deel_org_chart_relationships.ops_view_pure_set*]
-  }
+ #join: dim_deel_org_chart_relationships {
+ #  view_label: "Assignee"
+ #  from: dim_deel_org_chart_relationships
+ #  type: left_outer
+ #  sql_on: ${assignee.email} = ${dim_deel_org_chart_relationships.child_profile_work_email} ;;
+ #  relationship: many_to_one
+ #  fields: [dim_deel_org_chart_relationships.ops_view_pure_set*]
+ #}
 
   join: requester {
     from: users
@@ -255,6 +255,15 @@ explore: tickets {
     type: left_outer
     sql_on: ${agent_handling_time.ticket_id} = ${tickets.id};;
     relationship: one_to_many
+  }
+
+  join: agent {
+    from: users
+    view_label: "Agent Handling Time"
+    type: left_outer
+    sql_on:${agent_handling_time.agent_id} = ${agent.id};;
+    relationship: one_to_many
+    fields: [agent.name,agent.support_team, agent.pod_affiliation, agent.user_age]
   }
 
   join: zd_jira_links {

@@ -9,6 +9,7 @@ include: "../views/dbt_global_payroll/refined/*.view.lkml" ##to deprecate
 include: "../views/dbt_product/global_payroll/*/*.view.lkml"
 include: "../views/dbt_product/global_payroll/base/*.view.lkml"
 include: "../views/dbt_product/global_payroll/refined/*.view.lkml"
+include: "../views/dbt_product/*.view.lkml"
 include: "../views/dbt_sales/*.view.lkml"
 include: "../views/dbt_eor/*.view.lkml"
 include: "../views/dbt_product/core_payroll/base/*.view.lkml"
@@ -133,6 +134,15 @@ explore: fact_gp_employments_activity {
     sql_on: ${fact_gp_employments_activity.gp_contract_id} = ${payslips.global_payroll_contract_id} ;;
     relationship: many_to_many
   }
+
+  join: dim_public_files{
+    view_label: "GP MSAs"
+    from: dim_public_files
+    type: left_outer
+    sql_on: ${fact_gp_employments_activity.organization_id} = ${dim_public_files.organization_id} and ${dim_public_files.public_file_key} like '%_msa.pdf%';;
+    relationship: many_to_many
+  }
+
 
 }
 

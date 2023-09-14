@@ -34,7 +34,7 @@ with users as ( -- keeping legacy code from vitally - need to revisit our intern
 
 invoice_report_profile as (
     select *
-    from {{ ref('invoice_report_profile') }}
+    from {{ ref('int_invoice_report_profile') }}
 ),
 
 organizations as (
