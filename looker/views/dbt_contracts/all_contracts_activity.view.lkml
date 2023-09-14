@@ -33,6 +33,11 @@ view: all_contracts_activity {
     sql: ${TABLE}."CLIENT_PROFILE_ID" ;;
   }
 
+  dimension: client_legal_entity_id {
+    type: string
+    sql: ${TABLE}."CLIENT_LEGAL_ENTITY_ID" ;;
+  }
+
   dimension: organization_id {
     type: string
     sql: ${TABLE}."ORGANIZATION_ID" ;;
