@@ -245,6 +245,7 @@ active_issue_field_history_fields as ( --retrieve all active_issue_field_history
          min(iff(ifh.field_id = 'customfield_13709', fo.field_option_name, null)) as gtm_successful_compliance,
          min(iff(ifh.field_id = 'customfield_13689', fo.field_option_name, null)) as gtm_stakeholder_ticket_type,
          min(iff(ifh.field_id = 'customfield_13777', fo.field_option_name, null)) as gtm_stakeholder_governance_team_level_compliance,
+         min(iff(ifh.field_id = 'customfield_13799', ifh.value, null)) as gtm_product_team,
          --global_mobility_project
          min(iff(ifh.field_id = 'customfield_12520', ifh.value, null)) as gm_contract_id,
          min(iff(ifh.field_id = 'customfield_11145', fo.field_option_name, null)) as gm_country,
@@ -437,7 +438,7 @@ active_issue_field_history_fields as ( --retrieve all active_issue_field_history
     where ifh.field_id in ('customfield_10460', 'customfield_10461', 'customfield_10440', 'customfield_10443', 'customfield_10462', 'customfield_10466', 'customfield_10441', 'customfield_10449', 'customfield_10438', 'customfield_10444', 'customfield_10442', 'customfield_10453', 'customfield_10665', 'customfield_10705', ---OSHD_SubCategory
                         'customfield_10749', 'customfield_10706', 'customfield_10748', 'customfield_10747', 'customfield_10708', 'customfield_10714', 'customfield_10709', 'customfield_10712', 'customfield_10717', 'customfield_10707', 'customfield_10711', 'customfield_10716', 'customfield_10713', 'customfield_10715', 'customfield_10828', ---OSHD_SubCategory2
                         'customfield_10777', 'customfield_12443', 'customfield_10627', 'customfield_11213', 'customfield_12413', 'customfield_10779', 'customfield_10883', 'customfield_10980', 'customfield_10460', 'customfield_10461', 'customfield_10463', 'customfield_10675', 'customfield_10441', 'customfield_10788', 'customfield_10787', 'customfield_10438', 'customfield_10444', 'customfield_10442', 'customfield_10453', 'customfield_10454', 'customfield_10615', 'customfield_12456', 'customfield_10937', 'customfield_10611', -- SOP_escalation_category
-                        'customfield_10893', 'customfield_10012', 'customfield_10931', 'customfield_10932', 'customfield_10892', 'customfield_10891', 'customfield_11181', 'customfield_12607', 'customfield_13703', 'customfield_13710', 'customfield_13702', 'customfield_13701', 'customfield_13704', 'customfield_13709', 'customfield_13689', 'customfield_13777', 'customfield_10877', 'customfield_11174',--go_to_market_project
+                        'customfield_10893', 'customfield_10012', 'customfield_10931', 'customfield_10932', 'customfield_10892', 'customfield_10891', 'customfield_11181', 'customfield_12607', 'customfield_13703', 'customfield_13710', 'customfield_13702', 'customfield_13701', 'customfield_13704', 'customfield_13709', 'customfield_13689', 'customfield_13777', 'customfield_10877', 'customfield_11174', 'customfield_13799', --go_to_market_project
                         'customfield_12520', 'customfield_11145', 'customfield_12545', 'customfield_11108', 'customfield_11109', 'customfield_11192', 'customfield_11193', 'customfield_11194', 'customfield_11195', 'customfield_11196', 'customfield_11232', 'customfield_11233', --global_mobility_project
                         'customfield_10125', 'customfield_10288', 'customfield_10294', 'customfield_10289', 'customfield_10290', 'customfield_10291', 'customfield_10293', 'customfield_10295', 'customfield_10298', 'customfield_10299', 'customfield_10301', 'customfield_10297', 'customfield_10283', 'customfield_11356', 'customfield_10303', 'customfield_10304', 'customfield_10305', 'customfield_12408', 'customfield_10204', 'customfield_10282', 'customfield_12436', 'customfield_12478', 'customfield_12479', 'customfield_12655', 'customfield_11088', 'customfield_10767', 'customfield_13678',--risk_reporting_project
                         'customfield_12692', 'customfield_12704', 'customfield_12705', --cxaa_project
@@ -456,7 +457,6 @@ active_issue_multiselect_history_fields as ( --retrieve all active_issue_multise
     select
         mh.issue_id,
         --go_to_market_project2
-        array_agg(iff(mh.field_id = 'customfield_10894', fo.field_option_name, null)) as release_product_area,
         array_agg(iff(mh.field_id = 'customfield_10895', fo.field_option_name, null)) as release_type,
         array_agg(iff(mh.field_id = 'customfield_10927', fo.field_option_name, null)) as stakeholders,
         --global_mobility_project
@@ -474,7 +474,7 @@ active_issue_multiselect_history_fields as ( --retrieve all active_issue_multise
         active_issue_multiselect_history as mh
     left join field_option as fo
         on fo.id::string = mh.value::string
-    where mh.field_id in ('customfield_10894', 'customfield_10895', 'customfield_10927',--go_to_market_project2
+    where mh.field_id in ('customfield_10895', 'customfield_10927',--go_to_market_project2
                         'customfield_12541',--global_mobility_project
                         'customfield_12729', --product_feedback_project
                         'customfield_12981'--payroll_service_desk
@@ -709,7 +709,6 @@ final as ( -- final to combine all CTEs
         aifhf.gtm_item,
         aifhf.financial_implications,
         aifhf.gtm_product_vertical,
-        iff(aimfhf.release_product_area = [], null, aimfhf.release_product_area) as release_product_area,
         iff(aimfhf.release_type = [], null, aimfhf.release_type) as release_type,
         iff(aimfhf.stakeholders = [], null, aimfhf.stakeholders) as stakeholders,
         aifhf.gtm_product_sla_compliance,
@@ -720,6 +719,7 @@ final as ( -- final to combine all CTEs
         aifhf.gtm_successful_compliance,
         aifhf.gtm_stakeholder_ticket_type,
         aifhf.gtm_stakeholder_governance_team_level_compliance,
+        aifhf.gtm_product_team,
 
         --global_mobility_project
         aifhf.gm_contract_id,

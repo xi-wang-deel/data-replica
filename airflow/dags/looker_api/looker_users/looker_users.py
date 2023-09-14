@@ -30,7 +30,7 @@ looker_users_etl = PythonOperator(
     dag=dag,
     task_id="get_all_looker_users",
     python_callable=execute_all_users_pipeline,
-    op_kwargs={"db": "DEV_RAW" if Variable.get("is_prod", "false") else "RAW"},
+    op_kwargs={"db": "DEV_RAW" if Variable.get("is_prod", "false") == "false" else "RAW"},
 )
 
 looker_users_etl

@@ -354,6 +354,7 @@ select distinct
     ssa.target_first_payment_date as pts_target_first_payment_date,
     ssu_csm.user_name as csm,
     ssu_csm.user_email as csm_email,
+    psa.credit_control_email,
     ssa.cs_customer_tier,
     ssa.main_poc_territory,
     va.poc_profile_id,

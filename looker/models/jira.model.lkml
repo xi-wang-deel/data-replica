@@ -108,14 +108,14 @@ explore: fact_jira_issues {
     sql_on: ${contract_organization.csm_id} = ${customer_success_manager.user_id} ;;
   }
 
-  join: dim_deel_org_chart_relationships {
-    view_label: "Fact Jira Issues"
-    from: dim_deel_org_chart_relationships
-    type: left_outer
-    sql_on: ${fact_jira_issues.assignee_email} = ${dim_deel_org_chart_relationships.child_profile_work_email} ;;
-    relationship: many_to_one
-    fields: [dim_deel_org_chart_relationships.ops_view_pure_set*]
-  }
+ #join: dim_deel_org_chart_relationships {
+ #  view_label: "Fact Jira Issues"
+ #  from: dim_deel_org_chart_relationships
+ #  type: left_outer
+ #  sql_on: ${fact_jira_issues.assignee_email} = ${dim_deel_org_chart_relationships.child_profile_work_email} ;;
+ #  relationship: many_to_one
+ #  fields: [dim_deel_org_chart_relationships.ops_view_pure_set*]
+ #}
 
   join: zd_jira_links {
     view_label: "Ι Linked ZD Tickets"
@@ -160,12 +160,12 @@ explore: fact_jira_issues {
   #   relationship: one_to_one
   # }
 
-    join: assignee {
-      view_label: "Ι ZD Assignee"
-      from: users
-      relationship: many_to_one
-      sql_on: ${tickets.assignee_id} = ${assignee.id} ;;
-    }
+   join: assignee {
+     view_label: "Ι ZD Assignee"
+     from: users
+     relationship: many_to_one
+     sql_on: ${tickets.assignee_id} = ${assignee.id} ;;
+   }
 
     join: requester {
       view_label: "Ι ZD Requester"

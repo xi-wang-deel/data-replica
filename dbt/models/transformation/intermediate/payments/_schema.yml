@@ -539,3 +539,20 @@ models:
       - name: type
         description: |
           {{ doc("deel_public_client_balance_transactions__type") }}
+
+  - name: int_invoice_event_log
+    description: |
+      Data Owner: Elijah Evans, Analytics Engineering Team
+      
+      Slack Channel ID: C0514AZSN9Z
+
+      DEV Owner: Pay-in
+
+      This table creates an invoice event log for a subset of fields on an invoice. 
+
+    columns:
+      - name: unique_key
+        description: "Unique key for each row"
+        tests:
+          - unique
+          - not_null

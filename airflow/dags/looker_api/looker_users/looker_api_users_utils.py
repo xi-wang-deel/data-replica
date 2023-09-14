@@ -184,8 +184,6 @@ def execute_all_users_pipeline(db="DEV_RAW"):
     db: DEV_RAW or RAW depending on the environment
     """
     logging.info("Pipeline execution Started...")
-    logging.info(f"CREDENTIALS!! {AIRFLOW_LOOKER_CLIENT_ID}, {AIRFLOW_LOOKER_CLIENT_SECRET}")
-    print("MADONNA!", aws_secret("AIRFLOW_LOOKER_CLIENT_ID"))
     all_users, user_attr_dict = get_all_users_info()
     data = process_users(all_users, user_attr_dict)
     insert_into_db(data, db)

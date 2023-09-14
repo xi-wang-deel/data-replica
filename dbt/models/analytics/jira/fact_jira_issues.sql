@@ -215,6 +215,7 @@ final as (
         ji.gtm_successful_compliance,
         ji.gtm_stakeholder_ticket_type,
         ji.gtm_stakeholder_governance_team_level_compliance,
+        ji.gtm_product_team,
         ji.all_countries,
         ji.payroll_product_area,
         ji.global_payroll_area,
@@ -444,7 +445,6 @@ final as (
         -- Semi-structured data
         ji.stakeholders,
         ji.release_type,
-        ji.release_product_area,
         ji.labels_array,
         ji.caused_by_issue_ids,
         ji.caused_by_issue_keys,

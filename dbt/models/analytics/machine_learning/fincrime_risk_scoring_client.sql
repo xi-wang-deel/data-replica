@@ -27,18 +27,12 @@
 %}
 
 {%
-    set basic_identity =
-    [
-        "score_citizen_country"
-    ]
-%}
-
-{%
     set identity =
     [
         "score_admin_tag",
         "score_kyc_status",
-        "score_changed_name_after_kyc"
+        "score_changed_name_after_kyc",
+        "score_citizen_country"
     ]
 %}
 
@@ -75,7 +69,6 @@
 {%
     set scoring_columns =
             account_verification +
-            basic_identity +
             identity +
             contracts +
             client_payments
@@ -173,7 +166,6 @@ select
     is_blocked, -- To give max risk if blocked
     {{ columns_string }},
     {{ normalized_sum_of_columns(account_verification, 'is_blocked', 'account_verification_normalized_risk_score') }},
-    {{ normalized_sum_of_columns(basic_identity, 'is_blocked', 'basic_identity_normalized_risk_score') }},
     {{ normalized_sum_of_columns(identity, 'is_blocked', 'identity_normalized_risk_score') }},
     {{ normalized_sum_of_columns(contracts, 'is_blocked', 'contracts_normalized_risk_score') }},
     {{ normalized_sum_of_columns(client_payments, 'is_blocked', 'client_payments_normalized_risk_score') }},

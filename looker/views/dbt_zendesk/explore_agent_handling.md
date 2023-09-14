@@ -83,7 +83,7 @@ navigation:
 
 <h2 id="feedback">7 - Feedback and Improvement:</h2>
 <p>We highly value your input and experience as users of our explore. Your feedback on the clarity and usefulness of this document is essential to us. By sharing your thoughts, you play a vital role in shaping the quality of our resources.</p>
-<a href="https://letsdeel.slack.com/archives/C02TEJDKLD7" target="_blank"><img src="http://www.google.com/s2/favicons?domain=www.slack.com" height=16 width=16>#proj-support-bi</a>
+<a href="https://letsdeel.slack.com/archives/C02TEJDKLD7" target="_blank"><img src="http://www.google.com/s2/favicons?domain=www.slack.com" height=16 width=16>#data-cx-sync</a>
 
 
 </body>

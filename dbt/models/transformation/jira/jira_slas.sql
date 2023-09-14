@@ -29,6 +29,7 @@ from -- noqa: PRS
     left join {{ source('jira','field') }} as fd
         on fd.id = ifh.field_id
 where ji._fivetran_deleted = false
+and ifh.field_id not in ('customfield_13811') -- to fix customfields using sla_ids as values , raised the issue to CXAA
 ),
 
 sla_initial_product_review as (

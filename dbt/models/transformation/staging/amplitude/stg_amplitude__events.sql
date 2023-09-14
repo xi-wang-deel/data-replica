@@ -8,7 +8,9 @@
 }}
 
 with source as (
-    select * from {{ source('amplitude', 'events_100002313') }}
+    select *
+    from {{ source('amplitude', 'events_100002313') }}
+    where event_time::date <= current_date
 ),
 
 final as (

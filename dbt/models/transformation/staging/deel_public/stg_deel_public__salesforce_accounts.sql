@@ -19,6 +19,7 @@ with final as (
         accountowneremail as sf_account_owner_email,
         accountcsmname as sf_account_csm_name,
         accountcsmemail as sf_account_csm_email,
+        account_credit_control_email as credit_control_email,
         name,
         type,
         website,
