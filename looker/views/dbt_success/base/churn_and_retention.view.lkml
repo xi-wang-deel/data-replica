@@ -182,6 +182,13 @@ view: churn_and_retention {
     sql: ${TABLE}."IS_ORG_INTEGRATED" ;;
   }
 
+  dimension: is_org_jira_client_escalated {
+    group_label: "Organization Dimensions"
+    description: "Returns TRUE if an Organization has a Client Escalation ticket created in JIRA during the given month. Utilzing only Issue Types in ('Scale Client Escalations', 'Client Escalation')."
+    type: yesno
+    sql: ${TABLE}."IS_ORG_JIRA_CLIENT_ESCALATED" ;;
+  }
+
   dimension: is_org_wework {
     group_label: "Organization Dimensions"
     description: "Boolean that displays if the organization has any active WeWork pass in the given month."
