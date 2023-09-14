@@ -32,14 +32,14 @@
     "GTM Tracking": "C05BNFY5JBW"
 } %}
 
-{% set vertical_id = verticals_dict.get(vertical, "Not found") %}
+{% set vertical_id = verticals_dict.get(vertical, "None") %}
 
 {% do model_yaml.append('\n') %}
 {% do model_yaml.append('  - name: ' ~ model_name | lower) %}
 {% do model_yaml.append('    description:  |
         Data Owner: First Last, ' ~ vertical ~ '
         Slack Channel ID: ' ~ vertical_id ~ '
-        Dev Owner: N/A
+        Dev Owner: None
         
         Table description 
 ') %}
