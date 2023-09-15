@@ -192,7 +192,7 @@ invoices_info as (
         sum(case when i.status in ('refunded', 'failed', 'cancelled') then 1 else 0 end) as num_of_aborted_payments_last_7_months,
         count(case when oc.contract_id is not null then 1 else 0 end) as num_of_off_cycles_last_7_months
     from
-        {{ active_snapshot('invoices_snapshot') }} i
+        {{ ref('stg_deel_public__invoice') }} i
     left join
         offcycle_contracts oc on i.contract_id = oc.contract_id
     where
