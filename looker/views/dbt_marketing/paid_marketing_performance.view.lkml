@@ -209,6 +209,22 @@ view: paid_marketing_performance {
     filters: [mtd_flag: "yes"]
   }
 
+  measure: num_platform_engagements {
+    label: "# Platform Engagements"
+    description: "Number of engagements with our ads on ad platform pages"
+    group_label: "Platform Metrics"
+    type: sum
+    sql: ${TABLE}."NUM_PLATFORM_ENGAGEMENTS" ;;
+  }
+
+  measure: num_platform_form_submissions {
+    label: "# Platform Form Submissions"
+    description: "Number of times a user submitted a Deel owned form on an ad platform"
+    group_label: "Platform Metrics"
+    type: sum
+    sql: ${TABLE}."NUM_PLATFORM_FORM_SUBMISSIONS" ;;
+  }
+
   measure: num_prospects {
     label: "# Prospect"
     description: "Count of Prospect created"
