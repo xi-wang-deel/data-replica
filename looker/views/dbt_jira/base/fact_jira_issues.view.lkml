@@ -625,6 +625,12 @@ dimension_group: sla_start_timer{
     description: "Reporter Name"
   }
 
+  dimension: reporter_email {
+    type: string
+    sql: ${TABLE}."REPORTER_EMAIL" ;;
+    description: "Reporter Email"
+  }
+
   dimension: reporter_department {
     label: "Reporter Department"
     group_label: "Deel Org Chart"
