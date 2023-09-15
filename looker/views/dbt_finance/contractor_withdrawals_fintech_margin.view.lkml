@@ -94,6 +94,10 @@ view: contractor_withdrawals_fintech_margin {
     group_label: "IDs"
     description: "Contractor Profile ID"
     sql: ${TABLE}."CONTRACTOR_PROFILE_ID" ;;
+    link: {
+      label: "Admin Profile"
+      url: "https://admin.deel.network/users/{{ value }}"
+    }
   }
 
   dimension: final_cash_gap_reconciliation_usd {
@@ -286,13 +290,22 @@ view: contractor_withdrawals_fintech_margin {
     group_label: "IDs"
     description: "TMS Financial account ID"
     sql: ${TABLE}."TMS_FINANCIAL_ACCOUNT_ID" ;;
+    link: {
+      label: "TMS Financial Transaction"
+      url: "https://treasury.deel.network/admin/resources/financial_accounts/records/{{ value }}/show"
+    }
   }
+
 
   dimension: tms_financial_transaction_id {
     type: number
     group_label: "IDs"
     description: "TMS Financial Transaction ID"
     sql: ${TABLE}."TMS_FINANCIAL_TRANSACTION_ID" ;;
+    link: {
+      label: "TMS Financial Transaction"
+      url: "https://treasury.deel.network/admin/resources/financial_transactions/records/{{ value }}/show"
+    }
   }
 
   dimension: tms_is_reconciled {
