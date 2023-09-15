@@ -43,7 +43,7 @@ treasury_balances as (
                 else 'check'
         end as balance_creation_status_agg,
         currency,
-        balance_usd,
+        usd_balance,
         date_trunc(day, date) as date,
         dateadd(day, -7, date) as delayed_date_at,
         created_at
@@ -74,7 +74,7 @@ final as (
         tb.currency,
         tb.creator_type,
         -- Numerics
-        tb.balance_usd,
+        tb.usd_balance,
         -- Booleans
         coalesce(tb.balance_id is null, false) as has_missing_balance,
         iff(dateadd(day, 7, ds.date_spine) >= treasury_first_creator_type.first_system_creator_type_at, true, false) as has_system_creator_type,

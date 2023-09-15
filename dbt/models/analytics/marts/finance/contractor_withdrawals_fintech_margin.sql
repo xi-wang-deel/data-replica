@@ -130,8 +130,16 @@ select
         when p.currency != t.currency then payment_platform_conversion_live_rate
         else 1
     end as tms_conversion_live_rate,
-    t.fee as tms_provider_fixed_fee,
-    t.fee * (t.usd_amount / t.amount) as tms_provider_fixed_fee_usd,
+    case
+        when tms_provider_name = 'paysend' and t.currency = 'USD' and t.created_at < '2023-05-01' then 0.01 * total_cashout_lc
+        when tms_provider_name = 'paysend' and t.currency = 'USD' and t.created_at >= '2023-05-01' then least(0.01 * total_cashout_lc, 6)
+        else t.fee
+    end as tms_provider_fixed_fee,
+    case
+        when tms_provider_name = 'paysend' and t.currency = 'USD' and t.created_at < '2023-05-01' then 0.01 * total_cashout_usd
+        when tms_provider_name = 'paysend' and t.currency = 'USD' and t.created_at >= '2023-05-01' then least(0.01 * total_cashout_usd, 6)
+        else t.fee * (t.usd_amount / t.amount)
+    end as tms_provider_fixed_fee_usd,
     ifnull(t.provider_tax_fee, 0) as tms_provider_tax_fee,
     iff(t.provider_tax_fee_currency = 'USD', tms_provider_tax_fee, tms_provider_tax_fee / nullif(tms_conversion_live_rate, 0)) as tms_provider_tax_fee_usd,
     iff(p.currency = t.currency, false, true) as is_provider_running_fx_conversion,

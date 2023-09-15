@@ -1,7 +1,7 @@
 {% snapshot deel_eor_experience__eor_adjustment_requests_snapshot %}
 
 {{ config(
-    tags = ['hourly', 'deel_snapshot', 'snapshot'],
+    tags = ['bi_daily', 'deel_snapshot', 'snapshot'],
     target_schema = 'deel_eor_experience',
     unique_key = 'id',
     strategy = 'check',

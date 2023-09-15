@@ -45,6 +45,7 @@ select
     u.authenticity_token,
     u.details,
     u.email,
+    u.standarized_deel_email,
     u.locale,
     u.notes,
     u.phone,

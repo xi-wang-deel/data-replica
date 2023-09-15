@@ -6,8 +6,11 @@
     unique_key = 'withdrawal_id',
     strategy = 'check',
     check_cols = 'all',
+    enabled = false,
   )
 }}
+
+-- this model is disabled and deprecated
 
 select
     id as withdrawal_id,

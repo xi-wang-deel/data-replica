@@ -13,10 +13,10 @@ with b as (
         i.currency
 from
         {{ ref('base_invoices') }} as i
-        join {{ active_snapshot('contract_snapshot') }} as c
+        join {{ ref('stg_deel_treasury__contracts') }} as c
             on i.contract_id = c.contract_id
             and c.contract_type != 'commission'
-        left join {{ active_snapshot('transactions_snapshot') }} as t
+       left join {{ ref('stg_deel_treasury__transaction') }} as t
             on i.contractor_profile_id = t.profile_id
             and t.item_id = i.invoice_id::text
             and t.created_at <= current_date()

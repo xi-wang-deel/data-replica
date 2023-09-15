@@ -333,7 +333,7 @@ models:
                   severity: warn
 
 
-        - name: balance_usd
+        - name: usd_balance
           description: Shows the historical balance in USD for that account
 
         - name: fx_rate
@@ -693,7 +693,7 @@ models:
         - name: currency
           description: denomination of balance
 
-        - name: balance_usd
+        - name: usd_balance
           description: financial balance in USD
 
         - name: has_missing_balance

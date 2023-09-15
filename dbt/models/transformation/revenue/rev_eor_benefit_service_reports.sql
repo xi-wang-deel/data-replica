@@ -65,7 +65,7 @@ union_health_insurance_amount_realized as (
         max(ecb.final_employee_contribution) as premium_paid,
         max(ecb.employee_selected_plan_id) as employee_selected_health_plan_id
     from
-        {{ ref('eor_contract_benefits_snapshot') }} as ecb
+        transformation.deel_public.eor_contract_benefits_snapshot as ecb
         left join {{ ref('base_eor_contracts') }} as bec
             on bec.eor_contract_id = ecb.eor_contract_id
     group by 1, 2

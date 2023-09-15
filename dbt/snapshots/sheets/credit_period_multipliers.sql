@@ -1,7 +1,7 @@
 {% snapshot credit_period_multipliers_snapshot %}
 
 {{ config(
-    tags = ['hourly', 'deel_snapshot', 'snapshot'],
+    tags = ['daily', 'deel_snapshot', 'snapshot'],
     target_schema = 'DBT_revenue',
     unique_key = 'composite_key',
     strategy = 'check',
