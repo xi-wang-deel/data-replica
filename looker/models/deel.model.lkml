@@ -1223,6 +1223,12 @@ explore: organization {
     relationship: one_to_one
   }
 
+  join: worker_document_requirements {
+    type: left_outer
+    sql_on: ${organization.organization_id} = ${worker_document_requirements.organization_id} ;;
+    relationship: one_to_many
+  }
+
 }
 
 
