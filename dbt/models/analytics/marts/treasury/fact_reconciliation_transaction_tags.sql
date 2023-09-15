@@ -10,6 +10,6 @@ select
     tftt.reconciliation_id,
     tt.name as tag_name,
     tt.comment as tag_comment
-from {{ active_snapshot('treasury_reconciliation_transaction_tags_snapshot') }} tftt
-    join {{ active_snapshot('treasury_tags_snapshot') }} tt
+from {{ ref('stg_deel_treasury__reconciliation_transaction_tags') }} tftt
+    join {{ ref('stg_deel_treasury__tags') }} tt
         on tt.tag_id = tftt.tag_id
