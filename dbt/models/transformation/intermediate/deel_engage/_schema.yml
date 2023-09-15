@@ -11,7 +11,7 @@ models:
       This intermediate model joins Deel Engage plugin data with Roots plugin data to create an enriched base plugin dataset.
 
     columns:
-      - name: plugin_installation_id
+      - name: app_connection_id
         tests:
           - unique
           - not_null
