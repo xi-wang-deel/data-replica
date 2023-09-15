@@ -21,6 +21,7 @@ select
     u.authenticity_token,
     u.details,
     u.email,
+    u.standarized_deel_email,
     u.locale,
     u.notes,
     u.phone,
@@ -70,4 +71,4 @@ select
 from
     {{ ref('int_zendesk_support_deel__users') }} as u
 left join {{ ref('int_deel_engage_deel_org_chart') }} as orga
-    on orga.deel_work_email = u.email
+    on orga.deel_work_email = u.standarized_deel_email

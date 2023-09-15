@@ -22,6 +22,7 @@ with final as (
         u.authenticity_token,
         u.details,
         u.email,
+        replace(replace(u.email, '+zendesk', ''), '-zendesk', '') as standarized_deel_email,
         u.locale,
         u.notes,
         u.phone,
