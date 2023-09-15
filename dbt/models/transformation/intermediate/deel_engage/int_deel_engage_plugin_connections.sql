@@ -11,12 +11,13 @@
 
 with final as (
     select
-        ac.app_connection_id,
-        rc.deel_organization_id,
-        ap.app_id,
+        ac.app_connection_id as plugin_installation_id,
+        rc.deel_organization_id as organization_id,
+        ap.app_id as plugin_id,
         ap.app_name,
         ac.created_at,
         ac.trial_ends_at,
+        ac.last_sync_finished_at,
         iff(ac.status in ('expired', 'uninstalled'), ac.last_sync_finished_at, null)::date as plugin_end_date,
         coalesce(ac.status = 'active', false) as is_active,
         case
@@ -35,8 +36,7 @@ with final as (
 )
 
 
--- commenting this out because there are customers with records in the Deel db engage tables that don't have corresponding data in the Roots engage db 
--- we are going to start enforcing that every active Roots customer attach a Deel account, and create a Deel account if they don't have one, so eventually we will switch back
+-- Temporarily commenting this out due to mismatches between Deel's and Roots' engage tables. As we'll soon mandate every active Roots customer to link or create a Deel account, we'll revert this in the future
 
 -- deel_engage_plugin_installations as (
 --     select
