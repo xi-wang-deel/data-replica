@@ -3290,3 +3290,83 @@ The date when the Qualifying Life Event was reviewed by an admin
 {% docs stg_deel_public__ba_qualifying_life_events__created_at %}
 The time when the Qualifying Life Event was created
 {% enddocs %}
+
+# stg_deel_public__ops_workbench_task_logs
+
+{% docs deel_public__ops_workbench_task_logs__log_id %}
+Primary key
+{% enddocs %}
+
+{% docs deel_public__ops_workbench_task_logs__previous_value %}
+Previous state of the task property which was changed
+{% enddocs %}
+
+{% docs deel_public__ops_workbench_task_logs__current_value %}
+Current state of the task property which was changed
+{% enddocs %}
+
+{% docs deel_public__ops_workbench_task_logs__actor_id %}
+The profile that performed the action on a task
+{% enddocs %}
+
+{% docs deel_public__ops_workbench_task_logs__task_id %}
+The task for which this log was created
+{% enddocs %}
+
+{% docs deel_public__ops_workbench_task_logs__source_id %}
+The source entity for which this log was created
+{% enddocs %}
+
+{% docs deel_public__ops_workbench_task_logs__created_at %}
+Timestamp from when the log was created
+{% enddocs %}
+
+{% docs deel_public__ops_workbench_task_logs__log_type %}
+Type of log
+{% enddocs %}
+
+{% docs deel_public__ops_workbench_task_logs__actor_type %}
+Actor who performed the action
+{% enddocs %}
+
+# stg_deel_public__ops_workbench_tasks
+
+{% docs deel_public__ops_workbench_tasks__task_id %}
+Primary key
+{% enddocs %}
+
+{% docs deel_public__ops_workbench_tasks__assignee_id %}
+The user that is assigned to the onboarding case, null if not assigned
+{% enddocs %}
+
+{% docs deel_public__ops_workbench_tasks__source_id %}
+The source entity for which this task was created
+{% enddocs %}
+
+{% docs deel_public__ops_workbench_tasks__created_at %}
+Timestamp from when the benefit rejection reason was created
+{% enddocs %}
+
+{% docs deel_public__ops_workbench_tasks__updated_at %}
+Timestamp from the last time the the benefit rejection reason was updated
+{% enddocs %}
+
+{% docs deel_public__ops_workbench_tasks__status %}
+Task status
+{% enddocs %}
+
+{% docs deel_public__ops_workbench_tasks__source_type %}
+Model type of the associated entity based on sourceId
+{% enddocs %}
+
+{% docs deel_public__ops_workbench_tasks__public_id %}
+System public id
+{% enddocs %}
+
+{% docs deel_public__ops_workbench_tasks__description %}
+Task description, kind of the same as Jira ticket description
+{% enddocs %}
+
+{% docs deel_public__ops_workbench_tasks__name %}
+Task name
+{% enddocs %}
