@@ -35,7 +35,7 @@ first_cancelled_or_failed_updated_at as (
     select
         id as withdrawal_id,
         min(updated_at) as first_ever_failed_cancelled_at
-    from {{ ref('deel_public__withdrawal_snapshot') }}
+    from {{ ref('deel_public__withdrawals_snapshot') }}
     where status in ('cancelled', 'failed')
     group by 1
 ),
@@ -44,7 +44,7 @@ first_paid_at as (
     select
         id as withdrawal_id,
         min(paid_at) as first_ever_paid_at
-    from {{ ref('deel_public__withdrawal_snapshot') }}
+    from {{ ref('deel_public__withdrawals_snapshot') }}
     where status = 'paid'
     group by 1
 )

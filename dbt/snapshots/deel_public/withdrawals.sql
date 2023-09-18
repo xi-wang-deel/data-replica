@@ -19,6 +19,5 @@ select
     _fivetran_deleted
 from
     {{ source('deel_public', 'withdrawal') }}
-where 1 = 2
 
 {% endsnapshot %}
