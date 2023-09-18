@@ -13,159 +13,168 @@ include: "../views/dbt_treasury/*/*.view.lkml"
 ################
 explore: financial_account {
   from: dim_treasury_account
-  join: financial_institution {
-    from:  dim_treasury_financial_institution
-    relationship: many_to_one
-    type: left_outer
-    sql_on:  ${financial_account.financial_institution_id} = ${financial_institution.financial_institution_id} ;;
-  }
-
-  join: legal_entity {
-    from:  dim_treasury_deel_entity
-    relationship: many_to_one
-    type: left_outer
-    sql_on: ${financial_account.treasury_legal_entity_id} = ${legal_entity.treasury_legal_entity_id} ;;
-  }
-
-  join: all_balances {
-    from:  fact_treasury_balances
-    relationship: one_to_many
-    type: full_outer
-    sql_on: ${financial_account.financial_account_id} = ${all_balances.financial_account_id} ;;
-  }
-
-  join: treasury_missing_balances {
-    from:  fact_treasury_missing_balances
-    relationship: many_to_one
-    type: full_outer
-    sql_on: ${all_balances.financial_account_id} = ${treasury_missing_balances.financial_account_id}
-            and ${all_balances.created_date} = ${treasury_missing_balances.ref_date} ;;
-  }
-
-  join: last_balance_per_day {
-    from:  fact_last_treasury_balance_per_day
-    relationship: one_to_many
-    type: full_outer
-    sql_on: ${financial_account.financial_account_id} = ${last_balance_per_day.financial_account_id} ;;
-  }
-
+  view_label: "01. Financial Account"
+  # core (facts)
   join: all_transactions {
     from: fact_treasury_transactions
+    view_label: "02. Treasury Transactions"
     relationship: one_to_many
     type: full_outer
     sql_on: ${financial_account.financial_account_id} = ${all_transactions.financial_account_id} ;;
   }
-
-  join: monthly_transactions {
-    from: fact_treasury_transactions
+  join: all_balances {
+    from:  fact_treasury_balances
+    view_label: "03. Treasury Balances"
     relationship: one_to_many
     type: full_outer
-    sql_on: ${last_balance_per_day.financial_account_id} = ${monthly_transactions.financial_account_id}
-            and ${last_balance_per_day.date_month} = ${monthly_transactions.created_month};;
-    fields: [monthly_transactions.financial_account_id, monthly_transactions.created_month, monthly_transactions.direction, monthly_transactions.sum_amount, monthly_transactions.sum_amount_usd]
+    sql_on: ${financial_account.financial_account_id} = ${all_balances.financial_account_id} ;;
   }
-
   join: reconciliations {
     from: fact_treasury_reconciliations
+    view_label: "04. Treasury Reconciliations"
     type: left_outer
     relationship: many_to_one
     sql_on:  ${all_transactions.reconciliation_id} = ${reconciliations.reconciliation_id} ;;
   }
-
-  join: external_financial_account {
-    from: dim_treasury_external_financial_account
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${external_financial_account.external_financial_account_id} = ${external_financial_account.external_financial_account_id} ;;
-  }
-
-  join: le_country {
-    from:  dim_country
-    relationship: many_to_one
-    sql_on: ${legal_entity.country} = ${le_country.country} ;;
-  }
-
-  join: forecasts {
-    from:  treasury_forecasts
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${forecasts.financial_account_id} = ${financial_account.financial_account_id}
-            and ${forecasts.forecast_date_month} = ${last_balance_per_day.date_month};;
-  }
-
-  join: forecast_facts {
-    from:  treasury_forecast_facts
-    relationship: many_to_one
-    sql_on: ${forecast_facts.financial_account_id} = ${financial_account.financial_account_id} ;;
-  }
-
-  join: reconciliation_tags {
-    from:  fact_reconciliation_tags
-    relationship: many_to_one
-    sql_on: ${reconciliation_tags.reconciliation_id} = ${reconciliations.reconciliation_id} ;;
-  }
-
-  join: cash_position_comparison {
-    from:  fact_last_treasury_balance_per_day
-    relationship: one_to_many
-    type: full_outer
-    sql_on: ${financial_account.financial_account_id} = ${cash_position_comparison.financial_account_id} ;;
-  }
-
-
-  join: fx_rates {
-    from: fact_forex
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${last_balance_per_day.created_date} = ${fx_rates.conversion_date_date}
-      and ${last_balance_per_day.currency} = ${fx_rates.to_currency} ;;
-  }
-
-  join: fx_rates_comparison {
-    from: fact_forex
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${fx_rates.to_currency} = ${fx_rates_comparison.to_currency} ;;
-  }
-
   join: fact_invoices {
     type: left_outer
+    view_label: "05. Fact Invoices"
     relationship: many_to_one
     sql_on: lower(${reconciliations.deel_platform_type}) = 'invoice'
-    and ${reconciliations.deel_platform_id} = ${fact_invoices.invoice_id};;
+      and ${reconciliations.deel_platform_id} = ${fact_invoices.invoice_id};;
   }
-
   join: fact_contracts {
     type: left_outer
+    view_label: "06. Fact Contracts"
     relationship: many_to_one
     sql_on: ${fact_invoices.contract_id} = ${fact_contracts.contract_id} ;;
   }
-
   join: withdrawals {
     type: left_outer
+    view_label: "07. Withdrawals"
     relationship: many_to_one
     sql_on: lower(${reconciliations.deel_platform_type}) = 'withdrawal'
       and ${reconciliations.deel_platform_id} = ${withdrawals.withdrawal_id};;
   }
+  join: payments {
+    type: left_outer
+    view_label: "08. Payments"
+    relationship: many_to_one
+    sql_on: ${withdrawals.transaction_id} = ${payments.client_ref};;
+  }
+  join: forecast_facts {
+    from:  treasury_forecast_facts
+    view_label: "09. Treasury Forecasts fact"
+    relationship: many_to_one
+    sql_on: ${forecast_facts.financial_account_id} = ${financial_account.financial_account_id} ;;
+  }
 
+  # core dim details
+  join: reconciliation_tags {
+    from:  fact_reconciliation_tags
+    view_label: "04.01. Reconciliation Tags"
+    relationship: many_to_one
+    sql_on: ${reconciliation_tags.reconciliation_id} = ${reconciliations.reconciliation_id} ;;
+  }
   join: withdrawal_notifications {
     from: withdrawal_notifications
+    view_label: "07.01. Withdrawal Notifications"
     type: left_outer
     relationship: many_to_one
     sql_on: ${withdrawal_notifications.payment_id} = ${payments.payment_id};;
   }
 
-  join: payments {
+  # agg views (day/month)
+  join: last_balance_per_day {
+    from:  fact_last_treasury_balance_per_day
+    view_label: "10. Treasury Balances per day"
+    relationship: one_to_many
+    type: full_outer
+    sql_on: ${financial_account.financial_account_id} = ${last_balance_per_day.financial_account_id} ;;
+  }
+  join: treasury_missing_balances {
+    from:  fact_treasury_missing_balances
+    view_label: "10.01. Treasury Missing Balances per day"
+    relationship: many_to_one
+    type: full_outer
+    sql_on: ${all_balances.financial_account_id} = ${financial_account.financial_account_id}
+      and ${all_balances.created_date} = ${treasury_missing_balances.ref_date} ;;
+  }
+  join: monthly_transactions {
+    from: fact_treasury_transactions
+    view_label: "10.02. Treasury transactions per month"
+    relationship: one_to_many
+    type: full_outer
+    sql_on: ${last_balance_per_day.financial_account_id} = ${monthly_transactions.financial_account_id}
+      and ${last_balance_per_day.date_month} = ${monthly_transactions.created_month};;
+    fields: [monthly_transactions.financial_account_id, monthly_transactions.created_month, monthly_transactions.direction, monthly_transactions.sum_amount, monthly_transactions.sum_amount_usd]
+  }
+  join: forecasts {
+    from:  treasury_forecasts
+    view_label: "11. Treasury Forecasts per month"
     type: left_outer
     relationship: many_to_one
-    sql_on: ${withdrawals.transaction_id} = ${payments.client_ref};;
+    sql_on: ${forecasts.financial_account_id} = ${financial_account.financial_account_id}
+      and ${forecasts.forecast_date_month} = ${last_balance_per_day.date_month};;
+  }
+  join: fx_rates {
+    from: fact_forex
+    view_label: "12. FX rates per day"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${last_balance_per_day.created_date} = ${fx_rates.conversion_date_date}
+      and ${last_balance_per_day.currency} = ${fx_rates.to_currency} ;;
+  }
+  join: cash_position_comparison {
+    from:  fact_last_treasury_balance_per_day
+    view_label: "13. Cash Position Comparison per day"
+    relationship: one_to_many
+    type: full_outer
+    sql_on: ${financial_account.financial_account_id} = ${cash_position_comparison.financial_account_id} ;;
+  }
+  # agg views (day/month) details
+  join: fx_rates_comparison {
+    from: fact_forex
+    view_label: "12.01. FX rates Comparison"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fx_rates.to_currency} = ${fx_rates_comparison.to_currency} ;;
   }
 
+  # dim
+  join: legal_entity {
+    from:  dim_treasury_deel_entity
+    view_label: "14. Legal Entity"
+    relationship: many_to_one
+    type: left_outer
+    sql_on: ${financial_account.treasury_legal_entity_id} = ${legal_entity.treasury_legal_entity_id} ;;
+  }
+  join: external_financial_account {
+    from: dim_treasury_external_financial_account
+    view_label: "15. Treasury External Financial Account"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${external_financial_account.external_financial_account_id} = ${external_financial_account.external_financial_account_id} ;;
+  }
+  join: le_country {
+    from:  dim_country
+    view_label: "16. Legal Entity Country"
+    relationship: many_to_one
+    sql_on: ${legal_entity.country} = ${le_country.country} ;;
+  }
   join: team {
     from: dim_team
+    view_label: "17. Team"
     type: left_outer
     relationship: many_to_one
     sql_on: ${fact_invoices.team_id} = ${team.team_id} ;;
+  }
+  join: financial_institution {
+    from:  dim_treasury_financial_institution
+    view_label: "18. Financial Institution"
+    relationship: many_to_one
+    type: left_outer
+    sql_on:  ${financial_account.financial_institution_id} = ${financial_institution.financial_institution_id} ;;
   }
 }
 

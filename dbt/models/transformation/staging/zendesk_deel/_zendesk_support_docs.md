@@ -798,6 +798,10 @@ Any details you want to store about the user, such as an address
 The user's primary email address. *Writeable on create only. On update, a secondary email is added
 {% enddocs %}
 
+{% docs zendesk_support_deel_users__standarized_deel_email %}
+Custom Standarization to get all agents primary email address match their deel platform email.
+{% enddocs %}
+
 {% docs zendesk_support_deel_users__external_id %}
 A unique identifier from another system. The API treats the id as case sensitive. Example: "ian1" and "Ian1" are different users
 {% enddocs %}

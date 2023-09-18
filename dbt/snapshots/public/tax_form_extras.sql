@@ -6,8 +6,11 @@
     unique_key = 'tax_form_extras_id',
     strategy = 'check',
     check_cols = 'all',
+    enabled = false,
   )
 }}
+
+-- this snapshot is disabled.
 
 select
     {{ dbt_utils.surrogate_key(['taxyear', 'legalentityid','contractorid']) }} as tax_form_extras_id,

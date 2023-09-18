@@ -338,7 +338,7 @@ view: users {
             when ${TABLE}."POD_AFFILIATION" is not null
             or  ${TABLE}."POD_AFFILIATION" is not null
             then ${name} end;;
-    description: "CX Agents Name"
+    description: "CX Agents Name - This dimension displays only agents that have a POD assigned by CX in Zendesk"
   }
 
   dimension: time_zone {

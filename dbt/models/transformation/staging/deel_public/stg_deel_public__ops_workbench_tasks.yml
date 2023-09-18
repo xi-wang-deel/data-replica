@@ -1,0 +1,56 @@
+version: 2
+
+models:
+  - name: stg_deel_public__ops_workbench_tasks
+    description: |
+      Data Owner: Bohdan Karasov, Connectivity & Fintech
+  
+      Slack Channel ID: C05BE04PLTF
+  
+      DEV Owner:
+  
+      This model is for storing data about ops workbench tasks.
+
+    columns:
+      - name: task_id
+        description: |
+          {{ doc("deel_public__ops_workbench_tasks__task_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: assignee_id
+        description: |
+          {{ doc("deel_public__ops_workbench_tasks__assignee_id") }}
+
+      - name: source_id
+        description: |
+          {{ doc("deel_public__ops_workbench_tasks__source_id") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_public__ops_workbench_tasks__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_public__ops_workbench_tasks__updated_at") }}
+
+      - name: status
+        description: |
+          {{ doc("deel_public__ops_workbench_tasks__status") }}
+
+      - name: source_type
+        description: |
+          {{ doc("deel_public__ops_workbench_tasks__source_type") }}
+
+      - name: public_id
+        description: |
+          {{ doc("deel_public__ops_workbench_tasks__public_id") }}
+
+      - name: description
+        description: |
+          {{ doc("deel_public__ops_workbench_tasks__description") }}
+
+      - name: name
+        description: |
+          {{ doc("deel_public__ops_workbench_tasks__name") }}

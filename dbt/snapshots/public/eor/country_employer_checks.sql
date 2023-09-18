@@ -1,7 +1,7 @@
 {% snapshot country_employer_checks_snapshot %}
 
 {{ config(
-    tags = ['hourly', 'deel_snapshot', 'snapshot'],
+    tags = ['daily', 'deel_snapshot', 'snapshot'],
     target_schema = 'deel_public',
     unique_key = 'check_id',
     strategy = 'check',

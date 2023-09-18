@@ -58,6 +58,10 @@ models:
         description: |
           {{ doc("zendesk_support_deel_users__email") }}
 
+      - name: standarized_deel_email
+        description: |
+          {{ doc("zendesk_support_deel_users__standarized_deel_email") }}
+
       - name: external_id
         description: |
           {{ doc("zendesk_support_deel_users__external_id") }}

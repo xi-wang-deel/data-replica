@@ -55,7 +55,7 @@ view: fact_treasury_missing_balances {
   dimension: balance_usd {
     type: number
     description: "Balance amout in USD"
-    sql: ${TABLE}."BALANCE_USD" ;;
+    sql: ${TABLE}."USD_BALANCE" ;;
   }
 
   dimension: creator_type {

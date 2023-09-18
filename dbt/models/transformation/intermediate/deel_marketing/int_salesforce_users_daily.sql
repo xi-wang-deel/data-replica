@@ -2,21 +2,11 @@
 
 {{ config(
     schema = 'marketing',
-    materialized = 'incremental',
-    unique_key = 'user_date_id',
+    materialized = 'table',
     tags = ['salesforce']
 ) }}
 
-with users as (
-    select *
-    from {{ ref('stg_salesforce_deel__users_daily') }}
-
-    {% if is_incremental() %}
-    where partition_date > (select max(partition_date) from {{ this }})
-    {% endif %}
-),
-
-final as (
+with final as (
     select
         -- IDs
         {{ dbt_utils.surrogate_key(['id', 'partition_date']) }} as user_date_id,
@@ -43,14 +33,17 @@ final as (
 
         -- Booleans
         is_manager_c as is_manager,
+        last_value(is_active) over (partition by id order by partition_date) as is_currently_active,
 
         -- Dates
         partition_date,
+        max(partition_date) over () as max_partition_date,
+
 
         -- Timestamps
         created_date as user_created_at,
         last_modified_date as user_last_modified_at
-    from users
+    from {{ ref('stg_salesforce_deel__users_daily') }}
 )
 
 select * from final

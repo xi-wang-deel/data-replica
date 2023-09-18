@@ -1,4 +1,5 @@
 import logging
+import os
 from datetime import datetime, timedelta
 from airflow import DAG
 from airflow.operators.python import PythonOperator
@@ -11,25 +12,49 @@ from airflow.models import Variable
 
 
 TABLES_TO_EXPORT = {
-    "fincrime_duplicate_profiles_delta": "external_data/fincrime/fincrime_duplicate_profiles",
-    # "amplitude_personalization_delta": "external_data/amplitude_events/amplitude_personalization",
+    "fincrime_duplicate_profiles_delta": {
+        "s3_path": "external_data/fincrime/fincrime_duplicate_profiles",
+        "is_delta": True,
+    },
+    "fincrime_risk_scoring_client_full": {
+        "s3_path": "external_data/fincrime/fincrime_risk_scores",
+        "is_delta": False,
+    },
+    "fincrime_risk_scoring_contractor_full": {
+        "s3_path": "external_data/fincrime/fincrime_risk_scores",
+        "is_delta": False,
+    },
+    "fincrime_risk_scoring_eor_full": {
+        "s3_path": "external_data/fincrime/fincrime_risk_scores",
+        "is_delta": False,
+    },
+    "fincrime_monitoring_risk_scoring_signals_full": {
+        "s3_path": "external_data/fincrime/fincrime_risk_scores",
+        "is_delta": False,
+    },
 }
 
 # TODO: Check possibility of sending file compressed. if so, create a new SF Stage.
 
 
-def extract_delta(start_date, end_date, table_name, s3_path):
+def extract_delta(start_date, end_date, table_name, s3_path, is_delta):
     """Runs the dbt model to build the daily extraction table and outputs unload to s3 query"""
     logging.info(f"Extracting: {table_name}")
     logging.info(f"S3 PATH: {s3_path}")
-    outbound_integrations_db = "outbound_integrations"
-    if Variable.get("is_prod") == "false":
-        outbound_integrations_db = "dev_outbound_integrations"
-    dbt_vars = '{{ "start_date": "{start_date}", "end_date": "{end_date}" }}'.format(
-        start_date=start_date, end_date=end_date
-    )
-    dbt_cmd = f"dbt run --vars '{dbt_vars}' -m {table_name} {DBT_CONFIG}"
-    csv_file_name = f"{table_name}_{start_date.replace('-','')}.csv"
+    outbound_integrations_db = os.getenv("SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB")
+    # if Variable.get("is_prod") == "false":
+    #     outbound_integrations_db = "dev_outbound_integrations"
+    if is_delta:
+        dbt_vars = (
+            '{{ "start_date": "{start_date}", "end_date": "{end_date}" }}'.format(
+                start_date=start_date, end_date=end_date
+            )
+        )
+        dbt_cmd = f"dbt run --vars '{dbt_vars}' -m {table_name} {DBT_CONFIG}"
+        csv_file_name = f"{table_name}_{start_date.replace('-','')}.csv"
+    else:
+        dbt_cmd = f"dbt run -s {table_name} {DBT_CONFIG}"
+        csv_file_name = f"{table_name}.csv"
 
     # max file size = 100 MB
     unload_sql = f"""
@@ -60,7 +85,7 @@ default_args = {
 
 dag = DAG(
     dag_id="s3_unload_daily",
-    schedule_interval="30 1 * * *",  # every day at 1:30 UTC
+    schedule_interval="30 3 * * *",  # every day at 3:30 UTC
     tags=["fincrime", "extraction", "s3_dump", "daily"],
     default_args=default_args,
     description="Daily dag to unload",
@@ -70,7 +95,7 @@ dag = DAG(
 )
 
 
-for table, s3_path in TABLES_TO_EXPORT.items():
+for table, configs in TABLES_TO_EXPORT.items():
 
     extract_task_id = f"Extract_{table}"
     extract_delta_table = PythonOperator(
@@ -82,7 +107,8 @@ for table, s3_path in TABLES_TO_EXPORT.items():
             "start_date": "{{ data_interval_start | ds }}",
             "end_date": "{{ data_interval_end | ds }}",
             "table_name": table,
-            "s3_path": s3_path,
+            "s3_path": configs["s3_path"],
+            "is_delta": configs["is_delta"],
         },
     )
 

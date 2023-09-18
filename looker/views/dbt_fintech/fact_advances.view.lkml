@@ -103,6 +103,12 @@ view: fact_advances {
     description: "True for the first approved advance where advance amount > $50 and discount amount > $0 for contractor_id."
   }
 
+  dimension: is_repaid_with_failed_invoice {
+    type: yesno
+    sql: ${TABLE}."IS_REPAID_WITH_FAILED_INVOICE";;
+    description: "True if the advance was at least partly settled by an incoming payment that didn't make it in the end (e.g., the invoice failed)."
+  }
+
   dimension: has_been_overdue {
     type: yesno
     sql: ${TABLE}."HAS_BEEN_OVERDUE";;
@@ -251,6 +257,18 @@ view: fact_advances {
     type: string
     sql: ${TABLE}."TOS_VERSION" ;;
     description: "Version of the terms of service the user accepted to request the Advance"
+  }
+
+  dimension: failed_transaction_ids {
+    type: string
+    sql: ${TABLE}."FAILED_TRANSACTION_IDS" ;;
+    description: "List of the associated transaction IDs that failed"
+  }
+
+  dimension: failed_invoice_ids {
+    type: string
+    sql: ${TABLE}."FAILED_INVOICE_IDS" ;;
+    description: "List of the associated invoice IDs that failed"
   }
 
   parameter: timeframe_picker {

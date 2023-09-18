@@ -27,6 +27,7 @@ final as (
         platform_stats.cost,
         platform_stats.num_platform_engagements,
         platform_stats.num_platform_form_submissions,
+        platform_stats.num_platform_video_views,
         conversions.num_prospects,
         conversions.num_marketing_qualified,
         conversions.num_sales_working,

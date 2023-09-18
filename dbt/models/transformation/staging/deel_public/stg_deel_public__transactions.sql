@@ -43,7 +43,9 @@ with final as (
     from {{ source('deel_public', 'transaction') }} as t
     where
         _fivetran_deleted = false
-        and deleted_at is null
+        -- The below filter is intentionally commented out as a reminder that its absence is not a mistake
+        -- We need the deleted records for Deel Advance reporting (for more details: JIRA: DR-9199; Data PR: #6101)
+        --and deleted_at is null
 )
 
 select *

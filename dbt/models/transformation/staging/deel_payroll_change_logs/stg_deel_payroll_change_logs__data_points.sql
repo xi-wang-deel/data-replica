@@ -4,7 +4,7 @@
   config(
     materialized = 'view',
     schema = 'deel_payroll_change_logs',
-    tags = ['hourly']
+    tags = ['daily']
   )
 }}
 

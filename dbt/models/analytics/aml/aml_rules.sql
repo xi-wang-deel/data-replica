@@ -2,8 +2,11 @@
     materialized = 'incremental',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'aml',
-    tags = ['daily']
+    tags = ['daily'],
+    enabled = false,
 ) }}
+
+-- this model is disabled with Anthony's approval on 2023-09-15
 
 with payments as (
     select distinct

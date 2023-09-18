@@ -1,9 +1,11 @@
+-- int_change_log_data_points_joined.sql
+
 {{
   config(
     materialized = 'table',
     unique_key = 'change_log_id',
     schema = 'product',
-    tags = ['hourly']
+    tags = ['daily']
   )
 }}
 

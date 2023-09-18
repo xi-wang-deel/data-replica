@@ -2,7 +2,7 @@
 
 {{
   config(
-    tags = ['hourly'],
+    tags = ['daily'],
     target_schema = 'deel_payroll_change_logs',
     unique_key = 'id',
     strategy = 'check',

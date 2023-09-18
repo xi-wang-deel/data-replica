@@ -463,6 +463,13 @@ view: deel_mobility_work_authorization_verifications {
     drill_fields: [wav_drill_set*]
   }
 
+  measure: avg_hours_to_process_wav_actionable_by_deel {
+    type: average
+    value_format_name: decimal_2
+    sql: ${hours_to_process_wav_actionable_by_deel}  ;;
+    drill_fields: [wav_drill_set*]
+  }
+
   ############### SETS ################
   set: wav_drill_set {
     fields: [id, company_name, applicant_full_name, applicant_nationality, applicant_profile_id, wav_decision_date, hours_to_process_wav]
