@@ -1,24 +1,31 @@
+-- stg_deel_hr__usage.sql
+
 {{ config(
-    materialized = "view",
-    schema = "deel_hr",
-    tags = ["hourly", "transform"]
+    materialized = 'view',
+    schema = 'deel_hr',
+    tags = ['hourly']
 ) }}
 
-select
-    -- IDs
-    id as snapshot_id,
-    organization_id,
+with final as (
+    select
+        -- IDs
+        id as snapshot_id,
+        organization_id,
 
-    -- Numerics
-    offboarding_count,
-    hiring_count,
-    onboarding_count,
-    active_count,
+        -- Numerics
+        offboarding_count,
+        hiring_count,
+        onboarding_count,
+        active_count,
 
-    -- Dates
-    snapshot_date,
+        -- Dates
+        snapshot_date,
 
-    -- Semi-structured data
-    user_ids
+        -- Semi-structured data
+        user_ids
 
-from {{ ref('deel_hr__usage_snapshot') }}
+    from {{ source('deel_public', 'hris_usage_snapshots') }}
+)
+
+select *
+from final

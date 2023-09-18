@@ -1,7 +1,7 @@
 {% snapshot background_check_accounts_snapshot %}
 
 {{ config(
-    tags = ['hourly', 'deel_snapshot', 'snapshot'],
+    tags = ['daily', 'deel_snapshot', 'snapshot'],
     target_schema = 'deel_public',
     unique_key = 'background_check_account_id',
     strategy = 'check',

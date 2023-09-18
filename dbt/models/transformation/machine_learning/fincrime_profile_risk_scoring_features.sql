@@ -333,7 +333,7 @@ screening_parsing as (
         type,
         status
     from
-        {{ active_snapshot('screenings_snapshot') }}
+        {{ ref('stg_deel_public__screenings') }}
     where
         entity_type = 'Profile'
 ),
