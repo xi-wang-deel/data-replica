@@ -1,4 +1,4 @@
--- .sql
+-- rpt_deel_user_conversations.sql
 
 {{ config(
     materialized = 'table',
@@ -21,6 +21,7 @@ with final as (
         cc.status,
         cc.feedback,
         c.user_type,
+        o.csm as csm_name,
         o.name as organization_name,
         p.name as user_name,
         p.email as user_email,
