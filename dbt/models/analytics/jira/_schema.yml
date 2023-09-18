@@ -400,15 +400,6 @@ models:
         - name: has_linked_hoesd_issues
           description: Flag (T/F) - are there any linked HOESD issues
 
-        - name: bug_type
-          description: ""
-
-        - name: work_type
-          description: ""
-
-        - name: quarter
-          description: ""
-
     - name: fact_jira_slas
       description: |
         Owner: Javier Gamboa
