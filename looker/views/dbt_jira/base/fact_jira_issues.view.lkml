@@ -625,6 +625,12 @@ dimension_group: sla_start_timer{
     description: "Reporter Name"
   }
 
+  dimension: reporter_email {
+    type: string
+    sql: ${TABLE}."REPORTER_EMAIL" ;;
+    description: "Reporter Email"
+  }
+
   dimension: reporter_department {
     label: "Reporter Department"
     group_label: "Deel Org Chart"
@@ -988,6 +994,13 @@ dimension_group: sla_start_timer{
     type: string
     sql: ${TABLE}."GTM_PRODUCT_VERTICAL";;
     description: "GTM Product Vertical"
+  }
+
+  dimension: release_product_area {
+    label: "GTM Product Team"
+    type: string
+    sql: ${TABLE}."GTM_PRODUCT_TEAM" ;;
+    description: "The GTM Product team"
   }
 
   dimension: gtm_product_sla_compliance {

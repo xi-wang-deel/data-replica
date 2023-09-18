@@ -19,7 +19,7 @@ view: fact_last_treasury_balance_per_day {
 
   dimension: balance_usd {
     type: number
-    sql: ${TABLE}."BALANCE_USD" ;;
+    sql: ${TABLE}."USD_BALANCE" ;;
   }
 
   dimension_group: created {

@@ -164,6 +164,7 @@ early_payout_transaction as (
     where
         t.contract_id = -204 -- early payout
         and t.transaction_type = 'pay_out'
+        and t.deleted_at is null
 ),
 
 tms_amount_cross_check as (

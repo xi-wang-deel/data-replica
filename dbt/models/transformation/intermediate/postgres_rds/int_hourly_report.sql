@@ -1,7 +1,9 @@
+-- int_hourly_report.sql
+
 {{ config(
-    materialized = "table",
-    schema = "postgres_rds",
-    tags = ["hourly", "transform"]
+    materialized = 'table',
+    schema = 'postgres_rds',
+    tags = ['hourly']
 ) }}
 
 with fx_rates as (

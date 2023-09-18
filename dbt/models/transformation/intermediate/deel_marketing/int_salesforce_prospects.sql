@@ -51,6 +51,8 @@ lead_contact as (
         coalesce(c.hubspot_id, l.hubspot_id) as hubspot_id,
         coalesce(c.owner_id, l.owner_id) as prospect_owner_id,
         coalesce(c.heap_id, l.heap_id) as heap_id,
+        coalesce(c.amplitude_device_id, l.amplitude_device_id) as amplitude_device_id,
+        coalesce(c.amplitude_session_id, l.amplitude_session_id) as amplitude_session_id,
 
         -- Strings
         coalesce(c.email, l.email) as prospect_email,

@@ -59,6 +59,7 @@ final as (
         c.has_work_visa_contract,
         c.organization_id,
         c.is_org_integrated,
+        c.is_org_jira_client_escalated,
         c.is_org_wework,
         c.is_org_hofy,
         c.is_org_provided,

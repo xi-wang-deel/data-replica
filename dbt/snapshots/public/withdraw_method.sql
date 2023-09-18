@@ -1,7 +1,7 @@
 {% snapshot withdraw_method_snapshot %}
 
 {{ config(
-    tags = ['hourly', 'deel_snapshot', 'snapshot'],
+    tags = ['bi_daily', 'deel_snapshot', 'snapshot'],
     target_schema = 'deel_public',
     unique_key = 'withdraw_method_id',
     strategy = 'check',

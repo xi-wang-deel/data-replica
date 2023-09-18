@@ -11,10 +11,12 @@
 
 with daily_clients as (
     select distinct
-        fca.day,
-        fca.client_id
-    from {{ ref('fact_client_activity') }} as fca
+        aca.date as day,
+        client_profile_id as client_id
+    from {{ ref('all_contracts_activity') }} as aca
+    where client_profile_id is not null
 ),
+
 
 final as (
     select

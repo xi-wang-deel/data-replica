@@ -28,8 +28,7 @@ resources_flattened as (
 
 eor_time_offs as (
     select *
-    from {{ ref('eor_time_offs_snapshot') }}
-    where dbt_valid_to is null
+    from {{ ref('stg_deel_public__eor_time_offs') }}
 ),
 
 final as (

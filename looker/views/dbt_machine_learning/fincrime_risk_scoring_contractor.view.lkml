@@ -5,11 +5,6 @@ view: fincrime_risk_scoring_contractor {
     type: number
     sql: ${TABLE}."ACCOUNT_VERIFICATION_NORMALIZED_RISK_SCORE" ;;
   }
-  dimension: basic_identity_normalized_risk_score {
-    type: number
-    value_format_name: id
-    sql: ${TABLE}."BASIC_IDENTITY_NORMALIZED_RISK_SCORE" ;;
-  }
   dimension: client_payments_normalized_risk_score {
     type: number
     sql: ${TABLE}."CLIENT_PAYMENTS_NORMALIZED_RISK_SCORE" ;;

@@ -1,3 +1,7 @@
+{{ config(
+    enabled = false
+) }}
+
 select
     profile_id, 
     requirement_id

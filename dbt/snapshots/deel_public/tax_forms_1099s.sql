@@ -6,8 +6,11 @@
     unique_key = 'tax_form_1099s_id',
     strategy = 'check',
     check_cols = 'all',
+    enabled = false,
   )
 }}
+
+-- this snapshot is disabled
 
 select
     t.id as tax_form_1099s_id,

@@ -33,7 +33,10 @@ final as (
         end as platform_medium,
         num_clicks,
         num_impressions,
-        cost
+        cost,
+        null as num_platform_engagements,
+        null as num_platform_form_submissions,
+        null as num_platform_video_views
     from campaign_stats
     where traffic_date is not null
 )

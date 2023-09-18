@@ -67,6 +67,11 @@ view: rpt_deel_user_conversations {
     sql: ${TABLE}."USER_EMAIL" ;;
   }
 
+  dimension: csm_name {
+    type: string
+    sql: ${TABLE}."CSM_NAME" ;;
+  }
+
   dimension: organization_name {
     type: string
     sql: ${TABLE}."ORGANIZATION_NAME" ;;

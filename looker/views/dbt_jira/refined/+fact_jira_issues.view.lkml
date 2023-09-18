@@ -168,13 +168,6 @@ view: +fact_jira_issues {
     description: "Time it takes from the first issue being picked by the team until the last issue is closed for an epic"
   }
 
-  dimension: release_product_area {
-    label: "GTM Release Product Area"
-    type: string
-    sql: array_to_string(${TABLE}."RELEASE_PRODUCT_AREA", ', ') ;;
-    description: "GTM Release Product Area"
-  }
-
   dimension: release_type {
     label: "GTM Release Type"
     type: string
@@ -1587,6 +1580,18 @@ measure: count_cs_dev_tickets {
     filters: {
       field: gtm_successful_compliance
       value: "Compliant"
+    }
+    drill_fields: [issue_detail*]
+  }
+
+  measure: count_gtm_unsuccessful_releases{
+    type: count_distinct
+    label: "GTM Unsuccessful Releases"
+    sql: CASE WHEN ${gtm_successful_compliance} = 'Non-compliant' then ${issue_key} end;;
+    description: "Count the total Unsuccessful GTM releases. We define an unsuccessful release which was not compliant on any of the 3 criteria - Product SLA, Product JIRA Governance and Stakeholder JIRA Governance categories."
+    filters: {
+      field: gtm_successful_compliance
+      value: "Non-compliant"
     }
     drill_fields: [issue_detail*]
   }

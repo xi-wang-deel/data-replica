@@ -14,7 +14,7 @@ with count_per_country as (
     from {{ ref('fact_contracts') }}
     where true
         and is_active_now = true
-        and contract_type_group = 'eor'
+        and contract_type = 'eor'
     group by 1, 2
 )
 

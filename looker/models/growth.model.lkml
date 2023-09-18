@@ -145,7 +145,7 @@ explore: salesforce_opportunities {
     from: salesforce_users_daily
     relationship: many_to_one
     sql_on: ${salesforce_accounts.account_owner_id_account_creation} = ${account_owner_id_current.user_id}
-              and current_date - 1 = ${account_owner_id_current.partition_date};;
+              and ${account_owner_id_current.partition_date} = ${account_owner_id_current.max_partition_date};;
   }
 
   join: account_owner_account_creation {
@@ -169,7 +169,7 @@ explore: salesforce_opportunities {
     from: salesforce_users_daily
     relationship: many_to_one
     sql_on: ${salesforce_opportunities.opportunity_owner_id} = ${opportunity_owner_current.user_id}
-          and current_date - 1 = ${opportunity_owner_current.partition_date} ;;
+          and ${opportunity_owner_current.partition_date} = ${opportunity_owner_current.max_partition_date} ;;
   }
 
   join: opportunity_sdr_owner_opportunity_creation {
@@ -194,7 +194,7 @@ explore: salesforce_opportunities {
     relationship: many_to_one
     fields: [partnership_manager.name]
     sql_on: ${salesforce_accounts.partnership_manager_id} = ${partnership_manager.user_id}
-      and current_date - 1 = ${partnership_manager.partition_date};;
+      and ${partnership_manager.partition_date} = ${partnership_manager.max_partition_date};;
   }
 
   join: opportunity_team_partnership_manager {
@@ -203,7 +203,7 @@ explore: salesforce_opportunities {
     fields: [opportunity_team_partnership_manager.name]
     relationship: many_to_one
     sql_on: ${salesforce_accounts.opportunity_team_partnership_manager_id} = ${opportunity_team_partnership_manager.user_id}
-      and current_date - 1 = ${opportunity_team_partnership_manager.partition_date};;
+      and ${opportunity_team_partnership_manager.partition_date} = ${opportunity_team_partnership_manager.max_partition_date} ;;
   }
 
   join: account_team_partnership_manager {
@@ -212,7 +212,7 @@ explore: salesforce_opportunities {
     fields: [account_team_partnership_manager.name]
     relationship: many_to_one
     sql_on: ${salesforce_accounts.account_team_partnership_manager_id} = ${account_team_partnership_manager.user_id}
-      and current_date - 1 = ${account_team_partnership_manager.partition_date};;
+      and ${account_team_partnership_manager.partition_date} = ${account_team_partnership_manager.max_partition_date} ;;
   }
 
   join: true_partner_manager {
@@ -221,7 +221,7 @@ explore: salesforce_opportunities {
     fields: [true_partner_manager.name]
     relationship: many_to_one
     sql_on: ${salesforce_accounts.true_partner_manager_id} = ${true_partner_manager.user_id}
-      and current_date - 1 = ${true_partner_manager.partition_date};;
+      and ${true_partner_manager.partition_date} = ${true_partner_manager.max_partition_date} ;;
   }
 }
 
