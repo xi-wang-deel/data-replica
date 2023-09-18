@@ -3,8 +3,7 @@
 {{ config(
     materialized = 'table',
     database = env_var('SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB'),
-    schema = 'syncari',
-    tags = ['quarterly']
+    schema = 'syncari'
 ) }}
 
 with signals as ( -- pull in all signals

@@ -5,8 +5,7 @@
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'sales',
     on_schema_change = 'append_new_columns',
-    full_refresh = false,
-    tags = ['quarterly']
+    full_refresh = false
 ) }}
 
 -- ----------------------
