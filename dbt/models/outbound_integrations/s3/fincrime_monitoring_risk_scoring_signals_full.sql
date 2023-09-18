@@ -10,5 +10,14 @@
     )
 }}
 
-select {{ dbt_utils.star(ref('fincrime_monitoring_risk_scoring_signals')) }}
+select
+        rule_id,
+        nullif(type, '') as type,
+        nullif(logical_group, '') as logical_group,
+        nullif(variable_name, '') as variable_name,
+        nullif(rule, '') as rule,
+        is_active,
+        created_at,
+        updated_at,
+        nullif(monitoring_key, '') as monitoring_key
 from {{ ref('fincrime_monitoring_risk_scoring_signals') }}
