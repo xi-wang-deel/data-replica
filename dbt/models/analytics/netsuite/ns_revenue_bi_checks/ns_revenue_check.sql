@@ -4,6 +4,7 @@
     schema = "netsuite",
     tags = ["never_run"],
     on_schema_change = "sync_all_columns",
+    enabled = false
 ) }}
 
 -- -- test to compare NS Revenue with Data Team Revenue Calculation
@@ -32,7 +33,7 @@ parent_invoice as (
         p.revenue_usd
     from
         parent_invoice_rollup as p
-        join {{ ref('fact_invoices') }} as i
+        join {{ ref('base_invoices') }} as i
             on p.parent_invoice_id = i.invoice_id
 )
 

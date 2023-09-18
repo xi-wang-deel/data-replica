@@ -47,7 +47,7 @@ last_org_per_profile_invoice as (
     select distinct
         iff(inv.contractor_profile_id > 0, inv.contractor_profile_id, inv.client_profile_id) as profile_id,
         first_value(inv.organization_id) over(partition by profile_id order by inv.paid_at desc) as last_organization_id
-    from {{ ref('fact_invoices') }} inv
+    from {{ ref('base_invoices') }} inv
     where
         inv.is_paid = true
 ),
