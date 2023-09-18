@@ -52,7 +52,7 @@
 
     -- First, fetch column descriptions from Snowflake information schema
     {% set query = "select comment from " ~ db_name ~ ".information_schema.columns where table_schema = '" ~ schema_name | upper ~ "' and table_name = '" ~ table_name | upper ~ "' order by ordinal_position" %}
-    {{ log(query, info=True) }}
+    --{{ log(query, info=True) }} --Uncomment line when testing to see the query select statement in terminal. This log it is not needed in the final lookml file.
     {% set results = run_query(query) %}
     {% if execute %}
         {% set results_descriptions = results.columns[0].values() %}
@@ -165,7 +165,7 @@
     ') %}
     {% do lookml_view.append('') %}
     {% do lookml_view.append('  measure: count {') %}
-    {% do lookml_view.append('    hidden: yes') %}
+    {% do lookml_view.append('    hidden: no') %}
     {% do lookml_view.append('    type: count') %}
     {% do lookml_view.append('    drill_fields: [detail*]') %}
     {% do lookml_view.append('  }') %}
