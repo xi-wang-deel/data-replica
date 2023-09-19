@@ -11,6 +11,7 @@ with chat_loads as (
     select
         tic.ticket_id as ticket_id,
         cast(date_trunc('month', tic.created_at) as date) as month,
+        tic.created_at,
         tic.last_chat_load_root_cause,
         tic.root_cause_team as team_name,
         tic.via_channel as channel,
@@ -187,6 +188,7 @@ eor_terminations as (
 
 select
     b.month,
+    b.created_at,
     b.ticket_id,
     b.team_name,
     b.organization_id,
