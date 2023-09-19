@@ -19,7 +19,7 @@ to clean it up
 
 select
     -- All enrolments
-    {{ dbt_utils.surrogate_key(['c.contract_id', 'baben.client_selected_plan_name']) }} as primary_key,
+    {{ dbt_utils.surrogate_key(['c.contract_id', 'baben.client_selected_plan_id', 'baben.ba_contract_benefit_id']) }} as primary_key,
     c.contract_id,
     c.contract_oid,
     ec.eor_contract_id,
