@@ -1,14 +1,14 @@
 import os
 import logging
-import psycopg2
+
 from datetime import datetime
 from airflow.models import Variable
 from airflow.decorators import dag, task
 from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
 
-from snowflake_utils import snowflake_connection
-from aws_utils import S3Interface, prep_copy_file
-from slack_utils import slack_alert
+from deel_custom_packages.utils.snowflake_utils import snowflake_connection
+from deel_custom_packages.utils.aws_utils import S3Interface, prep_copy_file
+from deel_custom_packages.utils.slack_utils import slack_alert
 
 
 default_args = {
@@ -37,6 +37,7 @@ def audit_logs():
 
     @task
     def get_audit_data_to_s3(last_destination_date: str) -> str:
+        import psycopg2
         file_path = "/tmp/audit.csv"
         raw_db = os.getenv("SNOWFLAKE_RAW_DB")
         audit_credentials = Variable.get("audit_db_credentials", deserialize_json=True)

@@ -4,8 +4,8 @@ import requests
 from datetime import datetime
 from airflow import AirflowException
 from airflow.models.baseoperator import BaseOperator
-from aws_utils import S3Interface, aws_secret, prep_copy_file
-from snowflake_utils import get_table_column_names, add_column
+from deel_custom_packages.utils.aws_utils import S3Interface, aws_secret, prep_copy_file
+from deel_custom_packages.utils.snowflake_utils import get_table_column_names, add_column
 
 """
 Gets deel communities analytics events.

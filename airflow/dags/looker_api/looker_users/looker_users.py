@@ -2,7 +2,7 @@ import datetime
 from airflow import DAG
 from airflow.models import Variable
 from airflow.operators.python import PythonOperator
-from slack_utils import slack_alert
+from deel_custom_packages.utils.slack_utils import slack_alert
 from looker_api.looker_users.looker_api_users_utils import execute_all_users_pipeline
 
 

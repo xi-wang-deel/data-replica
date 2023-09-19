@@ -3,8 +3,8 @@ import os
 import requests
 from airflow.models import SkipMixin
 from airflow.models.baseoperator import BaseOperator
-from aws_utils import S3Interface, prep_copy_file, aws_secret
-from airflow_utils import write_dict_csv
+from deel_custom_packages.utils.aws_utils import S3Interface, prep_copy_file, aws_secret
+from deel_custom_packages.utils.airflow_utils import write_dict_csv
 
 
 SCHEMA_META_HEADERS = ["connector_id", "id", "name_in_source", "name_in_destination"]

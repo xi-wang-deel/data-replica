@@ -6,9 +6,9 @@ from airflow.models import Variable
 from airflow.models.baseoperator import BaseOperator
 from snowflake.connector.errors import ProgrammingError
 
-from snowflake_utils import get_table_column_names, snowflake_connection
-from aws_utils import S3Interface, aws_secret, prep_copy_file
-from airflow_utils import make_request, write_dict_csv
+from deel_custom_packages.utils.snowflake_utils import get_table_column_names, snowflake_connection
+from deel_custom_packages.utils.aws_utils import S3Interface, aws_secret, prep_copy_file
+from deel_custom_packages.utils.airflow_utils import make_request, write_dict_csv
 
 
 class PlayvoxOperator(BaseOperator):

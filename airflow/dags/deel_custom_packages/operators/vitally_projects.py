@@ -1,16 +1,16 @@
 import os
 import logging
-from datetime import datetime, timezone
+
+# from datetime import datetime, timezone
 from typing import Any, Dict, List, Tuple
-from airflow.models import Variable
 from airflow.models.baseoperator import BaseOperator
 
-from snowflake_utils import get_last_updated_at, get_table_column_names
-from aws_utils import S3Interface, aws_secret, prep_copy_file
-from airflow_utils import make_request, write_dict_csv
+from deel_custom_packages.utils.snowflake_utils import get_table_column_names
+from deel_custom_packages.utils.aws_utils import S3Interface, aws_secret, prep_copy_file
+from deel_custom_packages.utils.airflow_utils import make_request, write_dict_csv
 
 
-class VitallyOperator(BaseOperator):
+class VitallyProjectsOperator(BaseOperator):
     tables = {}
     base_url = "https://rest.vitally.io/resources"
 
@@ -20,20 +20,10 @@ class VitallyOperator(BaseOperator):
         [
             self._fetch_records(endpoint)
             # for endpoint in ["conversations", "tasks", "accounts", "notes", "users"]
-            for endpoint in [
-                "conversations",
-                "tasks",
-                "accounts",
-                "notes",
-                "admins",
-                "projects",
-            ]
+            for endpoint in ["projects"]
         ]
 
-        [
-            self._fetch_records(endpoint, archived_flag=True)
-            for endpoint in ["tasks", "notes", "projects"]
-        ]
+        [self._fetch_records(endpoint, archived_flag=True) for endpoint in ["projects"]]
 
         if not self.tables:
             logging.info("There is no new data to process")
@@ -52,16 +42,6 @@ class VitallyOperator(BaseOperator):
             for table, missing in self.missing_cols.items()
         ]
 
-        Variable.set(
-            "vitally_api_refresh",
-            "false",
-            'Set to "true" to fully refresh the vitally api dataset',
-        )
-        Variable.set(
-            "vitally_api_refresh_notes",
-            "false",
-            'Set to "true" to fully refresh the vitally api dataset',
-        )
         query = prep_copy_file(s3, csv_files, "vitally")
 
         # Add api notes if not in the list - (This is needed to avoid sending
@@ -78,25 +58,24 @@ class VitallyOperator(BaseOperator):
         table_name = f"vitally_api_{endpoint}{archived_str}"
         self.existing_columns = get_table_column_names(self.raw_db, "api", table_name)
         cursor = ""
-        # updated_at_col = "createdAt" if endpoint == "projects" else "updatedAt"
-        last_updated_at = datetime.strptime(
-            "2000-01-01T00:00:00.000Z", "%Y-%m-%dT%H:%M:%S.%fZ"
-        ).replace(tzinfo=timezone.utc)
-        if Variable.get("vitally_api_refresh", "false").lower() == "true" or (
-            endpoint == "notes"
-            and Variable.get("vitally_api_refresh_notes", "false").lower() == "true"
-        ):
-            logging.info(f"Getting the full dataset for enpont {endpoint}")
-            last_updated_at = datetime.strptime(
-                "2000-01-01T00:00:00.000Z", "%Y-%m-%dT%H:%M:%S.%fZ"
-            ).replace(tzinfo=timezone.utc)
-        else:
-            if endpoint.lower() not in ("admins"):
-                last_updated_at = get_last_updated_at(
-                    os.getenv("SNOWFLAKE_TRANSFORMATION_DB"),
-                    "dbt_api_vitally",
-                    table_name,
-                )
+        # last_updated_at = datetime.strptime(
+        #     "2000-01-01T00:00:00.000Z", "%Y-%m-%dT%H:%M:%S.%fZ"
+        # ).replace(tzinfo=timezone.utc)
+        # if Variable.get("vitally_api_refresh", "false").lower() == "true" or (
+        #     endpoint == "notes"
+        #     and Variable.get("vitally_api_refresh_notes", "false").lower() == "true"
+        # ):
+        #     logging.info(f"Getting the full dataset for enpont {endpoint}")
+        #     last_updated_at = datetime.strptime(
+        #         "2000-01-01T00:00:00.000Z", "%Y-%m-%dT%H:%M:%S.%fZ"
+        #     ).replace(tzinfo=timezone.utc)
+        # else:
+        #     if endpoint.lower() not in ("admins"):
+        #         last_updated_at = get_last_updated_at(
+        #             os.getenv("SNOWFLAKE_TRANSFORMATION_DB"),
+        #             "dbt_api_vitally",
+        #             table_name,
+        #         )
 
         request_timeout = 30 if endpoint == "users" else 60
         while cursor is not None:
@@ -113,25 +92,24 @@ class VitallyOperator(BaseOperator):
 
             for result in r.get("results", []):
                 result: Dict[str, Any] = result
-                if endpoint.lower() not in ("admins"):
-                    updated_at = datetime.strptime(
-                        result["updatedAt"], "%Y-%m-%dT%H:%M:%S.%fZ"
-                    )
-                    if last_updated_at >= updated_at.replace(tzinfo=timezone.utc):
-                        cursor = None
-                        break
+                # if endpoint.lower() not in ("admins"):
+                #     updated_at = datetime.strptime(
+                #         result["updatedAt"], "%Y-%m-%dT%H:%M:%S.%fZ"
+                #     )
+                #     if last_updated_at >= updated_at.replace(tzinfo=timezone.utc):
+                #         cursor = None
+                #         break
 
-                table_names = self._get_tables(list(result.keys()))
-                if endpoint.lower() not in ("projects"):
-                    [
-                        self._holder(
-                            f"vitally_api_{table}{archived_str}", result.pop(table)
-                        )
-                        if table.lower()
-                        not in ["assignedto", "completedby", "author", "account"]
-                        else result.pop(table)
-                        for table in table_names
-                    ]
+                # table_names = self._get_tables(list(result.keys()))
+                # [
+                #     self._holder(
+                #         f"vitally_api_{table}{archived_str}", result.pop(table)
+                #     )
+                #     if table.lower()
+                #     not in ["assignedto", "completedby", "author", "account"]
+                #     else result.pop(table)
+                #     for table in table_names
+                # ]
 
                 self._holder(table_name, result)
         return

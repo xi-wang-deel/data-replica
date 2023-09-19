@@ -5,9 +5,9 @@ from datetime import datetime
 from airflow import DAG
 from airflow.operators.python import PythonOperator
 
-from aws_utils import S3Interface
-from slack_utils import slack_alert
-from snowflake_utils import snowflake_connection
+from deel_custom_packages.utils.aws_utils import S3Interface
+from deel_custom_packages.utils.slack_utils import slack_alert
+from deel_custom_packages.utils.snowflake_utils import snowflake_connection
 
 
 def main():

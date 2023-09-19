@@ -14,10 +14,10 @@ from airflow.operators.bash import BashOperator
 from airflow.operators.python import BranchPythonOperator, PythonOperator
 from airflow.utils.email import send_email
 
-from slack_utils import slack_alert
-from dbt_utils import DBT_CONFIG
-from aws_utils import S3Interface, aws_secret
-from snowflake_utils import snowflake_connection
+from deel_custom_packages.utils.slack_utils import slack_alert
+from deel_custom_packages.utils.dbt_utils import DBT_CONFIG
+from deel_custom_packages.utils.aws_utils import S3Interface, aws_secret
+from deel_custom_packages.utils.snowflake_utils import snowflake_connection
 
 # Note: Frequency can be 'daily', 'weekly' (on monday), one integer,
 # or a list of not more than 2 integers (last day of the month == -1)

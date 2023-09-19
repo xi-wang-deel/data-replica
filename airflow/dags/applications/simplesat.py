@@ -3,9 +3,9 @@ from airflow import DAG
 from airflow.operators.bash import BashOperator
 from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
 
-from simplesat import SimplesatApiOperator
-from slack_utils import slack_alert
-from dbt_utils import DBT_CONFIG
+from deel_custom_packages.operators.simplesat import SimplesatApiOperator
+from deel_custom_packages.utils.slack_utils import slack_alert
+from deel_custom_packages.utils.dbt_utils import DBT_CONFIG
 
 default_args = {
     "depends_on_past": False,

@@ -6,8 +6,8 @@ import looker_sdk
 from airflow import DAG
 from airflow.operators.python import PythonOperator
 
-from slack_utils import slack_alert
-from aws_utils import S3Interface, aws_secret
+from deel_custom_packages.utils.slack_utils import slack_alert
+from deel_custom_packages.utils.aws_utils import S3Interface, aws_secret
 
 providers = {
     "Unisure": {

@@ -3,9 +3,9 @@ from airflow import DAG
 from airflow.operators.bash import BashOperator
 
 
-from dbt_utils import DBT_CONFIG
+from deel_custom_packages.utils.dbt_utils import DBT_CONFIG
 
-from slack_utils import slack_alert, slack_miss_sla
+from deel_custom_packages.utils.slack_utils import slack_alert, slack_miss_sla
 
 default_args = {
     "depends_on_past": False,

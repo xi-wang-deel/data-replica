@@ -9,11 +9,11 @@ from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
 from fivetran_provider.operators.fivetran import FivetranOperator
 from fivetran_provider.sensors.fivetran import FivetranSensor
 
-from zendesk_utils import ZendeskApiOperator
-from playvox import PlayvoxOperator
-from slack_utils import slack_alert
-from dbt_utils import DBT_CONFIG
-from snowflake_utils import (
+from deel_custom_packages.operators.zendesk_utils import ZendeskApiOperator
+from deel_custom_packages.operators.playvox import PlayvoxOperator
+from deel_custom_packages.utils.slack_utils import slack_alert
+from deel_custom_packages.utils.dbt_utils import DBT_CONFIG
+from deel_custom_packages.utils.snowflake_utils import (
     check_table_duplicates,
     remove_table_duplicates,
     snowflake_connection,

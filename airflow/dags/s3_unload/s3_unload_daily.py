@@ -1,12 +1,11 @@
-import logging
-import os
+
 from datetime import datetime, timedelta
 from airflow import DAG
 from airflow.operators.python import PythonOperator
 from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
-from airflow_utils import exe_cmd
-from slack_utils import slack_alert
-from dbt_utils import DBT_CONFIG
+from deel_custom_packages.utils.airflow_utils import exe_cmd
+from deel_custom_packages.utils.slack_utils import slack_alert
+from deel_custom_packages.utils.dbt_utils import DBT_CONFIG
 from airflow.exceptions import AirflowException
 from airflow.models import Variable
 
@@ -39,6 +38,10 @@ TABLES_TO_EXPORT = {
 
 def extract_delta(start_date, end_date, table_name, s3_path, is_delta):
     """Runs the dbt model to build the daily extraction table and outputs unload to s3 query"""
+    # imports inside the function according to AF's best practices
+    import os
+    import logging
+
     logging.info(f"Extracting: {table_name}")
     logging.info(f"S3 PATH: {s3_path}")
     outbound_integrations_db = os.getenv("SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB")

@@ -2,7 +2,7 @@ import json
 import logging
 
 import pandas as pd
-from dbt_manifest_graph import Manifest
+from deel_custom_packages.utils.dbt_manifest_graph import Manifest
 from textwrap import fill
 
 # we need to add pandas to the requirements.txt file
@@ -21,8 +21,8 @@ calling the dbt_log_parser() function, which outputs a dataframe where each row 
 """
 
 # File Paths for manifest.json and run_results.json
-MANIFEST_FILE_PATH = "../../dbt/target/manifest.json"
-RUN_RESULTS_FILE_PATH = "../../dbt/target/run_results.json"
+MANIFEST_FILE_PATH = "../../../../dbt/target/manifest.json"
+RUN_RESULTS_FILE_PATH = "../../../../dbt/target/run_results.json"
 
 
 # Class to process data from imported Manifest class

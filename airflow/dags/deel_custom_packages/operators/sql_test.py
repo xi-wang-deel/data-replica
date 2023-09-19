@@ -7,8 +7,8 @@ from typing import List, Tuple, Iterable, Union, Optional
 from airflow.models import Variable
 from airflow.models.baseoperator import BaseOperator
 
-from slack_utils import send_slack_file, send_slack
-from snowflake_utils import snowflake_connection
+from deel_custom_packages.utils.slack_utils import send_slack_file, send_slack
+from deel_custom_packages.utils.snowflake_utils import snowflake_connection
 
 
 class SQLTestOperator(BaseOperator):
@@ -17,7 +17,7 @@ class SQLTestOperator(BaseOperator):
     date = datetime.utcnow().strftime("%Y%m%d")
     timestamp = datetime.utcnow().strftime("%Y-%m-%d_%H-%M-%S")
     home = Variable.get("dags_home")
-    SQL_DIR = os.path.join(home, "sql", "tests")
+    SQL_DIR = os.path.join(home, "../../sql", "tests")
 
     def __init__(
         self,

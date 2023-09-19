@@ -2,8 +2,8 @@ import datetime
 from airflow import DAG
 from airflow.models import Variable
 
-from sql_test import SQLTestOperator
-from slack_utils import slack_alert
+from deel_custom_packages.operators.sql_test import SQLTestOperator
+from deel_custom_packages.utils.slack_utils import slack_alert
 
 
 DBS = Variable.get("snowflake_dev_dbs")

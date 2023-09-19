@@ -6,11 +6,12 @@ from typing import Set
 from datetime import datetime, timezone
 from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.backends import default_backend
-from dbt_utils import get_snapshot_tables_from_manifest
+from deel_custom_packages.utils.dbt_utils import get_snapshot_tables_from_manifest
 from airflow.models import Variable
 from airflow.hooks.base import BaseHook
 from snowflake.connector.pandas_tools import write_pandas
-from aws_utils import aws_secret
+from deel_custom_packages.utils.aws_utils import aws_secret
+
 
 snowflake_config = BaseHook.get_connection("snowflake_conn")
 snowflake_extra = json.loads(snowflake_config.get_extra())

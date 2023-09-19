@@ -4,10 +4,10 @@ from airflow import DAG
 from airflow.operators.bash import BashOperator
 from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
 
-from snowflake_utils import snowflake_connection
-from stripe import StripeOperator
-from slack_utils import slack_alert
-from dbt_utils import DBT_CONFIG
+from deel_custom_packages.utils.snowflake_utils import snowflake_connection
+from deel_custom_packages.operators.stripe import StripeOperator
+from deel_custom_packages.utils.slack_utils import slack_alert
+from deel_custom_packages.utils.dbt_utils import DBT_CONFIG
 
 
 default_args = {

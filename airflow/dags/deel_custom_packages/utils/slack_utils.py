@@ -13,7 +13,8 @@ from airflow.models.taskinstance import TaskInstance
 from airflow.providers.slack.operators.slack_webhook import SlackWebhookOperator
 from airflow.providers.slack.operators.slack import SlackAPIPostOperator
 
-from aws_utils import aws_secret
+from deel_custom_packages.utils.aws_utils import aws_secret
+
 
 DEFAULT_CONN = "slack_conn"
 

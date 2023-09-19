@@ -5,8 +5,8 @@ from datetime import timedelta
 from fivetran_provider.operators.fivetran import FivetranOperator
 from fivetran_provider.sensors.fivetran import FivetranSensor
 
-from dbt_utils import DbtTaskGenerator
-from slack_utils import slack_alert
+from deel_custom_packages.utils.dbt_utils import DbtTaskGenerator
+from deel_custom_packages.utils.slack_utils import slack_alert
 
 
 default_args = {

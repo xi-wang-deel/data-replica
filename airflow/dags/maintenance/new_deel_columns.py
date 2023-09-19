@@ -4,8 +4,8 @@ from airflow import DAG
 from airflow.operators.python import PythonOperator
 from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
 
-from snowflake_utils import snowflake_connection
-from slack_utils import slack_alert, send_slack
+from deel_custom_packages.utils.snowflake_utils import snowflake_connection
+from deel_custom_packages.utils.slack_utils import slack_alert, send_slack
 
 NEW_COL_CONN = "slack_data_team_schema_changes_conn"
 
