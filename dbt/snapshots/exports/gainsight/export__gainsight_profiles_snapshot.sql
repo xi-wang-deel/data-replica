@@ -17,6 +17,8 @@ with users as ( -- keeping legacy code from vitally - need to revisit our intern
         ifnull(m.organization_id, p.last_organization_id) as organization_id,
         {{ dbt_utils.surrogate_key(['p.profile_id','ifnull(m.organization_id, p.last_organization_id)','p.profile_type']) }} as profile_key,
         p.last_sf_contact_id,
+        p.first_name,
+        p.last_name,
         p.created_at,
         p.email,
         p.domain,
@@ -55,7 +57,9 @@ final as (
 
     -- Strings
         u.profile_type,
-        org.name as organization_name,
+        coalesce(replace(lower(org.name), 'null', null), 'Customer did not name organization') as organization_name,
+        u.first_name,
+        u.last_name,
         u.email,
         u.domain,
         u.domain_type,
@@ -63,26 +67,26 @@ final as (
 
     -- Numbers
         datediff(day, cast(irp.min_eor_overdue_start as date), current_date) as count_days_eor_outstanding,
-        irp.count_eor_overdue_invoices as count_eor_outstanding_invoices,
-        irp.usd_amount_eor_overdue_invoices as total_invoice_amount_usd_eor_outstanding_invoices,
+        irp.count_eor_overdue_invoices as count_invoices_eor_outstanding,
+        irp.usd_amount_eor_overdue_invoices as total_amount_usd_invoices_eor_outstanding,
         datediff(day, cast(irp.min_overdue_start as date), current_date) as count_days_outstanding,
-        irp.count_overdue_invoices as count_outstanding_invoices,
-        irp.usd_amount_overdue_invoices as total_invoice_amount_usd_outstanding_invoices,
+        irp.count_overdue_invoices as count_invoices_outstanding,
+        irp.usd_amount_overdue_invoices as total_amount_usd_invoices_outstanding,
         datediff(day, cast(irp.min_pending_start as date), current_date) as count_days_pending,
-        irp.count_pending_invoices,
-        irp.usd_amount_pending_invoices,
+        irp.count_pending_invoices as count_invoices_pending,
+        irp.usd_amount_pending_invoices as total_amount_usd_invoices_pending,
         datediff(day, cast(irp.min_processing_start as date), current_date) as count_days_processing,
-        irp.count_processing_invoices,
-        irp.usd_amount_processing_invoices,
+        irp.count_processing_invoices as count_invoices_processing,
+        irp.usd_amount_processing_invoices as total_amount_usd_invoices_processing,
 
     -- Timestamps
-        irp.min_eor_overdue_start as min_eor_outstanding_start,
-        irp.min_overdue_start as min_outstanding_start,
-        irp.min_pending_start,
-        irp.min_processing_start,
+        irp.min_eor_overdue_start as min_invoice_eor_outstanding_at,
+        irp.min_overdue_start as min_invoice_outstanding_at,
+        irp.min_pending_start as min_invoice_pending_at,
+        irp.min_processing_start as min_invoice_processing_at,
         u.created_at,
-        u.last_paid_invoice,
-        u.last_login
+        u.last_paid_invoice as max_invoice_paid_at,
+        u.last_login as max_login_at
 
     from
         users as u

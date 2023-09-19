@@ -58,7 +58,7 @@ models:
         This model is for defining and generating product signals for passing from Syncari into Salesforce. This model will create a new set of signals each time it runs. Each row represents a signal created for an organization during a scheduled run. 
         
         Signal Logic:
-          1. IC contract active > 2 years: identifying organizations with at least 1 IC contract that is currently active and has been active for >2 years.
+          1. IC contract active > 1 year: identifying organizations with at least 1 IC contract that is currently active and has been active for > 1 year.
           2. IC-EOR same job title: identifying organizations that have 1 active IC contract and 1 active EOR contract sharing the same title.
           3. IC-EOR same job title and country: identifying organizations that have 1 active IC contract and 1 active EOR contract sharing the same title in the same contract country.
           4. Org has expanded last 6 months: identifying organizations that have created at least 1 IC contract in a new country in the last 6 months and the contract is currently active.

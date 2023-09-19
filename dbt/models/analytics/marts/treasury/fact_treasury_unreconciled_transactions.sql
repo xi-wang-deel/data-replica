@@ -1,10 +1,10 @@
 -- fact_treasury_unreconciled_transactions.sql
 
 {{ config(
-    materialized = "table",
+    materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = "treasury",
-    tags = ["hourly"]
+    schema = 'treasury',
+    tags = ['hourly']
 ) }}
 
 with dim_date as (

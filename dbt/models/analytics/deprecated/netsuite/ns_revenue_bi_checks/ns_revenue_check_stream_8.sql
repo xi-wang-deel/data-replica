@@ -1,0 +1,79 @@
+{{ config(
+    materialized = "table",
+    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
+    schema = "netsuite",
+    tags = ["netsuite", "hourly"],
+    enabled = false
+) }}
+
+with
+ns_revenues as (
+    select
+        revenue_stream_id,
+        entity_name,
+        entity_id,
+        journal_entry_id,
+        date_trunc('month',to_date(transaction_date)) as revenue_month,
+        sum(transaction_amount) as transaction_amount
+    from transformation.dbt_netsuite.ns_transactions
+    where account_type_name = 'Income'
+        and revenue_stream_id is not null
+        and deleted_at is null
+        and revenue_stream_id = 8
+        and transaction_date >= '2021-01-01'
+        and transaction_date < current_date() - 1
+    group by 1,2,3,4,5
+),
+
+looker_revenues as (
+    select
+        ft.revenue_stream_id,
+        date_trunc('month',revenue_date) as revenue_month,
+        ft.invoice_id,
+        sum(ft.revenue_usd) as revenue_usd
+    from
+        analytics.dbt_revenue.transactional_revenue as ft
+    where
+        ft.revenue_stream_id = 8
+        and ft.revenue_date >= '2021-01-01'
+        and ft.revenue_date < current_date() - 1
+        and revenue_usd != 0
+    group by 1,2,3
+),
+
+final_query as (
+    select
+        coalesce(ci.revenue_stream_id, ta.revenue_stream_id) as revenue_stream_id,
+        ta.invoice_id,
+        ci.entity_id,
+        ci.journal_entry_id,
+        coalesce(ci.revenue_month,ta.revenue_month) as revenue_month,
+        round(ta.revenue_usd,2) as looker_revenue,
+        round(ci.transaction_amount,2) as ns_revenue
+    from ns_revenues ci
+    full outer join looker_revenues as ta
+        on ta.revenue_stream_id = ci.revenue_stream_id
+        and ta.invoice_id = ci.entity_id
+        and ta.revenue_month = ci.revenue_month
+        and ta.revenue_stream_id = 8
+)
+
+select
+    revenue_stream_id,
+    invoice_id,
+    entity_id,
+    revenue_month,
+    journal_entry_id,
+    case
+        when coalesce(looker_revenue, 0) between coalesce(ns_revenue, 0) - '{{ var("netsuite_looker_threshold") }}'
+                                             and coalesce(ns_revenue, 0) + '{{ var("netsuite_looker_threshold") }}' then '1) Match'
+        when looker_revenue > ns_revenue then '2) Looker revenue > NS revenue'
+        when looker_revenue < ns_revenue then '3) Looker revenue < NS revenue'
+        when looker_revenue is null and ns_revenue is not null then '4) Nothing in Looker, exists in Netsuite'
+        when looker_revenue is not null and ns_revenue is null then '5) Nothing in NS, exists in Looker'
+    end as comparison_outcome,
+    round(sum(looker_revenue),2) as looker_revenue,
+    round(sum(ns_revenue),2) as ns_revenue
+from final_query
+group by 1,2,3,4,5,6
+order by 1,2

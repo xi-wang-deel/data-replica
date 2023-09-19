@@ -1,3 +1,5 @@
+-- rev_eor_revenues.sql
+
 {{ config(
     materialized = 'table',
     schema = 'revenue',
@@ -36,7 +38,7 @@ with conversion as (
 
 eor_invoices as (
   select
-    hr.hourly_report_id as report_id,
+    hr.hourly_report_id::number(38,0) as report_id,
     inv.invoice_id,
     inv.invoice_oid,
     inv.contract_id,
@@ -93,19 +95,19 @@ eor_invoices as (
     sum(iff(hr.type = 'foreign_currency_contract_fee', hr.total, 0)) as foreign_currency_contract_fee
 
   from
-    {{ date_snapshot('invoices_snapshot', 'invoice_id') }} inv
-    join {{ date_snapshot('contract_snapshot', 'contract_id') }} c
+    {{ ref('stg_deel_public__invoice') }} inv
+    join {{ ref('stg_deel_public__contract') }} c
         on inv.contract_id = c.contract_id
         and c.contract_type = 'eor'
     join {{ ref('base_eor_contracts') }} eor_c
         on eor_c.contract_id = c.contract_id
     left join {{ ref('dim_eors') }} eor
         on eor.eor_id = eor_c.eor_id
-    left join {{ date_snapshot('hourly_report_snapshot', 'hourly_report_id') }} hr
+    left join {{ ref('stg_deel_public__hourly_report') }} hr
         on hr.invoice_id = inv.invoice_id
     left join {{ ref("stg_deel_mobility__subscriptions") }} as sub
         on sub.contract_oid = c.contract_oid
-    left join {{ date_snapshot('invoices_snapshot', 'invoice_id') }} pi
+    left join {{ ref('stg_deel_public__invoice') }} pi
         on pi.reactivated_invoice_id = inv.invoice_id
         and pi.invoice_id != 2022772    -- TODO: #806 Remove this filter -> https://letsdeel.slack.com/archives/C67KH2S7J/p1642081082347700
     where
@@ -199,89 +201,94 @@ eor_conversion as (
         left join conversion fxt
             on e.contract_currency = fxt.to_currency
             and fxt.conversion_date = e.invoice_issued_at::date
+),
+
+final as (
+    select
+        report_id,
+        transaction_id,
+        invoice_id,
+        invoice_oid,
+        invoice_amount,
+        invoice_currency,
+        contract_id,
+        contract_oid,
+        invoice_status,
+        invoice_issued_at,
+        profile_id,
+        team_id,
+        organization_id,
+        contract_currency,
+        eor_country,
+        eor_type,
+        employee_legal_name,
+        employee_email,
+        eor_email,
+        eor_name,
+        fx_rate_from_invoice,
+        fx_rate_from_forex,
+        fx_rate,
+        has_management_line_item,
+        has_local_collection_line_item,
+        management_fee,
+        management_fee_usd,
+        eor_management_commission,
+        original_eor_management_commission,
+        has_work_visa,
+        mgmt_fee_from_eor_sow,
+        adjustments,
+        adjustments_usd,
+        mobility_management_fee,
+        mobility_management_fee_usd,
+        -- old fields that Elijah removed from model (DR-7189)
+        --iff(has_work_visa and mgmt_fee_from_eor_sow = 899 and management_fee_usd > 300, 300 * fx_rate, 0) as mobility_management_fee_old,
+        --iff(has_work_visa and mgmt_fee_from_eor_sow = 899 and management_fee_usd > 300, 300, 0) as mobility_management_fee_usd_old,
+        imm_fees + mobility_management_fee as immigration_fees,
+        imm_fees_usd + mobility_management_fee_usd as immigration_fees_usd,
+        imm_fees as immigration_fees_split,
+        imm_fees_usd as immigration_fees_usd_split,
+        expense_fees,
+        expense_fees_usd,
+        documentation_fee,
+        documentation_fee_usd,
+        -- standalone_fees,
+        -- standalone_fees_usd,
+        -- revenue stream id 56
+        local_collection_fee,
+        local_collection_fee_usd,
+
+        -- revenue stream id 38
+        immigration_fees + expense_fees + documentation_fee as mobility_revenue,
+        immigration_fees_usd + expense_fees_usd + documentation_fee_usd as mobility_revenue_usd,
+
+        -- revenue stream id 57
+        off_boarding_fee,
+        off_boarding_fee_usd,
+
+        -- revenue stream id 58
+        anytime_payroll_fee,
+        anytime_payroll_fee_usd,
+
+        -- revenue stream id 59
+        setup_fee,
+        setup_fee_usd,
+
+        -- revenue stream id 60
+        wet_ink_fee,
+        wet_ink_fee_usd,
+
+         -- revenue stream id 62
+        foreign_currency_contract_fee,
+        foreign_currency_contract_fee_usd,
+
+        -- revenue stream id 9
+        management_fee * eor_management_commission + adjustments -
+            iff(has_work_visa and mgmt_fee_from_eor_sow = 899 and management_fee_usd > 300, 300 * fx_rate, 0) as amount,
+        management_fee_usd * eor_management_commission + adjustments_usd -
+            iff(has_work_visa and mgmt_fee_from_eor_sow = 899 and management_fee_usd > 300, 300, 0) as amount_usd
+    from eor_conversion
+    order by 2
 )
 
-select
-    report_id,
-    transaction_id,
-    invoice_id,
-    invoice_oid,
-    invoice_amount,
-    invoice_currency,
-    contract_id,
-    contract_oid,
-    invoice_status,
-    invoice_issued_at,
-    profile_id,
-    team_id,
-    organization_id,
-    contract_currency,
-    eor_country,
-    eor_type,
-    employee_legal_name,
-    employee_email,
-    eor_email,
-    eor_name,
-    fx_rate_from_invoice,
-    fx_rate_from_forex,
-    fx_rate,
-    has_management_line_item,
-    has_local_collection_line_item,
-    management_fee,
-    management_fee_usd,
-    eor_management_commission,
-    original_eor_management_commission,
-    has_work_visa,
-    mgmt_fee_from_eor_sow,
-    adjustments,
-    adjustments_usd,
-    mobility_management_fee,
-    mobility_management_fee_usd,
-    -- old fields that Elijah removed from model (DR-7189)
-    --iff(has_work_visa and mgmt_fee_from_eor_sow = 899 and management_fee_usd > 300, 300 * fx_rate, 0) as mobility_management_fee_old,
-    --iff(has_work_visa and mgmt_fee_from_eor_sow = 899 and management_fee_usd > 300, 300, 0) as mobility_management_fee_usd_old,
-    imm_fees + mobility_management_fee as immigration_fees,
-    imm_fees_usd + mobility_management_fee_usd as immigration_fees_usd,
-    imm_fees as immigration_fees_split,
-    imm_fees_usd as immigration_fees_usd_split,
-    expense_fees,
-    expense_fees_usd,
-    documentation_fee,
-    documentation_fee_usd,
-    -- standalone_fees,
-    -- standalone_fees_usd,
-    -- revenue stream id 56
-    local_collection_fee,
-    local_collection_fee_usd,
-
-    -- revenue stream id 38
-    immigration_fees + expense_fees + documentation_fee as mobility_revenue,
-    immigration_fees_usd + expense_fees_usd + documentation_fee_usd as mobility_revenue_usd,
-
-    -- revenue stream id 57
-    off_boarding_fee,
-    off_boarding_fee_usd,
-
-    -- revenue stream id 58
-    anytime_payroll_fee,
-    anytime_payroll_fee_usd,
-
-    -- revenue stream id 59
-    setup_fee,
-    setup_fee_usd,
-
-    -- revenue stream id 60
-    wet_ink_fee,
-    wet_ink_fee_usd,
-
-     -- revenue stream id 62
-    foreign_currency_contract_fee,
-    foreign_currency_contract_fee_usd,
-
-    -- revenue stream id 9
-    management_fee * eor_management_commission + adjustments -
-        iff(has_work_visa and mgmt_fee_from_eor_sow = 899 and management_fee_usd > 300, 300 * fx_rate, 0) as amount,
-    management_fee_usd * eor_management_commission + adjustments_usd -
-        iff(has_work_visa and mgmt_fee_from_eor_sow = 899 and management_fee_usd > 300, 300, 0) as amount_usd
-from eor_conversion
-order by 2
+select *
+from final

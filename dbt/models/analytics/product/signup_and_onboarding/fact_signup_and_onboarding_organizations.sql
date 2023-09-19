@@ -6,12 +6,12 @@
 ) }}
 
 with invoice_data_orgs as (
-select
-    organization_id,
-    min(paid_at) as first_paid_invoice_at
-from {{ ref('fact_invoices') }}
-where is_paid = true
-group by 1
+    select
+        organization_id,
+        min(paid_at) as first_paid_invoice_at
+    from {{ ref('base_invoices') }}
+    where is_paid = true
+    group by 1
 ),
 
 signup_and_onboarding_completed_at as (

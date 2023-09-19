@@ -38,10 +38,10 @@ import logging
 from sqlalchemy import func, and_
 from sqlalchemy.exc import ProgrammingError
 from sqlalchemy.orm import load_only
-from aws_utils import S3Interface, prep_copy_file
-from airflow_utils import write_dict_csv
-from slack_utils import slack_alert
-from snowflake_utils import snowflake_connection
+from deel_custom_packages.utils.aws_utils import S3Interface, prep_copy_file
+from deel_custom_packages.utils.airflow_utils import write_dict_csv
+from deel_custom_packages.utils.slack_utils import slack_alert
+from deel_custom_packages.utils.snowflake_utils import snowflake_connection
 
 try:
     # airflow.utils.timezone is available from v1.10 onwards

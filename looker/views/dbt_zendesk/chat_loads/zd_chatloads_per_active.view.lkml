@@ -2,6 +2,16 @@ view: zd_chatloads_per_active {
   sql_table_name: "DBT_ZENDESK_SUPPORT"."ZD_CHATLOADS_PER_ACTIVE"
     ;;
 
+  parameter: timeframe_picker {
+    label: "Date Aggregation"
+    type: string
+    allowed_value: { value: "Date" }
+    allowed_value: { value: "Week" }
+    allowed_value: { value: "Month" }
+    allowed_value: { value: "Quarter" }
+    default_value: "Date"
+  }
+
   dimension: ticket_id {
     type: number
     primary_key: yes
@@ -41,6 +51,30 @@ view: zd_chatloads_per_active {
     convert_tz: no
     datatype: date
     sql: ${TABLE}."MONTH" ;;
+  }
+
+    dimension_group: created {
+    type: time
+    timeframes: [
+      raw,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."CREATED_AT" ;;
+  }
+
+  dimension: dynamic_timeframe_created {
+    type: string
+    sql:
+      case
+        when {% parameter timeframe_picker %} = 'Date' then ${created_date}
+        when {% parameter timeframe_picker %} = 'Week' then ${created_week}
+        when {% parameter timeframe_picker %} = 'Month' then ${created_month}
+        when {% parameter timeframe_picker %} = 'Quarter' then ${created_quarter}
+      end ;;
   }
 
   dimension: ticket_link {

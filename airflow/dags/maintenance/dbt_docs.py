@@ -5,9 +5,9 @@ from airflow import DAG
 from airflow.models import Variable
 from airflow.operators.python import PythonOperator
 
-from slack_utils import slack_alert
-from aws_utils import S3Interface
-from dbt_utils import DBT_HOME
+from deel_custom_packages.utils.slack_utils import slack_alert
+from deel_custom_packages.utils.aws_utils import S3Interface
+from deel_custom_packages.utils.dbt_utils import DBT_HOME
 
 
 def main() -> str:

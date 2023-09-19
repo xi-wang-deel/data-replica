@@ -3,7 +3,7 @@ import logging
 from airflow import DAG
 from airflow.operators.python import PythonOperator
 from datetime import datetime
-from aws_utils import S3Interface
+from deel_custom_packages.utils.aws_utils import S3Interface
 
 
 def log_home():

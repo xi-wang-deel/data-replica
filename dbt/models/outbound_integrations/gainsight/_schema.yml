@@ -12,10 +12,147 @@ models:
 
     columns:
       - name: profile_key
-        description: ''
+        description: |
+          {{ doc("export_gainsight_profiles__profile_key") }}
         tests:
           - unique
           - not_null
+
+      - name: profile_id
+        description: |
+          {{ doc("export_gainsight_profiles__profile_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("export_gainsight_profiles__organization_id") }}
+
+      - name: last_sf_contact_id
+        description: |
+          {{ doc("export_gainsight_profiles__last_sf_contact_id") }}
+
+      - name: profile_type
+        description: |
+          {{ doc("export_gainsight_profiles__profile_type") }}
+
+      - name: organization_name
+        description: |
+          {{ doc("export_gainsight_profiles__organization_name") }}
+        tests:
+          - not_null:
+              where: "deleted_at is null"
+
+      - name: first_name
+        description: |
+          {{ doc("export_gainsight_profiles__first_name") }}
+
+      - name: last_name
+        description: |
+          {{ doc("export_gainsight_profiles__last_name") }}
+
+      - name: email
+        description: |
+          {{ doc("export_gainsight_profiles__email") }}
+        tests:
+          - not_null:
+              where: "deleted_at is null"
+
+      - name: domain
+        description: |
+          {{ doc("export_gainsight_profiles__domain") }}
+
+      - name: domain_type
+        description: |
+          {{ doc("export_gainsight_profiles__domain_type") }}
+
+      - name: country_code
+        description: |
+          {{ doc("export_gainsight_profiles__country_code") }}
+
+      - name: count_days_eor_outstanding
+        description: |
+          {{ doc("export_gainsight_profiles__count_days_eor_outstanding") }}
+
+      - name: count_invoices_eor_outstanding
+        description: |
+          {{ doc("export_gainsight_profiles__count_invoices_eor_outstanding") }}
+
+      - name: total_amount_usd_invoices_eor_outstanding
+        description: |
+          {{ doc("export_gainsight_profiles__total_amount_usd_invoices_eor_outstanding") }}
+
+      - name: count_days_outstanding
+        description: |
+          {{ doc("export_gainsight_profiles__count_days_outstanding") }}
+
+      - name: count_invoices_outstanding
+        description: |
+          {{ doc("export_gainsight_profiles__count_invoices_outstanding") }}
+
+      - name: total_amount_usd_invoices_outstanding
+        description: |
+          {{ doc("export_gainsight_profiles__total_amount_usd_invoices_outstanding") }}
+
+      - name: count_days_pending
+        description: |
+          {{ doc("export_gainsight_profiles__count_days_pending") }}
+
+      - name: count_invoices_pending
+        description: |
+          {{ doc("export_gainsight_profiles__count_invoices_pending") }}
+
+      - name: total_amount_usd_invoices_pending
+        description: |
+          {{ doc("export_gainsight_profiles__total_amount_usd_invoices_pending") }}
+
+      - name: count_days_processing
+        description: |
+          {{ doc("export_gainsight_profiles__count_days_processing") }}
+
+      - name: count_invoices_processing
+        description: |
+          {{ doc("export_gainsight_profiles__count_invoices_processing") }}
+
+      - name: total_amount_usd_invoices_processing
+        description: |
+          {{ doc("export_gainsight_profiles__total_amount_usd_invoices_processing") }}
+
+      - name: min_invoice_eor_outstanding_at
+        description: |
+          {{ doc("export_gainsight_profiles__min_invoice_eor_outstanding_at") }}
+
+      - name: min_invoice_outstanding_at
+        description: |
+          {{ doc("export_gainsight_profiles__min_invoice_outstanding_at") }}
+
+      - name: min_invoice_pending_at
+        description: |
+          {{ doc("export_gainsight_profiles__min_invoice_pending_at") }}
+
+      - name: min_invoice_processing_at
+        description: |
+          {{ doc("export_gainsight_profiles__min_invoice_processing_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("export_gainsight_profiles__created_at") }}
+
+      - name: max_invoice_paid_at
+        description: |
+          {{ doc("export_gainsight_profiles__max_invoice_paid_at") }}
+
+      - name: max_login_at
+        description: |
+          {{ doc("export_gainsight_profiles__max_login_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("export_gainsight_profiles__updated_at") }}
+
+      - name: deleted_at
+        description: |
+          {{ doc("export_gainsight_profiles__deleted_at") }}
+         
+          
 
   - name: gainsight_organizations
     description: |
@@ -27,10 +164,312 @@ models:
 
     columns:
       - name: organization_id
-        description: ''
+        description: |
+          {{ doc("export_gainsight_organizations__organization_id") }}
         tests:
           - unique
           - not_null
+
+      - name: sf_account_id
+        description: |
+          {{ doc("export_gainsight_organizations__sf_account_id") }}
+
+      - name: admin_link
+        description: |
+          {{ doc("export_gainsight_organizations__admin_link") }}
+
+      - name: organization_name
+        description: |
+          {{ doc("export_gainsight_organizations__organization_name") }}
+        tests:
+          - not_null:
+              where: "deleted_at is null"
+
+      - name: domain
+        description: |
+          {{ doc("export_gainsight_organizations__domain") }}
+
+      - name: financial_poc_full_name
+        description: |
+          {{ doc("export_gainsight_organizations__financial_poc_full_name") }}
+
+      - name: financial_poc_email
+        description: |
+          {{ doc("export_gainsight_organizations__financial_poc_email") }}
+
+      - name: churn_status
+        description: |
+          {{ doc("export_gainsight_organizations__churn_status") }}
+
+      - name: org_age_in_months
+        description: |
+          {{ doc("export_gainsight_organizations__org_age_in_months") }}
+
+      - name: churn_predicted_probability
+        description: |
+          {{ doc("export_gainsight_organizations__churn_predicted_probability") }}
+
+      - name: average_ticket_sentiment
+        description: |
+          {{ doc("export_gainsight_organizations__average_ticket_sentiment") }}
+
+      - name: count_netx_days_until_payment_due
+        description: |
+          {{ doc("export_gainsight_organizations__count_netx_days_until_payment_due") }}
+
+      - name: count_contracts_active_total
+        description: |
+          {{ doc("export_gainsight_organizations__count_contracts_active_total") }}
+
+      - name: count_contracts_active_eor
+        description: |
+          {{ doc("export_gainsight_organizations__count_contracts_active_eor") }}
+
+      - name: count_contracts_active_milestone
+        description: |
+          {{ doc("export_gainsight_organizations__count_contracts_active_milestone") }}
+
+      - name: count_contracts_active_fixed
+        description: |
+          {{ doc("export_gainsight_organizations__count_contracts_active_fixed") }}
+
+      - name: count_contracts_active_payg
+        description: |
+          {{ doc("export_gainsight_organizations__count_contracts_active_payg") }}
+
+      - name: count_contracts_active_shield
+        description: |
+          {{ doc("export_gainsight_organizations__count_contracts_active_shield") }}
+
+      - name: count_contracts_active_created_last6m
+        description: |
+          {{ doc("export_gainsight_organizations__count_contracts_active_created_last6m") }}
+
+      - name: count_contracts_payg_no_work
+        description: |
+          {{ doc("export_gainsight_organizations__count_contracts_payg_no_work") }}
+
+      - name: count_terminations_eor_requested_last30d
+        description: |
+          {{ doc("export_gainsight_organizations__count_terminations_eor_requested_last30d") }}
+
+      - name: count_terminations_ic_requested_last30d
+        description: |
+          {{ doc("export_gainsight_organizations__count_terminations_ic_requested_last30d") }}
+
+      - name: count_terminations_shield_requested_last30d
+        description: |
+          {{ doc("export_gainsight_organizations__count_terminations_shield_requested_last30d") }}
+
+      - name: count_terminations_total_requested_last30d
+        description: |
+          {{ doc("export_gainsight_organizations__count_terminations_total_requested_last30d") }}
+
+      - name: last_month_revenue
+        description: |
+          {{ doc("export_gainsight_organizations__last_month_revenue") }}
+
+      - name: last_month_revenue_saas
+        description: |
+          {{ doc("export_gainsight_organizations__last_month_revenue_saas") }}
+
+      - name: last_month_revenue_non_saas
+        description: |
+          {{ doc("export_gainsight_organizations__last_month_revenue_non_saas") }}
+
+      - name: latest_revenue_saas_3m_diff
+        description: |
+          {{ doc("export_gainsight_organizations__latest_revenue_saas_3m_diff") }}
+
+      - name: latest_revenue_saas_3m_change
+        description: |
+          {{ doc("export_gainsight_organizations__latest_revenue_saas_3m_change") }}
+
+      - name: latest_revenue_saas_6m_diff
+        description: |
+          {{ doc("export_gainsight_organizations__latest_revenue_saas_6m_diff") }}
+
+      - name: latest_revenue_saas_6m_change
+        description: |
+          {{ doc("export_gainsight_organizations__latest_revenue_saas_6m_change") }}
+
+      - name: total_revenue
+        description: |
+          {{ doc("export_gainsight_organizations__total_revenue") }}
+
+      - name: total_revenue_eor
+        description: |
+          {{ doc("export_gainsight_organizations__total_revenue_eor") }}
+
+      - name: total_revenue_contractor
+        description: |
+          {{ doc("export_gainsight_organizations__total_revenue_contractor") }}
+
+      - name: total_revenue_saas
+        description: |
+          {{ doc("export_gainsight_organizations__total_revenue_saas") }}
+
+      - name: total_revenue_shield
+        description: |
+          {{ doc("export_gainsight_organizations__total_revenue_shield") }}
+
+      - name: total_revenue_other
+        description: |
+          {{ doc("export_gainsight_organizations__total_revenue_other") }}
+
+      - name: mrr
+        description: |
+          {{ doc("export_gainsight_organizations__mrr") }}
+
+      - name: mrr_eor
+        description: |
+          {{ doc("export_gainsight_organizations__mrr_eor") }}
+
+      - name: mrr_contractor
+        description: |
+          {{ doc("export_gainsight_organizations__mrr_contractor") }}
+
+      - name: mrr_shield
+        description: |
+          {{ doc("export_gainsight_organizations__mrr_shield") }}
+
+      - name: mrr_other
+        description: |
+          {{ doc("export_gainsight_organizations__mrr_other") }}
+
+      - name: total_arr
+        description: |
+          {{ doc("export_gainsight_organizations__total_arr") }}
+
+      - name: total_arr_saas
+        description: |
+          {{ doc("export_gainsight_organizations__total_arr_saas") }}
+
+      - name: total_arr_non_saas
+        description: |
+          {{ doc("export_gainsight_organizations__total_arr_non_saas") }}
+
+      - name: latest_revenue_saas_change
+        description: |
+          {{ doc("export_gainsight_organizations__latest_revenue_saas_change") }}
+
+      - name: latest_revenue_change
+        description: |
+          {{ doc("export_gainsight_organizations__latest_revenue_change") }}
+
+      - name: count_days_eor_outstanding
+        description: |
+          {{ doc("export_gainsight_organizations__count_days_eor_outstanding") }}
+
+      - name: count_invoices_eor_outstanding
+        description: |
+          {{ doc("export_gainsight_organizations__count_invoices_eor_outstanding") }}
+
+      - name: total_amount_usd_invoices_eor_outstanding
+        description: |
+          {{ doc("export_gainsight_organizations__total_amount_usd_invoices_eor_outstanding") }}
+
+      - name: count_days_outstanding
+        description: |
+          {{ doc("export_gainsight_organizations__count_days_outstanding") }}
+
+      - name: count_invoices_outstanding
+        description: |
+          {{ doc("export_gainsight_organizations__count_invoices_outstanding") }}
+
+      - name: total_amount_usd_invoices_outstanding
+        description: |
+          {{ doc("export_gainsight_organizations__total_amount_usd_invoices_outstanding") }}
+
+      - name: count_days_pending
+        description: |
+          {{ doc("export_gainsight_organizations__count_days_pending") }}
+
+      - name: count_invoices_pending
+        description: |
+          {{ doc("export_gainsight_organizations__count_invoices_pending") }}
+
+      - name: total_amount_usd_invoices_pending
+        description: |
+          {{ doc("export_gainsight_organizations__total_amount_usd_invoices_pending") }}
+
+      - name: count_days_processing
+        description: |
+          {{ doc("export_gainsight_organizations__count_days_processing") }}
+
+      - name: count_invoices_processing
+        description: |
+          {{ doc("export_gainsight_organizations__count_invoices_processing") }}
+
+      - name: total_amount_usd_invoices_processing
+        description: |
+          {{ doc("export_gainsight_organizations__total_amount_usd_invoices_processing") }}
+
+      - name: has_early_invoice_processing
+        description: |
+          {{ doc("export_gainsight_organizations__has_early_invoice_processing") }}
+
+      - name: min_payment_date
+        description: |
+          {{ doc("export_gainsight_organizations__min_payment_date") }}
+
+      - name: max_payment_date
+        description: |
+          {{ doc("export_gainsight_organizations__max_payment_date") }}
+
+      - name: max_saas_revenue_date
+        description: |
+          {{ doc("export_gainsight_organizations__max_saas_revenue_date") }}
+
+      - name: created_date
+        description: |
+          {{ doc("export_gainsight_organizations__created_date") }}
+
+      - name: max_discount_ic_end_at
+        description: |
+          {{ doc("export_gainsight_organizations__max_discount_ic_end_at") }}
+
+      - name: min_integration_date
+        description: |
+          {{ doc("export_gainsight_organizations__min_integration_date") }}
+
+      - name: max_churn_month
+        description: |
+          {{ doc("export_gainsight_organizations__max_churn_month") }}
+
+      - name: min_invoice_eor_outstanding_at
+        description: |
+          {{ doc("export_gainsight_organizations__min_invoice_eor_outstanding_at") }}
+
+      - name: min_invoice_outstanding_at
+        description: |
+          {{ doc("export_gainsight_organizations__min_invoice_outstanding_at") }}
+
+      - name: min_invoice_pending_at
+        description: |
+          {{ doc("export_gainsight_organizations__min_invoice_pending_at") }}
+
+      - name: min_invoice_processing_at
+        description: |
+          {{ doc("export_gainsight_organizations__min_invoice_processing_at") }}
+
+      - name: onboarding_check_list_completed_at
+        description: |
+          {{ doc("export_gainsight_organizations__onboarding_check_list_completed_at") }}
+
+      - name: churn_predicted_at
+        description: |
+          {{ doc("export_gainsight_organizations__churn_predicted_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("export_gainsight_organizations__updated_at") }}
+
+      - name: deleted_at
+        description: |
+          {{ doc("export_gainsight_organizations__deleted_at") }}
+          
+           
 
   - name: gainsight_events
     description: |
@@ -42,7 +481,28 @@ models:
 
     columns:
       - name: unique_key
-        description: ''
+        description: |
+          {{ doc("gainsight_events__unique_key") }}
         tests:
           - unique
           - not_null
+
+      - name: event
+        description: |
+          {{ doc("gainsight_events__event") }}
+
+      - name: timestamp
+        description: |
+          {{ doc("gainsight_events__timestamp") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("gainsight_events__organization_id") }}
+
+      - name: profile_id
+        description: |
+          {{ doc("gainsight_events__profile_id") }}
+
+      - name: meta_data
+        description: |
+          {{ doc("gainsight_events__meta_data") }}

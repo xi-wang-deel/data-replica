@@ -4,7 +4,8 @@
     materialized = 'table',
     database = env_var('SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB'),
     schema = 'gainsight',
-    tags = ['gainsight']
+    tags = ['gainsight'],
+    persist_docs = {'relation': true, 'columns': true}
 ) }}
 
 with eor_terminations as (
@@ -336,5 +337,6 @@ select
     timestamp,
     organization_id,
     profile_id,
+    tech_id,
     meta_data
 from final

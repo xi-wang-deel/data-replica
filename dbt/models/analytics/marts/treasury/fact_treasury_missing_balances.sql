@@ -1,10 +1,10 @@
 -- fact_treasury_missing_balances.sql
 
 {{ config(
-    materialized = "table",
+    materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = "treasury",
-    tags = ["hourly"]
+    schema = 'treasury',
+    tags = ['hourly']
 ) }}
 
 with date_spine as (
@@ -65,6 +65,7 @@ final as (
         -- IDs
         ds.financial_account_id,
         tb.balance_id,
+
         -- Strings
         case
             when tb.balance_id is null then 'missing_balance'
@@ -73,16 +74,21 @@ final as (
         tb.balance_creation_status_agg,
         tb.currency,
         tb.creator_type,
+
         -- Numerics
         tb.usd_balance,
+
         -- Booleans
         coalesce(tb.balance_id is null, false) as has_missing_balance,
         iff(dateadd(day, 7, ds.date_spine) >= treasury_first_creator_type.first_system_creator_type_at, true, false) as has_system_creator_type,
+
         -- Dates
         ds.date_spine as delayed_date,
         treasury_first_creator_type.first_system_creator_type_at,
         dateadd(day, 7, ds.date_spine) as ref_date
+
         -- Timestamps
+
         -- Semi-structured data
 
     from
