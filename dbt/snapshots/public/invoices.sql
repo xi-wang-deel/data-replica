@@ -1,7 +1,7 @@
 {% snapshot invoices_snapshot %}
 
 {{ config(
-    tags = ['hourly', 'deel_snapshot', 'snapshot'],
+    tags = ['bi_daily'],
     target_schema = 'deel_public',
     unique_key = 'invoice_id',
     strategy = 'check',
