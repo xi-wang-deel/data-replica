@@ -104,14 +104,14 @@ org_first_ic_contract_per_country as (
 ic_contracts_active_more_2yr as (
     select
         organization_id,
-        'IC contract active > 2 years' as signal_name,
+        'IC contract active > 1 year' as signal_name,
         {{ dbt_utils.surrogate_key(['signal_name']) }} as signal_id,
         count(distinct contract_id) as unit_ct,
         listagg(distinct concat(contract_oid, ': ', employee_or_contractor_name), ', ') as unit_details
     from active_contracts
     where contract_type in ('ongoing_time_based', 'payg_milestones', 'payg_tasks', 'pay_as_you_go_time_based')
         and not is_shielded
-        and datediff('day', greatest(contractor_signed_at, client_signed_at), current_date()) > 730
+        and datediff('day', greatest(contractor_signed_at, client_signed_at), current_date()) > 365
     group by 1,2,3
 ),
 

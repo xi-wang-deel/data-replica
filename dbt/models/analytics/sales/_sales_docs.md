@@ -43,11 +43,11 @@ Name of the product signal.
 {% enddocs %}
 
 {% docs sales_product_signals__unit_ct %}
-Count of the units that meet the signal. This can be anything depending on the nature of the signal. E.g. if the signal is "IC contract active > 2 years", this will return the # of IC contracts that have been active for > 2 years for a given organization. If the signal is "Org has expanded last 6 months", this will return the # of countries that the organization has expanded to with an IC contract in the last 6 months.
+Count of the units that meet the signal. This can be anything depending on the nature of the signal. E.g. if the signal is "IC contract active > 1 year", this will return the # of IC contracts that have been active for > 1 year for a given organization. If the signal is "Org has expanded last 6 months", this will return the # of countries that the organization has expanded to with an IC contract in the last 6 months.
 {% enddocs %}
 
 {% docs sales_product_signals__unit_details %}
-List of the units that meet the signal. This can be anything depending on the nature of the signal. E.g. if the signal is "IC contract active > 2 years", this will return the list of IC contracts that have been active for > 2 years for a given organization. If the signal is "Org has expanded last 6 months", this will return the list of countries that the organization has expanded to with an IC contract in the last 6 months.
+List of the units that meet the signal. This can be anything depending on the nature of the signal. E.g. if the signal is "IC contract active > 1 year", this will return the list of IC contracts that have been active for > 1 year for a given organization. If the signal is "Org has expanded last 6 months", this will return the list of countries that the organization has expanded to with an IC contract in the last 6 months.
 {% enddocs %}
 
 {% docs sales_product_signals__recommended_product %}
