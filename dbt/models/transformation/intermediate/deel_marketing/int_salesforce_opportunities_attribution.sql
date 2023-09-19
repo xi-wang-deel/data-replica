@@ -27,6 +27,7 @@ opportunities as (
         opportunity_id,
         opportunity_name,
         opportunity_type,
+        opportunity_created_at,
         sales_qualified_date,
         opportunity_close_date,
         iff(sales_qualified_date is not null, 1, 0) as sales_qualified,
@@ -49,6 +50,7 @@ touchpoints_opportunities as (
         opportunities.opportunity_id,
         opportunities.opportunity_name,
         opportunities.opportunity_type,
+        opportunities.opportunity_created_at,
         opportunities.sales_qualified,
         opportunities.closed_won
     from
@@ -128,6 +130,7 @@ final as (
         closed_won,
 
         -- Milestones
+        opportunity_created_at,
         sales_qualified_date,
         opportunity_close_date
 

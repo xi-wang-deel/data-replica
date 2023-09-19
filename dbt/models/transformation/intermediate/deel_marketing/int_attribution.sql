@@ -76,6 +76,7 @@ select
     prospects.marketing_qualified_at,
     prospects.sales_working_at,
     prospects.first_demo_date,
+    opportunities.opportunity_created_at,
     opportunities.sales_qualified_date,
     opportunities.opportunity_close_date
 
