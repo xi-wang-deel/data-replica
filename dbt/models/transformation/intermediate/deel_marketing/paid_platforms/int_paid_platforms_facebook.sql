@@ -17,7 +17,7 @@ platform_actions as (
         campaign_id,
         sum(case when platform_action = 'post_engagement' then platform_action_value end) as num_platform_engagements,
         sum(case when platform_action = 'lead' then platform_action_value end) as num_platform_form_submissions,
-        sum(case when platform_action = 'video_views' then platform_action_value end) as num_platform_video_views
+        sum(case when platform_action = 'video_view' then platform_action_value end) as num_platform_video_views
     from {{ ref('stg_paid_platforms__facebook_adset_country_insights_actions') }}
     group by 1,2
 ),
