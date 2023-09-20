@@ -6,6 +6,7 @@ sources:
     tables:
       - name: country_payroll_policies
       - name: employments
+      - name: employees
       - name: employment_payroll_events
       - name: employment_terms
       - name: payout_packages

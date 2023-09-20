@@ -510,6 +510,26 @@ models:
         description: |
           {{ doc("deel_payments_payment__updated_at") }}
 
+      - name: method_id
+        description: |
+          {{ doc("deel_payments_payment__method_id") }}
+
+      - name: method_uuid
+        description: |
+          {{ doc("deel_payments_payment__method_uuid") }}
+
+      - name: paysend_global_id
+        description: |
+          {{ doc("deel_payments_payment__paysend_global_id") }}
+
+      - name: jpm_ach_trace_id
+        description: |
+          {{ doc("deel_payments_payment__jpm_ach_trace_id") }}
+
+      - name: uetr
+        description: |
+          {{ doc("deel_payments_payment__uetr") }}
+
   - name: payout_packages
     description: |
       Data Owner: Daniel Horvath
@@ -687,6 +707,75 @@ models:
       - name: updated_at
         description: |
           {{ doc("deel_public__updated_at") }}
+
+  - name: payments_method
+    description: |
+      
+      Data Owner: Bohdan Karasov, Connectivity & Fintech
+
+      DEV Owner: Pay-out
+
+      This model is for storing actual PSPs to perform the actual money movement out of deel - given country, currency and the chosen method
+
+    columns:
+      - name: payment_method_id
+        description: |
+          {{ doc("deel_payments_method__id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: status
+        description: |
+          {{ doc("deel_payments_method__status") }}
+
+      - name: provider
+        description: |
+          {{ doc("deel_payments_method__provider") }}
+
+      - name: client_ref
+        description: |
+          {{ doc("deel_payments_method__client_ref") }}
+
+      - name: provider_ref
+        description: |
+          {{ doc("deel_payments_method__provider_ref") }}
+
+      - name: is_default
+        description: |
+          {{ doc("deel_payments_method__default") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_payments_method__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_payments_method__updated_at") }}
+
+      - name: archived_at
+        description: |
+          {{ doc("deel_payments_method__archived_at") }}
+
+      - name: method_name
+        description: |
+          {{ doc("deel_payments_method__method_name") }}
+
+      - name: client_type
+        description: |
+          {{ doc("deel_payments_method__client_type") }}
+
+      - name: funds_distribution
+        description: |
+          {{ doc("deel_payments_method__funds_distribution") }}
+
+      - name: profile_id
+        description: |
+          {{ doc("int_payments_method__profile_id") }}
+
+      - name: payments_method__is_auto_withdraw_enabled
+        description: |
+          {{ doc("payments_method__is_auto_withdraw_enabled") }}
 
 exposures:
 

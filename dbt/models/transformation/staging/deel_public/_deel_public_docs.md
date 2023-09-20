@@ -220,6 +220,10 @@ Timestamp for when record was updated
 From raw.deel_public.profile
 {% enddocs %}
 
+{% docs deel_public_profile__employee_external_id %}
+reference to EMS employee id
+{% enddocs %}
+
 {% docs deel_public_profile__user_id %}
 
 {% enddocs %}

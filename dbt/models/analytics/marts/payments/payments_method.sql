@@ -1,0 +1,56 @@
+-- payments_method.sql
+
+{{
+  config(
+    materialized = 'table',
+    unique_key = 'payment_method_id',
+    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
+    schema = 'payments',
+    tags = ['hourly']
+  )
+}}
+
+with auto_withdraw as (
+    select distinct
+        profile_id,
+        is_auto_withdraw_enabled
+    from {{ ref('stg_deel_public__profile') }}
+),
+
+final as (
+    select
+        -- IDs
+        pm.payment_method_id,
+
+        -- Strings
+        pm.status,
+        pm.provider,
+        pm.client_ref,
+        pm.profile_id,
+        pm.provider_ref,
+        pm.method_name,
+        pm.client_type,
+
+        -- Numerics
+        pm.funds_distribution,
+
+        -- Booleans
+        pm.is_default,
+        coalesce(pm.is_default and aw.is_auto_withdraw_enabled, false) as is_auto_withdraw_enabled,
+
+        -- Dates
+
+        -- Timestamps
+        pm.created_at,
+        pm.updated_at,
+        pm.archived_at,
+        pm.deleted_at
+
+        -- Semi-structured data
+    from {{ ref('int_payments_method') }} pm
+    left join auto_withdraw aw
+        on pm.profile_id = aw.profile_id
+)
+
+select *
+from final

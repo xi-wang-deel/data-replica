@@ -1,0 +1,155 @@
+-- int_payments_method.sql
+
+{{
+  config(
+    materialized = 'table',
+    unique_key = 'payment_method_id',
+    schema = 'payments',
+    tags = ['hourly']
+  )
+}}
+
+with final as (
+    select distinct
+        -- IDs
+        pm.payment_method_id,
+
+        -- Strings
+        pm.status,
+        pm.provider,
+        pm.client_ref,
+        pm.client_ref as profile_id,
+        pm.provider_ref,
+        pm.method_name,
+        pm.client_type,
+
+        -- Numerics
+        pm.funds_distribution,
+
+        -- Booleans
+        pm.is_default,
+
+        -- Dates
+
+        -- Timestamps
+        pm.created_at,
+        pm.updated_at,
+        pm.archived_at,
+        pm.deleted_at
+
+        -- Semi-structured data
+    from {{ ref('stg_deel_payments__method') }} pm
+    where pm.client_ref in ('CONTRACTOR_V1', 'CLIENT_V1', 'EOR_V1', 'PEO_V1')
+
+    union all
+
+    select distinct
+        -- IDs
+        pm.payment_method_id,
+
+        -- Strings
+        pm.status,
+        pm.provider,
+        pm.client_ref,
+        p.profile_id,
+        pm.provider_ref,
+        pm.method_name,
+        pm.client_type,
+
+        -- Numerics
+        pm.funds_distribution,
+
+        -- Booleans
+        pm.is_default,
+
+        -- Dates
+
+        -- Timestamps
+        pm.created_at,
+        pm.updated_at,
+        pm.archived_at,
+        pm.deleted_at
+
+        -- Semi-structured data
+    from {{ ref('stg_deel_payments__method') }} pm
+    left join {{ ref('stg_deel_employment__employees') }} e
+        on pm.client_ref = e.employee_id
+    left join {{ ref('stg_deel_public__profile') }} p
+        on e.profile_id = p.profile_id
+    where pm.client_type in ('GP_V1')
+
+    union all
+
+    select distinct
+        -- IDs
+        pm.payment_method_id,
+
+        -- Strings
+        pm.status,
+        pm.provider,
+        pm.client_ref,
+        c.contractor_profile_id as profile_id,
+        pm.provider_ref,
+        pm.method_name,
+        pm.client_type,
+
+        -- Numerics
+        pm.funds_distribution,
+
+        -- Booleans
+        pm.is_default,
+
+        -- Dates
+
+        -- Timestamps
+        pm.created_at,
+        pm.updated_at,
+        pm.archived_at,
+        pm.deleted_at
+
+        -- Semi-structured data
+    from {{ ref('stg_deel_payments__method') }} pm
+    left join {{ ref('stg_deel_public__contract') }} c
+        on pm.client_ref = c.contract_oid
+    where pm.client_type in ('GP_V2')
+
+    union all
+
+    select distinct
+        -- IDs
+        pm.payment_method_id,
+
+        -- Strings
+        pm.status,
+        pm.provider,
+        pm.client_ref,
+        p.profile_id,
+        pm.provider_ref,
+        pm.method_name,
+        pm.client_type,
+
+        -- Numerics
+        pm.funds_distribution,
+
+        -- Booleans
+        pm.is_default,
+
+        -- Dates
+
+        -- Timestamps
+        pm.created_at,
+        pm.updated_at,
+        pm.archived_at,
+        pm.deleted_at
+
+        -- Semi-structured data
+    from {{ ref('stg_deel_payments__method') }} pm
+    left join {{ ref('stg_deel_public__hris_profiles') }} hp
+        on pm.client_ref = hp.hris_profile_id
+    left join {{ ref('stg_deel_public__profile') }} p
+        on pm.client_ref = p.profile_id
+    where pm.client_type in ('HRIS_V1')
+)
+
+select *
+from final

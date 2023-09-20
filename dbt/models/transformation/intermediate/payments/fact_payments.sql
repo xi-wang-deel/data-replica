@@ -58,6 +58,10 @@ select
     p.provider_ref,
     p.beneficiary_swift,
     p.intermediary_swift,
+    p.method_id,
+    p.method_uuid,
+    p.paysend_global_id,
+    p.jpm_ach_trace_id,
 
     -- Strings
     p.status,
@@ -69,6 +73,7 @@ select
     p.fx_rate_currency,
     p.settlement_currency,
     p.legal_type,
+    p.uetr,
 
     -- Numerics
     c.fx_rate as fx_rate_usd,

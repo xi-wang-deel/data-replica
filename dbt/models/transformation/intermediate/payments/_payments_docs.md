@@ -13,3 +13,11 @@ For a period of time, there was no withdrawal notification for JPMorgan and Coin
 
 This should have been fixed on 2023-03-09.
 {% enddocs %}
+
+# int_payments_method
+
+{% docs int_payments_method__profile_id %}
+Id of profile to join on dim_profile model
+{% enddocs %}
+
+
