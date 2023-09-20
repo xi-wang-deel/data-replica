@@ -2,7 +2,7 @@
 
 {{
   config(
-    materialized = 'view',
+    materialized = 'table',
     unique_key = 'invoice_id',
     schema = 'deel_public',
     tags = ['hourly']
