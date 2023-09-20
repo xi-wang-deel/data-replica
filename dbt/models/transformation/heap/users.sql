@@ -1,7 +1,7 @@
 {{ config(
     materialized = "table",
     schema = "heap",
-    tags = ["hourly", "heap"]
+    tags = ["daily", "heap"]
 ) }}
 
 select
