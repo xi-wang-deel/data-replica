@@ -1,11 +1,11 @@
 --all_contracts_activity.sql
 {{
   config(
-    materialized= 'incremental',
+    materialized= 'table',
     unique_key = 'unique_key',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'contracts',
-    tags = ['daily']
+    tags = ['bi_daily']
   )
 }}
 
@@ -21,9 +21,6 @@ with date_base as (
     from {{ ref('dim_date') }}
     where true
         and date <= current_date()
-        {% if is_incremental() %}
-        and date >= (select max(date) from {{ this }})
-        {% endif %}
 ),
 
 
