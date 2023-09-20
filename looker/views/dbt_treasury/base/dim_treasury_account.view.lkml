@@ -83,6 +83,21 @@ view: dim_treasury_account {
     sql: ${TABLE}."NAME" ;;
   }
 
+  dimension: total_transactions {
+    type: number
+    sql: ${TABLE}."TOTAL_TRANSACTIONS" ;;
+  }
+
+  dimension: total_transactions_before_opening_date {
+    type: number
+    sql: ${TABLE}."TOTAL_TRANSACTIONS_BEFORE_OPENING_DATE" ;;
+  }
+
+  dimension: total_transactions_after_closing_date {
+    type: number
+    sql: ${TABLE}."TOTAL_TRANSACTIONS_AFTER_CLOSING_DATE" ;;
+  }
+
   dimension_group: opening {
     type: time
     timeframes: [

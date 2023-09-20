@@ -26,6 +26,22 @@ view: fintech__margin_payin {
     description: "Currency of the parent invoice"
     sql: ${TABLE}."CURRENCY" ;;
   }
+  dimension: deel_fee {
+    type: number
+    sql: ${TABLE}."DEEL_FEE" ;;
+  }
+  dimension: deel_fee_usd {
+    type: number
+    sql: ${TABLE}."DEEL_FEE_USD" ;;
+  }
+  dimension: sum_child_invoice_amount {
+    type: number
+    sql: ${TABLE}."SUM_CHILD_INVOICE_AMOUNT" ;;
+  }
+  dimension: sum_child_invoice_amount_usd {
+    type: number
+    sql: ${TABLE}."SUM_CHILD_INVOICE_AMOUNT_USD" ;;
+  }
   dimension: diff_paid_at_and_current_date{
     type: number
     label: "Diff: Paid Date - Current Date"
