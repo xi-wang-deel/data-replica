@@ -644,6 +644,20 @@ view: paid_marketing_performance {
     sql: ${d_clicks}/NULLIF(${d_impressions},0) ;;
   }
 
+  measure: engagement_rate {
+    type:  number
+    group_label: "Ratios"
+    value_format_name: percent_2
+    sql: ${d_platform_engagements}/NULLIF(${d_impressions},0) ;;
+  }
+
+  measure: video_view_rate {
+    type:  number
+    group_label: "Ratios"
+    value_format_name: percent_2
+    sql: ${d_platform_video_views}/NULLIF(${d_impressions},0) ;;
+  }
+
   measure: click_to_prospect {
     label: "% Click to Prospects Created"
     group_label: "Ratios"

@@ -320,12 +320,6 @@ view: attribution {
     sql: ${TABLE}."TOUCHPOINT_ID" ;;
   }
 
-  dimension: sf_campaign_id {
-    group_label: "IDs"
-    type: string
-    sql: ${TABLE}."SF_CAMPAIGN_ID" ;;
-  }
-
   dimension: prospect_id {
     group_label: "IDs"
     type: string
