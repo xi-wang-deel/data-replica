@@ -8,6 +8,7 @@ include: "../views/dbt_sales/*.view.lkml"
 include: "../views/dbt_success/*.view.lkml"
 include: "../views/dbt_success/*/*.view.lkml"
 include: "../views/dbt_product/integrations/*/*.view.lkml"
+include: "../views/dbt_workbench/fact_ops_workbench_tasks.view.lkml"
 
 ################
 #---EXPLORES---#
@@ -193,6 +194,11 @@ explore: rpt_net_revenue_retention_agg {
     relationship: many_to_one
     sql_on: ${rpt_net_revenue_retention_agg.organization_id} = ${dim_organization.id} ;;
   }
+}
+
+explore: fact_ops_workbench_tasks {
+  label: "Ops Workbench Tasks"
+  view_label: "Ops Workbench Tasks"
 }
 
 named_value_format: currency_value_format {
