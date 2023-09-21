@@ -1,4 +1,3 @@
--- fact_gp_payroll_cycles.sql
 
 {{ config(
     materialized = 'table',
@@ -110,6 +109,8 @@ final as (
         gp_calendar.cycle_lock_at,
         gp_calendar.first_payroll_submitted_at,
         gp_calendar.last_payroll_submitted_at,
+        gp_calendar.first_payroll_published_at,
+        gp_calendar.last_payroll_published_at,
         gp_calendar.first_payroll_processed_at,
         gp_calendar.last_payroll_processed_at,
         gp_calendar.first_payroll_approved_at,

@@ -89,6 +89,8 @@ final as (
         gp_payroll_events.cycle_lock_at,
         cycle_steps.first_payroll_submitted_at,
         cycle_steps.last_payroll_submitted_at,
+        cycle_steps.first_payroll_published_at,
+        cycle_steps.last_payroll_published_at,
         cycle_steps.first_payroll_processed_at,
         cycle_steps.last_payroll_processed_at,
         cycle_steps.first_payroll_approved_at,
