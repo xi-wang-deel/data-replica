@@ -35,6 +35,7 @@ with final as (
         -- Timestamps
         created_at as created_at,
         date as balance_date,
+        _fivetran_deleted,
         _fivetran_synced
 
 

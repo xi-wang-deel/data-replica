@@ -24,9 +24,11 @@ select
     -- Dates
 
     -- Timestamps
-    tb.created_at
+    tb.created_at,
+    tb._fivetran_deleted,
+    tb._fivetran_synced
     -- Semi-structured data
 
-from {{ active_snapshot('treasury_balances_snapshot') }} tb
+from {{ ref('stg_deel_treasury__date_balances') }} tb
     left join {{ ref('stg_deel_treasury__users') }} tu
         on tu.user_id = tb.creator_user_id
