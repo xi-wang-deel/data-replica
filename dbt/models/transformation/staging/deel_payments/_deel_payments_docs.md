@@ -4,6 +4,14 @@
 Standard auto incrementing identifier. It's currently referenced in `public.withdraw_method.payload->>deel` column and `public.client_method.payload->>deel`
 {% enddocs %}
 
+{% docs deel_payments_method__uuid %}
+UUID of the method.
+{% enddocs %}
+
+{% docs deel_payments_method__method_chain_id %}
+Id of the method versions chain. When the method data is edited - new method is created with the same method_chain_id.
+{% enddocs %}
+
 {% docs deel_payments_method__status %}
 Some providers will need to approve a new method before it can be used. For other providers the method will be created with the APPROVED status.
 - NEW: The method has been newly created.
@@ -36,6 +44,10 @@ For client methods, there can be multiple methods belonging to the same user wit
 
 {% docs deel_payments_method__default %}
 Represents if the method is selected as preferred.
+{% enddocs %}
+
+{% docs deel_payments_method__is_active_version %}
+Represents if the method record contains the active version of method data among all method versions with same method_chain_id.
 {% enddocs %}
 
 {% docs deel_payments_method__data %}

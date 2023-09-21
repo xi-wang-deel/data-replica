@@ -180,6 +180,10 @@ models:
         description: |
           Link to profile table
 
+      - name: payments_method_uuid
+        description: |
+          {{ doc("deel_public_withdrawal__payments_method_uuid") }}
+
       - name: withdrawal_method
         description: |
           {{ doc("deel_public_withdrawal__withdrawal_method") }}
@@ -725,6 +729,14 @@ models:
           - unique
           - not_null
 
+      - name: payment_method_uuid
+        description: |
+          {{ doc("deel_payments_method__uuid") }}
+
+      - name: payment_method_chain_id
+        description: |
+          {{ doc("deel_payments_method__method_chain_id") }}
+
       - name: status
         description: |
           {{ doc("deel_payments_method__status") }}
@@ -744,6 +756,10 @@ models:
       - name: is_default
         description: |
           {{ doc("deel_payments_method__default") }}
+
+      - name: is_active_version
+        description: |
+          {{ doc("deel_payments_method__is_active_version") }}
 
       - name: created_at
         description: |
@@ -773,9 +789,17 @@ models:
         description: |
           {{ doc("int_payments_method__profile_id") }}
 
-      - name: payments_method__is_auto_withdraw_enabled
+      - name: is_auto_withdraw_enabled
         description: |
           {{ doc("payments_method__is_auto_withdraw_enabled") }}
+
+      - name: active_methods_count
+        description: |
+          {{ doc("payments_method__active_methods_count") }}
+
+      - name: has_more_than_one_active_method
+        description: |
+          {{ doc("payments_method__has_more_than_one_active_method") }}
 
 exposures:
 

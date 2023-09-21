@@ -190,6 +190,10 @@ models:
         description: |
           {{ doc("deel_public_withdrawal__settlement_currency") }}
 
+      - name: payments_method_uuid
+        description: |
+           {{ doc("deel_public_withdrawal__payments_method_uuid") }}
+
       - name: transaction_currency_with_crypto
         description: |
           Currency of the internal Deel transaction in the transaction table taking crypto into account
@@ -574,6 +578,14 @@ models:
           - unique
           - not_null
 
+      - name: payment_method_uuid
+        description: |
+          {{ doc("deel_payments_method__uuid") }}
+
+      - name: payment_method_chain_id
+        description: |
+          {{ doc("deel_payments_method__method_chain_id") }}
+
       - name: status
         description: |
           {{ doc("deel_payments_method__status") }}
@@ -593,6 +605,10 @@ models:
       - name: is_default
         description: |
           {{ doc("deel_payments_method__default") }}
+
+      - name: is_active_version
+        description: |
+          {{ doc("deel_payments_method__is_active_version") }}
 
       - name: created_at
         description: |

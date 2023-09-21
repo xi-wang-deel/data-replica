@@ -21,7 +21,9 @@ with base_payment_request_timestamps as (
 payment_request_parts as (
     select
         payment_request_id,
-        external_id
+        external_id,
+        method_uuid,
+        method_chain_id
     from {{ ref('stg_deel_payments_admin__payment_request_parts') }}
     -- This filter insures that we only have the most up-to-date row / payment_request_id
     qualify row_number() over (partition by payment_request_id order by updated_at desc) = 1
@@ -74,6 +76,8 @@ select
     prs.beneficiary_id,
     prs.beneficiary_profile_id,
     prs.payout_package_id,
+    prp.method_uuid,
+    prp.method_chain_id,
 
     -- Strings
     prs.manual_psp,

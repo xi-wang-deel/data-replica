@@ -12,6 +12,8 @@ with final as (
     select
         -- IDs
         id as payment_method_id,
+        uuid as payment_method_uuid,
+        method_chain_id as payment_method_chain_id,
 
         -- Strings
         status,
@@ -26,6 +28,7 @@ with final as (
 
         -- Booleans
         "DEFAULT"::boolean as is_default,
+        is_active_version,
 
         -- Dates
 

@@ -21,6 +21,8 @@ final as (
     select
         -- IDs
         pm.payment_method_id,
+        pm.payment_method_uuid,
+        pm.payment_method_chain_id,
 
         -- Strings
         pm.status,
@@ -33,10 +35,13 @@ final as (
 
         -- Numerics
         pm.funds_distribution,
+        count(distinct iff(pm.archived_at is null and pm.is_active_version = true, pm.payment_method_chain_id, null)) over (partition by pm.profile_id) as active_methods_count,
 
         -- Booleans
         pm.is_default,
+        pm.is_active_version,
         coalesce(pm.is_default and aw.is_auto_withdraw_enabled, false) as is_auto_withdraw_enabled,
+        active_methods_count > 1 as has_more_than_one_active_method,
 
         -- Dates
 

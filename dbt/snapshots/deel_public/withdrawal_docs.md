@@ -111,4 +111,8 @@ Used payment service provider - Transaction PSP if used
 Link to withdrawal method table
 {% enddocs %}
 
+{% docs deel_public_withdrawal__payments_method_uuid %}
+References method in payments service payment.method.uuid
+{% enddocs %}
+
 

@@ -17,6 +17,14 @@ models:
           - unique
           - not_null
 
+      - name: payment_method_uuid
+        description: |
+          {{ doc("deel_payments_method__uuid") }}
+
+      - name: payment_method_chain_id
+        description: |
+          {{ doc("deel_payments_method__method_chain_id") }}
+
       - name: status
         description: |
           {{ doc("deel_payments_method__status") }}
@@ -36,6 +44,10 @@ models:
       - name: is_default
         description: |
           {{ doc("deel_payments_method__default") }}
+
+      - name: is_active_version
+        description: |
+          {{ doc("deel_payments_method__is_active_version") }}
 
       - name: data
         description: |

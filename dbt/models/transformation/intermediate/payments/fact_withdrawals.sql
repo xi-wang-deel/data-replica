@@ -59,6 +59,7 @@ select
     w.account_number,
     w.withdrawal_method,
     w.client_method,
+    w.payments_method_uuid,
 
     -- Strings
     w.status,

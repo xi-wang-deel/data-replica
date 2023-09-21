@@ -13,6 +13,8 @@ with final as (
     select distinct
         -- IDs
         pm.payment_method_id,
+        pm.payment_method_uuid,
+        pm.payment_method_chain_id,
 
         -- Strings
         pm.status,
@@ -28,6 +30,7 @@ with final as (
 
         -- Booleans
         pm.is_default,
+        pm.is_active_version,
 
         -- Dates
 
@@ -46,6 +49,8 @@ with final as (
     select distinct
         -- IDs
         pm.payment_method_id,
+        pm.payment_method_uuid,
+        pm.payment_method_chain_id,
 
         -- Strings
         pm.status,
@@ -61,7 +66,7 @@ with final as (
 
         -- Booleans
         pm.is_default,
-
+        pm.is_active_version,
         -- Dates
 
         -- Timestamps
@@ -83,6 +88,8 @@ with final as (
     select distinct
         -- IDs
         pm.payment_method_id,
+        pm.payment_method_uuid,
+        pm.payment_method_chain_id,
 
         -- Strings
         pm.status,
@@ -98,7 +105,7 @@ with final as (
 
         -- Booleans
         pm.is_default,
-
+        pm.is_active_version,
         -- Dates
 
         -- Timestamps
@@ -118,6 +125,8 @@ with final as (
     select distinct
         -- IDs
         pm.payment_method_id,
+        pm.payment_method_uuid,
+        pm.payment_method_chain_id,
 
         -- Strings
         pm.status,
@@ -133,7 +142,7 @@ with final as (
 
         -- Booleans
         pm.is_default,
-
+        pm.is_active_version,
         -- Dates
 
         -- Timestamps
