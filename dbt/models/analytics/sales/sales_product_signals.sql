@@ -227,6 +227,8 @@ final as (
         o.organization_id,
         o.organization_name,
         a.signal_name,
+        'Q' || quarter(current_timestamp()) || ' ' || year(current_timestamp()) as created_quarter,
+        left(coalesce(o.organization_name, ''), 30) || '... ' || left(a.signal_name, 30) || '... ' || created_quarter as referral_name,
         a.unit_ct,
         a.unit_details,
         'EOR; Shield' as recommended_product, -- WILL NEED UPDATE - for now only using these products for signals

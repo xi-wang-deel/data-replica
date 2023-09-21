@@ -42,6 +42,10 @@ ID of the product signal.
 Name of the product signal.
 {% enddocs %}
 
+{% docs sales_product_signals__referral_name %}
+Combination of Organization Name, Signal Name, and Created Quarter. Only utilize the first 30 characters for Organization Name and Signal Name - this adheres to the 80 character max. 
+{% enddocs %}
+
 {% docs sales_product_signals__unit_ct %}
 Count of the units that meet the signal. This can be anything depending on the nature of the signal. E.g. if the signal is "IC contract active > 1 year", this will return the # of IC contracts that have been active for > 1 year for a given organization. If the signal is "Org has expanded last 6 months", this will return the # of countries that the organization has expanded to with an IC contract in the last 6 months.
 {% enddocs %}
@@ -52,6 +56,10 @@ List of the units that meet the signal. This can be anything depending on the na
 
 {% docs sales_product_signals__recommended_product %}
 Product that should be recommended by the account owner.
+{% enddocs %}
+
+{% docs sales_product_signals__created_quarter %}
+The Quarter and Year that the signal was created - 'QQ YYYY' format.
 {% enddocs %}
 
 {% docs sales_product_signals__created_at %}
