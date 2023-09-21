@@ -1,3 +1,5 @@
+-- int_jira_oshd_tier_mapping.sql
+
 {{ config(
     materialized = "table",
     schema = "jira",
@@ -441,7 +443,7 @@ integrations_oshd_tier as (
         -- Here, TIER 3 should take precedence as per Guilherme Viana
         coalesce(
             -- TIER 3 definition:
-            case when issue_type = 'TechOps - Integrations' and (th.team_handling in ('Integrations Team') or th.team = 'Integrations') then 'Tier 3' end,
+            case when (issue_type = 'TechOps - Integrations' and th.team_handling in ('Integrations Team')) or th.team = 'Integrations' then 'Tier 3' end,
             -- TIER 2 definition:
             case when issue_type = 'TechOps - Integrations' and (th.team_handling in ('Technical Operations') or th.team = 'Technical Support') then 'Tier 2' end
             )
