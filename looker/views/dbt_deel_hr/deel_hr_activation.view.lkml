@@ -220,30 +220,35 @@ view: deel_hr_activation {
 
   measure: count_orgs_reached_setup {
     group_label: "Counts"
+    description: "Number of organizations that reached the setup moment (uploaded most or all workforce to Deel HR)"
     type: count_distinct
     sql: case when ${setup_date_date} is not null then ${organization_id} else null end ;;
   }
 
   measure: count_orgs_reached_aha {
     group_label: "Counts"
+    description: "Number of organizations that reached the AHA moment (org created it's first time off request)"
     type: count_distinct
     sql: case when ${first_time_off_request_date} is not null then ${organization_id} else null end ;;
   }
 
   measure: average_days_signup_to_setup {
     group_label: "Average Days to X"
+    description: "Average number of days to reach the setup moment from signup moment"
     type: average
     sql: ${days_signup_to_setup_duration} ;;
   }
 
   measure: average_days_signup_to_aha {
     group_label: "Average Days to X"
+    description: "Average number of days to reach the AHA moment from signup moment"
     type: average
     sql: ${days_signup_to_aha_duration} ;;
   }
 
   measure: average_days_setup_to_aha {
     group_label: "Average Days to X"
+    description: "Average number of days to reach the AHA moment from setup moment"
     type: average
     sql: ${days_setup_to_aha_duration} ;;
   }
