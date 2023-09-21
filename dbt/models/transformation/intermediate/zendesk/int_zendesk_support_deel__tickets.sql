@@ -104,8 +104,8 @@ norah_spam_tagged_or_csm as (
         sum(case when tg.tag in ('frt_is_breached', 'notify_control_1') then 1 else 0 end) as tags_frt_is_breached,
         min(iff(tg.tag like 'organization_id_%', right(tag, charindex('_',reverse(tag)) - 1), null)) as ticket_linked_organization_id,
         sum(case when tg.tag = 'escalated_to_phone_support' then 1 else 0 end) as tags_escalated_to_phone_support,
-        sum(case when tg.tag = '2fa-call-back' then 1 else 0 end) as tags_2fa_call_back
-
+        sum(case when tg.tag = '2fa-call-back' then 1 else 0 end) as tags_2fa_call_back,
+        sum(case when tg.tag in ('alicia_auto_closed', 'ex_email_auto_closed', 'email_auto_closed', 'closed_thread_auto_closed', 'non-monitored_notification', 'gabriella_auto_closed') then 1 else 0 end) as tags_to_be_excluded
     from
         zd_tickets_tag as tg
     group by 1
@@ -202,7 +202,8 @@ last_ever_group as (
         case when fg.name like '%CSM%' then 'CSM'
             when fg.name like '%L2%' then 'L2 Support'
             else fg.name
-        end as last_group_ever
+        end as last_group_ever,
+        fg.group_category as last_group_category_ever
     from
         zd_tickets_field_history as t
     left join zd_groups as fg
@@ -563,7 +564,10 @@ select
         when tg.tags_incorrect_level_raise_master_ticket >= 1 then 'Not Linked to Master'
         when tg.tags_incorrect_level_different_team_jira >= 1 then 'JIRA to different Team'
     end as incorrect_level_raise_reason,
-
+    case
+        when tg.tags_to_be_excluded = 0 and inbound_or_outbound = 'inbound' and t.custom_root_cause_support != 'other__random/spam__random/spam' and leg.last_group_category_ever in ('L1 Support', 'L2 Support') and tg.tag_cx_escalated = 0 then 'L1+L2'
+        when tg.tags_to_be_excluded = 0 and inbound_or_outbound = 'inbound' and t.custom_root_cause_support != 'other__random/spam__random/spam' and leg.last_group_category_ever not in ('L1 Support', 'L2 Support') and tg.tags_escalated_from_support >= 1 then 'L3'
+    end as ticket_absorbed_by,
     tia.max_escalated_at, --This has all Escalations Stamps
     tia.tag_ticket_claimed_at as claimed_at,
     tia.tag_jira_escalated_at as jira_escalated_at,
