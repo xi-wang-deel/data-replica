@@ -25,5 +25,5 @@ The first timestamp any eor contract was activated for the organization
 {% enddocs %}
 
 {% docs first_contract_type_per_country__ic_first_contract_activated_at %}
-The first timestamp any ic contract was activated for the organization
+The first timestamp any ic contract was activated for the organization (any contract that is not eor, hris or gp)
 {% enddocs %}
