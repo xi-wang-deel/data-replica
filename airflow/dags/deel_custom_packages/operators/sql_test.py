@@ -17,7 +17,7 @@ class SQLTestOperator(BaseOperator):
     date = datetime.utcnow().strftime("%Y%m%d")
     timestamp = datetime.utcnow().strftime("%Y-%m-%d_%H-%M-%S")
     home = Variable.get("dags_home")
-    SQL_DIR = os.path.join(home, "../../sql", "tests")
+    SQL_DIR = os.path.join(home, "sql", "tests")
 
     def __init__(
         self,
