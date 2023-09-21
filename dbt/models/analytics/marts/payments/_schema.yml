@@ -801,6 +801,10 @@ models:
         description: |
           {{ doc("payments_method__has_more_than_one_active_method") }}
 
+      - name: country_code
+        description: |
+          {{ doc("deel_payments_method__country_code") }}
+
 exposures:
 
   - name: share_authorizations

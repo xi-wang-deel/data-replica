@@ -76,3 +76,7 @@ models:
       - name: funds_distribution
         description: |
           {{ doc("deel_payments_method__funds_distribution") }}
+
+      - name: country_code
+        description: |
+          {{ doc("deel_payments_method__country_code") }}

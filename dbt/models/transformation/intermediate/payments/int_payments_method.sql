@@ -24,6 +24,7 @@ with final as (
         pm.provider_ref,
         pm.method_name,
         pm.client_type,
+        pm.country_code,
 
         -- Numerics
         pm.funds_distribution,
@@ -60,6 +61,7 @@ with final as (
         pm.provider_ref,
         pm.method_name,
         pm.client_type,
+        pm.country_code,
 
         -- Numerics
         pm.funds_distribution,
@@ -99,6 +101,7 @@ with final as (
         pm.provider_ref,
         pm.method_name,
         pm.client_type,
+        pm.country_code,
 
         -- Numerics
         pm.funds_distribution,
@@ -136,6 +139,7 @@ with final as (
         pm.provider_ref,
         pm.method_name,
         pm.client_type,
+        pm.country_code,
 
         -- Numerics
         pm.funds_distribution,

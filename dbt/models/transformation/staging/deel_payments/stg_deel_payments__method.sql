@@ -22,6 +22,7 @@ with final as (
         provider_ref,
         method_name,
         client_type,
+        trim(data['countryCode'], '"') as country_code,
 
         -- Numerics
         funds_distribution,

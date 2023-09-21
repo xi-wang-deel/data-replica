@@ -75,3 +75,7 @@ The client type. A (client_type, client_ref) pair represents a unique method own
 {% docs deel_payments_method__funds_distribution %}
 Percentage of funds distribution between methods (bank accounts) of client/employee.
 {% enddocs %}
+
+{% docs deel_payments_method__country_code %}
+Country code of lead. It is registered as alpha2 country code.
+{% enddocs %}

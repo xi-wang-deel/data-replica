@@ -637,3 +637,7 @@ models:
       - name: profile_id
         description: |
           {{ doc("int_payments_method__profile_id") }}
+
+      - name: country_code
+        description: |
+          {{ doc("deel_payments_method__country_code") }}
