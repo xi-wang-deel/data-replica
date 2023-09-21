@@ -18,7 +18,9 @@ with prospects as (
 ),
 
 sf_touches as (
-    select *
+    select
+        *,
+        case when status in ('Downloaded Content', 'Downloaded') then 1 end as is_download_status
     from {{ ref('stg_salesforce_deel__campaign_members') }}
     where created_at >= '2023-01-01'
 ),
@@ -71,7 +73,7 @@ campaign_touchpoints as (
         sf_touches.utm_term,
         sf_touches.created_at as touched_at,
         max(sf_campaigns.campaign_name) as salesforce_campaign_name,
-        max(sf_campaigns.downloads) as downloads,
+        max(coalesce(sf_touches.is_download_status, sf_campaigns.downloads)) as downloads,
         max(sf_campaigns.demo_signups) as demo_signups
     from
         sf_touches
