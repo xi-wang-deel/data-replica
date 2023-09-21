@@ -214,6 +214,37 @@ view: deel_hr_activation {
   }
 
   measure: count {
+    group_label: "Counts"
     type: count
+  }
+
+  measure: count_orgs_reached_setup {
+    group_label: "Counts"
+    type: count_distinct
+    sql: case when ${setup_date_date} is not null then ${organization_id} else null end ;;
+  }
+
+  measure: count_orgs_reached_aha {
+    group_label: "Counts"
+    type: count_distinct
+    sql: case when ${first_time_off_request_date} is not null then ${organization_id} else null end ;;
+  }
+
+  measure: average_days_signup_to_setup {
+    group_label: "Average Days to X"
+    type: average
+    sql: ${days_signup_to_setup_duration} ;;
+  }
+
+  measure: average_days_signup_to_aha {
+    group_label: "Average Days to X"
+    type: average
+    sql: ${days_signup_to_aha_duration} ;;
+  }
+
+  measure: average_days_setup_to_aha {
+    group_label: "Average Days to X"
+    type: average
+    sql: ${days_setup_to_aha_duration} ;;
   }
 }
