@@ -52,6 +52,10 @@ models:
         description: |
           {{ doc("fact_churn_and_retention__is_org_jira_client_escalated") }}           
 
+      - name: is_org_vitally_churn_noted
+        description: |
+          {{ doc("churn_and_retention__is_org_vitally_churn_noted") }}
+
       - name: is_org_wework
         description: |
           {{ doc("fact_churn_and_retention__is_org_wework") }}
