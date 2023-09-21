@@ -117,6 +117,8 @@ employee_agreement as (
     qualify row_number() over (partition by cs.contract_id order by cs.dbt_valid_from) = 1
 ),
 
+-----------------------
+-----------------------
 
 final as (
 

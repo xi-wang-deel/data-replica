@@ -10,6 +10,7 @@
   )
 }}
 
+--------- Import the core organization object ---------
 with organizations as (
     select
         organization_id,
@@ -22,15 +23,32 @@ with organizations as (
         org_age_in_months,
         netx_days_until_payment_due as count_netx_days_until_payment_due,
         has_early_invoice_processing,
-        is_churn,
-        first_payment_date,
-        last_payment_date,
-        last_saas_revenue_date,
+        case
+            when is_churn = true then 'Churned'
+            when is_churn = false then 'Not churned'
+        end as churn_status,
+        first_payment_date as min_payment_date,
+        last_payment_date as max_payment_date,
+        last_saas_revenue_date as max_saas_revenue_date,
+        min_integration_date,
+        max_churn_month,
+        max_discount_ic_end_at,
         created_date
     from {{ ref('dim_organization') }}
 ),
 
-clients_stats as (
+--------- Import onboarding activity metrics ---------
+-- Todo: need to move this to dim_org
+organization_onboarding as (
+    select
+        organization_id,
+        onboarding_completed_datetime as onboarding_check_list_completed_at
+    from {{ ref('fact_signup_and_onboarding_organizations') }}
+),
+
+--------- Import contract activity metrics ---------
+-- Todo: should this reference fact contracts for hourly refresh
+contract_activity as (
     select
         aca.organization_id,
         count(distinct aca.contract_id) as count_contracts_active_total,
@@ -46,6 +64,7 @@ clients_stats as (
     group by 1
 ),
 
+--------- Import revenue monthly aggregations ---------
 current_revenue_stats as ( -- pull in latest month for running total revenues
     select *
     from {{ ref('organization_revenues_monthly') }}
@@ -75,6 +94,39 @@ previous_6_month_revenue_comparison as ( -- pull in previous 6 month for compari
     from {{ ref('organization_revenues_monthly') }}
     where month_date = date_trunc(month, current_date) - interval '6 Month'
 ),
+
+--------- Import CS specific invoice reporting records ---------
+invoice_report_organization as (
+    select *
+    from {{ ref('int_invoice_report_organization') }}
+),
+
+--------- Import ML models for CS ---------
+-- Todo: should this move to dim_org?
+org_churn_prediction as (
+    select
+        organization_id,
+        churn_predicted_probability,
+        churn_predicted_at
+    from {{ ref('stg_machine_learning_deel__org_churn_prediction') }}
+    where analysed_month = date_trunc(month, current_date()) - interval '1 month'
+),
+
+ticket_sentiment_indicator as (
+    select
+        organization_id,
+        avg(ticket_sentiment) as average_ticket_sentiment
+    from {{ ref('int_zd_sentiment') }}
+    where created_at >= current_date() - interval '3 months'
+    group by 1
+),
+
+--------- Import contract core model ---------
+-- Todo: All of this logic should be moved to fact_contracts  - or have it added to an activity model
+--  -- possibly a column for is_terminated and a timestamp for creation
+--  -- a field for is_created_last6m
+
+-- Todo: should this move to dim_org?
 
 rolling_eor_terminations as (
     select
@@ -127,64 +179,8 @@ current_payg_no_work_submitted as (
     group by 1
 ),
 
-org_ic_discount_end_dates as ( -- latest IC discount end date per org
-    select
-        organization_id,
-        max(trial_end_at)::date as max_discount_ic_end_at
-    from {{ ref('fact_saas_fees') }}
-    where type = 'per_contract'
-    group by 1
-),
-
-invoice_report_organization as (
-    select *
-    from {{ ref('int_invoice_report_organization') }}
-),
-
-integrations_first_active as ( -- minimum activated_at for any integration per org
-    select
-        organization_id,
-        min(activated_at)::date as min_integration_date
-    from {{ ref('fact_integrations') }}
-    group by 1
-),
-
-last_churn_month as (
-    select
-        organization_id,
-        max(analysed_month) as last_churn_month
-    from {{ ref('churn_and_retention') }}
-    where
-        analysed_month < date_trunc(month, current_date())
-        and organization_activity_type = 'churn'
-    group by 1
-),
-
-organization_onboarding as (
-    select
-        organization_id,
-        onboarding_completed_datetime as onboarding_check_list_completed_at
-    from {{ ref('fact_signup_and_onboarding_organizations') }}
-),
-
-org_churn_prediction as (
-    select
-        organization_id,
-        churn_predicted_probability,
-        analysed_month,
-        churn_predicted_at
-    from {{ ref('stg_machine_learning_deel__org_churn_prediction') }}
-    where analysed_month = date_trunc(month, current_date()) - interval '1 month'
-),
-
-ticket_sentiment_indicator as (
-    select
-        organization_id,
-        avg(ticket_sentiment) as average_ticket_sentiment
-    from {{ ref('int_zd_sentiment') }}
-    where created_at >= current_date() - interval '3 months'
-    group by organization_id
-),
+-----------------------
+-----------------------
 
 final as (
     select
@@ -199,10 +195,7 @@ final as (
         o.domain,
         o.financial_poc_full_name,
         o.financial_poc_email,
-        case
-            when o.is_churn = true then 'Churned'
-            when o.is_churn = false then 'Not churned'
-        end as churn_status,
+        o.churn_status,
 
     -- Numbers
         -- Misc
@@ -265,13 +258,13 @@ final as (
         o.has_early_invoice_processing,
 
     -- Dates
-        o.first_payment_date as min_payment_date,
-        o.last_payment_date as max_payment_date,
-        o.last_saas_revenue_date as max_saas_revenue_date,
+        o.min_payment_date,
+        o.max_payment_date,
+        o.max_saas_revenue_date,
         o.created_date,
-        oid.max_discount_ic_end_at,
-        ia.min_integration_date,
-        lcm.last_churn_month as max_churn_month,
+        o.max_discount_ic_end_at,
+        o.min_integration_date,
+        o.max_churn_month,
 
     -- Timestamps
         iro.min_eor_overdue_start as min_invoice_eor_outstanding_at,
@@ -283,7 +276,7 @@ final as (
 
     from
         organizations as o
-        left join clients_stats as cs
+        left join contract_activity as cs
             on cs.organization_id = o.organization_id
         left join org_churn_prediction as ocp
             on ocp.organization_id = o.organization_id
@@ -303,18 +296,12 @@ final as (
             on rit.organization_id = o.organization_id
         left join last_6_month_active_contracts as lsmac
             on lsmac.organization_id = o.organization_id
-        left join org_ic_discount_end_dates as oid
-            on oid.organization_id = o.organization_id
-        left join organization_onboarding as oo
-            on oo.organization_id = o.organization_id
-        left join last_churn_month as lcm
-            on lcm.organization_id = o.organization_id
-        left join integrations_first_active as ia
-            on ia.organization_id = o.organization_id
         left join current_payg_no_work_submitted as nws
             on nws.organization_id = o.organization_id
         left join invoice_report_organization as iro
             on iro.organization_id = o.organization_id
+        left join organization_onboarding as oo
+            on oo.organization_id = o.organization_id
 )
 
 select *
