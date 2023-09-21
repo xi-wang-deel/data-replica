@@ -9,7 +9,8 @@
 
 with final as (
     select
-        {{ dbt_utils.surrogate_key(['all_contracts_activity.organization_id', 'fact_contracts.country']) }} as unique_key,all_contracts_activity.organization_id,
+        {{ dbt_utils.surrogate_key(['all_contracts_activity.organization_id', 'fact_contracts.country']) }} as unique_key
+        all_contracts_activity.organization_id,
         int_all_contracts_activation_dates.activated_at,
         fact_contracts.country,
         min(int_all_contracts_activation_dates.activated_at) as first_contract_activated_at,
