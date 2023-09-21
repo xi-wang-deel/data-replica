@@ -39,7 +39,7 @@ view: +eor_adjustment_requests {
           {% elsif grouping._parameter_value == 'country' %}
             ${eor_contracts_base.employment_country}
           {% elsif grouping._parameter_value == 'escalation_reason' %}
-            ${escalation_reason}
+            ${last_verification_escalation_reason}
           {% elsif grouping._parameter_value == 'none' %}
             'Aggregate'
           {% else %}
