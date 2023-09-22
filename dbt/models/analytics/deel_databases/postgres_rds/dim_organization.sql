@@ -310,22 +310,29 @@ api_usage as (
     from {{ ref('int_datadog_external_api_logs') }}
 ),
 
-<<<<<<< HEAD
 roots_engage_status as (
-select      
-    engage_company.deel_organization_id as organization_id, 
-    engage_company_billing.status as engage_status,     
-    case
-        when engage_company_billing.status = 'NW' then 'New'
-        when engage_company_billing.status = 'TR' then 'Trial'
-        when engage_company_billing.status = 'FR' then 'Free'
-        when engage_company_billing.status = 'AC' then 'Active'
-        else 'Inactive'
-    end as engage_billing_status 
-    from {{ ref('stg_roots_engage__company') }} as engage_company
-    left join {{ ref('stg_roots_engage__company_billing_info') }} as engage_company_billing on engage_company.company_id = engage_company_billing.company_id 
-    where engage_company.deel_organization_id is not null
-=======
+    select      
+        engage_company.deel_organization_id as organization_id,
+        engage_company_billing.status as engage_status,
+        case
+            when engage_company_billing.status = 'nw' then 'new'
+            when engage_company_billing.status = 'tr' then 'trial'
+            when engage_company_billing.status = 'fr' then 'free'
+            when engage_company_billing.status = 'ac' then 'active'
+            else 'inactive'
+        end as engage_billing_status 
+    from 
+        {{ ref('stg_roots_engage__company') }} as engage_company
+    left join 
+        {{ ref('stg_roots_engage__company_billing_info') }} as engage_company_billing 
+        on engage_company.company_id = engage_company_billing.company_id
+    -- the qualify clause with the row_number() window function ensures that for each `deel_organization_id`, 
+    -- only the most recent record (based on the `users_last_updated_at` column) is included in the result set
+    -- this helps in filtering out any duplicate entries for the same organization (currently for 8326, 30918)
+    qualify
+        row_number() over (partition by engage_company.deel_organization_id order by engage_company.users_last_updated_at desc) = 1
+),
+
 last_churn_month as (
     select
         organization_id,
@@ -335,7 +342,6 @@ last_churn_month as (
         analysed_month < date_trunc(month, current_date())
         and organization_activity_type = 'churn'
     group by 1
->>>>>>> master
 )
 
 select distinct
@@ -526,12 +532,9 @@ from {{ ref('base_organization') }} bo
         on cint.organization_id = bo.organization_id
     left join api_usage au
         on au.organization_id = bo.organization_id
-<<<<<<< HEAD
     left join roots_engage_status res
         on res.organization_id = bo.organization_id
-=======
     left join org_ic_discount_end_dates as oide
         on oide.organization_id = bo.organization_id
     left join last_churn_month as lcm
         on lcm.organization_id = bo.organization_id
->>>>>>> master

@@ -1270,6 +1270,9 @@ models:
       - name: is_using_api
         description: "True if organization uses API."
 
+      - name: engage_billing_status
+        description: "billing status for the deel engage app - new, trial, free, activate or inactive"
+
   - name: dim_profile
     description: |
       Owner: Penko Atanaschev
