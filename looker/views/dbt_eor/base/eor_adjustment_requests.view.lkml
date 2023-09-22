@@ -245,7 +245,7 @@ view: eor_adjustment_requests {
     sql: ${TABLE}."LAST_VERIFIER_EMAIL" ;;
   }
 
-  dimension_group: bop_first_verified_at {
+  dimension_group: bop_first_verified {
     type: time
     timeframes: [
       raw,
@@ -352,31 +352,12 @@ view: eor_adjustment_requests {
     type: yesno
     label: "Is verified by BOP"
     description: "Flag (Y/N) indicating whether adjustment was verified by BOP team."
-    sql: ${last_verified_date} is not null ;;
-  }
-
-  dimension_group: from_client_approved_to_verified {
-    group_label: "Processing times"
-    type: duration
-    intervals: [minute, hour]
-    sql_start: iff(${reviewed_time} < ${last_verified_time} or ${last_verified_time} is null, ${reviewed_time}, ${last_verified_time}) ;;
-    sql_end: coalesce(${last_verified_time}, current_timestamp()) ;;
-    description: "Duration from client approved an adjustment to adjustment verified by backoffice team or to now if it."
-    drill_fields: [request_details*, expense_request_details*]
-  }
-
-  dimension: is_backoffice_processing_time_sla_breached {
-    type: yesno
-    label: "Is backoffice processing SLA breached (72h)"
-    sql: case
-            when ${hours_from_client_approved_to_verified} >= 72 then true
-            when ${hours_from_client_approved_to_verified} < 72 then false
-          end ;;
+    sql: ${bop_first_verified_date} is not null ;;
   }
 
   dimension: is_expense_reclasified {
     type: yesno
-    sql: IFF(${payroll_verification_status} = 'RECLASSIFIED_AS_ALLOWANCE',TRUE,ELSE) ;;
+    sql: IFF(${payroll_verification_status} = 'RECLASSIFIED_AS_ALLOWANCE', TRUE, ELSE) ;;
   }
 
   dimension: amount_usd_buckets {
@@ -394,33 +375,47 @@ view: eor_adjustment_requests {
 
 #{
 
-  measure: avg_minutes_from_client_approved_to_verified {
+  measure: avg_hours_from_client_review_to_approval_or_now {
     group_label: "Processing times"
     type: average
-    sql: ${minutes_from_client_approved_to_verified} ;;
-    value_format: "0.0 \" min\""
-    description: "AVG Duration in minutes from client approved an adjustment to adjustment verified by backoffice team."
+    sql: ${hours_from_client_review_to_approval_or_now} ;;
+    value_format: "0.0 \" h\""
+    description: "AVG Duration in hours from client approved an adjustment to adjustment verified by backoffice team."
   }
 
-  measure: avg_hours_from_client_approved_to_verified {
+  measure: avg_hours_from_client_review_to_bop_verification_or_now {
     group_label: "Processing times"
     type: average
-    sql: ${hours_from_client_approved_to_verified} ;;
+    sql: ${hours_from_client_review_to_bop_verification_or_now} ;;
     value_format: "0.0 \" h\""
     description: "AVG Duration in hours from client approved an adjustment to adjustment verified by backoffice team."
   }
 
   measure: count_processing_sla_breached {
-    label: "Count backoffice processing SLA breached (>72h)"
+    label: "Count BOP processing SLA breached (>72h)"
     type: count
-    filters: [is_backoffice_processing_time_sla_breached: "yes"]
+    filters: [is_bop_sla_breached: "yes"]
     drill_fields: [request_details*, expense_request_details*]
   }
 
   measure: count_processing_sla_not_breached {
-    label: "Count backoffice processing SLA not breached (<72h)"
+    label: "Count BOP processing SLA not breached (<72h)"
     type: count
-    filters: [is_backoffice_processing_time_sla_breached: "no"]
+    filters: [is_bop_sla_breached: "no"]
+    drill_fields: [request_details*, expense_request_details*]
+  }
+
+  measure: count_total_processing_time_sla_breached {
+    label: "Count total processing SLA breached (>72h)"
+    type: count
+    filters: [is_total_processing_time_sla_breached: "yes"]
+    drill_fields: [request_details*, expense_request_details*]
+  }
+
+  measure: count_total_processing_time_sla_not_breached {
+    label: "Count total processing SLA not breached (<72h)"
+    type: count
+    filters: [is_total_processing_time_sla_breached: "no"]
     drill_fields: [request_details*, expense_request_details*]
   }
 
@@ -462,11 +457,11 @@ view: eor_adjustment_requests {
 #{
 
   set: request_details {
-    fields: [adjustment_request_id, contract.contract_oid, contract.country, payroll_report_column_system_name, created_date, last_verified_date, last_verifier_email]
+    fields: [adjustment_request_id, contract.contract_oid, contract.country, payroll_report_column_system_name, created_date, last_verified_date, last_verifier_email, avg_hours_from_client_review_to_approval_or_now, avg_hours_from_client_review_to_bop_verification_or_now]
   }
 
   set: expense_request_details {
-    fields: [expense_admin_link, adjustment_category_group_name, last_verification_escalation_description, last_verification_escalation_reason ]
+    fields: [expense_admin_link, adjustment_category_group_name, last_verification_escalation_description, last_verification_escalation_reason, avg_hours_from_client_review_to_approval_or_now, avg_hours_from_client_review_to_bop_verification_or_now]
   }
 
 #}

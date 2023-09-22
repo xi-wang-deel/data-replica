@@ -146,7 +146,7 @@ view: payments_method {
     description: "The number of payment_method_ids"
   }
   measure: count_active_methods {
-    type: count
+    type: count_distinct
     sql: ${payment_method_id} ;;
     filters: [archived_date: "NULL"]
     drill_fields: [drill_details*]
