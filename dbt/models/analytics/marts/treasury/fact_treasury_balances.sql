@@ -1,23 +1,34 @@
 {{ config(
-    materialized = "table",
+    materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = "treasury",
-    tags = ["postgres_rds_dimensions", "hourly", "transform"]
+    schema = 'treasury',
+    tags = ['postgres_rds_dimensions', 'hourly', 'transform']
 ) }}
 
-select 
+select
+    -- IDs
     tb.balance_id,
-    tb.created_at,
-    tu.email as creator_email,
-    tb.creator_type,
     tb.financial_account_key,
     tb.financial_account_id,
-    tb.balance,
+    -- Strings
+    tu.email as creator_email,
+    tb.creator_type,
     tb.provider,
     tb.name,
     tb.currency,
-    tb.usd_balance
-    --tb.is_last_balance_of_day
-from {{ active_snapshot('treasury_balances_snapshot') }} tb
-    left join {{ active_snapshot('treasury_users_snapshot') }} tu
+    -- Numerics
+    tb.balance,
+    tb.usd_balance,
+    -- Booleans
+
+    -- Dates
+
+    -- Timestamps
+    tb.created_at,
+    tb._fivetran_deleted,
+    tb._fivetran_synced
+    -- Semi-structured data
+
+from {{ ref('stg_deel_treasury__date_balances') }} tb
+    left join {{ ref('stg_deel_treasury__users') }} tu
         on tu.user_id = tb.creator_user_id

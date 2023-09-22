@@ -121,6 +121,10 @@ Variable Fx spread revenue percentage applied by Deel (deducted from revenue rea
 Amount to be received by contractor, in currency requested
 {% enddocs %}
 
+{% docs contractor_withdrawals_fintech_margin__final_withdrawal_amount_usd %}
+Amount to be received by contractor, in currency requested
+{% enddocs %}
+
 {% docs contractor_withdrawals_fintech_margin__tms_provider_fx_rate %}
 Rate applied by the provider
 {% enddocs %}

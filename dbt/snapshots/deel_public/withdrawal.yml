@@ -101,3 +101,7 @@ snapshots:
       - name: deleted_at
         description: |
           {{ doc("deel_public_withdrawal__deleted_at") }}
+
+      - name: payments_method_uuid
+        description: |
+           {{ doc("deel_public_withdrawal__payments_method_uuid") }}

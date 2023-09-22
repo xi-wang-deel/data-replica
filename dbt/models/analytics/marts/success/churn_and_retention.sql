@@ -31,6 +31,15 @@ eor_terminations as (
                 and et.cancelled_at is null
 ),
 
+vitally_escalation_activity as (
+    select
+        organization_id,
+        date_trunc(month, note_created_at) as analysed_month
+    from {{ ref('vitally_notes_api') }}
+    where note_category_id = '80a4cb1d-a770-4cc1-935f-65cd7e8143a7'
+    group by 1, 2
+),
+
 final as (
     select
         c.unique_key,
@@ -59,6 +68,8 @@ final as (
         c.has_work_visa_contract,
         c.organization_id,
         c.is_org_integrated,
+        c.is_org_jira_client_escalated,
+        vea.organization_id is not null as is_org_vitally_churn_noted,
         c.is_org_wework,
         c.is_org_hofy,
         c.is_org_provided,
@@ -108,8 +119,11 @@ final as (
         c.orgs_active
     from
         churn_and_retention c
-        left join eor_terminations et
+        left join eor_terminations as et
             on et.contract_id = c.contract_id
+        left join vitally_escalation_activity as vea
+            on vea.organization_id = c.organization_id
+            and vea.analysed_month = c.analysed_month
 )
 
 select *

@@ -112,6 +112,7 @@ select
     round(p.fees_fx_spread / w.transaction_amount, 4) as calculated_deel_variable_fx_spread_pct,
     --------------------------------------------------
     p.amount as final_withdrawal_amount,
+    p.amount_usd as final_withdrawal_amount_usd,
     case
         when p.currency = t.currency then 1
         when t.provider = 'dlocal' then t.provider_fx_rate
@@ -129,8 +130,16 @@ select
         when p.currency != t.currency then payment_platform_conversion_live_rate
         else 1
     end as tms_conversion_live_rate,
-    t.fee as tms_provider_fixed_fee,
-    t.fee * (t.usd_amount / t.amount) as tms_provider_fixed_fee_usd,
+    case
+        when tms_provider_name = 'paysend' and t.currency = 'USD' and t.created_at < '2023-05-01' then 0.01 * total_cashout_lc
+        when tms_provider_name = 'paysend' and t.currency = 'USD' and t.created_at >= '2023-05-01' then least(0.01 * total_cashout_lc, 6)
+        else t.fee
+    end as tms_provider_fixed_fee,
+    case
+        when tms_provider_name = 'paysend' and t.currency = 'USD' and t.created_at < '2023-05-01' then 0.01 * total_cashout_usd
+        when tms_provider_name = 'paysend' and t.currency = 'USD' and t.created_at >= '2023-05-01' then least(0.01 * total_cashout_usd, 6)
+        else t.fee * (t.usd_amount / t.amount)
+    end as tms_provider_fixed_fee_usd,
     ifnull(t.provider_tax_fee, 0) as tms_provider_tax_fee,
     iff(t.provider_tax_fee_currency = 'USD', tms_provider_tax_fee, tms_provider_tax_fee / nullif(tms_conversion_live_rate, 0)) as tms_provider_tax_fee_usd,
     iff(p.currency = t.currency, false, true) as is_provider_running_fx_conversion,
@@ -161,7 +170,7 @@ select
     iff(r.revenue_in_usd > 0, r.revenue_in_usd, 0) as fintech_revenue_usd,
     (tms_provider_fixed_fee_usd + tms_provider_tax_fee_usd + provider_fx_spread_fee + provider_fx_fee_diff_live_rate + impact_diff_rate_platform_vs_tms) as fintech_cost_usd,
     (fintech_revenue_usd - fintech_cost_usd) as fintech_margin_usd,
-    (initial_withdrawal_amount_usd - total_cashout_usd - fintech_margin_usd) as final_cash_gap_reconciliation_usd,
+    round((initial_withdrawal_amount_usd - total_cashout_usd - fintech_margin_usd), 2) as final_cash_gap_reconciliation_usd,
 
     -- Booleans
     t.is_reconciled as tms_is_reconciled,

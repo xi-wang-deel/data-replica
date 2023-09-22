@@ -290,4 +290,60 @@ view: fact_hourly_report {
       hourly_report_id, type, created_date, status, total_usd, description ]
     description: "Sum of total USD amount where type = 'off_boarding_fee' and invoice is paid."
   }
+
+  measure: sum_offcycle_fee_usd {
+    type: sum
+    sql:  case when ${type} = 'offcycle' then ${total_usd} end ;;
+    value_format_name: usd
+    drill_fields: [contract_id, contractor.first_name, contractor.last_name,
+      hourly_report_id, type, created_date, status, total_usd, description ]
+    description: "Sum of total USD amount where type = 'offcycle'."
+}
+
+  measure: sum_management_fee {
+    type: sum
+    sql:  case when ${type} = 'management_fee' then ${total} end ;;
+    value_format_name: usd
+    drill_fields: [contract_id, contractor.first_name, contractor.last_name,
+      hourly_report_id, type, created_date, status, total, description ]
+    description: "Sum of total amount where type = 'management_fee'."
+  }
+
+
+  measure: sum_management_fee_usd {
+    type: sum
+    sql:  case when ${type} = 'management_fee' then ${total_usd} end ;;
+    value_format_name: usd
+    drill_fields: [contract_id, contractor.first_name, contractor.last_name,
+      hourly_report_id, type, created_date, status, total_usd, description ]
+    description: "Sum of total USD amount where type = 'management_fee'."
+  }
+
+  measure: sum_health_insurance_fee {
+    type: sum
+    sql:  case when ${type} = 'health_insurance_fee' then ${total} end ;;
+    value_format_name: usd
+    drill_fields: [contract_id, contractor.first_name, contractor.last_name,
+      hourly_report_id, type, created_date, status, total, description ]
+    description: "Sum of total amount where type = 'health_insurance_fee'."
+  }
+
+  measure: sum_additional_fee {
+    type: sum
+    sql:  case when ${type} = 'additional_fee' then ${total} end ;;
+    value_format_name: usd
+    drill_fields: [contract_id, contractor.first_name, contractor.last_name,
+      hourly_report_id, type, created_date, status, total, description ]
+    description: "Sum of total amount where type = 'additional_fee'."
+  }
+
+
+  measure: sum_additional_fee_usd {
+    type: sum
+    sql:  case when ${type} = 'additional_fee' then ${total_usd} end ;;
+    value_format_name: usd
+    drill_fields: [contract_id, contractor.first_name, contractor.last_name,
+      hourly_report_id, type, created_date, status, total_usd, description ]
+    description: "Sum of total USD amount where type = 'additional_fee'."
+  }
 }

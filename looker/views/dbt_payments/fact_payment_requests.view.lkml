@@ -62,6 +62,16 @@ view: fact_payment_requests {
     sql: ${TABLE}."IS_OCP" ;;
   }
 
+  dimension: is_payment_retried {
+    type: yesno
+    sql: ${TABLE}."IS_PAYMENT_RETRIED" ;;
+  }
+
+  dimension: is_paid_via_api {
+    type: yesno
+    sql: ${TABLE}."IS_PAID_VIA_API" ;;
+  }
+
   dimension: legal_entity_id {
     type: number
     sql: ${TABLE}."LEGAL_ENTITY_ID" ;;
@@ -89,6 +99,11 @@ view: fact_payment_requests {
       year
     ]
     sql: ${TABLE}."MAX_ARRIVAL_TIME" ;;
+  }
+
+  dimension: number_of_retries {
+    type: number
+    sql: ${TABLE}."NUMBER_OF_RETRIES" ;;
   }
 
   dimension: package_name {
@@ -139,6 +154,11 @@ view: fact_payment_requests {
   dimension: payroll_id {
     type: string
     sql: ${TABLE}."PAYROLL_ID" ;;
+  }
+
+  dimension: method_uuid {
+    type: string
+    sql: ${TABLE}."METHOD_UUID" ;;
   }
 
   dimension: payroll_is_offcycle {
@@ -196,6 +216,34 @@ view: fact_payment_requests {
       year
     ]
     sql: ${TABLE}."REQUEST_DELETED_AT" ;;
+  }
+
+  dimension_group: request_first_retried {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."REQUEST_FIRST_RETRIED_AT" ;;
+  }
+
+  dimension_group: request_last_retried {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."REQUEST_LAST_RETRIED_AT" ;;
   }
 
   dimension: request_id {
@@ -290,6 +338,31 @@ view: fact_payment_requests {
     sql: ${request_id}  ;;
   }
 
+  measure: count_retried_requests {
+    type: count_distinct
+    sql: ${request_id}  ;;
+    filters: [is_payment_retried: "yes"]
+  }
+
+  measure: count_paid_via_api {
+    type: count_distinct
+    sql: ${request_id}  ;;
+    filters: [is_paid_via_api: "yes"]
+  }
+
+  measure: count_paid_manually {
+    type: count_distinct
+    sql: ${request_id}  ;;
+    filters: [is_paid_via_api: "no"]
+  }
+
+  measure: count_retried_packages {
+    type: count_distinct
+    description: "A package is considered retried if any of the payment requests in it was retried"
+    sql: ${package_id}  ;;
+    filters: [is_payment_retried: "yes"]
+  }
+
   measure: count_completed {
     type: count_distinct
     sql: case when ${status} = 'COMPLETED' then ${request_id} end  ;;
@@ -322,6 +395,27 @@ view: fact_payment_requests {
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
     sql: case when ${status} = 'COMPLETED' then ${amount_usd} end ;;
     description: "Total amount paid in USD (where status was completed)"
+  }
+
+  measure: percentage_of_retried_requests {
+    type: number
+    description: "Percentage of requests that has been retried at least once"
+    value_format_name: "percent_4"
+    sql: DIV0(${count_retried_requests}, ${count_request_ids});;
+  }
+
+  measure: percentage_of_retried_packages {
+    type: number
+    description: "Percentage of packages that contained at least one retried payment request"
+    value_format_name: "percent_2"
+    sql: DIV0(${count_retried_packages}, ${count_packages});;
+  }
+
+  measure: percentage_of_paid_via_api {
+    type: number
+    description: "Percentage of requests that has been paid via API"
+    value_format_name: "percent_2"
+    sql: DIV0(${count_paid_via_api}, ${count_request_ids});;
   }
 
 }

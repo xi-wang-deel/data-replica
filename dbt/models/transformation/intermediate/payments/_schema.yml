@@ -190,6 +190,10 @@ models:
         description: |
           {{ doc("deel_public_withdrawal__settlement_currency") }}
 
+      - name: payments_method_uuid
+        description: |
+           {{ doc("deel_public_withdrawal__payments_method_uuid") }}
+
       - name: transaction_currency_with_crypto
         description: |
           Currency of the internal Deel transaction in the transaction table taking crypto into account
@@ -539,3 +543,101 @@ models:
       - name: type
         description: |
           {{ doc("deel_public_client_balance_transactions__type") }}
+
+  - name: int_invoice_event_log
+    description: |
+      Data Owner: Elijah Evans, Analytics Engineering Team
+      
+      Slack Channel ID: C0514AZSN9Z
+
+      DEV Owner: Pay-in
+
+      This table creates an invoice event log for a subset of fields on an invoice. 
+
+    columns:
+      - name: unique_key
+        description: "Unique key for each row"
+        tests:
+          - unique
+          - not_null
+
+  - name: int_payments_method
+    description: |
+      
+      Data Owner: Bohdan Karasov, Connectivity & Fintech
+
+      DEV Owner: Pay-out
+
+      This model is for adding profile_id to each method that is depends on client_type.
+
+    columns:
+      - name: payment_method_id
+        description: |
+          {{ doc("deel_payments_method__id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: payment_method_uuid
+        description: |
+          {{ doc("deel_payments_method__uuid") }}
+
+      - name: payment_method_chain_id
+        description: |
+          {{ doc("deel_payments_method__method_chain_id") }}
+
+      - name: status
+        description: |
+          {{ doc("deel_payments_method__status") }}
+
+      - name: provider
+        description: |
+          {{ doc("deel_payments_method__provider") }}
+
+      - name: client_ref
+        description: |
+          {{ doc("deel_payments_method__client_ref") }}
+
+      - name: provider_ref
+        description: |
+          {{ doc("deel_payments_method__provider_ref") }}
+
+      - name: is_default
+        description: |
+          {{ doc("deel_payments_method__default") }}
+
+      - name: is_active_version
+        description: |
+          {{ doc("deel_payments_method__is_active_version") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_payments_method__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_payments_method__updated_at") }}
+
+      - name: archived_at
+        description: |
+          {{ doc("deel_payments_method__archived_at") }}
+
+      - name: method_name
+        description: |
+          {{ doc("deel_payments_method__method_name") }}
+
+      - name: client_type
+        description: |
+          {{ doc("deel_payments_method__client_type") }}
+
+      - name: funds_distribution
+        description: |
+          {{ doc("deel_payments_method__funds_distribution") }}
+
+      - name: profile_id
+        description: |
+          {{ doc("int_payments_method__profile_id") }}
+
+      - name: country_code
+        description: |
+          {{ doc("deel_payments_method__country_code") }}

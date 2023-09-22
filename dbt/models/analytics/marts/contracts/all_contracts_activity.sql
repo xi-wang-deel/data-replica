@@ -1,11 +1,11 @@
 --all_contracts_activity.sql
 {{
   config(
-    materialized= 'incremental',
+    materialized= 'table',
     unique_key = 'unique_key',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'contracts',
-    tags = ['daily']
+    tags = ['bi_daily']
   )
 }}
 
@@ -21,9 +21,6 @@ with date_base as (
     from {{ ref('dim_date') }}
     where true
         and date <= current_date()
-        {% if is_incremental() %}
-        and date >= (select max(date) from {{ this }})
-        {% endif %}
 ),
 
 
@@ -31,13 +28,26 @@ contract_activation_details as (
     select
         ad.contract_oid,
         c.contract_id,
+        c.client_profile_id,
+        c.client_legal_entity_id,
+        bt.organization_id,
         c.contract_type_main,
         ad.contract_type_group,
+        scs.contract_id is not null as is_shielded,
+        eor.is_internal,
         ad.activated_at,
         ad.deactivated_at
     from {{ ref('int_all_contracts_activation_dates') }} as ad
         left join {{ ref('stg_deel_public__contract') }} as c
             on ad.contract_oid = c.contract_oid
+        left join {{ ref('base_team') }} as bt
+            on c.team_id = bt.team_id
+        left join {{ ref('stg_deel_public__shield_contracts') }} scs
+            on scs.contract_id = c.contract_id
+        left join {{ ref('base_eor_contracts') }} ec
+            on ec.contract_id = c.contract_id
+        left join {{ ref('stg_deel_public_eor__eors') }} as eor
+            on eor.eor_id = ec.eor_id
 ),
 
 final as (
@@ -47,6 +57,11 @@ final as (
         d.is_month_last_day_or_now,
         c.contract_oid,
         c.contract_id,
+        c.client_profile_id,
+        c.client_legal_entity_id,
+        c.organization_id,
+        c.is_shielded,
+        c.is_internal,
         c.contract_type_main,
         c.contract_type_group
     from date_base as d

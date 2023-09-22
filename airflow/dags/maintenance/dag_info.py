@@ -1,13 +1,13 @@
 import re
 import logging
 import datetime
+import snowflake.connector as sc
 from airflow.models import DagBag, Variable
 from cron_descriptor import get_description
 from airflow import DAG
 from airflow.operators.python import PythonOperator
-from snowflake_utils import snowflake_connection
-import snowflake.connector as sc
-from slack_utils import slack_alert
+from deel_custom_packages.utils.snowflake_utils import snowflake_connection
+from deel_custom_packages.utils.slack_utils import slack_alert
 
 """
 This DAG is collects relevant data for all airflow dags, such as schedule, has dbt commands, fivetran syncs etc.

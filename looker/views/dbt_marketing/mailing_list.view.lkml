@@ -28,6 +28,11 @@ view: mailing_list {
     sql: ${TABLE}."EMAIL" ;;
   }
 
+  dimension: job_title {
+    type: string
+    sql: ${TABLE}."JOB_TITLE" ;;
+  }
+
   dimension: ever_had_active_contract {
     type: yesno
     sql: ${TABLE}."EVER_HAD_ACTIVE_CONTRACT" ;;

@@ -3,7 +3,7 @@
 {{
   config(
     materialized = 'table',
-    unique_key = '',
+    unique_key = 'engage_org_profile_id',
     schema = 'deel_engage',
     tags = ['hourly']
   )
@@ -12,16 +12,19 @@
 with deel_profiles as (
     select
         p.engage_org_profile_id,
-        p.external_id as deel_work_email,
+        u.email as deel_work_email,
         p.reports_to_id,
         p.first_name || ' ' || p.last_name as name,
         p.job_title,
         cd.name as department
     from
         {{ ref('stg_roots_engage_org__profile') }} as p
+        left join {{ ref('stg_roots_engage_org__user') }} as u
+            on u.engage_org_user_id = p.user_id
         left join {{ ref('stg_roots_engage_org__company_department') }} as cd
             on p.department_id = cd.engage_org_department_id
-    where p.company_id = '9c944a1b-d86c-4b8f-921a-ee0ebe5525ff'
+    where p.company_id = '9c944a1b-d86c-4b8f-921a-ee0ebe5525ff' --and p.is_authorized = true
+    qualify row_number() over(partition by p.external_id order by p.created_at desc) = 1
 ),
 
 final as (
@@ -45,3 +48,4 @@ final as (
 
 select *
 from final
+where deel_work_email is not null

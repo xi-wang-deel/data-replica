@@ -14,6 +14,13 @@ Surrogate key representing a current assigned organization per CSM/OBM, or a tas
 
 
 
+{% docs churn_and_retention__is_org_vitally_churn_noted %}
+Returns True if the given organization has a vitally Churned Client note created in the given month.
+{% enddocs %}
+
+
+
+
 {% docs vitally_projects_api__project_org_country_key %}
 Surrogate key created from a combination of organization_id and country_name. This field is utilized to join to the CSAT dataset that is connected to Vitally Projects for Global Payroll.
 {% enddocs %}

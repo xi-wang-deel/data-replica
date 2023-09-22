@@ -46,6 +46,6 @@ explore: rpt_deel_user_conversations {
     type:  left_outer
     relationship: many_to_one
     sql_on: ${salesforce_accounts.account_owner_id_current} = ${salesforce_users_daily.user_id}
-      and ${salesforce_users_daily.partition_date} = current_date - 1;;
+      and ${salesforce_users_daily.partition_date} = ${salesforce_users_daily.max_partition_date};;
   }
 }

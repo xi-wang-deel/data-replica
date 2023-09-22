@@ -73,7 +73,10 @@ aggregated as (
         max(campaign_id) as campaign_id,
         sum(num_clicks) as num_clicks,
         sum(num_impressions) as num_impressions,
-        sum(cost) as cost
+        sum(cost) as cost,
+        sum(num_platform_engagements) as num_platform_engagements,
+        sum(num_platform_form_submissions) as num_platform_form_submissions,
+        sum(num_platform_video_views) as num_platform_video_views
     from unioned
     {{ dbt_utils.group_by(n=6) }}
 ),

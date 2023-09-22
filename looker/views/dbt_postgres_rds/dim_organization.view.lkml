@@ -323,6 +323,11 @@ view: dim_organization {
     sql: ${TABLE}."CSM" ;;
   }
 
+  dimension: credit_control_email {
+    type: string
+    sql: ${TABLE}."CREDIT_CONTROL_EMAIL" ;;
+  }
+
   dimension: was_eor_healthcare_ever_offered {
     type: yesno
     sql: ${TABLE}."WAS_EOR_HEALTHCARE_EVER_OFFERED" ;;

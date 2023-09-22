@@ -1,19 +1,29 @@
 {{ config(
-    materialized = "table",
+    materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = "treasury",
-    tags = ["postgres_rds_dimensions", "hourly", "transform"]
+    schema = 'treasury',
+    tags = ['postgres_rds_dimensions', 'hourly', 'transform']
 ) }}
 
 select
+    -- IDs
     financial_institution_id,
-    created_at,
+    -- Strings
     country,
-    zip_code,
     address,
     city,
     type,
     legal_name,
     provider,
-    state
+    state,
+    -- Numerics
+    zip_code,
+    -- Booleans
+
+    -- Dates
+    created_at
+    -- Timestamps
+
+    -- Semi-structured data
+
 from {{ ref('stg_deel_treasury__institutions') }}

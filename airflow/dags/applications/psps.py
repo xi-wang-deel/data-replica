@@ -5,8 +5,8 @@ from airflow.utils.task_group import TaskGroup
 from fivetran_provider.operators.fivetran import FivetranOperator
 from fivetran_provider.sensors.fivetran import FivetranSensor
 
-from slack_utils import slack_alert
-from dbt_utils import DbtTaskGenerator
+from deel_custom_packages.utils.slack_utils import slack_alert
+from deel_custom_packages.utils.dbt_utils import DbtTaskGenerator
 
 
 default_args = {

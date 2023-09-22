@@ -18,21 +18,21 @@ view: attribution {
     group_label: "UTM Parameters"
     description: "Filter to check if medium is one of mediums that are defined in campaign name generator"
     type: yesno
-    sql: ${utm_medium} in ('organic','referral','nonpaid','article','free-company-profile','contributed-content','display','email-sequence','email','intent-data','native-ads','organic-social','paid-company-listing','paid-content-syndication','paid-listicle','paid-lead-buy','paid-search','paid-social','paid-video','pdf','podcast','sponsored-newsletter','webinar','tradeshow','tradeshow-sponsorship','tradeshow-attendance-only','event','hosted-deel-event','partner','in-app','self-signup','organic-community') ;;
+    sql: ${utm_medium} in ('article','free-company-profile','contributed-content','display','email-sequence','email','intent-data','native-ads','ooh','organic-social','paid-company-listing','paid-content-syndication','paid-listicle','paid-lead-buy','paid-search','paid-social','paid-video','pdf','podcast','sponsored-newsletter','sponsored-post','webinar','tradeshow','tradeshow-sponsorship','tradeshow-attendance-only','event','hosted-deel-event','partner','in-app','self-signup','organic-community') ;;
   }
 
   dimension: is_acceptable_source {
     group_label: "UTM Parameters"
     description: "Filter to check if source is one of mediums that are defined in campaign name generator"
     type: yesno
-    sql: ${utm_source} in ('direct','self-referrer','organic','quora','capterra','g2','trustpilot','globalpayrollassociation','producthunt','hubspot.com','google','thetradedesk','yahoo-jp','outreach','hs_automation','hs_email','sendgrid','clearbit','outbrain','taboola','yahoo-ads','facebook','instagram','linkedin','reddit','tiktok','twitter','youtube','threads','sourceforge','madison-logic','matchr','mvf-global','natural_intelligence','peoplemanagingpeople','selectsoftwarereviews','shortlister','hrlineup','recruiterslineup','bing','blind-ads','gated_assets','external_invoice','20vc','cfotrends','cooupdate','digitalworkplacetrends','hitechedge','hr-morning','hrpronews','inside.com','insideoffice','owler','paved','personnel-today','slidebean','smartbriefcfos','trendsvc','hrbrew','ceotrends','enterprisewebpro','ere','eemagazine','dch','hrm','hr-nz','webinar','tradeshow','tradeshow-sponsorship','tradeshow-attendance-only','event','hosted-deel-event','partner','in-app','self-signup','slack') ;;
+    sql: ${utm_source} in ('direct','self-referrer','organic','quora','capterra','g2','trustpilot','globalpayrollassociation','producthunt','hubspot.com','google','thetradedesk','yahoo-jp','outreach','hs_automation','hs_email','sendgrid','sales_gmail','clearbit','outbrain','taboola','yahoo-ads','ooh','facebook','instagram','linkedin','reddit','tiktok','twitter','youtube','threads','sourceforge','madison-logic','demand-works','matchr','mvf-global','natural_intelligence','peoplemanagingpeople','selectsoftwarereviews','shortlister','hrlineup','recruiterslineup','selecthub','techno-advice','bing','blind-ads','gated_assets','external_invoice','raconteur','20vc','build-raise-scale','caliberhr','ceotrends','cfotrends','cooupdate','dch','digitalworkplacetrends','eemagazine','enterprisewebpro','ere','failory','hitechedge','houcks','hrci','hrdive','hr-morning','hr-nz','hr-brew','hrm','hrpronews','hrreview','human-times','inside.com','insideoffice','owler','paved','personnel-today','pitch-club','slidebean','smartbriefcfos','trendsvc','founderspass','webinar','tradeshow','tradeshow-sponsorship','tradeshow-attendance-only','event','hosted-deel-event','partner','in-app','self-signup','slack') ;;
   }
 
   dimension: is_paid_medium_source {
     group_label: "UTM Parameters"
     description: "Filter to check if medium is reported on paid marketing performance explore. Please use that explore for this kind of medium"
     type: yesno
-    sql: ${utm_medium} in ('article','display','native-ads','paid-company-listing','paid-content-syndication','paid-listicle','paid-lead-buy','paid-search','paid-social','paid-video','podcast','sponsored-newsletter') ;;
+    sql: ${utm_medium} in ('article','display','native-ads','paid-company-listing','paid-content-syndication','paid-listicle','paid-lead-buy','paid-search','paid-social','paid-video','podcast','sponsored-newsletter','sponsored-post') ;;
   }
 
   dimension: utm_medium_group {
@@ -49,9 +49,9 @@ view: attribution {
     description: "Paid mediums are article, display, native-ads, paid-company-listing, paid-content-syndication, paid-listicle, paid-lead-buy, paid-search, paid-social and paid-video, sponsored-newsletter."
     type: string
     sql:case --new mediums
-        when ${TABLE}."UTM_MEDIUM" in ('contributed-content', 'email-sequence', 'email', 'intent-data', 'podcast', 'webinar', 'tradeshow', 'tradeshow-sponsorship', 'tradeshow-attendance-only', 'event', 'hosted-deel-event', 'partner', 'in-app', 'self-signup') then 'nonpaid'
-        when ${TABLE}."UTM_MEDIUM" in ('free-company-profile', 'organic-social', 'pdf') then 'organic'
-        when ${TABLE}."UTM_MEDIUM" in ('article','display','native-ads','paid-company-listing','paid-content-syndication','paid-listicle','paid-lead-buy','paid-search','paid-social','paid-video','podcast','sponsored-newsletter') then 'paid'
+        when ${TABLE}."UTM_MEDIUM" in ('contributed-content', 'email-sequence', 'email', 'intent-data', 'ooh', 'webinar', 'tradeshow', 'tradeshow-sponsorship', 'tradeshow-attendance-only', 'event', 'hosted-deel-event', 'partner', 'in-app', 'self-signup') then 'nonpaid'
+        when ${TABLE}."UTM_MEDIUM" in ('free-company-profile', 'organic-social', 'pdf', 'organic-community') then 'organic'
+        when ${TABLE}."UTM_MEDIUM" in ('article','display','native-ads','paid-company-listing','paid-content-syndication','paid-listicle','paid-lead-buy','paid-search','paid-social','paid-video','podcast','sponsored-newsletter','sponsored-post') then 'paid'
         --old mediums. They will be supported until 1st of August.
         when ${TABLE}."UTM_MEDIUM" in ('nonpaid', 'referral', 'email sequence', 'email-blast', 'copy_mail', 'survey') then 'nonpaid'
         when ${TABLE}."UTM_MEDIUM" in ('direct', 'organic', 'social', 'content', 'banner') then 'organic'
@@ -89,7 +89,7 @@ view: attribution {
         when ${TABLE}."UTM_MEDIUM" = 'paid-company-listing' then 'paid-company-listing'
         when ${TABLE}."UTM_MEDIUM" = 'sponsored-newsletter' then 'sponsored-newsletter'
         when ${TABLE}."UTM_MEDIUM" = 'paid-content-syndication' then 'paid-content-syndication'
-        when ${TABLE}."UTM_MEDIUM" in ('paid-video', 'article', 'display', 'native-ads') then 'other_paid'
+        when ${TABLE}."UTM_MEDIUM" in ('article','display','native-ads','paid-lead-buy','paid-video','podcast') then 'other_paid'
         --old utm sources. They will be supported until 1st of August.
         when ${TABLE}."UTM_MEDIUM" = 'cpc' and ${TABLE}."UTM_SOURCE" = 'google' then 'paid-search / google'
         when ${TABLE}."UTM_MEDIUM" in ('cpc', 'cpm', 'paid') and ${TABLE}."UTM_SOURCE" = 'facebook' then 'paid-social / facebook'
@@ -198,11 +198,6 @@ view: attribution {
     sql: ${TABLE}."TOUCHPOINT_CATEGORY" ;;
   }
 
-  dimension: sf_campaign_name {
-    type: string
-    sql: ${TABLE}."SF_CAMPAIGN_NAME" ;;
-  }
-
   dimension: prospect_multiplier {
     hidden: yes
     type: number
@@ -222,42 +217,56 @@ view: attribution {
   dimension: mtd_prospect_flag  {
     type: yesno
     hidden: yes
-    sql: date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${TABLE}."PROSPECT_CREATED_AT" )  ;;
+    sql: date_part('day', CURRENT_TIMESTAMP) >= date_part('day', case when {% parameter date_approach %} in ('action', 'cohort', 'funnel') then ${TABLE}."PROSPECT_CREATED_AT"
+                                                                      else ${TABLE}."TOUCHED_AT" end )  ;;
   }
 
   dimension: mtd_mql_flag  {
     type: yesno
     hidden: yes
     sql: date_part('day', CURRENT_TIMESTAMP) >= date_part('day', case when {% parameter date_approach %} in ('action', 'cohort') then CAST(${TABLE}."MARKETING_QUALIFIED_AT" AS TIMESTAMP_NTZ)
-                                                                      else ${TABLE}."PROSPECT_CREATED_AT" end )  ;;
+                                                                      when {% parameter date_approach %} in ('funnel') then CAST(${TABLE}."PROSPECT_CREATED_AT" AS TIMESTAMP_NTZ)
+                                                                      else ${TABLE}."TOUCHED_AT" end )  ;;
   }
 
   dimension: mtd_swl_flag  {
     type: yesno
     hidden: yes
     sql: date_part('day', CURRENT_TIMESTAMP) >= date_part('day', case when {% parameter date_approach %} in ('action', 'cohort') then CAST(${TABLE}."SALES_WORKING_AT" AS TIMESTAMP_NTZ)
-                                                                      else ${TABLE}."PROSPECT_CREATED_AT" end)  ;;
+                                                                      when {% parameter date_approach %} in ('funnel') then CAST(${TABLE}."PROSPECT_CREATED_AT" AS TIMESTAMP_NTZ)
+                                                                      else ${TABLE}."TOUCHED_AT" end )  ;;
   }
 
   dimension: mtd_demo_booked_flag  {
     type: yesno
     hidden: yes
     sql: date_part('day', CURRENT_TIMESTAMP) >= date_part('day', case when {% parameter date_approach %} in ('action', 'cohort') then CAST(${TABLE}."FIRST_DEMO_DATE" AS TIMESTAMP_NTZ)
-                                                                      else ${TABLE}."PROSPECT_CREATED_AT" end)  ;;
+                                                                      when {% parameter date_approach %} in ('funnel') then CAST(${TABLE}."PROSPECT_CREATED_AT" AS TIMESTAMP_NTZ)
+                                                                      else ${TABLE}."TOUCHED_AT" end )  ;;
+  }
+
+  dimension: mtd_opp_created_flag  {
+    type: yesno
+    hidden: yes
+    sql: date_part('day', CURRENT_TIMESTAMP) >= date_part('day', case when {% parameter date_approach %} in ('action', 'cohort') then CAST(${TABLE}."OPPORTUNITY_CREATED_AT" AS TIMESTAMP_NTZ)
+                                                                      when {% parameter date_approach %} in ('funnel') then CAST(${TABLE}."PROSPECT_CREATED_AT" AS TIMESTAMP_NTZ)
+                                                                      else ${TABLE}."TOUCHED_AT" end )  ;;
   }
 
   dimension: mtd_sqo_flag  {
     type: yesno
     hidden: yes
     sql: date_part('day', CURRENT_TIMESTAMP) >= date_part('day', case when {% parameter date_approach %} in ('action', 'cohort') then CAST(${TABLE}."SALES_QUALIFIED_DATE" AS TIMESTAMP_NTZ)
-                                                                      else ${TABLE}."PROSPECT_CREATED_AT" end)  ;;
+                                                                      when {% parameter date_approach %} in ('funnel') then CAST(${TABLE}."PROSPECT_CREATED_AT" AS TIMESTAMP_NTZ)
+                                                                      else ${TABLE}."TOUCHED_AT" end )  ;;
   }
 
   dimension: mtd_closed_won_flag  {
     type: yesno
     hidden: yes
     sql: date_part('day', CURRENT_TIMESTAMP) >= date_part('day', case when {% parameter date_approach %} in ('action', 'cohort') then CAST(${TABLE}."OPPORTUNITY_CLOSE_DATE" AS TIMESTAMP_NTZ)
-                                                                      else ${TABLE}."PROSPECT_CREATED_AT" end)  ;;
+                                                                      when {% parameter date_approach %} in ('funnel') then CAST(${TABLE}."PROSPECT_CREATED_AT" AS TIMESTAMP_NTZ)
+                                                                      else ${TABLE}."TOUCHED_AT" end )  ;;
   }
 
   ##################
@@ -282,6 +291,12 @@ view: attribution {
     sql: case when date_trunc('month', ${TABLE}."PROSPECT_CREATED_AT") = date_trunc('month', ${TABLE}."FIRST_DEMO_DATE") then 1 end  ;;
   }
 
+  dimension: cohort_opp_created_flag  {
+    type: number
+    hidden: yes
+    sql: case when date_trunc('month', ${TABLE}."PROSPECT_CREATED_AT") = date_trunc('month', ${TABLE}."OPPORTUNITY_CREATED_AT") then 1 end  ;;
+  }
+
   dimension: cohort_sqo_flag  {
     type: number
     hidden: yes
@@ -303,12 +318,6 @@ view: attribution {
     group_label: "IDs"
     type: string
     sql: ${TABLE}."TOUCHPOINT_ID" ;;
-  }
-
-  dimension: sf_campaign_id {
-    group_label: "IDs"
-    type: string
-    sql: ${TABLE}."SF_CAMPAIGN_ID" ;;
   }
 
   dimension: prospect_id {
@@ -349,6 +358,25 @@ view: attribution {
   dimension: opportunity_type {
     type: string
     sql: ${TABLE}."OPPORTUNITY_TYPE" ;;
+  }
+
+  dimension: salesforce_campaign_id {
+    group_label: "Salesforce Campaign Details"
+    type: string
+    sql: ${TABLE}."SALESFORCE_CAMPAIGN_ID" ;;
+  }
+
+  dimension: salesforce_campaign_name {
+    group_label: "Salesforce Campaign Details"
+    type: string
+    sql: ${TABLE}."SALESFORCE_CAMPAIGN_NAME" ;;
+  }
+
+  dimension: gated_content_name {
+    group_label: "Salesforce Campaign Details"
+    type: string
+    sql: SPLIT_PART(${TABLE}."SALESFORCE_CAMPAIGN_NAME", '_', 3) ;;
+    description: "Gated content name is extracted from salesforce campaign name. Third element of campaign name by underscore indicates content name."
   }
 
   ################
@@ -416,6 +444,24 @@ view: attribution {
     convert_tz: no
     datatype: date
     sql: ${TABLE}."FIRST_DEMO_DATE" ;;
+  }
+
+  dimension_group: opportunity_created {
+    view_label: "Milestones"
+    type: time
+    timeframes: [
+      raw,
+      time,
+      hour_of_day,
+      date,
+      day_of_week,
+      day_of_month,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."OPPORTUNITY_CREATED_AT" ;;
   }
 
   dimension_group: sales_qualified {
@@ -578,6 +624,18 @@ view: attribution {
       end ;;
   }
 
+  dimension: d_opp_created_date {
+    group_label: "Dynamic Dimension"
+    description: "Dynamic opportunity creation date. It will be updated with Period Component parameter."
+    sql:
+      case
+        when {% parameter period_component %} = 'Day' then  to_char(${opportunity_created_date})
+        when {% parameter period_component %} = 'Week' then  to_char(${opportunity_created_week})
+        when {% parameter period_component %} = 'Month' then to_char(${opportunity_created_month})
+        when {% parameter period_component %} = 'Quarter' then to_char(${opportunity_created_quarter})
+      end ;;
+  }
+
   dimension: d_sqo_date {
     group_label: "Dynamic Dimension"
     description: "Dynamic sales qualified opportunity date. It will be updated with Period Component parameter."
@@ -689,6 +747,20 @@ view: attribution {
     drill_fields: [drill_set*]
   }
 
+  measure: num_opp_created {
+    label: "# Opp Created"
+    description: "Count of Opportunities Created"
+    group_label: "Opportunity Conversions"
+    type: sum
+    sql:
+      case
+        when {% parameter date_approach %} = 'cohort' then ${opportunity_multiplier} * ${cohort_opp_created_flag}
+        else ${opportunity_multiplier}
+      end ;;
+    value_format_name: decimal_1
+    drill_fields: [drill_set*]
+  }
+
   measure: num_sales_qualified {
     label: "# SQO"
     description: "Count of Sales Qualified Opportunities"
@@ -770,6 +842,21 @@ view: attribution {
       end ;;
     value_format_name: decimal_1
     filters: [mtd_demo_booked_flag: "yes"]
+    drill_fields: [drill_set*]
+  }
+
+  measure: num_opp_created_mtd {
+    label: "# Opp Created MtD"
+    description: "Count of Opportunities Created - Month to Date"
+    group_label: "Opportunity Conversions"
+    type: sum
+    sql:
+      case
+        when {% parameter date_approach %} = 'cohort' then ${opportunity_multiplier} * ${cohort_opp_created_flag}
+        else ${opportunity_multiplier}
+      end ;;
+    value_format_name: decimal_1
+    filters: [mtd_opp_created_flag: "yes"]
     drill_fields: [drill_set*]
   }
 
@@ -866,6 +953,22 @@ view: attribution {
         ${num_demo_booked_mtd}
       {% else %}
         ${num_demo_booked}
+      {% endif %};;
+    value_format_name: decimal_1
+    drill_fields: [drill_set*]
+  }
+
+  measure: d_num_opp_created {
+    label: "# D Opp Created"
+    type: number
+    description: "Dynamic count of opportunities created. This measure is updated by Period Component parameter."
+    group_label: "Dynamic Measures"
+    label_from_parameter: metric_aggregation_level
+    sql:
+      {% if metric_aggregation_level._parameter_value == 'MTD' %}
+        ${num_opp_created_mtd}
+      {% else %}
+        ${num_opp_created}
       {% endif %};;
     value_format_name: decimal_1
     drill_fields: [drill_set*]

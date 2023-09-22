@@ -4,7 +4,8 @@
     materialized = 'table',
     database = env_var('SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB'),
     schema = 'gainsight',
-    tags = ['daily']
+    tags = ['gainsight'],
+    persist_docs = {'relation': true, 'columns': true}
 ) }}
 
 with eor_terminations as (
@@ -116,6 +117,8 @@ employee_agreement as (
     qualify row_number() over (partition by cs.contract_id order by cs.dbt_valid_from) = 1
 ),
 
+-----------------------
+-----------------------
 
 final as (
 
@@ -336,5 +339,6 @@ select
     timestamp,
     organization_id,
     profile_id,
+    tech_id,
     meta_data
 from final

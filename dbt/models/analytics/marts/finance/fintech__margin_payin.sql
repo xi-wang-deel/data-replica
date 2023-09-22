@@ -58,6 +58,19 @@ fact_invoices as (
     from {{ ref('fact_invoices') }}
 ),
 
+child_invoice_total_amount as (
+    select
+        parent_invoice_id as invoice_id,
+        sum(amount) as sum_child_invoice_amount,
+        sum(amount_usd) as sum_child_invoice_amount_usd
+    from
+        {{ ref('fact_invoices') }}
+    where
+        is_parent_invoice = false
+        and status in ('paid', 'refunded', 'cancelled', 'skipped', 'processing')
+    group by 1
+),
+
 final as (
     select
             -- IDs
@@ -79,6 +92,10 @@ final as (
         i.amount_usd,
         i.payment_amount,
         i.payment_amount_usd,
+        i.deel_fee,
+        i.deel_fee * (i.payment_amount_usd / i.payment_amount) as deel_fee_usd,
+        ci.sum_child_invoice_amount,
+        ci.sum_child_invoice_amount_usd,
         r.fx_payin_spread,
         r.fx_payin_spread_usd,
         r.payin_provider_fixed_revenue,
@@ -93,8 +110,8 @@ final as (
         r.fintech_revenue_usd,
         r.service_fees_revenue,
         r.service_fees_revenue_usd,
-        (i.payment_amount - i.amount - r.service_fees_revenue - r.shield_revenue - r.fintech_revenue) as fintech_revenue_reconciliation,
-        (i.payment_amount_usd - i.amount_usd - r.service_fees_revenue_usd - r.shield_revenue_usd - r.fintech_revenue_usd) as fintech_revenue_reconciliation_usd,
+        round((i.payment_amount - i.amount - i.deel_fee - r.fintech_revenue), 2) as fintech_revenue_reconciliation,
+        round((i.payment_amount_usd - i.amount_usd - deel_fee_usd - r.fintech_revenue_usd), 2) as fintech_revenue_reconciliation_usd,
         t.total_fees,
         t.total_fees * (t.total_cashin_usd / t.total_cashin) as total_fees_usd,
         t.total_cashin,
@@ -115,6 +132,8 @@ final as (
             on t.deel_platform_id = i.invoice_id
         left join {{ ref('dim_treasury_account') }} as a
             on a.financial_account_id = t.financial_account_id
+        left join child_invoice_total_amount as ci
+            on i.invoice_id = ci.invoice_id
     where 1 = 1
         and i.is_parent_invoice = true
         and i.type not in ('REFUND_STATEMENT', 'CREDIT_NOTE')

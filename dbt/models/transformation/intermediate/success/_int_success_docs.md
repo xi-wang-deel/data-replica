@@ -245,6 +245,10 @@ Returns TRUE if assigned sf_csm_id value belongs to a salesforce user with sub_d
 Boolean to mark whether the organization had at least 1 active wework pass at a given point in time.
 {% enddocs %}
 
+{% docs fact_churn_and_retention__is_org_jira_client_escalated %} 
+Returns TRUE if an Organization has a Client Escalation ticket created in JIRA during the given month. Utilzing only Issue Types in ('Scale Client Escalations', 'Client Escalation').
+{% enddocs %}
+
 {% docs fact_churn_and_retention__is_org_hofy %}
 Boolean to mark whether the organization had at least 1 active hofy equipment at a given point in time.
 {% enddocs %}

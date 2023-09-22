@@ -350,6 +350,19 @@ explore: integrations_hris_time_offs {
 
 explore: dim_custom_data_reports {
   label: "Custom Data Reports"
+  join: dim_profile {
+    view_label: "Client Profile"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${dim_custom_data_reports.client_profile_id} = ${dim_profile.profile_id} ;;
+  }
+
+  join: dim_organization {
+    view_label: "Organization"
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${dim_profile.last_organization_id} = ${dim_organization.organization_id} ;;
+  }
   }
 
 explore: salary_insights {
@@ -855,14 +868,14 @@ explore: deel_pto_zendesk_assignments {
     sql_on: ${deel_pto_zendesk_assignments.employee_deel_email} = ${zendesk_users.email} ;;
   }
 
-  join: dim_deel_org_chart_relationships {
-    view_label: "Deel Pto Zendesk Assignments"
-    from: dim_deel_org_chart_relationships
-    type: left_outer
-    sql_on: ${deel_pto_zendesk_assignments.employee_deel_email} = ${dim_deel_org_chart_relationships.child_profile_work_email} ;;
-    relationship: many_to_one
-    fields: [dim_deel_org_chart_relationships.ops_view_pure_set*]
-  }
+ #join: dim_deel_org_chart_relationships {
+ #  view_label: "Deel Pto Zendesk Assignments"
+ #  from: dim_deel_org_chart_relationships
+ #  type: left_outer
+ #  sql_on: ${deel_pto_zendesk_assignments.employee_deel_email} = ${dim_deel_org_chart_relationships.child_profile_work_email} ;;
+ #  relationship: many_to_one
+ #  fields: [dim_deel_org_chart_relationships.ops_view_pure_set*]
+ #}
 
   join: tickets {
     type: left_outer
@@ -901,14 +914,14 @@ explore: deel_pto_jira_reassignments {
     sql_on: ${deel_pto_jira_reassignments.profile_id} = ${deel_employee_profile.profile_id} ;;
   }
 
-  join: dim_deel_org_chart_relationships {
-    view_label: "Deel Pto Jira Reassignments"
-    from: dim_deel_org_chart_relationships
-    type: left_outer
-    sql_on: ${deel_pto_jira_reassignments.employee_deel_email} = ${dim_deel_org_chart_relationships.child_profile_work_email} ;;
-    relationship: many_to_one
-    fields: [dim_deel_org_chart_relationships.ops_view_pure_set*]
-  }
+ #join: dim_deel_org_chart_relationships {
+ #  view_label: "Deel Pto Jira Reassignments"
+ #  from: dim_deel_org_chart_relationships
+ #  type: left_outer
+ #  sql_on: ${deel_pto_jira_reassignments.employee_deel_email} = ${dim_deel_org_chart_relationships.child_profile_work_email} ;;
+ #  relationship: many_to_one
+ #  fields: [dim_deel_org_chart_relationships.ops_view_pure_set*]
+ #}
 
   join: jira_tickets {
     from: fact_jira_issues

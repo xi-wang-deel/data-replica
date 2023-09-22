@@ -1069,19 +1069,6 @@ view: fact_organization_activity {
     drill_fields: []
   }
 
-  dimension: h_shield_msas_active {
-    type: number
-    hidden: yes
-    sql: ${TABLE}."SHIELD_MSAS_ACTIVE" ;;
-  }
-
-  measure: shield_msas_active {
-    type: sum
-    group_label: "Contracts active"
-    sql: ${h_shield_msas_active} ;;
-    drill_fields: []
-  }
-
   dimension: h_shield_contracts_active {
     type: number
     hidden: yes

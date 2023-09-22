@@ -1,0 +1,149 @@
+view: fact_ops_workbench_tasks {
+  sql_table_name: "DBT_WORKBENCH"."FACT_OPS_WORKBENCH_TASKS" ;;
+
+## Owner: Bohdan Karasov
+## Created date: 2023-09-20
+## Description: This view stores information about WorkBench tasks that the Ops team needs to measure workflow performance that has been migrated to Admin.
+
+############
+#---SETS---#
+############
+
+#{
+  set: drill_details {
+    fields: [
+      task_id,
+      admin_link,
+      name
+    ]
+  }
+#}
+
+##################
+#---DIMENSIONS---#
+##################
+
+#{
+  dimension: task_id {
+    type: number
+    primary_key: yes
+    sql: ${TABLE}."TASK_ID" ;;
+    description: "Primary key"
+  }
+  dimension: admin_link {
+    sql: ${TABLE}."ADMIN_LINK" ;;
+    link: {
+      label: "Admin Link"
+      url: "{{ value }}"
+    }
+    description: "Concatenated link to access workbench task in admin directly"
+  }
+  dimension_group: assigned {
+    type: time
+    timeframes: [raw, time, date, week, month, quarter, year]
+    sql: CAST(${TABLE}."ASSIGNED_AT" AS TIMESTAMP_NTZ) ;;
+    description: "First time task was assigned to agent"
+  }
+  dimension: assignee_id {
+    type: number
+    sql: ${TABLE}."ASSIGNEE_ID" ;;
+    description: "The user that is assigned to the onboarding case, null if not assigned"
+  }
+  dimension_group: completed {
+    type: time
+    timeframes: [raw, time, date, week, month, quarter, year]
+    sql: CAST(${TABLE}."COMPLETED_AT" AS TIMESTAMP_NTZ) ;;
+    description: "Last time task status was changed to COMPLETED"
+  }
+  dimension_group: created {
+    type: time
+    timeframes: [raw, time, date, week, month, quarter, year]
+    sql: CAST(${TABLE}."CREATED_AT" AS TIMESTAMP_NTZ) ;;
+    description: "Time when task was created"
+  }
+  dimension: description {
+    type: string
+    sql: ${TABLE}."DESCRIPTION" ;;
+    description: "Task description, kind of the same as Jira ticket description"
+  }
+  dimension_group: escalated {
+    type: time
+    timeframes: [raw, time, date, week, month, quarter, year]
+    sql: CAST(${TABLE}."ESCALATED_AT" AS TIMESTAMP_NTZ) ;;
+    description: "First time task status was changed to ESCALATED"
+  }
+  dimension_group: moved_in_progress {
+    type: time
+    timeframes: [raw, time, date, week, month, quarter, year]
+    sql: CAST(${TABLE}."MOVED_IN_PROGRESS_AT" AS TIMESTAMP_NTZ) ;;
+    description: "First time task status was changed to IN_PROGRESS"
+  }
+  dimension_group: moved_to_do {
+    type: time
+    timeframes: [raw, time, date, week, month, quarter, year]
+    sql: CAST(${TABLE}."MOVED_TO_DO_AT" AS TIMESTAMP_NTZ) ;;
+    description: "First time task status was changed to TO_DO"
+  }
+  dimension: name {
+    type: string
+    sql: ${TABLE}."NAME" ;;
+    description: "Task name"
+  }
+  dimension: source_id {
+    type: number
+    sql: ${TABLE}."SOURCE_ID" ;;
+    description: "The source entity for which this task was created"
+  }
+  dimension: source_type {
+    type: string
+    sql: ${TABLE}."SOURCE_TYPE" ;;
+    description: "Model type of the associated entity based on sourceId"
+  }
+  dimension: status {
+    type: string
+    sql: ${TABLE}."STATUS" ;;
+    description: "Task status"
+  }
+#}
+
+#################
+#--- MEASURES ---#
+#################
+
+#{
+  measure: count_tasks {
+    type: count
+    drill_fields: [drill_details*]
+    description: "The number of tasks"
+    value_format_name: decimal_0
+  }
+  measure: avg_handling_time {
+    type: average
+    sql: datediff(minutes, ${moved_in_progress_raw}, ${completed_raw});;
+    drill_fields: [drill_details*]
+    description: "Time case was under IN PROGRESS till DONE status in minutes"
+    value_format_name: decimal_0
+  }
+  measure: avg_resolution_time {
+    type: average
+    sql: datediff(minutes, ${created_raw}, ${completed_raw});;
+    drill_fields: [drill_details*]
+    description: "Time from the creation to resolution in minutes"
+    value_format_name: decimal_0
+  }
+  measure: avg_escalated_time {
+    type: average
+    sql: datediff(minutes, ${escalated_raw}, ${completed_raw});;
+    drill_fields: [drill_details*]
+    description: "Time from the escalation to resolution in minutes"
+    value_format_name: decimal_0
+  }
+  measure: avg_first_assign_time {
+    type: average
+    sql: datediff(minutes, ${created_raw}, ${assigned_raw});;
+    drill_fields: [drill_details*]
+    description: "Time from the creation to first assign in minutes"
+    value_format_name: decimal_0
+  }
+}
+#}

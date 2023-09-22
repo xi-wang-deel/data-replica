@@ -241,20 +241,7 @@ view: fact_eor_contracts {
       time,
       date,
     ]
-    sql: case
-          when ${contract.completion_date_raw} < current_date() then nullif(least(
-            ifnull(${eor_contract_benefits.ended_raw}, '12/31/9000'),
-            ifnull(${eor_termination_flows.end_date_raw}, '12/31/9000'),
-            ifnull(${contract.completed_at_raw}, '12/31/9000'),
-            ifnull(${contract.completion_date_raw}, '12/31/9000')
-          ), '12/31/9000')
-          else nullif(least(
-            ifnull(${eor_contract_benefits.ended_raw}, '12/31/9000'),
-            ifnull(${eor_termination_flows.end_date_raw}, '12/31/9000'),
-            ifnull(${contract.completed_at_raw}, '12/31/9000')
-          ), '12/31/9000')
-        end
-        ;;
+    sql: ${fact_ba_benefits.end_at_raw};;
   }
 
   # FIELDS FOR I9 US VERIFICATION
@@ -394,7 +381,7 @@ view: fact_eor_contracts {
   dimension: benefit_class {
     type:  string
     group_label: "EOR Insurer fields"
-    sql: concat(coalesce(${organization.legal_company_name_clean}, ''), ' - ', coalesce(split_part(${provider_plan.name}, ' ', 1), '')) ;;
+    sql: concat(coalesce(${organization.legal_company_name_clean}, ''), ' - ', coalesce(split_part(${fact_ba_benefits.client_selected_plan_name}, ' ', 1), '')) ;;
   }
 
   dimension: benefit_effective_date {
@@ -460,19 +447,13 @@ view: fact_eor_contracts {
   dimension: deel_se_configured_health {
     type:  string
     group_label: "EOR Insurer fields"
-    sql: case when ${benefit_provider.name} ilike '%Soderberg & Partners%' then 'Yes' end ;;
+    sql: case when ${fact_ba_benefits.client_selected_provider_name} ilike '%Soderberg & Partners%' then 'Yes' end ;;
   }
 
   dimension: insurer_contract_status {
     type: string
     group_label: "EOR Insurer fields"
-    sql: case
-      when ${eor_benefit_end_date} <= current_date() then 'Terminated'
-      when ${contract.status} in ('in_progress', 'processing_payment') then 'Active'
-      when (${contract.status} in ('completed', 'cancelled', 'user_cancelled')
-        or ${eor_benefit_end_date} <= current_date()) then 'Terminated'
-      else 'Inactive'
-      end;;
+    sql: ${fact_ba_benefits.provider_custom_status} ;;
   }
 
   dimension: is_insurer_list {
@@ -712,6 +693,19 @@ view: fact_eor_contracts {
     description: "Indicates whether a contract has a related mobility management fee subscription, but doesn't necessarily indicate revenue."
   }
 
+  dimension_group: client_sign_sow_at {
+    type: time
+    timeframes: [
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."CLIENT_SIGN_SOW_AT" ;;
+  }
+
 
 
   dimension_group: deel_countersign_ea_at {
@@ -890,6 +884,21 @@ view: fact_eor_contracts {
     sql:  ${TABLE}."IS_EMPLOYEE_ONBOARDING_DELAYED" ;;
   }
 
+# EOR PRICING EXPERIMENT FLAG
+
+dimension: is_quote_sitting {
+  group_label: "EOR Pricing Experiment"
+  description: "If the quote has been sitting for more than 4 days without the SOW being signed by the client"
+  type: yesno
+  sql: iff(datediff('day', ${TABLE}."CREATED_AT", current_date) >= 4 AND ${client_sign_sow_at_date} IS null, true, false) ;;
+}
+
+  dimension: quote_sitting_period {
+    group_label: "EOR Pricing Experiment"
+    description: "How long the quote has been sitting for where is_quote_sitting dimension is true i.e. has been sitting for more than 4 days"
+    type: number
+    sql: iff(${is_quote_sitting} = TRUE, datediff('day', ${TABLE}."CREATED_AT", current_date), null) ;;
+  }
 
   ################
   #---  SETS  ---#

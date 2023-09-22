@@ -1,8 +1,8 @@
 {{ config(
-    materialized = "table",
+    materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = "treasury",
-    tags = ["postgres_rds_dimensions", "hourly", "transform"]
+    schema = 'treasury',
+    tags = ['postgres_rds_dimensions', 'hourly', 'transform']
 ) }}
 --- calculations for Treasury FX Exposure
 with b as (
@@ -13,7 +13,7 @@ with b as (
         array_agg(t.transaction_id) as transaction_id,
         max(t.created_at) as created_at
 from
-        {{ active_snapshot('transactions_snapshot') }} as t
+        {{ ref('stg_deel_treasury__transaction') }} as t
         join {{ ref('stg_deel_public__profile') }} as p
             on p.profile_id = t.profile_id
             and p.profile_type = 'contractor'
@@ -24,8 +24,21 @@ group by 1,2
 )
 
 select
+    -- IDs
+
+    -- Strings
+
+    -- Numerics
     b.currency,
     sum(b.total) as amount
+    -- Booleans
+
+    -- Dates
+
+    -- Timestamps
+
+    -- Semi-structured data
+
 from b
 group by b.currency
 having sum(b.total) != 0

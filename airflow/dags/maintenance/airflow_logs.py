@@ -8,9 +8,9 @@ from airflow.operators.bash import BashOperator
 from airflow.utils.db import create_session
 from airflow.decorators import dag, task
 
-from snowflake_utils import snowflake_connection
-from slack_utils import slack_alert
-from dbt_utils import DBT_CONFIG
+from deel_custom_packages.utils.snowflake_utils import snowflake_connection
+from deel_custom_packages.utils.slack_utils import slack_alert
+from deel_custom_packages.utils.dbt_utils import DBT_CONFIG
 
 
 default_args = {

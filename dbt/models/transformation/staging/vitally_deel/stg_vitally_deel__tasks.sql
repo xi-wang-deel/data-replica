@@ -27,6 +27,7 @@ with final as (
         -- Numerics
 
         -- Booleans
+        dayofweek(current_date) not in (0,7) as is_current_date_weekday,
 
         -- Dates
         due_date as task_due_date,

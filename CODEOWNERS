@@ -21,7 +21,7 @@
 
 /dbt/models/transformation/jira/ @JaviDeel @elijahsnave1 @trevor-pahigian
 
-/looker/views/dbt_jira/ @JaviDeel @elijahsnave1 @trevor-pahigian
+/looker/views/dbt_jira/ @JaviDeel @elijahsnave1 @trevor-pahigian @szturodeel @kborges-deel @bohdan-karasov-deel @dennis-luo-deel @javier-diez-deel
 
 /dbt/models/transformation/intermediate/jira/ @JaviDeel @elijahsnave1 @trevor-pahigian
 
@@ -30,7 +30,7 @@
 
 /dbt/models/transformation/zendesk/ @JaviDeel @elijahsnave1 @trevor-pahigian
 
-/looker/views/dbt_zendesk/ @JaviDeel @elijahsnave1 @trevor-pahigian
+/looker/views/dbt_zendesk/ @JaviDeel @elijahsnave1 @trevor-pahigian @szturodeel @kborges-deel @bohdan-karasov-deel @dennis-luo-deel @javier-diez-deel
 
 /dbt/models/analytics/marts/zendesk_deel/ @JaviDeel @elijahsnave1 @trevor-pahigian
 

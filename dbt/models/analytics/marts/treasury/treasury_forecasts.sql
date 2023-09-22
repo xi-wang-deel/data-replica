@@ -1,8 +1,8 @@
 {{ config(
-    materialized = "table",
+    materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = "treasury",
-    tags = ["postgres_rds_dimensions", "hourly", "transform"]
+    schema = 'treasury',
+    tags = ['postgres_rds_dimensions', 'hourly', 'transform']
 ) }}
 
 with conversion as (
@@ -15,19 +15,29 @@ with conversion as (
 )
 
 select
+    -- IDs
     f.forecast_id,
     f.financial_account_id,
     f.forecast_category_id,
+    -- Strings
     f.forecast_type,
-    f.amount,
     ta.currency_code,
+    -- Numerics
+    f.amount,
     round(f.amount / c.fx_rate, 2) as amount_usd,
     case
         when ta.currency_code = 'USD' then 1
         else c.fx_rate
     end as fx_rate,
+    -- Booleans
+
+    -- Dates
     f.forecast_date,
     f.created_at
+    -- Timestamps
+
+    -- Semi-structured data
+
 from {{ ref('stg_deel_treasury__forecasts') }} as f
 left join {{ ref('dim_treasury_account') }} as ta
     on ta.financial_account_id = f.financial_account_id

@@ -18,6 +18,7 @@ select
     account_number,
     withdrawal_method,
     client_method,
+    payments_method_uuid,
 
     -- Strings
     status,

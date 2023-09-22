@@ -1,17 +1,27 @@
 {{ config(
-    materialized = "table",
+    materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = "treasury",
-    tags = ["postgres_rds_dimensions", "hourly", "transform"]
+    schema = 'treasury',
+    tags = ['postgres_rds_dimensions', 'hourly', 'transform']
 ) }}
 
-select 
+select
+    -- IDs
     external_financial_account_id,
     external_legal_entity_id,
-    iban,
+    -- Strings
     name,
+    -- Numerics
+    iban,
     swift,
     account_number,
+    -- Booleans
+
+    -- Dates
+
+    -- Timestamps
     created_at,
     updated_at
+    -- Semi-structured data
+
 from {{ ref('stg_deel_treasury__external_accounts') }}

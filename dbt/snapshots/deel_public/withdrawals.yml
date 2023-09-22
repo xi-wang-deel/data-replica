@@ -1,0 +1,27 @@
+version: 2
+
+snapshots:
+  - name: deel_public__withdrawals_snapshot
+    description: |
+      Data Owner: Elijah Evans, Analytics Engineering Team
+
+      DEV Owner: Pay-out
+
+      This snapshot is for tracking historical logs from our deel_public.withdrawal data source in PostgreSQL.
+
+    columns:
+      - name: id
+        description: |
+          {{ doc("deel_public_withdrawal__id") }}
+        tests:
+          - unique:
+              where: "dbt_valid_to is null"
+          - not_null
+
+      - name: paid_at
+        description: |
+          {{ doc("deel_public_withdrawal__paid_at") }}
+
+      - name: status
+        description: |
+          {{ doc("deel_public_withdrawal__status") }}

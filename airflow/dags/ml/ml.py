@@ -1,7 +1,7 @@
 import datetime
 from airflow import DAG
-from dbt_utils import DbtTaskGenerator
-from slack_utils import slack_alert
+from deel_custom_packages.utils.dbt_utils import DbtTaskGenerator
+from deel_custom_packages.utils.slack_utils import slack_alert
 
 
 default_args = {

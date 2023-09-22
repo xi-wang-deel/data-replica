@@ -21,6 +21,7 @@ select
     u.authenticity_token,
     u.details,
     u.email,
+    u.standarized_deel_email,
     u.locale,
     u.notes,
     u.phone,
@@ -35,6 +36,9 @@ select
     u.pod_affiliation,
     u.profile_type,
     u.organization_name,
+    orga.department as assignee_department,
+    orga.manager_deel_work_email as assignee_direct_manager_email,
+    orga.manager_name as assignee_direct_manager_name,
 
     -- Numerics
     u.user_age,
@@ -65,4 +69,6 @@ select
 
 
 from
-     {{ ref('int_zendesk_support_deel__users') }} as u
+    {{ ref('int_zendesk_support_deel__users') }} as u
+left join {{ ref('int_deel_engage_deel_org_chart') }} as orga
+    on orga.deel_work_email = u.standarized_deel_email

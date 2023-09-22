@@ -74,6 +74,14 @@ status_duration as (
         sum(case when status = 'HRX to Execute' then date_diff_hours end) as total_hours_as_hrx_to_execute,
         sum(case when status = 'Escalated' then date_diff_hours end) as total_hours_as_escalated,
         sum(case when status = 'Approval Required' then date_diff_hours end) as total_hours_as_approval_required,
+        sum(case when status = 'Resolved on Branch' then date_diff_hours end) as total_hours_as_resolved_on_branch,
+        sum(case when status = 'Resolved' then date_diff_hours end) as total_hours_as_resolved,
+        sum(case when status = 'QA Blocked' then date_diff_hours end) as total_hours_as_qa_blocked,
+        sum(case when status = 'Not Started' then date_diff_hours end) as total_hours_as_not_started,
+        sum(case when status = 'In discovery' then date_diff_hours end) as total_hours_as_in_discovery,
+        sum(case when status = 'In Design' then date_diff_hours end) as total_hours_as_in_design,
+        sum(case when status = 'Parked' then date_diff_hours end) as total_hours_as_parked,
+        sum(case when status = 'Archive' then date_diff_hours end) as total_hours_as_archive,
         -- MORE STATUSES TO ADD HERE.
 
         -- Duration in business hours (excluding weekends)
@@ -103,6 +111,14 @@ status_duration as (
         sum(case when status = 'HRX to Execute' then date_diff_business_hours end) as total_business_hours_as_hrx_to_execute,
         sum(case when status = 'Escalated' then date_diff_business_hours end) as total_business_hours_as_escalated,
         sum(case when status = 'Approval Required' then date_diff_business_hours end) as total_business_hours_as_approval_required,
+        sum(case when status = 'Resolved on Branch' then date_diff_business_hours end) as total_business_hours_as_resolved_on_branch,
+        sum(case when status = 'Resolved' then date_diff_business_hours end) as total_business_hours_as_resolved,
+        sum(case when status = 'QA Blocked' then date_diff_business_hours end) as total_business_hours_as_qa_blocked,
+        sum(case when status = 'Not Started' then date_diff_business_hours end) as total_business_hours_as_not_started,
+        sum(case when status = 'In discovery' then date_diff_business_hours end) as total_business_hours_as_in_discovery,
+        sum(case when status = 'In Design' then date_diff_business_hours end) as total_business_hours_as_in_design,
+        sum(case when status = 'Parked' then date_diff_business_hours end) as total_business_hours_as_parked,
+        sum(case when status = 'Archive' then date_diff_business_hours end) as total_business_hours_as_archive,
         -- MORE STATUSES TO ADD HERE.
 
         -- Duration in hours (including weekends) only after the issue is added to a sprint

@@ -1,3 +1,5 @@
+-- rev_deel_cards_interchange.sql
+
 {{ config(
     materialized = 'table',
     schema = 'revenue',
@@ -47,7 +49,7 @@ transactions as (
         t.dbt_valid_from as valid_from
     from
         {{ date_snapshot('card_transactions_snapshot', 'card_transaction_id') }} t
-        join {{ date_snapshot('cards_snapshot', 'card_id') }} c
+        join {{ ref('stg_deel_cards__cards') }} c
             on t.card_id = c.card_id
         left join refunds r
             on t.card_transaction_id = r.original_card_transaction_id
@@ -93,7 +95,7 @@ base as (
             and t.transaction_currency = fx.to_currency
     where
         t.transaction_amount != 0
-)
+),
 
 
 /* Map to team_id */
@@ -102,33 +104,37 @@ base as (
 -- This menas that a card_id can have multiple teams.
 -- To account for it, the fee "amount" evenly distributed among those teams.
 
+final as (
+    select
+        b.card_transaction_id as transaction_id,
+        b.profile_id,
+        b.card_id,
+        m.team_id,
+        b.created_at,
+        b.transaction_amount_usd as total_transaction_amount_usd,
+        b.original_transaction_amount as total_transaction_amount,
+        b.transaction_currency as currency,
+        b.fx_rate,
 
-select
-    b.card_transaction_id as transaction_id, 
-    b.profile_id,  
-    b.card_id,
-    m.team_id,
-    b.created_at,
-    b.transaction_amount_usd as total_transaction_amount_usd,
-    b.original_transaction_amount as total_transaction_amount, 
-    b.transaction_currency as currency,
-    b.fx_rate,
-    
-    b.refunded_amount_usd,
-    b.refunded_amount,
-    b.refunded_currency,
+        b.refunded_amount_usd,
+        b.refunded_amount,
+        b.refunded_currency,
 
-    b.transaction_amount_usd * iff(b.transaction_amount_usd < 50, 0.0025, 0.0050) as total_interchange_usd,
-    (b.transaction_amount_usd * iff(b.transaction_amount_usd < 50, 0.0025, 0.0050))
-         / ifnull(nullif(count(distinct m.team_id) over (partition by m.card_id), 0), 1) as amount_usd,
+        b.transaction_amount_usd * iff(b.transaction_amount_usd < 50, 0.0025, 0.0050) as total_interchange_usd,
+        (b.transaction_amount_usd * iff(b.transaction_amount_usd < 50, 0.0025, 0.0050))
+             / ifnull(nullif(count(distinct m.team_id) over (partition by m.card_id), 0), 1) as amount_usd,
 
-    (b.transaction_amount * iff(b.transaction_amount_usd < 50, 0.0025, 0.0050))
-         / ifnull(nullif(count(distinct m.team_id) over (partition by m.card_id), 0), 1) as amount,  -- local currency amount
+        (b.transaction_amount * iff(b.transaction_amount_usd < 50, 0.0025, 0.0050))
+             / ifnull(nullif(count(distinct m.team_id) over (partition by m.card_id), 0), 1) as amount,  -- local currency amount
 
-    b.original_transaction_amount / ifnull(nullif(count(distinct m.team_id) over (partition by m.card_id), 0), 1) as original_transaction_amount_by_teams,
-    b.transaction_amount_usd / ifnull(nullif(count(distinct m.team_id) over (partition by m.card_id), 0), 1) as transaction_amount_usd_by_teams
-from 
-    base b
-    left join {{ ref('base_team_card_mapping') }} m
-        on b.card_id = m.card_id
-        and b.created_at = m.date
+        b.original_transaction_amount / ifnull(nullif(count(distinct m.team_id) over (partition by m.card_id), 0), 1) as original_transaction_amount_by_teams,
+        b.transaction_amount_usd / ifnull(nullif(count(distinct m.team_id) over (partition by m.card_id), 0), 1) as transaction_amount_usd_by_teams
+    from
+        base b
+        left join {{ ref('base_team_card_mapping') }} m
+            on b.card_id = m.card_id
+            and b.created_at = m.date
+)
+
+select *
+from final

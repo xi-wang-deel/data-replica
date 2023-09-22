@@ -478,6 +478,12 @@ explore: fact_payment_requests {
     relationship: one_to_one
     sql_on: ${fact_bts_payment_requests.uuid}=${fact_payment_requests.external_id} ;;
   }
+  join: payments_method {
+    from: payments_method
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_payment_requests.method_uuid} = ${payments_method.payment_method_uuid} ;;
+  }
 }
 
 explore: payment_requests_joined {}
@@ -656,6 +662,12 @@ explore: withdrawals {
     type: left_outer
     relationship: many_to_one
     sql_on: ${contractor.country} = ${contractor_country.alpha_2} ;;
+  }
+  join: payments_method {
+    from: payments_method
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${withdrawals.payments_method_uuid} = ${payments_method.payment_method_uuid} ;;
   }
 }
 
@@ -1016,25 +1028,18 @@ explore: nda_activity {
 explore: all_contracts_activity {
 
   # default to having internal deel eors excluded.
-  sql_always_where: ${dim_eors.is_internal} is null or ${dim_eors.is_internal} = false;;
+  sql_always_where: ${all_contracts_activity.is_internal} is null or ${all_contracts_activity.is_internal} = false;;
   join: fact_contracts {
     view_label: "Contracts"
     type:  left_outer
     relationship: many_to_one
     sql_on: ${all_contracts_activity.contract_id} = ${fact_contracts.contract_id} ;;
   }
-  join: eor_contracts {
-    from: fact_eor_contracts
-    fields: [eor_contracts.eor_id]
-    type: left_outer
+  join: dim_organization {
+    view_label: "Organizations"
+    type:  left_outer
     relationship: many_to_one
-    sql_on: ${all_contracts_activity.contract_id} = ${eor_contracts.contract_id} ;;
-  }
-  join: dim_eors {
-    type: left_outer
-    fields: [dim_eors.is_internal]
-    relationship: many_to_one
-    sql_on: ${eor_contracts.eor_id} = ${dim_eors.eor_id} ;;
+    sql_on: ${all_contracts_activity.organization_id} = ${dim_organization.organization_id} ;;
   }
 }
 
@@ -1228,6 +1233,12 @@ explore: organization {
     type: left_outer
     sql_on: ${organization.organization_id} = ${first_contract_type_per_organization.organization_id} ;;
     relationship: one_to_one
+  }
+
+  join: worker_document_requirements {
+    type: left_outer
+    sql_on: ${organization.organization_id} = ${worker_document_requirements.organization_id} ;;
+    relationship: one_to_many
   }
 
 }

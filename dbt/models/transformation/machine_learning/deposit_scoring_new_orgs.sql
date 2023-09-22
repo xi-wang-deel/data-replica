@@ -11,25 +11,30 @@ with organizations as (
         created_date::date as created_date,
         date_trunc('week', created_date)::date as week,
         first_payment_date_including_deposits::date as first_payment_date_including_deposits,
-        datediff(day, created_date, first_payment_date_including_deposits) as days_after_first_payment,
+        datediff(day, created_date, first_payment_date_including_deposits) as days_after_first_payment_including_deposits,
         first_deposit_date::date as first_deposit_date,
+        datediff(day, created_date, first_deposit_date) as days_after_deposit,
         first_payment_date::date as first_payment_date,
+        datediff(day, created_date, first_payment_date) as days_after_first_payment,
         deel_hr_enabled,
         is_fake_org,
-        coalesce(domain is not null, false) as is_domain_null,
+        coalesce(domain is null, false) as is_domain_missing,
         has_early_invoice_processing,
         datediff(day, created_date, msa_client_first_signature_timestamp) as days_after_msa_signature,
-        coalesce(billing_country_code is not null or billing_country_code != 'Unknown', false)
+        coalesce(billing_country_code is null or billing_country_code != 'Unknown', false)
             as is_billing_country_missing,
-        coalesce(legal_entity_country_code is not null or legal_entity_country_code != 'Unknown', false)
+        coalesce(legal_entity_country_code is null or legal_entity_country_code != 'Unknown', false)
             as is_legal_entity_country_missing,
         source,
+        source ilike 'inbound%' as is_source_inbound,
+        source ilike 'outbound%' as is_source_outbound,
         company_size_segment,
         company_segment,
         account_csm_segment,
         industry,
         marketing_channel_first,
-        marketing_channel_last
+        marketing_channel_last,
+        marketing_channel_first = marketing_channel_last as is_first_last_marketing_channel_same
     from
         {{ ref('dim_organization') }}
 ),
@@ -106,9 +111,11 @@ fincrime_risk_scoring as (
         personal_linkedin_url_provided,
         company_website_url_provided,
         edd1_review_status,
-        coalesce(edd1_reject_reason, false) as is_edd1_reject_status_present,
+        edd1_review_status = 'approved' as is_edd1_review_status_approved,
+        coalesce(edd1_reject_reason is not null, false) as is_edd1_reject_status_present,
         edd2_review_status,
-        coalesce(edd2_reject_reason, false) as is_edd2_reject_status_present
+        edd2_review_status = 'approved' as is_edd2_review_status_approved,
+        coalesce(edd2_reject_reason is not null, false) as is_edd2_reject_status_present
     from
         {{ ref ('fincrime_organization_risk_scoring_features') }}
 ),
@@ -116,37 +123,37 @@ fincrime_risk_scoring as (
 target as (
     select
         o.organization_id,
-        sum(case when i.due_date::date >= o.created_date + interval '1 month' then 1 else 0 end)
+        sum(case when i.due_date::date <= o.created_date + interval '1 month' then 1 else 0 end)
             as invoices_issued_1_month,
-        sum(case when i.due_date::date >= o.created_date + interval '3 month' then 1 else 0 end)
+        sum(case when i.due_date::date <= o.created_date + interval '3 month' then 1 else 0 end)
             as invoices_issued_3_month,
-        sum(case when i.due_date::date >= o.created_date + interval '6 month' then 1 else 0 end)
+        sum(case when i.due_date::date <= o.created_date + interval '6 month' then 1 else 0 end)
             as invoices_issued_6_month,
-        sum(case when i.due_date::date >= o.created_date + interval '12 month' then 1 else 0 end)
+        sum(case when i.due_date::date <= o.created_date + interval '12 month' then 1 else 0 end)
             as invoices_issued_12_month,
-        sum(case when i.due_date::date >= o.created_date + interval '1 month'
+        sum(case when i.due_date::date <= o.created_date + interval '1 month'
             and i.paid_at::date > i.due_date::date then 1 else 0 end)
             as invoices_overdue_1_month,
-        sum(case when i.due_date::date >= o.created_date + interval '3 month'
+        sum(case when i.due_date::date <= o.created_date + interval '3 month'
             and i.paid_at::date > i.due_date::date then 1 else 0 end)
             as invoices_overdue_3_month,
-        sum(case when i.due_date::date >= o.created_date + interval '6 month'
+        sum(case when i.due_date::date <= o.created_date + interval '6 month'
             and i.paid_at::date > i.due_date::date then 1 else 0 end)
             as invoices_overdue_6_month,
-        sum(case when i.due_date::date >= o.created_date + interval '12 month'
+        sum(case when i.due_date::date <= o.created_date + interval '12 month'
             and i.paid_at::date > i.due_date::date then 1 else 0 end)
             as invoices_overdue_12_month,
-        sum(case when i.due_date::date >= o.created_date + interval '1 month'
-            and (datediff('day', i.due_date, i.paid_at) >= 14 or i.paid_at is null) then 1 else 0 end)
+        sum(case when i.due_date::date <= o.created_date + interval '1 month'
+            and (datediff('day', i.due_date, i.paid_at) > 14 or i.paid_at is null) then 1 else 0 end)
             as invoices_not_paid_1_month,
-        sum(case when i.due_date::date >= o.created_date + interval '3 month'
-            and (datediff('day', i.due_date, i.paid_at) >= 14 or i.paid_at is null) then 1 else 0 end)
+        sum(case when i.due_date::date <= o.created_date + interval '3 month'
+            and (datediff('day', i.due_date, i.paid_at) > 14 or i.paid_at is null) then 1 else 0 end)
             as invoices_not_paid_3_month,
-        sum(case when i.due_date::date >= o.created_date + interval '6 month'
-            and (datediff('day', i.due_date, i.paid_at) >= 14 or i.paid_at is null) then 1 else 0 end)
+        sum(case when i.due_date::date <= o.created_date + interval '6 month'
+            and (datediff('day', i.due_date, i.paid_at) > 14 or i.paid_at is null) then 1 else 0 end)
             as invoices_not_paid_6_month,
-        sum(case when i.due_date::date >= o.created_date + interval '12 month'
-            and (datediff('day', i.due_date, i.paid_at) >= 14 or i.paid_at is null) then 1 else 0 end)
+        sum(case when i.due_date::date <= o.created_date + interval '12 month'
+            and (datediff('day', i.due_date, i.paid_at) > 14 or i.paid_at is null) then 1 else 0 end)
             as invoices_not_paid_12_month
     from
         organizations as o
@@ -165,23 +172,28 @@ select
         o.name,
         o.created_date,
         o.first_payment_date_including_deposits,
-        o.days_after_first_payment,
+        o.days_after_first_payment_including_deposits,
         o.first_deposit_date,
+        o.days_after_deposit,
         o.first_payment_date,
+        o.days_after_first_payment,
         o.deel_hr_enabled,
         o.is_fake_org,
-        o.is_domain_null,
+        o.is_domain_missing,
         o.has_early_invoice_processing,
         o.days_after_msa_signature,
         o.is_billing_country_missing,
         o.is_legal_entity_country_missing,
         o.source,
+        o.is_source_inbound,
+        o.is_source_outbound,
         o.company_size_segment,
         o.company_segment,
         o.account_csm_segment,
         o.industry,
         o.marketing_channel_first,
         o.marketing_channel_last,
+        o.is_first_last_marketing_channel_same,
         od.days_in_onboarding,
         od.is_signed_up_to_deel,
         od.has_company_details_provided,
@@ -202,8 +214,10 @@ select
         frs.personal_linkedin_url_provided,
         frs.company_website_url_provided,
         frs.edd1_review_status,
+        frs.is_edd1_review_status_approved,
         frs.is_edd1_reject_status_present,
         frs.edd2_review_status,
+        frs.is_edd2_review_status_approved,
         frs.is_edd2_reject_status_present,
         coalesce(t.invoices_issued_1_month, 0) as invoices_issued_1_month,
         coalesce(t.invoices_issued_3_month, 0) as invoices_issued_3_month,
@@ -212,7 +226,7 @@ select
         coalesce(t.invoices_overdue_1_month, 0) as invoices_overdue_1_month,
         coalesce(t.invoices_overdue_3_month, 0) as invoices_overdue_3_month,
         coalesce(t.invoices_overdue_6_month, 0) as invoices_overdue_6_month,
-        coalesce(t.invoices_issued_12_month, 0) as invoices_overdue_12_month,
+        coalesce(t.invoices_overdue_12_month, 0) as invoices_overdue_12_month,
         coalesce(div0null(t.invoices_overdue_1_month, t.invoices_issued_1_month), 0) as invoices_overdue_1_month_share,
         coalesce(div0null(t.invoices_overdue_3_month, t.invoices_issued_3_month), 0) as invoices_overdue_3_month_share,
         coalesce(div0null(t.invoices_overdue_6_month, t.invoices_issued_6_month), 0) as invoices_overdue_6_month_share,

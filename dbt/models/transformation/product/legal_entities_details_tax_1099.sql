@@ -1,7 +1,9 @@
+-- legal_entities_details_tax_1099.sql
+
 {{ config(
-    materialized = "table",
-    schema = "product",
-    tags = ["hourly", "product"]
+    materialized = 'table',
+    schema = 'product',
+    tags = ['daily', 'product']
 ) }}
 
 with le_status as (
@@ -25,31 +27,31 @@ with le_status as (
     group by
         s.legal_entity_id,
         s.year
+),
+
+final as (
+    select distinct
+        l.legal_entity_id,
+        le.name as legal_entity_name,
+        o.organization_id,
+        o.name as organization_name,
+        p.name as client_name,
+        coalesce(le.email, p.email, p.company_data['personal']['email']) as client_email,
+        l.year as tax_year,
+        l.le_overall_status,
+        l.array_all_statuses,
+        l.total_forms,
+        l.total_us_contractors,
+        l.overall_submission_at
+    from
+        le_status as l
+        left join {{ ref('stg_deel_public__legal_entities') }} as le
+                on l.legal_entity_id = le.legal_entity_id
+        left join {{ ref('stg_deel_public__organizations') }} as o
+                on o.organization_id = le.organization_id
+        left join {{ ref('stg_deel_public__profile') }} as p
+                on le.creator_profile_id = p.profile_id
 )
 
-select distinct
-    l.legal_entity_id,
-    le.name as legal_entity_name,
-    o.organization_id,
-    o.name as organization_name,
-    p.name as client_name,
-    coalesce(le.email, p.email, p.company_data['personal']['email']) as client_email,
-    l.year as tax_year,
-    l.le_overall_status,
-    l.array_all_statuses,
-    l.total_forms,
-    l.total_us_contractors,
-    l.overall_submission_at
-from
-     le_status as l
-left join {{ ref('legal_entities_snapshot') }} as le
-        on l.legal_entity_id = le.legal_entity_id
-        and le.dbt_valid_to is null
-left join {{ ref('organizations_snapshot') }} as o
-        on o.organization_id = le.organization_id
-        and o.dbt_valid_to is null
---left join {{ ref('organization_profile_snapshot') }} as op
-  --on op.organization_id = o.organization_id
-left join {{ ref('stg_deel_public__profile') }} as p
-        on le.creator_profile_id = p.profile_id
---where p.profile_type = 'client'
+select *
+from final

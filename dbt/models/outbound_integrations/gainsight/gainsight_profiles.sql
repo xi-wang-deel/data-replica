@@ -4,7 +4,8 @@
     materialized = 'table',
     database = env_var('SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB'),
     schema = 'gainsight',
-    tags = ['daily']
+    tags = ['gainsight'],
+    persist_docs = {'relation': true, 'columns': true}
 ) }}
 
 
@@ -55,6 +56,8 @@ final as (
     -- Strings
         profile_type,
         organization_name,
+        first_name,
+        last_name,
         email,
         domain,
         domain_type,
@@ -62,27 +65,28 @@ final as (
 
     -- Numbers
         count_days_eor_outstanding,
-        count_eor_outstanding_invoices,
-        total_invoice_amount_usd_eor_outstanding_invoices,
+        count_invoices_eor_outstanding,
+        total_amount_usd_invoices_eor_outstanding,
         count_days_outstanding,
-        count_outstanding_invoices,
-        total_invoice_amount_usd_outstanding_invoices,
+        count_invoices_outstanding,
+        total_amount_usd_invoices_outstanding,
         count_days_pending,
-        count_pending_invoices,
-        usd_amount_pending_invoices,
+        count_invoices_pending,
+        total_amount_usd_invoices_pending,
         count_days_processing,
-        count_processing_invoices,
-        usd_amount_processing_invoices,
+        count_invoices_processing,
+        total_amount_usd_invoices_processing,
 
     -- Timestamps
+        min_invoice_eor_outstanding_at,
+        min_invoice_outstanding_at,
+        min_invoice_pending_at,
+        min_invoice_processing_at,
         created_at,
-        last_paid_invoice,
-        last_login,
-        min_eor_outstanding_start,
-        min_outstanding_start,
-        min_pending_start,
-        min_processing_start,
-        greatest(deleted_at, dbt_valid_from) as updated_at,
+        max_invoice_paid_at,
+        max_login_at,
+
+        greatest(coalesce(deleted_at, '1999-9-1'), dbt_valid_from) as updated_at,
         deleted_at
 
     from unioned_profiles

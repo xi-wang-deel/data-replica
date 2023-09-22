@@ -24,6 +24,7 @@ with final as (
         -- Booleans
         embedded_payroll_enabled as has_embedded_payroll_enabled,
         is_active as is_payroll_entity_setting_active,
+        is_soft_gp_enabled,
 
         -- Dates
 

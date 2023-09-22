@@ -204,6 +204,100 @@ view: +tickets {
     description: "True if First Reply Time or Resolution Time was breached at least once."
   }
 
+
+  #### CUSTOM ABSORPTION DIMENSIONS ####
+
+  dimension: is_absorbed{
+    group_label: "Ops dimensions"
+    label: "Is Ticket Absorbed?"
+    type: yesno
+    sql: ${TABLE}.ticket_absorbed_by is not null;;
+    description: "True if ticket is 'inbound',RC is not 'other__random/spam__random/spam' & doesnt have any of these tags 'alicia_auto_closed', 'ex_email_auto_closed', 'email_auto_closed', 'closed_thread_auto_closed', 'non-monitored_notification', 'gabriella_auto_closed'
+                  Business Owner: Hamdy Mohamed."
+  }
+
+  dimension: is_l12_absorbed{
+    group_label: "Ops dimensions"
+    label: "Is Ticket L1+L2 Absorbed?"
+    type: yesno
+    sql: ${TABLE}.ticket_absorbed_by = 'L1+L2';;
+    description: "True if ticket is 'inbound',RC is not 'other__random/spam__random/spam' , doesnt have any of these tags 'alicia_auto_closed', 'ex_email_auto_closed', 'email_auto_closed', 'closed_thread_auto_closed', 'non-monitored_notification', 'gabriella_auto_closed', 'escalate_to_kyc', 'escalate_to_emp_exp', 'sent_to_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'escalate_to_sales', 'escalate_to_csm', 'sent_to_csm', 'escalated_to_payroll', 'jira_escalated', 'pop_request_dlocal', 'escalated_to_mobility', 'escalated_to_fintech' and solved by groups categories ('L1 Support', 'L2 Support')
+                  Business Owner: Hamdy Mohamed."
+  }
+
+  dimension: is_l3_absorbed{
+    group_label: "Ops dimensions"
+    label: "Is Ticket L3 Absorbed?"
+    type: yesno
+    sql: ${TABLE}.ticket_absorbed_by = 'L3';;
+    description: "True if ticket is 'inbound',RC is not 'other__random/spam__random/spam' , has 'escalated_from_support' tag but doesnt have any of these tags 'alicia_auto_closed', 'ex_email_auto_closed', 'email_auto_closed', 'closed_thread_auto_closed', 'non-monitored_notification', 'gabriella_auto_closed' and not solved by groups categories ('L1 Support', 'L2 Support')
+                  Business Owner: Hamdy Mohamed."
+  }
+
+  measure: count_absorbed{
+    group_label: "Ops measures"
+    label: "Count Absorbed"
+    type: count_distinct
+    filters: {
+      field: is_absorbed
+      value: "Yes"
+    }
+    sql: ${id};;
+    drill_fields: [ticket_detail*]
+    description: "Count tickets that are considered L1, L2 or L3 absorbed
+                  Business Owner: Hamdy Mohamed."
+  }
+
+  measure: count_l12_absorbed{
+    group_label: "Ops measures"
+    label: "Count L1+L2 Absorbed"
+    type: count_distinct
+    filters: {
+      field: is_l12_absorbed
+      value: "Yes"
+    }
+    sql: ${id};;
+    drill_fields: [ticket_detail*]
+    description: "Count tickets that are considered L1 or L2 absorbed
+                  Business Owner: Hamdy Mohamed."
+  }
+
+  measure: count_l3_absorbed{
+    group_label: "Ops measures"
+    label: "Count L3 Absorbed"
+    type: count_distinct
+    filters: {
+      field: is_l3_absorbed
+      value: "Yes"
+    }
+    sql: ${id};;
+    drill_fields: [ticket_detail*]
+    description: "Count tickets that are considered L3 absorbed
+                  Business Owner: Hamdy Mohamed."
+  }
+
+  measure: pct_l12_absorbed {
+    group_label: "Ops measures"
+    label: "% L1+L2 Absorbed"
+    type: number
+    sql: ${count_l12_absorbed} / nullif(${count_absorbed}, 0) ;;
+    value_format_name: percent_1
+    drill_fields: [ticket_detail*]
+    description: "Percentage of tickets L1+L2 absorbed
+                  Business Owner: Hamdy Mohamed."
+  }
+
+  measure: pct_l3_absorbed {
+    group_label: "Ops measures"
+    label: "% L3 Absorbed"
+    type: number
+    sql: ${count_l3_absorbed} / nullif(${count_absorbed}, 0) ;;
+    value_format_name: percent_1
+    drill_fields: [ticket_detail*]
+    description: "Percentage of tickets L3 absorbed
+                  Business Owner: Hamdy Mohamed."
+  }
+
 #### CUSTOM DIMENSIONS ####
 
   dimension: status_description_ordered {

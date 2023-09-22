@@ -1,3 +1,5 @@
+-- rev_deel_cards_fee.sql
+
 {{ config(
     materialized = 'table',
     schema = 'revenue',
@@ -15,15 +17,15 @@ with base as (
         f.amount::float as amount_usd,
         u.contractor_id as profile_id
     from 
-        {{ date_snapshot('card_fees_snapshot', 'fee_id') }} f
-        join {{ date_snapshot('cards_snapshot', 'card_id') }} c 
+        {{ ref('stg_deel_cards__fees') }} f
+        join {{ ref('stg_deel_cards__cards') }} c
             on c.card_id = f.card_id
-        join {{ date_snapshot('card_user_snapshot', 'card_user_id') }} u 
+        join {{ ref('stg_deel_cards__users') }} u
             on u.card_user_id = c.card_user_id
     where 
         f.is_paid = true
         and f.description != 'Exchange Fee' -- TODO: Should this be a rev stream?
-)
+),
 
 
 /* Map to team_id */
@@ -31,20 +33,24 @@ with base as (
 -- those transactions may belong to different team. 
 -- This menas that a card_id can have multiple teams.
 -- To account for it, the fee "amount" evenly distributed among those teams.
+final as (
+    select
+        b.transaction_id,
+        m.team_id,
+        b.created_at,
+        b.currency,
+        b.card_id,
+        b.paid_at,
+        b.type,
+        b.amount_usd / ifnull(nullif(count(distinct m.team_id) over (partition by m.card_id), 0), 1) as amount_usd,
+        b.profile_id
+    from
+        base b
+        left join {{ ref('base_team_card_mapping') }} m
+            on b.card_id = m.card_id
+            and b.profile_id = m.contractor_profile_id
+            and b.created_at::date = m.date
+)
 
-select 
-    b.transaction_id, 
-    m.team_id,
-    b.created_at, 
-    b.currency, 
-    b.card_id, 
-    b.paid_at, 
-    b.type,
-    b.amount_usd / ifnull(nullif(count(distinct m.team_id) over (partition by m.card_id), 0), 1) as amount_usd,
-    b.profile_id
-from 
-    base b
-    left join {{ ref('base_team_card_mapping') }} m
-        on b.card_id = m.card_id
-        and b.profile_id = m.contractor_profile_id
-        and b.created_at::date = m.date
+select *
+from final

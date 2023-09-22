@@ -107,6 +107,6 @@ use warehouse {{ warehouse_ }};
         table(snowflake.information_schema.query_history_by_warehouse(
             warehouse_name => '{{ item["name"] }}', to_timestamp_ltz(current_date - 1), to_timestamp_ltz(current_date), RESULT_LIMIT => 10000
         )) as a
-    left join {{ query_history_view }} as b on b.query_id = a.query_id and b.start_time > dateadd(day, -1, to_timestamp_ltz('{{ date_from }}'))
+    left join {{ query_history_view }} as b on b.query_id = a.query_id and b.start_time > dateadd(day, -1, to_timestamp_ltz(current_date - 1))
     where b.query_id is null;
 {% endfor %}

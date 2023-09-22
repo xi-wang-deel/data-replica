@@ -2,8 +2,7 @@ import datetime
 from airflow import DAG
 from airflow.operators.bash import BashOperator
 
-from dbt_utils import DbtTaskGenerator
-from slack_utils import slack_alert
+from deel_custom_packages.utils.slack_utils import slack_alert
 
 
 default_args = {
@@ -27,7 +26,3 @@ BashOperator(
     task_id="adhoc_batch",
     bash_command="{{ dag_run.conf.get('bash_command', '') }}",
 )
-
-adhoc_tasks = DbtTaskGenerator(dag=dag, tag="adhoc")
-
-adhoc_tasks.map_tasks()

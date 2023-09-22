@@ -18,6 +18,18 @@ Number of impressions (when an ad was displayed to a user) of Deel's ads, based 
 The cost of paid advertising, based on the platform's API
 {% enddocs %}
 
+{% docs stg_paid_platforms__num_platform_engagements %}
+Engagements with our ads on ad platform's sites, eg likes, comments
+{% enddocs %}
+
+{% docs stg_paid_platforms__num_platform_form_submissions %}
+Number of times a user has filled out a Deel-owned form on an external platform
+{% enddocs %}
+
+{% docs stg_paid_platforms__num_platform_video_views %}
+Number of video views on external platforms
+{% enddocs %}
+
 
 {% docs stg_paid_platforms_google_geo_target__country_criterion_id %}
 Identifier for a country in Google's Ad sources
@@ -44,6 +56,13 @@ Identifier for a Facebook ad set (in order to coordinate with other platforms we
 The last time a Facebook adset was updated
 {% enddocs %}
 
+{% docs stg_paid_platforms_facebook_adset_country_insights_actions__platform_action %}
+An action a user took on Facebook's pages; 'post_engagement' or 'lead'
+{% enddocs %}
+
+{% docs stg_paid_platforms_facebook_adset_country_insights_actions__platform_action_value %}
+The number of actions (leads/engagements) by users on Facebook's pages
+{% enddocs %}
 
 {% docs stg_paid_platforms_bench_reports__campaign_name %}
 Name of a Bench campaign, based on landing page URL

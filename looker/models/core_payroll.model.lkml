@@ -33,7 +33,7 @@ explore: eor_offcycle_payroll_requests {
     type: left_outer
     relationship: one_to_many
     sql_on: ${eor_offcycle_payroll_requests.one_off_payment_id} = ${eor_adjustment_requests.one_off_payment_id} ;;
-    fields: [adjustment_request_id, payroll_report_column_system_name, created_date, verified_date, verified_by, adjustment_category_group_name, escalation_description, escalation_reason]
+    fields: [adjustment_request_id, payroll_report_column_system_name, created_date, last_verified_date, last_verifier_email, adjustment_category_group_name, last_verification_escalation_description, last_verification_escalation_reason]
   }
 
   join: fact_contracts {
@@ -130,4 +130,23 @@ explore: fact_payslips {
       entity.is_gp_expenses_enabled,
       entity.is_gp_plugin_enabled]
   }
+}
+
+explore: payroll_packages {
+  label: "Payroll Packages"
+
+  join: entity {
+    from: dim_legal_entity
+    view_label: "Entity"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${payroll_packages.legal_entity_id} = ${entity.legal_entity_id} ;;
+    fields: [
+      entity.organization_id,
+      entity.legal_entity_name,
+      entity.is_deel_shield,
+      entity.is_gp_expenses_enabled,
+      entity.is_gp_plugin_enabled]
+  }
+
 }

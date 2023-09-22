@@ -6,9 +6,12 @@
     target_schema = 'deel_payments',
     unique_key = ' id',
     strategy = 'check',
-    check_cols = 'all'
+    check_cols = 'all',
+    enabled = false
   )
 }}
+
+-- this snapshot is disabled. New snapshot is deel_public__withdrawals_snapshot
 
 select
     {{ dbt_utils.star(source('deel_payments', 'withdrawalnotification')) }}

@@ -1,8 +1,8 @@
 import datetime
 from airflow import DAG
 from airflow.operators.bash import BashOperator
-from dbt_utils import DBT_CONFIG
-from slack_utils import slack_alert
+from deel_custom_packages.utils.dbt_utils import DBT_CONFIG
+from deel_custom_packages.utils.slack_utils import slack_alert
 
 
 default_args = {

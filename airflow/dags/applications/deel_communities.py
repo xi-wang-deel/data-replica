@@ -4,9 +4,9 @@ import os
 from airflow import DAG
 from airflow.operators.python import PythonOperator, BranchPythonOperator
 from airflow.utils.trigger_rule import TriggerRule
-from snowflake_utils import snowflake_connection
-from slack_utils import slack_alert
-from deel_communities import DeelCommunitiesOperator
+from deel_custom_packages.utils.snowflake_utils import snowflake_connection
+from deel_custom_packages.utils.slack_utils import slack_alert
+from deel_custom_packages.operators.deel_communities import DeelCommunitiesOperator
 
 #  For Manual Runs use a dict like the one below:
 # {

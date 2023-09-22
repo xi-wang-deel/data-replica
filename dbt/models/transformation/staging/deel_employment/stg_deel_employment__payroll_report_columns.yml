@@ -1,0 +1,15 @@
+version: 2
+
+models:
+  - name: stg_deel_employment__payroll_report_columns
+    description: |
+      Data Owner:
+      Slack Channel ID: C05BGTUMZ9Q
+
+      DEV Owner: N/A
+
+    columns:
+      - name: payroll_report_column_id
+        tests:
+          - unique
+          - not_null

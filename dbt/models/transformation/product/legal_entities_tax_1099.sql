@@ -1,19 +1,25 @@
+-- legal_entities_tax_1099.sql
+
 {{ config(
     materialized = "incremental",
     schema = "product",
     tags = ["daily", "product"],
 	unique_key = "legal_entity_id",
+    enabled = false,
 	post_hook = "
 		delete from {{ this }} t 
 		where not exists (
 			select 1
 			from
-				{{ ref('fact_invoices') }} i
+				{{ ref('base_invoices') }} i
 				join {{ ref('fact_contracts') }} c
 					on i.contract_id = c.contract_id
 			where c.client_legal_entity_id = t.legal_entity_id
 		)"
 ) }}
+
+-- this model is disabled and the Snowflake table has been dropped. Do not reactivate unless explicit business need.
+    -- Elijah Evans
 
 with exclude_report_total as (
     select

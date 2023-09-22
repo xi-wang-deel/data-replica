@@ -5,6 +5,7 @@ include: "../views/dbt/*.view.lkml"
 include: "../views/dbt_postgres_rds/*.view.lkml"
 # Specific includes, order alphabetically
 include: "../views/dbt_admin/*.view.lkml"
+include: "../views/dbt_deel_employment/*.view.lkml"
 include: "../views/dbt_eor/*.view.lkml"
 include: "../views/dbt_eor/*/*.view.lkml"
 include: "../views/dbt_mobility/*.view.lkml"
@@ -585,6 +586,14 @@ explore: eors {
     type: left_outer
     relationship: one_to_many
     sql_on: ${eor_contracts_base.eor_id} = ${eors.eor_id} ;;
+  }
+  join: payroll_settings_and_schedules {
+    view_label: "EOR Payroll settings and schedules"
+    from: payroll_settings_and_schedules
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${payroll_settings_and_schedules.payroll_legal_entity_id} = ${eors.legal_entity_id}
+            and  ${payroll_settings_and_schedules.icp_id} = ${eors.icp_id} ;;
   }
 }
 

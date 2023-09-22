@@ -3,8 +3,8 @@ import json
 import logging
 from datetime import datetime
 from airflow.decorators import dag, task
-from snowflake_utils import snowflake_connection
-from slack_utils import slack_alert
+from deel_custom_packages.utils.snowflake_utils import snowflake_connection
+from deel_custom_packages.utils.slack_utils import slack_alert
 
 RAW_DB = os.getenv("SNOWFLAKE_RAW_DB", "RAW")
 

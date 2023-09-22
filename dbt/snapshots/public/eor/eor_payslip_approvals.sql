@@ -1,7 +1,7 @@
 {% snapshot eor_payslip_approvals_snapshot %}
 
 {{ config(
-    tags = ['hourly', 'deel_snapshot', 'snapshot'],
+    tags = ['bi_daily', 'deel_snapshot', 'snapshot'],
     target_schema = 'deel_public',
     unique_key = "payslip_id || ' - ' || approver_user_id",
     strategy = 'check',

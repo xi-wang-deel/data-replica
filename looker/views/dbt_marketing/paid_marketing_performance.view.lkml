@@ -209,6 +209,57 @@ view: paid_marketing_performance {
     filters: [mtd_flag: "yes"]
   }
 
+  measure: num_platform_engagements {
+    label: "# Platform Engagements"
+    description: "Number of engagements with our ads on ad platform pages"
+    group_label: "Platform Metrics"
+    type: sum
+    sql: ${TABLE}."NUM_PLATFORM_ENGAGEMENTS" ;;
+  }
+
+  measure: num_platform_engagements_mtd {
+    label: "# Platform Engagements MtD"
+    description: "Number of engagements with our ads on ad platform pages - Month to Date"
+    group_label: "Platform Metrics"
+    type: sum
+    sql: ${TABLE}."NUM_PLATFORM_ENGAGEMENTS" ;;
+    filters: [mtd_flag: "yes"]
+  }
+
+  measure: num_platform_form_submissions {
+    label: "# Platform Form Submissions"
+    description: "Number of times a user submitted a Deel owned form on an ad platform"
+    group_label: "Platform Metrics"
+    type: sum
+    sql: ${TABLE}."NUM_PLATFORM_FORM_SUBMISSIONS" ;;
+  }
+
+  measure: num_platform_form_submissions_mtd {
+    label: "# Platform Form Submissions MtD"
+    description: "Number of times a user submitted a Deel owned form on an ad platform - Month to Date"
+    group_label: "Platform Metrics"
+    type: sum
+    sql: ${TABLE}."NUM_PLATFORM_FORM_SUBMISSIONS" ;;
+    filters: [mtd_flag: "yes"]
+  }
+
+  measure: num_platform_video_views {
+    label: "# Platform Video Views"
+    description: "Number of times a video is viewed"
+    group_label: "Platform Metrics"
+    type: sum
+    sql: ${TABLE}."NUM_PLATFORM_VIDEO_VIEWS" ;;
+  }
+
+  measure: num_platform_video_views_mtd {
+    label: "# Platform Video Views MtD"
+    description: "Number of times a video is viewed - Month to Date"
+    group_label: "Platform Metrics"
+    type: sum
+    sql: ${TABLE}."NUM_PLATFORM_VIDEO_VIEWS" ;;
+    filters: [mtd_flag: "yes"]
+  }
+
   measure: num_prospects {
     label: "# Prospect"
     description: "Count of Prospect created"
@@ -366,6 +417,48 @@ view: paid_marketing_performance {
     value_format: "$###,###.00"
   }
 
+  measure: d_platform_engagements {
+    label: "# D Platform Engagements"
+    type: number
+    group_label: "Dynamic Measures"
+    description: "Dynamic sum of platform engagements. This measure is updated by Period Component parameter."
+    label_from_parameter: metric_aggregation_level
+    sql:
+      {% if metric_aggregation_level._parameter_value == 'MTD' %}
+        ${num_platform_engagements_mtd}
+      {% else %}
+        ${num_platform_engagements}
+      {% endif %};;
+  }
+
+  measure: d_platform_form_submissions {
+    label: "# D Platform Form Submissions"
+    type: number
+    group_label: "Dynamic Measures"
+    description: "Dynamic sum of platform form submissions. This measure is updated by Period Component parameter."
+    label_from_parameter: metric_aggregation_level
+    sql:
+      {% if metric_aggregation_level._parameter_value == 'MTD' %}
+        ${num_platform_form_submissions_mtd}
+      {% else %}
+        ${num_platform_form_submissions}
+      {% endif %};;
+  }
+
+  measure: d_platform_video_views {
+    label: "# D Platform Video Views"
+    type: number
+    group_label: "Dynamic Measures"
+    description: "Dynamic sum of platform video views. This measure is updated by Period Component parameter."
+    label_from_parameter: metric_aggregation_level
+    sql:
+      {% if metric_aggregation_level._parameter_value == 'MTD' %}
+        ${num_platform_video_views_mtd}
+      {% else %}
+        ${num_platform_video_views}
+      {% endif %};;
+  }
+
   measure: d_downloads {
     label: "# D Download"
     type: number
@@ -474,6 +567,27 @@ view: paid_marketing_performance {
     value_format: "$###,###.00"
   }
 
+  measure: cost_per_platform_engagement {
+    type:  number
+    group_label: "Cost per Metric"
+    sql: ${d_amount_spend_usd}/NULLIF(${d_platform_engagements},0) ;;
+    value_format: "$###,###.00"
+  }
+
+  measure: cost_per_platform_form_submission {
+    type:  number
+    group_label: "Cost per Metric"
+    sql: ${d_amount_spend_usd}/NULLIF(${d_platform_form_submissions},0) ;;
+    value_format: "$###,###.00"
+  }
+
+  measure: cost_per_platform_video_view {
+    type:  number
+    group_label: "Cost per Metric"
+    sql: ${d_amount_spend_usd}/NULLIF(${d_platform_video_views},0) ;;
+    value_format: "$###,###.00"
+  }
+
   measure: cost_per_download {
     type:  number
     group_label: "Cost per Metric"
@@ -528,6 +642,20 @@ view: paid_marketing_performance {
     group_label: "Ratios"
     value_format_name: percent_2
     sql: ${d_clicks}/NULLIF(${d_impressions},0) ;;
+  }
+
+  measure: engagement_rate {
+    type:  number
+    group_label: "Ratios"
+    value_format_name: percent_2
+    sql: ${d_platform_engagements}/NULLIF(${d_impressions},0) ;;
+  }
+
+  measure: video_view_rate {
+    type:  number
+    group_label: "Ratios"
+    value_format_name: percent_2
+    sql: ${d_platform_video_views}/NULLIF(${d_impressions},0) ;;
   }
 
   measure: click_to_prospect {

@@ -6,8 +6,8 @@ from airflow import DAG
 from airflow.models import Variable
 from airflow.utils.task_group import TaskGroup
 from airflow.operators.python import PythonOperator
-from slack_utils import slack_alert
-from snowflake_utils import snowflake_connection
+from deel_custom_packages.utils.slack_utils import slack_alert
+from deel_custom_packages.utils.snowflake_utils import snowflake_connection
 
 DB_LIST = ["TRANSFORMATION", "ANALYTICS", "OUTBOUND_INTEGRATIONS"]
 

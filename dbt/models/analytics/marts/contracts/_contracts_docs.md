@@ -16,6 +16,26 @@ Whether the date is the last day of the given month or the current date
 ID of the contract
 {% enddocs %}
 
+{% docs all_contracts_activity__client_profile_id %}
+Client profile ID
+{% enddocs %}
+
+{% docs all_contracts_activity__client_legal_entity_id %}
+Client legal entity ID
+{% enddocs %}
+
+{% docs all_contracts_activity__organization_id %}
+Organization ID
+{% enddocs %}
+
+{% docs all_contracts_activity__is_shielded %}
+Boolean flag to identify if contract is shielded. Only IC contracts can be shielded.
+{% enddocs %}
+
+{% docs all_contracts_activity__is_internal %}
+Boolean flag to identify if contract is deel internal eor contract.
+{% enddocs %}
+
 {% docs all_contracts_activity__contract_type_group %}
 Sub contract type:
 1. IC

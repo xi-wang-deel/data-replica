@@ -11,6 +11,7 @@ with chat_loads as (
     select
         tic.ticket_id as ticket_id,
         cast(date_trunc('month', tic.created_at) as date) as month,
+        tic.created_at,
         tic.last_chat_load_root_cause,
         tic.root_cause_team as team_name,
         tic.via_channel as channel,
@@ -68,37 +69,65 @@ oshd_tickets as (
     group by 1
 ),
 
+intsd_tickets as (
+    select
+        cast(date_trunc('month', intsd.created_at) as date) as month,
+        sum(case when intsd.integrations_oshd_tier = 'Tier 3' then 1 else 0 end) as integrations_intsd_tickets,
+        sum(case when intsd.integrations_oshd_tier = 'Tier 2' then 1 else 0 end) as integrations_intsd_tier2_tickets
+    from {{ ref('fact_jira_issues') }} intsd
+    where intsd.project_key = 'INTSD'
+    group by 1
+),
+
+contractor_invoices_paid_at as (
+    select
+        date_trunc('day', paid_at) as date,
+        contract_id,
+        count(*) as count_total_invoices_paid_at
+    from {{ ref('base_invoices') }}
+    where
+        is_paid = true
+        and contractor_profile_id is not null
+        and type not in ('REFUND_STATEMENT', 'CREDIT_NOTE')
+    group by 1,2
+    order by 1,2
+),
+
+
 active_contracts as (
     select
-        date_trunc('month', day) as month,
-        sum(count_total_contracts_active) as count_total_contracts_active,
-        sum(count_contractor_contracts_active) as count_contractor_contracts_active,
-        sum(count_eor_contracts_active) as count_eor_contracts_active,
-        sum(count_active_shielded_contracts) as count_shielded_contracts_active,
-        sum(count_total_contracts_active_w_work_visa) as count_total_contracts_active_w_work_visa,
-        sum(count_eor_contracts_active_w_work_visa) as count_eor_contracts_active_w_work_visa,
-        sum(count_active_contracts_with_benefits) as count_active_contracts_with_benefits
-    from {{ ref('fact_client_activity') }}
-    where is_month_last_day_or_now = 1
+        date_trunc('month', aca.date) as month,
+        count(distinct aca.contract_id) as count_total_contracts_active,
+        count(distinct case when aca.contract_type_main = 'ic' then aca.contract_oid end) as count_contractor_contracts_active,
+        count(distinct case when aca.contract_type_main = 'eor' then aca.contract_oid end) as count_eor_contracts_active,
+        count(distinct case when aca.contract_type_main = 'ic' and aca.is_shielded then aca.contract_oid end) as count_shielded_contracts_active,
+        count(distinct case when fc.has_work_visa = true then aca.contract_oid end) as count_total_contracts_active_w_work_visa,
+        count(distinct case when aca.contract_type_main = 'eor' and fc.has_work_visa = true then aca.contract_oid end) as count_eor_contracts_active_w_work_visa,
+        count(distinct case when fc.has_benefits = true then aca.contract_oid end) as count_active_contracts_with_benefits
+    from {{ ref('all_contracts_activity') }} aca
+        inner join {{ ref('fact_contracts') }} fc
+            on aca.contract_oid = fc.contract_oid
+    where aca.is_month_last_day_or_now = 1
     group by 1
     order by 1 desc
 ),
 
 active_clients as (
     select
-        date_trunc('month',day) as month,
-        count(distinct client_id) as total_active_clients
-    from {{ ref('fact_client_activity') }}
-    where count_total_invoices_paid_at > 0
+        date_trunc('month', date) as month,
+        count(distinct client_profile_id) as total_active_clients
+    from {{ ref('all_contracts_activity') }}
     group by 1
 ),
 
 active_contractors as (
     select
-        date_trunc('month', day) as month,
-        count(distinct contractor_id) as total_active_contractors
-    from {{ ref('fact_contractor_activity') }}
-    where count_total_invoices_paid_at > 0
+        date_trunc('month', aca.date) as month,
+        count(distinct aca.contract_id) as total_active_contractors
+    from {{ ref('all_contracts_activity') }} aca
+        full outer join contractor_invoices_paid_at i
+            on aca.contract_id = i.contract_id and aca.date = i.date
+    where aca.contract_type_main = 'ic' and i.count_total_invoices_paid_at > 0
     group by 1
 ),
 
@@ -169,6 +198,7 @@ eor_terminations as (
 
 select
     b.month,
+    b.created_at,
     b.ticket_id,
     b.team_name,
     b.organization_id,
@@ -215,8 +245,8 @@ select
     e.hris_oshd_tickets,
     e.onboarding_oshd_tickets,
     e.onboarding_oshd_tier2_tickets,
-    e.integrations_oshd_tickets,
-    e.integrations_oshd_tier2_tickets,
+    (e.integrations_oshd_tickets + coalesce(it.integrations_intsd_tickets, 0)) as integrations_oshd_tickets,
+    (e.integrations_oshd_tier2_tickets + coalesce(it.integrations_intsd_tier2_tickets, 0)) as integrations_oshd_tier2_tickets,
     e.api_oshd_tickets,
     e.api_oshd_tier2_tickets,
     e.extra_oshd_tickets,
@@ -239,6 +269,8 @@ from
         on a.month = d.month
      left join oshd_tickets e
         on a.month = e.month
+     left join intsd_tickets it
+        on a.month = it.month
      left join active_card_users ac
         on a.month = ac.month
      left join card_tickets_ever_escalated_to as cee

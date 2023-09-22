@@ -151,6 +151,11 @@ view: salesforce_prospects {
     sql: ${TABLE}."NUM_SCHEDULED_DEMOS" > 0 ;;
   }
 
+  dimension: prospect_email_domain {
+    type: string
+    sql: SPLIT_PART(${TABLE}."PROSPECT_EMAIL", '@', 2) ;;
+  }
+
   ################
   #--TIMESTAMPS--#
   ################

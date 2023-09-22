@@ -287,6 +287,7 @@ tier_four_release_tag as (
 connected_integrations as (
     select
         organization_id,
+        min(activated_at)::date as min_integration_date,
         count(distinct integration_id) as integrations_count,
         count(distinct iff(activated_at is not null, integration_id, null)) as integrations_activated_count,
         integrations_count > 0 as has_integration,
@@ -295,9 +296,29 @@ connected_integrations as (
     group by 1
 ),
 
+org_ic_discount_end_dates as ( -- latest IC discount end date per org
+    select
+        organization_id,
+        max(trial_end_at)::date as max_discount_ic_end_at
+    from {{ ref('fact_saas_fees') }}
+    where type = 'per_contract'
+    group by 1
+),
+
 api_usage as (
     select distinct organization_id
     from {{ ref('int_datadog_external_api_logs') }}
+),
+
+last_churn_month as (
+    select
+        organization_id,
+        max(analysed_month) as max_churn_month
+    from {{ ref('int_churn_and_retention') }}
+    where
+        analysed_month < date_trunc(month, current_date())
+        and organization_activity_type = 'churn'
+    group by 1
 )
 
 select distinct
@@ -354,6 +375,7 @@ select distinct
     ssa.target_first_payment_date as pts_target_first_payment_date,
     ssu_csm.user_name as csm,
     ssu_csm.user_email as csm_email,
+    psa.credit_control_email,
     ssa.cs_customer_tier,
     ssa.main_poc_territory,
     va.poc_profile_id,
@@ -363,6 +385,8 @@ select distinct
     va.poc_phone_number,
     bo.financial_poc_full_name,
     bo.financial_poc_email,
+    oide.max_discount_ic_end_at,
+    lcm.max_churn_month,
     chi.last_saas_revenue_date,
     case
         when chi.last_saas_revenue_date is null then null
@@ -385,6 +409,7 @@ select distinct
     -- Integrations info
     cint.has_integration,
     cint.has_active_integration,
+    cint.min_integration_date,
 
     -- Api info
     au.organization_id is not null as is_using_api,
@@ -483,3 +508,7 @@ from {{ ref('base_organization') }} bo
         on cint.organization_id = bo.organization_id
     left join api_usage au
         on au.organization_id = bo.organization_id
+    left join org_ic_discount_end_dates as oide
+        on oide.organization_id = bo.organization_id
+    left join last_churn_month as lcm
+        on lcm.organization_id = bo.organization_id

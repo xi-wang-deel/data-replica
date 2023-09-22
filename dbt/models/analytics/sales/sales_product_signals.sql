@@ -5,8 +5,7 @@
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'sales',
     on_schema_change = 'append_new_columns',
-    full_refresh = false,
-    tags = ['quarterly']
+    full_refresh = false
 ) }}
 
 -- ----------------------
@@ -105,14 +104,14 @@ org_first_ic_contract_per_country as (
 ic_contracts_active_more_2yr as (
     select
         organization_id,
-        'IC contract active > 2 years' as signal_name,
+        'IC contract active > 1 year' as signal_name,
         {{ dbt_utils.surrogate_key(['signal_name']) }} as signal_id,
         count(distinct contract_id) as unit_ct,
         listagg(distinct concat(contract_oid, ': ', employee_or_contractor_name), ', ') as unit_details
     from active_contracts
     where contract_type in ('ongoing_time_based', 'payg_milestones', 'payg_tasks', 'pay_as_you_go_time_based')
         and not is_shielded
-        and datediff('day', greatest(contractor_signed_at, client_signed_at), current_date()) > 730
+        and datediff('day', greatest(contractor_signed_at, client_signed_at), current_date()) > 365
     group by 1,2,3
 ),
 
@@ -228,6 +227,8 @@ final as (
         o.organization_id,
         o.organization_name,
         a.signal_name,
+        'Q' || quarter(current_timestamp()) || ' ' || year(current_timestamp()) as created_quarter,
+        left(coalesce(o.organization_name, ''), 30) || '... ' || left(a.signal_name, 30) || '... ' || created_quarter as referral_name,
         a.unit_ct,
         a.unit_details,
         'EOR; Shield' as recommended_product, -- WILL NEED UPDATE - for now only using these products for signals

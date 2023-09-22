@@ -24,7 +24,7 @@ with invoices_contracts as (
         sum(ifnull(fi.amount,0)) as total_eor_original_amount,
         sum(ifnull(fi.amount_usd, 0)) as total_eor_usd_amount
     from
-        {{ ref('fact_invoices') }} as fi
+        {{ ref('base_invoices') }} as fi
     left join
         {{ ref('fact_contracts') }} as fc
         on fc.contract_id = fi.contract_id

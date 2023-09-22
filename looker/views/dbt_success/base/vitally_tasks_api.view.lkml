@@ -95,15 +95,45 @@ view: vitally_tasks_api {
   }
 
   dimension: is_task_completed {
+    group_label: "Task Dimensions"
     description: "Returns TRUE if there completed date is present for a task"
     type: yesno
     sql: ${task_completed_date} is not null ;;
+  }
+
+  dimension: is_task_late {
+    group_label: "Task Dimensions"
+    description: "Returns TRUE when a vitally task is completed after its due date, OR if it is incomplete and past its due date"
+    type: yesno
+    sql: (${is_task_completed} = 'No'and ${task_due_date} < current_date())
+      or (${task_due_date} < ${task_completed_date} and ${is_task_completed} = 'Yes') ;;
+  }
+
+  dimension: is_task_overdue {
+    group_label: "Task Dimensions"
+    description: "Returns TRUE if due date is prior to current date and task is not completed."
+    type: yesno
+    sql:  ${task_due_date} < current_date() and ${is_task_completed} = 'No';;
   }
 
 
   measure: count_tasks {
     description: "Count of tasks in the dataset"
     type: count
+    drill_fields: [object_details*]
+  }
+
+  measure: count_tasks_late {
+    description: "Count of tasks that are either completed after their due date, or incomplete and past their due date"
+    type: count
+    filters: [is_task_late: "Yes"]
+    drill_fields: [object_details*]
+  }
+
+  measure: count_tasks_overdue {
+    description: "Count of tasks that are incomplete and past their due date"
+    type: count
+    filters: [is_task_overdue: "Yes"]
     drill_fields: [object_details*]
   }
 
@@ -119,6 +149,20 @@ view: vitally_tasks_api {
     type: number
     value_format_name: percent_0
     sql: (${count_tasks_completed}) / nullif(${count_tasks}, 0) ;;
+  }
+
+  measure: pct_tasks_overdue {
+    description: "Percent of tasks overdue out of all tasks"
+    type: number
+    value_format_name: percent_0
+    sql: (${count_tasks_overdue}) / nullif(${count_tasks}, 0) ;;
+  }
+
+  measure: pct_tasks_late {
+    description: "Percent of tasks late out of all tasks"
+    type: number
+    value_format_name: percent_0
+    sql: (${count_tasks_late}) / nullif(${count_tasks}, 0) ;;
   }
 
   set: object_details {

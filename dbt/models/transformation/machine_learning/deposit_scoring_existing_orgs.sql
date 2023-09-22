@@ -135,7 +135,7 @@ org_risk_scoring as (
         join {{ ref ('fincrime_organization_risk_scoring_features_history') }} as f
             on oma.organization_id = f.organization_id
     where
-        date_trunc('month', f.saved_at) = oma.analysed_month
+        f.saved_at::date = oma.analysed_month
 ),
 
 churn_before as (
@@ -483,7 +483,7 @@ not_paid_invoices as (
         left join {{ ref('base_invoices') }} as i
             on i.organization_id = oma.organization_id
     where
-        (datediff('day', i.due_date, i.paid_at) >= 14 or i.paid_at is null)
+        (datediff('day', i.due_date, i.paid_at) > 14 or i.paid_at is null)
         and i.type = 'PAYMENT'
         and i.is_parent_invoice = false
         and i.due_date::date < oma.analysed_month
@@ -538,30 +538,30 @@ advances as (
         sum(case when fa.settled_at::date > fa.due_date::date
                     and fa.due_date >= oma.analysed_month - interval '12 months' then 1 else 0 end)
             as advances_overdue_12_months,
-        count(case when (datediff('day', fa.due_date, fa.settled_at) >= 14 or fa.settled_at is null) then 1 else 0 end)
+        count(case when (datediff('day', fa.due_date, fa.settled_at) > 14 or fa.settled_at is null) then 1 else 0 end)
             as total_not_paid_advances,
-        sum(case when (datediff('day', fa.due_date, fa.settled_at) >= 14 or fa.settled_at is null)
+        sum(case when (datediff('day', fa.due_date, fa.settled_at) > 14 or fa.settled_at is null)
                 and fa.due_date >= oma.analysed_month - interval '1 month' then 1 else 0 end)
             as advances_not_paid_lag_1,
         sum(case
-                when (datediff('day', fa.due_date, fa.settled_at) >= 14 or fa.settled_at is null)
+                when (datediff('day', fa.due_date, fa.settled_at) > 14 or fa.settled_at is null)
                     and fa.due_date >= oma.analysed_month - interval '2 months'
                     and fa.due_date < oma.analysed_month - interval '1 month'
                     then 1
             end) as advances_not_paid_lag_2,
         sum(case
-            when (datediff('day', fa.due_date, fa.settled_at) >= 14 or fa.settled_at is null)
+            when (datediff('day', fa.due_date, fa.settled_at) > 14 or fa.settled_at is null)
                 and fa.due_date >= oma.analysed_month - interval '3 months'
                 and fa.due_date < oma.analysed_month - interval '2 months'
                 then 1
             end) as advances_not_paid_lag_3,
-        sum(case when (datediff('day', fa.due_date, fa.settled_at) >= 14 or fa.settled_at is null)
+        sum(case when (datediff('day', fa.due_date, fa.settled_at) > 14 or fa.settled_at is null)
                 and fa.due_date >= oma.analysed_month - interval '3 months' then 1 else 0 end)
             as advances_not_paid_3_months,
-        sum(case when (datediff('day', fa.due_date, fa.settled_at) >= 14 or fa.settled_at is null)
+        sum(case when (datediff('day', fa.due_date, fa.settled_at) > 14 or fa.settled_at is null)
                 and fa.due_date >= oma.analysed_month - interval '6 months' then 1 else 0 end)
             as advances_not_paid_6_months,
-        sum(case when (datediff('day', fa.due_date, fa.settled_at) >= 14 or fa.settled_at is null)
+        sum(case when (datediff('day', fa.due_date, fa.settled_at) > 14 or fa.settled_at is null)
                 and fa.due_date >= oma.analysed_month - interval '12 months' then 1 else 0 end)
             as advances_not_paid_12_months
     from
@@ -583,7 +583,7 @@ target as (
         oma.analysed_month,
         count(*) as target_due_invoices,
         sum(case when i.paid_at::date > i.due_date::date then 1 else 0 end) as target_overdue_invoices,
-        sum(case when datediff('day', i.due_date, i.paid_at) >= 14 or i.paid_at is null then 1 else 0 end)
+        sum(case when datediff('day', i.due_date, i.paid_at) > 14 or i.paid_at is null then 1 else 0 end)
             as target_not_paid_invoices
     from
         org_monthly_analysis as oma

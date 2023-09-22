@@ -241,9 +241,10 @@ select
         when sdc.lead_id is not null and sdc.campaign_name ilike '%facebook ad%' then 'facebook'
         when sdc.lead_id is not null and sdc.campaign_name ilike '%email%' then 'email-newsletter'
         when sf.partner_ref_code is not null or sf.lead_source = 'Inbound-Partnerships' then 'nonpaid'
-        when sf.lead_source in ('Inbound-Webinar', 'Inbound - Webinar', 'Inbound-Self Signup', 'Inbound-Intercom', 'Inbound-Event', 'Inbound - Event', 'Inbound-In-App') then 'nonpaid'
+        when sf.lead_source in ('Inbound-Webinar', 'Inbound - Webinar', 'Inbound-Self Signup', 'Inbound-Intercom', 'Inbound-Event', 'Inbound - Event', 'Inbound-In-App', 'Inbound-Tradeshow') then 'nonpaid'
         when sf.lead_source = 'Inbound-G2' then 'review-sites'
         when sf.lead_source = 'Inbound-LinkedIn' and sf.lead_source_details = 'Standard' then 'linkedin'
+        when sf.lead_source = 'Inbound-Facebook' and sf.lead_source_details = 'Standard' then 'facebook'
         when h.channel_group_first_touch is null and suc.channel_group is not null then suc.channel_group
         when h.channel_group_first_touch is null then 'other'
         else h.channel_group_first_touch
@@ -254,9 +255,10 @@ select
         when sdc.lead_id is not null and sdc.campaign_name ilike '%facebook ad%' then 'facebook'
         when sdc.lead_id is not null and sdc.campaign_name ilike '%email%' then 'email-newsletter'
         when sf.partner_ref_code is not null or sf.lead_source = 'Inbound-Partnerships' then 'nonpaid'
-        when sf.lead_source in ('Inbound-Webinar', 'Inbound - Webinar', 'Inbound-Self Signup', 'Inbound-Intercom', 'Inbound-Event', 'Inbound - Event', 'Inbound-In-App') then 'nonpaid'
+        when sf.lead_source in ('Inbound-Webinar', 'Inbound - Webinar', 'Inbound-Self Signup', 'Inbound-Intercom', 'Inbound-Event', 'Inbound - Event', 'Inbound-In-App', 'Inbound-Tradeshow') then 'nonpaid'
         when sf.lead_source = 'Inbound-G2' then 'review-sites'
         when sf.lead_source = 'Inbound-LinkedIn' and sf.lead_source_details = 'Standard' then 'linkedin'
+        when sf.lead_source = 'Inbound-Facebook' and sf.lead_source_details = 'Standard' then 'facebook'
         when h.channel_group_last_touch is null and suc.channel_group is not null then suc.channel_group
         when h.channel_group_last_touch is null then 'other'
         else h.channel_group_last_touch
@@ -271,9 +273,11 @@ select
         when sf.lead_source = 'Inbound-Intercom' then 'intercom'
         when sf.lead_source in ('Inbound-Webinar', 'Inbound - Webinar') then 'webinar'
         when sf.lead_source in ('Inbound-Event', 'Inbound - Event') then 'event'
+        when sf.lead_source = 'Inbound-Tradeshow' then 'tradeshow'
         when sf.lead_source = 'Inbound-In-App' then 'in-app'
         when sf.lead_source = 'Inbound-G2' then 'g2'
         when sf.lead_source = 'Inbound-LinkedIn' and sf.lead_source_details = 'Standard' then 'linkedin_paid_ads'
+        when sf.lead_source = 'Inbound-Facebook' and sf.lead_source_details = 'Standard' then 'facebook_paid_ads'
         when h.channel_first_touch is null and suc.channel is not null then suc.channel
         when h.channel_first_touch is null then 'other'
         else h.channel_first_touch
@@ -288,9 +292,11 @@ select
         when sf.lead_source = 'Inbound-Intercom' then 'intercom'
         when sf.lead_source in ('Inbound-Webinar', 'Inbound - Webinar') then 'webinar'
         when sf.lead_source in ('Inbound-Event', 'Inbound - Event') then 'event'
+        when sf.lead_source = 'Inbound-Tradeshow' then 'tradeshow'
         when sf.lead_source = 'Inbound-In-App' then 'in-app'
         when sf.lead_source = 'Inbound-G2' then 'g2'
         when sf.lead_source = 'Inbound-LinkedIn' and sf.lead_source_details = 'Standard' then 'linkedin_paid_ads'
+        when sf.lead_source = 'Inbound-Facebook' and sf.lead_source_details = 'Standard' then 'facebook_paid_ads'
         when h.channel_last_touch is null and suc.channel is not null then suc.channel
         when h.channel_last_touch is null then 'other'
         else h.channel_last_touch

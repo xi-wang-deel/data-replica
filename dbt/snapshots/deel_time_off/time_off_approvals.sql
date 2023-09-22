@@ -2,7 +2,7 @@
 
 {{
   config(
-    tags = ['hourly'],
+    tags = ['bi_daily'],
     target_schema = 'deel_time_off',
     unique_key = 'id',
     strategy = 'check',

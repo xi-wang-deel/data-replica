@@ -9,7 +9,7 @@ with invoice_data_client as (
     select
         client_profile_id,
         min(paid_at) as first_paid_invoice_at
-    from {{ ref('fact_invoices') }}
+    from {{ ref('base_invoices') }}
     where
         is_paid = true
     group by 1
