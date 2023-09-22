@@ -69,6 +69,7 @@ final as (
 
         -- Timestamps
         packages.created_at,
+        packages.uploaded_at,
         packages.updated_at,
         packages.published_at,
         packages.deleted_at

@@ -36,6 +36,7 @@ final as (
         -- Numerics
         -- Booleans
         payroll_settings.is_payroll_entity_setting_active,
+        payroll_settings.is_soft_gp_enabled,
 
         -- Dates
         payroll_events.cycle_start_date,
