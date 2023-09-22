@@ -114,7 +114,7 @@ explore: fact_payslips {
   }
 }
 
-  explore: payroll_packages {
+explore: payroll_packages {
   label: "Payroll Packages"
 
   join: entity {
