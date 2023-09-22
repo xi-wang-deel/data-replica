@@ -421,4 +421,26 @@ view: fact_gp_payroll_cycles {
     filters: [cycle_type: "BIMONTHLY"]
   }
 
+  measure: count_payroll_cycle {
+    type: count_distinct
+    sql: ${payroll_cycle_reference} ;;
+    label: "Count Payroll Cycle"
+    description: "Number of payroll cycles independent of the state"
+  }
+
+  measure: count_payroll_cycle_open {
+    type: count_distinct
+    sql: ${payroll_cycle_reference} ;;
+    label: "Count Payroll Cycle Open"
+    description: "Number of payroll cycles with state = OPEN"
+    filters: [cycle_state: "OPEN"]
+  }
+
+  measure: count_payroll_cycle_closed {
+    type: count_distinct
+    sql: ${payroll_cycle_reference} ;;
+    label: "Count Payroll Cycle Closed"
+    description: "Number of payroll cycles with state = CLOSED"
+    filters: [cycle_state: "CLOSED"]
+  }
 }

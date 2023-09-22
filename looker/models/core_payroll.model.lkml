@@ -112,7 +112,24 @@ explore: fact_payslips {
     relationship: many_to_one
     sql_on: ${fact_contracts.client_legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
   }
+}
 
+  explore: payroll_packages {
+  label: "Payroll Packages"
+
+  join: entity {
+    from: dim_legal_entity
+    view_label: "Entity"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${payroll_packages.legal_entity_id} = ${entity.legal_entity_id} ;;
+    fields: [
+      entity.organization_id,
+      entity.legal_entity_name,
+      entity.is_deel_shield,
+      entity.is_gp_expenses_enabled,
+      entity.is_gp_plugin_enabled]
+  }
 }
 
 explore: payroll_packages {
