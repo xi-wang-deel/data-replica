@@ -15,3 +15,4 @@ sources:
       - name: payroll_settings
       - name: payroll_schedules
       - name: payroll_event_steps
+      - name: payroll_report_columns

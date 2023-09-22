@@ -101,7 +101,7 @@ final as (
         ar.decline_reason,
         ac.adjustment_category_name,
         acg.adjustment_category_group_name,
-        acg.payroll_report_column_system_name,
+        prc.system_name as payroll_report_column_system_name,
         lv.last_verification_status,
         lv.last_verification_escalation_reason,
         lv.last_verification_escalation_description,
@@ -118,15 +118,19 @@ final as (
         hv.count_requires_clarification,
         hv.count_awaiting_review,
         case
+            -- when first BOP verification happened
             when ar.status = 'APPROVED' and ar.reviewed_at is not null and fba.bop_first_verified_at is not null
                 then datediff(minute, ar.reviewed_at, fba.bop_first_verified_at) / 60
-            when ar.status = 'APPROVED' and ar.reviewed_at is not null and fba.bop_first_verified_at is null
+            -- when first BOP verification hasn't happened yet but adjustment is in progress
+            when ar.status = 'APPROVED' and ar.reviewed_at is not null and fba.bop_first_verified_at is null and ar.payroll_verification_status in ('AWAITING_REVIEW', 'ESCALATED', 'RECLASSIFIED_AS_ALLOWANCE', 'REQUIRES_CLARIFICATION')
                 then datediff(minute, ar.reviewed_at, current_timestamp()) / 60
         end as hours_from_client_review_to_bop_verification_or_now,
         case
+            -- when verification happened
             when ar.status = 'APPROVED' and ar.reviewed_at is not null and ar.payroll_verification_status in ('APPROVED', 'PROCESSED_WITHOUT_REVIEW') and lv.last_verified_at is not null
                 then datediff(minute, ar.reviewed_at, lv.last_verified_at) / 60
-            when ar.status = 'APPROVED' and ar.reviewed_at is not null and ar.payroll_verification_status != 'APPROVED'
+            -- when verification hasn't happened yet but adjustment is in progress
+            when ar.status = 'APPROVED' and ar.reviewed_at is not null and ar.payroll_verification_status in ('AWAITING_REVIEW', 'ESCALATED', 'RECLASSIFIED_AS_ALLOWANCE', 'REQUIRES_CLARIFICATION')
                 then datediff(minute, ar.reviewed_at, current_timestamp()) / 60
         end as hours_from_client_review_to_approval_or_now,
 
@@ -134,8 +138,18 @@ final as (
         ar.is_recurring,
         pp.is_completed as is_payout_package_completed,
         lv.is_last_verification_done_by_ai,
-        iff(ar.payroll_verification_status = 'AWAITING_REVIEW' and ar.status = 'APPROVED' and coalesce(hv.count_requires_clarification, 0) = 0, true, false) as is_awaiting_1st_review,
-        iff(ar.payroll_verification_status = 'AWAITING_REVIEW' and ar.status = 'APPROVED' and coalesce(hv.count_requires_clarification, 0) > 0, true, false) as is_awaiting_2nd_review,
+        iff(ar.payroll_verification_status = 'AWAITING_REVIEW'
+            and ar.status = 'APPROVED' -- approved by client
+            and ar.one_off_payment_id is null -- is not ODP
+            and ar.reviewed_at is not null
+            and coalesce(hv.count_requires_clarification, 0) = 0, true, false) as is_awaiting_1st_review,
+        iff(ar.payroll_verification_status = 'AWAITING_REVIEW'
+            and ar.status = 'APPROVED' -- approved by client
+            and ar.one_off_payment_id is null -- is not ODP
+            and ar.reviewed_at is not null
+            and coalesce(hv.count_requires_clarification, 0) > 0, true, false) as is_awaiting_2nd_review,
+        iff(payroll_report_column_system_name = 'EXPENSE'
+            and ar.one_off_payment_id is null, true, false) as is_on_expenses_board,
         hours_from_client_review_to_bop_verification_or_now > 72 as is_bop_sla_breached,
         hours_from_client_review_to_approval_or_now > 72 as is_total_processing_time_sla_breached,
 
@@ -160,6 +174,8 @@ final as (
     left join {{ ref('stg_deel_employment__payout_packages') }} as pp
         on pp.payroll_event_id = ar.payroll_event_id
         and pp.payout_type != 'EOR_LIABILITIES'
+    left join {{ ref('stg_deel_employment__payroll_report_columns') }} as prc
+        on prc.payroll_report_column_id = ar.payroll_report_column_id
     left join last_verification lv
         on lv.adjustment_request_id = ar.adjustment_request_id
     left join fist_bop_action fba

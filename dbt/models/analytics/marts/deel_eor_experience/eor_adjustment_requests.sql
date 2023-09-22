@@ -69,6 +69,7 @@ with final as (
         ieor.is_last_verification_done_by_ai,
         ieor.is_awaiting_1st_review,
         ieor.is_awaiting_2nd_review,
+        ieor.is_on_expenses_board,
         ieor.is_bop_sla_breached,
         ieor.is_total_processing_time_sla_breached,
 
