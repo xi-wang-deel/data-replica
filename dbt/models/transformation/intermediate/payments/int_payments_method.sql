@@ -43,7 +43,7 @@ with final as (
 
         -- Semi-structured data
     from {{ ref('stg_deel_payments__method') }} pm
-    where pm.client_ref in ('CONTRACTOR_V1', 'CLIENT_V1', 'EOR_V1', 'PEO_V1')
+    where pm.client_type in ('CONTRACTOR_V1', 'CLIENT_V1', 'EOR_V1', 'PEO_V1')
 
     union all
 
