@@ -69,6 +69,21 @@ view: payments_method {
     sql: ${TABLE}."IS_AUTO_WITHDRAW_ENABLED" ;;
     description: "When true - we will automatically send money to this user when he is getting paid by a client, so he does not need to explicitly withdraw his funds"
   }
+  dimension: is_active_version {
+    type: yesno
+    sql: ${TABLE}."IS_ACTIVE_VERSION" ;;
+    description: "Represents if the method record contains the active version of method data among all method versions with same method_chain_id"
+  }
+  dimension: has_more_than_one_active_method {
+    type: yesno
+    sql: ${TABLE}."HAS_MORE_THAN_ONE_ACTIVE_METHOD" ;;
+    description: "True if the number of active methods per profile > 1"
+  }
+  dimension: active_methods_count {
+    type: number
+    sql: ${TABLE}."ACTIVE_METHODS_COUNT" ;;
+    description: "The number of distinct payment_method_chain_id per profile_id where is_active_version = true and archived_at is null"
+  }
   dimension: is_default {
     type: yesno
     sql: ${TABLE}."IS_DEFAULT" ;;
@@ -78,6 +93,11 @@ view: payments_method {
     type: string
     sql: ${TABLE}."METHOD_NAME" ;;
     description: "Name for the method given by the user"
+  }
+  dimension: country_code {
+    type: string
+    sql: ${TABLE}."COUNTRY_CODE" ;;
+    description: "Registered as alpha2 country code."
   }
   dimension: profile_id {
     type: number
@@ -132,6 +152,13 @@ view: payments_method {
     sql: ${profile_id} ;;
     drill_fields: [drill_details*]
     description: "The number of unique profile_ids"
+  }
+  measure: count_profiles_w_multiple_active_methods {
+    type: count_distinct
+    sql: ${profile_id} ;;
+    filters: [active_methods_count: ">1"]
+    drill_fields: [drill_details*]
+    description: "The number of unique profile_ids with >1 active method"
   }
 #}
 }
