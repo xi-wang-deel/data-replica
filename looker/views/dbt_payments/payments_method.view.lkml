@@ -34,6 +34,11 @@ view: payments_method {
     sql: ${TABLE}."PAYMENT_METHOD_ID" ;;
     description: "Primary key. It's currently referenced in `public.withdraw_method.payload->>deel` column and `public.client_method.payload->>deel`"
   }
+  dimension: payment_method_uuid {
+    type: string
+    sql: ${TABLE}."PAYMENT_METHOD_UUID" ;;
+    description: "UUID of the method"
+  }
   dimension_group: archived {
     type: time
     timeframes: [raw, time, date, week, month, quarter, year]
