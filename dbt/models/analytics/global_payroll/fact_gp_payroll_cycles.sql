@@ -1,3 +1,4 @@
+-- fact_gp_payroll_cycles.sql
 
 {{ config(
     materialized = 'table',
@@ -99,6 +100,7 @@ final as (
         gp_calendar.is_gl_report_uploaded,
         gp_calendar.is_liabilities_report_uploaded,
         gp_calendar.is_g2n_report_uploaded,
+        gp_calendar.is_soft_gp_enabled,
 
         -- Dates
         gp_calendar.cycle_start_date,
