@@ -8,10 +8,10 @@ from airflow import DAG
 from airflow.operators.python import PythonOperator
 from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
 
-from aws_utils import S3Interface, prep_copy_file
-from airflow_utils import write_dict_csv
-from snowflake_utils import get_table_column_names, add_column
-from slack_utils import slack_alert
+from deel_custom_packages.utils.aws_utils import S3Interface, prep_copy_file
+from deel_custom_packages.utils.airflow_utils import write_dict_csv
+from deel_custom_packages.utils.snowflake_utils import get_table_column_names, add_column
+from deel_custom_packages.utils.slack_utils import slack_alert
 
 
 def main():

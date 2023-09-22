@@ -5,9 +5,9 @@ from fivetran_provider.operators.fivetran import FivetranOperator
 from airflow.operators.bash import BashOperator
 from fivetran_provider.sensors.fivetran import FivetranSensor
 
-from sql_test import SQLTestOperator
-from dbt_utils import DBT_CONFIG
-from slack_utils import slack_alert, slack_miss_sla
+from deel_custom_packages.operators.sql_test import SQLTestOperator
+from deel_custom_packages.utils.dbt_utils import DBT_CONFIG
+from deel_custom_packages.utils.slack_utils import slack_alert, slack_miss_sla
 
 default_args = {
     "owner": "Mat",

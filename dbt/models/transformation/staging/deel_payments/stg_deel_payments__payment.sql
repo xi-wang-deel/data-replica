@@ -16,6 +16,10 @@ with final as (
         provider_ref,
         coalesce(data['method']['data']['bic'], data['bic'])::varchar as beneficiary_swift,
         data['method']['data']['intermediary']['bic']::varchar as intermediary_swift,
+        method_id,
+        method_uuid,
+        paysend_global_id,
+        jpm_ach_trace_id,
 
         -- Strings
         status,
@@ -36,6 +40,7 @@ with final as (
         data['method']['data']['account_type']::varchar as account_type,
         data['method']['data']['type']::varchar as payment_type,
         coalesce(data['method']['data']['aba'], data['aba'])::varchar as payment_method_aba,
+        uetr,
 
         -- Numerics
         amount,
@@ -67,7 +72,8 @@ with final as (
         -- Semi-structured data
         result,
         fees,
-        data
+        data,
+        exceeded_limits
     from {{ source('deel_payments', 'payment') }}
     where
         _fivetran_deleted = false

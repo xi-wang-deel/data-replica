@@ -6,7 +6,7 @@
     tags = ['hourly', 'invoices'],
 ) }}
 
--- Importing cte for invoices stg table...eventually replace with logic directly in this model
+-- Importing cte for invoices from source, testing this instead of building stg as table
 with invoices as (
     select *
     from {{ ref('stg_deel_public__invoice') }}

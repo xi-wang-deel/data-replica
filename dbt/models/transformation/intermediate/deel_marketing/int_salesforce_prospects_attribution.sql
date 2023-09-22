@@ -138,6 +138,7 @@ final as (
         heap_id,
         amplitude_device_id,
         amplitude_session_id,
+        salesforce_campaign_id,
 
         -- Sources
         lead_source,
@@ -146,6 +147,7 @@ final as (
         lead_source_assets,
         touchpoint_source,
         touchpoint_category,
+        salesforce_campaign_name,
 
         -- UTMs
         utm_medium,

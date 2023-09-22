@@ -22,6 +22,11 @@ view: withdrawals {
     sql: ${TABLE}."COUNTRY" ;;
   }
 
+  dimension: payments_method_uuid {
+    type: string
+    sql: ${TABLE}."PAYMENTS_METHOD_UUID" ;;
+  }
+
   dimension: currency {
     type: string
     sql: ${TABLE}."CURRENCY" ;;

@@ -1738,21 +1738,21 @@ dimension_group: sla_start_timer{
                   Business Owner: Jaafar Al Tell"
     }
 
-  dimension: pf_csm_piority_score {
+  dimension: pf_csm_priority_score {
     type: string
     label: "CSM Priority Score"
     group_label: "Product Feedback"
-    sql: ${TABLE}.pf_csm_piority_score ;;
+    sql: ${TABLE}.pf_csm_priority_score ;;
     description: "PF Project: Priority Score  -
                   Source: JIRA customfield_12725 -
                   Business Owner: Jaafar Al Tell"
     }
 
-  dimension: pf_csm_piority_justification {
+  dimension: pf_csm_priority_justification {
     type: string
     label: "CSM Priority Justification"
     group_label: "Product Feedback"
-    sql: ${TABLE}.pf_csm_piority_justification ;;
+    sql: ${TABLE}.pf_csm_priority_justification ;;
     description: "PF Project: CSM Priority Justification  -
                   Source: JIRA customfield_12727 -
                   Business Owner: Jaafar Al Tell"

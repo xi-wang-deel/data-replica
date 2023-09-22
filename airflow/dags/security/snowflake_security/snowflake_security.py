@@ -9,7 +9,7 @@ from airflow import DAG
 from airflow.models.baseoperator import chain
 from airflow.utils.task_group import TaskGroup
 from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
-from slack_utils import slack_alert
+from deel_custom_packages.utils.slack_utils import slack_alert
 
 
 OWNER = "Bilal"

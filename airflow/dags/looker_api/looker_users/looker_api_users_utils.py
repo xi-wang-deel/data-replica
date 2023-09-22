@@ -1,10 +1,10 @@
 import os
 import looker_sdk
-from snowflake_utils import snowflake_connection
 import logging
 from datetime import datetime
 from concurrent.futures import ThreadPoolExecutor
-from aws_utils import aws_secret
+from deel_custom_packages.utils.aws_utils import aws_secret
+from deel_custom_packages.utils.snowflake_utils import snowflake_connection
 
 # TODO: Refactor to segregate the different steps into tasks  read_API - Process - Store_in_DB
 # TODO: Translate the Role and group Ids into their names (transformation step)

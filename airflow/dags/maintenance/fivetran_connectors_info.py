@@ -2,9 +2,9 @@ import logging
 import datetime
 from airflow import DAG
 from airflow.operators.python import PythonOperator
-from fivetran_connectors import FivetranApiOperator
-from snowflake_utils import snowflake_connection
-from slack_utils import slack_alert
+from deel_custom_packages.operators.fivetran_connectors import FivetranApiOperator
+from deel_custom_packages.utils.snowflake_utils import snowflake_connection
+from deel_custom_packages.utils.slack_utils import slack_alert
 
 
 def insert_snowflake(**context):

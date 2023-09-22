@@ -5,12 +5,12 @@ from airflow import DAG
 from airflow.models import Variable
 from airflow.operators.python import PythonOperator
 
-from sql_test import SQLTestOperator
-from dbt_utils import get_manifest
-from slack_utils import slack_alert
-from aws_utils import aws_secret
-from snowflake_utils import snowflake_connection
-from airflow_utils import make_request
+from deel_custom_packages.operators.sql_test import SQLTestOperator
+from deel_custom_packages.utils.dbt_utils import get_manifest
+from deel_custom_packages.utils.slack_utils import slack_alert
+from deel_custom_packages.utils.aws_utils import aws_secret
+from deel_custom_packages.utils.snowflake_utils import snowflake_connection
+from deel_custom_packages.utils.airflow_utils import make_request
 
 
 DBS = Variable.get("snowflake_dev_dbs")

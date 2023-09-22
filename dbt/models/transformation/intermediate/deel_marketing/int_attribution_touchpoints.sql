@@ -17,23 +17,21 @@ with prospects as (
     from {{ ref('int_salesforce_prospects') }}
 ),
 
-sf_campaigns as (
-    select * from {{ ref('stg_salesforce_deel__campaigns') }}
-),
-
 sf_touches as (
-    select *
+    select
+        *,
+        case when status in ('Downloaded Content', 'Downloaded') then 1 end as is_download_status
     from {{ ref('stg_salesforce_deel__campaign_members') }}
     where created_at >= '2023-01-01'
 ),
 
-sf_campaigns_aggregated as (
+sf_campaigns as (
     select
         campaign_id,
         campaign_name,
-        case when sf_campaigns.is_download_campaign then 1 end as downloads,
-        case when sf_campaigns.is_demo_signup_campaign then 1 end as demo_signups
-    from sf_campaigns
+        case when is_download_campaign then 1 end as downloads,
+        case when is_demo_signup_campaign then 1 end as demo_signups
+    from {{ ref('stg_salesforce_deel__campaigns') }}
     where campaign_type != 'Operational'
 ),
 
@@ -45,6 +43,7 @@ website_touchpoints as (
     select
         prospects.lead_id,
         prospects.contact_id,
+        null as salesforce_campaign_id,
         website_sessions.session_source as touchpoint_source,
         website_sessions.utm_source,
         website_sessions.utm_medium,
@@ -52,6 +51,7 @@ website_touchpoints as (
         website_sessions.utm_content,
         website_sessions.utm_term,
         website_sessions.session_started_at as touched_at,
+        null as salesforce_campaign_name,
         null as downloads,
         null as demo_signups
     from
@@ -64,6 +64,7 @@ campaign_touchpoints as (
     select
         sf_touches.lead_id,
         sf_touches.contact_id,
+        sf_touches.campaign_id as salesforce_campaign_id,
         'salesforce' as touchpoint_source,
         sf_touches.utm_source,
         sf_touches.utm_medium,
@@ -71,13 +72,14 @@ campaign_touchpoints as (
         sf_touches.utm_content,
         sf_touches.utm_term,
         sf_touches.created_at as touched_at,
-        max(sf_campaigns_aggregated.downloads) as downloads,
-        max(sf_campaigns_aggregated.demo_signups) as demo_signups
+        max(sf_campaigns.campaign_name) as salesforce_campaign_name,
+        max(coalesce(sf_touches.is_download_status, sf_campaigns.downloads)) as downloads,
+        max(sf_campaigns.demo_signups) as demo_signups
     from
         sf_touches
-        inner join sf_campaigns_aggregated
-            on sf_touches.campaign_id = sf_campaigns_aggregated.campaign_id
-    {{ dbt_utils.group_by(n=9) }}
+        inner join sf_campaigns
+            on sf_touches.campaign_id = sf_campaigns.campaign_id
+    {{ dbt_utils.group_by(n=10) }}
 ),
 
 unioned as (
@@ -89,6 +91,7 @@ unioned as (
 select
     {{ dbt_utils.surrogate_key(['contact_id',
                                 'lead_id',
+                                'salesforce_campaign_id',
                                 'touchpoint_source',
                                 'touched_at',
                                 'utm_source',

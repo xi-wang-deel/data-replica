@@ -189,6 +189,35 @@ view: churn_and_retention {
     sql: ${TABLE}."IS_ORG_JIRA_CLIENT_ESCALATED" ;;
   }
 
+  dimension: is_org_vitally_churn_noted {
+    group_label: "Organization Dimensions"
+    description: "Returns True if the given organization has a vitally Churned Client note created in the given month."
+    type: yesno
+    sql: ${TABLE}."IS_ORG_VITALLY_CHURN_NOTED" ;;
+  }
+
+  dimension: is_org_jira_client_escalated_linked {
+    group_label: "Linked Dimensions"
+    description: "This is a Linked field. We have a link to a JIRA Look, that will filter by Organization, Created Month, and Issue Type: Client Escalation, Scale Client Escalation. You CANNOT aggregate using this dimension."
+    type: yesno
+    sql: ${TABLE}."IS_ORG_JIRA_CLIENT_ESCALATED" ;;
+    link: {
+      label: "View JIRA Escalations"
+      url: "https://deel.cloud.looker.com/looks/4858?&f[fact_jira_issues.opsf_org_id]={{ churn_and_retention.organization_id._value }}&f[fact_jira_issues.issue_type]=Client Escalation,Scale Client Escalations&f[fact_jira_issues.created_day_month]={{ churn_and_retention.analysed_month_month._value }}"
+    }
+  }
+
+  dimension: is_org_vitally_churn_noted_linked {
+    group_label: "Linked Dimensions"
+    description: "This is a Linked field. We have a link to a Vitally Notes Look, that will filter by Organization, Created Month, and Vitally Category: Churned Client. You CANNOT aggregate using this dimension."
+    type: yesno
+    sql: ${TABLE}."IS_ORG_VITALLY_CHURN_NOTED" ;;
+    link: {
+      label: "View Vitally Churned Client Notes"
+      url: "https://deel.cloud.looker.com/looks/4857?&f[dim_organization.organization_id]={{ churn_and_retention.organization_id._value }}&f[vitally_notes_api.note_category_id]=80a4cb1d-a770-4cc1-935f-65cd7e8143a7&f[vitally_notes_api.note_created_month]={{ churn_and_retention.analysed_month_month._value }}"
+    }
+  }
+
   dimension: is_org_wework {
     group_label: "Organization Dimensions"
     description: "Boolean that displays if the organization has any active WeWork pass in the given month."

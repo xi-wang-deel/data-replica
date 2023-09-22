@@ -53,6 +53,7 @@ with final as (
             payload['Papirformatert IBAN-kontonummer:'],
             payload['recipientsIban']
         )::text as account_number,
+        payments_method_uuid,
 
         -- Strings
         status,

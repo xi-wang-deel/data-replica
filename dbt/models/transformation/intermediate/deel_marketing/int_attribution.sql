@@ -33,6 +33,7 @@ select
     prospects.heap_id,
     prospects.amplitude_device_id,
     prospects.amplitude_session_id,
+    prospects.salesforce_campaign_id,
 
     -- Sources
     prospects.utm_medium,
@@ -40,6 +41,7 @@ select
     prospects.utm_campaign,
     prospects.utm_content,
     prospects.utm_term,
+    prospects.salesforce_campaign_name,
     prospects.lead_source,
     prospects.lead_source_type,
     prospects.lead_source_details,
@@ -76,6 +78,7 @@ select
     prospects.marketing_qualified_at,
     prospects.sales_working_at,
     prospects.first_demo_date,
+    opportunities.opportunity_created_at,
     opportunities.sales_qualified_date,
     opportunities.opportunity_close_date
 

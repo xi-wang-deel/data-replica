@@ -10,7 +10,7 @@ with invoice_split as (
         sum(case when c.contract_type in ('eor', 'employee') or i.type in ('EOR_FIRST_PAYMENT', 'EOR_DEPOSIT', 'SIGNING_BONUS', 'EOR_TERMINATION_OFFCYCLE') then 1 else 0 end) as eor,
         count(*) - eor as contractors
     from 
-        {{ ref('fact_invoices') }} i
+        {{ ref('base_invoices') }} i
         left join {{ ref('fact_contracts') }} c 
             on i.contract_id = c.contract_id
     where i.is_parent_invoice = false

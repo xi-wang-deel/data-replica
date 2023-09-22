@@ -92,7 +92,7 @@ modeling_rev_table_without_eor as (
         {{ ref('fact_revenues') }} as fr
         left outer join {{ ref('dim_revenue_stream') }} as rs
             on fr.revenue_stream_id = rs.revenue_stream_id
-        left outer join {{ ref('fact_invoices') }} as fi
+        left outer join {{ ref('base_invoices') }} as fi
             on fr.invoice_id = fi.invoice_id
     where
         fr.revenue_stream_id in (5,28, 29, 34)

@@ -3,9 +3,9 @@ import logging
 from airflow import DAG
 from airflow.operators.python import PythonOperator
 from airflow.operators.bash import BashOperator
-from slack_utils import slack_alert, send_slack_message_api
-from snowflake_utils import snowflake_connection
-from dbt_utils import DBT_CONFIG
+from deel_custom_packages.utils.slack_utils import slack_alert, send_slack_message_api
+from deel_custom_packages.utils.snowflake_utils import snowflake_connection
+from deel_custom_packages.utils.dbt_utils import DBT_CONFIG
 
 default_args = {
     "depends_on_past": False,

@@ -85,11 +85,11 @@ with eor_invoices as (
     sum(iff(sr.type = 'foreign_currency_fee', sr.amount, 0)) as foreign_currency_contract_fee
 
   from
-    {{ date_snapshot('invoices_snapshot', 'invoice_id') }} inv
+    {{ ref('stg_deel_public__invoice') }} inv
     left join {{ ref('stg_deel_public__service_reports') }} sr
         on sr.invoice_id = inv.invoice_id
 
-    join {{ date_snapshot('contract_snapshot', 'contract_id') }} c
+    join {{ ref('stg_deel_public__contract') }} c
         on sr.contract_id = c.contract_id
         and c.contract_type = 'eor'
     join {{ ref('base_eor_contracts') }} eor_c

@@ -11,6 +11,7 @@ with chat_loads as (
     select
         tic.ticket_id as ticket_id,
         cast(date_trunc('month', tic.created_at) as date) as month,
+        tic.created_at,
         tic.last_chat_load_root_cause,
         tic.root_cause_team as team_name,
         tic.via_channel as channel,
@@ -65,6 +66,16 @@ oshd_tickets as (
         sum(case when oshd.eor_oshd_tier = 'Tier 2' then 1 else 0 end) as eor_oshd_tier2_tickets
     from {{ ref('fact_jira_issues') }} oshd
     where oshd.project_key = 'OSHD'
+    group by 1
+),
+
+intsd_tickets as (
+    select
+        cast(date_trunc('month', intsd.created_at) as date) as month,
+        sum(case when intsd.integrations_oshd_tier = 'Tier 3' then 1 else 0 end) as integrations_intsd_tickets,
+        sum(case when intsd.integrations_oshd_tier = 'Tier 2' then 1 else 0 end) as integrations_intsd_tier2_tickets
+    from {{ ref('fact_jira_issues') }} intsd
+    where intsd.project_key = 'INTSD'
     group by 1
 ),
 
@@ -187,6 +198,7 @@ eor_terminations as (
 
 select
     b.month,
+    b.created_at,
     b.ticket_id,
     b.team_name,
     b.organization_id,
@@ -233,8 +245,8 @@ select
     e.hris_oshd_tickets,
     e.onboarding_oshd_tickets,
     e.onboarding_oshd_tier2_tickets,
-    e.integrations_oshd_tickets,
-    e.integrations_oshd_tier2_tickets,
+    (e.integrations_oshd_tickets + coalesce(it.integrations_intsd_tickets, 0)) as integrations_oshd_tickets,
+    (e.integrations_oshd_tier2_tickets + coalesce(it.integrations_intsd_tier2_tickets, 0)) as integrations_oshd_tier2_tickets,
     e.api_oshd_tickets,
     e.api_oshd_tier2_tickets,
     e.extra_oshd_tickets,
@@ -257,6 +269,8 @@ from
         on a.month = d.month
      left join oshd_tickets e
         on a.month = e.month
+     left join intsd_tickets it
+        on a.month = it.month
      left join active_card_users ac
         on a.month = ac.month
      left join card_tickets_ever_escalated_to as cee

@@ -1,8 +1,8 @@
 {{ config(
-    materialized = "table",
+    materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = "treasury",
-    tags = ["postgres_rds_dimensions", "hourly", "transform"]
+    schema = 'treasury',
+    tags = ['postgres_rds_dimensions', 'hourly', 'transform']
 ) }}
 --- calculations for Treasury FX Exposure
 with total_assets_summary as (
@@ -58,10 +58,22 @@ fx_rates as (
 )
 
 select
+    -- IDs
+
+    -- Strings
     currency,
+    -- Numerics
     fx_exposure as total_exposure_in_local_currency,
     rate as fx_rate,
-    sum(fx_exposure * rate) as total_exposure_in_usd
+     sum(fx_exposure * rate) as total_exposure_in_usd
+    -- Booleans
+
+    -- Dates
+
+    -- Timestamps
+
+    -- Semi-structured data
+
 from fx_rates
 where currency != 'USD'
 group by 1,2,3

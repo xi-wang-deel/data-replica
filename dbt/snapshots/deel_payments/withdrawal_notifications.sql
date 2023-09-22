@@ -19,6 +19,5 @@ select
     updated_at,
     _fivetran_deleted
 from {{ source('deel_payments', 'withdrawalnotification') }}
-where 1 = 2
 
 {% endsnapshot %}

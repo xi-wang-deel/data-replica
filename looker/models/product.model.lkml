@@ -350,6 +350,19 @@ explore: integrations_hris_time_offs {
 
 explore: dim_custom_data_reports {
   label: "Custom Data Reports"
+  join: dim_profile {
+    view_label: "Client Profile"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${dim_custom_data_reports.client_profile_id} = ${dim_profile.profile_id} ;;
+  }
+
+  join: dim_organization {
+    view_label: "Organization"
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${dim_profile.last_organization_id} = ${dim_organization.organization_id} ;;
+  }
   }
 
 explore: salary_insights {

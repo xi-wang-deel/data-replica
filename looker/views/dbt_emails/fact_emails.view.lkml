@@ -211,6 +211,61 @@ view: fact_emails {
               end;;
   }
 
+### Parameters ###
+
+  parameter: timeframe_picker {
+    label: "Date Aggregation"
+    description: "A parameter used to change the date aggregation"
+    type: string
+    allowed_value: { value: "Date" }
+    allowed_value: { value: "Week" }
+    allowed_value: { value: "Month" }
+    allowed_value: { value: "Quarter" }
+    default_value: "Date"
+  }
+
+### Custom Dimensions ###
+
+  dimension: dynamic_timeframe_sent {
+    type: string
+    description: "A dimension used to change the aggregation of the sent date"
+    sql:
+    CASE
+    WHEN {% parameter timeframe_picker %} = 'Date' THEN to_char(${email_sent_date})
+    WHEN {% parameter timeframe_picker %} = 'Week' THEN to_char(${email_sent_week})
+    WHEN {% parameter timeframe_picker %} = 'Month' THEN to_char(${email_sent_month})
+    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN to_char(${email_sent_quarter})
+    END ;;
+  }
+
+  dimension: dynamic_timeframe_delivered {
+    type: string
+    description: "A dimension used to change the aggregation of the delivered date"
+    sql:
+    CASE
+    WHEN {% parameter timeframe_picker %} = 'Date' THEN to_char(${email_delivered_date})
+    WHEN {% parameter timeframe_picker %} = 'Week' THEN to_char(${email_delivered_week})
+    WHEN {% parameter timeframe_picker %} = 'Month' THEN to_char(${email_delivered_month})
+    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN to_char(${email_delivered_quarter})
+    END ;;
+  }
+
+  dimension: dynamic_timeframe_opened {
+    type: string
+    description: "A dimension used to change the aggregation of the open date"
+    sql:
+    CASE
+    WHEN {% parameter timeframe_picker %} = 'Date' THEN to_char(${email_opened_date})
+    WHEN {% parameter timeframe_picker %} = 'Week' THEN to_char(${email_opened_week})
+    WHEN {% parameter timeframe_picker %} = 'Month' THEN to_char(${email_opened_month})
+    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN to_char(${email_opened_quarter})
+    END ;;
+  }
+
+
+##### MEASURES #####
+
+
   measure: count {
     type: count
     drill_fields: [email_template_name, email_address, email_id, email_delivered_date, email_opened_date]
