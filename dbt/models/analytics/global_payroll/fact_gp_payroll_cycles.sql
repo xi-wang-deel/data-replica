@@ -17,7 +17,10 @@ calendar_comparison as (
         datediff(day, first_payroll_submitted_at, expected_payroll_submission_date) as payroll_submission_datediff,
         datediff(day, first_payroll_approved_at, expected_payroll_approval_date) as payroll_approval_datediff,
         datediff(day, current_date(), expected_payroll_submission_date) as days_till_expected_payroll_submission,
-        datediff(day, current_date(), expected_payroll_approval_date) as days_till_expected_payroll_approval
+        datediff(day, current_date(), expected_payroll_approval_date) as days_till_expected_payroll_approval,
+        datediff(hour, first_payroll_submitted_at, first_payroll_published_at) as hours_between_submitted_published,
+        datediff(hour, first_payroll_published_at, first_payroll_processed_at) as hours_between_published_processed,
+        datediff(hour, first_payroll_processed_at, first_payroll_approved_at) as hours_between_processed_approved
     from gp_calendar
     where payroll_calendar_id is not null
 ),
@@ -85,6 +88,9 @@ final as (
         calendar_comparison.payroll_approval_datediff,
         calendar_comparison.days_till_expected_payroll_submission,
         calendar_comparison.days_till_expected_payroll_approval,
+        calendar_comparison.hours_between_submitted_published,
+        calendar_comparison.hours_between_published_processed,
+        calendar_comparison.hours_between_processed_approved,
 
         -- Booleans
         gp_calendar.is_payroll_entity_setting_active,
