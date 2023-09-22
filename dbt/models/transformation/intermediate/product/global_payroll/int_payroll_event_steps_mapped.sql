@@ -106,7 +106,7 @@ final as (
     left join payroll_approval
         on payroll_event_with_steps.payroll_event_id = payroll_approval.payroll_event_id
     left join payroll_events
-        on payroll_event_with_steps.payroll_event_id =  payroll_events.payroll_event_id
+        on payroll_event_with_steps.payroll_event_id = payroll_events.payroll_event_id
     left join payroll_settings
         on payroll_events.payroll_settings_id = payroll_settings.payroll_settings_id
 )
