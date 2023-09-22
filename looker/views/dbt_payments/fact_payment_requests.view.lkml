@@ -156,6 +156,11 @@ view: fact_payment_requests {
     sql: ${TABLE}."PAYROLL_ID" ;;
   }
 
+  dimension: method_uuid {
+    type: string
+    sql: ${TABLE}."METHOD_UUID" ;;
+  }
+
   dimension: payroll_is_offcycle {
     type: yesno
     sql: ${TABLE}."PAYROLL_IS_OFFCYCLE" ;;
