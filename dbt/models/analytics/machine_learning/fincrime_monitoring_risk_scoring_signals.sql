@@ -81,10 +81,33 @@ from values -- noqa
     (57, 'Client', 'client_payments', 'SCORE_LARGE_OFFCYCLES_RATE', 'The rate which corresponds to the number of offcycles of more than 700 USD divided by the total number of invoices is added to the risk score', true, '2023-09-01', current_timestamp),
     (58, 'Client', 'client_payments', 'SCORE_PERIODIC_AUTOMATION_RULE', 'Adds a point from 0 to 1 to the risk score based on if an automation-rule was inplace 3 months ago, 6 months ago or longer', true, '2023-09-01', current_timestamp),
     (59, 'Client', 'client_payments', 'SCORE_PERIODIC_FAILED_INVOICES', 'Adds a point from 0 to 1 to the risk score based on if the status of at least an invoice 3 months ago, 6 months ago or longer was failed', true, '2023-09-01', current_timestamp),
-    (60, 'Client', 'client_payments', 'SCORE_PERIODIC_CANCELED_INVOICES', '', true, '2023-09-01', current_timestamp),
+    (60, 'Client', 'client_payments', 'SCORE_PERIODIC_CANCELED_INVOICES', 'Adds a point from 0 to 1 to the risk score based on if the status of at least an invoice 3 months ago, 6 months ago or longer was canceled', true, '2023-09-01', current_timestamp),
     (61, 'Client', 'client_payments', 'SCORE_HAS_CHARGEBACKS', 'If number of chargebacks is anything above zero then a point is added', true, '2023-09-01', current_timestamp),
-    (62, 'Client', 'client_payments', 'SCORE_SUCCESSFUL_PAYMENTS_CONTRACT_RATIO', 'If the rate which corresponds to the number of successful payments divided by the total number of contracts is greater than 1 then a point is added, if it is greater than 5 (5x more payments than contracts) then 1.5 points are added', true, '2023-09-01', current_timestamp)
-
+    (62, 'Client', 'client_payments', 'SCORE_SUCCESSFUL_PAYMENTS_CONTRACT_RATIO', 'If the rate which corresponds to the number of successful payments divided by the total number of contracts is greater than 1 then a point is added, if it is greater than 5 (5x more payments than contracts) then 1.5 points are added', true, '2023-09-01', current_timestamp),
+    (63, 'Organization', 'organization', 'SCORE_LINKED_LEGAL_ENTITIES', 'If the number of linked legal entities is greater than 2 then a point is added', true, '2023-09-25', current_timestamp),
+    (64, 'Organization', 'organization', 'SCORE_NUMBER_OF_ADMINS', 'If the number of admins is greater than 3 then a point is added', true, '2023-09-25', current_timestamp),
+    (65, 'Organization', 'organization', 'SCORE_NUMBER_OF_TEAMS', 'If the number of teams is greater than 10 then a point is added', true, '2023-09-25', current_timestamp),
+    (66, 'Organization', 'organization', 'SCORE_COMPANY_TIER', 'If the company tier is either 1 or 2 then a point is deducted otherwise a point is added', true, '2023-09-25', current_timestamp),
+    (67, 'Organization', 'organization', 'SCORE_ARR_AMOUNT', 'If the ARR is greater than 1M then a point is deducted', true, '2023-09-25', current_timestamp),
+    (68, 'Organization', 'KYB', 'SCORE_HQ_COUNTRY', 'If the country of HQ is either in high or extreme risk countries then a point is added', true, '2023-09-25', current_timestamp),
+    (69, 'Organization', 'KYB', 'SCORE_SCREENING_STATUS', 'If the screening status is approved then a point is deducted, otherwise if it is rejected then a point is added', true, '2023-09-25', current_timestamp),
+    (70, 'Organization', 'KYB', 'SCORE_EDD1_REVIEW_STATUS', 'If the EDD1 status is approved then a point is deducted, otherwise if it is rejected then a point is added', true, '2023-09-25', current_timestamp),
+    (71, 'Organization', 'KYB', 'SCORE_EDD2_REVIEW_STATUS', 'If the EDD2 status is approved then a point is deducted, otherwise if it is rejected then a point is added', true, '2023-09-25', current_timestamp),
+    (72, 'Organization', 'KYB', 'SCORE_COMPANY_LINKEDIN_URL_PROVIDED', 'If the company linkedin url is provided then a point is deducted otherwise a point is added', true, '2023-09-25', current_timestamp),
+    (73, 'Organization', 'KYB', 'SCORE_PERSONAL_LINKEDIN_URL_PROVIDED', 'If the personal linkedin url is provided then a point is deducted otherwise a point is added', true, '2023-09-25', current_timestamp),
+    (74, 'Organization', 'KYB', 'SCORE_COMPANY_WEBSITE_URL_PROVIDED', 'If the company website url is provided then a point is deducted otherwise a point is added', true, '2023-09-25', current_timestamp),
+    (75, 'Organization', 'KYB', 'SCORE_INDUSTRY', 'If the industry belong to a list of risky industries provided by the fin-crime team then a point is added', true, '2023-09-25', current_timestamp),
+    (76, 'Organization', 'account_verification', 'SCORE_ADMIN_BLOCKED', 'If the admin is blocked then a point is added', true, '2023-09-25', current_timestamp),
+    (77, 'Organization', 'account_verification', 'SCORE_RECENT_NEW_ADMIN', 'If the latest created admin profile was created during the last week then a point is added', true, '2023-09-25', current_timestamp),
+    (78, 'Organization', 'client_payments', 'SCORE_HAS_EARLY_INVOICE_PROCESSING', 'If the early invoice processing is enabled then a point is deducted', true, '2023-09-25', current_timestamp),
+    (79, 'Organization', 'sales_trust', 'SCORE_HAS_SALESFORCE_ACCOUNT', 'If there is a salseforce account then a point is deducted otherwise a point is added', true, '2023-09-25', current_timestamp),
+    (80, 'Organization', 'sales_trust', 'SCORE_HAS_CSM', 'If there is a CSM then a point is deducted otherwise a point is added', true, '2023-09-25', current_timestamp),
+    (81, 'Organization', 'sales_trust', 'SCORE_HAS_ACCOUNT_OWNER', 'If there is an account owner then a point is deducted otherwise a point is added', true, '2023-09-25', current_timestamp),
+    (82, 'Organization', 'sales_trust', 'SCORE_HAS_ACCOUNT_ONBOARDING_MANAGER', 'If there is an account onboarding manager then a point is deducted otherwise a point is added', true, '2023-09-25', current_timestamp),
+    (83, 'Organization', 'client_aggregation', 'SCORE_CLIENT_AVG_ACCOUNT_VERIFICATION', 'The average score of all account_verification signals of the clients belonging to the organization', true, '2023-09-25', current_timestamp),
+    (84, 'Organization', 'client_aggregation', 'SCORE_CLIENT_AVG_IDENTITY', 'The average score of all identity signals of the clients belonging to the organization', true, '2023-09-25', current_timestamp),
+    (85, 'Organization', 'client_aggregation', 'SCORE_CLIENT_AVG_CONTRACTS', 'The average score of all contract signals of the clients belonging to the organization', true, '2023-09-25', current_timestamp),
+    (86, 'Organization', 'client_aggregation', 'SCORE_CLIENT_AVG_PAYMENTS', 'The average score of all payment signals of the clients belonging to the organization', true, '2023-09-25', current_timestamp)
 
 as a (rule_id, type, logical_group, variable_name, rule, is_active, created_at, updated_at)
 {% if is_incremental() %}
