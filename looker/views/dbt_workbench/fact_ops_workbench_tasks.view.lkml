@@ -104,6 +104,18 @@ view: fact_ops_workbench_tasks {
     sql: ${TABLE}."STATUS" ;;
     description: "Task status"
   }
+  dimension: time_in_escalated_minutes {
+    type: number
+    hidden: yes
+    sql: ${TABLE}."TIME_IN_ESCALATED_MINUTES" ;;
+    description: "Time task was in ESCALATED status in minutes"
+  }
+  dimension: time_on_hold_minutes {
+    type: number
+    hidden: yes
+    sql: ${TABLE}."TIME_ON_HOLD_MINUTES" ;;
+    description: "Time task was in ON_HOLD status in minutes"
+  }
 #}
 
 #################
@@ -124,6 +136,13 @@ view: fact_ops_workbench_tasks {
     description: "Time case was under IN PROGRESS till DONE status in minutes"
     value_format_name: decimal_0
   }
+  measure: avg_handling_time_excluding_on_hold {
+    type: average
+    sql: datediff(minutes, ${moved_in_progress_raw}, ${completed_raw}) - coalesce(${time_on_hold_minutes}, 0);;
+    drill_fields: [drill_details*]
+    description: "Time case was under IN PROGRESS till DONE status excluding time task was in ON_HOLD status in minutes"
+    value_format_name: decimal_0
+  }
   measure: avg_resolution_time {
     type: average
     sql: datediff(minutes, ${created_raw}, ${completed_raw});;
@@ -133,9 +152,16 @@ view: fact_ops_workbench_tasks {
   }
   measure: avg_escalated_time {
     type: average
-    sql: datediff(minutes, ${escalated_raw}, ${completed_raw});;
+    sql: ${time_in_escalated_minutes};;
     drill_fields: [drill_details*]
-    description: "Time from the escalation to resolution in minutes"
+    description: "Time task was in ESCALATED status in minutes"
+    value_format_name: decimal_0
+  }
+  measure: avg_on_hold_time {
+    type: average
+    sql: ${time_on_hold_minutes};;
+    drill_fields: [drill_details*]
+    description: "Time task was in ON_HOLD status in minutes"
     value_format_name: decimal_0
   }
   measure: avg_first_assign_time {
