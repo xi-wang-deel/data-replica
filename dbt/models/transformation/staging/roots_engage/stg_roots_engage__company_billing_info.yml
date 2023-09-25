@@ -2,7 +2,13 @@ version: 2
 
 models:
   - name: stg_roots_engage__company_billing_info
-    description: ""
+    description: |
+      Data Owner: Orest Tokovenko, Platform Team
+      Slack Channel ID: C053J8H89K2
+
+      DEV Owner: N/A
+
+      This staging file is for preparing the roots engage billing data for downstream data modeling
     columns:
       - name: billing_id
         description: |
