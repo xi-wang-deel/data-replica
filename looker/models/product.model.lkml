@@ -664,7 +664,12 @@ explore: fact_emails {
     sql_on: ${organization_roles.organization_id} = ${fact_emails.last_organization_id};;
   }
 
-
+  join: fact_contracts {
+    from: fact_contracts
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_contracts.contract_oid} = ${fact_emails.email_contract_oid};;
+  }
 
 }
 

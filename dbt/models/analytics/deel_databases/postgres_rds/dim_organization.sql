@@ -342,6 +342,24 @@ last_churn_month as (
         analysed_month < date_trunc(month, current_date())
         and organization_activity_type = 'churn'
     group by 1
+),
+
+org_churn_prediction as (
+    select
+        organization_id,
+        churn_predicted_probability,
+        churn_predicted_at
+    from {{ ref('stg_machine_learning_deel__org_churn_prediction') }}
+    where analysed_month = date_trunc(month, current_date()) - interval '1 month'
+),
+
+ticket_sentiment_indicator as (
+    select
+        organization_id,
+        avg(ticket_sentiment) as average_ticket_sentiment
+    from {{ ref('int_zd_sentiment') }}
+    where created_at >= current_date() - interval '3 months'
+    group by 1
 )
 
 select distinct
@@ -429,6 +447,9 @@ select distinct
     scw.crediting_window_start_dt,
     iff(tfrt.organization_id is not null, true, false) as is_tfour_release,
     res.engage_billing_status,
+    tsi.average_ticket_sentiment,
+    ocp.churn_predicted_probability,
+    ocp.churn_predicted_at,
 
     -- Integrations info
     cint.has_integration,
@@ -538,3 +559,7 @@ from {{ ref('base_organization') }} bo
         on oide.organization_id = bo.organization_id
     left join last_churn_month as lcm
         on lcm.organization_id = bo.organization_id
+    left join org_churn_prediction as ocp
+        on ocp.organization_id = bo.organization_id
+    left join ticket_sentiment_indicator as tsi
+        on tsi.organization_id = bo.organization_id

@@ -189,3 +189,16 @@ explore: dim_gp_expenses {
     sql_on: ${dim_organization.organization_id} = ${dim_deel_employment_employments.organization_id} ;;
   }
 }
+
+explore: fact_gp_payroll_cycles {
+  label: "Payroll Efficiency"
+
+  join: payroll_packages {
+    view_label: "Payroll Packages"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${fact_gp_payroll_cycles.payroll_event_id} = ${payroll_packages.payroll_event_external_id} ;;
+  }
+
+
+}

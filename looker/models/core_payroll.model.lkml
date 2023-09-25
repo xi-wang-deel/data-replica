@@ -112,7 +112,6 @@ explore: fact_payslips {
     relationship: many_to_one
     sql_on: ${fact_contracts.client_legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
   }
-
 }
 
 explore: payroll_packages {

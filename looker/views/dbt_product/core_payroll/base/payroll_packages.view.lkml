@@ -172,11 +172,19 @@ view: payroll_packages {
     drill_fields: [detail_payroll*]
   }
 
-  measure: count_g2n_uploaded {
+  measure: count_g2n_3rd_party_uploaded {
+    label: "Count of 3rd Party G2N"
     type: count
     filters: [is_soft_gp_enabled: "yes", package_type: "G2N"]
-    description: "Count of G2N Uploaded"
+    description: "Count of G2N from a 3rd party (Payroll Connect) uploaded"
     drill_fields: [detail_payroll*]
+  }
+
+  measure: count_g2n_uploaded {
+    label: "Count of G2N"
+    description: "Count of total G2N uploaded"
+    type: count
+    filters: [package_type: "G2N"]
   }
 
   measure: number_of_employees {
