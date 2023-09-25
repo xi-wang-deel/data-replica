@@ -7,7 +7,36 @@
     tags = ['hourly']
 ) }}
 
-with final as (
+with time_in_status_raw as (
+    select
+        task_id,
+        current_value,
+        previous_value,
+        last_value(current_value) over (partition by task_id order by created_at) as latest_status,
+        case
+            when previous_value = 'ESCALATED' then datediff('minute', lag(created_at) over (partition by task_id order by created_at asc), created_at)
+            when latest_status = 'ESCALATED' and current_value = 'ESCALATED' then datediff('minute', created_at, current_timestamp)
+        end as time_in_escalated_minutes,
+        case
+            when previous_value = 'ON_HOLD' then datediff('minute', lag(created_at) over (partition by task_id order by created_at asc), created_at)
+            when latest_status = 'ON_HOLD' and current_value = 'ON_HOLD' then datediff('minute', created_at, current_timestamp)
+        end as time_on_hold_minutes
+    from {{ ref('stg_deel_public__ops_workbench_task_logs') }}
+    where
+        log_type = 'STATUS_CHANGED'
+),
+
+time_in_status as (
+    select
+        task_id,
+        sum(time_in_escalated_minutes) as time_in_escalated_minutes,
+        sum(time_on_hold_minutes) as time_on_hold_minutes
+    from time_in_status_raw
+    group by 1
+),
+
+
+final as (
     select
         -- IDs
         owt.task_id,
@@ -22,6 +51,9 @@ with final as (
         owt.status,
 
         -- Numerics
+        tis.time_in_escalated_minutes,
+        tis.time_on_hold_minutes,
+
         -- Booleans
         -- Dates
 
@@ -34,12 +66,15 @@ with final as (
         min(iff(owtl.log_type = 'STATUS_CHANGED' and owtl.current_value = 'ESCALATED', owtl.created_at, null)) as escalated_at
 
         -- Semi-structured data
+
     from {{ ref('stg_deel_public__ops_workbench_tasks') }} owt
     left join {{ ref('stg_deel_public__ops_workbench_task_logs') }} owtl
         on owt.task_id = owtl.task_id
+    left join time_in_status tis
+        on owt.task_id = tis.task_id
     where
         owt.created_at > '2023-09-05 12:30' --select tasks that were created after the introduction of ops_workbench_task_logs table
-    group by 1,2,3,4,5,6,7,8,9
+    group by 1,2,3,4,5,6,7,8,9,10,11
 )
 
 select *
