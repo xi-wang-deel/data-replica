@@ -5,44 +5,58 @@ models:
     description: ""
     columns:
       - name: billing_id
-        description: ""
+        description: |
+          {{ doc("stg_roots_engage__company_billing_info__billing_id") }}
 
       - name: company_id
-        description: ""
+        description: |
+          {{ doc("stg_roots_engage__company_billing_info__company_id") }}
 
       - name: stripe_customer_id
-        description: ""
+        description: |
+          {{ doc("stg_roots_engage__company_billing_info__stripe_customer_id") }}
 
       - name: stripe_subscription_id
-        description: ""
+        description: |
+          {{ doc("stg_roots_engage__company_billing_info__stripe_subscription_id") }}
 
       - name: status
-        description: ""
+        description: |
+          {{ doc("stg_roots_engage__company_billing_info__status") }}
 
       - name: override_status
-        description: ""
+        description: |
+          {{ doc("stg_roots_engage__company_billing_info__override_status") }}
 
       - name: billing_email
-        description: ""
+        description: |
+          {{ doc("stg_roots_engage__company_billing_info__billing_email") }}
 
       - name: override_max_bot_count
-        description: ""
+        description: |
+          {{ doc("stg_roots_engage__company_billing_info__override_max_bot_count") }}
 
       - name: billed_seats
-        description: ""
+        description: |
+          {{ doc("stg_roots_engage__company_billing_info__billed_seats") }}
 
       - name: is_referrer_given_credit
-        description: ""
+        description: |
+          {{ doc("stg_roots_engage__company_billing_info__is_referrer_given_credit") }}
 
       - name: is_launched
-        description: ""
+        description: |
+          {{ doc("stg_roots_engage__company_billing_info__is_launched") }}
 
       - name: cancel_subscription_date
-        description: ""
+        description: |
+          {{ doc("stg_roots_engage__company_billing_cancel_subscription_date") }}
 
       - name: account_start_time_at
-        description: ""
+        description: |
+          {{ doc("stg_roots_engage__company_billing_info__account_start_time_at") }}
 
       - name: created_at
-        description: ""
+        description: |
+          {{ doc("stg_roots_engage__company_billing_info__created_at") }}
 

@@ -313,19 +313,11 @@ api_usage as (
 roots_engage_status as (
     select      
         engage_company.deel_organization_id as organization_id,
-        engage_company_billing.status as engage_status,
-        case
-            when engage_company_billing.status = 'nw' then 'new'
-            when engage_company_billing.status = 'tr' then 'trial'
-            when engage_company_billing.status = 'fr' then 'free'
-            when engage_company_billing.status = 'ac' then 'active'
-            else 'inactive'
-        end as engage_billing_status 
+        engage_company_billing.status
     from 
         {{ ref('stg_roots_engage__company') }} as engage_company
-    left join 
-        {{ ref('stg_roots_engage__company_billing_info') }} as engage_company_billing 
-        on engage_company.company_id = engage_company_billing.company_id
+        left join {{ ref('stg_roots_engage__company_billing_info') }} as engage_company_billing 
+            on engage_company.company_id = engage_company_billing.company_id
     -- the qualify clause with the row_number() window function ensures that for each `deel_organization_id`, 
     -- only the most recent record (based on the `users_last_updated_at` column) is included in the result set
     -- this helps in filtering out any duplicate entries for the same organization (currently for 8326, 30918)
@@ -446,7 +438,7 @@ select distinct
     ecfo.sum_expected_ftes,
     scw.crediting_window_start_dt,
     iff(tfrt.organization_id is not null, true, false) as is_tfour_release,
-    res.engage_billing_status,
+    res.status,
     tsi.average_ticket_sentiment,
     ocp.churn_predicted_probability,
     ocp.churn_predicted_at,

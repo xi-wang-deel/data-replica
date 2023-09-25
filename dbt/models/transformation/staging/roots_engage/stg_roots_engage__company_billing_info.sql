@@ -18,7 +18,13 @@ with final as (
 
 
         -- Strings
-        status,
+        case
+            when status = 'nw' then 'new'
+            when status = 'tr' then 'trial'
+            when status = 'fr' then 'free'
+            when status = 'ac' then 'active'
+            else 'inactive'
+        end as status,
         override_status,
         billing_email,
 
