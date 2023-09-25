@@ -12,7 +12,9 @@ select
     aws.email_address,
     aws.email_template_name,
     aws.email_subject,
-    true as is_transactional -- all from AWS are transactional
+    true as is_transactional, -- all from AWS are transactional
+    email_data['contract_id']::string as email_contract_oid, -- this field is only for AWS emails
+    email_data['org_name']::string as email_organization_name -- this field is only for AWS emails
 from {{ ref('stg_aws_emails') }} aws
 
 union all
@@ -24,7 +26,9 @@ select
     sd.email_address,
     sd.campaign_title as email_template_name,
     sd.email_subject,
-    sd.is_transactional
+    sd.is_transactional,
+    null as email_contract_oid,
+    null as email_organization_name
 from {{ ref('stg_sendgrid_emails') }} sd
 
 union all
@@ -36,7 +40,9 @@ select
     hb.email_address,
     hb.campaign_name as email_template_name,
     hb.email_subject,
-    false as is_transactional -- all from hubspot are not transactional
+    false as is_transactional, -- all from hubspot are not transactional
+    null as email_contract_oid,
+    null as email_organization_name
 from {{ ref('stg_hubspot_emails') }} hb
 
 union all
@@ -48,5 +54,7 @@ select
     oe.email as email_address,
     oe.template_name as email_template_name,
     oe.subject as email_subject,
-    false as is_transactional
+    false as is_transactional,
+    null as email_contract_oid,
+    null as email_organization_name
 from {{ ref('stg_outreach_emails') }} oe
