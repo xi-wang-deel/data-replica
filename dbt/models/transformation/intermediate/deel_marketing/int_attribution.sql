@@ -29,6 +29,7 @@ select
     prospects.prospect_id,
     prospects.contact_id,
     prospects.lead_id,
+    prospects.hubspot_id,
     opportunities.opportunity_id,
     prospects.heap_id,
     prospects.amplitude_device_id,
