@@ -31,7 +31,7 @@ models:
           {{ doc("deel_time_off_policy_adopters__adopter_type") }}
         tests:
           - accepted_values:
-              values: [ 'ORGANIZATION', 'PROFILE', 'COUNTRY', 'LEGAL_ENTITY', 'LABEL' ]
+              values: [ 'ORGANIZATION', 'PROFILE', 'COUNTRY', 'LEGAL_ENTITY', 'LABEL', 'STATE' ]
 
       - name: created_at
         description: |
