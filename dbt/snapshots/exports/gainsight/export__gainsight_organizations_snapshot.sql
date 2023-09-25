@@ -20,19 +20,22 @@ with organizations as (
         domain,
         financial_poc_full_name,
         financial_poc_email,
-        org_age_in_months,
-        netx_days_until_payment_due as count_netx_days_until_payment_due,
-        has_early_invoice_processing,
         case
             when is_churn = true then 'Churned'
             when is_churn = false then 'Not churned'
         end as churn_status,
+        org_age_in_months,
+        average_ticket_sentiment,
+        churn_predicted_probability,
+        netx_days_until_payment_due as count_netx_days_until_payment_due,
+        has_early_invoice_processing,
         first_payment_date as min_payment_date,
         last_payment_date as max_payment_date,
         last_saas_revenue_date as max_saas_revenue_date,
         min_integration_date,
         max_churn_month,
         max_discount_ic_end_at,
+        churn_predicted_at,
         created_date
     from {{ ref('dim_organization') }}
 ),
@@ -44,24 +47,6 @@ organization_onboarding as (
         organization_id,
         onboarding_completed_datetime as onboarding_check_list_completed_at
     from {{ ref('fact_signup_and_onboarding_organizations') }}
-),
-
---------- Import contract activity metrics ---------
--- Todo: should this reference fact contracts for hourly refresh
-contract_activity as (
-    select
-        aca.organization_id,
-        count(distinct aca.contract_id) as count_contracts_active_total,
-        count(distinct case when aca.contract_type_group = 'milestone' then aca.contract_oid end) as count_contracts_active_milestone,
-        count(distinct case when aca.contract_type_group = 'fixed' then aca.contract_oid end) as count_contracts_active_fixed,
-        count(distinct case when aca.contract_type_group = 'payg' then aca.contract_oid end) as count_contracts_active_payg,
-        count(distinct case when aca.contract_type_main = 'eor' then aca.contract_oid end) as count_contracts_active_eor,
-        count(distinct case when aca.contract_type_main = 'ic' and aca.is_shielded then aca.contract_oid end) as count_contracts_active_shield
-    from {{ ref('all_contracts_activity') }} aca
-    where
-        to_char(aca.date, 'YYYY-MM') = to_char(current_timestamp(), 'YYYY-MM')
-        and is_month_last_day_or_now = 1
-    group by 1
 ),
 
 --------- Import revenue monthly aggregations ---------
@@ -101,23 +86,21 @@ invoice_report_organization as (
     from {{ ref('int_invoice_report_organization') }}
 ),
 
---------- Import ML models for CS ---------
--- Todo: should this move to dim_org?
-org_churn_prediction as (
+--------- Import contract activity metrics ---------
+-- Todo: should this reference fact contracts for hourly refresh
+contract_activity as (
     select
-        organization_id,
-        churn_predicted_probability,
-        churn_predicted_at
-    from {{ ref('stg_machine_learning_deel__org_churn_prediction') }}
-    where analysed_month = date_trunc(month, current_date()) - interval '1 month'
-),
-
-ticket_sentiment_indicator as (
-    select
-        organization_id,
-        avg(ticket_sentiment) as average_ticket_sentiment
-    from {{ ref('int_zd_sentiment') }}
-    where created_at >= current_date() - interval '3 months'
+        aca.organization_id,
+        count(distinct aca.contract_id) as count_contracts_active_total,
+        count(distinct case when aca.contract_type_group = 'milestone' then aca.contract_oid end) as count_contracts_active_milestone,
+        count(distinct case when aca.contract_type_group = 'fixed' then aca.contract_oid end) as count_contracts_active_fixed,
+        count(distinct case when aca.contract_type_group = 'payg' then aca.contract_oid end) as count_contracts_active_payg,
+        count(distinct case when aca.contract_type_main = 'eor' then aca.contract_oid end) as count_contracts_active_eor,
+        count(distinct case when aca.contract_type_main = 'ic' and aca.is_shielded then aca.contract_oid end) as count_contracts_active_shield
+    from {{ ref('all_contracts_activity') }} aca
+    where
+        to_char(aca.date, 'YYYY-MM') = to_char(current_timestamp(), 'YYYY-MM')
+        and is_month_last_day_or_now = 1
     group by 1
 ),
 
@@ -200,8 +183,8 @@ final as (
     -- Numbers
         -- Misc
         o.org_age_in_months,
-        ocp.churn_predicted_probability,
-        tsi.average_ticket_sentiment,
+        o.churn_predicted_probability,
+        o.average_ticket_sentiment,
         o.count_netx_days_until_payment_due,
         -- Contracts
         cs.count_contracts_active_total,
@@ -272,16 +255,12 @@ final as (
         iro.min_pending_start as min_invoice_pending_at,
         iro.min_processing_start as min_invoice_processing_at,
         oo.onboarding_check_list_completed_at,
-        ocp.churn_predicted_at
+        o.churn_predicted_at
 
     from
         organizations as o
         left join contract_activity as cs
             on cs.organization_id = o.organization_id
-        left join org_churn_prediction as ocp
-            on ocp.organization_id = o.organization_id
-        left join ticket_sentiment_indicator as tsi
-            on tsi.organization_id = o.organization_id
         left join current_revenue_stats as cmrs
             on cmrs.organization_id = o.organization_id
         left join previous_month_revenue_comparison as pmrc

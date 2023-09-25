@@ -37,7 +37,7 @@ client_to_org as (
         {{ ref('dim_profile') }} as p
         left join {{ ref('dim_team_profiles') }} as tp on p.profile_id = tp.profile_id
         left join {{ ref('dim_team') }} as te on tp.team_id = te.team_id
-        left join {{ ref('dim_organization') }} as org on org.organization_id = te.organization_id
+        left join {{ ref('stg_deel_public__organizations') }} as org on org.organization_id = te.organization_id
 ),
 
 tickets_client as (
