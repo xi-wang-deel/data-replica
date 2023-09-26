@@ -58,7 +58,6 @@ from contracts as c
     left join profiles p
         on p.profile_id = c.contractor_profile_id
 where do.entity_name = ('Deel Internal')
-    and c.status = 'in_progress'
 )
 
 select *
