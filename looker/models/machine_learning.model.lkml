@@ -24,3 +24,4 @@ explore: fincrime_monitoring_risk_scoring_signals {}
 explore: fincrime_risk_scoring_contractor {}
 explore: fincrime_risk_scoring_eor {}
 explore: fincrime_risk_scoring_client {}
+explore: fincrime_risk_scoring_organization {}
