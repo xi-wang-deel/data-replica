@@ -11,7 +11,7 @@ with deel_pto_requests as (
         u.engage_ninja_profile_id,
         pr.engage_ninja_pto_request_id,
         u.profile_id,
-        u.hris_id as employee_deel_email
+        u.engage_email as employee_deel_email
     from
         {{ ref('int_deel_engage_pto_users') }} as u
         left join {{ ref('stg_roots_engage_ninja__pto_request') }} as pr

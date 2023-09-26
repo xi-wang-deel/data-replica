@@ -8,3 +8,4 @@ sources:
       - name: ninja_ptorequest
       - name: ninja_oootype
       - name: ninja_ptoday
+      - name: ninja_user
