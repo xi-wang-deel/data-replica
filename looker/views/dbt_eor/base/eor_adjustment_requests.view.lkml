@@ -336,6 +336,41 @@ view: eor_adjustment_requests {
     sql: ${TABLE}."HAS_FIXED_ADJUSTMENT_FROM_QUOTE_FLOW" ;;
   }
 
+  dimension: is_followup_review_sla_breached {
+    type: yesno
+    sql: ${TABLE}."IS_FOLLOWUP_REVIEW_SLA_BREACHED" ;;
+  }
+
+  dimension: count_requires_clarification_new_supporting_docs {
+    type: number
+    sql: ${TABLE}."COUNT_REQUIRES_CLARIFICATION_NEW_SUPPORTING_DOCS" ;;
+  }
+
+  dimension: count_new_supporting_docs_uploaded {
+    type: number
+    sql: ${TABLE}."COUNT_NEW_SUPPORTING_DOCS_UPLOADED" ;;
+  }
+
+  dimension: hours_from_ready_to_followup_review_to_approval_or_now {
+    type: number
+    sql: ${TABLE}."HOURS_FROM_READY_TO_FOLLOWUP_REVIEW_TO_APPROVAL_OR_NOW" ;;
+    value_format_name: decimal_1
+  }
+
+  dimension_group: last_awaiting_review_verified {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."LAST_AWAITING_REVIEW_VERIFIED_AT" ;;
+  }
+
 #}
 
 #########################
@@ -389,6 +424,14 @@ view: eor_adjustment_requests {
     sql: ${hours_from_client_review_to_bop_verification_or_now} ;;
     value_format: "0.0 \" h\""
     description: "AVG Duration in hours from client approved an adjustment to adjustment verified by backoffice team."
+  }
+
+  measure: avg_hours_from_ready_to_followup_review_to_approval_or_now {
+    group_label: "Processing times"
+    type: average
+    sql: ${hours_from_ready_to_followup_review_to_approval_or_now} ;;
+    value_format: "0.0 \" h\""
+    description: "AVG Duration in hours from awaiting followup review to approved by BOP team or now if still in progress."
   }
 
   measure: count_processing_sla_breached {
@@ -445,6 +488,14 @@ view: eor_adjustment_requests {
     sql: ${amount_usd} ;;
     drill_fields: [request_details*, expense_request_details*]
     value_format: "$#.00;($#.00)"
+  }
+
+  measure: ratio_supporting_documents_uploaded_vs_requests_sent {
+    label: "Ratio of new supporting document uploaded employees vs number of requests sent"
+    type: number
+    sql: sum(${count_new_supporting_docs_uploaded}) / nullif(sum(${count_requires_clarification_new_supporting_docs}), 0) ;;
+    drill_fields: [request_details*, expense_request_details*]
+    value_format_name: percent_1
   }
 
 #}

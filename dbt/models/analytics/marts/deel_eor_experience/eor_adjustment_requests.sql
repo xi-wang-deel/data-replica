@@ -59,8 +59,11 @@ with final as (
         ieor.amount_usd,
         ieor.count_requires_clarification,
         ieor.count_awaiting_review,
+        ieor.count_requires_clarification_new_supporting_docs,
         ieor.hours_from_client_review_to_bop_verification_or_now,
         ieor.hours_from_client_review_to_approval_or_now,
+        ieor.hours_from_ready_to_followup_review_to_approval_or_now,
+        ieor.count_new_supporting_docs_uploaded,
 
 
         -- Booleans
@@ -72,6 +75,7 @@ with final as (
         ieor.is_on_expenses_board,
         ieor.is_bop_sla_breached,
         ieor.is_total_processing_time_sla_breached,
+        ieor.is_followup_review_sla_breached,
 
         -- Dates
 
@@ -80,7 +84,8 @@ with final as (
         ieor.created_at,
         ieor.updated_at,
         ieor.last_verified_at,
-        ieor.bop_first_verified_at
+        ieor.bop_first_verified_at,
+        ieor.last_awaiting_review_verified_at
 
         -- Semi-structured data
 

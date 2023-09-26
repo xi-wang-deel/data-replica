@@ -43,13 +43,35 @@ fist_bop_action as (
         qualify rank() over (partition by b.adjustment_request_id order by b.verified_at asc) = 1
 ),
 
+last_awaiting_review as (
+    select
+        b.adjustment_request_id,
+        b.verified_at as last_awaiting_review_verified_at
+    from
+        {{ ref('stg_deel_eor_experience__payroll_verification_details') }} b
+    left join {{ ref('stg_deel_public__users') }} u
+        on b.verified_by_user_id = u.user_id
+    where b.status in ('AWAITING_REVIEW')
+        qualify rank() over (partition by b.adjustment_request_id order by b.verified_at desc) = 1
+),
+
 historical_verifications as (
     select
         adjustment_request_id,
         count(case when status = 'AWAITING_REVIEW' then 1 end) as count_awaiting_review,
-        count(case when status = 'REQUIRES_CLARIFICATION' then 1 end) as count_requires_clarification
+        count(case when status = 'REQUIRES_CLARIFICATION' then 1 end) as count_requires_clarification,
+        count(case when status = 'REQUIRES_CLARIFICATION' and verified_at >= '2023-09-12' then 1 end) as count_requires_clarification_new_supporting_docs -- count cases after 2023-09-12, when new supporting docs flow is live
     from
         {{ ref('stg_deel_eor_experience__payroll_verification_details') }}
+    group by 1
+),
+
+new_supporting_docs_uploaded as (
+    select
+        adjustment_request_id,
+        count(adjustment_history_id) as count_new_supporting_docs_uploaded
+    from
+        {{ ref('stg_deel_eor_experience__adjustment_histories') }}
     group by 1
 ),
 
@@ -117,22 +139,56 @@ final as (
         ar.amount / forex.fx_rate as amount_usd,
         hv.count_requires_clarification,
         hv.count_awaiting_review,
+        hv.count_requires_clarification_new_supporting_docs,
+        nsdu.count_new_supporting_docs_uploaded,
         case
             -- when first BOP verification happened
-            when ar.status = 'APPROVED' and ar.reviewed_at is not null and fba.bop_first_verified_at is not null
-                then datediff(minute, ar.reviewed_at, fba.bop_first_verified_at) / 60
+            when
+                ar.status = 'APPROVED'
+                and ar.reviewed_at is not null
+                and fba.bop_first_verified_at is not null
+            then datediff(minute, ar.reviewed_at, fba.bop_first_verified_at) / 60
             -- when first BOP verification hasn't happened yet but adjustment is in progress
-            when ar.status = 'APPROVED' and ar.reviewed_at is not null and fba.bop_first_verified_at is null and ar.payroll_verification_status in ('AWAITING_REVIEW', 'ESCALATED', 'RECLASSIFIED_AS_ALLOWANCE', 'REQUIRES_CLARIFICATION')
-                then datediff(minute, ar.reviewed_at, current_timestamp()) / 60
+            when
+                ar.status = 'APPROVED'
+                and ar.reviewed_at is not null
+                and fba.bop_first_verified_at is null
+                and ar.payroll_verification_status in ('AWAITING_REVIEW', 'ESCALATED', 'RECLASSIFIED_AS_ALLOWANCE', 'REQUIRES_CLARIFICATION')
+            then datediff(minute, ar.reviewed_at, current_timestamp()) / 60
         end as hours_from_client_review_to_bop_verification_or_now,
         case
             -- when verification happened
-            when ar.status = 'APPROVED' and ar.reviewed_at is not null and ar.payroll_verification_status in ('APPROVED', 'PROCESSED_WITHOUT_REVIEW') and lv.last_verified_at is not null
-                then datediff(minute, ar.reviewed_at, lv.last_verified_at) / 60
+            when
+                ar.status = 'APPROVED'
+                and ar.reviewed_at is not null
+                and ar.payroll_verification_status in ('APPROVED', 'PROCESSED_WITHOUT_REVIEW')
+                and lv.last_verified_at is not null
+            then datediff(minute, ar.reviewed_at, lv.last_verified_at) / 60
             -- when verification hasn't happened yet but adjustment is in progress
-            when ar.status = 'APPROVED' and ar.reviewed_at is not null and ar.payroll_verification_status in ('AWAITING_REVIEW', 'ESCALATED', 'RECLASSIFIED_AS_ALLOWANCE', 'REQUIRES_CLARIFICATION')
-                then datediff(minute, ar.reviewed_at, current_timestamp()) / 60
+            when
+                ar.status = 'APPROVED'
+                and ar.reviewed_at is not null
+                and ar.payroll_verification_status in ('AWAITING_REVIEW', 'ESCALATED', 'RECLASSIFIED_AS_ALLOWANCE', 'REQUIRES_CLARIFICATION')
+            then datediff(minute, ar.reviewed_at, current_timestamp()) / 60
         end as hours_from_client_review_to_approval_or_now,
+        case
+            -- when followup review happened
+            when
+                ar.status = 'APPROVED' -- approved by client
+                and ar.payroll_verification_status = 'APPROVED' --approved by BOP
+                and ar.one_off_payment_id is null -- is not ODP
+                and ar.reviewed_at is not null
+                and coalesce(hv.count_requires_clarification, 0) > 0
+            then datediff(minute, lar.last_awaiting_review_verified_at, lv.last_verified_at) / 60
+            -- when followup review hasn't happened yet but adjustment is in progress
+            when
+                ar.status = 'APPROVED' -- approved by client
+                and ar.payroll_verification_status = 'AWAITING_REVIEW' --awaiting review by BOP
+                and ar.one_off_payment_id is null -- is not ODP
+                and ar.reviewed_at is not null
+                and coalesce(hv.count_requires_clarification, 0) > 0
+            then datediff(minute, lar.last_awaiting_review_verified_at, current_timestamp()) / 60
+        end as hours_from_ready_to_followup_review_to_approval_or_now,
 
         -- Booleans
         ar.is_recurring,
@@ -152,6 +208,7 @@ final as (
             and ar.one_off_payment_id is null, true, false) as is_on_expenses_board,
         hours_from_client_review_to_bop_verification_or_now > 72 as is_bop_sla_breached,
         hours_from_client_review_to_approval_or_now > 72 as is_total_processing_time_sla_breached,
+        hours_from_ready_to_followup_review_to_approval_or_now > 24 as is_followup_review_sla_breached,
 
         -- Dates
 
@@ -160,7 +217,8 @@ final as (
         ar.created_at,
         ar.updated_at,
         lv.last_verified_at,
-        fba.bop_first_verified_at
+        fba.bop_first_verified_at,
+        lar.last_awaiting_review_verified_at
 
         -- Semi-structured data
 
@@ -182,8 +240,12 @@ final as (
         on fba.adjustment_request_id = ar.adjustment_request_id
     left join historical_verifications hv
         on hv.adjustment_request_id = ar.adjustment_request_id
+    left join last_awaiting_review lar
+        on lar.adjustment_request_id = ar.adjustment_request_id
     left join eor_contract as eorc
         on eorc.eor_contract_id = ar.eor_contract_id
+    left join new_supporting_docs_uploaded as nsdu
+        on nsdu.adjustment_request_id = ar.adjustment_request_id
     left join forex
         on forex.to_currency = eorc.currency
         and forex.conversion_date = date(ar.created_at)
