@@ -1,0 +1,68 @@
+version: 2
+
+models:
+  - name: stg_roots_engage__company_billing_info
+    description: |
+      Data Owner: Orest Tokovenko, Platform Team
+      Slack Channel ID: C053J8H89K2
+
+      DEV Owner: N/A
+
+      This staging file is for preparing the roots engage billing data for downstream data modeling
+    columns:
+      - name: billing_id
+        description: |
+          {{ doc("stg_roots_engage__company_billing_info__billing_id") }}
+
+      - name: company_id
+        description: |
+          {{ doc("stg_roots_engage__company_billing_info__company_id") }}
+
+      - name: stripe_customer_id
+        description: |
+          {{ doc("stg_roots_engage__company_billing_info__stripe_customer_id") }}
+
+      - name: stripe_subscription_id
+        description: |
+          {{ doc("stg_roots_engage__company_billing_info__stripe_subscription_id") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_roots_engage__company_billing_info__status") }}
+
+      - name: override_status
+        description: |
+          {{ doc("stg_roots_engage__company_billing_info__override_status") }}
+
+      - name: billing_email
+        description: |
+          {{ doc("stg_roots_engage__company_billing_info__billing_email") }}
+
+      - name: override_max_bot_count
+        description: |
+          {{ doc("stg_roots_engage__company_billing_info__override_max_bot_count") }}
+
+      - name: billed_seats
+        description: |
+          {{ doc("stg_roots_engage__company_billing_info__billed_seats") }}
+
+      - name: is_referrer_given_credit
+        description: |
+          {{ doc("stg_roots_engage__company_billing_info__is_referrer_given_credit") }}
+
+      - name: is_launched
+        description: |
+          {{ doc("stg_roots_engage__company_billing_info__is_launched") }}
+
+      - name: cancel_subscription_date
+        description: |
+          {{ doc("stg_roots_engage__company_billing_cancel_subscription_date") }}
+
+      - name: account_start_time_at
+        description: |
+          {{ doc("stg_roots_engage__company_billing_info__account_start_time_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_roots_engage__company_billing_info__created_at") }}
+
