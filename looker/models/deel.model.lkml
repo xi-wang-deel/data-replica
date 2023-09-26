@@ -1235,6 +1235,13 @@ explore: organization {
     relationship: one_to_one
   }
 
+  join: first_contract_type_per_country {
+    from: first_contract_type_per_country
+    type: left_outer
+    sql_on: ${organization.organization_id} = ${first_contract_type_per_country.organization_id} ;;
+    relationship: one_to_many
+  }
+
   join: worker_document_requirements {
     type: left_outer
     sql_on: ${organization.organization_id} = ${worker_document_requirements.organization_id} ;;

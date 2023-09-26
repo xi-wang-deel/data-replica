@@ -727,7 +727,6 @@ explore: fact_background_checks {
   # added to get the contract type
   join: fact_contracts {
     from: fact_contracts
-    fields: [contract_id, contract_type, contract_type_group, fact_contracts.count]
     type: left_outer #left outer should suffice as this should be the explore for background checks only
     sql_on: ${fact_background_checks.contract_id} = ${fact_contracts.contract_id} ;;
     # keeping many_to_one in case it will be allowed at some point to have multiple background checks for a single contract
