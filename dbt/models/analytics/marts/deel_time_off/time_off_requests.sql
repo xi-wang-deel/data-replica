@@ -72,7 +72,7 @@ with final as (
         left join {{ ref('int_deel_hr__hris_relationships') }} as ihr
             on ihr.child_profile_id = requestor_profile_id
             and ihr.parent_profile_id = recipient_profile_id
-    qualify row_number() over (partition by hp.user_id order by bp.profile_type desc) = 1
+    qualify row_number() over (partition by t.time_off_id order by bp.profile_type desc) = 1
 )
 
 select *
