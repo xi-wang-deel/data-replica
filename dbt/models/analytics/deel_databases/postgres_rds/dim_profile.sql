@@ -215,6 +215,26 @@ eligible_for_advance as (
         ei.validity_end_at::date as validity_end_date
     from {{ ref('fact_advance_eligibility_intervals') }} as ei
     where ei.validity_end_at is null
+),
+
+user_deel_card_metrics as (
+    select
+        card_user_id,
+        boolor_agg(is_active) as has_active_card,
+        sum(num_approved_transactions) as num_approved_transactions
+    from {{ ref('dim_card') }}
+    group by 1
+),
+
+deel_cards_users as (
+    select
+        cu.*,
+        udcm.has_active_card,
+        udcm.num_approved_transactions
+    from
+        {{ ref('stg_deel_cards__users') }} as cu
+        left join user_deel_card_metrics udcm
+            on udcm.card_user_id = cu.card_user_id
 )
 
 select distinct
@@ -304,6 +324,8 @@ select distinct
         else 0
     end as is_deel_card_user,
     cu.created_at as got_deel_card_at,
+    cu.card_user_id is not null and cu.has_active_card as has_active_deel_card,
+    cu.card_user_id is not null and cu.has_active_card and cu.num_approved_transactions > 0 as is_active_deel_card_user,
     cadv.total_advances,
     case
         when cadv.total_advances = 1 then 'one-time'
@@ -353,7 +375,7 @@ from
     left join dispute_duration_2 dd2
         on dd2.profileid = bp.profile_id
     -- Contractors
-    left join {{ ref('stg_deel_cards__users') }} as cu
+    left join deel_cards_users cu
         on cu.contractor_id = bp.profile_id
     left join contractor_advances as cadv
         on cadv.profile_id = bp.profile_id

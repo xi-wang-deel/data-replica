@@ -1408,6 +1408,12 @@ models:
       - name: got_deel_card_at
         description: "Timestamp of when the profile got its Deel card"
 
+      - name: has_active_deel_card
+        description: "Does the profile have a Deel card and have at least one active Deel card"
+
+      - name: is_active_deel_card_user
+        description: "Does the profile have a Deel card, have at least one active Deel card, and at least one card transaction is approved"
+
       - name: total_advances
         description: "Total number of received advances for the profile"
 

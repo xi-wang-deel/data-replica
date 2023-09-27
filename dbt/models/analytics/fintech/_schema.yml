@@ -108,14 +108,20 @@ models:
       - name: card_user_id
         description: "Link to card user table"
 
-      - name: created_at
-        description: ""
+      - name: external_card_id
+        description: "External card id"
+
+      - name: delivery_address_id
+        description: "Link to card addresses table for delivery address"
+
+      - name: logo_id
+        description: "Specific column for the NIUM provider"
 
       - name: type
         description: "'PHYSICAL' or 'VIRTUAL'"
 
-      - name: external_card_id
-        description: "External card id"
+      - name: num_approved_transactions
+        description: "Number of approved transactions made to the card"
 
       - name: is_blocked
         description: "True/False"
@@ -123,8 +129,8 @@ models:
       - name: is_active
         description: "True/False, has the card been activated"
 
-      - name: delivery_address_id
-        description: "Link to card addresses table for delivery address"
+      - name: created_at
+        description: ""
 
 
   - name: fact_advances
