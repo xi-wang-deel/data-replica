@@ -961,6 +961,14 @@ explore: wework_activity {
     relationship: many_to_one
     sql_on: ${wework_activity.contract_id} = ${fact_contracts.contract_id} ;;
   }
+
+  join: organizations {
+    from: dim_organization
+    type: inner
+    relationship: many_to_one
+    sql_on: ${fact_contracts.organization_id} = ${organizations.id} ;;
+  }
+
 }
 
 explore: travel_insurance_activity {
