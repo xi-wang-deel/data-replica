@@ -353,6 +353,12 @@ view: salesforce_model {
     sql: ${TABLE}."STAGE_NAME" ;;
   }
 
+  dimension: stage_name_aggregated {
+    group_label: "Opportunities"
+    type: string
+    sql: ${TABLE}."STAGE_NAME_AGGREGATED" ;;
+  }
+
   dimension: probability {
     group_label: "Opportunities"
     type: number

@@ -35,14 +35,14 @@ with onboarding_steps as (
     group by 1
 ),
 
-stage_dates_per_account as (
+onboarding_start_date_per_account as (
     select
         account_id,
-        min(iff(stage_c = 'Onboarding', dbt_valid_from, null)) as first_onboarding_date,
-        max(iff(stage_c = 'Onboarding', dbt_valid_to, null)) as last_onboarding_date
-
-    from {{ ref('sf_accounts_snapshot') }}
-    where stage_c in ('Onboarding')
+        -- Increment by 1 as partition_date represents the day before DAG run (original snapshot solution uses day of
+        -- DAG run)
+        min(partition_date) + 1 as first_onboarding_date
+    from {{ ref('int_salesforce_accounts_daily') }}
+    where stage in ('Onboarding')
     group by 1
 )
 
@@ -71,7 +71,7 @@ select
         os.company_details_provided_datetime) as checklist_complete_datetime
 from
     {{ ref('dim_organization') }} org
-left join stage_dates_per_account sd
+left join onboarding_start_date_per_account sd
     on sd.account_id = org.account_id
 left join onboarding_steps os
     on os.organization_id = org.organization_id

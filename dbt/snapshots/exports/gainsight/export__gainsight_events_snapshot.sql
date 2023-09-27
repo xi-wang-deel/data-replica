@@ -1,0 +1,384 @@
+{% snapshot export__gainsight_events_snapshot %}
+
+{{ config(
+    tags = ['gainsight'],
+    target_schema = 'export_gainsight',
+    unique_key = 'unique_key',
+    strategy = 'check',
+    check_cols = 'all',
+    invalidate_hard_deletes = true
+  )
+}}
+
+with eor_terminations as (
+    select
+        fc.organization_id,
+        fc.client_profile_id as profile_id,
+        ft.termination_id as tech_id,
+        fc.contract_oid,
+        ft.status,
+        ft.type,
+        fec.employment_country,
+        fec.employee_legal_name,
+        fec.employee_email,
+        fec.employee_profile_id,
+        ft.desired_end_date,
+        fec.end_date,
+        ft.created_at,
+        ft.updated_at
+    from
+        {{ ref('eor_termination_flows') }} as ft
+        join {{ ref('fact_eor_contracts') }} as fec
+            on fec.eor_contract_id = ft.eor_contract_id
+        join {{ ref('fact_contracts') }} as fc
+            on fc.contract_id = fec.contract_id
+),
+
+eor_amendments as (
+    select
+        fc.organization_id,
+        fc.client_profile_id,
+        eor.employee_profile_id as profile_id,
+        eor_sow.eor_sow_id as tech_id,
+        fc.contract_oid,
+        eor.employee_legal_name,
+        eor.employee_email,
+        eor.employment_country,
+        eor_sow.document_type,
+        eor_sow.amendment_type,
+        iff(fc.client_signed_at is null, 'No', 'Yes') as is_ea_signed,
+        eor.start_date,
+        eor.created_at,
+        fc.client_signed_at,
+        eor_sow.created_at as eor_sow_created_at,
+        eor_sow.employee_signed_at,
+        eor_sow.client_signed_at as eor_sow_client_signed_at
+    from
+        {{ ref('fact_eor_contracts') }} as eor
+        join {{ ref('fact_contracts') }} as fc
+            on fc.contract_id = eor.contract_id
+        join {{ ref('fact_eor_sow') }} as eor_sow
+            on eor_sow.eor_contract_id = eor.eor_contract_id
+),
+
+eor_quotes as (
+    select
+        fc.organization_id,
+        fc.client_profile_id,
+        fc.contract_id as tech_id,
+        fc.contract_oid,
+        eor.employee_profile_id as profile_id,
+        eor.employee_legal_name,
+        cli.name,
+        eor.job_title,
+        cli.country,
+        eor.employee_nationality,
+        eor.total_deposit_paid_usd,
+        iff(eor.has_work_visa, 'Yes', 'No') as has_work_visa,
+        eor.start_date,
+        eor.quote_requested_at,
+        eor.quote_responded_at,
+        fc.contractor_signed_at,
+        eor.first_deposit_paid_at
+    from
+        {{ ref('fact_eor_contracts') }} as eor
+        join {{ ref('fact_contracts') }} as fc
+            on fc.contract_id = eor.contract_id
+        join {{ ref('dim_profile') }} as cli
+            on coalesce(fc.client_profile_id,fc.creator_profile_id) = cli.profile_id
+            -- add coalesce here as some eor contracts are not signed during the request period
+),
+
+eor_signed as (
+    select
+        fc.organization_id,
+        eor.employee_profile_id as profile_id,
+        fc.client_profile_id,
+        fc.contract_id as tech_id,
+        fc.contract_oid,
+        fc.contract_type,
+        eor.employee_legal_name,
+        eor.employee_email,
+        eor.employment_country,
+        datediff('days', eor.start_date, fc.contractor_signed_at) as days_to_start,
+        fc.contractor_signed_at
+    from
+        {{ ref('fact_eor_contracts') }} as eor
+        join {{ ref('fact_contracts') }} as fc
+            on fc.contract_id = eor.contract_id
+),
+
+employee_agreement as (
+    select
+        fc.organization_id,
+        eor.employee_profile_id as profile_id,
+        fc.client_profile_id,
+        fc.contract_id as tech_id,
+        fc.contract_oid,
+        cs.contract_type,
+        cs.status,
+        eor.employee_legal_name,
+        eor.employee_email,
+        eor.employee_nationality,
+        eor.employment_country,
+        eor.total_deposit_paid_usd,
+        eor.start_date,
+        cs.updated_at
+    from
+        {{ ref('contract_snapshot') }} as cs
+        join {{ ref('fact_eor_contracts') }} as eor
+            on eor.contract_id = cs.contract_id
+        join {{ ref('fact_contracts') }} as fc
+            on fc.contract_id = eor.contract_id
+    qualify row_number() over (partition by cs.contract_id order by cs.dbt_valid_from) = 1
+),
+
+-----------------------
+-----------------------
+
+final as (
+
+-- Termination events
+    select
+        'EOR Termination Requested' as event,
+        et.created_at::timestamp_tz as timestamp,
+        et.organization_id,
+        et.profile_id,
+        et.tech_id,
+        'https://admin.deel.network/eor/termination_v3/' || et.tech_id || '/requested' as admin_link,
+        object_construct(
+            'Date Requested', et.created_at::date,
+            'Desired End Date', et.desired_end_date::date,
+            'Ending Type', et.type,
+            'Country', et.employment_country,
+            'Employee Profile ID', et.employee_profile_id,
+            'Contract OID', et.contract_oid
+            ) as meta_data
+    from eor_terminations as et
+
+    union all
+
+    select
+        'EOR Termination Completed' as event,
+        et.updated_at::timestamp_tz as timestamp,
+        et.organization_id,
+        et.profile_id,
+        et.tech_id,
+        'https://admin.deel.network/eor/termination_v3/' || et.tech_id || '/requested' as admin_link,
+        object_construct(
+            'Date Requested', et.created_at::date,
+            'Ending Type', et.type,
+            'Country', et.employment_country,
+            'Actual End Date', et.end_date::date,
+            'Employee Profile ID', et.employee_profile_id,
+            'Contract OID', et.contract_oid
+            ) as meta_data
+    from eor_terminations as et
+    where et.status = 'COMPLETED'
+
+    union all
+
+    select
+        'EOR Termination Cancelled' as event,
+        et.updated_at::timestamp_tz as timestamp,
+        et.organization_id,
+        et.profile_id,
+        et.tech_id,
+        'https://admin.deel.network/eor/termination_v3/' || et.tech_id || '/requested' as admin_link,
+        object_construct(
+            'Date Requested', et.created_at::date,
+            'Ending Type', et.type,
+            'Country', et.employment_country,
+            'Employee Profile ID', et.employee_profile_id,
+            'Contract OID', et.contract_oid
+            ) as meta_data
+    from eor_terminations as et
+    where et.status = 'CANCELLED'
+
+    union all
+
+-- EOR Amendments
+    select
+        'EOR Amendment Requested' as event,
+        ea.eor_sow_created_at::timestamp_tz as timestamp,
+        ea.organization_id,
+        ea.client_profile_id as profile_id,
+        ea.tech_id,
+        'https://admin.deel.network/eor/' || ea.tech_id || '/amendment' as admin_link,
+        object_construct(
+            'Document Type', ea.document_type,
+            'Amendment Type', ea.amendment_type,
+            'Employee Profile ID', ea.profile_id,
+            'Contract OID', ea.contract_oid,
+            'Employment Country', ea.employment_country,
+            'Start Date', ea.start_date::date,
+            'Is EA Signed?', ea.is_ea_signed
+        ) as meta_data
+    from eor_amendments as ea
+    where ea.eor_sow_created_at is not null
+
+    union all
+
+    select
+        'EOR Amendment Signed by Client' as event,
+        ea.eor_sow_client_signed_at::timestamp_tz as timestamp,
+        ea.organization_id,
+        ea.client_profile_id as profile_id,
+        ea.tech_id,
+        'https://admin.deel.network/eor/' || ea.tech_id || '/amendment' as admin_link,
+        object_construct(
+            'Document Type', ea.document_type,
+            'Amendment Type', ea.amendment_type,
+            'Employee Profile ID', ea.profile_id,
+            'Contract OID', ea.contract_oid,
+            'Employment Country', ea.employment_country,
+            'Amendment Requested Date', ea.created_at::date,
+            'Is EA Signed?', ea.is_ea_signed
+        ) as meta_data
+    from eor_amendments as ea
+    where ea.eor_sow_client_signed_at is not null
+
+    union all
+
+    select
+        'EOR Amendment Signed by Employee' as event,
+        ea.employee_signed_at::timestamp_tz as timestamp,
+        ea.organization_id,
+        ea.client_profile_id as profile_id,
+        ea.tech_id,
+        'https://admin.deel.network/eor/' || ea.tech_id || '/amendment' as admin_link,
+        object_construct(
+            'Document Type', ea.document_type,
+            'Amendment Type', ea.amendment_type,
+            'Employee Profile ID', ea.profile_id,
+            'Contract OID', ea.contract_oid,
+            'Employment Country', ea.employment_country,
+            'Amendment Requested Date', ea.created_at::date,
+            'Is EA Signed?', ea.is_ea_signed
+        ) as meta_data
+    from eor_amendments as ea
+    where ea.employee_signed_at is not null
+
+    union all
+
+-- EOR Qoutes
+    select
+        'EOR Quote Request' as event,
+        eq.quote_requested_at::timestamp_tz as timestamp,
+        eq.organization_id,
+        eq.client_profile_id as profile_id,
+        eq.tech_id,
+        'https://admin.deel.network/contracts/' || eq.contract_oid || '/profile' as admin_link,
+        object_construct(
+            'EOR Quote Requested', eq.quote_requested_at,
+            'Client Profile ID', eq.client_profile_id,
+            'Job Title', eq.job_title,
+            'Client Country', eq.country,
+            'Employee Nationality', eq.employee_nationality,
+            'Employee Profile ID', eq.profile_id,
+            'Contract OID', eq.contract_oid,
+            'Start Date', eq.start_date::date,
+            'Visa (yes/no)', eq.has_work_visa
+        ) as meta_data
+    from eor_quotes as eq
+    where eq.quote_requested_at is not null
+
+    union all
+
+    select
+        'EOR Quote Signed' as event,
+        coalesce(eq.quote_responded_at, eq.contractor_signed_at)::timestamp_tz as timestamp,
+        eq.organization_id,
+        eq.client_profile_id as profile_id,
+        eq.tech_id,
+        'https://admin.deel.network/contracts/' || eq.contract_oid || '/profile' as admin_link,
+        object_construct(
+            'Client Profile ID', eq.client_profile_id,
+            'EOR Quote Requested', eq.quote_requested_at,
+            'Client Country', eq.country,
+            'Employee Nationality', eq.employee_nationality,
+            'Employee Profile ID', eq.profile_id,
+            'Contract OID', eq.contract_oid
+        ) as meta_data
+    from eor_quotes as eq
+    where
+        coalesce(eq.quote_responded_at, eq.contractor_signed_at) is not null
+        and eq.client_profile_id is not null
+
+    union all
+
+    select
+        'EOR Deposit Paid' as event,
+        eq.first_deposit_paid_at::timestamp_tz as timestamp,
+        eq.organization_id,
+        eq.client_profile_id as profile_id,
+        eq.tech_id,
+        'https://admin.deel.network/contracts/' || eq.contract_oid || '/profile' as admin_link,
+        object_construct(
+            'Client Profile ID', eq.client_profile_id,
+            'EOR Quote Requested', eq.quote_requested_at,
+            'Client Country', eq.country,
+            'Deposit Amount', eq.total_deposit_paid_usd,
+            'Employee Profile ID', eq.profile_id,
+            'Contract OID', eq.contract_oid
+            ) as meta_data
+    from eor_quotes as eq
+    where
+        eq.first_deposit_paid_at is not null
+        and eq.client_profile_id is not null
+
+    union all
+
+-- Misc
+    select
+        'EOR Employee Signed' as event,
+        es.contractor_signed_at::timestamp_tz as timestamp,
+        es.organization_id,
+        es.client_profile_id as profile_id,
+        es.tech_id,
+        'https://admin.deel.network/contracts/' || es.contract_oid || '/profile' as admin_link,
+        object_construct(
+            'Employee Profile ID', es.profile_id,
+            'Contract OID', es.contract_oid,
+            'Employment Country', es.employment_country,
+            'Days to Start', es.days_to_start
+        ) as meta_data
+    from eor_signed as es
+    where
+        es.contract_type = 'employee'
+        and es.contractor_signed_at is not null
+
+    union all
+
+    select
+        'EA Sent to EOR Employee' as event,
+        eag.updated_at::timestamp_tz as timestamp,
+        eag.organization_id,
+        eag.client_profile_id as profile_id,
+        eag.tech_id,
+        'https://admin.deel.network/contracts/' || eag.contract_oid || '/profile' as admin_link,
+        object_construct(
+            'Employee Profile ID', eag.profile_id,
+            'Contract OID', eag.contract_oid,
+            'Employment Country', eag.employment_country,
+            'Deposit Amount', eag.total_deposit_paid_usd,
+            'Start Date', eag.start_date::date
+        ) as meta_data
+    from employee_agreement as eag
+    where
+        eag.contract_type = 'employee'
+        and eag.status = 'waiting_for_employee_sign'
+)
+
+select
+    {{ dbt_utils.surrogate_key(['event', 'tech_id']) }} as unique_key,
+    event,
+    timestamp,
+    organization_id,
+    profile_id,
+    tech_id,
+    admin_link,
+    meta_data
+from final
+
+{% endsnapshot %}

@@ -1,8 +1,8 @@
 {{ config(
-    materialized = "table",
+    materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = "treasury",
-    tags = ['daily'] 
+    schema = 'treasury',
+    tags = ['daily']
 ) }}
 
 -- Initial data pulls

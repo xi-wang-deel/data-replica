@@ -839,6 +839,37 @@ with revenue_union as (
     union all
 
     select
+        report_id,
+        transaction_id,
+        invoice_id,
+        invoice_oid,
+        contract_id,
+        68 as revenue_stream_id,
+        null as payment_method,
+        profile_id,
+        team_id,
+        organization_id,
+        false as is_card_transaction,
+        issued_at::date as revenue_date,
+        paid_at::date as sales_revenue_date,
+        'eor_setup_fee' as type,
+        contract_currency,
+        custom_fee_usd,
+        custom_fee as amount_in_local_currency,
+        1 as fx_rate,
+        status,
+        'Regular revenue' as modification_category
+    from {{ ref('rev_custom_domain') }}
+    where
+        custom_fee > 0
+        and revenue_date <= '{{ max_date }}'
+    {% if is_incremental() %}
+         and revenue_date >= '{{ processing_date }}'
+    {% endif %}
+
+    union all
+
+    select
         null as report_id,
         transaction_id,
         invoice_id,
@@ -1319,6 +1350,7 @@ with revenue_union as (
     {% if is_incremental() %}
         and revenue_date >= '{{ processing_date }}'
     {% endif %}
+
 
     union all
 

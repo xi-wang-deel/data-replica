@@ -112,6 +112,15 @@ view: tickets{
     description: "L2 HRX assignes a root cause to identify and address the underlying issues related to the ticket"
   }
 
+  dimension: ticket_absorbed_by{
+    group_label: "Ops dimensions"
+    label: " Ticket Absorbed by"
+    type: string
+    sql: ${TABLE}.ticket_absorbed_by;;
+    description: "Indicates what Level absorbed aka resolved the ticket. Applies if ticket is 'inbound',RC is not 'other__random/spam__random/spam' & doesnt have any of these tags 'alicia_auto_closed', 'ex_email_auto_closed', 'email_auto_closed', 'closed_thread_auto_closed', 'non-monitored_notification', 'gabriella_auto_closed'
+                  Business Owner: Hamdy Mohamed."
+  }
+
   dimension: core_ops_program {
     type: string
     sql: ${TABLE}.core_ops_program ;;

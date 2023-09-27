@@ -1,0 +1,52 @@
+version: 2
+
+models:
+  - name: stg_deel_employment__employees
+    description: |
+      Data Owner: Joao Ducatti, Payroll Team Slack 
+      
+      Channel ID: C05BGTUMZ9Q
+
+      DEV Owner:
+
+      This staging file is for preparing the employees data for downstream data modeling.
+
+    columns:
+      - name: employee_id
+        description: |
+          {{ doc("deel_employment_employees__employee_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: profile_id
+        description: |
+          {{ doc("deel_employment_employees__profile_id") }}
+
+      - name: first_name
+        description: |
+          {{ doc("deel_employment_employees__first_name") }}
+
+      - name: last_name
+        description: |
+          {{ doc("deel_employment_employees__last_name") }}
+
+      - name: middle_name
+        description: |
+          {{ doc("deel_employment_employees__middle_name") }}
+
+      - name: preferred_name
+        description: |
+          {{ doc("deel_employment_employees__preferred_name") }}
+
+      - name: nationality
+        description: |
+          {{ doc("deel_employment_employees__nationality") }}
+
+      - name: mobile_phone
+        description: |
+          {{ doc("deel_employment_employees__mobile_phone") }}
+
+      - name: home_phone
+        description: |
+          {{ doc("deel_employment_employees__home_phone") }}

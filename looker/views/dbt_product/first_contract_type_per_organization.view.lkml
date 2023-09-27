@@ -18,6 +18,7 @@ view: first_contract_type_per_organization {
     sql: ${TABLE}."ENGAGE_FIRST_CONTRACT_AT" ;;
   }
 
+
   dimension_group: eor_first_contract {
     type: time
     timeframes: [raw, time, date, week, month, quarter, year]

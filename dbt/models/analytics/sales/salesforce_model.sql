@@ -149,6 +149,7 @@ select distinct
     o.sdr_owner as opportunity_sdr_owner,
     o.opportunity_name,
     o.stage_name,
+    o.stage_name_aggregated,
     o.probability,
     o.is_sales_qualified,
     o.sales_qualified_date,

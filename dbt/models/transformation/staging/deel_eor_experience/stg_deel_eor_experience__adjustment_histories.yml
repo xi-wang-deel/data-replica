@@ -1,0 +1,15 @@
+version: 2
+
+models:
+  - name: stg_deel_eor_experience__adjustment_histories
+    description: |
+      Data Owner:
+      Slack Channel ID:
+      
+      DEV Owner: Core Payroll EMEA
+
+    columns:
+      - name: adjustment_history_id
+        tests:
+          - unique
+          - not_null

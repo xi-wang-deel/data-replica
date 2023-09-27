@@ -316,10 +316,10 @@ models:
       - name: pf_desired_solution
         description: ""
 
-      - name: pf_csm_piority_score
+      - name: pf_csm_priority_score
         description: ""
 
-      - name: pf_csm_piority_justification
+      - name: pf_csm_priority_justification
         description: ""
 
       - name: pf_product_vertical

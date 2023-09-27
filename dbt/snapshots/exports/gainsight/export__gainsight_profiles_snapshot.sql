@@ -10,7 +10,8 @@
     )
 }}
 
-with users as ( -- keeping legacy code from vitally - need to revisit our internal mapping tables
+--------- Import profiles core model ---------
+with users as ( -- Todo: keeping legacy code from vitally - need to revisit our internal mapping tables
     select
         p.profile_id,
         p.profile_type,
@@ -24,27 +25,34 @@ with users as ( -- keeping legacy code from vitally - need to revisit our intern
         p.domain,
         p.domain_type,
         p.country as country_code,
-        p.last_paid_invoice,
-        p.last_login
+        p.last_paid_invoice as max_invoice_paid_at,
+        p.last_login as max_login_at
     from
         {{ ref('dim_profile') }} p
         left join {{ ref('base_profile_organization_mapping') }} m
             on p.profile_id = m.profile_id
             and p.profile_type = m.profile_type
-    where p.profile_type = 'client'
+    where
+        p.profile_type = 'client'
+        and p.email not ilike '%_archived%'
 ),
 
+--------- Import custom invoice reporting for profiles model ---------
 invoice_report_profile as (
     select *
     from {{ ref('int_invoice_report_profile') }}
 ),
 
+--------- Import organizations model ---------
 organizations as (
     select
         organization_id,
-        name
+        replace(lower(name), 'null', null) as organization_name
     from {{ ref('stg_deel_public__organizations') }}
 ),
+
+-----------------------
+-----------------------
 
 final as (
     select
@@ -57,7 +65,7 @@ final as (
 
     -- Strings
         u.profile_type,
-        coalesce(replace(lower(org.name), 'null', null), 'Customer did not name organization') as organization_name,
+        coalesce(o.organization_name, 'Customer did not name organization') as organization_name,
         u.first_name,
         u.last_name,
         u.email,
@@ -85,13 +93,13 @@ final as (
         irp.min_pending_start as min_invoice_pending_at,
         irp.min_processing_start as min_invoice_processing_at,
         u.created_at,
-        u.last_paid_invoice as max_invoice_paid_at,
-        u.last_login as max_login_at
+        u.max_invoice_paid_at,
+        u.max_login_at
 
     from
         users as u
-        left join organizations as org
-            on org.organization_id = u.organization_id
+        left join organizations as o
+            on o.organization_id = u.organization_id
         left join invoice_report_profile as irp
             on irp.profile_id = u.profile_id
             and irp.organization_id = u.organization_id

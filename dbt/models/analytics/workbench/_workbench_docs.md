@@ -23,3 +23,15 @@ First time task was assigned to agent
 {% docs fact_ops_workbench_tasks__escalated_at %}
 First time task status was changed to "ESCALATED"
 {% enddocs %}
+
+{% docs fact_ops_workbench_tasks__time_in_escalated_minutes %}
+Time task was in "ESCALATED" status in minutes
+{% enddocs %}
+
+{% docs fact_ops_workbench_tasks__time_on_hold_minutes %}
+Time task was in "ON_HOLD" status in minutes
+{% enddocs %}
+
+{% docs fact_ops_workbench_tasks__assignee_email %}
+Assignee email from dim_user table
+{% enddocs %}

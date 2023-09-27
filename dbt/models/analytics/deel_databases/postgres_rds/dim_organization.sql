@@ -287,6 +287,7 @@ tier_four_release_tag as (
 connected_integrations as (
     select
         organization_id,
+        min(activated_at)::date as min_integration_date,
         count(distinct integration_id) as integrations_count,
         count(distinct iff(activated_at is not null, integration_id, null)) as integrations_activated_count,
         integrations_count > 0 as has_integration,
@@ -295,9 +296,62 @@ connected_integrations as (
     group by 1
 ),
 
+org_ic_discount_end_dates as ( -- latest IC discount end date per org
+    select
+        organization_id,
+        max(trial_end_at)::date as max_discount_ic_end_at
+    from {{ ref('fact_saas_fees') }}
+    where type = 'per_contract'
+    group by 1
+),
+
 api_usage as (
     select distinct organization_id
     from {{ ref('int_datadog_external_api_logs') }}
+),
+
+roots_engage_status as (
+    select      
+        engage_company.deel_organization_id as organization_id,
+        engage_company_billing.status
+    from 
+        {{ ref('stg_roots_engage__company') }} as engage_company
+        left join {{ ref('stg_roots_engage__company_billing_info') }} as engage_company_billing 
+            on engage_company.company_id = engage_company_billing.company_id
+    -- the qualify clause with the row_number() window function ensures that for each `deel_organization_id`, 
+    -- only the most recent record (based on the `users_last_updated_at` column) is included in the result set
+    -- this helps in filtering out any duplicate entries for the same organization (currently for 8326, 30918)
+    qualify
+        row_number() over (partition by engage_company.deel_organization_id order by engage_company.users_last_updated_at desc) = 1
+),
+
+last_churn_month as (
+    select
+        organization_id,
+        max(analysed_month) as max_churn_month
+    from {{ ref('int_churn_and_retention') }}
+    where
+        analysed_month < date_trunc(month, current_date())
+        and organization_activity_type = 'churn'
+    group by 1
+),
+
+org_churn_prediction as (
+    select
+        organization_id,
+        churn_predicted_probability,
+        churn_predicted_at
+    from {{ ref('stg_machine_learning_deel__org_churn_prediction') }}
+    where analysed_month = date_trunc(month, current_date()) - interval '1 month'
+),
+
+ticket_sentiment_indicator as (
+    select
+        organization_id,
+        avg(ticket_sentiment) as average_ticket_sentiment
+    from {{ ref('int_zd_sentiment') }}
+    where created_at >= current_date() - interval '3 months'
+    group by 1
 )
 
 select distinct
@@ -364,6 +418,8 @@ select distinct
     va.poc_phone_number,
     bo.financial_poc_full_name,
     bo.financial_poc_email,
+    oide.max_discount_ic_end_at,
+    lcm.max_churn_month,
     chi.last_saas_revenue_date,
     case
         when chi.last_saas_revenue_date is null then null
@@ -382,10 +438,15 @@ select distinct
     ecfo.sum_expected_ftes,
     scw.crediting_window_start_dt,
     iff(tfrt.organization_id is not null, true, false) as is_tfour_release,
+    res.status,
+    tsi.average_ticket_sentiment,
+    ocp.churn_predicted_probability,
+    ocp.churn_predicted_at,
 
     -- Integrations info
     cint.has_integration,
     cint.has_active_integration,
+    cint.min_integration_date,
 
     -- Api info
     au.organization_id is not null as is_using_api,
@@ -484,3 +545,13 @@ from {{ ref('base_organization') }} bo
         on cint.organization_id = bo.organization_id
     left join api_usage au
         on au.organization_id = bo.organization_id
+    left join roots_engage_status res
+        on res.organization_id = bo.organization_id
+    left join org_ic_discount_end_dates as oide
+        on oide.organization_id = bo.organization_id
+    left join last_churn_month as lcm
+        on lcm.organization_id = bo.organization_id
+    left join org_churn_prediction as ocp
+        on ocp.organization_id = bo.organization_id
+    left join ticket_sentiment_indicator as tsi
+        on tsi.organization_id = bo.organization_id

@@ -5,7 +5,8 @@
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'deel_pto',
-    tags = ['hourly']
+    tags = ['hourly'],
+    persist_docs = {'relation': true, 'columns': true}
     )
 }}
 

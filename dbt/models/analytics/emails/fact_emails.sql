@@ -45,6 +45,8 @@ select
     coalesce(et.subject, et_sendgrid.subject) as email_template_subject,
     e.email_subject,
     e.is_transactional,
+    e.email_contract_oid,
+    e.email_organization_name,
 
     coalesce(eed.has_sent, true) as has_sent,
     eed.has_delivered,

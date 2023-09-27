@@ -125,6 +125,7 @@ jira_issues as (
     from daily_aggregation as p
     left join issues_sla_metrics as ts
         on ts.issue_id = p.issue_id
+        and ts.sla_name = 'Total Processing Time'
         and date_trunc('day', ts.sla_breached_at) < dateadd(day, 1, p.d_date)
     order by 1 asc, 3 desc
 ),

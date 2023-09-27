@@ -478,6 +478,12 @@ explore: fact_payment_requests {
     relationship: one_to_one
     sql_on: ${fact_bts_payment_requests.uuid}=${fact_payment_requests.external_id} ;;
   }
+  join: payments_method {
+    from: payments_method
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_payment_requests.method_uuid} = ${payments_method.payment_method_uuid} ;;
+  }
 }
 
 explore: payment_requests_joined {}
@@ -656,6 +662,12 @@ explore: withdrawals {
     type: left_outer
     relationship: many_to_one
     sql_on: ${contractor.country} = ${contractor_country.alpha_2} ;;
+  }
+  join: payments_method {
+    from: payments_method
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${withdrawals.payments_method_uuid} = ${payments_method.payment_method_uuid} ;;
   }
 }
 
@@ -1221,6 +1233,13 @@ explore: organization {
     type: left_outer
     sql_on: ${organization.organization_id} = ${first_contract_type_per_organization.organization_id} ;;
     relationship: one_to_one
+  }
+
+  join: first_contract_type_per_country {
+    from: first_contract_type_per_country
+    type: left_outer
+    sql_on: ${organization.organization_id} = ${first_contract_type_per_country.organization_id} ;;
+    relationship: one_to_many
   }
 
   join: worker_document_requirements {

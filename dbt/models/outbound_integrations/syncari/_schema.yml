@@ -128,6 +128,10 @@ models:
       - name: organization_name
         description: ''
 
+      - name: referral_name
+        description: |
+          {{ doc("sales_product_signals__referral_name") }}
+
       - name: signal_name
         description: |
           {{ doc("sales_product_signals__signal_name") }}
@@ -143,6 +147,10 @@ models:
       - name: recommended_product
         description: |
           {{ doc("sales_product_signals__recommended_product") }}
+
+      - name: created_quarter
+        description: |
+          {{ doc("sales_product_signals__created_quarter") }}          
 
       - name: created_at
         description: |

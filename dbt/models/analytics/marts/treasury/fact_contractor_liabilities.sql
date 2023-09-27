@@ -1,8 +1,8 @@
 {{ config(
-    materialized = "table",
+    materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = "treasury",
-    tags = ["postgres_rds_dimensions", "hourly", "transform"]
+    schema = 'treasury',
+    tags = ['postgres_rds_dimensions', 'hourly', 'transform']
 ) }}
 --- calculations for Treasury FX Exposure
 with b as (
@@ -24,8 +24,21 @@ group by 1,2
 )
 
 select
+    -- IDs
+
+    -- Strings
+
+    -- Numerics
     b.currency,
     sum(b.total) as amount
+    -- Booleans
+
+    -- Dates
+
+    -- Timestamps
+
+    -- Semi-structured data
+
 from b
 group by b.currency
 having sum(b.total) != 0

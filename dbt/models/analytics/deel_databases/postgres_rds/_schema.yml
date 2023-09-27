@@ -1270,6 +1270,9 @@ models:
       - name: is_using_api
         description: "True if organization uses API."
 
+      - name: engage_billing_status
+        description: "billing status for the deel engage app - new, trial, free, activate or inactive"
+
   - name: dim_profile
     description: |
       Owner: Penko Atanaschev
@@ -1394,12 +1397,7 @@ models:
         description: "True/False - checks if this is the first profile for this domain"
 
       - name: is_self_signup
-        description: "True/False - checks if the profile was self signed up. To be True, the check has to pass the following conditions :
-        domain_type = 'professional_domain' and
-        team_status in ('no_team', 'team_owner') and
-        org_status in ('no_org', 'org_owner') and
-        is_opportunity_with_that_domain = false and
-        is_first_profile_with_domain = true"
+        description: "True/False - checks if the profile was self signed up. To be True, the check has to pass the following conditions domain_type = 'professional_domain' and team_status in ('no_team', 'team_owner') and org_status in ('no_org', 'org_owner') and is_opportunity_with_that_domain = false and is_first_profile_with_domain = true"
 
       - name: card_user_id
         description: "Deel card user id"
@@ -1436,6 +1434,9 @@ models:
 
       - name: is_eligible_for_advance
         description: "True if contractor is eligible for deel advance"
+
+      - name: engage_billing_status
+        description: "status of the billing situation of the engage plugin for a given company"
 
   - name: dim_team
     description: |
@@ -1903,3 +1904,54 @@ models:
       - name: mismatch_count
         description: |
           {{ doc("deel_public__invoice_sanity_checks__mismatch_count") }}
+
+  - name: fact_paygroup_invoices
+
+    description: |
+      Data Owner: Bohdan Karasov, Connectivity & Fintech
+
+      Slack Channel ID: C05BE04PLTF
+
+      DEV Owner: Maksim Kobozev, Invoices Team
+
+      Paygroup migrated their invoices from Xero to Deel. As a crucial step in this transition, each invoice generated through Deel must be imported into Xero to generate a tax report. This model helps to streamline this shift in Paygroup's invoicing process to Deel.
+
+    columns:
+      - name: invoice_number
+        description: "Client invoice number"
+        tests:
+          - not_null
+
+      - name: invoice_id
+        description: |
+          {{ doc("deel_public__invoice_id") }}
+
+      - name: legal_entity_name
+        description: "The name of the legal entity"
+
+      - name: description
+        description: "Description from service reports"
+
+      - name: currency
+        description: "Invoice currency"
+
+      - name: tax_type
+        description: "Type of tax"
+
+      - name: service_report_type
+        description: "Service report type"
+
+      - name: service_period
+        description: "Month of service"
+
+      - name: service_items_count
+        description: "Payslip number"
+
+      - name: amount
+        description: "Line item amount"
+
+      - name: issued_at
+        description: "Timestamp when invoice was issued"
+
+      - name: due_date
+        description: "Timestamp with due date after adding the payment term to invoice date"

@@ -2,11 +2,11 @@
 
 {{
     config(
-    materialized = 'table',
-    unique_key = 'balance_diff_id',
+    materialized = "table",
+    unique_key = "balance_diff_id",
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = 'treasury',
-    tags = ['hourly']
+    schema = "treasury",
+    tags = ["hourly"]
   )
 }}
 
@@ -78,7 +78,9 @@ final as (
         -- IDs
         {{ dbt_utils.surrogate_key(['ltb.financial_account_id','ltb.date']) }} as balance_diff_id,
         ltb.financial_account_id,
+
         -- Strings
+
         -- Numerics
         ltb.balance as closing_balance_local_currency,
         ltb.opening_balance_local_currency as opening_balance_local_currency,
@@ -98,12 +100,16 @@ final as (
         end as balance_diff,
         ftd.transactions_sum as tms_transactions_sum,
         ftd.balance_diff as tms_balance_diff,
+
         -- Booleans
+
         -- Dates
         ltb.date as balance_at,
+
         -- Timestamps
         ltb.created_at,
         t.time_last_uploaded_transaction
+
     from last_treasury_balance as ltb
     left join financial_transactions_diffs as ftd
         on ltb.financial_account_id = ftd.financial_account_id

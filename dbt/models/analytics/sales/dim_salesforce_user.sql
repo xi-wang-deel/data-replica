@@ -1,52 +1,71 @@
+-- dim_salesforce_user.sql
+
 {{ config(
-    materialized = "table",
+    materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = "sales",
-    tags = ["salesforce"]
+    schema = 'sales',
+    tags = ['salesforce'],
+    persist_docs = {'relation': true, 'columns': true}
 ) }}
 
-with base as (
+with salesforce_users as (
+    select *
+    from {{ ref('active_salesforce_users') }}
+),
+
+deel_pto_employee_status as (
+    select *
+    from {{ ref('deel_pto_employee_status') }}
+),
+
+final as (
     select
     -- IDs
-        user_id,
-        manager_id,
-        user_role_id,
+        su.user_id,
+        su.manager_id,
+        su.user_role_id,
 
     -- Strings
-        user_name,
-        user_email,
-        title,
-        team,
-        department,
-        sub_department,
-        segment,
-        region,
-        sub_region,
-        sales_lead,
-        user_timezone,
-        role,
-        deel_department,
-        seniority_level,
-        manager_name,
-        products,
-        region_tier,
-        country,
+        su.user_name,
+        su.user_email,
+        su.title,
+        su.team,
+        su.department,
+        su.sub_department,
+        su.segment,
+        su.region,
+        su.sub_region,
+        su.sales_lead,
+        su.user_timezone,
+        su.role,
+        su.deel_department,
+        su.seniority_level,
+        su.manager_name,
+        su.products,
+        su.region_tier,
+        su.country,
 
     -- numerics
 
     -- booleans
-        is_active,
-        is_manager,
+        su.is_active,
+        su.is_manager,
+        dpes.is_on_pto_now,
+        dpes.was_on_pto_in_past_2_days,
+        dpes.has_pto_in_next_5_days,
 
     -- Dates
-        created_date
-
+        su.created_date,
+        dpes.first_past_pto_date,
+        dpes.first_future_pto_date
     -- Timestamps
 
     -- Semi-structured data
 
-    from {{ ref('active_salesforce_users') }}
+    from salesforce_users as su
+        left join deel_pto_employee_status as dpes
+            on dpes.employee_deel_email = su.user_email
 )
 
-    select * from base
-
+select *
+from final

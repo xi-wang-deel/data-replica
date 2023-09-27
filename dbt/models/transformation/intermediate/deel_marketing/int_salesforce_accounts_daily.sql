@@ -22,7 +22,8 @@ final as (
         id as account_id,
         partition_date,
         owner_id as account_owner_id,
-        onboarding_manager_account_owner_c as account_onboarding_manager_id
+        onboarding_manager_account_owner_c as account_onboarding_manager_id,
+        stage_c as stage
     from accounts
 )
 

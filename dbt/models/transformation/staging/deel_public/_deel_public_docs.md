@@ -220,6 +220,10 @@ Timestamp for when record was updated
 From raw.deel_public.profile
 {% enddocs %}
 
+{% docs deel_public_profile__employee_external_id %}
+reference to EMS employee id
+{% enddocs %}
+
 {% docs deel_public_profile__user_id %}
 
 {% enddocs %}
@@ -3336,7 +3340,7 @@ Primary key
 {% enddocs %}
 
 {% docs deel_public__ops_workbench_tasks__assignee_id %}
-The user that is assigned to the onboarding case, null if not assigned
+The user that is assigned to the case, null if not assigned
 {% enddocs %}
 
 {% docs deel_public__ops_workbench_tasks__source_id %}
@@ -3344,11 +3348,11 @@ The source entity for which this task was created
 {% enddocs %}
 
 {% docs deel_public__ops_workbench_tasks__created_at %}
-Timestamp from when the benefit rejection reason was created
+Timestamp when the task was created
 {% enddocs %}
 
 {% docs deel_public__ops_workbench_tasks__updated_at %}
-Timestamp from the last time the the benefit rejection reason was updated
+Timestamp when the task was updated
 {% enddocs %}
 
 {% docs deel_public__ops_workbench_tasks__status %}
@@ -3369,4 +3373,38 @@ Task description, kind of the same as Jira ticket description
 
 {% docs deel_public__ops_workbench_tasks__name %}
 Task name
+{% enddocs %}
+
+# stg_deel_public__sequencing_books
+
+{% docs deel_public__sequencing_books__sequencing_book_id %}
+Primary key
+{% enddocs %}
+
+{% docs deel_public__sequencing_books__sequencing_book_index %}
+Index of sequencing book over profile_id
+{% enddocs %}
+
+{% docs deel_public__sequencing_books__invoice_id %}
+Id of invoice associated with sequencing book
+{% enddocs %}
+
+{% docs deel_public__sequencing_books__deel_invoice_id %}
+Id of deel invoice associated with sequencing book
+{% enddocs %}
+
+{% docs deel_public__sequencing_books__profile_id %}
+ID of the profile
+{% enddocs %}
+
+{% docs deel_public__sequencing_books__prefix %}
+Invoice prefix
+{% enddocs %}
+
+{% docs deel_public__sequencing_books__output_prefix %}
+Invoice output prefix
+{% enddocs %}
+
+{% docs deel_public__sequencing_books__year %}
+Year of sequencing book
 {% enddocs %}

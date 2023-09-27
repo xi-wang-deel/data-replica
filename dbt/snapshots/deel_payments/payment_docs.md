@@ -143,7 +143,7 @@ The currency that the payment was made. Uses ISO-4217 format.
 {% enddocs %}
 
 {% docs deel_payments_payment__exceeded_limits %}
-JSON object with exceeded limit data. Exceeded limit is calculated from PaymentLimits table.
+JSON object with exceeded limit data. Exceeded limit is calculated from `PaymentLimits` table.
 {% enddocs %}
 
 {% docs deel_payments_payment__status %}
@@ -153,4 +153,24 @@ The status of the payment:
 * PROCESSING - The payment provider has received the payout request and is now being processed. Only for paypal.
 * FAILED - The payment was attempted and failed. This is a terminal state.
 * SUCCEEDED - The request has been attempted and was successful.
+{% enddocs %}
+
+{% docs deel_payments_payment__method_id %}
+References the method (from the payments.Method table) the payment was generated with.
+{% enddocs %}
+
+{% docs deel_payments_payment__method_uuid %}
+References the method (from the payments.Method table) the payment was generated with.
+{% enddocs %}
+
+{% docs deel_payments_payment__paysend_global_id %}
+UUID provided by Paysend and used for checking the status of the payment.
+{% enddocs %}
+
+{% docs deel_payments_payment__jpm_ach_trace_id %}
+A trace number is a 15-digit number used to track inbound and outbound ACH transfers.
+{% enddocs %}
+
+{% docs deel_payments_payment__uetr %}
+A Unique End-to-end Transaction Reference is a string of 36 unique characters featured in all payment instruction messages carried over SWIFT.
 {% enddocs %}

@@ -55,7 +55,7 @@ explore: time_off_requests {
     relationship: one_to_one
     sql_on: case when ${time_off_policies.policy_country} is not null then ${time_off_requests.policy_id} = ${time_off_policies.policy_id}
           and ${time_off_requests.worker_type} = ${time_off_policies.policy_worker_type} and ${time_off_requests.policy_country} = ${time_off_policies.policy_country}
-          else ${time_off_requests.policy_id} = ${time_off_policies.policy_id} and ${time_off_requests.worker_type} = ${time_off_policies.policy_worker_type};;
+          else ${time_off_requests.policy_id} = ${time_off_policies.policy_id} and ${time_off_requests.worker_type} = ${time_off_policies.policy_worker_type} end;;
   }
 
   join: dim_organization {

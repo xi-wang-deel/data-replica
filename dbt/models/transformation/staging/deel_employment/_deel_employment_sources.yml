@@ -6,6 +6,7 @@ sources:
     tables:
       - name: country_payroll_policies
       - name: employments
+      - name: employees
       - name: employment_payroll_events
       - name: employment_terms
       - name: payout_packages
@@ -14,3 +15,4 @@ sources:
       - name: payroll_settings
       - name: payroll_schedules
       - name: payroll_event_steps
+      - name: payroll_report_columns

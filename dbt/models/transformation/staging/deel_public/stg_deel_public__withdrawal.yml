@@ -125,3 +125,7 @@ models:
       - name: rates
         description: |
            {{ doc("deel_public_withdrawal__rates") }}
+
+      - name: payments_method_uuid
+        description: |
+           {{ doc("deel_public_withdrawal__payments_method_uuid") }}

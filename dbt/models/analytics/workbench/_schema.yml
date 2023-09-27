@@ -70,3 +70,15 @@ models:
       - name: escalated_at
         description: |
           {{ doc("fact_ops_workbench_tasks__escalated_at") }}
+
+      - name: time_in_escalated_minutes
+        description: |
+          {{ doc("fact_ops_workbench_tasks__time_in_escalated_minutes") }}
+
+      - name: time_on_hold_minutes
+        description: |
+          {{ doc("fact_ops_workbench_tasks__time_on_hold_minutes") }}
+
+      - name: assignee_email
+        description: |
+          {{ doc("fact_ops_workbench_tasks__assignee_email") }}

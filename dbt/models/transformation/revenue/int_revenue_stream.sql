@@ -1,3 +1,4 @@
+--int_revenue_stream.sql
 {{ config(
     materialized = 'table',
     schema = 'revenue',
@@ -918,6 +919,20 @@ with base_stream_union as (
         'TravelInsuranceFee' as revenue_stream,
         'TravelInsurance' as revenue_category,
         'TravelInsurance' as bod_revenue_category,
+        'Company' as revenue_type,
+        1 as active,
+        true as is_mrr,
+        true as is_arr,
+        '2023-06-01' as valid_from,
+        '2999-12-31' as valid_to
+
+    union all
+
+    select
+        68 as revenue_stream_id,
+        'CustomDomainFee' as revenue_stream,
+        'CustomDomain' as revenue_category,
+        'CustomDomain' as bod_revenue_category,
         'Company' as revenue_type,
         1 as active,
         true as is_mrr,

@@ -198,11 +198,6 @@ view: attribution {
     sql: ${TABLE}."TOUCHPOINT_CATEGORY" ;;
   }
 
-  dimension: sf_campaign_name {
-    type: string
-    sql: ${TABLE}."SF_CAMPAIGN_NAME" ;;
-  }
-
   dimension: prospect_multiplier {
     hidden: yes
     type: number
@@ -325,12 +320,6 @@ view: attribution {
     sql: ${TABLE}."TOUCHPOINT_ID" ;;
   }
 
-  dimension: sf_campaign_id {
-    group_label: "IDs"
-    type: string
-    sql: ${TABLE}."SF_CAMPAIGN_ID" ;;
-  }
-
   dimension: prospect_id {
     group_label: "IDs"
     type: string
@@ -369,6 +358,25 @@ view: attribution {
   dimension: opportunity_type {
     type: string
     sql: ${TABLE}."OPPORTUNITY_TYPE" ;;
+  }
+
+  dimension: salesforce_campaign_id {
+    group_label: "Salesforce Campaign Details"
+    type: string
+    sql: ${TABLE}."SALESFORCE_CAMPAIGN_ID" ;;
+  }
+
+  dimension: salesforce_campaign_name {
+    group_label: "Salesforce Campaign Details"
+    type: string
+    sql: ${TABLE}."SALESFORCE_CAMPAIGN_NAME" ;;
+  }
+
+  dimension: gated_content_name {
+    group_label: "Salesforce Campaign Details"
+    type: string
+    sql: SPLIT_PART(${TABLE}."SALESFORCE_CAMPAIGN_NAME", '_', 3) ;;
+    description: "Gated content name is extracted from salesforce campaign name. Third element of campaign name by underscore indicates content name."
   }
 
   ################

@@ -27,6 +27,18 @@ view: fact_emails {
     sql: ${TABLE}."IS_TRANSACTIONAL" ;;
   }
 
+  dimension: email_contract_oid {
+    type: string
+    description: "This field extracts the contrac_oid from emails which contains this data"
+    sql: ${TABLE}."EMAIL_CONTRACT_OID" ;;
+  }
+
+  dimension: email_organization_name {
+    type: string
+    description: "This field extracts the organization name from emails which contains this data"
+    sql: ${TABLE}."EMAIL_ORGANIZATION_NAME" ;;
+  }
+
   dimension_group: email_bounced {
     type: time
     timeframes: [

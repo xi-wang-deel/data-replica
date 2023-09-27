@@ -1,5 +1,7 @@
---dbt run-operation create_lookml_view --args '{model_name: XXX}' |pbcopy
+--dbt run-operation create_lookml_view --args '{model_name: XXX}'
+--dbt run-operation create_lookml_view --args '{model_name: XXX}' |pbcopy   ==> to get the ouput directly in clipboard
 --dbt run-operation create_lookml_view --args '{model_name: XXX, owner: XXX, created_date: XXX, view_label:XXX}' |pbcopy
+--persist_docs={"relation": true, "columns": true} ==> model configuration
 {% macro create_lookml_view(model_name, alias='none', database='none', schema='none', view_label='none', owner = 'none', created_date = 'none') -%}
 
     {% set lookml_view=[] %}
@@ -73,31 +75,48 @@
 
     {% endif %}
     -- Create sql reference
-    {% do lookml_view.append('') %}
     {% do lookml_view.append('  sql_table_name: ' ~ schema_name ~ '.' ~ relation.identifier ~ ' ;;') %}
-    {% do lookml_view.append('') %}
+
     -- Create view admin
         {% do lookml_view.append(
-'#{ -- this enables to expand/collapse the code inside
+'
 ##################
 #---VIEW ADMIN---#
 ##################
     ') %}
+    {% do lookml_view.append('#{') %}
     {% do lookml_view.append('') %}
     {% do lookml_view.append('## Owner:' ~ owner_name ~ ' ;;') %}
     {% do lookml_view.append('## Created date:' ~ created_date_at ~  ';;') %}
     {% do lookml_view.append('## Updated date:' ~ updated_date_at ~  ';;') %}
     {% do lookml_view.append('## Description:' ~ table_description ~  ';;') %}
+    {% do lookml_view.append('') %}
+    {% do lookml_view.append('#}') %}
+
+    -- Create sets placeholder
+    {% do lookml_view.append(
+'
+##################
+#------SETS------#
+##################
+    ') %}
+    {% do lookml_view.append('#{') %}
+    {% do lookml_view.append('') %}
+    {% do lookml_view.append('  set: detail {') %}
+    {% do lookml_view.append('    fields: [') %}
+    {% do lookml_view.append('    ]') %}
+    {% do lookml_view.append('  }') %}
+    {% do lookml_view.append('') %}
+    {% do lookml_view.append('#}') %}
 
     -- Create dimensions
-    {% do lookml_view.append('#}') %}
-    {% do lookml_view.append('') %}
     {% do lookml_view.append(
-'#{ -- this enables to expand/collapse the code inside
+'
 ##################
 #---DIMENSIONS---#
 ##################
     ') %}
+    {% do lookml_view.append('#{') %}
     {% do lookml_view.append('') %}
 
     {%- set columns = adapter.get_columns_in_relation(relation) -%}
@@ -131,7 +150,6 @@
         {% endif %}
 
         {% do lookml_view.append('  ' ~ dimension_declaration ~ column.name | lower ~ ' {') %}
-        {% do lookml_view.append('    description: "' ~ description ~ '"') %}
         {% do lookml_view.append('    type: ' ~ dimension_type) %}
 
         {% if dimension_declaration == 'dimension_group: ' %}
@@ -147,6 +165,7 @@
         {% endif %}
 
         {% do lookml_view.append('    sql: ${TABLE}.' ~ column.name | lower ~ ' ;;') %}
+        {% do lookml_view.append('    description: "' ~ description ~ '"') %}
 
         {% do lookml_view.append('  }') %}
         {% do lookml_view.append('') %}
@@ -154,43 +173,26 @@
     {% endfor %}
 
     {% do lookml_view.append('#}') %}
-    {% do lookml_view.append('') %}
 
     -- Create measures
     {% do lookml_view.append(
-'#{ -- this enables to expand/collapse the code inside
+'
 ##################
 #----MEASURES----#
 ##################
     ') %}
+    {% do lookml_view.append('#{') %}
     {% do lookml_view.append('') %}
     {% do lookml_view.append('  measure: count {') %}
     {% do lookml_view.append('    hidden: no') %}
     {% do lookml_view.append('    type: count') %}
     {% do lookml_view.append('    drill_fields: [detail*]') %}
     {% do lookml_view.append('  }') %}
-
-    -- Create sets placeholder
-    {% set set_fields = set_detail_fields | join (',\n      ') %}
-
+    {% do lookml_view.append('') %}
     {% do lookml_view.append('#}') %}
-    {% do lookml_view.append('') %}
-    {% do lookml_view.append(
-'#{ -- this enables to expand/collapse the code inside
-##################
-#------SETS------#
-##################
-    ') %}
-    {% do lookml_view.append('') %}
-    {% do lookml_view.append('  set: detail {') %}
-    {% do lookml_view.append('    fields: [') %}
-    {% do lookml_view.append('      ' ~ set_fields | lower) %}
-    {% do lookml_view.append('    ]') %}
-    {% do lookml_view.append('  }') %}
 
-    {% do lookml_view.append('#}') %}
-    {% do lookml_view.append('') %}
     -- End of view file
+    {% do lookml_view.append('') %}
     {% do lookml_view.append('}') %}
 
     {% if execute %}

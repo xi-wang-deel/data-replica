@@ -1,3 +1,5 @@
+-- int_jira_oshd_tier_mapping.sql
+
 {{ config(
     materialized = "table",
     schema = "jira",
@@ -115,6 +117,28 @@ issues as (
         left join sop_l2_escalation_subcategory as l2sub
             on l2sub.issue_id = ji.issue_id
     where pr.key = 'OSHD'
+),
+
+intsd_issues as (
+    select
+        ji.issue_id,
+        ji.key as issue_key,
+        pr.key as project_key,
+        it.issue_type,
+        ido.issue_domain,
+        l2sub.l2_and_l3_main_or_sub_category
+
+    from -- noqa: PRS
+        issue as ji
+        left join project as pr
+            on pr.id = ji.project
+        left join issue_type as it
+            on it.id = ji.issue_type
+        left join issue_domain as ido
+            on ji.issue_id = ido.issue_id
+        left join sop_l2_escalation_subcategory as l2sub
+            on l2sub.issue_id = ji.issue_id
+    where pr.key = 'INTSD'
 ),
 
 active_issue_field_history_fields as ( --active_issue_field_history
@@ -438,18 +462,22 @@ shield_oshd_tier as (
 integrations_oshd_tier as (
     select
         th.issue_id,
-        -- Here, TIER 3 should take precedence as per Guilherme Viana
+        -- Here, TIER 3 should take precedence (for OSHD tickets) as per Guilherme Viana
         coalesce(
+            -- TIER 2 definitions (for INTSD):
+            case when (ii.issue_type = 'TechOps - Integrations') then 'Tier 2' end,
             -- TIER 3 definition:
-            case when issue_type = 'TechOps - Integrations' and (th.team_handling in ('Integrations Team') or th.team = 'Integrations') then 'Tier 3' end,
+            case when (i.issue_type = 'TechOps - Integrations' and th.team_handling in ('Integrations Team')) or th.team = 'Integrations' then 'Tier 3' end,
             -- TIER 2 definition:
-            case when issue_type = 'TechOps - Integrations' and (th.team_handling in ('Technical Operations') or th.team = 'Technical Support') then 'Tier 2' end
-            )
+            case when (i.issue_type = 'TechOps - Integrations' and (th.team_handling in ('Technical Operations') or th.team = 'Technical Support')) then 'Tier 2' end
+        )
         as integrations_oshd_tier
     from
         int_jira_changelogs_fields as th
         left join issues as i
             on th.issue_id = i.issue_id
+        left join intsd_issues as ii
+            on th.issue_id = ii.issue_id
 ),
 
 api_oshd_tier as (
@@ -503,6 +531,13 @@ eor_oshd_tier as (
         int_jira_changelogs_fields as th
         left join issues as i
             on th.issue_id = i.issue_id
+),
+
+-- This CTE unions OSHD and INTSD issues
+unioned_issues as (
+    select * from issues
+    union all
+    select * from intsd_issues
 ),
 
 combine as (
@@ -575,7 +610,7 @@ combine as (
         -- EOR
         eort.eor_oshd_tier
     from
-        issues as ilsp
+        unioned_issues as ilsp
     left join payin_oshd_tier as piot
         on ilsp.issue_id = piot.issue_id
     left join updated_oshd_tiers as uot

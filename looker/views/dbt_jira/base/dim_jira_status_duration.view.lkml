@@ -218,6 +218,70 @@ view: dim_jira_status_duration {
     description: "Hours a ticket was in Approval Required status"
   }
 
+  dimension: total_hours_as_resolved_on_branch {
+    type: number
+    group_label: "Time on status - hours"
+    sql: coalesce(${TABLE}."TOTAL_HOURS_AS_RESOLVED_ON_BRANCH",0) ;;
+    value_format_name: duration_hours
+    description: "Hours a ticket was in Resolved on Branch status"
+  }
+
+  dimension: total_hours_as_resolved {
+    type: number
+    group_label: "Time on status - hours"
+    sql: coalesce(${TABLE}."TOTAL_HOURS_AS_RESOLVED",0) ;;
+    value_format_name: duration_hours
+    description: "Hours a ticket was in Resolved status"
+  }
+
+  dimension: total_hours_as_qa_blocked {
+    type: number
+    group_label: "Time on status - hours"
+    sql: coalesce(${TABLE}."TOTAL_HOURS_AS_QA_BLOCKED",0) ;;
+    value_format_name: duration_hours
+    description: "Hours a ticket was in QA Blocked status"
+  }
+
+  dimension: total_hours_as_not_started {
+    type: number
+    group_label: "Time on status - hours"
+    sql: coalesce(${TABLE}."TOTAL_HOURS_AS_NOT_STARTED",0) ;;
+    value_format_name: duration_hours
+    description: "Hours a ticket was in Not Started status"
+  }
+
+  dimension: total_hours_as_in_discovery {
+    type: number
+    group_label: "Time on status - hours"
+    sql: coalesce(${TABLE}."TOTAL_HOURS_AS_IN_DISCOVERY",0) ;;
+    value_format_name: duration_hours
+    description: "Hours a ticket was in In Discovery status"
+  }
+
+  dimension: total_hours_as_in_design {
+    type: number
+    group_label: "Time on status - hours"
+    sql: coalesce(${TABLE}."TOTAL_HOURS_AS_IN_DESIGN",0) ;;
+    value_format_name: duration_hours
+    description: "Hours a ticket was in In Design status"
+  }
+
+  dimension: total_hours_as_parked {
+    type: number
+    group_label: "Time on status - hours"
+    sql: coalesce(${TABLE}."TOTAL_HOURS_AS_PARKED",0) ;;
+    value_format_name: duration_hours
+    description: "Hours a ticket was in Parked status"
+  }
+
+  dimension: total_hours_as_archive {
+    type: number
+    group_label: "Time on status - hours"
+    sql: coalesce(${TABLE}."TOTAL_HOURS_AS_ARCHIVE",0) ;;
+    value_format_name: duration_hours
+    description: "Hours a ticket was in Archive status"
+  }
+
 
   # Business hours (weekends excluded)
 
@@ -429,6 +493,72 @@ view: dim_jira_status_duration {
     value_format_name: duration_hours
     description: "Business Hours a ticket was in Approval Required status"
   }
+
+  dimension: total_business_hours_as_resolved_on_branch {
+    type: number
+    group_label: "Time on status - hours"
+    sql: coalesce(${TABLE}."TOTAL_BUSINESS_HOURS_AS_RESOLVED_ON_BRANCH",0) ;;
+    value_format_name: duration_hours
+    description: "Business Hours a ticket was in Resolved on Branch status"
+  }
+
+  dimension: total_business_hours_as_resolved {
+    type: number
+    group_label: "Time on status - hours"
+    sql: coalesce(${TABLE}."TOTAL_BUSINESS_HOURS_AS_RESOLVED",0) ;;
+    value_format_name: duration_hours
+    description: "Business Hours a ticket was in Resolved status"
+  }
+
+  dimension: total_business_hours_as_qa_blocked {
+    type: number
+    group_label: "Time on status - hours"
+    sql: coalesce(${TABLE}."TOTAL_BUSINESS_HOURS_AS_QA_BLOCKED",0) ;;
+    value_format_name: duration_hours
+    description: "Business Hours a ticket was in QA Blocked status"
+  }
+
+  dimension: total_business_hours_as_not_started {
+    type: number
+    group_label: "Time on status - hours"
+    sql: coalesce(${TABLE}."TOTAL_BUSINESS_HOURS_AS_NOT_STARTED",0) ;;
+    value_format_name: duration_hours
+    description: "Business Hours a ticket was in Not Started status"
+  }
+
+  dimension: total_business_hours_as_in_discovery {
+    type: number
+    group_label: "Time on status - hours"
+    sql: coalesce(${TABLE}."TOTAL_BUSINESS_HOURS_AS_IN_DISCOVERY",0) ;;
+    value_format_name: duration_hours
+    description: "Business Hours a ticket was in In Discovery status"
+  }
+
+  dimension: total_business_hours_as_in_design {
+    type: number
+    group_label: "Time on status - hours"
+    sql: coalesce(${TABLE}."TOTAL_BUSINESS_HOURS_AS_IN_DESIGN",0) ;;
+    value_format_name: duration_hours
+    description: "Business Hours a ticket was in In Design status"
+  }
+
+  dimension: total_business_hours_as_parked {
+    type: number
+    group_label: "Time on status - hours"
+    sql: coalesce(${TABLE}."TOTAL_BUSINESS_HOURS_AS_PARKED",0) ;;
+    value_format_name: duration_hours
+    description: "Business Hours a ticket was in Parked status"
+  }
+
+  dimension: total_business_hours_as_archive {
+    type: number
+    group_label: "Time on status - hours"
+    sql: coalesce(${TABLE}."TOTAL_BUSINESS_HOURS_AS_ARCHIVE",0) ;;
+    value_format_name: duration_hours
+    description: "Business Hours a ticket was in Archive status"
+  }
+
+  ############Duration in hours (including weekends) only after the issue is added to a sprint
 
   dimension: total_hours_as_new_in_sprint {
     type: number

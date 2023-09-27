@@ -350,6 +350,19 @@ explore: integrations_hris_time_offs {
 
 explore: dim_custom_data_reports {
   label: "Custom Data Reports"
+  join: dim_profile {
+    view_label: "Client Profile"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${dim_custom_data_reports.client_profile_id} = ${dim_profile.profile_id} ;;
+  }
+
+  join: dim_organization {
+    view_label: "Organization"
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${dim_profile.last_organization_id} = ${dim_organization.organization_id} ;;
+  }
   }
 
 explore: salary_insights {
@@ -651,7 +664,12 @@ explore: fact_emails {
     sql_on: ${organization_roles.organization_id} = ${fact_emails.last_organization_id};;
   }
 
-
+  join: fact_contracts {
+    from: fact_contracts
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_contracts.contract_oid} = ${fact_emails.email_contract_oid};;
+  }
 
 }
 
@@ -709,7 +727,6 @@ explore: fact_background_checks {
   # added to get the contract type
   join: fact_contracts {
     from: fact_contracts
-    fields: [contract_id, contract_type, contract_type_group, fact_contracts.count]
     type: left_outer #left outer should suffice as this should be the explore for background checks only
     sql_on: ${fact_background_checks.contract_id} = ${fact_contracts.contract_id} ;;
     # keeping many_to_one in case it will be allowed at some point to have multiple background checks for a single contract

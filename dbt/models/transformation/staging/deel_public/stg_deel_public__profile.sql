@@ -1,4 +1,4 @@
--- stg_deel_public__profile
+-- stg_deel_public__profile.sql
 
 {{
   config(
@@ -16,6 +16,7 @@ with final as (
         -- IDs
         id as profile_id,
         user_id,
+        employee_external_id,
         personal_team as team_id,
         last_team as last_team_id,
         last_organization_id,
