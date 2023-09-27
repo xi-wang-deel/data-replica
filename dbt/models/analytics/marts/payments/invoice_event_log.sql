@@ -1,9 +1,10 @@
--- int_invoice_event_log.sql
+-- invoice_event_log.sql
 
 {{
   config(
     materialized = 'table',
     unique_key = 'unique_key',
+    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'payments',
     tags = ['daily']
   )

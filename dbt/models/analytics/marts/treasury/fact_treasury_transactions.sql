@@ -5,6 +5,7 @@
     tags = ['postgres_rds_dimensions', 'transform', 'quicksync']
 ) }}
 
+
 select
     -- IDs
     tft.financial_transaction_id,
