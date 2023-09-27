@@ -483,6 +483,10 @@ Profile ID from vitally users table
 Technical identifier for the event object
 {% enddocs %}
 
+{% docs gainsight_events__admin_link %}
+Link to the event object on the Deel internal platform
+{% enddocs %}
+
 {% docs gainsight_events__timestamp %}
 Timestamp specific to the event schema
 {% enddocs %}
