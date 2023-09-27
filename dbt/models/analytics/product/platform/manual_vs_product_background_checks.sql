@@ -13,9 +13,9 @@ with manual_bg_checks as (
         and
             project_key = upper('gsc')
 
-)
+),
 
-, automated_bg_checks as (
+automated_bg_checks as (
 
     select
         background_check_id,
@@ -23,17 +23,17 @@ with manual_bg_checks as (
         'automatic' as type
     from {{ ref('fact_background_checks') }}
 
-)
+),
 
-, union_tables as (
+union_tables as (
 
     select * from manual_bg_checks
         union all
     select * from automated_bg_checks
 
-)
+),
 
-, final as (
+final as (
 
     select
         background_check_id,
