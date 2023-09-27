@@ -66,6 +66,11 @@ view: fact_ops_workbench_tasks {
     sql: ${TABLE}."DESCRIPTION" ;;
     description: "Task description, kind of the same as Jira ticket description"
   }
+  dimension: assignee_email {
+    type: string
+    sql: ${TABLE}."ASSIGNEE_EMAIL" ;;
+    description: "Assignee email from dim_user view"
+  }
   dimension_group: escalated {
     type: time
     timeframes: [raw, time, date, week, month, quarter, year]
