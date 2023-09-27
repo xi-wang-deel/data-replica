@@ -1,0 +1,10 @@
+version: 2
+
+sources:
+  - name: deel_time_tracking
+    database: RAW
+    tables:
+      - name: contracts
+      - name: shifts
+      - name: time_sheets
+

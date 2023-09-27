@@ -1,0 +1,76 @@
+version: 2
+
+models:
+  - name: stg_deel_time_tracking__shifts
+    description: |
+      Data Owner: Luiza Milene, EOR Data team
+      
+      Slack Channel ID: C05C6K760TA      
+
+      DEV Owner: EOR Engineering
+
+      This model holds all the information of a shift 
+
+    columns:
+      - name: shift_id
+        description: |
+          {{ doc("stg_deel_time_tracking__shifts__shift_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: public_id
+        description: |
+          {{ doc("stg_deel_time_tracking__shifts__public_id") }}
+
+      - name: time_sheet_id
+        description: |
+          {{ doc("stg_deel_time_tracking__shifts__time_sheet_id") }}
+
+      - name: shift_created_by
+        description: |
+          {{ doc("stg_deel_time_tracking__shifts__shift_created_by") }}
+
+      - name: shift_description
+        description: |
+          {{ doc("stg_deel_time_tracking__shifts__shift_description") }}
+
+      - name: time_sheet_status
+        description: |
+          {{ doc("stg_deel_time_tracking__shifts__time_sheet_status") }}
+
+      - name: shift_type
+        description: |
+          {{ doc("stg_deel_time_tracking__shifts__shift_type") }}
+
+      - name: shift_total_hours
+        description: |
+          {{ doc("stg_deel_time_tracking__shifts__shift_total_hours") }}
+
+      - name: shift_total_break
+        description: |
+          {{ doc("stg_deel_time_tracking__shifts__shift_total_break") }}
+
+      - name: shift_total_worked_hours
+        description: |
+          {{ doc("stg_deel_time_tracking__shifts__shift_total_worked_hours") }}
+
+      - name: shift_approval_due_date
+        description: |
+          {{ doc("stg_deel_time_tracking__shifts__shift_approval_due_date") }}
+
+      - name: shift_start_at
+        description: |
+          {{ doc("stg_deel_time_tracking__shifts__shift_start_at") }}
+
+      - name: shift_end_at
+        description: |
+          {{ doc("stg_deel_time_tracking__shifts__shift_end_at") }}
+
+      - name: shift_created_at
+        description: |
+          {{ doc("stg_deel_time_tracking__shifts__shift_created_at") }}
+
+      - name: shift_last_updated_at
+        description: |
+          {{ doc("stg_deel_time_tracking__shifts__shift_last_updated_at") }}
