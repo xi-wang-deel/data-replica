@@ -1904,3 +1904,54 @@ models:
       - name: mismatch_count
         description: |
           {{ doc("deel_public__invoice_sanity_checks__mismatch_count") }}
+
+  - name: fact_paygroup_invoices
+
+    description: |
+      Data Owner: Bohdan Karasov, Connectivity & Fintech
+
+      Slack Channel ID: C05BE04PLTF
+
+      DEV Owner: Maksim Kobozev, Invoices Team
+
+      Paygroup migrated their invoices from Xero to Deel. As a crucial step in this transition, each invoice generated through Deel must be imported into Xero to generate a tax report. This model helps to streamline this shift in Paygroup's invoicing process to Deel.
+
+    columns:
+      - name: invoice_number
+        description: "Client invoice number"
+        tests:
+          - not_null
+
+      - name: invoice_id
+        description: |
+          {{ doc("deel_public__invoice_id") }}
+
+      - name: legal_entity_name
+        description: "The name of the legal entity"
+
+      - name: description
+        description: "Description from service reports"
+
+      - name: currency
+        description: "Invoice currency"
+
+      - name: tax_type
+        description: "Type of tax"
+
+      - name: service_report_type
+        description: "Service report type"
+
+      - name: service_period
+        description: "Month of service"
+
+      - name: service_items_count
+        description: "Payslip number"
+
+      - name: amount
+        description: "Line item amount"
+
+      - name: issued_at
+        description: "Timestamp when invoice was issued"
+
+      - name: due_date
+        description: "Timestamp with due date after adding the payment term to invoice date"

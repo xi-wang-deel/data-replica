@@ -3374,3 +3374,37 @@ Task description, kind of the same as Jira ticket description
 {% docs deel_public__ops_workbench_tasks__name %}
 Task name
 {% enddocs %}
+
+# stg_deel_public__sequencing_books
+
+{% docs deel_public__sequencing_books__sequencing_book_id %}
+Primary key
+{% enddocs %}
+
+{% docs deel_public__sequencing_books__sequencing_book_index %}
+Index of sequencing book over profile_id
+{% enddocs %}
+
+{% docs deel_public__sequencing_books__invoice_id %}
+Id of invoice associated with sequencing book
+{% enddocs %}
+
+{% docs deel_public__sequencing_books__deel_invoice_id %}
+Id of deel invoice associated with sequencing book
+{% enddocs %}
+
+{% docs deel_public__sequencing_books__profile_id %}
+ID of the profile
+{% enddocs %}
+
+{% docs deel_public__sequencing_books__prefix %}
+Invoice prefix
+{% enddocs %}
+
+{% docs deel_public__sequencing_books__output_prefix %}
+Invoice output prefix
+{% enddocs %}
+
+{% docs deel_public__sequencing_books__year %}
+Year of sequencing book
+{% enddocs %}
