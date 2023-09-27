@@ -19,46 +19,6 @@ include: "../views/dbt_deel_employment/*.view.lkml"
 #---EXPLORES---#
 ################
 
-## TO-DO: understand whether or not to deprecate
-explore: fact_gp_activity { ## TO-DO: depecreate this model
-  label: "Global Payroll Activity"
-  view_label: "Global Payroll Activity"
-  group_label: "Global Payroll Activity"
-  join: contracts {
-    from: fact_contracts
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${fact_gp_activity.contract_id} = ${contracts.contract_id} ;;
-  }
-
-  join: dim_profile {
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${dim_profile.profile_id} = ${fact_gp_activity.contractor_profile_id} ;;
-  }
-
-  join: organizations {
-    from: dim_organization
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${fact_gp_activity.organization_id} = ${organizations.id} ;;
-  }
-
-  join: entities {
-    from: dim_legal_entity
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${fact_gp_activity.global_payroll_entity_id} = ${entities.legal_entity_id} ;;
-  }
-
-  join: payslips {  # model fact_eor_payslips is EOR and GP. Refactoring and fixing nomenclature is WIP
-    from: fact_payslips
-    type: left_outer
-    sql_on: ${fact_gp_activity.contract_id} = ${payslips.global_payroll_contract_id} ;;
-    relationship: one_to_many
-  }
-}
-
 explore: dim_gp_employments {
   label: "Global Payroll Base"
   join: fact_gp_payroll_cycles {
