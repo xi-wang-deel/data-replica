@@ -10,7 +10,6 @@
 with current_resources as (
     select *
     from {{ ref('stg_deel_hr__resources') }}
-    where dbt_valid_to is null
 ),
 
 hris_integrations as (
