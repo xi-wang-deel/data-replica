@@ -1,0 +1,51 @@
+-- manual_vs_product_background_checks.sql
+
+with manual_bg_checks as (
+
+    select
+         issue_id as background_check_id,
+         status_name as status,
+        'manual' as type
+    from
+        {{ ref('int_jira_issues') }}
+    where
+        issue_type = initcap('background') || ' ' || lower('check request')
+        and
+            project_key = upper('gsc')
+
+)
+
+, automated_bg_checks as (
+
+    select
+        background_check_id,
+        status,
+        'automatic' as type
+    from {{ ref('fact_background_checks') }}
+
+)
+
+, union_tables as (
+
+    select * from manual_bg_checks
+        union all
+    select * from automated_bg_checks
+
+)
+
+, final as (
+
+    select
+        background_check_id,
+        case
+            when status in ('WAITING_CONTRACTOR_SIGNATURE', 'In Progress', 'IN_PROGRESS', 'REQUESTED') then 'in_progress'
+            when status in ('COMPLETE', 'Done') then 'complete'
+            when status in ('CANCELLED', 'Cancel') then 'cancelled'
+            when status in ('Waiting on the candidate', 'REQUESTED', 'READY_TO_BE_REQUESTED') then 'not_yet_started'
+        end as status,
+        type
+    from union_tables
+
+)
+
+select * from final
