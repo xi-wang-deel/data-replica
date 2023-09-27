@@ -28,6 +28,13 @@ with final as (
         status as employment_status,
         email,
         icp_status,
+        case
+            when email like '%@gmail.com' or email like '%@yahoo.com' or email like '%@hotmail.com'
+                or email like '%@live.com' or email like '%@outlook.com' or email like '%@icloud.com'
+                or email like '%@me.com' or email like '%@mac.com'
+            then 'personal'
+            else 'work'
+        end as email_type,
 
         -- Numerics
         pto_yearly_allowance,

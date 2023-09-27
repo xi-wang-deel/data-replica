@@ -49,6 +49,7 @@ final as (
         owt.description,
         owt.source_type,
         owt.status,
+        du.email as assignee_email,
 
         -- Numerics
         tis.time_in_escalated_minutes,
@@ -72,9 +73,11 @@ final as (
         on owt.task_id = owtl.task_id
     left join time_in_status tis
         on owt.task_id = tis.task_id
+    left join {{ ref('dim_user') }} du
+        on owt.assignee_id = du.user_id
     where
         owt.created_at > '2023-09-05 12:30' --select tasks that were created after the introduction of ops_workbench_task_logs table
-    group by 1,2,3,4,5,6,7,8,9,10,11
+    {{ dbt_utils.group_by(n=12) }}
 )
 
 select *

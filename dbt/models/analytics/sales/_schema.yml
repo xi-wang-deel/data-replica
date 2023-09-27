@@ -10,6 +10,121 @@ models:
             - not_null
             - unique
 
+    - name: dim_salesforce_user
+      description: |
+        Data Owner: Petter Premberg, Revenue & Growth
+
+        Slack Channel ID: C05B2CB4THD
+        
+        Table used to present salesforce user dimensions.
+      columns:
+        - name: user_id
+          description: | 
+            {{ doc("int_salesforce_users_daily__user_id") }}
+          tests:
+            - not_null
+            - unique
+
+        - name: manager_id
+
+        - name: user_role_id
+
+        - name: user_name
+          description: | 
+            {{ doc("int_salesforce_users_daily__name") }}
+
+        - name: user_email
+          description: | 
+            {{ doc("int_salesforce_users_daily__email") }}
+
+        - name: title
+          description: | 
+            {{ doc("int_salesforce_users_daily__title") }}
+
+        - name: team
+          description: | 
+            {{ doc("int_salesforce_users_daily__team") }}
+
+        - name: department
+
+        - name: sub_department
+          description: | 
+            {{ doc("int_salesforce_users_daily__sub_department") }}
+
+        - name: segment
+          description: | 
+            {{ doc("int_salesforce_users_daily__segment") }}
+
+        - name: region
+          description: | 
+            {{ doc("int_salesforce_users_daily__region") }}
+
+        - name: sub_region
+          description: | 
+            {{ doc("int_salesforce_users_daily__sub_region") }}
+
+        - name: sales_lead
+          description: | 
+            {{ doc("int_salesforce_users_daily__sales_lead") }}
+
+        - name: user_timezone
+
+        - name: role
+          description: | 
+            {{ doc("int_salesforce_users_daily__role") }}
+
+        - name: deel_department
+          description: | 
+            {{ doc("int_salesforce_users_daily__deel_department") }}
+
+        - name: seniority_level
+          description: | 
+            {{ doc("int_salesforce_users_daily__seniority_level") }} 
+
+        - name: manager_name
+
+        - name: products
+          description: | 
+            {{ doc("int_salesforce_users_daily__products") }}
+
+        - name: region_tier
+          description: | 
+            {{ doc("int_salesforce_users_daily__region_tier") }}
+
+        - name: country
+          description: | 
+            {{ doc("int_salesforce_users_daily__country") }}
+
+        - name: is_active
+
+        - name: is_manager
+          description: | 
+            {{ doc("int_salesforce_users_daily__is_manager") }}
+
+        - name: created_date
+          description: | 
+            {{ doc("int_salesforce_users_daily__user_created_at") }}
+
+        - name: first_past_pto_date
+          description: |
+            {{ doc("deel_pto_employee_status__first_past_pto_date") }}
+
+        - name: first_future_pto_date
+          description: |
+            {{ doc("deel_pto_employee_status__first_future_pto_date") }}
+
+        - name: has_pto_in_next_5_days
+          description: |
+            {{ doc("deel_pto_employee_status__has_pto_in_next_5_days") }}
+
+        - name: was_on_pto_in_past_2_days
+          description: |
+            {{ doc("deel_pto_employee_status__was_on_pto_in_past_2_days") }}
+
+        - name: is_on_pto_now
+          description: |
+            {{ doc("deel_pto_employee_status__is_on_pto_now") }}
+
     - name: salesforce_stage_processing_time
       description: "Table responsible for bringing the total days in each stage by opportunity_ID."
       columns:

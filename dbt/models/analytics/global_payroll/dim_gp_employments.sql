@@ -12,7 +12,7 @@ with gp_employments as (
     from {{ ref('int_gp_employments_enriched') }}
 ),
 
-onboarding_completed_at as (
+onboarding_completed_timestamps as (
     select -- get unique rows and types for each Profile_id. There are many IDs in the original table for the same profile and step.
         pe.profile_event_id,
         pe.profile_id,
@@ -24,6 +24,37 @@ onboarding_completed_at as (
         and pe.created_at > '2022-07-07 06:00:00.000000000' -- datetime of implementing the onboarding steps
         and current_step = 'ONBOARDING_COMPLETED'
     qualify row_number() over (partition by pe.profile_id, current_step order by profile_event_id asc) = 1
+),
+
+last_logged_in_at as (
+    select
+        profile_id,
+        last_login as last_login_at
+    from {{ ref('stg_deel_public__profile') }}
+    where last_login is not null
+),
+
+gp_onboarding_emails as (
+    select
+        last_profile_id,
+        email_address,
+        row_number() over (partition by email_address order by email_delivered_at asc) as email_order,
+        object_construct('email_template', email_template_name, 'email_delivered_at', email_delivered_at) as email_object
+    from {{ ref('fact_emails') }}
+    where
+        email_source = 'aws'
+        and is_employee = false
+        and email_template_name in ('GP_EMPLOYEE_ACTIVATE_ACCOUNT', 'GP_CLIENT_EMPLOYEE_ONBOARDING_DEADLINE_SECOND_REMINDER',
+            'GP_EMPLOYEE_ONBOARDING_DEADLINE_FIRST_REMINDER', 'GP_EMPLOYEE_ONBOARDING_DEADLINE_SECOND_REMINDER')
+),
+
+gp_emails_aggregated as (
+    select
+        last_profile_id,
+        email_address,
+        object_agg(email_order, email_object) as gp_onboarding_emails
+    from gp_onboarding_emails
+    group by 1, 2
 ),
 
 gp_contracts as (
@@ -38,7 +69,7 @@ gp_contracts as (
         fc.completion_date
     from
         {{ ref('fact_contracts') }} as fc
-        left join onboarding_completed_at as o
+        left join onboarding_completed_timestamps as o
             on o.profile_id = fc.contractor_profile_id
     where fc.contract_type = 'global_payroll'
 ),
@@ -61,6 +92,8 @@ final as (
         gp_employments.actual_contract_status,
         gp_contracts.name as name,
         gp_employments.employee_number,
+        gp_employments.email_type,
+        gpeo.integration_type,
 
         -- Numerics
         gp_employments.registration_lead_time,
@@ -69,6 +102,8 @@ final as (
         gp_employments.is_payroll_entity_setting_active,
         gp_employments.is_migrated_from_previous_payroll_provider,
         gp_employments.is_registered_by_icp,
+        coalesce(ll.last_login_at is not null, false) as has_employee_profile_logged_in,
+        gpeo.was_created_via_integration,
 
         -- Dates
         gp_contracts.created_at as contract_created_at,
@@ -78,11 +113,25 @@ final as (
         gp_employments.last_cycle_generated_start_date,
         gp_employments.onboarding_due_date,
         gp_contracts.onboarding_completed_at,
-        gp_contracts.completion_date
+        gp_contracts.completion_date,
+        ll.last_login_at,
+        gpeo.compliance_docs_completed_at,
+        gpeo.additional_details_completed_at,
+        gpeo.bank_details_completed_at,
 
-    from gp_employments
-    left join gp_contracts
-        on gp_employments.contract_oid = gp_contracts.contract_oid
+        -- Semi-structured Data
+        gpa.gp_onboarding_emails
+
+    from
+        gp_employments
+        left join gp_contracts
+            on gp_employments.contract_oid = gp_contracts.contract_oid
+        left join last_logged_in_at as ll
+            on ll.profile_id = gp_contracts.contractor_profile_id
+        left join gp_emails_aggregated as gpa
+            on gpa.last_profile_id = gp_contracts.contractor_profile_id
+        left join {{ ref('int_gp_employee_onboarding') }} as gpeo
+            on gpeo.employment_id = gp_employments.employment_id
 )
 
 select *

@@ -51,6 +51,7 @@ view: dim_internal_employees {
 
   dimension: status {
     type: string
+    description: "Status of the contract. Active contracts has the status 'in_progress'"
     sql: ${TABLE}."STATUS" ;;
   }
 

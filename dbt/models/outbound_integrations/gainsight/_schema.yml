@@ -503,6 +503,14 @@ models:
         description: |
           {{ doc("gainsight_events__profile_id") }}
 
+      - name: tech_id
+        description: |
+          {{ doc("gainsight_events__tech_id") }}
+
+      - name: admin_link
+        description: |
+          {{ doc("gainsight_events__admin_link") }}          
+
       - name: meta_data
         description: |
           {{ doc("gainsight_events__meta_data") }}

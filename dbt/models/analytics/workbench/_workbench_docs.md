@@ -31,3 +31,7 @@ Time task was in "ESCALATED" status in minutes
 {% docs fact_ops_workbench_tasks__time_on_hold_minutes %}
 Time task was in "ON_HOLD" status in minutes
 {% enddocs %}
+
+{% docs fact_ops_workbench_tasks__assignee_email %}
+Assignee email from dim_user table
+{% enddocs %}
