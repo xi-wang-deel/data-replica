@@ -42,12 +42,16 @@ final as (
         gp_employments.payroll_legal_entity_id,
         gp_employments.gp_contract_id,
         gp_contracts.organization_id,
+        gp_contracts.contractor_profile_id,
 
         -- Strings
         -- Numerics
         -- Booleans
         -- Dates
-        dim_date.date as activity_date
+        dim_date.date as activity_date,
+
+        -- Timestamps
+        gp_contracts.effective_date as start_effective_date
 
     from dim_date
     inner join gp_employments

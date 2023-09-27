@@ -243,13 +243,19 @@ models:
       - name: payroll_legal_entity_id
         description: Entity ID of the contract
 
+      - name: contractor_profile_id
+        description: FK ID for profile models. It is the ID of the GP contractor in profile models
+
       - name: gp_contract_id
         description: GP contract ID
         tests:
           - not_null
 
       - name: organization_id
-        description: Client ID          
+        description: Client ID
+
+      - name: start_effective_date
+        description: GP Employees` start date
 
   - name: fact_gp_offcycle_payroll_requests
     description: |
