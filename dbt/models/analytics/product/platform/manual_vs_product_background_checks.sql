@@ -1,5 +1,12 @@
 -- manual_vs_product_background_checks.sql
 
+{{ config(
+    materialized = 'table',
+    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
+    schema = 'product',
+    tags = ['hourly', 'product']
+) }}
+
 with manual_bg_checks as (
 
     select
