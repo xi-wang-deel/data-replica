@@ -1279,17 +1279,18 @@ with revenue_union as (
         issued_at::date as sales_revenue_date,
         type,
         currency,
-        amount_usd,
-        rev_amount as amount_in_local_currency,
+        hofy_monthly_fee_usd,
+        hofy_monthly_fee as amount_in_local_currency,
         fx_rate,
         status,
         'Regular revenue' as modification_category
-    from {{ ref('rev_hofy_equipment') }}
+    from {{ ref('rev_hofy_equipment_hourly_report') }}
     where
         revenue_date <= '{{ max_date }}'
     {% if is_incremental() %}
         and revenue_date >= '{{ processing_date }}'
     {% endif %}
+        and hofy_monthly_fee_usd > 0
 
     union all
 
@@ -1309,17 +1310,142 @@ with revenue_union as (
         issued_at::date as sales_revenue_date,
         type,
         currency,
-        amount_usd,
-        rev_amount as amount_in_local_currency,
+        hofy_monthly_fee_usd,
+        hofy_monthly_fee as amount_in_local_currency,
         fx_rate,
         status,
         'Regular revenue' as modification_category
-    from {{ ref('rev_hofy_equipment_non_eor') }}
+    from {{ ref('rev_hofy_equipment_service_report') }}
     where
         revenue_date <= '{{ max_date }}'
     {% if is_incremental() %}
         and revenue_date >= '{{ processing_date }}'
     {% endif %}
+        and hofy_monthly_fee_usd > 0
+
+    union all
+
+    select
+        report_id,
+        transaction_id,
+        invoice_id,
+        invoice_oid,
+        contract_id,
+        69 as revenue_stream_id,
+        null as payment_method,
+        profile_id,
+        team_id,
+        organization_id,
+        false as is_card_transaction,
+        issued_at::date as revenue_date,
+        issued_at::date as sales_revenue_date,
+        type,
+        currency,
+        hofy_termination_fee_usd,
+        hofy_termination_fee as amount_in_local_currency,
+        fx_rate,
+        status,
+        'Regular revenue' as modification_category
+    from {{ ref('rev_hofy_equipment_hourly_report') }}
+    where
+        revenue_date <= '{{ max_date }}'
+    {% if is_incremental() %}
+        and revenue_date >= '{{ processing_date }}'
+    {% endif %}
+        and hofy_termination_fee_usd > 0
+
+    union all
+
+    select
+        report_id,
+        transaction_id,
+        invoice_id,
+        invoice_oid,
+        contract_id,
+        69 as revenue_stream_id,
+        null as payment_method,
+        profile_id,
+        team_id,
+        organization_id,
+        false as is_card_transaction,
+        issued_at::date as revenue_date,
+        issued_at::date as sales_revenue_date,
+        type,
+        currency,
+        hofy_termination_fee_usd,
+        hofy_termination_fee as amount_in_local_currency,
+        fx_rate,
+        status,
+        'Regular revenue' as modification_category
+    from {{ ref('rev_hofy_equipment_service_report') }}
+    where
+        revenue_date <= '{{ max_date }}'
+    {% if is_incremental() %}
+        and revenue_date >= '{{ processing_date }}'
+    {% endif %}
+        and hofy_termination_fee_usd > 0
+
+    union all
+
+        select
+        report_id,
+        transaction_id,
+        invoice_id,
+        invoice_oid,
+        contract_id,
+        70 as revenue_stream_id,
+        null as payment_method,
+        profile_id,
+        team_id,
+        organization_id,
+        false as is_card_transaction,
+        recognition_month as revenue_date,
+        recognition_month as sales_revenue_date,
+        type,
+        currency,
+        hofy_upfront_monthly_fee,
+        hofy_upfront_monthly_fee_usd as amount_in_local_currency,
+        fx_rate,
+        status,
+        'Regular revenue' as modification_category
+    from {{ ref('rev_hofy_upfront_subs_service_report') }}
+    where
+        revenue_date <= '{{ max_date }}'
+    {% if is_incremental() %}
+        and revenue_date >= '{{ processing_date }}'
+    {% endif %}
+        and hofy_upfront_monthly_fee > 0
+
+    union all
+
+    select
+        report_id,
+        transaction_id,
+        invoice_id,
+        invoice_oid,
+        contract_id,
+        70 as revenue_stream_id,
+        null as payment_method,
+        profile_id,
+        team_id,
+        organization_id,
+        false as is_card_transaction,
+        recognition_month as revenue_date,
+        recognition_month as sales_revenue_date,
+        type,
+        currency,
+        hofy_upfront_monthly_fee_usd,
+        hofy_upfront_monthly_fee as amount_in_local_currency,
+        fx_rate,
+        status,
+        'Regular revenue' as modification_category
+    from {{ ref('rev_hofy_upfront_subs_hourly_report') }}
+    where
+        revenue_date <= '{{ max_date }}'
+    {% if is_incremental() %}
+        and revenue_date >= '{{ processing_date }}'
+    {% endif %}
+        and hofy_upfront_monthly_fee_usd > 0
 
     union all
 

@@ -540,8 +540,8 @@ with base_stream_union as (
 
     select
         40 as revenue_stream_id,
-        'hofyEquipment' as revenue_stream,
-        'Equipment rental fee' as revenue_category,
+        'hofyMonthlyFee' as revenue_stream,
+        'hofyEquipment' as revenue_category,
         'Other' as bod_revenue_category,
         'Company' as revenue_type,
         1 as active,
@@ -937,7 +937,35 @@ with base_stream_union as (
         1 as active,
         true as is_mrr,
         true as is_arr,
-        '2023-06-01' as valid_from,
+        '2023-01-01' as valid_from,
+        '2999-12-31' as valid_to
+
+    union all
+  
+    select
+        69 as revenue_stream_id,
+        'hofyTerminationFee' as revenue_stream,
+        'hofyEquipment' as revenue_category,
+        'Other' as bod_revenue_category,
+        'Company' as revenue_type,
+        1 as active,
+        false as is_mrr,
+        false as is_arr,
+        '2023-01-01' as valid_from,
+        '2999-12-31' as valid_to
+
+    union all
+
+    select
+        70 as revenue_stream_id,
+        'hofySemiannualMonthlyFee' as revenue_stream,
+        'hofyEquipment' as revenue_category,
+        'Other' as bod_revenue_category,
+        'Company' as revenue_type,
+        1 as active,
+        true as is_mrr,
+        true as is_arr,
+        '2023-01-01' as valid_from,
         '2999-12-31' as valid_to
 )
 
