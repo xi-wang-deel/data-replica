@@ -25,11 +25,10 @@ with final as (
 		-- Dates
         day as time_sheet_day,
 		-- Timestamps
-         created_at as time_sheet_created_at,
-         updated_at as time_sheet_last_update_at
+        created_at as time_sheet_created_at,
+        updated_at as time_sheet_last_update_at
 		-- Semi-structured data
-	from
-	    {{ source('deel_time_tracking', 'time_sheets') }}
+	from {{ source('deel_time_tracking', 'time_sheets') }}
     where _fivetran_deleted = false
 )
 

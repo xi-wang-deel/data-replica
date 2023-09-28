@@ -29,12 +29,12 @@ with time_tracking_contracts as (
         left join {{ ref('stg_deel_public__contract') }} as pc
             on c.contract_oid = pc.contract_oid
         left join {{ ref('stg_deel_public__eor_contracts') }} as eorc
-            on  eorc.contract_id = pc.contract_id
+            on eorc.contract_id = pc.contract_id
         left join {{ ref('stg_deel_public_eor__eor_sow') }} as sow
             on eorc.eor_contract_id = sow.eor_contract_id
-        where sow.status='active'
-)
-, shifts as (
+        where sow.status = 'active'
+),
+shifts as (
     select
         s.shift_id,
          s.time_sheet_id,
@@ -52,8 +52,8 @@ with time_tracking_contracts as (
         {{ ref('stg_deel_time_tracking__shifts') }} as s
         left join {{ ref('stg_deel_time_tracking__time_sheets') }} as ts
             on s.time_sheet_id = ts.time_sheet_internal_id
-)
-, payroll_events as (
+),
+payroll_events as (
     select
         pe.contract_oid,
          pe.payroll_event_id,
@@ -66,8 +66,8 @@ with time_tracking_contracts as (
          dateadd(day,1,cycle_end_date) as submission_cut_off_date
     from
         {{ ref('int_deel_employment_payroll_events_joined') }} as pe
-)
-, final as (
+),
+final as (
     select
         --IDS
          ttc.contract_oid,

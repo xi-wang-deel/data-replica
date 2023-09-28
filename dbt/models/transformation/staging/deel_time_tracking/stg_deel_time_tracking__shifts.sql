@@ -32,10 +32,9 @@ with final as (
         created_at as shift_created_at,
         updated_at as shift_last_update_at
 	    -- Semi-structured data
-	from
-	    {{ source('deel_time_tracking', 'shifts') }}
+	from {{ source('deel_time_tracking', 'shifts') }}
     where _fivetran_deleted = false
-    )
+)
 
 select *
 from final
