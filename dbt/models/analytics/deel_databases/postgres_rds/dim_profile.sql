@@ -319,10 +319,7 @@ select distinct
     dd2.edd1_approval_date,
     -- Contractors
     cu.card_user_id,
-    case
-        when cu.contractor_id is not null then 1
-        else 0
-    end as is_deel_card_user,
+    cu.contractor_id is not null as is_deel_card_user,
     cu.created_at as got_deel_card_at,
     cu.card_user_id is not null and cu.has_active_card as has_active_deel_card,
     cu.card_user_id is not null and cu.has_active_card and cu.num_approved_transactions > 0 as is_active_deel_card_user,
