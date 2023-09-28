@@ -29,3 +29,27 @@ models:
 
       - name: percentage_orgs
         description: "Percentage of organizations that requested a background check after x months, compared to how many requested a background check on the first month"
+
+  - name: manual_vs_product_background_checks
+    description:  |
+        Data Owner: Orest Tokovenko, Platform & HR
+        Slack Channel ID: C05B5SLE8CX
+        Dev Owner: None
+        
+        A combination of manual and automated background checks and their respective statuses
+
+    columns:
+      - name: background_check_id
+        description: |
+          {{ doc("manual_vs_product_background_checks__background_check_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: status
+        description: |
+          {{ doc("manual_vs_product_background_checks__status") }}
+
+      - name: type
+        description: |
+          {{ doc("manual_vs_product_background_checks__type") }}
