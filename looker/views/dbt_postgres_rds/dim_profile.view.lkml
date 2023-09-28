@@ -10,7 +10,6 @@ view: dim_profile {
 
   dimension: users_id {
     type: number
-    hidden: yes
     sql: ${TABLE}."USER_ID";;
   }
 
