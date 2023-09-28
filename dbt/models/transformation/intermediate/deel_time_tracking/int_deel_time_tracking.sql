@@ -34,6 +34,7 @@ with time_tracking_contracts as (
             on eorc.eor_contract_id = sow.eor_contract_id
         where sow.status = 'active'
 ),
+
 shifts as (
     select
         s.shift_id,
@@ -53,6 +54,7 @@ shifts as (
         left join {{ ref('stg_deel_time_tracking__time_sheets') }} as ts
             on s.time_sheet_id = ts.time_sheet_internal_id
 ),
+
 payroll_events as (
     select
         pe.contract_oid,
@@ -62,14 +64,15 @@ payroll_events as (
          pe.cycle_end_date,
          pe.cycle_lock_at,
          datediff(day, pe.cycle_start_date, pe.cycle_end_date) as days_in_cycle,
-         {{ datediff_hours_excluding_weekends('pe.cycle_start_date', 'pe.cycle_end_date') }}/24 as weekdays_in_cycle,
+         {{ datediff_hours_excluding_weekends('pe.cycle_start_date', 'pe.cycle_end_date') }} / 24 as weekdays_in_cycle,
          dateadd(day,1,cycle_end_date) as submission_cut_off_date
     from
         {{ ref('int_deel_employment_payroll_events_joined') }} as pe
 ),
+
 final as (
     select
-        --IDS
+         --IDS
          ttc.contract_oid,
          ttc.employee_contract_id,
          ttc.client_profile_id,
@@ -77,7 +80,7 @@ final as (
          s.shift_id,
          s.time_sheet_id,
          pe.payroll_event_id,
-        --STRINGS
+         --STRINGS
          ttc.contract_type,
          ttc.contract_country,
          ttc.name,
@@ -88,7 +91,7 @@ final as (
          s.shift_description,
          s.shift_type,
          s.time_sheet_status,
-        --NUMERIC
+         --NUMERIC
          ttc.contract_hourly_rate,
          ttc.work_hours_per_week,
          s.shift_total_hours,
@@ -97,14 +100,14 @@ final as (
          rank() over (partition by ttc.contract_oid order by pe.cycle_start_date) as cycle_rank,
          pe.days_in_cycle,
          pe.weekdays_in_cycle,
-        --BOOLEAN
+         --BOOLEAN
          ttc.is_hourly,
-        --DATES
+         --DATES
          s.shift_approval_due_date,
          pe.cycle_start_date,
          pe.cycle_end_date,
          pe.submission_cut_off_date,
-        -- TIMESTAMPS
+         -- TIMESTAMPS
          s.shift_start_at,
          s.shift_end_at,
          pe.payroll_event_created_at,
