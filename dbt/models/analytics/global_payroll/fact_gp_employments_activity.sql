@@ -29,7 +29,8 @@ gp_contracts as (
     select
         contract_oid,
         organization_id,
-        contractor_profile_id
+        contractor_profile_id,
+        effective_date
     from {{ ref('fact_contracts') }}
     where contract_type = 'global_payroll'
 ),
