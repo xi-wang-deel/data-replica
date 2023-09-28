@@ -344,6 +344,12 @@ view: attribution {
     sql: ${TABLE}."HEAP_ID" ;;
   }
 
+  dimension: hubspot_id {
+    group_label: "IDs"
+    type: string
+    sql: ${TABLE}."HUBSPOT_ID" ;;
+  }
+
   dimension: opportunity_id {
     group_label: "IDs"
     type: string
