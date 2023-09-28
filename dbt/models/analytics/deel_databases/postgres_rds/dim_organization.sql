@@ -245,11 +245,11 @@ active_contract_stats as (
 active_gp_contract_stats as (
     select
         gp.organization_id,
-        count(distinct gp.contract_id) as count_gp_contracts_active
-    from {{ ref('fact_gp_activity') }} gp
+        count(distinct gp.contract_oid) as count_gp_contracts_active
+    from {{ ref('all_contracts_activity') }} gp
     where
-        to_char(gp.date, 'YYYY-MM') = to_char(current_timestamp(), 'YYYY-MM')
-        and gp.is_month_last_day_or_now = 1
+        date(gp.date) = date(current_timestamp())
+        and gp.contract_type_main = 'gp'
     group by 1
 ),
 

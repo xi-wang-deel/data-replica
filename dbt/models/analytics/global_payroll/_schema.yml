@@ -2,43 +2,6 @@ version: 2
 
 models:
 
-  - name: fact_gp_activity
-    description: |
-      Owner: Joao Ducatti, Payroll Analytics
-      Slack Channel ID: C05BGTUMZ9Q
-      
-      Table storing active global payroll contracts on any given day
-    columns:
-      - name: date
-        description: Date
-
-      - name: start_effective_date
-        description: GP Employees` start date
-
-      - name: is_month_last_day_or_now
-        description: Whether the date is the last day of the month/current date or not
-
-      - name: contract_id
-        description: Contract ID
-        tests:
-          - not_null
-
-      - name: contract_type
-        description: Contract Type
-        tests:
-          - accepted_values:
-              values: ['global_payroll', 'gp_client_agreement']
-
-      - name: organization_id
-        description: Organization ID of the contract
-        tests:
-          - not_null
-
-      - name: global_payroll_entity_id
-        description: Payroll Entity ID
-        tests:
-          - not_null
-
   - name: dim_gp_employments
     description: |
       Owner: Joao Ducatti, Payroll Analytics
@@ -243,13 +206,19 @@ models:
       - name: payroll_legal_entity_id
         description: Entity ID of the contract
 
+      - name: contractor_profile_id
+        description: FK ID for profile models. It is the ID of the GP contractor in profile models
+
       - name: gp_contract_id
         description: GP contract ID
         tests:
           - not_null
 
       - name: organization_id
-        description: Client ID          
+        description: Client ID
+
+      - name: start_effective_date
+        description: GP Employees` start date
 
   - name: fact_gp_offcycle_payroll_requests
     description: |
