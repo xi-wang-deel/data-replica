@@ -9,26 +9,26 @@
 }}
 
 with final as (
-	select
-	    -- IDs
+    select
+        -- IDs
         id as time_sheet_internal_id,
         public_id as time_sheet_external_id,
         contract_id as contract_oid,
-		-- Strings
+        -- Strings
         status as time_sheet_status,
         created_by as time_sheet_created_by,
-		-- Numerics
+        -- Numerics
         total_hours as time_sheet_total_hours,
         total_break as time_sheet_total_break,
         total_worked_hours as time_sheet_total_worked_hours,
-		-- Booleans
-		-- Dates
+        -- Booleans
+        -- Dates
         day as time_sheet_day,
-		-- Timestamps
+        -- Timestamps
         created_at as time_sheet_created_at,
         updated_at as time_sheet_last_update_at
-		-- Semi-structured data
-	from {{ source('deel_time_tracking', 'time_sheets') }}
+        -- Semi-structured data
+    from {{ source('deel_time_tracking', 'time_sheets') }}
     where _fivetran_deleted = false
 )
 
