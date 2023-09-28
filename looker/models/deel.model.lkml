@@ -1395,6 +1395,10 @@ explore: prepaid_billing_client_contracts {
   }
 }
 
+explore: fact_paygroup_invoices {
+  label: "Paygroup Invoices"
+}
+
 # VALUE FORMATS
 
 named_value_format: currency_value_format {

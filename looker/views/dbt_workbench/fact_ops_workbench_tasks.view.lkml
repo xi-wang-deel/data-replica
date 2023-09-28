@@ -33,7 +33,7 @@ view: fact_ops_workbench_tasks {
   dimension: admin_link {
     sql: ${TABLE}."ADMIN_LINK" ;;
     link: {
-      label: "Admin Link"
+      label: "View task in Admin"
       url: "{{ value }}"
     }
     description: "Concatenated link to access workbench task in admin directly"
@@ -48,6 +48,11 @@ view: fact_ops_workbench_tasks {
     type: number
     sql: ${TABLE}."ASSIGNEE_ID" ;;
     description: "The user that is assigned to the onboarding case, null if not assigned"
+  }
+  dimension: is_task_assigned {
+    type: yesno
+    sql: ${assignee_id} is not null;;
+    description: "True if task has an assignee"
   }
   dimension_group: completed {
     type: time
