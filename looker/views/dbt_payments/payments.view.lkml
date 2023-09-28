@@ -150,6 +150,55 @@ view: payments {
     sql: CAST(${TABLE}."UPDATED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
+  dimension_group: last_eta {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."LAST_ETA_AT" ;;
+  }
+
+  dimension_group: first_eta {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."FIRST_ETA_AT" ;;
+  }
+
+  dimension_group: last_succeeded {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."LAST_SUCCEEDED_AT" ;;
+  }
+
+  dimension_group: time_to_succeed {
+    type: duration
+    intervals: [minute, hour, day, week, month, year]
+    sql_start: ${TABLE}."FIRST_ETA_AT" ;;
+    sql_end: ${TABLE}."LAST_SUCCEEDED_AT" ;;
+  }
+
   parameter: timeframe_picker {
     label: "Date Aggregation"
     type: string
