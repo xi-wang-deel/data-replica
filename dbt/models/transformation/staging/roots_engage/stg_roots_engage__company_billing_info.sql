@@ -16,14 +16,13 @@ with final as (
         stripe_customer_id,
         stripe_subscription_id,
 
-
         -- Strings
-        case
-            when status = 'nw' then 'new'
-            when status = 'tr' then 'trial'
-            when status = 'fr' then 'free'
-            when status = 'ac' then 'active'
-            else 'inactive'
+        case upper(status)
+          when 'NW' then 'New'
+          when 'TR' then 'Trial'
+          when 'FR' then 'Free'
+          when 'AC' then 'Active'
+          else 'Inactive'
         end as status,
         override_status,
         billing_email,
