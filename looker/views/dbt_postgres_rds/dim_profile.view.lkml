@@ -132,8 +132,9 @@ view: dim_profile {
   }
 
   dimension: is_deel_card_user {
-    type: number
+    type: yesno
     sql: ${TABLE}."IS_DEEL_CARD_USER" ;;
+    description: "Does the profile have a Deel card"
     group_label: "Contractor dimensions"
   }
 
