@@ -201,6 +201,9 @@ models:
         description: |
           {{ doc("export_gainsight_organizations__churn_status") }}
 
+      - name: engage_billing_status
+        description: "billing status for the deel engage app - new, trial, free, activate or inactive"
+
       - name: org_age_in_months
         description: |
           {{ doc("export_gainsight_organizations__org_age_in_months") }}

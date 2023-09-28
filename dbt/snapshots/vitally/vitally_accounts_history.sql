@@ -333,6 +333,7 @@ select
        po.csm_email as sf_csm_email,
        po.financial_poc_full_name,
        po.financial_poc_email,
+       po.engage_billing_status,
        po.netx_days_until_payment_due,
        oo.onboarding_check_list_completed_at,
        -- CSAT

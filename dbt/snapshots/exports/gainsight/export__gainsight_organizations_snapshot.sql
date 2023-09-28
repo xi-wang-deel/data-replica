@@ -24,6 +24,7 @@ with organizations as (
             when is_churn = true then 'Churned'
             when is_churn = false then 'Not churned'
         end as churn_status,
+        engage_billing_status,
         org_age_in_months,
         average_ticket_sentiment,
         churn_predicted_probability,
@@ -179,6 +180,7 @@ final as (
         o.financial_poc_full_name,
         o.financial_poc_email,
         o.churn_status,
+        o.engage_billing_status,
 
     -- Numbers
         -- Misc

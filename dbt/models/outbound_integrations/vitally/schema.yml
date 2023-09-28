@@ -74,6 +74,9 @@ models:
         description: |
           {{ doc("vitally_users_history__status") }}
 
+      - name: engage_billing_status
+        description: "billing status for the deel engage app - new, trial, free, activate or inactive"
+
       - name: last_login
         description: |
           {{ doc("vitally_users_history__last_login") }}

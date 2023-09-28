@@ -44,6 +44,7 @@ select
     client_positive_csat_ratings,
     last_saas_revenue_date,
     status,
+    engage_billing_status,
     latest_saas_change,
     latest_total_rev_change,
     latest_active_contracts_change,
