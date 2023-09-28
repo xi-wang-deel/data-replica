@@ -1,7 +1,3 @@
-{% docs vitally_accounts_history__organization_id %}
-Organization ID in Deel platform.
-{% enddocs %}
-
 {% docs vitally_accounts_history__sf_account_id %}
 Salesforce account ID (coming from accounts object).
 {% enddocs %}
@@ -30,20 +26,8 @@ Date of the most recently paid invoice, only considering type PAYMENT.
 The age of the organization in months based on current_date and first_payment_date_including_deposits
 {% enddocs %}
 
-{% docs vitally_accounts_history__name %}
-Organization name in Deel platform.
-{% enddocs %}
-
-{% docs vitally_accounts_history__domain %}
-Organization domain in Deel platform.
-{% enddocs %}
-
 {% docs vitally_accounts_history__billing_country_code %}
 Billing country code (from salesforce accounts object).
-{% enddocs %}
-
-{% docs vitally_accounts_history__has_early_invoice_processing %}
-True/False flag representing if an organization has early invoice processing is enabled.
 {% enddocs %}
 
 {% docs vitally_accounts_history__is_auto_billing_enabled %}

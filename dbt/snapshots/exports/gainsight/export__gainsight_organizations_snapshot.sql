@@ -16,7 +16,7 @@ with organizations as (
         organization_id,
         account_id as sf_account_id,
         'https://admin.deel.network/organizations/' || organization_id || '/overview' as admin_link,
-        coalesce(replace(lower(name), 'null', null), 'Customer did not name organization') as organization_name,
+        iff(lower(name) = 'null', 'Customer did not name organization', name) as organization_name,
         domain,
         financial_poc_full_name,
         financial_poc_email,

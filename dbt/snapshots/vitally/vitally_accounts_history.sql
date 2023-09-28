@@ -207,53 +207,6 @@ integrations_list as ( --latest active integration status per org
     group by 1
 ),
 
-integrations_first_active as ( -- minimum activated_at for any integration per org
-    select
-        organization_id,
-        min(activated_at)::date as first_integration_date
-    from {{ ref('fact_integrations') }}
-    group by 1
-),
-
-org_ic_discount_end_dates as ( -- latest IC discount end date per org
-    select
-        organization_id,
-        max(trial_end_at)::date as discount_ic_end_date
-    from {{ ref('fact_saas_fees') }}
-    where type = 'per_contract'
-    group by 1
-),
-
-ticket_sentiment_indicator as (
-    select
-        organization_id,
-        avg(ticket_sentiment) as average_ticket_sentiment
-    from {{ ref('int_zd_sentiment') }}
-    where created_at >= current_date() - interval '3 months'
-    group by organization_id
-),
-
-org_churn_prediction as (
-    select
-        organization_id,
-        churn_predicted_probability,
-        analysed_month,
-        churn_predicted_at
-    from {{ ref('stg_machine_learning_deel__org_churn_prediction') }}
-    where analysed_month = date_trunc(month, current_date()) - interval '1 month'
-),
-
-last_churn_month as (
-    select
-        organization_id,
-        max(analysed_month) as last_churn_month
-    from {{ ref('churn_and_retention') }}
-    where
-        analysed_month < date_trunc(month, current_date())
-        and organization_activity_type = 'churn'
-    group by 1
-),
-
 ic_addressable_terminations as (
     select
         organization_id,
@@ -321,8 +274,8 @@ select
        po.has_early_invoice_processing,
        po.is_auto_billing_enabled,
        il.integrations,
-       ia.first_integration_date,
-       oid.discount_ic_end_date,
+       po.min_integration_date as first_integration_date,
+       po.max_discount_ic_end_at as discount_ic_end_date,
        po.source,
        po.company_segment,
        po.owner_id as sf_account_owner_id,
@@ -351,12 +304,12 @@ select
        round((ifnull(cs.count_total_contracts_active,0) - ifnull(lmac.prev_contracts_active,0)) / nullif(lmac.prev_contracts_active,0),2) as latest_active_contracts_change,
        lpcc.latest_paid_contracts_change,
        lpcc.latest_paid_contracts_diff,
-       lcm.last_churn_month,
-       ocp.churn_predicted_probability,
-       ocp.churn_predicted_at,
+       po.max_churn_month as last_churn_month,
+       po.churn_predicted_probability,
+       po.churn_predicted_at,
 
        -- Tickets sentiment
-       tsi.average_ticket_sentiment,
+       po.average_ticket_sentiment,
 
        -- PTS Sections
        pts.pts_target_first_payment_date,
@@ -482,16 +435,10 @@ from
         on pts.organization_id = po.organization_id
     left join integrations_list as il
         on il.organization_id = po.organization_id
-    left join integrations_first_active as ia
-        on ia.organization_id = po.organization_id
     left join current_payg_no_work_submitted as nws
         on nws.organization_id = po.organization_id
-    left join org_churn_prediction as ocp
-        on ocp.organization_id = po.organization_id
     left join ic_addressable_terminations as iat
         on iat.organization_id = po.organization_id
-    left join last_churn_month as lcm
-        on lcm.organization_id = po.organization_id
     left join organization_countries_eor as oec
         on oec.organization_id = po.organization_id
     left join organization_onboarding as oo
@@ -500,10 +447,6 @@ from
         on ret.organization_id = po.organization_id
     left join rolling_ic_terminations as rit
         on rit.organization_id = po.organization_id
-    left join org_ic_discount_end_dates as oid
-        on oid.organization_id = po.organization_id
-    left join ticket_sentiment_indicator as tsi
-        on tsi.organization_id = po.organization_id
     left join client_ratings as csat
         on csat.vitally_accounts_id = po.organization_id
 

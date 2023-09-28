@@ -1071,6 +1071,7 @@ models:
       - name: gp_plugin_enabled_at
         description: "Time when legal entity enabled GP plugin integration"
 
+
   - name: dim_organization
     description:  |
       Data Owner: Elijah Evans, Platform Team
@@ -1079,7 +1080,8 @@ models:
       Table with dimensions for the Deel organizations. Organizations can have multiple entities.
     columns:
       - name: organization_id
-        description: "Primary key - the id of each organization."
+        description: |
+          {{ doc("deel_public_organization__id") }}
         tests:
           - unique
           - not_null
@@ -1112,25 +1114,30 @@ models:
         description: "Type of the organization. Current values are : Bad Information, Churned Customer, Customer, Prospect, Partner, Alliance, Other"
 
       - name: name
-        description: "The name of the organization when registering at Deel"
+        description: |
+          {{ doc("deel_public_organization__name") }}
 
       - name: legal_company_name
-        description: "The legal name of the organization. Most of the time in includes LLC. or Ltd in addition to the Name column"
+        description: |
+          {{ doc("deel_public_organization__extractedlegalcompanyname") }}
 
       - name: legal_company_name_clean
         description: "Gets the Legal_company_name column or if its empty then  the Name column. This is the final Legal company name"
 
       - name: domain
-        description: "The domain of the organization."
+        description: |
+          {{ doc("deel_public_organization__extracteddomain") }}
 
       - name: website
         description: "The website of the organization"
 
       - name: type
-        description: "Type of the organization. Currently we have individual, company or null"
+        description: |
+          {{ doc("deel_public_organization__type") }}
 
       - name: has_early_invoice_processing
-        description: "Has irregular invoice processing - before the typical dates."
+        description: |
+          {{ doc("deel_public_organization__earlyinvoiceprocessing") }}
 
       - name: account_name
         description: "Name of the account"
@@ -1256,7 +1263,8 @@ models:
         description: "Timestamp when client signed MSA for the first time. Data is taken from table EORAddons."
 
       - name: is_offboarding_fee_waived
-        description: "True/False - organization has offboarding fee waived."
+        description: |
+          {{ doc("deel_public_organization__offboarding_fee_waived") }}        
 
       - name: is_tfour_release
         description: "Is the organization part of the tier 4 release from the growth team."

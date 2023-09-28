@@ -3408,3 +3408,78 @@ Invoice output prefix
 {% docs deel_public__sequencing_books__year %}
 Year of sequencing book
 {% enddocs %}
+
+
+## stg_deel_public__organizations
+
+{% docs deel_public_organization__id %}
+The id of each organization in the Deel platform
+{% enddocs %}
+
+{% docs deel_public_organization__creatorid %}
+{% enddocs %}
+
+{% docs deel_public_organization__name %}
+The name of the organization when registering on Deel platform
+{% enddocs %}
+
+{% docs deel_public_organization__extractedlegalcompanyname %}
+The legal name of the organization. Most of the time in includes LLC. or Ltd in addition to the Name column.
+{% enddocs %}
+
+{% docs deel_public_organization__extracteddomain %}
+Organization domain in Deel platform
+{% enddocs %}
+
+{% docs deel_public_organization__type %}
+Type of the organization. Currently we have individual, company or null
+{% enddocs %}
+
+{% docs deel_public_organization__extractedname %}
+extracted name
+{% enddocs %}
+
+{% docs deel_public_organization__financial_poc_full_name %}
+Financial point of contact full name
+{% enddocs %}
+
+{% docs deel_public_organization__financial_poc_email %}
+Financial point of contact email
+{% enddocs %}
+
+{% docs deel_public_organization__canskipdeposit %}
+{% enddocs %}
+
+{% docs deel_public_organization__earlyinvoiceprocessing %}
+True/False flag representing if an organization has early invoice processing feature enabled
+{% enddocs %}
+
+{% docs deel_public_organization__ea_review_allowed %}
+Is organization allowed to request review for employee agreement
+{% enddocs %}
+
+{% docs deel_public_organization__ea_review_default %}
+When organization is allowed to request review for employee agreement - default state (can be changed at contract level)
+{% enddocs %}
+
+{% docs deel_public_organization__ea_redlining_allowed %}
+Is organization allowed to request redline changes for EAs
+{% enddocs %}
+
+{% docs deel_public_organization__hris_enabled %}
+Is organization allowed to access HRIS features
+{% enddocs %}
+
+{% docs deel_public_organization__hris_access_status_changed_at %}
+When the organization most recently gained or lost access to HRIS features. Related to hrisEnabled field.
+{% enddocs %}
+
+{% docs deel_public_organization__offboarding_fee_waived %}
+True/False - organization has offboarding fee waived
+{% enddocs %}
+
+{% docs deel_public_organization__createdat %}
+{% enddocs %}
+
+{% docs deel_public_organization__updatedat %}
+{% enddocs %}

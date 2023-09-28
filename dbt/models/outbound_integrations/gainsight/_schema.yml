@@ -165,7 +165,7 @@ models:
     columns:
       - name: organization_id
         description: |
-          {{ doc("export_gainsight_organizations__organization_id") }}
+          {{ doc("deel_public_organization__id") }}
         tests:
           - unique
           - not_null
@@ -180,14 +180,14 @@ models:
 
       - name: organization_name
         description: |
-          {{ doc("export_gainsight_organizations__organization_name") }}
+          {{ doc("deel_public_organization__name") }}
         tests:
           - not_null:
               where: "deleted_at is null"
 
       - name: domain
         description: |
-          {{ doc("export_gainsight_organizations__domain") }}
+          {{ doc("deel_public_organization__extracteddomain") }}
 
       - name: financial_poc_full_name
         description: |
@@ -410,7 +410,7 @@ models:
 
       - name: has_early_invoice_processing
         description: |
-          {{ doc("export_gainsight_organizations__has_early_invoice_processing") }}
+          {{ doc("deel_public_organization__earlyinvoiceprocessing") }}
 
       - name: min_payment_date
         description: |

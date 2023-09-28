@@ -13,7 +13,80 @@ models:
 
     columns:
       - name: organization_id
-        description: ''
+        description: |
+          {{ doc("deel_public_organization__id") }}
         tests:
           - unique
           - not_null
+
+      - name: creator_profile_id
+        description: |
+          {{ doc("deel_public_organization__creatorid") }}
+
+      - name: name
+        description: |
+          {{ doc("deel_public_organization__name") }}
+
+      - name: extracted_legal_company_name
+        description: |
+          {{ doc("deel_public_organization__extractedlegalcompanyname") }}
+
+      - name: extracted_domain
+        description: |
+          {{ doc("deel_public_organization__extracteddomain") }}
+
+      - name: type
+        description: |
+          {{ doc("deel_public_organization__type") }}
+
+      - name: extracted_name
+        description: |
+          {{ doc("deel_public_organization__extractedname") }}
+
+      - name: financial_poc_full_name
+        description: |
+          {{ doc("deel_public_organization__financial_poc_full_name") }}
+
+      - name: financial_poc_email
+        description: |
+          {{ doc("deel_public_organization__financial_poc_email") }}
+
+      - name: can_skip_deposit
+        description: |
+          {{ doc("deel_public_organization__canskipdeposit") }}
+
+      - name: has_early_invoice_processing
+        description: |
+          {{ doc("deel_public_organization__earlyinvoiceprocessing") }}
+
+      - name: is_ea_review_allowed
+        description: |
+          {{ doc("deel_public_organization__ea_review_allowed") }}
+
+      - name: ea_review_default_value
+        description: |
+          {{ doc("deel_public_organization__ea_review_default") }}
+
+      - name: is_ea_redlining_allowed
+        description: |
+          {{ doc("deel_public_organization__ea_redlining_allowed") }}
+
+      - name: deel_hr_enabled
+        description: |
+          {{ doc("deel_public_organization__hris_enabled") }}
+
+      - name: deel_hr_access_status_changed_at
+        description: |
+          {{ doc("deel_public_organization__hris_access_status_changed_at") }}
+
+      - name: is_offboarding_fee_waived
+        description: |
+          {{ doc("deel_public_organization__offboarding_fee_waived") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_public_organization__createdat") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_public_organization__updatedat") }}

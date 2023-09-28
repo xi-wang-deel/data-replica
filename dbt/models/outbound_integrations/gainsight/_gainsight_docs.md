@@ -259,20 +259,12 @@ Date an organization was created in Deel platform
 Timestamp that the organization was removed from the gainsight organizations output
 {% enddocs %}
 
-{% docs export_gainsight_organizations__domain %}
-Organization domain in Deel platform
-{% enddocs %}
-
 {% docs export_gainsight_organizations__financial_poc_email %}
 Email of the financial point of contact for the organization, pulled from admin / deel_public.organizations table
 {% enddocs %}
 
 {% docs export_gainsight_organizations__financial_poc_full_name %}
 Name of the financial point of contact for the organization, pulled from admin / deel_public.organizations table
-{% enddocs %}
-
-{% docs export_gainsight_organizations__has_early_invoice_processing %}
-True/False flag representing if an organization has early invoice processing is enabled
 {% enddocs %}
 
 {% docs export_gainsight_organizations__last_month_revenue %}
@@ -382,14 +374,6 @@ Date the organization has completed all onboarding steps on the platform
 
 {% docs export_gainsight_organizations__org_age_in_months %}
 The age of the organization in months based on current_date and first_payment_date_including_deposits
-{% enddocs %}
-
-{% docs export_gainsight_organizations__organization_id %}
-Organization ID in Deel platform
-{% enddocs %}
-
-{% docs export_gainsight_organizations__organization_name %}
-Organization name in Deel platform
 {% enddocs %}
 
 {% docs export_gainsight_organizations__sf_account_id %}

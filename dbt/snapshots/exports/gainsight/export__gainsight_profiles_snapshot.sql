@@ -47,7 +47,7 @@ invoice_report_profile as (
 organizations as (
     select
         organization_id,
-        replace(lower(name), 'null', null) as organization_name
+        iff(lower(name) = 'null', null, name) as organization_name
     from {{ ref('stg_deel_public__organizations') }}
 ),
 
