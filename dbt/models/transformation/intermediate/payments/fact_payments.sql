@@ -19,6 +19,7 @@ withdrawal_notifications as (
         notification_type,
         payment_status,
 
+        eta_at,
         created_at,
         updated_at
     from {{ ref('stg_deel_payments__withdrawal_notification') }}
@@ -33,10 +34,11 @@ conversion as (
     from {{ ref('int_forex') }}
 ),
 
-payment_first_succeeds as (
+successfull_payment_timestamps as (
     select
         payment_id,
-        min(created_at) as first_succeeded_at
+        min(created_at) as first_succeeded_at,
+        max(created_at) as last_succeeded_at
     from withdrawal_notifications
     where payment_status = 'SUCCEEDED'
     group by 1
@@ -48,6 +50,16 @@ payment_first_failures as (
         min(created_at) as first_failed_at
     from withdrawal_notifications
     where notification_type = 'FAILURE'
+    group by 1
+),
+
+etas as (
+    select
+        payment_id,
+        min(eta_at) as first_eta_at,
+        max(eta_at) as last_eta_at
+    from withdrawal_notifications
+    where notification_type in ('ETA_UPDATE', 'PROVIDER_DELAY')
     group by 1
 )
 
@@ -98,8 +110,11 @@ select
     -- Timestamps
     -- Coalesce is needed for these timestamps as a bug made jpmorgan and coinbase payments
     -- to have no corresponding withdrawal notifications. This has been fixed on 2023-03-09.
-    coalesce(pfs.first_succeeded_at, case when p.status = 'SUCCEEDED' then p.updated_at end) as first_succeeded_at,
+    case when p.status = 'SUCCEEDED' then coalesce(spt.first_succeeded_at, p.updated_at) end as first_succeeded_at,
+    case when p.status = 'SUCCEEDED' then coalesce(spt.last_succeeded_at, p.updated_at) end as last_succeeded_at,
     coalesce(pff.first_failed_at, case when p.status = 'FAILED' then p.updated_at end) as first_failed_at,
+    etas.first_eta_at,
+    etas.last_eta_at,
     p.created_at,
     p.updated_at
 
@@ -112,7 +127,9 @@ from
     left join conversion as cs
         on p.created_at::date = cs.conversion_date
         and p.settlement_currency = cs.to_currency
-    left join payment_first_succeeds as pfs
-        on p.payment_id = pfs.payment_id
+    left join successfull_payment_timestamps as spt
+        on p.payment_id = spt.payment_id
     left join payment_first_failures as pff
         on p.payment_id = pff.payment_id
+    left join etas
+        on p.payment_id = etas.payment_id

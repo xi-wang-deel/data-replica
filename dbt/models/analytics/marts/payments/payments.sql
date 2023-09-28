@@ -53,7 +53,10 @@ select
 
     -- Timestamps
     first_succeeded_at,
+    last_succeeded_at,
     first_failed_at,
+    first_eta_at,
+    last_eta_at,
     created_at,
     updated_at
 

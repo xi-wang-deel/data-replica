@@ -118,7 +118,6 @@ select
     frt.first_response_time,
     fct.first_completion_time,
 
-
     -- Semi-structured data
     wn.data
 from
