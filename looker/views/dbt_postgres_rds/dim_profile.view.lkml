@@ -137,6 +137,20 @@ view: dim_profile {
     group_label: "Contractor dimensions"
   }
 
+  dimension: is_active_card {
+    type: yesno
+    sql: ${TABLE}."HAS_ACTIVE_DEEL_CARD" ;;
+    description: "Does the profile have a Deel card and have at least one active Deel card"
+    group_label: "Contractor dimensions"
+  }
+
+  dimension: is_active_card_user {
+    type: yesno
+    sql: ${TABLE}."IS_ACTIVE_DEEL_CARD_USER" ;;
+    description: "Does the profile have a Deel card, have at least one active Deel card, and at least one card transaction is approved"
+    group_label: "Contractor dimensions"
+  }
+
   dimension: is_employee {
     type: yesno
     sql: ${TABLE}."IS_EMPLOYEE" ;;
