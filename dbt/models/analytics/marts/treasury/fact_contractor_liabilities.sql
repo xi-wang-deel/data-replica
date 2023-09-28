@@ -13,7 +13,7 @@ with b as (
         array_agg(t.transaction_id) as transaction_id,
         max(t.created_at) as created_at
 from
-        {{ ref('stg_deel_treasury__transaction') }} as t
+        {{ ref('stg_deel_public__transactions') }} as t
         join {{ ref('stg_deel_public__profile') }} as p
             on p.profile_id = t.profile_id
             and p.profile_type = 'contractor'
