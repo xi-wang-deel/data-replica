@@ -24,8 +24,8 @@ organizations as ( -- get organization and salesforce data
         account_id as sf_account_id,
         owner_id as sf_owner_user_id,
         sf_main_poc_id
-    from
-        {{ ref('dim_organization') }}
+    from {{ ref('dim_organization') }}
+    where organization_id != 3536 -- filter out internal deel org
 ),
 
 -- ----------------------
@@ -228,15 +228,19 @@ final as (
         o.organization_name,
         a.signal_name,
         'Q' || quarter(current_timestamp()) || ' ' || year(current_timestamp()) as created_quarter,
-        left(coalesce(o.organization_name, ''), 30) || '... ' || left(a.signal_name, 30) || '... ' || created_quarter as referral_name,
+        left(coalesce(o.organization_name, ''), 30) || '... ' || left(a.signal_name, 30) || '... ' || created_quarter as referral_name, -- there is a character limit on this field of 80, so we limit it to 78
         a.unit_ct,
-        a.unit_details,
+        case -- there is a limit on this field of 10K, so we have a case statement to treat cases over 10K
+            when length(a.unit_details) > 10000 and a.signal_name = 'Org has expanded last 6 months' then a.unit_ct || ' Countries Impacted'
+            when length(a.unit_details) > 10000 then a.unit_ct || ' Contracts Impacted'
+            else a.unit_details
+        end as unit_details,
         'EOR; Shield' as recommended_product, -- WILL NEED UPDATE - for now only using these products for signals
         current_timestamp() as created_at,
         current_timestamp() as updated_at -- need this field for syncari incremental import
     from
         union_all_signal_results as a
-        left join organizations as o
+        inner join organizations as o
             on a.organization_id = o.organization_id
 )
 

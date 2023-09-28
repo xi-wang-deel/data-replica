@@ -9,6 +9,7 @@
 with signals as ( -- pull in all signals
     select *
     from {{ ref('sales_product_signals') }}
+    where created_at = '2023-07-25 14:53:23.781 +0000'
 ),
 
 max_signal_date as ( -- grab max date - representing the most recent creation of signals (only the latest ones will be needed for the final table)
