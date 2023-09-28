@@ -28,7 +28,8 @@ gp_employments as (
 gp_contracts as (
     select
         contract_oid,
-        organization_id
+        organization_id,
+        contractor_profile_id
     from {{ ref('fact_contracts') }}
     where contract_type = 'global_payroll'
 ),
