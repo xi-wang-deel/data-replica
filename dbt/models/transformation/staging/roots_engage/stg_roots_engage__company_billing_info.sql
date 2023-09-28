@@ -18,10 +18,10 @@ with final as (
 
         -- Strings
         case upper(status)
-          when 'nw' then 'New'
-          when 'tr' then 'Trial'
-          when 'fr' then 'Free'
-          when 'ac' then 'Active'
+          when 'NW' then 'New'
+          when 'TR' then 'Trial'
+          when 'FR' then 'Free'
+          when 'AC' then 'Active'
           else 'Inactive'
         end as status,
         override_status,
