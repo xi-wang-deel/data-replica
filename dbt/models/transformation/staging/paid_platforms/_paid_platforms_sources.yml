@@ -57,6 +57,7 @@ sources:
     tables:
       - name: user_location_campaign_view
       - name: geo_target
+      - name: ad_stats
       - name: campaign_history
       - name: campaign_stats
 
@@ -67,9 +68,12 @@ sources:
     database: RAW
     tables:
       - name: adset_insights
+      - name: ad_insights
       - name: ad_set_history
       - name: adset_insights_actions
+      - name: ad_country_insights_actions
       - name: adset_country_insights
+      - name: ad_country_insights
       - name: all_levels_insights
       - name: all_levels_insights_actions
 

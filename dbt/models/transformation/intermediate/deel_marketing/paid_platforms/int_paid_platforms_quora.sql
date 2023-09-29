@@ -14,6 +14,8 @@ final as (
     select
         traffic_date,
         null as iso_country_code_2,
+        ad_id,
+        ad_name,
         campaign_id,
         campaign_name,
         campaign_name as campaign_join_key,

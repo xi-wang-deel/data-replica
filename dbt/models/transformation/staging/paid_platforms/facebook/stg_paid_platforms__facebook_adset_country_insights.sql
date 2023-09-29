@@ -10,9 +10,11 @@
 with final as (
     select
         date as traffic_date,
-        country as iso_country_code_2,
+        null as ad_id,
+        null as ad_name,
         adset_id as campaign_id,
         adset_name as campaign_name,
+        country as iso_country_code_2,
         inline_link_clicks as num_clicks,
         impressions as num_impressions,
         spend as cost

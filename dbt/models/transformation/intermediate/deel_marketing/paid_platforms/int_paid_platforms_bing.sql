@@ -27,6 +27,8 @@ final as (
     select
         campaign_stats.traffic_date,
         null as iso_country_code_2,
+        null as ad_id,
+        null as ad_name,
         campaign_stats.campaign_id,
         current_names.campaign_name,
         campaign_stats.campaign_id::varchar as campaign_join_key,

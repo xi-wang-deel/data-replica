@@ -10,6 +10,8 @@
 with final as (
     select
         date as traffic_date,
+        creative_id__linkedin as ad_id,
+        creative_name__linkedin as ad_name,
         campaign_id__linkedin as campaign_id,
         campaign__linkedin as campaign_name,
         clicks as num_clicks,

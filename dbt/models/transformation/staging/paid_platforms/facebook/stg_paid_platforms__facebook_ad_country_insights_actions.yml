@@ -1,7 +1,7 @@
 version: 2
 
 models:
-    - name: stg_paid_platforms__facebook_adset_country_insights_actions
+    - name: stg_paid_platforms__facebook_ad_country_insights_actions
 
       description:  |
         Data Owner: Petter Premberg, Revenue & Growth
@@ -20,11 +20,11 @@ models:
             {{ doc("stg_paid_platforms__iso_country_code_2") }}
         - name: campaign_id
           description: |
-            {{ doc("stg_paid_platforms_facebook_adset_history__campaign_id") }}
+            {{ doc("stg_paid_platforms_facebook_ad_country_insights__campaign_id") }}
         - name: platform_action
           description: |
-            {{ doc("stg_paid_platforms_facebook_adset_country_insights_actions__platform_action") }}
+            {{ doc("stg_paid_platforms_facebook_ad_country_insights_actions__platform_action") }}
         - name: platform_action_value
           description: |
-            {{ doc("stg_paid_platforms_facebook_adset_country_insights_actions__platform_action_value") }}            
+            {{ doc("stg_paid_platforms_facebook_ad_country_insights_actions__platform_action_value") }}            
 

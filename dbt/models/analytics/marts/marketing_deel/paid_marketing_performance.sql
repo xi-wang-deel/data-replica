@@ -21,6 +21,7 @@ final as (
         coalesce(platform_stats.platform_medium, conversions.utm_medium) as utm_medium,
         coalesce(platform_stats.platform_source, conversions.utm_source) as utm_source,
         coalesce(platform_stats.campaign_join_key, conversions.utm_campaign) as utm_campaign,
+        coalesce(platform_stats.ad_name, conversions.utm_content) as utm_content,
         coalesce(platform_stats.iso_country_code_2, conversions.iso_country_code_2) as iso_country_code_2,
         platform_stats.num_clicks,
         platform_stats.num_impressions,

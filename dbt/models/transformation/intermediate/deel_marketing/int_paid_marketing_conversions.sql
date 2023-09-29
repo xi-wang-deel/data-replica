@@ -21,6 +21,10 @@ aggregated as (
         attribution.utm_source,
         lower(attribution.utm_campaign) as utm_campaign,
         case
+            when attribution.utm_source in ('facebook', 'linkedin', 'tiktok', 'quora')
+                then lower(attribution.utm_content)
+        end as utm_content,
+        case
             when attribution.utm_source in ('linkedin', 'quora', 'twitter', 'peoplemanagingpeople', 'bing', 'tiktok')
                 then null
             else dim_country.alpha_2
@@ -39,7 +43,7 @@ aggregated as (
         left join dim_country
             on attribution.prospect_country_name = dim_country.name
     where attribution.utm_medium in ('article', 'display', 'native-ads', 'paid-company-listing', 'paid-content-syndication', 'paid-listicle', 'paid-lead-buy', 'paid-search', 'paid-social', 'paid-video', 'podcast', 'sponsored-newsletter', 'sponsored-post')
-    {{ dbt_utils.group_by(n=5) }}
+    {{ dbt_utils.group_by(n=6) }}
 ),
 
 final as (
@@ -48,6 +52,7 @@ final as (
                                     'utm_source',
                                     'utm_medium',
                                     'utm_campaign',
+                                    'utm_content',
                                     'iso_country_code_2'
                                     ]
                                     ) }} as date_campaign_country_id,

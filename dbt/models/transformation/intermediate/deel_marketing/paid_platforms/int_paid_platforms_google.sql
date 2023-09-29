@@ -14,10 +14,24 @@ geo as (
     select * from {{ ref('stg_paid_platforms__google_geo_target') }}
 ),
 
-final as (
+current_names as (
+    select
+        campaign_id,
+        campaign_name
+    from campaign_stats
+    qualify row_number() over (partition by campaign_id order by traffic_date desc) = 1
+),
+
+video_views_raw as (
+    select * from {{ ref('stg_paid_platforms__google_ad_stats') }}
+),
+
+campaign_stats_formatted as (
     select
         campaign_stats.traffic_date,
         geo.iso_country_code_2,
+        null as ad_id,
+        null as ad_name,
         campaign_stats.campaign_id,
         campaign_stats.campaign_name,
         campaign_stats.campaign_id::varchar as campaign_join_key,
@@ -38,6 +52,36 @@ final as (
     from campaign_stats
     left join geo
         on campaign_stats.country_criterion_id = geo.country_criterion_id
+),
+
+video_views_formatted as (
+    select
+        video_views_raw.traffic_date,
+        null as iso_country_code_2,
+        null as ad_id,
+        null as ad_name,
+        video_views_raw.campaign_id,
+        current_names.campaign_name,
+        video_views_raw.campaign_id::varchar as campaign_join_key,
+        'youtube' as platform_source,
+        'paid-video' as platform_medium,
+        null as num_clicks,
+        null as num_impressions,
+        null as cost,
+        null as num_platform_engagements,
+        null as num_platform_form_submissions,
+        sum(video_views_raw.num_platform_video_views) as num_platform_video_views
+    from
+        video_views_raw
+        left join current_names
+            on video_views_raw.campaign_id = current_names.campaign_id
+    {{ dbt_utils.group_by(n=9) }}
+),
+
+final as (
+    select * from campaign_stats_formatted
+    union
+    select * from video_views_formatted
 )
 
 select * from final

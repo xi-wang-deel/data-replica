@@ -43,9 +43,25 @@ Identifier for a Google ad campaign
 The name of a Google ad campaign
 {% enddocs %}
 
+{% docs stg_paid_platforms_google_ad_stats__ad_id %}
+Identifier for an ad on Google
+{% enddocs %}
 
-{% docs stg_paid_platforms_facebook_adset_country_insights__campaign_name %}
+
+{% docs stg_paid_platforms_facebook_ad_country_insights__ad_name %}
+Name of a Facebook ad
+{% enddocs %}
+
+{% docs stg_paid_platforms_facebook_ad_country_insights__ad_id %}
+ID of a Facebook ad
+{% enddocs %}
+
+{% docs stg_paid_platforms_facebook_ad_country_insights__campaign_name %}
 Name of a Facebook ad set (in order to coordinate with other platforms we call adset "campaign")
+{% enddocs %}
+
+{% docs stg_paid_platforms_facebook_ad_country_insights__campaign_id %}
+ID of a Facebook ad set (in order to coordinate with other platforms we call adset "campaign")
 {% enddocs %}
 
 {% docs stg_paid_platforms_facebook_adset_history__campaign_id %}
@@ -56,11 +72,11 @@ Identifier for a Facebook ad set (in order to coordinate with other platforms we
 The last time a Facebook adset was updated
 {% enddocs %}
 
-{% docs stg_paid_platforms_facebook_adset_country_insights_actions__platform_action %}
+{% docs stg_paid_platforms_facebook_ad_country_insights_actions__platform_action %}
 An action a user took on Facebook's pages; 'post_engagement' or 'lead'
 {% enddocs %}
 
-{% docs stg_paid_platforms_facebook_adset_country_insights_actions__platform_action_value %}
+{% docs stg_paid_platforms_facebook_ad_country_insights_actions__platform_action_value %}
 The number of actions (leads/engagements) by users on Facebook's pages
 {% enddocs %}
 
@@ -78,6 +94,14 @@ Name of a Blind ad campaign, based on line_item
 Mapping from Category in Capterra to campaign name, as specified by the Marketing team
 {% enddocs %}
 
+
+{% docs stg_paid_platforms_funnel_data_linkedin__ad_id %}
+Identifier of an ad (creative) in LinkedIn
+{% enddocs %}
+
+{% docs stg_paid_platforms_funnel_data_linkedin__ad_name %}
+Name of an ad (creative) in LinkedIn
+{% enddocs %}
 
 {% docs stg_paid_platforms_funnel_data_linkedin__campaign_id %}
 Identifier of a campaign in LinkedIn
@@ -107,6 +131,14 @@ Mapping from "listicle_name" sent by the provider on email to a list of campaign
 {% enddocs %}
 
 
+{% docs stg_paid_platforms_quora__ad_id %}
+Identifier of an ad on Quora 
+{% enddocs %}
+
+{% docs stg_paid_platforms_quora__ad_name %}
+Name of an ad on Quora
+{% enddocs %}
+
 {% docs stg_paid_platforms_quora__campaign_id %}
 Identifier of an ad set on Quora 
 {% enddocs %}
@@ -115,6 +147,14 @@ Identifier of an ad set on Quora
 Name of an ad set on Quora
 {% enddocs %}
 
+
+{% docs stg_paid_platforms_tiktok__ad_id %}
+Identifier of an ad on TikTok 
+{% enddocs %}
+
+{% docs stg_paid_platforms_tiktok__ad_name %}
+Name of an ad on TikTok
+{% enddocs %}
 
 {% docs stg_paid_platforms_tiktok__campaign_id %}
 Identifier of an adgroup on TikTok 

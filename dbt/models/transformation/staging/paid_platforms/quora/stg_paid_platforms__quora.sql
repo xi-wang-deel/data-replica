@@ -10,8 +10,10 @@
 with final as (
     select
         date as traffic_date,
-        ad_set_name as campaign_name,
+        ad_id,
+        ad_name,
         ad_set_id as campaign_id,
+        ad_set_name as campaign_name,
         clicks as num_clicks,
         impressions as num_impressions,
         cost

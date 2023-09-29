@@ -14,6 +14,12 @@ models:
         - name: traffic_date
           description: |
             {{ doc("stg_paid_platforms__traffic_date") }}
+        - name: ad_id
+          description: |
+            {{ doc("stg_paid_platforms_funnel_data_linkedin__ad_id") }}
+        - name: ad_name
+          description: |
+            {{ doc("stg_paid_platforms_funnel_data_linkedin__ad_name") }}
         - name: campaign_id
           description: |
             {{ doc("stg_paid_platforms_funnel_data_linkedin__campaign_id") }}
