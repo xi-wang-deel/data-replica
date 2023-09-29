@@ -1596,11 +1596,18 @@ measure: count_cs_dev_tickets {
     drill_fields: [issue_detail*]
   }
 
+  measure: sum_successful_and_unsuccessful_gtm_releases{
+    type: number
+    label: "GTM Successful and Unsuccessful Releases"
+    sql: nullif(${count_gtm_successful_releases} + ${count_gtm_unsuccessful_releases},0);;
+    description: "The total successful and unsuccessful releases."
+  }
+
   measure: count_gtm_successful_releases_ratio{
     type: number
     value_format: "0.0%"
     label: "GTM Successful Releases - Ratio %"
-    sql: ${count_gtm_successful_releases} / ${count};;
+    sql: ${count_gtm_successful_releases} / ${sum_successful_and_unsuccessful_gtm_releases};;
     description: "Ratio between the successful and total GTM releases"
     drill_fields: [issue_detail*]
   }
