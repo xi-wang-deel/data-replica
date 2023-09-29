@@ -298,6 +298,25 @@ view: paid_marketing_performance {
     filters: [mtd_flag: "yes"]
   }
 
+  measure: num_demo_booked {
+    label: "# Demo Booked"
+    description: "Count of Demos Booked"
+    group_label: "Attribution Metrics"
+    type: sum
+    sql: ${TABLE}."NUM_DEMO_BOOKED" ;;
+    value_format_name: decimal_1
+  }
+
+  measure: num_demo_booked {
+    label: "# Demo Booked"
+    description: "Count of Demos Booked - Month to Date"
+    group_label: "Attribution Metrics"
+    type: sum
+    sql: ${TABLE}."NUM_DEMO_BOOKED" ;;
+    value_format_name: decimal_1
+    filters: [mtd_flag: "yes"]
+  }
+
   measure: num_sales_working {
     label: "# SWL"
     description: "Count of Sales Working Leads"
@@ -504,6 +523,21 @@ view: paid_marketing_performance {
     value_format_name: decimal_1
   }
 
+  measure: d_num_demo_booked {
+    label: "# D Demo Booked"
+    type: number
+    group_label: "Dynamic Measures"
+    description: "Dynamic count of demos booked. This measure is updated by Period Component parameter."
+    label_from_parameter: metric_aggregation_level
+    sql:
+      {% if metric_aggregation_level._parameter_value == 'MTD' %}
+        ${num_demo_booked_mtd}
+      {% else %}
+        ${num_demo_booked}
+      {% endif %};;
+    value_format_name: decimal_1
+  }
+
   measure: d_num_sales_working {
     label: "# D SWL"
     type: number
@@ -610,6 +644,14 @@ view: paid_marketing_performance {
     value_format: "$###,###.00"
   }
 
+  measure: cost_per_demo_booked {
+    label: "Cost per Demo Booked"
+    type:  number
+    group_label: "Cost per Metric"
+    sql: ${d_amount_spend_usd}/NULLIF(${d_num_demo_booked},0) ;;
+    value_format: "$###,###.00"
+  }
+
   measure: cost_per_swl {
     label: "Cost per SWL"
     type:  number
@@ -674,6 +716,14 @@ view: paid_marketing_performance {
     value_format_name: percent_2
   }
 
+  measure: click_to_demo_booked {
+    label: "% Click to Demo Booked"
+    group_label: "Ratios"
+    type: number
+    sql: 1.0 * ${d_num_demo_booked} / nullif(${d_clicks}, 0) ;;
+    value_format_name: percent_2
+  }
+
   measure: click_to_swl {
     label: "% Click to SWL"
     group_label: "Ratios"
@@ -727,6 +777,14 @@ view: paid_marketing_performance {
     group_label: "Ratios"
     type: number
     sql: 1.0 * ${d_num_sales_qualified} / nullif(${d_num_marketing_qualified}, 0) ;;
+    value_format_name: percent_2
+  }
+
+  measure: demo_booked_to_sqo {
+    label: "% Demo Booked to SQO"
+    group_label: "Ratios"
+    type: number
+    sql: 1.0 * ${d_num_sales_qualified} / nullif(${d_num_demo_booked}, 0) ;;
     value_format_name: percent_2
   }
 

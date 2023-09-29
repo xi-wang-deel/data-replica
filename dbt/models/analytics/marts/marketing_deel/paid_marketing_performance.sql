@@ -30,6 +30,7 @@ final as (
         platform_stats.num_platform_video_views,
         conversions.num_prospects,
         conversions.num_marketing_qualified,
+        conversions.num_demo_booked,
         conversions.num_sales_working,
         conversions.num_downloads,
         conversions.num_opportinities,

@@ -27,6 +27,7 @@ aggregated as (
         end as iso_country_code_2,
         sum(attribution.prospect_multiplier) as num_prospects,
         sum(attribution.prospect_multiplier * attribution.marketing_qualified) as num_marketing_qualified,
+        sum(attribution.prospect_multiplier * attribution.demo_booked) as num_demo_booked,
         sum(attribution.prospect_multiplier * attribution.sales_working) as num_sales_working,
         sum(attribution.downloads) as num_downloads,
 
@@ -37,7 +38,7 @@ aggregated as (
         attribution
         left join dim_country
             on attribution.prospect_country_name = dim_country.name
-    where attribution.utm_medium in ('article', 'display', 'native-ads', 'paid-company-listing', 'paid-content-syndication', 'paid-listicle', 'paid-lead-buy', 'paid-search', 'paid-social', 'paid-video', 'podcast', 'sponsored-newsletter')
+    where attribution.utm_medium in ('article', 'display', 'native-ads', 'paid-company-listing', 'paid-content-syndication', 'paid-listicle', 'paid-lead-buy', 'paid-search', 'paid-social', 'paid-video', 'podcast', 'sponsored-newsletter', 'sponsored-post')
     {{ dbt_utils.group_by(n=5) }}
 ),
 
