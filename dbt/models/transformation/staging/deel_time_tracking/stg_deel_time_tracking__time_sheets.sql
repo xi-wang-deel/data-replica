@@ -1,15 +1,13 @@
 -- stg_deel_time_tracking__time_sheets.sql
 
-{{
-  config(
+{{ config(
     materialized = 'view',
     schema = 'deel_time_tracking',
     tags = ['hourly']
-  )
-}}
+  ) }}
 
 with final as (
-	select
+    select
 	    -- IDs
         id as time_sheet_internal_id,
         public_id as time_sheet_external_id,
@@ -34,5 +32,3 @@ with final as (
 
 select *
 from final
-
-

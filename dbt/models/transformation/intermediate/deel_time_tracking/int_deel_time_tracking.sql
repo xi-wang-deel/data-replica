@@ -1,12 +1,10 @@
 -- int_deel_time_tracking.sql
 
-{{
-  config(
+{{ config(
     materialized = 'table',
     schema = 'deel_time_tracking',
     tags = ['hourly']
-  )
-}}
+) }}
 
 with time_tracking_contracts as (
     select
@@ -123,5 +121,3 @@ final as (
 
 select *
 from final
-
-

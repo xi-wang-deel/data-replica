@@ -1,12 +1,10 @@
 -- stg_deel_time_tracking__contracts.sql
 
-{{
-  config(
+{{ config(
     materialized = 'view',
     schema = 'deel_time_tracking',
     tags = ['hourly']
-  )
-}}
+) }}
 
 with final as (
 	select
@@ -32,5 +30,3 @@ with final as (
 
 select *
 from final
-
-

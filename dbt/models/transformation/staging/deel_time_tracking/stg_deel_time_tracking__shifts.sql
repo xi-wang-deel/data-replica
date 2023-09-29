@@ -1,15 +1,13 @@
 -- stg_deel_time_tracking__shifts.sql
 
-{{
-  config(
+{{ config(
     materialized = 'view',
     schema = 'deel_time_tracking',
     tags = ['hourly']
-  )
-}}
+) }}
 
 with final as (
-	select
+    select
 	    -- IDs
         id as shift_id,
         public_id,
@@ -38,5 +36,3 @@ with final as (
 
 select *
 from final
-
-
