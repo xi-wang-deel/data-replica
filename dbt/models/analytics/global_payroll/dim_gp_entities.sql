@@ -47,6 +47,8 @@ final as (
 
         -- Booleans
         gp_entity_settings.is_payroll_entity_setting_active,
+        gp_entity_settings.has_embedded_payroll_enabled,
+        gp_entity_settings.is_soft_gp_enabled,
         active_entities.payroll_legal_entity_id is not null as is_payroll_entity_active,
 
         -- Dates
