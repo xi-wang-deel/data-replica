@@ -37,7 +37,7 @@ view: slack_deel__onboarding_fast_lane_requests {
     label: "Message Link"
     type: string
     sql: ${TABLE}.channel_message_id ;;
-    html: <a href="https://letsdeel.slack.com/archives/C03EHCA0GM6/p{{ value }}" target="_blank"><img src="http://www.google.com/s2/favicons?domain=www.slack.com" height=16 width=16> {{ value }}</a> ;;
+    html: <a href="https://letsdeel.slack.com/archives/C03EHCA0GM6/p{{ value }}" target="_blank"><img src="https://upload.wikimedia.org/wikipedia/commons/d/d5/Slack_icon_2019.svg" height=16 width=16> {{ value }}</a> ;;
     description: "Primary Key - hyperlink to slack message"
   }
 
