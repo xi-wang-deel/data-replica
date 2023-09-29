@@ -18,6 +18,7 @@ with eor_terminations as (
         fc.contract_oid,
         ft.status,
         ft.type,
+        ft.hrx_actionable_step,
         fec.employment_country,
         fec.employee_legal_name,
         fec.employee_email,
@@ -155,6 +156,26 @@ final as (
             'Contract OID', et.contract_oid
             ) as meta_data
     from eor_terminations as et
+
+    union all
+
+    select
+        'EOR Termination Awaiting EX Actions' as event,
+        et.updated_at::timestamp_tz as timestamp,
+        et.organization_id,
+        et.profile_id,
+        et.tech_id,
+        'https://admin.deel.network/eor/termination_v3/' || et.tech_id || '/requested' as admin_link,
+        object_construct(
+            'Date Requested', et.created_at::date,
+            'Desired End Date', et.desired_end_date::date,
+            'Ending Type', et.type,
+            'Country', et.employment_country,
+            'Employee Profile ID', et.employee_profile_id,
+            'Contract OID', et.contract_oid
+            ) as meta_data
+    from eor_terminations as et
+    where et.hrx_actionable_step = 'AWAITING_EX_REVIEW'
 
     union all
 
