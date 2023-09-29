@@ -4,7 +4,7 @@
     materialized = 'view',
     schema = 'deel_time_tracking',
     tags = ['hourly']
-  ) }}
+) }}
 
 with final as (
     select
