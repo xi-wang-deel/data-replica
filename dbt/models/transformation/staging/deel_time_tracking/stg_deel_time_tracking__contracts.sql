@@ -7,8 +7,8 @@
 ) }}
 
 with final as (
-	select
-	    -- IDs
+    select
+        -- IDs
         id as internal_contract_id,
         contract_id as contract_oid,
         employee_contract_id,
@@ -16,15 +16,14 @@ with final as (
         icp_id,
         schedule_id,
         rate_policy_id,
-	    -- Strings
+        -- Strings
         contract_type,
         country as contract_country,
-	    -- Numerics
+        -- Numerics
         hourly_rate as contract_hourly_rate,
-	    -- Booleans
+        -- Booleans
         is_hourly
-	from
-	    {{ source('deel_time_tracking', 'contracts') }}
+    from {{ source('deel_time_tracking', 'contracts') }}
     where _fivetran_deleted = false
 )
 
