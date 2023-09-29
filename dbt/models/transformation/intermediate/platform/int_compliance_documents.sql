@@ -1,0 +1,178 @@
+-- int_compliance_documents.sql
+
+{{
+  config(
+    materialized = 'table',
+    schema = 'platform',
+    tags = ['hourly']
+  )
+}}
+
+with contract_files as (
+    select
+        cf.contract_file_id as file_id,
+        cf.contract_id,
+        null as owner_profile_id,
+        cr.contract_requirement_id as requirement_id,
+        cr.deel_fillable_template_id,
+        null as contractor_profile_id,
+
+        --  booleans
+        'contract' as file_type,
+
+        -- file info fields
+        cf.file_name,
+        null as file_names,
+        null as document_type,
+        null as rejection_reason,
+        null as status,
+        null as update_notes,
+
+        -- requirement fields
+        cr.title,
+        cr.country,
+        cr.legal_status,
+        cr.description,
+        cr.type,
+        cr.is_optional,
+        cr.deel_fillable,
+        cr.template,
+        cr.state,
+        cr.is_required_for_payroll,
+        cr.is_required_in_30_days,
+        cr.is_obsolete,
+        cr.exclude_for_global_payroll,
+        cr.pages,
+
+        -- date fields
+        cf.created_at,
+        cf.updated_at,
+        null as approved_at
+    from {{ ref('stg_deel_public__contract_requirements') }} as cr
+        left join {{ ref('stg_deel_public__contract_files') }} as cf
+            on cf.contract_requirement_id = cr.contract_requirement_id
+),
+
+contractor_files as (
+    select
+        ctf.file_id::string as file_id,
+        null as contract_id,
+        null as owner_profile_id,
+        ctf.requirement_id,
+        cr.deel_fillable_template_id,
+        ctf.profile_id as contractor_profile_id,
+
+        --  booleans
+        'contractor' as file_type,
+
+        -- file info fields
+        ctf.file_name,
+        ctf.file_names,
+        ctf.document_type,
+        ctf.rejection_reason,
+        ctf.status,
+        ctf.update_notes,
+
+        -- requirement fields
+        cr.title,
+        cr.country,
+        cr.legal_status,
+        cr.description,
+        cr.type,
+        cr.is_optional,
+        cr.deel_fillable,
+        cr.template,
+        cr.state,
+        cr.is_required_for_payroll,
+        cr.is_required_in_30_days,
+        cr.is_obsolete,
+        cr.exclude_for_global_payroll,
+        cr.pages,
+
+        -- date fields
+        ctf.created_at,
+        ctf.last_updated_at as updated_at,
+        ctf.approved_at
+    from {{ ref('stg_deel_public__contract_requirements') }} as cr
+        left join {{ ref('stg_deel_public__contractor_files') }} as ctf
+            on ctf.requirement_id = cr.contract_requirement_id
+),
+
+union_data as (
+
+    select *
+    from contract_files
+    where file_id is not null
+
+    union all
+
+    select *
+    from contractor_files
+    where file_id is not null
+),
+
+final as (
+    select
+        u.file_id,
+        u.contract_id,
+        u.owner_profile_id,
+        u.requirement_id,
+        u.deel_fillable_template_id,
+        u.contractor_profile_id,
+
+        --  booleans
+
+        -- fillable data
+
+        ft.filename as fillable_template_name,
+        fd.is_submitted as is_fillable_document_submitted,
+
+
+        -- file info fields
+        u.file_name,
+        u.file_names,
+        u.file_type,
+        u.document_type as file_document_type,
+        u.rejection_reason as file_rejection_reason,
+        u.status as file_status,
+        u.update_notes as file_update_notes,
+
+        -- requirement fields
+        u.title,
+        u.country,
+        u.legal_status,
+        u.description,
+        u.type,
+        u.is_optional,
+        u.deel_fillable,
+        u.template,
+        u.state,
+        u.is_required_for_payroll,
+        u.is_required_in_30_days,
+        u.is_obsolete,
+        u.exclude_for_global_payroll,
+        u.pages,
+
+        -- date fields
+        u.created_at as file_created_at,
+        u.updated_at as file_updated_at,
+        u.approved_at as file_approved_at,
+
+        iff(file_created_at is null, false, true) as is_delivered,
+        iff(edd.contract_requirement_id is null, false, true) as is_submitted_on_platform,
+        coalesce(fd.custom_fillable_document_id is not null, false) as is_custom_fillable_document,
+        coalesce(u.deel_fillable_template_id is not null, false) as has_custom_fillable_template
+
+    from union_data as u
+        left join {{ ref('stg_deel_public__employee_document_data') }} as edd
+            on edd.contract_requirement_id = u.requirement_id
+            and edd.profile_id = u.contractor_profile_id
+        left join {{ ref('stg_deel_public__custom_fillable_documents') }} as fd
+            on u.requirement_id = fd.requirement_id
+            and u.contractor_profile_id = fd.profile_id
+        left join {{ ref('stg_deel_public__custom_fillable_templates') }} as ft
+            on ft.custom_fillable_template_id = u.deel_fillable_template_id
+)
+
+select *
+from final

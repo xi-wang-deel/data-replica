@@ -12,6 +12,7 @@ with final as (
     select
         -- IDs
         id as contract_requirement_id,
+        deel_fillable_template_id,
 
         -- Strings
         title,

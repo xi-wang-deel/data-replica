@@ -1,0 +1,20 @@
+version: 2
+
+models:
+
+  - name: stg_deel_public__compliance_documents_rejection_logs
+    description: |
+      Data Owner: Elijah Evans, Analytics Engineering
+      
+      Slack Channel ID: C0514AZSN9Z
+
+      DEV Owner: EOR
+
+      Stg file for compliance_documents_rejection_logs source in Postgres
+
+    columns:
+      - name: compliance_document_rejection_id
+        description: "Unique key"
+        tests:
+          - unique
+          - not_null

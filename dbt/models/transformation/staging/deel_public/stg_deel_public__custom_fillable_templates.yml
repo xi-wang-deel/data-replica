@@ -1,0 +1,20 @@
+version: 2
+
+models:
+
+  - name: stg_deel_public__custom_fillable_templates
+    description: |
+      Data Owner: Elijah Evans, Analytics Engineering
+      
+      Slack Channel ID: C0514AZSN9Z
+
+      DEV Owner: EOR
+
+      Stg file for custom_fillable_templates source in Postgres
+
+    columns:
+      - name: custom_fillable_template_id
+        description: "Unique key"
+        tests:
+          - unique
+          - not_null

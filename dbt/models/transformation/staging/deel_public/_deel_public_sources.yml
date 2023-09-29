@@ -21,6 +21,9 @@ sources:
       - name: customdatareports
       - name: customfields
       - name: custom_fields_countries
+      - name: compliance_deel_fillable_documents
+      - name: compliance_deel_fillable_templates
+      - name: compliance_documents_rejection_logs
       - name: deposits
       - name: depositaccruals
       - name: draft_contracts
