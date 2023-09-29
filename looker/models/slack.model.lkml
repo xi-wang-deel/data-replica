@@ -1,0 +1,22 @@
+connection: "snowflake_analytics"
+
+# Standard includes
+
+include: "../views/dbt_slack/base/slack_deel__gtm_fast_lane_requests.view.lkml"
+include: "../views/dbt_slack/base/slack_deel__onboarding_fast_lane_requests.view.lkml"
+
+
+################
+#---EXPLORES---#
+################
+explore: slack_deel__gtm_fast_lane_requests {
+  label: "GTM Fast Lane Requests"
+  view_label: "» GMT Fast Lane Requests"
+  description: "https://deel.cloud.looker.com/projects/deel/documents/looker/views/dbt_slack/explore_gtm_fast_lane_requests.md"
+  }
+
+explore: slack_deel__onboarding_fast_lane_requests {
+  label: "Onboarding Fast Lane Requests"
+  view_label: "» Onboarding Fast Lane Requests"
+  description: "https://deel.cloud.looker.com/projects/deel/documents/looker/views/dbt_slack/explore_onboarding_fast_lane_requests.md"
+}
