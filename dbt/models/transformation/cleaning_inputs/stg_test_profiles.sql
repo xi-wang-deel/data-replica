@@ -12,6 +12,8 @@ with cte_profile as (
     from {{ source('deel_public', 'profile') }}
     where
         email ilike '%deel.wtf%'
+        -- Exclude Paygroup emails following the pattern "paygroup+<something>@deel.wtf"
+        and email not ilike 'paygroup+%@deel.wtf'
 )
 
 select distinct
