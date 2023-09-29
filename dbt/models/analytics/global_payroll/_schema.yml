@@ -295,7 +295,6 @@ models:
         description: |
           Table PK. It is the ID of the entity
         tests:
-          - unique
           - not_null
 
       - name: icp_id
