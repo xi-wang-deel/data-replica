@@ -85,7 +85,8 @@ current_workers as (
         organization_id,
         active_count as current_active_workers
     from {{ ref('deel_hr_usage') }}
-    where snapshot_date = current_date 
+    where snapshot_date = current_date
+    qualify row_number() over (partition by organization_id order by snapshot_date desc) = 1
 ),
 
 org_chart_transform as (
