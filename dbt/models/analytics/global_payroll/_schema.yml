@@ -250,3 +250,71 @@ models:
         tests:
           - unique
           - not_null
+
+  - name: dim_gp_entities
+    description: |
+      Data Owner: Joao Ducatti, Payroll Analytics
+
+      Slack Channel ID: C05BGTUMZ9Q
+
+      Dim model for GP entities
+
+    columns:
+      - name: payroll_legal_entity_id
+        description: |
+          Table PK. It is the ID of the entity
+        tests:
+          - not_null
+
+      - name: icp_id
+        description: |
+            FK for ICP models
+
+      - name: organization_id
+        description: |
+          FK for dim organization models. It is the organization ID which could contains multiples entities ID
+
+      - name: cycle_type
+        description: |
+          It is the payroll cycle configured for the entity. It can be MONTHLY, BIMONTHLY and BIWEEKLY 
+
+      - name: legal_entity_name
+        description: |
+          The name of entity
+
+      - name: country_code
+        description: |
+          Country code for where entity is based
+
+      - name: payment_method
+        description: |
+          Defines whether payroll is paid through Deel or not
+
+      - name: is_payroll_entity_setting_active
+        description: |
+          Boolean flag from payroll settings to identify if payroll entity is active
+
+      - name: has_embedded_payroll_enabled
+        description: |
+          Boolean flag to identify if the embedded payroll is enabled. 
+          Embedded payroll replaces manual operations processes in GP product with self-service and automated payroll products
+
+      - name: is_soft_gp_enabled
+        description: |
+          Boolean flag to identify if the entity enabled Deel Payroll Connect that allows to use of an external payroll provider to manage payroll
+
+      - name: is_payroll_entity_active
+        description: |
+          Boolean flag from employment table to identify if entity is active
+
+      - name: switched_to_deel_payment_at
+        description: |
+          Date field to identify when the entity switched their payroll to Deel
+
+      - name: created_at
+        description: |
+          Creation date of the entity
+
+      - name: updated_at
+        description: |
+          Date when the entity information was last updated
