@@ -160,5 +160,10 @@ explore: fact_gp_payroll_cycles {
     sql_on: ${fact_gp_payroll_cycles.payroll_event_id} = ${payroll_packages.payroll_event_external_id} ;;
   }
 
+  join: dim_gp_entities {
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_gp_payroll_cycles.payroll_legal_entity_id} = ${dim_gp_entities.payroll_legal_entity_id} ;;
+  }
 
 }

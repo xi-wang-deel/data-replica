@@ -9,6 +9,7 @@ include: "../views/dbt_eor/*.view.lkml"
 include: "../views/dbt_product/core_payroll/*/*.view.lkml"
 include: "../views/dbt_postgres_rds/dim_team.view.lkml"
 include: "../views/dbt_deel_employment/*.view.lkml"
+include: "../views/dbt_product/global_payroll/base/*.view.lkml"
 
 ################
 #---EXPLORES---#
@@ -129,6 +130,19 @@ explore: payroll_packages {
       entity.is_deel_shield,
       entity.is_gp_expenses_enabled,
       entity.is_gp_plugin_enabled]
+  }
+
+  join: gp_entity {
+    from: dim_gp_entities
+    view_label: "GP Entity"
+    type: left_outer
+    relationship: many_to_one
+    sql_on:${payroll_packages.legal_entity_id} = ${gp_entity.payroll_legal_entity_id} ;;
+    fields: [
+      gp_entity.payroll_legal_entity_id,
+      gp_entity.has_embedded_payroll_enabled,
+      gp_entity.count
+      ]
   }
 
 }
