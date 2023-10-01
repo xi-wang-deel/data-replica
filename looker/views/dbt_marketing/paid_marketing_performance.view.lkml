@@ -40,6 +40,12 @@ view: paid_marketing_performance {
     sql: ${TABLE}."UTM_CAMPAIGN" ;;
   }
 
+  dimension: utm_content {
+    group_label: "UTM Parameters"
+    type: string
+    sql: ${TABLE}."UTM_CONTENT" ;;
+  }
+
   dimension: iso_country_code_2 {
     type: string
     sql: ${TABLE}."ISO_COUNTRY_CODE_2" ;;
