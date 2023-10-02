@@ -124,7 +124,9 @@ final as (
         iff(a.currency_code = i.payment_currency, true, false) as is_currency_consistent,
         -- Timestamps
         i.issued_at,
-        i.paid_at
+        i.paid_at,
+        i.money_received_at
+
     from fact_invoices as i
         left join aggregated_payin_revenue as r
             on i.invoice_id = r.parent_invoice_id
