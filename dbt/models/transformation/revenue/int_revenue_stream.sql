@@ -916,7 +916,7 @@ with base_stream_union as (
 
     select
         67 as revenue_stream_id,
-        'TravelInsuranceFee' as revenue_stream,
+        'TravelInsuranceMonthlyFee' as revenue_stream,
         'TravelInsurance' as revenue_category,
         'TravelInsurance' as bod_revenue_category,
         'Company' as revenue_type,
@@ -966,6 +966,20 @@ with base_stream_union as (
         true as is_mrr,
         true as is_arr,
         '2023-01-01' as valid_from,
+        '2999-12-31' as valid_to
+
+    union all
+
+    select
+        71 as revenue_stream_id,
+        'TravelInsuranceAnnualMonthlyFee' as revenue_stream,
+        'TravelInsurance' as revenue_category,
+        'TravelInsurance' as bod_revenue_category,
+        'Company' as revenue_type,
+        1 as active,
+        true as is_mrr,
+        true as is_arr,
+        '2023-06-01' as valid_from,
         '2999-12-31' as valid_to
 )
 

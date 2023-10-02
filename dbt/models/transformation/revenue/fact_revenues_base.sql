@@ -1648,15 +1648,15 @@ with revenue_union as (
         issued_at::date as revenue_date,
         paid_at::date as sales_revenue_date,
         'TravelInsurance' as type,
-        contract_currency,
-        travel_insurance_fee_usd,
-        travel_insurance_fee as amount_in_local_currency,
-        c_fx_rate as fx_rate,
+        currency as contract_currency,
+        travel_insurance_monthly_fee_usd,
+        travel_insurance_monthly_fee as amount_in_local_currency,
+        _fx_rate as fx_rate,
         status,
         'Regular revenue' as modification_category
-    from {{ ref('rev_travel_insurance') }}
+    from {{ ref('rev_travel_insurance_hourly_report') }}
     where
-        travel_insurance_fee_usd > 0
+        travel_insurance_monthly_fee_usd > 0
         and revenue_date <= '{{ max_date }}'
     {% if is_incremental() %}
         and revenue_date >= '{{ processing_date }}'
@@ -1680,14 +1680,76 @@ with revenue_union as (
         paid_at::date as sales_revenue_date,
         'TravelInsurance' as type,
         currency as contract_currency,
-        travel_insurance_fee_usd,
-        travel_insurance_fee as amount_in_local_currency,
+        travel_insurance_monthly_fee_usd,
+        travel_insurance_monthly_fee as amount_in_local_currency,
         fx_rate,
         status,
         'Regular revenue' as modification_category
-    from {{ ref('rev_travel_insurance_non_eor') }}
+    from {{ ref('rev_travel_insurance_service_report') }}
     where
-        travel_insurance_fee_usd > 0
+        travel_insurance_monthly_fee > 0
+        and revenue_date <= '{{ max_date }}'
+    {% if is_incremental() %}
+        and revenue_date >= '{{ processing_date }}'
+    {% endif %}
+
+ union all
+
+    select
+        report_id,
+        transaction_id,
+        invoice_id,
+        invoice_oid,
+        contract_id,
+        71 as revenue_stream_id,
+        null as payment_method,
+        profile_id,
+        team_id,
+        organization_id,
+        false as is_card_transaction,
+        issued_at::date as revenue_date,
+        paid_at::date as sales_revenue_date,
+        'TravelInsurance' as type,
+        currency as contract_currency,
+        travel_insurance_upfront_monthly_fee_usd,
+        travel_insurance_upfront_monthly_fee as amount_in_local_currency,
+        _fx_rate as fx_rate,
+        status,
+        'Regular revenue' as modification_category
+    from {{ ref('rev_travel_insurance_upfront_subs_hourly_report') }}
+    where
+        travel_insurance_upfront_monthly_fee_usd > 0
+        and revenue_date <= '{{ max_date }}'
+    {% if is_incremental() %}
+        and revenue_date >= '{{ processing_date }}'
+    {% endif %}
+
+    union all
+
+    select
+        report_id,
+        transaction_id,
+        invoice_id,
+        invoice_oid,
+        contract_id,
+        71 as revenue_stream_id,
+        null as payment_method,
+        profile_id,
+        team_id,
+        organization_id,
+        false as is_card_transaction,
+        issued_at::date as revenue_date,
+        paid_at::date as sales_revenue_date,
+        'TravelInsurance' as type,
+        currency as contract_currency,
+        travel_insurance_upfront_monthly_fee_usd,
+        travel_insurance_upfront_monthly_fee as amount_in_local_currency,
+        fx_rate,
+        status,
+        'Regular revenue' as modification_category
+    from {{ ref('rev_travel_insurance_upfront_subs_service_report') }}
+    where
+        travel_insurance_upfront_monthly_fee_usd > 0
         and revenue_date <= '{{ max_date }}'
     {% if is_incremental() %}
         and revenue_date >= '{{ processing_date }}'

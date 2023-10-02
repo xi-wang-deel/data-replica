@@ -35,7 +35,7 @@ wework_fees_non_eor as (
         tr.currency,
 
         -- should we take the amount from transactions or somewhere else?
-        abs(coalesce(tr.amount, sr.amount)) as rev_amount,
+        abs(coalesce(sr.amount, tr.amount)) as rev_amount,
         coalesce(inv.currency_rates['rates'][tr.currency],1)::numeric(38,8) as rate,
         inv.currency_rates['risks'][tr.currency]::numeric(38,8) as fx_risks,
         inv.currency_rates['risk']::numeric(38,8) as fx_risk,
@@ -57,7 +57,7 @@ wework_fees_non_eor as (
                 -- the (inv.processed_at is not null) has been commented out as it would include refunds
                 --or (inv.processed_at is not null))
             -- filtering for wework contract_ids (should be redundant given filter above but keeping to be sure)
-            and inv.contract_id in (-225, -228)
+            and inv.contract_id in (-225, -228, -234, -235)
         left join {{ date_snapshot('transactions_snapshot', 'transaction_id') }} tr
             on tr.invoice_id = inv.invoice_id
             and (tr.transaction_type = 'pay_out'
