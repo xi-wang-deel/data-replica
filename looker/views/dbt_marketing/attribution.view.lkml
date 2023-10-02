@@ -92,7 +92,7 @@ view: attribution {
         when ${TABLE}."UTM_MEDIUM" in ('article','display','native-ads','paid-lead-buy','paid-video','podcast') then 'other_paid'
         --old utm sources. They will be supported until 1st of August.
         when ${TABLE}."UTM_MEDIUM" = 'cpc' and ${TABLE}."UTM_SOURCE" = 'google' then 'paid-search / google'
-        when ${TABLE}."UTM_MEDIUM" in ('cpc', 'cpm', 'paid') and ${TABLE}."UTM_SOURCE" = 'facebook' then 'paid-social / facebook'
+        when ${TABLE}."UTM_MEDIUM" in ('cpc', 'cpm', 'paid', 'paidsocial') and ${TABLE}."UTM_SOURCE" in ('facebook', 'Facebook') then 'paid-social / facebook'
         when ${TABLE}."UTM_MEDIUM" = 'facebook' and ${TABLE}."UTM_SOURCE" = 'paid-social' then 'paid-social / facebook'
         when ${TABLE}."UTM_MEDIUM" = 'cpc' and ${TABLE}."UTM_SOURCE" = 'bing' then 'paid-search / bing'
         when ${TABLE}."UTM_MEDIUM" in ('cpc', 'cpm', 'paid') and ${TABLE}."UTM_SOURCE" = 'linkedin' then 'paid-social / linkedin'
@@ -100,7 +100,8 @@ view: attribution {
         when ${TABLE}."UTM_MEDIUM" = 'cpc' and ${TABLE}."UTM_SOURCE" = 'capterra' then 'paid-company-listing'
         when ${TABLE}."UTM_MEDIUM" = 'email-newsletter' or ${TABLE}."UTM_SOURCE" = 'hrgrapevine' then 'sponsored-newsletter'
         when ${TABLE}."UTM_MEDIUM" = 'company_profile' then 'paid-company-listing'
-        when ${TABLE}."UTM_MEDIUM" = 'other_paid' then 'other_paid'
+        when ${TABLE}."UTM_MEDIUM" in ('cpc', 'cpm', 'paid-search', 'other_paid') or ${TABLE}."UTM_SOURCE" in ('BuiltToSellNews') then 'other_paid'
+        when regexp_like(${TABLE}."UTM_MEDIUM", '^[0-9]{11}$') and ${TABLE}."UTM_SOURCE" = 'google' then 'other_paid'
         else 'other' end;;
   }
 
