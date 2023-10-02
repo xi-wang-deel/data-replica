@@ -65,7 +65,9 @@ final as (
         c.is_shielded,
         c.is_internal,
         c.contract_type_main,
-        c.contract_type_group
+        c.contract_type_group,
+        c.activated_at,
+        c.deactivated_at
     from date_base as d
         left join contract_activation_details as c
             on d.date between date(c.activated_at) and coalesce(date(c.deactivated_at), current_date())
