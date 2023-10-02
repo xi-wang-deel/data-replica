@@ -23,6 +23,8 @@ active_contractor_contracts as (
         contractor_profile_id as profile_id,
         count(distinct contract_id) as num_active_contractor_contracts
     from contracts
+    where contract_type in ('ongoing_time_based', 'payg_milestones', 'payg_tasks',
+        'pay_as_you_go_time_based')
     group by 1
 ),
 
@@ -31,6 +33,8 @@ active_client_contracts as (
         client_profile_id as profile_id,
         count(distinct contract_id) as num_active_client_contracts
     from contracts
+    where contract_type in ('ongoing_time_based', 'payg_milestones', 'payg_tasks',
+        'pay_as_you_go_time_based', 'eor', 'hris_direct_employer', 'global_payroll')
     group by 1
 ),
 
