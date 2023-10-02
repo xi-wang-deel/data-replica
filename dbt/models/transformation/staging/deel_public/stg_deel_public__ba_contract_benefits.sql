@@ -15,6 +15,8 @@ with final as (
     selected_benefit_provider_id,
     selected_benefit_provider_plan_id,
     contract_id,
+    offered_through_qle_id,
+    offered_through_oe_id,
     -- Strings
     contract_type,
     rejection_reason,

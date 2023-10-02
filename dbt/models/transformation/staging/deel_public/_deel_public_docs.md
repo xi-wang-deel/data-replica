@@ -2775,6 +2775,14 @@ The benefit provider selected by the client.
 The BenefitProviderPlan selected by the Employee.
 {% enddocs %}
 
+{% docs  stg_deel_public__ba_contract_benefits__offered_through_qle_id %}
+The qualifying life event through which the benefit was offered.
+{% enddocs %}
+
+{% docs  stg_deel_public__ba_contract_benefits__offered_through_oe_id %}
+The open enrollment through which the benefit was offered.
+{% enddocs %}
+
 {% docs  stg_deel_public__ba_contract_benefits__rejection_reason %}
 The reason why the benefit was rejected.
 {% enddocs %}

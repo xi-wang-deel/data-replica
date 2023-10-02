@@ -28,6 +28,14 @@ models:
         description: |
           {{ doc("stg_deel_public__ba_contract_benefits__selected_benefit_provider_plan_id") }}
 
+      - name: offered_through_qle_id
+        description: |
+          {{ doc("stg_deel_public__ba_contract_benefits__offered_through_qle_id") }}
+
+      - name: offered_through_oe_id
+        description: |
+          {{ doc("stg_deel_public__ba_contract_benefits__offered_through_oe_id") }}
+
       - name: rejection_reason
         description: |
           {{ doc("stg_deel_public__ba_contract_benefits__rejection_reason") }}

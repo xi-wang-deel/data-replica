@@ -16,6 +16,8 @@ with ba_contract_benefits as (
         ba_contract_benefit.selected_benefit_provider_id as employee_selected_provider_id,
         ba_contract_benefit.selected_benefit_provider_plan_id as employee_selected_plan_id,
         ba_contract_benefit.contract_id,
+        ba_contract_benefit.offered_through_qle_id,
+        ba_contract_benefit.offered_through_oe_id,
         -- Strings
         ba_contract_benefit.contract_type,
         ba_contract_benefit.rejection_reason,
@@ -190,7 +192,9 @@ final as (
         b.benefit_enrollment_window_ends_at,
         b.first_billing_at,
         iff(max(b.deleted_at) over (partition by b.contract_id, csp.benefit_type order by b.created_at asc) is not null, true, false) as has_admin_benefit_change,
-        iff(b.deleted_at < to_timestamp_ntz(csed.actual_start_date), true, false) as is_admin_benefit_change_pre_contract_start_date
+        iff(b.deleted_at < to_timestamp_ntz(csed.actual_start_date), true, false) as is_admin_benefit_change_pre_contract_start_date,
+        b.offered_through_qle_id,
+        b.offered_through_oe_id
 
     from ba_contract_benefits as b
     left join ba_benefit_providers as csp 

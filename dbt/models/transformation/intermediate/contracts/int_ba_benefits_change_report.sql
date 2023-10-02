@@ -28,7 +28,9 @@ with benefit_base as (
         employee_contribution_value,
         employee_contribution_type,
         first_billing_at,
-        ended_at
+        ended_at,
+        offered_through_qle_id,
+        offered_through_oe_id
 
     from {{ ref('int_ba_benefits') }}
 ),
@@ -119,6 +121,8 @@ ba_contract_benefit_base as (
 
         'CONTRACT_BENEFIT' as union_table, --for debugging data
         bb.ba_contract_benefit_id,
+        bb.offered_through_qle_id,
+        bb.offered_through_oe_id,
         bb.contract_id,
         bb.contract_type,
         bb.created_at,
@@ -176,6 +180,8 @@ ba_benefit_dependent_base as (
 
         'DEPENDENT' as union_table, --for debugging data
         cbd.ba_contract_benefit_id,
+        bb.offered_through_qle_id,
+        bb.offered_through_oe_id,
         bb.contract_id,
         bb.contract_type,
         cbd.created_at,
@@ -230,6 +236,119 @@ ba_benefit_dependent_base as (
 
 ),
 
+ba_qualifying_life_event_base as (
+
+    select
+
+        'QLE' as union_table, --for debugging data
+        bb.ba_contract_benefit_id,
+        bb.offered_through_qle_id,
+        bb.offered_through_oe_id,
+        bb.contract_id,
+        bb.contract_type,
+        qle.created_at,
+        'QLE' as change_type,
+        bb.employee_id,
+        bb.contract_oid,
+        'EMPLOYEE' as relation_type,
+        bb.first_name,
+        bb.last_name,
+        bb.gender,
+        bb.birth_date,
+        bb.social_security_number,
+        bb.email,
+        bb.address_line_1,
+        bb.address_line_2,
+        bb.city,
+        bb.state,
+        bb.zip,
+        bb.home_phone,
+        bb.work_phone,
+        bb.is_full_time_student,
+        bb.is_tobacco_user,
+        bb.has_disability,
+        bb.start_at,
+        bb.end_at,
+        bb.job_title,
+        bb.salary,
+        bb.salary_currency,
+        bb.enrollment_status,
+        bb.benefit_effective_date,
+        bb.benefit_end_date,
+        bb.benefit_type,
+        bb.employee_selected_provider_name,
+        bb.employee_selected_plan_name,
+        bb.employee_period_contribution,
+        bb.employee_total_contribution,
+        bb.employee_contribution_value,
+        bb.employee_contribution_type,
+        null as beneficiary_type,
+        null as beneficiary_amount,
+        qle.event_type as qle_event,
+        qle.event_date as qle_date, 
+        qle.status as qle_status
+
+    from {{ ref('stg_deel_public__ba_qualifying_life_events') }} as qle
+    left join ba_contract_benefit_base as bb on bb.offered_through_qle_id = qle.ba_qualifying_life_event_id
+),
+
+ba_open_enrollment_base as (
+
+    select
+
+        'OPEN_ENROLLMENT' as union_table,
+        bb.ba_contract_benefit_id,
+        bb.offered_through_qle_id,
+        bb.offered_through_oe_id,
+        bb.contract_id,
+        bb.contract_type,
+        oe.created_at,
+        'OPEN_ENROLLMENT' as change_type,
+        bb.employee_id,
+        bb.contract_oid,
+        'EMPLOYEE' as relation_type,
+        bb.first_name,
+        bb.last_name,
+        bb.gender,
+        bb.birth_date,
+        bb.social_security_number,
+        bb.email,
+        bb.address_line_1,
+        bb.address_line_2,
+        bb.city,
+        bb.state,
+        bb.zip,
+        bb.home_phone,
+        bb.work_phone,
+        bb.is_full_time_student,
+        bb.is_tobacco_user,
+        bb.has_disability,
+        bb.start_at,
+        bb.end_at,
+        bb.job_title,
+        bb.salary,
+        bb.salary_currency,
+        bb.enrollment_status,
+        bb.benefit_effective_date,
+        bb.benefit_end_date,
+        bb.benefit_type,
+        bb.employee_selected_provider_name,
+        bb.employee_selected_plan_name,
+        bb.employee_period_contribution,
+        bb.employee_total_contribution,
+        bb.employee_contribution_value,
+        bb.employee_contribution_type,
+        null as beneficiary_type,
+        null as beneficiary_amount,
+        null as qle_event,
+        null as qle_date, 
+        null as qle_status
+
+    from {{ ref('stg_deel_public__ba_open_enrollments') }} as oe
+    left join ba_contract_benefit_base as bb on bb.offered_through_oe_id = oe.open_enrollment_id
+
+),
+
 final as (
 
     select *
@@ -239,6 +358,16 @@ final as (
 
     select *
     from ba_benefit_dependent_base
+
+    union all 
+
+    select * 
+    from ba_qualifying_life_event_base
+
+    union all 
+
+    select * 
+    from ba_open_enrollment_base
 
 )
 
