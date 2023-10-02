@@ -13,6 +13,11 @@ with gp_entity_settings as (
     where experience_type = 'GP'
 ),
 
+count_entities as (
+    select count(distinct payroll_legal_entity_id) as total_entities
+    from gp_entity_settings
+),
+
 entities as (
     select *
     from {{ ref('dim_legal_entity') }}
@@ -22,6 +27,14 @@ active_entities as (
     select distinct payroll_legal_entity_id
     from {{ ref('dim_gp_employments') }}
     where actual_contract_status = 'in_progress'
+),
+
+first_payroll_cycle_by_entity as (
+    select
+        payroll_legal_entity_id,
+        min(first_cycle_generated_start_date) as first_payroll_cycle_generated_at
+    from {{ ref('dim_gp_employments') }}
+    group by 1
 ),
 
 payment_method_update as (
@@ -51,10 +64,28 @@ final as (
         gp_entity_settings.is_soft_gp_enabled,
         active_entities.payroll_legal_entity_id is not null as is_payroll_entity_active,
 
+
         -- Dates
         payment_method_update.switched_to_deel_payment_at,
+        gp_entity_settings.created_at as gp_enabled_at,
+        first_cycle.first_payroll_cycle_generated_at,
+        case
+            when first_cycle.first_payroll_cycle_generated_at is not null
+                then {{ datediff_hours_excluding_weekends('gp_enabled_at', 'first_cycle.first_payroll_cycle_generated_at') }}
+            when first_cycle.first_payroll_cycle_generated_at is null
+                then {{ datediff_hours_excluding_weekends('gp_enabled_at', 'current_date') }}
+        end as time_to_onboard_entity_business_hours_raw,
+        round(case
+            when time_to_onboard_entity_business_hours_raw >= 0
+                then time_to_onboard_entity_business_hours_raw / 24
+            else 0
+        end, 2) as time_to_onboard_entity_business_days,
         entities.created_at,
-        entities.updated_at
+        entities.updated_at,
+
+        -- p90 calculation
+        row_number() over (order by time_to_onboard_entity_business_days) as row_num,
+        coalesce(row_num >= round(0.9 * ce.total_entities, 0), false) as is_p90
 
     from gp_entity_settings
         left join entities
@@ -63,7 +94,10 @@ final as (
             on gp_entity_settings.payroll_legal_entity_id = active_entities.payroll_legal_entity_id
         left join payment_method_update
             on gp_entity_settings.payroll_legal_entity_id = payment_method_update.legal_entity_id
+        left join first_payroll_cycle_by_entity as first_cycle
+            on first_cycle.payroll_legal_entity_id = gp_entity_settings.payroll_legal_entity_id
+        left join count_entities as ce
 )
 
-select *
+select * --exclude row_num
 from final
