@@ -1,0 +1,48 @@
+version: 2
+
+models:
+
+  - name: stg_machine_learning_deel__client_scoring_predictions
+    description: |
+      Owner: Katarzyna Dyl
+
+      This model is storing predictions of client scoring ML model designed by AI/ML team.
+
+    columns:
+
+      - name: id
+        description: |
+          {{ doc("machine_learning_deel__client_scoring_predictions_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("machine_learning_deel__client_scoring_predictions_organization_id") }}
+        tests:
+          - not_null
+
+      - name: month
+        description: |
+          {{ doc("machine_learning_deel__client_scoring_predictions_month") }}
+        tests:
+          - not_null
+
+      - name: prediction
+        description: |
+          {{ doc("machine_learning_deel__client_scoring_predictions_prediction") }}
+        tests:
+          - not_null
+
+      - name: probability
+        description: |
+          {{ doc("machine_learning_deel__client_scoring_predictions_probability") }}
+        tests:
+          - not_null
+
+      - name: saved_at
+        description: |
+          {{ doc("machine_learning_deel__client_scoring_predictions_saved_at") }}
+        tests:
+          - not_null

@@ -5,3 +5,4 @@ sources:
     database: transformation
     tables:
       - name: org_churn_prediction
+      - name: client_scoring_predictions
