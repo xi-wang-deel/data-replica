@@ -127,6 +127,27 @@ view: fact_treasury_transactions {
     sql: ${TABLE}."IS_LAST_TRANSACTION_PER_FINANCIAL_ACCOUNT" ;;
   }
 
+  dimension: is_reconciled_within_window {
+    type: yesno
+    description: "The is_reconciled status 7 days after the reconciliation_created_at"
+    sql: ${TABLE}.is_reconciled_within_window ;;
+  }
+
+  dimension_group: reconciliation_created_at {
+    type: time
+    description: "Reconciliation created_at date from 'deel_treasury.reconciliations'"
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}.reconciliation_created_at AS TIMESTAMP_NTZ) ;;
+  }
+
   dimension_group: uploaded_at {
     type: time
     timeframes: [
