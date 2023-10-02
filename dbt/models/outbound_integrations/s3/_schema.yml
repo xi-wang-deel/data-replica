@@ -21,3 +21,14 @@ models:
       This model holds the delta extraction (yesterday's data) of the table ANALYTICS.DBT_MACHINE_LEARNING.FINCRIME_DUPLICATE_PROFILES. 
       
       The data is then unloaded into s3://looker_exports/fincrime/fincrime_duplicate_profiles into a CSV file.
+
+  - name: fincrime_monitoring_risk_scoring_signals_full
+    description: |
+      Data Owner: Leonardo Henriques, Data Engineering
+      
+      Slack Channel ID: C05B2CB4THD
+      
+      This model holds data all data from fincrime_monitoring_risk_scoring_signals. 
+      
+      The data is then unloaded into s3://deel-data/looker_exports/external_data/fincrime/fincrime_risk_scores/ into a CSV file.
+      

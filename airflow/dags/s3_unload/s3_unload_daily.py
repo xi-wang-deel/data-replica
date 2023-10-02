@@ -1,4 +1,3 @@
-
 from datetime import datetime, timedelta
 from airflow import DAG
 from airflow.operators.python import PythonOperator
@@ -16,24 +15,30 @@ TABLES_TO_EXPORT = {
         "is_delta": True,
     },
     "fincrime_risk_scoring_client_full": {
-        "s3_path": "external_data/fincrime/fincrime_risk_scores",
+        "s3_path": "external_data/fincrime/fincrime_risk_scores/profiles",
         "is_delta": False,
     },
     "fincrime_risk_scoring_contractor_full": {
-        "s3_path": "external_data/fincrime/fincrime_risk_scores",
+        "s3_path": "external_data/fincrime/fincrime_risk_scores/profiles",
         "is_delta": False,
     },
     "fincrime_risk_scoring_eor_full": {
-        "s3_path": "external_data/fincrime/fincrime_risk_scores",
+        "s3_path": "external_data/fincrime/fincrime_risk_scores/profiles",
         "is_delta": False,
     },
     "fincrime_monitoring_risk_scoring_signals_full": {
-        "s3_path": "external_data/fincrime/fincrime_risk_scores",
+        "s3_path": "external_data/fincrime/fincrime_risk_scores/profiles",
+        "is_delta": False,
+    },
+    "fincrime_risk_scoring_organization_full": {
+        "s3_path": "external_data/fincrime/fincrime_risk_scores/organizations",
         "is_delta": False,
     },
 }
 
 # TODO: Check possibility of sending file compressed. if so, create a new SF Stage.
+# TODO: Group Delta models and non-delta models into 2 different tasks rather than executing on dbt run for each model.
+#       or separate into different dags??
 
 
 def extract_delta(start_date, end_date, table_name, s3_path, is_delta):
@@ -45,8 +50,6 @@ def extract_delta(start_date, end_date, table_name, s3_path, is_delta):
     logging.info(f"Extracting: {table_name}")
     logging.info(f"S3 PATH: {s3_path}")
     outbound_integrations_db = os.getenv("SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB")
-    # if Variable.get("is_prod") == "false":
-    #     outbound_integrations_db = "dev_outbound_integrations"
     if is_delta:
         dbt_vars = (
             '{{ "start_date": "{start_date}", "end_date": "{end_date}" }}'.format(
@@ -57,7 +60,7 @@ def extract_delta(start_date, end_date, table_name, s3_path, is_delta):
         csv_file_name = f"{table_name}_{start_date.replace('-','')}.csv"
     else:
         dbt_cmd = f"dbt run -s {table_name} {DBT_CONFIG}"
-        csv_file_name = f"{table_name}.csv"
+        csv_file_name = f"{table_name}"
 
     # max file size = 100 MB
     unload_sql = f"""
