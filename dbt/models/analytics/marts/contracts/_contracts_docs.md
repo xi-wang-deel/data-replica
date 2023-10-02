@@ -20,6 +20,10 @@ ID of the contract
 Client profile ID
 {% enddocs %}
 
+{% docs all_contracts_activity__contractor_profile_id %}
+Link to the contractor profile ID
+{% enddocs %}
+
 {% docs all_contracts_activity__client_legal_entity_id %}
 Client legal entity ID
 {% enddocs %}
