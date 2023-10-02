@@ -54,17 +54,21 @@ final as (
         -- Numerics
         tis.time_in_escalated_minutes,
         tis.time_on_hold_minutes,
+        owt.sla_time_seconds,
 
-        -- Booleans
         -- Dates
 
         -- Timestamps
         owt.created_at,
+        owt.due_at,
         max(iff(owtl.log_type = 'STATUS_CHANGED' and owtl.current_value = 'COMPLETED', owtl.created_at, null)) as completed_at,
         min(iff(owtl.log_type = 'STATUS_CHANGED' and owtl.current_value = 'IN_PROGRESS', owtl.created_at, null)) as moved_in_progress_at,
         min(iff(owtl.log_type = 'STATUS_CHANGED' and owtl.current_value = 'TO_DO', owtl.created_at, null)) as moved_to_do_at,
         min(iff(owtl.log_type = 'ASSIGNEE_CHANGED', owtl.created_at, null)) as assigned_at,
-        min(iff(owtl.log_type = 'STATUS_CHANGED' and owtl.current_value = 'ESCALATED', owtl.created_at, null)) as escalated_at
+        min(iff(owtl.log_type = 'STATUS_CHANGED' and owtl.current_value = 'ESCALATED', owtl.created_at, null)) as escalated_at,
+
+        -- Booleans
+        coalesce(completed_at, current_timestamp) > owt.due_at as is_breached_sla
 
         -- Semi-structured data
 
@@ -77,7 +81,7 @@ final as (
         on owt.assignee_id = du.user_id
     where
         owt.created_at > '2023-09-05 12:30' --select tasks that were created after the introduction of ops_workbench_task_logs table
-    {{ dbt_utils.group_by(n=12) }}
+    {{ dbt_utils.group_by(n=14) }}
 )
 
 select *

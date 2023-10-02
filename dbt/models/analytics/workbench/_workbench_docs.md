@@ -35,3 +35,7 @@ Time task was in "ON_HOLD" status in minutes
 {% docs fact_ops_workbench_tasks__assignee_email %}
 Assignee email from dim_user table
 {% enddocs %}
+
+{% docs fact_ops_workbench_tasks__is_breached_sla %}
+True if completed or current time higher than due_at time
+{% enddocs %}

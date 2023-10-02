@@ -23,11 +23,13 @@ with final as (
         source_type,
 
         -- Numerics
+        sla_time as sla_time_seconds,
         -- Booleans
         -- Dates
 
         -- Timestamps
         created_at,
+        due_at,
         updated_at,
         _fivetran_synced
 

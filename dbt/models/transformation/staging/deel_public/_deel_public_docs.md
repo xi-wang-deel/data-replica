@@ -3374,6 +3374,15 @@ Task description, kind of the same as Jira ticket description
 {% docs deel_public__ops_workbench_tasks__name %}
 Task name
 {% enddocs %}
+
+{% docs deel_public__ops_workbench_tasks__sla_time_seconds %}
+SLA time in seconds
+{% enddocs %}
+
+{% docs deel_public__ops_workbench_tasks__due_at %}
+Task deadline
+{% enddocs %}
+
 # stg_deel_public__contract_addresses
 
 {% docs stg_deel_public__contract_addresses__contract_address_id %}

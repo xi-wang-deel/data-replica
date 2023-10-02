@@ -54,3 +54,11 @@ models:
       - name: name
         description: |
           {{ doc("deel_public__ops_workbench_tasks__name") }}
+
+      - name: sla_time_seconds
+        description: |
+          {{ doc("deel_public__ops_workbench_tasks__sla_time_seconds") }}
+
+      - name: due_at
+        description: |
+          {{ doc("deel_public__ops_workbench_tasks__due_at") }}
