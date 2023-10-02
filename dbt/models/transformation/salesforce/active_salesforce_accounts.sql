@@ -31,6 +31,8 @@ select
     a.partner_lead_source_c as partner_ref_code,
     a.partner_channel_c_c as partner_channel,
     a.partner_type_c_c as partner_type,
+    a.partner_sub_channel_c as partner_subchannel,
+    a.strategic_partner_c as strategic_partner,
     a.is_reseller_c as is_reseller,
     a.record_type_id as record_type_id,
     rt.name as account_record_type,

@@ -200,6 +200,8 @@ select distinct
     a.cs_customer_tier,
     a.experience_owner,
     a.account_type,
+    a.partner_subchannel,
+    a.strategic_partner,
     a.is_reseller,
     a.partner_type,
     a.partner_channel,
