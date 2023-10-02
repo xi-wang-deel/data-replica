@@ -227,29 +227,32 @@ sales_crediting_window_input as ( -- DTSD-282
 
 active_contract_stats as (
     select
-        ca.organization_id,
-        sum(ca.count_total_contracts_active) as count_total_contracts_active,
-        sum(ca.count_eor_contracts_active) as count_eor_contracts_active,
-        sum(ca.count_milestone_contracts_active) as count_milestone_contracts_active,
-        sum(ca.count_fixed_contracts_active) as count_fixed_contracts_active,
-        sum(ca.count_payg_contracts_active) as count_payg_contracts_active,
-        sum(ca.count_active_shielded_contracts) as count_shielded_contracts_active,
-        sum(ca.count_total_contracts_active_w_work_visa) as count_total_contracts_active_w_work_visa
-    from {{ ref('fact_client_activity') }} ca
+        aca.organization_id,
+        count(distinct aca.contract_id) as count_total_contracts_active,
+        count(distinct case when aca.contract_type_main = 'eor' then aca.contract_oid end) as count_eor_contracts_active,
+        count(distinct case when aca.contract_type_group = 'milestone' then aca.contract_oid end) as count_milestone_contracts_active,
+        count(distinct case when aca.contract_type_group = 'fixed' then aca.contract_oid end) as count_fixed_contracts_active,
+        count(distinct case when aca.contract_type_group = 'payg' then aca.contract_oid end) as count_payg_contracts_active,
+        count(distinct case when aca.contract_type_main = 'ic' and aca.is_shielded then aca.contract_oid end) as count_shielded_contracts_active,
+        count(distinct case when fc.has_work_visa = true then aca.contract_oid end) as count_total_contracts_active_w_work_visa
+    from {{ ref('all_contracts_activity') }} aca
+        inner join {{ ref('fact_contracts') }} fc
+            on aca.contract_oid = fc.contract_oid
     where
-        to_char(ca.day, 'YYYY-MM') = to_char(current_timestamp(), 'YYYY-MM')
-        and ca.is_month_last_day_or_now = 1
+        to_char(aca.date, 'YYYY-MM') = to_char(current_timestamp(), 'YYYY-MM')
+        and aca.is_month_last_day_or_now = 1
     group by 1
 ),
 
 active_gp_contract_stats as (
     select
-        gp.organization_id,
-        count(distinct gp.contract_oid) as count_gp_contracts_active
-    from {{ ref('all_contracts_activity') }} gp
+        organization_id,
+        count(distinct contract_id) as count_gp_contracts_active
+    from {{ ref('all_contracts_activity') }}
     where
-        date(gp.date) = date(current_timestamp())
-        and gp.contract_type_main = 'gp'
+        to_char(date, 'YYYY-MM') = to_char(current_timestamp(), 'YYYY-MM')
+        and is_month_last_day_or_now = 1
+        and contract_type_main = 'gp'
     group by 1
 ),
 
