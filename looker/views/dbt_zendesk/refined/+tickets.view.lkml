@@ -4026,6 +4026,85 @@ view: +tickets {
     description: "Total Hygiene Incidents Reviewed by Manager (checkbox in ticket is blank)"
   }
 
+  ###################AUTOCLOSED DIMENSIONS/MEASURES   ###################
+
+  dimension: is_ticket_created_after_previous_autoclosed{
+    group_label: "Autoclosed"
+    label: "Is Ticket Created after previous ticket autoclosed?"
+    type: yesno
+    sql: ${has_autoclosed_tag} = false and ${requester_previous_ticket_has_autoclosed_tag} = true;;
+    description: "True if ticket was created after requesters' previous ticket was autoclosed."
+  }
+
+  dimension: are_hours_between_ticket_created_and_previous_autoclosed_less_48 {
+    group_label: "Autoclosed"
+    label: "Total Hs between Ticket Created after previous ticket autoclosed are less than 48hs?"
+    type: yesno
+    sql: (${is_ticket_created_after_previous_autoclosed} = 'Yes' and (datediff(hours, ${requester_previous_ticket_created_at_time}, ${created_time})< 48)) ;;
+    description: "True if less than 48hs between new ticket created after requesters' previous ticket was autoclosed."
+  }
+
+  dimension: are_hours_between_ticket_created_and_previous_autoclosed_less_72 {
+    group_label: "Autoclosed"
+    label: "Total Hs between Ticket Created after previous ticket autoclosed are less than 72hs?"
+    type: yesno
+    sql: (${is_ticket_created_after_previous_autoclosed} = 'Yes' and (datediff(hours, ${requester_previous_ticket_created_at_time}, ${created_time})< 72)) ;;
+    description: "True if less than 72hs between new ticket created after requesters' previous ticket was autoclosed."
+  }
+
+  dimension: are_hours_between_ticket_created_and_previous_autoclosed_less_96 {
+    group_label: "Autoclosed"
+    label: "Total Hs between Ticket Created after previous ticket autoclosed are less than 96hs?"
+    type: yesno
+    sql: (${is_ticket_created_after_previous_autoclosed} = 'Yes' and (datediff(hours, ${requester_previous_ticket_created_at_time}, ${created_time})< 96)) ;;
+    description: "True if less than 96hs between new ticket created after requesters' previous ticket was autoclosed."
+  }
+
+  dimension: hours_between_ticket_created_and_previous_autoclosed {
+    group_label: "Autoclosed"
+    label: "Hs between Ticket Created after previous ticket autoclosed"
+    type: number
+    sql:  datediff(hours, ${requester_previous_ticket_created_at_time}, ${created_time})  ;;
+    value_format_name: duration_hours
+    drill_fields: [autoclosed_detail*]
+    description: "Total hs between new ticket created after requesters' previous ticket was autoclosed."
+  }
+
+  dimension: minutes_between_ticket_created_and_previous_autoclosed {
+    group_label: "Autoclosed"
+    label: "Minutes between Ticket Created after previous ticket autoclosed"
+    type: number
+    sql:  datediff(minutes, ${requester_previous_ticket_created_at_time},  ${created_time})  ;;
+    value_format_name: duration_minutes
+    drill_fields: [autoclosed_detail*]
+    description: "Total minutes between new ticket created after requesters' previous ticket was autoclosed."
+  }
+
+  measure: average_hours_between_ticket_created_and_previous_autoclosed {
+    group_label: "Autoclosed"
+    label: "Average Hs between Ticket Created after previous ticket autoclosed"
+    type: average
+    sql: ${hours_between_ticket_created_and_previous_autoclosed} ;;
+    value_format_name: duration_hours
+    drill_fields: [autoclosed_detail*]
+    description: "Total hs between new ticket created after requesters' previous ticket was autoclosed."
+    }
+
+  measure: average_minutes_between_ticket_created_and_previous_autoclosed {
+    group_label: "Autoclosed"
+    label: "Average Minutes between Ticket Created after previous ticket autoclosed"
+    type: average
+    sql: ${minutes_between_ticket_created_and_previous_autoclosed} ;;
+    value_format_name: duration_minutes
+    drill_fields: [autoclosed_detail*]
+    description: "Total minutes between new ticket created after requesters' previous ticket was autoclosed."
+  }
+
+
+  ###################  PARAMETERS###################  ###################  ###################  ###################
+
+
+
   dimension: hrx_daily_tasks_is_high_time {
     type: yesno
     sql: case
@@ -4529,6 +4608,10 @@ view: +tickets {
 
   set: sla_next_reply_detail {
     fields: [ticket_link , created_date, status, via_channel, requester.name, count_responses_next_reply_sla, count_responses_next_reply_sla_breached, pct_next_reply_sla_responses_breached ]
+  }
+
+  set: autoclosed_detail {
+    fields: [ticket_link , requester.email, recipient, created_time, has_autoclosed_tag, requester_previous_ticket_id, requester_previous_ticket_created_at_time, requester_previous_ticket_has_autoclosed_tag, requester_previous_ticket_recipient, hours_between_ticket_created_and_previous_autoclosed]
   }
 
 
