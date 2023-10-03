@@ -3,6 +3,18 @@ view: fact_treasury_transactions {
   sql_table_name: "DBT_TREASURY"."FACT_TREASURY_TRANSACTIONS"
     ;;
 
+  ################
+  #---  SETS  ---#
+  ################
+
+  set: detail {
+    fields: [creator_type, provider, creator_type, creator_email,reconciliation_id, is_reconciled_within_window]
+  }
+
+  ######################
+  #---  dimensions  ---#
+  ######################
+
   dimension: financial_transaction_id {
     type: number
     sql: ${TABLE}."FINANCIAL_TRANSACTION_ID" ;;
@@ -169,12 +181,32 @@ view: fact_treasury_transactions {
     drill_fields: [detail*]
   }
 
-  set: detail {
-    fields: [creator_type, provider, creator_type, creator_email]
+  measure: count_reconciled_transactions {
+    type: sum
+    description: "Count of reconciled transactions (is_reconciled_within_window = true)"
+    sql: iff(${is_reconciled_within_window} = 'Yes',1,0) ;;
+    drill_fields: [detail*]
   }
 
+  measure: percentage_reconciled_transactions {
+    type: number
+    value_format_name: percent_1
+    description: "Percentage of reconciled transactions (count_reconciled_transactions / Total)"
+    sql: ${count_reconciled_transactions}/${count} ;;
+    drill_fields: [detail*]
+  }
 
+  measure: count_unreconciled_transactions {
+    type: sum
+    description: "Count of unreconciled transactions (is_reconciled_within_window = false)"
+    sql: iff(${is_reconciled_within_window} = 'No',1,0) ;;
+    drill_fields: [detail*]
+  }
 
-
-
-}
+  measure: percentage_unreconciled_transactions {
+    type: number
+    value_format_name: percent_1
+    description: "Percentage of unreconciled transactions (count_unreconciled_transactions / Total)"
+    sql: ${count_unreconciled_transactions}/${count} ;;
+    drill_fields: [detail*]
+}}
