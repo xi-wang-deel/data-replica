@@ -203,7 +203,8 @@ requester_previous_ticket as (
         t.has_autoclosed_tag,
         lag(t.ticket_id) over (partition by t.requester_id order by t.created_at asc) as requester_previous_ticket_id,
         lag(t.created_at) over (partition by t.requester_id order by t.created_at asc) as requester_previous_ticket_created_at,
-        lag(t.has_autoclosed_tag) over (partition by t.requester_id order by t.created_at asc) as requester_previous_ticket_has_autoclosed_tag
+        lag(t.has_autoclosed_tag) over (partition by t.requester_id order by t.created_at asc) as requester_previous_ticket_has_autoclosed_tag,
+        lag(t.recipient) over (partition by t.requester_id order by t.created_at asc) as requester_previous_ticket_recipient
     from
         zd_tickets as t
 )
@@ -343,6 +344,7 @@ select
     ame.avg_min_next_reply_time,
     ti3.handoff_destination as escalated_ticket_handoffed_to,
     ti3.priority as ticket_escalated_from_priority,
+    rpt.requester_previous_ticket_recipient,
 
     -- Numerics
     t.advance_amount,
