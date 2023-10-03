@@ -1,10 +1,12 @@
 import os
+import json
 import looker_sdk
 import logging
 from datetime import datetime
 from concurrent.futures import ThreadPoolExecutor
 from deel_custom_packages.utils.aws_utils import aws_secret
 from deel_custom_packages.utils.snowflake_utils import snowflake_connection
+from looker_sdk.sdk.api40.models import WriteUserAttributeWithValue
 
 # TODO: Refactor to segregate the different steps into tasks  read_API - Process - Store_in_DB
 # TODO: Translate the Role and group Ids into their names (transformation step)
@@ -188,6 +190,53 @@ def execute_all_users_pipeline(db="DEV_RAW"):
     data = process_users(all_users, user_attr_dict)
     insert_into_db(data, db)
     logging.info("Pipeline execution Completed...")
+
+
+def get_users():
+    with snowflake_connection() as conn:
+        cursor = conn.cursor()
+        cursor.execute(
+            "select * from raw.data_observability.vw_looker_user_attributes_to_update;"
+        )
+        while True:
+            rows = cursor.fetchmany(10)
+            if not rows:
+                break
+            yield from rows
+
+
+def get_attribute_ids():
+    sdk = initialize_looker_sdk()
+    res = sdk.all_user_attributes()
+    attribute_ids_dict = {
+        att.name: att.id
+        for att in res
+        if att.name in ["job_title", "is_mgmt", "department", "team", "subteam"]
+    }
+    return attribute_ids_dict
+
+
+def update_user_attributes(users, attribute_ids):
+    sdk = initialize_looker_sdk()
+
+    def _update_attributes(user):
+        looker_id = user[0]
+        attributes = json.loads(user[1])
+        for key, val in attributes.items():
+            sdk.set_user_attribute_user_value(
+                user_id=looker_id,
+                user_attribute_id=attribute_ids[key],
+                body=WriteUserAttributeWithValue(value=str(val)),
+            )
+
+    with ThreadPoolExecutor(max_workers=10) as executor:
+        executor.map(_update_attributes, users)
+
+
+def run_user_attributes_update():
+    users = get_users()
+    attribute_ids = get_attribute_ids()
+    update_user_attributes(users, attribute_ids)
 
 
 if __name__ == "__main__":

@@ -3,7 +3,10 @@ from airflow import DAG
 from airflow.models import Variable
 from airflow.operators.python import PythonOperator
 from deel_custom_packages.utils.slack_utils import slack_alert
-from looker_api.looker_users.looker_api_users_utils import execute_all_users_pipeline
+from looker_api.looker_users.looker_api_users_utils import (
+    execute_all_users_pipeline,
+    run_user_attributes_update,
+)
 
 
 default_args = {
@@ -30,7 +33,15 @@ looker_users_etl = PythonOperator(
     dag=dag,
     task_id="get_all_looker_users",
     python_callable=execute_all_users_pipeline,
-    op_kwargs={"db": "DEV_RAW" if Variable.get("is_prod", "false") == "false" else "RAW"},
+    op_kwargs={
+        "db": "DEV_RAW" if Variable.get("is_prod", "false") == "false" else "RAW"
+    },
 )
 
-looker_users_etl
+update_user_attributes = PythonOperator(
+    dag=dag,
+    task_id="update_user_attributes",
+    python_callable=run_user_attributes_update,
+)
+
+looker_users_etl >> update_user_attributes
