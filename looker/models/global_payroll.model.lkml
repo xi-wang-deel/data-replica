@@ -12,7 +12,7 @@ include: "../views/dbt_product/global_payroll/refined/*.view.lkml"
 include: "../views/dbt_product/*.view.lkml"
 include: "../views/dbt_sales/*.view.lkml"
 include: "../views/dbt_eor/*.view.lkml"
-include: "../views/dbt_product/core_payroll/base/*.view.lkml"
+include: "../views/dbt_product/core_payroll/*/*.view.lkml"
 include: "../views/dbt_deel_employment/*.view.lkml"
 
 ################
@@ -151,7 +151,7 @@ explore: dim_gp_expenses {
 }
 
 explore: fact_gp_payroll_cycles {
-  label: "Payroll Efficiency"
+  label: "GP Payroll Cycle"
 
   join: payroll_packages {
     view_label: "Payroll Packages"
