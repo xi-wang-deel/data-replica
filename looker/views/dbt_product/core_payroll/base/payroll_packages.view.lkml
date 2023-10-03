@@ -64,12 +64,27 @@ view: payroll_packages {
     sql: ${TABLE}."ICP_ID" ;;
   }
 
+  dimension: uploader_id {
+    label: "Package Uploader ID"
+    group_label: "IDs"
+    type: string
+    sql: ${TABLE}."UPLOADER_ID" ;;
+  }
+
   dimension_group: created {
     group_label: "Date Fields"
     type: time
     timeframes: [raw,date,week,month,quarter,year]
     description: "The creation date of the the payroll package"
     sql: ${TABLE}."CREATED_AT" ;;
+  }
+
+  dimension_group: uploaded {
+    group_label: "Date Fields"
+    type: time
+    timeframes: [raw,date,week,month,quarter,year]
+    description: "The uploaded date of the the payroll package"
+    sql: ${TABLE}."UPLOADED_AT" ;;
   }
 
   dimension_group: updated {
@@ -142,17 +157,32 @@ view: payroll_packages {
     sql: ${TABLE}."PAYROLL_EVENT_EXTERNAL_TYPE" ;;
   }
 
+  dimension: upload_status {
+    label: "Payroll Package Upload Status"
+    group_label: "Payroll Information"
+    type: string
+    sql: ${TABLE}."UPLOAD_STATUS" ;;
+  }
+
   dimension: is_payroll_entity_setting_active {
     label: "Is Entity Active"
     group_label: "Payroll Information"
-    type: yesno
+    type: string
     sql: ${TABLE}."IS_PAYROLL_ENTITY_SETTING_ACTIVE" ;;
+  }
+
+  dimension: has_embedded_payroll_enabled {
+    label: "Is Embedded Payroll Enabled"
+    group_label: "Payroll Information"
+    description: "Inform if the entity of the payroll package has embedded payroll feature enabled"
+    type: string
+    sql: ${TABLE}."HAS_EMBEDDED_PAYROLL_ENABLED" ;;
   }
 
   dimension: is_soft_gp_enabled {
     label: "Is Soft GP Enabled"
     group_label: "Payroll Information"
-    type: yesno
+    type: string
     description: "Boolean field to identify whether the G2N Package was uploaded from a third party"
     sql: ${TABLE}."IS_SOFT_GP_ENABLED" ;;
   }
