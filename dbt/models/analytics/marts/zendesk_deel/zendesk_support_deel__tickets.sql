@@ -194,6 +194,18 @@ fintech_first_reply as (
         on gm.user_id = bc.user_id
     where gm.group_id = 9073098537745 --- need ot check that the person who answered belongs to group FinTech Support
     qualify row_number() over(partition by bc.ticket_id order by bc.created asc) = 1
+),
+
+requester_previous_ticket as (
+    select
+        t.ticket_id,
+        t.created_at,
+        t.has_autoclosed_tag,
+        lag(t.ticket_id) over (partition by t.requester_id order by t.created_at asc) as requester_previous_ticket_id,
+        lag(t.created_at) over (partition by t.requester_id order by t.created_at asc) as requester_previous_ticket_created_at,
+        lag(t.has_autoclosed_tag) over (partition by t.requester_id order by t.created_at asc) as requester_previous_ticket_has_autoclosed_tag
+    from
+        zd_tickets as t
 )
 
 select
@@ -228,6 +240,7 @@ select
     t.internal_request_original_ticket_id,
     t.custom_agent_owning_csat_id,
     ffr.fintech_frt_user_id,
+    rpt.requester_previous_ticket_id,
 
     -- Strings
     t.created_date_category,
@@ -262,6 +275,7 @@ select
     t.submitter_name,
     t.submitter_role,
     t.submitter_email,
+    t.submitter_category,
     t.escalator_name,
     t.escalator_team_lead,
     t.escalator_pod,
@@ -410,6 +424,7 @@ select
     t.ticket_linked_organization_id,
     t.tags_escalated_to_phone_support,
     t.tags_2fa_call_back,
+    t.tags_enterprise,
     t.ih_reason_coaching_opportunity,
     t.ih_reason_enablement_opportunity,
     t.incorrect_level_raise_reason,
@@ -440,6 +455,8 @@ select
     iff(ame.count_requester_wait_time_breach > 0, true, false) as is_requester_wait_time_sla_breached,
     iff(ame.count_first_reply_time_breach > 0, true, false) as is_first_reply_sla_breached,
     iff(ame.count_next_reply_time_breach > 0, true, false) as is_next_reply_sla_breached,
+    t.has_autoclosed_tag,
+    rpt.requester_previous_ticket_has_autoclosed_tag,
 
     -- Dates
     t.internal_help_requester_cohort,
@@ -473,6 +490,8 @@ select
     t.tag_escalated_to_phone_support_at,
     t.tag_l1_incident_at,
     t.tag_l1_incident_reviewed_at,
+    coalesce(t.tag_agent_csat_at, cocx.created_at) as cx_csat_inserted_at,
+    rpt.requester_previous_ticket_created_at,
 
     t.first_escalated_at,
 
@@ -606,3 +625,5 @@ left join fintech_first_reply as ffr
     on ffr.ticket_id = t.ticket_id
 left join zd_users as ur9
     on ur9.user_id = ffr.fintech_frt_user_id
+left join requester_previous_ticket as rpt
+    on rpt.ticket_id = t.ticket_id

@@ -105,7 +105,8 @@ norah_spam_tagged_or_csm as (
         min(iff(tg.tag like 'organization_id_%', right(tag, charindex('_',reverse(tag)) - 1), null)) as ticket_linked_organization_id,
         sum(case when tg.tag = 'escalated_to_phone_support' then 1 else 0 end) as tags_escalated_to_phone_support,
         sum(case when tg.tag = '2fa-call-back' then 1 else 0 end) as tags_2fa_call_back,
-        sum(case when tg.tag in ('alicia_auto_closed', 'ex_email_auto_closed', 'email_auto_closed', 'closed_thread_auto_closed', 'non-monitored_notification', 'gabriella_auto_closed') then 1 else 0 end) as tags_to_be_excluded
+        sum(case when tg.tag = 'enterprise' then 1 else 0 end) as tags_enterprise,
+        sum(case when tg.tag in ('alicia_auto_closed', 'ex_email_auto_closed', 'email_auto_closed', 'closed_thread_auto_closed', 'non-monitored_notification', 'gabriella_auto_closed') then 1 else 0 end) as tags_auto_closed
     from
         zd_tickets_tag as tg
     group by 1
@@ -145,14 +146,16 @@ tags_inserted_at as (
        min(case when tg.tag in ('deescalate_to_support', 'l1_incorrect_level_raise') then tg.updated end) as tag_l1_incorrect_level_raise_at,
        min(case when tg.tag = 'escalated_to_phone_support' then tg.updated end) as tag_escalated_to_phone_support_at,
        min(case when tg.tag = 'l1_zd_incident' then tg.updated end) as tag_l1_incident_at,
-       min(case when tg.tag = 'l1_zd_incident_reviewed' then tg.updated end) as tag_l1_incident_reviewed_at
+       min(case when tg.tag = 'l1_zd_incident_reviewed' then tg.updated end) as tag_l1_incident_reviewed_at,
+       min(case when tg.tag in ('agent_csat_1', 'agent_csat_2', 'agent_csat_3', 'agent_csat_4', 'agent_csat_5') then tg.updated end) as tag_agent_csat_at
 
     from
         zd_tickets_tag_history as tg
     where tg.tag in ('sent_to_exp', 'sent_to_payroll', 'claim_ticket', 'escalated_to_payroll', 'escalate_to_kyc', 'escalate_to_emp_exp',
                 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'jira_escalated', 'support_internal_sla_breach',
                 'support_external_sla_breach', 'support_extended_sla_breach', 'support_handoff_breach', 'l2_confirmed', 'platform_project', 'deescalate_to_support', 'l1_incorrect_level_raise',
-                'assigned_to_isaac', 'assigned_to_layla', 'sent_to_exp', 'escalate_to_sales', 'escalate_to_csm', 'sent_to_csm', 'escalated_from_support', 'dsat_no_involvement', 'dsat_remediation', 'escalated_to_phone_support', 'l1_zd_incident', 'l1_zd_incident_reviewed', 'escalated_to_fintech', 'escalated_to_mobility')
+                'assigned_to_isaac', 'assigned_to_layla', 'sent_to_exp', 'escalate_to_sales', 'escalate_to_csm', 'sent_to_csm', 'escalated_from_support', 'dsat_no_involvement', 'dsat_remediation', 'escalated_to_phone_support', 'l1_zd_incident', 'l1_zd_incident_reviewed', 'escalated_to_fintech', 'escalated_to_mobility',
+                'agent_csat_1', 'agent_csat_2', 'agent_csat_3', 'agent_csat_4', 'agent_csat_5')
     and tg.is_tagged = true
     and tg.user_id not in (387334646758, 9673283190289)
     group by 1
@@ -433,6 +436,7 @@ select
     iff(ur.role = 'agent', true, false) as is_submitter_agent,
     iff(is_submitter_agent = true, 'outbound', 'inbound') as inbound_or_outbound,
     ur.email as submitter_email,
+    iff(ur.email like '%@deel.com%', 'internal', 'customer') as submitter_category,
     ur.support_team_lead as submitter_team_lead,
     ur.pod_affiliation as submitter_pod,
 
@@ -537,6 +541,7 @@ select
     tg.ticket_linked_organization_id,
     tg.tags_escalated_to_phone_support,
     tg.tags_2fa_call_back,
+    tg.tags_enterprise,
     case
         when tg.tags_coaching_escalation_unclear_request = 1 then 'Escalation - Unclear request'
         when tg.tags_coaching_escalation_lack_of_investigation = 1 then 'Escalation - Lack of investigation'
@@ -564,9 +569,10 @@ select
         when tg.tags_incorrect_level_raise_master_ticket >= 1 then 'Not Linked to Master'
         when tg.tags_incorrect_level_different_team_jira >= 1 then 'JIRA to different Team'
     end as incorrect_level_raise_reason,
+    iff(tg.tags_auto_closed = 0, false, true) as has_autoclosed_tag,
     case
-        when tg.tags_to_be_excluded = 0 and inbound_or_outbound = 'inbound' and t.custom_root_cause_support != 'other__random/spam__random/spam' and leg.last_group_category_ever in ('L1 Support', 'L2 Support') and tg.tag_cx_escalated = 0 then 'L1+L2'
-        when tg.tags_to_be_excluded = 0 and inbound_or_outbound = 'inbound' and t.custom_root_cause_support != 'other__random/spam__random/spam' and leg.last_group_category_ever not in ('L1 Support', 'L2 Support') and tg.tags_escalated_from_support >= 1 then 'L3'
+        when tg.tags_auto_closed = 0 and inbound_or_outbound = 'inbound' and t.custom_root_cause_support != 'other__random/spam__random/spam' and leg.last_group_category_ever in ('L1 Support', 'L2 Support') and tg.tag_cx_escalated = 0 then 'L1+L2'
+        when tg.tags_auto_closed = 0 and inbound_or_outbound = 'inbound' and t.custom_root_cause_support != 'other__random/spam__random/spam' and leg.last_group_category_ever not in ('L1 Support', 'L2 Support') and tg.tags_escalated_from_support >= 1 then 'L3'
     end as ticket_absorbed_by,
     tia.max_escalated_at, --This has all Escalations Stamps
     tia.tag_ticket_claimed_at as claimed_at,
@@ -604,6 +610,7 @@ select
     tia.tag_escalated_to_phone_support_at,
     tia.tag_l1_incident_at,
     tia.tag_l1_incident_reviewed_at,
+    tia.tag_agent_csat_at,
 
     feg.first_group_ever,
     seg.second_group_ever,
