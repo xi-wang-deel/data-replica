@@ -5,7 +5,28 @@
     tags = ["hourly", "revenue"],
 ) }}
 
-with base as (
+with account_owners as (
+    select
+        partition_date,
+        account_id,
+        account_owner_id,
+        organization_id,
+        first_account_owner_id
+    from {{ ref('int_salesforce_accounts_daily') }}
+),
+
+first_account_owners as (
+    -- We need a separate CTE that can be joined on organization_id only, for when revenue date comes before the org's
+    -- first partition_date
+    select
+        organization_id,
+        max(first_account_owner_id) as first_account_owner_id,
+        max(account_id) as account_id
+    from account_owners
+    group by 1
+),
+
+base as (
     select
         r.revenue_date::date as revenue_date,
         r.sales_revenue_date,
@@ -17,8 +38,8 @@ with base as (
         r.team_id,
         r.profile_id,
         r.organization_id,
-        a.account_id,
-        a.owner_id as account_owner_id,
+        coalesce(a.account_id, fao.account_id) as account_id,
+        coalesce(a.account_owner_id, fao.first_account_owner_id) as account_owner_id,
         r.is_card_transaction,
         r.revenue_stream_type,
         r.payment_method,
@@ -40,9 +61,11 @@ with base as (
         {{ ref('fact_revenues_base') }} r
         left join {{ ref('dim_revenue_stream') }} rs
             on rs.revenue_stream_id = r.revenue_stream_id
-        left join {{ ref('sf_account_owner_history') }} a
+        left join account_owners a
             on r.organization_id = a.organization_id
-            and r.revenue_date::date = a.date::date
+            and r.revenue_date::date = a.partition_date
+        left join first_account_owners fao
+            on r.organization_id = fao.organization_id
         left join {{ ref('base_invoices') }} i
             on r.invoice_id = i.invoice_id
     where

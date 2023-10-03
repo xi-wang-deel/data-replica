@@ -7,31 +7,52 @@
     tags = ['hourly', 'revenue']
 ) }}
 
-with one_owner_per_month_base as (
+with account_owners as (
     select
-        date_trunc('month', aoh.date) as month,
+        partition_date,
+        account_id,
+        account_owner_id as owner_id,
+        organization_id,
+        first_account_owner_id
+    from {{ ref('int_salesforce_accounts_daily') }}
+),
+
+first_account_owners as (
+    -- We need a separate CTE that can be joined on organization_id only, for when revenue date comes before the org's
+    -- first partition_date
+    select
+        organization_id,
+        max(first_account_owner_id) as owner_id,
+        max(account_id) as account_id
+    from account_owners
+    group by 1
+),
+
+one_owner_per_month_base as (
+    select
+        date_trunc('month', aoh.partition_date) as month,
         aoh.organization_id,
         aoh.owner_id,
         count(*) as days_owning
-    from {{ ref('sf_account_owner_history') }} aoh
+    from account_owners aoh
     group by 1, 2, 3
     order by 1 desc, 2, 3
 ),
 
 one_owner_per_month as (
     select
-        aoh.month,
-        aoh.organization_id,
-        aoh.owner_id
-    from one_owner_per_month_base aoh
-    qualify row_number() over (partition by aoh.month,aoh.organization_id order by aoh.days_owning desc) = 1
+        month,
+        organization_id,
+        owner_id
+    from one_owner_per_month_base
+    qualify row_number() over (partition by month, organization_id order by days_owning desc) = 1
 ),
 
 base_revenues as (
     select
         date_trunc('month', r.revenue_date) as date,
         r.organization_id,
-        coalesce(a.owner_id::string, 'no_owner_found') as account_owner_id,
+        coalesce(a.owner_id::string, fao.owner_id, 'no_owner_found') as account_owner_id,
         case
             when r.is_new_company_1mth = true then 'New_Company'
             when r.is_new_company_1mth = false then 'Existing_Company'
@@ -109,6 +130,8 @@ base_revenues as (
         left join one_owner_per_month a
             on r.organization_id = a.organization_id
             and date_trunc('month', r.revenue_date) = a.month
+        left join first_account_owners fao
+            on r.organization_id = fao.organization_id
     group by 1, 2, 3, 4
     order by 1, 2
 ),
@@ -165,7 +188,7 @@ base_contracts as (
     select
         date_trunc('month', i.combined_paid_at) as date,
         t.organization_id as organization_id,
-        coalesce(a.owner_id::string, 'no_owner_found') as account_owner_id,
+        coalesce(a.owner_id::string, fao.owner_id, 'no_owner_found') as account_owner_id,
         count(*) as total_invoices_paid,
         -- TOTAL ACTIVE LOGIC
         count(distinct case when i.contract_id > 0 then i.contract_id end) as total_contracts_payable,
@@ -403,6 +426,8 @@ base_contracts as (
         left join one_owner_per_month a
             on a.organization_id = t.organization_id
             and a.month = date_trunc('month', i.combined_paid_at)
+        left join first_account_owners fao
+            on t.organization_id = fao.organization_id
     group by 1,2,3
     order by 1,2
 ),
@@ -411,7 +436,7 @@ base_invoices_paid_at as (
     select
         date_trunc('month', i.paid_at) as date,
         te.organization_id,
-        coalesce(a.owner_id::string, 'no_owner_found') as account_owner_id,
+        coalesce(a.owner_id::string, fao.owner_id, 'no_owner_found') as account_owner_id,
         count(*) as count_total_invoices_paid_at,
         sum(case
                 when i.contract_id > 0 and i.is_parent_invoice = false then 1
@@ -468,6 +493,8 @@ base_invoices_paid_at as (
         left join one_owner_per_month a
             on a.organization_id = te.organization_id
             and a.month = date_trunc('month', i.paid_at)
+        left join first_account_owners fao
+            on te.organization_id = fao.organization_id
     where
         i.is_paid = true
         and i.type not in ('REFUND_STATEMENT', 'CREDIT_NOTE')
@@ -551,7 +578,7 @@ active_contracts_input as (
     select
         fc.organization_id,
         date_trunc('month', aca.date) as date,
-        coalesce(a.owner_id::string, 'no_owner_found') as account_owner_id,
+        coalesce(a.owner_id::string, fao.owner_id, 'no_owner_found') as account_owner_id,
         count(distinct aca.contract_id) as total_contracts_active,
         count(distinct case when aca.contract_type_main = 'ic' then aca.contract_oid end) as contractor_contracts_active,
         count(distinct case when aca.contract_type_main = 'eor' then aca.contract_oid end) as total_eor_contracts_active,
@@ -571,6 +598,8 @@ active_contracts_input as (
         left join one_owner_per_month a
             on fc.organization_id = a.organization_id
             and date_trunc('month', aca.date) = a.month
+        left join first_account_owners fao
+            on fc.organization_id = fao.organization_id
         left join {{ ref('stg_deel_public__eor_contracts') }} ec
             on aca.contract_id = ec.contract_id
         left join {{ ref('dim_eors') }} eor

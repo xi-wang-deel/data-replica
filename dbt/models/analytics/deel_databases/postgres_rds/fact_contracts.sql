@@ -513,4 +513,3 @@ from
         on gp.contract_oid = cs.contract_oid
     left join eligible_for_advance as ea
         on cs.contractor_profile_id = ea.contractor_id
-
