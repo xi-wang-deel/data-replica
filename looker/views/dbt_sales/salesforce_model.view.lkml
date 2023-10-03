@@ -565,6 +565,18 @@ view: salesforce_model {
     sql: ${TABLE}."WEBSITE" ;;
   }
 
+  dimension: partner_subchannel {
+    group_label: "Accounts"
+    type: string
+    sql: ${TABLE}."PARTNER_SUBCHANNEL" ;;
+  }
+
+  dimension: strategic_partner {
+    group_label: "Accounts"
+    type: string
+    sql: ${TABLE}."STRATEGIC_PARTNER" ;;
+  }
+
   dimension: partner_priority {
     group_label: "Accounts"
     type: string
