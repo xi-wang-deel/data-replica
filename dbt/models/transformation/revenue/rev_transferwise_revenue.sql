@@ -32,7 +32,7 @@ wise as (
         v.version_name,
         abs(tr.amount) as amount
     from 
-        {{ date_snapshot('transactions_snapshot', 'transaction_id') }} tr
+        {{ ref('int_transactions') }} tr
         join versions v
             on tr.created_at >= v.start_date
             and tr.created_at < v.end_date

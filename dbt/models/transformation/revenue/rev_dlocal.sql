@@ -77,7 +77,7 @@ base as (
         rate * (1 + coalesce(fx_risks, fx_risk, 0)) as fx_rate,
         v.version
     from 
-        {{ date_snapshot('transactions_snapshot', 'transaction_id') }} tr
+        {{ ref('int_transactions') }} tr
         join versions v
             on tr.created_at >= v.start_date
             and tr.created_at < v.stop_date

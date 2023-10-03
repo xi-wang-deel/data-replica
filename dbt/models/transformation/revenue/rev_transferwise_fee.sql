@@ -46,7 +46,7 @@ fees as (
         c.fx_rate_from_forex,
         iff(tr.currency not like 'USD%' and tr_rate = 1, c.fx_rate_from_forex, tr_rate) as fx_rate
     from 
-        {{ date_snapshot('transactions_snapshot', 'transaction_id') }} tr
+        {{ ref('int_transactions') }} tr
         join fee_types cf
             on tr.created_at >= cf.start_date 
             and tr.created_at < cf.end_date 

@@ -34,7 +34,7 @@ final as (
         iff(tr.currency not like 'USD%' and inv_rate = 1, c.fx_rate_from_forex, inv_rate) as fx_rate,
         abs(inv.fee) / fx_rate as amount_usd
     from
-        {{ date_snapshot('transactions_snapshot', 'transaction_id') }} tr
+        {{ ref('int_transactions') }} tr
         join {{ ref('stg_deel_public__invoice') }} inv
             on inv.transaction_id = tr.transaction_id
         left join conversion c

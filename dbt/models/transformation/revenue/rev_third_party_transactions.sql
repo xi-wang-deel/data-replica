@@ -37,7 +37,7 @@ payoneer as (
         w.rates['risk']::numeric(38,8) as fx_risk,
         rate * (1 + coalesce(fx_risks, fx_risk, 0)) as fx_rate
     from 
-        {{ date_snapshot('transactions_snapshot', 'transaction_id') }} tr
+        {{ ref('int_transactions') }} tr
         join {{ ref('stg_deel_public__withdrawal') }} w
             on w.transaction_id = tr.transaction_id
         left join conversion c
