@@ -58,7 +58,7 @@ wework_fees_non_eor as (
                 --or (inv.processed_at is not null))
             -- filtering for wework contract_ids (should be redundant given filter above but keeping to be sure)
             and inv.contract_id in (-225, -228, -234, -235)
-        left join {{ date_snapshot('transactions_snapshot', 'transaction_id') }} tr
+        left join {{ ref('int_transactions') }} tr
             on tr.invoice_id = inv.invoice_id
             and (tr.transaction_type = 'pay_out'
                 or tr.transaction_type is null)

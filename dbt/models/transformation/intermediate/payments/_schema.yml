@@ -624,3 +624,21 @@ models:
       - name: country_code
         description: |
           {{ doc("deel_payments_method__country_code") }}
+
+  - name: int_transactions
+    description: |
+      
+      Data Owner: Connectivity & Fintech
+
+      Slack Channel ID: C05BE04PLTF
+
+      DEV Owner: TBD
+
+      This table is for joining our transaction data to invoice and contract datasets.
+
+    columns:
+      - name: transaction_id
+        description: ''
+        tests:
+          - unique
+          - not_null

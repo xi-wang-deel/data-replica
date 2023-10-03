@@ -52,7 +52,7 @@ wework_fees as (
         join {{ ref('stg_deel_public__invoice') }} inv
             on hr.invoice_id = inv.invoice_id
             and inv.status in ('pending', 'preprocessing', 'processing', 'paid', 'open', 'credited')
-        left join {{ date_snapshot('transactions_snapshot', 'transaction_id') }} tr
+        left join {{ ref('int_transactions') }} tr
             on tr.invoice_id = inv.invoice_id
             and (tr.transaction_type = 'pay_out'
                 or tr.transaction_type is null)
