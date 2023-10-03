@@ -73,13 +73,25 @@ view: fact_gp_payroll_cycles {
 
   dimension: payroll_submission_status {
     type: string
-    sql: ${TABLE}."PAYROLL_SUBMISSION_STATUS" ;;
     description: "The status of payroll submission action from the client"
+    sql: ${TABLE}."PAYROLL_SUBMISSION_STATUS" ;;
+  }
+
+  dimension: payroll_processing_status {
+    type: string
+    description: "The status of payroll submission action from the client"
+    sql: ${TABLE}."PAYROLL_PROCESSING_STATUS" ;;
   }
 
   dimension: payroll_submission_datediff {
     type: number
     sql: ${TABLE}."PAYROLL_SUBMISSION_DATEDIFF" ;;
+    description: "Date difference between expected_payroll_submission_date and first_payroll_submitted_at"
+  }
+
+  dimension: payroll_processing_datediff {
+    type: number
+    sql: ${TABLE}."PAYROLL_PROCESSING_DATEDIFF" ;;
     description: "Date difference between expected_payroll_submission_date and first_payroll_submitted_at"
   }
 
@@ -92,6 +104,11 @@ view: fact_gp_payroll_cycles {
   dimension: days_till_expected_payroll_submission {
     type: number
     sql: ${TABLE}."DAYS_TILL_EXPECTED_PAYROLL_SUBMISSION" ;;
+  }
+
+  dimension: days_till_expected_payroll_processing {
+    type: number
+    sql: ${TABLE}."DAYS_TILL_EXPECTED_PAYROLL_PROCESSING" ;;
   }
 
   dimension: days_till_expected_payroll_approval {
@@ -249,6 +266,21 @@ view: fact_gp_payroll_cycles {
     description: "First time client submitted the payroll report"
   }
 
+  dimension_group: first_payroll_published_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."FIRST_PAYROLL_PUBLISHED_AT" ;;
+    description: "First time client published the payroll report"
+  }
+
   dimension_group: first_payslip_published {
     type: time
     timeframes: [
@@ -317,6 +349,12 @@ view: fact_gp_payroll_cycles {
     type: yesno
     description: "TRUE value if a payroll event has uploaded G2N report"
     sql: ${TABLE}."IS_G2N_REPORT_UPLOADED" ;;
+  }
+
+  dimension: is_soft_gp_enabled {
+    type: yesno
+    description: "TRUE value if a entity payroll is processed by a third party"
+    sql: ${TABLE}."IS_SOFT_GP_ENABLED" ;;
   }
 
   dimension_group: last_payroll_approved {
