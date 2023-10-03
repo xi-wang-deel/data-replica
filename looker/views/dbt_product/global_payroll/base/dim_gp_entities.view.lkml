@@ -2,6 +2,26 @@ view: dim_gp_entities {
   sql_table_name: "DBT_PRODUCT"."DIM_GP_ENTITIES"
     ;;
 
+##################
+#---PARAMETERS---#
+##################
+
+  parameter: timeframe_picker {
+    label: "Date Aggregation"
+    description: "This allows you to set a dynamic timeframe that is choosable in a filter on Dashboard"
+    type: string
+    allowed_value: { value: "Date" }
+    allowed_value: { value: "Week" }
+    allowed_value: { value: "Month" }
+    allowed_value: { value: "Quarter" }
+    default_value: "Date"
+  }
+
+
+##################
+#---DIMENSIONS---#
+##################
+
   dimension: payroll_legal_entity_id {
     group_label: "ID"
     description: "Table PK. It is the ID of the entity"
@@ -81,6 +101,20 @@ view: dim_gp_entities {
     sql: ${TABLE}."PAYMENT_METHOD" ;;
   }
 
+  dimension: is_p90_onboarding {
+    group_label: "Entity Information"
+    description: "Indicates if the onboarding_time for this entity is in the 90th percentile"
+    type: yesno
+    sql: ${TABLE}."IS_P90" ;;
+  }
+
+  dimension: time_to_onboard_entity_business_days {
+    group_label: "Entity Information"
+    description: "Indicates if Entity onboarding time in business days. Defined as time from Entity payroll setting record creation to first employee payroll cycle."
+    type: number
+    sql: ${TABLE}."TIME_TO_ONBOARD_ENTITY_BUSINESS_DAYS" ;;
+  }
+
   dimension_group: created {
     group_label: "Date Fields"
     description: "Creation date of the entity"
@@ -113,6 +147,42 @@ view: dim_gp_entities {
     sql: CAST(${TABLE}."UPDATED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
+  dimension_group: gp_enabled_at {
+    group_label: "Date Fields"
+    description: "Date when entity payroll settings record was created"
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."GP_ENABLED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
+#########################
+#---CUSTOM DIMENSIONS---#
+#########################
+
+  dimension: dynamic_timeframe_created {
+    group_label: "Dynamic timeframes"
+    type: string
+    sql:
+      case
+        when {% parameter timeframe_picker %} = 'Date' then ${created_date}
+        when {% parameter timeframe_picker %} = 'Week' then ${created_week}
+        when {% parameter timeframe_picker %} = 'Month' then ${created_month}
+        when {% parameter timeframe_picker %} = 'Quarter' then ${created_quarter}
+      end ;;
+  }
+
+##################
+#--- MEASURES ---#
+##################
+
   dimension_group: switched_to_deel_payment {
     group_label: "Date Fields"
     description: "Date field to identify when the entity switched their payroll to Deel"
@@ -128,6 +198,7 @@ view: dim_gp_entities {
     ]
     sql: ${TABLE}."SWITCHED_TO_DEEL_PAYMENT_AT" ;;
   }
+
 
   measure: count {
     description: "Count of total entities"

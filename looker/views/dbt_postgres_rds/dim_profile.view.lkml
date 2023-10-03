@@ -618,6 +618,11 @@ view: dim_profile {
     sql: CAST(${TABLE}."ARCHIVED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
+  dimension: has_logged_in {
+    type: yesno
+    description: "Boolean flag for if a Profile has logged in through their Deel profile"
+    sql: coalesce(${last_login_date} is not null, false) ;;
+  }
 
   ############
   #---SETS---#
