@@ -104,6 +104,23 @@ churn_input as (
     group by 1
 ),
 
+client_first_inv as (
+    select
+        client_profile_id,
+        min(payment_processed_at) as first_client_invoice_at
+    from {{ ref('base_invoices') }}
+    group by 1
+),
+
+client_email_active as (
+    select
+        dp.profile_id,
+        dp.last_login as last_email_login_at
+    from {{ ref('stg_deel_public__profile') }} as dp
+        join {{ ref('stg_deel_public__users') }} as du
+            on dp.user_id = du.user_id
+),
+
 -- CONTRACTORS
 
 contractor_advances as (
@@ -235,7 +252,19 @@ deel_cards_users as (
         {{ ref('stg_deel_cards__users') }} as cu
         left join user_deel_card_metrics udcm
             on udcm.card_user_id = cu.card_user_id
+),
+
+email_onboarded as (
+    select
+        profile_id,
+        max(case when current_step = 'ONBOARDING_COMPLETED' then current_step_completed_datetime end) as email_onboarded_at
+    from {{ ref('dim_signup_and_onboarding_steps') }}
+    where
+        current_step_completed_datetime is not null
+        and profile_type in ('client', 'contractor')
+    group by 1
 )
+
 
 select distinct
     bp.profile_id,
@@ -317,6 +346,10 @@ select distinct
         is_first_profile_with_domain = true, true, false) as is_self_signup,
     dd2.days_from_dispute_to_edd1_approval,
     dd2.edd1_approval_date,
+    fci.first_client_invoice_at,
+    cea.last_email_login_at,
+    eo.email_onboarded_at, -- for clients and contractors
+
     -- Contractors
     cu.card_user_id,
     cu.contractor_id is not null as is_deel_card_user,
@@ -390,3 +423,9 @@ from
         on dc.profile_id = bp.profile_id
     left join eligible_for_advance as ea
         on bp.profile_id = ea.contractor_id
+    left join client_first_inv fci
+        on bp.profile_id = fci.client_profile_id
+    left join client_email_active cea
+        on bp.profile_id = cea.profile_id
+    left join email_onboarded eo
+        on bp.profile_id = eo.profile_id

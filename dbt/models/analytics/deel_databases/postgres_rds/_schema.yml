@@ -1452,6 +1452,15 @@ models:
       - name: engage_billing_status
         description: "status of the billing situation of the engage plugin for a given company"
 
+      - name: first_client_invoice_at
+        description: "The first instance when the user pays or gets paid through Deel"
+
+      - name: last_email_login_at
+        description: "Last login date per email"
+
+      - name: email_onboarded_at
+        description: "Date when an email started to use the platform or was deemed Onboarded"
+
   - name: dim_team
     description: |
       Owner: Penko Atanaschev

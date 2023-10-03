@@ -528,6 +528,50 @@ view: dim_profile {
     group_label: "Client dimensions"
   }
 
+  dimension_group: first_client_invoice {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."FIRST_CLIENT_INVOICE_AT" ;;
+  }
+
+  dimension_group: last_email_login {
+      type: time
+      timeframes: [
+        raw,
+        time,
+        date,
+        week,
+        month,
+        quarter,
+        year
+      ]
+    sql: ${TABLE}."LAST_EMAIL_LOGIN_AT" ;;
+  }
+
+  dimension_group: email_onboarded {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."EMAIL_ONBOARDED_AT" ;;
+  }
+
+
+
   ######################
   # CUSTOM DIMENSIONS
   ######################

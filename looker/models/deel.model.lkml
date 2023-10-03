@@ -194,10 +194,19 @@ explore: fact_contracts {
   }
 
   join: contractor {
+    view_label: "Contractor Profile"
     from:  dim_profile
     type: left_outer
     relationship: many_to_one
     sql_on: ${contractor.profile_id} = ${fact_contracts.contractor_profile_id} ;;
+  }
+
+  join: client_profile {
+    from:  dim_profile
+    type: left_outer
+    fields: [email, first_client_invoice_date, last_email_login_date, email_onboarded_date]
+    relationship: many_to_one
+    sql_on: ${client_profile.profile_id} = ${fact_contracts.client_profile_id} ;;
   }
 
   join: contractor_country {
