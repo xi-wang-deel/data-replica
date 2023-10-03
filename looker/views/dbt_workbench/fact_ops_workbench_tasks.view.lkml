@@ -146,7 +146,7 @@ view: fact_ops_workbench_tasks {
 #}
 
 #################
-#--- MEASURES ---#
+#--- MEASURES---#
 #################
 
 #{
@@ -158,7 +158,7 @@ view: fact_ops_workbench_tasks {
   }
   measure: count_breached_sla_tasks {
     type: count_distinct
-    sql: ${task_id}
+    sql: ${task_id};;
     filters: [is_breached_sla: "yes"]
     drill_fields: [drill_details*]
     description: "The number of tasks that breached SLA"
