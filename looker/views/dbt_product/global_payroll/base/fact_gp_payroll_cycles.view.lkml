@@ -2,6 +2,24 @@ view: fact_gp_payroll_cycles {
   sql_table_name: "DBT_PRODUCT"."FACT_GP_PAYROLL_CYCLES"
     ;;
 
+##################
+#---VIEW ADMIN---#
+##################
+
+# Owner: Joao Ducatti
+# Created date: 2023-05-11
+# Updated date: 2023-10-04
+# Description: This view contain data about GP payroll cycles. It should be used to understand the state of each payroll event inside each cycle
+
+##################
+#---PARAMETERS---#
+##################
+
+##################
+#---DIMENSIONS---#
+##################
+
+
   dimension: cycle_action_state {
     type: string
     sql: ${TABLE}."CYCLE_ACTION_STATE" ;;
@@ -432,6 +450,38 @@ view: fact_gp_payroll_cycles {
     type: string
     sql: ${TABLE}."PAYROLL_SETTINGS_ID" ;;
   }
+
+#########################
+#---CUSTOM DIMENSIONS---#
+#########################
+
+  dimension: is_payroll_submitted {
+    type: yesno
+    description: "Boolean flag to identify whether a payroll has SUBMITTED at least one time. A GP Payroll is considered submitted when the action is SUBMIT_REPORT"
+    sql: coalesce(${first_payroll_submitted_date} is not null, false) ;;
+  }
+
+  dimension: is_payroll_published {
+    type: yesno
+    description: "Boolean flag to identify whether a payroll has PUBLISHED at least one time. A GP Payroll is considered published when the action is PUBLISHED"
+    sql: coalesce(${first_payroll_published_at_date} is not null, false) ;;
+  }
+
+  dimension: is_payroll_processed {
+    type: yesno
+    description: "Boolean flag to identify whether a payroll has PROCESSED at least one time. A GP Payroll is considered processed when the action is APPROVE"
+    sql: coalesce(${first_payroll_processed_date} is not null, false) ;;
+  }
+
+  dimension: is_payroll_approved {
+    type: yesno
+    description: "Boolean flag to identify whether a payroll has APPROVED at least one time. A GP Payroll is considered approved when the action is SELF_PAYMENT or DEEL_PAYMENT"
+    sql: coalesce(${first_payroll_approved_date} is not null, false) ;;
+  }
+
+##################
+#--- MEASURES ---#
+##################
 
   measure: count {
     description: "Count of total payroll event"
