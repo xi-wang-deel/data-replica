@@ -25,7 +25,6 @@ calendar_comparison as (
         datediff(hour, first_payroll_published_at, first_payroll_processed_at) as hours_between_published_processed,
         datediff(hour, first_payroll_processed_at, first_payroll_approved_at) as hours_between_processed_approved
     from gp_calendar
-    where payroll_calendar_id is not null
 ),
 
 final as (
