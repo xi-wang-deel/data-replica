@@ -97,7 +97,7 @@ final as (
     left join number_employees
         on number_employees.payroll_package_id = packages.payroll_package_id
     left join gp_payroll_cycles
-        on gp_payroll_cycles.payroll_event_id =  packages.payroll_event_external_id
+        on gp_payroll_cycles.payroll_event_id = packages.payroll_event_external_id
 )
 
 select *
