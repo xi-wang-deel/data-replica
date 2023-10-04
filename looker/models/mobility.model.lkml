@@ -6,6 +6,7 @@ include: "../views/dbt_admin/*.view.lkml"
 include: "../views/dbt_postgres_rds/*.view.lkml"
 # Specific includes, order alphabetically
 include: "../views/dbt_mobility/*.view.lkml"
+include: "../views/dbt_mobility/*/*.view.lkml"
 #include: "../views/dbt_product_legalpad/*.view.lkml"
 include: "../views/dbt_sales_legalpad/*.view.lkml"
 include: "../views/dbt_emails/*.view.lkml"
@@ -821,6 +822,14 @@ explore:  deel_mobility_visa_applicants {
       relationship: one_to_one
       sql_on: ${mobility_quotes.invoice_id} = ${mobility_invoices.invoice_id} ;;
       fields: [mobility_invoices.amount_usd, mobility_invoices.sum_amount_usd]
+    }
+
+    join: mobility_invoicing_by_type {
+      from: rpt_mobility_invoicing_by_type
+      view_label: "MBP Invoicing by Type"
+      type: full_outer
+      relationship: one_to_one
+      sql_on: ${mobility_quotes.invoice_id} = ${mobility_invoicing_by_type.invoice_id} ;;
     }
 
   join: visa_immigration_assessments {

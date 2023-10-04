@@ -98,19 +98,40 @@ view: fact_background_checks {
           end;;
   }
 
+##################
+#------SETS------#
+##################
+
+#{
+
+  set: detail {
+    fields: [background_check_id,
+      background_check_account_id,
+      application_url,
+      created_at_date,
+      status,
+      organization_id,
+      contract_id,
+      contract_oid
+      ]
+  }
+
+#}
+
 ##### MEASURES #####
 
 
   measure: count_background_checks {
     label: "Count Background Checks"
     type: count
-    drill_fields: []
+    drill_fields: [detail*]
   }
 
   measure: requested_background_checks {
     label: "Requested Background checks"
     type: count_distinct
     sql: case when ${status} in ('WAITING_CONTRACTOR_SIGNATURE','READY_TO_BE_REQUESTED','REQUESTED','IN_PROGRESS') then ${background_check_id} end;;
+    drill_fields: [detail*]
   }
 
   measure: requested_background_checks_percent {
@@ -118,12 +139,14 @@ view: fact_background_checks {
     type: number
     value_format: "0.00%"
     sql: ${requested_background_checks}/${count_background_checks};;
+    drill_fields: [detail*]
   }
 
   measure: completed_background_checks {
     label: "Successful Background checks"
     type: count_distinct
     sql: case when ${status} = 'COMPLETE' then ${background_check_id} end;;
+    drill_fields: [detail*]
   }
 
   measure: completed_background_checks_percent {
@@ -131,12 +154,14 @@ view: fact_background_checks {
     type: number
     value_format: "0.00%"
     sql: ${completed_background_checks}/${count_background_checks};;
+    drill_fields: [detail*]
   }
 
   measure: finalised_background_checks {
     label: "Finalised Background checks"
     type: count_distinct
     sql: case when ${status} in ('COMPLETE','CANCELLED') then ${background_check_id} end;;
+    drill_fields: [detail*]
   }
 
   measure: finalised_background_checks_percent {
@@ -144,12 +169,14 @@ view: fact_background_checks {
     type: number
     value_format: "0.00%"
     sql: ${finalised_background_checks}/${count_background_checks};;
+    drill_fields: [detail*]
   }
 
   measure: completed_in_first_thirty_days {
     label: "Background checks completed in 30 days"
     type: count_distinct
     sql: case when ${time_since_contract_creation} = 'below 30 days' then ${background_check_id} end;;
+    drill_fields: [detail*]
   }
 
   measure: completed_in_first_thirty_days_percent {
@@ -157,5 +184,6 @@ view: fact_background_checks {
     type: number
     value_format: "0.00%"
     sql: ${completed_in_first_thirty_days}/${count_background_checks};;
+    drill_fields: [detail*]
   }
 }
