@@ -25,6 +25,7 @@ with final as (
         p.country as worker_country,
         pa.policy_country,
         bp.profile_type,
+        pc.contract_type,
         t.status,
         t.description as time_off_description,
         t.start_date,
@@ -72,6 +73,8 @@ with final as (
         left join {{ ref('int_deel_hr__hris_relationships') }} as ihr
             on ihr.child_profile_id = requestor_profile_id
             and ihr.parent_profile_id = recipient_profile_id
+        left join {{ ref('stg_deel_public__contract') }} as pc
+            on pc.contractor_profile_id =  bpt.profile_id
     qualify row_number() over (partition by t.time_off_id order by bp.profile_type desc) = 1
 )
 
