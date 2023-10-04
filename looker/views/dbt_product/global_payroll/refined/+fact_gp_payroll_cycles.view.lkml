@@ -81,6 +81,14 @@ view: +fact_gp_payroll_cycles {
     filters: [is_payroll_approved: "yes"]
   }
 
+  measure: count_payroll_re_submission {
+    type: count
+    label: "Count Payroll with re-Submission"
+    group_label: "Metrics for payroll status"
+    description: "Number of payroll event with at least 2 submission. Submission means payroll with action = SUBMIT_REPORT"
+    filters: [last_payroll_submitted_date: "-NULL"]
+  }
+
   measure: avg_hours_from_first_published_to_first_approved {
     type: average
     group_label: "Metrics for delta times"
