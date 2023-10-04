@@ -20,7 +20,7 @@ payroll_events as (
     from {{ ref('stg_deel_employment__payroll_events') }}
 ),
 
-payroll_cycles as (
+gp_payroll_cycles as (
     select
         payroll_event_id,
         first_payroll_submitted_at,
@@ -84,10 +84,10 @@ final as (
         packages.updated_at,
         packages.published_at,
         packages.deleted_at,
-        payroll_cycles.first_payroll_submitted_at,
-        payroll_cycles.first_payroll_published_at,
-        payroll_cycles.first_payroll_processed_at,
-        payroll_cycles.first_payroll_approved_at
+        gp_payroll_cycles.first_payroll_submitted_at as first_gp_payroll_submitted_at,
+        gp_payroll_cycles.first_payroll_published_at as first_gp_payroll_published_at,
+        gp_payroll_cycles.first_payroll_processed_at as first_gp_payroll_processed_at,
+        gp_payroll_cycles.first_payroll_approved_at as first_gp_payroll_approved_at
 
     from packages
     left join payroll_events
@@ -96,8 +96,8 @@ final as (
         on payroll_settings.payroll_settings_id = payroll_events.payroll_settings_id
     left join number_employees
         on number_employees.payroll_package_id = packages.payroll_package_id
-    left join payroll_cycles
-        on payroll_cycles.payroll_event_id =  packages.payroll_event_external_id
+    left join gp_payroll_cycles
+        on gp_payroll_cycles.payroll_event_id =  packages.payroll_event_external_id
 )
 
 select *
