@@ -10,8 +10,8 @@ view: +payroll_packages {
   }
 
   measure: count_g2n_uploaded {
-    label: "Count of G2N"
-    description: "Count of total G2N uploaded"
+    label: "Count of ICP G2N"
+    description: "Count of total ICP G2N uploaded (client payroll report)"
     type: count
     filters: [package_type: "G2N"]
   }
