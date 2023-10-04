@@ -44,7 +44,7 @@ final as (
 
         -- Timestamps
         payroll_events.cycle_lock_at,
-        payroll_events.created_at
+        payroll_events.created_at as payroll_event_created_at
 
     from payroll_events
     left join payroll_settings

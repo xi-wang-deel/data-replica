@@ -87,6 +87,7 @@ final as (
         gp_calendar.pay_date as expected_pay_date,
 
         -- Timestamps
+        gp_payroll_events.payroll_event_created_at,
         gp_payroll_events.cycle_lock_at,
         cycle_steps.first_payroll_submitted_at,
         cycle_steps.last_payroll_submitted_at,

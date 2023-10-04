@@ -127,6 +127,7 @@ final as (
         gp_calendar.is_soft_gp_enabled,
 
         -- Dates
+        gp_calendar.payroll_event_created_at,
         gp_calendar.cycle_start_date,
         gp_calendar.cycle_end_date,
         gp_calendar.expected_payroll_submission_date,
