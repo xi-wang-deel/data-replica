@@ -314,6 +314,21 @@ view: fact_gp_payroll_cycles {
     description: "After a payroll is closed, this is the first timestamp of when the payslip has been published on entity + cycle level"
   }
 
+  dimension_group: payroll_event_created {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."PAYROLL_EVENT_CREATED_AT" ;;
+    description: "The creation date of payroll"
+  }
+
   dimension_group: last_payslip_published_at {
     type: time
     timeframes: [
