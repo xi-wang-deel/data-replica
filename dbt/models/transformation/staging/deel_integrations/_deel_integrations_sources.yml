@@ -1,0 +1,8 @@
+version: 2
+
+sources:
+  - name: deel_integrations
+    database: RAW
+    tables:
+      - name: survey_applications
+      - name: survey_submissions
