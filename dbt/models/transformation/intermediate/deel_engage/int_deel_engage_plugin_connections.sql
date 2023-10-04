@@ -13,6 +13,8 @@ with final as (
     select
         ac.app_connection_id as plugin_installation_id,
         rc.deel_organization_id as organization_id,
+        rc.slack_team_id,
+        rc.company_id,
         ap.app_id as plugin_id,
         ap.app_name,
         ac.created_at,
