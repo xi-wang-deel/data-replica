@@ -451,6 +451,27 @@ view: fact_gp_payroll_cycles {
     sql: ${TABLE}."PAYROLL_SETTINGS_ID" ;;
   }
 
+  dimension: hours_from_first_submitted_to_first_published {
+    type: number
+    group_label: "Time Difference Between Payroll Status"
+    description: "Hours of difference between a payroll being submitted and being published"
+    sql: ${TABLE}."HOURS_BETWEEN_SUBMITTED_PUBLISHED" ;;
+  }
+
+  dimension: hours_from_first_published_to_first_processed {
+    type: number
+    group_label: "Time Difference Between Payroll Status"
+    description: "Hours of difference between a payroll being published and being processed"
+    sql: ${TABLE}."HOURS_BETWEEN_PUBLISHED_PROCESSED" ;;
+  }
+
+  dimension: hours_from_first_processed_to_first_approved {
+    type: number
+    group_label: "Time Difference Between Payroll Status"
+    description: "Hours of difference between a payroll being processed and being approved"
+    sql: ${TABLE}."HOURS_BETWEEN_PROCESSED_APPROVED" ;;
+  }
+
 #########################
 #---CUSTOM DIMENSIONS---#
 #########################
@@ -477,6 +498,13 @@ view: fact_gp_payroll_cycles {
     type: yesno
     description: "Boolean flag to identify whether a payroll has APPROVED at least one time. A GP Payroll is considered approved when the action is SELF_PAYMENT or DEEL_PAYMENT"
     sql: coalesce(${first_payroll_approved_date} is not null, false) ;;
+  }
+
+  dimension: hours_from_first_published_to_first_approved {
+    type: number
+    group_label: "Time Difference Between Payroll Status"
+    description: "Hours of difference between a payroll being published and being approved"
+    sql: ${hours_from_first_published_to_first_processed}+${hours_from_first_processed_to_first_approved} ;;
   }
 
 ##################

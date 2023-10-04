@@ -32,7 +32,6 @@ view: +fact_gp_payroll_cycles {
     filters: [cycle_type: "BIMONTHLY"]
   }
 
-
   measure: count_payroll_cycle_open {
     type: count_distinct
     sql: ${payroll_cycle_reference} ;;
@@ -80,6 +79,22 @@ view: +fact_gp_payroll_cycles {
     group_label: "Metrics for payroll status"
     description: "Volume of payrolls events with status = APPROVED. An approved payroll is a payroll with action SELF_PAYMENT or DEEL_PAYMENT"
     filters: [is_payroll_approved: "yes"]
+  }
+
+  measure: avg_hours_from_first_published_to_first_approved {
+    type: average
+    group_label: "Metrics for delta times"
+    value_format_name: decimal_1
+    description: "Average hours between a payroll being published and being approved"
+    sql: ${hours_from_first_published_to_first_approved} ;;
+  }
+
+  measure: count_payroll_connect_entities {
+    type: count_distinct
+    label: "Count Payroll Connect Entities"
+    description: "Number of entities with Payroll Connect featured enabled (is_soft_gp flag enabled)"
+    sql: ${payroll_legal_entity_id} ;;
+    filters: [is_soft_gp_enabled: "yes"]
   }
 
 }

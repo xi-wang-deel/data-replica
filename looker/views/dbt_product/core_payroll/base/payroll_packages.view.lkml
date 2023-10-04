@@ -49,7 +49,6 @@ view: payroll_packages {
   }
 
   dimension: payroll_event_external_id {
-    hidden: yes
     label: "Payroll Event ID"
     group_label: "IDs"
     type: string
