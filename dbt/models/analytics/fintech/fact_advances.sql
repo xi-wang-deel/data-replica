@@ -20,10 +20,10 @@ with repayments as (
         count(distinct iff(r.advance_external_repayment_id is null, t.repayment_id, null)) as internal_repayments_count
     from
         {{ ref('stg_deel_public__advances') }} adv
-        left join {{ active_snapshot('transactions_snapshot') }} t
+        left join {{ ref('int_transactions') }} t
             on t.advance_id = adv.advance_id
             and t.transaction_type = 'pay_out'
-        left join {{ active_snapshot('repayments_snapshot') }} r
+        left join {{ ref('stg_deel_public__repayments') }} r
             on adv.advance_id = r.advance_id
             and t.repayment_id = r.repayment_id
     group by 1
