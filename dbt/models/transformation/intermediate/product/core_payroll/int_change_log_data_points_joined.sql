@@ -28,6 +28,7 @@ final as (
         change_log.pkey,
         change_log.employee_contract_oid,
         change_log.data_point_id,
+        change_log.sync_user_id,
 
         -- Strings
         change_log.legal_entity_name,

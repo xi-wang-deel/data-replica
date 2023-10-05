@@ -27,6 +27,7 @@ final as (
         s.pkey,
         s.employee_contract_oid,
         s.data_point_id,
+        s.sync_user_id,
 
         -- Strings
         s.legal_entity_name,

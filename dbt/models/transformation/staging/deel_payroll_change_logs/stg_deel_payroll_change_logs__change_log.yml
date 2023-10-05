@@ -47,6 +47,10 @@ models:
         description: |
           {{ doc("stg_deel_payroll_change_logs_change_log__data_point_id") }}
 
+      - name: sync_user_id
+        description: |
+          {{ doc("stg_deel_payroll_change_logs_change_log__sync_user_id") }}
+
       - name: is_checked_by_prm
         description: |
           {{ doc("stg_deel_payroll_change_logs_change_log__is_checked_by_prm") }}

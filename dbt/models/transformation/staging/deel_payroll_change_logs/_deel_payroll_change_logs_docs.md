@@ -24,6 +24,10 @@ Employee contract oid
 Identifier of data point in the table
 {% enddocs %}
 
+{% docs stg_deel_payroll_change_logs_change_log__sync_user_id %}
+User id who synced the change log
+{% enddocs %}
+
 {% docs stg_deel_payroll_change_logs_change_log__legal_entity_name %}
 Employee legal entity name
 {% enddocs %}

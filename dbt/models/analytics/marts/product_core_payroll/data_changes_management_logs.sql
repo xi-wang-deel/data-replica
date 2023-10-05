@@ -24,6 +24,7 @@ final as (
         pkey,
         employee_contract_oid,
         data_point_id,
+        sync_user_id,
 
         -- Strings
         legal_entity_name,
@@ -37,6 +38,7 @@ final as (
         -- Booleans
         is_checked_by_prm,
         is_important,
+        if(sync_user_id = '-54322', true, false) as is_integrated_api,
 
         -- Dates
         -- Timestamps
