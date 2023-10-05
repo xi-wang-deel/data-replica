@@ -19,19 +19,19 @@ view: paid_marketing_performance {
   dimension: utm_medium {
     group_label: "UTM Parameters"
     type: string
-    sql: ${TABLE}."UTM_MEDIUM" ;;
-  }
-
-  dimension: utm_medium_source {
-    group_label: "UTM Parameters"
-    type: string
-    sql: CONCAT(${TABLE}."UTM_MEDIUM", ' / ', ${TABLE}."UTM_SOURCE") ;;
+    sql: LOWER(${TABLE}."UTM_MEDIUM") ;;
   }
 
   dimension: utm_source {
     group_label: "UTM Parameters"
     type: string
-    sql: ${TABLE}."UTM_SOURCE" ;;
+    sql: LOWER(${TABLE}."UTM_SOURCE") ;;
+  }
+
+  dimension: utm_medium_source {
+    group_label: "UTM Parameters"
+    type: string
+    sql: CONCAT(${utm_medium}, ' / ', ${utm_source}) ;;
   }
 
   dimension: utm_campaign {
@@ -43,7 +43,7 @@ view: paid_marketing_performance {
   dimension: utm_content {
     group_label: "UTM Parameters"
     type: string
-    sql: ${TABLE}."UTM_CONTENT" ;;
+    sql: LOWER(${TABLE}."UTM_CONTENT") ;;
   }
 
   dimension: iso_country_code_2 {
