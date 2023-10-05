@@ -1,6 +1,18 @@
 view: gross_to_net_payroll_reports {
   sql_table_name: "DBT_CORE_PAYROLL"."GROSS_TO_NET_PAYROLL_REPORTS" ;;
 
+  dimension: g2n_report_id {
+    primary_key: yes
+    type: string
+    sql: ${TABLE}."G2N_REPORT_ID" ;;
+  }
+
+  dimension: payroll_event_id {
+    type: string
+    label: "Payroll Event ID"
+    sql: ${TABLE}."PAYROLL_EVENT_EXTERNAL_ID" ;;
+  }
+
   dimension: client_legal_entity_id {
     type: number
     sql: ${TABLE}."CLIENT_LEGAL_ENTITY_ID" ;;
@@ -14,10 +26,6 @@ view: gross_to_net_payroll_reports {
     type: time
     timeframes: [raw, time, date, week, month, quarter, year]
     sql: CAST(${TABLE}."DELETED_AT" AS TIMESTAMP_NTZ) ;;
-  }
-  dimension: g2_n_report_id {
-    type: string
-    sql: ${TABLE}."G2N_REPORT_ID" ;;
   }
   dimension: has_blocking_errors {
     type: yesno
@@ -48,14 +56,6 @@ view: gross_to_net_payroll_reports {
     timeframes: [raw, time, date, week, month, quarter, year]
     sql: CAST(${TABLE}."PAY_DATE" AS TIMESTAMP_NTZ) ;;
   }
-  dimension: payroll_event_external_id {
-    type: string
-    sql: ${TABLE}."PAYROLL_EVENT_EXTERNAL_ID" ;;
-  }
-  dimension: payroll_event_id {
-    type: number
-    sql: ${TABLE}."PAYROLL_EVENT_ID" ;;
-  }
   dimension: total_cost {
     type: number
     sql: ${TABLE}."TOTAL_COST" ;;
@@ -83,7 +83,9 @@ view: gross_to_net_payroll_reports {
     timeframes: [raw, time, date, week, month, quarter, year]
     sql: CAST(${TABLE}."WORK_CYCLE_START" AS TIMESTAMP_NTZ) ;;
   }
-  measure: count {
+
+  measure: count_deel_g2n {
+    label: "Count of Deel G2N"
     type: count
   }
 }

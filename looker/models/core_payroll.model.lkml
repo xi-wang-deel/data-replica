@@ -79,7 +79,7 @@ explore: gross_to_net_payroll_reports {
     view_label: "G2N Report Items"
     type: left_outer
     relationship: one_to_many
-    sql_on: ${gross_to_net_payroll_reports.g2_n_report_id} = ${gross_to_net_payroll_report_items.g2_n_report_id} ;;
+    sql_on: ${gross_to_net_payroll_reports.g2n_report_id} = ${gross_to_net_payroll_report_items.g2n_report_id} ;;
   }
 
   join: dim_deel_employment_entities {

@@ -49,7 +49,6 @@ view: payroll_packages {
   }
 
   dimension: payroll_event_external_id {
-    hidden: yes
     label: "Payroll Event ID"
     group_label: "IDs"
     type: string
@@ -64,12 +63,27 @@ view: payroll_packages {
     sql: ${TABLE}."ICP_ID" ;;
   }
 
+  dimension: uploader_id {
+    label: "Package Uploader ID"
+    group_label: "IDs"
+    type: string
+    sql: ${TABLE}."UPLOADER_ID" ;;
+  }
+
   dimension_group: created {
     group_label: "Date Fields"
     type: time
     timeframes: [raw,date,week,month,quarter,year]
     description: "The creation date of the the payroll package"
     sql: ${TABLE}."CREATED_AT" ;;
+  }
+
+  dimension_group: uploaded {
+    group_label: "Date Fields"
+    type: time
+    timeframes: [raw,date,week,month,quarter,year]
+    description: "The uploaded date of the the payroll package"
+    sql: ${TABLE}."UPLOADED_AT" ;;
   }
 
   dimension_group: updated {
@@ -100,6 +114,38 @@ view: payroll_packages {
     type: time
     timeframes: [date,week,month,quarter,year]
     sql: ${TABLE}."WORK_CYCLE_END_DATE" ;;
+  }
+
+  dimension_group: first_gp_payroll_submitted_at {
+    group_label: "Date Fields"
+    description: "Identify when the packages`s payroll was SUBMITTED by the first time. Submitted payroll means a payroll with action = SUBMIT_REPORT"
+    type: time
+    timeframes: [date,week,month,quarter,year]
+    sql: ${TABLE}."FIRST_GP_PAYROLL_SUBMITTED_AT" ;;
+  }
+
+  dimension_group: first_gp_payroll_published_at {
+    group_label: "Date Fields"
+    description: "Identify when the packages`s payroll was PUBLISHED by the first time. Published payroll means a payroll with action = PUBLISH"
+    type: time
+    timeframes: [date,week,month,quarter,year]
+    sql: ${TABLE}."FIRST_GP_PAYROLL_PUBLISHED_AT" ;;
+  }
+
+  dimension_group: first_gp_payroll_processed_at {
+    group_label: "Date Fields"
+    description: "Identify when the packages`s payroll was PROCESSED by the first time. Processed payroll means a payroll with action = APPROVE"
+    type: time
+    timeframes: [date,week,month,quarter,year]
+    sql: ${TABLE}."FIRST_GP_PAYROLL_PROCESSED_AT" ;;
+  }
+
+  dimension_group: first_gp_payroll_approved_at {
+    group_label: "Date Fields"
+    description: "Identify when the packages`s payroll was APPROVED by the first time. Approved payroll means a payroll with action is SELF_PAYMENT or DEEL_PAYMENT"
+    type: time
+    timeframes: [date,week,month,quarter,year]
+    sql: ${TABLE}."FIRST_GP_PAYROLL_APPROVED_AT" ;;
   }
 
   dimension: experience_type {
@@ -142,17 +188,32 @@ view: payroll_packages {
     sql: ${TABLE}."PAYROLL_EVENT_EXTERNAL_TYPE" ;;
   }
 
+  dimension: upload_status {
+    label: "Payroll Package Upload Status"
+    group_label: "Payroll Information"
+    type: string
+    sql: ${TABLE}."UPLOAD_STATUS" ;;
+  }
+
   dimension: is_payroll_entity_setting_active {
     label: "Is Entity Active"
     group_label: "Payroll Information"
-    type: yesno
+    type: string
     sql: ${TABLE}."IS_PAYROLL_ENTITY_SETTING_ACTIVE" ;;
+  }
+
+  dimension: has_embedded_payroll_enabled {
+    label: "Is Embedded Payroll Enabled"
+    group_label: "Payroll Information"
+    description: "Inform if the entity of the payroll package has embedded payroll feature enabled"
+    type: string
+    sql: ${TABLE}."HAS_EMBEDDED_PAYROLL_ENABLED" ;;
   }
 
   dimension: is_soft_gp_enabled {
     label: "Is Soft GP Enabled"
     group_label: "Payroll Information"
-    type: yesno
+    type: string
     description: "Boolean field to identify whether the G2N Package was uploaded from a third party"
     sql: ${TABLE}."IS_SOFT_GP_ENABLED" ;;
   }
@@ -162,6 +223,7 @@ view: payroll_packages {
 #---CUSTOM DIMENSIONS---#
 #########################
 
+
 #################
 #--- MEASURES ---#
 #################
@@ -170,35 +232,6 @@ view: payroll_packages {
     label: "Count of Payroll Package"
     type: count
     drill_fields: [detail_payroll*]
-  }
-
-  measure: count_g2n_3rd_party_uploaded {
-    label: "Count of 3rd Party G2N"
-    type: count
-    filters: [is_soft_gp_enabled: "yes", package_type: "G2N"]
-    description: "Count of G2N from a 3rd party (Payroll Connect) uploaded"
-    drill_fields: [detail_payroll*]
-  }
-
-  measure: count_g2n_uploaded {
-    label: "Count of G2N"
-    description: "Count of total G2N uploaded"
-    type: count
-    filters: [package_type: "G2N"]
-  }
-
-  measure: number_of_employees {
-    label: "Number of Employees"
-    description: "The number of employees in the payroll package"
-    type: sum
-    sql: ${TABLE}."NUMBER_OF_EMPLOYEES" ;;
-  }
-
-  measure: number_of_payslips {
-    label: "Number of Payslips"
-    description: "The number of payslips in the payroll package"
-    type: sum
-    sql: ${TABLE}."NUMBER_OF_PAYSLIPS" ;;
   }
 
 #########################################

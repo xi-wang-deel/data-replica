@@ -2,6 +2,24 @@ view: fact_gp_payroll_cycles {
   sql_table_name: "DBT_PRODUCT"."FACT_GP_PAYROLL_CYCLES"
     ;;
 
+##################
+#---VIEW ADMIN---#
+##################
+
+# Owner: Joao Ducatti
+# Created date: 2023-05-11
+# Updated date: 2023-10-04
+# Description: This view contain data about GP payroll cycles. It should be used to understand the state of each payroll event inside each cycle
+
+##################
+#---PARAMETERS---#
+##################
+
+##################
+#---DIMENSIONS---#
+##################
+
+
   dimension: cycle_action_state {
     type: string
     sql: ${TABLE}."CYCLE_ACTION_STATE" ;;
@@ -73,13 +91,25 @@ view: fact_gp_payroll_cycles {
 
   dimension: payroll_submission_status {
     type: string
-    sql: ${TABLE}."PAYROLL_SUBMISSION_STATUS" ;;
     description: "The status of payroll submission action from the client"
+    sql: ${TABLE}."PAYROLL_SUBMISSION_STATUS" ;;
+  }
+
+  dimension: payroll_processing_status {
+    type: string
+    description: "The status of payroll submission action from the client"
+    sql: ${TABLE}."PAYROLL_PROCESSING_STATUS" ;;
   }
 
   dimension: payroll_submission_datediff {
     type: number
     sql: ${TABLE}."PAYROLL_SUBMISSION_DATEDIFF" ;;
+    description: "Date difference between expected_payroll_submission_date and first_payroll_submitted_at"
+  }
+
+  dimension: payroll_processing_datediff {
+    type: number
+    sql: ${TABLE}."PAYROLL_PROCESSING_DATEDIFF" ;;
     description: "Date difference between expected_payroll_submission_date and first_payroll_submitted_at"
   }
 
@@ -92,6 +122,11 @@ view: fact_gp_payroll_cycles {
   dimension: days_till_expected_payroll_submission {
     type: number
     sql: ${TABLE}."DAYS_TILL_EXPECTED_PAYROLL_SUBMISSION" ;;
+  }
+
+  dimension: days_till_expected_payroll_processing {
+    type: number
+    sql: ${TABLE}."DAYS_TILL_EXPECTED_PAYROLL_PROCESSING" ;;
   }
 
   dimension: days_till_expected_payroll_approval {
@@ -249,6 +284,21 @@ view: fact_gp_payroll_cycles {
     description: "First time client submitted the payroll report"
   }
 
+  dimension_group: first_payroll_published_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."FIRST_PAYROLL_PUBLISHED_AT" ;;
+    description: "First time client published the payroll report"
+  }
+
   dimension_group: first_payslip_published {
     type: time
     timeframes: [
@@ -262,6 +312,21 @@ view: fact_gp_payroll_cycles {
     ]
     sql: ${TABLE}."FIRST_PAYSLIP_PUBLISHED_AT" ;;
     description: "After a payroll is closed, this is the first timestamp of when the payslip has been published on entity + cycle level"
+  }
+
+  dimension_group: payroll_event_created {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."PAYROLL_EVENT_CREATED_AT" ;;
+    description: "The creation date of payroll"
   }
 
   dimension_group: last_payslip_published_at {
@@ -317,6 +382,12 @@ view: fact_gp_payroll_cycles {
     type: yesno
     description: "TRUE value if a payroll event has uploaded G2N report"
     sql: ${TABLE}."IS_G2N_REPORT_UPLOADED" ;;
+  }
+
+  dimension: is_soft_gp_enabled {
+    type: yesno
+    description: "TRUE value if a entity payroll is processed by a third party"
+    sql: ${TABLE}."IS_SOFT_GP_ENABLED" ;;
   }
 
   dimension_group: last_payroll_approved {
@@ -395,52 +466,70 @@ view: fact_gp_payroll_cycles {
     sql: ${TABLE}."PAYROLL_SETTINGS_ID" ;;
   }
 
+  dimension: hours_from_first_submitted_to_first_published {
+    type: number
+    group_label: "Time Difference Between Payroll Status"
+    description: "Hours of difference between a payroll being submitted and being published"
+    sql: ${TABLE}."HOURS_BETWEEN_SUBMITTED_PUBLISHED" ;;
+  }
+
+  dimension: hours_from_first_published_to_first_processed {
+    type: number
+    group_label: "Time Difference Between Payroll Status"
+    description: "Hours of difference between a payroll being published and being processed"
+    sql: ${TABLE}."HOURS_BETWEEN_PUBLISHED_PROCESSED" ;;
+  }
+
+  dimension: hours_from_first_processed_to_first_approved {
+    type: number
+    group_label: "Time Difference Between Payroll Status"
+    description: "Hours of difference between a payroll being processed and being approved"
+    sql: ${TABLE}."HOURS_BETWEEN_PROCESSED_APPROVED" ;;
+  }
+
+#########################
+#---CUSTOM DIMENSIONS---#
+#########################
+
+  dimension: is_payroll_submitted {
+    type: yesno
+    description: "Boolean flag to identify whether a payroll has SUBMITTED at least one time. A GP Payroll is considered submitted when the action is SUBMIT_REPORT"
+    sql: coalesce(${first_payroll_submitted_date} is not null, false) ;;
+  }
+
+  dimension: is_payroll_published {
+    type: yesno
+    description: "Boolean flag to identify whether a payroll has PUBLISHED at least one time. A GP Payroll is considered published when the action is PUBLISHED"
+    sql: coalesce(${first_payroll_published_at_date} is not null, false) ;;
+  }
+
+  dimension: is_payroll_processed {
+    type: yesno
+    description: "Boolean flag to identify whether a payroll has PROCESSED at least one time. A GP Payroll is considered processed when the action is APPROVE"
+    sql: coalesce(${first_payroll_processed_date} is not null, false) ;;
+  }
+
+  dimension: is_payroll_approved {
+    type: yesno
+    description: "Boolean flag to identify whether a payroll has APPROVED at least one time. A GP Payroll is considered approved when the action is SELF_PAYMENT or DEEL_PAYMENT"
+    sql: coalesce(${first_payroll_approved_date} is not null, false) ;;
+  }
+
+  dimension: hours_from_first_published_to_first_approved {
+    type: number
+    group_label: "Time Difference Between Payroll Status"
+    description: "Hours of difference between a payroll being published and being approved"
+    sql: ${hours_from_first_published_to_first_processed}+${hours_from_first_processed_to_first_approved} ;;
+  }
+
+##################
+#--- MEASURES ---#
+##################
+
   measure: count {
+    description: "Count of total payroll event"
     type: count
     drill_fields: []
   }
 
-  measure: count_cycle_biweekly {
-    type: count
-    label: "Count Cycle Biweekly"
-    description: "Volume of payrolls events with BIWEEKLY cycle"
-    filters: [cycle_type: "BIWEEKLY"]
-  }
-
-  measure: count_cycle_monthly {
-    type: count
-    label: "Count Cycle Monthly"
-    description: "Volume of payrolls events with MONTHLY cycle"
-    filters: [cycle_type: "MONTHLY"]
-  }
-
-  measure: count_cycle_bimonthly {
-    type: count
-    label: "Count Cycle Bimonthly"
-    description: "Volume of payrolls events with BIMONTHLY cycle"
-    filters: [cycle_type: "BIMONTHLY"]
-  }
-
-  measure: count_payroll_cycle {
-    type: count_distinct
-    sql: ${payroll_cycle_reference} ;;
-    label: "Count Payroll Cycle"
-    description: "Number of payroll cycles independent of the state"
-  }
-
-  measure: count_payroll_cycle_open {
-    type: count_distinct
-    sql: ${payroll_cycle_reference} ;;
-    label: "Count Payroll Cycle Open"
-    description: "Number of payroll cycles with state = OPEN"
-    filters: [cycle_state: "OPEN"]
-  }
-
-  measure: count_payroll_cycle_closed {
-    type: count_distinct
-    sql: ${payroll_cycle_reference} ;;
-    label: "Count Payroll Cycle Closed"
-    description: "Number of payroll cycles with state = CLOSED"
-    filters: [cycle_state: "CLOSED"]
-  }
 }
