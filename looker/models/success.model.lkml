@@ -166,6 +166,12 @@ explore: vitally_tasks_api {
     relationship: many_to_one
     sql_on: ${vitally_tasks_api.task_assignee_email} = ${dim_salesforce_user.user_email} ;;
   }
+  join: rpt_vitally_task_activity_rolling_30days {
+    view_label: "Vitally Task Activity (Rolling 30d)"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${vitally_tasks_api.task_id} = ${rpt_vitally_task_activity_rolling_30days.task_id} ;;
+  }
 }
 
 explore: vitally_notes_api {
