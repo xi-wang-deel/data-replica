@@ -949,6 +949,9 @@ models:
       Table which links custom data report to source report in a many-to-many relationship and therefore has no primary key.
       Used to determine the columns used in custom reports.
     columns:
+      - name: dim_custom_data_reports_id
+        description: "unique primary key"
+
       - name: custom_data_reports_id
         description: "Custom Report Unique Identifier"
 
@@ -972,6 +975,9 @@ models:
 
       - name: column_type
         description: "Shows the column type used in the report"
+
+      - name: is_favorite
+        description: "indicates if the report has been favorited by the client"
 
   - name: dim_equities
     description: "Table with all equities offered, granted or vested in Admin"

@@ -197,4 +197,5 @@ sources:
       - name: addresses
       - name: ba_open_enrollments
       - name: sequencingbooks
+      - name: profile_favorite_data_reports
       - name: eor_sow_qes
