@@ -603,6 +603,14 @@ models:
       - name: is_eligible_for_advance
         description: "True if contractor is eligible for deel advance"
 
+      - name: was_in_mass_upload
+        description: "True if the contract was created using the mass upload tool from the add people page"
+
+      - name: has_background_check
+        description: "True if the contract is associated with a background check"
+
+      - name: is_background_check_eligible_at_creation
+        description: "True if the contract meets the conditions for background check eligibility at creation, this logic changed on the 1st of October 2023"
 
   - name: fact_draft_contracts
     description: "Fact table for contract drafts"

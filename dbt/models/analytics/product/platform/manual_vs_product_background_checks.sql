@@ -4,7 +4,8 @@
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'product',
-    tags = ['hourly', 'product']
+    tags = ['hourly', 'product'],
+    persist_docs={"relation": true, "columns": true}
 ) }}
 
 with manual_bg_checks as (

@@ -262,8 +262,9 @@ employee_organization as (
     left join {{ ref('base_team') }} as bt
         on cs_eor.team_id = bt.team_id
     where cs_employee.contract_type = 'employee'
-)
+),
 
+final as (
 select
     cs.contract_id,
     cs.client_profile_id,
@@ -410,6 +411,14 @@ select
     coalesce(hbf.has_benefits, false) as has_benefits,
     coalesce(wmu.was_in_mass_upload, false) as was_in_mass_upload,
     coalesce(hbc.has_background_check, false) as has_background_check,
+    case
+        when cs.created_at < '2023-10-01'
+            and orgl.legal_entity_country_code not in ('US', 'CA')
+            and cs.contract_type not in ('eor', 'payg_milestones', 'milestones', 'ongoing_time_based', 'payg_tasks', 'pay_as_you_go_time_based', 'time_based')
+            and cs.country not in {{ list_bgc_eligible_countries() }}
+            then false
+        else true
+    end as is_background_check_eligible_at_creation,
     cs.custom_template_id,
     -- Activity info for contracts
     cad.activated_at,
@@ -513,3 +522,9 @@ from
         on gp.contract_oid = cs.contract_oid
     left join eligible_for_advance as ea
         on cs.contractor_profile_id = ea.contractor_id
+    left join {{ ref('base_organization') }} as orgl
+        on coalesce(bt.organization_id, eo.organization_id) = orgl.organization_id
+)
+
+select *
+from final

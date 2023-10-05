@@ -68,63 +68,6 @@ first_date_for_organization as (
     order by 1 desc
 ),
 
-legal_entities_active_contracts as (
-    select
-        t.legal_entity_id, -- revisit: this is pointing directly at source rather than adding this to base_team
-        count(distinct cs.contract_id) as active_contracts
-    from {{ ref('stg_deel_public__contract') }} as cs
-        join {{ ref('stg_deel_public__teams') }} as t
-            on cs.team_id = t.team_id
-    where
-        cs.team_id is not null
-        and greatest(cs.client_signed_at, cs.contractor_signed_at) <= current_date
-        and t.legal_entity_id is not null
-        and (cs.client_signed_at is not null and cs.contractor_signed_at is not null) -- contract started
-        and cs.contract_id > 0
-        and (
-            (cs.status in
-             ('in_progress', 'processing_payment', 'waiting_for_client_payment') -- finished or still 'in_progress'
-                and cs.completed_at is null)
-            or (cs.status in ('completed', 'cancelled', 'user_cancelled')
-            and cs.completed_at >= current_date)
-        )
-    group by 1
-    order by 2 desc
-),
-
-organization_country_from_legal_entity_temp1 as (
-    select
-        le.organization_id,
-        le.country_code,
-        le.province,
-        le.city,
-        count(*) as cnt,
-        ifnull(sum(leac.active_contracts),0) as active_contracts
-    from {{ ref('dim_legal_entity') }} as le
-        left join legal_entities_active_contracts leac
-            on le.legal_entity_id = leac.legal_entity_id
-    where le.country_code is not null
-    group by 1, 2, 3, 4
-),
-
-organization_country_from_legal_entity_temp2 as (
-    select *
-    from
-        organization_country_from_legal_entity_temp1
-    qualify rank() over (partition by organization_id order by active_contracts desc, country_code asc) = 1
-),
-
-organization_country_from_legal_entity as (
-     select
-        organization_id,
-        country_code,
-        province,
-        city
-    from
-        organization_country_from_legal_entity_temp2
-    qualify row_number() over (partition by organization_id order by cnt desc, country_code asc) = 1
-),
-
 --fake: revenue generated only in one month, lower than $10, from domains listed by Shuo
 fake_org_definition as (
     select
@@ -388,9 +331,9 @@ select distinct
     bo.is_auto_billing_enabled,
     ssa.account_name,
     ssa.billing_country_code,
-    coalesce(ocfle.country_code, 'Unknown') as legal_entity_country_code,
-    coalesce(ocfle.province, 'Unknown') as legal_entity_province,
-    coalesce(ocfle.city, 'Unknown') as legal_entity_city,
+    bo.legal_entity_country_code,
+    bo.legal_entity_province,
+    bo.legal_entity_city,
     ssa.source,
     coalesce(ssa.company_size_segment, 'No SF Data') as company_size_segment,
     ssa.company_segment,
@@ -519,8 +462,6 @@ from {{ ref('base_organization') }} bo
     left join first_date_for_organization fdfo
         on fdfo.organization_id = bo.organization_id
         and fdfo.first_org_date is not null
-    left join organization_country_from_legal_entity ocfle
-        on bo.organization_id = ocfle.organization_id
     left join fake_org_definition fod
         on fod.organization_id = bo.organization_id
     left join organization_saas_revenue_latest_6months osr
