@@ -109,6 +109,18 @@ with org_monthly_analysis as (
         {{ ref('org_history') }}
 ),
 
+org_risk_scoring_timestamp as (
+    select
+        oma.analysed_month,
+        min(f.saved_at) as org_risk_scoring_timestamp
+    from
+        org_monthly_analysis as oma
+        join {{ ref ('fincrime_organization_risk_scoring_features_history') }} as f
+            on oma.organization_id = f.organization_id
+            and oma.analysed_month = f.saved_at::date
+    group by oma.analysed_month
+),
+
 org_risk_scoring as (
     select
         oma.organization_id,
@@ -132,10 +144,11 @@ org_risk_scoring as (
         coalesce(f.edd2_reject_reason is not null, false) as edd2_reject_reason_present
     from
         org_monthly_analysis as oma
+        join org_risk_scoring_timestamp as orst
+            on oma.analysed_month = orst.analysed_month
         join {{ ref ('fincrime_organization_risk_scoring_features_history') }} as f
             on oma.organization_id = f.organization_id
-    where
-        f.saved_at::date = oma.analysed_month
+            and orst.org_risk_scoring_timestamp = f.saved_at
 ),
 
 churn_before as (

@@ -349,6 +349,13 @@ explore: fact_contracts {
     sql_on: ${fact_contracts.contract_id} = ${i9_sections_2.contract_id} ;;
     relationship: one_to_many
   }
+  join: fact_ba_change_report {
+    from: fact_ba_change_report
+    view_label: "BA Change Report"
+    type: left_outer
+    sql_on: ${fact_contracts.contract_id} = ${fact_ba_change_report.contract_id} ;;
+    relationship: one_to_many
+  }
 }
 
 explore: child_invoices {

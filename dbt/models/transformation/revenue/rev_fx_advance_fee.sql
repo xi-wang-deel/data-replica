@@ -34,7 +34,7 @@ final as (
         iff(tr.currency not like 'USD%' and tr_rate = 1, c.fx_rate_from_forex, tr_rate) as fx_rate,
         rev_amount / fx_rate as amount_usd
     from
-        {{ date_snapshot('transactions_snapshot', 'transaction_id') }} tr
+        {{ ref('int_transactions') }} tr
         join {{ ref('stg_deel_public__repayments') }} r
             on r.repayment_id = tr.repayment_id
         join {{ ref('stg_deel_public__advances') }} a

@@ -89,7 +89,7 @@ view: attribution {
         when ${TABLE}."UTM_MEDIUM" = 'paid-company-listing' then 'paid-company-listing'
         when ${TABLE}."UTM_MEDIUM" = 'sponsored-newsletter' then 'sponsored-newsletter'
         when ${TABLE}."UTM_MEDIUM" = 'paid-content-syndication' then 'paid-content-syndication'
-        when ${TABLE}."UTM_MEDIUM" in ('article','display','native-ads','paid-lead-buy','paid-video','podcast') then 'other_paid'
+        when ${TABLE}."UTM_MEDIUM" in ('article','display','native-ads','paid-lead-buy','paid-video','podcast','sponsored-post') then 'other_paid'
         --old utm sources. They will be supported until 1st of August.
         when ${TABLE}."UTM_MEDIUM" = 'cpc' and ${TABLE}."UTM_SOURCE" = 'google' then 'paid-search / google'
         when ${TABLE}."UTM_MEDIUM" in ('cpc', 'cpm', 'paid', 'paidsocial') and ${TABLE}."UTM_SOURCE" in ('facebook', 'Facebook') then 'paid-social / facebook'

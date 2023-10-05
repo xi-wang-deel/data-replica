@@ -732,6 +732,13 @@ explore: fact_background_checks {
     # keeping many_to_one in case it will be allowed at some point to have multiple background checks for a single contract
     relationship: many_to_one
   }
+
+  join: manual_vs_product_background_checks {
+    from: manual_vs_product_background_checks
+    type: full_outer
+    sql_on:  ${fact_background_checks.background_check_id} = ${manual_vs_product_background_checks.background_check_id};;
+    relationship: one_to_one
+  }
 }
 
 explore: dim_background_check_retention {

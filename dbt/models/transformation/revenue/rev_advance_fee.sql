@@ -20,7 +20,7 @@ with final as (
         a.discount_rate,
         abs(a.discount_amount) as amount_usd
     from
-        {{ date_snapshot('transactions_snapshot', 'transaction_id') }} tr
+        {{ ref('int_transactions') }} tr
         join {{ ref('stg_deel_public__advances') }} a
             on a.advance_id = tr.advance_id
     where

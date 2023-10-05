@@ -75,7 +75,9 @@ explore: fact_gp_employments_activity {
     relationship: many_to_one
     sql_on: ${fact_gp_employments_activity.contract_oid} = ${dim_gp_employments.contract_oid} ;;
   }
+
   join: dim_gp_entities {
+    view_label: ""
     type: left_outer
     relationship: many_to_one
     sql_on: ${fact_gp_employments_activity.payroll_legal_entity_id} = ${dim_gp_entities.payroll_legal_entity_id} ;;
@@ -87,7 +89,7 @@ explore: fact_gp_employments_activity {
     sql_on: ${fact_gp_employments_activity.organization_id} = ${dim_organization.organization_id} ;;
   }
 
-  join: payslips{
+  join: payslips {
     view_label: "Payslips of Active Contracts"
     from: fact_payslips
     type: left_outer
@@ -95,7 +97,7 @@ explore: fact_gp_employments_activity {
     relationship: many_to_many
   }
 
-  join: dim_public_files{
+  join: dim_public_files {
     view_label: "GP MSAs"
     from: dim_public_files
     type: left_outer
@@ -103,6 +105,12 @@ explore: fact_gp_employments_activity {
     relationship: many_to_many
   }
 
+  join: dim_profile {
+    view_label: "Employee Profile Information"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${dim_gp_employments.contractor_profile_id} = ${dim_profile.profile_id} ;;
+  }
 
 }
 

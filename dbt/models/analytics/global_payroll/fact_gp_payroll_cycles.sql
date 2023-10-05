@@ -25,7 +25,6 @@ calendar_comparison as (
         datediff(hour, first_payroll_published_at, first_payroll_processed_at) as hours_between_published_processed,
         datediff(hour, first_payroll_processed_at, first_payroll_approved_at) as hours_between_processed_approved
     from gp_calendar
-    where payroll_calendar_id is not null
 ),
 
 final as (
@@ -128,6 +127,7 @@ final as (
         gp_calendar.is_soft_gp_enabled,
 
         -- Dates
+        gp_calendar.payroll_event_created_at,
         gp_calendar.cycle_start_date,
         gp_calendar.cycle_end_date,
         gp_calendar.expected_payroll_submission_date,

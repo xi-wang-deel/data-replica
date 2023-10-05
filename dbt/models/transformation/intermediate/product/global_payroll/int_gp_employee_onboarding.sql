@@ -30,10 +30,9 @@ gp_employees_via_integration as (
     left join {{ ref('stg_deel_public__organizations') }} as o
         on o.organization_id = i.organization_id
     where
-        r._fivetran_deleted
-        and r.type = 'GP_EMPLOYEE'
-        and i.type in ('HIBOB', 'BAMBOOHR', 'UKG', 'WORKDAY')
-        and i.status = 'READY'
+        r.type = 'gp_employee'
+        and i.type in ('hibob', 'bamboohr', 'ukg', 'workday')
+        and i.status = 'ready'
         and r.is_synced = true
 ),
 

@@ -39,7 +39,10 @@ with final as (
         _fivetran_deleted,
         _fivetran_synced
     from {{ source('deel_public', 'advances') }}
-    where _fivetran_deleted = false
+    where
+        _fivetran_deleted = false
+        and {{ filter_out_test_profile_id('profileid') }}
+        and {{ filter_out_test_contract_id('contractid') }}
 )
 
 select *

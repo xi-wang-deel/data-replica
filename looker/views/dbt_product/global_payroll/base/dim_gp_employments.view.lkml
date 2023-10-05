@@ -1,6 +1,5 @@
 view: dim_gp_employments {
-  sql_table_name: "DBT_PRODUCT"."DIM_GP_EMPLOYMENTS"
-    ;;
+  sql_table_name: "DBT_PRODUCT"."DIM_GP_EMPLOYMENTS" ;;
 
   dimension: actual_contract_status {
     type: string
@@ -93,6 +92,26 @@ view: dim_gp_employments {
     sql: ${TABLE}."EMPLOYEE_NUMBER" ;;
   }
 
+  dimension: email_type {
+    type: string
+    sql: ${TABLE}."EMAIL_TYPE" ;;
+  }
+
+  dimension: integration_type {
+    type: string
+    sql: ${TABLE}."INTEGRATION_TYPE" ;;
+  }
+
+  dimension: has_employee_profile_logged_in {
+    type: yesno
+    sql: ${TABLE}."HAS_EMPLOYEE_PROFILE_LOGGED_IN" ;;
+  }
+
+  dimension: was_created_via_integration {
+    type: yesno
+    sql: ${TABLE}."WAS_CREATED_VIA_INTEGRATION" ;;
+  }
+
   dimension_group: first_cycle_generated_start {
     type: time
     timeframes: [
@@ -122,6 +141,67 @@ view: dim_gp_employments {
     type: yesno
     sql: ${TABLE}."IS_PAYROLL_ENTITY_SETTING_ACTIVE" ;;
   }
+
+  dimension_group: last_login_at {
+    type: time
+    timeframes: [
+      raw,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    convert_tz: no
+    datatype: date
+    sql: ${TABLE}."LAST_LOGIN_AT" ;;
+  }
+
+  dimension_group: compliance_docs_completed_at {
+    type: time
+    timeframes: [
+      raw,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    convert_tz: no
+    datatype: date
+    sql: ${TABLE}."COMPLIANCE_DOCS_COMPLETED_AT" ;;
+  }
+
+  dimension_group: additional_details_completed_at {
+    type: time
+    timeframes: [
+      raw,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    convert_tz: no
+    datatype: date
+    sql: ${TABLE}."ADDITIONAL_DETAILS_COMPLETED_AT" ;;
+  }
+
+  dimension_group: bank_details_completed_at {
+    type: time
+    timeframes: [
+      raw,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    convert_tz: no
+    datatype: date
+    sql: ${TABLE}."BANK_DETAILS_COMPLETED_AT" ;;
+  }
+
 
   dimension_group: last_cycle_generated_start {
     type: time
@@ -168,6 +248,11 @@ view: dim_gp_employments {
     sql: ${TABLE}."PAYROLL_LEGAL_ENTITY_ID" ;;
   }
 
+  dimension: gp_onboarding_emails {
+    type: string
+    sql: ${TABLE}."GP_ONBOARDING_EMAILS" ;;
+  }
+
   dimension: is_onboarded {
     type: yesno
     sql: coalesce(${contract_status} in ('in_progress', 'completed', 'scheduled'), false) ;;
@@ -175,7 +260,21 @@ view: dim_gp_employments {
 
   dimension: is_late_onboarding {
     type: yesno
-    sql: coalesce(${onboarding_completed_at_date} > ${onboarding_due_date_date}, false) as is_late ;;
+    sql: coalesce(coalesce(${onboarding_completed_at_date},current_date()) > ${onboarding_due_date_date}, false) as is_late ;;
+  }
+
+  dimension: days_to_onboard {
+    type: number
+    sql: datediff(day, ${contract_created_at_date}, ${onboarding_completed_at_date}) ;;
+  }
+
+  dimension: is_at_risk_missing_onboarding {
+    type: yesno
+    sql:
+      case
+        when ${onboarding_completed_at_date} is null and datediff(day, ${onboarding_due_date_date}, current_date()) between 0 and 7 then true
+        else false
+      end;;
   }
 
   dimension_group: starter_cycle_start {
@@ -209,28 +308,41 @@ view: dim_gp_employments {
     sql: ${TABLE}."COMPLETION_DATE" ;;
   }
 
+
+#########################
+#---CUSTOM DIMENSIONS---#
+#########################
+
+  dimension: has_bank_details {
+    type: yesno
+    sql: case when ${bank_details_completed_at_date} is not null then true else false end ;;
+    description: "Boolean for if Bank Details have been completed for this employee"
+  }
+
+  dimension: has_additional_details {
+    type: yesno
+    sql: case when ${additional_details_completed_at_date} is not null then true else false end ;;
+    description: "Boolean for if Additional Details have been completed for this employee"
+  }
+
+  dimension: has_compliance_docs {
+    type: yesno
+    sql: case when ${compliance_docs_completed_at_date} is not null then true else false end ;;
+    description: "Boolean for if compliance documents have been completed for this employee"
+  }
+
+#########################
+#--------MEASURE--------#
+#########################
+
   measure: count {
     type: count
     drill_fields: [employment_drill_fields*]
   }
 
-  measure: count_registered {
-    type: count
-    filters: [is_registered_by_icp: "yes"]
-    drill_fields: [employment_drill_fields*]
-  }
-
-  measure: count_onboarded {
-    type: count
-    filters: [is_onboarded: "yes"]
-    drill_fields: [employment_drill_fields*]
-  }
-
-  measure: count_late_onboardings {
-    type: count
-    filters: [is_late_onboarding: "yes"]
-    drill_fields: [employment_drill_fields*]
-  }
+#########################
+#---------SETS---------#
+#########################
 
   set: employment_drill_fields {
     fields: [dim_gp_entities.legal_entity_name, dim_gp_entities.country_code, name, contract_status, is_onboarded, onboarding_due_date_date, onboarding_completed_at_date]
