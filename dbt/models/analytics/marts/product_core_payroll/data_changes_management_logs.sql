@@ -38,7 +38,7 @@ final as (
         -- Booleans
         is_checked_by_prm,
         is_important,
-        if(sync_user_id = '-54322', true, false) as is_integrated_api,
+        iff(sync_user_id = '-54322', true, false) as is_integrated_api,
 
         -- Dates
         -- Timestamps
