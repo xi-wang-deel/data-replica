@@ -384,6 +384,7 @@ profile_info as (
         {{ ref('stg_deel_public__profile') }}
     where
         profile_type in ('contractor', 'client') --and profile_id > 800000
+            and domain not in ('deel', 'letsdeel')
 ),
 
 -- Profile pre-combined information
