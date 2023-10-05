@@ -4,16 +4,8 @@
 Unique identifier for each change log
 {% enddocs %}
 
-{% docs stg_deel_payroll_change_logs_change_log__audit_id %}
-Unique identifier for auditable event
-{% enddocs %}
-
 {% docs stg_deel_payroll_change_logs_change_log__legal_entity_id %}
 Employee legal entity identifier
-{% enddocs %}
-
-{% docs stg_deel_payroll_change_logs_change_log__pkey %}
-Primary Key of the record
 {% enddocs %}
 
 {% docs stg_deel_payroll_change_logs_change_log__employee_contract_oid %}
@@ -36,14 +28,6 @@ Employee legal entity name
 Country data
 {% enddocs %}
 
-{% docs stg_deel_payroll_change_logs_change_log__old_value %}
-Previous value of the updated data_point
-{% enddocs %}
-
-{% docs stg_deel_payroll_change_logs_change_log__new_value %}
-Current value of the updated data_point
-{% enddocs %}
-
 {% docs stg_deel_payroll_change_logs_change_log__status %}
 Status of the change log
 {% enddocs %}
@@ -54,6 +38,10 @@ Determines if PRM checked new values of such a record
 
 {% docs stg_deel_payroll_change_logs_change_log__is_important %}
 Determines if we should highlight the record on the frontend
+{% enddocs %}
+
+{% docs stg_deel_payroll_change_logs_change_log__is_integrated_api %}
+Boolean field to identify if the employee data change was done by API 
 {% enddocs %}
 
 {% docs stg_deel_payroll_change_logs_change_log__created_at %}

@@ -19,14 +19,6 @@ models:
           - unique
           - not_null
 
-      - name: audit_id
-        description: |
-          {{ doc("stg_deel_payroll_change_logs_change_log__audit_id") }}
-
-      - name: pkey
-        description: |
-          {{ doc("stg_deel_payroll_change_logs_change_log__pkey") }}
-
       - name: employment_country_code
         description: |
           {{ doc("stg_deel_payroll_change_logs_change_log__employment_country_code") }}
@@ -59,13 +51,9 @@ models:
         description: |
           {{ doc("stg_deel_payroll_change_logs_change_log__is_important") }}
 
-      - name: old_value
+      - name: is_integrated_api
         description: |
-          {{ doc("stg_deel_payroll_change_logs_change_log__old_value") }}
-
-      - name: new_value
-        description: |
-          {{ doc("stg_deel_payroll_change_logs_change_log__new_value") }}
+          {{ doc("stg_deel_payroll_change_logs_change_log__is_integrated_api") }}
 
       - name: status
         description: |

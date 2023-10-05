@@ -22,9 +22,7 @@ final as (
     select
         -- IDs
         s.id as change_log_id,
-        s.audit_id,
         s.legal_entity_id,
-        s.pkey,
         s.employee_contract_oid,
         s.data_point_id,
         s.sync_user_id,
@@ -32,14 +30,13 @@ final as (
         -- Strings
         s.legal_entity_name,
         s.country as employment_country_code,
-        s.old_value,
-        s.new_value,
         s.status,
 
         -- Numerics
         -- Booleans
         s.is_checked_by_prm,
         s.is_important,
+        iff(s.sync_user_id = '-54322', true, false) as is_integrated_api,
 
         -- Dates
         -- Timestamps
