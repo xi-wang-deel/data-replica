@@ -3,7 +3,7 @@ version: 2
 models:
   - name: int_change_log_data_points_joined
     description: |
-      Data Owner: Yujun Liu
+      Data Owner: Joao Ducatti, Payroll Analytics
 
       DEV Owner: Core Payroll
 
@@ -12,42 +12,74 @@ models:
     columns:
       - name: change_log_id
         description: |
-          {{ doc("deel_payroll_change_logs_change_log__id") }}
+          {{ doc("stg_deel_payroll_change_logs_change_log__change_log_id") }}
         tests:
           - unique
           - not_null
 
+      - name: audit_id
+        description: |
+          {{ doc("stg_deel_payroll_change_logs_change_log__audit_id") }}
+
       - name: pkey
         description: |
-          {{ doc("deel_payroll_change_logs_change_log__pkey") }}
+          {{ doc("stg_deel_payroll_change_logs_change_log__pkey") }}
 
       - name: employment_country_code
         description: |
-          {{ doc("deel_payroll_change_logs_change_log__country") }}
+          {{ doc("stg_deel_payroll_change_logs_change_log__employment_country_code") }}
 
       - name: legal_entity_id
         description: |
-          {{ doc("deel_payroll_change_logs_change_log__legal_entity_id") }}
+          {{ doc("stg_deel_payroll_change_logs_change_log__legal_entity_id") }}
 
       - name: legal_entity_name
         description: |
-          {{ doc("deel_payroll_change_logs_change_log__legal_entity_name") }}
+          {{ doc("stg_deel_payroll_change_logs_change_log__legal_entity_name") }}
 
       - name: employee_contract_oid
         description: |
-          {{ doc("deel_payroll_change_logs_change_log__employee_contract_oid") }}
+          {{ doc("stg_deel_payroll_change_logs_change_log__employee_contract_oid") }}
 
       - name: data_point_id
         description: |
-          {{ doc("deel_payroll_change_logs_change_log__data_point_id") }}
+          {{ doc("stg_deel_payroll_change_logs_change_log__data_point_id") }}
 
       - name: is_checked_by_prm
         description: |
-          {{ doc("deel_payroll_change_logs_change_log__is_checked_by_prm") }}
+          {{ doc("stg_deel_payroll_change_logs_change_log__is_checked_by_prm") }}
+
+      - name: is_important
+        description: |
+          {{ doc("stg_deel_payroll_change_logs_change_log__is_important") }}
+
+      - name: old_value
+        description: |
+          {{ doc("stg_deel_payroll_change_logs_change_log__old_value") }}
+
+      - name: new_value
+        description: |
+          {{ doc("stg_deel_payroll_change_logs_change_log__new_value") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_payroll_change_logs_change_log__status") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_payroll_change_logs_change_log__created_at") }}
+
+      - name: audit_clk_at
+        description: |
+          {{ doc("stg_deel_payroll_change_logs_change_log__audit_clk_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_payroll_change_logs_change_log__updated_at") }}
 
       - name: last_checked_at
         description: |
-          last time the data change was checked by a PRM
+          {{ doc("stg_deel_payroll_change_logs_change_log__last_checked_at") }}
 
       - name: data_point_name
         description: |
@@ -55,7 +87,7 @@ models:
 
   - name: int_eor_payroll_events
     description: |
-      Data Owner: Yujun Liu, Payroll Analytics
+      Data Owner: Joao Ducatti, Payroll Analytics
       Slack Channel ID: C05BGTUMZ9Q
 
       DEV Owner: Core Payroll
@@ -70,7 +102,7 @@ models:
 
   - name: int_eor_one_off_payments
     description: |
-      Data Owner: Yujun Liu, Payroll Analytics
+      Data Owner: Joao Ducatti, Payroll Analytics
       Slack Channel ID: C05BGTUMZ9Q
 
       DEV Owner: Core Payroll
