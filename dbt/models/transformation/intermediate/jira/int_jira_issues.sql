@@ -76,8 +76,11 @@ status as (
 ),
 
 source_epic as (
-    select *
-    from {{ ref('stg_jira_deel__epic') }}
+    select e.*
+    from {{ ref('stg_jira_deel__epic') }} as e
+    left join issue as i
+        on e.epic_issue_id = i.issue_id
+    where i._fivetran_deleted = false
 ),
 
 comment as (
