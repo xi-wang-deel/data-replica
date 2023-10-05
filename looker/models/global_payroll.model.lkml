@@ -160,6 +160,13 @@ explore: fact_gp_payroll_cycles {
     sql_on: ${fact_gp_payroll_cycles.payroll_event_id} = ${payroll_packages.payroll_event_external_id} ;;
   }
 
+  join: gross_to_net_payroll_reports {
+    view_label: "Deel G2N report"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${fact_gp_payroll_cycles.payroll_event_id} = ${gross_to_net_payroll_reports.payroll_event_id} ;;
+  }
+
   join: dim_gp_entities {
     type: left_outer
     relationship: many_to_one
