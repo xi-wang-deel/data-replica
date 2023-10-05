@@ -19,23 +19,6 @@ models:
         - name: issue_id
           description: Ticket identifier to link it to other tables
 
-
-    - name: dim_jira_product_bugs
-      description: |
-        Owner: Javier Gamboa
-        Table for Product team to assign each Bug Ticket to an especific team based on team_handling & Board fields
-
-      columns:
-        - name: issue_id
-          description: PK
-          tests:
-            - unique
-            - not_null
-        - name: bug_type
-          description: Bug assigned Category (CS-DEV Admin, CS-DEV EOR, CS-DEV Contracts, CS-DEV Payments, CS-DEV Integrations, Admin, Payments or Contracts)
-        - name: created_at
-          description: Timestamp for ticket creation
-
     - name: dim_jira_status_aggregation
       description: "Table to calculate the days a ticket spent in each status"
       columns:

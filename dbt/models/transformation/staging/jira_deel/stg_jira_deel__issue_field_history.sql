@@ -17,14 +17,16 @@ with issue_field_history as (
         is_active,
         author_id,
         _fivetran_synced
-    from {{ source('jira', 'issue_field_history') }}
+    from
+        {{ source('jira', 'issue_field_history') }}
 ),
 
 issue_fields_that_matter as (
     select
         field_id,
         issue_id
-    from issue_field_history
+    from
+        issue_field_history
     where value is not null
     group by 1, 2
 ),

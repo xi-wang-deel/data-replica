@@ -5,7 +5,8 @@
     unique_key = 'jira_issues_changelog_id',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'jira',
-    tags = ['jira']
+    tags = ['jira'],
+    persist_docs={"relation": true, "columns": true}
 ) }}
 
 with final as (
@@ -26,7 +27,7 @@ with final as (
         {{ ref('int_jira_issues') }} as ji
         left join {{ ref('int_jira_changelogs') }} as c
             on ji.issue_id = c.issue_id
-        left join {{ ref('jira_sprints_history') }} as sh
+        left join {{ ref('int_jira_sprints_history') }} as sh
             on ji.issue_id = sh.issue_id
     where
         sh.sprint_id is not null

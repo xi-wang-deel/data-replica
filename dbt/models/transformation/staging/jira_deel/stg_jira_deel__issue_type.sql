@@ -19,7 +19,8 @@ with final as (
         description,
         subtask,
         _fivetran_synced
-    from {{ source('jira', 'issue_type') }}
+    from
+        {{ source('jira', 'issue_type') }}
 )
 
 select *

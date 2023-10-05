@@ -18,7 +18,8 @@ with final as (
         is_active,
         author_id,
         _fivetran_synced
-    from {{ source('jira', 'issue_multiselect_history') }}
+    from
+        {{ source('jira', 'issue_multiselect_history') }}
 )
 
 select *

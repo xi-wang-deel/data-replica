@@ -14,7 +14,8 @@ with final as (
         name,
         description,
         _fivetran_synced
-    from {{ source('jira', 'resolution') }}
+    from
+        {{ source('jira', 'resolution') }}
 )
 
 select *

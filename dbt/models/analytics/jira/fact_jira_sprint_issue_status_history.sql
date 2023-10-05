@@ -5,7 +5,8 @@
     unique_key = 'jira_sprint_issue_status_history_id',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'jira',
-    tags = ['jira']
+    tags = ['jira'],
+    persist_docs={"relation": true, "columns": true}
 ) }}
 
 with status_changelogs as (
@@ -27,8 +28,8 @@ sprints as (
         c.status_update,
         c.field_updated_at
     from
-        {{ ref('jira_sprints_history') }} as sh
-        left join {{ ref('fact_jira_issues') }} ji
+        {{ ref('int_jira_sprints_history') }} as sh
+        left join {{ ref('fact_jira_issues') }} as ji
             on sh.issue_id = ji.issue_id
         left join status_changelogs as c
            on c.sprint_id = sh.sprint_id

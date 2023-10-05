@@ -20,7 +20,8 @@ with final as (
         goal,
         _fivetran_deleted,
         state
-    from {{ source('jira', 'sprint') }}
+    from
+        {{ source('jira', 'sprint') }}
 )
 
 select *

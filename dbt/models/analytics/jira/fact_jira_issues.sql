@@ -4,7 +4,8 @@
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'jira',
-    tags = ['jira']
+    tags = ['jira'],
+    persist_docs={"relation": true, "columns": true}
 ) }}
 
 with int_jira_issues as (
@@ -62,7 +63,7 @@ slas as (
         sla.sla_name,
         sla.is_sla_breached
     from
-        {{ ref('fact_jira_slas') }} as sla
+        {{ ref('int_jira_slas') }} as sla
 ),
 
 core_ops_slas as (

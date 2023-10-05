@@ -19,7 +19,8 @@ with final as (
         updated,
         is_public,
         _fivetran_synced
-    from {{ source('jira', 'comment') }}
+    from
+        {{ source('jira', 'comment') }}
 )
 
 select *

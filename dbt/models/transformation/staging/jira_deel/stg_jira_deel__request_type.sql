@@ -17,7 +17,8 @@ with final as (
         issue_type_id,
         project_id,
         _fivetran_synced
-    from {{ source('jira', 'request_type') }}
+    from
+        {{ source('jira', 'request_type') }}
 )
 
 select *

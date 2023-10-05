@@ -13,7 +13,8 @@ with final as (
         user_id,
         group_name,
         _fivetran_synced
-    from {{ source('jira', 'user_group') }}
+    from
+        {{ source('jira', 'user_group') }}
 )
 
 select *

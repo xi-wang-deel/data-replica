@@ -25,7 +25,8 @@ with final as (
         description,
         _fivetran_deleted,
         _fivetran_synced
-    from {{ source('jira', 'project') }}
+    from
+        {{ source('jira', 'project') }}
 )
 
 select *

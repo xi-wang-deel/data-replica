@@ -16,7 +16,8 @@ with final as (
         summary as epic_name,
         done,
         _fivetran_synced
-    from {{ source('jira', 'epic') }}
+    from
+        {{ source('jira', 'epic') }}
 )
 
 select *

@@ -1,3 +1,5 @@
+-- int_jira_sprints_history.sql
+
 {{ config(
     materialized = "table",
     schema = "jira",
@@ -84,5 +86,6 @@ issue_last_status_in_sprint as (
 select
     {{ dbt_utils.surrogate_key(['c.issue_id', 'c.sprint_name']) }} as sprint_history_pk_id,
     c.*
-from issue_last_status_in_sprint c
+from
+    issue_last_status_in_sprint c
 order by issue_id asc, sprint_name desc

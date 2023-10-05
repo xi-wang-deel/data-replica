@@ -4,7 +4,8 @@
     materialized = "table",
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = "jira",
-    tags = ["jira"]
+    tags = ["jira"],
+    persist_docs={"relation": true, "columns": true}
 ) }}
 
 
@@ -23,6 +24,8 @@ select distinct
     jsp.issue_sprint_status_created,
     jsp.diff_to_newest_sprint,
     jsp.issue_added_during_sprint
-from {{ ref('jira_sprints_history') }} as jsp
+
+from
+    {{ ref('int_jira_sprints_history') }} as jsp
 
 

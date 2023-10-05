@@ -40,7 +40,8 @@ with final as (
         security_level,
         _fivetran_deleted,
         _fivetran_synced
-    from {{ source('jira', 'issue') }} -- noqa: PRS
+    from
+        {{ source('jira', 'issue') }} -- noqa: PRS
 )
 
 select *

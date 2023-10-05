@@ -2,12 +2,21 @@
     materialized = "table",
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = "jira",
-    tags = ["jira"]
+    tags = ["jira"],
+    persist_docs={"relation": true, "columns": true}
 ) }}
 
-select
-    issue_id,
-    board_id,
-    board_name,
-    board_type
-from {{ ref('jira_boards') }}
+with boards as (
+    select
+        ib.issue_id as issue_id,
+        b.board_id,
+        b.board_name,
+        b.board_type
+    from
+        {{ ref('stg_jira_deel__issue_board') }} as ib
+        left join {{ ref('stg_jira_deel__board') }} as b
+            on b.board_id = ib.board_id
+)
+
+select *
+    from boards

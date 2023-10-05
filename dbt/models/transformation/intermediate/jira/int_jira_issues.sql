@@ -143,8 +143,8 @@ user_group_array as (
         listagg(g.group_name, ', ') as user_groups
     from
         jira_user u
-    left join jira_user_group g
-        on u.id = g.user_id
+        left join jira_user_group g
+            on u.id = g.user_id
     where g.group_name in ('Customer Support', 'product', 'Payroll Managers', 'Sales', 'Customer Success', 'Expansion Operations',
         'FinCrime Operations', 'Business Operation', 'People Team', 'Finance', 'FinTech & Platform Ops', 'Data & Analytics', 'Growth Team',
         'CX App & Automation Ops', 'Legal Operations', 'Core Ops', 'Global Mobility', 'Employee Experience', 'HR Experience', 'Revenue Operations',
@@ -184,38 +184,38 @@ issues_preliminary as ( --preliminary issues join to use key fields in other CTE
 
     from -- noqa: PRS
         issue as ji
-    left join resolution as re
-        on re.id = ji.resolution
-    left join project as pr
-        on pr.id = ji.project
-    left join project_category as proy
-        on pr.project_category_id = proy.id
-    left join priority as prio
-        on prio.id = ji.priority
-    left join status as st
-        on st.id = ji.status
-    left join status_category as sc
-        on sc.id = st.status_category_id
-    left join issue_type as it
-        on it.id = ji.issue_type
-    left join jira_user as u
-        on u.id = ji.assignee
-    left join jira_user as u2
-        on u2.id = pr.lead_id
-    left join jira_user as u3
-        on u3.id = ji.reporter
-    left join jira_user_group as gr
-        on gr.user_id = u.id
-        and lower(gr.group_name) = 'dev'
-    left join jira_user_group as gr3
-        on gr3.user_id = u3.id
-        and gr3.group_name in ('Employee Experience', 'HR Experience')
-    left join request as req
-        on req.issue_id = ji.issue_id
-    left join request_type as rt
-        on rt.request_id = req.request_type_id
-    left join user_group_array as uga_rep
-        on uga_rep.user_id = ji.reporter
+        left join resolution as re
+            on re.id = ji.resolution
+        left join project as pr
+            on pr.id = ji.project
+        left join project_category as proy
+            on pr.project_category_id = proy.id
+        left join priority as prio
+            on prio.id = ji.priority
+        left join status as st
+            on st.id = ji.status
+        left join status_category as sc
+            on sc.id = st.status_category_id
+        left join issue_type as it
+            on it.id = ji.issue_type
+        left join jira_user as u
+            on u.id = ji.assignee
+        left join jira_user as u2
+            on u2.id = pr.lead_id
+        left join jira_user as u3
+            on u3.id = ji.reporter
+        left join jira_user_group as gr
+            on gr.user_id = u.id
+            and lower(gr.group_name) = 'dev'
+        left join jira_user_group as gr3
+            on gr3.user_id = u3.id
+            and gr3.group_name in ('Employee Experience', 'HR Experience')
+        left join request as req
+            on req.issue_id = ji.issue_id
+        left join request_type as rt
+            on rt.request_id = req.request_type_id
+        left join user_group_array as uga_rep
+            on uga_rep.user_id = ji.reporter
 ),
 
 active_issue_field_history_fields as ( --retrieve all active_issue_field_history fields
@@ -430,14 +430,14 @@ active_issue_field_history_fields as ( --retrieve all active_issue_field_history
 
     from
         active_issue_field_history as ifh
-    left join field_option as fo
-           on fo.id::string = ifh.value::string
-    left join jira_user as u
-           on ifh.author_id = u.id
-    left join jira_user as u3
-           on ifh.value = u3.id
-    left join {{ ref('stg_zendesk_support_deel__users') }} as u2
-           on u2.user_id::string = ifh.value::string
+        left join field_option as fo
+               on fo.id::string = ifh.value::string
+        left join jira_user as u
+               on ifh.author_id = u.id
+        left join jira_user as u3
+               on ifh.value = u3.id
+        left join {{ ref('stg_zendesk_support_deel__users') }} as u2
+               on u2.user_id::string = ifh.value::string
     where ifh.field_id in ('customfield_10460', 'customfield_10461', 'customfield_10440', 'customfield_10443', 'customfield_10462', 'customfield_10466', 'customfield_10441', 'customfield_10449', 'customfield_10438', 'customfield_10444', 'customfield_10442', 'customfield_10453', 'customfield_10665', 'customfield_10705', ---OSHD_SubCategory
                         'customfield_10749', 'customfield_10706', 'customfield_10748', 'customfield_10747', 'customfield_10708', 'customfield_10714', 'customfield_10709', 'customfield_10712', 'customfield_10717', 'customfield_10707', 'customfield_10711', 'customfield_10716', 'customfield_10713', 'customfield_10715', 'customfield_10828', ---OSHD_SubCategory2
                         'customfield_10777', 'customfield_12443', 'customfield_10627', 'customfield_11213', 'customfield_12413', 'customfield_10779', 'customfield_10883', 'customfield_10980', 'customfield_10460', 'customfield_10461', 'customfield_10463', 'customfield_10675', 'customfield_10441', 'customfield_10788', 'customfield_10787', 'customfield_10438', 'customfield_10444', 'customfield_10442', 'customfield_10453', 'customfield_10454', 'customfield_10615', 'customfield_12456', 'customfield_10937', 'customfield_10611', -- SOP_escalation_category
@@ -475,8 +475,8 @@ active_issue_multiselect_history_fields as ( --retrieve all active_issue_multise
 
     from
         active_issue_multiselect_history as mh
-    left join field_option as fo
-        on fo.id::string = mh.value::string
+        left join field_option as fo
+            on fo.id::string = mh.value::string
     where mh.field_id in ('customfield_10895', 'customfield_10927',--go_to_market_project2
                         'customfield_12541',--global_mobility_project
                         'customfield_12729', --product_feedback_project
@@ -493,8 +493,8 @@ issue_field_history_fields as ( --retrieve all issue_field_history fields
 
     from
         issue_field_history as ifh
-    left join field_option as fo
-        on fo.id::string = ifh.value::string
+        left join field_option as fo
+            on fo.id::string = ifh.value::string
     where ifh.field_id in ('assignee', 'customfield_11025')
         and ifh.value is not null
     group by 1
@@ -542,10 +542,10 @@ linked_issues_fields as (--retrieve all issue_link fields
 
     from
         issue_link as il
-    left join active_issue_field_history_fields as aifhf
-        on aifhf.issue_id = il.related_issue_id
-    left join issues_preliminary as ji2
-        on ji2.issue_id = il.related_issue_id
+        left join active_issue_field_history_fields as aifhf
+            on aifhf.issue_id = il.related_issue_id
+        left join issues_preliminary as ji2
+            on ji2.issue_id = il.related_issue_id
     group by 1
 ),
 
@@ -559,8 +559,8 @@ parent_child_issues_fields as (--retrieve all aggregations by parent_id
 
     from
         issues_preliminary as ji
-    left join int_jira_changelogs_fields as ijcf
-        on ji.issue_id = ijcf.issue_id
+        left join int_jira_changelogs_fields as ijcf
+            on ji.issue_id = ijcf.issue_id
     group by 1
 ),
 
@@ -583,28 +583,28 @@ epics_fields as (--retrieve all Epics info by epic_key/child&parent
 
     from
         issue as ji0
-    left join source_epic as ep
-        on ep.epic_key = ji0.key
-    left join active_issue_field_history_fields as aifhf
-        on aifhf.issue_id = ji0.issue_id
-    left join source_epic as ep1
-        on aifhf.epic_value::string = ep1.epic_issue_id::string
-    left join issue as ji4
-        on ji0.parent_id = ji4.issue_id
-        and ji0.parent_id is not null
-    left join issue as ji3
-        on ji4.parent_id = ji3.issue_id
-        and ji4.parent_id is not null
-    left join issue as ji2
-        on ji3.parent_id = ji2.issue_id
-        and ji3.parent_id is not null
-    left join issue as ji
-        on ji2.parent_id = ji.issue_id
-        and ji2.parent_id is not null
-    left join source_epic as ep2
-        on ep2.epic_key = coalesce(ji.key, ji2.key, ji3.key, ji4.key)
-    left join int_jira_changelogs_fields as ijc
-        on ijc.issue_id = coalesce(try_cast(aifhf.epic_value as integer), ji4.issue_id, ep1.epic_issue_id)
+        left join source_epic as ep
+            on ep.epic_key = ji0.key
+        left join active_issue_field_history_fields as aifhf
+            on aifhf.issue_id = ji0.issue_id
+        left join source_epic as ep1
+            on aifhf.epic_value::string = ep1.epic_issue_id::string
+        left join issue as ji4
+            on ji0.parent_id = ji4.issue_id
+            and ji0.parent_id is not null
+        left join issue as ji3
+            on ji4.parent_id = ji3.issue_id
+            and ji4.parent_id is not null
+        left join issue as ji2
+            on ji3.parent_id = ji2.issue_id
+            and ji3.parent_id is not null
+        left join issue as ji
+            on ji2.parent_id = ji.issue_id
+            and ji2.parent_id is not null
+        left join source_epic as ep2
+            on ep2.epic_key = coalesce(ji.key, ji2.key, ji3.key, ji4.key)
+        left join int_jira_changelogs_fields as ijc
+            on ijc.issue_id = coalesce(try_cast(aifhf.epic_value as integer), ji4.issue_id, ep1.epic_issue_id)
     group by 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14
 ),
 
@@ -623,8 +623,8 @@ sla_starting_timer as (--retrieve SLA info
         iff(datediff('day',coalesce(rs.last_reopening, ji.created_at),current_date()) > 30, ' 30 days +', to_char(coalesce(rs.last_reopening, ji.created_at),'yyyy-mm-dd')) as sla_starting_timer_category
     from
         issues_preliminary as ji
-    left join int_jira_changelogs_fields as rs
-        on ji.issue_id = rs.issue_id
+        left join int_jira_changelogs_fields as rs
+            on ji.issue_id = rs.issue_id
 ),
 
 first_response_time as (--retrieve aggregated custom FRT/comments after SLA was triggered
@@ -635,8 +635,8 @@ first_response_time as (--retrieve aggregated custom FRT/comments after SLA was 
         count(co.id) as number_of_comments
     from
         sla_starting_timer as ji
-    left join comment as co
-        on co.issue_id = ji.issue_id
+        left join comment as co
+            on co.issue_id = ji.issue_id
     where
         ji.sla_starting_timer < co.created
     group by 1,2
@@ -1056,30 +1056,30 @@ final as ( -- final to combine all CTEs
 
     from
         issues_preliminary as ilsp
-    left join active_issue_field_history_fields as aifhf
-        on aifhf.issue_id = ilsp.issue_id
-    left join active_issue_multiselect_history_fields as aimfhf
-        on aimfhf.issue_id = ilsp.issue_id
-    left join issue_field_history_fields as ifhf
-        on ifhf.issue_id = ilsp.issue_id
-    left join int_jira_changelogs_fields as ijcf
-        on ijcf.issue_id = ilsp.issue_id
-    left join active_labels_array as ala
-        on ala.issue_id = ilsp.issue_id
-    left join linked_issues_fields as lif
-        on lif.issue_id = ilsp.issue_id
-    left join parent_child_issues_fields as pcif
-        on pcif.parent_id = ilsp.issue_id
-    left join multiselect_events_inserted_at as bti
-        on bti.issue_id = ilsp.issue_id
-    left join epics_fields as ef
-        on ilsp.issue_id = ef.epic_issue_id
-    left join first_response_time as frt
-        on frt.issue_id = ilsp.issue_id
-    left join last_comment as lc
-        on lc.issue_id = ilsp.issue_id
-    left join sla_starting_timer as sst
-        on sst.issue_id = ilsp.issue_id
+        left join active_issue_field_history_fields as aifhf
+            on aifhf.issue_id = ilsp.issue_id
+        left join active_issue_multiselect_history_fields as aimfhf
+            on aimfhf.issue_id = ilsp.issue_id
+        left join issue_field_history_fields as ifhf
+            on ifhf.issue_id = ilsp.issue_id
+        left join int_jira_changelogs_fields as ijcf
+            on ijcf.issue_id = ilsp.issue_id
+        left join active_labels_array as ala
+            on ala.issue_id = ilsp.issue_id
+        left join linked_issues_fields as lif
+            on lif.issue_id = ilsp.issue_id
+        left join parent_child_issues_fields as pcif
+            on pcif.parent_id = ilsp.issue_id
+        left join multiselect_events_inserted_at as bti
+            on bti.issue_id = ilsp.issue_id
+        left join epics_fields as ef
+            on ilsp.issue_id = ef.epic_issue_id
+        left join first_response_time as frt
+            on frt.issue_id = ilsp.issue_id
+        left join last_comment as lc
+            on lc.issue_id = ilsp.issue_id
+        left join sla_starting_timer as sst
+            on sst.issue_id = ilsp.issue_id
 )
 
 select *

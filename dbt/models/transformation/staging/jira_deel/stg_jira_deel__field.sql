@@ -16,7 +16,8 @@ with final as (
         is_array,
         _fivetran_deleted,
         _fivetran_synced
-    from {{ source('jira', 'field') }}
+    from
+        {{ source('jira', 'field') }}
 )
 
 select *

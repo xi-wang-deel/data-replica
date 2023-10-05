@@ -15,7 +15,8 @@ with final as (
         service_desk_id,
         link,
         _fivetran_synced
-    from {{ source('jira', 'request') }}
+    from
+        {{ source('jira', 'request') }}
 )
 
 select *

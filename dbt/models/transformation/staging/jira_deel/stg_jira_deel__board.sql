@@ -15,7 +15,8 @@ with final as (
         type as board_type,
         _fivetran_synced,
         _fivetran_deleted
-    from {{ source('jira', 'board') }}
+    from
+        {{ source('jira', 'board') }}
 )
 
 select *

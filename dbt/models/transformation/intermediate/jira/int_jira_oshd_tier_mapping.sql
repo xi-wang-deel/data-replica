@@ -152,8 +152,8 @@ active_issue_field_history_fields as ( --active_issue_field_history
         active_issue_field_history as ifh
         left join field_option as fo
             on fo.id::string = ifh.value::string
-    and ifh.field_id in ('customfield_10010', 'customfield_12657', 'customfield_12656')
-    and ifh.value is not null
+            and ifh.field_id in ('customfield_10010', 'customfield_12657', 'customfield_12656')
+            and ifh.value is not null
     group by 1
 ),
 ------------------------------------- reviewed_line reference
@@ -233,7 +233,8 @@ updated_oshd_tiers as (
                     and deel_card_oshd_tier_3 is null
                 ) then 'Tier 3'
             end as deel_undefined_card_and_advance_oshd_tier_3
-    from issues as i
+    from
+        issues as i
         left join active_issue_field_history_fields as aifhf ---
             on i.issue_id = aifhf.issue_id
 ),
@@ -411,10 +412,10 @@ contracts_core_oshd_tier as (
         end as contracts_core_oshd_tier
     from
         int_jira_changelogs_fields as th
-    left join issues as i
-        on th.issue_id = i.issue_id
-    left join active_issue_field_history_fields as aifhf
-        on aifhf.issue_id = i.issue_id
+        left join issues as i
+            on th.issue_id = i.issue_id
+        left join active_issue_field_history_fields as aifhf
+            on aifhf.issue_id = i.issue_id
 ),
 
 extra_oshd_tier as (
@@ -446,10 +447,10 @@ extra_oshd_tier as (
         end as extra_oshd_tier
     from
         int_jira_changelogs_fields as th
-    left join issues as i
-        on th.issue_id = i.issue_id
-    left join active_issue_field_history_fields as aifhf
-        on aifhf.issue_id = i.issue_id
+        left join issues as i
+            on th.issue_id = i.issue_id
+        left join active_issue_field_history_fields as aifhf
+            on aifhf.issue_id = i.issue_id
 ),
 
 shield_oshd_tier as (
@@ -481,10 +482,10 @@ shield_oshd_tier as (
         end as shield_oshd_tier
     from
         int_jira_changelogs_fields as th
-    left join issues as i
-        on th.issue_id = i.issue_id
-    left join active_issue_field_history_fields as aifhf
-        on aifhf.issue_id = i.issue_id
+        left join issues as i
+            on th.issue_id = i.issue_id
+        left join active_issue_field_history_fields as aifhf
+            on aifhf.issue_id = i.issue_id
 ),
 
 integrations_oshd_tier as (
@@ -639,32 +640,32 @@ combine as (
         eort.eor_oshd_tier
     from
         unioned_issues as ilsp
-    left join payin_oshd_tier as piot
-        on ilsp.issue_id = piot.issue_id
-    left join updated_oshd_tiers as uot
-        on ilsp.issue_id = uot.issue_id
-    left join payout_oshd_tier as poot
-        on ilsp.issue_id = poot.issue_id
-    left join deel_card_oshd_tier as dcot
-        on ilsp.issue_id = dcot.issue_id
-    left join deel_advance_oshd_tier as daot
-        on ilsp.issue_id = daot.issue_id
-    left join onboarding_oshd_tier as oot
-        on ilsp.issue_id = oot.issue_id
-    left join platform_oshd_tier as plot
-        on ilsp.issue_id = plot.issue_id
-    left join contracts_core_oshd_tier as ccot
-        on ilsp.issue_id = ccot.issue_id
-    left join extra_oshd_tier as eot
-        on ilsp.issue_id = eot.issue_id
-    left join shield_oshd_tier as sot
-        on ilsp.issue_id = sot.issue_id
-    left join integrations_oshd_tier as iot
-        on ilsp.issue_id = iot.issue_id
-    left join api_oshd_tier as aot
-        on ilsp.issue_id = aot.issue_id
-    left join eor_oshd_tier as eort
-        on ilsp.issue_id = eort.issue_id
+        left join payin_oshd_tier as piot
+            on ilsp.issue_id = piot.issue_id
+        left join updated_oshd_tiers as uot
+            on ilsp.issue_id = uot.issue_id
+        left join payout_oshd_tier as poot
+            on ilsp.issue_id = poot.issue_id
+        left join deel_card_oshd_tier as dcot
+            on ilsp.issue_id = dcot.issue_id
+        left join deel_advance_oshd_tier as daot
+            on ilsp.issue_id = daot.issue_id
+        left join onboarding_oshd_tier as oot
+            on ilsp.issue_id = oot.issue_id
+        left join platform_oshd_tier as plot
+            on ilsp.issue_id = plot.issue_id
+        left join contracts_core_oshd_tier as ccot
+            on ilsp.issue_id = ccot.issue_id
+        left join extra_oshd_tier as eot
+            on ilsp.issue_id = eot.issue_id
+        left join shield_oshd_tier as sot
+            on ilsp.issue_id = sot.issue_id
+        left join integrations_oshd_tier as iot
+            on ilsp.issue_id = iot.issue_id
+        left join api_oshd_tier as aot
+            on ilsp.issue_id = aot.issue_id
+        left join eor_oshd_tier as eort
+            on ilsp.issue_id = eort.issue_id
 )
 
 select

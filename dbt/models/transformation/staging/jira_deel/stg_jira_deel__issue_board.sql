@@ -14,7 +14,8 @@ with final as (
         issue_id,
         _fivetran_synced,
         _fivetran_deleted
-    from {{ source('jira', 'issue_board') }}
+    from
+        {{ source('jira', 'issue_board') }}
 )
 
 select *

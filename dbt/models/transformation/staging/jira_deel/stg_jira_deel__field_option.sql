@@ -14,7 +14,8 @@ with final as (
         parent_id,
         name as field_option_name,
         _fivetran_synced
-    from {{ source('jira', 'field_option') }}
+    from
+        {{ source('jira', 'field_option') }}
 )
 
 select *

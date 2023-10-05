@@ -1,3 +1,5 @@
+-- int_jira_changelogs.sql
+
 {{
   config(
     materialized = 'table',

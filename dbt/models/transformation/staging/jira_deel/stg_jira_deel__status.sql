@@ -20,7 +20,8 @@ with final as (
         end as status_name,
         status_category_id,
         _fivetran_synced
-    from {{ source('jira', 'status') }}
+    from
+        {{ source('jira', 'status') }}
 )
 
 select *

@@ -5,7 +5,8 @@
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'jira',
     tags = ['daily'],
-    on_schema_change='sync_all_columns'
+    on_schema_change='sync_all_columns',
+    persist_docs={"relation": true, "columns": true}
 ) }}
 
 with dates as (
@@ -29,7 +30,7 @@ issues_sla_metrics as (
         end as sla_breached_at
 
     from
-        {{ ref('jira_slas') }} as js
+        {{ ref('int_jira_slas') }} as js
     left join {{ ref('int_jira_issues') }} as ji
         on js.issue_id = ji.issue_id
     where js.sla_name in ('Total Processing Time', 'Pending Requestor SLA', 'L3 Processing Time')

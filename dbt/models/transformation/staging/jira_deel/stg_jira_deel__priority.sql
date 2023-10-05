@@ -23,7 +23,8 @@ with final as (
         end as priority_order,
         coalesce(name, 'No priority') as priority,
         _fivetran_synced
-    from {{ source('jira', 'priority') }}
+    from
+        {{ source('jira', 'priority') }}
 )
 
 select *
