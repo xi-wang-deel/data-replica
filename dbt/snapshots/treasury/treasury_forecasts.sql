@@ -6,8 +6,13 @@
     unique_key = 'forecast_id',
     strategy = 'check',
     check_cols = 'all',
+    enabled = false
   )
 }}
+
+
+
+-- this snapshot is disabled
 
 select 
     id as forecast_id,

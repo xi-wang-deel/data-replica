@@ -6,7 +6,11 @@
     unique_key = 'external_financial_account_id',
     strategy = 'check',
     check_cols = 'all',
+    enabled = false
 ) }}
+
+
+-- this snapshot is disabled
 
 select 
     id as external_financial_account_id,

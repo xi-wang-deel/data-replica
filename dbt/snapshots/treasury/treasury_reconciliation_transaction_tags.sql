@@ -6,8 +6,12 @@
     unique_key = 'reconciliation_transaction_tag_id',
     strategy = 'check',
     check_cols = 'all',
+    enabled = false
   )
 }}
+
+
+-- this snapshot is disabled
 
 select
     id as reconciliation_transaction_tag_id,
