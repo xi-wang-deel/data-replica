@@ -706,7 +706,12 @@ view: fact_eor_contracts {
     sql: ${TABLE}."CLIENT_SIGN_SOW_AT" ;;
   }
 
-
+dimension_group: dif_to_sign_sow {
+  type: duration
+  sql_start: ${created_time};;
+  sql_end: ${client_sign_sow_at_time} ;;
+  intervals: [day, hour]
+}
 
   dimension_group: deel_countersign_ea_at {
     type: time
@@ -1354,6 +1359,20 @@ dimension: is_quote_sitting {
     group_label: "Time from quote request to quote send"
     sql: datediff({% parameter timeframe_picker %}, ${created_time}, ${eor_contracts_base.quote_sent_to_client_time})   ;;
     drill_fields: [detail*]
+  }
+
+  measure: median_time_from_quote_request_to_sow_sign {
+    type: median
+    description: "Median time in hours from quote request to SOW sign"
+    group_label: "Time from quote request to SOW sign"
+    sql: ${hours_dif_to_sign_sow} ;;
+  }
+
+  measure: average_time_from_quote_request_to_sow_sign {
+    type: average
+    description: "Average time in hours from quote request to SOW sign"
+    group_label: "Time from quote request to SOW sign"
+    sql: ${hours_dif_to_sign_sow} ;;
   }
 
 # EOR EX DASHBOARD: TIME FROM EMPLOYEE SIGNUP TO EA COUNTERSIGN
