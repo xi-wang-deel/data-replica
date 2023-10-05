@@ -27,8 +27,8 @@ tasks as (
         task_created_at::date as task_created_date,
         task_due_date,
         task_completed_date,
-        coalesce(task_completed_date, current_date - interval '1 day') as end_date, -- required for tasks with no completion date
-        least(task_created_date, task_due_date) as start_date -- if a task if created 90 days ago but due 30 days ago, we should include
+        coalesce(task_completed_date, current_date) as end_date, -- required for tasks with no completion date
+        least(task_created_date, coalesce(task_due_date, current_date)) as start_date -- if a task if created 90 days ago but due 30 days ago, we should include
     from {{ ref('vitally_tasks_api') }}
 ),
 
@@ -44,7 +44,7 @@ final as (
         t.task_assignee_email,
         t.task_completed_date = d.date as was_task_complete,
         (t.task_completed_date > t.task_due_date or t.task_completed_date is null) and t.task_due_date < d.date as was_task_overdue,
-        (was_task_complete = false or t.task_completed_date is null and was_task_overdue = false) as was_task_open,
+        (was_task_complete = false or t.task_completed_date is null) and (was_task_overdue = false or t.task_due_date is null) as was_task_open,
 
         -- ignore column order as status field dependent on booleans
         case
