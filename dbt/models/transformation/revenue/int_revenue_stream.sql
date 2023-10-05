@@ -904,7 +904,7 @@ with base_stream_union as (
         66 as revenue_stream_id,
         'PaygroupAccruals' as revenue_stream,
         'PayGroup' as revenue_category,
-        'PayGroup' as bod_revenue_category,
+        'Other' as bod_revenue_category,
         'Company' as revenue_type,
         1 as active,
         true as is_mrr,
@@ -918,7 +918,7 @@ with base_stream_union as (
         67 as revenue_stream_id,
         'TravelInsuranceMonthlyFee' as revenue_stream,
         'TravelInsurance' as revenue_category,
-        'TravelInsurance' as bod_revenue_category,
+        'Other' as bod_revenue_category,
         'Company' as revenue_type,
         1 as active,
         true as is_mrr,
@@ -932,7 +932,7 @@ with base_stream_union as (
         68 as revenue_stream_id,
         'CustomDomainFee' as revenue_stream,
         'CustomDomain' as revenue_category,
-        'CustomDomain' as bod_revenue_category,
+        'Other' as bod_revenue_category,
         'Company' as revenue_type,
         1 as active,
         true as is_mrr,
@@ -974,12 +974,26 @@ with base_stream_union as (
         71 as revenue_stream_id,
         'TravelInsuranceAnnualMonthlyFee' as revenue_stream,
         'TravelInsurance' as revenue_category,
-        'TravelInsurance' as bod_revenue_category,
+        'Other' as bod_revenue_category,
         'Company' as revenue_type,
         1 as active,
         true as is_mrr,
         true as is_arr,
         '2023-06-01' as valid_from,
+        '2999-12-31' as valid_to
+
+    union all
+
+    select
+        72 as revenue_stream_id,
+        'ImmigrationStandalone' as revenue_stream,
+        'ImmigrationStandalone' as revenue_category,
+        'Other' as bod_revenue_category,
+        'Company' as revenue_type,
+        1 as active,
+        true as is_mrr,
+        true as is_arr,
+        '2022-08-01' as valid_from,
         '2999-12-31' as valid_to
 )
 
