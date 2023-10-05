@@ -162,7 +162,7 @@ view: rpt_vitally_task_activity_rolling_30days {
     hidden: no
     description: "Count of unique Vitally tasks"
     type: count_distinct
-    sql_distinct_key: ${task_id} ;;
+    sql: ${task_id} ;;
     drill_fields: [detail*]
   }
 
