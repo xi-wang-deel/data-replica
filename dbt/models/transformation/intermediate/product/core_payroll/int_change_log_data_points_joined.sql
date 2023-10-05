@@ -23,6 +23,7 @@ final as (
     select
         -- IDs
         change_log.change_log_id,
+        change_log.audit_id,
         change_log.legal_entity_id,
         change_log.pkey,
         change_log.employee_contract_oid,
@@ -31,15 +32,21 @@ final as (
         -- Strings
         change_log.legal_entity_name,
         change_log.employment_country_code,
+        change_log.old_value,
+        change_log.new_value,
+        change_log.status,
         data_points.data_point_name,
 
         -- Numerics
         -- Booleans
         change_log.is_checked_by_prm,
+        change_log.is_important,
 
         -- Dates
         -- Timestamps
         change_log.created_at,
+        change_log.audit_clk_at,
+        change_log.updated_at,
         change_log.last_checked_at
 
         -- Semi-structured data
