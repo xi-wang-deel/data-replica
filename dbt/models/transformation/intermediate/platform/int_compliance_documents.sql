@@ -111,6 +111,16 @@ union_data as (
     where file_id is not null
 ),
 
+rejection_log as (
+    select
+        profile_id,
+        requirement_id,
+        min(created_at) as rejected_at,
+        count(distinct compliance_document_rejection_id) as count_file_rejections
+    from {{ ref('stg_deel_public__compliance_documents_rejection_logs') }}
+    group by 1, 2
+),
+
 final as (
     select
         u.file_id,
@@ -134,6 +144,7 @@ final as (
         u.file_type,
         u.document_type as file_document_type,
         u.rejection_reason as file_rejection_reason,
+        frl.count_file_rejections,
         u.status as file_status,
         u.update_notes as file_update_notes,
 
@@ -157,6 +168,7 @@ final as (
         u.created_at as file_created_at,
         u.updated_at as file_updated_at,
         u.approved_at as file_approved_at,
+        frl.rejected_at as file_first_rejected_at,
 
         iff(file_created_at is null, false, true) as is_delivered,
         iff(edd.contract_requirement_id is null, false, true) as is_submitted_on_platform,
@@ -172,6 +184,9 @@ final as (
             and u.contractor_profile_id = fd.profile_id
         left join {{ ref('stg_deel_public__custom_fillable_templates') }} as ft
             on ft.custom_fillable_template_id = u.deel_fillable_template_id
+        left join rejection_log as frl
+            on frl.profile_id = u.contractor_profile_id
+            and frl.requirement_id = u.requirement_id
 )
 
 select *

@@ -1,3 +1,5 @@
+-- fact_eor_compliance_documents.sql
+
 {{ config(
     materialized = "table",
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
@@ -6,33 +8,40 @@
 ) }}
 
 select
-    {{ dbt_utils.surrogate_key(['eor_contract_id', 'is_delivered', 'contract_requirement_id']) }} as unique_key,
-    eor_contract_id,
-    employee_profile_id,
-    contract_requirement_id,
-    title,
-    country,
-    legal_status,
-    description,
-    type,
-    is_optional,
-    deel_fillable,
-    template,
-    state,
-    is_required_for_payroll,
-    is_required_in_30_days,
-    is_obsolete,
-    exclude_for_global_payroll,
-    pages,
-    file_name,
-    file_created_at,
-    file_updated_at,
-    file_rejection_reason,
-    file_approved_at,
-    file_status,
-    file_document_type,
-    file_id,
-    is_delivered,
-    is_submitted_on_platform
+    {{ dbt_utils.surrogate_key(['b.eor_contract_id', 'b.is_delivered', 'b.contract_requirement_id']) }} as unique_key,
+    b.eor_contract_id,
+    b.employee_profile_id,
+    b.contract_requirement_id,
+    b.title,
+    b.country,
+    b.legal_status,
+    b.description,
+    b.type,
+    b.is_optional,
+    b.deel_fillable,
+    b.template,
+    b.state,
+    b.is_required_for_payroll,
+    b.is_required_in_30_days,
+    b.is_obsolete,
+    b.exclude_for_global_payroll,
+    b.pages,
+    b.file_name,
+    b.file_created_at,
+    b.file_updated_at,
+    b.file_rejection_reason,
+    i.count_file_rejections,
+    i.file_first_rejected_at,
+    b.file_approved_at,
+    b.file_status,
+    b.file_document_type,
+    b.file_id,
+    b.is_delivered,
+    b.is_submitted_on_platform,
+    i.is_custom_fillable_document,
+    i.has_custom_fillable_template
 from
-    {{ ref('base_eor_compliance_documents') }}
+    {{ ref('base_eor_compliance_documents') }} as b
+    left join {{ ref('int_compliance_documents') }} as i
+        on i.contractor_profile_id = b.employee_profile_id
+        and i.requirement_id = b.contract_requirement_id
