@@ -35,6 +35,11 @@ view: time_off_requests {
     sql: ${TABLE}."CREATED_AT";;
   }
 
+  dimension: contract_type {
+    type: string
+    sql: ${TABLE}."CONTRACT_TYPE" ;;
+  }
+
   dimension: description {
     type: string
     sql: ${TABLE}."DESCRIPTION" ;;
