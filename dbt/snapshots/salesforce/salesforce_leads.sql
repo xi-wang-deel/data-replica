@@ -1,7 +1,6 @@
 {% snapshot sf_leads_snapshot %}
 
 {{ config(
-    tags = ['salesforce'],
     target_schema = 'DBT_salesforce',
     unique_key = 'lead_id',
     strategy='check',

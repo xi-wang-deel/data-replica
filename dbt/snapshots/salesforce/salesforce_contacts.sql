@@ -1,7 +1,6 @@
 {% snapshot sf_contacts_snapshot %}
 
 {{ config(
-    tags = ['salesforce'],
     target_schema = 'DBT_salesforce',
     unique_key = 'contact_id',
     strategy='check',
