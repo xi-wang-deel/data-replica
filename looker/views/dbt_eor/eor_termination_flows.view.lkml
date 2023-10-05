@@ -605,6 +605,14 @@ view: eor_termination_flows {
     value_format_name: duration_days
   }
 
+  dimension_group: time_from_created_to_documents_confirmed{
+    type: duration
+    intervals: [hour, day]
+    sql_start: ${created_time} ;;
+    sql_end: ${documents_step__confirmed_time} ;;
+    description: "Time between request created and documents confirmed"
+  }
+
   dimension: dynamic_timeframe_created {
     group_label: "Dynamic timeframes"
     type: string
@@ -979,6 +987,18 @@ view: eor_termination_flows {
         when ${eor_sow.holidays} is not null and ${eor_sow.is_last_amendment} = 'Yes' then ${eor_sow.holidays}
         when ${eor_sow.holidays} is null then ${eor_country_data.min_holiday}
     end;;
+  }
+
+  measure: avg_days_from_termination_requested_to_documents_confirmed {
+    group_label: "Durations"
+    type: average
+    sql: ${days_time_from_created_to_documents_confirmed} ;;
+  }
+
+  measure: median_days_from_termination_requested_to_documents_confirmed {
+    group_label: "Durations"
+    type: median
+    sql: ${days_time_from_created_to_documents_confirmed} ;;
   }
 
 

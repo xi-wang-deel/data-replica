@@ -21,6 +21,9 @@ sources:
       - name: customdatareports
       - name: customfields
       - name: custom_fields_countries
+      - name: compliance_deel_fillable_documents
+      - name: compliance_deel_fillable_templates
+      - name: compliance_documents_rejection_logs
       - name: deposits
       - name: depositaccruals
       - name: draft_contracts
@@ -188,3 +191,11 @@ sources:
       - name: travel_insurances
       - name: invoice_sanity_checks
       - name: ba_qualifying_life_events
+      - name: ops_workbench_tasks
+      - name: ops_workbench_task_logs
+      - name: contract_addresses
+      - name: addresses
+      - name: ba_open_enrollments
+      - name: sequencingbooks
+      - name: profile_favorite_data_reports
+      - name: eor_sow_qes

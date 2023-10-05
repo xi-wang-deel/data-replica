@@ -22,11 +22,11 @@ final as (
     from attribution
     where utm_medium in (
                          'organic', 'referral', 'nonpaid', 'article', 'free-company-profile', 'contributed-content', 'display',
-                         'email-sequence', 'email', 'intent-data', 'native-ads', 'organic-social', 'paid-company-listing',
-                         'paid-content-syndication', 'paid-listicle', 'paid-search', 'paid-social', 'paid-video', 'pdf',
-                         'podcast', 'sponsored-newsletter', 'webinar', 'tradeshow', 'tradeshow-sponsorship',
-                         'tradeshow-attendance-only', 'event', 'hosted-deel-event', 'partner', 'in-app', 'self-signup',
-                         'organic-community'
+                        'email-sequence', 'email', 'event-sponsored-ad', 'intent-data', 'native-ads', 'ooh', 'organic-social',
+                        'paid-company-listing', 'paid-content-syndication', 'paid-listicle', 'paid-lead-buy', 'paid-search',
+                        'paid-social', 'paid-video', 'pdf', 'podcast', 'sponsored-newsletter', 'sponsored-post', 'webinar',
+                        'tradeshow', 'tradeshow-sponsorship', 'tradeshow-attendance-only', 'event', 'hosted-deel-event',
+                        'partner', 'in-app', 'self-signup', 'organic-community'
                         )
     {{ dbt_utils.group_by(n=5) }}
 )

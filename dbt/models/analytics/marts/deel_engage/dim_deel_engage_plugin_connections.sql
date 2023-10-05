@@ -14,6 +14,8 @@ with final as (
         plugin_installation_id,
         organization_id,
         plugin_id,
+        slack_team_id,
+        company_id,
         app_name,
         status,
         is_active,

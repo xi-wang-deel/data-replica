@@ -2,6 +2,14 @@ version: 2
 
 models:
 
+  - name: base_organization
+    description: ''
+    columns:
+      - name: organization_id
+        tests:
+          - unique
+          - not_null
+
   - name: base_invoices
     description: Base invoice table
     columns:

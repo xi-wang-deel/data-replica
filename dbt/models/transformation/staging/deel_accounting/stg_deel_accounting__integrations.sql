@@ -1,10 +1,12 @@
 -- stg_deel_accounting__integrations.sql
 
 {{ config(
-    materialized = "view",
-    schema = "deel_accounting",
-    tags = ["hourly", "transform"]
+    materialized = 'table',
+    schema = 'deel_accounting',
+    tags = ['hourly']
 ) }}
+
+-- Todo: address snapshot join in staging - for now materialize as a table
 
 with integration_activation as ( -- CTE for grabbing the first timestamp where an integration was updated to ready status (historical data present since 2022-11-21)
     select
@@ -17,33 +19,28 @@ with integration_activation as ( -- CTE for grabbing the first timestamp where a
 
 final as (
     select
-        -- Primary Key
-        current_snapshot.accounting_integration_id as integration_id,
-
-        -- Foreign Keys
+        -- IDs
+        i.id as integration_id,
         -- reference is deprecated
-        coalesce(current_snapshot.creatorreference, current_snapshot.reference) as creator_profile_id,
-        current_snapshot.organizationreference as organization_id,
-        current_snapshot.legalentityreference as legal_entity_id,
+        coalesce(i.creatorreference, i.reference) as creator_profile_id,
+        i.organizationreference as organization_id,
+        i.legalentityreference as legal_entity_id,
 
         -- Strings
-        current_snapshot.type,
-        current_snapshot.status,
+        i.type,
+        i.status,
         'bookkeeping' as category,
 
         -- Timestamps
-        current_snapshot.created_at,
-        current_snapshot.updated_at,
-        iff(
-            current_snapshot._fivetran_deleted = true,
-            coalesce(current_snapshot.deleted_at,current_snapshot._fivetran_synced),
-            null
-        ) as deleted_at,
-        integration_activation.activated_at
+        i.createdat as created_at,
+        i.updatedat as updated_at,
+        iff(i._fivetran_deleted = true, coalesce(i.deletedat,i._fivetran_synced), null) as deleted_at,
+        ia.activated_at
 
-    from {{ current_snapshot('deel_accounting__integrations_snapshot') }} current_snapshot
-    left join integration_activation
-        on current_snapshot.accounting_integration_id = integration_activation.accounting_integration_id
+    from 
+        {{ source('deel_accounting', 'integrations') }} as i
+        left join integration_activation as ia
+            on i.id = ia.accounting_integration_id
     -- excluding wrong prod data
     where creator_profile_id not in ('PENDING_OAUTH2_CREATION_FLOW', 'INTERNAL')
 )

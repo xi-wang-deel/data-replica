@@ -20,12 +20,12 @@ with fee as ( -- noqa: PRS
         split_part(fee.description, 'for contract ', 2) as contract_oid,
         ifnull(contracts.contract_type, 'payg') as contract_type
     from
-        {{ ref('fact_invoices') }} as contractor
+        {{ ref('base_invoices') }} as contractor
         left join
         {{ ref('fact_contracts') }} as contracts
             on contractor.contract_id = contracts.contract_id
         left join
-        {{ ref('fact_invoices') }} as fee
+        {{ ref('base_invoices') }} as fee
             on date_trunc('month', contractor.issued_at) = date_trunc('month', fee.issued_at)
                 and split_part(fee.description, 'for contract ', 2) = contracts.contract_oid
                 and fee.contract_id = -208

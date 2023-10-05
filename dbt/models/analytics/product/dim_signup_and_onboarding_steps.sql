@@ -115,7 +115,7 @@ additional_aggregations as (
 
 remove_profiles_with_deel_emails as (
 select distinct dp.profile_id
-from {{ ref('dim_profile') }} dp
+from {{ ref('stg_deel_public__profile') }} dp
 left join {{ ref('dim_user') }} du on du.user_id = dp.user_id
 where (du.email like '%deel.com%' or du.email like '%deel.wtf%')
 )

@@ -6,8 +6,10 @@
     unique_key = 'treasury_legal_entity_id',
     strategy = 'check',
     check_cols = 'all',
-  )
-}}
+    enabled = false
+)}}
+
+-- this snapshot is disabled
 
 select 
     id as treasury_legal_entity_id,

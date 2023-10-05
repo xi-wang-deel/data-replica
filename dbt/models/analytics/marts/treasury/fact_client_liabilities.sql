@@ -1,11 +1,11 @@
 {{ config(
-    materialized = "table",
+    materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = "treasury",
-    tags = ["postgres_rds_dimensions", "hourly", "transform"]
+    schema = 'treasury',
+    tags = ['postgres_rds_dimensions', 'hourly', 'transform']
 ) }}
 --- calculations for Treasury FX Exposure
-with b as (
+with invoices as (
     select
         i.invoice_id,
         i.contractor_tx_id,
@@ -13,24 +13,38 @@ with b as (
         i.currency
 from
         {{ ref('base_invoices') }} as i
-        join {{ active_snapshot('contract_snapshot') }} as c
-            on i.contract_id = c.contract_id
-            and c.contract_type != 'commission'
-        left join {{ active_snapshot('transactions_snapshot') }} as t
-            on i.contractor_profile_id = t.profile_id
-            and t.item_id = i.invoice_id::text
-            and t.created_at <= current_date()
-            and t.transaction_type = 'pay_in'
+    inner join {{ ref('stg_deel_treasury__contracts') }} as c
+        on i.contract_id = c.contract_id
+        and c.contract_type != 'commission'
+    left join {{ ref('stg_deel_public__transactions') }} as t
+        on i.contractor_profile_id = t.profile_id
+        and t.item_id = i.invoice_id::text
+        and t.created_at <= current_date()
+        and t.transaction_type = 'pay_in'
+        and t.deleted_at is null
 where
-        i.contract_id > 0
-        and i.is_paid = true
-        and i.money_received_at <= current_date()
-        and t.transaction_id is null
+    i.contract_id > 0
+    and i.is_paid = true
+    and i.money_received_at <= current_date()
+    and t.transaction_id is null
 )
 
 select
-    b.currency,
-    sum(b.amount) as amount
-from b
-group by b.currency
+    -- IDs
+
+    -- Strings
+
+    -- Numerics
+    i.currency,
+    sum(i.amount) as amount
+    -- Booleans
+
+    -- Dates
+
+    -- Timestamps
+
+    -- Semi-structured data
+
+from invoices as i
+group by i.currency
 order by 1

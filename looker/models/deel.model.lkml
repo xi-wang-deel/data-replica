@@ -194,10 +194,19 @@ explore: fact_contracts {
   }
 
   join: contractor {
+    view_label: "Contractor Profile"
     from:  dim_profile
     type: left_outer
     relationship: many_to_one
     sql_on: ${contractor.profile_id} = ${fact_contracts.contractor_profile_id} ;;
+  }
+
+  join: client_profile {
+    from:  dim_profile
+    type: left_outer
+    fields: [email, first_client_invoice_date, last_email_login_date, email_onboarded_date]
+    relationship: many_to_one
+    sql_on: ${client_profile.profile_id} = ${fact_contracts.client_profile_id} ;;
   }
 
   join: contractor_country {
@@ -340,6 +349,13 @@ explore: fact_contracts {
     sql_on: ${fact_contracts.contract_id} = ${i9_sections_2.contract_id} ;;
     relationship: one_to_many
   }
+  join: fact_ba_change_report {
+    from: fact_ba_change_report
+    view_label: "BA Change Report"
+    type: left_outer
+    sql_on: ${fact_contracts.contract_id} = ${fact_ba_change_report.contract_id} ;;
+    relationship: one_to_many
+  }
 }
 
 explore: child_invoices {
@@ -477,6 +493,12 @@ explore: fact_payment_requests {
   join: fact_bts_payment_requests {
     relationship: one_to_one
     sql_on: ${fact_bts_payment_requests.uuid}=${fact_payment_requests.external_id} ;;
+  }
+  join: payments_method {
+    from: payments_method
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_payment_requests.method_uuid} = ${payments_method.payment_method_uuid} ;;
   }
 }
 
@@ -656,6 +678,12 @@ explore: withdrawals {
     type: left_outer
     relationship: many_to_one
     sql_on: ${contractor.country} = ${contractor_country.alpha_2} ;;
+  }
+  join: payments_method {
+    from: payments_method
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${withdrawals.payments_method_uuid} = ${payments_method.payment_method_uuid} ;;
   }
 }
 
@@ -949,6 +977,14 @@ explore: wework_activity {
     relationship: many_to_one
     sql_on: ${wework_activity.contract_id} = ${fact_contracts.contract_id} ;;
   }
+
+  join: organizations {
+    from: dim_organization
+    type: inner
+    relationship: many_to_one
+    sql_on: ${fact_contracts.organization_id} = ${organizations.id} ;;
+  }
+
 }
 
 explore: travel_insurance_activity {
@@ -1016,25 +1052,18 @@ explore: nda_activity {
 explore: all_contracts_activity {
 
   # default to having internal deel eors excluded.
-  sql_always_where: ${dim_eors.is_internal} is null or ${dim_eors.is_internal} = false;;
+  sql_always_where: ${all_contracts_activity.is_internal} is null or ${all_contracts_activity.is_internal} = false;;
   join: fact_contracts {
     view_label: "Contracts"
     type:  left_outer
     relationship: many_to_one
     sql_on: ${all_contracts_activity.contract_id} = ${fact_contracts.contract_id} ;;
   }
-  join: eor_contracts {
-    from: fact_eor_contracts
-    fields: [eor_contracts.eor_id]
-    type: left_outer
+  join: dim_organization {
+    view_label: "Organizations"
+    type:  left_outer
     relationship: many_to_one
-    sql_on: ${all_contracts_activity.contract_id} = ${eor_contracts.contract_id} ;;
-  }
-  join: dim_eors {
-    type: left_outer
-    fields: [dim_eors.is_internal]
-    relationship: many_to_one
-    sql_on: ${eor_contracts.eor_id} = ${dim_eors.eor_id} ;;
+    sql_on: ${all_contracts_activity.organization_id} = ${dim_organization.organization_id} ;;
   }
 }
 
@@ -1208,6 +1237,41 @@ explore: organization {
     sql_on: ${dim_legal_entity.legal_entity_id} = ${gp_payroll_cycles.payroll_legal_entity_id}
             and ${dim_legal_entity.gp_plugin_enabled_at_date} <= ${gp_payroll_cycles.cycle_start_date};;
   }
+
+  join: dim_signup_and_onboarding_steps_organizations {
+    from: dim_signup_and_onboarding_steps_organizations
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${organization.organization_id} = ${dim_signup_and_onboarding_steps_organizations.organization_id};;
+  }
+
+  join: fact_signup_and_onboarding_organizations {
+    from: fact_signup_and_onboarding_organizations
+    type: left_outer
+    sql_on: ${organization.organization_id} = ${fact_signup_and_onboarding_organizations.organization_id} ;;
+    relationship: one_to_one
+  }
+
+  join: first_contract_type_per_organization {
+    from: first_contract_type_per_organization
+    type: left_outer
+    sql_on: ${organization.organization_id} = ${first_contract_type_per_organization.organization_id} ;;
+    relationship: one_to_one
+  }
+
+  join: first_contract_type_per_country {
+    from: first_contract_type_per_country
+    type: left_outer
+    sql_on: ${organization.organization_id} = ${first_contract_type_per_country.organization_id} ;;
+    relationship: one_to_many
+  }
+
+  join: worker_document_requirements {
+    type: left_outer
+    sql_on: ${organization.organization_id} = ${worker_document_requirements.organization_id} ;;
+    relationship: one_to_many
+  }
+
 }
 
 
@@ -1345,6 +1409,10 @@ explore: prepaid_billing_client_contracts {
     relationship: many_to_one
     sql_on: ${prepaid_billing_client_contracts.organization_id} = ${organization.id} ;;
   }
+}
+
+explore: fact_paygroup_invoices {
+  label: "Paygroup Invoices"
 }
 
 # VALUE FORMATS

@@ -464,9 +464,33 @@ models:
         description: |
           {{ doc("int_all_contracts_activation_dates__contract_oid") }}
 
+      - name: client_profile_id
+        description: |
+          {{ doc("all_contracts_activity__client_profile_id") }}
+
       - name: contract_id
         description: |
           {{ doc("all_contracts_activity__contract_id") }}
+
+      - name: client_legal_entity_id
+        description: |
+          {{ doc("all_contracts_activity__client_legal_entity_id") }}
+
+      - name: contractor_profile_id
+        description: |
+          {{ doc("all_contracts_activity__contractor_profile_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("all_contracts_activity__organization_id") }}
+
+      - name: is_shielded
+        description: |
+          {{ doc("all_contracts_activity__is_shielded") }}
+
+      - name: is_internal
+        description: |
+          {{ doc("all_contracts_activity__is_internal") }}
 
       - name: contract_type_group
         description: |
@@ -475,4 +499,13 @@ models:
       - name: contract_type_main
         description: |
           {{ doc("all_contracts_activity__contract_type_main") }}
+
+      - name: activation_date
+        description: |
+           {{ doc("int_all_contracts_activation_dates__activated_at") }}
+
+      - name: deactivation_date
+        description: |
+           {{ doc("int_all_contracts_activation_dates__deactivated_at") }}
+
 

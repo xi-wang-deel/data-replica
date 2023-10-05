@@ -19,6 +19,7 @@ with final as (
 
         --strings
         status,
+        type,
 
         --numerics
 

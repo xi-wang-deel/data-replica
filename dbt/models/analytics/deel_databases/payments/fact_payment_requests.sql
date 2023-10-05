@@ -21,10 +21,31 @@ with base_payment_request_timestamps as (
 payment_request_parts as (
     select
         payment_request_id,
-        external_id
+        external_id,
+        method_uuid,
+        method_chain_id
     from {{ ref('stg_deel_payments_admin__payment_request_parts') }}
     -- This filter insures that we only have the most up-to-date row / payment_request_id
     qualify row_number() over (partition by payment_request_id order by updated_at desc) = 1
+),
+
+retried_payment_requests as (
+    select distinct payment_request_id
+    from {{ ref('stg_deel_payments_admin__payment_request_parts') }}
+    where status = 'RETRIED'
+),
+
+payment_request_retries as (
+    select
+        prp.payment_request_id,
+        count(distinct case when prp.status = 'RETRIED' then prp.payment_request_part_id end) as number_of_retries,
+        -- *_retried_at assumes request_id to consistently have an "<id>-retry-<date>" structure
+        min(split(prp.request_id, '-retry-')[1]::timestamp_tz) as request_first_retried_at,
+        max(split(prp.request_id, '-retry-')[1]::timestamp_tz) as request_last_retried_at
+    from {{ ref('stg_deel_payments_admin__payment_request_parts') }} as prp
+    join retried_payment_requests as rpr
+        on rpr.payment_request_id = prp.payment_request_id
+    group by 1
 ),
 
 conversion as (
@@ -55,6 +76,8 @@ select
     prs.beneficiary_id,
     prs.beneficiary_profile_id,
     prs.payout_package_id,
+    prp.method_uuid,
+    prp.method_chain_id,
 
     -- Strings
     prs.manual_psp,
@@ -76,10 +99,13 @@ select
     -- Numerics
     prs.amount,
     prs.amount / c.fx_rate as amount_usd,
+    prr.number_of_retries,
 
     -- Booleans
     prs.payroll_is_offcycle,
     pp.is_ocp,
+    (prr.payment_request_id is not null) as is_payment_retried,
+    (coalesce(prs.external_id, prp.external_id) is not null) as is_paid_via_api,
 
     -- Dates
     prs.payroll_cycle_start,
@@ -95,6 +121,8 @@ select
     bprt.request_failed_at,
     bprt.request_approved_at,
     bprt.request_completed_at,
+    prr.request_first_retried_at,
+    prr.request_last_retried_at,
 
     -- JSON
     prs.psp_request_payload,
@@ -112,3 +140,5 @@ left join conversion as c
     and prs.request_created_at::date = c.conversion_date
 left join payout_packages as pp
     on pp.payout_package_id = prs.payout_package_id
+left join payment_request_retries as prr
+    on prs.request_id = prr.payment_request_id

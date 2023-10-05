@@ -1,3 +1,5 @@
+-- rev_dlocal.sql
+
 {{ config(
     materialized = 'table',
     schema = 'revenue',
@@ -6,7 +8,7 @@
 -- do_not_run tag in order to stop refreshing the model (last revenue on April'22), but still using it in fact_revenues_base
 
 -- TODO: #653 Do we want to use the forex table?
-with conversions as ( -- noqa: disable=L039
+with conversions as ( -- noqa: disable=L039,L042,L048
     select t.* from (values
         ('USD', 'ARS',      0.0175, 3,  '2019-01-01', '2020-10-14', 'dlocal1'),
         ('USD', 'BRL',      0.021,  3,  '2019-01-01', '2020-10-14', 'dlocal1'),
@@ -75,11 +77,11 @@ base as (
         rate * (1 + coalesce(fx_risks, fx_risk, 0)) as fx_rate,
         v.version
     from 
-        {{ date_snapshot('transactions_snapshot', 'transaction_id') }} tr
+        {{ ref('int_transactions') }} tr
         join versions v
             on tr.created_at >= v.start_date
             and tr.created_at < v.stop_date
-        left join {{ date_snapshot('withdrawal_snapshot', 'withdrawal_id') }} w 
+        left join {{ ref('stg_deel_public__withdrawal') }} w
             on w.transaction_id = tr.transaction_id
         left join conversions c 
             on w.payload['currency'] = c.target_currency 
@@ -90,22 +92,27 @@ base as (
         and w.payment_method = 'bank_transfer'
         and w.payload['dlocal'] = 'true'
         and w.status = 'paid'
+),
+
+final as (
+    select
+        transaction_id,
+        profile_id,
+        invoice_id,
+        invoice_oid,
+        team_id,
+        paid_at,
+        created_at,
+        currency,
+        amount,
+        fx_rate,
+        fx_risks,
+        fx_risk,
+        iff(revenue is not null, revenue, amount * ifnull(fee, 0.021) + ifnull(flat_fee, 3)) as rev_amount, -- Note: Should the 3 in "ifnull(flat_fee, 3)" be a smaller number?
+        rev_amount / fx_rate as amount_usd,
+        version
+    from base
 )
 
-select 
-    transaction_id, 
-    profile_id, 
-    invoice_id,
-    invoice_oid,
-    team_id,
-    paid_at, 
-    created_at, 
-    currency, 
-    amount,
-    fx_rate, 
-    fx_risks,
-    fx_risk,
-    iff(revenue is not null, revenue, amount * ifnull(fee, 0.021) + ifnull(flat_fee, 3)) as rev_amount, -- Note: Should the 3 in "ifnull(flat_fee, 3)" be a smaller number?
-    rev_amount / fx_rate as amount_usd,
-    version
-from base
+select *
+from final

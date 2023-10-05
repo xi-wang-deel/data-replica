@@ -46,11 +46,11 @@ view: gross_to_net_payroll_report_items {
     type: string
     sql: ${TABLE}."EOR_OPS_VACATION_ACCRUAL_PAYOUT" ;;
   }
-  dimension: g2_n_report_id {
+  dimension: g2n_report_id {
     type: number
     sql: ${TABLE}."G2N_REPORT_ID" ;;
   }
-  dimension: g2_n_report_item_id {
+  dimension: g2n_report_item_id {
     type: string
     sql: ${TABLE}."G2N_REPORT_ITEM_ID" ;;
   }

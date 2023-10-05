@@ -327,6 +327,7 @@ final as (
         ag.contract_id,
         ag.invoice_id,
         fi.transaction_id,
+        fi.parent_invoice_id,
         -- Strings
         ag.currency,
         ag.deposit_name,

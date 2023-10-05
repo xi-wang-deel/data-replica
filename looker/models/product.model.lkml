@@ -345,6 +345,19 @@ explore: integrations_hris_time_offs {
 
 explore: dim_custom_data_reports {
   label: "Custom Data Reports"
+  join: dim_profile {
+    view_label: "Client Profile"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${dim_custom_data_reports.client_profile_id} = ${dim_profile.profile_id} ;;
+  }
+
+  join: dim_organization {
+    view_label: "Organization"
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${dim_profile.last_organization_id} = ${dim_organization.organization_id} ;;
+  }
   }
 
 explore: salary_insights {
@@ -646,7 +659,12 @@ explore: fact_emails {
     sql_on: ${organization_roles.organization_id} = ${fact_emails.last_organization_id};;
   }
 
-
+  join: fact_contracts {
+    from: fact_contracts
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_contracts.contract_oid} = ${fact_emails.email_contract_oid};;
+  }
 
 }
 
@@ -704,11 +722,17 @@ explore: fact_background_checks {
   # added to get the contract type
   join: fact_contracts {
     from: fact_contracts
-    fields: [contract_id, contract_type, contract_type_group, fact_contracts.count]
     type: left_outer #left outer should suffice as this should be the explore for background checks only
     sql_on: ${fact_background_checks.contract_id} = ${fact_contracts.contract_id} ;;
     # keeping many_to_one in case it will be allowed at some point to have multiple background checks for a single contract
     relationship: many_to_one
+  }
+
+  join: manual_vs_product_background_checks {
+    from: manual_vs_product_background_checks
+    type: full_outer
+    sql_on:  ${fact_background_checks.background_check_id} = ${manual_vs_product_background_checks.background_check_id};;
+    relationship: one_to_one
   }
 }
 
@@ -850,14 +874,14 @@ explore: deel_pto_zendesk_assignments {
     sql_on: ${deel_pto_zendesk_assignments.employee_deel_email} = ${zendesk_users.email} ;;
   }
 
-  join: dim_deel_org_chart_relationships {
-    view_label: "Deel Pto Zendesk Assignments"
-    from: dim_deel_org_chart_relationships
-    type: left_outer
-    sql_on: ${deel_pto_zendesk_assignments.employee_deel_email} = ${dim_deel_org_chart_relationships.child_profile_work_email} ;;
-    relationship: many_to_one
-    fields: [dim_deel_org_chart_relationships.ops_view_pure_set*]
-  }
+ #join: dim_deel_org_chart_relationships {
+ #  view_label: "Deel Pto Zendesk Assignments"
+ #  from: dim_deel_org_chart_relationships
+ #  type: left_outer
+ #  sql_on: ${deel_pto_zendesk_assignments.employee_deel_email} = ${dim_deel_org_chart_relationships.child_profile_work_email} ;;
+ #  relationship: many_to_one
+ #  fields: [dim_deel_org_chart_relationships.ops_view_pure_set*]
+ #}
 
   join: tickets {
     type: left_outer
@@ -896,14 +920,14 @@ explore: deel_pto_jira_reassignments {
     sql_on: ${deel_pto_jira_reassignments.profile_id} = ${deel_employee_profile.profile_id} ;;
   }
 
-  join: dim_deel_org_chart_relationships {
-    view_label: "Deel Pto Jira Reassignments"
-    from: dim_deel_org_chart_relationships
-    type: left_outer
-    sql_on: ${deel_pto_jira_reassignments.employee_deel_email} = ${dim_deel_org_chart_relationships.child_profile_work_email} ;;
-    relationship: many_to_one
-    fields: [dim_deel_org_chart_relationships.ops_view_pure_set*]
-  }
+ #join: dim_deel_org_chart_relationships {
+ #  view_label: "Deel Pto Jira Reassignments"
+ #  from: dim_deel_org_chart_relationships
+ #  type: left_outer
+ #  sql_on: ${deel_pto_jira_reassignments.employee_deel_email} = ${dim_deel_org_chart_relationships.child_profile_work_email} ;;
+ #  relationship: many_to_one
+ #  fields: [dim_deel_org_chart_relationships.ops_view_pure_set*]
+ #}
 
   join: jira_tickets {
     from: fact_jira_issues

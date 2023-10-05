@@ -18,6 +18,7 @@ view: fintech__margin_payin {
   }
   dimension: client_profile_id {
     type: number
+    group_label: " IDs"
     description: "From raw.deel_public.profile"
     sql: ${TABLE}."CLIENT_PROFILE_ID" ;;
   }
@@ -26,19 +27,38 @@ view: fintech__margin_payin {
     description: "Currency of the parent invoice"
     sql: ${TABLE}."CURRENCY" ;;
   }
+  dimension: deel_fee {
+    type: number
+    sql: ${TABLE}."DEEL_FEE" ;;
+  }
+  dimension: deel_fee_usd {
+    type: number
+    sql: ${TABLE}."DEEL_FEE_USD" ;;
+  }
+  dimension: sum_child_invoice_amount {
+    type: number
+    sql: ${TABLE}."SUM_CHILD_INVOICE_AMOUNT" ;;
+  }
+  dimension: sum_child_invoice_amount_usd {
+    type: number
+    sql: ${TABLE}."SUM_CHILD_INVOICE_AMOUNT_USD" ;;
+  }
   dimension: diff_paid_at_and_current_date{
     type: number
+    group_label: "Calculated Fields"
     label: "Diff: Paid Date - Current Date"
     description: "difference between the paid date and the current date"
     sql: datediff(day, ${paid_date}, current_date()) ;;
   }
   dimension: financial_account_id {
     type: string
+    group_label: " IDs"
     description: "TMS Financial account ID"
     sql: ${TABLE}."FINANCIAL_ACCOUNT_ID" ;;
   }
   dimension: fintech_cost_reconciliation {
     type: number
+    group_label: "Reconciliation"
     description: "check if the fintech cost is the only bridge from the money sent by client to the money recorded in deel bank account"
     sql: ${TABLE}."FINTECH_COST_RECONCILIATION" ;;
   }
@@ -59,11 +79,13 @@ view: fintech__margin_payin {
   }
   dimension: fintech_revenue_reconciliation {
     type: number
+    group_label: "Reconciliation"
     description: "check if the amount of the invoice can be bridged with its payment amount"
     sql: ${TABLE}."FINTECH_REVENUE_RECONCILIATION" ;;
   }
   dimension: fintech_revenue_reconciliation_usd {
     type: number
+    group_label: "Reconciliation"
     description: "fintech revenue reconciliation, in USD"
     sql: ${TABLE}."FINTECH_REVENUE_RECONCILIATION_USD" ;;
   }
@@ -84,16 +106,19 @@ view: fintech__margin_payin {
   }
   dimension: invoice_id {
     type: string
+    group_label: " IDs"
     description: "unique invoice id Id of the invoice"
     sql: ${TABLE}."INVOICE_ID" ;;
   }
   dimension: is_currency_consistent {
     type: yesno
+    group_label: "Booleans"
     description: "Boolean to check if the payment currency (platform) corresponds to the currency (TMS) of the bank account receiving the payment"
     sql: ${TABLE}."IS_CURRENCY_CONSISTENT" ;;
   }
   dimension: is_paired_tms_transaction {
     type: yesno
+    group_label: "Booleans"
     description: "Boolean to check if the payment could be paired with 1 or many TMS transactions"
     sql: ${TABLE}."IS_PAIRED_TMS_TRANSACTION" ;;
   }
@@ -110,6 +135,7 @@ view: fintech__margin_payin {
   }
   dimension: organization_id {
     type: string
+    group_label: " IDs"
     description: "ID of an organization; a higher level entity above Salesforce account"
     sql: ${TABLE}."ORGANIZATION_ID" ;;
   }
@@ -121,6 +147,7 @@ view: fintech__margin_payin {
   }
   dimension: payin_id {
     type: string
+    group_label: " IDs"
     description: "surrogate key using invoice_id, client_profile_id, organization_id & financial_account_id"
     primary_key: yes
     sql: ${TABLE}."PAYIN_ID" ;;
@@ -259,6 +286,97 @@ view: fintech__margin_payin {
     label: "Percent without tms transaction - total paid"
     value_format_name: percent_2
     sql: div0(${total_payin_status_paid_without_tms_transaction},${total_payin_status_paid}) ;;
+  }
+  measure: count_fintech_revenue_reconciliation_zero {
+    type:  count_distinct
+    group_label: "Data Checks"
+    description: "count_distinct fintech_revenue_reconciliation = 0"
+    value_format_name: decimal_0
+    sql: case when ${fintech_revenue_reconciliation} = 0 then ${payin_id} end;;
+  }
+  measure: count_fintech_revenue_reconciliation_not_zero {
+    group_label: "Data Checks"
+    value_format_name: decimal_0
+    description: "${count_transactions} - ${fintech_revenue_reconciliation_zero}"
+    sql: ${count_transactions} - ${count_fintech_revenue_reconciliation_zero};;
+  }
+  measure: pct_fintech_revenue_reconciliation_zero {
+    group_label: "Data Checks"
+    value_format_name: percent_2
+    description: "DIV0(${fintech_revenue_reconciliation_zero},${count_transactions})"
+    sql: DIV0(${count_fintech_revenue_reconciliation_zero},${count_transactions});;
+  }
+  measure: count_fintech_revenue_reconciliation_less_than_1 {
+    type:  count_distinct
+    group_label: "Data Checks"
+    value_format_name: decimal_0
+    description: "count_distinct abs(${fintech_revenue_reconciliation}) < 1"
+    sql: case when abs(${fintech_revenue_reconciliation}) < 1 then ${payin_id} end;;
+  }
+  measure: count_fintech_revenue_reconciliation_higher_than_1 {
+    group_label: "Data Checks"
+    value_format_name: decimal_0
+    description: "${count_transactions} - ${count_fintech_revenue_reconciliation_less_than_1}"
+    sql: ${count_transactions} - ${count_fintech_revenue_reconciliation_less_than_1};;
+  }
+  measure: pct_fintech_revenue_reconciliation_less_than_1 {
+    group_label: "Data Checks"
+    value_format_name: percent_2
+    description: "DIV0(${count_fintech_revenue_reconciliation_less_than_1},${count_transactions})"
+    sql: DIV0(${count_fintech_revenue_reconciliation_less_than_1},${count_transactions});;
+  }
+  measure: sum_abs_fintech_revenue_reconciliation {
+    type:  sum
+    group_label: "Data Checks"
+    value_format_name: decimal_0
+    description: "Sum abs(${fintech_revenue_reconciliation})"
+    sql: abs(${fintech_revenue_reconciliation});;
+  }
+  measure: count_paired_tms_transaction {
+    type:  count_distinct
+    group_label: "Data Checks"
+    value_format_name: decimal_0
+    description: "count distinct ${is_paired_tms_transaction} = 'Yes'"
+    sql: case when ${is_paired_tms_transaction} = 'Yes' then ${payin_id} end;;
+  }
+  measure: count_not_paired_tms_transaction {
+    type:  count_distinct
+    group_label: "Data Checks"
+    value_format_name: decimal_0
+    description: "Count distinct ${is_paired_tms_transaction} = 'No'"
+    sql: case when ${is_paired_tms_transaction} = 'No' then ${payin_id} end;;
+  }
+  measure: pct_paired_tms_transaction {
+    group_label: "Data Checks"
+    value_format_name: percent_2
+    description: "DIV0(${count_paired_tms_transaction},${count_transactions})"
+    sql: DIV0(${count_paired_tms_transaction},${count_transactions});;
+  }
+  measure: pct_not_paired_tms_transaction {
+    group_label: "Data Checks"
+    value_format_name: percent_2
+    description: "DIV0(${count_not_paired_tms_transaction},${count_transactions})"
+    sql: DIV0(${count_not_paired_tms_transaction},${count_transactions});;
+  }
+  measure: count_fintech_cost_reconciliation_than_1 {
+    type:  count_distinct
+    group_label: "Data Checks"
+    value_format_name: decimal_0
+    description: "count_distinct abs(${fintech_cost_reconciliation}) < 1"
+    sql: case when abs(${fintech_cost_reconciliation}) < 1 then ${payin_id} end;;
+  }
+  measure: pct_fintech_cost_reconciliation_less_than_1 {
+    group_label: "Data Checks"
+    value_format_name: percent_2
+    description: "DIV0(${count_fintech_cost_reconciliation_than_1},${count_transactions})"
+    sql: DIV0(${count_fintech_cost_reconciliation_than_1},${count_transactions});;
+  }
+  measure: sum_abs_fintech_cost_reconciliation {
+    type:  sum
+    group_label: "Data Checks"
+    value_format_name: decimal_0
+    description: "Sum abs(${fintech_cost_reconciliation})"
+    sql: abs(${fintech_cost_reconciliation});;
   }
 
 }

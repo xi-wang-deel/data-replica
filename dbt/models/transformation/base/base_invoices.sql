@@ -6,7 +6,7 @@
     tags = ['hourly', 'invoices'],
 ) }}
 
--- Importing cte for invoices stg table...eventually replace with logic directly in this model
+-- Importing cte for invoices from source, testing this instead of building stg as table
 with invoices as (
     select *
     from {{ ref('stg_deel_public__invoice') }}
@@ -164,6 +164,7 @@ early_payout_transaction as (
     where
         t.contract_id = -204 -- early payout
         and t.transaction_type = 'pay_out'
+        and t.deleted_at is null
 ),
 
 tms_amount_cross_check as (
@@ -465,7 +466,8 @@ final as (
         coalesce(pidd.first_due_date, cidd.first_due_date) as first_due_date,
         coalesce(pidd.last_due_date, cidd.last_due_date) as last_due_date,
         i.due_date,
-        eps.updated_at as first_processing_at_status,
+        eps.updated_at as first_processing_at_status, -- Todo: remove _status suffix
+        efps.updated_at as first_frontend_pending_at,
         to_date(sfsr.period_id, 'yyyy-mm') as saas_fee_service_report_period,
         iff(i._fivetran_deleted = true, i._fivetran_synced, i.deleted_at) as deleted_at
     from
@@ -485,9 +487,15 @@ final as (
         left join child_invoice_due_dates cidd
             on cidd.invoice_id = i.invoice_id
 
-        -- Earliest Invoice Processing Status
-        left join {{ ref('int_invoice_earliest_processing_status') }} as eps
+        -- Earliest Processing Invoice Status
+        left join {{ ref('int_invoice_status_history') }} as eps
             on i.invoice_id = eps.invoice_id
+            and eps.status = 'processing'
+
+        -- Earliest Frontend Pending Invoice Status - this is for CS use and attempts to mimic frontend platform behavior
+        left join {{ ref('int_invoice_status_history') }} as efps
+            on i.invoice_id = efps.invoice_id
+            and efps.status = 'frontend_pending'
 
         -- Saas Fees from Service report table
         left join saas_fee_service_report sfsr

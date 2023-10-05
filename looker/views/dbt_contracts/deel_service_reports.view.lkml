@@ -135,9 +135,29 @@ view: deel_service_reports {
     sql: ${TABLE}."WEWORK_ACCESS_ID" ;;
   }
 
+
+##### MEASURES #####
+
+
   measure: count_service_report_id {
     description: "Distinct count of the service report records"
     type: count
     drill_fields: [servicereports_id, created_raw, contract_id, description, deleted_raw]
   }
+
+  measure: sum_amount {
+    description: "The sum of the amount"
+    value_format: "$0.0,\" K\""
+    type: sum
+    sql: ${amount} ;;
+    drill_fields: [servicereports_id, created_raw, contract_id, description, deleted_raw]
+  }
+
+  measure: count_distinct_organizations {
+    description: "Count distinct organizations"
+    type: count_distinct
+    sql: ${organization_id} ;;
+    drill_fields: [servicereports_id, created_raw, contract_id, description, deleted_raw]
+  }
+
 }

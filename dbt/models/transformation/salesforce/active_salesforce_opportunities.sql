@@ -14,7 +14,18 @@
         u.user_name as op_created_by_user_name,
         o.contact_id,
         o.name as opportunity_name,
-        o.stage_name as stage_name, -- TO DISCUSS // ETL CHANGE
+        o.stage_name as stage_name,
+        case
+            when o.stage_name = 'Interest' then '0 - Interest'
+            when o.stage_name = 'Pre-Qualification' then '1 - Pre-Qualification'
+            when o.stage_name = 'Sales Qualified' then '2 - Sales Qualified'
+            when o.stage_name = 'Evaluation' then '3 - Evaluation'
+            when o.stage_name in ('Proposal\Negotiation', 'Proposal \ Negotiation') then '4 - Proposal \ Negotiation'
+            when o.stage_name = 'Mutual Agreement' then '5 - Mutual Agreement'
+            when o.stage_name = 'Onboarding' then '6 - Onboarding'
+            when o.stage_name = 'Closed Won' then '7 - Closed Won'
+            when o.stage_name = 'Closed Lost' then '8- Closed Lost'
+        end as stage_name_aggregated,
         o.lead_source as lead_source,
         iff(o.lead_source_detail_c is null, 'not-set', o.lead_source_detail_c) as lead_source_details,
         o.partner_lead_source_c as partner_ref_code,

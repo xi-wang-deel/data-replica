@@ -16,11 +16,15 @@ calendar_comparison as (
     select
         payroll_event_id,
         datediff(day, first_payroll_submitted_at, expected_payroll_submission_date) as payroll_submission_datediff,
+        datediff(day, first_payroll_processed_at, expected_payroll_processing_date) as payroll_processing_datediff,
         datediff(day, first_payroll_approved_at, expected_payroll_approval_date) as payroll_approval_datediff,
         datediff(day, current_date(), expected_payroll_submission_date) as days_till_expected_payroll_submission,
-        datediff(day, current_date(), expected_payroll_approval_date) as days_till_expected_payroll_approval
+        datediff(day, current_date(), expected_payroll_processing_date) as days_till_expected_payroll_processing,
+        datediff(day, current_date(), expected_payroll_approval_date) as days_till_expected_payroll_approval,
+        datediff(hour, first_payroll_submitted_at, first_payroll_published_at) as hours_between_submitted_published,
+        datediff(hour, first_payroll_published_at, first_payroll_processed_at) as hours_between_published_processed,
+        datediff(hour, first_payroll_processed_at, first_payroll_approved_at) as hours_between_processed_approved
     from gp_calendar
-    where payroll_calendar_id is not null
 ),
 
 final as (
@@ -61,6 +65,27 @@ final as (
         end as payroll_submission_status,
 
         case
+            when calendar_comparison.payroll_processing_datediff = 0
+                then 'on_time'
+            when calendar_comparison.payroll_processing_datediff > 0
+                then 'early'
+            when calendar_comparison.payroll_processing_datediff < 0
+                then 'late'
+            when gp_calendar.expected_payroll_processing_date is null
+                then 'missing_calendar'
+            when gp_calendar.first_payroll_processed_at is null
+                then
+                    case
+                        when calendar_comparison.days_till_expected_payroll_processing = 0
+                            then 'due_today'
+                        when calendar_comparison.days_till_expected_payroll_processing < 0
+                            then 'overdue'
+                        when calendar_comparison.days_till_expected_payroll_processing > 0
+                            then 'due_later'
+                    end
+        end as payroll_processing_status,
+
+        case
             when calendar_comparison.payroll_approval_datediff = 0
                 then 'on_time'
             when calendar_comparison.payroll_approval_datediff > 0
@@ -83,9 +108,14 @@ final as (
 
         -- Numerics
         calendar_comparison.payroll_submission_datediff,
+        calendar_comparison.payroll_processing_datediff,
         calendar_comparison.payroll_approval_datediff,
         calendar_comparison.days_till_expected_payroll_submission,
+        calendar_comparison.days_till_expected_payroll_processing,
         calendar_comparison.days_till_expected_payroll_approval,
+        calendar_comparison.hours_between_submitted_published,
+        calendar_comparison.hours_between_published_processed,
+        calendar_comparison.hours_between_processed_approved,
 
         -- Booleans
         gp_calendar.is_payroll_entity_setting_active,
@@ -94,8 +124,10 @@ final as (
         gp_calendar.is_gl_report_uploaded,
         gp_calendar.is_liabilities_report_uploaded,
         gp_calendar.is_g2n_report_uploaded,
+        gp_calendar.is_soft_gp_enabled,
 
         -- Dates
+        gp_calendar.payroll_event_created_at,
         gp_calendar.cycle_start_date,
         gp_calendar.cycle_end_date,
         gp_calendar.expected_payroll_submission_date,
@@ -110,6 +142,8 @@ final as (
         gp_calendar.cycle_lock_at,
         gp_calendar.first_payroll_submitted_at,
         gp_calendar.last_payroll_submitted_at,
+        gp_calendar.first_payroll_published_at,
+        gp_calendar.last_payroll_published_at,
         gp_calendar.first_payroll_processed_at,
         gp_calendar.last_payroll_processed_at,
         gp_calendar.first_payroll_approved_at,

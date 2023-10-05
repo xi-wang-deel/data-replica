@@ -68,7 +68,9 @@ final as (
         -- Dates
         cycle_closed_at.cycle_closed_at,
         payroll_events.cycle_start_date,
-        payroll_events.cycle_end_date
+        payroll_events.cycle_end_date,
+        payroll_events.cycle_lock_at,
+        payroll_events.created_at
 
     from employment_payroll_events
         left join employment

@@ -2,7 +2,7 @@
   config(
     materialized = 'view',
     schema = 'deel_public',
-    tags = ['hourly']
+    tags = ['daily']
   )
 }}
 

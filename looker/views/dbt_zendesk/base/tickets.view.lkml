@@ -112,6 +112,15 @@ view: tickets{
     description: "L2 HRX assignes a root cause to identify and address the underlying issues related to the ticket"
   }
 
+  dimension: ticket_absorbed_by{
+    group_label: "Ops dimensions"
+    label: " Ticket Absorbed by"
+    type: string
+    sql: ${TABLE}.ticket_absorbed_by;;
+    description: "Indicates what Level absorbed aka resolved the ticket. Applies if ticket is 'inbound',RC is not 'other__random/spam__random/spam' & doesnt have any of these tags 'alicia_auto_closed', 'ex_email_auto_closed', 'email_auto_closed', 'closed_thread_auto_closed', 'non-monitored_notification', 'gabriella_auto_closed'
+                  Business Owner: Hamdy Mohamed."
+  }
+
   dimension: core_ops_program {
     type: string
     sql: ${TABLE}.core_ops_program ;;
@@ -847,6 +856,12 @@ view: tickets{
     type: string
     sql: ${TABLE}.submitter_pod ;;
     description: "The POD of the internal user who raised the ticket."
+  }
+
+  dimension: submitter_category {
+    type: string
+    sql: ${TABLE}.submitter_category ;;
+    description: "Indicates if Submitter is internal or customer."
   }
 
   dimension: internal_help_requester_team_lead {
@@ -1954,6 +1969,29 @@ view: tickets{
     description: "Custom Filter to capture tickets handled by agent once the cohort training period ends. True if Cohort starting timestamp for agent who received the CSAT is before the ticket was created (3 weeks bandwith)"
   }
 
+  dimension_group: cx_csat_inserted_at {
+    label: "CSAT Inserted at"
+    group_label: "CX CSAT"
+    type: time
+    datatype: timestamp
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      week_of_year,
+      month,
+      quarter,
+      year,
+      hour_of_day,
+      day_of_week,
+      day_of_month,
+      month_name
+    ]
+    sql: ${TABLE}.cx_csat_inserted_at ;;
+    description: "Timeframe dimension that indicates the moment the csat was given by the enduser"
+  }
+
   ###### HRX CSAT ########
 
   dimension: hrx_csat_score {
@@ -2256,6 +2294,14 @@ view: tickets{
     description: "True if tickets have the following tags: 2fa-call-back."
   }
 
+  dimension: has_tags_enterprise{
+    group_label: "CX dimensions"
+    label: "Is Tagged with enterprise"
+    type: yesno
+    sql: ${TABLE}.tags_enterprise = 1;;
+    description: "True if tickets have the following tags: enterprise."
+  }
+
   dimension: ih_reason_coaching_opportunity{
     group_label: "CX dimensions"
     label: "IH reason - coaching opportunity"
@@ -2325,5 +2371,66 @@ view: tickets{
     type: yesno
     sql: ${TABLE}.enduser_abandoned_after_5m_frt;;
     description: "True if the agent took more than 5 minutes to give the first response and then the enduser doesnt reply back/has left the session. ZD Ticket has the tag: 'other__user_is_non-responsive_from_the_initial_message' and first response is higher than 5 minutes"
+  }
+
+  dimension: has_autoclosed_tag {
+    label: "Has Autoclosed Tag?"
+    type: yesno
+    sql: ${TABLE}.has_autoclosed_tag ;;
+    description: "Is true if ticket has any of the autoclosed tags ('alicia_auto_closed', 'ex_email_auto_closed', 'email_auto_closed', 'closed_thread_auto_closed', 'non-monitored_notification', 'gabriella_auto_closed')."
+  }
+
+  dimension: requester_previous_ticket_id {
+    group_label: "Requester Previous Ticket"
+    label: "Requester Previous Ticket ID"
+    type: string
+    sql: ${TABLE}.requester_previous_ticket_id ;;
+    html: <img src="http://www.google.com/s2/favicons?domain=www.zendesk.com" height=16 width=16> {{ value }} ;;
+    link: {
+      label: "Zendesk Ticket"
+      url: "https://letsdeel.zendesk.com/agent/tickets/{{ value }}"
+      icon_url: "https://d1eipm3vz40hy0.cloudfront.net/images/logos/zendesk-favicon.ico"
+    }
+    description: "Indicates the Requesters' previous Ticket ID"
+  }
+
+  dimension_group: requester_previous_ticket_created_at {
+    group_label: "Requester Previous Ticket"
+    label: "Requester Previous Ticket Created At"
+    type: time
+    datatype: timestamp
+    timeframes: [
+      raw,
+      time,
+      minute30,
+      date,
+      week,
+      week_of_year,
+      month,
+      quarter,
+      year,
+      hour_of_day,
+      day_of_week,
+      day_of_month,
+      month_name
+    ]
+    sql: ${TABLE}.requester_previous_ticket_created_at ;;
+    description: "This dimension represents the timestamp when requesters' previous ticket was created. It provides information about the exact date and time an issue was initially reported or registered within the system. The dimension offers various timeframes for analysis, from raw timestamp to higher-level time units like hour, day, week, month, quarter, and year. This information is valuable for understanding the distribution of issue creation over different time intervals and identifying any patterns or trends in issue creation over time."
+  }
+
+  dimension: requester_previous_ticket_has_autoclosed_tag {
+    group_label: "Requester Previous Ticket"
+    label: "Previous Ticket Has Autoclosed Tag?"
+    type: yesno
+    sql: ${TABLE}.requester_previous_ticket_has_autoclosed_tag ;;
+    description: "Is true if requesters' previous ticket has any of the autoclosed tags ('alicia_auto_closed', 'ex_email_auto_closed', 'email_auto_closed', 'closed_thread_auto_closed', 'non-monitored_notification', 'gabriella_auto_closed')."
+  }
+
+  dimension: requester_previous_ticket_recipient {
+    group_label: "Requester Previous Ticket"
+    label: "Requester Previous Ticket Recipient"
+    type: string
+    sql: ${TABLE}.requester_previous_ticket_recipient ;;
+    description: "Indicates the Requesters' previous Ticket Recipient"
   }
 }

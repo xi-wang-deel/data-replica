@@ -73,6 +73,7 @@ final as (
         gp_packages.is_gl_report_uploaded,
         gp_packages.is_liabilities_report_uploaded,
         gp_packages.is_g2n_report_uploaded,
+        gp_payroll_events.is_soft_gp_enabled,
 
         -- Dates
         gp_payroll_events.cycle_start_date,
@@ -86,9 +87,12 @@ final as (
         gp_calendar.pay_date as expected_pay_date,
 
         -- Timestamps
+        gp_payroll_events.payroll_event_created_at,
         gp_payroll_events.cycle_lock_at,
         cycle_steps.first_payroll_submitted_at,
         cycle_steps.last_payroll_submitted_at,
+        cycle_steps.first_payroll_published_at,
+        cycle_steps.last_payroll_published_at,
         cycle_steps.first_payroll_processed_at,
         cycle_steps.last_payroll_processed_at,
         cycle_steps.first_payroll_approved_at,

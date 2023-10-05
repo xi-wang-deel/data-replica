@@ -1,3 +1,5 @@
+-- rev_third_party_transactions.sql
+
 {{ config(
     materialized = 'table',
     schema = 'revenue',
@@ -35,8 +37,8 @@ payoneer as (
         w.rates['risk']::numeric(38,8) as fx_risk,
         rate * (1 + coalesce(fx_risks, fx_risk, 0)) as fx_rate
     from 
-        {{ date_snapshot('transactions_snapshot', 'transaction_id') }} tr
-        join {{ date_snapshot('withdrawal_snapshot', 'withdrawal_id') }} w 
+        {{ ref('int_transactions') }} tr
+        join {{ ref('stg_deel_public__withdrawal') }} w
             on w.transaction_id = tr.transaction_id
         left join conversion c
             on tr.currency = c.to_currency
@@ -48,31 +50,36 @@ payoneer as (
         and (w.payment_method in ('payoneer', 'pay_pal')
             or (w.payment_method = 'bank_transfer' and w.payload ilike '%payoneer%')
         )
+),
+
+final as (
+    -- 21, 22, and 27
+    select
+        transaction_id,
+        invoice_id,
+        invoice_oid,
+        created_at,
+        profile_id,
+        team_id,
+        paid_at,
+        revenue,
+        currency,
+        replace(payment_method, 'bank_transfer', 'payoneer_bank_transfer') as payment_method,
+        fx_rate_from_forex,
+        fx_rate,
+        fx_risks,
+        fx_risk,
+        iff(revenue is not null, revenue,
+            case payment_method
+                when 'payoneer' then
+                    iff(amount / fx_rate * 0.01 > 12, amount * 0.01, 12 * fx_rate)
+                when 'bank_transfer' then amount * 0.022 + 3
+                when 'pay_pal' then amount * 0.025
+            end
+        ) as rev_amount,
+        rev_amount / fx_rate as amount_usd
+    from payoneer
 )
 
--- 21, 22, and 27
-select 
-    transaction_id,
-    invoice_id,
-    invoice_oid,
-    created_at,
-    profile_id,
-    team_id,
-    paid_at,
-    revenue,
-    currency,
-    replace(payment_method, 'bank_transfer', 'payoneer_bank_transfer') as payment_method,
-    fx_rate_from_forex,
-    fx_rate,
-    fx_risks,
-    fx_risk,
-    iff(revenue is not null, revenue,
-        case payment_method
-            when 'payoneer' then
-                iff(amount / fx_rate * 0.01 > 12, amount * 0.01, 12 * fx_rate)
-            when 'bank_transfer' then amount * 0.022 + 3
-            when 'pay_pal' then amount * 0.025
-        end
-    ) as rev_amount,
-    rev_amount / fx_rate as amount_usd
-from payoneer
+select *
+from final

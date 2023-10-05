@@ -1,7 +1,8 @@
 TABLES = {
     # table_name: unique_key
     "api.zd_ticket_audit": "audit_id, ticket_id",
-    "api.zd_ticket_audit_event_history": "audit_id, ticket_id, event_id, chat_index, timestamp, type, message",
+    "api.zd_ticket_audit_event_history": """audit_id, ticket_id, event_id, chat_index, timestamp, type
+    , message, original_message""",
     "api.playvox_users": "_id, platform_type",
     "api.playvox_teams": "_id, platform_type",
     "api.playvox_workloads": "_id, platform_type",

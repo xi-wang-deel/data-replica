@@ -56,6 +56,7 @@ with final as (
         eor_management_fee_usd,
         notice_period_after_probation,
         notice_period_during_probation,
+        work_hours_per_week,
 
         -- Booleans
         initial as is_initial,

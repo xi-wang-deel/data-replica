@@ -26,6 +26,7 @@ with final as (
         wework_access_id,
         hris_monthly_snapshot_id,
         public_id,
+        travel_insurance_id,
 
         -- Strings
         description,

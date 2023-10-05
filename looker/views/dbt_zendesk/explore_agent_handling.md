@@ -34,8 +34,8 @@ navigation:
 <h2 id="introduction">1 - Introduction:</h2>
 <br><u><strong>Description:</strong></u> Model to monitor CX Agent Performance in Zendesk Tickets. Aggregates tickets interactions by Handling time.
 <br><u><strong>Use Case:</strong></u> Track Agents Active time working on a Zendesk Ticket. The model calculates the time elapsed from when an agent is assigned to a ticket until the ticket's status is changed or the ticket is reassigned.
-<br><u><strong>Business Owner:</strong></u> <a href="https://letsdeel.slack.com/team/U01N0K075NH" target="_blank"><img src="http://www.google.com/s2/favicons?domain=www.slack.com" height=16 width=16>Yoav Lev Ran</a>
-<br><u><strong>Data Owner:</strong></u> <a href="https://letsdeel.slack.com/team/U029CCD9F0R" target="_blank"><img src="http://www.google.com/s2/favicons?domain=www.slack.com" height=16 width=16>Javier Gamboa</a>
+<br><u><strong>Business Owner:</strong></u> <a href="https://letsdeel.slack.com/team/U01N0K075NH" target="_blank"><img src="https://upload.wikimedia.org/wikipedia/commons/d/d5/Slack_icon_2019.svg" height=16 width=16>Yoav Lev Ran</a>
+<br><u><strong>Data Owner:</strong></u> <a href="https://letsdeel.slack.com/team/U029CCD9F0R" target="_blank"><img src="https://upload.wikimedia.org/wikipedia/commons/d/d5/Slack_icon_2019.svg" height=16 width=16>Javier Gamboa</a>
 
 <h2 id="explore-tables">2 - Tables & Views:</h2>
 <p><H4><u><strong>Main Table:</strong></u> Agent Handling Time</H4>
@@ -61,29 +61,34 @@ navigation:
 
 
 <h2 id="faqs">3 - Frequently Asked Questions (FAQs):</h2>
-<p>- The handling calculation considers time until status change or reassignments.</p>
-<p>- The handling calculation takes into account all statuses defined in Zendesk(pending included) and Reassignment of tickets is also taken into account as an handling event.</p>
-<p>- Agents who are assigned to a ticket but do not participate in the conversation or change the status are still considered for the calculation.</p>
+<p>- AHT calculates the time a ticket is in Open Status(except is reopened from 'Pending' status).</p>
+<p>- Only statuses changes or reassignments are considered AHT Events.(These others are not considered: escalating/ side_conversations/applying a macro, etc.)</p>
+<p>- AHT starts once the ticket is set to 'Open' status (except is coming from 'Pending') or a new agent is assigned.</p>
+<p>- AHT ends if the status changes from 'Open' to any other status or a new agent is assigned.</p>
+<p>- AHT ending event takes into account all statuses defined in Zendesk(pending included).</p>
+<p>- Agents who are assigned to a ticket but do not participate in the conversation or do not change the status are still considered for the calculation.</p>
 <p>- Cases where an agent is assigned, sends messages in the conversation, but does not change the status are also considered for the calculation.</p>
+<p>- For the metric hygiene, agents need to mark every ticket interaction by updating the 'status'.</p>
 
 <h2 id="glossary">4 - Glossary:</h2>
+<p>AHT: Agent Handling Time</p>
 <p>OOO: Out of Office</p>
 <p> <a href="https://deel.cloud.looker.com/extensions/marketplace_extension_data_dictionary::data-dictionary/models/zendesk/explores/agent_handling_time" target="_blank"><img src="http://www.google.com/s2/favicons?domain=www.looker.com" height=16 width=16>Data Dictionary</a> - Only for Users with Explore Access</p>
 
 
 <h2 id="references">5 - References:</h2>
 <p> <a href="https://deel.cloud.looker.com/extensions/marketplace_extension_lookml_diagram::lookml-diagram/" target="_blank"><img src="http://www.google.com/s2/favicons?domain=www.looker.com" height=16 width=16>Looker Diagram</a> - Only for Users with Explore Access </p>
-<p> <a href="https://dbt-docs.deel.tools/index.html#!/overview" target="_blank"><img src="http://www.google.com/s2/favicons?domain=www.dbt.com" height=16 width=16>dbt Docs</a> </p>
+<p> <a href="https://dbt-docs.deel.tools/index.html#!/overview" target="_blank"><img src="https://avatars.githubusercontent.com/u/77229014?v=4" height=16 width=16>dbt Docs</a> </p>
 
 
 <h2 id="contact">6 - Contact Information:</h2>
 <p> <a href="https://letsdeel.atlassian.net/servicedesk/customer/portal/41" target="_blank"><img src="http://www.google.com/s2/favicons?domain=www.atlassian.com" height=16 width=16>Data Team Service Desk</a> </p>
-<a href="https://letsdeel.slack.com/archives/CMESHSQLV" target="_blank"><img src="http://www.google.com/s2/favicons?domain=www.slack.com" height=16 width=16>#deel-data</a>
+<a href="https://letsdeel.slack.com/archives/CMESHSQLV" target="_blank"><img src="https://upload.wikimedia.org/wikipedia/commons/d/d5/Slack_icon_2019.svg" height=16 width=16>#deel-data</a>
 
 
 <h2 id="feedback">7 - Feedback and Improvement:</h2>
 <p>We highly value your input and experience as users of our explore. Your feedback on the clarity and usefulness of this document is essential to us. By sharing your thoughts, you play a vital role in shaping the quality of our resources.</p>
-<a href="https://letsdeel.slack.com/archives/C02TEJDKLD7" target="_blank"><img src="http://www.google.com/s2/favicons?domain=www.slack.com" height=16 width=16>#proj-support-bi</a>
+<a href="https://letsdeel.slack.com/archives/C02TEJDKLD7" target="_blank"><img src="https://upload.wikimedia.org/wikipedia/commons/d/d5/Slack_icon_2019.svg" height=16 width=16>#data-cx-sync</a>
 
 
 </body>

@@ -22,6 +22,11 @@ view: salesforce_users_daily {
     sql: ${TABLE}."IS_MANAGER" ;;
   }
 
+  dimension: is_currently_active {
+    type: yesno
+    sql: ${TABLE}."IS_CURRENTLY_ACTIVE" ;;
+  }
+
   dimension: manager {
     type: string
     sql: ${TABLE}."MANAGER" ;;
@@ -39,6 +44,14 @@ view: salesforce_users_daily {
     convert_tz: no
     datatype: date
     sql: ${TABLE}."PARTITION_DATE" ;;
+  }
+
+  dimension_group: max_partition {
+    type: time
+    timeframes: [date]
+    convert_tz: no
+    datatype: date
+    sql: ${TABLE}."MAX_PARTITION_DATE" ;;
   }
 
   dimension: products {

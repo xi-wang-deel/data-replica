@@ -74,6 +74,9 @@ models:
         description: |
           {{ doc("vitally_users_history__status") }}
 
+      - name: engage_billing_status
+        description: "billing status for the deel engage app - new, trial, free, activate or inactive"
+
       - name: last_login
         description: |
           {{ doc("vitally_users_history__last_login") }}
@@ -270,7 +273,7 @@ models:
     columns:
       - name: organization_id
         description: |
-          {{ doc("vitally_accounts_history__organization_id") }}
+          {{ doc("deel_public_organization__id") }}
 
       - name: sf_account_id
         description: |
@@ -302,11 +305,11 @@ models:
 
       - name: name
         description: |
-          {{ doc("vitally_accounts_history__name") }}
+          {{ doc("deel_public_organization__name") }}
 
       - name: domain
         description: |
-          {{ doc("vitally_accounts_history__domain") }}
+          {{ doc("deel_public_organization__extracteddomain") }}
 
       - name: billing_country_code
         description: |
@@ -314,7 +317,7 @@ models:
 
       - name: has_early_invoice_processing
         description: |
-          {{ doc("vitally_accounts_history__has_early_invoice_processing") }}
+          {{ doc("deel_public_organization__earlyinvoiceprocessing") }}
 
       - name: is_auto_billing_enabled
         description: |

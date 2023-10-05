@@ -4,7 +4,7 @@ from typing import List, Tuple
 from collections import namedtuple
 from dateutil.parser import parse
 
-from snowflake_utils import snowflake_connection
+from deel_custom_packages.utils.snowflake_utils import snowflake_connection
 
 
 def run_sql(sql: str) -> list:

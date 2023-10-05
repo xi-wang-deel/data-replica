@@ -20,7 +20,7 @@ with final as (
         manager_department,
         work_relationship
     from {{ ref('int_deel_engage_deel_org_chart') }}
-    where deel_work_email is not null
+    --where deel_work_email is not null
 )
 
 select *

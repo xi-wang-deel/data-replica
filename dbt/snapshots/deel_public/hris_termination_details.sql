@@ -2,7 +2,7 @@
 
 {{
   config(
-    tags = ['bi-daily'],
+    tags = ['bi_daily'],
     target_schema = 'deel_public',
     unique_key = 'id',
     strategy = 'check',

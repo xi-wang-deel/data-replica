@@ -2,28 +2,37 @@
 
 {{ config(
     schema = 'marketing',
-    materialized = 'incremental',
-    unique_key = 'account_date_id',
-    tags = ['salesforce']
+    tags = ['salesforce'],
+    materialized = 'table'
 ) }}
 
 with accounts as (
     select *
     from {{ ref('stg_salesforce_deel__accounts_daily') }}
+),
 
-    {% if is_incremental() %}
-    where partition_date > (select max(partition_date) from {{ this }})
-    {% endif %}
+deel_public_mapping as (
+    select
+        sf_account_id as account_id,
+        max(organization_id) as organization_id
+    from {{ ref('stg_deel_public__salesforce_accounts') }}
+    group by 1
 ),
 
 final as (
     select
-        {{ dbt_utils.surrogate_key(['id', 'partition_date']) }} as account_date_id,
-        id as account_id,
-        partition_date,
-        owner_id as account_owner_id,
-        onboarding_manager_account_owner_c as account_onboarding_manager_id
-    from accounts
+        {{ dbt_utils.surrogate_key(['a.id', 'a.partition_date']) }} as account_date_id,
+        a.partition_date,
+        a.id as account_id,
+        a.owner_id as account_owner_id,
+        a.onboarding_manager_account_owner_c as account_onboarding_manager_id,
+        dpm.organization_id,
+        a.stage_c as stage,
+        first_value(a.owner_id) over (partition by a.id order by a.partition_date) as first_account_owner_id
+    from
+        accounts a
+        left join deel_public_mapping dpm
+            on a.id = dpm.account_id
 )
 
 select * from final

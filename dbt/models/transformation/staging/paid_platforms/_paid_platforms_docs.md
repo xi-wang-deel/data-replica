@@ -18,6 +18,18 @@ Number of impressions (when an ad was displayed to a user) of Deel's ads, based 
 The cost of paid advertising, based on the platform's API
 {% enddocs %}
 
+{% docs stg_paid_platforms__num_platform_engagements %}
+Engagements with our ads on ad platform's sites, eg likes, comments
+{% enddocs %}
+
+{% docs stg_paid_platforms__num_platform_form_submissions %}
+Number of times a user has filled out a Deel-owned form on an external platform
+{% enddocs %}
+
+{% docs stg_paid_platforms__num_platform_video_views %}
+Number of video views on external platforms
+{% enddocs %}
+
 
 {% docs stg_paid_platforms_google_geo_target__country_criterion_id %}
 Identifier for a country in Google's Ad sources
@@ -31,9 +43,25 @@ Identifier for a Google ad campaign
 The name of a Google ad campaign
 {% enddocs %}
 
+{% docs stg_paid_platforms_google_ad_stats__ad_id %}
+Identifier for an ad on Google
+{% enddocs %}
 
-{% docs stg_paid_platforms_facebook_adset_country_insights__campaign_name %}
+
+{% docs stg_paid_platforms_facebook_ad_country_insights__ad_name %}
+Name of a Facebook ad
+{% enddocs %}
+
+{% docs stg_paid_platforms_facebook_ad_country_insights__ad_id %}
+ID of a Facebook ad
+{% enddocs %}
+
+{% docs stg_paid_platforms_facebook_ad_country_insights__campaign_name %}
 Name of a Facebook ad set (in order to coordinate with other platforms we call adset "campaign")
+{% enddocs %}
+
+{% docs stg_paid_platforms_facebook_ad_country_insights__campaign_id %}
+ID of a Facebook ad set (in order to coordinate with other platforms we call adset "campaign")
 {% enddocs %}
 
 {% docs stg_paid_platforms_facebook_adset_history__campaign_id %}
@@ -44,6 +72,13 @@ Identifier for a Facebook ad set (in order to coordinate with other platforms we
 The last time a Facebook adset was updated
 {% enddocs %}
 
+{% docs stg_paid_platforms_facebook_ad_country_insights_actions__platform_action %}
+An action a user took on Facebook's pages; 'post_engagement' or 'lead'
+{% enddocs %}
+
+{% docs stg_paid_platforms_facebook_ad_country_insights_actions__platform_action_value %}
+The number of actions (leads/engagements) by users on Facebook's pages
+{% enddocs %}
 
 {% docs stg_paid_platforms_bench_reports__campaign_name %}
 Name of a Bench campaign, based on landing page URL
@@ -59,6 +94,14 @@ Name of a Blind ad campaign, based on line_item
 Mapping from Category in Capterra to campaign name, as specified by the Marketing team
 {% enddocs %}
 
+
+{% docs stg_paid_platforms_funnel_data_linkedin__ad_id %}
+Identifier of an ad (creative) in LinkedIn
+{% enddocs %}
+
+{% docs stg_paid_platforms_funnel_data_linkedin__ad_name %}
+Name of an ad (creative) in LinkedIn
+{% enddocs %}
 
 {% docs stg_paid_platforms_funnel_data_linkedin__campaign_id %}
 Identifier of a campaign in LinkedIn
@@ -88,6 +131,14 @@ Mapping from "listicle_name" sent by the provider on email to a list of campaign
 {% enddocs %}
 
 
+{% docs stg_paid_platforms_quora__ad_id %}
+Identifier of an ad on Quora 
+{% enddocs %}
+
+{% docs stg_paid_platforms_quora__ad_name %}
+Name of an ad on Quora
+{% enddocs %}
+
 {% docs stg_paid_platforms_quora__campaign_id %}
 Identifier of an ad set on Quora 
 {% enddocs %}
@@ -96,6 +147,14 @@ Identifier of an ad set on Quora
 Name of an ad set on Quora
 {% enddocs %}
 
+
+{% docs stg_paid_platforms_tiktok__ad_id %}
+Identifier of an ad on TikTok 
+{% enddocs %}
+
+{% docs stg_paid_platforms_tiktok__ad_name %}
+Name of an ad on TikTok
+{% enddocs %}
 
 {% docs stg_paid_platforms_tiktok__campaign_id %}
 Identifier of an adgroup on TikTok 

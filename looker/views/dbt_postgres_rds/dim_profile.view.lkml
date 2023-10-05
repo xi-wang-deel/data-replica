@@ -10,7 +10,6 @@ view: dim_profile {
 
   dimension: users_id {
     type: number
-    hidden: yes
     sql: ${TABLE}."USER_ID";;
   }
 
@@ -133,8 +132,23 @@ view: dim_profile {
   }
 
   dimension: is_deel_card_user {
-    type: number
+    type: yesno
     sql: ${TABLE}."IS_DEEL_CARD_USER" ;;
+    description: "Does the profile have a Deel card"
+    group_label: "Contractor dimensions"
+  }
+
+  dimension: is_active_card {
+    type: yesno
+    sql: ${TABLE}."HAS_ACTIVE_DEEL_CARD" ;;
+    description: "Does the profile have a Deel card and have at least one active Deel card"
+    group_label: "Contractor dimensions"
+  }
+
+  dimension: is_active_card_user {
+    type: yesno
+    sql: ${TABLE}."IS_ACTIVE_DEEL_CARD_USER" ;;
+    description: "Does the profile have a Deel card, have at least one active Deel card, and at least one card transaction is approved"
     group_label: "Contractor dimensions"
   }
 
@@ -514,6 +528,50 @@ view: dim_profile {
     group_label: "Client dimensions"
   }
 
+  dimension_group: first_client_invoice {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."FIRST_CLIENT_INVOICE_AT" ;;
+  }
+
+  dimension_group: last_email_login {
+      type: time
+      timeframes: [
+        raw,
+        time,
+        date,
+        week,
+        month,
+        quarter,
+        year
+      ]
+    sql: ${TABLE}."LAST_EMAIL_LOGIN_AT" ;;
+  }
+
+  dimension_group: email_onboarded {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."EMAIL_ONBOARDED_AT" ;;
+  }
+
+
+
   ######################
   # CUSTOM DIMENSIONS
   ######################
@@ -560,6 +618,11 @@ view: dim_profile {
     sql: CAST(${TABLE}."ARCHIVED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
+  dimension: has_logged_in {
+    type: yesno
+    description: "Boolean flag for if a Profile has logged in through their Deel profile"
+    sql: coalesce(${last_login_date} is not null, false) ;;
+  }
 
   ############
   #---SETS---#

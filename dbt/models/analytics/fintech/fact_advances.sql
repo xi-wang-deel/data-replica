@@ -20,10 +20,10 @@ with repayments as (
         count(distinct iff(r.advance_external_repayment_id is null, t.repayment_id, null)) as internal_repayments_count
     from
         {{ ref('stg_deel_public__advances') }} adv
-        left join {{ active_snapshot('transactions_snapshot') }} t
+        left join {{ ref('int_transactions') }} t
             on t.advance_id = adv.advance_id
             and t.transaction_type = 'pay_out'
-        left join {{ active_snapshot('repayments_snapshot') }} r
+        left join {{ ref('stg_deel_public__repayments') }} r
             on adv.advance_id = r.advance_id
             and t.repayment_id = r.repayment_id
     group by 1
@@ -58,6 +58,14 @@ advance_timestamps as (
         min(case when status = 'paid' then settled_at end) as first_settled_at
     from {{ ref('advances_snapshot') }}
     group by 1
+),
+
+advances_repaid_by_failed_invoices as (
+    select
+        advance_id,
+        failed_transaction_ids,
+        failed_invoice_ids
+    from {{ ref('int_deel_advances_repaid_by_failed_invoices') }}
 ),
 
 final as (
@@ -105,6 +113,7 @@ final as (
             and adv.discount_amount > 0
             and adv.advance_amount > 50, row_number() over(partition by adv.profile_id order by adv.approved_at asc), null) as paid_advance_index,
         (paid_advance_index = 1) as is_new_paying_advance_user,
+        (arbfi.advance_id is not null and has_been_paid) as is_repaid_with_failed_invoice,
         case when adv.status = 'paid' then datediff('day', adv.due_date, adv.settled_at) end as days_to_repay_against_due_date,
         case when adv.status = 'paid' then datediff('day', withdrawn_at, adv.settled_at) end as days_to_repay_against_withdrawn_date,
         adv.due_date,
@@ -148,7 +157,9 @@ final as (
                  when datediff('day', adv.due_date, settled_or_current_date) > 30 then 'probably lost'
                 end,
         'not approved/declined') as custom_status,
-        rev.fx_revenue_usd
+        rev.fx_revenue_usd,
+        arbfi.failed_transaction_ids,
+        arbfi.failed_invoice_ids
     from
         {{ ref('stg_deel_public__advances') }} adv
         left join repayments rep
@@ -159,6 +170,8 @@ final as (
             on adv.advance_id = w.advance_id
         left join revenue rev
             on adv.advance_id = rev.advance_id
+        left join advances_repaid_by_failed_invoices as arbfi
+            on adv.advance_id = arbfi.advance_id
 )
 
 select *

@@ -222,6 +222,14 @@ active_contracts as (
                 iff(org.legal_entity_country_code = 'Unknown', null, org.legal_entity_country_code), 
                 cli.country) as hiring_country,
         csal.annual_salary_usd,
+        case
+            when d.date < '2023-10-01'
+                and org.legal_entity_country_code not in ('US', 'CA')
+                and c.contract_type not in ('eor', 'payg_milestones', 'milestones', 'ongoing_time_based', 'payg_tasks', 'pay_as_you_go_time_based', 'time_based')
+                and c.country not in {{ list_bgc_eligible_countries() }}
+                then false
+            else true
+        end as is_background_check_eligible,
         coalesce(bc.contract_id is not null, false) as has_background_check
     from 
         {{ ref('dim_date') }} d
@@ -292,6 +300,7 @@ select
     company_name,
     previous_date,
     next_date,
+    is_background_check_eligible,
     has_background_check,
     -- EOR Fields
     employment_country,

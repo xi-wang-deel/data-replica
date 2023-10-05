@@ -1,4 +1,4 @@
--- org_history
+-- org_history.sql
 
 {{ config(
     materialized = 'table',
@@ -427,10 +427,10 @@ accounting_integrations_synced as (
         org_monthly_analysis as oma
         left join {{ ref('dim_team') }} te
             on te.organization_id = oma.organization_id
-        left join {{ active_snapshot('accounting_vendors_snapshot') }} accv
+        left join {{ ref('stg_deel_accounting__vendors') }} accv
             on accv.team_id = te.team_id::varchar
-        left join {{ active_snapshot('deel_accounting__integrations_snapshot') }} acci
-            on acci.accounting_integration_id = accv.accounting_integration_id
+        left join {{ ref('stg_deel_accounting__integrations') }} acci
+            on acci.integration_id = accv.accounting_integration_id
             and acci.status != 'failed'
     where acci.created_at < oma.analysed_month
     group by 1, 2
@@ -446,10 +446,10 @@ hr_integrations_synced as (
         org_monthly_analysis as oma
         left join {{ ref('dim_team') }} te
             on te.organization_id = oma.organization_id
-        left join {{ active_snapshot('hr_employee_mappings_snapshot') }} hrem
+        left join {{ ref('stg_deel_hr__employee_mappings') }} hrem
             on hrem.team_id = te.team_id::varchar
-        left join {{ active_snapshot('deel_hr__integrations_snapshot') }} hri
-            on hri.hr_integration_id = hrem.hr_integration_id
+        left join {{ ref('stg_deel_hr__integrations') }} hri
+            on hri.integration_id = hrem.hr_integration_id
             and hri.status != 'failed'
     where hri.created_at < oma.analysed_month
     group by 1, 2
@@ -682,229 +682,234 @@ vitally_metrics as (
             on csl.organization_id = oma.organization_id
     where csl.created_at < oma.analysed_month
     group by 1, 2
+),
+
+final as (
+    select
+        -- Non-features
+        concat(oma.organization_id, to_char(oma.analysed_month, 'YYYYMMDD')) as id,
+        oma.organization_id,
+        oma.analysed_month,
+        oma.final_churn_month,
+        coalesce(oma.organization_activity_type, 'no activity') as org_activity_type,           -- activity at m
+        coalesce(oma_prev.organization_activity_type, 'no activity') as org_activity_type_lag,  -- activity at m-1
+        oma_h1.organization_activity_type = 'churn' as churned_short,                           -- activity at m+1 (label)
+        oma_h2.organization_activity_type = 'churn' as churned_long,                            -- activity at m+2 (label)
+        invm.first_invoice_paid_at,
+        invm.last_invoice_paid_at,
+        -- Company and entities
+        org.created_date as org_deel_created_at,
+        coalesce(org.name, '') as org_name,
+        coalesce(org.domain, '') as org_domain,
+        coalesce(org.type, '') as org_type,
+        coalesce(sfacc.company_size_segment, '') as org_size_segment,
+        coalesce(sfacc.industry, '') as org_industry,
+        coalesce(sfacc.billing_country_code, '') as billing_country_code,
+        coalesce(sfacc.specialities, '') as org_specialties,
+        iff(sfacc.account_id is null, 0, 1) as has_sf_data,
+        coalesce(le.country_code, '') as country_code,
+        coalesce(le.total_entities, 0) as total_entities,
+        coalesce(le.total_company_entities, 0) as total_company_entities,
+        coalesce(le.total_entities_with_registration, 0) as total_entities_with_registration,
+        -- Invoices
+        coalesce(datediff('month', invm.first_invoice_paid_at, oma.analysed_month), 0) as month_tenure,
+        coalesce(datediff('day', invm.last_invoice_paid_at, oma.analysed_month), 0) as days_since_last_invoice_paid,
+        coalesce(invm.total_invoices, 0) as total_invoices,
+        coalesce(invm.invoices_paid_lag_1, 0) as invoices_paid_lag_1,
+        coalesce(invm.invoices_paid_lag_2, 0) as invoices_paid_lag_2,
+        coalesce(invm.invoices_paid_lag_3, 0) as invoices_paid_lag_3,
+        coalesce(invm.invoices_paid_3_months, 0) as invoice_paid_3_months,
+        coalesce(invm.invoices_paid_6_months, 0) as invoices_paid_6_months,
+        coalesce(invm.invoices_paid_12_months, 0) as invoices_paid_12_months,
+        coalesce(invm.real_invoices_amount_lag_1, 0) as real_invoices_amount_lag_1,
+        coalesce(invm.real_invoices_amount_lag_2, 0) as real_invoices_amount_lag_2,
+        coalesce(invm.real_invoices_amount_lag_3, 0) as real_invoices_amount_lag_3,
+        coalesce(invm.real_invoices_amount_3_months, 0) as real_invoices_amount_3_months,
+        coalesce(invm.real_invoices_amount_6_months, 0) as real_invoices_amount_6_months,
+        coalesce(invm.real_invoices_amount_12_months, 0) as real_invoices_amount_12_months,
+        coalesce(invm.deel_invoices_amount_3_months, 0) as deel_invoices_amount_3_months,
+        coalesce(invm.deel_invoices_amount_6_months, 0) as deel_invoices_amount_6_months,
+        coalesce(invm.deel_invoices_amount_12_months, 0) as deel_invoices_amount_12_months,
+        -- Revenue
+        coalesce(revm.total_saas_rev_usd_lag_1, 0) as total_saas_rev_usd_lag_1,
+        coalesce(revm.total_saas_rev_usd_lag_2, 0) as total_saas_rev_usd_lag_2,
+        coalesce(revm.total_saas_rev_usd_lag_3, 0) as total_saas_rev_usd_lag_3,
+        coalesce(revm.total_saas_rev_usd_3_months, 0) as total_saas_rev_usd_3_months,
+        coalesce(revm.total_saas_rev_usd_6_months, 0) as total_saas_rev_usd_6_months,
+        coalesce(revm.total_saas_rev_usd_12_months, 0) as total_saas_rev_usd_12_months,
+        -- Contracts
+        coalesce(datediff('day', com.last_contract_created_at, oma.analysed_month), 0) as days_since_last_contract_created,
+        coalesce(com.total_contracts, 0) as total_contracts,
+        coalesce(com.contracts_created_1_month, 0) as contracts_created_1_month,
+        coalesce(com.contracts_created_lag_2, 0) as contracts_created_lag_2,
+        coalesce(com.contracts_created_lag_3, 0) as contracts_created_lag_3,
+        coalesce(com.contracts_created_3_months, 0) as contracts_created_3_months,
+        coalesce(com.contracts_created_6_months, 0) as contracts_created_6_months,
+        coalesce(com.contracts_created_12_months, 0) as contracts_created_12_months,
+        coalesce(com.eor_contracts_created_1_month, 0) as eor_contracts_created_1_month,
+        coalesce(com.eor_contracts_created_3_months, 0) as eor_contracts_created_3_months,
+        coalesce(com.eor_contracts_created_6_months, 0) as eor_contracts_created_6_months,
+        coalesce(com.eor_contracts_created_12_months, 0) as eor_contracts_created_12_months,
+        coalesce(com.contracts_daily_frequency, 0) as contracts_daily_frequency,
+        coalesce(com.contracts_weekly_frequency, 0) as contracts_weekly_frequency,
+        coalesce(com.contracts_semimonthly_frequency, 0) as contracts_semimonthly_frequency,
+        coalesce(com.contracts_monthly_frequency, 0) as contracts_monthly_frequency,
+        coalesce(com.contracts_other_frequency, 0) as contracts_other_frequency,
+        -- Teams
+        coalesce(datediff('day', tem.last_team_created_at, oma.analysed_month), 0) as days_since_last_team_created,
+        coalesce(tem.total_teams, 0) as total_teams,
+        coalesce(tem.teams_created_lag_1, 0) as teams_created_lag_1,
+        coalesce(tem.teams_created_lag_2, 0) as teams_created_lag_2,
+        coalesce(tem.teams_created_lag_3, 0) as teams_created_lag_3,
+        coalesce(tem.teams_created_3_months, 0) as teams_created_3_months,
+        coalesce(tem.teams_created_6_months, 0) as teams_created_6_months,
+        coalesce(tem.teams_created_12_months, 0) as teams_created_12_months,
+        -- Profiles
+        coalesce(datediff('day', prom.last_profile_created_at, oma.analysed_month), 0) as days_since_last_profile_created,
+        coalesce(prom.total_profiles, 0) as total_profiles,
+        coalesce(prom.total_kyc_profiles, 0) as total_kyc_profiles,
+        coalesce(prom.total_blocked_profiles, 0) as total_blocked_profiles,
+        coalesce(prom.profiles_created_lag_1, 0) as profiles_created_lag_1,
+        coalesce(prom.profiles_created_lag_2, 0) as profiles_created_lag_2,
+        coalesce(prom.profiles_created_lag_3, 0) as profiles_created_lag_3,
+        coalesce(prom.profiles_created_3_months, 0) as profiles_created_3_months,
+        coalesce(prom.profiles_created_6_months, 0) as profiles_created_6_months,
+        coalesce(prom.profiles_created_12_months, 0) as profiles_created_12_months,
+        -- CSAT
+        coalesce(csm.csat_reviews_lag_1, 0) as csat_reviews_lag_1,
+        coalesce(csm.csat_reviews_lag_2, 0) as csat_reviews_lag_2,
+        coalesce(csm.csat_reviews_lag_3, 0) as csat_reviews_lag_3,
+        coalesce(csm.csat_reviews_score_lag_1, 0) as csat_reviews_score_lag_1,
+        coalesce(csm.csat_reviews_score_lag_2, 0) as csat_reviews_score_lag_2,
+        coalesce(csm.csat_reviews_score_lag_3, 0) as csat_reviews_score_lag_3,
+        -- Integrations
+        coalesce(ais.total_synced_integrations, 0) as total_synced_accounting_integrations,
+        coalesce(ais.total_synced_contractors, 0) as total_synced_accounting_contractors,
+        coalesce(his.total_synced_integrations, 0) as total_synced_hr_integrations,
+        coalesce(his.total_synced_contractors, 0) as total_synced_hr_contractors,
+        -- Tickets
+        coalesce(stm.tickets_created_1_month, 0) as tickets_created_1_month,
+        coalesce(stm.tickets_created_3_months, 0) as tickets_created_3_months,
+        coalesce(stm.avg_sentiment_1_month, 0.21) as avg_sentiment_1_month,
+        coalesce(stm.avg_sentiment_3_months, 0.21) as avg_sentiment_3_months,
+        coalesce(stm.avg_user_csat_score_1_month, 4.5) as avg_user_csat_score_1_month,
+        coalesce(stm.avg_user_csat_score_3_months, 4.5) as avg_user_csat_score_3_months,
+        coalesce(stm.avg_qa_csat_score_1_month, 4.5) as avg_qa_csat_score_1_month,
+        coalesce(stm.avg_qa_csat_score_3_months, 4.5) as avg_qa_csat_score_3_months,
+        coalesce(stm.avg_qa_empathy_score_1_month, 4.5) as avg_qa_empathy_score_1_month,
+        coalesce(stm.avg_qa_empathy_score_3_months, 4.5) as avg_qa_empathy_score_3_months,
+        coalesce(stm.avg_wait_times_1_month, 0.9) as avg_wait_times_1_month,
+        coalesce(stm.avg_wait_times_3_months, 0.9) as avg_wait_times_3_months,
+        coalesce(stfm.tickets_fastlane_created_1_month, 0) as tickets_fastlane_created_1_month,
+        coalesce(stfm.tickets_fastlane_created_3_months, 0) as tickets_fastlane_created_3_months,
+        coalesce(stom.tickets_onboarding_created_1_month, 0) as tickets_onboarding_created_1_month,
+        coalesce(stom.tickets_onboarding_created_3_months, 0) as tickets_onboarding_created_3_months,
+        coalesce(stom.avg_sentiment_onboarding_1_month, 0.21) as avg_sentiment_onboarding_1_month,
+        coalesce(stom.avg_sentiment_onboarding_3_months, 0.21) as avg_sentiment_onboarding_3_months,
+        coalesce(stom.avg_user_csat_score_onboarding_1_month, 4.5) as avg_user_csat_score_onboarding_1_month,
+        coalesce(stom.avg_user_csat_score_onboarding_3_months, 4.5) as avg_user_csat_score_onboarding_3_months,
+        coalesce(stpm.tickets_payroll_created_1_month, 0) as tickets_payroll_created_1_month,
+        coalesce(stpm.tickets_payroll_created_3_months, 0) as tickets_payroll_created_3_months,
+        coalesce(stpm.avg_sentiment_payroll_1_month, 0.21) as avg_sentiment_payroll_1_month,
+        coalesce(stpm.avg_sentiment_payroll_3_months, 0.21) as avg_sentiment_payroll_3_months,
+        coalesce(stpm.avg_user_csat_score_payroll_1_month, 4.5) as avg_user_csat_score_payroll_1_month,
+        coalesce(stpm.avg_user_csat_score_payroll_3_months, 4.5) as avg_user_csat_score_payroll_3_months,
+        -- Vitally
+        coalesce(vim.vitally_tasks_created_1_month, 0) as vitally_tasks_created_1_month,
+        coalesce(vim.vitally_tasks_created_3_months, 0) as vitally_tasks_created_3_months,
+        coalesce(vim.vitally_notes_created_1_month, 0) as vitally_notes_created_1_month,
+        coalesce(vim.vitally_notes_created_3_months, 0) as vitally_notes_created_3_months,
+        -- Emails
+        coalesce(clem.emails_open_rate_client_1_month, 0) as emails_open_rate_client_1_month,
+        coalesce(clem.emails_open_rate_client_3_months, 0) as emails_open_rate_client_3_months,
+        coalesce(coem.emails_open_rate_contractors_1_month, 0) as emails_open_rate_contractors_1_month,
+        coalesce(coem.emails_open_rate_contractors_3_months, 0) as emails_open_rate_contractors_3_months,
+        -- Churn and retention
+        coalesce(oma.count_contracts_expected, 0) as count_contracts_expected,
+        coalesce(oma.count_contracts_new, 0) as count_contracts_new,
+        coalesce(oma.count_contracts_upsell, 0) as count_contracts_upsell,
+        coalesce(oma.count_contracts_price_up, 0) as count_contracts_price_up,
+        coalesce(oma.count_contracts_flat, 0) as count_contracts_flat,
+        coalesce(oma.count_contracts_price_down, 0) as count_contracts_price_down,
+        coalesce(oma.count_contracts_at_risk, 0) as count_contracts_at_risk,
+        coalesce(oma.count_contracts_no_payment, 0) as count_contracts_no_payment,
+        coalesce(oma.count_contracts_realized, 0) as count_contracts_realized,
+        coalesce(oma.count_contracts_retained, 0) as count_contracts_retained,
+        coalesce(oma.sum_mrr_expected, 0) as sum_mrr_expected,
+        coalesce(oma.sum_mrr_new, 0) as sum_mrr_new,
+        coalesce(oma.sum_mrr_upsell, 0) as sum_mrr_upsell,
+        coalesce(oma.sum_mrr_price_up, 0) as sum_mrr_price_up,
+        coalesce(oma.sum_mrr_flat, 0) as sum_mrr_flat,
+        coalesce(oma.sum_mrr_price_down, 0) as sum_mrr_price_down,
+        coalesce(oma.sum_mrr_at_risk, 0) as sum_mrr_at_risk,
+        coalesce(oma.sum_mrr_no_payment, 0) as sum_mrr_no_payment,
+        coalesce(oma.sum_mrr_retained, 0) as sum_mrr_retained,
+        coalesce(oma.sum_mrr_realized, 0) as sum_mrr_realized,
+        coalesce(oma.sum_mrr_diff, 0) as sum_mrr_diff
+    from
+        org_monthly_analysis as oma
+        left join org_monthly_analysis as oma_h1
+            on oma_h1.organization_id = oma.organization_id
+            and oma_h1.analysed_month = oma.analysed_month + interval '1 month'
+        left join org_monthly_analysis as oma_h2
+            on oma_h2.organization_id = oma.organization_id
+            and oma_h2.analysed_month = oma.analysed_month + interval '2 months'
+        left join org_monthly_analysis as oma_prev
+            on oma_prev.organization_id = oma.organization_id
+            and oma_prev.analysed_month = oma.analysed_month - interval '1 month'
+        left join {{ ref('dim_organization') }} as org
+            on org.organization_id = oma.organization_id
+        left join {{ ref('active_salesforce_accounts') }} as sfacc
+            on sfacc.account_id = org.account_id
+        left join legal_entities as le
+            on le.organization_id = oma.organization_id
+            and le.analysed_month = oma.analysed_month
+        left join invoice_metrics as invm
+            on invm.organization_id = oma.organization_id
+            and invm.analysed_month = oma.analysed_month
+        left join revenue_metrics as revm
+            on revm.organization_id = oma.organization_id
+            and revm.analysed_month = oma.analysed_month
+        left join contract_metrics as com
+            on com.organization_id = oma.organization_id
+            and com.analysed_month = oma.analysed_month
+        left join team_metrics as tem
+            on tem.organization_id = oma.organization_id
+            and tem.analysed_month = oma.analysed_month
+        left join profile_metrics as prom
+            on prom.organization_id = oma.organization_id
+            and prom.analysed_month = oma.analysed_month
+        left join csat_metrics as csm
+            on csm.organization_id = oma.organization_id
+            and csm.analysed_month = oma.analysed_month
+        left join accounting_integrations_synced as ais
+            on ais.organization_id = oma.organization_id
+            and ais.analysed_month = oma.analysed_month
+        left join hr_integrations_synced as his
+            on his.organization_id = oma.organization_id
+            and his.analysed_month = oma.analysed_month
+        left join support_tickets_metrics as stm
+            on stm.organization_id = oma.organization_id
+            and stm.analysed_month = oma.analysed_month
+        left join support_tickets_fastlane_metrics as stfm
+            on stfm.organization_id = oma.organization_id
+            and stfm.analysed_month = oma.analysed_month
+        left join support_tickets_onboarding_metrics as stom
+            on stom.organization_id = oma.organization_id
+            and stom.analysed_month = oma.analysed_month
+        left join support_tickets_payroll_metrics as stpm
+            on stpm.organization_id = oma.organization_id
+            and stpm.analysed_month = oma.analysed_month
+        left join vitally_metrics as vim
+            on vim.organization_id = oma.organization_id
+            and vim.analysed_month = oma.analysed_month
+        left join client_email_metrics as clem
+            on clem.organization_id = oma.organization_id
+            and clem.analysed_month = oma.analysed_month
+        left join contractors_email_metrics as coem
+            on coem.organization_id = oma.organization_id
+            and coem.analysed_month = oma.analysed_month
 )
 
-select
-    -- Non-features
-    concat(oma.organization_id, to_char(oma.analysed_month, 'YYYYMMDD')) as id,
-    oma.organization_id,
-    oma.analysed_month,
-    oma.final_churn_month,
-    coalesce(oma.organization_activity_type, 'no activity') as org_activity_type,           -- activity at m
-    coalesce(oma_prev.organization_activity_type, 'no activity') as org_activity_type_lag,  -- activity at m-1
-    oma_h1.organization_activity_type = 'churn' as churned_short,                           -- activity at m+1 (label)
-    oma_h2.organization_activity_type = 'churn' as churned_long,                            -- activity at m+2 (label)
-    invm.first_invoice_paid_at,
-    invm.last_invoice_paid_at,
-    -- Company and entities
-    org.created_date as org_deel_created_at,
-    coalesce(org.name, '') as org_name,
-    coalesce(org.domain, '') as org_domain,
-    coalesce(org.type, '') as org_type,
-    coalesce(sfacc.company_size_segment, '') as org_size_segment,
-    coalesce(sfacc.industry, '') as org_industry,
-    coalesce(sfacc.billing_country_code, '') as billing_country_code,
-    coalesce(sfacc.specialities, '') as org_specialties,
-    iff(sfacc.account_id is null, 0, 1) as has_sf_data,
-    coalesce(le.country_code, '') as country_code,
-    coalesce(le.total_entities, 0) as total_entities,
-    coalesce(le.total_company_entities, 0) as total_company_entities,
-    coalesce(le.total_entities_with_registration, 0) as total_entities_with_registration,
-    -- Invoices
-    coalesce(datediff('month', invm.first_invoice_paid_at, oma.analysed_month), 0) as month_tenure,
-    coalesce(datediff('day', invm.last_invoice_paid_at, oma.analysed_month), 0) as days_since_last_invoice_paid,
-    coalesce(invm.total_invoices, 0) as total_invoices,
-    coalesce(invm.invoices_paid_lag_1, 0) as invoices_paid_lag_1,
-    coalesce(invm.invoices_paid_lag_2, 0) as invoices_paid_lag_2,
-    coalesce(invm.invoices_paid_lag_3, 0) as invoices_paid_lag_3,
-    coalesce(invm.invoices_paid_3_months, 0) as invoice_paid_3_months,
-    coalesce(invm.invoices_paid_6_months, 0) as invoices_paid_6_months,
-    coalesce(invm.invoices_paid_12_months, 0) as invoices_paid_12_months,
-    coalesce(invm.real_invoices_amount_lag_1, 0) as real_invoices_amount_lag_1,
-    coalesce(invm.real_invoices_amount_lag_2, 0) as real_invoices_amount_lag_2,
-    coalesce(invm.real_invoices_amount_lag_3, 0) as real_invoices_amount_lag_3,
-    coalesce(invm.real_invoices_amount_3_months, 0) as real_invoices_amount_3_months,
-    coalesce(invm.real_invoices_amount_6_months, 0) as real_invoices_amount_6_months,
-    coalesce(invm.real_invoices_amount_12_months, 0) as real_invoices_amount_12_months,
-    coalesce(invm.deel_invoices_amount_3_months, 0) as deel_invoices_amount_3_months,
-    coalesce(invm.deel_invoices_amount_6_months, 0) as deel_invoices_amount_6_months,
-    coalesce(invm.deel_invoices_amount_12_months, 0) as deel_invoices_amount_12_months,
-    -- Revenue
-    coalesce(revm.total_saas_rev_usd_lag_1, 0) as total_saas_rev_usd_lag_1,
-    coalesce(revm.total_saas_rev_usd_lag_2, 0) as total_saas_rev_usd_lag_2,
-    coalesce(revm.total_saas_rev_usd_lag_3, 0) as total_saas_rev_usd_lag_3,
-    coalesce(revm.total_saas_rev_usd_3_months, 0) as total_saas_rev_usd_3_months,
-    coalesce(revm.total_saas_rev_usd_6_months, 0) as total_saas_rev_usd_6_months,
-    coalesce(revm.total_saas_rev_usd_12_months, 0) as total_saas_rev_usd_12_months,
-    -- Contracts
-    coalesce(datediff('day', com.last_contract_created_at, oma.analysed_month), 0) as days_since_last_contract_created,
-    coalesce(com.total_contracts, 0) as total_contracts,
-    coalesce(com.contracts_created_1_month, 0) as contracts_created_1_month,
-    coalesce(com.contracts_created_lag_2, 0) as contracts_created_lag_2,
-    coalesce(com.contracts_created_lag_3, 0) as contracts_created_lag_3,
-    coalesce(com.contracts_created_3_months, 0) as contracts_created_3_months,
-    coalesce(com.contracts_created_6_months, 0) as contracts_created_6_months,
-    coalesce(com.contracts_created_12_months, 0) as contracts_created_12_months,
-    coalesce(com.eor_contracts_created_1_month, 0) as eor_contracts_created_1_month,
-    coalesce(com.eor_contracts_created_3_months, 0) as eor_contracts_created_3_months,
-    coalesce(com.eor_contracts_created_6_months, 0) as eor_contracts_created_6_months,
-    coalesce(com.eor_contracts_created_12_months, 0) as eor_contracts_created_12_months,
-    coalesce(com.contracts_daily_frequency, 0) as contracts_daily_frequency,
-    coalesce(com.contracts_weekly_frequency, 0) as contracts_weekly_frequency,
-    coalesce(com.contracts_semimonthly_frequency, 0) as contracts_semimonthly_frequency,
-    coalesce(com.contracts_monthly_frequency, 0) as contracts_monthly_frequency,
-    coalesce(com.contracts_other_frequency, 0) as contracts_other_frequency,
-    -- Teams
-    coalesce(datediff('day', tem.last_team_created_at, oma.analysed_month), 0) as days_since_last_team_created,
-    coalesce(tem.total_teams, 0) as total_teams,
-    coalesce(tem.teams_created_lag_1, 0) as teams_created_lag_1,
-    coalesce(tem.teams_created_lag_2, 0) as teams_created_lag_2,
-    coalesce(tem.teams_created_lag_3, 0) as teams_created_lag_3,
-    coalesce(tem.teams_created_3_months, 0) as teams_created_3_months,
-    coalesce(tem.teams_created_6_months, 0) as teams_created_6_months,
-    coalesce(tem.teams_created_12_months, 0) as teams_created_12_months,
-    -- Profiles
-    coalesce(datediff('day', prom.last_profile_created_at, oma.analysed_month), 0) as days_since_last_profile_created,
-    coalesce(prom.total_profiles, 0) as total_profiles,
-    coalesce(prom.total_kyc_profiles, 0) as total_kyc_profiles,
-    coalesce(prom.total_blocked_profiles, 0) as total_blocked_profiles,
-    coalesce(prom.profiles_created_lag_1, 0) as profiles_created_lag_1,
-    coalesce(prom.profiles_created_lag_2, 0) as profiles_created_lag_2,
-    coalesce(prom.profiles_created_lag_3, 0) as profiles_created_lag_3,
-    coalesce(prom.profiles_created_3_months, 0) as profiles_created_3_months,
-    coalesce(prom.profiles_created_6_months, 0) as profiles_created_6_months,
-    coalesce(prom.profiles_created_12_months, 0) as profiles_created_12_months,
-    -- CSAT
-    coalesce(csm.csat_reviews_lag_1, 0) as csat_reviews_lag_1,
-    coalesce(csm.csat_reviews_lag_2, 0) as csat_reviews_lag_2,
-    coalesce(csm.csat_reviews_lag_3, 0) as csat_reviews_lag_3,
-    coalesce(csm.csat_reviews_score_lag_1, 0) as csat_reviews_score_lag_1,
-    coalesce(csm.csat_reviews_score_lag_2, 0) as csat_reviews_score_lag_2,
-    coalesce(csm.csat_reviews_score_lag_3, 0) as csat_reviews_score_lag_3,
-    -- Integrations
-    coalesce(ais.total_synced_integrations, 0) as total_synced_accounting_integrations,
-    coalesce(ais.total_synced_contractors, 0) as total_synced_accounting_contractors,
-    coalesce(his.total_synced_integrations, 0) as total_synced_hr_integrations,
-    coalesce(his.total_synced_contractors, 0) as total_synced_hr_contractors,
-    -- Tickets
-    coalesce(stm.tickets_created_1_month, 0) as tickets_created_1_month,
-    coalesce(stm.tickets_created_3_months, 0) as tickets_created_3_months,
-    coalesce(stm.avg_sentiment_1_month, 0.21) as avg_sentiment_1_month,
-    coalesce(stm.avg_sentiment_3_months, 0.21) as avg_sentiment_3_months,
-    coalesce(stm.avg_user_csat_score_1_month, 4.5) as avg_user_csat_score_1_month,
-    coalesce(stm.avg_user_csat_score_3_months, 4.5) as avg_user_csat_score_3_months,
-    coalesce(stm.avg_qa_csat_score_1_month, 4.5) as avg_qa_csat_score_1_month,
-    coalesce(stm.avg_qa_csat_score_3_months, 4.5) as avg_qa_csat_score_3_months,
-    coalesce(stm.avg_qa_empathy_score_1_month, 4.5) as avg_qa_empathy_score_1_month,
-    coalesce(stm.avg_qa_empathy_score_3_months, 4.5) as avg_qa_empathy_score_3_months,
-    coalesce(stm.avg_wait_times_1_month, 0.9) as avg_wait_times_1_month,
-    coalesce(stm.avg_wait_times_3_months, 0.9) as avg_wait_times_3_months,
-    coalesce(stfm.tickets_fastlane_created_1_month, 0) as tickets_fastlane_created_1_month,
-    coalesce(stfm.tickets_fastlane_created_3_months, 0) as tickets_fastlane_created_3_months,
-    coalesce(stom.tickets_onboarding_created_1_month, 0) as tickets_onboarding_created_1_month,
-    coalesce(stom.tickets_onboarding_created_3_months, 0) as tickets_onboarding_created_3_months,
-    coalesce(stom.avg_sentiment_onboarding_1_month, 0.21) as avg_sentiment_onboarding_1_month,
-    coalesce(stom.avg_sentiment_onboarding_3_months, 0.21) as avg_sentiment_onboarding_3_months,
-    coalesce(stom.avg_user_csat_score_onboarding_1_month, 4.5) as avg_user_csat_score_onboarding_1_month,
-    coalesce(stom.avg_user_csat_score_onboarding_3_months, 4.5) as avg_user_csat_score_onboarding_3_months,
-    coalesce(stpm.tickets_payroll_created_1_month, 0) as tickets_payroll_created_1_month,
-    coalesce(stpm.tickets_payroll_created_3_months, 0) as tickets_payroll_created_3_months,
-    coalesce(stpm.avg_sentiment_payroll_1_month, 0.21) as avg_sentiment_payroll_1_month,
-    coalesce(stpm.avg_sentiment_payroll_3_months, 0.21) as avg_sentiment_payroll_3_months,
-    coalesce(stpm.avg_user_csat_score_payroll_1_month, 4.5) as avg_user_csat_score_payroll_1_month,
-    coalesce(stpm.avg_user_csat_score_payroll_3_months, 4.5) as avg_user_csat_score_payroll_3_months,
-    -- Vitally
-    coalesce(vim.vitally_tasks_created_1_month, 0) as vitally_tasks_created_1_month,
-    coalesce(vim.vitally_tasks_created_3_months, 0) as vitally_tasks_created_3_months,
-    coalesce(vim.vitally_notes_created_1_month, 0) as vitally_notes_created_1_month,
-    coalesce(vim.vitally_notes_created_3_months, 0) as vitally_notes_created_3_months,
-    -- Emails
-    coalesce(clem.emails_open_rate_client_1_month, 0) as emails_open_rate_client_1_month,
-    coalesce(clem.emails_open_rate_client_3_months, 0) as emails_open_rate_client_3_months,
-    coalesce(coem.emails_open_rate_contractors_1_month, 0) as emails_open_rate_contractors_1_month,
-    coalesce(coem.emails_open_rate_contractors_3_months, 0) as emails_open_rate_contractors_3_months,
-    -- Churn and retention
-    coalesce(oma.count_contracts_expected, 0) as count_contracts_expected,
-    coalesce(oma.count_contracts_new, 0) as count_contracts_new,
-    coalesce(oma.count_contracts_upsell, 0) as count_contracts_upsell,
-    coalesce(oma.count_contracts_price_up, 0) as count_contracts_price_up,
-    coalesce(oma.count_contracts_flat, 0) as count_contracts_flat,
-    coalesce(oma.count_contracts_price_down, 0) as count_contracts_price_down,
-    coalesce(oma.count_contracts_at_risk, 0) as count_contracts_at_risk,
-    coalesce(oma.count_contracts_no_payment, 0) as count_contracts_no_payment,
-    coalesce(oma.count_contracts_realized, 0) as count_contracts_realized,
-    coalesce(oma.count_contracts_retained, 0) as count_contracts_retained,
-    coalesce(oma.sum_mrr_expected, 0) as sum_mrr_expected,
-    coalesce(oma.sum_mrr_new, 0) as sum_mrr_new,
-    coalesce(oma.sum_mrr_upsell, 0) as sum_mrr_upsell,
-    coalesce(oma.sum_mrr_price_up, 0) as sum_mrr_price_up,
-    coalesce(oma.sum_mrr_flat, 0) as sum_mrr_flat,
-    coalesce(oma.sum_mrr_price_down, 0) as sum_mrr_price_down,
-    coalesce(oma.sum_mrr_at_risk, 0) as sum_mrr_at_risk,
-    coalesce(oma.sum_mrr_no_payment, 0) as sum_mrr_no_payment,
-    coalesce(oma.sum_mrr_retained, 0) as sum_mrr_retained,
-    coalesce(oma.sum_mrr_realized, 0) as sum_mrr_realized,
-    coalesce(oma.sum_mrr_diff, 0) as sum_mrr_diff
-from
-    org_monthly_analysis as oma
-    left join org_monthly_analysis as oma_h1
-        on oma_h1.organization_id = oma.organization_id
-        and oma_h1.analysed_month = oma.analysed_month + interval '1 month'
-    left join org_monthly_analysis as oma_h2
-        on oma_h2.organization_id = oma.organization_id
-        and oma_h2.analysed_month = oma.analysed_month + interval '2 months'
-    left join org_monthly_analysis as oma_prev
-        on oma_prev.organization_id = oma.organization_id
-        and oma_prev.analysed_month = oma.analysed_month - interval '1 month'
-    left join {{ ref('dim_organization') }} as org
-        on org.organization_id = oma.organization_id
-    left join {{ ref('active_salesforce_accounts') }} as sfacc
-        on sfacc.account_id = org.account_id
-    left join legal_entities as le
-        on le.organization_id = oma.organization_id
-        and le.analysed_month = oma.analysed_month
-    left join invoice_metrics as invm
-        on invm.organization_id = oma.organization_id
-        and invm.analysed_month = oma.analysed_month
-    left join revenue_metrics as revm
-        on revm.organization_id = oma.organization_id
-        and revm.analysed_month = oma.analysed_month
-    left join contract_metrics as com
-        on com.organization_id = oma.organization_id
-        and com.analysed_month = oma.analysed_month
-    left join team_metrics as tem
-        on tem.organization_id = oma.organization_id
-        and tem.analysed_month = oma.analysed_month
-    left join profile_metrics as prom
-        on prom.organization_id = oma.organization_id
-        and prom.analysed_month = oma.analysed_month
-    left join csat_metrics as csm
-        on csm.organization_id = oma.organization_id
-        and csm.analysed_month = oma.analysed_month
-    left join accounting_integrations_synced as ais
-        on ais.organization_id = oma.organization_id
-        and ais.analysed_month = oma.analysed_month
-    left join hr_integrations_synced as his
-        on his.organization_id = oma.organization_id
-        and his.analysed_month = oma.analysed_month
-    left join support_tickets_metrics as stm
-        on stm.organization_id = oma.organization_id
-        and stm.analysed_month = oma.analysed_month
-    left join support_tickets_fastlane_metrics as stfm
-        on stfm.organization_id = oma.organization_id
-        and stfm.analysed_month = oma.analysed_month
-    left join support_tickets_onboarding_metrics as stom
-        on stom.organization_id = oma.organization_id
-        and stom.analysed_month = oma.analysed_month
-    left join support_tickets_payroll_metrics as stpm
-        on stpm.organization_id = oma.organization_id
-        and stpm.analysed_month = oma.analysed_month
-    left join vitally_metrics as vim
-        on vim.organization_id = oma.organization_id
-        and vim.analysed_month = oma.analysed_month
-    left join client_email_metrics as clem
-        on clem.organization_id = oma.organization_id
-        and clem.analysed_month = oma.analysed_month
-    left join contractors_email_metrics as coem
-        on coem.organization_id = oma.organization_id
-        and coem.analysed_month = oma.analysed_month
+select *
+from final

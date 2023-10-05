@@ -7,6 +7,7 @@ view: deel_mobility_visas {
     primary_key: yes
     type: string
     sql: ${TABLE}."ID" ;;
+    label: "Visa ID"
   }
 
   dimension: applicant_id {
@@ -18,15 +19,10 @@ view: deel_mobility_visas {
     type: number
     sql: ${TABLE}."CONTRACT_ID" ;;
   }
-  
-  dimension: status {
-    type: string
-    sql: ${TABLE}."STATUS" ;;
-  }
 
-  dimension: is_sponsored_by_deel {
-    type: yesno
-    sql: ${TABLE}."IS_SPONSORED_BY_DEEL" ;;
+  dimension: type_id {
+    type: string
+    sql: ${TABLE}."TYPE_ID" ;;
   }
 
   dimension_group: created {
@@ -58,11 +54,6 @@ view: deel_mobility_visas {
     sql: ${TABLE}."EXPIRATION_DATE" ;;
   }
 
-  dimension: type_id {
-    type: string
-    sql: ${TABLE}."TYPE_ID" ;;
-  }
-
   dimension_group: updated {
     type: time
     timeframes: [
@@ -77,13 +68,35 @@ view: deel_mobility_visas {
     sql: ${TABLE}."UPDATED_AT" ;;
   }
 
+  dimension: status {
+    type: string
+    sql: ${TABLE}."STATUS" ;;
+  }
+
   dimension: visa_type {
     type: string
     sql: ${TABLE}."VISA_TYPE" ;;
   }
 
+  dimension: is_sponsored_by_deel {
+    type: yesno
+    sql: ${TABLE}."IS_SPONSORED_BY_DEEL" ;;
+  }
+
+#### MEASURES ####
+
   measure: count {
     type: count
-    drill_fields: [id]
+    drill_fields: [drill_set*]
+  }
+
+#### SETS ####
+
+  set: drill_set {
+    fields: [
+      id,
+      created_date,
+      contract_id
+    ]
   }
 }

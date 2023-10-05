@@ -10,11 +10,15 @@
 with final as (
     select
         stat_time_day as traffic_date,
-        adgroup_name as campaign_name,
+        ad_id,
+        ad_name,
         adgroup_id as campaign_id,
+        adgroup_name as campaign_name,
         clicks as num_clicks,
         impressions as num_impressions,
-        stat_cost as cost
+        stat_cost as cost,
+        anchor_clicks + duet_clicks + likes + clicks_on_music_disc + paid_comments + paid_follows
+        + paid_shares + stitch_clicks as num_platform_engagements
     from
         {{ source('funnel__nig9bo63rtl_nmjzfyy', 'tiktok') }}
 )

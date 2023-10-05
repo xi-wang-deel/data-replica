@@ -6,8 +6,8 @@ import looker_sdk
 from airflow import DAG
 from airflow.operators.python import PythonOperator
 
-from slack_utils import slack_alert
-from aws_utils import S3Interface, aws_secret
+from deel_custom_packages.utils.slack_utils import slack_alert
+from deel_custom_packages.utils.aws_utils import S3Interface, aws_secret
 
 providers = {
     "Unisure": {
@@ -85,7 +85,7 @@ def load_provider_ftp(**kwargs) -> str:
 
 def create_looker_csv(look_id: str, target_file: str) -> None:
     """Env variables or looker.ini, then run look."""
-    sdk = looker_sdk.init31()
+    sdk = looker_sdk.init40()
     look = sdk.run_look(
         look_id=look_id,
         limit=-1,
@@ -174,9 +174,9 @@ eor_healthcare_sterling = PythonOperator(
     op_kwargs={"provider": "Sterling"},
 )
 
-eor_healthcare_ben = PythonOperator(
-    task_id="sftp_ben",
-    dag=dag,
-    python_callable=load_provider_ftp,
-    op_kwargs={"provider": "Ben"},
-)
+# eor_healthcare_ben = PythonOperator(
+#     task_id="sftp_ben",
+#     dag=dag,
+#     python_callable=load_provider_ftp,
+#     op_kwargs={"provider": "Ben"},
+# )

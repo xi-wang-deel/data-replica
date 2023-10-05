@@ -6,7 +6,15 @@
   )
 }}
 
-with fact_org as (--dimensions and measures of active contracts, payable contracts and revenue from fact_org_activity
+with account_owners as (
+    select
+        partition_date,
+        account_id,
+        account_owner_id as owner_id
+    from {{ ref('int_salesforce_accounts_daily') }}
+),
+
+fact_org as (--dimensions and measures of active contracts, payable contracts and revenue from fact_org_activity
     select
         date::date as analysed_month,
         organization_id,
@@ -117,11 +125,10 @@ new_revenues as (
 
 historic_partnership_manager as (
     select
-        date_trunc('month', aoh.date) as analysed_month,
+        date_trunc('month', aoh.partition_date) as analysed_month,
         asa.partner_ref_code,
         max(u.user_id) as partnership_manager_id
-    from
-        {{ ref('sf_account_owner_history') }} as aoh
+    from account_owners aoh
         left join {{ ref('active_salesforce_accounts') }} as asa
             on aoh.account_id = asa.account_id
         left join {{ ref('active_salesforce_users') }} as u

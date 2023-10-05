@@ -25,8 +25,8 @@ with final as (
         currency,
 
         -- Numerics
-        balance as balance,
-        usd_balance as balance_usd,
+        balance,
+        usd_balance as usd_balance,
 
         -- Booleans
 
@@ -35,12 +35,13 @@ with final as (
         -- Timestamps
         created_at as created_at,
         date as balance_date,
+        _fivetran_deleted,
         _fivetran_synced
 
 
     from
          {{ source('deel_treasury', 'date_balances') }}
-    where not _fivetran_deleted
+    where _fivetran_deleted = false
 )
 
 select *

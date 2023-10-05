@@ -6,8 +6,8 @@
     tags = ['jira']
 ) }}
 
-{% set custom_field_id_list = ('assignee', 'customfield_11196', 'customfield_11195', 'customfield_11145', 'customfield_11108', 'customfield_11192', 'customfield_11109', 'customfield_11193' , 'customfield_11194', 'customfield_10079', 'customfield_10316', 'customfield_10000', 'customfield_10893', 'customfield_10012', 'customfield_10931', 'customfield_10932', 'customfield_10892', 'customfield_10894', 'customfield_10895', 'customfield_10891', 'customfield_11181', 'customfield_10927', 'customfield_10808', 'customfield_10732', 'customfield_11154', 'customfield_10011', 'customfield_10014', 'customfield_11048', 'customfield_11049', 'customfield_10672', 'customfield_11136', 'customfield_11053', 'customfield_10010', 'customfield_10010', 'customfield_10010', 'customfield_10026', 'customfield_10080', 'customfield_10485', 'customfield_10172', 'customfield_10015', 'customfield_10393', 'customfield_10391', 'customfield_10390', 'customfield_10203', 'customfield_10412', 'customfield_10413', 'customfield_10411', 'customfield_10403', 'customfield_10405', 'customfield_10445', 'customfield_10446', 'customfield_10458', 'customfield_10439', 'customfield_10460', 'customfield_10461', 'customfield_10440', 'customfield_10443', 'customfield_10462', 'customfield_10466', 'customfield_10463', 'customfield_10441', 'customfield_10449', 'customfield_10438', 'customfield_10444', 'customfield_10442', 'customfield_10453', 'customfield_10454', 'customfield_10665', 'customfield_10705', 'customfield_10749', 'customfield_10706', 'customfield_10748', 'customfield_10747', 'customfield_10708', 'customfield_10714', 'customfield_10709', 'customfield_10712', 'customfield_10717', 'customfield_10707', 'customfield_10711', 'customfield_10716', 'customfield_10713', 'customfield_10715', 'customfield_10828', 'customfield_10411', 'customfield_10437', 'customfield_10136', 'customfield_10197', 'customfield_10416', 'customfield_10494', 'customfield_10808', 'customfield_10645', 'customfield_10010', 'customfield_10459', 'customfield_10685', 'customfield_10627', 'customfield_10702', 'customfield_10736', 'customfield_10910', 'customfield_10213', 'customfield_10745', 'customfield_11249', 'customfield_10384', 'customfield_10678', 'customfield_11253', 'customfield_10410', 'customfield_10310', 'customfield_10903', 'customfield_10835', 'customfield_10879', 'customfield_10938', 'customfield_10777', 'customfield_11226', 'customfield_12417', 'customfield_12384', 'customfield_10023',
-                               'customfield_11025', 'customfield_10125', 'customfield_10288', 'customfield_10294', 'customfield_10289', 'customfield_10290', 'customfield_10291', 'customfield_10293', 'customfield_10295', 'customfield_10298', 'customfield_10299', 'customfield_10301', 'customfield_10297', 'customfield_10283', 'customfield_11356', 'customfield_10303', 'customfield_10304', 'customfield_10305', 'customfield_12408', 'customfield_12454','customfield_12452','customfield_12453', 'customfield_11225', 'customfield_12541', 'customfield_12520', 'customfield_12545', 'customfield_12479', 'customfield_12478', 'customfield_10204', 'customfield_10282', 'customfield_12436', 'customfield_12411', 'customfield_12443', 'customfield_11213', 'customfield_12413', 'customfield_10779', 'customfield_10883', 'customfield_10980', 'customfield_10675', 'customfield_10788', 'customfield_10787', 'customfield_10615', 'customfield_12456', 'customfield_10937', 'customfield_10611', 'customfield_12655', 'customfield_12657', 'customfield_11088', 'customfield_10767', 'customfield_12692', 'customfield_12704', 'customfield_12705', 'customfield_12656', 'customfield_12721', 'customfield_12862', 'customfield_12722', 'customfield_12864', 'customfield_12730', 'customfield_12731', 'description', 'customfield_12726', 'customfield_12725', 'customfield_12727', 'customfield_12729', 'customfield_12732', 'customfield_12733', 'customfield_12734', 'customfield_12735', 'customfield_12737', 'customfield_12738', 'duedate', 'customfield_12894', 'customfield_12814', 'customfield_12817', 'customfield_12890', 'customfield_12918', 'customfield_12917', 'customfield_12921', 'customfield_12944', 'customfield_12942', 'customfield_12943', 'customfield_12948', 'customfield_12945', 'customfield_12915', 'customfield_12981', 'customfield_11210', 'customfield_10940', 'customfield_12469', 'customfield_10652', 'customfield_11055', 'customfield_11167', 'customfield_10167', 'customfield_11232', 'customfield_11233', 'customfield_12607', 'customfield_10667', 'customfield_10577', 'customfield_12773', 'customfield_11306', 'customfield_13678', 'customfield_13699', 'customfield_13167', 'customfield_12196', 'customfield_12837', 'customfield_12869', 'customfield_13706', 'customfield_13708', 'customfield_13753', 'customfield_13703', 'customfield_13710', 'customfield_13702', 'customfield_13701', 'customfield_13704', 'customfield_13709', 'customfield_13689', 'customfield_13777', 'customfield_10513', 'customfield_13780', 'customfield_10429') %}
+{% set custom_field_id_list = ('assignee',  'customfield_13521',  'customfield_13518', 'customfield_13517', 'customfield_11196', 'customfield_11195', 'customfield_11145', 'customfield_11108', 'customfield_11192', 'customfield_11109', 'customfield_11193' , 'customfield_11194', 'customfield_10079', 'customfield_10316', 'customfield_10000', 'customfield_10893', 'customfield_10012', 'customfield_10931', 'customfield_10932', 'customfield_10892', 'customfield_10894', 'customfield_10895', 'customfield_10891', 'customfield_11181', 'customfield_10927', 'customfield_10808', 'customfield_10732', 'customfield_11154', 'customfield_10011', 'customfield_10014', 'customfield_11048', 'customfield_11049', 'customfield_10672', 'customfield_11136', 'customfield_11053', 'customfield_10010', 'customfield_10010', 'customfield_10010', 'customfield_10026', 'customfield_10080', 'customfield_10485', 'customfield_10172', 'customfield_10015', 'customfield_10393', 'customfield_10391', 'customfield_10390', 'customfield_10203', 'customfield_10412', 'customfield_10413', 'customfield_10411', 'customfield_10403', 'customfield_10405', 'customfield_10445', 'customfield_10446', 'customfield_10458', 'customfield_10439', 'customfield_10460', 'customfield_10461', 'customfield_10440', 'customfield_10443', 'customfield_10462', 'customfield_10466', 'customfield_10463', 'customfield_10441', 'customfield_10449', 'customfield_10438', 'customfield_10444', 'customfield_10442', 'customfield_10453', 'customfield_10454', 'customfield_10665', 'customfield_10705', 'customfield_10749', 'customfield_10706', 'customfield_10748', 'customfield_10747', 'customfield_10708', 'customfield_10714', 'customfield_10709', 'customfield_10712', 'customfield_10717', 'customfield_10707', 'customfield_10711', 'customfield_10716', 'customfield_10713', 'customfield_10715', 'customfield_10828', 'customfield_10411', 'customfield_10437', 'customfield_10136', 'customfield_10197', 'customfield_10416', 'customfield_10494', 'customfield_10808', 'customfield_10645', 'customfield_10010', 'customfield_10459', 'customfield_10685', 'customfield_10627', 'customfield_10702', 'customfield_10736', 'customfield_10910', 'customfield_10213', 'customfield_10745', 'customfield_11249', 'customfield_10384', 'customfield_10678', 'customfield_11253', 'customfield_10410', 'customfield_10310', 'customfield_10903', 'customfield_10835', 'customfield_10879', 'customfield_10938', 'customfield_10777', 'customfield_11226', 'customfield_12417', 'customfield_12384', 'customfield_10023',
+                               'customfield_11025', 'customfield_10125', 'customfield_10288', 'customfield_10294', 'customfield_10289', 'customfield_10290', 'customfield_10291', 'customfield_10293', 'customfield_10295', 'customfield_10298', 'customfield_10299', 'customfield_10301', 'customfield_10297', 'customfield_10283', 'customfield_11356', 'customfield_10303', 'customfield_10304', 'customfield_10305', 'customfield_12408', 'customfield_12454','customfield_12452','customfield_12453', 'customfield_11225', 'customfield_12541', 'customfield_12520', 'customfield_12545', 'customfield_12479', 'customfield_12478', 'customfield_10204', 'customfield_10282', 'customfield_12436', 'customfield_12411', 'customfield_12443', 'customfield_11213', 'customfield_12413', 'customfield_10779', 'customfield_10883', 'customfield_10980', 'customfield_10675', 'customfield_10788', 'customfield_10787', 'customfield_10615', 'customfield_12456', 'customfield_10937', 'customfield_10611', 'customfield_12655', 'customfield_12657', 'customfield_11088', 'customfield_10767', 'customfield_12692', 'customfield_12704', 'customfield_12705', 'customfield_12656', 'customfield_12721', 'customfield_12862', 'customfield_12722', 'customfield_12864', 'customfield_12730', 'customfield_12731', 'description', 'customfield_12726', 'customfield_12725', 'customfield_12727', 'customfield_12729', 'customfield_12732', 'customfield_12733', 'customfield_12734', 'customfield_12735', 'customfield_12737', 'customfield_12738', 'duedate', 'customfield_12894', 'customfield_12814', 'customfield_12817', 'customfield_12890', 'customfield_12918', 'customfield_12917', 'customfield_12921', 'customfield_12944', 'customfield_12942', 'customfield_12943', 'customfield_12948', 'customfield_12945', 'customfield_12915', 'customfield_12981', 'customfield_11210', 'customfield_10940', 'customfield_12469', 'customfield_10652', 'customfield_11055', 'customfield_11167', 'customfield_10167', 'customfield_11232', 'customfield_11233', 'customfield_12607', 'customfield_10667', 'customfield_10577', 'customfield_12773', 'customfield_11306', 'customfield_13678', 'customfield_13699', 'customfield_13167', 'customfield_12196', 'customfield_12837', 'customfield_12869', 'customfield_13706', 'customfield_13708', 'customfield_13753', 'customfield_13703', 'customfield_13710', 'customfield_13702', 'customfield_13701', 'customfield_13704', 'customfield_13709', 'customfield_13689', 'customfield_13777', 'customfield_10513', 'customfield_13780', 'customfield_10429', 'customfield_13819', 'customfield_13799') %}
 
 {% set oshd_subcategory_field_id_list = ('customfield_10463', 'customfield_10445', 'customfield_10446', 'customfield_10458', 'customfield_10439', 'customfield_10460', 'customfield_10461', 'customfield_10440', 'customfield_10443', 'customfield_10462', 'customfield_10466', 'customfield_10441', 'customfield_10449', 'customfield_10438', 'customfield_10444', 'customfield_10442', 'customfield_10453', 'customfield_10454', 'customfield_10665', 'customfield_10705') %}
 
@@ -234,7 +234,7 @@ active_issue_field_history_fields as ( --retrieve all active_issue_field_history
          min(iff(ifh.field_id = 'customfield_10931', ifh.value, null)) as release_pm,
          min(iff(ifh.field_id = 'customfield_10932', ifh.value, null)) as product_ops,
          min(iff(ifh.field_id = 'customfield_10892', fo.field_option_name, null)) as release_tier,
-         min(iff(ifh.field_id = 'customfield_10891', fo.field_option_name, null)) as gtm_item,
+         min(iff(ifh.field_id in ('customfield_10891', 'customfield_10877', 'customfield_11174'), fo.field_option_name, null)) as gtm_item,
          min(iff(ifh.field_id = 'customfield_11181', fo.field_option_name, null)) as financial_implications,
          min(iff(ifh.field_id = 'customfield_12607', fo.field_option_name, null)) as gtm_product_vertical,
          min(iff(ifh.field_id = 'customfield_13703', fo.field_option_name, null)) as gtm_product_sla_compliance,
@@ -245,6 +245,7 @@ active_issue_field_history_fields as ( --retrieve all active_issue_field_history
          min(iff(ifh.field_id = 'customfield_13709', fo.field_option_name, null)) as gtm_successful_compliance,
          min(iff(ifh.field_id = 'customfield_13689', fo.field_option_name, null)) as gtm_stakeholder_ticket_type,
          min(iff(ifh.field_id = 'customfield_13777', fo.field_option_name, null)) as gtm_stakeholder_governance_team_level_compliance,
+         min(iff(ifh.field_id = 'customfield_13799', ifh.value, null)) as gtm_product_team,
          --global_mobility_project
          min(iff(ifh.field_id = 'customfield_12520', ifh.value, null)) as gm_contract_id,
          min(iff(ifh.field_id = 'customfield_11145', fo.field_option_name, null)) as gm_country,
@@ -280,8 +281,8 @@ active_issue_field_history_fields as ( --retrieve all active_issue_field_history
          min(iff(ifh.field_id = 'customfield_10204', fo.field_option_name, null)) as rr_product_area,
          min(iff(ifh.field_id = 'customfield_10282', fo.field_option_name, null)) as rr_risk_type,
          min(iff(ifh.field_id = 'customfield_12436', fo.field_option_name, null)) as rr_mass_terminations,
-         min(iff(ifh.field_id = 'customfield_12478', u.user_name, null)) as rr_risk_owner_name,
-         min(iff(ifh.field_id = 'customfield_12479', u.user_name, null)) as rr_risk_manager_name,
+         min(iff(ifh.field_id = 'customfield_12478', u3.user_name, null)) as rr_risk_owner_name,
+         min(iff(ifh.field_id = 'customfield_12479', u3.user_name, null)) as rr_risk_manager_name,
          min(iff(ifh.field_id = 'customfield_12655', fo.field_option_name, null)) as rr_team,
          min(iff(ifh.field_id = 'customfield_11088', ifh.value, null)) as rr_slack_channel,
          min(iff(ifh.field_id = 'customfield_10767', ifh.value, null)) as rr_due_date,
@@ -299,8 +300,8 @@ active_issue_field_history_fields as ( --retrieve all active_issue_field_history
          min(iff(ifh.field_id = 'customfield_12731', ifh.value, null)) as pf_churn_risk_justification,
          min(iff(ifh.field_id = 'description', ifh.value, null)) as pf_description,
          min(iff(ifh.field_id = 'customfield_12726', ifh.value, null)) as pf_desired_solution,
-         min(iff(ifh.field_id = 'customfield_12725', fo.field_option_name, null)) as pf_csm_piority_score,
-         min(iff(ifh.field_id = 'customfield_12727', ifh.value, null)) as pf_csm_piority_justification,
+         min(iff(ifh.field_id = 'customfield_12725', fo.field_option_name, null)) as pf_csm_priority_score,
+         min(iff(ifh.field_id = 'customfield_12727', ifh.value, null)) as pf_csm_priority_justification,
          min(iff(ifh.field_id = 'customfield_12732', fo.field_option_name, null)) as pf_product_vertical,
          min(iff(ifh.field_id = 'customfield_12733', fo.field_option_name, null)) as pf_business_unit,
          min(iff(ifh.field_id = 'customfield_12734', ifh.value, null)) as pf_feature_location,
@@ -418,7 +419,11 @@ active_issue_field_history_fields as ( --retrieve all active_issue_field_history
          min(iff(ifh.field_id = 'customfield_10167', ifh.value, null)) as oshd_country,
          min(iff(ifh.field_id = 'customfield_11306', fo.field_option_name, null)) as customer_size,
          min(iff(ifh.field_id = 'customfield_13780', fo.field_option_name, null)) as ec_team,
-         min(iff(ifh.field_id = 'customfield_10429', fo.field_option_name, null)) as is_oshd_related_to_gp_onboarding_hris
+         min(iff(ifh.field_id = 'customfield_10429', fo.field_option_name, null)) as is_oshd_request_related_to_zd_ticket,
+         min(iff(ifh.field_id = 'customfield_13819', fo.field_option_name, null)) as is_oshd_related_to_gp_onboarding_hris,
+         min(iff(ifh.field_id = 'customfield_13517', fo.field_option_name, null)) as global_mobility_quarter,
+         min(iff(ifh.field_id = 'customfield_13518', fo.field_option_name, null)) as global_mobility_work_type,
+         min(iff(ifh.field_id = 'customfield_13521', fo.field_option_name, null)) as global_mobility_bug_type
 
     from
         active_issue_field_history as ifh
@@ -433,8 +438,8 @@ active_issue_field_history_fields as ( --retrieve all active_issue_field_history
     where ifh.field_id in ('customfield_10460', 'customfield_10461', 'customfield_10440', 'customfield_10443', 'customfield_10462', 'customfield_10466', 'customfield_10441', 'customfield_10449', 'customfield_10438', 'customfield_10444', 'customfield_10442', 'customfield_10453', 'customfield_10665', 'customfield_10705', ---OSHD_SubCategory
                         'customfield_10749', 'customfield_10706', 'customfield_10748', 'customfield_10747', 'customfield_10708', 'customfield_10714', 'customfield_10709', 'customfield_10712', 'customfield_10717', 'customfield_10707', 'customfield_10711', 'customfield_10716', 'customfield_10713', 'customfield_10715', 'customfield_10828', ---OSHD_SubCategory2
                         'customfield_10777', 'customfield_12443', 'customfield_10627', 'customfield_11213', 'customfield_12413', 'customfield_10779', 'customfield_10883', 'customfield_10980', 'customfield_10460', 'customfield_10461', 'customfield_10463', 'customfield_10675', 'customfield_10441', 'customfield_10788', 'customfield_10787', 'customfield_10438', 'customfield_10444', 'customfield_10442', 'customfield_10453', 'customfield_10454', 'customfield_10615', 'customfield_12456', 'customfield_10937', 'customfield_10611', -- SOP_escalation_category
-                        'customfield_10893', 'customfield_10012', 'customfield_10931', 'customfield_10932', 'customfield_10892', 'customfield_10891', 'customfield_11181', 'customfield_12607', 'customfield_13703', 'customfield_13710', 'customfield_13702', 'customfield_13701', 'customfield_13704', 'customfield_13709', 'customfield_13689', 'customfield_13777', --go_to_market_project
-                        'customfield_12520', 'customfield_11145', 'customfield_12545', 'customfield_11108', 'customfield_11109', 'customfield_11192', 'customfield_11193', 'customfield_11194', 'customfield_11195', 'customfield_11196', 'customfield_11232', 'customfield_11233', --global_mobility_project
+                        'customfield_10893', 'customfield_10012', 'customfield_10931', 'customfield_10932', 'customfield_10892', 'customfield_10891', 'customfield_11181', 'customfield_12607', 'customfield_13703', 'customfield_13710', 'customfield_13702', 'customfield_13701', 'customfield_13704', 'customfield_13709', 'customfield_13689', 'customfield_13777', 'customfield_10877', 'customfield_11174', 'customfield_13799', --go_to_market_project
+                        'customfield_13521',  'customfield_13518', 'customfield_13517', 'customfield_12520', 'customfield_11145', 'customfield_12545', 'customfield_11108', 'customfield_11109', 'customfield_11192', 'customfield_11193', 'customfield_11194', 'customfield_11195', 'customfield_11196', 'customfield_11232', 'customfield_11233', --global_mobility_project
                         'customfield_10125', 'customfield_10288', 'customfield_10294', 'customfield_10289', 'customfield_10290', 'customfield_10291', 'customfield_10293', 'customfield_10295', 'customfield_10298', 'customfield_10299', 'customfield_10301', 'customfield_10297', 'customfield_10283', 'customfield_11356', 'customfield_10303', 'customfield_10304', 'customfield_10305', 'customfield_12408', 'customfield_10204', 'customfield_10282', 'customfield_12436', 'customfield_12478', 'customfield_12479', 'customfield_12655', 'customfield_11088', 'customfield_10767', 'customfield_13678',--risk_reporting_project
                         'customfield_12692', 'customfield_12704', 'customfield_12705', --cxaa_project
                         'customfield_12721', 'customfield_12862', 'customfield_12722', 'customfield_12864', 'customfield_12730', 'customfield_12731', 'description', 'customfield_12726', 'customfield_12725', 'customfield_12727', 'customfield_12729', 'customfield_12732', 'customfield_12733', 'customfield_12734', 'customfield_12735', 'customfield_12737', 'customfield_12738', 'duedate', 'customfield_12894', 'customfield_12915', 'customfield_12773', --product_feedback_project
@@ -442,7 +447,7 @@ active_issue_field_history_fields as ( --retrieve all active_issue_field_history
                         'customfield_11210', 'customfield_10940', 'customfield_10938', 'customfield_11225', 'customfield_10777', 'customfield_11226', 'customfield_10310', 'customfield_10903',--payroll_service_desk
                         'customfield_10079', 'customfield_12411', 'customfield_10316', 'customfield_10808', 'customfield_10732', 'customfield_11154', 'customfield_10000', 'customfield_11048', 'customfield_11049', 'customfield_10672', 'customfield_11136', 'customfield_11053', 'customfield_12657', 'customfield_12656', 'customfield_12469', 'customfield_10485', 'customfield_10172', 'customfield_10015', 'customfield_10393', 'customfield_10391', 'customfield_10390', 'customfield_10413', 'customfield_10411', 'customfield_10437', 'customfield_10416', 'customfield_12417', 'customfield_10203', 'customfield_10412', 'customfield_10910', 'customfield_10167',
                         'customfield_10645', 'customfield_10010', 'customfield_10685', 'customfield_10627', 'customfield_10702', 'customfield_10736', 'customfield_10213', 'customfield_10745', 'customfield_11249', 'customfield_10384', 'customfield_10678', 'customfield_11253', 'customfield_10410', 'customfield_10835', 'customfield_12384', 'customfield_12452', 'customfield_12453', 'customfield_12454', 'customfield_11145', 'customfield_11025', 'customfield_10026', 'customfield_10080', 'customfield_10136', 'customfield_10197', 'customfield_10459', 'customfield_10879', 'customfield_10023', 'customfield_11181', 'customfield_10011', 'customfield_10014', 'customfield_10652', 'customfield_11055', 'customfield_11167',
-                        'customfield_10463', 'customfield_10445', 'customfield_10446', 'customfield_10458', 'customfield_10439', 'customfield_10403', 'customfield_10405', 'customfield_10494', 'customfield_10808', 'customfield_10667', 'customfield_11306', 'customfield_13780', 'customfield_10429'
+                        'customfield_10463', 'customfield_10445', 'customfield_10446', 'customfield_10458', 'customfield_10439', 'customfield_10403', 'customfield_10405', 'customfield_10494', 'customfield_10808', 'customfield_10667', 'customfield_11306', 'customfield_13780', 'customfield_10429', 'customfield_13819'
      )
     and ifh.value is not null
 group by 1
@@ -452,7 +457,6 @@ active_issue_multiselect_history_fields as ( --retrieve all active_issue_multise
     select
         mh.issue_id,
         --go_to_market_project2
-        array_agg(iff(mh.field_id = 'customfield_10894', fo.field_option_name, null)) as release_product_area,
         array_agg(iff(mh.field_id = 'customfield_10895', fo.field_option_name, null)) as release_type,
         array_agg(iff(mh.field_id = 'customfield_10927', fo.field_option_name, null)) as stakeholders,
         --global_mobility_project
@@ -470,7 +474,7 @@ active_issue_multiselect_history_fields as ( --retrieve all active_issue_multise
         active_issue_multiselect_history as mh
     left join field_option as fo
         on fo.id::string = mh.value::string
-    where mh.field_id in ('customfield_10894', 'customfield_10895', 'customfield_10927',--go_to_market_project2
+    where mh.field_id in ('customfield_10895', 'customfield_10927',--go_to_market_project2
                         'customfield_12541',--global_mobility_project
                         'customfield_12729', --product_feedback_project
                         'customfield_12981'--payroll_service_desk
@@ -705,7 +709,6 @@ final as ( -- final to combine all CTEs
         aifhf.gtm_item,
         aifhf.financial_implications,
         aifhf.gtm_product_vertical,
-        iff(aimfhf.release_product_area = [], null, aimfhf.release_product_area) as release_product_area,
         iff(aimfhf.release_type = [], null, aimfhf.release_type) as release_type,
         iff(aimfhf.stakeholders = [], null, aimfhf.stakeholders) as stakeholders,
         aifhf.gtm_product_sla_compliance,
@@ -716,6 +719,7 @@ final as ( -- final to combine all CTEs
         aifhf.gtm_successful_compliance,
         aifhf.gtm_stakeholder_ticket_type,
         aifhf.gtm_stakeholder_governance_team_level_compliance,
+        aifhf.gtm_product_team,
 
         --global_mobility_project
         aifhf.gm_contract_id,
@@ -774,8 +778,8 @@ final as ( -- final to combine all CTEs
         aifhf.pf_churn_risk_justification,
         aifhf.pf_description,
         aifhf.pf_desired_solution,
-        aifhf.pf_csm_piority_score,
-        aifhf.pf_csm_piority_justification,
+        aifhf.pf_csm_priority_score,
+        aifhf.pf_csm_priority_justification,
         aifhf.pf_product_vertical,
         aifhf.pf_business_unit,
         aifhf.pf_feature_location,
@@ -900,7 +904,11 @@ final as ( -- final to combine all CTEs
         aifhf.oshd_country,
         aifhf.customer_size,
         aifhf.ec_team,
+        aifhf.is_oshd_request_related_to_zd_ticket,
         aifhf.is_oshd_related_to_gp_onboarding_hris,
+        aifhf.global_mobility_quarter,
+        aifhf.global_mobility_work_type,
+        aifhf.global_mobility_bug_type,
 
         -----issue_field_history_fields
         ifhf.first_assigned_at,

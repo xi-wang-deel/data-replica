@@ -4,7 +4,8 @@
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'global_payroll',
-    tags = ['hourly']
+    tags = ['hourly'],
+    enabled = false
 ) }}
 
 with dim_date as (

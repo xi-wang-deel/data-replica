@@ -27,6 +27,18 @@ view: fact_emails {
     sql: ${TABLE}."IS_TRANSACTIONAL" ;;
   }
 
+  dimension: email_contract_oid {
+    type: string
+    description: "This field extracts the contrac_oid from emails which contains this data"
+    sql: ${TABLE}."EMAIL_CONTRACT_OID" ;;
+  }
+
+  dimension: email_organization_name {
+    type: string
+    description: "This field extracts the organization name from emails which contains this data"
+    sql: ${TABLE}."EMAIL_ORGANIZATION_NAME" ;;
+  }
+
   dimension_group: email_bounced {
     type: time
     timeframes: [
@@ -210,6 +222,61 @@ view: fact_emails {
               else null
               end;;
   }
+
+### Parameters ###
+
+  parameter: timeframe_picker {
+    label: "Date Aggregation"
+    description: "A parameter used to change the date aggregation"
+    type: string
+    allowed_value: { value: "Date" }
+    allowed_value: { value: "Week" }
+    allowed_value: { value: "Month" }
+    allowed_value: { value: "Quarter" }
+    default_value: "Date"
+  }
+
+### Custom Dimensions ###
+
+  dimension: dynamic_timeframe_sent {
+    type: string
+    description: "A dimension used to change the aggregation of the sent date"
+    sql:
+    CASE
+    WHEN {% parameter timeframe_picker %} = 'Date' THEN to_char(${email_sent_date})
+    WHEN {% parameter timeframe_picker %} = 'Week' THEN to_char(${email_sent_week})
+    WHEN {% parameter timeframe_picker %} = 'Month' THEN to_char(${email_sent_month})
+    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN to_char(${email_sent_quarter})
+    END ;;
+  }
+
+  dimension: dynamic_timeframe_delivered {
+    type: string
+    description: "A dimension used to change the aggregation of the delivered date"
+    sql:
+    CASE
+    WHEN {% parameter timeframe_picker %} = 'Date' THEN to_char(${email_delivered_date})
+    WHEN {% parameter timeframe_picker %} = 'Week' THEN to_char(${email_delivered_week})
+    WHEN {% parameter timeframe_picker %} = 'Month' THEN to_char(${email_delivered_month})
+    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN to_char(${email_delivered_quarter})
+    END ;;
+  }
+
+  dimension: dynamic_timeframe_opened {
+    type: string
+    description: "A dimension used to change the aggregation of the open date"
+    sql:
+    CASE
+    WHEN {% parameter timeframe_picker %} = 'Date' THEN to_char(${email_opened_date})
+    WHEN {% parameter timeframe_picker %} = 'Week' THEN to_char(${email_opened_week})
+    WHEN {% parameter timeframe_picker %} = 'Month' THEN to_char(${email_opened_month})
+    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN to_char(${email_opened_quarter})
+    END ;;
+  }
+
+
+##### MEASURES #####
+
 
   measure: count {
     type: count

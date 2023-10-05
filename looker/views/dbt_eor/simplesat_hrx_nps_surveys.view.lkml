@@ -140,15 +140,15 @@ view: simplesat_hrx_nps_surveys {
     sql: ${TABLE}."SENTIMENT" ;;
   }
 
-  dimension: previous_customer_sentiment_in_survey {
+  dimension: previous_customer_sentiment {
     label: "Previous Customers' Sentiment"
     type: string
-    sql: ${TABLE}."PREVIOUS_CUSTOMER_SENTIMENT_IN_SURVEY" ;;
+    sql: ${TABLE}."PREVIOUS_CUSTOMER_SENTIMENT" ;;
     description: "Indicates the Customers' previous sentiment submitted in precedent survey"
   }
 
   dimension: is_converted_customer {
-    label: "Previous Customers' Sentiment"
+    label: "Is Customer Sentiment Converted?"
     type: yesno
     sql: ${TABLE}."IS_CONVERTED_CUSTOMER";;
     description: "Flags if a customer changed their sentiment from Positive to Negative/Neutral or from Negative/Neutral to Positive"
@@ -165,6 +165,14 @@ view: simplesat_hrx_nps_surveys {
     html: <a href="https://app.simplesat.io/responses/{{ value }}" target="_blank"><img src="http://www.google.com/s2/favicons?domain=app.simplesat.io" height=16 width=16> {{ value }}</a> ;;
     label: "Survey Link"
     description: "Simplesat Survey Hyperlink"
+  }
+
+  dimension: customer_previous_simplesat_survey_link {
+    type: string
+    sql: ${TABLE}."PREVIOUS_CUSTOMER_SESSION"  ;;
+    html: <a href="https://app.simplesat.io/responses/{{ value }}" target="_blank"><img src="http://www.google.com/s2/favicons?domain=app.simplesat.io" height=16 width=16> {{ value }}</a> ;;
+    label: "Previous Customers' Survey Link"
+    description: "Previous Customers' Simplesat Survey Hyperlink"
   }
 
   dimension: survey_id {

@@ -6,20 +6,25 @@
     tags = ['daily']
 ) }}
 
-with base_org_info as (
+
+
+with dim_org_info as (
     select
         organization_id,
+        csm_id is not null as has_csm,
+        industry,
         array_size(strtok_to_array(organization_admin_emails, ',')) as number_of_admins,
         array_size(strtok_to_array(team_manager_emails, ',')) as number_of_teams,
         has_early_invoice_processing
     from
-        {{ ref('base_organization') }}
+        {{ ref('dim_organization') }}
 ),
 
-country_info as (
+other_org_info as (
     select
         o.id as organization_id,
         o.headquarters_country,
+        o.screening_status,
         dc.rating as country_risk_rating
     from
         {{ source('deel_public', 'organizations') }} o
@@ -30,7 +35,8 @@ country_info as (
 blocked_admin_info as (
     select
         o.organization_id,
-        max(u.is_blocked) as is_admin_blocked
+        max(u.is_blocked) as is_admin_blocked,
+        max(u.created_at) as latest_admin_profile_created_at
     from
         {{ ref('dim_organization') }} o
     left join {{ ref('dim_profile') }} p
@@ -151,13 +157,17 @@ legal_entity_info as (
 )
 
 select
-    bo.organization_id,
-    bo.number_of_admins,
-    bo.number_of_teams,
-    bo.has_early_invoice_processing,
-    ci.headquarters_country,
-    ci.country_risk_rating,
+    do.organization_id,
+    do.number_of_admins,
+    do.number_of_teams,
+    do.has_early_invoice_processing,
+    do.has_csm,
+    do.industry,
+    oo.headquarters_country,
+    oo.country_risk_rating,
+    oo.screening_status,
     ba.is_admin_blocked,
+    ba.latest_admin_profile_created_at,
     ifnull(bc.number_of_blocked_ic, 0) as number_of_blocked_ic,
     sf.salesforce_company_tier,
     sf.has_account_onboarding_manager,
@@ -180,13 +190,22 @@ select
     co.rate_of_overdue_payment_cycles,
     ifnull(le.number_of_linked_legal_entities, 0) as number_of_linked_legal_entities
 from
-    base_org_info bo
-    left join country_info ci on bo.organization_id = ci.organization_id
-    left join blocked_admin_info ba on bo.organization_id = ba.organization_id
-    left join blocked_ic_info bc on bo.organization_id = bc.organization_id
-    left join salseforce_info sf on bo.organization_id = sf.organization_id
-    left join edd1_info edd1 on bo.organization_id = edd1.organization_id
-    left join edd2_info edd2 on bo.organization_id = edd2.organization_id
-    left join revenue_info ri on bo.organization_id = ri.organization_id
-    left join contract_info co on bo.organization_id = co.organization_id
-    left join legal_entity_info le on bo.organization_id = le.organization_id
+    dim_org_info do
+    left join other_org_info oo
+        on do.organization_id = oo.organization_id
+    left join blocked_admin_info ba
+        on do.organization_id = ba.organization_id
+    left join blocked_ic_info bc
+        on do.organization_id = bc.organization_id
+    left join salseforce_info sf
+        on do.organization_id = sf.organization_id
+    left join edd1_info edd1
+        on do.organization_id = edd1.organization_id
+    left join edd2_info edd2
+        on do.organization_id = edd2.organization_id
+    left join revenue_info ri
+        on do.organization_id = ri.organization_id
+    left join contract_info co
+        on do.organization_id = co.organization_id
+    left join legal_entity_info le
+        on do.organization_id = le.organization_id

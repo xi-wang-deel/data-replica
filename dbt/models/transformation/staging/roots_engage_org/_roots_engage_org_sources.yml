@@ -6,3 +6,4 @@ sources:
     tables:
       - name: org_profile
       - name: org_companydepartment
+      - name: org_user

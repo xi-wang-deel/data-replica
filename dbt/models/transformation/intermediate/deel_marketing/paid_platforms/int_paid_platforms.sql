@@ -66,6 +66,8 @@ aggregated as (
     select
         traffic_date,
         iso_country_code_2,
+        ad_id,
+        ad_name,
         lower(campaign_name) as campaign_name,
         lower(campaign_join_key) as campaign_join_key,
         platform_source,
@@ -73,9 +75,12 @@ aggregated as (
         max(campaign_id) as campaign_id,
         sum(num_clicks) as num_clicks,
         sum(num_impressions) as num_impressions,
-        sum(cost) as cost
+        sum(cost) as cost,
+        sum(num_platform_engagements) as num_platform_engagements,
+        sum(num_platform_form_submissions) as num_platform_form_submissions,
+        sum(num_platform_video_views) as num_platform_video_views
     from unioned
-    {{ dbt_utils.group_by(n=6) }}
+    {{ dbt_utils.group_by(n=8) }}
 ),
 
 final as (
@@ -84,6 +89,7 @@ final as (
                                     'platform_source',
                                     'platform_medium',
                                     'campaign_join_key',
+                                    'ad_name',
                                     'iso_country_code_2'
                                     ]
                                       ) }} as date_campaign_country_id,

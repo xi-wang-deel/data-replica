@@ -6,8 +6,11 @@
     unique_key = 'eor_contract_benefit_id',
     strategy = 'check',
     check_cols = 'all',
+    enabled = false,
   )
 }}
+
+-- disabling the snapshot as this table is no longer active in production
 
 select
     id as eor_contract_benefit_id,

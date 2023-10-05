@@ -11,74 +11,78 @@ models:
 
       columns:
         - name: financial_account_id
-          description: Unique identifier of each TMS financial account
+          description: |
+            {{ doc("treasury_dim_treasury_account__financial_account_id") }}
           tests:
             - unique
             - not_null
 
         - name: created_at
-          description: Timestamp for financial account creation
+          description: |
+            {{ doc("treasury_dim_treasury_account__created_at") }}
 
         - name: financial_institution_id
-          description: Unique identifier for the instition the financial account is linked to
+          description: |
+            {{ doc("treasury_dim_treasury_account__financial_institution_id") }}
 
         - name: treasury_legal_entity_id
-          description: Unique identifier for the LE the financial account is linked to
+          description: |
+            {{ doc("treasury_dim_treasury_account__treasury_legal_entity_id") }}
 
         - name: currency_code
-          description: Unique identifier for the currecy of the account
+          description: |
+            {{ doc("treasury_dim_treasury_account__currency_code") }}
 
         - name: currency_name
-          description: Describes the currency name
+          description: |
+            {{ doc("treasury_dim_treasury_account__currency_name") }}
 
         - name: currency_type
-          description: Currency type, can be fiat or crypto
+          description: |
+            {{ doc("treasury_dim_treasury_account__currency_type") }}
           tests:
             - accepted_values:
                 values: [ 'Fiat', 'Crypto' ]
 
         - name: iban
-          description: Unique identifier for the International Bank Account Number of the account
+          description: |
+            {{ doc("treasury_dim_treasury_account__iban") }}
 
         - name: account_use
           description: |
-            Describes the internal use we give to the account:
-            1.Collection
-            2.Contractor
-            3.EOR
-            4.EOR Funding
-            5.PSP
-            6.Savings
+            {{ doc("treasury_dim_treasury_account__account_use") }}
 
         - name: account_type
           description: |
-            Describes the type of account:
-            1.Cash assets
-            2.Cash liability
-            3.Money Market Account
-            4.PSP Account
-            5.Savings Account
+            {{ doc("treasury_dim_treasury_account__account_type") }}
 
         - name: swift
-          description: Unique identifier for the swift transfer code
+          description: |
+            {{ doc("treasury_dim_treasury_account__swift") }}
 
         - name: account_number
-          description: Unique number for the Bank Account
+          description: |
+            {{ doc("treasury_dim_treasury_account__account_number") }}
 
         - name: is_active
-          description: Flags if the account is currently active
+          description: |
+            {{ doc("treasury_dim_treasury_account__is_active") }}
 
         - name: routing_number
-          description: Unique identifier for the routing number
+          description: |
+            {{ doc("treasury_dim_treasury_account__routing_number") }}
 
         - name: name
-          description: Account internal name
+          description: |
+            {{ doc("treasury_dim_treasury_account__name") }}
 
         - name: opening_date
-          description: Timestamp with the account opening date
+          description: |
+            {{ doc("treasury_dim_treasury_account__opening_date") }}
 
         - name: closing_date
-          description: Timestamp with the account closing date
+          description: |
+            {{ doc("treasury_dim_treasury_account__closing_date") }}
 
     - name: dim_treasury_deel_entity
       description: |
@@ -89,43 +93,55 @@ models:
 
       columns:
         - name: treasury_legal_entity_id
-          description: Unique identifier for the LE
+          description: |
+            {{ doc("treasury_dim_treasury_deel_entity__treasury_legal_entity_id") }}
           tests:
             - unique
             - not_null
 
         - name: created_at
-          description: Timestamp for financial account creation
+          description: |
+            {{ doc("treasury_dim_treasury_deel_entity__created_at") }}
 
         - name: owner_email
-          description: Shows the LE owners' email
+          description: |
+            {{ doc("treasury_dim_treasury_deel_entity__owner_email") }}
 
         - name: country
-          description: Shows the LE country
+          description: |
+            {{ doc("treasury_dim_treasury_deel_entity__country") }}
 
         - name: zip_code
-          description: Shows the LE zip code
+          description: |
+            {{ doc("treasury_dim_treasury_deel_entity__zip_code") }}
 
         - name: address
-          description: Shows the LE address
+          description: |
+            {{ doc("treasury_dim_treasury_deel_entity__address") }}
 
         - name: city
-          description: Shows the LE city
+          description: |
+            {{ doc("treasury_dim_treasury_deel_entity__city") }}
 
         - name: display_name
-          description: Shows the LE display name
+          description: |
+            {{ doc("treasury_dim_treasury_deel_entity__display_name") }}
 
         - name: legal_name
-          description: Shows the LE Legal Name
+          description: |
+            {{ doc("treasury_dim_treasury_deel_entity__legal_name") }}
 
         - name: vat_id
-          description: Shows the LE VAT id
+          description: |
+            {{ doc("treasury_dim_treasury_deel_entity__vat_id") }}
 
         - name: tax_code
-          description: Shows the LE Tax Code
+          description: |
+            {{ doc("treasury_dim_treasury_deel_entity__tax_code") }}
 
         - name: state
-          description: Shows the LE State
+          description: |
+            {{ doc("treasury_dim_treasury_deel_entity__state") }}
 
     - name: dim_treasury_external_financial_account
       description: |
@@ -136,31 +152,39 @@ models:
 
       columns:
         - name: external_financial_account_id
-          description: Unique identifier for the Financial Account
+          description: |
+            {{ doc("treasury_dim_treasury_external_financial_account__external_financial_account_id") }}
           tests:
             - unique
             - not_null
 
         - name: external_legal_entity_id
-          description: Unique identifier for the LE
+          description: |
+            {{ doc("treasury_dim_treasury_external_financial_account__external_legal_entity_id") }}
 
         - name: iban
-          description: Unique identifier for the International Bank Account Number of the account
+          description: |
+            {{ doc("treasury_dim_treasury_external_financial_account__iban") }}
 
         - name: name
-          description: Shows the external account name
+          description: |
+            {{ doc("treasury_dim_treasury_external_financial_account__name") }}
 
         - name: swift
-          description: Unique identifier for the swift transfer code
+          description: |
+            {{ doc("treasury_dim_treasury_external_financial_account__swift") }}
 
         - name: account_number
-          description: Unique number for the Bank Account
+          description: |
+            {{ doc("treasury_dim_treasury_external_financial_account__account_number") }}
 
         - name: created_at
-          description: Timestamp for financial account creation
+          description: |
+            {{ doc("treasury_dim_treasury_external_financial_account__created_at") }}
 
         - name: updated_at
-          description: Timestamp for financial account last update
+          description: |
+            {{ doc("treasury_dim_treasury_external_financial_account__updated_at") }}
 
     - name: dim_treasury_financial_institution
       description: |
@@ -171,60 +195,47 @@ models:
 
       columns:
         - name: financial_institution_id
-          description: Unique identifier for the Financial Institution
+          description: |
+            {{ doc("treasury_dim_treasury_financial_institution__financial_institution_id") }}
           tests:
             - unique
             - not_null
 
         - name: created_at
-          description: Timestamp for financial account creation
+          description: |
+            {{ doc("treasury_dim_treasury_financial_institution__created_at") }}
 
         - name: country
-          description: Shows the Financial Institution Country
+          description: |
+            {{ doc("treasury_dim_treasury_financial_institution__country") }}
 
         - name: zip_code
-          description: Shows the Financial Institution zip code
+          description: |
+            {{ doc("treasury_dim_treasury_financial_institution__zip_code") }}
 
         - name: address
-          description: Shows the Financial Institution address
+          description: |
+            {{ doc("treasury_dim_treasury_financial_institution__address") }}
 
         - name: city
-          description: Shows the Financial Institution city
+          description: |
+            {{ doc("treasury_dim_treasury_financial_institution__city") }}
 
         - name: type
           description: |
-            Describes the Financial Institution type:
-            1.Bank
-            2.Payment Service Provider
+           {{ doc("treasury_dim_treasury_financial_institution__type") }}
 
         - name: legal_name
-          description: Shows the Financial Institution Legal Name
+          description: |
+            {{ doc("treasury_dim_treasury_financial_institution__legal_name") }}
 
         - name: provider
           description: |
-            Describes the Financial Institution Provider:
-            1.airwallex
-            2.brex
-            3.coinbase
-            4.dlocal
-            5.flutterwave
-            6.gocardless
-            7.idb
-            8.jpmThirdParty
-            9.jpmorgan
-            10.manual
-            11.mercury
-            12.nium
-            13.payoneer
-            14.paypal
-            15.ramp
-            16.rapyd
-            17.revolut
-            18.stripe
-            19.wise
+            {{ doc("treasury_dim_treasury_financial_institution__provider") }}
 
         - name: state
-          description: Shows the Financial Institution state
+          description: |
+            {{ doc("treasury_dim_treasury_financial_institution__state") }}
 
     - name: fact_client_liabilities
       description: |
@@ -235,13 +246,15 @@ models:
 
       columns:
         - name: currency
-          description: Shows the currency for each aggregated liability (PK)
+          description: |
+            {{ doc("treasury_fact_client_liabilities__currency") }}
           tests:
             - unique
             - not_null
 
         - name: amount
-          description: Shows the amount for each aggregated liability
+          description: |
+            {{ doc("treasury_fact_client_liabilities__amount") }}
 
     - name: fact_contractor_liabilities
       description: |
@@ -251,13 +264,15 @@ models:
         Description: Calculates the Contractor Liabilities Aggregation to show later the FX Exposure
       columns:
         - name: currency
-          description: Shows the currency for each aggregated liability (PK)
+          description: |
+            {{ doc("treasury_fact_contractor_liabilities__currency") }}
           tests:
             - unique
             - not_null
 
         - name: amount
-          description: Shows the amount for each aggregated liability
+          description: |
+            {{ doc("treasury_fact_contractor_liabilities__amount") }}
 
     - name: fact_fx_exposure
       description: |
@@ -268,16 +283,20 @@ models:
 
       columns:
         - name: currency
-          description: Shows the currency for each aggregated liability
+          description: |
+            {{ doc("treasury_fact_fx_exposure__currency") }}
 
         - name: total_exposure_in_local_currency
-          description: Shows the exposure for each currency in LC
+          description: |
+            {{ doc("treasury_fact_fx_exposure__total_exposure_in_local_currency") }}
 
         - name: fx_rate
-          description: Shows the current  fx exchange rate for that given day and currencies combination
+          description: |
+            {{ doc("treasury_fact_fx_exposure__fx_rate") }}
 
         - name: total_exposure_in_usd
-          description: Shows the exposure for each currency in USD
+          description: |
+            {{ doc("treasury_fact_fx_exposure__total_exposure_in_usd") }}
 
     - name: fact_last_treasury_balance_per_day
       description:  |
@@ -288,59 +307,71 @@ models:
 
       columns:
         - name: date
-          description: Every calendar day to show the historical balance per day
+          description: |
+            {{ doc("treasury_fact_last_treasury_balance_per_day__date") }}
           tests:
             - not_null
 
         - name: created_at
-          description: Timestamp for balance creation
+          description: |
+            {{ doc("treasury_fact_last_treasury_balance_per_day__created_at") }}
           tests:
             - not_null
 
         - name: balance_id
-          description: Unique identifier of each TMS balance
+          description: |
+            {{ doc("treasury_fact_last_treasury_balance_per_day__balance_id") }}
           tests:
             - not_null
 
         - name: creator_type
-          description: Describes if the balance was created by system or manually
+          description: |
+            {{ doc("treasury_fact_last_treasury_balance_per_day__creator_type") }}
           tests:
             - accepted_values:
                 values: ['Admin', 'System']
 
         - name: financial_account_key
-          description: Key identifier of each TMS financial account
+          description: |
+            {{ doc("treasury_fact_last_treasury_balance_per_day__financial_account_key") }}
 
         - name: financial_account_id
-          description: Unique identifier of each TMS financial account
+          description: |
+            {{ doc("treasury_fact_last_treasury_balance_per_day__financial_account_id") }}
 
         - name: balance
-          description: Shows the Account Balance in LC
+          description: |
+            {{ doc("treasury_fact_last_treasury_balance_per_day__balance") }}
           tests:
             - not_null
 
         - name: provider
-          description: Shows the Account Provider
+          description: |
+            {{ doc("treasury_fact_last_treasury_balance_per_day__provider") }}
 
         - name: name
-          description: Shows the Account Name
+          description: |
+            {{ doc("treasury_fact_last_treasury_balance_per_day__name") }}
 
         - name: currency
-          description: Shows the Account Currency
+          description: |
+            {{ doc("treasury_fact_last_treasury_balance_per_day__currency") }}
           tests:
             - not_null:
                 config:
                   severity: warn
 
-
-        - name: balance_usd
-          description: Shows the historical balance in USD for that account
+        - name: usd_balance
+          description: |
+            {{ doc("treasury_fact_last_treasury_balance_per_day__usd_balance") }}
 
         - name: fx_rate
-          description: Shows the fx exchange rate for that given day and currencies combination
+          description: |
+            {{ doc("treasury_fact_last_treasury_balance_per_day__fx_rate") }}
 
         - name: balance_monthly_phase
-          description: Whether the balance is the first or last one for this account this month
+          description: |
+            {{ doc("treasury_fact_last_treasury_balance_per_day__balance_monthly_phase") }}
           tests:
             - accepted_values:
                 values: [ 'First', 'Last', 'null' ]
@@ -354,16 +385,19 @@ models:
 
       columns:
         - name: reconciliation_transaction_tag_id
-          description: PK
+          description: |
+            {{ doc("treasury_fact_reconciliation_transaction_tags__reconciliation_transaction_tag_id") }}
           tests:
             - unique
             - not_null
 
         - name: tag_id
-          description: Shows the tag id
+          description: |
+            {{ doc("treasury_fact_reconciliation_transaction_tags__tag_id") }}
 
         - name: reconciliation_id
-          description: Shows the reconciliation id
+          description: |
+            {{ doc("treasury_fact_reconciliation_transaction_tags__reconciliation_id") }}
 
     - name: fact_treasury_balances
       description: | 
@@ -374,40 +408,51 @@ models:
 
       columns:
         - name: balance_id
-          description: Unique identifier of each TMS balance
+          description: |
+            {{ doc("treasury_fact_treasury_balances__balance_id") }}
           tests:
             - unique
             - not_null
 
         - name: created_at
-          description: Timestamp for financial account creation
+          description: |
+            {{ doc("treasury_fact_treasury_balances__created_at") }}
 
         - name: creator_email
-          description: Shows the Transaction Creator Email
+          description: |
+            {{ doc("treasury_fact_treasury_balances__creator_email") }}
 
         - name: creator_type
-          description: Describes if the transaction was created by the system or manual
+          description: |
+            {{ doc("treasury_fact_treasury_balances__creator_type") }}
 
         - name: financial_account_key
-          description: Key identifier of each TMS financial account
+          description: |
+            {{ doc("treasury_fact_treasury_balances__financial_account_key") }}
 
         - name: financial_account_id
-          description: Unique identifier of each TMS financial account
+          description: |
+            {{ doc("treasury_fact_treasury_balances__financial_account_id") }}
 
         - name: balance
-          description: Shows the Account Balance in LC
+          description: |
+            {{ doc("treasury_fact_treasury_balances__balance") }}
 
         - name: provider
-          description: Shows the Account Provider
+          description: |
+            {{ doc("treasury_fact_treasury_balances__provider") }}
 
         - name: name
-          description: Shows the Account Name
+          description: |
+            {{ doc("treasury_fact_treasury_balances__name") }}
 
         - name: currency
-          description: Shows the Account Currency
+          description: |
+            {{ doc("treasury_fact_treasury_balances__currency") }}
 
         - name: usd_balance
-          description: Shows the historical balance in USD for that account
+          description: |
+            {{ doc("treasury_fact_treasury_balances__usd_balance") }}
 
     - name: fact_treasury_reconciliations
       description: | 
@@ -418,61 +463,67 @@ models:
 
       columns:
         - name: reconciliation_id
-          description: PK
+          description: |
+            {{ doc("treasury_fact_treasury_reconciliations__reconciliation_id") }}
           tests:
             - unique
             - not_null
 
         - name: external_financial_account_id
-          description:  Unique identifier for the Financial Account
+          description: |
+            {{ doc("treasury_fact_treasury_reconciliations__external_financial_account_id") }}
 
         - name: receiver_id
-          description:  Unique identifier for the Receiver
+          description: |
+            {{ doc("treasury_fact_treasury_reconciliations__receiver_id") }}
 
         - name: explanation
-          description: Describes the transaction
+          description: |
+            {{ doc("treasury_fact_treasury_reconciliations__explanation") }}
 
         - name: type
           description: |
-            Describes the transaction Type:
-            1.Failed
-            2.Inter-Account
-            3.Inter-Company
-            4.Returned
-            5.Third Party
-            6.ThirdParty
-            7.Transaction Fee
-            8.Undefined
+            {{ doc("treasury_fact_treasury_reconciliations__type") }}
 
         - name: attachment_counter_party_amount
-          description: Shows the counter party amount displayed in the document attached
+          description: |
+            {{ doc("treasury_fact_treasury_reconciliations__attachment_counter_party_amount") }}
 
         - name: attachment_counter_party_currency
-          description: Shows the counter party currency displayed in the document attached
+          description: |
+            {{ doc("treasury_fact_treasury_reconciliations__attachment_counter_party_currency") }}
 
         - name: attachment_amount
-          description: Shows the amount displayed in the document attached
+          description: |
+            {{ doc("treasury_fact_treasury_reconciliations__attachment_amount") }}
 
         - name: attachment_currency
-          description: Shows the counter party currency displayed in the document attached
+          description: |
+            {{ doc("treasury_fact_treasury_reconciliations__attachment_currency") }}
 
         - name: attachment_fx_rate
-          description: Shows the fx rate displayed in the document attached
+          description: |
+            {{ doc("treasury_fact_treasury_reconciliations__attachment_fx_rate") }}
 
         - name: is_reconciled
-          description: Flags if the Reconciliation is True/False
+          description: |
+            {{ doc("treasury_fact_treasury_reconciliations__is_reconciled") }}
 
         - name: deel_platform_id
-          description: Unique identifier to link to an admin event
+          description: |
+            {{ doc("treasury_fact_treasury_reconciliations__deel_platform_id") }}
 
         - name: deel_platform_type
-          description: Describes the admin event type
+          description: |
+            {{ doc("treasury_fact_treasury_reconciliations__deel_platform_type") }}
 
         - name: netsuite_journal_entry_id
-          description: Unique identifier to link to an Netsuite Migration ID
+          description: |
+            {{ doc("treasury_fact_treasury_reconciliations__netsuite_journal_entry_id") }}
 
         - name: created_at
-          description: Timestamp for financial account creation
+          description: |
+            {{ doc("treasury_fact_treasury_reconciliations__created_at") }}
 
     - name: fact_treasury_transactions
       description: | 
@@ -483,76 +534,95 @@ models:
 
       columns:
         - name: financial_transaction_id
-          description:  PK
+          description: |
+            {{ doc("treasury_fact_treasury_transactions__financial_transaction_id") }}
           tests:
             - unique
             - not_null
 
         - name: financial_account_id
-          description: Unique identifier of each TMS financial account
+          description: |
+            {{ doc("treasury_fact_treasury_transactions__financial_account_id") }}
 
         - name: external_financial_account_id
-          description: Unique identifier of each TMS external financial account
+          description: |
+            {{ doc("treasury_fact_treasury_transactions__external_financial_account_id") }}
 
         - name: reconciliation_id
-          description: Unique identifier of each TMS Reconciliation
+          description: |
+            {{ doc("treasury_fact_treasury_transactions__reconciliation_id") }}
 
         - name: created_at
-          description: Timestamp for financial account creation
+          description: |
+            {{ doc("treasury_fact_treasury_transactions__created_at") }}
 
         - name: deleted_at
-          description: Timestamp for financial account deletion
+          description: |
+            {{ doc("treasury_fact_treasury_transactions__deleted_at") }}
 
         - name: amount
-          description: Shows the transaction amount
+          description: |
+            {{ doc("treasury_fact_treasury_transactions__amount") }}
 
         - name: currency
-          description: Shows the transaction currency
+          description: |
+            {{ doc("treasury_fact_treasury_transactions__currency") }}
 
         - name: creator_type
-          description: Describes if the balance was created by system or manually
+          description: |
+            {{ doc("treasury_fact_treasury_transactions__creator_type") }}
 
         - name: creator_email
-          description: Shows the transaction creator email
+          description: |
+            {{ doc("treasury_fact_treasury_transactions__creator_email") }}
 
         - name: description
-          description: Gives more details about the transaction
+          description: |
+            {{ doc("treasury_fact_treasury_transactions__description") }}
 
         - name: provider_ref
-          description: Unique reference to each provider
+          description: |
+            {{ doc("treasury_fact_treasury_transactions__provider_ref") }}
 
         - name: provider
-          description: Shows the provider name
+          description: |
+            {{ doc("treasury_fact_treasury_transactions__provider") }}
 
         - name: account_no
-          description: Shows the account number
+          description: |
+            {{ doc("treasury_fact_treasury_transactions__account_no") }}
 
         - name: direction
           description: |
-            Describes the transaction movement (payin or payout):
-            1.INCOMING
-            2.OUTGOING
+            {{ doc("treasury_fact_treasury_transactions__direction") }}
 
         - name: usd_amount
-          description: Shows the transaction amount in USD
+          description: |
+            {{ doc("treasury_fact_treasury_transactions__usd_amount") }}
 
         - name: attachments
-          description: Describes the attachment name
+          description: |
+            {{ doc("treasury_fact_treasury_transactions__attachments") }}
 
         - name: explanation
-          description: Gives more detail on the transaction
+          description: |
+            {{ doc("treasury_fact_treasury_transactions__explanation") }}
 
         - name: counter_party_currency
-          description: Shows the counter party currency in the transaction
+          description: |
+            {{ doc("treasury_fact_treasury_transactions__counter_party_currency") }}
 
         - name: counter_party_amount
-          description: Shows the counter party amount in the transaction
+          description: |
+            {{ doc("treasury_fact_treasury_transactions__counter_party_amount") }}
 
         - name: fee
-          description: Shows the transaction fee
+          description: |
+            {{ doc("treasury_fact_treasury_transactions__fee") }}
 
         - name: provider_fx_rate
-          description: Exchange rate of the transaction from provider
+          description: |
+            {{ doc("treasury_fact_treasury_transactions__provider_fx_rate") }}
 
     - name: treasury_forecast_facts
       description: | 
@@ -563,36 +633,35 @@ models:
 
       columns:
         - name: forecast_fact_id
-          description: Unique identifier of each TMS Forecast
+          description: |
+            {{ doc("treasury_treasury_forecast_facts__forecast_fact_id") }}
           tests:
             - unique
             - not_null
 
         - name: financial_account_id
-          description: Unique identifier of each TMS financial account
+          description: |
+            {{ doc("treasury_treasury_forecast_facts__financial_account_id") }}
 
         - name: forecast_category_id
-          description: Unique identifier of each TMS Forecast Category
+          description: |
+            {{ doc("treasury_treasury_forecast_facts__forecast_category_id") }}
 
         - name: forecast_type
-          description:  |
-            Describes the forecast type:
-            1.EOR-Employer-Costs
-            2.EOR-Gross-Salary
-            3.EOR-Invoices
-            4.IC-Invoices
-            5.IC-Withdrawal
-            6.IC-Withdrawal-Platform
-            7.TMS-Account
+          description: |
+            {{ doc("treasury_treasury_forecast_facts__forecast_type") }}
 
         - name: amount
-          description: Shows the forecast amount for an account
+          description: |
+            {{ doc("treasury_treasury_forecast_facts__amount") }}
 
         - name: forecast_date
-          description: Shows the forecast date
+          description: |
+            {{ doc("treasury_treasury_forecast_facts__forecast_date") }}
 
         - name: created_at
-          description: Timestamp for financial account creation
+          description: |
+            {{ doc("treasury_treasury_forecast_facts__created_at") }}
 
     - name: treasury_forecasts
       description: | 
@@ -603,38 +672,37 @@ models:
 
       columns:
         - name: forecast_id
-          description: Unique identifier of TMS Forecast
+          description: |
+            {{ doc("treasury_treasury_forecasts__forecast_id") }}
           tests:
             - unique
             - not_null
 
         - name: financial_account_id
-          description: Unique identifier of each TMS financial account
+          description: |
+            {{ doc("treasury_treasury_forecasts__financial_account_id") }}
 
         - name: forecast_category_id
-          description: Unique identifier of each TMS Forecast Category
+          description: |
+            {{ doc("treasury_treasury_forecasts__forecast_category_id") }}
 
         - name: forecast_type
-          description:  |
-            Describes the forecast type:
-            1.EOR-Employer-Costs
-            2.EOR-Gross-Salary
-            3.EOR-Invoices
-            4.IC-Invoices
-            5.IC-Withdrawal
-            6.IC-Withdrawal-Platform
-            7.TMS-Account
+          description: |
+            {{ doc("treasury_treasury_forecasts__forecast_type") }}
 
         - name: amount
-          description: Shows the forecast amount for an account
+          description: |
+            {{ doc("treasury_treasury_forecasts__amount") }}
 
         - name: forecast_date
-          description: Shows the forecast date
+          description: |
+            {{ doc("treasury_treasury_forecasts__forecast_date") }}
 
         - name: created_at
-          description: Timestamp for financial account creation
+          description: |
+            {{ doc("treasury_treasury_forecasts__created_at") }}
 
-    - name: fact_treasury_unreconciled_transactions.sql
+    - name: fact_treasury_unreconciled_transactions
       description: | 
         Data Owner: Aaron Hockey, Connectivity & Fintech Team
         Slack Channel ID: C05BE04PLTF
@@ -643,30 +711,37 @@ models:
 
       columns:
         - name: surrogate_key
-          description: financial_account_id, reconciliation_id, date_time
+          description: |
+            {{ doc("treasury_fact_treasury_unreconciled_transactions__surrogate_key") }}
           tests:
             - unique
             - not_null
 
         - name: financial_account_id
-          description: unique financial account id
+          description: |
+            {{ doc("treasury_fact_treasury_unreconciled_transactions__financial_account_id") }}
 
         - name: is_reconciled
-          description: boolean flag demonstrat
+          description: |
+            {{ doc("treasury_fact_treasury_unreconciled_transactions__is_reconciled") }}
 
         - name: tms_loaded_at
-          description: date transaction was created at
+          description: |
+            {{ doc("treasury_fact_treasury_unreconciled_transactions__tms_loaded_at") }}
 
         - name: date_time
-          description: Reference date of the table. For this table, it will always be tms_loaded_at + 7
+          description: |
+            {{ doc("treasury_fact_treasury_unreconciled_transactions__date_time") }}
 
         - name: treasury_account_name
-          description: Name of the account
+          description: |
+            {{ doc("treasury_fact_treasury_unreconciled_transactions__treasury_account_name") }}
 
         - name: creator_type
-          description: String that identifies if the transaction was created by a admin or system
+          description: |
+            {{ doc("treasury_fact_treasury_unreconciled_transactions__creator_type") }}
 
-    - name: fact_treasury_missing_balances.sql
+    - name: fact_treasury_missing_balances
       description: | 
         Data Owner: Aaron Hockey, Connectivity & Fintech Team
         Slack Channel ID: C05BE04PLTF
@@ -675,41 +750,52 @@ models:
 
       columns:
         - name: financial_account_id
-          description: Unique identifier of each TMS financial account
+          description: |
+            {{ doc("treasury_fact_treasury_missing_balances__financial_account_id") }}
           tests:
             - not_null
 
         - name: balance_id
-          description: Unique treasury balance identifier for each balance record
+          description: |
+            {{ doc("treasury_fact_treasury_missing_balances__balance_id") }}
           tests:
             - unique
 
         - name: balance_creation_status
-          description: describes when balance was added relative to the actual date of occurrence
+          description: |
+            {{ doc("treasury_fact_treasury_missing_balances__balance_creation_status") }}
 
         - name: balance_creation_status_agg
-          description: string which captures health of balances added one day after they occur
+          description: |
+            {{ doc("treasury_fact_treasury_missing_balances__balance_creation_status_agg") }}
 
         - name: currency
-          description: denomination of balance
+          description: |
+            {{ doc("treasury_fact_treasury_missing_balances__currency") }}
 
-        - name: balance_usd
-          description: financial balance in USD
+        - name: usd_balance
+          description: |
+            {{ doc("treasury_fact_treasury_missing_balances__usd_balance") }}
 
         - name: has_missing_balance
-          description: boolean flag which indicates if a financial account balance is missing for a given day
+          description: |
+            {{ doc("treasury_fact_treasury_missing_balances__has_missing_balance") }}
 
         - name: has_system_creator_type
-          description: boolean flag which indicates if a financial account had a creator_type = 'System'
+          description: |
+            {{ doc("treasury_fact_treasury_missing_balances__has_system_creator_type") }}
 
         - name: delayed_date
-          description: Date timestamp that is used to ensure there is a date for each financial_account_id daily regardless of presence in joining tables. Requested 7 days delayed
+          description: |
+            {{ doc("treasury_fact_treasury_missing_balances__delayed_date") }}
 
         - name: first_system_creator_type_at
-          description: First date the financial_account_id had a creator_type = 'System'
+          description: |
+            {{ doc("treasury_fact_treasury_missing_balances__first_system_creator_type_at") }}
 
         - name: creator_type
-          description: String that identifies if the transaction was created by a admin or system
+          description: |
+            {{ doc("treasury_fact_treasury_missing_balances__creator_type") }}
 
     - name: fact_deel_treasury_financial_account_balances_transactions_diffs
       description: | 

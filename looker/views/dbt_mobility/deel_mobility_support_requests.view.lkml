@@ -7,11 +7,13 @@ view: deel_mobility_support_requests {
     primary_key: yes
     type: string
     sql: ${TABLE}."ID" ;;
+    label: "Mobility Support Request ID"
   }
 
   dimension: assessment_id {
     type: string
     sql: ${TABLE}."ASSESSMENT_ID" ;;
+    label: "VIA ID"
   }
 
   dimension: assignee_id {
@@ -22,6 +24,17 @@ view: deel_mobility_support_requests {
   dimension: authorization_id {
     type: string
     sql: ${TABLE}."AUTHORIZATION_ID" ;;
+    label: "WAV ID"
+  }
+
+  dimension: jira_issue_id {
+    type: string
+    sql: ${TABLE}."JIRA_ISSUE_ID" ;;
+  }
+
+  dimension: reporter_id {
+    type: string
+    sql: ${TABLE}."REPORTER_ID" ;;
   }
 
   dimension_group: created {
@@ -38,9 +51,18 @@ view: deel_mobility_support_requests {
     sql: ${TABLE}."CREATED_AT" ;;
   }
 
-  dimension: description {
-    type: string
-    sql: ${TABLE}."DESCRIPTION" ;;
+  dimension_group: updated {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."UPDATED_AT" ;;
   }
 
   dimension_group: expiration {
@@ -58,9 +80,9 @@ view: deel_mobility_support_requests {
     sql: ${TABLE}."EXPIRATION_DATE" ;;
   }
 
-  dimension: jira_issue_id {
+  dimension: description {
     type: string
-    sql: ${TABLE}."JIRA_ISSUE_ID" ;;
+    sql: ${TABLE}."DESCRIPTION" ;;
   }
 
   dimension: jira_issue_url {
@@ -68,29 +90,12 @@ view: deel_mobility_support_requests {
     sql: ${TABLE}."JIRA_ISSUE_URL" ;;
   }
 
-  dimension: reporter_id {
-    type: string
-    sql: ${TABLE}."REPORTER_ID" ;;
-  }
-
   dimension: request_type {
     type: string
     sql: ${TABLE}."REQUEST_TYPE" ;;
   }
 
-  dimension_group: updated {
-    type: time
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: ${TABLE}."UPDATED_AT" ;;
-  }
+#### MEASURES ####
 
   measure: count {
     type: count

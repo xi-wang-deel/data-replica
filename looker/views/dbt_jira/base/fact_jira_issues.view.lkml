@@ -274,6 +274,30 @@ dimension_group: sla_start_timer{
     description: "Assignee Lead."
   }
 
+  dimension: assignee_department {
+    label: "Assignee Department"
+    group_label: "Deel Org Chart"
+    type: string
+    sql: ${TABLE}.assignee_department ;;
+    description: "Asignee Department defined in the Deel platform"
+  }
+
+  dimension: assignee_direct_manager_email {
+    label: "Assignee Direct Manager Email"
+    group_label: "Deel Org Chart"
+    type: string
+    sql: ${TABLE}.assignee_direct_manager_email ;;
+    description: "Direct Manager email defined in the Deel platform"
+  }
+
+  dimension: assignee_direct_manager_name {
+    label: "Assignee Direct Manager Name"
+    group_label: "Deel Org Chart"
+    type: string
+    sql: ${TABLE}.assignee_direct_manager_name ;;
+    description: "Direct Manager Name defined in the Deel platform"
+  }
+
   dimension: project_name {
     type: string
     sql: ${TABLE}."PROJECT_NAME" ;;
@@ -601,6 +625,36 @@ dimension_group: sla_start_timer{
     description: "Reporter Name"
   }
 
+  dimension: reporter_email {
+    type: string
+    sql: ${TABLE}."REPORTER_EMAIL" ;;
+    description: "Reporter Email"
+  }
+
+  dimension: reporter_department {
+    label: "Reporter Department"
+    group_label: "Deel Org Chart"
+    type: string
+    sql: ${TABLE}.reporter_department ;;
+    description: "Reporter Department defined in the Deel platform"
+  }
+
+  dimension: reporter_direct_manager_email {
+    label: "Reporter Direct Manager Email"
+    group_label: "Deel Org Chart"
+    type: string
+    sql: ${TABLE}.reporter_direct_manager_email ;;
+    description: "Reporter Direct Manager email defined in the Deel platform"
+  }
+
+  dimension: reporter_direct_manager_name {
+    label: "Reporter Direct Manager Name"
+    group_label: "Deel Org Chart"
+    type: string
+    sql: ${TABLE}.reporter_direct_manager_name ;;
+    description: "Reporter Direct Manager Name defined in the Deel platform"
+  }
+
   # Dummy fields added so that a single dashboard can be used to filter by 3 different user types
   dimension: reporter_dummy1 {
     type: string
@@ -765,7 +819,14 @@ dimension_group: sla_start_timer{
     label: "Is it related to GP Onboarding Integration (HRIS)?"
     type: yesno
     sql: ${TABLE}."IS_OSHD_RELATED_TO_GP_ONBOARDING_HRIS" = 'Yes';;
-    description: "Value inserted in OSHD form to flag issues related to GP Onboarding- JIRA customfield_10429"
+    description: "Value inserted in OSHD form to flag issues related to GP Onboarding- JIRA customfield_13819"
+  }
+
+  dimension: is_oshd_request_related_to_zd_ticket {
+    label: "Is this request related to Zendesk ticket?"
+    type: yesno
+    sql: ${TABLE}."IS_OSHD_REQUEST_RELATED_TO_ZD_TICKET" = 'Yes';;
+    description: "Value inserted in OSHD form to flag issues related to a Zendesk Ticket- JIRA customfield_10429"
   }
 
   dimension: contractor_name {
@@ -909,9 +970,9 @@ dimension_group: sla_start_timer{
   }
 
   dimension: gtm_item {
-    type: yesno
+    type: string
     sql: ${TABLE}."GTM_ITEM";;
-  description: "GTM Item"
+  description: " GTM Item customfield "
   }
 
   dimension: financial_implications {
@@ -933,6 +994,13 @@ dimension_group: sla_start_timer{
     type: string
     sql: ${TABLE}."GTM_PRODUCT_VERTICAL";;
     description: "GTM Product Vertical"
+  }
+
+  dimension: release_product_area {
+    label: "GTM Product Team"
+    type: string
+    sql: ${TABLE}."GTM_PRODUCT_TEAM" ;;
+    description: "The GTM Product team"
   }
 
   dimension: gtm_product_sla_compliance {
@@ -1670,21 +1738,21 @@ dimension_group: sla_start_timer{
                   Business Owner: Jaafar Al Tell"
     }
 
-  dimension: pf_csm_piority_score {
+  dimension: pf_csm_priority_score {
     type: string
     label: "CSM Priority Score"
     group_label: "Product Feedback"
-    sql: ${TABLE}.pf_csm_piority_score ;;
+    sql: ${TABLE}.pf_csm_priority_score ;;
     description: "PF Project: Priority Score  -
                   Source: JIRA customfield_12725 -
                   Business Owner: Jaafar Al Tell"
     }
 
-  dimension: pf_csm_piority_justification {
+  dimension: pf_csm_priority_justification {
     type: string
     label: "CSM Priority Justification"
     group_label: "Product Feedback"
-    sql: ${TABLE}.pf_csm_piority_justification ;;
+    sql: ${TABLE}.pf_csm_priority_justification ;;
     description: "PF Project: CSM Priority Justification  -
                   Source: JIRA customfield_12727 -
                   Business Owner: Jaafar Al Tell"

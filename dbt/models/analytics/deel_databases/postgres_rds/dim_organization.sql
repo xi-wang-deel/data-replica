@@ -68,63 +68,6 @@ first_date_for_organization as (
     order by 1 desc
 ),
 
-legal_entities_active_contracts as (
-    select
-        t.legal_entity_id, -- revisit: this is pointing directly at source rather than adding this to base_team
-        count(distinct cs.contract_id) as active_contracts
-    from {{ ref('stg_deel_public__contract') }} as cs
-        join {{ ref('stg_deel_public__teams') }} as t
-            on cs.team_id = t.team_id
-    where
-        cs.team_id is not null
-        and greatest(cs.client_signed_at, cs.contractor_signed_at) <= current_date
-        and t.legal_entity_id is not null
-        and (cs.client_signed_at is not null and cs.contractor_signed_at is not null) -- contract started
-        and cs.contract_id > 0
-        and (
-            (cs.status in
-             ('in_progress', 'processing_payment', 'waiting_for_client_payment') -- finished or still 'in_progress'
-                and cs.completed_at is null)
-            or (cs.status in ('completed', 'cancelled', 'user_cancelled')
-            and cs.completed_at >= current_date)
-        )
-    group by 1
-    order by 2 desc
-),
-
-organization_country_from_legal_entity_temp1 as (
-    select
-        le.organization_id,
-        le.country_code,
-        le.province,
-        le.city,
-        count(*) as cnt,
-        ifnull(sum(leac.active_contracts),0) as active_contracts
-    from {{ ref('dim_legal_entity') }} as le
-        left join legal_entities_active_contracts leac
-            on le.legal_entity_id = leac.legal_entity_id
-    where le.country_code is not null
-    group by 1, 2, 3, 4
-),
-
-organization_country_from_legal_entity_temp2 as (
-    select *
-    from
-        organization_country_from_legal_entity_temp1
-    qualify rank() over (partition by organization_id order by active_contracts desc, country_code asc) = 1
-),
-
-organization_country_from_legal_entity as (
-     select
-        organization_id,
-        country_code,
-        province,
-        city
-    from
-        organization_country_from_legal_entity_temp2
-    qualify row_number() over (partition by organization_id order by cnt desc, country_code asc) = 1
-),
-
 --fake: revenue generated only in one month, lower than $10, from domains listed by Shuo
 fake_org_definition as (
     select
@@ -227,29 +170,32 @@ sales_crediting_window_input as ( -- DTSD-282
 
 active_contract_stats as (
     select
-        ca.organization_id,
-        sum(ca.count_total_contracts_active) as count_total_contracts_active,
-        sum(ca.count_eor_contracts_active) as count_eor_contracts_active,
-        sum(ca.count_milestone_contracts_active) as count_milestone_contracts_active,
-        sum(ca.count_fixed_contracts_active) as count_fixed_contracts_active,
-        sum(ca.count_payg_contracts_active) as count_payg_contracts_active,
-        sum(ca.count_active_shielded_contracts) as count_shielded_contracts_active,
-        sum(ca.count_total_contracts_active_w_work_visa) as count_total_contracts_active_w_work_visa
-    from {{ ref('fact_client_activity') }} ca
+        aca.organization_id,
+        count(distinct aca.contract_id) as count_total_contracts_active,
+        count(distinct case when aca.contract_type_main = 'eor' then aca.contract_oid end) as count_eor_contracts_active,
+        count(distinct case when aca.contract_type_group = 'milestone' then aca.contract_oid end) as count_milestone_contracts_active,
+        count(distinct case when aca.contract_type_group = 'fixed' then aca.contract_oid end) as count_fixed_contracts_active,
+        count(distinct case when aca.contract_type_group = 'payg' then aca.contract_oid end) as count_payg_contracts_active,
+        count(distinct case when aca.contract_type_main = 'ic' and aca.is_shielded then aca.contract_oid end) as count_shielded_contracts_active,
+        count(distinct case when fc.has_work_visa = true then aca.contract_oid end) as count_total_contracts_active_w_work_visa
+    from {{ ref('all_contracts_activity') }} aca
+        inner join {{ ref('fact_contracts') }} fc
+            on aca.contract_oid = fc.contract_oid
     where
-        to_char(ca.day, 'YYYY-MM') = to_char(current_timestamp(), 'YYYY-MM')
-        and ca.is_month_last_day_or_now = 1
+        to_char(aca.date, 'YYYY-MM') = to_char(current_timestamp(), 'YYYY-MM')
+        and aca.is_month_last_day_or_now = 1
     group by 1
 ),
 
 active_gp_contract_stats as (
     select
-        gp.organization_id,
-        count(distinct gp.contract_id) as count_gp_contracts_active
-    from {{ ref('fact_gp_activity') }} gp
+        organization_id,
+        count(distinct contract_id) as count_gp_contracts_active
+    from {{ ref('all_contracts_activity') }}
     where
-        to_char(gp.date, 'YYYY-MM') = to_char(current_timestamp(), 'YYYY-MM')
-        and gp.is_month_last_day_or_now = 1
+        to_char(date, 'YYYY-MM') = to_char(current_timestamp(), 'YYYY-MM')
+        and is_month_last_day_or_now = 1
+        and contract_type_main = 'gp'
     group by 1
 ),
 
@@ -287,6 +233,7 @@ tier_four_release_tag as (
 connected_integrations as (
     select
         organization_id,
+        min(activated_at)::date as min_integration_date,
         count(distinct integration_id) as integrations_count,
         count(distinct iff(activated_at is not null, integration_id, null)) as integrations_activated_count,
         integrations_count > 0 as has_integration,
@@ -295,9 +242,61 @@ connected_integrations as (
     group by 1
 ),
 
+org_ic_discount_end_dates as ( -- latest IC discount end date per org
+    select
+        organization_id,
+        max(trial_end_at)::date as max_discount_ic_end_at
+    from {{ ref('fact_saas_fees') }}
+    where type = 'per_contract'
+    group by 1
+),
+
 api_usage as (
     select distinct organization_id
     from {{ ref('int_datadog_external_api_logs') }}
+),
+
+roots_engage_status as (
+    select      
+        engage_company.deel_organization_id as organization_id,
+        engage_company_billing.status as engage_billing_status
+    from 
+        {{ ref('stg_roots_engage__company') }} as engage_company
+        left join {{ ref('stg_roots_engage__company_billing_info') }} as engage_company_billing 
+            on engage_company.company_id = engage_company_billing.company_id
+    -- the qualify clause with the row_number() window function ensures that for each `deel_organization_id`, 
+    -- only the most recent record (based on the `users_last_updated_at` column) is included in the result set
+    -- this helps in filtering out any duplicate entries for the same organization (currently for 8326, 30918)
+    qualify row_number() over (partition by engage_company.deel_organization_id order by engage_company.users_last_updated_at desc) = 1
+),
+
+last_churn_month as (
+    select
+        organization_id,
+        max(analysed_month) as max_churn_month
+    from {{ ref('int_churn_and_retention') }}
+    where
+        analysed_month < date_trunc(month, current_date())
+        and organization_activity_type = 'churn'
+    group by 1
+),
+
+org_churn_prediction as (
+    select
+        organization_id,
+        churn_predicted_probability,
+        churn_predicted_at
+    from {{ ref('stg_machine_learning_deel__org_churn_prediction') }}
+    where analysed_month = date_trunc(month, current_date()) - interval '1 month'
+),
+
+ticket_sentiment_indicator as (
+    select
+        organization_id,
+        avg(ticket_sentiment) as average_ticket_sentiment
+    from {{ ref('int_zd_sentiment') }}
+    where created_at >= current_date() - interval '3 months'
+    group by 1
 )
 
 select distinct
@@ -332,9 +331,9 @@ select distinct
     bo.is_auto_billing_enabled,
     ssa.account_name,
     ssa.billing_country_code,
-    coalesce(ocfle.country_code, 'Unknown') as legal_entity_country_code,
-    coalesce(ocfle.province, 'Unknown') as legal_entity_province,
-    coalesce(ocfle.city, 'Unknown') as legal_entity_city,
+    bo.legal_entity_country_code,
+    bo.legal_entity_province,
+    bo.legal_entity_city,
     ssa.source,
     coalesce(ssa.company_size_segment, 'No SF Data') as company_size_segment,
     ssa.company_segment,
@@ -354,6 +353,7 @@ select distinct
     ssa.target_first_payment_date as pts_target_first_payment_date,
     ssu_csm.user_name as csm,
     ssu_csm.user_email as csm_email,
+    psa.credit_control_email,
     ssa.cs_customer_tier,
     ssa.main_poc_territory,
     va.poc_profile_id,
@@ -363,6 +363,8 @@ select distinct
     va.poc_phone_number,
     bo.financial_poc_full_name,
     bo.financial_poc_email,
+    oide.max_discount_ic_end_at,
+    lcm.max_churn_month,
     chi.last_saas_revenue_date,
     case
         when chi.last_saas_revenue_date is null then null
@@ -381,10 +383,15 @@ select distinct
     ecfo.sum_expected_ftes,
     scw.crediting_window_start_dt,
     iff(tfrt.organization_id is not null, true, false) as is_tfour_release,
+    res.engage_billing_status,
+    tsi.average_ticket_sentiment,
+    ocp.churn_predicted_probability,
+    ocp.churn_predicted_at,
 
     -- Integrations info
     cint.has_integration,
     cint.has_active_integration,
+    cint.min_integration_date,
 
     -- Api info
     au.organization_id is not null as is_using_api,
@@ -455,8 +462,6 @@ from {{ ref('base_organization') }} bo
     left join first_date_for_organization fdfo
         on fdfo.organization_id = bo.organization_id
         and fdfo.first_org_date is not null
-    left join organization_country_from_legal_entity ocfle
-        on bo.organization_id = ocfle.organization_id
     left join fake_org_definition fod
         on fod.organization_id = bo.organization_id
     left join organization_saas_revenue_latest_6months osr
@@ -483,3 +488,13 @@ from {{ ref('base_organization') }} bo
         on cint.organization_id = bo.organization_id
     left join api_usage au
         on au.organization_id = bo.organization_id
+    left join roots_engage_status res
+        on res.organization_id = bo.organization_id
+    left join org_ic_discount_end_dates as oide
+        on oide.organization_id = bo.organization_id
+    left join last_churn_month as lcm
+        on lcm.organization_id = bo.organization_id
+    left join org_churn_prediction as ocp
+        on ocp.organization_id = bo.organization_id
+    left join ticket_sentiment_indicator as tsi
+        on tsi.organization_id = bo.organization_id

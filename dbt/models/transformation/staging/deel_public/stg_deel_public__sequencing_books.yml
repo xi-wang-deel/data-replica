@@ -1,0 +1,48 @@
+version: 2
+
+models:
+  - name: stg_deel_public__sequencing_books
+    description: |
+      Data Owner: Bohdan Karasov, Connectivity & Fintech
+      
+      Slack Channel ID: C05BE04PLTF
+
+      DEV Owner:
+
+      This model is for storing sequencing books data used to create proper document labels for Invoices and Receipts.
+
+    columns:
+      - name: sequencing_book_id
+        description: |
+          {{ doc("deel_public__sequencing_books__sequencing_book_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: sequencing_book_index
+        description: |
+          {{ doc("deel_public__sequencing_books__sequencing_book_index") }}
+
+      - name: invoice_id
+        description: |
+          {{ doc("deel_public__sequencing_books__invoice_id") }}
+
+      - name: deel_invoice_id
+        description: |
+          {{ doc("deel_public__sequencing_books__deel_invoice_id") }}
+
+      - name: profile_id
+        description: |
+          {{ doc("deel_public__sequencing_books__profile_id") }}
+
+      - name: prefix
+        description: |
+          {{ doc("deel_public__sequencing_books__prefix") }}
+
+      - name: output_prefix
+        description: |
+          {{ doc("deel_public__sequencing_books__output_prefix") }}
+
+      - name: year
+        description: |
+          {{ doc("deel_public__sequencing_books__year") }}

@@ -25,4 +25,18 @@ view: +dim_gp_entities {
     description: "count of organizations with at least one gp contract in the current payroll cycle"
   }
 
+  measure: pct_entities_active {
+    type: percent_of_total
+    sql: ${count_active_entities} / ${count_entities} ;;
+    description: "count of organizations with at least one gp contract in the current payroll cycle"
+  }
+
+  measure: avg_entity_onboarding_time {
+    type: average
+    value_format_name: decimal_1
+    sql: ${time_to_onboard_entity_business_days} ;;
+    description: "Avg number of business days to onboard the entity"
+  }
+
+
 }

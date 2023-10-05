@@ -7,7 +7,7 @@ from airflow import DAG
 from airflow.operators.bash import BashOperator
 from airflow.operators.python import PythonOperator
 
-from dbt_utils import DBT_HOME, DBT_CONFIG
+from deel_custom_packages.utils.dbt_utils import DBT_HOME, DBT_CONFIG
 
 
 def show_path():

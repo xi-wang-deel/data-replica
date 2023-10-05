@@ -9,6 +9,7 @@ include: "../views/dbt_eor/*.view.lkml"
 include: "../views/dbt_product/core_payroll/*/*.view.lkml"
 include: "../views/dbt_postgres_rds/dim_team.view.lkml"
 include: "../views/dbt_deel_employment/*.view.lkml"
+include: "../views/dbt_product/global_payroll/base/*.view.lkml"
 
 ################
 #---EXPLORES---#
@@ -33,7 +34,7 @@ explore: eor_offcycle_payroll_requests {
     type: left_outer
     relationship: one_to_many
     sql_on: ${eor_offcycle_payroll_requests.one_off_payment_id} = ${eor_adjustment_requests.one_off_payment_id} ;;
-    fields: [adjustment_request_id, payroll_report_column_system_name, created_date, verified_date, verified_by, adjustment_category_group_name, escalation_description, escalation_reason]
+    fields: [adjustment_request_id, payroll_report_column_system_name, created_date, last_verified_date, last_verifier_email, adjustment_category_group_name, last_verification_escalation_description, last_verification_escalation_reason]
   }
 
   join: fact_contracts {
@@ -78,7 +79,7 @@ explore: gross_to_net_payroll_reports {
     view_label: "G2N Report Items"
     type: left_outer
     relationship: one_to_many
-    sql_on: ${gross_to_net_payroll_reports.g2_n_report_id} = ${gross_to_net_payroll_report_items.g2_n_report_id} ;;
+    sql_on: ${gross_to_net_payroll_reports.g2n_report_id} = ${gross_to_net_payroll_report_items.g2n_report_id} ;;
   }
 
   join: dim_deel_employment_entities {
@@ -111,6 +112,37 @@ explore: fact_payslips {
     type: left_outer
     relationship: many_to_one
     sql_on: ${fact_contracts.client_legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
+  }
+}
+
+explore: payroll_packages {
+  label: "Payroll Packages"
+
+  join: entity {
+    from: dim_legal_entity
+    view_label: "Entity"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${payroll_packages.legal_entity_id} = ${entity.legal_entity_id} ;;
+    fields: [
+      entity.organization_id,
+      entity.legal_entity_name,
+      entity.is_deel_shield,
+      entity.is_gp_expenses_enabled,
+      entity.is_gp_plugin_enabled]
+  }
+
+  join: gp_entity {
+    from: dim_gp_entities
+    view_label: "GP Entity"
+    type: left_outer
+    relationship: many_to_one
+    sql_on:${payroll_packages.legal_entity_id} = ${gp_entity.payroll_legal_entity_id} ;;
+    fields: [
+      gp_entity.payroll_legal_entity_id,
+      gp_entity.has_embedded_payroll_enabled,
+      gp_entity.count
+      ]
   }
 
 }

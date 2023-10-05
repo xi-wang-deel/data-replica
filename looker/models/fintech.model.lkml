@@ -21,8 +21,8 @@ explore: dim_profile {
   }
   join: contracts {
     from: fact_contracts
-    relationship: one_to_many
-    sql_on: ${dim_profile.profile_id} = ${contracts.contractor_profile_id} ;;
+    relationship: many_to_one
+    sql_on: ${advances.contract_id} = ${contracts.contract_id} ;;
   }
   join: clients {
     from: dim_profile
@@ -180,6 +180,11 @@ explore: payment_classifier_automation_rate {}
 explore: deel_card_deliveries {}
 
 explore: deel_card_replacement_cards {}
+
+explore: invoice_event_log {
+  from: invoice_event_log
+  label: "Invoice Immutability Violations"
+}
 
 explore: invoices_sanity_checks {
   from: fact_invoice_sanity_checks

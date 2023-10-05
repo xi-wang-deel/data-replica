@@ -19,25 +19,31 @@ view: paid_marketing_performance {
   dimension: utm_medium {
     group_label: "UTM Parameters"
     type: string
-    sql: ${TABLE}."UTM_MEDIUM" ;;
-  }
-
-  dimension: utm_medium_source {
-    group_label: "UTM Parameters"
-    type: string
-    sql: CONCAT(${TABLE}."UTM_MEDIUM", ' / ', ${TABLE}."UTM_SOURCE") ;;
+    sql: LOWER(${TABLE}."UTM_MEDIUM") ;;
   }
 
   dimension: utm_source {
     group_label: "UTM Parameters"
     type: string
-    sql: ${TABLE}."UTM_SOURCE" ;;
+    sql: LOWER(${TABLE}."UTM_SOURCE") ;;
+  }
+
+  dimension: utm_medium_source {
+    group_label: "UTM Parameters"
+    type: string
+    sql: CONCAT(${utm_medium}, ' / ', ${utm_source}) ;;
   }
 
   dimension: utm_campaign {
     group_label: "UTM Parameters"
     type: string
     sql: ${TABLE}."UTM_CAMPAIGN" ;;
+  }
+
+  dimension: utm_content {
+    group_label: "UTM Parameters"
+    type: string
+    sql: LOWER(${TABLE}."UTM_CONTENT") ;;
   }
 
   dimension: iso_country_code_2 {
@@ -209,6 +215,57 @@ view: paid_marketing_performance {
     filters: [mtd_flag: "yes"]
   }
 
+  measure: num_platform_engagements {
+    label: "# Platform Engagements"
+    description: "Number of engagements with our ads on ad platform pages"
+    group_label: "Platform Metrics"
+    type: sum
+    sql: ${TABLE}."NUM_PLATFORM_ENGAGEMENTS" ;;
+  }
+
+  measure: num_platform_engagements_mtd {
+    label: "# Platform Engagements MtD"
+    description: "Number of engagements with our ads on ad platform pages - Month to Date"
+    group_label: "Platform Metrics"
+    type: sum
+    sql: ${TABLE}."NUM_PLATFORM_ENGAGEMENTS" ;;
+    filters: [mtd_flag: "yes"]
+  }
+
+  measure: num_platform_form_submissions {
+    label: "# Platform Form Submissions"
+    description: "Number of times a user submitted a Deel owned form on an ad platform"
+    group_label: "Platform Metrics"
+    type: sum
+    sql: ${TABLE}."NUM_PLATFORM_FORM_SUBMISSIONS" ;;
+  }
+
+  measure: num_platform_form_submissions_mtd {
+    label: "# Platform Form Submissions MtD"
+    description: "Number of times a user submitted a Deel owned form on an ad platform - Month to Date"
+    group_label: "Platform Metrics"
+    type: sum
+    sql: ${TABLE}."NUM_PLATFORM_FORM_SUBMISSIONS" ;;
+    filters: [mtd_flag: "yes"]
+  }
+
+  measure: num_platform_video_views {
+    label: "# Platform Video Views"
+    description: "Number of times a video is viewed"
+    group_label: "Platform Metrics"
+    type: sum
+    sql: ${TABLE}."NUM_PLATFORM_VIDEO_VIEWS" ;;
+  }
+
+  measure: num_platform_video_views_mtd {
+    label: "# Platform Video Views MtD"
+    description: "Number of times a video is viewed - Month to Date"
+    group_label: "Platform Metrics"
+    type: sum
+    sql: ${TABLE}."NUM_PLATFORM_VIDEO_VIEWS" ;;
+    filters: [mtd_flag: "yes"]
+  }
+
   measure: num_prospects {
     label: "# Prospect"
     description: "Count of Prospect created"
@@ -243,6 +300,25 @@ view: paid_marketing_performance {
     group_label: "Attribution Metrics"
     type: sum
     sql: ${TABLE}."NUM_MARKETING_QUALIFIED" ;;
+    value_format_name: decimal_1
+    filters: [mtd_flag: "yes"]
+  }
+
+  measure: num_demo_booked {
+    label: "# Demo Booked"
+    description: "Count of Demos Booked"
+    group_label: "Attribution Metrics"
+    type: sum
+    sql: ${TABLE}."NUM_DEMO_BOOKED" ;;
+    value_format_name: decimal_1
+  }
+
+  measure: num_demo_booked_mtd {
+    label: "# Demo Booked"
+    description: "Count of Demos Booked - Month to Date"
+    group_label: "Attribution Metrics"
+    type: sum
+    sql: ${TABLE}."NUM_DEMO_BOOKED" ;;
     value_format_name: decimal_1
     filters: [mtd_flag: "yes"]
   }
@@ -366,6 +442,48 @@ view: paid_marketing_performance {
     value_format: "$###,###.00"
   }
 
+  measure: d_platform_engagements {
+    label: "# D Platform Engagements"
+    type: number
+    group_label: "Dynamic Measures"
+    description: "Dynamic sum of platform engagements. This measure is updated by Period Component parameter."
+    label_from_parameter: metric_aggregation_level
+    sql:
+      {% if metric_aggregation_level._parameter_value == 'MTD' %}
+        ${num_platform_engagements_mtd}
+      {% else %}
+        ${num_platform_engagements}
+      {% endif %};;
+  }
+
+  measure: d_platform_form_submissions {
+    label: "# D Platform Form Submissions"
+    type: number
+    group_label: "Dynamic Measures"
+    description: "Dynamic sum of platform form submissions. This measure is updated by Period Component parameter."
+    label_from_parameter: metric_aggregation_level
+    sql:
+      {% if metric_aggregation_level._parameter_value == 'MTD' %}
+        ${num_platform_form_submissions_mtd}
+      {% else %}
+        ${num_platform_form_submissions}
+      {% endif %};;
+  }
+
+  measure: d_platform_video_views {
+    label: "# D Platform Video Views"
+    type: number
+    group_label: "Dynamic Measures"
+    description: "Dynamic sum of platform video views. This measure is updated by Period Component parameter."
+    label_from_parameter: metric_aggregation_level
+    sql:
+      {% if metric_aggregation_level._parameter_value == 'MTD' %}
+        ${num_platform_video_views_mtd}
+      {% else %}
+        ${num_platform_video_views}
+      {% endif %};;
+  }
+
   measure: d_downloads {
     label: "# D Download"
     type: number
@@ -407,6 +525,21 @@ view: paid_marketing_performance {
         ${num_marketing_qualified_mtd}
       {% else %}
         ${num_marketing_qualified}
+      {% endif %};;
+    value_format_name: decimal_1
+  }
+
+  measure: d_num_demo_booked {
+    label: "# D Demo Booked"
+    type: number
+    group_label: "Dynamic Measures"
+    description: "Dynamic count of demos booked. This measure is updated by Period Component parameter."
+    label_from_parameter: metric_aggregation_level
+    sql:
+      {% if metric_aggregation_level._parameter_value == 'MTD' %}
+        ${num_demo_booked_mtd}
+      {% else %}
+        ${num_demo_booked}
       {% endif %};;
     value_format_name: decimal_1
   }
@@ -474,6 +607,27 @@ view: paid_marketing_performance {
     value_format: "$###,###.00"
   }
 
+  measure: cost_per_platform_engagement {
+    type:  number
+    group_label: "Cost per Metric"
+    sql: ${d_amount_spend_usd}/NULLIF(${d_platform_engagements},0) ;;
+    value_format: "$###,###.00"
+  }
+
+  measure: cost_per_platform_form_submission {
+    type:  number
+    group_label: "Cost per Metric"
+    sql: ${d_amount_spend_usd}/NULLIF(${d_platform_form_submissions},0) ;;
+    value_format: "$###,###.00"
+  }
+
+  measure: cost_per_platform_video_view {
+    type:  number
+    group_label: "Cost per Metric"
+    sql: ${d_amount_spend_usd}/NULLIF(${d_platform_video_views},0) ;;
+    value_format: "$###,###.00"
+  }
+
   measure: cost_per_download {
     type:  number
     group_label: "Cost per Metric"
@@ -493,6 +647,14 @@ view: paid_marketing_performance {
     type:  number
     group_label: "Cost per Metric"
     sql: ${d_amount_spend_usd}/NULLIF(${d_num_marketing_qualified},0) ;;
+    value_format: "$###,###.00"
+  }
+
+  measure: cost_per_demo_booked {
+    label: "Cost per Demo Booked"
+    type:  number
+    group_label: "Cost per Metric"
+    sql: ${d_amount_spend_usd}/NULLIF(${d_num_demo_booked},0) ;;
     value_format: "$###,###.00"
   }
 
@@ -530,6 +692,20 @@ view: paid_marketing_performance {
     sql: ${d_clicks}/NULLIF(${d_impressions},0) ;;
   }
 
+  measure: engagement_rate {
+    type:  number
+    group_label: "Ratios"
+    value_format_name: percent_2
+    sql: ${d_platform_engagements}/NULLIF(${d_impressions},0) ;;
+  }
+
+  measure: video_view_rate {
+    type:  number
+    group_label: "Ratios"
+    value_format_name: percent_2
+    sql: ${d_platform_video_views}/NULLIF(${d_impressions},0) ;;
+  }
+
   measure: click_to_prospect {
     label: "% Click to Prospects Created"
     group_label: "Ratios"
@@ -543,6 +719,14 @@ view: paid_marketing_performance {
     group_label: "Ratios"
     type: number
     sql: 1.0 * ${d_num_marketing_qualified} / nullif(${d_clicks}, 0) ;;
+    value_format_name: percent_2
+  }
+
+  measure: click_to_demo_booked {
+    label: "% Click to Demo Booked"
+    group_label: "Ratios"
+    type: number
+    sql: 1.0 * ${d_num_demo_booked} / nullif(${d_clicks}, 0) ;;
     value_format_name: percent_2
   }
 
@@ -599,6 +783,14 @@ view: paid_marketing_performance {
     group_label: "Ratios"
     type: number
     sql: 1.0 * ${d_num_sales_qualified} / nullif(${d_num_marketing_qualified}, 0) ;;
+    value_format_name: percent_2
+  }
+
+  measure: demo_booked_to_sqo {
+    label: "% Demo Booked to SQO"
+    group_label: "Ratios"
+    type: number
+    sql: 1.0 * ${d_num_sales_qualified} / nullif(${d_num_demo_booked}, 0) ;;
     value_format_name: percent_2
   }
 

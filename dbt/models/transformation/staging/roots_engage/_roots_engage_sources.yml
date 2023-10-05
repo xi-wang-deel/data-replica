@@ -7,3 +7,4 @@ sources:
       - name: roots_appconnection
       - name: roots_appcredentials
       - name: roots_company
+      - name: roots_companybillinginfo

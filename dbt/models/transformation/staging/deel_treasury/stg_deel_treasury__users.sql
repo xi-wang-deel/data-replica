@@ -22,7 +22,7 @@ with final as (
         deletedat as deleted_at,
         _fivetran_synced
         -- semi-structured data
-    from {{ source('deel_treasury', 'users') }}
+    from {{ source('deelquicksync_treasury', 'users') }}
     where not _fivetran_deleted
     and deletedat is null
 )

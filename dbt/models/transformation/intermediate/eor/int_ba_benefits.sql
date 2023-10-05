@@ -2,7 +2,6 @@
 
 {{ config(
     materialized = "table",
-    unique_key = 'eor_sow_id',
     schema = "deel_public",
     tags = ['hourly', 'eor']
 ) }}
@@ -17,6 +16,8 @@ with ba_contract_benefits as (
         ba_contract_benefit.selected_benefit_provider_id as employee_selected_provider_id,
         ba_contract_benefit.selected_benefit_provider_plan_id as employee_selected_plan_id,
         ba_contract_benefit.contract_id,
+        ba_contract_benefit.offered_through_qle_id,
+        ba_contract_benefit.offered_through_oe_id,
         -- Strings
         ba_contract_benefit.contract_type,
         ba_contract_benefit.rejection_reason,
@@ -103,23 +104,16 @@ ba_benefit_provider_plans as (
     from {{ ref('stg_deel_public__ba_benefit_provider_plans') }} 
 ),
 
-contract_start_date as (
+contract_start_end_date as (
 
     select
+        c.contract_id,
         eor.eor_contract_id,
-        eor.contract_id,
-        eor.actual_start_date
-    from {{ ref('base_eor_contracts') }} as eor
-),
-
-contract_end_date as (
-
-    select
-        eor.eor_contract_id,
-        eor.contract_id,
-        coalesce(c.completion_date, t.end_date, sow.end_date) as contract_end_date --completion date in contracts = end date in termination flows / terminations flows data is not fully historical / sow end date is for fixed contracts
-    from {{ ref('base_eor_contracts') }} as eor
-    left join {{ ref('stg_deel_public__contract') }} as c on c.contract_id = eor.contract_id
+        c.effective_date, 
+        eor.actual_start_date,
+        coalesce(c.completion_date, t.end_date, sow.end_date) as contract_end_date --completion date in contracts = end date in termination flows / terminations flows data is not fully historical / sow end date is for fixed contracts 
+    from {{ ref('stg_deel_public__contract') }} as c
+    left join {{ ref('base_eor_contracts') }} as eor on c.contract_id = eor.contract_id
     left join {{ ref('stg_deel_public_eor__eor_sow') }} as sow on sow.eor_contract_id = eor.eor_contract_id and sow.status = 'active'
     left join {{ ref('stg_deel_eor_experience__termination_flows') }} as t on t.eor_contract_id = eor.eor_contract_id and t.status != 'CANCELLED'
 ),
@@ -150,6 +144,7 @@ final as (
         b.cover_dependents,
         b.employee_selected_provider_id,
         b.employee_selected_plan_id,
+        esp.benefit_type as employee_selected_benefit_type,
         esp.benefit_provider_name as employee_selected_provider_name,
         espp.name as employee_selected_plan_name,
         espp.policy_number as employee_selected_plan_policy_number, 
@@ -178,16 +173,28 @@ final as (
         b.updated_at,
         b.enrolled_at,
         b.deleted_at,
-        case when row_number() over (partition by b.contract_id, csp.benefit_type order by b.created_at asc) > 1 and b.created_at <= to_timestamp_ntz(csd.actual_start_date) then to_timestamp_ntz(csd.actual_start_date) --if admin change before actual start date
+        iff(b.contract_type = 'EOR', 
+        case when row_number() over (partition by b.contract_id, csp.benefit_type order by b.created_at asc) > 1 and b.created_at <= to_timestamp_ntz(csed.actual_start_date) then to_timestamp_ntz(csed.actual_start_date) --if admin change before actual start date
             when row_number() over (partition by b.contract_id, csp.benefit_type order by b.created_at asc) > 1 then b.created_at --if admin change after start date
-            else to_timestamp_ntz(csd.actual_start_date) --take the actual start date from when the original benefit was created 
-        end as start_at,
-        coalesce(b.deleted_at, ced.contract_end_date) as end_at,
+            when b.created_at >= to_timestamp_ntz(csed.actual_start_date) then b.created_at
+            else to_timestamp_ntz(csed.actual_start_date) --take the actual start date from when the original benefit was created 
+        end,
+        case when b.created_at >= to_timestamp_ntz(csed.effective_date) then b.created_at --logic for GP contracts
+            else to_timestamp_ntz(csed.effective_date)
+        end) as start_at, 
+        coalesce(b.deleted_at, csed.contract_end_date) as end_at,
+        case
+            when end_at is null or end_at > current_date() then 'Active'
+            when end_at <= current_date() then 'Terminated'
+            else 'Inactive'
+        end as provider_custom_status,
         b.benefit_enrollment_window_starts_at,
         b.benefit_enrollment_window_ends_at,
         b.first_billing_at,
         iff(max(b.deleted_at) over (partition by b.contract_id, csp.benefit_type order by b.created_at asc) is not null, true, false) as has_admin_benefit_change,
-        iff(b.deleted_at < to_timestamp_ntz(csd.actual_start_date), true, false) as is_admin_benefit_change_pre_contract_start_date
+        iff(b.deleted_at < to_timestamp_ntz(csed.actual_start_date), true, false) as is_admin_benefit_change_pre_contract_start_date,
+        b.offered_through_qle_id,
+        b.offered_through_oe_id
 
     from ba_contract_benefits as b
     left join ba_benefit_providers as csp 
@@ -198,10 +205,8 @@ final as (
         on esp.ba_benefit_provider_id = b.employee_selected_provider_id
     left join ba_benefit_provider_plans as espp
         on espp.ba_benefit_provider_plan_id = b.employee_selected_plan_id
-    left join contract_start_date as csd
-        on csd.contract_id = b.contract_id
-    left join contract_end_date as ced
-        on ced.contract_id = b.contract_id
+    inner join contract_start_end_date as csed --using inner join as getting benefits from contracts that are filtered out in staging contracts model e.g. test ones
+        on csed.contract_id = b.contract_id
 )
 
 select *

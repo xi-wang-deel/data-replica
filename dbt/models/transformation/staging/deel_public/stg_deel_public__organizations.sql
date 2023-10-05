@@ -10,8 +10,10 @@
 
 with final as (
     select
+        -- IDs
         id as organization_id,
         creatorid as creator_profile_id,
+        -- Strings
         name,
         extractedlegalcompanyname as extracted_legal_company_name,
         extracteddomain as extracted_domain,
@@ -19,6 +21,8 @@ with final as (
         extractedname as extracted_name,
         financial_poc_full_name,
         financial_poc_email,
+        -- Numbers
+        -- Booleans
         canskipdeposit as can_skip_deposit,
         earlyinvoiceprocessing as has_early_invoice_processing,
         ea_review_allowed as is_ea_review_allowed,
@@ -27,14 +31,16 @@ with final as (
         hris_enabled as deel_hr_enabled,
         hris_access_status_changed_at as deel_hr_access_status_changed_at,
         offboarding_fee_waived as is_offboarding_fee_waived,
+        -- Dates
+        -- Timestasmps
         createdat as created_at,
         updatedat as updated_at
     from {{ source('deel_public', 'organizations') }}
     where
         _fivetran_deleted = false
         and deletedat is null
-        and {{ filter_out_test_profile_id('creatorid') }} -- TODO: this should be only in one place before/after snapshot
-        and {{ filter_out_test_org_id('id') }} -- TODO: this should be only in one place before/after snapshot
+        and {{ filter_out_test_profile_id('creatorid') }}
+        and {{ filter_out_test_org_id('id') }}
 
 )
 

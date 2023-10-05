@@ -603,6 +603,14 @@ models:
       - name: is_eligible_for_advance
         description: "True if contractor is eligible for deel advance"
 
+      - name: was_in_mass_upload
+        description: "True if the contract was created using the mass upload tool from the add people page"
+
+      - name: has_background_check
+        description: "True if the contract is associated with a background check"
+
+      - name: is_background_check_eligible_at_creation
+        description: "True if the contract meets the conditions for background check eligibility at creation, this logic changed on the 1st of October 2023"
 
   - name: fact_draft_contracts
     description: "Fact table for contract drafts"
@@ -941,6 +949,9 @@ models:
       Table which links custom data report to source report in a many-to-many relationship and therefore has no primary key.
       Used to determine the columns used in custom reports.
     columns:
+      - name: dim_custom_data_reports_id
+        description: "unique primary key"
+
       - name: custom_data_reports_id
         description: "Custom Report Unique Identifier"
 
@@ -964,6 +975,9 @@ models:
 
       - name: column_type
         description: "Shows the column type used in the report"
+
+      - name: is_favorite
+        description: "indicates if the report has been favorited by the client"
 
   - name: dim_equities
     description: "Table with all equities offered, granted or vested in Admin"
@@ -1071,6 +1085,7 @@ models:
       - name: gp_plugin_enabled_at
         description: "Time when legal entity enabled GP plugin integration"
 
+
   - name: dim_organization
     description:  |
       Data Owner: Elijah Evans, Platform Team
@@ -1079,7 +1094,8 @@ models:
       Table with dimensions for the Deel organizations. Organizations can have multiple entities.
     columns:
       - name: organization_id
-        description: "Primary key - the id of each organization."
+        description: |
+          {{ doc("deel_public_organization__id") }}
         tests:
           - unique
           - not_null
@@ -1112,25 +1128,30 @@ models:
         description: "Type of the organization. Current values are : Bad Information, Churned Customer, Customer, Prospect, Partner, Alliance, Other"
 
       - name: name
-        description: "The name of the organization when registering at Deel"
+        description: |
+          {{ doc("deel_public_organization__name") }}
 
       - name: legal_company_name
-        description: "The legal name of the organization. Most of the time in includes LLC. or Ltd in addition to the Name column"
+        description: |
+          {{ doc("deel_public_organization__extractedlegalcompanyname") }}
 
       - name: legal_company_name_clean
         description: "Gets the Legal_company_name column or if its empty then  the Name column. This is the final Legal company name"
 
       - name: domain
-        description: "The domain of the organization."
+        description: |
+          {{ doc("deel_public_organization__extracteddomain") }}
 
       - name: website
         description: "The website of the organization"
 
       - name: type
-        description: "Type of the organization. Currently we have individual, company or null"
+        description: |
+          {{ doc("deel_public_organization__type") }}
 
       - name: has_early_invoice_processing
-        description: "Has irregular invoice processing - before the typical dates."
+        description: |
+          {{ doc("deel_public_organization__earlyinvoiceprocessing") }}
 
       - name: account_name
         description: "Name of the account"
@@ -1256,7 +1277,8 @@ models:
         description: "Timestamp when client signed MSA for the first time. Data is taken from table EORAddons."
 
       - name: is_offboarding_fee_waived
-        description: "True/False - organization has offboarding fee waived."
+        description: |
+          {{ doc("deel_public_organization__offboarding_fee_waived") }}        
 
       - name: is_tfour_release
         description: "Is the organization part of the tier 4 release from the growth team."
@@ -1269,6 +1291,9 @@ models:
 
       - name: is_using_api
         description: "True if organization uses API."
+
+      - name: engage_billing_status
+        description: "billing status for the deel engage app - new, trial, free, activate or inactive"
 
   - name: dim_profile
     description: |
@@ -1394,12 +1419,7 @@ models:
         description: "True/False - checks if this is the first profile for this domain"
 
       - name: is_self_signup
-        description: "True/False - checks if the profile was self signed up. To be True, the check has to pass the following conditions :
-        domain_type = 'professional_domain' and
-        team_status in ('no_team', 'team_owner') and
-        org_status in ('no_org', 'org_owner') and
-        is_opportunity_with_that_domain = false and
-        is_first_profile_with_domain = true"
+        description: "True/False - checks if the profile was self signed up. To be True, the check has to pass the following conditions domain_type = 'professional_domain' and team_status in ('no_team', 'team_owner') and org_status in ('no_org', 'org_owner') and is_opportunity_with_that_domain = false and is_first_profile_with_domain = true"
 
       - name: card_user_id
         description: "Deel card user id"
@@ -1409,6 +1429,12 @@ models:
 
       - name: got_deel_card_at
         description: "Timestamp of when the profile got its Deel card"
+
+      - name: has_active_deel_card
+        description: "Does the profile have a Deel card and have at least one active Deel card"
+
+      - name: is_active_deel_card_user
+        description: "Does the profile have a Deel card, have at least one active Deel card, and at least one card transaction is approved"
 
       - name: total_advances
         description: "Total number of received advances for the profile"
@@ -1436,6 +1462,18 @@ models:
 
       - name: is_eligible_for_advance
         description: "True if contractor is eligible for deel advance"
+
+      - name: engage_billing_status
+        description: "status of the billing situation of the engage plugin for a given company"
+
+      - name: first_client_invoice_at
+        description: "The first instance when the user pays or gets paid through Deel"
+
+      - name: last_email_login_at
+        description: "Last login date per email"
+
+      - name: email_onboarded_at
+        description: "Date when an email started to use the platform or was deemed Onboarded"
 
   - name: dim_team
     description: |
@@ -1903,3 +1941,54 @@ models:
       - name: mismatch_count
         description: |
           {{ doc("deel_public__invoice_sanity_checks__mismatch_count") }}
+
+  - name: fact_paygroup_invoices
+
+    description: |
+      Data Owner: Bohdan Karasov, Connectivity & Fintech
+
+      Slack Channel ID: C05BE04PLTF
+
+      DEV Owner: Maksim Kobozev, Invoices Team
+
+      Paygroup migrated their invoices from Xero to Deel. As a crucial step in this transition, each invoice generated through Deel must be imported into Xero to generate a tax report. This model helps to streamline this shift in Paygroup's invoicing process to Deel.
+
+    columns:
+      - name: invoice_number
+        description: "Client invoice number"
+        tests:
+          - not_null
+
+      - name: invoice_id
+        description: |
+          {{ doc("deel_public__invoice_id") }}
+
+      - name: legal_entity_name
+        description: "The name of the legal entity"
+
+      - name: description
+        description: "Description from service reports"
+
+      - name: currency
+        description: "Invoice currency"
+
+      - name: tax_type
+        description: "Type of tax"
+
+      - name: service_report_type
+        description: "Service report type"
+
+      - name: service_period
+        description: "Month of service"
+
+      - name: service_items_count
+        description: "Payslip number"
+
+      - name: amount
+        description: "Line item amount"
+
+      - name: issued_at
+        description: "Timestamp when invoice was issued"
+
+      - name: due_date
+        description: "Timestamp with due date after adding the payment term to invoice date"

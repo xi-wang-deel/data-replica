@@ -66,7 +66,9 @@ daily_aggregation as (
         max(iff(sv.field_name = 'Status', sv.status_update, null)) as last_daily_status,
         max(iff(sv.field_name = 'Status', sv.field_misc_name, null)) as last_daily_status_category,
         max(iff(sv.field_name = 'Assignee', sv.field_value_updated, null)) as last_daily_assignee_id,
+        max(iff(sv.field_name = 'Reporter', sv.field_value_updated, null)) as last_daily_reporter_id,
         max(iff(sv.field_name = 'Assignee', sv.field_misc_name, null)) as last_daily_assignee,
+        max(iff(sv.field_name = 'Reporter', sv.field_misc_name, null)) as last_daily_reporter,
         max(iff(sv.field_name = 'Team owning the request', sv.field_option_name, null)) as last_daily_team_assigned,
         max(iff(sv.field_name = 'Issue Type', sv.field_misc_name, null)) as last_daily_issue_type
 
@@ -123,6 +125,7 @@ jira_issues as (
     from daily_aggregation as p
     left join issues_sla_metrics as ts
         on ts.issue_id = p.issue_id
+        and ts.sla_name = 'Total Processing Time'
         and date_trunc('day', ts.sla_breached_at) < dateadd(day, 1, p.d_date)
     order by 1 asc, 3 desc
 ),

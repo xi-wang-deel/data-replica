@@ -2,9 +2,17 @@ view: mobility_tickets_over_time_by_type {
   sql_table_name: "DBT_MOBILITY"."RPT_TICKETS_OVER_TIME_BY_TYPE"
     ;;
 
+  dimension: unique_key {
+    type: string
+    primary_key: yes
+    hidden: yes
+    sql: ${TABLE}."UNIQUE_KEY" ;;
+  }
+
   dimension: id {
     type: string
     sql: ${TABLE}."ID" ;;
+    label: "Request ID"
   }
 
   dimension: applicant_id {
@@ -39,21 +47,16 @@ view: mobility_tickets_over_time_by_type {
     sql: ${TABLE}."CLOSE_DATE" ;;
   }
 
-  dimension: unique_key {
-    type: string
-    primary_key: yes
-    hidden: yes
-    sql: ${TABLE}."UNIQUE_KEY" ;;
-  }
-
   dimension: type {
     type: string
     sql: ${TABLE}."TYPE" ;;
+    description: "Type of request (VIA, WAV, Visa...)"
   }
 
   dimension: process {
     type: string
     sql: ${TABLE}."PROCESS" ;;
+    description: "Is the ticket Jira or Platform"
   }
 
   dimension: status {
@@ -76,6 +79,8 @@ view: mobility_tickets_over_time_by_type {
     sql: ${TABLE}."REPORTER_NAME" ;;
   }
 
+#### MEASURES ####
+
   measure: count {
     type: count
     drill_fields: [drills*]
@@ -85,13 +90,17 @@ view: mobility_tickets_over_time_by_type {
     type: count
     filters: [type: "jira"]
     drill_fields: [drills*]
+    description: "Number of Jira tickets"
   }
 
   measure: count_platform {
     type: count
     filters: [type: "platform"]
     drill_fields: [drills*]
+    description: "Number of Platform tickets"
   }
+
+#### SETS ####
 
 set: drills {
   fields: [id, type, process, status, project_key, reporter_name, ticket_url, created_date, closed_date , fact_jira_issues.id, fact_jira_issues.assignee, fact_jira_issues.issue_summary, fact_jira_issues.issue_type,

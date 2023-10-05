@@ -34,12 +34,14 @@ with final as (
             when contract_type in ('eor', 'employee') then 'eor'
             when contract_type = 'hris_direct_employee' then 'hris'
             when contract_type = 'global_payroll' then 'gp'
+            when contract_type = 'peo' then 'peo'
         end as contract_type_group,
         case
             when contract_type in ('pay_as_you_go_time_based', 'payg_tasks', 'ongoing_time_based', 'payg_milestones') then 'ic'
             when contract_type = 'eor' then 'eor'
             when contract_type = 'hris_direct_employee' then 'hris'
             when contract_type = 'global_payroll' then 'gp'
+            when contract_type = 'peo' then 'peo'
         end as contract_type_main,
         to_timestamp_ntz(case
             when status in ('in_progress', 'processing_payment', 'waiting_for_client_payment') then null

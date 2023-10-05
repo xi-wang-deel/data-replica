@@ -23,7 +23,8 @@ final as (
         partition_date,
         owner_id as opportunity_owner_id,
         contact_id as opportunity_main_contact_id,
-        sdr_owner_user_c as opportunity_sdr_owner_id
+        sdr_owner_user_c as opportunity_sdr_owner_id,
+        stage_name
     from opportunities
 )
 

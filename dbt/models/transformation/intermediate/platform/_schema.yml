@@ -1,0 +1,18 @@
+version: 2
+
+models:
+  - name: int_compliance_documents
+    description: |
+      Data Owner: Elijah Evans, Analytics Engineering
+      Slack Channel ID: C053J8H89K2
+      
+      Dev Owner: N/A
+      
+      This table joins all contractor and contract document tables with the contract requirements table. 
+
+    columns:
+      - name: file_id
+        description: "Unique key"
+        tests:
+          - unique
+          - not_null

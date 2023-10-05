@@ -28,7 +28,9 @@ gp_employments as (
 gp_contracts as (
     select
         contract_oid,
-        organization_id
+        organization_id,
+        contractor_profile_id,
+        effective_date
     from {{ ref('fact_contracts') }}
     where contract_type = 'global_payroll'
 ),
@@ -42,12 +44,16 @@ final as (
         gp_employments.payroll_legal_entity_id,
         gp_employments.gp_contract_id,
         gp_contracts.organization_id,
+        gp_contracts.contractor_profile_id,
 
         -- Strings
         -- Numerics
         -- Booleans
         -- Dates
-        dim_date.date as activity_date
+        dim_date.date as activity_date,
+
+        -- Timestamps
+        gp_contracts.effective_date as start_effective_date
 
     from dim_date
     inner join gp_employments

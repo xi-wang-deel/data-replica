@@ -1,0 +1,64 @@
+version: 2
+
+models:
+  - name: stg_deel_time_tracking__contracts
+    description: |
+      Data Owner: Luiza Milene, EOR Data team
+      
+      Slack Channel ID: C05C6K760TA      
+
+      DEV Owner: EOR Engineering
+
+      This model is an extension of backend contract
+
+    columns:
+      - name: internal_contract_id
+        description: |
+          {{ doc("stg_deel_time_tracking__contracts__internal_contract_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: contract_oid
+        description: |
+          {{ doc("stg_deel_time_tracking__contracts__contract_oid") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: employee_contract_id
+        description: |
+          {{ doc("stg_deel_time_tracking__contracts__employee_contract_id") }}
+
+      - name: legal_entity_id
+        description: |
+          {{ doc("stg_deel_time_tracking__contracts__legal_entity_id") }}
+
+      - name: icp_id
+        description: |
+          {{ doc("stg_deel_time_tracking__contracts__icp_id") }}
+
+      - name: schedule_id
+        description: |
+          {{ doc("stg_deel_time_tracking__contracts__schedule_id") }}
+
+      - name: rate_policy_id
+        description: |
+          {{ doc("stg_deel_time_tracking__contracts__rate_policy_id") }}
+
+      - name: contract_type
+        description: |
+          {{ doc("stg_deel_time_tracking__contracts__contract_type") }}
+
+      - name: contract_country
+        description: |
+          {{ doc("stg_deel_time_tracking__contracts__contract_country") }}
+
+      - name: contract_hourly_rate
+        description: |
+          {{ doc("stg_deel_time_tracking__contracts__contract_hourly_rate") }}
+
+      - name: is_hourly
+        description: |
+          {{ doc("stg_deel_time_tracking__contracts__is_hourly") }}
+

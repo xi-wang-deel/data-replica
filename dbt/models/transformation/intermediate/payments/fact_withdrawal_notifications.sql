@@ -21,7 +21,7 @@ linked_to_withdrawal as (
         payment_id,
         lag(payment_id) over (partition by withdrawal_notification_id order by dbt_valid_from) as previous_payment_id
     from
-        {{ ref('deel_payments__withdrawal_notification_snapshot') }} as wns
+        {{ ref('deel_payments__withdrawal_notifications_snapshot') }} as wns
     where wns._fivetran_deleted = false
     qualify ifnull(lag(payment_id) over (partition by withdrawal_notification_id order by dbt_valid_from), 0) != wns.payment_id
 ),
@@ -41,7 +41,7 @@ status_change as (
         ops_review_status as new_status,
         lag(ops_review_status) over (partition by withdrawal_notification_id order by dbt_valid_from) as old_status
     from
-        {{ ref('deel_payments__withdrawal_notification_snapshot') }} as wns
+        {{ ref('deel_payments__withdrawal_notifications_snapshot') }} as wns
     where wns._fivetran_deleted = false
     qualify ifnull(lag(ops_review_status) over (partition by withdrawal_notification_id order by dbt_valid_from), 'x') != wns.ops_review_status
 ),
@@ -117,7 +117,6 @@ select
     mtc.moved_to_completed_at,
     frt.first_response_time,
     fct.first_completion_time,
-
 
     -- Semi-structured data
     wn.data

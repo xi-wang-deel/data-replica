@@ -2,9 +2,9 @@ import datetime
 import logging
 from airflow import DAG
 from airflow.operators.python import PythonOperator
-from slack_utils import slack_alert, send_slack_message_api
-from snowflake_utils import snowflake_connection
-from aws_utils import S3Interface
+from deel_custom_packages.utils.slack_utils import slack_alert, send_slack_message_api
+from deel_custom_packages.utils.snowflake_utils import snowflake_connection
+from deel_custom_packages.utils.aws_utils import S3Interface
 import yaml
 
 default_args = {

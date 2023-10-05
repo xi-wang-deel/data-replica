@@ -12,7 +12,7 @@ snapshots:
     columns:
       - name: organization_id
         description: |
-          {{ doc("vitally_accounts_history__organization_id") }}
+          {{ doc("deel_public_organization__id") }}
         tests:
           - unique:
               where: "dbt_valid_to is null"
@@ -44,11 +44,11 @@ snapshots:
 
       - name: name
         description: |
-          {{ doc("vitally_accounts_history__name") }}
+          {{ doc("deel_public_organization__name") }}
 
       - name: domain
         description: |
-          {{ doc("vitally_accounts_history__domain") }}
+          {{ doc("deel_public_organization__extracteddomain") }}
 
       - name: billing_country_code
         description: |
@@ -56,7 +56,7 @@ snapshots:
 
       - name: has_early_invoice_processing
         description: |
-          {{ doc("vitally_accounts_history__has_early_invoice_processing") }}
+          {{ doc("deel_public_organization__earlyinvoiceprocessing") }}
 
       - name: is_auto_billing_enabled
         description: |

@@ -33,7 +33,6 @@ first_failed_sync as (
         message as error_message
     from hr_resources
     where is_synced = false
-    qualify rank() over (partition by resource_id order by dbt_valid_from asc) = 1
 ),
 
 final as (
@@ -81,7 +80,6 @@ final as (
         on hr_resources.reference = fact_draft_contracts.draft_contract_id::string
     left join fact_contracts
         on fact_draft_contracts.contract_id::string = fact_contracts.contract_id::string
-    where hr_resources.dbt_valid_to is null
 )
 
 select *

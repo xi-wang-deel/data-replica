@@ -71,12 +71,12 @@ global_payroll as (
     select
         date_trunc(month, gpa.date) as date_month,
         ee.country_code,
-        count(distinct gpa.contract_id) as count_gp_active_contracts,
-        count(distinct gpa.global_payroll_entity_id) as count_gp_active_entities
+        count(distinct gpa.contract_oid) as count_gp_active_contracts,
+        count(distinct gpa.client_legal_entity_id) as count_gp_active_entities
     from
-        {{ ref('fact_gp_activity') }} as gpa
+        {{ ref('all_contracts_activity') }} as gpa
         left join {{ ref('dim_gp_entities') }} as ee
-            on gpa.global_payroll_entity_id = ee.payroll_legal_entity_id
+            on gpa.client_legal_entity_id = ee.payroll_legal_entity_id
     group by 1,2
 ),
 

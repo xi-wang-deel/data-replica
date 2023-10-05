@@ -72,11 +72,41 @@ view: users {
     description: "The time the user was created"
   }
 
-  dimension_group: User_age {
+# dimension_group: User_age {
+#   description: "User Age Duration"
+#   type: duration
+#   sql_end: CURRENT_TIMESTAMP ;;
+#   sql_start: ${created_raw} ;;
+# }
+
+  dimension: user_age {
     description: "User Age"
-    type: duration
-    sql_end: CURRENT_TIMESTAMP ;;
-    sql_start: ${created_raw} ;;
+    type: number
+    sql: ${TABLE}.user_age ;;
+  }
+
+  dimension: agent_department {
+    label: "Agent Department"
+    group_label: "Deel Org Chart"
+    type: string
+    sql: ${TABLE}.assignee_department ;;
+    description: "Agent Deparment defined in the Deel platform"
+  }
+
+  dimension: agent_direct_manager_email {
+    label: "Agent Direct Manager Email"
+    group_label: "Deel Org Chart"
+    type: string
+    sql: ${TABLE}.assignee_direct_manager_email ;;
+    description: "Direct Manager email defined in the Deel platform"
+  }
+
+  dimension: agent_direct_manager_name {
+    label: "Agent Direct Manager Name"
+    group_label: "Deel Org Chart"
+    type: string
+    sql: ${TABLE}.assignee_direct_manager_name ;;
+    description: "Direct Manager Name defined in the Deel platform"
   }
 
  #dimension: custom_lead_or_contact_first_name {
@@ -308,7 +338,7 @@ view: users {
             when ${TABLE}."POD_AFFILIATION" is not null
             or  ${TABLE}."POD_AFFILIATION" is not null
             then ${name} end;;
-    description: "CX Agents Name"
+    description: "CX Agents Name - This dimension displays only agents that have a POD assigned by CX in Zendesk"
   }
 
   dimension: time_zone {

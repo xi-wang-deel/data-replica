@@ -8,20 +8,20 @@
 with stage_dates as (
     select
         opportunity_id,
-        min(iff(stage_name = 'Pre-Qualification', dbt_valid_from, null)) as first_prequalification_date,
-        max(iff(stage_name = 'Pre-Qualification', dbt_valid_to, null)) as last_prequalification_date,
-        min(iff(stage_name = 'Sales Qualified', dbt_valid_from, null)) as first_salesqualified_date,
-        max(iff(stage_name = 'Sales Qualified', dbt_valid_to, null)) as last_salesqualified_date,
-        min(iff(stage_name = 'Evaluation', dbt_valid_from, null)) as first_evaluation_date,
-        max(iff(stage_name = 'Evaluation', dbt_valid_to, null)) as last_evaluation_date,
-        min(iff(stage_name in ('Proposal / Negotiation', 'Proposal/Negotiation'), dbt_valid_from, null)) as first_proposalnegotiation_date,
-        max(iff(stage_name in ('Proposal / Negotiation', 'Proposal/Negotiation'), dbt_valid_to, null)) as last_proposalnegotiation_date,
-        min(iff(stage_name = 'Mutual Agreement', dbt_valid_from, null)) as first_mutualagreement_date,
-        max(iff(stage_name = 'Mutual Agreement', dbt_valid_to, null)) as last_mutualagreement_date,
-        min(iff(stage_name = 'Onboarding', dbt_valid_from, null)) as first_onboarding_date,
-        max(iff(stage_name = 'Onboarding', dbt_valid_to, null)) as last_onboarding_date
+        min(iff(stage_name = 'Pre-Qualification', partition_date, null)) as first_prequalification_date,
+        max(iff(stage_name = 'Pre-Qualification', partition_date, null)) as last_prequalification_date,
+        min(iff(stage_name = 'Sales Qualified', partition_date, null)) as first_salesqualified_date,
+        max(iff(stage_name = 'Sales Qualified', partition_date, null)) as last_salesqualified_date,
+        min(iff(stage_name = 'Evaluation', partition_date, null)) as first_evaluation_date,
+        max(iff(stage_name = 'Evaluation', partition_date, null)) as last_evaluation_date,
+        min(iff(stage_name in ('Proposal / Negotiation', 'Proposal/Negotiation'), partition_date, null)) as first_proposalnegotiation_date,
+        max(iff(stage_name in ('Proposal / Negotiation', 'Proposal/Negotiation'), partition_date, null)) as last_proposalnegotiation_date,
+        min(iff(stage_name = 'Mutual Agreement', partition_date, null)) as first_mutualagreement_date,
+        max(iff(stage_name = 'Mutual Agreement', partition_date, null)) as last_mutualagreement_date,
+        min(iff(stage_name = 'Onboarding', partition_date, null)) as first_onboarding_date,
+        max(iff(stage_name = 'Onboarding', partition_date, null)) as last_onboarding_date
 
-    from {{ ref('sf_opportunities_snapshot') }}
+    from {{ ref('int_salesforce_opportunities_daily') }}
     group by 1
 )
 

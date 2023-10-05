@@ -1,7 +1,6 @@
 {% snapshot sf_accounts_snapshot %}
 
 {{ config(
-    tags = ['salesforce'],
     target_schema = 'DBT_salesforce',
     unique_key = 'account_id',
     strategy='check',

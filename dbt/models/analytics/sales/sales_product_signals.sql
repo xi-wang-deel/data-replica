@@ -5,8 +5,7 @@
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'sales',
     on_schema_change = 'append_new_columns',
-    full_refresh = false,
-    tags = ['quarterly']
+    full_refresh = false
 ) }}
 
 -- ----------------------
@@ -25,8 +24,8 @@ organizations as ( -- get organization and salesforce data
         account_id as sf_account_id,
         owner_id as sf_owner_user_id,
         sf_main_poc_id
-    from
-        {{ ref('dim_organization') }}
+    from {{ ref('dim_organization') }}
+    where organization_id != 3536 -- filter out internal deel org
 ),
 
 -- ----------------------
@@ -105,14 +104,14 @@ org_first_ic_contract_per_country as (
 ic_contracts_active_more_2yr as (
     select
         organization_id,
-        'IC contract active > 2 years' as signal_name,
+        'IC contract active > 1 year' as signal_name,
         {{ dbt_utils.surrogate_key(['signal_name']) }} as signal_id,
         count(distinct contract_id) as unit_ct,
         listagg(distinct concat(contract_oid, ': ', employee_or_contractor_name), ', ') as unit_details
     from active_contracts
     where contract_type in ('ongoing_time_based', 'payg_milestones', 'payg_tasks', 'pay_as_you_go_time_based')
         and not is_shielded
-        and datediff('day', greatest(contractor_signed_at, client_signed_at), current_date()) > 730
+        and datediff('day', greatest(contractor_signed_at, client_signed_at), current_date()) > 365
     group by 1,2,3
 ),
 
@@ -228,14 +227,20 @@ final as (
         o.organization_id,
         o.organization_name,
         a.signal_name,
+        'Q' || quarter(current_timestamp()) || ' ' || year(current_timestamp()) as created_quarter,
+        left(coalesce(o.organization_name, ''), 30) || '... ' || left(a.signal_name, 30) || '... ' || created_quarter as referral_name, -- there is a character limit on this field of 80, so we limit it to 78
         a.unit_ct,
-        a.unit_details,
+        case -- there is a limit on this field of 10K, so we have a case statement to treat cases over 10K
+            when length(a.unit_details) > 10000 and a.signal_name = 'Org has expanded last 6 months' then a.unit_ct || ' Countries Impacted'
+            when length(a.unit_details) > 10000 then a.unit_ct || ' Contracts Impacted'
+            else a.unit_details
+        end as unit_details,
         'EOR; Shield' as recommended_product, -- WILL NEED UPDATE - for now only using these products for signals
         current_timestamp() as created_at,
         current_timestamp() as updated_at -- need this field for syncari incremental import
     from
         union_all_signal_results as a
-        left join organizations as o
+        inner join organizations as o
             on a.organization_id = o.organization_id
 )
 

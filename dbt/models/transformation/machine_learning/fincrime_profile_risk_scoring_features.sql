@@ -192,7 +192,7 @@ invoices_info as (
         sum(case when i.status in ('refunded', 'failed', 'cancelled') then 1 else 0 end) as num_of_aborted_payments_last_7_months,
         count(case when oc.contract_id is not null then 1 else 0 end) as num_of_off_cycles_last_7_months
     from
-        {{ active_snapshot('invoices_snapshot') }} i
+        {{ ref('stg_deel_public__invoice') }} i
     left join
         offcycle_contracts oc on i.contract_id = oc.contract_id
     where
@@ -333,7 +333,7 @@ screening_parsing as (
         type,
         status
     from
-        {{ active_snapshot('screenings_snapshot') }}
+        {{ ref('stg_deel_public__screenings') }}
     where
         entity_type = 'Profile'
 ),
@@ -384,6 +384,7 @@ profile_info as (
         {{ ref('stg_deel_public__profile') }}
     where
         profile_type in ('contractor', 'client') --and profile_id > 800000
+            and domain not in ('deel', 'letsdeel')
 ),
 
 -- Profile pre-combined information

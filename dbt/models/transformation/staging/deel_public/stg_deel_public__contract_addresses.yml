@@ -1,0 +1,29 @@
+version: 2
+
+models:
+
+  - name: stg_deel_public__contract_addresses
+    description: |
+      Data Owner: Charles Verrell, EOR
+      
+      Slack Channel ID: C05C6K760TA
+
+      DEV Owner: EOR
+
+      Contract addresses mapping table
+
+    columns:
+      - name: contract_address_id
+        description: |
+          {{ doc("stg_deel_public__contract_addresses__contract_address_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: contract_id
+        description: |
+          {{ doc("stg_deel_public__contract_addresses__contract_id") }}
+
+      - name: address_id
+        description: |
+          {{ doc("stg_deel_public__contract_addresses__address_id") }}

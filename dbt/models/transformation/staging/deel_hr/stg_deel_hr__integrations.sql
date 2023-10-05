@@ -27,7 +27,7 @@ final as (
         lower(i.status) as status,
         lower(i.settings['syncStatus']::string) as sync_status,
         case
-            when lower(i.type) in ('bamboohr', 'bamboohrgp', 'hibob', 'workday', 'roots')
+            when lower(i.type) in ('bamboohr', 'bamboohrgp', 'hibob', 'workday', 'roots', 'personio')
                 then 'hris'
             when lower(i.type) in ('lever', 'greenhouse', 'ashbyhq', 'workable')
                 then 'ats'
@@ -45,7 +45,7 @@ final as (
                 then true
             when lower(i.type) = 'bamboohr' and i.settings:timeOffPlugin:isEnabled::boolean != true
                 then false
-            when lower(i.type) = 'roots'
+            when lower(i.type) in ('roots', 'personio')
                 then true
         end as is_time_off_plugin_enabled,
         coalesce(i.settings['notificationPlugin'] is not null, false) as is_enabled_notification_plugin,

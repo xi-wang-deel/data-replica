@@ -1,3 +1,5 @@
+-- rev_eor_benefit_hourly_reports.sql
+
 {{ config(
     materialized = 'table',
     schema = 'revenue',
@@ -16,7 +18,7 @@ with conversion as (
 
 invoice_data as (
     select
-        hr.hourly_report_id as report_id,
+        hr.hourly_report_id::number(38,0) as report_id,
         inv.invoice_id,
         inv.invoice_oid,
         inv.contract_id,
@@ -45,8 +47,8 @@ invoice_data as (
         --sum(iff(hr.type in ('pension', 'pension_fee'), iff(hr.total = 0, 0, 15), 0)) as pension_fee_usd,
         sum(iff(hr.type not in ('health_benefit', 'pension', 'pension_fee', 'health_allowance'), hr.total / fx_rate, 0)) as health_fee_usd
     from
-        {{ date_snapshot('invoices_snapshot', 'invoice_id') }} inv
-        join {{ date_snapshot('hourly_report_snapshot', 'hourly_report_id') }} hr
+        {{ ref('stg_deel_public__invoice') }} inv
+        join {{ ref('stg_deel_public__hourly_report') }} hr
             on hr.invoice_id = inv.invoice_id
         left join conversion c
             on inv.currency = c.to_currency
@@ -77,79 +79,84 @@ union_health_insurance_amount_realized as (
         max(ecb.final_employee_contribution) as premium_paid,
         max(ecb.employee_selected_plan_id) as employee_selected_health_plan_id
     from
-        {{ ref('eor_contract_benefits_snapshot') }} as ecb
+        transformation.deel_public.eor_contract_benefits_snapshot as ecb
         left join {{ ref('base_eor_contracts') }} as bec
             on bec.eor_contract_id = ecb.eor_contract_id
     group by 1, 2
+),
+
+final as (
+    select
+        inv.report_id,
+        inv.invoice_id,
+        inv.invoice_oid,
+        inv.contract_id,
+        inv.status as invoice_status,
+        inv.transaction_id,
+        inv.invoice_created_at,
+        inv.invoice_issued_at,
+        inv.invoice_paid_at,
+        inv.profile_id,
+        inv.team_id,
+        inv.organization_id,
+        inv.invoice_currency,
+        inv.fx_risks,
+        inv.fx_rate_from_forex,
+        inv.fx_rate,
+        c.contract_oid,
+        c.currency as contract_currency,
+        cli.name as client_name,
+        cli.email as client_email,
+        cli.country as client_country,
+        es.job_title,
+        es.employee_legal_name,
+        es.employee_email,
+        es.employment_type,
+        eor_c.employment_country as employment_country,
+        case
+            when eor_c.employment_country = 'US'
+                     and inv.invoice_issued_at between '2021-06-01' and '2021-09-30'
+                     and inv.health_fee_usd = 0
+                     and inv.health_benefit_usd > 30 then inv.health_benefit_usd - 30
+            else inv.health_benefit_usd
+        end as health_benefit_usd,
+        case
+            when eor_c.employment_country = 'US'
+                     and inv.invoice_issued_at between '2021-06-01' and '2021-09-30'
+                     and inv.health_benefit_usd > 30 then 30
+            else inv.health_fee_usd
+        end as health_fee_usd,
+        inv.health_allowance_usd,
+        inv.pension_fee_usd,
+        iff(health_benefit_usd > 0 or inv.health_allowance_usd > 0, hiar.premium_paid, 0) as insurance_premium_paid,
+        insurance_premium_paid / inv.fx_rate as insurance_premium_paid_usd,
+        hiar.date_month,
+        coalesce(hprov.name, bp.name) as health_provider_name
+        -- Elijah removed the revenue_premium_share_usd logic from this model on 2023-02-16. Please use logic from base_eor_healthcare_events in the future
+    from invoice_data inv
+        join {{ ref('stg_deel_public__contract') }} c
+            on inv.contract_id = c.contract_id
+        left join {{ ref('stg_deel_public__profile') }} cli
+            on cli.profile_id = c.client_profile_id
+        join {{ ref('stg_deel_public__eor_contracts') }} eor_c
+            on eor_c.contract_id = c.contract_id
+        join {{ ref('stg_deel_public_eor__eor_sow') }} es
+            on es.eor_contract_id = eor_c.eor_contract_id
+            and es.status = 'active'
+        left join union_health_insurance_amount_realized hiar
+            on hiar.contract_id = inv.contract_id
+            and hiar.date_month = date_trunc(month, inv.invoice_issued_at)
+        left join {{ ref('dim_health_plan') }} hp
+            on hiar.employee_selected_health_plan_id = hp.health_plan_id
+        left join {{ ref('dim_health_plan_groups') }} hpg
+            on hp.health_plan_group_id = hpg.health_plan_group_id
+        left join {{ ref('dim_health_provider') }} hprov
+            on hpg.health_provider_id = hprov.health_provider_id
+        left join {{ ref('dim_provider_plans') }} as pp
+                on hiar.employee_selected_health_plan_id = pp.provider_plan_id
+        left join {{ ref('dim_benefit_providers') }} as bp
+            on pp.benefit_provider_id = bp.benefit_provider_id
 )
 
-select
-    inv.report_id,
-    inv.invoice_id,
-    inv.invoice_oid,
-    inv.contract_id,
-    inv.status as invoice_status,
-    inv.transaction_id,
-    inv.invoice_created_at,
-    inv.invoice_issued_at,
-    inv.invoice_paid_at,
-    inv.profile_id,
-    inv.team_id,
-    inv.organization_id,
-    inv.invoice_currency,
-    inv.fx_risks,
-    inv.fx_rate_from_forex,
-    inv.fx_rate,
-    c.contract_oid,
-    c.currency as contract_currency,
-    cli.name as client_name,
-    cli.email as client_email,
-    cli.country as client_country,
-    es.job_title,
-    es.employee_legal_name,
-    es.employee_email,
-    es.employment_type,
-    eor_c.employment_country as employment_country,
-    case
-        when eor_c.employment_country = 'US'
-                 and inv.invoice_issued_at between '2021-06-01' and '2021-09-30'
-                 and inv.health_fee_usd = 0
-                 and inv.health_benefit_usd > 30 then inv.health_benefit_usd - 30
-        else inv.health_benefit_usd
-    end as health_benefit_usd,
-    case
-        when eor_c.employment_country = 'US'
-                 and inv.invoice_issued_at between '2021-06-01' and '2021-09-30'
-                 and inv.health_benefit_usd > 30 then 30
-        else inv.health_fee_usd
-    end as health_fee_usd,
-    inv.health_allowance_usd,
-    inv.pension_fee_usd,
-    iff(health_benefit_usd > 0 or inv.health_allowance_usd > 0, hiar.premium_paid, 0) as insurance_premium_paid,
-    insurance_premium_paid / inv.fx_rate as insurance_premium_paid_usd,
-    hiar.date_month,
-    coalesce(hprov.name, bp.name) as health_provider_name
-    -- Elijah removed the revenue_premium_share_usd logic from this model on 2023-02-16. Please use logic from base_eor_healthcare_events in the future
-from invoice_data inv
-    join {{ date_snapshot('contract_snapshot', 'contract_id') }} c
-        on inv.contract_id = c.contract_id
-    left join {{ date_snapshot('deel_public__profile_snapshot', 'id') }} cli
-        on cli.id = c.client_profile_id
-    join {{ date_snapshot('eor_contract_snapshot', 'eor_contract_id') }} eor_c
-        on eor_c.contract_id = c.contract_id
-    join {{ date_snapshot('eor_sow_snapshot', 'eor_sow_id') }} es
-        on es.eor_contract_id = eor_c.eor_contract_id
-        and es.status = 'active'
-    left join union_health_insurance_amount_realized hiar
-        on hiar.contract_id = inv.contract_id
-        and hiar.date_month = date_trunc(month, inv.invoice_issued_at)
-    left join {{ ref('dim_health_plan') }} hp
-        on hiar.employee_selected_health_plan_id = hp.health_plan_id
-    left join {{ ref('dim_health_plan_groups') }} hpg
-        on hp.health_plan_group_id = hpg.health_plan_group_id
-    left join {{ ref('dim_health_provider') }} hprov
-        on hpg.health_provider_id = hprov.health_provider_id
-    left join {{ ref('dim_provider_plans') }} as pp
-            on hiar.employee_selected_health_plan_id = pp.provider_plan_id
-    left join {{ ref('dim_benefit_providers') }} as bp
-        on pp.benefit_provider_id = bp.benefit_provider_id
+select *
+from final

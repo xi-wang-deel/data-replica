@@ -5,6 +5,7 @@ include: "../views/dbt/*.view.lkml"
 include: "../views/dbt_postgres_rds/*.view.lkml"
 # Specific includes, order alphabetically
 include: "../views/dbt_admin/*.view.lkml"
+include: "../views/dbt_deel_employment/*.view.lkml"
 include: "../views/dbt_eor/*.view.lkml"
 include: "../views/dbt_eor/*/*.view.lkml"
 include: "../views/dbt_mobility/*.view.lkml"
@@ -107,6 +108,13 @@ explore: eor_contracts_base {
     type: left_outer
     sql_on: ${eor_contracts_base.eor_contract_id} = ${eor_sow.eor_contract_id} ;;
     relationship: one_to_many
+  }
+  join: eor_sow_qes {
+    from: eor_sow_qes
+    view_label: "QES details"
+    type: left_outer
+    sql_on: ${eor_sow_qes.eor_sow_id} = ${eor_sow.eor_sow_id} ;;
+    relationship: many_to_one
   }
   join: eor_amendment_timestamps {
     from: eor_amendment_timestamps
@@ -585,6 +593,14 @@ explore: eors {
     type: left_outer
     relationship: one_to_many
     sql_on: ${eor_contracts_base.eor_id} = ${eors.eor_id} ;;
+  }
+  join: payroll_settings_and_schedules {
+    view_label: "EOR Payroll settings and schedules"
+    from: payroll_settings_and_schedules
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${payroll_settings_and_schedules.payroll_legal_entity_id} = ${eors.legal_entity_id}
+            and  ${payroll_settings_and_schedules.icp_id} = ${eors.icp_id} ;;
   }
 }
 

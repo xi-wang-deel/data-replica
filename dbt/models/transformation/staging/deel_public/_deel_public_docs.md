@@ -220,6 +220,10 @@ Timestamp for when record was updated
 From raw.deel_public.profile
 {% enddocs %}
 
+{% docs deel_public_profile__employee_external_id %}
+reference to EMS employee id
+{% enddocs %}
+
 {% docs deel_public_profile__user_id %}
 
 {% enddocs %}
@@ -2771,6 +2775,14 @@ The benefit provider selected by the client.
 The BenefitProviderPlan selected by the Employee.
 {% enddocs %}
 
+{% docs  stg_deel_public__ba_contract_benefits__offered_through_qle_id %}
+The qualifying life event through which the benefit was offered.
+{% enddocs %}
+
+{% docs  stg_deel_public__ba_contract_benefits__offered_through_oe_id %}
+The open enrollment through which the benefit was offered.
+{% enddocs %}
+
 {% docs  stg_deel_public__ba_contract_benefits__rejection_reason %}
 The reason why the benefit was rejected.
 {% enddocs %}
@@ -3289,4 +3301,266 @@ The date when the Qualifying Life Event was reviewed by an admin
 
 {% docs stg_deel_public__ba_qualifying_life_events__created_at %}
 The time when the Qualifying Life Event was created
+{% enddocs %}
+
+# stg_deel_public__ops_workbench_task_logs
+
+{% docs deel_public__ops_workbench_task_logs__log_id %}
+Primary key
+{% enddocs %}
+
+{% docs deel_public__ops_workbench_task_logs__previous_value %}
+Previous state of the task property which was changed
+{% enddocs %}
+
+{% docs deel_public__ops_workbench_task_logs__current_value %}
+Current state of the task property which was changed
+{% enddocs %}
+
+{% docs deel_public__ops_workbench_task_logs__actor_id %}
+The profile that performed the action on a task
+{% enddocs %}
+
+{% docs deel_public__ops_workbench_task_logs__task_id %}
+The task for which this log was created
+{% enddocs %}
+
+{% docs deel_public__ops_workbench_task_logs__source_id %}
+The source entity for which this log was created
+{% enddocs %}
+
+{% docs deel_public__ops_workbench_task_logs__created_at %}
+Timestamp from when the log was created
+{% enddocs %}
+
+{% docs deel_public__ops_workbench_task_logs__log_type %}
+Type of log
+{% enddocs %}
+
+{% docs deel_public__ops_workbench_task_logs__actor_type %}
+Actor who performed the action
+{% enddocs %}
+
+# stg_deel_public__ops_workbench_tasks
+
+{% docs deel_public__ops_workbench_tasks__task_id %}
+Primary key
+{% enddocs %}
+
+{% docs deel_public__ops_workbench_tasks__assignee_id %}
+The user that is assigned to the case, null if not assigned
+{% enddocs %}
+
+{% docs deel_public__ops_workbench_tasks__source_id %}
+The source entity for which this task was created
+{% enddocs %}
+
+{% docs deel_public__ops_workbench_tasks__created_at %}
+Timestamp when the task was created
+{% enddocs %}
+
+{% docs deel_public__ops_workbench_tasks__updated_at %}
+Timestamp when the task was updated
+{% enddocs %}
+
+{% docs deel_public__ops_workbench_tasks__status %}
+Task status
+{% enddocs %}
+
+{% docs deel_public__ops_workbench_tasks__source_type %}
+Model type of the associated entity based on sourceId
+{% enddocs %}
+
+{% docs deel_public__ops_workbench_tasks__public_id %}
+System public id
+{% enddocs %}
+
+{% docs deel_public__ops_workbench_tasks__description %}
+Task description, kind of the same as Jira ticket description
+{% enddocs %}
+
+{% docs deel_public__ops_workbench_tasks__name %}
+Task name
+{% enddocs %}
+
+{% docs deel_public__ops_workbench_tasks__sla_time_seconds %}
+SLA time in seconds
+{% enddocs %}
+
+{% docs deel_public__ops_workbench_tasks__due_at %}
+Task deadline
+{% enddocs %}
+
+# stg_deel_public__contract_addresses
+
+{% docs stg_deel_public__contract_addresses__contract_address_id %}
+Id for contract address PK
+{% enddocs %}
+
+{% docs stg_deel_public__contract_addresses__address_id %}
+Id for address FK
+{% enddocs %}
+
+{% docs stg_deel_public__contract_addresses__contract_id %}
+Id for contract FK
+{% enddocs %}
+
+# stg_deel_public__addresses
+
+{% docs stg_deel_public__addresses__address_id %}
+Id for address PK
+{% enddocs %}
+
+{% docs stg_deel_public__addresses__street %}
+Street address
+{% enddocs %}
+
+{% docs stg_deel_public__addresses__city %}
+Address city
+{% enddocs %}
+
+{% docs stg_deel_public__addresses__state %}
+Address state/province
+{% enddocs %}
+
+{% docs stg_deel_public__addresses__zip %}
+Address postal code
+{% enddocs %}
+# stg_deel_public__ba_open_enrollments
+
+{% docs stg_deel_public__ba_open_enrollments__open_enrollment_id %}
+Id for the open enrollment PK
+{% enddocs %}
+
+{% docs stg_deel_public__ba_open_enrollments__benefit_provider_id %}
+Id for the benefit provider FK
+{% enddocs %}
+
+{% docs stg_deel_public__ba_open_enrollments__email_reminder_custom_message %}
+Custom email reminder message
+{% enddocs %}
+
+{% docs stg_deel_public__ba_open_enrollments__should_send_email_reminders %}
+Whether an e-mail reminder should be sent
+{% enddocs %}
+
+{% docs stg_deel_public__ba_open_enrollments__is_processed %}
+Whether an e-mail reminder should be sent
+{% enddocs %}
+
+{% docs stg_deel_public__ba_open_enrollments__starts_at %}
+The time when the open enrollment starts. This is used to determine the open enrollment period.
+{% enddocs %}
+
+{% docs stg_deel_public__ba_open_enrollments__ends_at %}
+The date when the open enrollment ends. This is used to determine the open enrollment period.
+{% enddocs %}
+
+# stg_deel_public__sequencing_books
+
+{% docs deel_public__sequencing_books__sequencing_book_id %}
+Primary key
+{% enddocs %}
+
+{% docs deel_public__sequencing_books__sequencing_book_index %}
+Index of sequencing book over profile_id
+{% enddocs %}
+
+{% docs deel_public__sequencing_books__invoice_id %}
+Id of invoice associated with sequencing book
+{% enddocs %}
+
+{% docs deel_public__sequencing_books__deel_invoice_id %}
+Id of deel invoice associated with sequencing book
+{% enddocs %}
+
+{% docs deel_public__sequencing_books__profile_id %}
+ID of the profile
+{% enddocs %}
+
+{% docs deel_public__sequencing_books__prefix %}
+Invoice prefix
+{% enddocs %}
+
+{% docs deel_public__sequencing_books__output_prefix %}
+Invoice output prefix
+{% enddocs %}
+
+{% docs deel_public__sequencing_books__year %}
+Year of sequencing book
+{% enddocs %}
+
+
+## stg_deel_public__organizations
+
+{% docs deel_public_organization__id %}
+The id of each organization in the Deel platform
+{% enddocs %}
+
+{% docs deel_public_organization__creatorid %}
+{% enddocs %}
+
+{% docs deel_public_organization__name %}
+The name of the organization when registering on Deel platform
+{% enddocs %}
+
+{% docs deel_public_organization__extractedlegalcompanyname %}
+The legal name of the organization. Most of the time in includes LLC. or Ltd in addition to the Name column.
+{% enddocs %}
+
+{% docs deel_public_organization__extracteddomain %}
+Organization domain in Deel platform
+{% enddocs %}
+
+{% docs deel_public_organization__type %}
+Type of the organization. Currently we have individual, company or null
+{% enddocs %}
+
+{% docs deel_public_organization__extractedname %}
+extracted name
+{% enddocs %}
+
+{% docs deel_public_organization__financial_poc_full_name %}
+Financial point of contact full name
+{% enddocs %}
+
+{% docs deel_public_organization__financial_poc_email %}
+Financial point of contact email
+{% enddocs %}
+
+{% docs deel_public_organization__canskipdeposit %}
+{% enddocs %}
+
+{% docs deel_public_organization__earlyinvoiceprocessing %}
+True/False flag representing if an organization has early invoice processing feature enabled
+{% enddocs %}
+
+{% docs deel_public_organization__ea_review_allowed %}
+Is organization allowed to request review for employee agreement
+{% enddocs %}
+
+{% docs deel_public_organization__ea_review_default %}
+When organization is allowed to request review for employee agreement - default state (can be changed at contract level)
+{% enddocs %}
+
+{% docs deel_public_organization__ea_redlining_allowed %}
+Is organization allowed to request redline changes for EAs
+{% enddocs %}
+
+{% docs deel_public_organization__hris_enabled %}
+Is organization allowed to access HRIS features
+{% enddocs %}
+
+{% docs deel_public_organization__hris_access_status_changed_at %}
+When the organization most recently gained or lost access to HRIS features. Related to hrisEnabled field.
+{% enddocs %}
+
+{% docs deel_public_organization__offboarding_fee_waived %}
+True/False - organization has offboarding fee waived
+{% enddocs %}
+
+{% docs deel_public_organization__createdat %}
+{% enddocs %}
+
+{% docs deel_public_organization__updatedat %}
 {% enddocs %}

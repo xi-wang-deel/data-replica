@@ -13,8 +13,7 @@ with current_time_off_resources as (
     select *
     from {{ ref('stg_deel_hr__resources') }}
     where
-        dbt_valid_to is null
-        and type = 'time_off'
+        type = 'time_off'
 ),
 
 resources_flattened as (
@@ -28,8 +27,7 @@ resources_flattened as (
 
 eor_time_offs as (
     select *
-    from {{ ref('eor_time_offs_snapshot') }}
-    where dbt_valid_to is null
+    from {{ ref('stg_deel_public__eor_time_offs') }}
 ),
 
 final as (

@@ -23,7 +23,6 @@ first_failed_sync as (
         message as error_message
     from expense_resources
     where is_synced = false
-    qualify rank() over (partition by resource_id order by dbt_valid_from asc) = 1
 ),
 
 final as (
@@ -60,7 +59,6 @@ final as (
         on expense_resources.resource_id = first_failed_sync.resource_id
     left join expense_integrations
         on expense_resources.integration_id = expense_integrations.integration_id
-    where expense_resources.dbt_valid_to is null
 )
 
 select *

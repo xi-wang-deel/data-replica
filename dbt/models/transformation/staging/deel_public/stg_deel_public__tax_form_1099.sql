@@ -24,6 +24,7 @@ with final as (
         -- Booleans
 
         -- Timestamps
+        submittedat as submitted_at,
         createdat as created_at,
         updatedat as updated_at,
         deletedat as deleted_at,

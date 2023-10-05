@@ -241,3 +241,13 @@ Timestamp for last time record was updated
 {% docs roots_engage_ninja__pto_request_created_at %}
 Timestamp for record creation
 {% enddocs %}
+
+
+
+
+
+## stg_roots_engage_ninja__user
+
+{% docs roots_engage_ninja_users__email %}
+Email for engage user.
+{% enddocs %}

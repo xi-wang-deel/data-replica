@@ -7,7 +7,7 @@
 ) }}
 
 with prospects_base as (
-    select * from {{ ref('salesforce_prospects') }}
+    select * from {{ ref('int_salesforce_prospects') }}
 ),
 
 prospects as (
@@ -15,7 +15,10 @@ prospects as (
         prospect_id,
         lead_id,
         contact_id,
+        hubspot_id,
         heap_id,
+        amplitude_device_id,
+        amplitude_session_id,
         lead_source,
         lead_source_type,
         lead_source_details,
@@ -44,7 +47,10 @@ touchpoints_prospects as (
     select
         {{ dbt_utils.star(ref('int_attribution_touchpoints'), relation_alias='touchpoints') }},
         coalesce(prospects_contacts.prospect_id, prospects_leads.prospect_id) as prospect_id,
+        coalesce(prospects_contacts.hubspot_id, prospects_leads.hubspot_id) as hubspot_id,
         coalesce(prospects_contacts.heap_id, prospects_leads.heap_id) as heap_id,
+        coalesce(prospects_contacts.amplitude_device_id, prospects_leads.amplitude_device_id) as amplitude_device_id,
+        coalesce(prospects_contacts.amplitude_session_id, prospects_contacts.amplitude_session_id) as amplitude_session_id,
         coalesce(prospects_contacts.lead_source, prospects_leads.lead_source) as lead_source,
         coalesce(prospects_contacts.lead_source_type, prospects_leads.lead_source_type) as lead_source_type,
         coalesce(prospects_contacts.lead_source_details, prospects_leads.lead_source_details) as lead_source_details,
@@ -131,7 +137,11 @@ final as (
         prospect_id,
         lead_id,
         contact_id,
+        hubspot_id,
         heap_id,
+        amplitude_device_id,
+        amplitude_session_id,
+        salesforce_campaign_id,
 
         -- Sources
         lead_source,
@@ -140,6 +150,7 @@ final as (
         lead_source_assets,
         touchpoint_source,
         touchpoint_category,
+        salesforce_campaign_name,
 
         -- UTMs
         utm_medium,

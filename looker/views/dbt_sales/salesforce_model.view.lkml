@@ -353,6 +353,12 @@ view: salesforce_model {
     sql: ${TABLE}."STAGE_NAME" ;;
   }
 
+  dimension: stage_name_aggregated {
+    group_label: "Opportunities"
+    type: string
+    sql: ${TABLE}."STAGE_NAME_AGGREGATED" ;;
+  }
+
   dimension: probability {
     group_label: "Opportunities"
     type: number
@@ -557,6 +563,18 @@ view: salesforce_model {
     group_label: "Accounts"
     type: string
     sql: ${TABLE}."WEBSITE" ;;
+  }
+
+  dimension: partner_subchannel {
+    group_label: "Accounts"
+    type: string
+    sql: ${TABLE}."PARTNER_SUBCHANNEL" ;;
+  }
+
+  dimension: strategic_partner {
+    group_label: "Accounts"
+    type: string
+    sql: ${TABLE}."STRATEGIC_PARTNER" ;;
   }
 
   dimension: partner_priority {

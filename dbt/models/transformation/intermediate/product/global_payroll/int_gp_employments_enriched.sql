@@ -12,6 +12,7 @@
 with employments as (
     select
         e.employment_id,
+        e.email_type,
         e.is_registered_by_icp,
         e.onboarding_due_date,
         cpp.registration_lead_time
@@ -45,6 +46,7 @@ employment_cycle_flag as (
         employments.is_registered_by_icp,
         employments.onboarding_due_date,
         employments.registration_lead_time,
+        employments.email_type,
         min(employment_cycles.cycle_start_date) as first_cycle_generated_start_date,
         max(employment_cycles.cycle_start_date) as last_cycle_generated_start_date,
         min(case when employment_cycles.employee_status = 'leaver' then employment_cycles.cycle_start_date end) as leaver_cycle_start_date,
@@ -52,7 +54,7 @@ employment_cycle_flag as (
     from employment_cycles
         left join employments
             on employments.employment_id = employment_cycles.employment_id
-    {{ dbt_utils.group_by(n=11) }}
+    {{ dbt_utils.group_by(n=12) }}
 ),
 
 employment_activity as (
@@ -68,6 +70,7 @@ employment_activity as (
         is_registered_by_icp,
         onboarding_due_date,
         registration_lead_time,
+        email_type,
 
         starter_cycle_start_date,
         leaver_cycle_start_date,
@@ -110,6 +113,7 @@ final as (
                 then 'completed'
         end as actual_contract_status,
         employment_activity.employee_number,
+        employment_activity.email_type,
 
 
         -- Booleans

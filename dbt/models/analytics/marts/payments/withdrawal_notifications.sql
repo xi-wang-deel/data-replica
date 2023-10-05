@@ -58,7 +58,6 @@ select
 
     -- semi structured data
     wn.data
-
 from
     withdrawal_notifications as wn
     left join payments as p

@@ -2,7 +2,7 @@ view: time_off_requests {
   sql_table_name: "DBT_DEEL_TIME_OFF"."TIME_OFF_REQUESTS"
     ;;
 
-  dimension_group: approval_last_updated {
+  dimension_group: approved_at {
     type: time
     timeframes: [
       raw,
@@ -13,7 +13,7 @@ view: time_off_requests {
       quarter,
       year
     ]
-    sql: ${TABLE}."APPROVAL_LAST_UPDATED_AT";;
+    sql: ${TABLE}."APPROVED_AT";;
   }
 
   dimension: approval_rule_id {
@@ -33,6 +33,11 @@ view: time_off_requests {
       year
     ]
     sql: ${TABLE}."CREATED_AT";;
+  }
+
+  dimension: contract_type {
+    type: string
+    sql: ${TABLE}."CONTRACT_TYPE" ;;
   }
 
   dimension: description {

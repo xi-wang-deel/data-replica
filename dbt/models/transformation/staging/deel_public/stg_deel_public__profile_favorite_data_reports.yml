@@ -1,0 +1,35 @@
+version: 2
+
+models:
+  - name: stg_deel_public__profile_favorite_data_reports
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - profile_id
+            - report_id
+    description:  |
+        Data Owner: Orest Tokovenko, Platform & HR
+        Slack Channel ID: C05B5SLE8CX
+        Dev Owner: None
+        
+        Staging file containing source data from deel_public.profile_favorite_data_reports
+
+    columns:
+      - name: profile_id
+        description: "id associated with the profile that created the report"
+
+      - name: report_id
+        description: "some reports are fixed (those with string names) and some are custom reports created based on the fixed ones (those with number id)"
+
+      - name: created_at
+        description: ""
+
+      - name: updated_at
+        description: ""
+
+      - name: _fivetran_deleted
+        description: ""
+
+      - name: _fivetran_synced
+        description: ""
+

@@ -2,7 +2,7 @@
 {% snapshot payment_transactions_snapshot %}
 
 {{ config(
-    tags = ['hourly', 'payment_snapshot', 'snapshot'],
+    tags = ['bi_daily', 'payment_snapshot', 'snapshot'],
     target_schema = 'deel_payment',
     unique_key = 'payment_transaction_id',
     strategy = 'check',

@@ -86,6 +86,7 @@ final as (
         wsd.hours_in_rejected,
         wsd.hours_in_approved,
         wsd.hours_in_reopened,
+        wav.type,
         wsd.hours_in_waiting_submission,
         wsd.total_hours_to_process_wav,
         wsd.hours_to_process_wav_actionable_by_deel,

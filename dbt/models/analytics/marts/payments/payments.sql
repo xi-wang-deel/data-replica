@@ -15,6 +15,10 @@ select
     provider_ref,
     beneficiary_swift,
     intermediary_swift,
+    method_id,
+    method_uuid,
+    paysend_global_id,
+    jpm_ach_trace_id,
 
     -- Strings
     status,
@@ -25,6 +29,7 @@ select
     fx_rate_currency,
     settlement_currency,
     legal_type,
+    uetr,
 
     -- Numerics
     fx_rate_usd,
@@ -48,7 +53,10 @@ select
 
     -- Timestamps
     first_succeeded_at,
+    last_succeeded_at,
     first_failed_at,
+    first_eta_at,
+    last_eta_at,
     created_at,
     updated_at
 

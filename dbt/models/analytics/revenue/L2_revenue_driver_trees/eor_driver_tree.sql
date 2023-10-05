@@ -8,15 +8,13 @@
 with eor_revenue_input as (
     select
            fr.contract_id,
-           date_trunc('month', fr.invoice_issued_at) as analysed_mth,
+           date_trunc('month', fr.revenue_date) as analysed_mth,
            avg(fr.fx_rate) as fx_rate,
-           sum(fr.management_fee) as management_fee,
-           round(sum(fr.revenue_amount_usd_latest_rate) + sum(local_collection_fee_usd)) as revenue_in_usd
-    from {{ ref('fact_eor_revenues') }} fr
+           round(sum(fr.revenue_in_usd)) as revenue_in_usd
+    from {{ ref('fact_revenues') }} fr
     where
         fr.contract_id is not null
-        and (fr.has_management_line_item = true
-            or fr.has_local_collection_line_item = true)
+        and fr.revenue_stream_id = 9
     group by 1,2
     order by 1,2
 ),
@@ -34,16 +32,6 @@ previous_and_next_revenue as (
            when lead(analysed_mth) over(partition by contract_id order by analysed_mth) = analysed_mth + interval '1 month'
                then lead(revenue_in_usd) over(partition by contract_id order by analysed_mth)
         end as next_revenue,
-
-        case
-           when lag(analysed_mth) over(partition by contract_id order by analysed_mth) = analysed_mth - interval '1 month'
-               then lag(management_fee) over(partition by contract_id order by analysed_mth)
-        end as previous_management_fee,
-        management_fee,
-        case
-           when lead(analysed_mth) over(partition by contract_id order by analysed_mth) = analysed_mth + interval '1 month'
-               then lead(management_fee) over(partition by contract_id order by analysed_mth)
-        end as next_management_fee,
 
         case
            when lag(analysed_mth) over(partition by contract_id order by analysed_mth) = analysed_mth - interval '1 month'
@@ -67,10 +55,6 @@ unioned_results as (
         revenue_in_usd,
         next_revenue,
 
-        previous_management_fee,
-        management_fee,
-        next_management_fee,
-
         previous_fx_rate,
         fx_rate,
         next_fx_rate
@@ -85,10 +69,6 @@ unioned_results as (
         revenue_in_usd as previous_revenue,
         next_revenue as revenue_in_usd,
         -1 as next_revenue,
-
-        management_fee as previous_management_fee,
-        next_management_fee as management_fee,
-        -1 as next_management_fee,
 
         fx_rate as previous_fx_rate,
         next_fx_rate as fx_rate,
@@ -115,15 +95,15 @@ final as (
         case
         -- Decreases
             when fq.revenue_in_usd is null and fq.previous_revenue is not null then '1.1) No payment'
-            when fq.revenue_in_usd < fq.previous_revenue and fq.management_fee = fq.previous_management_fee
+            when fq.revenue_in_usd < fq.previous_revenue
                 and fq.fx_rate > fq.previous_fx_rate then '1.2) The same pricing - FX down'
-            when fq.revenue_in_usd < fq.previous_revenue and fq.management_fee < fq.previous_management_fee then '1.3) Pricing down'
+            when fq.revenue_in_usd < fq.previous_revenue then '1.3) Pricing down'
             when fq.revenue_in_usd < fq.previous_revenue and fq.fx_rate > fq.previous_fx_rate then '1.4) FX down'
         -- Increases
             when fq.revenue_in_usd is not null and fq.previous_revenue is null then '2.1) New contracts' -- if a contract comes in after a no payment - is this a returning contract or considered new?
-            when fq.revenue_in_usd > fq.previous_revenue and fq.management_fee = fq.previous_management_fee
+            when fq.revenue_in_usd > fq.previous_revenue
                 and fq.fx_rate < fq.previous_fx_rate then '2.2) The same pricing - FX up'
-            when fq.revenue_in_usd > fq.previous_revenue and fq.management_fee > fq.previous_management_fee then '2.3) Pricing up'
+            when fq.revenue_in_usd > fq.previous_revenue then '2.3) Pricing up'
             when fq.revenue_in_usd > fq.previous_revenue and fq.fx_rate < fq.previous_fx_rate then '2.4) FX up'
         -- Same
             when fq.revenue_in_usd = fq.previous_revenue then '3) The same'
@@ -156,9 +136,6 @@ final as (
         coalesce(fq.previous_revenue,0) as prev_revenue,
         coalesce(fq.revenue_in_usd,0) as revenue,
         revenue - prev_revenue as revenue_impact,
-
-        fq.management_fee,
-        fq.previous_management_fee,
 
         fq.fx_rate,
         fq.previous_fx_rate

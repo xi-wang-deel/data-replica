@@ -6,8 +6,12 @@
     unique_key = 'balance_id',
     strategy = 'check',
     check_cols = 'all',
+    enabled = false
   )
 }}
+
+
+-- this snapshot is disabled
 
 select
     id as balance_id,

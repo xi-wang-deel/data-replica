@@ -28,6 +28,15 @@ contract_terminations as (
     from {{ ref('int_contract_terminations') }}
 ),
 
+jira_escalation_activity as ( -- grab the organization and month that a escalation ticket was create in jira
+    select
+        opsf_org_id as organization_id,
+        date_trunc(month, created_at) as activity_month
+    from {{ ref('int_jira_issues') }}
+    where issue_type in ('Scale Client Escalations', 'Client Escalation')
+    group by 1,2
+),
+
 integrations_activity as (
     select
         date_trunc('month', date) as activity_month,
@@ -141,6 +150,7 @@ final as (
         cc.organization_id,
         ia.organization_id is not null as is_org_integrated,
         ia.org_integration_types,
+        jea.organization_id is not null as is_org_jira_client_escalated,
         wa.organization_id is not null as is_org_wework,
         ea.provided_equipment_organization_id is not null as is_org_provided,
         ea2.hofy_organization_id is not null as is_org_hofy,
@@ -222,6 +232,9 @@ final as (
             on oa.organization_id = cc.organization_id
         left join stg_deel_public__eor_contracts as ec
             on ec.contract_id = cc.contract_id
+        left join jira_escalation_activity as jea
+            on cc.organization_id = jea.organization_id
+            and cc.analysed_month = jea.activity_month
 )
 
 select *

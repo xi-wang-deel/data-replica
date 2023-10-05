@@ -13,7 +13,7 @@ with final as (
         bp.profile_id,
         prof.first_name,
         prof.last_name,
-        prof.hris_id,
+        u.email as engage_email,
         hp.oid,
         hp.user_id,
         hp.work_email,
@@ -21,18 +21,19 @@ with final as (
         prof.engage_profile_created_at
     from
         {{ ref('stg_roots_engage_ninja__profile') }} as prof
+        left join {{ ref('stg_roots_engage_ninja__user') }} as u
+            on u.engage_ninja_user_id = prof.user_id
         left join {{ ref('stg_deel_public__hris_profiles') }} as hp
-            on coalesce(hp.work_email, hp.email) = prof.hris_id
+            on coalesce(hp.work_email, hp.email) = u.email
         left join {{ ref ('stg_deel_public__profile') }} as bp
             on bp.user_id = hp.user_id
     where
         prof.company_id = 1169
-        and prof.hris_id is not null
-        and prof.hris_id like ('%@%')
+        and u.email is not null
         and prof.is_authorized = TRUE
 )
 
 select *
 from final
 where oid is not null and profile_id is not null
-qualify row_number() over (partition by hris_id order by engage_profile_created_at desc) = 1
+qualify row_number() over (partition by engage_email order by engage_profile_created_at desc) = 1

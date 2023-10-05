@@ -8,6 +8,7 @@ include: "../views/dbt_sales/*.view.lkml"
 include: "../views/dbt_success/*.view.lkml"
 include: "../views/dbt_success/*/*.view.lkml"
 include: "../views/dbt_product/integrations/*/*.view.lkml"
+include: "../views/dbt_workbench/fact_ops_workbench_tasks.view.lkml"
 
 ################
 #---EXPLORES---#
@@ -15,36 +16,6 @@ include: "../views/dbt_product/integrations/*/*.view.lkml"
 
 explore: churn_and_retention {
   view_label: "Churn Metrics Monthly"
-  join: churn_and_retention_quarterly {
-    view_label: "Churn Metrics Quarterly (AVG) (WIP)"
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${churn_and_retention.organization_id} = ${churn_and_retention_quarterly.organization_id}
-              and ${churn_and_retention.contract_id} = ${churn_and_retention_quarterly.contract_id}
-              and ${churn_and_retention.analysed_month_quarter} = ${churn_and_retention_quarterly.analysed_quarter_quarter};;
-  }
-  join: churn_and_retention_quarterly_aggregate {
-    view_label: "Churn Metrics Quarterly (Aggregate) (WIP)"
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${churn_and_retention.organization_id} = ${churn_and_retention_quarterly_aggregate.organization_id}
-              and ${churn_and_retention.contract_id} = ${churn_and_retention_quarterly_aggregate.contract_id}
-              and ${churn_and_retention.analysed_month_quarter} = ${churn_and_retention_quarterly_aggregate.analysed_quarter_quarter};;
-  }
-  join: churn_and_retention_yearly {
-    view_label: "Churn Metrics Yearly (AVG) (WIP)"
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${churn_and_retention.organization_id} = ${churn_and_retention_yearly.organization_id}
-              and ${churn_and_retention.contract_id} = ${churn_and_retention_yearly.contract_id}
-              and ${churn_and_retention.analysed_month_year} = ${churn_and_retention_yearly.analysed_year_year};;}
-  join: churn_and_retention_yearly_aggregate {
-    view_label: "Churn Metrics Yearly (Aggregate) (WIP)"
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${churn_and_retention.organization_id} = ${churn_and_retention_yearly_aggregate.organization_id}
-              and ${churn_and_retention.contract_id} = ${churn_and_retention_yearly_aggregate.contract_id}
-              and ${churn_and_retention.analysed_month_year} = ${churn_and_retention_yearly_aggregate.analysed_year_year};;}
   join: dim_organization {
     view_label: "Organization"
     type: left_outer
@@ -223,6 +194,11 @@ explore: rpt_net_revenue_retention_agg {
     relationship: many_to_one
     sql_on: ${rpt_net_revenue_retention_agg.organization_id} = ${dim_organization.id} ;;
   }
+}
+
+explore: fact_ops_workbench_tasks {
+  label: "Ops Workbench Tasks"
+  view_label: "Ops Workbench Tasks"
 }
 
 named_value_format: currency_value_format {

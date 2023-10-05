@@ -1,19 +1,19 @@
 version: 2
 
 models:
-  - name: int_invoice_earliest_processing_status
+  - name: int_invoice_status_history
     description: |
       Data Owner: Elijah Evans, Platform Team
       Slack Channel ID: C053J8H89K2
       
       Dev Owner: N/A
       
-      This incremental model calculates an invoice's earliest processing status. 
+      This incremental model calculates an invoice's earliest processing and pending status. 
       
       The incremental logic finds the new snapshot records since the last insert timestamp in this table.
 
     columns:
-      - name: invoice_id
+      - name: unique_key
         description: "Unique key"
         tests:
           - unique

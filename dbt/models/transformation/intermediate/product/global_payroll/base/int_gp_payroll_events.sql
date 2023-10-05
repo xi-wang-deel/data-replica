@@ -36,6 +36,7 @@ final as (
         -- Numerics
         -- Booleans
         payroll_settings.is_payroll_entity_setting_active,
+        payroll_settings.is_soft_gp_enabled,
 
         -- Dates
         payroll_events.cycle_start_date,
@@ -43,7 +44,7 @@ final as (
 
         -- Timestamps
         payroll_events.cycle_lock_at,
-        payroll_events.created_at
+        payroll_events.created_at as payroll_event_created_at
 
     from payroll_events
     left join payroll_settings

@@ -27,6 +27,8 @@ final as (
     select
         campaign_stats.traffic_date,
         null as iso_country_code_2,
+        null as ad_id,
+        null as ad_name,
         campaign_stats.campaign_id,
         current_names.campaign_name,
         campaign_stats.campaign_id::varchar as campaign_join_key,
@@ -34,7 +36,10 @@ final as (
         'paid-search' as platform_medium,
         campaign_stats.num_clicks,
         campaign_stats.num_impressions,
-        campaign_stats.cost
+        campaign_stats.cost,
+        null as num_platform_engagements,
+        null as num_platform_form_submissions,
+        null as num_platform_video_views
     from campaign_stats
         left join current_names
             on campaign_stats.campaign_id = current_names.campaign_id

@@ -38,7 +38,7 @@ background_checks_revenue as (
         inv.currency_rates['risk']::numeric (38, 8) as fx_risk,
         rate * (1 + coalesce(fx_risks, fx_risk, 0)) as _fx_rate
     from
-       {{ date_snapshot('transactions_snapshot', 'transaction_id') }} tr
+       {{ ref('int_transactions') }} tr
         join {{ ref('stg_deel_public__invoice') }} inv
             on inv.invoice_id = tr.invoice_id
         left join {{ ref('stg_deel_public__contract') }} cs

@@ -19,30 +19,20 @@ to clean it up
 
 select
     -- All enrolments
-    {{ dbt_utils.surrogate_key(['c.contract_id', 'bp.name']) }} as primary_key,
+    {{ dbt_utils.surrogate_key(['c.contract_id', 'baben.client_selected_plan_id', 'baben.ba_contract_benefit_id']) }} as primary_key,
     c.contract_id,
     c.contract_oid,
     ec.eor_contract_id,
-    ecb.client_selected_plan_id as health_plan_id,
+    null as health_plan_id,  -- numeric id deprecated with fact_ba_benefits
     ec.employment_country,
     eor.eor_type,
     eor.eor_name,
     org.name as company_name,
-    bp.name as health_provider,
-    pp.name as health_plan, 
-    coalesce(ec.actual_start_date, c.effective_date) as benefit_start_date,
-    case
-        when c.completion_date < current_date() then {{ dbt_least(['ecb.ended_at', 'term.end_date', 'c.completed_at', 'c.completion_date']) }}
-        else {{ dbt_least(['ecb.ended_at', 'term.end_date', 'c.completed_at']) }}
-    end as confirmed_benefit_end_date,
-    c.status in ('in_progress', 'processing_payment', 'waiting_for_client_payment', 'completed', 'cancelled', 'user_cancelled') as is_insurer_list,
-    case
-        when confirmed_benefit_end_date <= current_date() then 'Terminated'
-        when c.status in ('in_progress', 'processing_payment') then 'Active'
-        when (c.status in ('completed', 'cancelled', 'user_cancelled')
-            or confirmed_benefit_end_date <= current_date()) then 'Terminated'
-        else 'Inactive'
-    end as status,
+    baben.client_selected_provider_name as health_provider,
+    baben.client_selected_plan_name as health_plan, 
+    baben.start_at as benefit_start_date,
+    baben.end_at as confirmed_benefit_end_date,
+    baben.provider_custom_status as status,
     -- Personal details
     trim(ec.employee_legal_name) as employee_legal_name,
     coalesce(iff(trim(p.first_name) = '', null, trim(p.first_name)), split_part(trim(ec.employee_legal_name), ' ', 1)) as first_name,
@@ -71,7 +61,7 @@ select
     ec.salary_effective_at,
 
     -- Dedupe
-    bp.name as benefit_name,
+    baben.client_selected_plan_name as benefit_name,
 
     -- Sterling (Canada)
     coalesce(p.residential_province, ec.employment_state) as residential_province,
@@ -97,15 +87,8 @@ from
         on ec.employee_profile_id = p.profile_id
     left join {{ ref('dim_organization') }} org
         on c.organization_id = org.organization_id
-    left join {{ ref('fact_eor_contract_benefits') }} ecb
-        on ec.eor_contract_id = ecb.eor_contract_id
-        and ecb.client_selected_plan_id is not null
-    left join {{ ref('dim_provider_plans') }} pp
-        on ecb.client_selected_plan_id = pp.provider_plan_id
-    left join {{ ref('dim_benefit_providers') }} bp
-        on pp.benefit_provider_id = bp.benefit_provider_id
-    left join {{ ref('dim_benefits') }} ben
-        on bp.benefit_id = ben.benefit_id
+    left join {{ ref('fact_ba_benefits') }} baben
+        on baben.contract_id = ec.contract_id
     left join {{ ref('eor_termination_flows') }} term
         on ec.eor_contract_id = term.eor_contract_id
         and term.status != 'CANCELLED'
@@ -118,7 +101,5 @@ from
         on p.residential_country = rescoun.alpha_2
 where 
     ec.is_fully_countersigned = true
-    and is_insurer_list = true
     -- 1 is healthcare, 2 is pension
-    and (ben.benefit_id = 1
-        or ben.benefit_id is null)
+    and baben.benefit_type = 'HEALTHCARE'

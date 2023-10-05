@@ -47,7 +47,7 @@ last_org_per_profile_invoice as (
     select distinct
         iff(inv.contractor_profile_id > 0, inv.contractor_profile_id, inv.client_profile_id) as profile_id,
         first_value(inv.organization_id) over(partition by profile_id order by inv.paid_at desc) as last_organization_id
-    from {{ ref('fact_invoices') }} inv
+    from {{ ref('base_invoices') }} inv
     where
         inv.is_paid = true
 ),
@@ -102,6 +102,23 @@ churn_input as (
         rs.is_saas = true
         and fr.contract_id is not null
     group by 1
+),
+
+client_first_inv as (
+    select
+        client_profile_id,
+        min(payment_processed_at) as first_client_invoice_at
+    from {{ ref('base_invoices') }}
+    group by 1
+),
+
+client_email_active as (
+    select
+        dp.profile_id,
+        dp.last_login as last_email_login_at
+    from {{ ref('stg_deel_public__profile') }} as dp
+        join {{ ref('stg_deel_public__users') }} as du
+            on dp.user_id = du.user_id
 ),
 
 -- CONTRACTORS
@@ -215,7 +232,39 @@ eligible_for_advance as (
         ei.validity_end_at::date as validity_end_date
     from {{ ref('fact_advance_eligibility_intervals') }} as ei
     where ei.validity_end_at is null
+),
+
+user_deel_card_metrics as (
+    select
+        card_user_id,
+        boolor_agg(is_active) as has_active_card,
+        sum(num_approved_transactions) as num_approved_transactions
+    from {{ ref('dim_card') }}
+    group by 1
+),
+
+deel_cards_users as (
+    select
+        cu.*,
+        udcm.has_active_card,
+        udcm.num_approved_transactions
+    from
+        {{ ref('stg_deel_cards__users') }} as cu
+        left join user_deel_card_metrics udcm
+            on udcm.card_user_id = cu.card_user_id
+),
+
+email_onboarded as (
+    select
+        profile_id,
+        max(case when current_step = 'ONBOARDING_COMPLETED' then current_step_completed_datetime end) as email_onboarded_at
+    from {{ ref('dim_signup_and_onboarding_steps') }}
+    where
+        current_step_completed_datetime is not null
+        and profile_type in ('client', 'contractor')
+    group by 1
 )
+
 
 select distinct
     bp.profile_id,
@@ -297,13 +346,16 @@ select distinct
         is_first_profile_with_domain = true, true, false) as is_self_signup,
     dd2.days_from_dispute_to_edd1_approval,
     dd2.edd1_approval_date,
+    fci.first_client_invoice_at,
+    cea.last_email_login_at,
+    eo.email_onboarded_at, -- for clients and contractors
+
     -- Contractors
     cu.card_user_id,
-    case
-        when cu.contractor_id is not null then 1
-        else 0
-    end as is_deel_card_user,
+    cu.contractor_id is not null as is_deel_card_user,
     cu.created_at as got_deel_card_at,
+    cu.card_user_id is not null and cu.has_active_card as has_active_deel_card,
+    cu.card_user_id is not null and cu.has_active_card and cu.num_approved_transactions > 0 as is_active_deel_card_user,
     cadv.total_advances,
     case
         when cadv.total_advances = 1 then 'one-time'
@@ -353,7 +405,7 @@ from
     left join dispute_duration_2 dd2
         on dd2.profileid = bp.profile_id
     -- Contractors
-    left join {{ ref('stg_deel_cards__users') }} as cu
+    left join deel_cards_users cu
         on cu.contractor_id = bp.profile_id
     left join contractor_advances as cadv
         on cadv.profile_id = bp.profile_id
@@ -371,3 +423,9 @@ from
         on dc.profile_id = bp.profile_id
     left join eligible_for_advance as ea
         on bp.profile_id = ea.contractor_id
+    left join client_first_inv fci
+        on bp.profile_id = fci.client_profile_id
+    left join client_email_active cea
+        on bp.profile_id = cea.profile_id
+    left join email_onboarded eo
+        on bp.profile_id = eo.profile_id

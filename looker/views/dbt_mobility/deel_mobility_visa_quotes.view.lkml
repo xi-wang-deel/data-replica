@@ -7,6 +7,27 @@ view: deel_mobility_visa_quotes {
     primary_key: yes
     type: string
     sql: ${TABLE}."ID" ;;
+    label: "Visa Quote ID"
+  }
+
+  dimension: assessment_id {
+    type: string
+    sql: ${TABLE}."ASSESSMENT_ID" ;;
+  }
+
+  dimension: invoice_id {
+    type: string
+    sql: ${TABLE}."INVOICE_ID" ;;
+  }
+
+  dimension: applicant_profile_id {
+    type: number
+    sql: ${TABLE}."APPLICANT_PROFILE_ID" ;;
+  }
+
+  dimension: visa_type_id {
+    type: string
+    sql: ${TABLE}."VISA_TYPE_ID" ;;
   }
 
   dimension_group: acceptance {
@@ -24,41 +45,6 @@ view: deel_mobility_visa_quotes {
     sql: ${TABLE}."ACCEPTANCE_DATE" ;;
   }
 
-  dimension: applicant_cost_amount {
-    type: number
-    sql: ${TABLE}."APPLICANT_COST_AMOUNT" ;;
-  }
-
-  dimension: applicant_cost_currency {
-    type: string
-    sql: ${TABLE}."APPLICANT_COST_CURRENCY" ;;
-  }
-
-  dimension: applicant_nationality {
-    type: string
-    sql: ${TABLE}."APPLICANT_NATIONALITY" ;;
-  }
-
-  dimension: applicant_profile_id {
-    type: number
-    sql: ${TABLE}."APPLICANT_PROFILE_ID" ;;
-  }
-
-  dimension: applicant_residence_country {
-    type: string
-    sql: ${TABLE}."APPLICANT_RESIDENCE_COUNTRY" ;;
-  }
-
-  dimension: assessment_id {
-    type: string
-    sql: ${TABLE}."ASSESSMENT_ID" ;;
-  }
-
-  dimension: invoice_id {
-    type: string
-    sql: ${TABLE}."INVOICE_ID" ;;
-  }
-
   dimension_group: created {
     type: time
     timeframes: [
@@ -73,24 +59,18 @@ view: deel_mobility_visa_quotes {
     sql: ${TABLE}."CREATED_AT" ;;
   }
 
-  dimension: dependent_cost_amount {
-    type: number
-    sql: ${TABLE}."DEPENDENT_COST_AMOUNT" ;;
-  }
-
-  dimension: dependent_cost_currency {
-    type: string
-    sql: ${TABLE}."DEPENDENT_COST_CURRENCY" ;;
-  }
-
-  dimension: dependents_quantity {
-    type: number
-    sql: ${TABLE}."DEPENDENTS_QUANTITY" ;;
-  }
-
-  dimension: estimated_weeks_to_completion {
-    type: string
-    sql: ${TABLE}."ESTIMATED_WEEKS_TO_COMPLETION" ;;
+  dimension_group: updated {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."UPDATED_AT" ;;
   }
 
   dimension_group: invoice_processed {
@@ -108,6 +88,31 @@ view: deel_mobility_visa_quotes {
     sql: ${TABLE}."INVOICE_PROCESSED_AT" ;;
   }
 
+  dimension: applicant_nationality {
+    type: string
+    sql: ${TABLE}."APPLICANT_NATIONALITY" ;;
+  }
+
+  dimension: applicant_residence_country {
+    type: string
+    sql: ${TABLE}."APPLICANT_RESIDENCE_COUNTRY" ;;
+  }
+
+  dimension: dependent_cost_currency {
+    type: string
+    sql: ${TABLE}."DEPENDENT_COST_CURRENCY" ;;
+  }
+
+  dimension: applicant_cost_currency {
+    type: string
+    sql: ${TABLE}."APPLICANT_COST_CURRENCY" ;;
+  }
+
+  dimension: estimated_weeks_to_completion {
+    type: string
+    sql: ${TABLE}."ESTIMATED_WEEKS_TO_COMPLETION" ;;
+  }
+
   dimension: quote_rejection_reason {
     type: string
     sql: ${TABLE}."QUOTE_REJECTION_REASON" ;;
@@ -116,20 +121,6 @@ view: deel_mobility_visa_quotes {
   dimension: quote_status {
     type: string
     sql: ${TABLE}."QUOTE_STATUS" ;;
-  }
-
-  dimension_group: updated {
-    type: time
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: ${TABLE}."UPDATED_AT" ;;
   }
 
   dimension: visa_type {
@@ -142,15 +133,26 @@ view: deel_mobility_visa_quotes {
     sql: ${TABLE}."VISA_TYPE_COUNTRY" ;;
   }
 
-  dimension: visa_type_id {
-    type: string
-    sql: ${TABLE}."VISA_TYPE_ID" ;;
+  dimension: applicant_cost_amount {
+    type: number
+    sql: ${TABLE}."APPLICANT_COST_AMOUNT" ;;
+  }
+
+  dimension: dependent_cost_amount {
+    type: number
+    sql: ${TABLE}."DEPENDENT_COST_AMOUNT" ;;
+  }
+
+  dimension: dependents_quantity {
+    type: number
+    sql: ${TABLE}."DEPENDENTS_QUANTITY" ;;
   }
 
   dimension: hours_to_accept {
     type: number
     sql: datediff(hour,${created_date}, ${acceptance_date}) ;;
     value_format: "0.##"
+    description: "Hours between quote created date and quote acceptance date"
   }
 
 ############### MEASURES ###############
@@ -165,6 +167,7 @@ view: deel_mobility_visa_quotes {
     sql: ${hours_to_accept}  ;;
     drill_fields: [quote_drill*]
     value_format: "0.##"
+    description: "Average hours between quote created date and quote acceptance date"
   }
 
  ############### SETS ###############

@@ -3,7 +3,7 @@
 {{ config(
     materialized = 'table',
     schema = 'contracts',
-    tags = ['hourly']
+    tags = ['daily']
 ) }}
 
 
@@ -35,7 +35,7 @@ eor_activation_deactivation as (
         case
             when eors.is_affiliate = false
                 and eors.is_deel = false
-                and bec.actual_start_date < coalesce(c.completion_date, c.completed_at)
+                and (bec.actual_start_date < coalesce(c.completion_date, c.completed_at) or coalesce(c.completion_date, c.completed_at) is null)
                 and c.client_signed_at is not null
                 and c.contractor_signed_at is not null
             then to_timestamp_ntz(bec.actual_start_date)
@@ -46,7 +46,7 @@ eor_activation_deactivation as (
         case
             when eors.is_affiliate = false
                 and eors.is_deel = false
-                and bec.actual_start_date < coalesce(c.completion_date, c.completed_at)
+                and (bec.actual_start_date < coalesce(c.completion_date, c.completed_at) or coalesce(c.completion_date, c.completed_at) is null)
                 and c.client_signed_at is not null
                 and c.contractor_signed_at is not null
                 and coalesce(c.completion_date, c.completed_at) <= current_timestamp()

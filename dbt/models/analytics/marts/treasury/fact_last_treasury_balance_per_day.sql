@@ -1,8 +1,8 @@
 {{ config(
-    materialized = "table",
+    materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = "treasury",
-    tags = ["postgres_rds_dimensions", "hourly", "transform"]
+    schema = 'treasury',
+    tags = ['postgres_rds_dimensions', 'hourly', 'transform']
 ) }}
 
 select
@@ -36,8 +36,8 @@ select
 
     -- Numerics
     balance,
-    balance_usd,
-    iff(balance_usd = 0, null, balance / balance_usd)::number(38,2) as fx_rate,
+    usd_balance,
+    iff(usd_balance = 0, null, balance / usd_balance)::number(38,2) as fx_rate,
 
     -- Booleans
 
