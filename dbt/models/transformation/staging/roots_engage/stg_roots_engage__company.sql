@@ -13,7 +13,7 @@ with final as (
         -- IDs
         uuid as company_id,
         deel_organization_id,
-
+        slack_team_id,
 
         -- Strings
         name as company_name,
