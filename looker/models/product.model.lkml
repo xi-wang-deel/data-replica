@@ -41,6 +41,9 @@ explore: clients {
   label: "Product Clients"
 }
 
+explore: shield_msas {
+  from: shield_msas
+}
 
 explore: fact_external_api_logs {
   label: "API Usage"
