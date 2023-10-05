@@ -22,6 +22,7 @@ final as (
     select
         -- IDs
         s.id as change_log_id,
+        s.audit_id,
         s.legal_entity_id,
         s.pkey,
         s.employee_contract_oid,
@@ -30,14 +31,20 @@ final as (
         -- Strings
         s.legal_entity_name,
         s.country as employment_country_code,
+        s.old_value,
+        s.new_value,
+        s.status,
 
         -- Numerics
         -- Booleans
         s.is_checked_by_prm,
+        s.is_important,
 
         -- Dates
         -- Timestamps
         s.created_at,
+        s.audit_timestamp_clk as audit_clk_at,
+        s.updated_at,
         checked_changes.last_checked_at
 
         -- Semi-structured data
