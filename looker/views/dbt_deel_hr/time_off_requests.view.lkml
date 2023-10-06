@@ -190,8 +190,20 @@ view: time_off_requests {
     sql: ${TABLE}."PROFILE_TYPE" ;;
   }
 
+  dimension: days_to_approve_request {
+    type: duration_day
+    sql_start: ${created_date} ;;
+    sql_end: ${approved_at_date} ;;
+  }
+
+
   measure: count {
     type: count
     drill_fields: []
+  }
+
+  measure: average_days_to_approve_request {
+    type: average
+    sql: ${days_to_approve_request}  ;;
   }
 }
