@@ -204,6 +204,7 @@ view: time_off_requests {
 
   measure: average_days_to_approve_request {
     type: average
+    value_format: "0.00"
     sql: ${days_to_approve_request}  ;;
   }
 }
