@@ -490,6 +490,26 @@ The body of the Task, may include HTML
 Extracted title to the task's project
 {% enddocs %}
 
+{% docs stg_vitally_deel_tasks__is_task_completed %}
+Returns TRUE if there completed date is present for a task
+{% enddocs %}
+
+{% docs stg_vitally_deel_tasks__is_task_late %}
+Returns TRUE when a vitally task is completed after its due date, OR if it is incomplete and past its due date
+{% enddocs %}
+
+{% docs stg_vitally_deel_tasks__is_task_overdue %}
+Returns TRUE if due date is prior to current date and task is not completed.
+{% enddocs %}
+
+{% docs stg_vitally_deel_tasks__is_task_missing_due_date %}
+Returns TRUE if a vitally task is missing a due date
+{% enddocs %}
+
+{% docs stg_vitally_deel_tasks__is_task_open %}
+Returns TRUE if due date is in the future and a task is incomplete
+{% enddocs %}
+
 {% docs stg_vitally_deel_tasks__due_date %}
 The date-time of when the object is due
 {% enddocs %}

@@ -27,7 +27,12 @@ with final as (
         -- Numerics
 
         -- Booleans
-        dayofweek(current_date) not in (0,7) as is_current_date_weekday,
+        dayofweek(current_date()) not in (0,7) as is_current_date_weekday,
+        completed_at is not null as is_task_completed,
+        (is_task_completed = false and due_date < current_date()) or (due_date < completed_at::date and is_task_completed = true) as is_task_late,
+        due_date < current_date() and is_task_completed = false as is_task_overdue,
+        due_date is null as is_task_missing_due_date,
+        (is_task_completed = false or completed_at::date is null) and (is_task_overdue = false) as is_task_open,
 
         -- Dates
         due_date as task_due_date,

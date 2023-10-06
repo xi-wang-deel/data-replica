@@ -693,6 +693,26 @@ models:
         description: |
           {{ doc("stg_vitally_deel_tasks__project_name") }}
 
+      - name: is_task_completed
+        description: |
+          {{ doc("stg_vitally_deel_tasks__is_task_completed") }}
+
+      - name: is_task_late
+        description: |
+          {{ doc("stg_vitally_deel_tasks__is_task_late") }}
+
+      - name: is_task_overdue
+        description: |
+          {{ doc("stg_vitally_deel_tasks__is_task_overdue") }}
+
+      - name: is_task_missing_due_date
+        description: |
+          {{ doc("stg_vitally_deel_tasks__is_task_missing_due_date") }}
+
+      - name: is_task_open
+        description: |
+          {{ doc("stg_vitally_deel_tasks__is_task_open") }}           
+
       - name: task_due_date
         description: |
           {{ doc("stg_vitally_deel_tasks__due_date") }}

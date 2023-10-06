@@ -96,6 +96,9 @@ models:
       - name: was_task_open
         description: 'This field is for Vitally activity. We check if, on a given date, an incomplete task was NOT overdue, meaning the due date was the given date or in the future.'
 
+      - name: was_task_missing_due_date
+        description: 'This field will update based on whether a task currently has a due date value missing. This is intended for tracking purposes of the backlog.'
+
       - name: task_created_date
         description: 'Date that the task was created in Vitally.'
 

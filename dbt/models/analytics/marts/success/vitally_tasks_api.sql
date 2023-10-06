@@ -6,7 +6,8 @@
     schema = 'success',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     unique_key = 'task_id',
-    tags = ['hourly']
+    tags = ['hourly'],
+    persist_docs = {'relation': true, 'columns': true}
   )
 }}
 
@@ -54,6 +55,13 @@ final as (
         vt.task_description,
         vcat.name as task_category_name,
         vt.project_name,
+
+        -- Booleans
+        vt.is_task_completed,
+        vt.is_task_late,
+        vt.is_task_overdue,
+        vt.is_task_missing_due_date,
+        vt.is_task_open,
 
         -- Dates
         vt.task_due_date,

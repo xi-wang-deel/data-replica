@@ -44,13 +44,15 @@ final as (
         t.task_assignee_email,
         t.task_completed_date = d.date as was_task_complete,
         (t.task_completed_date > t.task_due_date or t.task_completed_date is null) and t.task_due_date < d.date as was_task_overdue,
-        (was_task_complete = false or t.task_completed_date is null) and (was_task_overdue = false or t.task_due_date is null) as was_task_open,
+        (was_task_complete = false or t.task_completed_date is null) and (was_task_overdue = false) as was_task_open,
+        t.task_due_date is null as was_task_missing_due_date,
 
         -- ignore column order as status field dependent on booleans
         case
             when was_task_complete = true then 'complete'
             when was_task_overdue = true then 'overdue'
             when was_task_open = true then 'open'
+            when was_task_missing_due_date = true then 'no due date set'
             else 'N/A'
         end as backlog_status,
 
