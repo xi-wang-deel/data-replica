@@ -1,7 +1,7 @@
 -- fact_invoices.sql
 
 {{ config(
-    materialized = 'table',
+    materialized = 'view',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'postgres_rds',
     tags = ['hourly', 'invoices']
@@ -28,7 +28,6 @@ with final as (
         i.autopay_rule_id,
         i.invoice_oid,
         i.shield_msa_invoice_id,
-
         i.type,
         i.status,
         i.shield_shielded_status,
@@ -56,7 +55,6 @@ with final as (
         i.beneficiary_details,
         i.money_received_at,
         i.payment_processed_at,
-
         i.period_end,
         i.period_start,
         i.is_early_paid,
@@ -79,11 +77,9 @@ with final as (
         i.is_full_refund,
         i.pro_rata,
         i.pro_rata_percentage,
-
         i.due_date,
         i.first_due_date,
         i.last_due_date,
-
         i.first_processing_at_status,
         i.netx_description,
         i.netx_type,

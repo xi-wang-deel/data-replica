@@ -2,7 +2,7 @@
     materialized = "table",
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = "payments",
-    tags = ["payments", "hourly", "transform"]
+    tags = ["payments", "daily", "transform"]
 ) }}
 
 with base as (
@@ -45,7 +45,7 @@ teams as (
     org.billing_country_code,
     org.first_payment_date,
     case when fc.contract_type = 'eor' then 'EOR' else 'SaaS' end as revenue_type,
--- PAYMENTS
+    -- PAYMENTS
     round(sum(case when inv.type = 'PAYMENT' and inv.paid_at::date <= date_trunc(month, current_date() - interval '1 month') - interval '1 day' and inv.status in ('paid', 'processing') then inv.amount_usd else 0 end)) as paid_gmv_usd_month_historically,
     round(sum(case when inv.type = 'PAYMENT' and inv.paid_at::date between date_trunc(month, current_date() - interval '1 month') and date_trunc(month, current_date()) - interval '1 day' and inv.status in ('paid', 'processing') then inv.amount_usd else 0 end)) as paid_gmv_usd_month_1,
     round(sum(case when inv.type = 'PAYMENT' and inv.paid_at::date between date_trunc(month, current_date()) and date_trunc(month, current_date() + interval '1 month') - interval '1 day' and inv.status in ('paid', 'processing') then inv.amount_usd else 0 end)) as paid_gmv_usd_month_0,
@@ -53,8 +53,8 @@ teams as (
     round(sum(case when inv.type = 'PAYMENT' and inv.first_due_date::date between date_trunc(month, current_date() - interval '1 month') and date_trunc(month, current_date()) - interval '1 day' and inv.status in ('pending', 'open') then inv.amount_usd else 0 end)) as to_pay_gmv_month_1,
     round(sum(case when inv.type = 'PAYMENT' and inv.first_due_date::date between date_trunc(month, current_date()) and date_trunc(month, current_date() + interval '1 month') - interval '1 day' and inv.status in ('pending', 'open') then inv.amount_usd else 0 end)) as to_pay_gmv_month_0,
     round(sum(case when inv.type = 'PAYMENT' and inv.first_due_date::date between date_trunc(month, current_date()) and current_date() - interval '1 day' and inv.status in ('pending', 'open') then inv.amount_usd else 0 end)) as to_pay_late_gmv_month_0,
-    to_char(max(case when inv.type = 'PAYMENT' then inv.first_due_date::date end),'YYYY-MM-DD') as last_due_date,
--- EOR DEPOSITS
+    to_char(max(case when inv.type = 'PAYMENT' then inv.first_due_date::date end), 'YYYY-MM-DD') as last_due_date,
+    -- EOR DEPOSITS
     round(sum(case when inv.type = 'EOR_DEPOSIT' and fc.contract_type = 'eor' and inv.paid_at::date <= date_trunc(month, current_date() - interval '1 month') - interval '1 day' and inv.status in ('paid', 'processing') then inv.amount_usd else 0 end)) as paid_eor_deposit_historically,
     round(sum(case when inv.type = 'EOR_DEPOSIT' and fc.contract_type = 'eor' and inv.paid_at::date between date_trunc(month, current_date() - interval '1 month') and date_trunc(month, current_date()) - interval '1 day' and inv.status in ('paid', 'processing') then inv.amount_usd else 0 end)) as paid_eor_deposit_1,
     round(sum(case when inv.type = 'EOR_DEPOSIT' and fc.contract_type = 'eor' and inv.paid_at::date between date_trunc(month, current_date()) and date_trunc(month, current_date() + interval '1 month') - interval '1 day' and inv.status in ('paid', 'processing') then inv.amount_usd else 0 end)) as paid_eor_deposit_0
