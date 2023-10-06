@@ -16,6 +16,14 @@ include: "../views/dbt_product/global_payroll/base/*.view.lkml"
 ################
 
 explore: data_changes_management_logs {
+  label: "Employee Data Changes"
+
+  join: fact_contracts {
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${data_changes_management_logs.employee_contract_oid} = ${fact_contracts.contract_oid} ;;
+    fields: [fact_contracts.contract_type, fact_contracts.contract_type_group, fact_contracts.is_active_now]
+  }
 }
 
 

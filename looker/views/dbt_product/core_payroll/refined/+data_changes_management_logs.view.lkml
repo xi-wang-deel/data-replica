@@ -5,7 +5,7 @@ view: +data_changes_management_logs {
     type: duration
     sql_start: ${created_raw} ;;
     sql_end: ${last_checked_raw} ;;
-    description: "duration between the change log was created and was lastly marked as checked"
+    description: "Duration between the change log was created and was lastly marked as checked"
   }
 
   measure: average_days_to_last_checked {
@@ -14,4 +14,24 @@ view: +data_changes_management_logs {
     value_format: "0.00"
     description: "average days between the change log was created and was lastly marked as checked"
   }
+
+  measure: count_employees {
+    type: count_distinct
+    description: "Count of employees with data changes"
+    sql: ${employee_contract_oid} ;;
+  }
+
+  measure: count_data_changes_api {
+    type: count
+    description: "The total of data changes using API"
+    filters: [is_integrated_api: "yes"]
+  }
+
+  measure: count_employee_data_changes_api {
+    type: count_distinct
+    description: "The total of employees with data changed using API"
+    sql: ${employee_contract_oid} ;;
+    filters: [is_integrated_api: "yes"]
+  }
+
 }
