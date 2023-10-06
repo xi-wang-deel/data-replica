@@ -14,46 +14,70 @@ models:
     columns:
       - name: change_log_id
         description: |
-          {{ doc("deel_payroll_change_logs_change_log__id") }}
+          {{ doc("stg_deel_payroll_change_logs_change_log__change_log_id") }}
         tests:
           - unique
           - not_null
 
-      - name: pkey
-        description: |
-          {{ doc("deel_payroll_change_logs_change_log__pkey") }}
-
       - name: employment_country_code
         description: |
-          {{ doc("deel_payroll_change_logs_change_log__country") }}
+          {{ doc("stg_deel_payroll_change_logs_change_log__employment_country_code") }}
 
       - name: legal_entity_id
         description: |
-          {{ doc("deel_payroll_change_logs_change_log__legal_entity_id") }}
+          {{ doc("stg_deel_payroll_change_logs_change_log__legal_entity_id") }}
 
       - name: legal_entity_name
         description: |
-          {{ doc("deel_payroll_change_logs_change_log__legal_entity_name") }}
+          {{ doc("stg_deel_payroll_change_logs_change_log__legal_entity_name") }}
 
       - name: employee_contract_oid
         description: |
-          {{ doc("deel_payroll_change_logs_change_log__employee_contract_oid") }}
+          {{ doc("stg_deel_payroll_change_logs_change_log__employee_contract_oid") }}
 
       - name: data_point_id
         description: |
-          {{ doc("deel_payroll_change_logs_change_log__data_point_id") }}
+          {{ doc("stg_deel_payroll_change_logs_change_log__data_point_id") }}
+
+      - name: sync_user_id
+        description: |
+          {{ doc("stg_deel_payroll_change_logs_change_log__sync_user_id") }}
 
       - name: is_checked_by_prm
         description: |
-          {{ doc("deel_payroll_change_logs_change_log__is_checked_by_prm") }}
+          {{ doc("stg_deel_payroll_change_logs_change_log__is_checked_by_prm") }}
+
+      - name: is_important
+        description: |
+          {{ doc("stg_deel_payroll_change_logs_change_log__is_important") }}
+
+      - name: is_integrated_api
+        description: |
+          {{ doc("stg_deel_payroll_change_logs_change_log__is_integrated_api") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_payroll_change_logs_change_log__status") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_payroll_change_logs_change_log__created_at") }}
+
+      - name: audit_clk_at
+        description: |
+          {{ doc("stg_deel_payroll_change_logs_change_log__audit_clk_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_payroll_change_logs_change_log__updated_at") }}
 
       - name: last_checked_at
         description: |
-          last time the data change was checked by a PRM
+          {{ doc("stg_deel_payroll_change_logs_change_log__last_checked_at") }}
 
-      - name: data_point_name
+      - name: data_changed_in_table
         description: |
-          {{ doc("stg_deel_payroll_change_logs_data_points__data_point_name") }}
+          {{ doc("data_changes_management_logs__data_changed_in_table") }}
 
   - name: employee_tax_documents
     description: |

@@ -23,21 +23,26 @@ final as (
         -- IDs
         s.id as change_log_id,
         s.legal_entity_id,
-        s.pkey,
         s.employee_contract_oid,
         s.data_point_id,
+        s.sync_user_id,
 
         -- Strings
         s.legal_entity_name,
         s.country as employment_country_code,
+        s.status,
 
         -- Numerics
         -- Booleans
         s.is_checked_by_prm,
+        s.is_important,
+        iff(s.sync_user_id = '-54322', true, false) as is_integrated_api,
 
         -- Dates
         -- Timestamps
         s.created_at,
+        s.audit_timestamp_clk as audit_clk_at,
+        s.updated_at,
         checked_changes.last_checked_at
 
         -- Semi-structured data
