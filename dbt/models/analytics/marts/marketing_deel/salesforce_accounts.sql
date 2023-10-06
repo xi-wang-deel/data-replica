@@ -48,6 +48,7 @@ final as (
         a.account_company_size,
         a.account_company_size_segment,
         a.account_industry,
+        a.owned_entities,
 
         -- Numerics
         a.account_initial_mrr,

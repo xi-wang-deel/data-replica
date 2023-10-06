@@ -37,18 +37,21 @@ select
     opportunities.opportunity_owner_id,
     opportunities.opportunity_sdr_owner_id,
     opportunities.opportunity_main_contact_id,
+    opportunities.main_poc_contact_id,
     opportunities.account_id,
 
     -- Strings
     opportunities.opportunity_name,
     opportunities.opportunity_type,
     opportunities.stage_name,
+    opportunities.stage_name_ordered,
     opportunities.lost_reason,
     opportunities.lost_sub_reason,
     opportunities.loss_detail,
     opportunities.opportunity_lead_source,
     opportunities.forecasting_category,
     opportunity_line_items.product_code_list,
+    opportunities.onboarding_journey_types,
 
     -- Booleans
     opportunities.is_won,

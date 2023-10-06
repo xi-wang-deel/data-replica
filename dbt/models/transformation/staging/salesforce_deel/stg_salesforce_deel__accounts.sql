@@ -11,7 +11,7 @@ with final as (
     select
         -- IDs
         id as account_id,
-        deel_company_id_c as organization_id,
+        try_to_numeric(deel_company_id_c) as organization_id,
         owner_id as account_owner_id,
         onboarding_manager_account_owner_c as account_onboarding_manager_id,
         alliance_manager_c as account_alliance_manager_id,
@@ -34,6 +34,7 @@ with final as (
             when team_size_segment_c = '2000+' then 'ENT'
         end as account_company_size_segment,
         industry as account_industry,
+        owned_entities_c as owned_entities,
 
         -- Numerics
         initial_mrr_c as account_initial_mrr,

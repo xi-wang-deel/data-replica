@@ -15,17 +15,30 @@ with final as (
         account_id,
         contact_id as opportunity_main_contact_id,
         sdr_owner_user_c as opportunity_sdr_owner_id,
+        main_poc_c as main_poc_contact_id,
 
         -- Strings
         name as opportunity_name,
         sdr_owner_c as sdr_owner_email,
         type as opportunity_type,
         stage_name,
+        case
+            when stage_name = 'Interest' then '0 - Interest'
+            when stage_name = 'Pre-Qualification' then '1 - Pre-Qualification'
+            when stage_name = 'Sales Qualified' then '2 - Sales Qualified'
+            when stage_name = 'Evaluation' then '3 - Evaluation'
+            when stage_name in ('Proposal\Negotiation', 'Proposal \ Negotiation') then '4 - Proposal \ Negotiation'
+            when stage_name = 'Mutual Agreement' then '5 - Mutual Agreement'
+            when stage_name = 'Onboarding' then '6 - Onboarding'
+            when stage_name = 'Closed Won' then '7 - Closed Won'
+            when stage_name = 'Closed Lost' then '8- Closed Lost'
+        end as stage_name_ordered,
         loss_reason_c as lost_reason,
         sub_loss_reason_c as lost_sub_reason,
         loss_detail_c as loss_detail,
         lead_source as opportunity_lead_source,
         potential_to_close_c as forecasting_category,
+        onboarding_journey_types_c as onboarding_journey_types,
 
         -- Booleans
         is_won,
