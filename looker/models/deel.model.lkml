@@ -900,8 +900,6 @@ explore: profiles {
   }
 }
 
-explore: fact_late_payments_last_3_months {}
-
 explore: fact_pro_rata_payments {}
 
 explore: fact_hofy_equipments {
