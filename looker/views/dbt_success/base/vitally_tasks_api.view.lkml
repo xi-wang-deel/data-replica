@@ -98,24 +98,36 @@ view: vitally_tasks_api {
     group_label: "Task Dimensions"
     description: "Returns TRUE if there completed date is present for a task"
     type: yesno
-    sql: ${task_completed_date} is not null ;;
+    sql:  ${TABLE}.is_task_completed;;
   }
 
   dimension: is_task_late {
     group_label: "Task Dimensions"
     description: "Returns TRUE when a vitally task is completed after its due date, OR if it is incomplete and past its due date"
     type: yesno
-    sql: (${is_task_completed} = 'No'and ${task_due_date} < current_date())
-      or (${task_due_date} < ${task_completed_date} and ${is_task_completed} = 'Yes') ;;
+    sql:  ${TABLE}.is_task_late;;
   }
 
   dimension: is_task_overdue {
     group_label: "Task Dimensions"
     description: "Returns TRUE if due date is prior to current date and task is not completed."
     type: yesno
-    sql:  ${task_due_date} < current_date() and ${is_task_completed} = 'No';;
+    sql:  ${TABLE}.is_task_overdue;;
   }
 
+  dimension: is_task_open {
+    group_label: "Task Dimensions"
+    description: "Returns TRUE if due date is in the future and a task is incomplete"
+    type: yesno
+    sql:  ${TABLE}.is_task_open;;
+  }
+
+  dimension: is_task_missing_due_date {
+    group_label: "Task Dimensions"
+    description: "Returns TRUE if a vitally task is missing a due date"
+    type: yesno
+    sql:  ${TABLE}.is_task_missing_due_date;;
+  }
 
   measure: count_tasks {
     description: "Count of tasks in the dataset"
@@ -134,6 +146,20 @@ view: vitally_tasks_api {
     description: "Count of tasks that are incomplete and past their due date"
     type: count
     filters: [is_task_overdue: "Yes"]
+    drill_fields: [object_details*]
+  }
+
+  measure: count_tasks_open {
+    description: "Count of tasks that are incomplete and their due date in in the future"
+    type: count
+    filters: [is_task_open: "Yes"]
+    drill_fields: [object_details*]
+  }
+
+  measure: count_tasks_no_due_date_set {
+    description: "Count of tasks that have no due date set"
+    type: count
+    filters: [is_task_missing_due_date: "Yes"]
     drill_fields: [object_details*]
   }
 

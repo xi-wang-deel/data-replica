@@ -129,6 +129,13 @@ view: rpt_vitally_task_activity_rolling_30days {
     description: "This field is for Vitally activity. We check if, on a given date, an incomplete task was NOT overdue, meaning the due date was the given date or in the future."
   }
 
+  dimension: was_task_missing_due_date {
+    type: yesno
+    hidden: yes
+    sql: ${TABLE}.was_task_missing_due_date ;;
+    description: "This field will update based on whether a task currently has a due date value missing. This is intended for tracking purposes of the backlog."
+  }
+
   dimension: task_created_date {
     type: date
     hidden: yes
@@ -186,6 +193,14 @@ view: rpt_vitally_task_activity_rolling_30days {
     description: "Count of Vitally tasks that are incomplete and the due date is on the given date or in the futrue, per day"
     type: count
     filters: [was_task_open: "yes"]
+    drill_fields: [detail*]
+  }
+
+  measure: count_tasks_no_due_date_set {
+    hidden: no
+    description: "Count of Vitally tasks that currently have no due date value. This field is from the rolling 30 day perspective."
+    type: count
+    filters: [was_task_missing_due_date: "yes"]
     drill_fields: [detail*]
   }
 
