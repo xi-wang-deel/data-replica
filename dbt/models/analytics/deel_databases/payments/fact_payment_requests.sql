@@ -106,6 +106,7 @@ select
     pp.is_ocp,
     (prr.payment_request_id is not null) as is_payment_retried,
     (coalesce(prs.external_id, prp.external_id) is not null) as is_paid_via_api,
+    (coalesce(prs.external_id, prp.external_id) is not null) as payment_is_executed_via_api,
 
     -- Dates
     prs.payroll_cycle_start,
