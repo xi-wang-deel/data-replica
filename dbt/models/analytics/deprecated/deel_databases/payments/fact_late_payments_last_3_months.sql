@@ -2,7 +2,8 @@
     materialized = "table",
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = "payments",
-    tags = ["payments", "daily", "transform"]
+    tags = ["payments", "daily", "transform"],
+    enabled = false
 ) }}
 
 with base as (
