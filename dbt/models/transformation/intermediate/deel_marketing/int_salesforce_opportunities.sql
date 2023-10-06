@@ -61,7 +61,8 @@ select
     opportunity_line_items.shd_quantity,
     opportunity_line_items.dhr_quantity,
     opportunities.expected_mrr,
-    opportunity_revenue.opportunity_revenue_usd,
+    opportunity_revenue.opportunity_arr_forecast,
+    opportunity_revenue.opportunity_realized_revenue,
 
     -- Dates
     opportunities.first_demo_date,
