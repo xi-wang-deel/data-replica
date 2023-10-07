@@ -41,8 +41,6 @@ explore: clients {
   label: "Product Clients"
 }
 
-explore: heap_events_monitor_test {}
-
 explore: shield_msas {
   from: shield_msas
 }
