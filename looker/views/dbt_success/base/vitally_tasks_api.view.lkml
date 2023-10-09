@@ -129,6 +129,34 @@ view: vitally_tasks_api {
     sql:  ${TABLE}.is_task_missing_due_date;;
   }
 
+  dimension_group: resolution_time {
+    group_label: "Speed / Task Mgmt Dimensions"
+    description: "The time it takes for a task to be solved. Hours/days between completed_at and created_at."
+    type: duration
+    intervals: [hour,day]
+    sql_start: ${TABLE}."TASK_CREATED_AT" ;;
+    sql_end: ${TABLE}."TASK_COMPLETED_AT";;
+  }
+
+  dimension_group: task_overdue_time {
+    group_label: "Speed / Task Mgmt Dimensions"
+    description: "The Hours/days between current time and due date when a task is overdue."
+    type: duration
+    intervals: [hour,day]
+    sql_start: CASE WHEN ${is_task_overdue} = TRUE THEN ${task_due_date} ELSE NULL END;;
+    sql_end: CURRENT_TIMESTAMP;;
+  }
+
+  dimension_group: task_overdue_completed_time {
+    hidden: yes
+    group_label: "Speed / Task Mgmt Dimensions"
+    description: "The Hours/days between due date and completed time when a task has completed after it was overdue ."
+    type: duration
+    intervals: [hour,day]
+    sql_start: CASE WHEN ${is_task_overdue} = TRUE AND ${is_task_completed} = TRUE THEN ${task_due_date} ELSE NULL END;;
+    sql_end: ${TABLE}."TASK_COMPLETED_AT";;
+  }
+
   measure: count_tasks {
     description: "Count of tasks in the dataset"
     type: count
@@ -190,6 +218,67 @@ view: vitally_tasks_api {
     value_format_name: percent_0
     sql: (${count_tasks_late}) / nullif(${count_tasks}, 0) ;;
   }
+
+  measure: average_resolution_time_days {
+    group_label: "Speed / Task Mgmt Measures"
+    description: "The average time it takes for a task to be solved in days."
+    type: average
+    sql: ${days_resolution_time} ;;
+  }
+
+  measure: average_resolution_time_hours {
+    group_label: "Speed / Task Mgmt Measures"
+    description: "The average time it takes for a task to be solved in hours."
+    type: average
+    sql: ${hours_resolution_time} ;;
+  }
+
+  measure: median_resolution_time_days {
+    group_label: "Speed / Task Mgmt Measures"
+    description: "The median of the time it takes for a task to be solved in days."
+    type: median
+    sql: ${days_resolution_time} ;;
+  }
+
+  measure: median_resolution_time_hours {
+    group_label: "Speed / Task Mgmt Measures"
+    description: "The median of the time it takes for a task to be solved in hours."
+    type: median
+    sql: ${hours_resolution_time} ;;
+  }
+
+  measure: average_task_overdue_time_days {
+    group_label: "Speed / Task Mgmt Measures"
+    description: "The average days between due date and completed time when a task has completed after it was overdue ."
+    type: average
+    filters: [is_task_overdue: "Yes", is_task_completed: "Yes"]
+    sql: ${days_task_overdue_completed_time} ;;
+  }
+
+  measure: average_task_overdue_time_hours {
+    group_label: "Speed / Task Mgmt Measures"
+    description: "The average hours between due date and completed time when a task has completed after it was overdue ."
+    type: average
+    filters: [is_task_overdue: "Yes", is_task_completed: "Yes"]
+    sql: ${hours_task_overdue_completed_time} ;;
+  }
+
+  measure: median_task_overdue_time_days {
+    group_label: "Speed / Task Mgmt Measures"
+    description: "The median days between due date and completed time when a task has completed after it was overdue ."
+    type: median
+    filters: [is_task_overdue: "Yes", is_task_completed: "Yes"]
+    sql: ${days_task_overdue_completed_time} ;;
+  }
+
+  measure: median_task_overdue_time_hours {
+    group_label: "Speed / Task Mgmt Measures"
+    description: "The median hours between due date and completed time when a task has completed after it was overdue ."
+    type: median
+    filters: [is_task_overdue: "Yes", is_task_completed: "Yes"]
+    sql: ${hours_task_overdue_completed_time} ;;
+  }
+
 
   set: object_details {
     fields: [
