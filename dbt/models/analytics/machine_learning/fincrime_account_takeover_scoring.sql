@@ -1,0 +1,67 @@
+-- fincrime_account_takeover_scoring.sql
+
+{{ config(
+    materialized = 'table',
+    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
+    schema = 'machine_learning',
+    tags = ['daily']
+) }}
+
+-- Define the IC column names
+{%-
+    set ic_columns =
+    [
+        "score_changed_email",
+        "score_changed_password",
+        "score_risky_withdrawal_method_added",
+        "score_beneficiary_name"
+    ]
+-%}
+
+-- Define the Client column names
+-- TODO: Include SCORE_DUPLICATE_CLIENT,
+{%-
+    set client_columns =
+    [
+        "score_changed_email",
+        "score_changed_password",
+        "score_duplicate_ic",
+        "score_duplicate_eor"
+    ]
+-%}
+
+{% set scoring_columns = add_prefix_and_combine_string_lists(ic_columns, client_columns, 'ic.', 'c.') %}
+
+{% set combined_columns_string = add_prefix_and_combine_string_lists(ic_columns, client_columns, 'ic.', 'c.', '_ic', '_client') %}
+
+{% set columns_string = combined_columns_string | join(', ') %}
+
+with ic_client_mapping as (
+    select
+        icmp.profile_id as contractor_profile_id,
+        icmp.contract_id,
+        cmp.profile_id as client_profile_id
+    from
+        {{ ref('base_profile_organization_contract_mapping') }} icmp
+    left join
+        {{ ref('base_profile_organization_contract_mapping') }} cmp
+    on icmp.contract_id = cmp.contract_id
+    where
+        icmp.profile_type = 'contractor'
+            and cmp.profile_type = 'client'
+        and (icmp.profile_id is not null and cmp.profile_id is not null)
+)
+
+select
+    mp.contractor_profile_id,
+    mp.client_profile_id,
+    {{ columns_string }},
+    {{ normalized_sum_of_columns(scoring_columns, 'ic.is_blocked', 'normalized_account_takeover_score') }}
+from
+    {{ ref('fincrime_risk_scoring_contractor') }} ic
+    inner join
+        ic_client_mapping mp
+            on ic.profile_id = mp.contractor_profile_id
+    inner join
+        {{ ref('fincrime_risk_scoring_client') }} c
+            on c.profile_id = mp.client_profile_id
