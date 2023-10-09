@@ -30,6 +30,9 @@ Number of times a user has filled out a Deel-owned form on an external platform
 Number of video views on external platforms
 {% enddocs %}
 
+{% docs stg_paid_platforms__num_platform_video_views_75 %}
+Number of times at least 75% of a video was viewed, on external platforms
+{% enddocs %}
 
 {% docs stg_paid_platforms_google_geo_target__country_criterion_id %}
 Identifier for a country in Google's Ad sources

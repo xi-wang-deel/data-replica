@@ -25,7 +25,7 @@ aggregated as (
                 then lower(attribution.utm_content)
         end as utm_content,
         case
-            when attribution.utm_source in ('linkedin', 'quora', 'twitter', 'peoplemanagingpeople', 'bing', 'tiktok')
+            when attribution.utm_source in ('linkedin', 'quora', 'twitter', 'peoplemanagingpeople', 'tiktok')
                 then null
             else dim_country.alpha_2
         end as iso_country_code_2,

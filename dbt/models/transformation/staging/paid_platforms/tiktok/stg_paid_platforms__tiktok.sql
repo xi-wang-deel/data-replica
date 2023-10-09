@@ -18,7 +18,9 @@ with final as (
         impressions as num_impressions,
         stat_cost as cost,
         anchor_clicks + duet_clicks + likes + clicks_on_music_disc + paid_comments + paid_follows
-        + paid_shares + stitch_clicks as num_platform_engagements
+        + paid_shares + stitch_clicks as num_platform_engagements,
+        video_total_play as num_platform_video_views,
+        video_play_third_quartile as num_platform_video_views_75
     from
         {{ source('funnel__nig9bo63rtl_nmjzfyy', 'tiktok') }}
 )

@@ -32,6 +32,9 @@ models:
         - name: num_impressions
           description: |
             {{ doc("stg_paid_platforms__num_impressions") }}
-        - name: cost
+        - name: num_platform_video_views
           description: |
-            {{ doc("stg_paid_platforms__cost") }}
+            {{ doc("stg_paid_platforms__num_platform_video_views") }}
+        - name: num_platform_video_views_75
+          description: |
+            {{ doc("stg_paid_platforms__num_platform_video_views_75") }}

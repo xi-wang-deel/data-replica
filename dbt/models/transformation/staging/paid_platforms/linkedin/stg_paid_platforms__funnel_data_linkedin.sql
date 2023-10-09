@@ -19,7 +19,8 @@ with final as (
         cost,
         total_engagements__linkedin as num_platform_engagements,
         one_click_leads__linkedin as num_platform_form_submissions,
-        video_views__linkedin as num_platform_video_views
+        video_views__linkedin as num_platform_video_views,
+        video__75__linkedin as num_platform_video_views_75
     from {{ source('funnel__nig9bo63rtl_nmjzfyy', 'funnel_data_linkedin') }}
     where data_source_id = '8f820d1d-2592-4dbe-aa19-720d752514b9'
 )

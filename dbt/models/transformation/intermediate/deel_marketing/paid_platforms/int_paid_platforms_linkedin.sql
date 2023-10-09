@@ -26,7 +26,8 @@ final as (
         cost,
         num_platform_engagements,
         num_platform_form_submissions,
-        num_platform_video_views
+        num_platform_video_views,
+        num_platform_video_views_75
     from campaign_stats
     where traffic_date is not null
 )

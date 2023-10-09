@@ -8,7 +8,7 @@
 
 
 with campaign_stats as (
-    select * from {{ ref('stg_paid_platforms__bing_campaign_performance_daily_report') }}
+    select * from {{ ref('base_paid_platforms__bing') }}
 ),
 
 campaign_names as (
@@ -26,7 +26,7 @@ current_names as (
 final as (
     select
         campaign_stats.traffic_date,
-        null as iso_country_code_2,
+        campaign_stats.iso_country_code_2,
         null as ad_id,
         null as ad_name,
         campaign_stats.campaign_id,
@@ -39,7 +39,8 @@ final as (
         campaign_stats.cost,
         null as num_platform_engagements,
         null as num_platform_form_submissions,
-        null as num_platform_video_views
+        null as num_platform_video_views,
+        null as num_platform_video_views_75
     from campaign_stats
         left join current_names
             on campaign_stats.campaign_id = current_names.campaign_id

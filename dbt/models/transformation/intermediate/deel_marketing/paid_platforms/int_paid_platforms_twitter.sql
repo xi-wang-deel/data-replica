@@ -36,7 +36,8 @@ final as (
         campaign_stats.cost,
         null as num_platform_engagements,
         null as num_platform_form_submissions,
-        null as num_platform_video_views
+        null as num_platform_video_views,
+        null as num_platform_video_views_75
     from campaign_stats
     left join current_names
         on campaign_stats.campaign_id = current_names.campaign_id

@@ -60,6 +60,7 @@ sources:
       - name: ad_stats
       - name: campaign_history
       - name: campaign_stats
+      - name: video_views
 
     freshness:
       warn_after: {count: 24, period: hour}
@@ -76,6 +77,8 @@ sources:
       - name: ad_country_insights
       - name: all_levels_insights
       - name: all_levels_insights_actions
+      - name: video_views_video_p_75_watched_actions
+      - name: video_views_video_play_actions
 
     freshness:
       warn_after: {count: 24, period: hour}
