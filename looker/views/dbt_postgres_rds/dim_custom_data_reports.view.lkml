@@ -41,6 +41,12 @@ view: dim_custom_data_reports {
     sql: ${TABLE}."COLUMN_TYPE" ;;
   }
 
+  dimension: is_favorite {
+    type: yesno
+    description: "Boolean to identify reports marked as favorite"
+    sql: ${TABLE}."IS_FAVORITE" ;;
+  }
+
   dimension_group: updated {
     type: time
     timeframes: [
