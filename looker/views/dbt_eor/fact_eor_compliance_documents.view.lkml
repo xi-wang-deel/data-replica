@@ -121,9 +121,9 @@ view: fact_eor_compliance_documents {
     sql: ${TABLE}."FILE_REJECTION_REASON" ;;
   }
 
-  dimension: first_file_rejection_reason {
+  dimension: first_rejection_reason {
     type: string
-    sql: ${TABLE}."FIRST_FILE_REJECTION_REASON" ;;
+    sql: ${TABLE}."FIRST_REJECTION_REASON" ;;
   }
 
   dimension: file_status {
