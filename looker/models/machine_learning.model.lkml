@@ -25,3 +25,4 @@ explore: fincrime_risk_scoring_contractor {}
 explore: fincrime_risk_scoring_eor {}
 explore: fincrime_risk_scoring_client {}
 explore: fincrime_risk_scoring_organization {}
+explore: client_scoring {}
