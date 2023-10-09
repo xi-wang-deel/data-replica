@@ -725,6 +725,10 @@ models:
         description: |
           {{ doc("stg_vitally_deel_tasks__created_at") }}
 
+      - name: task_completed_at
+        description: |
+          {{ doc("stg_vitally_deel_tasks__completed_at") }}
+
       - name: task_tags
         description: |
           {{ doc("stg_vitally_deel_tasks__tags") }}

@@ -69,6 +69,7 @@ final as (
 
         -- Timestamps
         vt.task_created_at,
+        vt.task_completed_at,
         vt.task_tags
     from vitally_tasks as vt
         left join vitally_admins as vad
