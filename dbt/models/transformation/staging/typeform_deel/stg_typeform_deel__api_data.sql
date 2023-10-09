@@ -3,7 +3,8 @@
 {{ config(
     materialized = 'view',
     schema = 'typeform_deel',
-    tags = 'hourly',
+    tags = ['daily'],
+    persist_docs = {'relation': true, 'columns': true}
 ) }}
 
 with final as (

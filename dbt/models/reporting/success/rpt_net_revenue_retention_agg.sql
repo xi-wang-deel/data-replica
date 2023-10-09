@@ -4,7 +4,8 @@
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'success',
-    tags = ['daily']
+    tags = ['daily'],
+    persist_docs = {'relation': true, 'columns': true}
 ) }}
 
 with org_revenue_by_month as ( -- gather MRR revenue per org by month -- label non attributed revenue as non_attributed_revenue

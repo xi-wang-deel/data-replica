@@ -6,7 +6,8 @@
     unique_key = 'unique_record_id',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'success',
-    tags = ['hourly']
+    tags = ['daily'],
+    persist_docs = {'relation': true, 'columns': true}
   )
 }}
 

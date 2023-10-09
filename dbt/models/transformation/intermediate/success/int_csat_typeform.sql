@@ -4,7 +4,8 @@
     materialized = 'table',
     schema = 'success',
     unique_key = 'unique_record_id',
-    tags = ['hourly', 'success']
+    tags = ['daily'],
+    persist_docs = {'relation': true, 'columns': true}
 ) }}
 
 with typeform_api_data as (

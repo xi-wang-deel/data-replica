@@ -4,7 +4,8 @@
     materialized = 'table',
     schema = 'success',
     unique_key = 'vitally_churn_reasons_id',
-    tags = ['hourly']
+    tags = ['daily'],
+    persist_docs = {'relation': true, 'columns': true}
 ) }}
 
 with vitally_accounts_history_with_churn_reason as (
