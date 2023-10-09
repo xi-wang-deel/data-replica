@@ -2,13 +2,18 @@
 
 {{
   config(
-    materialized = 'view',
+    materialized = 'table',
     schema = 'deel_payments',
     tags = ['hourly']
   )
 }}
+with temp_removal as (
+    select *
+    from {{ source('deel_payments', 'payment') }}
+    where id != 3713733 -- causing an issue on 10/9 after column converted to varchar -- todo: revisit why change occurred and alter downstream models
+),
 
-with final as (
+final as (
     select
         -- IDs
         id as payment_id,
@@ -74,7 +79,7 @@ with final as (
         fees,
         data,
         exceeded_limits
-    from {{ source('deel_payments', 'payment') }}
+    from temp_removal
     where
         _fivetran_deleted = false
         and deleted_at is null

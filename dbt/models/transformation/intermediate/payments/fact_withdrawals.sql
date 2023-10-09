@@ -31,6 +31,7 @@ transactions as (
 payments as (
     select *
     from {{ ref('stg_deel_payments__payment') }}
+    where payment_id != 3713733 -- temp solution for a data type change for the transaction column -- todo: remove this filter
 ),
 
 first_cancelled_or_failed_updated_at as (
