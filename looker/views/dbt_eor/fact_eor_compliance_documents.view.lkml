@@ -6,7 +6,7 @@ view: fact_eor_compliance_documents {
     primary_key: yes
     hidden: yes
     type: string
-    sql: CONCAT(${TABLE}."CONTRACT_REQUIREMENT_ID", ' ', ${TABLE}."EOR_CONTRACT_ID") ;;
+    sql: ${TABLE}."UNIQUE_KEY" ;;
   }
 
   dimension: contract_requirement_id {
@@ -82,9 +82,28 @@ view: fact_eor_compliance_documents {
     sql: CAST(${TABLE}."FILE_UPDATED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
+  dimension_group: file_first_rejected_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."FILE_FIRST_REJECTED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
   dimension: file_document_type {
     type: string
     sql: ${TABLE}."FILE_DOCUMENT_TYPE" ;;
+  }
+
+  dimension: count_file_rejections {
+    type: number
+    sql: ${TABLE}."COUNT_FILE_REJECTIONS" ;;
   }
 
   dimension: file_id {
@@ -100,6 +119,11 @@ view: fact_eor_compliance_documents {
   dimension: file_rejection_reason {
     type: string
     sql: ${TABLE}."FILE_REJECTION_REASON" ;;
+  }
+
+  dimension: first_file_rejection_reason {
+    type: string
+    sql: ${TABLE}."FIRST_FILE_REJECTION_REASON" ;;
   }
 
   dimension: file_status {
@@ -172,6 +196,16 @@ view: fact_eor_compliance_documents {
     sql: ${TABLE}."IS_SUBMITTED_ON_PLATFORM" ;;
   }
 
+  dimension: is_custom_fillable_document {
+    type: yesno
+    sql: ${TABLE}."IS_CUSTOM_FILLABLE_DOCUMENT" ;;
+  }
+
+  dimension: has_custom_fillable_template {
+    type: yesno
+    sql: ${TABLE}."HAS_CUSTOM_FILLABLE_TEMPLATE" ;;
+  }
+
 ############
 #---SETS---#
 ############
@@ -221,6 +255,24 @@ view: fact_eor_compliance_documents {
     drill_fields: [details*]
   }
 
+  measure: count_delivered_w_rejections {
+    type: count
+    filters: [is_delivered: "true", count_file_rejections: ">0"]
+    drill_fields: [details*]
+  }
+
+  measure: count_custom_fillable_documents {
+    type: count
+    filters: [is_custom_fillable_document: "true"]
+    drill_fields: [details*]
+  }
+
+  measure: count_using_custom_fillable_templates {
+    type: count
+    filters: [has_custom_fillable_template: "true"]
+    drill_fields: [details*]
+  }
+
   measure: count_delivered_on_platform {
     type: count
     filters: [is_delivered: "true", is_submitted_on_platform: "true"]
@@ -254,6 +306,12 @@ view: fact_eor_compliance_documents {
   measure: count_not_delivered_required_for_payroll {
     type: sum
     sql: case when ${is_delivered} = false and ${is_required_for_payroll} = true then 1 else 0 end ;;
+    drill_fields: [details*]
+  }
+
+  measure: avg_rejections_per_file {
+    type: average
+    sql: ${count_file_rejections} ;;
     drill_fields: [details*]
   }
 
