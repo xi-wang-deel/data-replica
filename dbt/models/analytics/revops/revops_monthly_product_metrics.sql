@@ -1,3 +1,4 @@
+--revops_monthly_product_metrics.sql
 {{ config(
     materialized = 'table',
     schema = 'revops',
@@ -72,34 +73,36 @@ deposits as (
     group by 1, 2
 ),
 
-fact_client_premium as (--on fact_org_activity, we don't have contract info for premium and new active contracts, so we are bringing from fact_client_act
+fact_client_premium as (
     select
-        date_trunc('month', fca.day)::date as analysed_month,
-        fca.organization_id,
-        sum(fca.count_active_premium_contracts) as active_premium_contracts,
-        sum(pp.payable_contracts) as payable_premium_contracts,
-        sum(d.total_eor_deposits) as total_eor_deposits,
-        sum(d.total_shield_deposits) as total_shield_deposits,
-        sum(fca.count_active_premium_contracts_new) as new_premium_contracts,
-        sum(fca.count_eor_contracts_active_new) as new_eor_contracts,
-        sum(fca.count_contractor_contracts_active_new) as new_ic_contracts,
-        sum(fca.count_active_shielded_contracts_new) as new_shield_contracts,
-        sum(fca.count_eor_contracts_active) as total_eor_contracts_active,
-        sum(fca.count_contractor_contracts_active) as contractor_contracts_active,
-        sum(fca.count_active_shielded_contracts) as shield_contracts_active
+        date_trunc('month', aca.date) as analysed_month,
+        aca.organization_id,
+        count(distinct case when fc.is_premium = true then aca.contract_oid end) as active_premium_contracts,
+        count(pp.payable_contracts) as payable_premium_contracts,
+        count(d.total_eor_deposits) as total_eor_deposits,
+        count(d.total_shield_deposits) as total_shield_deposits,
+        count(distinct case when fc.is_premium = true and date_trunc('month', aca.date) = date_trunc('month', aca.activated_at) then aca.contract_oid end) as new_premium_contracts,
+        count(distinct case when aca.contract_type_main = 'eor' and date_trunc('month', aca.date) = date_trunc('month', aca.activated_at) then aca.contract_oid end) as new_eor_contracts,
+        count(distinct case when aca.contract_type_main = 'ic' and date_trunc('month', aca.date) = date_trunc('month', aca.activated_at) then aca.contract_oid end) as new_ic_contracts,
+        count(distinct case when aca.is_shielded = true and date_trunc('month', aca.date) = date_trunc('month', aca.activated_at) then aca.contract_oid end) as new_shield_contracts,
+        count(distinct case when aca.contract_type_main = 'eor' then aca.contract_oid end) as total_eor_contracts_active,
+        count(distinct case when aca.contract_type_main = 'ic' then aca.contract_oid end) as contractor_contracts_active,
+        count(distinct case when aca.is_shielded = true then aca.contract_oid end) as shield_contracts_active
     from
-        {{ ref('fact_client_activity') }} as fca
+        {{ ref('all_contracts_activity') }} aca
+        inner join {{ ref('fact_contracts') }} fc
+            on aca.contract_oid = fc.contract_oid
         left join premium_payables as pp
-            on pp.issued_month = date_trunc('month', fca.day)
-            and pp.organization_id = fca.organization_id
+            on pp.issued_month = date_trunc('month', aca.date)
+            and pp.organization_id = aca.organization_id
         left join deposits as d
-            on d.paid_month = date_trunc('month', fca.day)
-            and d.organization_id = fca.organization_id
+            on d.paid_month = date_trunc('month', aca.date)
+            and d.organization_id = aca.organization_id
     where
-        (fca.is_month_last_day_or_now = 1
-            or fca.is_month_last_day_or_now = 0
-                and fca.day = current_date() - 1)
-        and fca.day < current_date()
+        (aca.is_month_last_day_or_now = 1
+            or aca.is_month_last_day_or_now = 0
+                and aca.date = current_date() - 1)
+        and aca.date < current_date()
     group by 1, 2
 ),
 
