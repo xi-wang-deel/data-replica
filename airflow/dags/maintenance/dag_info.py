@@ -14,21 +14,14 @@ This DAG is collects relevant data for all airflow dags, such as schedule, has d
 The data is stored on snowflake in raw.data_observability.airflow_dags
 """
 
-RAW_DB = "DEV_RAW" if Variable.get("is_prod") == "false" else "RAW"
-TABLE_NAME = f"{RAW_DB}.data_observability.airflow_dags"
-CREATE_TABLE = f"""
-CREATE TABLE IF NOT EXISTS {TABLE_NAME} (
-                            dag_id varchar,
-                            description varchar,
-                            schedule_interval varchar,
-                            schedule_description varchar,
-                            is_paused BOOLEAN,
-                            owner varchar,
-                            tags varchar,
-                            dbt_commands varchar,
-                            fivetran_connectors varchar
-)
-"""
+NON_CRON_EXPRESSIONS_MAP = {
+    "@yearly": "0 0 1 1 *",
+    "@monthly": "0 0 1 * *",
+    "@weekly": "0 0 * * 0",
+    "@daily": "0 0 * * *",
+    "@midnight": "0 0 * * *",
+    "@hourly": "0 * * * *",
+}
 
 
 def get_dbt_and_fivetran_tasks(file_path):
@@ -44,6 +37,21 @@ def get_dbt_and_fivetran_tasks(file_path):
 
 
 def list_dags():
+    RAW_DB = "DEV_RAW" if Variable.get("is_prod") == "false" else "RAW"
+    TABLE_NAME = f"{RAW_DB}.data_observability.airflow_dags"
+    CREATE_TABLE = f"""
+    CREATE TABLE IF NOT EXISTS {TABLE_NAME} (
+                                dag_id varchar,
+                                description varchar,
+                                schedule_interval varchar,
+                                schedule_description varchar,
+                                is_paused BOOLEAN,
+                                owner varchar,
+                                tags varchar,
+                                dbt_commands varchar,
+                                fivetran_connectors varchar
+    )
+    """
     dag_bag = DagBag(include_examples=False)
     data = []
     logging.info(TABLE_NAME)
@@ -51,21 +59,30 @@ def list_dags():
     for dag in dag_bag.dags.values():
         logging.info(f"Collecting data for {dag.dag_id}...")
         schedule_description = ""
-        if dag.schedule_interval is None:
-            schedule_description = None
-        elif "@" not in dag.schedule_interval:
-            schedule_description = get_description(dag.schedule_interval)
+
+        if isinstance(
+            dag.schedule_interval, str
+        ):  # is a cron expression or @daily, @weekly etc..
+            if dag.schedule_interval.startswith("@"):
+                schedule_description = get_description(
+                    NON_CRON_EXPRESSIONS_MAP.get(dag.schedule_interval, None)
+                )
+            else:
+                schedule_description = get_description(dag.schedule_interval)
+        elif not dag.schedule_interval:
+            schedule_description = "Manual"
         else:
-            print(dag.schedule_interval[1:])
+            schedule_description = None
         dbt_commands, fivetran_connectors = get_dbt_and_fivetran_tasks(
             dag.full_filepath
         )
+
         data.append(
             [
                 str(dag.dag_id),
                 str(dag.description),
                 str(dag.schedule_interval),
-                str(schedule_description),
+                schedule_description,
                 str(dag.is_paused),
                 str(dag.owner),
                 str(dag.tags) if dag.tags else None,
