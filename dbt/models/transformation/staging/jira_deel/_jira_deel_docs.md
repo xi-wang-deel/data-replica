@@ -13,9 +13,11 @@ The type of the board. Can be either scrum, simple or kanban.
 {% enddocs %}
 
 {% docs jira_deel_board___fivetran_synced %}
+Fivetran synced timestamp.
 {% enddocs %}
 
 {% docs jira_deel_board___fivetran_deleted %}
+Fivetran deleted timestamp.
 {% enddocs %}
 
 
@@ -56,6 +58,7 @@ Whether the comment is visible in Jira Service Desk. Defaults to true when comme
 {% enddocs %}
 
 {% docs jira_deel_comment___fivetran_synced %}
+Fivetran synced timestamp.
 {% enddocs %}
 
 
@@ -65,13 +68,15 @@ Whether the comment is visible in Jira Service Desk. Defaults to true when comme
 # stg_jira_deel__epic
 
 {% docs jira_deel_epic__id %}
+The ID of the issue that is used as epic.
 {% enddocs %}
 
 {% docs jira_deel_epic__key %}
+The key of the issue that is used as epic.
 {% enddocs %}
 
 {% docs jira_deel_epic__name %}
-The name of the epic.
+The name of the epic defined in JIRA.
 {% enddocs %}
 
 {% docs jira_deel_epic__summary %}
@@ -79,9 +84,11 @@ The summary of the epic.
 {% enddocs %}
 
 {% docs jira_deel_epic__done %}
+True if epic is marked as done.
 {% enddocs %}
 
 {% docs jira_deel_epic___fivetran_synced %}
+Fivetran synced timestamp.
 {% enddocs %}
 
 
@@ -104,12 +111,15 @@ Whether the field is a custom field.
 {% enddocs %}
 
 {% docs jira_deel_field__is_array %}
+True if field is of type array
 {% enddocs %}
 
 {% docs jira_deel_field___fivetran_deleted %}
+Fivetran deleted timestamp.
 {% enddocs %}
 
 {% docs jira_deel_field___fivetran_synced %}
+Fivetran synced timestamp.
 {% enddocs %}
 
 
@@ -122,12 +132,15 @@ The ID of the custom field option.
 {% enddocs %}
 
 {% docs jira_deel_field_option__parent_id %}
+Fields' option parent id.
 {% enddocs %}
 
 {% docs jira_deel_field_option__name %}
+Display name for the field option.
 {% enddocs %}
 
 {% docs jira_deel_field_option___fivetran_synced %}
+Fivetran synced timestamp.
 {% enddocs %}
 
 
@@ -137,15 +150,19 @@ The ID of the custom field option.
 # stg_jira_deel__issue_board
 
 {% docs jira_deel_issue_board__board_id %}
+Board unique identifier.
 {% enddocs %}
 
 {% docs jira_deel_issue_board__issue_id %}
+Issue to Board mapping.
 {% enddocs %}
 
 {% docs jira_deel_issue_board___fivetran_synced %}
+Fivetran synced timestamp.
 {% enddocs %}
 
 {% docs jira_deel_issue_board___fivetran_deleted %}
+Fivetran deleted timestamp.
 {% enddocs %}
 
 
@@ -156,93 +173,115 @@ The ID of the custom field option.
 # stg_jira_deel__issue
 
 {% docs jira_deel_issue__id %}
+Issue unique identifier.
 {% enddocs %}
 
 {% docs jira_deel_issue__key %}
+Issue key as display name inside JIRA UI.
 {% enddocs %}
 
 {% docs jira_deel_issue__parent_id %}
+Parent ID for child issues.
 {% enddocs %}
 
 {% docs jira_deel_issue__resolution %}
+Resolution type when closing the issue.
 {% enddocs %}
 
 {% docs jira_deel_issue__last_viewed %}
+Timestamp with last user view in JIRA UI.
 {% enddocs %}
 
 {% docs jira_deel_issue___original_estimate %}
+Time originally estimated to handle issue.
 {% enddocs %}
 
 {% docs jira_deel_issue__assignee %}
+ID of the user assigned to the issue.
 {% enddocs %}
 
 {% docs jira_deel_issue__reporter %}
+ID of the user marked as reporter to the issue.
 {% enddocs %}
 
 {% docs jira_deel_issue__issue_type %}
+Issue type assigned to the issue.
 {% enddocs %}
 
 {% docs jira_deel_issue__project %}
+Project ID linked to the issue.
 {% enddocs %}
 
 {% docs jira_deel_issue__resolved %}
+Timestamp for resolution time.
 {% enddocs %}
 
 {% docs jira_deel_issue__updated %}
+Timestamp for update time.
 {% enddocs %}
 
 {% docs jira_deel_issue__original_estimate %}
+Issue time estimation to close it.
 {% enddocs %}
 
 {% docs jira_deel_issue__description %}
+Issue summary describing the problem.
 {% enddocs %}
 
 {% docs jira_deel_issue__summary %}
+Issue summary description.
 {% enddocs %}
 
 {% docs jira_deel_issue__environment %}
+Environment where the technical issue occurred.
 {% enddocs %}
 
 {% docs jira_deel_issue__due_date %}
+Timestamp for issue due date.
 {% enddocs %}
 
 {% docs jira_deel_issue__status_category_changed %}
+Timestamp for last status category change.
 {% enddocs %}
 
 {% docs jira_deel_issue__priority %}
+Issue priority type.
 {% enddocs %}
 
 {% docs jira_deel_issue__remaining_estimate %}
+Remaining Time  left from the originally estimated to handle the issue.
 {% enddocs %}
 
 {% docs jira_deel_issue__status %}
-{% enddocs %}
-
-{% docs jira_deel_issue___remaining_estimate %}
+Issue current status type.
 {% enddocs %}
 
 {% docs jira_deel_issue__creator %}
+ID of the user who created the issue.
 {% enddocs %}
 
 {% docs jira_deel_issue__time_spent %}
-{% enddocs %}
-
-{% docs jira_deel_issue___time_spent %}
+Time Spent to handle the issue.
 {% enddocs %}
 
 {% docs jira_deel_issue__work_ratio %}
+Work Ratio defined in the issue.
 {% enddocs %}
 
 {% docs jira_deel_issue__created %}
+This dimension represents the timestamp when an issue was created. It provides information about the exact date and time an issue was initially reported or registered within the system. The dimension offers various timeframes for analysis, from raw timestamp to higher-level time units like hour, day, week, month, quarter, and year. This information is valuable for understanding the distribution of issue creation over different time intervals and identifying any patterns or trends over time.
 {% enddocs %}
 
 {% docs jira_deel_issue__security_level %}
+Security level field
 {% enddocs %}
 
 {% docs jira_deel_issue___fivetran_deleted %}
+Fivetran deleted timestamp.
 {% enddocs %}
 
 {% docs jira_deel_issue___fivetran_synced %}
+Fivetran synced timestamp.
 {% enddocs %}
 
 
@@ -254,20 +293,23 @@ The ID of the custom field option.
 # stg_jira_deel__issue_field_history
 
 {% docs jira_deel_issue_field_history__field_id %}
+Field unique identifier
 {% enddocs %}
 
 {% docs jira_deel_issue_field_history__issue_id %}
 The ID of the issue.
 {% enddocs %}
 
-{% docs jira_deel_issue_field_history__time %}
+{% docs jira_deel_issue_field_history__field_updated_at %}
 The time at which the change took place.
 {% enddocs %}
 
 {% docs jira_deel_issue_field_history__value %}
+Value key assigned to the field.
 {% enddocs %}
 
 {% docs jira_deel_issue_field_history__is_active %}
+True if field is still active in the issue.
 {% enddocs %}
 
 {% docs jira_deel_issue_field_history__author_id %}
@@ -275,6 +317,7 @@ The user who made the change.
 {% enddocs %}
 
 {% docs jira_deel_issue_field_history___fivetran_synced %}
+Fivetran synced timestamp.
 {% enddocs %}
 
 
@@ -298,6 +341,7 @@ The type of link between the issues.
 {% enddocs %}
 
 {% docs jira_deel_issue_link___fivetran_synced %}
+Fivetran synced timestamp.
 {% enddocs %}
 
 
@@ -308,6 +352,7 @@ The type of link between the issues.
 # stg_jira_deel__issue_multiselect_history
 
 {% docs jira_deel_issue_multiselect_history__field_id %}
+Field unique identifier
 {% enddocs %}
 
 {% docs jira_deel_issue_multiselect_history__issue_id %}
@@ -319,12 +364,15 @@ The time at which the change took place.
 {% enddocs %}
 
 {% docs jira_deel_issue_multiselect_history___fivetran_id %}
+Fivetran multiselect ID.
 {% enddocs %}
 
 {% docs jira_deel_issue_multiselect_history__value %}
+Value key inserted to the multiselect field.
 {% enddocs %}
 
 {% docs jira_deel_issue_multiselect_history__is_active %}
+True if field and value is still active in the issue.
 {% enddocs %}
 
 {% docs jira_deel_issue_multiselect_history__author_id %}
@@ -332,6 +380,7 @@ The user who made the change.
 {% enddocs %}
 
 {% docs jira_deel_issue_multiselect_history___fivetran_synced %}
+Fivetran synced timestamp.
 {% enddocs %}
 
 
@@ -357,6 +406,7 @@ Whether this issue type is used to create subtasks.
 {% enddocs %}
 
 {% docs jira_deel_issue_type___fivetran_synced %}
+Fivetran synced timestamp.
 {% enddocs %}
 
 
@@ -373,11 +423,16 @@ The ID of the issue priority.
 The name of the issue priority.
 {% enddocs %}
 
+{% docs jira_deel_priority__priority_order %}
+Custom Order given to issue priority.
+{% enddocs %}
+
 {% docs jira_deel_priority__description %}
 The description of the issue priority.
 {% enddocs %}
 
 {% docs jira_deel_priority___fivetran_synced %}
+Fivetran synced timestamp.
 {% enddocs %}
 
 
@@ -398,6 +453,7 @@ The description of the project category.
 {% enddocs %}
 
 {% docs jira_deel_project_category___fivetran_synced %}
+Fivetran synced timestamp.
 {% enddocs %}
 
 
@@ -439,9 +495,11 @@ User permissions on the project.
 {% enddocs %}
 
 {% docs jira_deel_project___fivetran_deleted %}
+Fivetran deleted timestamp.
 {% enddocs %}
 
 {% docs jira_deel_project___fivetran_synced %}
+Fivetran synced timestamp.
 {% enddocs %}
 
 
@@ -467,6 +525,7 @@ The issue link.
 {% enddocs %}
 
 {% docs jira_deel_request__fivetran_synced %}
+Fivetran synced timestamp.
 {% enddocs %}
 
 
@@ -503,6 +562,7 @@ The ID of the project.
 {% enddocs %}
 
 {% docs jira_deel_request_type__fivetran_synced %}
+Fivetran synced timestamp.
 {% enddocs %}
 
 
@@ -525,6 +585,7 @@ The description of the issue resolution.
 {% enddocs %}
 
 {% docs jira_deel_resolution___fivetran_synced %}
+Fivetran synced timestamp.
 {% enddocs %}
 
 
@@ -543,6 +604,7 @@ The name of the Service type.
 {% enddocs %}
 
 {% docs jira_deel_service__fivetran_synced %}
+Fivetran synced timestamp.
 {% enddocs %}
 
 
@@ -617,33 +679,43 @@ Fivetran Synced Timestamp
 # stg_jira_deel__sprint
 
 {% docs jira_deel_sprint__sprint_id %}
+Sprint identifier.
 {% enddocs %}
 
 {% docs jira_deel_sprint__name %}
+Sprint display Name in JIRA.
 {% enddocs %}
 
 {% docs jira_deel_sprint__start_date %}
+Sprint start timestamp.
 {% enddocs %}
 
 {% docs jira_deel_sprint__end_date %}
+Sprint end timestamp.
 {% enddocs %}
 
 {% docs jira_deel_sprint__complete_date %}
+Sprint completed timestamp.
 {% enddocs %}
 
 {% docs jira_deel_sprint__board_id %}
-{% enddocs %}
-
-{% docs jira_deel_sprint___fivetran_synced %}
+Sprint link to board ID.
 {% enddocs %}
 
 {% docs jira_deel_sprint__goal %}
-{% enddocs %}
-
-{% docs jira_deel_sprint___fivetran_deleted %}
+Sprint Goal Description.
 {% enddocs %}
 
 {% docs jira_deel_sprint__state %}
+Sprint state status: active, closed or future.
+{% enddocs %}
+
+{% docs jira_deel_sprint___fivetran_synced %}
+Fivetran synced timestamp.
+{% enddocs %}
+
+{% docs jira_deel_sprint___fivetran_deleted %}
+Fivetran deleted timestamp.
 {% enddocs %}
 
 
@@ -673,6 +745,7 @@ The category ID assigned to the status.
 {% enddocs %}
 
 {% docs jira_deel_status___fivetran_synced %}
+Fivetran synced timestamp.
 {% enddocs %}
 
 
@@ -693,6 +766,7 @@ The name of the status category.
 {% enddocs %}
 
 {% docs jira_deel_status_category___fivetran_synced %}
+Fivetran synced timestamp.
 {% enddocs %}
 
 
@@ -721,12 +795,15 @@ The email address of the user. Depending on the user’s privacy setting, this m
 {% enddocs %}
 
 {% docs jira_deel_user__name %}
+User display Name.
 {% enddocs %}
 
 {% docs jira_deel_user__username %}
+User Name assigned in JIRA.
 {% enddocs %}
 
 {% docs jira_deel_user___fivetran_synced %}
+Fivetran synced timestamp.
 {% enddocs %}
 
 
@@ -738,6 +815,7 @@ The email address of the user. Depending on the user’s privacy setting, this m
 # stg_jira_deel__user_group
 
 {% docs jira_deel_user_group__user_id %}
+User identifier.
 {% enddocs %}
 
 {% docs jira_deel_user_group__group_name %}
@@ -745,6 +823,7 @@ The name of the user group.
 {% enddocs %}
 
 {% docs jira_deel_user_group___fivetran_synced %}
+Fivetran synced timestamp.
 {% enddocs %}
 
 # stg_jira_deel__version

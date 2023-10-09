@@ -23,9 +23,9 @@ models:
         description: |
             {{ doc("jira_deel_issue_field_history__issue_id") }}
 
-      - name: time
+      - name: field_updated_at
         description: |
-            {{ doc("jira_deel_issue_field_history__time") }}
+            {{ doc("jira_deel_issue_field_history__field_updated_at") }}
 
       - name: value
         description: |

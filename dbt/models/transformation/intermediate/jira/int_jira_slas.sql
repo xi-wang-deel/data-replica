@@ -66,6 +66,8 @@ slas as (
 first_status_update_after_breach as (
     select
         sla.issue_id,
+        sla.sla_name,
+        sla.sla_breached_at,
         min(jc.field_updated_at) as first_status_update_after_breach_at
 
     from
@@ -74,7 +76,7 @@ first_status_update_after_breach as (
             on jc.issue_id = sla.issue_id
             and jc.field_updated_at > sla.sla_breached_at
     where sla.sla_breached_at is not null
-    group by 1
+    group by 1, 2, 3
 ),
 
 final as (
@@ -97,7 +99,9 @@ final as (
     from
         slas as sla
         left join first_status_update_after_breach as fs
-           on fs.issue_id = sla.issue_id
+            on fs.issue_id = sla.issue_id
+            and fs.sla_name = sla.sla_name
+            and fs.sla_breached_at = sla.sla_breached_at
 )
 
 select *

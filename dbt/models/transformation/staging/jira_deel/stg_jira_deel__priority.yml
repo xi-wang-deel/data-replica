@@ -21,6 +21,10 @@ models:
         description: |
             {{ doc("jira_deel_priority__name") }}
 
+      - name: priority_order
+        description: |
+            {{ doc("jira_deel_priority__priority_order") }}
+
       - name: description
         description: |
             {{ doc("jira_deel_priority__description") }}

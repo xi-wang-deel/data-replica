@@ -101,7 +101,7 @@ models:
 
       - name: _remaining_estimate
         description: |
-            {{ doc("jira_deel_issue___remaining_estimate") }}
+            {{ doc("jira_deel_issue__remaining_estimate") }}
 
       - name: creator
         description: |
@@ -113,7 +113,7 @@ models:
 
       - name: _time_spent
         description: |
-            {{ doc("jira_deel_issue___time_spent") }}
+            {{ doc("jira_deel_issue__time_spent") }}
 
       - name: work_ratio
         description: |
