@@ -83,6 +83,14 @@
 
 {% set columns_string = scoring_columns | join(', ') %}
 
+with unique_eor_contractors as (
+    select distinct contractor_profile_id
+    from
+        {{ ref('stg_deel_public__contract') }}
+    where contract_type = 'employee'
+        and contractor_profile_id is not null
+)
+
 -- All information to be present in table - represents the risk scoring
 select
     -- Information
@@ -95,8 +103,6 @@ select
         {{ normalized_sum_of_columns(client_payments, 'rs.is_blocked', 'client_payments_normalized_risk_score') }},
         {{ normalized_sum_of_columns(withdrawals, 'rs.is_blocked', 'withdrawals_normalized_risk_score') }},
         {{ normalized_sum_of_columns(scoring_columns, 'rs.is_blocked', 'normalized_risk_score') }}
-from {{ ref('stg_deel_public__contract') }} c
-join {{ ref('fincrime_individual_risk_scoring_signals') }} rs
-    on c.contractor_profile_id = rs.profile_id
-where c.contract_type = 'employee'
-    and c.contractor_profile_id is not null
+from {{ ref('fincrime_individual_risk_scoring_signals') }} rs
+        left join unique_eor_contractors c
+            on rs.profile_id = c.contractor_profile_id
