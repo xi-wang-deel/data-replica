@@ -188,9 +188,10 @@ expected_pay_date as (
 termination_end_date as (
     select
         eor_contract_id,
-        end_date
+        end_date,
+        status
     from {{ ref('stg_deel_eor_experience__termination_flows') }}
-    where status = 'COMPLETED'
+    where status != 'CANCELLED'
         ),
 
 final as (
@@ -242,6 +243,7 @@ final as (
         es.end_date,
         epd.eor_expected_pay_date,
         es.end_date is not null as is_definite_contract,
+        coalesce(c.completion_date, ted.end_date, es.end_date) as benefit_reporting_end_date,
         ec.exclusivity_end,
         ec.employment_country,
         ecc.supports_automatic_quote_generation,
@@ -375,9 +377,8 @@ final as (
         msa.msa_client_signed_at,
         msa.is_offboarding_fee_required,
         -- Termination end date
-        ted.end_date::timestamp_ntz as termination_end_date,
-        ted.end_date::timestamp_ntz - interval '6 months' + interval '1 day' < actual_start_date::timestamp_ntz as is_tenure_shorter_than_6_months
-
+        iff(ted.status = 'COMPLETED', ted.end_date::timestamp_ntz, null) as termination_end_date,
+        iff(ted.status = 'COMPLETED', ted.end_date::timestamp_ntz - interval '6 months' + interval '1 day' < actual_start_date::timestamp_ntz, null) as is_tenure_shorter_than_6_months
 
     from
         {{ ref('stg_deel_public__eor_contracts') }} ec
@@ -437,6 +438,7 @@ select
     late_start_date_tz as late_start_date,
     actual_start_date,
     end_date,
+    benefit_reporting_end_date,
     eor_expected_pay_date,
     is_definite_contract,
     exclusivity_end,

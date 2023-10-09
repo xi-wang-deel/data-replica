@@ -448,6 +448,7 @@ final as (
         ec.late_start_date,
         ec.actual_start_date,
         ec.end_date,
+        ec.benefit_reporting_end_date,
         ec.eor_expected_pay_date,
         ec.exclusivity_end,
         ec.employment_country,

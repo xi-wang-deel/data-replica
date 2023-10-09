@@ -32,12 +32,13 @@ select
     b.file_rejection_reason,
     i.count_file_rejections,
     i.file_first_rejected_at,
+    i.first_rejection_reason,
     b.file_approved_at,
     b.file_status,
     b.file_document_type,
     b.file_id,
     b.is_delivered,
-    b.is_submitted_on_platform,
+    coalesce(b.is_submitted_on_platform, i.is_submitted_on_platform) as is_submitted_on_platform,
     i.is_custom_fillable_document,
     i.has_custom_fillable_template
 from
