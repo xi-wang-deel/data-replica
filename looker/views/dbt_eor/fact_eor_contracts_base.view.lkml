@@ -562,6 +562,21 @@ view: fact_eor_contracts_base {
     group_label: "Healthcare - client selection"
   }
 
+  dimension_group: benefit_reporting_contract_end {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."BENEFIT_REPORTING_END_DATE" ;;
+    description: "If a termination date is not cancelled then the end date of termination or end date of fixed eor contract"
+  }
+
   dimension: health_setting_cover_all {
     type: yesno
     sql: ${TABLE}."HEALTH_SETTING_COVER_ALL" ;;

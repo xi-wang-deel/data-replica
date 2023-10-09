@@ -390,6 +390,7 @@ view: fact_eor_contracts {
     sql: coalesce(${actual_start_date}, ${contract.effective_date_date}) ;;
   }
 
+
   dimension: benefit_end_date {
     type:  string
     group_label: "EOR Insurer fields"
@@ -479,7 +480,7 @@ view: fact_eor_contracts {
           ${eor_benefit_end_date} >= current_date() - interval '3 month'
           or ${contract.status} in ('in_progress', 'processing_payment')
           or (${contract.status} in ('completed', 'cancelled', 'user_cancelled')
-            and ${eor_end_date_date} >= current_date() - interval '3 month')
+            and $${eor_end_date_date} >= current_date() - interval '3 month')
           )
           and ${contract.client_signed_raw} is not null
           and ${contract.contractor_signed_raw} is not null
