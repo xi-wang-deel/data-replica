@@ -66,6 +66,13 @@ explore: dim_gp_employments {
     sql_on: ${simplesat_hrx_nps_surveys.customer_email} = ${dim_profile.email} ;;
     relationship: many_to_one
   }
+
+  join: dim_gp_smoke_test_logs {
+    view_label: "GP Smoke Test Logs"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${dim_gp_employments.contract_oid} = ${dim_gp_smoke_test_logs.contract_oid} ;;
+  }
 }
 
 explore: fact_gp_employments_activity {
