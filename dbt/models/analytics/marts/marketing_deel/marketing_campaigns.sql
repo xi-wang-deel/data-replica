@@ -41,16 +41,33 @@ unioned as (
     select * from utm_campaigns
 ),
 
+google_campaigns_fixed as (
+    -- Due to our campaign name generator naming, YT campaigns come through as YT on Attribution but Google on Platform,
+    -- We override the platform value upstream, so have to set it back to the original value here for the qualify to
+    -- work
+    select
+        *,
+        iff(utm_source = 'youtube', 'google', utm_source) as corrected_utm_source,
+        iff(utm_medium in ('paid-video', 'display'), 'paid-search', utm_medium) as corrected_utm_medium
+    from unioned
+),
+
 deduped as (
     select *
-    from unioned
-    qualify row_number() over (partition by utm_source, utm_medium, lower(campaign_join_key)
+    from google_campaigns_fixed
+    qualify row_number() over (partition by corrected_utm_source, corrected_utm_medium, lower(campaign_join_key)
                                order by priority asc, last_seen_at desc) = 1
 ),
 
 with_extracted_fields as (
     select
-        *,
+        utm_source,
+        utm_medium,
+        campaign_id,
+        campaign_name,
+        campaign_join_key,
+        created_at,
+        last_seen_at,
         split_part(campaign_name, '_', 1) as geo_info,
         split_part(campaign_name, '_', 2) as campaign_group,
         split_part(campaign_name, '_', 3) as campaign_type,
