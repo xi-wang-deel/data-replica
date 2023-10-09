@@ -200,6 +200,7 @@ select distinct
     a.cs_customer_tier,
     a.experience_owner,
     a.account_type,
+    bdr.user_name as bdr_account_owner,
     a.partner_subchannel,
     a.strategic_partner,
     a.is_reseller,
@@ -224,6 +225,8 @@ from
         on o.account_id = a.account_id
     left join users as ssu_all
         on ssu_all.user_id = a.alliance_manager_id
+    left join users as bdr
+        on bdr.user_id = a.bdr_account_owner_id
     left join users as op_own
         on op_own.user_id = o.owner_id
     left join {{ ref('active_salesforce_accounts') }} as ssa_all

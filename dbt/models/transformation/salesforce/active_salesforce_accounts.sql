@@ -14,6 +14,7 @@ select
     a.sdr_owner_user_c as sdr_owner,
     a.main_poc_c as main_poc_id,
     a.user_c as csm_id,
+    a.bdr_account_owner_c as bdr_account_owner_id,
     a.onboarding_manager_account_owner_c as sf_onboarding_manager_id, -- OBM field CS
     a.vitally_onboarding_status_c as sf_onboarding_status,
     a.onboarding_status_hr_c as deel_hr_onboarding_status,
