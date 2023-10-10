@@ -51,7 +51,7 @@ view: fact_jira_slas {
         year
       ]
       sql: ${TABLE}."SLA_BREACHED_AT" ;;
-      description: "SLA breach time"
+      description: "SLA breach time, Only registered for SLAs with breach tag used accross all SOP projects:  Total Processing Time, Pending Requestor SLA, L3 Processing Time"
     }
 
     dimension: issue_id {
@@ -132,5 +132,18 @@ view: fact_jira_slas {
     description: "Spent hours until the SLA clock was stopped"
   }
 
-
+  dimension_group: first_status_update_after_breach_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.first_status_update_after_breach_at ;;
+    description: "First Status Update Timestamp after SLA breach took place. Only registered for SLAs with breach tag used accross all SOP projects:  Total Processing Time, Pending Requestor SLA, L3 Processing Time"
+  }
 }

@@ -10,6 +10,23 @@ view: +fact_jira_slas {
     hidden: yes
   }
 
+  dimension: hours_between_ticket_breached_and_following_status_update {
+    group_label: "Status Update after Breach"
+    label: "Hs between Ticket Breached & Following Status Update"
+    type: number
+    sql:  datediff(hours, ${sla_breached_at_time}, ${first_status_update_after_breach_at_time})  ;;
+    value_format_name: duration_hours
+    description: "Total hs between ticket breached and following status update."
+  }
+
+  dimension: are_hours_between_ticket_breached_and_following_status_update_less_24 {
+    group_label: "Status Update after Breach"
+    label: "Total Hs between Ticket Breached & Following Status Update are less than 24hs?"
+    type: yesno
+    sql: (datediff(hours, ${sla_breached_at_time}, ${first_status_update_after_breach_at_time})< 24) ;;
+    description: "True if less than 24hs between ticket breached and following status update."
+  }
+
 ######## MEASURES ##########
   measure: count {
     label: "Count SLA"
@@ -42,9 +59,6 @@ view: +fact_jira_slas {
     description: "Percentage of SLAs breached"
     drill_fields: [sla_detail*]
   }
-
-
-
 
   measure: avg_hs_sla_open {
     type: average
@@ -112,11 +126,46 @@ view: +fact_jira_slas {
     drill_fields: [sla_detail*]
   }
 
+  measure: average_hours_between_ticket_breached_and_following_status_update {
+    group_label: "Status Update after Breach"
+    label: "Average Hs between Ticket Breached & Following Status Updat"
+    type: average
+    sql: ${hours_between_ticket_breached_and_following_status_update} ;;
+    value_format_name: duration_hours
+    drill_fields: [sla_breach_detail*]
+    description: "Total hs between ticket breached and following status update."
+  }
+
+  measure: count_status_updated_after_breach_within_24hs {
+    group_label: "Status Update after Breach"
+    label: "Count SLAs with status Update after breach within 24hs"
+    type: count_distinct
+    sql: case
+            when ${are_hours_between_ticket_breached_and_following_status_update_less_24} = 'Yes' then ${issue_id}
+         end ;;
+    drill_fields: [sla_breach_detail*]
+    description: "Count SLAs with status Update after breach within 24hs"
+  }
+
+  measure: pct_status_updated_after_breach_within_24hs {
+    group_label: "Status Update after Breach"
+    label: "% SLAs with status Update after breach within 24hs"
+    type: number
+    sql: 1.00 * ${count_status_updated_after_breach_within_24hs}/nullif(${count},0) ;;
+    drill_fields: [sla_breach_detail*]
+    value_format_name: percent_1
+    description: "Percentage SLAs with status Update after breach within 24hs"
+  }
+
 
 ####### SETS
 
   set: sla_detail {
     fields: [fact_jira_issues.jira_issue_link, fact_jira_issues.OPS_SD_SubCategory, fact_jira_issues.issue_type, fact_jira_issues.team_handling, fact_jira_issues.assignee, sla_name, sla_start_time_time, sla_stop_time_time, elapsed_time_business_hs_open, sla_goal_duration_hs, avg_hs_between_sla_breached_and_sla_resolved ]
+  }
+
+  set: sla_breach_detail {
+    fields: [fact_jira_issues.jira_issue_link, fact_jira_issues.OPS_SD_SubCategory, fact_jira_issues.issue_type, sla_name, sla_breached_at_time, first_status_update_after_breach_at_time, hours_between_ticket_breached_and_following_status_update ]
   }
 
 ##############Dynamic Fields ####################
