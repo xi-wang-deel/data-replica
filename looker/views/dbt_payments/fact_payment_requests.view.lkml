@@ -67,9 +67,9 @@ view: fact_payment_requests {
     sql: ${TABLE}."IS_PAYMENT_RETRIED" ;;
   }
 
-  dimension: is_paid_via_api {
+  dimension: is_payment_executed_via_api {
     type: yesno
-    sql: ${TABLE}."IS_PAID_VIA_API" ;;
+    sql: ${TABLE}."IS_PAYMENT_EXECUTED_VIA_API" ;;
   }
 
   dimension: is_package_executed_via_api {
@@ -351,14 +351,16 @@ view: fact_payment_requests {
 
   measure: count_paid_via_api {
     type: count_distinct
+    description: "Distinct count of request id where is_payment_executed_via_api is yes"
     sql: ${request_id}  ;;
-    filters: [is_paid_via_api: "yes"]
+    filters: [is_payment_executed_via_api: "yes"]
   }
 
   measure: count_paid_manually {
     type: count_distinct
+    description: "Distinct count of request id where is_payment_executed_via_api is no"
     sql: ${request_id}  ;;
-    filters: [is_paid_via_api: "no"]
+    filters: [is_payment_executed_via_api: "no"]
   }
 
   measure: count_packages_executed_via_api {

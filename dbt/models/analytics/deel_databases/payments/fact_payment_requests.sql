@@ -105,7 +105,6 @@ select
     prs.payroll_is_offcycle,
     pp.is_ocp,
     (prr.payment_request_id is not null) as is_payment_retried,
-    (coalesce(prs.external_id, prp.external_id) is not null) as is_paid_via_api,
     (coalesce(prs.external_id, prp.external_id) is not null) as is_payment_executed_via_api,
     (prp.external_id is not null) as is_package_executed_via_api,
 
