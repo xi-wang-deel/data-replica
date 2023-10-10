@@ -54,7 +54,7 @@ base_termination_flows as (
         case
             when ts.current_statuses_array::text ilike '%Termination Cancelled%' then 'Cancelled'
             when ts.current_statuses_array::text ilike '%Termination Completed%' then 'Completed'
-            when ts.current_statuses_array::text ilike '%Termination Completed%' then 'Request step'
+            when ts.current_statuses_array::text ilike '%Employee Resignation Request%' then 'Request step'
             when ts.current_statuses_array::text ilike '%EXReview Step%' then 'EX review step'
             when ts.current_statuses_array::text ilike '%CSM Review%' and ts.current_statuses_array::text not ilike '%CSM Review Not Needed%' then 'CSM review step'
             when ts.current_statuses_array::text ilike '%Legal Review%' and ts.current_statuses_array::text not ilike '%Legal Review Not Needed%' then 'Legal review step'
