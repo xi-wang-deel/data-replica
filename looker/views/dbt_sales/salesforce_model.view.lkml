@@ -613,6 +613,12 @@ view: salesforce_model {
     sql: ${TABLE}."ACCOUNT_SDR_OWNER" ;;
   }
 
+  dimension: account_bdr_owner {
+    group_label: "Accounts"
+    type: string
+    sql: ${TABLE}."BDR_ACCOUNT_OWNER" ;;
+  }
+
   dimension: account_partner_manager {
     group_label: "Opportunities"
     type: string

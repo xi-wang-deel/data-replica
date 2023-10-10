@@ -7,7 +7,7 @@ view: +deel_mobility_retention {
 
 #{
   set: detail {
-    fields: [first_contract_month,
+    fields: [contract_first_month,
              analysed_month,
              number_contracts]
   }
