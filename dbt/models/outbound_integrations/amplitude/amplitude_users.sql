@@ -67,7 +67,8 @@ final as (
                          'deel_hr_enabled', profiles.deel_hr_enabled,
                          'num_active_contractor_contracts', active_contractor_contracts.num_active_contractor_contracts,
                          'num_active_client_contracts', active_client_contracts.num_active_client_contracts,
-                         'created_at', profiles.created_at) as group_properties
+                         'created_at', profiles.created_at,
+                         'organization_id', profiles.last_organization_id) as group_properties
     from
         profiles
         left join active_contractor_contracts
