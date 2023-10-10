@@ -1,3 +1,5 @@
+-- fact_connectivity_org_activity.sql
+
 {{ config(
     materialized = "table",
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
@@ -35,7 +37,8 @@ final as (
         -- Numerics
         -- Booleans
         coalesce(api_org_activity.is_org_using_api, false) as is_org_using_api,
-        coalesce(ntg_org_activity.is_org_integrated, false) as is_org_integrated,
+        coalesce(ntg_org_activity.has_integration, false) as has_integration,
+        coalesce(ntg_org_activity.has_active_integration, false) as has_active_integration,
         true as is_org_connected,
 
         -- Dates
@@ -49,7 +52,7 @@ final as (
     from api_org_activity
     full outer join ntg_org_activity
         on api_org_activity.organization_id = ntg_org_activity.organization_id
-            and api_org_activity.activity_month = ntg_org_activity.activity_month
+        and api_org_activity.activity_month = ntg_org_activity.activity_month
 )
 
 select *

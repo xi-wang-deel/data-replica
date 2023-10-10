@@ -1,3 +1,5 @@
+-- fact_integrations_org_activity.sql
+
 {{ config(
     materialized = "table",
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
@@ -15,6 +17,8 @@ intermediate as (
     select
         date_trunc('month', date) as activity_month,
         organization_id,
+        activated_at,
+        integration_id,
         case when category = 'ats' then type
         end as ats_integration,
         case when category = 'bookkeeping' then type
@@ -46,7 +50,8 @@ final as (
 
         -- Numerics
         -- Booleans
-        true as is_org_integrated,
+        true as has_integration,
+        count(distinct iff(activated_at is not null, integration_id, null)) > 0 as has_active_integration,
 
         -- Dates
         activity_month

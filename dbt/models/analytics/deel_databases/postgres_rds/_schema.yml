@@ -1284,10 +1284,16 @@ models:
         description: "Is the organization part of the tier 4 release from the growth team."
 
       - name: has_integration
-        description: "True if organization added 1+ integrations."
+        description: "True if organization currently has 1+ integrations."
 
       - name: has_active_integration
-        description: "True if organization activated 1+ integrations."
+        description: "True if organization currently has 1+ activated integrations."
+
+      - name: ever_had_integration
+        description: "True if organization has ever 1+ integrations, but it could be deleted."
+
+      - name: ever_had_active_integration
+        description: "True if organization has ever 1+ activated integrations, but it could be deleted."
 
       - name: is_using_api
         description: "True if organization uses API."

@@ -1,0 +1,41 @@
+# fact_integrations_org_activity
+
+{% docs fact_integrations_org_activity__organization_id %}
+The id of organization. Can be joined on dim_organizations.
+{% enddocs %}
+
+{% docs fact_integrations_org_activity__ats_integrations %}
+The list of created ats integrations.
+{% enddocs %}
+
+{% docs fact_integrations_org_activity__bookkeeping_integrations %}
+The list of created bookkeeping integrations.
+{% enddocs %}
+
+{% docs fact_integrations_org_activity__communications_integrations %}
+The list of created communications integrations.
+{% enddocs %}
+
+{% docs fact_integrations_org_activity__expense_integrations %}
+The list of created expense integrations.
+{% enddocs %}
+
+{% docs fact_integrations_org_activity__hris_integrations %}
+The list of created HRIS integrations.
+{% enddocs %}
+
+{% docs fact_integrations_org_activity__sso_integrations %}
+The list of created SSO integrations.
+{% enddocs %}
+
+{% docs fact_integrations_org_activity__has_integration %}
+True if organization in the activity month has 1+ integrations.
+{% enddocs %}
+
+{% docs fact_integrations_org_activity__has_active_integration %}
+True if organization in the activity month has 1+ activated integrations.
+{% enddocs %}
+
+{% docs fact_integrations_org_activity__activity_month %}
+Calendar month during which organization has 1+ integrations.
+{% enddocs %}

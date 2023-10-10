@@ -51,6 +51,7 @@ final as (
         calendar.is_month_last_day_or_now,
         -- Timestamps
         integrations.created_at,
+        integrations.activated_at,
         integrations.deleted_at
         -- Semi-structured data
     from calendar
