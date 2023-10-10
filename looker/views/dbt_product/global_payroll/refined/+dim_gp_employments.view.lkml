@@ -171,9 +171,17 @@ view: +dim_gp_employments {
 
   measure: avg_days_to_onboard {
     type: average
-    value_format_name: decimal_0
+    value_format_name: decimal_1
     sql: ${days_to_onboard} ;;
     description: "Average Days to Onboard"
+    drill_fields: [employment_drill_fields*]
+  }
+
+  measure: avg_hours_to_onboard {
+    type: average
+    value_format_name: decimal_1
+    sql: ${hours_to_onboard} ;;
+    description: "Average Hours to Onboard"
     drill_fields: [employment_drill_fields*]
   }
 

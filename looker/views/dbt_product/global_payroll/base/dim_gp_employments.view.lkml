@@ -263,9 +263,16 @@ view: dim_gp_employments {
     sql: coalesce(coalesce(${onboarding_completed_at_date},current_date()) > ${onboarding_due_date_date}, false) as is_late ;;
   }
 
+  dimension: hours_to_onboard {
+    type: number
+    description: "Hours from contract creation date to onboarding completed at timestamp."
+    sql: ${TABLE}."HOURS_TO_ONBOARD" ;;
+  }
+
   dimension: days_to_onboard {
     type: number
-    sql: datediff(day, ${contract_created_at_date}, ${onboarding_completed_at_date}) ;;
+    description: "Hours to onboard divided by 24"
+    sql: round(${hours_to_onboard} / 24, 2);;
   }
 
   dimension: is_at_risk_missing_onboarding {

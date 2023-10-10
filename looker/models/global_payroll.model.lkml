@@ -12,6 +12,7 @@ include: "../views/dbt_product/global_payroll/refined/*.view.lkml"
 include: "../views/dbt_product/*.view.lkml"
 include: "../views/dbt_sales/*.view.lkml"
 include: "../views/dbt_eor/*.view.lkml"
+include: "../views/dbt_contracts/*.view.lkml"
 include: "../views/dbt_product/core_payroll/*/*.view.lkml"
 include: "../views/dbt_deel_employment/*.view.lkml"
 
@@ -72,6 +73,14 @@ explore: dim_gp_employments {
     type: left_outer
     relationship: one_to_many
     sql_on: ${dim_gp_employments.contract_oid} = ${dim_gp_smoke_test_logs.contract_oid} ;;
+  }
+
+  join: fact_hris_termination_details {
+    view_label: "GP Terminations"
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${fact_hris_termination_details.contract_id} = ${dim_gp_employments.gp_contract_id} ;;
+    sql_where:  ${fact_hris_termination_details.type} = 'GLOBAL_PAYROLL' ;;
   }
 }
 
