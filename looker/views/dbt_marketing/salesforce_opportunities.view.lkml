@@ -56,7 +56,6 @@ view: salesforce_opportunities {
     sql: ${TABLE}."FIRST_DEMO_DATE" ;;
   }
 
-
   dimension_group: sales_qualified {
     type: time
     timeframes: [
@@ -455,11 +454,43 @@ view: salesforce_opportunities {
 
   measure: expected_mrr {
     label: "Expected MRR"
+    group_label: "ARR/Forecasts"
     type: sum
     sql:${TABLE}."EXPECTED_MRR" ;;
     value_format_name: usd
   }
 
+  measure: opportunity_arr_forecast {
+    label: "ARR Forecast $"
+    group_label: "ARR/Forecasts"
+    type: sum
+    sql: ${TABLE}."OPPORTUNITY_ARR_FORECAST" ;;
+    value_format_name: usd_0
+  }
+
+  measure: opportunity_realized_revenue {
+    label: "Realized Revenue $"
+    group_label: "ARR/Forecasts"
+    type: sum
+    sql: ${TABLE}."OPPORTUNITY_REALIZED_REVENUE" ;;
+    value_format_name: usd_0
+  }
+
+  measure: arr_fulfillment_ratio {
+    label: "ARR Fulfillment %"
+    group_label: "ARR/Forecasts"
+    type: number
+    sql: 1.0 * ${opportunity_realized_revenue} / nullif(${opportunity_arr_forecast}, 0) ;;
+    value_format_name: percent_1
+  }
+
+  measure: avg_arr_forecast{
+    label: "Average ARR Forecast $"
+    group_label: "ARR/Forecasts"
+    type: number
+    sql: 1.0 * ${opportunity_arr_forecast} / nullif(${num_opportunities}, 0) ;;
+    value_format_name: usd_0
+  }
 
   set: drill_set {
     fields: [opportunity_name, opportunity_created_date, sales_qualified_date, opportunity_close_date, opportunity_owner_id, stage_name, opportunity_sdr_owner_id]
