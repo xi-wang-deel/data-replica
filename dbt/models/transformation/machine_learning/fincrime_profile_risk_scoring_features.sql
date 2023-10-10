@@ -76,9 +76,9 @@ card_eligibility as (
 duplicate_profiles as (
     select
         d.profile_id,
-        count(case when p.profile_type = 'client' then 1 else 0 end) as num_of_duplicate_client,
-        count(case when p.profile_type = 'contractor' then 1 else 0 end) as num_of_duplicate_ic,
-        count(case when p.is_eor = true then 1 else 0 end) as num_of_duplicate_eor
+        sum(case when p.profile_type = 'client' then 1 else 0 end) as num_of_duplicate_client,
+        sum(case when p.profile_type = 'contractor' then 1 else 0 end) as num_of_duplicate_ic,
+        sum(case when p.is_eor = true then 1 else 0 end) as num_of_duplicate_eor
     from
         {{ source('machine_learning_analytics_deel', 'fincrime_duplicate_profiles') }} d
         join {{ ref('stg_deel_public__profile') }} p on d.duplicate_id = p.profile_id

@@ -51,7 +51,8 @@ with ic_client_mapping as (
     select
         icmp.profile_id as contractor_profile_id,
         icmp.contract_id,
-        cmp.profile_id as client_profile_id
+        cmp.profile_id as client_profile_id,
+        false as is_blocked
     from
         {{ ref('base_profile_organization_contract_mapping') }} icmp
     left join
@@ -67,7 +68,7 @@ select
     mp.contractor_profile_id,
     mp.client_profile_id,
     {{ columns_string }},
-    {{ normalized_sum_of_columns(scoring_columns, 'ic.is_blocked', 'normalized_aml_score') }}
+    {{ normalized_sum_of_columns(scoring_columns, 'mp.is_blocked', 'normalized_aml_score') }}
 from
     {{ ref('fincrime_risk_scoring_contractor') }} ic
     inner join
