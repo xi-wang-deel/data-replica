@@ -90,7 +90,7 @@ select
         {{ ref('fact_jira_issues') }} as epics
         left join {{ ref('fact_jira_issues') }} as issues
             on issues.epic_issue_id = epics.issue_id
-        left join {{ source('jira','issue_multiselect_history') }} as multi_epic
+        left join {{ ref('stg_jira_deel__issue_multiselect_history') }} as multi_epic
             on multi_epic.issue_id = epics.issue_id
             and lower(multi_epic.field_id) like '%label%'
             and (lower(multi_epic.value) like '%q4_2021%'
@@ -103,7 +103,7 @@ select
             or lower(multi_epic.value) like '%q3_2023%'
             or lower(multi_epic.value) like '%q4_2023%')
             and multi_epic.is_active ilike '%true%'
-        left join {{ source('jira','issue_multiselect_history') }} as multi_issue
+        left join {{ ref('stg_jira_deel__issue_multiselect_history') }} as multi_issue
             on multi_issue.issue_id = issues.issue_id
             and lower(multi_issue.field_id) like '%label%'
             and (lower(multi_issue.value) like '%q4_2021%'

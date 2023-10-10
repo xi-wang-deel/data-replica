@@ -11,7 +11,7 @@ with jira_incorrectly_escalated as (
         ji.status_category,
         ji.team_owning_the_request
     from
-         {{ ref('int_jira_issues') }} as ji
+         {{ ref('int_jira_deel__issues') }} as ji
 )
 
 select

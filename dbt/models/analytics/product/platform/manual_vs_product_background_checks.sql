@@ -15,7 +15,7 @@ with manual_bg_checks as (
          status_name as status,
         'manual' as type
     from
-        {{ ref('int_jira_issues') }}
+        {{ ref('int_jira_deel__issues') }}
     where
         issue_type = initcap('background') || ' ' || lower('check request')
         and

@@ -30,8 +30,8 @@ issues_sla_metrics as (
         end as sla_breached_at
 
     from
-        {{ ref('int_jira_slas') }} as js
-    left join {{ ref('int_jira_issues') }} as ji
+        {{ ref('int_jira_deel__slas') }} as js
+    left join {{ ref('int_jira_deel__issues') }} as ji
         on js.issue_id = ji.issue_id
     where js.sla_name in ('Total Processing Time', 'Pending Requestor SLA', 'L3 Processing Time')
     and js.is_sla_breached = true
@@ -52,7 +52,7 @@ daily_valid_snapshot as (
         lead(date_trunc('day', field_updated_at)) over (partition by issue_id, t.field_name order by field_updated_at asc) as valid_to
 
     from
-        {{ ref('int_jira_changelogs') }} as t
+        {{ ref('int_jira_deel__changelogs') }} as t
     where t.field_name in ('Status', 'Assignee', 'Team owning the request', 'Issue Type')
     qualify row_number() over(partition by t.issue_id, t.field_name, date_trunc('day', t.field_updated_at) order by t.field_updated_at desc) = 1
     order by 1, 2, 3

@@ -10,7 +10,7 @@
 
 with int_jira_issues as (
     select *
-    from {{ ref('int_jira_issues') }}
+    from {{ ref('int_jira_deel__issues') }}
 ),
 
 oshd_epics_child_info as (
@@ -63,7 +63,7 @@ slas as (
         sla.sla_name,
         sla.is_sla_breached
     from
-        {{ ref('int_jira_slas') }} as sla
+        {{ ref('int_jira_deel__slas') }} as sla
 ),
 
 core_ops_slas as (
@@ -453,7 +453,7 @@ final as (
         ji.gm_visa_type_array
 
     from int_jira_issues as ji
-        left join {{ ref('int_jira_oshd_tier_mapping') }} as otm
+        left join {{ ref('int_jira_deel__oshd_tier_mapping') }} as otm
             on otm.issue_id = ji.issue_id
         left join {{ ref('int_deel_engage_deel_org_chart') }} as orga
             on orga.deel_work_email = ji.assignee_email

@@ -1,268 +1,268 @@
-# int_jira_changelogs
+# int_jira_deel_changelogs
 
-{% docs int_jira_changelogs__field_misc_name %}
+{% docs int_jira_deel_changelogs__field_misc_name %}
 Dimension coalescing value names for all other miscellaneous fields that have a dedicated table
 {% enddocs %}
 
 
-# int_jira_issues
+# int_jira_deel_issues
 
-{% docs int_jira_issues__user_group_dev %}
+{% docs int_jira_deel_issues__user_group_dev %}
 Indicates if user is in DEV user group
 {% enddocs %}
 
-{% docs int_jira_issues__is_reporter_employee_experience %}
+{% docs int_jira_deel_issues__is_reporter_employee_experience %}
 True if user is in HRX group
 {% enddocs %}
 
-{% docs int_jira_issues__created_date_category %}
+{% docs int_jira_deel_issues__created_date_category %}
 Custom category that classifies an issue by: Creation Date for the last 30days or 30 days +.
 {% enddocs %}
 
-{% docs int_jira_issues__days_open %}
+{% docs int_jira_deel_issues__days_open %}
 Custom calculation for unresolved issues: days between creation until now.
 {% enddocs %}
 
-{% docs int_jira_issues__hours_to_resolution %}
+{% docs int_jira_deel_issues__hours_to_resolution %}
 Custom calculation for resolved issues: hours between creation until resolved.
 {% enddocs %}
 
-{% docs int_jira_issues__oshd_subcategory %}
+{% docs int_jira_deel_issues__oshd_subcategory %}
 Indicates the type of request from OSHD subcategory customfield.
 {% enddocs %}
 
-{% docs int_jira_issues__oshd_subcategory_2 %}
+{% docs int_jira_deel_issues__oshd_subcategory_2 %}
 Indicates the type of request from OSHD subcategory 2 customfield - level below subcategory.
 {% enddocs %}
 
-{% docs int_jira_issues__issue_domain %}
+{% docs int_jira_deel_issues__issue_domain %}
 Issue Domain - Inherited from Zendesk escalated Ticket or Manual Input
 {% enddocs %}
 
-{% docs int_jira_issues__l2_and_l3_main_or_sub_category %}
+{% docs int_jira_deel_issues__l2_and_l3_main_or_sub_category %}
 Earliest Active SubCategory field inserted within ('customfield_10777', 'customfield_12443', 'customfield_10627', 'customfield_11213', 'customfield_12413', 'customfield_10779', 'customfield_10883', 'customfield_10980', 'customfield_10460', 'customfield_10461', 'customfield_10463', 'customfield_10675', 'customfield_10441', 'customfield_10788', 'customfield_10787', 'customfield_10438', 'customfield_10444', 'customfield_10442', 'customfield_10453', 'customfield_10454', 'customfield_10615', 'customfield_12456', 'customfield_10937', 'customfield_10611')
 {% enddocs %}
 
-{% docs int_jira_issues__first_release_date %}
+{% docs int_jira_deel_issues__first_release_date %}
 GTM First original Release Date - JIRA Project Customfield
 {% enddocs %}
 
-{% docs int_jira_issues__current_release_date %}
+{% docs int_jira_deel_issues__current_release_date %}
 GTM Release Date - JIRA Project Customfield
 {% enddocs %}
 
-{% docs int_jira_issues__release_status %}
+{% docs int_jira_deel_issues__release_status %}
 GTM Release Status - JIRA Project Customfield
 {% enddocs %}
 
-{% docs int_jira_issues__release_pm %}
+{% docs int_jira_deel_issues__release_pm %}
 GTM Release PM
 {% enddocs %}
 
-{% docs int_jira_issues__product_ops %}
+{% docs int_jira_deel_issues__product_ops %}
 GTM Product OPS
 {% enddocs %}
 
-{% docs int_jira_issues__release_tier %}
+{% docs int_jira_deel_issues__release_tier %}
 GTM Release Tier
 {% enddocs %}
 
-{% docs int_jira_issues__gtm_item %}
+{% docs int_jira_deel_issues__gtm_item %}
 GTM Item Customfield
 {% enddocs %}
 
-{% docs int_jira_issues__financial_implications %}
+{% docs int_jira_deel_issues__financial_implications %}
 Indicates if Issue has Financial Implications
 {% enddocs %}
 
-{% docs int_jira_issues__gtm_product_vertical %}
+{% docs int_jira_deel_issues__gtm_product_vertical %}
 GTM Product Vertical
 {% enddocs %}
 
-{% docs int_jira_issues__release_type %}
+{% docs int_jira_deel_issues__release_type %}
 GTM Release Type
 {% enddocs %}
 
-{% docs int_jira_issues__stakeholders %}
+{% docs int_jira_deel_issues__stakeholders %}
 GTM Stakeholders
 {% enddocs %}
 
-{% docs int_jira_issues__gtm_product_sla_compliance %}
+{% docs int_jira_deel_issues__gtm_product_sla_compliance %}
 his field is one out of three responsible to define the Successful GTM compliance epic. It relates to when product provids documentation, confirms and involves stakeholders on time as per process's mandatory notice periods.
 {% enddocs %}
 
-{% docs int_jira_issues__gtm_product_governance_compliance %}
+{% docs int_jira_deel_issues__gtm_product_governance_compliance %}
 This field is one out of three responsible to define the Successful GTM compliance epic. The logic for it is when product closed all product tickets before gtm epic went live and gtm epic transited into Live status without delay.
 {% enddocs %}
 
-{% docs int_jira_issues__gtm_product_governance_epic_delays %}
+{% docs int_jira_deel_issues__gtm_product_governance_epic_delays %}
 This dimension is one of the 2 which define the GTM_PRODUCT_GOVERNANCE_COMPLIANCE (check this one for more info).
 {% enddocs %}
 
-{% docs int_jira_issues__gtm_product_governance_closed_tickets %}
+{% docs int_jira_deel_issues__gtm_product_governance_closed_tickets %}
 This dimension is one of the 2 which define the GTM_PRODUCT_GOVERNANCE_COMPLIANCE (check this one for more info).
 {% enddocs %}
 
-{% docs int_jira_issues__gtm_stakeholder_governance_closed_tickets %}
+{% docs int_jira_deel_issues__gtm_stakeholder_governance_closed_tickets %}
 This field is one out of three responsible to define the Successful GTM compliance epic. The logic for it is to track if stakeholder tickets were closed before the gtm epic went live.
 {% enddocs %}
 
-{% docs int_jira_issues__gtm_successful_compliance %}
+{% docs int_jira_deel_issues__gtm_successful_compliance %}
 This field defines if the GTM epic was compliant or not. It is defined based on the following fields : gtm_product_governance_compliance, gtm_product_governance_epic_delays and gtm_stakeholder_governance_closed_tickets.
 {% enddocs %}
 
-{% docs int_jira_issues__gtm_stakeholder_ticket_type %}
+{% docs int_jira_deel_issues__gtm_stakeholder_ticket_type %}
 This filed is used to identify the type of stakeholder this ticket relates to. Currently used only for the GTM JIRA project.
 {% enddocs %}
 
-{% docs int_jira_issues__gtm_stakeholder_governance_team_level_compliance %}
+{% docs int_jira_deel_issues__gtm_stakeholder_governance_team_level_compliance %}
 This field is used only in the GTM JIRA project and with it we can identify on ticket level, if the responsible stakeholder met the compliance criteria or not.
 {% enddocs %}
 
-{% docs int_jira_issues__gtm_product_team %}
+{% docs int_jira_deel_issues__gtm_product_team %}
 The GTM Product team
 {% enddocs %}
 
-{% docs int_jira_issues__gm_contract_id %}
+{% docs int_jira_deel_issues__gm_contract_id %}
 Contract ID for visa being serviced by Global Mobility.
 {% enddocs %}
 
-{% docs int_jira_issues__gm_country %}
+{% docs int_jira_deel_issues__gm_country %}
 Country for visa being serviced by Global Mobility.
 {% enddocs %}
 
-{% docs int_jira_issues__gm_internal_visa %}
+{% docs int_jira_deel_issues__gm_internal_visa %}
 Indicates whether ther visa being serviced by GM is for an internal employee.
 {% enddocs %}
 
-{% docs int_jira_issues__gm_visa_issuance_date %}
+{% docs int_jira_deel_issues__gm_visa_issuance_date %}
 Date the visa was issued by country to beneficiary.
 {% enddocs %}
 
-{% docs int_jira_issues__gm_visa_expiration_date %}
+{% docs int_jira_deel_issues__gm_visa_expiration_date %}
 Date the visa expires.
 {% enddocs %}
 
-{% docs int_jira_issues__gm_pa_fee_invoice_issued_date %}
+{% docs int_jira_deel_issues__gm_pa_fee_invoice_issued_date %}
 Date invoice was issued for the primary applicant fee.
 {% enddocs %}
 
-{% docs int_jira_issues__gm_dep_fee_invoice_issued_date %}
+{% docs int_jira_deel_issues__gm_dep_fee_invoice_issued_date %}
 Date invoice was issued for the per dependent fee.
 {% enddocs %}
 
-{% docs int_jira_issues__gm_doc_fee_invoice_issued_date %}
+{% docs int_jira_deel_issues__gm_doc_fee_invoice_issued_date %}
 Date invoice was issued for the documentation fee.
 {% enddocs %}
 
-{% docs int_jira_issues__gm_cancellation_fee_invoice_issued_date %}
+{% docs int_jira_deel_issues__gm_cancellation_fee_invoice_issued_date %}
 Date invoice was issued for the cancellation fee.
 {% enddocs %}
 
-{% docs int_jira_issues__gm_visa_type_array %}
+{% docs int_jira_deel_issues__gm_visa_type_array %}
 Type of visa being serviced by Global Mobility.
 {% enddocs %}
 
-{% docs int_jira_issues__gm_request_type %}
+{% docs int_jira_deel_issues__gm_request_type %}
 Main-category for  Global Mobility Tickets.
 {% enddocs %}
 
-{% docs int_jira_issues__gm_request_subtype %}
+{% docs int_jira_deel_issues__gm_request_subtype %}
 Sub-category for  Global Mobility Tickets.
 {% enddocs %}
 
-{% docs int_jira_issues__rr_department %}
+{% docs int_jira_deel_issues__rr_department %}
 RR Project: Risk Reporting Project Department  -
 label: Department (RR) -
 Source: JIRA customfield_10125 -
 Business Owner: Jaafar Al Tell.
 {% enddocs %}
 
-{% docs int_jira_issues__rr_what_kind_of_op_risk %}
+{% docs int_jira_deel_issues__rr_what_kind_of_op_risk %}
 RR Project: Risk Reporting Project Kind of Risk  -
 label: What kind of operational risk has occurred? -
 Source: JIRA customfield_10288 -
 Business Owner: Jaafar Al Tell.
 {% enddocs %}
 
-{% docs int_jira_issues__rr_data_breach_has_occured %}
+{% docs int_jira_deel_issues__rr_data_breach_has_occured %}
 RR Project: Risk Reporting Project Data Breach -
 label: Is data breach has occurred? -
 Source: JIRA customfield_10294 -
 Business Owner: Jaafar Al Tell.
 {% enddocs %}
 
-{% docs int_jira_issues__rr_kind_of_third_party_risk %}
+{% docs int_jira_deel_issues__rr_kind_of_third_party_risk %}
 RR Project: Risk Reporting Project Kind of 3rd Party Risk -
 label: What kind of third party risk has occurred? - 
 Source: JIRA customfield_10289 -
 Business Owner: Jaafar Al Tell.
 {% enddocs %}
 
-{% docs int_jira_issues__rr_kind_of_tech_risk %}
+{% docs int_jira_deel_issues__rr_kind_of_tech_risk %}
 RR Project: Risk Reporting Project Kind of tech Risk -
 label: What kind of technology risk has occurred? - 
 Source: JIRA customfield_10290 -
 Business Owner: Jaafar Al Tell.
 {% enddocs %}
 
-{% docs int_jira_issues__rr_kind_of_data_risk %}
+{% docs int_jira_deel_issues__rr_kind_of_data_risk %}
 RR Project: Risk Reporting Project Kind of data Risk -
 label: What kind of data risk has occurred? - 
 Source: JIRA customfield_10291 -
 Business Owner: Jaafar Al Tell.
 {% enddocs %}
 
-{% docs int_jira_issues__rr_kind_of_regulotaroy_risk %}
+{% docs int_jira_deel_issues__rr_kind_of_regulotaroy_risk %}
 RR Project: Risk Reporting Project Kind of regulatory Risk -
 label: What kind of regulatory risk has occurred? - 
 Source: JIRA customfield_10293 -
 Business Owner: Jaafar Al Tell.
 {% enddocs %}
 
-{% docs int_jira_issues__rr_kind_of_data_breach %}
+{% docs int_jira_deel_issues__rr_kind_of_data_breach %}
 RR Project: Risk Reporting Project Kind of Data Breach -
 label: What kind of data breach has occurred? - 
 Source: JIRA customfield_10295 -
 Business Owner: Jaafar Al Tell.
 {% enddocs %}
 
-{% docs int_jira_issues__rr_description_of_impact %}
+{% docs int_jira_deel_issues__rr_description_of_impact %}
 RR Project: Risk Reporting Project Impact Description -
 label: Description of Impact - 
 Source: JIRA customfield_10298 -
 Business Owner: Jaafar Al Tell.
 {% enddocs %}
 
-{% docs int_jira_issues__rr_usd_amount_financial_impact %}
+{% docs int_jira_deel_issues__rr_usd_amount_financial_impact %}
 RR Project: Risk Reporting Project USD Financial Impact -
 label: Do you know the approximate amount in USD for this financial impact? - 
 Source: JIRA customfield_10299 -
 Business Owner: Jaafar Al Tell.
 {% enddocs %}
 
-{% docs int_jira_issues__rr_number_of_users_affected %}
+{% docs int_jira_deel_issues__rr_number_of_users_affected %}
 RR Project: Risk Reporting Project Number of Users Affected -
 label: Do you know the approximate number of users affected by this incident? - 
 Source: JIRA customfield_10301 -
 Business Owner: Jaafar Al Tell.
 {% enddocs %}
 
-{% docs int_jira_issues__rr_impact_type %}
+{% docs int_jira_deel_issues__rr_impact_type %}
 RR Project: Risk Reporting Project Impact Type -
 label: Select the impact type/s that caused by this incident - 
 Source: JIRA customfield_10297 -
 Business Owner: Jaafar Al Tell.
 {% enddocs %}
 
-{% docs int_jira_issues__rr_risk_severity %}
+{% docs int_jira_deel_issues__rr_risk_severity %}
 RR Project: Risk Reporting Project Risk Severity -
 label: Risk Severity - 
 Source: JIRA customfield_10283 -
 Business Owner: Jaafar Al Tell.
 {% enddocs %}
 
-{% docs int_jira_issues__rr_risk_probability %}
+{% docs int_jira_deel_issues__rr_risk_probability %}
 RR Project: Risk Reporting Project Risk Probability -
 label: Risk Probability - 
 Source: JIRA customfield_11356 -
@@ -276,7 +276,7 @@ Source: JIRA customfield_10303 -
 Business Owner: Jaafar Al Tell.
 {% enddocs %}
 
-{% docs int_jira_issues__rr_describe_actions_taken %}
+{% docs int_jira_deel_issues__rr_describe_actions_taken %}
 RR Project: Risk Reporting Project Describe Action taken -
 label: Please describe what actions have been taken - 
 Source: JIRA customfield_10304 -
@@ -290,63 +290,63 @@ Source: JIRA customfield_10305 -
 Business Owner: Jaafar Al Tell.
 {% enddocs %}
 
-{% docs int_jira_issues__rr_final_risk_event_score %}
+{% docs int_jira_deel_issues__rr_final_risk_event_score %}
 RR Project: Risk Reporting Project Final Risk Event Score -
 label: Final Risk Event Score - 
 Source: JIRA  -customfield_12408 - 
 Business Owner: Jaafar Al Tell.
 {% enddocs %}
 
-{% docs int_jira_issues__rr_risk_manager_name %}
+{% docs int_jira_deel_issues__rr_risk_manager_name %}
 RR Project: Risk Reporting Project Risk Manager -
 label: Risk Manager Name - 
 Source: JIRA  -customfield_12479 - 
 Business Owner: Jaafar Al Tell.
 {% enddocs %}
 
-{% docs int_jira_issues__rr_risk_owner_name %}
+{% docs int_jira_deel_issues__rr_risk_owner_name %}
 RR Project: Risk Reporting Project Risk Owner -
 label: Risk Owner Name - 
 Source: JIRA  -customfield_12478 - 
 Business Owner: Jaafar Al Tell.
 {% enddocs %}
 
-{% docs int_jira_issues__rr_mass_terminations %}
+{% docs int_jira_deel_issues__rr_mass_terminations %}
 RR Project: Risk Reporting Project Mass Terminations -
 label: Risk - mass termination - 
 Source: JIRA  -customfield_12436 - 
 Business Owner: Jaafar Al Tell.
 {% enddocs %}
 
-{% docs int_jira_issues__rr_risk_type %}
+{% docs int_jira_deel_issues__rr_risk_type %}
 RR Project: Risk Reporting Project Risk Type -
 label: Risk Type - 
 Source: JIRA  -customfield_10282 - 
 Business Owner: Jaafar Al Tell.
 {% enddocs %}
 
-{% docs int_jira_issues__rr_product_area %}
+{% docs int_jira_deel_issues__rr_product_area %}
 RR Project: Risk Reporting Project Product Area -
 label: Risk Product Area - 
 Source: JIRA  -customfield_10204 - 
 Business Owner: Jaafar Al Tell.
 {% enddocs %}
 
-{% docs int_jira_issues__rr_team %}
+{% docs int_jira_deel_issues__rr_team %}
 RR Project: Risk Reporting Project Risk Team -
 label: Risk Team - 
 Source: JIRA  -customfield_12655 - 
 Business Owner: Jaafar Al Tell.
 {% enddocs %}
 
-{% docs int_jira_issues__rr_slack_channel %}
+{% docs int_jira_deel_issues__rr_slack_channel %}
 RR Project: Risk Reporting Project Risk Slack Channel -
 label: Risk Slack Channel - 
 Source: JIRA  -customfield_11088 - 
 Business Owner: Jaafar Al Tell.
 {% enddocs %}
 
-{% docs int_jira_issues__rr_due_date %}
+{% docs int_jira_deel_issues__rr_due_date %}
 RR Project: Risk Reporting Project Risk Due Date -
 label: Risk Due Date - 
 Source: JIRA  -customfield_10767 - 
@@ -360,56 +360,56 @@ Source: JIRA  -customfield_13678 -
 Business Owner: Jaafar Al Tell.
 {% enddocs %}
 
-{% docs int_jira_issues__cxaa_request_type %}
+{% docs int_jira_deel_issues__cxaa_request_type %}
 CXAA Project: Request Type -
 label: Automations Request Type - 
 Source: JIRA  -customfield_12692 - 
 Business Owner: Juraj Podgajski.
 {% enddocs %}
 
-{% docs int_jira_issues__cxaa_root_cause %}
+{% docs int_jira_deel_issues__cxaa_root_cause %}
 CXAA Project: Root Cause -
 label: Automations Root Cause - 
 Source: JIRA  -customfield_12704 - 
 Business Owner: Juraj Podgajski.
 {% enddocs %}
 
-{% docs int_jira_issues__cxaa_root_cause_comment %}
+{% docs int_jira_deel_issues__cxaa_root_cause_comment %}
 CXAA Project: Root Cause Comment-
 label: Automations Root Cause Comment - 
 Source: JIRA  -customfield_12705 - 
 Business Owner: Juraj Podgajski.
 {% enddocs %}
 
-{% docs int_jira_issues__pf_client %}
+{% docs int_jira_deel_issues__pf_client %}
 Product Feedback Project: Client -
 label: Client - 
 Source: JIRA  -customfield_12721 - 
 Business Owner: Jaafar Al Tell.
 {% enddocs %}
 
-{% docs int_jira_issues__pf_client_admin_link %}
+{% docs int_jira_deel_issues__pf_client_admin_link %}
 Product Feedback Project: Client Admin Link -
 label: Client Admin Link - 
 Source: JIRA  -customfield_12862 - 
 Business Owner: Jaafar Al Tell.
 {% enddocs %}
 
-{% docs int_jira_issues__pf_client_tier %}
+{% docs int_jira_deel_issues__pf_client_tier %}
 Product Feedback Project: Client Admin Link -
 label: Client Tier - 
 Source: JIRA  -customfield_12722 - 
 Business Owner: Jaafar Al Tell.
 {% enddocs %}
 
-{% docs int_jira_issues__pf_client_arr %}
+{% docs int_jira_deel_issues__pf_client_arr %}
 Product Feedback Project: Client ARR -
 label: Client ARR - 
 Source: JIRA  -customfield_12864 - 
 Business Owner: Jaafar Al Tell.
 {% enddocs %}
 
-{% docs int_jira_issues__pf_churn_risk_score %}
+{% docs int_jira_deel_issues__pf_churn_risk_score %}
 Product Feedback Project: Churn Risk Score -
 label: Churn Risk Score - 
 Source: JIRA  -customfield_12730 - 
@@ -423,224 +423,224 @@ Source: JIRA  -customfield_12731 -
 Business Owner: Jaafar Al Tell.
 {% enddocs %}
 
-{% docs int_jira_issues__pf_description %}
+{% docs int_jira_deel_issues__pf_description %}
 Product Feedback Project: Description -
 label: Description - 
 Source: JIRA  -description - 
 Business Owner: Jaafar Al Tell.
 {% enddocs %}
 
-{% docs int_jira_issues__pf_desired_solution %}
+{% docs int_jira_deel_issues__pf_desired_solution %}
 Product Feedback Project: Desired Solution -
 label: Desired Solution - 
 Source: JIRA  -customfield_12726 - 
 Business Owner: Jaafar Al Tell.
 {% enddocs %}
 
-{% docs int_jira_issues__pf_csm_priority_score %}
+{% docs int_jira_deel_issues__pf_csm_priority_score %}
 Product Feedback Project: CSM Priority Score -
 label: CSM Priority Score - 
 Source: JIRA  -customfield_12725 - 
 Business Owner: Jaafar Al Tell.
 {% enddocs %}
 
-{% docs int_jira_issues__pf_csm_priority_justification %}
+{% docs int_jira_deel_issues__pf_csm_priority_justification %}
 Product Feedback Project: CSM Priority Justification -
 label: CSM Priority Justification - 
 Source: JIRA  -customfield_12727 - 
 Business Owner: Jaafar Al Tell.
 {% enddocs %}
 
-{% docs int_jira_issues__pf_product_vertical %}
+{% docs int_jira_deel_issues__pf_product_vertical %}
 Product Feedback Project: Product Vertical -
 label: Product Vertical - 
 Source: JIRA  -customfield_12732 - 
 Business Owner: Jaafar Al Tell.
 {% enddocs %}
 
-{% docs int_jira_issues__pf_business_unit %}
+{% docs int_jira_deel_issues__pf_business_unit %}
 Product Feedback Project: Business Unit -
 label: Business Unit - 
 Source: JIRA  -customfield_12733 - 
 Business Owner: Jaafar Al Tell.
 {% enddocs %}
 
-{% docs int_jira_issues__pf_feature_location %}
+{% docs int_jira_deel_issues__pf_feature_location %}
 Product Feedback Project: Feature location/page/link -
 label: Feature location/page/link - 
 Source: JIRA  -customfield_12734 - 
 Business Owner: Jaafar Al Tell.
 {% enddocs %}
 
-{% docs int_jira_issues__pf_possible_disadvantages %}
+{% docs int_jira_deel_issues__pf_possible_disadvantages %}
 Product Feedback Project: Possible Disadvantages -
 label: Possible Disadvantages - 
 Source: JIRA  -customfield_12735 - 
 Business Owner: Jaafar Al Tell.
 {% enddocs %}
 
-{% docs int_jira_issues__pf_jira_zd_link %}
+{% docs int_jira_deel_issues__pf_jira_zd_link %}
 Product Feedback Project: JIRA/ZD/Slack/Loom link -
 label: JIRA/ZD/Slack/Loom link - 
 Source: JIRA  -customfield_12737 - 
 Business Owner: Jaafar Al Tell.
 {% enddocs %}
 
-{% docs int_jira_issues__pf_growth_opp %}
+{% docs int_jira_deel_issues__pf_growth_opp %}
 Product Feedback Project: Growth opportunity -
 label: Growth opportunity - 
 Source: JIRA  -customfield_12738 - 
 Business Owner: Jaafar Al Tell.
 {% enddocs %}
 
-{% docs int_jira_issues__pf_due_date %}
+{% docs int_jira_deel_issues__pf_due_date %}
 Product Feedback Project: Due Date -
 label: Due Date - 
 Source: JIRA  -duedate - 
 Business Owner: Jaafar Al Tell.
 {% enddocs %}
 
-{% docs int_jira_issues__pf_timestamp %}
+{% docs int_jira_deel_issues__pf_timestamp %}
 Product Feedback Project: Timestamp -
 label: Timestamp - 
 Source: JIRA  -customfield_12894 - 
 Business Owner: Jaafar Al Tell.
 {% enddocs %}
 
-{% docs int_jira_issues__pf_reporter_team %}
+{% docs int_jira_deel_issues__pf_reporter_team %}
 Product Feedback Project: Reporter Team -
 label: Reporter Team - 
 Source: JIRA  -customfield_12915 - 
 Business Owner: Jaafar Al Tell.
 {% enddocs %}
 
-{% docs int_jira_issues__pf_product_team %}
+{% docs int_jira_deel_issues__pf_product_team %}
 Product Feedback Project: Product Team -
 label: Product Team - 
 Source: JIRA  -customfield_12773 - 
 Business Owner: Jaafar Al Tell.
 {% enddocs %}
 
-{% docs int_jira_issues__pf_product_category %}
+{% docs int_jira_deel_issues__pf_product_category %}
 Product Feedback Project: Product Category -
 label: Product Category - 
 Source: JIRA  -customfield_12729 - 
 Business Owner: Jaafar Al Tell.
 {% enddocs %}
 
-{% docs int_jira_issues__opsf_business_unit %}
+{% docs int_jira_deel_issues__opsf_business_unit %}
 POST OPS Feedback Project: Business Unit/Functional Team -
 label: Business Unit/Functional Team - 
 Source: JIRA  -customfield_12814 - 
 Business Owner: Jaafar Al Tell.
 {% enddocs %}
 
-{% docs int_jira_issues__opsf_churn_risk_score %}
+{% docs int_jira_deel_issues__opsf_churn_risk_score %}
 POST OPS Feedback Project: Churn Risk Score -
 label: Churn Risk Score - 
 Source: JIRA  -customfield_12817 - 
 Business Owner: Jaafar Al Tell.
 {% enddocs %}
 
-{% docs int_jira_issues__opsf_type_of_issue %}
+{% docs int_jira_deel_issues__opsf_type_of_issue %}
 POST OPS Feedback Project: Type of Issue -
 label: Type of Issue - 
 Source: JIRA  -customfield_12890 - 
 Business Owner: Jaafar Al Tell.
 {% enddocs %}
 
-{% docs int_jira_issues__opsf_issue_manager %}
+{% docs int_jira_deel_issues__opsf_issue_manager %}
 POST OPS Feedback Project: Issue Manager -
 label: Issue Manager - 
 Source: JIRA  -customfield_12918 - 
 Business Owner: Jaafar Al Tell.
 {% enddocs %}
 
-{% docs int_jira_issues__opsf_issue_owner %}
+{% docs int_jira_deel_issues__opsf_issue_owner %}
 POST OPS Feedback Project: Issue Owner -
 label: Issue Owner - 
 Source: JIRA  -customfield_12917 - 
 Business Owner: Jaafar Al Tell.
 {% enddocs %}
 
-{% docs int_jira_issues__opsf_program %}
+{% docs int_jira_deel_issues__opsf_program %}
 POST OPS Feedback Project: Program -
 label: Program - 
 Source: JIRA  -customfield_12921 - 
 Business Owner: Jaafar Al Tell.
 {% enddocs %}
 
-{% docs int_jira_issues__opsf_simplesat_id %}
+{% docs int_jira_deel_issues__opsf_simplesat_id %}
 POST OPS Feedback Project: Simplesat ID -
 label: Simplesat ID - 
 Source: JIRA  -customfield_12944 - 
 Business Owner: Jaafar Al Tell.
 {% enddocs %}
 
-{% docs int_jira_issues__opsf_nps_issue_type %}
+{% docs int_jira_deel_issues__opsf_nps_issue_type %}
 POST OPS Feedback Project: NPS Issue Type -
 label: NPS Issue Type - 
 Source: JIRA  -customfield_12942 - 
 Business Owner: Jaafar Al Tell.
 {% enddocs %}
 
-{% docs int_jira_issues__opsf_nps_score %}
+{% docs int_jira_deel_issues__opsf_nps_score %}
 POST OPS Feedback Project: NPS Score -
 label: NPS Score - 
 Source: JIRA  -customfield_12943 - 
 Business Owner: Jaafar Al Tell.
 {% enddocs %}
 
-{% docs int_jira_issues__opsf_nps_status %}
+{% docs int_jira_deel_issues__opsf_nps_status %}
 POST OPS Feedback Project: NPS Status -
 label: NPS Status - 
 Source: JIRA  -customfield_12948 - 
 Business Owner: Jaafar Al Tell.
 {% enddocs %}
 
-{% docs int_jira_issues__opsf_nps_user_comment %}
+{% docs int_jira_deel_issues__opsf_nps_user_comment %}
 POST OPS Feedback Project: NPS User Comment -
 label: NPS User Comment - 
 Source: JIRA  -customfield_12945 - 
 Business Owner: Jaafar Al Tell.
 {% enddocs %}
 
-{% docs int_jira_issues__opsf_client_name %}
+{% docs int_jira_deel_issues__opsf_client_name %}
 POST OPS Feedback Project: Client Name -
 label: Client Name - 
 Source: JIRA  -customfield_10577 - 
 Business Owner: Jaafar Al Tell.
 {% enddocs %}
 
-{% docs int_jira_issues__opsf_client_segment %}
+{% docs int_jira_deel_issues__opsf_client_segment %}
 POST OPS Feedback Project: Client Segment -
 label: Client Segment - 
 Source: JIRA  -customfield_13699 - 
 Business Owner: Jaafar Al Tell.
 {% enddocs %}
 
-{% docs int_jira_issues__opsf_issue_category %}
+{% docs int_jira_deel_issues__opsf_issue_category %}
 POST OPS Feedback Project: Issue Category -
 label: Issue Category - 
 Source: JIRA  -customfield_13167 - 
 Business Owner: Jaafar Al Tell.
 {% enddocs %}
 
-{% docs int_jira_issues__opsf_arr %}
+{% docs int_jira_deel_issues__opsf_arr %}
 POST OPS Feedback Project: Client ARR -
 label: Client ARR - 
 Source: JIRA  -customfield_12196 - 
 Business Owner: Jaafar Al Tell.
 {% enddocs %}
 
-{% docs int_jira_issues__opsf_org_id %}
+{% docs int_jira_deel_issues__opsf_org_id %}
 POST OPS Feedback Project: Org ID -
 label: Org ID - 
 Source: JIRA  -customfield_12837 - 
 Business Owner: Jaafar Al Tell.
 {% enddocs %}
 
-{% docs int_jira_issues__opsf_admin_org_link %}
+{% docs int_jira_deel_issues__opsf_admin_org_link %}
 POST OPS Feedback Project: Org Link -
 label: Org Link - 
 Source: JIRA  -customfield_12869 - 
@@ -654,63 +654,63 @@ Source: JIRA  -customfield_13706 -
 Business Owner: Jaafar Al Tell.
 {% enddocs %}
 
-{% docs int_jira_issues__opsf_vitally_note_link %}
+{% docs int_jira_deel_issues__opsf_vitally_note_link %}
 POST OPS Feedback Project: Vitally Note Link -
 label: Vitally Note Link - 
 Source: JIRA  -customfield_13708 - 
 Business Owner: Jaafar Al Tell.
 {% enddocs %}
 
-{% docs int_jira_issues__opsf_escalation_outcome %}
+{% docs int_jira_deel_issues__opsf_escalation_outcome %}
 POST OPS Feedback Project: Escalation Outcome -
 label: Escalation Outcome - 
 Source: JIRA  -customfield_13753 - 
 Business Owner: Jaafar Al Tell.
 {% enddocs %}
 
-{% docs int_jira_issues__opsf_employee_full_name %}
+{% docs int_jira_deel_issues__opsf_employee_full_name %}
 POST OPS Feedback Project: Employee Full Name -
 label: Employee Full Name - 
 Source: JIRA  -customfield_10513 - 
 Business Owner: Jaafar Al Tell.
 {% enddocs %}
 
-{% docs int_jira_issues__psd_payroll_root_cause %}
+{% docs int_jira_deel_issues__psd_payroll_root_cause %}
 PSD Payroll Service Desk: Payroll Root Cause -
 label: Payroll Root Cause - 
 Source: JIRA  -customfield_11210 - 
 Business Owner: Roman Kowalski.
 {% enddocs %}
 
-{% docs int_jira_issues__psd_initial_ticket_quality %}
+{% docs int_jira_deel_issues__psd_initial_ticket_quality %}
 PSD Payroll Service Desk: Payroll Ticket Quality -
 label: Payroll Ticket Quality - 
 Source: JIRA  -customfield_10940 - 
 Business Owner: Roman Kowalski.
 {% enddocs %}
 
-{% docs int_jira_issues__psd_quality_label_reason %}
+{% docs int_jira_deel_issues__psd_quality_label_reason %}
 PSD Payroll Service Desk: Payroll Quality label reason -
 label: Quality label reason - 
 Source: JIRA  -customfield_12981 - 
 Business Owner: Roman Kowalski.
 {% enddocs %}
 
-{% docs int_jira_issues__payroll_product_area %}
+{% docs int_jira_deel_issues__payroll_product_area %}
 OSHD Service Desk: Payroll Product Area -
 label: Payroll Product Area - 
 Source: JIRA  -customfield_10938 - 
 Business Owner: .
 {% enddocs %}
 
-{% docs int_jira_issues__global_payroll_area %}
+{% docs int_jira_deel_issues__global_payroll_area %}
 OSHD Service Desk: Global Payroll Area -
 label: Global Payroll Area - 
 Source: JIRA  -customfield_11225 - 
 Business Owner: .
 {% enddocs %}
 
-{% docs int_jira_issues__main_category_global_payroll %}
+{% docs int_jira_deel_issues__main_category_global_payroll %}
 OSHD Service Desk: Main Category Global Payroll -
 label: Main Category Global Payroll - 
 Source: JIRA  -customfield_10777 - 
@@ -724,21 +724,21 @@ Source: JIRA  -customfield_11226 -
 Business Owner: .
 {% enddocs %}
 
-{% docs int_jira_issues__payroll_month %}
+{% docs int_jira_deel_issues__payroll_month %}
 OSHD Service Desk: Payroll Month -
 label: Payroll Month - 
 Source: JIRA  -customfield_10310 - 
 Business Owner: .
 {% enddocs %}
 
-{% docs int_jira_issues__payroll_year %}
+{% docs int_jira_deel_issues__payroll_year %}
 OSHD Service Desk: Payroll Year -
 label: Payroll Year - 
 Source: JIRA  -customfield_10903 - 
 Business Owner: .
 {% enddocs %}
 
-{% docs int_jira_issues__bug_discovered_on %}
+{% docs int_jira_deel_issues__bug_discovered_on %}
 Service Desk: Bug Discovered On -
 label: Bug Discovered On: Indicates the environment where the bug was found - 
 Source: JIRA  -customfield_10079 - 
@@ -752,42 +752,42 @@ Source: JIRA  -customfield_12411 -
 Business Owner: .
 {% enddocs %}
 
-{% docs int_jira_issues__assigned_region_legal %}
+{% docs int_jira_deel_issues__assigned_region_legal %}
 Service Desk: Region assigned by Legal Team-
 label: Region Legal - 
 Source: JIRA  -customfield_10316 - 
 Business Owner: .
 {% enddocs %}
 
-{% docs int_jira_issues__all_countries %}
+{% docs int_jira_deel_issues__all_countries %}
 Service Desk: All Countries Multiselect -
 label: All Countries - 
 Source: JIRA  -customfield_10808 - 
 Business Owner: Mateus Meneghini.
 {% enddocs %}
 
-{% docs int_jira_issues__is_customer_request %}
+{% docs int_jira_deel_issues__is_customer_request %}
 Service Desk: True if it is a Customer Request -
 label: Is Customer Request? - 
 Source: JIRA  -customfield_10732 - 
 Business Owner: .
 {% enddocs %}
 
-{% docs int_jira_issues__ea_redlines %}
+{% docs int_jira_deel_issues__ea_redlines %}
 Service Desk: EA Redlines -
 label: EA Redlines - 
 Source: JIRA  -customfield_11154 - 
 Business Owner: .
 {% enddocs %}
 
-{% docs int_jira_issues__has_code_changes %}
+{% docs int_jira_deel_issues__has_code_changes %}
 Service Desk: True if it has a github commit/merge linked to the JIRA Issue -
 label: Has Code Changes? - 
 Source: JIRA  -customfield_10000 - 
 Business Owner: .
 {% enddocs %}
 
-{% docs int_jira_issues__oshd_tier %}
+{% docs int_jira_deel_issues__oshd_tier %}
 OSHD Service Desk: OSHD Tier -
 label: OSHD Tier - 
 Source: JIRA  -customfield_11048 - 
@@ -801,161 +801,161 @@ Source: JIRA  -customfield_11049 -
 Business Owner: .
 {% enddocs %}
 
-{% docs int_jira_issues__oshd_cause %}
+{% docs int_jira_deel_issues__oshd_cause %}
 OSHD Service Desk: OSHD Cause -
 label: OSHD Cause - 
 Source: JIRA  -customfield_10672 - 
 Business Owner: .
 {% enddocs %}
 
-{% docs int_jira_issues__oshd_issue_sub_category %}
+{% docs int_jira_deel_issues__oshd_issue_sub_category %}
 OSHD Service Desk: OSHD Issue Subcategory -
 label: OSHD Issue Subcategory - 
 Source: JIRA  -customfield_11136 - 
 Business Owner: .
 {% enddocs %}
 
-{% docs int_jira_issues__oshd_notes %}
+{% docs int_jira_deel_issues__oshd_notes %}
 OSHD Service Desk: OSHD Issue Notes -
 label: OSHD Issue Notes - 
 Source: JIRA  -customfield_11053 - 
 Business Owner: .
 {% enddocs %}
 
-{% docs int_jira_issues__sop_team %}
+{% docs int_jira_deel_issues__sop_team %}
 Service Desk: SOP Team -
 label: SOP Team - 
 Source: JIRA  -customfield_12657 - 
 Business Owner: .
 {% enddocs %}
 
-{% docs int_jira_issues__sop_escalate_to %}
+{% docs int_jira_deel_issues__sop_escalate_to %}
 Service Desk: SOP Escalate To -
 label: SOP Escalate To - 
 Source: JIRA  -customfield_12656 - 
 Business Owner: .
 {% enddocs %}
 
-{% docs int_jira_issues__is_this_for_eor_or_gp %}
+{% docs int_jira_deel_issues__is_this_for_eor_or_gp %}
 OSHD Service Desk: Is this for EOR or GP? -
 label: OSHD Is this for EOR or GP? - 
 Source: JIRA  -customfield_12469 - 
 Business Owner: .
 {% enddocs %}
 
-{% docs int_jira_issues__oshd_team_handling %}
+{% docs int_jira_deel_issues__oshd_team_handling %}
 OSHD Service Desk: Team Handling -
 label: Team Handling - 
 Source: JIRA  -customfield_10485 - 
 Business Owner: .
 {% enddocs %}
 
-{% docs int_jira_issues__client_name_requester %}
+{% docs int_jira_deel_issues__client_name_requester %}
 Service Desk: Client Name Requester -
 label: Client Name Requester - 
 Source: JIRA  -customfield_10172 - 
 Business Owner: .
 {% enddocs %}
 
-{% docs int_jira_issues__ticket_start_date %}
+{% docs int_jira_deel_issues__ticket_start_date %}
 Service Desk: Ticket Start Date -
 label: Ticket Start Date - 
 Source: JIRA  -customfield_10015 - 
 Business Owner: .
 {% enddocs %}
 
-{% docs int_jira_issues__impact_field %}
+{% docs int_jira_deel_issues__impact_field %}
 Service Desk: Impact Field -
 label: Impact Field - 
 Source: JIRA  -customfield_10393 - 
 Business Owner: .
 {% enddocs %}
 
-{% docs int_jira_issues__target_kpi %}
+{% docs int_jira_deel_issues__target_kpi %}
 Service Desk: Target KPI -
 label: Target KPI - 
 Source: JIRA  -customfield_10391 - 
 Business Owner: .
 {% enddocs %}
 
-{% docs int_jira_issues__ticket_size %}
+{% docs int_jira_deel_issues__ticket_size %}
 Service Desk: Ticket Size -
 label: Ticket Size - 
 Source: JIRA  -customfield_10390 - 
 Business Owner: .
 {% enddocs %}
 
-{% docs int_jira_issues__legal_request_type %}
+{% docs int_jira_deel_issues__legal_request_type %}
 Service Desk: Legal Request Type -
 label: Legal Request Type - 
 Source: JIRA  -customfield_10203 or  customfield_10412- 
 Business Owner: .
 {% enddocs %}
 
-{% docs int_jira_issues__incorrectly_requested %}
+{% docs int_jira_deel_issues__incorrectly_requested %}
 Service Desk: When ticket is declined, indicates to which team should have been requested instead -
 label: Incorrectly Requested - Which Team should have received it instead - 
 Source: JIRA  -customfield_10413- 
 Business Owner: .
 {% enddocs %}
 
-{% docs int_jira_issues__corresponding_type_of_this_request %}
+{% docs int_jira_deel_issues__corresponding_type_of_this_request %}
 Service Desk: Type of Request defined in Issue -
 label: Corresponding Type of Request - 
 Source: JIRA  -customfield_10411- 
 Business Owner: .
 {% enddocs %}
 
-{% docs int_jira_issues__oshd_gap_type %}
+{% docs int_jira_deel_issues__oshd_gap_type %}
 Service Desk: Indicates the type of gap - product, ops, knowledge or none that keeps agent from resolving the ticket -
 label: OSHD Gap Type - 
 Source: JIRA  -customfield_10411- 
 Business Owner: .
 {% enddocs %}
 
-{% docs int_jira_issues__oshd_is_bug %}
+{% docs int_jira_deel_issues__oshd_is_bug %}
 Service Desk: Field in OSHD to determine if issue is a Bug -
 label: OSHD is Bug? - 
 Source: JIRA  -customfield_10437- 
 Business Owner: .
 {% enddocs %}
 
-{% docs int_jira_issues__team_owning_the_request %}
+{% docs int_jira_deel_issues__team_owning_the_request %}
 Service Desk: Team Owner defined inside Issue -
 label: Team Owning the request - 
 Source: JIRA  -customfield_10416- 
 Business Owner: .
 {% enddocs %}
 
-{% docs int_jira_issues__deel_user_profile_id %}
+{% docs int_jira_deel_issues__deel_user_profile_id %}
 Service Desk: Deel User Profile ID coming from vitally -
 label: Deel User Profile ID (Vitally) - 
 Source: JIRA  -customfield_10645- 
 Business Owner: .
 {% enddocs %}
 
-{% docs int_jira_issues__admin_link_to_the_profile %}
+{% docs int_jira_deel_issues__admin_link_to_the_profile %}
 Service Desk: Admin Link to the profile ID -
 label: Admin Link to the profile ID - 
 Source: JIRA  -customfield_10645- 
 Business Owner: .
 {% enddocs %}
 
-{% docs int_jira_issues__oshd_request_type2 %}
+{% docs int_jira_deel_issues__oshd_request_type2 %}
 Service Desk: Indicates the request type of Jira ticket. -
 label: OSHD Request Type - 
 Source: JIRA  -customfield_10010- 
 Business Owner: .
 {% enddocs %}
 
-{% docs int_jira_issues__withdrawal_currency %}
+{% docs int_jira_deel_issues__withdrawal_currency %}
 Service Desk: Withdrawal Currency. -
 label: Withdrawal Currency - 
 Source: JIRA  -customfield_10685- 
 Business Owner: .
 {% enddocs %}
 
-{% docs int_jira_issues__eor_main_category %}
+{% docs int_jira_deel_issues__eor_main_category %}
 Service Desk: EOR Main Category. -
 label: EOR Main Category - 
 Source: JIRA  -customfield_10627- 
@@ -983,14 +983,14 @@ Source: JIRA  -customfield_10736-
 Business Owner: .
 {% enddocs %}
 
-{% docs int_jira_issues__hat_type_of_access_is_required_author_name %}
+{% docs int_jira_deel_issues__hat_type_of_access_is_required_author_name %}
 Service Desk: User that Completed the field What Type of Access is Required. -
 label: What Type of Access is Required Author Name - 
 Source: JIRA  -customfield_10736- 
 Business Owner: .
 {% enddocs %}
 
-{% docs int_jira_issues__reasons_for_handover %}
+{% docs int_jira_deel_issues__reasons_for_handover %}
 Service Desk: Reasons for Handover -
 label: Reasons for Handover - 
 Source: JIRA  -customfield_10910- 
@@ -1004,77 +1004,77 @@ Source: JIRA  -customfield_10910-
 Business Owner: .
 {% enddocs %}
 
-{% docs int_jira_issues__contractor_name %}
+{% docs int_jira_deel_issues__contractor_name %}
 Service Desk: Contractor Name -
 label: Contractor Name - 
 Source: JIRA  -customfield_10213- 
 Business Owner: .
 {% enddocs %}
 
-{% docs int_jira_issues__amount_to_be_refunded %}
+{% docs int_jira_deel_issues__amount_to_be_refunded %}
 Service Desk: Amount to be Refunded -
 label: Amount to be Refunded - 
 Source: JIRA  -customfield_10745- 
 Business Owner: .
 {% enddocs %}
 
-{% docs int_jira_issues__contract_oid %}
+{% docs int_jira_deel_issues__contract_oid %}
 Service Desk: Contract OID -
 label: Contract OID - 
 Source: JIRA  -customfield_10384- 
 Business Owner: .
 {% enddocs %}
 
-{% docs int_jira_issues__admin_contract_link %}
+{% docs int_jira_deel_issues__admin_contract_link %}
 Service Desk: Admin Contract Link -
 label: Admin Contract Link - 
 Source: JIRA  -customfield_10678- 
 Business Owner: .
 {% enddocs %}
 
-{% docs int_jira_issues__customer_tier %}
+{% docs int_jira_deel_issues__customer_tier %}
 Service Desk: Customer Tier -
 label: Customer Tier - 
 Source: JIRA  -customfield_11253- 
 Business Owner: .
 {% enddocs %}
 
-{% docs int_jira_issues__product_line_assignment %}
+{% docs int_jira_deel_issues__product_line_assignment %}
 Service Desk: Product Line Assignement -
 label: Product Line Assignement  - 
 Source: JIRA  -customfield_10410- 
 Business Owner: .
 {% enddocs %}
 
-{% docs int_jira_issues__was_this_false_alarm %}
+{% docs int_jira_deel_issues__was_this_false_alarm %}
 Service Desk: True is it was a false alarm -
 label: Was this a False Alarm?  - 
 Source: JIRA  -customfield_10835- 
 Business Owner: .
 {% enddocs %}
 
-{% docs int_jira_issues__components_health %}
+{% docs int_jira_deel_issues__components_health %}
 Service Desk: Components Health -
 label: Components Health  - 
 Source: JIRA  -customfield_12384- 
 Business Owner: .
 {% enddocs %}
 
-{% docs int_jira_issues__des_figma_status %}
+{% docs int_jira_deel_issues__des_figma_status %}
 Service Desk: Figma Status -
 label: Figma Status  - 
 Source: JIRA  -customfield_12452- 
 Business Owner: .
 {% enddocs %}
 
-{% docs int_jira_issues__des_deel_ui_status %}
+{% docs int_jira_deel_issues__des_deel_ui_status %}
 Service Desk: Figma UI Status -
 label: Figma UI Status  - 
 Source: JIRA  -customfield_12453- 
 Business Owner: .
 {% enddocs %}
 
-{% docs int_jira_issues__des_documentation_status %}
+{% docs int_jira_deel_issues__des_documentation_status %}
 Service Desk: Figma Documentation Status -
 label: Figma Documentation Status  - 
 Source: JIRA  -customfield_12454- 
@@ -1088,70 +1088,70 @@ Source: JIRA  -customfield_11145-
 Business Owner: .
 {% enddocs %}
 
-{% docs int_jira_issues__onhold_on_other_team %}
+{% docs int_jira_deel_issues__onhold_on_other_team %}
 Service Desk: On Hold on Other team -
 label: On Hold on Other team - 
 Source: JIRA  -customfield_11025- 
 Business Owner: .
 {% enddocs %}
 
-{% docs int_jira_issues__story_points %}
+{% docs int_jira_deel_issues__story_points %}
 Service Desk: Issue Story Points -
 label: Issue Story Points - 
 Source: JIRA  -customfield_10026- 
 Business Owner: .
 {% enddocs %}
 
-{% docs int_jira_issues__issue_category %}
+{% docs int_jira_deel_issues__issue_category %}
 Service Desk: Issue Category -
 label: Issue Category - 
 Source: JIRA  -customfield_10080- 
 Business Owner: .
 {% enddocs %}
 
-{% docs int_jira_issues__contractor_email %}
+{% docs int_jira_deel_issues__contractor_email %}
 Service Desk: Contractor Email -
 label: Contractor Email - 
 Source: JIRA  -customfield_10136 or customfield_10197- 
 Business Owner: .
 {% enddocs %}
 
-{% docs int_jira_issues__withdrawal_provider %}
+{% docs int_jira_deel_issues__withdrawal_provider %}
 Service Desk: Withdrawal Provider -
 label: Withdrawal Provider - 
 Source: JIRA  -customfield_10459- 
 Business Owner: .
 {% enddocs %}
 
-{% docs int_jira_issues__zd_escalator %}
+{% docs int_jira_deel_issues__zd_escalator %}
 Service Desk: User who Escalated Zendesk Ticket -
 label: Zendesk Ticket Escalator Name - 
 Source: JIRA  -customfield_10879- 
 Business Owner: .
 {% enddocs %}
 
-{% docs int_jira_issues__zd_escalator_team %}
+{% docs int_jira_deel_issues__zd_escalator_team %}
 Service Desk: Team of the User who Escalated Zendesk Ticket -
 label: Zendesk Ticket Escalator Team - 
 Source: JIRA  -customfield_10879- 
 Business Owner: .
 {% enddocs %}
 
-{% docs int_jira_issues__zd_escalator_pod %}
+{% docs int_jira_deel_issues__zd_escalator_pod %}
 Service Desk: POD of the User who Escalated Zendesk Ticket -
 label: Zendesk Ticket Escalator POD - 
 Source: JIRA  -customfield_10879- 
 Business Owner: .
 {% enddocs %}
 
-{% docs int_jira_issues__zd_escalator_age %}
+{% docs int_jira_deel_issues__zd_escalator_age %}
 Service Desk: Deel Age of the User who Escalated Zendesk Ticket -
 label: Zendesk Ticket Escalator Deel Age - 
 Source: JIRA  -customfield_10879- 
 Business Owner: .
 {% enddocs %}
 
-{% docs int_jira_issues__sla_target_end %}
+{% docs int_jira_deel_issues__sla_target_end %}
 Service Desk: SLA Target End -
 label: SLA Target End - 
 Source: JIRA  -customfield_10023- 
@@ -1172,42 +1172,42 @@ Source: JIRA  -customfield_11167-
 Business Owner: .
 {% enddocs %}
 
-{% docs int_jira_issues__fincrime_accounts_count %}
+{% docs int_jira_deel_issues__fincrime_accounts_count %}
 Service Desk: Numerical field which indicates the number of accounts being reviewed in the ticket -
 label: Fincrime Account Count - 
 Source: JIRA  -customfield_10667- 
 Business Owner: .
 {% enddocs %}
 
-{% docs int_jira_issues__decline_reason %}
+{% docs int_jira_deel_issues__decline_reason %}
 Service Desk: Reason for Declining the Issue -
 label: Reason for Declining the Issue - 
 Source: JIRA  -customfield_10403 or customfield_10405- 
 Business Owner: .
 {% enddocs %}
 
-{% docs int_jira_issues__employment_country %}
+{% docs int_jira_deel_issues__employment_country %}
 Service Desk: Employment Country -
 label: Employment Country - 
 Source: JIRA  -customfield_10494 or customfield_10808- 
 Business Owner: .
 {% enddocs %}
 
-{% docs int_jira_issues__oshd_country %}
+{% docs int_jira_deel_issues__oshd_country %}
 Service Desk: OSHD Country -
 label: OSHD Country - 
 Source: JIRA  -customfield_10167- 
 Business Owner: .
 {% enddocs %}
 
-{% docs int_jira_issues__customer_size %}
+{% docs int_jira_deel_issues__customer_size %}
 Service Desk: Customer Size -
 label: Customer Size - 
 Source: JIRA  -customfield_11306- 
 Business Owner: .
 {% enddocs %}
 
-{% docs int_jira_issues__ec_team %}
+{% docs int_jira_deel_issues__ec_team %}
 Service Desk: EOR COmpliance Team -
 label: EOR COmpliance Team - 
 Source: JIRA  -customfield_13780- 
@@ -1228,25 +1228,25 @@ Source: JIRA  -customfield_13819-
 Business Owner: .
 {% enddocs %}
 
-{% docs int_jira_issues__global_mobility_quarter %}
+{% docs int_jira_deel_issues__global_mobility_quarter %}
 Service Desk: Global Mobility Quarter -
 Source: JIRA  -customfield_13517- 
 Business Owner: .
 {% enddocs %}
 
-{% docs int_jira_issues__global_mobility_work_type %}
+{% docs int_jira_deel_issues__global_mobility_work_type %}
 Service Desk: Global Mobility Work Type -
 Source: JIRA  -customfield_13518- 
 Business Owner: .
 {% enddocs %}
 
-{% docs int_jira_issues__global_mobility_bug_type %}
+{% docs int_jira_deel_issues__global_mobility_bug_type %}
 Service Desk: Global Mobility Bug Type -
 Source: JIRA  -customfield_13518- 
 Business Owner: .
 {% enddocs %}
 
-{% docs int_jira_issues__first_assigned_at %}
+{% docs int_jira_deel_issues__first_assigned_at %}
 Service Desk: First event where field_id = 'Assignee' -
 Source: JIRA  -assignee field first update from issue_field_history_fields - 
 Business Owner: .
@@ -1258,97 +1258,97 @@ Source: JIRA  -customfield_11025 from issue_field_history_fields -
 Business Owner: .
 {% enddocs %}
 
-{% docs int_jira_issues__was_escalated %}
+{% docs int_jira_deel_issues__was_escalated %}
 Service Desk:  Escalation Status -
-Source: JIRA  -int_jira_changelogs_fields - 
+Source: JIRA  -int_jira_deel_changelogs_fields - 
 Business Owner: .
 {% enddocs %}
 
-{% docs int_jira_issues__was_escalated_at %}
+{% docs int_jira_deel_issues__was_escalated_at %}
 Service Desk:  Escalation Timestamp -
-Source: JIRA  -int_jira_changelogs_fields - 
+Source: JIRA  -int_jira_deel_changelogs_fields - 
 Business Owner: .
 {% enddocs %}
 
-{% docs int_jira_issues__times_reopened %}
+{% docs int_jira_deel_issues__times_reopened %}
 Service Desk:  Indicates the number of times an Issue was  in Status "Reopened" -
-Source: JIRA  -int_jira_changelogs_fields - 
+Source: JIRA  -int_jira_deel_changelogs_fields - 
 Business Owner: .
 {% enddocs %}
 
 {% docs int_jira_isues__was_ever_on_3rd_party_enquiry_status %}
 Service Desk:  Yes if issue was ever on 'Enquiry' Status (Escalated to PSP) -
-Source: JIRA  -int_jira_changelogs_fields - 
+Source: JIRA  -int_jira_deel_changelogs_fields - 
 Business Owner: .
 {% enddocs %}
 
-{% docs int_jira_issues__last_field_update_date %}
+{% docs int_jira_deel_issues__last_field_update_date %}
 Service Desk:  Last Field Update Timestamp -
-Source: JIRA  -int_jira_changelogs_fields - 
+Source: JIRA  -int_jira_deel_changelogs_fields - 
 Business Owner: .
 {% enddocs %}
 
-{% docs int_jira_issues__number_of_assignees %}
+{% docs int_jira_deel_issues__number_of_assignees %}
 Service Desk:  # of users that have been assigned to the issue -
-Source: JIRA  -int_jira_changelogs_fields - 
+Source: JIRA  -int_jira_deel_changelogs_fields - 
 Business Owner: .
 {% enddocs %}
 
-{% docs int_jira_issues__team_handling %}
+{% docs int_jira_deel_issues__team_handling %}
 Service Desk:  Team Handling the Issue -
 Source: JIRA  -Team Handling field - 
 Business Owner: .
 {% enddocs %}
 
-{% docs int_jira_issues__high_value %}
+{% docs int_jira_deel_issues__high_value %}
 Service Desk:  Value of the Issue: Internal or External -
 Source: JIRA  -High Value field - 
 Business Owner: .
 {% enddocs %}
 
-{% docs int_jira_issues__escalated_to %}
+{% docs int_jira_deel_issues__escalated_to %}
 Service Desk:  Destination team of Escalation -
 Source: JIRA  -Escalated to field - 
 Business Owner: .
 {% enddocs %}
 
-{% docs int_jira_issues__first_status_update_at %}
+{% docs int_jira_deel_issues__first_status_update_at %}
 Service Desk:  First Status Update Timestamp -
-Source: JIRA  -First Status update timestamps in int_jira_changelogs - 
+Source: JIRA  -First Status update timestamps in int_jira_deel_changelogs - 
 Business Owner: .
 {% enddocs %}
 
-{% docs int_jira_issues__first_status_update %}
+{% docs int_jira_deel_issues__first_status_update %}
 Service Desk:  First Status Update -
-Source: JIRA  -First Status update in int_jira_changelogs - 
+Source: JIRA  -First Status update in int_jira_deel_changelogs - 
 Business Owner: .
 {% enddocs %}
 
-{% docs int_jira_issues__first_status_updated_by_user %}
+{% docs int_jira_deel_issues__first_status_updated_by_user %}
 Service Desk:  User who selected the first Status -
-Source: JIRA  -User who selected the first Status in int_jira_changelogs - 
+Source: JIRA  -User who selected the first Status in int_jira_deel_changelogs - 
 Business Owner: .
 {% enddocs %}
 
-{% docs int_jira_issues__last_status_updated_by_user %}
+{% docs int_jira_deel_issues__last_status_updated_by_user %}
 Service Desk:  User who selected the last Status -
-Source: JIRA  -User who selected the last Status in int_jira_changelogs - 
+Source: JIRA  -User who selected the last Status in int_jira_deel_changelogs - 
 Business Owner: .
 {% enddocs %}
 
-{% docs int_jira_issues__first_sprint_added_time %}
+{% docs int_jira_deel_issues__first_sprint_added_time %}
 Service Desk:  The first time an issue was added to a sprint -
 Source: JIRA  -1st customfield_10020 time in issue_multiselect_history - 
 Business Owner: .
 {% enddocs %}
 
-{% docs int_jira_issues__labels_array %}
+{% docs int_jira_deel_issues__labels_array %}
 Service Desk:  Array with all Labels -
 Source: JIRA  - labels aggregated in an array in issue_multiselect_history - 
 Business Owner: .
 {% enddocs %}
 
-{% docs int_jira_issues__is_l3_escalated %}
+{% docs int_jira_deel_issues__is_l3_escalated %}
 Service Desk:  Yes if is escalated-l3 inside JIRA (Issue has tag escalated-l3) -
 Source: JIRA  - label escalated-l3 in issue_multiselect_history - 
 Business Owner: .
@@ -1372,7 +1372,7 @@ Source: JIRA  - label escalated-tech-ops in issue_multiselect_history -
 Business Owner: .
 {% enddocs %}
 
-{% docs int_jira_issues__label_was_declined %}
+{% docs int_jira_deel_issues__label_was_declined %}
 Service Desk:  Yes if is Declined inside JIRA (Issue has tag Declined) -
 Source: JIRA  - label Declined in issue_multiselect_history - 
 Business Owner: .
@@ -1384,43 +1384,43 @@ Source: JIRA  - minimum customfield_11181 of linked issues -
 Business Owner: .
 {% enddocs %}
 
-{% docs int_jira_issues__caused_by_issue_ids %}
+{% docs int_jira_deel_issues__caused_by_issue_ids %}
 Service Desk:  GTM Caused by Issue IDs -
 Source: JIRA  - array aggregated of  "is caused by" linked issues IDs - 
 Business Owner: .
 {% enddocs %}
 
-{% docs int_jira_issues__caused_by_issue_keys %}
+{% docs int_jira_deel_issues__caused_by_issue_keys %}
 Service Desk:  GTM Caused by Issue Keys -
 Source: JIRA  - array aggregated of  "is caused by" linked issues keys - 
 Business Owner: .
 {% enddocs %}
 
-{% docs int_jira_issues__caused_by_issue_statuses %}
+{% docs int_jira_deel_issues__caused_by_issue_statuses %}
 Service Desk:  GTM Caused by Issue Status -
 Source: JIRA  - array aggregated of  "is caused by" linked issues statuses - 
 Business Owner: .
 {% enddocs %}
 
-{% docs int_jira_issues__count_linked_hoesd_issues %}
+{% docs int_jira_deel_issues__count_linked_hoesd_issues %}
 Service Desk:  How many HOESD tickets ae linked to the issue? -
 Source: JIRA  - count aggregated of  project key = 'HOESD' in linked issues - 
 Business Owner: .
 {% enddocs %}
 
-{% docs int_jira_issues__has_linked_hoesd_issues %}
+{% docs int_jira_deel_issues__has_linked_hoesd_issues %}
 Service Desk:  Flag (Y/N) - are there any linked HOESD issues? -
 Source: JIRA  - Flag if any of  project key = 'HOESD' in linked issues - 
 Business Owner: .
 {% enddocs %}
 
-{% docs int_jira_issues__ct_child_issues %}
+{% docs int_jira_deel_issues__ct_child_issues %}
 Service Desk:  Count Parent Child Issues -
 Source: JIRA  - count aggregated of child issues in parent issues - 
 Business Owner: .
 {% enddocs %}
 
-{% docs int_jira_issues__ct_closed_child_issues %}
+{% docs int_jira_deel_issues__ct_closed_child_issues %}
 Service Desk:  Count Parent Closed Child Issues -
 Source: JIRA  - count aggregated of child closed issues in parent issues - 
 Business Owner: .
@@ -1438,7 +1438,7 @@ Source: JIRA  - max End aggregated of child epic issues in parent issues -
 Business Owner: .
 {% enddocs %}
 
-{% docs int_jira_issues__sla_starting_timer %}
+{% docs int_jira_deel_issues__sla_starting_timer %}
 Service Desk:  Timestamp when the SLA (Service Level Agreement) calculation for an issue started. The field considers the issue creation or latest reopening as the SLA starting timestamp. The dimension offers various timeframes for analysis, from raw timestamp to higher-level time units like hour, day, week, month, quarter, and year. This information is valuable for understanding the distribution of issue sla starting time over different time intervals and identifying any patterns or trends over time. -
 Source: JIRA  - coalesce(rs.last_reopening, ji.created_at) - 
 Business Owner: .
@@ -1450,85 +1450,85 @@ Source: JIRA  - coalesce(rs.last_reopening, ji.created_at) -
 Business Owner: .
 {% enddocs %}
 
-{% docs int_jira_issues__first_response_time %}
+{% docs int_jira_deel_issues__first_response_time %}
 Service Desk:  1st Comment after SLA_start_timer field started -
 Source: JIRA  - 1st Comment after coalesce(rs.last_reopening, ji.created_at) - 
 Business Owner: .
 {% enddocs %}
 
-{% docs int_jira_issues__number_of_comments %}
+{% docs int_jira_deel_issues__number_of_comments %}
 Service Desk:  Count Comments after SLA_start_timer field started -
 Source: JIRA  - Count Comments after coalesce(rs.last_reopening, ji.created_at) - 
 Business Owner: .
 {% enddocs %}
 
-{% docs int_jira_issues__last_comment_date %}
+{% docs int_jira_deel_issues__last_comment_date %}
 Service Desk:  Last Comments after SLA_start_timer field started -
 Source: JIRA  - Last Comments after coalesce(rs.last_reopening, ji.created_at) - 
 Business Owner: .
 {% enddocs %}
 
-{% docs int_jira_issues__tpt_breached_at %}
+{% docs int_jira_deel_issues__tpt_breached_at %}
 Service Desk:  Timestamp when label TPT_Breached is inserted -
 Source: JIRA  - Timestamp when label TPT_Breached is inserted in issue_multiselect_history - 
 Business Owner: Mateus Meneghini.
 {% enddocs %}
 
-{% docs int_jira_issues__pending_requestor_breached_at %}
+{% docs int_jira_deel_issues__pending_requestor_breached_at %}
 Service Desk:  Timestamp when label Pending_Requestor_Breached is inserted -
 Source: JIRA  - Timestamp when label Pending_Requestor_Breached is inserted in issue_multiselect_history - 
 Business Owner: Mateus Meneghini.
 {% enddocs %}
 
-{% docs int_jira_issues__l3_breached_at %}
+{% docs int_jira_deel_issues__l3_breached_at %}
 Service Desk:  Timestamp when label l3-sla-breached is inserted -
 Source: JIRA  - Timestamp when label l3-sla-breached is inserted in issue_multiselect_history - 
 Business Owner: Mateus Meneghini.
 {% enddocs %}
 
-{% docs int_jira_issues__epic_name %}
+{% docs int_jira_deel_issues__epic_name %}
 Service Desk:  Combination of Epic Issue Name + Customization to retrieve gaps in JIRA proper usage -
 Source: JIRA  - Many - 
 Business Owner: .
 {% enddocs %}
 
-{% docs int_jira_issues__epic_issue_id %}
+{% docs int_jira_deel_issues__epic_issue_id %}
 Service Desk:  Combination of Epic Issue ID + Customization to retrieve gaps in JIRA proper usage -
 Source: JIRA  - Many - 
 Business Owner: .
 {% enddocs %}
 
-{% docs int_jira_issues__epic_key %}
+{% docs int_jira_deel_issues__epic_key %}
 Service Desk:  Combination of Epic Issue Key + Customization to retrieve gaps in JIRA proper usage -
 Source: JIRA  - Many - 
 Business Owner: .
 {% enddocs %}
 
-{% docs int_jira_issues__top_epic_name %}
+{% docs int_jira_deel_issues__top_epic_name %}
 Service Desk:  Combination of Epic Names + Customization to retrieve gaps in JIRA proper usage -
 Source: JIRA  - Many - 
 Business Owner: .
 {% enddocs %}
 
-{% docs int_jira_issues__top_epic_issue_id %}
+{% docs int_jira_deel_issues__top_epic_issue_id %}
 Service Desk:  Combination of Epic IDs + Customization to retrieve gaps in JIRA proper usage -
 Source: JIRA  - Many - 
 Business Owner: .
 {% enddocs %}
 
-{% docs int_jira_issues__top_epic_key %}
+{% docs int_jira_deel_issues__top_epic_key %}
 Service Desk:  Combination of Epic Key + Customization to retrieve gaps in JIRA proper usage -
 Source: JIRA  - Many - 
 Business Owner: .
 {% enddocs %}
 
-{% docs int_jira_issues__product_bug_type %}
+{% docs int_jira_deel_issues__product_bug_type %}
 Service Desk:  Custom field to determine deprecated product bug type -
 Source: JIRA  - Many - 
 Business Owner: .
 {% enddocs %}
 
-{% docs int_jira_issues__production_bug %}
+{% docs int_jira_deel_issues__production_bug %}
 Service Desk:  Custom field to determine deprecated product bug type -
 Source: JIRA  - Many - 
 Business Owner: .
@@ -1540,7 +1540,7 @@ Source: JIRA  - Many -
 Business Owner: Mateus Meneghini.
 {% enddocs %}
 
-{% docs int_jira_issues__redlining_type %}
+{% docs int_jira_deel_issues__redlining_type %}
 Service Desk:  Custom Categorization for Redlining Type -
 Source: JIRA  - Many - 
 Business Owner: .
@@ -1558,7 +1558,7 @@ Source: JIRA  - Many -
 Business Owner: .
 {% enddocs %}
 
-{% docs int_jira_issues__ea_redlining_contract_oid %}
+{% docs int_jira_deel_issues__ea_redlining_contract_oid %}
 Service Desk:  Custom Categorization for EA redlining contract_oid -
 Source: JIRA  - Many - 
 Business Owner: .
@@ -1569,66 +1569,66 @@ Business Owner: .
 
 
 
-# int_jira_oshd_tier_mapping
+# int_jira_deel_oshd_tier_mapping
 
-{% docs int_jira_oshd_tier_mapping__fintech_and_connectivity_team %}
+{% docs int_jira_deel_oshd_tier_mapping__fintech_and_connectivity_team %}
 {% enddocs %}
 
-{% docs int_jira_oshd_tier_mapping__fintech_and_connectivity_oshd_tier %}
+{% docs int_jira_deel_oshd_tier_mapping__fintech_and_connectivity_oshd_tier %}
 {% enddocs %}
 
-{% docs int_jira_oshd_tier_mapping__payin_oshd_tier %}
+{% docs int_jira_deel_oshd_tier_mapping__payin_oshd_tier %}
 {% enddocs %}
 
-{% docs int_jira_oshd_tier_mapping__payin_oshd_tier_3 %}
+{% docs int_jira_deel_oshd_tier_mapping__payin_oshd_tier_3 %}
 {% enddocs %}
 
-{% docs int_jira_oshd_tier_mapping__payouts_contractors_oshd_tier %}
+{% docs int_jira_deel_oshd_tier_mapping__payouts_contractors_oshd_tier %}
 {% enddocs %}
 
-{% docs int_jira_oshd_tier_mapping__payouts_eor_gp_payouts_oshd_tier %}
+{% docs int_jira_deel_oshd_tier_mapping__payouts_eor_gp_payouts_oshd_tier %}
 {% enddocs %}
 
-{% docs int_jira_oshd_tier_mapping__payout_oshd_tier_3 %}
+{% docs int_jira_deel_oshd_tier_mapping__payout_oshd_tier_3 %}
 {% enddocs %}
 
-{% docs int_jira_oshd_tier_mapping__deel_advance_oshd_tier %}
+{% docs int_jira_deel_oshd_tier_mapping__deel_advance_oshd_tier %}
 {% enddocs %}
 
-{% docs int_jira_oshd_tier_mapping__deel_card_oshd_tier %}
+{% docs int_jira_deel_oshd_tier_mapping__deel_card_oshd_tier %}
 {% enddocs %}
 
-{% docs int_jira_oshd_tier_mapping__deel_advance_oshd_tier_3 %}
+{% docs int_jira_deel_oshd_tier_mapping__deel_advance_oshd_tier_3 %}
 {% enddocs %}
 
-{% docs int_jira_oshd_tier_mapping__deel_card_oshd_tier_3 %}
+{% docs int_jira_deel_oshd_tier_mapping__deel_card_oshd_tier_3 %}
 {% enddocs %}
 
-{% docs int_jira_oshd_tier_mapping__deel_undefined_card_and_advance_oshd_tier_3 %}
+{% docs int_jira_deel_oshd_tier_mapping__deel_undefined_card_and_advance_oshd_tier_3 %}
 {% enddocs %}
 
-{% docs int_jira_oshd_tier_mapping__onboarding_oshd_tier %}
+{% docs int_jira_deel_oshd_tier_mapping__onboarding_oshd_tier %}
 {% enddocs %}
 
-{% docs int_jira_oshd_tier_mapping__platform_oshd_tier %}
+{% docs int_jira_deel_oshd_tier_mapping__platform_oshd_tier %}
 {% enddocs %}
 
-{% docs int_jira_oshd_tier_mapping__contracts_core_oshd_tier %}
+{% docs int_jira_deel_oshd_tier_mapping__contracts_core_oshd_tier %}
 {% enddocs %}
 
-{% docs int_jira_oshd_tier_mapping__extra_oshd_tier %}
+{% docs int_jira_deel_oshd_tier_mapping__extra_oshd_tier %}
 {% enddocs %}
 
-{% docs int_jira_oshd_tier_mapping__shield_oshd_tier %}
+{% docs int_jira_deel_oshd_tier_mapping__shield_oshd_tier %}
 {% enddocs %}
 
-{% docs int_jira_oshd_tier_mapping__integrations_oshd_tier %}
+{% docs int_jira_deel_oshd_tier_mapping__integrations_oshd_tier %}
 {% enddocs %}
 
-{% docs int_jira_oshd_tier_mapping__api_oshd_tier %}
+{% docs int_jira_deel_oshd_tier_mapping__api_oshd_tier %}
 {% enddocs %}
 
-{% docs int_jira_oshd_tier_mapping__eor_oshd_tier %}
+{% docs int_jira_deel_oshd_tier_mapping__eor_oshd_tier %}
 {% enddocs %}
 
 
@@ -1637,118 +1637,118 @@ Business Owner: .
 
 
 
-# int_jira_slas
+# int_jira__deel_slas
 
-{% docs int_jira_slas__sla_name %}
+{% docs int_jira__deel_slas__sla_name %}
 Name of the SLA applied.
 {% enddocs %}
 
-{% docs int_jira_slas__sla_start_time %}
+{% docs int_jira__deel_slas__sla_start_time %}
 Timestamp that Considers latest Creation/Reopening Date to start timing SLA Calculation.
 {% enddocs %}
 
-{% docs int_jira_slas__sla_stop_time %}
+{% docs int_jira__deel_slas__sla_stop_time %}
 Stops Timestamp for SLA Calculation.
 {% enddocs %}
 
-{% docs int_jira_slas__is_sla_breached %}
+{% docs int_jira__deel_slas__is_sla_breached %}
 True if SLA was breached.
 {% enddocs %}
 
-{% docs int_jira_slas__sla_goal_duration_hs %}
+{% docs int_jira__deel_slas__sla_goal_duration_hs %}
 Indicates SLA completion target in hours.
 {% enddocs %}
 
-{% docs int_jira_slas__sla_remaining_time_hs %}
+{% docs int_jira__deel_slas__sla_remaining_time_hs %}
 Indicates remaining hours until the SLA is breached.
 {% enddocs %}
 
-{% docs int_jira_slas__elapsed_time_business_hs_open %}
+{% docs int_jira__deel_slas__elapsed_time_business_hs_open %}
 Spent business hours until the SLA clock was stopped.
 {% enddocs %}
 
-{% docs int_jira_slas__elapsed_time_calendar_hs_open %}
+{% docs int_jira__deel_slas__elapsed_time_calendar_hs_open %}
 Spent hours until the SLA clock was stopped.
 {% enddocs %}
 
-{% docs int_jira_slas__is_sla_paused %}
+{% docs int_jira__deel_slas__is_sla_paused %}
 True if SLA is currently paused.
 {% enddocs %}
 
-{% docs int_jira_slas__sla_breached_at %}
+{% docs int_jira__deel_slas__sla_breached_at %}
 SLA breach time, Only registered for SLAs with breach tag used accross all SOP projects:  Total Processing Time, Pending Requestor SLA, L3 Processing Time.
 {% enddocs %}
 
-{% docs int_jira_slas__first_status_update_after_breach_at %}
+{% docs int_jira__deel_slas__first_status_update_after_breach_at %}
 First Status Update Timestamp after SLA breach took place. Only registered for SLAs with breach tag used accross all SOP projects:  Total Processing Time, Pending Requestor SLA, L3 Processing Time.
 {% enddocs %}
 
-{% docs int_jira_slas__sla_interaction_order_asc %}
+{% docs int_jira__deel_slas__sla_interaction_order_asc %}
 Data Team Rank function to track each SLA interaction per Issue ID.
 {% enddocs %}
 
-{% docs int_jira_slas__is_sla_to_be_filtered %}
+{% docs int_jira__deel_slas__is_sla_to_be_filtered %}
 Data Team Rank Filter to remove unwanted SLA interactions.
 {% enddocs %}
 
-# int_jira_sprints_history
+# int_jira_deel_sprints_history
 
-{% docs int_jira_sprints_history__sprint_history_pk_id %}
+{% docs int_jira_deel_sprints_history__sprint_history_pk_id %}
 Table Primary Key.
 {% enddocs %}
 
-{% docs int_jira_sprints_history__sprint_id %}
+{% docs int_jira_deel_sprints_history__sprint_id %}
 Sprint Unique Identifier.
 {% enddocs %}
 
-{% docs int_jira_sprints_history__sprint_start_date %}
+{% docs int_jira_deel_sprints_history__sprint_start_date %}
 Sprint start timestamp.
 {% enddocs %}
 
-{% docs int_jira_sprints_history__sprint_end_date %}
+{% docs int_jira_deel_sprints_history__sprint_end_date %}
 Sprint end timestamp.
 {% enddocs %}
 
-{% docs int_jira_sprints_history__sprint_name %}
+{% docs int_jira_deel_sprints_history__sprint_name %}
 Indicates Sprint Name defined by User.
 {% enddocs %}
 
-{% docs int_jira_sprints_history__sprint_name_or_current %}
+{% docs int_jira_deel_sprints_history__sprint_name_or_current %}
 Is true if issue was closed in this sprint.
 {% enddocs %}
 
-{% docs int_jira_sprints_history__sprint_goal %}
+{% docs int_jira_deel_sprints_history__sprint_goal %}
 Goal Defined by Sprint creator.
 {% enddocs %}
 
-{% docs int_jira_sprints_history__max_sprint %}
+{% docs int_jira_deel_sprints_history__max_sprint %}
 Last Sprint where issue was closed or current.
 {% enddocs %}
 
-{% docs int_jira_sprints_history__is_last_sprint %}
+{% docs int_jira_deel_sprints_history__is_last_sprint %}
 True if Last Sprint where issue was closed or current.
 {% enddocs %}
 
-{% docs int_jira_sprints_history__diff_to_newest_sprint %}
+{% docs int_jira_deel_sprints_history__diff_to_newest_sprint %}
 Calculates issue sprints duration from creation to last one where it was closed or current.
 {% enddocs %}
 
-{% docs int_jira_sprints_history__issue_sprint_status_closed %}
+{% docs int_jira_deel_sprints_history__issue_sprint_status_closed %}
 Is true if issue was closed in sprint.
 {% enddocs %}
 
-{% docs int_jira_sprints_history__issue_sprint_status_open %}
+{% docs int_jira_deel_sprints_history__issue_sprint_status_open %}
 Is true if issue was open in sprint.
 {% enddocs %}
 
-{% docs int_jira_sprints_history__issue_sprint_status_created %}
+{% docs int_jira_deel_sprints_history__issue_sprint_status_created %}
 Is true if issue was created in sprint.
 {% enddocs %}
 
-{% docs int_jira_sprints_history__first_sprint_added_time %}
+{% docs int_jira_deel_sprints_history__first_sprint_added_time %}
 Timestamp an issue was added to a sprint for the 1st time.
 {% enddocs %}
 
-{% docs int_jira_sprints_history__issue_added_during_sprint %}
+{% docs int_jira_deel_sprints_history__issue_added_during_sprint %}
 Is true if issue was added at least one hour after the sprint start date.
 {% enddocs %}

@@ -28,7 +28,7 @@ sprints as (
         c.status_update,
         c.field_updated_at
     from
-        {{ ref('int_jira_sprints_history') }} as sh
+        {{ ref('int_jira_deel__sprints_history') }} as sh
         left join {{ ref('fact_jira_issues') }} as ji
             on sh.issue_id = ji.issue_id
         left join status_changelogs as c

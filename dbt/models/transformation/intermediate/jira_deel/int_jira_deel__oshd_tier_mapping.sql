@@ -1,9 +1,9 @@
--- int_jira_oshd_tier_mapping.sql
+-- int_jira_deel__oshd_tier_mapping.sql
 
 {{ config(
-    materialized = "table",
-    schema = "jira",
-    tags = ["jira"]
+    materialized = 'table',
+    schema = 'jira_deel',
+    tags = ['jira']
 ) }}
 
 with active_issue_field_history as ( -- noqa: PRS
@@ -38,7 +38,7 @@ int_jira_changelogs_fields as (
         min(iff(ijc.field_name = 'Team', ijc.field_option_name, null)) as team,
         min(iff(ijc.field_name = 'Domain', ijc.field_option_name, null)) as domain,
         min(iff(ijc.field_name = 'L1<>L2 Domain Custom Field', ijc.field_option_name, null)) as l1_l2_domain_custom_field
-    from {{ ref('int_jira_changelogs') }} as ijc
+    from {{ ref('int_jira_deel__changelogs') }} as ijc
     where ijc.field_name in ('Main-category - Payments', 'Team Handling', 'Team  Handling', 'Team Handling', 'Team  Handling',
                             'Team resolved the issue', 'Team', 'Domain', 'L1<>L2 Domain Custom Field')
         and ijc.update_is_active = 'TRUE'

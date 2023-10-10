@@ -156,7 +156,7 @@ card_tickets_ever_escalated_to as ( -- CTE for Fintech card users - they wanna c
     from {{ ref('fact_jira_issues') }} as ji
     left join {{ ref('int_zendesk_support_deel__jira_links') }} as jl
         on ji.issue_id = jl.jira_issue_id
-    left join {{ ref('int_jira_changelogs') }} as jcl
+    left join {{ ref('int_jira_deel__changelogs') }} as jcl
         on jcl.issue_id = ji.issue_id
     where ji.issue_type = 'FinTech - Deel Card'
     and jl.ticket_id is not null

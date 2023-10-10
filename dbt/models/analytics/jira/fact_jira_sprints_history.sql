@@ -26,6 +26,6 @@ select distinct
     jsp.issue_added_during_sprint
 
 from
-    {{ ref('int_jira_sprints_history') }} as jsp
+    {{ ref('int_jira_deel__sprints_history') }} as jsp
 
 

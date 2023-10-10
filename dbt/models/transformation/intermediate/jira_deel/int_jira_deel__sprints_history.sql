@@ -1,15 +1,15 @@
--- int_jira_sprints_history.sql
+-- int_jira_deel__sprints_history.sql
 
 {{ config(
-    materialized = "table",
-    schema = "jira",
-    tags = ["jira"]
+    materialized = 'table',
+    schema = 'jira_deel',
+    tags = ['jira']
 ) }}
 
 with sprint_field_history as (
     select
-        ji.id as issue_id,
-        spr.id as sprint_id,
+        ji.issue_id as issue_id,
+        spr.sprint_id as sprint_id,
         spr.start_date as sprint_start_date,
         spr.end_date as sprint_end_date,
         coalesce(try_to_number(split_part(replace(spr.name, 'Sprint '), ' ', 1)),
@@ -22,11 +22,11 @@ with sprint_field_history as (
         iff(sprint_name = max_sprint, true, false) as is_last_sprint,
         max_sprint - sprint_name as diff_to_newest_sprint
     from
-        {{ source('jira','issue') }} as ji -- noqa: PRS
-        join {{ source('jira','issue_multiselect_history') }} as imh
-            on imh.issue_id = ji.id
-        join {{ source('jira','sprint') }} spr
-            on spr.id = try_to_number(imh.value)
+        {{ ref('stg_jira_deel__issue') }} as ji -- noqa: PRS
+        join {{ ref('stg_jira_deel__issue_multiselect_history') }} as imh
+            on imh.issue_id = ji.issue_id
+        join {{ ref('stg_jira_deel__sprint') }} as spr
+            on spr.sprint_id = try_to_number(imh.value)
     where ji._fivetran_deleted = false
         and lower(imh.field_id) in ('customfield_10020')  -- represents the Sprint field in jira
         and imh.is_active = true -- has to be still present when jira task opened
@@ -79,7 +79,7 @@ issue_last_status_in_sprint as (
         coalesce(ji.first_sprint_added_time between timeadd(hour, 1, ls.sprint_start_date) and ls.sprint_end_date, false) as issue_added_during_sprint
     from
         sprint_field_history as ls
-        left join {{ ref('int_jira_issues') }} as ji
+        left join {{ ref('int_jira_deel__issues') }} as ji
             on ji.issue_id = ls.issue_id
 )
 

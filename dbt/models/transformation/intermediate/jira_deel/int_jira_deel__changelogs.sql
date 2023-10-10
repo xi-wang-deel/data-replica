@@ -1,12 +1,10 @@
--- int_jira_changelogs.sql
+-- int_jira_deel__changelogs.sql
 
-{{
-  config(
+{{ config(
     materialized = 'table',
-    schema = 'jira',
+    schema = 'jira_deel',
     tags = ['jira']
-  )
-}}
+) }}
 
 with issue_field_history as ( -- noqa: PRS
     select

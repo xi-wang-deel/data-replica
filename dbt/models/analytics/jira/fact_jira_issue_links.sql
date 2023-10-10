@@ -8,12 +8,12 @@
 
 with issue_links as (
     select *
-    from {{ source('jira','issue_link') }}
+    from {{ ref('stg_jira_deel__issue_link') }}
 ),
 
 issues as (
     select *
-    from {{ ref('int_jira_issues') }}
+    from {{ ref('int_jira_deel__issues') }}
 
 ),
 

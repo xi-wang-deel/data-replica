@@ -1,8 +1,8 @@
--- int_jira_issues.sql
+-- int_jira_deel__issues.sql
 
 {{ config(
     materialized = 'table',
-    schema = 'jira',
+    schema = 'jira_deel',
     tags = ['jira']
 ) }}
 
@@ -46,7 +46,7 @@ int_jira_changelogs as (
         *,
         iff(field_name = 'Status' and created_at != field_updated_at, rank() over (partition by issue_id, field_name order by  field_updated_at asc), null) as status_update_order_asc,
         iff(field_name = 'Status', rank() over (partition by issue_id, field_name order by field_updated_at desc), null) as status_update_order_desc
-    from {{ ref('int_jira_changelogs') }}
+    from {{ ref('int_jira_deel__changelogs') }}
 ),
 
 field_option as (

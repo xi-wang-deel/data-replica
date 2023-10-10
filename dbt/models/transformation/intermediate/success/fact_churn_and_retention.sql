@@ -32,7 +32,7 @@ jira_escalation_activity as ( -- grab the organization and month that a escalati
     select
         opsf_org_id as organization_id,
         date_trunc(month, created_at) as activity_month
-    from {{ ref('int_jira_issues') }}
+    from {{ ref('int_jira_deel__issues') }}
     where issue_type in ('Scale Client Escalations', 'Client Escalation')
     group by 1,2
 ),

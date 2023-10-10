@@ -57,7 +57,7 @@ jira_tickets as (
         resolved_at as close_date,
         concat('https://letsdeel.atlassian.net/browse/', issue_key) as ticket_url,
         reporter_name
-    from {{ ref('int_jira_issues') }}
+    from {{ ref('int_jira_deel__issues') }}
     where
         (project_key = 'GM' or project_key = 'GMSD')
         or (issue_type like (cast('%' as varchar) || cast(replace(replace(replace('Immigration and Mobility', '^', '^^'), '%', '^%'), '_', '^_') as varchar)

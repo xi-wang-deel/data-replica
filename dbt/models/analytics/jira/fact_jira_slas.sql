@@ -36,4 +36,4 @@ select
 
 
 from
-    {{ ref('int_jira_slas') }} as js
+    {{ ref('int_jira_deel__slas') }} as js

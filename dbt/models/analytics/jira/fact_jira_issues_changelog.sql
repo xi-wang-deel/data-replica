@@ -24,10 +24,10 @@ with final as (
         coalesce(c.field_updated_at between sh.sprint_start_date and sh.sprint_end_date, false) as was_change_in_sprint,
         c.field_updated_at
     from
-        {{ ref('int_jira_issues') }} as ji
-        left join {{ ref('int_jira_changelogs') }} as c
+        {{ ref('int_jira_deel__issues') }} as ji
+        left join {{ ref('int_jira_deel__changelogs') }} as c
             on ji.issue_id = c.issue_id
-        left join {{ ref('int_jira_sprints_history') }} as sh
+        left join {{ ref('int_jira_deel__sprints_history') }} as sh
             on ji.issue_id = sh.issue_id
     where
         sh.sprint_id is not null
