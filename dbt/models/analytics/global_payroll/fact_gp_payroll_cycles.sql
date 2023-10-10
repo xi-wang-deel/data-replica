@@ -43,6 +43,7 @@ final as (
         gp_calendar.cycle_state,
         gp_calendar.cycle_action_state,
         gp_calendar.cycle_type,
+        gp_calendar.payroll_event_type,
         case
             when calendar_comparison.payroll_submission_datediff = 0
                 then 'on_time'

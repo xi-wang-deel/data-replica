@@ -64,6 +64,7 @@ final as (
         gp_payroll_events.state as cycle_state,
         gp_payroll_events.action_state as cycle_action_state,
         gp_payroll_events.cycle_type,
+        gp_payroll_events.payroll_event_type,
 
         -- Numerics
         -- Booleans

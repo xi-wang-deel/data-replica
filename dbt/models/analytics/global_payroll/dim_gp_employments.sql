@@ -97,6 +97,7 @@ final as (
 
         -- Numerics
         gp_employments.registration_lead_time,
+        timestampdiff(hour, gp_contracts.created_at, gp_contracts.onboarding_completed_at) as hours_to_onboard,
 
         -- Booleans
         gp_employments.is_payroll_entity_setting_active,

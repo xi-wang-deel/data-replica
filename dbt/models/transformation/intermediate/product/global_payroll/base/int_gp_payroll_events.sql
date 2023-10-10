@@ -32,6 +32,7 @@ final as (
         payroll_events.state,
         payroll_events.action_state,
         payroll_settings.cycle_type,
+        payroll_events.payroll_event_type,
 
         -- Numerics
         -- Booleans

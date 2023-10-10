@@ -29,6 +29,15 @@ active_entities as (
     where actual_contract_status = 'in_progress'
 ),
 
+entities_w_active_payroll_event as (
+    select
+        payroll_legal_entity_id,
+        count(distinct payroll_event_id) as open_payroll_events
+    from {{ ref('fact_gp_payroll_cycles') }}
+    where cycle_state in ('LOCKED', 'OPEN')
+    group by 1
+),
+
 first_payroll_cycle_by_entity as (
     select
         payroll_legal_entity_id,
@@ -63,7 +72,10 @@ final as (
         gp_entity_settings.has_embedded_payroll_enabled,
         gp_entity_settings.is_soft_gp_enabled,
         active_entities.payroll_legal_entity_id is not null as is_payroll_entity_active,
+        epe.payroll_legal_entity_id is not null as has_active_payroll_events,
 
+        -- Numerics
+        epe.open_payroll_events,
 
         -- Dates
         payment_method_update.switched_to_deel_payment_at,
@@ -96,6 +108,8 @@ final as (
             on gp_entity_settings.payroll_legal_entity_id = payment_method_update.legal_entity_id
         left join first_payroll_cycle_by_entity as first_cycle
             on first_cycle.payroll_legal_entity_id = gp_entity_settings.payroll_legal_entity_id
+        left join entities_w_active_payroll_event as epe
+            on gp_entity_settings.payroll_legal_entity_id = epe.payroll_legal_entity_id
         left join count_entities as ce
 )
 
