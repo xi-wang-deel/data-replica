@@ -72,6 +72,11 @@ view: fact_payment_requests {
     sql: ${TABLE}."IS_PAID_VIA_API" ;;
   }
 
+  dimension: is_package_executed_via_api {
+    type: yesno
+    sql: ${TABLE}."IS_PACKAGE_EXECUTED_VIA_API" ;;
+  }
+
   dimension: legal_entity_id {
     type: number
     sql: ${TABLE}."LEGAL_ENTITY_ID" ;;
@@ -356,6 +361,13 @@ view: fact_payment_requests {
     filters: [is_paid_via_api: "no"]
   }
 
+  measure: count_packages_executed_via_api {
+    type: count_distinct
+    description: "Distinct count of package id where is_package_executed_via_api is yes"
+    sql: ${package_id}  ;;
+    filters: [is_package_executed_via_api: "yes"]
+  }
+
   measure: count_retried_packages {
     type: count_distinct
     description: "A package is considered retried if any of the payment requests in it was retried"
@@ -416,6 +428,13 @@ view: fact_payment_requests {
     description: "Percentage of requests that has been paid via API"
     value_format_name: "percent_2"
     sql: DIV0(${count_paid_via_api}, ${count_request_ids});;
+  }
+
+  measure: percentage_of_packages_executed_via_api {
+    type: number
+    description: "Percentage of packages that has been executed via API"
+    value_format_name: "percent_2"
+    sql: DIV0(${count_packages_executed_via_api}, ${count_packages});;
   }
 
 }
