@@ -990,6 +990,9 @@ explore:  deel_mobility_visa_applicants {
     }
 }
 
+explore deel_mobility_retention {
+}
+
 
 
 # VALUE FORMATS
