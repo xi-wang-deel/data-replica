@@ -205,17 +205,6 @@ explore: fact_fx_exposure {
   }
 }
 
-  explore: fact_treasury_unreconciled_transactions {
-    label: "Treasury Unreconciled Transactions"
-    description: "Explore to calculate the volume of Unreconciled transactions over time"
-    join: treasury_account {
-      from:  dim_treasury_account
-      relationship: many_to_one
-      type: left_outer
-      sql_on:  ${fact_treasury_unreconciled_transactions.financial_account_id} = ${treasury_account.financial_account_id} ;;
-    }
-  }
-
   explore: fact_treasury_missing_balances {
     label: "Treasury Missing Balances"
     view_label: "01. Treasury Missing Balances"
