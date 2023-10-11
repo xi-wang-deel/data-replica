@@ -1,0 +1,47 @@
+version: 2
+
+models:
+  - name: stg_deel_eor_experience__amendment_statuses
+    description: |
+      Data Owner: Mikael Alafriz, EOR Data Team
+      Slack Channel ID: C05C6K760TA
+
+      DEV Owner: EOR
+
+      This staging file is for preparing amendment status ids for downstream modelling
+
+    columns:
+      - name: status_id
+        description: |
+          {{ doc("deel_eor_experience__amendment_statuses__status_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: name
+        description: |
+          {{ doc("deel_eor_experience__amendment_statuses__name") }}
+
+      - name: friendly_name
+        description: |
+          {{ doc("deel_eor_experience__amendment_statuses__friendly_name") }}
+
+      - name: client_status
+        description: |
+          {{ doc("deel_eor_experience__amendment_statuses__client_status") }}
+
+      - name: parent_id
+        description: |
+          {{ doc("deel_eor_experience__amendment_statuses__parent_id") }}
+
+      - name: show_admin_filter
+        description: |
+          {{ doc("deel_eor_experience__amendment_statuses__show_admin_filter") }}
+
+      - name: is_actionable_queue
+        description: |
+          {{ doc("deel_eor_experience__amendment_statuses__is_actionable_queue") }}
+
+      - name: admin_index
+        description: |
+          {{ doc("deel_eor_experience__amendment_statuses__admin_index") }}

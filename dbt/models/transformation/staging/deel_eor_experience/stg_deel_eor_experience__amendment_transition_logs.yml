@@ -1,0 +1,35 @@
+version: 2
+
+models:
+  - name: stg_deel_eor_experience__amendment_transition_logs
+    description: |
+      Data Owner: Mikael Alafriz, EOR Data Team
+      Slack Channel ID: C05C6K760TA
+
+      DEV Owner: EOR
+
+      This staging file is for preparing amendment transition log ids for downstream modelling
+
+    columns:
+      - name: transition_log_id
+        description: |
+          {{ doc("deel_eor_experience__amendment_transition_logs__transition_log_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: amendment_flow_id
+        description: |
+          {{ doc("deel_eor_experience__amendment_transition_logs__amendment_flow_id") }}
+
+      - name: previous_status_id
+        description: |
+          {{ doc("deel_eor_experience__amendment_transition_logs__previous_status_id") }}
+
+      - name: next_status_id
+        description: |
+          {{ doc("deel_eor_experience__amendment_transition_logs__next_status_id") }}
+
+      - name: transition
+        description: |
+          {{ doc("deel_eor_experience__amendment_transition_logs__transition") }}

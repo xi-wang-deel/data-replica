@@ -121,12 +121,6 @@ What is the employee status on tax reduction
 
 
 
-
-
-
-
-
-
 {% docs deel_eor_experience_adjustment_categories__adjustment_category_id %}
 Unique id for each row
 {% enddocs %}
@@ -577,4 +571,368 @@ Determines that fixed adjustment is recurring or not
 
 {% docs deel_eor_experience__fixed_adjustments__is_amended %}
 Boolean to track fixed adjustment is amended or not
+{% enddocs %}
+
+
+-- AMENDMENT DEPOSITS
+
+{% docs deel_eor_experience__amendment_deposits__amendment_deposit_id %}
+Primary key ID of the deposit
+{% enddocs %}
+
+{% docs deel_eor_experience__amendment_deposits__amount %}
+Amount of additional deposit that needs to be changed
+{% enddocs %}
+
+{% docs deel_eor_experience__amendment_deposits__multiplier %}
+Amount of additional deposit months that is used for amount calculation
+{% enddocs %}
+
+{% docs deel_eor_experience__amendment_deposits__original_deposit_amount %}
+Amount of the original deposit that was invoiced
+{% enddocs %}
+
+{% docs deel_eor_experience__amendment_deposits__amendment_flow_id %}
+Amendment flow created for the change request
+{% enddocs %}
+
+
+-- AMENDMENT DOCUMENTS
+
+{% docs deel_eor_experience__amendment_documents__amendment_document_id %}
+Primary key ID of the document
+{% enddocs %}
+
+{% docs deel_eor_experience__amendment_documents__amendment_flow_id %}
+Amendment flow created for the change request
+{% enddocs %}
+
+{% docs deel_eor_experience__amendment_documents__is_pre_confirmed %}
+Specifies if the document is confirmed by client/employee
+{% enddocs %}
+
+{% docs deel_eor_experience__amendment_documents__signature %}
+Client or employee signature depending on document type
+{% enddocs %}
+
+{% docs deel_eor_experience__amendment_documents__signed_at %}
+Timestamp of client or employee signature depending on document type
+{% enddocs %}
+
+{% docs deel_eor_experience__amendment_documents__eor_signature %}
+EOR countersignature of the document
+{% enddocs %}
+
+{% docs deel_eor_experience__amendment_documents__html_s3_file_id %}
+S3 file id containing the html content
+{% enddocs %}
+
+{% docs deel_eor_experience__amendment_documents__eor_signed_at %}
+Timestamp of EOR countersignature
+{% enddocs %}
+
+{% docs deel_eor_experience__amendment_documents__document_type %}
+Type of document
+{% enddocs %}
+
+{% docs deel_eor_experience__amendment_documents__signed_by %}
+Client ID who signed the request 
+{% enddocs %}
+
+{% docs deel_eor_experience__amendment_documents__document_number %}
+Amendment document sequential number
+{% enddocs %}
+
+
+-- AMENDMENT FLOW ITEMS
+
+{% docs deel_eor_experience__amendment_flow_items__amendment_item_id %}
+Primary key ID of the item
+{% enddocs %}
+
+{% docs deel_eor_experience__amendment_flow_items__item %}
+Amendment item (salary, jobTitle etc)
+{% enddocs %}
+
+{% docs deel_eor_experience__amendment_flow_items__previous_value %}
+Previous value of amendment item
+{% enddocs %}
+
+{% docs deel_eor_experience__amendment_flow_items__new_value %}
+New value of amendment item
+{% enddocs %}
+
+{% docs deel_eor_experience__amendment_flow_items__is_admin_update %}
+Is item updated by admin
+{% enddocs %}
+
+{% docs deel_eor_experience__amendment_flow_items__amendment_flow_id %}
+Amendment flow for which the item pertains to
+{% enddocs %}
+
+{% docs deel_eor_experience__amendment_flow_items__amendment_type %}
+Amendment type. 
+
+Values:
+-LEGAL - Default
+-OPS - Amendments that need to be manually prepared but do not need legal input
+-INSTANT - Amendments that can be processed without employee signature
+-CUSTOM - Amendments with custom document changes
+-DISABLED - Amendments that are forbidden by amendment settings
+{% enddocs %}
+
+
+-- AMENDMENT FLOWS
+
+{% docs deel_eor_experience__amendment_flows__amendment_id %}
+Primary key Id of the amendment
+{% enddocs %}
+
+{% docs deel_eor_experience__amendment_flows__x_state_template_id %}
+Reference to the template used for creating the machine instance
+{% enddocs %}
+
+{% docs deel_eor_experience__amendment_flows__eor_contract_id %}
+Reference to the EOR Contract Id
+{% enddocs %}
+
+{% docs deel_eor_experience__amendment_flows__eor_sow_id %}
+Reference to EOR SOW ID. The EOR SOW model is still the source of truth for active amendments (up to date contract data)
+{% enddocs %}
+
+{% docs deel_eor_experience__amendment_flows__machine_instance %}
+XState machine instance for this amendment
+{% enddocs %}
+
+{% docs deel_eor_experience__amendment_flows__effective_date %}
+Amendment effective date - date when amendment will be effective at
+{% enddocs %}
+
+{% docs deel_eor_experience__amendment_flows__seniority_id %}
+Reference to Seniority ID - employee job seniority
+{% enddocs %}
+
+{% docs deel_eor_experience__amendment_flows__job_title %}
+Job title
+{% enddocs %}
+
+{% docs deel_eor_experience__amendment_flows__scope %}
+Job scope
+{% enddocs %}
+
+{% docs deel_eor_experience__amendment_flows__holidays %}
+Number of holidays that employee can use
+{% enddocs %}
+
+{% docs deel_eor_experience__amendment_flows__probation_period %}
+Number of probation period days - null means that probation period disabled
+{% enddocs %}
+
+{% docs deel_eor_experience__amendment_flows__salary %}
+Employee salary
+{% enddocs %}
+
+{% docs deel_eor_experience__amendment_flows__employee_nationality %}
+Employee nationality
+{% enddocs %}
+
+{% docs deel_eor_experience__amendment_flows__start_date %}
+Employee start date
+{% enddocs %}
+
+{% docs deel_eor_experience__amendment_flows__end_date %}
+Employee end date
+{% enddocs %}
+
+{% docs deel_eor_experience__amendment_flows__work_hours_per_week %}
+Amount of weekly work hours
+{% enddocs %}
+
+{% docs deel_eor_experience__amendment_flows__sick_leave_days %}
+Amount of sick leaves allowed
+{% enddocs %}
+
+{% docs deel_eor_experience__amendment_flows__created_at %}
+{% enddocs %}
+
+{% docs deel_eor_experience__amendment_flows__updated_at %}
+{% enddocs %}
+
+{% docs deel_eor_experience__amendment_flows__time_off_type %}
+Type of time off allowed
+{% enddocs %}
+
+{% docs deel_eor_experience__amendment_flows__probation_period_type_for_definite %}
+Type of probation period for definite contracts
+{% enddocs %}
+
+{% docs deel_eor_experience__amendment_flows__employment_type %}
+Employment type (part vs full time)
+{% enddocs %}
+
+{% docs deel_eor_experience__amendment_flows__amendment_type %}
+Amendment type. 
+
+Values:
+-LEGAL - Default
+-OPS - Amendments that need to be manually prepared but do not need legal input
+-INSTANT - Amendments that can be processed without employee signature
+-CUSTOM - Amendments with custom document changes
+-DISABLED - Amendments that are forbidden by amendment settings
+{% enddocs %}
+
+{% docs deel_eor_experience__amendment_flows__document_type %}
+Type of document
+{% enddocs %}
+
+{% docs deel_eor_experience__amendment_flows__payroll_event_id %}
+Payroll event ID referencing employment payroll events where this amendment was picked up by payroll generator
+{% enddocs %}
+
+{% docs deel_eor_experience__amendment_flows__legal_context %}
+Additional details needed for legal input
+{% enddocs %}
+
+{% docs deel_eor_experience__amendment_flows__requested_by %}
+Client ID who requested the changes
+{% enddocs %}
+
+{% docs deel_eor_experience__amendment_flows__is_hrx_action_needed %}
+Declares if ticket went through the legal flow and HRX action is needed for it to proceed
+{% enddocs %}
+
+{% docs deel_eor_experience__amendment_flows__void_deadline %}
+Date when EOR amendment will become void if not signed
+{% enddocs %}
+
+{% docs deel_eor_experience__amendment_flows__void_deadline_type %}
+Depending on when the amendment will become void - for frontend messaging purposes
+{% enddocs %}
+
+{% docs deel_eor_experience__amendment_flows__rejection_context %}
+Additional details containing rejection reason, etc.
+{% enddocs %}
+
+{% docs deel_eor_experience__amendment_flows__active_eor_sow_id %}
+Key to EOR SOW model - row which was active at the moment when amendment is created
+{% enddocs %}
+
+
+-- AMENDMENT FLOW STATUSES
+
+{% docs deel_eor_experience__amendment_flow_statuses__amendment_flow_status_id %}
+Primary key Id of the link between amendment flow and status 
+{% enddocs %}
+
+{% docs deel_eor_experience__amendment_flow_statuses__amendment_flow_id %}
+Amendment flow ID to be linked to a status
+{% enddocs %}
+
+{% docs deel_eor_experience__amendment_flow_statuses__amendment_status_id %}
+Amendment status ID to be linked to a flow
+{% enddocs %}
+
+
+-- AMENDMENT SETTINGS
+
+{% docs deel_eor_experience__amendment_settings__amendment_settings_id %}
+Primary key Id of the setting
+{% enddocs %}
+
+{% docs deel_eor_experience__amendment_settings__country %}
+Country where amendment settings are applied
+{% enddocs %}
+
+{% docs deel_eor_experience__amendment_settings__countersign_enabled %}
+Is countersign enabled amendment setting
+{% enddocs %}
+
+{% docs deel_eor_experience__amendment_settings__probation_removal_allowed %}
+Specifies if probation period can be removed from probation period or not
+{% enddocs %}
+
+{% docs deel_eor_experience__amendment_settings__backdating_allowed %}
+Specifies if amendment backdating (effective date in the past) is allowed or not
+{% enddocs %}
+
+
+-- AMENDMENT SETTINGS ITEMS
+
+{% docs deel_eor_experience__amendment_settings_items__amendment_item_id %}
+Primary key Id of the item
+{% enddocs %}
+
+{% docs deel_eor_experience__amendment_settings_items__amendment_settings_id %}
+Foreign key to amendment settings for one-to-many relationships
+{% enddocs %}
+
+{% docs deel_eor_experience__amendment_settings_items__item %}
+Amendment setting item (salary, variable compensations, etc.) that this setting will be applied to
+{% enddocs %}
+
+{% docs deel_eor_experience__amendment_settings_items__setting_type %}
+Amendment setting item type
+
+Values:
+-LEGAL - triggering a legal flow for the amendment
+-INSTANT - allowing instant amendments, or no automatic sendout for specific amendment items.
+
+{% enddocs %}
+
+
+-- AMENDMENT STATUSES
+
+{% docs deel_eor_experience__amendment_statuses__status_id %}
+Primary key Id of the amendment status
+{% enddocs %}
+
+{% docs deel_eor_experience__amendment_statuses__name %}
+Amendment status used to show on filters
+{% enddocs %}
+
+{% docs deel_eor_experience__amendment_statuses__friendly_name %}
+Human-readable version of amendment status used to show on filter
+{% enddocs %}
+
+{% docs deel_eor_experience__amendment_statuses__client_status %}
+Client amendment status used to show on filter
+{% enddocs %}
+
+{% docs deel_eor_experience__amendment_statuses__parent_id %}
+References parent amendment status
+{% enddocs %}
+
+{% docs deel_eor_experience__amendment_statuses__show_admin_filter %}
+Represents if the state can be used on admin for filtering or not
+{% enddocs %}
+
+{% docs deel_eor_experience__amendment_statuses__is_actionable_queue %}
+Represents if the state should be shown in actionable queue of filtering
+{% enddocs %}
+
+{% docs deel_eor_experience__amendment_statuses__admin_index %}
+Index/order used for showing for admin filtering
+{% enddocs %}
+
+
+-- AMENDMENT TRANSITION LOGS
+
+{% docs deel_eor_experience__amendment_transition_logs__transition_log_id %}
+Primary key Id of the transition log
+{% enddocs %}
+
+{% docs deel_eor_experience__amendment_transition_logs__amendment_flow_id %}
+Amendment flow id
+{% enddocs %}
+
+{% docs deel_eor_experience__amendment_transition_logs__previous_status_id %}
+Previous amendment status id
+{% enddocs %}
+
+{% docs deel_eor_experience__amendment_transition_logs__next_status_id %}
+Next amendment status id
+{% enddocs %}
+
+{% docs deel_eor_experience__amendment_transition_logs__transition %}
+Amendment flow transition that was executed
 {% enddocs %}

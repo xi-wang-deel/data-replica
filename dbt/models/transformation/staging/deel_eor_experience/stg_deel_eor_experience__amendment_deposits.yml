@@ -1,0 +1,36 @@
+version: 2
+
+models:
+  - name: stg_deel_eor_experience__amendment_deposits
+    description: |
+      Data Owner: Mikael Alafriz, EOR Data Team
+      Slack Channel ID: C05C6K760TA
+
+      DEV Owner: EOR
+
+      This staging file is for preparing amendment deposit ids for downstream modelling
+
+    columns:
+      - name: amendment_deposit_id
+        description: |
+          {{ doc("deel_eor_experience__amendment_deposits__amendment_deposit_id") }}
+        tests:
+          - not_null
+          - unique
+
+      - name: amount
+        description: |
+          {{ doc("deel_eor_experience__amendment_deposits__amount") }}
+
+      - name: multiplier
+        description: |
+          {{ doc("deel_eor_experience__amendment_deposits__multiplier") }}
+
+      - name: original_deposit_amount
+        description: |
+          {{ doc("deel_eor_experience__amendment_deposits__original_deposit_amount") }}
+
+      - name: amendment_flow_id
+        description: |
+          {{ doc("deel_eor_experience__amendment_deposits__amendment_flow_id") }}
+

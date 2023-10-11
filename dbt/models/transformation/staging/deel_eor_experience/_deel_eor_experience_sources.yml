@@ -4,18 +4,28 @@ sources:
   - name: deel_eor_experience
     database: RAW
     tables:
-      - name: adjustmentrequest
       - name: adjustment_categories
       - name: adjustment_category_groups
-      - name: payroll_verification_details
-      - name: one_off_payments
-      - name: termination_flows
-      - name: termination_statuses
-      - name: termination_transition_logs
-      - name: termination_flow_status
-      - name: taxreduction
+      - name: adjustment_histories
+      - name: adjustmentrequest
+      - name: amendment_deposits
+      - name: amendment_documents
+      - name: amendment_flow_items
+      - name: amendment_flow_statuses
+      - name: amendment_flows
+      - name: amendment_settings
+      - name: amendment_settings_items
+      - name: amendment_statuses
+      - name: amendment_transition_logs
       - name: contract_redline_request
       - name: contract_redline_request_item
       - name: contract_redline_request_item_settings
       - name: fixed_adjustments
-      - name: adjustment_histories
+      - name: one_off_payments
+      - name: payroll_verification_details
+      - name: taxreduction
+      - name: termination_flow_status
+      - name: termination_flows
+      - name: termination_statuses
+      - name: termination_transition_logs
+

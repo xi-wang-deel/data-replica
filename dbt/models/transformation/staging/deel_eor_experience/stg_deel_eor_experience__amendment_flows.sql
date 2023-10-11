@@ -1,0 +1,68 @@
+-- stg_deel_eor_experience__amendment_flows.sql
+
+{{
+  config(
+    materialized = 'view',
+    schema = 'deel_eor_experience',
+    tags = ['hourly'],
+    persist_docs = {'relation': true, 'columns': true}
+  )
+}}
+
+with final as (
+    select
+
+      --primary key
+        id as amendment_id,
+
+      --ids
+        x_state_template_id,
+        eor_contract_id,
+        eor_sow_id,
+        seniority_id,
+        payroll_event_id,
+        requested_by as requested_by_client_id,
+        active_eor_sow_id,
+
+      --strings
+        job_title,
+        scope,
+        employee_nationality,
+        time_off_type,
+        probation_period_type_for_definite,
+        employment_type,
+        amendment_type,
+        document_type,
+        void_deadline_type,
+
+      --numerics
+        holidays,
+        probation_period,
+        salary,
+        work_hours_per_week,
+        sick_leave_days,
+
+      --booleans
+        is_hrx_action_needed,
+
+      --dates
+        effective_date,
+        start_date,
+        end_date,
+        void_deadline,
+
+      --timestamps
+        created_at,
+        updated_at,
+
+      --semi structured data
+        machine_instance,
+        legal_context,
+        rejection_context
+
+    from {{ source('deel_eor_experience', 'amendment_flows') }}
+    where _fivetran_deleted = false
+)
+
+select *
+from final
