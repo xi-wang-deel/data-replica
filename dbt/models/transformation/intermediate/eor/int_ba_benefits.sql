@@ -40,6 +40,7 @@ with ba_contract_benefits as (
         ba_contract_benefit.employee_min_contribution,
         ba_contract_benefit.client_total_contribution,
         ba_contract_benefit.employee_age,
+        ba_contract_benefit.employee_period_contribution + ba_contract_benefit.client_period_contribution as total_period_contribution,
         -- Booleans
         ba_contract_benefit.is_employee_tobacco_user,
         ba_contract_benefit.has_employee_disability,
@@ -165,6 +166,7 @@ final as (
         b.employee_max_contribution,
         b.employee_min_contribution,
         b.client_total_contribution,
+        b.total_period_contribution,
         b.employee_age,
         b.is_employee_tobacco_user,
         b.has_employee_disability,

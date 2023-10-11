@@ -235,3 +235,14 @@ QLE date
 {% docs int_ba_benefits_change_report__qle_status %}
 QLE status
 {% enddocs %}
+
+{% docs int_ba_benefits_change_report__contribution_period %}
+The period in which the benefit contribution cost is charged to the Employee
+{% enddocs %}
+
+{% docs int_ba_benefits_change_report__client_period_contribution %}
+The periodic contribution cost the Client has to pay for the benefit. Client and Employee contributions add up to the total benefit cost. This price period is based on contributionPeriod {% enddocs %}
+
+{% docs int_ba_benefits_change_report__total_period_contribution %}
+Client period contribution + employee period contribution
+{% enddocs %}

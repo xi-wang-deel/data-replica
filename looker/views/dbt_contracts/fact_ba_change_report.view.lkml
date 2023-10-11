@@ -181,7 +181,7 @@ view: fact_ba_change_report {
   dimension: work_phone {
     type: string
     sql: ${TABLE}.work_phone ;;
-    description: "Work phone of employee/dependent"
+    description: "Work phone of dependent - only populated for the dependent"
   }
 
   dimension: is_full_time_student {
@@ -202,7 +202,7 @@ view: fact_ba_change_report {
     description: "Whether dependent/employee has a disability"
   }
 
-  dimension_group: start_at {
+  dimension_group: employment_start {
     type: time
     timeframes: [
       raw,
@@ -213,11 +213,11 @@ view: fact_ba_change_report {
       quarter,
       year
     ]
-    sql: ${TABLE}.start_at ;;
+    sql: ${TABLE}.employment_start ;;
     description: "When the benefits starts"
   }
 
-  dimension_group: end_at {
+  dimension_group: employment_end {
     type: time
     timeframes: [
       raw,
@@ -228,7 +228,7 @@ view: fact_ba_change_report {
       quarter,
       year
     ]
-    sql: ${TABLE}.end_at ;;
+    sql: ${TABLE}.employment_end ;;
     description: "When the benefit ends"
   }
 
@@ -326,6 +326,24 @@ view: fact_ba_change_report {
     type: string
     sql: ${TABLE}.employee_contribution_type ;;
     description: "Contribution type of employee"
+  }
+
+  dimension: contribution_period {
+    type: string
+    sql: ${TABLE}.contribution_period ;;
+    description: "The period in which the benefit contribution cost is charged to the Employee"
+  }
+
+  dimension: client_period_contribution {
+    type: number
+    sql: ${TABLE}.client_period_contribution ;;
+    description: "The periodic contribution cost the Client has to pay for the benefit. Client and Employee contributions add up to the total benefit cost. This price period is based on contributionPeriod"
+  }
+
+  dimension: total_period_contribution {
+    type: number
+    sql: ${TABLE}.total_period_contribution ;;
+    description: "Client period contribution + employee period contribution"
   }
 
   dimension: beneficiary_type {

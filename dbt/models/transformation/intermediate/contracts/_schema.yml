@@ -806,3 +806,15 @@ models:
       - name: qle_status
         description: |
           {{ doc("int_ba_benefits_change_report__qle_status") }}
+
+      - name: contribution_period
+        description: |
+          {{ doc("int_ba_benefits_change_report__contribution_period") }}
+
+      - name: client_period_contribution
+        description: |
+          {{ doc("int_ba_benefits_change_report__client_period_contribution") }}
+
+      - name: total_period_contribution
+        description: |
+          {{ doc("int_ba_benefits_change_report__total_period_contribution") }}

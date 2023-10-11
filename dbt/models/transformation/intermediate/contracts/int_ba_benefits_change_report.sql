@@ -23,7 +23,10 @@ with benefit_base as (
         employee_selected_benefit_type as benefit_type,
         employee_selected_provider_name,
         employee_selected_plan_name,
+        contribution_period,
         employee_period_contribution,
+        client_period_contribution,
+        total_period_contribution,
         employee_total_contribution,
         employee_contribution_value,
         employee_contribution_type,
@@ -46,14 +49,23 @@ contract as (
         p.first_name,
         p.last_name,
         p.birth_date,
-        null as social_security_number, 
+        coalesce(c.data['additionalInfo']['socialSecurityNumber']::varchar,
+        c.data['additionalInfo']['socialSecurity']::varchar,
+        c.data['additionalInfo']['socialInsuranceNumber']::varchar,
+        c.data['additionalInfo']['socicalSecurityIdNumber']::varchar,
+        c.data['additionalInfo']['socialInsurance']::varchar,
+        c.data['additionalInfo']['insuranceNumber']::varchar,
+        c.data['additionalInfo']['cpr_social_security_number']::varchar,
+        c.data['additionalInfo']['nationalInsuranceNumber']::varchar) as social_security_number, 
         p.email,
         p.phone_number as home_phone,
         c.currency
 
     from {{ ref('stg_deel_public__contract') }} as c
+    left join {{ ref('stg_deel_public__eor_contracts') }} as e
+        on e.contract_id = c.contract_id
     left join {{ ref('stg_deel_public__profile') }} as p 
-        on iff(c.contract_type = 'eor', c.client_profile_id, c.contractor_profile_id) = p.profile_id
+        on coalesce(e.employee_profile_id, c.contractor_profile_id) = p.profile_id --if eor contract then join on employee profile id
 ),
 
 address as (
@@ -163,6 +175,9 @@ ba_contract_benefit_base as (
         bb.employee_total_contribution,
         bb.employee_contribution_value,
         bb.employee_contribution_type,
+        bb.contribution_period,
+        bb.client_period_contribution,
+        bb.total_period_contribution,
         null as beneficiary_type,
         null as beneficiary_amount,
         null as qle_event,
@@ -222,6 +237,9 @@ ba_benefit_dependent_base as (
         bb.employee_total_contribution,
         bb.employee_contribution_value,
         bb.employee_contribution_type,
+        bb.contribution_period,
+        bb.client_period_contribution,
+        bb.total_period_contribution,
         bd.beneficiary_type,
         bd.benefit_percent as beneficiary_amount,
         null as qle_event,
@@ -282,6 +300,9 @@ ba_qualifying_life_event_base as (
         bb.employee_total_contribution,
         bb.employee_contribution_value,
         bb.employee_contribution_type,
+        bb.contribution_period,
+        bb.client_period_contribution,
+        bb.total_period_contribution,
         null as beneficiary_type,
         null as beneficiary_amount,
         qle.event_type as qle_event,
@@ -338,6 +359,9 @@ ba_open_enrollment_base as (
         bb.employee_total_contribution,
         bb.employee_contribution_value,
         bb.employee_contribution_type,
+        bb.contribution_period,
+        bb.client_period_contribution,
+        bb.total_period_contribution,
         null as beneficiary_type,
         null as beneficiary_amount,
         null as qle_event,
