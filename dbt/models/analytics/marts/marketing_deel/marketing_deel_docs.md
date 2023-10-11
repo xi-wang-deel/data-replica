@@ -82,6 +82,22 @@ User ID of the main contact at the time of opportunity creation
 User ID of the SDR Owner at the time of opportunity creation
 {% enddocs %}
 
+{% docs salesforce_opportunities__total_arr_forecast %}
+The total amount of forecasted revenue; any stage name
+{% enddocs %}
+
+{% docs salesforce_opportunities__open_pipeline %}
+The amount of forecasted revenue that doesn't have one of the stage names 'Closed Won' or 'Closed Lost'
+{% enddocs %}
+
+{% docs salesforce_opportunities__closed_won_arr_forecast %}
+The total amount of forecasted revenue for closed won opportunities
+{% enddocs %}
+
+{% docs salesforce_opportunities__closed_lost_arr_forecast %}
+The total amount of forecasted revenue for closed lost opportunities
+{% enddocs %}
+
 # salesforce_accounts
 {% docs salesforce_accounts__account_owner_id_current %}
 User ID of the current account owner

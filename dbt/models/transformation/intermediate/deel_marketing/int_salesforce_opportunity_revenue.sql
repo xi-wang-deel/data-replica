@@ -35,13 +35,13 @@ opportunity_forecasts as (
     select
         opportunities.opportunity_id,
         opportunities.account_id,
+        iff(opportunities.stage_name like 'Closed%', opportunities.stage_name, 'Open') as pipeline_status,
         sum(line_item_prices.arr_forecast) as opportunity_arr_forecast
     from
         opportunities
         left join line_item_prices
             on opportunities.opportunity_id = line_item_prices.opportunity_id
-    where opportunities.stage_name = 'Closed Won'
-    group by 1, 2
+    group by 1, 2, 3
 ),
 
 revenue_by_organization as (
@@ -54,31 +54,40 @@ revenue_by_organization as (
 
 opportunities_organizations as (
     select
-        rbo.organization_id,
-        o_f.opportunity_id,
-        o_f.opportunity_arr_forecast,
-        sum(o_f.opportunity_arr_forecast)
-            over (partition by rbo.organization_id) as organization_arr_forecast,
-        rbo.revenue_usd,
-        o_f.opportunity_arr_forecast / nullif(organization_arr_forecast, 0) as opportunity_share
+        revenue.organization_id,
+        forecasts.opportunity_id,
+        forecasts.pipeline_status,
+        forecasts.opportunity_arr_forecast,
+        sum(forecasts.opportunity_arr_forecast)
+            over (partition by revenue.organization_id) as organization_arr_forecast,
+        revenue.revenue_usd,
+        forecasts.opportunity_arr_forecast / nullif(organization_arr_forecast, 0) as opportunity_share
     from
-        opportunity_forecasts o_f
-        left join accounts a
-            on o_f.account_id = a.account_id
-        left join revenue_by_organization rbo
-            on try_to_numeric(a.organization_id) = rbo.organization_id
-
-
+        opportunity_forecasts forecasts
+        left join accounts
+            on forecasts.account_id = accounts.account_id
+        left join revenue_by_organization revenue
+            on try_to_numeric(accounts.organization_id) = revenue.organization_id
 ),
 
 final as (
     select
         opportunity_id,
-        opportunity_arr_forecast,
-        least(
-            coalesce(opportunity_arr_forecast, 0),
-            coalesce(opportunity_share * revenue_usd, 0)
-            ) as opportunity_realized_revenue
+        opportunity_arr_forecast as total_arr_forecast,
+        case when pipeline_status = 'Open'
+            then opportunity_arr_forecast
+        end as open_pipeline,
+        case when pipeline_status = 'Closed Won'
+            then opportunity_arr_forecast
+        end as closed_won_arr_forecast,
+        case when pipeline_status = 'Closed Lost'
+            then opportunity_arr_forecast
+        end as closed_lost_arr_forecast,
+        case when pipeline_status = 'Closed Won'
+            then least(
+                coalesce(opportunity_arr_forecast, 0),
+                coalesce(opportunity_share * revenue_usd, 0)
+            ) end as realized_revenue
     from opportunities_organizations
 )
 

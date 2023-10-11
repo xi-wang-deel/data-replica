@@ -318,6 +318,22 @@ models:
           description: |
             {{ doc("stg_salesforce_deel_opportunities__opportunity_lead_source") }}
 
+        - name: total_arr_forecast
+          description: |
+            {{ doc("salesforce_opportunities__total_arr_forecast") }}
+
+        - name: open_pipeline
+          description: |
+            {{ doc("salesforce_opportunities__open_pipeline") }}
+
+        - name: closed_won_arr_forecast
+          description: |
+            {{ doc("salesforce_opportunities__closed_won_arr_forecast") }}
+
+        - name: closed_lost_arr_forecast
+          description: |
+            {{ doc("salesforce_opportunities__closed_lost_arr_forecast") }}
+
         - name: num_expected_ic
           description: |
             {{ doc("stg_salesforce_deel_opportunities__num_expected_ic") }}
