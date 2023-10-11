@@ -1,3 +1,4 @@
+-- month_metrics.sql
 {{ config(
     materialized = "table",
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
@@ -14,28 +15,48 @@ with active_organizations as (
     group by 1
 ),
 
+contractor_invoices_paid_at as (
+    select
+        date_trunc('day', paid_at) as date,
+        contractor_profile_id,
+        count(*) as count_total_invoices_paid_at
+    from {{ ref('base_invoices') }}
+    where
+        is_paid = true
+        and contractor_profile_id is not null
+        and type not in ('REFUND_STATEMENT', 'CREDIT_NOTE')
+    group by 1,2
+    order by 1,2
+),
+
 active_contractors as (
     select
-        date_trunc('month', day) as month,
-        count(distinct contractor_id) as active_contractors
-    from {{ ref('fact_contractor_activity') }}
-    where count_total_invoices_paid_at > 0
+        date_trunc('month', aca.date) as month,
+        count(distinct aca.contractor_profile_id) as active_contractors
+    from {{ ref('all_contracts_activity') }} aca
+        inner join contractor_invoices_paid_at i
+            on aca.contractor_profile_id = i.contractor_profile_id and aca.date = i.date
+    where i.count_total_invoices_paid_at > 0
     group by 1
 ),
 
 active_contracts as (
     select
-        date_trunc('month', day) as month,
-        sum(count_total_contracts_active) as total_active_contracts,
-        sum(count_total_contracts_active) - sum(count_eor_contracts_active) as total_active_noneor_contracts,
-        sum(count_eor_contracts_active) as total_active_eor_contracts,
-        sum(count_exclusive_eor_contracts_active) as total_exclusive_eor_contracts_active,
-        sum(count_nonexclusive_eor_contracts_active) as total_nonexclusive_eor_contracts_active,
-        sum(count_eor_contracts_effective) as total_eor_contracts_effective,
-        sum(count_exclusive_eor_contracts_effective) as total_exclusive_eor_contracts_effective,
-        sum(count_nonexclusive_eor_contracts_effective) as total_nonexclusive_eor_contracts_effective
-    from {{ ref('fact_client_activity') }}
-    where is_month_last_day_or_now = 1
+        date_trunc('month', aca.date) as month,
+        count(distinct aca.contract_oid) as total_active_contracts,
+        count(distinct case when aca.contract_type_main != 'eor' then aca.contract_oid end) as total_active_noneor_contracts,
+        count(distinct case when aca.contract_type_main = 'eor' then aca.contract_oid end) as total_active_eor_contracts,
+        count(distinct case when aca.contract_type_main = 'eor' and ec.exclusivity_end > current_date() then aca.contract_oid end) as total_exclusive_eor_contracts_active,
+        count(distinct case when aca.contract_type_main = 'eor' and (ec.exclusivity_end < current_date() or ec.exclusivity_end is null) then aca.contract_oid end) as total_nonexclusive_eor_contracts_active,
+        count(distinct case when aca.contract_type_main = 'eor' and c.effective_date <= aca.date then aca.contract_oid end) as total_eor_contracts_effective,
+        count(distinct case when aca.contract_type_main = 'eor' and ec.exclusivity_end > current_date() and c.effective_date <= aca.date then aca.contract_oid end) as total_exclusive_eor_contracts_effective,
+        count(distinct case when aca.contract_type_main = 'eor' and (ec.exclusivity_end < current_date() or ec.exclusivity_end is null) and c.effective_date <= aca.date then aca.contract_oid end) as total_nonexclusive_eor_contracts_effective
+    from {{ ref('all_contracts_activity') }} aca
+    left join {{ ref('stg_deel_public__eor_contracts') }} ec
+            on aca.contract_id = ec.contract_id
+    left join {{ ref('fact_contracts') }} c
+            on c.contract_id = aca.contract_id
+    where aca.is_month_last_day_or_now = 1
     group by 1
 ),
 
