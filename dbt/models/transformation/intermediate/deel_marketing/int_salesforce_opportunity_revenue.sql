@@ -36,7 +36,9 @@ opportunity_forecasts as (
         opportunities.opportunity_id,
         opportunities.account_id,
         iff(opportunities.stage_name like 'Closed%', opportunities.stage_name, 'Open') as pipeline_status,
-        sum(line_item_prices.arr_forecast) as opportunity_arr_forecast
+        sum(line_item_prices.arr_forecast) as opportunity_arr_forecast,
+        sum(case when opportunities.stage_name = 'Closed Won'
+            then line_item_prices.arr_forecast end) as closed_won_arr_forecast
     from
         opportunities
         left join line_item_prices
@@ -61,7 +63,8 @@ opportunities_organizations as (
         sum(forecasts.opportunity_arr_forecast)
             over (partition by revenue.organization_id) as organization_arr_forecast,
         revenue.revenue_usd,
-        forecasts.opportunity_arr_forecast / nullif(organization_arr_forecast, 0) as opportunity_share
+        forecasts.closed_won_arr_forecast
+            / nullif(forecasts.closed_won_arr_forecast, 0) as opportunity_share
     from
         opportunity_forecasts forecasts
         left join accounts
