@@ -385,7 +385,7 @@ models:
 
       - name: rr_actions_taken_to_remedy
         description: |
-          {{ doc("nt_jira_issues__rr_actions_taken_to_remedy") }}
+          {{ doc("int_jira_deel_issues__rr_actions_taken_to_remedy") }}
 
       - name: rr_describe_actions_taken
         description: |
@@ -393,7 +393,7 @@ models:
 
       - name: rr_describe_planned_actions
         description: |
-          {{ doc("it_jira_issues__rr_describe_planned_actions") }}
+          {{ doc("int_jira_deel_issues__rr_describe_planned_actions") }}
 
       - name: rr_final_risk_event_score
         description: |
@@ -433,7 +433,7 @@ models:
 
       - name: rr_number_of_due_date_extensions
         description: |
-          {{ doc("int_jia_issues__rr_number_of_due_date_extensions") }}
+          {{ doc("int_jira_deel_issues__rr_number_of_due_date_extensions") }}
 
       - name: cxaa_request_type
         description: |
@@ -469,7 +469,7 @@ models:
 
       - name: pf_churn_risk_justification
         description: |
-          {{ doc("it_jira_issues__pf_churn_risk_justification") }}
+          {{ doc("int_jira_deel_issues__pf_churn_risk_justification") }}
 
       - name: pf_description
         description: |
@@ -601,7 +601,7 @@ models:
 
       - name: opsf_account_owner_manager
         description: |
-          {{ doc("nt_jira_issues__opsf_account_owner_manager") }}
+          {{ doc("int_jira_deel_issues__opsf_account_owner_manager") }}
 
       - name: opsf_vitally_note_link
         description: |
@@ -637,7 +637,7 @@ models:
 
       - name: does_the_fix_require_deployment
         description: |
-          {{ doc("int_jra_issues__does_the_fix_require_deployment") }}
+          {{ doc("int_jira_deel_issues__does_the_fix_require_deployment") }}
 
       - name: payroll_month
         description: |
@@ -657,7 +657,7 @@ models:
 
       - name: manual_redlines_ea_change_required
         description: |
-          {{ doc("int_jiraissues__manual_redlines_ea_change_required") }}
+          {{ doc("int_jira_deel_issues__manual_redlines_ea_change_required") }}
 
       - name: assigned_region_legal
         description: |
@@ -685,7 +685,7 @@ models:
 
       - name: product_team_owning_oshd_issue
         description: |
-          {{ doc("int_ira_issues__product_team_owning_oshd_issue") }}
+          {{ doc("int_jira_deel_issues__product_team_owning_oshd_issue") }}
 
       - name: oshd_cause
         description: |
@@ -781,15 +781,15 @@ models:
 
       - name: what_is_lacking_escalation_reason
         description: |
-          {{ doc("int_jir_issues__what_is_lacking_escalation_reason") }}
+          {{ doc("int_jira_deel_issues__what_is_lacking_escalation_reason") }}
 
       - name: what_is_lacking_author_name
         description: |
-          {{ doc("it_jira_issues__what_is_lacking_author_name") }}
+          {{ doc("int_jira_deel_issues__what_is_lacking_author_name") }}
 
       - name: what_type_of_access_is_required
         description: |
-          {{ doc("int_jra_issues__what_type_of_access_is_required") }}
+          {{ doc("int_jira_deel_issues__what_type_of_access_is_required") }}
 
       - name: what_type_of_access_is_required_author_name
         description: |
@@ -801,7 +801,7 @@ models:
 
       - name: reasons_for_handover_author_name
         description: |
-          {{ doc("int_jia_issues__reasons_for_handover_author_name") }}
+          {{ doc("int_jira_deel_issues__reasons_for_handover_author_name") }}
 
       - name: contractor_name
         description: |
@@ -849,7 +849,7 @@ models:
 
       - name: escalation_onhold_on_other_team
         description: |
-          {{ doc("int_jra_issues__escalation_onhold_on_other_team") }}
+          {{ doc("int_jira_deel_issues__escalation_onhold_on_other_team") }}
 
       - name: onhold_on_other_team
         description: |
@@ -893,11 +893,11 @@ models:
 
       - name: fincrime_type_of_review_requested
         description: |
-          {{ doc("int_jir_issues__fincrime_type_of_review_requested") }}
+          {{ doc("int_jira_deel_issues__fincrime_type_of_review_requested") }}
 
       - name: fincrime_type_of_fraud_incident
         description: |
-          {{ doc("int_jra_issues__fincrime_type_of_fraud_incident") }}
+          {{ doc("int_jira_deel_issues__fincrime_type_of_fraud_incident") }}
 
       - name: fincrime_accounts_count
         description: |
@@ -925,11 +925,11 @@ models:
 
       - name: is_oshd_request_related_to_zd_ticket
         description: |
-          {{ doc("int_jira_isues__is_oshd_request_related_to_zd_ticket") }}
+          {{ doc("int_jira_deel_issues__is_oshd_request_related_to_zd_ticket") }}
 
       - name: is_oshd_related_to_gp_onboarding_hris
         description: |
-          {{ doc("int_jira_isues__is_oshd_related_to_gp_onboarding_hris") }}
+          {{ doc("int_jira_deel_issues__is_oshd_related_to_gp_onboarding_hris") }}
 
       - name: global_mobility_quarter
         description: |
@@ -949,7 +949,7 @@ models:
 
       - name: was_ever_onhold_on_3rd_party
         description: |
-          {{ doc("in_jira_issues__was_ever_onhold_on_3rd_party") }}
+          {{ doc("int_jira_deel_issues__was_ever_onhold_on_3rd_party") }}
 
       - name: was_escalated
         description: |
@@ -965,7 +965,7 @@ models:
 
       - name: was_ever_on_3rd_party_enquiry_status
         description: |
-          {{ doc("int_jira_isues__was_ever_on_3rd_party_enquiry_status") }}
+          {{ doc("int_jira_deel_issues__was_ever_on_3rd_party_enquiry_status") }}
 
       - name: last_field_update_date
         description: |
@@ -1017,15 +1017,15 @@ models:
 
       - name: label_was_escalated_to_engineering
         description: |
-          {{ doc("int_jiraissues__label_was_escalated_to_engineering") }}
+          {{ doc("int_jira_deel_issues__label_was_escalated_to_engineering") }}
 
       - name: label_was_escalated_to_fintechops
         description: |
-          {{ doc("int_jir_issues__label_was_escalated_to_fintechops") }}
+          {{ doc("int_jira_deel_issues__label_was_escalated_to_fintechops") }}
 
       - name: label_was_escalated_to_techops
         description: |
-          {{ doc("int_ira_issues__label_was_escalated_to_techops") }}
+          {{ doc("int_jira_deel_issues__label_was_escalated_to_techops") }}
 
       - name: label_was_declined
         description: |
@@ -1037,7 +1037,7 @@ models:
 
       - name: caused_by_issue_financial_implications
         description: |
-          {{ doc("int_jira_isses__caused_by_issue_financial_implications") }}
+          {{ doc("int_jira_deel_issues__caused_by_issue_financial_implications") }}
 
       - name: caused_by_issue_ids
         description: |
@@ -1069,11 +1069,11 @@ models:
 
       - name: epic_child_earliest_start_date
         description: |
-          {{ doc("int_ira_issues__epic_child_earliest_start_date") }}
+          {{ doc("int_jira_deel_issues__epic_child_earliest_start_date") }}
 
       - name: epic_child_latest_end_date
         description: |
-          {{ doc("nt_jira_issues__epic_child_latest_end_date") }}
+          {{ doc("int_jira_deel_issues__epic_child_latest_end_date") }}
 
       - name: sla_starting_timer
         description: |
@@ -1081,7 +1081,7 @@ models:
 
       - name: sla_starting_timer_category
         description: |
-          {{ doc("it_jira_issues__sla_starting_timer_category") }}
+          {{ doc("int_jira_deel_issues__sla_starting_timer_category") }}
 
       - name: first_response_time
         description: |
@@ -1141,7 +1141,7 @@ models:
 
       - name: ops_service_help_desk_subgroup
         description: |
-          {{ doc("int_ira_issues__ops_service_help_desk_subgroup") }}
+          {{ doc("int_jira_deel_issues__ops_service_help_desk_subgroup") }}
 
       - name: redlining_type
         description: |
@@ -1149,11 +1149,11 @@ models:
 
       - name: off_platform_redlining_level
         description: |
-          {{ doc("in_jira_issues__off_platform_redlining_level") }}
+          {{ doc("int_jira_deel_issues__off_platform_redlining_level") }}
 
       - name: ea_redlining_organization_id
         description: |
-          {{ doc("in_jira_issues__ea_redlining_organization_id") }}
+          {{ doc("int_jira_deel_issues__ea_redlining_organization_id") }}
 
       - name: ea_redlining_contract_oid
         description: |

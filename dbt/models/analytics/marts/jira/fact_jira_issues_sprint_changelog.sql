@@ -1,4 +1,4 @@
--- fact_jira_issues_changelog.sql
+-- fact_jira_issues_sprint_changelog.sql
 
 {{ config(
     materialized = 'table',

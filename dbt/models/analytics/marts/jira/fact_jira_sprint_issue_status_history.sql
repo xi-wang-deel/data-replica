@@ -12,7 +12,7 @@
 with status_changelogs as (
     select c.*
     from
-        {{ ref('fact_jira_issues_changelog') }} c
+        {{ ref('fact_jira_issues_sprint_changelog') }} as c
     where
         c.field_name = 'Status'
         and c.status_update is not null
@@ -29,7 +29,7 @@ sprints as (
         c.field_updated_at
     from
         {{ ref('int_jira_deel__sprints_history') }} as sh
-        left join {{ ref('fact_jira_issues') }} as ji
+        left join {{ ref('int_jira_deel__issues') }} as ji
             on sh.issue_id = ji.issue_id
         left join status_changelogs as c
            on c.sprint_id = sh.sprint_id

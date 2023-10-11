@@ -269,7 +269,7 @@ Source: JIRA customfield_11356 -
 Business Owner: Jaafar Al Tell.
 {% enddocs %}
 
-{% docs nt_jira_issues__rr_actions_taken_to_remedy %}
+{% docs int_jira_deel_issues__rr_actions_taken_to_remedy %}
 RR Project: Risk Reporting Project Action taken to Remedy -
 label: Have actions been taken to remedy the risk?- 
 Source: JIRA customfield_10303 -
@@ -283,7 +283,7 @@ Source: JIRA customfield_10304 -
 Business Owner: Jaafar Al Tell.
 {% enddocs %}
 
-{% docs it_jira_issues__rr_describe_planned_actions %}
+{% docs int_jira_deel_issues__rr_describe_planned_actions %}
 RR Project: Risk Reporting Project Described Planned Action -
 label: Please describe any planned actions to be taken - 
 Source: JIRA customfield_10305 -
@@ -353,7 +353,7 @@ Source: JIRA  -customfield_10767 -
 Business Owner: Jaafar Al Tell.
 {% enddocs %}
 
-{% docs int_jia_issues__rr_number_of_due_date_extensions %}
+{% docs int_jira_deel_issues__rr_number_of_due_date_extensions %}
 RR Project: Risk Reporting Project Number of Due Date Extensions -
 label: Number of Due Date Extensions - 
 Source: JIRA  -customfield_13678 - 
@@ -416,7 +416,7 @@ Source: JIRA  -customfield_12730 -
 Business Owner: Jaafar Al Tell.
 {% enddocs %}
 
-{% docs it_jira_issues__pf_churn_risk_justification %}
+{% docs int_jira_deel_issues__pf_churn_risk_justification %}
 Product Feedback Project: Churn Risk Justification -
 label: Churn Risk Justification - 
 Source: JIRA  -customfield_12731 - 
@@ -647,7 +647,7 @@ Source: JIRA  -customfield_12869 -
 Business Owner: Jaafar Al Tell.
 {% enddocs %}
 
-{% docs nt_jira_issues__opsf_account_owner_manager %}
+{% docs int_jira_deel_issues__opsf_account_owner_manager %}
 POST OPS Feedback Project: Account Owner/Manager -
 label: Account Owner/Manager - 
 Source: JIRA  -customfield_13706 - 
@@ -717,7 +717,7 @@ Source: JIRA  -customfield_10777 -
 Business Owner: .
 {% enddocs %}
 
-{% docs int_jra_issues__does_the_fix_require_deployment %}
+{% docs int_jira_deel_issues__does_the_fix_require_deployment %}
 OSHD Service Desk: Does this Fix the required deployment -
 label: Does this Fix the required deployment - 
 Source: JIRA  -customfield_11226 - 
@@ -745,7 +745,7 @@ Source: JIRA  -customfield_10079 -
 Business Owner: .
 {% enddocs %}
 
-{% docs int_jiraissues__manual_redlines_ea_change_required %}
+{% docs int_jira_deel_issues__manual_redlines_ea_change_required %}
 Service Desk: Manual Redlines EA Change Required -
 label: Manual Redlines EA Change Required - 
 Source: JIRA  -customfield_12411 - 
@@ -794,7 +794,7 @@ Source: JIRA  -customfield_11048 -
 Business Owner: .
 {% enddocs %}
 
-{% docs int_ira_issues__product_team_owning_oshd_issue %}
+{% docs int_jira_deel_issues__product_team_owning_oshd_issue %}
 OSHD Service Desk: Product Team Owning OSHD Issue -
 label: Product Team Owning OSHD Issue - 
 Source: JIRA  -customfield_11049 - 
@@ -962,21 +962,21 @@ Source: JIRA  -customfield_10627-
 Business Owner: .
 {% enddocs %}
 
-{% docs int_jir_issues__what_is_lacking_escalation_reason %}
+{% docs int_jira_deel_issues__what_is_lacking_escalation_reason %}
 Service Desk: What is Lacking Escalation Reason. -
 label: What is Lacking Escalation Reason - 
 Source: JIRA  -customfield_10702- 
 Business Owner: .
 {% enddocs %}
 
-{% docs it_jira_issues__what_is_lacking_author_name %}
+{% docs int_jira_deel_issues__what_is_lacking_author_name %}
 Service Desk: User Completing the field What is Lacking Escalation Reason. -
 label: What is Lacking Author Name - 
 Source: JIRA  -customfield_10702- 
 Business Owner: .
 {% enddocs %}
 
-{% docs int_jra_issues__what_type_of_access_is_required %}
+{% docs int_jira_deel_issues__what_type_of_access_is_required %}
 Service Desk: What Type of Access is Required. -
 label: What Type of Access is Required - 
 Source: JIRA  -customfield_10736- 
@@ -997,7 +997,7 @@ Source: JIRA  -customfield_10910-
 Business Owner: .
 {% enddocs %}
 
-{% docs int_jia_issues__reasons_for_handover_author_name %}
+{% docs int_jira_deel_issues__reasons_for_handover_author_name %}
 Service Desk: Reasons for Handover Author Name -
 label: Reasons for Handover Author Name- 
 Source: JIRA  -customfield_10910- 
@@ -1081,7 +1081,7 @@ Source: JIRA  -customfield_12454-
 Business Owner: .
 {% enddocs %}
 
-{% docs int_jra_issues__escalation_onhold_on_other_team %}
+{% docs int_jira_deel_issues__escalation_onhold_on_other_team %}
 Service Desk: Escalation On Hold on Other team -
 label: Escalation On Hold on Other team  - 
 Source: JIRA  -customfield_11145- 
@@ -1158,14 +1158,14 @@ Source: JIRA  -customfield_10023-
 Business Owner: .
 {% enddocs %}
 
-{% docs int_jir_issues__fincrime_type_of_review_requested %}
+{% docs int_jira_deel_issues__fincrime_type_of_review_requested %}
 Service Desk: Categorical field which indicates the type of fincrime review requested on a ticket -
 label: Fincrime Type of Review Requested - 
 Source: JIRA  -customfield_10652 or customfield_11055- 
 Business Owner: .
 {% enddocs %}
 
-{% docs int_jra_issues__fincrime_type_of_fraud_incident %}
+{% docs int_jira_deel_issues__fincrime_type_of_fraud_incident %}
 Service Desk: Categorical field which indicates the type of fincrime fraud incident on a ticket -
 label: Fincrime Account Count - 
 Source: JIRA  -customfield_11167- 
@@ -1214,14 +1214,14 @@ Source: JIRA  -customfield_13780-
 Business Owner: Karl Hellström.
 {% enddocs %}
 
-{% docs int_jira_isues__is_oshd_request_related_to_zd_ticket %}
+{% docs int_jira_deel_issues__is_oshd_request_related_to_zd_ticket %}
 Service Desk: Value inserted in OSHD form to flag issues related to a Zendesk Ticket -
 label: Is this request related to Zendesk ticket? -
 Source: JIRA  -customfield_10429- 
 Business Owner: .
 {% enddocs %}
 
-{% docs int_jira_isues__is_oshd_related_to_gp_onboarding_hris %}
+{% docs int_jira_deel_issues__is_oshd_related_to_gp_onboarding_hris %}
 Service Desk: Value inserted in OSHD form to flag issues related to GP Onboarding -
 label: Is this request related to GP Onboarding Integration (HRIS)? -
 Source: JIRA  -customfield_13819- 
@@ -1252,7 +1252,7 @@ Source: JIRA  -assignee field first update from issue_field_history_fields -
 Business Owner: .
 {% enddocs %}
 
-{% docs in_jira_issues__was_ever_onhold_on_3rd_party %}
+{% docs int_jira_deel_issues__was_ever_onhold_on_3rd_party %}
 Service Desk: Yes if issue was ever on-hold on 3rd party (Escalated to NIUM) = (when customfield_11025 = 3rd Party) -
 Source: JIRA  -customfield_11025 from issue_field_history_fields - 
 Business Owner: .
@@ -1276,7 +1276,7 @@ Source: JIRA  -int_jira_deel_changelogs_fields -
 Business Owner: .
 {% enddocs %}
 
-{% docs int_jira_isues__was_ever_on_3rd_party_enquiry_status %}
+{% docs int_jira_deel_issues__was_ever_on_3rd_party_enquiry_status %}
 Service Desk:  Yes if issue was ever on 'Enquiry' Status (Escalated to PSP) -
 Source: JIRA  -int_jira_deel_changelogs_fields - 
 Business Owner: .
@@ -1354,19 +1354,19 @@ Source: JIRA  - label escalated-l3 in issue_multiselect_history -
 Business Owner: .
 {% enddocs %}
 
-{% docs int_jiraissues__label_was_escalated_to_engineering %}
+{% docs int_jira_deel_issues__label_was_escalated_to_engineering %}
 Service Desk:  Yes if is escalated-engineering inside JIRA (Issue has tag escalated-engineering) -
 Source: JIRA  - label escalated-engineering in issue_multiselect_history - 
 Business Owner: .
 {% enddocs %}
 
-{% docs int_jir_issues__label_was_escalated_to_fintechops %}
+{% docs int_jira_deel_issues__label_was_escalated_to_fintechops %}
 Service Desk:  Yes if is escalated-fintech-ops inside JIRA (Issue has tag escalated-fintech-ops) -
 Source: JIRA  - label escalated-fintech-ops in issue_multiselect_history - 
 Business Owner: .
 {% enddocs %}
 
-{% docs int_ira_issues__label_was_escalated_to_techops %}
+{% docs int_jira_deel_issues__label_was_escalated_to_techops %}
 Service Desk:  Yes if is escalated-tech-ops inside JIRA (Issue has tag escalated-tech-ops) -
 Source: JIRA  - label escalated-tech-ops in issue_multiselect_history - 
 Business Owner: .
@@ -1378,7 +1378,7 @@ Source: JIRA  - label Declined in issue_multiselect_history -
 Business Owner: .
 {% enddocs %}
 
-{% docs int_jira_isses__caused_by_issue_financial_implications %}
+{% docs int_jira_deel_issues__caused_by_issue_financial_implications %}
 Service Desk:  GTM Financial Implications -
 Source: JIRA  - minimum customfield_11181 of linked issues - 
 Business Owner: .
@@ -1426,13 +1426,13 @@ Source: JIRA  - count aggregated of child closed issues in parent issues -
 Business Owner: .
 {% enddocs %}
 
-{% docs int_ira_issues__epic_child_earliest_start_date %}
+{% docs int_jira_deel_issues__epic_child_earliest_start_date %}
 Service Desk:  Minimum Start Date in Child Issues for Parent Epic -
 Source: JIRA  - min aggregated of child epic issues in parent issues - 
 Business Owner: .
 {% enddocs %}
 
-{% docs nt_jira_issues__epic_child_latest_end_date %}
+{% docs int_jira_deel_issues__epic_child_latest_end_date %}
 Service Desk:  Maximum End Date in Child Issues for Parent Epic -
 Source: JIRA  - max End aggregated of child epic issues in parent issues - 
 Business Owner: .
@@ -1444,7 +1444,7 @@ Source: JIRA  - coalesce(rs.last_reopening, ji.created_at) -
 Business Owner: .
 {% enddocs %}
 
-{% docs it_jira_issues__sla_starting_timer_category %}
+{% docs int_jira_deel_issues__sla_starting_timer_category %}
 Service Desk:  Category when the SLA (Service Level Agreement) calculation for an issue started. Date for the last 30 Days or +30days -
 Source: JIRA  - coalesce(rs.last_reopening, ji.created_at) - 
 Business Owner: .
@@ -1534,7 +1534,7 @@ Source: JIRA  - Many -
 Business Owner: .
 {% enddocs %}
 
-{% docs int_ira_issues__ops_service_help_desk_subgroup %}
+{% docs int_jira_deel_issues__ops_service_help_desk_subgroup %}
 Service Desk:  Custom Categorization based on Issue Type -
 Source: JIRA  - Many - 
 Business Owner: Mateus Meneghini.
@@ -1546,13 +1546,13 @@ Source: JIRA  - Many -
 Business Owner: .
 {% enddocs %}
 
-{% docs in_jira_issues__off_platform_redlining_level %}
+{% docs int_jira_deel_issues__off_platform_redlining_level %}
 Service Desk:  Custom Categorization for Off Platform Redlining Level -
 Source: JIRA  - Many - 
 Business Owner: .
 {% enddocs %}
 
-{% docs in_jira_issues__ea_redlining_organization_id %}
+{% docs int_jira_deel_issues__ea_redlining_organization_id %}
 Service Desk:  Custom Categorization for EA redlining organization_id -
 Source: JIRA  - Many - 
 Business Owner: .

@@ -12,7 +12,7 @@ with epic_issues_count as (
         epic_issue_id,
         count(distinct issue_id) as ct_issues,
         count(distinct case when status_name in ('Closed', 'Ready to Deploy', 'Done', 'Pending Merge', 'Resolved') then issue_id end) as ct_closed_issues
-    from {{ ref('fact_jira_issues') }}
+    from {{ ref('int_jira_deel__issues') }}
     group by 1
 ),
 
@@ -87,8 +87,8 @@ select
     epics.des_deel_ui_status,
     epics.des_documentation_status
     from
-        {{ ref('fact_jira_issues') }} as epics
-        left join {{ ref('fact_jira_issues') }} as issues
+        {{ ref('int_jira_deel__issues') }} as epics
+        left join {{ ref('int_jira_deel__issues') }} as issues
             on issues.epic_issue_id = epics.issue_id
         left join {{ ref('stg_jira_deel__issue_multiselect_history') }} as multi_epic
             on multi_epic.issue_id = epics.issue_id
