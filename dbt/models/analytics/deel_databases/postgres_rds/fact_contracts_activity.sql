@@ -216,6 +216,8 @@ active_contracts as (
                 then 'Operations'
             when coalesce(c.job_title_name, ec.job_title) ilike '%accounting%'
                 or coalesce(c.job_title_name, ec.job_title) ilike '%accountant%' then 'Accountant'
+            when coalesce(c.job_title_name, ec.job_title) like '%AI %'
+                or coalesce(c.job_title_name, ec.job_title) like '%artificial intelligence%' then 'AI'
             else 'Other'
         end as job_title_group,
         coalesce(iff(org.billing_country_code = 'Unknown', null, org.billing_country_code),
