@@ -15,8 +15,9 @@ with users as (
 final as (
     select
         users.user_id::varchar as user_id,
-        object_construct('hashed_email', SHA2_BINARY(normalized_email,256)) as user_properties
+        object_construct('hashed_email', sha2_binary(normalized_email,256)) as user_properties
     from
         users
 )
+
 select * from final
