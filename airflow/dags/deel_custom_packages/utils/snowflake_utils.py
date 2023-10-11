@@ -39,7 +39,7 @@ def snowflake_connection(
     elif user == "dbt":
         pk_path = aws_secret("SNOWFLAKE_DBT_USER_PRIVATE_KEY_PATH")
         passphrase = aws_secret("SNOWFLAKE_DBT_USER_PRIVATE_KEY_PASSPHRASE")
-        pk = get_private_key(pk_path, passphrase)
+        pk = get_private_key(key_path=pk_path, passphrase=passphrase)
 
         config = {
             "user": aws_secret("SNOWFLAKE_DBT_USER"),
@@ -51,9 +51,11 @@ def snowflake_connection(
 
     else:
         if Variable.get("is_old_airflow", "false") != "true":
-            pk_path = aws_secret("SNOWFLAKE_AIRFLOW_USER_PRIVATE_KEY_PATH")
+            pk_content = aws_secret("SNOWFLAKE_AIRFLOW_USER_PRIVATE_KEY")
             passphrase = aws_secret("SNOWFLAKE_AIRFLOW_USER_PRIVATE_KEY_PASSPHRASE")
-            pk = get_private_key(pk_path, passphrase)
+            pk = get_private_key(
+                key_path="", passphrase=passphrase, key_content=pk_content
+            )
             config = {
                 "user": aws_secret("SNOWFLAKE_AIRFLOW_USER"),
                 "account": aws_secret("SNOWFLAKE_ACCOUNT"),
@@ -72,11 +74,17 @@ def snowflake_connection(
     return snowflake.connector.connect(**config)
 
 
-def get_private_key(key_path: str, passphrase: str) -> bytes:
+def get_private_key(key_path: str, passphrase: str, key_content: str = "") -> bytes:
     """Get the Snowflake Private Key"""
-    with open(key_path, "rb") as key:
+    p_key = ""
+    if key_path:
+        with open(key_path, "rb") as key:
+            p_key = serialization.load_pem_private_key(
+                key.read(), password=passphrase.encode(), backend=default_backend()
+            )
+    else:
         p_key = serialization.load_pem_private_key(
-            key.read(), password=passphrase.encode(), backend=default_backend()
+            key_content, password=passphrase.encode(), backend=default_backend()
         )
 
     pk = p_key.private_bytes(
