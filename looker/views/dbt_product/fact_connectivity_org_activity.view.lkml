@@ -2,6 +2,11 @@ view: fact_connectivity_org_activity {
   sql_table_name: "DBT_PRODUCT"."FACT_CONNECTIVITY_ORG_ACTIVITY"
     ;;
 
+  dimension: organization_id {
+    type: number
+    sql: ${TABLE}."ORGANIZATION_ID" ;;
+  }
+
   dimension_group: activity_month {
     type: time
     timeframes: [
@@ -19,6 +24,14 @@ view: fact_connectivity_org_activity {
   dimension: api_resource_list {
     type: string
     sql: ${TABLE}."API_RESOURCE_LIST" ;;
+    description: "The list of API logs resources."
+  }
+
+  dimension: surrogat_primary_key {
+    type: string
+    sql: concat(${activity_month_month}, ${organization_id}) ;;
+    hidden: yes
+    primary_key: yes
   }
 
   dimension: ats_integrations {
@@ -49,21 +62,25 @@ view: fact_connectivity_org_activity {
   dimension: is_org_connected {
     type: yesno
     sql: ${TABLE}."IS_ORG_CONNECTED" ;;
+    description: "Always True if organization exists in table."
   }
 
-  dimension: is_org_integrated {
+  dimension: has_integration {
     type: yesno
-    sql: ${TABLE}."IS_ORG_INTEGRATED" ;;
+    sql: ${TABLE}."HAS_INTEGRATION" ;;
+    description: "True if organization currently has 1+ integrations."
+  }
+
+  dimension: has_active_integration {
+    type: yesno
+    sql: ${TABLE}."HAS_ACTIVE_INTEGRATION" ;;
+    description: "True if organization currently has 1+ activated integrations."
   }
 
   dimension: is_org_using_api {
     type: yesno
     sql: ${TABLE}."IS_ORG_USING_API" ;;
-  }
-
-  dimension: organization_id {
-    type: number
-    sql: ${TABLE}."ORGANIZATION_ID" ;;
+    description: "True if organization did API calls during activity month."
   }
 
   dimension: sso_integrations {

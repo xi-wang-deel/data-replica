@@ -501,13 +501,25 @@ view: dim_organization {
   dimension: has_integration {
     type: yesno
     sql: ${TABLE}."HAS_INTEGRATION" ;;
-    description: "True if the organization added an integration."
+    description: "True if organization currently has 1+ integrations."
+  }
+
+  dimension: ever_had_integration {
+    type: yesno
+    sql: ${TABLE}."EVER_HAD_INTEGRATION" ;;
+    description: "True if organization has ever 1+ integrations, but it could be deleted."
   }
 
   dimension: has_active_integration {
     type: yesno
     sql: ${TABLE}."HAS_ACTIVE_INTEGRATION" ;;
-    description: "True if the organization activated an integration."
+    description: "True if organization currently has 1+ activated integrations."
+  }
+
+  dimension: ever_had_active_integration {
+    type: yesno
+    sql: ${TABLE}."EVER_HAD_ACTIVE_INTEGRATION" ;;
+    description: "True if organization has ever 1+ activated integrations, but it could be deleted."
   }
 
   dimension: is_using_api {
