@@ -125,7 +125,15 @@ models:
 
       - name: provided_equipment_organization_id
         description: |
-          {{ doc("int_nda_activity__organization_id") }}   
+          {{ doc("int_nda_activity__organization_id") }}
+
+      - name: provided_equipment_type
+        description: |
+          {{ doc("deel_public_equipment_contracts__type") }}
+
+      - name: is_provided_equipment_created_or_modified
+        description: |
+          {{ doc("int_equipment_activity__is_provided_equipment_created_or_modified") }}   
 
       - name: any_equipment_id
         description: |

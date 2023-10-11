@@ -20,7 +20,9 @@ view: equipment_activity {
       completed_at_raw,
       provided_equipment_contract_id,
       provided_equipment_contract_type,
-      provided_equipment_organization_id
+      provided_equipment_organization_id,
+      provided_equipment_type,
+      is_provided_equipment_created_or_modified
     ]
   }
 
@@ -241,9 +243,19 @@ view: equipment_activity {
     sql: ${TABLE}."PROVIDED_EQUIPMENT_CONTRACT_TYPE" ;;
   }
 
+  dimension: is_provided_equipment_created_or_modified {
+    type: yesno
+    sql: ${TABLE}."IS_PROVIDED_EQUIPMENT_CREATED_OR_MODIFIED" ;;
+  }
+
   dimension: provided_equipment_organization_id {
     type: number
     sql: ${TABLE}."PROVIDED_EQUIPMENT_ORGANIZATION_ID" ;;
+  }
+
+  dimension: provided_equipment_type {
+    type: number
+    sql: ${TABLE}."PROVIDED_EQUIPMENT_TYPE" ;;
   }
 
   dimension: unique_key {
@@ -270,6 +282,13 @@ view: equipment_activity {
     label: "Count Distinct Active Provided Equipment IDs"
     type: count_distinct
     sql: ${provided_equipment_id} ;;
+    drill_fields: [provided_equipment_details*]
+  }
+
+  measure: count_distinct_provided_equipment_orgs {
+    label: "Count Distinct Orgs that Uses Provided Equipment"
+    type: count_distinct
+    sql: ${provided_equipment_organization_id} ;;
     drill_fields: [provided_equipment_details*]
   }
 

@@ -24,12 +24,14 @@ with final as (
         -- Strings
         hofy_equipment_contract_type,
         provided_equipment_contract_type,
+        provided_equipment_type,
         any_equipment_contract_type,
 
         -- Numerics
 
         -- Booleans
         is_month_last_day_or_now,
+        is_provided_equipment_created_or_modified,
 
         -- Dates
         date,

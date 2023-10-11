@@ -998,6 +998,13 @@ explore: travel_insurance_activity {
 explore: equipment_activity {
   label: "Equipment Activity"
   view_label: "Equipment Activity"
+  join: fact_contracts {
+    view_label: "Contracts"
+    type:  left_outer
+    fields: [contract_type_group, contract_type_main, is_shielded, is_premium]
+    relationship: many_to_one
+    sql_on: ${equipment_activity.any_equipment_contract_id} = ${fact_contracts.contract_id} ;;
+  }
 }
 
 explore: dpa_activity {

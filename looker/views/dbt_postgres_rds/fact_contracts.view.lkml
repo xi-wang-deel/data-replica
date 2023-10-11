@@ -184,6 +184,11 @@ view: fact_contracts {
     sql: ${TABLE}."CONTRACT_TYPE_GROUP" ;;
   }
 
+  dimension: contract_type_main {
+    type: string
+    sql: ${TABLE}."CONTRACT_TYPE_MAIN" ;;
+  }
+
   dimension: contract_label {
     type: string
     sql:

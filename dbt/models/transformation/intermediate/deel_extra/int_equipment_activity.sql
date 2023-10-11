@@ -46,6 +46,7 @@ provided_equipments as (
     select
         p.provided_equipment_id,
         p.contractor_signed_at,
+        p.type as provided_equipment_type,
         iff(c.status in ('cancelled', 'completed', 'user_cancelled'), c.completed_at, p.completed_at) as completed_at,
         p.contract_id as provided_equipment_contract_id,
         p.created_at as provided_equipment_created_at,
@@ -113,8 +114,13 @@ final as (
         p.provided_equipment_contract_id,
         p.provided_equipment_created_at,
         p.provided_equipment_contract_type,
-        p.provided_equipment_organization_id
-
+        p.provided_equipment_organization_id,
+        p.provided_equipment_type,
+        case
+            when p.provided_equipment_type = 'main' and date_trunc('month',p.provided_equipment_created_at) = date_trunc('month',d.date) then true
+            when p.provided_equipment_type = 'modification' and date_trunc('month',p.provided_equipment_created_at) = date_trunc('month',d.date) then true
+            else false
+        end as is_provided_equipment_created_or_modified
 from date_base as d
     left join any_equipments as a
         on d.date between date(a.activated_at) and coalesce(date(a.deactivated_at), current_date())
