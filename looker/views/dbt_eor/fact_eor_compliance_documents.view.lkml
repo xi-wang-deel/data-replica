@@ -124,6 +124,13 @@ view: fact_eor_compliance_documents {
   dimension: first_rejection_reason {
     type: string
     sql: ${TABLE}."FIRST_REJECTION_REASON" ;;
+    description: "First rejection reason for given a document requirement"
+  }
+
+    dimension: first_rejection_reason_message {
+    type: string
+    sql: ${TABLE}."FIRST_REJECTION_REASON_MESSAGE" ;;
+    description: "First rejection detailed reason for given a document requirement"
   }
 
   dimension: file_status {

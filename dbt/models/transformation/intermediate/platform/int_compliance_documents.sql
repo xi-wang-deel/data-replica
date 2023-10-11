@@ -126,7 +126,8 @@ first_rejection as (
 
         profile_id,
         requirement_id,
-        rejection_reason
+        rejection_reason,
+        rejection_message
 
     from {{ ref('stg_deel_public__compliance_documents_rejection_logs') }}
     qualify row_number() over (partition by profile_id, requirement_id order by created_at asc) = 1
@@ -156,6 +157,7 @@ final as (
         u.document_type as file_document_type,
         u.rejection_reason as file_rejection_reason,
         fr.rejection_reason as first_rejection_reason,
+        fr.rejection_message as first_rejection_reason_message,
         frl.count_file_rejections,
         u.status as file_status,
         u.update_notes as file_update_notes,
