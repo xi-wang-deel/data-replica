@@ -14,3 +14,16 @@ A dictionary to map status to value, based on dim_profile:
     deel_hr_enabled: deel_hr_enabled,
     created_at: created_at
 {% enddocs %}
+
+{% docs amplitude_users__id %}
+A field that is mapped to the user_id from dim_user:
+{
+    user_id
+}
+{% enddocs %}
+
+{% docs amplitude_users__properties %}
+A dictionary to map status to value, based on dim_user:
+{
+    hashed_email: hashed_email
+{% enddocs %}
