@@ -458,6 +458,7 @@ select
     iff(ame.count_first_reply_time_breach > 0, true, false) as is_first_reply_sla_breached,
     iff(ame.count_next_reply_time_breach > 0, true, false) as is_next_reply_sla_breached,
     t.has_autoclosed_tag,
+    t.has_tag_l2_slack_consult,
     rpt.requester_previous_ticket_has_autoclosed_tag,
 
     -- Dates
@@ -477,6 +478,7 @@ select
     t.max_escalated_at, --This has all Escalations Stamps
     t.claimed_at,
     t.jira_escalated_at,
+    t.slack_consult_escalated_at,
     t.last_handoff_at,   --- For SOP L2 only
     t.escalated_to_fintech_at,
     ffr.fintech_frt_at,

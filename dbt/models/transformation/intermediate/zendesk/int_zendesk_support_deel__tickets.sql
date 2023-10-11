@@ -36,17 +36,18 @@ norah_spam_tagged_or_csm as (
         sum(case when tg.tag = 'norahspm' then 1 else 0 end) as tag_norah_spam,
         sum(case when tg.tag = 'csm_email' then 1 else 0 end) as tag_csm_email,
         sum(case when tg.tag = 'halp' then 1 else 0 end) as tag_halp,
-        sum(case when tg.tag in ('escalate_to_kyc', 'escalate_to_emp_exp', 'sent_to_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'escalate_to_sales', 'escalate_to_csm', 'sent_to_csm', 'escalated_to_payroll', 'jira_escalated', 'pop_request_dlocal', 'escalated_to_mobility', 'escalated_to_fintech') then 1 else 0 end) as tag_cx_escalated,
+        sum(case when tg.tag in ('escalate_to_kyc', 'escalate_to_emp_exp', 'sent_to_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'escalate_to_sales', 'escalate_to_csm', 'sent_to_csm', 'escalated_to_payroll', 'jira_escalated', 'pop_request_dlocal', 'escalated_to_mobility', 'escalated_to_fintech', 'l2_slack_consult') then 1 else 0 end) as tag_cx_escalated,
         sum(case when tg.tag = 'escalate_to_kyc' then 1 else 0 end) as tag_cx_escalated_to_fincrime,
         sum(case when tg.tag = 'escalated_to_fintech' then 1 else 0 end) as tag_cx_escalated_to_fintech,
         sum(case when tg.tag in ('escalate_to_emp_exp', 'sent_to_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'escalated_to_mobility') then 1 else 0 end) as tag_cx_escalated_to_ex,
-        sum(case when tg.tag in ('escalated_to_payroll', 'escalated_to_employee_exp', 'jira_escalated', 'escalated_to_mobility', 'escalated_to_fintech') then 1 else 0 end) as tag_cx_escalated_l1_to_l2,
+        sum(case when tg.tag in ('escalated_to_payroll', 'escalated_to_employee_exp', 'jira_escalated', 'escalated_to_mobility', 'escalated_to_fintech', 'l2_slack_consult') then 1 else 0 end) as tag_cx_escalated_l1_to_l2,
         sum(case when tg.tag = 'escalate_to_sales' then 1 else 0 end) as tag_cx_escalated_to_sales,
         sum(case when tg.tag in ('escalate_to_csm', 'sent_to_csm') then 1 else 0 end) as tag_cx_escalated_to_csm,
         sum(case when tg.tag = 'escalated_to_payroll' then 1 else 0 end) as tag_cx_escalated_to_payroll,
         sum(case when tg.tag = 'jira_escalated' then 1 else 0 end) as tag_cx_escalated_to_jira,
         sum(case when tg.tag = 'pop_request_dlocal' then 1 else 0 end) as tag_cx_escalated_to_dlocal,
         sum(case when tg.tag = 'escalated_to_mobility' then 1 else 0 end) as tag_cx_escalated_to_mobility,
+        sum(case when tg.tag = 'l2_slack_consult' then 1 else 0 end) as tag_cx_escalated_to_slack_consult,
         sum(case when tg.tag = 'assigned_to_isaac' then 1 else 0 end) as tag_isaac,
         sum(case when tg.tag = 'assigned_to_layla' then 1 else 0 end) as tag_layla,
         sum(case when tg.tag = 'long_hold_exit' then 1 else 0 end) as tag_long_hold_exit,
@@ -107,6 +108,7 @@ norah_spam_tagged_or_csm as (
         sum(case when tg.tag = '2fa-call-back' then 1 else 0 end) as tags_2fa_call_back,
         sum(case when tg.tag = 'enterprise' then 1 else 0 end) as tags_enterprise,
         sum(case when tg.tag in ('alicia_auto_closed', 'ex_email_auto_closed', 'email_auto_closed', 'closed_thread_auto_closed', 'non-monitored_notification', 'gabriella_auto_closed') then 1 else 0 end) as tags_auto_closed
+
     from
         zd_tickets_tag as tg
     group by 1
@@ -132,6 +134,7 @@ tags_inserted_at as (
        min(case when tg.tag in ('escalate_to_emp_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'escalated_to_payroll', 'escalate_to_kyc', 'escalated_to_fintech', 'escalated_to_mobility') then tg.updated end) as tag_last_handoff_at,
        min(case when tg.tag in ('claim_ticket') then tg.updated end) as tag_ticket_claimed_at,
        min(case when tg.tag in ('jira_escalated') then tg.updated end) as tag_jira_escalated_at,
+       min(case when tg.tag in ('l2_slack_consult') then tg.updated end) as tag_slack_consult_escalated_at,
        min(case when tg.tag in ('escalate_to_kyc', 'escalate_to_emp_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'escalated_to_payroll', 'jira_escalated', 'escalated_to_fintech') then tg.updated end) as max_escalated_at,
        min(case when tg.tag in ('support_handoff_breach') then tg.updated end) as tag_handoff_breach_at,
        min(case when tg.tag in ('support_internal_sla_breach') then tg.updated end) as tag_internal_breach_at,
@@ -152,7 +155,7 @@ tags_inserted_at as (
     from
         zd_tickets_tag_history as tg
     where tg.tag in ('sent_to_exp', 'sent_to_payroll', 'claim_ticket', 'escalated_to_payroll', 'escalate_to_kyc', 'escalate_to_emp_exp',
-                'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'jira_escalated', 'support_internal_sla_breach',
+                'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'jira_escalated', 'l2_slack_consult', 'support_internal_sla_breach',
                 'support_external_sla_breach', 'support_extended_sla_breach', 'support_handoff_breach', 'l2_confirmed', 'platform_project', 'deescalate_to_support', 'l1_incorrect_level_raise',
                 'assigned_to_isaac', 'assigned_to_layla', 'sent_to_exp', 'escalate_to_sales', 'escalate_to_csm', 'sent_to_csm', 'escalated_from_support', 'dsat_no_involvement', 'dsat_remediation', 'escalated_to_phone_support', 'l1_zd_incident', 'l1_zd_incident_reviewed', 'escalated_to_fintech', 'escalated_to_mobility',
                 'agent_csat_1', 'agent_csat_2', 'agent_csat_3', 'agent_csat_4', 'agent_csat_5')
@@ -167,7 +170,7 @@ first_escalated_at as (
         min(tg.updated) as first_escalated_at
     from
         zd_tickets_tag_history as tg
-    where tg.tag in ('escalate_to_kyc', 'escalate_to_emp_exp', 'sent_to_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'escalate_to_sales', 'escalate_to_csm', 'sent_to_csm', 'escalated_to_payroll', 'jira_escalated', 'pop_request_dlocal', 'escalated_to_mobility')
+    where tg.tag in ('escalate_to_kyc', 'escalate_to_emp_exp', 'sent_to_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'escalate_to_sales', 'escalate_to_csm', 'sent_to_csm', 'escalated_to_payroll', 'jira_escalated', 'pop_request_dlocal', 'escalated_to_mobility', 'l2_slack_consult')
     and tg.is_tagged = true
     group by 1
 ),
@@ -570,6 +573,7 @@ select
         when tg.tags_incorrect_level_different_team_jira >= 1 then 'JIRA to different Team'
     end as incorrect_level_raise_reason,
     iff(tg.tags_auto_closed = 0, false, true) as has_autoclosed_tag,
+    iff(tg.tag_cx_escalated_to_slack_consult = 0, false, true) as has_tag_l2_slack_consult,
     case
         when tg.tags_auto_closed = 0 and inbound_or_outbound = 'inbound' and t.custom_root_cause_support != 'other__random/spam__random/spam' and leg.last_group_category_ever in ('L1 Support', 'L2 Support') and tg.tag_cx_escalated = 0 then 'L1+L2'
         when tg.tags_auto_closed = 0 and inbound_or_outbound = 'inbound' and t.custom_root_cause_support != 'other__random/spam__random/spam' and leg.last_group_category_ever not in ('L1 Support', 'L2 Support') and tg.tags_escalated_from_support >= 1 then 'L3'
@@ -577,6 +581,7 @@ select
     tia.max_escalated_at, --This has all Escalations Stamps
     tia.tag_ticket_claimed_at as claimed_at,
     tia.tag_jira_escalated_at as jira_escalated_at,
+    tia.tag_slack_consult_escalated_at as slack_consult_escalated_at,
     tia.tag_last_handoff_at as last_handoff_at,   --- For SOP L2 only
     tia.tag_cx_handoff_to_fintech_at as escalated_to_fintech_at,
     case

@@ -1767,6 +1767,17 @@ view: +tickets {
     drill_fields: [ticket_escalated_detail*]
   }
 
+  measure: count_cx_slack_escalated {
+    type: count_distinct
+    label: "Count CX Escalated to Slack Consult"
+    group_label: "CX measures"
+    sql: case when ${is_cx_escalated_to_slack} = 'Yes' then ${id} end ;;
+    filters: [is_cx_escalated_to_slack: "Yes"]
+    drill_fields: [ticket_escalated_detail*]
+    description: "Count tickets that have the tag l2_slack_consult
+                  Business Owner: Hamdy Mohamed."
+  }
+
 
   ###################
   #                 #

@@ -1618,7 +1618,7 @@ view: tickets{
     group_label: "CX dimensions"
     type: yesno
     sql: ${first_escalated_date} is not null ;;
-    description: "Tickets Escalated by CX to any team. These tags are considered as a CX escalation: 'escalate_to_kyc', 'escalate_to_emp_exp', 'sent_to_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'escalate_to_sales', 'escalate_to_csm', 'sent_to_csm', 'escalated_to_payroll', 'jira_escalated', 'pop_request_dlocal', 'escalated_to_mobility'"
+    description: "Tickets Escalated by CX to any team. These tags are considered as a CX escalation: 'escalate_to_kyc', 'escalate_to_emp_exp', 'sent_to_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'escalate_to_sales', 'escalate_to_csm', 'sent_to_csm', 'escalated_to_payroll', 'jira_escalated', 'pop_request_dlocal', 'escalated_to_mobility', 'l2_slack_consult'"
   }
 
   dimension: is_cx_escalated_to_fincrime {
@@ -1683,6 +1683,15 @@ view: tickets{
     sql: ${TABLE}."IS_CX_ESCALATED_TO_MOBILITY" >= 1 ;;
     description: "Tickets Escalated by CX to Mobility. These tags are considered as a CX Escalation to mobility: 'escalated_to_mobility'"
   }
+
+  dimension: is_cx_escalated_to_slack {
+    group_label: "CX dimensions"
+    type: yesno
+    sql: ${TABLE}.has_tag_l2_slack_consult ;;
+    description: "Tickets Escalated by CX to Slack (HRX/PRM). These tags are considered as a CX Escalation to Slack(HRX/PRM): 'l2_slack_consult'"
+  }
+
+
 
   dimension: is_norah_escalated_by_cx {
     group_label: "CX dimensions"
@@ -2371,6 +2380,13 @@ view: tickets{
     type: yesno
     sql: ${TABLE}.enduser_abandoned_after_5m_frt;;
     description: "True if the agent took more than 5 minutes to give the first response and then the enduser doesnt reply back/has left the session. ZD Ticket has the tag: 'other__user_is_non-responsive_from_the_initial_message' and first response is higher than 5 minutes"
+  }
+
+  dimension: has_tag_l2_slack_consult {
+    label: "Has l2_slack_consult Tag?"
+    type: yesno
+    sql: ${TABLE}.has_tag_l2_slack_consult ;;
+    description: "Is true if ticket has the l2_slack_consult tag."
   }
 
   dimension: has_autoclosed_tag {
