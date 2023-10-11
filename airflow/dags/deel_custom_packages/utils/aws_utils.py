@@ -6,7 +6,6 @@ import gzip as gz
 import shutil
 
 from airflow.models import Variable
-from airflow.hooks.base import BaseHook
 from airflow.providers.amazon.aws.hooks.s3 import S3Hook
 from airflow.providers.amazon.aws.hooks.base_aws import AwsBaseHook
 
@@ -17,10 +16,6 @@ logging.basicConfig(
 log = logging.getLogger(__name__)
 
 
-snowflake_config = BaseHook.get_connection("snowflake_conn")
-snowflake_extra = json.loads(snowflake_config.get_extra())
-
-
 def aws_secret(secret_id: str) -> str:
     """Returns a secret string from AWS"""
     if Variable.get("is_prod", "false") != "true":
@@ -28,9 +23,7 @@ def aws_secret(secret_id: str) -> str:
 
     secret_name = "data/prod/doppler"
     hook = AwsBaseHook(client_type="secretsmanager")
-    client = hook.get_client_type(
-        "secretsmanager", region_name=snowflake_extra["region"]
-    )
+    client = hook.get_client_type("secretsmanager", region_name="eu-west-1")
     secret_response = client.get_secret_value(SecretId=secret_name)
 
     if "SecretString" not in secret_response:
@@ -140,7 +133,6 @@ def prep_copy_file(
     archive: bool = True,
     do_truncate=True,
 ):
-
     # Remove the default after rebooking airflow
     raw_db = os.getenv("SNOWFLAKE_RAW_DB", "RAW")
     copy_sql = f"use schema {raw_db}.api;"

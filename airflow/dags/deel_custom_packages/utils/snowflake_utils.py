@@ -50,13 +50,25 @@ def snowflake_connection(
         }
 
     else:
-        config = {
-            "user": snowflake_config.login,
-            "password": snowflake_config.password,
-            "account": snowflake_extra["account"] + "." + snowflake_extra["region"],
-            "database": database,
-            "warehouse": warehouse,
-        }
+        if Variable.get("is_old_airflow", "false") != "true":
+            pk_path = aws_secret("SNOWFLAKE_AIRFLOW_USER_PRIVATE_KEY_PATH")
+            passphrase = aws_secret("SNOWFLAKE_AIRFLOW_USER_PRIVATE_KEY_PASSPHRASE")
+            pk = get_private_key(pk_path, passphrase)
+            config = {
+                "user": aws_secret("SNOWFLAKE_AIRFLOW_USER"),
+                "account": aws_secret("SNOWFLAKE_ACCOUNT"),
+                "private_key": pk,
+                "database": database,
+                "warehouse": warehouse,
+            }
+        else:
+            config = {
+                "user": snowflake_config.login,
+                "password": snowflake_config.password,
+                "account": snowflake_extra["account"] + "." + snowflake_extra["region"],
+                "database": database,
+                "warehouse": warehouse,
+            }
     return snowflake.connector.connect(**config)
 
 
@@ -379,7 +391,6 @@ def delete_historical_data(db="CLONE_TRANSFORMATION", months_range="3"):
 
 
 def generate_delete_query_for_clone_db(tables_dict={}, months_range="3"):
-
     final_query = """"""
     if tables_dict:
         for table, column in tables_dict.items():
