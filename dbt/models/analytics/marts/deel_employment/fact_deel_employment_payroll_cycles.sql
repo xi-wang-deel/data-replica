@@ -94,7 +94,6 @@ final as (
         calendar.cycle_start_date,
         calendar.cycle_end_date,
         calendar.expected_payroll_submission_date,
-        calendar.expected_payroll_processing_date,
         calendar.expected_payroll_approval_date,
         calendar.expected_payroll_funding_date,
         calendar.expected_payment_receipt_date,
@@ -105,8 +104,6 @@ final as (
         calendar.cycle_lock_at,
         calendar.first_payroll_submitted_at,
         calendar.last_payroll_submitted_at,
-        calendar.first_payroll_processed_at,
-        calendar.last_payroll_processed_at,
         calendar.first_payroll_approved_at,
         calendar.last_payroll_approved_at,
         calendar.calendar_updated_at

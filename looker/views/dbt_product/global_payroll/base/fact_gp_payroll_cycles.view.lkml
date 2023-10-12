@@ -97,8 +97,8 @@ view: fact_gp_payroll_cycles {
 
   dimension: payroll_processing_status {
     type: string
-    description: "The status of payroll submission action from the client"
-    sql: ${TABLE}."PAYROLL_PROCESSING_STATUS" ;;
+    description: "The status of payroll published by PRM"
+    sql: ${TABLE}."PAYROLL_PUBLISHING_STATUS" ;;
   }
 
   dimension: payroll_submission_datediff {
@@ -109,8 +109,8 @@ view: fact_gp_payroll_cycles {
 
   dimension: payroll_processing_datediff {
     type: number
-    sql: ${TABLE}."PAYROLL_PROCESSING_DATEDIFF" ;;
-    description: "Date difference between expected_payroll_submission_date and first_payroll_submitted_at"
+    sql: ${TABLE}."PAYROLL_PUBLISHING_DATEDIFF" ;;
+    description: "TBD"
   }
 
   dimension: payroll_approval_datediff {
@@ -126,7 +126,7 @@ view: fact_gp_payroll_cycles {
 
   dimension: days_till_expected_payroll_processing {
     type: number
-    sql: ${TABLE}."DAYS_TILL_EXPECTED_PAYROLL_PROCESSING" ;;
+    sql: ${TABLE}."DAYS_TILL_EXPECTED_PAYROLL_PUBLISHING" ;;
   }
 
   dimension: days_till_expected_payroll_approval {
@@ -205,8 +205,8 @@ view: fact_gp_payroll_cycles {
       quarter,
       year
     ]
-    sql: ${TABLE}."EXPECTED_PAYROLL_PROCESSING_DATE" ;;
-    description: "Payroll Processing in payroll calendar"
+    sql: ${TABLE}."EXPECTED_PAYROLL_PUBLISHING_DATE" ;;
+    description: "TBD"
   }
 
   dimension_group: expected_payroll_submission {
@@ -265,8 +265,8 @@ view: fact_gp_payroll_cycles {
       quarter,
       year
     ]
-    sql: ${TABLE}."FIRST_PAYROLL_PROCESSED_AT" ;;
-    description: "First time Deel published the payroll package"
+    sql: ${TABLE}."FIRST_PAYROLL_PUBLISHED_AT" ;;
+    description: "First time payroll was published by PRM"
   }
 
   dimension_group: first_payroll_submitted {
@@ -416,8 +416,8 @@ view: fact_gp_payroll_cycles {
       quarter,
       year
     ]
-    sql: ${TABLE}."LAST_PAYROLL_PROCESSED_AT" ;;
-    description: "Last time Deel published the payroll package, null if only published once"
+    sql: ${TABLE}."LAST_PAYROLL_PUBLISHED_AT" ;;
+    description: "TBD"
   }
 
   dimension_group: last_payroll_submitted {
@@ -469,22 +469,22 @@ view: fact_gp_payroll_cycles {
   dimension: hours_from_first_submitted_to_first_published {
     type: number
     group_label: "Time Difference Between Payroll Status"
-    description: "Hours of difference between a payroll being submitted and being published"
-    sql: ${TABLE}."HOURS_BETWEEN_SUBMITTED_PUBLISHED" ;;
+    description: "WIP DO NOT USE THIS FIELD"
+    sql: ${TABLE}."HOURS_BETWEEN_SUBMITTED_TO_PRM_UPLOADED" ;;
   }
 
   dimension: hours_from_first_published_to_first_processed {
     type: number
     group_label: "Time Difference Between Payroll Status"
-    description: "Hours of difference between a payroll being published and being processed"
-    sql: ${TABLE}."HOURS_BETWEEN_PUBLISHED_PROCESSED" ;;
+    description: "WIP DO NOT USE THIS FIELD"
+    sql: ${TABLE}."HOURS_BETWEEN_PRM_UPLOADED_TO_PUBLISHED" ;;
   }
 
   dimension: hours_from_first_processed_to_first_approved {
     type: number
     group_label: "Time Difference Between Payroll Status"
-    description: "Hours of difference between a payroll being processed and being approved"
-    sql: ${TABLE}."HOURS_BETWEEN_PROCESSED_APPROVED" ;;
+    description: "WIP DO NOT USE THIS FIELD"
+    sql: ${TABLE}."HOURS_BETWEEN_SUBMITTED_TO_PRM_UPLOADED" ;;
   }
 
 #########################
@@ -518,7 +518,7 @@ view: fact_gp_payroll_cycles {
   dimension: hours_from_first_published_to_first_approved {
     type: number
     group_label: "Time Difference Between Payroll Status"
-    description: "Hours of difference between a payroll being published and being approved"
+    description: "WIP DO NOT USE THIS FIELD"
     sql: ${hours_from_first_published_to_first_processed}+${hours_from_first_processed_to_first_approved} ;;
   }
 

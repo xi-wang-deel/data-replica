@@ -134,10 +134,10 @@ view: payroll_packages {
 
   dimension_group: first_gp_payroll_processed_at {
     group_label: "Date Fields"
-    description: "Identify when the packages`s payroll was PROCESSED by the first time. Processed payroll means a payroll with action = APPROVE"
+    description: "DO NOT USE THIS FIELD. IT IS WIP"
     type: time
     timeframes: [date,week,month,quarter,year]
-    sql: ${TABLE}."FIRST_GP_PAYROLL_PROCESSED_AT" ;;
+    sql: ${TABLE}."FIRST_GP_PAYROLL_PRM_UPLOADED_AT" ;;
   }
 
   dimension_group: first_gp_payroll_approved_at {

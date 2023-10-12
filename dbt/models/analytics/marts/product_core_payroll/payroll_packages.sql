@@ -25,7 +25,7 @@ gp_payroll_cycles as (
         payroll_event_id,
         first_payroll_submitted_at,
         first_payroll_published_at,
-        first_payroll_processed_at,
+        first_payroll_prm_uploaded_at,
         first_payroll_approved_at
     from {{ ref('fact_gp_payroll_cycles') }}
 ),
@@ -86,7 +86,7 @@ final as (
         packages.deleted_at,
         gp_payroll_cycles.first_payroll_submitted_at as first_gp_payroll_submitted_at,
         gp_payroll_cycles.first_payroll_published_at as first_gp_payroll_published_at,
-        gp_payroll_cycles.first_payroll_processed_at as first_gp_payroll_processed_at,
+        gp_payroll_cycles.first_payroll_prm_uploaded_at as first_gp_payroll_prm_uploaded_at,
         gp_payroll_cycles.first_payroll_approved_at as first_gp_payroll_approved_at
 
     from packages

@@ -4,13 +4,13 @@ models:
 
   - name: stg_deel_public__payslips
     description: |
-      Data Owner: Joao Ducatti, Platform Team
+      Data Owner: Joao Ducatti, Payroll Team
       
       Slack Channel ID: C05BGTUMZ9Q
       
       Dev Owner: 
       
-      This model contains payslip data from deel public for eor
+      This model contains payslip data for EOR, GP, HRIS and PEO contracts
 
     columns:
       - name: payslip_id
@@ -87,3 +87,23 @@ models:
       - name: created_at
         description: |
           {{ doc("deel_public__payslips_created_at") }}
+
+      - name: payroll_event_external_id
+        description: |
+          {{ doc("deel_public__payslips_payroll_event_external_id") }}
+
+      - name: peo_contract_id
+        description: |
+          {{ doc("deel_public__payslips_peo_contract_id") }}
+
+      - name: hris_contract_id
+        description: |
+          {{ doc("deel_public__payslips_hris_contract_id") }}
+
+      - name: payroll_event_external_type
+        description: |
+          {{ doc("deel_public__payslips_payroll_event_external_type") }}
+
+      - name: schedule_publishing_date
+        description: |
+          {{ doc("deel_public__payslips_schedule_publishing_date") }}

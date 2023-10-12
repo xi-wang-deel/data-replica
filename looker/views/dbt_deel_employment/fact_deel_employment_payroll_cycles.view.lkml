@@ -68,7 +68,7 @@ view: fact_deel_employment_payroll_cycles {
   dimension_group: expected_payroll_processing {
     type: time
     timeframes: [raw, time, date, week, month, quarter, year]
-    sql: ${TABLE}."EXPECTED_PAYROLL_PROCESSING_DATE" ;;
+    sql: ${TABLE}."EXPECTED_PAYROLL_FUNDING_DATE" ;;
   }
   dimension_group: expected_payroll_submission {
     type: time
@@ -88,7 +88,7 @@ view: fact_deel_employment_payroll_cycles {
   dimension_group: first_payroll_processed {
     type: time
     timeframes: [raw, time, date, week, month, quarter, year]
-    sql: ${TABLE}."FIRST_PAYROLL_PROCESSED_AT" ;;
+    sql: ${TABLE}."FIRST_PAYROLL_APPROVED_AT" ;;
   }
   dimension_group: first_payroll_submitted {
     type: time
@@ -111,7 +111,7 @@ view: fact_deel_employment_payroll_cycles {
   dimension_group: last_payroll_processed {
     type: time
     timeframes: [raw, time, date, week, month, quarter, year]
-    sql: ${TABLE}."LAST_PAYROLL_PROCESSED_AT" ;;
+    sql: ${TABLE}."LAST_PAYROLL_SUBMITTED_AT" ;;
   }
   dimension_group: last_payroll_submitted {
     type: time

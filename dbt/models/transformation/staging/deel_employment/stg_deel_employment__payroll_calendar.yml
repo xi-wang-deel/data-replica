@@ -3,7 +3,7 @@ version: 2
 models:
   - name: stg_deel_employment__payroll_calendar
     description: |
-      Data Owner: Yujun Liu, Payroll Analytics
+      Data Owner: Joao Ducatti, Payroll Data Team
       Slack Channel ID: C05BGTUMZ9Q
 
       DEV Owner: N/A
@@ -19,3 +19,27 @@ models:
       - name: updated_at
         description: |
           {{ doc("deel_employment_payroll_calendar__updated_at") }}
+
+      - name: payroll_submission_date
+        description: |
+          {{ doc("deel_employment_payroll_calendar__payroll_submission_date") }}
+
+      - name: payroll_processing_date
+        description: |
+          {{ doc("deel_employment_payroll_calendar__payroll_processing_date") }}
+
+      - name: payroll_approval_date
+        description: |
+          {{ doc("deel_employment_payroll_calendar__payroll_approval_date") }}
+
+      - name: payroll_funding_date
+        description: |
+          {{ doc("deel_employment_payroll_calendar__payroll_funding_date") }}
+
+      - name: payment_receipt_date
+        description: |
+          {{ doc("deel_employment_payroll_calendar__payment_receipt_date") }}
+
+      - name: payslips_published_date
+        description: |
+          {{ doc("deel_employment_payroll_calendar__payslips_published_date") }}
