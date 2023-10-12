@@ -460,19 +460,43 @@ view: salesforce_opportunities {
     value_format_name: usd
   }
 
-  measure: opportunity_arr_forecast {
-    label: "ARR Forecast $"
+  measure: total_arr_forecast {
+    label: "Total ARR Forecast $"
     group_label: "ARR/Forecasts"
     type: sum
-    sql: ${TABLE}."OPPORTUNITY_ARR_FORECAST" ;;
+    sql: ${TABLE}."TOTAL_ARR_FORECAST" ;;
     value_format_name: usd_0
   }
 
-  measure: opportunity_realized_revenue {
+  measure: open_pipeline{
+    label: "Open Pipeline $"
+    group_label: "ARR/Forecasts"
+    type: sum
+    sql: ${TABLE}."OPEN_PIPELINE" ;;
+    value_format_name: usd_0
+  }
+
+  measure: closed_won_arr_forecast{
+    label: "Closed Won ARR $"
+    group_label: "ARR/Forecasts"
+    type: sum
+    sql: ${TABLE}."CLOSED_WON_ARR_FORECAST" ;;
+    value_format_name: usd_0
+  }
+
+  measure: closed_lost_arr_forecast{
+    label: "Closed Lost ARR $"
+    group_label: "ARR/Forecasts"
+    type: sum
+    sql: ${TABLE}."CLOSED_LOST_ARR_FORECAST" ;;
+    value_format_name: usd_0
+  }
+
+  measure: realized_revenue {
     label: "Realized Revenue $"
     group_label: "ARR/Forecasts"
     type: sum
-    sql: ${TABLE}."OPPORTUNITY_REALIZED_REVENUE" ;;
+    sql: ${TABLE}."REALIZED_REVENUE" ;;
     value_format_name: usd_0
   }
 
@@ -480,15 +504,15 @@ view: salesforce_opportunities {
     label: "ARR Fulfillment %"
     group_label: "ARR/Forecasts"
     type: number
-    sql: 1.0 * ${opportunity_realized_revenue} / nullif(${opportunity_arr_forecast}, 0) ;;
+    sql: 1.0 * ${realized_revenue} / nullif(${closed_won_arr_forecast}, 0) ;;
     value_format_name: percent_1
   }
 
-  measure: avg_arr_forecast{
+  measure: avg_closed_won_arr_forecast{
     label: "Average ARR Forecast $"
     group_label: "ARR/Forecasts"
     type: number
-    sql: 1.0 * ${opportunity_arr_forecast} / nullif(${num_opportunities}, 0) ;;
+    sql: 1.0 * ${closed_won_arr_forecast} / nullif(${num_closed_won_opportunities}, 0) ;;
     value_format_name: usd_0
   }
 

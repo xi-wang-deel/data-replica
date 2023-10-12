@@ -83,6 +83,12 @@ view: salesforce_opportunity_line_items {
     sql: ${TABLE}."PRODUCT_CODE" ;;
   }
 
+
+  dimension: product_code_grouped {
+    type: string
+    sql: case when ${product_code} in ('GP', 'EOR', 'IC', 'SHD', 'DHR', 'GP-T2', 'GP-T2') then ${product_code} else 'Other' end ;;
+  }
+
   measure: num_line_items {
     type: count
     drill_fields: [line_item_name, line_item_country_name]
