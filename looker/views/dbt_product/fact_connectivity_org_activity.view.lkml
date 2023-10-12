@@ -68,13 +68,13 @@ view: fact_connectivity_org_activity {
   dimension: has_integration {
     type: yesno
     sql: ${TABLE}."HAS_INTEGRATION" ;;
-    description: "True if organization currently has 1+ integrations."
+    description: "True if organization currently has 1+ integration that is not deleted, even if it has not been activated."
   }
 
   dimension: has_active_integration {
     type: yesno
     sql: ${TABLE}."HAS_ACTIVE_INTEGRATION" ;;
-    description: "True if organization currently has 1+ activated integrations."
+    description: "True if organization currently has 1+ activated integration that is not deleted."
   }
 
   dimension: is_org_using_api {
