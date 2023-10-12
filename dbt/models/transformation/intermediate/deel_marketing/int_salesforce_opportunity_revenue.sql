@@ -60,11 +60,11 @@ opportunities_organizations as (
         forecasts.opportunity_id,
         forecasts.pipeline_status,
         forecasts.opportunity_arr_forecast,
-        sum(forecasts.opportunity_arr_forecast)
-            over (partition by revenue.organization_id) as organization_arr_forecast,
+        sum(forecasts.closed_won_arr_forecast)
+            over (partition by accounts.organization_id) as organization_arr_forecast,
         revenue.revenue_usd,
         forecasts.closed_won_arr_forecast
-            / nullif(forecasts.closed_won_arr_forecast, 0) as opportunity_share
+            / nullif(organization_arr_forecast, 0) as opportunity_share
     from
         opportunity_forecasts forecasts
         left join accounts
