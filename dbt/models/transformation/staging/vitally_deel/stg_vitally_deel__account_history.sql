@@ -81,6 +81,9 @@ with final as (
         traits,
         segments
     from {{ ref('vitally_api_account_history') }}
+    where
+        organization_id is not null
+        and organization_id != '5489'
 )
 
 select *
