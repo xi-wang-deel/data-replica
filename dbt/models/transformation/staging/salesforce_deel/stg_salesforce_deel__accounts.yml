@@ -29,6 +29,9 @@ models:
         - name: record_type_id
           description: |
             {{ doc("stg_salesforce_deel_accounts__record_type_id") }}
+        - name: partner_account_id
+          description: |
+            {{ doc("stg_salesforce_deel_accounts__partner_account_id") }}
         - name: account_name
           description: |
             {{ doc("stg_salesforce_deel_accounts__account_name") }}

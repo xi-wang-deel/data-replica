@@ -31,6 +31,10 @@ User ID of the account's alliance manager, mapping to Salesforce Users
 Identifier of a record type
 {% enddocs %}
 
+{% docs stg_salesforce_deel_accounts__partner_account_id %}
+Account ID for the Partnership account for a given Salesforce account
+{% enddocs %}
+
 {% docs stg_salesforce_deel_accounts__account_name %}
 Name of an account in Salesforce
 {% enddocs %}
@@ -357,4 +361,72 @@ The time when the line item was created
 
 {% docs stg_salesforce_deel_opportunity_line_items__line_item_last_modified_at %}
 The last time the line item was modified
+{% enddocs %}
+
+# stg_salesforce_deel_events / stg_salesforce_deel_tasks
+{% docs stg_salesforce_deel_activities__activity_id %}
+Identifier for an event or a task
+{% enddocs %}
+
+{% docs stg_salesforce_deel_activities__activity_owner_id %}
+User ID of the Deel user performing an activity
+{% enddocs %}
+
+{% docs stg_salesforce_deel_activities__account_id %}
+The account an activity relates to
+{% enddocs %}
+
+{% docs stg_salesforce_deel_activities__who_id %}
+For Salesforce events and tasks, internally "who_id" refers to the lead or contact that the activity relates to (e.g.
+the external user that received a phone call or email). This matches lead_id or contact_id (can be either) in the 
+respective tables
+{% enddocs %}
+
+{% docs stg_salesforce_deel_activities__activity_category %}
+'Event' or 'Task'
+{% enddocs %}
+
+{% docs stg_salesforce_deel_activities__activity_sub_category %}
+Confusingly called sub_type in Salesforce, but really a superset of task/event types:
+- ListEmail
+- Call
+- Email
+- Task
+- Event
+{% enddocs %}
+
+{% docs stg_salesforce_deel_activities__activity_type %}
+A specific type of event or task, subtype of activity_sub_category
+{% enddocs %}
+
+{% docs stg_salesforce_deel_activities__inbound_product_interest %}
+Product interest that relates to the task/event
+{% enddocs %}
+
+{% docs stg_salesforce_deel_activities__response_status %}
+The contact's response to an event invite:
+- Declined
+- NotResponded
+- Accepted
+- Maybe 
+{% enddocs %}
+
+{% docs stg_salesforce_deel_activities__call_duration_in_seconds %}
+The duration of a call in seconds
+{% enddocs %}
+
+{% docs stg_salesforce_deel_activities__is_more_than_three_mins %}
+True if call_duration_in_seconds is higher than 180
+{% enddocs %}
+
+{% docs stg_salesforce_deel_activities__created_at %}
+The time when the activity started
+{% enddocs %}
+
+{% docs stg_salesforce_deel_activities__completed_at %}
+The time when the activity ended
+{% enddocs %}
+
+{% docs stg_salesforce_deel_activities__last_modified_at %}
+The time when the activity was last modified on Salesforce
 {% enddocs %}
