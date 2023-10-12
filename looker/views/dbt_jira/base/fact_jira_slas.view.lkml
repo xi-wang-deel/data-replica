@@ -146,4 +146,20 @@ view: fact_jira_slas {
     sql: ${TABLE}.first_status_update_after_breach_at ;;
     description: "First Status Update Timestamp after SLA breach took place. Only registered for SLAs with breach tag used accross all SOP projects:  Total Processing Time, Pending Requestor SLA, L3 Processing Time"
   }
+
+  dimension_group: first_comment_after_breach_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.first_comment_after_breach_at ;;
+    description: "First Comment Timestamp after SLA breach took place. Only registered for SLAs with breach tag used accross all SOP projects:  Total Processing Time, Pending Requestor SLA, L3 Processing Time"
+  }
+
 }

@@ -829,6 +829,18 @@ dimension_group: sla_start_timer{
     description: "Value inserted in OSHD form to flag issues related to a Zendesk Ticket- JIRA customfield_10429"
   }
 
+  dimension: oshd_select_type_of_ticket {
+    label: "Select type of ticket:(Bug or Product Request)"
+    type: string
+    sql: ${TABLE}.oshd_select_type_of_ticket;;
+    description: "Service Desk: Select Ticket Type: Bug or Product Request -
+                  label: Please select type of ticket -
+                  Source: JIRA  -customfield_13923-
+                  Business Owner: Eugene Shulitskyi."
+  }
+
+
+
   dimension: contractor_name {
     type: string
     sql: ${TABLE}."CONTRACTOR_NAME" ;;
@@ -908,7 +920,8 @@ dimension_group: sla_start_timer{
   }
 
   dimension: release_date {
-    label: "GTM Release Date"
+    label: "Release Date"
+    group_label: "GTM"
     type: date
     sql: ${TABLE}."CURRENT_RELEASE_DATE";;
     description: "GTM Release Date - JIRA Project Customfield"
@@ -917,7 +930,8 @@ dimension_group: sla_start_timer{
     dimension_group: latest_release_date_group{
     type: time
     datatype: datetime
-    label: "GTM Latest Release Date"
+    label: "Latest Release Date"
+    group_label: "GTM"
     timeframes: [
       raw,
       date,
@@ -934,7 +948,8 @@ dimension_group: sla_start_timer{
   dimension_group: first_release_date_group{
     type: time
     datatype: datetime
-    label: "GTM Original Release Date"
+    label: "Original Release Date"
+    group_label: "GTM"
     timeframes: [
       raw,
       date,
@@ -949,27 +964,32 @@ dimension_group: sla_start_timer{
   }
 
   dimension: release_pm {
-    label: "GTM Release PM"
+    label: "Release PM"
+    group_label: "GTM"
     type: string
     sql: ${TABLE}."RELEASE_PM";;
   description: "GTM Release PM"
   }
 
   dimension: product_ops {
-    label: "GTM Product Ops"
+    label: "Product Ops"
+    group_label: "GTM"
     type: string
     sql: ${TABLE}."PRODUCT_OPS";;
     description: "GTM Product OPS"
   }
 
   dimension: release_tier {
-    label: "GTM Release Tier"
+    label: "Release Tier"
+    group_label: "GTM"
     type: string
     sql: ${TABLE}."RELEASE_TIER";;
     description: "GTM Release Tier"
   }
 
   dimension: gtm_item {
+    label: "Item"
+    group_label: "GTM"
     type: string
     sql: ${TABLE}."GTM_ITEM";;
   description: " GTM Item customfield "
@@ -983,95 +1003,252 @@ dimension_group: sla_start_timer{
   }
 
   dimension: caused_by_issue_financial_implications {
-    label: "GTM Financial Implications"
+    label: "Financial Implications"
+    group_label: "GTM"
     type: string
     sql: ${TABLE}."CAUSED_BY_ISSUE_FINANCIAL_IMPLICATIONS";;
     description: "GTM Financial Implications"
   }
 
   dimension: gtm_product_vertical {
-    label: "GTM Product Vertical"
+    label: "Product Vertical"
+    group_label: "GTM"
     type: string
     sql: ${TABLE}."GTM_PRODUCT_VERTICAL";;
     description: "GTM Product Vertical"
   }
 
   dimension: release_product_area {
-    label: "GTM Product Team"
+    label: "Product Team"
+    group_label: "GTM"
     type: string
     sql: ${TABLE}."GTM_PRODUCT_TEAM" ;;
     description: "The GTM Product team"
   }
 
   dimension: gtm_product_sla_compliance {
-    label: "GTM Product SLA Compliance"
+    label: "Product SLA Compliance"
+    group_label: "GTM"
     type: string
     sql: ${TABLE}."GTM_PRODUCT_SLA_COMPLIANCE";;
     description: "This field is one out of three responsible to define the Successful GTM compliance epic. It relates to when product provids documentation, confirms and involves stakeholders on time as per process's mandatory notice periods."
   }
 
   dimension: gtm_product_governance_compliance {
-    label: "GTM Product Governance Compliance"
+    label: "Product Governance Compliance"
+    group_label: "GTM"
     type: string
     sql: ${TABLE}."GTM_PRODUCT_GOVERNANCE_COMPLIANCE";;
     description: "This field is one out of three responsible to define the Successful GTM compliance epic. The logic for it is when product closed all product tickets before gtm epic went live and gtm epic transited into Live status without delay"
   }
 
   dimension: gtm_product_governance_epic_delays {
-    label: "GTM Product Governance Epic Delays"
+    label: "Product Governance Epic Delays"
+    group_label: "GTM"
     type: string
     sql: ${TABLE}."GTM_PRODUCT_GOVERNANCE_EPIC_DELAYS";;
     description: "This dimension is one of the 2 which define the GTM_PRODUCT_GOVERNANCE_COMPLIANCE (check this one for more info)"
   }
 
   dimension: gtm_product_governance_closed_tickets {
-    label: "GTM Product Governance Closed Tickets"
+    label: "Product Governance Closed Tickets"
+    group_label: "GTM"
     type: string
     sql: ${TABLE}."GTM_PRODUCT_GOVERNANCE_CLOSED_TICKETS";;
     description: "This dimension is one of the 2 which define the GTM_PRODUCT_GOVERNANCE_COMPLIANCE (check this one for more info)"
   }
 
+  dimension: gtm_release_type {
+    label: "Release Type"
+    group_label: "GTM"
+    type: string
+    sql: ${TABLE}.gtm_release_type;;
+    description: "GTM Project: Release Type  -
+                  label: Release Type
+                  Source: JIRA customfield_13863 -
+                  Business Owner: Ivan Ivanko."
+  }
+
+  dimension: gtm_rollout_plan {
+    label: "Rollout Plan"
+    group_label: "GTM"
+    type: string
+    sql: ${TABLE}.gtm_rollout_plan;;
+    description: "GTM Project: Rollout Plan -
+                  label: Rollout Plan
+                  Source: JIRA customfield_13864 -
+                  Business Owner: Ivan Ivanko."
+  }
+
+  dimension: gtm_product_director {
+    label: "Product Director"
+    group_label: "GTM"
+    type: string
+    sql: ${TABLE}.gtm_product_director;;
+    description: "GTM Project: Product Director -
+                  label: Product Director
+                  Source: JIRA customfield_13930 -
+                  Business Owner: Ivan Ivanko."
+  }
+
+  dimension: gtm_product_ops_manager {
+    label: "Product Ops Manager"
+    group_label: "GTM"
+    type: string
+    sql: ${TABLE}.gtm_product_ops_manager;;
+    description: "GTM Project: Product Ops Manager -
+                  label: Product Ops Manager
+                  Source: JIRA customfield_13929 -
+                  Business Owner: Ivan Ivanko."
+  }
+
+  dimension: gtm_success_metric {
+    label: "Success Metric"
+    group_label: "GTM"
+    type: string
+    sql: ${TABLE}.gtm_success_metric;;
+    description: "GTM Project: Success Metric -
+                  label: Success Metric
+                  Source: JIRA customfield_13840 -
+                  Business Owner: Ivan Ivanko."
+  }
+
+  dimension: gtm_looker_metric {
+    label: "Looker Metric"
+    group_label: "GTM"
+    type: string
+    sql: ${TABLE}.gtm_looker_metric;;
+    description: "GTM Project: Looker Metric -
+                  label: Looker Metric
+                  Source: JIRA customfield_13844 -
+                  Business Owner: Ivan Ivanko."
+  }
+
+  dimension: gtm_success_status {
+    label: "Success Status "
+    group_label: "GTM"
+    type: string
+    sql: ${TABLE}.gtm_success_status;;
+    description: "GTM Project: Success Status -
+                  label: Success Status
+                  Source: JIRA customfield_13842 -
+                  Business Owner: Ivan Ivanko."
+  }
+
+  dimension: flag_if_any_of_the_following_apply_to_your_release {
+    label: "Flag if any of the following apply to your release "
+    group_label: "GTM"
+    type: string
+    sql: ${TABLE}.flag_if_any_of_the_following_apply_to_your_release;;
+    description: "GTM Project: GTM Project Flag if any of the following apply to your release details  -
+                  label: Flag if any of the following apply to your release
+                  Source: JIRA customfield_13878 -
+                  Business Owner: Ivan Ivanko."
+  }
+
+  dimension: gtm_who_is_impacted {
+    label: "Who is Impacted?   "
+    group_label: "GTM"
+    type: string
+    sql: ${TABLE}.gtm_who_is_impacted;;
+    description: "GTM Project: Who is Impacted? -
+                  label: Who is Impacted?
+                  Source: JIRA customfield_13868 -
+                  Business Owner: Ivan Ivanko."
+  }
+
+  dimension: gtm_who_is_impacted_additional_details {
+    label: "Who is Impacted Additional Details?   "
+    group_label: "GTM"
+    type: string
+    sql: ${TABLE}.gtm_who_is_impacted_additional_details;;
+    description: "GTM Project: Who is Impacted Additional Details -
+                  label: Who is Impacted Additional Details
+                  Source: JIRA customfield_13962 -
+                  Business Owner: Ivan Ivanko."
+  }
+
+  dimension: gtm_who_is_not_impacted {
+    label: "Who is not Impacted?   "
+    group_label: "GTM"
+    type: string
+    sql: ${TABLE}.gtm_who_is_not_impacted;;
+    description: "GTM Project: Who is not Impacted? -
+                  label: Who is not Impacted?
+                  Source: JIRA customfield_13869 -
+                  Business Owner: Ivan Ivanko."
+  }
+
+  dimension: gtm_rollout_plan_details {
+    label: "Rollout Plan Details"
+    group_label: "GTM"
+    type: string
+    sql: ${TABLE}.gtm_rollout_plan_details;;
+    description: "GTM Project: Rollout Plan Details -
+                  label: Rollout Plan Details
+                  Source: JIRA customfield_13867 -
+                  Business Owner: Ivan Ivanko."
+  }
+
+  dimension: gtm_confirm_if_any_implications_associated {
+    label: "Confirm if any Finance/Legal/GDPR implications associated with this release?"
+    group_label: "GTM"
+    type: string
+    sql: ${TABLE}.gtm_confirm_if_any_implications_associated;;
+    description: "GTM Project: Confirm Implications Associated -
+                  label: Confirm if any Finance/Legal/GDPR implications associated with this release
+                  Source: JIRA customfield_13870 -
+                  Business Owner: Ivan Ivanko."
+  }
+
   dimension: gtm_stakeholder_governance_closed_tickets {
-    label: "GTM Stakeholder Governance Closed Tickets"
+    label: "Stakeholder Governance Closed Tickets"
+    group_label: "GTM"
     type: string
     sql: ${TABLE}."GTM_STAKEHOLDER_GOVERNANCE_CLOSED_TICKETS";;
     description: "This field is one out of three responsible to define the Successful GTM compliance epic. The logic for it is to track if stakeholder tickets were closed before the gtm epic went live."
   }
 
   dimension: gtm_successful_compliance {
-    label: "GTM Successful Compliance"
+    label: "Successful Compliance"
+    group_label: "GTM"
     type: string
     sql: ${TABLE}."GTM_SUCCESSFUL_COMPLIANCE";;
     description: "This field defines if the GTM epic was compliant or not. It is defined based on the following fields : gtm_product_governance_compliance, gtm_product_governance_epic_delays and gtm_stakeholder_governance_closed_tickets"
   }
 
   dimension: gtm_stakeholder_ticket_type {
-    label: "GTM Stakeholder Ticket Type"
+    label: "Stakeholder Ticket Type"
+    group_label: "GTM"
     type: string
     sql: ${TABLE}."GTM_STAKEHOLDER_TICKET_TYPE";;
     description: "This filed is used to identify the type of stakeholder this ticket relates to. Currently used only for the GTM JIRA project."
   }
 
   dimension: gtm_stakeholder_governance_team_level_compliance {
-    label: "GTM Stakeholder Governance - Team Level Compliance"
+    label: "Stakeholder Governance - Team Level Compliance"
+    group_label: "GTM"
     type: string
     sql: ${TABLE}."GTM_STAKEHOLDER_GOVERNANCE_TEAM_LEVEL_COMPLIANCE";;
     description: "This field is used only in the GTM JIRA project and with it we can identify on ticket level, if the responsible stakeholder met the compliance criteria or not."
   }
 
   dimension: caused_by_issue_ids {
+    group_label: "GTM"
     type: string
     sql: ${TABLE}."CAUSED_BY_ISSUE_IDS";;
     description: "GTM Caused by Issue IDs"
   }
 
   dimension: caused_by_issue_keys {
+    group_label: "GTM"
     type: string
     sql: ${TABLE}."CAUSED_BY_ISSUE_KEYS";;
     description: "GTM Caused by Issue Keys"
   }
 
   dimension: caused_by_issue_statuses {
+    group_label: "GTM"
     type: string
     sql: ${TABLE}."CAUSED_BY_ISSUE_STATUSES";;
     description: "GTM Cause by Issue Statuses"
