@@ -243,6 +243,10 @@ models:
         description: |
           {{ doc("int_jira_deel_issues__stakeholders") }}
 
+      - name: flag_if_any_of_the_following_apply_to_your_release
+        description: |
+          {{ doc("int_jira_deel_issues__flag_if_any_of_the_following_apply_to_your_release") }}
+
       - name: gtm_product_sla_compliance
         description: |
           {{ doc("int_jira_deel_issues__gtm_product_sla_compliance") }}
@@ -278,6 +282,54 @@ models:
       - name: gtm_product_team
         description: |
           {{ doc("int_jira_deel_issues__gtm_product_team") }}
+
+      - name: gtm_release_type
+        description: |
+          {{ doc("int_jira_deel_issues__gtm_release_type") }}
+
+      - name: gtm_rollout_plan
+        description: |
+          {{ doc("int_jira_deel_issues__gtm_rollout_plan") }}
+
+      - name: gtm_product_director
+        description: |
+          {{ doc("int_jira_deel_issues__gtm_product_director") }}
+
+      - name: gtm_product_ops_manager
+        description: |
+          {{ doc("int_jira_deel_issues__gtm_product_ops_manager") }}
+
+      - name: gtm_success_metric
+        description: |
+          {{ doc("int_jira_deel_issues__gtm_success_metric") }}
+
+      - name: gtm_looker_metric
+        description: |
+          {{ doc("int_jira_deel_issues__gtm_looker_metric") }}
+
+      - name: gtm_success_status
+        description: |
+          {{ doc("int_jira_deel_issues__gtm_success_status") }}
+
+      - name: gtm_who_is_impacted
+        description: |
+          {{ doc("int_jira_deel_issues__gtm_who_is_impacted") }}
+
+      - name: gtm_who_is_impacted_additional_details
+        description: |
+          {{ doc("int_jira_deel_issues__gtm_who_is_impacted_additional_details") }}      
+
+      - name: gtm_who_is_not_impacted
+        description: |
+          {{ doc("int_jira_deel_issues__gtm_who_is_not_impacted") }}
+
+      - name: gtm_rollout_plan_details
+        description: |
+          {{ doc("int_jira_deel_issues__gtm_rollout_plan_details") }}
+
+      - name: gtm_confirm_if_any_implications_associated
+        description: |
+          {{ doc("int_jira_deel_issues__gtm_confirm_if_any_implications_associated") }}
 
       - name: gm_contract_id
         description: |
@@ -931,6 +983,10 @@ models:
         description: |
           {{ doc("int_jira_deel_issues__is_oshd_related_to_gp_onboarding_hris") }}
 
+      - name: oshd_select_type_of_ticket
+        description: |
+          {{ doc("int_jira_deel_issues__oshd_select_type_of_ticket") }}
+
       - name: global_mobility_quarter
         description: |
           {{ doc("int_jira_deel_issues__global_mobility_quarter") }}
@@ -1317,6 +1373,10 @@ models:
       - name: first_status_update_after_breach_at
         description: |
           {{ doc("int_jira_deel_slas__first_status_update_after_breach_at") }}
+
+      - name: first_comment_after_breach_at
+        description: |
+          {{ doc("int_jira_deel_slas__first_comment_after_breach_at") }}
 
       - name: sla_interaction_order_asc
         description: |

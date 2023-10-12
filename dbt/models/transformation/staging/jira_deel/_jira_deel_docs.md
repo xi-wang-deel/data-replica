@@ -1,11 +1,11 @@
 # stg_jira_deel__board
 
 {% docs jira_deel_board__id %}
-The ID of the board.
+The Unique Identifier of the board.
 {% enddocs %}
 
 {% docs jira_deel_board__name %}
-The name of the board.
+The name of the board assigned by the Board Creator.
 {% enddocs %}
 
 {% docs jira_deel_board__type %}
