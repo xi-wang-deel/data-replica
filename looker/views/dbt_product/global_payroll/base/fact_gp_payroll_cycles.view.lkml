@@ -354,6 +354,11 @@ view: fact_gp_payroll_cycles {
     sql: ${TABLE}."IS_PAYROLL_ENTITY_SETTING_ACTIVE" ;;
   }
 
+  dimension: payroll_event_type {
+    type: string
+    sql: ${TABLE}."PAYROLL_EVENT_TYPE" ;;
+  }
+
   dimension: is_liability_payment_uploaded {
     type: yesno
     description: "TRUE value if a payroll event has generated Liability Payment package"
