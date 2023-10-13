@@ -266,6 +266,23 @@ view: paid_marketing_performance {
     filters: [mtd_flag: "yes"]
   }
 
+  measure: num_platform_video_views_75 {
+    label: "# Platform 75% Video Views"
+    description: "Number of times a video is 75% viewed"
+    group_label: "Platform Metrics"
+    type: sum
+    sql: ${TABLE}."NUM_PLATFORM_VIDEO_VIEWS_75" ;;
+  }
+
+  measure: num_platform_video_views_75_mtd {
+    label: "# Platform 75% Video Views MtD"
+    description: "Number of times a video is 75% viewed - Month to Date"
+    group_label: "Platform Metrics"
+    type: sum
+    sql: ${TABLE}."NUM_PLATFORM_VIDEO_VIEWS_75" ;;
+    filters: [mtd_flag: "yes"]
+  }
+
   measure: num_prospects {
     label: "# Prospect"
     description: "Count of Prospect created"
@@ -484,6 +501,20 @@ view: paid_marketing_performance {
       {% endif %};;
   }
 
+  measure: d_platform_video_views_75 {
+    label: "# D Platform 75% Video Views"
+    type: number
+    group_label: "Dynamic Measures"
+    description: "Dynamic sum of platform 75% video views. This measure is updated by Period Component parameter."
+    label_from_parameter: metric_aggregation_level
+    sql:
+      {% if metric_aggregation_level._parameter_value == 'MTD' %}
+        ${num_platform_video_views_75_mtd}
+      {% else %}
+        ${num_platform_video_views_75}
+      {% endif %};;
+  }
+
   measure: d_downloads {
     label: "# D Download"
     type: number
@@ -628,6 +659,13 @@ view: paid_marketing_performance {
     value_format: "$###,###.00"
   }
 
+  measure: cost_per_platform_video_view_75 {
+    type:  number
+    group_label: "Cost per Metric"
+    sql: ${d_amount_spend_usd}/NULLIF(${d_platform_video_views_75},0) ;;
+    value_format: "$###,###.00"
+  }
+
   measure: cost_per_download {
     type:  number
     group_label: "Cost per Metric"
@@ -704,6 +742,12 @@ view: paid_marketing_performance {
     group_label: "Ratios"
     value_format_name: percent_2
     sql: ${d_platform_video_views}/NULLIF(${d_impressions},0) ;;
+  }
+  measure: 75_video_view_rate {
+    type:  number
+    group_label: "Ratios"
+    value_format_name: percent_2
+    sql: ${d_platform_video_views_75}/NULLIF(${d_impressions},0) ;;
   }
 
   measure: click_to_prospect {
