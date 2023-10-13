@@ -19,11 +19,11 @@
 
 
 select
-updated_at,
-     organization_id as id,
-     object_construct(
+    updated_at,
+    organization_id::varchar as id, -- id column in braze must be a varchar
+    object_construct(
         {%- for col in all_columns if col.column.lower() not in non_property_cols %}
-        '{{ col.column.lower() }}', {{ col.column.lower() }}{%- if not loop.last -%} , {%- endif -%}
+            '{{ col.column.lower() }}', {{ col.column.lower() }}{%- if not loop.last -%} , {%- endif -%}
         {%- endfor %}
      ) as payload
 from {{ ref(ref_table) }}
