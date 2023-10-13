@@ -1,0 +1,60 @@
+version: 2
+
+models:
+  - name: stg_deel_public__shareholders
+    description: |
+      Data Owner: Javier Diez, Platform Team
+      
+      Slack Channel ID: C053J8H89K2
+      
+      DEV Owner: Platform Engineering      
+      
+      This model is for staging the records from the deel_public.organizations source.
+
+    columns:
+      - name: shareholder_id
+        description: |
+          {{ doc("deel_public_shareholders__shareholder_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: company_id
+        description: |
+          {{ doc("deel_public_shareholders__company_id") }}
+
+      - name: parent_shareholder_id
+        description: |
+          {{ doc("deel_public_shareholders__parent_shareholder_id") }}
+
+      - name: identity_profile_id
+        description: |
+          {{ doc("deel_public_shareholders__identity_profile_id") }}
+
+      - name: name
+        description: |
+          {{ doc("deel_public_shareholders__name") }}
+
+      - name: type
+        description: |
+          {{ doc("deel_public_shareholders__type") }}
+
+      - name: kyc_status
+        description: |
+          {{ doc("deel_public_shareholders__kyc_status") }}
+
+      - name: percentage
+        description: |
+          {{ doc("deel_public_shareholders__percentage") }}
+
+      - name: is_verified
+        description: |
+          {{ doc("deel_public_shareholders__is_verified") }}
+
+      - name: is_blocked
+        description: |
+          {{ doc("deel_public_shareholders__is_blocked") }}
+
+      - name: has_entity
+        description: |
+          {{ doc("deel_public_shareholders__has_entity") }}

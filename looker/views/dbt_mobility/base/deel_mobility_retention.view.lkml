@@ -33,14 +33,20 @@ view: deel_mobility_retention {
 
 #{
 
-  dimension: contract_first_month {
-    type: date
+  dimension_group: contract_first {
+    type: time
+    timeframes: [raw, date, week, month, quarter, year]
+    convert_tz: no
+    datatype: date
     sql: ${TABLE}.contract_first_month ;;
     description: "Month the contract has its first SaaS revenue, it marks the initiation of a cohort"
   }
 
-  dimension: analysed_month {
-    type: date
+  dimension_group: analysed {
+    type: time
+    timeframes: [raw, date, week, month, quarter, year]
+    convert_tz: no
+    datatype: date
     sql: ${TABLE}.analysed_month ;;
     description: "Month in which the churn is assessed"
   }
@@ -92,3 +98,4 @@ view: deel_mobility_retention {
 #}
 
 }
+

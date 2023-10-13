@@ -1420,6 +1420,9 @@ explore: fact_paygroup_invoices {
   label: "Paygroup Invoices"
 }
 
+explore: dim_shareholders {
+}
+
 # VALUE FORMATS
 
 named_value_format: currency_value_format {

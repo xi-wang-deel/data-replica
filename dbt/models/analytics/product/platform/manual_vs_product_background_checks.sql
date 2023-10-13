@@ -13,6 +13,7 @@ with manual_bg_checks as (
     select
          issue_id as background_check_id,
          status_name as status,
+         created_at::date as created_date,
         'manual' as type
     from
         {{ ref('int_jira_deel__issues') }}
@@ -28,6 +29,7 @@ automated_bg_checks as (
     select
         background_check_id,
         status,
+        created_at::date as created_date,
         'automatic' as type
     from {{ ref('fact_background_checks') }}
 
@@ -51,6 +53,7 @@ final as (
             when status in ('CANCELLED', 'Cancel') then 'cancelled'
             when status in ('Waiting on the candidate', 'REQUESTED', 'READY_TO_BE_REQUESTED') then 'not_yet_started'
         end as status,
+        created_date,
         type
     from union_tables
 
