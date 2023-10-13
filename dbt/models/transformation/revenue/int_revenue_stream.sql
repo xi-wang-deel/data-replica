@@ -1005,7 +1005,7 @@ select
     revenue_category,
     bod_revenue_category,
     revenue_type,
-    iff(revenue_stream_id in (5, 9, 10, 28, 29, 34, 36, 43, 56), true, false) as is_saas,
+    iff(revenue_stream_id in (5, 9, 10, 28, 29, 34, 36, 40, 43, 56, 67, 70, 71), true, false) as is_saas,
     active,
     is_mrr,
     is_arr,
