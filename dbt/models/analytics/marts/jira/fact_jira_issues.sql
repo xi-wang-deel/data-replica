@@ -349,6 +349,9 @@ final as (
         otm.fintech_and_connectivity_team,
         otm.fintech_and_connectivity_oshd_tier,
 
+        otm.documents_oshd_tier,
+        otm.verification_oshd_tier,
+
         otm.payin_oshd_tier,
         otm.payin_oshd_tier_3,
 

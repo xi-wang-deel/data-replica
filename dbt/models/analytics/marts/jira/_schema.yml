@@ -1749,6 +1749,15 @@ models:
           description: |
             {{ doc("fact_jira_issues__is_any_coreops_sla_breached") }}   
 
+        - name: documents_oshd_tier
+          description: |
+            {{ doc("fact_jira_issues__documents_oshd_tier") }}   
+
+        - name: verification_oshd_tier
+          description: |
+            {{ doc("fact_jira_issues__verification_oshd_tier") }}   
+
+
 
     - name: fact_jira_issues__sprint_changelog
       description:  |

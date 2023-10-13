@@ -1313,6 +1313,14 @@ models:
         description: |
           {{ doc("int_jira_deel_oshd_tier_mapping__eor_oshd_tier") }}
 
+      - name: verification_oshd_tier
+        description: |
+          {{ doc("int_jira_deel_oshd_tier_mapping__verification_oshd_tier") }}
+
+      - name: documents_oshd_tier
+        description: |
+          {{ doc("int_jira_deel_oshd_tier_mapping__documents_oshd_tier") }}
+
   - name: int_jira_deel_slas
     description: |
       Data Owner: Javier Gamboa

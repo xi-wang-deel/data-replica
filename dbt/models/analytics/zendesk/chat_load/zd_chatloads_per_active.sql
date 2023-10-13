@@ -63,7 +63,11 @@ oshd_tickets as (
         sum(case when oshd.api_oshd_tier = 'Tier 3' then 1 else 0 end) as api_oshd_tickets,
         sum(case when oshd.api_oshd_tier = 'Tier 2' then 1 else 0 end) as api_oshd_tier2_tickets,
         sum(case when oshd.eor_oshd_tier = 'Tier 3' then 1 else 0 end) as eor_oshd_tickets,
-        sum(case when oshd.eor_oshd_tier = 'Tier 2' then 1 else 0 end) as eor_oshd_tier2_tickets
+        sum(case when oshd.eor_oshd_tier = 'Tier 2' then 1 else 0 end) as eor_oshd_tier2_tickets,
+        sum(case when oshd.documents_oshd_tier = 'Tier 3' then 1 else 0 end) as documents_oshd_tickets,
+        sum(case when oshd.documents_oshd_tier = 'Tier 2' then 1 else 0 end) as documents_oshd_tier2_tickets,
+        sum(case when oshd.verification_oshd_tier = 'Tier 3' then 1 else 0 end) as verification_oshd_tickets,
+        sum(case when oshd.verification_oshd_tier = 'Tier 2' then 1 else 0 end) as verification_oshd_tier2_tickets
     from {{ ref('fact_jira_issues') }} oshd
     where oshd.project_key = 'OSHD'
     group by 1
@@ -236,6 +240,10 @@ select
     e.deel_undefined_card_and_advance_oshd_tier_3_tickets,
     e.eor_oshd_tickets,
     e.eor_oshd_tier2_tickets,
+    e.verification_oshd_tickets,
+    e.verification_oshd_tier2_tickets,
+    e.documents_oshd_tickets,
+    e.documents_oshd_tier2_tickets,
     e.contracts_core_oshd_tickets,
     e.contracts_core_oshd_tier2_tickets,
     e.shield_oshd_tickets,

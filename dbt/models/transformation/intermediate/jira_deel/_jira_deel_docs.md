@@ -1662,11 +1662,6 @@ Source: JIRA  - Many -
 Business Owner: .
 {% enddocs %}
 
-
-
-
-
-
 # int_jira_deel_oshd_tier_mapping
 
 {% docs int_jira_deel_oshd_tier_mapping__fintech_and_connectivity_team %}
@@ -1729,11 +1724,11 @@ Business Owner: .
 {% docs int_jira_deel_oshd_tier_mapping__eor_oshd_tier %}
 {% enddocs %}
 
+{% docs int_jira_deel_oshd_tier_mapping__documents_oshd_tier %}
+{% enddocs %}
 
-
-
-
-
+{% docs int_jira_deel_oshd_tier_mapping__verification_oshd_tier %}
+{% enddocs %}
 
 # int_jira_deel_slas
 
