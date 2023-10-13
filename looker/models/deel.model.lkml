@@ -21,6 +21,7 @@ include: "../views/dbt_deel_shield/*.view.lkml"
 include: "../views/dbt_contracts/*.view.lkml"
 include: "../views/dbt_deel_framework/*.view.lkml"
 include: "../views/dbt_product/global_payroll/base/*.view.lkml"
+include: "../views/dbt_machine_learning/fincrime_risk_scoring_contractor.view.lkml"
 #include: "../views/dbt_zendesk/*.view.lkml"
 
 ################
@@ -684,6 +685,12 @@ explore: withdrawals {
     type: left_outer
     relationship: many_to_one
     sql_on: ${withdrawals.payments_method_uuid} = ${payments_method.payment_method_uuid} ;;
+  }
+  join: fincrime_risk_scoring_contractor {
+    from: fincrime_risk_scoring_contractor
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${withdrawals.withdrawer_profile_id} = ${fincrime_risk_scoring_contractor.profile_id} ;;
   }
 }
 
