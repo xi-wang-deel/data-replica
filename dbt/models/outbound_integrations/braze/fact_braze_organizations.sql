@@ -44,21 +44,19 @@ salesforce_contacts as (
 contracts as (
     select
         organization_id,
-        max(case when is_shielded
-                and contract_type = 'pay_as_you_go_time_based'
-                and created_at < current_date - 365
-                and is_contract_currently_active_now
-                then 1
-            end) as shield_one_year,
-        max(case when contract_type = 'eor' and is_contract_currently_active_now then 1 end) as has_active_eor,
         max(case when is_contract_currently_active_now
                 and contract_type = 'pay_as_you_go_time_based'
-                and created_at < current_date - 730
-                then 1
-            end) as has_contractors_2_years,
+                then created_at
+            end) as first_contractor_start_date,
+        min(case when is_shielded
+                and contract_type = 'pay_as_you_go_time_based'
+                and is_contract_currently_active_now
+                then created_at
+            end) as first_shield_contractor_start_date,
+        max(case when contract_type = 'eor' and is_contract_currently_active_now then 1 end) as has_active_eor,
         count(case when contract_type = 'eor'
-                and datediff('month', created_at, current_date) = 0 then 1
-              end) as num_eors_current_month
+                and created_at > current_date - 30 then 1
+              end) as num_eors_last_30_days
     from base_contracts
     group by 1
 ),
@@ -67,11 +65,11 @@ eors_by_country as (
     select
         organization_id,
         country,
-        count(*) as num_eor
+        count(*) as max_num_eors_by_country
     from base_contracts
     where contract_type = 'eor'
     group by 1,2
-    qualify row_number() over (partition by organization_id order by num_eor desc) = 1
+    qualify row_number() over (partition by organization_id order by max_num_eors_by_country desc) = 1
 ),
 
 salesforce as (
@@ -111,20 +109,25 @@ new_properties as (
         salesforce.max_stage_name,
         salesforce.main_poc_contact_email,
 
+        -- Numerics
+        contracts.num_eors_last_30_days,
+        eors_by_country.max_num_eors_by_country,
+
         -- Booleans
         time_off_requests.organization_id is not null as has_had_timeoff_request,
         workflows.organization_id is not null as has_used_workflows,
         orgs.deel_hr_enabled,
-        contracts.shield_one_year = 1 as has_had_shield_one_year,
         contracts.has_active_eor = 1 as has_active_eor,
-        eors_by_country.organization_id is not null as has_5_eors_in_country
+
+        -- Dates
+        contracts.first_contractor_start_date,
+        contracts.first_shield_contractor_start_date
 
     from orgs
         left join contracts
             on orgs.organization_id = contracts.organization_id
         left join eors_by_country
             on orgs.organization_id = eors_by_country.organization_id
-            and eors_by_country.num_eor >= 5
         left join time_off_requests
             on orgs.organization_id = time_off_requests.organization_id
         left join workflows
@@ -148,12 +151,15 @@ with_key as (
             'organization_admin_emails',
             'owned_entities',
             'max_stage_name',
+            'main_poc_contact_email',
+            'max_num_eors_by_country',
+            'num_eors_last_30_days',
             'has_had_timeoff_request',
             'has_used_workflows',
             'deel_hr_enabled',
-            'has_had_shield_one_year',
             'has_active_eor',
-            'has_5_eors_in_country'
+            'first_contractor_start_date',
+            'first_shield_contractor_start_date'
         ]) }} as properties_key
     from new_properties
 ),
