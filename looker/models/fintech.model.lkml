@@ -181,9 +181,32 @@ explore: deel_card_deliveries {}
 
 explore: deel_card_replacement_cards {}
 
-explore: invoice_event_log {
-  from: invoice_event_log
+explore: invoices {
+  from: fact_invoices
   label: "Invoice Immutability Violations"
+  join: invoice_event_log {
+    from: invoice_event_log
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${invoices.invoice_id} = ${invoice_event_log.invoice_id} ;;
+  }
+  join: fact_contracts {
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${invoices.contract_id} = ${fact_contracts.contract_id} ;;
+  }
+  join: team {
+    from: dim_team
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${invoices.team_id} = ${team.team_id} ;;
+  }
+  join: organization {
+    from: dim_organization
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${team.organization_id} = ${organization.id} ;;
+  }
 }
 
 explore: invoices_sanity_checks {
