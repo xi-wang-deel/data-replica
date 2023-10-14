@@ -1373,8 +1373,8 @@ Date when the Hofy equipment was delivered
 
 # stg_deel_public__equipment_contracts
 
-{% docs deel_public_equipment_contracts__provided_equipment_id %}
-Id of provided equipment
+{% docs deel_public_equipment_contracts__equipment_contract_id %}
+Id of provided equipment contract
 {% enddocs %}
 
 {% docs deel_public_equipment_contracts__client_id %}
@@ -3639,4 +3639,77 @@ True/False - organization has offboarding fee waived
 {% enddocs %}
 
 {% docs deel_public_organization__updatedat %}
+{% enddocs %}
+
+
+# stg_deel_public__equipments
+
+{% docs deel_public_equipments__equipment_id %}
+PK of the table
+{% enddocs %}
+
+{% docs deel_public_equipments__type %}
+Type of the equipment
+{% enddocs %}
+
+{% docs deel_public_equipments__model %}
+Model of the equipment
+{% enddocs %}
+
+{% docs deel_public_equipments__serial_number %}
+Serial number of the equipment
+{% enddocs %}
+
+{% docs deel_public_equipments__note %}
+Note about the equipment
+{% enddocs %}
+
+{% docs deel_public_equipments__rejection_note %}
+Note related to the rejection
+{% enddocs %}
+
+{% docs deel_public_equipments__status %}
+Current status of the equipment (shipment, supplied etc.)
+{% enddocs %}
+
+{% docs deel_public_equipments__lost_notes %}
+Notes about the lost equipment
+{% enddocs %}
+
+{% docs deel_public_equipments__has_modification %}
+Boolean showing modification
+{% enddocs %}
+
+{% docs deel_public_equipments__show_on_agreement %}
+Should Equipment be present on Agreement document
+{% enddocs %}
+
+{% docs deel_public_equipments__created_at %}
+Timestamp when the equipment record is created
+{% enddocs %}
+
+{% docs deel_public_equipments__updated_at %}
+Timestamp when the equipment record is updated
+{% enddocs %}
+
+{% docs deel_public_equipments__deleted_at %}
+Timestamp when the equipment record is deleted
+{% enddocs %}
+
+{% docs deel_public_equipments__lost_at %}
+The date at which the equipment was lost
+{% enddocs %}
+
+# stg_deel_public__equipment_to_contracts
+
+{% docs deel_public_equipment_to_contracts__equipment_to_contract_id %}
+PK of the table
+{% enddocs %}
+
+{% docs deel_public_equipment_to_contracts__equipment_id %}
+Key to the equipment table
+{% enddocs %}
+
+{% docs deel_public_equipment_to_contracts__equipment_contract_id %}
+Key to the equipmentcontracts table
 {% enddocs %}

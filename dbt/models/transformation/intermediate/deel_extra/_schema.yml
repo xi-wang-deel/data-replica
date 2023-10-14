@@ -105,7 +105,7 @@ models:
 
       - name: provided_equipment_id
         description: |
-          {{ doc("deel_public_equipment_contracts__provided_equipment_id") }}
+          {{ doc("deel_public_equipment_contracts__equipment_contract_id") }}
 
       - name: completed_at
         description: |

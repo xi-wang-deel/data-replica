@@ -4,14 +4,14 @@
   config(
     materialized = 'view',
     schema = 'deel_public',
-    tags = ['hourly']
+    tags = ['daily']
   )
 }}
 
 select
 
     -- IDs
-    id as provided_equipment_id,
+    id as equipment_contract_id,
     contractid as contract_id,
     clientid as client_id,
     contractorid as contractor_id,
