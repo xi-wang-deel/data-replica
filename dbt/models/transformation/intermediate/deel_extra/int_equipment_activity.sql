@@ -4,7 +4,7 @@
     materialized = 'table',
     unique_key = 'unique_key',
     schema = 'deel_extra',
-    tags = ['hourly']
+    tags = ['daily']
 ) }}
 
 with date_base as (
