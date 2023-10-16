@@ -48,6 +48,7 @@ select
     opportunities.lost_reason,
     opportunities.lost_sub_reason,
     opportunities.loss_detail,
+    opportunities.competitor_detail,
     opportunities.opportunity_lead_source,
     opportunities.forecasting_category,
     opportunity_line_items.product_code_list,
@@ -69,13 +70,19 @@ select
     opportunity_revenue.closed_won_arr_forecast,
     opportunity_revenue.closed_lost_arr_forecast,
     opportunity_revenue.realized_revenue,
+    opportunities.how_do_they_hire_manage_employees_populated
+    + opportunities.what_are_their_main_challenges_populated
+    + opportunities.what_is_the_prospects_timeline_populated
+    + opportunities.pre_qualification_notes_populated
+    + opportunities.first_demo_date_populated as num_onboarding_fields_populated,
 
     -- Dates
     opportunities.first_demo_date,
     opportunities.sales_qualified_date,
     opportunities.opportunity_close_date,
-    case when opportunities.stage_name = 'Closed Won'
-        then opportunities.opportunity_close_date
+    case
+        when opportunities.stage_name = 'Closed Won'
+            then opportunities.opportunity_close_date
     end as closed_won_date,
 
     -- Timestamps

@@ -48,6 +48,14 @@ models:
           description: | 
             {{ doc("stg_salesforce_deel_opportunities__lost_sub_reason") }} 
 
+        - name: loss_detail
+          description: | 
+            {{ doc("stg_salesforce_deel_opportunities__loss_detail") }} 
+
+        - name: competitor_detail
+          description: | 
+            {{ doc("stg_salesforce_deel_opportunities__competitor_detail") }} 
+
         - name: opportunity_lead_source
           description: |
             {{ doc("stg_salesforce_deel_opportunities__opportunity_lead_source") }}
@@ -67,6 +75,26 @@ models:
         - name: expected_mrr
           description: | 
             {{ doc("stg_salesforce_deel_opportunities__expected_mrr") }} 
+
+        - name: how_do_they_hire_manage_employees_populated
+          description: | 
+            {{ doc("stg_salesforce_deel_opportunities__how_do_they_hire_manage_employees_populated") }}             
+
+        - name: what_are_their_main_challenges_populated
+          description: | 
+            {{ doc("stg_salesforce_deel_opportunities__what_are_their_main_challenges_populated") }}             
+
+        - name: what_is_the_prospects_timeline_populated
+          description: | 
+            {{ doc("stg_salesforce_deel_opportunities__what_is_the_prospects_timeline_populated") }}             
+
+        - name: pre_qualification_notes_populated
+          description: | 
+            {{ doc("stg_salesforce_deel_opportunities__pre_qualification_notes_populated") }}             
+
+        - name: first_demo_date_populated
+          description: | 
+            {{ doc("stg_salesforce_deel_opportunities__first_demo_date_populated") }}             
 
         - name: opportunity_created_at
           description: | 
