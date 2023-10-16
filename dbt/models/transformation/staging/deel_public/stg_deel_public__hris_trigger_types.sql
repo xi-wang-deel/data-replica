@@ -1,0 +1,36 @@
+-- stg_model.sql
+
+{{ config(
+    materialized = "view",
+    schema = "deel_public",
+    tags = ["hourly", "transform"]
+) }}
+
+with final as (
+    select
+        -- IDs
+        id as trigger_type_id,
+        oid as trigger_type_oid,
+        ordinal,
+
+        -- Strings
+        name,
+        icon,
+        description,
+        firing_rule,
+        display_name,
+        parameters,
+        parameter_schema,
+
+        -- Timestamps
+        _fivetran_synced,
+
+        -- Semi-structured data
+        schema
+
+    from {{ source('deel_public', 'hris_trigger_types') }}
+    where _fivetran_deleted = false
+)
+
+select *
+from final

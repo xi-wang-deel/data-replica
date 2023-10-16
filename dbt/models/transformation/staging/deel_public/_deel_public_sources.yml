@@ -197,6 +197,10 @@ sources:
       - name: addresses
       - name: ba_open_enrollments
       - name: sequencingbooks
+      - name: hris_triggers
+      - name: hris_trigger_types
+      - name: hris_workflow_steps
+      - name: hris_workflow_action_types
       - name: profile_favorite_data_reports
       - name: eor_sow_qes
       - name: ba_benefit_provider_plan_contribution_rules
