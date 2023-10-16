@@ -73,7 +73,7 @@ models:
 
       Data Owner: Isin Pesch, Contractor Data Team
       
-      Slack Channel ID: C05BA8N8F70
+      Slack Channel ID: C0609TD9C6N
 
       This model is for storing incremental contract action events.
 
@@ -206,7 +206,7 @@ models:
     description: |
       Data Owner: Isin Pesch, Contractor Data Team
 
-      Slack Channel ID: C05BA8N8F70
+      Slack Channel ID: C0609TD9C6N
 
       DEV Owner: Herman Havrysh, Contractor Team
 
@@ -457,7 +457,7 @@ models:
     description: |
       Data Owner: Isin Pesch, Contractor Data Team
       
-      Slack Channel ID: C05BA8N8F70      
+      Slack Channel ID: C0609TD9C6N      
 
       DEV Owner: Georgiana Calancea, Framework Team
 
@@ -523,7 +523,7 @@ models:
     description: |
       Data Owner: Isin Pesch, Contractor Data Team
       
-      Slack Channel ID: C05BA8N8F70      
+      Slack Channel ID: C0609TD9C6N      
 
       DEV Owner: 
 
@@ -565,7 +565,7 @@ models:
     description: |
       Data Owner: Isin Pesch, Contractor Data Team
 
-      Slack Channel ID: C05BA8N8F70
+      Slack Channel ID: C0609TD9C6N
 
       DEV Owner: Herman Havrysh, Contractor Team
 
