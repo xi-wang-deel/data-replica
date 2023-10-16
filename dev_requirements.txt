@@ -2,7 +2,7 @@ snowflake-connector-python[secure-local-storage]==2.7.9
 markupsafe==1.1.1
 dbt-core==1.2.4
 dbt-snowflake==1.2.0
-sqlfluff-templater-dbt==1.4.5
+sqlfluff-templater-dbt==2.3.2
 looker-sdk==22.4.0
 spectacles==2.1.0
 pre-commit==3.2.1

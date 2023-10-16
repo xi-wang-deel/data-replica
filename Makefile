@@ -51,13 +51,3 @@ setup-env-vars: verify-zshrc
 
 verify-zshrc:
 	@test -f ~/.zshrc || (echo "Creating ~/.zshrc file..." && touch ~/.zshrc)
-
-####################################################################################################################
-# Setup sqlfluff
-
-prepare-sqlfluff: ## Prepare the environment to run sqlfluff locally
-	@echo "Copying .sqlfluff file to user directory..." 
-	cp dbt/.sqlfluff ~/ 
-	@echo "Modifying .sqlfluff in user directory..." 
-	sed -i '' '/\[sqlfluff:templater:dbt\]/,/\[/{/project_dir/ s/=.*/= dbt\//; /profiles_dir/d;}' ~/.sqlfluff 
-	@echo "Modification done"
