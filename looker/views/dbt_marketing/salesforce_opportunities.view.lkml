@@ -516,6 +516,13 @@ view: salesforce_opportunities {
     value_format_name: usd_0
   }
 
+  measure: avg_num_onboarding_fields_populated {
+    description: "Average number of fields populated during onboarding"
+    type: average
+    sql: ${TABLE}."NUM_ONBOARDING_FIELDS_POPULATED" / 5 ;;
+    value_format_name: percent_0
+  }
+
   set: drill_set {
     fields: [opportunity_name, opportunity_created_date, sales_qualified_date, opportunity_close_date, opportunity_owner_id, stage_name, opportunity_sdr_owner_id]
   }
