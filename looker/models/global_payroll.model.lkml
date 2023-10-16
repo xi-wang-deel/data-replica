@@ -93,7 +93,7 @@ explore: fact_gp_employments_activity {
   }
 
   join: dim_gp_entities {
-    view_label: ""
+    view_label: "GP Entities"
     type: left_outer
     relationship: many_to_one
     sql_on: ${fact_gp_employments_activity.payroll_legal_entity_id} = ${dim_gp_entities.payroll_legal_entity_id} ;;

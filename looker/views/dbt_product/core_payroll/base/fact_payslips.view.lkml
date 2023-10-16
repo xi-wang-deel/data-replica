@@ -2,6 +2,12 @@ view: fact_payslips {
   sql_table_name: "DBT_CORE_PAYROLL"."FACT_PAYSLIPS"
     ;;
 
+  dimension: payslip_id {
+    primary_key: yes
+    type: number
+    sql: ${TABLE}."PAYSLIP_ID" ;;
+  }
+
   dimension_group: created {
     type: time
     timeframes: [
@@ -76,6 +82,12 @@ view: fact_payslips {
     sql: ${TABLE}."EOR_CONTRACT_ID" ;;
   }
 
+  dimension: payroll_event_external_id {
+    type: number
+    description: "Payroll event ID of payslip"
+    sql: ${TABLE}."payroll_event_external_id" ;;
+  }
+
   dimension: filename {
     type: string
     sql: ${TABLE}."FILENAME" ;;
@@ -84,12 +96,6 @@ view: fact_payslips {
   dimension: is_most_recent {
     type: yesno
     sql: ${TABLE}."IS_MOST_RECENT" ;;
-  }
-
-  dimension: payslip_id {
-    primary_key: yes
-    type: number
-    sql: ${TABLE}."PAYSLIP_ID" ;;
   }
 
   dimension: payroll_package_id {
@@ -169,6 +175,12 @@ view: fact_payslips {
     sql: ${TABLE}."PAYSLIP_TYPE" ;;
   }
 
+  dimension: payroll_event_external_type {
+    type: string
+    description: "The payroll run type of payslip"
+    sql: ${TABLE}."payroll_event_external_type" ;;
+  }
+
   dimension: published_by {
     type: number
     sql: ${TABLE}."PUBLISHED_BY" ;;
@@ -184,6 +196,22 @@ view: fact_payslips {
     sql: ${TABLE}."GLOBAL_PAYROLL_CONTRACT_ID" ;;
   }
 
+  dimension: peo_contract_id {
+    type: number
+    sql: ${TABLE}."peo_contract_id" ;;
+  }
+
+  dimension: hris_contract_id {
+    type: number
+    sql: ${TABLE}."hris_contract_id" ;;
+  }
+
+  dimension: payslip_publishing_status {
+    type: number
+    description: "Payslip publication status calculated by the difference between the expected publishing date and the actual published date of the payslip"
+    sql: ${TABLE}."payslip_publishing_status" ;;
+  }
+
   dimension_group: last_published_payslip_uploaded_date {
     type: time
     timeframes: [
@@ -194,16 +222,30 @@ view: fact_payslips {
 
   dimension_group: published {
     type: time
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
+    timeframes: [raw, time, date, week, month, quarter, year]
     sql: CAST(${TABLE}."PUBLISHED_AT" AS TIMESTAMP_NTZ) ;;
+    description: "Payslips actual published date"
+  }
+
+  dimension_group: expected_payslips_published {
+    type: time
+    timeframes: [raw, time, date, week, month, quarter, year]
+    sql: CAST(${TABLE}."expected_payslips_published_date" AS TIMESTAMP_NTZ) ;;
+    description: "Expected date to publish the payslip"
+  }
+
+  dimension_group: bot_approved {
+    type: time
+    timeframes: [raw, time, date, week, month, quarter, year]
+    sql: CAST(${TABLE}."bot_approved_at" AS TIMESTAMP_NTZ) ;;
+    description: "Date when the bot approved the payslip. When two bots approve the payslip, the date will be the second approval date"
+  }
+
+  dimension_group: manual_approved {
+    type: time
+    timeframes: [raw, time, date, week, month, quarter, year]
+    sql: CAST(${TABLE}."manual_approved_at" AS TIMESTAMP_NTZ) ;;
+    description: "Date when the payslip was approved manually by a human"
   }
 
   dimension: is_uploaded_5_days_before_cycle_end {
