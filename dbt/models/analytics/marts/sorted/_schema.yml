@@ -76,7 +76,7 @@ models:
     description: |
       Data Owner: Isin Pesch, Contractor Data Team
       
-      Slack Channel ID: C05BA8N8F70
+      Slack Channel ID: C0609TD9C6N
       
       This model is for storing the Sorted business data.
 
@@ -92,7 +92,7 @@ models:
     description: |
       Data Owner: Isin Pesch, Contractor Data Team
       
-      Slack Channel ID: C05BA8N8F70
+      Slack Channel ID: C0609TD9C6N
       
       This model is for storing the Sorted tax service billings.
 
@@ -108,7 +108,7 @@ models:
     description: |
       Data Owner: Isin Pesch, Contractor Data Team
       
-      Slack Channel ID: C05BA8N8F70
+      Slack Channel ID: C0609TD9C6N
 
       This model is for storing the Sorted tax registration forms.
 
@@ -124,7 +124,7 @@ models:
     description: |
       Data Owner: Isin Pesch, Contractor Data Team
       
-      Slack Channel ID: C05BA8N8F70
+      Slack Channel ID: C0609TD9C6N
 
       This model is for storing the Sorted user data.
 
@@ -141,7 +141,7 @@ models:
     description: |
       Data Owner: Isin Pesch, Contractor Data Team
 
-      Slack Channel ID: C05BA8N8F70
+      Slack Channel ID: C0609TD9C6N
       
       Dev Owner: Victor Lombardi, Contractor Sorted team
       

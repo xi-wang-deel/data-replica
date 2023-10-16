@@ -110,7 +110,7 @@ models:
     description: |
       Data Owner: Data Owner: Isin Pesch, Contractor Data Team
       
-      Slack Channel ID: C05BA8N8F70
+      Slack Channel ID: C0609TD9C6N
       
       DEV Owner: Nick Papirniy | Contracts
       
@@ -188,5 +188,211 @@ models:
         description: |
           {{ doc("deel_public_hris_change_request_fields__updated_at") }}          
                     
-          
+
+  - name: deel_hr_hris_workflow_action_types
+    description:  |
+        Data Owner: Orest Tokovenko, Platform & HR
+        Slack Channel ID: C05B5SLE8CX
+        Dev Owner: None
+        
+        N/A
+
+    columns:
+      - name: workflow_action_types_id
+        description: ""
+        tests:
+          - unique
+          - not_null
+
+      - name: workflow_action_types_oid
+        description: ""
+
+      - name: description
+        description: ""
+
+      - name: display_name
+        description: ""
+
+      - name: input_schema
+        description: ""
+
+      - name: name
+        description: ""
+
+      - name: output_schema
+        description: ""
+
+      - name: _fivetran_synced
+        description: ""
+
+  - name: deel_hr_hris_triggers
+    description:  |
+        Data Owner: Orest Tokovenko, Platform & HR
+        Slack Channel ID: C05B5SLE8CX
+        Dev Owner: None
+        
+        N/A
+
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+          - hris_trigger_type_id
+          - hris_triggers_id
+
+    columns:
+      - name: hris_trigger_type_id
+        description: ""
+
+      - name: hris_triggers_id
+        description: ""
+
+      - name: hris_workflow_id
+        description: ""
+
+      - name: next_step_id
+        description: ""
+
+      - name: assigned_event
+        description: ""
+
+      - name: date_offset
+        description: ""
+
+      - name: is_fully_defined
+        description: ""
+
+      - name: offset_direction
+        description: ""
+
+      - name: offset_units
+        description: ""
+
+      - name: repeat_interval
+        description: ""
+
+      - name: _fivetran_synced
+        description: ""
+
+  - name: hris_workflow_steps
+    description:  |
+        Data Owner: First Last, Platform & HR
+        Slack Channel ID: C05B5SLE8CX
+        Dev Owner: None
+        
+        Table description 
+
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+          - hris_workflow_id
+          - next_step_id
+
+    columns:
+      - name: hris_workflow_id
+        description: ""
+
+      - name: next_step_id
+        description: ""
+
+      - name: workflow_steps_id
+        description: ""
+
+      - name: workflow_steps_oid
+        description: ""
+
+      - name: action
+        description: ""
+
+      - name: is_fully_defined
+        description: ""
+
+      - name: payload
+        description: ""
+
+      - name: _fivetran_synced
+        description: ""
+
+  - name: deel_hr_hris_workflow_histories
+    description:  |
+        Data Owner: Orest Tokovenko, Platform & HR
+        Slack Channel ID: C05B5SLE8CX
+        Dev Owner: None
+        
+        N/A 
+
+    columns:
+      - name: execution_id
+        description: ""
+        tests:
+          - unique
+          - not_null
+
+      - name: hris_workflow_execution_id
+        description: "Unique id for each row"
+
+      - name: hris_workflow_id
+        description: ""
+
+      - name: oid
+        description: ""
+
+      - name: name
+        description: ""
+
+      - name: execution_date
+        description: ""
+
+      - name: _fivetran_deleted
+        description: ""
+
+      - name: _fivetran_synced
+        description: ""
+
+  - name: deel_hr_hris_trigger_types
+    description:  |
+        Data Owner: Orest Tokovenko, Platform & HR
+        Slack Channel ID: C05B5SLE8CX
+        Dev Owner: None
+        
+        N/A
+
+    columns:
+      - name: trigger_type_id
+        description: ""
+        tests:
+          - unique
+          - not_null
+
+      - name: trigger_type_oid
+        description: ""
+
+      - name: description
+        description: ""
+
+      - name: display_name
+        description: ""
+
+      - name: firing_rule
+        description: ""
+
+      - name: icon
+        description: ""
+
+      - name: name
+        description: ""
+
+      - name: ordinal
+        description: ""
+
+      - name: parameter_schema
+        description: ""
+
+      - name: parameters
+        description: ""
+
+      - name: schema
+        description: ""
+
+      - name: _fivetran_synced
+        description: ""
 

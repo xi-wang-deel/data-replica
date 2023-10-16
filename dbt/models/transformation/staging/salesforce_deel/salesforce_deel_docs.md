@@ -173,6 +173,14 @@ The reason the opportunity was lost
 More detailed reason of why the opportunity was lost
 {% enddocs %}
 
+{% docs stg_salesforce_deel_opportunities__loss_detail %}
+Loss detail specified in Salesforce
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__competitor_detail %}
+Notes about competitor on Salesforce
+{% enddocs %}
+
 {% docs stg_salesforce_deel_opportunities__opportunity_lead_source %}
 The main lead source for the opportunity, based on unknown logic inside Salesforce 
 {% enddocs %}
@@ -182,6 +190,26 @@ The main lead source for the opportunity, based on unknown logic inside Salesfor
 - Pipeline
 - Best Case
 - Commit
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__how_do_they_hire_manage_employees_populated %}
+1 if the field is filled in during onboarding, 0 if not (only used for counting filled fields)
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__what_are_their_main_challenges_populated %}
+1 if the field is filled in during onboarding, 0 if not (only used for counting filled fields)
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__what_is_the_prospects_timeline_populated %}
+1 if the field is filled in during onboarding, 0 if not (only used for counting filled fields)
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__pre_qualification_notes_populated %}
+1 if the field is filled in during onboarding, 0 if not (only used for counting filled fields)
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__first_demo_date_populated %}
+1 if the contact had a demo date set, 0 if not (only used for counting filled fields)
 {% enddocs %}
 
 {% docs stg_salesforce_deel_opportunities__opportunity_created_at %}

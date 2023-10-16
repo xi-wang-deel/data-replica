@@ -149,6 +149,12 @@ view: salesforce_accounts {
     sql: ${TABLE}."RECORD_TYPE_ID" ;;
   }
 
+  dimension: num_contacts {
+    description: "Number of contacts associated with an opportunity on the account"
+    type: number
+    sql: ${TABLE}."NUM_CONTACTS" ;;
+  }
+
   measure: count {
     type: count
     drill_fields: [account_name, account_billing_country_name]
