@@ -84,7 +84,7 @@ def get_private_key(key_path: str, passphrase: str, key_content: str = "") -> by
             )
     else:
         p_key = serialization.load_pem_private_key(
-            key_content, password=passphrase.encode(), backend=default_backend()
+            key_content.encode(), password=passphrase.encode(), backend=default_backend()
         )
 
     pk = p_key.private_bytes(
