@@ -376,6 +376,30 @@ view: fact_ba_change_report {
     description: "QLE status"
   }
 
+    dimension: client_employee_contribution_type {
+    type: number
+    sql: ${TABLE}.client_employee_contribution_type ;;
+    description: "The value type of the contribution the client pays for the employee benefit cost. Can be fixed or percentage."
+  }
+
+  dimension: client_dependent_contribution_type {
+    type: string
+    sql: ${TABLE}.client_dependent_contribution_type ;;
+    description: "The value type of the contribution the client pays for the dependents cost. Can be fixed or percentage."
+  }
+
+  dimension: client_employee_contribution_value {
+    type: date
+    sql: ${TABLE}.client_employee_contribution_value ;;
+    description: "The value of the contribution the client pays for the employee."
+  }
+
+  dimension: client_dependent_contribution_value {
+    type: string
+    sql: ${TABLE}.client_dependent_contribution_value ;;
+    description: "The value of the contribution the client pays for the dependents."
+  }
+
 #}
 
 ##################

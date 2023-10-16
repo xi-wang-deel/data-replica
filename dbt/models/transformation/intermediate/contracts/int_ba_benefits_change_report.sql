@@ -33,7 +33,11 @@ with benefit_base as (
         first_billing_at,
         ended_at,
         offered_through_qle_id,
-        offered_through_oe_id
+        offered_through_oe_id,
+        client_employee_contribution_type,
+        client_dependent_contribution_type,
+        client_employee_contribution_value,
+        client_dependent_contribution_value
 
     from {{ ref('int_ba_benefits') }}
 ),
@@ -42,39 +46,42 @@ contract as (
 
     select
 
-        c.contract_id,
-        c.contract_oid, 
-        iff(c.contract_type = 'eor', c.client_profile_id, c.contractor_profile_id) as employee_id,
-        c.gender,
-        p.first_name,
-        p.last_name,
-        p.birth_date,
-        coalesce(c.data['additionalInfo']['socialSecurityNumber']::varchar,
-        c.data['additionalInfo']['socialSecurity']::varchar,
-        c.data['additionalInfo']['socialInsuranceNumber']::varchar,
-        c.data['additionalInfo']['socicalSecurityIdNumber']::varchar,
-        c.data['additionalInfo']['socialInsurance']::varchar,
-        c.data['additionalInfo']['insuranceNumber']::varchar,
-        c.data['additionalInfo']['cpr_social_security_number']::varchar,
-        c.data['additionalInfo']['nationalInsuranceNumber']::varchar) as social_security_number, 
-        p.email,
-        p.phone_number as home_phone,
-        c.currency
+        contract.contract_id,
+        contract.contract_oid,
+        iff(contract.contract_type = 'eor', contract.client_profile_id, contract.contractor_profile_id) as employee_id,
+        contract.gender,
+        profile.first_name,
+        profile.last_name,
+        profile.birth_date,
+        coalesce(
+            contract.data['additionalInfo']['socialSecurityNumber']::varchar,
+            contract.data['additionalInfo']['socialSecurity']::varchar,
+            contract.data['additionalInfo']['socialInsuranceNumber']::varchar,
+            contract.data['additionalInfo']['socicalSecurityIdNumber']::varchar,
+            contract.data['additionalInfo']['socialInsurance']::varchar,
+            contract.data['additionalInfo']['insuranceNumber']::varchar,
+            contract.data['additionalInfo']['cpr_social_security_number']::varchar,
+            contract.data['additionalInfo']['nationalInsuranceNumber']::varchar
+        ) as social_security_number,
+        profile.email,
+        profile.phone_number as home_phone,
+        contract.currency
 
-    from {{ ref('stg_deel_public__contract') }} as c
-    left join {{ ref('stg_deel_public__eor_contracts') }} as e
-        on e.contract_id = c.contract_id
-    left join {{ ref('stg_deel_public__profile') }} as p 
-        on coalesce(e.employee_profile_id, c.contractor_profile_id) = p.profile_id --if eor contract then join on employee profile id
+    from {{ ref('stg_deel_public__contract') }} as contract
+        left join {{ ref('stg_deel_public__eor_contracts') }} as eorcontract
+            on eorcontract.contract_id = contract.contract_id
+        left join {{ ref('stg_deel_public__profile') }} as profile
+            on coalesce(eorcontract.employee_profile_id, contract.contractor_profile_id) = profile.profile_id
+            --if eor contract then join on employee profile id
 ),
 
 address as (
 
-    select 
+    select
 
         contract_address_id,
         address_id,
-        contract_id, 
+        contract_id,
         street as address_line_1,
         city,
         state,
@@ -87,170 +94,181 @@ job_info as (
 
     select
 
-        de.contract_oid,
-        et.job_title,
-        et.rate as salary
+        employment.contract_oid,
+        employment_terms.job_title,
+        employment_terms.rate as salary
 
     from
-        {{ ref('stg_deel_employment__employments') }} as de
-        left join {{ ref('stg_deel_employment__employment_terms') }} as et
-            on et.employment_id = de.employment_id
-    qualify row_number() over (partition by de.contract_oid order by et.created_at desc) = 1
+        {{ ref('stg_deel_employment__employments') }} as employment
+        left join {{ ref('stg_deel_employment__employment_terms') }} as employment_terms
+            on employment_terms.employment_id = employment.employment_id
+    qualify row_number() over (partition by employment.contract_oid order by employment_terms.created_at desc) = 1
 ),
 
 contract_base as (
 
     select
 
-        c.contract_id,
-        c.contract_oid,
-        c.employee_id,
-        c.first_name,
-        c.last_name,
-        c.birth_date,
-        c.gender,
-        c.social_security_number,
-        c.email,
-        a.address_line_1,
-        a.city,
-        a.state,
-        a.zip,
-        c.home_phone,
-        j.job_title,
-        j.salary,
-        c.currency as salary_currency
+        contract.contract_id,
+        contract.contract_oid,
+        contract.employee_id,
+        contract.first_name,
+        contract.last_name,
+        contract.birth_date,
+        contract.gender,
+        contract.social_security_number,
+        contract.email,
+        address.address_line_1,
+        address.city,
+        address.state,
+        address.zip,
+        contract.home_phone,
+        job_info.job_title,
+        job_info.salary,
+        contract.currency as salary_currency
 
-    from contract as c 
-    left join address as a 
-        on a.contract_id = c.contract_id
-    left join job_info as j 
-        on j.contract_oid = c.contract_oid
+    from contract
+        left join address
+            on contract.contract_id = address.contract_id
+        left join job_info
+            on contract.contract_oid = job_info.contract_oid
 ),
 
 ba_contract_benefit_base as (
 
     select
 
-        'CONTRACT_BENEFIT' as union_table, --for debugging data
-        bb.ba_contract_benefit_id,
-        bb.offered_through_qle_id,
-        bb.offered_through_oe_id,
-        bb.contract_id,
-        bb.contract_type,
-        bb.created_at,
-        case when bb.enrollment_status in ('ENROLLED', 'ENROLLED_PENDING_PROCESS') then 'JOINER'
-            when bb.enrollment_status in ('OPTED_OUT_PENDING_PROCESS', 'OPTED_OUT') then 'LEAVER'
+        'CONTRACT_BENEFIT' as union_table,--for debugging data
+        benefit_base.ba_contract_benefit_id,
+        benefit_base.offered_through_qle_id,
+        benefit_base.offered_through_oe_id,
+        benefit_base.contract_id,
+        benefit_base.contract_type,
+        benefit_base.created_at,
+        case
+            when benefit_base.enrollment_status in ('ENROLLED', 'ENROLLED_PENDING_PROCESS') then 'JOINER'
+            when benefit_base.enrollment_status in ('OPTED_OUT_PENDING_PROCESS', 'OPTED_OUT') then 'LEAVER'
         end as change_type,
-        cb.employee_id,
-        cb.contract_oid,
+        contract_base.employee_id,
+        contract_base.contract_oid,
         'EMPLOYEE' as relation_type,
-        cb.first_name,
-        cb.last_name,
-        cb.gender,
-        cb.birth_date,
-        cb.social_security_number,
-        cb.email,
-        cb.address_line_1,
+        contract_base.first_name,
+        contract_base.last_name,
+        contract_base.gender,
+        contract_base.birth_date,
+        contract_base.social_security_number,
+        contract_base.email,
+        contract_base.address_line_1,
         null as address_line_2,
-        cb.city,
-        cb.state,
-        cb.zip,
-        cb.home_phone,
+        contract_base.city,
+        contract_base.state,
+        contract_base.zip,
+        contract_base.home_phone,
         null as work_phone,
-        bb.is_full_time_student,
-        bb.is_employee_tobacco_user as is_tobacco_user,
-        bb.has_employee_disability as has_disability,
-        bb.start_at,
-        bb.end_at,
-        cb.job_title,
-        cb.salary,
-        cb.salary_currency,
-        bb.enrollment_status,
-        bb.first_billing_at as benefit_effective_date,
-        bb.ended_at as benefit_end_date,
-        bb.benefit_type,
-        bb.employee_selected_provider_name,
-        bb.employee_selected_plan_name,
-        bb.employee_period_contribution,
-        bb.employee_total_contribution,
-        bb.employee_contribution_value,
-        bb.employee_contribution_type,
-        bb.contribution_period,
-        bb.client_period_contribution,
-        bb.total_period_contribution,
+        benefit_base.is_full_time_student,
+        benefit_base.is_employee_tobacco_user as is_tobacco_user,
+        benefit_base.has_employee_disability as has_disability,
+        benefit_base.start_at,
+        benefit_base.end_at,
+        contract_base.job_title,
+        contract_base.salary,
+        contract_base.salary_currency,
+        benefit_base.enrollment_status,
+        benefit_base.first_billing_at as benefit_effective_date,
+        benefit_base.ended_at as benefit_end_date,
+        benefit_base.benefit_type,
+        benefit_base.employee_selected_provider_name,
+        benefit_base.employee_selected_plan_name,
+        benefit_base.employee_period_contribution,
+        benefit_base.employee_total_contribution,
+        benefit_base.employee_contribution_value,
+        benefit_base.employee_contribution_type,
+        benefit_base.contribution_period,
+        benefit_base.client_period_contribution,
+        benefit_base.total_period_contribution,
+        benefit_base.client_employee_contribution_type,
+        benefit_base.client_dependent_contribution_type,
+        benefit_base.client_employee_contribution_value,
+        benefit_base.client_dependent_contribution_value,
         null as beneficiary_type,
         null as beneficiary_amount,
         null as qle_event,
         null as qle_date,
         null as qle_status
 
-    from benefit_base as bb
-    left join contract_base as cb 
-        on cb.contract_id = bb.contract_id
+    from benefit_base
+        left join contract_base
+            on benefit_base.contract_id = contract_base.contract_id
 ),
 
 ba_benefit_dependent_base as (
 
     select
 
-        'DEPENDENT' as union_table, --for debugging data
-        cbd.ba_contract_benefit_id,
-        bb.offered_through_qle_id,
-        bb.offered_through_oe_id,
-        bb.contract_id,
-        bb.contract_type,
-        cbd.created_at,
-        bb.change_type,
-        bb.employee_id,
-        bb.contract_oid,
-        case when bd.beneficiary_type is null then 'DEPENDENT'
-            when bd.relation_type is null then 'BENEFICIARY'
-        else bd.relation_type end as relation_type,
-        bd.first_name,
-        bd.last_name,
-        bd.gender,
-        bd.date_of_birth as birth_date,
-        bd.social_security_number,
-        bd.email,
-        bd.address as address_line_1,
-        bd.address_line_2,
-        bd.city,
-        bd.state,
-        bd.zip,
-        bd.home_phone,
-        bd.work_phone,
-        bd.is_full_time_student,
-        bd.is_tobacco_user,
-        bd.has_disability,
-        bb.start_at,
-        bb.end_at,
-        bb.job_title,
-        bb.salary,
-        bb.salary_currency,
-        bb.enrollment_status,
-        bb.benefit_effective_date,
-        bb.benefit_end_date,
-        bb.benefit_type,
-        bb.employee_selected_provider_name,
-        bb.employee_selected_plan_name,
-        bb.employee_period_contribution,
-        bb.employee_total_contribution,
-        bb.employee_contribution_value,
-        bb.employee_contribution_type,
-        bb.contribution_period,
-        bb.client_period_contribution,
-        bb.total_period_contribution,
-        bd.beneficiary_type,
-        bd.benefit_percent as beneficiary_amount,
+        'DEPENDENT' as union_table,--for debugging data
+        contract_dependent.ba_contract_benefit_id,
+        ba_contract_benefit_base.offered_through_qle_id,
+        ba_contract_benefit_base.offered_through_oe_id,
+        ba_contract_benefit_base.contract_id,
+        ba_contract_benefit_base.contract_type,
+        contract_dependent.created_at,
+        ba_contract_benefit_base.change_type,
+        ba_contract_benefit_base.employee_id,
+        ba_contract_benefit_base.contract_oid,
+        case
+            when dependent.beneficiary_type is null then 'DEPENDENT'
+            when dependent.relation_type is null then 'BENEFICIARY'
+            else dependent.relation_type
+        end as relation_type,
+        dependent.first_name,
+        dependent.last_name,
+        dependent.gender,
+        dependent.date_of_birth as birth_date,
+        dependent.social_security_number,
+        dependent.email,
+        dependent.address as address_line_1,
+        dependent.address_line_2,
+        dependent.city,
+        dependent.state,
+        dependent.zip,
+        dependent.home_phone,
+        dependent.work_phone,
+        dependent.is_full_time_student,
+        dependent.is_tobacco_user,
+        dependent.has_disability,
+        ba_contract_benefit_base.start_at,
+        ba_contract_benefit_base.end_at,
+        ba_contract_benefit_base.job_title,
+        ba_contract_benefit_base.salary,
+        ba_contract_benefit_base.salary_currency,
+        ba_contract_benefit_base.enrollment_status,
+        ba_contract_benefit_base.benefit_effective_date,
+        ba_contract_benefit_base.benefit_end_date,
+        ba_contract_benefit_base.benefit_type,
+        ba_contract_benefit_base.employee_selected_provider_name,
+        ba_contract_benefit_base.employee_selected_plan_name,
+        ba_contract_benefit_base.employee_period_contribution,
+        ba_contract_benefit_base.employee_total_contribution,
+        ba_contract_benefit_base.employee_contribution_value,
+        ba_contract_benefit_base.employee_contribution_type,
+        ba_contract_benefit_base.contribution_period,
+        ba_contract_benefit_base.client_period_contribution,
+        ba_contract_benefit_base.total_period_contribution,
+        ba_contract_benefit_base.client_employee_contribution_type,
+        ba_contract_benefit_base.client_dependent_contribution_type,
+        ba_contract_benefit_base.client_employee_contribution_value,
+        ba_contract_benefit_base.client_dependent_contribution_value,
+        dependent.beneficiary_type,
+        dependent.benefit_percent as beneficiary_amount,
         null as qle_event,
         null as qle_date,
         null as qle_status
 
-    from {{ ref('stg_deel_public__ba_contract_benefit_dependents') }} as cbd
-    left join {{ ref('stg_deel_public__ba_benefit_dependents') }} as bd 
-        on bd.ba_benefit_dependent_id = cbd.dependent_id
-    left join ba_contract_benefit_base as bb 
-        on bb.ba_contract_benefit_id = cbd.ba_contract_benefit_id
+    from {{ ref('stg_deel_public__ba_contract_benefit_dependents') }} as contract_dependent
+        left join {{ ref('stg_deel_public__ba_benefit_dependents') }} as dependent
+            on dependent.ba_benefit_dependent_id = contract_dependent.dependent_id
+        left join ba_contract_benefit_base
+            on ba_contract_benefit_base.ba_contract_benefit_id = contract_dependent.ba_contract_benefit_id
 
 ),
 
@@ -259,58 +277,63 @@ ba_qualifying_life_event_base as (
     select
 
         'QLE' as union_table, --for debugging data
-        bb.ba_contract_benefit_id,
-        bb.offered_through_qle_id,
-        bb.offered_through_oe_id,
-        bb.contract_id,
-        bb.contract_type,
-        qle.created_at,
+        ba_contract_benefit_base.ba_contract_benefit_id,
+        ba_contract_benefit_base.offered_through_qle_id,
+        ba_contract_benefit_base.offered_through_oe_id,
+        ba_contract_benefit_base.contract_id,
+        ba_contract_benefit_base.contract_type,
+        ba_qualifying_life_events.created_at,
         'QLE' as change_type,
-        bb.employee_id,
-        bb.contract_oid,
+        ba_contract_benefit_base.employee_id,
+        ba_contract_benefit_base.contract_oid,
         'EMPLOYEE' as relation_type,
-        bb.first_name,
-        bb.last_name,
-        bb.gender,
-        bb.birth_date,
-        bb.social_security_number,
-        bb.email,
-        bb.address_line_1,
-        bb.address_line_2,
-        bb.city,
-        bb.state,
-        bb.zip,
-        bb.home_phone,
-        bb.work_phone,
-        bb.is_full_time_student,
-        bb.is_tobacco_user,
-        bb.has_disability,
-        bb.start_at,
-        bb.end_at,
-        bb.job_title,
-        bb.salary,
-        bb.salary_currency,
-        bb.enrollment_status,
-        bb.benefit_effective_date,
-        bb.benefit_end_date,
-        bb.benefit_type,
-        bb.employee_selected_provider_name,
-        bb.employee_selected_plan_name,
-        bb.employee_period_contribution,
-        bb.employee_total_contribution,
-        bb.employee_contribution_value,
-        bb.employee_contribution_type,
-        bb.contribution_period,
-        bb.client_period_contribution,
-        bb.total_period_contribution,
+        ba_contract_benefit_base.first_name,
+        ba_contract_benefit_base.last_name,
+        ba_contract_benefit_base.gender,
+        ba_contract_benefit_base.birth_date,
+        ba_contract_benefit_base.social_security_number,
+        ba_contract_benefit_base.email,
+        ba_contract_benefit_base.address_line_1,
+        ba_contract_benefit_base.address_line_2,
+        ba_contract_benefit_base.city,
+        ba_contract_benefit_base.state,
+        ba_contract_benefit_base.zip,
+        ba_contract_benefit_base.home_phone,
+        ba_contract_benefit_base.work_phone,
+        ba_contract_benefit_base.is_full_time_student,
+        ba_contract_benefit_base.is_tobacco_user,
+        ba_contract_benefit_base.has_disability,
+        ba_contract_benefit_base.start_at,
+        ba_contract_benefit_base.end_at,
+        ba_contract_benefit_base.job_title,
+        ba_contract_benefit_base.salary,
+        ba_contract_benefit_base.salary_currency,
+        ba_contract_benefit_base.enrollment_status,
+        ba_contract_benefit_base.benefit_effective_date,
+        ba_contract_benefit_base.benefit_end_date,
+        ba_contract_benefit_base.benefit_type,
+        ba_contract_benefit_base.employee_selected_provider_name,
+        ba_contract_benefit_base.employee_selected_plan_name,
+        ba_contract_benefit_base.employee_period_contribution,
+        ba_contract_benefit_base.employee_total_contribution,
+        ba_contract_benefit_base.employee_contribution_value,
+        ba_contract_benefit_base.employee_contribution_type,
+        ba_contract_benefit_base.contribution_period,
+        ba_contract_benefit_base.client_period_contribution,
+        ba_contract_benefit_base.total_period_contribution,
+        ba_contract_benefit_base.client_employee_contribution_type,
+        ba_contract_benefit_base.client_dependent_contribution_type,
+        ba_contract_benefit_base.client_employee_contribution_value,
+        ba_contract_benefit_base.client_dependent_contribution_value,
         null as beneficiary_type,
         null as beneficiary_amount,
-        qle.event_type as qle_event,
-        qle.event_date as qle_date, 
-        qle.status as qle_status
+        ba_qualifying_life_events.event_type as qle_event,
+        ba_qualifying_life_events.event_date as qle_date,
+        ba_qualifying_life_events.status as qle_status
 
-    from {{ ref('stg_deel_public__ba_qualifying_life_events') }} as qle
-    left join ba_contract_benefit_base as bb on bb.offered_through_qle_id = qle.ba_qualifying_life_event_id
+    from {{ ref('stg_deel_public__ba_qualifying_life_events') }} as ba_qualifying_life_events
+        left join ba_contract_benefit_base
+            on ba_contract_benefit_base.offered_through_qle_id = ba_qualifying_life_events.ba_qualifying_life_event_id
 ),
 
 ba_open_enrollment_base as (
@@ -318,58 +341,63 @@ ba_open_enrollment_base as (
     select
 
         'OPEN_ENROLLMENT' as union_table,
-        bb.ba_contract_benefit_id,
-        bb.offered_through_qle_id,
-        bb.offered_through_oe_id,
-        bb.contract_id,
-        bb.contract_type,
-        oe.created_at,
+        ba_contract_benefit_base.ba_contract_benefit_id,
+        ba_contract_benefit_base.offered_through_qle_id,
+        ba_contract_benefit_base.offered_through_oe_id,
+        ba_contract_benefit_base.contract_id,
+        ba_contract_benefit_base.contract_type,
+        open_enrollments.created_at,
         'OPEN_ENROLLMENT' as change_type,
-        bb.employee_id,
-        bb.contract_oid,
+        ba_contract_benefit_base.employee_id,
+        ba_contract_benefit_base.contract_oid,
         'EMPLOYEE' as relation_type,
-        bb.first_name,
-        bb.last_name,
-        bb.gender,
-        bb.birth_date,
-        bb.social_security_number,
-        bb.email,
-        bb.address_line_1,
-        bb.address_line_2,
-        bb.city,
-        bb.state,
-        bb.zip,
-        bb.home_phone,
-        bb.work_phone,
-        bb.is_full_time_student,
-        bb.is_tobacco_user,
-        bb.has_disability,
-        bb.start_at,
-        bb.end_at,
-        bb.job_title,
-        bb.salary,
-        bb.salary_currency,
-        bb.enrollment_status,
-        bb.benefit_effective_date,
-        bb.benefit_end_date,
-        bb.benefit_type,
-        bb.employee_selected_provider_name,
-        bb.employee_selected_plan_name,
-        bb.employee_period_contribution,
-        bb.employee_total_contribution,
-        bb.employee_contribution_value,
-        bb.employee_contribution_type,
-        bb.contribution_period,
-        bb.client_period_contribution,
-        bb.total_period_contribution,
+        ba_contract_benefit_base.first_name,
+        ba_contract_benefit_base.last_name,
+        ba_contract_benefit_base.gender,
+        ba_contract_benefit_base.birth_date,
+        ba_contract_benefit_base.social_security_number,
+        ba_contract_benefit_base.email,
+        ba_contract_benefit_base.address_line_1,
+        ba_contract_benefit_base.address_line_2,
+        ba_contract_benefit_base.city,
+        ba_contract_benefit_base.state,
+        ba_contract_benefit_base.zip,
+        ba_contract_benefit_base.home_phone,
+        ba_contract_benefit_base.work_phone,
+        ba_contract_benefit_base.is_full_time_student,
+        ba_contract_benefit_base.is_tobacco_user,
+        ba_contract_benefit_base.has_disability,
+        ba_contract_benefit_base.start_at,
+        ba_contract_benefit_base.end_at,
+        ba_contract_benefit_base.job_title,
+        ba_contract_benefit_base.salary,
+        ba_contract_benefit_base.salary_currency,
+        ba_contract_benefit_base.enrollment_status,
+        ba_contract_benefit_base.benefit_effective_date,
+        ba_contract_benefit_base.benefit_end_date,
+        ba_contract_benefit_base.benefit_type,
+        ba_contract_benefit_base.employee_selected_provider_name,
+        ba_contract_benefit_base.employee_selected_plan_name,
+        ba_contract_benefit_base.employee_period_contribution,
+        ba_contract_benefit_base.employee_total_contribution,
+        ba_contract_benefit_base.employee_contribution_value,
+        ba_contract_benefit_base.employee_contribution_type,
+        ba_contract_benefit_base.contribution_period,
+        ba_contract_benefit_base.client_period_contribution,
+        ba_contract_benefit_base.total_period_contribution,
+        ba_contract_benefit_base.client_employee_contribution_type,
+        ba_contract_benefit_base.client_dependent_contribution_type,
+        ba_contract_benefit_base.client_employee_contribution_value,
+        ba_contract_benefit_base.client_dependent_contribution_value,
         null as beneficiary_type,
         null as beneficiary_amount,
         null as qle_event,
-        null as qle_date, 
+        null as qle_date,
         null as qle_status
 
-    from {{ ref('stg_deel_public__ba_open_enrollments') }} as oe
-    left join ba_contract_benefit_base as bb on bb.offered_through_oe_id = oe.open_enrollment_id
+    from {{ ref('stg_deel_public__ba_open_enrollments') }} as open_enrollments
+        left join ba_contract_benefit_base
+            on ba_contract_benefit_base.offered_through_oe_id = open_enrollments.open_enrollment_id
 
 ),
 
@@ -378,19 +406,19 @@ final as (
     select *
     from ba_contract_benefit_base
 
-    union all 
+    union all
 
     select *
     from ba_benefit_dependent_base
 
-    union all 
+    union all
 
-    select * 
+    select *
     from ba_qualifying_life_event_base
 
-    union all 
+    union all
 
-    select * 
+    select *
     from ba_open_enrollment_base
 
 )

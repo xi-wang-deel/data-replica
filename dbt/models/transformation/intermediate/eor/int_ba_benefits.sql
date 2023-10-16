@@ -7,7 +7,7 @@
 ) }}
 
 with ba_contract_benefits as (
- 
+
     select
     -- IDs
         ba_contract_benefit.ba_contract_benefit_id,
@@ -44,7 +44,7 @@ with ba_contract_benefits as (
         -- Booleans
         ba_contract_benefit.is_employee_tobacco_user,
         ba_contract_benefit.has_employee_disability,
-        ba_contract_benefit.cover_all, 
+        ba_contract_benefit.cover_all,
         ba_contract_benefit.cover_dependents,
         -- Dates
         -- Timestamps
@@ -59,8 +59,8 @@ with ba_contract_benefits as (
         -- Semi-structured data
 
     from {{ ref('stg_deel_public__ba_contract_benefits') }} as ba_contract_benefit
-    left join {{ ref('stg_deel_public__ba_contract_benefit_offerings') }} as client_selection_mapping
-        on client_selection_mapping.ba_contract_benefit_id = ba_contract_benefit.ba_contract_benefit_id
+        left join {{ ref('stg_deel_public__ba_contract_benefit_offerings') }} as client_selection_mapping
+            on client_selection_mapping.ba_contract_benefit_id = ba_contract_benefit.ba_contract_benefit_id
 ),
 
 ba_benefit_providers as (
@@ -79,7 +79,7 @@ ba_benefit_providers as (
         -- Booleans
         -- Dates
         -- Timestamps
-        -- Semi-structured data 
+        -- Semi-structured data
 
     from {{ ref('stg_deel_public__ba_benefit_providers') }}
 ),
@@ -101,114 +101,171 @@ ba_benefit_provider_plans as (
         is_hsa_compatible
         -- Dates
         -- Timestamps
-        -- Semi-structured data    
-    from {{ ref('stg_deel_public__ba_benefit_provider_plans') }} 
+        -- Semi-structured data
+    from {{ ref('stg_deel_public__ba_benefit_provider_plans') }}
+),
+
+ba_benefit_provider_plan_contribution_rules as (
+
+    select
+        -- IDs
+        ba_benefit_provider_plan_contribution_rule_id,
+        benefit_provider_plan_id,
+        -- Strings
+        coverage_group,
+        employee_contribution_type,
+        dependent_contribution_type,
+        -- Numerics
+        employee_contribution_value,
+        dependent_contribution_value,
+        -- Booleans
+        -- Dates
+        -- Timestamps
+        created_at,
+        updated_at
+        -- Semi-structured data
+    from {{ ref('stg_deel_public__ba_benefit_provider_plan_contribution_rules') }}
+    qualify row_number() over (partition by benefit_provider_plan_id order by updated_at desc) = 1
 ),
 
 contract_start_end_date as (
 
     select
-        c.contract_id,
-        eor.eor_contract_id,
-        c.effective_date, 
-        eor.actual_start_date,
-        coalesce(c.completion_date, t.end_date, sow.end_date) as contract_end_date --completion date in contracts = end date in termination flows / terminations flows data is not fully historical / sow end date is for fixed contracts 
-    from {{ ref('stg_deel_public__contract') }} as c
-    left join {{ ref('base_eor_contracts') }} as eor on c.contract_id = eor.contract_id
-    left join {{ ref('stg_deel_public_eor__eor_sow') }} as sow on sow.eor_contract_id = eor.eor_contract_id and sow.status = 'active'
-    left join {{ ref('stg_deel_eor_experience__termination_flows') }} as t on t.eor_contract_id = eor.eor_contract_id and t.status != 'CANCELLED'
+        contract.contract_id,
+        eor_contract.eor_contract_id,
+        contract.effective_date,
+        eor_contract.actual_start_date,
+        coalesce(contract.completion_date, termination.end_date, sow_contract.end_date) as contract_end_date
+    from {{ ref('stg_deel_public__contract') }} as contract
+        left join {{ ref('base_eor_contracts') }} as eor_contract
+            on contract.contract_id = eor_contract.contract_id
+        left join {{ ref('stg_deel_public_eor__eor_sow') }} as sow_contract
+            on sow_contract.eor_contract_id = eor_contract.eor_contract_id and sow_contract.status = 'active'
+        left join {{ ref('stg_deel_eor_experience__termination_flows') }} as termination
+            on termination.eor_contract_id = eor_contract.eor_contract_id and termination.status != 'CANCELLED'
 ),
 
 final as (
 
     select
-        b.ba_contract_benefit_id,
-        b.contract_id,
-        b.contract_type,
-        b.rejection_reason,
-        b.status,
-        b.client_selected_provider_id,
-        b.client_selected_plan_id,
-        csp.benefit_type,
-        csp.benefit_provider_name as client_selected_provider_name,
-        csp.country as provider_country,
-        csp.billing_period_rule as client_selected_provider_billing_period_rule,
-        csp.eligibility_rule as client_selected_provider_eligibility_rule,
-        csp.eligibility_value as client_selected_provider_eligibility_value,
-        cspp.name as client_selected_plan_name,
-        cspp.policy_number as client_selected_plan_policy_number, 
-        cspp.description as client_selected_plan_description, 
-        cspp.price_period as client_selectedplan_price_period, 
-        cspp.does_allow_dependents,
-        cspp.is_hsa_compatible,
-        b.cover_all,
-        b.cover_dependents,
-        b.employee_selected_provider_id,
-        b.employee_selected_plan_id,
-        esp.benefit_type as employee_selected_benefit_type,
-        esp.benefit_provider_name as employee_selected_provider_name,
-        espp.name as employee_selected_plan_name,
-        espp.policy_number as employee_selected_plan_policy_number, 
-        espp.description as employee_selected_plan_description,
-        b.employee_gender,
-        b.employee_contribution_type,
-        b.contribution_period,
-        b.client_contribution_type,
-        b.client_contribution_value,
-        b.client_min_contribution,
-        b.client_max_contribution,
-        b.employee_period_contribution,
-        b.client_period_contribution,
-        b.employee_coverage_cost,
-        b.dependents_coverage_cost,
-        b.employee_total_contribution,
-        b.employee_contribution_value,
-        b.employee_max_contribution,
-        b.employee_min_contribution,
-        b.client_total_contribution,
-        b.total_period_contribution,
-        b.employee_age,
-        b.is_employee_tobacco_user,
-        b.has_employee_disability,
-        b.ended_at,
-        b.created_at,
-        b.updated_at,
-        b.enrolled_at,
-        b.deleted_at,
-        iff(b.contract_type = 'EOR', 
-        case when row_number() over (partition by b.contract_id, csp.benefit_type order by b.created_at asc) > 1 and b.created_at <= to_timestamp_ntz(csed.actual_start_date) then to_timestamp_ntz(csed.actual_start_date) --if admin change before actual start date
-            when row_number() over (partition by b.contract_id, csp.benefit_type order by b.created_at asc) > 1 then b.created_at --if admin change after start date
-            when b.created_at >= to_timestamp_ntz(csed.actual_start_date) then b.created_at
-            else to_timestamp_ntz(csed.actual_start_date) --take the actual start date from when the original benefit was created 
-        end,
-        case when b.created_at >= to_timestamp_ntz(csed.effective_date) then b.created_at --logic for GP contracts
-            else to_timestamp_ntz(csed.effective_date)
-        end) as start_at, 
-        coalesce(b.deleted_at, csed.contract_end_date) as end_at,
+        ba_contract_benefits.ba_contract_benefit_id,
+        ba_contract_benefits.contract_id,
+        ba_contract_benefits.contract_type,
+        ba_contract_benefits.rejection_reason,
+        ba_contract_benefits.status,
+        ba_contract_benefits.client_selected_provider_id,
+        ba_contract_benefits.client_selected_plan_id,
+        client_selected_provider.benefit_type,
+        client_selected_provider.benefit_provider_name as client_selected_provider_name,
+        client_selected_provider.country as provider_country,
+        client_selected_provider.billing_period_rule as client_selected_provider_billing_period_rule,
+        client_selected_provider.eligibility_rule as client_selected_provider_eligibility_rule,
+        client_selected_provider.eligibility_value as client_selected_provider_eligibility_value,
+        client_selected_provider_plan.name as client_selected_plan_name,
+        client_selected_provider_plan.policy_number as client_selected_plan_policy_number,
+        client_selected_provider_plan.description as client_selected_plan_description,
+        client_selected_provider_plan.price_period as client_selected_plan_price_period,
+        client_selected_provider_plan.does_allow_dependents,
+        client_selected_provider_plan.is_hsa_compatible,
+        ba_contract_benefits.cover_all,
+        ba_contract_benefits.cover_dependents,
+        ba_contract_benefits.employee_selected_provider_id,
+        ba_contract_benefits.employee_selected_plan_id,
+        employee_selected_provider.benefit_type as employee_selected_benefit_type,
+        employee_selected_provider.benefit_provider_name as employee_selected_provider_name,
+        employee_selected_provider_plan.name as employee_selected_plan_name,
+        employee_selected_provider_plan.policy_number as employee_selected_plan_policy_number,
+        employee_selected_provider_plan.description as employee_selected_plan_description,
+        ba_contract_benefits.employee_gender,
+        ba_contract_benefits.employee_contribution_type,
+        ba_contract_benefits.contribution_period,
+        ba_contract_benefits.client_contribution_type,
+        ba_contract_benefits.client_contribution_value,
+        ba_contract_benefits.client_min_contribution,
+        ba_contract_benefits.client_max_contribution,
+        ba_contract_benefits.employee_period_contribution,
+        ba_contract_benefits.client_period_contribution,
+        ba_contract_benefits.employee_coverage_cost,
+        ba_contract_benefits.dependents_coverage_cost,
+        ba_contract_benefits.employee_total_contribution,
+        ba_contract_benefits.employee_contribution_value,
+        ba_contract_benefits.employee_max_contribution,
+        ba_contract_benefits.employee_min_contribution,
+        ba_contract_benefits.client_total_contribution,
+        ba_contract_benefits.total_period_contribution,
+        ba_benefit_provider_plan_contribution_rules.coverage_group,
+        ba_benefit_provider_plan_contribution_rules.employee_contribution_type as client_employee_contribution_type,
+        ba_benefit_provider_plan_contribution_rules.dependent_contribution_type as client_dependent_contribution_type,
+        ba_benefit_provider_plan_contribution_rules.employee_contribution_value as client_employee_contribution_value,
+        ba_benefit_provider_plan_contribution_rules.dependent_contribution_value as client_dependent_contribution_value,
+        ba_contract_benefits.employee_age,
+        ba_contract_benefits.is_employee_tobacco_user,
+        ba_contract_benefits.has_employee_disability,
+        ba_contract_benefits.ended_at,
+        ba_contract_benefits.created_at,
+        ba_contract_benefits.updated_at,
+        ba_contract_benefits.enrolled_at,
+        ba_contract_benefits.deleted_at,
+        iff(
+            ba_contract_benefits.contract_type = 'EOR',
+            case
+                when
+                    row_number() over (
+                        partition by ba_contract_benefits.contract_id, client_selected_provider.benefit_type
+                        order by ba_contract_benefits.created_at asc
+                    ) > 1
+                    and ba_contract_benefits.created_at <= to_timestamp_ntz(contract_start_end_date.actual_start_date)
+                    then to_timestamp_ntz(contract_start_end_date.actual_start_date) --if admin change before actual start date
+                when
+                    row_number() over (
+                        partition by ba_contract_benefits.contract_id, client_selected_provider.benefit_type
+                        order by ba_contract_benefits.created_at asc
+                    ) > 1
+                    then ba_contract_benefits.created_at --if admin change after start date
+                when
+                    ba_contract_benefits.created_at >= to_timestamp_ntz(contract_start_end_date.actual_start_date)
+                    then ba_contract_benefits.created_at
+                else to_timestamp_ntz(contract_start_end_date.actual_start_date)
+            end,
+            case --logic for GP contracts
+                when ba_contract_benefits.created_at >= to_timestamp_ntz(contract_start_end_date.effective_date) then ba_contract_benefits.created_at
+                else to_timestamp_ntz(contract_start_end_date.effective_date)
+            end
+        ) as start_at,
+        coalesce(ba_contract_benefits.deleted_at, contract_start_end_date.contract_end_date) as end_at,
         case
             when end_at is null or end_at > current_date() then 'Active'
             when end_at <= current_date() then 'Terminated'
             else 'Inactive'
         end as provider_custom_status,
-        b.benefit_enrollment_window_starts_at,
-        b.benefit_enrollment_window_ends_at,
-        b.first_billing_at,
-        iff(max(b.deleted_at) over (partition by b.contract_id, csp.benefit_type order by b.created_at asc) is not null, true, false) as has_admin_benefit_change,
-        iff(b.deleted_at < to_timestamp_ntz(csed.actual_start_date), true, false) as is_admin_benefit_change_pre_contract_start_date,
-        b.offered_through_qle_id,
-        b.offered_through_oe_id
-
-    from ba_contract_benefits as b
-    left join ba_benefit_providers as csp 
-        on csp.ba_benefit_provider_id = b.client_selected_provider_id
-    left join ba_benefit_provider_plans as cspp
-        on cspp.ba_benefit_provider_plan_id = b.client_selected_plan_id
-    left join ba_benefit_providers as esp 
-        on esp.ba_benefit_provider_id = b.employee_selected_provider_id
-    left join ba_benefit_provider_plans as espp
-        on espp.ba_benefit_provider_plan_id = b.employee_selected_plan_id
-    inner join contract_start_end_date as csed --using inner join as getting benefits from contracts that are filtered out in staging contracts model e.g. test ones
-        on csed.contract_id = b.contract_id
+        ba_contract_benefits.benefit_enrollment_window_starts_at,
+        ba_contract_benefits.benefit_enrollment_window_ends_at,
+        ba_contract_benefits.first_billing_at,
+        iff(
+            max(ba_contract_benefits.deleted_at) over (
+                partition by ba_contract_benefits.contract_id, client_selected_provider.benefit_type
+                order by ba_contract_benefits.created_at asc
+            ) is not null, true, false
+        ) as has_admin_benefit_change,
+        iff(
+            ba_contract_benefits.deleted_at < to_timestamp_ntz(contract_start_end_date.actual_start_date), true, false
+        ) as is_admin_benefit_change_pre_contract_start_date,
+        ba_contract_benefits.offered_through_qle_id,
+        ba_contract_benefits.offered_through_oe_id
+    from ba_contract_benefits
+        left join ba_benefit_providers as client_selected_provider
+            on ba_contract_benefits.client_selected_provider_id = client_selected_provider.ba_benefit_provider_id
+        left join ba_benefit_provider_plans as client_selected_provider_plan
+            on ba_contract_benefits.client_selected_plan_id = client_selected_provider_plan.ba_benefit_provider_plan_id
+        left join ba_benefit_providers as employee_selected_provider
+            on ba_contract_benefits.employee_selected_provider_id = employee_selected_provider.ba_benefit_provider_id
+        left join ba_benefit_provider_plans as employee_selected_provider_plan
+            on ba_contract_benefits.employee_selected_plan_id = employee_selected_provider_plan.ba_benefit_provider_plan_id
+        inner join contract_start_end_date
+        --using inner join as getting benefits from contracts that are filtered out in staging contracts model e.g. test ones
+            on ba_contract_benefits.contract_id = contract_start_end_date.contract_id
+        left join ba_benefit_provider_plan_contribution_rules
+            on ba_contract_benefits.employee_selected_plan_id = ba_benefit_provider_plan_contribution_rules.benefit_provider_plan_id
 )
 
 select *

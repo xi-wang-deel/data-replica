@@ -9,10 +9,10 @@
 ) }}
 
 with final as (
- 
+
     select
 
-        union_table, 
+        union_table,
         ba_contract_benefit_id,
         contract_id,
         contract_type,
@@ -52,6 +52,13 @@ with final as (
         employee_total_contribution,
         employee_contribution_value,
         employee_contribution_type,
+        contribution_period,
+        client_period_contribution,
+        total_period_contribution,
+        client_employee_contribution_type,
+        client_dependent_contribution_type,
+        client_employee_contribution_value,
+        client_dependent_contribution_value,
         beneficiary_type,
         beneficiary_amount,
         qle_event,

@@ -199,6 +199,7 @@ sources:
       - name: sequencingbooks
       - name: profile_favorite_data_reports
       - name: eor_sow_qes
+      - name: ba_benefit_provider_plan_contribution_rules
       - name: equipments
       - name: equipmenttocontracts
       - name: shareholders

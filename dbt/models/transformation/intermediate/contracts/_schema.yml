@@ -818,3 +818,19 @@ models:
       - name: total_period_contribution
         description: |
           {{ doc("int_ba_benefits_change_report__total_period_contribution") }}
+
+      - name: client_employee_contribution_type
+        description: |
+          {{ doc("stg_deel_public__ba_benefit_provider_plan_contribution_rules__employee_contribution_type") }}
+
+      - name: client_dependent_contribution_type
+        description: |
+          {{ doc("stg_deel_public__ba_benefit_provider_plan_contribution_rules__dependent_contribution_type") }}
+
+      - name: client_employee_contribution_value
+        description: |
+          {{ doc("stg_deel_public__ba_benefit_provider_plan_contribution_rules__employee_contribution_value") }}
+
+      - name: client_dependent_contribution_value
+        description: |
+          {{ doc("stg_deel_public__ba_benefit_provider_plan_contribution_rules__dependent_contribution_value") }}
