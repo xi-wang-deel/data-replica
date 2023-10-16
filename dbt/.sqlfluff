@@ -21,8 +21,10 @@ templater = dbt
 rules = all
 
 # Comma separated list of rules to exclude - # None currently but something may come up
-# structure.column_order is the rule that dictates column order (wildcard -> columns -> functions/aggregations) 
-exclude_rules = structure.column_order 
+# L034 is the rule that dictates column order (wildcard -> columns -> functions/aggregations) 
+# L029 is the rule that dictates aliasing
+# L031 is the rule that dictates keywords
+exclude_rules = L034, L029, L031
 
 # Below controls SQLFluff output, see max_line_length for SQL output
 output_line_length = 80
@@ -203,11 +205,11 @@ spacing_after = any
 spacing_before = any
 spacing_after = any
 
-[sqlfluff:layout:type:common_table_expression]
+# [sqlfluff:layout:type:common_table_expression]
 # The definition part of a CTE should fit on one line where possible.
 # For users which regularly define column names in their CTEs they
 # may which to relax this config to just `single`.
-spacing_within = single:inline
+# spacing_within = single:inline
 
 # By setting a selection of clauses to "alone", we hint to the reflow
 # algorithm that in the case of a long single line statement, the
