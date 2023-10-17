@@ -20,16 +20,17 @@
 
 {%- for col in all_columns -%}
     {%- if col.column.lower().startswith('score_') -%}
-    {{ score_cols.append(col.column.lower()) or "" }}
+        {{ score_cols.append(col.column.lower()) or "" }}
     {%- endif -%}
 {%- endfor -%}
 
-select {%- for col in all_columns if col.column.lower() not in score_cols %}
+select 
+    {%- for col in all_columns if col.column.lower() not in score_cols %}
         {{ col.column | lower }},
-     {%- endfor %}
-     object_construct(
+    {%- endfor %}
+    object_construct(
         {%- for col in score_cols %}
-        '{{ col }}', {{ col }}{%- if not loop.last -%} , {%- endif -%}
+            '{{ col }}', {{ col }}{%- if not loop.last -%} , {%- endif -%}
         {%- endfor %}
-     ) as scores
+    ) as scores
 from {{ ref(ref_table) }}
