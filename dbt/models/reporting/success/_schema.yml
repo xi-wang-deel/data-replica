@@ -160,13 +160,13 @@ models:
         description: "Management commission %."
 
       - name: request_step__reason
-        description: {{ doc("stg_deel_eor_experience__termination_flows_request_step__reason") }}
+        description: "Reason why termination was requested"
 
       - name: request_step__additional_reason
-        description: {{ doc("stg_deel_eor_experience__termination_flows_request_step__additional_reason") }}
+        description: "Additional reason why termination was requested"
 
       - name: request_step__reason_detail
-        description: {{ doc("stg_deel_eor_experience__termination_flows_request_step__reason_detail") }}
+        description: "Detailed reason / open comment why termination was requested"
 
       - name: benefits_operations_log
         description: "Number of benefits_operations_log jira tickets associated to that organization."
@@ -197,4 +197,4 @@ models:
         description: "Number of success_ops_feedback jira tickets associated to that organization."
 
       - name: latest_saas_change
-        description: {{ doc("vitally_accounts_history__latest_saas_change") }}
+        description: "Percent (%) change in realized SaaS revenue during the last two completed months. This compares the sum in both months to see how large of a change the organization exhibited."
