@@ -1,0 +1,80 @@
+version: 2
+
+models:
+  - name: stg_deel_peo__peo_file_submissions
+    description: |
+      Data Owner: Maciej Szturo, EOR Team
+      Slack Channel ID: C05C6K760TA
+      Dev Owner: Ronaldo Rangel, PEO Team
+
+      Table to store file submissions that require a user review
+
+    columns:
+
+      - name: peo_file_submission_id
+        description: |
+          {{ doc("deel_peo_file_submissions__peo_file_submission_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: peo_file_submission_public_id
+        description: |
+          {{ doc("deel_peo_file_submissions__peo_file_submission_public_id") }}
+
+      - name: peo_file_id
+        description: |
+          {{ doc("deel_peo_file_submissions__peo_file_id") }}
+
+      - name: deel_owner_profile_id
+        description: |
+          {{ doc("deel_peo_file_submissions__deel_owner_profile_id") }}
+
+      - name: deel_reviewer_profile_id
+        description: |
+          {{ doc("deel_peo_file_submissions__deel_reviewer_profile_id") }}
+
+      - name: contract_requirement_id
+        description: |
+          {{ doc("deel_peo_file_submissions__contract_requirement_id") }}
+
+      - name: deel_contract_id
+        description: |
+          {{ doc("deel_peo_file_submissions__deel_contract_id") }}
+
+      - name: reviewer
+        description: |
+          {{ doc("deel_peo_file_submissions__reviewer") }}
+
+      - name: update_notes
+        description: |
+          {{ doc("deel_peo_file_submissions__update_notes") }}
+
+      - name: rejection_reason
+        description: |
+          {{ doc("deel_peo_file_submissions__rejection_reason") }}
+
+      - name: status
+        description: |
+          {{ doc("deel_peo_file_submissions__status") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_peo_file_submissions__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_peo_file_submissions__updated_at") }}
+
+      - name: rejected_at
+        description: |
+          {{ doc("deel_peo_file_submissions__rejected_at") }}
+
+      - name: approved_at
+        description: |
+          {{ doc("deel_peo_file_submissions__approved_at") }}
+
+      - name: archived_at
+        description: |
+          {{ doc("deel_peo_file_submissions__archived_at") }}
+      
