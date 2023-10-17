@@ -41,24 +41,27 @@ amplitude_events_employees as (
 ),
 
 final as (
-    select
+    select distinct
         users.user_id::varchar as user_id,
         object_construct('hashed_email', sha2_binary(users.normalized_email, 256)) as user_properties
     from
         users
         left join amplitude_events_contractors
-            on users.user_id = amplitude_events_contractors.user_id
+            on
+                users.user_id = amplitude_events_contractors.user_id
+                and amplitude_events_contractors.contractor_profile_id is not null
         left join amplitude_events_clients
-            on users.user_id = amplitude_events_clients.user_id
+            on
+                users.user_id = amplitude_events_clients.user_id
+                and amplitude_events_clients.client_profile_id is not null
         left join amplitude_events_direct_employees
-            on users.user_id = amplitude_events_direct_employees.user_id
+            on
+                users.user_id = amplitude_events_direct_employees.user_id
+                and amplitude_events_direct_employees.direct_employee_profile_id is not null
         left join amplitude_events_employees
-            on users.user_id = amplitude_events_employees.user_id
-    where
-        amplitude_events_contractors.contractor_profile_id is not null
-        or amplitude_events_clients.client_profile_id is not null
-        or amplitude_events_direct_employees.direct_employee_profile_id is not null
-        or amplitude_events_employees.employee_profile_id is not null
+            on
+                users.user_id = amplitude_events_employees.user_id
+                and amplitude_events_employees.employee_profile_id is not null
 )
 
 select * from final
