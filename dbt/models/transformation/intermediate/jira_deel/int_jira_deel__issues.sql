@@ -476,8 +476,8 @@ active_issue_multiselect_history_fields as ( --retrieve all active_issue_multise
         --go_to_market_project2
         array_agg(iff(mh.field_id = 'customfield_10895', fo.field_option_name, null)) as release_type,
         array_agg(iff(mh.field_id = 'customfield_10927', fo.field_option_name, null)) as stakeholders,
-        array_agg(iff(mh.field_id = 'customfield_13878', fo.field_option_name, null)) as flag_if_any_of_the_following_apply_to_your_release,
-        array_agg(iff(mh.field_id = 'customfield_13868', fo.field_option_name, null)) as gtm_who_is_impacted,
+        listagg(iff(mh.field_id = 'customfield_13878', fo.field_option_name, null), ', ') as flag_if_any_of_the_following_apply_to_your_release,
+        listagg(iff(mh.field_id = 'customfield_13868', fo.field_option_name, null), ', ') as gtm_who_is_impacted,
         --global_mobility_project
         array_agg(iff(mh.field_id = 'customfield_12981', fo.field_option_name, null)) as gm_visa_type_array,
         --risk_reporting_project
@@ -730,8 +730,8 @@ final as ( -- final to combine all CTEs
         aifhf.gtm_product_vertical,
         iff(aimfhf.release_type = [], null, aimfhf.release_type) as release_type,
         iff(aimfhf.stakeholders = [], null, aimfhf.stakeholders) as stakeholders,
-        iff(aimfhf.flag_if_any_of_the_following_apply_to_your_release = [], null, aimfhf.flag_if_any_of_the_following_apply_to_your_release) as flag_if_any_of_the_following_apply_to_your_release,
-        iff(aimfhf.gtm_who_is_impacted = [], null, aimfhf.gtm_who_is_impacted) as gtm_who_is_impacted,
+        iff(aimfhf.flag_if_any_of_the_following_apply_to_your_release = '', null, aimfhf.flag_if_any_of_the_following_apply_to_your_release) as flag_if_any_of_the_following_apply_to_your_release,
+        iff(aimfhf.gtm_who_is_impacted = '', null, aimfhf.gtm_who_is_impacted) as gtm_who_is_impacted,
         aifhf.gtm_product_sla_compliance,
         aifhf.gtm_product_governance_compliance,
         aifhf.gtm_product_governance_epic_delays,
