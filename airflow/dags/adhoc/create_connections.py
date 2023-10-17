@@ -36,33 +36,45 @@ def create_slack_connections():
 
 
 def create_snowflake_connections():
-    slack_conns = Variable.get("snowflake_connections", deserialize_json=True)
-    for conn_id, details in slack_conns.items():
+    conns = Variable.get("snowflake_connections", deserialize_json=True)
+    for conn_id, details in conns.items():
         try:
             extras = details["extra"]
             logging.info(details)
             logging.info(details["extra"])
-            if "private_key_content" in extras:
-                extras["private_key_content"] = aws_secret(
-                    extras["private_key_content"]
-                )
-                # extras['private_key_content'] = extras['private_key_content']
-            if "private_key_path" in extras:
-                extras["private_key_path"] = aws_secret(extras["private_key_path"])
-                # extras['private_key_path'] = extras['private_key_path']
-            if "password" in details:
-                details["password"] = aws_secret(details["password"])
-                # details['password'] = details['password']
-            conn = Connection(
-                conn_id=conn_id,
-                conn_type="snowflake",
-                login=details["login"],
-                password=details["password"],
-                extra=extras,
-            )  # create a connection object
-            session = settings.Session()  # get the session
-            session.add(conn)
-            session.commit()
+            if conn_id in ("snowflake_dbt_conn"):
+                if "private_key_content" in extras:
+                    extras["private_key_content"] = aws_secret(
+                        extras["private_key_content"]
+                    )
+                    # extras['private_key_content'] = extras['private_key_content']
+                if "private_key_path" in extras:
+                    extras["private_key_path"] = aws_secret(extras["private_key_path"])
+                    # extras['private_key_path'] = extras['private_key_path']
+                if "password" in details:
+                    details["password"] = aws_secret(details["password"])
+                    # details['password'] = details['password']
+                conn = Connection(
+                    conn_id=conn_id,
+                    conn_type="snowflake",
+                    login=details["login"],
+                    password=details["password"],
+                    extra=extras,
+                )  # create a connection object
+                session = settings.Session()  # get the session
+                session.add(conn)
+                session.commit()
+            else:
+                conn = Connection(
+                    conn_id=conn_id,
+                    conn_type="snowflake",
+                    login=details["login"],
+                    password=details["password"],
+                    extra=extras,
+                )  # create a connection object
+                session = settings.Session()  # get the session
+                session.add(conn)
+                session.commit()
         except Exception as e:
             logging.error(e)
 
