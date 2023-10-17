@@ -21,10 +21,11 @@ view: vitally_notes_api {
     type: string
     sql: ${TABLE}."NOTE_CATEGORY_NAME" ;;
   }
-  dimension: note_completed_date {
+  dimension_group: note_completed {
     description: "Displays the note_date (due_date) if the note_date is prior to the current date. Under the assumption that notes are rescheduled when incomplete."
-    type: date
-    sql: ${TABLE}."NOTE_COMPLETED_DATE" ;;
+    type: time
+    timeframes: [raw, date, week, month, quarter, year]
+    sql: CAST(${TABLE}."NOTE_COMPLETED_DATE" AS TIMESTAMP_NTZ) ;;
   }
   dimension: note_integrations_recommended {
     description: "List of recommended integrations captured in the vitally.custom.integrationsRecommended field"
@@ -130,6 +131,78 @@ view: vitally_notes_api {
     value_format_name: percent_0
     sql: (${count_notes_completed}) / nullif(${count_notes}, 0) ;;
   }
+
+
+
+
+
+
+
+# ------------------------------------------------------------------------------------------
+# ------------------------------------------------------------------------------------------
+# General Dynamic Fields
+# ------------------------------------------------------------------------------------------
+# ------------------------------------------------------------------------------------------
+
+
+  parameter: date_grouping {
+    group_label: "Parameters"
+    description: "Parameter utilized to switch date granularity between month, quarter, and year."
+    type: unquoted
+    allowed_value: {label: "Day" value: "day"}
+    allowed_value: {label: "Week" value: "week"}
+    allowed_value: {label: "Month" value: "month"}
+    allowed_value: {label: "Quarter" value: "quarter"}
+    allowed_value: {label: "Year" value: "year"}
+  }
+
+  dimension: dynamic_note_creation_date_field{
+    group_label: "Dynamic Fields"
+    description: "Date field that can be set to a specified aggregate level via parameter selection."
+    label_from_parameter: date_grouping
+    sql:
+          {% if date_grouping._parameter_value == 'day' %}
+            ${note_created_date}
+          {% elsif date_grouping._parameter_value == 'week' %}
+            ${note_created_week}
+          {% elsif date_grouping._parameter_value == 'month' %}
+            ${note_created_month}
+          {% elsif date_grouping._parameter_value == 'quarter' %}
+            ${note_created_quarter}
+          {% elsif date_grouping._parameter_value == 'year' %}
+            ${note_created_year}
+          {% else %}
+            ${note_created_date}
+          {% endif %} ;;
+  }
+
+  dimension: dynamic_note_completed_date_field{
+    group_label: "Dynamic Fields"
+    description: "Date field that can be set to a specified aggregate level via parameter selection."
+    label_from_parameter: date_grouping
+    sql:
+          {% if date_grouping._parameter_value == 'day' %}
+            ${note_completed_date}
+          {% elsif date_grouping._parameter_value == 'week' %}
+            ${note_completed_week}
+          {% elsif date_grouping._parameter_value == 'month' %}
+            ${note_completed_month}
+          {% elsif date_grouping._parameter_value == 'quarter' %}
+            ${note_completed_quarter}
+          {% elsif date_grouping._parameter_value == 'year' %}
+            ${note_completed_year}
+          {% else %}
+            ${note_completed_date}
+          {% endif %} ;;
+  }
+
+
+
+# ------------------------------------------------------------------------------------------
+# ------------------------------------------------------------------------------------------
+# Sets
+# ------------------------------------------------------------------------------------------
+# ------------------------------------------------------------------------------------------
 
   set: object_details {
     fields: [
