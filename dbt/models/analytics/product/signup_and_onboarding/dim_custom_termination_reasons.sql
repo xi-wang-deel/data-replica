@@ -1,5 +1,14 @@
 -- dim_custom_termination_reasons.sql
 
+{{
+    config(
+        materialized = 'table',
+        database = env_var('SNOWFLAKE_ANALYTICS_DB'),
+        schema = 'product',
+        tags = ['hourly', 'product']
+    )
+}}
+
 with final as (
     select
         custom_termination_reason_id,
