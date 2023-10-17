@@ -47,7 +47,7 @@ amplitude_events_employees as (
 final as (
     select
         users.user_id::varchar as user_id,
-        object_construct('hashed_email', sha2_binary(normalized_email, 256)) as user_properties
+        object_construct('hashed_email', sha2_binary(users.normalized_email, 256)) as user_properties
     from
         users
         left join amplitude_events_contractors
