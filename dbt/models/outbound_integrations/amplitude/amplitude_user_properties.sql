@@ -17,7 +17,6 @@ amplitude_events_contractors as (
         trim(user_id, '@') as user_id,
         contractor_profile_id
     from {{ ref('int_amplitude_events') }}
-    where contractor_profile_id is not null
 ),
 
 amplitude_events_clients as (
@@ -25,7 +24,6 @@ amplitude_events_clients as (
         trim(user_id, '@') as user_id,
         client_profile_id
     from {{ ref('int_amplitude_events') }}
-    where client_profile_id is not null
 ),
 
 amplitude_events_direct_employees as (
@@ -33,7 +31,6 @@ amplitude_events_direct_employees as (
         trim(user_id, '@') as user_id,
         direct_employee_profile_id
     from {{ ref('int_amplitude_events') }}
-    where direct_employee_profile_id is not null
 ),
 
 amplitude_events_employees as (
@@ -41,7 +38,6 @@ amplitude_events_employees as (
         trim(user_id, '@') as user_id,
         employee_profile_id
     from {{ ref('int_amplitude_events') }}
-    where employee_profile_id is not null
 ),
 
 final as (
@@ -58,6 +54,11 @@ final as (
             on users.user_id = amplitude_events_direct_employees.user_id
         left join amplitude_events_employees
             on users.user_id = amplitude_events_employees.user_id
+    where
+        amplitude_events_contractors.contractor_profile_id is not null
+        or amplitude_events_clients.client_profile_id is not null
+        or amplitude_events_direct_employees.direct_employee_profile_id is not null
+        or amplitude_events_employees.employee_profile_id is not null
 )
 
 select * from final
