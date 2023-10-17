@@ -108,7 +108,7 @@ g2n_with_no_user as ( -- this cte finds employees on g2n without a user record
             on g2.g2n_report_id = g2n.g2n_report_id
         where
             (e.profile_id is null or (e.profile_id is not null and e.user_id is null))
-            and g2n.net_pay is not null
+            and g2n.net_pay::string is not null
             and g2.deleted_at is null
             and e.termination_state != 'CONFIRMED'
 ),
@@ -135,7 +135,7 @@ g2n_with_no_bank_details as ( -- this cte finds employees on g2n w/o bank detail
         e.payment_method,
         e.is_invite_sent,
         e.has_external_hris_integration,
-        g2n.net_pay,
+        g2n.net_pay::string as net_pay,
         null as employment_payroll_cycle_start_date,
         null as employment_payroll_cycle_end_date,
         pe2.cycle_start_date,
@@ -154,7 +154,7 @@ g2n_with_no_bank_details as ( -- this cte finds employees on g2n w/o bank detail
             on g2.payroll_event_external_id = pe2.payroll_event_id
     where
         pm.payment_method_id is null
-        and g2n.net_pay > 0
+        and g2n.net_pay::string is not null
         and g2.deleted_at is null
         and e.payment_method = 'DEEL'
         and date_trunc('month', pe2.cycle_start_date) = date_trunc('month', current_date)
@@ -184,7 +184,7 @@ employees_on_g2n_in_onboarding as ( -- this cte finds employees on a g2n still i
         e.payment_method,
         e.is_invite_sent,
         e.has_external_hris_integration,
-        g2n.net_pay,
+        g2n.net_pay::string as net_pay,
         pe.cycle_start_date as employment_payroll_cycle_start_date,
         pe.cycle_end_date as employment_payroll_cycle_end_date,
         pe2.cycle_start_date,
@@ -306,7 +306,7 @@ final_employees_with_duplicate_contracts as ( -- this cte aggregates duplicates 
         left join employment_base as e
             on e.employee_id = b.id_a
     group by all -- noqa
-    having count(distinct b.contract_oid) > 1
+    having count(distinct b.contract_oid) > 1 and count(distinct b.contract_oid) < 10
 ),
 
 final as ( -- unions everything together
