@@ -1284,6 +1284,12 @@ explore: organization {
     relationship: one_to_many
   }
 
+  join: dim_custom_termination_reasons {
+    type: left_outer
+    sql_on: ${organization.organization_id} = ${dim_custom_termination_reasons.organization_id} ;;
+    relationship: one_to_many
+  }
+
 }
 
 

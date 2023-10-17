@@ -207,3 +207,5 @@ sources:
       - name: equipments
       - name: equipmenttocontracts
       - name: shareholders
+      - name: suggested_termination_reasons
+      - name: custom_termination_reasons
