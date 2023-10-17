@@ -802,7 +802,15 @@ models:
 
       - name: note_outcome
         description: |
-          {{ doc("stg_vitally_deel_notes__note_outcome") }}                  
+          {{ doc("stg_vitally_deel_notes__note_outcome") }}
+
+      - name: note_saas_drop_reason
+        description: |
+          {{ doc("stg_vitally_deel_notes__note_saas_drop_reason") }}
+
+      - name: note_saas_drop_reason_details
+        description: |
+          {{ doc("stg_vitally_deel_notes__note_saas_drop_reason_details") }}        
 
       - name: note_number_of_eors
         description: |
