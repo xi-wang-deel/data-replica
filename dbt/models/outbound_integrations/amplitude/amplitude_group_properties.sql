@@ -1,4 +1,4 @@
--- amplitude_users.sql
+-- amplitude_group_properties.sql
 
 {{ config(
     materialized = 'table',
