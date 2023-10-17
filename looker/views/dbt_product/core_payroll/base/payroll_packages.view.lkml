@@ -116,7 +116,7 @@ view: payroll_packages {
     sql: ${TABLE}."WORK_CYCLE_END_DATE" ;;
   }
 
-  dimension_group: first_gp_payroll_submitted_at {
+  dimension_group: first_gp_payroll_submitted {
     group_label: "Date Fields"
     description: "Identify when the packages`s payroll was SUBMITTED by the first time. Submitted payroll means a payroll with action = SUBMIT_REPORT"
     type: time
@@ -124,25 +124,25 @@ view: payroll_packages {
     sql: ${TABLE}."FIRST_GP_PAYROLL_SUBMITTED_AT" ;;
   }
 
-  dimension_group: first_gp_payroll_published_at {
+  dimension_group: first_gp_payroll_published {
     group_label: "Date Fields"
-    description: "Identify when the packages`s payroll was PUBLISHED by the first time. Published payroll means a payroll with action = PUBLISH"
+    description: "Identify when the packages`s payroll was PUBLISHED by the first time. Published payroll means a payroll with action = APPROVE"
     type: time
     timeframes: [date,week,month,quarter,year]
     sql: ${TABLE}."FIRST_GP_PAYROLL_PUBLISHED_AT" ;;
   }
 
-  dimension_group: first_gp_payroll_processed_at {
+  dimension_group: first_gp_payroll_prm_uploaded {
     group_label: "Date Fields"
-    description: "DO NOT USE THIS FIELD. IT IS WIP"
+    description: "Identify when the packages`s payroll was uploaded by PRM. PRM uploaded payroll means a payroll with action = PUBLISH"
     type: time
     timeframes: [date,week,month,quarter,year]
     sql: ${TABLE}."FIRST_GP_PAYROLL_PRM_UPLOADED_AT" ;;
   }
 
-  dimension_group: first_gp_payroll_approved_at {
+  dimension_group: first_gp_payroll_approved {
     group_label: "Date Fields"
-    description: "Identify when the packages`s payroll was APPROVED by the first time. Approved payroll means a payroll with action is SELF_PAYMENT or DEEL_PAYMENT"
+    description: "Identify when the packages`s payroll was APPROVED by the client. Approved payroll means a payroll with action is SELF_PAYMENT or DEEL_PAYMENT"
     type: time
     timeframes: [date,week,month,quarter,year]
     sql: ${TABLE}."FIRST_GP_PAYROLL_APPROVED_AT" ;;
