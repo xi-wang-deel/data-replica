@@ -154,10 +154,10 @@ models:
         description: "Annual salary in contract's currency."
 
       - name: management_fee_usd
-        description: {{ doc("management_fee_usd") }}
+        description: "Monthly management fee amount [USD]."
 
       - name: eor_management_commission
-        description: {{ doc("eor_management_commission") }}
+        description: "Management commission %."
 
       - name: request_step__reason
         description: {{ doc("stg_deel_eor_experience__termination_flows_request_step__reason") }}
