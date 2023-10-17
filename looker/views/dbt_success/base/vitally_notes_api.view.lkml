@@ -37,6 +37,19 @@ view: vitally_notes_api {
     type: string
     sql: ${TABLE}."NOTE_OUTCOME" ;;
   }
+
+  dimension: note_saas_drop_reason {
+    description: "Reason selected for custom field - vitally.custom.reasonForDropInSaaS"
+    type: string
+    sql: ${TABLE}.note_saas_drop_reason ;;
+  }
+
+  dimension: note_saas_drop_reason_detail {
+    description: "Reason details entered into custom field - vitally.custom.detailedReasonDropInSaaSRevenue"
+    type: string
+    sql: ${TABLE}.note_saas_drop_reason_detail ;;
+  }
+
   dimension_group: note_created {
     description: "Datetime the Note was created"
     type: time
