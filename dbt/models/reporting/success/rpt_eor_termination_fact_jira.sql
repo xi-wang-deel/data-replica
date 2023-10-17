@@ -42,7 +42,7 @@ fact_contracts as ( -- get additional contract level data
     select
         organization_id,
         contract_id,
-        name as employee_name,
+        name as employee_name
     from {{ ref('fact_contracts') }}
     where organization_id is not null
 ),
@@ -51,7 +51,7 @@ dim_org as ( -- get org level data
     select
         organization_id,
         name as company_name,
-        legal_entity_country_code as company_country,
+        legal_entity_country_code as company_country
     from {{ ref('dim_organization') }}
     where organization_id is not null
 ),
@@ -90,7 +90,7 @@ final as (
         eorc.employment_country,
         org.company_name,
         org.company_country,
-        eort.actual_start_date,
+        eorc.actual_start_date,
         eort.desired_end_date,
         eort.end_date,
         eorc.salary,
