@@ -33,6 +33,7 @@ view: fact_gp_payroll_cycles {
 
   dimension_group: cycle_end {
     type: time
+    datatype: datetime
     timeframes: [
       raw,
       date,
@@ -42,12 +43,12 @@ view: fact_gp_payroll_cycles {
       year
     ]
     convert_tz: no
-    datatype: date
     sql: ${TABLE}."CYCLE_END_DATE" ;;
   }
 
   dimension_group: cycle_lock {
     type: time
+    datatype: datetime
     timeframes: [
       raw,
       time,
@@ -72,7 +73,7 @@ view: fact_gp_payroll_cycles {
       year
     ]
     convert_tz: no
-    datatype: date
+    datatype: datetime
     sql: ${TABLE}."CYCLE_START_DATE" ;;
   }
 
@@ -109,7 +110,7 @@ view: fact_gp_payroll_cycles {
   dimension: payslip_publishing_status {
     type: string
     description: "The payslip publishing status, comparing the first payroll`s payslip published date and the expected payslip publishing date. Payslip published date is the date when a GPPayslip is published and this field consider the first payslip published date for each payroll "
-    sql: ${TABLE}."payslip_publishing_status" ;;
+    sql: ${TABLE}."PAYSLIP_PUBLISHING_STATUS" ;;
   }
 
   dimension: payroll_submission_datediff {
@@ -147,6 +148,7 @@ view: fact_gp_payroll_cycles {
 
   dimension_group: expected_pay {
     type: time
+    datatype: datetime
     timeframes: [
       raw,
       time,
@@ -162,6 +164,7 @@ view: fact_gp_payroll_cycles {
 
   dimension_group: expected_payment_receipt {
     type: time
+    datatype: datetime
     timeframes: [
       raw,
       time,
@@ -177,6 +180,7 @@ view: fact_gp_payroll_cycles {
 
   dimension_group: expected_payroll_approval {
     type: time
+    datatype: datetime
     timeframes: [
       raw,
       time,
@@ -192,6 +196,7 @@ view: fact_gp_payroll_cycles {
 
   dimension_group: expected_payroll_funding {
     type: time
+    datatype: datetime
     timeframes: [
       raw,
       time,
@@ -207,6 +212,7 @@ view: fact_gp_payroll_cycles {
 
   dimension_group: expected_payroll_publishing {
     type: time
+    datatype: datetime
     timeframes: [
       raw,
       time,
@@ -222,6 +228,7 @@ view: fact_gp_payroll_cycles {
 
   dimension_group: expected_payroll_submission {
     type: time
+    datatype: datetime
     timeframes: [
       raw,
       time,
@@ -237,6 +244,7 @@ view: fact_gp_payroll_cycles {
 
   dimension_group: expected_payslips_published {
     type: time
+    datatype: datetime
     timeframes: [
       raw,
       time,
@@ -252,6 +260,7 @@ view: fact_gp_payroll_cycles {
 
   dimension_group: first_payroll_approved {
     type: time
+    datatype: datetime
     timeframes: [
       raw,
       time,
@@ -267,6 +276,7 @@ view: fact_gp_payroll_cycles {
 
   dimension_group: first_payroll_published {
     type: time
+    datatype: datetime
     timeframes: [
       raw,
       time,
@@ -282,6 +292,7 @@ view: fact_gp_payroll_cycles {
 
   dimension_group: first_payroll_submitted {
     type: time
+    datatype: datetime
     timeframes: [
       raw,
       time,
@@ -298,6 +309,7 @@ view: fact_gp_payroll_cycles {
 
   dimension_group: first_payslip_published {
     type: time
+    datatype: datetime
     timeframes: [
       raw,
       time,
@@ -313,6 +325,7 @@ view: fact_gp_payroll_cycles {
 
   dimension_group: payroll_event_created {
     type: time
+    datatype: datetime
     timeframes: [
       raw,
       time,
@@ -328,6 +341,7 @@ view: fact_gp_payroll_cycles {
 
   dimension_group: last_payslip_published_at {
     type: time
+    datatype: datetime
     timeframes: [
       raw,
       time,
@@ -394,6 +408,7 @@ view: fact_gp_payroll_cycles {
 
   dimension_group: last_payroll_approved {
     type: time
+    datatype: datetime
     timeframes: [
       raw,
       time,
@@ -409,6 +424,7 @@ view: fact_gp_payroll_cycles {
 
   dimension_group: last_payroll_published {
     type: time
+    datatype: datetime
     timeframes: [
       raw,
       time,
@@ -424,6 +440,7 @@ view: fact_gp_payroll_cycles {
 
   dimension_group: last_payroll_submitted {
     type: time
+    datatype: datetime
     timeframes: [
       raw,
       time,
@@ -480,7 +497,7 @@ view: fact_gp_payroll_cycles {
     type: number
     group_label: "Time Difference Between Payroll Status"
     description: "Difference in hours between the date the PRM published the packages and the date the client approved the payroll event"
-    sql: ${TABLE}."hours_between_published_to_approved" ;;
+    sql: ${TABLE}."HOURS_BETWEEN_PUBLISHED_TO_APPROVED" ;;
   }
 
 #########################
@@ -503,6 +520,13 @@ view: fact_gp_payroll_cycles {
     type: yesno
     description: "Boolean flag to identify whether a payroll has been APPROVED by client at least one time. A GP Payroll is considered approved when the action is SELF_PAYMENT or DEEL_PAYMENT"
     sql: coalesce(${first_payroll_approved_date} is not null, false) ;;
+  }
+
+  dimension: hours_between_submitted_to_approved {
+    type: number
+    group_label: "Time Difference Between Payroll Status"
+    description: "Difference in hours between the date the client submitted the payroll report and the date the client approved the payroll event"
+    sql: ${hours_between_submitted_to_prm_uploaded}+${hours_between_prm_uploaded_to_published}+${hours_between_published_to_approved} ;;
   }
 
 ##################

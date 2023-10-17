@@ -82,12 +82,28 @@ view: +fact_gp_payroll_cycles {
     filters: [last_payroll_submitted_date: "-NULL"]
   }
 
-  measure: avg_hours_between_published_approved {
+  measure: avg_hours_between_published_to_approved {
     type: average
     group_label: "Metrics for delta times"
     value_format_name: decimal_1
     description: "Average hours between a payroll being PUBLISHED by PRM and being APPROVED by client"
     sql: ${hours_between_published_to_approved} ;;
+  }
+
+  measure: avg_hours_between_submitted_to_approved {
+    type: average
+    group_label: "Metrics for delta times"
+    value_format_name: decimal_1
+    description: "Average hours between a payroll report being SUBMITTED by client and being APPROVED by client"
+    sql: ${hours_between_submitted_to_approved} ;;
+  }
+
+  measure: avg_hours_between_submitted_to_prm_uploaded {
+    type: average
+    group_label: "Metrics for delta times"
+    value_format_name: decimal_1
+    description: "Average hours between a payroll report being SUBMITTED by client and G2N and Payslips being UPLOADED by PRM"
+    sql: ${hours_between_submitted_to_prm_uploaded} ;;
   }
 
   measure: count_payroll_connect_entities {
