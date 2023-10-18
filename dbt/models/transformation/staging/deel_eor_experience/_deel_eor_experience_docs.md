@@ -316,6 +316,10 @@ Enum to show if flow was triggered by client or employee, defaults to client
 True if the termination is set as sensitive
 {% enddocs %}
 
+{% docs stg_deel_eor_experience__termination_flows_is_addressable %}
+True if the eor termination is addressable. Defined by a combination of Reason and Additional Reasons.
+{% enddocs %}
+
 {% docs stg_deel_eor_experience__termination_flows_request_step__time_off_used_in_days %}
 Time off used in days total
 {% enddocs %}
@@ -362,6 +366,10 @@ Severance type from legal review step
 
 {% docs stg_deel_eor_experience__termination_flows_is_migrated %}
 Is termination record migrated from previous termination flow? (T/F)
+{% enddocs %}
+
+{% docs stg_deel_eor_experience__termination_flows_is_employee_staying_with_deel %}
+User selected TRUE when asked if employee is staying with Deel.
 {% enddocs %}
 
 {% docs stg_deel_eor_experience__termination_flows_offboarding_payments_step__is_severance_confirmed %}

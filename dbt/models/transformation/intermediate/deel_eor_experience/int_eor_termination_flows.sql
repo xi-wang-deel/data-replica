@@ -1,3 +1,5 @@
+-- int_eor_termination_flows.sql
+
 {{
   config(
     materialized = 'table',
@@ -9,122 +11,165 @@
 
 with termination_statuses as (
     select
-        tfs.termination_flow_id,
-        array_agg(ts.friendly_name) as current_statuses_array
-    from {{ ref('stg_deel_eor_experience__termination_flow_status') }} tfs
-    left join {{ ref('stg_deel_eor_experience__termination_statuses') }} ts on ts.status_id = tfs.termination_status_id
+        termination_flow_status.termination_flow_id,
+        array_agg(termination_statuses.friendly_name) as current_statuses_array
+    from {{ ref('stg_deel_eor_experience__termination_flow_status') }} as termination_flow_status
+        left join
+            {{ ref('stg_deel_eor_experience__termination_statuses') }} as termination_statuses on
+            termination_flow_status.termination_status_id = termination_statuses.status_id
     group by 1
 ),
 
 base_termination_flows as (
     select
 
-      --primary key
-        tf.termination_id,
+        --primary key
+        termination_flows.termination_id,
 
-      --ids
-        tf.requester_id,
-        tf.ex_assignee_id,
-        tf.eor_contract_id,
-        tf.old_termination_id,
-        tf.xstate_template_id,
-        tf.resignation_template_id,
+        --ids
+        termination_flows.requester_id,
+        termination_flows.ex_assignee_id,
+        termination_flows.eor_contract_id,
+        termination_flows.old_termination_id,
+        termination_flows.xstate_template_id,
+        termination_flows.resignation_template_id,
 
-      --strings
-        tf.prm_status,
-        tf.severance_state,
-        tf.final_invoice_type,
-        tf.pto_state,
-        tf.legal_fee_state,
-        tf.triggered_by,
-        tf.cancelled_by,
-        tf.type,
-        tf.status,
-        tf.csm_review_step__status,
-        tf.legal_review_step__status,
-        tf.deposit_refund_step__status,
-        tf.end_details_step__status,
-        tf.documents_step__status,
-        tf.legal_review_step__severance_type,
-        tf.request_step__reason,
-        tf.request_step__additional_reason,
-        tf.request_step__reason_detail,
-        tf.request_step__severance_type,
-        u.email as ex_assignee_email,
+        --strings
+        termination_flows.prm_status,
+        termination_flows.severance_state,
+        termination_flows.final_invoice_type,
+        termination_flows.pto_state,
+        termination_flows.legal_fee_state,
+        termination_flows.triggered_by,
+        termination_flows.cancelled_by,
+        termination_flows.type,
+        termination_flows.status,
+        termination_flows.csm_review_step__status,
+        termination_flows.legal_review_step__status,
+        termination_flows.deposit_refund_step__status,
+        termination_flows.end_details_step__status,
+        termination_flows.documents_step__status,
+        termination_flows.legal_review_step__severance_type,
+        termination_flows.request_step__reason,
+        termination_flows.request_step__additional_reason,
+        termination_flows.request_step__reason_detail,
+        termination_flows.request_step__severance_type,
+        users.email as ex_assignee_email,
         case
-            when ts.current_statuses_array::text ilike '%Termination Cancelled%' then 'Cancelled'
-            when ts.current_statuses_array::text ilike '%Termination Completed%' then 'Completed'
-            when ts.current_statuses_array::text ilike '%Employee Resignation Request%' then 'Request step'
-            when ts.current_statuses_array::text ilike '%EXReview Step%' then 'EX review step'
-            when ts.current_statuses_array::text ilike '%CSM Review%' and ts.current_statuses_array::text not ilike '%CSM Review Not Needed%' then 'CSM review step'
-            when ts.current_statuses_array::text ilike '%Legal Review%' and ts.current_statuses_array::text not ilike '%Legal Review Not Needed%' then 'Legal review step'
-            when ts.current_statuses_array::text ilike any('%Resignation Step%', '%Awaiting Resignation Letter Signature%') and ts.current_statuses_array::text not ilike '%Resignation Step Not Needed%' then 'Resignation step'
-            when ts.current_statuses_array::text ilike '%End Details%' then 'End details step'
-            when ts.current_statuses_array::text ilike '%Offboarding Payments%' then 'Offboarding payments step'
-            when ts.current_statuses_array::text ilike '%Documents%' then 'Documents step'
-            when ts.current_statuses_array::text ilike '%Unenrollment%' then 'Unenrollment step'
-            when ts.current_statuses_array::text ilike '%Offcycle Invoice%' then 'Off cycle step'
-            when ts.current_statuses_array::text ilike '%Fee And Adjustments%' then 'Fee and adjustments step'
-            when ts.current_statuses_array::text ilike any('%Deposit Refund%', '%Awaiting CronJob Execution%', '%Awaiting Refund Execution%', '%Awaiting Refund Trigger%', '%Awaiting Deposit Confirmation%') then 'Deposit refund step'
+            when
+                termination_statuses.current_statuses_array::text ilike '%Termination Cancelled%' then 'Cancelled'
+            when
+                termination_statuses.current_statuses_array::text ilike '%Termination Completed%' then 'Completed'
+            when
+                termination_statuses.current_statuses_array::text ilike '%Employee Resignation Request%' then 'Request step'
+            when
+                termination_statuses.current_statuses_array::text ilike '%EXReview Step%' then 'EX review step'
+            when
+                termination_statuses.current_statuses_array::text ilike '%CSM Review%'
+                and termination_statuses.current_statuses_array::text not ilike '%CSM Review Not Needed%'
+                then 'CSM review step'
+            when
+                termination_statuses.current_statuses_array::text ilike '%Legal Review%'
+                and termination_statuses.current_statuses_array::text not ilike '%Legal Review Not Needed%'
+                then 'Legal review step'
+            when
+                termination_statuses.current_statuses_array::text ilike any (
+                    '%Resignation Step%',
+                    '%Awaiting Resignation Letter Signature%'
+                ) and termination_statuses.current_statuses_array::text not ilike '%Resignation Step Not Needed%' then 'Resignation step'
+            when
+                termination_statuses.current_statuses_array::text ilike '%End Details%' then 'End details step'
+            when
+                termination_statuses.current_statuses_array::text ilike '%Offboarding Payments%' then 'Offboarding payments step'
+            when
+                termination_statuses.current_statuses_array::text ilike '%Documents%' then 'Documents step'
+            when
+                termination_statuses.current_statuses_array::text ilike '%Unenrollment%' then 'Unenrollment step'
+            when
+                termination_statuses.current_statuses_array::text ilike '%Offcycle Invoice%' then 'Off cycle step'
+            when
+                termination_statuses.current_statuses_array::text ilike '%Fee And Adjustments%' then 'Fee and adjustments step'
+            when
+                termination_statuses.current_statuses_array::text ilike any (
+                    '%Deposit Refund%',
+                    '%Awaiting CronJob Execution%',
+                    '%Awaiting Refund Execution%',
+                    '%Awaiting Refund Trigger%',
+                    '%Awaiting Deposit Confirmation%'
+                ) then 'Deposit refund step'
         end as active_termination_step,
         case
-            when ts.current_statuses_array::text ilike '%Awaiting Ex Assignee%' then 'AWAITING_EX_REVIEW'
-            when ts.current_statuses_array::text ilike '%Documents%' and tf.documents_step__status = 'AWAITING_EMPLOYEE_SIGN' then 'AWAITING_EMPLOYEE_SIGNATURE'
-            when ts.current_statuses_array::text ilike '%Documents%' and tf.documents_step__status = 'EMPLOYEE_SIGNED' then 'CONFIRMED_EMPLOYEE_SIGNED'
-            when ts.current_statuses_array::text ilike '%Documents%' and tf.documents_step__is_employee_informed = false then 'AWAITING_CLIENT_EMPLOYEE_NOTIFICATION'
-            when ts.current_statuses_array::text ilike '%Documents%' then 'AWAITING_TERMINATION_DOCS_CONFIRMATION'
-            when ts.current_statuses_array::text ilike '%Offboarding Payments%' then 'AWAITING_OFFBOARDING_PAYMENTS_CONFIRMATION'
-            when ts.current_statuses_array::text ilike '%End Details%' then 'AWAITING_END_DETAILS_CONFIRMATION'
-            when ts.current_statuses_array::text ilike '%Unenrollment%' then 'AWAITING_UNENROLLMENT_CONFIRMATION'
+            when
+                termination_statuses.current_statuses_array::text ilike '%Awaiting Ex Assignee%' then 'AWAITING_EX_REVIEW'
+            when
+                termination_statuses.current_statuses_array::text ilike '%Documents%'
+                and termination_flows.documents_step__status = 'AWAITING_EMPLOYEE_SIGN'
+                then 'AWAITING_EMPLOYEE_SIGNATURE'
+            when
+                termination_statuses.current_statuses_array::text ilike '%Documents%' and termination_flows.documents_step__status = 'EMPLOYEE_SIGNED'
+                then 'CONFIRMED_EMPLOYEE_SIGNED'
+            when
+                termination_statuses.current_statuses_array::text ilike '%Documents%'
+                and termination_flows.documents_step__is_employee_informed = false
+                then 'AWAITING_CLIENT_EMPLOYEE_NOTIFICATION'
+            when
+                termination_statuses.current_statuses_array::text ilike '%Documents%' then 'AWAITING_TERMINATION_DOCS_CONFIRMATION'
+            when
+                termination_statuses.current_statuses_array::text ilike '%Offboarding Payments%' then 'AWAITING_OFFBOARDING_PAYMENTS_CONFIRMATION'
+            when
+                termination_statuses.current_statuses_array::text ilike '%End Details%' then 'AWAITING_END_DETAILS_CONFIRMATION'
+            when
+                termination_statuses.current_statuses_array::text ilike '%Unenrollment%' then 'AWAITING_UNENROLLMENT_CONFIRMATION'
         end as hrx_actionable_step,
 
-      --numerics
-        tf.severance_amount,
-        tf.pto_amount,
-        tf.legal_fee_amount,
-        tf.time_off_used_in_days,
-        tf.request_step__severance_amount,
+        --numerics
+        termination_flows.severance_amount,
+        termination_flows.pto_amount,
+        termination_flows.legal_fee_amount,
+        termination_flows.time_off_used_in_days,
+        termination_flows.request_step__severance_amount,
 
-      --booleans
-        tf.is_sensitive,
-        tf.ex_review_step__is_csm_input_required,
-        tf.ex_review_step__is_legal_input_required,
-        tf.documents_step__is_employee_informed,
-        tf.is_migrated,
-        tf.offboarding_payments_step__is_severance_confirmed,
-        tf.has_client_provided_consent_to_get_hired,
+        --booleans
+        termination_flows.is_sensitive,
+        termination_flows.is_addressable,
+        termination_flows.ex_review_step__is_csm_input_required,
+        termination_flows.ex_review_step__is_legal_input_required,
+        termination_flows.documents_step__is_employee_informed,
+        termination_flows.is_migrated,
+        termination_flows.offboarding_payments_step__is_severance_confirmed,
+        termination_flows.has_client_provided_consent_to_get_hired,
 
-      --dates
-        tf.desired_end_date,
-        tf.end_date,
+        --dates
+        termination_flows.desired_end_date,
+        termination_flows.end_date,
 
-      --timestamps
-        tf.cancelled_at,
-        tf.created_at,
-        tf.updated_at,
-        tf.request_step__confirmed_at,
-        tf.ex_review_step__confirmed_at,
-        tf.csm_review_step__confirmed_at,
-        tf.legal_review_step__confirmed_at,
-        tf.resignation_step__confirmed_at,
-        tf.end_details_step__confirmed_at,
-        tf.offboarding_payments_step__confirmed_at,
-        tf.documents_step__confirmed_at,
-        tf.unenrollment_step__confirmed_at,
-        tf.off_cycle_step__confirmed_at,
-        tf.fee_and_adjustments_step__confirmed_at,
-        tf.deposit_refund_step__confirmed_at,
+        --timestamps
+        termination_flows.cancelled_at,
+        termination_flows.created_at,
+        termination_flows.updated_at,
+        termination_flows.request_step__confirmed_at,
+        termination_flows.ex_review_step__confirmed_at,
+        termination_flows.csm_review_step__confirmed_at,
+        termination_flows.legal_review_step__confirmed_at,
+        termination_flows.resignation_step__confirmed_at,
+        termination_flows.end_details_step__confirmed_at,
+        termination_flows.offboarding_payments_step__confirmed_at,
+        termination_flows.documents_step__confirmed_at,
+        termination_flows.unenrollment_step__confirmed_at,
+        termination_flows.off_cycle_step__confirmed_at,
+        termination_flows.fee_and_adjustments_step__confirmed_at,
+        termination_flows.deposit_refund_step__confirmed_at,
 
-      --semi structured data
-        tf.request_step__time_off_used_in_days_by_year,
-        ts.current_statuses_array
+        --semi structured data
+        termination_flows.request_step__time_off_used_in_days_by_year,
+        termination_statuses.current_statuses_array
 
 
-    from {{ ref('stg_deel_eor_experience__termination_flows') }} tf
-    left join {{ ref('stg_deel_public__users') }} u
-        on u.user_id = tf.ex_assignee_id
-    left join termination_statuses ts
-        on ts.termination_flow_id = tf.termination_id
+    from {{ ref('stg_deel_eor_experience__termination_flows') }} as termination_flows
+        left join {{ ref('stg_deel_public__users') }} as users
+            on termination_flows.ex_assignee_id = users.user_id
+        left join termination_statuses
+            on termination_flows.termination_id = termination_statuses.termination_flow_id
 ),
 
 termination_steps_confirmation_dates as (
@@ -154,32 +199,82 @@ unpivoted_termination_steps as (
         active_termination_step,
         case
             when step_name = 'REQUEST_STEP__CONFIRMED_AT' then 'Request step'
-            when step_name = 'EX_REVIEW_STEP__CONFIRMED_AT' then 'EX review step'
-            when step_name = 'CSM_REVIEW_STEP__CONFIRMED_AT' then 'CSM review step'
-            when step_name = 'LEGAL_REVIEW_STEP__CONFIRMED_AT' then 'Legal review step'
-            when step_name = 'RESIGNATION_STEP__CONFIRMED_AT' then 'Resignation step'
-            when step_name = 'END_DETAILS_STEP__CONFIRMED_AT' then 'End details step'
-            when step_name = 'OFFBOARDING_PAYMENTS_STEP__CONFIRMED_AT' then 'Offboarding payments step'
-            when step_name = 'DOCUMENTS_STEP__CONFIRMED_AT' then 'Documents step'
-            when step_name = 'UNENROLLMENT_STEP__CONFIRMED_AT' then 'Unenrollment step'
-            when step_name = 'OFF_CYCLE_STEP__CONFIRMED_AT' then 'Off cycle step'
-            when step_name = 'FEE_AND_ADJUSTMENTS_STEP__CONFIRMED_AT' then 'Fee and adjustments step'
-            when step_name = 'DEPOSIT_REFUND_STEP__CONFIRMED_AT' then 'Deposit refund step'
+            when
+                step_name = 'EX_REVIEW_STEP__CONFIRMED_AT' then 'EX review step'
+            when
+                step_name = 'CSM_REVIEW_STEP__CONFIRMED_AT' then 'CSM review step'
+            when
+                step_name = 'LEGAL_REVIEW_STEP__CONFIRMED_AT' then 'Legal review step'
+            when
+                step_name = 'RESIGNATION_STEP__CONFIRMED_AT' then 'Resignation step'
+            when
+                step_name = 'END_DETAILS_STEP__CONFIRMED_AT' then 'End details step'
+            when
+                step_name = 'OFFBOARDING_PAYMENTS_STEP__CONFIRMED_AT' then 'Offboarding payments step'
+            when
+                step_name = 'DOCUMENTS_STEP__CONFIRMED_AT' then 'Documents step'
+            when
+                step_name = 'UNENROLLMENT_STEP__CONFIRMED_AT' then 'Unenrollment step'
+            when
+                step_name = 'OFF_CYCLE_STEP__CONFIRMED_AT' then 'Off cycle step'
+            when
+                step_name = 'FEE_AND_ADJUSTMENTS_STEP__CONFIRMED_AT' then 'Fee and adjustments step'
+            when
+                step_name = 'DEPOSIT_REFUND_STEP__CONFIRMED_AT' then 'Deposit refund step'
         end as friendly_step_name,
         confirmed_at,
-        row_number() over (partition by termination_id order by confirmed_at) as step_order,
-        lag(step_name) over (partition by termination_id order by confirmed_at) as previous_confirmed_step_name,
-        lag(confirmed_at) over (partition by termination_id order by confirmed_at) as previous_step_confirmed_at,
-        confirmed_at = max(confirmed_at) over (partition by termination_id) as is_the_latest_completed_step,
-        round(datediff(minutes, lag(confirmed_at) over (partition by termination_id order by confirmed_at), confirmed_at) / 60, 2) as step_duration_hours_to_confirmed,
+        row_number() over (
+            partition by termination_id order by confirmed_at
+        ) as step_order,
+        lag(
+            step_name
+        ) over (
+            partition by termination_id order by confirmed_at
+        ) as previous_confirmed_step_name,
+        lag(
+            confirmed_at
+        ) over (
+            partition by termination_id order by confirmed_at
+        ) as previous_step_confirmed_at,
+        confirmed_at = max(
+            confirmed_at
+        ) over (partition by termination_id) as is_the_latest_completed_step,
+        round(
+            datediff(
+                minutes,
+                lag(
+                    confirmed_at
+                ) over (partition by termination_id order by confirmed_at),
+                confirmed_at
+            ) / 60,
+            2
+        ) as step_duration_hours_to_confirmed,
         {{ datediff_hours_excluding_weekends('previous_step_confirmed_at', 'confirmed_at') }} as step_duration_business_hours_to_confirmed,
-        iff(friendly_step_name = active_termination_step and confirmed_at is null, datediff(minutes, lag(confirmed_at) over (partition by termination_id order by confirmed_at), current_timestamp()) / 60, null) as active_step_duration_hours_to_now,
-        iff(friendly_step_name = active_termination_step and confirmed_at is null, {{ datediff_hours_excluding_weekends('previous_step_confirmed_at', current_timestamp()) }}, null) as active_step_duration_business_hours_to_now,
-        iff(active_termination_step = 'Documents step', {{ datediff_hours_excluding_weekends('previous_step_confirmed_at', current_timestamp()) }} / 24, null) as active_step_documents_duration_business_days
+        iff(
+            friendly_step_name = active_termination_step and confirmed_at is null,
+            datediff(
+                minutes,
+                lag(
+                    confirmed_at
+                ) over (partition by termination_id order by confirmed_at),
+                current_timestamp()
+            ) / 60,
+            null
+        ) as active_step_duration_hours_to_now,
+        iff(
+            friendly_step_name = active_termination_step and confirmed_at is null,
+            {{ datediff_hours_excluding_weekends('previous_step_confirmed_at', current_timestamp()) }},
+            null
+        ) as active_step_duration_business_hours_to_now,
+        iff(
+            active_termination_step = 'Documents step',
+            {{ datediff_hours_excluding_weekends('previous_step_confirmed_at', current_timestamp()) }} / 24,
+            null
+        ) as active_step_documents_duration_business_days
 
     from
         termination_steps_confirmation_dates
-            unpivot (confirmed_at for step_name in (
+        unpivot (confirmed_at for step_name in (
             created_at,
             request_step__confirmed_at,
             ex_review_step__confirmed_at,
@@ -192,181 +287,477 @@ unpivoted_termination_steps as (
             unenrollment_step__confirmed_at,
             off_cycle_step__confirmed_at,
             fee_and_adjustments_step__confirmed_at,
-            deposit_refund_step__confirmed_at))
+            deposit_refund_step__confirmed_at
+        ))
 ),
 
 steps_duration as (
     select
         termination_id,
-        max(iff(is_the_latest_completed_step = true, confirmed_at, null)) as last_step_confirmed_at,
-        max(iff(is_the_latest_completed_step = true, friendly_step_name, null)) as last_confirmed_step,
-        max(active_step_documents_duration_business_days) as active_step_documents_duration_business_days,
+        max(
+            iff(is_the_latest_completed_step = true, confirmed_at, null)
+        ) as last_step_confirmed_at,
+        max(
+            iff(is_the_latest_completed_step = true, friendly_step_name, null)
+        ) as last_confirmed_step,
+        max(
+            active_step_documents_duration_business_days
+        ) as active_step_documents_duration_business_days,
 
         -- Duration to step confirmed
-        max(case when friendly_step_name = 'Request step' then step_duration_hours_to_confirmed end) as request_hours_to_confirmed,
-        max(case when friendly_step_name = 'EX review step' then step_duration_hours_to_confirmed end) as ex_review_hours_to_confirmed,
-        max(case when friendly_step_name = 'CSM review step' then step_duration_hours_to_confirmed end) as csm_review_hours_to_confirmed,
-        max(case when friendly_step_name = 'Legal review step' then step_duration_hours_to_confirmed end) as legal_review_hours_to_confirmed,
-        max(case when friendly_step_name = 'Resignation step' then step_duration_hours_to_confirmed end) as resignation_hours_to_confirmed,
-        max(case when friendly_step_name = 'End details step' then step_duration_hours_to_confirmed end) as end_details_hours_to_confirmed,
-        max(case when friendly_step_name = 'Offboarding payments step' then step_duration_hours_to_confirmed end) as offboarding_payments_hours_to_confirmed,
-        max(case when friendly_step_name = 'Documents step' then step_duration_hours_to_confirmed end) as documents_hours_to_confirmed,
-        max(case when friendly_step_name = 'Unenrollment step' then step_duration_hours_to_confirmed end) as unenrollment_hours_to_confirmed,
-        max(case when friendly_step_name = 'Off cycle step' then step_duration_hours_to_confirmed end) as offcycle_invoice_hours_to_confirmed,
-        max(case when friendly_step_name = 'Fee and adjustments step' then step_duration_hours_to_confirmed end) as fee_and_adjustments_hours_to_confirmed,
-        max(case when friendly_step_name = 'Deposit refund step' then step_duration_hours_to_confirmed end) as deposit_hours_to_confirmed,
+        max(
+            case
+                when
+                    friendly_step_name = 'Request step' then step_duration_hours_to_confirmed
+            end
+        ) as request_hours_to_confirmed,
+        max(
+            case
+                when
+                    friendly_step_name = 'EX review step' then step_duration_hours_to_confirmed
+            end
+        ) as ex_review_hours_to_confirmed,
+        max(
+            case
+                when
+                    friendly_step_name = 'CSM review step' then step_duration_hours_to_confirmed
+            end
+        ) as csm_review_hours_to_confirmed,
+        max(
+            case
+                when
+                    friendly_step_name = 'Legal review step' then step_duration_hours_to_confirmed
+            end
+        ) as legal_review_hours_to_confirmed,
+        max(
+            case
+                when
+                    friendly_step_name = 'Resignation step' then step_duration_hours_to_confirmed
+            end
+        ) as resignation_hours_to_confirmed,
+        max(
+            case
+                when
+                    friendly_step_name = 'End details step' then step_duration_hours_to_confirmed
+            end
+        ) as end_details_hours_to_confirmed,
+        max(
+            case
+                when
+                    friendly_step_name = 'Offboarding payments step' then step_duration_hours_to_confirmed
+            end
+        ) as offboarding_payments_hours_to_confirmed,
+        max(
+            case
+                when
+                    friendly_step_name = 'Documents step' then step_duration_hours_to_confirmed
+            end
+        ) as documents_hours_to_confirmed,
+        max(
+            case
+                when
+                    friendly_step_name = 'Unenrollment step' then step_duration_hours_to_confirmed
+            end
+        ) as unenrollment_hours_to_confirmed,
+        max(
+            case
+                when
+                    friendly_step_name = 'Off cycle step' then step_duration_hours_to_confirmed
+            end
+        ) as offcycle_invoice_hours_to_confirmed,
+        max(
+            case
+                when
+                    friendly_step_name = 'Fee and adjustments step' then step_duration_hours_to_confirmed
+            end
+        ) as fee_and_adjustments_hours_to_confirmed,
+        max(
+            case
+                when
+                    friendly_step_name = 'Deposit refund step' then step_duration_hours_to_confirmed
+            end
+        ) as deposit_hours_to_confirmed,
 
         -- Duration of active step - from start to now
-        max(case when friendly_step_name = 'Request step' then active_step_duration_hours_to_now end) as request_active_step_duration_hours_to_now,
-        max(case when friendly_step_name = 'EX review step' then active_step_duration_hours_to_now end) as ex_review_active_step_duration_hours_to_now,
-        max(case when friendly_step_name = 'CSM review step' then active_step_duration_hours_to_now end) as csm_review_active_step_duration_hours_to_now,
-        max(case when friendly_step_name = 'Legal review step' then active_step_duration_hours_to_now end) as legal_review_active_step_duration_hours_to_now,
-        max(case when friendly_step_name = 'Resignation step' then active_step_duration_hours_to_now end) as resignation_active_step_duration_hours_to_now,
-        max(case when friendly_step_name = 'End details step' then active_step_duration_hours_to_now end) as end_details_active_step_duration_hours_to_now,
-        max(case when friendly_step_name = 'Offboarding payments step' then active_step_duration_hours_to_now end) as offboarding_payments_active_step_duration_hours_to_now,
-        max(case when friendly_step_name = 'Documents step' then active_step_duration_hours_to_now end) as documents_active_step_duration_hours_to_now,
-        max(case when friendly_step_name = 'Unenrollment step' then active_step_duration_hours_to_now end) as unenrollment_active_step_duration_hours_to_now,
-        max(case when friendly_step_name = 'Off cycle step' then active_step_duration_hours_to_now end) as offcycle_invoice_active_step_duration_hours_to_now,
-        max(case when friendly_step_name = 'Fee and adjustments step' then active_step_duration_hours_to_now end) as fee_and_adjustments_active_step_duration_hours_to_now,
-        max(case when friendly_step_name = 'Deposit refund step' then active_step_duration_hours_to_now end) as deposit_active_step_duration_hours_to_now,
+        max(
+            case
+                when
+                    friendly_step_name = 'Request step' then active_step_duration_hours_to_now
+            end
+        ) as request_active_step_duration_hours_to_now,
+        max(
+            case
+                when
+                    friendly_step_name = 'EX review step' then active_step_duration_hours_to_now
+            end
+        ) as ex_review_active_step_duration_hours_to_now,
+        max(
+            case
+                when
+                    friendly_step_name = 'CSM review step' then active_step_duration_hours_to_now
+            end
+        ) as csm_review_active_step_duration_hours_to_now,
+        max(
+            case
+                when
+                    friendly_step_name = 'Legal review step' then active_step_duration_hours_to_now
+            end
+        ) as legal_review_active_step_duration_hours_to_now,
+        max(
+            case
+                when
+                    friendly_step_name = 'Resignation step' then active_step_duration_hours_to_now
+            end
+        ) as resignation_active_step_duration_hours_to_now,
+        max(
+            case
+                when
+                    friendly_step_name = 'End details step' then active_step_duration_hours_to_now
+            end
+        ) as end_details_active_step_duration_hours_to_now,
+        max(
+            case
+                when
+                    friendly_step_name = 'Offboarding payments step' then active_step_duration_hours_to_now
+            end
+        ) as offboarding_payments_active_step_duration_hours_to_now,
+        max(
+            case
+                when
+                    friendly_step_name = 'Documents step' then active_step_duration_hours_to_now
+            end
+        ) as documents_active_step_duration_hours_to_now,
+        max(
+            case
+                when
+                    friendly_step_name = 'Unenrollment step' then active_step_duration_hours_to_now
+            end
+        ) as unenrollment_active_step_duration_hours_to_now,
+        max(
+            case
+                when
+                    friendly_step_name = 'Off cycle step' then active_step_duration_hours_to_now
+            end
+        ) as offcycle_invoice_active_step_duration_hours_to_now,
+        max(
+            case
+                when
+                    friendly_step_name = 'Fee and adjustments step' then active_step_duration_hours_to_now
+            end
+        ) as fee_and_adjustments_active_step_duration_hours_to_now,
+        max(
+            case
+                when
+                    friendly_step_name = 'Deposit refund step' then active_step_duration_hours_to_now
+            end
+        ) as deposit_active_step_duration_hours_to_now,
 
         -- Duration to step confirmed - excluding weekends
-        max(case when friendly_step_name = 'Request step' then step_duration_business_hours_to_confirmed end) as request_business_hours_to_confirmed,
-        max(case when friendly_step_name = 'EX review step' then step_duration_business_hours_to_confirmed end) as ex_review_business_hours_to_confirmed,
-        max(case when friendly_step_name = 'CSM review step' then step_duration_business_hours_to_confirmed end) as csm_review_business_hours_to_confirmed,
-        max(case when friendly_step_name = 'Legal review step' then step_duration_business_hours_to_confirmed end) as legal_review_business_hours_to_confirmed,
-        max(case when friendly_step_name = 'Resignation step' then step_duration_business_hours_to_confirmed end) as resignation_business_hours_to_confirmed,
-        max(case when friendly_step_name = 'End details step' then step_duration_business_hours_to_confirmed end) as end_details_business_hours_to_confirmed,
-        max(case when friendly_step_name = 'Offboarding payments step' then step_duration_business_hours_to_confirmed end) as offboarding_payments_business_hours_to_confirmed,
-        max(case when friendly_step_name = 'Documents step' then step_duration_business_hours_to_confirmed end) as documents_business_hours_to_confirmed,
-        max(case when friendly_step_name = 'Unenrollment step' then step_duration_business_hours_to_confirmed end) as unenrollment_business_hours_to_confirmed,
-        max(case when friendly_step_name = 'Off cycle step' then step_duration_business_hours_to_confirmed end) as offcycle_invoice_business_hours_to_confirmed,
-        max(case when friendly_step_name = 'Fee and adjustments step' then step_duration_business_hours_to_confirmed end) as fee_and_adjustments_business_hours_to_confirmed,
-        max(case when friendly_step_name = 'Deposit refund step' then step_duration_business_hours_to_confirmed end) as deposit_business_hours_to_confirmed,
+        max(
+            case
+                when
+                    friendly_step_name = 'Request step' then step_duration_business_hours_to_confirmed
+            end
+        ) as request_business_hours_to_confirmed,
+        max(
+            case
+                when
+                    friendly_step_name = 'EX review step' then step_duration_business_hours_to_confirmed
+            end
+        ) as ex_review_business_hours_to_confirmed,
+        max(
+            case
+                when
+                    friendly_step_name = 'CSM review step' then step_duration_business_hours_to_confirmed
+            end
+        ) as csm_review_business_hours_to_confirmed,
+        max(
+            case
+                when
+                    friendly_step_name = 'Legal review step' then step_duration_business_hours_to_confirmed
+            end
+        ) as legal_review_business_hours_to_confirmed,
+        max(
+            case
+                when
+                    friendly_step_name = 'Resignation step' then step_duration_business_hours_to_confirmed
+            end
+        ) as resignation_business_hours_to_confirmed,
+        max(
+            case
+                when
+                    friendly_step_name = 'End details step' then step_duration_business_hours_to_confirmed
+            end
+        ) as end_details_business_hours_to_confirmed,
+        max(
+            case
+                when
+                    friendly_step_name = 'Offboarding payments step' then step_duration_business_hours_to_confirmed
+            end
+        ) as offboarding_payments_business_hours_to_confirmed,
+        max(
+            case
+                when
+                    friendly_step_name = 'Documents step' then step_duration_business_hours_to_confirmed
+            end
+        ) as documents_business_hours_to_confirmed,
+        max(
+            case
+                when
+                    friendly_step_name = 'Unenrollment step' then step_duration_business_hours_to_confirmed
+            end
+        ) as unenrollment_business_hours_to_confirmed,
+        max(
+            case
+                when
+                    friendly_step_name = 'Off cycle step' then step_duration_business_hours_to_confirmed
+            end
+        ) as offcycle_invoice_business_hours_to_confirmed,
+        max(
+            case
+                when
+                    friendly_step_name = 'Fee and adjustments step' then step_duration_business_hours_to_confirmed
+            end
+        ) as fee_and_adjustments_business_hours_to_confirmed,
+        max(
+            case
+                when
+                    friendly_step_name = 'Deposit refund step' then step_duration_business_hours_to_confirmed
+            end
+        ) as deposit_business_hours_to_confirmed,
 
         -- Duration of active step - from start to now - excluding weekends
-        max(case when friendly_step_name = 'Request step' then active_step_duration_business_hours_to_now end) as request_active_step_duration_business_hours_to_now,
-        max(case when friendly_step_name = 'EX review step' then active_step_duration_business_hours_to_now end) as ex_review_active_step_duration_business_hours_to_now,
-        max(case when friendly_step_name = 'CSM review step' then active_step_duration_business_hours_to_now end) as csm_review_active_step_duration_business_hours_to_now,
-        max(case when friendly_step_name = 'Legal review step' then active_step_duration_business_hours_to_now end) as legal_review_active_step_duration_business_hours_to_now,
-        max(case when friendly_step_name = 'Resignation step' then active_step_duration_business_hours_to_now end) as resignation_active_step_duration_business_hours_to_now,
-        max(case when friendly_step_name = 'End details step' then active_step_duration_business_hours_to_now end) as end_details_active_step_duration_business_hours_to_now,
-        max(case when friendly_step_name = 'Offboarding payments step' then active_step_duration_business_hours_to_now end) as offboarding_payments_active_step_duration_business_hours_to_now,
-        max(case when friendly_step_name = 'Documents step' then active_step_duration_business_hours_to_now end) as documents_active_step_duration_business_hours_to_now,
-        max(case when friendly_step_name = 'Unenrollment step' then active_step_duration_business_hours_to_now end) as unenrollment_active_step_duration_business_hours_to_now,
-        max(case when friendly_step_name = 'Off cycle step' then active_step_duration_business_hours_to_now end) as offcycle_invoice_active_step_duration_business_hours_to_now,
-        max(case when friendly_step_name = 'Fee and adjustments step' then active_step_duration_business_hours_to_now end) as fee_and_adjustments_active_step_duration_business_hours_to_now,
-        max(case when friendly_step_name = 'Deposit refund step' then active_step_duration_business_hours_to_now end) as deposit_active_step_duration_business_hours_to_now
+        max(
+            case
+                when
+                    friendly_step_name = 'Request step' then active_step_duration_business_hours_to_now
+            end
+        ) as request_active_step_duration_business_hours_to_now,
+        max(
+            case
+                when
+                    friendly_step_name = 'EX review step' then active_step_duration_business_hours_to_now
+            end
+        ) as ex_review_active_step_duration_business_hours_to_now,
+        max(
+            case
+                when
+                    friendly_step_name = 'CSM review step' then active_step_duration_business_hours_to_now
+            end
+        ) as csm_review_active_step_duration_business_hours_to_now,
+        max(
+            case
+                when
+                    friendly_step_name = 'Legal review step' then active_step_duration_business_hours_to_now
+            end
+        ) as legal_review_active_step_duration_business_hours_to_now,
+        max(
+            case
+                when
+                    friendly_step_name = 'Resignation step' then active_step_duration_business_hours_to_now
+            end
+        ) as resignation_active_step_duration_business_hours_to_now,
+        max(
+            case
+                when
+                    friendly_step_name = 'End details step' then active_step_duration_business_hours_to_now
+            end
+        ) as end_details_active_step_duration_business_hours_to_now,
+        max(
+            case
+                when
+                    friendly_step_name = 'Offboarding payments step' then active_step_duration_business_hours_to_now
+            end
+        ) as offboarding_payments_active_step_duration_business_hours_to_now,
+        max(
+            case
+                when
+                    friendly_step_name = 'Documents step' then active_step_duration_business_hours_to_now
+            end
+        ) as documents_active_step_duration_business_hours_to_now,
+        max(
+            case
+                when
+                    friendly_step_name = 'Unenrollment step' then active_step_duration_business_hours_to_now
+            end
+        ) as unenrollment_active_step_duration_business_hours_to_now,
+        max(
+            case
+                when
+                    friendly_step_name = 'Off cycle step' then active_step_duration_business_hours_to_now
+            end
+        ) as offcycle_invoice_active_step_duration_business_hours_to_now,
+        max(
+            case
+                when
+                    friendly_step_name = 'Fee and adjustments step' then active_step_duration_business_hours_to_now
+            end
+        ) as fee_and_adjustments_active_step_duration_business_hours_to_now,
+        max(
+            case
+                when
+                    friendly_step_name = 'Deposit refund step' then active_step_duration_business_hours_to_now
+            end
+        ) as deposit_active_step_duration_business_hours_to_now
     from unpivoted_termination_steps
     group by 1
-)
+),
 
-select
+final as (
+    select
 
-      --primary key
-        btf.termination_id,
+        --primary key
+        base_termination_flows.termination_id,
 
-      --ids
-        btf.requester_id,
-        btf.ex_assignee_id,
-        btf.eor_contract_id,
-        btf.old_termination_id,
-        btf.xstate_template_id,
-        btf.resignation_template_id,
+        --ids
+        base_termination_flows.requester_id,
+        base_termination_flows.ex_assignee_id,
+        base_termination_flows.eor_contract_id,
+        base_termination_flows.old_termination_id,
+        base_termination_flows.xstate_template_id,
+        base_termination_flows.resignation_template_id,
 
-      --strings
-        btf.prm_status,
-        btf.severance_state,
-        btf.final_invoice_type,
-        btf.pto_state,
-        btf.legal_fee_state,
-        btf.triggered_by,
-        btf.cancelled_by,
-        btf.type,
-        btf.status,
-        btf.csm_review_step__status,
-        btf.legal_review_step__status,
-        btf.deposit_refund_step__status,
-        btf.end_details_step__status,
-        btf.documents_step__status,
-        btf.legal_review_step__severance_type,
-        btf.request_step__reason,
-        btf.request_step__additional_reason,
-        btf.request_step__reason_detail,
-        btf.request_step__severance_type,
-        btf.ex_assignee_email,
-        btf.active_termination_step,
-        btf.hrx_actionable_step,
-        sd.last_confirmed_step,
+        --strings
+        base_termination_flows.prm_status,
+        base_termination_flows.severance_state,
+        base_termination_flows.final_invoice_type,
+        base_termination_flows.pto_state,
+        base_termination_flows.legal_fee_state,
+        base_termination_flows.triggered_by,
+        base_termination_flows.cancelled_by,
+        base_termination_flows.type,
+        base_termination_flows.status,
+        base_termination_flows.csm_review_step__status,
+        base_termination_flows.legal_review_step__status,
+        base_termination_flows.deposit_refund_step__status,
+        base_termination_flows.end_details_step__status,
+        base_termination_flows.documents_step__status,
+        base_termination_flows.legal_review_step__severance_type,
+        base_termination_flows.request_step__reason,
+        base_termination_flows.request_step__additional_reason,
+        base_termination_flows.request_step__reason_detail,
+        base_termination_flows.request_step__severance_type,
+        base_termination_flows.ex_assignee_email,
+        base_termination_flows.active_termination_step,
+        base_termination_flows.hrx_actionable_step,
+        steps_duration.last_confirmed_step,
 
-      --numerics
-        btf.severance_amount,
-        btf.pto_amount,
-        btf.legal_fee_amount,
-        btf.time_off_used_in_days,
-        btf.request_step__severance_amount,
+        --numerics
+        base_termination_flows.severance_amount,
+        base_termination_flows.pto_amount,
+        base_termination_flows.legal_fee_amount,
+        base_termination_flows.time_off_used_in_days,
+        base_termination_flows.request_step__severance_amount,
 
         -- Processing time - hours
-        sd.request_hours_to_confirmed,
-        sd.ex_review_hours_to_confirmed,
-        sd.csm_review_hours_to_confirmed,
-        sd.legal_review_hours_to_confirmed,
-        sd.resignation_hours_to_confirmed,
-        sd.end_details_hours_to_confirmed,
-        sd.offboarding_payments_hours_to_confirmed,
-        sd.documents_hours_to_confirmed,
-        sd.unenrollment_hours_to_confirmed,
-        sd.offcycle_invoice_hours_to_confirmed,
-        sd.fee_and_adjustments_hours_to_confirmed,
-        sd.deposit_hours_to_confirmed,
+        steps_duration.request_hours_to_confirmed,
+        steps_duration.ex_review_hours_to_confirmed,
+        steps_duration.csm_review_hours_to_confirmed,
+        steps_duration.legal_review_hours_to_confirmed,
+        steps_duration.resignation_hours_to_confirmed,
+        steps_duration.end_details_hours_to_confirmed,
+        steps_duration.offboarding_payments_hours_to_confirmed,
+        steps_duration.documents_hours_to_confirmed,
+        steps_duration.unenrollment_hours_to_confirmed,
+        steps_duration.offcycle_invoice_hours_to_confirmed,
+        steps_duration.fee_and_adjustments_hours_to_confirmed,
+        steps_duration.deposit_hours_to_confirmed,
 
-        datediff(minutes, btf.created_at, btf.unenrollment_step__confirmed_at) / 60 as hours_from_request_to_unenrollment_confirmed,
-        coalesce(sd.ex_review_hours_to_confirmed, sd.ex_review_active_step_duration_hours_to_now, 0)
-            + coalesce(sd.end_details_hours_to_confirmed, sd.end_details_active_step_duration_hours_to_now, 0)
-            + coalesce(sd.offboarding_payments_hours_to_confirmed, sd.offboarding_payments_active_step_duration_hours_to_now, 0)
-            + coalesce(sd.documents_hours_to_confirmed, sd.documents_active_step_duration_hours_to_now, 0)
-            + coalesce(sd.unenrollment_hours_to_confirmed, sd.unenrollment_active_step_duration_hours_to_now, 0) as employee_experience_processing_time_hours,
-        coalesce(sd.ex_review_business_hours_to_confirmed, sd.ex_review_active_step_duration_business_hours_to_now, 0)
-            + coalesce(sd.end_details_business_hours_to_confirmed, sd.end_details_active_step_duration_business_hours_to_now, 0)
-            + coalesce(sd.offboarding_payments_business_hours_to_confirmed, sd.offboarding_payments_active_step_duration_business_hours_to_now, 0)
-            + coalesce(sd.documents_business_hours_to_confirmed, sd.documents_active_step_duration_business_hours_to_now, 0)
-            + coalesce(sd.unenrollment_business_hours_to_confirmed, sd.unenrollment_active_step_duration_business_hours_to_now, 0) as employee_experience_processing_time_business_hours,
-        sd.active_step_documents_duration_business_days,
+        datediff(
+            minutes, base_termination_flows.created_at, base_termination_flows.unenrollment_step__confirmed_at
+        ) / 60 as hours_from_request_to_unenrollment_confirmed,
+        coalesce(
+            steps_duration.ex_review_hours_to_confirmed,
+            steps_duration.ex_review_active_step_duration_hours_to_now,
+            0
+        )
+        + coalesce(
+            steps_duration.end_details_hours_to_confirmed,
+            steps_duration.end_details_active_step_duration_hours_to_now,
+            0
+        )
+        + coalesce(
+            steps_duration.offboarding_payments_hours_to_confirmed,
+            steps_duration.offboarding_payments_active_step_duration_hours_to_now,
+            0
+        )
+        + coalesce(
+            steps_duration.documents_hours_to_confirmed,
+            steps_duration.documents_active_step_duration_hours_to_now,
+            0
+        )
+        + coalesce(
+            steps_duration.unenrollment_hours_to_confirmed,
+            steps_duration.unenrollment_active_step_duration_hours_to_now,
+            0
+        ) as employee_experience_processing_time_hours,
+        coalesce(
+            steps_duration.ex_review_business_hours_to_confirmed,
+            steps_duration.ex_review_active_step_duration_business_hours_to_now,
+            0
+        )
+        + coalesce(
+            steps_duration.end_details_business_hours_to_confirmed,
+            steps_duration.end_details_active_step_duration_business_hours_to_now,
+            0
+        )
+        + coalesce(
+            steps_duration.offboarding_payments_business_hours_to_confirmed,
+            steps_duration.offboarding_payments_active_step_duration_business_hours_to_now,
+            0
+        )
+        + coalesce(
+            steps_duration.documents_business_hours_to_confirmed,
+            steps_duration.documents_active_step_duration_business_hours_to_now,
+            0
+        )
+        + coalesce(
+            steps_duration.unenrollment_business_hours_to_confirmed,
+            steps_duration.unenrollment_active_step_duration_business_hours_to_now,
+            0
+        ) as employee_experience_processing_time_business_hours,
+        steps_duration.active_step_documents_duration_business_days,
 
-      --booleans
-        btf.is_sensitive,
-        btf.ex_review_step__is_csm_input_required,
-        btf.ex_review_step__is_legal_input_required,
-        btf.documents_step__is_employee_informed,
-        btf.is_migrated,
-        btf.offboarding_payments_step__is_severance_confirmed,
-        btf.has_client_provided_consent_to_get_hired,
+        --booleans
+        base_termination_flows.is_sensitive,
+        base_termination_flows.is_addressable,
+        base_termination_flows.ex_review_step__is_csm_input_required,
+        base_termination_flows.ex_review_step__is_legal_input_required,
+        base_termination_flows.documents_step__is_employee_informed,
+        base_termination_flows.is_migrated,
+        base_termination_flows.offboarding_payments_step__is_severance_confirmed,
+        base_termination_flows.has_client_provided_consent_to_get_hired,
 
-      --dates
-        btf.desired_end_date,
-        btf.end_date,
+        --dates
+        base_termination_flows.desired_end_date,
+        base_termination_flows.end_date,
 
-      --timestamps
-        btf.cancelled_at,
-        btf.created_at,
-        btf.updated_at,
-        btf.request_step__confirmed_at,
-        btf.ex_review_step__confirmed_at,
-        btf.csm_review_step__confirmed_at,
-        btf.legal_review_step__confirmed_at,
-        btf.resignation_step__confirmed_at,
-        btf.end_details_step__confirmed_at,
-        btf.offboarding_payments_step__confirmed_at,
-        btf.documents_step__confirmed_at,
-        btf.unenrollment_step__confirmed_at,
-        btf.off_cycle_step__confirmed_at,
-        btf.fee_and_adjustments_step__confirmed_at,
-        btf.deposit_refund_step__confirmed_at,
-        sd.last_step_confirmed_at,
+        --timestamps
+        base_termination_flows.cancelled_at,
+        base_termination_flows.created_at,
+        base_termination_flows.updated_at,
+        base_termination_flows.request_step__confirmed_at,
+        base_termination_flows.ex_review_step__confirmed_at,
+        base_termination_flows.csm_review_step__confirmed_at,
+        base_termination_flows.legal_review_step__confirmed_at,
+        base_termination_flows.resignation_step__confirmed_at,
+        base_termination_flows.end_details_step__confirmed_at,
+        base_termination_flows.offboarding_payments_step__confirmed_at,
+        base_termination_flows.documents_step__confirmed_at,
+        base_termination_flows.unenrollment_step__confirmed_at,
+        base_termination_flows.off_cycle_step__confirmed_at,
+        base_termination_flows.fee_and_adjustments_step__confirmed_at,
+        base_termination_flows.deposit_refund_step__confirmed_at,
+        steps_duration.last_step_confirmed_at,
 
-      --semi structured data
-        btf.request_step__time_off_used_in_days_by_year,
-        btf.current_statuses_array
+        --semi structured data
+        base_termination_flows.request_step__time_off_used_in_days_by_year,
+        base_termination_flows.current_statuses_array
 
-from base_termination_flows btf
-left join steps_duration sd on sd.termination_id = btf.termination_id
+    from base_termination_flows
+        left join steps_duration
+            on base_termination_flows.termination_id = steps_duration.termination_id
+)
+
+select *
+from final

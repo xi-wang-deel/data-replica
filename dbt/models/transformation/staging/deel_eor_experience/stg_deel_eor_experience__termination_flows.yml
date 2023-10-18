@@ -155,6 +155,14 @@ models:
         description: |
           {{ doc("stg_deel_eor_experience__termination_flows_is_sensitive") }}
 
+      - name: is_employee_staying_with_deel
+        description: |
+          {{ doc("stg_deel_eor_experience__termination_flows_is_employee_staying_with_deel") }}
+
+      - name: is_addressable
+        description: |
+          {{ doc("stg_deel_eor_experience__termination_flows_is_addressable") }}
+
       - name: request_step__time_off_used_in_days
         description: |
           {{ doc("stg_deel_eor_experience__termination_flows_request_step__time_off_used_in_days") }}
