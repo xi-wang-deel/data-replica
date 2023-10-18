@@ -9,7 +9,7 @@ models:
       
       Dev Owner: TBD
 
-      This model is for storing the source records for the deel_payroll_qa database. Light transformations are performed here to make the data ready for further data modeling.
+      This model is for storing the source records for the deel_payroll_qa flags database. Light transformations are performed here to make the data ready for further data modeling.
 
     columns:
 
