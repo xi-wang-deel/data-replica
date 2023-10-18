@@ -12,7 +12,7 @@ view: +dim_custom_termination_reasons {
     custom_termination_reason_id,
     hiring_types,
     name,
-    created_at
+    created_at_date
     ]
   }
 
