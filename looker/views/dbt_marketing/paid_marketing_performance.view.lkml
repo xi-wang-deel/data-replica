@@ -381,7 +381,7 @@ view: paid_marketing_performance {
   }
 
   measure: num_demo_booked_mtd {
-    label: "# Demo Booked"
+    label: "# Demo Booked MtD"
     description: "Count of Demos Booked - Month to Date"
     group_label: "Attribution Metrics"
     type: sum
