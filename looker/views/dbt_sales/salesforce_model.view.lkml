@@ -188,6 +188,12 @@ view: salesforce_model {
     sql: ${TABLE}."HAS_MOBILITY_PRODUCT" ;;
   }
 
+  dimension: partner_account_name  {
+    type: string
+    group_label: "Opportunities"
+    sql: ${TABLE}."PARTNER_ACCOUNT_NAME" ;;
+  }
+
   dimension: lead_source {
     group_label: "Leads"
     type: string
