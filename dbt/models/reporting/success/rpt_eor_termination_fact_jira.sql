@@ -20,8 +20,8 @@ with eor_termination as ( -- get eor termination data on contract level
         request_step__reason,
         request_step__additional_reason,
         request_step__reason_detail,
-        desired_end_date,
-        end_date
+        desired_end_date as desired_end_at,
+        end_date as end_at
     from {{ ref('eor_termination_flows') }}
     where eor_contract_id is not null
 ),
@@ -30,7 +30,7 @@ eor_contracts as ( -- get eor contract level data
     select
         eor_contract_id,
         contract_id,
-        actual_start_date,
+        actual_start_date as actual_start_at,
         employment_country,
         salary,
         management_fee_usd,
