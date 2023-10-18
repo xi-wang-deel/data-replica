@@ -3,7 +3,7 @@
 {{
   config(
     materialized = 'view',
-    schema = 'deel_payroll_qa',
+    schema = 'core_payroll',
     tags = ['daily']
   )
 }}
