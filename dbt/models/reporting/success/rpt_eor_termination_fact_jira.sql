@@ -92,7 +92,8 @@ jira_tickets as (
             case when issue_type = 'Success Ops Feedback' then issue_type end
         ) as success_ops_feedback
     from {{ ref('fact_jira_issues') }}
-    where organization_id is not null
+    where
+        organization_id is not null
         and project_key = 'POST'
     group by organization_id
 ),
