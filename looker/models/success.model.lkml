@@ -202,6 +202,11 @@ explore: rpt_net_revenue_retention_agg {
   }
 }
 
+explore: rpt_eor_termination_fact_jira {
+  label: "EOR Termination Fact Jira"
+  view_label: "EOR Termination Fact Jira"
+}
+
 explore: fact_ops_workbench_tasks {
   label: "Ops Workbench Tasks"
   view_label: "Ops Workbench Tasks"
