@@ -1130,6 +1130,51 @@ The date when the access token expires, usually is never null however the expire
 The date when the access token was revoked.
 {% enddocs %}
 
+# stg_deel_public_shareholders
+
+{% docs deel_public_shareholders__shareholder_id %}
+The shareholder unique identifier
+{% enddocs %}
+
+{% docs deel_public_shareholders__company_id %}
+Id of the shareholders company
+{% enddocs %}
+
+{% docs deel_public_shareholders__parent_shareholder_id %}
+Id of the shareholders parent
+{% enddocs %}
+
+{% docs deel_public_shareholders__identity_profile_id %}
+Id of the identity profile
+{% enddocs %}
+
+{% docs deel_public_shareholders__name %}
+Shareholder Name
+{% enddocs %}
+
+{% docs deel_public_shareholders__type %}
+Shareholder Name
+{% enddocs %}
+
+{% docs deel_public_shareholders__kyc_status %}
+Verification status for this shareholder
+{% enddocs %}
+
+{% docs deel_public_shareholders__percentage %}
+Percentage of shares from the company the shareholder owns
+{% enddocs %}
+
+{% docs deel_public_shareholders__is_verified %}
+Has the shareholder been verified by the fincrime team
+{% enddocs %}
+
+{% docs deel_public_shareholders__is_blocked %}
+Has the shareholder been blocked from the platform
+{% enddocs %}
+
+{% docs deel_public_shareholders__has_entity %}
+Does the shareholder have an entity that owns the shares
+{% enddocs %}
 
 # stg_deel_public__service_reports
 
@@ -1328,8 +1373,8 @@ Date when the Hofy equipment was delivered
 
 # stg_deel_public__equipment_contracts
 
-{% docs deel_public_equipment_contracts__provided_equipment_id %}
-Id of provided equipment
+{% docs deel_public_equipment_contracts__equipment_contract_id %}
+Id of provided equipment contract
 {% enddocs %}
 
 {% docs deel_public_equipment_contracts__client_id %}
@@ -2077,6 +2122,43 @@ Foreign key to work_statements table
 Foreign key to variable_compensations table
 {% enddocs %}
 
+# stg_deel_public__custom_termination_reasons
+
+{% docs deel_public_custom_termination_reasons__custom_termination_reason_id %}
+unique id of the custom termination reason
+{% enddocs %}
+
+{% docs deel_public_custom_termination_reasons__organization_id %}
+id of the organization that created the custom reason
+{% enddocs %}
+
+{% docs deel_public_custom_termination_reasons__name %}
+name given by the org to the termination reason
+{% enddocs %}
+
+{% docs deel_public_custom_termination_reasons__description %}
+description given by the org to the termination reason
+{% enddocs %}
+
+{% docs deel_public_custom_termination_reasons__suggested_termination_reason %}
+suggested termination reason used to create the termination reason
+{% enddocs %}
+
+{% docs deel_public_custom_termination_reasons__created_at%}
+Timestamp of record creation
+{% enddocs %}
+
+{% docs deel_public_custom_termination_reasons__updated_at %}
+Timestamp of record last update
+{% enddocs %}
+
+{% docs deel_public_custom_termination_reasons__cancelled_at %}
+Timestamp of record cancellation
+{% enddocs %}
+
+{% docs deel_public_custom_termination_reasons__hiring_types %}
+array with all the selected hiring types to which this termination will apply
+{% enddocs %}
 
 # stg_deel_public__deposits
 
@@ -3594,4 +3676,102 @@ True/False - organization has offboarding fee waived
 {% enddocs %}
 
 {% docs deel_public_organization__updatedat %}
+{% enddocs %}
+
+# stg_deel_public__ba_benefit_provider_plan_contribution_rules
+
+{% docs stg_deel_public__ba_benefit_provider_plan_contribution_rules__ba_benefit_provider_plan_contribution_rule_id %}
+The ID of the benefit provider plan contribution rule.
+{% enddocs %}
+
+{% docs stg_deel_public__ba_benefit_provider_plan_contribution_rules__coverage_group %}
+The coverage group of the benefit provider plan contribution rule. This is the group of people that are covered by the benefit, and the group that the contribution rule applies to.
+{% enddocs %}
+
+{% docs stg_deel_public__ba_benefit_provider_plan_contribution_rules__employee_contribution_type %}
+The value type of the contribution the client pays for the employee benefit cost. Can be fixed or percentage.
+{% enddocs %}
+
+{% docs stg_deel_public__ba_benefit_provider_plan_contribution_rules__dependent_contribution_type %}
+The value type of the contribution the client pays for the dependents cost. Can be fixed or percentage.
+{% enddocs %}
+
+{% docs stg_deel_public__ba_benefit_provider_plan_contribution_rules__employee_contribution_value %}
+The value of the contribution the client pays for the employee.
+{% enddocs %}
+
+{% docs stg_deel_public__ba_benefit_provider_plan_contribution_rules__dependent_contribution_value %}
+The value of the contribution the client pays for the dependents.
+{% enddocs %}
+
+# stg_deel_public__equipments
+
+{% docs deel_public_equipments__equipment_id %}
+PK of the table
+{% enddocs %}
+
+{% docs deel_public_equipments__type %}
+Type of the equipment
+{% enddocs %}
+
+{% docs deel_public_equipments__model %}
+Model of the equipment
+{% enddocs %}
+
+{% docs deel_public_equipments__serial_number %}
+Serial number of the equipment
+{% enddocs %}
+
+{% docs deel_public_equipments__note %}
+Note about the equipment
+{% enddocs %}
+
+{% docs deel_public_equipments__rejection_note %}
+Note related to the rejection
+{% enddocs %}
+
+{% docs deel_public_equipments__status %}
+Current status of the equipment (shipment, supplied etc.)
+{% enddocs %}
+
+{% docs deel_public_equipments__lost_notes %}
+Notes about the lost equipment
+{% enddocs %}
+
+{% docs deel_public_equipments__has_modification %}
+Boolean showing modification
+{% enddocs %}
+
+{% docs deel_public_equipments__show_on_agreement %}
+Should Equipment be present on Agreement document
+{% enddocs %}
+
+{% docs deel_public_equipments__created_at %}
+Timestamp when the equipment record is created
+{% enddocs %}
+
+{% docs deel_public_equipments__updated_at %}
+Timestamp when the equipment record is updated
+{% enddocs %}
+
+{% docs deel_public_equipments__deleted_at %}
+Timestamp when the equipment record is deleted
+{% enddocs %}
+
+{% docs deel_public_equipments__lost_at %}
+The date at which the equipment was lost
+{% enddocs %}
+
+# stg_deel_public__equipment_to_contracts
+
+{% docs deel_public_equipment_to_contracts__equipment_to_contract_id %}
+PK of the table
+{% enddocs %}
+
+{% docs deel_public_equipment_to_contracts__equipment_id %}
+Key to the equipment table
+{% enddocs %}
+
+{% docs deel_public_equipment_to_contracts__equipment_contract_id %}
+Key to the equipmentcontracts table
 {% enddocs %}

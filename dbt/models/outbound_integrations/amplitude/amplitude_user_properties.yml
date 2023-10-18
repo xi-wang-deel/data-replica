@@ -1,0 +1,24 @@
+version: 2
+
+models:
+    - name: amplitude_user_properties
+      description: |
+        Data Owner: Pedro Lameiras, Digital Analytics
+        Slack Channel ID: C05B2CB4THD
+
+        Outbound integration model for exporting user properties so that they can be used in Amplitude. Amplitude 
+        requires a special format for fields to be processed: 
+        
+        https://www.docs.developers.amplitude.com/data/sources/snowflake/#user-properties
+        
+        Each row will have one column with an user_id, and one with mappings of the user's current properties 
+        based on dim_user.
+
+      columns:
+      - name: user_id
+        description: |
+          {{ doc("amplitude_users__id") }}
+
+      - name: user_properties
+        description: |
+          {{ doc("amplitude_users__properties") }}

@@ -562,6 +562,58 @@ eor_oshd_tier as (
             on th.issue_id = i.issue_id
 ),
 
+verification_oshd_tier as (
+    select
+        th.issue_id,
+        case
+        -- If both "Team Handling" and "Team  Handling" are relevant, the team that updated last is the relevant
+        when (team_handling_last_update_at is not null) and (team__handling_last_update_at is not null) then
+            case
+            when team__handling_last_update_at > team_handling_last_update_at then
+            coalesce(    
+                case
+                    when (i.issue_type in ('ENG - Escalations', 'Payments Operations - Escalations') and th.team = 'Verifications')
+                    then 'Tier 3'
+                end, 
+                case
+                    when (i.issue_type = 'TechOps - Verifications' and th.team = 'Technical Support')
+                    then 'Tier 2'
+                end
+                    )
+            end
+        end as verification_oshd_tier
+    from
+        int_jira_changelogs_fields as th
+        left join issues as i
+            on th.issue_id = i.issue_id
+),
+
+documents_oshd_tier as (
+    select
+        th.issue_id,
+        case
+        -- If both "Team Handling" and "Team  Handling" are relevant, the team that updated last is the relevant
+        when (team_handling_last_update_at is not null) and (team__handling_last_update_at is not null) then
+            case
+            when team__handling_last_update_at > team_handling_last_update_at then
+            coalesce(    
+                case
+                    when (i.issue_type in ('ENG - Escalations', 'Payments Operations - Escalations') and th.team = 'Documents')
+                    then 'Tier 3'
+                end, 
+                case
+                    when (i.issue_type = 'TechOps - Documents' and th.team = 'Technical Support')
+                    then 'Tier 2'
+                end
+                    )
+            end
+        end as documents_oshd_tier
+    from
+        int_jira_changelogs_fields as th
+        left join issues as i
+            on th.issue_id = i.issue_id
+),
+
 -- This CTE unions OSHD and INTSD issues
 unioned_issues as (
     select * from issues
@@ -637,7 +689,13 @@ combine as (
         aot.api_oshd_tier,
 
         -- EOR
-        eort.eor_oshd_tier
+        eort.eor_oshd_tier,
+
+        -- Verifications
+        vert.verification_oshd_tier,
+
+        -- Documents
+        dot.documents_oshd_tier
     from
         unioned_issues as ilsp
         left join payin_oshd_tier as piot
@@ -666,6 +724,10 @@ combine as (
             on ilsp.issue_id = aot.issue_id
         left join eor_oshd_tier as eort
             on ilsp.issue_id = eort.issue_id
+        left join verification_oshd_tier as vert
+            on ilsp.issue_id = vert.issue_id
+        left join documents_oshd_tier as dot
+            on ilsp.issue_id = dot.issue_id
 )
 
 select

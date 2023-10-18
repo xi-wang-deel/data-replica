@@ -191,6 +191,14 @@ Total number of active contracts in a given month, only for pay_as_you_go_time_b
 Total number of active contracts in a given month, only for shielded contracts
 {% enddocs %}
 
+{% docs export_gainsight_organizations__count_contracts_active_gp %}
+Total number of active contracts in a given month, only for Global Payroll contracts
+{% enddocs %}
+
+{% docs export_gainsight_organizations__count_contracts_active_hris %}
+Total number of active contracts in a given month, only for HRIS contracts
+{% enddocs %}
+
 {% docs export_gainsight_organizations__count_contracts_active_total %}
 Total number of active contracts in a given month
 {% enddocs %}

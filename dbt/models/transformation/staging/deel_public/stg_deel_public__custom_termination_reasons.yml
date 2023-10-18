@@ -1,0 +1,52 @@
+version: 2
+
+models:
+  - name: stg_deel_public__custom_termination_reasons
+    description: |
+      Data Owner: Javier Diez, Platform Team
+      
+      Slack Channel ID: C053J8H89K2
+      
+      DEV Owner: Rafael Henrique Documents Team
+
+      Staging model for custom termination reasons
+
+    columns:
+      - name: custom_termination_reason_id
+        description: |
+          {{ doc("deel_public_custom_termination_reasons__custom_termination_reason_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("deel_public_custom_termination_reasons__organization_id") }}
+
+      - name: name
+        description: |
+          {{ doc("deel_public_custom_termination_reasons__name") }}
+
+      - name: description
+        description: |
+          {{ doc("deel_public_custom_termination_reasons__description") }}
+
+      - name: suggested_termination_reason
+        description: |
+          {{ doc("deel_public_custom_termination_reasons__suggested_termination_reason") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_public_custom_termination_reasons__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_public_custom_termination_reasons__updated_at") }}
+
+      - name: cancelled_at
+        description: |
+          {{ doc("deel_public_custom_termination_reasons__cancelled_at") }}
+
+      - name: hiring_types
+        description: |
+          {{ doc("deel_public_custom_termination_reasons__hiring_types") }}

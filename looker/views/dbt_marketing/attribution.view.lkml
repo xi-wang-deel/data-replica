@@ -114,8 +114,58 @@ view: attribution {
   dimension: utm_content {
     group_label: "UTM Parameters"
     type: string
-    sql: ${TABLE}."UTM_CONTENT" ;;
+    sql: LOWER(${TABLE}."UTM_CONTENT") ;;
   }
+
+#{
+  dimension: stage_of_ad {
+    view_label: "Marketing Contents"
+    type: string
+    sql: SPLIT_PART(${utm_content}, '_', 1) ;;
+  }
+
+  dimension: content_category {
+    view_label: "Marketing Contents"
+    type: string
+    sql: SPLIT_PART(${utm_content}, '_', 2) ;;
+  }
+
+  dimension: content_type {
+    view_label: "Marketing Contents"
+    type: string
+    sql: SPLIT_PART(${utm_content}, '_', 3) ;;
+  }
+
+  dimension: content_details {
+    view_label: "Marketing Contents"
+    type: string
+    sql: SPLIT_PART(${utm_content}, '_', 4) ;;
+  }
+
+  dimension: language {
+    view_label: "Marketing Contents"
+    type: string
+    sql: SPLIT_PART(${utm_content}, '_', 5) ;;
+  }
+
+  dimension: creative_name {
+    view_label: "Marketing Contents"
+    type: string
+    sql: SPLIT_PART(${content_details}, '-', 1) ;;
+  }
+
+  dimension: other_details {
+    view_label: "Marketing Contents"
+    type: string
+    sql: SPLIT_PART(${content_details}, '-', 2) ;;
+  }
+
+  dimension: other_details_2 {
+    view_label: "Marketing Contents"
+    type: string
+    sql: SPLIT_PART(${content_details}, '-', 3) ;;
+  }
+#}
 
   dimension: utm_term {
     group_label: "UTM Parameters"

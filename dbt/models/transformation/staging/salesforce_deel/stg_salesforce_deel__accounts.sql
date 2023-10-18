@@ -16,6 +16,7 @@ with final as (
         onboarding_manager_account_owner_c as account_onboarding_manager_id,
         alliance_manager_c as account_alliance_manager_id,
         record_type_id,
+        partner_account_c as partner_account_id,
 
         -- Strings
         name as account_name,

@@ -1,13 +1,17 @@
 connection: "snowflake_analytics"
 
 # Standard includes
-include: "../views/dbt/*.view.lkml"
-include: "../views/dbt_postgres_rds/*.view.lkml"
+include: "../views/dbt/dim_country.view.lkml"
+include: "../views/dbt_postgres_rds/dim_user.view.lkml"
 # Specific includes, order alphabetically
 include: "../views/dbt_marketing/*.view.lkml"
-include: "../views/dbt_sales/*.view.lkml"
-include: "../views/dbt_revenue/*.view.lkml"
-include: "../views/dbt_revops/*.view.lkml"
+include: "../views/dbt_marketing/refined/*.view.lkml"
+include: "../views/dbt_sales/dim_salesforce_user.view.lkml"
+include: "../views/dbt_sales/dim_partnerships_manager.view.lkml"
+
+include: "../views/dbt_revenue/organization_monthly_growth_revenue.view.lkml"
+include: "../views/dbt_revops/revops_sales_targets.view.lkml"
+include: "../views/dbt_revops/revops_new_logo_targets.view.lkml"
 
 ################
 #---EXPLORES---#
@@ -301,3 +305,17 @@ explore: unsubscribe_list {}
 explore: salesforce_campaigns {}
 
 explore: resource_downloads {}
+
+explore: tmp_salesforce_activities {
+  description: "https://deel.cloud.looker.com/projects/deel/files/looker/views/dbt_marketing/base/explore_salesforce_activities.md"
+  join: salesforce_accounts {
+    type: full_outer
+    relationship: many_to_one
+    sql_on: ${tmp_salesforce_activities.account_id} = ${salesforce_accounts.account_id} ;;
+  }
+  join: salesforce_opportunities {
+    relationship: many_to_one
+    fields: []
+    sql_on: ${salesforce_accounts.account_id} = ${salesforce_opportunities.account_id} ;;
+  }
+}

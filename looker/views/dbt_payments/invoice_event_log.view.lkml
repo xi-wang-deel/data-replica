@@ -89,6 +89,32 @@ view: invoice_event_log {
 
   measure: count {
     type: count
+    description: "The number of records including status modifications"
+  }
+
+  measure: count_modifications {
+    type: count_distinct
+    sql: ${unique_key} ;;
+    filters: [modification_type: "-status"]
+    description: "The number of modifications"
+  }
+  measure: count_modified_invoices {
+    type: count_distinct
+    sql: ${invoice_id} ;;
+    filters: [modification_type: "-status"]
+    description: "The number of modified invoices where modification_type != status"
+  }
+  measure: pct_modified_invoices {
+    type: number
+    sql: div0(${count_modified_invoices}, ${invoices.count}) ;;
+    value_format_name: "percent_2"
+    description: "The share of modified invoices out of issued"
+  }
+  measure: avg_modifications_per_modified_invoice {
+    type: number
+    sql: div0(${count_modifications}, ${count_modified_invoices}) ;;
+    value_format_name: "decimal_2"
+    description: "The average number of modifications per modified invoice"
   }
 
 #}

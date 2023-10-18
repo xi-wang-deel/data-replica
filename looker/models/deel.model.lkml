@@ -21,6 +21,7 @@ include: "../views/dbt_deel_shield/*.view.lkml"
 include: "../views/dbt_contracts/*.view.lkml"
 include: "../views/dbt_deel_framework/*.view.lkml"
 include: "../views/dbt_product/global_payroll/base/*.view.lkml"
+include: "../views/dbt_machine_learning/fincrime_risk_scoring_contractor.view.lkml"
 #include: "../views/dbt_zendesk/*.view.lkml"
 
 ################
@@ -685,6 +686,12 @@ explore: withdrawals {
     relationship: many_to_one
     sql_on: ${withdrawals.payments_method_uuid} = ${payments_method.payment_method_uuid} ;;
   }
+  join: fincrime_risk_scoring_contractor {
+    from: fincrime_risk_scoring_contractor
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${withdrawals.withdrawer_profile_id} = ${fincrime_risk_scoring_contractor.profile_id} ;;
+  }
 }
 
 explore: withdrawal_notifications {
@@ -1277,6 +1284,12 @@ explore: organization {
     relationship: one_to_many
   }
 
+  join: dim_custom_termination_reasons {
+    type: left_outer
+    sql_on: ${organization.organization_id} = ${dim_custom_termination_reasons.organization_id} ;;
+    relationship: one_to_many
+  }
+
 }
 
 
@@ -1418,6 +1431,9 @@ explore: prepaid_billing_client_contracts {
 
 explore: fact_paygroup_invoices {
   label: "Paygroup Invoices"
+}
+
+explore: dim_shareholders {
 }
 
 # VALUE FORMATS

@@ -27,6 +27,23 @@ view: +fact_jira_slas {
     description: "True if less than 24hs between ticket breached and following status update."
   }
 
+  dimension: hours_between_ticket_breached_and_following_comment {
+    group_label: "Comment after Breach"
+    label: "Hs between Ticket Breached & Following Comment"
+    type: number
+    sql:  datediff(hours, ${sla_breached_at_time}, ${first_comment_after_breach_at_time})  ;;
+    value_format_name: duration_hours
+    description: "Total hs between ticket breached and following Comment."
+  }
+
+  dimension: are_hours_between_ticket_breached_and_following_comment_less_24 {
+    group_label: "Status Update after Breach"
+    label: "Total Hs between Ticket Breached & Following Comment are less than 24hs?"
+    type: yesno
+    sql: (datediff(hours, ${sla_breached_at_time}, ${first_comment_after_breach_at_time})< 24) ;;
+    description: "True if less than 24hs between ticket breached and following Comment."
+  }
+
 ######## MEASURES ##########
   measure: count {
     label: "Count SLA"
@@ -128,7 +145,7 @@ view: +fact_jira_slas {
 
   measure: average_hours_between_ticket_breached_and_following_status_update {
     group_label: "Status Update after Breach"
-    label: "Average Hs between Ticket Breached & Following Status Updat"
+    label: "Average Hs between Ticket Breached & Following Status Update"
     type: average
     sql: ${hours_between_ticket_breached_and_following_status_update} ;;
     value_format_name: duration_hours
@@ -143,6 +160,7 @@ view: +fact_jira_slas {
     sql: case
             when ${are_hours_between_ticket_breached_and_following_status_update_less_24} = 'Yes' then ${issue_id}
          end ;;
+    filters: [are_hours_between_ticket_breached_and_following_status_update_less_24: "Yes"]
     drill_fields: [sla_breach_detail*]
     description: "Count SLAs with status Update after breach within 24hs"
   }
@@ -156,6 +174,40 @@ view: +fact_jira_slas {
     value_format_name: percent_1
     description: "Percentage SLAs with status Update after breach within 24hs"
   }
+
+  measure: average_hours_between_ticket_breached_and_following_comment {
+    group_label: "Comment after Breach"
+    label: "Average Hs between Ticket Breached & Following Comment"
+    type: average
+    sql: ${hours_between_ticket_breached_and_following_comment} ;;
+    value_format_name: duration_hours
+    drill_fields: [sla_breach_detail*]
+    description: "Total hs between ticket breached and following Comment."
+  }
+
+  measure: count_comment_after_breach_within_24hs {
+    group_label: "Comment after Breach"
+    label: "Count SLAs with Comment after breach within 24hs"
+    type: count_distinct
+    sql: case
+            when ${are_hours_between_ticket_breached_and_following_comment_less_24} = 'Yes' then ${issue_id}
+         end ;;
+    filters: [are_hours_between_ticket_breached_and_following_comment_less_24: "Yes"]
+    drill_fields: [sla_breach_detail*]
+    description: "Count SLAs with Comment after breach within 24hs"
+  }
+
+  measure: pct_comment_after_breach_within_24hs {
+    group_label: "Comment after Breach"
+    label: "% SLAs with Comment after breach within 24hs"
+    type: number
+    sql: 1.00 * ${count_comment_after_breach_within_24hs}/nullif(${count},0) ;;
+    drill_fields: [sla_breach_detail*]
+    value_format_name: percent_1
+    description: "Percentage SLAs with Comment after breach within 24hs"
+  }
+
+
 
 
 ####### SETS

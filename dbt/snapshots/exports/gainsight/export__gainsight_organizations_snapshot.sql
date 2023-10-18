@@ -93,6 +93,8 @@ contract_activity as (
     select
         aca.organization_id,
         count(distinct aca.contract_id) as count_contracts_active_total,
+        count(distinct case when aca.contract_type_group = 'gp' then aca.contract_oid end) as count_contracts_active_gp,
+        count(distinct case when aca.contract_type_group = 'hris' then aca.contract_oid end) as count_contracts_active_hris,
         count(distinct case when aca.contract_type_group = 'milestone' then aca.contract_oid end) as count_contracts_active_milestone,
         count(distinct case when aca.contract_type_group = 'fixed' then aca.contract_oid end) as count_contracts_active_fixed,
         count(distinct case when aca.contract_type_group = 'payg' then aca.contract_oid end) as count_contracts_active_payg,
@@ -195,6 +197,8 @@ final as (
         cs.count_contracts_active_fixed,
         cs.count_contracts_active_payg,
         cs.count_contracts_active_shield,
+        cs.count_contracts_active_gp,
+        cs.count_contracts_active_hris,
         coalesce(ret.count_terminations_eor_requested_last30d, 0) as count_terminations_eor_requested_last30d,
         coalesce(rit.count_terminations_ic_requested_last30d, 0) as count_terminations_ic_requested_last30d,
         coalesce(rit.count_terminations_shield_requested_last30d, 0) as count_terminations_shield_requested_last30d,

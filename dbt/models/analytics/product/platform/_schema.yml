@@ -50,6 +50,10 @@ models:
         description: |
           {{ doc("manual_vs_product_background_checks__status") }}
 
+      - name: created_at
+        description: |
+          {{ doc("manual_vs_product_background_checks__created_at") }}
+
       - name: type
         description: |
           {{ doc("manual_vs_product_background_checks__type") }}

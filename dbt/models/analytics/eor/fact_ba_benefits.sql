@@ -8,7 +8,7 @@
 ) }}
 
 with final as (
- 
+
     select
         ba_contract_benefit_id,
         contract_id,
@@ -26,7 +26,7 @@ with final as (
         client_selected_plan_name,
         client_selected_plan_policy_number,
         client_selected_plan_description,
-        client_selectedplan_price_period,
+        client_selected_plan_price_period,
         does_allow_dependents,
         is_hsa_compatible,
         cover_all,
@@ -35,7 +35,7 @@ with final as (
         employee_selected_plan_id,
         employee_selected_provider_name,
         employee_selected_plan_name,
-        employee_selected_plan_policy_number, 
+        employee_selected_plan_policy_number,
         employee_selected_plan_description,
         employee_gender,
         employee_contribution_type,

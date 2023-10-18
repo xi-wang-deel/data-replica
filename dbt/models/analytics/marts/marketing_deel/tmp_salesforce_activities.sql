@@ -1,0 +1,38 @@
+-- tmp_salesforce_activities.sql
+
+{{ config(
+    schema = 'marketing',
+    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
+    tags = ['salesforce'],
+    materialized = 'table',
+    persist_docs={'relation': True, 'columns': True}
+) }}
+
+with activities as (
+    select * from {{ ref('stg_salesforce_deel__tasks') }}
+    union
+    select * from {{ ref('stg_salesforce_deel__events') }}
+),
+
+contacts as (
+    select * from {{ ref('stg_salesforce_deel__contacts') }}
+),
+
+final as (
+    select
+        activities.*,
+        contacts.contact_id,
+        lag(activities.completed_at)
+            over (
+                partition by activities.activity_owner_id, activities.account_id
+                order by activities.created_at
+            ) as last_activity_completed_at,
+        datediff(minute, last_activity_completed_at, activities.created_at) as minutes_since_last_activity,
+        activities.completed_at < current_timestamp as is_past
+    from
+        activities
+        left join contacts
+            on activities.who_id = contacts.contact_id
+)
+
+select * from final

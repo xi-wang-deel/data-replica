@@ -40,6 +40,15 @@ dimension: background_check_id {
   description: "Unique identifier for background check"
 }
 
+dimension_group: created {
+    type: time
+    timeframes: [raw, date, week, month, quarter, year]
+    convert_tz: no
+    datatype: date
+    sql: ${TABLE}.created_date ;;
+    description: "Date in which the background check was created"
+  }
+
 dimension: status {
   type: string
   sql: ${TABLE}.status ;;

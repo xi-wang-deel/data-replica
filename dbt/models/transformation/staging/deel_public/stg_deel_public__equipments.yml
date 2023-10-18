@@ -1,0 +1,72 @@
+version: 2
+
+models:
+  - name: stg_deel_public__equipments
+    description: |
+      Data Owner: Isin Pesch, Contractor Data Team
+
+      Slack Channel ID: C0609TD9C6N
+
+      DEV Owner: Egor Yatsuk, Extra Team
+      
+      Staging model for details of the provided equipment by the client. These are equipments that are not hofy.
+
+    columns:
+      - name: equipment_id
+        description: |
+          {{ doc("deel_public_equipments__equipment_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: type
+        description: |
+          {{ doc("deel_public_equipments__type") }}
+
+      - name: model
+        description: |
+          {{ doc("deel_public_equipments__model") }}
+
+      - name: serial_number
+        description: |
+          {{ doc("deel_public_equipments__serial_number") }}
+
+      - name: note
+        description: |
+          {{ doc("deel_public_equipments__note") }}
+
+      - name: rejection_note
+        description: |
+          {{ doc("deel_public_equipments__rejection_note") }}
+
+      - name: status
+        description: |
+          {{ doc("deel_public_equipments__status") }}
+
+      - name: lost_notes
+        description: |
+          {{ doc("deel_public_equipments__lost_notes") }}
+
+      - name: has_modification
+        description: |
+          {{ doc("deel_public_equipments__has_modification") }}
+
+      - name: show_on_agreement
+        description: |
+          {{ doc("deel_public_equipments__show_on_agreement") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_public_equipments__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_public_equipments__updated_at") }}
+
+      - name: deleted_at
+        description: |
+          {{ doc("deel_public_equipments__deleted_at") }}
+
+      - name: lost_at
+        description: |
+          {{ doc("deel_public_equipments__lost_at") }}

@@ -34,6 +34,14 @@ view: +deel_mobility_retention {
 
 #{
 
+  measure: avg_active_percentage {
+    type: average
+    value_format_name: percent_0
+    sql: ${active_percentage} ;;
+    drill_fields: [detail*]
+    description: "Measure for the Active Percentage"
+  }
+
   measure: total_active_contracts {
     type: sum
     sql: ${number_active_contracts} ;;

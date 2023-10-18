@@ -5,7 +5,7 @@ view: fact_ba_change_report {
 ##################
 #---VIEW ADMIN---#
 ##################
-    
+
 #{
 
 ## Owner:'CHARLES_VERRELL' ;;
@@ -18,7 +18,7 @@ view: fact_ba_change_report {
 ##################
 #------SETS------#
 ##################
-    
+
 #{
 
   set: detail {
@@ -31,7 +31,7 @@ view: fact_ba_change_report {
 ##################
 #---DIMENSIONS---#
 ##################
-    
+
 #{
 
   dimension: union_table {
@@ -301,7 +301,7 @@ view: fact_ba_change_report {
   dimension: employee_selected_plan_name {
     type: string
     sql: ${TABLE}.employee_selected_plan_name ;;
-    description: ""
+    description: "Plan selected by the employee"
   }
 
   dimension: employee_period_contribution {
@@ -355,7 +355,7 @@ view: fact_ba_change_report {
   dimension: beneficiary_amount {
     type: number
     sql: ${TABLE}.beneficiary_amount ;;
-    description: ""
+    description: "The percentage of the benefit that the dependent will receive."
   }
 
   dimension: qle_event {
@@ -376,12 +376,36 @@ view: fact_ba_change_report {
     description: "QLE status"
   }
 
+    dimension: client_employee_contribution_type {
+    type: string
+    sql: ${TABLE}.client_employee_contribution_type ;;
+    description: "The value type of the contribution the client pays for the employee benefit cost. Can be fixed or percentage."
+  }
+
+  dimension: client_dependent_contribution_type {
+    type: string
+    sql: ${TABLE}.client_dependent_contribution_type ;;
+    description: "The value type of the contribution the client pays for the dependents cost. Can be fixed or percentage."
+  }
+
+  dimension: client_employee_contribution_value {
+    type: number
+    sql: ${TABLE}.client_employee_contribution_value ;;
+    description: "The value of the contribution the client pays for the employee."
+  }
+
+  dimension: client_dependent_contribution_value {
+    type: number
+    sql: ${TABLE}.client_dependent_contribution_value ;;
+    description: "The value of the contribution the client pays for the dependents."
+  }
+
 #}
 
 ##################
 #----MEASURES----#
 ##################
-    
+
 #{
 
   measure: count {

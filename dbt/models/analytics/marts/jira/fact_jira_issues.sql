@@ -217,6 +217,18 @@ final as (
         ji.gtm_stakeholder_ticket_type,
         ji.gtm_stakeholder_governance_team_level_compliance,
         ji.gtm_product_team,
+        ji.gtm_release_type,
+        ji.gtm_rollout_plan,
+        ji.gtm_product_director,
+        ji.gtm_product_ops_manager,
+        ji.gtm_success_metric,
+        ji.gtm_looker_metric,
+        ji.gtm_success_status,
+        ji.gtm_who_is_impacted,
+        ji.gtm_who_is_impacted_additional_details,
+        ji.gtm_who_is_not_impacted,
+        ji.gtm_rollout_plan_details,
+        ji.gtm_confirm_if_any_implications_associated,
         ji.all_countries,
         ji.payroll_product_area,
         ji.global_payroll_area,
@@ -337,6 +349,9 @@ final as (
         otm.fintech_and_connectivity_team,
         otm.fintech_and_connectivity_oshd_tier,
 
+        otm.documents_oshd_tier,
+        otm.verification_oshd_tier,
+
         otm.payin_oshd_tier,
         otm.payin_oshd_tier_3,
 
@@ -406,6 +421,7 @@ final as (
         ji.has_linked_hoesd_issues,
         ji.is_oshd_request_related_to_zd_ticket,
         ji.is_oshd_related_to_gp_onboarding_hris,
+        ji.oshd_select_type_of_ticket,
         core_ops_slas.is_coreops_sla_response_breached,
         core_ops_slas.is_coreops_sla_resolution_breached,
         core_ops_slas.is_any_coreops_sla_breached,
@@ -445,6 +461,7 @@ final as (
 
         -- Semi-structured data
         ji.stakeholders,
+        ji.flag_if_any_of_the_following_apply_to_your_release,
         ji.release_type,
         ji.labels_array,
         ji.caused_by_issue_ids,

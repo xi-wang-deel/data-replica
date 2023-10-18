@@ -4,7 +4,7 @@
     materialized = 'table',
     unique_key = 'unique_key',
     schema = 'deel_extra',
-    tags = ['hourly']
+    tags = ['daily']
 ) }}
 
 with date_base as (
@@ -44,7 +44,7 @@ hofy_equipments as (
 provided_equipments as (
 
     select
-        p.provided_equipment_id,
+        p.equipment_contract_id as provided_equipment_id,
         p.contractor_signed_at,
         p.type as provided_equipment_type,
         iff(c.status in ('cancelled', 'completed', 'user_cancelled'), c.completed_at, p.completed_at) as completed_at,

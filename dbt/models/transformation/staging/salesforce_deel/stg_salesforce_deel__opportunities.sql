@@ -36,6 +36,7 @@ with final as (
         loss_reason_c as lost_reason,
         sub_loss_reason_c as lost_sub_reason,
         loss_detail_c as loss_detail,
+        competitor_detail_c as competitor_detail,
         lead_source as opportunity_lead_source,
         potential_to_close_c as forecasting_category,
         onboarding_journey_types_c as onboarding_journey_types,
@@ -47,6 +48,11 @@ with final as (
         expected_contractors_c as num_expected_ic,
         expected_ftes_c as num_expected_eor,
         amount as expected_mrr,
+        iff(how_do_they_hire_manage_employees_c is not null, 1, 0) as how_do_they_hire_manage_employees_populated,
+        iff(what_are_their_main_challenges_c is not null, 1, 0) as what_are_their_main_challenges_populated,
+        iff(what_is_the_prospects_timeline_c is not null, 1, 0) as what_is_the_prospects_timeline_populated,
+        iff(pre_qualification_notes_populated_c, 1, 0) as pre_qualification_notes_populated,
+        iff(first_demo_date_c is not null, 1, 0) as first_demo_date_populated,
 
         -- Timestamps
         created_date as opportunity_created_at,
@@ -57,7 +63,8 @@ with final as (
     from -- raw.salesforce.opportunity
         {{ source('salesforce', 'opportunity') }}
 
-    where not is_deleted
+    where
+        not is_deleted
         and not _fivetran_deleted
 )
 

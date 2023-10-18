@@ -1,0 +1,157 @@
+view: tmp_salesforce_activities {
+  sql_table_name: "DBT_MARKETING"."TMP_SALESFORCE_ACTIVITIES" ;;
+
+##################
+#---DIMENSIONS---#
+##################
+
+#{
+
+  dimension: activity_id {
+    type: string
+    primary_key: yes
+    sql: ${TABLE}.activity_id ;;
+    description: "Identifier for an event or a task"
+  }
+
+  dimension: activity_owner_id {
+    type: string
+    sql: ${TABLE}.activity_owner_id ;;
+    description: "User ID of the Deel user performing an activity"
+  }
+
+  dimension: account_id {
+    type: string
+    sql: ${TABLE}.account_id ;;
+    description: "The account an activity relates to"
+  }
+
+  dimension: who_id {
+    type: string
+    sql: ${TABLE}.who_id ;;
+    description: "For Salesforce events and tasks, internally 'who_id' refers to the lead or contact that the activity relates to (e.g.
+    the external user that received a phone call or email). This matches lead_id or contact_id (can be either) in the
+    respective tables"
+  }
+
+  dimension: activity_category {
+    type: string
+    sql: ${TABLE}.activity_category ;;
+    description: "'Event' or 'Task'"
+  }
+
+  dimension: activity_sub_category {
+    type: string
+    sql: ${TABLE}.activity_sub_category ;;
+    description: "Confusingly called sub_type in Salesforce, but really a superset of task/event types:
+    - ListEmail
+    - Call
+    - Email
+    - Task
+    - Event"
+  }
+
+  dimension: activity_type {
+    type: string
+    sql: ${TABLE}.activity_type ;;
+    description: "A specific type of event or task, subtype of activity_sub_category"
+  }
+
+  dimension: inbound_product_interest {
+    type: string
+    sql: ${TABLE}.inbound_product_interest ;;
+    description: "Product interest that relates to the task/event"
+  }
+
+  dimension: response_status {
+    type: string
+    sql: ${TABLE}.response_status ;;
+    description: "The contact's response to an event invite:
+    - Declined
+    - NotResponded
+    - Accepted
+    - Maybe"
+  }
+
+  dimension: call_duration_seconds {
+    type: number
+    sql: ${TABLE}.call_duration_seconds ;;
+    description: ""
+  }
+
+  dimension: is_more_than_three_mins {
+    type: yesno
+    sql: ${TABLE}.is_more_than_three_mins ;;
+    description: "True if call_duration_in_seconds is higher than 180"
+  }
+
+  dimension_group: created {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.created_at ;;
+    description: "The time when the activity started"
+  }
+
+  dimension_group: completed {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.completed_at ;;
+    description: "The time when the activity ended"
+  }
+
+  dimension_group: last_modified {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.last_modified_at ;;
+    description: "The time when the activity was last modified on Salesforce"
+  }
+
+  dimension: minutes_since_last_activity {
+    type: number
+    sql: ${TABLE}.minutes_since_last_activity ;;
+    description: "The number of minutes since the previous activity on the same account"
+  }
+
+  dimension: is_past {
+    type: yesno
+    sql: ${TABLE}.is_past ;;
+    description: "True if the activity start time is in the past"
+  }
+
+  dimension: contact_id {
+    type: number
+    sql: ${TABLE}.contact_id ;;
+    description: "The number of Salesforce contacts that have been contacted in relation to any event or task"
+  }
+
+
+##################
+#----MEASURES----#
+##################
+
+
+}

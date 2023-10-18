@@ -19,6 +19,11 @@ view: fact_gp_payroll_cycles {
 #---DIMENSIONS---#
 ##################
 
+  dimension: payroll_event_id {
+    primary_key: yes
+    type: string
+    sql: ${TABLE}."PAYROLL_EVENT_ID" ;;
+  }
 
   dimension: cycle_action_state {
     type: string
@@ -28,6 +33,7 @@ view: fact_gp_payroll_cycles {
 
   dimension_group: cycle_end {
     type: time
+    datatype: datetime
     timeframes: [
       raw,
       date,
@@ -37,12 +43,12 @@ view: fact_gp_payroll_cycles {
       year
     ]
     convert_tz: no
-    datatype: date
     sql: ${TABLE}."CYCLE_END_DATE" ;;
   }
 
   dimension_group: cycle_lock {
     type: time
+    datatype: datetime
     timeframes: [
       raw,
       time,
@@ -67,7 +73,7 @@ view: fact_gp_payroll_cycles {
       year
     ]
     convert_tz: no
-    datatype: date
+    datatype: datetime
     sql: ${TABLE}."CYCLE_START_DATE" ;;
   }
 
@@ -86,19 +92,25 @@ view: fact_gp_payroll_cycles {
   dimension: payroll_approval_status {
     type: string
     sql: ${TABLE}."PAYROLL_APPROVAL_STATUS" ;;
-    description: "The status of payroll approval action from the client"
+    description: "The payroll approval status, comparing the first payroll approved date by client and the expected approval date. First payroll approved date is the first date the client approved the payroll event"
   }
 
   dimension: payroll_submission_status {
     type: string
-    description: "The status of payroll submission action from the client"
+    description: "The payroll submission status, comparing the first payroll submission date by client and the expected submission date. First payroll submission date is the first date the client submitted the payroll report"
     sql: ${TABLE}."PAYROLL_SUBMISSION_STATUS" ;;
   }
 
-  dimension: payroll_processing_status {
+  dimension: payroll_publishing_status {
     type: string
-    description: "The status of payroll published by PRM"
+    description: "The payroll publishing status, comparing the first payroll published date by PRM and the expected published date. First payroll published date is the first date the PRM published the payroll package on GP Cycle View"
     sql: ${TABLE}."PAYROLL_PUBLISHING_STATUS" ;;
+  }
+
+  dimension: payslip_publishing_status {
+    type: string
+    description: "The payslip publishing status, comparing the first payroll`s payslip published date and the expected payslip publishing date. Payslip published date is the date when a GPPayslip is published and this field consider the first payslip published date for each payroll "
+    sql: ${TABLE}."PAYSLIP_PUBLISHING_STATUS" ;;
   }
 
   dimension: payroll_submission_datediff {
@@ -107,10 +119,10 @@ view: fact_gp_payroll_cycles {
     description: "Date difference between expected_payroll_submission_date and first_payroll_submitted_at"
   }
 
-  dimension: payroll_processing_datediff {
+  dimension: payroll_publishing_datediff {
     type: number
     sql: ${TABLE}."PAYROLL_PUBLISHING_DATEDIFF" ;;
-    description: "TBD"
+    description: "Date difference between expected_payroll_publishing_date and first_payroll_published_at"
   }
 
   dimension: payroll_approval_datediff {
@@ -124,7 +136,7 @@ view: fact_gp_payroll_cycles {
     sql: ${TABLE}."DAYS_TILL_EXPECTED_PAYROLL_SUBMISSION" ;;
   }
 
-  dimension: days_till_expected_payroll_processing {
+  dimension: days_till_expected_payroll_publishing {
     type: number
     sql: ${TABLE}."DAYS_TILL_EXPECTED_PAYROLL_PUBLISHING" ;;
   }
@@ -136,6 +148,7 @@ view: fact_gp_payroll_cycles {
 
   dimension_group: expected_pay {
     type: time
+    datatype: datetime
     timeframes: [
       raw,
       time,
@@ -151,6 +164,7 @@ view: fact_gp_payroll_cycles {
 
   dimension_group: expected_payment_receipt {
     type: time
+    datatype: datetime
     timeframes: [
       raw,
       time,
@@ -161,11 +175,12 @@ view: fact_gp_payroll_cycles {
       year
     ]
     sql: ${TABLE}."EXPECTED_PAYMENT_RECEIPT_DATE" ;;
-    description: "Payment Receipt in payroll calendar"
+    description: "Payment Receipt date in payroll calendar"
   }
 
   dimension_group: expected_payroll_approval {
     type: time
+    datatype: datetime
     timeframes: [
       raw,
       time,
@@ -176,11 +191,12 @@ view: fact_gp_payroll_cycles {
       year
     ]
     sql: ${TABLE}."EXPECTED_PAYROLL_APPROVAL_DATE" ;;
-    description: "Payroll Approval in payroll calendar"
+    description: "Payroll Approval date in payroll calendar"
   }
 
   dimension_group: expected_payroll_funding {
     type: time
+    datatype: datetime
     timeframes: [
       raw,
       time,
@@ -191,11 +207,12 @@ view: fact_gp_payroll_cycles {
       year
     ]
     sql: ${TABLE}."EXPECTED_PAYROLL_FUNDING_DATE" ;;
-    description: "Payroll Funding in payroll calendar"
+    description: "Payroll Funding date in payroll calendar"
   }
 
-  dimension_group: expected_payroll_processing {
+  dimension_group: expected_payroll_publishing {
     type: time
+    datatype: datetime
     timeframes: [
       raw,
       time,
@@ -206,11 +223,12 @@ view: fact_gp_payroll_cycles {
       year
     ]
     sql: ${TABLE}."EXPECTED_PAYROLL_PUBLISHING_DATE" ;;
-    description: "TBD"
+    description: "Payroll Publishing date in payroll calendar"
   }
 
   dimension_group: expected_payroll_submission {
     type: time
+    datatype: datetime
     timeframes: [
       raw,
       time,
@@ -221,11 +239,12 @@ view: fact_gp_payroll_cycles {
       year
     ]
     sql: ${TABLE}."EXPECTED_PAYROLL_SUBMISSION_DATE" ;;
-    description: "Payroll Submission in payroll calendar"
+    description: "Payroll Submission date in payroll calendar"
   }
 
   dimension_group: expected_payslips_published {
     type: time
+    datatype: datetime
     timeframes: [
       raw,
       time,
@@ -241,6 +260,7 @@ view: fact_gp_payroll_cycles {
 
   dimension_group: first_payroll_approved {
     type: time
+    datatype: datetime
     timeframes: [
       raw,
       time,
@@ -254,8 +274,9 @@ view: fact_gp_payroll_cycles {
     description: "First time client approved the payroll package"
   }
 
-  dimension_group: first_payroll_processed {
+  dimension_group: first_payroll_published {
     type: time
+    datatype: datetime
     timeframes: [
       raw,
       time,
@@ -271,6 +292,7 @@ view: fact_gp_payroll_cycles {
 
   dimension_group: first_payroll_submitted {
     type: time
+    datatype: datetime
     timeframes: [
       raw,
       time,
@@ -284,23 +306,10 @@ view: fact_gp_payroll_cycles {
     description: "First time client submitted the payroll report"
   }
 
-  dimension_group: first_payroll_published_at {
-    type: time
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: ${TABLE}."FIRST_PAYROLL_PUBLISHED_AT" ;;
-    description: "First time client published the payroll report"
-  }
 
   dimension_group: first_payslip_published {
     type: time
+    datatype: datetime
     timeframes: [
       raw,
       time,
@@ -316,6 +325,7 @@ view: fact_gp_payroll_cycles {
 
   dimension_group: payroll_event_created {
     type: time
+    datatype: datetime
     timeframes: [
       raw,
       time,
@@ -326,11 +336,12 @@ view: fact_gp_payroll_cycles {
       year
     ]
     sql: ${TABLE}."PAYROLL_EVENT_CREATED_AT" ;;
-    description: "The creation date of payroll"
+    description: "The creation date of payroll event"
   }
 
   dimension_group: last_payslip_published_at {
     type: time
+    datatype: datetime
     timeframes: [
       raw,
       time,
@@ -352,6 +363,11 @@ view: fact_gp_payroll_cycles {
   dimension: is_payroll_entity_setting_active {
     type: yesno
     sql: ${TABLE}."IS_PAYROLL_ENTITY_SETTING_ACTIVE" ;;
+  }
+
+  dimension: payroll_event_type {
+    type: string
+    sql: ${TABLE}."PAYROLL_EVENT_TYPE" ;;
   }
 
   dimension: is_liability_payment_uploaded {
@@ -392,6 +408,7 @@ view: fact_gp_payroll_cycles {
 
   dimension_group: last_payroll_approved {
     type: time
+    datatype: datetime
     timeframes: [
       raw,
       time,
@@ -405,8 +422,9 @@ view: fact_gp_payroll_cycles {
     description: "Last time client approved the payroll package, null if only approved once"
   }
 
-  dimension_group: last_payroll_processed {
+  dimension_group: last_payroll_published {
     type: time
+    datatype: datetime
     timeframes: [
       raw,
       time,
@@ -417,11 +435,12 @@ view: fact_gp_payroll_cycles {
       year
     ]
     sql: ${TABLE}."LAST_PAYROLL_PUBLISHED_AT" ;;
-    description: "TBD"
+    description: "Last time PRM published the payroll package, null if only published once"
   }
 
   dimension_group: last_payroll_submitted {
     type: time
+    datatype: datetime
     timeframes: [
       raw,
       time,
@@ -445,12 +464,6 @@ view: fact_gp_payroll_cycles {
     sql: ${TABLE}."PAYROLL_CYCLE_REFERENCE" ;;
   }
 
-  dimension: payroll_event_id {
-    primary_key: yes
-    type: string
-    sql: ${TABLE}."PAYROLL_EVENT_ID" ;;
-  }
-
   dimension: payroll_legal_entity_id {
     type: number
     sql: ${TABLE}."PAYROLL_LEGAL_ENTITY_ID" ;;
@@ -466,25 +479,25 @@ view: fact_gp_payroll_cycles {
     sql: ${TABLE}."PAYROLL_SETTINGS_ID" ;;
   }
 
-  dimension: hours_from_first_submitted_to_first_published {
+  dimension: hours_between_submitted_to_prm_uploaded {
     type: number
     group_label: "Time Difference Between Payroll Status"
-    description: "WIP DO NOT USE THIS FIELD"
+    description: "Difference in hours between the date of the payroll report submitted by the client and the date the PRM uploaded the packages"
     sql: ${TABLE}."HOURS_BETWEEN_SUBMITTED_TO_PRM_UPLOADED" ;;
   }
 
-  dimension: hours_from_first_published_to_first_processed {
+  dimension: hours_between_prm_uploaded_to_published {
     type: number
     group_label: "Time Difference Between Payroll Status"
-    description: "WIP DO NOT USE THIS FIELD"
+    description: "Difference in hours between the date the PRM uploaded the packages and the date the PRM published the packages"
     sql: ${TABLE}."HOURS_BETWEEN_PRM_UPLOADED_TO_PUBLISHED" ;;
   }
 
-  dimension: hours_from_first_processed_to_first_approved {
+  dimension: hours_between_published_to_approved {
     type: number
     group_label: "Time Difference Between Payroll Status"
-    description: "WIP DO NOT USE THIS FIELD"
-    sql: ${TABLE}."HOURS_BETWEEN_SUBMITTED_TO_PRM_UPLOADED" ;;
+    description: "Difference in hours between the date the PRM published the packages and the date the client approved the payroll event"
+    sql: ${TABLE}."HOURS_BETWEEN_PUBLISHED_TO_APPROVED" ;;
   }
 
 #########################
@@ -493,33 +506,27 @@ view: fact_gp_payroll_cycles {
 
   dimension: is_payroll_submitted {
     type: yesno
-    description: "Boolean flag to identify whether a payroll has SUBMITTED at least one time. A GP Payroll is considered submitted when the action is SUBMIT_REPORT"
+    description: "Boolean flag to identify whether a payroll has been SUBMITTED by client at least one time. A GP Payroll is considered submitted when the action is SUBMIT_REPORT"
     sql: coalesce(${first_payroll_submitted_date} is not null, false) ;;
   }
 
   dimension: is_payroll_published {
     type: yesno
-    description: "Boolean flag to identify whether a payroll has PUBLISHED at least one time. A GP Payroll is considered published when the action is PUBLISHED"
-    sql: coalesce(${first_payroll_published_at_date} is not null, false) ;;
-  }
-
-  dimension: is_payroll_processed {
-    type: yesno
-    description: "Boolean flag to identify whether a payroll has PROCESSED at least one time. A GP Payroll is considered processed when the action is APPROVE"
-    sql: coalesce(${first_payroll_processed_date} is not null, false) ;;
+    description: "Boolean flag to identify whether a payroll has been PUBLISHED at least one time. A GP Payroll is considered published when the action is APPROVE"
+    sql: coalesce(${first_payroll_published_date} is not null, false) ;;
   }
 
   dimension: is_payroll_approved {
     type: yesno
-    description: "Boolean flag to identify whether a payroll has APPROVED at least one time. A GP Payroll is considered approved when the action is SELF_PAYMENT or DEEL_PAYMENT"
+    description: "Boolean flag to identify whether a payroll has been APPROVED by client at least one time. A GP Payroll is considered approved when the action is SELF_PAYMENT or DEEL_PAYMENT"
     sql: coalesce(${first_payroll_approved_date} is not null, false) ;;
   }
 
-  dimension: hours_from_first_published_to_first_approved {
+  dimension: hours_between_submitted_to_approved {
     type: number
     group_label: "Time Difference Between Payroll Status"
-    description: "WIP DO NOT USE THIS FIELD"
-    sql: ${hours_from_first_published_to_first_processed}+${hours_from_first_processed_to_first_approved} ;;
+    description: "Difference in hours between the date the client submitted the payroll report and the date the client approved the payroll event"
+    sql: ${hours_between_submitted_to_prm_uploaded}+${hours_between_prm_uploaded_to_published}+${hours_between_published_to_approved} ;;
   }
 
 ##################

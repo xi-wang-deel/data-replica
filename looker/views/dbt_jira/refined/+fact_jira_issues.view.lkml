@@ -156,6 +156,7 @@ view: +fact_jira_issues {
 
   dimension: release_date_change {
     label: "Change in release date - days"
+    group_label: "GTM"
     type: number
     sql: datediff(day,${latest_release_date_group_date},${first_release_date_group_date});;
     description: "GTM Changed Release Date - Latest Date between original release & Latest"
@@ -169,14 +170,16 @@ view: +fact_jira_issues {
   }
 
   dimension: release_type {
-    label: "GTM Release Type"
+    label: "Release Type Array"
+    group_label: "GTM"
     type: string
     sql: array_to_string(${TABLE}."RELEASE_TYPE", ', ') ;;
     description: "GTM Release Type"
   }
 
   dimension: gtm_stakeholders {
-    label: "GTM Stakeholders"
+    label: "Stakeholders Array"
+    group_label: "GTM"
     type: string
     sql: array_to_string(${TABLE}."STAKEHOLDERS", ', ') ;;
     description: "GTM Stakeholders"
@@ -184,6 +187,7 @@ view: +fact_jira_issues {
 
   dimension: gtm_issue_link {
     type: string
+    group_label: "GTM"
     sql: array_to_string(${TABLE}."CAUSED_BY_ISSUE_KEYS", ', ')  ;;
     html: <a href="http://letsdeel.atlassian.net/browse/{{ value }}" target="_blank"><img src="http://www.google.com/s2/favicons?domain=www.atlassian.com" height=16 width=16> {{ value }}</a> ;;
     label: "View GTM project issue in Jira"
@@ -508,6 +512,7 @@ view: +fact_jira_issues {
 
   dimension: dynamic_timeframe_gtm_released {
     type: string
+    group_label: "GTM"
     description: "Dynamic timeframe which uses a parameter to track the different date aggregations of the GTM Release date"
     sql:
     CASE
@@ -591,7 +596,8 @@ view: +fact_jira_issues {
 
   dimension: gtm_stakeholder_label {
     type: string
-    label: "GTM Stakeholder Label"
+    label: "Stakeholder Label Array"
+    group_label: "GTM"
     sql: CASE WHEN ISSUE_TYPE = 'GTM Task' then LABELS_ARRAY[0]::string end;;
     description: "The tickets stakeholder category - only relates to GTM project."
   }
@@ -1574,7 +1580,8 @@ measure: count_cs_dev_tickets {
 
   measure: count_gtm_successful_releases{
     type: count_distinct
-    label: "GTM Successful Releases"
+    label: "Successful Releases"
+    group_label: "GTM"
     sql: CASE WHEN ${gtm_successful_compliance} = 'Compliant' then ${issue_key} end;;
     description: "Count the total successful GTM releases. We define a successful release which was compliant on the 3 criteria - Product SLA, Product JIRA Governance and Stakeholder JIRA Governance categories."
     filters: {
@@ -1586,7 +1593,8 @@ measure: count_cs_dev_tickets {
 
   measure: count_gtm_unsuccessful_releases{
     type: count_distinct
-    label: "GTM Unsuccessful Releases"
+    label: "Unsuccessful Releases"
+    group_label: "GTM"
     sql: CASE WHEN ${gtm_successful_compliance} = 'Non-compliant' then ${issue_key} end;;
     description: "Count the total Unsuccessful GTM releases. We define an unsuccessful release which was not compliant on any of the 3 criteria - Product SLA, Product JIRA Governance and Stakeholder JIRA Governance categories."
     filters: {
@@ -1598,7 +1606,8 @@ measure: count_cs_dev_tickets {
 
   measure: sum_successful_and_unsuccessful_gtm_releases{
     type: number
-    label: "GTM Successful and Unsuccessful Releases"
+    label: "Successful and Unsuccessful Releases"
+    group_label: "GTM"
     sql: nullif(${count_gtm_successful_releases} + ${count_gtm_unsuccessful_releases},0);;
     description: "The total successful and unsuccessful releases."
   }
@@ -1606,7 +1615,8 @@ measure: count_cs_dev_tickets {
   measure: count_gtm_successful_releases_ratio{
     type: number
     value_format: "0.0%"
-    label: "GTM Successful Releases - Ratio %"
+    label: "Successful Releases - Ratio %"
+    group_label: "GTM"
     sql: ${count_gtm_successful_releases} / ${sum_successful_and_unsuccessful_gtm_releases};;
     description: "Ratio between the successful and total GTM releases"
     drill_fields: [issue_detail*]
@@ -1616,7 +1626,8 @@ measure: count_cs_dev_tickets {
 
   measure: count_gtm_product_sla_compliant{
     type: count_distinct
-    label: "GTM Product SLA Compliant"
+    label: "Product SLA Compliant"
+    group_label: "GTM"
     sql: CASE WHEN ${gtm_product_sla_compliance} = 'Compliant' then ${issue_key} end;;
     description: "Count the total compliant Product SLA compliant GTM Epics."
     filters: {
@@ -1628,7 +1639,8 @@ measure: count_cs_dev_tickets {
 
   measure: count_gtm_product_sla_non_compliant{
     type: count_distinct
-    label: "GTM Product SLA Non-compliant"
+    label: "Product SLA Non-compliant"
+    group_label: "GTM"
     sql: CASE WHEN ${gtm_product_sla_compliance} = 'Non-compliant' then ${issue_key} end;;
     description: "Count the total NON compliant Product SLA compliant GTM Epics."
     filters: {
@@ -1641,7 +1653,8 @@ measure: count_cs_dev_tickets {
   measure: count_gtm_product_sla_compliant_ratio{
     type: number
     value_format: "0.0%"
-    label: "GTM Product SLA Compliant - Ratio %"
+    label: "Product SLA Compliant - Ratio %"
+    group_label: "GTM"
     sql: ${count_gtm_product_sla_compliant} / ${count};;
     description: "Ratio between the GTM Product SLA compliant and total releases"
     drill_fields: [issue_detail*]
@@ -1650,7 +1663,8 @@ measure: count_cs_dev_tickets {
   measure: count_gtm_product_sla_non_compliant_ratio{
     type: number
     value_format: "0.0%"
-    label: "GTM Product SLA Non-compliant - Ratio %"
+    label: "Product SLA Non-compliant - Ratio %"
+    group_label: "GTM"
     sql: ${count_gtm_product_sla_non_compliant} / ${count};;
     description: "Ratio between the GTM Product SLA NON compliant and total releases"
     drill_fields: [issue_detail*]
@@ -1660,7 +1674,8 @@ measure: count_cs_dev_tickets {
 
   measure: count_gtm_stakeholder_governance_compliant{
     type: count_distinct
-    label: "GTM Stakeholder Governance Compliant"
+    label: "Stakeholder Governance Compliant"
+    group_label: "GTM"
     sql: CASE WHEN ${gtm_stakeholder_governance_closed_tickets} = 'Compliant' then ${issue_key} end;;
     description: "Count the total compliant Stakeholder Governance compliant GTM Epics."
     filters: {
@@ -1672,7 +1687,8 @@ measure: count_cs_dev_tickets {
 
   measure: count_gtm_stakeholder_governance_non_compliant{
     type: count_distinct
-    label: "GTM Stakeholder Governance Non-Compliant"
+    label: "Stakeholder Governance Non-Compliant"
+    group_label: "GTM"
     sql: CASE WHEN ${gtm_stakeholder_governance_closed_tickets} = 'Non-compliant' then ${issue_key} end;;
     description: "Count the total NON compliant Stakeholder Governance compliant GTM Epics."
     filters: {
@@ -1685,7 +1701,8 @@ measure: count_cs_dev_tickets {
   measure: count_gtm_stakeholder_governance_compliant_ratio{
     type: number
     value_format: "0.0%"
-    label: "GTM Stakeholder Governance Compliant - Ratio %"
+    label: "Stakeholder Governance Compliant - Ratio %"
+    group_label: "GTM"
     sql: ${count_gtm_stakeholder_governance_compliant} / ${count};;
     description: "Ratio between the GTM Stakeholder Governance compliant and total releases"
     drill_fields: [issue_detail*]
@@ -1694,7 +1711,8 @@ measure: count_cs_dev_tickets {
   measure: count_gtm_stakeholder_governance_non_compliant_ratio{
     type: number
     value_format: "0.0%"
-    label: "GTM Stakeholder Governance Non-compliant - Ratio %"
+    label: "Stakeholder Governance Non-compliant - Ratio %"
+    group_label: "GTM"
     sql: ${count_gtm_stakeholder_governance_non_compliant} / ${count};;
     description: "Ratio between the GTM Stakeholder Governance NON compliant and total releases"
     drill_fields: [issue_detail*]
@@ -1704,7 +1722,8 @@ measure: count_cs_dev_tickets {
 
   measure: count_gtm_stakeholder_governance_team_level_compliant{
     type: count_distinct
-    label: "GTM Stakeholder Governance Team level - Compliant"
+    label: "Stakeholder Governance Team level - Compliant"
+    group_label: "GTM"
     sql: CASE WHEN ${gtm_stakeholder_governance_team_level_compliance} = 'Compliant' then ${issue_key} end;;
     description: "Count the total compliant Stakeholder Governance tickets per GTM release."
     filters: {
@@ -1716,7 +1735,8 @@ measure: count_cs_dev_tickets {
 
   measure: count_gtm_stakeholder_governance_team_level_non_compliant{
     type: count_distinct
-    label: "GTM Stakeholder Governance Team Level - Non-Compliant"
+    label: "Stakeholder Governance Team Level - Non-Compliant"
+    group_label: "GTM"
     sql: CASE WHEN ${gtm_stakeholder_governance_team_level_compliance} = 'Non-compliant' then ${issue_key} end;;
     description: "Count the total NON compliant Stakeholder Governance tickets per GTM release."
     filters: {
@@ -1729,7 +1749,8 @@ measure: count_cs_dev_tickets {
   measure: count_gtm_stakeholder_governance_team_level_compliant_ratio{
     type: number
     value_format: "0.0%"
-    label: "GTM Stakeholder Governance Team Level Compliant - Ratio %"
+    label: "Stakeholder Governance Team Level Compliant - Ratio %"
+    group_label: "GTM"
     sql: ${count_gtm_stakeholder_governance_team_level_compliant} / ${count};;
     description: "Ratio between the GTM Stakeholder Governance compliant tickets and the total GTM stakeholder tickets"
     drill_fields: [issue_detail*]
@@ -1738,7 +1759,8 @@ measure: count_cs_dev_tickets {
   measure: count_gtm_stakeholder_governance_team_level_non_compliant_ratio{
     type: number
     value_format: "0.0%"
-    label: "GTM Stakeholder Governance Team Level Non-compliant - Ratio %"
+    label: "Stakeholder Governance Team Level Non-compliant - Ratio %"
+    group_label: "GTM"
     sql: ${count_gtm_stakeholder_governance_team_level_non_compliant} / ${count};;
     description: "Ratio between the GTM Stakeholder Governance NON compliant tickets and the total GTM stakeholder tickets"
     drill_fields: [issue_detail*]
@@ -1748,7 +1770,8 @@ measure: count_cs_dev_tickets {
 
   measure: count_gtm_product_jira_governance_compliant{
     type: count_distinct
-    label: "GTM Product JIRA Governance Compliant"
+    label: "Product JIRA Governance Compliant"
+    group_label: "GTM"
     sql: CASE WHEN ${gtm_product_governance_compliance} = 'Compliant' then ${issue_key} end;;
     description: "Count the total compliant Product JIRA Governance compliant GTM Epics."
     filters: {
@@ -1760,7 +1783,8 @@ measure: count_cs_dev_tickets {
 
   measure: count_gtm_product_jira_governance_non_compliant{
     type: count_distinct
-    label: "GTM Product JIRA Governance Non-compliant"
+    label: "Product JIRA Governance Non-compliant"
+    group_label: "GTM"
     sql: CASE WHEN ${gtm_product_governance_compliance} = 'Non-compliant' then ${issue_key} end;;
     description: "Count the total compliant Product JIRA Governance NON compliant GTM Epics."
     filters: {
@@ -1773,7 +1797,8 @@ measure: count_cs_dev_tickets {
   measure: count_gtm_product_jira_governance_compliant_ratio{
     type: number
     value_format: "0.0%"
-    label: "GTM Product JIRA Governance Compliant - Ratio %"
+    label: "Product JIRA Governance Compliant - Ratio %"
+    group_label: "GTM"
     sql: ${count_gtm_product_jira_governance_compliant} / ${count};;
     description: "Ratio between the GTM Product JIRA Governance compliant and total releases"
     drill_fields: [issue_detail*]
@@ -1782,7 +1807,8 @@ measure: count_cs_dev_tickets {
   measure: count_gtm_product_jira_governance_non_compliant_ratio{
     type: number
     value_format: "0.0%"
-    label: "GTM Product JIRA Governance Non-compliant - Ratio %"
+    label: "Product JIRA Governance Non-compliant - Ratio %"
+    group_label: "GTM"
     sql: ${count_gtm_product_jira_governance_non_compliant} / ${count};;
     description: "Ratio between the GTM Product JIRA Governance NON compliant and total releases"
     drill_fields: [issue_detail*]

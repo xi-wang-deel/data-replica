@@ -22,8 +22,14 @@ def aws_secret(secret_id: str) -> str:
         return Variable.get(secret_id, default_var="missing")
 
     secret_name = "data/prod/doppler"
-    hook = AwsBaseHook(client_type="secretsmanager")
-    client = hook.get_client_type("secretsmanager", region_name="eu-west-1")
+    hook = None
+    client = None
+    if Variable.get("is_old_airflow", "false") != "true":
+        hook = AwsBaseHook(client_type="secretsmanager", region_name="eu-west-1")
+        client = hook.get_client_type()
+    else:
+        hook = AwsBaseHook(client_type="secretsmanager")
+        client = hook.get_client_type("secretsmanager", region_name="eu-west-1")
     secret_response = client.get_secret_value(SecretId=secret_name)
 
     if "SecretString" not in secret_response:

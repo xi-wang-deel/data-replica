@@ -18,6 +18,14 @@ with int_jira_changelogs as (
     where jc.field_name = 'Status'
 ),
 
+comments as (
+    select
+        id,
+        issue_id,
+        created
+    from {{ ref('stg_jira_deel__comment') }}
+),
+
 issue_field_history as ( -- noqa: PRS
     select
         ifh.value,
@@ -63,18 +71,22 @@ slas as (
             on imh.issue_id = sla.issue_id
 ),
 
-first_status_update_after_breach as (
+first_status_update__and_comment_after_breach as (
     select
         sla.issue_id,
         sla.sla_name,
         sla.sla_breached_at,
-        min(jc.field_updated_at) as first_status_update_after_breach_at
+        min(jc.field_updated_at) as first_status_update_after_breach_at,
+        min(co.created) as first_comment_after_breach_at
 
     from
         slas as sla
         left join int_jira_changelogs as jc
             on jc.issue_id = sla.issue_id
             and jc.field_updated_at > sla.sla_breached_at
+        left join comments as co
+            on co.issue_id = sla.issue_id
+            and co.created > sla.sla_breached_at
     where sla.sla_breached_at is not null
     group by 1, 2, 3
 ),
@@ -93,12 +105,13 @@ final as (
         sla.is_sla_paused,
         sla.sla_breached_at,
         fs.first_status_update_after_breach_at,
+        fs.first_comment_after_breach_at,
         rank() over (partition by sla.issue_id, sla.sla_name order by sla.sla_start_time desc) as sla_interaction_order_asc,
         iff(sla.sla_name = 'Initial product review' and sla_interaction_order_asc != 1, true, false) as is_sla_to_be_filtered --filter_to_exclude_product_team_not_1st_interaction
 
     from
         slas as sla
-        left join first_status_update_after_breach as fs
+        left join first_status_update__and_comment_after_breach as fs
             on fs.issue_id = sla.issue_id
             and fs.sla_name = sla.sla_name
             and fs.sla_breached_at = sla.sla_breached_at

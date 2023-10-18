@@ -5,7 +5,7 @@ models:
     description:  |
       Data Owner: Isin Pesch, Contractor Data Team
 
-      Slack Channel ID: C05BA8N8F70
+      Slack Channel ID: C0609TD9C6N
 
       DEV Owner: Egor Yatsuk, Extra Team
 
@@ -54,7 +54,7 @@ models:
     description: |
       Data Owner: Isin Pesch, Contractor Data Team
 
-      Slack Channel ID: C05BA8N8F70
+      Slack Channel ID: C0609TD9C6N
 
       DEV Owner: Egor Yatsuk, Extra Team
 
@@ -105,7 +105,7 @@ models:
 
       - name: provided_equipment_id
         description: |
-          {{ doc("deel_public_equipment_contracts__provided_equipment_id") }}
+          {{ doc("deel_public_equipment_contracts__equipment_contract_id") }}
 
       - name: completed_at
         description: |
@@ -159,7 +159,7 @@ models:
     description: |
       Data Owner: Isin Pesch, Contractor Data Team
       
-      Slack Channel ID: C05BA8N8F70
+      Slack Channel ID: C0609TD9C6N
 
       DEV Owner: Egor Yatsuk, Extra Team
 
@@ -204,7 +204,7 @@ models:
     description: |
       Data Owner: Isin Pesch, Contractor Data Team
       
-      Slack Channel ID: C05BA8N8F70
+      Slack Channel ID: C0609TD9C6N
 
       DEV Owner: Egor Yatsuk, Extra Team
 
@@ -249,7 +249,7 @@ models:
     description: |
       Data Owner: Isin Pesch, Contractor Data Team
       
-      Slack Channel ID: C05BA8N8F70
+      Slack Channel ID: C0609TD9C6N
 
       DEV Owner: Egor Yatsuk
 
@@ -412,7 +412,7 @@ models:
     description: |
       Data Owner: Isin Pesch, Contractor Data Team
 
-      Slack Channel ID: C05BA8N8F70
+      Slack Channel ID: C0609TD9C6N
 
       DEV Owner: Egor Yatsuk, Extra Team
 
@@ -466,7 +466,7 @@ models:
     description: |
       Data Owner: Isin Pesch, Contractor Data Team
       
-      Slack Channel ID: C05BA8N8F70
+      Slack Channel ID: C0609TD9C6N
 
       DEV Owner: Egor Yatsuk, Extra Team
 
@@ -518,3 +518,117 @@ models:
       - name: contract_type_attached
         description: |
           {{ doc("travel_insurance_activity__contract_type_attached") }}
+
+  - name: provided_equipments
+    description: |
+      Data Owner: Isin Pesch, Contractor Data Team
+      
+      Slack Channel ID: C0609TD9C6N
+
+      DEV Owner: Egor Yatsuk, Extra Team
+
+      Table for storing information about provided equipments and their contracts.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("deel_public_equipments__equipment_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: equipment_id
+        description: |
+          {{ doc("deel_public_equipments__equipment_id") }}
+
+      - name: equipment_contract_id
+        description: |
+          {{ doc("deel_public_equipment_contracts__equipment_contract_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("all_contracts_activity__organization_id") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("deel_public_equipment_contracts__contract_id") }}
+
+      - name: contract_type_group
+        description: |
+          {{ doc("all_contracts_activity__contract_type_group") }}
+
+      - name: contract_type_main
+        description: |
+          {{ doc("all_contracts_activity__contract_type_main") }}  
+
+      - name: is_shielded
+        description: |    
+          {{ doc("all_contracts_activity__is_shielded") }} 
+
+      - name: is_premium
+        description: |
+          {{ doc("provided_equipments__is_premium") }}  
+
+      - name: type
+        description: |
+          {{ doc("deel_public_equipments__type") }}
+
+      - name: model
+        description: |
+          {{ doc("deel_public_equipments__model") }}
+
+      - name: serial_number
+        description: |
+          {{ doc("deel_public_equipments__serial_number") }}
+
+      - name: note
+        description: |
+          {{ doc("deel_public_equipments__note") }}
+
+      - name: rejection_note
+        description: |
+          {{ doc("deel_public_equipments__rejection_note") }}
+
+      - name: equipment_status
+        description: |
+          {{ doc("deel_public_equipments__status") }}
+
+      - name: equipment_contract_status
+        description: |
+          {{ doc("deel_public_equipment_contracts__status") }}
+
+      - name: equipment_contract_type
+        description: |
+          {{ doc("deel_public_equipment_contracts__type") }}
+
+      - name: lost_notes
+        description: |
+          {{ doc("deel_public_equipments__lost_notes") }}
+
+      - name: has_modification
+        description: |
+          {{ doc("deel_public_equipments__has_modification") }}
+
+      - name: show_on_agreement
+        description: |
+          {{ doc("deel_public_equipments__show_on_agreement") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_public_equipments__created_at") }}
+
+      - name: equipment_contract_created_at
+        description: |
+          {{ doc("deel_public_equipment_contracts__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_public_equipments__updated_at") }}
+
+      - name: deleted_at
+        description: |
+          {{ doc("deel_public_equipments__deleted_at") }}
+
+      - name: lost_at
+        description: |
+          {{ doc("deel_public_equipments__lost_at") }}

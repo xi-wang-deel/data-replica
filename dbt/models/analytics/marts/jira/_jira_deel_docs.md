@@ -389,7 +389,11 @@ Custom logic to flag if an OPS Resolution SLA was breached
 Custom logic to flag if an OPS SLA was breached
 {% enddocs %}
 
+{% docs fact_jira_issues__verification_oshd_tier %}
+{% enddocs %}
 
+{% docs fact_jira_issues__documents_oshd_tier %}
+{% enddocs %}
 
 # fact_jira_issues_changelog
 

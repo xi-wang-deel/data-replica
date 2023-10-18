@@ -50,27 +50,27 @@ def snowflake_connection(
         }
 
     else:
-        if Variable.get("is_old_airflow", "false") != "true":
-            pk_content = aws_secret("SNOWFLAKE_AIRFLOW_USER_PRIVATE_KEY")
-            passphrase = aws_secret("SNOWFLAKE_AIRFLOW_USER_PRIVATE_KEY_PASSPHRASE")
-            pk = get_private_key(
-                key_path="", passphrase=passphrase, key_content=pk_content
-            )
-            config = {
-                "user": aws_secret("SNOWFLAKE_AIRFLOW_USER"),
-                "account": aws_secret("SNOWFLAKE_ACCOUNT"),
-                "private_key": pk,
-                "database": database,
-                "warehouse": warehouse,
-            }
-        else:
-            config = {
-                "user": snowflake_config.login,
-                "password": snowflake_config.password,
-                "account": snowflake_extra["account"] + "." + snowflake_extra["region"],
-                "database": database,
-                "warehouse": warehouse,
-            }
+        # if Variable.get("is_old_airflow", "false") != "true":
+        #     pk_content = aws_secret("SNOWFLAKE_AIRFLOW_USER_PRIVATE_KEY")
+        #     passphrase = aws_secret("SNOWFLAKE_AIRFLOW_USER_PRIVATE_KEY_PASSPHRASE")
+        #     pk = get_private_key(
+        #         key_path="", passphrase=passphrase, key_content=pk_content
+        #     )
+        #     config = {
+        #         "user": aws_secret("SNOWFLAKE_AIRFLOW_USER"),
+        #         "account": aws_secret("SNOWFLAKE_ACCOUNT"),
+        #         "private_key": pk,
+        #         "database": database,
+        #         "warehouse": warehouse,
+        #     }
+        # else:
+        config = {
+            "user": snowflake_config.login,
+            "password": snowflake_config.password,
+            "account": snowflake_extra["account"] + "." + snowflake_extra["region"],
+            "database": database,
+            "warehouse": warehouse,
+        }
     return snowflake.connector.connect(**config)
 
 
@@ -84,7 +84,9 @@ def get_private_key(key_path: str, passphrase: str, key_content: str = "") -> by
             )
     else:
         p_key = serialization.load_pem_private_key(
-            key_content, password=passphrase.encode(), backend=default_backend()
+            key_content.encode(),
+            password=passphrase.encode(),
+            backend=default_backend(),
         )
 
     pk = p_key.private_bytes(

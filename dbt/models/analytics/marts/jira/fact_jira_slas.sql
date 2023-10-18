@@ -30,7 +30,8 @@ select
     js.sla_start_time,
     js.sla_stop_time,
     js.sla_breached_at,
-    js.first_status_update_after_breach_at
+    js.first_status_update_after_breach_at,
+    js.first_comment_after_breach_at
 
     -- Semi-structured data
 

@@ -93,7 +93,7 @@ explore: fact_gp_employments_activity {
   }
 
   join: dim_gp_entities {
-    view_label: ""
+    view_label: "GP Entities"
     type: left_outer
     relationship: many_to_one
     sql_on: ${fact_gp_employments_activity.payroll_legal_entity_id} = ${dim_gp_entities.payroll_legal_entity_id} ;;
@@ -128,6 +128,12 @@ explore: fact_gp_employments_activity {
     sql_on: ${dim_gp_employments.contractor_profile_id} = ${dim_profile.profile_id} ;;
   }
 
+  join: fact_gp_payroll_cycles {
+    view_label: "GP Payroll Cycles"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_gp_payroll_cycles.payroll_event_id} = ${fact_gp_employments_activity.payroll_event_id};;
+  }
 }
 
 explore: fact_gp_offcycle_payroll_requests {

@@ -90,6 +90,13 @@ view: fact_gp_employments_activity {
     sql: ${TABLE}."CONTRACTOR_PROFILE_ID" ;;
   }
 
+  dimension: payroll_event_id {
+    group_label: "ID"
+    description: "FK ID to payroll event tables."
+    type: number
+    sql: ${TABLE}."PAYROLL_EVENT_ID" ;;
+  }
+
 #########################
 #---CUSTOM DIMENSIONS---#
 #########################

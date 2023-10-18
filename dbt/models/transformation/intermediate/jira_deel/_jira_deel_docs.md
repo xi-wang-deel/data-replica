@@ -87,6 +87,13 @@ GTM Release Type
 GTM Stakeholders
 {% enddocs %}
 
+{% docs int_jira_deel_issues__flag_if_any_of_the_following_apply_to_your_release %}
+GTM Project: GTM Project Flag if any of the following apply to your release details  -
+label: Flag if any of the following apply to your release
+Source: JIRA customfield_13878 -
+Business Owner: Ivan Ivanko.
+{% enddocs %}
+
 {% docs int_jira_deel_issues__gtm_product_sla_compliance %}
 his field is one out of three responsible to define the Successful GTM compliance epic. It relates to when product provids documentation, confirms and involves stakeholders on time as per process's mandatory notice periods.
 {% enddocs %}
@@ -122,6 +129,90 @@ This field is used only in the GTM JIRA project and with it we can identify on t
 {% docs int_jira_deel_issues__gtm_product_team %}
 The GTM Product team
 {% enddocs %}
+
+{% docs int_jira_deel_issues__gtm_release_type %}
+GTM Project: Release Type  -
+label: Release Type
+Source: JIRA customfield_13863 -
+Business Owner: Ivan Ivanko.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__gtm_rollout_plan %}
+GTM Project: Rollout Plan -
+label: Rollout Plan
+Source: JIRA customfield_13864 -
+Business Owner: Ivan Ivanko.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__gtm_product_director %}
+GTM Project: Product Director -
+label: Product Director
+Source: JIRA customfield_13930 -
+Business Owner: Ivan Ivanko.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__gtm_product_ops_manager %}
+GTM Project: Product Ops Manager -
+label: Product Ops Manager
+Source: JIRA customfield_13929 -
+Business Owner: Ivan Ivanko.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__gtm_success_metric %}
+GTM Project: Success Metric -
+label: Success Metric
+Source: JIRA customfield_13840 -
+Business Owner: Ivan Ivanko.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__gtm_looker_metric %}
+GTM Project: Looker Metric -
+label: Looker Metric
+Source: JIRA customfield_13844 -
+Business Owner: Ivan Ivanko.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__gtm_success_status %}
+GTM Project: Success Status -
+label: Success Status
+Source: JIRA customfield_13842 -
+Business Owner: Ivan Ivanko.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__gtm_who_is_impacted %}
+GTM Project: Who is Impacted? -
+label: Who is Impacted?
+Source: JIRA customfield_13868 -
+Business Owner: Ivan Ivanko.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__gtm_who_is_impacted_additional_details %}
+GTM Project: Who is Impacted Additional Details -
+label: Who is Impacted Additional Details
+Source: JIRA customfield_13962 -
+Business Owner: Ivan Ivanko.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__gtm_who_is_not_impacted %}
+GTM Project: Who is not Impacted? -
+label: Who is not Impacted?
+Source: JIRA customfield_13869 -
+Business Owner: Ivan Ivanko.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__gtm_rollout_plan_details %}
+GTM Project: Rollout Plan Details -
+label: Rollout Plan Details
+Source: JIRA customfield_13867 -
+Business Owner: Ivan Ivanko.
+{% enddocs %} 
+
+{% docs int_jira_deel_issues__gtm_confirm_if_any_implications_associated %}
+GTM Project: Confirm Implications Associated -
+label: Confirm if any Finance/Legal/GDPR implications associated with this release
+Source: JIRA customfield_13870 -
+Business Owner: Ivan Ivanko.
+{% enddocs %} 
 
 {% docs int_jira_deel_issues__gm_contract_id %}
 Contract ID for visa being serviced by Global Mobility.
@@ -1228,6 +1319,13 @@ Source: JIRA  -customfield_13819-
 Business Owner: .
 {% enddocs %}
 
+{% docs int_jira_deel_issues__oshd_select_type_of_ticket %}
+Service Desk: Select Ticket Type: Bug or Product Request -
+label: Please select type of ticket -
+Source: JIRA  -customfield_13923- 
+Business Owner: Eugene Shulitskyi.
+{% enddocs %}
+
 {% docs int_jira_deel_issues__global_mobility_quarter %}
 Service Desk: Global Mobility Quarter -
 Source: JIRA  -customfield_13517- 
@@ -1564,11 +1662,6 @@ Source: JIRA  - Many -
 Business Owner: .
 {% enddocs %}
 
-
-
-
-
-
 # int_jira_deel_oshd_tier_mapping
 
 {% docs int_jira_deel_oshd_tier_mapping__fintech_and_connectivity_team %}
@@ -1631,63 +1724,67 @@ Business Owner: .
 {% docs int_jira_deel_oshd_tier_mapping__eor_oshd_tier %}
 {% enddocs %}
 
+{% docs int_jira_deel_oshd_tier_mapping__documents_oshd_tier %}
+{% enddocs %}
 
+{% docs int_jira_deel_oshd_tier_mapping__verification_oshd_tier %}
+{% enddocs %}
 
+# int_jira_deel_slas
 
-
-
-
-# int_jira__deel_slas
-
-{% docs int_jira__deel_slas__sla_name %}
+{% docs int_jira_deel_slas__sla_name %}
 Name of the SLA applied.
 {% enddocs %}
 
-{% docs int_jira__deel_slas__sla_start_time %}
+{% docs int_jira_deel_slas__sla_start_time %}
 Timestamp that Considers latest Creation/Reopening Date to start timing SLA Calculation.
 {% enddocs %}
 
-{% docs int_jira__deel_slas__sla_stop_time %}
+{% docs int_jira_deel_slas__sla_stop_time %}
 Stops Timestamp for SLA Calculation.
 {% enddocs %}
 
-{% docs int_jira__deel_slas__is_sla_breached %}
+{% docs int_jira_deel_slas__is_sla_breached %}
 True if SLA was breached.
 {% enddocs %}
 
-{% docs int_jira__deel_slas__sla_goal_duration_hs %}
+{% docs int_jira_deel_slas__sla_goal_duration_hs %}
 Indicates SLA completion target in hours.
 {% enddocs %}
 
-{% docs int_jira__deel_slas__sla_remaining_time_hs %}
+{% docs int_jira_deel_slas__sla_remaining_time_hs %}
 Indicates remaining hours until the SLA is breached.
 {% enddocs %}
 
-{% docs int_jira__deel_slas__elapsed_time_business_hs_open %}
+{% docs int_jira_deel_slas__elapsed_time_business_hs_open %}
 Spent business hours until the SLA clock was stopped.
 {% enddocs %}
 
-{% docs int_jira__deel_slas__elapsed_time_calendar_hs_open %}
+{% docs int_jira_deel_slas__elapsed_time_calendar_hs_open %}
 Spent hours until the SLA clock was stopped.
 {% enddocs %}
 
-{% docs int_jira__deel_slas__is_sla_paused %}
+{% docs int_jira_deel_slas__is_sla_paused %}
 True if SLA is currently paused.
 {% enddocs %}
 
-{% docs int_jira__deel_slas__sla_breached_at %}
+{% docs int_jira_deel_slas__sla_breached_at %}
 SLA breach time, Only registered for SLAs with breach tag used accross all SOP projects:  Total Processing Time, Pending Requestor SLA, L3 Processing Time.
 {% enddocs %}
 
-{% docs int_jira__deel_slas__first_status_update_after_breach_at %}
+{% docs int_jira_deel_slas__first_status_update_after_breach_at %}
 First Status Update Timestamp after SLA breach took place. Only registered for SLAs with breach tag used accross all SOP projects:  Total Processing Time, Pending Requestor SLA, L3 Processing Time.
 {% enddocs %}
 
-{% docs int_jira__deel_slas__sla_interaction_order_asc %}
+{% docs int_jira_deel_slas__first_comment_after_breach_at %}
+First Comment Timestamp after SLA breach took place. Only registered for SLAs with breach tag used accross all SOP projects:  Total Processing Time, Pending Requestor SLA, L3 Processing Time.
+{% enddocs %}
+
+{% docs int_jira_deel_slas__sla_interaction_order_asc %}
 Data Team Rank function to track each SLA interaction per Issue ID.
 {% enddocs %}
 
-{% docs int_jira__deel_slas__is_sla_to_be_filtered %}
+{% docs int_jira_deel_slas__is_sla_to_be_filtered %}
 Data Team Rank Filter to remove unwanted SLA interactions.
 {% enddocs %}
 
