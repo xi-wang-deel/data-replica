@@ -12,7 +12,9 @@ models:
         https://www.docs.developers.amplitude.com/data/sources/snowflake/#user-properties
         
         Each row will have one column with an user_id, and one with mappings of the user's current properties 
-        based on dim_user.
+        based on dim_user model. This model utilizes the the user_id instead of the profile_id because the data
+        is going to be matched with Amplitude data at an user account level which can contain multiple profiles 
+        under it.
 
       columns:
       - name: user_id
