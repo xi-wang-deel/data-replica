@@ -141,13 +141,13 @@ models:
       - name: company_country
         description: "Country of the employment where registered"
 
-      - name: actual_start_date
+      - name: actual_start_at
         description: 'Actual start date of a contract - either late start date if applicable or start date'
 
-      - name: desired_end_date
+      - name: desired_end_at
         description: 'Requested termination date of contract'
 
-      - name: end_date
+      - name: end_at
         description: 'End date of a contract derived from the last active SOW.'
 
       - name: salary
@@ -170,7 +170,6 @@ models:
 
       - name: benefits_operations_log
         description: "Number of benefits_operations_log jira tickets associated to that organization."
-
 
       - name: client_escalation
         description: "Number of client_escalation jira tickets associated to that organization."
