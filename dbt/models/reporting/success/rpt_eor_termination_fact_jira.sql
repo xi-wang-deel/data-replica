@@ -11,7 +11,8 @@
 
 -- Description:
 -- This report is ingested into looker as an explore
--- This report is used to provide data on eor terminations and jira tickets associated with the termination per org
+-- This report is used to provide data on eor terminations
+-- and jira tickets associated with the termination per org
 
 with eor_termination as ( -- get eor termination data on contract level
     select distinct
@@ -57,18 +58,39 @@ dim_org as ( -- get org level data
 ),
 
 
-jira_tickets as ( -- get the no. jira tickets associated with an org for each issue_type
+-- get the no. jira tickets associated with an org for each issue_type
+jira_tickets as (
     select
         opsf_org_id as organization_id,
-        count(case when issue_type = 'Benefits Operations Log' then issue_type end) as benefits_operations_log,
-        count(case when issue_type = 'Client Escalation' then issue_type end) as client_escalation,
-        count(case when issue_type = 'General Operations Log' then issue_type end) as general_operations_log,
-        count(case when issue_type = 'GP Operations Log' then issue_type end) as gp_operations_log,
-        count(case when issue_type = 'HRX Operations Log' then issue_type end) as hrx_operations_log,
-        count(case when issue_type = 'Operational Excellence' then issue_type end) as operational_excellence,
-        count(case when issue_type = 'Sales Ops Feedback' then issue_type end) as sales_ops_feedback,
-        count(case when issue_type = 'Scale Client Escalations' then issue_type end) as scale_client_escalations,
-        count(case when issue_type = 'Success Ops Feedback' then issue_type end) as success_ops_feedback
+        count(
+            case when issue_type = 'Benefits Operations Log' then issue_type end
+        ) as benefits_operations_log,
+        count(
+            case when issue_type = 'Client Escalation' then issue_type end
+        ) as client_escalation,
+        count(
+            case when issue_type = 'General Operations Log' then issue_type end
+        ) as general_operations_log,
+        count(
+            case when issue_type = 'GP Operations Log' then issue_type end
+        ) as gp_operations_log,
+        count(
+            case when issue_type = 'HRX Operations Log' then issue_type end
+        ) as hrx_operations_log,
+        count(
+            case when issue_type = 'Operational Excellence' then issue_type end
+        ) as operational_excellence,
+        count(
+            case when issue_type = 'Sales Ops Feedback' then issue_type end
+        ) as sales_ops_feedback,
+        count(
+            case
+                when issue_type = 'Scale Client Escalations' then issue_type
+            end
+        ) as scale_client_escalations,
+        count(
+            case when issue_type = 'Success Ops Feedback' then issue_type end
+        ) as success_ops_feedback
     from {{ ref('fact_jira_issues') }}
     where organization_id is not null
         and project_key = 'POST'
