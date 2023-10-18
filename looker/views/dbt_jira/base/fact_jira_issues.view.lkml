@@ -1831,6 +1831,26 @@ dimension_group: sla_start_timer{
                   Business Owner: Jaafar Al Tell"
   }
 
+  dimension: rr_score_accuracy {
+    type: string
+    label: "Risk Score Accuracy"
+    group_label: "Risk Reporting"
+    sql: ${TABLE}.rr_score_accuracy ;;
+    description: "RR Project: Risk Score Accuracy  -
+                  Source: JIRA customfield_13921 -
+                  Business Owner: Jaafar Al Tell"
+  }
+
+  dimension: rr_quality_of_context {
+    type: string
+    label: "Quality of Context Provided on Risk"
+    group_label: "Risk Reporting"
+    sql: ${TABLE}.rr_quality_of_context ;;
+    description: "RR Project: Quality of Context Provided on Risk  -
+                  Source: JIRA customfield_13922 -
+                  Business Owner: Jaafar Al Tell"
+  }
+
 ################################
 #  PRODUCT FEEDBACK DIMENSIONS  #
 ################################

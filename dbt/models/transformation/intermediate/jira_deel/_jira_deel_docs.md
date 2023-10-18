@@ -451,6 +451,20 @@ Source: JIRA  -customfield_13678 -
 Business Owner: Jaafar Al Tell.
 {% enddocs %}
 
+{% docs int_jira_deel_issues__rr_score_accuracy %}
+RR Project: Risk Reporting Project Risk Score Accuracy -
+label: Risk Score Accuracy - 
+Source: JIRA  -customfield_13921 - 
+Business Owner: Jaafar Al Tell.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__rr_quality_of_context %}
+RR Project: Risk Reporting Project Quality of Context Provided on Risk -
+label: Quality of Context Provided on Risk - 
+Source: JIRA  -customfield_13922 - 
+Business Owner: Jaafar Al Tell.
+{% enddocs %}
+
 {% docs int_jira_deel_issues__cxaa_request_type %}
 CXAA Project: Request Type -
 label: Automations Request Type - 

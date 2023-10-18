@@ -2,7 +2,7 @@ version: 2
 
 models:
 
-  - name: int_jira_deel_changelogs
+  - name: int_jira_deel__changelogs
     description: |
       Data Owner: Javier Gamboa
       
@@ -53,7 +53,7 @@ models:
         description: |
           {{ doc("jira_deel_user__name") }}
 
-  - name: int_jira_deel_issues
+  - name: int_jira_deel__issues
     description: |
       Data Owner: Javier Gamboa
       
@@ -486,6 +486,14 @@ models:
       - name: rr_number_of_due_date_extensions
         description: |
           {{ doc("int_jira_deel_issues__rr_number_of_due_date_extensions") }}
+
+      - name: rr_score_accuracy
+        description: |
+          {{ doc("int_jira_deel_issues__rr_score_accuracy") }}
+
+      - name: rr_quality_of_context
+        description: |
+          {{ doc("int_jira_deel_issues__rr_quality_of_context") }}
 
       - name: cxaa_request_type
         description: |
@@ -1215,7 +1223,7 @@ models:
         description: |
           {{ doc("int_jira_deel_issues__ea_redlining_contract_oid") }}
 
-  - name: int_jira_deel_oshd_tier_mapping
+  - name: int_jira_deel__oshd_tier_mapping
     description: |
       Data Owner: Daniel Horvath
       
@@ -1321,7 +1329,7 @@ models:
         description: |
           {{ doc("int_jira_deel_oshd_tier_mapping__documents_oshd_tier") }}
 
-  - name: int_jira_deel_slas
+  - name: int_jira_deel__slas
     description: |
       Data Owner: Javier Gamboa
       
@@ -1394,7 +1402,7 @@ models:
         description: |
           {{ doc("int_jira_deel_slas__is_sla_to_be_filtered") }}
 
-  - name: int_jira_deel_sprints_history
+  - name: int_jira_deel__sprints_history
     description: |
       Data Owner: Javier Gamboa
       

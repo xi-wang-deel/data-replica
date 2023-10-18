@@ -885,6 +885,14 @@ models:
           description: |
             {{ doc("int_jira_deel_issues__rr_number_of_due_date_extensions") }}
 
+        - name: rr_score_accuracy
+          description: |
+            {{ doc("int_jira_deel_issues__rr_score_accuracy") }}
+
+        - name: rr_quality_of_context
+          description: |
+            {{ doc("int_jira_deel_issues__rr_quality_of_context") }}
+
         - name: cxaa_request_type
           description: |
             {{ doc("int_jira_deel_issues__cxaa_request_type") }}
