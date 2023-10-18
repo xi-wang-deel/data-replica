@@ -588,6 +588,14 @@ view: salesforce_prospects {
     drill_fields: [drill_set*]
   }
 
+  measure: avg_hours_mql_to_swl {
+    description: "Average time in hours between a prospect being Marketing Qualified until they get status Sales Working"
+    group_label: "Timing"
+    type: average
+    sql: datediff('hours', ${marketing_qualified_raw}, ${sales_working_raw}) ;;
+    value_format_name: decimal_1
+  }
+
   set: drill_set {
     fields: [
       lead_id,

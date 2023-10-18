@@ -118,6 +118,12 @@ view: salesforce_opportunities {
     sql: ${TABLE}."LOSS_DETAIL" ;;
   }
 
+  dimension: competitor_detail {
+    group_label: "Loss Reason/Details"
+    type: string
+    sql: ${TABLE}."COMPETITOR_DETAIL" ;;
+  }
+
   dimension: product_code_list {
     group_label: "Opportunity Products"
     description: "List of products that are related to opportunity"
@@ -526,6 +532,7 @@ view: salesforce_opportunities {
   set: drill_set {
     fields: [opportunity_name, opportunity_created_date, sales_qualified_date, opportunity_close_date, opportunity_owner_id, stage_name, opportunity_sdr_owner_id]
   }
+
 
   ########################
   #---DYNAMIC MEASURES---#
