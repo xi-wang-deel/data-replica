@@ -84,43 +84,43 @@ vitally_accounts as ( -- get vitally data
 
 final as (
     select
-        eorc.contract_id,
-        fact.organization_id,
-        fact.employee_name,
-        eorc.employment_country,
-        org.company_name,
-        org.company_country,
-        eorc.actual_start_date,
-        eort.desired_end_date,
-        eort.end_date,
-        eorc.salary,
-        eorc.management_fee_usd,
-        eorc.eor_management_commission,
-        eort.request_step__reason,
-        eort.request_step__additional_reason,
-        eort.request_step__reason_detail,
-        jira.benefits_operations_log,
-        jira.client_escalation,
-        jira.general_operations_log,
-        jira.gp_operations_log,
-        jira.hrx_operations_log,
-        jira.operational_excellence,
-        jira.sales_ops_feedback,
-        jira.scale_client_escalations,
-        jira.success_ops_feedback,
-        vit.latest_saas_change
+        eorct.contract_id,
+        facts.organization_id,
+        facts.employee_name,
+        eorct.employment_country,
+        dimorg.company_name,
+        dimorg.company_country,
+        eorct.actual_start_date,
+        eortm.desired_end_date,
+        eortm.end_date,
+        eorct.salary,
+        eorct.management_fee_usd,
+        eorct.eor_management_commission,
+        eortm.request_step__reason,
+        eortm.request_step__additional_reason,
+        eortm.request_step__reason_detail,
+        jiras.benefits_operations_log,
+        jiras.client_escalation,
+        jiras.general_operations_log,
+        jiras.gp_operations_log,
+        jiras.hrx_operations_log,
+        jiras.operational_excellence,
+        jiras.sales_ops_feedback,
+        jiras.scale_client_escalations,
+        jiras.success_ops_feedback,
+        vitally.latest_saas_change
 
-    from eor_termination as eort
-        left join eor_contracts as eorc
-            on eort.eor_contract_id = eorc.eor_contract_id
-        left join fact_contracts as fact
-            on eorc.contract_id = fact.contract_id
-        left join dim_org as org
-            on fact.organization_id = org.organization_id
-        left join jira_tickets as jira
-            on fact.organization_id = jira.organization_id
-        left join vitally_accounts as vit
-            on fact.organization_id = vit.organization_id
+    from eor_termination as eortm
+        left join eor_contracts as eorct
+            on eortm.eor_contract_id = eorct.eor_contract_id
+        left join fact_contracts as facts
+            on eorct.contract_id = facts.contract_id
+        left join dim_org as dimorg
+            on facts.organization_id = dimorg.organization_id
+        left join jira_tickets as jiras
+            on facts.organization_id = jiras.organization_id
+        left join vitally_accounts as vitally
+            on facts.organization_id = vitally.organization_id
 )
 
 select *
