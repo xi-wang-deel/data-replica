@@ -313,7 +313,7 @@ aliasing = explicit
 aliasing = explicit
 
 [sqlfluff:rules:aliasing.length]
-min_alias_length = 5
+min_alias_length = 1
 max_alias_length = None
 
 [sqlfluff:rules:aliasing.forbid]
@@ -394,8 +394,8 @@ force_enable = False
 
 [sqlfluff:rules:layout.long_lines]
 # Line length
-ignore_comment_lines = False
-ignore_comment_clauses = False
+ignore_comment_lines = True
+ignore_comment_clauses = True
 
 [sqlfluff:rules:layout.select_targets]
 wildcard_policy = single
