@@ -39,6 +39,31 @@ view: fact_emails {
     sql: ${TABLE}."EMAIL_ORGANIZATION_NAME" ;;
   }
 
+  dimension: email_template_description {
+    type: string
+    sql: ${TABLE}."EMAIL_TEMPLATE_DESCRIPTION" ;;
+  }
+
+  dimension: email_template_audience {
+    type: string
+    sql: ${TABLE}."EMAIL_TEMPLATE_AUDIENCE" ;;
+  }
+
+  dimension: email_template_owner_team {
+    type: string
+    sql: ${TABLE}."EMAIL_TEMPLATE_OWNER_TEAM" ;;
+  }
+
+  dimension: email_template_delete_reason {
+    type: string
+    sql: ${TABLE}."EMAIL_TEMPLATE_DELETE_REASON" ;;
+  }
+
+  dimension: is_template_disabled {
+    type: yesno
+    sql: ${TABLE}."IS_TEMPLATE_DISABLED" ;;
+  }
+
   dimension_group: email_bounced {
     type: time
     timeframes: [
