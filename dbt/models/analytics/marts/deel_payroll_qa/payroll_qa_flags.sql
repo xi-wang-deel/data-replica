@@ -12,10 +12,9 @@
 }}
 
 with dim_date as (
-    select
-        date as calendar_date
+    select date as calendar_date
     from {{ ref('dim_date') }}
-    where date between '2023-08-01' and current_date() -- starting in Aug-23 to have the total active contracts in the month
+    where date between '2023-08-16' and current_date() -- 2023-08-16 is the first entry for payroll qa model
 ),
 
 payroll_qa_flag as (
@@ -99,13 +98,13 @@ final as (
 
     from dim_date
         left join payroll_qa_flag
-            on payroll_qa_flag.created_at::date = dim_date.calendar_date
+            on dim_date.calendar_date = payroll_qa_flag.created_at::date
         left join daily_active_contracts
-            on daily_active_contracts.date = dim_date.calendar_date
+            on dim_date.calendar_date = daily_active_contracts.date
         left join weekly_active_contracts
-            on weekly_active_contracts.week = dim_date.calendar_date
+            on dim_date.calendar_date = weekly_active_contracts.week
         left join monthly_active_contracts
-            on monthly_active_contracts.month = dim_date.calendar_date
+            on dim_date.calendar_date = monthly_active_contracts.month
 )
 
 select *
