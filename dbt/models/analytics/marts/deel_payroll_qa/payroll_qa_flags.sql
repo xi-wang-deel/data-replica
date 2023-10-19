@@ -98,7 +98,7 @@ final as (
 
     from dim_date
         left join payroll_qa_flag
-            on dim_date.calendar_date = payroll_qa_flag.created_at::date
+            on payroll_qa_flag.created_at::date = dim_date.calendar_date
         left join daily_active_contracts
             on dim_date.calendar_date = daily_active_contracts.date
         left join weekly_active_contracts
