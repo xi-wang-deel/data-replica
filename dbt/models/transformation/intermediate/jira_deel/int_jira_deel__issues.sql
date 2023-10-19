@@ -56,7 +56,8 @@
                                'customfield_10513', 'customfield_13780', 'customfield_10429', 'customfield_13819', 'customfield_13799',
                                 'customfield_13923', 'customfield_13863', 'customfield_13864', 'customfield_13930', 'customfield_13929',
                                'customfield_13840', 'customfield_13844', 'customfield_13842', 'customfield_13868', 'customfield_13962',
-                               'customfield_13869', 'customfield_13867', 'customfield_13870', 'customfield_13921', 'customfield_13922') %}
+                               'customfield_13869', 'customfield_13867', 'customfield_13870', 'customfield_13921', 'customfield_13922',
+                                'customfield_14013', 'customfield_14014', 'customfield_14015') %}
 
 {% set oshd_subcategory_field_id_list = ('customfield_10463', 'customfield_10445', 'customfield_10446', 'customfield_10458', 'customfield_10439',
                                          'customfield_10460', 'customfield_10461', 'customfield_10440', 'customfield_10443', 'customfield_10462',
@@ -448,6 +449,10 @@ active_issue_field_history_fields as ( --retrieve all active_issue_field_history
         min(iff(active_fh.field_id = 'customfield_11226', field_opt.field_option_name, null)) as does_the_fix_require_deployment,
         min(iff(active_fh.field_id = 'customfield_10310', field_opt.field_option_name, null)) as payroll_month,
         min(iff(active_fh.field_id = 'customfield_10903', field_opt.field_option_name, null)) as payroll_year,
+        --gsc_project
+        min(iff(active_fh.field_id = 'customfield_14013', field_opt.field_option_name, null)) as gsc_okr_type,
+        min(iff(active_fh.field_id = 'customfield_14014', active_fh.value, null)) as gsc_weekly_score,
+        min(iff(active_fh.field_id = 'customfield_14015', active_fh.value, null)) as gsc_weekly_score_week,
         --other_projects
         min(iff(active_fh.field_id = 'customfield_10079', field_opt.field_option_name, null)) as bug_discovered_on, --name bug_discovery as bd
         --manual_redlines_ea_change_required as mrecr
@@ -1039,6 +1044,10 @@ final as ( -- final to combine all CTEs
         aifhf.payroll_month,
         aifhf.payroll_year,
         iff(aimfhf.psd_quality_label_reason = '', null, aimfhf.psd_quality_label_reason) as psd_quality_label_reason,
+        --gsc_project
+        aifhf.gsc_okr_type,
+        trim(aifhf.gsc_weekly_score, '%') as gsc_weekly_score,
+        try_to_date(aifhf.gsc_weekly_score_week) as gsc_weekly_score_week,
 
         -----active_issue_field_history_fields
         aifhf.bug_discovered_on,
@@ -1283,6 +1292,8 @@ final as ( -- final to combine all CTEs
                 then 'RevOps Service Desk'
             when ilspr.project_key in ('OSHD', 'COHD') and coalesce(ilspr.issue_type, aifhf.oshd_request_type2) ilike '%Legal Corp - %'
                 then 'Legal Corp Service Desk'
+            when ilspr.project_key in ('OSHD', 'COHD') and coalesce(ilspr.issue_type, aifhf.oshd_request_type2) = 'Credit Control - Credit Control'
+                then 'Credit Control Service Desk'
         end as ops_service_help_desk_subgroup,
         case
             when ilspr.issue_type = 'Legal - EA/Redline' and ilspr.reporter_name = 'Jira Admin' then 'on_platform'

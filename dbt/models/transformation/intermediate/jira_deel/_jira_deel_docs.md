@@ -843,6 +843,27 @@ Source: JIRA  -customfield_10903 -
 Business Owner: .
 {% enddocs %}
 
+{% docs int_jira_deel_issues__gsc_okr_type %}
+GSC Service Desk: OKR Type -
+label: OKR Type - 
+Source: JIRA  -customfield_14013 - 
+Business Owner: abdur.siddiqui@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__gsc_weekly_score %}
+GSC Service Desk: Weekly Score -
+label: Weekly Score - 
+Source: JIRA  -customfield_14014 - 
+Business Owner: abdur.siddiqui@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__gsc_weekly_score_week %}
+GSC Service Desk: For which week the score is provided -
+label: For which week the score is provided - 
+Source: JIRA  -customfield_14015 - 
+Business Owner: abdur.siddiqui@deel.com.
+{% enddocs %}
+
 {% docs int_jira_deel_issues__bug_discovered_on %}
 Service Desk: Bug Discovered On -
 label: Bug Discovered On: Indicates the environment where the bug was found - 

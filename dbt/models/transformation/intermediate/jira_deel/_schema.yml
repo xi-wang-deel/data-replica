@@ -707,6 +707,18 @@ models:
         description: |
           {{ doc("int_jira_deel_issues__payroll_year") }}
 
+      - name: gsc_okr_type
+        description: |
+          {{ doc("int_jira_deel_issues__gsc_okr_type") }}
+
+      - name: gsc_weekly_score
+        description: |
+          {{ doc("int_jira_deel_issues__gsc_weekly_score") }}
+
+      - name: gsc_weekly_score_week
+        description: |
+          {{ doc("int_jira_deel_issues__gsc_weekly_score_week") }}
+
       - name: psd_quality_label_reason
         description: |
           {{ doc("int_jira_deel_issues__psd_quality_label_reason") }}

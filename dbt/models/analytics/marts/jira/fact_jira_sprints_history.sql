@@ -10,22 +10,20 @@
 
 
 select distinct
-    jsp.sprint_history_pk_id,
-    jsp.issue_id,
-    jsp.sprint_id,
-    jsp.sprint_start_date,
-    jsp.sprint_end_date,
-    jsp.sprint_name,
-    jsp.sprint_name_or_current,
-    jsp.sprint_goal,
-    jsp.is_last_sprint,
-    jsp.issue_sprint_status_closed,
-    jsp.issue_sprint_status_open,
-    jsp.issue_sprint_status_created,
-    jsp.diff_to_newest_sprint,
-    jsp.issue_added_during_sprint
+    spr_h.sprint_history_pk_id,
+    spr_h.issue_id,
+    spr_h.sprint_id,
+    spr_h.sprint_start_date,
+    spr_h.sprint_end_date,
+    spr_h.sprint_name,
+    spr_h.sprint_name_or_current,
+    spr_h.sprint_goal,
+    spr_h.is_last_sprint,
+    spr_h.issue_sprint_status_closed,
+    spr_h.issue_sprint_status_open,
+    spr_h.issue_sprint_status_created,
+    spr_h.diff_to_newest_sprint,
+    spr_h.issue_added_during_sprint
 
 from
-    {{ ref('int_jira_deel__sprints_history') }} as jsp
-
-
+    {{ ref('int_jira_deel__sprints_history') }} as spr_h

@@ -332,6 +332,7 @@ final as (
         issues.global_mobility_bug_type,
         issues.global_mobility_work_type,
         issues.global_mobility_quarter,
+        issues.gsc_okr_type,
         assig_org.department as assignee_department,
         assig_org.manager_deel_work_email as assignee_direct_manager_email,
         assig_org.manager_name as assignee_direct_manager_name,
@@ -422,6 +423,7 @@ final as (
         issues.opsf_nps_score,
         issues.opsf_arr,
         issues.opsf_org_id,
+        issues.gsc_weekly_score,
         case
             when issues.project_key = 'OSHD' and issues.issue_type != 'Subtask' then epics_child_esca.number_of_escalated_tickets
         end as oshd_number_of_escalated_tickets,
@@ -484,6 +486,7 @@ final as (
         issues.epic_child_earliest_start_date,
         issues.epic_child_latest_end_date,
         issues.first_sprint_added_time,
+        issues.gsc_weekly_score_week,
 
         -- Semi-structured data
         issues.stakeholders,

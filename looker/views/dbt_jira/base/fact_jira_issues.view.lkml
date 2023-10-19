@@ -889,6 +889,37 @@ dimension_group: sla_start_timer{
   description: "Payroll Year - JIRA Project Customfield"
   }
 
+   dimension: gsc_okr_type {
+    type: string
+    label: "OKR Type"
+    group_label: "GSC"
+    sql: ${TABLE}.gsc_okr_type ;;
+    description: "GSC Project: OKR Type  -
+    Source: JIRA customfield_14013 -
+    Business Owner: abdur.siddiqui@deel.com"
+  }
+
+  dimension: gsc_weekly_score {
+    type: number
+    value_format: "0.00\%"
+    label: "Weekly Score"
+    group_label: "GSC"
+    sql: ${TABLE}.gsc_weekly_score ;;
+    description: "GSC Project: Weekly Score  -
+    Source: JIRA customfield_14014 -
+    Business Owner: abdur.siddiqui@deel.com"
+  }
+
+  dimension: gsc_weekly_score_week {
+    type: date_time
+    label: "For which Week the score is provided"
+    group_label: "GSC"
+    sql: ${TABLE}.gsc_weekly_score_week ;;
+    description: "GSC Project: For which Week the score is provided  -
+    Source: JIRA customfield_14015 -
+    Business Owner: abdur.siddiqui@deel.com"
+  }
+
   dimension: was_this_false_alarm {
     type: string
     sql: ${TABLE}."WAS_THIS_FALSE_ALARM";;

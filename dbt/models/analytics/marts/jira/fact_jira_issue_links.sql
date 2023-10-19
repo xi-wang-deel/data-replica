@@ -19,7 +19,7 @@ issues as (
 
 final as (
     select
-         -- IDs
+        -- IDs
         issue_links.issue_id,
         issue_links.related_issue_id,
 
@@ -35,8 +35,8 @@ final as (
         -- Timestamps
         -- Semi-structured data
     from issue_links
-    left join issues
-        on issue_links.related_issue_id = issues.issue_id
+        left join issues
+            on issue_links.related_issue_id = issues.issue_id
 )
 
 select *
