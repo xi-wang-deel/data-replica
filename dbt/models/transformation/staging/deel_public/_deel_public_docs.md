@@ -3805,3 +3805,51 @@ Key to the equipment table
 {% docs deel_public_equipment_to_contracts__equipment_contract_id %}
 Key to the equipmentcontracts table
 {% enddocs %}
+
+# stg_deel_public__admin_role_requests
+
+{% docs stg_deel_public__admin_role_requests__admin_role_request_id %}
+Id of the Admin role access request for the admin tool
+{% enddocs %}
+
+{% docs stg_deel_public__admin_role_requests__user_id %}
+The user id of the user who is supposed to get the approval
+{% enddocs %}
+
+{% docs stg_deel_public__admin_role_requests__status %}
+Status of the request - was it approved, rejected, pending,etc
+{% enddocs %}
+
+{% docs stg_deel_public__admin_role_requests__expiration_date %}
+When this request will expire
+{% enddocs %}
+
+{% docs stg_deel_public__admin_role_requests__created_at %}
+When the record was created
+{% enddocs %}
+
+{% docs stg_deel_public__admin_role_requests__updated_at %}
+When the record was updated
+{% enddocs %}
+
+# stg_deel_public__admin_role_approvals
+
+{% docs stg_deel_public__admin_role_approvals__admin_role_approval_id %}
+Id of the approval for Admin access.
+{% enddocs %}
+
+{% docs stg_deel_public__admin_role_approvals__approver_id %}
+The user id of the person who has to approve the request. There might be multiple approvers for the same request
+{% enddocs %}
+
+{% docs stg_deel_public__admin_role_approvals__admin_role_request_id %}
+The id of the request_id. This field is used to join to admin_role_requests
+{% enddocs %}
+
+{% docs stg_deel_public__admin_role_approvals__approved_at %}
+The date at which the request for this specific approver was approved
+{% enddocs %}
+
+{% docs stg_deel_public__admin_role_approvals__rejected_at %}
+The date at which the request for this specific approver was rejected
+{% enddocs %}

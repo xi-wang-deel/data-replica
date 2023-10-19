@@ -3,6 +3,8 @@ connection: "snowflake_analytics"
 # Standard includes
 include: "../views/dbt/*.view.lkml"
 include: "../views/dbt_postgres_rds/*.view.lkml"
+include: "../views/dbt_postgres_rds/base/*.view.lkml"
+include: "../views/dbt_postgres_rds/refined/*.view.lkml"
 # Specific includes, order alphabetically
 include: "../views/dbt_contracts/*.view.lkml"
 include: "../views/dbt_eor/*.view.lkml"
@@ -1374,6 +1376,23 @@ explore: dim_user {
     relationship: one_to_many
     sql_on: ${fact_trusted_devices.user_id} = ${dim_user.user_id} ;;
   }
+
+  join: fact_admin_role_requests {
+    from:  fact_admin_role_requests
+    view_label: "Admin Role Requests"
+    type:  left_outer
+    relationship: one_to_many
+    sql_on: ${fact_admin_role_requests.user_id} = ${dim_user.user_id} ;;
+  }
+
+  join: fact_admin_role_approvals {
+    from:  fact_admin_role_approvals
+    view_label: "Admin Role Approvals"
+    type:  left_outer
+    relationship: one_to_many
+    sql_on: ${fact_admin_role_approvals.admin_role_request_id} = ${fact_admin_role_requests.admin_role_request_id} ;;
+  }
+
 }
 
 explore: variable_compensation_activity {}

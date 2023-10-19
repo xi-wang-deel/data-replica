@@ -207,6 +207,9 @@ sources:
       - name: equipments
       - name: equipmenttocontracts
       - name: shareholders
+      - name: admin_role_requests
+      - name: admin_role_approvals
       - name: suggested_termination_reasons
       - name: custom_termination_reasons
       - name: organization_secure_vault_files
+
