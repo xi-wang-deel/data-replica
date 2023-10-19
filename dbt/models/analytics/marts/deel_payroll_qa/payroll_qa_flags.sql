@@ -89,16 +89,17 @@ final as (
         -- Dates
         dim_date.calendar_date,
         payroll_qa_flag.lock_date,
+
+        -- Timestamps
         payroll_qa_flag.created_at,
         payroll_qa_flag.updated_at,
         payroll_qa_flag.deleted_at
 
-        -- Timestamps
         -- Semi-structured data
 
     from dim_date
         left join payroll_qa_flag
-            on payroll_qa_flag.created_at::date = dim_date.calendar_date
+            on cast(payroll_qa_flag.created_at as date) = dim_date.calendar_date
         left join daily_active_contracts
             on dim_date.calendar_date = daily_active_contracts.date
         left join weekly_active_contracts
