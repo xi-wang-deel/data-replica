@@ -141,7 +141,7 @@ final as (
         left join dim_org as dimorg
             on facts.organization_id = dimorg.organization_id
         left join jira_tickets as jiras
-            on facts.organization_id = jiras.organization_id
+            on facts.organization_id::text = jiras.organization_id
         left join vitally_accounts as vitally
             on facts.organization_id = vitally.organization_id
 )
