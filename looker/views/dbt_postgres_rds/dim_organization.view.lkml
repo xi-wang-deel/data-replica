@@ -621,6 +621,20 @@ view: dim_organization {
     sql: ${contracts_active_w_visa} ;;
   }
 
+  dimension: latest_revenue_saas_diff {
+    description: "Change in realized SaaS revenue during the last two completed months"
+    type: number
+    value_format: "0.00"
+    sql: ${TABLE}.latest_revenue_saas_diff ;;
+  }
+
+  dimension: latest_revenue_saas_change {
+    description: "Percent (%) change in realized SaaS revenue during the last two completed months"
+    type: number
+    value_format_name: percent_2
+    sql: ${TABLE}.latest_revenue_saas_change ;;
+  }
+
   dimension: mrr {
     type: number
     group_label: "MRR - dimension"
