@@ -49,7 +49,7 @@ final as (
         -- Numerics
 
         -- Booleans
-        termination_reasons.is_addressable,
+        coalesce(termination_reasons.is_addressable, false) as is_addressable, -- coalesce so terms with no reason are not addressable
 
         -- Dates
 
