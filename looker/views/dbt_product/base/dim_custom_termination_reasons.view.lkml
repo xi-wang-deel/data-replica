@@ -1,5 +1,5 @@
 view: dim_custom_termination_reasons {
-  sql_table_name: dbt.dim_custom_termination_reasons ;;
+  sql_table_name: dbt_product.dim_custom_termination_reasons ;;
 
 ##################
 #---VIEW ADMIN---#
@@ -39,6 +39,7 @@ view: dim_custom_termination_reasons {
 
   dimension: custom_termination_reason_id {
     type: number
+    primary_key: yes
     sql: ${TABLE}.custom_termination_reason_id ;;
     description: "unique id of the custom termination reason"
   }

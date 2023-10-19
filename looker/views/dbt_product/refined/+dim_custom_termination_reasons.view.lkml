@@ -24,6 +24,12 @@ view: +dim_custom_termination_reasons {
 
 #{
 
+  dimension: is_custom_or_suggested {
+    type: string
+    sql: case when ${suggested_termination_reason} is null then 'Custom' else 'Suggested' end;;
+    description: "Whether the termination was created from a suggested reason or from scratch"
+  }
+
 #}
 
 #######################

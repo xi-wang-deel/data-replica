@@ -21,7 +21,7 @@ include: "../views/dbt_deel_extra/*.view.lkml"
 include: "../views/dbt_deel_shield/*.view.lkml"
 include: "../views/dbt_contracts/*.view.lkml"
 include: "../views/dbt_deel_framework/*.view.lkml"
-include: "../views/dbt_product/global_payroll/base/*.view.lkml"
+include: "../views/dbt_product/global_payroll/*/*.view.lkml"
 include: "../views/dbt_machine_learning/fincrime_risk_scoring_contractor.view.lkml"
 #include: "../views/dbt_zendesk/*.view.lkml"
 
@@ -1288,6 +1288,18 @@ explore: organization {
   join: dim_custom_termination_reasons {
     type: left_outer
     sql_on: ${organization.organization_id} = ${dim_custom_termination_reasons.organization_id} ;;
+    relationship: one_to_many
+  }
+
+  join: dim_public_files {
+    type: full_outer
+    sql_on: ${organization.organization_id} = ${dim_public_files.organization_id} ;;
+    relationship: one_to_many
+  }
+
+  join: fact_gp_employments_activity {
+    type: left_outer
+    sql_on: ${dim_public_files.organization_id} = ${fact_gp_employments_activity.organization_id} ;;
     relationship: one_to_many
   }
 
