@@ -1,8 +1,10 @@
+-- fact_emails
+
 {{ config(
-    materialized = "table",
+    materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = "emails",
-    tags = ["daily", "emails"]
+    schema = 'emails',
+    tags = ['daily', 'emails']
 ) }}
 
 with profiles_input as (
@@ -16,7 +18,7 @@ with profiles_input as (
             when count(*) = 1 and max(dp.profile_type) = 'contractor' then 'contractor'
         end as profile_type,
         max(dp.is_employee) as is_employee
-    from {{ ref('dim_profile') }} dp
+    from {{ ref('dim_profile') }} as dp
     group by 2
 ),
 
@@ -44,6 +46,11 @@ select
     e.email_template_name,
     coalesce(et.subject, et_sendgrid.subject) as email_template_subject,
     e.email_subject,
+    et.description as email_template_description,
+    et.audience as email_template_audience,
+    et.owner_team as email_template_owner_team,
+    et.delete_reason as email_template_delete_reason,
+    et.is_template_disabled,
     e.is_transactional,
     e.email_contract_oid,
     e.email_organization_name,
@@ -68,12 +75,11 @@ select
     pi.profile_type,
     pi.is_employee
 from emails as e
-left join email_event_stats as eed
-    on e.email_id = eed.email_id
-left join email_templates as et
-    on e.email_template_name = et.template_name
-left join email_templates as et_sendgrid
-    on e.email_template_name = et_sendgrid.sendgrid_template_id
-left join profiles_input pi
-    on pi.email = e.email_address
-
+    left join email_event_stats as eed
+        on e.email_id = eed.email_id
+    left join email_templates as et
+        on e.email_template_name = et.template_name
+    left join email_templates as et_sendgrid
+        on e.email_template_name = et_sendgrid.sendgrid_template_id
+    left join profiles_input as pi
+        on e.email_address = pi.email
