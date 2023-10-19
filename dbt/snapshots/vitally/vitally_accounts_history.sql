@@ -31,33 +31,6 @@
         group by 1
     ),
 
-    contract_activity as (
-        select
-            aca.organization_id,
-            count(distinct aca.contract_id) as count_total_contracts_active,
-            count(distinct case when aca.contract_type_group = 'milestone' then aca.contract_oid end) as count_milestone_contracts_active,
-            count(distinct case when aca.contract_type_group = 'fixed' then aca.contract_oid end) as count_fixed_contracts_active,
-            count(distinct case when aca.contract_type_group = 'payg' then aca.contract_oid end) as count_payg_contracts_active,
-            count(distinct case when aca.contract_type_main = 'eor' then aca.contract_oid end) as count_eor_contracts_active,
-            count(distinct case when aca.contract_type_main = 'ic' and aca.is_shielded then aca.contract_oid end) as count_shielded_contracts_active
-        from {{ ref('all_contracts_activity') }} as aca
-        where
-            to_char(aca.date, 'YYYY-MM') = to_char(current_timestamp(), 'YYYY-MM')
-            and aca.is_month_last_day_or_now = 1
-        group by 1
-    ),
-
-    number_of_products as ( -- pull in number of active distinct products from client_stats cte
-        select
-            organization_id,
-            (case when count_eor_contracts_active > 0 then 1 else 0 end)
-            + (case when count_milestone_contracts_active > 0 then 1 else 0 end)
-            + (case when count_fixed_contracts_active > 0 then 1 else 0 end)
-            + (case when count_payg_contracts_active > 0 then 1 else 0 end)
-            + (case when count_shielded_contracts_active > 0 then 1 else 0 end) as count_of_distinct_products_active
-        from contract_activity
-    ),
-
     client_ratings as ( -- pull in the organisation's csat ratings
         select
             vu.vitally_accounts_id,
@@ -99,18 +72,6 @@
             and status = 'in_progress'
             and has_pending_ws = true
         group by 1
-    ),
-
-    current_revenue_stats as ( -- pull in latest month for running total revenues
-        select *
-        from {{ ref('organization_revenues_monthly') }}
-        where is_latest_month = true
-    ),
-
-    previous_month_revenue_comparison as ( -- pull in previous month for comparison revenue values
-        select *
-        from {{ ref('organization_revenues_monthly') }}
-        where month_date = date_trunc(month, current_date) - interval '1 Month'
     ),
 
     previous_3_month_revenue_comparison as ( -- pull in previous 3 month for comparison revenue values
@@ -324,9 +285,9 @@
             when po.is_churn = true then 'Churned'
             when po.is_churn = false then 'Not churned'
         end as status,
-        pmrc.latest_saas_revenue_change as latest_saas_change,
-        pmrc.latest_revenue_change as latest_total_rev_change,
-        round((coalesce(ca.count_total_contracts_active, 0) - coalesce(lmac.prev_contracts_active, 0)) / nullif(lmac.prev_contracts_active, 0), 2)
+        po.latest_revenue_saas_change as latest_saas_change,
+        po.latest_revenue_change as latest_total_rev_change,
+        round((coalesce(po.count_total_contracts_active, 0) - coalesce(lmac.prev_contracts_active, 0)) / nullif(lmac.prev_contracts_active, 0), 2)
             as latest_active_contracts_change,
         lpcc.latest_paid_contracts_change,
         lpcc.latest_paid_contracts_diff,
@@ -356,14 +317,18 @@
         -- CONTRACT STATS
         nws.count_payg_contracts_no_work,
         iat.count_ic_addressable_terminations,
-        nop.count_of_distinct_products_active,
-        ca.count_total_contracts_active,
+        (case when po.count_eor_contracts_active > 0 then 1 else 0 end)
+        + (case when po.count_milestone_contracts_active > 0 then 1 else 0 end)
+        + (case when po.count_fixed_contracts_active > 0 then 1 else 0 end)
+        + (case when po.count_payg_contracts_active > 0 then 1 else 0 end)
+        + (case when po.count_shielded_contracts_active > 0 then 1 else 0 end) as count_of_distinct_products_active,
+        po.count_total_contracts_active,
         lsmac.count_total_six_month_created_contracts_active,
-        ca.count_eor_contracts_active,
-        ca.count_milestone_contracts_active,
-        ca.count_fixed_contracts_active,
-        ca.count_payg_contracts_active,
-        ca.count_shielded_contracts_active,
+        po.count_eor_contracts_active,
+        po.count_milestone_contracts_active,
+        po.count_fixed_contracts_active,
+        po.count_payg_contracts_active,
+        po.count_shielded_contracts_active,
         cs.count_new_contracts,
         cs.count_waiting_for_client_sign_contracts,
         cs.count_waiting_for_contractor_sign_contracts,
@@ -404,34 +369,39 @@
         crs.contracts_req_sign,
 
         -- MRR
-        coalesce(round(pmrc.mrr_in_usd, 2), 0) as mrr,
-        coalesce(round(pmrc.eor_mrr_in_usd, 2), 0) as eor_mrr,
-        coalesce(round(pmrc.fixed_mrr_in_usd + pmrc.milestone_mrr_in_usd + pmrc.payg_mrr_in_usd, 2), 0) as contractor_mrr,
-        coalesce(round(pmrc.shield_mrr_in_usd, 2), 0) as shield_mrr,
-        coalesce(round(pmrc.other_mrr_in_usd, 2), 0) as other_mrr,
+        coalesce(round(po.sum_mrr, 2), 0) as mrr,
+        coalesce(round(po.sum_eor_mrr, 2), 0) as eor_mrr,
+        coalesce(round(
+            coalesce(po.sum_fixed_mrr, 0)
+            + coalesce(po.sum_milestone_mrr, 0)
+            + coalesce(po.sum_payg_mrr, 0), 2
+        ), 0) as contractor_mrr,
+        coalesce(round(po.sum_shield_mrr, 2), 0) as shield_mrr,
+        coalesce(round(po.sum_other_mrr, 2), 0) as other_mrr,
 
         -- METRICS FROM REVENUE
-        round(pmrc.revenue_in_usd, 2) as last_month_revenue,
-        round(pmrc.saas_revenue_in_usd, 2) as last_month_saas_revenue,
-        round(pmrc.saas_revenue_in_usd - pmrc3.saas_revenue_previous_3months, 2) as latest_saas_revenue_3month_diff,
-        round((pmrc.saas_revenue_in_usd - pmrc3.saas_revenue_previous_3months) / nullif(pmrc3.saas_revenue_previous_3months, 0), 2)
+        round(po.last_month_revenue, 2) as last_month_revenue,
+        round(po.last_month_revenue_saas, 2) as last_month_saas_revenue,
+        round(po.latest_revenue_saas_diff, 2) as latest_saas_revenue_diff,
+        round(po.last_month_revenue_saas - pmrc3.saas_revenue_previous_3months, 2) as latest_saas_revenue_3month_diff,
+        round((po.last_month_revenue_saas - pmrc3.saas_revenue_previous_3months) / nullif(pmrc3.saas_revenue_previous_3months, 0), 2)
             as latest_saas_revenue_3month_change,
-        round(pmrc.saas_revenue_in_usd - pmrc6.saas_revenue_previous_6months, 2) as latest_saas_revenue_6month_diff,
-        round((pmrc.saas_revenue_in_usd - pmrc6.saas_revenue_previous_6months) / nullif(pmrc6.saas_revenue_previous_6months, 0), 2)
+        round(po.last_month_revenue_saas - pmrc6.saas_revenue_previous_6months, 2) as latest_saas_revenue_6month_diff,
+        round((po.last_month_revenue_saas - pmrc6.saas_revenue_previous_6months) / nullif(pmrc6.saas_revenue_previous_6months, 0), 2)
             as latest_saas_revenue_6month_change,
-        round(pmrc.non_saas_revenue_in_usd, 2) as last_month_non_saas_revenue,
+        round(po.last_month_revenue_non_saas, 2) as last_month_non_saas_revenue,
 
 
-        round(cmrs.total_revenue_in_usd, 2) as total_revenue,
-        round(cmrs.total_eor_revenue_in_usd, 2) as total_eor_revenue,
-        round(cmrs.total_contractor_revenue_in_usd, 2) as total_contractor_revenue,
-        round(cmrs.total_saas_revenue_in_usd, 2) as total_saas_revenue,
-        round(cmrs.total_shield_revenue_in_usd, 2) as total_shield_revenue,
-        round(cmrs.total_other_revenue_in_usd, 2) as total_other_revenue,
+        round(po.total_revenue, 2) as total_revenue,
+        round(po.total_revenue_eor, 2) as total_eor_revenue,
+        round(po.total_revenue_contractor, 2) as total_contractor_revenue,
+        round(po.total_revenue_saas, 2) as total_saas_revenue,
+        round(po.total_revenue_shield, 2) as total_shield_revenue,
+        round(po.total_revenue_other, 2) as total_other_revenue,
 
-        round(pmrc.arr_in_usd, 2) as total_arr,
-        round(pmrc.saas_arr_in_usd, 2) as total_saas_arr,
-        round(pmrc.non_saas_arr_in_usd, 2) as total_non_saas_arr,
+        round(po.total_arr, 2) as total_arr,
+        round(po.total_arr_saas, 2) as total_saas_arr,
+        round(po.total_arr_non_saas, 2) as total_non_saas_arr,
 
         null::timestamp as deleted_at
 
@@ -439,14 +409,6 @@
         {{ ref('dim_organization') }} as po
         left join clients_stats as cs
             on po.organization_id = cs.vitally_accounts_id
-        left join contract_activity as ca
-            on po.organization_id = ca.organization_id
-        left join number_of_products as nop
-            on po.organization_id = nop.organization_id
-        left join current_revenue_stats as cmrs
-            on po.organization_id = cmrs.organization_id
-        left join previous_month_revenue_comparison as pmrc
-            on po.organization_id = pmrc.organization_id
         left join previous_3_month_revenue_comparison as pmrc3
             on po.organization_id = pmrc3.organization_id
         left join previous_6_month_revenue_comparison as pmrc6

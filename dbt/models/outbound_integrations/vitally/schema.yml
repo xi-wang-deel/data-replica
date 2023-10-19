@@ -333,7 +333,7 @@ models:
 
       - name: discount_ic_end_date
         description: |
-          {{ doc("vitally_accounts_history__discount_ic_end_date") }}
+          {{ doc("dim_organization__max_discount_ic_end_at") }}
 
       - name: source
         description: |
@@ -401,11 +401,11 @@ models:
 
       - name: latest_saas_change
         description: |
-          {{ doc("vitally_accounts_history__latest_saas_change") }}
+          {{ doc("dim_organization__latest_revenue_saas_change") }}
 
       - name: latest_total_rev_change
         description: |
-          {{ doc("vitally_accounts_history__latest_total_rev_change") }}
+          {{ doc("dim_organization__latest_revenue_change") }}
 
       - name: latest_active_contracts_change
         description: |
@@ -421,7 +421,7 @@ models:
 
       - name: last_churn_month
         description: |
-          {{ doc("vitally_accounts_history__last_churn_month") }}
+          {{ doc("dim_organization__max_churn_month") }}
 
       - name: churn_predicted_probability
         description: |
@@ -492,7 +492,7 @@ models:
 
       - name: count_total_contracts_active
         description: |
-          {{ doc("vitally_accounts_history__count_total_contracts_active") }}
+          {{ doc("dim_organization__count_total_contracts_active") }}
 
       - name: count_total_six_month_created_contracts_active
         description: |
@@ -500,23 +500,23 @@ models:
 
       - name: count_eor_contracts_active
         description: |
-          {{ doc("vitally_accounts_history__count_eor_contracts_active") }}
+          {{ doc("dim_organization__count_eor_contracts_active") }}
 
       - name: count_milestone_contracts_active
         description: |
-          {{ doc("vitally_accounts_history__count_milestone_contracts_active") }}
+          {{ doc("dim_organization__count_milestone_contracts_active") }}
 
       - name: count_fixed_contracts_active
         description: |
-          {{ doc("vitally_accounts_history__count_fixed_contracts_active") }}
+          {{ doc("dim_organization__count_fixed_contracts_active") }}
 
       - name: count_payg_contracts_active
         description: |
-          {{ doc("vitally_accounts_history__count_payg_contracts_active") }}
+          {{ doc("dim_organization__count_payg_contracts_active") }}
 
       - name: count_shielded_contracts_active
         description: |
-          {{ doc("vitally_accounts_history__count_shielded_contracts_active") }}
+          {{ doc("dim_organization__count_shielded_contracts_active") }}
 
       - name: count_new_contracts
         description: |
@@ -640,11 +640,11 @@ models:
 
       - name: mrr
         description: |
-          {{ doc("vitally_accounts_history__mrr") }}
+          {{ doc("dim_organization__mrr") }}
 
       - name: eor_mrr
         description: |
-          {{ doc("vitally_accounts_history__eor_mrr") }}
+          {{ doc("dim_organization__mrr_eor") }}
 
       - name: contractor_mrr
         description: |
@@ -652,19 +652,19 @@ models:
 
       - name: shield_mrr
         description: |
-          {{ doc("vitally_accounts_history__shield_mrr") }}
+          {{ doc("dim_organization__mrr_shield") }}
 
       - name: other_mrr
         description: |
-          {{ doc("vitally_accounts_history__other_mrr") }}
+          {{ doc("dim_organization__mrr_other") }}
 
       - name: last_month_revenue
         description: |
-          {{ doc("vitally_accounts_history__last_month_revenue") }}
+          {{ doc("dim_organization__last_month_revenue") }}
 
       - name: last_month_saas_revenue
         description: |
-          {{ doc("vitally_accounts_history__last_month_saas_revenue") }}
+          {{ doc("dim_organization__last_month_revenue_saas") }}
 
       - name: latest_saas_revenue_3month_diff
         description: |
@@ -684,43 +684,43 @@ models:
 
       - name: last_month_non_saas_revenue
         description: |
-          {{ doc("vitally_accounts_history__last_month_non_saas_revenue") }}
+          {{ doc("dim_organization__last_month_revenue_non_saas") }}
 
       - name: total_revenue
         description: |
-          {{ doc("vitally_accounts_history__total_revenue") }}
+          {{ doc("dim_organization__total_revenue") }}
 
       - name: total_eor_revenue
         description: |
-          {{ doc("vitally_accounts_history__total_eor_revenue") }}
+          {{ doc("dim_organization__total_revenue_eor") }}
 
       - name: total_contractor_revenue
         description: |
-          {{ doc("vitally_accounts_history__total_contractor_revenue") }}
+          {{ doc("dim_organization__total_revenue_contractor") }}
 
       - name: total_saas_revenue
         description: |
-          {{ doc("vitally_accounts_history__total_saas_revenue") }}
+          {{ doc("dim_organization__total_revenue_saas") }}
 
       - name: total_shield_revenue
         description: |
-          {{ doc("vitally_accounts_history__total_shield_revenue") }}
+          {{ doc("dim_organization__total_revenue_shield") }}
 
       - name: total_other_revenue
         description: |
-          {{ doc("vitally_accounts_history__total_other_revenue") }}
+          {{ doc("dim_organization__total_revenue_other") }}
 
       - name: total_arr
         description: |
-          {{ doc("vitally_accounts_history__total_arr") }}
+          {{ doc("dim_organization__total_arr") }}
 
       - name: total_saas_arr
         description: |
-          {{ doc("vitally_accounts_history__total_saas_arr") }}
+          {{ doc("dim_organization__total_arr_saas") }}
 
       - name: total_non_saas_arr
         description: |
-          {{ doc("vitally_accounts_history__total_non_saas_arr") }}
+          {{ doc("dim_organization__total_arr_non_saas") }}
 
       - name: updated_at
         description: |

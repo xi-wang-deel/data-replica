@@ -1301,6 +1301,119 @@ models:
       - name: engage_billing_status
         description: "billing status for the deel engage app - new, trial, free, activate or inactive"
 
+      - name: latest_revenue_saas_change
+        description: |
+          {{ doc("dim_organization__latest_revenue_saas_change") }}
+
+      - name: max_churn_month
+        description: |
+          {{ doc("dim_organization__max_churn_month") }}
+
+      - name: max_discount_ic_end_at
+        description: |
+          {{ doc("dim_organization__max_discount_ic_end_at") }}
+
+      - name: sum_mrr
+        description: |
+          {{ doc("dim_organization__mrr") }}
+
+      - name: sum_eor_mrr
+        description: |
+          {{ doc("dim_organization__mrr_eor") }}
+
+      - name: sum_other_mrr
+        description: |
+          {{ doc("dim_organization__mrr_other") }}
+
+      - name: sum_mrr_shield
+        description: |
+          {{ doc("dim_organization__mrr_shield") }}
+
+      - name: last_month_revenue
+        description: |
+          {{ doc("dim_organization__last_month_revenue") }}
+
+      - name: last_month_revenue_non_saas
+        description: |
+          {{ doc("dim_organization__last_month_revenue_non_saas") }}
+
+      - name: last_month_revenue_saas
+        description: |
+          {{ doc("dim_organization__last_month_revenue_saas") }}
+
+      - name: latest_revenue_change
+        description: |
+          {{ doc("dim_organization__latest_revenue_change") }}
+
+      - name: total_arr
+        description: |
+          {{ doc("dim_organization__total_arr") }}
+
+      - name: total_arr_non_saas
+        description: |
+          {{ doc("dim_organization__total_arr_non_saas") }}
+
+      - name: total_arr_saas
+        description: |
+          {{ doc("dim_organization__total_arr_saas") }}
+
+      - name: total_revenue
+        description: |
+          {{ doc("dim_organization__total_revenue") }}
+
+      - name: total_revenue_contractor
+        description: |
+          {{ doc("dim_organization__total_revenue_contractor") }}
+
+      - name: total_revenue_eor
+        description: |
+          {{ doc("dim_organization__total_revenue_eor") }}
+
+      - name: total_revenue_other
+        description: |
+          {{ doc("dim_organization__total_revenue_other") }}
+
+      - name: total_revenue_saas
+        description: |
+          {{ doc("dim_organization__total_revenue_saas") }}
+
+      - name: total_revenue_shield
+        description: |
+          {{ doc("dim_organization__total_revenue_shield") }}
+        
+      - name: count_total_contracts_active
+        description: |  
+          {{ doc("dim_organization__count_total_contracts_active") }}
+
+      - name: count_eor_contracts_active
+        description: |  
+          {{ doc("dim_organization__count_eor_contracts_active") }}
+
+      - name: count_milestone_contracts_active
+        description: |  
+          {{ doc("dim_organization__count_milestone_contracts_active") }}
+
+      - name: count_fixed_contracts_active
+        description: |  
+          {{ doc("dim_organization__count_fixed_contracts_active") }}
+
+      - name: count_payg_contracts_active
+        description: |  
+          {{ doc("dim_organization__count_payg_contracts_active") }}
+
+      - name: count_shielded_contracts_active
+        description: |  
+          {{ doc("dim_organization__count_shielded_contracts_active") }}
+
+      - name: count_gp_contracts_active
+        description: |  
+          {{ doc("dim_organization__count_gp_contracts_active") }}
+
+      - name: count_hris_contracts_active
+        description: |  
+          {{ doc("dim_organization__count_hris_contracts_active") }}
+          
+
   - name: dim_profile
     description: |
       Owner: Penko Atanaschev
@@ -2037,4 +2150,3 @@ models:
         - name: profile_created_at
           description: |
             {{ doc("dim_shareholders_profile_created_at") }}
-

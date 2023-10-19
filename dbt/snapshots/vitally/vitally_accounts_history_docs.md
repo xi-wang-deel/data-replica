@@ -234,37 +234,8 @@ Total number of active product types for an organisation
 i.e. how many different contract types are they using between EOR, Milestone, Fixed, PAYG, Shield
 {% enddocs %}
 
-{% docs vitally_accounts_history__count_total_contracts_active %}
-Total number of active contracts in a given month (active = both parties signed, contract status 'in_progress', 'processing_payment', 'waiting_for_client_payment').
-{% enddocs %}
-
 {% docs vitally_accounts_history__count_total_six_month_created_contracts_active %}
 Total number of active contracts created and started in the past 6 completed months per org.
-{% enddocs %}
-
-{% docs vitally_accounts_history__count_eor_contracts_active %}
-Total number of active contracts in a given month (active = both parties signed, contract status 'in_progress', 'processing_payment', 'waiting_for_client_payment').
-* Only for EOR contracts
-{% enddocs %}
-
-{% docs vitally_accounts_history__count_milestone_contracts_active %}
-Total number of active contracts in a given month (active = both parties signed, contract status 'in_progress', 'processing_payment', 'waiting_for_client_payment').
-* Only for milestone contracts
-{% enddocs %}
-
-{% docs vitally_accounts_history__count_fixed_contracts_active %}
-Total number of active contracts in a given month (active = both parties signed, contract status 'in_progress', 'processing_payment', 'waiting_for_client_payment').
-* Only for ongoing_time_based contracts
-{% enddocs %}
-
-{% docs vitally_accounts_history__count_payg_contracts_active %}
-Total number of active contracts in a given month (active = both parties signed, contract status 'in_progress', 'processing_payment', 'waiting_for_client_payment').
-* Only for pay_as_you_go_time_based and payg_tasks contracts
-{% enddocs %}
-
-{% docs vitally_accounts_history__count_shielded_contracts_active %}
-Total number of active contracts in a given month (active = both parties signed, contract status 'in_progress', 'processing_payment', 'waiting_for_client_payment').
-* Only for shielded contracts
 {% enddocs %}
 
 {% docs vitally_accounts_history__count_new_contracts %}
@@ -392,34 +363,9 @@ Number of shielded contracts pending provider signature.
 List aggregation of shielded contract OIDs requiring provider signature.
 {% enddocs %}
 
-{% docs vitally_accounts_history__mrr %}
-Revenue mapped to revenue streams where is_mrr is true, and recorded in the last completed month.
-{% enddocs %}
-
-{% docs vitally_accounts_history__eor_mrr %}
-Revenue mapped to revenue streams where is_mrr is true, and recorded in the last completed month.
-* Only for EOR contracts
-{% enddocs %}
-
 {% docs vitally_accounts_history__contractor_mrr %}
 Revenue mapped to revenue streams where is_mrr is true, and recorded in the last completed month.
 * Only for fixed, milestone, and payg contracts.
-{% enddocs %}
-
-{% docs vitally_accounts_history__shield_mrr %}
-Revenue mapped to revenue streams where is_mrr is true, and recorded in the last completed month.
-* Only for shielded contracts or shield revenue stream
-{% enddocs %}
-
-{% docs vitally_accounts_history__other_mrr %}
-{% enddocs %}
-
-{% docs vitally_accounts_history__last_month_revenue %}
-Revenue recorded in the last completed month. Including all streams.
-{% enddocs %}
-
-{% docs vitally_accounts_history__last_month_saas_revenue %}
-Revenue mapped to revenue streams where is_saas is true, and recorded in the last completed month.
 {% enddocs %}
 
 {% docs vitally_accounts_history__latest_saas_revenue_3month_diff %}
@@ -436,46 +382,6 @@ Difference between the last completed month saas_revenue and previous completed 
 
 {% docs vitally_accounts_history__latest_saas_revenue_6month_change %}
 Pct % Change difference between the last completed month saas_revenue and previous completed 6 month saas_revenue
-{% enddocs %}
-
-{% docs vitally_accounts_history__last_month_non_saas_revenue %}
-Revenue mapped to revenue streams where is_saas is false, and recorded in the last completed month.
-{% enddocs %}
-
-{% docs vitally_accounts_history__total_revenue %}
-Total revenue over an organization's existence. Includes all revenues streams.
-{% enddocs %}
-
-{% docs vitally_accounts_history__total_eor_revenue %}
-Total revenue for EOR revenue category, collected through organization's existence.
-{% enddocs %}
-
-{% docs vitally_accounts_history__total_contractor_revenue %}
-Total revenue for Contractor Fees revenue category, collected through organization's existence.
-{% enddocs %}
-
-{% docs vitally_accounts_history__total_saas_revenue %}
-Total revenue for revenue steams where is_saas is true, collected through organization's existence.
-{% enddocs %}
-
-{% docs vitally_accounts_history__total_shield_revenue %}
-Total revenue for Shield revenue category, collected through organization's existence.
-{% enddocs %}
-
-{% docs vitally_accounts_history__total_other_revenue %}
-Total revenue for revenue category outside of EOR, Shield, and Contractor Fees, collected through organization's existence.
-{% enddocs %}
-
-{% docs vitally_accounts_history__total_arr %}
-Annual recurring revenue, a projects of revenue where is_arr is true. We utilize the last completed month and multiply the value by 12.
-{% enddocs %}
-
-{% docs vitally_accounts_history__total_saas_arr %}
-Annual recurring revenue where the revenue stream has is_saas as true.
-{% enddocs %}
-
-{% docs vitally_accounts_history__total_non_saas_arr %}
-Annual recurring revenue where the revenue stream has is_saas as false.
 {% enddocs %}
 
 {% docs vitally_accounts_history__updated_at %}
