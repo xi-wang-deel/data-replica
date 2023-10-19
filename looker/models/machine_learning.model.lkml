@@ -24,5 +24,14 @@ explore: fincrime_monitoring_risk_scoring_signals {}
 explore: fincrime_risk_scoring_contractor {}
 explore: fincrime_risk_scoring_eor {}
 explore: fincrime_risk_scoring_client {}
-explore: fincrime_risk_scoring_organization {}
+explore: fincrime_risk_scoring_organization {
+  from: fincrime_risk_scoring_organization
+  join: organization {
+    from: dim_organization_name
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${fincrime_risk_scoring_organization.organization_id} = ${organization.organization_id} ;;
+  }
+}
+
 explore: client_scoring {}
