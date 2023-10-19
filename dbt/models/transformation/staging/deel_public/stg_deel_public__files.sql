@@ -15,7 +15,7 @@ with final as (
         uploaderid as uploader_id,
 
         -- Strings
-        key,
+        key as public_file_key,
         contenttype as content_type,
         originalfilename as original_file_name,
         comment,

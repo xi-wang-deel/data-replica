@@ -27,6 +27,33 @@ view: dim_public_files {
     sql: CAST(${TABLE}."CREATED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
+  dimension_group: secure_vault_file_deleted_at {
+    type: time
+    timeframes: [
+        raw,
+        time,
+        date,
+        week,
+        month,
+        quarter,
+        year]
+    sql: CAST(${TABLE}."SV_DELETED_AT" AS TIMESTAMP_NTZ) ;;
+    description: "Timestamp for when the file was deleted from the secure vault"
+  }
+
+  dimension_group: updated {
+    type: time
+    timeframes: [
+        raw,
+        time,
+        date,
+        week,
+        month,
+        quarter,
+        year]
+    sql: CAST(${TABLE}."UPDATED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
   dimension: file_id {
     type: number
     sql: ${TABLE}."FILE_ID" ;;
@@ -34,7 +61,7 @@ view: dim_public_files {
 
   dimension: organization_id {
     type: number
-    sql: ${TABLE}."GP_ORGANIZATION_ID" ;;
+    sql: ${TABLE}."ORGANIZATION_ID" ;;
   }
 
   dimension: original_file_name {
@@ -54,12 +81,6 @@ view: dim_public_files {
     description: "A unique key to identify the files. It consists of the process type + a unique key"
   }
 
-  dimension_group: updated {
-    type: time
-    timeframes: [raw, time, date, week, month, quarter, year]
-    sql: CAST(${TABLE}."UPDATED_AT" AS TIMESTAMP_NTZ) ;;
-  }
-
   dimension: uploader_id {
     type: number
     sql: ${TABLE}."UPLOADER_ID" ;;
@@ -70,6 +91,12 @@ view: dim_public_files {
     type: string
     sql: ${TABLE}."UPLOADER_TYPE" ;;
     description: "Is the uploader a Profile or a User"
+  }
+
+  dimension: secure_vault_file_deleted_by_id {
+    type: number
+    sql: ${TABLE}."SV_DELETED_BY_ID" ;;
+    description: "The id of the user or the profile which deleted the file from the secure vault"
   }
 
   ##### MEASURES #####
@@ -94,6 +121,21 @@ view: dim_public_files {
     sql: ${organizations_with_uploaded_msa} / ${fact_gp_employments_activity.count_active_organizations} ;;
     description: "Organizations with uploaded GP MSA over total Active GP Orgs - ratio"
     drill_fields: [original_file_name]
+  }
+
+  measure: organizations_with_secure_vault_files {
+    type: count_distinct
+    label: "Distinct count Orgs with Secure Vault Files"
+    sql: case when ${process_type} = 'secure_vault_files' then ${organization_id} end ;;
+    description: "Count the organizations with at least one file uploaded to the secure vault"
+    drill_fields: [organization_id, original_file_name, file_id]
+  }
+
+  measure: total_secure_vault_files {
+    type: count_distinct
+    sql: case when ${process_type} = 'secure_vault_files' then ${file_id} end ;;
+    description: "Count the number of files that have been uploaded to the secure vault"
+    drill_fields: [organization_id, original_file_name, file_id]
   }
 
 }
