@@ -551,6 +551,13 @@ view: eor_termination_flows {
     value_format_name: duration_days
   }
 
+  dimension: is_addressable {
+    type: yesno
+    sql: ${TABLE}."IS_ADDRESSABLE" ;;
+    description: "True if the eor termination is addressable. Defined by a combination of Reason and Additional Reasons."
+  }
+
+
 #########################
 #---CUSTOM DIMENSIONS---#
 #########################
