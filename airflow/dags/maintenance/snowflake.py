@@ -113,6 +113,8 @@ def drop_obsolete_models() -> str:
         model_exceptions = set(
             Variable.get("OBSOLETE_MODELS_EXCEPTIONS", "").split(",")
         )
+        # remove potential spaces from the obsolete models
+        model_exceptions = set(map(lambda f: f.strip(), model_exceptions))
         models = dbt_models()
         objs = snowflake_objs(cur)
 
