@@ -30,4 +30,4 @@ select
 
 
 from
-     {{ ref('stg_zendesk_support_deel__organizations_members') }}
+    {{ ref('stg_zendesk_support_deel__organizations_members') }}

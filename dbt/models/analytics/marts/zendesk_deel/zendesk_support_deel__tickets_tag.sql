@@ -29,4 +29,4 @@ select
 
 
 from
-     {{ ref('stg_zendesk_support_deel__tickets_tag') }} as tag
+    {{ ref('stg_zendesk_support_deel__tickets_tag') }} as tag

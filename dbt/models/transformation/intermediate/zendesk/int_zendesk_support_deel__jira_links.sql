@@ -7,11 +7,11 @@
 with jira_incorrectly_escalated as (
     select
         ji.issue_id,
-        iff(corresponding_type_of_this_request = 'Incorrectly Requested', true, false) as incorrectly_escalated,
+        iff(ji.corresponding_type_of_this_request = 'Incorrectly Requested', true, false) as incorrectly_escalated,
         ji.status_category,
         ji.team_owning_the_request
     from
-         {{ ref('int_jira_deel__issues') }} as ji
+        {{ ref('int_jira_deel__issues') }} as ji
 )
 
 select
@@ -42,6 +42,6 @@ select
 
 
 from
-     {{ ref('stg_api_zendesk_support_deel__jira_links') }} as jl
-left join jira_incorrectly_escalated as ji
-    on jl.issue_id = ji.issue_id
+    {{ ref('stg_api_zendesk_support_deel__jira_links') }} as jl
+    left join jira_incorrectly_escalated as ji
+        on jl.issue_id = ji.issue_id

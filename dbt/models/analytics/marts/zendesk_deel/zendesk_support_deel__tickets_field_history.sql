@@ -17,18 +17,21 @@ ticket_sla_metrics as (
 
 incremental_count_of_cx_distinct_assignees as (
     select
-           t.ticket_id,
-           t.field_name,
-           t.updated,
-           t.value,
-           row_number() over (partition by t.ticket_id, value order by t.updated asc) as number_of_distinct_assignees,
-           iff(t.group_assigned in ('Support L1', 'Norah', 'People', 'Payments', 'Platform', 'People Emails and Jira',
-                               'People Emails and Jira - Priority', 'Payments Emails and Jira',
-                               'Payments Emails and Jira - Priority', 'Platform Emails and Jira',
-                               'Platform Emails and Jira - Priority'), row_number() over (partition by t.ticket_id, value order by t.updated asc), null) as number_of_cx_distinct_assignees
+        t.ticket_id,
+        t.field_name,
+        t.updated,
+        t.value,
+        row_number() over (partition by t.ticket_id, t.value order by t.updated asc) as number_of_distinct_assignees,
+        iff(t.group_assigned in (
+            'Support L1', 'Norah', 'People', 'Payments', 'Platform', 'People Emails and Jira',
+            'People Emails and Jira - Priority', 'Payments Emails and Jira',
+            'Payments Emails and Jira - Priority', 'Platform Emails and Jira',
+            'Platform Emails and Jira - Priority'
+        ), row_number() over (partition by t.ticket_id, t.value order by t.updated asc), null) as number_of_cx_distinct_assignees
     from ticket_field_history as t
-    where t.field_name = 'assignee_id'
-      and t.value is not null
+    where
+        t.field_name = 'assignee_id'
+        and t.value is not null
     order by t.updated asc
 )
 
@@ -94,9 +97,21 @@ select
     t.internal_help_request_type,
     t.is_last_daily_status,
     t.days_since_created,
-    iff(t.field_name = 'assignee_id' and t.value is not null, count(ica.number_of_distinct_assignees) over (partition by ica.ticket_id order by ica.updated asc), null) as incremental_count_assignees,
-    iff(t.field_name = 'assignee_id' and t.value is not null, count(ica.number_of_cx_distinct_assignees) over (partition by ica.ticket_id order by ica.updated asc), null) as incremental_count_cx_assignees,
-    iff(ica.number_of_cx_distinct_assignees = 1, sum(ica.number_of_cx_distinct_assignees) over (partition by ica.ticket_id, ica.number_of_cx_distinct_assignees = 1 order by ica.updated asc), null) as incremental_count_distinct_cx_assignees,
+    iff(
+        t.field_name = 'assignee_id' and t.value is not null,
+        count(ica.number_of_distinct_assignees) over (partition by ica.ticket_id order by ica.updated asc),
+        null
+    ) as incremental_count_assignees,
+    iff(
+        t.field_name = 'assignee_id' and t.value is not null,
+        count(ica.number_of_cx_distinct_assignees) over (partition by ica.ticket_id order by ica.updated asc),
+        null
+    ) as incremental_count_cx_assignees,
+    iff(
+        ica.number_of_cx_distinct_assignees = 1,
+        sum(ica.number_of_cx_distinct_assignees) over (partition by ica.ticket_id, ica.number_of_cx_distinct_assignees = 1 order by ica.updated asc),
+        null
+    ) as incremental_count_distinct_cx_assignees,
     s.sla_name,
     s.sla_breached_at
 
@@ -122,12 +137,14 @@ select
 
 
 from
-     ticket_field_history as t
-left join incremental_count_of_cx_distinct_assignees as ica
-    on ica.ticket_id = t.ticket_id
-    and ica.updated = t.updated
-    and ica.value = t.value
-left join ticket_sla_metrics as s
-    on s.ticket_id = t.ticket_id
-    and s.metric = t.field_name
-    and t.updated >= (s.sla_applied_at - interval '5 second')
+    ticket_field_history as t
+    left join incremental_count_of_cx_distinct_assignees as ica
+        on
+            t.ticket_id = ica.ticket_id
+            and t.updated = ica.updated
+            and t.value = ica.value
+    left join ticket_sla_metrics as s
+        on
+            t.ticket_id = s.ticket_id
+            and t.field_name = s.metric
+            and t.updated >= (s.sla_applied_at - interval '5 second')

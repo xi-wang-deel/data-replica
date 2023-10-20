@@ -11,65 +11,75 @@ with counts as (
     select
         d.date,
         dc.zendesk_employee_country,
-        count_if(ecb.eor_contract_benefit_id is not null and c.has_benefits = true and c.contract_type = 'eor') as count_active_eor_contracts_with_benefits
+        count_if(ecb.eor_contract_benefit_id is not null and c.has_benefits = true and c.contract_type = 'eor')
+            as count_active_eor_contracts_with_benefits
     from {{ ref('dim_date') }} as d
         left join {{ ref('fact_contracts') }} as c
-            on case when c.contract_type in ('shield_msa', 'global_payroll', 'hris_direct_employee')
-                then c.created_at <= d.date
-                and (c.created_at is not null)
-                else greatest(c.client_signed_at, c.contractor_signed_at) <= d.date  -- 'in_progress' from here onwards
-                and (c.client_signed_at is not null and c.contractor_signed_at is not null) -- contract started
-                end
+            on case
+                when c.contract_type in ('shield_msa', 'global_payroll', 'hris_direct_employee')
+                    then
+                        d.date >= c.created_at
+                        and (c.created_at is not null)
+                else
+                    greatest(c.client_signed_at, c.contractor_signed_at) <= d.date  -- 'in_progress' from here onwards
+                    and (c.client_signed_at is not null and c.contractor_signed_at is not null) -- contract started
+            end
             and c.contract_id > 0
-            and ((c.status in ('in_progress', 'processing_payment', 'waiting_for_client_payment')  -- finished or still 'in_progress'
-                and c.completed_at is null)
-                or (c.status in ('completed', 'cancelled', 'user_cancelled')
-                and c.completed_at >= d.date))
+            and ((
+                c.status in ('in_progress', 'processing_payment', 'waiting_for_client_payment')  -- finished or still 'in_progress'
+                and c.completed_at is null
+            )
+            or (
+                c.status in ('completed', 'cancelled', 'user_cancelled')
+                and d.date <= c.completed_at
+            ))
         left join {{ ref('eor_contract_snapshot') }} as ec
             on c.contract_id = ec.contract_id
         left join {{ ref('fact_eor_contract_benefits') }} as ecb
-            on ecb.eor_contract_id = ec.eor_contract_id
+            on ec.eor_contract_id = ecb.eor_contract_id
         left join {{ ref('dim_country') }} as dc
-            on dc.alpha_2 = ec.employment_country
+            on ec.employment_country = dc.alpha_2
     where d.date <= current_date() and length(ec.employment_country) = 2
-    group by 1,2
-    order by 1 desc,2
+    group by 1, 2
+    order by 1 desc, 2
 ),
 
 tickets as (
     select
-        date_trunc(day,t.created_at) as day,
+        date_trunc(day, t.created_at) as day,
         t.custom_employee_country,
         zd.last_chat_load_root_cause,
         count(t.ticket_id) as tickets,
         count_if(
             zd.last_chat_load_root_cause ilike ('%pension%')
             and g.group_category = 'L1 Support')
-        as count_l1_pension_tickets,
+            as count_l1_pension_tickets,
         count_if(
             zd.last_chat_load_root_cause ilike ('%pension%')
             and g.group_category = 'L2 Support')
-        as count_l2_pension_tickets,
+            as count_l2_pension_tickets,
         count_if(
             zd.last_chat_load_root_cause ilike ('%benefit%')
             and zd.last_chat_load_root_cause not ilike ('%pension%')
             and g.group_category = 'L1 Support')
-        as count_l1_health_tickets,
+            as count_l1_health_tickets,
         count_if(
             zd.last_chat_load_root_cause ilike ('%benefit%')
             and zd.last_chat_load_root_cause not ilike ('%pension%')
             and g.group_category = 'L2 Support')
-        as count_l2_health_tickets
+            as count_l2_health_tickets
     from {{ ref('zendesk_support_deel__tickets') }} as t
         left join {{ ref('zendesk_support_deel__groups') }} as g
-            on g.group_id = t.group_id
-            and g.group_category in ('L1 Support', 'L2 Support')
+            on
+                t.group_id = g.group_id
+                and g.group_category in ('L1 Support', 'L2 Support')
         left join {{ ref('zd_chatloads_per_active') }} as zd
-            on zd.ticket_id = t.ticket_id
-            and zd.last_chat_load_root_cause ilike ('%benefits%') -- pension / health
-            and t.custom_employee_country is not null
-            and t.via_channel != 'side_conversation'
-    group by 1,2,3
+            on
+                t.ticket_id = zd.ticket_id
+                and zd.last_chat_load_root_cause ilike ('%benefits%') -- pension / health
+                and t.custom_employee_country is not null
+                and t.via_channel != 'side_conversation'
+    group by 1, 2, 3
 ),
 
 final as (
@@ -81,12 +91,13 @@ final as (
         sum(t.count_l1_health_tickets) as count_l1_health_tickets,
         sum(t.count_l2_pension_tickets) as count_l2_pension_tickets,
         sum(t.count_l2_health_tickets) as count_l2_health_tickets,
-        round(avg(c.count_active_eor_contracts_with_benefits) / 30,0) as avg_monthly_eor_contracts_w_benefits
+        round(avg(c.count_active_eor_contracts_with_benefits) / 30, 0) as avg_monthly_eor_contracts_w_benefits
     from counts as c
         left join tickets as t
-            on c.date = t.day
-            and c.zendesk_employee_country = t.custom_employee_country
-            and t.last_chat_load_root_cause is not null
+            on
+                c.date = t.day
+                and c.zendesk_employee_country = t.custom_employee_country
+                and t.last_chat_load_root_cause is not null
     group by 1, 2
 )
 

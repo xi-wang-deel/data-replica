@@ -17,7 +17,7 @@ base_events as (
         event_type,
         min(event_time) as timestamp
     from
-         all_metric_events
+        all_metric_events
     group by 1, 2, 3, 4
 ),
 
@@ -33,8 +33,8 @@ pivot_event_to_ticket as (
 
     from base_events
         pivot (min(timestamp) for event_type in ('apply_sla', 'fulfill', 'breach', 'update_status'))
-        as p (ticket_id, metric, instance_id, apply_sla, fulfill, breach, update_status)
-    order by ticket_id
+            as p (ticket_id, metric, instance_id, apply_sla, fulfill, breach, update_status)
+    order by ticket_id --noqa: AM06
 ),
 
 union_events_to_slas as (
@@ -49,12 +49,13 @@ union_events_to_slas as (
         max(me2.status) as status,
         max(me2.sla) as sla
     from
-    pivot_event_to_ticket as b
-    left join all_metric_events as me2
-        on me2.ticket_id = b.ticket_id
-        and me2.metric = b.metric
-        and me2.instance_id = b.instance_id
-        and me2.event_type in ('apply_sla', 'update_status')
+        pivot_event_to_ticket as b
+        left join all_metric_events as me2
+            on
+                b.ticket_id = me2.ticket_id
+                and b.metric = me2.metric
+                and b.instance_id = me2.instance_id
+                and me2.event_type in ('apply_sla', 'update_status')
     where b.instance_id != 0 and b.apply_sla is not null
     group by 1, 2, 3, 4, 5, 6, 7
 )

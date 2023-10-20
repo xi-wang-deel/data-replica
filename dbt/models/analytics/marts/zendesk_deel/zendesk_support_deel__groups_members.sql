@@ -31,5 +31,5 @@ select
 
 
 from
-     {{ ref('stg_zendesk_support_deel__groups_members') }}
-where _fivetran_deleted = False
+    {{ ref('stg_zendesk_support_deel__groups_members') }}
+where _fivetran_deleted = false

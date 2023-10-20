@@ -42,4 +42,4 @@ select
 
 
 from
-     {{ ref('int_zendesk_support_deel__tickets_status_duration') }}
+    {{ ref('int_zendesk_support_deel__tickets_status_duration') }}

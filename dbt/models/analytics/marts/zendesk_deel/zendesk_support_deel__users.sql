@@ -70,5 +70,5 @@ select
 
 from
     {{ ref('int_zendesk_support_deel__users') }} as u
-left join {{ ref('int_deel_engage_deel_org_chart') }} as orga
-    on orga.deel_work_email = u.standarized_deel_email
+    left join {{ ref('int_deel_engage_deel_org_chart') }} as orga
+        on u.standarized_deel_email = orga.deel_work_email

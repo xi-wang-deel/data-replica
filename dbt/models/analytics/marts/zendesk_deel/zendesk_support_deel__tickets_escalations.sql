@@ -35,4 +35,4 @@ select
 
 
 from
-     {{ ref('int_zendesk_support_deel__tickets_escalations') }} as e
+    {{ ref('int_zendesk_support_deel__tickets_escalations') }} as e

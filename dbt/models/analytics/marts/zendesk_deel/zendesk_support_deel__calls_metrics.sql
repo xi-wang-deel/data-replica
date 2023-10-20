@@ -46,4 +46,4 @@ select
 
 
 from
-     {{ ref('int_zendesk_support_deel__calls_metrics') }} as c
+    {{ ref('int_zendesk_support_deel__calls_metrics') }} as c

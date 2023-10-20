@@ -7,12 +7,13 @@
 with assignee_group as (
     select
         gm.user_id,
-        count(distinct case when g.name in ('Employee Experience', 'Employee Experience L2', 'HR Experience') then gm.user_id end) as is_employee_experience,
+        count(distinct case when g.name in ('Employee Experience', 'Employee Experience L2', 'HR Experience') then gm.user_id end)
+            as is_employee_experience,
         count(distinct case when g.name in ('Support L1', 'Support L1') then gm.user_id end) as is_customer_support,
         count(distinct case when g.name in ('Payroll') then gm.user_id end) as is_payroll
     from {{ ref('stg_zendesk_support_deel__groups_members') }} as gm
-    left join {{ ref('stg_zendesk_support_deel__groups') }} as g
-        on g.group_id = gm.group_id
+        left join {{ ref('stg_zendesk_support_deel__groups') }} as g
+            on gm.group_id = g.group_id
     group by 1
 )
 
@@ -56,8 +57,8 @@ select
 
 from
     {{ ref('stg_zendesk_support_deel__tickets_comments') }} as tc
-left join
-    {{ ref('stg_zendesk_support_deel__tickets') }} as t
-    on t.ticket_id = tc.ticket_id
-left join assignee_group as ag
-    on ag.user_id = tc.user_id
+    left join
+        {{ ref('stg_zendesk_support_deel__tickets') }} as t
+        on tc.ticket_id = t.ticket_id
+    left join assignee_group as ag
+        on tc.user_id = ag.user_id

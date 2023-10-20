@@ -18,14 +18,15 @@ zd_email_admin_data as (
         min(eor.start_date) as employee_start_date
     from
         zd_users as u
-    left join {{ ref('dim_profile') }} as p
-        on lower(u.email) = lower(p.email)
-    left join {{ ref('stg_deel_public__organizations') }} as org
-        on org.organization_id = p.last_organization_id
-    left join {{ ref('fact_eor_contracts') }} as eor
-        on eor.employee_profile_id = p.profile_id
-    where p.profile_type not in ('icp')
-    and p.kyc not in ('suspected', 'rejected')
+        left join {{ ref('dim_profile') }} as p
+            on lower(u.email) = lower(p.email)
+        left join {{ ref('stg_deel_public__organizations') }} as org
+            on p.last_organization_id = org.organization_id
+        left join {{ ref('fact_eor_contracts') }} as eor
+            on p.profile_id = eor.employee_profile_id
+    where
+        p.profile_type not in ('icp')
+        and p.kyc not in ('suspected', 'rejected')
     group by 1
 )
 
@@ -91,5 +92,5 @@ select
 
 from
     zd_users as u
-left join zd_email_admin_data as ad
-    on u.user_id = ad.user_id
+    left join zd_email_admin_data as ad
+        on u.user_id = ad.user_id

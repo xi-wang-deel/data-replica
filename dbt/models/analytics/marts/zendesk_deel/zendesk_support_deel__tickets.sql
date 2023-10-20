@@ -50,26 +50,35 @@ deel_decision_on_root_cause as (----esto deberia ser en mart
         max(iff(t.field_name = 'What is your request or inquiry related to?', t.value, null)) as request_type
     from
         zd_tickets_field_history as t
-    where t.field_name in ('1900004961013', '1900004963053', 'EOR Quotes - Root Cause', 'Product Area', 'What is your request or inquiry related to?')
+    where
+        t.field_name in ('1900004961013', '1900004963053', 'EOR Quotes - Root Cause', 'Product Area', 'What is your request or inquiry related to?')
         and t.is_update_active = 'Yes'
     group by 1
 ),
 
 agents_filling_in_ticket as (
-select
-    t.ticket_id,
-    max(iff(t.field_name = 'How easy/difficult was this to handle?', t.user_id, null)) as agent_filling_difficulty,
-    max(iff(t.field_name = 'Agent Feedback', t.user_id, null)) as agent_filling_feedback,
-    max(iff(t.field_name = 'Is there a relevant OpenDeel article?', t.user_id, null)) as agent_filling_if_article,
-    max(iff(t.field_name = 'Link to OpenDeel article used', t.user_id, null)) as agent_filling_article_link,
-    max(iff(t.field_name = 'Was screen sharing used?', t.user_id, null)) as agent_filling_screemsharing,
-    max(iff(t.field_name = 'Incident Type', t.agent_assigned_id, null)) as agent_assigned_atm_incident_raised
+    select
+        t.ticket_id,
+        max(iff(t.field_name = 'How easy/difficult was this to handle?', t.user_id, null)) as agent_filling_difficulty,
+        max(iff(t.field_name = 'Agent Feedback', t.user_id, null)) as agent_filling_feedback,
+        max(iff(t.field_name = 'Is there a relevant OpenDeel article?', t.user_id, null)) as agent_filling_if_article,
+        max(iff(t.field_name = 'Link to OpenDeel article used', t.user_id, null)) as agent_filling_article_link,
+        max(iff(t.field_name = 'Was screen sharing used?', t.user_id, null)) as agent_filling_screemsharing,
+        max(iff(t.field_name = 'Incident Type', t.agent_assigned_id, null)) as agent_assigned_atm_incident_raised
 
-from
-    zd_tickets_field_history as t
-where t.field_name in ('How easy/difficult was this to handle?', 'Agent Feedback', 'Is there a relevant OpenDeel article?', 'Link to OpenDeel article used', 'Was screen sharing used?', 'Incident Type')
-  and t.is_update_active = 'Yes'
-group by 1
+    from
+        zd_tickets_field_history as t
+    where
+        t.field_name in (
+            'How easy/difficult was this to handle?',
+            'Agent Feedback',
+            'Is there a relevant OpenDeel article?',
+            'Link to OpenDeel article used',
+            'Was screen sharing used?',
+            'Incident Type'
+        )
+        and t.is_update_active = 'Yes'
+    group by 1
 ),
 
 last_comment as (
@@ -104,13 +113,13 @@ zd_with_jira_done as (
 ),
 
 zd_jira_team_owner as (
-     select
+    select
         jl.ticket_id,
         jl.team_owning_the_request
     from
         zd_jira_links as jl
     where jl.team_owning_the_request is not null
-    qualify row_number() over(partition by jl.ticket_id order by jl.jira_link_updated_at asc) = 1
+    qualify row_number() over (partition by jl.ticket_id order by jl.jira_link_updated_at asc) = 1
 ),
 
 zd_all_metrics_events as (
@@ -122,12 +131,16 @@ zd_all_metrics_events as (
         count(case when metric = 'reply_time' and instance_id != 1 then ticket_id end) as count_next_reply_time,
         count(case when metric = 'agent_work_time' and sla_breached_at is not null then ticket_id end) as count_agent_work_time_breach,
         count(case when metric = 'requester_wait_time' and sla_breached_at is not null then ticket_id end) as count_requester_wait_time_breach,
-        count(case when metric = 'reply_time' and sla_breached_at is not null and instance_id = 1 then ticket_id end) as count_first_reply_time_breach,
-        count(case when metric = 'reply_time' and sla_breached_at is not null and instance_id != 1 then ticket_id end) as count_next_reply_time_breach,
+        count(case when metric = 'reply_time' and sla_breached_at is not null and instance_id = 1 then ticket_id end)
+            as count_first_reply_time_breach,
+        count(case when metric = 'reply_time' and sla_breached_at is not null and instance_id != 1 then ticket_id end)
+            as count_next_reply_time_breach,
         max(case when metric = 'agent_work_time' and sla_breached_at is not null then sla_breached_at end) as agent_work_time_breached_at,
         max(case when metric = 'requester_wait_time' and sla_breached_at is not null then sla_breached_at end) as requester_wait_time_breached_at,
-        max(case when metric = 'reply_time' and sla_breached_at is not null and instance_id = 1 then sla_breached_at end) as first_reply_time_breached_at,
-        max(case when metric = 'reply_time' and sla_breached_at is not null and instance_id != 1 then sla_breached_at end) as next_reply_time_breached_at,
+        max(case when metric = 'reply_time' and sla_breached_at is not null and instance_id = 1 then sla_breached_at end)
+            as first_reply_time_breached_at,
+        max(case when metric = 'reply_time' and sla_breached_at is not null and instance_id != 1 then sla_breached_at end)
+            as next_reply_time_breached_at,
         max(case when metric = 'agent_work_time' and sla_breached_at is not null then sla_name end) as agent_work_time_sla_name,
         max(case when metric = 'requester_wait_time' and sla_breached_at is not null then sla_name end) as requester_wait_time_sla_name,
         max(case when metric = 'reply_time' and sla_breached_at is not null and instance_id = 1 then sla_name end) as first_reply_time_sla_name,
@@ -144,9 +157,9 @@ eor_onboarding_dimensions as (
         fl.created_at,
         fl.deel_countersigned_ea_timestamp,
         fl.updated_at
-    from {{ ref('base_eor_employee_onboarding_flows') }} fl
+    from {{ ref('base_eor_employee_onboarding_flows') }} as fl
     qualify
-        row_number() over(partition by fl.invited_employee_email order by fl.created_at desc) = 1
+        row_number() over (partition by fl.invited_employee_email order by fl.created_at desc) = 1
 ),
 
 count_reopens as (
@@ -164,8 +177,9 @@ count_l2_escalated_tickets as (
         ticket_id,
         count(*) as times_l2_escalated
     from zd_tickets_field_history
-    where field_name in ('Payroll Escalated ticket', 'Ex escalated ticket')
-    and value != ''
+    where
+        field_name in ('Payroll Escalated ticket', 'Ex escalated ticket')
+        and value != ''
     group by 1
     having times_l2_escalated > 0
 ),
@@ -174,7 +188,7 @@ count_comments as (
     select
         ticket_id,
         count(created) as number_of_comments,
-        count(case when is_public = true and body ilike any('%employee%', '%experience%') then 1 end) as number_of_ex_comments
+        count(case when is_public = true and body ilike any ('%employee%', '%experience%') then 1 end) as number_of_ex_comments
     from
         zd_tickets_comments
     group by 1
@@ -187,13 +201,14 @@ fintech_first_reply as (
         bc.created as fintech_frt_at
     from
         zd_tickets as t
-    left join base_conversation as bc
-        on bc.ticket_id = t.ticket_id
-        and bc.created >= t.escalated_to_fintech_at
-    left join group_members as gm
-        on gm.user_id = bc.user_id
+        left join base_conversation as bc
+            on
+                t.ticket_id = bc.ticket_id
+                and t.escalated_to_fintech_at <= bc.created
+        left join group_members as gm
+            on bc.user_id = gm.user_id
     where gm.group_id = 9073098537745 --- need ot check that the person who answered belongs to group FinTech Support
-    qualify row_number() over(partition by bc.ticket_id order by bc.created asc) = 1
+    qualify row_number() over (partition by bc.ticket_id order by bc.created asc) = 1
 ),
 
 requester_previous_ticket as (
@@ -234,7 +249,15 @@ select
     t.custom_legal_escalated_ticket,
     t.custom_mobility_escalated_ticket,
     t.custom_global_payroll_escalated_ticket,
-    coalesce(t.custom_ex_escalated_ticket, t.custom_fin_crime_escalated_ticket, t.custom_payroll_escalated_ticket, t.custom_payroll_escalated_ticket, t.custom_legal_escalated_ticket, t.custom_mobility_escalated_ticket, t.custom_ticket_escalated_from) as escalated_side_ticket,
+    coalesce(
+        t.custom_ex_escalated_ticket,
+        t.custom_fin_crime_escalated_ticket,
+        t.custom_payroll_escalated_ticket,
+        t.custom_payroll_escalated_ticket,
+        t.custom_legal_escalated_ticket,
+        t.custom_mobility_escalated_ticket,
+        t.custom_ticket_escalated_from
+    ) as escalated_side_ticket,
     t.custom_escalator_id,
     t.custom_side_ticket_id,
     t.quote_contract_id,
@@ -443,15 +466,17 @@ select
     iff(dar.eor_quote_decision ilike '%approved%', true, false) as is_eor_quote_approved,
     iff(t.tags_deescalate_to_support = 1 or zdes.was_incorrectly_escalated = 'true', true, false) as was_incorrectly_escalated,
     iff(t.status = 'hold' and zdji.zd_has_active_jira_issues = 0, true, false) as zd_on_hold_with_jira_escalated_already_closed,
-    iff(t.created_at between eodi.created_at and coalesce(eodi.deel_countersigned_ea_timestamp, eodi.updated_at), true, false) as is_submitted_during_employee_onboarding,
+    iff(t.created_at between eodi.created_at and coalesce(eodi.deel_countersigned_ea_timestamp, eodi.updated_at), true, false)
+        as is_submitted_during_employee_onboarding,
     ab.enduser_abandoned_after_5m_frt,
     case
         when t.handoff_destination is not null and t.last_handoff_at < (current_timestamp() - interval '27 hours') and tsd.hold_status_duration_hours > 24 then true   --27hs cause of GMT time
     end as is_delayed_handoff,
-        case
-        when t.form_name = 'Support Internal requests'
-        and iff(ti.tags_deescalate_to_support = 1 or zdes2.was_incorrectly_escalated = 'true', true, false)
-        then true
+    case
+        when
+            t.form_name = 'Support Internal requests'
+            and iff(ti.tags_deescalate_to_support = 1 or zdes2.was_incorrectly_escalated = 'true', true, false)
+            then true
     end as original_ticket_was_incorrectly_escalated,
     iff(ame.count_agent_work_time_breach > 0, true, false) as is_resolution_sla_breached,
     iff(ame.count_requester_wait_time_breach > 0, true, false) as is_requester_wait_time_sla_breached,
@@ -523,26 +548,29 @@ select
     coalesce(ur5.user_age, ur3.user_age, ur2.user_age) as csat_agent_age,
     coalesce(ur5.agent_cohort, ur3.agent_cohort, ur2.agent_cohort) as csat_agent_cohort,
     coalesce(ur5.agent_cohort_starting_flag, ur3.agent_cohort_starting_flag, ur2.agent_cohort_starting_flag) as csat_cohort_starting_flag,
-    iff(t.created_at > coalesce(ur5.agent_cohort_starting_flag, ur3.agent_cohort_starting_flag, ur2.agent_cohort_starting_flag), true, false) as csat_agent_cohort_flag,
+    iff(t.created_at > coalesce(ur5.agent_cohort_starting_flag, ur3.agent_cohort_starting_flag, ur2.agent_cohort_starting_flag), true, false)
+        as csat_agent_cohort_flag,
     coalesce(cocx.csat_reason, ss.agent_csta_reason, t.custom_csat_reason) as custom_csat_reason,
     coalesce(ss.agent_resolution, t.custom_agent_resolution) as custom_agent_resolution,
     coalesce(cocx.csat_other_feedback, ss.other_feedback, t.custom_other_feedback) as custom_other_feedback,
     coalesce(cocx.csat_followup_answer, ss.follow_up_answer, t.custom_agent_csat_followup) as custom_agent_csat_followup,
     coalesce(cocx.csat_score, ss.agent_csat_score) as custom_agent_csat_score,
-    coalesce(ss.deel_csat,
-                iff(t.custom_deel_cs_csat_score = 'agent_csat_1',1,null),
-                iff(t.custom_deel_cs_csat_score = 'agent_csat_2',2,null),
-                iff(t.custom_deel_cs_csat_score = 'agent_csat_3',3,null),
-                iff(t.custom_deel_cs_csat_score = 'agent_csat_4',4,null),
-                iff(t.custom_deel_cs_csat_score = 'agent_csat_5',5,null)
-            )::int as custom_deel_cs_csat_score,
-    coalesce(ss.agent_empathy_score,
-                iff(t.custom_agent_empathy_score = 'agent_csat_1',1,null),
-                iff(t.custom_agent_empathy_score = 'agent_csat_2',2,null),
-                iff(t.custom_agent_empathy_score = 'agent_csat_3',3,null),
-                iff(t.custom_agent_empathy_score = 'agent_csat_4',4,null),
-                iff(t.custom_agent_empathy_score = 'agent_csat_5',5,null)
-            )::int as custom_agent_empathy_score,
+    coalesce(
+        ss.deel_csat,
+        iff(t.custom_deel_cs_csat_score = 'agent_csat_1', 1, null),
+        iff(t.custom_deel_cs_csat_score = 'agent_csat_2', 2, null),
+        iff(t.custom_deel_cs_csat_score = 'agent_csat_3', 3, null),
+        iff(t.custom_deel_cs_csat_score = 'agent_csat_4', 4, null),
+        iff(t.custom_deel_cs_csat_score = 'agent_csat_5', 5, null)
+    )::int as custom_deel_cs_csat_score,
+    coalesce(
+        ss.agent_empathy_score,
+        iff(t.custom_agent_empathy_score = 'agent_csat_1', 1, null),
+        iff(t.custom_agent_empathy_score = 'agent_csat_2', 2, null),
+        iff(t.custom_agent_empathy_score = 'agent_csat_3', 3, null),
+        iff(t.custom_agent_empathy_score = 'agent_csat_4', 4, null),
+        iff(t.custom_agent_empathy_score = 'agent_csat_5', 5, null)
+    )::int as custom_agent_empathy_score,
     cocx.resolution_question1_seen,
     cocx.resolution_question1_answer,
     cocx.resolution_question2_seen,
@@ -556,7 +584,7 @@ select
     cocx.channel as cohere_channel,
     cocx.enduser_profile_type as cohere_enduser_profile_type,
 
-  ---Simplesat HRX & ZD integration
+    ---Simplesat HRX & ZD integration
     coalesce(cohrx.csat_score, sshrx.agent_csat_score) as hrx_csat_score,
     coalesce(cohrx.csat_followup_answer, sshrx.follow_up_answer) as hrx_csat_follow_up_answer,
     coalesce(ur6.name, sshrx.ticket_team_member_name) as hrx_csat_agent_name,
@@ -564,70 +592,80 @@ select
 
 
 from
-     zd_tickets as t
-left join deel_decision_on_root_cause as dar
-    on dar.ticket_id = t.ticket_id
-left join last_comment as lc
-    on lc.ticket_id = t.ticket_id
-left join {{ ref('simplesat_cx') }} as ss
-    on ss.external_id = t.ticket_id
-left join {{ ref('simplesat_hrx') }} as sshrx
-    on sshrx.external_id = t.ticket_id
-left join {{ ref('int_zendesk_support_deel__users') }} as ur2
-    on t.custom_agent_owning_csat_id = ur2.user_id
-left join {{ ref('int_zendesk_support_deel__users') }} as ur3
-    on ss.ticket_team_member_email = ur3.email
-left join {{ ref('int_zendesk_support_deel__tickets_abandoned_chats') }} as ab
-    on ab.ticket_id = t.ticket_id
-left join {{ ref('int_zendesk_support_deel__tickets_status_duration') }} as tsd
-    on tsd.ticket_id = t.ticket_id
-left join {{ ref('int_zendesk_support_deel__root_cause_mapping') }} as rci
-    on rci.ticket_id = t.ticket_id
-left join zd_all_metrics_events as ame
-    on ame.ticket_id = t.ticket_id
-left join zd_jira_incorrectly_escalated as zdes
-    on zdes.ticket_id = t.ticket_id
-left join zd_with_jira_done as zdji
-    on zdji.ticket_id = t.ticket_id
-left join zd_jira_team_owner as jto
-    on jto.ticket_id = t.ticket_id
-left join eor_onboarding_dimensions as eodi --Join for employee onboarding dashboard - inbound email
-    on eodi.invited_employee_email = t.submitter_email and t.inbound_or_outbound = 'inbound'
-left join zd_tickets as ti
-    on t.internal_request_original_ticket_id = ti.ticket_id
-left join zd_tickets as ti2
-    on t.escalated_side_ticket = ti2.ticket_id
-left join zd_users as zdu
-    on ti2.assignee_id = zdu.user_id
-left join zd_tickets as ti3
-    on t.custom_ticket_escalated_from = ti3.ticket_id
-left join zd_jira_incorrectly_escalated as zdes2
-    on zdes2.ticket_id = ti.ticket_id
-left join {{ ref('int_heap_cohere_deel__csat_events') }} as cocx
-    on cocx.zendesk_ticket_id = t.ticket_id
-    and cocx.csat_category = 'cx'
-left join {{ ref('int_heap_cohere_deel__csat_events') }} as cohrx
-    on cohrx.zendesk_ticket_id = t.ticket_id
-    and cohrx.csat_category = 'hrx'
-left join zd_users as ur5
-    on cocx.agent_email = ur5.email
-left join zd_users as ur6
-    on cohrx.agent_email = ur6.email
-left join count_reopens as tr
-    on tr.ticket_id = t.ticket_id
-left join count_comments as tc
-    on tc.ticket_id = t.ticket_id
-left join count_l2_escalated_tickets as l2e
-    on l2e.ticket_id = t.ticket_id
-left join agents_filling_in_ticket as afi
-    on afi.ticket_id = t.ticket_id
-left join zd_users as ur7
-    on ur7.user_id = coalesce(afi.agent_filling_difficulty, afi.agent_filling_feedback, afi.agent_filling_if_article, afi.agent_filling_article_link, afi.agent_filling_screemsharing)
-left join zd_users as ur8
-    on ur8.user_id = afi.agent_assigned_atm_incident_raised
-left join fintech_first_reply as ffr
-    on ffr.ticket_id = t.ticket_id
-left join zd_users as ur9
-    on ur9.user_id = ffr.fintech_frt_user_id
-left join requester_previous_ticket as rpt
-    on rpt.ticket_id = t.ticket_id
+    zd_tickets as t
+    left join deel_decision_on_root_cause as dar
+        on t.ticket_id = dar.ticket_id
+    left join last_comment as lc
+        on t.ticket_id = lc.ticket_id
+    left join {{ ref('simplesat_cx') }} as ss
+        on t.ticket_id = ss.external_id
+    left join {{ ref('simplesat_hrx') }} as sshrx
+        on t.ticket_id = sshrx.external_id
+    left join {{ ref('int_zendesk_support_deel__users') }} as ur2
+        on t.custom_agent_owning_csat_id = ur2.user_id
+    left join {{ ref('int_zendesk_support_deel__users') }} as ur3
+        on ss.ticket_team_member_email = ur3.email
+    left join {{ ref('int_zendesk_support_deel__tickets_abandoned_chats') }} as ab
+        on t.ticket_id = ab.ticket_id
+    left join {{ ref('int_zendesk_support_deel__tickets_status_duration') }} as tsd
+        on t.ticket_id = tsd.ticket_id
+    left join {{ ref('int_zendesk_support_deel__root_cause_mapping') }} as rci
+        on t.ticket_id = rci.ticket_id
+    left join zd_all_metrics_events as ame
+        on t.ticket_id = ame.ticket_id
+    left join zd_jira_incorrectly_escalated as zdes
+        on t.ticket_id = zdes.ticket_id
+    left join zd_with_jira_done as zdji
+        on t.ticket_id = zdji.ticket_id
+    left join zd_jira_team_owner as jto
+        on t.ticket_id = jto.ticket_id
+    left join eor_onboarding_dimensions as eodi --Join for employee onboarding dashboard - inbound email
+        on t.submitter_email = eodi.invited_employee_email and t.inbound_or_outbound = 'inbound'
+    left join zd_tickets as ti
+        on t.internal_request_original_ticket_id = ti.ticket_id
+    left join zd_tickets as ti2
+        on t.escalated_side_ticket = ti2.ticket_id
+    left join zd_users as zdu
+        on ti2.assignee_id = zdu.user_id
+    left join zd_tickets as ti3
+        on t.custom_ticket_escalated_from = ti3.ticket_id
+    left join zd_jira_incorrectly_escalated as zdes2
+        on ti.ticket_id = zdes2.ticket_id
+    left join {{ ref('int_heap_cohere_deel__csat_events') }} as cocx
+        on
+            t.ticket_id = cocx.zendesk_ticket_id
+            and cocx.csat_category = 'cx'
+    left join {{ ref('int_heap_cohere_deel__csat_events') }} as cohrx
+        on
+            t.ticket_id = cohrx.zendesk_ticket_id
+            and cohrx.csat_category = 'hrx'
+    left join zd_users as ur5
+        on cocx.agent_email = ur5.email
+    left join zd_users as ur6
+        on cohrx.agent_email = ur6.email
+    left join count_reopens as tr
+        on t.ticket_id = tr.ticket_id
+    left join count_comments as tc
+        on t.ticket_id = tc.ticket_id
+    left join count_l2_escalated_tickets as l2e
+        on t.ticket_id = l2e.ticket_id
+    left join agents_filling_in_ticket as afi
+        on t.ticket_id = afi.ticket_id
+    left join zd_users as ur7
+        on
+            ur7.user_id
+            = coalesce(
+                afi.agent_filling_difficulty,
+                afi.agent_filling_feedback,
+                afi.agent_filling_if_article,
+                afi.agent_filling_article_link,
+                afi.agent_filling_screemsharing
+            )
+    left join zd_users as ur8
+        on afi.agent_assigned_atm_incident_raised = ur8.user_id
+    left join fintech_first_reply as ffr
+        on t.ticket_id = ffr.ticket_id
+    left join zd_users as ur9
+        on ffr.fintech_frt_user_id = ur9.user_id
+    left join requester_previous_ticket as rpt
+        on t.ticket_id = rpt.ticket_id
