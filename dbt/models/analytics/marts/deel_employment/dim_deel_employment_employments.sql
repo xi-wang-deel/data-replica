@@ -71,7 +71,7 @@ final as (
         left join base_eor_contracts
             on contracts.contract_id = base_eor_contracts.contract_id
         left join onboarding_integration
-            on onboarding_integration.contract_oid = employments.contract_oid
+            on employments.contract_oid = onboarding_integration.contract_oid
 )
 
 select *
