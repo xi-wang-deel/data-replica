@@ -5,7 +5,7 @@ from airflow.operators.bash import BashOperator
 from fivetran_provider.operators.fivetran import FivetranOperator
 from fivetran_provider.sensors.fivetran import FivetranSensor
 
-from deel_custom_packages.utils.slack_utils import slack_alert
+from deel_custom_packages.utils.slack_utils import slack_alert, send_task_failure_alert
 from deel_custom_packages.utils.dbt_utils import DBT_CONFIG
 
 default_args = {
@@ -32,6 +32,7 @@ stage_mail_db = FivetranOperator(
     connector_id="bullish_proclamation",
     task_group=load_group,
     dag=dag,
+    on_failure_callback=send_task_failure_alert,
 )
 
 db_sensor = FivetranSensor(

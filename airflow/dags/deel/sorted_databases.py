@@ -4,7 +4,7 @@ from airflow.operators.bash import BashOperator
 from fivetran_provider.operators.fivetran import FivetranOperator
 from fivetran_provider.sensors.fivetran import FivetranSensor
 from airflow.utils.task_group import TaskGroup
-from deel_custom_packages.utils.slack_utils import slack_alert
+from deel_custom_packages.utils.slack_utils import slack_alert, send_task_failure_alert
 from deel_custom_packages.utils.dbt_utils import DBT_CONFIG
 
 
@@ -34,6 +34,7 @@ with TaskGroup(group_id="sorted_db_sync", dag=dag) as sorted_dbs_group:
         dag=dag,
         retries=3,
         retry_delay=datetime.timedelta(minutes=30),
+        on_failure_callback=send_task_failure_alert,
     )
 
     fivetran_sensor = FivetranSensor(
