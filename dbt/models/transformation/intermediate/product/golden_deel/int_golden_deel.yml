@@ -1,0 +1,87 @@
+version: 2
+
+models:
+  - name: int_golden_deel
+    description:  |
+      Data Owner: Maciej Szturo, EOR Team
+      Slack Channel ID: C05C6K760TA
+      Dev Owner:
+
+      This model aims to track usage of all Deel features.
+      At the moment it contains following features:
+      - workflows
+      - IC: equipment
+      - IC: autopay
+
+    columns:
+      - name: organization_id
+        description: |
+          {{ doc("deel_public_organization__id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: account_csm_segment
+        description: |
+          {{ doc("int_golden_deel__account_csm_segment") }}
+
+      - name: company_segment
+        description: |
+          {{ doc("int_golden_deel__company_segment") }}
+
+      - name: company_size_segment
+        description: |
+          {{ doc("int_golden_deel__company_size_segment") }}
+
+      - name: industry
+        description: |
+          {{ doc("int_golden_deel__industry") }}
+
+      - name: legal_company_name_clean
+        description: |
+          {{ doc("int_golden_deel__legal_company_name_clean") }}
+
+      - name: organization_admin_emails
+        description: |
+          {{ doc("int_golden_deel__organization_admin_emails") }}
+
+      - name: active_eor_contracts
+        description: |
+          {{ doc("int_golden_deel__active_eor_contracts") }}
+
+      - name: active_gp_contracts
+        description: |
+          {{ doc("int_golden_deel__active_gp_contracts") }}
+
+      - name: active_hris_contracts
+        description: |
+          {{ doc("int_golden_deel__active_hris_contracts") }}
+
+      - name: active_peo_contracts
+        description: |
+          {{ doc("int_golden_deel__active_peo_contracts") }}
+
+      - name: active_ic_contracts
+        description: |
+          {{ doc("int_golden_deel__active_ic_contracts") }}
+
+      - name: active_ic_contracts_with_autopay
+        description: |
+          {{ doc("int_golden_deel__active_ic_contracts_with_autopay") }}
+
+      - name: pct_active_ic_contracts_with_autopay
+        description: |
+          {{ doc("int_golden_deel__pct_active_ic_contracts_with_autopay") }}
+
+      - name: active_ic_contracts_with_equipment
+        description: |
+          {{ doc("int_golden_deel__active_ic_contracts_with_equipment") }}
+
+      - name: pct_active_ic_contracts_with_equipment
+        description: |
+          {{ doc("int_golden_deel__pct_active_ic_contracts_with_equipment") }}
+
+      - name: total_active_workflows_per_org
+        description: |
+          {{ doc("int_golden_deel__total_active_workflows_per_org") }}
+      
