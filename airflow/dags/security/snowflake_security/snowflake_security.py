@@ -22,13 +22,14 @@ default_args = {
     "schedule": "@daily",
     "retry_delay": timedelta(seconds=30),
     "depends_on_past": False,
+    "catchup": False,
     "execution_timeout": timedelta(minutes=120),
     "on_failure_callback": slack_alert,
     "params": {
         "date_from": pendulum.today(tz="UTC").subtract(days=1).strftime("%Y-%m-%d"),
         "date_to": pendulum.today(tz="UTC").strftime("%Y-%m-%d"),
     },
-    "doc_md": "README.md",
+    # "doc_md": "README.md",
 }
 
 

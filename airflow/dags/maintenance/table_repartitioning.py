@@ -63,6 +63,7 @@ default_args = {
     schedule_interval="15 1 * * 1#1",
     tags=["maintenance", "snowflake", "db"],
     default_args=default_args,
+    catchup=False,
 )
 def taskflow():
     @task
