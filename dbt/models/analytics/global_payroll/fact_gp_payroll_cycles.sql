@@ -10,6 +10,7 @@
 with gp_calendar as (
     select *
     from {{ ref('int_payroll_calendar_steps_mapped') }}
+    where experience_type = 'GP'
 ),
 
 calendar_comparison as (
@@ -179,8 +180,8 @@ final as (
         gp_calendar.last_payslip_published_at
 
     from gp_calendar
-    left join calendar_comparison
-        on gp_calendar.payroll_event_id = calendar_comparison.payroll_event_id
+        left join calendar_comparison
+            on gp_calendar.payroll_event_id = calendar_comparison.payroll_event_id
 )
 
 select *

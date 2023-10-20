@@ -26,7 +26,7 @@ with employments as (
         e.is_migrated_from_previous_payroll_provider,
         e.is_registered_by_icp,
         e.onboarding_due_date,
-        date_trunc('day',e.registered_by_icp_at) as registered_by_icp_date,
+        date_trunc('day', e.registered_by_icp_at) as registered_by_icp_date,
         cpp.registration_lead_time
     from
         {{ ref('stg_deel_employment__employments') }} as e
@@ -59,7 +59,7 @@ entity_settings as (
         icp_id,
         is_payroll_entity_setting_active
     from {{ ref('stg_deel_employment__payroll_settings') }}
-    where experience_type in ('GP', 'EOR')
+    where experience_type in ('GP', 'EOR', 'PEO')
 ),
 
 /*
@@ -73,13 +73,36 @@ employment_cycle_flag as (
         max(payroll_events.cycle_start_date) as last_cycle_generated_start_date,
         min(case when employment_payroll_events.employee_status = 'leaver' then payroll_events.cycle_start_date end) as leaver_cycle_start_date,
         min(case when employment_payroll_events.employee_status = 'starter' then payroll_events.cycle_start_date end) as starter_cycle_start_date,
-        min(case when payroll_events.payroll_event_type != 'OFFCYCLE' or payroll_events.payroll_event_type is null then payroll_events.cycle_start_date end) as first_cycle_generated_start_date_no_offcycle,
-        max(case when payroll_events.payroll_event_type != 'OFFCYCLE' or payroll_events.payroll_event_type is null then payroll_events.cycle_start_date end) as last_cycle_generated_start_date_no_offcycle,
-        min(case when (payroll_events.payroll_event_type != 'OFFCYCLE' or payroll_events.payroll_event_type is null) and employment_payroll_events.employee_status = 'leaver' then payroll_events.cycle_start_date end) as leaver_cycle_start_date_no_offcycle
+        min(
+            case
+                when
+                    payroll_events.payroll_event_type != 'OFFCYCLE'
+                    or payroll_events.payroll_event_type is null
+                    then payroll_events.cycle_start_date
+            end
+        ) as first_cycle_generated_start_date_no_offcycle,
+        max(
+            case
+                when
+                    payroll_events.payroll_event_type != 'OFFCYCLE'
+                    or payroll_events.payroll_event_type is null
+                    then payroll_events.cycle_start_date
+            end
+        ) as last_cycle_generated_start_date_no_offcycle,
+        min(
+            case
+                when (
+                    payroll_events.payroll_event_type != 'OFFCYCLE'
+                    or payroll_events.payroll_event_type is null
+                )
+                and employment_payroll_events.employee_status = 'leaver'
+                    then payroll_events.cycle_start_date
+            end
+        ) as leaver_cycle_start_date_no_offcycle
     from employment_payroll_events
         left join payroll_events
             on employment_payroll_events.payroll_event_id = payroll_events.payroll_event_id
-    {{ dbt_utils.group_by(n=1) }}
+    {{ dbt_utils.group_by(n=1) }} -- noqa: PRS
 ),
 
 employment_activity as (
@@ -150,8 +173,9 @@ final as (
         left join employment_activity
             on employments.employment_id = employment_activity.employment_id
         left join entity_settings
-            on employments.payroll_legal_entity_id = entity_settings.payroll_legal_entity_id
-            and employments.icp_id = entity_settings.icp_id
+            on
+                employments.payroll_legal_entity_id = entity_settings.payroll_legal_entity_id
+                and employments.icp_id = entity_settings.icp_id
 )
 
 select *

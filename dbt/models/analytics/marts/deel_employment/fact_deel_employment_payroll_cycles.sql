@@ -1,10 +1,10 @@
 -- fact_deel_employment_payroll_cycles.sql
 
 {{ config(
-    materialized = "table",
+    materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = "deel_employment",
-    tags = ["hourly", "product"]
+    schema = 'deel_employment',
+    tags = ['hourly', 'product']
 ) }}
 
 with calendar as (
@@ -39,6 +39,7 @@ final as (
         calendar.cycle_state,
         calendar.cycle_action_state,
         calendar.cycle_type,
+        calendar.experience_type,
         case
             when calendar_comparison.payroll_submission_datediff = 0
                 then 'on_time'
