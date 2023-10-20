@@ -35,15 +35,15 @@ TABLES_TO_EXPORT = {
         "is_delta": False,
     },
     "fincrime_account_takeover_scoring_full": {
-        "s3_path": "external_data/fincrime/fincrime_risk_scores/profiles",
+        "s3_path": "external_data/fincrime/fincrime_risk_scores/profiles/fincrime_account_takeover_scoring_full",
         "is_delta": False,
     },
     "fincrime_aml_scoring_full": {
-        "s3_path": "external_data/fincrime/fincrime_risk_scores/profiles",
+        "s3_path": "external_data/fincrime/fincrime_risk_scores/profiles/fincrime_aml_scoring_full",
         "is_delta": False,
     },
     "fincrime_chargeback_scoring_full": {
-        "s3_path": "external_data/fincrime/fincrime_risk_scores/profiles",
+        "s3_path": "external_data/fincrime/fincrime_risk_scores/profiles/fincrime_chargeback_scoring_full",
         "is_delta": False,
     },
 }
