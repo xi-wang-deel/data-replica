@@ -54,7 +54,7 @@ final as (
         employments.is_payroll_entity_setting_active,
         employments.is_migrated_from_previous_payroll_provider,
         employments.is_registered_by_icp,
-        iff(onboarding_integration.contract_oid is not null, true, false) as is_onboarding_integrated,
+        iff(onboarding_integration.contract_oid is not null, true, false) as is_onboarding_integrated_api,
 
         -- Dates
         contracts.eor_expected_pay_date,
