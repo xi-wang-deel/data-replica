@@ -10,6 +10,8 @@ include: "../views/dbt_product/core_payroll/*/*.view.lkml"
 include: "../views/dbt_postgres_rds/dim_team.view.lkml"
 include: "../views/dbt_deel_employment/*.view.lkml"
 include: "../views/dbt_product/global_payroll/base/*.view.lkml"
+include: "../views/dbt_deel_payroll_qa/*/*.view.lkml"
+include: "../views/dbt_contracts/*.view.lkml"
 
 ################
 #---EXPLORES---#
@@ -152,5 +154,22 @@ explore: payroll_packages {
       gp_entity.count
       ]
   }
+
+}
+
+explore: payroll_qa_flags {
+  label: "Payroll QA Flags"
+
+  # # default to having internal deel eors excluded.
+  # always_filter: {
+  #   filters: [all_contracts_activity.is_internal: "NULL", all_contracts_activity.is_internal: "false"]
+  # }
+  # sql_always_where: ${all_contracts_activity.is_internal} is null or ${all_contracts_activity.is_internal} = false;;
+  # join: all_contracts_activity  {
+  #   view_label: "All Contracts Activity"
+  #   type: left_outer
+  #   relationship: many_to_many
+  #   sql_on: ${all_contracts_activity.date_date} = ${payroll_qa_flags.created_at_date} ;;
+  # }
 
 }
