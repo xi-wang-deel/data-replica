@@ -171,38 +171,6 @@ String value that represents if an organization has churned
 Total number of active contracts created and started in the past 6 completed months per org
 {% enddocs %}
 
-{% docs export_gainsight_organizations__count_contracts_active_eor %}
-Total number of active contracts in a given month, only for EOR contracts
-{% enddocs %}
-
-{% docs export_gainsight_organizations__count_contracts_active_fixed %}
-Total number of active contracts in a given month, only for ongoing_time_based contracts
-{% enddocs %}
-
-{% docs export_gainsight_organizations__count_contracts_active_milestone %}
-"Total number of active contracts in a given month, only for milestone contracts
-{% enddocs %}
-
-{% docs export_gainsight_organizations__count_contracts_active_payg %}
-Total number of active contracts in a given month, only for pay_as_you_go_time_based and payg_tasks contracts
-{% enddocs %}
-
-{% docs export_gainsight_organizations__count_contracts_active_shield %}
-Total number of active contracts in a given month, only for shielded contracts
-{% enddocs %}
-
-{% docs export_gainsight_organizations__count_contracts_active_gp %}
-Total number of active contracts in a given month, only for Global Payroll contracts
-{% enddocs %}
-
-{% docs export_gainsight_organizations__count_contracts_active_hris %}
-Total number of active contracts in a given month, only for HRIS contracts
-{% enddocs %}
-
-{% docs export_gainsight_organizations__count_contracts_active_total %}
-Total number of active contracts in a given month
-{% enddocs %}
-
 {% docs export_gainsight_organizations__count_contracts_payg_no_work %}
 Number of payg contracts with no work submitted during current month
 {% enddocs %}
@@ -275,22 +243,6 @@ Email of the financial point of contact for the organization, pulled from admin 
 Name of the financial point of contact for the organization, pulled from admin / deel_public.organizations table
 {% enddocs %}
 
-{% docs export_gainsight_organizations__last_month_revenue %}
-Revenue recorded in the last completed month, including all streams
-{% enddocs %}
-
-{% docs export_gainsight_organizations__last_month_revenue_non_saas %}
-Revenue mapped to revenue streams where is_saas is false, and recorded in the last completed month
-{% enddocs %}
-
-{% docs export_gainsight_organizations__last_month_revenue_saas %}
-Revenue mapped to revenue streams where is_saas is true, and recorded in the last completed month
-{% enddocs %}
-
-{% docs export_gainsight_organizations__latest_revenue_change %}
-Percent (%) change in realized revenue (all streams) during the last two completed months. This compares the sum in both months to see how large of a change the organization exhibited.
-{% enddocs %}
-
 {% docs export_gainsight_organizations__latest_revenue_saas_3m_change %}
 Pct % Change difference between the last completed month saas_revenue and previous completed 3 month saas_revenue
 {% enddocs %}
@@ -305,18 +257,6 @@ Pct % Change difference between the last completed month saas_revenue and previo
 
 {% docs export_gainsight_organizations__latest_revenue_saas_6m_diff %}
 Difference between the last completed month saas_revenue and previous completed 6 month saas_revenue in usd
-{% enddocs %}
-
-{% docs export_gainsight_organizations__latest_revenue_saas_change %}
-Percent (%) change in realized SaaS revenue during the last two completed months. This compares the sum in both months to see how large of a change the organization exhibited.
-{% enddocs %}
-
-{% docs export_gainsight_organizations__max_churn_month %}
-Month that most recent churn event was recorded. This does not include the current incomplete month.
-{% enddocs %}
-
-{% docs export_gainsight_organizations__max_discount_ic_end_at %}
-The latest discount end date per organization if the organization has an IC pricing discount applied to one of its contracts
 {% enddocs %}
 
 {% docs export_gainsight_organizations__max_payment_date %}
@@ -356,24 +296,8 @@ Earliest paid_at value for currently processing invoices
 Date of the first paid invoice
 {% enddocs %}
 
-{% docs export_gainsight_organizations__mrr %}
-Revenue mapped to revenue streams where is_mrr is true, and recorded in the last completed month
-{% enddocs %}
-
 {% docs export_gainsight_organizations__mrr_contractor %}
 Revenue mapped to revenue streams where is_mrr is true, and recorded in the last completed month. Only for fixed, milestone, and payg contracts.
-{% enddocs %}
-
-{% docs export_gainsight_organizations__mrr_eor %}
-Revenue mapped to revenue streams where is_mrr is true, and recorded in the last completed month. Only for EOR contracts.
-{% enddocs %}
-
-{% docs export_gainsight_organizations__mrr_other %}
-Revenue mapped to revenue streams where is_mrr is true, and recorded in the last completed month. Only for non-fixed, milestone, payg, shield and EOR contracts. 
-{% enddocs %}
-
-{% docs export_gainsight_organizations__mrr_shield %}
-Revenue mapped to revenue streams where is_mrr is true, and recorded in the last completed month. Only for shielded contracts or shield revenue stream.
 {% enddocs %}
 
 {% docs export_gainsight_organizations__onboarding_check_list_completed_at %}
@@ -402,42 +326,6 @@ Total pending amount in USD
 
 {% docs export_gainsight_organizations__total_amount_usd_invoices_processing %}
 Total processing amount in USD
-{% enddocs %}
-
-{% docs export_gainsight_organizations__total_arr %}
-Annual recurring revenue, a projects of revenue where is_arr is true. We utilize the last completed month and multiply the value by 12.
-{% enddocs %}
-
-{% docs export_gainsight_organizations__total_arr_non_saas %}
-Annual recurring revenue where the revenue stream has is_saas as false
-{% enddocs %}
-
-{% docs export_gainsight_organizations__total_arr_saas %}
-Annual recurring revenue where the revenue stream has is_saas as true
-{% enddocs %}
-
-{% docs export_gainsight_organizations__total_revenue %}
-Total revenue over an organization's existence. Includes all revenues streams
-{% enddocs %}
-
-{% docs export_gainsight_organizations__total_revenue_contractor %}
-Total revenue for Contractor Fees revenue category, collected through organization's existence
-{% enddocs %}
-
-{% docs export_gainsight_organizations__total_revenue_eor %}
-Total revenue for EOR revenue category, collected through organization's existence
-{% enddocs %}
-
-{% docs export_gainsight_organizations__total_revenue_other %}
-Total revenue for revenue category outside of EOR, Shield, and Contractor Fees, collected through organization's existence
-{% enddocs %}
-
-{% docs export_gainsight_organizations__total_revenue_saas %}
-Total revenue for revenue steams where is_saas is true, collected through organization's existence
-{% enddocs %}
-
-{% docs export_gainsight_organizations__total_revenue_shield %}
-Total revenue for Shield revenue category, collected through organization's existence
 {% enddocs %}
 
 {% docs export_gainsight_organizations__updated_at %}

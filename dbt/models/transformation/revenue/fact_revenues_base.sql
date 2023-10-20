@@ -34,7 +34,7 @@
 {% endif %}
 
 {%- if execute -%}
-    {{ log("Using max date: " ~ max_date, True) }}
+    {{ log("Using max date: " ~ max_date, True) }} --noqa: PRS
 {% endif %}
 
 
@@ -484,7 +484,7 @@ with revenue_union as (
         'pension' as type,
         invoice_currency as currency,
         pension_fee_usd,
-        pension_fee_usd / fx_rate as amount_in_local_currency,
+        div0null(pension_fee_usd, fx_rate) as amount_in_local_currency,
         fx_rate,
         invoice_status as status,
         'Regular revenue' as modification_category
@@ -514,7 +514,7 @@ with revenue_union as (
         'health_fee' as type,
         invoice_currency as currency,
         health_fee_usd,
-        health_fee_usd / fx_rate as amount_in_local_currency,
+        div0null(health_fee_usd, fx_rate) as amount_in_local_currency,
         fx_rate,
         invoice_status as status,
         'Regular revenue' as modification_category
@@ -782,6 +782,37 @@ with revenue_union as (
         invoice_id,
         invoice_oid,
         contract_id,
+        73 as revenue_stream_id,
+        null as payment_method,
+        profile_id,
+        team_id,
+        organization_id,
+        false as is_card_transaction,
+        issued_at::date as revenue_date,
+        issued_at::date as sales_revenue_date,
+        'eor_peo' as type,
+        currency,
+        peo_fee_usd,
+        peo_fee as amount_in_local_currency,
+        1 as fx_rate,
+        status,
+        'Regular revenue' as modification_category
+    from {{ ref('rev_peo') }}
+    where
+        peo_fee_usd > 0
+        and revenue_date <= '{{ max_date }}'
+    {% if is_incremental() %}
+        and revenue_date >= '{{ processing_date }}'
+    {% endif %}
+
+    union all
+
+    select
+        report_id,
+        transaction_id,
+        invoice_id,
+        invoice_oid,
+        contract_id,
         10 as revenue_stream_id,
         null as payment_method,
         profile_id,
@@ -864,7 +895,7 @@ with revenue_union as (
         custom_fee > 0
         and revenue_date <= '{{ max_date }}'
     {% if is_incremental() %}
-         and revenue_date >= '{{ processing_date }}'
+        and revenue_date >= '{{ processing_date }}'
     {% endif %}
 
     union all
@@ -919,7 +950,7 @@ with revenue_union as (
         currency,
         amount_usd,
         amount_usd as amount_in_local_currency,
-        amount / ifnull(nullif(amount_usd, 0), 1) as fx_rate,
+        div0null(amount, coalesce(coalesce(amount_usd, 0), 1)) as fx_rate,
         null as status,
         'Regular revenue' as modification_category
     from {{ ref('rev_fx_deel_card') }}
@@ -1287,7 +1318,7 @@ with revenue_union as (
     from {{ ref('rev_hofy_equipment_hourly_report') }}
     where
         revenue_date <= '{{ max_date }}'
-    {% if is_incremental() %}
+        {% if is_incremental() %}
         and revenue_date >= '{{ processing_date }}'
     {% endif %}
         and hofy_monthly_fee_usd > 0
@@ -1318,7 +1349,7 @@ with revenue_union as (
     from {{ ref('rev_hofy_equipment_service_report') }}
     where
         revenue_date <= '{{ max_date }}'
-    {% if is_incremental() %}
+        {% if is_incremental() %}
         and revenue_date >= '{{ processing_date }}'
     {% endif %}
         and hofy_monthly_fee_usd > 0
@@ -1349,7 +1380,7 @@ with revenue_union as (
     from {{ ref('rev_hofy_equipment_hourly_report') }}
     where
         revenue_date <= '{{ max_date }}'
-    {% if is_incremental() %}
+        {% if is_incremental() %}
         and revenue_date >= '{{ processing_date }}'
     {% endif %}
         and hofy_termination_fee_usd > 0
@@ -1380,14 +1411,14 @@ with revenue_union as (
     from {{ ref('rev_hofy_equipment_service_report') }}
     where
         revenue_date <= '{{ max_date }}'
-    {% if is_incremental() %}
+        {% if is_incremental() %}
         and revenue_date >= '{{ processing_date }}'
     {% endif %}
         and hofy_termination_fee_usd > 0
 
     union all
 
-        select
+    select
         report_id,
         transaction_id,
         invoice_id,
@@ -1411,7 +1442,7 @@ with revenue_union as (
     from {{ ref('rev_hofy_upfront_subs_service_report') }}
     where
         revenue_date <= '{{ max_date }}'
-    {% if is_incremental() %}
+        {% if is_incremental() %}
         and revenue_date >= '{{ processing_date }}'
     {% endif %}
         and hofy_upfront_monthly_fee > 0
@@ -1442,7 +1473,7 @@ with revenue_union as (
     from {{ ref('rev_hofy_upfront_subs_hourly_report') }}
     where
         revenue_date <= '{{ max_date }}'
-    {% if is_incremental() %}
+        {% if is_incremental() %}
         and revenue_date >= '{{ processing_date }}'
     {% endif %}
         and hofy_upfront_monthly_fee_usd > 0
@@ -1693,7 +1724,7 @@ with revenue_union as (
         and revenue_date >= '{{ processing_date }}'
     {% endif %}
 
- union all
+    union all
 
     select
         report_id,
@@ -1827,60 +1858,71 @@ profiles_to_split_input as ( -- prevention in case base_profile_team_mapping wil
         date,
         profile_type,
         team_id,
-        sum(count(*)) over(partition by profile_id, date, profile_type) as team_count
+        sum(count(*)) over (partition by profile_id, date, profile_type) as team_count
     from {{ ref('base_profile_team_mapping') }}
-    group by 1,2,3,4
+    group by 1, 2, 3, 4
 ),
 
 final as (
     select distinct
-        ru.revenue_date::date as revenue_date,
-        ru.sales_revenue_date,
-        ru.revenue_stream_id,
-        ru.transaction_id,
-        ru.invoice_id,
-        ru.invoice_oid,
-        ru.contract_id,
-        ifnull(ru.team_id, ptsi.team_id) as team_id,
-        ru.is_card_transaction,
-        ru.profile_id::int as profile_id,
-        ru.report_id,
+        revenue_union.revenue_date::date as revenue_date,
+        revenue_union.sales_revenue_date,
+        revenue_union.revenue_stream_id,
+        revenue_union.transaction_id,
+        revenue_union.invoice_id,
+        revenue_union.invoice_oid,
+        revenue_union.contract_id,
+        coalesce(revenue_union.team_id, prof_split.team_id) as team_id,
+        revenue_union.is_card_transaction,
+        revenue_union.profile_id::int as profile_id,
+        revenue_union.report_id,
         case
-            when ru.revenue_stream_id = 5 and ifnull(ru.team_id, ptsi.team_id) = 28804 then 7594
-            when ru.revenue_stream_id = 5 and ifnull(ru.team_id, ptsi.team_id) = 110111 then 25710
-            when ru.revenue_stream_id = 5 and ifnull(ru.team_id, ptsi.team_id) = 110113 then 25022
-            when ru.revenue_stream_id = 5 and ifnull(ru.team_id, ptsi.team_id) = 110116 then 3562
-            when ru.revenue_stream_id = 5 and ifnull(ru.team_id, ptsi.team_id) = 110293 then 9644
-            when ru.revenue_stream_id = 5 and ifnull(ru.team_id, ptsi.team_id) = 110447 then 28893
-            when ru.revenue_stream_id = 5 and ifnull(ru.team_id, ptsi.team_id) = 112149 then 5123
-            when ru.revenue_stream_id = 5 and ifnull(ru.team_id, ptsi.team_id) = 112592 then 26627
-            else coalesce(te.organization_id, ru.organization_id)
+            when revenue_union.revenue_stream_id = 5 and coalesce(revenue_union.team_id, prof_split.team_id) = 28804 then 7594
+            when revenue_union.revenue_stream_id = 5 and coalesce(revenue_union.team_id, prof_split.team_id) = 110111 then 25710
+            when revenue_union.revenue_stream_id = 5 and coalesce(revenue_union.team_id, prof_split.team_id) = 110113 then 25022
+            when revenue_union.revenue_stream_id = 5 and coalesce(revenue_union.team_id, prof_split.team_id) = 110116 then 3562
+            when revenue_union.revenue_stream_id = 5 and coalesce(revenue_union.team_id, prof_split.team_id) = 110293 then 9644
+            when revenue_union.revenue_stream_id = 5 and coalesce(revenue_union.team_id, prof_split.team_id) = 110447 then 28893
+            when revenue_union.revenue_stream_id = 5 and coalesce(revenue_union.team_id, prof_split.team_id) = 112149 then 5123
+            when revenue_union.revenue_stream_id = 5 and coalesce(revenue_union.team_id, prof_split.team_id) = 112592 then 26627
+            else coalesce(teams.organization_id, revenue_union.organization_id)
         end as organization_id,
-        ru.type as revenue_stream_type,
-        ru.payment_method,
-        p.created_at as profile_created_date,
-        ru.revenue_in_usd / ifnull(ptsi.team_count, 1) as revenue_in_usd,
-        ru.amount_in_local_currency / ifnull(ptsi.team_count, 1) as revenue_in_local_currency,
-        ru.currency,
-        ru.fx_rate,
-        ru.status,
-        ru.modification_category,
-        {{ dbt_utils.surrogate_key(['ru.transaction_id', 'ru.invoice_id', 'ru.contract_id', 'ru.revenue_date', 'ru.revenue_stream_id', 'ifnull(ru.team_id, ptsi.team_id)', 'ru.type', 'ru.report_id', 'ru.amount_in_local_currency']) }} as revenue_key
+        revenue_union.type as revenue_stream_type,
+        revenue_union.payment_method,
+        profile.created_at as profile_created_date,
+        revenue_union.revenue_in_usd / coalesce(prof_split.team_count, 1) as revenue_in_usd,
+        revenue_union.amount_in_local_currency / coalesce(prof_split.team_count, 1) as revenue_in_local_currency,
+        revenue_union.currency,
+        revenue_union.fx_rate,
+        revenue_union.status,
+        revenue_union.modification_category,
+        {{ dbt_utils.surrogate_key(
+            ['revenue_union.transaction_id',
+            'revenue_union.invoice_id',
+            'revenue_union.contract_id',
+            'revenue_union.revenue_date',
+            'revenue_union.revenue_stream_id',
+            'coalesce(revenue_union.team_id, prof_split.team_id)',
+            'revenue_union.type',
+            'revenue_union.report_id',
+            'revenue_union.amount_in_local_currency']
+        ) }} as revenue_key
     from
-        revenue_union ru
-        left join {{ ref('stg_deel_public__profile') }} p
-            on p.profile_id = ru.profile_id
-        left join profiles_to_split_input ptsi
-            on ru.profile_id = ptsi.profile_id
-            and ru.revenue_date::date = ptsi.date
-            and p.profile_type = ptsi.profile_type
-            and ru.team_id is null
-        left join {{ ref('stg_deel_public__teams') }} te
-            on te.team_id = ifnull(ru.team_id, ptsi.team_id)
+        revenue_union
+        left join {{ ref('stg_deel_public__profile') }} as profile
+            on profile.profile_id = revenue_union.profile_id
+        left join profiles_to_split_input as prof_split
+            on
+                revenue_union.profile_id = prof_split.profile_id
+                and revenue_union.revenue_date::date = prof_split.date
+                and profile.profile_type = prof_split.profile_type
+                and revenue_union.team_id is null
+        left join {{ ref('stg_deel_public__teams') }} as teams
+            on teams.team_id = coalesce(revenue_union.team_id, prof_split.team_id)
     where
-        ifnull(ru.profile_id, 0) != 122243 -- https://letsdeel.atlassian.net/browse/DR-1815
-        and {{ filter_out_test_profile_id('ru.profile_id') }} -- TODO: this should be only in one place before/after snapshot
-        and {{ filter_out_test_contract_id('ru.contract_id') }} -- TODO: this should be only in one place before/after snapshot
+        coalesce(revenue_union.profile_id, 0) != 122243 -- https://letsdeel.atlassian.net/browse/DR-1815
+        and {{ filter_out_test_profile_id('revenue_union.profile_id') }} -- TODO: this should be only in one place before/after snapshot
+        and {{ filter_out_test_contract_id('revenue_union.contract_id') }} -- TODO: this should be only in one place before/after snapshot
 )
 
 select *

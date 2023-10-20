@@ -419,42 +419,6 @@ view: dim_organization {
     sql: ${TABLE}."ACCOUNT_NAME" ;;
   }
 
-  dimension: marketing_channel_first {
-    type: string
-    group_label: "Marketing details"
-    sql: ${TABLE}."MARKETING_CHANNEL_FIRST" ;;
-  }
-
-  dimension: marketing_channel_last {
-    type: string
-    group_label: "Marketing details"
-    sql: ${TABLE}."MARKETING_CHANNEL_LAST" ;;
-  }
-
-  dimension: marketing_campaign_first {
-    type: string
-    group_label: "Marketing details"
-    sql: ${TABLE}."MARKETING_CAMPAIGN_FIRST" ;;
-  }
-
-  dimension: marketing_campaign_last {
-    type: string
-    group_label: "Marketing details"
-    sql: ${TABLE}."MARKETING_CAMPAIGN_LAST" ;;
-  }
-
-  dimension: marketing_ad_first {
-    type: string
-    group_label: "Marketing details"
-    sql: ${TABLE}."MARKETING_AD_FIRST" ;;
-  }
-
-  dimension: marketing_ad_last {
-    type: string
-    group_label: "Marketing details"
-    sql: ${TABLE}."MARKETING_AD_LAST" ;;
-  }
-
   dimension: partner_ref_code {
     type: string
     sql: ${TABLE}."PARTNER_REF_CODE" ;;
@@ -655,6 +619,20 @@ view: dim_organization {
     type: sum
     group_label: "Active contracts metrics"
     sql: ${contracts_active_w_visa} ;;
+  }
+
+  dimension: latest_revenue_saas_diff {
+    description: "Change in realized SaaS revenue during the last two completed months"
+    type: number
+    value_format: "0.00"
+    sql: ${TABLE}.latest_revenue_saas_diff ;;
+  }
+
+  dimension: latest_revenue_saas_change {
+    description: "Percent (%) change in realized SaaS revenue during the last two completed months"
+    type: number
+    value_format_name: percent_2
+    sql: ${TABLE}.latest_revenue_saas_change ;;
   }
 
   dimension: mrr {

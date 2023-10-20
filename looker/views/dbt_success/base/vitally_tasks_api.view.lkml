@@ -280,6 +280,76 @@ view: vitally_tasks_api {
   }
 
 
+
+# ------------------------------------------------------------------------------------------
+# ------------------------------------------------------------------------------------------
+# General Dynamic Fields
+# ------------------------------------------------------------------------------------------
+# ------------------------------------------------------------------------------------------
+
+
+  parameter: date_grouping {
+    group_label: "Parameters"
+    description: "Parameter utilized to switch date granularity between month, quarter, and year."
+    type: unquoted
+    allowed_value: {label: "Day" value: "day"}
+    allowed_value: {label: "Week" value: "week"}
+    allowed_value: {label: "Month" value: "month"}
+    allowed_value: {label: "Quarter" value: "quarter"}
+    allowed_value: {label: "Year" value: "year"}
+  }
+
+  dimension: dynamic_task_creation_date_field{
+    group_label: "Dynamic Fields"
+    description: "Date field that can be set to a specified aggregate level via parameter selection."
+    label_from_parameter: date_grouping
+    sql:
+          {% if date_grouping._parameter_value == 'day' %}
+            ${task_created_date}
+          {% elsif date_grouping._parameter_value == 'week' %}
+            ${task_created_week}
+          {% elsif date_grouping._parameter_value == 'month' %}
+            ${task_created_month}
+          {% elsif date_grouping._parameter_value == 'quarter' %}
+            ${task_created_quarter}
+          {% elsif date_grouping._parameter_value == 'year' %}
+            ${task_created_year}
+          {% else %}
+            ${task_created_date}
+          {% endif %} ;;
+  }
+
+  dimension: dynamic_task_completed_date_field{
+    group_label: "Dynamic Fields"
+    description: "Date field that can be set to a specified aggregate level via parameter selection."
+    label_from_parameter: date_grouping
+    sql:
+          {% if date_grouping._parameter_value == 'day' %}
+            ${task_completed_date}
+          {% elsif date_grouping._parameter_value == 'week' %}
+            ${task_completed_week}
+          {% elsif date_grouping._parameter_value == 'month' %}
+            ${task_completed_month}
+          {% elsif date_grouping._parameter_value == 'quarter' %}
+            ${task_completed_quarter}
+          {% elsif date_grouping._parameter_value == 'year' %}
+            ${task_completed_year}
+          {% else %}
+            ${task_completed_date}
+          {% endif %} ;;
+  }
+
+
+
+
+
+# ------------------------------------------------------------------------------------------
+# ------------------------------------------------------------------------------------------
+# Sets
+# ------------------------------------------------------------------------------------------
+# ------------------------------------------------------------------------------------------
+
+
   set: object_details {
     fields: [
       task_id,

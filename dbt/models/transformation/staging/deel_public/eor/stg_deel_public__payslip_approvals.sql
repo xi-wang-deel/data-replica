@@ -13,6 +13,7 @@ with final as (
         {{ dbt_utils.surrogate_key(['payslipid', 'approverid', 'createdat']) }} as unique_key,
         payslipid as payslip_id,
         approverid as approver_user_id,
+        oid as contract_oid,
         createdat as created_at,
         null as deleted_at,
         _fivetran_deleted,

@@ -16,12 +16,19 @@ with final as (
         -- Strings
         name as termination_reason,
         type as termination_type,
-        frequency
+        frequency,
 
         -- Numerics
 
         -- Booleans
-
+        case
+            when termination_reason = 'Contractor is moving to EOR contract with another provider' then true
+            when termination_reason = 'Dissatisfied with Deel Customer Service' then true
+            when termination_reason = 'Dissatisfied with Deel Pricing' then true
+            when termination_reason = 'Dissatisfied with Deel Product' then true
+            when termination_reason = 'No longer wish to work with Deel' then true
+            else false
+        end as is_addressable
         -- Dates
 
         -- Timestamps

@@ -41,44 +41,46 @@ vitally_categories as (
 final as (
     select
         -- IDs
-        vn.note_id,
-        vn.account_id,
-        vac.organization_id,
-        vn.note_category_id,
-        vn.note_assignee_id,
+        vitally_notes.note_id,
+        vitally_notes.account_id,
+        vitally_accounts.organization_id,
+        vitally_notes.note_category_id,
+        vitally_notes.note_assignee_id,
 
         -- Strings
-        vn.note_vitally_link,
-        vad.email as note_assignee_email,
-        vn.note_subject,
-        vn.note_description,
-        vcat.name as note_category_name,
-        vn.note_stage,
-        vn.note_false_handoff_reason,
-        vn.note_integrations_recommended,
-        vn.note_outcome,
+        vitally_notes.note_vitally_link,
+        vitally_admins.email as note_assignee_email,
+        vitally_notes.note_subject,
+        vitally_notes.note_description,
+        vitally_categories.name as note_category_name,
+        vitally_notes.note_stage,
+        vitally_notes.note_false_handoff_reason,
+        vitally_notes.note_integrations_recommended,
+        vitally_notes.note_outcome,
+        vitally_notes.note_saas_drop_reason,
+        vitally_notes.note_saas_drop_reason_detail,
 
         -- Numbers
-        vn.note_number_of_eors,
+        vitally_notes.note_number_of_eors,
 
         -- Booleans
-        vn.is_note_qbr_declined,
+        vitally_notes.is_note_qbr_declined,
 
         -- Dates
-        vn.note_offboarding_date,
-        vn.note_due_date,
-        vn.note_completed_date,
+        vitally_notes.note_offboarding_date,
+        vitally_notes.note_due_date,
+        vitally_notes.note_completed_date,
 
         -- Timestamps
-        vn.note_created_at,
-        vn.note_tags
-    from vitally_notes as vn
-        left join vitally_admins as vad
-            on vad.user_id = vn.note_assignee_id
-        left join vitally_accounts as vac
-            on vac.account_id = vn.account_id
-        left join vitally_categories as vcat
-            on vcat.category_id = vn.note_category_id
+        vitally_notes.note_created_at,
+        vitally_notes.note_tags
+    from vitally_notes
+        left join vitally_admins
+            on vitally_notes.note_assignee_id = vitally_admins.user_id
+        left join vitally_accounts
+            on vitally_notes.account_id = vitally_accounts.account_id
+        left join vitally_categories
+            on vitally_notes.note_category_id = vitally_categories.category_id
 )
 
 select *

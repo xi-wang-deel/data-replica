@@ -1,14 +1,11 @@
 version: 2
 
 sources:
-  - name: heap
-    database: heap_raw
-    tables:
-      - name: interaction
 
   - name: heap
     database: HEAP_RAW
     tables:
+      - name: interaction
       - name: sessions
       - name: all_events
       - name: website_submit_book_a_demo

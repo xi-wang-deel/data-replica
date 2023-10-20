@@ -45,7 +45,7 @@ client_templates as (
 client_files as (
     select
         file_id,
-        key as file_key,
+        public_file_key as file_key,
         content_type as file_content_type,
         original_file_name,
         uploader_id as file_uploader_id,
@@ -94,67 +94,75 @@ document_has_been_viewed as (
 -- join all
 final as (
     select
-        --worker document requirements
-        {{ dbt_utils.surrogate_key(['ad.worker_document_requirement_id', 'ct.template_id', 'cf.file_id', 'ef.worker_document_file_id', 'ea.worker_document_acknowledgement_id','wv.worker_document_views_id']) }} as unique_key,
-        ad.worker_document_requirement_id,
-        ad.organization_id,
-        ad.creator_id,
-        ad.name,
-        ad.description,
-        ad.hiring_types,
-        ad.action_required,
-        ad.document_type,
-        ad.ip,
-        ad.expected_quantity_of_files,
-        ad.is_required,
-        ad.required_since,
-        ad.requirement_disabled_at,
-        ad.requirement_created_at,
-        ad.requirement_updated_at,
+            --worker document requirements
+        {{ dbt_utils.surrogate_key([
+            'all_docs.worker_document_requirement_id',
+            'cl_tem.template_id',
+            'c_files.file_id',
+            'em_files.worker_document_file_id',
+            'em_ack.worker_document_acknowledgement_id',
+            'dchbv.worker_document_views_id'
+            ]) }}
+            as unique_key,
+        all_docs.worker_document_requirement_id,
+        all_docs.organization_id,
+        all_docs.creator_id,
+        all_docs.name,
+        all_docs.description,
+        all_docs.hiring_types,
+        all_docs.action_required,
+        all_docs.document_type,
+        all_docs.ip,
+        all_docs.expected_quantity_of_files,
+        all_docs.is_required,
+        all_docs.required_since,
+        all_docs.requirement_disabled_at,
+        all_docs.requirement_created_at,
+        all_docs.requirement_updated_at,
 
         -- templates uploaded by the client
-        ct.template_id,
-        ct.client_template_title,
-        ct.client_template_status,
+        cl_tem.template_id,
+        cl_tem.client_template_title,
+        cl_tem.client_template_status,
 
         -- files uploaded by the client
-        cf.file_id,
-        cf.file_key,
-        cf.file_content_type,
-        cf.original_file_name,
-        cf.file_uploader_id,
-        cf.file_comment,
-        cf.file_created_at,
+        c_files.file_id,
+        c_files.file_key,
+        c_files.file_content_type,
+        c_files.original_file_name,
+        c_files.file_uploader_id,
+        c_files.file_comment,
+        c_files.file_created_at,
 
         -- files uploaded by the employee
-        ef.worker_document_file_id,
-        ef.worker_file_profile_id,
-        ef.worker_file_created_at,
+        em_files.worker_document_file_id,
+        em_files.worker_file_profile_id,
+        em_files.worker_file_created_at,
 
         -- files acknowledged by employee
-        ea.worker_document_acknowledgement_id,
-        ea.acknowledgment_hris_profile_id,
-        ea.acknowledgment_contract_id,
-        ea.acknowledgment_profile_id,
-        ea.acknowledgement_date_time,
+        em_ack.worker_document_acknowledgement_id,
+        em_ack.acknowledgment_hris_profile_id,
+        em_ack.acknowledgment_contract_id,
+        em_ack.acknowledgment_profile_id,
+        em_ack.acknowledgement_date_time,
 
         -- first time view of the file by the employee
-        wv.worker_document_views_id,
-        wv.view_hris_profile_id,
-        wv.view_contract_id,
-        wv.view_date_time
+        dchbv.worker_document_views_id,
+        dchbv.view_hris_profile_id,
+        dchbv.view_contract_id,
+        dchbv.view_date_time
 
-    from all_documents as ad
-    left join client_templates ct
-        on ad.template_id = ct.template_id
-    left join client_files cf
-        on ad.file_id = cf.file_id
-    left join employee_files ef
-        on ad.worker_document_requirement_id = ef.worker_document_requirement_id
-    left join employee_acknowledgements ea
-        on ad.worker_document_requirement_id = ea.worker_document_requirement_id
-    left join document_has_been_viewed as wv
-        on ad.worker_document_requirement_id = wv.worker_document_requirement_id
+    from all_documents as all_docs
+        left join client_templates as cl_tem
+            on all_docs.template_id = cl_tem.template_id
+        left join client_files as c_files
+            on all_docs.file_id = c_files.file_id
+        left join employee_files as em_files
+            on all_docs.worker_document_requirement_id = em_files.worker_document_requirement_id
+        left join employee_acknowledgements as em_ack
+            on all_docs.worker_document_requirement_id = em_ack.worker_document_requirement_id
+        left join document_has_been_viewed as dchbv
+            on all_docs.worker_document_requirement_id = dchbv.worker_document_requirement_id
 )
 
 select *

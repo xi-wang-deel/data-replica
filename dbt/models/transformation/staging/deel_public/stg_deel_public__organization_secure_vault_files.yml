@@ -1,0 +1,44 @@
+version: 2
+
+models:
+  - name: stg_deel_public__organization_secure_vault_files
+    description: |
+      Data Owner: Javier Diez, Platform Team
+      
+      Slack Channel ID: C053J8H89K2
+      
+      DEV Owner: Rafael Henrique Documents Team
+
+      Staging model for secure file vault
+
+    columns:
+      - name: secure_vault_file_id
+        description: |
+          {{ doc("deel_public_organization_secure_vault_files__secure_vault_file_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("deel_public_organization_secure_vault_files__organization_id") }}
+
+      - name: file_id
+        description: |
+          {{ doc("deel_public_organization_secure_vault_files__file_id") }}
+
+      - name: deleted_by_id
+        description: |
+          {{ doc("deel_public_organization_secure_vault_files__deleted_by_id") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_public_organization_secure_vault_files__created_at") }}
+
+      - name: last_downloaded_at
+        description: |
+          {{ doc("deel_public_organization_secure_vault_files__last_donwloaded_at") }}
+
+      - name: deleted_at
+        description: |
+          {{ doc("deel_public_organization_secure_vault_files__deleted_at") }}

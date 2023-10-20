@@ -8,15 +8,15 @@
 
 with boards as (
     select
-        ib.issue_id as issue_id,
-        b.board_id,
-        b.board_name,
-        b.board_type
+        issue_b.issue_id as issue_id,
+        board.board_id,
+        board.board_name,
+        board.board_type
     from
-        {{ ref('stg_jira_deel__issue_board') }} as ib
-        left join {{ ref('stg_jira_deel__board') }} as b
-            on b.board_id = ib.board_id
+        {{ ref('stg_jira_deel__issue_board') }} as issue_b
+        left join {{ ref('stg_jira_deel__board') }} as board
+            on issue_b.board_id = board.board_id
 )
 
 select *
-    from boards
+from boards

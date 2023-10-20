@@ -12,7 +12,8 @@ models:
         https://www.docs.developers.amplitude.com/data/sources/snowflake/#group-properties
         
         Each row will have one column with a dictionary mapping profile type to user_id, and one with mappings of the 
-        user's current statuses based on dim_profile.
+        user's current statuses based on dim_profile. This model utilizes the the profile_id instead of the user_id 
+        because the data is going to be matched with Amplitude data at an user profile level.
 
       columns:
       - name: groups

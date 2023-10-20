@@ -23,7 +23,7 @@ models:
         description: |
           {{ doc("deel_public_files__uploader_id") }}
 
-      - name: key
+      - name: public_file_key
         description: |
           {{ doc("deel_public_files__key") }}
 

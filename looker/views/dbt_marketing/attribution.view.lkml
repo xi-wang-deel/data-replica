@@ -114,8 +114,58 @@ view: attribution {
   dimension: utm_content {
     group_label: "UTM Parameters"
     type: string
-    sql: ${TABLE}."UTM_CONTENT" ;;
+    sql: LOWER(${TABLE}."UTM_CONTENT") ;;
   }
+
+#{
+  dimension: stage_of_ad {
+    view_label: "Marketing Contents"
+    type: string
+    sql: SPLIT_PART(${utm_content}, '_', 1) ;;
+  }
+
+  dimension: content_category {
+    view_label: "Marketing Contents"
+    type: string
+    sql: SPLIT_PART(${utm_content}, '_', 2) ;;
+  }
+
+  dimension: content_type {
+    view_label: "Marketing Contents"
+    type: string
+    sql: SPLIT_PART(${utm_content}, '_', 3) ;;
+  }
+
+  dimension: content_details {
+    view_label: "Marketing Contents"
+    type: string
+    sql: SPLIT_PART(${utm_content}, '_', 4) ;;
+  }
+
+  dimension: language {
+    view_label: "Marketing Contents"
+    type: string
+    sql: SPLIT_PART(${utm_content}, '_', 5) ;;
+  }
+
+  dimension: creative_name {
+    view_label: "Marketing Contents"
+    type: string
+    sql: SPLIT_PART(${content_details}, '-', 1) ;;
+  }
+
+  dimension: other_details {
+    view_label: "Marketing Contents"
+    type: string
+    sql: SPLIT_PART(${content_details}, '-', 2) ;;
+  }
+
+  dimension: other_details_2 {
+    view_label: "Marketing Contents"
+    type: string
+    sql: SPLIT_PART(${content_details}, '-', 3) ;;
+  }
+#}
 
   dimension: utm_term {
     group_label: "UTM Parameters"
@@ -376,13 +426,13 @@ view: attribution {
   dimension: salesforce_campaign_name {
     group_label: "Salesforce Campaign Details"
     type: string
-    sql: ${TABLE}."SALESFORCE_CAMPAIGN_NAME" ;;
+    sql: LOWER(${TABLE}."SALESFORCE_CAMPAIGN_NAME") ;;
   }
 
   dimension: gated_content_name {
     group_label: "Salesforce Campaign Details"
     type: string
-    sql: SPLIT_PART(${TABLE}."SALESFORCE_CAMPAIGN_NAME", '_', 3) ;;
+    sql: SPLIT_PART(${salesforce_campaign_name}, '_', 3) ;;
     description: "Gated content name is extracted from salesforce campaign name. Third element of campaign name by underscore indicates content name."
   }
 

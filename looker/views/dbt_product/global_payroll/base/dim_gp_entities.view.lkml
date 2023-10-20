@@ -66,6 +66,13 @@ view: dim_gp_entities {
     sql: ${TABLE}."IS_PAYROLL_ENTITY_ACTIVE" ;;
   }
 
+  dimension: is_deactivated_entity {
+    group_label: "Entity Information"
+    description: "Boolean flag from payroll settings table if an entity has a deactivated at timestamp"
+    type: yesno
+    sql: ${TABLE}."IS_DEACTIVATED_ENTITY" ;;
+  }
+
   dimension: is_payroll_entity_setting_active {
     group_label: "Entity Information"
     description: "Boolean flag from payroll settings to identify if payroll entity is active"
@@ -145,6 +152,22 @@ view: dim_gp_entities {
       year
     ]
     sql: CAST(${TABLE}."UPDATED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: deactivated {
+    group_label: "Date Fields"
+    description: "Deactivated timestamp of the entity"
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."DEACTIVATED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
   dimension_group: gp_enabled_at {

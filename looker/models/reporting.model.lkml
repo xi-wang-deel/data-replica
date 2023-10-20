@@ -48,4 +48,11 @@ explore: rpt_deel_user_conversations {
     sql_on: ${salesforce_accounts.account_owner_id_current} = ${salesforce_users_daily.user_id}
       and ${salesforce_users_daily.partition_date} = ${salesforce_users_daily.max_partition_date};;
   }
+
+  join: dim_organization {
+    view_label: "Organizations"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${rpt_deel_user_conversations.organization_id} = ${dim_organization.organization_id} ;;
+  }
 }

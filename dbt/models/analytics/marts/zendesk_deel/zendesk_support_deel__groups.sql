@@ -32,4 +32,4 @@ select
 
 
 from
-     {{ ref('stg_zendesk_support_deel__groups') }}
+    {{ ref('stg_zendesk_support_deel__groups') }}

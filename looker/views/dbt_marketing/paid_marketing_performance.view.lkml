@@ -46,6 +46,56 @@ view: paid_marketing_performance {
     sql: LOWER(${TABLE}."UTM_CONTENT") ;;
   }
 
+#{
+  dimension: stage_of_ad {
+    view_label: "Marketing Contents"
+    type: string
+    sql: SPLIT_PART(${utm_content}, '_', 1) ;;
+  }
+
+  dimension: content_category {
+    view_label: "Marketing Contents"
+    type: string
+    sql: SPLIT_PART(${utm_content}, '_', 2) ;;
+  }
+
+  dimension: content_type {
+    view_label: "Marketing Contents"
+    type: string
+    sql: SPLIT_PART(${utm_content}, '_', 3) ;;
+  }
+
+  dimension: content_details {
+    view_label: "Marketing Contents"
+    type: string
+    sql: SPLIT_PART(${utm_content}, '_', 4) ;;
+  }
+
+  dimension: language {
+    view_label: "Marketing Contents"
+    type: string
+    sql: SPLIT_PART(${utm_content}, '_', 5) ;;
+  }
+
+  dimension: creative_name {
+    view_label: "Marketing Contents"
+    type: string
+    sql: SPLIT_PART(${content_details}, '-', 1) ;;
+  }
+
+  dimension: other_details {
+    view_label: "Marketing Contents"
+    type: string
+    sql: SPLIT_PART(${content_details}, '-', 2) ;;
+  }
+
+  dimension: other_details_2 {
+    view_label: "Marketing Contents"
+    type: string
+    sql: SPLIT_PART(${content_details}, '-', 3) ;;
+  }
+#}
+
   dimension: iso_country_code_2 {
     type: string
     sql: ${TABLE}."ISO_COUNTRY_CODE_2" ;;
@@ -331,7 +381,7 @@ view: paid_marketing_performance {
   }
 
   measure: num_demo_booked_mtd {
-    label: "# Demo Booked"
+    label: "# Demo Booked MtD"
     description: "Count of Demos Booked - Month to Date"
     group_label: "Attribution Metrics"
     type: sum

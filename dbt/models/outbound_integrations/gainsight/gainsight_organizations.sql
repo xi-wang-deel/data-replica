@@ -50,7 +50,7 @@ final as (
         organization_id,
         sf_account_id,
 
-    -- Strings
+        -- Strings
         admin_link,
         organization_name,
         domain,
@@ -59,7 +59,7 @@ final as (
         churn_status,
         engage_billing_status,
 
-    -- Numbers
+        -- Numbers
         -- Misc
         org_age_in_months,
         churn_predicted_probability,
@@ -81,6 +81,9 @@ final as (
         count_terminations_shield_requested_last30d,
         count_terminations_total_requested_last30d,
         -- Revenues
+        latest_revenue_saas_diff,
+        latest_revenue_saas_change,
+        latest_revenue_change,
         last_month_revenue,
         last_month_revenue_saas,
         latest_revenue_saas_3m_diff,
@@ -102,8 +105,6 @@ final as (
         total_arr,
         total_arr_saas,
         total_arr_non_saas,
-        latest_revenue_saas_change,
-        latest_revenue_change,
         -- Invoices
         count_days_eor_outstanding,
         count_invoices_eor_outstanding,
@@ -118,10 +119,10 @@ final as (
         count_invoices_processing,
         total_amount_usd_invoices_processing,
 
-    -- Booleans
+        -- Booleans
         has_early_invoice_processing,
 
-    -- Dates
+        -- Dates
         min_payment_date,
         max_payment_date,
         max_saas_revenue_date,
@@ -130,7 +131,7 @@ final as (
         min_integration_date,
         max_churn_month,
 
-    -- Timestamps
+        -- Timestamps
         min_invoice_eor_outstanding_at,
         min_invoice_outstanding_at,
         min_invoice_pending_at,

@@ -25,7 +25,6 @@ def send_slack(
     connection: str = DEFAULT_CONN,
     kwargs: dict = None,
 ):
-
     kwargs = {} if kwargs is None else kwargs
     slack_alert = SlackWebhookOperator(
         task_id="slack_message_{}".format(uuid.uuid4()),
@@ -55,8 +54,24 @@ def send_slack_message_api(message: str, context: Dict[str, Any], channel: str):
     slack_msg.execute(context=context)
 
 
-def slack_alert(context: Dict[str, Any]):
+def send_task_failure_alert(context):
+    """Function to be used on_failure_callback var on airflow task operators."""
+    ti = context["task_instance"]
+    log_url = context.get("dag_run").get_task_instance(ti.task_id).log_url
+    msg = (
+        f":octagonal_sign: <!here> *{ti.operator} failure!*\n"
+        f"The DAG *_{ti.dag_id}_* failed!\n"
+        f"Task: *_{ti.task_id}_*\n"
+        f"Check the <{log_url}|Log>."
+    )
+    # This was initially implemented to catch fivetran connector issues and send it to the #data_infra_team channel
+    # For future uses we can implement a more sphisticated system (using AF vars).
+    if "fivetranoperator" in ti.operator.lower():
+        slack_channel = "C04J5S4U6Q7"  # data_infra_team channel
+        send_slack_message_api(msg, context, slack_channel)
 
+
+def slack_alert(context: Dict[str, Any]):
     dag_id = context.get("task_instance").dag_id
     scalate_config = Variable.get(f"{dag_id}_escalate", {}, deserialize_json=True)
     scalate = needs_escalation(dag_id, scalate_config.get("threshold"))

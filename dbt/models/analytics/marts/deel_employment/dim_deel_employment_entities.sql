@@ -10,7 +10,7 @@
 with entity_settings as (
     select *
     from {{ ref('stg_deel_employment__payroll_settings') }}
-    where experience_type in ('GP', 'EOR')
+    where experience_type in ('GP', 'EOR', 'PEO')
 ),
 
 entities as (

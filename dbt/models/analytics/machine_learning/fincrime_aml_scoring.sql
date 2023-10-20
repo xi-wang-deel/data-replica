@@ -51,17 +51,28 @@ with ic_client_mapping as (
     select
         icmp.profile_id as contractor_profile_id,
         icmp.contract_id,
-        cmp.profile_id as client_profile_id,
-        false as is_blocked
+        cmp.profile_id as client_profile_id
     from
-        {{ ref('base_profile_organization_contract_mapping') }} icmp
-    left join
-        {{ ref('base_profile_organization_contract_mapping') }} cmp
-    on icmp.contract_id = cmp.contract_id
+        {{ ref('base_profile_organization_contract_mapping') }} as icmp
+        left join
+            {{ ref('base_profile_organization_contract_mapping') }} as cmp
+            on icmp.contract_id = cmp.contract_id
     where
         icmp.profile_type = 'contractor'
-            and cmp.profile_type = 'client'
+        and cmp.profile_type = 'client'
         and (icmp.profile_id is not null and cmp.profile_id is not null)
+),
+
+ic_client_unique_pairs_mapping as (
+    select
+        contractor_profile_id,
+        client_profile_id,
+        max(false) as is_blocked
+    from
+        ic_client_mapping
+    group by
+        contractor_profile_id,
+        client_profile_id
 )
 
 select
@@ -70,10 +81,10 @@ select
     {{ columns_string }},
     {{ normalized_sum_of_columns(scoring_columns, 'mp.is_blocked', 'normalized_aml_score') }}
 from
-    {{ ref('fincrime_risk_scoring_contractor') }} ic
+    {{ ref('fincrime_risk_scoring_contractor') }} as ic
     inner join
-        ic_client_mapping mp
-            on ic.profile_id = mp.contractor_profile_id
+        ic_client_unique_pairs_mapping as mp
+        on ic.profile_id = mp.contractor_profile_id
     inner join
-        {{ ref('fincrime_risk_scoring_client') }} c
-            on c.profile_id = mp.client_profile_id
+        {{ ref('fincrime_risk_scoring_client') }} as c
+        on c.profile_id = mp.client_profile_id

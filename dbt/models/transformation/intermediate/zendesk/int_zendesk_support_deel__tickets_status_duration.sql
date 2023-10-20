@@ -21,54 +21,96 @@ with status_history as (
 
 escalated_to_ex as (
     select
-        tg.ticket_id,
-        min(tg.updated) as escalated_to_ex_at
+        ticket_id,
+        min(updated) as escalated_to_ex_at
     from
-        {{ ref('stg_zendesk_support_deel__tickets_tag_history') }} as tg  ---- deleted one unnecessary ref
-    where tg.tag in ('escalate_to_emp_exp')
-    group by 1
+        {{ ref('stg_zendesk_support_deel__tickets_tag_history') }}
+    where tag in ('escalate_to_emp_exp')
+    group by ticket_id
 )
 
 select
 
     -- IDs
-    sh.ticket_id,
+    status_history.ticket_id,
 
     -- Strings
 
 
     -- Numerics
     -- general metrics
-    sum(case when sh.status = 'closed' then sh.status_duration_hours end) as closed_status_duration_hours,
-    sum(case when sh.status = 'solved' then sh.status_duration_hours end) as solved_status_duration_hours,
-    sum(case when sh.status = 'hold' then sh.status_duration_hours end) as hold_status_duration_hours,
-    sum(case when sh.status = 'open' then sh.status_duration_hours end) as open_status_duration_hours,
-    sum(case when sh.status = 'pending' then sh.status_duration_hours end) as pending_status_duration_hours,
-    sum(case when sh.status = 'new' then sh.status_duration_hours end) as new_status_duration_hours,
+    sum(case when status_history.status = 'closed' then status_history.status_duration_hours end) as closed_status_duration_hours,
+    sum(case when status_history.status = 'solved' then status_history.status_duration_hours end) as solved_status_duration_hours,
+    sum(case when status_history.status = 'hold' then status_history.status_duration_hours end) as hold_status_duration_hours,
+    sum(case when status_history.status = 'open' then status_history.status_duration_hours end) as open_status_duration_hours,
+    sum(case when status_history.status = 'pending' then status_history.status_duration_hours end) as pending_status_duration_hours,
+    sum(case when status_history.status = 'new' then status_history.status_duration_hours end) as new_status_duration_hours,
     -- metrics only for EX team
-    sum(case when sh.status = 'closed' and sh.status_update >= coalesce(ze.escalated_to_ex_at, t.created_at) then sh.status_duration_hours end) as ex_closed_status_duration_hours,
-    sum(case when sh.status = 'solved' and sh.status_update >= coalesce(ze.escalated_to_ex_at, t.created_at) then sh.status_duration_hours end) as ex_solved_status_duration_hours,
-    sum(case when sh.status = 'hold' and sh.status_update >= coalesce(ze.escalated_to_ex_at, t.created_at) then sh.status_duration_hours end) as ex_hold_status_duration_hours,
-    sum(case when sh.status = 'open' and sh.status_update >= coalesce(ze.escalated_to_ex_at, t.created_at) then sh.status_duration_hours end) as ex_open_status_duration_hours,
-    sum(case when sh.status = 'pending' and sh.status_update >= coalesce(ze.escalated_to_ex_at, t.created_at) then sh.status_duration_hours end) as ex_pending_status_duration_hours,
-    sum(case when sh.status = 'new' and sh.status_update >= coalesce(ze.escalated_to_ex_at, t.created_at) then sh.status_duration_hours end) as ex_new_status_duration_hours
+    sum(
+        case
+            when
+                status_history.status = 'closed' and status_history.status_update >= coalesce(esc_ex.escalated_to_ex_at, tickets.created_at)
+                then status_history.status_duration_hours
+        end
+    )
+        as ex_closed_status_duration_hours,
+    sum(
+        case
+            when
+                status_history.status = 'solved' and status_history.status_update >= coalesce(esc_ex.escalated_to_ex_at, tickets.created_at)
+                then status_history.status_duration_hours
+        end
+    )
+        as ex_solved_status_duration_hours,
+    sum(
+        case
+            when
+                status_history.status = 'hold' and status_history.status_update >= coalesce(esc_ex.escalated_to_ex_at, tickets.created_at)
+                then status_history.status_duration_hours
+        end
+    )
+        as ex_hold_status_duration_hours,
+    sum(
+        case
+            when
+                status_history.status = 'open' and status_history.status_update >= coalesce(esc_ex.escalated_to_ex_at, tickets.created_at)
+                then status_history.status_duration_hours
+        end
+    )
+        as ex_open_status_duration_hours,
+    sum(
+        case
+            when
+                status_history.status = 'pending' and status_history.status_update >= coalesce(esc_ex.escalated_to_ex_at, tickets.created_at)
+                then status_history.status_duration_hours
+        end
+    )
+        as ex_pending_status_duration_hours,
+    sum(
+        case
+            when
+                status_history.status = 'new' and status_history.status_update >= coalesce(esc_ex.escalated_to_ex_at, tickets.created_at)
+                then status_history.status_duration_hours
+        end
+    )
+        as ex_new_status_duration_hours
 
-    -- Booleans
+-- Booleans
 
 
-    -- Dates
+-- Dates
 
 
-    -- Timestamps
+-- Timestamps
 
 
-    -- Semi-structured data
+-- Semi-structured data
 
 
 from
-    status_history as sh
-left join escalated_to_ex as ze
-    on ze.ticket_id = sh.ticket_id
-left join {{ ref('stg_zendesk_support_deel__tickets') }} as t
-    on t.ticket_id = sh.ticket_id
-group by 1
+    status_history as status_history
+    left join escalated_to_ex as esc_ex
+        on status_history.ticket_id = esc_ex.ticket_id
+    left join {{ ref('stg_zendesk_support_deel__tickets') }} as tickets
+        on status_history.ticket_id = tickets.ticket_id
+group by status_history.ticket_id

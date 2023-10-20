@@ -59,6 +59,10 @@ models:
         description: |
           {{ doc("deel_public_contract_terminations__description") }}
 
+      - name: is_addressable
+        description: |
+          {{ doc("deel_public_termination_reasons__is_addressable") }}          
+
       - name: created_at
         description: |
           {{ doc("deel_public_contract_terminations__created_at") }} 
@@ -507,5 +511,3 @@ models:
       - name: deactivation_date
         description: |
            {{ doc("int_all_contracts_activation_dates__deactivated_at") }}
-
-

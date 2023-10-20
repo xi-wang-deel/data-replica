@@ -91,6 +91,19 @@ view: rpt_deel_user_conversations {
 
   measure: count {
     type: count
+    description: "Count of number of rows"
+  }
+
+  measure: count_unique_organizations {
+    type: count_distinct
+    sql: ${organization_id}  ;;
+    description: "Count of unique organization_id"
+  }
+
+  measure: count_unique_clients {
+    type: count_distinct
+    sql: ${user_id}  ;;
+    description: "Count of unique user_id"
   }
 
   measure: avg_feedback_score {

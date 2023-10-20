@@ -14,7 +14,7 @@ models:
       - dbt_utils.unique_combination_of_columns:
           combination_of_columns:
           - hris_workflow_id
-          - next_step_id
+          - workflow_steps_id
 
     columns:
       - name: hris_workflow_id

@@ -15,11 +15,11 @@ with base_conversation as (
         tc.user_id,
         row_number() over (partition by tc.ticket_id order by tc.created asc) as comment_sequence
     from
-         {{ ref('stg_zendesk_support_deel__tickets_comments') }} as tc
-    left join {{ ref('stg_zendesk_support_deel__tickets') }} as t
-        on t.ticket_id = tc.ticket_id
-    left join {{ ref('stg_zendesk_support_deel__users') }} as u
-        on u.user_id = tc.user_id
+        {{ ref('stg_zendesk_support_deel__tickets_comments') }} as tc
+        left join {{ ref('stg_zendesk_support_deel__tickets') }} as t
+            on tc.ticket_id = t.ticket_id
+        left join {{ ref('stg_zendesk_support_deel__users') }} as u
+            on tc.user_id = u.user_id
     where tc.is_public = 'TRUE' --and tc.is_deel_agent = 'TRUE'
     union all
     select

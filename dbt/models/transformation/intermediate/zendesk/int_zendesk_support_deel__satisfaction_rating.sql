@@ -52,5 +52,4 @@ select
 from
     clean_score_comments
 group by 1, 2, 3, 4, 5, 6
-order by ticket_id desc
-
+order by 3 desc

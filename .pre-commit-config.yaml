@@ -1,13 +1,15 @@
 repos:
 - repo: https://github.com/sqlfluff/sqlfluff
-  rev: 1.4.5
+  rev: 2.3.2
   hooks:
     - id: sqlfluff-lint
+      args: [--templater, "jinja"]
       # For dbt projects, this installs the dbt "extras".
       # You will need to select the relevant dbt adapter for your dialect
       # (https://docs.getdbt.com/docs/available-adapters):
-      additional_dependencies: ['dbt-snowflake==1.2.0', 'sqlfluff-templater-dbt==1.4.5']
+      # additional_dependencies: ['dbt-snowflake==1.2.0', 'sqlfluff-templater-dbt==1.4.5']
     - id: sqlfluff-fix
+      args: [--templater, "jinja"]
       # Arbitrary arguments to show an example
       # args: [--rules, "LT02,CP02"]
-      additional_dependencies: ['dbt-snowflake==1.2.0', 'sqlfluff-templater-dbt==1.4.5']
+      # additional_dependencies: ['dbt-snowflake==1.2.0', 'sqlfluff-templater-dbt==1.4.5']

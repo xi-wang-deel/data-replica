@@ -7,8 +7,7 @@
 ) }}
 
 with issue_field_history as ( -- noqa: PRS
-    select
-        *
+    select *
     from {{ ref('stg_jira_deel__issue_field_history') }} -- noqa: PRS
 ),
 
@@ -29,8 +28,7 @@ status_category as (
 ),
 
 field_option as (
-    select
-        *
+    select *
     from {{ ref('stg_jira_deel__field_option') }}
 ),
 
@@ -51,35 +49,37 @@ issue_type as (
 
 final as (
     select distinct
-        ji.issue_id,
-        ji.created_at,
-        fi.field_name,
-        st.name as status_update,
-        ifh.field_updated_at,
-        ifh.is_active as update_is_active,
-        ifh.value as field_value_updated,
-        fo.field_option_name,
-        coalesce(u2.user_name, sc.name, it.name) as field_misc_name, ---dimension coalescing value names for all other miscellaneous fields that have a dedicated table
-        u.user_name
+        issues.issue_id,
+        issues.created_at,
+        field.field_name,
+        status.name as status_update,
+        field_history.field_updated_at,
+        field_history.is_active as update_is_active,
+        field_history.value as field_value_updated,
+        field_option.field_option_name,
+        ---dimension coalescing value names for all other miscellaneous fields that have a dedicated table
+        coalesce(user2.user_name, status_category.name, issue_type.name) as field_misc_name,
+        user1.user_name
     from
-        issue_field_history as ifh
-        inner join issue as ji
-            on ji.issue_id = ifh.issue_id
-        left join status as st
-            on st.id = try_cast(ifh.value as int) -- use only numeric values
-        left join field_option as fo
-            on cast(fo.id as int) = try_cast(ifh.value as int) -- use only numeric values
-        left join field as fi
-            on fi.id = ifh.field_id
-        left join user as u
-            on u.id = ifh.author_id
-        left join user as u2
-            on u2.id = ifh.value
-        left join status_category as sc
-            on sc.id = st.status_category_id
-            and fi.field_name = 'Status'
-        left join issue_type as it
-            on it.id::string = ifh.value::string
+        issue as issues
+        inner join issue_field_history as field_history
+            on issues.issue_id = field_history.issue_id
+        left join status as status
+            on status.id = try_cast(field_history.value as int) -- use only numeric values
+        left join field_option as field_option
+            on cast(field_option.id as int) = try_cast(field_history.value as int) -- use only numeric values
+        left join field as field
+            on field_history.field_id = field.id
+        left join user as user1
+            on field_history.author_id = user1.id
+        left join user as user2
+            on field_history.value = user2.id
+        left join status_category as status_category
+            on
+                status.status_category_id = status_category.id
+                and field.field_name = 'Status'
+        left join issue_type as issue_type
+            on cast(issue_type.id as string) = cast(field_history.value as string)
 )
 
 select *

@@ -394,6 +394,14 @@ CSQL stage pulled from the vitally.custom.stage field in Vitally
 String value pulled from the vitally.custom.falseHandoffReason field in Vitally
 {% enddocs %}
 
+{% docs stg_vitally_deel_notes__note_saas_drop_reason %}
+Reason selected for custom field - vitally.custom.reasonForDropInSaaS
+{% enddocs %}
+
+{% docs stg_vitally_deel_notes__note_saas_drop_reason_details %}
+Reason details entered into custom field - vitally.custom.detailedReasonDropInSaaSRevenue
+{% enddocs %}
+
 {% docs stg_vitally_deel_notes__number_of_eors %}
 Forecasted EORs to off-board, pulled from the vitally.custom.ofEoRsMovingToEntity field in Vitally
 {% enddocs %}

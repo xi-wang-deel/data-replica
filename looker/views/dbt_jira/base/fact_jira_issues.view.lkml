@@ -889,6 +889,37 @@ dimension_group: sla_start_timer{
   description: "Payroll Year - JIRA Project Customfield"
   }
 
+   dimension: gsc_okr_type {
+    type: string
+    label: "OKR Type"
+    group_label: "GSC"
+    sql: ${TABLE}.gsc_okr_type ;;
+    description: "GSC Project: OKR Type  -
+    Source: JIRA customfield_14013 -
+    Business Owner: abdur.siddiqui@deel.com"
+  }
+
+  dimension: gsc_weekly_score {
+    type: number
+    value_format: "0.00\%"
+    label: "Weekly Score"
+    group_label: "GSC"
+    sql: ${TABLE}.gsc_weekly_score ;;
+    description: "GSC Project: Weekly Score  -
+    Source: JIRA customfield_14014 -
+    Business Owner: abdur.siddiqui@deel.com"
+  }
+
+  dimension: gsc_weekly_score_week {
+    type: date_time
+    label: "For which Week the score is provided"
+    group_label: "GSC"
+    sql: ${TABLE}.gsc_weekly_score_week ;;
+    description: "GSC Project: For which Week the score is provided  -
+    Source: JIRA customfield_14015 -
+    Business Owner: abdur.siddiqui@deel.com"
+  }
+
   dimension: was_this_false_alarm {
     type: string
     sql: ${TABLE}."WAS_THIS_FALSE_ALARM";;
@@ -1828,6 +1859,26 @@ dimension_group: sla_start_timer{
     sql: ${TABLE}.rr_number_of_due_date_extensions ;;
     description: "RR Project: Number of Due Date Extensions  -
                   Source: JIRA customfield_13678 -
+                  Business Owner: Jaafar Al Tell"
+  }
+
+  dimension: rr_score_accuracy {
+    type: string
+    label: "Risk Score Accuracy"
+    group_label: "Risk Reporting"
+    sql: ${TABLE}.rr_score_accuracy ;;
+    description: "RR Project: Risk Score Accuracy  -
+                  Source: JIRA customfield_13921 -
+                  Business Owner: Jaafar Al Tell"
+  }
+
+  dimension: rr_quality_of_context {
+    type: string
+    label: "Quality of Context Provided on Risk"
+    group_label: "Risk Reporting"
+    sql: ${TABLE}.rr_quality_of_context ;;
+    description: "RR Project: Quality of Context Provided on Risk  -
+                  Source: JIRA customfield_13922 -
                   Business Owner: Jaafar Al Tell"
   }
 

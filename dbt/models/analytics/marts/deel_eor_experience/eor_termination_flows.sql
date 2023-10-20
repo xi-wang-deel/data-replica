@@ -6,16 +6,18 @@
     unique_key = 'termination_id',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'deel_eor_experience',
-    tags = ['hourly']
+    tags = ['hourly'],
+    persist_docs = {'relation': true, 'columns': true}
   )
 }}
 
-select
+with final as (
+    select
 
-      --primary key
+        --primary key
         termination_id,
 
-      --ids
+        --ids
         requester_id,
         ex_assignee_id,
         eor_contract_id,
@@ -23,7 +25,7 @@ select
         xstate_template_id,
         resignation_template_id,
 
-      --strings
+        --strings
         prm_status,
         severance_state,
         final_invoice_type,
@@ -48,7 +50,7 @@ select
         hrx_actionable_step,
         last_confirmed_step,
 
-      --numerics
+        --numerics
         severance_amount,
         pto_amount,
         legal_fee_amount,
@@ -73,8 +75,9 @@ select
         employee_experience_processing_time_business_hours,
         active_step_documents_duration_business_days,
 
-      --booleans
+        --booleans
         is_sensitive,
+        is_addressable,
         ex_review_step__is_csm_input_required,
         ex_review_step__is_legal_input_required,
         documents_step__is_employee_informed,
@@ -82,11 +85,11 @@ select
         offboarding_payments_step__is_severance_confirmed,
         has_client_provided_consent_to_get_hired,
 
-      --dates
+        --dates
         desired_end_date,
         end_date,
 
-      --timestamps
+        --timestamps
         cancelled_at,
         created_at,
         updated_at,
@@ -104,8 +107,12 @@ select
         deposit_refund_step__confirmed_at,
         last_step_confirmed_at,
 
-      --semi structured data
+        --semi structured data
         request_step__time_off_used_in_days_by_year,
         current_statuses_array
 
-from {{ ref('int_eor_termination_flows') }}
+    from {{ ref('int_eor_termination_flows') }}
+)
+
+select *
+from final

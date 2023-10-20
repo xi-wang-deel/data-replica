@@ -4,7 +4,7 @@ from airflow.utils.task_group import TaskGroup
 from fivetran_provider.operators.fivetran import FivetranOperator
 from fivetran_provider.sensors.fivetran import FivetranSensor
 
-from deel_custom_packages.utils.slack_utils import slack_alert
+from deel_custom_packages.utils.slack_utils import slack_alert, send_task_failure_alert
 from deel_custom_packages.utils.dbt_utils import DbtTaskGenerator
 
 default_args = {
@@ -33,6 +33,7 @@ stage_jira = FivetranOperator(
     connector_id="catch_magazine",
     task_group=load_group,
     dag=dag,
+    on_failure_callback=send_task_failure_alert,
 )
 
 jira_sensor = FivetranSensor(

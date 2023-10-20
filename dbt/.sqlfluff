@@ -253,6 +253,7 @@ unwrap_wrapped_queries = True
 
 [sqlfluff:templater:jinja]
 apply_dbt_builtins = True
+load_macros_from_path = macros
 
 # Some rules can be configured directly from the config common to other rules
 [sqlfluff:rules]
@@ -312,7 +313,7 @@ aliasing = explicit
 aliasing = explicit
 
 [sqlfluff:rules:aliasing.length]
-min_alias_length = 5
+min_alias_length = 1
 max_alias_length = None
 
 [sqlfluff:rules:aliasing.forbid]
@@ -393,8 +394,8 @@ force_enable = False
 
 [sqlfluff:rules:layout.long_lines]
 # Line length
-ignore_comment_lines = False
-ignore_comment_clauses = False
+ignore_comment_lines = True
+ignore_comment_clauses = True
 
 [sqlfluff:rules:layout.select_targets]
 wildcard_policy = single

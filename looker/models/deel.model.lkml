@@ -3,6 +3,8 @@ connection: "snowflake_analytics"
 # Standard includes
 include: "../views/dbt/*.view.lkml"
 include: "../views/dbt_postgres_rds/*.view.lkml"
+include: "../views/dbt_postgres_rds/base/*.view.lkml"
+include: "../views/dbt_postgres_rds/refined/*.view.lkml"
 # Specific includes, order alphabetically
 include: "../views/dbt_contracts/*.view.lkml"
 include: "../views/dbt_eor/*.view.lkml"
@@ -11,6 +13,7 @@ include: "../views/dbt_finance/*.view.lkml"
 include: "../views/dbt_okrs/*.view.lkml"
 include: "../views/dbt_payments/*.view.lkml"
 include: "../views/dbt_product/*.view.lkml"
+include: "../views/dbt_product/*/*.view.lkml"
 include: "../views/dbt_revenue/*.view.lkml"
 include: "../views/dbt_sales/*.view.lkml"
 include: "../views/dbt_treasury/*.view.lkml"
@@ -20,7 +23,7 @@ include: "../views/dbt_deel_extra/*.view.lkml"
 include: "../views/dbt_deel_shield/*.view.lkml"
 include: "../views/dbt_contracts/*.view.lkml"
 include: "../views/dbt_deel_framework/*.view.lkml"
-include: "../views/dbt_product/global_payroll/base/*.view.lkml"
+include: "../views/dbt_product/global_payroll/*/*.view.lkml"
 include: "../views/dbt_machine_learning/fincrime_risk_scoring_contractor.view.lkml"
 #include: "../views/dbt_zendesk/*.view.lkml"
 
@@ -1284,6 +1287,24 @@ explore: organization {
     relationship: one_to_many
   }
 
+  join: dim_custom_termination_reasons {
+    type: left_outer
+    sql_on: ${organization.organization_id} = ${dim_custom_termination_reasons.organization_id} ;;
+    relationship: one_to_many
+  }
+
+  join: dim_public_files {
+    type: full_outer
+    sql_on: ${organization.organization_id} = ${dim_public_files.organization_id} ;;
+    relationship: one_to_many
+  }
+
+  join: fact_gp_employments_activity {
+    type: left_outer
+    sql_on: ${dim_public_files.organization_id} = ${fact_gp_employments_activity.organization_id} ;;
+    relationship: one_to_many
+  }
+
 }
 
 
@@ -1355,6 +1376,23 @@ explore: dim_user {
     relationship: one_to_many
     sql_on: ${fact_trusted_devices.user_id} = ${dim_user.user_id} ;;
   }
+
+  join: fact_admin_role_requests {
+    from:  fact_admin_role_requests
+    view_label: "Admin Role Requests"
+    type:  left_outer
+    relationship: one_to_many
+    sql_on: ${fact_admin_role_requests.user_id} = ${dim_user.user_id} ;;
+  }
+
+  join: fact_admin_role_approvals {
+    from:  fact_admin_role_approvals
+    view_label: "Admin Role Approvals"
+    type:  left_outer
+    relationship: one_to_many
+    sql_on: ${fact_admin_role_approvals.admin_role_request_id} = ${fact_admin_role_requests.admin_role_request_id} ;;
+  }
+
 }
 
 explore: variable_compensation_activity {}

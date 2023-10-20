@@ -37,6 +37,13 @@ view: fact_deel_employment_payroll_cycles {
     type: string
     sql: ${TABLE}."CYCLE_TYPE" ;;
   }
+
+  dimension: experience_type {
+    type: string
+    sql: ${TABLE}."EXPERIENCE_TYPE" ;;
+    description: "This indicates whether the cycle is for GP, EOR, or PEO."
+  }
+
   dimension: days_till_expected_payroll_approval {
     type: number
     sql: ${TABLE}."DAYS_TILL_EXPECTED_PAYROLL_APPROVAL" ;;

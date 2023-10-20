@@ -977,6 +977,18 @@ explore: tax_form_summaries {
   }
 }
 
+explore: application_survey_submissions {
+  from: application_survey_submissions
+  label: "App Store Survey Results"
+
+  join: organizations {
+    from: dim_organization
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${application_survey_submissions.organization_id} = ${organizations.organization_id};;
+  }
+}
+
 # VALUE FORMATS
 
 named_value_format: currency_value_format {

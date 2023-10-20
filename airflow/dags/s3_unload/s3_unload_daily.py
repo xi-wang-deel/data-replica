@@ -34,6 +34,18 @@ TABLES_TO_EXPORT = {
         "s3_path": "external_data/fincrime/fincrime_risk_scores/organizations",
         "is_delta": False,
     },
+    "fincrime_account_takeover_scoring_full": {
+        "s3_path": "external_data/fincrime/fincrime_risk_scores/profiles/fincrime_account_takeover_scoring_full",
+        "is_delta": False,
+    },
+    "fincrime_aml_scoring_full": {
+        "s3_path": "external_data/fincrime/fincrime_risk_scores/profiles/fincrime_aml_scoring_full",
+        "is_delta": False,
+    },
+    "fincrime_chargeback_scoring_full": {
+        "s3_path": "external_data/fincrime/fincrime_risk_scores/profiles/fincrime_chargeback_scoring_full",
+        "is_delta": False,
+    },
 }
 
 # TODO: Check possibility of sending file compressed. if so, create a new SF Stage.
@@ -102,7 +114,6 @@ dag = DAG(
 
 
 for table, configs in TABLES_TO_EXPORT.items():
-
     extract_task_id = f"Extract_{table}"
     extract_delta_table = PythonOperator(
         dag=dag,

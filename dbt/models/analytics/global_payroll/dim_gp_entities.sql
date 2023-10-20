@@ -1,117 +1,19 @@
 -- dim_gp_entities.sql
 
 {{ config(
-    materialized = 'table',
+    materialized = 'view',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'product',
     tags = ['hourly', 'product']
 ) }}
 
-with gp_entity_settings as (
+-- this is a view since it's just a select * from underlying table
+
+with final as (
     select *
-    from {{ ref('stg_deel_employment__payroll_settings') }}
-    where experience_type = 'GP'
-),
-
-count_entities as (
-    select count(distinct payroll_legal_entity_id) as total_entities
-    from gp_entity_settings
-),
-
-entities as (
-    select *
-    from {{ ref('dim_legal_entity') }}
-),
-
-active_entities as (
-    select distinct payroll_legal_entity_id
-    from {{ ref('dim_gp_employments') }}
-    where actual_contract_status = 'in_progress'
-),
-
-entities_w_active_payroll_event as (
-    select
-        payroll_legal_entity_id,
-        count(distinct payroll_event_id) as open_payroll_events
-    from {{ ref('fact_gp_payroll_cycles') }}
-    where cycle_state in ('LOCKED', 'OPEN')
-    group by 1
-),
-
-first_payroll_cycle_by_entity as (
-    select
-        payroll_legal_entity_id,
-        min(first_cycle_generated_start_date) as first_payroll_cycle_generated_at
-    from {{ ref('dim_gp_employments') }}
-    group by 1
-),
-
-payment_method_update as (
-    select
-        legal_entity_id,
-        min(case when payment_method = 'DEEL' then updated_at::date end) as switched_to_deel_payment_at
-    from entities
-    group by 1
-),
-
-final as (
-    select
-        -- IDs
-        gp_entity_settings.payroll_legal_entity_id,
-        gp_entity_settings.icp_id,
-        entities.organization_id,
-
-        -- Strings
-        gp_entity_settings.cycle_type,
-        entities.legal_entity_name,
-        entities.country_code,
-        entities.payment_method,
-
-        -- Booleans
-        gp_entity_settings.is_payroll_entity_setting_active,
-        gp_entity_settings.has_embedded_payroll_enabled,
-        gp_entity_settings.is_soft_gp_enabled,
-        active_entities.payroll_legal_entity_id is not null as is_payroll_entity_active,
-        epe.payroll_legal_entity_id is not null as has_active_payroll_events,
-
-        -- Numerics
-        epe.open_payroll_events,
-
-        -- Dates
-        payment_method_update.switched_to_deel_payment_at,
-        gp_entity_settings.created_at as gp_enabled_at,
-        first_cycle.first_payroll_cycle_generated_at,
-        case
-            when first_cycle.first_payroll_cycle_generated_at is not null
-                then {{ datediff_hours_excluding_weekends('gp_enabled_at', 'first_cycle.first_payroll_cycle_generated_at') }}
-            when first_cycle.first_payroll_cycle_generated_at is null
-                then {{ datediff_hours_excluding_weekends('gp_enabled_at', 'current_date') }}
-        end as time_to_onboard_entity_business_hours_raw,
-        round(case
-            when time_to_onboard_entity_business_hours_raw >= 0
-                then time_to_onboard_entity_business_hours_raw / 24
-            else 0
-        end, 2) as time_to_onboard_entity_business_days,
-        entities.created_at,
-        entities.updated_at,
-
-        -- p90 calculation
-        row_number() over (order by time_to_onboard_entity_business_days) as row_num,
-        coalesce(row_num >= round(0.9 * ce.total_entities, 0), false) as is_p90
-
-    from gp_entity_settings
-        left join entities
-            on gp_entity_settings.payroll_legal_entity_id = entities.legal_entity_id
-        left join active_entities
-            on gp_entity_settings.payroll_legal_entity_id = active_entities.payroll_legal_entity_id
-        left join payment_method_update
-            on gp_entity_settings.payroll_legal_entity_id = payment_method_update.legal_entity_id
-        left join first_payroll_cycle_by_entity as first_cycle
-            on first_cycle.payroll_legal_entity_id = gp_entity_settings.payroll_legal_entity_id
-        left join entities_w_active_payroll_event as epe
-            on gp_entity_settings.payroll_legal_entity_id = epe.payroll_legal_entity_id
-        left join count_entities as ce
+    from {{ ref('dim_gp_entities_historical') }}
+    qualify row_number() over (partition by payroll_legal_entity_id order by created_at desc) = 1
 )
 
-select * --exclude row_num
+select *
 from final

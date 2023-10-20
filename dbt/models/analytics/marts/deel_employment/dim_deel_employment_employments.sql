@@ -15,7 +15,7 @@ with employments as (
 contracts as (
     select *
     from {{ ref('fact_contracts') }}
-    where contract_type in ('global_payroll', 'eor')
+    where contract_type in ('global_payroll', 'eor', 'peo')
 ),
 
 base_eor_contracts as (
@@ -63,7 +63,7 @@ final as (
         left join contracts
             on employments.contract_oid = contracts.contract_oid
         left join base_eor_contracts
-            on base_eor_contracts.contract_id = contracts.contract_id
+            on contracts.contract_id = base_eor_contracts.contract_id
 )
 
 select *

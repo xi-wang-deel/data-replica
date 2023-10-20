@@ -46,6 +46,7 @@ select
     status,
     engage_billing_status,
     latest_saas_change,
+    latest_saas_revenue_diff,
     latest_total_rev_change,
     latest_active_contracts_change,
     latest_paid_contracts_change,
@@ -129,5 +130,6 @@ select
     dbt_updated_at as updated_at
 from
     {{ ref('vitally_accounts_history') }}
-where dbt_valid_to is null
+where
+    dbt_valid_to is null
     and deleted_at is null

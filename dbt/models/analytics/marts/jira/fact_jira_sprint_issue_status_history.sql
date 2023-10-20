@@ -10,81 +10,90 @@
 ) }}
 
 with status_changelogs as (
-    select c.*
+    select *
     from
-        {{ ref('fact_jira_issues_sprint_changelog') }} as c
+        {{ ref('fact_jira_issues_sprint_changelog') }}
     where
-        c.field_name = 'Status'
-        and c.status_update is not null
+        field_name = 'Status'
+        and status_update is not null
 ),
 
 sprints as (
     select distinct
-        sh.sprint_id,
-        sh.sprint_start_date,
-        sh.sprint_end_date,
-        sh.issue_id,
-        ji.first_sprint_added_time,
-        c.status_update,
-        c.field_updated_at
+        spr_h.sprint_id,
+        spr_h.sprint_start_date,
+        spr_h.sprint_end_date,
+        spr_h.issue_id,
+        issues.first_sprint_added_time,
+        changelog.status_update,
+        changelog.field_updated_at
     from
-        {{ ref('int_jira_deel__sprints_history') }} as sh
-        left join {{ ref('int_jira_deel__issues') }} as ji
-            on sh.issue_id = ji.issue_id
-        left join status_changelogs as c
-           on c.sprint_id = sh.sprint_id
-               and c.issue_id = sh.issue_id
+        {{ ref('int_jira_deel__sprints_history') }} as spr_h
+        left join {{ ref('int_jira_deel__issues') }} as issues
+            on spr_h.issue_id = issues.issue_id
+        left join status_changelogs as changelog
+            on
+                spr_h.sprint_id = changelog.sprint_id
+                and spr_h.issue_id = changelog.issue_id
     where
         true
-        and sh.sprint_start_date >= '2022-12-01'
+        and spr_h.sprint_start_date >= '2022-12-01'
 ),
 
 date_spine_crossjoin as (
     select distinct
-        d.date,
-        s.sprint_id,
-        s.sprint_start_date,
-        s.sprint_end_date,
-        s.issue_id
+        dates.date,
+        sprints.sprint_id,
+        sprints.sprint_start_date,
+        sprints.sprint_end_date,
+        sprints.issue_id
     from
-        sprints as s
-        cross join {{ ref('dim_date') }} as d
-            where cast(d.date as date) >= cast(s.first_sprint_added_time as date)
-                and cast(d.date as date) >= cast(s.sprint_start_date as date)
-                    and cast(d.date as date) <= cast(s.sprint_end_date as date)
-                        and cast(d.date as date) < current_date()
-                            and s.issue_id is not null
+        sprints as sprints
+        cross join {{ ref('dim_date') }} as dates
+    where
+        cast(dates.date as date) >= cast(sprints.first_sprint_added_time as date)
+        and cast(dates.date as date) >= cast(sprints.sprint_start_date as date)
+        and cast(dates.date as date) <= cast(sprints.sprint_end_date as date)
+        and cast(dates.date as date) < current_date()
+        and sprints.issue_id is not null
 ),
 
 issues as (
     select distinct
-        dsc.date,
-        dsc.issue_id,
-        dsc.sprint_id,
-        dsc.sprint_start_date,
-        dsc.sprint_end_date,
-        c.status_update,
-        c.field_updated_at
+        date_spine.date,
+        date_spine.issue_id,
+        date_spine.sprint_id,
+        date_spine.sprint_start_date,
+        date_spine.sprint_end_date,
+        sprints.status_update,
+        sprints.field_updated_at
     from
-        date_spine_crossjoin as dsc
-        left join sprints as c
-            on c.issue_id = dsc.issue_id
-            and dsc.sprint_id = c.sprint_id
-            and cast(c.field_updated_at as date) = dsc.date
-    qualify row_number() over(partition by dsc.sprint_id, dsc.issue_id, dsc.date order by dsc.date desc, c.field_updated_at desc) = 1
+        date_spine_crossjoin as date_spine
+        left join sprints as sprints
+            on
+                date_spine.issue_id = sprints.issue_id
+                and date_spine.sprint_id = sprints.sprint_id
+                and cast(sprints.field_updated_at as date) = date_spine.date
+    qualify row_number() over (
+        partition by
+            date_spine.sprint_id, date_spine.issue_id,
+            date_spine.date
+        order by date_spine.date desc, sprints.field_updated_at desc
+    ) = 1
 ),
 
 end_status as (
     select
-        i.date,
-        i.sprint_id,
-        i.issue_id,
-        i.status_update,
-        coalesce(status_update, lag(status_update, 1, 'To Do') ignore nulls over (partition by issue_id order by date, sprint_end_date)) as status_end_day,
-        i.sprint_start_date,
-        i.sprint_end_date
+        date,
+        sprint_id,
+        issue_id,
+        status_update,
+        coalesce(status_update, lag(status_update, 1, 'To Do') ignore nulls over (partition by issue_id order by date, sprint_end_date))
+            as status_end_day,
+        sprint_start_date,
+        sprint_end_date
     from
-        issues as i
+        issues
 ),
 
 final as (
@@ -93,7 +102,7 @@ final as (
         date,
         sprint_id,
         issue_id,
-        coalesce(lag(status_end_day, 1) over(partition by issue_id order by date asc), 'To Do') as status_beginning_day,
+        coalesce(lag(status_end_day, 1) over (partition by issue_id order by date asc), 'To Do') as status_beginning_day,
         status_end_day,
         sprint_start_date,
         sprint_end_date

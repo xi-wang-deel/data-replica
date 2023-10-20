@@ -268,8 +268,6 @@ explore: gtm_funnel_action_date {
   }
 }
 
-explore: multi_channel_overview_dashboard {}
-
 explore: multi_channel_overview_country_dashboard {}
 
 explore: paid_ads_performance {}

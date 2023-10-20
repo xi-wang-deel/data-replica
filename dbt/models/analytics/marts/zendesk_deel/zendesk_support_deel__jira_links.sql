@@ -33,6 +33,4 @@ select
 
 
 from
-     {{ ref('int_zendesk_support_deel__jira_links') }}
-
-
+    {{ ref('int_zendesk_support_deel__jira_links') }}

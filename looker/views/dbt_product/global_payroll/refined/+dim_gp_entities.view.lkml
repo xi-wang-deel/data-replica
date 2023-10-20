@@ -13,6 +13,13 @@ view: +dim_gp_entities {
     description: "count of gp entities with at least one contract in the current payroll cycle"
   }
 
+  measure: count_inactive_entities {
+    type: count_distinct
+    sql: ${payroll_legal_entity_id} ;;
+    filters: [is_payroll_entity_setting_active: "no"]
+    description: "count of gp entities with where the payroll setting for that entity is inactive"
+  }
+
   measure: count_organizations {
     type: count_distinct
     sql: ${organization_id} ;;

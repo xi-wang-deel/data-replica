@@ -11,7 +11,8 @@ with epic_issues_count as (
     select
         epic_issue_id,
         count(distinct issue_id) as ct_issues,
-        count(distinct case when status_name in ('Closed', 'Ready to Deploy', 'Done', 'Pending Merge', 'Resolved') then issue_id end) as ct_closed_issues
+        count(distinct case when status_name in ('Closed', 'Ready to Deploy', 'Done', 'Pending Merge', 'Resolved') then issue_id end)
+            as ct_closed_issues
     from {{ ref('int_jira_deel__issues') }}
     group by 1
 ),
@@ -66,16 +67,17 @@ select
     issues.legal_request_type,
     issues.assigned_region_legal,
     issues.days_open,
-    concat('https://letsdeel.atlassian.net/browse/',issues.issue_key) as issue_link,
+    concat('https://letsdeel.atlassian.net/browse/', issues.issue_key) as issue_link,
     epics.issue_summary as epic_summary,
     epics.epic_name as epic_name_needed,
     epics.ticket_start_date as epic_start_date,
     epics.due_date as epic_due_date,
     epics.project_name as epic_project_name,
-    concat('https://letsdeel.atlassian.net/browse/',epics.issue_key) as epic_link,
+    concat('https://letsdeel.atlassian.net/browse/', epics.issue_key) as epic_link,
     epics.priority as epic_priority,
     epics.status_name as epic_status,
-    iff(multi_epic.value not in ('NS_backlog_q3_2023', 'Q1_2023_Descoped', 'Q4-2022', 'Q1-2023', 'Q1-2023', 'Q2-2023'), multi_epic.value, null) as epic_label_tag,
+    iff(multi_epic.value not in ('NS_backlog_q3_2023', 'Q1_2023_Descoped', 'Q4-2022', 'Q1-2023', 'Q1-2023', 'Q2-2023'), multi_epic.value, null)
+        as epic_label_tag,
     epics.impact_field as epic_impact_field,
     epics.ticket_size as epic_ticket_size,
     epics.target_kpi as epic_target_kpi,
@@ -86,40 +88,46 @@ select
     epics.des_figma_status,
     epics.des_deel_ui_status,
     epics.des_documentation_status
-    from
-        {{ ref('int_jira_deel__issues') }} as epics
-        left join {{ ref('int_jira_deel__issues') }} as issues
-            on issues.epic_issue_id = epics.issue_id
-        left join {{ ref('stg_jira_deel__issue_multiselect_history') }} as multi_epic
-            on multi_epic.issue_id = epics.issue_id
+from
+    {{ ref('int_jira_deel__issues') }} as epics
+    left join {{ ref('int_jira_deel__issues') }} as issues
+        on epics.issue_id = issues.epic_issue_id
+    left join {{ ref('stg_jira_deel__issue_multiselect_history') }} as multi_epic
+        on
+            epics.issue_id = multi_epic.issue_id
             and lower(multi_epic.field_id) like '%label%'
-            and (lower(multi_epic.value) like '%q4_2021%'
-            or lower(multi_epic.value) like '%q1_2022%'
-            or lower(multi_epic.value) like '%q2_2022%'
-            or lower(multi_epic.value) like '%q3_2022%'
-            or lower(multi_epic.value) like '%q4_2022%'
-            or lower(multi_epic.value) like '%q1_2023%'
-            or lower(multi_epic.value) like '%q2_2023%'
-            or lower(multi_epic.value) like '%q3_2023%'
-            or lower(multi_epic.value) like '%q4_2023%')
+            and (
+                lower(multi_epic.value) like '%q4_2021%'
+                or lower(multi_epic.value) like '%q1_2022%'
+                or lower(multi_epic.value) like '%q2_2022%'
+                or lower(multi_epic.value) like '%q3_2022%'
+                or lower(multi_epic.value) like '%q4_2022%'
+                or lower(multi_epic.value) like '%q1_2023%'
+                or lower(multi_epic.value) like '%q2_2023%'
+                or lower(multi_epic.value) like '%q3_2023%'
+                or lower(multi_epic.value) like '%q4_2023%'
+            )
             and multi_epic.is_active ilike '%true%'
-        left join {{ ref('stg_jira_deel__issue_multiselect_history') }} as multi_issue
-            on multi_issue.issue_id = issues.issue_id
+    left join {{ ref('stg_jira_deel__issue_multiselect_history') }} as multi_issue
+        on
+            issues.issue_id = multi_issue.issue_id
             and lower(multi_issue.field_id) like '%label%'
-            and (lower(multi_issue.value) like '%q4_2021%'
-            or lower(multi_issue.value) like '%q1_2022%'
-            or lower(multi_issue.value) like '%q2_2022%'
-            or lower(multi_issue.value) like '%q3_2022%'
-            or lower(multi_issue.value) like '%q4_2022%'
-            or lower(multi_epic.value) like '%q1_2023%'
-            or lower(multi_epic.value) like '%q2_2023%'
-            or lower(multi_epic.value) like '%q3_2023%'
-            or lower(multi_epic.value) like '%q4_2023%')
+            and (
+                lower(multi_issue.value) like '%q4_2021%'
+                or lower(multi_issue.value) like '%q1_2022%'
+                or lower(multi_issue.value) like '%q2_2022%'
+                or lower(multi_issue.value) like '%q3_2022%'
+                or lower(multi_issue.value) like '%q4_2022%'
+                or lower(multi_epic.value) like '%q1_2023%'
+                or lower(multi_epic.value) like '%q2_2023%'
+                or lower(multi_epic.value) like '%q3_2023%'
+                or lower(multi_epic.value) like '%q4_2023%'
+            )
             and multi_issue.is_active ilike '%true%'
-        left join epic_status
-            on epics.issue_id = epic_status.epic_issue_id
-    where
-        epics.issue_type = 'Epic'
+    left join epic_status
+        on epics.issue_id = epic_status.epic_issue_id
+where
+    epics.issue_type = 'Epic'
 --         and (lower(epics.label_tag) like '%q4_2021%'
 --             or lower(epics.label_tag) like '%q1_2022%'
 --             or lower(epics.label_tag) like '%q2_2022%'

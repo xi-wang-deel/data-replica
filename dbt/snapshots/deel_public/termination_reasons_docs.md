@@ -12,3 +12,7 @@ type of termination reason (BOTH, CLIENT, CONTRACTOR)
 {% docs deel_public_termination_reasons__frequency %}
 frequency of termination reason (COMMON, MOST_COMMON, LESS_COMMON)
 {% enddocs %}
+
+{% docs deel_public_termination_reasons__is_addressable %}
+True if the IC termination is addressable
+{% enddocs %}

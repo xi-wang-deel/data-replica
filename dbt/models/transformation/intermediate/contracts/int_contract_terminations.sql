@@ -1,3 +1,5 @@
+-- int_contract_terminations.sql
+
 {{
   config(
     materialized = 'table',
@@ -30,40 +32,41 @@ teams as (
 final as (
     select
         -- IDs
-        ct.contract_termination_id,
-        tr.termination_reason_id,
-        t.organization_id,
-        ct.initiated_by_profile_id,
-        ct.contract_id,
+        contract_terminations.contract_termination_id,
+        termination_reasons.termination_reason_id,
+        teams.organization_id,
+        contract_terminations.initiated_by_profile_id,
+        contract_terminations.contract_id,
 
         -- Strings
-        c.contract_type,
-        c.contract_type_group,
-        tr.termination_reason,
-        tr.termination_type,
-        tr.frequency,
-        ct.initiated_by_side,
-        ct.description,
+        contracts.contract_type,
+        contracts.contract_type_group,
+        termination_reasons.termination_reason,
+        termination_reasons.termination_type,
+        termination_reasons.frequency,
+        contract_terminations.initiated_by_side,
+        contract_terminations.description,
         -- Numerics
 
         -- Booleans
+        coalesce(termination_reasons.is_addressable, false) as is_addressable, -- coalesce so terms with no reason are not addressable
 
         -- Dates
 
         -- Timestamps
-        ct.created_at,
-        ct.updated_at
+        contract_terminations.created_at,
+        contract_terminations.updated_at
 
         -- Semi-structured data
 
     from
-        contract_terminations as ct
-        left join termination_reasons as tr
-            on tr.termination_reason_id = ct.termination_reason_id
-        left join contracts as c
-            on c.contract_id = ct.contract_id
-        left join teams as t
-            on t.team_id = c.team_id
+        contract_terminations
+        left join termination_reasons
+            on contract_terminations.termination_reason_id = termination_reasons.termination_reason_id
+        left join contracts
+            on contract_terminations.contract_id = contracts.contract_id
+        left join teams
+            on contracts.team_id = teams.team_id
 )
 
 select *

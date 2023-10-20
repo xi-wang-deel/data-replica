@@ -58,6 +58,6 @@ select
 
 from
     {{ ref('stg_zendesk_support_deel__calls_metrics') }} as c
-left join zd_users as u
-    on u.user_id = c.agent_id
+    left join zd_users as u
+        on c.agent_id = u.user_id
 where c.agent_id is not null

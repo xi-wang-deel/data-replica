@@ -1,3 +1,5 @@
+-- int_payroll_events
+
 {{
   config(
     materialized = 'table',
@@ -33,6 +35,7 @@ final as (
         payroll_events.action_state,
         payroll_settings.cycle_type,
         payroll_events.payroll_event_type,
+        payroll_settings.experience_type,
 
         -- Numerics
         -- Booleans
@@ -48,11 +51,9 @@ final as (
         payroll_events.created_at as payroll_event_created_at
 
     from payroll_events
-    left join payroll_settings
-        on payroll_events.payroll_settings_id = payroll_settings.payroll_settings_id
-    where payroll_settings.experience_type = 'GP'
+        left join payroll_settings
+            on payroll_events.payroll_settings_id = payroll_settings.payroll_settings_id
 )
 
 select *
 from final
-

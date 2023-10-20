@@ -2122,6 +2122,43 @@ Foreign key to work_statements table
 Foreign key to variable_compensations table
 {% enddocs %}
 
+# stg_deel_public__custom_termination_reasons
+
+{% docs deel_public_custom_termination_reasons__custom_termination_reason_id %}
+unique id of the custom termination reason
+{% enddocs %}
+
+{% docs deel_public_custom_termination_reasons__organization_id %}
+id of the organization that created the custom reason
+{% enddocs %}
+
+{% docs deel_public_custom_termination_reasons__name %}
+name given by the org to the termination reason
+{% enddocs %}
+
+{% docs deel_public_custom_termination_reasons__description %}
+description given by the org to the termination reason
+{% enddocs %}
+
+{% docs deel_public_custom_termination_reasons__suggested_termination_reason %}
+suggested termination reason used to create the termination reason
+{% enddocs %}
+
+{% docs deel_public_custom_termination_reasons__created_at%}
+Timestamp of record creation
+{% enddocs %}
+
+{% docs deel_public_custom_termination_reasons__updated_at %}
+Timestamp of record last update
+{% enddocs %}
+
+{% docs deel_public_custom_termination_reasons__cancelled_at %}
+Timestamp of record cancellation
+{% enddocs %}
+
+{% docs deel_public_custom_termination_reasons__hiring_types %}
+array with all the selected hiring types to which this termination will apply
+{% enddocs %}
 
 # stg_deel_public__deposits
 
@@ -3566,6 +3603,36 @@ Invoice output prefix
 Year of sequencing book
 {% enddocs %}
 
+# stg_deel_public__custom_termination_reasons
+
+{% docs deel_public_organization_secure_vault_files__secure_vault_file_id %}
+unique id of the secure vault file
+{% enddocs %}
+
+{% docs deel_public_organization_secure_vault_files__organization_id %}
+id of the organization that created the file in the vault
+{% enddocs %}
+
+{% docs deel_public_organization_secure_vault_files__file_id %}
+id of the uploaded file
+{% enddocs %}
+
+{% docs deel_public_organization_secure_vault_files__deleted_by_id %}
+profile id of the user that deleted the file from the vault
+{% enddocs %}
+
+{% docs deel_public_organization_secure_vault_files__created_at %}
+Timestamp of record creation
+{% enddocs %}
+
+{% docs deel_public_organization_secure_vault_files__last_donwloaded_at%}
+Timestamp of record last download
+{% enddocs %}
+
+{% docs deel_public_organization_secure_vault_files__deleted_at %}
+Timestamp of record deletion
+{% enddocs %}
+
 
 ## stg_deel_public__organizations
 
@@ -3737,4 +3804,52 @@ Key to the equipment table
 
 {% docs deel_public_equipment_to_contracts__equipment_contract_id %}
 Key to the equipmentcontracts table
+{% enddocs %}
+
+# stg_deel_public__admin_role_requests
+
+{% docs stg_deel_public__admin_role_requests__admin_role_request_id %}
+Id of the Admin role access request for the admin tool
+{% enddocs %}
+
+{% docs stg_deel_public__admin_role_requests__user_id %}
+The user id of the user who is supposed to get the approval
+{% enddocs %}
+
+{% docs stg_deel_public__admin_role_requests__status %}
+Status of the request - was it approved, rejected, pending,etc
+{% enddocs %}
+
+{% docs stg_deel_public__admin_role_requests__expiration_date %}
+When this request will expire
+{% enddocs %}
+
+{% docs stg_deel_public__admin_role_requests__created_at %}
+When the record was created
+{% enddocs %}
+
+{% docs stg_deel_public__admin_role_requests__updated_at %}
+When the record was updated
+{% enddocs %}
+
+# stg_deel_public__admin_role_approvals
+
+{% docs stg_deel_public__admin_role_approvals__admin_role_approval_id %}
+Id of the approval for Admin access.
+{% enddocs %}
+
+{% docs stg_deel_public__admin_role_approvals__approver_id %}
+The user id of the person who has to approve the request. There might be multiple approvers for the same request
+{% enddocs %}
+
+{% docs stg_deel_public__admin_role_approvals__admin_role_request_id %}
+The id of the request_id. This field is used to join to admin_role_requests
+{% enddocs %}
+
+{% docs stg_deel_public__admin_role_approvals__approved_at %}
+The date at which the request for this specific approver was approved
+{% enddocs %}
+
+{% docs stg_deel_public__admin_role_approvals__rejected_at %}
+The date at which the request for this specific approver was rejected
 {% enddocs %}

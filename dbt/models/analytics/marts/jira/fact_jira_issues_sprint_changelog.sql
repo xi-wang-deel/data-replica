@@ -11,29 +11,30 @@
 
 with final as (
     select
-        {{ dbt_utils.surrogate_key(['ji.issue_id' , 'sh.sprint_id', 'c.field_name', 'c.field_value_updated' , 'c.field_updated_at']) }} as jira_issues_changelog_id,
-        ji.issue_id,
-        sh.sprint_id,
-        c.field_name,
-        c.field_value_updated as new_field_value,
-        c.field_option_name,
-        c.field_misc_name, ---dimension coalescing value names for all other miscellaneous fields that have a dedicated table
-        c.status_update,
-        c.update_is_active,
-        c.user_name as field_changed_by,
-        coalesce(c.field_updated_at between sh.sprint_start_date and sh.sprint_end_date, false) as was_change_in_sprint,
-        c.field_updated_at
+        {{ dbt_utils.surrogate_key(['issues.issue_id' , 'spr_h.sprint_id', 'changelog.field_name',
+            'changelog.field_value_updated' , 'changelog.field_updated_at']) }} as jira_issues_changelog_id,
+        issues.issue_id,
+        spr_h.sprint_id,
+        changelog.field_name,
+        changelog.field_value_updated as new_field_value,
+        changelog.field_option_name,
+        changelog.field_misc_name, ---dimension coalescing value names for all other miscellaneous fields that have a dedicated table
+        changelog.status_update,
+        changelog.update_is_active,
+        changelog.user_name as field_changed_by,
+        coalesce(changelog.field_updated_at between spr_h.sprint_start_date and spr_h.sprint_end_date, false) as was_change_in_sprint,
+        changelog.field_updated_at
     from
-        {{ ref('int_jira_deel__issues') }} as ji
-        left join {{ ref('int_jira_deel__changelogs') }} as c
-            on ji.issue_id = c.issue_id
-        left join {{ ref('int_jira_deel__sprints_history') }} as sh
-            on ji.issue_id = sh.issue_id
+        {{ ref('int_jira_deel__issues') }} as issues
+        left join {{ ref('int_jira_deel__changelogs') }} as changelog
+            on issues.issue_id = changelog.issue_id
+        left join {{ ref('int_jira_deel__sprints_history') }} as spr_h
+            on issues.issue_id = spr_h.issue_id
     where
-        sh.sprint_id is not null
+        spr_h.sprint_id is not null
         and was_change_in_sprint = true
-        and c.field_updated_at >= '2023-01-01'
-    qualify row_number() over (partition by jira_issues_changelog_id order by c.field_updated_at) = 1
+        and changelog.field_updated_at >= '2023-01-01'
+    qualify row_number() over (partition by jira_issues_changelog_id order by changelog.field_updated_at) = 1
 )
 
 select *

@@ -11,6 +11,7 @@ with final as (
     select
         payslip_id,
         approver_user_id,
+        contract_oid,
         created_at
     from {{ ref('stg_deel_public__payslip_approvals') }}
 )

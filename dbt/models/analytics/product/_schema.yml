@@ -716,15 +716,15 @@ models:
           - unique
           - not_null
 
-      - name: gp_organization_id
+      - name: organization_id
         description: |
-          {{ doc("deel_public_files__gp_organization_id") }}
+          {{ doc("deel_public_files__organization_id") }}
 
       - name: uploader_id
         description: |
           {{ doc("deel_public_files__uploader_id") }}
 
-      - name: key
+      - name: public_file_key
         description: |
           {{ doc("deel_public_files__key") }}
 
@@ -755,3 +755,11 @@ models:
       - name: updated_at
         description: |
           {{ doc("deel_public_files__updated_at") }}
+
+      - name: sv_deleted_at
+        description: |
+          {{ doc("deel_public_files__sv_deleted_at") }}
+
+      - name: sv_deleted_by_id
+        description: |
+          {{ doc("deel_public_files__sv_deleted_by_id") }}

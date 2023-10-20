@@ -4,7 +4,8 @@
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'postgres_rds',
-    tags = ['postgres_rds_dimensions', 'hourly', 'transform']
+    tags = ['postgres_rds_dimensions', 'hourly', 'transform'],
+    persist_docs = {'relation': true, 'columns': true}
 ) }}
 
 with first_date_for_organization_profiles_input as ( -- noqa: PRS
@@ -154,22 +155,6 @@ fake_org_definition as (
         and count(distinct to_char(fact_revenues_base.revenue_date, 'YYYY-MM')) = 1
 ),
 
--- saas revenue in usd generated in past 6 months requested by Shuo
-organization_saas_revenue_latest_6months as (
-    select
-        fact_revenues_base.organization_id,
-        sum(fact_revenues_base.revenue_in_usd) as saas_revenue_latest_6months
-    from
-        {{ ref('fact_revenues_base') }} as fact_revenues_base
-        left join {{ ref('dim_revenue_stream') }} as dim_revenue_stream
-            on fact_revenues_base.revenue_stream_id = dim_revenue_stream.revenue_stream_id
-    where
-        dim_revenue_stream.is_saas = true
-        and fact_revenues_base.revenue_date >= date_trunc(month, current_date) - interval '6 Month'
-        and fact_revenues_base.revenue_date < date_trunc(month, current_date)
-    group by 1
-),
-
 churn_input as (
     select
         fact_revenues_base.organization_id,
@@ -272,6 +257,10 @@ active_contract_stats as (
                 when all_contracts_activity.contract_type_main = 'ic' and all_contracts_activity.is_shielded then all_contracts_activity.contract_oid
             end
         ) as count_shielded_contracts_active,
+        count(distinct case when all_contracts_activity.contract_type_group = 'hris' then all_contracts_activity.contract_oid end)
+            as count_hris_contracts_active,
+        count(distinct case when all_contracts_activity.contract_type_group = 'gp' then all_contracts_activity.contract_oid end)
+            as count_gp_contracts_active,
         count(distinct case when fact_contracts.has_work_visa = true then all_contracts_activity.contract_oid end)
             as count_total_contracts_active_w_work_visa
     from {{ ref('all_contracts_activity') }} as all_contracts_activity
@@ -281,24 +270,6 @@ active_contract_stats as (
         to_char(all_contracts_activity.date, 'YYYY-MM') = to_char(current_timestamp(), 'YYYY-MM')
         and all_contracts_activity.is_month_last_day_or_now = 1
     group by 1
-),
-
-active_gp_contract_stats as (
-    select
-        organization_id,
-        count(distinct contract_id) as count_gp_contracts_active
-    from {{ ref('all_contracts_activity') }}
-    where
-        to_char(date, 'YYYY-MM') = to_char(current_timestamp(), 'YYYY-MM')
-        and is_month_last_day_or_now = 1
-        and contract_type_main = 'gp'
-    group by 1
-),
-
-previous_month_mrr as ( -- pull in previous month for comparison revenue values
-    select *
-    from {{ ref('organization_revenues_monthly') }}
-    where month_date = date_trunc(month, current_date) - interval '1 Month'
 ),
 
 vitally_accounts as (
@@ -405,131 +376,89 @@ ticket_sentiment_indicator as (
     group by 1
 ),
 
+-- saas revenue in usd generated in past 6 months requested by Shuo
+organization_saas_revenue_latest_6months as (
+    select
+        fact_revenues_base.organization_id,
+        sum(fact_revenues_base.revenue_in_usd) as saas_revenue_latest_6months
+    from
+        {{ ref('fact_revenues_base') }} as fact_revenues_base
+        left join {{ ref('dim_revenue_stream') }} as dim_revenue_stream
+            on fact_revenues_base.revenue_stream_id = dim_revenue_stream.revenue_stream_id
+    where
+        dim_revenue_stream.is_saas = true
+        and fact_revenues_base.revenue_date >= date_trunc(month, current_date) - interval '6 Month'
+        and fact_revenues_base.revenue_date < date_trunc(month, current_date)
+    group by 1
+),
+
+organization_revenues_monthly_previous as ( -- pull in previous month for comparison revenue values
+    select *
+    from {{ ref('organization_revenues_monthly') }}
+    where month_date = date_trunc(month, current_date) - interval '1 Month'
+),
+
+organization_revenues_monthly_current as ( -- pull in latest month for running total revenues
+    select *
+    from {{ ref('organization_revenues_monthly') }}
+    where is_latest_month = true
+),
+
 final as (
     select distinct
+
+        -- IDs
         base_organization.organization_id,
-        base_organization.first_payment_date_including_deposits,
-        base_organization.first_due_date,
-        base_organization.first_deposit_date,
-        base_organization.first_payment_date,
-        base_organization.last_payment_date,
-        base_organization.deel_hr_enabled,
-        base_organization.deel_hr_access_status_changed_at,
         sf_account_active_accounts.account_id,
-        sf_account_active_accounts.account_type,
+        sf_account_active_accounts.owner_id,
+        sf_account_active_accounts.csm_id,
+        sf_account_active_accounts.sf_onboarding_manager_id, -- OBM field CS
+        sf_account_active_accounts.main_poc_id as sf_main_poc_id,
+        vitally_accounts.poc_profile_id,
+        base_organization.organization_payment_terms_id,
+
+        -- Strings
         base_organization.name,
         base_organization.legal_company_name,
         base_organization.legal_company_name_clean,
         base_organization.domain,
-        sf_account_active_accounts.website,
         base_organization.type,
-        base_organization.has_early_invoice_processing,
-        base_organization.is_ea_redlining_allowed,
-        base_organization.ea_redlining_enabled_date,
-        base_organization.is_ea_review_allowed,
-        base_organization.ea_review_default_value,
         base_organization.organization_admin_emails,
         base_organization.team_manager_emails,
-        base_organization.msa_client_first_signature_timestamp,
-        base_organization.is_offboarding_fee_waived,
-        base_organization.is_auto_billing_enabled,
         sf_account_active_accounts.account_name,
+        sf_account_active_accounts.account_type,
+        sf_account_active_accounts.website,
         sf_account_active_accounts.billing_country_code,
+        coalesce(organization_country_from_legal_entity.country_code, 'Unknown') as legal_entity_country_code,
+        coalesce(organization_country_from_legal_entity.province, 'Unknown') as legal_entity_province,
+        coalesce(organization_country_from_legal_entity.city, 'Unknown') as legal_entity_city,
         sf_account_active_accounts.source,
         sf_account_active_accounts.company_segment,
-        sf_account_active_accounts.account_csm_segment,
+        coalesce(sf_account_active_accounts.company_size_segment, 'No SF Data') as company_size_segment,
+        sf_account_active_accounts.account_csm_segment, -- this is a segmenting specific to cs team
         sf_account_active_accounts.industry as industry,
-        sf_account_active_accounts.owner_id,
         sf_owner_users.user_name as account_owner,
         sf_owner_users.user_email as account_owner_email,
-        sf_alliance_manager_users.user_name as alliance_manager,
-        alliance_source_active_accounts.account_name as alliance_account_name,
-        sf_account_active_accounts.main_poc_id as sf_main_poc_id, -- this is a segmenting specific to cs team
-        sf_account_active_accounts.csm_id,
-        sf_account_active_accounts.sf_onboarding_manager_id,
-        sf_account_active_accounts.sf_onboarding_status,
-        sf_account_active_accounts.sf_stage,
         sf_onboarding_manager_users.user_name as sf_onboarding_manager_name,
-        sf_account_active_accounts.target_first_payment_date as pts_target_first_payment_date,
         sf_salesforce_csm_users.user_name as csm,
         sf_salesforce_csm_users.user_email as csm_email,
-        salesforce_accounts.credit_control_email, -- OBM field CS
-        sf_account_active_accounts.cs_customer_tier,
-        sf_account_active_accounts.main_poc_territory,
-        vitally_accounts.poc_profile_id,
+        alliance_source_active_accounts.account_name as alliance_account_name,
+        sf_alliance_manager_users.user_name as alliance_manager,
+        base_organization.financial_poc_full_name,
+        base_organization.financial_poc_email,
         vitally_accounts.poc_first_name,
         vitally_accounts.poc_last_name,
         vitally_accounts.poc_email,
         vitally_accounts.poc_phone_number,
-        base_organization.financial_poc_full_name,
-        base_organization.financial_poc_email,
-        org_ic_discount_end_dates.max_discount_ic_end_at,
-        last_churn_month.max_churn_month,
-        churn_input.last_saas_revenue_date,
-        vitally_accounts.is_organization_churned_vitally,
-        contracts_input.eor_contracts_count,
-        contracts_input.noneor_contracts_count,
-        contracts_input.total_contracts_ever,
-        contracts_input.total_eor_contracts_ever,
-        contracts_input.total_contracts_ever_w_work_visa,
-        expected_contracts_from_opptys.sum_expected_contractors,
-        expected_contracts_from_opptys.sum_expected_shield,
-        expected_contracts_from_opptys.sum_expected_ftes,
-        sales_crediting_window_input.crediting_window_start_dt,
+        salesforce_accounts.credit_control_email,
+        sf_account_active_accounts.cs_customer_tier,
+        sf_account_active_accounts.main_poc_territory,
+        sf_account_active_accounts.sf_onboarding_status,
         roots_engage_status.engage_billing_status,
-        ticket_sentiment_indicator.average_ticket_sentiment,
-        org_churn_prediction.churn_predicted_probability,
-        org_churn_prediction.churn_predicted_at,
-        connected_integrations.has_integration,
-        connected_integrations.has_active_integration,
-        connected_integrations.min_integration_date,
-        base_organization.organization_payment_terms_id,
+        sf_account_active_accounts.sf_stage,
         base_organization.netx_description,
         base_organization.netx_type,
         base_organization.netx_status,
-        base_organization.netx_days_until_payment_due,
-        active_contract_stats.count_total_contracts_active,
-        active_contract_stats.count_eor_contracts_active,
-
-        -- Integrations info
-        active_contract_stats.count_milestone_contracts_active,
-        active_contract_stats.count_fixed_contracts_active,
-        active_contract_stats.count_payg_contracts_active,
-
-        -- Api info
-        active_contract_stats.count_shielded_contracts_active,
-
-        -- Net Payment terms
-        active_gp_contract_stats.count_gp_contracts_active,
-        active_contract_stats.count_total_contracts_active_w_work_visa,
-        previous_month_mrr.mrr_in_usd as sum_mrr,
-        previous_month_mrr.eor_mrr_in_usd as sum_eor_mrr,
-        previous_month_mrr.milestone_mrr_in_usd as sum_milestone_mrr,
-
-        -- Active contracts info
-        previous_month_mrr.fixed_mrr_in_usd as sum_fixed_mrr,
-        previous_month_mrr.payg_mrr_in_usd as sum_payg_mrr,
-        previous_month_mrr.shield_mrr_in_usd as sum_shield_mrr,
-        previous_month_mrr.other_mrr_in_usd as sum_other_mrr,
-        organization_saas_revenue_latest_6months.saas_revenue_latest_6months as saas_revenue_latest_6months,
-        coalesce(first_date_for_organization.first_org_date, base_organization.created_at) as created_date,
-        datediff('months', base_organization.first_payment_date_including_deposits, current_date()) as org_age_in_months,
-        iff(fake_org_definition.organization_id is not null, true, false) as is_fake_org,
-
-        -- Current previous_month_mrr
-        coalesce(organization_country_from_legal_entity.country_code, 'Unknown') as legal_entity_country_code,
-        coalesce(organization_country_from_legal_entity.province, 'Unknown') as legal_entity_province,
-        coalesce(organization_country_from_legal_entity.city, 'Unknown') as legal_entity_city,
-        coalesce(sf_account_active_accounts.company_size_segment, 'No SF Data') as company_size_segment,
-        case
-            when churn_input.last_saas_revenue_date is null then null
-            when date_trunc('month', churn_input.last_saas_revenue_date) < date_trunc('month', current_timestamp() - interval '2 months') then true
-            else false
-        end as is_churn,
-        iff(contracts_input.eor_contracts_healthcare_offered_count > 0, true, false) as was_eor_healthcare_ever_offered,
-        iff(tier_four_release_tag.organization_id is not null, true, false) as is_tfour_release,
-        api_usage.organization_id is not null as is_using_api,
-        -- previous_month_mrr.gp_mrr -- TODO to be added later once invoices for GP are there, or after revising previous_month_mrr
 
         -- TODO: Remove window functions
         coalesce(
@@ -570,7 +499,103 @@ final as (
         ) as marketing_ad_last,
         first_value(salesforce_model.shared_partner_ref_code) ignore nulls
             over (partition by base_organization.organization_id order by salesforce_model.opportunity_created_date asc)
-            as partner_ref_code
+            as partner_ref_code,
+
+        -- Numbers
+        datediff('months', base_organization.first_payment_date_including_deposits, current_date()) as org_age_in_months,
+        ticket_sentiment_indicator.average_ticket_sentiment,
+        org_churn_prediction.churn_predicted_probability,
+        -- Active Contracts Stats
+        active_contract_stats.count_total_contracts_active,
+        active_contract_stats.count_eor_contracts_active,
+        active_contract_stats.count_milestone_contracts_active,
+        active_contract_stats.count_fixed_contracts_active,
+        active_contract_stats.count_payg_contracts_active,
+        active_contract_stats.count_shielded_contracts_active,
+        active_contract_stats.count_gp_contracts_active,
+        active_contract_stats.count_hris_contracts_active,
+        active_contract_stats.count_total_contracts_active_w_work_visa,
+        -- Contract Stats
+        contracts_input.eor_contracts_count,
+        contracts_input.noneor_contracts_count,
+        contracts_input.total_contracts_ever,
+        contracts_input.total_eor_contracts_ever,
+        contracts_input.total_contracts_ever_w_work_visa,
+        expected_contracts_from_opptys.sum_expected_contractors,
+        expected_contracts_from_opptys.sum_expected_shield,
+        expected_contracts_from_opptys.sum_expected_ftes,
+        base_organization.netx_days_until_payment_due,
+        -- MRR
+        organization_revenues_monthly_previous.mrr_in_usd as sum_mrr,
+        organization_revenues_monthly_previous.eor_mrr_in_usd as sum_eor_mrr,
+        organization_revenues_monthly_previous.milestone_mrr_in_usd as sum_milestone_mrr,
+        organization_revenues_monthly_previous.fixed_mrr_in_usd as sum_fixed_mrr,
+        organization_revenues_monthly_previous.payg_mrr_in_usd as sum_payg_mrr,
+        organization_revenues_monthly_previous.shield_mrr_in_usd as sum_shield_mrr,
+        organization_revenues_monthly_previous.other_mrr_in_usd as sum_other_mrr,
+        -- Revenue
+        organization_revenues_monthly_previous.latest_saas_revenue_change as latest_revenue_saas_change,
+        organization_revenues_monthly_previous.saas_revenue_in_usd
+        - organization_revenues_monthly_previous.previous_saas_revenue_in_usd as latest_revenue_saas_diff,
+        organization_revenues_monthly_previous.latest_revenue_change as latest_revenue_change,
+        organization_revenues_monthly_previous.revenue_in_usd as last_month_revenue,
+        organization_revenues_monthly_previous.saas_revenue_in_usd as last_month_revenue_saas,
+        organization_revenues_monthly_previous.non_saas_revenue_in_usd as last_month_revenue_non_saas,
+        organization_saas_revenue_latest_6months.saas_revenue_latest_6months as saas_revenue_latest_6months,
+        organization_revenues_monthly_current.total_revenue_in_usd as total_revenue,
+        organization_revenues_monthly_current.total_saas_revenue_in_usd as total_revenue_saas,
+        organization_revenues_monthly_current.total_eor_revenue_in_usd as total_revenue_eor,
+        organization_revenues_monthly_current.total_contractor_revenue_in_usd as total_revenue_contractor,
+        organization_revenues_monthly_current.total_shield_revenue_in_usd as total_revenue_shield,
+        organization_revenues_monthly_current.total_other_revenue_in_usd as total_revenue_other,
+        -- ARR
+        organization_revenues_monthly_previous.arr_in_usd as total_arr,
+        organization_revenues_monthly_previous.saas_arr_in_usd as total_arr_saas,
+        organization_revenues_monthly_previous.non_saas_arr_in_usd as total_arr_non_saas,
+
+        -- Boolean
+        base_organization.deel_hr_enabled,
+        base_organization.has_early_invoice_processing,
+        base_organization.is_ea_redlining_allowed,
+        base_organization.is_ea_review_allowed,
+        base_organization.ea_review_default_value,
+        base_organization.is_offboarding_fee_waived,
+        base_organization.is_auto_billing_enabled,
+        vitally_accounts.is_organization_churned_vitally,
+        connected_integrations.has_integration,
+        connected_integrations.has_active_integration,
+        iff(fake_org_definition.organization_id is not null, true, false) as is_fake_org,
+        case
+            when churn_input.last_saas_revenue_date is null then null
+            when date_trunc('month', churn_input.last_saas_revenue_date) < date_trunc('month', current_timestamp() - interval '2 months') then true
+            else false
+        end as is_churn,
+        iff(contracts_input.eor_contracts_healthcare_offered_count > 0, true, false) as was_eor_healthcare_ever_offered,
+        iff(tier_four_release_tag.organization_id is not null, true, false) as is_tfour_release,
+        api_usage.organization_id is not null as is_using_api,
+
+        -- Dates
+        base_organization.first_payment_date_including_deposits,
+        base_organization.first_deposit_date,
+        base_organization.first_payment_date,
+        base_organization.last_payment_date,
+        org_ic_discount_end_dates.max_discount_ic_end_at,
+        sales_crediting_window_input.crediting_window_start_dt,
+        connected_integrations.min_integration_date,
+        churn_input.last_saas_revenue_date,
+        last_churn_month.max_churn_month,
+
+        -- Timestamps
+        base_organization.deel_hr_access_status_changed_at,
+        base_organization.first_due_date,
+        base_organization.ea_redlining_enabled_date,
+        base_organization.msa_client_first_signature_timestamp,
+        sf_account_active_accounts.target_first_payment_date as pts_target_first_payment_date,
+        org_churn_prediction.churn_predicted_at,
+        coalesce(first_date_for_organization.first_org_date, base_organization.created_at) as created_date
+
+        -- Semi Structured Data
+
     from {{ ref('base_organization') }} as base_organization
         left join {{ ref('stg_deel_public__salesforce_accounts') }} as salesforce_accounts
             on base_organization.organization_id = salesforce_accounts.organization_id
@@ -579,7 +604,7 @@ final as (
         left join {{ ref('active_salesforce_accounts') }} as alliance_source_active_accounts
             on sf_account_active_accounts.alliance_source_account_id = alliance_source_active_accounts.account_id
         left join {{ ref('active_salesforce_users') }} as sf_alliance_manager_users
-            on sf_alliance_manager_users.user_id = sf_account_active_accounts.alliance_manager_id
+            on sf_account_active_accounts.alliance_manager_id = sf_alliance_manager_users.user_id
         left join {{ ref('active_salesforce_users') }} as sf_owner_users
             on sf_account_active_accounts.owner_id = sf_owner_users.user_id
         left join {{ ref('active_salesforce_users') }} as sf_salesforce_csm_users
@@ -612,10 +637,10 @@ final as (
             on base_organization.organization_id = sales_crediting_window_input.organization_id
         left join active_contract_stats
             on base_organization.organization_id = active_contract_stats.organization_id
-        left join active_gp_contract_stats
-            on base_organization.organization_id = active_gp_contract_stats.organization_id
-        left join previous_month_mrr
-            on base_organization.organization_id = previous_month_mrr.organization_id
+        left join organization_revenues_monthly_previous
+            on base_organization.organization_id = organization_revenues_monthly_previous.organization_id
+        left join organization_revenues_monthly_current
+            on base_organization.organization_id = organization_revenues_monthly_current.organization_id
         left join vitally_accounts
             on base_organization.organization_id = vitally_accounts.organization_id
         left join tier_four_release_tag
@@ -636,4 +661,5 @@ final as (
             on base_organization.organization_id = ticket_sentiment_indicator.organization_id
 )
 
-select * from final
+select *
+from final

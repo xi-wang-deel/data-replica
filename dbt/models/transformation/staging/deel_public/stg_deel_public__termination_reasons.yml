@@ -31,3 +31,7 @@ models:
       - name: frequency
         description: |
           {{ doc("deel_public_termination_reasons__frequency") }}                
+
+      - name: is_addressable
+        description: |
+          {{ doc("deel_public_termination_reasons__is_addressable") }}                

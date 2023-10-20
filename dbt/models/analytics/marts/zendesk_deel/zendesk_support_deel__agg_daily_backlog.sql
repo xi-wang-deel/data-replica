@@ -14,7 +14,7 @@ with dates as (
         d.day as d_day_number
 
     from
-         {{ ref('dim_date') }} as d
+        {{ ref('dim_date') }} as d
     where d.date between '2023-06-14' and dateadd(day, -1, current_date())
 ),
 
@@ -27,8 +27,9 @@ ticket_sla_metrics as (
 
     from
         {{ ref('int_zendesk_support_deel__slas') }}
-    where sla_breached_at is not null
-    and metric = 'requester_wait_time'
+    where
+        sla_breached_at is not null
+        and metric = 'requester_wait_time'
 ),
 
 daily_valid_snapshot as (
@@ -38,13 +39,13 @@ daily_valid_snapshot as (
         t.created_at,
         t.updated,
         t.value as last_daily_update,
-        date_trunc('day', updated) as valid_from,
-        lead(date_trunc('day', updated)) over (partition by ticket_id, t.field_name order by updated asc) as valid_to
+        date_trunc('day', t.updated) as valid_from,
+        lead(date_trunc('day', t.updated)) over (partition by t.ticket_id, t.field_name order by t.updated asc) as valid_to
 
     from
         {{ ref('int_zendesk_support_deel__tickets_field_history') }} as t
     where t.field_name in ('status', 'assignee_id', 'group_id')
-    qualify row_number() over(partition by t.ticket_id, t.field_name, date_trunc('day', t.updated) order by t.updated desc) = 1
+    qualify row_number() over (partition by t.ticket_id, t.field_name, date_trunc('day', t.updated) order by t.updated desc) = 1
     order by 1, 2, 3
 ),
 
@@ -61,10 +62,10 @@ daily_aggregation as (
     from
         dates
         left join daily_valid_snapshot as sv
-            on sv.valid_from < dateadd(day, 1, dates.d_date) and (sv.valid_to > dates.d_date or sv.valid_to is null)
-        group by 1, 2, 3
-        having last_daily_status not in ('closed', 'solved', 'deleted')
-        order by 1 asc, 3 desc
+            on sv.valid_from < dateadd(day, 1, dates.d_date) and (dates.d_date < sv.valid_to or sv.valid_to is null)
+    group by 1, 2, 3
+    having last_daily_status not in ('closed', 'solved', 'deleted')
+    order by 1 asc, 3 desc
 ),
 
 zd_tickets as (
@@ -80,13 +81,14 @@ zd_tickets as (
         datediff('days', p.created_at, p.d_date) as days_since_created,
         iff(ts.sla_breached_at is not null, 1, 0) as is_tpt_sla_breached
     from daily_aggregation as p
-    left join {{ ref('stg_zendesk_support_deel__groups') }} as g
-        on g.group_id = p.last_daily_group
-    left join {{ ref('int_zendesk_support_deel__users') }} as u
-        on u.user_id = p.last_daily_assignee
-    left join ticket_sla_metrics as ts
-        on ts.ticket_id = p.ticket_id
-        and date_trunc('day', ts.sla_breached_at) < dateadd(day, 1, p.d_date)
+        left join {{ ref('stg_zendesk_support_deel__groups') }} as g
+            on p.last_daily_group = g.group_id
+        left join {{ ref('int_zendesk_support_deel__users') }} as u
+            on p.last_daily_assignee = u.user_id
+        left join ticket_sla_metrics as ts
+            on
+                p.ticket_id = ts.ticket_id
+                and date_trunc('day', ts.sla_breached_at) < dateadd(day, 1, p.d_date)
     order by 1 asc, 3 desc
 ),
 
@@ -126,11 +128,12 @@ final as (
 
 
     from
-         zd_tickets
-    order by d_date asc, ticket_id asc
+        zd_tickets
+    order by d_date asc, ticket_id asc--noqa: AM06
 )
 
-select *,
+select
+    *,
 
     -- Identify incremental records
     {% if is_incremental() %}
@@ -139,7 +142,7 @@ select *,
         'full' as build_source {% endif %}
 from final
 
-    -- Filtering rows on an incremental run
-    {% if is_incremental() %}
+-- Filtering rows on an incremental run
+{% if is_incremental() %}
     where d_date > (select max(d_date) from {{ this }})
-    {% endif %}
+{% endif %}

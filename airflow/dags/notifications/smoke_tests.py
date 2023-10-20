@@ -4,8 +4,7 @@ from airflow import DAG
 from airflow.operators.python import PythonOperator
 from deel_custom_packages.utils.slack_utils import slack_alert, send_slack_message_api
 from deel_custom_packages.utils.snowflake_utils import snowflake_connection
-from deel_custom_packages.utils.aws_utils import S3Interface
-import yaml
+
 
 default_args = {
     "depends_on_past": False,
@@ -17,6 +16,15 @@ default_args = {
 }
 
 SLACK_CHANNEL_ID = "C05DUU3EBG8"  # gp-smoke-tests
+
+SMOKE_TESTS = {
+    "g2n_with_no_user": "G2N - With no user",
+    "g2n_with_no_bank_details": "G2N - With no bank details",
+    "employees_on_g2n_in_onboarding": "People on G2N in Status Onboarding",
+    "employee_onboarded_missing_bank_details": "Employee onboarded but missing bank details",
+    "employees_with_duplicate_contracts": "Employee with duplicate contracts",
+}
+LOOKER_DASH = "https://deel.cloud.looker.com/dashboards/2545?Smoke+Test+At+Date=today"
 
 
 def process_results(results, results_name, snowflake_link, context):
@@ -41,34 +49,22 @@ def process_results(results, results_name, snowflake_link, context):
 
 
 def execute_queries_and_notify(**context):
-
-    s3 = S3Interface()
-    alerts = yaml.safe_load(s3.read("public/alerts/gp-smoke-tests", "smoke_tests.yml"))
-    logging.info(alerts)
-
     alert_query = """
-        with qry
-        as (
-        {query}
-        )
-        select coalesce({group_col_name}, 'TOTAL_ROWS') as name, count(1) cnts
-        from qry
-        GROUP BY CUBE ({group_col_name})
+        select coalesce(org_name, 'TOTAL_ROWS') as name, count(1) cnts
+        from analytics.dbt_product.dim_gp_smoke_test_logs
+        where date_trunc(day, smoke_test_at) = current_date and smoke_test_type = '{test_type}'
+        and org_name is not null
+        GROUP BY CUBE (org_name)
         ORDER BY 2 desc
         limit 11
         """
 
     with snowflake_connection() as conn:
         cursor = conn.cursor()
-        for alert in alerts["alerts"]:
-            sql_clean = alert["sql"].replace(";", "")
-            col_name = "name" if "org_name" not in sql_clean else "org_name"
-            logging.info(col_name)
-            logging.info(alert_query.format(query=sql_clean, group_col_name=col_name))
-            result = cursor.execute(
-                alert_query.format(query=sql_clean, group_col_name=col_name)
-            ).fetchall()
-            process_results(result, alert["title"], alert["snowflake_url"], context)
+        for test_type, title in SMOKE_TESTS.items():
+            logging.info(alert_query.format(test_type=test_type))
+            result = cursor.execute(alert_query.format(test_type=test_type)).fetchall()
+            process_results(result, title, LOOKER_DASH, context)
 
 
 dag = DAG(

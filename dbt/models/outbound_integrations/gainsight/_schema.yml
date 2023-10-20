@@ -222,27 +222,35 @@ models:
 
       - name: count_contracts_active_total
         description: |
-          {{ doc("export_gainsight_organizations__count_contracts_active_total") }}
+          {{ doc("dim_organization__count_total_contracts_active") }}
 
       - name: count_contracts_active_eor
         description: |
-          {{ doc("export_gainsight_organizations__count_contracts_active_eor") }}
+          {{ doc("dim_organization__count_eor_contracts_active") }}
 
       - name: count_contracts_active_milestone
         description: |
-          {{ doc("export_gainsight_organizations__count_contracts_active_milestone") }}
+          {{ doc("dim_organization__count_milestone_contracts_active") }}
 
       - name: count_contracts_active_fixed
         description: |
-          {{ doc("export_gainsight_organizations__count_contracts_active_fixed") }}
+          {{ doc("dim_organization__count_fixed_contracts_active") }}
 
       - name: count_contracts_active_payg
         description: |
-          {{ doc("export_gainsight_organizations__count_contracts_active_payg") }}
+          {{ doc("dim_organization__count_payg_contracts_active") }}
 
       - name: count_contracts_active_shield
         description: |
-          {{ doc("export_gainsight_organizations__count_contracts_active_shield") }}
+          {{ doc("dim_organization__count_shielded_contracts_active") }}
+
+      - name: count_contracts_active_gp
+        description: |
+          {{ doc("dim_organization__count_gp_contracts_active") }}
+
+      - name: count_contracts_active_hris
+        description: |
+          {{ doc("dim_organization__count_hris_contracts_active") }}          
 
       - name: count_contracts_active_created_last6m
         description: |
@@ -270,15 +278,15 @@ models:
 
       - name: last_month_revenue
         description: |
-          {{ doc("export_gainsight_organizations__last_month_revenue") }}
+          {{ doc("dim_organization__last_month_revenue") }}
 
       - name: last_month_revenue_saas
         description: |
-          {{ doc("export_gainsight_organizations__last_month_revenue_saas") }}
+          {{ doc("dim_organization__last_month_revenue_saas") }}
 
       - name: last_month_revenue_non_saas
         description: |
-          {{ doc("export_gainsight_organizations__last_month_revenue_non_saas") }}
+          {{ doc("dim_organization__last_month_revenue_non_saas") }}
 
       - name: latest_revenue_saas_3m_diff
         description: |
@@ -298,35 +306,35 @@ models:
 
       - name: total_revenue
         description: |
-          {{ doc("export_gainsight_organizations__total_revenue") }}
+          {{ doc("dim_organization__total_revenue") }}
 
       - name: total_revenue_eor
         description: |
-          {{ doc("export_gainsight_organizations__total_revenue_eor") }}
+          {{ doc("dim_organization__total_revenue_eor") }}
 
       - name: total_revenue_contractor
         description: |
-          {{ doc("export_gainsight_organizations__total_revenue_contractor") }}
+          {{ doc("dim_organization__total_revenue_contractor") }}
 
       - name: total_revenue_saas
         description: |
-          {{ doc("export_gainsight_organizations__total_revenue_saas") }}
+          {{ doc("dim_organization__total_revenue_saas") }}
 
       - name: total_revenue_shield
         description: |
-          {{ doc("export_gainsight_organizations__total_revenue_shield") }}
+          {{ doc("dim_organization__total_revenue_shield") }}
 
       - name: total_revenue_other
         description: |
-          {{ doc("export_gainsight_organizations__total_revenue_other") }}
+          {{ doc("dim_organization__total_revenue_other") }}
 
       - name: mrr
         description: |
-          {{ doc("export_gainsight_organizations__mrr") }}
+          {{ doc("dim_organization__mrr") }}
 
       - name: mrr_eor
         description: |
-          {{ doc("export_gainsight_organizations__mrr_eor") }}
+          {{ doc("dim_organization__mrr_eor") }}
 
       - name: mrr_contractor
         description: |
@@ -334,31 +342,31 @@ models:
 
       - name: mrr_shield
         description: |
-          {{ doc("export_gainsight_organizations__mrr_shield") }}
+          {{ doc("dim_organization__mrr_shield") }}
 
       - name: mrr_other
         description: |
-          {{ doc("export_gainsight_organizations__mrr_other") }}
+          {{ doc("dim_organization__mrr_other") }}
 
       - name: total_arr
         description: |
-          {{ doc("export_gainsight_organizations__total_arr") }}
+          {{ doc("dim_organization__total_arr") }}
 
       - name: total_arr_saas
         description: |
-          {{ doc("export_gainsight_organizations__total_arr_saas") }}
+          {{ doc("dim_organization__total_arr_saas") }}
 
       - name: total_arr_non_saas
         description: |
-          {{ doc("export_gainsight_organizations__total_arr_non_saas") }}
+          {{ doc("dim_organization__total_arr_non_saas") }}
 
       - name: latest_revenue_saas_change
         description: |
-          {{ doc("export_gainsight_organizations__latest_revenue_saas_change") }}
+          {{ doc("dim_organization__latest_revenue_saas_change") }}
 
       - name: latest_revenue_change
         description: |
-          {{ doc("export_gainsight_organizations__latest_revenue_change") }}
+          {{ doc("dim_organization__latest_revenue_change") }}
 
       - name: count_days_eor_outstanding
         description: |
@@ -430,7 +438,7 @@ models:
 
       - name: max_discount_ic_end_at
         description: |
-          {{ doc("export_gainsight_organizations__max_discount_ic_end_at") }}
+          {{ doc("dim_organization__max_discount_ic_end_at") }}
 
       - name: min_integration_date
         description: |
@@ -438,7 +446,7 @@ models:
 
       - name: max_churn_month
         description: |
-          {{ doc("export_gainsight_organizations__max_churn_month") }}
+          {{ doc("dim_organization__max_churn_month") }}
 
       - name: min_invoice_eor_outstanding_at
         description: |

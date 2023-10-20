@@ -339,6 +339,30 @@ view: zd_chatloads_per_active {
     sql: ${TABLE}."ONBOARDING_OSHD_TIER2_TICKETS" ;;
   }
 
+  dimension: documents_oshd_tickets {
+    type: number
+    hidden: yes
+    sql: ${TABLE}."DOCUMENTS_OSHD_TICKETS" ;;
+  }
+
+  dimension: documents_oshd_tier2_tickets {
+    type: number
+    hidden: yes
+    sql: ${TABLE}."DOCUMENTS_OSHD_TIER2_TICKETS" ;;
+  }
+
+  dimension: verification_oshd_tickets {
+    type: number
+    hidden: yes
+    sql: ${TABLE}."VERIFICATION_OSHD_TICKETS" ;;
+  }
+
+  dimension: verification_oshd_tier2_tickets {
+    type: number
+    hidden: yes
+    sql: ${TABLE}."VERIFICATION_OSHD_TIER2_TICKETS" ;;
+  }
+
   dimension: ex_oshd_tickets {
     type: number
     hidden: yes
@@ -570,6 +594,30 @@ view: zd_chatloads_per_active {
     drill_fields: [issue_details*]
   }
 
+  measure: overall_documents_oshd_tickets {
+    type: average
+    sql: ${documents_oshd_tickets};;
+    drill_fields: [issue_details*]
+  }
+
+  measure: overall_documents_oshd_tier2_tickets {
+    type: average
+    sql: ${documents_oshd_tier2_tickets};;
+    drill_fields: [issue_details*]
+  }
+
+  measure: overall_verification_oshd_tickets {
+    type: average
+    sql: ${verification_oshd_tickets};;
+    drill_fields: [issue_details*]
+  }
+
+  measure: overall_verification_oshd_tier2_tickets {
+    type: average
+    sql: ${verification_oshd_tier2_tickets};;
+    drill_fields: [issue_details*]
+  }
+
   measure: overall_ex_oshd_tickets {
     type: average
     sql: ${ex_oshd_tickets};;
@@ -723,6 +771,8 @@ measure: overall_contractors_active {
          WHEN ${TABLE}."TEAM_NAME" = 'HRIS' THEN ${ticket_counts}/NULLIF(${total_active_clients}, 0)
          WHEN ${TABLE}."TEAM_NAME" = 'Extra' THEN ${ticket_counts}/NULLIF(${count_contractor_contracts_active}, 0)
          WHEN ${TABLE}."TEAM_NAME" = 'Mobility' THEN ${ticket_counts}/NULLIF(${count_eor_contracts_active_w_work_visa}, 0)
+         WHEN ${TABLE}."TEAM_NAME" = 'Documents' THEN ${ticket_counts}/NULLIF(${total_active_clients} + ${total_active_contractors}, 0)
+         WHEN ${TABLE}."TEAM_NAME" = 'Verification' THEN ${ticket_counts}/NULLIF(${total_active_contractors}, 0)
         END ;;
     drill_fields: [issue_details*]
   }
@@ -742,8 +792,10 @@ measure: overall_contractors_active {
          WHEN ${TABLE}."TEAM_NAME" = 'Onboarding' THEN ${onboarding_oshd_tickets}/NULLIF(${total_active_clients} + ${total_active_contractors}, 0)
          WHEN ${TABLE}."TEAM_NAME" = 'Extra' THEN ${extra_oshd_tickets}/NULLIF(${count_contractor_contracts_active}, 0)
          WHEN ${TABLE}."TEAM_NAME" = 'Integrations' THEN ${integrations_oshd_tickets}/NULLIF(${count_total_contracts_active}, 0)
+         WHEN ${TABLE}."TEAM_NAME" = 'Documents' THEN ${documents_oshd_tickets}/NULLIF(${total_active_clients} + ${total_active_contractors}, 0)
+         WHEN ${TABLE}."TEAM_NAME" = 'Verification' THEN ${verification_oshd_tickets}/NULLIF(${total_active_contractors}, 0)
         END ;;
-    drill_fields: [month_month, payments_oshd_tickets, contracts_core_oshd_tickets, eor_oshd_tickets, platform_oshd_tickets, hris_oshd_tickets, onboarding_oshd_tickets, extra_oshd_tickets, integrations_oshd_tickets]
+    drill_fields: [month_month, payments_oshd_tickets, contracts_core_oshd_tickets, eor_oshd_tickets, platform_oshd_tickets, hris_oshd_tickets, onboarding_oshd_tickets, extra_oshd_tickets, integrations_oshd_tickets, documents_oshd_tickets, verification_oshd_tickets]
   }
 
   measure: oshd_tier2_pct {
@@ -759,22 +811,24 @@ measure: overall_contractors_active {
          WHEN ${TABLE}."TEAM_NAME" = 'Extra' THEN ${extra_oshd_tier2_tickets}/NULLIF(${count_contractor_contracts_active}, 0)
          WHEN ${TABLE}."TEAM_NAME" = 'Integrations' THEN ${integrations_oshd_tier2_tickets}/NULLIF(${count_total_contracts_active}, 0)
          WHEN ${TABLE}."TEAM_NAME" = 'EOR' THEN ${eor_oshd_tier2_tickets}/NULLIF(${count_eor_contracts_active}, 0)
+         WHEN ${TABLE}."TEAM_NAME" = 'Documents' THEN ${documents_oshd_tier2_tickets}/NULLIF(${total_active_clients} + ${total_active_contractors}, 0)
+         WHEN ${TABLE}."TEAM_NAME" = 'Verification' THEN ${verification_oshd_tier2_tickets}/NULLIF(${total_active_contractors}, 0)
         END ;;
-    drill_fields: [month_month, payments_oshd_tickets, contracts_core_oshd_tickets, eor_oshd_tickets, platform_oshd_tickets, hris_oshd_tickets, onboarding_oshd_tickets, extra_oshd_tickets, integrations_oshd_tickets]
+    drill_fields: [month_month, payments_oshd_tickets, contracts_core_oshd_tickets, eor_oshd_tickets, platform_oshd_tickets, hris_oshd_tickets, onboarding_oshd_tickets, extra_oshd_tickets, integrations_oshd_tickets, documents_oshd_tickets, verification_oshd_tickets]
   }
 
   measure: payouts_contractors_oshd_tier2_pct {
     type: average
     value_format: "0.00%"
     sql: ${payouts_contractors_oshd_tier2_tickets}/NULLIF(${total_active_clients} + ${total_active_contractors}, 0);;
-    drill_fields: [month_month, payments_oshd_tickets, contracts_core_oshd_tickets, eor_oshd_tickets, platform_oshd_tickets, hris_oshd_tickets, onboarding_oshd_tickets, extra_oshd_tickets, integrations_oshd_tickets]
+    drill_fields: [month_month, payments_oshd_tickets, contracts_core_oshd_tickets, eor_oshd_tickets, platform_oshd_tickets, hris_oshd_tickets, onboarding_oshd_tickets, extra_oshd_tickets, integrations_oshd_tickets, documents_oshd_tickets, verification_oshd_tickets]
   }
 
   measure: payouts_eor_gp_payouts_oshd_tier2_pct {
     type: average
     value_format: "0.00%"
     sql: ${payouts_eor_gp_payouts_oshd_tier2_tickets}/NULLIF(${total_active_clients} + ${total_active_contractors}, 0);;
-    drill_fields: [month_month, payments_oshd_tickets, contracts_core_oshd_tickets, eor_oshd_tickets, platform_oshd_tickets, hris_oshd_tickets, onboarding_oshd_tickets, extra_oshd_tickets, integrations_oshd_tickets]
+    drill_fields: [month_month, payments_oshd_tickets, contracts_core_oshd_tickets, eor_oshd_tickets, platform_oshd_tickets, hris_oshd_tickets, onboarding_oshd_tickets, extra_oshd_tickets, integrations_oshd_tickets, documents_oshd_tickets, verification_oshd_tickets]
   }
 
   measure: chatload_per_all_active_contracts {

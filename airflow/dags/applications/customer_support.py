@@ -11,7 +11,7 @@ from fivetran_provider.sensors.fivetran import FivetranSensor
 
 from deel_custom_packages.operators.zendesk_utils import ZendeskApiOperator
 from deel_custom_packages.operators.playvox import PlayvoxOperator
-from deel_custom_packages.utils.slack_utils import slack_alert
+from deel_custom_packages.utils.slack_utils import slack_alert, send_task_failure_alert
 from deel_custom_packages.utils.dbt_utils import DBT_CONFIG
 from deel_custom_packages.utils.snowflake_utils import (
     check_table_duplicates,
@@ -70,6 +70,7 @@ stage_zendesk = FivetranOperator(
     task_group=fivetran_group,
     execution_timeout=timedelta(minutes=60),
     dag=dag,
+    on_failure_callback=send_task_failure_alert,
 )
 
 zendesk_sensor = FivetranSensor(

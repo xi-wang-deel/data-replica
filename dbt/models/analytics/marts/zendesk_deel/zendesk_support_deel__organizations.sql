@@ -36,4 +36,4 @@ select
 
 
 from
-     {{ ref('stg_zendesk_support_deel__organizations') }}
+    {{ ref('stg_zendesk_support_deel__organizations') }}

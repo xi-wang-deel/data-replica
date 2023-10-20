@@ -16,10 +16,16 @@ from deel_custom_packages.utils.airflow_utils import exe_cmd
 from deel_custom_packages.utils.dbt_utils import DBT_CONFIG
 from deel_custom_packages.utils.snowflake_utils import (
     check_snapshot_duplicates,
-    write_dbt_build_log_parser_snowflake
+    write_dbt_build_log_parser_snowflake,
 )
 from deel.contract_data import insert_contract_data_changes
-from deel_custom_packages.utils.slack_utils import slack_alert, slack_miss_sla, send_slack, send_slack_message_api
+from deel_custom_packages.utils.slack_utils import (
+    slack_alert,
+    slack_miss_sla,
+    send_slack,
+    send_slack_message_api,
+    send_task_failure_alert,
+)
 from deel_custom_packages.utils.dbt_log_parser import DBTLogParser
 from deel_custom_packages.utils.aws_utils import S3Interface
 
@@ -127,6 +133,7 @@ deel_trigger = FivetranOperator(
     execution_timeout=datetime.timedelta(minutes=15),
     task_group=deel_dbs_group,
     dag=dag,
+    on_failure_callback=send_task_failure_alert,
 )
 
 deel_sensor = FivetranSensor(

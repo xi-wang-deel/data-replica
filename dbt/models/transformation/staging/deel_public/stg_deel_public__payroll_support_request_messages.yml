@@ -1,0 +1,19 @@
+version: 2
+
+models:
+  - name: stg_deel_public__payroll_support_request_messages
+    description: |
+      Data Owner: Elijah Evans, Payroll Data Team
+      
+      Slack Channel ID: C05BGTUMZ9Q      
+
+      DEV Owner:
+
+      Staging model of the public.payroll_support_request_messages source in Postgres
+
+    columns:
+      - name: payroll_support_request_message_id
+        description: "Unique key"
+        tests:
+          - unique
+          - not_null
