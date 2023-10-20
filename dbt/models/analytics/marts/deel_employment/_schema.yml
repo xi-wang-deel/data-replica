@@ -50,6 +50,10 @@ models:
         description: |
           {{ doc("deel_employment__dim_deel_employment_employments__is_registered_by_icp") }}
 
+      - name: is_onboarding_integrated_api
+        description: |
+          {{ doc("deel_employment__dim_deel_employment_employments__is_onboarding_integrated_api") }}
+
       - name: eor_expected_pay_date
         description: |
           {{ doc("deel_employment__dim_deel_employment_employments__eor_expected_pay_date") }}

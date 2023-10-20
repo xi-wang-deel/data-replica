@@ -26,6 +26,11 @@ base_eor_contracts as (
         {{ ref('base_eor_contracts') }}
 ),
 
+onboarding_integration as (
+    select contract_oid
+    from {{ ref('stg_deel_gp_integration__synced_entities') }}
+),
+
 final as (
     select
         -- IDs
@@ -49,6 +54,7 @@ final as (
         employments.is_payroll_entity_setting_active,
         employments.is_migrated_from_previous_payroll_provider,
         employments.is_registered_by_icp,
+        iff(onboarding_integration.contract_oid is not null, true, false) as is_onboarding_integrated_api,
 
         -- Dates
         contracts.eor_expected_pay_date,
@@ -64,6 +70,8 @@ final as (
             on employments.contract_oid = contracts.contract_oid
         left join base_eor_contracts
             on contracts.contract_id = base_eor_contracts.contract_id
+        left join onboarding_integration
+            on employments.contract_oid = onboarding_integration.contract_oid
 )
 
 select *

@@ -9,7 +9,6 @@ Actual contract status depending on payroll events of the employment
 {% enddocs %}
 
 {% docs deel_employment__dim_deel_employment_employments__actual_contract_type %}
-
 {% enddocs %}
 
 {% docs deel_employment__dim_deel_employment_employments__eor_pay_day %}
@@ -46,6 +45,10 @@ Date of employee's registered in the ICP system. It can be used as a employee`s 
 
 {% docs deel_employment__dim_deel_employment_employments__is_registered_by_icp %}
 Boolean flag to identify if employee is registered n ICP system
+{% enddocs %}
+
+{% docs deel_employment__dim_deel_employment_employments__is_onboarding_integrated_api %}
+Boolean flag to identify if the onboarding integration between ICP system and payroll system was done by API/bot 
 {% enddocs %}
 
 

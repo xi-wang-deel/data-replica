@@ -5,3 +5,4 @@ sources:
     database: RAW
     tables:
       - name: integration_steps_logs
+      - name: synced_entities
