@@ -769,9 +769,9 @@ explore:  deel_mobility_visa_applicants {
   join: visas {
     from: deel_mobility_visas
     view_label: "MBP Visas"
-    type: left_outer
+    type: full_outer
     relationship: one_to_one
-    sql_on: ${deel_mobility_visa_applicants.id} = ${visas.applicant_id};;
+    sql_on: ${contract.contract_id} = ${visas.contract_id};;
   }
 
   join: visa_applications {
@@ -779,7 +779,7 @@ explore:  deel_mobility_visa_applicants {
     view_label: "MBP Visa Applications"
     type: left_outer
     relationship: one_to_many
-    sql_on: ${visa_applications.applicant_id} = ${deel_mobility_visa_applicants.id} ;;
+    sql_on: ${visa_applications.contract_id} = ${contract.contract_id} ;;
   }
 
   join: visa_quotes {
@@ -804,7 +804,7 @@ explore:  deel_mobility_visa_applicants {
     view_label: "MBP Quotes (Actual)"
     type: full_outer
     relationship: one_to_many
-    sql_on: ${deel_mobility_visa_applicants.contract_id} = ${mobility_quotes.contract_id};;
+    sql_on: ${contract.contract_id} = ${mobility_quotes.contract_id};;
   }
 
     join: mobility_quote_line_items {
@@ -835,9 +835,9 @@ explore:  deel_mobility_visa_applicants {
   join: visa_immigration_assessments {
     from: deel_mobility_visa_immigration_assessments
     view_label: "MBP VIA (Visa Immigration Assessments)"
-    type: left_outer
+    type: full_outer
     relationship: one_to_one
-    sql_on: ${deel_mobility_visa_applicants.id} = ${visa_immigration_assessments.applicant_id};;
+    sql_on: ${contract.contract_oid} = ${visa_immigration_assessments.contract_oid};;
   }
 
     join: via_agent_profile {
@@ -900,9 +900,9 @@ explore:  deel_mobility_visa_applicants {
   join: work_authorization_verifications {
     from: deel_mobility_work_authorization_verifications
     view_label: "MBP WAV (Work Authorization Verifications)"
-    type: left_outer
-    relationship: one_to_one
-    sql_on: ${deel_mobility_visa_applicants.id} = ${work_authorization_verifications.applicant_id};;
+    type: full_outer
+    relationship: one_to_many
+    sql_on: ${contract.contract_oid} = ${work_authorization_verifications.contract_oid};;
   }
 
     join: wav_agent_profile {
