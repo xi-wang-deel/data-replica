@@ -101,6 +101,13 @@ view: fact_gp_employments_activity {
 #---CUSTOM DIMENSIONS---#
 #########################
 
+  dimension: is_active_today {
+    group_label: "Activity information"
+    description: "TRUE if the contract is active on the current day"
+    type: yesno
+    sql: iff(${activity_date_date} = current_date(), true, false) ;;
+  }
+
 #################
 #--- MEASURES ---#
 #################

@@ -203,4 +203,5 @@ explore: fact_gp_payroll_cycles {
     sql_on: ${fact_gp_payroll_cycles.payroll_legal_entity_id} = ${dim_gp_entities.payroll_legal_entity_id} ;;
   }
 
+
 }
