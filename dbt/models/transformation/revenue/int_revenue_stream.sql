@@ -581,16 +581,16 @@ with base_stream_union as (
     union all
 
     select
-         43 as revenue_stream_id,
-         'weworkAccess' as revenue_stream,
-         'WeWork Access Fee' as revenue_category,
-         'Other' as bod_revenue_category,
-         'Company' as revenue_type,
-         1 as active,
-         true as is_mrr,
-         true as is_arr,
-         '2022-10-06' as valid_from,
-         '2999-12-31' as valid_to
+        43 as revenue_stream_id,
+        'weworkAccess' as revenue_stream,
+        'WeWork Access Fee' as revenue_category,
+        'Other' as bod_revenue_category,
+        'Company' as revenue_type,
+        1 as active,
+        true as is_mrr,
+        true as is_arr,
+        '2022-10-06' as valid_from,
+        '2999-12-31' as valid_to
 
     union all
 
@@ -941,7 +941,7 @@ with base_stream_union as (
         '2999-12-31' as valid_to
 
     union all
-  
+
     select
         69 as revenue_stream_id,
         'hofyTerminationFee' as revenue_stream,
@@ -988,6 +988,20 @@ with base_stream_union as (
         72 as revenue_stream_id,
         'ImmigrationStandalone' as revenue_stream,
         'ImmigrationStandalone' as revenue_category,
+        'Other' as bod_revenue_category,
+        'Company' as revenue_type,
+        1 as active,
+        true as is_mrr,
+        true as is_arr,
+        '2022-08-01' as valid_from,
+        '2999-12-31' as valid_to
+
+    union all
+
+    select
+        73 as revenue_stream_id,
+        'eor_peo' as revenue_stream,
+        'Not SaaS EOR' as revenue_category,
         'Other' as bod_revenue_category,
         'Company' as revenue_type,
         1 as active,
