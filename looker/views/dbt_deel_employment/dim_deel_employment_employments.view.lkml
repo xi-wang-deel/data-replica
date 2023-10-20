@@ -72,6 +72,13 @@ view: dim_deel_employment_employments {
     type: yesno
     sql: ${TABLE}."IS_REGISTERED_BY_ICP" ;;
   }
+
+  dimension: is_onboarding_integrated_api {
+    type: yesno
+    description: "Boolean flag to identify if the onboarding integration between ICP system and payroll system was done by API/bot"
+    sql: ${TABLE}."IS_ONBOARDING_INTEGRATED_API" ;;
+  }
+
   dimension_group: last_cycle_generated_start {
     type: time
     timeframes: [raw, date, week, month, quarter, year]
