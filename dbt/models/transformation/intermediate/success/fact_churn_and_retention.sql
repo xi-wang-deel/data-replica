@@ -34,7 +34,22 @@ jira_escalation_activity as ( -- grab the organization and month that a escalati
         date_trunc(month, created_at) as activity_month
     from {{ ref('int_jira_deel__issues') }}
     where issue_type in ('Scale Client Escalations', 'Client Escalation')
-    group by 1,2
+    group by 1, 2
+),
+
+test_contract_add_on_base as (
+    select
+        activity_month,
+        contract_oid,
+        coalesce(count_if(product_type = 'benefits') > 0, false) as has_benefits,
+        coalesce(count_if(product_type = 'shield') > 0, false) as has_shield,
+        coalesce(count_if(product_type = 'hofy') > 0, false) as has_hofy,
+        coalesce(count_if(product_type = 'we_work') > 0, false) as has_we_work,
+        coalesce(count_if(product_type = 'nda') > 0, false) as has_nda,
+        coalesce(count_if(product_type = 'background_check') > 0, false) as has_background_check
+    from {{ ref('rpt_contract_add_on_activity') }}
+    where product_type is not null
+    group by 1, 2
 ),
 
 integrations_activity as (
@@ -44,7 +59,7 @@ integrations_activity as (
         listagg(distinct type, ', ') as org_integration_types
     from {{ ref('int_integrations_activity') }}
     where is_month_last_day_or_now = true
-    group by 1,2
+    group by 1, 2
 ),
 
 -- Todo: refactor
@@ -54,7 +69,7 @@ wework_activity as (
         organization_id
     from {{ ref('int_wework_activity') }}
     where is_month_last_day_or_now = true
-    group by 1,2
+    group by 1, 2
 ),
 
 -- Todo: refactor
@@ -65,7 +80,7 @@ equipment_activity as (
         provided_equipment_organization_id
     from {{ ref('int_equipment_activity') }}
     where is_month_last_day_or_now = true
-    group by 1,2,3
+    group by 1, 2, 3
 ),
 
 nda_activity as (
@@ -74,7 +89,7 @@ nda_activity as (
         organization_id
     from {{ ref('int_nda_activity') }}
     where is_month_last_day_or_now = true
-    group by 1,2
+    group by 1, 2
 ),
 
 dpa_agreement_activity as (
@@ -83,7 +98,7 @@ dpa_agreement_activity as (
         organization_id
     from {{ ref('int_dpa_agreement_activity') }}
     where is_month_last_day_or_now = true
-    group by 1,2
+    group by 1, 2
 ),
 
 shield_activity as (
@@ -92,7 +107,7 @@ shield_activity as (
         organization_id
     from {{ ref('int_shield_activity') }}
     where is_month_last_day_or_now = true
-    group by 1,2
+    group by 1, 2
 ),
 -------------
 
@@ -103,8 +118,9 @@ onboarding_assignments as ( -- Todo: remove this section once the sf historical 
         va.sf_csm_id as onboarding_assignment_id
     from {{ ref('stg_vitally_deel__accounts') }} as va
         inner join {{ ref('active_salesforce_users') }} as su
-            on su.user_id = va.sf_csm_id
-            and su.sub_department = 'Onboarding'
+            on
+                va.sf_csm_id = su.user_id
+                and su.sub_department = 'Onboarding'
 ),
 
 --------------
@@ -146,7 +162,24 @@ final as (
         lower(iff(is_contract_completed = true, coalesce(ct.termination_type, ic_contract_end_type), null)) as contract_end_type,
         (iff(is_contract_completed = true, ct.termination_reason, null)) as contract_end_reason,
         cc.is_contract_saved,
+
+        -- Contract Add On Flags
         ec.has_work_visa as has_work_visa_contract,
+        cab.has_benefits,
+        cab.has_shield,
+        cab.has_hofy,
+        cab.has_we_work,
+        cab.has_nda,
+        cab.has_background_check,
+        coalesce(
+            cab.has_benefits = true
+            or cab.has_shield = true
+            or cab.has_hofy = true
+            or cab.has_we_work = true
+            or cab.has_nda = true
+            or cab.has_background_check = true,
+            false
+        ) as has_contract_add_on,
         cc.organization_id,
         ia.organization_id is not null as is_org_integrated,
         ia.org_integration_types,
@@ -202,39 +235,52 @@ final as (
         left join contracts as c
             on cc.contract_id = c.contract_id
         left join vitally_churn_reasons as vc
-            on cc.organization_id = vc.organization_id
-            and cc.analysed_month = vc.last_churn_month
-            and cc.organization_activity_type = 'churn'
+            on
+                cc.organization_id = vc.organization_id
+                and cc.analysed_month = vc.last_churn_month
+                and cc.organization_activity_type = 'churn'
         left join contract_terminations as ct
             on cc.contract_id = ct.contract_id
         left join integrations_activity as ia
-            on cc.organization_id = ia.organization_id
-            and cc.analysed_month = dateadd(month, 1, ia.activity_month)
+            on
+                cc.organization_id = ia.organization_id
+                and cc.analysed_month = dateadd(month, 1, ia.activity_month)
         left join wework_activity as wa
-            on cc.organization_id = wa.organization_id
-            and cc.analysed_month = wa.activity_month
+            on
+                cc.organization_id = wa.organization_id
+                and cc.analysed_month = wa.activity_month
         left join equipment_activity as ea
-            on cc.organization_id = ea.provided_equipment_organization_id
-            and cc.analysed_month = ea.activity_month
+            on
+                cc.organization_id = ea.provided_equipment_organization_id
+                and cc.analysed_month = ea.activity_month
         left join equipment_activity as ea2
-            on cc.organization_id = ea2.hofy_organization_id
-            and cc.analysed_month = ea2.activity_month
+            on
+                cc.organization_id = ea2.hofy_organization_id
+                and cc.analysed_month = ea2.activity_month
         left join nda_activity as na
-            on cc.organization_id = na.organization_id
-            and cc.analysed_month = na.activity_month
+            on
+                cc.organization_id = na.organization_id
+                and cc.analysed_month = na.activity_month
         left join dpa_agreement_activity as da
-            on cc.organization_id = da.organization_id
-            and cc.analysed_month = da.activity_month
+            on
+                cc.organization_id = da.organization_id
+                and cc.analysed_month = da.activity_month
         left join shield_activity as sa
-            on cc.organization_id = sa.organization_id
-            and cc.analysed_month = sa.activity_month
+            on
+                cc.organization_id = sa.organization_id
+                and cc.analysed_month = sa.activity_month
         left join onboarding_assignments as oa
-            on oa.organization_id = cc.organization_id
+            on cc.organization_id = oa.organization_id
         left join stg_deel_public__eor_contracts as ec
-            on ec.contract_id = cc.contract_id
+            on cc.contract_id = ec.contract_id
         left join jira_escalation_activity as jea
-            on cc.organization_id = jea.organization_id
-            and cc.analysed_month = jea.activity_month
+            on
+                cc.organization_id = jea.organization_id
+                and cc.analysed_month = jea.activity_month
+        left join test_contract_add_on_base as cab
+            on
+                cc.analysed_month = cab.activity_month
+                and c.contract_oid = cab.contract_oid
 )
 
 select *

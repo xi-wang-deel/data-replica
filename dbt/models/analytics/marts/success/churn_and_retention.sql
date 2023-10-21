@@ -23,11 +23,12 @@ eor_terminations as (
             when et.type = 'TERMINATION' then 'eor termination'
         end as eor_termination_type
     from
-        {{ ref('fact_contracts') }} c
-        join {{ ref('fact_eor_contracts') }} ec
-            on ec.contract_id = c.contract_id
-        join {{ ref('eor_termination_flows') }} et
-            on et.eor_contract_id = ec.eor_contract_id
+        {{ ref('fact_contracts') }} as c
+        inner join {{ ref('fact_eor_contracts') }} as ec
+            on c.contract_id = ec.contract_id
+        inner join {{ ref('eor_termination_flows') }} as et
+            on
+                ec.eor_contract_id = et.eor_contract_id
                 and et.status = 'COMPLETED'
                 and et.cancelled_at is null
 ),
@@ -67,6 +68,13 @@ final as (
         c.is_contract_saved,
         c.was_migrated_to_gp,
         c.has_work_visa_contract,
+        c.has_benefits,
+        c.has_shield,
+        c.has_hofy,
+        c.has_we_work,
+        c.has_nda,
+        c.has_background_check,
+        c.has_contract_add_on,
         c.organization_id,
         c.is_org_integrated,
         c.is_org_jira_client_escalated,
@@ -119,12 +127,13 @@ final as (
         c.orgs_retained,
         c.orgs_active
     from
-        churn_and_retention c
+        churn_and_retention as c
         left join eor_terminations as et
-            on et.contract_id = c.contract_id
+            on c.contract_id = et.contract_id
         left join vitally_escalation_activity as vea
-            on vea.organization_id = c.organization_id
-            and vea.analysed_month = c.analysed_month
+            on
+                c.organization_id = vea.organization_id
+                and c.analysed_month = vea.analysed_month
 )
 
 select *
