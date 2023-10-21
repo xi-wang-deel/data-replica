@@ -389,4 +389,5 @@ view: churn_and_retention {
     sql: ${contract_activity_type} in ('price up', 'return price up');;
   }
 
+
 }
