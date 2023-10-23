@@ -216,3 +216,4 @@ sources:
       - name: organization_secure_vault_files
       - name: eor_quote_rejections
       - name: emailtemplates
+      - name: database_model_details

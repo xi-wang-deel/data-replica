@@ -25,3 +25,8 @@ sources:
       - name: transactions
       - name: vendor_types
       - name: vendors
+
+  - name: netsuite_pg_public
+    database: RAW
+    tables:
+      - name: database_model_details

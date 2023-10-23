@@ -6,3 +6,8 @@ sources:
     tables:
       - name: conversations
       - name: conversation_content
+
+  - name: wiki_public
+    database: RAW
+    tables:
+      - name: database_model_details
