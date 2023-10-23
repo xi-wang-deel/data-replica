@@ -7,27 +7,30 @@
 
 select
     -- IDs
-    reconciliation_id,
-    external_financial_account_id,
-    receiver_id,
-    deel_platform_id,
-    netsuite_journal_entry_id,
+    r.reconciliation_id,
+    r.external_financial_account_id,
+    r.receiver_id,
+    r.deel_platform_id,
+    r.netsuite_journal_entry_id,
     -- Strings
-    explanation,
-    type,
-    deel_platform_type,
+    u.email as reconciled_by,
+    r.explanation,
+    r.type,
+    r.deel_platform_type,
     -- Numerics
-    get(get(attachments,0), 'counterPartyAmount')::float as attachment_counter_party_amount,
-    get(get(attachments,0), 'counterPartyCurrency')::string as attachment_counter_party_currency,
-    get(get(attachments,0), 'amount')::float as attachment_amount,
-    get(get(attachments,0), 'fxRate')::float as attachment_fx_rate,
-    get(get(attachments,0), 'currency')::string as attachment_currency,
+    get(get(r.attachments, 0), 'counterPartyAmount')::float as attachment_counter_party_amount,
+    get(get(r.attachments, 0), 'counterPartyCurrency')::string as attachment_counter_party_currency,
+    get(get(r.attachments, 0), 'amount')::float as attachment_amount,
+    get(get(r.attachments, 0), 'fxRate')::float as attachment_fx_rate,
+    get(get(r.attachments, 0), 'currency')::string as attachment_currency,
     -- Booleans
-    is_reconciled,
+    r.is_reconciled,
     -- Dates
 
     -- Timestamps
-    created_at
+    r.created_at
     -- Semi-structured data
 
-from {{ ref('stg_deel_treasury__reconciliations') }}
+from {{ ref('stg_deel_treasury__reconciliations') }} as r
+    left join {{ ref('stg_deel_treasury__users') }} as u
+        on r.reconciled_by_id = u.user_id

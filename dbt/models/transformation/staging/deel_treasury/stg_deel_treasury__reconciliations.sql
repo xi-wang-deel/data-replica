@@ -16,6 +16,7 @@ with final as (
         receiverid as receiver_id,
         netsuitejournalentryid as netsuite_journal_entry_id,
         deelplatformid as deel_platform_id,
+        reconciled_by as reconciled_by_id,
         -- Strings
         explanation,
         type,
@@ -36,8 +37,9 @@ with final as (
         -- Semi-structured data
         attachments
     from {{ source('deelquicksync_treasury', 'reconciliations') }}
-    where not _fivetran_deleted
-    and deletedat is null
+    where
+        not _fivetran_deleted
+        and deletedat is null
 )
 
 select *
