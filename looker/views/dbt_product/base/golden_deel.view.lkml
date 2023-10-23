@@ -86,6 +86,7 @@ view: golden_deel {
 
   dimension: active_ic_contracts {
     type: number
+    label: "Active IC contracts"
     group_label: "Active contracts"
     sql: ${TABLE}.active_ic_contracts ;;
     description: "Number of currently active IC contracts"
@@ -93,6 +94,7 @@ view: golden_deel {
 
   dimension: active_gp_contracts {
     type: number
+    label: "Active GP contracts"
     group_label: "Active contracts"
     sql: ${TABLE}.active_gp_contracts ;;
     description: "Number of currently active GP contracts"
@@ -100,6 +102,7 @@ view: golden_deel {
 
   dimension: active_hris_contracts {
     type: number
+    label: "Active HRIS contracts"
     group_label: "Active contracts"
     sql: ${TABLE}.active_hris_contracts ;;
     description: "Number of currently active HRIS contracts"
@@ -107,6 +110,7 @@ view: golden_deel {
 
   dimension: active_eor_contracts {
     type: number
+    label: "Active EOR contracts"
     group_label: "Active contracts"
     sql: ${TABLE}.active_eor_contracts ;;
     description: "Number of currently active EOR contracts"
@@ -114,6 +118,7 @@ view: golden_deel {
 
   dimension: active_peo_contracts {
     type: number
+    label: "Active PEO contracts"
     group_label: "Active contracts"
     sql: ${TABLE}.active_peo_contracts ;;
     description: "Number of currently active PEO contracts"
@@ -121,6 +126,7 @@ view: golden_deel {
 
   dimension: total_active_workflows_per_org {
     type: number
+    label: "Total active workflows per org"
     group_label: "IC: Workflows"
     sql: ${TABLE}.total_active_workflows_per_org ;;
     description: "Number of currently active workflows per organization"
@@ -128,6 +134,7 @@ view: golden_deel {
 
   dimension: active_ic_contracts_with_equipment {
     type: number
+    label: "Active IC contracts with equipment"
     group_label: "IC: Equipment"
     sql: ${TABLE}.active_ic_contracts_with_equipment ;;
     description: "Number of currently active IC contracts that have at least one equipment assigned"
@@ -135,6 +142,7 @@ view: golden_deel {
 
   dimension: active_ic_contracts_with_autopay {
     type: number
+    label: "Active IC contracts with autopay"
     group_label: "IC: Autopay"
     sql: ${TABLE}.active_ic_contracts_with_autopay ;;
     description: "Number of currently active IC contracts that have at least one autopay invoice"
@@ -142,6 +150,7 @@ view: golden_deel {
 
   dimension: pct_active_ic_contracts_with_equipment {
     type: number
+    label: "% Active IC contracts with equipment"
     group_label: "IC: Equipment"
     sql: ${TABLE}.pct_active_ic_contracts_with_equipment ;;
     value_format_name: percent_2
@@ -150,6 +159,7 @@ view: golden_deel {
 
   dimension: pct_active_ic_contracts_with_autopay {
     type: number
+    label: "% Active IC contracts with autopay"
     group_label: "IC: Autopay"
     sql: ${TABLE}.pct_active_ic_contracts_with_autopay ;;
     value_format_name: percent_2

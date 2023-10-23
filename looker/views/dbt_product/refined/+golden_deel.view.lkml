@@ -44,6 +44,7 @@ view: +golden_deel {
 
   dimension: ic_workflows_usage_level {
     type: string
+    label: "IC workflows - usage level"
     group_label: "IC: Workflows"
     sql:  case
               when ${total_active_workflows_per_org}  = 0 then 'no_adoption'
@@ -55,6 +56,7 @@ view: +golden_deel {
 
   dimension: ic_equipment_usage_level {
     type: string
+    label: "IC equipment - usage level"
     group_label: "IC: Equipment"
     sql:  case
               when ${pct_active_ic_contracts_with_equipment} = 0 then 'no_adoption'
@@ -66,6 +68,7 @@ view: +golden_deel {
 
   dimension: ic_autopay_usage_level {
     type: string
+    label: "IC autopay - usage level"
     group_label: "IC: Autopay"
     sql:  case
               when ${pct_active_ic_contracts_with_autopay} = 0 then 'no_adoption'
