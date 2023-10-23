@@ -32,10 +32,31 @@ view: fact_paygroup_invoices {
   ##################
 
   #{
-  dimension: amount {
+
+  dimension: net_amount {
     type: number
-    sql: ${TABLE}."AMOUNT" ;;
-    description: "Line item amount"
+    sql: ${TABLE}."NET_AMOUNT" ;;
+    description: "Line item net amount w/o tax"
+  }
+  dimension: invoice_tax_amount {
+    type: number
+    sql: ${TABLE}."INVOICE_TAX_AMOUNT" ;;
+    description: "Total amount of tax per invoice"
+  }
+  dimension: service_item_tax_amount {
+    type: number
+    sql: ${TABLE}."SERVICE_ITEM_TAX_AMOUNT" ;;
+    description: "Manually calculated service item amount of tax per invoice"
+  }
+  dimension: tax_rate {
+    type: number
+    sql: ${TABLE}."TAX_RATE" ;;
+    description: "Manually calculated tax rate"
+  }
+  dimension: is_sum_of_line_items_tax_equals_total_tax {
+    type: yesno
+    sql: ${TABLE}."IS_SUM_OF_LINE_ITEMS_TAX_EQUALS_TOTAL_TAX" ;;
+    description: "Check for service item tax calculation. True if the sum of taxes of separate service items equals to total invoice tax amount"
   }
   dimension: currency {
     type: string
@@ -69,10 +90,20 @@ view: fact_paygroup_invoices {
     sql: CAST(${TABLE}."ISSUED_AT" AS TIMESTAMP_NTZ) ;;
     description: "Timestamp when invoice was issued"
   }
-  dimension: legal_entity_name {
+  dimension: bill_to_legal_entity_name {
     type: string
-    sql: ${TABLE}."LEGAL_ENTITY_NAME" ;;
-    description: "The name of the legal entity"
+    sql: ${TABLE}."BILL_TO_LEGAL_ENTITY_NAME" ;;
+    description: "The name of the invoice recipient legal entity"
+  }
+  dimension: bill_from_legal_entity_name {
+    type: string
+    sql: ${TABLE}."BILL_FROM_LEGAL_ENTITY_NAME" ;;
+    description: "The name of the invoice sender legal entity"
+  }
+  dimension: invoice_status {
+    type: string
+    sql: ${TABLE}."INVOICE_STATUS" ;;
+    description: "The current invoice status"
   }
   dimension: service_items_count {
     type: number
@@ -107,11 +138,23 @@ view: fact_paygroup_invoices {
     drill_fields: [detail*]
     description: "The number of records"
   }
-  measure: sum_amount {
+  measure: sum_net_amount {
     type: sum
-    sql: ${amount} ;;
+    sql: ${net_amount} ;;
     drill_fields: [detail*]
-    description: "The amount of money"
+    description: "Net taxable amount before tax"
+  }
+  measure: sum_tax_amount {
+    type: sum
+    sql: ${service_item_tax_amount} ;;
+    drill_fields: [detail*]
+    description: "Tax amount"
+  }
+  measure: sum_gross_amount {
+    type: number
+    sql: ${sum_tax_amount} + ${sum_net_amount} ;;
+    drill_fields: [detail*]
+    description: "Net taxable amount before tax + tax amount. It works on invoice_number level"
   }
   #}
 }

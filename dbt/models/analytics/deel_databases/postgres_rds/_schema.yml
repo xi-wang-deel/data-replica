@@ -1380,39 +1380,38 @@ models:
       - name: total_revenue_shield
         description: |
           {{ doc("dim_organization__total_revenue_shield") }}
-        
+
       - name: count_total_contracts_active
-        description: |  
+        description: |
           {{ doc("dim_organization__count_total_contracts_active") }}
 
       - name: count_eor_contracts_active
-        description: |  
+        description: |
           {{ doc("dim_organization__count_eor_contracts_active") }}
 
       - name: count_milestone_contracts_active
-        description: |  
+        description: |
           {{ doc("dim_organization__count_milestone_contracts_active") }}
 
       - name: count_fixed_contracts_active
-        description: |  
+        description: |
           {{ doc("dim_organization__count_fixed_contracts_active") }}
 
       - name: count_payg_contracts_active
-        description: |  
+        description: |
           {{ doc("dim_organization__count_payg_contracts_active") }}
 
       - name: count_shielded_contracts_active
-        description: |  
+        description: |
           {{ doc("dim_organization__count_shielded_contracts_active") }}
 
       - name: count_gp_contracts_active
-        description: |  
+        description: |
           {{ doc("dim_organization__count_gp_contracts_active") }}
 
       - name: count_hris_contracts_active
-        description: |  
+        description: |
           {{ doc("dim_organization__count_hris_contracts_active") }}
-          
 
   - name: dim_profile
     description: |
@@ -1872,7 +1871,7 @@ models:
     description: |
       Data Owner: Isin Pesch, Contractor Data Team
 
-      Slack Channel ID: C0609TD9C6N
+      Slack Channel ID: C05BA8N8F70
 
       DEV Owner: Egor Yatsuk, Extra Team
 
@@ -1925,7 +1924,7 @@ models:
     description: |
       Data Owner: Isin Pesch, Contractor Data Team
 
-      Slack Channel ID: C0609TD9C6N
+      Slack Channel ID: C05BA8N8F70
 
       DEV Owner: Egor Yatsuk, Extra Team
 
@@ -2074,7 +2073,8 @@ models:
 
     columns:
       - name: invoice_number
-        description: "Client invoice number"
+        description: |
+          {{ doc("fact_paygroup_invoices__invoice_number") }}
         tests:
           - not_null
 
@@ -2082,35 +2082,69 @@ models:
         description: |
           {{ doc("deel_public__invoice_id") }}
 
-      - name: legal_entity_name
-        description: "The name of the legal entity"
+      - name: bill_to_legal_entity_name
+        description: |
+          {{ doc("fact_paygroup_invoices__bill_to_legal_entity_name") }}
+
+      - name: bill_from_legal_entity_name
+        description: |
+          {{ doc("fact_paygroup_invoices__bill_from_legal_entity_name") }}
 
       - name: description
-        description: "Description from service reports"
+        description: |
+          {{ doc("fact_paygroup_invoices__description") }}
 
       - name: currency
-        description: "Invoice currency"
+        description: |
+          {{ doc("fact_paygroup_invoices__currency") }}
 
       - name: tax_type
-        description: "Type of tax"
+        description: |
+          {{ doc("fact_paygroup_invoices__tax_type") }}
 
       - name: service_report_type
-        description: "Service report type"
+        description: |
+          {{ doc("fact_paygroup_invoices__service_report_type") }}
 
       - name: service_period
-        description: "Month of service"
+        description: |
+          {{ doc("fact_paygroup_invoices__service_period") }}
 
       - name: service_items_count
-        description: "Payslip number"
+        description: |
+          {{ doc("fact_paygroup_invoices__service_items_count") }}
 
-      - name: amount
-        description: "Line item amount"
+      - name: net_amount
+        description: |
+          {{ doc("fact_paygroup_invoices__net_amount") }}
 
       - name: issued_at
-        description: "Timestamp when invoice was issued"
+        description: |
+          {{ doc("fact_paygroup_invoices__issued_at") }}
 
       - name: due_date
-        description: "Timestamp with due date after adding the payment term to invoice date"
+        description: |
+          {{ doc("fact_paygroup_invoices__due_date") }}
+
+      - name: invoice_status
+        description: |
+          {{ doc("fact_paygroup_invoices__invoice_status") }}
+
+      - name: invoice_tax_amount
+        description: |
+          {{ doc("fact_paygroup_invoices__invoice_tax_amount") }}
+
+      - name: service_item_tax_amount
+        description: |
+          {{ doc("fact_paygroup_invoices__service_item_tax_amount") }}
+
+      - name: tax_rate
+        description: |
+          {{ doc("fact_paygroup_invoices__tax_rate") }}  
+
+      - name: is_sum_of_line_items_tax_equals_total_tax
+        description: |
+          {{ doc("fact_paygroup_invoices__is_sum_of_line_items_tax_equals_total_tax") }}       
 
   - name: dim_shareholders
     description:  |
@@ -2150,14 +2184,13 @@ models:
         - name: profile_created_at
           description: |
             {{ doc("dim_shareholders_profile_created_at") }}
-
+            
   - name: fact_admin_role_requests
+
     description: |
       Data Owner: Penko Atanaschev, Product analyst
       Slack Channel ID: C034Z0KT8BB
-
       Dev Owner: Internal tools team - Konstantin Mikhaliukovich
-
       This model represents gets all the requests for access for our Admin tool.
       Each row is a new request.
       Moving forward anyone who wants access to Admin will follow the access flow in Slack, which will create a new request here.
@@ -2198,11 +2231,8 @@ models:
   - name: fact_admin_role_approvals
     description: |
       Data Owner: Penko Atanaschev, Platform Vertical, Internal Tools team
-
       Slack Channel ID: C034Z0KT8BB
-
       DEV Owner: Internal tools team - Konstantin Mikhaliukovich
-
       This model represents gets all the approvals for requests for access for our Admin tool.
       Each row is a new approval. This table is linked to the admin_role_requests table.
 
@@ -2226,4 +2256,5 @@ models:
       - name: rejected_at
         description: |
           {{ doc("stg_deel_public__admin_role_approvals__rejected_at") }}
+
 

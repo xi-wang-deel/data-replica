@@ -27,7 +27,7 @@ view: fact_connectivity_org_activity {
     description: "The list of API logs resources."
   }
 
-  dimension: surrogat_primary_key {
+  dimension: surrogate_primary_key {
     type: string
     sql: concat(${activity_month_month}, ${organization_id}) ;;
     hidden: yes
@@ -62,7 +62,7 @@ view: fact_connectivity_org_activity {
   dimension: is_org_connected {
     type: yesno
     sql: ${TABLE}."IS_ORG_CONNECTED" ;;
-    description: "Always True if organization exists in table."
+    description: "Always True based on the model design."
   }
 
   dimension: has_integration {
