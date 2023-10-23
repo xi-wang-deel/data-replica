@@ -74,15 +74,6 @@ with base_contracts as (
             on contract.team_id = b_team.team_id
 ),
 
-peo_clients as (
-    select
-        prism_client_id,
-        client_name,
-        legal_name as client_legal_name
-
-    from {{ ref('stg_deel_peo__peo_clients') }}
-),
-
 peo_employees as (
     select
         id,
@@ -335,8 +326,6 @@ final as (
 
     from
         base_contracts
-        left join peo_clients
-            on base_contracts.prism_client_id = peo_clients.prism_client_id
         left join peo_employees
             on base_contracts.peo_employee_profile_id = peo_employees.deel_employee_profile_id
         left join i9_section1 as i9sec1
