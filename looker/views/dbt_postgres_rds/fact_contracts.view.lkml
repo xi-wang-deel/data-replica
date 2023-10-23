@@ -34,13 +34,6 @@ view: fact_contracts {
   }
 
   dimension: is_active_now {
-    type: yesno
-    sql: ${TABLE}."IS_ACTIVE_NOW" ;;
-  }
-
-
-  # this field also includes the internal deel eors
-  dimension: is_active_now {
     description: "Shows whether the contract is active atm. Deel internal eors are also included"
     type: yesno
     sql: ${TABLE}."IS_ACTIVE_NOW" ;;
