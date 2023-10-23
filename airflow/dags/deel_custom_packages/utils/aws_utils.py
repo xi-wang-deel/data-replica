@@ -179,3 +179,15 @@ def get_csv_headers(file_path: str) -> str:
         headers = f.readline()
 
     return headers.rstrip("\n").upper()
+
+
+def log_output(output, log_level="info"):
+    """
+    Logs the cmd output line by line
+    This prevents the 256 kb per event limit on AWS cloud watch
+    """
+    for log_line in output.split("\n"):
+        if log_level == "info":
+            logging.info(log_line)
+        elif log_level == "warning":
+            logging.warning(log_line)

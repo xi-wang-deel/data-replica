@@ -10,6 +10,7 @@ from airflow.utils.task_group import TaskGroup
 from airflow.operators.bash import BashOperator
 from airflow.models.taskmixin import TaskMixin
 from airflow.models.baseoperator import BaseOperator
+from deel_custom_packages.utils.dbt_log_parser import DBTLogParser
 
 
 DBT_HOME = Variable.get("dbt_home")
@@ -35,17 +36,17 @@ def get_snapshot_tables_from_manifest():
     manifest = get_manifest()
     dbt_snapshot_keys = {}
     for key, val in manifest["nodes"].items():
-        if val["config"].get("materialized", '-') != "snapshot":
+        if val["config"].get("materialized", "-") != "snapshot":
             continue
-        table_name = val['name']
-        schema = val['schema']
-        database = val['database']
+        table_name = val["name"]
+        schema = val["schema"]
+        database = val["database"]
         # full_table_name = f"{val['database']}.{val['schema']}.{val['name']}"
         unique_key = val["unrendered_config"]["unique_key"]
         dbt_snapshot_keys[table_name] = {
             "schema": schema,
             "database": database,
-            "unique_key": unique_key
+            "unique_key": unique_key,
         }
     return dbt_snapshot_keys
 
@@ -183,3 +184,18 @@ class DbtTaskGenerator(TaskMixin):
                     ]
 
         return wanted_nodes
+
+
+def parse_dbt_run_log(dbt_target):
+    """
+    finds errors in dbt run log
+    Keyword arguments:
+    dbt_target: Location where the dbt jsons will be written. should be a location in the tmp/ in MWAA.
+    Returns: A pandas data frame containing failed models and respective slack channel.
+    """
+
+    manifest_file_path = f"{dbt_target}/manifest.json"
+    run_results_file_path = f"{dbt_target}/run_results.json"
+    parser = DBTLogParser(manifest_file_path, run_results_file_path, True)
+    data = parser.dbt_log_parser()
+    return data
