@@ -467,6 +467,8 @@ models:
       - name: contract_oid
         description: |
           {{ doc("int_all_contracts_activation_dates__contract_oid") }}
+        tests:
+          - not_null
 
       - name: client_profile_id
         description: |

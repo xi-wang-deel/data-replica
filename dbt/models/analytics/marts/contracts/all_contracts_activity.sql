@@ -19,8 +19,7 @@ with date_base as (
             else 0
         end as is_month_last_day_or_now
     from {{ ref('dim_date') }}
-    where true
-        and date <= current_date()
+    where date between '2018-11-14' and current_date()
 ),
 
 
@@ -43,12 +42,12 @@ contract_activation_details as (
             on ad.contract_oid = c.contract_oid
         left join {{ ref('base_team') }} as bt
             on c.team_id = bt.team_id
-        left join {{ ref('stg_deel_public__shield_contracts') }} scs
-            on scs.contract_id = c.contract_id
-        left join {{ ref('base_eor_contracts') }} ec
-            on ec.contract_id = c.contract_id
+        left join {{ ref('stg_deel_public__shield_contracts') }} as scs
+            on c.contract_id = scs.contract_id
+        left join {{ ref('base_eor_contracts') }} as ec
+            on c.contract_id = ec.contract_id
         left join {{ ref('stg_deel_public_eor__eors') }} as eor
-            on eor.eor_id = ec.eor_id
+            on ec.eor_id = eor.eor_id
 ),
 
 final as (
@@ -71,7 +70,6 @@ final as (
     from date_base as d
         left join contract_activation_details as c
             on d.date between date(c.activated_at) and coalesce(date(c.deactivated_at), current_date())
-
 )
 
 select *
