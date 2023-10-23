@@ -31,6 +31,7 @@ with final as (
         hris_enabled as deel_hr_enabled,
         hris_access_status_changed_at as deel_hr_access_status_changed_at,
         offboarding_fee_waived as is_offboarding_fee_waived,
+        is_insights_enabled as has_insights_enabled,
         -- Dates
         -- Timestasmps
         createdat as created_at,

@@ -3702,6 +3702,10 @@ When the organization most recently gained or lost access to HRIS features. Rela
 True/False - organization has offboarding fee waived
 {% enddocs %}
 
+{% docs deel_public_organization__has_insights_enabled %}
+Determines whether this organization have enabled access to insights (deel IQ)
+{% enddocs %}
+
 {% docs deel_public_organization__createdat %}
 {% enddocs %}
 

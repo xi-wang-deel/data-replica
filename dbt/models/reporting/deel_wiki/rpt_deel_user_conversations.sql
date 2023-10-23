@@ -10,9 +10,9 @@
 with final as (
     select
         -- IDs
+        c.organization_id,
         cc.conversation_content_id,
         cc.conversation_id,
-        c.organization_id,
         c.user_ref as user_id,
 
         -- Strings
@@ -35,17 +35,17 @@ with final as (
         -- Timestamps
         cc.created_at
 
-    from {{ ref('stg_deel_wiki__conversation_content') }} cc
-        left join {{ ref('stg_deel_wiki__conversations') }} c
-            on cc.conversation_id = c.conversation_id
-        left join {{ ref('dim_profile') }} p
-             on c.user_ref = p.user_id and c.organization_id = p.last_organization_id
-        left join {{ ref('dim_organization') }} o
+    from {{ ref('dim_organization') }} as o
+        left join {{ ref('stg_deel_wiki__conversations') }} as c
             on o.organization_id = c.organization_id
-    where c.user_type = 'DEEL_USER' -- filtering for only internal deel users
-        and c.organization_id is not null
+        left join {{ ref('stg_deel_wiki__conversation_content') }} as cc
+            on c.conversation_id = cc.conversation_id
+        left join {{ ref('dim_profile') }} as p
+            on c.user_ref = p.user_id and c.organization_id = p.last_organization_id
+    where
+        o.organization_id is not null
         and o.name != 'Deel Internal' -- we don't want to expose this
-        and p.profile_type = 'client'
+        and o.has_insights_enabled = true
 )
 
 select *

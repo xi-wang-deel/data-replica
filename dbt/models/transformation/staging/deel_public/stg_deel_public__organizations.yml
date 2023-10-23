@@ -83,6 +83,10 @@ models:
         description: |
           {{ doc("deel_public_organization__offboarding_fee_waived") }}
 
+      - name: has_insights_enabled
+        description: |
+          {{ doc("deel_public_organization__has_insights_enabled") }}
+
       - name: created_at
         description: |
           {{ doc("deel_public_organization__createdat") }}

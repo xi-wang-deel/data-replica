@@ -561,6 +561,7 @@ final as (
         base_organization.ea_review_default_value,
         base_organization.is_offboarding_fee_waived,
         base_organization.is_auto_billing_enabled,
+        base_organization.has_insights_enabled,
         vitally_accounts.is_organization_churned_vitally,
         connected_integrations.has_integration,
         connected_integrations.has_active_integration,

@@ -1305,6 +1305,10 @@ models:
         description: |
           {{ doc("dim_organization__latest_revenue_saas_change") }}
 
+      - name: has_insights_enabled
+        description: |
+          {{ doc("deel_public_organization__has_insights_enabled") }}
+
       - name: max_churn_month
         description: |
           {{ doc("dim_organization__max_churn_month") }}
