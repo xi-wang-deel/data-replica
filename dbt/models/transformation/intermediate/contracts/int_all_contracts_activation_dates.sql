@@ -3,7 +3,7 @@
 {{ config(
     materialized = 'table',
     schema = 'contracts',
-    tags = ['bi-daily']
+    tags = ['hourly']
 ) }}
 
 
