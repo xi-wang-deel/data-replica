@@ -7,7 +7,7 @@ view: fact_paygroup_invoices {
 
   ## Owner: Bohdan Karasov, Fintech
   ## Created date: 2023-09-28
-  ## Updated date: 2023-09-28
+  ## Updated date: 2023-10-23
   ## Description: Paygroup migrated their invoices from Xero to Deel. As a crucial step in this transition, each invoice generated through Deel must be imported into Xero to generate a tax report. This model helps to streamline this shift in Paygroup's invoicing process to Deel. There is no primary key.
 
 
@@ -18,7 +18,8 @@ view: fact_paygroup_invoices {
   #{
     set: detail {
       fields: [
-        legal_entity_name,
+        bill_to_legal_entity_name,
+        bill_from_legal_entity_name,
         description,
         service_report_type,
         tax_type,
@@ -148,13 +149,13 @@ view: fact_paygroup_invoices {
     type: sum
     sql: ${service_item_tax_amount} ;;
     drill_fields: [detail*]
-    description: "Tax amount"
+    description: "Manually calculated tax amount"
   }
   measure: sum_gross_amount {
     type: number
     sql: ${sum_tax_amount} + ${sum_net_amount} ;;
     drill_fields: [detail*]
-    description: "Net taxable amount before tax + tax amount. It works on invoice_number level"
+    description: "Manually calculated net taxable amount before tax + tax amount"
   }
   #}
 }
