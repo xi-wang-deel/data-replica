@@ -214,4 +214,5 @@ sources:
       - name: payroll_support_requests
       - name: payroll_support_request_messages
       - name: organization_secure_vault_files
+      - name: eor_quote_rejections
       - name: emailtemplates

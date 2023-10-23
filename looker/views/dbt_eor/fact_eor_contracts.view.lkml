@@ -741,6 +741,25 @@ dimension_group: dif_to_sign_sow {
     description: "Whether the quote has been rejected"
   }
 
+  dimension: first_rejection_type {
+    type: string
+    sql:  ${TABLE}."FIRST_REJECTION_TYPE" ;;
+    description: "Whether first quote was rejected by Deel / Client"
+  }
+
+  dimension: first_rejection_reason {
+    type: string
+    sql:  ${TABLE}."FIRST_REJECTION_REASON" ;;
+    description: "First rejection reason"
+  }
+
+  dimension: first_rejection_message {
+    type: string
+    sql:  ${TABLE}."FIRST_REJECTION_MESSAGE" ;;
+    description: "First detailed rejection reason"
+  }
+
+
    # CLIENT EA REVIEW FIELDS
 
   dimension: is_ea_review_enabled {
@@ -778,6 +797,15 @@ dimension_group: dif_to_sign_sow {
     type: yesno
     sql:  ${TABLE}."IS_FX_CONTRACT" ;;
     description: "Whether contract currency is different to local employement country currency"
+  }
+
+  # QUOTE AUTOMATION FEATURE
+
+  dimension: is_auto_quote_validation_passed {
+    group_label: "EOR Contract Type Flags"
+    type: yesno
+    sql:  ${TABLE}."IS_AUTO_QUOTE_VALIDATION_PASSED" ;;
+    description: "Whether quote passed the title and scope of work validation"
   }
 
   # REDLINE REQUESTS

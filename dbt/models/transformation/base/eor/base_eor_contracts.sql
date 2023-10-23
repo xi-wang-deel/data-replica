@@ -23,14 +23,15 @@ grouped_deposits as (
         min(i.paid_at) as first_deposit_paid_at,
         max(ed.updated_at) as updated_at,
         count(*) as count_deposits,
-        round(sum(i.amount),2) as total_deposit_paid,
-        round(sum(i.amount_usd),2) as total_deposit_paid_usd
-    from 
+        round(sum(i.amount), 2) as total_deposit_paid,
+        round(sum(i.amount_usd), 2) as total_deposit_paid_usd
+    from
         {{ ref('stg_deel_public__deposits') }} as ed
-        join {{ ref('base_invoices') }} i
-            on i.invoice_id = ed.invoice_id
-            and i.is_paid = true
-            and i.type = 'EOR_DEPOSIT'
+        inner join {{ ref('base_invoices') }} as i
+            on
+                ed.invoice_id = i.invoice_id
+                and i.is_paid = true
+                and i.type = 'EOR_DEPOSIT'
     group by 1
 ),
 
@@ -43,11 +44,11 @@ severance_accruals as (
         total_months - months_left as paid_months,
         status,
         total as total_amount,
-        round(total_amount / total_months * paid_months, 2) as amount_paid,
-        type
+        round(total_amount / total_months * paid_months, 2) as amount_paid
     from {{ ref('stg_deel_public_eor__deposit_accruals') }}
-    where status = 'active'
-    and type = 'SEVERANCE'
+    where
+        status = 'active'
+        and type = 'SEVERANCE'
 ),
 
 eor_revs as (
@@ -62,9 +63,11 @@ eor_revs as (
             when eor.is_affiliate = true then 1
             when eor.is_deel = true then 1
             when eor.original_eor_management_commission is not null then eor.original_eor_management_commission
-            when eor.country in ('AM', 'AL', 'ZA', 'BR', 'NZ', 'HR', 'PL', 'DK', 'NO', 'LT', 'IN', 'TR', 'KE', 'NG', 'RO', 'RU', 'LV', 'MY', 'RS',
-                                'TN', 'UA', 'BY', 'AT', 'PA', 'UY', 'FI', 'CZ', 'CY', 'AQ', 'BG', 'SK', 'MA', 'BA', 'RW', 'KR', 'CR', 'CL', 'LK',
-                                'VN', 'HU') then 1
+            when eor.country in (
+                'AM', 'AL', 'ZA', 'BR', 'NZ', 'HR', 'PL', 'DK', 'NO', 'LT', 'IN', 'TR', 'KE', 'NG', 'RO', 'RU', 'LV', 'MY', 'RS',
+                'TN', 'UA', 'BY', 'AT', 'PA', 'UY', 'FI', 'CZ', 'CY', 'AQ', 'BG', 'SK', 'MA', 'BA', 'RW', 'KR', 'CR', 'CL', 'LK',
+                'VN', 'HU'
+            ) then 1
             when eor.country in ('ID', 'CN', 'PR') then 0.3
             when eor.country in ('CH') then 0.18
             when eor.country = 'AE' and ec.exclusivity_end is not null then 0.3
@@ -83,7 +86,7 @@ eor_revs as (
             else 0
         end as eor_management_commission,
         eor.pay_day
-    from 
+    from
         {{ ref('stg_deel_public__eor_contracts') }} as ec
         left join {{ ref('stg_deel_public_eor__eors') }} as eor
             on ec.eor_id = eor.eor_id
@@ -96,15 +99,15 @@ proof_of_work_details as (
         r.country,
         p.pow_expiration_date
     from {{ ref('stg_deel_public__contractor_files') }} as cf
-        left join {{ ref('stg_deel_public__contract_requirements') }} r
-            on r.contract_requirement_id = cf.requirement_id
-        left join {{ ref('stg_deel_public__profile') }} p
-            on p.profile_id = cf.profile_id
+        left join {{ ref('stg_deel_public__contract_requirements') }} as r
+            on cf.requirement_id = r.contract_requirement_id
+        left join {{ ref('stg_deel_public__profile') }} as p
+            on cf.profile_id = p.profile_id
     where
         r.category = 'proof_of_employment_eligibility'
         and r.is_obsolete = false
     qualify
-        row_number() over(partition by cf.profile_id, r.country order by cf.created_at desc) = 1
+        row_number() over (partition by cf.profile_id, r.country order by cf.created_at desc) = 1
 ),
 
 proof_of_work_details_mobility as (
@@ -112,27 +115,28 @@ proof_of_work_details_mobility as (
         vi.expiration_date,
         vi.status,
         stg_c.contract_id
-    from {{ ref('stg_deel_mobility__visas') }} vi
+    from {{ ref('stg_deel_mobility__visas') }} as vi
         left join {{ ref('stg_deel_mobility__contracts') }} as cs
-                on vi.contract_id = cs.id
+            on vi.contract_id = cs.id
         left join {{ ref('stg_deel_public__contract') }} as stg_c
-                on stg_c.contract_oid = cs.contract_oid
+            on cs.contract_oid = stg_c.contract_oid
     qualify
-        row_number() over(partition by stg_c.contract_id order by vi.expiration_date desc nulls last) = 1
+        row_number() over (partition by stg_c.contract_id order by vi.expiration_date desc nulls last) = 1
 ),
 
 eor_final_payments as (
     select
         efp.eor_contract_id,
         count(distinct i.invoice_id) as ct
-    from {{ source('deel_public', 'eor_final_payments') }} efp
-        join {{ ref('stg_deel_public__payment_cycle') }} pc
+    from {{ source('deel_public', 'eor_final_payments') }} as efp
+        inner join {{ ref('stg_deel_public__payment_cycle') }} as pc
             on efp.cycle_id = pc.payment_cycle_id
-        join {{ ref('stg_deel_public__hourly_report') }} as hr
+        inner join {{ ref('stg_deel_public__hourly_report') }} as hr
             on pc.payment_cycle_id = hr.payment_cycle_id
-        join {{ ref('base_invoices') }} i
+        inner join {{ ref('base_invoices') }} as i
             on hr.invoice_id = i.invoice_id
-    where i.deleted_at is null
+    where
+        i.deleted_at is null
         and hr.deleted_at is null
         and i.status in ('paid')
         and i.type = 'PAYMENT'
@@ -145,7 +149,7 @@ employee_cost_country as (
         country_id,
         country_code,
         supports_automatic_quote_generation
-    from {{ ref('stg_deel_public__employment_cost_countries') }} 
+    from {{ ref('stg_deel_public__employment_cost_countries') }}
     where is_published = true --enforces uniqueness
 ),
 
@@ -159,14 +163,14 @@ msa_details as (
         ad.deel_signed_at as msa_deel_signed_at,
         ad.client_signed_at as msa_client_signed_at,
         ad.template_name in ('deel_shield_msa', 'deel_msa_v202208') as is_offboarding_fee_required
-    from {{ ref('stg_deel_public_eor__eor_contract_addons') }} cad
-    left join {{ ref('stg_deel_public_eor__eor_addons') }} ad
-        on ad.addon_id = cad.addon_id
+    from {{ ref('stg_deel_public_eor__eor_contract_addons') }} as cad
+        left join {{ ref('stg_deel_public_eor__eor_addons') }} as ad
+            on cad.addon_id = ad.addon_id
     where
         ad.addon_type = 'MSA'
         and ad.deleted_at is null
     qualify
-        row_number() over(partition by cad.eor_contract_id order by ad.effective_date desc) = 1
+        row_number() over (partition by cad.eor_contract_id order by ad.effective_date desc) = 1
 ),
 
 expected_pay_date as (
@@ -175,13 +179,15 @@ expected_pay_date as (
         min(eve.end) as eor_expected_pay_date
     from {{ source('deel_public', 'eors') }} as e
         left join {{ source('deel_employment', 'payroll_settings') }} as ps
-            on ps.payroll_legal_entity_id = e.legalentityid
-            and ps.icp_id = e.icpid
+            on
+                e.legalentityid = ps.payroll_legal_entity_id
+                and e.icpid = ps.icp_id
         left join {{ source('deel_employment', 'payroll_events') }} as eve
-            on eve.payroll_settings_id = ps.id
-            and eve.state in ('OPEN', 'LOCKED')
-            and eve.end > current_date()
-            and eve.type = 'REGULAR'
+            on
+                ps.id = eve.payroll_settings_id
+                and eve.state in ('OPEN', 'LOCKED')
+                and eve.end > current_date()
+                and eve.type = 'REGULAR'
     group by 1
 ),
 
@@ -192,7 +198,21 @@ termination_end_date as (
         status
     from {{ ref('stg_deel_eor_experience__termination_flows') }}
     where status != 'CANCELLED'
-        ),
+),
+
+quote_rejection_logs as (
+
+    select
+
+        eor_contract_id,
+        rejection_type,
+        rejection_reason,
+        rejection_message
+
+    from {{ ref('stg_deel_public__eor_quote_rejections') }}
+    qualify
+        row_number() over (partition by eor_contract_id order by created_at asc) = 1
+),
 
 final as (
     select
@@ -206,8 +226,11 @@ final as (
         ec.refund_client_method_id,
         ec.created_at as created_at,
         ec.updated_at as eor_contract_updated_at,
-        ifnull(ec.quote_requested_at, ec.created_at) as quote_requested_at,
+        coalesce(ec.quote_requested_at, ec.created_at) as quote_requested_at,
         ec.quote_rejection_reason,
+        quote_rejection_logs.rejection_type as first_rejection_type,
+        quote_rejection_logs.rejection_reason as first_rejection_reason,
+        quote_rejection_logs.rejection_message as first_rejection_message,
         ec.quote_responded_at,
         convert_timezone(
             case c.timezone -- Move case to fact_contract and read from it
@@ -220,9 +243,9 @@ final as (
                 when 'Asia/Famagusta' then 'Asia/Nicosia'
                 when 'America/Nuuk' then 'America/Godthab'
                 when 'America/Punta_Arenas' then 'America/Santiago'
-                else ifnull(c.timezone, 'UTC')
+                else coalesce(c.timezone, 'UTC')
             end,
-            ifnull(es.start_date, ec.start_date)
+            coalesce(es.start_date, ec.start_date)
         ) as start_date_tz,  -- ec.start_date subset of es.start_date
         convert_timezone(
             case c.timezone -- Move case to fact_contract and read from it
@@ -235,7 +258,7 @@ final as (
                 when 'Asia/Famagusta' then 'Asia/Nicosia'
                 when 'America/Nuuk' then 'America/Godthab'
                 when 'America/Punta_Arenas' then 'America/Santiago'
-                else ifnull(c.timezone, 'UTC')
+                else coalesce(c.timezone, 'UTC')
             end,
             es.late_start_date
         ) as late_start_date_tz,
@@ -249,7 +272,16 @@ final as (
         ecc.supports_automatic_quote_generation,
         ec.country_data_version_id,
         case
-            when ec.employment_country in ('US', 'CA') then coalesce(ec.employment_state, emp.company_data['personal']['province']::varchar, emp.company_data['province']::varchar, emp.company_data['state']::varchar, emp.company_data['personal']['state']::varchar)
+            when
+                ec.employment_country in ('US', 'CA')
+                then
+                    coalesce(
+                        ec.employment_state,
+                        emp.company_data['personal']['province']::varchar,
+                        emp.company_data['province']::varchar,
+                        emp.company_data['state']::varchar,
+                        emp.company_data['personal']['state']::varchar
+                    )
             else ec.employment_state
         end as employment_state,
         es.effective_date as sow_effective_date,
@@ -309,9 +341,14 @@ final as (
                 when ec.proof_of_work_status = 'accepted_without_expiration' then 'APPROVED WITHOUT EXPIRATION'
                 when ec.proof_of_work_status = 'not_reviewed' then 'AWAITING_EX_REVIEW'
                 else ec.proof_of_work_status
-            end) as proof_of_work_status,
+            end
+        ) as proof_of_work_status,
         coalesce(powm.expiration_date, pow.pow_expiration_date, ec.proof_of_work_expiration_date) as proof_of_work_expiration_date,
-        round(coalesce(es.eor_management_fee_usd, es.management_fee_usd, iff(c.currency ilike 'USD%', es.management_fee, es.management_fee / cfpa.fx_rate))) as management_fee_usd,
+        round(
+            coalesce(
+                es.eor_management_fee_usd, es.management_fee_usd, iff(c.currency ilike 'USD%', es.management_fee, es.management_fee / cfpa.fx_rate)
+            )
+        ) as management_fee_usd,
         coalesce(es.eor_management_fee, es.management_fee) as management_fee,
         es.health_benefit,
         es.variable,
@@ -324,6 +361,7 @@ final as (
         ec.ea_client_reviewed_at,
         ec.ea_request_changes_reason,
         ec.is_fx_contract,
+        ec.is_auto_quote_validation_passed,
         ec.ending_type,
         ec.ending_additional_info,
         ec.ending_approval_status,
@@ -345,13 +383,15 @@ final as (
         empc.contractor_signed_at as employee_sign_ea_at,
         empc.client_signed_at as deel_countersign_ea_at,
         -- Custom fields
-        iff(c.client_signed_at is not null
+        iff(
+            c.client_signed_at is not null
             and c.contractor_signed_at is not null
             and empc.client_signed_at is not null
             and empc.contractor_signed_at is not null,
-            true, false) as is_fully_countersigned,
+            true, false
+        ) as is_fully_countersigned,
         case
-            when datediff('day',ec.created_at, current_date()) > 30 then ' 30 days +'
+            when datediff('day', ec.created_at, current_date()) > 30 then ' 30 days +'
             else to_char(ec.created_at, 'yyyy-mm-dd')
         end as created_date_category,
         -- Deposit fields
@@ -378,46 +418,50 @@ final as (
         msa.is_offboarding_fee_required,
         -- Termination end date
         iff(ted.status = 'COMPLETED', ted.end_date::timestamp_ntz, null) as termination_end_date,
-        iff(ted.status = 'COMPLETED', ted.end_date::timestamp_ntz - interval '6 months' + interval '1 day' < actual_start_date::timestamp_ntz, null) as is_tenure_shorter_than_6_months
+        iff(ted.status = 'COMPLETED', ted.end_date::timestamp_ntz - interval '6 months' + interval '1 day' < actual_start_date::timestamp_ntz, null)
+            as is_tenure_shorter_than_6_months
 
     from
-        {{ ref('stg_deel_public__eor_contracts') }} ec
-        left join {{ ref('stg_deel_public_eor__eor_sow') }} es
-            on es.eor_contract_id = ec.eor_contract_id
-            and es.status = 'active'
-        left join {{ ref('stg_deel_public__contract') }} c
-            on c.contract_id = ec.contract_id
-        left join {{ ref('stg_deel_public__contract') }} empc
-            on empc.contract_id = ec.employee_contract_id
+        {{ ref('stg_deel_public__eor_contracts') }} as ec
+        left join {{ ref('stg_deel_public_eor__eor_sow') }} as es
+            on
+                ec.eor_contract_id = es.eor_contract_id
+                and es.status = 'active'
+        left join {{ ref('stg_deel_public__contract') }} as c
+            on ec.contract_id = c.contract_id
+        left join {{ ref('stg_deel_public__contract') }} as empc
+            on ec.employee_contract_id = empc.contract_id
         left join {{ ref("stg_deel_mobility__subscriptions") }} as sub
-            on sub.contract_oid = c.contract_oid
-        left join {{ ref('stg_deel_public__profile') }} con
-            on con.profile_id = c.contractor_profile_id
-        left join {{ ref('stg_deel_public__profile') }} emp
-            on emp.profile_id = ec.employee_profile_id
+            on c.contract_oid = sub.contract_oid
+        left join {{ ref('stg_deel_public__profile') }} as con
+            on c.contractor_profile_id = con.profile_id
+        left join {{ ref('stg_deel_public__profile') }} as emp
+            on ec.employee_profile_id = emp.profile_id
         -- Other joins
-        left join conversion_for_pricing_amount cfpa
-            on cfpa.to_currency = c.currency
-        left join grouped_deposits ed
-            on ed.eor_contract_id = ec.eor_contract_id
-        left join eor_revs erev
+        left join conversion_for_pricing_amount as cfpa
+            on c.currency = cfpa.to_currency
+        left join grouped_deposits as ed
+            on ec.eor_contract_id = ed.eor_contract_id
+        left join eor_revs as erev
             on ec.eor_contract_id = erev.eor_contract_id
-        left join proof_of_work_details pow
-            on pow.profile_id = ec.employee_profile_id and pow.country = ec.employment_country
-        left join proof_of_work_details_mobility powm
+        left join proof_of_work_details as pow
+            on ec.employee_profile_id = pow.profile_id and ec.employment_country = pow.country
+        left join proof_of_work_details_mobility as powm
             on ec.contract_id = powm.contract_id
-        left join eor_final_payments efp
-            on efp.eor_contract_id = ec.eor_contract_id
-        left join severance_accruals sa
-            on sa.eor_contract_id = ec.eor_contract_id
-        left join employee_cost_country ecc
-            on ecc.country_code = ec.employment_country
-        left join msa_details msa
-            on msa.eor_contract_id = ec.eor_contract_id
-        left join expected_pay_date epd
-            on epd.id = ec.eor_id
-        left join termination_end_date ted
-            on ted.eor_contract_id = ec.eor_contract_id
+        left join eor_final_payments as efp
+            on ec.eor_contract_id = efp.eor_contract_id
+        left join severance_accruals as sa
+            on ec.eor_contract_id = sa.eor_contract_id
+        left join employee_cost_country as ecc
+            on ec.employment_country = ecc.country_code
+        left join msa_details as msa
+            on ec.eor_contract_id = msa.eor_contract_id
+        left join expected_pay_date as epd
+            on ec.eor_id = epd.id
+        left join termination_end_date as ted
+            on ec.eor_contract_id = ted.eor_contract_id
+        left join quote_rejection_logs
+            on ec.eor_contract_id = quote_rejection_logs.eor_contract_id
 )
 
 select
@@ -433,6 +477,9 @@ select
     eor_contract_updated_at,
     quote_requested_at,
     quote_rejection_reason,
+    first_rejection_type,
+    first_rejection_reason,
+    first_rejection_message,
     quote_responded_at,
     start_date_tz as start_date,
     late_start_date_tz as late_start_date,
@@ -502,6 +549,7 @@ select
     ea_client_reviewed_at,
     ea_request_changes_reason,
     is_fx_contract,
+    is_auto_quote_validation_passed,
     ending_type,
     ending_additional_info,
     ending_approval_status,

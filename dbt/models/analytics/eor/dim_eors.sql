@@ -25,16 +25,16 @@ with eor_profile_info as (
         le.vat_id as legal_entity_vat_id,
         ble.legal_entity_name as billing_legal_entity_name
     from
-        {{ ref('stg_deel_public_eor__eors') }} eor
-        left join {{ ref('stg_deel_public__profile') }} p
+        {{ ref('stg_deel_public_eor__eors') }} as eor
+        left join {{ ref('stg_deel_public__profile') }} as p
             on eor.profile_id = p.profile_id
-        left join {{ ref('stg_deel_public__eor_tax_data') }} tx
+        left join {{ ref('stg_deel_public__eor_tax_data') }} as tx
             on eor.eor_taxdata_id = tx.eor_tax_data_id
-        left join {{ ref('stg_deel_public__icps') }} icp
+        left join {{ ref('stg_deel_public__icps') }} as icp
             on eor.icp_id = icp.icp_id
-        left join {{ ref('dim_legal_entity') }} le
+        left join {{ ref('dim_legal_entity') }} as le
             on eor.legal_entity_id = le.legal_entity_id
-        left join {{ ref('dim_legal_entity') }} ble
+        left join {{ ref('dim_legal_entity') }} as ble
             on eor.billing_legal_entity_id = ble.legal_entity_id
 ),
 
@@ -44,15 +44,16 @@ additional_info as (
         array_agg(p.name) as core_ops_country_owner_name,
         array_agg(p.email) as core_ops_country_owner_email
     from
-        {{ ref('stg_deel_public_eor__eors') }} eor
-        left join eor_profile_info ep
+        {{ ref('stg_deel_public_eor__eors') }} as eor
+        left join eor_profile_info as ep
             on eor.eor_id = ep.eor_id
-        left join {{ ref('stg_deel_public__legal_entity_additional_data') }} ads
-            on ads.legal_entity_id = eor.legal_entity_id
-        left join {{ ref('stg_deel_public__legal_entity_additional_data_profiles') }} pro
-            on pro.additionaldataid = ads.legal_entity_additional_data_id
-            and pro.type = 'CORE_OPS'
-        left join {{ ref('stg_deel_public__profile') }} p
+        left join {{ ref('stg_deel_public__legal_entity_additional_data') }} as ads
+            on eor.legal_entity_id = ads.legal_entity_id
+        left join {{ ref('stg_deel_public__legal_entity_additional_data_profiles') }} as pro
+            on
+                ads.legal_entity_additional_data_id = pro.additionaldataid
+                and pro.type = 'CORE_OPS'
+        left join {{ ref('stg_deel_public__profile') }} as p
             on pro.profileid = p.profile_id
     group by 1
 ),
@@ -92,6 +93,7 @@ final as (
         eor.pay_day_type,
         eor.pay_day,
         eor.is_countersign_enabled,
+        eor.is_auto_quote_validation_enabled,
         eor.signatory_position,
         eor.sample_ea_file_name,
         -- EOR Profile details
@@ -117,7 +119,7 @@ final as (
         left join eor_profile_info as ep
             on eor.eor_id = ep.eor_id
         left join additional_info as ai
-            on ai.legal_entity_id = eor.legal_entity_id
+            on eor.legal_entity_id = ai.legal_entity_id
 )
 
 select *

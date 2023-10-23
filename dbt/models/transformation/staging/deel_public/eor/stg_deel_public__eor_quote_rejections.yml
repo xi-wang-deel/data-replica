@@ -1,0 +1,41 @@
+version: 2
+
+models:
+
+  - name: stg_deel_public__eor_quote_rejections
+    description: |
+      Data Owner: Charles Verrell, EOR
+      
+      Slack Channel ID: C05C6K760TA
+
+      DEV Owner: EOR
+
+      Logs of quote rejections by both clients and EOR agents
+
+    columns:
+      - name: eor_quote_rejection_id
+        description: |
+          {{ doc("stg_deel_public__eor_quote_rejections__eor_quote_rejection_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: eor_contract_id
+        description: |
+          {{ doc("stg_deel_public__eor_quote_rejections__eor_contract_id") }}
+
+      - name: rejected_by_profile_id
+        description: |
+          {{ doc("stg_deel_public__eor_quote_rejections__rejected_by_profile_id") }}
+
+      - name: rejection_type
+        description: |
+          {{ doc("stg_deel_public__eor_quote_rejections__rejection_type") }}
+
+      - name: rejection_reason
+        description: |
+          {{ doc("stg_deel_public__eor_quote_rejections__rejection_reason") }}
+      
+      - name: rejection_message
+        description: |
+          {{ doc("stg_deel_public__rejection_message") }}

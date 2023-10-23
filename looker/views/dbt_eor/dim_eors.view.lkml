@@ -170,6 +170,13 @@ view: dim_eors {
       sql: ${TABLE}."IS_COUNTERSIGN_ENABLED" ;;
   }
 
+  dimension: is_auto_quote_validation_enabled {
+    type: yesno
+    group_label: "General Info"
+    label: "Is Quote Automation Enabled"
+      sql: ${TABLE}."IS_AUTO_QUOTE_VALIDATION_ENABLED" ;;
+  }
+
   dimension: health_insurance_status {
     type: string
     group_label: "General Info"

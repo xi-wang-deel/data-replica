@@ -44,6 +44,7 @@ with final as (
         internal as is_internal,
         isinvoicebreakdownenabled as is_invoice_breakdown_enabled,
         is_countersign_enabled,
+        is_auto_quote_validation_enabled,
 
         -- Dates
         paymentdueday as payment_due_day,

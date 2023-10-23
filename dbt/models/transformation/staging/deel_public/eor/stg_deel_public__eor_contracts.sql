@@ -43,6 +43,7 @@ with final as (
         is_foreign_currency_contract as is_fx_contract,
         workvisa as has_work_visa,
         was_migrated_to_gp,
+        is_auto_quote_validation_passed,
         quote,
         quotestartdate as quote_start_date,
         signfees as sign_fees,
