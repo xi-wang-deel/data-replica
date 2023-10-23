@@ -8,6 +8,8 @@ include: "../views/dbt_zendesk/*/*.view.lkml"
 include: "../views/dbt_jira/*/*.view.lkml"
 # Specific includes, order alphabetically
 include: "../views/dbt_product/*.view.lkml"
+include: "../views/dbt_product/base/golden_deel.view.lkml"
+include: "../views/dbt_product/refined/+golden_deel.view.lkml"
 include: "../views/dbt_product/api/*/*.view.lkml"
 include: "../views/dbt_product/integrations/*/*.view.lkml"
 include: "../views/dbt_product/tax_forms/*.view.lkml"
@@ -986,6 +988,18 @@ explore: application_survey_submissions {
     type: left_outer
     relationship: many_to_one
     sql_on: ${application_survey_submissions.organization_id} = ${organizations.organization_id};;
+  }
+}
+
+explore: golden_deel {
+  from:  golden_deel
+  view_label: "» Golden Deel"
+
+  join: organizations {
+    from: dim_organization
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${golden_deel.organization_id} = ${organizations.organization_id};;
   }
 }
 
