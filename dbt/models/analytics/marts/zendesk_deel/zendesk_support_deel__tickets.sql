@@ -597,9 +597,9 @@ from
         on t.ticket_id = dar.ticket_id
     left join last_comment as lc
         on t.ticket_id = lc.ticket_id
-    left join {{ ref('simplesat_cx') }} as ss
+    left join {{ ref('int_simplesat__cx_csat_surveys') }} as ss
         on t.ticket_id = ss.external_id
-    left join {{ ref('simplesat_hrx') }} as sshrx
+    left join {{ ref('int_simplesat__hrx_csat_surveys') }} as sshrx
         on t.ticket_id = sshrx.external_id
     left join {{ ref('int_zendesk_support_deel__users') }} as ur2
         on t.custom_agent_owning_csat_id = ur2.user_id

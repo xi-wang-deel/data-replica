@@ -1,0 +1,51 @@
+version: 2
+
+models:
+
+  - name: int_simplesat__cx_csat_surveys
+    description: |
+      Data Owner: Javier Gamboa
+      
+      Slack Channel ID:
+      
+      OPS Owner: 
+
+      Table with OPS Customer CX Surveys events.
+
+    columns:
+
+      - name: external_id
+        description: |
+          {{ doc("stg_simplesat_simplesat__ticket_external_id") }}
+
+      - name: ticket_team_member_email
+        description: |
+          {{ doc("stg_simplesat_simplesat__ticket_team_member_email") }}
+
+      - name: agent_csat_score
+        description: |
+          {{ doc("stg_simplesat_simplesat__rating") }}
+
+      - name: follow_up_answer_comment
+        description: |
+          {{ doc("stg_simplesat_simplesat__follow_up_answer_comment") }}
+
+      - name: agent_resolution
+        description: |
+          {{ doc("int_simplesat_cx_csat_surveys__agent_resolution") }}
+
+      - name: agent_empathy_score
+        description: |
+          {{ doc("stg_simplesat_simplesat__rating") }}
+
+      - name: deel_csat
+        description: |
+          {{ doc("stg_simplesat_simplesat__rating") }}
+
+      - name: agent_csta_reason
+        description: |
+          {{ doc("stg_simplesat_simplesat__answer_label") }}
+
+      - name: other_feedback
+        description: |
+          {{ doc("stg_simplesat_simplesat__comment") }}

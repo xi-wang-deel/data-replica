@@ -1,0 +1,63 @@
+version: 2
+
+models:
+
+  - name: int_simplesat__hrx_csat_surveys
+    description: |
+      Data Owner: Javier Gamboa
+      
+      Slack Channel ID:
+      
+      OPS Owner: 
+
+      Table with OPS Customer HRX Surveys events.
+
+    columns:
+
+      - name: id
+        description: |
+          {{ doc("stg_simplesat_simplesat__id") }}
+
+      - name: survey_name
+        description: |
+          {{ doc("stg_simplesat_simplesat__survey_name") }}
+
+      - name: survey_id
+        description: |
+          {{ doc("stg_simplesat_simplesat__survey_id") }}
+
+      - name: external_id
+        description: |
+          {{ doc("stg_simplesat_simplesat__ticket_external_id") }}
+
+      - name: survey_created_at
+        description: |
+          {{ doc("stg_simplesat_simplesat__created") }}
+
+      - name: agent_csat_score
+        description: |
+          {{ doc("stg_simplesat_simplesat__rating") }}
+
+      - name: follow_up_answer
+        description: |
+          {{ doc("stg_simplesat_simplesat__follow_up_answer_comment") }}
+
+      - name: customer_name
+        description: |
+          {{ doc("stg_simplesat_simplesat__customer_name") }}
+
+      - name: customer_email
+        description: |
+          {{ doc("stg_simplesat_simplesat__customer_email") }}
+
+      - name: customer_company_name
+        description: |
+          {{ doc("stg_simplesat_simplesat__customer_company_name") }}
+
+      - name: ticket_team_member_email
+        description: |
+          {{ doc("stg_simplesat_simplesat__ticket_team_member_email") }}
+
+      - name: ticket_team_member_name
+        description: |
+          {{ doc("stg_simplesat_simplesat__ticket_team_member_name") }}

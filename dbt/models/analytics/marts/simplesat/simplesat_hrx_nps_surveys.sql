@@ -2,7 +2,8 @@
     materialized = "table",
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = "simplesat",
-    tags = ['simplesat']
+    tags = ['simplesat'],
+    persist_docs={"relation": true, "columns": true}
 ) }}
 
 select
@@ -39,8 +40,10 @@ select
 
     -- Booleans
     is_primary,
-    iff(previous_customer_sentiment in ('negative', 'neutral') and sentiment = 'positive'
-        or previous_customer_sentiment = 'positive' and sentiment in ('negative', 'neutral'), true, null) as is_converted_customer,
+    iff(
+        previous_customer_sentiment in ('negative', 'neutral') and sentiment = 'positive'
+        or previous_customer_sentiment = 'positive' and sentiment in ('negative', 'neutral'), true, null
+    ) as is_converted_customer,
 
     -- Dates
 
@@ -55,5 +58,6 @@ select
     -- Custom
 
 from {{ ref('stg_simplesat__simplesat') }}
-where question_metric = 'nps'
-and survey_name ilike '%NPS%'
+where
+    question_metric = 'nps'
+    and survey_name ilike '%NPS%'
