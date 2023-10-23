@@ -147,7 +147,7 @@
             count(distinct contract_oid) as count_contracts_active_created_last6m
         from {{ ref('fact_contracts') }}
         where
-            is_contract_currently_active_now = true
+            is_active_now = true
             and created_at between date_trunc(month, current_date) - interval '6 Month' and date_trunc(month, current_date) - interval '1 day'
             and effective_date between date_trunc(month, current_date) - interval '6 Month' and date_trunc(month, current_date) - interval '1 day'
         group by 1
@@ -160,7 +160,7 @@
         from {{ ref('fact_contracts') }}
         where
             has_work_submitted_payg = false
-            and is_contract_currently_active_now = true
+            and is_active_now = true
         group by 1
     ),
 

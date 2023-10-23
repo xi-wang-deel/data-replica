@@ -590,7 +590,7 @@ models:
         description: |
           {{ doc("int_all_contracts_activation_dates__deactivated_at") }}
 
-      - name: is_contract_currently_active_now
+      - name: is_active_now
         description: |
           {{ doc("int_all_contracts_activation_dates__is_active_now") }}
 

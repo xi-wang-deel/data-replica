@@ -1,4 +1,4 @@
-{% snapshot vitally_users_history %}
+{% snapshot vitally_users_history %} --noqa: PRS
 
 {{ config(
     tags = ['hourly', 'deel_snapshot', 'snapshot'],
@@ -146,7 +146,7 @@
                         select 1
                         from {{ ref('fact_contracts') }} as contracts
                         where
-                            contracts.is_contract_currently_active_now = true
+                            contracts.is_active_now = true
                             and contracts.contract_id = base_profile_organization_contract_mapping.contract_id
                     ),
                     true,
@@ -187,7 +187,7 @@
             null as last_saas_revenue_date,
             null as is_churn,
             null as last_login,
-            boolor_agg(client.is_contract_currently_active_now) as is_active
+            boolor_agg(client.is_active_now) as is_active
         from
             {{ ref('fact_eor_contracts') }} as eor_contracts
             inner join {{ ref('fact_contracts') }} as client

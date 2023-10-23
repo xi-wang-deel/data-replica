@@ -3,7 +3,7 @@
 {{ config(
     materialized = 'table',
     schema = 'contracts',
-    tags = ['daily']
+    tags = ['bi-daily']
 ) }}
 
 
@@ -33,34 +33,37 @@ eor_activation_deactivation as (
         c.contract_type_group,
         -- for partner eors take actual_start_date and for the rest take the countersignature date
         case
-            when eors.is_affiliate = false
+            when
+                eors.is_affiliate = false
                 and eors.is_deel = false
                 and (bec.actual_start_date < coalesce(c.completion_date, c.completed_at) or coalesce(c.completion_date, c.completed_at) is null)
                 and c.client_signed_at is not null
                 and c.contractor_signed_at is not null
-            then to_timestamp_ntz(bec.actual_start_date)
+                then to_timestamp_ntz(bec.actual_start_date)
             when eors.is_affiliate = true or eors.is_deel = true
-            then bec.deel_countersign_ea_at
+                then bec.deel_countersign_ea_at
         end as activated_at,
         -- for partner eors take completion_date or completed_at and for the rest take the completion_date
         case
-            when eors.is_affiliate = false
+            when
+                eors.is_affiliate = false
                 and eors.is_deel = false
                 and (bec.actual_start_date < coalesce(c.completion_date, c.completed_at) or coalesce(c.completion_date, c.completed_at) is null)
                 and c.client_signed_at is not null
                 and c.contractor_signed_at is not null
                 and coalesce(c.completion_date, c.completed_at) <= current_timestamp()
-            then coalesce(c.completion_date, c.completed_at)
-            when c.completion_date <= current_timestamp()
+                then coalesce(c.completion_date, c.completed_at)
+            when
+                c.completion_date <= current_timestamp()
                 and (eors.is_affiliate = true or eors.is_deel = true)
-            then c.completion_date
+                then c.completion_date
         end as deactivated_at,
         iff(c.status = 'in_progress', true, false) as is_active_now
-    from {{ ref('base_eor_contracts') }} bec
-        left join all_contracts c
-            on c.contract_id = bec.contract_id
-        left join {{ ref('stg_deel_public_eor__eors') }} eors
-            on eors.eor_id = bec.eor_id
+    from {{ ref('base_eor_contracts') }} as bec
+        left join all_contracts as c
+            on bec.contract_id = c.contract_id
+        left join {{ ref('stg_deel_public_eor__eors') }} as eors
+            on bec.eor_id = eors.eor_id
     where
         c.contract_type = 'eor'
 ),
@@ -84,9 +87,9 @@ gp_activation_deactivation as (
         to_timestamp_ntz(gp.payroll_start_date_no_offcycle) as activated_at, -- activation date based on deel starts doing payroll
         to_timestamp_ntz(gp.payroll_end_date_no_offcycle) as deactivated_at, -- deactivation date based on deel stops doing payroll
         iff(current_timestamp() between gp.payroll_start_date_no_offcycle and gp.payroll_end_date_no_offcycle, true, false) as is_active_now
-    from {{ ref('int_deel_employment_enriched') }} gp
-        left join all_contracts c
-            on c.contract_oid = gp.contract_oid
+    from {{ ref('int_deel_employment_enriched') }} as gp
+        left join all_contracts as c
+            on gp.contract_oid = c.contract_oid
     where
         c.contract_type = 'global_payroll'
 ),

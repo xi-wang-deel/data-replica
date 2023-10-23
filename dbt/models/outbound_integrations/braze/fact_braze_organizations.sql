@@ -46,7 +46,7 @@ contracts as (
         organization_id,
         max(case
             when
-                is_contract_currently_active_now
+                is_active_now
                 and contract_type = 'pay_as_you_go_time_based'
                 then created_at
         end) as first_contractor_start_date,
@@ -54,10 +54,10 @@ contracts as (
             when
                 is_shielded
                 and contract_type = 'pay_as_you_go_time_based'
-                and is_contract_currently_active_now
+                and is_active_now
                 then created_at
         end) as first_shield_contractor_start_date,
-        max(case when contract_type = 'eor' and is_contract_currently_active_now then 1 end) as has_active_eor,
+        max(case when contract_type = 'eor' and is_active_now then 1 end) as has_active_eor,
         count(case
             when
                 contract_type = 'eor'
@@ -183,6 +183,7 @@ final as (
             with_key
             left join {{ this }} as oldie
                 on with_key.organization_id = oldie.organization_id
+
     {% else %}
     select
         *,
