@@ -37,11 +37,23 @@ with final as (
         unqualified_sub_reason_c as sub_status,
         lead_status_details_c as status_details,
         lead_source,
+        case
+            when lead_source like 'Inbound%' then 'Inbound'
+            when lead_source like 'Outbound%' then 'Outbound'
+            when lead_source like 'Referral%' then 'Referral'
+            else 'Other'
+        end as lead_source_type,
         lead_source_detail_c as lead_source_details,
         lead_source_asset_c as lead_source_assets,
         partner_lead_source_c as partner_lead_source,
         inbound_product_interest_c as inbound_product_interest,
         no_of_contractors_c as lead_company_size,
+        case
+            when no_of_contractors_c in ('1-50', '51-200') then 'SMB'
+            when no_of_contractors_c = '201-2000' then 'MM'
+            when no_of_contractors_c = '2000+' then 'ENT'
+            else 'other'
+        end as lead_company_size_segment,
 
         -- Ints
         of_scheduled_demos_c as num_scheduled_demos,
@@ -62,7 +74,8 @@ with final as (
 
     from {{ source('salesforce', 'lead') }}
 
-    where name not ilike '%test%'
+    where
+        name not ilike '%test%'
         and email is not null
         and email not ilike '%test%'
         and email not ilike '%deel%'

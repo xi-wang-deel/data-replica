@@ -28,18 +28,20 @@ opportunities as (
 
 contact_opportunity as (
     select
-        contact_roles.contact_id,
-        opportunities.*,
-        case when opportunities.stage_name = 'Closed Won' then 2
-            when opportunities.sales_qualified_date is not null then 1
+        c.contact_id,
+        o.*,
+        case
+            when o.stage_name = 'Closed Won' then 2
+            when o.sales_qualified_date is not null then 1
             else 0
         end as priority,
-        case when contact_roles.contact_id = opportunities.opportunity_main_contact_id then 1 else 0 end as main_contact
-    from contact_roles
-        join opportunities
-            on contact_roles.opportunity_id = opportunities.opportunity_id
-    qualify row_number() over (partition by contact_roles.contact_id
-                               order by priority desc, main_contact desc, opportunities.opportunity_created_at asc) = 1
+        case when c.contact_id = o.opportunity_main_contact_id then 1 else 0 end as main_contact
+    from contact_roles as c
+        inner join opportunities as o
+            on c.opportunity_id = o.opportunity_id
+    qualify row_number() over (
+        partition by c.contact_id order by priority desc, main_contact desc, o.opportunity_created_at asc
+    ) = 1
 ),
 
 lead_contact as (
@@ -60,6 +62,7 @@ lead_contact as (
         coalesce(c.title, l.title) as prospect_title,
         coalesce(c.phone, l.phone) as prospect_phone_number,
         coalesce(c.lead_source, l.lead_source) as lead_source,
+        coalesce(c.lead_source_type, l.lead_source_type) as lead_source_type,
         coalesce(c.lead_source_details, l.lead_source_details) as lead_source_details,
         coalesce(c.lead_source_assets, l.lead_source_assets) as lead_source_assets,
         coalesce(c.partner_lead_source, l.partner_lead_source) as partner_lead_source,
@@ -77,6 +80,7 @@ lead_contact as (
         coalesce(c.num_scheduled_demos, l.num_scheduled_demos) as num_scheduled_demos,
         coalesce(c.num_completed_demos, l.num_completed_demos) as num_completed_demos,
         coalesce(c.contact_company_size, l.lead_company_size) as prospect_company_size,
+        coalesce(c.contact_company_size_segment, l.lead_company_size_segment) as prospect_company_size_segment,
 
         -- Booleans
         co.is_won,
@@ -97,26 +101,23 @@ lead_contact as (
         coalesce(c.nurtured_at, l.nurtured_at) as nurtured_at,
         co.opportunity_created_at
 
-    from contacts c
+    from contacts as c
 
-        full outer join leads l
+        full outer join leads as l
             on c.contact_id = l.contact_id
 
-        left join contact_opportunity co
+        left join contact_opportunity as co
             on c.contact_id = co.contact_id
 )
 
 select
     {{ dbt_utils.surrogate_key(['contact_id', 'lead_id']) }} as prospect_id,
     *,
-    least(coalesce(cast(lead_created_at as timestamp), current_timestamp),
-          coalesce(cast(contact_created_at as timestamp), current_timestamp)
-          ) as prospect_created_at,
-    case when lead_source like 'Inbound%' then 'Inbound'
-        when lead_source like 'Outbound%' then 'Outbound'
-        when lead_source like 'Referral%' then 'Referral'
-        else 'Other'
-    end as lead_source_type
+    least(
+        coalesce(cast(lead_created_at as timestamp), current_timestamp),
+        coalesce(cast(contact_created_at as timestamp), current_timestamp)
+    ) as prospect_created_at
 from lead_contact
-qualify row_number() over (partition by coalesce(contact_id, lead_id)
-                           order by coalesce(lead_created_at, contact_created_at)) = 1
+qualify row_number() over (
+    partition by coalesce(contact_id, lead_id) order by coalesce(lead_created_at, contact_created_at)
+) = 1

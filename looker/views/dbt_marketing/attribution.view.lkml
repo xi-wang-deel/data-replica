@@ -239,6 +239,12 @@ view: attribution {
          else 'wrongly-populated' end;;
   }
 
+  dimension: prospect_company_size_segment {
+    group_label: "Prospect Company Details"
+    type: string
+    sql: ${TABLE}."PROSPECT_COMPANY_SIZE_SEGMENT" ;;
+  }
+
   dimension: touchpoint_source {
     type: string
     sql: ${TABLE}."TOUCHPOINT_SOURCE" ;;

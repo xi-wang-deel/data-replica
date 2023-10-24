@@ -32,6 +32,12 @@ with final as (
         phone,
         contact_status_c as status,
         lead_source,
+        case
+            when lead_source like 'Inbound%' then 'Inbound'
+            when lead_source like 'Outbound%' then 'Outbound'
+            when lead_source like 'Referral%' then 'Referral'
+            else 'Other'
+        end as lead_source_type,
         lead_source_detail_c as lead_source_details,
         lead_source_asset_c as lead_source_assets,
         inbound_product_interest_c as inbound_product_interest,
@@ -39,6 +45,12 @@ with final as (
         contact_status_details_c as status_details,
         sub_status_details_c as sub_status,
         team_size_segment_c as contact_company_size,
+        case
+            when team_size_segment_c in ('1-50', '51-200') then 'SMB'
+            when team_size_segment_c = '201-2000' then 'MM'
+            when team_size_segment_c = '2000+' then 'ENT'
+            else 'other'
+        end as contact_company_size_segment,
 
         -- Ints
         of_scheduled_demos_c as num_scheduled_demos,
@@ -59,7 +71,8 @@ with final as (
 
     from {{ source('salesforce', 'contact') }}
 
-    where name not ilike '%test%'
+    where
+        name not ilike '%test%'
         and email not ilike '%test%'
         and email not ilike '%deel%'
         and is_deleted = false

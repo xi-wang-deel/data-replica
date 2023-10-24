@@ -29,6 +29,7 @@ prospects as (
         prospect_company_website,
         prospect_company_industry,
         prospect_company_size,
+        prospect_company_size_segment,
         prospect_created_at,
         marketing_qualified_at,
         sales_working_at,
@@ -61,6 +62,7 @@ touchpoints_prospects as (
         coalesce(prospects_contacts.prospect_company_website, prospects_leads.prospect_company_website) as prospect_company_website,
         coalesce(prospects_contacts.prospect_company_industry, prospects_leads.prospect_company_industry) as prospect_company_industry,
         coalesce(prospects_contacts.prospect_company_size, prospects_leads.prospect_company_size) as prospect_company_size,
+        coalesce(prospects_contacts.prospect_company_size_segment, prospects_leads.prospect_company_size_segment) as prospect_company_size_segment,
         coalesce(prospects_contacts.marketing_qualified, prospects_leads.marketing_qualified) as marketing_qualified,
         coalesce(prospects_contacts.demo_booked, prospects_leads.demo_booked) as demo_booked,
         coalesce(prospects_contacts.sales_working, prospects_leads.sales_working) as sales_working,
@@ -70,24 +72,32 @@ touchpoints_prospects as (
         coalesce(prospects_contacts.first_demo_date, prospects_leads.first_demo_date) as first_demo_date
     from
         touchpoints
-        left join prospects prospects_contacts
-            on touchpoints.contact_id is not null
+        left join prospects as prospects_contacts
+            on
+                touchpoints.contact_id is not null
                 and touchpoints.contact_id = prospects_contacts.contact_id
-        left join prospects prospects_leads
-            on touchpoints.contact_id is null
+        left join prospects as prospects_leads
+            on
+                touchpoints.contact_id is null
                 and touchpoints.lead_id = prospects_leads.lead_id
     where
-        touchpoints.touched_at > dateadd('days',
-                                         -90,
-                                         coalesce(prospects_contacts.prospect_created_at,
-                                                  prospects_leads.prospect_created_at)
-                                         )
-        and touchpoints.touched_at < dateadd('hour',
-                                             1,
-                                             coalesce(prospects_contacts.sales_working_at,
-                                                      prospects_leads.sales_working_at,
-                                                      current_timestamp)
-                                             )
+        touchpoints.touched_at > dateadd(
+            'days',
+            -90,
+            coalesce(
+                prospects_contacts.prospect_created_at,
+                prospects_leads.prospect_created_at
+            )
+        )
+        and touchpoints.touched_at < dateadd(
+            'hour',
+            1,
+            coalesce(
+                prospects_contacts.sales_working_at,
+                prospects_leads.sales_working_at,
+                current_timestamp
+            )
+        )
 ),
 
 with_rank as (
@@ -96,9 +106,9 @@ with_rank as (
         row_number() over (partition by prospect_id order by touched_at) as event_rank_asc,
         row_number() over (partition by prospect_id order by touched_at desc) as event_rank_desc,
         count(case when touchpoint_source = 'salesforce' then 1 end)
-            over (partition by prospect_id
-                  order by touched_at
-                  rows between unbounded preceding and current row) as conversion_rank,
+            over (
+                partition by prospect_id order by touched_at rows between unbounded preceding and current row
+            ) as conversion_rank,
         count(touchpoint_id) over (partition by prospect_id) as num_touches
     from touchpoints_prospects
 ),
@@ -123,7 +133,8 @@ with_attribution as (
     select
         *,
         sum(event_rank_asc) over (partition by prospect_id) as total_rank,
-        case when event_rank_asc = 1 then 2
+        case
+            when event_rank_asc = 1 then 2
             else event_rank_asc
         end as unweighted_position_decay,
         1.0 * unweighted_position_decay / (total_rank + 1) as multiplier
@@ -166,6 +177,7 @@ final as (
         prospect_company_website,
         prospect_company_industry,
         prospect_company_size,
+        prospect_company_size_segment,
         days_since_last_touch,
 
         -- Attribution multipliers

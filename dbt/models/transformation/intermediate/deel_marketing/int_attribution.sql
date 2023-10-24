@@ -53,6 +53,7 @@ select
     prospects.prospect_company_website,
     prospects.prospect_company_industry,
     prospects.prospect_company_size,
+    prospects.prospect_company_size_segment,
     prospects.touchpoint_source,
     opportunities.opportunity_name,
     opportunities.opportunity_type,
@@ -62,7 +63,7 @@ select
 
     -- Attribution Multipliers
     1.0 * prospects.multiplier
-        / coalesce(opportunities_by_touchpoint.num_opportunities_divider, 1) as prospect_multiplier,
+    / coalesce(opportunities_by_touchpoint.num_opportunities_divider, 1) as prospect_multiplier,
     opportunities.multiplier as opportunity_multiplier,
 
     -- Conversions
