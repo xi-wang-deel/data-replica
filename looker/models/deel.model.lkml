@@ -1204,6 +1204,13 @@ explore: fact_invoices {
     relationship: one_to_many
   }
 
+  join: dim_invoicing_service_invoices {
+    view_label: "Invoicing Service Migration"
+    type: left_outer
+    sql_on: ${fact_invoices.invoice_id} = ${dim_invoicing_service_invoices.invoice_id} ;;
+    relationship: one_to_one
+  }
+
 }
 
 

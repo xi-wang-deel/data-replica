@@ -1364,6 +1364,7 @@ view: fact_invoices {
     description: "The difference between processed_at and due_date in days (i.e., negative integer means invoice was processed before due date)."
   }
 
+
   ############
   #---SETS---#
   ############
@@ -2463,5 +2464,4 @@ view: fact_invoices {
     sql: ${milestone} ;;
     drill_fields: [invoice_id, type, milestone]
   }
-
 }
