@@ -50,7 +50,7 @@ with contract_files as (
         null as approved_at
     from {{ ref('stg_deel_public__contract_requirements') }} as cr
         left join {{ ref('stg_deel_public__contract_files') }} as cf
-            on cf.contract_requirement_id = cr.contract_requirement_id
+            on cr.contract_requirement_id = cf.contract_requirement_id
 ),
 
 contractor_files as (
@@ -95,7 +95,7 @@ contractor_files as (
         ctf.approved_at
     from {{ ref('stg_deel_public__contract_requirements') }} as cr
         left join {{ ref('stg_deel_public__contractor_files') }} as ctf
-            on ctf.requirement_id = cr.contract_requirement_id
+            on cr.contract_requirement_id = ctf.requirement_id
 ),
 
 union_data as (
@@ -184,26 +184,32 @@ final as (
         u.approved_at as file_approved_at,
         frl.rejected_at as file_first_rejected_at,
 
+        iff(u.created_at >= ft.created_at, true, false) as can_submit_on_platform,
+        --need to take timestamp of when fillable template was created as opposed boolean fillable flag
         iff(file_created_at is null, false, true) as is_delivered,
-        iff(edd.contract_requirement_id is not null or (fd.custom_fillable_document_id is not null and fd.is_submitted = true), true, false) as is_submitted_on_platform,
+        iff(edd.contract_requirement_id is not null or (fd.is_submitted = true), true, false) as is_submitted_on_platform,
         coalesce(fd.custom_fillable_document_id is not null, false) as is_custom_fillable_document,
         coalesce(u.deel_fillable_template_id is not null, false) as has_custom_fillable_template
 
     from union_data as u
         left join {{ ref('stg_deel_public__employee_document_data') }} as edd
-            on edd.contract_requirement_id = u.requirement_id
-            and edd.profile_id = u.contractor_profile_id
+            on
+                u.requirement_id = edd.contract_requirement_id
+                and u.contractor_profile_id = edd.profile_id
         left join {{ ref('stg_deel_public__custom_fillable_documents') }} as fd
-            on u.requirement_id = fd.requirement_id
-            and u.contractor_profile_id = fd.profile_id
+            on
+                u.requirement_id = fd.requirement_id
+                and u.contractor_profile_id = fd.profile_id
         left join {{ ref('stg_deel_public__custom_fillable_templates') }} as ft
-            on ft.custom_fillable_template_id = u.deel_fillable_template_id
+            on u.deel_fillable_template_id = ft.custom_fillable_template_id
         left join rejection_log as frl
-            on frl.profile_id = u.contractor_profile_id
-            and frl.requirement_id = u.requirement_id
-        left join first_rejection as fr 
-            on fr.profile_id = u.contractor_profile_id
-            and fr.requirement_id = u.requirement_id
+            on
+                u.contractor_profile_id = frl.profile_id
+                and u.requirement_id = frl.requirement_id
+        left join first_rejection as fr
+            on
+                u.contractor_profile_id = fr.profile_id
+                and u.requirement_id = fr.requirement_id
 )
 
 select *

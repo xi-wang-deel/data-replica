@@ -8,3 +8,56 @@ When the record was updated
 When the record was updated
 {% enddocs %}
 
+# int_compliance_documents
+
+{% docs int_compliance_documents__file_id %}
+ID of the compliance document PK
+{% enddocs %}
+
+{% docs int_compliance_documents__requirement_id %}
+ID of the compliance docs requirement that needs to be fufilled by employee
+{% enddocs %}
+
+{% docs int_compliance_documents__contractor_profile_id %}
+ID of the profile of the employee
+{% enddocs %}
+
+{% docs int_compliance_documents__file_created_at %}
+Timestamp of when the file was uploaded/delivered by the employee
+{% enddocs %}
+
+{% docs int_compliance_documents__title %}
+Name of the document being uploaded/delivered by the employee
+{% enddocs %}
+
+{% docs int_compliance_documents__is_optional %}
+Flag to whether it's optional to upload/deliver the compliance document
+{% enddocs %}
+
+{% docs int_compliance_documents__deel_fillable %}
+Flag to whether the document is able to be filled on platform
+{% enddocs %}
+
+{% docs int_compliance_documents__can_submit_on_platform %}
+Flag condition taking into account when the fillable document was created to determine whether the document can actually be submitted on platform
+{% enddocs %}
+
+{% docs int_compliance_documents__is_submitted_on_platform %}
+Flag to whether document was submitted on platform
+{% enddocs %}
+
+{% docs int_compliance_documents__state %}
+US state where compliance document is required
+{% enddocs %}
+
+{% docs int_compliance_documents__country %}
+Country where compliance document is required
+{% enddocs %}
+
+{% docs int_compliance_documents__first_rejection_reason %}
+First rejection reason from rejection logs
+{% enddocs %}
+
+{% docs int_compliance_documents__first_rejection_reason_message %}
+First detailed rejection reason from rejection logs
+{% enddocs %}
