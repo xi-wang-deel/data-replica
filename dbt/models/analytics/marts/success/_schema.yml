@@ -9,7 +9,7 @@ models:
     description:  |
       Data Owner: Trevor Pahigian, Revenue & Growth
       
-      Slack Channel ID: C05B2CB4THD
+      Slack Channel ID: C04SEHYPA85
             
       This is the production/analytics version of the Churn Model, which is utilized in the Looker Churn and Return explore. 
       
@@ -267,7 +267,7 @@ models:
     description: |
       Data Owner: Trevor Pahigian, Revenue & Growth
       
-      Slack Channel ID: C05B2CB4THD
+      Slack Channel ID: C04SEHYPA85
             
       This model is designed to surface the CS leaderboard records for BI consumption. This will provide a record per OBM and CSM assignment, as well as any notes and taks that an OBM or CSM has associated with them.
       
@@ -442,7 +442,7 @@ models:
     description: |
       Data Owner: Trevor Pahigian, Revenue & Growth
       
-      Slack Channel ID: C05B2CB4THD
+      Slack Channel ID: C04SEHYPA85
       
       DEV Owner: N/A
       
@@ -635,7 +635,7 @@ models:
     description: |
       Data Owner: Trevor Pahigian, Revenue & Growth
       
-      Slack Channel ID: C05B2CB4THD
+      Slack Channel ID: C04SEHYPA85
       
       DEV Owner: N/A
       
@@ -738,7 +738,7 @@ models:
     description: |
       Data Owner: Trevor Pahigian, Revenue & Growth
       
-      Slack Channel ID: C05B2CB4THD
+      Slack Channel ID: C04SEHYPA85
       
       DEV Owner: N/A
       
@@ -847,7 +847,7 @@ models:
     description: |
       Data Owner: Trevor Pahigian, Revenue & Growth
       
-      Slack Channel ID: C05B2CB4THD
+      Slack Channel ID: C04SEHYPA85
       
       DEV Owner: N/A
       
@@ -994,7 +994,7 @@ models:
     description:  |
       Data Owner: Trevor Pahigian, Revenue & Growth
       
-      Slack Channel ID: C05B2CB4THD
+      Slack Channel ID: C04SEHYPA85
             
       This model is for surfacing our typeform response data for BI consumption. A row in this model represents an answer per survey.
       
@@ -1127,7 +1127,7 @@ models:
     description: |
       Data Owner: Trevor Pahigian, Revenue & Growth
       
-      Slack Channel ID: C05B2CB4THD
+      Slack Channel ID: C04SEHYPA85
       
       This table is designed to output the individual contracts that could contribute to the PTS metric for onboarding. A row in this table represents a contract at an organization. We include all contracts that were active on the organization's Target Active Start Date. 
             
@@ -1200,7 +1200,7 @@ models:
     description: |
       Data Owner: Trevor Pahigian, Revenue & Growth
       
-      Slack Channel ID: C05B2CB4THD
+      Slack Channel ID: C04SEHYPA85
       
       This model is for presenting the Time to Reply email data for consumption via BI tooling.
 

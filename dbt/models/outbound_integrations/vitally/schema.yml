@@ -6,7 +6,7 @@ models:
     description: |
       Data Owner: Trevor Pahigian, Revenue & Growth
       
-      Slack Channel ID: C05B2CB4THD
+      Slack Channel ID: C04SEHYPA85
       
       This model is for surfacing the active vitally user records for ingestion into the Vitally product.
 
@@ -266,7 +266,7 @@ models:
     description: |
       Data Owner: Trevor Pahigian, Revenue & Growth
       
-      Slack Channel ID: C05B2CB4THD
+      Slack Channel ID: C04SEHYPA85
       
       This model is for surfacing the active vitally account records for ingestion into the Vitally product.
 
@@ -730,7 +730,7 @@ models:
     description: |
       Data Owner: Trevor Pahigian, Revenue & Growth
       
-      Slack Channel ID: C05B2CB4THD
+      Slack Channel ID: C04SEHYPA85
       
       This model is for creating the vitally event records for ingestion into the Vitally product.
 

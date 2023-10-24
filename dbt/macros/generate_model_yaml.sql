@@ -28,7 +28,7 @@
     "Payroll": "C05BGTUMZ9Q",
     "EOR": "C05C6K760TA",
     "Contractors": "C05BA8N8F70",
-    "GTM Analytics": "C05B2CB4THD",
+    "GTM Analytics": "C04SEHYPA85",
     "GTM Tracking": "C05BNFY5JBW"
 } %}
 
