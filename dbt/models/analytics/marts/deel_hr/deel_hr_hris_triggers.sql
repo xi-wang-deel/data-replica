@@ -12,10 +12,10 @@
 with final as (
     select
         t.hris_triggers_id,
-        tt.name,
-        tt.description,
+        tt.name as trigger_name,
+        tt.description as trigger_description,
         tt.firing_rule,
-        tt.display_name,
+        tt.display_name as trigger_display_name,
         tt.parameters,
         t.hris_workflow_id,
         t.next_step_id,
