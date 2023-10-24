@@ -12,6 +12,7 @@
 with final as (
     select
         t.hris_triggers_id,
+        tt.trigger_type_id as hris_trigger_type_id,
         tt.name as trigger_name,
         tt.description as trigger_description,
         tt.firing_rule,
