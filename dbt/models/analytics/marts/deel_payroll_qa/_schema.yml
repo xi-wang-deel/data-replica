@@ -92,6 +92,30 @@ models:
         description: |
           {{ doc("deel_payroll_qa_flags__flag_status") }}
 
+      - name: count_daily_active_gp_contracts
+        description: |
+          {{ doc("deel_payroll_qa_flags__count_daily_active_gp_contracts") }}
+
+      - name: count_daily_active_eor_contracts
+        description: |
+          {{ doc("deel_payroll_qa_flags__count_daily_active_eor_contracts") }}
+
+      - name: count_weekly_active_gp_contracts
+        description: |
+          {{ doc("deel_payroll_qa_flags__count_weekly_active_gp_contracts") }}
+
+      - name: count_weekly_active_eor_contracts
+        description: |
+          {{ doc("deel_payroll_qa_flags__count_weekly_active_eor_contracts") }}
+
+      - name: count_monthly_active_gp_contracts
+        description: |
+          {{ doc("deel_payroll_qa_flags__count_monthly_active_gp_contracts") }}
+
+      - name: count_monthly_active_eor_contracts
+        description: |
+          {{ doc("deel_payroll_qa_flags__count_monthly_active_eor_contracts") }}
+
       - name: lock_date
         description: |
           {{ doc("deel_payroll_qa_flags__lock_date") }}
