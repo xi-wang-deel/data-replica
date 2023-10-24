@@ -1,0 +1,46 @@
+version: 2
+
+models:
+  - name: stg_deel_mobility__visa_requirements
+    description: |
+      Data Owner: Javier Diez, Platform Team
+      Slack Channel ID: C05B5SLE8CX
+      
+      Dev Owner: Ilia Dolgopiatov, Mobility Engineering Team
+      
+      Table storing Deel Mobility visa requirements data
+
+    columns:
+      - name: id
+        description: |
+          {{ doc("deel_mobility_visa_requirements__id") }}
+        tests:
+          - not_null
+
+      - name: visa_type_id
+        description: |
+          {{ doc("deel_mobility_visa_requirements__visa_type_id") }}
+
+      - name: education_level
+        description: |
+          {{ doc("deel_mobility_visa_requirements__education_level") }}
+
+      - name: experience
+        description: |
+          {{ doc("deel_mobility_visa_requirements__experience") }}
+
+      - name: employment_duration
+        description: |
+          {{ doc("deel_mobility_visa_requirements__employment_duration") }}
+
+      - name: salary_currency
+        description: |
+          {{ doc("deel_mobility_visa_requirements__salary_currency") }}
+
+      - name: salary
+        description: |
+          {{ doc("deel_mobility_visa_requirements__salary") }}
+
+      - name: age
+        description: |
+          {{ doc("deel_mobility_visa_requirements__age") }}

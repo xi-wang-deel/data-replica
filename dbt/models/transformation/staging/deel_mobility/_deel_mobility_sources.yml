@@ -44,3 +44,5 @@ sources:
           identifier: work_authorization_verifications
         - name: visa_wait_list_requests
           identifier: visa_wait_list_requests
+        - name: visa_requirements
+          identifier: visa_requirements

@@ -583,7 +583,7 @@ explore:  deel_mobility_visa_applicants {
 
   ######## REVENUE #########
 
-    join: revenues{
+    join: revenues {
       view_label: "REV Contract Revenues"
       type: left_outer
       relationship: one_to_many
@@ -596,6 +596,14 @@ explore:  deel_mobility_visa_applicants {
         type: full_outer
         relationship: many_to_one
         sql_on: ${revenues.revenue_stream_id} = ${revenue_stream.revenue_stream_id} ;;
+      }
+
+      join: deel_vs_legalpad_revenue {
+        view_label: "REV Deel vs Legalpad Accounting"
+        from: rpt_mobility_deel_vs_legalpad_revenue
+        type: full_outer
+        relationship: many_to_many
+        sql_on: ${revenues.ref_id} = ${deel_vs_legalpad_revenue.transaction_id} ;;
       }
 
 
@@ -773,6 +781,14 @@ explore:  deel_mobility_visa_applicants {
     relationship: one_to_one
     sql_on: ${contract.contract_id} = ${visas.contract_id};;
   }
+
+    join: visa_types {
+    from: deel_mobility_visa_types
+    view_label: "MBP Visa Types"
+    type: full_outer
+    relationship: many_to_one
+    sql_on: ${visas.type_id} = ${visa_types.id};;
+    }
 
   join: visa_applications {
     from: deel_mobility_visa_applications
