@@ -41,28 +41,17 @@ active_organization_payment_terms as (
 
 legal_entities_active_contracts as (
     select
-        t.legal_entity_id, -- revisit: this is pointing directly at source rather than adding this to base_team
-        count(distinct cs.contract_id) as active_contracts
-    from {{ ref('stg_deel_public__contract') }} as cs
-        inner join {{ ref('stg_deel_public__teams') }} as t
-            on cs.team_id = t.team_id
+        teams.legal_entity_id, -- revisit: this is pointing directly at source rather than adding this to base_team
+        count(distinct contract_activity.contract_oid) as active_contracts
+    from
+        {{ ref('int_all_contracts_activation_dates') }} as contract_activity
+        left join {{ ref('stg_deel_public__contract') }} as contracts
+            on contract_activity.contract_oid = contracts.contract_oid
+        inner join {{ ref('stg_deel_public__teams') }} as teams
+            on contracts.team_id = teams.team_id
     where
-        cs.team_id is not null
-        and greatest(cs.client_signed_at, cs.contractor_signed_at) <= current_date
-        and t.legal_entity_id is not null
-        and (cs.client_signed_at is not null and cs.contractor_signed_at is not null) -- contract started
-        and cs.contract_id > 0
-        and (
-            (
-                cs.status in
-                ('in_progress', 'processing_payment', 'waiting_for_client_payment') -- finished or still 'in_progress'
-                and cs.completed_at is null
-            )
-            or (
-                cs.status in ('completed', 'cancelled', 'user_cancelled')
-                and cs.completed_at >= current_date
-            )
-        )
+        contracts.team_id is not null
+        and contract_activity.is_active_now = true
     group by 1
     order by 2 desc
 ),
