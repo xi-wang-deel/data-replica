@@ -14,7 +14,7 @@ navigation:
 
 <html>
 
-<h1> <i><a href="https://deel.cloud.looker.com/explore/product/golden_deel" target="_blank"><img src="http://www.google.com/s2/favicons?domain=www.looker.com" height=16 width=16>Agent Handling Time</a></i> - User Guide </h1>
+<h1> <i><a href="https://deel.cloud.looker.com/explore/product/golden_deel" target="_blank"><img src="http://www.google.com/s2/favicons?domain=www.looker.com" height=16 width=16>Golden Deel</a></i> - User Guide </h1>
 <body>
 
 <nav>
