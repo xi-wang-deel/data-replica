@@ -1,13 +1,13 @@
 import os
+import json
 import logging
 
 from datetime import datetime
-from airflow.models import Variable
 from airflow.decorators import dag, task
 from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
 
 from deel_custom_packages.utils.snowflake_utils import snowflake_connection
-from deel_custom_packages.utils.aws_utils import S3Interface, prep_copy_file
+from deel_custom_packages.utils.aws_utils import S3Interface, prep_copy_file, aws_secret
 from deel_custom_packages.utils.slack_utils import slack_alert
 
 
@@ -27,8 +27,10 @@ def audit_logs():
     @task
     def get_last_target_date() -> str:
         raw_db = os.getenv("SNOWFLAKE_RAW_DB")
-        query = f"select ifnull(max(captured_at), '2021-12-31') " \
-                f"from {raw_db}.public.audit_cdc"
+        query = (
+            f"select ifnull(max(captured_at), '2021-12-31') "
+            f"from {raw_db}.public.audit_cdc"
+        )
         with snowflake_connection() as con:
             date = con.cursor().execute(query).fetchone()[0]
 
@@ -38,9 +40,10 @@ def audit_logs():
     @task
     def get_audit_data_to_s3(last_destination_date: str) -> str:
         import psycopg2
+
         file_path = "/tmp/audit.csv"
         raw_db = os.getenv("SNOWFLAKE_RAW_DB")
-        audit_credentials = Variable.get("audit_db_credentials", deserialize_json=True)
+        audit_credentials = json.loads(aws_secret("AUDIT_DB_CREDENTIALS"))
         query = f"""
         copy(
             select
