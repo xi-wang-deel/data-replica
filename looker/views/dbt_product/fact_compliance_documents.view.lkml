@@ -42,6 +42,12 @@ view: fact_compliance_documents {
     description: "ID of the compliance document PK"
   }
 
+  dimension: type {
+    type: string
+    sql: ${TABLE}.type ;;
+    description: "Type of worker uploading compliance document"
+  }
+
   dimension: requirement_id {
     type: number
     hidden: yes

@@ -122,3 +122,7 @@ models:
       - name: first_rejection_reason_message
         description: |
           {{ doc("int_compliance_documents__first_rejection_reason_message") }}
+
+      - name: type
+        description: |
+          {{ doc("int_compliance_documents__type") }}

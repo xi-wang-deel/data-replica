@@ -13,6 +13,7 @@ with final as (
     select
         file_id,
         requirement_id,
+        type,
         contractor_profile_id,
         file_created_at,
         title,

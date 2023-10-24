@@ -61,3 +61,7 @@ First rejection reason from rejection logs
 {% docs int_compliance_documents__first_rejection_reason_message %}
 First detailed rejection reason from rejection logs
 {% enddocs %}
+
+{% docs int_compliance_documents__type %}
+Type of worker uploading compliance document
+{% enddocs %}
