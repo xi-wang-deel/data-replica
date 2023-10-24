@@ -10,9 +10,19 @@
 }}
 
 with final as (
-    select *
+    select
+        ws.workflow_steps_id,
+        wat.name as action_name,
+        wat.description as action_description,
+        wat.display_name as action_display_name,
+        ws.next_step_id,
+        ws.workflow_steps_oid,
+        ws.is_fully_defined
     from
-        {{ ref('stg_deel_public__hris_workflow_steps') }}
+        {{ ref('stg_deel_public__hris_workflow_steps') }} as ws
+        left join
+            {{ ref('stg_deel_public__hris_workflow_action_types') }} as wat
+            on ws.action = wat.workflow_action_types_id
 )
 
 select * from final
