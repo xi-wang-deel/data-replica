@@ -90,6 +90,7 @@ explore: deel_hr_dynamic_fields {
 }
 
 explore: deel_hr_workflows {
+  view_label: "Workflow"
   from: deel_hr_workflows
   join: organization{
     from: dim_organization
@@ -99,9 +100,24 @@ explore: deel_hr_workflows {
   }
 
   join: deel_hr_workflow_executions {
+    view_label: "Workflow Executions"
     type: left_outer
     relationship: one_to_many
     sql_on: ${deel_hr_workflow_executions.hris_workflow_id} = ${deel_hr_workflows.hris_workflow_id} ;;
+  }
+
+  join: deel_hr_workflow_triggers {
+    view_label: "Workflow Triggers"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${deel_hr_workflows.hris_workflow_id} =  ${deel_hr_workflow_triggers.hris_workflow_id};;
+  }
+
+  join: deel_hr_workflow_actions {
+    view_label: "Workflow Actions"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${deel_hr_workflows.hris_workflow_id} =  ${deel_hr_workflow_actions.hris_workflow_id};;
   }
 }
 
