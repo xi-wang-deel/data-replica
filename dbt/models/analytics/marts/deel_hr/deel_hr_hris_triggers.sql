@@ -10,9 +10,26 @@
 }}
 
 with final as (
-    select *
+    select
+        t.hris_triggers_id,
+        tt.name,
+        tt.description,
+        tt.firing_rule,
+        tt.display_name,
+        tt.parameters,
+        t.hris_workflow_id,
+        t.next_step_id,
+        t.assigned_event,
+        t.offset_direction,
+        t.repeat_interval,
+        t.date_offset,
+        t.is_fully_defined
     from
-        {{ ref('stg_deel_public__hris_triggers') }}
+        {{ ref('stg_deel_public__hris_triggers') }} as t
+        left join
+            {{ ref('stg_deel_public__hris_trigger_types') }} as tt
+            on
+                t.hris_trigger_type_id = tt.trigger_type_id
 )
 
 select * from final
