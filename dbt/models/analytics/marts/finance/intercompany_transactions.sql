@@ -3,8 +3,9 @@
 {{ config(
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = 'treasury',
-    tags = ['daily']
+    schema = 'finance',
+    tags = ['daily'],
+    persist_docs = {'relation': true, 'columns': true}
 ) }}
 
 with buyer as (
