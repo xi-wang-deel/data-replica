@@ -1003,6 +1003,12 @@ explore: golden_deel {
   }
 }
 
+
+explore: fact_compliance_documents {
+  from: fact_compliance_documents
+  view_label: "Compliance Documents"
+}
+
 # VALUE FORMATS
 
 named_value_format: currency_value_format {
