@@ -10,7 +10,6 @@ view: +rpt_mobility_deel_vs_legalpad_revenue {
     fields: [transaction_id,
              stage_name,
              accounting_type,
-             sales_revenue_date,
              revenue_in_usd]
   }
 
