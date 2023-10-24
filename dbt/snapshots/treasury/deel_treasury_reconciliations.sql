@@ -1,7 +1,7 @@
 {% snapshot treasury_reconciliation_snapshot %}
 
 {{ config(
-    tags = ['bi_daily', 'deel_snapshot', 'snapshot'],
+    tags = ['hourly', 'deel_snapshot', 'snapshot'],
     target_schema = 'deel_treasury',
     unique_key = 'reconciliation_id',
     strategy = 'check',
@@ -20,5 +20,4 @@ select
     _fivetran_synced
 from
     {{ source('deel_treasury', 'reconciliations') }}
-where 1 = 2
 {% endsnapshot %}
