@@ -1,7 +1,7 @@
 {{ config(
-    materialized = "table",
-    schema = "zendesk_support",
-    tags = ["zendesk_support"]
+    materialized = 'table',
+    schema = 'zendesk_support',
+    tags = ['zendesk_support']
 ) }}
 
 with zd_users as (
@@ -18,7 +18,7 @@ zd_email_admin_data as (
         min(eor.start_date) as employee_start_date
     from
         zd_users as u
-        left join {{ ref('dim_profile') }} as p
+        left join {{ ref('stg_deel_public__profile') }} as p
             on lower(u.email) = lower(p.email)
         left join {{ ref('stg_deel_public__organizations') }} as org
             on p.last_organization_id = org.organization_id

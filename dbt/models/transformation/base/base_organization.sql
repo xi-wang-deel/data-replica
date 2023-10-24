@@ -6,34 +6,7 @@
     tags = ['hourly'],
 ) }}
 
--- Description:
--- Base table for pulling fields from the organization snapshot.
-
-with first_and_last_paid_invoice_per_org as (
-    select
-        dt.organization_id,
-        min(iff(ins.is_paid = true and ins.type in ('EOR_DEPOSIT', 'SHIELD_DEPOSIT', 'GP_DEPOSIT_STATEMENT'), ins.paid_at, null))::date
-            as first_deposit_date,
-        min(iff(ins.is_paid = true and ins.type = 'PAYMENT', ins.paid_at, null))::date as first_payment_date,
-        max(iff(ins.is_paid = true and ins.type = 'PAYMENT', ins.paid_at, null))::date as last_payment_date,
-        min(ins.first_due_date) as first_due_date
-    from {{ ref('base_invoices') }} as ins
-        inner join {{ ref('stg_deel_public__teams') }} as dt
-            on ins.team_id = dt.team_id
-    group by 1
-),
-
-ea_redlining_enabled_date as (
-    select
-        organization_id,
-        min(updated_at) as ea_redlining_enabled_date
-    from
-        {{ ref('organizations_snapshot') }}
-    where is_ea_redlining_allowed = true
-    group by 1
-),
-
-org_admins as (
+with org_admins as (
     select
         organization_id,
         listagg(distinct email, ', ') as organization_admin_emails
@@ -64,25 +37,6 @@ active_organization_payment_terms as (
     -- it must only return a unique record for each organization
     and netx_status = 'ACTIVE'
     and dbt_valid_to is null
-),
-
-msa_first_client_signature_date as (
-    select
-        dim_team.organization_id,
-        min(a.client_signed_at) as msa_client_first_signature_timestamp
-    from {{ ref('stg_deel_public_eor__eor_addons') }} as a
-        left join analytics.dbt_postgres_rds.dim_team
-            on a.client_team_id = dim_team.team_id
-    where
-        a.addon_type = 'MSA'
-        and a.client_signed_at is not null
-        and a.deel_signed_at is not null
-    group by 1
-),
-
-auto_billing_enabled as (
-    select distinct organization_id
-    from {{ ref('stg_deel_public__auto_billing_configurations') }}
 ),
 
 legal_entities_active_contracts as (
@@ -146,23 +100,157 @@ organization_country_from_legal_entity as (
     qualify row_number() over (partition by organization_id order by cnt desc, country_code asc) = 1
 ),
 
+vitally_accounts as (
+    select
+        vitally_deel_accounts.organization_id,
+        vitally_deel_accounts.is_organization_churned_vitally,
+        vitally_deel_accounts.poc_profile_id,
+        deel_public_profile.first_name as poc_first_name,
+        deel_public_profile.last_name as poc_last_name,
+        deel_public_profile.email as poc_email,
+        deel_public_profile.phone_number as poc_phone_number
+    from
+        {{ ref('stg_vitally_deel__accounts') }} as vitally_deel_accounts
+        left join {{ ref('stg_deel_public__profile') }} as deel_public_profile
+            on vitally_deel_accounts.poc_profile_id = deel_public_profile.profile_id
+),
+
+churn_input as (
+    select
+        fact_revenues_base.organization_id,
+        max(fact_revenues_base.revenue_date) as last_saas_revenue_date
+    from
+        {{ ref('fact_revenues_base') }} as fact_revenues_base
+        inner join {{ ref('int_revenue_stream') }} as revenue_stream
+            on fact_revenues_base.revenue_stream_id = revenue_stream.revenue_stream_id
+    where
+        revenue_stream.is_saas = true
+        and fact_revenues_base.contract_id is not null
+    group by 1
+),
+
+last_churn_month as (
+    select
+        organization_id,
+        max(analysed_month) as max_churn_month
+    from {{ ref('int_churn_and_retention') }}
+    where
+        analysed_month < date_trunc(month, current_date())
+        and organization_activity_type = 'churn'
+    group by 1
+),
+
+org_churn_prediction as (
+    select
+        organization_id,
+        churn_predicted_probability,
+        churn_predicted_at
+    from {{ ref('stg_machine_learning_deel__org_churn_prediction') }}
+    where analysed_month = date_trunc(month, current_date()) - interval '1 month'
+),
+
+ticket_sentiment_indicator as (
+    select
+        organization_id,
+        avg(ticket_sentiment) as average_ticket_sentiment
+    from {{ ref('int_zd_sentiment') }}
+    where created_at >= current_date() - interval '3 months'
+    group by 1
+),
+
+api_usage as (
+    select distinct organization_id
+    from {{ ref('int_datadog_external_api_logs') }}
+),
+
+tier_four_release_tag as (
+    select distinct entity_tags.organization_id
+    from
+        {{ ref('stg_deel_public__entity_tags') }} as entity_tags
+        inner join {{ ref('stg_deel_public__tags') }} as public_tags
+            on entity_tags.tag_id = public_tags.id
+    where
+        public_tags.name = 'Deel HR onboarding - 10% release'
+),
+
+auto_billing_enabled as (
+    select distinct organization_id
+    from {{ ref('stg_deel_public__auto_billing_configurations') }}
+),
+
+first_and_last_paid_invoice_per_org as (
+    select
+        dt.organization_id,
+        min(iff(ins.is_paid = true and ins.type in ('EOR_DEPOSIT', 'SHIELD_DEPOSIT', 'GP_DEPOSIT_STATEMENT'), ins.paid_at, null))::date
+            as first_deposit_date,
+        min(iff(ins.is_paid = true and ins.type = 'PAYMENT', ins.paid_at, null))::date as first_payment_date,
+        max(iff(ins.is_paid = true and ins.type = 'PAYMENT', ins.paid_at, null))::date as last_payment_date,
+        min(ins.first_due_date) as first_due_date
+    from {{ ref('base_invoices') }} as ins
+        inner join {{ ref('stg_deel_public__teams') }} as dt
+            on ins.team_id = dt.team_id
+    group by 1
+),
+
+ea_redlining_enabled_date as (
+    select
+        organization_id,
+        min(updated_at) as ea_redlining_enabled_date
+    from
+        {{ ref('organizations_snapshot') }}
+    where is_ea_redlining_allowed = true
+    group by 1
+),
+
+msa_first_client_signature_date as (
+    select
+        dim_team.organization_id,
+        min(a.client_signed_at) as msa_client_first_signature_timestamp
+    from {{ ref('stg_deel_public_eor__eor_addons') }} as a
+        left join analytics.dbt_postgres_rds.dim_team
+            on a.client_team_id = dim_team.team_id
+    where
+        a.addon_type = 'MSA'
+        and a.client_signed_at is not null
+        and a.deel_signed_at is not null
+    group by 1
+),
+
 final as (
     select
+        -- IDs
         org.organization_id,
         aopt.organization_payment_terms_id,
-        org.created_at,
         org.creator_profile_id,
+        va.poc_profile_id,
+
+        -- Strings
         org.name,
         org.extracted_legal_company_name as legal_company_name,
         replace(replace(coalesce(org.extracted_legal_company_name, org.name), ',', ''), '.', '') as legal_company_name_clean,
         org.extracted_domain as domain,
         org.type,
+        org_admins.organization_admin_emails,
+        org_team_managers.team_manager_emails,
+        coalesce(ocfle.country_code, 'Unknown') as legal_entity_country_code,
+        coalesce(ocfle.province, 'Unknown') as legal_entity_province,
+        coalesce(ocfle.city, 'Unknown') as legal_entity_city,
         org.financial_poc_full_name,
         org.financial_poc_email,
+        va.poc_first_name,
+        va.poc_last_name,
+        va.poc_email,
+        va.poc_phone_number,
         aopt.netx_description,
         aopt.netx_type,
         aopt.netx_status,
         aopt.netx_days_until_payment_due,
+
+        -- Numbers
+        tsi.average_ticket_sentiment,
+        ocp.churn_predicted_probability,
+
+        -- Booleans
         org.has_early_invoice_processing,
         org.is_ea_redlining_allowed,
         org.is_ea_review_allowed,
@@ -172,22 +260,33 @@ final as (
         org.is_offboarding_fee_waived,
         org.has_insights_enabled,
         abe.organization_id is not null as is_auto_billing_enabled,
+        case
+            when ci.last_saas_revenue_date is null then null
+            when date_trunc('month', ci.last_saas_revenue_date) < date_trunc('month', current_timestamp() - interval '2 months') then true
+            else false
+        end as is_churn,
+        va.is_organization_churned_vitally,
+        apiu.organization_id is not null as is_using_api,
+        iff(tfrt.organization_id is not null, true, false) as is_tfour_release,
+
+        -- Dates
         iff(
             falpipo.first_deposit_date is null or falpipo.first_payment_date is null,
             coalesce(falpipo.first_deposit_date, falpipo.first_payment_date),
             least(falpipo.first_deposit_date, falpipo.first_payment_date)
         ) as first_payment_date_including_deposits,
-        falpipo.first_due_date,
         falpipo.first_deposit_date,
         falpipo.first_payment_date,
         falpipo.last_payment_date,
+        ci.last_saas_revenue_date,
+        lcm.max_churn_month,
+
+        -- Timestamps
+        ocp.churn_predicted_at,
+        falpipo.first_due_date,
         ered.ea_redlining_enabled_date,
-        org_admins.organization_admin_emails,
-        org_team_managers.team_manager_emails,
         mfcsd.msa_client_first_signature_timestamp,
-        coalesce(ocfle.country_code, 'Unknown') as legal_entity_country_code,
-        coalesce(ocfle.province, 'Unknown') as legal_entity_province,
-        coalesce(ocfle.city, 'Unknown') as legal_entity_city
+        org.created_at
     from
         {{ ref('stg_deel_public__organizations') }} as org
         left join first_and_last_paid_invoice_per_org as falpipo
@@ -206,6 +305,20 @@ final as (
             on org.organization_id = abe.organization_id
         left join organization_country_from_legal_entity as ocfle
             on org.organization_id = ocfle.organization_id
+        left join vitally_accounts as va
+            on org.organization_id = va.organization_id
+        left join org_churn_prediction as ocp
+            on org.organization_id = ocp.organization_id
+        left join ticket_sentiment_indicator as tsi
+            on org.organization_id = tsi.organization_id
+        left join churn_input as ci
+            on org.organization_id = ci.organization_id
+        left join api_usage as apiu
+            on org.organization_id = apiu.organization_id
+        left join tier_four_release_tag as tfrt
+            on org.organization_id = tfrt.organization_id
+        left join last_churn_month as lcm
+            on org.organization_id = lcm.organization_id
 )
 
 select *

@@ -8,6 +8,7 @@
     persist_docs = {'relation': true, 'columns': true}
 ) }}
 
+--------- First Date CTEs --------------- todo: move this logic to transformation, blocked by lack contracts int_ file with organization
 with first_date_for_organization_profiles_input as ( -- noqa: PRS
     select
         base_team.organization_id,
@@ -70,74 +71,9 @@ first_date_for_organization as (
     order by 1 desc
 ),
 
-legal_entities_active_contracts as (
-    select
-        -- revisit: this is pointing directly at source rather than adding this to base_team
-        public_teams.legal_entity_id,
-        count(distinct public_contract.contract_id) as active_contracts
-    from {{ ref('stg_deel_public__contract') }} as public_contract
-        inner join {{ ref('stg_deel_public__teams') }} as public_teams
-            on public_contract.team_id = public_teams.team_id
-    where
-        public_contract.team_id is not null
-        and greatest(public_contract.client_signed_at, public_contract.contractor_signed_at) <= current_date
-        and public_teams.legal_entity_id is not null
-        -- contract started
-        and (public_contract.client_signed_at is not null and public_contract.contractor_signed_at is not null)
-        and public_contract.contract_id > 0
-        and (
-            (
-                public_contract.status in
-                -- finished or still 'in_progress'
-                ('in_progress', 'processing_payment', 'waiting_for_client_payment')
-                and public_contract.completed_at is null
-            )
-            or (
-                public_contract.status in ('completed', 'cancelled', 'user_cancelled')
-                and public_contract.completed_at >= current_date
-            )
-        )
-    group by 1
-    order by 2 desc
-),
-
-organization_country_from_legal_entity_temp1 as (
-    select
-        dim_legal_entity.organization_id,
-        dim_legal_entity.country_code,
-        dim_legal_entity.province,
-        dim_legal_entity.city,
-        count(*) as cnt,
-        coalesce(sum(legal_entities_active_contracts.active_contracts), 0) as active_contracts
-    from {{ ref('dim_legal_entity') }} as dim_legal_entity
-        left join legal_entities_active_contracts as legal_entities_active_contracts
-            on dim_legal_entity.legal_entity_id = legal_entities_active_contracts.legal_entity_id
-    where dim_legal_entity.country_code is not null
-    group by 1, 2, 3, 4
-),
-
-organization_country_from_legal_entity_temp2 as (
-    select *
-    from
-        organization_country_from_legal_entity_temp1
-    qualify
-        rank() over (partition by organization_id order by active_contracts desc, country_code asc)
-        = 1
-),
-
-organization_country_from_legal_entity as (
-    select
-        organization_id,
-        country_code,
-        province,
-        city
-    from
-        organization_country_from_legal_entity_temp2
-    qualify row_number() over (partition by organization_id order by cnt desc, country_code asc) = 1
-),
-
+--------- Revenue CTEs ---------------
 --fake: revenue generated only in one month, lower than $10, from domains listed by Shuo
-fake_org_definition as (
+fake_org_definition as ( -- todo: check if this field is still utilized and required by the business, if yes more to transformation
     select
         fact_revenues_base.organization_id,
         count(distinct to_char(fact_revenues_base.revenue_date, 'YYYY-MM')) as unique_revenue_months,
@@ -155,20 +91,31 @@ fake_org_definition as (
         and count(distinct to_char(fact_revenues_base.revenue_date, 'YYYY-MM')) = 1
 ),
 
-churn_input as (
+organization_saas_revenue_latest_6months as ( -- saas revenue in usd generated in past 6 months requested by Shuo
     select
-        fact_revenues_base.organization_id,
-        max(fact_revenues_base.revenue_date) as last_saas_revenue_date
-    from
-        {{ ref('fact_revenues_base') }} as fact_revenues_base
-        inner join {{ ref('dim_revenue_stream') }} as dim_revenue_stream
-            on fact_revenues_base.revenue_stream_id = dim_revenue_stream.revenue_stream_id
+        organization_id,
+        round(sum(saas_revenue_in_usd), 2) as saas_revenue_latest_6months
+    from {{ ref('organization_revenues_monthly') }}
     where
-        dim_revenue_stream.is_saas = true
-        and fact_revenues_base.contract_id is not null
+        month_date >= date_trunc(month, current_date) - interval '6 Month'
+        and month_date < date_trunc(month, current_date)
     group by 1
 ),
 
+organization_revenues_monthly_previous as ( -- pull in previous month for comparison revenue values
+    select *
+    from {{ ref('organization_revenues_monthly') }}
+    where month_date = date_trunc(month, current_date) - interval '1 Month'
+),
+
+organization_revenues_monthly_current as ( -- pull in latest month for running total revenues
+    select *
+    from {{ ref('organization_revenues_monthly') }}
+    where is_latest_month = true
+),
+
+
+--------- Contract CTEs ---------------
 contracts_input as (
     select
         fact_contracts.organization_id,
@@ -190,19 +137,36 @@ contracts_input as (
     group by 1
 ),
 
-expected_contracts_from_opptys as (
+active_contract_stats as (
     select
-        account_id,
-        sum(expected_contractors) as sum_expected_contractors,
-        sum(expected_shield) as sum_expected_shield,
-        sum(expected_ftes) as sum_expected_ftes
-    from {{ ref('active_salesforce_opportunities') }}
+        all_contracts_activity.organization_id,
+        count(distinct all_contracts_activity.contract_id) as count_total_contracts_active,
+        count(distinct case when all_contracts_activity.contract_type_main = 'eor' then all_contracts_activity.contract_oid end)
+            as count_eor_contracts_active,
+        count(distinct case when all_contracts_activity.contract_type_group = 'milestone' then all_contracts_activity.contract_oid end)
+            as count_milestone_contracts_active,
+        count(distinct case when all_contracts_activity.contract_type_group = 'fixed' then all_contracts_activity.contract_oid end)
+            as count_fixed_contracts_active,
+        count(distinct case when all_contracts_activity.contract_type_group = 'payg' then all_contracts_activity.contract_oid end)
+            as count_payg_contracts_active,
+        count(
+            distinct case
+                when all_contracts_activity.contract_type_main = 'ic' and all_contracts_activity.is_shielded then all_contracts_activity.contract_oid
+            end
+        ) as count_shielded_contracts_active,
+        count(distinct case when all_contracts_activity.contract_type_group = 'hris' then all_contracts_activity.contract_oid end)
+            as count_hris_contracts_active,
+        count(distinct case when all_contracts_activity.contract_type_group = 'gp' then all_contracts_activity.contract_oid end)
+            as count_gp_contracts_active,
+        count(distinct case when fact_contracts.has_work_visa = true then all_contracts_activity.contract_oid end)
+            as count_total_contracts_active_w_work_visa
+    from {{ ref('all_contracts_activity') }} as all_contracts_activity
+        inner join {{ ref('fact_contracts') }} as fact_contracts
+            on all_contracts_activity.contract_oid = fact_contracts.contract_oid
     where
-        expected_contractors > 0
-        or expected_shield > 0
-        or expected_ftes > 0
+        to_char(all_contracts_activity.date, 'YYYY-MM') = to_char(current_timestamp(), 'YYYY-MM')
+        and all_contracts_activity.is_month_last_day_or_now = 1
     group by 1
-    order by 1
 ),
 
 sales_crediting_window_input as ( -- DTSD-282
@@ -240,63 +204,23 @@ sales_crediting_window_input as ( -- DTSD-282
     group by 1
 ),
 
-active_contract_stats as (
+--------- Salesforce CTEs ---------------
+expected_contracts_from_opptys as (
     select
-        all_contracts_activity.organization_id,
-        count(distinct all_contracts_activity.contract_id) as count_total_contracts_active,
-        count(distinct case when all_contracts_activity.contract_type_main = 'eor' then all_contracts_activity.contract_oid end)
-            as count_eor_contracts_active,
-        count(distinct case when all_contracts_activity.contract_type_group = 'milestone' then all_contracts_activity.contract_oid end)
-            as count_milestone_contracts_active,
-        count(distinct case when all_contracts_activity.contract_type_group = 'fixed' then all_contracts_activity.contract_oid end)
-            as count_fixed_contracts_active,
-        count(distinct case when all_contracts_activity.contract_type_group = 'payg' then all_contracts_activity.contract_oid end)
-            as count_payg_contracts_active,
-        count(
-            distinct case
-                when all_contracts_activity.contract_type_main = 'ic' and all_contracts_activity.is_shielded then all_contracts_activity.contract_oid
-            end
-        ) as count_shielded_contracts_active,
-        count(distinct case when all_contracts_activity.contract_type_group = 'hris' then all_contracts_activity.contract_oid end)
-            as count_hris_contracts_active,
-        count(distinct case when all_contracts_activity.contract_type_group = 'gp' then all_contracts_activity.contract_oid end)
-            as count_gp_contracts_active,
-        count(distinct case when fact_contracts.has_work_visa = true then all_contracts_activity.contract_oid end)
-            as count_total_contracts_active_w_work_visa
-    from {{ ref('all_contracts_activity') }} as all_contracts_activity
-        inner join {{ ref('fact_contracts') }} as fact_contracts
-            on all_contracts_activity.contract_oid = fact_contracts.contract_oid
+        account_id,
+        sum(expected_contractors) as sum_expected_contractors,
+        sum(expected_shield) as sum_expected_shield,
+        sum(expected_ftes) as sum_expected_ftes
+    from {{ ref('active_salesforce_opportunities') }}
     where
-        to_char(all_contracts_activity.date, 'YYYY-MM') = to_char(current_timestamp(), 'YYYY-MM')
-        and all_contracts_activity.is_month_last_day_or_now = 1
+        expected_contractors > 0
+        or expected_shield > 0
+        or expected_ftes > 0
     group by 1
+    order by 1
 ),
 
-vitally_accounts as (
-    select
-        vitally_deel_accounts.organization_id,
-        vitally_deel_accounts.is_organization_churned_vitally,
-        vitally_deel_accounts.poc_profile_id,
-        deel_public_profile.first_name as poc_first_name,
-        deel_public_profile.last_name as poc_last_name,
-        deel_public_profile.email as poc_email,
-        deel_public_profile.phone_number as poc_phone_number
-    from
-        {{ ref('stg_vitally_deel__accounts') }} as vitally_deel_accounts
-        left join {{ ref('stg_deel_public__profile') }} as deel_public_profile
-            on vitally_deel_accounts.poc_profile_id = deel_public_profile.profile_id
-),
-
-tier_four_release_tag as (
-    select distinct entity_tags.organization_id
-    from
-        {{ ref('stg_deel_public__entity_tags') }} as entity_tags
-        inner join {{ ref('stg_deel_public__tags') }} as public_tags
-            on entity_tags.tag_id = public_tags.id
-    where
-        public_tags.name = 'Deel HR onboarding - 10% release'
-),
-
+--------- Integration CTEs ---------------
 connected_integrations as (
     select
         organization_id,
@@ -313,6 +237,7 @@ connected_integrations as (
     group by 1
 ),
 
+--------- MISC CTEs -------------
 org_ic_discount_end_dates as ( -- latest IC discount end date per org
     select
         organization_id,
@@ -320,11 +245,6 @@ org_ic_discount_end_dates as ( -- latest IC discount end date per org
     from {{ ref('fact_saas_fees') }}
     where type = 'per_contract'
     group by 1
-),
-
-api_usage as (
-    select distinct organization_id
-    from {{ ref('int_datadog_external_api_logs') }}
 ),
 
 roots_engage_status as (
@@ -347,63 +267,6 @@ roots_engage_status as (
         = 1
 ),
 
-last_churn_month as (
-    select
-        organization_id,
-        max(analysed_month) as max_churn_month
-    from {{ ref('int_churn_and_retention') }}
-    where
-        analysed_month < date_trunc(month, current_date())
-        and organization_activity_type = 'churn'
-    group by 1
-),
-
-org_churn_prediction as (
-    select
-        organization_id,
-        churn_predicted_probability,
-        churn_predicted_at
-    from {{ ref('stg_machine_learning_deel__org_churn_prediction') }}
-    where analysed_month = date_trunc(month, current_date()) - interval '1 month'
-),
-
-ticket_sentiment_indicator as (
-    select
-        organization_id,
-        avg(ticket_sentiment) as average_ticket_sentiment
-    from {{ ref('int_zd_sentiment') }}
-    where created_at >= current_date() - interval '3 months'
-    group by 1
-),
-
--- saas revenue in usd generated in past 6 months requested by Shuo
-organization_saas_revenue_latest_6months as (
-    select
-        fact_revenues_base.organization_id,
-        sum(fact_revenues_base.revenue_in_usd) as saas_revenue_latest_6months
-    from
-        {{ ref('fact_revenues_base') }} as fact_revenues_base
-        left join {{ ref('dim_revenue_stream') }} as dim_revenue_stream
-            on fact_revenues_base.revenue_stream_id = dim_revenue_stream.revenue_stream_id
-    where
-        dim_revenue_stream.is_saas = true
-        and fact_revenues_base.revenue_date >= date_trunc(month, current_date) - interval '6 Month'
-        and fact_revenues_base.revenue_date < date_trunc(month, current_date)
-    group by 1
-),
-
-organization_revenues_monthly_previous as ( -- pull in previous month for comparison revenue values
-    select *
-    from {{ ref('organization_revenues_monthly') }}
-    where month_date = date_trunc(month, current_date) - interval '1 Month'
-),
-
-organization_revenues_monthly_current as ( -- pull in latest month for running total revenues
-    select *
-    from {{ ref('organization_revenues_monthly') }}
-    where is_latest_month = true
-),
-
 final as (
     select distinct
 
@@ -414,7 +277,7 @@ final as (
         sf_account_active_accounts.csm_id,
         sf_account_active_accounts.sf_onboarding_manager_id, -- OBM field CS
         sf_account_active_accounts.main_poc_id as sf_main_poc_id,
-        vitally_accounts.poc_profile_id,
+        base_organization.poc_profile_id,
         base_organization.organization_payment_terms_id,
 
         -- Strings
@@ -429,9 +292,9 @@ final as (
         sf_account_active_accounts.account_type,
         sf_account_active_accounts.website,
         sf_account_active_accounts.billing_country_code,
-        coalesce(organization_country_from_legal_entity.country_code, 'Unknown') as legal_entity_country_code,
-        coalesce(organization_country_from_legal_entity.province, 'Unknown') as legal_entity_province,
-        coalesce(organization_country_from_legal_entity.city, 'Unknown') as legal_entity_city,
+        base_organization.legal_entity_country_code,
+        base_organization.legal_entity_province,
+        base_organization.legal_entity_city,
         sf_account_active_accounts.source,
         sf_account_active_accounts.company_segment,
         coalesce(sf_account_active_accounts.company_size_segment, 'No SF Data') as company_size_segment,
@@ -446,10 +309,10 @@ final as (
         sf_alliance_manager_users.user_name as alliance_manager,
         base_organization.financial_poc_full_name,
         base_organization.financial_poc_email,
-        vitally_accounts.poc_first_name,
-        vitally_accounts.poc_last_name,
-        vitally_accounts.poc_email,
-        vitally_accounts.poc_phone_number,
+        base_organization.poc_first_name,
+        base_organization.poc_last_name,
+        base_organization.poc_email,
+        base_organization.poc_phone_number,
         salesforce_accounts.credit_control_email,
         sf_account_active_accounts.cs_customer_tier,
         sf_account_active_accounts.main_poc_territory,
@@ -503,8 +366,8 @@ final as (
 
         -- Numbers
         datediff('months', base_organization.first_payment_date_including_deposits, current_date()) as org_age_in_months,
-        ticket_sentiment_indicator.average_ticket_sentiment,
-        org_churn_prediction.churn_predicted_probability,
+        base_organization.average_ticket_sentiment,
+        base_organization.churn_predicted_probability,
         -- Active Contracts Stats
         active_contract_stats.count_total_contracts_active,
         active_contract_stats.count_eor_contracts_active,
@@ -562,18 +425,14 @@ final as (
         base_organization.is_offboarding_fee_waived,
         base_organization.is_auto_billing_enabled,
         base_organization.has_insights_enabled,
-        vitally_accounts.is_organization_churned_vitally,
+        base_organization.is_organization_churned_vitally,
         connected_integrations.has_integration,
         connected_integrations.has_active_integration,
         iff(fake_org_definition.organization_id is not null, true, false) as is_fake_org,
-        case
-            when churn_input.last_saas_revenue_date is null then null
-            when date_trunc('month', churn_input.last_saas_revenue_date) < date_trunc('month', current_timestamp() - interval '2 months') then true
-            else false
-        end as is_churn,
+        base_organization.is_churn,
         iff(contracts_input.eor_contracts_healthcare_offered_count > 0, true, false) as was_eor_healthcare_ever_offered,
-        iff(tier_four_release_tag.organization_id is not null, true, false) as is_tfour_release,
-        api_usage.organization_id is not null as is_using_api,
+        base_organization.is_tfour_release,
+        base_organization.is_using_api,
 
         -- Dates
         base_organization.first_payment_date_including_deposits,
@@ -583,8 +442,8 @@ final as (
         org_ic_discount_end_dates.max_discount_ic_end_at,
         sales_crediting_window_input.crediting_window_start_dt,
         connected_integrations.min_integration_date,
-        churn_input.last_saas_revenue_date,
-        last_churn_month.max_churn_month,
+        base_organization.last_saas_revenue_date,
+        base_organization.max_churn_month,
 
         -- Timestamps
         base_organization.deel_hr_access_status_changed_at,
@@ -592,7 +451,7 @@ final as (
         base_organization.ea_redlining_enabled_date,
         base_organization.msa_client_first_signature_timestamp,
         sf_account_active_accounts.target_first_payment_date as pts_target_first_payment_date,
-        org_churn_prediction.churn_predicted_at,
+        base_organization.churn_predicted_at,
         coalesce(first_date_for_organization.first_org_date, base_organization.created_at) as created_date
 
         -- Semi Structured Data
@@ -622,14 +481,10 @@ final as (
             on
                 base_organization.organization_id = first_date_for_organization.organization_id
                 and first_date_for_organization.first_org_date is not null
-        left join organization_country_from_legal_entity
-            on base_organization.organization_id = organization_country_from_legal_entity.organization_id
         left join fake_org_definition
             on base_organization.organization_id = fake_org_definition.organization_id
         left join organization_saas_revenue_latest_6months
             on base_organization.organization_id = organization_saas_revenue_latest_6months.organization_id
-        left join churn_input
-            on base_organization.organization_id = churn_input.organization_id
         left join contracts_input
             on base_organization.organization_id = contracts_input.organization_id
         left join expected_contracts_from_opptys
@@ -642,24 +497,12 @@ final as (
             on base_organization.organization_id = organization_revenues_monthly_previous.organization_id
         left join organization_revenues_monthly_current
             on base_organization.organization_id = organization_revenues_monthly_current.organization_id
-        left join vitally_accounts
-            on base_organization.organization_id = vitally_accounts.organization_id
-        left join tier_four_release_tag
-            on base_organization.organization_id = tier_four_release_tag.organization_id
         left join connected_integrations
             on base_organization.organization_id = connected_integrations.organization_id
-        left join api_usage
-            on base_organization.organization_id = api_usage.organization_id
         left join roots_engage_status
             on base_organization.organization_id = roots_engage_status.organization_id
         left join org_ic_discount_end_dates
             on base_organization.organization_id = org_ic_discount_end_dates.organization_id
-        left join last_churn_month
-            on base_organization.organization_id = last_churn_month.organization_id
-        left join org_churn_prediction
-            on base_organization.organization_id = org_churn_prediction.organization_id
-        left join ticket_sentiment_indicator
-            on base_organization.organization_id = ticket_sentiment_indicator.organization_id
 )
 
 select *

@@ -34,7 +34,7 @@ client_to_org as (
         te.team_id,
         org.organization_id
     from
-        {{ ref('dim_profile') }} as p
+        {{ ref('stg_deel_public__profile') }} as p
         left join {{ ref('dim_team_profiles') }} as tp on p.profile_id = tp.profile_id
         left join {{ ref('dim_team') }} as te on tp.team_id = te.team_id
         left join {{ ref('stg_deel_public__organizations') }} as org on org.organization_id = te.organization_id
@@ -50,7 +50,7 @@ tickets_client as (
     from
         tickets as t
         -- Join on email although not unique identifier, so this is one-to-many
-        left join {{ ref('dim_profile') }} as p on p.email = t.submitter_email
+        left join {{ ref('stg_deel_public__profile') }} as p on p.email = t.submitter_email
         left join client_to_org as cl on p.profile_id = cl.profile_id
     where
         cl.organization_id is not null
@@ -67,7 +67,7 @@ tickets_contractor as (
     from
         tickets as t
         -- Join on email although not unique identifier, so this is one-to-many
-        left join {{ ref('dim_profile') }} as p on p.email = t.submitter_email
+        left join {{ ref('stg_deel_public__profile') }} as p on p.email = t.submitter_email
         left join {{ ref('stg_deel_public__contract') }} as c on c.contractor_profile_id = p.profile_id
         left join client_to_org as cl on c.team_id = cl.team_id
     where
@@ -80,7 +80,7 @@ final as (
     select * from tickets_client
     union all
     select * from tickets_contractor
-    order by ticket_id
+    order by 1
 )
 
 select *
