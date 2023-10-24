@@ -1,0 +1,18 @@
+version: 2
+
+models:
+  - name: stg_deel_public__invoicing_service_invoices
+    description: |
+      Data Owner: Bohdan Karasov, Connectivity & Fintech
+      
+      Slack Channel ID: C05BE04PLTF
+
+      DEV Owner: Maksim Kobozev, Invoices Team
+
+      Staging file for the deel_public.invoicing_service_invoices source, table to save relation between invoices created in Backend DB and Invoicing DB.
+
+    columns:
+      - name: invoice_id
+        tests:
+          - unique
+          - not_null

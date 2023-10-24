@@ -217,3 +217,4 @@ sources:
       - name: eor_quote_rejections
       - name: emailtemplates
       - name: database_model_details
+      - name: invoicing_service_invoices

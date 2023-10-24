@@ -3858,12 +3858,6 @@ The date at which the request for this specific approver was approved
 The date at which the request for this specific approver was rejected
 {% enddocs %}
 
-
-
-
-
-
-
 # stg_deel_public__database_model_details
 
 {% docs stg_deel_public_database_model_details__id %}
@@ -3892,4 +3886,22 @@ Data type of given column
 
 {% docs stg_deel_public_database_model_details__comment %}
 Description provided for the column
+{% enddocs %}
+
+# stg_deel_public__invoicing_service_invoices
+
+{% docs stg_deel_public__invoicing_service_invoices__invoice_id %}
+The id of the Backend invoice
+{% enddocs %}
+
+{% docs stg_deel_public__invoicing_service_invoices__invoicing_service_invoice_id %}
+The id of the Invoicing Service invoice
+{% enddocs %}
+
+{% docs stg_deel_public__invoicing_service_invoices__is_created_via_interface %}
+Is the invoice was created using Invoicing SDK interface
+{% enddocs %}
+
+{% docs stg_deel_public__invoicing_service_invoices__is_issued_via_interface %}
+Is the invoice was issued using Invoicing SDK interface
 {% enddocs %}
