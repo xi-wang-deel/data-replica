@@ -257,6 +257,31 @@ view: intercompany_transactions {
     drill_fields: [detail*]
   }
 
+  measure: sum_buyer_fixed_fee_usd {
+    type: sum
+    sql: ${buyer_fixed_fee_usd} ;;
+  }
+
+  measure: sum_receiver_fixed_fee_usd {
+    type: sum
+    sql: ${receiver_fixed_fee_usd} ;;
+  }
+
+  measure: sum_total_cost_usd {
+    type: sum
+    sql: ${total_costs_usd} ;;
+  }
+
+  measure: sum_unreconciled_amount_usd {
+    type: sum
+    sql: ${unrec_amount_usd} ;;
+  }
+
+  measure: sum_conversion_fx_impact_receiver_usd {
+    type: sum
+    sql: ${conversion_fx_impact_receiver_usd} ;;
+  }
+
 #}
 
 }
