@@ -1,4 +1,4 @@
--- hris_workflow_steps.sql
+-- hris_workflow_actions.sql
 
 {{
   config(
@@ -11,13 +11,14 @@
 
 with final as (
     select
-        ws.workflow_steps_id,
+        ws.workflow_steps_id as workflow_action_id,
         wat.name as action_name,
         wat.description as action_description,
         wat.display_name as action_display_name,
         ws.next_step_id,
-        ws.workflow_steps_oid,
-        ws.is_fully_defined
+        ws.workflow_steps_oid as workflow_action_oid,
+        ws.is_fully_defined,
+        ws.hris_workflow_id
     from
         {{ ref('stg_deel_public__hris_workflow_steps') }} as ws
         left join
