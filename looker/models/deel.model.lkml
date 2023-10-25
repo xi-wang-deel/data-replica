@@ -25,6 +25,8 @@ include: "../views/dbt_contracts/*.view.lkml"
 include: "../views/dbt_deel_framework/*.view.lkml"
 include: "../views/dbt_product/global_payroll/*/*.view.lkml"
 include: "../views/dbt_machine_learning/fincrime_risk_scoring_contractor.view.lkml"
+include: "../views/dbt_deel_extra/base/*.view.lkml"
+include: "../views/dbt_deel_extra/refined/*.view.lkml"
 #include: "../views/dbt_zendesk/*.view.lkml"
 
 ################
@@ -1005,6 +1007,24 @@ explore: travel_insurance_activity {
   }
 }
 
+explore: provided_equipments {
+  view_label: "» Provided Equipments"
+  join: provided_equipment_count_per_org {
+    view_label: "Average Equipment Count per Organization"
+    type:  left_outer
+    relationship: many_to_one
+    sql_on: ${provided_equipments.organization_id} = ${provided_equipment_count_per_org.provided_equipments_organization_id} ;;
+  }
+  join: provided_equipment_count_per_contract {
+    view_label: "Average Equipment Count per Contract"
+    type:  left_outer
+    relationship: many_to_one
+    sql_on: ${provided_equipments.contract_id} = ${provided_equipment_count_per_contract.provided_equipments_contract_id} ;;
+  }
+
+}
+
+
 explore: equipment_activity {
   label: "Equipment Activity"
   view_label: "Equipment Activity"
@@ -1016,6 +1036,7 @@ explore: equipment_activity {
     sql_on: ${equipment_activity.any_equipment_contract_id} = ${fact_contracts.contract_id} ;;
   }
 }
+
 
 explore: dpa_activity {
   label: "DPA Activity"

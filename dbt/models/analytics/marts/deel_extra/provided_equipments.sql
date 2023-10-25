@@ -4,7 +4,8 @@
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'deel_extra',
-    tags = ['daily']
+    tags = ['daily'],
+    persist_docs = {"relation": true, "columns": true}
 ) }}
 
 with final as (
@@ -44,13 +45,13 @@ with final as (
         e.updated_at,
         e.deleted_at,
         e.lost_at
-    from {{ ref('stg_deel_public__equipments') }} e
-        left join {{ ref('stg_deel_public__equipment_to_contracts') }} etc
+    from {{ ref('stg_deel_public__equipments') }} as e
+        left join {{ ref('stg_deel_public__equipment_to_contracts') }} as etc
             on e.equipment_id = etc.equipment_id
-        left join {{ ref('stg_deel_public__equipment_contracts') }} ec
+        left join {{ ref('stg_deel_public__equipment_contracts') }} as ec
             on etc.equipment_contract_id = ec.equipment_contract_id
-        left join {{ ref('fact_contracts') }} f
-            on f.contract_id = ec.contract_id
+        left join {{ ref('fact_contracts') }} as f
+            on ec.contract_id = f.contract_id
 )
 
 select * from final
