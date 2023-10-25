@@ -1,7 +1,6 @@
 version: 2
 
 sources:
-
   - name: heap
     database: raw
     schema: heap_backup

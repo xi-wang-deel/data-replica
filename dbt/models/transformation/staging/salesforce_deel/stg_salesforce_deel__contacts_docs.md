@@ -124,6 +124,11 @@ The date of the last demo, could be in the past or future. Note that the name is
 in case of multiples, but we use naming consistent with Salesforce definitions
 {% enddocs %}
 
+{% docs stg_salesforce_deel_contacts__first_demo_occurred_date %}
+The date of the first demo for a contact, can't be altered manually on Salesforce. Entries will be deleted and updated 
+automatically if a demo is cancelled/rescheduled
+{% enddocs %}
+
 {% docs stg_salesforce_deel_contacts__nurtured_at %}
 The last time the lead reached nurture status (overwritten if it happens multiple times)
 {% enddocs %}

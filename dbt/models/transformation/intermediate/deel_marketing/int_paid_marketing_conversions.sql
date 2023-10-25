@@ -31,18 +31,25 @@ aggregated as (
         end as iso_country_code_2,
         sum(attribution.prospect_multiplier) as num_prospects,
         sum(attribution.prospect_multiplier * attribution.marketing_qualified) as num_marketing_qualified,
-        sum(attribution.prospect_multiplier * attribution.demo_booked) as num_demo_booked,
+        sum(attribution.prospect_multiplier * attribution.demo_occurred) as num_demo_occurred,
         sum(attribution.prospect_multiplier * attribution.sales_working) as num_sales_working,
         sum(attribution.downloads) as num_downloads,
 
         sum(attribution.opportunity_multiplier) as num_opportinities,
         sum(attribution.opportunity_multiplier * attribution.sales_qualified) as num_sales_qualified,
-        sum(attribution.opportunity_multiplier * attribution.closed_won) as num_closed_won
+        sum(attribution.opportunity_multiplier * attribution.closed_won) as num_closed_won,
+        sum(attribution.opportunity_multiplier * attribution.forecasted_revenue) as forecasted_revenue,
+        sum(attribution.opportunity_multiplier * attribution.realized_revenue) as realized_revenue
     from
         attribution
         left join dim_country
             on attribution.prospect_country_name = dim_country.name
-    where attribution.utm_medium in ('article', 'display', 'native-ads', 'paid-company-listing', 'paid-content-syndication', 'paid-listicle', 'paid-lead-buy', 'paid-search', 'paid-social', 'paid-video', 'podcast', 'sponsored-newsletter', 'sponsored-post')
+    where
+        attribution.utm_medium in (
+            'article', 'display', 'native-ads', 'paid-company-listing', 'paid-content-syndication', 'paid-listicle',
+            'paid-lead-buy', 'paid-search', 'paid-social', 'paid-video', 'podcast', 'sponsored-newsletter',
+            'sponsored-post', 'print-ad'
+        )
     {{ dbt_utils.group_by(n=6) }}
 ),
 

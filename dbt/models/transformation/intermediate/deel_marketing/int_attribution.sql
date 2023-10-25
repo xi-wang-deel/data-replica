@@ -36,7 +36,7 @@ select
     prospects.amplitude_session_id,
     prospects.salesforce_campaign_id,
 
-    -- Sources
+    -- Strings
     prospects.utm_medium,
     prospects.utm_source,
     prospects.utm_campaign,
@@ -55,31 +55,30 @@ select
     prospects.prospect_company_size,
     prospects.prospect_company_size_segment,
     prospects.touchpoint_source,
+    prospects.touchpoint_category,
     opportunities.opportunity_name,
     opportunities.opportunity_type,
 
-    -- Other touchpoint info
+    -- Numerics
     prospects.days_since_last_touch,
-
-    -- Attribution Multipliers
     1.0 * prospects.multiplier
     / coalesce(opportunities_by_touchpoint.num_opportunities_divider, 1) as prospect_multiplier,
     opportunities.multiplier as opportunity_multiplier,
-
-    -- Conversions
     prospects.marketing_qualified,
-    prospects.demo_booked,
+    prospects.demo_occurred,
     prospects.sales_working,
     opportunities.sales_qualified,
     opportunities.closed_won,
     prospects.downloads,
+    opportunities.forecasted_revenue,
+    opportunities.realized_revenue,
 
     -- Timestamps
     prospects.touched_at,
     prospects.prospect_created_at,
     prospects.marketing_qualified_at,
     prospects.sales_working_at,
-    prospects.first_demo_date,
+    prospects.first_demo_occurred_date,
     opportunities.opportunity_created_at,
     opportunities.sales_qualified_date,
     opportunities.opportunity_close_date

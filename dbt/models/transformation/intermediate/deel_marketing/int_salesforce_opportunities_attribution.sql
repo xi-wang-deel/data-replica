@@ -30,8 +30,11 @@ opportunities as (
         opportunity_created_at,
         sales_qualified_date,
         opportunity_close_date,
-        iff(sales_qualified_date is not null or stage_name in ('Closed Lost'), 1, 0) as sales_qualified, --temp solution, until sfdc data is fixed. TO DO: revert before 1st of November
-        iff(opportunity_close_date is not null and stage_name = 'Closed Won', 1, 0) as closed_won
+        --temp solution, until sfdc data is fixed. TO DO: revert before 1st of November
+        iff(sales_qualified_date is not null or stage_name in ('Closed Lost'), 1, 0) as sales_qualified,
+        iff(opportunity_close_date is not null and stage_name = 'Closed Won', 1, 0) as closed_won,
+        closed_won_arr_forecast as forecasted_revenue,
+        realized_revenue
     from opportunities_base
 ),
 
@@ -52,32 +55,44 @@ touchpoints_opportunities as (
         opportunities.opportunity_type,
         opportunities.opportunity_created_at,
         opportunities.sales_qualified,
-        opportunities.closed_won
+        opportunities.closed_won,
+        opportunities.forecasted_revenue,
+        opportunities.realized_revenue
+
     from
         touchpoints
         left join contact_roles_distinct
             on touchpoints.contact_id = contact_roles_distinct.contact_id
         left join opportunities
             on contact_roles_distinct.opportunity_id = opportunities.opportunity_id
-        left join prospects prospects_contacts
-            on touchpoints.contact_id is not null
-            and touchpoints.contact_id = prospects_contacts.contact_id
-        left join prospects prospects_leads
-            on touchpoints.contact_id is null
-            and touchpoints.lead_id = prospects_leads.lead_id
+        left join prospects as prospects_contacts
+            on
+                touchpoints.contact_id is not null
+                and touchpoints.contact_id = prospects_contacts.contact_id
+        left join prospects as prospects_leads
+            on
+                touchpoints.contact_id is null
+                and touchpoints.lead_id = prospects_leads.lead_id
 
-        where
-        touchpoints.touched_at > dateadd('days',
-                                         -90,
-                                         coalesce(prospects_contacts.prospect_created_at,
-                                                  prospects_leads.prospect_created_at)
-                                         )
-        and touchpoints.touched_at < dateadd('hour',
-                                             1,
-                                             coalesce(prospects_contacts.sales_working_at,
-                                                      prospects_leads.sales_working_at,
-                                                      current_timestamp)
-                                             )
+    where
+        touchpoints.touched_at > dateadd(
+            'days',
+            -90,
+            coalesce(
+                prospects_contacts.prospect_created_at,
+                prospects_leads.prospect_created_at
+            )
+        )
+        and
+        touchpoints.touched_at < dateadd(
+            'day',
+            1,
+            coalesce(
+                prospects_contacts.first_demo_occurred_date,
+                prospects_leads.first_demo_occurred_date,
+                current_timestamp
+            )
+        )
 ),
 
 
@@ -94,7 +109,8 @@ with_first_touch_boost as (
     select
         *,
         sum(event_rank_asc) over (partition by opportunity_id) as total_rank,
-        case when event_rank_asc = 1 then 2
+        case
+            when event_rank_asc = 1 then 2
             else event_rank_asc
         end as unweighted_position_decay
     from with_rank
@@ -103,7 +119,8 @@ with_first_touch_boost as (
 with_attribution as (
     select
         *,
-        case when num_touches = 1 then 1.0
+        case
+            when num_touches = 1 then 1.0
             when event_rank_asc = 1 or event_rank_desc = 1 then 0.5
             else 0.0
         end as fifty_fifty_multiplier,
@@ -121,13 +138,13 @@ final as (
         opportunity_name,
         opportunity_type,
 
-        -- Attribution multipliers
+        -- Numerics
         fifty_fifty_multiplier,
         multiplier,
-
-        -- Conversions
         sales_qualified,
         closed_won,
+        forecasted_revenue,
+        realized_revenue,
 
         -- Milestones
         opportunity_created_at,

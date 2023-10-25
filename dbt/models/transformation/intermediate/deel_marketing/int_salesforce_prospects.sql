@@ -28,96 +28,111 @@ opportunities as (
 
 contact_opportunity as (
     select
-        c.contact_id,
-        o.*,
+        contact_roles.contact_id,
+        opportunities.*,
         case
-            when o.stage_name = 'Closed Won' then 2
-            when o.sales_qualified_date is not null then 1
+            when opportunities.stage_name = 'Closed Won' then 2
+            when opportunities.sales_qualified_date is not null then 1
             else 0
         end as priority,
-        case when c.contact_id = o.opportunity_main_contact_id then 1 else 0 end as main_contact
-    from contact_roles as c
-        inner join opportunities as o
-            on c.opportunity_id = o.opportunity_id
+        case when contact_roles.contact_id = opportunities.opportunity_main_contact_id then 1 else 0 end as main_contact
+    from
+        contact_roles
+        inner join opportunities
+            on contact_roles.opportunity_id = opportunities.opportunity_id
     qualify row_number() over (
-        partition by c.contact_id order by priority desc, main_contact desc, o.opportunity_created_at asc
+        partition by contact_roles.contact_id
+        order by priority desc, main_contact desc, opportunities.opportunity_created_at asc
     ) = 1
 ),
 
 lead_contact as (
     select
         -- IDs
-        c.contact_id,
-        l.lead_id,
-        co.account_id,
-        coalesce(c.hubspot_id, l.hubspot_id) as hubspot_id,
-        coalesce(c.owner_id, l.owner_id) as prospect_owner_id,
-        coalesce(c.heap_id, l.heap_id) as heap_id,
-        coalesce(c.amplitude_device_id, l.amplitude_device_id) as amplitude_device_id,
-        coalesce(c.amplitude_session_id, l.amplitude_session_id) as amplitude_session_id,
+        contacts.contact_id,
+        leads.lead_id,
+        contact_opportunity.account_id,
+        coalesce(contacts.hubspot_id, leads.hubspot_id) as hubspot_id,
+        coalesce(contacts.owner_id, leads.owner_id) as prospect_owner_id,
+        coalesce(contacts.heap_id, leads.heap_id) as heap_id,
+        coalesce(contacts.amplitude_device_id, leads.amplitude_device_id) as amplitude_device_id,
+        coalesce(contacts.amplitude_session_id, leads.amplitude_session_id) as amplitude_session_id,
 
         -- Strings
-        coalesce(c.email, l.email) as prospect_email,
-        coalesce(c.name, l.name) as prospect_name,
-        coalesce(c.title, l.title) as prospect_title,
-        coalesce(c.phone, l.phone) as prospect_phone_number,
-        coalesce(c.lead_source, l.lead_source) as lead_source,
-        coalesce(c.lead_source_type, l.lead_source_type) as lead_source_type,
-        coalesce(c.lead_source_details, l.lead_source_details) as lead_source_details,
-        coalesce(c.lead_source_assets, l.lead_source_assets) as lead_source_assets,
-        coalesce(c.partner_lead_source, l.partner_lead_source) as partner_lead_source,
-        coalesce(c.inbound_product_interest, l.inbound_product_interest) as inbound_product_interest,
-        coalesce(c.status, l.status) as prospect_status,
-        coalesce(c.sub_status, l.sub_status) as prospect_sub_status,
-        coalesce(c.status_details, l.status_details) as prospect_status_details,
-        co.opportunity_type,
-        l.industry as prospect_company_industry,
-        coalesce(c.country_name, l.country_name) as prospect_country_name,
-        l.company as prospect_company,
-        l.website as prospect_company_website,
+        coalesce(contacts.email, leads.email) as prospect_email,
+        coalesce(contacts.name, leads.name) as prospect_name,
+        coalesce(contacts.title, leads.title) as prospect_title,
+        coalesce(contacts.phone, leads.phone) as prospect_phone_number,
+        coalesce(contacts.lead_source, leads.lead_source) as lead_source,
+        coalesce(contacts.lead_source_details, leads.lead_source_details) as lead_source_details,
+        coalesce(contacts.lead_source_assets, leads.lead_source_assets) as lead_source_assets,
+        coalesce(contacts.partner_lead_source, leads.partner_lead_source) as partner_lead_source,
+        coalesce(contacts.inbound_product_interest, leads.inbound_product_interest) as inbound_product_interest,
+        coalesce(contacts.status, leads.status) as prospect_status,
+        coalesce(contacts.sub_status, leads.sub_status) as prospect_sub_status,
+        coalesce(contacts.status_details, leads.status_details) as prospect_status_details,
+        contact_opportunity.opportunity_type,
+        leads.industry as prospect_company_industry,
+        coalesce(contacts.country_name, leads.country_name) as prospect_country_name,
+        leads.company as prospect_company,
+        leads.website as prospect_company_website,
 
         -- Numerics
-        coalesce(c.num_scheduled_demos, l.num_scheduled_demos) as num_scheduled_demos,
-        coalesce(c.num_completed_demos, l.num_completed_demos) as num_completed_demos,
-        coalesce(c.contact_company_size, l.lead_company_size) as prospect_company_size,
-        coalesce(c.contact_company_size_segment, l.lead_company_size_segment) as prospect_company_size_segment,
+        coalesce(contacts.num_scheduled_demos, leads.num_scheduled_demos) as num_scheduled_demos,
+        coalesce(contacts.num_completed_demos, leads.num_completed_demos) as num_completed_demos,
+        coalesce(contacts.contact_company_size, leads.lead_company_size) as prospect_company_size,
+        coalesce(contacts.contact_company_size_segment, leads.lead_company_size_segment) as prospect_company_size_segment,
 
         -- Booleans
-        co.is_won,
-        c.is_no_show,
+        contact_opportunity.is_won,
+        contacts.is_no_show,
 
         -- Dates
-        coalesce(c.marketing_engaged_date, l.marketing_engaged_date) as marketing_engaged_date,
-        coalesce(c.first_demo_date, l.first_demo_date) as first_demo_date,
-        co.sales_qualified_date,
-        co.opportunity_close_date,
-        case when co.stage_name = 'Closed Won' then co.opportunity_close_date end as closed_won_date,
+        coalesce(contacts.marketing_engaged_date, leads.marketing_engaged_date) as marketing_engaged_date,
+        coalesce(contacts.first_demo_occurred_date, leads.first_demo_occurred_date) as first_demo_occurred_date,
+        contact_opportunity.sales_qualified_date,
+        contact_opportunity.opportunity_close_date,
+        case
+            when contact_opportunity.stage_name = 'Closed Won'
+                then contact_opportunity.opportunity_close_date
+        end as closed_won_date,
 
         -- Timestamps
-        l.lead_created_at,
-        c.contact_created_at,
-        coalesce(c.marketing_qualified_at, l.marketing_qualified_at) as marketing_qualified_at,
-        coalesce(c.sales_working_at, l.sales_working_at) as sales_working_at,
-        coalesce(c.nurtured_at, l.nurtured_at) as nurtured_at,
-        co.opportunity_created_at
+        leads.lead_created_at,
+        contacts.contact_created_at,
+        coalesce(contacts.marketing_qualified_at, leads.marketing_qualified_at) as marketing_qualified_at,
+        coalesce(contacts.sales_working_at, leads.sales_working_at) as sales_working_at,
+        coalesce(contacts.nurtured_at, leads.nurtured_at) as nurtured_at,
+        contact_opportunity.opportunity_created_at
+    from contacts
 
-    from contacts as c
+        full outer join leads
+            on contacts.contact_id = leads.contact_id
 
-        full outer join leads as l
-            on c.contact_id = l.contact_id
+        left join contact_opportunity
+            on contacts.contact_id = contact_opportunity.contact_id
+),
 
-        left join contact_opportunity as co
-            on c.contact_id = co.contact_id
+final as (
+    select
+        {{ dbt_utils.surrogate_key(['contact_id', 'lead_id']) }} as prospect_id,
+        *,
+        least(
+            coalesce(cast(lead_created_at as timestamp), current_timestamp),
+            coalesce(cast(contact_created_at as timestamp), current_timestamp)
+        ) as prospect_created_at,
+        case
+            when lead_source like 'Inbound%' then 'Inbound'
+            when lead_source like 'Outbound%' then 'Outbound'
+            when lead_source like 'Referral%' then 'Referral'
+            else 'Other'
+        end as lead_source_type
+    from lead_contact
+    qualify row_number() over (
+        partition by coalesce(contact_id, lead_id)
+        order by coalesce(lead_created_at, contact_created_at)
+    ) = 1
+
 )
 
-select
-    {{ dbt_utils.surrogate_key(['contact_id', 'lead_id']) }} as prospect_id,
-    *,
-    least(
-        coalesce(cast(lead_created_at as timestamp), current_timestamp),
-        coalesce(cast(contact_created_at as timestamp), current_timestamp)
-    ) as prospect_created_at
-from lead_contact
-qualify row_number() over (
-    partition by coalesce(contact_id, lead_id) order by coalesce(lead_created_at, contact_created_at)
-) = 1
+select * from final

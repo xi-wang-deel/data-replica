@@ -128,8 +128,15 @@ The last time the lead reached sales_accepted (sales_working) status (overwritte
 {% enddocs %}
 
 {% docs stg_salesforce_deel_leads__first_demo_date %}
-The date of the last demo, could be in the past or future. Note that the name is misleading, it will not be the first
-in case of multiples, but we use naming consistent with Salesforce definitions
+The date of the last demo, could be in the past or future. 
+Note:
+- The name is misleading, it will not be the first in case of multiples
+- This field is not considered reliable by Revops, first_demo_occurred_date is preferred
+{% enddocs %}
+
+{% docs stg_salesforce_deel_leads__first_demo_occurred_date %}
+The date of the first demo for a lead, can't be altered manually on Salesforce. Entries will be deleted and updated 
+automatically if a demo is cancelled/rescheduled
 {% enddocs %}
 
 {% docs stg_salesforce_deel_leads__nurtured_at %}
