@@ -6,4 +6,4 @@
 ) }}
 
 select *
-from {{ ref('stg_deel_public__trusted_devices') }}
+from {{ ref('stg_deel_public__user_devices') }}

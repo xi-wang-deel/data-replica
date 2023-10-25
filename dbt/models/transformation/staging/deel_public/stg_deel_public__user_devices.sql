@@ -1,4 +1,4 @@
--- stg_deel_public__trusted_devices.sql
+-- stg_deel_public__user_devices.sql
 
 {{
     config(
@@ -12,7 +12,7 @@ with final as (
     select
 
         -- IDs
-        id as trusted_device_id,
+        id as user_device_id,
         user_id,
 
         -- Strings
@@ -33,7 +33,7 @@ with final as (
         logged_out_at,
         trusted_at
 
-    from {{ source('deel_public', 'trusted_devices') }}
+    from {{ source('deel_public', 'user_devices') }}
     where _fivetran_deleted = false
 )
 

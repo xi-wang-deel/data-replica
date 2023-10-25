@@ -58,6 +58,42 @@ models:
         description: |
           {{ doc("manual_vs_product_background_checks__type") }}
 
+  - name: historical_users_2fa
+    description:  |
+        Data Owner: Orest Tokovenko, Platform & HR
+        Slack Channel ID: C05B5SLE8CX
+        Dev Owner: None
+        
+        This table captures daily historical data for users, tracking their 2FA status, activity based on a 90-day login window, and categorizes their email domain as work or personal
+
+    columns:
+      - name: historical_user_2fa_id
+        description: |
+            {{ doc("historical_users_2fa__historical_user_2fa_id") }}
+        tests:
+            - unique
+            - not_null
+
+      - name: user_id
+        description: |
+            {{ doc("historical_users_2fa__user_id") }}
+
+      - name: is_2fa_enabled
+        description: |
+            {{ doc("historical_users_2fa__is_2fa_enabled") }}
+
+      - name: is_90_day_active_user
+        description: |
+            {{ doc("historical_users_2fa__is_90_day_active_user") }}
+
+      - name: is_7_day_trusted_user_device
+        description: |
+            {{ doc("historical_users_2fa__is_7_day_trusted_user_device") }}
+
+      - name: is_personal_email
+        description: |
+            {{ doc("historical_users_2fa__is_personal_email") }}
+
   - name: fact_compliance_documents
     description: |
       Data Owner: Elijah Evans, Analytics Engineering
