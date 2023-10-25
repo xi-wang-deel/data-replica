@@ -7,6 +7,13 @@ view: mailing_list {
     sql: ${TABLE}."ALL_ROLES" ;;
   }
 
+
+  dimension: user_id {
+    type: number
+    sql: ${TABLE}."USER_ID" ;;
+  }
+
+
   dimension: country_code_iso2 {
     type: string
     map_layer_name: countries
