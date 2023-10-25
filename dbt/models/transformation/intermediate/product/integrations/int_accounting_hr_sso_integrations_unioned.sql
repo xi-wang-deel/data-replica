@@ -33,8 +33,8 @@ acc_int_history_enriched as (
             profile_organization.organization_id
         ) as organization_id_enriched
     from acc_int_history
-    left join profile_organization
-        on acc_int_history.creator_profile_id = profile_organization.profile_id
+        left join profile_organization
+            on acc_int_history.creator_profile_id = profile_organization.profile_id
 ),
 
 sso_int_history as (
@@ -45,7 +45,7 @@ sso_int_history as (
 
 int_union as (
     select
-        integration_id,
+        integration_id::text as integration_id,
         creator_profile_id,
         organization_id,
         type,
@@ -64,7 +64,7 @@ int_union as (
     from hr_int_history
     union
     select
-        integration_id,
+        integration_id::text as integration_id,
         creator_profile_id,
         organization_id_enriched as organization_id,
         type,
@@ -84,7 +84,7 @@ int_union as (
     union
     -- different logic for sso as dev table not built for integration
     select
-        custom_domain_id as integration_id,
+        custom_domain_id::text as integration_id,
         null as creator_profile_id,
         organization_id,
         sso_type as type,

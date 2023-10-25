@@ -20,7 +20,7 @@ with integration_activation as ( -- CTE for grabbing the first timestamp where a
 final as (
     select
         -- IDs
-        i.id as integration_id,
+        i.id::text as integration_id,
         -- reference is deprecated
         coalesce(i.creatorreference, i.reference) as creator_profile_id,
         i.organizationreference as organization_id,
@@ -34,13 +34,13 @@ final as (
         -- Timestamps
         i.createdat as created_at,
         i.updatedat as updated_at,
-        iff(i._fivetran_deleted = true, coalesce(i.deletedat,i._fivetran_synced), null) as deleted_at,
+        iff(i._fivetran_deleted = true, coalesce(i.deletedat, i._fivetran_synced), null) as deleted_at,
         ia.activated_at
 
-    from 
+    from
         {{ source('deel_accounting', 'integrations') }} as i
         left join integration_activation as ia
-            on i.id = ia.accounting_integration_id
+            on i.id::text = ia.accounting_integration_id::text
     -- excluding wrong prod data
     where creator_profile_id not in ('PENDING_OAUTH2_CREATION_FLOW', 'INTERNAL')
 )

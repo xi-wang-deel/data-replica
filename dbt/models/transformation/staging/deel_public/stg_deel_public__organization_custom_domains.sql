@@ -11,7 +11,7 @@ select
     dbt_scd_id,
 
     -- Foreign Keys
-    id as custom_domain_id,
+    id::text as custom_domain_id,
     organizationid as organization_id,
 
     -- Strings

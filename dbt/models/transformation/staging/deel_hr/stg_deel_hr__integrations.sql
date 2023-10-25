@@ -18,7 +18,7 @@ with integration_activation as ( -- CTE for grabbing the first timestamp where a
 final as (
     select
         -- IDs
-        i.id as integration_id,
+        i.id::text as integration_id,
         i.creatorreference as creator_profile_id,
         i.organizationreference as organization_id,
 
@@ -49,9 +49,12 @@ final as (
                 then true
         end as is_time_off_plugin_enabled,
         coalesce(i.settings['notificationPlugin'] is not null, false) as is_enabled_notification_plugin,
-        coalesce(i.settings['notificationPlugin']['events']['adjustmentPendingForApproval'] is not null, false) as is_adjustment_pending_for_approval_enabled,
-        coalesce(i.settings['notificationPlugin']['events']['contractAmendmentReadyToSign'] is not null, false) as is_contract_amendment_ready_to_sign_enabled,
-        coalesce(i.settings['notificationPlugin']['events']['contractReadyToSign'] is not null, false) as is_adjustment_contract_ready_to_sign_enabled,
+        coalesce(i.settings['notificationPlugin']['events']['adjustmentPendingForApproval'] is not null, false)
+            as is_adjustment_pending_for_approval_enabled,
+        coalesce(i.settings['notificationPlugin']['events']['contractAmendmentReadyToSign'] is not null, false)
+            as is_contract_amendment_ready_to_sign_enabled,
+        coalesce(i.settings['notificationPlugin']['events']['contractReadyToSign'] is not null, false)
+            as is_adjustment_contract_ready_to_sign_enabled,
 
         -- Timestamps
         i.createdat as created_at,
@@ -69,7 +72,7 @@ final as (
     from
         {{ source('deel_hr', 'integrations') }} as i
         left join integration_activation as ia
-            on i.id = ia.hr_integration_id
+            on i.id::text = ia.hr_integration_id::text
 )
 
 select *

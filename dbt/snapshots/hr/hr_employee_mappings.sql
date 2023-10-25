@@ -6,6 +6,7 @@
     unique_key = 'employee_mapping_id',
     strategy = 'check',
     check_cols = 'all',
+    enabled = false
   )
 }}
 -- noqa: disable=L014
@@ -29,4 +30,3 @@ where
     exists (select 1 as v from {{ ref('deel_hr__integrations_snapshot') }} i where i.hr_integration_id = e.integrationid)
 
 {% endsnapshot %}
-
