@@ -56,7 +56,7 @@ view: fact_integrations_activity {
   }
 
   dimension: integration_id {
-    type: number
+    type: string
     sql: ${TABLE}."INTEGRATION_ID" ;;
   }
 

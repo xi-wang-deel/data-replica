@@ -7,7 +7,7 @@ view: fact_resources_slack {
     sql: CAST(${TABLE}."CREATED_AT" AS TIMESTAMP_NTZ) ;;
   }
   dimension: integration_id {
-    type: number
+    type: string
     sql: ${TABLE}."INTEGRATION_ID" ;;
   }
   dimension: integration_type {

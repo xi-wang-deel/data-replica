@@ -17,7 +17,7 @@ view: fact_resources_hris {
   }
 
   dimension: integration_id {
-    type: number
+    type: string
     sql: ${TABLE}."INTEGRATION_ID" ;;
   }
 
