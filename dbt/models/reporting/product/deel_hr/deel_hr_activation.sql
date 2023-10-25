@@ -125,25 +125,16 @@ mass_upload_data as (
     qualify row_number() over (partition by organization_id order by first_mass_upload_date asc) = 1
 ),
 
-org_activity as (
-    select
-        organization_id,
-        day,
-        sum(count_total_contracts_active) as count_total_contracts_active
-    from {{ ref('fact_client_activity') }}
-    where day <= current_date
-    group by 1,2
-),
-
 new_existing_client_flag as (
     select
         org.organization_id,
-        iff(oa.count_total_contracts_active = 0, 'New Client', 'Existing Client') as new_existing_client_flag
+        iff(count(distinct aca.contract_id)!=0,'Existing Company','New Company') as new_existing_client_flag
     from {{ ref('dim_organization') }} as org
-    left join org_activity oa
-            on org.organization_id = oa.organization_id
-            and oa.day = dateadd(day,-1,date_trunc(day, org.deel_hr_access_status_changed_at))
+    left join {{ ref('all_contracts_activity') }} aca
+            on org.organization_id = aca.organization_id
+            and date_trunc(day, org.deel_hr_access_status_changed_at) = aca.date
     where org.deel_hr_enabled
+    group by 1
 ),
 
 final as (
