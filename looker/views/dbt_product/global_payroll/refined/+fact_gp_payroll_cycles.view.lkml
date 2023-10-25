@@ -4,8 +4,8 @@ view: +fact_gp_payroll_cycles {
   measure: count_payroll_cycle {
     type: count_distinct
     sql: ${payroll_cycle_reference} ;;
-    label: "Count Payroll Cycle"
-    description: "Number of payroll cycles independent of the state"
+    label: "Count Payroll Cycle References"
+    description: "Number of payroll cycle references independent of the state"
   }
 
   measure: count_cycle_biweekly {
@@ -32,22 +32,28 @@ view: +fact_gp_payroll_cycles {
     filters: [cycle_type: "BIMONTHLY"]
   }
 
-  measure: count_payroll_cycle_open {
-    type: count_distinct
-    sql: ${payroll_cycle_reference} ;;
-    label: "Count Payroll Cycle Open"
+  measure: count_payroll_open {
+    type: count
+    label: "Count Payroll Open"
     group_label: "Metrics for payroll cycle status"
-    description: "Number of payroll cycles with state = OPEN"
+    description: "Number of payroll with state = OPEN"
     filters: [cycle_state: "OPEN"]
   }
 
-  measure: count_payroll_cycle_closed {
-    type: count_distinct
-    sql: ${payroll_cycle_reference} ;;
-    label: "Count Payroll Cycle Closed"
+  measure: count_payroll_closed {
+    type: count
+    label: "Count Payroll Closed"
     group_label: "Metrics for payroll cycle status"
-    description: "Number of payroll cycles with state = CLOSED"
+    description: "Number of payroll with state = CLOSED"
     filters: [cycle_state: "CLOSED"]
+  }
+
+  measure: count_payroll_locked {
+    type: count
+    label: "Count Payroll Locked"
+    group_label: "Metrics for payroll cycle status"
+    description: "Number of payroll with state = LOCKED"
+    filters: [cycle_state: "LOCKED"]
   }
 
   measure: count_payroll_submitted {

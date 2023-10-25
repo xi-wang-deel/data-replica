@@ -187,8 +187,9 @@ view: payroll_qa_flags {
     description: "The status of the QA flag. Could be PENDING, SOLVED or OVERRULED"
   }
 
-  dimension: lock_date {
-    type: date
+  dimension_group: lock_date {
+    type: time
+    timeframes: [date, week, month, quarter, year]
     group_label: "Date Fields"
     sql: ${TABLE}.lock_date ;;
     description: "TBD"
@@ -258,6 +259,7 @@ view: payroll_qa_flags {
   }
 
   dimension: count_daily_active_gp_contracts {
+    hidden: yes
     type: number
     description: "The total number of daily active GP contracts"
     label: "Daily Active Contracts"
@@ -265,6 +267,7 @@ view: payroll_qa_flags {
   }
 
   dimension: count_weekly_active_gp_contracts {
+    hidden: yes
     type: number
     description: "The total number of weekly active GP contracts"
     label: "Weekly Active Contracts"
@@ -272,6 +275,7 @@ view: payroll_qa_flags {
   }
 
   dimension: count_monthly_active_gp_contracts {
+    hidden: yes
     type: number
     description: "The total number of monthly active GP contracts"
     label: "Monthly Active Contracts"
@@ -279,6 +283,7 @@ view: payroll_qa_flags {
   }
 
   dimension: count_daily_active_eor_contracts {
+    hidden: yes
     type: number
     description: "The total number of daily active EOR contracts excluding internal contracts"
     label: "Daily Active Contracts"
@@ -286,6 +291,7 @@ view: payroll_qa_flags {
   }
 
   dimension: count_weekly_active_eor_contracts {
+    hidden: yes
     type: number
     description: "The total number of weekly active EOR contracts excluding internal contracts"
     label: "Weekly Active Contracts"
@@ -293,6 +299,7 @@ view: payroll_qa_flags {
   }
 
   dimension: count_monthly_active_eor_contracts {
+    hidden: yes
     type: number
     description: "The total number of monthly active EOR contracts excluding internal contracts"
     label: "Monthly Active Contracts"
