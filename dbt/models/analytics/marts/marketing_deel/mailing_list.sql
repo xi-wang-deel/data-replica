@@ -43,14 +43,22 @@ inbound_leads as (
 client_contract as (
     select
         contract.client_profile_id,
-        max(case when contract.status in ('in_progress', 'processing_payment')
-                then 1 end) as is_active,
-        max(case when contract.status in ('in_progress', 'completed', 'processing_payment')
-                then 1 end) as was_ever_active,
-        max(case when contract.contract_type = 'eor' and contract.status in ('in_progress', 'processing_payment')
-                then 1 end) as eor_active,
-        max(case when contract.contract_type = 'eor' and contract.status in ('in_progress', 'completed', 'processing_payment')
-                then 1 end) as eor_ever_active
+        max(case
+            when contract.status in ('in_progress', 'processing_payment')
+                then 1
+        end) as is_active,
+        max(case
+            when contract.status in ('in_progress', 'completed', 'processing_payment')
+                then 1
+        end) as was_ever_active,
+        max(case
+            when contract.contract_type = 'eor' and contract.status in ('in_progress', 'processing_payment')
+                then 1
+        end) as eor_active,
+        max(case
+            when contract.contract_type = 'eor' and contract.status in ('in_progress', 'completed', 'processing_payment')
+                then 1
+        end) as eor_ever_active
     from contract
 
         inner join profile
@@ -62,14 +70,23 @@ client_contract as (
 contractor_contract as (
     select
         contract.contractor_profile_id,
-        max(case when contract.status in ('in_progress', 'processing_payment')
-                then 1 end) as is_active,
-        max(case when contract.status in ('in_progress', 'completed', 'processing_payment')
-                then 1 end) as was_ever_active,
-        max(case when (contract.contract_type = 'eor' or eor_contract.contract_id is not null)
-                and contract.status in ('in_progress', 'processing_payment') then 1 end) as eor_active,
-        max(case when eor_contract.contract_id is not null and contract.status in ('in_progress', 'completed', 'processing_payment')
-            then 1 end) as eor_ever_active
+        max(case
+            when contract.status in ('in_progress', 'processing_payment')
+                then 1
+        end) as is_active,
+        max(case
+            when contract.status in ('in_progress', 'completed', 'processing_payment')
+                then 1
+        end) as was_ever_active,
+        max(case
+            when
+                (contract.contract_type = 'eor' or eor_contract.contract_id is not null)
+                and contract.status in ('in_progress', 'processing_payment') then 1
+        end) as eor_active,
+        max(case
+            when eor_contract.contract_id is not null and contract.status in ('in_progress', 'completed', 'processing_payment')
+                then 1
+        end) as eor_ever_active
 
     from contract
 
@@ -91,13 +108,15 @@ invoice as (
 clients_contractors as (
     select
         profile.profile_id,
+        profile.user_id,
         profile.email,
         profile.name,
         profile.first_name,
         case
-            when (profile.profile_type = 'contractor' and profile.is_employee = true)
+            when
+                (profile.profile_type = 'contractor' and profile.is_employee = true)
                 or profile.profile_type in ('direct_employee', 'hris_direct_employee')
-                    then 'employee'
+                then 'employee'
             else profile.profile_type
         end as profile_type,
         profile.timezone,
@@ -121,24 +140,28 @@ clients_contractors as (
             on profile.profile_id = team_profile.profile_id
 
         left join client_contract
-            on profile.profile_id = client_contract.client_profile_id
+            on
+                profile.profile_id = client_contract.client_profile_id
                 and profile.profile_type = 'client'
 
         left join contractor_contract
-            on profile.profile_id = contractor_contract.contractor_profile_id
+            on
+                profile.profile_id = contractor_contract.contractor_profile_id
                 and profile.profile_type = 'contractor'
 
         left join unsubscribe_list on profile.email = unsubscribe_list.email
 
         left join invoice on profile.profile_id = invoice.profile_id
 
-    where profile.has_company
+    where
+        profile.has_company
         and not ({{ is_qq_email('profile.email') }} and not ever_paid_invoice)
-    ),
+),
 
 leads as (
     select
         null as profile_id,
+        null as user_id,
         inbound_leads.email,
         inbound_leads.name,
         split_part(inbound_leads.name, ' ', 1) as first_name,
@@ -165,17 +188,18 @@ leads as (
         left join unsubscribe_list
             on inbound_leads.email = unsubscribe_list.email
 
-    where profile.email is null
+    where
+        profile.email is null
         and unsubscribe_list.email is null
         and not {{ is_qq_email('profile.email') }}
 ),
 
 unioned as (
-select *
-from clients_contractors
+    select *
+    from clients_contractors
     union
-select *
-from leads
+    select *
+    from leads
 )
 
 select
