@@ -40,22 +40,25 @@ with employment_base as ( -- this cte creates the base employment table for smok
         inner join {{ ref('stg_deel_employment__employees') }} as emp
             on e.employee_id = emp.employee_id
         inner join {{ ref('stg_deel_employment__employment_terms') }} as et
-            on et.employment_id = e.employment_id
-            and et.status = 'ACTIVE'
+            on
+                e.employment_id = et.employment_id
+                and et.status = 'ACTIVE'
         inner join {{ ref('stg_deel_public__contract') }} as c
             on e.gp_contract_id = c.contract_id
         left join {{ ref('stg_deel_public__profile') }} as p
-            on p.employee_external_id = emp.employee_id
-            and p.profile_type = 'direct_employee'
+            on
+                emp.employee_id = p.employee_external_id
+                and p.profile_type = 'direct_employee'
         left join {{ ref('stg_deel_public__users') }} as u
             on p.user_id = u.user_id
         inner join {{ ref('dim_legal_entity') }} as le
-            on le.legal_entity_id = e.payroll_legal_entity_id
+            on e.payroll_legal_entity_id = le.legal_entity_id
         inner join {{ ref('dim_organization') }} as org
             on le.organization_id = org.organization_id
         left join {{ ref('stg_deel_hr__integrations') }} as intg
-            on intg.organization_id = org.organization_id
-            and intg.type in ('bamboohr', 'hibob', 'workday')
+            on
+                org.organization_id = intg.organization_id
+                and intg.type in ('bamboohr', 'hibob', 'workday')
         left join {{ ref('stg_deel_public__hris_termination_details') }} as htd
             on e.gp_contract_id = htd.contract_id
     where
@@ -103,14 +106,14 @@ g2n_with_no_user as ( -- this cte finds employees on g2n without a user record
         null as contract_oid_list
     from employment_base as e
         inner join {{ ref('stg_deel_public__g2n_report_items') }} as g2n
-            on g2n.contract_id = e.gp_contract_id
+            on e.gp_contract_id = g2n.contract_id
         inner join {{ ref('stg_deel_public__g2n_report') }} as g2
-            on g2.g2n_report_id = g2n.g2n_report_id
-        where
-            (e.profile_id is null or (e.profile_id is not null and e.user_id is null))
-            and g2n.net_pay::string is not null
-            and g2.deleted_at is null
-            and e.termination_state != 'CONFIRMED'
+            on g2n.g2n_report_id = g2.g2n_report_id
+    where
+        (e.profile_id is null or (e.profile_id is not null and e.user_id is null))
+        and g2n.net_pay::string is not null
+        and g2.deleted_at is null
+        and e.termination_state != 'CONFIRMED'
 ),
 
 g2n_with_no_bank_details as ( -- this cte finds employees on g2n w/o bank details
@@ -144,12 +147,13 @@ g2n_with_no_bank_details as ( -- this cte finds employees on g2n w/o bank detail
         null as contract_oid_list
     from employment_base as e
         inner join {{ ref('stg_deel_public__g2n_report_items') }} as g2n
-            on g2n.contract_id = e.gp_contract_id
+            on e.gp_contract_id = g2n.contract_id
         inner join {{ ref('stg_deel_public__g2n_report') }} as g2
-            on g2.g2n_report_id = g2n.g2n_report_id
+            on g2n.g2n_report_id = g2.g2n_report_id
         left join {{ ref('stg_deel_payments__method') }} as pm
-            on pm.client_ref = e.employee_id
-            and pm.client_type = 'GP_V1'
+            on
+                e.contract_oid = pm.client_ref
+                and pm.client_type in ('GP_V1', 'GP_V2')
         inner join {{ ref('stg_deel_employment__payroll_events') }} as pe2
             on g2.payroll_event_external_id = pe2.payroll_event_id
     where
@@ -193,13 +197,13 @@ employees_on_g2n_in_onboarding as ( -- this cte finds employees on a g2n still i
         null as contract_oid_list
     from employment_base as e
         inner join {{ ref('stg_deel_public__g2n_report_items') }} as g2n
-            on g2n.contract_id = e.gp_contract_id
+            on e.gp_contract_id = g2n.contract_id
         inner join {{ ref('stg_deel_public__g2n_report') }} as g2
-            on g2.g2n_report_id = g2n.g2n_report_id
+            on g2n.g2n_report_id = g2.g2n_report_id
         inner join {{ ref('stg_deel_employment__payroll_events') }} as pe2
             on g2.payroll_event_external_id = pe2.payroll_event_id
         left join {{ ref('stg_deel_employment__employment_payroll_events') }} as epe
-            on epe.employment_id = e.employment_id
+            on e.employment_id = epe.employment_id
         left join {{ ref('stg_deel_employment__payroll_events') }} as pe
             on epe.payroll_event_id = pe.payroll_event_id
     where
@@ -239,8 +243,9 @@ employee_onboarded_missing_bank_details as ( -- this cte finds onboarded employe
         null as contract_oid_list
     from employment_base as e
         left join {{ ref('stg_deel_payments__method') }} as pm
-            on pm.client_ref = e.contract_oid
-            and pm.is_active_version = true
+            on
+                e.contract_oid = pm.client_ref
+                and pm.is_active_version = true
     where
         e.contract_status != 'onboarding'
         and pm.payment_method_id is null
@@ -263,7 +268,7 @@ base_employees_with_duplicate_contracts as ( -- this cte identifies duplicated e
         left join {{ ref('stg_deel_public__contract') }} as c2
             on emp.gp_contract_id = c2.contract_id
         left join {{ ref('stg_deel_public__legal_entities') }} as le
-            on le.legal_entity_id = emp.payroll_legal_entity_id
+            on emp.payroll_legal_entity_id = le.legal_entity_id
         left join {{ ref('base_organization') }} as org
             on le.organization_id = org.organization_id
     where
@@ -304,7 +309,7 @@ final_employees_with_duplicate_contracts as ( -- this cte aggregates duplicates 
         listagg(distinct b.contract_oid, ', ') within group (order by b.contract_oid) as contract_oid_list
     from base_employees_with_duplicate_contracts as b
         left join employment_base as e
-            on e.employee_id = b.id_a
+            on b.id_a = e.employee_id
     group by all -- noqa
     having count(distinct b.contract_oid) > 1 and count(distinct b.contract_oid) < 10
 ),
@@ -340,5 +345,5 @@ select
     *
 from final
 {% if is_incremental() %}
-where date_trunc(day, smoke_test_at) not in (select distinct date_trunc(day, smoke_test_at) from {{ this }})
+    where date_trunc(day, smoke_test_at) not in (select distinct date_trunc(day, smoke_test_at) from {{ this }})
 {% endif %}
