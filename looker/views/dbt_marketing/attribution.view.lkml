@@ -302,10 +302,10 @@ view: attribution {
                                                                       else ${TABLE}."TOUCHED_AT" end )  ;;
   }
 
-  dimension: mtd_demo_booked_flag  {
+  dimension: mtd_demo_occurred_flag  {
     type: yesno
     hidden: yes
-    sql: date_part('day', CURRENT_TIMESTAMP) >= date_part('day', case when {% parameter date_approach %} in ('action', 'cohort') then CAST(${TABLE}."FIRST_DEMO_DATE" AS TIMESTAMP_NTZ)
+    sql: date_part('day', CURRENT_TIMESTAMP) >= date_part('day', case when {% parameter date_approach %} in ('action', 'cohort') then CAST(${TABLE}."FIRST_DEMO_OCCURRED_DATE" AS TIMESTAMP_NTZ)
                                                                       when {% parameter date_approach %} in ('funnel') then CAST(${TABLE}."PROSPECT_CREATED_AT" AS TIMESTAMP_NTZ)
                                                                       else ${TABLE}."TOUCHED_AT" end )  ;;
   }
@@ -350,10 +350,10 @@ view: attribution {
     sql: case when date_trunc('month', ${TABLE}."PROSPECT_CREATED_AT") = date_trunc('month', ${TABLE}."SALES_WORKING_AT") then 1 end  ;;
   }
 
-  dimension: cohort_demo_booked_flag  {
+  dimension: cohort_demo_occurred_flag  {
     type: number
     hidden: yes
-    sql: case when date_trunc('month', ${TABLE}."PROSPECT_CREATED_AT") = date_trunc('month', ${TABLE}."FIRST_DEMO_DATE") then 1 end  ;;
+    sql: case when date_trunc('month', ${TABLE}."PROSPECT_CREATED_AT") = date_trunc('month', ${TABLE}."FIRST_DEMO_OCCURRED_DATE") then 1 end  ;;
   }
 
   dimension: cohort_opp_created_flag  {
@@ -502,7 +502,7 @@ view: attribution {
     sql: CAST(${TABLE}."SALES_WORKING_AT" AS TIMESTAMP_NTZ) ;;
   }
 
-  dimension_group: demo_booked {
+  dimension_group: demo_occurred {
     view_label: "Milestones"
     type: time
     timeframes: [
@@ -514,7 +514,7 @@ view: attribution {
     ]
     convert_tz: no
     datatype: date
-    sql: ${TABLE}."FIRST_DEMO_DATE" ;;
+    sql: ${TABLE}."FIRST_DEMO_OCCURRED_DATE" ;;
   }
 
   dimension_group: opportunity_created {
@@ -683,15 +683,15 @@ view: attribution {
       end ;;
   }
 
-  dimension: d_demo_booked_date {
+  dimension: d_demo_occurred_date {
     group_label: "Dynamic Dimension"
-    description: "Dynamic demo booked date. It will be updated with Period Component parameter."
+    description: "Dynamic demo occurred date. It will be updated with Period Component parameter."
     sql:
       case
-        when {% parameter period_component %} = 'Day' then  to_char(${demo_booked_date})
-        when {% parameter period_component %} = 'Week' then  to_char(${demo_booked_week})
-        when {% parameter period_component %} = 'Month' then to_char(${demo_booked_month})
-        when {% parameter period_component %} = 'Quarter' then to_char(${demo_booked_quarter})
+        when {% parameter period_component %} = 'Day' then  to_char(${demo_occurred_date})
+        when {% parameter period_component %} = 'Week' then  to_char(${demo_occurred_week})
+        when {% parameter period_component %} = 'Month' then to_char(${demo_occurred_month})
+        when {% parameter period_component %} = 'Quarter' then to_char(${demo_occurred_quarter})
       end ;;
   }
 
@@ -804,15 +804,15 @@ view: attribution {
     drill_fields: [drill_set*]
   }
 
-  measure: num_demo_booked {
-    label: "# Demo Booked"
-    description: "Count of Demos Booked"
+  measure: num_demo_occurred {
+    label: "# Demo Occurred"
+    description: "Count of Demos Occurred"
     group_label: "Prospect Conversions"
     type: sum
     sql:
       case
-        when {% parameter date_approach %} = 'cohort' then ${TABLE}."DEMO_BOOKED" * ${prospect_multiplier} * ${cohort_demo_booked_flag}
-        else ${TABLE}."DEMO_BOOKED" * ${prospect_multiplier}
+        when {% parameter date_approach %} = 'cohort' then ${TABLE}."DEMO_OCCURRED" * ${prospect_multiplier} * ${cohort_demo_occurred_flag}
+        else ${TABLE}."DEMO_OCCURRED" * ${prospect_multiplier}
       end ;;
     value_format_name: decimal_1
     drill_fields: [drill_set*]
@@ -901,18 +901,18 @@ view: attribution {
     drill_fields: [drill_set*]
   }
 
-  measure: num_demo_booked_mtd {
-    label: "# Demo Booked MtD"
-    description: "Count of Demos Booked - Month to Date"
+  measure: num_demo_occurred_mtd {
+    label: "# Demo Occurred MtD"
+    description: "Count of Demos Occurred - Month to Date"
     group_label: "Prospect Conversions"
     type: sum
     sql:
       case
-        when {% parameter date_approach %} = 'cohort' then ${TABLE}."DEMO_BOOKED" * ${prospect_multiplier} * ${cohort_demo_booked_flag}
-        else ${TABLE}."DEMO_BOOKED" * ${prospect_multiplier}
+        when {% parameter date_approach %} = 'cohort' then ${TABLE}."DEMO_OCCURRED" * ${prospect_multiplier} * ${cohort_demo_occurred_flag}
+        else ${TABLE}."DEMO_OCCURRED" * ${prospect_multiplier}
       end ;;
     value_format_name: decimal_1
-    filters: [mtd_demo_booked_flag: "yes"]
+    filters: [mtd_demo_occurred_flag: "yes"]
     drill_fields: [drill_set*]
   }
 
@@ -1013,17 +1013,17 @@ view: attribution {
     drill_fields: [drill_set*]
   }
 
-  measure: d_num_demo_booked {
-    label: "# D Demo Booked"
+  measure: d_num_demo_occurred {
+    label: "# D Demo Occurred"
     type: number
-    description: "Dynamic count of demos booked. This measure is updated by Period Component parameter."
+    description: "Dynamic Count of Demos Occurred. This measure is updated by Period Component parameter."
     group_label: "Dynamic Measures"
     label_from_parameter: metric_aggregation_level
     sql:
       {% if metric_aggregation_level._parameter_value == 'MTD' %}
-        ${num_demo_booked_mtd}
+        ${num_demo_occurred_mtd}
       {% else %}
-        ${num_demo_booked}
+        ${num_demo_occurred}
       {% endif %};;
     value_format_name: decimal_1
     drill_fields: [drill_set*]
@@ -1097,19 +1097,19 @@ view: attribution {
     value_format_name: percent_2
   }
 
-  measure: swl_to_demo_booked {
-    label: "% SWL to Demo Booked"
+  measure: swl_to_demo_occurred {
+    label: "% SWL to Demo Occurred"
     group_label: "Ratios"
     type: number
-    sql: 1.0 * ${d_num_demo_booked} / nullif(${d_num_sales_working}, 0) ;;
+    sql: 1.0 * ${d_num_demo_occurred} / nullif(${d_num_sales_working}, 0) ;;
     value_format_name: percent_2
   }
 
-  measure: demo_booked_to_sqo {
-    label: "% Demo Booked to SQO"
+  measure: demo_occurred_to_sqo {
+    label: "% Demo Occurred to SQO"
     group_label: "Ratios"
     type: number
-    sql: 1.0 * ${d_num_sales_qualified} / nullif(${d_num_demo_booked}, 0) ;;
+    sql: 1.0 * ${d_num_sales_qualified} / nullif(${d_num_demo_occurred}, 0) ;;
     value_format_name: percent_2
   }
 
@@ -1175,8 +1175,8 @@ view: attribution {
     description: "Average Number of days between Sales Working Date and First Demo Date. Only prospects that are swl'ed and had demo in the same month are taken into consideration."
     type: average
     value_format_name: decimal_1
-    sql: DATEDIFF(day, ${sales_working_date}, ${demo_booked_date}) ;;
-    filters: [cohort_demo_booked_flag: "1"]
+    sql: DATEDIFF(day, ${sales_working_date}, ${demo_occurred_date}) ;;
+    filters: [cohort_demo_occurred_flag: "1"]
   }
 
   measure: demo_to_sqo_day_diff {
@@ -1185,7 +1185,7 @@ view: attribution {
     description: "Average Number of days between First Demo Date and Sales Qualified Opp Date. Only prospects that had demo and sqo'ed in the same month are taken into consideration."
     type: average
     value_format_name: decimal_1
-    sql: DATEDIFF(day, ${demo_booked_date}, ${sales_qualified_date}) ;;
+    sql: DATEDIFF(day, ${demo_occurred_date}, ${sales_qualified_date}) ;;
     filters: [cohort_sqo_flag: "1"]
   }
 

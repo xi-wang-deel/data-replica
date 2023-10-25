@@ -249,7 +249,7 @@ view: salesforce_prospects {
     sql: CAST(${TABLE}."SALES_WORKING_AT" AS TIMESTAMP_NTZ) ;;
   }
 
-  dimension_group: first_demo {
+  dimension_group: first_demo_occurred {
     view_label: "Milestones"
     type: time
     timeframes: [
@@ -261,7 +261,7 @@ view: salesforce_prospects {
     ]
     convert_tz: no
     datatype: date
-    sql: ${TABLE}."FIRST_DEMO_DATE" ;;
+    sql: ${TABLE}."FIRST_DEMO_OCCURRED_DATE" ;;
   }
 
   dimension_group: nurtured {
@@ -362,10 +362,10 @@ view: salesforce_prospects {
     sql: date_part('day', CURRENT_TIMESTAMP) >= date_part('day', CAST(${TABLE}."SALES_WORKING_AT" AS TIMESTAMP_NTZ) )  ;;
   }
 
-  dimension: mtd_demo_booked_flag  {
+  dimension: mtd_demo_occurred_flag  {
     type: yesno
     hidden: yes
-    sql: date_part('day', CURRENT_TIMESTAMP) >= date_part('day', CAST(${TABLE}."FIRST_DEMO_DATE" AS TIMESTAMP_NTZ) )  ;;
+    sql: date_part('day', CURRENT_TIMESTAMP) >= date_part('day', CAST(${TABLE}."FIRST_DEMO_OCCURRED_DATE" AS TIMESTAMP_NTZ) )  ;;
   }
 
   ##########################
@@ -465,23 +465,23 @@ view: salesforce_prospects {
     drill_fields: [drill_set*]
   }
 
-  measure: num_demo_booked {
+  measure: num_demo_occurred {
     type: count
-    label: "# Demo Booked"
-    description: "Number of prospects that have had a demo booked"
+    label: "# Demo Occurred"
+    description: "Number of prospects that have had a demo occurred"
     filters: [
-      first_demo_date: "-NULL"
+      first_demo_occurred_date: "-NULL"
     ]
     drill_fields: [drill_set*]
   }
 
-  measure: num_demo_booked_mtd {
+  measure: num_demo_occurred_mtd {
     type: count
-    label: "# Demo Booked MtD"
-    description: "Number of prospects that have had a demo booked, month to date"
+    label: "# Demo Occurred MtD"
+    description: "Number of prospects that have had a demo occurred, month to date"
     filters: [
-      first_demo_date: "-NULL",
-      mtd_demo_booked_flag: "yes"
+      first_demo_occurred_date: "-NULL",
+      mtd_demo_occurred_flag: "yes"
     ]
     drill_fields: [drill_set*]
   }
@@ -491,7 +491,7 @@ view: salesforce_prospects {
     label: "# Demo Completed"
     description: "Number of prospects that have completed a demo"
     filters: [
-      first_demo_date: "before today",
+      first_demo_occurred_date: "before today",
       is_no_show: "No"
     ]
     drill_fields: [drill_set*]
@@ -611,7 +611,7 @@ view: salesforce_prospects {
       prospect_created_time,
       marketing_qualified_time,
       sales_working_time,
-      first_demo_date
+      first_demo_occurred_date
 
     ]
   }
@@ -660,15 +660,15 @@ view: salesforce_prospects {
     drill_fields: [drill_set*]
   }
 
-  measure: d_demo_booked_count {
+  measure: d_demo_occurred_count {
     type: number
     group_label: "Dynamic Measures"
     label_from_parameter: metric_aggregation_level
     sql:
       {% if  metric_aggregation_level._parameter_value == 'MTD' %}
-        ${num_demo_booked_mtd}
+        ${num_demo_occurred_mtd}
       {% else %}
-        ${num_demo_booked}
+        ${num_demo_occurred}
       {% endif %};;
     drill_fields: [drill_set*]
   }
