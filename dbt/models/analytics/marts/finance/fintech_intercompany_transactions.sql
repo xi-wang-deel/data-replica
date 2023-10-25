@@ -1,4 +1,4 @@
--- intercompany_transactions.sql
+-- fintech_intercompany_transactions.sql
 
 {{ config(
     materialized = 'table',
@@ -13,6 +13,7 @@ with buyer as (
         recon.reconciliation_id,
         trans.financial_account_id as buyer_account,
         trans.financial_transaction_id as buyer_tms_transaction_id,
+        trans.provider as buyer_provider,
         trans.currency as buyer_currency,
         trans.amount as buyer_amount,
         trans.usd_amount as buyer_amount_usd,
@@ -46,6 +47,7 @@ receiver as (
         recon.receiver_id,
         recon.type,
         trans.description as receiver_description,
+        trans.provider as receiver_provider,
         trans.financial_account_id as receiver_account,
         trans.financial_transaction_id as receiver_tms_transaction_id,
         trans.currency as receiver_currency,
@@ -80,12 +82,16 @@ final as (
         -- Strings
         buyer.buyer_account_name,
         buyer.buyer_currency_type,
+        buyer.buyer_provider,
         buyer.buyer_account,
         buyer.buyer_description,
         receiver.receiver_account_name,
         receiver.receiver_currency_type,
+        receiver.receiver_provider,
         receiver.receiver_account,
         receiver.receiver_description,
+        case when substr(receiver.receiver_account_name, 0, 4) = 'Wise' or substr(buyer.buyer_account_name, 0, 4) = 'Wise' then 'Yes' else 'No'
+        end as is_wise,
         buyer.buyer_currency,
         receiver.receiver_currency,
         -- Numerics

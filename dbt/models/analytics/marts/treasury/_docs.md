@@ -877,3 +877,16 @@ boolean to indicate whether buyer currency and receiver currency
 {% docs treasury_intercompany_transactions__created_at %}
 created at date
 {% enddocs %}
+
+{% docs treasury_intercompany_transactions__is_wise %}
+is_wise boolean to indicate whether transaction belongs to a primary account
+{% enddocs %}
+
+{% docs treasury_intercompany_transactions__buyer_provider %}
+provider name from buyer side of transaction
+{% enddocs %}
+
+{% docs treasury_intercompany_transactions__receiver_provider %}
+provider name from receiver side of transaction
+{% enddocs %}
+

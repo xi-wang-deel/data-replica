@@ -483,7 +483,7 @@ models:
         tests:
           - not_null
 
-  - name: intercompany_transactions
+  - name: fintech_intercompany_transactions
     description: |
       Data Owner: Aaron Hockey, Connectivity & Fintech Team
       Slack Channel ID: C05BE04PLTF
@@ -538,9 +538,21 @@ models:
         description: |
           {{ doc("treasury_intercompany_transactions__receiver_description") }}
 
+      - name: is_wise
+        description: |
+          {{ doc("treasury_intercompany_transactions__is_wise") }}
+
       - name: buyer_currency
         description: |
           {{ doc("treasury_intercompany_transactions__buyer_currency") }}
+
+      - name: buyer_provider
+        description: |
+          {{ doc("treasury_intercompany_transactions__buyer_provider") }}
+
+      - name: receiver_provider
+        description: |
+          {{ doc("treasury_intercompany_transactions__receiver_provider") }}
 
       - name: receiver_currency
         description: |
