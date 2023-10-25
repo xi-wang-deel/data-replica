@@ -43,18 +43,18 @@
     {% set updated_date_at = run_started_at.strftime("%x") %}
 
 -- First, fetch the table description from Snowflake information schema
-    {% set query = "select comment from " ~ db_name ~ ".information_schema.tables where table_schema = '" ~ schema_name | upper ~ "' and table_name = '" ~ table_name | upper ~ "'" %}
+    {% set query = "select split_part(replace(replace(comment, CHAR(13),''), CHAR(10), ' '), 'Model Description:', 2) from " ~ db_name ~ ".information_schema.tables where table_schema = '" ~ schema_name | upper ~ "' and table_name = '" ~ table_name | upper ~ "'" %}
     {% set table_description_results = run_query(query) %}
     {% if execute %}
         {% set table_description = table_description_results.rows[0] %}
-        {%- set table_description=table_description | replace('<agate.Row: (''', '')| replace(''')>', '') -%}
+        {%- set table_description=table_description | replace('<agate.Row: (''', '') | replace(''')>', '') -%}
     {% else %}
         {% set table_description = [] %}
     {% endif %}
 
     -- First, fetch column descriptions from Snowflake information schema
     {% set query = "select comment from " ~ db_name ~ ".information_schema.columns where table_schema = '" ~ schema_name | upper ~ "' and table_name = '" ~ table_name | upper ~ "' order by ordinal_position" %}
-    --{{ log(query, info=True) }} --Uncomment line when testing to see the query select statement in terminal. This log it is not needed in the final lookml file.
+
     {% set results = run_query(query) %}
     {% if execute %}
         {% set results_descriptions = results.columns[0].values() %}
@@ -62,7 +62,7 @@
         {% set results_descriptions = [] %}
     {% endif %}
 
-    {{ log(results_descriptions) }}
+
 
     -- Next, create the view header
     {% do lookml_view.append('') %}

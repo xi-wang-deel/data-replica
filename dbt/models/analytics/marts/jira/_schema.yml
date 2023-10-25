@@ -9,8 +9,7 @@ models:
   
         DEV Owner: N/A
   
-        JIRA Boards that can aggregate several Projects.
-        Table which links boards to issues in a many-to-many relationship and therefore has no primary key.
+        Model Description: JIRA Boards that can aggregate several Projects. Table which links boards to issues in a many-to-many relationship and therefore has no primary key.
 
       columns:
         - name: board_id
@@ -38,7 +37,7 @@ models:
   
         DEV Owner: N/A
   
-        Table to calculate the hours a ticket spent in each status.
+        Model Description: Table to calculate the hours a ticket spent in each status.
 
       columns:
         - name: issue_id
@@ -364,7 +363,7 @@ models:
   
         DEV Owner: N/A
   
-        JIRA Actionable Issues (not Solved) aggregated by Calendar Date for OPS monitoring.
+        Model Description: JIRA Actionable Issues (not Solved) aggregated by Calendar Date for OPS monitoring.
 
       columns:
         - name: issue_id
@@ -423,8 +422,8 @@ models:
   
         DEV Owner: N/A
   
-        This model is for storing the active records for the JIRA's issue_link table from Deel's instance.
-        This resource represents links between issues. Use it to get, create, and delete links between issues.
+        Model Description: This model is for storing the active records for the JIRA's issue_link table from Deel's instance.
+                          This resource represents links between issues. Use it to get, create, and delete links between issues.
 
       columns:
         - name: issue_id
@@ -459,7 +458,7 @@ models:
   
         DEV Owner: N/A
   
-        Table with all JIRA issues current details.
+        Model Description: Table with all JIRA issues current details.
 
       columns:
         - name: issue_id
@@ -1784,8 +1783,8 @@ models:
         Data Owner: Elijah Evans, Platform Team
         Slack Channel ID: C05B5SLE8CX
         
-        Table showing field updates for each issue and sprint combination. The table only shows records since 2023-01-01.
-        And it only shows records where there was a field change within a sprint. 
+        Model Description: Table showing field updates for each issue and sprint combination. The table only shows records since 2023-01-01.
+                           And it only shows records where there was a field change within a sprint. 
 
       columns:
         - name: jira_issues_changelog_id
@@ -1846,7 +1845,7 @@ models:
   
         DEV Owner: N/A
   
-        This model stores all SLAs with their metrics.
+        Model Description: This model stores all SLAs with their metrics.
 
       columns:
         - name: issue_id
@@ -1916,7 +1915,7 @@ models:
         Data Owner: Elijah Evans, Platform Team
         Slack Channel ID: C05B5SLE8CX
         
-        Table showing status updates for each issue and sprint combination for every day start and end. The table only shows records since 2022-12-01.
+        Model Description: Table showing status updates for each issue and sprint combination for every day start and end. The table only shows records since 2022-12-01.
 
       columns:
         - name: jira_sprint_issue_status_history_id
@@ -1960,7 +1959,7 @@ models:
   
         DEV Owner: N/A
   
-        This model stores all Sprints History with their metrics.
+        Model Description: This model stores all Sprints History with their metrics.
 
       columns:
         - name: sprint_history_pk_id
@@ -2058,7 +2057,7 @@ models:
         Data Owner: Elijah Evans, Platform Team
         Slack Channel ID: C05B5SLE8CX
         
-        Table showing status updates for each issue and sprint combination for every day start and end. The table only shows records since 2022-12-01.
+        Model Description: Table showing status updates for each issue and sprint combination for every day start and end. The table only shows records since 2022-12-01.
 
       columns:
         - name: issue_id
