@@ -47,6 +47,14 @@ models:
       - name: has_active_integration
         description: |
           {{ doc("fact_integrations_org_activity__has_active_integration") }}
+          
+      - name: has_new_1st_integration
+        description: |
+          {{ doc("fact_integrations_org_activity__has_new_1st_integration") }}
+
+      - name: has_new_1st_active_integration
+        description: |
+          {{ doc("fact_integrations_org_activity__has_new_1st_active_integration") }}
 
       - name: activity_month
         description: |

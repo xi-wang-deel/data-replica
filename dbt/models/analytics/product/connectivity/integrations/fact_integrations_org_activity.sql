@@ -17,21 +17,31 @@ intermediate as (
     select
         date_trunc('month', date) as activity_month,
         organization_id,
-        activated_at,
+        date_trunc('month', activated_at) as activated_at_month,
         integration_id,
-        case when category = 'ats' then type
-        end as ats_integration,
-        case when category = 'bookkeeping' then type
-        end as bookkeeping_integration,
-        case when category = 'company communications' then type
-        end as communications_integration,
-        case when category = 'expense management' then type
-        end as expense_integration,
-        case when category = 'hris' then type
-        end as hris_integration,
-        case when category = 'sso' then type
-        end as sso_integration
+        iff(category = 'ats', type, null) as ats_integration,
+        iff(category = 'bookkeeping', type, null) as bookkeeping_integration,
+        iff(category = 'company communications', type, null) as communications_integration,
+        iff(category = 'expense management', type, null) as expense_integration,
+        iff(category = 'hris', type, null) as hris_integration,
+        iff(category = 'sso', type, null) as sso_integration,
+        'integrated' as activity_type
     from integrations_activity
+    union all
+    select
+        date_trunc('month', activated_at) as activity_month,
+        organization_id,
+        date_trunc('month', activated_at) as activated_at_month,
+        integration_id,
+        iff(category = 'ats', type, null) as ats_integration,
+        iff(category = 'bookkeeping', type, null) as bookkeeping_integration,
+        iff(category = 'company communications', type, null) as communications_integration,
+        iff(category = 'expense management', type, null) as expense_integration,
+        iff(category = 'hris', type, null) as hris_integration,
+        iff(category = 'sso', type, null) as sso_integration,
+        'activated' as activity_type
+    from integrations_activity
+    where activated_at is not null
 ),
 
 final as (
@@ -51,7 +61,20 @@ final as (
         -- Numerics
         -- Booleans
         true as has_integration,
-        count(distinct iff(activated_at is not null, integration_id, null)) > 0 as has_active_integration,
+        count(distinct iff(
+            activity_type = 'activated'
+            or (activity_type = 'integrated' and activity_month >= activated_at_month),
+            integration_id, null
+        )) > 0 as has_active_integration,
+        row_number() over (partition by organization_id order by activity_month asc) = 1
+        or datediff(month, lag(activity_month, 1) over (partition by organization_id order by activity_month asc), activity_month) != 1
+            as has_new_1st_integration,
+        has_active_integration
+        and (
+            row_number() over (partition by organization_id order by activity_month asc) = 1
+            or not lag(has_active_integration, 1) over (partition by organization_id order by activity_month asc)
+            or datediff(month, lag(activity_month, 1) over (partition by organization_id order by activity_month asc), activity_month) != 1)
+            as has_new_1st_active_integration,
 
         -- Dates
         activity_month

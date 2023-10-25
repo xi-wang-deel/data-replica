@@ -36,6 +36,14 @@ True if organization in the activity month has 1+ integrations.
 True if organization in the activity month has 1+ activated integrations.
 {% enddocs %}
 
+{% docs fact_integrations_org_activity__has_new_1st_integration %}
+True if organization in the activity month has 1+ integrations and didn't have any integrations in the previous month.
+{% enddocs %}
+
+{% docs fact_integrations_org_activity__has_new_1st_active_integration %}
+True if organization in the activity month has 1+ activated integrations and didn't have any active integrations in the previous month.
+{% enddocs %}
+
 {% docs fact_integrations_org_activity__activity_month %}
 Calendar month during which organization has 1+ integrations.
 {% enddocs %}
