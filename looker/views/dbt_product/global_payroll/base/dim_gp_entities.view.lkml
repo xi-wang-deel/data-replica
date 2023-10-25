@@ -115,11 +115,18 @@ view: dim_gp_entities {
     sql: ${TABLE}."IS_P90" ;;
   }
 
-  dimension: time_to_onboard_entity_business_days {
+   dimension: is_first_onboarded_entity {
+    group_label: "Entity Information"
+    description: "Indicates if this was the first entity onboarded for the organization"
+    type: yesno
+    sql: ${TABLE}."IS_FIRST_ONBOARDED_ENTITY" ;;
+  }
+
+  dimension: time_to_onboard_entity_days {
     group_label: "Entity Information"
     description: "Indicates if Entity onboarding time in business days. Defined as time from Entity payroll setting record creation to first employee payroll cycle."
     type: number
-    sql: ${TABLE}."TIME_TO_ONBOARD_ENTITY_BUSINESS_DAYS" ;;
+    sql: ${TABLE}."TIME_TO_ONBOARD_ENTITY_DAYS" ;;
   }
 
   dimension_group: created {

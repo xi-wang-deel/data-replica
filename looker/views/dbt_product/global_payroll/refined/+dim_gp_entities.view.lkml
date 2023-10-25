@@ -41,7 +41,7 @@ view: +dim_gp_entities {
   measure: avg_entity_onboarding_time {
     type: average
     value_format_name: decimal_1
-    sql: ${time_to_onboard_entity_business_days} ;;
+    sql: ${time_to_onboard_entity_days} ;;
     description: "Avg number of business days to onboard the entity"
   }
 

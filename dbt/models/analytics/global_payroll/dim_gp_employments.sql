@@ -20,10 +20,10 @@ onboarding_completed_timestamps as (
         pe.created_at as onboarding_completed_at
     from {{ ref('stg_deel_public__profile_events') }} as pe
     where
-        type = 'onboarding.step_completed'
+        pe.type = 'onboarding.step_completed'
         and pe.created_at > '2022-07-07 06:00:00.000000000' -- datetime of implementing the onboarding steps
         and current_step = 'ONBOARDING_COMPLETED'
-    qualify row_number() over (partition by pe.profile_id, current_step order by profile_event_id asc) = 1
+    qualify row_number() over (partition by pe.profile_id, current_step order by pe.profile_event_id asc) = 1
 ),
 
 last_logged_in_at as (
@@ -44,8 +44,10 @@ gp_onboarding_emails as (
     where
         email_source = 'aws'
         and is_employee = false
-        and email_template_name in ('GP_EMPLOYEE_ACTIVATE_ACCOUNT', 'GP_CLIENT_EMPLOYEE_ONBOARDING_DEADLINE_SECOND_REMINDER',
-            'GP_EMPLOYEE_ONBOARDING_DEADLINE_FIRST_REMINDER', 'GP_EMPLOYEE_ONBOARDING_DEADLINE_SECOND_REMINDER')
+        and email_template_name in (
+            'GP_EMPLOYEE_ACTIVATE_ACCOUNT', 'GP_CLIENT_EMPLOYEE_ONBOARDING_DEADLINE_SECOND_REMINDER',
+            'GP_EMPLOYEE_ONBOARDING_DEADLINE_FIRST_REMINDER', 'GP_EMPLOYEE_ONBOARDING_DEADLINE_SECOND_REMINDER'
+        )
 ),
 
 gp_emails_aggregated as (
@@ -105,6 +107,10 @@ final as (
         gp_employments.is_registered_by_icp,
         coalesce(ll.last_login_at is not null, false) as has_employee_profile_logged_in,
         gpeo.was_created_via_integration,
+        coalesce(
+            row_number() over (partition by gp_contracts.contractor_profile_id order by gp_contracts.created_at asc) = 1,
+            false
+        ) as is_profiles_first_gp_contract, -- first gp contract logic for onboarding filtering
 
         -- Dates
         gp_contracts.created_at as contract_created_at,

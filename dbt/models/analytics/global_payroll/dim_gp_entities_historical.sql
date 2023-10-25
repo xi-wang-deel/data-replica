@@ -74,6 +74,10 @@ final as (
         active_entities.payroll_legal_entity_id is not null as is_payroll_entity_active,
         active_payroll_event.payroll_legal_entity_id is not null as has_active_payroll_events,
         gp_entity_settings.deactivated_at is not null as is_deactivated_entity,
+        coalesce(
+            row_number() over (partition by entities.organization_id order by first_cycle.first_payroll_cycle_generated_at asc) = 1,
+            false
+        ) as is_first_onboarded_entity, -- first entity to onboard logic
 
         -- Numerics
         active_payroll_event.open_payroll_events,
@@ -84,21 +88,21 @@ final as (
         first_cycle.first_payroll_cycle_generated_at,
         case
             when first_cycle.first_payroll_cycle_generated_at is not null
-                then {{ datediff_hours_excluding_weekends('gp_enabled_at', 'first_cycle.first_payroll_cycle_generated_at') }}
+                then timestampdiff(hour, gp_entity_settings.created_at, first_cycle.first_payroll_cycle_generated_at)
             when first_cycle.first_payroll_cycle_generated_at is null
-                then {{ datediff_hours_excluding_weekends('gp_enabled_at', 'current_date') }}
-        end as time_to_onboard_entity_business_hours_raw,
+                then timestampdiff(hour, gp_entity_settings.created_at, current_timestamp())
+        end as time_to_onboard_entity_hours_raw,
         round(case
-            when time_to_onboard_entity_business_hours_raw >= 0
-                then time_to_onboard_entity_business_hours_raw / 24
+            when time_to_onboard_entity_hours_raw >= 0
+                then time_to_onboard_entity_hours_raw / 24
             else 0
-        end, 2) as time_to_onboard_entity_business_days,
+        end, 2) as time_to_onboard_entity_days,
         entities.created_at,
         entities.updated_at,
         gp_entity_settings.deactivated_at,
 
         -- p90 calculation
-        row_number() over (order by time_to_onboard_entity_business_days) as row_num,
+        row_number() over (order by time_to_onboard_entity_days) as row_num,
         coalesce(row_num >= round(0.9 * entity_count.total_entities, 0), false) as is_p90
 
     from gp_entity_settings

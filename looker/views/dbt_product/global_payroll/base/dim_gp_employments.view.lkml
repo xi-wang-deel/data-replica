@@ -102,6 +102,12 @@ view: dim_gp_employments {
     sql: ${TABLE}."INTEGRATION_TYPE" ;;
   }
 
+   dimension: is_profiles_first_gp_contract {
+    type: yesno
+    description: "Indicates whether this GP employment is the first for the Profile. Will aid as filter for Employee onboarding timestamps"
+    sql: ${TABLE}."IS_PROFILES_FIRST_GP_CONTRACT" ;;
+  }
+
   dimension: has_employee_profile_logged_in {
     type: yesno
     sql: ${TABLE}."HAS_EMPLOYEE_PROFILE_LOGGED_IN" ;;
