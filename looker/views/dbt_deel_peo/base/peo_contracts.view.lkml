@@ -1,0 +1,663 @@
+view: peo_contracts {
+  sql_table_name: dbt_deel_peo.peo_contracts ;;
+
+##################
+#---VIEW ADMIN---#
+##################
+
+#{
+
+## Owner:'MACIEJ_SZTURO' ;;
+## Created date:10/25/23;;
+## Updated date:10/25/23;;
+## Description: Table contains all PEO contract related data. This table is base for PEO contracts data and PEO onboardings.;;
+
+#}
+
+##################
+#---DIMENSIONS---#
+##################
+
+#{
+
+  dimension: deel_contract_id {
+    type: number
+    primary_key: yes
+    group_label: "IDs"
+    sql: ${TABLE}.deel_contract_id ;;
+    description: "Deel contract id to have the relation between the backend Deel contract"
+  }
+
+  dimension: deel_address_id {
+    type: number
+    group_label: "IDs"
+    sql: ${TABLE}.deel_address_id ;;
+    description: "Deel address id to have the relation between the backend Deel Addresses"
+  }
+
+  dimension: deel_contract_oid {
+    type: string
+    group_label: "IDs"
+    sql: ${TABLE}.deel_contract_oid ;;
+    description: "Deel contract oid to map employeeNumber on PrismHR"
+  }
+
+  dimension: prism_client_id {
+    type: string
+    group_label: "IDs"
+    sql: ${TABLE}.prism_client_id ;;
+    description: "PrismHR client id"
+  }
+
+  dimension: prism_employee_id {
+    type: string
+    group_label: "IDs"
+    sql: ${TABLE}.prism_employee_id ;;
+    description: "PrismHR generated employee id"
+  }
+
+  dimension: peo_employee_profile_id {
+    type: number
+    group_label: "IDs"
+    sql: ${TABLE}.peo_employee_profile_id ;;
+    description: "Table row identification value"
+  }
+
+  dimension: organization_id {
+    type: number
+    group_label: "IDs"
+    sql: ${TABLE}.organization_id ;;
+    description: "The id of each organization in the Deel platform"
+  }
+
+  dimension: i9_alien_registration_number {
+    type: string
+    group_label: "I9 details"
+    sql: ${TABLE}.i9_alien_registration_number ;;
+    description: "Alien registration number or Uscis number if the employee is not an US citizen"
+  }
+
+  dimension: i94_admission_number {
+    type: string
+    group_label: "Contract details"
+    sql: ${TABLE}.i94_admission_number ;;
+    description: "I94 admission number for employees with work authorization"
+  }
+
+  dimension: i9_foreign_passport_number {
+    type: string
+    group_label: "I9 details"
+    sql: ${TABLE}.i9_foreign_passport_number ;;
+    description: "I94 admission number for employees with work authorization"
+  }
+
+  dimension: i9_passport_issuing_country {
+    type: string
+    group_label: "I9 details"
+    sql: ${TABLE}.i9_passport_issuing_country ;;
+    description: "I9 passport country of issuance for employees with work authorization"
+  }
+
+  dimension: citizen_status {
+    type: string
+    group_label: "Employee details"
+    sql: ${TABLE}.citizen_status ;;
+    description: "The employee citizenStatus on PrismHR"
+  }
+
+  dimension: fed_file_status {
+    type: string
+    group_label: "Employee details"
+    sql: ${TABLE}.fed_file_status ;;
+    description: "The employee fedFileStatus on PrismHR"
+  }
+
+  dimension: employee_status_code {
+    type: string
+    group_label: "Employee details"
+    sql: ${TABLE}.employee_status_code ;;
+    description: "The employeeStatusCode on PrismHR"
+  }
+
+  dimension: employee_type_code {
+    type: string
+    group_label: "Employee details"
+    sql: ${TABLE}.employee_type_code ;;
+    description: "The employeeTypeCode on PrismHR"
+  }
+
+  dimension: benefits_group {
+    type: string
+    group_label: "Contract details"
+    sql: ${TABLE}.benefits_group ;;
+    description: "The employee benefitsGroup on PrismHR"
+  }
+
+  dimension: pay_rate {
+    type: string
+    group_label: "Contract details"
+    sql: ${TABLE}.pay_rate ;;
+    description: "The employee pay rate on PrismHR"
+  }
+
+  dimension: pay_period {
+    type: string
+    group_label: "Contract details"
+    sql: ${TABLE}.pay_period ;;
+    description: "The employee payPeriod on PrismHR"
+  }
+
+  dimension: pay_method {
+    type: string
+    group_label: "Contract details"
+    sql: ${TABLE}.pay_method ;;
+    description: "The employee payMethod on PrismHR"
+  }
+
+  dimension: work_state_file_status {
+    type: string
+    group_label: "Contract details"
+    sql: ${TABLE}.work_state_file_status ;;
+    description: "Filing status for the work state"
+  }
+
+  dimension: home_state_file_status {
+    type: string
+    group_label: "Contract details"
+    sql: ${TABLE}.home_state_file_status ;;
+    description: "Filing status for the work state"
+  }
+
+  dimension: prism_contract_status {
+    type: string
+    group_label: "Contract details"
+    sql: ${TABLE}.prism_contract_status ;;
+    description: "The status of the contract related integration on Prism.
+    -STARTED = Initial state for onboarding contracts, before integrating with Prism
+    -IN_PROGRESS =  Currently not being used
+    -ACTIVE = Ccontract was already created on Prism by the peo service integration"
+  }
+
+  dimension: job_code {
+    type: string
+    group_label: "Contract details"
+    sql: ${TABLE}.job_code ;;
+    description: "The employee jobCode on PrismHR"
+  }
+
+  dimension: gender {
+    type: string
+    group_label: "Employee details"
+    sql: ${TABLE}.gender ;;
+    description: "The employee gender on PrismHR"
+  }
+
+  dimension: marital_status {
+    type: string
+    group_label: "Employee details"
+    sql: ${TABLE}.marital_status ;;
+    description: "The employee maritalStatus on PrismHR"
+  }
+
+  dimension: work_location_code {
+    type: string
+    group_label: "Contract details"
+    sql: ${TABLE}.work_location_code ;;
+    description: "The employee workLocationCode on PrismHR"
+  }
+
+  dimension: state_code {
+    type: string
+    group_label: "Employee details"
+    sql: ${TABLE}.state_code ;;
+    description: "The employee state code on PrismHR"
+  }
+
+  dimension: zip_code {
+    type: string
+    group_label: "Employee details"
+    sql: ${TABLE}.zip_code ;;
+    description: "The employee zip code on PrismHR"
+  }
+
+  dimension: address {
+    type: string
+    group_label: "Employee details"
+    sql: ${TABLE}.address ;;
+    description: "The employee addressLine1 on PrismHR"
+  }
+
+  dimension: city {
+    type: string
+    group_label: "Employee details"
+    sql: ${TABLE}.city ;;
+    description: "The employee city on PrismHR"
+  }
+
+  dimension: ssn {
+    type: string
+    group_label: "Employee details"
+    sql: ${TABLE}.ssn ;;
+    description: "The employee ssn on PrismHR"
+  }
+
+  dimension: first_name {
+    type: string
+    group_label: "Employee details"
+    sql: ${TABLE}.first_name ;;
+    description: "The employee firstName on PrismHR"
+  }
+
+  dimension: last_name {
+    type: string
+    group_label: "Employee details"
+    sql: ${TABLE}.last_name ;;
+    description: "The employee lastName on PrismHR"
+  }
+
+  dimension: pay_group {
+    type: string
+    group_label: "Contract details"
+    sql: ${TABLE}.pay_group ;;
+    description: "The employee payGroup on PrismHR"
+  }
+
+  dimension: country {
+    type: string
+    group_label: "Employee details"
+    sql: ${TABLE}.country ;;
+    description: "Country of an employee"
+  }
+
+  dimension: state {
+    type: string
+    group_label: "Employee details"
+    sql: ${TABLE}.state ;;
+    description: "State/province of an employee"
+  }
+
+  dimension: admin_dash_link {
+    type: string
+    group_label: "Contract details"
+    sql: ${TABLE}.admin_dash_link ;;
+    description: "Link to Deel Admin"
+  }
+
+  dimension: admin_contract_status {
+    type: string
+    group_label: "Contract details"
+    sql: ${TABLE}.admin_contract_status ;;
+    description: "Status of a contract on Deel Admin"
+  }
+
+  dimension: job_title {
+    type: string
+    group_label: "Contract details"
+    sql: ${TABLE}.job_title ;;
+    description: "Job title of an employee"
+  }
+
+  dimension: employee_email {
+    type: string
+    group_label: "Employee details"
+    sql: ${TABLE}.employee_email ;;
+    description: "Email of an employee from profile table."
+  }
+
+  dimension: employee_emergency_contact_phone {
+    type: string
+    group_label: "Employee details"
+    sql: ${TABLE}.employee_emergency_contact_phone ;;
+    description: "PEO employee emergency contact phone"
+  }
+
+  dimension: employee_emergency_contact_name {
+    type: string
+    group_label: "Employee details"
+    sql: ${TABLE}.employee_emergency_contact_name ;;
+    description: "PEO employee emergency contact name"
+  }
+
+  dimension: employee_emergency_contact_relationship {
+    type: string
+    group_label: "Employee details"
+    sql: ${TABLE}.employee_emergency_contact_relationship ;;
+    description: "PEO employee emergency contact relationship"
+  }
+
+  dimension: employee_emergency_contact_email {
+    type: string
+    group_label: "Employee details"
+    sql: ${TABLE}.employee_emergency_contact_email ;;
+    description: "PEO employee emergency contact email"
+  }
+
+  dimension: employee_ethnicity {
+    type: string
+    group_label: "Employee details"
+    sql: ${TABLE}.employee_ethnicity ;;
+    description: "PEO employee optional identification value for ethnicity"
+  }
+
+  dimension: employee_disability {
+    type: string
+    group_label: "Employee details"
+    sql: ${TABLE}.employee_disability ;;
+    description: "PEO employee optional identification value for disability"
+  }
+
+  dimension: employee_veteran_status {
+    type: string
+    group_label: "Employee details"
+    sql: ${TABLE}.employee_veteran_status ;;
+    description: "PEO employee union status"
+  }
+
+  dimension: employee_union_status {
+    type: string
+    group_label: "Employee details"
+    sql: ${TABLE}.employee_union_status ;;
+    description: ""
+  }
+
+  dimension: i9_section1_status {
+    type: string
+    group_label: "I9 details"
+    sql: ${TABLE}.i9_section1_status ;;
+    description: "I9 section 1 status"
+  }
+
+  dimension: i9_section2_status {
+    type: string
+    group_label: "I9 details"
+    sql: ${TABLE}.i9_section2_status ;;
+    description: "I9 section 2 status"
+  }
+
+  dimension: i9_representative_first_name {
+    type: string
+    group_label: "I9 details"
+    sql: ${TABLE}.i9_representative_first_name ;;
+    description: "I9 section 2 representative first name"
+  }
+
+  dimension: i9_representative_last_name {
+    type: string
+    group_label: "I9 details"
+    sql: ${TABLE}.i9_representative_last_name ;;
+    description: "I9 section 2 representative last name"
+  }
+
+  dimension: i9_representative_business_name {
+    type: string
+    group_label: "I9 details"
+    sql: ${TABLE}.i9_representative_business_name ;;
+    description: "I9 section 2 representative business name"
+  }
+
+  dimension: additional_details_status {
+    type: string
+    group_label: "Employee details"
+    sql: ${TABLE}.additional_details_status ;;
+    description: "Status of an onboarding step - additional details submission"
+  }
+
+  dimension: bank_details_status {
+    type: string
+    group_label: "Employee details"
+    sql: ${TABLE}.bank_details_status ;;
+    description: "Status of an onboarding step - bank details submission"
+  }
+
+  dimension: compliance_documents_submitted_vs_required {
+    type: string
+    group_label: "Employee details"
+    sql: ${TABLE}.compliance_documents_submitted_vs_required ;;
+    description: "Number of mandatory compliance docs provided vs mandatory docs required"
+  }
+
+  dimension: legal_company_name_clean {
+    type: string
+    group_label: "Organization details"
+    sql: ${TABLE}.legal_company_name_clean ;;
+    description: "Clean and standardised company name from organizations table"
+  }
+
+  dimension: poc_profile_id {
+    type: number
+    group_label: "Organization details"
+    sql: ${TABLE}.poc_profile_id ;;
+    description: "Main POC for an account, pulled from the vitally.custom.mainUserPoc field"
+  }
+
+  dimension: poc_email {
+    type: string
+    group_label: "Organization details"
+    sql: ${TABLE}.poc_email ;;
+    description: "Email of an organization POC"
+  }
+
+  dimension: poc_first_name {
+    type: string
+    group_label: "Organization details"
+    sql: ${TABLE}.poc_first_name ;;
+    description: "First name of an organization POC"
+  }
+
+  dimension: poc_last_name {
+    type: string
+    group_label: "Organization details"
+    sql: ${TABLE}.poc_last_name ;;
+    description: "Last name of an organization POC"
+  }
+
+  dimension: poc_phone_number {
+    type: string
+    group_label: "Organization details"
+    sql: ${TABLE}.poc_phone_number ;;
+    description: "Phone number of an organization POC"
+  }
+
+  dimension: is_employee_profile_created {
+    type: yesno
+    group_label: "Flags"
+    sql: ${TABLE}.is_employee_profile_created ;;
+    description: "Employee profile exists in profiles public table"
+  }
+
+  dimension: is_prism_employee_profile_created {
+    type: yesno
+    group_label: "Flags"
+    sql: ${TABLE}.is_prism_employee_profile_created ;;
+    description: "Prism employee profile ID is populated"
+  }
+
+  dimension: is_prism_client_profile_created {
+    type: yesno
+    group_label: "Flags"
+    sql: ${TABLE}.is_prism_client_profile_created ;;
+    description: "Prism client profile ID is populated"
+  }
+
+  dimension: has_accepted_electronic_consent_fill {
+    type: yesno
+    group_label: "Flags"
+    sql: ${TABLE}.has_accepted_electronic_consent_fill ;;
+    description: "Flag to indicate if the employee accepted the electronic consent fill"
+  }
+
+  dimension: is_waiting_for_ssn {
+    type: yesno
+    group_label: "Flags"
+    sql: ${TABLE}.is_waiting_for_ssn ;;
+    description: "Flag to indicate if the employee is waiting for an ssn number"
+  }
+
+  dimension: is_employee_invited_to_deel {
+    type: yesno
+    group_label: "Flags"
+    sql: ${TABLE}.is_employee_invited_to_deel ;;
+    description: "Was invitation email sent to employee (template: PEO_EMPLOYEE_SIGNUP_INVITATION)"
+  }
+
+  dimension: has_additional_details_submitted {
+    type: yesno
+    group_label: "Flags"
+    sql: ${TABLE}.has_additional_details_submitted ;;
+    description: "Flag (T/F) if onboarding step (additional details submitted) is completed. Data comes from employee_onboarding_steps table."
+  }
+
+  dimension: has_bank_details_submitted {
+    type: yesno
+    group_label: "Flags"
+    sql: ${TABLE}.has_bank_details_submitted ;;
+    description: "Flag (T/F) if onboarding step (bank details submitted) is completed. Data comes from employee_onboarding_steps table."
+  }
+
+  dimension: has_compliance_documents_submitted {
+    type: yesno
+    group_label: "Flags"
+    sql: ${TABLE}.has_compliance_documents_submitted ;;
+    description: "Flag (T/F) if all mandatory compliance documents were provided. Data comes from tables contract_requirements and peo_file_submissions."
+  }
+
+  dimension: has_w4_submitted {
+    type: yesno
+    group_label: "Flags"
+    sql: ${TABLE}.has_w4_submitted ;;
+    description: "Flag (T/F) if W-4 compliance document was provided. Data comes from tables contract_requirements and peo_file_submissions."
+  }
+
+  dimension: has_i9_section1_submitted {
+    type: yesno
+    group_label: "Flags"
+    sql: ${TABLE}.has_i9_section1_submitted ;;
+    description: "Flag (T/F) if i9 section 1 is submitted."
+  }
+
+  dimension: has_i9_section2_reviewed_by_representative {
+    type: yesno
+    group_label: "Flags"
+    sql: ${TABLE}.has_i9_section2_reviewed_by_representative ;;
+    description: "Flag (T/F) if i9 section 2 is submitted and reviewed by representative"
+  }
+
+  dimension: has_wse_notice_of_peo_relationship {
+    type: yesno
+    group_label: "Flags"
+    sql: ${TABLE}.has_wse_notice_of_peo_relationship ;;
+    description: "Flag (T/F) if WSE notice was submitted."
+  }
+
+  dimension: has_arbitration_agreement_completed {
+    type: yesno
+    group_label: "Flags"
+    sql: ${TABLE}.has_arbitration_agreement_completed ;;
+    description: "Flag (T/F) if one of PEO documents - arbitration agreement is completed. Data comes from table peo_agreements"
+  }
+
+  dimension: has_employee_communication_consent_completed {
+    type: yesno
+    group_label: "Flags"
+    sql: ${TABLE}.has_employee_communication_consent_completed ;;
+    description: "Flag (T/F) if one of PEO documents - communication consent is completed. Data comes from table peo_agreements"
+  }
+
+  dimension: birth_date {
+    type: date
+    group_label: "Employee details"
+    sql: ${TABLE}.birth_date ;;
+    description: "The employee birthDate on PrismHR"
+  }
+
+  dimension: peo_start_date {
+    type: date
+    group_label: "Contract details"
+    sql: ${TABLE}.peo_start_date ;;
+    description: "The employee peoStartDate on PrismHR. Start date chosen by client"
+  }
+
+  dimension: orig_hire_date {
+    type: date
+    group_label: "Contract details"
+    sql: ${TABLE}.orig_hire_date ;;
+    description: "The employee origHireDate on PrismHR"
+  }
+
+  dimension: last_hire_date {
+    type: date
+    group_label: "Employee details"
+    sql: ${TABLE}.last_hire_date ;;
+    description: "The employee lastHireDate on PrismHR"
+  }
+
+  dimension: i9_alien_registration_expiration_date {
+    type: date
+    group_label: "I9 details"
+    sql: ${TABLE}.i9_alien_registration_expiration_date ;;
+    description: "Alien registration expiration in format (YYYY-MM-DD format) for employees with work authorization"
+  }
+
+  dimension_group: created {
+    type: time
+    group_label: "Contract details"
+    timeframes: [
+      time
+    ]
+    sql: ${TABLE}.created_at ;;
+    description: "Date of the record creation"
+  }
+
+  dimension_group: updated {
+    type: time
+    group_label: "Contract details"
+    timeframes: [
+      time
+    ]
+    sql: ${TABLE}.updated_at ;;
+    description: "Date of the record last update"
+  }
+
+  dimension_group: employee_profile_created {
+    type: time
+    group_label: "Employee details"
+    timeframes: [
+      time
+    ]
+    sql: ${TABLE}.employee_profile_created_at ;;
+    description: "Timestamp when employee profile was created"
+  }
+
+  dimension_group: employee_accepted_electronic_consent_fill {
+    type: time
+    group_label: "Employee details"
+    timeframes: [
+      time
+    ]
+    sql: ${TABLE}.employee_accepted_electronic_consent_fill_at ;;
+    description: "Timestamp in which the acceptedElectronicConsentFill was accepted or rejected"
+  }
+
+  dimension_group: employee_acknowledged_wse_notice {
+    type: time
+    group_label: "Employee details"
+    timeframes: [
+      time
+    ]
+    sql: ${TABLE}.employee_acknowledged_wse_notice_at ;;
+    description: "Timestamp in which the WSE notice was acknowledged"
+  }
+
+  dimension_group: i9section2_updated {
+    type: time
+    group_label: "I9 details"
+    timeframes: [
+      time,
+    ]
+    sql: ${TABLE}.i9section2_updated_at ;;
+    description: "Timestamp when I9 section 1 record was last updated"
+  }
+
+#}
+
+}
