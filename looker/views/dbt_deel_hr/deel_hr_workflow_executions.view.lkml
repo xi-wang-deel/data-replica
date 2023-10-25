@@ -1,5 +1,5 @@
 view: deel_hr_workflow_executions {
-  sql_table_name: "DBT_DEEL_HR"."DEEL_HR_WORKFLOW_EXECUTIONS"
+  sql_table_name: "DBT_DEEL_HR"."DEEL_HR_HRIS_WORKFLOW_EXECUTIONS"
     ;;
 
 
