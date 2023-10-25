@@ -2,6 +2,7 @@ view: attribution {
   sql_table_name: "DBT_MARKETING"."ATTRIBUTION"
     ;;
 
+#{
   dimension: utm_medium {
     group_label: "UTM Parameters"
     type: string
@@ -18,14 +19,14 @@ view: attribution {
     group_label: "UTM Parameters"
     description: "Filter to check if medium is one of mediums that are defined in campaign name generator"
     type: yesno
-    sql: ${utm_medium} in ('article','free-company-profile','contributed-content','display','email-sequence','email','intent-data','native-ads','ooh','organic-social','paid-company-listing','paid-content-syndication','paid-listicle','paid-lead-buy','paid-search','paid-social','paid-video','pdf','podcast','sponsored-newsletter','sponsored-post','webinar','tradeshow','tradeshow-sponsorship','tradeshow-attendance-only','event','hosted-deel-event','partner','in-app','self-signup','organic-community') ;;
+    sql: ${utm_medium} in ('article','free-company-profile','contributed-content','display','email-sequence','email','event-sponsored-ad','intent-data','native-ads','ooh','social','paid-company-listing','paid-content-syndication','paid-listicle','paid-lead-buy','paid-search','paid-social','paid-video','pdf','podcast','print-ad','sponsored-newsletter','sponsored-post','webinar','tradeshow','tradeshow-sponsorship','tradeshow-attendance-only','event','hosted-deel-event','partner','in-app','self-signup','organic-community') ;;
   }
 
   dimension: is_acceptable_source {
     group_label: "UTM Parameters"
     description: "Filter to check if source is one of mediums that are defined in campaign name generator"
     type: yesno
-    sql: ${utm_source} in ('direct','self-referrer','organic','quora','capterra','g2','trustpilot','globalpayrollassociation','producthunt','hubspot.com','google','thetradedesk','yahoo-jp','outreach','hs_automation','hs_email','sendgrid','sales_gmail','clearbit','outbrain','taboola','yahoo-ads','ooh','facebook','instagram','linkedin','reddit','tiktok','twitter','youtube','threads','sourceforge','madison-logic','demand-works','matchr','mvf-global','natural_intelligence','peoplemanagingpeople','selectsoftwarereviews','shortlister','hrlineup','recruiterslineup','selecthub','techno-advice','bing','blind-ads','gated_assets','external_invoice','raconteur','20vc','build-raise-scale','caliberhr','ceotrends','cfotrends','cooupdate','dch','digitalworkplacetrends','eemagazine','enterprisewebpro','ere','failory','hitechedge','houcks','hrci','hrdive','hr-morning','hr-nz','hr-brew','hrm','hrpronews','hrreview','human-times','inside.com','insideoffice','owler','paved','personnel-today','pitch-club','slidebean','smartbriefcfos','trendsvc','founderspass','webinar','tradeshow','tradeshow-sponsorship','tradeshow-attendance-only','event','hosted-deel-event','partner','in-app','self-signup','slack') ;;
+    sql: ${utm_source} in ('quora','capterra','g2','trustpilot','globalpayrollassociation','producthunt','hubspot.com','google','thetradedesk','yahoo-jp','producthunt','outreach','hs_automation','hs_email','sendgrid','sales_gmail','braze','zigzaghr','mtsprout','hrpraktijk','chronl','paperjam','thenextweb','g2','clearbit','outbrain','taboola','yahoo-ads','ooh','facebook','instagram','linkedin','reddit','tiktok','twitter','youtube','quora','threads','capterra','g2','sourceforge','trustpilot','madison-logic','demand-works','matchr','mvf-global','natural_intelligence','peoplemanagingpeople','selectsoftwarereviews','shortlister','hrlineup','recruiterslineup','selecthub','techno-advice','selecthub','peoplemanagingpeople','prospectpath','techno-advice','mvf-global','bing','google','blind-ads','facebook','linkedin','quora','reddit','tiktok','twitter','youtube','gated_assets','external_invoice','raconteur','20vc','thestartuppodcast','hemispheres','accountingtoday','build-raise-scale','caliberhr','caotrends','cashnut','ceotrends','cfotrends','cfobrew','cooupdate','future-of-work-essentials','dch','digitalworkplacetrends','eemagazine','employeeexperiencepro','entbusinessnews','enterprisewebpro','ere','failory','hitechedge','houcks','hrci','hrdive','hr-morning','hr-nz','hr-brew','hr-grapevine','hrm','hrpronews','hrreview','human-times','inside.com','insideoffice','internalcommspro','owler','paved','personnel-today','pitch-club','pitchwall','remoteworkingtrends','sifted','slidebean','smartbriefcfos','techround','trendsvc','eemagazine','entrepreneur','fintechnext','founderspass','hrcom','nedonboard','planetcompliance','webinar','tradeshow','tradeshow-sponsorship','tradeshow-attendance-only','event','hosted-deel-event','partner','in-app','self-signup','slack') ;;
   }
 
   dimension: is_paid_medium_source {
@@ -48,15 +49,16 @@ view: attribution {
     group_label: "UTM Parameters"
     description: "Paid mediums are article, display, native-ads, paid-company-listing, paid-content-syndication, paid-listicle, paid-lead-buy, paid-search, paid-social and paid-video, sponsored-newsletter."
     type: string
-    sql:case --new mediums
-        when ${TABLE}."UTM_MEDIUM" in ('contributed-content', 'email-sequence', 'email', 'intent-data', 'ooh', 'webinar', 'tradeshow', 'tradeshow-sponsorship', 'tradeshow-attendance-only', 'event', 'hosted-deel-event', 'partner', 'in-app', 'self-signup') then 'nonpaid'
-        when ${TABLE}."UTM_MEDIUM" in ('free-company-profile', 'organic-social', 'pdf', 'organic-community') then 'organic'
-        when ${TABLE}."UTM_MEDIUM" in ('article','display','native-ads','paid-company-listing','paid-content-syndication','paid-listicle','paid-lead-buy','paid-search','paid-social','paid-video','podcast','sponsored-newsletter','sponsored-post') then 'paid'
-        --old mediums. They will be supported until 1st of August.
-        when ${TABLE}."UTM_MEDIUM" in ('nonpaid', 'referral', 'email sequence', 'email-blast', 'copy_mail', 'survey') then 'nonpaid'
-        when ${TABLE}."UTM_MEDIUM" in ('direct', 'organic', 'social', 'content', 'banner') then 'organic'
-        when ${TABLE}."UTM_MEDIUM" in ('cpc', 'cpm', 'email-newsletter', 'ppc', 'company_profile') then 'paid'
-        when ${TABLE}."UTM_MEDIUM" is null then 'not-stamped'
+    sql:case --paid properly stamped mediums
+        when ${TABLE}."UTM_MEDIUM" in ('article','display','native-ads','paid-company-listing','paid-content-syndication','paid-listicle','paid-lead-buy','paid-search','paid-social','paid-video','podcast','print-ad','sponsored-newsletter','sponsored-post') then 'paid'
+        --paid old or wrongly stamped mediums
+        when ${TABLE}."UTM_MEDIUM" in ('cpc','cpm','email-newsletter','ppc','company_profile','paidsocial','paid','paid social') then 'paid'
+        when regexp_like(${TABLE}."UTM_MEDIUM", '^[0-9]{11}$') and ${TABLE}."UTM_SOURCE" = 'google' then 'paid'
+        --nonpaid properly stamped mediums
+        when ${TABLE}."UTM_MEDIUM" in ('free-company-profile','contributed-content','email-sequence','email','event-sponsored-ad','intent-data','ooh','social','pdf','webinar','tradeshow','tradeshow-sponsorship','tradeshow-attendance-only','event','hosted-deel-event','in-app','self-signup','organic-community') then 'nonpaid'
+        --nonpaid old or wrongly stamped mediums
+        when ${TABLE}."UTM_MEDIUM" in ('nonpaid','referral','email-blast','copy_mail','survey','Tradeshow','mql-email','deel-hosted-event','Webinar','direct-referral','direct','organic','social','content','banner') then 'nonpaid'
+        --else
         else 'other' end;;
   }
 
@@ -85,14 +87,19 @@ view: attribution {
         when ${TABLE}."UTM_MEDIUM" = 'paid-social' then 'other_paid-social'
         when ${TABLE}."UTM_MEDIUM" = 'paid-search' and ${TABLE}."UTM_SOURCE" = 'google' then 'paid-search / google'
         when ${TABLE}."UTM_MEDIUM" = 'paid-search' and ${TABLE}."UTM_SOURCE" = 'bing' then 'paid-search / bing'
+        when ${TABLE}."UTM_MEDIUM" = 'paid-search' then 'paid-search / google'
         when ${TABLE}."UTM_MEDIUM" = 'paid-listicle' then 'paid-listicle'
+        when ${TABLE}."UTM_MEDIUM" = 'paid-lead-buy' then 'paid-lead-buy'
+        when ${TABLE}."UTM_MEDIUM" = 'sponsored-post' then 'sponsored-post'
         when ${TABLE}."UTM_MEDIUM" = 'paid-company-listing' then 'paid-company-listing'
         when ${TABLE}."UTM_MEDIUM" = 'sponsored-newsletter' then 'sponsored-newsletter'
         when ${TABLE}."UTM_MEDIUM" = 'paid-content-syndication' then 'paid-content-syndication'
-        when ${TABLE}."UTM_MEDIUM" in ('article','display','native-ads','paid-lead-buy','paid-video','podcast','sponsored-post') then 'other_paid'
+        when ${TABLE}."UTM_MEDIUM" in ('article','display','native-ads','paid-video','podcast','print-ad') then 'other_paid'
         --old utm sources. They will be supported until 1st of August.
+        when ${TABLE}."UTM_MEDIUM" in ('tradeshow-sponsorship', 'hosted-deel-event', 'Tradeshow', 'webinar', 'email', 'mql-email', 'referral', 'in-app', 'tradeshow-attendance-only', 'self-signup', 'deel-hosted-event', 'event', 'Event', 'direct-referral', 'free-company-profile') then 'nonpaid'
+        when ${TABLE}."UTM_MEDIUM" in ('organic', 'pdf') or ${TABLE}."UTM_SOURCE" = 'organic' then 'organic'
         when ${TABLE}."UTM_MEDIUM" = 'cpc' and ${TABLE}."UTM_SOURCE" = 'google' then 'paid-search / google'
-        when ${TABLE}."UTM_MEDIUM" in ('cpc', 'cpm', 'paid', 'paidsocial') and ${TABLE}."UTM_SOURCE" in ('facebook', 'Facebook') then 'paid-social / facebook'
+        when ${TABLE}."UTM_MEDIUM" in ('cpc', 'cpm', 'paid', 'paidsocial', 'paid social') and ${TABLE}."UTM_SOURCE" in ('facebook', 'Facebook') then 'paid-social / facebook'
         when ${TABLE}."UTM_MEDIUM" = 'facebook' and ${TABLE}."UTM_SOURCE" = 'paid-social' then 'paid-social / facebook'
         when ${TABLE}."UTM_MEDIUM" = 'cpc' and ${TABLE}."UTM_SOURCE" = 'bing' then 'paid-search / bing'
         when ${TABLE}."UTM_MEDIUM" in ('cpc', 'cpm', 'paid') and ${TABLE}."UTM_SOURCE" = 'linkedin' then 'paid-social / linkedin'
@@ -101,8 +108,8 @@ view: attribution {
         when ${TABLE}."UTM_MEDIUM" = 'email-newsletter' or ${TABLE}."UTM_SOURCE" = 'hrgrapevine' then 'sponsored-newsletter'
         when ${TABLE}."UTM_MEDIUM" = 'company_profile' then 'paid-company-listing'
         when ${TABLE}."UTM_MEDIUM" in ('cpc', 'cpm', 'paid-search', 'other_paid') or ${TABLE}."UTM_SOURCE" in ('BuiltToSellNews') then 'other_paid'
-        when regexp_like(${TABLE}."UTM_MEDIUM", '^[0-9]{11}$') and ${TABLE}."UTM_SOURCE" = 'google' then 'other_paid'
-        else 'other' end;;
+        when regexp_like(${TABLE}."UTM_MEDIUM", '^[0-9]{11}$') and ${TABLE}."UTM_SOURCE" = 'google' then 'paid-search / google'
+        else 'non-growth' end;;
   }
 
   dimension: utm_campaign {
@@ -116,6 +123,13 @@ view: attribution {
     type: string
     sql: LOWER(${TABLE}."UTM_CONTENT") ;;
   }
+
+  dimension: utm_term {
+    group_label: "UTM Parameters"
+    type: string
+    sql: ${TABLE}."UTM_TERM" ;;
+  }
+#}
 
 #{
   dimension: stage_of_ad {
@@ -166,12 +180,6 @@ view: attribution {
     sql: SPLIT_PART(${content_details}, '-', 3) ;;
   }
 #}
-
-  dimension: utm_term {
-    group_label: "UTM Parameters"
-    type: string
-    sql: ${TABLE}."UTM_TERM" ;;
-  }
 
   dimension: lead_source_type {
     group_label: "Prospect Lead Source"
