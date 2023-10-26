@@ -17,7 +17,8 @@ include: "../views/dbt_revenue/*.view.lkml"
 include: "../views/dbt_sales/*.view.lkml"
 include: "../views/dbt_success/*.view.lkml"
 include: "../views/dbt_emails/*.view.lkml"
-
+include: "../views/dbt_product/base/*.view.lkml"
+include: "../views/dbt_product/refined/*.view.lkml"
 
 
 
@@ -1008,6 +1009,12 @@ explore: fact_compliance_documents {
   from: fact_compliance_documents
   view_label: "Compliance Documents"
 }
+
+explore: users_activity {
+  from: historical_users_2fa
+  view_label: "Users historical activity"
+}
+
 
 # VALUE FORMATS
 
