@@ -12,10 +12,9 @@ from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
 
 
 from deel_custom_packages.utils.airflow_utils import exe_cmd
-from deel_custom_packages.utils.dbt_utils import DBT_CONFIG, parse_dbt_run_log
+from deel_custom_packages.utils.dbt_utils import DBT_CONFIG
 from deel_custom_packages.utils.snowflake_utils import (
     check_snapshot_duplicates,
-    write_dbt_build_log_parser_snowflake,
 )
 from deel.contract_data import insert_contract_data_changes
 from deel_custom_packages.utils.slack_utils import (
@@ -23,7 +22,7 @@ from deel_custom_packages.utils.slack_utils import (
     slack_miss_sla,
     send_slack,
     send_task_failure_alert,
-    slack_dbt_error,
+    send_dbt_failure_alert,
 )
 from deel_custom_packages.utils.aws_utils import log_output
 
@@ -47,11 +46,6 @@ def build_dbt_models(**context):
         f"--target-path {dbt_target};"
     )
     returncode, output = exe_cmd(command)
-    data = parse_dbt_run_log(dbt_target=dbt_target)
-    if not data.empty:
-        write_dbt_build_log_parser_snowflake(data, context)
-        slack_dbt_error(data, context)
-
     log_output(output, "info")
     if returncode == 0:
         Variable.set("delete_dups_query", "")
@@ -120,6 +114,7 @@ dbt_build = BranchPythonOperator(
     python_callable=build_dbt_models,
     execution_timeout=datetime.timedelta(minutes=150),
     provide_context=True,
+    on_failure_callback=send_dbt_failure_alert,
 )
 
 delete_dups = SnowflakeOperator(
