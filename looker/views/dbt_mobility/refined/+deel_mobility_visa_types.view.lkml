@@ -10,6 +10,7 @@ view: +deel_mobility_visa_types {
     fields: [id,
              requirement_id,
              country,
+             region,
              name]
   }
 

@@ -15,7 +15,11 @@ with final as (
         types.id,
         requir.id as requirement_id,
         types.country,
+        country.deel_mobility_region,
         types.name,
+        types.fee_currency,
+        types.fee,
+        types.support_type,
         types.visa_requirements,
         types.salary_currency,
         types.salary_minimum,
@@ -34,6 +38,8 @@ with final as (
         {{ ref('stg_deel_mobility__visa_types') }} as types
         left join {{ ref('stg_deel_mobility__visa_requirements') }} as requir
             on types.id = requir.visa_type_id
+        left join {{ ref('dim_country') }} as country
+            on types.country = country.alpha_2
 )
 
 select *

@@ -42,6 +42,22 @@ name of the record
 country code of the record
 {% enddocs %}
 
+{% docs deel_mobility_region %}
+mobility region for the country
+{% enddocs %}
+
+{% docs fee_currency %}
+Visa requirements and fees: fee currency
+{% enddocs %}
+
+{% docs fee %}
+Amount charged for the visa type
+{% enddocs %}
+
+{% docs support_type %}
+Array with the types of support this visa type offers
+{% enddocs %}
+
 {% docs visa_requirements %}
 Requirements for the visa to be given to someone, deprecated column after country manager was released
 {% enddocs %}

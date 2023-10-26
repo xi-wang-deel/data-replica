@@ -51,36 +51,39 @@ requirements_2 as (
 final as (
     select
         --ids
-        s.id,
+        types.id,
 
         --strings
-        s.country,
-        s.name,
-        r.visa_requirements,
-        r.salary_currency,
+        types.country,
+        types.name,
+        requir.visa_requirements,
+        requir.salary_currency,
+        types.fee_currency,
 
         --numerics
-        r.salary_minimum,
-        r.maximum_timeline,
-        r.minimum_timeline,
+        types.fee,
+        requir.salary_minimum,
+        requir.maximum_timeline,
+        requir.minimum_timeline,
 
         --booleans
-        s.sponsored_by_deel::boolean as is_sponsored_by_deel,
+        types.sponsored_by_deel::boolean as is_sponsored_by_deel,
 
         --dates
 
         --timestamps
-        s.created_at,
-        s.updated_at,
-        s._fivetran_synced,
+        types.created_at,
+        types.updated_at,
+        types._fivetran_synced,
 
         --semi-structured data
-        r.fees_json
+        types.support_type,
+        requir.fees_json
 
     from
-        {{ source('deel_mobility', 'visa_types') }} as s
-        left join requirements_1 as r
-            on r.id = s.id
+        {{ source('deel_mobility', 'visa_types') }} as types
+        left join requirements_1 as requir
+            on requir.id = types.id
 )
 
 select *

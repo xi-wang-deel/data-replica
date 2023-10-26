@@ -33,6 +33,14 @@ models:
         description: |
           {{ doc("deel_mobility_visa_types__salary_currency") }}
 
+      - name: fee_currency
+        description: |
+          {{ doc("deel_mobility_visa_types__fee_currency") }}
+
+      - name: fee
+        description: |
+          {{ doc("deel_mobility_visa_types__fee") }}
+
       - name: salary_minimum
         description: |
           {{ doc("deel_mobility_visa_types__salary_minimum") }}
@@ -56,3 +64,7 @@ models:
       - name: updated_at
         description: |
           {{ doc("deel_mobility_visa_types__updated_at") }}
+
+      - name: support_type
+        description: |
+          {{ doc("deel_mobility_visa_types__support_type") }}

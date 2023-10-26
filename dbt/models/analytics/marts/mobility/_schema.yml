@@ -670,9 +670,25 @@ models:
         description: |
           {{ doc("country") }}
 
+      - name: deel_mobility_region
+        description: |
+          {{ doc("deel_mobility_region") }}
+
       - name: name
         description: |
           {{ doc("name") }}
+
+      - name: fee_currency
+        description: |
+          {{ doc("fee_currency") }}
+
+      - name: fee
+        description: |
+          {{ doc("fee") }}
+
+      - name: support_type
+        description: |
+          {{ doc("support_type") }}
 
       - name: visa_requirements
         description: |

@@ -212,6 +212,18 @@ Visa requirements and fees: specific visa requirements
 Visa requirements and fees: salary currency for requirement
 {% enddocs %}
 
+{% docs deel_mobility_visa_types__fee_currency %}
+Visa requirements and fees: fee currency
+{% enddocs %}
+
+{% docs deel_mobility_visa_types__fee %}
+Amount charged for the visa type
+{% enddocs %}
+
+{% docs deel_mobility_visa_types__support_type %}
+Array with the types of support this visa type offers
+{% enddocs %}
+
 {% docs deel_mobility_visa_types__salary_minimum %}
 Visa requirements and fees: minimum salary allowed for visa type
 {% enddocs %}

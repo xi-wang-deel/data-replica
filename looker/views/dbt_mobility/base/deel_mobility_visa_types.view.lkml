@@ -24,6 +24,7 @@ view: deel_mobility_visa_types {
     fields: [id,
              requirement_id,
              country,
+             region,
              name]
   }
 
@@ -53,10 +54,28 @@ view: deel_mobility_visa_types {
     description: "country code of the record"
   }
 
+  dimension: region {
+    type: string
+    sql: ${TABLE}.deel_mobility_region ;;
+    description: "deel mobility region of the country"
+  }
+
   dimension: name {
     type: string
     sql: ${TABLE}.name ;;
     description: "name of the record"
+  }
+
+  dimension: fee_currency {
+    type: string
+    sql: ${TABLE}.fee_currency ;;
+    description: "Visa requirements and fees: fee currency"
+  }
+
+  dimension: support_type {
+    type: string
+    sql: ${TABLE}.support_type ;;
+    description: "Array with the types of support this visa type offers"
   }
 
   dimension: visa_requirements {
@@ -153,6 +172,12 @@ view: deel_mobility_visa_types {
     type: number
     sql: ${TABLE}.age_required ;;
     description: "minimum age for the visa"
+  }
+
+  dimension: fee {
+    type: number
+    sql: ${TABLE}.fee ;;
+    description: "Amount charged for the visa type"
   }
 
   dimension: employment_duration_required {
