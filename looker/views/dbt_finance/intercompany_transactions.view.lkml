@@ -1,5 +1,5 @@
 view: intercompany_transactions {
-  sql_table_name: dbt_finance.intercompany_transactions ;;
+  sql_table_name: dbt_finance.fintech_intercompany_transactions ;;
 
 ##################
 #---VIEW ADMIN---#
@@ -8,8 +8,8 @@ view: intercompany_transactions {
 #{
 
 ## Owner:'AARON_HOCKEY' ;;
-## Created date:10/24/23;;
-## Updated date:10/24/23;;
+## Created date:10/26/23;;
+## Updated date:10/26/23;;
 ## Description:'Data Owner: Aaron Hockey, Connectivity & Fintech Team\nSlack Channel ID: C05BE04PLTF\n\nDescription: Capturing the movement of money between deel owned entities\n';;
 
 #}
@@ -63,6 +63,12 @@ view: intercompany_transactions {
     description: ""
   }
 
+  dimension: buyer_provider {
+    type: string
+    sql: ${TABLE}.buyer_provider ;;
+    description: "provider name from buyer side of transaction"
+  }
+
   dimension: buyer_account {
     type: number
     sql: ${TABLE}.buyer_account ;;
@@ -87,6 +93,12 @@ view: intercompany_transactions {
     description: ""
   }
 
+  dimension: receiver_provider {
+    type: string
+    sql: ${TABLE}.receiver_provider ;;
+    description: "provider name from receiver side of transaction"
+  }
+
   dimension: receiver_account {
     type: number
     sql: ${TABLE}.receiver_account ;;
@@ -97,6 +109,12 @@ view: intercompany_transactions {
     type: string
     sql: ${TABLE}.receiver_description ;;
     description: "description of transaction from receiver side"
+  }
+
+  dimension: is_wise {
+    type: string
+    sql: ${TABLE}.is_wise ;;
+    description: "is_wise boolean to indicate whether transaction belongs to a primary account"
   }
 
   dimension: buyer_currency {
@@ -244,6 +262,7 @@ view: intercompany_transactions {
   }
 
 #}
+
 
 ##################
 #----MEASURES----#
