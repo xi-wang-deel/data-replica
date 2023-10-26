@@ -42,9 +42,28 @@ view: fact_integrations_org_activity {
     sql: ${TABLE}."HRIS_INTEGRATIONS" ;;
   }
 
-  dimension: is_org_integrated {
+  dimension: has_integration {
     type: yesno
-    sql: ${TABLE}."IS_ORG_INTEGRATED" ;;
+    sql: ${TABLE}."HAS_INTEGRATION" ;;
+    description: "True if organization currently has 1+ integration that is not deleted, even if it has not been activated."
+  }
+
+  dimension: has_active_integration {
+    type: yesno
+    sql: ${TABLE}."HAS_ACTIVE_INTEGRATION" ;;
+    description: "True if organization currently has 1+ activated integration that is not deleted."
+  }
+
+  dimension: has_new_1st_integration {
+    type: yesno
+    sql: ${TABLE}."HAS_NEW_1ST_INTEGRATION" ;;
+    description: "True if organization in the activity month has 1+ integrations and didn't have any integrations in the previous month."
+  }
+
+  dimension: has_new_1st_active_integration {
+    type: yesno
+    sql: ${TABLE}."HAS_NEW_1ST_ACTIVE_INTEGRATION" ;;
+    description: "True if organization in the activity month has 1+ activated integrations and didn't have any active integrations in the previous month."
   }
 
   dimension: organization_id {
