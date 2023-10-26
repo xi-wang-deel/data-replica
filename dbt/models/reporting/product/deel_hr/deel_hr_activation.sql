@@ -56,13 +56,13 @@ time_off_request_data as (
 ),
 
 time_off_request_approved_data as (
-     select
+    select
         organization_id,
         date_trunc(day, approved_at) as request_approved_date
-     from {{ ref('time_off_requests') }}
-     where status in ('USED', 'APPROVED')
-     qualify row_number() over (partition by organization_id order by created_at asc) = 1
-     ),
+    from {{ ref('time_off_requests') }}
+    where status in ('USED', 'APPROVED')
+    qualify row_number() over (partition by organization_id order by created_at asc) = 1
+),
 
 workflow_data as (
     select
@@ -95,14 +95,17 @@ org_chart_transform as (
         hr.organization_id,
         dhu.active_count,
         count(distinct hr.hris_relationship_id) as count_relationships,
-        sum(count_relationships) over (partition by hr.organization_id order by date asc rows between unbounded preceding and current row) as running_sum_relationships,
+        sum(count_relationships)
+            over (partition by hr.organization_id order by date asc rows between unbounded preceding and current row)
+            as running_sum_relationships,
         case when dhu.active_count != 0 then running_sum_relationships / dhu.active_count else 0 end as ratio
     from
         {{ ref('int_deel_hr__hris_relationships') }} as hr
-    left join {{ ref('deel_hr_usage') }} as dhu
-        on hr.organization_id = dhu.organization_id
-        and dhu.snapshot_date = date_trunc(day, hr.created_at)
-    group by 1,2,3
+        left join {{ ref('deel_hr_usage') }} as dhu
+            on
+                hr.organization_id = dhu.organization_id
+                and dhu.snapshot_date = date_trunc(day, hr.created_at)
+    group by 1, 2, 3
     having count_relationships > 0
 ),
 
@@ -125,25 +128,17 @@ mass_upload_data as (
     qualify row_number() over (partition by organization_id order by first_mass_upload_date asc) = 1
 ),
 
-org_activity as (
-    select
-        organization_id,
-        day,
-        sum(count_total_contracts_active) as count_total_contracts_active
-    from {{ ref('fact_client_activity') }}
-    where day <= current_date
-    group by 1,2
-),
-
 new_existing_client_flag as (
     select
         org.organization_id,
-        iff(oa.count_total_contracts_active = 0, 'New Client', 'Existing Client') as new_existing_client_flag
+        iff(count(distinct aca.contract_id) != 0, 'Existing Company', 'New Company') as new_existing_client_flag
     from {{ ref('dim_organization') }} as org
-    left join org_activity oa
-            on org.organization_id = oa.organization_id
-            and oa.day = dateadd(day,-1,date_trunc(day, org.deel_hr_access_status_changed_at))
+        left join {{ ref('all_contracts_activity') }} as aca
+            on
+                org.organization_id = aca.organization_id
+                and date_trunc(day, org.deel_hr_access_status_changed_at) = aca.date
     where org.deel_hr_enabled
+    group by 1
 ),
 
 final as (
@@ -151,20 +146,26 @@ final as (
         org.organization_id,
         flag.new_existing_client_flag,
         org.company_size_segment,
-        case when to_number(regexp_substr(org.company_size_segment, ' \\d+')) = 1 then 10 else to_number(regexp_substr(org.company_size_segment, ' \\d+')) end as lower_bound_workers,
+        case
+            when to_number(regexp_substr(org.company_size_segment, ' \\d+')) = 1 then 10 else
+                to_number(regexp_substr(org.company_size_segment, ' \\d+'))
+        end as lower_bound_workers,
         to_number(regexp_substr(org.company_size_segment, '-(\\d+)')) * -1 as upper_bound_workers,
         cw.current_active_workers,
-        case when cw.current_active_workers >= upper_bound_workers then 'Likely'
+        case
+            when cw.current_active_workers >= upper_bound_workers then 'Likely'
             when cw.current_active_workers >= upper_bound_workers and cw.current_active_workers >= lower_bound_workers then 'Likely'
             when lower_bound_workers = 2000 and cw.current_active_workers > lower_bound_workers then 'Likely'
             when cw.current_active_workers < lower_bound_workers then 'Unlikely'
             when cw.current_active_workers >= lower_bound_workers and cw.current_active_workers < upper_bound_workers then 'Maybe'
-            when (lower_bound_workers is null and upper_bound_workers is null) or cw.current_active_workers is null then 'No data' end as is_all_workforce_in_deel,
+            when (lower_bound_workers is null and upper_bound_workers is null) or cw.current_active_workers is null then 'No data'
+        end as is_all_workforce_in_deel,
         to_date(org.deel_hr_access_status_changed_at) as dhr_enabled_date,
         case when is_all_workforce_in_deel in ('Maybe', 'Likely') then to_date(sd.snapshot_date) end as setup_date,
         case when is_all_workforce_in_deel in ('Maybe', 'Likely') then sd.diff end as worker_diff_on_setup_date,
         td.diff as worker_diff_on_termination_date,
-        case when is_all_workforce_in_deel in ('Maybe', 'Likely') then datediff(day, dhr_enabled_date, setup_date) end as days_between_enable_and_setup,
+        case when is_all_workforce_in_deel in ('Maybe', 'Likely') then datediff(day, dhr_enabled_date, setup_date) end
+            as days_between_enable_and_setup,
         to_date(td.snapshot_date) as largest_termination_date,
         to_date(tod.policy_created_at) as first_time_off_policy_date,
         to_date(tord.request_created_date) as first_time_off_request_date,
@@ -181,21 +182,27 @@ final as (
         case when first_custom_field_date is not null then 1 else 0 end as has_used_custom_fields,
         case when org_chart_threshold_reached_date is not null then 1 else 0 end as has_reached_org_chart_threshold,
         case when first_mass_upload_date is not null then 1 else 0 end as has_used_mass_upload,
-        has_timeoff_policy + has_created_timeoff_request + has_approved_timeoff_request + has_used_workflow + has_used_custom_fields + has_reached_org_chart_threshold + has_used_mass_upload as count_features_used
+        has_timeoff_policy
+        + has_created_timeoff_request
+        + has_approved_timeoff_request
+        + has_used_workflow
+        + has_used_custom_fields
+        + has_reached_org_chart_threshold
+        + has_used_mass_upload as count_features_used
 
     from
         {{ ref('dim_organization') }} as org
         left join setup_data as sd on org.organization_id = sd.organization_id
-        left join termination_data td on org.organization_id = td.organization_id
-        left join time_off_data tod on org.organization_id = tod.organization_id
-        left join time_off_request_data tord on org.organization_id = tord.organization_id
-        left join time_off_request_approved_data torad on org.organization_id = torad.organization_id
-        left join workflow_data wod on org.organization_id = wod.organization_id
-        left join custom_field_data cfd on org.organization_id = cfd.organization_id
-        left join org_chart_data ocd on org.organization_id = ocd.organization_id
-        left join current_workers cw on org.organization_id = cw.organization_id
-        left join mass_upload_data mud on org.organization_id = mud.organization_id
-        left join new_existing_client_flag flag on org.organization_id = flag.organization_id
+        left join termination_data as td on org.organization_id = td.organization_id
+        left join time_off_data as tod on org.organization_id = tod.organization_id
+        left join time_off_request_data as tord on org.organization_id = tord.organization_id
+        left join time_off_request_approved_data as torad on org.organization_id = torad.organization_id
+        left join workflow_data as wod on org.organization_id = wod.organization_id
+        left join custom_field_data as cfd on org.organization_id = cfd.organization_id
+        left join org_chart_data as ocd on org.organization_id = ocd.organization_id
+        left join current_workers as cw on org.organization_id = cw.organization_id
+        left join mass_upload_data as mud on org.organization_id = mud.organization_id
+        left join new_existing_client_flag as flag on org.organization_id = flag.organization_id
     where org.deel_hr_enabled
 )
 
