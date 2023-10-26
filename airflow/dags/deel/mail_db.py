@@ -27,8 +27,10 @@ load_group = TaskGroup(group_id="Fivetran", dag=dag)
 
 stage_mail_db = FivetranOperator(
     task_id="stage_mail_db",
+    fivetran_conn_id='fivetran _conn',
     connector_id="bullish_proclamation",
     task_group=load_group,
+    timeout_seconds=3600,
     dag=dag,
     on_failure_callback=send_task_failure_alert,
 )
