@@ -2,7 +2,8 @@ import datetime
 from airflow import DAG
 from airflow.utils.task_group import TaskGroup
 from airflow.operators.bash import BashOperator
-from fivetran_provider_async.operators import FivetranOperator
+from fivetran_provider.operators.fivetran import FivetranOperator
+from fivetran_provider.sensors.fivetran import FivetranSensor
 
 from deel_custom_packages.utils.slack_utils import slack_alert, send_task_failure_alert
 from deel_custom_packages.utils.dbt_utils import DBT_CONFIG
@@ -27,12 +28,20 @@ load_group = TaskGroup(group_id="Fivetran", dag=dag)
 
 stage_mail_db = FivetranOperator(
     task_id="stage_mail_db",
-    fivetran_conn_id='fivetran _conn',
+    fivetran_conn_id="fivetran_conn",
     connector_id="bullish_proclamation",
     task_group=load_group,
-    timeout_seconds=3600,
     dag=dag,
     on_failure_callback=send_task_failure_alert,
+)
+
+db_sensor = FivetranSensor(
+    task_id="db_sensor",
+    fivetran_conn_id="fivetran_conn",
+    connector_id="bullish_proclamation",
+    poke_interval=5,
+    task_group=load_group,
+    dag=dag,
 )
 
 tags = "mail_db"
@@ -43,4 +52,4 @@ dbt_build = BashOperator(
     bash_command=f"dbt --use-experimental-parser --no-write-json build -s tag:{tags} {DBT_CONFIG}",
 )
 
-stage_mail_db >> dbt_build
+stage_mail_db >> db_sensor >> dbt_build
