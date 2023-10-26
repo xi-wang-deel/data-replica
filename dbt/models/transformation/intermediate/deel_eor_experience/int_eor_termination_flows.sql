@@ -20,6 +20,19 @@ with termination_statuses as (
     group by 1
 ),
 
+termination_logs as (
+
+    select
+
+        ttl.termination_flow_id,
+        min(case when tsn.friendly_name = 'Termination Completed' then ttl.created_at end) as deposit_refund_step__sent_at
+
+    from {{ ref('stg_deel_eor_experience__termination_transition_logs') }} as ttl
+        left join {{ ref('stg_deel_eor_experience__termination_statuses') }} as tsn
+            on ttl.next_status_id = tsn.status_id
+    group by 1
+),
+
 base_termination_flows as (
     select
 
@@ -159,6 +172,7 @@ base_termination_flows as (
         termination_flows.off_cycle_step__confirmed_at,
         termination_flows.fee_and_adjustments_step__confirmed_at,
         termination_flows.deposit_refund_step__confirmed_at,
+        termination_logs.deposit_refund_step__sent_at,
 
         --semi structured data
         termination_flows.request_step__time_off_used_in_days_by_year,
@@ -170,6 +184,8 @@ base_termination_flows as (
             on termination_flows.ex_assignee_id = users.user_id
         left join termination_statuses
             on termination_flows.termination_id = termination_statuses.termination_flow_id
+        left join termination_logs
+            on termination_flows.termination_id = termination_logs.termination_flow_id
 ),
 
 termination_steps_confirmation_dates as (
@@ -748,6 +764,7 @@ final as (
         base_termination_flows.off_cycle_step__confirmed_at,
         base_termination_flows.fee_and_adjustments_step__confirmed_at,
         base_termination_flows.deposit_refund_step__confirmed_at,
+        base_termination_flows.deposit_refund_step__sent_at,
         steps_duration.last_step_confirmed_at,
 
         --semi structured data

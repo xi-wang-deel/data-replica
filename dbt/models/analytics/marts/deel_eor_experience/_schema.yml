@@ -216,6 +216,10 @@ models:
         description: |
           {{ doc("stg_deel_eor_experience__termination_flows_deposit_refund_step__confirmed_at") }}
 
+      - name: deposit_refund_step__sent_at
+        description: |
+          {{ doc("eor_termination_flows__deposit_refund_step__sent_at") }}
+
       - name: request_step__reason
         description: |
           {{ doc("stg_deel_eor_experience__termination_flows_request_step__reason") }}
