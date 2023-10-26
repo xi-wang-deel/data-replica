@@ -610,6 +610,7 @@ view: salesforce_prospects {
       prospect_company,
       prospect_created_time,
       marketing_qualified_time,
+      first_demo_occurred_date,
       sales_working_time,
       first_demo_occurred_date
 

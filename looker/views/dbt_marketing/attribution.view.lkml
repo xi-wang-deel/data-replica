@@ -749,7 +749,7 @@ view: attribution {
 
   set: drill_set {
     fields: [touchpoint_id, prospect_id, contact_id, lead_id, opportunity_id, utm_medium, utm_source, marketing_campaigns.campaign_name, lead_source, lead_source_details, prospect_country_name, prospect_company_size,
-      prospect_multiplier, opportunity_multiplier, touched_date,  prospect_created_date, marketing_qualified_date, sales_working_date, sales_qualified_date, opportunity_close_date]
+      prospect_multiplier, opportunity_multiplier, touched_date,  prospect_created_date, marketing_qualified_date, demo_occurred_date, sales_working_date, sales_qualified_date, opportunity_close_date]
   }
 
   measure: count {
