@@ -218,3 +218,5 @@ sources:
       - name: emailtemplates
       - name: database_model_details
       - name: invoicing_service_invoices
+      - name: worker_document_submissions
+      - name: worker_document_signatures

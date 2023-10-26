@@ -1,0 +1,44 @@
+version: 2
+
+models:
+  - name: stg_deel_public__worker_document_signatures
+    description: |
+      Data Owner: Isin Pesch, Contractor Data Team
+
+      Slack Channel ID: C0609TD9C6N
+      
+      DEV Owner: Fabio Percivaldi
+      
+      Staging model to store the signatures of documents by the employees
+
+    columns:
+      - name: worker_document_submission_id
+        description: |
+          {{ doc("deel_public_worker_document_signatures__worker_document_submission_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: worker_document_requirement_id
+        description: |
+          {{ doc("deel_public_worker_document_signatures__worker_document_requirement_id") }}
+
+      - name: profile_id
+        description: |
+          {{ doc("deel_public_worker_document_signatures__profile_id") }}
+
+      - name: hris_profile_id
+        description: |
+          {{ doc("deel_public_worker_document_signatures__hris_profile_id") }}
+
+      - name: employee_signature
+        description: |
+          {{ doc("deel_public_worker_document_signatures__employee_signature") }}
+
+      - name: ip
+        description: |
+          {{ doc("deel_public_worker_document_signatures__ip") }}
+
+      - name: sign_date_time
+        description: |
+          {{ doc("deel_public_worker_document_signatures__sign_date_time") }}
