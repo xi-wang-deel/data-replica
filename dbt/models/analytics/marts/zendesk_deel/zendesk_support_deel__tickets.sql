@@ -151,6 +151,26 @@ zd_all_metrics_events as (
     group by 1
 ),
 
+first_status_update__and_comment_after_breach as (
+    select
+        b.ticket_id,
+        min(tfh.updated) as first_status_update_after_breach_at,
+        min(com.created) as first_comment_after_breach_at
+    from
+        zd_all_metrics_events as b
+        left join zd_tickets_field_history as tfh
+            on
+                b.ticket_id = tfh.ticket_id
+                and tfh.field_name = 'status'
+                and b.requester_wait_time_breached_at <= tfh.updated
+        left join zd_tickets_comments as com
+            on
+                b.ticket_id = com.ticket_id
+                and com.is_public = true
+                and b.requester_wait_time_breached_at <= com.created
+    group by 1
+),
+
 eor_onboarding_dimensions as (
     select
         fl.invited_employee_email,
@@ -535,6 +555,8 @@ select
     ame.requester_wait_time_breached_at,
     ame.first_reply_time_breached_at,
     ame.next_reply_time_breached_at,
+    ucab.first_status_update_after_breach_at,
+    ucab.first_comment_after_breach_at,
 
 
     -- Semi-structured data
@@ -669,3 +691,5 @@ from
         on ffr.fintech_frt_user_id = ur9.user_id
     left join requester_previous_ticket as rpt
         on t.ticket_id = rpt.ticket_id
+    left join first_status_update__and_comment_after_breach as ucab
+        on t.ticket_id = ucab.ticket_id
