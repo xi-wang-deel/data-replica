@@ -2,7 +2,7 @@ import datetime
 from airflow import DAG
 from airflow.operators.bash import BashOperator
 
-from deel_custom_packages.utils.dbt_utils import DbtTaskGenerator, DBT_CONFIG
+from deel_custom_packages.utils.dbt_utils import DBT_CONFIG
 from deel_custom_packages.utils.slack_utils import slack_alert
 
 
@@ -28,6 +28,11 @@ dbt_seed = BashOperator(
     task_id="dbt_seed", bash_command=f"dbt seed --full-refresh {DBT_CONFIG}", dag=dag
 )
 
-seed_tasks = DbtTaskGenerator(dag=dag, tag="seed")
+tags = "seed"
 
-seed_tasks.map_tasks(upstream=dbt_seed)
+seed_tasks = BashOperator(
+    dag=dag,
+    task_id="dbt_build",
+    bash_command=f"dbt --use-experimental-parser "
+    f"--no-write-json build -s tag:{tags} {DBT_CONFIG}",
+)

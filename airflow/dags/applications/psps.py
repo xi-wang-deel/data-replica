@@ -1,12 +1,13 @@
 import datetime
 from airflow import DAG
 from datetime import timedelta
+from airflow.operators.bash import BashOperator
 from airflow.utils.task_group import TaskGroup
 from fivetran_provider.operators.fivetran import FivetranOperator
 from fivetran_provider.sensors.fivetran import FivetranSensor
 
 from deel_custom_packages.utils.slack_utils import slack_alert, send_task_failure_alert
-from deel_custom_packages.utils.dbt_utils import DbtTaskGenerator
+from deel_custom_packages.utils.dbt_utils import DBT_CONFIG
 
 
 default_args = {
@@ -47,7 +48,13 @@ stripe_sensor = FivetranSensor(
     dag=dag,
 )
 
-psp_tasks = DbtTaskGenerator(dag=dag, tag="psps")
+tags = "psps"
 
-stage_stripe >> stripe_sensor
-psp_tasks.map_tasks(upstream=[stripe_sensor])
+dbt_build = BashOperator(
+    dag=dag,
+    task_id="dbt_build",
+    bash_command=f"dbt --use-experimental-parser "
+    f"--no-write-json build -s tag:{tags} {DBT_CONFIG}",
+)
+
+stage_stripe >> stripe_sensor >> dbt_build

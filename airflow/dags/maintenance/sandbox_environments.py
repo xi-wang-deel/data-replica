@@ -99,7 +99,7 @@ default_args = {
 
 dag = DAG(
     dag_id="sandbox_environments",
-    schedule_interval="30 0 * * *",
+    schedule_interval="30 0 * * 1-5",
     description="Generates individual dev environments for users with a row in raw.data_team.individual_environments",
     catchup=False,
     tags=["dev", "daily"],

@@ -1,9 +1,10 @@
 import datetime
 from airflow import DAG
 from datetime import timedelta
+from airflow.operators.bash import BashOperator
 from fivetran_provider.operators.fivetran import FivetranOperator
 from fivetran_provider.sensors.fivetran import FivetranSensor
-from deel_custom_packages.utils.dbt_utils import DbtTaskGenerator
+from deel_custom_packages.utils.dbt_utils import DBT_CONFIG
 
 from deel_custom_packages.utils.slack_utils import slack_alert, slack_miss_sla
 
@@ -53,6 +54,13 @@ sendgrid_sensor = FivetranSensor(
     dag=dag,
 )
 
-mailing_tool_transformations = DbtTaskGenerator(dag=dag, tag="mailing")
+tags = "mailing"
 
-mailing_tool_transformations.map_tasks(upstream=stage_sendgrid >> sendgrid_sensor)
+dbt_build = BashOperator(
+    dag=dag,
+    task_id="dbt_build",
+    bash_command=f"dbt --use-experimental-parser "
+    f"--no-write-json build -s tag:{tags} {DBT_CONFIG}",
+)
+
+stage_sendgrid >> sendgrid_sensor >> dbt_build
