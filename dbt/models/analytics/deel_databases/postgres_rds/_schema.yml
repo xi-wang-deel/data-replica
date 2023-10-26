@@ -1299,7 +1299,7 @@ models:
         description: "True if organization uses API."
 
       - name: engage_billing_status
-        description: "billing status for the deel engage app - new, trial, free, activate or inactive"
+        description: "billing status for the deel engage app - active, inactive, not_started"
 
       - name: latest_revenue_saas_change
         description: |

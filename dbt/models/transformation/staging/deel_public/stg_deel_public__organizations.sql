@@ -19,6 +19,7 @@ with final as (
         extracteddomain as extracted_domain,
         type,
         extractedname as extracted_name,
+        engage_billing_status,
         financial_poc_full_name,
         financial_poc_email,
         -- Numbers
