@@ -236,6 +236,14 @@ view: fact_advances {
     description: "Buckets based on advance amount from 0-50, 51-500, 501-1000, 1001-2000, 2001-5000, 5000+"
   }
 
+  dimension: discount_amount_bucket {
+    type: string
+    sql: case when ${discount_amount} = 0 then '1. 0'
+              when ${discount_amount} <= 10 then '2. 0-10'
+              when ${discount_amount} > 10 then '3. >10' end;;
+    description: "Buckets based on discount advance amount from 0, 0-10, 10+"
+  }
+
   dimension: created_date_category {
     type: string
     sql: ${TABLE}."CREATED_DATE_CATEGORY" ;;
