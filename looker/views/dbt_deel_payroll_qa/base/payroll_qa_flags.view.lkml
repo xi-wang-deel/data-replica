@@ -10,7 +10,7 @@ view: payroll_qa_flags {
 
 ## Owner: Joao Ducatti ;;
 ## Created date: 2023-10-18;;
-## Updated date: 2023-10-18;;
+## Updated date: 2023-10-24;;
 ## Description: 'Data Owner: Joao Ducatti, Payroll and GP Team\n\nSlack Channel ID: C05BGTUMZ9Q\n\nDev Owner: TBD\n\nThis model is for storing the source records for the deel_payroll_qa flags database\n';;
 
 #}
@@ -187,8 +187,9 @@ view: payroll_qa_flags {
     description: "The status of the QA flag. Could be PENDING, SOLVED or OVERRULED"
   }
 
-  dimension: lock_date {
-    type: date
+  dimension_group: lock_date {
+    type: time
+    timeframes: [date, week, month, quarter, year]
     group_label: "Date Fields"
     sql: ${TABLE}.lock_date ;;
     description: "TBD"
@@ -257,25 +258,52 @@ view: payroll_qa_flags {
       {% endif %};;
   }
 
-  dimension: count_daily_active_contracts {
+  dimension: count_daily_active_gp_contracts {
+    hidden: yes
     type: number
-    description: "The total number of daily active contracts excluding internal contracts"
+    description: "The total number of daily active GP contracts"
     label: "Daily Active Contracts"
-    sql: ${TABLE}.count_daily_active_contracts ;;
+    sql: ${TABLE}.count_daily_active_gp_contracts ;;
   }
 
-  dimension: count_weekly_active_contracts {
+  dimension: count_weekly_active_gp_contracts {
+    hidden: yes
     type: number
-    description: "The total number of weekly active contracts excluding internal contracts"
+    description: "The total number of weekly active GP contracts"
     label: "Weekly Active Contracts"
-    sql: ${TABLE}.count_weekly_active_contracts  ;;
+    sql: ${TABLE}.count_weekly_active_gp_contracts  ;;
   }
 
-  dimension: count_monthly_active_contracts {
+  dimension: count_monthly_active_gp_contracts {
+    hidden: yes
     type: number
-    description: "The total number of monthly active contracts excluding internal contracts"
+    description: "The total number of monthly active GP contracts"
     label: "Monthly Active Contracts"
-    sql: ${TABLE}.count_monthly_active_contracts  ;;
+    sql: ${TABLE}.count_monthly_active_gp_contracts  ;;
+  }
+
+  dimension: count_daily_active_eor_contracts {
+    hidden: yes
+    type: number
+    description: "The total number of daily active EOR contracts excluding internal contracts"
+    label: "Daily Active Contracts"
+    sql: ${TABLE}.count_daily_active_eor_contracts ;;
+  }
+
+  dimension: count_weekly_active_eor_contracts {
+    hidden: yes
+    type: number
+    description: "The total number of weekly active EOR contracts excluding internal contracts"
+    label: "Weekly Active Contracts"
+    sql: ${TABLE}.count_weekly_active_eor_contracts  ;;
+  }
+
+  dimension: count_monthly_active_eor_contracts {
+    hidden: yes
+    type: number
+    description: "The total number of monthly active EOR contracts excluding internal contracts"
+    label: "Monthly Active Contracts"
+    sql: ${TABLE}.count_monthly_active_eor_contracts  ;;
   }
 
 #}
@@ -292,30 +320,6 @@ view: payroll_qa_flags {
     sql: ${flag_id} ;;
     description: "Count of distinct flags"
     drill_fields: [detail*]
-  }
-
-  measure: daily_active_contracts {
-    type: average
-    value_format_name: decimal_0
-    description: "The total number of daily active contracts excluding internal contracts"
-    label: "Daily Active Contracts"
-    sql: ${count_daily_active_contracts} ;;
-  }
-
-  measure: weekly_active_contracts {
-    type: average
-    value_format_name: decimal_0
-    description: "The total number of weekly active contracts excluding internal contracts"
-    label: "Weekly Active Contracts"
-    sql: ${count_weekly_active_contracts} ;;
-  }
-
-  measure: monthly_active_contracts {
-    type: average
-    value_format_name: decimal_0
-    description: "The total number of monthyl active contracts excluding internal contracts"
-    label: "Monthly Active Contracts"
-    sql: ${count_monthly_active_contracts} ;;
   }
 
 #}
