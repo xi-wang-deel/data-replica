@@ -584,6 +584,40 @@ view: tickets{
     description: "SLA Name assigned to Next Reply Time metric"
   }
 
+  dimension_group: first_status_update_after_breach_at {
+    group_label: "Status Update after TPT Breach"
+    label: "1st Status Update At after TPT Breached"
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.first_status_update_after_breach_at ;;
+    description: "First Status Update Timestamp after Requester Wait Time SLA(TPT) breach took place. Only registered for tickets using Requester Wait Time SLA(TPT)."
+  }
+
+  dimension_group: first_comment_after_breach_at {
+    group_label: "Comment after TPT Breach"
+    label: "1st  Comment At after TPT Breached"
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.first_comment_after_breach_at ;;
+    description: "First Comment Timestamp after Requester Wait Time SLA(TPT) breach took place. Only registered for tickets using Requester Wait Time SLA(TPT)."
+  }
+
   dimension: last_chat_load_root_cause {
     type: string
     sql: ${TABLE}.LAST_CHAT_LOAD_ROOT_CAUSE ;;
