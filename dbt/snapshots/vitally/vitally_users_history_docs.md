@@ -1,46 +1,5 @@
-{% docs vitally_users_history__profile_id %}
-User ID in Deel platform.
-{% enddocs %}
-
-{% docs vitally_users_history__last_sf_contact_id %}
-Salesforce user ID (coming from users object).
-{% enddocs %}
-
-{% docs vitally_users_history__user_type %}
-Type of user in Deel platform (Client / contractor - contractor can be IC or employee).
-{% enddocs %}
-
-{% docs vitally_users_history__vitally_accounts_id %}
-Foreign key to vitally accounts. This is the organization ID.
-{% enddocs %}
-
-{% docs vitally_users_history__account_name %}
-Organization name in Deel platform.
-{% enddocs %}
-
-{% docs vitally_users_history__created_at %}
-Date when user was created on Deel platform.
-{% enddocs %}
-
-{% docs vitally_users_history__email %}
-User email in Deel platform. 
-* This can be the contractor or client
-{% enddocs %}
-
-{% docs vitally_users_history__domain %}
-User domain in Deel platform.
-{% enddocs %}
-
-{% docs vitally_users_history__domain_type %}
-Type of domain (private / professional).
-{% enddocs %}
-
 {% docs vitally_users_history__name %}
 User name in Deel platform.
-{% enddocs %}
-
-{% docs vitally_users_history__country_code %}
-User country code.
 {% enddocs %}
 
 {% docs vitally_users_history__last_saas_revenue_date %}
@@ -50,20 +9,12 @@ Most recent timestamp of SaaS revenue recorded in the revenue tables.
   * This only includes revenue streams where is_saas = true.
 {% enddocs %}
 
-{% docs vitally_users_history__last_paid_invoice %}
-Date of the most recently paid invoice, only considering type PAYMENT.
-{% enddocs %}
-
 {% docs vitally_users_history__status %}
 String value that represents if a profile has churned.
 * Values:
   * Churned - Client has no SaaS revenue recorded in last 2 months.
   * Not Churned - Client has SaaS revenue recorded in last 2 months.
   * NULL - Client has never generated SaaS revenue.
-{% enddocs %}
-
-{% docs vitally_users_history__last_login %}
-Timestamp for last login to admin.
 {% enddocs %}
 
 {% docs vitally_users_history__csm_rating %}
@@ -148,70 +99,6 @@ Total number of contracts from Deel platform in status waiting_for_contractor_si
 Total number of contracts from Deel platform in status waiting_for_employee_sign.
 {% enddocs %}
 
-{% docs vitally_users_history__min_eor_outstanding_start %}
-Earliest due_date across current overdue invoice for EOR contacts.
-{% enddocs %}
-
-{% docs vitally_users_history__count_days_eor_outstanding %}
-Number of days between min_eor_outstanding_start and current date.
-{% enddocs %}
-
-{% docs vitally_users_history__count_eor_outstanding_invoices %}
-Total number of overdue invoices for EOR contracts.
-{% enddocs %}
-
-{% docs vitally_users_history__total_invoice_amount_usd_eor_outstanding_invoices %}
-Total overdue amount in USD for EOR contracts.
-{% enddocs %}
-
-{% docs vitally_users_history__min_outstanding_start %}
-Earliest due_date across current overdue invoice.
-{% enddocs %}
-
-{% docs vitally_users_history__count_days_outstanding %}
-Count of days between min_outstanding_start and current date.
-{% enddocs %}
-
-{% docs vitally_users_history__count_outstanding_invoices %}
-Total number of overdue invoices.
-{% enddocs %}
-
-{% docs vitally_users_history__total_invoice_amount_usd_outstanding_invoices %}
-Total overdue amount in USD.
-{% enddocs %}
-
-{% docs vitally_users_history__min_pending_start %}
-Earliest status change to pending of current pending invoices.
-{% enddocs %}
-
-{% docs vitally_users_history__count_days_pending %}
-Number of days between min_pending_start and current date.
-{% enddocs %}
-
-{% docs vitally_users_history__count_pending_invoices %}
-Total number of pending invoices.
-{% enddocs %}
-
-{% docs vitally_users_history__usd_amount_pending_invoices %}
-Total pending amount in USD.
-{% enddocs %}
-
-{% docs vitally_users_history__min_processing_start %}
-Earliest paid_at timestamp for currently processing invoices.
-{% enddocs %}
-
-{% docs vitally_users_history__count_days_processing %}
-Number of days between min_processing_start and current date.
-{% enddocs %}
-
-{% docs vitally_users_history__count_processing_invoices %}
-Total number of processing invoices.
-{% enddocs %}
-
-{% docs vitally_users_history__usd_amount_processing_invoices %}
-Total processing amount in USD.
-{% enddocs %}
-
 {% docs vitally_users_history__mrr %}
 Revenue mapped to revenue streams where is_mrr is true, and recorded in the last completed month.
 {% enddocs %}
@@ -280,7 +167,4 @@ Annual recurring revenue where the revenue stream has is_saas as true.
 
 {% docs vitally_users_history__total_non_saas_arr %}
 Annual recurring revenue where the revenue stream has is_saas as false.
-{% enddocs %}
-
-{% docs vitally_users_history__updated_at %}
 {% enddocs %}

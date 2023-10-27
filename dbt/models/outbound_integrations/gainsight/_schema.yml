@@ -172,7 +172,7 @@ models:
 
       - name: sf_account_id
         description: |
-          {{ doc("export_gainsight_organizations__sf_account_id") }}
+          {{ doc("stg_salesforce_deel_accounts__account_id") }}
 
       - name: admin_link
         description: |
@@ -210,15 +210,15 @@ models:
 
       - name: churn_predicted_probability
         description: |
-          {{ doc("export_gainsight_organizations__churn_predicted_probability") }}
+          {{ doc("machine_learning_deel__org_churn_prediction_churn_predicted_probability") }}
 
       - name: average_ticket_sentiment
         description: |
-          {{ doc("export_gainsight_organizations__average_ticket_sentiment") }}
+          {{ doc("base_organization__average_ticket_sentiment") }}
 
       - name: count_netx_days_until_payment_due
         description: |
-          {{ doc("export_gainsight_organizations__count_netx_days_until_payment_due") }}
+          {{ doc("base_organization__netx_days_until_payment_due") }}
 
       - name: count_contracts_active_total
         description: |
@@ -422,15 +422,15 @@ models:
 
       - name: min_payment_date
         description: |
-          {{ doc("export_gainsight_organizations__min_payment_date") }}
+          {{ doc("base_organization__first_payment_date") }}
 
       - name: max_payment_date
         description: |
-          {{ doc("export_gainsight_organizations__max_payment_date") }}
+          {{ doc("base_organization__last_payment_date") }}
 
       - name: max_saas_revenue_date
         description: |
-          {{ doc("export_gainsight_organizations__max_saas_revenue_date") }}
+          {{ doc("base_organization__last_saas_revenue_date") }}
 
       - name: created_date
         description: |
@@ -446,7 +446,7 @@ models:
 
       - name: max_churn_month
         description: |
-          {{ doc("dim_organization__max_churn_month") }}
+          {{ doc("base_organization__max_churn_month") }}
 
       - name: min_invoice_eor_outstanding_at
         description: |
@@ -470,7 +470,7 @@ models:
 
       - name: churn_predicted_at
         description: |
-          {{ doc("export_gainsight_organizations__churn_predicted_at") }}
+          {{ doc("machine_learning_deel__org_churn_prediction_predicted_at") }}
 
       - name: updated_at
         description: |

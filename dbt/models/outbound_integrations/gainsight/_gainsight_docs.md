@@ -147,18 +147,6 @@ Timestamp that profile record was last updated
 Link to organization page on Deel Admin website
 {% enddocs %}
 
-{% docs export_gainsight_organizations__average_ticket_sentiment %}
-Average user sentiment of the Zendesk support tickets associated to this organization (client contractors) over the past 3 months
-{% enddocs %}
-
-{% docs export_gainsight_organizations__churn_predicted_at %}
-Timestamp that the predicted churn probability was recorded in our database
-{% enddocs %}
-
-{% docs export_gainsight_organizations__churn_predicted_probability %}
-Probability that an organization is going to churn in an upcoming month
-{% enddocs %}
-
 {% docs export_gainsight_organizations__churn_status %}
 String value that represents if an organization has churned
 * Values:        
@@ -205,10 +193,6 @@ Total number of pending invoices
 
 {% docs export_gainsight_organizations__count_invoices_processing %}
 Total number of processing invoices
-{% enddocs %}
-
-{% docs export_gainsight_organizations__count_netx_days_until_payment_due %}
-This field flags clients who have payment terms enabled on platform & type of terms (Net 15 or Net 30). This will return the count of days until the next payment due.
 {% enddocs %}
 
 {% docs export_gainsight_organizations__count_terminations_eor_requested_last30d %}
@@ -259,17 +243,6 @@ Pct % Change difference between the last completed month saas_revenue and previo
 Difference between the last completed month saas_revenue and previous completed 6 month saas_revenue in usd
 {% enddocs %}
 
-{% docs export_gainsight_organizations__max_payment_date %}
-Date of the most recently paid invoice
-{% enddocs %}
-
-{% docs export_gainsight_organizations__max_saas_revenue_date %}
-Most recent timestamp of SaaS revenue recorded in the revenue tables
-* Notes:
-  * This only includes values where revenue is attributed to a contract ID
-  * This only includes revenue streams where is_saas = true
-{% enddocs %}
-
 {% docs export_gainsight_organizations__min_integration_date %}
 The minimum activated_at for any integration per organisation. Activated_at uses the updated_at when an integration status is "ready".
 
@@ -292,10 +265,6 @@ Earliest status change to pending of current pending invoices
 Earliest paid_at value for currently processing invoices
 {% enddocs %}
 
-{% docs export_gainsight_organizations__min_payment_date %}
-Date of the first paid invoice
-{% enddocs %}
-
 {% docs export_gainsight_organizations__mrr_contractor %}
 Revenue mapped to revenue streams where is_mrr is true, and recorded in the last completed month. Only for fixed, milestone, and payg contracts.
 {% enddocs %}
@@ -306,10 +275,6 @@ Date the organization has completed all onboarding steps on the platform
 
 {% docs export_gainsight_organizations__org_age_in_months %}
 The age of the organization in months based on current_date and first_payment_date_including_deposits
-{% enddocs %}
-
-{% docs export_gainsight_organizations__sf_account_id %}
-Salesforce account ID (coming from accounts object)
 {% enddocs %}
 
 {% docs export_gainsight_organizations__total_amount_usd_invoices_eor_outstanding %}
