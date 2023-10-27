@@ -58,7 +58,6 @@ dim_org as ( -- get org level data
     where organization_id is not null
 ),
 
-
 -- get the no. jira tickets associated with an org for each issue_type
 jira_tickets as (
     select
@@ -99,13 +98,6 @@ jira_tickets as (
     group by organization_id
 ),
 
-vitally_accounts as ( -- get vitally data
-    select distinct
-        organization_id,
-        latest_saas_change
-    from {{ ref('vitally_accounts') }}
-),
-
 final as (
     select
         eorct.contract_id,
@@ -143,8 +135,6 @@ final as (
             on facts.organization_id = dimorg.organization_id
         left join jira_tickets as jiras
             on facts.organization_id::text = jiras.organization_id
-        left join vitally_accounts as vitally
-            on facts.organization_id = vitally.organization_id
 )
 
 select *
