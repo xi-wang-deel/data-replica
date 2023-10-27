@@ -52,7 +52,8 @@ dim_org as ( -- get org level data
     select
         organization_id,
         name as company_name,
-        legal_entity_country_code as company_country
+        legal_entity_country_code as company_country,
+        latest_revenue_saas_change as latest_saas_change
     from {{ ref('dim_organization') }}
     where organization_id is not null
 ),
@@ -131,7 +132,7 @@ final as (
         jiras.sales_ops_feedback,
         jiras.scale_client_escalations,
         jiras.success_ops_feedback,
-        vitally.latest_saas_change
+        dimorg.latest_saas_change
 
     from eor_termination as eortm
         left join eor_contracts as eorct
