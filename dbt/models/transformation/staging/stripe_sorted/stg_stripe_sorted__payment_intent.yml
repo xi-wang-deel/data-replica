@@ -16,3 +16,136 @@ models:
         tests:
           - not_null
           - unique
+
+      - name: connected_account_id
+        description: |
+          {{ doc("stripe_sorted__payment_intent_connected_account_id") }}
+
+      - name: last_payment_error_source_id
+        description: |
+          {{ doc("stripe_sorted__payment_intent_last_payment_error_source_id") }}
+
+      - name: last_payment_error_charge_id
+        description: |
+          {{ doc("stripe_sorted__payment_intent_last_payment_error_charge_id") }}
+
+      - name: payment_method_id
+        description: |
+          {{ doc("stripe_sorted__payment_intent_payment_method_id") }}
+
+      - name: customer_id
+        description: |
+          {{ doc("stripe_sorted__payment_intent_customer_id") }}
+
+      - name: source_id
+        description: |
+          {{ doc("stripe_sorted__payment_intent_source_id") }}
+
+      - name: application
+        description: |
+          {{ doc("stripe_sorted__payment_intent_application") }}
+
+      - name: currency
+        description: |
+          {{ doc("stripe_sorted__payment_intent_currency") }}
+
+      - name: description
+        description: |
+          {{ doc("stripe_sorted__payment_intent_description") }}
+
+      - name: last_payment_error_type
+        description: |
+          {{ doc("stripe_sorted__payment_intent_last_payment_error_type") }}
+
+      - name: last_payment_error_code
+        description: |
+          {{ doc("stripe_sorted__payment_intent_last_payment_error_code") }}
+
+      - name: last_payment_error_decline_code
+        description: |
+          {{ doc("stripe_sorted__payment_intent_last_payment_error_decline_code") }}
+
+      - name: last_payment_error_doc_url
+        description: |
+          {{ doc("stripe_sorted__payment_intent_last_payment_error_doc_url") }}
+
+      - name: last_payment_error_message
+        description: |
+          {{ doc("stripe_sorted__payment_intent_last_last_payment_error_message") }}
+
+      - name: last_payment_error_param
+        description: |
+          {{ doc("stripe_sorted__payment_intent_last_payment_error_param") }}  
+
+      - name: amount
+        description: |
+          {{ doc("stripe_sorted__payment_intent_amount") }}
+
+      - name: amount_capturable
+        description: |
+          {{ doc("stripe_sorted__payment_intent_amount_capturable") }}
+
+      - name: amount_received
+        description: |
+          {{ doc("stripe_sorted__payment_intent_last_amount_received") }}
+
+      - name: application_fee_amount
+        description: |
+          {{ doc("stripe_sorted__payment_intent_application_fee_amount") }}
+
+      - name: cancellation_reason
+        description: |
+          {{ doc("stripe_sorted__payment_intent_cancellation_reason") }}
+
+      - name: capture_method
+        description: |
+          {{ doc("stripe_sorted__payment_intent_capture_method") }}
+
+      - name: confirmation_method
+        description: |
+          {{ doc("stripe_sorted__payment_intent_confirmation_method") }}
+
+      - name: on_behalf_of
+        description: |
+          {{ doc("stripe_sorted__payment_intent_on_behalf_of") }}
+
+      - name: receipt_email
+        description: |
+          {{ doc("stripe_sorted__payment_intent_receipt_email") }}
+
+      - name: statement_descriptor
+        description: |
+          {{ doc("stripe_sorted__payment_intent_statement_descriptor") }}         
+
+      - name: status
+        description: |
+          {{ doc("stripe_sorted__payment_intent_status") }} 
+
+      - name: transfer_data_destination
+        description: |
+          {{ doc("stripe_sorted__payment_intent_transfer_data_destination") }} 
+
+      - name: transfer_group
+        description: |
+          {{ doc("stripe_sorted__payment_intent_transfer_group") }}
+
+      - name: is_livemode
+        description: |
+          {{ doc("stripe_sorted__payment_intent_last_is_livemode") }}
+
+      - name: canceled_at
+        description: |
+          {{ doc("stripe_sorted__payment_intent_canceled_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stripe_sorted__payment_intent_created_at") }}
+          
+          
+          
+          
+          
+          
+          
+          
+          
