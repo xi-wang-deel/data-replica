@@ -1,0 +1,36 @@
+version: 2
+
+models:
+  - name: stg_deel_integrations__calendar_usage
+    description: |
+      Data Owner: Bohdan Karasov, Connectivity & Fintech
+      
+      Slack Channel ID: C05BE04PLTF
+      
+      DEV Owner: Connectivity - API
+
+      Staging model for the deel_integrations.calendar_usage source.
+
+    columns:
+      - name: calendar_usage_id
+        description: |
+          {{ doc("stg_deel_integrations__calendar_usage__calendar_usage_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_integrations__calendar_usage__organization_id") }}
+
+      - name: count_times_link_used
+        description: |
+          {{ doc("stg_deel_integrations__calendar_usage__count_times_link_used") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_integrations__calendar_usage__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_integrations__calendar_usage__updated_at") }}
