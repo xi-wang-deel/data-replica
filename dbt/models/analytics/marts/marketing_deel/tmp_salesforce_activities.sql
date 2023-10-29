@@ -27,7 +27,13 @@ final as (
                 partition by activities.activity_owner_id, activities.account_id
                 order by activities.created_at
             ) as last_activity_completed_at,
-        datediff(minute, last_activity_completed_at, activities.created_at) as minutes_since_last_activity,
+        datediff(minute, last_activity_completed_at, activities.created_at) as minutes_since_last_activity_completed,
+        lag(activities.activity_date)
+            over (
+                partition by activities.account_id
+                order by activities.activity_date
+            ) as last_activity_date,
+        datediff(days, last_activity_completed_at, activities.created_at) as days_since_last_activity_date,
         activities.completed_at < current_timestamp as is_past
     from
         activities
