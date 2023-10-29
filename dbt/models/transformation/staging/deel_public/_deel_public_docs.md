@@ -3810,6 +3810,258 @@ Key to the equipment table
 Key to the equipmentcontracts table
 {% enddocs %}
 
+# stg_deel_public__contract_action_events
+
+{% docs deel_public_contract_action_events__contract_action_event_id %}
+The primary key of the table
+{% enddocs %}
+
+{% docs deel_public_contract_action_events__created_at %}
+The date when the event was created
+{% enddocs %}
+
+{% docs deel_public_contract_action_events__event_type %}
+The type of the event (i.e. 'CREATE', 'UPDATE', 'DELETE')
+{% enddocs %}
+
+{% docs deel_public_contract_action_events__event_action %}
+The action performed in the event
+{% enddocs %}
+
+{% docs deel_public_contract_action_events__ip %}
+The IP of the user at the time of the event
+{% enddocs %}
+
+{% docs deel_public_contract_action_events__profile_name %}
+The profile name of the user at the time of the event
+{% enddocs %}
+
+{% docs deel_public_contract_action_events__invited_contractor_email %}
+The contractor's email to which the invitation to sign the contract was sent
+{% enddocs %}
+
+{% docs deel_public_contract_action_events__invited_client_email %}
+The client's email to which the invitation to sign the contract was sent
+{% enddocs %}
+
+{% docs deel_public_contract_action_events__initiated_by_profile_id %}
+The profile id of the user at the time of the event
+{% enddocs %}
+
+{% docs deel_public_contract_action_events__contract_id %}
+The id of the contract created
+{% enddocs %}
+
+{% docs deel_public_contract_action_events__team_id %}
+The id of the team of the organization
+{% enddocs %}
+
+# stg_deel_public__contract_files
+
+{% docs deel_public_contract_files__contract_file_id %}
+PK of the table
+{% enddocs %}
+
+{% docs deel_public_contract_files__contract_id %}
+The id of contract
+{% enddocs %}
+
+{% docs deel_public_contract_files__owner_profile_id %}
+The id of owner profile
+{% enddocs %}
+
+{% docs deel_public_contract_files__contract_requirement_id %}
+The id of the contract requirement
+{% enddocs %}
+
+{% docs deel_public_contract_files__file_name %}
+Name of the file
+{% enddocs %}
+
+{% docs deel_public_contract_files__created_at %}
+Timestamp of creation
+{% enddocs %}
+
+{% docs deel_public_contract_files__updated_at %}
+Timestamp of update
+{% enddocs %}
+
+# stg_deel_public__contract_requirements
+
+{% docs deel_public_contract_requirements__contract_requirement_id %}
+PK of the table
+{% enddocs %}
+
+{% docs deel_public_contract_requirements__deel_fillable_template_id %}
+Used to link it with a compliance deel fillable template
+{% enddocs %}
+
+{% docs deel_public_contract_requirements__title %}
+title to display
+{% enddocs %}
+
+{% docs deel_public_contract_requirements__country %}
+country to use
+{% enddocs %}
+
+{% docs deel_public_contract_requirements__legal_status %}
+Legal status of individual
+{% enddocs %}
+
+{% docs deel_public_contract_requirements__description %}
+optional description
+{% enddocs %}
+
+{% docs deel_public_contract_requirements__type %}
+individual or company
+{% enddocs %}
+
+{% docs deel_public_contract_requirements__template %}
+Template string
+{% enddocs %}
+
+{% docs deel_public_contract_requirements__state %}
+State
+{% enddocs %}
+
+{% docs deel_public_contract_requirements__pages %}
+Pages
+{% enddocs %}
+
+{% docs deel_public_contract_requirements__category %}
+Category
+{% enddocs %}
+
+{% docs deel_public_contract_requirements__is_optional %}
+Indicates if submission is optional
+{% enddocs %}
+
+{% docs deel_public_contract_requirements__deel_fillable %}
+Whether a contract requirement is fillable through Deel’s platform or not.
+{% enddocs %}
+
+{% docs deel_public_contract_requirements__is_required_for_payroll %}
+Boolean showing whether it is required for payroll
+{% enddocs %}
+
+{% docs deel_public_contract_requirements__is_required_in_30_days %}
+Boolean showing whether it is required in 30 days
+{% enddocs %}
+
+{% docs deel_public_contract_requirements__is_obsolete %}
+Whether is obsolete
+{% enddocs %}
+
+{% docs deel_public_contract_requirements__exclude_for_global_payroll %}
+Whether to exclude for global payroll
+{% enddocs %}
+
+# stg_deel_public__draft_contracts
+
+{% docs deel_public_draft_contracts__draft_contract_id %}
+PK of the table
+{% enddocs %}
+
+{% docs deel_public_draft_contracts__contract_id %}
+If defined, this draft contract is now a real contract
+{% enddocs %}
+
+{% docs deel_public_draft_contracts__organization_id %}
+Organization who owns this draft contract
+{% enddocs %}
+
+{% docs deel_public_draft_contracts__integration_type %}
+Type of the integration
+{% enddocs %}
+
+{% docs deel_public_draft_contracts__draft_name %}
+Name of the draft contract
+{% enddocs %}
+
+{% docs deel_public_draft_contracts__contract_type %}
+Contract type
+{% enddocs %}
+
+{% docs deel_public_draft_contracts__data %}
+SENSITIVE Data to be used when creating the contract
+{% enddocs %}
+
+{% docs deel_public_draft_contracts__created_at %}
+Timestamp of creation
+{% enddocs %}
+
+{% docs deel_public_draft_contracts__updated_at %}
+Timestamp of update
+{% enddocs %}
+
+# stg_deel_public__invites
+
+{% docs deel_public_invites__invite_id %}
+PK of the table
+{% enddocs %}
+
+{% docs deel_public_invites__inviter_id %}
+The id of the client sending the invitation
+{% enddocs %}
+
+{% docs deel_public_invites__invitee_id %}
+The id of the client receiving the invitation
+{% enddocs %}
+
+{% docs deel_public_invites__work_statement_id %}
+The id of the work statement for which the signing invitation was sent
+{% enddocs %}
+
+{% docs deel_public_invites__message %}
+The message included in the invite
+{% enddocs %}
+
+{% docs deel_public_invites__created_at %}
+The timestamp when the invite was created
+{% enddocs %}
+
+{% docs deel_public_invites__updated_at %}
+The timestamp when the invite was updated
+{% enddocs %}
+
+# stg_deel_public__timeoffs
+
+{% docs deel_public_timeoffs__id %}
+PK of the table
+{% enddocs %}
+
+{% docs deel_public_timeoffs__contract_id %}
+The id of contract
+{% enddocs %}
+
+{% docs deel_public_timeoffs__status %}
+Status of time off
+{% enddocs %}
+
+{% docs deel_public_timeoffs__reason %}
+Reason of timeoff
+{% enddocs %}
+
+{% docs deel_public_timeoffs__is_paid %}
+Will contractor receive money during his time off?
+{% enddocs %}
+
+{% docs deel_public_timeoffs__start_at %}
+Start date of time off
+{% enddocs %}
+
+{% docs deel_public_timeoffs__end_at %}	
+End date of time off
+{% enddocs %}
+
+{% docs deel_public_timeoffs__created_at %}
+The timestamp when the timeoff was created
+{% enddocs %}
+
+{% docs deel_public_timeoffs__updated_at %}
+The timestamp when the timeoff was updated
+{% enddocs %}
+
 # stg_deel_public__admin_role_requests
 
 {% docs stg_deel_public__admin_role_requests__admin_role_request_id %}

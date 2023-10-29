@@ -74,7 +74,7 @@ with final as (
         churned_at is not null as is_organization_churned_vitally,
         coalesce(traits['vitally.custom.onboardingAbandonment']::boolean, false) as is_onboarding_abandoned,
         coalesce(traits['vitally.custom.onboardingAbandonmentAddressable']::boolean, false) as is_onboarding_abandonment_addressable,
-        dayofweek(current_date) not in (0,7) as is_current_date_weekday,
+        dayofweek(current_date) not in (0, 7) as is_current_date_weekday,
 
         -- JSON
         key_roles,
@@ -83,7 +83,17 @@ with final as (
     from {{ ref('vitally_api_accounts') }}
     where
         organization_id is not null
-        and organization_id != '5489'
+        and account_id not in ( -- removing ignored/deleted accounts
+            '56b7fdbe-01d3-4edd-a939-d44ccb2938f2', -- org: 84539
+            'bcaab801-b2cb-4405-8eb5-27d29ad2ebcf', -- org: 82065
+            '6939e277-dae8-4eae-8146-13e47e6da103', -- org: 81855
+            '89678564-c719-4834-b204-49e0e665765e', -- org: 74935
+            '01e28171-58b9-45f6-80c2-0bd866d19f15', -- org: 57214
+            '10bcf189-fc6a-4cad-8508-3dbc8bf19c5c', -- org: 35425
+            '0d4c9ce5-ba48-455c-bb9f-9e85cf0fa040', -- org: 32655
+            'a9fc6514-2f8c-4a5e-85b1-61254e0bef81', -- org: 8403
+            '5536b00b-ed67-4af7-b1bb-6c70254c64ab' -- org: 5489
+        )
 )
 
 select *

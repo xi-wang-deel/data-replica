@@ -12,37 +12,37 @@ with final as (
     select
 
         -- IDs
-        i.id as invoice_id,
-        i.customer_id,
-        i.payment_intent_id,
-        i.subscription_id,
+        id as invoice_id,
+        customer_id,
+        payment_intent_id,
+        subscription_id,
 
         -- Strings
-        i.billing,
-        i.billing_reason,
-        i.currency,
-        i.status,
+        billing,
+        billing_reason,
+        currency,
+        status,
 
         -- Numerics
-        i.amount_due,
-        i.amount_paid,
-        i.amount_remaining,
-        i.attempt_count,
+        amount_due,
+        amount_paid,
+        amount_remaining,
+        attempt_count,
 
         -- Booleans
-        i.attempted,
-        i.auto_advance,
+        attempted,
+        auto_advance,
 
         -- Dates
 
         -- Timestamps
-        i.created as created_at,
-        i.due_date,
-        i.finalized_at
+        created as created_at,
+        due_date,
+        finalized_at
 
         -- Semi-structured data
 
-    from {{ source('stripe_sorted', 'invoice') }} as i
+    from {{ source('stripe_sorted', 'invoice') }}
 )
 
 select *

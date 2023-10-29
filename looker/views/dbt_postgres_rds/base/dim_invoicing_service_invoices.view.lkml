@@ -9,7 +9,7 @@ view: dim_invoicing_service_invoices {
 
 ## Owner: Bohdan Karasov
 ## Created date:10/24/23
-## Updated date:10/24/23
+## Updated date:10/27/23
 ## Description: This model saves relation between invoices created in Backend DB and Invoicing DB
 
 #}
@@ -85,6 +85,14 @@ view: dim_invoicing_service_invoices {
     description: "The number of invoices created via Invoicing interface"
   }
 
+  measure: count_existing_in_invoicing_db {
+    type: count_distinct
+    filters: [invoicing_service_invoice_id: "-NULL"]
+    sql: ${invoice_id} ;;
+    drill_fields: [detail*]
+    description: "The number of invoices that exist in the invoicing db"
+  }
+
   measure: count_issued_via_interface {
     type: count_distinct
     filters: [is_issued_via_interface: "yes"]
@@ -107,6 +115,14 @@ view: dim_invoicing_service_invoices {
     value_format_name: percent_2
     drill_fields: [detail*]
     description: "The share of invoices issued via Invoicing interface"
+  }
+
+  measure: pct_existing_in_invoicing_db {
+    type: number
+    sql: div0(${count_existing_in_invoicing_db}, ${fact_invoices.count}) ;;
+    value_format_name: percent_2
+    drill_fields: [detail*]
+    description: "The share of invoices that exist in the invoicing db"
   }
 
 #}

@@ -205,6 +205,106 @@ view: +tickets {
   }
 
 
+
+  dimension: hours_between_ticket_breached_and_following_status_update {
+    group_label: "Status Update after TPT Breach"
+    label: "Hs between Ticket TPT Breached & Following Status Update"
+    type: number
+    sql:  datediff(hours, ${requester_wait_time_breached_at_time}, ${first_status_update_after_breach_at_time})  ;;
+    value_format_name: duration_hours
+    description: "Total hs between ticket TPT breached and following status update."
+  }
+
+  dimension: are_hours_between_ticket_breached_and_following_status_update_less_24 {
+    group_label: "Status Update after TPT Breach"
+    label: "Total Hs between Ticket TPT Breached & Following Status Update are less than 24hs?"
+    type: yesno
+    sql: (datediff(hours, ${requester_wait_time_breached_at_time}, ${first_status_update_after_breach_at_time})< 24) ;;
+    description: "True if less than 24hs between ticket breached and following status update."
+  }
+
+  dimension: hours_between_ticket_breached_and_following_comment {
+    group_label: "Comment after TPT Breach"
+    label: "Hs between Ticket TPT Breached & Following Comment"
+    type: number
+    sql:  datediff(hours, ${requester_wait_time_breached_at_time}, ${first_comment_after_breach_at_time})  ;;
+    value_format_name: duration_hours
+    description: "Total hs between ticket TPT breached and following Comment."
+  }
+
+  dimension: are_hours_between_ticket_breached_and_following_comment_less_24 {
+    group_label: "Comment after TPT Breach"
+    label: "Total Hs between Ticket TPT Breached & Following Comment are less than 24hs?"
+    type: yesno
+    sql: (datediff(hours, ${requester_wait_time_breached_at_time}, ${first_comment_after_breach_at_time})< 24) ;;
+    description: "True if less than 24hs between ticket TPT breached and following Comment."
+  }
+
+  measure: average_hours_between_ticket_breached_and_following_status_update {
+    group_label: "Status Update after TPT Breach"
+    label: "Average Hs between Ticket TPT Breached & Following Status Update"
+    type: average
+    sql: ${hours_between_ticket_breached_and_following_status_update} ;;
+    value_format_name: duration_hours
+    drill_fields: [sla_requester_wait_time_detail*]
+    description: "Total hs between ticket TPT breached and following status update."
+  }
+
+  measure: count_status_updated_after_breach_within_24hs {
+    group_label: "Status Update after TPT Breach"
+    label: "Count TPT SLAs with status Update after breach within 24hs"
+    type: count_distinct
+    sql: case
+            when ${are_hours_between_ticket_breached_and_following_status_update_less_24} = 'Yes' then ${id}
+         end ;;
+    filters: [are_hours_between_ticket_breached_and_following_status_update_less_24: "Yes"]
+    drill_fields: [sla_requester_wait_time_detail*]
+    description: "Count TPT SLAs with status Update after breach within 24hs"
+  }
+
+  measure: pct_status_updated_after_breach_within_24hs {
+    group_label: "Status Update after TPT Breach"
+    label: "% TPT SLAs with status Update after breach within 24hs"
+    type: number
+    sql: 1.00 * ${count_status_updated_after_breach_within_24hs}/nullif(${count},0) ;;
+    drill_fields: [sla_requester_wait_time_detail*]
+    value_format_name: percent_1
+    description: "Percentage TPT SLAs with status Update after breach within 24hs"
+  }
+
+  measure: average_hours_between_ticket_breached_and_following_comment {
+    group_label: "Comment after TPT Breach"
+    label: "Average Hs between Ticket TPT Breached & Following Comment"
+    type: average
+    sql: ${hours_between_ticket_breached_and_following_comment} ;;
+    value_format_name: duration_hours
+    drill_fields: [sla_requester_wait_time_detail*]
+    description: "Total hs between ticket TPT breached and following Comment."
+  }
+
+  measure: count_comment_after_breach_within_24hs {
+    group_label: "Comment after TPT Breach"
+    label: "Count TPT SLAs with Comment after breach within 24hs"
+    type: count_distinct
+    sql: case
+            when ${are_hours_between_ticket_breached_and_following_comment_less_24} = 'Yes' then ${id}
+         end ;;
+    filters: [are_hours_between_ticket_breached_and_following_comment_less_24: "Yes"]
+    drill_fields: [sla_requester_wait_time_detail*]
+    description: "Count TPT SLAs with Comment after breach within 24hs"
+  }
+
+  measure: pct_comment_after_breach_within_24hs {
+    group_label: "Comment after TPT Breach"
+    label: "% TPT SLAs with Comment after breach within 24hs"
+    type: number
+    sql: 1.00 * ${count_comment_after_breach_within_24hs}/nullif(${count},0) ;;
+    drill_fields: [sla_requester_wait_time_detail*]
+    value_format_name: percent_1
+    description: "Percentage TPT SLAs with Comment after breach within 24hs"
+  }
+
+
   #### CUSTOM ABSORPTION DIMENSIONS ####
 
   dimension: is_absorbed{
@@ -4610,7 +4710,7 @@ view: +tickets {
   }
 
   set: sla_requester_wait_time_detail {
-    fields: [ticket_link , created_date, status, via_channel, requester.name, count_responses_requester_wait_time_sla, count_responses_requester_wait_time_sla_breached, pct_requester_wait_time_sla_responses_breached ]
+    fields: [ticket_link , created_date, status, via_channel, requester.name, count_responses_requester_wait_time_sla, count_responses_requester_wait_time_sla_breached, pct_requester_wait_time_sla_responses_breached, are_hours_between_ticket_breached_and_following_status_update_less_24, are_hours_between_ticket_breached_and_following_comment_less_24 ]
   }
 
   set: sla_first_reply_detail {

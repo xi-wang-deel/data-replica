@@ -43,6 +43,8 @@ view: dim_background_check_retention {
     sql: ${TABLE}."PERCENTAGE_ORGS" ;;
   }
 
+##### MEASURES #####
+
   measure: count {
     type: count
     drill_fields: []

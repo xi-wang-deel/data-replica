@@ -41,6 +41,30 @@ all_organizations as (
             on sfa.sf_account_id = sfaa.account_id
 ),
 
+documents_engagement as (
+    -- submissions
+    select
+        profile_id,
+        datediff(day, updated_at, current_date()) as days_since_last_engagement
+    from {{ ref('stg_deel_public__worker_document_submissions') }}
+
+    union all
+    -- signatures
+    select
+        profile_id,
+        datediff(day, sign_date_time, current_date()) as days_since_last_engagement
+    from {{ ref('stg_deel_public__worker_document_signatures') }}
+
+    union all
+    -- acknowledgements
+    select
+        profile_id,
+        datediff(day, acknowledgement_date_time, current_date()) as days_since_last_engagement
+    from {{ ref('stg_deel_public__worker_document_acknowledgements') }}
+),
+
+
+
 -----------------------------------------
 -- features per org level
 -----------------------------------------
@@ -53,13 +77,14 @@ workflows_per_org as (
     group by 1
 ),
 
--- feature_per_org2 as (
---     select null
--- ),
---
--- feature_per_org3 as (
---     select null
--- ),
+org_chart_and_deel_hr_per_org as (
+    select
+        organization_id,
+        org_chart_threshold_reached_date is not null as is_org_chart_adopted,
+        setup_date is not null as is_deel_hr_adopted
+    from {{ ref('deel_hr_activation') }}
+),
+
 
 -----------------------------------------
 -- features per contract level
@@ -91,13 +116,19 @@ autopay_per_contract as (
     group by 1
 ),
 
--- feature_per_contract2 as (
---     select null
--- ),
---
--- feature_per_contract3 as (
---     select null
--- ),
+documents_engagement_per_contract as (
+    select
+        coalesce(ec.contract_id, c.contract_id) as contract_id,
+        count(distinct coalesce(ec.contract_id, c.contract_id)) as count_of_docs_engagements
+    from {{ ref('stg_deel_public__profile') }} as p
+        left join {{ ref('stg_deel_public__contract') }} as c
+            on p.profile_id = c.contractor_profile_id
+        left join {{ ref('stg_deel_public__eor_contracts') }} as ec
+            on c.contract_id = ec.employee_contract_id and c.contract_type = 'employee'
+        inner join documents_engagement as de
+            on p.profile_id = de.profile_id and de.days_since_last_engagement <= 90
+    group by 1
+),
 
 
 -----------------------------------------
@@ -106,7 +137,7 @@ autopay_per_contract as (
 
 final as (
     select
-    -- main info
+    -- MAIN INFO
         ao.organization_id,
         ao.legal_company_name_clean,
         ao.organization_admin_emails,
@@ -115,46 +146,54 @@ final as (
         ao.account_csm_segment,
         ao.industry,
 
-        -- active contracts per type
-        count(case when ac.contract_type_main = 'ic' then 1 end) as active_ic_contracts,
-        count(case when ac.contract_type_main = 'gp' then 1 end) as active_gp_contracts,
-        count(case when ac.contract_type_main = 'hris' then 1 end) as active_hris_contracts,
-        count(case when ac.contract_type_main = 'eor' then 1 end) as active_eor_contracts,
-        count(case when ac.contract_type_main = 'peo' then 1 end) as active_peo_contracts,
+        -- ACTIVE CONTRACTS PER TYPE
+        count(case when ac.contract_type_main = 'ic' then ac.contract_id end) as active_ic_contracts,
+        count(case when ac.contract_type_main = 'gp' then ac.contract_id end) as active_gp_contracts,
+        count(case when ac.contract_type_main = 'hris' then ac.contract_id end) as active_hris_contracts,
+        count(case when ac.contract_type_main = 'eor' then ac.contract_id end) as active_eor_contracts,
+        count(case when ac.contract_type_main = 'peo' then ac.contract_id end) as active_peo_contracts,
+        count(ac.contract_id) as total_active_contracts,
 
-        -- org level features
+
+        -- ORG LEVEL FEATURES
         -- workflows
         max(coalesce(wpo.total_active_workflows, 0)) as total_active_workflows_per_org,
-        --         case
-        --             when total_active_workflows_per_org = 0 then 'no_adoption'
-        --             when total_active_workflows_per_org > 0 and total_active_workflows_per_org < 4 then 'ok'
-        --             when total_active_workflows_per_org >= 4 then 'good'
-        --         end as workflows_usage_level,
+
+        -- org_chart
+        max(ocdh.is_org_chart_adopted) as is_org_chart_adopted,
+
+        -- deel_hr
+        max(ocdh.is_deel_hr_adopted) as is_deel_hr_adopted,
 
 
-        -- contract level features
-        -- IC: equipment
-        count(case when ac.contract_type_main = 'ic' and epc.contract_id is not null then 1 end) as active_ic_contracts_with_equipment,
-        coalesce(active_ic_contracts_with_equipment / nullif(active_ic_contracts, 0), 0) as pct_active_ic_contracts_with_equipment,
-        --         case
-        --             when pct_active_ic_contracts_with_equipment = 0 then 'no_adoption'
-        --             when pct_active_ic_contracts_with_equipment < 0.02 then 'ok'
-        --             when pct_active_ic_contracts_with_equipment >= 0.02 then 'good'
-        --         end ic_equipment_usage_level,
+        -- CONTRACT LEVEL FEATURES
+        -- equipment - all contract types
+        count(case when epc.contract_id is not null then ac.contract_id end) as active_contracts_with_equipment,
+        coalesce(active_contracts_with_equipment / nullif(total_active_contracts, 0), 0) as pct_active_contracts_with_equipment,
 
-        -- IC: autopay
-        count(case when ac.contract_type_main = 'ic' and apc.autopay_invoice_rate > 0 then 1 end) as active_ic_contracts_with_autopay,
-        coalesce(active_ic_contracts_with_autopay / nullif(active_ic_contracts, 0), 0) as pct_active_ic_contracts_with_autopay
+        -- autopay - all contract types
+        count(case when apc.autopay_invoice_rate > 0 then ac.contract_id end) as active_contracts_with_autopay,
+        coalesce(active_contracts_with_autopay / nullif(total_active_contracts, 0), 0) as pct_active_contracts_with_autopay,
+
+        -- documents - all contract types
+        count(case when dpc.count_of_docs_engagements > 0 then ac.contract_id end) as active_contracts_with_documents,
+        coalesce(active_contracts_with_documents / nullif(total_active_contracts, 0), 0) as pct_active_contracts_with_documents
 
     from all_organizations as ao
         left join active_contracts as ac
             on ao.organization_id = ac.organization_id
         left join workflows_per_org as wpo
             on ao.organization_id = wpo.organization_id
+        left join org_chart_and_deel_hr_per_org as ocdh
+            on ao.organization_id = ocdh.organization_id
+
         left join equipments_per_contract as epc
             on ac.contract_id = epc.contract_id
         left join autopay_per_contract as apc
             on ac.contract_id = apc.contract_id
+        left join documents_engagement_per_contract as dpc
+            on ac.contract_id = dpc.contract_id
+
     group by 1, 2, 3, 4, 5, 6, 7
 )
 

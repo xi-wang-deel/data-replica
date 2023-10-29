@@ -100,15 +100,19 @@ final as (
         receiver.receiver_amount,
         receiver.receiver_amount_usd,
         buyer.buyer_fixed_fee_lc,
-        buyer.buyer_fixed_fee_lc * (buyer.buyer_amount_usd / buyer.buyer_amount) as buyer_fixed_fee_usd,
+        round(buyer.buyer_fixed_fee_lc * (buyer.buyer_amount_usd / buyer.buyer_amount), 2) as buyer_fixed_fee_usd,
         receiver.receiver_fixed_fee_lc,
-        receiver.receiver_fixed_fee_lc * (receiver.receiver_amount_usd / receiver.receiver_amount) as receiver_fixed_fee_usd,
+        round(receiver.receiver_fixed_fee_lc * (receiver.receiver_amount_usd / receiver.receiver_amount), 2) as receiver_fixed_fee_usd,
         iff(buyer.buyer_currency = receiver.receiver_currency, 1, 0) as bool_is_currency_buyer_receiver_the_same,
         buyer.buyer_amount / buyer.buyer_amount_usd as tms_live_rate_buyer_currency_usd,
         receiver.receiver_amount / receiver.receiver_amount_usd as tms_live_rate_receiver_currency_usd,
         tms_live_rate_receiver_currency_usd / tms_live_rate_buyer_currency_usd as tms_live_rate_buyer_receiver,
-        tms_live_rate_buyer_receiver * (buyer.buyer_amount - buyer.buyer_fixed_fee_lc)
-        - (receiver.receiver_amount + receiver.receiver_fixed_fee_lc) as conversion_fx_impact_receiver_lc,
+        round(iff(
+            buyer.buyer_currency = receiver.receiver_currency,
+            (buyer.buyer_amount - receiver.receiver_amount) / tms_live_rate_receiver_currency_usd,
+            (tms_live_rate_buyer_receiver * (buyer.buyer_amount - buyer.buyer_fixed_fee_lc))
+            - (receiver.receiver_amount + receiver.receiver_fixed_fee_lc)
+        )) as conversion_fx_impact_receiver_lc,
         conversion_fx_impact_receiver_lc * (1 / tms_live_rate_receiver_currency_usd) as conversion_fx_impact_receiver_usd,
         iff(
             buyer.buyer_currency = receiver.receiver_currency,
@@ -119,7 +123,7 @@ final as (
             buyer.buyer_currency = receiver.receiver_currency,
             (buyer.buyer_amount - receiver.receiver_amount) / tms_live_rate_receiver_currency_usd,
             buyer.buyer_amount_usd - receiver.receiver_amount_usd
-        ), 3) as total_costs_usd,
+        ), 2) as total_costs_usd,
         round((total_costs_usd - buyer_fixed_fee_usd - receiver_fixed_fee_usd - conversion_fx_impact_receiver_usd), 4) as unrec_amount_usd,
         -- Booleans
 

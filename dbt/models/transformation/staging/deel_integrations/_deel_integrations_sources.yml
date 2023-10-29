@@ -6,3 +6,4 @@ sources:
     tables:
       - name: survey_applications
       - name: survey_submissions
+      - name: calendar_usage

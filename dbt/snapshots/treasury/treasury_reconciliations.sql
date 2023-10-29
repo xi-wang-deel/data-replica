@@ -6,6 +6,7 @@
     unique_key = 'reconciliation_id',
     strategy = 'check',
     check_cols = 'all',
+    enabled = false
 ) }}
 
 select

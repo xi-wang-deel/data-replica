@@ -245,6 +245,7 @@ final as (
         org.is_ea_review_allowed,
         org.ea_review_default_value,
         org.deel_hr_enabled,
+        org.engage_billing_status,
         org.deel_hr_access_status_changed_at,
         org.is_offboarding_fee_waived,
         org.has_insights_enabled,

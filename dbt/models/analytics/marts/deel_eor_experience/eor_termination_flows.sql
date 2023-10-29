@@ -105,6 +105,7 @@ with final as (
         off_cycle_step__confirmed_at,
         fee_and_adjustments_step__confirmed_at,
         deposit_refund_step__confirmed_at,
+        deposit_refund_step__sent_at,
         last_step_confirmed_at,
 
         --semi structured data

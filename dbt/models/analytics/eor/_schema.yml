@@ -1583,7 +1583,7 @@ models:
         - not_null
 
       - name: onboarding_flow_id
-        description: "Onboarding ID. Can be joind to fact_eor_employee_onboarding_flows as many to one relationship."
+        description: "Onboarding ID. Can be joined to fact_eor_employee_onboarding_flows as many to one relationship."
         tests:
         - not_null
 
@@ -1623,6 +1623,12 @@ models:
       - name: is_most_recent_event_type
         description: "Flag that indicates if each event is the most recent one from all events of the same kind."
 
+      - name: first_escalation_event_id
+        description: "ID indicating the first event in which the onboarding flow was escalated from GSC to HRX for this particular status (the next_id).
+                      Can be used to join on eor_employee_onboarding_escalations. Originates as a profile_note_id in stg_deel_admin__profile_notes."
+
+      - name: has_escalation
+        description: "Indicates whether the onboarding flow has been escalated from GSC to HRX for this particular status (the next_id)."
 
   - name: fact_eor_health_providers
     description: |

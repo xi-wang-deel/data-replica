@@ -65,23 +65,46 @@ models:
         description: |
           {{ doc("int_golden_deel__active_ic_contracts") }}
 
-      - name: active_ic_contracts_with_autopay
+      - name: total_active_contracts
         description: |
-          {{ doc("int_golden_deel__active_ic_contracts_with_autopay") }}
+          {{ doc("int_golden_deel__total_active_contracts") }}
 
-      - name: pct_active_ic_contracts_with_autopay
+      - name: active_contracts_with_autopay
         description: |
-          {{ doc("int_golden_deel__pct_active_ic_contracts_with_autopay") }}
+          {{ doc("int_golden_deel__active_contracts_with_autopay") }}
 
-      - name: active_ic_contracts_with_equipment
+      - name: pct_active_contracts_with_autopay
         description: |
-          {{ doc("int_golden_deel__active_ic_contracts_with_equipment") }}
+          {{ doc("int_golden_deel__pct_active_contracts_with_autopay") }}
 
-      - name: pct_active_ic_contracts_with_equipment
+      - name: active_contracts_with_equipment
         description: |
-          {{ doc("int_golden_deel__pct_active_ic_contracts_with_equipment") }}
+          {{ doc("int_golden_deel__active_contracts_with_equipment") }}
+
+      - name: pct_active_contracts_with_equipment
+        description: |
+          {{ doc("int_golden_deel__pct_active_contracts_with_equipment") }}
+
+      - name: active_contracts_with_documents
+        description: |
+          {{ doc("int_golden_deel__active_contracts_with_documents") }}
+
+      - name: pct_active_contracts_with_documents
+        description: |
+          {{ doc("int_golden_deel__pct_active_contracts_with_documents") }}
 
       - name: total_active_workflows_per_org
         description: |
           {{ doc("int_golden_deel__total_active_workflows_per_org") }}
+
+      - name: is_org_chart_adopted
+        description: |
+          {{ doc("int_golden_deel__is_org_chart_adopted") }}
+
+      - name: is_deel_hr_adopted
+        description: |
+          {{ doc("int_golden_deel__is_deel_hr_adopted") }}
+
+
+
       

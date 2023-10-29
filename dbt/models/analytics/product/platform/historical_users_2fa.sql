@@ -5,7 +5,8 @@
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     materialized = 'table',
     unique_key = "historical_user_2fa_id",
-    tags = ['daily', 'product']
+    tags = ['daily', 'product'],
+    persist_docs = {"relation": true, "columns": true}
 ) }}
 
 

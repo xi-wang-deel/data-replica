@@ -97,6 +97,30 @@ view: eor_termination_flows {
     sql: ${TABLE}."DEPOSIT_REFUND_STEP__CONFIRMED_AT" ;;
   }
 
+  dimension_group: deposit_refund_step__sent_at {
+    group_label: "Timestamps"
+    description: "Time when the refund was sent based of 'Termination Completed' log event"
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."DEPOSIT_REFUND_STEP__SENT_AT" ;;
+  }
+
+  dimension_group: unenrollment_to_refund_sent {
+    type: duration
+    description: "Time from benefits unenrollment to deposit refund sent to client"
+    sql_start: ${unenrollment_step__confirmed_time} ;;
+    sql_end: ${deposit_refund_step__sent_at_time} ;;
+    intervals: [day, week]
+  }
+
   dimension_group: desired_end {
     group_label: "Timestamps"
     type: time
@@ -1006,6 +1030,13 @@ view: eor_termination_flows {
     group_label: "Durations"
     type: median
     sql: ${days_time_from_created_to_documents_confirmed} ;;
+  }
+
+  measure: median_days_from_unenrollment_to_refund_sent_step {
+    group_label: "Durations"
+    description: "Median days from benefits unernollment to deposit refund sent to client"
+    type: median
+    sql: ${days_unenrollment_to_refund_sent} ;;
   }
 
 

@@ -29,15 +29,21 @@ with final as (
         active_hris_contracts,
         active_eor_contracts,
         active_peo_contracts,
+        total_active_contracts,
 
         total_active_workflows_per_org,
-        active_ic_contracts_with_equipment,
-        active_ic_contracts_with_autopay,
+        active_contracts_with_equipment,
+        active_contracts_with_autopay,
+        active_contracts_with_documents,
 
-        pct_active_ic_contracts_with_equipment,
-        pct_active_ic_contracts_with_autopay
+        pct_active_contracts_with_equipment,
+        pct_active_contracts_with_autopay,
+        pct_active_contracts_with_documents,
+
 
         -- Booleans
+        is_org_chart_adopted,
+        is_deel_hr_adopted
 
         -- Dates
 

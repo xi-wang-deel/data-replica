@@ -11,7 +11,7 @@
 with final as (
     select
 
-         -- IDs
+        -- IDs
         id as payment_intent_id,
         connected_account_id,
         last_payment_error_source_id,

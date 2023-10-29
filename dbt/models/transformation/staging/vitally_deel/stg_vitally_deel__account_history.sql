@@ -17,7 +17,7 @@ with final as (
         account_id,
         accountowner_id as account_owner_id,
         csmid as csm_id,
-    --     traits['SF_CSM_ID']::varchar as sf_csm_id,
+        --     traits['SF_CSM_ID']::varchar as sf_csm_id,
         accountexecutive_id as account_executive_id,
 
         -- Strings
@@ -29,16 +29,27 @@ with final as (
         nullif(trim(nullif(traits['vitally.custom.churnedReasonTest']::varchar, 'null')), '') as churned_reason_parsed,
         nullif(trim(nullif(traits['vitally.custom.churnSubreason']::varchar, 'null')), '') as churned_sub_reason_parsed,
         case -- add case statement to fix CS labeling - DR-9850
-            when churned_reason_parsed = 'EOR Problems' and churned_sub_reason_parsed in ('Poor Employee Experience', 'Contract issues', 'Poor Termination Experience') then 'EOR Experience'
-            when churned_reason_parsed = 'Withdrawal Problems' and churned_sub_reason_parsed = 'Contractor withdrawal issues' then 'Contractor & Payment Experience'
+            when
+                churned_reason_parsed = 'EOR Problems'
+                and churned_sub_reason_parsed in ('Poor Employee Experience', 'Contract issues', 'Poor Termination Experience')
+                then 'EOR Experience'
+            when
+                churned_reason_parsed = 'Withdrawal Problems' and churned_sub_reason_parsed = 'Contractor withdrawal issues'
+                then 'Contractor & Payment Experience'
             when churned_reason_parsed = 'Poor CX' and churned_sub_reason_parsed = 'No resolutions' then 'Client Experience'
             when churned_reason_parsed = 'Product Adoption' and churned_sub_reason_parsed = 'Product too complex' then 'Client Experience'
             else churned_reason_parsed
         end as churned_reason,
         case -- add case statement to fix CS labeling - DR-9850
-            when churned_reason_parsed = 'No Churn Risk' and churned_sub_reason_parsed = 'No Churn Risk' then 'No Churn Risk (Utilizing PAYG Contracts)'
-            when churned_reason_parsed = 'Withdrawal Problems' and churned_sub_reason_parsed = 'Contractor withdrawal issues' then 'Contractor Withdrawal Issues'
-            when churned_reason_parsed = 'EOR Problems' and churned_sub_reason_parsed = 'Poor Termination Experience' then 'Poor Offboarding Experience'
+            when
+                churned_reason_parsed = 'No Churn Risk' and churned_sub_reason_parsed = 'No Churn Risk'
+                then 'No Churn Risk (Utilizing PAYG Contracts)'
+            when
+                churned_reason_parsed = 'Withdrawal Problems' and churned_sub_reason_parsed = 'Contractor withdrawal issues'
+                then 'Contractor Withdrawal Issues'
+            when
+                churned_reason_parsed = 'EOR Problems' and churned_sub_reason_parsed = 'Poor Termination Experience'
+                then 'Poor Offboarding Experience'
             when churned_reason_parsed = 'Poor CX' and churned_sub_reason_parsed = 'No resolutions' then 'Poor Customer Support'
             when churned_reason_parsed = 'Product Adoption' and churned_sub_reason_parsed = 'Product too complex' then 'Poor Product Adoption'
             else churned_sub_reason_parsed
@@ -83,7 +94,17 @@ with final as (
     from {{ ref('vitally_api_account_history') }}
     where
         organization_id is not null
-        and organization_id != '5489'
+        and account_id not in ( -- removing ignored/deleted accounts
+            '56b7fdbe-01d3-4edd-a939-d44ccb2938f2', -- org: 84539
+            'bcaab801-b2cb-4405-8eb5-27d29ad2ebcf', -- org: 82065
+            '6939e277-dae8-4eae-8146-13e47e6da103', -- org: 81855
+            '89678564-c719-4834-b204-49e0e665765e', -- org: 74935
+            '01e28171-58b9-45f6-80c2-0bd866d19f15', -- org: 57214
+            '10bcf189-fc6a-4cad-8508-3dbc8bf19c5c', -- org: 35425
+            '0d4c9ce5-ba48-455c-bb9f-9e85cf0fa040', -- org: 32655
+            'a9fc6514-2f8c-4a5e-85b1-61254e0bef81', -- org: 8403
+            '5536b00b-ed67-4af7-b1bb-6c70254c64ab' -- org: 5489
+        )
 )
 
 select *
