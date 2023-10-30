@@ -6,3 +6,5 @@ sqlfluff-templater-dbt
 looker-sdk==23.10.0
 spectacles
 pre-commit
+mashumaro
+
