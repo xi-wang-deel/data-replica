@@ -587,6 +587,10 @@ models:
         description: |
           {{ doc("int_jira_deel_issues__pf_product_team") }}
 
+      - name: pf_closed_lost_deal_link
+        description: |
+          {{ doc("int_jira_deel_issues__pf_closed_lost_deal_link") }}
+
       - name: pf_product_category
         description: |
           {{ doc("int_jira_deel_issues__pf_product_category") }}

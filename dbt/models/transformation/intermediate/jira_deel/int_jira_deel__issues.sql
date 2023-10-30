@@ -57,12 +57,13 @@
                                 'customfield_13923', 'customfield_13863', 'customfield_13864', 'customfield_13930', 'customfield_13929',
                                'customfield_13840', 'customfield_13844', 'customfield_13842', 'customfield_13868', 'customfield_13962',
                                'customfield_13869', 'customfield_13867', 'customfield_13870', 'customfield_13921', 'customfield_13922',
-                                'customfield_14013', 'customfield_14014', 'customfield_14015') %}
+                                'customfield_14013', 'customfield_14014', 'customfield_14015', 'customfield_14032', 'customfield_14058') %}
 
 {% set oshd_subcategory_field_id_list = ('customfield_10463', 'customfield_10445', 'customfield_10446', 'customfield_10458', 'customfield_10439',
                                          'customfield_10460', 'customfield_10461', 'customfield_10440', 'customfield_10443', 'customfield_10462',
                                          'customfield_10466', 'customfield_10441', 'customfield_10449', 'customfield_10438', 'customfield_10444',
-                                         'customfield_10442', 'customfield_10453', 'customfield_10454', 'customfield_10665', 'customfield_10705') %}
+                                         'customfield_10442', 'customfield_10453', 'customfield_10454', 'customfield_10665', 'customfield_10705',
+                                         'customfield_14032') %}
 
 {% set l2_and_l3_main_or_sub_category_field_id_list = ('customfield_10777', 'customfield_12443', 'customfield_10627', 'customfield_11213',
                                                        'customfield_12413', 'customfield_10779', 'customfield_10883', 'customfield_10980',
@@ -418,6 +419,7 @@ active_issue_field_history_fields as ( --retrieve all active_issue_field_history
         min(iff(active_fh.field_id = 'customfield_12894', active_fh.value, null)) as pf_timestamp,
         min(iff(active_fh.field_id = 'customfield_12915', field_opt.field_option_name, null)) as pf_reporter_team,
         min(iff(active_fh.field_id = 'customfield_12773', active_fh.value, null)) as pf_product_team,
+        min(iff(active_fh.field_id = 'customfield_14058', active_fh.value, null)) as pf_closed_lost_deal_link,
         --ops_feedback_project
         min(iff(active_fh.field_id = 'customfield_12814', field_opt.field_option_name, null)) as opsf_business_unit,
         min(iff(active_fh.field_id = 'customfield_12817', field_opt.field_option_name, null)) as opsf_churn_risk_score,
@@ -1009,6 +1011,7 @@ final as ( -- final to combine all CTEs
         aifhf.pf_timestamp,
         aifhf.pf_reporter_team,
         aifhf.pf_product_team,
+        aifhf.pf_closed_lost_deal_link,
         aimfhf.pf_product_category,
 
         --ops_feedback_project

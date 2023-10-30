@@ -626,6 +626,13 @@ Source: JIRA  -customfield_12773 -
 Business Owner: Jaafar Al Tell.
 {% enddocs %}
 
+{% docs int_jira_deel_issues__pf_closed_lost_deal_link %}
+Product Feedback Project: Closed lost deal link (PF) -
+label: Closed lost deal link (PF) - 
+Source: JIRA  -customfield_14058 - 
+Business Owner: Jaafar Al Tell.
+{% enddocs %}
+
 {% docs int_jira_deel_issues__pf_product_category %}
 Product Feedback Project: Product Category -
 label: Product Category - 
