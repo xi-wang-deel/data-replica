@@ -27,6 +27,20 @@ view: +fact_jira_issues {
     description: "Label tag"
   }
 
+  dimension: label_it_issue_type {
+    label: "IT Issue Type Label"
+    type: string
+    sql: iff(contains(${label_tag}, 'NewEP'),'NewEP', iff(contains(${label_tag}, 'UpdateEP'),'UpdateEP', null)) ;;
+    description: "Custom Field to create Categories based on IT Issue Type Label tag"
+  }
+
+  dimension: label_it_issue_size {
+    label: "IT Issue Size Label"
+    type: string
+    sql: iff(contains(${label_tag}, 'SmallCR'),'SmallCR', iff(contains(${label_tag}, 'mediumCR'),'mediumCR', iff(contains(${label_tag}, 'LargeCR'),'LargeCR', null))) ;;
+    description: "Custom Field to create Categories based on  IT Issue Size Label tag"
+  }
+
   dimension: assignee_email {
     type: string
     sql: substring(${TABLE}."ASSIGNEE_EMAIL", 0, position('@' in ${TABLE}."ASSIGNEE_EMAIL") - 1) || '@deel.com' ;;
