@@ -2120,6 +2120,16 @@ dimension_group: sla_start_timer{
                   Business Owner: Jaafar Al Tell"
   }
 
+  dimension: pf_closed_lost_deal_link {
+    type: string
+    label: "Closed lost deal link (PF)"
+    group_label: "Product Feedback"
+    sql: ${TABLE}.pf_closed_lost_deal_link ;;
+    description: "PF Project: Closed lost deal link (PF)  -
+                  Source: JIRA customfield_14058 -
+                  Business Owner: Jaafar Al Tell"
+  }
+
 ################################
 #  OPS FEEDBACK DIMENSIONS  #
 ################################

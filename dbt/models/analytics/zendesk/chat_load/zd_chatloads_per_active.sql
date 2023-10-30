@@ -31,7 +31,8 @@ with chat_loads as (
     )
     and tic.form_name != 'Support Internal requests'
     and tic.via_channel != 'side_conversation'
-    and (zd_groups.name in ('Support L1', 'Norah') or tic.first_group_ever in ('Support L1', 'Norah'))
+    and zd_groups.group_category = 'L1 Support'
+    --and (zd_groups.name in ('Support L1', 'Norah') or tic.first_group_ever in ('Support L1', 'Norah'))
 ),
 
 oshd_tickets as (
