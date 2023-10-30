@@ -977,6 +977,22 @@ explore: tax_form_summaries {
     relationship: many_to_one
     sql_on: ${legal_entity_id} = ${legal_entity.legal_entity_id};;
   }
+
+  join: contracts {
+    from: fact_contracts
+    type: left_outer
+    fields: [contracts.is_shielded]
+    relationship: many_to_one
+    sql_on: ${tax_form_summaries.contractor_id} = ${contracts.contractor_profile_id};;
+  }
+
+  join: profiles {
+    from: dim_profile
+    type: left_outer
+    fields: [profiles.tax_residence_country, profiles.citizen_country]
+    relationship: many_to_one
+    sql_on: ${contracts.contractor_profile_id} = ${profiles.profile_id};;
+  }
 }
 
 explore: application_survey_submissions {
