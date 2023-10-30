@@ -1624,11 +1624,23 @@ models:
         description: "Flag that indicates if each event is the most recent one from all events of the same kind."
 
       - name: first_escalation_event_id
-        description: "ID indicating the first event in which the onboarding flow was escalated from GSC to HRX for this particular status (the next_id).
+        description: "ID indicating the first event in which the onboarding flow was escalated from GSC to HRX for this particular status (the previous_id).
                       Can be used to join on eor_employee_onboarding_escalations. Originates as a profile_note_id in stg_deel_admin__profile_notes."
 
       - name: has_escalation
-        description: "Indicates whether the onboarding flow has been escalated from GSC to HRX for this particular status (the next_id)."
+        description: "Indicates whether the onboarding flow has been escalated from GSC to HRX for this particular status (the previous_id)."
+
+      - name: first_escalation_timestamp
+        description: "Timestamp of the first time the status was escalated."
+
+      - name: last_return_timestamp
+        description: "Return (de-escalation) timestamp of the last time the status was escalated."
+
+      - name: duration_escalated_in_minutes
+        description: "Number of minutes in which the status was escalated. 
+        In cases where the status was escalated multiple times, this excludes the blank time between escalations. 
+        If last escalation has not yet been returned nor resolved, continues counting minutes until the current datetime."
+
 
   - name: fact_eor_health_providers
     description: |

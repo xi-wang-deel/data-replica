@@ -443,6 +443,16 @@ view: attribution {
     sql: LOWER(${TABLE}."SALESFORCE_CAMPAIGN_NAME") ;;
   }
 
+  dimension: salesforce_campaign_group {
+    group_label: "Salesforce Campaign Details"
+    type: string
+    sql: case when ${TABLE}."SALESFORCE_CAMPAIGN_NAME" ilike '%^_global^_%' escape '^' and ${TABLE}."SALESFORCE_CAMPAIGN_NAME" ilike '%webinar%' then 'Global Webinar'
+             when ${TABLE}."SALESFORCE_CAMPAIGN_NAME" ilike '%webinar%' then 'Regional Webinar'
+             when ${TABLE}."SALESFORCE_CAMPAIGN_NAME" ilike '%event%' then 'Event'
+             when ${TABLE}."SALESFORCE_CAMPAIGN_NAME" ilike '%tradeshow%' then 'Tradeshow'
+        end ;;
+  }
+
   dimension: gated_content_name {
     group_label: "Salesforce Campaign Details"
     type: string

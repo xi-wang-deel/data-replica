@@ -447,8 +447,13 @@ The duration of a call in seconds
 True if call_duration_in_seconds is higher than 180
 {% enddocs %}
 
+{% docs stg_salesforce_deel_activities__activity_date %}
+The date when the activity happened. Note: for Events, this is the date of the created_at timestamp, but the Task 
+object has its own field (also called activity_date) which is used here, and can deviate from created_at  
+{% enddocs %}
+
 {% docs stg_salesforce_deel_activities__created_at %}
-The time when the activity started
+The time when the activity was created
 {% enddocs %}
 
 {% docs stg_salesforce_deel_activities__completed_at %}

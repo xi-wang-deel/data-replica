@@ -124,46 +124,87 @@ view: golden_deel {
     description: "Number of currently active PEO contracts"
   }
 
+  dimension: total_active_contracts {
+    type: number
+    label: "Total active contracts"
+    group_label: "Active contracts"
+    sql: ${TABLE}.total_active_contracts ;;
+    description: "Number of currently active contracts of all types"
+  }
+
   dimension: total_active_workflows_per_org {
     type: number
     label: "Total active workflows per org"
-    group_label: "IC: Workflows"
+    group_label: "All: Workflows"
     sql: ${TABLE}.total_active_workflows_per_org ;;
     description: "Number of currently active workflows per organization"
   }
 
-  dimension: active_ic_contracts_with_equipment {
+  dimension: active_contracts_with_equipment {
     type: number
-    label: "Active IC contracts with equipment"
-    group_label: "IC: Equipment"
-    sql: ${TABLE}.active_ic_contracts_with_equipment ;;
-    description: "Number of currently active IC contracts that have at least one equipment assigned"
+    label: "Active contracts with equipment"
+    group_label: "All: Equipment"
+    sql: ${TABLE}.active_contracts_with_equipment ;;
+    description: "Number of currently active contracts that have at least one equipment assigned"
   }
 
-  dimension: active_ic_contracts_with_autopay {
+  dimension: active_contracts_with_autopay {
     type: number
-    label: "Active IC contracts with autopay"
-    group_label: "IC: Autopay"
-    sql: ${TABLE}.active_ic_contracts_with_autopay ;;
-    description: "Number of currently active IC contracts that have at least one autopay invoice"
+    label: "Active contracts with autopay"
+    group_label: "All: Autopay"
+    sql: ${TABLE}.active_contracts_with_autopay ;;
+    description: "Number of currently active contracts that have at least one autopay invoice"
   }
 
-  dimension: pct_active_ic_contracts_with_equipment {
+  dimension: active_contracts_with_documents {
     type: number
-    label: "% Active IC contracts with equipment"
-    group_label: "IC: Equipment"
-    sql: ${TABLE}.pct_active_ic_contracts_with_equipment ;;
+    label: "Active contracts with documents"
+    group_label: "All: Documents"
+    sql: ${TABLE}.active_contracts_with_documents ;;
+    description: "Number of currently active contracts that engaged with document feature (signature, acknowledgement, submission)"
+  }
+
+  dimension: pct_active_contracts_with_equipment {
+    type: number
+    label: "% Active contracts with equipment"
+    group_label: "All: Equipment"
+    sql: ${TABLE}.pct_active_contracts_with_equipment ;;
     value_format_name: percent_2
-    description: "Ratio of currently active IC contracts that has at least one equipment assigned out of all active IC contracts"
+    description: "Ratio of currently active contracts that has at least one equipment assigned out of all active IC contracts"
   }
 
-  dimension: pct_active_ic_contracts_with_autopay {
+  dimension: pct_active_contracts_with_autopay {
     type: number
-    label: "% Active IC contracts with autopay"
-    group_label: "IC: Autopay"
-    sql: ${TABLE}.pct_active_ic_contracts_with_autopay ;;
+    label: "% Active contracts with autopay"
+    group_label: "All: Autopay"
+    sql: ${TABLE}.pct_active_contracts_with_autopay ;;
     value_format_name: percent_2
-    description: "Ratio of currently active IC contracts that have at least one autopay invoice out of all active IC contracts"
+    description: "Ratio of currently active contracts that have at least one autopay invoice out of all active IC contracts"
+  }
+
+  dimension: pct_active_contracts_with_documents {
+    type: number
+    label: "% Active contracts with documents"
+    group_label: "All: Documents"
+    sql: ${TABLE}.pct_active_contracts_with_documents ;;
+    value_format_name: percent_2
+    description: "Ratio of currently active contracts that engaged with document feature (signature, acknowledgement, submission) out of all active contracts"
+  }
+
+  dimension: is_org_chart_adopted {
+    type: yesno
+    label: "Is Org Chart adopted"
+    group_label: "All: Org Chart"
+    sql: ${TABLE}.is_org_chart_adopted ;;
+    description: "Flag (T/F) indicating if org chart is adopted by organization. Adopted in this case mean >85% of workers with a direct manager assigned."
+  }
+
+  dimension: is_deel_hr_adopted {
+    type: yesno
+    label: "Is Deel HR adopted"
+    group_label: "All: Deel HR"
+    sql: ${TABLE}.is_deel_hr_adopted ;;
+    description: "Flag (T/F) indicating if Deel HR is adopted by organization. Adopted in this case mean all their workforce added to Deel."
   }
 
 #}

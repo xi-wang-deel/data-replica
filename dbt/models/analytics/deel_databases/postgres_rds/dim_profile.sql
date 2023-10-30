@@ -15,8 +15,8 @@ with deduping_team_profile as (
         tps.team_id,
         bt.owner_id
     from
-        {{ ref('stg_deel_public__team_profiles') }} tps
-        left join {{ ref('base_team') }} bt
+        {{ ref('stg_deel_public__team_profiles') }} as tps
+        left join {{ ref('base_team') }} as bt
             on tps.team_id = bt.team_id
     qualify row_number() over (partition by tps.profile_id order by tps._fivetran_synced asc) = 1
 ),
@@ -28,8 +28,8 @@ deduping_organization_profile as (
         bo.creator_profile_id,
         bo.deel_hr_enabled
     from
-        {{ ref('stg_deel_public__organization_profiles') }} ops
-        left join {{ ref('base_organization') }} bo
+        {{ ref('stg_deel_public__organization_profiles') }} as ops
+        left join {{ ref('base_organization') }} as bo
             on ops.organization_id = bo.organization_id
     qualify row_number() over (partition by ops.profile_id order by ops._fivetran_synced asc) = 1
 ),
@@ -37,17 +37,17 @@ deduping_organization_profile as (
 last_client_org as (
     select distinct
         tps.profile_id,
-        first_value(bt.organization_id) over(partition by tps.profile_id order by bt.created_at desc) as last_organization_id
-    from {{ ref('stg_deel_public__team_profiles') }} tps
-        join {{ ref('base_team') }} bt
-            on bt.team_id = tps.team_id
+        first_value(bt.organization_id) over (partition by tps.profile_id order by bt.created_at desc) as last_organization_id
+    from {{ ref('stg_deel_public__team_profiles') }} as tps
+        inner join {{ ref('base_team') }} as bt
+            on tps.team_id = bt.team_id
 ),
 
 last_org_per_profile_invoice as (
     select distinct
         iff(inv.contractor_profile_id > 0, inv.contractor_profile_id, inv.client_profile_id) as profile_id,
-        first_value(inv.organization_id) over(partition by profile_id order by inv.paid_at desc) as last_organization_id
-    from {{ ref('base_invoices') }} inv
+        first_value(inv.organization_id) over (partition by profile_id order by inv.paid_at desc) as last_organization_id
+    from {{ ref('base_invoices') }} as inv
     where
         inv.is_paid = true
 ),
@@ -55,25 +55,25 @@ last_org_per_profile_invoice as (
 opportunity_domains as (
     select distinct split_part(split_part(c.contact_email, '@', 2), '.', 1) as opp_domain
     from
-        {{ ref('active_salesforce_opportunities') }} o
-        join {{ ref('active_salesforce_contacts') }} c
+        {{ ref('active_salesforce_opportunities') }} as o
+        inner join {{ ref('active_salesforce_contacts') }} as c
             on o.account_id = c.account_id
 ),
 
 first_profile_with_domain as (
     select
-        bp.domain,
-        bp.profile_id,
-        bp.created_at
-    from {{ ref('stg_deel_public__profile') }} bp
+        domain,
+        profile_id,
+        created_at
+    from {{ ref('stg_deel_public__profile') }}
     qualify row_number() over (partition by domain order by created_at asc) = 1
 ),
 
 clean_sf_contact_info as (
     select distinct
         ssc.contact_email,
-        first_value(ssc.contact_id) over(partition by ssc.contact_email order by ssc.created_date desc) as last_sf_contact_id
-    from {{ ref('active_salesforce_contacts') }} ssc
+        first_value(ssc.contact_id) over (partition by ssc.contact_email order by ssc.created_date desc) as last_sf_contact_id
+    from {{ ref('active_salesforce_contacts') }} as ssc
     where
         ssc.contact_email is not null
         and ssc.contact_id is not null
@@ -95,9 +95,9 @@ churn_input as (
         fr.profile_id,
         max(fr.revenue_date) as last_saas_revenue_date
     from
-        {{ ref('fact_revenues_base') }} fr
-        join {{ ref('dim_revenue_stream') }} rs
-            on rs.revenue_stream_id = fr.revenue_stream_id
+        {{ ref('fact_revenues_base') }} as fr
+        inner join {{ ref('dim_revenue_stream') }} as rs
+            on fr.revenue_stream_id = rs.revenue_stream_id
     where
         rs.is_saas = true
         and fr.contract_id is not null
@@ -117,7 +117,7 @@ client_email_active as (
         dp.profile_id,
         dp.last_login as last_email_login_at
     from {{ ref('stg_deel_public__profile') }} as dp
-        join {{ ref('stg_deel_public__users') }} as du
+        inner join {{ ref('stg_deel_public__users') }} as du
             on dp.user_id = du.user_id
 ),
 
@@ -135,8 +135,8 @@ contractor_advances as (
 contractor_withdrawal_method as (
     select
         wms.profile_id,
-        first_value(wms.payment_method) over(partition by wms.profile_id order by wms.created_at desc) as preferred_withdrawal_method,
-        first_value(wms.payload['currency']) over(partition by wms.profile_id order by wms.created_at desc) as preferred_withdrawal_currency
+        first_value(wms.payment_method) over (partition by wms.profile_id order by wms.created_at desc) as preferred_withdrawal_method,
+        first_value(wms.payload['currency']) over (partition by wms.profile_id order by wms.created_at desc) as preferred_withdrawal_currency
     from {{ ref('stg_deel_public__withdraw_method') }} as wms
     where wms.is_default = true
 ),
@@ -155,7 +155,8 @@ firstbase_leads as (
         sf.lead_email,
         sf.partner_ref_code
     from {{ ref('active_salesforce_leads') }} as sf
-    where sf.partner_ref_code = 'firstbaseapi'
+    where
+        sf.partner_ref_code = 'firstbaseapi'
         and sf.lead_email not like '%deel%'
 ),
 
@@ -165,24 +166,25 @@ unsubscribe_info as (
 ),
 
 users_with_employee_and_contractor_profiles as (
-select
-    user_id,
-    profile_id,
-    is_employee
-from {{ ref('stg_deel_public__profile') }}
-where profile_type = 'contractor'
-and is_employee in (false, true)  -- don't need this line if there's no nulls
-and archived_at is null
-qualify count(distinct is_employee) over (partition by user_id) > 1
-order by 1,2
+    select
+        user_id,
+        profile_id,
+        is_employee
+    from {{ ref('stg_deel_public__profile') }}
+    where
+        profile_type = 'contractor'
+        and is_employee in (false, true)  -- don't need this line if there's no nulls
+        and archived_at is null
+    qualify count(distinct is_employee) over (partition by user_id) > 1
+    order by 1, 2
 ),
 
 employee_profiles_with_both_profiles as (
-select distinct
-    profile_id,
-    true as employee_has_contractor_profile
-from users_with_employee_and_contractor_profiles
-where is_employee = true
+    select distinct
+        profile_id,
+        true as employee_has_contractor_profile
+    from users_with_employee_and_contractor_profiles
+    where is_employee = true
 ),
 
 dispute_duration_1 as (
@@ -194,8 +196,9 @@ dispute_duration_1 as (
         {{ source('deel_public', 'profileevents') }}
     where
         type in ('kyc.edd1.approved', 'disputes.dispute_raised')
-        qualify createdat <= max(case when type = 'kyc.edd1.approved' then createdat end) over (partition by profileid)
-            and count(case when type = 'disputes.dispute_raised' then 1 end) over (partition by profileid) >= 1
+    qualify
+        createdat <= max(case when type = 'kyc.edd1.approved' then createdat end) over (partition by profileid)
+        and count(case when type = 'disputes.dispute_raised' then 1 end) over (partition by profileid) >= 1
     order by 1 desc
 ),
 
@@ -215,7 +218,8 @@ blocked_contractors as (
         entity_id as profile_id,
         created_at as profile_blocked_at
     from {{ ref('fact_screenings') }}
-    where true
+    where
+        true
         and status = 'blocked'
         and type = 'userBlock'
         and entity_type = 'Profile'
@@ -250,8 +254,8 @@ deel_cards_users as (
         udcm.num_approved_transactions
     from
         {{ ref('stg_deel_cards__users') }} as cu
-        left join user_deel_card_metrics udcm
-            on udcm.card_user_id = cu.card_user_id
+        left join user_deel_card_metrics as udcm
+            on cu.card_user_id = udcm.card_user_id
 ),
 
 email_onboarded as (
@@ -298,6 +302,7 @@ select distinct
     bp.age,
     bp.age_bracket,
     bp.age_bracket_year,
+    bp.citizen_country,
     bp.residential_country,
     bp.tax_residence_country,
     bp.residential_province,
@@ -339,11 +344,13 @@ select distinct
     bp.last_login,
     iff(od.opp_domain is null, false, true) as is_opportunity_with_that_domain,
     iff(fpwd.profile_id is not null, true, false) as is_first_profile_with_domain,
-    iff(bp.domain_type = 'professional_domain' and
-        team_status in ('no_team', 'team_owner') and
-        org_status in ('no_org', 'org_owner') and
-        is_opportunity_with_that_domain = false and
-        is_first_profile_with_domain = true, true, false) as is_self_signup,
+    iff(
+        bp.domain_type = 'professional_domain'
+        and team_status in ('no_team', 'team_owner')
+        and org_status in ('no_org', 'org_owner')
+        and is_opportunity_with_that_domain = false
+        and is_first_profile_with_domain = true, true, false
+    ) as is_self_signup,
     dd2.days_from_dispute_to_edd1_approval,
     dd2.edd1_approval_date,
     fci.first_client_invoice_at,
@@ -378,54 +385,54 @@ select distinct
     dop.deel_hr_enabled,
     ea.contractor_id is not null as is_eligible_for_advance
 from
-    {{ ref('stg_deel_public__profile') }} bp
+    {{ ref('stg_deel_public__profile') }} as bp
     -- Clients
-    left join deduping_team_profile dtp
+    left join deduping_team_profile as dtp
         on bp.profile_id = dtp.profile_id
-    left join deduping_organization_profile dop
+    left join deduping_organization_profile as dop
         on bp.profile_id = dop.profile_id
-    left join opportunity_domains od
+    left join opportunity_domains as od
         on split_part(split_part(bp.email, '@', 2), '.', 1) = od.opp_domain
-    left join first_profile_with_domain fpwd
+    left join first_profile_with_domain as fpwd
         on bp.profile_id = fpwd.profile_id
-    left join last_client_org lco
-        on lco.profile_id = bp.profile_id
-    left join last_org_per_profile_invoice lop
-        on lop.profile_id = bp.profile_id
-    left join clean_sf_contact_info csci
-        on csci.contact_email = bp.email
-    left join last_paid_invoice lpi
-        on lpi.profile_id = bp.profile_id
-    left join churn_input ci
-        on ci.profile_id = bp.profile_id
-    left join {{ ref('fact_referral_invitations') }} fri
-        on fri.invitee_profile_id = bp.profile_id
-    left join firstbase_leads fl
-        on fl.lead_email = bp.email
-    left join dispute_duration_2 dd2
-        on dd2.profileid = bp.profile_id
+    left join last_client_org as lco
+        on bp.profile_id = lco.profile_id
+    left join last_org_per_profile_invoice as lop
+        on bp.profile_id = lop.profile_id
+    left join clean_sf_contact_info as csci
+        on bp.email = csci.contact_email
+    left join last_paid_invoice as lpi
+        on bp.profile_id = lpi.profile_id
+    left join churn_input as ci
+        on bp.profile_id = ci.profile_id
+    left join {{ ref('fact_referral_invitations') }} as fri
+        on bp.profile_id = fri.invitee_profile_id
+    left join firstbase_leads as fl
+        on bp.email = fl.lead_email
+    left join dispute_duration_2 as dd2
+        on bp.profile_id = dd2.profileid
     -- Contractors
-    left join deel_cards_users cu
-        on cu.contractor_id = bp.profile_id
+    left join deel_cards_users as cu
+        on bp.profile_id = cu.contractor_id
     left join contractor_advances as cadv
-        on cadv.profile_id = bp.profile_id
+        on bp.profile_id = cadv.profile_id
     left join contractor_withdrawal_method as cwm
-        on cwm.profile_id = bp.profile_id
+        on bp.profile_id = cwm.profile_id
     left join contractor_files_count as cf
-        on cf.profile_id = bp.profile_id
-    left join unsubscribe_info ui
-        on ui.email = bp.email
-    left join employee_profiles_with_both_profiles ebp
-        on ebp.profile_id = bp.profile_id
+        on bp.profile_id = cf.profile_id
+    left join unsubscribe_info as ui
+        on bp.email = ui.email
+    left join employee_profiles_with_both_profiles as ebp
+        on bp.profile_id = ebp.profile_id
     left join blocked_contractors as bc
-        on bc.profile_id = bp.profile_id
+        on bp.profile_id = bc.profile_id
     left join deel_community as dc
-        on dc.profile_id = bp.profile_id
+        on bp.profile_id = dc.profile_id
     left join eligible_for_advance as ea
         on bp.profile_id = ea.contractor_id
-    left join client_first_inv fci
+    left join client_first_inv as fci
         on bp.profile_id = fci.client_profile_id
-    left join client_email_active cea
+    left join client_email_active as cea
         on bp.profile_id = cea.profile_id
-    left join email_onboarded eo
+    left join email_onboarded as eo
         on bp.profile_id = eo.profile_id

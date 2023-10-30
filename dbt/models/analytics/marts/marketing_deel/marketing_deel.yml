@@ -432,6 +432,10 @@ models:
           description: | 
             {{ doc("stg_salesforce_deel_activities__is_more_than_three_mins") }}
 
+        - name: activity_date
+          description: | 
+            {{ doc("stg_salesforce_deel_activities__activity_date") }}
+
         - name: created_at
           description: | 
             {{ doc("stg_salesforce_deel_activities__created_at") }}
