@@ -39,17 +39,21 @@ The lead's phone number, if we have it
 {% enddocs %}
 
 {% docs stg_salesforce_deel_leads__status %}
-One of:
-- Working
-- Unqualified
-- Spam Booking
-- Sales Working
-- Qualified
-- Open Opportunity
-- Nurture
-- New
-- Marketing Qualified
-- Marketing Engaged
+
+| Lead Status         | description                                               |
+|---------------------|-----------------------------------------------------------|
+| Qualified           | Lead is qualified to proceed as opportunity.              |
+| Unqualified         | Lead is not qualified to proceed as opportunity.          |
+| New                 | Lead is newly created.                                    |
+| Interested          | Lead is interested in Deel product.                       |
+| Working             | An agent is working on lead.                              |
+| Nurture             | -                                                         |
+| Bad Contact Info    | Agent couldn't reach to lead because of bad contact info. |
+| Approaching         | Agent is approaching to the lead.                         |
+| Unresponsive        | Lead is not responsive.                                   |
+| Converted           | Lead is converted to opportunity.                         |
+| Cold / Not Started  | Sales process is not started yet.                         |
+
 {% enddocs %}
 
 {% docs stg_salesforce_deel_leads__lead_source_detail %}

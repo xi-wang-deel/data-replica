@@ -135,17 +135,20 @@ One of:
 {% enddocs %}
 
 {% docs stg_salesforce_deel_opportunities__stage_name %}
-The current stage of the opp, typically one of:
-- Closed Lost
-- Closed Won
-- Evaluation
-- Sales Qualified
-- Pre-Qualification
-- Interest
-- Proposal \ Negotiation
-- Mutual Agreement
-- Onboarding
-- Unqualified
+Status of opportunity on salesforce.
+
+| Stage Name               | description                                                    |
+|--------------------------|----------------------------------------------------------------|
+| Closed Lost              | Opportunity is closed. Prospect is lost.                       |
+| Closed Won               | Opportunity is closed. Sales process is done. Prospect is won. |
+| Evaluation               | Prospect is evaluating the product.                            |
+| Interest                 | Prospect is interested in Deel product.                        |
+| Proposal \ Negotiation   | Pricing proposal is sent. Working on negotiation.              |
+| Onboarding               | Prospect is on onboarding stage to Deel product.               |
+| Mutual Agreement         | -                                                              |
+| Unqualified              | Prospect is not qualified enough to proceed sales process.     |
+| First Client to Deel     | It is first client to Deel.                                    |
+
 {% enddocs %}
 
 {% docs stg_salesforce_deel_opportunities__is_won %}

@@ -35,9 +35,9 @@ unsubscribe_list as (
     from {{ ref('unsubscribe_list') }}
 ),
 
-inbound_leads as (
+salesforce_prospects as (
     select *
-    from {{ ref('fact_inbound_leads') }}
+    from {{ ref('int_salesforce_prospects') }}
 ),
 
 client_contract as (
@@ -105,6 +105,13 @@ invoice as (
     where status = 'paid' and paid_at is not null
 ),
 
+dim_country as (
+    select
+        alpha_2,
+        name as country_name
+    from {{ ref('dim_country') }}
+),
+
 clients_contractors as (
     select
         profile.profile_id,
@@ -162,14 +169,14 @@ leads as (
     select
         null as profile_id,
         null as user_id,
-        inbound_leads.email,
-        inbound_leads.name,
-        split_part(inbound_leads.name, ' ', 1) as first_name,
+        salesforce_prospects.prospect_email,
+        salesforce_prospects.prospect_name,
+        split_part(salesforce_prospects.prospect_name, ' ', 1) as first_name,
         'prospect' as profile_type,
         null as timezone,
         null as all_roles,
-        inbound_leads.country_code as country_code_iso2,
-        inbound_leads.job_title,
+        dim_country.alpha_2 as country_code_iso2,
+        salesforce_prospects.prospect_title as job_title,
         null as city,
         false as is_unsubscribed,
         null as current_kyc,
@@ -181,12 +188,16 @@ leads as (
         false as ever_had_active_eor,
         false as ever_paid_invoice
 
-    from inbound_leads
+    from salesforce_prospects
+
+        left join dim_country
+            on salesforce_prospects.prospect_country_name = dim_country.country_name
 
         left join profile
-            on inbound_leads.email = profile.email
+            on salesforce_prospects.prospect_email = profile.email
+
         left join unsubscribe_list
-            on inbound_leads.email = unsubscribe_list.email
+            on salesforce_prospects.prospect_email = unsubscribe_list.email
 
     where
         profile.email is null

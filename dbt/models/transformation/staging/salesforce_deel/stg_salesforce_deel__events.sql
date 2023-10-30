@@ -33,6 +33,7 @@ with final as (
         --Timestamps
         created_date as created_at,
         end_date_time as completed_at,
+        activity_date_time as activity_at,
         last_modified_date as last_modified_at
     from
         {{ source('salesforce','event') }}

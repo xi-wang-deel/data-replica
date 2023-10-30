@@ -93,14 +93,13 @@ final_logic_for_trusted_devices as (
 
 final as (
     select
-        {{ dbt_utils.surrogate_key(['final_logic_for_trusted_devices.user_id' 
-        , 'final_logic_for_trusted_devices.spine_date']) }} as historical_user_2fa_id,
-        final_logic_for_trusted_devices.spine_date,
-        final_logic_for_trusted_devices.user_id,
-        final_logic_for_trusted_devices.is_2fa_enabled,
-        final_logic_for_trusted_devices.is_90_day_active_user,
-        final_logic_for_trusted_devices.is_7_day_trusted_user_device,
-        final_logic_for_trusted_devices.is_personal_email
+        {{ dbt_utils.surrogate_key(['user_id', 'spine_date']) }} as historical_user_2fa_id,
+        spine_date,
+        user_id,
+        is_2fa_enabled,
+        is_90_day_active_user,
+        is_7_day_trusted_user_device,
+        is_personal_email
     from final_logic_for_trusted_devices
 )
 

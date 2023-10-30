@@ -33,6 +33,7 @@ with final as (
         --Timestamps
         created_date as created_at,
         completed_date_time as completed_at,
+        null as activity_at,
         last_modified_date as last_modified_at
     from
         {{ source('salesforce','task') }}
