@@ -85,6 +85,19 @@ view: tmp_salesforce_activities {
     description: "True if call_duration_in_seconds is higher than 180"
   }
 
+  dimension_group: activity {
+    type: time
+    timeframes: [
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.activity_date ;;
+    description: "The time when the activity started"
+  }
+
   dimension_group: created {
     type: time
     timeframes: [
@@ -130,9 +143,15 @@ view: tmp_salesforce_activities {
     description: "The time when the activity was last modified on Salesforce"
   }
 
-  dimension: minutes_since_last_activity {
+  dimension: minutes_since_last_activity_completed {
     type: number
-    sql: ${TABLE}.minutes_since_last_activity ;;
+    sql: ${TABLE}.minutes_since_last_activity_completed ;;
+    description: "The number of minutes since the previous activity on the same account"
+  }
+
+  dimension: days_since_last_activity_date {
+    type: number
+    sql: ${TABLE}.days_since_last_activity_date ;;
     description: "The number of minutes since the previous activity on the same account"
   }
 
