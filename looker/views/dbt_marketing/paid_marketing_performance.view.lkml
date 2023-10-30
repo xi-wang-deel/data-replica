@@ -903,4 +903,12 @@ view: paid_marketing_performance {
     sql: 1.0 * ${d_num_closed_won} / nullif(${d_num_marketing_qualified}, 0) ;;
     value_format_name: percent_2
   }
+
+  measure: demo_occurred_to_closed_won {
+    label: "% Demo Occurred to Closed Won"
+    group_label: "Ratios"
+    type: number
+    sql: 1.0 * ${d_num_closed_won} / nullif(${d_num_demo_occurred}, 0) ;;
+    value_format_name: percent_2
+  }
 }
