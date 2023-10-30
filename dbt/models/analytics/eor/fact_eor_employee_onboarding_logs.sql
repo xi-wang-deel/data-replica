@@ -11,11 +11,29 @@
 with onboarding_escalations as (
 
     select
-        onboarding_flow_id,
-        onboarding_status_id,
-        min_by(escalation_event_id, escalation_timestamp) as first_escalation_event_id
+        resolution_event_id,
+
+        -- Event ID of status' first escalation
+        min_by(escalation_event_id, escalation_timestamp) as first_escalation_event_id,
+
+        -- Timestamp of status' first escalation
+        min(escalation_timestamp) as first_escalation_timestamp,
+
+        -- Return timestamp of status' last escalation
+        max_by(return_timestamp, escalation_timestamp) as last_return_timestamp,
+
+        -- Total amount of time that the status was actually escalated
+        sum(
+            datediff(
+                'minute', escalation_timestamp,
+                least(
+                    coalesce(return_timestamp, current_timestamp()),
+                    coalesce(resolution_timestamp, current_timestamp())
+                )
+            )
+        ) as duration_escalated_in_minutes
     from {{ ref('int_eor_employee_onboarding_escalations') }}
-    group by 1, 2
+    group by 1
 
 ),
 
@@ -45,22 +63,24 @@ final as (
         -- Numerics
         logs.duration_in_minutes,
         logs.duration_in_hours,
+        esc.duration_escalated_in_minutes,
 
         -- Booleans
         logs.is_most_recent_event_type,
-        coalesce(esc.onboarding_flow_id is not null, false) as has_escalation,
+        coalesce(esc.resolution_event_id is not null, false) as has_escalation,
 
         -- Timestamps
         logs.previous_status_timestamp,
-        logs.next_status_timestamp
+        logs.next_status_timestamp,
+        esc.first_escalation_timestamp,
+        esc.last_return_timestamp
 
     from
         {{ ref('base_eor_employee_onboarding_logs') }} as logs
         left join
             onboarding_escalations as esc
             on
-                logs.onboarding_flow_id = esc.onboarding_flow_id
-                and logs.next_id = esc.onboarding_status_id
+                logs.unique_key = esc.resolution_event_id
 
 )
 
