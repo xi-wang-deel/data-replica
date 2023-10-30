@@ -28,7 +28,8 @@ class DbtMaterializationType(str, Enum):
 
 # create base class for node dependencies
 class NodeDeps(BaseModel):
-    nodes: List[str]
+    # In dbt 1.6 the node deps can come with only the field macros, the nodes field is optional
+    nodes: Optional[List[str]] = []
 
 
 # create base class for node config
