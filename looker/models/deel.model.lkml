@@ -1277,8 +1277,7 @@ explore: organization {
     from: fact_gp_payroll_cycles
     type: left_outer
     relationship: one_to_many
-    sql_on: ${dim_legal_entity.legal_entity_id} = ${gp_payroll_cycles.payroll_legal_entity_id}
-            and ${dim_legal_entity.gp_plugin_enabled_at_date} <= ${gp_payroll_cycles.cycle_start_date};;
+    sql_on: ${dim_legal_entity.legal_entity_id} = ${gp_payroll_cycles.payroll_legal_entity_id};;
   }
 
   join: dim_signup_and_onboarding_steps_organizations {
