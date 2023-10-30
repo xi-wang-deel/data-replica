@@ -42,10 +42,36 @@ navigation:
 
 <h2 id="explore-tables">2 - Tables & Views:</h2>
 <p><H4><u><strong>Main Table:</strong></u> Golden Deel</H4>
-<br><strong>IC: Equipment:</strong> Feature tracked on contract level. Number of IC contracts with at least one equipment. Thresholds: none: 0; ok: <2% contracts; good: >2% contracts
-<br><strong>IC: Workflows:</strong> Feature tracked on organization level. Number of organizations with at least one worfklow. Thresholds: none: 0, ok: <4, good: >=4
-<br><strong>IC: Autopay:</strong> Feature tracked on contract level. Number of IC contracts with at least one invoice paid with automation. Thresholds: TBD
-<br><strong>Active contracts:</strong> Currently active contracts of a given type per organisation. Definitions of active contracts are available under this link:
+<br><strong>Equipment:</strong> Feature tracked on contract level for all contract types. Number of contracts with at least one equipment. Thresholds:
+  <li>no_adoption: 0%</li>
+  <li>early_adoption: <2% contracts</li>
+  <li>adopted: >2% contracts</li>
+
+<br><br><strong>Workflows:</strong> Feature tracked on organization level. Number of organizations with at least one worfklow. Thresholds:
+  <li>no_adoption: 0 workflows</li>
+  <li>early_adoption: < 4 workflows</li>
+  <li>adopted: >= 4 workflows</li>
+
+<br><br><strong>Autopay:</strong> Feature tracked on contract level for all contract types. Number of contracts with at least one invoice paid with automation. Thresholds:
+  <li>no_adoption: 0%</li>
+  <li>early_adoption: <2% contracts</li>
+  <li>adopted: >2% contracts</li>
+
+<br><br><strong>Documents:</strong> Feature tracked on contract level for all contract types. Number of contracts with at least one invoice paid with automation. Thresholds:
+  <li>no_adoption: 0%</li>
+  <li>early_adoption: <2% contracts</li>
+  <li>adopted: >2% contracts</li>
+
+<br><br><strong>Org Chart:</strong> Feature tracked on organization level. Thresholds set by product in backend based on % workers with direct manager assigned. Thresholds:
+  <li>no_adoption: <85%</li>
+  <li>adopted: >=85% of workers with a direct manager assigned</li>
+
+<br><br><strong>Deel HR:</strong> Feature tracked on organization level.Thresholds set by product in backend based on all Orgs workforce added to Deel. Thresholds:
+  <li>no_adoption: somebody not added to Deel HR</li>
+  <li>adopted: all workforce added to Deel</li>
+
+
+<br><br><strong>Active contracts:</strong> Currently active contracts of a given type per organisation. Definitions of active contracts are available under this link:
 <a href="https://docs.google.com/document/d/1HkM1Vo3c27ekheivobUVoaseitcItxmccpxnCXoTzN4/edit?usp=sharing" target="_blank"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/Google_Docs_2020_Logo.svg/800px-Google_Docs_2020_Logo.svg.png" height=16 width=16>All Contracts activity definitions</a>
 </p>
 
@@ -53,16 +79,23 @@ navigation:
 <br>Contains all details about organization.
 </p>
 
-<p><H4><u><strong>Relevant Metrics:</strong></u></H4>
-<br><u><strong>Pct Active IC Contracts with Autopay:</strong></u>
+<p><H4><u><strong>Relevant Metrics:</strong></u></H4></p>
+<p><br><u><strong>Pct Active Contracts with Autopay:</strong></u>
 <br>Calculates the ratio between:
-<br>A) Active IC contracts with autopay (at least one invoice paid with automation)
-<br>B) Active IC contracts
+<br>A) Active contracts with autopay (at least one invoice paid with automation)
+<br>B) Active contracts
+</p>
 
-<br><u><strong>Pct Active Ic Contracts with Equipment:</strong></u>
+<p><br><u><strong>Pct Active Contracts with Equipment:</strong></u>
 <br>Calculates the ratio between:
-<br>A) Active IC contracts with equipment (at least one recorded equipment per contract)
-<br>B) Active IC contracts
+<br>A) Active contracts with equipment (at least one recorded equipment per contract)
+<br>B) Active contracts
+</p>
+
+<p><br><u><strong>Pct Active Contracts with Documents:</strong></u>
+<br>Calculates the ratio between:
+<br>A) Active contracts with documents (at least one document engagement per contract)
+<br>B) Active contracts
 </p>
 
 
