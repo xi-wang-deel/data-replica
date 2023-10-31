@@ -125,7 +125,7 @@ final as (
         tms_live_rate_receiver_currency_usd / tms_live_rate_buyer_currency_usd as tms_live_rate_buyer_receiver,
         round(iff(
             buyer.buyer_currency = receiver.receiver_currency,
-            (buyer.buyer_amount - receiver.receiver_amount) / tms_live_rate_receiver_currency_usd,
+            0,
             (tms_live_rate_buyer_receiver * (buyer.buyer_amount - buyer.buyer_fixed_fee_lc))
             - (receiver.receiver_amount + receiver.receiver_fixed_fee_lc)
         )) as conversion_fx_impact_receiver_lc,
