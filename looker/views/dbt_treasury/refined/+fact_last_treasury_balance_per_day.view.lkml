@@ -28,13 +28,13 @@ view: +fact_last_treasury_balance_per_day {
   measure: sum_balance_lc {
     type: sum
     value_format:"#,##0.00"
-    sql: ${TABLE}."BALANCE" ;;
+    sql: ${balance} ;;
   }
 
   measure: sum_balance_usd {
     type: sum
     value_format:"#,##0.00"
-    sql: ${TABLE}."BALANCE_USD" ;;
+    sql: ${balance_usd} ;;
   }
 
   measure: difference_to_be_funded_lc {
@@ -70,7 +70,7 @@ view: +fact_last_treasury_balance_per_day {
   measure: start_balance {
     type: sum
     value_format:"#,##0.00"
-    sql: ${TABLE}."BALANCE" ;;
+    sql: ${balance} ;;
     filters: {
       field: balance_monthly_phase
       value: "First"
@@ -80,7 +80,7 @@ view: +fact_last_treasury_balance_per_day {
   measure: start_balance_usd {
     type: sum
     value_format:"#,##0.00"
-    sql: ${TABLE}."BALANCE_USD" ;;
+    sql: ${balance_usd} ;;
     filters: {
       field: balance_monthly_phase
       value: "First"
@@ -90,7 +90,7 @@ view: +fact_last_treasury_balance_per_day {
   measure: end_balance {
     type: sum
     value_format:"#,##0.00"
-    sql: ${TABLE}."BALANCE" ;;
+    sql: ${balance} ;;
     filters: {
       field: balance_monthly_phase
       value: "Last"
@@ -100,7 +100,7 @@ view: +fact_last_treasury_balance_per_day {
   measure: end_balance_usd {
     type: sum
     value_format:"#,##0.00"
-    sql: ${TABLE}."BALANCE_USD" ;;
+    sql: ${balance_usd} ;;
     filters: {
       field: balance_monthly_phase
       value: "Last"
