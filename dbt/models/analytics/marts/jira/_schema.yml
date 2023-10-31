@@ -1116,6 +1116,38 @@ models:
           description: |
             {{ doc("int_jira_deel_issues__gsc_weekly_score_week") }}
 
+        - name: gsc_expense_decision
+          description: |
+            {{ doc("int_jira_deel_issues__gsc_expense_decision") }}
+
+        - name: gsc_raised_by
+          description: |
+            {{ doc("int_jira_deel_issues__gsc_raised_by") }}
+
+        - name: gsc_country
+          description: |
+            {{ doc("int_jira_deel_issues__gsc_country") }}
+
+        - name: gsc_channel_raised
+          description: |
+            {{ doc("int_jira_deel_issues__gsc_channel_raised") }}
+
+        - name: gsc_link_to_slack
+          description: |
+            {{ doc("int_jira_deel_issues__gsc_link_to_slack") }}
+
+        - name: gsc_root_cause
+          description: |
+            {{ doc("int_jira_deel_issues__gsc_root_cause") }}
+
+        - name: gsc_team_to_action
+          description: |
+            {{ doc("int_jira_deel_issues__gsc_team_to_action") }}
+
+        - name: gsc_status_of_the_request
+          description: |
+            {{ doc("int_jira_deel_issues__gsc_status_of_the_request") }}
+
         - name: psd_quality_label_reason
           description: |
             {{ doc("int_jira_deel_issues__psd_quality_label_reason") }}
@@ -1830,7 +1862,8 @@ models:
             {{ doc("jira_deel_user__name") }}
 
         - name: was_change_in_sprint
-          description: ''
+          description: |
+            {{ doc("fact_jira_issues_sprint_changelog__was_change_in_sprint") }}
 
         - name: field_updated_at
           description: |

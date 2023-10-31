@@ -452,9 +452,17 @@ active_issue_field_history_fields as ( --retrieve all active_issue_field_history
         min(iff(active_fh.field_id = 'customfield_10310', field_opt.field_option_name, null)) as payroll_month,
         min(iff(active_fh.field_id = 'customfield_10903', field_opt.field_option_name, null)) as payroll_year,
         --gsc_project
-        min(iff(active_fh.field_id = 'customfield_14013', field_opt.field_option_name, null)) as gsc_okr_type,
-        min(iff(active_fh.field_id = 'customfield_14014', active_fh.value, null)) as gsc_weekly_score,
-        min(iff(active_fh.field_id = 'customfield_14015', active_fh.value, null)) as gsc_weekly_score_week,
+        min(iff(active_fh.field_id in ('customfield_14013', 'customfield_14074'), field_opt.field_option_name, null)) as gsc_okr_type,
+        min(iff(active_fh.field_id in ('customfield_14014', 'customfield_14076'), active_fh.value, null)) as gsc_weekly_score,
+        min(iff(active_fh.field_id in ('customfield_14015', 'customfield_14075'), active_fh.value, null)) as gsc_weekly_score_week,
+        min(iff(active_fh.field_id = 'customfield_14084', field_opt.field_option_name, null)) as gsc_expense_decision,
+        min(iff(active_fh.field_id = 'customfield_14078', active_fh.value, null)) as gsc_raised_by,
+        min(iff(active_fh.field_id = 'customfield_12488', active_fh.value, null)) as gsc_country,
+        min(iff(active_fh.field_id = 'customfield_14079', active_fh.value, null)) as gsc_channel_raised,
+        min(iff(active_fh.field_id = 'customfield_14083', active_fh.value, null)) as gsc_link_to_slack,
+        min(iff(active_fh.field_id = 'customfield_14080', active_fh.value, null)) as gsc_root_cause,
+        min(iff(active_fh.field_id = 'customfield_14081', active_fh.value, null)) as gsc_team_to_action,
+        min(iff(active_fh.field_id = 'customfield_14082', active_fh.value, null)) as gsc_status_of_the_request,
         --other_projects
         min(iff(active_fh.field_id = 'customfield_10079', field_opt.field_option_name, null)) as bug_discovered_on, --name bug_discovery as bd
         --manual_redlines_ea_change_required as mrecr
@@ -1051,6 +1059,14 @@ final as ( -- final to combine all CTEs
         aifhf.gsc_okr_type,
         trim(aifhf.gsc_weekly_score, '%') as gsc_weekly_score,
         try_to_date(aifhf.gsc_weekly_score_week) as gsc_weekly_score_week,
+        aifhf.gsc_expense_decision,
+        aifhf.gsc_raised_by,
+        aifhf.gsc_country,
+        aifhf.gsc_channel_raised,
+        aifhf.gsc_link_to_slack,
+        aifhf.gsc_root_cause,
+        aifhf.gsc_team_to_action,
+        aifhf.gsc_status_of_the_request,
 
         -----active_issue_field_history_fields
         aifhf.bug_discovered_on,

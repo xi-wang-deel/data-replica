@@ -853,21 +853,77 @@ Business Owner: .
 {% docs int_jira_deel_issues__gsc_okr_type %}
 GSC Service Desk: OKR Type -
 label: OKR Type - 
-Source: JIRA  -customfield_14013 - 
+Source: JIRA  -('customfield_14013', 'customfield_14074') - 
 Business Owner: abdur.siddiqui@deel.com.
 {% enddocs %}
 
 {% docs int_jira_deel_issues__gsc_weekly_score %}
 GSC Service Desk: Weekly Score -
 label: Weekly Score - 
-Source: JIRA  -customfield_14014 - 
+Source: JIRA  -('customfield_14014', 'customfield_14076') - 
 Business Owner: abdur.siddiqui@deel.com.
 {% enddocs %}
 
 {% docs int_jira_deel_issues__gsc_weekly_score_week %}
 GSC Service Desk: For which week the score is provided -
 label: For which week the score is provided - 
-Source: JIRA  -customfield_14015 - 
+Source: JIRA  -('customfield_14015', 'customfield_14075') - 
+Business Owner: abdur.siddiqui@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__gsc_expense_decision %}
+GSC Service Desk: Expense Decision - 
+label: Expense Decision - 
+Source: JIRA  - customfield_14084 - 
+Business Owner: abdur.siddiqui@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__gsc_raised_by %}
+GSC Service Desk: Raised by - 
+label: Raised by - 
+Source: JIRA  - customfield_14078 - 
+Business Owner: abdur.siddiqui@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__gsc_country %}
+GSC Service Desk: Country - 
+label: Country - 
+Source: JIRA  - customfield_12488 - 
+Business Owner: abdur.siddiqui@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__gsc_channel_raised %}
+GSC Service Desk: Channel in which it was raised - 
+label: Channel in which it was raised - 
+Source: JIRA  - customfield_14079 - 
+Business Owner: abdur.siddiqui@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__gsc_link_to_slack %}
+GSC Service Desk: Link to slack channel - 
+label: Link to slack channel - 
+Source: JIRA  - customfield_14083 - 
+Business Owner: abdur.siddiqui@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__gsc_root_cause %}
+GSC Service Desk: Root cause of the request/escalation - 
+label: Root cause of the request/escalation - 
+Source: JIRA  - customfield_14080 - 
+Business Owner: abdur.siddiqui@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__gsc_team_to_action %}
+GSC Service Desk: Which team to action - 
+label: Which team to action - 
+Source: JIRA  - customfield_14081 - 
+Business Owner: abdur.siddiqui@deel.com.
+{% enddocs %}
+          
+{% docs int_jira_deel_issues__gsc_status_of_the_request %}
+GSC Service Desk: Status of the request - 
+label: WStatus of the request - 
+Source: JIRA  - customfield_14082 - 
 Business Owner: abdur.siddiqui@deel.com.
 {% enddocs %}
 

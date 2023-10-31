@@ -920,6 +920,86 @@ dimension_group: sla_start_timer{
     Business Owner: abdur.siddiqui@deel.com"
   }
 
+  dimension: gsc_expense_decision {
+    type: string
+    label: "Expense Decision"
+    group_label: "GSC"
+    sql: ${TABLE}.gsc_expense_decision ;;
+    description: "GSC Project: Expense Decision  -
+    Source: JIRA customfield_14084 -
+    Business Owner: abdur.siddiqui@deel.com"
+  }
+
+  dimension: gsc_raised_by {
+    type: string
+    label: "Raised by"
+    group_label: "GSC"
+    sql: ${TABLE}.gsc_raised_by ;;
+    description: "GSC Project: Raised by -
+    Source: JIRA customfield_14078 -
+    Business Owner: abdur.siddiqui@deel.com"
+  }
+
+  dimension: gsc_country {
+    type: string
+    label: "Country"
+    group_label: "GSC"
+    sql: ${TABLE}.gsc_country ;;
+    description: "GSC Project: Country -
+    Source: JIRA customfield_12488 -
+    Business Owner: abdur.siddiqui@deel.com"
+  }
+
+  dimension: gsc_channel_raised {
+    type: string
+    label: "Channel in which it was raised"
+    group_label: "GSC"
+    sql: ${TABLE}.gsc_channel_raised ;;
+    description: "GSC Project: Channel in which it was raised -
+    Source: JIRA customfield_14079 -
+    Business Owner: abdur.siddiqui@deel.com"
+  }
+
+  dimension: gsc_link_to_slack {
+    type: string
+    label: "Link to slack channel"
+    group_label: "GSC"
+    sql: ${TABLE}.gsc_link_to_slack ;;
+    description: "GSC Project: Link to slack channel -
+    Source: JIRA customfield_14083 -
+    Business Owner: abdur.siddiqui@deel.com"
+  }
+
+  dimension: gsc_root_cause {
+    type: string
+    label: "Root cause of the request/escalation"
+    group_label: "GSC"
+    sql: ${TABLE}.gsc_root_cause ;;
+    description: "GSC Project: Root cause of the request/escalation -
+    Source: JIRA customfield_14080 -
+    Business Owner: abdur.siddiqui@deel.com"
+  }
+
+  dimension: gsc_team_to_action {
+    type: string
+    label: "Which team to action"
+    group_label: "GSC"
+    sql: ${TABLE}.gsc_team_to_action ;;
+    description: "GSC Project: Which team to action -
+    Source: JIRA customfield_14081 -
+    Business Owner: abdur.siddiqui@deel.com"
+  }
+
+  dimension: gsc_status_of_the_request {
+    type: string
+    label: "Status of the request"
+    group_label: "GSC"
+    sql: ${TABLE}.gsc_status_of_the_request ;;
+    description: "GSC Project: Status of the request -
+    Source: JIRA customfield_14082 -
+    Business Owner: abdur.siddiqui@deel.com"
+  }
+
   dimension: was_this_false_alarm {
     type: string
     sql: ${TABLE}."WAS_THIS_FALSE_ALARM";;

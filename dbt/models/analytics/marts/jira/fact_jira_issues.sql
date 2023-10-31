@@ -334,6 +334,14 @@ final as (
         issues.global_mobility_work_type,
         issues.global_mobility_quarter,
         issues.gsc_okr_type,
+        issues.gsc_expense_decision,
+        issues.gsc_raised_by,
+        issues.gsc_country,
+        issues.gsc_channel_raised,
+        issues.gsc_link_to_slack,
+        issues.gsc_root_cause,
+        issues.gsc_team_to_action,
+        issues.gsc_status_of_the_request,
         assig_org.department as assignee_department,
         assig_org.manager_deel_work_email as assignee_direct_manager_email,
         assig_org.manager_name as assignee_direct_manager_name,
@@ -423,7 +431,7 @@ final as (
         issues.count_linked_hoesd_issues,
         issues.opsf_nps_score,
         issues.opsf_arr,
-        issues.opsf_org_id,
+        try_to_number(issues.opsf_org_id) as opsf_org_id,
         issues.gsc_weekly_score,
         case
             when issues.project_key = 'OSHD' and issues.issue_type != 'Subtask' then epics_child_esca.number_of_escalated_tickets
