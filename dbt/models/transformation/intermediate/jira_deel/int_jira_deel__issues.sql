@@ -1030,7 +1030,7 @@ final as ( -- final to combine all CTEs
         aifhf.opsf_client_segment,
         aifhf.opsf_issue_category,
         aifhf.opsf_arr,
-        aifhf.opsf_org_id,
+        try_to_number(aifhf.opsf_org_id) as opsf_org_id,
         aifhf.opsf_admin_org_link,
         aifhf.opsf_account_owner_manager,
         aifhf.opsf_vitally_note_link,
