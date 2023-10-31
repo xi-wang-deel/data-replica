@@ -30,6 +30,21 @@ view: +historical_users_2fa {
 
 #}
 
+########################
+#------PARAMETERS------#
+########################
+
+  parameter: timeframe_picker {
+    label: "Date Aggregation"
+    description: "A parameter used to change the date aggregation"
+    type: string
+    allowed_value: { value: "Date" }
+    allowed_value: { value: "Week" }
+    allowed_value: { value: "Month" }
+    allowed_value: { value: "Quarter" }
+    default_value: "Date"
+  }
+
 #########################
 #---CUSTOM DIMENSIONS---#
 #########################
@@ -40,6 +55,18 @@ view: +historical_users_2fa {
     type: yesno
     sql: ${TABLE}.is_personal_email ;;
     description: "a flag that indicates whether the email ends in a common email domain, it is flagged as a personal email"
+  }
+
+  dimension: dynamic_timeframe_sent {
+    type: string
+    description: "A dimension used to change the aggregation of the sent date"
+    sql:
+    CASE
+    WHEN {% parameter timeframe_picker %} = 'Date' THEN to_char(${Reporting_date})
+    WHEN {% parameter timeframe_picker %} = 'Week' THEN to_char(${Reporting_week})
+    WHEN {% parameter timeframe_picker %} = 'Month' THEN to_char(${Reporting_month})
+    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN to_char(${Reporting_quarter})
+    END ;;
   }
 
 #}
