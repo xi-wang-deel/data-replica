@@ -34,31 +34,6 @@ view: fact_connectivity_org_activity {
     primary_key: yes
   }
 
-  dimension: ats_integrations {
-    type: string
-    sql: ${TABLE}."ATS_INTEGRATIONS" ;;
-  }
-
-  dimension: bookkeeping_integrations {
-    type: string
-    sql: ${TABLE}."BOOKKEEPING_INTEGRATIONS" ;;
-  }
-
-  dimension: communications_integrations {
-    type: string
-    sql: ${TABLE}."COMMUNICATIONS_INTEGRATIONS" ;;
-  }
-
-  dimension: expense_integrations {
-    type: string
-    sql: ${TABLE}."EXPENSE_INTEGRATIONS" ;;
-  }
-
-  dimension: hris_integrations {
-    type: string
-    sql: ${TABLE}."HRIS_INTEGRATIONS" ;;
-  }
-
   dimension: is_org_connected {
     type: yesno
     sql: ${TABLE}."IS_ORG_CONNECTED" ;;
@@ -95,9 +70,45 @@ view: fact_connectivity_org_activity {
     description: "True if organization did API calls during activity month."
   }
 
+  dimension: ats_integrations {
+    type: string
+    sql: ${TABLE}."ATS_INTEGRATIONS" ;;
+  }
+
+  dimension: bookkeeping_integrations {
+    type: string
+    sql: ${TABLE}."BOOKKEEPING_INTEGRATIONS" ;;
+    description: "List between commas all the different types of bookkeeping integrations."
+  }
+
+  dimension: communications_integrations {
+    type: string
+    sql: ${TABLE}."COMMUNICATIONS_INTEGRATIONS" ;;
+    description: "List between commas all the different types of communications integrations."
+  }
+
+  dimension: expense_integrations {
+    type: string
+    sql: ${TABLE}."EXPENSE_INTEGRATIONS" ;;
+    description: "List between commas all the different types of expense integrations."
+  }
+
+  dimension: hris_integrations {
+    type: string
+    sql: ${TABLE}."HRIS_INTEGRATIONS" ;;
+    description: "List between commas all the different types of HRIS integrations."
+  }
+
   dimension: sso_integrations {
     type: string
     sql: ${TABLE}."SSO_INTEGRATIONS" ;;
+    description: "List between commas all the different types of SSO integrations."
+  }
+
+  dimension: calendar_integrations {
+    type: string
+    sql: ${TABLE}."CALENDAR_INTEGRATIONS" ;;
+    description: "List between commas all the different types of calendar integrations."
   }
 
   measure: count {

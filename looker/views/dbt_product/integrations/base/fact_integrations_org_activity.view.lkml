@@ -17,31 +17,6 @@ view: fact_integrations_org_activity {
     sql: ${TABLE}."ACTIVITY_MONTH" ;;
   }
 
-  dimension: ats_integrations {
-    type: string
-    sql: ${TABLE}."ATS_INTEGRATIONS" ;;
-  }
-
-  dimension: bookkeeping_integrations {
-    type: string
-    sql: ${TABLE}."BOOKKEEPING_INTEGRATIONS" ;;
-  }
-
-  dimension: communications_integrations {
-    type: string
-    sql: ${TABLE}."COMMUNICATIONS_INTEGRATIONS" ;;
-  }
-
-  dimension: expense_integrations {
-    type: string
-    sql: ${TABLE}."EXPENSE_INTEGRATIONS" ;;
-  }
-
-  dimension: hris_integrations {
-    type: string
-    sql: ${TABLE}."HRIS_INTEGRATIONS" ;;
-  }
-
   dimension: has_integration {
     type: yesno
     sql: ${TABLE}."HAS_INTEGRATION" ;;
@@ -71,9 +46,47 @@ view: fact_integrations_org_activity {
     sql: ${TABLE}."ORGANIZATION_ID" ;;
   }
 
+  dimension: ats_integrations {
+    type: string
+    sql: ${TABLE}."ATS_INTEGRATIONS" ;;
+    description: "List between commas all the different types of ATS integrations."
+
+  }
+
+  dimension: bookkeeping_integrations {
+    type: string
+    sql: ${TABLE}."BOOKKEEPING_INTEGRATIONS" ;;
+    description: "List between commas all the different types of bookkeeping integrations."
+  }
+
+  dimension: communications_integrations {
+    type: string
+    sql: ${TABLE}."COMMUNICATIONS_INTEGRATIONS" ;;
+    description: "List between commas all the different types of communications integrations."
+  }
+
+  dimension: expense_integrations {
+    type: string
+    sql: ${TABLE}."EXPENSE_INTEGRATIONS" ;;
+    description: "List between commas all the different types of expense integrations."
+  }
+
+  dimension: hris_integrations {
+    type: string
+    sql: ${TABLE}."HRIS_INTEGRATIONS" ;;
+    description: "List between commas all the different types of HRIS integrations."
+  }
+
   dimension: sso_integrations {
     type: string
     sql: ${TABLE}."SSO_INTEGRATIONS" ;;
+    description: "List between commas all the different types of SSO integrations."
+  }
+
+  dimension: calendar_integrations {
+    type: string
+    sql: ${TABLE}."CALENDAR_INTEGRATIONS" ;;
+    description: "List between commas all the different types of calendar integrations."
   }
 
   measure: count {
