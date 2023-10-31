@@ -97,6 +97,10 @@ models:
         description:  |
           {{ doc("contractor_withdrawals_fintech_margin__tms_financial_account_id") }}
 
+      - name: reconciliation_id
+        description:  |
+          {{ doc("treasury_fact_treasury_reconciliations__reconciliation_id") }}          
+
       - name: payment_method
         description: |
           {{ doc("fintech_margin_payin__payment_method") }}
@@ -124,6 +128,10 @@ models:
       - name: account_currency
         description: |
           {{ doc("fintech_margin_payin__account_currency") }}
+
+      - name: client_payment_invoice_type
+        description: |
+          {{ doc("fintech_margin_payin__client_payment_invoice_type") }}          
 
       - name: amount
         description: |
@@ -232,6 +240,10 @@ models:
       - name: fintech_cost_reconciliation
         description: |
           {{ doc("fintech_margin_payin__fintech_cost_reconciliation") }}
+
+      - name: has_invoice_more_than_1_reconciliation
+        description: |
+          {{ doc("fintech_margin_payin__has_invoice_more_than_1_reconciliation") }}
 
       - name: is_paired_tms_transaction
         description: |

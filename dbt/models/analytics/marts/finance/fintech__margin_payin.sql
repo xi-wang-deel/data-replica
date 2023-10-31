@@ -16,7 +16,7 @@ with payin_revenues as (
 ),
 
 aggregated_payin_revenue as (
-     select
+    select
         parent_invoice_id,
         sum(iff(revenue_stream_id = 16, revenue_local_currency, 0)) as fx_payin_spread,
         sum(iff(revenue_stream_id = 16, revenue_usd, 0)) as fx_payin_spread_usd,
@@ -33,24 +33,64 @@ aggregated_payin_revenue as (
         sum(iff(revenue_category = 'Fintech invoice', revenue_local_currency, 0)) as fintech_revenue,
         sum(iff(revenue_category = 'Fintech invoice', revenue_usd, 0)) as fintech_revenue_usd
     from payin_revenues
-    where revenue_category = 'Fintech invoice' or revenue_stream_id in (5,29)
+    where revenue_category = 'Fintech invoice' or revenue_stream_id in (5, 29)
+    group by 1
+),
+
+tms_reconciliations_invoices as (
+    select
+        deel_platform_id,
+        financial_account_id,
+        invoice_id,
+        deel_platform_type,
+        sum(transactions_fees) as total_fees,
+        sum(transaction_amount) as total_cashin,
+        sum(transaction_amount) as total_cashin_usd,
+        sum(invoice_payment_amount) as invoice_payment_amount
+
+    from {{ ref('int_reconciliation_invoices') }}
+    group by all
+),
+
+reconciliation_invoices_agg as (
+    select
+        invoice_id,
+        count(distinct reconciliation_id) as total_reconciliations,
+        count(distinct reconciliation_id) > 1 as has_invoice_more_than_1_reconciliation,
+        count(distinct deel_platform_type) as count_deel_platform_type,
+        array_agg(distinct reconciliation_id) as array_reconciliation_id,
+        array_size(array_reconciliation_id) as array_size_reconciliation_id,
+        array_reconciliation_id[0] as reconciliation_id
+
+    from {{ ref('int_reconciliation_invoices') }}
+    where invoice_id is not null
     group by 1
 ),
 
 tms_base_table as (
     select
-        rec.deel_platform_id,
-        t.financial_account_id,
-        sum(t.fee) as total_fees,
-        sum(t.amount) as total_cashin,
-        sum(t.usd_amount) as total_cashin_usd
+        tmt.invoice_id,
+        tmt.financial_account_id,
+        tmt.invoice_payment_amount,
+        tmt.deel_platform_type,
+        sum(tmt.invoice_payment_amount) over (partition by tmt.deel_platform_id) as total_invoice_payment_amount,
+        iff(tmt.deel_platform_type = 'InvoicePaymentTransaction', tmt.invoice_payment_amount / total_invoice_payment_amount, 1) as transaction_ratio,
+        /*
+        for reconciliations deel_platform_type = 'InvoicePaymentTransaction' it's possible for a transaction to have more than 1 invoice.
+        for these cases, it's necesssary to apply a normalization to calculate the proportion that was paid for each invoice
+        */
+        tmt.total_fees * transaction_ratio as total_fees,
+        tmt.total_cashin * transaction_ratio as total_cashin,
+        tmt.total_cashin_usd * transaction_ratio as total_cashin_usd,
+        ria.total_reconciliations,
+        ria.reconciliation_id,
+        ria.has_invoice_more_than_1_reconciliation
 
-    from {{ ref('fact_treasury_reconciliations') }} as rec
-        left join {{ ref('fact_treasury_transactions') }} as t on t.reconciliation_id = rec.reconciliation_id
-    where 1 = 1
-        and t.direction = 'INCOMING'
-        and rec.deel_platform_type = 'Invoice'
-    group by 1,2
+    from tms_reconciliations_invoices as tmt
+        left join reconciliation_invoices_agg as ria
+            on tmt.invoice_id = ria.invoice_id
+    where
+        tmt.invoice_id is not null
 ),
 
 fact_invoices as (
@@ -73,12 +113,14 @@ child_invoice_total_amount as (
 
 final as (
     select
-            -- IDs
-        {{ dbt_utils.surrogate_key(['i.invoice_id','i.client_profile_id','i.organization_id','t.financial_account_id']) }} as payin_id,
+        -- IDs
+        {{ dbt_utils.surrogate_key(['i.invoice_id','i.client_profile_id','i.organization_id','t.financial_account_id',
+                                    't.reconciliation_id', 't.deel_platform_type']) }} as payin_id,
         i.invoice_id,
         i.client_profile_id,
         i.organization_id,
         t.financial_account_id,
+        t.reconciliation_id,
         -- Strings
         i.payment_method,
         i.status,
@@ -87,6 +129,16 @@ final as (
         i.payment_currency,
         a.name,
         a.currency_code as account_currency,
+        case
+            when t.deel_platform_type = 'Invoice' and t.total_reconciliations = 1
+                then 'one invoice one transaction'
+            when t.deel_platform_type = 'Invoice' and t.total_reconciliations > 1
+                then 'one invoice many transactions'
+            when t.deel_platform_type = 'InvoicePaymentTransaction'
+                then 'many invoices one transaction'
+            when t.financial_account_id is null
+                then 'not paired tms transaction'
+        end as client_payment_invoice_type,
         -- Numerics
         i.amount,
         i.amount_usd,
@@ -120,6 +172,7 @@ final as (
         (r.fintech_revenue_usd - (t.total_fees * (t.total_cashin_usd / t.total_cashin))) as fintech_margin_usd,
         (i.payment_amount - t.total_cashin - t.total_fees) as fintech_cost_reconciliation,
         -- Booleans
+        t.has_invoice_more_than_1_reconciliation,
         iff(t.financial_account_id is not null, true, false) as is_paired_tms_transaction,
         iff(a.currency_code = i.payment_currency, true, false) as is_currency_consistent,
         -- Timestamps
@@ -131,13 +184,13 @@ final as (
         left join aggregated_payin_revenue as r
             on i.invoice_id = r.parent_invoice_id
         left join tms_base_table as t
-            on t.deel_platform_id = i.invoice_id
+            on i.invoice_id = t.invoice_id
         left join {{ ref('dim_treasury_account') }} as a
-            on a.financial_account_id = t.financial_account_id
+            on t.financial_account_id = a.financial_account_id
         left join child_invoice_total_amount as ci
             on i.invoice_id = ci.invoice_id
-    where 1 = 1
-        and i.is_parent_invoice = true
+    where
+        i.is_parent_invoice = true
         and i.type not in ('REFUND_STATEMENT', 'CREDIT_NOTE')
         and i.status = 'paid'
         and i.payment_method not in ('internal', 'client_balance')
