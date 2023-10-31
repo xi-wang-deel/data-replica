@@ -10,18 +10,32 @@
 
 with final as (
     select
+        -- IDs
         id as address_id,
+
+        -- Strings
         country,
         zipcode as zip_code,
         address1,
         address2,
         city,
         state,
+
+        -- Numerics
+
+        -- Booleans
+        _fivetran_deleted,
+
+        -- Dates
+
+        -- Timestamps
         createdat as created_at,
         updatedat as updated_at,
         deletedat as deleted_at,
-        _fivetran_deleted,
         _fivetran_synced
+
+        -- Semi-structured data
+
     from {{ source('deel_cards', 'addresses') }}
     where
         _fivetran_deleted = false

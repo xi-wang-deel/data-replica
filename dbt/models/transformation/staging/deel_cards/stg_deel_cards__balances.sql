@@ -10,15 +10,29 @@
 
 with final as (
     select
+        -- IDs
         id as card_balance_id,
         ownerid as card_user_id,
-        balance,
+
+        -- Strings
         holder,
+
+        -- Numerics
+        balance,
+
+        -- Booleans
+        _fivetran_deleted,
+
+        -- Dates
+
+        -- Timestamps
         createdat as created_at,
         updatedat as updated_at,
         deletedat as deleted_at,
-        _fivetran_deleted,
         _fivetran_synced
+
+        -- Semi-structured data
+
     from {{ source('deel_cards', 'balances') }}
     where
         _fivetran_deleted = false

@@ -1,3 +1,5 @@
+-- fact_cards_balances.sql
+
 {{ config(
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
@@ -7,15 +9,29 @@
 
 with final as (
     select
+        -- IDs
         cb.card_balance_id,
         cu.contractor_id,
-        cb.balance,
+
+        -- Strings
         cb.holder,
+
+        -- Numerics
+        cb.balance,
+
+        -- Booleans
+
+        -- Dates
+
+        -- Timestamps
         cb.created_at
+
+        -- Semi-structured data
+
     from
-        {{ ref('stg_deel_cards__balances') }} cb
-        join {{ ref('stg_deel_cards__users') }} cu
-            on cu.card_user_id = cb.card_user_id
+        {{ ref('stg_deel_cards__balances') }} as cb
+        inner join {{ ref('stg_deel_cards__users') }} as cu
+            on cb.card_user_id = cu.card_user_id
 )
 
 select *
