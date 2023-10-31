@@ -97,7 +97,8 @@ explore: fact_jira_issues {
     from: dim_organization
     view_label: "Organization"
     type: left_outer
-    sql_on: ${contract.organization_id} = ${contract_organization.organization_id} or ${fact_jira_issues.ea_redlining_organization_id} = ${contract_organization.organization_id};;
+    sql_on: ${contract.organization_id} = ${contract_organization.organization_id} or ${fact_jira_issues.ea_redlining_organization_id} = ${contract_organization.organization_id}
+            or ${fact_jira_issues.opsf_org_id} = ${contract_organization.organization_id};;
     relationship: many_to_one
   }
 
