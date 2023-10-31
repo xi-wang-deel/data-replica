@@ -5,7 +5,8 @@
     unique_key = 'payroll_package_id',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'core_payroll',
-    tags = ['daily']
+    tags = ['daily'],
+    persist_docs = {'relation': true, 'columns': true}
 ) }}
 
 with packages as (
@@ -44,6 +45,7 @@ final as (
         packages.payroll_event_external_id,
         packages.icp_id,
         packages.uploader_id,
+        packages.global_general_ledger_report_template_id,
 
         -- Strings
         payroll_settings.experience_type,
