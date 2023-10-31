@@ -301,6 +301,18 @@ view: dim_organization {
     sql: ${TABLE}."ACCOUNT_NAME" ;;
   }
 
+  dimension: marketing_channel_first {
+    type: string
+    group_label: "Marketing details"
+    sql: ${TABLE}."MARKETING_CHANNEL_FIRST" ;;
+  }
+
+  dimension: marketing_channel_last {
+    type: string
+    group_label: "Marketing details"
+    sql: ${TABLE}."MARKETING_CHANNEL_LAST" ;;
+  }
+
   dimension: partner_ref_code {
     group_label: "1) Organization Dimensions"
     type: string
