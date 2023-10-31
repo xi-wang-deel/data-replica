@@ -989,7 +989,7 @@ explore: tax_form_summaries {
   join: profiles {
     from: dim_profile
     type: left_outer
-    fields: [profiles.tax_residence_country, profiles.citizen_country]
+    fields: [profiles.tax_residence_country, profiles.citizen_country, profiles.company_type, profiles.profile_type]
     relationship: many_to_one
     sql_on: ${contracts.contractor_profile_id} = ${profiles.profile_id};;
   }

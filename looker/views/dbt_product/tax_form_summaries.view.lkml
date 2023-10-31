@@ -77,6 +77,16 @@ view: tax_form_summaries {
     sql: case when ${tax_forms.tax_form_id} is null or (${tax_forms.tax_form_type} <> ${required_tax_form}) then true else false end ;;
   }
 
+  dimension: tax_form_missing {
+    type: yesno
+    sql: case when ${tax_forms.tax_form_id} is null then true else false end ;;
+  }
+
+  dimension: tax_form_incorrect {
+    type: yesno
+    sql: case when ${tax_forms.tax_form_type} <> ${required_tax_form}) then true else false end ;;
+  }
+
   dimension: has_any_paid_invoice {
     type: yesno
     sql: case when ${yearly_tax_amount_usd} > 0 or ${extra_amount_usd} > 0 then true else false end ;;
@@ -158,6 +168,18 @@ view: tax_form_summaries {
     type: count_distinct
     drill_fields: [tax_form_summary_id]
     sql: case when ${required_tax_form} IN ('W-8BEN','W-8BEN-E') and ${tax_form_missing_or_incorrect} = 'no' then ${tax_form_summary_id} end ;;
+  }
+
+  measure: count_filed_w8ben_forms{
+    type: count_distinct
+    drill_fields: [tax_form_summary_id]
+    sql: case when ${required_tax_form} = 'W-8BEN' and ${tax_form_missing_or_incorrect} = 'no' then ${tax_form_summary_id} end ;;
+  }
+
+  measure: count_filed_w8bene_forms{
+    type: count_distinct
+    drill_fields: [tax_form_summary_id]
+    sql: case when ${required_tax_form} = 'W-8BEN-E' and ${tax_form_missing_or_incorrect} = 'no' then ${tax_form_summary_id} end ;;
   }
 
   measure: count_w8_forms_with_paid_invoice{
