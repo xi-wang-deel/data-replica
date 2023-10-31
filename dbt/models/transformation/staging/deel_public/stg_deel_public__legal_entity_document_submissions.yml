@@ -1,0 +1,76 @@
+version: 2
+
+models:
+
+  - name: stg_deel_public__legal_entity_document_submissions
+    description:  |
+        Data Owner: Orest Tokovenko, Platform & HR
+        Slack Channel ID: C05B5SLE8CX
+        Dev Owner: None
+        
+        This model is for staging the records from the deel_public.legal_entity_document_submissions source.
+
+    columns:
+      - name: legal_entity_document_submissions_id
+        description: |
+          {{ doc("stg_deel_public__legal_entity_document_submissions__legal_entity_document_submissions_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: legal_entity_id
+        description: |
+          {{ doc("stg_deel_public__legal_entity_document_submissions__legal_entity_id") }}
+
+      - name: legal_entity_document_requirement_id
+        description: |
+          {{ doc("stg_deel_public__legal_entity_document_submissions__legal_entity_document_requirement_id") }}
+
+      - name: legal_entity_document_submissions_oid
+        description: |
+          {{ doc("stg_deel_public__legal_entity_document_submissions__legal_entity_document_submissions_oid") }}
+
+      - name: parent_legal_entity_document_submission_id
+        description: |
+          {{ doc("stg_deel_public__legal_entity_document_submissions__parent_legal_entity_document_submission_id") }}
+
+      - name: reviewed_by_user_id
+        description: |
+          {{ doc("stg_deel_public__legal_entity_document_submissions__reviewed_by_user_id") }}
+
+      - name: submitted_by_profile_id
+        description: |
+          {{ doc("stg_deel_public__legal_entity_document_submissions__submitted_by_profile_id") }}
+
+      - name: rejection_reason
+        description: |
+          {{ doc("stg_deel_public__legal_entity_document_submissions__rejection_reason") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_public__legal_entity_document_submissions__status") }}
+
+      - name: submission_reason
+        description: |
+          {{ doc("stg_deel_public__legal_entity_document_submissions__submission_reason") }}
+
+      - name: archived_at
+        description: |
+          {{ doc("stg_deel_public__legal_entity_document_submissions__archived_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__legal_entity_document_submissions__created_at") }}
+
+      - name: reviewed_at
+        description: |
+          {{ doc("stg_deel_public__legal_entity_document_submissions__reviewed_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__legal_entity_document_submissions__updated_at") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_public__legal_entity_document_submissions__fivetran_synced") }}
+

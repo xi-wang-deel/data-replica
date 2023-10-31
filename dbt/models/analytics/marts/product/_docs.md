@@ -1,0 +1,105 @@
+# dim_organization_document_status
+
+{% docs dim_organization_document_status__dim_organization_document_status_id %}
+unique key
+{% enddocs %}
+
+{% docs dim_organization_document_status__file_id %}
+reference to the uploaded file
+{% enddocs %}
+
+{% docs dim_organization_document_status__legal_entity_document_requirement_checks_id %}
+""
+{% enddocs %}
+
+{% docs dim_organization_document_status__description %}
+""
+{% enddocs %}
+
+{% docs dim_organization_document_status__description__legal_entity_document_requirements_id %}
+""
+{% enddocs %}
+
+{% docs dim_organization_document_status__legal_entity_document_requirement_locations_id %}
+reference to the legal entity document requirement entity
+{% enddocs %}
+
+{% docs dim_organization_document_status__legal_entity_document_requirements_template_file_id %}
+""
+{% enddocs %}
+
+{% docs dim_organization_document_status__legal_entity_document_submission_checks_id %}
+""
+{% enddocs %}
+
+{% docs dim_organization_document_status__legal_entity_document_submissions_id %}
+""
+{% enddocs %}
+
+{% docs dim_organization_document_status__organization_id %}
+""
+{% enddocs %}
+
+{% docs dim_organization_document_status__reviewed_by_user_id %}
+who last reviewed the document - reference to the user model
+{% enddocs %}
+
+{% docs dim_organization_document_status__submitted_by_profile_id %}
+who submitted the document - reference to the profile model
+{% enddocs %}
+
+{% docs dim_organization_document_status__does_require_approval %}
+""
+{% enddocs %}
+
+{% docs dim_organization_document_status__does_require_submission %}
+""
+{% enddocs %}
+
+{% docs dim_organization_document_status__is_checked %}
+indicates if the check is compliant
+{% enddocs %}
+
+{% docs dim_organization_document_status__legal_entity_document_requirement_checks_description %}
+""
+{% enddocs %}
+
+{% docs dim_organization_document_status__legal_entity_document_requirement_locations_country %}
+""
+{% enddocs %}
+
+{% docs dim_organization_document_status__legal_entity_document_requirement_locations_province %}
+""
+{% enddocs %}
+
+{% docs dim_organization_document_status__legal_entity_document_requirements_name %}
+""
+{% enddocs %}
+
+{% docs dim_organization_document_status__legal_entity_document_requirements_ownership_email %}
+""
+{% enddocs %}
+
+{% docs dim_organization_document_status__legal_entity_document_requirements_product_type %}
+""
+{% enddocs %}
+
+{% docs dim_organization_document_status__legal_entity_document_submission_checks_description %}
+""
+{% enddocs %}
+
+{% docs dim_organization_document_status__rejection_reason %}
+"reason of rejected status
+{% enddocs %}
+
+{% docs dim_organization_document_status__status %}
+indicates the status of the submission
+{% enddocs %}
+
+{% docs dim_organization_document_status__submission_reason %}
+reason why documents were (re)submitted
+{% enddocs %}
+
+{% docs dim_organization_document_status__legal_entity_document_requirement_checks_created_at %}
+""
+{% enddocs %}

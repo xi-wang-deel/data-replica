@@ -1,0 +1,44 @@
+version: 2
+
+models:
+
+  - name: stg_deel_public__legal_entity_document_submission_checks
+    description:  |
+        Data Owner: Orest Tokovenko, Platform & HR
+        Slack Channel ID: C05B5SLE8CX
+        Dev Owner: None
+        
+        This model is for staging the records from the deel_public.legal_entity_document_submission_checks source.
+
+    columns:
+      - name: legal_entity_document_submission_checks_id
+        description: |
+          {{ doc("stg_deel_public__legal_entity_document_submission_checks__legal_entity_document_submission_checks_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: legal_entity_document_submission_id
+        description: |
+          {{ doc("stg_deel_public__legal_entity_document_submission_checks__legal_entity_document_submission_id") }}
+
+      - name: check_type
+        description: |
+          {{ doc("stg_deel_public__legal_entity_document_submission_checks__check_type") }}
+
+      - name: is_checked
+        description: |
+          {{ doc("stg_deel_public__legal_entity_document_submission_checks__is_checked") }}
+
+      - name: description
+        description: |
+          {{ doc("stg_deel_public__legal_entity_document_submission_checks__description") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__legal_entity_document_submission_checks__created_at") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_public__legal_entity_document_submission_checks___fivetran_synced") }}
+

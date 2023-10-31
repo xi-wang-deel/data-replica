@@ -4218,3 +4218,248 @@ IP address during document signing, sensitive.
 {% docs deel_public_worker_document_signatures__sign_date_time %}
 Date when the document was signed by the employee.
 {% enddocs %}
+
+
+# stg_deel_public__legal_entity_document_submission_checks
+{% docs stg_deel_public__legal_entity_document_submission_checks__legal_entity_document_submission_checks_id %}
+unique key
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entity_document_submission_checks__legal_entity_document_submission_id %}
+reference to the legal entity document submission entity
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entity_document_submission_checks__check_type %}
+indicates the type of check	
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entity_document_submission_checks__is_checked %}
+indicates if the check is compliant
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entity_document_submission_checks__description %}
+the displayable description of custom check
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entity_document_submission_checks__created_at %}
+when entry was created
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entity_document_submission_checks___fivetran_synced %}
+when fivetran synced
+{% enddocs %}
+
+# stg_deel_public__legal_entity_document_requirement_locations
+
+{% docs stg_deel_public__legal_entity_document_requirement_locations__legal_entity_document_requirement_id %}
+unique key
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entity_document_requirement_locations__legal_entity_document_requirement_locations_id %}
+reference to the legal entity document requirement entity
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entity_document_requirement_locations__country %}
+the country that the legal entity document requirement is applicable
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entity_document_requirement_locations__province %}
+the provinces that the legal entity document requirement is applicable
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entity_document_requirement_locations__created_at %}
+when entry was created
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entity_document_requirement_locations___fivetran_synced %}
+when fivetran synced
+{% enddocs %}
+
+# stg_deel_public__legal_entity_document_requirements
+{% docs stg_deel_public__legal_entity_document_requirements__legal_entity_document_requirements_id %}
+x
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entity_document_requirements__legal_entity_document_requirements_oid %}
+system public id
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entity_document_requirements__template_file_id %}
+contains the template of the document. indicates the reference of file entity
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entity_document_requirements__description %}
+the displayable but optional description
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entity_document_requirements__enabled_submitters %}
+whom is allowed to submit the documents
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entity_document_requirements__hidden_for_onboarded_legal_entities %}
+indicates if requirement must be hidden for onboarded legal entities
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entity_document_requirements__name %}
+the displayable name of document
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entity_document_requirements__ownership_email %}
+email of requirement’s owner
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entity_document_requirements__ownership_name %}
+name of requirement’s owner
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entity_document_requirements__payroll_provider_settings %}
+indicates if it is applicable for existing or non-existing payroll provider
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entity_document_requirements__product_type %}
+the applicable product type of requirement
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entity_document_requirements__reference_url %}
+the reference link to guide user
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entity_document_requirements__is_approval_required %}
+indicates if the submitted documents of requirement requires approvement
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entity_document_requirements__is_submission_required %}
+indicates if the submission of documents is required
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entity_document_requirements__target_entities %}
+what legal entities will receive the requiremen
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entity_document_requirements__applicable_at %}
+the moment that the requirement is applicable
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entity_document_requirements__created_at %}
+when entry was created
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entity_document_requirements__disabled_at %}
+when the requirement was disabled
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entity_document_requirements__published_at %}
+when the requirement was published
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entity_document_requirements__updated_at %}
+when was the last update of the entry
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entity_document_requirements__fivetran_synced %}
+when fivetran synced
+{% enddocs %}
+
+# stg_deel_public__legal_entity_document_submission_files
+{% docs stg_deel_public__legal_entity_document_submission_files__legal_entity_document_submission_files_id %}
+unique key
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entity_document_submission_files__file_id %}
+reference to the uploaded file
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entity_document_submission_files__legal_entity_document_submission_id %}
+reference to the legal entity document submission entity
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entity_document_submission_files__fivetran_synced %}
+when fivetran synced
+{% enddocs %}
+
+# stg_deel_public__legal_entity_document_submissions
+{% docs stg_deel_public__legal_entity_document_submissions__legal_entity_document_submissions_id %}
+unique key
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entity_document_submissions__legal_entity_id %}
+reference to the legalentity model
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entity_document_submissions__legal_entity_document_submissions_oid %}
+system public id
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entity_document_submissions__legal_entity_document_requirement_id %}
+reference to the legal entity document requirement entity
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entity_document_submissions__parent_legal_entity_document_submission_id %}
+indicates the relation of a previous submission. reference to the itself.
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entity_document_submissions__reviewed_by_user_id %}
+who last reviewed the document. reference to the user model.
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entity_document_submissions__submitted_by_profile_id %}
+who submitted the document. reference to the profile model.
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entity_document_submissions__rejection_reason %}
+reason of rejected status
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entity_document_submissions__status %}
+indicates the status of the submission
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entity_document_submissions__submission_reason %}
+reason why documents were (re)submitted
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entity_document_submissions__archived_at %}
+when the document was archived
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entity_document_submissions__created_at %}
+when entry was created
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entity_document_submissions__reviewed_at %}
+when the document was reviewed
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entity_document_submissions__updated_at %}
+when was the last update of the entry
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entity_document_submissions__fivetran_synced %}
+x
+{% enddocs %}
+
+# stg_deel_public__legal_entity_document_requirement_checks
+
+{% docs stg_deel_public__legal_entity_document_requirement_checks__legal_entity_document_requirement_checks_id %}
+unique key
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entity_document_requirement_checks__legal_entity_document_requirement_id %}
+reference to the legal entity document requirement entity
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entity_document_requirement_checks__description %}
+the displayable description of custom check
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entity_document_requirement_checks__created_at %}
+when entry was created
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entity_document_requirement_checks__updated_at %}
+when was the last update of the entry
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entity_document_requirement_checks__fivetran_synced %}
+when fivetran synced
+{% enddocs %}

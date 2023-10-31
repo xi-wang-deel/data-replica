@@ -218,5 +218,11 @@ sources:
       - name: emailtemplates
       - name: database_model_details
       - name: invoicing_service_invoices
+      - name: legal_entity_document_submissions
+      - name: legal_entity_document_requirements
+      - name: legal_entity_document_requirement_locations
+      - name: legal_entity_document_requirement_checks
+      - name: legal_entity_document_submission_checks
+      - name: legal_entity_document_submission_files
       - name: worker_document_submissions
       - name: worker_document_signatures
