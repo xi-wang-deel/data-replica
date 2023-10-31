@@ -35,7 +35,7 @@ heap_sessions as (
         utm_term,
         heap_session_time::date as session_date,
         heap_session_time as session_started_at
-    from {{ ref('base_sessions') }}
+    from {{ source('dbt_heap_transformation', 'base_sessions') }}
     where heap_session_time > '2023-01-01'
 ),
 
