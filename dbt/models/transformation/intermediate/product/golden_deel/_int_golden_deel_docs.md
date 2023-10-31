@@ -82,3 +82,7 @@ Flag (T/F) indicating if org chart is adopted by organization. Adopted in this c
 Flag (T/F) indicating if Deel HR is adopted by organization. Adopted in this case mean all their workforce added to Deel.
 {% enddocs %}
 
+{% docs int_golden_deel__golden_deel_history_id %}
+ID indicating a record for a specific organization at a specific timestamp.
+{% enddocs %}
+

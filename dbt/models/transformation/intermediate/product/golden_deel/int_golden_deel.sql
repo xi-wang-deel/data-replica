@@ -135,7 +135,7 @@ documents_engagement_per_contract as (
 -- aggregates
 -----------------------------------------
 
-final as (
+aggregates as (
     select
     -- MAIN INFO
         ao.organization_id,
@@ -195,6 +195,47 @@ final as (
             on ac.contract_id = dpc.contract_id
 
     group by 1, 2, 3, 4, 5, 6, 7
+),
+
+final as (
+
+    select
+    -- IDs
+        organization_id,
+
+        -- Strings
+        legal_company_name_clean,
+        organization_admin_emails,
+        company_size_segment,
+        company_segment,
+        account_csm_segment,
+        industry,
+
+        -- Numerics
+        active_ic_contracts,
+        active_gp_contracts,
+        active_hris_contracts,
+        active_eor_contracts,
+        active_peo_contracts,
+        total_active_contracts,
+
+        total_active_workflows_per_org,
+        active_contracts_with_equipment,
+        active_contracts_with_autopay,
+        active_contracts_with_documents,
+
+        pct_active_contracts_with_equipment,
+        pct_active_contracts_with_autopay,
+        pct_active_contracts_with_documents,
+
+
+        -- Booleans
+        is_org_chart_adopted,
+        is_deel_hr_adopted
+
+    from aggregates
+
 )
 
-select * from final
+select *
+from final
