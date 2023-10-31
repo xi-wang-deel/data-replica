@@ -61,7 +61,7 @@ payroll_packages as (
     select
         payroll_package_id,
         uploader_id
-    from {{ ref('stg_deel_public__payroll_packages') }}
+    from {{ ref('int_payroll_package_enriched') }}
 ),
 
 employment as (
