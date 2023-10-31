@@ -82,12 +82,12 @@ final as (
         gp_payroll_cycles.first_payroll_approved_at as first_gp_payroll_approved_at
 
     from packages
-    left join payroll_events
-        on payroll_events.payroll_event_id = packages.payroll_event_external_id
-    left join payroll_settings
-        on payroll_settings.payroll_settings_id = payroll_events.payroll_settings_id
-    left join gp_payroll_cycles
-        on gp_payroll_cycles.payroll_event_id = packages.payroll_event_external_id
+        left join payroll_events
+            on packages.payroll_event_external_id = payroll_events.payroll_event_id
+        left join payroll_settings
+            on payroll_events.payroll_settings_id = payroll_settings.payroll_settings_id
+        left join gp_payroll_cycles
+            on packages.payroll_event_external_id = gp_payroll_cycles.payroll_event_id
 )
 
 select *
