@@ -1,5 +1,5 @@
 {{ config(
-    schema = "marketing",
+    schema = "heap",
     materialized = "table"
 ) }}
 

@@ -16,7 +16,7 @@ with demo_calls_booked as (
             on dt.date = date_trunc(day, e.created_at)
     where
         e.inbound_product_interest = 'HRIS'
-        and e.activity_at::date >= '2023-01-22'
+        and e.created_at::date >= '2023-01-22'
     group by 1
 ),
 

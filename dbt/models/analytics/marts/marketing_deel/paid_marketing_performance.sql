@@ -2,7 +2,7 @@
     schema = 'marketing',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     materialized = 'table',
-    tags = ['salesforce', 'google']
+    tags = ['salesforce']
 ) }}
 
 with platform_stats as (
