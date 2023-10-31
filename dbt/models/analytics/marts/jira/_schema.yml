@@ -1778,7 +1778,7 @@ models:
 
 
 
-    - name: fact_jira_issues__sprint_changelog
+    - name: fact_jira_issues_sprint_changelog
       description:  |
         Data Owner: Elijah Evans, Platform Team
         Slack Channel ID: C05B5SLE8CX

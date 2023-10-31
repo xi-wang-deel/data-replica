@@ -2,7 +2,7 @@ version: 2
 
 models:
 
-  - name: stg_zendesk_support_deel__call_metrics
+  - name: stg_zendesk_support_deel__calls_metrics
     description: |
       Data Owner: Javier Gamboa, CX Data
       
