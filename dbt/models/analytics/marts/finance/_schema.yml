@@ -638,6 +638,32 @@ models:
         description: |
           {{ doc("treasury_intercompany_transactions__created_at") }}
 
+      - name: buyer_legal_entity_id
+        description: |
+          {{ doc("treasury_intercompany_transactions__buyer_legal_entity_id") }}
+
+      - name: buyer_display_name
+        description: |
+          {{ doc("treasury_intercompany_transactions__buyer_display_name") }}
+
+      - name: buyer_name
+        description: |
+          {{ doc("treasury_intercompany_transactions__buyer_name") }}
+
+      - name: receiver_legal_entity_id
+        description: |
+          {{ doc("treasury_intercompany_transactions__receiver_legal_entity_id") }}
+
+      - name: receiver_display_name
+        description: |
+          {{ doc("treasury_intercompany_transactions__receiver_display_name") }}
+
+      - name: receiver_name
+        description: |
+          {{ doc("treasury_intercompany_transactions__receiver_name") }}
+          
+          
+
   - name: financial_account_locks
     description: |
       Data Owner: Aaron Hockey, Connectivity & Fintech Team

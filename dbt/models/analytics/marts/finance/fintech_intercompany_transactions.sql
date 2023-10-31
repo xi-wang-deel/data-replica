@@ -26,12 +26,17 @@ with buyer as (
         accou.name as buyer_account_name,
         tc.type as buyer_currency_type,
         trans.created_at,
-        trans.direction
+        trans.direction,
+        le.treasury_legal_entity_id as buyer_legal_entity_id,
+        le.display_name as buyer_display_name,
+        le.legal_name as buyer_name
     from {{ ref('stg_deel_treasury__financial_transactions') }} as trans
         left join {{ ref('stg_deel_treasury__reconciliations') }} as recon
             on trans.reconciliation_id = recon.reconciliation_id
         left join {{ ref('stg_deel_treasury__accounts') }} as accou
             on trans.financial_account_id = accou.financial_account_id
+        left join {{ ref('stg_deel_treasury__legal_entities') }} as le
+            on accou.treasury_legal_entity_id = le.treasury_legal_entity_id
         left join {{ ref('stg_deel_treasury__currencies') }} as tc
             on accou.currency_id = tc.currency_id
     where
@@ -57,12 +62,17 @@ receiver as (
         trans.account_no as receiver_account_no,
         accou.name as receiver_account_name,
         tc.type as receiver_currency_type,
-        trans.created_at
+        trans.created_at,
+        le.treasury_legal_entity_id as receiver_legal_entity_id,
+        le.display_name as receiver_display_name,
+        le.legal_name as receiver_name
     from {{ ref('stg_deel_treasury__financial_transactions') }} as trans
         left join {{ ref('stg_deel_treasury__reconciliations') }} as recon
             on trans.reconciliation_id = recon.receiver_id
         left join {{ ref('stg_deel_treasury__accounts') }} as accou
             on trans.financial_account_id = accou.financial_account_id
+        left join {{ ref('stg_deel_treasury__legal_entities') }} as le
+            on accou.treasury_legal_entity_id = le.treasury_legal_entity_id
         left join {{ ref('stg_deel_treasury__currencies') }} as tc
             on accou.currency_id = tc.currency_id
     where
@@ -85,11 +95,17 @@ final as (
         buyer.buyer_provider,
         buyer.buyer_account,
         buyer.buyer_description,
+        buyer.buyer_legal_entity_id,
+        buyer.buyer_display_name,
+        buyer.buyer_name,
         receiver.receiver_account_name,
         receiver.receiver_currency_type,
         receiver.receiver_provider,
         receiver.receiver_account,
         receiver.receiver_description,
+        receiver.receiver_legal_entity_id,
+        receiver.receiver_display_name,
+        receiver.receiver_name,
         case when substr(receiver.receiver_account_name, 0, 4) = 'Wise' or substr(buyer.buyer_account_name, 0, 4) = 'Wise' then 'Yes' else 'No'
         end as is_wise,
         buyer.buyer_currency,

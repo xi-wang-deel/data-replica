@@ -890,3 +890,27 @@ provider name from buyer side of transaction
 provider name from receiver side of transaction
 {% enddocs %}
 
+{% docs treasury_intercompany_transactions__buyer_legal_entity_id %}
+buyer side legal entity id
+{% enddocs %}
+
+{% docs treasury_intercompany_transactions__buyer_display_name %}
+buyer's side display name 
+{% enddocs %}
+
+{% docs treasury_intercompany_transactions__buyer_name %}
+buyer's side legal entity name
+{% enddocs %}
+
+{% docs treasury_intercompany_transactions__receiver_legal_entity_id %}
+receiver side legal entity id
+{% enddocs %}
+
+{% docs treasury_intercompany_transactions__receiver_display_name %}
+receiver side display name 
+{% enddocs %}
+
+{% docs treasury_intercompany_transactions__receiver_name %}
+receiver side legal entity name 
+{% enddocs %}
+
