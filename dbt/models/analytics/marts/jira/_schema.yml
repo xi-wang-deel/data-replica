@@ -1830,8 +1830,7 @@ models:
             {{ doc("jira_deel_user__name") }}
 
         - name: was_change_in_sprint
-          description: |
-            {{ doc("fact_jira_issues__sprint_changelog__was_change_in_sprint") }}
+          description: ''
 
         - name: field_updated_at
           description: |
