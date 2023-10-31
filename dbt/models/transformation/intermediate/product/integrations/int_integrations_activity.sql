@@ -9,7 +9,7 @@
 
 with integrations as (
     select *
-    from {{ ref('int_accounting_hr_sso_integrations_unioned') }}
+    from {{ ref('int_accounting_hr_sso_calendar_integrations_unioned') }}
 ),
 
 calendar as (
@@ -55,18 +55,19 @@ final as (
         integrations.deleted_at
         -- Semi-structured data
     from calendar
-    left join integrations
-        on calendar.date >= date_trunc('day', integrations.created_at)
-            and (
-                (--currently inactive
-                    integrations.deleted_at is not null
-                    and calendar.date < date_trunc('day', integrations.deleted_at)
+        left join integrations
+            on
+                calendar.date >= date_trunc('day', integrations.created_at)
+                and (
+                    (--currently inactive
+                        integrations.deleted_at is not null
+                        and calendar.date < date_trunc('day', integrations.deleted_at)
+                    )
+                    or
+                    (--currently active
+                        integrations.deleted_at is null
+                    )
                 )
-                or
-                (--currently active
-                    integrations.deleted_at is null
-                )
-            )
 )
 
 select *

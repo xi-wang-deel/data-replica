@@ -1,4 +1,4 @@
--- int_accounting_hr_sso_integrations_unioned.sql
+-- int_accounting_hr_sso_calendar_integrations_unioned.sql
 
 {{
   config(
@@ -43,6 +43,11 @@ sso_int_history as (
     where sso_type is not null
 ),
 
+calendar_int_history as (
+    select *
+    from {{ ref('stg_deel_integrations__calendar_usage') }}
+),
+
 int_union as (
     select
         integration_id::text as integration_id,
@@ -62,7 +67,7 @@ int_union as (
         deleted_at,
         activated_at
     from hr_int_history
-    union
+    union all
     select
         integration_id::text as integration_id,
         creator_profile_id,
@@ -81,7 +86,7 @@ int_union as (
         deleted_at,
         activated_at
     from acc_int_history_enriched
-    union
+    union all
     -- different logic for sso as dev table not built for integration
     select
         custom_domain_id::text as integration_id,
@@ -101,6 +106,27 @@ int_union as (
         dbt_valid_to as deleted_at,
         null as activated_at
     from sso_int_history
+    union all
+    select
+        calendar_usage_id as integration_id,
+        null as creator_profile_id,
+        organization_id,
+        'calendar' as type,
+        null as status,
+        null as sync_status,
+        'calendar' as category,
+        null as is_time_off_plugin_enabled,
+        null as is_enabled_notification_plugin,
+        null as is_adjustment_pending_for_approval_enabled,
+        null as is_contract_amendment_ready_to_sign_enabled,
+        null as is_adjustment_contract_ready_to_sign_enabled,
+        created_at as created_at,
+        updated_at,
+        -- source table does not have deleted_at
+        null as deleted_at,
+        -- assume created_at is when the integration was activated, until we track historical changes
+        created_at as activated_at
+    from calendar_int_history
 ),
 
 final as (

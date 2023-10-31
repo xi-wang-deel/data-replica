@@ -25,6 +25,7 @@ intermediate as (
         iff(category = 'expense management', type, null) as expense_integration,
         iff(category = 'hris', type, null) as hris_integration,
         iff(category = 'sso', type, null) as sso_integration,
+        iff(category = 'calendar', type, null) as calendar_integration,
         'integrated' as activity_type
     from integrations_activity
     union all
@@ -39,6 +40,7 @@ intermediate as (
         iff(category = 'expense management', type, null) as expense_integration,
         iff(category = 'hris', type, null) as hris_integration,
         iff(category = 'sso', type, null) as sso_integration,
+        iff(category = 'calendar', type, null) as calendar_integration,
         'activated' as activity_type
     from integrations_activity
     where activated_at is not null
@@ -57,6 +59,7 @@ final as (
         nullif(listagg(distinct expense_integration, ', '), '') as expense_integrations,
         nullif(listagg(distinct hris_integration, ', '), '') as hris_integrations,
         nullif(listagg(distinct sso_integration, ', '), '') as sso_integrations,
+        nullif(listagg(distinct calendar_integration, ', '), '') as calendar_integrations,
 
         -- Numerics
         -- Booleans

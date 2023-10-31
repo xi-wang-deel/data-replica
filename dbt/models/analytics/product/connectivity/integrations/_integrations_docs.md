@@ -28,6 +28,10 @@ The list of created HRIS integrations.
 The list of created SSO integrations.
 {% enddocs %}
 
+{% docs fact_integrations_org_activity__calendar_integrations %}
+The list of created calendar integrations.
+{% enddocs %}
+
 {% docs fact_integrations_org_activity__has_integration %}
 True if organization in the activity month has 1+ integrations.
 {% enddocs %}

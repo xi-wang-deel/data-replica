@@ -10,6 +10,7 @@ models:
       DEV Owner: Connectivity - API
 
       Staging model for the deel_integrations.calendar_usage source.
+      The grain of this table is one row per organization.
 
     columns:
       - name: calendar_usage_id
