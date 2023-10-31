@@ -44,7 +44,9 @@ sso_int_history as (
 ),
 
 calendar_int_history as (
-    select *
+    select
+        *,
+        count_times_link_used > 0 as is_active
     from {{ ref('stg_deel_integrations__calendar_usage') }}
 ),
 
@@ -124,8 +126,8 @@ int_union as (
         updated_at,
         -- source table does not have deleted_at
         null as deleted_at,
-        -- assume created_at is when the integration was activated, until we track historical changes
-        created_at as activated_at
+        -- assume created_at is when the integration was activated (if integration is active), until we track historical changes
+        iff(is_active, created_at, null) as activated_at
     from calendar_int_history
 ),
 
