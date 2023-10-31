@@ -26,7 +26,7 @@
     {% endif %}
 
     {% set md_doc_string = table_name ~ '__' ~ column.name | lower %}
-    {% do model_docs.append('{% doc ' ~ md_doc_string ~ ' %}') %}
+    {% do model_docs.append('{% docs ' ~ md_doc_string ~ ' %}') %}
     {% do model_docs.append('"' ~ column_desc_dict.get(column.name | lower,'') ~ '"') %}
     {%- do model_docs.append('{% enddocs %}' ~ '\n') %}
 
