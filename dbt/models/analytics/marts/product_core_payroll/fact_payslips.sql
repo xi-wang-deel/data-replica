@@ -5,7 +5,8 @@
     unique_key = 'payslip_id',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'core_payroll',
-    tags = ['hourly']
+    tags = ['hourly'],
+    persist_docs = {'relation': true, 'columns': true}
 ) }}
 
 with payslips as (
@@ -20,7 +21,7 @@ payslip_calendar as (
         pc.payslips_published_date as expected_payslips_published_date
     from payslips
         left join {{ ref('stg_deel_employment__payroll_events') }} as pe
-            on pe.payroll_event_id = payslips.payroll_event_external_id
+            on payslips.payroll_event_external_id = pe.payroll_event_id
         left join {{ ref('stg_deel_employment__payroll_calendar') }} as pc
             on pe.payroll_calendar_id = pc.payroll_calendar_id
 ),
@@ -36,14 +37,16 @@ calendar_comparison as (
 
 last_published as (
     select
-        coalesce(eor_contract_id,global_payroll_contract_id,peo_contract_id, hris_contract_id) as contract_id,
+        coalesce(eor_contract_id, global_payroll_contract_id, peo_contract_id, hris_contract_id) as contract_id,
         max(uploaded_at) as last_published_payslip_uploaded_at
     from payslips
     where
-        (eor_contract_id is not null
+        (
+            eor_contract_id is not null
             or global_payroll_contract_id is not null
             or peo_contract_id is not null
-            or hris_contract_id is not null)
+            or hris_contract_id is not null
+        )
         and status = 'published'
     group by 1
 ),
@@ -76,7 +79,7 @@ final as (
     select
         -- IDs
         eps.payslip_id,
-        coalesce(ee_eor.contract_oid,ee_gp.contract_oid) as contract_oid,
+        coalesce(ee_eor.contract_oid, ee_gp.contract_oid) as contract_oid,
         eps.payroll_package_id,
         eps.payroll_event_external_id,
         eps.eor_contract_id,
@@ -151,28 +154,33 @@ final as (
         eps.uploaded_at,
         pa.bot_approved_at,
         pa.manual_approved_at,
-        coalesce(lp_eor.last_published_payslip_uploaded_at, lp_gp.last_published_payslip_uploaded_at, lp_peo.last_published_payslip_uploaded_at, lp_hris.last_published_payslip_uploaded_at) as last_published_payslip_uploaded_at,
+        coalesce(
+            lp_eor.last_published_payslip_uploaded_at,
+            lp_gp.last_published_payslip_uploaded_at,
+            lp_peo.last_published_payslip_uploaded_at,
+            lp_hris.last_published_payslip_uploaded_at
+        ) as last_published_payslip_uploaded_at,
         calendar_comparison.expected_payslips_published_date
 
-    from payslips eps
-        left join last_published lp_eor
-            on lp_eor.contract_id = eps.eor_contract_id
-        left join last_published lp_gp
-            on lp_gp.contract_id = eps.global_payroll_contract_id
-        left join last_published lp_peo
-            on lp_peo.contract_id = eps.peo_contract_id
-        left join last_published lp_hris
-            on lp_hris.contract_id = eps.hris_contract_id
+    from payslips as eps
+        left join last_published as lp_eor
+            on eps.eor_contract_id = lp_eor.contract_id
+        left join last_published as lp_gp
+            on eps.global_payroll_contract_id = lp_gp.contract_id
+        left join last_published as lp_peo
+            on eps.peo_contract_id = lp_peo.contract_id
+        left join last_published as lp_hris
+            on eps.hris_contract_id = lp_hris.contract_id
         left join payroll_packages as pp
-            on pp.payroll_package_id = eps.payroll_package_id
+            on eps.payroll_package_id = pp.payroll_package_id
         left join employment as ee_eor
-            on ee_eor.eor_contract_id = eps.eor_contract_id
+            on eps.eor_contract_id = ee_eor.eor_contract_id
         left join employment as ee_gp
-            on ee_gp.gp_contract_id = eps.global_payroll_contract_id
+            on eps.global_payroll_contract_id = ee_gp.gp_contract_id
         left join payslip_approval as pa
-            on pa.payslip_id = eps.payslip_id
+            on eps.payslip_id = pa.payslip_id
         left join calendar_comparison
-            on calendar_comparison.payslip_id = eps.payslip_id
+            on eps.payslip_id = calendar_comparison.payslip_id
 )
 
 select *
