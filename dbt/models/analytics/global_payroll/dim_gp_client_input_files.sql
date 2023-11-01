@@ -37,7 +37,6 @@ with final as (
         -- Semi-structured data
 
     from {{ ref('stg_deel_public__client_payroll_input_file') }}
-    where legal_entity_id != '68285' or file_name ilike '%test%' -- removing test from database
 
 )
 
