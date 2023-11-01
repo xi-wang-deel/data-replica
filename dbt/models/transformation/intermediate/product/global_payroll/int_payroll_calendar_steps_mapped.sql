@@ -30,7 +30,7 @@ gp_payslip_published as (
         payroll_event_external_id,
         min(published_at) as first_payslip_published_at,
         iff(max(published_at) = min(published_at), null, max(published_at)) as last_payslip_published_at
-    from {{ ref('stg_deel_public__payroll_packages') }}
+    from {{ ref('int_payroll_package_enriched') }}
     where package_type = 'GPPayslips'
     group by payroll_event_external_id
 ),
@@ -44,7 +44,7 @@ gp_packages as (
         coalesce(max(package_type = 'generalLedger'), false) as is_gl_report_uploaded,
         coalesce(max(package_type = 'liabilities'), false) as is_liabilities_report_uploaded,
         coalesce(max(package_type = 'G2N'), false) as is_g2n_report_uploaded
-    from {{ ref('stg_deel_public__payroll_packages') }}
+    from {{ ref('int_payroll_package_enriched') }}
     group by payroll_event_external_id
 ),
 
