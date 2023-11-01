@@ -84,7 +84,7 @@ view: tax_form_summaries {
 
   dimension: tax_form_incorrect {
     type: yesno
-    sql: case when ${tax_forms.tax_form_type} <> ${required_tax_form}) then true else false end ;;
+    sql: case when ${tax_forms.tax_form_type} <> ${required_tax_form} then true else false end ;;
   }
 
   dimension: has_any_paid_invoice {
