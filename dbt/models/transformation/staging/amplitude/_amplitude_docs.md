@@ -55,6 +55,10 @@ The type of account the user is on:
 - TAX_ADVISOR
 {% enddocs %}
 
+{% docs stg_amplitude_events__event_category %}
+Category of the event, e.g. Click, Submit, View
+{% enddocs %}
+
 {% docs stg_amplitude_events__page_domain %}
 The Deel domain from the page where the event occurred
 {% enddocs %}
@@ -95,8 +99,36 @@ UTM Content sent in the URL for the event
 UTM Term sent in the URL for the event
 {% enddocs %}
 
+{% docs stg_amplitude_events__referrer %}
+Referrer that drove the user to the page
+{% enddocs %}
+
+{% docs stg_amplitude_events__account_id %}
+Account ID the user is logged into at the time of the event
+{% enddocs %}
+
 {% docs stg_amplitude_events__is_deel_internal %}
 True if the user is a Deel employee, False if not
+{% enddocs %}
+
+{% docs stg_amplitude_events__zendesk_ticket_id %}
+The Zendesk ID related to the event, for CSAT events only
+{% enddocs %}
+
+{% docs stg_amplitude_events__response_value %}
+CSAT response
+{% enddocs %}
+
+{% docs stg_amplitude_events__agent_name %}
+Name of the agent responsible for a Zendesk ticket
+{% enddocs %}
+
+{% docs stg_amplitude_events__agent_id %}
+ID of the agent responsible for a Zendesk ticket 
+{% enddocs %}
+
+{% docs stg_amplitude_events__agent_email %}
+Email address of the agent responsible for a Zendesk ticket 
 {% enddocs %}
 
 {% docs stg_amplitude_events__event_at %}

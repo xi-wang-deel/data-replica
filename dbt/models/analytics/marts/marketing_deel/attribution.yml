@@ -68,6 +68,10 @@ models:
         description: |
           {{ doc("stg_salesforce_deel_campaign_members__utm_campaign") }}
 
+      - name: referrer
+        description: |
+          {{ doc("stg_amplitude_events__referrer") }}
+
       - name: lead_source
         description: |
           {{ doc("stg_salesforce_deel_contacts__lead_source") }}
