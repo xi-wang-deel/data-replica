@@ -331,7 +331,7 @@ models:
         description: "The profile type of the user"
         tests:
           - accepted_values:
-              values: [ 'eor', 'contractor', 'client' ]
+              values: [ 'eor', 'contractor', 'client','hris','global_payroll' ]
 
       - name: current_onboarding_step
         description: "The step on which the profile is currently on the sign up flow. Final steps is PROFILE_COMPLETED for the sign up flow"
