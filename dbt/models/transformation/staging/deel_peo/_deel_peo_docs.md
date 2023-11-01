@@ -1,4 +1,5 @@
 #stg_deel_peo__peo_contracts
+
 {% docs deel_peo_contracts__id %}
 Table row identification value
 {% enddocs %}
@@ -159,10 +160,19 @@ The employee lastHireDate on PrismHR
 Alien registration expiration in format (YYYY-MM-DD format) for employees with work authorization
 {% enddocs %}
 
+{% docs deel_peo_contracts__activated_at %}
+Date of the record creation
+{% enddocs %}
+
+{% docs deel_peo_contracts__deactivated_at %}
+Timestamp when the contract was activated
+{% enddocs %}
+
 
 #stg_deel_peo__peo_clients
+
 {% docs deel_peo_clients__id %}
-Table row identification value
+Timestamp when the contract was deactivated
 {% enddocs %}
 
 {% docs deel_peo_clients__deel_client_address_id %}

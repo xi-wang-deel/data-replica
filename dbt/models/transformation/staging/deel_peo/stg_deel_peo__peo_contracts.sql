@@ -58,7 +58,9 @@ with final as (
 
         -- Timestamps
         created_at,
-        updated_at
+        updated_at,
+        active_date as activated_at,
+        deactivated_date as deactivated_at
 
         -- Semi-structured data
 

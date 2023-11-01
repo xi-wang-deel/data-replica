@@ -15,7 +15,9 @@ with all_contracts as (
 ic_activation_deactivation as (
     select
         contract_oid,
+        contract_id,
         contract_type_group,
+        contract_type_main,
         greatest(client_signed_at, contractor_signed_at) as activated_at, -- latest date when both signatures are completed
         completed_at as deactivated_at,
         iff(completed_at is null and client_signed_at is not null and contractor_signed_at is not null, true, false) as is_active_now
@@ -30,7 +32,9 @@ ic_activation_deactivation as (
 eor_activation_deactivation as (
     select
         c.contract_oid,
+        c.contract_id,
         c.contract_type_group,
+        c.contract_type_main,
         -- for partner eors take actual_start_date and for the rest take the countersignature date
         case
             when
@@ -71,7 +75,9 @@ eor_activation_deactivation as (
 hris_activation_deactivation as (
     select
         contract_oid,
+        contract_id,
         contract_type_group,
+        contract_type_main,
         created_at as activated_at, -- activation date when contract is loaded to the HR platform
         to_timestamp_ntz(case when completed_at <= current_timestamp() then completed_at end) as deactivated_at,
         iff((completed_at is null or completed_at > current_timestamp()) and created_at is not null, true, false) as is_active_now
@@ -83,7 +89,9 @@ hris_activation_deactivation as (
 gp_activation_deactivation as (
     select
         c.contract_oid,
+        c.contract_id,
         c.contract_type_group,
+        c.contract_type_main,
         to_timestamp_ntz(gp.payroll_start_date_no_offcycle) as activated_at, -- activation date based on deel starts doing payroll
         to_timestamp_ntz(gp.payroll_end_date_no_offcycle) as deactivated_at, -- deactivation date based on deel stops doing payroll
         iff(current_timestamp() between gp.payroll_start_date_no_offcycle and gp.payroll_end_date_no_offcycle, true, false) as is_active_now
@@ -92,6 +100,22 @@ gp_activation_deactivation as (
             on gp.contract_oid = c.contract_oid
     where
         c.contract_type = 'global_payroll'
+),
+
+peo_activation_deactivation as (
+    select
+        peo.deel_contract_oid as contract_oid,
+        c.contract_id,
+        c.contract_type_group,
+        c.contract_type_main,
+        to_timestamp_ntz(peo.activated_at) as activated_at,
+        to_timestamp_ntz(peo.deactivated_at) as deactivated_at,
+        iff(current_timestamp() between peo.activated_at and peo.deactivated_at, true, false) as is_active_now
+    from {{ ref('stg_deel_peo__peo_contracts') }} as peo
+        left join all_contracts as c
+            on peo.deel_contract_oid = c.contract_oid
+    where
+        c.contract_type = 'peo'
 ),
 
 final as (
@@ -106,7 +130,9 @@ final as (
     union all
     select *
     from gp_activation_deactivation
-
+    union all
+    select *
+    from peo_activation_deactivation
 )
 
 select *

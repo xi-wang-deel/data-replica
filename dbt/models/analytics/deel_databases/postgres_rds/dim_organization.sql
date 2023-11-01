@@ -158,6 +158,8 @@ active_contract_stats as (
             as count_hris_contracts_active,
         count(distinct case when all_contracts_activity.contract_type_group = 'gp' then all_contracts_activity.contract_oid end)
             as count_gp_contracts_active,
+        count(distinct case when all_contracts_activity.contract_type_group = 'peo' then all_contracts_activity.contract_oid end)
+            as count_peo_contracts_active,
         count(distinct case when fact_contracts.has_work_visa = true then all_contracts_activity.contract_oid end)
             as count_total_contracts_active_w_work_visa
     from {{ ref('all_contracts_activity') }} as all_contracts_activity
@@ -356,6 +358,7 @@ final as (
         active_contract_stats.count_shielded_contracts_active,
         active_contract_stats.count_gp_contracts_active,
         active_contract_stats.count_hris_contracts_active,
+        active_contract_stats.count_peo_contracts_active,
         active_contract_stats.count_total_contracts_active_w_work_visa,
         -- Contract Stats
         contracts_input.eor_contracts_count,

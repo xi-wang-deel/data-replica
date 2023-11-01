@@ -206,6 +206,10 @@ Total number of active contracts, only for shielded contracts
 Total number of active contracts, only for Global Payroll contracts
 {% enddocs %}
 
+{% docs dim_organization__count_peo_contracts_active %}
+Total number of active contracts, only for PEO contracts
+{% enddocs %}
+
 {% docs dim_organization__count_hris_contracts_active %}
 Total number of active contracts, only for HRIS contracts
 {% enddocs %}

@@ -555,11 +555,11 @@ models:
 
       - name: contract_type_group
         description: |
-          {{ doc("all_contracts_activity__contract_type_group") }}
+          {{ doc("int_all_contracts_activation_dates__contract_type_group") }}
 
       - name: contract_type_main
         description: |
-          {{ doc("all_contracts_activity__contract_type_main") }}  
+          {{ doc("int_all_contracts_activation_dates__contract_type_main") }}  
 
       - name: is_shielded
         description: |    

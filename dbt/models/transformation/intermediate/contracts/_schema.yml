@@ -592,7 +592,10 @@ models:
           Activity end criteria: last day of the month of employee's last generated payroll cycle at deel, including one-off payments.
         b. HRIS
           Activity start criteria: Contract is onboarded to the deel HR platform.
-          Activity end criteria: Contract is ended or terminated   
+          Activity end criteria: Contract is ended or terminated
+      
+      4. PEO
+          Activation and deactivation dates are directly read from peo_contracts table.
 
     columns:
       - name: contract_oid
@@ -602,9 +605,17 @@ models:
           - unique
           - not_null
 
+      - name: contract_id
+        description: |
+          {{ doc("int_all_contracts_activation_dates__contract_id") }}    
+
       - name: contract_type_group
         description: |
           {{ doc("int_all_contracts_activation_dates__contract_type_group") }}
+
+      - name: contract_type_main
+        description: |
+          {{ doc("int_all_contracts_activation_dates__contract_type_main") }}
 
       - name: activated_at
         description: |

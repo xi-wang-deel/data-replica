@@ -404,7 +404,12 @@ models:
         description: "Type of contract (payg tasks, time based, etc.)"
 
       - name: contract_type_group
-        description: '{{ doc("contract_type_group") }}'
+        description: |
+          {{ doc("int_all_contracts_activation_dates__contract_type_group") }}
+
+      - name: contract_type_main
+        description: |
+          {{ doc("int_all_contracts_activation_dates__contract_type_main") }}
 
       - name: is_latest_contract_for_contractor
         description: "Boolean flag (true/false) to identify if contract is latest contract"
@@ -1339,6 +1344,10 @@ models:
       - name: count_gp_contracts_active
         description: |
           {{ doc("dim_organization__count_gp_contracts_active") }}
+
+      - name: count_peo_contracts_active
+        description: |
+          {{ doc("dim_organization__count_peo_contracts_active") }}
 
       - name: count_hris_contracts_active
         description: |
