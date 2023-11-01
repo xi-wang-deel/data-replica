@@ -277,5 +277,6 @@ def send_dbt_failure_alert(context):
         slack_channel = "C0514AZSN9Z"  # data_analytics_engineering
         send_slack_message_api(msg, context, slack_channel)
     else:
+        logging.info(data.head(10))
         write_dbt_build_log_parser_snowflake(data, context)
         slack_dbt_error(data, context)
