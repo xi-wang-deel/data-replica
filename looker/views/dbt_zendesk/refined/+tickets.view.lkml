@@ -4038,6 +4038,141 @@ view: +tickets {
     value_format_name: percent_1
   }
 
+  # measures - solved inside/outside POA SLA
+  measure: ex_count_solved_inside_poa_sla {
+    group_label: "HRX measures"
+    label: "Count Distinct solved inside POA SLA"
+    type: count_distinct
+    filters: {
+      field: ex_is_solved_inside_poa_sla
+      value: "Yes"
+    }
+    sql: ${id};;
+    drill_fields: [ticket_detail*]
+    description: "Count tickets solved inside POA SLA (3h)."
+  }
+
+  measure: ex_count_solved_outside_poa_sla {
+    group_label: "HRX measures"
+    label: "Count Distinct solved outside POA SLA"
+    type: count_distinct
+    filters: {
+      field: ex_is_solved_inside_poa_sla
+      value: "No"
+    }
+    sql: ${id};;
+    drill_fields: [ticket_detail*]
+    description: "Count tickets solved outside POA SLA (3h)."
+  }
+
+  measure: ex_pct_solved_inside_poa_sla {
+    group_label: "HRX measures"
+    label: "% solved inside POA SLA"
+    type: number
+    sql: 1.00 * ${ex_count_solved_inside_poa_sla}/nullif(${count_solved_tickets},0) ;;
+    drill_fields: [ticket_detail*]
+    value_format_name: percent_1
+  }
+
+  measure: ex_pct_solved_outside_poa_sla {
+    group_label: "HRX measures"
+    label: "% solved outside POA SLA"
+    type: number
+    sql: 1.00 * ${ex_count_solved_outside_poa_sla}/nullif(${count_solved_tickets},0) ;;
+    drill_fields: [ticket_detail*]
+    value_format_name: percent_1
+  }
+
+  # measures - solved inside/outside GP Deposit SLA
+  measure: ex_count_solved_inside_gp_deposit_sla {
+    group_label: "HRX measures"
+    label: "Count Distinct solved inside GP Deposit SLA"
+    type: count_distinct
+    filters: {
+      field: ex_is_solved_inside_gp_deposit_sla
+      value: "Yes"
+    }
+    sql: ${id};;
+    drill_fields: [ticket_detail*]
+    description: "Count tickets solved inside GP Deposit SLA (24h)."
+  }
+
+  measure: ex_count_solved_outside_gp_deposit_sla {
+    group_label: "HRX measures"
+    label: "Count Distinct solved outside GP Deposit SLA"
+    type: count_distinct
+    filters: {
+      field: ex_is_solved_inside_gp_deposit_sla
+      value: "No"
+    }
+    sql: ${id};;
+    drill_fields: [ticket_detail*]
+    description: "Count tickets solved outside GP Deposit SLA (24h)."
+  }
+
+  measure: ex_pct_solved_inside_gp_deposit_sla {
+    group_label: "HRX measures"
+    label: "% solved inside GP Deposit SLA"
+    type: number
+    sql: 1.00 * ${ex_count_solved_inside_gp_deposit_sla}/nullif(${count_solved_tickets},0) ;;
+    drill_fields: [ticket_detail*]
+    value_format_name: percent_1
+  }
+
+  measure: ex_pct_solved_outside_gp_deposit_sla {
+    group_label: "HRX measures"
+    label: "% solved outside GP Deposit SLA"
+    type: number
+    sql: 1.00 * ${ex_count_solved_outside_gp_deposit_sla}/nullif(${count_solved_tickets},0) ;;
+    drill_fields: [ticket_detail*]
+    value_format_name: percent_1
+  }
+
+  # measures - solved inside/outside Quotes SLA
+  measure: ex_count_solved_inside_quotes_sla {
+    group_label: "HRX measures"
+    label: "Count Distinct solved inside Quotes SLA"
+    type: count_distinct
+    filters: {
+      field: ex_is_solved_inside_quotes_sla
+      value: "Yes"
+    }
+    sql: ${id};;
+    drill_fields: [ticket_detail*]
+    description: "Count tickets solved inside Quotes SLA (30min)."
+  }
+
+  measure: ex_count_solved_outside_quotes_sla {
+    group_label: "HRX measures"
+    label: "Count Distinct solved outside Quotes SLA"
+    type: count_distinct
+    filters: {
+      field: ex_is_solved_inside_quotes_sla
+      value: "No"
+    }
+    sql: ${id};;
+    drill_fields: [ticket_detail*]
+    description: "Count tickets solved outside Quotes SLA (30min)."
+  }
+
+  measure: ex_pct_solved_inside_quotes_sla {
+    group_label: "HRX measures"
+    label: "% solved inside Quotes SLA"
+    type: number
+    sql: 1.00 * ${ex_count_solved_inside_quotes_sla}/nullif(${count_solved_tickets},0) ;;
+    drill_fields: [ticket_detail*]
+    value_format_name: percent_1
+  }
+
+  measure: ex_pct_solved_outside_quotes_sla {
+    group_label: "HRX measures"
+    label: "% solved outside Quotes SLA"
+    type: number
+    sql: 1.00 * ${ex_count_solved_outside_quotes_sla}/nullif(${count_solved_tickets},0) ;;
+    drill_fields: [ticket_detail*]
+    value_format_name: percent_1
+  }
+
 # measures - first solved inside/outside SLA
   measure: ex_count_first_solved_inside_sla {
     group_label: "HRX measures"
@@ -4406,6 +4541,27 @@ view: +tickets {
     type: yesno
     sql: ${ex_hours_to_solve} <= 24 * 5 and ${is_solved} = true;;
     description: "EX ticket is solved within SLA (5d)."
+  }
+
+  dimension: ex_is_solved_inside_poa_sla {
+    group_label: "HRX dimensions"
+    type: yesno
+    sql: ${ex_hours_to_solve} <= 3 and ${is_solved} = true;;
+    description: "EX ticket is solved within POA SLA (3h)."
+  }
+
+  dimension: ex_is_solved_inside_gp_deposit_sla {
+    group_label: "HRX dimensions"
+    type: yesno
+    sql: ${ex_hours_to_solve} <= 24 and ${is_solved} = true;;
+    description: "EX ticket is solved within GP Deposit SLA (24h)."
+  }
+
+  dimension: ex_is_solved_inside_quotes_sla {
+    group_label: "HRX dimensions"
+    type: yesno
+    sql: ${ex_hours_to_solve} <= 0.5 and ${is_solved} = true;;
+    description: "EX ticket is solved within GP Deposit SLA (30min)."
   }
 
   dimension: ex_is_first_solved_inside_sla {

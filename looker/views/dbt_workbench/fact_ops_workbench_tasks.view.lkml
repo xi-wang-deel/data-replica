@@ -164,18 +164,25 @@ view: fact_ops_workbench_tasks {
     description: "The number of tasks that breached SLA"
     value_format_name: decimal_0
   }
+  measure: count_source_types {
+    type: count_distinct
+    sql: ${source_type};;
+    drill_fields: [drill_details*]
+    description: "The number of distinct source types"
+    value_format_name: decimal_0
+  }
   measure: avg_handling_time {
     type: average
-    sql: datediff(minutes, ${moved_in_progress_raw}, ${completed_raw});;
+    sql: datediff(minutes, ${assigned_raw}, ${completed_raw});;
     drill_fields: [drill_details*]
-    description: "Time case was under IN PROGRESS till DONE status in minutes"
+    description: "Time case was first assigned till DONE status in minutes"
     value_format_name: decimal_0
   }
   measure: avg_handling_time_excluding_on_hold {
     type: average
-    sql: datediff(minutes, ${moved_in_progress_raw}, ${completed_raw}) - coalesce(${time_on_hold_minutes}, 0);;
+    sql: datediff(minutes, ${assigned_raw}, ${completed_raw}) - coalesce(${time_on_hold_minutes}, 0);;
     drill_fields: [drill_details*]
-    description: "Time case was under IN PROGRESS till DONE status excluding time task was in ON_HOLD status in minutes"
+    description: "Time case was first assigned till DONE status excluding time task was in ON_HOLD status in minutes"
     value_format_name: decimal_0
   }
   measure: avg_resolution_time {
