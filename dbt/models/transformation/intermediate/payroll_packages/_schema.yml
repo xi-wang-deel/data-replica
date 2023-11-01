@@ -11,6 +11,13 @@ models:
       Intermediate model at package_id level for transforming and joining payroll package data from different databases
 
     columns:
+      - name: payroll_package_id
+        description: |
+          {{ doc("stg_deel_public__payroll_packages__payroll_package_id") }}
+        tests:
+          - not_null
+          - unique
+
       - name: global_general_ledger_report_template_id
         description: |
           {{ doc("stg_deel_employment__global_ledger_reports__global_general_ledger_report_template_id") }}
@@ -30,13 +37,6 @@ models:
       - name: payroll_event_id
         description: |
           {{ doc("stg_deel_public__payroll_packages__payroll_event_id") }}
-
-      - name: payroll_package_id
-        description: |
-          {{ doc("stg_deel_public__payroll_packages__payroll_package_id") }}
-        tests:
-          - not_null
-          - unique
 
       - name: rejecter_id
         description: |
