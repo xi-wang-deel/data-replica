@@ -79,6 +79,43 @@ final as (
             or datediff(month, lag(activity_month, 1) over (partition by organization_id order by activity_month asc), activity_month) != 1)
             as has_new_1st_active_integration,
 
+        --Integration type specific booleans
+        count(distinct iff(
+            ats_integration is not null and activity_type = 'activated'
+            or (ats_integration is not null and activity_type = 'integrated' and activity_month >= activated_at_month),
+            integration_id, null
+        )) > 0 as has_active_ats_integration,
+        count(distinct iff(
+            bookkeeping_integration is not null and activity_type = 'activated'
+            or (bookkeeping_integration is not null and activity_type = 'integrated' and activity_month >= activated_at_month),
+            integration_id, null
+        )) > 0 as has_active_bookkeeping_integration,
+        count(distinct iff(
+            communications_integration is not null and activity_type = 'activated'
+            or (communications_integration is not null and activity_type = 'integrated' and activity_month >= activated_at_month),
+            integration_id, null
+        )) > 0 as has_active_communications_integration,
+        count(distinct iff(
+            expense_integration is not null and activity_type = 'activated'
+            or (expense_integration is not null and activity_type = 'integrated' and activity_month >= activated_at_month),
+            integration_id, null
+        )) > 0 as has_active_expense_integration,
+        count(distinct iff(
+            hris_integration is not null and activity_type = 'activated'
+            or (hris_integration is not null and activity_type = 'integrated' and activity_month >= activated_at_month),
+            integration_id, null
+        )) > 0 as has_active_hris_integration,
+        count(distinct iff(
+            sso_integration is not null and activity_type = 'activated'
+            or (sso_integration is not null and activity_type = 'integrated' and activity_month >= activated_at_month),
+            integration_id, null
+        )) > 0 as has_active_sso_integration,
+        count(distinct iff(
+            calendar_integration is not null and activity_type = 'activated'
+            or (calendar_integration is not null and activity_type = 'integrated' and activity_month >= activated_at_month),
+            integration_id, null
+        )) > 0 as has_active_calendar_integration,
+
         -- Dates
         activity_month
 
