@@ -39,7 +39,6 @@ default_args = {
 
 
 def build_dbt_models(**context):
-    dag_id = context["task_instance"].dag_id
     command = f"dbt --use-experimental-parser build -s tag:hourly {DBT_CONFIG} "
     returncode, output = exe_cmd(command)
     log_output(output, "info")

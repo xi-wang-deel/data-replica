@@ -74,6 +74,7 @@ final as (
         count_contracts_active_shield,
         count_contracts_active_gp,
         count_contracts_active_hris,
+        count_contracts_active_peo,
         count_contracts_active_created_last6m,
         count_contracts_payg_no_work,
         count_terminations_eor_requested_last30d,
