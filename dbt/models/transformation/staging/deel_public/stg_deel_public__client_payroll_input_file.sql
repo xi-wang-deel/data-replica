@@ -19,7 +19,6 @@ with final as (
         payroll_event_external_id,
         payroll_automation_external_id,
 
-
         -- strings
         file_name,
         description as file_description,
@@ -31,15 +30,12 @@ with final as (
         -- numerics
         -- booleans
         -- dates
-
         -- timestamps
         created_at,
         updated_at,
         deleted_at
 
-
         -- Semi-structured data
-
 
     from {{ source('deel_public', 'client_payroll_input_file') }}
     where _fivetran_deleted = false
