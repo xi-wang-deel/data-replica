@@ -79,7 +79,7 @@ final as (
     select
         -- IDs
         eps.payslip_id,
-        coalesce(ee_eor.contract_oid, ee_gp.contract_oid) as contract_oid,
+        ee.contract_oid,
         eps.payroll_package_id,
         eps.payroll_event_external_id,
         eps.eor_contract_id,
@@ -154,29 +154,16 @@ final as (
         eps.uploaded_at,
         pa.bot_approved_at,
         pa.manual_approved_at,
-        coalesce(
-            lp_eor.last_published_payslip_uploaded_at,
-            lp_gp.last_published_payslip_uploaded_at,
-            lp_peo.last_published_payslip_uploaded_at,
-            lp_hris.last_published_payslip_uploaded_at
-        ) as last_published_payslip_uploaded_at,
+        lp.last_published_payslip_uploaded_at,
         calendar_comparison.expected_payslips_published_date
 
     from payslips as eps
-        left join last_published as lp_eor
-            on eps.eor_contract_id = lp_eor.contract_id
-        left join last_published as lp_gp
-            on eps.global_payroll_contract_id = lp_gp.contract_id
-        left join last_published as lp_peo
-            on eps.peo_contract_id = lp_peo.contract_id
-        left join last_published as lp_hris
-            on eps.hris_contract_id = lp_hris.contract_id
+        left join last_published as lp
+            on coalesce(eps.eor_contract_id, eps.global_payroll_contract_id, eps.peo_contract_id, eps.hris_contract_id) = lp.contract_id
         left join payroll_packages as pp
             on eps.payroll_package_id = pp.payroll_package_id
-        left join employment as ee_eor
-            on eps.eor_contract_id = ee_eor.eor_contract_id
-        left join employment as ee_gp
-            on eps.global_payroll_contract_id = ee_gp.gp_contract_id
+        left join employment as ee
+            on coalesce(eps.eor_contract_id, eps.global_payroll_contract_id) = coalesce(ee.eor_contract_id, ee.gp_contract_id)
         left join payslip_approval as pa
             on eps.payslip_id = pa.payslip_id
         left join calendar_comparison
