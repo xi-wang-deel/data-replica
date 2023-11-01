@@ -15,6 +15,7 @@ with final as (
         contract_requirement_id,
         profile_id,
         contract_id,
+        profile_created_at,
         company_type,
         country,
         has_required_docs,

@@ -16,7 +16,8 @@ with dim_organization_document_status as (
 submitted_documents as (
     select
         organization_id,
-        count(distinct legal_entity_document_submissions_id) as total_submitted_documents
+        count(distinct legal_entity_document_submissions_id) as total_submitted_documents,
+        count(distinct case when status = 'APPROVED' then legal_entity_document_submissions_id end) as total_approved_documents
     from
         dim_organization_document_status
     group by
@@ -37,8 +38,10 @@ final as (
     select
         sd.organization_id,
         sd.total_submitted_documents,
+        sd.total_approved_documents,
         rd.total_required_documents,
-        coalesce(sd.total_submitted_documents = rd.total_required_documents, false) as are_all_documents_submitted
+        coalesce(sd.total_submitted_documents = rd.total_required_documents, false) as are_all_documents_submitted,
+        coalesce(sd.total_approved_documents = rd.total_required_documents, false) as are_all_documents_approved
     from
         submitted_documents as sd
         inner join required_documents as rd

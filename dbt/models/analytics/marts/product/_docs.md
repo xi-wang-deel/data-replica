@@ -103,3 +103,27 @@ reason why documents were (re)submitted
 {% docs dim_organization_document_status__legal_entity_document_requirement_checks_created_at %}
 ""
 {% enddocs %}
+
+{% docs dim_organization_document_status__check_type %}
+indicates the type of check	
+{% enddocs %}
+
+{% docs dim_organization_document_status__legal_entity_document_requirements_published_at %}
+when the requirement was published
+{% enddocs %}
+
+{% docs dim_organization_document_status__legal_entity_document_requirements_applicable_stage %}
+the moment that the requirement is applicable
+{% enddocs %}
+
+{% docs dim_organization_document_status__target_entities %}
+what legal entities will receive the requirement
+{% enddocs %}
+
+{% docs dim_organization_document_status__enabled_submitters %}
+who is allowed to submit the documents
+{% enddocs %}
+
+{% docs dim_organization_document_status__legal_entity_document_submission_created_at %}
+timestamp for submission creation
+{% enddocs %}

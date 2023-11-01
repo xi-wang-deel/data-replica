@@ -236,9 +236,29 @@ models:
         description: |
           {{ doc("dim_organization_document_status__does_require_submission") }}
 
+      - name: enabled_submitters
+        description: |
+          {{ doc("dim_organization_document_status__enabled_submitters") }}
+
+      - name: target_entities
+        description: |
+          {{ doc("dim_organization_document_status__target_entities") }}
+
+      - name: legal_entity_document_requirements_applicable_stage
+        description: |
+          {{ doc("dim_organization_document_status__legal_entity_document_requirements_applicable_stage") }}
+
+      - name: legal_entity_document_requirements_published_at
+        description: |
+          {{ doc("dim_organization_document_status__legal_entity_document_requirements_published_at") }}
+
       - name: is_checked
         description: |
           {{ doc("dim_organization_document_status__is_checked") }}
+
+      - name: check_type
+        description: |
+          {{ doc("dim_organization_document_status__check_type") }}
 
       - name: legal_entity_document_requirement_checks_description
         description: |
@@ -283,3 +303,7 @@ models:
       - name: legal_entity_document_requirement_checks_created_at
         description: |
           {{ doc("dim_organization_document_status__legal_entity_document_requirement_checks_created_at") }}
+
+      - name: legal_entity_document_submission_created_at
+        description: |
+          {{ doc("dim_organization_document_status__legal_entity_document_submission_created_at") }}

@@ -32,17 +32,23 @@ with final as (
         ledr.template_file_id as legal_entity_document_requirements_template_file_id,
         ledr.name as legal_entity_document_requirements_name,
         ledr.product_type as legal_entity_document_requirements_product_type,
+        ledr.ownership_email as legal_entity_document_requirements_ownership_email,
         ledr.is_approval_required,
         ledr.is_submission_required,
-        ledr.ownership_email as legal_entity_document_requirements_ownership_email,
+        ledr.enabled_submitters,
+        ledr.target_entities,
+        ledr.applicable_at as legal_entity_document_requirements_applicable_stage,
+        ledr.published_at as legal_entity_document_requirements_published_at,
         ledsc.description as legal_entity_document_submission_checks_description,
+        ledsc.check_type,
         ledsc.is_checked,
         ledsf.file_id,
         leds.reviewed_by_user_id,
         leds.submitted_by_profile_id,
         leds.submission_reason,
         leds.rejection_reason,
-        leds.status
+        leds.status,
+        leds.created_at as legal_entity_document_submission_created_at
 
     from {{ ref("stg_deel_public__legal_entities") }} as le
         inner join {{ ref("stg_deel_public__legal_entity_document_submissions") }} as leds
@@ -60,4 +66,5 @@ with final as (
     where le.organization_id is not null
 )
 
-select * from final
+select *
+from final

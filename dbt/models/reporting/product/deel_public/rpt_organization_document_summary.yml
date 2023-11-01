@@ -22,6 +22,10 @@ models:
         description: |
           {{ doc("rpt_organization_document_summary__are_all_documents_submitted")}} 
 
+      - name: are_all_documents_approved
+        description: |
+          {{ doc("rpt_organization_document_summary__are_all_documents_approved")}} 
+
       - name: total_required_documents
         description: |
           {{ doc("rpt_organization_document_summary__total_required_documents")}} 
@@ -29,4 +33,8 @@ models:
       - name: total_submitted_documents
         description: |
           {{ doc("rpt_organization_document_summary__total_submitted_documents")}} 
+
+      - name: total_approved_documents
+        description: |
+          {{ doc("rpt_organization_document_summary__total_approved_documents")}} 
 

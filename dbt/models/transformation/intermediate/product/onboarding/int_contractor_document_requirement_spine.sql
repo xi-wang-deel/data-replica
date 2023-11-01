@@ -36,7 +36,7 @@ passport_requirement_country_cross_join as (
         rs.is_required_in_30_days,
         rs.description
     from requirement_spine as rs
-    cross join {{ ref('dim_country') }} as c
+        cross join {{ ref('dim_country') }} as c
     where rs.contract_requirement_id = '1'
 ),
 
@@ -67,7 +67,8 @@ profiles as (
             when company_type = 'individual' then tax_residence_country
             else country
         end as country,
-        company_type
+        company_type,
+        created_at as profile_created_at
     from {{ ref('stg_deel_public__profile') }}
     where profile_type in ('contractor')
 ),
@@ -75,6 +76,7 @@ profiles as (
 profiles_with_contracts as (
     select
         p.profile_id,
+        p.profile_created_at,
         c.contract_id,
         c.has_required_docs,
         c.is_active_now,
@@ -84,7 +86,7 @@ profiles_with_contracts as (
     from
         profiles as p
         left join {{ ref('stg_deel_public__contract') }} as c
-            on c.contractor_profile_id = p.profile_id
+            on p.profile_id = c.contractor_profile_id
     where
         c.contract_type_group != 'eor'
 ),
@@ -103,7 +105,7 @@ profile_file_join as (
     from
         profiles as p
         left join {{ ref('stg_deel_public__contractor_files') }} as cf
-            on cf.profile_id = p.profile_id
+            on p.profile_id = cf.profile_id
 ),
 
 profile_requirement_cross_join as (
@@ -111,6 +113,7 @@ profile_requirement_cross_join as (
         rs.contract_requirement_id,
         p.profile_id,
         p.contract_id,
+        p.profile_created_at,
         p.company_type,
         p.country,
         p.has_required_docs,
@@ -119,8 +122,9 @@ profile_requirement_cross_join as (
     from
         profiles_with_contracts as p
         cross join requirement_spine_for_cross_join as rs
-            where p.country = rs.country
-            and p.company_type = rs.type
+    where
+        p.country = rs.country
+        and p.company_type = rs.type
 ),
 
 final as (
@@ -129,6 +133,7 @@ final as (
         prc.contract_requirement_id,
         prc.profile_id,
         prc.contract_id,
+        prc.profile_created_at,
         prc.company_type,
         prc.country,
         prc.has_required_docs,
@@ -149,10 +154,11 @@ final as (
     from
         profile_requirement_cross_join as prc
         left join requirement_spine as rs
-            on rs.contract_requirement_id = prc.contract_requirement_id
+            on prc.contract_requirement_id = rs.contract_requirement_id
         left join profile_file_join as pf
-            on pf.requirement_id = prc.contract_requirement_id
-            and pf.profile_id = prc.profile_id
+            on
+                prc.contract_requirement_id = pf.requirement_id
+                and prc.profile_id = pf.profile_id
 )
 
 select *
