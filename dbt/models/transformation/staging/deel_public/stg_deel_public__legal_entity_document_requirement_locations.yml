@@ -11,16 +11,17 @@ models:
         This model is for staging the records from the deel_public.legal_entity_document_requirement_locations source.
 
     columns:
-      - name: legal_entity_document_requirement_id
-        description: |
-          {{ doc("stg_deel_public__legal_entity_document_requirement_locations__legal_entity_document_requirement_id")}} 
-        tests:
-          - unique
-          - not_null
 
       - name: legal_entity_document_requirement_locations_id
         description: |
           {{ doc("stg_deel_public__legal_entity_document_requirement_locations__legal_entity_document_requirement_locations_id")}} 
+        tests:
+          - unique
+          - not_null
+
+      - name: legal_entity_document_requirement_id
+        description: |
+          {{ doc("stg_deel_public__legal_entity_document_requirement_locations__legal_entity_document_requirement_id")}} 
 
       - name: country
         description: |
