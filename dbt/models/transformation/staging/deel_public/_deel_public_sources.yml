@@ -226,3 +226,4 @@ sources:
       - name: legal_entity_document_submission_files
       - name: worker_document_submissions
       - name: worker_document_signatures
+      - name: client_payroll_input_file
