@@ -210,5 +210,11 @@ explore: fact_gp_payroll_cycles {
     fields: [dim_organization.company_name]
   }
 
+  join: dim_gp_client_input_files {
+    view_label: "GP Client Upload Files"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${fact_gp_payroll_cycles.payroll_event_id} = ${dim_gp_client_input_files.payroll_event_external_id} ;;
+  }
 
 }
