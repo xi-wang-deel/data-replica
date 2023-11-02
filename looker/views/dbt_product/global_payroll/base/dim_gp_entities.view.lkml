@@ -124,9 +124,16 @@ view: dim_gp_entities {
 
   dimension: time_to_onboard_entity_days {
     group_label: "Entity Information"
-    description: "Indicates if Entity onboarding time in business days. Defined as time from Entity payroll setting record creation to first employee payroll cycle."
+    description: "Indicates Entity onboarding time in days. Defined as time from Entity payroll setting record creation to first employee payroll cycle."
     type: number
     sql: ${TABLE}."TIME_TO_ONBOARD_ENTITY_DAYS" ;;
+  }
+
+  dimension: time_to_onboard_client_days {
+    group_label: "Entity Information"
+    description: "Indicates Client onboarding time in days. Defined as time from GP MSA upload to Deel Platform to first employee payroll cycle."
+    type: number
+    sql: ${TABLE}."TIME_TO_ONBOARD_CLIENT_DAYS" ;;
   }
 
   dimension_group: created {

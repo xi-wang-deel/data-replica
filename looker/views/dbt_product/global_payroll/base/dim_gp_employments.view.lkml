@@ -118,6 +118,11 @@ view: dim_gp_employments {
     sql: ${TABLE}."WAS_CREATED_VIA_INTEGRATION" ;;
   }
 
+  dimension: was_created_via_mass_upload {
+    type: yesno
+    sql: ${TABLE}."WAS_CREATED_VIA_MASS_UPLOAD" ;;
+  }
+
   dimension_group: first_cycle_generated_start {
     type: time
     timeframes: [

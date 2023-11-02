@@ -54,6 +54,17 @@ payment_method_update as (
     group by 1
 ),
 
+organization_msa_upload_timestamp as ( -- note: msa is signed at organization / client level, not entity
+    select
+        organization_id,
+        min(created_at) as gp_msa_uploaded_at
+    from {{ ref('dim_public_files') }}
+    where
+        process_type = 'msa'
+        and organization_id is not null
+    group by 1
+),
+
 final as (
     select
         -- IDs
@@ -82,10 +93,11 @@ final as (
         -- Numerics
         active_payroll_event.open_payroll_events,
 
-        -- Dates
+        -- Timestamps
         payment_method_update.switched_to_deel_payment_at,
         gp_entity_settings.created_at as gp_enabled_at,
         first_cycle.first_payroll_cycle_generated_at,
+        msa.gp_msa_uploaded_at,
         case
             when first_cycle.first_payroll_cycle_generated_at is not null
                 then timestampdiff(hour, gp_entity_settings.created_at, first_cycle.first_payroll_cycle_generated_at)
@@ -97,6 +109,13 @@ final as (
                 then time_to_onboard_entity_hours_raw / 24
             else 0
         end, 2) as time_to_onboard_entity_days,
+        iff(is_first_onboarded_entity = true, timestampdiff(hour, msa.gp_msa_uploaded_at, first_cycle.first_payroll_cycle_generated_at), null)
+            as time_to_onboard_client_hours_raw,
+        round(case
+            when time_to_onboard_client_hours_raw >= 0
+                then time_to_onboard_client_hours_raw / 24
+            else 0
+        end, 2) as time_to_onboard_client_days,
         entities.created_at,
         entities.updated_at,
         gp_entity_settings.deactivated_at,
@@ -116,6 +135,8 @@ final as (
             on gp_entity_settings.payroll_legal_entity_id = first_cycle.payroll_legal_entity_id
         left join entities_w_active_payroll_event as active_payroll_event
             on gp_entity_settings.payroll_legal_entity_id = active_payroll_event.payroll_legal_entity_id
+        left join organization_msa_upload_timestamp as msa
+            on entities.organization_id = msa.organization_id
         left join count_entities as entity_count
 )
 

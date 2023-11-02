@@ -107,6 +107,7 @@ final as (
         gp_employments.is_registered_by_icp,
         coalesce(ll.last_login_at is not null, false) as has_employee_profile_logged_in,
         gpeo.was_created_via_integration,
+        gpeo.was_created_via_mass_upload,
         coalesce(
             row_number() over (partition by gp_contracts.contractor_profile_id order by gp_contracts.created_at asc) = 1,
             false
