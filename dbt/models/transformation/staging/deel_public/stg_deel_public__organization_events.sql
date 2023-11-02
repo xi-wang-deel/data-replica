@@ -21,7 +21,9 @@ with final as (
         _fivetran_synced,
         profile_id
     from {{ source('deel_public', 'organization_events') }}
-    where _fivetran_deleted = false
+    where
+        _fivetran_deleted = false
+        and {{ filter_out_test_org_id('organization_id') }}
 )
 
 select *

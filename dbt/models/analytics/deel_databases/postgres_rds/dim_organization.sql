@@ -407,7 +407,6 @@ final as (
         base_organization.engage_billing_status,
         base_organization.is_offboarding_fee_waived,
         base_organization.is_auto_billing_enabled,
-        base_organization.has_insights_enabled,
         base_organization.is_organization_churned_vitally,
         connected_integrations.has_integration,
         connected_integrations.has_active_integration,
@@ -418,6 +417,14 @@ final as (
         iff(contracts_input.eor_contracts_healthcare_offered_count > 0, true, false) as was_eor_healthcare_ever_offered,
         base_organization.is_tfour_release,
         base_organization.is_using_api,
+        -- Booleans - Product Activation
+        base_organization.has_api_enabled,
+        base_organization.has_insights_enabled,
+        base_organization.is_deel_hr_enabled,
+        base_organization.is_global_payroll_enabled,
+        base_organization.is_deel_engage_enabled,
+        base_organization.is_deel_peo_enabled,
+        base_organization.is_deel_shield_enabled,
 
         -- Dates
         base_organization.first_payment_date_including_deposits,
@@ -437,7 +444,13 @@ final as (
         base_organization.msa_client_first_signature_timestamp,
         sf_account_active_accounts.target_first_payment_date as pts_target_first_payment_date,
         base_organization.churn_predicted_at,
-        coalesce(first_date_for_organization.first_org_date, base_organization.created_at) as created_date
+        coalesce(first_date_for_organization.first_org_date, base_organization.created_at) as created_date,
+        -- Timestamps - Product Activation
+        base_organization.deel_hr_last_enabled_at,
+        base_organization.global_payroll_last_enabled_at,
+        base_organization.deel_engage_last_enabled_at,
+        base_organization.deel_peo_last_enabled_at,
+        base_organization.deel_shield_last_enabled_at
 
         -- Semi Structured Data
 

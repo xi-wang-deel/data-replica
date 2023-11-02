@@ -1081,8 +1081,8 @@ models:
 
   - name: dim_organization
     description:  |
-      Data Owner: Elijah Evans, Platform Team
-      Slack Channel ID: C05B5SLE8CX
+      Data Owner: Elijah Evans, Analytics Engineering Team
+      Slack Channel ID: C053J8H89K2
       
       Table with dimensions for the Deel organizations. Organizations can have multiple entities.
     columns:
@@ -1505,6 +1505,27 @@ models:
       - name: ever_had_active_integration
         description: "True if organization has ever 1+ activated integrations, but it could be deleted."
 
+      - name: has_api_enabled
+        description: "True if organization has API feature enabled on Platform"
+
+      - name: has_insights_enabled
+        description: "True if organization has Deel Insights feature enabled on Platform"
+
+      - name: is_deel_hr_enabled
+        description: "True if organization has Deel HR enabled on Platform, as displayed in Product Activation tab in Admin"
+
+      - name: is_global_payroll_enabled
+        description: "True if organization has Global Payroll enabled on Platform, as displayed in Product Activation tab in Admin"
+
+      - name: is_deel_engage_enabled
+        description: "True if organization has Deel Engage enabled on Platform, as displayed in Product Activation tab in Admin"
+
+      - name: is_deel_peo_enabled
+        description: "True if organization has PEO enabled on Platform, as displayed in Product Activation tab in Admin"
+
+      - name: is_deel_shield_enabled
+        description: "True if organization has Shield enabled on Platform, as displayed in Product Activation tab in Admin"
+
       - name: is_fake_org
         description: "True/False - organizations with revenue generated only in one month, lower than $10, from domains listed by Shuo"
 
@@ -1583,6 +1604,20 @@ models:
       - name: created_date
         description: "Timestamp of the creation of the organization in Deel"
 
+      - name: deel_hr_last_enabled_at
+        description: "Timestamp for when Deel HR was enabled for the Organization, as shown in Product Activation tab in Admin"
+
+      - name: global_payroll_last_enabled_at
+        description: "Timestamp for when Global Payroll was enabled for the Organization, as shown in Product Activation tab in Admin"
+
+      - name: deel_engage_last_enabled_at
+        description: "Timestamp for when Deel Engage was enabled for the Organization, as shown in Product Activation tab in Admin"
+
+      - name: deel_peo_last_enabled_at
+        description: "Timestamp for when PEO was enabled for the Organization, as shown in Product Activation tab in Admin"
+
+      - name: deel_shield_last_enabled_at
+        description: "Timestamp for when Shield was enabled for the Organization, as shown in Product Activation tab in Admin"
 
   - name: dim_profile
     description: |

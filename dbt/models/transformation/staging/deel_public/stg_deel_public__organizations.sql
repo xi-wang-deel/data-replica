@@ -33,8 +33,9 @@ with final as (
         hris_access_status_changed_at as deel_hr_access_status_changed_at,
         offboarding_fee_waived as is_offboarding_fee_waived,
         is_insights_enabled as has_insights_enabled,
+        is_api_enabled as has_api_enabled,
         -- Dates
-        -- Timestasmps
+        -- Timestamps
         createdat as created_at,
         updatedat as updated_at
     from {{ source('deel_public', 'organizations') }}
