@@ -40,7 +40,8 @@ with final as (
     from {{ source('deel_public', 'client_payroll_input_file') }}
     where
         _fivetran_deleted = false
-        and legal_entity_id != '68285' or file_name ilike '%test%' -- removing test from database
+        and legal_entity_id != '68285' -- removing test from database
+        and file_name not ilike '%test%'
 )
 
 select *
