@@ -60,7 +60,11 @@ reconciliation_invoices_agg as (
         count(distinct deel_platform_type) as count_deel_platform_type,
         array_agg(distinct reconciliation_id) as array_reconciliation_id,
         array_size(array_reconciliation_id) as array_size_reconciliation_id,
-        array_reconciliation_id[0] as reconciliation_id
+        array_reconciliation_id[0] as reconciliation_id,
+        array_agg(distinct netsuite_journal_entry_id) as array_netsuite_journal_entry_id,
+        array_netsuite_journal_entry_id[0] as netsuite_journal_entry_id,
+        array_agg(distinct financial_transaction_id) as array_financial_transaction_id,
+        array_financial_transaction_id[0] as financial_transaction_id
 
     from {{ ref('int_reconciliation_invoices') }}
     where invoice_id is not null
@@ -84,6 +88,8 @@ tms_base_table as (
         tmt.total_cashin_usd * transaction_ratio as total_cashin_usd,
         ria.total_reconciliations,
         ria.reconciliation_id,
+        ria.netsuite_journal_entry_id,
+        ria.financial_transaction_id,
         ria.has_invoice_more_than_1_reconciliation
 
     from tms_reconciliations_invoices as tmt
@@ -120,6 +126,8 @@ final as (
         i.client_profile_id,
         i.organization_id,
         t.financial_account_id,
+        t.financial_transaction_id,
+        t.netsuite_journal_entry_id,
         t.reconciliation_id,
         -- Strings
         i.payment_method,

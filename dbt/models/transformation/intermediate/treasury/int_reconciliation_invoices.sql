@@ -25,7 +25,9 @@ final as (
     select
         reconciliations.deel_platform_id,
         transactions.financial_account_id,
+        transactions.financial_transaction_id,
         reconciliations.reconciliation_id,
+        reconciliations.netsuite_journal_entry_id,
         iff(reconciliations.deel_platform_type = 'Invoice', reconciliations.deel_platform_id, payment_transaction.invoice_id) as invoice_id,
         reconciliations.deel_platform_type,
         transactions.fee as transactions_fees,
@@ -54,7 +56,9 @@ select
     {{ dbt_utils.surrogate_key(['deel_platform_id','financial_account_id','invoice_id', 'reconciliation_id']) }} as reconciliation_invoice_id,
     deel_platform_id,
     financial_account_id,
+    financial_transaction_id,
     invoice_id,
+    netsuite_journal_entry_id,
     reconciliation_id,
     -- Strings
     deel_platform_type,
