@@ -651,18 +651,6 @@ models:
       - name: deleted_at
         description: "Contract draft deletion date"
 
-  - name: fact_hofy_equipments
-    description: >
-      Owner: Guillermo Garcia
-      Main table for hofy equipment contracts.
-
-    columns:
-      - name: hofy_equipment_id
-        description: Technical id
-        tests:
-          - unique
-          - not_null
-
   - name: fact_invoices
     description: >
       Main invoices table, containts both child and parent invoices.

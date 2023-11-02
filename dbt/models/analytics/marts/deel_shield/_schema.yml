@@ -217,7 +217,7 @@ models:
       - name: created_at
         description: |
 
-  - name: shield_agreements_data
+  - name: shield_agreement_data
     description: |
       Data Owner: Isin Pesch, Contractor Data Team
       
@@ -225,7 +225,7 @@ models:
 
       DEV Owner: Hansel Mendoza, Shield Team
 
-      Final model of the deel_public.shield_agreements source.
+      Final model of the deel_public.shield_agreement source.
 
     columns:
       - name: shield_agreement_id
