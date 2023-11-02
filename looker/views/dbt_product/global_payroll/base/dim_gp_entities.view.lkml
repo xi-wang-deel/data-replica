@@ -115,11 +115,25 @@ view: dim_gp_entities {
     sql: ${TABLE}."IS_P90" ;;
   }
 
-   dimension: is_first_onboarded_entity {
+  dimension: is_first_onboarded_entity {
     group_label: "Entity Information"
     description: "Indicates if this was the first entity onboarded for the organization"
     type: yesno
     sql: ${TABLE}."IS_FIRST_ONBOARDED_ENTITY" ;;
+  }
+
+  dimension: was_onboarded_with_existing_payroll_provider {
+    group_label: "Entity Information"
+    description: "Indicates if this entity was onboarded with an existing payroll provider"
+    type: yesno
+    sql: ${TABLE}."WAS_ONBOARDED_WITH_EXISTING_PAYROLL_PROVIDER" ;;
+  }
+
+  dimension: has_allowed_gp_employee_app_access {
+    group_label: "Entity Information"
+    description: "Indicates if this entity enabled GP employees access to Deel App"
+    type: yesno
+    sql: ${TABLE}."HAS_ALLOWED_GP_EMPLOYEE_APP_ACCESS" ;;
   }
 
   dimension: time_to_onboard_entity_days {

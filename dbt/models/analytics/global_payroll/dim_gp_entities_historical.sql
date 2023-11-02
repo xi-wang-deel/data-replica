@@ -82,6 +82,8 @@ final as (
         gp_entity_settings.is_payroll_entity_setting_active,
         gp_entity_settings.has_embedded_payroll_enabled,
         gp_entity_settings.is_soft_gp_enabled,
+        entities.was_onboarded_with_existing_payroll_provider,
+        entities.has_allowed_gp_employee_app_access,
         active_entities.payroll_legal_entity_id is not null as is_payroll_entity_active,
         active_payroll_event.payroll_legal_entity_id is not null as has_active_payroll_events,
         gp_entity_settings.deactivated_at is not null as is_deactivated_entity,
