@@ -1,0 +1,48 @@
+-- stg_gainsight_deel__success_plan.sql
+
+{{
+  config(
+    materialized = 'view',
+    schema = 'gainsight_deel',
+    tags = ['bi_daily']
+  )
+}}
+
+with final as (
+    select
+        -- IDs
+        gsid as success_plan_id,
+        created_by_id as creator_id,
+        owner_id,
+        success_plan_type_id,
+        company_id,
+        status_id,
+
+        -- Strings
+        name as success_plan_name,
+
+        -- Numbers
+        closed_won_objective_count,
+        open_objective_count,
+        closed_lost_objective_count,
+        open_task_count,
+        total_objective_count,
+        closed_task_count,
+
+        -- Booleans
+        is_overdue,
+
+        -- Timestamps
+        start_date::date as start_date,
+        due_date::date as due_date,
+        created_date::date as created_date,
+
+        created_date as created_at,
+        _fivetran_synced
+
+    from {{ source('gainsight_customer_success', 'success_plan') }}
+    where _fivetran_deleted = false
+)
+
+select *
+from final
