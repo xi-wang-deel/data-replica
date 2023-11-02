@@ -15,13 +15,10 @@ with active_contracts as (
         contract.hris_profile_id,
         contract.contract_type_main,
         contract.contract_type_group,
-        b_team.organization_id
-    from {{ ref('stg_deel_public__contract') }} as contract
-        left join {{ ref('int_all_contracts_activation_dates') }} as activation_dates
-            on contract.contract_oid = activation_dates.contract_oid
-        left join {{ ref('base_team') }} as b_team
-            on contract.team_id = b_team.team_id
-    where activation_dates.is_active_now = true
+        contract.team_id,
+        contract.organization_id
+    from {{ ref('int_contracts') }} as contract
+    where contract.is_active_now = true
 ),
 
 all_organizations as (
@@ -100,20 +97,14 @@ equipments_per_contract as (
     group by 1
 ),
 
-autopay_per_contract as (
+autopay_per_team as (
     select
-        child_invoices.contract_id,
-        count(case when parent_invoices.autopay_rule_id in (6, 7) then 1 end) -- Payments from teams with autopay turned ON. If users have Autopayments enabled, payments will be automatically processed for invoices as they become pending payment.
-        / nullif(count(distinct child_invoices.invoice_id), 0) as autopay_invoice_rate
+        team.team_id,
+        team.is_auto_pay_enabled
     from
-        {{ ref('base_invoices') }} as parent_invoices
-        inner join {{ ref('base_invoices') }} as child_invoices
-            on parent_invoices.invoice_id = child_invoices.parent_invoice_id and child_invoices.contract_id > 0
+        {{ ref('base_team') }} as team
     where
-        parent_invoices.is_parent_invoice = true
-        and parent_invoices.is_paid = true
-        and date_trunc('month', parent_invoices.paid_at) = date_trunc('month', current_date())
-    group by 1
+        team.is_auto_pay_enabled = true
 ),
 
 documents_engagement_per_contract as (
@@ -172,7 +163,7 @@ aggregates as (
         coalesce(active_contracts_with_equipment / nullif(total_active_contracts, 0), 0) as pct_active_contracts_with_equipment,
 
         -- autopay - all contract types
-        count(case when apc.autopay_invoice_rate > 0 then ac.contract_id end) as active_contracts_with_autopay,
+        count(case when apt.is_auto_pay_enabled = true then ac.contract_id end) as active_contracts_with_autopay,
         coalesce(active_contracts_with_autopay / nullif(total_active_contracts, 0), 0) as pct_active_contracts_with_autopay,
 
         -- documents - all contract types
@@ -189,8 +180,8 @@ aggregates as (
 
         left join equipments_per_contract as epc
             on ac.contract_id = epc.contract_id
-        left join autopay_per_contract as apc
-            on ac.contract_id = apc.contract_id
+        left join autopay_per_team as apt
+            on ac.team_id = apt.team_id
         left join documents_engagement_per_contract as dpc
             on ac.contract_id = dpc.contract_id
 
