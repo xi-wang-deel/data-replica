@@ -85,6 +85,9 @@
             cli.name,
             eor.job_title,
             cli.country,
+            eor.is_onboarding_cancelled,
+            eor.onboarding_cancelled_at,
+            eor.cancellation_reason,
             eor.employee_nationality,
             eor.total_deposit_paid_usd,
             iff(eor.has_work_visa, 'Yes', 'No') as has_work_visa,
@@ -99,7 +102,7 @@
                 on eor.contract_id = fc.contract_id
             inner join {{ ref('dim_profile') }} as cli
                 on coalesce(fc.client_profile_id, fc.creator_profile_id) = cli.profile_id
-    -- add coalesce here as some eor contracts are not signed during the request period
+                -- add coalesce here as some eor contracts are not signed during the request period
     ),
 
     eor_signed as (
@@ -349,6 +352,26 @@
             ) as meta_data
         from eor_quotes as eq
         where eq.quote_requested_at is not null
+
+        union all
+
+        select
+            'EOR Contract Cancellation' as event,
+            eq.onboarding_cancelled_at::timestamp_tz as timestamp,
+            eq.organization_id,
+            eq.client_profile_id as profile_id,
+            eq.tech_id,
+            'https://admin.deel.network/contracts/' || eq.contract_oid || '/profile' as admin_link,
+            object_construct(
+                'Client Profile ID', eq.client_profile_id,
+                'Client Country', eq.country,
+                'Employee Nationality', eq.employee_nationality,
+                'Employee Profile ID', eq.profile_id,
+                'Contract OID', eq.contract_oid,
+                'Cancellation Reason', eq.cancellation_reason
+            ) as meta_data
+        from eor_quotes as eq
+        where eq.onboarding_cancelled_at is not null
 
         union all
 
