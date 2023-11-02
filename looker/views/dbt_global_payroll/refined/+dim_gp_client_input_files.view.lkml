@@ -8,6 +8,7 @@ view: +dim_gp_client_input_files {
       legal_entity_id,
       payroll_event_external_id,
       file_name,
+      file_description,
       file_status
     ]
   }

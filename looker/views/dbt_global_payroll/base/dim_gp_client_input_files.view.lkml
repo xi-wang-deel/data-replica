@@ -26,8 +26,30 @@ view: dim_gp_client_input_files {
       legal_entity_id,
       payroll_event_external_id,
       file_name,
+      file_description,
       file_status
     ]
+  }
+
+  parameter: date_granularity {
+    type: unquoted
+    default_value: "date"
+    allowed_value: {
+      label: "Date"
+      value: "date"
+    }
+    allowed_value: {
+      label: "Week"
+      value: "week"
+    }
+    allowed_value: {
+      label: "Month"
+      value: "month"
+    }
+    allowed_value: {
+      label: "Year"
+      value: "year"
+    }
   }
 
 #}
@@ -162,6 +184,20 @@ view: dim_gp_client_input_files {
     ]
     sql: ${TABLE}.deleted_at ;;
     description: "Timestamp of when the record was soft deleted"
+  }
+
+  dimension: dynamic_created_at {
+    type: string
+    label: "Dynamic Created At"
+    group_label: "Dynamic Dimension"
+    label_from_parameter: date_granularity
+    sql:
+      {% if date_granularity._parameter_value == "date" %} ${created_at_date}
+      {% elsif date_granularity._parameter_value == "week" %} ${created_at_week}
+      {% elsif date_granularity._parameter_value == "month" %} ${created_at_month}
+      {% elsif date_granularity._parameter_value == "year" %} ${created_at_year}
+      {% else %} ${created_at_date}
+      {% endif %};;
   }
 
 #}
