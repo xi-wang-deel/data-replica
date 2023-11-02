@@ -15,6 +15,11 @@ with invoice_data_client as (
     group by 1
 ),
 
+dim_signup_and_onboarding_steps as (
+    select {{ dbt_utils.star(ref('dim_signup_and_onboarding_steps')) }}
+    from {{ ref('dim_signup_and_onboarding_steps') }}
+),
+
 invoice_data_contractor as (
     -- old logic - using withdrawals
     --     select
@@ -209,7 +214,7 @@ change_current_onboarding_step as (
         case when dsao.current_step = 'PROFILE_COMPLETED' then dsao.current_step_completed_datetime else sao.current_onboarding_step_date end
             as current_onboarding_step_date
     from {{ ref('stg_deel_public__profile') }} as sao
-        left join {{ ref('dim_signup_and_onboarding_steps') }} as dsao
+        left join dim_signup_and_onboarding_steps as dsao
             on
                 sao.profile_id = dsao.profile_id
                 and dsao.current_step = 'PROFILE_COMPLETED'
@@ -221,10 +226,17 @@ signup_and_onboarding_completed_at as (
         max(case when current_step = 'PROFILE_COMPLETED' then current_step_completed_datetime end) as signup_completed_datetime,
         max(case when current_step = 'ONBOARDING_COMPLETED' then current_step_completed_datetime end) as onboarding_completed_datetime,
         max(case when current_step = 'UPLOAD_COMPLIANCE_DOCUMENTS' then current_step_completed_datetime end)
-            as compliance_documents_completed_datetime,
-        datediff(minute, signup_completed_datetime, onboarding_completed_datetime) as minutes_in_onboarding
-    from {{ ref('dim_signup_and_onboarding_steps') }}
+            as compliance_documents_completed_datetime
+    -- datediff(minute, signup_completed_datetime, onboarding_completed_datetime) as minutes_in_onboarding
+    from dim_signup_and_onboarding_steps
     group by 1
+),
+
+minutes_signup_and_onboarding_completed_at as (
+    select distinct
+        profile_id,
+        total_time_spent_on_all_steps * 60 as minutes_in_onboarding
+    from dim_signup_and_onboarding_steps
 ),
 
 completed_signup_but_no_onboarding_started as (
@@ -233,7 +245,7 @@ completed_signup_but_no_onboarding_started as (
         count(case when current_step = 'PROFILE_COMPLETED' then current_step end) as signup_completed,
         count(case when signup_or_onboarding_step = 'onboarding_step' then current_step end) as onboarding_steps,
         true as completed_signup_no_onboarding_started
-    from {{ ref('dim_signup_and_onboarding_steps') }}
+    from dim_signup_and_onboarding_steps
     group by 1
     having onboarding_steps = 0 and signup_completed = 1
 ),
@@ -260,7 +272,7 @@ final as (
         soc.signup_completed_datetime,
         soc.onboarding_completed_datetime,
         soc.compliance_documents_completed_datetime,
-        soc.minutes_in_onboarding,
+        msoc.minutes_in_onboarding,
         iff(cos.current_onboarding_step = 'PROFILE_COMPLETED', true, false) as is_signup_completed,
         iff((case
             when p.profile_type = 'client' and p.is_employee = 'false' then idp.client_first_paid_invoice_at
@@ -301,6 +313,8 @@ final as (
             on p.profile_id = cos.profile_id
         left join signup_and_onboarding_completed_at as soc
             on p.profile_id = soc.profile_id
+        left join minutes_signup_and_onboarding_completed_at as msoc
+            on p.profile_id = msoc.profile_id
         left join first_contracts as fc
             on p.profile_id = fc.profile_id
         left join zd_tickets as zt
