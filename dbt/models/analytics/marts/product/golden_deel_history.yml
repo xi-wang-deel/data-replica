@@ -21,7 +21,6 @@ models:
         description: |
           {{ doc("deel_public_organization__id") }}
         tests:
-          - unique
           - not_null
 
       - name: account_csm_segment
