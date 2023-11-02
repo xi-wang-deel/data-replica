@@ -108,6 +108,7 @@ view: attribution {
         when ${TABLE}."UTM_MEDIUM" = 'email-newsletter' or ${TABLE}."UTM_SOURCE" = 'hrgrapevine' then 'sponsored-newsletter'
         when ${TABLE}."UTM_MEDIUM" = 'company_profile' then 'paid-company-listing'
         when ${TABLE}."UTM_MEDIUM" in ('cpc', 'cpm', 'paid-search', 'other_paid') or ${TABLE}."UTM_SOURCE" in ('BuiltToSellNews') then 'other_paid'
+        when ${TABLE}."UTM_SOURCE" = 'direct' then 'organic'
         when regexp_like(${TABLE}."UTM_MEDIUM", '^[0-9]{11}$') and ${TABLE}."UTM_SOURCE" = 'google' then 'paid-search / google'
         else 'non-growth' end;;
   }
