@@ -30,7 +30,7 @@ with final as (
         authcode as auth_code,
         originalauthorizationcode as original_authorization_code,
         retrievalreferencenumber as retrieval_reference_number,
-        posentrycapabilitycode as pos_entry_capability_mode,
+        posentrycapabilitycode as pos_entry_capability_code,
         posconditioncode as pos_condition_code,
         acquiringinstitutioncode as acquiring_institution_code,
         acquirercountrycode as acquirer_country_code,

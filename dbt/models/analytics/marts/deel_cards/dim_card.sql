@@ -3,8 +3,8 @@
 {{ config(
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = 'fintech',
-    tags = ['fintech', 'hourly']
+    schema = 'deel_cards',
+    tags = ['hourly']
 ) }}
 
 with approved_card_transactions as (

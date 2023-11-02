@@ -3,8 +3,8 @@
 {{ config(
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = 'fintech',
-    tags = ['hourly', 'fintech']
+    schema = 'deel_cards',
+    tags = ['hourly']
 ) }}
 
 with final as (
