@@ -997,6 +997,13 @@ view: dim_organization {
     description: "SMB organisations that generate less than $150 total saas revenue in past 6months"
   }
 
+  dimension: is_new_organization {
+    group_label: "2) Organization Booleans"
+    type: yesno
+    sql: ${age_in_months} <= 3 or ${age_in_months} is null;;
+    description: "CS Ops definition of new organizaton. If the first payment ever happened less than 3 months ago or if there was no first payment."
+  }
+
 #}
 
 #}

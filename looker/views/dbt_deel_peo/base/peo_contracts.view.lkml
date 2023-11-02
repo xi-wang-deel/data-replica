@@ -280,6 +280,10 @@ view: peo_contracts {
     type: string
     group_label: "Contract details"
     sql: ${TABLE}.admin_dash_link ;;
+    link: {
+      label: "Go to admin dashboard"
+      url: "{{ value }}"
+    }
     description: "Link to Deel Admin"
   }
 
@@ -601,9 +605,7 @@ view: peo_contracts {
   dimension_group: created {
     type: time
     group_label: "Contract details"
-    timeframes: [
-      time
-    ]
+    timeframes: [time, date, week, month]
     sql: ${TABLE}.created_at ;;
     description: "Date of the record creation"
   }
