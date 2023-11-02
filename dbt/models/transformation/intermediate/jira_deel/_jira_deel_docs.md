@@ -922,11 +922,130 @@ Business Owner: abdur.siddiqui@deel.com.
           
 {% docs int_jira_deel_issues__gsc_status_of_the_request %}
 GSC Service Desk: Status of the request - 
-label: WStatus of the request - 
+label: Status of the request - 
 Source: JIRA  - customfield_14082 - 
 Business Owner: abdur.siddiqui@deel.com.
 {% enddocs %}
 
+{% docs int_jira_deel_issues__ec_legal_watch_team %}
+EC Project: Legal Watch - Team - 
+label: Legal Watch - Team - 
+Source: JIRA  - customfield_13790 - 
+Business Owner: tiago@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__ec_kt_due_date %}
+EC Project: Due Date for Knowledge Team - 
+label: Due Date for Knowledge Team - 
+Source: JIRA  - customfield_13977 - 
+Business Owner: tiago@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__ec_cfm_due_date %}
+EC Project: Due Date for CFM - 
+label: Due Date for CFM - 
+Source: JIRA  - customfield_13976 - 
+Business Owner: tiago@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__ec_prm_due_date %}
+EC Project: Due Date for Payroll Review - 
+label: Due Date for Payroll Review - 
+Source: JIRA  - customfield_13974 - 
+Business Owner: tiago@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__ec_legal_due_date %}
+EC Project: Due Date for Legal - 
+label: Due Date for Legal - 
+Source: JIRA  - customfield_13975 - 
+Business Owner: tiago@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__ec_hrx_due_date %}
+EC Project: Due Date for HRX - 
+label: Due Date for HRX - 
+Source: JIRA  - customfield_13973 - 
+Business Owner: tiago@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__ec_legal_responsible %}
+EC Project: Legal Responsible - 
+label: Legal Responsible - 
+Source: JIRA  - customfield_13318 - 
+Business Owner: tiago@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__ec_hrx_responsible %}
+EC Project: HRX Responsible - 
+label: HRX Responsible - 
+Source: JIRA  - customfield_12524 - 
+Business Owner: tiago@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__ec_prm_responsible %}
+EC Project: PRM Responsible - 
+label: PRM Responsible - 
+Source: JIRA  - customfield_11189 - 
+Business Owner: tiago@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__ec_cfm_responsible %}
+EC Project: CFM Responsible - 
+label: CFM Responsible - 
+Source: JIRA  - customfield_11188 - 
+Business Owner: tiago@deel.com.
+{% enddocs %}  
+
+{% docs int_jira_deel_issues__ec_kt_responsible %}
+EC Project: Knowledge Team Responsible - 
+label: Knowledge Team Responsible - 
+Source: JIRA  - customfield_13984 - 
+Business Owner: tiago@deel.com.
+{% enddocs %}   
+
+{% docs int_jira_deel_issues__ec_effective_date %}
+EC Project: Effective Date - 
+label: Effective Date - 
+Source: JIRA  - customfield_13805 - 
+Business Owner: tiago@deel.com.
+{% enddocs %}  
+
+{% docs int_jira_deel_issues__ec_what_is_the_update %}
+EC Project: Legal Watch - What is the update? - 
+label: Legal Watch - What is the update? - 
+Source: JIRA  - customfield_13800 - 
+Business Owner: tiago@deel.com.
+{% enddocs %} 
+
+{% docs int_jira_deel_issues__ec_what_should_we_do %}
+EC Project: Legal Watch - What should we do about this? - 
+label: Legal Watch - What should we do about this? - 
+Source: JIRA  - customfield_13803 - 
+Business Owner: tiago@deel.com.
+{% enddocs %} 
+
+{% docs int_jira_deel_issues__ec_what_is_the_source %}
+EC Project: Legal Watch - What is the source? - 
+label: Legal Watch - What is the source? - 
+Source: JIRA  - customfield_13801 - 
+Business Owner: tiago@deel.com.
+{% enddocs %} 
+
+{% docs int_jira_deel_issues__ec_checklist %}
+EC Project: Checklist - 
+label: Checklist - 
+Source: JIRA  - customfield_10496- 
+Business Owner: tiago@deel.com.
+{% enddocs %} 
+
+{% docs int_jira_deel_issues__ec_product_line_affected %}
+EC Project: Legal Watch - What Product Lines does this affect? - 
+label: Legal Watch - What Product Lines does this affect? - 
+Source: JIRA  - customfield_13802 - 
+Business Owner: tiago@deel.com.
+{% enddocs %} 
+ 
 {% docs int_jira_deel_issues__bug_discovered_on %}
 Service Desk: Bug Discovered On -
 label: Bug Discovered On: Indicates the environment where the bug was found - 

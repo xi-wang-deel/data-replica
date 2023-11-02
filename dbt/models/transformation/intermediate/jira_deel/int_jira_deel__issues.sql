@@ -57,7 +57,13 @@
                                 'customfield_13923', 'customfield_13863', 'customfield_13864', 'customfield_13930', 'customfield_13929',
                                'customfield_13840', 'customfield_13844', 'customfield_13842', 'customfield_13868', 'customfield_13962',
                                'customfield_13869', 'customfield_13867', 'customfield_13870', 'customfield_13921', 'customfield_13922',
-                                'customfield_14013', 'customfield_14014', 'customfield_14015', 'customfield_14032', 'customfield_14058') %}
+                                'customfield_14013', 'customfield_14014', 'customfield_14015', 'customfield_14032', 'customfield_14058',
+                                'customfield_14074', 'customfield_14076', 'customfield_14075', 'customfield_14084', 'customfield_14078',
+                                'customfield_12488', 'customfield_14079', 'customfield_14083', 'customfield_14080', 'customfield_14081',
+                                'customfield_14082', 'customfield_13790', 'customfield_13977', 'customfield_13976', 'customfield_13974',
+                               'customfield_13975','customfield_13973', 'customfield_13318', 'customfield_12524', 'customfield_11189',
+                               'customfield_11188', 'customfield_13984', 'customfield_13802', 'customfield_13800', 'customfield_13805',
+                              'customfield_13803', 'customfield_13801', 'customfield_10496') %}
 
 {% set oshd_subcategory_field_id_list = ('customfield_10463', 'customfield_10445', 'customfield_10446', 'customfield_10458', 'customfield_10439',
                                          'customfield_10460', 'customfield_10461', 'customfield_10440', 'customfield_10443', 'customfield_10462',
@@ -463,6 +469,23 @@ active_issue_field_history_fields as ( --retrieve all active_issue_field_history
         min(iff(active_fh.field_id = 'customfield_14080', active_fh.value, null)) as gsc_root_cause,
         min(iff(active_fh.field_id = 'customfield_14081', active_fh.value, null)) as gsc_team_to_action,
         min(iff(active_fh.field_id = 'customfield_14082', active_fh.value, null)) as gsc_status_of_the_request,
+        --eor_compliance_project
+        min(iff(active_fh.field_id = 'customfield_13790', field_opt.field_option_name, null)) as ec_legal_watch_team,
+        min(iff(active_fh.field_id = 'customfield_13977', active_fh.value, null)) as ec_kt_due_date,
+        min(iff(active_fh.field_id = 'customfield_13976', active_fh.value, null)) as ec_cfm_due_date,
+        min(iff(active_fh.field_id = 'customfield_13974', active_fh.value, null)) as ec_prm_due_date,
+        min(iff(active_fh.field_id = 'customfield_13975', active_fh.value, null)) as ec_legal_due_date,
+        min(iff(active_fh.field_id = 'customfield_13973', active_fh.value, null)) as ec_hrx_due_date,
+        min(iff(active_fh.field_id = 'customfield_13805', active_fh.value, null)) as ec_effective_date,
+        min(iff(active_fh.field_id = 'customfield_13800', active_fh.value, null)) as ec_what_is_the_update,
+        min(iff(active_fh.field_id = 'customfield_13803', active_fh.value, null)) as ec_what_should_we_do,
+        min(iff(active_fh.field_id = 'customfield_13801', active_fh.value, null)) as ec_what_is_the_source,
+        min(iff(active_fh.field_id = 'customfield_10496', active_fh.value, null)) as ec_checklist,
+        min(iff(active_fh.field_id = 'customfield_13318', jira_user3.user_name, null)) as ec_legal_responsible,
+        min(iff(active_fh.field_id = 'customfield_12524', jira_user3.user_name, null)) as ec_hrx_responsible,
+        min(iff(active_fh.field_id = 'customfield_11189', jira_user3.user_name, null)) as ec_prm_responsible,
+        min(iff(active_fh.field_id = 'customfield_11188', jira_user3.user_name, null)) as ec_cfm_responsible,
+        min(iff(active_fh.field_id = 'customfield_13984', jira_user3.user_name, null)) as ec_kt_responsible,
         --other_projects
         min(iff(active_fh.field_id = 'customfield_10079', field_opt.field_option_name, null)) as bug_discovered_on, --name bug_discovery as bd
         --manual_redlines_ea_change_required as mrecr
@@ -620,7 +643,9 @@ active_issue_multiselect_history_fields as ( --retrieve all active_issue_multise
         --ops_feedback_project
         --payroll_service_desk
         array_to_string(array_agg(iff(active_imh.field_id = 'customfield_12981', field_opt.field_option_name, null)), ', ')
-            as psd_quality_label_reason
+            as psd_quality_label_reason,
+        --eor_compliance_project
+        listagg(iff(active_imh.field_id = 'customfield_13802', field_opt.field_option_name, null), ', ') as ec_product_line_affected
     --other_projects
 
     from
@@ -632,7 +657,8 @@ active_issue_multiselect_history_fields as ( --retrieve all active_issue_multise
             'customfield_10895', 'customfield_10927', 'customfield_13878', 'customfield_13868',--go_to_market_project2
             'customfield_12541',--global_mobility_project
             'customfield_12729', --product_feedback_project
-            'customfield_12981'--payroll_service_desk
+            'customfield_12981',--payroll_service_desk
+            'customfield_13802'--eor_compliance
         )
     group by 1
 ),
@@ -1067,7 +1093,24 @@ final as ( -- final to combine all CTEs
         aifhf.gsc_root_cause,
         aifhf.gsc_team_to_action,
         aifhf.gsc_status_of_the_request,
-
+        --eor_compliance_project
+        aifhf.ec_legal_watch_team,
+        aifhf.ec_kt_due_date,
+        aifhf.ec_cfm_due_date,
+        aifhf.ec_prm_due_date,
+        aifhf.ec_legal_due_date,
+        aifhf.ec_hrx_due_date,
+        aifhf.ec_effective_date,
+        aifhf.ec_what_is_the_update,
+        aifhf.ec_what_should_we_do,
+        aifhf.ec_what_is_the_source,
+        aifhf.ec_checklist,
+        aifhf.ec_legal_responsible,
+        aifhf.ec_hrx_responsible,
+        aifhf.ec_prm_responsible,
+        aifhf.ec_cfm_responsible,
+        aifhf.ec_kt_responsible,
+        iff(aimfhf.ec_product_line_affected = '', null, aimfhf.ec_product_line_affected) as ec_product_line_affected,
         -----active_issue_field_history_fields
         aifhf.bug_discovered_on,
         aifhf.manual_redlines_ea_change_required,

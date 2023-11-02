@@ -31,7 +31,8 @@ with final as (
                     'Phone Support',
                     'Premium Support'
                 )
-                or name like '% Support Team' or name like '%mails and Jira%' or name like '% - Priority' then 'L1 Support'
+                or name like '% Support Team' or name like '%mails and Jira%' or name like '% - Priority' or name like '%Client Pod%'
+                then 'L1 Support'
             when name in ('Support L2', 'L2 Country Specialists') or name like '% L2 Support' then 'L2 Support'
             when name like '% - NOT SUPPORT' then 'Not Support'
             when name like '% - CSM Inbox' or name like '% - CSM inbox' then 'CSM Inbox'

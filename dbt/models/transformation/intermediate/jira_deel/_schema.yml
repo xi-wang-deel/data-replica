@@ -755,6 +755,74 @@ models:
         description: |
           {{ doc("int_jira_deel_issues__gsc_status_of_the_request") }}
 
+      - name: ec_legal_watch_team
+        description: |
+          {{ doc("int_jira_deel_issues__ec_legal_watch_team") }}
+
+      - name: ec_kt_due_date
+        description: |
+          {{ doc("int_jira_deel_issues__ec_kt_due_date") }}
+
+      - name: ec_cfm_due_date
+        description: |
+          {{ doc("int_jira_deel_issues__ec_cfm_due_date") }}
+
+      - name: ec_prm_due_date
+        description: |
+          {{ doc("int_jira_deel_issues__ec_prm_due_date") }}
+
+      - name: ec_legal_due_date
+        description: |
+          {{ doc("int_jira_deel_issues__ec_legal_due_date") }}
+
+      - name: ec_hrx_due_date
+        description: |
+          {{ doc("int_jira_deel_issues__ec_hrx_due_date") }}
+
+      - name: ec_effective_date
+        description: |
+          {{ doc("int_jira_deel_issues__ec_effective_date") }}
+
+      - name: ec_what_is_the_update
+        description: |
+          {{ doc("int_jira_deel_issues__ec_what_is_the_update") }}
+
+      - name: ec_what_should_we_do
+        description: |
+          {{ doc("int_jira_deel_issues__ec_what_should_we_do") }}
+
+      - name: ec_what_is_the_source
+        description: |
+          {{ doc("int_jira_deel_issues__ec_what_is_the_source") }}
+
+      - name: ec_checklist
+        description: |
+          {{ doc("int_jira_deel_issues__ec_checklist") }}
+
+      - name: ec_legal_responsible
+        description: |
+          {{ doc("int_jira_deel_issues__ec_legal_responsible") }}
+
+      - name: ec_hrx_responsible
+        description: |
+          {{ doc("int_jira_deel_issues__ec_hrx_responsible") }} 
+
+      - name: ec_prm_responsible
+        description: |
+          {{ doc("int_jira_deel_issues__ec_prm_responsible") }}
+
+      - name: ec_cfm_responsible
+        description: |
+          {{ doc("int_jira_deel_issues__ec_cfm_responsible") }}   
+
+      - name: ec_kt_responsible
+        description: |
+          {{ doc("int_jira_deel_issues__ec_kt_responsible") }}   
+
+      - name: ec_product_line_affected
+        description: |
+          {{ doc("int_jira_deel_issues__ec_product_line_affected") }}
+
       - name: psd_quality_label_reason
         description: |
           {{ doc("int_jira_deel_issues__psd_quality_label_reason") }}

@@ -1605,6 +1605,16 @@ measure: count_cs_dev_tickets {
     drill_fields: [issue_detail*]
   }
 
+  measure: count_gtm_releases_in_progress{
+    type: count_distinct
+    label: "GTM Releases In Progress"
+    group_label: "GTM"
+    sql: CASE WHEN ${issue_project_key} = 'GTM' and ${status_category} in ('To Do', 'In Progress') then ${issue_key} end;;
+    description: "Count GTM releases in progress."
+    filters: [status_category: "To Do, Nevada, In Progress"]
+    drill_fields: [issue_detail*]
+  }
+
   measure: count_gtm_unsuccessful_releases{
     type: count_distinct
     label: "Unsuccessful Releases"
