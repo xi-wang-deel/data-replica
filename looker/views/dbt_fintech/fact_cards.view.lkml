@@ -1,5 +1,5 @@
 view: fact_cards {
-  sql_table_name: "DBT_FINTECH"."FACT_CARDS" ;;
+  sql_table_name: "DBT_DEEL_CARDS"."FACT_CARDS" ;;
   drill_fields: [card_transaction_id]
 
   measure: count {

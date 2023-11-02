@@ -1,5 +1,5 @@
 view: monthly_cards_costs {
-  sql_table_name: "DBT_FINTECH"."MONTHLY_CARDS_COSTS"
+  sql_table_name: "DBT_DEEL_CARDS"."MONTHLY_CARDS_COSTS"
     ;;
 
   dimension: amount_usd {
