@@ -923,6 +923,7 @@ final as ( -- final to combine all CTEs
         ilspr.status_category,
         ilspr.status_name,
         ilspr.issue_type,
+        ilspr.parent_id,
         ilspr.reporter_groups,
         ilspr.form_name,
         ilspr.is_reporter_employee_experience,

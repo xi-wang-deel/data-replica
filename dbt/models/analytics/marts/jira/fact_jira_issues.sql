@@ -113,6 +113,7 @@ final as (
 
         -- IDs
         issues.issue_id,
+        issues.parent_id,
         issues.epic_issue_id,
         issues.top_epic_issue_id,
         issues.deel_user_profile_id,

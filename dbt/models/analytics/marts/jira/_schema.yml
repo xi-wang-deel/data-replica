@@ -2120,6 +2120,10 @@ models:
           description: |
             {{ doc("jira_deel_issue__issue_type") }}
 
+        - name: parent_id
+          description: |
+            {{ doc("jira_deel_issue__parent_id") }}
+
         - name: priority
           description: |
             {{ doc("jira_deel_issue__priority") }}
