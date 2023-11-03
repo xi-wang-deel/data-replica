@@ -17,6 +17,32 @@ include: "../views/dbt_contracts/*.view.lkml"
 #---EXPLORES---#
 ################
 
+explore: payroll_support_messages {
+  label: "Payroll Support Messages"
+
+  join: fact_deel_employment_payroll_cycles {
+    view_label: "Payroll Cycles"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${payroll_support_messages.payroll_event_id} = ${fact_deel_employment_payroll_cycles.payroll_event_id} ;;
+  }
+
+  join: dim_legal_entity {
+    view_label: "Legal Entity"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${payroll_support_messages.legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
+  }
+
+  join: fact_contracts {
+    view_label: "Contracts"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${payroll_support_messages.affected_employee_contract_id} = ${fact_contracts.contract_id} ;;
+  }
+
+}
+
 explore: data_changes_management_logs {
   label: "Employee Data Changes"
 

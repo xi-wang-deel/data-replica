@@ -147,6 +147,12 @@ view: fact_contracts {
     sql: ${TABLE}."NAME" ;;
   }
 
+  dimension: people_list_status {
+    type: string
+    sql: ${TABLE}."PEOPLE_LIST_STATUS" ;;
+    description: "This is the App status in the People List for this profile / contract combination."
+  }
+
   dimension: state {
     type: string
     sql: ${TABLE}."STATE" ;;
