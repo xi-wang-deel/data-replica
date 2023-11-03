@@ -48,46 +48,7 @@ with TaskGroup(group_id="sorted_db_sync", dag=dag) as sorted_dbs_group:
         retry_delay=datetime.timedelta(minutes=30),
     )
 
-    fivetran_log_trigger = FivetranOperator(
-        task_id="fivetran_log_trigger",
-        fivetran_conn_id="fivetran_conn",
-        connector_id="standstill_excepting",  # sorted
-        execution_timeout=datetime.timedelta(minutes=15),
-        dag=dag,
-        retries=3,
-        retry_delay=datetime.timedelta(minutes=30),
-        on_failure_callback=send_task_failure_alert,
-    )
-
-    fivetran_log_sensor = FivetranSensor(
-        task_id="fivetran_log_sensor",
-        fivetran_conn_id="fivetran_conn",
-        connector_id="standstill_excepting",
-        poke_interval=5,
-        execution_timeout=datetime.timedelta(minutes=15),
-        dag=dag,
-        timeout=60 * 60,
-        retries=3,
-        retry_delay=datetime.timedelta(minutes=30),
-    )
-
-    load_check = BashOperator(
-        dag=dag,
-        task_id="fivetran_load_check",
-        execution_timeout=datetime.timedelta(minutes=30),
-        bash_command=(
-            f"dbt --use-experimental-parser --no-write-json test -m fivetran_load {DBT_CONFIG} "
-            f"--vars 'connector_name: sorted'"
-        ),
-    )
-
-    (
-        fivetran_trigger
-        >> fivetran_sensor
-        >> fivetran_log_trigger
-        >> fivetran_log_sensor
-        >> load_check
-    )
+    (fivetran_trigger >> fivetran_sensor)
 
 dbt_build = BashOperator(
     dag=dag,

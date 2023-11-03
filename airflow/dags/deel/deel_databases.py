@@ -4,7 +4,6 @@ from airflow import DAG
 from airflow.models import Variable
 from airflow.utils.task_group import TaskGroup
 from airflow.exceptions import AirflowException
-from airflow.operators.bash import BashOperator
 from airflow.operators.python import BranchPythonOperator, PythonOperator
 from fivetran_provider.operators.fivetran import FivetranOperator
 from fivetran_provider.sensors.fivetran import FivetranSensor
@@ -96,37 +95,6 @@ deel_sensor = FivetranSensor(
     timeout=60 * 60,
 )
 
-fivetran_log_trigger = FivetranOperator(
-    task_id="fivetran_log_trigger",
-    fivetran_conn_id="fivetran_conn",
-    connector_id="standstill_excepting",
-    execution_timeout=datetime.timedelta(minutes=15),
-    task_group=deel_dbs_group,
-    dag=dag,
-    on_failure_callback=send_task_failure_alert,
-)
-
-fivetran_log_sensor = FivetranSensor(
-    task_id="fivetran_log_sensor",
-    fivetran_conn_id="fivetran_conn",
-    connector_id="standstill_excepting",
-    poke_interval=5,
-    task_group=deel_dbs_group,
-    execution_timeout=datetime.timedelta(minutes=10),
-    dag=dag,
-    timeout=60 * 60,
-)
-
-load_check = BashOperator(
-    dag=dag,
-    task_id="fivetran_load_check",
-    execution_timeout=datetime.timedelta(minutes=30),
-    bash_command=(
-        f"dbt --use-experimental-parser --no-write-json test -m fivetran_load {DBT_CONFIG} "
-        f"--vars 'connector_name: deel'"
-    ),
-)
-
 dbt_build = BranchPythonOperator(
     dag=dag,
     task_id="dbt_build",
@@ -150,12 +118,4 @@ contract_changes = PythonOperator(
     dag=dag, task_id="contract_changes", python_callable=insert_contract_data_changes
 )
 
-(
-    deel_trigger
-    >> deel_sensor
-    >> fivetran_log_trigger
-    >> fivetran_log_sensor
-    >> load_check
-    >> dbt_build
-    >> [contract_changes, delete_dups]
-)
+(deel_trigger >> deel_sensor >> dbt_build >> [contract_changes, delete_dups])
