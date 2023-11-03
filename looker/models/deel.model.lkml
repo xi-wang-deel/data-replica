@@ -1347,10 +1347,6 @@ explore: organization {
 }
 
 
-explore: fact_contractors {
-  label: "Fact Contractors"
-}
-
 explore: deel_service_reports {
   label: "Service Reports"
   view_label: "Service Reports"
