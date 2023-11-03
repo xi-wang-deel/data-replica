@@ -57,6 +57,7 @@ final as (
         contracts.contract_type_group,
         contracts.contract_type,
         contracts.status,
+        contracts.people_list_status,
         contracts.currency,
         contracts.state,
         contracts.country,

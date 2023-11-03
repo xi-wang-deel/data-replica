@@ -269,7 +269,6 @@ email_onboarded as (
     group by 1
 )
 
-
 select distinct
     bp.profile_id,
     bp.user_id,

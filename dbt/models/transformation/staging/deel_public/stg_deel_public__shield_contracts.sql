@@ -28,7 +28,8 @@ with final as (
         client_signed_at,
         updatedat as updated_at,
         createdat as created_at,
-        null as deleted_at
+        null as deleted_at,
+        _fivetran_synced as fivetran_synced_at
 
         -- Semi-structured data
         -- client_signature_audit (this is a json we do not need at the moment and so we shouldn't carry downstream
@@ -40,3 +41,4 @@ with final as (
 
 select *
 from final
+qualify row_number() over (partition by contract_id order by fivetran_synced_at desc) = 1

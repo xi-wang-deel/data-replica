@@ -247,6 +247,14 @@ employee_organization as (
     where cs_employee.contract_type = 'employee'
 ),
 
+hris_profile_dimensions as (
+    select
+        hris_profile_id,
+        primary_contract_id,
+        hiring_status as people_list_status
+    from {{ ref('stg_deel_public__hris_profile_static') }}
+),
+
 final as (
     select
         -- IDs
@@ -278,6 +286,7 @@ final as (
         contracts.contract_type_group,
         contracts.contract_type,
         contracts.status,
+        hpd.people_list_status,
         contracts.currency,
         contracts.state,
         contracts.country,
@@ -518,6 +527,10 @@ final as (
             on contracts.contractor_profile_id = eligible_for_advance.contractor_id
         left join {{ ref('base_organization') }} as base_orgs
             on coalesce(base_team.organization_id, employee_org.organization_id) = base_orgs.organization_id
+        left join hris_profile_dimensions as hpd
+            on
+                contracts.hris_profile_id = hpd.hris_profile_id
+                and contracts.contract_id = hpd.primary_contract_id
 )
 
 select *
