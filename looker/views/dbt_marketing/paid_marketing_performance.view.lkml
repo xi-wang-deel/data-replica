@@ -68,7 +68,7 @@ view: paid_marketing_performance {
             when ${utm_source} in ('google', 'youtube') and ${marketing_campaigns.campaign_group} in ('engage', 'Engage', 'consider') then 'Consider - Google/YT'
             when ${utm_medium} = 'sponsored-newsletter' and ${marketing_campaigns.campaign_group} in ('engage', 'Engage', 'consider') then 'Consider - Newsletter'
             when ${utm_medium} = 'paid-content-syndication' and ${marketing_campaigns.campaign_group} in ('engage', 'Engage', 'consider') then 'Consider - ContentSync'
-            when ${utm_source} = 'sponsored-post' and ${marketing_campaigns.campaign_group} in ('engage', 'Engage', 'consider') then 'Consider - SponsoredPost'
+            when ${utm_medium} = 'sponsored-post' and ${marketing_campaigns.campaign_group} in ('engage', 'Engage', 'consider') then 'Consider - SponsoredPost'
             when ${marketing_campaigns.campaign_group} in ('engage', 'Engage', 'consider') then 'Consider - TestChannels'
         end ;;
   }
