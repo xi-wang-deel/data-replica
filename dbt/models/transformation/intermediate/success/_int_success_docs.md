@@ -27,6 +27,10 @@ Contract churn activity label, derived from revenue changes month over month.
 * no revenue records means that we have a lack of any records. If a contract records with $0 then we treat this as a realized record.
 {% enddocs %}
 
+{% docs int_churn_and_retention__contract_completed_at %}
+Returns the contract completed_at value for months in which the completion data is greater than or equal to the given month
+{% enddocs %}
+
 {% docs int_churn_and_retention__is_contract_churn_final %}
 True when churn event is latest activity from contract, meaning the contract did not return to generate revenue.
 {% enddocs %}

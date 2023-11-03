@@ -24,7 +24,14 @@ vitally_churn_reasons as (
 ),
 
 contract_terminations as (
-    select *
+    select
+        *,
+        case
+            when termination_type = 'contractor' then 'ic resignation'
+            when termination_type = 'client' then 'ic termination'
+            when termination_type = 'both' then 'ic termination'
+            else 'ic termination'
+        end as termination_type_main
     from {{ ref('int_contract_terminations') }}
 ),
 
@@ -156,10 +163,10 @@ final as (
         date_trunc(month, c.completed_at) <= cc.analysed_month as is_contract_completed,
         c.status as contract_status,
         case
-            when is_contract_completed = true and c.status in ('user_cancelled', 'cancelled') then 'terminated by client/contractor'
-            when is_contract_completed = true and c.status = 'completed' then 'contract ended'
-        end as ic_contract_end_type,
-        lower(iff(is_contract_completed = true, coalesce(ct.termination_type, ic_contract_end_type), null)) as contract_end_type,
+            when is_contract_completed = true and c.status in ('user_cancelled', 'cancelled') then 'contract cancelled'
+            when is_contract_completed = true and c.status = 'completed' then 'contract completed'
+        end as contract_end_type_base,
+        lower(iff(is_contract_completed = true, coalesce(ct.termination_type_main, contract_end_type_base), null)) as contract_end_type,
         (iff(is_contract_completed = true, ct.termination_reason, null)) as contract_end_reason,
         cc.is_contract_saved,
 
