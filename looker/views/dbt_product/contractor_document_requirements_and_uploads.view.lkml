@@ -56,6 +56,44 @@ dimension: has_required_docs {
     sql: CAST(${TABLE}."CREATED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
+  dimension_group: contract_created_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."CONTRACT_CREATED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: profile_created_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."PROFILE_CREATED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension: days_to_upload_file_from_contract_creation {
+    type: string
+    sql: datediff('day', ${contract_created_at_date}, ${created_date}) ;;
+  }
+
+  dimension: days_to_upload_file_from_profile_creation {
+    type: string
+    sql: datediff('day', ${profile_created_at_date}, ${created_date}) ;;
+  }
+
   dimension: description {
     type: string
     sql: ${TABLE}."DESCRIPTION" ;;
@@ -130,6 +168,20 @@ dimension: has_required_docs {
   measure: number_of_distinct_contractors {
     type: count_distinct
     sql: ${profile_id} ;;
+    drill_fields: [detail_drill_set*]
+  }
+
+  measure: avg_days_to_upload_file_from_contract_creation {
+    type: average
+    value_format_name: integer
+    sql: ${days_to_upload_file_from_contract_creation} ;;
+    drill_fields: [detail_drill_set*]
+  }
+
+  measure: avg_days_to_upload_file_from_profile_creation {
+    type: average
+    value_format_name: integer
+    sql: ${days_to_upload_file_from_profile_creation} ;;
     drill_fields: [detail_drill_set*]
   }
 

@@ -1332,6 +1332,18 @@ explore: organization {
     relationship: one_to_many
   }
 
+  join: rpt_organization_document_summary {
+    type: left_outer
+    sql_on: ${organization.organization_id} = ${rpt_organization_document_summary.organization_id};;
+    relationship: one_to_one
+  }
+
+  join: dim_organization_document_status {
+    type: left_outer
+    sql_on: ${organization.organization_id} = ${dim_organization_document_status.organization_id};;
+    relationship: one_to_many
+  }
+
 }
 
 
