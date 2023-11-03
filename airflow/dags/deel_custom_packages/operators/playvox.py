@@ -6,7 +6,10 @@ from airflow.models import Variable
 from airflow.models.baseoperator import BaseOperator
 from snowflake.connector.errors import ProgrammingError
 
-from deel_custom_packages.utils.snowflake_utils import get_table_column_names, snowflake_connection
+from deel_custom_packages.utils.snowflake_utils import (
+    get_table_column_names,
+    snowflake_connection,
+)
 from deel_custom_packages.utils.aws_utils import S3Interface, aws_secret, prep_copy_file
 from deel_custom_packages.utils.airflow_utils import make_request, write_dict_csv
 
@@ -19,7 +22,6 @@ class PlayvoxOperator(BaseOperator):
         self.tables = dict()
 
     def execute(self, context):
-
         endpoints = [
             "evaluations",
             "users",
@@ -52,7 +54,6 @@ class PlayvoxOperator(BaseOperator):
         return prep_copy_file(s3, csv_files, "playvox")
 
     def _holder(self, key_name: str, data: dict, platform="deel"):
-
         if self.existing_columns:
             logging.info("CSV COLUMNS")
             for col in data:
@@ -78,7 +79,6 @@ class PlayvoxOperator(BaseOperator):
         return
 
     def _hold_endpoint(self, endpoint_name: str, platform="deel"):
-
         user = aws_secret("PLAYVOX_USER")
         key = aws_secret("PLAYVOX_KEY")
         if platform == "deel2":
@@ -146,7 +146,6 @@ class PlayvoxOperator(BaseOperator):
         filename: str = None,
         platform: str = "deel",
     ):
-
         if not sections:
             return
 
@@ -192,7 +191,7 @@ class PlayvoxOperator(BaseOperator):
         qry = f"""
             select
                 to_varchar(ifnull(max(updated_at), '2010-01-01'), 'yyyy-mm-ddThh:mm:ssZ')
-            from {target_db}.dbt_playvox.playvox_{table_name}
+            from {target_db}.dbt_playvox.playvox_api__{table_name}
             {where_clause};
         """
         con = snowflake_connection()
@@ -207,7 +206,9 @@ class PlayvoxOperator(BaseOperator):
         finally:
             con.close()
 
-        logging.info(f"Using max updated date {max_date} from playvox_{table_name}")
+        logging.info(
+            f"Using max updated date {max_date} from playvox_api__{table_name}"
+        )
         return max_date
 
     def _pre_process_workload(
