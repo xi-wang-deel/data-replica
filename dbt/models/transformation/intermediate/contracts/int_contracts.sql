@@ -373,6 +373,7 @@ final as (
         premium_contracts.contract_id is not null as is_premium,
         contracts.is_latest_contract_for_contractor,
         contracts.may_have_equity,
+        contracts.has_required_docs,
         base_eors.has_work_visa,
         base_eors.has_mobility_management_fee_subscription,
         coalesce(has_benefit_flag.has_benefits, false) as has_benefits,

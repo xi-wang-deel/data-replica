@@ -85,7 +85,7 @@ profiles_with_contracts as (
         c.created_at
     from
         profiles as p
-        left join {{ ref('stg_deel_public__contract') }} as c
+        left join {{ ref('int_contracts') }} as c
             on p.profile_id = c.contractor_profile_id
     where
         c.contract_type_group != 'eor'
