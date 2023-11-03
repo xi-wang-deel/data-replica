@@ -235,7 +235,7 @@ signup_and_onboarding_completed_at as (
 minutes_signup_and_onboarding_completed_at as (
     select distinct
         profile_id,
-        total_time_spent_on_all_steps * 60 as minutes_in_onboarding
+        total_time_spent_on_all_steps / 60 as minutes_in_onboarding
     from dim_signup_and_onboarding_steps
 ),
 
