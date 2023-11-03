@@ -130,7 +130,7 @@ mass_upload_data as (
 new_existing_client_flag as (
     select
         aca.organization_id,
-        min(case when aca.CONTRACT_TYPE_GROUP != 'hris' then aca.activated_at end) as first_activated_contracts_non_hr_direct_employee
+        min(case when aca.contract_type_group != 'hris' then aca.activated_at end) as first_activated_contracts_non_hr_direct_employee
     from {{ ref('all_contracts_activity') }} as aca
     group by 1
 ),
@@ -138,9 +138,11 @@ new_existing_client_flag as (
 final as (
     select
         org.organization_id,
-        case when flag.first_activated_contracts_non_hr_direct_employee is null then 'New Company'
+        case
+            when flag.first_activated_contracts_non_hr_direct_employee is null then 'New Company'
             when org.deel_hr_access_status_changed_at < flag.first_activated_contracts_non_hr_direct_employee then 'New Company'
-            else 'Existing Company' end as new_existing_client_flag,
+            else 'Existing Company'
+        end as new_existing_client_flag,
         org.company_size_segment,
         case
             when to_number(regexp_substr(org.company_size_segment, ' \\d+')) = 1 then 10 else
