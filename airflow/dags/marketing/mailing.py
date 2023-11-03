@@ -2,8 +2,8 @@ import datetime
 from airflow import DAG
 from datetime import timedelta
 from airflow.operators.bash import BashOperator
-from fivetran_provider.operators.fivetran import FivetranOperator
-from fivetran_provider.sensors.fivetran import FivetranSensor
+from fivetran_provider_async.operators import FivetranOperator
+from fivetran_provider_async.sensors import FivetranSensor
 from deel_custom_packages.utils.dbt_utils import DBT_CONFIG
 
 from deel_custom_packages.utils.slack_utils import slack_alert, slack_miss_sla
@@ -43,6 +43,7 @@ stage_sendgrid = FivetranOperator(
     connector_id=sendgrid_id,
     execution_timeout=timedelta(minutes=60),
     dag=dag,
+    deferrable=False,
 )
 
 sendgrid_sensor = FivetranSensor(
@@ -52,6 +53,7 @@ sendgrid_sensor = FivetranSensor(
     execution_timeout=timedelta(minutes=60),
     poke_interval=5,
     dag=dag,
+    deferrable=False,
 )
 
 tags = "mailing"
