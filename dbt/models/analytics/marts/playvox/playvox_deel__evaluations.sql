@@ -35,6 +35,7 @@ select
     eval.points,
     eval.qa_score,
     eval.scorecard_goal,
+    eval.total_errors,
     sect.section_max_score,
     sect.section_overall_score,
     sect.section_performance_percentage,
