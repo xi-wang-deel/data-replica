@@ -12,19 +12,19 @@ from deel_custom_packages.utils.aws_utils import S3Interface, aws_secret
 providers = {
     "Unisure": {
         "type": "FTP",
-        "looker_id": 19,
+        "looker_id": "19",
         "filename_date": True,
         "filepath": "/incoming",
     },
     "Sterling": {
         "type": "SFTP",
-        "looker_id": 31,
+        "looker_id": "31",
         "filename_date": False,
         "filepath": "/incoming",
     },
     "Ben": {
         "type": "SFTP",
-        "looker_id": 530,
+        "looker_id": "530",
         "filename_date": True,
         "filepath": "",
     },
