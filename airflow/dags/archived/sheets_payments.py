@@ -2,8 +2,8 @@ import datetime
 from airflow import DAG
 from airflow.utils.task_group import TaskGroup
 from datetime import timedelta
-from fivetran_provider.operators.fivetran import FivetranOperator
-from fivetran_provider.sensors.fivetran import FivetranSensor
+from fivetran_provider_async.operators import FivetranOperator
+from fivetran_provider_async.sensors import FivetranSensor
 
 from dbt_utils import DbtTaskGenerator
 from slack_utils import slack_alert
@@ -37,6 +37,7 @@ stage_payment_rfis = FivetranOperator(
     connector_id="mustard_automobile",
     task_group=load_group,
     dag=dag,
+    deferrable=False,
 )
 
 payment_rfis_sensor = FivetranSensor(
@@ -46,6 +47,7 @@ payment_rfis_sensor = FivetranSensor(
     poke_interval=5,
     task_group=load_group,
     dag=dag,
+    deferrable=False,
 )
 
 stage_payment_rfis >> payment_rfis_sensor

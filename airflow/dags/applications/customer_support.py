@@ -6,8 +6,8 @@ from airflow.utils.task_group import TaskGroup
 from airflow.operators.bash import BashOperator
 from airflow.operators.python import PythonOperator
 from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
-from fivetran_provider.operators.fivetran import FivetranOperator
-from fivetran_provider.sensors.fivetran import FivetranSensor
+from fivetran_provider_async.operators import FivetranOperator
+from fivetran_provider_async.sensors import FivetranSensor
 
 from deel_custom_packages.operators.zendesk_utils import ZendeskApiOperator
 from deel_custom_packages.operators.playvox import PlayvoxOperator
@@ -71,6 +71,7 @@ stage_zendesk = FivetranOperator(
     execution_timeout=timedelta(minutes=60),
     dag=dag,
     on_failure_callback=send_task_failure_alert,
+    deferrable=False,
 )
 
 zendesk_sensor = FivetranSensor(
@@ -80,6 +81,7 @@ zendesk_sensor = FivetranSensor(
     poke_interval=5,
     execution_timeout=timedelta(minutes=60),
     task_group=fivetran_group,
+    deferrable=False,
     dag=dag,
 )
 

@@ -5,8 +5,8 @@ from airflow.models import Variable
 from airflow.utils.task_group import TaskGroup
 from airflow.exceptions import AirflowException
 from airflow.operators.python import BranchPythonOperator, PythonOperator
-from fivetran_provider.operators.fivetran import FivetranOperator
-from fivetran_provider.sensors.fivetran import FivetranSensor
+from fivetran_provider_async.operators import FivetranOperator
+from fivetran_provider_async.sensors import FivetranSensor
 from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
 
 
@@ -82,6 +82,7 @@ deel_trigger = FivetranOperator(
     task_group=deel_dbs_group,
     dag=dag,
     on_failure_callback=send_task_failure_alert,
+    deferrable=False,
 )
 
 deel_sensor = FivetranSensor(
@@ -93,6 +94,7 @@ deel_sensor = FivetranSensor(
     execution_timeout=datetime.timedelta(minutes=61),
     dag=dag,
     timeout=60 * 60,
+    deferrable=False,
 )
 
 dbt_build = BranchPythonOperator(
