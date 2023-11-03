@@ -1,0 +1,48 @@
+version: 2
+
+models:
+
+  - name: stg_playvox_deel__assignment_skipped
+    description: |
+      Data Owner: Javier Gamboa
+      
+      Slack Channel ID: 
+      
+      Model Description: Table from Playvox API request with specific workload assignments skipped.
+
+    columns:
+
+      - name: interaction_id
+        description: |
+          {{ doc("stg_playvox_deel_assignment_interactions__interaction_id") }}
+
+      - name: workload_assignment_id
+        description: |
+          {{ doc("stg_playvox_deel_assignment_interactions__workload_assignment_id") }}
+
+      - name: user_id
+        description: |
+          {{ doc("stg_playvox_deel_assignment_interactions__user_id") }}
+
+      - name: category_id
+        description: |
+          {{ doc("stg_playvox_deel_assignment_skipped__category_id") }}
+
+      - name: reason
+        description: |
+          {{ doc("stg_playvox_deel_assignment_skipped__reason") }}
+
+      - name: db_updated_at
+        description: |
+          {{ doc("stg_playvox_deel_assignment_interactions__db_updated_at") }}
+
+      - name: platform
+        description: |
+          {{ doc("stg_playvox_deel_assignment_interactions__platform") }}
+
+      - name: interaction_key
+        description: |
+          {{ doc("stg_playvox_deel_assignment_interactions__interaction_key") }}
+        tests:
+          - unique
+          - not_null

@@ -1,0 +1,112 @@
+version: 2
+
+models:
+
+  - name: stg_playvox_deel__workloads
+    description: |
+      Data Owner: Javier Gamboa
+      
+      Slack Channel ID: 
+      
+      Model Description: Table from Playvox API request with workloads.
+
+    columns:
+      
+      - name: workload_id
+        description: |
+              {{ doc("stg_playvox_deel_workloads__workload_id") }}
+      
+      - name: entity_id
+        description: |
+              {{ doc("stg_playvox_deel_workloads__entity_id") }}
+      
+      - name: ent_id
+        description: |
+              {{ doc("stg_playvox_deel_workloads__ent_id") }}
+      
+      - name: site_id
+        description: |
+              {{ doc("stg_playvox_deel_workloads__site_id") }}
+      
+      - name: connector_id
+        description: |
+              {{ doc("stg_playvox_deel_workloads__connector_id") }}
+      
+      - name: name
+        description: |
+              {{ doc("stg_playvox_deel_workloads__name") }}
+      
+      - name: status
+        description: |
+              {{ doc("stg_playvox_deel_workloads__status") }}
+      
+      - name: type
+        description: |
+              {{ doc("stg_playvox_deel_workloads__type") }}
+      
+      - name: days
+        description: |
+              {{ doc("stg_playvox_deel_workloads__days") }}
+      
+      - name: entity_type
+        description: |
+              {{ doc("stg_playvox_deel_workloads__entity_type") }}
+      
+      - name: has_limit
+        description: |
+              {{ doc("stg_playvox_deel_workloads__has_limit") }}
+      
+      - name: created_by
+        description: |
+              {{ doc("stg_playvox_deel_workloads__created_by") }}
+      
+      - name: created_by_info
+        description: |
+              {{ doc("stg_playvox_deel_workloads__created_by_info") }}
+      
+      - name: schedule
+        description: |
+              {{ doc("stg_playvox_deel_workloads__schedule") }}
+      
+      - name: pull_data
+        description: |
+              {{ doc("stg_playvox_deel_workloads__pull_data") }}
+      
+      - name: sampling
+        description: |
+              {{ doc("stg_playvox_deel_workloads__sampling") }}
+      
+      - name: custom_setup
+        description: |
+              {{ doc("stg_playvox_deel_workloads__custom_setup") }}
+      
+      - name: bg_process
+        description: |
+              {{ doc("stg_playvox_deel_workloads__bg_process") }}
+      
+      - name: users
+        description: |
+              {{ doc("stg_playvox_deel_workloads__users") }}
+      
+      - name: created_at
+        description: |
+              {{ doc("stg_playvox_deel_workloads__created_at") }}
+      
+      - name: updated_at
+        description: |
+              {{ doc("stg_playvox_deel_workloads__updated_at") }}
+
+      - name: db_updated_at
+        description: |
+          {{ doc("stg_playvox_deel_assignment_interactions__db_updated_at") }}
+
+      - name: platform
+        description: |
+          {{ doc("stg_playvox_deel_assignment_interactions__platform") }}
+
+      - name: distinct_key_column
+        description: |
+          {{ doc("stg_playvox_deel_teams__distinct_key_column") }}
+        tests:
+          - unique
+          - not_null
