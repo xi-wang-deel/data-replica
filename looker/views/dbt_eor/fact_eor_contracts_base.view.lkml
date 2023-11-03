@@ -1307,7 +1307,7 @@ view: fact_eor_contracts_base {
       time,
       raw,
     ]
-    sql: to_timestamp_ntz(convert_timezone(${contract.timezone}, ${eor_time_offs.start_raw})) ;;
+    sql: to_timestamp_ntz(convert_timezone(${contract.timezone}, ${time_off_requests.start_date_raw})) ;;
     group_label: "Timezones"
   }
 
@@ -1318,7 +1318,7 @@ view: fact_eor_contracts_base {
       time,
       raw,
     ]
-    sql: to_timestamp_ntz(convert_timezone(${contract.timezone}, ${eor_time_offs.end_raw})) ;;
+    sql: to_timestamp_ntz(convert_timezone(${contract.timezone}, ${time_off_requests.end_date_raw})) ;;
     group_label: "Timezones"
   }
 

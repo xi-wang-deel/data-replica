@@ -10,6 +10,7 @@ include: "../views/dbt_global_payroll/base/*.view.lkml" ##to deprecate
 include: "../views/dbt_global_payroll/refined/*.view.lkml" ##to deprecate
 include: "../views/dbt_product/global_payroll/*/*.view.lkml"
 include: "../views/dbt_sales/*.view.lkml"
+include: "../views/dbt_deel_hr/time_off_requests.view.lkml"
 
 ################
 #---EXPLORES---#
@@ -71,11 +72,11 @@ explore: dim_deel_employment_employments {
     relationship: one_to_many
   }
 
-  join: eor_time_offs {
-    from: fact_eor_time_offs
+  join: time_off_requests {
+    from: time_off_requests
     type: left_outer
     relationship: one_to_many
-    sql_on: ${fact_eor_contracts_base.eor_contract_id} = ${eor_time_offs.eor_contract_id} or ${contract.contract_id} = ${eor_time_offs.contract_id};;
+    sql_on: ${fact_eor_contracts_base.employee_profile_id} = ${time_off_requests.requestor_profile_id} or ${contract.contractor_profile_id} = ${time_off_requests.requestor_profile_id};;
   }
 
   join: dim_legal_entity {

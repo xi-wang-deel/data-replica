@@ -144,6 +144,7 @@ view: time_off_requests {
 
   dimension: time_off_id {
     type: number
+    primary_key: yes
     sql: ${TABLE}."TIME_OFF_ID" ;;
   }
 
@@ -196,6 +197,11 @@ view: time_off_requests {
     sql_end: ${approved_at_date} ;;
   }
 
+  dimension: is_start_or_end_date_half_day {
+    type: yesno
+    sql:is_integer(${time_off_request_amount}) ;;
+    description: "Flag indicating whether start or end date is a half day."
+  }
 
   measure: count {
     type: count
@@ -206,5 +212,19 @@ view: time_off_requests {
     type: average
     value_format: "0.00"
     sql: ${days_to_approve_request}  ;;
+  }
+
+  measure: total_days_requested {
+    type: sum
+    sql: ${time_off_request_amount} ;;
+    drill_fields: [time_off_id, requestor_profile_id, created_date, type, time_off_description, count_time_off_requests, time_off_request_amount, total_days_requested]
+    description: "Sum of days requested"
+  }
+
+  measure: count_time_off_requests {
+    type: count_distinct
+    sql: ${time_off_id} ;;
+    drill_fields: [time_off_id, requestor_profile_id, created_date, type, time_off_description, count_time_off_requests, time_off_request_amount, total_days_requested]
+    description: "Total number of time off requests"
   }
 }
