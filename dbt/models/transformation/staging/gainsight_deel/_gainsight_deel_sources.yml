@@ -7,3 +7,6 @@ sources:
       - name: call_to_action
       - name: success_plan
       - name: activity_timeline
+      - name: cs_task
+      - name: company
+      - name: user

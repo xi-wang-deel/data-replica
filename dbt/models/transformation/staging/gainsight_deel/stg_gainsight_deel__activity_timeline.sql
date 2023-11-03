@@ -48,11 +48,13 @@ with final as (
         ant_decision_maker_attended_c,
 
         -- Dates
-        last_modified_date,
-        activity_date,
-        created_date,
+        activity_date::date as activity_date,
+        created_date::date as created_date,
 
         -- Timestamps
+        activity_date as activity_at,
+        created_date as created_at,
+        last_modified_date::date as updated_at,
         _fivetran_synced
 
     from {{ source('gainsight_customer_success', 'activity_timeline') }}

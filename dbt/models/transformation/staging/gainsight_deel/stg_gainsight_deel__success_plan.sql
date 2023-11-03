@@ -37,7 +37,9 @@ with final as (
         due_date::date as due_date,
         created_date::date as created_date,
 
+        -- Timestamps
         created_date as created_at,
+        modified_date as updated_at,
         _fivetran_synced
 
     from {{ source('gainsight_customer_success', 'success_plan') }}

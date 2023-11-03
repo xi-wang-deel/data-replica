@@ -1,0 +1,61 @@
+-- stg_gainsight_deel__cs_task.sql
+
+{{
+  config(
+    materialized = 'view',
+    schema = 'gainsight_deel',
+    tags = ['bi_daily']
+  )
+}}
+
+with final as (
+    select
+        -- IDs
+        gsid as cs_task_id,
+        cta_id,
+        created_by_id as creator_id,
+        playbook_task_id,
+        priority_id,
+        parent_id,
+        type_id,
+        company_id,
+        status_id,
+        playbook_id,
+
+        -- Strings
+        source,
+        name as cs_task_name,
+        close_source,
+        description,
+        entity_type,
+        over_due_type,
+
+        -- Numbers
+        days_past_due_date,
+        display_order,
+
+        -- Booleans
+        is_overdue,
+        is_closed,
+
+        -- Dates
+        start_date::date as start_date,
+        due_date::date as due_date,
+        original_due_date::date as original_due_date,
+        created_date::date as created_date,
+
+        -- Timestamps
+        modified_date as updated_at,
+        created_date as created_at,
+        _fivetran_synced,
+
+        -- IDs
+        dependency_meta,
+        dyna_metadata
+
+    from {{ source('gainsight_customer_success', 'cs_task') }}
+    where _fivetran_deleted = false
+)
+
+select *
+from final
