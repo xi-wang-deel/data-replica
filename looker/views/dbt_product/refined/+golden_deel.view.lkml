@@ -61,8 +61,8 @@ view: +golden_deel {
     group_label: "All: Workflows"
     sql:  case
               when ${total_active_workflows_per_org}  = 0 then 'no_adoption'
-              when ${total_active_workflows_per_org}  < 4 then 'early_adoption'
-              when ${total_active_workflows_per_org}  >= 4 then 'adopted'
+              when ${total_active_workflows_per_org}  < 2 then 'early_adoption'
+              when ${total_active_workflows_per_org}  >= 2 then 'adopted'
           end ;;
     description: "Usage level of WORKFLOWS feature. Thresholds are agreed by stakeholders."
     html: {% if value == 'no_adoption' %}
@@ -81,8 +81,8 @@ view: +golden_deel {
     group_label: "All: Equipment"
     sql:  case
               when ${pct_active_contracts_with_equipment} = 0 then 'no_adoption'
-              when ${pct_active_contracts_with_equipment} < 0.02 then 'early_adoption'
-              when ${pct_active_contracts_with_equipment} >= 0.02 then 'adopted'
+              when ${pct_active_contracts_with_equipment} < 0.1 then 'early_adoption'
+              when ${pct_active_contracts_with_equipment} >= 0.1 then 'adopted'
           end ;;
     description: "Usage level of EQUIPMENT feature. Thresholds are agreed by stakeholders."
     html: {% if value == 'no_adoption' %}
@@ -101,8 +101,8 @@ view: +golden_deel {
     group_label: "All: Autopay"
     sql:  case
               when ${pct_active_contracts_with_autopay} = 0 then 'no_adoption'
-              when ${pct_active_contracts_with_autopay} < 0.02 then 'early_adoption'
-              when ${pct_active_contracts_with_autopay} >= 0.02 then 'adopted'
+              when ${pct_active_contracts_with_autopay} < 0.3 then 'early_adoption'
+              when ${pct_active_contracts_with_autopay} >= 0.3 then 'adopted'
           end ;;
     description: "Usage level of AUTOPAY feature. Thresholds are agreed by stakeholders."
     html: {% if value == 'no_adoption' %}

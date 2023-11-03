@@ -44,18 +44,18 @@ navigation:
 <p><H4><u><strong>Main Table:</strong></u> Golden Deel</H4>
 <br><strong>Equipment:</strong> Feature tracked on contract level for all contract types. Number of contracts with at least one equipment. Thresholds:
   <li>no_adoption: 0%</li>
-  <li>early_adoption: <2% contracts</li>
-  <li>adopted: >2% contracts</li>
+  <li>early_adoption: <10% contracts</li>
+  <li>adopted: >= 10% contracts</li>
 
 <br><br><strong>Workflows:</strong> Feature tracked on organization level. Number of organizations with at least one worfklow. Thresholds:
   <li>no_adoption: 0 workflows</li>
-  <li>early_adoption: < 4 workflows</li>
-  <li>adopted: >= 4 workflows</li>
+  <li>early_adoption: < 2 workflows</li>
+  <li>adopted: >= 2 workflows</li>
 
 <br><br><strong>Autopay:</strong> Feature tracked on contract level for all contract types. Number of contracts with at least one invoice paid with automation. Thresholds:
   <li>no_adoption: 0%</li>
-  <li>early_adoption: <2% contracts</li>
-  <li>adopted: >2% contracts</li>
+  <li>early_adoption: <30% contracts</li>
+  <li>adopted: >= 30% contracts</li>
 
 <br><br><strong>Documents:</strong> Feature tracked on contract level for all contract types. Number of contracts with at least one invoice paid with automation. Thresholds:
   <li>no_adoption: 0%</li>
