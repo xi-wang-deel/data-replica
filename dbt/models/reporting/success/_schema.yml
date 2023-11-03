@@ -114,7 +114,7 @@ models:
     description: |
       Data Owner: Dennis Luo, Revenue & Growth
       
-      Slack Channel ID: D059V4XUXFW
+      Slack Channel ID: C04SEHYPA85
       
       This model is for providing eor termination and associated jira ticket data. Specifically, this model is designed to provide a daily report in looker on eor termination to the customer success team.
       
@@ -197,3 +197,71 @@ models:
 
       - name: latest_saas_change
         description: "Percent (%) change in realized SaaS revenue during the last two completed months. This compares the sum in both months to see how large of a change the organization exhibited."
+
+  - name: rpt_big_dot_gtm_pipeline
+    description: |
+      Data Owner: Trevor Pahigian, Revenue & Growth
+      
+      Slack Channel ID: C04SEHYPA85
+      
+      This model is for providing reporting data for BigDOT course completion, gong call tracking, and salesforce oppurtuntiy actiivty.
+      
+      A row in this model represents a class enrollment for a user, as well as the aggregated call stats and oppurtunity stats tied to that training/keyword
+
+    columns:
+      - name: unique_course_id
+        description: "Unique identifier for the BigDot course, representing a row in the source googlesheet"
+        tests:
+          - unique
+          - not_null
+
+      - name: user_email_address
+        description: 'Email address for the Deel employee attending the course'
+
+      - name: course_name
+        description: 'Name of BigDot course'
+
+      - name: course_enrollment_status
+        description: 'Status of the course, ex. completed, enrolled, suspended, in progress'
+
+      - name: keyword
+        description: 'Keyword from the BigDot course topic'
+
+      - name: final_score
+        description: 'Final score recorded for BigDot course'
+
+      - name: course_progress
+        description: 'Progress recorded for BigDot course, 0 - 100'
+
+      - name: training_material_time
+        description: 'Time spent on the BigDot course'
+
+      - name: count_calls
+        description: 'Number of calls started AFTER the course enrollment date'
+
+      - name: count_call_tracker
+        description: 'Count of call tracker word usage (all phrases)'
+
+      - name: count_phrase
+        description: 'Count of phrases usage'
+
+      - name: count_opportunities_total
+        description: 'Count of opportunities associated with the call records'
+
+      - name: count_opportunities_won
+        description: 'Count of WON opportunities associated with the call record'
+
+      - name: is_course_required
+        description: 'True/ False: Is this course required for this user’s segment?'
+
+      - name: enrollment_date
+        description: 'Date that the user enrolled in the BigDot course'
+
+      - name: completion_date
+        description: 'Date that the user completed in the BigDot course'
+
+      - name: course_first_access_date
+        description: 'Date that the user first accessed the BigDot course'
+
+      - name: course_last_access_date
+        description: 'Date that the user last accessed the BigDot course'
