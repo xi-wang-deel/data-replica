@@ -337,32 +337,69 @@ models:
         description: "Date when the contractor started the sign up process on the platform"
 
   - name: fact_contracts
-    description: "Main contracts table"
-    Owner: Guillermo Garcia
+    description: |
+      Data Owner: Analytics Engineering Team
+
+      Slack Channel ID: C0609TD9C6N
+
+      DEV Owner: TBD
+
+      This model is for storing contract data. A row represent a single contract.
     columns:
       - name: contract_id
-        description: Technical ID
+        description: |
+          {{ doc("stg_deel_public__contract__contract_id") }}
         tests:
           - unique
           - not_null
 
+      - name: contract_oid
+        description: |
+          {{ doc("stg_deel_public__contract__contract_oid") }}
+
       - name: client_profile_id
-        description: "Client profile ID"
+        description: |
+          {{ doc("stg_deel_public__contract__client_profile_id") }}
 
       - name: contractor_profile_id
-        description: "Contractor profile ID"
-
-      - name: client_legal_entity_id
-        description: "Client legal entity ID"
+        description: |
+          {{ doc("stg_deel_public__contract__contractor_profile_id") }}
 
       - name: creator_profile_id
-        description: "Contract creator profile ID"
+        description: |
+          {{ doc("stg_deel_public__contract__creator_profile_id") }}
 
-      - name: team_id
-        description: "Team ID"
+      - name: hris_profile_id
+        description: |
+          {{ doc("stg_deel_public__contract__hris_profile_id") }}
+
+      - name: client_legal_entity_id
+        description: |
+          {{ doc("stg_deel_public__contract__client_legal_entity_id") }}
 
       - name: eor_team_id
-        description: "EOR Team ID"
+        description: |
+          {{ doc("stg_deel_public__contract__eor_team_id") }}
+
+      - name: job_title_id
+        description: |
+          {{ doc("stg_deel_public__contract__job_title_id") }}
+
+      - name: seniority_id
+        description: |
+          {{ doc("stg_deel_public__contract__seniority_id") }}
+
+      - name: template_id
+        description: |
+          {{ doc("stg_deel_public__contract__template_id") }}
+
+      - name: custom_template_id
+        description: |
+          {{ doc("stg_deel_public__contract__custom_template_id") }}
+
+      - name: national_register_number
+        description: |
+          {{ doc("stg_deel_public__contract__national_register_number") }}
 
       - name: organization_id
         description: "Organization ID"
@@ -370,176 +407,251 @@ models:
       - name: owner_id
         description: "Owner ID"
 
-      - name: template_id
-        description: "Contract template ID"
-
-      - name: job_title_id
-        description: "Job title ID"
-
-      - name: seniority_id
-        description: "Seniority ID"
-
-      - name: contract_oid
-        description: "Contract OID"
-
       - name: admin_dash_link
-        description: "Contract admin dashboard link"
+        description: |
+          {{ doc("stg_deel_public__contract__admin_dash_link") }}
 
       - name: name
-        description: "Contract(or) Name"
-
-      - name: state
-        description: "Country state (location) of the contract"
+        description: |
+          {{ doc("stg_deel_public__contract__name") }}
 
       - name: job_title_name
-        description: "Name of the contract's job title"
-
-      - name: seniority_level
-        description: "Job seniority level"
+        description: |
+          {{ doc("stg_deel_public__contract__job_title_name") }}
 
       - name: seniority_name
         description: "Job seniority name"
 
-      - name: contract_type
-        description: "Type of contract (payg tasks, time based, etc.)"
+      - name: contract_type_main
+        description: |
+          {{ doc("stg_deel_public__contract__contract_type_main") }}
 
       - name: contract_type_group
         description: |
-          {{ doc("int_all_contracts_activation_dates__contract_type_group") }}
+          {{ doc("stg_deel_public__contract__contract_type_group") }}
 
-      - name: contract_type_main
+      - name: contract_type
         description: |
-          {{ doc("int_all_contracts_activation_dates__contract_type_main") }}
+          {{ doc("stg_deel_public__contract__contract_type") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_public__contract__status") }}
+
+      - name: currency
+        description: |
+          {{ doc("stg_deel_public__contract__currency") }}
+
+      - name: state
+        description: |
+          {{ doc("stg_deel_public__contract__state") }}
+
+      - name: country
+        description: |
+          {{ doc("stg_deel_public__contract__country") }}
+
+      - name: timezone
+        description: |
+          {{ doc("stg_deel_public__contract__timezone") }}
+
+      - name: who_reports
+        description: |
+          {{ doc("stg_deel_public__contract__who_reports") }}
+
+      - name: invited_client_email
+        description: |
+          {{ doc("stg_deel_public__contract__invited_client_email") }}
+
+      - name: invited_contractor_email
+        description: |
+          {{ doc("stg_deel_public__contract__invited_contractor_email") }}
+
+      - name: note
+        description: |
+          {{ doc("stg_deel_public__contract__note") }}
+
+      - name: description
+        description: |
+          {{ doc("stg_deel_public__contract__description") }}
+
+      - name: special_clause
+        description: |
+          {{ doc("stg_deel_public__contract__special_clause") }}
+
+      - name: pdf
+        description: |
+          {{ doc("stg_deel_public__contract__pdf") }}
+
+      - name: attachment
+        description: |
+          {{ doc("stg_deel_public__contract__attachment") }}
+
+      - name: additional_information_reviewed_at
+        description: |
+          {{ doc("stg_deel_public__contract__additional_information_reviewed_at") }}
+
+      - name: client_signature
+        description: |
+          {{ doc("stg_deel_public__contract__client_signature") }}
+
+      - name: contractor_signature
+        description: |
+          {{ doc("stg_deel_public__contract__contractor_signature") }}
+
+      - name: new_or_renewal_payment
+        description: |
+          {{ doc("new_or_renewal_payment") }}
+
+      - name: days_to_start_bucket
+        description: |
+          {{ doc("stg_deel_public__contract__days_to_start_bucket") }}
+
+      - name: termination_notice_days_group
+        description: |
+          {{ doc("stg_deel_public__contract__termination_notice_days_group") }}
+
+      - name: confidence
+        description: ""
+
+      - name: i9_sections_1_status
+        description: "I9 section 2 status"
+
+      - name: i9_sections_2_status
+        description: "I9 section 2 status"
+
+      - name: seniority_level
+        description: "Job seniority level"
+
+      - name: approves
+        description: |
+          {{ doc("stg_deel_public__contract__approves") }}
+
+      - name: time_to_countersign
+        description: |
+          {{ doc("stg_deel_public__contract__time_to_countersign") }}
+
+      - name: days_to_start
+        description: |
+          {{ doc("stg_deel_public__contract__days_to_start") }}
+
+      - name: month_scaling
+        description: "Month scaling for the contract (1 for monthly, 2 for semimonthly, etc.)"
+
+      - name: termination_notice_days
+        description: |
+          {{ doc("stg_deel_public__contract__termination_notice_days") }}
+
+      - name: withholding_tax_percentage
+        description: |
+          {{ doc("stg_deel_public__contract__withholding_tax_percentage") }}
+
+      - name: salary_histogram_bucket
+        description: "Salary distribution bucket for which the contract's salary fits into"
+
+      - name: country_specific_check_items_done
+        description: |
+          {{ doc("stg_deel_public__contract__country_specific_check_items_done") }}
+
+      - name: is_main_income
+        description: |
+          {{ doc("stg_deel_public__contract__is_main_income") }}
 
       - name: is_latest_contract_for_contractor
-        description: "Boolean flag (true/false) to identify if contract is latest contract"
+        description: 'Boolean flag (true/false) to identify if contract is latest contract'
 
-      - name: completed_at
-        description: "Date of (actual) contract completion"
+      - name: may_have_equity
+        description: |
+          {{ doc("stg_deel_public__contract__may_have_equity") }}
+
+      - name: is_contractor_invited
+        description: |
+          {{ doc("stg_deel_public__contract__is_contractor_invited") }}
+
+      - name: is_shielded
+        description: "Boolean flag to identify if contract is shielded"
+
+      - name: is_salary_insight_match
+        description: "Boolean flag to identify if contract is match for salary insights product"
+
+      - name: is_only_missing_country
+        description: "Boolean flag to identify if contract is missing country data"
+
+      - name: is_only_missing_seniority
+        description: "Boolean flag to identify if contract is missing seniority data"
+
+      - name: is_only_missing_jobtitle
+        description: "Boolean flag to identify if contract is missing job title data"
+
+      - name: has_pending_ws
+        description: "Boolean flag to identify if the contract has pending work statement"
+
+      - name: is_active_now
+        description: |
+          {{ doc("int_all_contracts_activation_dates__is_active_now") }}
+
+      - name: is_eligible_for_advance
+        description: "True if contractor is eligible for deel advance"
+
+      - name: was_in_mass_upload
+        description: "True if the contract was created using the mass upload tool from the add people page"
+
+      - name: has_background_check
+        description: "True if the contract is associated with a background check"
+
+      - name: is_background_check_eligible_at_creation
+        description: "True if the contract meets the conditions for background check eligibility at creation, this logic changed on the 1st of October 2023"
+
+      - name: eor_start_date_buffer
+        description: ""
+
+      - name: signed_completion_date
+        description: |
+          {{ doc("stg_deel_public__contract__signed_completion_date") }}
 
       - name: completion_date
-        description: "Date of (estimated) contract completion"
+        description: |
+          {{ doc("stg_deel_public__contract__completion_date") }}
 
       - name: eor_expected_pay_date
         description: "expected pay date for eor entity"
 
       - name: effective_date
-        description: "Date when contract becomes effective (start date)"
+        description: |
+          {{ doc("stg_deel_public__contract__effective_date") }}
 
       - name: initial_effective_date
         description: |
-          {{ doc("deel_public_contract__initial_effective_date") }}
-
-      - name: client_signed_at
-        description: "Client signature date"
-
-      - name: contractor_signed_at
-        description: "Contractor signature date"
+          {{ doc("stg_deel_public__contract__initial_effective_date") }}
 
       - name: first_sign
-        description: "First party to sign contract (client/contractor)"
+        description: |
+          {{ doc("stg_deel_public__contract__first_sign") }}
 
-      - name: status
-        description: '{{ doc("contract_status") }}'
+      - name: completed_at
+        description: |
+          {{ doc("stg_deel_public__contract__completed_at") }}
 
-      - name: is_shielded
-        description: "Boolean flag to identify if contract is shielded"
+      - name: contractor_signed_at
+        description: |
+          {{ doc("stg_deel_public__contract__contractor_signed_at") }}
 
-      - name: currency
-        description: "Payment currency of the contract"
-
-      - name: country
-        description: "Contract country"
-
-      - name: timezone
-        description: "Contract timezone"
-
-      - name: termination_notice_days
-        description: "Contract termination notice days"
-
-      - name: withholding_tax_percentage
-        description: "Withholding tax rate for the contract"
-
-      - name: invited_client_email
-        description: "Client email"
-
-      - name: note
-        description: "Note attached to contract"
-
-      - name: who_reports
-        description: "Flag to identify who is allowed to submit work"
-
-      - name: approves
-        description: "Number of approves required"
-
-      - name: invited_contractor_email
-        description: "Contractor email"
-
-      - name: is_contractor_invited
-        description: "Boolean flag to identify if contractor invitation has been sent"
-
-      - name: may_have_equity
-        description: "Boolean flag to identify if contract could have equity"
-
-      - name: description
-        description: "Contract description"
-
-      - name: special_clause
-        description: "Special Clauses description"
-
-      - name: client_signature
-        description: "Client signature"
-
-      - name: pdf
-        description: "Contract PDF"
-
-      - name: attachment
-        description: "Contract attachments"
-
-      - name: additional_information_reviewed_at
-        description: "Date when additional information was reviewed"
-
-      - name: signed_completion_date
-        description: "Contract completion date, signed"
-
-      - name: contractor_signature
-        description: "Contractor signature"
-
-      - name: is_main_income
-        description: "Boolean flag to identify if contract is main income of contractor."
-
-      - name: country_specific_check_items_done
-        description: "Boolean flag to identify if contract has completed country specific items"
-
-      - name: is_active_now
-        description: "Boolean flag to identify if contract is currently active"
+      - name: client_signed_at
+        description: |
+          {{ doc("stg_deel_public__contract__client_signed_at") }}
 
       - name: created_at
-        description: "Contract creation date"
+        description: |
+          {{ doc("stg_deel_public__contract__created_at") }}
 
       - name: updated_at
-        description: "Contract update date"
+        description: |
+          {{ doc("stg_deel_public__contract__updated_at") }}
 
       - name: first_payment_at
         description: "Contract's first payment date"
 
       - name: last_payment_at
         description: "Last payment date for the contract"
-
-      - name: new_or_renewal_payment
-        description: '{{ doc("new_or_renewal_payment") }}'
-
-      - name: termination_notice_days_group
-        description: "Bucket for which the contract's termination notice days fits into"
-
-      - name: time_to_countersign
-        description: "Time elapsed to countersign contract"
-
-      - name: days_to_start
-        description: "Days until contract start date"
-
-      - name: days_to_start_bucket
-        description: "Distribution bucket for days until contract start date"
 
       - name: next_payment_due_at
         description: "Contract's next payment due date"
@@ -553,39 +665,8 @@ models:
       - name: contractor_signed_at_updated_date
         description: "Updated contractor signature date"
 
-      - name: is_salary_insight_match
-        description: "Boolean flag to identify if contract is match for salary insights product"
-
-      - name: confidence
-        description: ""
-
-      - name: is_only_missing_country
-        description: "Boolean flag to identify if contract is missing country data"
-
-      - name: is_only_missing_seniority
-        description: "Boolean flag to identify if contract is missing seniority data"
-
-      - name: is_only_missing_jobtitle
-        description: "Boolean flag to identify if contract is missing job title data"
-
-      - name: month_scaling
-        description: "Month scaling for the contract (1 for monthly, 2 for semimonthly, etc.)"
-
-      - name: salary_histogram_bucket
-        description: "Salary distribution bucket for which the contract's salary fits into"
-
       - name: last_status_updated_at
         description: "Contract's last status update date"
-
-      - name: eor_start_date_buffer
-        description: ""
-
-      - name: has_pending_ws
-        description: "Boolean flag to identify if the contract has pending work statement"
-
-      - name: custom_template_id
-        description: |
-          {{ doc("deel_public_contract__document_template_id") }}
 
       - name: activated_at
         description: |
@@ -594,28 +675,6 @@ models:
       - name: deactivated_at
         description: |
           {{ doc("int_all_contracts_activation_dates__deactivated_at") }}
-
-      - name: is_active_now
-        description: |
-          {{ doc("int_all_contracts_activation_dates__is_active_now") }}
-
-      - name: i9_sections_1_status
-        description: "I9 section 2 status"
-
-      - name: i9_sections_2_status
-        description: "I9 section 2 status"
-
-      - name: is_eligible_for_advance
-        description: "True if contractor is eligible for deel advance"
-
-      - name: was_in_mass_upload
-        description: "True if the contract was created using the mass upload tool from the add people page"
-
-      - name: has_background_check
-        description: "True if the contract is associated with a background check"
-
-      - name: is_background_check_eligible_at_creation
-        description: "True if the contract meets the conditions for background check eligibility at creation, this logic changed on the 1st of October 2023"
 
   - name: fact_draft_contracts
     description: "Fact table for contract drafts"

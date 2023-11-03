@@ -2,6 +2,248 @@ version: 2
 
 models:
 
+  - name: int_contracts
+    description: |
+      Data Owner: Isin Pesch, Contractor Data Team
+      
+      Slack Channel ID: C0609TD9C6N
+      
+      DEV Owner: 
+
+      This model is for storing transformed contract data.
+
+    columns:
+      - name: contract_id
+        description: |
+          {{ doc("stg_deel_public__contract__contract_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: contract_oid
+        description: |
+          {{ doc("stg_deel_public__contract__contract_oid") }}
+
+      - name: client_profile_id
+        description: |
+          {{ doc("stg_deel_public__contract__client_profile_id") }}
+
+      - name: contractor_profile_id
+        description: |
+          {{ doc("stg_deel_public__contract__contractor_profile_id") }}
+
+      - name: creator_profile_id
+        description: |
+          {{ doc("stg_deel_public__contract__creator_profile_id") }}
+
+      - name: hris_profile_id
+        description: |
+          {{ doc("stg_deel_public__contract__hris_profile_id") }}
+
+      - name: client_legal_entity_id
+        description: |
+          {{ doc("stg_deel_public__contract__client_legal_entity_id") }}
+
+      - name: eor_team_id
+        description: |
+          {{ doc("stg_deel_public__contract__eor_team_id") }}
+
+      - name: job_title_id
+        description: |
+          {{ doc("stg_deel_public__contract__job_title_id") }}
+
+      - name: seniority_id
+        description: |
+          {{ doc("stg_deel_public__contract__seniority_id") }}
+
+      - name: template_id
+        description: |
+          {{ doc("stg_deel_public__contract__template_id") }}
+
+      - name: custom_template_id
+        description: |
+          {{ doc("stg_deel_public__contract__custom_template_id") }}
+
+      - name: national_register_number
+        description: |
+          {{ doc("stg_deel_public__contract__national_register_number") }}
+
+      - name: admin_dash_link
+        description: |
+          {{ doc("stg_deel_public__contract__admin_dash_link") }}
+
+      - name: name
+        description: |
+          {{ doc("stg_deel_public__contract__name") }}
+
+      - name: job_title_name
+        description: |
+          {{ doc("stg_deel_public__contract__job_title_name") }}
+
+      - name: contract_type_main
+        description: |
+          {{ doc("stg_deel_public__contract__contract_type_main") }}
+
+      - name: contract_type_group
+        description: |
+          {{ doc("stg_deel_public__contract__contract_type_group") }}
+
+      - name: contract_type
+        description: |
+          {{ doc("stg_deel_public__contract__contract_type") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_public__contract__status") }}
+
+      - name: currency
+        description: |
+          {{ doc("stg_deel_public__contract__currency") }}
+
+      - name: state
+        description: |
+          {{ doc("stg_deel_public__contract__state") }}
+
+      - name: country
+        description: |
+          {{ doc("stg_deel_public__contract__country") }}
+
+      - name: timezone
+        description: |
+          {{ doc("stg_deel_public__contract__timezone") }}
+
+      - name: who_reports
+        description: |
+          {{ doc("stg_deel_public__contract__who_reports") }}
+
+      - name: invited_client_email
+        description: |
+          {{ doc("stg_deel_public__contract__invited_client_email") }}
+
+      - name: invited_contractor_email
+        description: |
+          {{ doc("stg_deel_public__contract__invited_contractor_email") }}
+
+      - name: note
+        description: |
+          {{ doc("stg_deel_public__contract__note") }}
+
+      - name: description
+        description: |
+          {{ doc("stg_deel_public__contract__description") }}
+
+      - name: special_clause
+        description: |
+          {{ doc("stg_deel_public__contract__special_clause") }}
+
+      - name: pdf
+        description: |
+          {{ doc("stg_deel_public__contract__pdf") }}
+
+      - name: attachment
+        description: |
+          {{ doc("stg_deel_public__contract__attachment") }}
+
+      - name: client_signature
+        description: |
+          {{ doc("stg_deel_public__contract__client_signature") }}
+
+      - name: contractor_signature
+        description: |
+          {{ doc("stg_deel_public__contract__contractor_signature") }}
+
+      - name: days_to_start_bucket
+        description: |
+          {{ doc("stg_deel_public__contract__days_to_start_bucket") }}
+
+      - name: termination_notice_days_group
+        description: |
+          {{ doc("stg_deel_public__contract__termination_notice_days_group") }}
+
+      - name: time_to_countersign
+        description: |
+          {{ doc("stg_deel_public__contract__time_to_countersign") }}
+
+      - name: days_to_start
+        description: |
+          {{ doc("stg_deel_public__contract__days_to_start") }}
+
+      - name: termination_notice_days
+        description: |
+          {{ doc("stg_deel_public__contract__termination_notice_days") }}
+
+      - name: withholding_tax_percentage
+        description: |
+          {{ doc("stg_deel_public__contract__withholding_tax_percentage") }}
+
+      - name: approves
+        description: |
+          {{ doc("stg_deel_public__contract__approves") }}
+
+      - name: is_main_income
+        description: |
+          {{ doc("stg_deel_public__contract__is_main_income") }}
+
+      - name: is_latest_contract_for_contractor
+        description: 'Boolean flag (true/false) to identify if contract is latest contract'
+
+      - name: may_have_equity
+        description: |
+          {{ doc("stg_deel_public__contract__may_have_equity") }}
+
+      - name: is_contractor_invited
+        description: |
+          {{ doc("stg_deel_public__contract__is_contractor_invited") }}
+
+      - name: country_specific_check_items_done
+        description: |
+          {{ doc("stg_deel_public__contract__country_specific_check_items_done") }}
+
+      - name: signed_completion_date
+        description: |
+          {{ doc("stg_deel_public__contract__signed_completion_date") }}
+
+      - name: initial_effective_date
+        description: |
+          {{ doc("stg_deel_public__contract__initial_effective_date") }}
+
+      - name: effective_date
+        description: |
+          {{ doc("stg_deel_public__contract__effective_date") }}
+
+      - name: completion_date
+        description: |
+          {{ doc("stg_deel_public__contract__completion_date") }}
+
+      - name: first_sign
+        description: |
+          {{ doc("stg_deel_public__contract__first_sign") }}
+
+      - name: contractor_signed_at
+        description: |
+          {{ doc("stg_deel_public__contract__contractor_signed_at") }}
+
+      - name: client_signed_at
+        description: |
+          {{ doc("stg_deel_public__contract__client_signed_at") }}
+
+      - name: additional_information_reviewed_at
+        description: |
+          {{ doc("stg_deel_public__contract__additional_information_reviewed_at") }}
+
+      - name: completed_at
+        description: |
+          {{ doc("stg_deel_public__contract__completed_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__contract__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__contract__updated_at") }}
+
+
   - name: int_contract_terminations
     description: |
       Data Owner: 

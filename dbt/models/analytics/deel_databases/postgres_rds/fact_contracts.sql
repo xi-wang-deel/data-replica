@@ -4,7 +4,8 @@
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'postgres_rds',
-    tags = ['hourly', 'postgres_rds_dimensions', 'transform']
+    tags = ['hourly', 'postgres_rds_dimensions', 'transform'],
+    persist_docs = {'relation': true, 'columns': true}
 ) }}
 
 with last_status_change as (
