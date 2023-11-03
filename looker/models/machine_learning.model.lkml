@@ -34,4 +34,6 @@ explore: fincrime_risk_scoring_organization {
   }
 }
 
+explore: adverse_media_articles {}
+
 explore: client_scoring {}
