@@ -664,7 +664,7 @@ view: fact_eor_employee_onboarding_flows {
   dimension_group: duration_addition_details_approved_to_ea_sent {
     group_label: "Funnel Duration"
     type: duration
-    intervals: [hour,day]
+    intervals: [minute,hour,day]
     sql_start: ${ex_approved_additonal_info_timestamp_time} ;;
     sql_end: ${ex_sent_ea_timestamp_first_attempt_time} ;;
     description: "Time between HRX approving the employees additional details and sending the EA to the employee"
@@ -1444,6 +1444,13 @@ view: fact_eor_employee_onboarding_flows {
   }
 
   # Funnel Measures
+
+  measure: median_minutes_additional_details_approved_to_ea_sent {
+    group_label: "Funnel Duration"
+    type: median
+    sql: ${minutes_duration_addition_details_approved_to_ea_sent} ;;
+    description: "Median time in minutes from additional details approved to EA sent"
+  }
 
   measure: median_hours_additional_details_approved_to_ea_sent {
     group_label: "Funnel Duration"

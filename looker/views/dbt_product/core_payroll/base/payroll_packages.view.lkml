@@ -70,6 +70,14 @@ view: payroll_packages {
     sql: ${TABLE}."UPLOADER_ID" ;;
   }
 
+  dimension: global_general_ledger_report_template_id {
+    label: "GP GL Template ID"
+    group_label: "IDs"
+    type: string
+    description: "The template ID used in the Global Payroll General Ledger report"
+    sql: ${TABLE}."GLOBAL_GENERAL_LEDGER_REPORT_TEMPLATE_ID" ;;
+  }
+
   dimension_group: created {
     group_label: "Date Fields"
     type: time

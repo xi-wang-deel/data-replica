@@ -280,7 +280,7 @@ models:
           description: |
             {{ doc("stg_salesforce_deel_opportunities__sales_qualified_date") }}
 
-    - name: int_attribution_prospects
+    - name: int_salesforce_prospects_attribution
       description: |
         Data Owner: Petter Premberg
 
@@ -326,26 +326,9 @@ models:
           description: |
             {{ doc("deel_marketing_int_attribution_touchpoints__touchpoint_source") }}   
 
-        - name: first_touch_multiplier
+        - name: prospect_multiplier
           description: |
-            {{ doc("deel_marketing_int_attribution_prospects__first_touch_multiplier") }}  
-
-        - name: last_touch_multiplier
-          description: |
-            {{ doc("deel_marketing_int_attribution_prospects__last_touch_multiplier") }}
-            
-
-        - name: fifty_fifty_multiplier
-          description: |
-            {{ doc("deel_marketing_int_attribution_prospects__fifty_fifty_multiplier") }}
-
-        - name: position_decay_multiplier
-          description: |
-            {{ doc("deel_marketing_int_attribution_prospects__position_decay_multiplier") }}
-
-        - name: even_touch_multiplier
-          description: |
-            {{ doc("deel_marketing_int_attribution_prospects__even_touch_multiplier") }}
+            {{ doc("deel_marketing_int_attribution__prospect_multiplier") }}
 
         - name: marketing_qualified
           description: |
@@ -376,7 +359,7 @@ models:
           description: |
             {{ doc("stg_salesforce_deel_campaign_members__created_at") }}
 
-    - name: int_attribution_opportunities
+    - name: int_salesforce_opportunities_attribution
       description: |
         Data Owner: Petter Premberg
 
@@ -402,26 +385,9 @@ models:
           description: |
             {{ doc("deel_marketing_int_attribution_touchpoints__touchpoint_source") }}
 
-        - name: first_touch_multiplier
+        - name: prospect_multiplier
           description: |
-            {{ doc("deel_marketing_int_attribution_prospects__first_touch_multiplier") }}  
-
-        - name: last_touch_multiplier
-          description: |
-            {{ doc("deel_marketing_int_attribution_prospects__last_touch_multiplier") }}
-
-
-        - name: fifty_fifty_multiplier
-          description: |
-            {{ doc("deel_marketing_int_attribution_prospects__fifty_fifty_multiplier") }}
-
-        - name: position_decay_multiplier
-          description: |
-            {{ doc("deel_marketing_int_attribution_prospects__position_decay_multiplier") }}
-
-        - name: even_touch_multiplier
-          description: |
-            {{ doc("deel_marketing_int_attribution_prospects__even_touch_multiplier") }}
+            {{ doc("deel_marketing_int_attribution__prospect_multiplier") }}
 
         - name: sales_qualified
           description: |

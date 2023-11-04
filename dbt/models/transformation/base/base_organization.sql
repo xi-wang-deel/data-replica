@@ -245,6 +245,8 @@ final as (
         org.is_ea_review_allowed,
         org.ea_review_default_value,
         org.deel_hr_enabled,
+        org.has_api_enabled,
+        org.engage_billing_status,
         org.deel_hr_access_status_changed_at,
         org.is_offboarding_fee_waived,
         org.has_insights_enabled,
@@ -257,6 +259,12 @@ final as (
         va.is_organization_churned_vitally,
         apiu.organization_id is not null as is_using_api,
         iff(tfrt.organization_id is not null, true, false) as is_tfour_release,
+        -- Booleans - Product Activation Pane on Org
+        pa.is_deel_hr_enabled,
+        pa.is_global_payroll_enabled,
+        pa.is_deel_engage_enabled,
+        pa.is_deel_peo_enabled,
+        pa.is_deel_shield_enabled,
 
         -- Dates
         iff(
@@ -275,7 +283,13 @@ final as (
         falpipo.first_due_date,
         ered.ea_redlining_enabled_date,
         mfcsd.msa_client_first_signature_timestamp,
-        org.created_at
+        org.created_at,
+        -- Timestamps - Product Activation
+        pa.deel_hr_last_enabled_at,
+        pa.global_payroll_last_enabled_at,
+        pa.deel_engage_last_enabled_at,
+        pa.deel_peo_last_enabled_at,
+        pa.deel_shield_last_enabled_at
     from
         {{ ref('stg_deel_public__organizations') }} as org
         left join first_and_last_paid_invoice_per_org as falpipo
@@ -308,6 +322,8 @@ final as (
             on org.organization_id = tfrt.organization_id
         left join last_churn_month as lcm
             on org.organization_id = lcm.organization_id
+        left join {{ ref('int_product_activations') }} as pa
+            on org.organization_id = pa.organization_id
 )
 
 select *

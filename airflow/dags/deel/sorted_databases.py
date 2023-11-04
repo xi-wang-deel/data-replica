@@ -1,8 +1,8 @@
 import datetime
 from airflow import DAG
 from airflow.operators.bash import BashOperator
-from fivetran_provider.operators.fivetran import FivetranOperator
-from fivetran_provider.sensors.fivetran import FivetranSensor
+from fivetran_provider_async.operators import FivetranOperator
+from fivetran_provider_async.sensors import FivetranSensor
 from airflow.utils.task_group import TaskGroup
 from deel_custom_packages.utils.slack_utils import slack_alert, send_task_failure_alert
 from deel_custom_packages.utils.dbt_utils import DBT_CONFIG
@@ -25,7 +25,6 @@ dag = DAG(
 )
 
 with TaskGroup(group_id="sorted_db_sync", dag=dag) as sorted_dbs_group:
-
     fivetran_trigger = FivetranOperator(
         task_id="fivetran_trigger",
         fivetran_conn_id="fivetran_conn",
@@ -35,6 +34,7 @@ with TaskGroup(group_id="sorted_db_sync", dag=dag) as sorted_dbs_group:
         retries=3,
         retry_delay=datetime.timedelta(minutes=30),
         on_failure_callback=send_task_failure_alert,
+        deferrable=False,
     )
 
     fivetran_sensor = FivetranSensor(
@@ -47,16 +47,10 @@ with TaskGroup(group_id="sorted_db_sync", dag=dag) as sorted_dbs_group:
         timeout=60 * 60,
         retries=3,
         retry_delay=datetime.timedelta(minutes=30),
+        deferrable=False,
     )
 
-    load_check = BashOperator(
-        dag=dag,
-        task_id="fivetran_load_check",
-        execution_timeout=datetime.timedelta(minutes=30),
-        bash_command=f"dbt --use-experimental-parser --no-write-json test -m fivetran_load_daily {DBT_CONFIG}",
-    )
-
-    fivetran_trigger >> fivetran_sensor >> load_check
+    (fivetran_trigger >> fivetran_sensor)
 
 dbt_build = BashOperator(
     dag=dag,

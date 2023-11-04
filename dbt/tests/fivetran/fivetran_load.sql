@@ -1,29 +1,20 @@
-
 {% set schemas = ['public', 'payments', 'hr', 'treasury', 'cards', 'accounting'] %}
 
 with fivetran_tables as (
-{% for schema in schemas %}
-    select 
-        max(done) as max_date,
-        '{{ schema }}' as schema_name
-    from raw.deel_{{ schema }}.fivetran_audit a
-    
-    {% if loop.index != schemas|length %}
-        union all
-    {% endif %}
-{% endfor %}
+    select max(write_to_table_end) as max_date
+    from raw.fivetran_log_fivetran_platform.fivetran_platform__audit_table
+    where connector_name = '{{ var("connector_name", "deel") }}'
 )
 
 select
     max_date::date as sync_day,
     date_part(hour, max_date) as sync_hour,
     current_timestamp
-from 
+from
     fivetran_tables
 where
     sync_day = current_date
-    and sync_hour != date_part(hour, current_timestamp)
-    and max_date = (select max(max_date) from fivetran_tables)
+    and datediff(minute, max_date, current_timestamp) >= 60
 
 union all
 select
@@ -34,4 +25,3 @@ from
     fivetran_tables
 where
     sync_day != current_date
-    and max_date = (select max(max_date) from fivetran_tables)

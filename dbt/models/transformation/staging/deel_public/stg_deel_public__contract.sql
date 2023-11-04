@@ -87,16 +87,7 @@ with final as (
         contractor_signature,
         is_main_income,
         country_specific_check_items_done,
-        case
-            when contract_type in ('global_payroll', 'shield_msa') then
-                iff(status in ('in_progress', 'processing_payment', 'waiting_for_client_payment'), true, false)
-            else
-                iff(status in ('in_progress', 'processing_payment', 'waiting_for_client_payment')
-                and completed_at is null
-                and client_signed_at is not null
-                and contractor_signed_at is not null, true, false)
-        end as is_active_now,
-        ifnull(data['docsAreMandatory']::string, 'true') as has_required_docs,
+        coalesce(data['docsAreMandatory']::string, 'true') as has_required_docs,
         data['additionalInfo']['gender']::string as gender,
         data['additionalInfo']['nrn']::string as national_register_number,
         data,
@@ -107,7 +98,11 @@ with final as (
             when termination_notice_days <= 9 then '2. 1-9'
             when termination_notice_days >= 10 then '3. 10+'
         end as termination_notice_days_group,
-        iff(client_signed_at is not null and contractor_signed_at is not null, datediff('day', created_at, greatest(client_signed_at, contractor_signed_at)), null) as time_to_countersign,
+        iff(
+            client_signed_at is not null and contractor_signed_at is not null,
+            datediff('day', created_at, greatest(client_signed_at, contractor_signed_at)),
+            null
+        ) as time_to_countersign,
         iff(datediff('day', current_timestamp(), effective_date) >= 0, datediff('day', current_timestamp(), effective_date), null) as days_to_start,
         case
             when datediff('day', current_timestamp(), effective_date) between 0 and 1 then 'a) Starting in 1 day'

@@ -10,27 +10,41 @@
 
 with final as (
     select
+        -- IDs
         id as card_user_id,
         reference as contractor_id,
         serviceid as service_id,
         billingaddressid as billing_address_id,
         deliveryaddressid as delivery_address_id,
+        integrations['NIUM']['customerHashId']::varchar as customer_hash_id,
+
+        -- Strings
         firstname as first_name,
         lastname as last_name,
-        dateofbirth as date_of_birth,
         nationality,
         email,
         mobile,
         countrycode as country_code,
-        integrations['NIUM']['customerHashId']::varchar as customer_hash_id,
         integrations['NIUM']['complianceStatus']::varchar as compliance_status,
+
+        -- Numerics
+
+        -- Booleans
         active as is_active,
         verified as is_verified,
+        _fivetran_deleted,
+
+        -- Dates
+
+        -- Timestamps
+        dateofbirth as date_of_birth,
         createdat as created_at,
         updatedat as updated_at,
         deletedat as deleted_at,
-        _fivetran_deleted,
         _fivetran_synced
+
+        -- Semi-structured data
+
     from {{ source('deel_cards', 'users') }}
     where
         serviceid = 4  -- prod

@@ -1,7 +1,7 @@
 version: 2
 
 models:
-    - name: amplitude_users
+    - name: amplitude_group_properties
       description: |
         Data Owner: Petter Premberg, Revenue & Growth
         Slack Channel ID: C04SEHYPA85

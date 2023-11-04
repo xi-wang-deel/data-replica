@@ -8,12 +8,17 @@ from typing import Any, Dict, List, Tuple
 from airflow import DAG
 from airflow.models import DagRun, Variable
 from airflow.utils.state import DagRunState
+
+# TODO: After AF migration, change the below to: from airflow.hooks.base import BaseHook
 from airflow.hooks.base_hook import BaseHook
 from airflow.models.taskinstance import TaskInstance
 from airflow.providers.slack.operators.slack_webhook import SlackWebhookOperator
 from airflow.providers.slack.operators.slack import SlackAPIPostOperator
-
 from deel_custom_packages.utils.aws_utils import aws_secret
+from deel_custom_packages.utils.dbt_utils import parse_dbt_run_log
+from deel_custom_packages.utils.snowflake_utils import (
+    write_dbt_build_log_parser_snowflake,
+)
 
 
 DEFAULT_CONN = "slack_conn"
@@ -251,3 +256,27 @@ def slack_dbt_error(data, context):
             context=context,
             channel=slack_channel,
         )
+
+
+def send_dbt_failure_alert(context):
+    """function to be used with the param on_call_failure on the dbt build tasks"""
+    # TODO: Once we have the DBT_TARGET_PATH set, we must take the value from there.
+    dbt_target = "/tmp/dbt_target"
+    try:
+        data = parse_dbt_run_log(dbt_target)
+    except Exception as err:
+        ti = context["task_instance"]
+        log_url = context.get("dag_run").get_task_instance(ti.task_id).log_url
+        msg = (
+            f"The DAG *_{ti.dag_id}_* failed!\n"
+            f"Task: *_{ti.task_id}_*\n"
+            f"Check the <{log_url}|Log>.\n"
+            f"*Failure while parsing the dbt log.*\n"
+            f"``` {err} ```"
+        )
+        slack_channel = "C0514AZSN9Z"  # data_analytics_engineering
+        send_slack_message_api(msg, context, slack_channel)
+    else:
+        logging.info(data.head(10))
+        write_dbt_build_log_parser_snowflake(data, context)
+        slack_dbt_error(data, context)

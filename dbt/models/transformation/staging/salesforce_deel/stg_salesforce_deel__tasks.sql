@@ -27,9 +27,13 @@ with final as (
         -- Booleans
         call_duration_in_seconds > 180 as is_more_than_three_mins,
 
+        -- Dates
+        activity_date,
+
         --Timestamps
         created_date as created_at,
         completed_date_time as completed_at,
+        null as activity_at,
         last_modified_date as last_modified_at
     from
         {{ source('salesforce','task') }}

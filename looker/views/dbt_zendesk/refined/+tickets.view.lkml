@@ -205,6 +205,106 @@ view: +tickets {
   }
 
 
+
+  dimension: hours_between_ticket_breached_and_following_status_update {
+    group_label: "Status Update after TPT Breach"
+    label: "Hs between Ticket TPT Breached & Following Status Update"
+    type: number
+    sql:  datediff(hours, ${requester_wait_time_breached_at_time}, ${first_status_update_after_breach_at_time})  ;;
+    value_format_name: duration_hours
+    description: "Total hs between ticket TPT breached and following status update."
+  }
+
+  dimension: are_hours_between_ticket_breached_and_following_status_update_less_24 {
+    group_label: "Status Update after TPT Breach"
+    label: "Total Hs between Ticket TPT Breached & Following Status Update are less than 24hs?"
+    type: yesno
+    sql: (datediff(hours, ${requester_wait_time_breached_at_time}, ${first_status_update_after_breach_at_time})< 24) ;;
+    description: "True if less than 24hs between ticket breached and following status update."
+  }
+
+  dimension: hours_between_ticket_breached_and_following_comment {
+    group_label: "Comment after TPT Breach"
+    label: "Hs between Ticket TPT Breached & Following Comment"
+    type: number
+    sql:  datediff(hours, ${requester_wait_time_breached_at_time}, ${first_comment_after_breach_at_time})  ;;
+    value_format_name: duration_hours
+    description: "Total hs between ticket TPT breached and following Comment."
+  }
+
+  dimension: are_hours_between_ticket_breached_and_following_comment_less_24 {
+    group_label: "Comment after TPT Breach"
+    label: "Total Hs between Ticket TPT Breached & Following Comment are less than 24hs?"
+    type: yesno
+    sql: (datediff(hours, ${requester_wait_time_breached_at_time}, ${first_comment_after_breach_at_time})< 24) ;;
+    description: "True if less than 24hs between ticket TPT breached and following Comment."
+  }
+
+  measure: average_hours_between_ticket_breached_and_following_status_update {
+    group_label: "Status Update after TPT Breach"
+    label: "Average Hs between Ticket TPT Breached & Following Status Update"
+    type: average
+    sql: ${hours_between_ticket_breached_and_following_status_update} ;;
+    value_format_name: duration_hours
+    drill_fields: [sla_requester_wait_time_detail*]
+    description: "Total hs between ticket TPT breached and following status update."
+  }
+
+  measure: count_status_updated_after_breach_within_24hs {
+    group_label: "Status Update after TPT Breach"
+    label: "Count TPT SLAs with status Update after breach within 24hs"
+    type: count_distinct
+    sql: case
+            when ${are_hours_between_ticket_breached_and_following_status_update_less_24} = 'Yes' then ${id}
+         end ;;
+    filters: [are_hours_between_ticket_breached_and_following_status_update_less_24: "Yes"]
+    drill_fields: [sla_requester_wait_time_detail*]
+    description: "Count TPT SLAs with status Update after breach within 24hs"
+  }
+
+  measure: pct_status_updated_after_breach_within_24hs {
+    group_label: "Status Update after TPT Breach"
+    label: "% TPT SLAs with status Update after breach within 24hs"
+    type: number
+    sql: 1.00 * ${count_status_updated_after_breach_within_24hs}/nullif(${count},0) ;;
+    drill_fields: [sla_requester_wait_time_detail*]
+    value_format_name: percent_1
+    description: "Percentage TPT SLAs with status Update after breach within 24hs"
+  }
+
+  measure: average_hours_between_ticket_breached_and_following_comment {
+    group_label: "Comment after TPT Breach"
+    label: "Average Hs between Ticket TPT Breached & Following Comment"
+    type: average
+    sql: ${hours_between_ticket_breached_and_following_comment} ;;
+    value_format_name: duration_hours
+    drill_fields: [sla_requester_wait_time_detail*]
+    description: "Total hs between ticket TPT breached and following Comment."
+  }
+
+  measure: count_comment_after_breach_within_24hs {
+    group_label: "Comment after TPT Breach"
+    label: "Count TPT SLAs with Comment after breach within 24hs"
+    type: count_distinct
+    sql: case
+            when ${are_hours_between_ticket_breached_and_following_comment_less_24} = 'Yes' then ${id}
+         end ;;
+    filters: [are_hours_between_ticket_breached_and_following_comment_less_24: "Yes"]
+    drill_fields: [sla_requester_wait_time_detail*]
+    description: "Count TPT SLAs with Comment after breach within 24hs"
+  }
+
+  measure: pct_comment_after_breach_within_24hs {
+    group_label: "Comment after TPT Breach"
+    label: "% TPT SLAs with Comment after breach within 24hs"
+    type: number
+    sql: 1.00 * ${count_comment_after_breach_within_24hs}/nullif(${count},0) ;;
+    drill_fields: [sla_requester_wait_time_detail*]
+    value_format_name: percent_1
+    description: "Percentage TPT SLAs with Comment after breach within 24hs"
+  }
+
+
   #### CUSTOM ABSORPTION DIMENSIONS ####
 
   dimension: is_absorbed{
@@ -3938,6 +4038,141 @@ view: +tickets {
     value_format_name: percent_1
   }
 
+  # measures - solved inside/outside POA SLA
+  measure: ex_count_solved_inside_poa_sla {
+    group_label: "HRX measures"
+    label: "Count Distinct solved inside POA SLA"
+    type: count_distinct
+    filters: {
+      field: ex_is_solved_inside_poa_sla
+      value: "Yes"
+    }
+    sql: ${id};;
+    drill_fields: [ticket_detail*]
+    description: "Count tickets solved inside POA SLA (3h)."
+  }
+
+  measure: ex_count_solved_outside_poa_sla {
+    group_label: "HRX measures"
+    label: "Count Distinct solved outside POA SLA"
+    type: count_distinct
+    filters: {
+      field: ex_is_solved_inside_poa_sla
+      value: "No"
+    }
+    sql: ${id};;
+    drill_fields: [ticket_detail*]
+    description: "Count tickets solved outside POA SLA (3h)."
+  }
+
+  measure: ex_pct_solved_inside_poa_sla {
+    group_label: "HRX measures"
+    label: "% solved inside POA SLA"
+    type: number
+    sql: 1.00 * ${ex_count_solved_inside_poa_sla}/nullif(${count_solved_tickets},0) ;;
+    drill_fields: [ticket_detail*]
+    value_format_name: percent_1
+  }
+
+  measure: ex_pct_solved_outside_poa_sla {
+    group_label: "HRX measures"
+    label: "% solved outside POA SLA"
+    type: number
+    sql: 1.00 * ${ex_count_solved_outside_poa_sla}/nullif(${count_solved_tickets},0) ;;
+    drill_fields: [ticket_detail*]
+    value_format_name: percent_1
+  }
+
+  # measures - solved inside/outside GP Deposit SLA
+  measure: ex_count_solved_inside_gp_deposit_sla {
+    group_label: "HRX measures"
+    label: "Count Distinct solved inside GP Deposit SLA"
+    type: count_distinct
+    filters: {
+      field: ex_is_solved_inside_gp_deposit_sla
+      value: "Yes"
+    }
+    sql: ${id};;
+    drill_fields: [ticket_detail*]
+    description: "Count tickets solved inside GP Deposit SLA (24h)."
+  }
+
+  measure: ex_count_solved_outside_gp_deposit_sla {
+    group_label: "HRX measures"
+    label: "Count Distinct solved outside GP Deposit SLA"
+    type: count_distinct
+    filters: {
+      field: ex_is_solved_inside_gp_deposit_sla
+      value: "No"
+    }
+    sql: ${id};;
+    drill_fields: [ticket_detail*]
+    description: "Count tickets solved outside GP Deposit SLA (24h)."
+  }
+
+  measure: ex_pct_solved_inside_gp_deposit_sla {
+    group_label: "HRX measures"
+    label: "% solved inside GP Deposit SLA"
+    type: number
+    sql: 1.00 * ${ex_count_solved_inside_gp_deposit_sla}/nullif(${count_solved_tickets},0) ;;
+    drill_fields: [ticket_detail*]
+    value_format_name: percent_1
+  }
+
+  measure: ex_pct_solved_outside_gp_deposit_sla {
+    group_label: "HRX measures"
+    label: "% solved outside GP Deposit SLA"
+    type: number
+    sql: 1.00 * ${ex_count_solved_outside_gp_deposit_sla}/nullif(${count_solved_tickets},0) ;;
+    drill_fields: [ticket_detail*]
+    value_format_name: percent_1
+  }
+
+  # measures - solved inside/outside Quotes SLA
+  measure: ex_count_solved_inside_quotes_sla {
+    group_label: "HRX measures"
+    label: "Count Distinct solved inside Quotes SLA"
+    type: count_distinct
+    filters: {
+      field: ex_is_solved_inside_quotes_sla
+      value: "Yes"
+    }
+    sql: ${id};;
+    drill_fields: [ticket_detail*]
+    description: "Count tickets solved inside Quotes SLA (30min)."
+  }
+
+  measure: ex_count_solved_outside_quotes_sla {
+    group_label: "HRX measures"
+    label: "Count Distinct solved outside Quotes SLA"
+    type: count_distinct
+    filters: {
+      field: ex_is_solved_inside_quotes_sla
+      value: "No"
+    }
+    sql: ${id};;
+    drill_fields: [ticket_detail*]
+    description: "Count tickets solved outside Quotes SLA (30min)."
+  }
+
+  measure: ex_pct_solved_inside_quotes_sla {
+    group_label: "HRX measures"
+    label: "% solved inside Quotes SLA"
+    type: number
+    sql: 1.00 * ${ex_count_solved_inside_quotes_sla}/nullif(${count_solved_tickets},0) ;;
+    drill_fields: [ticket_detail*]
+    value_format_name: percent_1
+  }
+
+  measure: ex_pct_solved_outside_quotes_sla {
+    group_label: "HRX measures"
+    label: "% solved outside Quotes SLA"
+    type: number
+    sql: 1.00 * ${ex_count_solved_outside_quotes_sla}/nullif(${count_solved_tickets},0) ;;
+    drill_fields: [ticket_detail*]
+    value_format_name: percent_1
+  }
+
 # measures - first solved inside/outside SLA
   measure: ex_count_first_solved_inside_sla {
     group_label: "HRX measures"
@@ -4308,6 +4543,27 @@ view: +tickets {
     description: "EX ticket is solved within SLA (5d)."
   }
 
+  dimension: ex_is_solved_inside_poa_sla {
+    group_label: "HRX dimensions"
+    type: yesno
+    sql: ${ex_hours_to_solve} <= 3 and ${is_solved} = true;;
+    description: "EX ticket is solved within POA SLA (3h)."
+  }
+
+  dimension: ex_is_solved_inside_gp_deposit_sla {
+    group_label: "HRX dimensions"
+    type: yesno
+    sql: ${ex_hours_to_solve} <= 24 and ${is_solved} = true;;
+    description: "EX ticket is solved within GP Deposit SLA (24h)."
+  }
+
+  dimension: ex_is_solved_inside_quotes_sla {
+    group_label: "HRX dimensions"
+    type: yesno
+    sql: ${ex_hours_to_solve} <= 0.5 and ${is_solved} = true;;
+    description: "EX ticket is solved within GP Deposit SLA (30min)."
+  }
+
   dimension: ex_is_first_solved_inside_sla {
     group_label: "HRX dimensions"
     type: yesno
@@ -4610,7 +4866,7 @@ view: +tickets {
   }
 
   set: sla_requester_wait_time_detail {
-    fields: [ticket_link , created_date, status, via_channel, requester.name, count_responses_requester_wait_time_sla, count_responses_requester_wait_time_sla_breached, pct_requester_wait_time_sla_responses_breached ]
+    fields: [ticket_link , created_date, status, via_channel, requester.name, count_responses_requester_wait_time_sla, count_responses_requester_wait_time_sla_breached, pct_requester_wait_time_sla_responses_breached, are_hours_between_ticket_breached_and_following_status_update_less_24, are_hours_between_ticket_breached_and_following_comment_less_24 ]
   }
 
   set: sla_first_reply_detail {

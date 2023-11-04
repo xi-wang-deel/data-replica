@@ -20,3 +20,4 @@ sources:
       - name: cnty_tier_revops
       - name: jira_users
       - name: revops_sales_targets
+      - name: big_dot_course_activity

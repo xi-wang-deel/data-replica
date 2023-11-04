@@ -1,0 +1,33 @@
+-- stg_gainsight_deel__company.sql
+
+{{
+  config(
+    materialized = 'view',
+    schema = 'gainsight_deel',
+    tags = ['bi_daily']
+  )
+}}
+
+with final as (
+    select
+        -- IDs
+        gsid as company_id,
+        sfdc_account_id as sf_account_id,
+        organization_id_2_gc as organization_id,
+
+        -- Strings
+        name as organization_name,
+
+        -- Dates
+        created_date::date as created_date,
+
+        -- Timestamps
+        created_date as created_at,
+        modified_date as updated_at,
+        _fivetran_synced
+    from {{ source('gainsight_customer_success', 'company') }}
+    where _fivetran_deleted = false
+)
+
+select *
+from final

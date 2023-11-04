@@ -22,6 +22,11 @@ view: fintech__margin_payin {
     description: "From raw.deel_public.profile"
     sql: ${TABLE}."CLIENT_PROFILE_ID" ;;
   }
+  dimension: client_payment_invoice_type {
+    type: string
+    description: "Type of the reconciliation. It has 4 options (i) one invoice one transaction (ii) one invoice many transactions (iii) many invoices one transaction, and (iv) not paired tms transaction"
+    sql: ${TABLE}.client_payment_invoice_type ;;
+  }
   dimension: currency {
     type: string
     description: "Currency of the parent invoice"
@@ -104,6 +109,12 @@ view: fintech__margin_payin {
     description: "Revenue stream id 16 realized by deel, in USD (converted at the moment the payin is processed by Deel)"
     sql: ${TABLE}."FX_PAYIN_SPREAD_USD" ;;
   }
+  dimension: has_invoice_more_than_1_reconciliation {
+    type: yesno
+    group_label: "Booleans"
+    description: "Boolean to check if invoice has more than 1 reconciliation"
+    sql: ${TABLE}.has_invoice_more_than_1_reconciliation ;;
+  }
   dimension: invoice_id {
     type: string
     group_label: " IDs"
@@ -138,6 +149,12 @@ view: fintech__margin_payin {
     group_label: " IDs"
     description: "ID of an organization; a higher level entity above Salesforce account"
     sql: ${TABLE}."ORGANIZATION_ID" ;;
+  }
+  dimension: reconciliation_id {
+    type: string
+    group_label: " IDs"
+    description: "Reconciliation PK"
+    sql: ${TABLE}.reconciliation_id ;;
   }
   dimension_group: paid {
     type: time

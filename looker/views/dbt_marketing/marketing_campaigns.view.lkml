@@ -105,6 +105,34 @@ view: marketing_campaigns {
     sql: ${TABLE}."VENDOR" ;;
   }
 
+  dimension_group: campaign_created {
+    type: time
+    timeframes: [
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    convert_tz: no
+    datatype: date
+    sql: ${TABLE}."CREATED_AT" ;;
+  }
+
+  dimension_group: campaign_last_seen {
+    type: time
+    timeframes: [
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    convert_tz: no
+    datatype: date
+    sql: ${TABLE}."LAST_SEEN_AT" ;;
+  }
+
   measure: count {
     type: count
     drill_fields: [campaign_name]

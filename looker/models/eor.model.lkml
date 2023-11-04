@@ -17,6 +17,8 @@ include: "../views/dbt_payments/*.view.lkml"
 include: "../views/dbt_product/*.view.lkml"
 include: "../views/dbt_revenue/*.view.lkml"
 include: "../views/dbt_product/core_payroll/base/*.view.lkml"
+include: "../views/dbt_deel_hr/time_off_requests.view.lkml"
+include: "../views/dbt_deel_hr/time_off_policies.view.lkml"
 
 
 ################
@@ -97,11 +99,18 @@ explore: eor_contracts_base {
       and ${eor_termination_flows.status} != 'CANCELLED' ;;
     relationship: one_to_many
   }
-  join: eor_time_offs {
-    from: fact_eor_time_offs
+  join: time_off_requests {
+    from: time_off_requests
     type: left_outer
     relationship: one_to_many
-    sql_on: ${eor_contracts_base.eor_contract_id} = ${eor_time_offs.eor_contract_id} or ${contract.contract_id} = ${eor_time_offs.contract_id};;
+    sql_on: ${eor_contracts_base.employee_profile_id} = ${time_off_requests.requestor_profile_id} ;;
+  }
+  join: time_off_policies {
+    from: time_off_policies
+    type: left_outer
+    relationship: many_to_many
+    fields: [time_off_policies.policy_type]
+    sql_on: ${time_off_policies.policy_id} = ${time_off_requests.policy_id} ;;
   }
   join: eor_sow {
     from: fact_eor_sow

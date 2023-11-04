@@ -20,10 +20,10 @@ final as (
         amplitude_id,
         device_id,
         session_id,
-        user_properties:CONTRACTOR as contractor_profile_id,
-        user_properties:CLIENT as client_profile_id,
-        user_properties:EMPLOYEE as employee_profile_id,
-        user_properties:DIRECT_EMPLOYEE as direct_employee_profile_id,
+        user_properties['CONTRACTOR'] as contractor_profile_id,
+        user_properties['CLIENT'] as client_profile_id,
+        user_properties['EMPLOYEE'] as employee_profile_id,
+        user_properties['DIRECT_EMPLOYEE'] as direct_employee_profile_id,
         user_id,
 
         -- Strings
@@ -36,7 +36,10 @@ final as (
         user_properties['utm_campaign']::varchar as utm_campaign,
         user_properties['utm_content']::varchar as utm_content,
         user_properties['utm_term']::varchar as utm_term,
-        user_properties['account'] as account_type,
+        user_properties['referrer']::varchar as referrer,
+        user_properties['account']::varchar as account_type,
+
+        event_properties['event_category']::varchar as event_category,
         event_properties['page_domain']::varchar as page_domain,
         event_properties['page_location']::varchar as page_location,
         event_properties['page_path']::varchar as page_path,
@@ -44,9 +47,14 @@ final as (
         event_properties['page_title']::varchar as page_title,
         event_properties['contract_type']::varchar as contract_type,
         event_properties['contract_oid']::varchar as contract_oid,
-        event_properties['ending_type']::varchar as ending_type, 
+        event_properties['ending_type']::varchar as ending_type,
         event_properties['ending_reason']::varchar as ending_reason,
         event_properties['ending_reason_detail']::varchar as ending_reason_detail,
+        event_properties['zendesk_ticket_id']::varchar as zendesk_ticket_id,
+        event_properties['response_value']::varchar as response_value,
+        event_properties['agent_name']::varchar as agent_name,
+        event_properties['agent_id']::varchar as agent_id,
+        event_properties['agent_email']::varchar as agent_email,
         to_timestamp_ntz(event_properties['csm_call_time']::text) as csm_call_time,
 
         -- Booleans

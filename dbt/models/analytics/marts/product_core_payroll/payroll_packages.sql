@@ -5,12 +5,13 @@
     unique_key = 'payroll_package_id',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'core_payroll',
-    tags = ['daily']
+    tags = ['hourly'],
+    persist_docs = {'relation': true, 'columns': true}
 ) }}
 
 with packages as (
     select *
-    from {{ ref('stg_deel_public__payroll_packages') }}
+    from {{ ref('int_payroll_package_enriched') }}
 ),
 
 payroll_events as (
@@ -35,16 +36,6 @@ payroll_settings as (
     from {{ ref('stg_deel_employment__payroll_settings') }}
 ),
 
-number_employees as (
-    select
-        packages.payroll_package_id,
-        count(distinct epe.employment_id) as number_of_employees
-    from packages
-    left join {{ ref('stg_deel_employment__employment_payroll_events') }} epe
-        on epe.payroll_event_id = packages.payroll_event_external_id
-    {{ dbt_utils.group_by(n=1) }}
-),
-
 final as (
     select
         -- IDs
@@ -54,6 +45,7 @@ final as (
         packages.payroll_event_external_id,
         packages.icp_id,
         packages.uploader_id,
+        packages.global_general_ledger_report_template_id,
 
         -- Strings
         payroll_settings.experience_type,
@@ -65,7 +57,7 @@ final as (
         packages.payroll_event_external_reference,
 
         -- Numerics
-        coalesce(packages.number_of_employees, number_employees.number_of_employees) as number_of_employees,
+        packages.number_of_employees,
         packages.number_of_payslips,
 
         -- Booleans
@@ -90,14 +82,12 @@ final as (
         gp_payroll_cycles.first_payroll_approved_at as first_gp_payroll_approved_at
 
     from packages
-    left join payroll_events
-        on payroll_events.payroll_event_id = packages.payroll_event_external_id
-    left join payroll_settings
-        on payroll_settings.payroll_settings_id = payroll_events.payroll_settings_id
-    left join number_employees
-        on number_employees.payroll_package_id = packages.payroll_package_id
-    left join gp_payroll_cycles
-        on gp_payroll_cycles.payroll_event_id = packages.payroll_event_external_id
+        left join payroll_events
+            on packages.payroll_event_external_id = payroll_events.payroll_event_id
+        left join payroll_settings
+            on payroll_events.payroll_settings_id = payroll_settings.payroll_settings_id
+        left join gp_payroll_cycles
+            on packages.payroll_event_external_id = gp_payroll_cycles.payroll_event_id
 )
 
 select *

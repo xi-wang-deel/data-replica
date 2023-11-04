@@ -1,0 +1,8 @@
+version: 2
+
+sources:
+  - name: deel_deel_engine
+    database: RAW
+    tables:
+      - name: rules
+      - name: rule_types

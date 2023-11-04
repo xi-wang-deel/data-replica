@@ -16,6 +16,7 @@ with amplitude_sessions as (
         utm_campaign,
         utm_content,
         utm_term,
+        referrer,
         session_date,
         session_started_at
     from {{ ref('int_amplitude_sessions') }}
@@ -33,9 +34,10 @@ heap_sessions as (
         utm_campaign,
         utm_content,
         utm_term,
+        referrer,
         heap_session_time::date as session_date,
         heap_session_time as session_started_at
-    from {{ ref('base_sessions') }}
+    from {{ source('dbt_heap_transformation', 'base_sessions') }}
     where heap_session_time > '2023-01-01'
 ),
 

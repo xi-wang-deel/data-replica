@@ -77,6 +77,7 @@ view: fact_edd2_screenings {
   }
 
   dimension: screening_id {
+    primary_key: yes
     type: number
     sql: ${TABLE}."SCREENING_ID" ;;
   }

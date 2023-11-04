@@ -12,19 +12,19 @@ from deel_custom_packages.utils.aws_utils import S3Interface, aws_secret
 providers = {
     "Unisure": {
         "type": "FTP",
-        "looker_id": 19,
+        "looker_id": "19",
         "filename_date": True,
         "filepath": "/incoming",
     },
     "Sterling": {
         "type": "SFTP",
-        "looker_id": 31,
+        "looker_id": "31",
         "filename_date": False,
         "filepath": "/incoming",
     },
     "Ben": {
         "type": "SFTP",
-        "looker_id": 4386,
+        "looker_id": "530",
         "filename_date": True,
         "filepath": "",
     },
@@ -174,9 +174,9 @@ eor_healthcare_sterling = PythonOperator(
     op_kwargs={"provider": "Sterling"},
 )
 
-# eor_healthcare_ben = PythonOperator(
-#     task_id="sftp_ben",
-#     dag=dag,
-#     python_callable=load_provider_ftp,
-#     op_kwargs={"provider": "Ben"},
-# )
+eor_healthcare_ben = PythonOperator(
+    task_id="sftp_ben",
+    dag=dag,
+    python_callable=load_provider_ftp,
+    op_kwargs={"provider": "Ben"},
+)

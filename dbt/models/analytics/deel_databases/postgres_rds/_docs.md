@@ -101,14 +101,9 @@ Check for service item tax calculation. True if the sum of taxes of separate ser
 
 # dim_organization
 
-{% docs dim_organization__max_churn_month %}
-Month that most recent churn event was recorded. This does not include the current incomplete month.
-{% enddocs %}
-
 {% docs dim_organization__max_discount_ic_end_at %}
 The latest discount end date per organization if the organization has an IC pricing discount applied to one of its contracts
 {% enddocs %}
-
 
 {% docs dim_organization__mrr %}
 Revenue mapped to revenue streams where is_mrr is true, and recorded in the last completed month
@@ -209,6 +204,10 @@ Total number of active contracts, only for shielded contracts
 
 {% docs dim_organization__count_gp_contracts_active %}
 Total number of active contracts, only for Global Payroll contracts
+{% enddocs %}
+
+{% docs dim_organization__count_peo_contracts_active %}
+Total number of active contracts, only for PEO contracts
 {% enddocs %}
 
 {% docs dim_organization__count_hris_contracts_active %}

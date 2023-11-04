@@ -210,6 +210,7 @@ final as (
         utm_term,
 
         -- Other touchpoint info
+        referrer,
         prospect_status,
         prospect_country_name,
         prospect_company,

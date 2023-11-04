@@ -1,0 +1,11 @@
+version: 2
+
+sources:
+  - name: gongio
+    database: RAW
+    tables:
+      - name: call
+      - name: call_context_object
+      - name: users
+      - name: call_tracker
+      - name: call_tracker_phrase

@@ -29,5 +29,4 @@ view: +payroll_packages {
     type: sum
     sql: ${TABLE}."NUMBER_OF_PAYSLIPS" ;;
   }
-
 }

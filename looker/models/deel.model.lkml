@@ -1277,8 +1277,7 @@ explore: organization {
     from: fact_gp_payroll_cycles
     type: left_outer
     relationship: one_to_many
-    sql_on: ${dim_legal_entity.legal_entity_id} = ${gp_payroll_cycles.payroll_legal_entity_id}
-            and ${dim_legal_entity.gp_plugin_enabled_at_date} <= ${gp_payroll_cycles.cycle_start_date};;
+    sql_on: ${dim_legal_entity.legal_entity_id} = ${gp_payroll_cycles.payroll_legal_entity_id};;
   }
 
   join: dim_signup_and_onboarding_steps_organizations {
@@ -1333,12 +1332,20 @@ explore: organization {
     relationship: one_to_many
   }
 
+  join: rpt_organization_document_summary {
+    type: left_outer
+    sql_on: ${organization.organization_id} = ${rpt_organization_document_summary.organization_id};;
+    relationship: one_to_one
+  }
+
+  join: dim_organization_document_status {
+    type: left_outer
+    sql_on: ${organization.organization_id} = ${dim_organization_document_status.organization_id};;
+    relationship: one_to_many
+  }
+
 }
 
-
-explore: fact_contractors {
-  label: "Fact Contractors"
-}
 
 explore: deel_service_reports {
   label: "Service Reports"

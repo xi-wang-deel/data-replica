@@ -11,13 +11,15 @@ with events as (
     select *
     from {{ ref('stg_amplitude__events') }}
     {% if is_incremental() %}
-    where event_at >= dateadd('day',
-                                -1,
-                                (select max(session_date)::date from {{ this }})
-                                )
+        where event_at >= dateadd(
+            'day',
+            -1,
+            (select max(session_date)::date from {{ this }})
+        )
     {% endif %}
 ),
 
+-- Get the UTMs for the first event of each session where neither source nor medium is null
 utm_events as (
     select
         session_id,
@@ -27,35 +29,46 @@ utm_events as (
         utm_medium,
         utm_campaign,
         utm_content,
-        utm_term
+        utm_term,
+        referrer
     from events
-    where utm_medium is not null
+    where
+        utm_medium is not null
         and utm_source is not null
-    qualify row_number() over (partition by event_at, session_id, device_id
-                               order by event_at) = 1
+    qualify row_number() over (
+        partition by event_at, session_id, device_id
+        order by event_at
+    ) = 1
 ),
 
+-- Use UTMs based on the first event with UTMs; take other values from the first event (e.g. profile_ids can change
+-- across a session)
 with_first_utms as (
     select
         events.session_id,
         events.device_id,
         first_value(events.contractor_profile_id) over (
             partition by events.session_id, events.device_id, events.event_at::date
-            order by events.event_at) as contractor_profile_id,
+            order by events.event_at
+        ) as contractor_profile_id,
         first_value(events.client_profile_id) over (
             partition by events.session_id, events.device_id, events.event_at::date
-            order by events.event_at) as client_profile_id,
+            order by events.event_at
+        ) as client_profile_id,
         first_value(events.user_id) over (
             partition by events.session_id, events.device_id, events.event_at::date
-            order by events.event_at) as user_id,
+            order by events.event_at
+        ) as user_id,
         first_value(events.account_type) over (
             partition by events.session_id, events.device_id, events.event_at::date
-            order by events.event_at) as account_type,
+            order by events.event_at
+        ) as account_type,
         utm_events.utm_source,
         utm_events.utm_medium,
         utm_events.utm_campaign,
         utm_events.utm_content,
         utm_events.utm_term,
+        events.referrer,
 
         events.event_at::date as session_date,
         events.event_at
@@ -79,6 +92,7 @@ sessions as (
         max(utm_campaign) as utm_campaign,
         max(utm_content) as utm_content,
         max(utm_term) as utm_term,
+        max(referrer) as referrer,
         min(event_at) as session_started_at,
         max(event_at) as session_completed_at
     from with_first_utms

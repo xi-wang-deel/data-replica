@@ -1,0 +1,140 @@
+{{ config(
+    schema = "marketing",
+    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
+    materialized = "table",
+    tags = ["attribution_model"],
+    enabled = False
+) }}
+
+with final_heap_model as (
+    (select
+        period::date as period,
+        country,
+        channel_group,
+        channel,
+        campaign,
+        sum(case when category = 'attribution_uniques' then occurences end) as attribution_uniques,
+        sum(case when category = 'attribution_object_created' then occurences end) as attribution_object_created,
+        sum(case when category = 'attribution_demo_booked' then occurences end) as attribution_demo_booked,
+        sum(case when category = 'attribution_demo_completed' then occurences end) as attribution_demo_completed,
+        sum(case when category = 'attribution_converted_to_opp' then occurences end) as attribution_converted_to_opp,
+        sum(case when category = 'attribution_opp_closed_won' then occurences end) as attribution_opp_closed_won,
+        sum(case when category = 'attribution_revenue' then occurences end) as attribution_revenue
+    from --transformation.dbt_attribution.attribution_whole_funnel_countries
+        {{ ref('attribution_whole_funnel_countries') }}
+    where
+        period >= '2021-06-01'
+        and channel_group not in ('other', 'nonpaid', 'internal_deel_testing', 'organic')
+    group by 1, 2, 3, 4, 5)
+    union
+    (
+        select distinct
+            day as period,
+            country,
+            channel_group,
+            channel,
+            campaign_name as campaign,
+            0 as attribution_uniques,
+            0 as attribution_object_created,
+            0 as attribution_demo_booked,
+            0 as attribution_demo_completed,
+            0 as attribution_converted_to_opp,
+            0 as attribution_opp_closed_won,
+            0 as attribution_revenue
+        from --transformation.dbt_attribution.stg_linkedin_campaign_day_country_aggr l
+            {{ ref('stg_linkedin_campaign_day_country_aggr') }}
+        where country = 'linkedin'
+    ) --added to have linkedin country for join later
+    union
+    (
+        select distinct
+            day as period,
+            null as country,
+            channel_group,
+            channel,
+            campaign_name as campaign,
+            0 as attribution_uniques,
+            0 as attribution_object_created,
+            0 as attribution_demo_booked,
+            0 as attribution_demo_completed,
+            0 as attribution_converted_to_opp,
+            0 as attribution_opp_closed_won,
+            0 as attribution_revenue
+        from --transformation.dbt_attribution.stg_twitter_campaign_day_country_aggr t
+            {{ ref('stg_twitter_campaign_day_aggr') }}
+    ) --added to have twitter country for join later
+),
+
+all_platform_data_other as (
+    select *
+    from --transformation.dbt_attribution.stg_paid_campaign_day_country_aggr
+        {{ ref('stg_paid_campaign_day_country_aggr') }}
+    where day >= '2021-06-01'
+),
+
+final_table_base as (
+    select
+        coalesce(a.day, fhm.period)::date as day,
+        coalesce(a.country, fhm.country) as country,
+        coalesce(a.channel_group, fhm.channel_group) as channel_group,
+        coalesce(a.channel, fhm.channel) as channel,
+        coalesce(a.campaign_name, fhm.campaign, 'campaign_not_available') as campaign,
+        coalesce(a.clicks, 0) as clicks,
+        coalesce(a.impressions, 0) as impressions,
+        coalesce(a.amount_usd, 0) as spend,
+        coalesce(fhm.attribution_uniques, 0) as uniques,
+        coalesce(fhm.attribution_object_created, 0) as object_created,
+        coalesce(fhm.attribution_demo_booked, 0) as demo_booked,
+        coalesce(fhm.attribution_demo_completed, 0) as demo_completed,
+        coalesce(fhm.attribution_converted_to_opp, 0) as converted_to_opp,
+        coalesce(fhm.attribution_opp_closed_won, 0) as opp_closed_won,
+        coalesce(fhm.attribution_revenue, 0) as revenue
+    from
+        final_heap_model as fhm
+        full outer join all_platform_data_other as a
+            on
+                a.day::date = fhm.period::date
+                and fhm.channel = a.channel
+                and fhm.campaign = a.campaign_name
+                and fhm.country = a.country
+)
+
+select
+    {{ dbt_utils.surrogate_key(['f.day', 'f.country', 'f.channel', 'f.campaign', 'campaign_type', 'ad_type', 'campaign_region', 'tier']) }} as pk,
+    f.day,
+    f.country,
+    f.channel_group,
+    f.channel,
+    f.campaign,
+    coalesce(dc.campaign_type, 'not-matched') as campaign_type,
+    coalesce(dc.campaign_group, 'not-matched') as campaign_group,
+    coalesce(dc.ad_type, 'not-matched') as ad_type,
+    coalesce(iff(dc.campaign_region is null, c.deel_region, dc.campaign_region), 'not-matched') as campaign_region,
+    rt.region_tier as tier,
+    sum(f.clicks) as clicks,
+    sum(f.impressions) as impressions,
+    sum(f.spend) as spend,
+    sum(case when dc.campaign_group = 'acquisition' then coalesce(f.spend, 0) end) as spend_acq,
+    sum(f.uniques) as uniques,
+    sum(f.object_created) as object_created,
+    sum(f.demo_booked) as demo_booked,
+    sum(f.demo_completed) as demo_completed,
+    sum(f.converted_to_opp) as converted_to_opp,
+    sum(f.opp_closed_won) as opp_closed_won,
+    sum(f.revenue) as revenue
+from final_table_base as f
+    left join --analytics.dbt_marketing.dim_campaign dc
+        {{ ref('dim_campaign') }} as dc
+        on
+            f.campaign = dc.campaign_name
+            and f.channel_group = dc.channel_group
+            and f.channel = dc.channel
+    left join --analytics.dbt.dim_country as c
+        {{ ref('dim_country') }} as c
+        on f.country = c.name
+    left join --raw.google_sheets.dim_region_tiers rt
+        {{ source('google_sheets','dim_region_tiers') }} as rt
+        on
+            c.name = rt.country_name
+            and c.deel_region = rt.deel_region
+group by 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11

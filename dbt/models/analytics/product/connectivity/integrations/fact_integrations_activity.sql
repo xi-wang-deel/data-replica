@@ -43,12 +43,14 @@ final as (
         integrations_activity.is_month_last_day_or_now,
         -- Timestamps
         integrations_activity.created_at,
+        integrations_activity.activated_at,
         integrations_activity.deleted_at
         -- Semi-structured data
     from integrations_activity
-    left join active_org
-        on date_trunc('month', integrations_activity.date) = active_org.date
-            and integrations_activity.organization_id = active_org.organization_id
+        left join active_org
+            on
+                date_trunc('month', integrations_activity.date) = active_org.date
+                and integrations_activity.organization_id = active_org.organization_id
 )
 
 select *

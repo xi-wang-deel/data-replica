@@ -1,0 +1,84 @@
+version: 2
+
+models:
+
+  - name: stg_playvox_deel__teams
+    description: |
+      Data Owner: Javier Gamboa
+      
+      Slack Channel ID: 
+      
+      Model Description: Table from Playvox API request with teams.
+
+    columns:
+
+      - name: team_id
+        description: |
+          {{ doc("stg_playvox_deel_teams__team_id") }}
+
+      - name: team_leader_id
+        description: |
+          {{ doc("stg_playvox_deel_teams__team_leader_id") }}
+
+      - name: site_id
+        description: |
+          {{ doc("stg_playvox_deel_teams__site_id") }}
+
+      - name: name
+        description: |
+          {{ doc("stg_playvox_deel_teams__name") }}
+
+      - name: description
+        description: |
+          {{ doc("stg_playvox_deel_teams__description") }}
+
+      - name: created_by
+        description: |
+          {{ doc("stg_playvox_deel_teams__created_by") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_playvox_deel_teams__status") }}
+
+      - name: created_at_readable
+        description: |
+          {{ doc("stg_playvox_deel_teams__created_at_readable") }}
+
+      - name: updated_at_readable
+        description: |
+          {{ doc("stg_playvox_deel_teams__updated_at_readable") }}
+
+      - name: total_users
+        description: |
+          {{ doc("stg_playvox_deel_teams__total_users") }}
+
+      - name: is_default
+        description: |
+          {{ doc("stg_playvox_deel_teams__is_default") }}
+
+      - name: users
+        description: |
+          {{ doc("stg_playvox_deel_teams__users") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_playvox_deel_teams__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_playvox_deel_teams__updated_at") }} 
+
+      - name: db_updated_at
+        description: |
+          {{ doc("stg_playvox_deel_assignment_interactions__db_updated_at") }}
+
+      - name: platform
+        description: |
+          {{ doc("stg_playvox_deel_assignment_interactions__platform") }}
+
+      - name: distinct_key_column
+        description: |
+          {{ doc("stg_playvox_deel_teams__distinct_key_column") }}
+        tests:
+          - unique
+          - not_null

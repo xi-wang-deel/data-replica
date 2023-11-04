@@ -312,57 +312,70 @@ models:
             - contractor_id
             - organization_id
 
-  - name: fact_contractors
-    description: "Contractors table. Each row is: day + id of the contractor on the platform (i.e. has started the sign up process) + whether the contractor is active or not (i.e. has at least 1 active contract)"
-    columns:
-      - name: unique_key
-        description: "Primary key"
-        tests:
-          - unique
-          - not_null
-
-      - name: date
-        description: "Any day from 2018 until current date"
-
-      - name: is_month_last_day_or_now
-        description: "Whether the date is the last day of the given month or the current date"
-
-      - name: contractor_profile_id
-        description: "Profile ID of the contractor that is present on the platform (i.e. has started the sign up process) on a given date"
-
-      - name: is_active_contractor
-        description: "Boolean to mark whether the contractor is active (i.e. at least 1 active contract) or not on a give day"
-
-      - name: contractor_profile_created_at
-        description: "Date when the contractor started the sign up process on the platform"
-
   - name: fact_contracts
-    description: "Main contracts table"
-    Owner: Guillermo Garcia
+    description: |
+      Data Owner: Analytics Engineering Team
+
+      Slack Channel ID: C0609TD9C6N
+
+      DEV Owner: TBD
+
+      This model is for storing contract data. A row represent a single contract.
     columns:
       - name: contract_id
-        description: Technical ID
+        description: |
+          {{ doc("stg_deel_public__contract__contract_id") }}
         tests:
           - unique
           - not_null
 
+      - name: contract_oid
+        description: |
+          {{ doc("stg_deel_public__contract__contract_oid") }}
+
       - name: client_profile_id
-        description: "Client profile ID"
+        description: |
+          {{ doc("stg_deel_public__contract__client_profile_id") }}
 
       - name: contractor_profile_id
-        description: "Contractor profile ID"
-
-      - name: client_legal_entity_id
-        description: "Client legal entity ID"
+        description: |
+          {{ doc("stg_deel_public__contract__contractor_profile_id") }}
 
       - name: creator_profile_id
-        description: "Contract creator profile ID"
+        description: |
+          {{ doc("stg_deel_public__contract__creator_profile_id") }}
 
-      - name: team_id
-        description: "Team ID"
+      - name: hris_profile_id
+        description: |
+          {{ doc("stg_deel_public__contract__hris_profile_id") }}
+
+      - name: client_legal_entity_id
+        description: |
+          {{ doc("stg_deel_public__contract__client_legal_entity_id") }}
 
       - name: eor_team_id
-        description: "EOR Team ID"
+        description: |
+          {{ doc("stg_deel_public__contract__eor_team_id") }}
+
+      - name: job_title_id
+        description: |
+          {{ doc("stg_deel_public__contract__job_title_id") }}
+
+      - name: seniority_id
+        description: |
+          {{ doc("stg_deel_public__contract__seniority_id") }}
+
+      - name: template_id
+        description: |
+          {{ doc("stg_deel_public__contract__template_id") }}
+
+      - name: custom_template_id
+        description: |
+          {{ doc("stg_deel_public__contract__custom_template_id") }}
+
+      - name: national_register_number
+        description: |
+          {{ doc("stg_deel_public__contract__national_register_number") }}
 
       - name: organization_id
         description: "Organization ID"
@@ -370,171 +383,251 @@ models:
       - name: owner_id
         description: "Owner ID"
 
-      - name: template_id
-        description: "Contract template ID"
-
-      - name: job_title_id
-        description: "Job title ID"
-
-      - name: seniority_id
-        description: "Seniority ID"
-
-      - name: contract_oid
-        description: "Contract OID"
-
       - name: admin_dash_link
-        description: "Contract admin dashboard link"
+        description: |
+          {{ doc("stg_deel_public__contract__admin_dash_link") }}
 
       - name: name
-        description: "Contract(or) Name"
-
-      - name: state
-        description: "Country state (location) of the contract"
+        description: |
+          {{ doc("stg_deel_public__contract__name") }}
 
       - name: job_title_name
-        description: "Name of the contract's job title"
-
-      - name: seniority_level
-        description: "Job seniority level"
+        description: |
+          {{ doc("stg_deel_public__contract__job_title_name") }}
 
       - name: seniority_name
         description: "Job seniority name"
 
-      - name: contract_type
-        description: "Type of contract (payg tasks, time based, etc.)"
+      - name: contract_type_main
+        description: |
+          {{ doc("stg_deel_public__contract__contract_type_main") }}
 
       - name: contract_type_group
-        description: '{{ doc("contract_type_group") }}'
+        description: |
+          {{ doc("stg_deel_public__contract__contract_type_group") }}
+
+      - name: contract_type
+        description: |
+          {{ doc("stg_deel_public__contract__contract_type") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_public__contract__status") }}
+
+      - name: currency
+        description: |
+          {{ doc("stg_deel_public__contract__currency") }}
+
+      - name: state
+        description: |
+          {{ doc("stg_deel_public__contract__state") }}
+
+      - name: country
+        description: |
+          {{ doc("stg_deel_public__contract__country") }}
+
+      - name: timezone
+        description: |
+          {{ doc("stg_deel_public__contract__timezone") }}
+
+      - name: who_reports
+        description: |
+          {{ doc("stg_deel_public__contract__who_reports") }}
+
+      - name: invited_client_email
+        description: |
+          {{ doc("stg_deel_public__contract__invited_client_email") }}
+
+      - name: invited_contractor_email
+        description: |
+          {{ doc("stg_deel_public__contract__invited_contractor_email") }}
+
+      - name: note
+        description: |
+          {{ doc("stg_deel_public__contract__note") }}
+
+      - name: description
+        description: |
+          {{ doc("stg_deel_public__contract__description") }}
+
+      - name: special_clause
+        description: |
+          {{ doc("stg_deel_public__contract__special_clause") }}
+
+      - name: pdf
+        description: |
+          {{ doc("stg_deel_public__contract__pdf") }}
+
+      - name: attachment
+        description: |
+          {{ doc("stg_deel_public__contract__attachment") }}
+
+      - name: additional_information_reviewed_at
+        description: |
+          {{ doc("stg_deel_public__contract__additional_information_reviewed_at") }}
+
+      - name: client_signature
+        description: |
+          {{ doc("stg_deel_public__contract__client_signature") }}
+
+      - name: contractor_signature
+        description: |
+          {{ doc("stg_deel_public__contract__contractor_signature") }}
+
+      - name: new_or_renewal_payment
+        description: |
+          {{ doc("new_or_renewal_payment") }}
+
+      - name: days_to_start_bucket
+        description: |
+          {{ doc("stg_deel_public__contract__days_to_start_bucket") }}
+
+      - name: termination_notice_days_group
+        description: |
+          {{ doc("stg_deel_public__contract__termination_notice_days_group") }}
+
+      - name: confidence
+        description: ""
+
+      - name: i9_sections_1_status
+        description: "I9 section 2 status"
+
+      - name: i9_sections_2_status
+        description: "I9 section 2 status"
+
+      - name: seniority_level
+        description: "Job seniority level"
+
+      - name: approves
+        description: |
+          {{ doc("stg_deel_public__contract__approves") }}
+
+      - name: time_to_countersign
+        description: |
+          {{ doc("stg_deel_public__contract__time_to_countersign") }}
+
+      - name: days_to_start
+        description: |
+          {{ doc("stg_deel_public__contract__days_to_start") }}
+
+      - name: month_scaling
+        description: "Month scaling for the contract (1 for monthly, 2 for semimonthly, etc.)"
+
+      - name: termination_notice_days
+        description: |
+          {{ doc("stg_deel_public__contract__termination_notice_days") }}
+
+      - name: withholding_tax_percentage
+        description: |
+          {{ doc("stg_deel_public__contract__withholding_tax_percentage") }}
+
+      - name: salary_histogram_bucket
+        description: "Salary distribution bucket for which the contract's salary fits into"
+
+      - name: country_specific_check_items_done
+        description: |
+          {{ doc("stg_deel_public__contract__country_specific_check_items_done") }}
+
+      - name: is_main_income
+        description: |
+          {{ doc("stg_deel_public__contract__is_main_income") }}
 
       - name: is_latest_contract_for_contractor
-        description: "Boolean flag (true/false) to identify if contract is latest contract"
+        description: 'Boolean flag (true/false) to identify if contract is latest contract'
 
-      - name: completed_at
-        description: "Date of (actual) contract completion"
+      - name: may_have_equity
+        description: |
+          {{ doc("stg_deel_public__contract__may_have_equity") }}
+
+      - name: is_contractor_invited
+        description: |
+          {{ doc("stg_deel_public__contract__is_contractor_invited") }}
+
+      - name: is_shielded
+        description: "Boolean flag to identify if contract is shielded"
+
+      - name: is_salary_insight_match
+        description: "Boolean flag to identify if contract is match for salary insights product"
+
+      - name: is_only_missing_country
+        description: "Boolean flag to identify if contract is missing country data"
+
+      - name: is_only_missing_seniority
+        description: "Boolean flag to identify if contract is missing seniority data"
+
+      - name: is_only_missing_jobtitle
+        description: "Boolean flag to identify if contract is missing job title data"
+
+      - name: has_pending_ws
+        description: "Boolean flag to identify if the contract has pending work statement"
+
+      - name: is_active_now
+        description: |
+          {{ doc("int_all_contracts_activation_dates__is_active_now") }}
+
+      - name: is_eligible_for_advance
+        description: "True if contractor is eligible for deel advance"
+
+      - name: was_in_mass_upload
+        description: "True if the contract was created using the mass upload tool from the add people page"
+
+      - name: has_background_check
+        description: "True if the contract is associated with a background check"
+
+      - name: is_background_check_eligible_at_creation
+        description: "True if the contract meets the conditions for background check eligibility at creation, this logic changed on the 1st of October 2023"
+
+      - name: eor_start_date_buffer
+        description: ""
+
+      - name: signed_completion_date
+        description: |
+          {{ doc("stg_deel_public__contract__signed_completion_date") }}
 
       - name: completion_date
-        description: "Date of (estimated) contract completion"
+        description: |
+          {{ doc("stg_deel_public__contract__completion_date") }}
 
       - name: eor_expected_pay_date
         description: "expected pay date for eor entity"
 
       - name: effective_date
-        description: "Date when contract becomes effective (start date)"
+        description: |
+          {{ doc("stg_deel_public__contract__effective_date") }}
 
       - name: initial_effective_date
         description: |
-          {{ doc("deel_public_contract__initial_effective_date") }}
-
-      - name: client_signed_at
-        description: "Client signature date"
-
-      - name: contractor_signed_at
-        description: "Contractor signature date"
+          {{ doc("stg_deel_public__contract__initial_effective_date") }}
 
       - name: first_sign
-        description: "First party to sign contract (client/contractor)"
+        description: |
+          {{ doc("stg_deel_public__contract__first_sign") }}
 
-      - name: status
-        description: '{{ doc("contract_status") }}'
+      - name: completed_at
+        description: |
+          {{ doc("stg_deel_public__contract__completed_at") }}
 
-      - name: is_shielded
-        description: "Boolean flag to identify if contract is shielded"
+      - name: contractor_signed_at
+        description: |
+          {{ doc("stg_deel_public__contract__contractor_signed_at") }}
 
-      - name: currency
-        description: "Payment currency of the contract"
-
-      - name: country
-        description: "Contract country"
-
-      - name: timezone
-        description: "Contract timezone"
-
-      - name: termination_notice_days
-        description: "Contract termination notice days"
-
-      - name: withholding_tax_percentage
-        description: "Withholding tax rate for the contract"
-
-      - name: invited_client_email
-        description: "Client email"
-
-      - name: note
-        description: "Note attached to contract"
-
-      - name: who_reports
-        description: "Flag to identify who is allowed to submit work"
-
-      - name: approves
-        description: "Number of approves required"
-
-      - name: invited_contractor_email
-        description: "Contractor email"
-
-      - name: is_contractor_invited
-        description: "Boolean flag to identify if contractor invitation has been sent"
-
-      - name: may_have_equity
-        description: "Boolean flag to identify if contract could have equity"
-
-      - name: description
-        description: "Contract description"
-
-      - name: special_clause
-        description: "Special Clauses description"
-
-      - name: client_signature
-        description: "Client signature"
-
-      - name: pdf
-        description: "Contract PDF"
-
-      - name: attachment
-        description: "Contract attachments"
-
-      - name: additional_information_reviewed_at
-        description: "Date when additional information was reviewed"
-
-      - name: signed_completion_date
-        description: "Contract completion date, signed"
-
-      - name: contractor_signature
-        description: "Contractor signature"
-
-      - name: is_main_income
-        description: "Boolean flag to identify if contract is main income of contractor."
-
-      - name: country_specific_check_items_done
-        description: "Boolean flag to identify if contract has completed country specific items"
-
-      - name: is_active_now
-        description: "Boolean flag to identify if contract is currently active"
+      - name: client_signed_at
+        description: |
+          {{ doc("stg_deel_public__contract__client_signed_at") }}
 
       - name: created_at
-        description: "Contract creation date"
+        description: |
+          {{ doc("stg_deel_public__contract__created_at") }}
 
       - name: updated_at
-        description: "Contract update date"
+        description: |
+          {{ doc("stg_deel_public__contract__updated_at") }}
 
       - name: first_payment_at
         description: "Contract's first payment date"
 
       - name: last_payment_at
         description: "Last payment date for the contract"
-
-      - name: new_or_renewal_payment
-        description: '{{ doc("new_or_renewal_payment") }}'
-
-      - name: termination_notice_days_group
-        description: "Bucket for which the contract's termination notice days fits into"
-
-      - name: time_to_countersign
-        description: "Time elapsed to countersign contract"
-
-      - name: days_to_start
-        description: "Days until contract start date"
-
-      - name: days_to_start_bucket
-        description: "Distribution bucket for days until contract start date"
 
       - name: next_payment_due_at
         description: "Contract's next payment due date"
@@ -548,39 +641,8 @@ models:
       - name: contractor_signed_at_updated_date
         description: "Updated contractor signature date"
 
-      - name: is_salary_insight_match
-        description: "Boolean flag to identify if contract is match for salary insights product"
-
-      - name: confidence
-        description: ""
-
-      - name: is_only_missing_country
-        description: "Boolean flag to identify if contract is missing country data"
-
-      - name: is_only_missing_seniority
-        description: "Boolean flag to identify if contract is missing seniority data"
-
-      - name: is_only_missing_jobtitle
-        description: "Boolean flag to identify if contract is missing job title data"
-
-      - name: month_scaling
-        description: "Month scaling for the contract (1 for monthly, 2 for semimonthly, etc.)"
-
-      - name: salary_histogram_bucket
-        description: "Salary distribution bucket for which the contract's salary fits into"
-
       - name: last_status_updated_at
         description: "Contract's last status update date"
-
-      - name: eor_start_date_buffer
-        description: ""
-
-      - name: has_pending_ws
-        description: "Boolean flag to identify if the contract has pending work statement"
-
-      - name: custom_template_id
-        description: |
-          {{ doc("deel_public_contract__document_template_id") }}
 
       - name: activated_at
         description: |
@@ -589,28 +651,6 @@ models:
       - name: deactivated_at
         description: |
           {{ doc("int_all_contracts_activation_dates__deactivated_at") }}
-
-      - name: is_active_now
-        description: |
-          {{ doc("int_all_contracts_activation_dates__is_active_now") }}
-
-      - name: i9_sections_1_status
-        description: "I9 section 2 status"
-
-      - name: i9_sections_2_status
-        description: "I9 section 2 status"
-
-      - name: is_eligible_for_advance
-        description: "True if contractor is eligible for deel advance"
-
-      - name: was_in_mass_upload
-        description: "True if the contract was created using the mass upload tool from the add people page"
-
-      - name: has_background_check
-        description: "True if the contract is associated with a background check"
-
-      - name: is_background_check_eligible_at_creation
-        description: "True if the contract meets the conditions for background check eligibility at creation, this logic changed on the 1st of October 2023"
 
   - name: fact_draft_contracts
     description: "Fact table for contract drafts"
@@ -645,18 +685,6 @@ models:
 
       - name: deleted_at
         description: "Contract draft deletion date"
-
-  - name: fact_hofy_equipments
-    description: >
-      Owner: Guillermo Garcia
-      Main table for hofy equipment contracts.
-
-    columns:
-      - name: hofy_equipment_id
-        description: Technical id
-        tests:
-          - unique
-          - not_null
 
   - name: fact_invoices
     description: >
@@ -1088,8 +1116,8 @@ models:
 
   - name: dim_organization
     description:  |
-      Data Owner: Elijah Evans, Platform Team
-      Slack Channel ID: C05B5SLE8CX
+      Data Owner: Elijah Evans, Analytics Engineering Team
+      Slack Channel ID: C053J8H89K2
       
       Table with dimensions for the Deel organizations. Organizations can have multiple entities.
     columns:
@@ -1100,32 +1128,30 @@ models:
           - unique
           - not_null
 
-      - name: created_date
-        description: "Timestamp of the creation of the organization in Deel"
-
-      - name: first_payment_date_including_deposits
-        description: "Date of the first payment per organization (including deposits and type PAYMENT)"
-
-      - name: first_deposit_date
-        description: "Date of the first paid deposit per organization"
-
-      - name: first_payment_date
-        description: "Date of the first paid invoice per organization  (only consider type PAYMENT)"
-
-      - name: last_payment_date
-        description: "Date of the last paid invoice per organization (only consider type PAYMENT)"
-
-      - name: org_age_in_months
-        description: "The age of the organization in months based on current_date and first_payment_date_including_deposits"
-
-      - name: is_fake_org
-        description: "True/False - organizations with revenue generated only in one month, lower than $10, from domains listed by Shuo "
-
       - name: account_id
-        description: "Id of the account associated with the organization"
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_id") }}
 
-      - name: account_type
-        description: "Type of the organization. Current values are : Bad Information, Churned Customer, Customer, Prospect, Partner, Alliance, Other"
+      - name: owner_id
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_owner_id") }}
+
+      - name: csm_id
+        description: "Id of the CSM agent/team"
+
+      - name: sf_onboarding_manager_id
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_onboarding_manager_id") }}
+
+      - name: sf_main_poc_id
+        description: ''
+
+      - name: poc_profile_id
+        description: |
+          {{ doc("stg_vitally_deel_accounts__poc_profile_id") }}
+
+      - name: organization_payment_terms_id
+        description: ''
 
       - name: name
         description: |
@@ -1136,40 +1162,55 @@ models:
           {{ doc("deel_public_organization__extractedlegalcompanyname") }}
 
       - name: legal_company_name_clean
-        description: "Gets the Legal_company_name column or if its empty then  the Name column. This is the final Legal company name"
+        description: |
+          {{ doc("base_organization__legal_company_name_clean") }}
 
       - name: domain
         description: |
           {{ doc("deel_public_organization__extracteddomain") }}
 
-      - name: website
-        description: "The website of the organization"
-
       - name: type
         description: |
           {{ doc("deel_public_organization__type") }}
 
-      - name: has_early_invoice_processing
-        description: |
-          {{ doc("deel_public_organization__earlyinvoiceprocessing") }}
+      - name: organization_admin_emails
+        description: ''
+
+      - name: team_manager_emails
+        description: ''
 
       - name: account_name
-        description: "Name of the account"
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_name") }}
+
+      - name: account_type
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_type") }}
+
+      - name: website
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_website") }}
 
       - name: billing_country_code
         description: "Country code of billing"
 
       - name: legal_entity_country_code
-        description: "Country code of the legal entity of the organization with the most active contracts"
+        description: |
+          {{ doc("base_organization__legal_entity_country_code") }}
 
       - name: legal_entity_province
-        description: "Province of the legal entity of the organization with the most active contracts"
+        description: |
+          {{ doc("base_organization__legal_entity_province") }}
 
       - name: legal_entity_city
-        description: "City of the legal entity of the organization with the most active contracts"
+        description: |
+          {{ doc("base_organization__legal_entity_city") }}
 
       - name: source
         description: "Lead source - which is the source from which we acquired this organization"
+
+      - name: company_segment
+        description: "Segment of the organization - enterprise, SMB, etc"
 
       - name: company_size_segment
         description: "Company FTE size. Data coming from Salesforce"
@@ -1179,14 +1220,11 @@ models:
               config:
                 severity: warn
 
-      - name: company_segment
-        description: "Segment of the organization - enterprise, SMB, etc"
+      - name: account_csm_segment
+        description: ''
 
       - name: industry
         description: "Industry/sector of the organization"
-
-      - name: owner_id
-        description: "Id of the owner of the organization. Data from Salesforce. The owner is a Deel employee."
 
       - name: account_owner
         description: "Name of the account's owner at Deel"
@@ -1194,26 +1232,8 @@ models:
       - name: account_owner_email
         description: "Email of the accounts owner at Deel"
 
-      - name: alliance_manager
-        description: "Name of the Alliance manager"
-
-      - name: alliance_account_name
-        description: "Name of the alliance"
-
-      - name: csm_id
-        description: "Id of the CSM agent/team"
-
-      - name: sf_onboarding_manager_id
-        description: "Id of the on-boarding manager of the organization"
-
       - name: sf_onboarding_manager_name
         description: "Name of the on-boarding manager of the organization"
-
-      - name: target_first_payment_date
-        description: "Target date entered in salesforce for first payment cycle contract setup"
-
-      - name: target_active_contracts
-        description: "Sum of target contracts from latest salesforce 'new business' opportunity"
 
       - name: csm
         description: "User name of the CSM agent/team"
@@ -1221,36 +1241,59 @@ models:
       - name: csm_email
         description: "Email of the CSM agent/team"
 
+      - name: alliance_account_name
+        description: "Name of the alliance"
+
+      - name: alliance_manager
+        description: "Name of the Alliance manager"
+
+      - name: financial_poc_full_name
+        description: 'Name of the financial point of contact for the organization, pulled from admin / deel_public.organizations table'
+
+      - name: financial_poc_email
+        description: 'Email of the financial point of contact for the organization, pulled from admin / deel_public.organizations table'
+
+      - name: poc_first_name
+        description: ''
+
+      - name: poc_last_name
+        description: ''
+
+      - name: poc_email
+        description: ''
+
+      - name: poc_phone_number
+        description: ''
+
+      - name: credit_control_email
+        description: ''
+
       - name: cs_customer_tier
         description: "Current tier value entered on salesforce"
 
       - name: main_poc_territory
         description: "Territory for main point of contact at organization"
 
-      - name: is_churn
-        description: "True/False - if the the last payment for this organization was made more than 2 month ago then it is considered churned"
+      - name: sf_onboarding_status
+        description: ''
 
-      - name: is_organization_churned_vitally
+      - name: engage_billing_status
+        description: 'billing status for the deel engage app - new, trial, free, activate or inactive'
+
+      - name: sf_stage
+        description: ''
+
+      - name: netx_description
         description: |
-          {{ doc("stg_vitally_deel_accounts__is_organization_churned_vitally") }}
+          {{ doc("deel_public_organization_payment_terms__description") }}
 
-      - name: eor_contracts_count
-        description: "Total number of EOR contracts for the organization"
+      - name: netx_type
+        description: |
+          {{ doc("deel_public_organization_payment_terms__type") }}
 
-      - name: noneor_contracts_count
-        description: "Total number of non EOR contracts for the organization - every contract which is not EOR or employee"
-
-      - name: sum_expected_contractors
-        description: "Expected contractors based on Salesforce data for opportunities for this organization"
-
-      - name: sum_expected_shield
-        description: "Expected Shield contracts based on Salesforce data for opportunities for this organization"
-
-      - name: sum_expected_ftes
-        description: "Expected FTEs based on Salesforce data for opportunities for this organization"
-
-      - name: saas_revenue_latest_6months
-        description: "Total saas revenue in past 6 completed months for this organization"
+      - name: netx_status
+        description: |
+          {{ doc("deel_public_organization_payment_terms__status") }}
 
       - name: marketing_channel_first
         description: "From which Marketing channel we touched the organization first"
@@ -1271,23 +1314,31 @@ models:
         description: "Id/Name of the last Marketing ad which was responsible for acquiring the organization"
 
       - name: partner_ref_code
-        description: "Code/Name of the partner referral"
-
-      - name: msa_client_first_signature_timestamp
-        description: "Timestamp when client signed MSA for the first time. Data is taken from table EORAddons."
-
-      - name: is_offboarding_fee_waived
         description: |
-          {{ doc("deel_public_organization__offboarding_fee_waived") }}        
+          {{ doc("stg_salesforce_deel_accounts__partner_ref_code") }}
 
-      - name: is_tfour_release
-        description: "Is the organization part of the tier 4 release from the growth team."
+      - name: org_age_in_months
+        description: "The age of the organization in months based on current_date and first_payment_date_including_deposits"
 
-      - name: has_integration
-        description: "True if organization currently has 1+ integrations."
+      - name: average_ticket_sentiment
+        description: |
+          {{ doc("base_organization__average_ticket_sentiment") }}
 
-      - name: has_active_integration
-        description: "True if organization currently has 1+ activated integrations."
+      - name: churn_predicted_probability
+        description: |
+          {{ doc("machine_learning_deel__org_churn_prediction_churn_predicted_probability") }}
+
+      - name: count_total_contracts_active
+        description: |
+          {{ doc("dim_organization__count_total_contracts_active") }}
+
+      - name: count_eor_contracts_active
+        description: |
+          {{ doc("dim_organization__count_eor_contracts_active") }}
+
+      - name: count_milestone_contracts_active
+        description: |
+          {{ doc("dim_organization__count_milestone_contracts_active") }}
 
       - name: ever_had_integration
         description: "True if organization has ever 1+ integrations, but it could be deleted."
@@ -1299,23 +1350,62 @@ models:
         description: "True if organization uses API."
 
       - name: engage_billing_status
-        description: "billing status for the deel engage app - new, trial, free, activate or inactive"
+        description: "billing status for the deel engage app - active, inactive, not_started"
 
       - name: latest_revenue_saas_change
         description: |
-          {{ doc("dim_organization__latest_revenue_saas_change") }}
+          {{ doc("dim_organization__count_fixed_contracts_active") }}
 
-      - name: has_insights_enabled
+      - name: count_payg_contracts_active
         description: |
-          {{ doc("deel_public_organization__has_insights_enabled") }}
+          {{ doc("dim_organization__count_payg_contracts_active") }}
 
-      - name: max_churn_month
+      - name: count_shielded_contracts_active
         description: |
-          {{ doc("dim_organization__max_churn_month") }}
+          {{ doc("dim_organization__count_shielded_contracts_active") }}
 
-      - name: max_discount_ic_end_at
+      - name: count_gp_contracts_active
         description: |
-          {{ doc("dim_organization__max_discount_ic_end_at") }}
+          {{ doc("dim_organization__count_gp_contracts_active") }}
+
+      - name: count_peo_contracts_active
+        description: |
+          {{ doc("dim_organization__count_peo_contracts_active") }}
+
+      - name: count_hris_contracts_active
+        description: |
+          {{ doc("dim_organization__count_hris_contracts_active") }}
+
+      - name: count_total_contracts_active_w_work_visa
+        description: ''
+
+      - name: eor_contracts_count
+        description: "Total number of EOR contracts for the organization"
+
+      - name: noneor_contracts_count
+        description: "Total number of non EOR contracts for the organization - every contract which is not EOR or employee"
+
+      - name: total_contracts_ever
+        description: ''
+
+      - name: total_eor_contracts_ever
+        description: ''
+
+      - name: total_contracts_ever_w_work_visa
+        description: ''
+
+      - name: sum_expected_contractors
+        description: "Expected contractors based on Salesforce data for opportunities for this organization"
+
+      - name: sum_expected_shield
+        description: "Expected Shield contracts based on Salesforce data for opportunities for this organization"
+
+      - name: sum_expected_ftes
+        description: "Expected FTEs based on Salesforce data for opportunities for this organization"
+
+      - name: netx_days_until_payment_due
+        description: |
+          {{ doc("base_organization__netx_days_until_payment_due") }}
 
       - name: sum_mrr
         description: |
@@ -1325,6 +1415,15 @@ models:
         description: |
           {{ doc("dim_organization__mrr_eor") }}
 
+      - name: sum_milestone_mrr
+        description: ''
+
+      - name: sum_fixed_mrr
+        description: ''
+
+      - name: sum_payg_mrr
+        description: ''
+
       - name: sum_other_mrr
         description: |
           {{ doc("dim_organization__mrr_other") }}
@@ -1333,33 +1432,34 @@ models:
         description: |
           {{ doc("dim_organization__mrr_shield") }}
 
-      - name: last_month_revenue
+      - name: latest_revenue_saas_change
         description: |
-          {{ doc("dim_organization__last_month_revenue") }}
+          {{ doc("dim_organization__latest_revenue_saas_change") }}
 
-      - name: last_month_revenue_non_saas
-        description: |
-          {{ doc("dim_organization__last_month_revenue_non_saas") }}
+      - name: saas_revenue_in_usd
+        description: ''
 
-      - name: last_month_revenue_saas
-        description: |
-          {{ doc("dim_organization__last_month_revenue_saas") }}
+      - name: latest_revenue_saas_diff
+        description: ''
 
       - name: latest_revenue_change
         description: |
           {{ doc("dim_organization__latest_revenue_change") }}
 
-      - name: total_arr
+      - name: last_month_revenue
         description: |
-          {{ doc("dim_organization__total_arr") }}
+          {{ doc("dim_organization__last_month_revenue") }}
 
-      - name: total_arr_non_saas
+      - name: last_month_revenue_saas
         description: |
-          {{ doc("dim_organization__total_arr_non_saas") }}
+          {{ doc("dim_organization__last_month_revenue_saas") }}
 
-      - name: total_arr_saas
+      - name: last_month_revenue_non_saas
         description: |
-          {{ doc("dim_organization__total_arr_saas") }}
+          {{ doc("dim_organization__last_month_revenue_non_saas") }}
+
+      - name: saas_revenue_latest_6months
+        description: 'Total saas revenue in past 6 completed months for this organization'
 
       - name: total_revenue
         description: |
@@ -1385,37 +1485,174 @@ models:
         description: |
           {{ doc("dim_organization__total_revenue_shield") }}
 
-      - name: count_total_contracts_active
+      - name: total_arr
         description: |
-          {{ doc("dim_organization__count_total_contracts_active") }}
+          {{ doc("dim_organization__total_arr") }}
 
-      - name: count_eor_contracts_active
+      - name: total_arr_non_saas
         description: |
-          {{ doc("dim_organization__count_eor_contracts_active") }}
+          {{ doc("dim_organization__total_arr_non_saas") }}
 
-      - name: count_milestone_contracts_active
+      - name: total_arr_saas
         description: |
-          {{ doc("dim_organization__count_milestone_contracts_active") }}
+          {{ doc("dim_organization__total_arr_saas") }}
 
-      - name: count_fixed_contracts_active
-        description: |
-          {{ doc("dim_organization__count_fixed_contracts_active") }}
+      - name: deel_hr_enabled
+        description: ''
 
-      - name: count_payg_contracts_active
+      - name: has_early_invoice_processing
         description: |
-          {{ doc("dim_organization__count_payg_contracts_active") }}
+          {{ doc("deel_public_organization__earlyinvoiceprocessing") }}
 
-      - name: count_shielded_contracts_active
-        description: |
-          {{ doc("dim_organization__count_shielded_contracts_active") }}
+      - name: is_ea_redlining_allowed
+        description: ''
 
-      - name: count_gp_contracts_active
-        description: |
-          {{ doc("dim_organization__count_gp_contracts_active") }}
+      - name: is_ea_review_allowed
+        description: ''
 
-      - name: count_hris_contracts_active
+      - name: ea_review_default_value
+        description: ''
+
+      - name: is_offboarding_fee_waived
         description: |
-          {{ doc("dim_organization__count_hris_contracts_active") }}
+          {{ doc("deel_public_organization__offboarding_fee_waived") }}        
+
+      - name: is_auto_billing_enabled
+        description: ''
+
+      - name: has_insights_enabled
+        description: |
+          {{ doc("deel_public_organization__has_insights_enabled") }}
+
+      - name: is_organization_churned_vitally
+        description: |
+          {{ doc("stg_vitally_deel_accounts__is_organization_churned_vitally") }}
+
+      - name: has_integration
+        description: "True if organization currently has 1+ integrations."
+
+      - name: has_active_integration
+        description: "True if organization currently has 1+ activated integrations."
+
+      - name: ever_had_integration
+        description: "True if organization has ever 1+ integrations, but it could be deleted."
+
+      - name: ever_had_active_integration
+        description: "True if organization has ever 1+ activated integrations, but it could be deleted."
+
+      - name: has_api_enabled
+        description: "True if organization has API feature enabled on Platform"
+
+      - name: has_insights_enabled
+        description: "True if organization has Deel Insights feature enabled on Platform"
+
+      - name: is_deel_hr_enabled
+        description: "True if organization has Deel HR enabled on Platform, as displayed in Product Activation tab in Admin"
+
+      - name: is_global_payroll_enabled
+        description: "True if organization has Global Payroll enabled on Platform, as displayed in Product Activation tab in Admin"
+
+      - name: is_deel_engage_enabled
+        description: "True if organization has Deel Engage enabled on Platform, as displayed in Product Activation tab in Admin"
+
+      - name: is_deel_peo_enabled
+        description: "True if organization has PEO enabled on Platform, as displayed in Product Activation tab in Admin"
+
+      - name: is_deel_shield_enabled
+        description: "True if organization has Shield enabled on Platform, as displayed in Product Activation tab in Admin"
+
+      - name: is_fake_org
+        description: "True/False - organizations with revenue generated only in one month, lower than $10, from domains listed by Shuo"
+
+      - name: is_churn
+        description: |
+          {{ doc("base_organization__is_churn") }}
+
+      - name: was_eor_healthcare_ever_offered
+        description: ''
+
+      - name: is_tfour_release
+        description: |
+          {{ doc("base_organization__is_tfour_release") }}
+
+      - name: is_using_api
+        description: |
+          {{ doc("base_organization__is_using_api") }}
+
+      - name: first_payment_date_including_deposits
+        description: |
+          {{ doc("base_organization__first_payment_date_including_deposits") }}
+
+      - name: first_deposit_date
+        description: |
+          {{ doc("base_organization__first_deposit_date") }}
+
+      - name: first_payment_date
+        description: |
+          {{ doc("base_organization__first_payment_date") }}
+
+      - name: last_payment_date
+        description: |
+          {{ doc("base_organization__last_payment_date") }}
+
+      - name: max_discount_ic_end_at
+        description: |
+          {{ doc("dim_organization__max_discount_ic_end_at") }}
+
+      - name: crediting_window_start_dt
+        description: ''
+
+      - name: min_integration_date
+        description: 'The minimum activated_at for any integration per organisation. Activated_at uses the updated_at when an integration status is "ready". Note, historical data started collection on Nov 21st 2022.'
+
+      - name: last_saas_revenue_date
+        description: |
+          {{ doc("base_organization__last_saas_revenue_date") }}
+
+      - name: max_churn_month
+        description: |
+          {{ doc("base_organization__max_churn_month") }}
+
+      - name: deel_hr_access_status_changed_at
+        description: ''
+
+      - name: first_due_date
+        description: |
+          {{ doc("base_organization__first_due_date") }}
+
+      - name: ea_redlining_enabled_date
+        description: |
+          {{ doc("base_organization__first_due_date") }}
+
+      - name: msa_client_first_signature_timestamp
+        description: |
+          {{ doc("base_organization__msa_client_first_signature_timestamp") }}
+
+      - name: pts_target_first_payment_date
+        description: |
+          {{ doc("stg_vitally_deel_accounts__pts_target_first_payment_date") }}
+
+      - name: churn_predicted_at
+        description: |
+          {{ doc("machine_learning_deel__org_churn_prediction_predicted_at") }}
+
+      - name: created_date
+        description: "Timestamp of the creation of the organization in Deel"
+
+      - name: deel_hr_last_enabled_at
+        description: "Timestamp for when Deel HR was enabled for the Organization, as shown in Product Activation tab in Admin"
+
+      - name: global_payroll_last_enabled_at
+        description: "Timestamp for when Global Payroll was enabled for the Organization, as shown in Product Activation tab in Admin"
+
+      - name: deel_engage_last_enabled_at
+        description: "Timestamp for when Deel Engage was enabled for the Organization, as shown in Product Activation tab in Admin"
+
+      - name: deel_peo_last_enabled_at
+        description: "Timestamp for when PEO was enabled for the Organization, as shown in Product Activation tab in Admin"
+
+      - name: deel_shield_last_enabled_at
+        description: "Timestamp for when Shield was enabled for the Organization, as shown in Product Activation tab in Admin"
 
   - name: dim_profile
     description: |
@@ -2290,5 +2527,3 @@ models:
       - name: is_issued_via_interface
         description: |
           {{ doc("stg_deel_public__invoicing_service_invoices__is_issued_via_interface") }}
-
-

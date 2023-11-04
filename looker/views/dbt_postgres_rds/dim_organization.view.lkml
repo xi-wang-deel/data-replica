@@ -12,6 +12,16 @@ view: dim_organization {
 
 ####################################
 ####################################
+#----Sets----#
+####################################
+####################################
+
+set: standard_organization_drill {
+  fields: [id, legal_company_name, company_name, csm, account_owner, company_segment, sum_mrr, admin_org_link]
+}
+
+####################################
+####################################
 #----dimension----#
 ####################################
 ####################################
@@ -299,6 +309,18 @@ view: dim_organization {
     group_label: "1) Organization Dimensions"
     type: string
     sql: ${TABLE}."ACCOUNT_NAME" ;;
+  }
+
+  dimension: marketing_channel_first {
+    type: string
+    group_label: "Marketing details"
+    sql: ${TABLE}."MARKETING_CHANNEL_FIRST" ;;
+  }
+
+  dimension: marketing_channel_last {
+    type: string
+    group_label: "Marketing details"
+    sql: ${TABLE}."MARKETING_CHANNEL_LAST" ;;
   }
 
   dimension: partner_ref_code {
@@ -713,7 +735,57 @@ view: dim_organization {
     description: "Default boolean value as to whether reviewing the EA before sending to the employee is allowed or not"
   }
 
-  dimension: is_gp_enabled {
+## Product Activation Booleans
+  dimension: has_api_enabled {
+    group_label: "2) Organization Booleans"
+    type: yesno
+    sql: ${TABLE}."HAS_API_ENABLED" ;;
+    description: "True if organization has API feature enabled on Platform"
+  }
+
+  dimension: has_insights_enabled {
+    group_label: "2) Organization Booleans"
+    type: yesno
+    sql: ${TABLE}."HAS_INSIGHTS_ENABLED" ;;
+    description: "True if organization has Deel Insights feature enabled on Platform"
+  }
+
+  dimension: is_deel_hr_enabled {
+    group_label: "2) Organization Booleans"
+    type: yesno
+    sql: ${TABLE}."IS_DEEL_HR_ENABLED" ;;
+    description: "True if organization has Deel HR enabled on Platform, as displayed in Product Activation tab in Admin"
+  }
+
+  dimension: is_global_payroll_enabled {
+    group_label: "2) Organization Booleans"
+    type: yesno
+    sql: ${TABLE}."IS_GLOBAL_PAYROLL_ENABLED" ;;
+    description: "True if organization has Global Payroll enabled on Platform, as displayed in Product Activation tab in Admin"
+  }
+
+  dimension: is_deel_engage_enabled {
+    group_label: "2) Organization Booleans"
+    type: yesno
+    sql: ${TABLE}."IS_DEEL_ENGAGE_ENABLED" ;;
+    description: "True if organization has Deel Engage enabled on Platform, as displayed in Product Activation tab in Admin"
+  }
+
+  dimension: is_deel_peo_enabled {
+    group_label: "2) Organization Booleans"
+    type: yesno
+    sql: ${TABLE}."IS_DEEL_PEO_ENABLED" ;;
+    description: "True if organization has Deel PEO enabled on Platform, as displayed in Product Activation tab in Admin"
+  }
+
+  dimension: is_deel_shield_enabled {
+    group_label: "2) Organization Booleans"
+    type: yesno
+    sql: ${TABLE}."IS_DEEL_SHIELD_ENABLED" ;;
+    description: "True if organization has Deel Shield enabled on Platform, as displayed in Product Activation tab in Admin"
+  }
+
+  dimension: is_gp_enabled_old {
     group_label: "2) Organization Booleans"
     type: yesno
     sql: ${gp_contracts_active} > 0 ;;
@@ -948,6 +1020,76 @@ view: dim_organization {
     sql: CAST(${TABLE}.max_discount_ic_end AS TIMESTAMP_NTZ) ;;
   }
 
+  dimension_group: deel_hr_last_enabled {
+    description: "Timestamp for when Deel HR was enabled for the Organization, as shown in Product Activation tab in Admin"
+    type: time
+    timeframes: [
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}.deel_hr_last_enabled_at AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: global_payroll_last_enabled {
+    description: "Timestamp for when Global Payroll was enabled for the Organization, as shown in Product Activation tab in Admin"
+    type: time
+    timeframes: [
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}.global_payroll_last_enabled_at AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: deel_engage_last_enabled {
+    description: "Timestamp for when Deel Engage was enabled for the Organization, as shown in Product Activation tab in Admin"
+    type: time
+    timeframes: [
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}.deel_engage_last_enabled_at AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: deel_peo_last_enabled {
+    description: "Timestamp for when Deel PEO was enabled for the Organization, as shown in Product Activation tab in Admin"
+    type: time
+    timeframes: [
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}.deel_peo_last_enabled_at AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: deel_shield_last_enabled {
+    description: "Timestamp for when Deel Shield was enabled for the Organization, as shown in Product Activation tab in Admin"
+    type: time
+    timeframes: [
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}.deel_shield_last_enabled_at AS TIMESTAMP_NTZ) ;;
+  }
+
 #}
 
 
@@ -983,6 +1125,13 @@ view: dim_organization {
     type: yesno
     sql: ${saas_revenue_latest_6months} <150 and ${company_segment} = 'SMB';;
     description: "SMB organisations that generate less than $150 total saas revenue in past 6months"
+  }
+
+  dimension: is_new_organization {
+    group_label: "2) Organization Booleans"
+    type: yesno
+    sql: ${age_in_months} <= 3 or ${age_in_months} is null;;
+    description: "CS Ops definition of new organizaton. If the first payment ever happened less than 3 months ago or if there was no first payment."
   }
 
 #}
@@ -1047,6 +1196,70 @@ view: dim_organization {
       value: "yes"
     }
     drill_fields: [id, legal_company_name, company_name, csm, csm_tier, is_ea_redlining_allowed]
+  }
+
+#}
+
+####################################
+#----Product Activation Counts----#
+####################################
+
+#{
+
+  measure: count_orgs_with_api_enabled {
+  group_label: "Product Activation Measures"
+  type: count_distinct
+  sql: ${id} ;;
+  filters: [has_api_enabled: "yes"]
+  drill_fields: [standard_organization_drill*]
+}
+
+  measure: count_orgs_with_deel_insights_enabled {
+    group_label: "Product Activation Measures"
+    type: count_distinct
+    sql: ${id} ;;
+    filters: [has_insights_enabled: "yes"]
+    drill_fields: [standard_organization_drill*]
+  }
+
+  measure: count_orgs_with_deel_hr_enabled {
+    group_label: "Product Activation Measures"
+    type: count_distinct
+    sql: ${id} ;;
+    filters: [is_deel_hr_enabled: "yes"]
+    drill_fields: [standard_organization_drill*]
+  }
+
+  measure: count_orgs_with_global_payroll_enabled {
+    group_label: "Product Activation Measures"
+    type: count_distinct
+    sql: ${id} ;;
+    filters: [is_global_payroll_enabled: "yes"]
+    drill_fields: [standard_organization_drill*]
+  }
+
+  measure: count_orgs_with_deel_engage_enabled {
+    group_label: "Product Activation Measures"
+    type: count_distinct
+    sql: ${id} ;;
+    filters: [is_deel_engage_enabled: "yes"]
+    drill_fields: [standard_organization_drill*]
+  }
+
+  measure: count_orgs_with_deel_peo_enabled {
+    group_label: "Product Activation Measures"
+    type: count_distinct
+    sql: ${id} ;;
+    filters: [is_deel_peo_enabled: "yes"]
+    drill_fields: [standard_organization_drill*]
+  }
+
+  measure: count_orgs_with_deel_shield_enabled {
+    group_label: "Product Activation Measures"
+    type: count_distinct
+    sql: ${id} ;;
+    filters: [is_deel_shield_enabled: "yes"]
+    drill_fields: [standard_organization_drill*]
   }
 
 #}

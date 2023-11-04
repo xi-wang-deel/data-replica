@@ -3,7 +3,7 @@ version: 2
 models:
   - name: stg_deel_cards__fees
     description: |
-      Data Owner: Connectivity & Fintech
+      Data Owner: Matt Chequers, Connectivity & Fintech
       
       Slack Channel ID: C05BE04PLTF
       
@@ -13,7 +13,48 @@ models:
 
     columns:
       - name: fee_id
-        description: ''
+        description: |
+          {{ doc("stg_deel_cards__fees__fee_id") }}
         tests:
           - unique
           - not_null
+
+      - name: card_id
+        description: |
+          {{ doc("stg_deel_cards__fees__card_id") }}
+
+      - name: description
+        description: |
+          {{ doc("stg_deel_cards__fees__description") }}
+
+      - name: currency
+        description: |
+          {{ doc("stg_deel_cards__fees__currency") }}
+
+      - name: amount
+        description: |
+          {{ doc("stg_deel_cards__fees__amount") }}
+
+      - name: is_paid
+        description: |
+          {{ doc("stg_deel_cards__fees__is_paid") }}
+
+      - name: payment_date
+        description: |
+          {{ doc("stg_deel_cards__fees__payment_date") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_cards__fees__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_cards__fees__updated_at") }}
+
+      - name: deleted_at
+        description: |
+          {{ doc("stg_deel_cards__fees__deleted_at") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_cards__fees___fivetran_synced") }}

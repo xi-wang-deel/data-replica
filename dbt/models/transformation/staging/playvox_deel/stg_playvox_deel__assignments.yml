@@ -1,0 +1,112 @@
+version: 2
+
+models:
+
+  - name: stg_playvox_deel__assignments
+    description: |
+      Data Owner: Javier Gamboa
+      
+      Slack Channel ID: 
+      
+      Model Description: Table from Playvox API request with specific assignments.
+
+    columns:
+
+      - name: workload_assignment_id
+        description: |
+          {{ doc("stg_playvox_deel_assignment_interactions__workload_assignment_id") }}
+
+      - name: user_id
+        description: |
+          {{ doc("stg_playvox_deel_assignment_interactions__user_id") }}
+
+      - name: workload_id
+        description: |
+          {{ doc("stg_playvox_deel_assignments__workload_id") }}
+
+      - name: site_id
+        description: |
+          {{ doc("stg_playvox_deel_assignments__site_id") }}
+
+      - name: ent_id
+        description: |
+          {{ doc("stg_playvox_deel_assignments__ent_id") }}
+
+      - name: reassigned_from
+        description: |
+          {{ doc("stg_playvox_deel_assignments__reassigned_from") }}
+
+      - name: created_at_readable
+        description: |
+          {{ doc("stg_playvox_deel_assignments__created_at_readable") }}
+
+      - name: updated_at_readable
+        description: |
+          {{ doc("stg_playvox_deel_assignments__updated_at_readable") }}          
+
+      - name: status
+        description: |
+          {{ doc("stg_playvox_deel_assignments__status") }}              
+
+      - name: type
+        description: |
+          {{ doc("stg_playvox_deel_assignments__type") }}              
+
+      - name: workload
+        description: |
+          {{ doc("stg_playvox_deel_assignments__workload") }}
+
+      - name: progress
+        description: |
+          {{ doc("stg_playvox_deel_assignments__progress") }}
+
+      - name: total_expected
+        description: |
+          {{ doc("stg_playvox_deel_assignments__total_expected") }}  
+
+      - name: total_expected_interactions
+        description: |
+          {{ doc("stg_playvox_deel_assignments__total_expected_interactions") }}
+
+      - name: total_assigned
+        description: |
+          {{ doc("stg_playvox_deel_assignments__total_assigned") }}
+
+      - name: total_assigned_interactions
+        description: |
+          {{ doc("stg_playvox_deel_assignments__total_assigned_interactions") }}
+
+      - name: goal
+        description: |
+          {{ doc("stg_playvox_deel_assignments__goal") }}
+
+      - name: completed
+        description: |
+          {{ doc("stg_playvox_deel_assignments__completed") }} 
+
+      - name: custom_data
+        description: |
+          {{ doc("stg_playvox_deel_assignments__custom_data") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_playvox_deel_assignments__created_at") }} 
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_playvox_deel_assignments__updated_at") }} 
+
+      - name: db_updated_at
+        description: |
+          {{ doc("stg_playvox_deel_assignment_interactions__db_updated_at") }}
+
+      - name: platform
+        description: |
+          {{ doc("stg_playvox_deel_assignment_interactions__platform") }}
+
+      - name: workload_key
+        description: |
+          {{ doc("stg_playvox_deel_assignments_workload_key") }}
+        tests:
+          - unique
+          - not_null

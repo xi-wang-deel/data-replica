@@ -10,25 +10,27 @@
 
 with final as (
     select
+        --IDs
         id as draft_contract_id,
         contract_id,
         organization_id,
-        --todo: fix integration type, prod changed to lowercase
-        case
-            when origin['code'] = 'BAMBOOHRGP' then 'Bamboo'
-            when origin['code'] = 'GREENHOUSE' then 'GreenHouse'
-            when origin['code'] = 'ASHBYHQ' then 'Ashby'
-            when origin['code'] = 'HIBOB' then 'Hibob'
-        end as integration_type,
-        data['name']::text as draft_name,
-        data['type']::text as contract_type,
-        data,
+        --Timestamps
         created_at,
         updated_at,
         deleted_at,
-
-        _fivetran_deleted,
-        _fivetran_synced
+        --Semi-structured data
+        case
+            when lower(origin['code']) = 'bamboohrgp' then 'Bamboo'
+            when lower(origin['code']) = 'greenhouse' then 'GreenHouse'
+            when lower(origin['code']) = 'ashbyhq' then 'Ashby'
+            when lower(origin['code']) = 'hibob' then 'Hibob'
+            when lower(origin['code']) = 'workday' then 'Workday'
+            when lower(origin['code']) = 'workable' then 'Workable'
+            when lower(origin['code']) = 'lever' then 'Lever'
+        end as integration_type,
+        data['name']::text as draft_name,
+        data['type']::text as contract_type,
+        data::text as data
     from {{ source('deel_public', 'draft_contracts') }}
     where
         _fivetran_deleted = false

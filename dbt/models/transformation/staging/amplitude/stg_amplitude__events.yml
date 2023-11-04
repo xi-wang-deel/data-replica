@@ -75,6 +75,18 @@ models:
           description: |
             {{ doc("stg_amplitude_events__utm_term") }}
 
+        - name: referrer
+          description: |
+            {{ doc("stg_amplitude_events__referrer") }}
+
+        - name: account_id
+          description: |
+            {{ doc("stg_amplitude_events__account_id") }}
+
+        - name: event_category
+          description: |
+            {{ doc("stg_amplitude_events__event_category") }}
+
         - name: page_domain
           description: |
             {{ doc("stg_amplitude_events__page_domain") }}
@@ -102,6 +114,26 @@ models:
         - name: is_deel_internal
           description: |
             {{ doc("stg_amplitude_events__is_deel_internal") }}
+
+        - name: zendesk_ticket_id
+          description: |
+            {{ doc("stg_amplitude_events__zendesk_ticket_id") }}
+
+        - name: response_value
+          description: |
+            {{ doc("stg_amplitude_events__response_value") }}
+
+        - name: agent_name
+          description: |
+            {{ doc("stg_amplitude_events__agent_name") }}
+
+        - name: agent_id
+          description: |
+            {{ doc("stg_amplitude_events__agent_id") }}
+
+        - name: agent_email
+          description: |
+            {{ doc("stg_amplitude_events__agent_email") }}
 
         - name: event_at
           description: |

@@ -10,6 +10,10 @@ payment or eor_deposit
 denomination of currency
 {% enddocs %}
 
+{% docs fintech_margin_payin__client_payment_invoice_type %}
+Type of the reconciliation. It has 4 options (i) one invoice one transaction (ii) one invoice many transactions (iii) many invoices one transaction, and (iv) not paired tms transaction
+{% enddocs %}
+
 {% docs fintech_margin_payin__payment_currency %}
 denomination of currency paid in
 {% enddocs %}
@@ -136,6 +140,10 @@ Boolean to check if the payment could be paired with 1 or many TMS transactions
 
 {% docs fintech_margin_payin__is_currency_consistent %}
 Boolean to check if the payment currency (platform) corresponds to the currency (TMS) of the bank account receiving the payment
+{% enddocs %}
+
+{% docs fintech_margin_payin__has_invoice_more_than_1_reconciliation %}
+Boolean to check if invoice has more than 1 reconciliation
 {% enddocs %}
 
 {% docs fintech_margin_payin__issued_at %}

@@ -1,0 +1,12 @@
+version: 2
+
+sources:
+  - name: gainsight_customer_success
+    database: RAW
+    tables:
+      - name: call_to_action
+      - name: success_plan
+      - name: activity_timeline
+      - name: cs_task
+      - name: company
+      - name: user

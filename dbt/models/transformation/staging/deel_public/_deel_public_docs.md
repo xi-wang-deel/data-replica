@@ -1705,13 +1705,281 @@ TO DO
 
 # stg_deel_public__contract
 
-{% docs deel_public_contract__initial_effective_date %}
+{% docs stg_deel_public__contract__client_legal_entity_id %}
+Client legal entity ID
+{% enddocs %}
+
+{% docs stg_deel_public__contract__client_profile_id %}
+Client profile ID
+{% enddocs %}
+
+{% docs stg_deel_public__contract__contract_id %}
+Numerical contract D from Deel platform
+{% enddocs %}
+
+{% docs stg_deel_public__contract__contract_oid %}
+Hashed ID for the contract, used on Deel Platform.
+{% enddocs %}
+
+{% docs stg_deel_public__contract__contractor_profile_id %}
+Contractor profile ID
+{% enddocs %}
+
+{% docs stg_deel_public__contract__creator_profile_id %}
+Contract creator profile ID
+{% enddocs %}
+
+{% docs stg_deel_public__contract__custom_template_id %}
+Id of the custom agreement used to create the contract
+{% enddocs %}
+
+{% docs stg_deel_public__contract__eor_team_id %}
+EOR Team ID
+{% enddocs %}
+
+{% docs stg_deel_public__contract__hris_profile_id %}
+Reference to profile on hris_profiles table
+{% enddocs %}
+
+{% docs stg_deel_public__contract__job_title_id %}
+Job title ID
+{% enddocs %}
+
+{% docs stg_deel_public__contract__seniority_id %}
+Seniority ID
+{% enddocs %}
+
+{% docs stg_deel_public__contract__team_id %}
+Team ID
+{% enddocs %}
+
+{% docs stg_deel_public__contract__template_id %}
+Contract template ID
+{% enddocs %}
+
+{% docs stg_deel_public__contract__admin_dash_link %}
+Contract admin dashboard link
+{% enddocs %}
+
+{% docs stg_deel_public__contract__approves %}
+Number of approves required
+{% enddocs %}
+
+{% docs stg_deel_public__contract__attachment %}
+Contract attachments
+{% enddocs %}
+
+{% docs stg_deel_public__contract__client_signature %}
+Client signature
+{% enddocs %}
+
+{% docs stg_deel_public__contract__contract_type %}
+Type of contract (payg tasks, time based, etc.)
+{% enddocs %}
+
+{% docs stg_deel_public__contract__contract_type_group %}
+Shows the type of contract. There are 3 main contract types deel has;
+1. IC
+    a. Pay as you go: pay_as_you_go_time_based, payg_tasks
+    b. Fixed-term contract: ongoing_time_based
+    c. Milestone: payg_milestones
+2. EOR: eor
+3. Direct Employee
+    a. GP: global_payroll
+    b. HRIS: hris_direct_employee
+4. PEO: peo 
+{% enddocs %}
+
+{% docs stg_deel_public__contract__contract_type_main %}
+Main contract type:
+1. IC: Pay as you go or Fixed-term or Milestone (shielded contracts are also included)
+2. EOR
+3. GP
+4. HRIS
+5. PEO
+{% enddocs %}
+
+{% docs stg_deel_public__contract__contractor_signature %}
+Contractor signature
+{% enddocs %}
+
+{% docs stg_deel_public__contract__country %}
+Contract country
+{% enddocs %}
+
+{% docs stg_deel_public__contract__country_specific_check_items_done %}
+Boolean flag to identify if contract has completed country specific items
+{% enddocs %}
+
+{% docs stg_deel_public__contract__currency %}
+Payment currency of the contract
+{% enddocs %}
+
+{% docs stg_deel_public__contract__data %}
+extra data not requiring indexing
+{% enddocs %}
+
+{% docs stg_deel_public__contract__days_to_start %}
+Days until contract start date
+{% enddocs %}
+
+{% docs stg_deel_public__contract__days_to_start_bucket %}
+Distribution bucket for days until contract start date
+{% enddocs %}
+
+{% docs stg_deel_public__contract__description %}
+Contract description
+{% enddocs %}
+
+{% docs stg_deel_public__contract__first_sign %}
+First party to sign contract (client/contractor)
+{% enddocs %}
+
+{% docs stg_deel_public__contract__gender %}
+{% enddocs %}
+
+{% docs stg_deel_public__contract__has_required_docs %}
+{% enddocs %}
+
+{% docs stg_deel_public__contract__invited_client_email %}
+Client email when sending invitation
+{% enddocs %}
+
+{% docs stg_deel_public__contract__invited_contractor_email %}
+Contractor email when sending invitation
+{% enddocs %}
+
+{% docs stg_deel_public__contract__is_active_now %}
+Boolean flag to identify if contract is currently active
+{% enddocs %}
+
+{% docs stg_deel_public__contract__is_contractor_invited %}
+Boolean flag to identify if contractor invitation has been sent
+{% enddocs %}
+
+{% docs stg_deel_public__contract__is_main_income %}
+Boolean flag to identify if contract is main income of contractor.
+{% enddocs %}
+
+{% docs stg_deel_public__contract__job_title_name %}
+Name of the contract's job title
+{% enddocs %}
+
+{% docs stg_deel_public__contract__may_have_equity %}
+Boolean flag to identify if contract could have equity
+{% enddocs %}
+
+{% docs stg_deel_public__contract__name %}
+Contract(or) Name
+{% enddocs %}
+
+{% docs stg_deel_public__contract__national_register_number %}
+{% enddocs %}
+
+{% docs stg_deel_public__contract__note %}
+Note attached to contract
+{% enddocs %}
+
+{% docs stg_deel_public__contract__pdf %}
+Contract PDF
+{% enddocs %}
+
+{% docs stg_deel_public__contract__special_clause %}
+Special Clauses description
+{% enddocs %}
+
+{% docs stg_deel_public__contract__state %}
+Country state (location) of the contract
+{% enddocs %}
+
+{% docs stg_deel_public__contract__status %}
+
+Current contract status. One of the following values: 
+
+| status                            | definition                                       |
+|-----------------------------------|--------------------------------------------------|
+| new                               |                                                  |
+| under_review                      |                                                  |
+| waiting_for_employee_contract     |                                                  |
+| waiting_for_client_sign           |                                                  |
+| waiting_for_contractor_sign       |                                                  |
+| waiting_for_eor_sign              |                                                  |
+| waiting_for_employee_sign         |                                                  |
+| processing_payment                |                                                  |
+| awaiting_deposit_paymen           |                                                  |
+| in_progress                       |                                                  |
+| rejected                          |                                                  |
+| waiting_for_client_payment        |                                                  |
+| user_cancelled                    |                                                  |
+| cancelled                         |                                                  |
+| completed                         |                                                  |
+
+{% enddocs %}
+
+{% docs stg_deel_public__contract__termination_notice_days %}
+Amount of days for notice before termination
+{% enddocs %}
+
+{% docs stg_deel_public__contract__termination_notice_days_group %}
+Bucket for which the contract's termination notice days fits into
+{% enddocs %}
+
+{% docs stg_deel_public__contract__time_to_countersign %}
+Time elapsed to countersign contract
+{% enddocs %}
+
+{% docs stg_deel_public__contract__timezone %}
+Contract timezone
+{% enddocs %}
+
+{% docs stg_deel_public__contract__who_reports %}
+Flag to identify who is allowed to submit work
+{% enddocs %}
+
+{% docs stg_deel_public__contract__withholding_tax_percentage %}
+Withholding tax rate for the contract
+{% enddocs %}
+
+{% docs stg_deel_public__contract__additional_information_reviewed_at %}
+Date when additional information was reviewed
+{% enddocs %}
+
+{% docs stg_deel_public__contract__client_signed_at %}
+Client signature date
+{% enddocs %}
+
+{% docs stg_deel_public__contract__completed_at %}
+Date of (actual) contract completion
+{% enddocs %}
+
+{% docs stg_deel_public__contract__completion_date %}
+Date of (estimated) contract completion
+{% enddocs %}
+
+{% docs stg_deel_public__contract__contractor_signed_at %}
+Contractor signature date
+{% enddocs %}
+
+{% docs stg_deel_public__contract__created_at %}
+Contract creation timestamp
+{% enddocs %}
+
+{% docs stg_deel_public__contract__effective_date %}
+Date when contract becomes effective (start date)
+{% enddocs %}
+
+{% docs stg_deel_public__contract__initial_effective_date %}
 The start date when the contract was first signed
 {% enddocs %}
 
-{% docs deel_public_contract__document_template_id %}
-Id of the custom agreement used to create the contract
+{% docs stg_deel_public__contract__signed_completion_date %}
+Contract completion date, signed
 {% enddocs %}
+
+{% docs stg_deel_public__contract__updated_at %}
+Contract update date
+{% enddocs %}
+
 
 # stg_deel_public__contract_custom_fields
 
@@ -3810,6 +4078,258 @@ Key to the equipment table
 Key to the equipmentcontracts table
 {% enddocs %}
 
+# stg_deel_public__contract_action_events
+
+{% docs deel_public_contract_action_events__contract_action_event_id %}
+The primary key of the table
+{% enddocs %}
+
+{% docs deel_public_contract_action_events__created_at %}
+The date when the event was created
+{% enddocs %}
+
+{% docs deel_public_contract_action_events__event_type %}
+The type of the event (i.e. 'CREATE', 'UPDATE', 'DELETE')
+{% enddocs %}
+
+{% docs deel_public_contract_action_events__event_action %}
+The action performed in the event
+{% enddocs %}
+
+{% docs deel_public_contract_action_events__ip %}
+The IP of the user at the time of the event
+{% enddocs %}
+
+{% docs deel_public_contract_action_events__profile_name %}
+The profile name of the user at the time of the event
+{% enddocs %}
+
+{% docs deel_public_contract_action_events__invited_contractor_email %}
+The contractor's email to which the invitation to sign the contract was sent
+{% enddocs %}
+
+{% docs deel_public_contract_action_events__invited_client_email %}
+The client's email to which the invitation to sign the contract was sent
+{% enddocs %}
+
+{% docs deel_public_contract_action_events__initiated_by_profile_id %}
+The profile id of the user at the time of the event
+{% enddocs %}
+
+{% docs deel_public_contract_action_events__contract_id %}
+The id of the contract created
+{% enddocs %}
+
+{% docs deel_public_contract_action_events__team_id %}
+The id of the team of the organization
+{% enddocs %}
+
+# stg_deel_public__contract_files
+
+{% docs deel_public_contract_files__contract_file_id %}
+PK of the table
+{% enddocs %}
+
+{% docs deel_public_contract_files__contract_id %}
+The id of contract
+{% enddocs %}
+
+{% docs deel_public_contract_files__owner_profile_id %}
+The id of owner profile
+{% enddocs %}
+
+{% docs deel_public_contract_files__contract_requirement_id %}
+The id of the contract requirement
+{% enddocs %}
+
+{% docs deel_public_contract_files__file_name %}
+Name of the file
+{% enddocs %}
+
+{% docs deel_public_contract_files__created_at %}
+Timestamp of creation
+{% enddocs %}
+
+{% docs deel_public_contract_files__updated_at %}
+Timestamp of update
+{% enddocs %}
+
+# stg_deel_public__contract_requirements
+
+{% docs deel_public_contract_requirements__contract_requirement_id %}
+PK of the table
+{% enddocs %}
+
+{% docs deel_public_contract_requirements__deel_fillable_template_id %}
+Used to link it with a compliance deel fillable template
+{% enddocs %}
+
+{% docs deel_public_contract_requirements__title %}
+title to display
+{% enddocs %}
+
+{% docs deel_public_contract_requirements__country %}
+country to use
+{% enddocs %}
+
+{% docs deel_public_contract_requirements__legal_status %}
+Legal status of individual
+{% enddocs %}
+
+{% docs deel_public_contract_requirements__description %}
+optional description
+{% enddocs %}
+
+{% docs deel_public_contract_requirements__type %}
+individual or company
+{% enddocs %}
+
+{% docs deel_public_contract_requirements__template %}
+Template string
+{% enddocs %}
+
+{% docs deel_public_contract_requirements__state %}
+State
+{% enddocs %}
+
+{% docs deel_public_contract_requirements__pages %}
+Pages
+{% enddocs %}
+
+{% docs deel_public_contract_requirements__category %}
+Category
+{% enddocs %}
+
+{% docs deel_public_contract_requirements__is_optional %}
+Indicates if submission is optional
+{% enddocs %}
+
+{% docs deel_public_contract_requirements__deel_fillable %}
+Whether a contract requirement is fillable through Deel’s platform or not.
+{% enddocs %}
+
+{% docs deel_public_contract_requirements__is_required_for_payroll %}
+Boolean showing whether it is required for payroll
+{% enddocs %}
+
+{% docs deel_public_contract_requirements__is_required_in_30_days %}
+Boolean showing whether it is required in 30 days
+{% enddocs %}
+
+{% docs deel_public_contract_requirements__is_obsolete %}
+Whether is obsolete
+{% enddocs %}
+
+{% docs deel_public_contract_requirements__exclude_for_global_payroll %}
+Whether to exclude for global payroll
+{% enddocs %}
+
+# stg_deel_public__draft_contracts
+
+{% docs deel_public_draft_contracts__draft_contract_id %}
+PK of the table
+{% enddocs %}
+
+{% docs deel_public_draft_contracts__contract_id %}
+If defined, this draft contract is now a real contract
+{% enddocs %}
+
+{% docs deel_public_draft_contracts__organization_id %}
+Organization who owns this draft contract
+{% enddocs %}
+
+{% docs deel_public_draft_contracts__integration_type %}
+Type of the integration
+{% enddocs %}
+
+{% docs deel_public_draft_contracts__draft_name %}
+Name of the draft contract
+{% enddocs %}
+
+{% docs deel_public_draft_contracts__contract_type %}
+Contract type
+{% enddocs %}
+
+{% docs deel_public_draft_contracts__data %}
+SENSITIVE Data to be used when creating the contract
+{% enddocs %}
+
+{% docs deel_public_draft_contracts__created_at %}
+Timestamp of creation
+{% enddocs %}
+
+{% docs deel_public_draft_contracts__updated_at %}
+Timestamp of update
+{% enddocs %}
+
+# stg_deel_public__invites
+
+{% docs deel_public_invites__invite_id %}
+PK of the table
+{% enddocs %}
+
+{% docs deel_public_invites__inviter_id %}
+The id of the client sending the invitation
+{% enddocs %}
+
+{% docs deel_public_invites__invitee_id %}
+The id of the client receiving the invitation
+{% enddocs %}
+
+{% docs deel_public_invites__work_statement_id %}
+The id of the work statement for which the signing invitation was sent
+{% enddocs %}
+
+{% docs deel_public_invites__message %}
+The message included in the invite
+{% enddocs %}
+
+{% docs deel_public_invites__created_at %}
+The timestamp when the invite was created
+{% enddocs %}
+
+{% docs deel_public_invites__updated_at %}
+The timestamp when the invite was updated
+{% enddocs %}
+
+# stg_deel_public__timeoffs
+
+{% docs deel_public_timeoffs__id %}
+PK of the table
+{% enddocs %}
+
+{% docs deel_public_timeoffs__contract_id %}
+The id of contract
+{% enddocs %}
+
+{% docs deel_public_timeoffs__status %}
+Status of time off
+{% enddocs %}
+
+{% docs deel_public_timeoffs__reason %}
+Reason of timeoff
+{% enddocs %}
+
+{% docs deel_public_timeoffs__is_paid %}
+Will contractor receive money during his time off?
+{% enddocs %}
+
+{% docs deel_public_timeoffs__start_at %}
+Start date of time off
+{% enddocs %}
+
+{% docs deel_public_timeoffs__end_at %}	
+End date of time off
+{% enddocs %}
+
+{% docs deel_public_timeoffs__created_at %}
+The timestamp when the timeoff was created
+{% enddocs %}
+
+{% docs deel_public_timeoffs__updated_at %}
+The timestamp when the timeoff was updated
+{% enddocs %}
+
 # stg_deel_public__admin_role_requests
 
 {% docs stg_deel_public__admin_role_requests__admin_role_request_id %}
@@ -3965,4 +4485,429 @@ IP address during document signing, sensitive.
 
 {% docs deel_public_worker_document_signatures__sign_date_time %}
 Date when the document was signed by the employee.
+{% enddocs %}
+
+
+# stg_deel_public__legal_entity_document_submission_checks
+{% docs stg_deel_public__legal_entity_document_submission_checks__legal_entity_document_submission_checks_id %}
+unique key
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entity_document_submission_checks__legal_entity_document_submission_id %}
+reference to the legal entity document submission entity
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entity_document_submission_checks__check_type %}
+indicates the type of check	
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entity_document_submission_checks__is_checked %}
+indicates if the check is compliant
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entity_document_submission_checks__description %}
+the displayable description of custom check
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entity_document_submission_checks__created_at %}
+when entry was created
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entity_document_submission_checks___fivetran_synced %}
+when fivetran synced
+{% enddocs %}
+
+# stg_deel_public__legal_entity_document_requirement_locations
+
+{% docs stg_deel_public__legal_entity_document_requirement_locations__legal_entity_document_requirement_id %}
+unique key
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entity_document_requirement_locations__legal_entity_document_requirement_locations_id %}
+reference to the legal entity document requirement entity
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entity_document_requirement_locations__country %}
+the country that the legal entity document requirement is applicable
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entity_document_requirement_locations__province %}
+the provinces that the legal entity document requirement is applicable
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entity_document_requirement_locations__created_at %}
+when entry was created
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entity_document_requirement_locations___fivetran_synced %}
+when fivetran synced
+{% enddocs %}
+
+# stg_deel_public__legal_entity_document_requirements
+{% docs stg_deel_public__legal_entity_document_requirements__legal_entity_document_requirements_id %}
+x
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entity_document_requirements__legal_entity_document_requirements_oid %}
+system public id
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entity_document_requirements__template_file_id %}
+contains the template of the document. indicates the reference of file entity
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entity_document_requirements__description %}
+the displayable but optional description
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entity_document_requirements__enabled_submitters %}
+whom is allowed to submit the documents
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entity_document_requirements__hidden_for_onboarded_legal_entities %}
+indicates if requirement must be hidden for onboarded legal entities
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entity_document_requirements__name %}
+the displayable name of document
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entity_document_requirements__ownership_email %}
+email of requirement’s owner
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entity_document_requirements__ownership_name %}
+name of requirement’s owner
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entity_document_requirements__payroll_provider_settings %}
+indicates if it is applicable for existing or non-existing payroll provider
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entity_document_requirements__product_type %}
+the applicable product type of requirement
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entity_document_requirements__reference_url %}
+the reference link to guide user
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entity_document_requirements__is_approval_required %}
+indicates if the submitted documents of requirement requires approvement
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entity_document_requirements__is_submission_required %}
+indicates if the submission of documents is required
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entity_document_requirements__target_entities %}
+what legal entities will receive the requiremen
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entity_document_requirements__applicable_at %}
+the moment that the requirement is applicable
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entity_document_requirements__created_at %}
+when entry was created
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entity_document_requirements__disabled_at %}
+when the requirement was disabled
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entity_document_requirements__published_at %}
+when the requirement was published
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entity_document_requirements__updated_at %}
+when was the last update of the entry
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entity_document_requirements__fivetran_synced %}
+when fivetran synced
+{% enddocs %}
+
+# stg_deel_public__legal_entity_document_submission_files
+{% docs stg_deel_public__legal_entity_document_submission_files__legal_entity_document_submission_files_id %}
+unique key
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entity_document_submission_files__file_id %}
+reference to the uploaded file
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entity_document_submission_files__legal_entity_document_submission_id %}
+reference to the legal entity document submission entity
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entity_document_submission_files__fivetran_synced %}
+when fivetran synced
+{% enddocs %}
+
+# stg_deel_public__legal_entity_document_submissions
+{% docs stg_deel_public__legal_entity_document_submissions__legal_entity_document_submissions_id %}
+unique key
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entity_document_submissions__legal_entity_id %}
+reference to the legalentity model
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entity_document_submissions__legal_entity_document_submissions_oid %}
+system public id
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entity_document_submissions__legal_entity_document_requirement_id %}
+reference to the legal entity document requirement entity
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entity_document_submissions__parent_legal_entity_document_submission_id %}
+indicates the relation of a previous submission. reference to the itself.
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entity_document_submissions__reviewed_by_user_id %}
+who last reviewed the document. reference to the user model.
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entity_document_submissions__submitted_by_profile_id %}
+who submitted the document. reference to the profile model.
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entity_document_submissions__rejection_reason %}
+reason of rejected status
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entity_document_submissions__status %}
+indicates the status of the submission
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entity_document_submissions__submission_reason %}
+reason why documents were (re)submitted
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entity_document_submissions__archived_at %}
+when the document was archived
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entity_document_submissions__created_at %}
+when entry was created
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entity_document_submissions__reviewed_at %}
+when the document was reviewed
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entity_document_submissions__updated_at %}
+when was the last update of the entry
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entity_document_submissions__fivetran_synced %}
+x
+{% enddocs %}
+
+# stg_deel_public__legal_entity_document_requirement_checks
+
+{% docs stg_deel_public__legal_entity_document_requirement_checks__legal_entity_document_requirement_checks_id %}
+unique key
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entity_document_requirement_checks__legal_entity_document_requirement_id %}
+reference to the legal entity document requirement entity
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entity_document_requirement_checks__description %}
+the displayable description of custom check
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entity_document_requirement_checks__created_at %}
+when entry was created
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entity_document_requirement_checks__updated_at %}
+when was the last update of the entry
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entity_document_requirement_checks__fivetran_synced %}
+when fivetran synced
+{% enddocs %}
+
+# stg_deel_public__payroll_packages
+
+{% docs stg_deel_public__payroll_packages__icp_id %}
+ICP ID of payroll package
+{% enddocs %}
+
+{% docs stg_deel_public__payroll_packages__legal_entity_id %}
+Payroll package entity ID
+{% enddocs %}
+
+{% docs stg_deel_public__payroll_packages__payroll_event_external_id %}
+Payroll package event ID
+{% enddocs %}
+
+{% docs stg_deel_public__payroll_packages__payroll_event_id %}
+Payroll package event ID
+{% enddocs %}
+
+{% docs stg_deel_public__payroll_packages__payroll_package_id %}
+Primary key
+{% enddocs %}
+
+{% docs stg_deel_public__payroll_packages__rejecter_id %}
+Payroll package rejecter ID
+{% enddocs %}
+
+{% docs stg_deel_public__payroll_packages__uploader_id %}
+Payroll package uploaded ID
+{% enddocs %}
+
+{% docs stg_deel_public__payroll_packages__ai_extraction_summary %}
+""
+{% enddocs %}
+
+{% docs stg_deel_public__payroll_packages__correction_reason %}
+""
+{% enddocs %}
+
+{% docs stg_deel_public__payroll_packages__country %}
+""
+{% enddocs %}
+
+{% docs stg_deel_public__payroll_packages__description %}
+""
+{% enddocs %}
+
+{% docs stg_deel_public__payroll_packages__discrepancy_reason %}
+""
+{% enddocs %}
+
+{% docs stg_deel_public__payroll_packages__file %}
+""
+{% enddocs %}
+
+{% docs stg_deel_public__payroll_packages__is_correction %}
+""
+{% enddocs %}
+
+{% docs stg_deel_public__payroll_packages__number_of_employees %}
+Number of employees in the payroll package type payslips and global payslips packages
+{% enddocs %}
+
+{% docs stg_deel_public__payroll_packages__number_of_payslips %}
+Number of payslips in the payroll package type payslips and global payslips packages
+{% enddocs %}
+
+{% docs stg_deel_public__payroll_packages__package_type %}
+Payroll package type
+{% enddocs %}
+
+{% docs stg_deel_public__payroll_packages__payroll_event_external_reference %}
+Payroll cycle reference from the payroll package in the form of payroll type (weekly, monthly, offycle, etc) and payroll cycle date
+{% enddocs %}
+
+{% docs stg_deel_public__payroll_packages__payroll_event_external_type %}
+Payroll type (weekly, monthly, offycle, etc)
+{% enddocs %}
+
+{% docs stg_deel_public__payroll_packages__publish_comment %}
+""
+{% enddocs %}
+
+{% docs stg_deel_public__payroll_packages__synced_payslips_with_sftp %}
+""
+{% enddocs %}
+
+{% docs stg_deel_public__payroll_packages__upload_status %}
+Payroll package upload status
+{% enddocs %}
+
+{% docs stg_deel_public__payroll_packages__created_at %}
+Payroll package creation timestamp
+{% enddocs %}
+
+{% docs stg_deel_public__payroll_packages__deleted_at %}
+Timestamp of when the payroll package was deleted
+{% enddocs %}
+
+{% docs stg_deel_public__payroll_packages__published_at %}
+Timestamp of when the payroll package was published
+{% enddocs %}
+
+{% docs stg_deel_public__payroll_packages__updated_at %}
+Timestamp of when the payroll package was updated
+{% enddocs %}
+
+{% docs stg_deel_public__payroll_packages__uploaded_at %}
+Timestamp of when the payroll package was uploaded
+{% enddocs %}
+
+{% docs stg_deel_public__payroll_packages__work_cycle_end_date %}
+Work cycle end date
+{% enddocs %}
+
+{% docs stg_deel_public__payroll_packages__work_cycle_start_date %}
+Work cycle end date
+{% enddocs %}
+
+# stg_deel_public__client_payroll_input_file
+
+{% docs stg_deel_public__client_payroll_input_file__client_payroll_input_file_id %}
+Primary key for the table
+{% enddocs %}
+
+{% docs stg_deel_public__client_payroll_input_file__legal_entity_id %}
+The legal entity this file is attached to
+{% enddocs %}
+
+{% docs stg_deel_public__client_payroll_input_file__payroll_automation_external_id %}
+ID of the related payroll file automation on EMS
+{% enddocs %}
+
+{% docs stg_deel_public__client_payroll_input_file__payroll_event_external_id %}
+ID of the related event on EMS
+{% enddocs %}
+
+{% docs stg_deel_public__client_payroll_input_file__public_id %}
+Unique public uuid identifier
+{% enddocs %}
+
+{% docs stg_deel_public__client_payroll_input_file__uploader_id %}
+ID of the uploader, references uploader_id in payroll_packages table
+{% enddocs %}
+
+{% docs stg_deel_public__client_payroll_input_file__automation_result %}
+Log of automation result
+{% enddocs %}
+
+{% docs stg_deel_public__client_payroll_input_file__file_description %}
+Description of the file
+{% enddocs %}
+
+{% docs stg_deel_public__client_payroll_input_file__file_key %}
+Key of the file as stored on S3
+{% enddocs %}
+
+{% docs stg_deel_public__client_payroll_input_file__file_name %}
+Name of the file as stored on S3
+{% enddocs %}
+
+{% docs stg_deel_public__client_payroll_input_file__file_status %}
+Status of the file
+{% enddocs %}
+
+{% docs stg_deel_public__client_payroll_input_file__file_type %}
+Type of the payroll input file based on predefined ENUM values
+{% enddocs %}
+
+{% docs stg_deel_public__client_payroll_input_file__created_at %}
+Timestamp of when the record was created
+{% enddocs %}
+
+{% docs stg_deel_public__client_payroll_input_file__deleted_at %}
+Timestamp of when the record was soft deleted
+{% enddocs %}
+
+{% docs stg_deel_public__client_payroll_input_file__updated_at %}
+Timestamp of when the record was last updated
 {% enddocs %}

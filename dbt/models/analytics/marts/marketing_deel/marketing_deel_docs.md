@@ -119,3 +119,57 @@ True if the activity start time is in the past
 {% docs salesforce_activities__contact_id %}
 User ID of the contact related to the activity
 {% enddocs %}
+
+# unsubscribe_list
+{% docs marketing_deel_unsubscribe_list__email %}
+Email address of a user who no longer wants to be contacted
+{% enddocs %}
+
+{% docs marketing_deel_unsubscribe_list__channel %}
+The method / provider used for opting out of being contacted, e.g. sendgrid, hubspot
+{% enddocs %}
+
+{% docs marketing_deel_unsubscribe_list__unsubscribe_time %}
+Timestamp when the user unsubscribed
+{% enddocs %}
+
+{% docs marketing_deel_unsubscribe_list__first_unsubscribe_time %}
+The first time when the user unsubscribed (possibly via a different channel than the current row)
+{% enddocs %}
+
+# search_keywords
+{% docs marketing_deel_search_console__pk %}
+Primary key for the model, consisting of: date, country, device, keyword, page, position
+{% enddocs %}
+
+{% docs marketing_deel_search_console__date %}
+The date when a search happen (highest time-based granularity for this table)
+{% enddocs %}
+
+{% docs marketing_deel_search_console__country %}
+The country when a search happened
+{% enddocs %}
+
+{% docs marketing_deel_search_console__position %}
+The position at which Deel's search result was shown
+{% enddocs %}
+
+{% docs marketing_deel_search_console__keyword %}
+The search term used
+{% enddocs %}
+
+{% docs marketing_deel_search_console__keyword_group %}
+'deel' for navigational queries (containing the sub-string "deel"), 'other' for others
+{% enddocs %}
+  
+{% docs marketing_deel_search_console__page %}
+Page where the search happened
+{% enddocs %}
+
+{% docs marketing_deel_search_console__impressions %}
+Number of impressions the search term had on the day
+{% enddocs %}
+
+{% docs marketing_deel_search_console__clicks %}
+Number of clicks the search term had on the day
+{% enddocs %}

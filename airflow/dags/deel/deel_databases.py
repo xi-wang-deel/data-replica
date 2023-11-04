@@ -4,18 +4,16 @@ from airflow import DAG
 from airflow.models import Variable
 from airflow.utils.task_group import TaskGroup
 from airflow.exceptions import AirflowException
-from airflow.operators.bash import BashOperator
 from airflow.operators.python import BranchPythonOperator, PythonOperator
-from fivetran_provider.operators.fivetran import FivetranOperator
-from fivetran_provider.sensors.fivetran import FivetranSensor
+from fivetran_provider_async.operators import FivetranOperator
+from fivetran_provider_async.sensors import FivetranSensor
 from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
 
 
 from deel_custom_packages.utils.airflow_utils import exe_cmd
-from deel_custom_packages.utils.dbt_utils import DBT_CONFIG, parse_dbt_run_log
+from deel_custom_packages.utils.dbt_utils import DBT_CONFIG
 from deel_custom_packages.utils.snowflake_utils import (
     check_snapshot_duplicates,
-    write_dbt_build_log_parser_snowflake,
 )
 from deel.contract_data import insert_contract_data_changes
 from deel_custom_packages.utils.slack_utils import (
@@ -23,7 +21,7 @@ from deel_custom_packages.utils.slack_utils import (
     slack_miss_sla,
     send_slack,
     send_task_failure_alert,
-    slack_dbt_error,
+    send_dbt_failure_alert,
 )
 from deel_custom_packages.utils.aws_utils import log_output
 
@@ -40,18 +38,8 @@ default_args = {
 
 
 def build_dbt_models(**context):
-    dag_id = context["task_instance"].dag_id
-    dbt_target = f"/tmp/dbt_target/{dag_id}"
-    command = (
-        f"dbt --use-experimental-parser build -s tag:hourly {DBT_CONFIG} "
-        f"--target-path {dbt_target};"
-    )
+    command = f"dbt --use-experimental-parser build -s tag:hourly {DBT_CONFIG} "
     returncode, output = exe_cmd(command)
-    data = parse_dbt_run_log(dbt_target=dbt_target)
-    if not data.empty:
-        write_dbt_build_log_parser_snowflake(data, context)
-        slack_dbt_error(data, context)
-
     log_output(output, "info")
     if returncode == 0:
         Variable.set("delete_dups_query", "")
@@ -94,6 +82,7 @@ deel_trigger = FivetranOperator(
     task_group=deel_dbs_group,
     dag=dag,
     on_failure_callback=send_task_failure_alert,
+    deferrable=False,
 )
 
 deel_sensor = FivetranSensor(
@@ -105,13 +94,7 @@ deel_sensor = FivetranSensor(
     execution_timeout=datetime.timedelta(minutes=61),
     dag=dag,
     timeout=60 * 60,
-)
-
-load_check = BashOperator(
-    dag=dag,
-    task_id="fivetran_load_check",
-    execution_timeout=datetime.timedelta(minutes=30),
-    bash_command=f"dbt --use-experimental-parser --no-write-json test -m fivetran_load {DBT_CONFIG}",
+    deferrable=False,
 )
 
 dbt_build = BranchPythonOperator(
@@ -120,6 +103,7 @@ dbt_build = BranchPythonOperator(
     python_callable=build_dbt_models,
     execution_timeout=datetime.timedelta(minutes=150),
     provide_context=True,
+    on_failure_callback=send_dbt_failure_alert,
 )
 
 delete_dups = SnowflakeOperator(
@@ -136,10 +120,4 @@ contract_changes = PythonOperator(
     dag=dag, task_id="contract_changes", python_callable=insert_contract_data_changes
 )
 
-(
-    deel_trigger
-    >> deel_sensor
-    >> load_check
-    >> dbt_build
-    >> [contract_changes, delete_dups]
-)
+(deel_trigger >> deel_sensor >> dbt_build >> [contract_changes, delete_dups])

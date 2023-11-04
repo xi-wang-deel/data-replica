@@ -21,6 +21,7 @@ explore: product_roadmap_labels {}
 
 explore: fact_jira_issues {
   label: "Issues"
+  view_label: "» Fact Jira Issues"
   join: fact_jira_sprints_history {
     from: fact_jira_sprints_history
     type: left_outer
@@ -62,6 +63,14 @@ explore: fact_jira_issues {
     relationship: one_to_many
   }
 
+  join: child_issues {
+    from: fact_jira_issues
+    view_label: "Child Issues Facts"
+    type: left_outer
+    sql_on: ${child_issues.parent_id} = ${fact_jira_issues.id} ;;
+    relationship: one_to_many
+  }
+
   join: fact_jira_issue_links {
     view_label: "Linked Jira Issues"
     type: left_outer
@@ -97,7 +106,8 @@ explore: fact_jira_issues {
     from: dim_organization
     view_label: "Organization"
     type: left_outer
-    sql_on: ${contract.organization_id} = ${contract_organization.organization_id} or ${fact_jira_issues.ea_redlining_organization_id} = ${contract_organization.organization_id};;
+    sql_on: ${contract.organization_id} = ${contract_organization.organization_id} or ${fact_jira_issues.ea_redlining_organization_id} = ${contract_organization.organization_id}
+            or ${fact_jira_issues.opsf_org_id} = ${contract_organization.organization_id};;
     relationship: many_to_one
   }
 

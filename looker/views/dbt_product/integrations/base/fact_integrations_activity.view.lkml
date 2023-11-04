@@ -19,6 +19,22 @@ view: fact_integrations_activity {
       year
     ]
     sql: CAST(${TABLE}."CREATED_AT" AS TIMESTAMP_NTZ) ;;
+    description: "When the integration was created"
+  }
+
+  dimension_group: activated {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."ACTIVATED_AT" AS TIMESTAMP_NTZ) ;;
+    description: "When the integration was activated"
   }
 
   dimension: creator_profile_id {
@@ -53,6 +69,7 @@ view: fact_integrations_activity {
       year
     ]
     sql: CAST(${TABLE}."DELETED_AT" AS TIMESTAMP_NTZ) ;;
+    description: "When the integration was deleted"
   }
 
   dimension: integration_id {

@@ -420,6 +420,15 @@ terminations as (
     qualify row_number() over (partition by t.eor_contract_id order by t.created_at desc) = 1
 ),
 
+cancellations as (
+    select
+        eor_contract_id,
+        current_step,
+        cancelled_timestamp
+    from {{ ref('base_eor_employee_onboarding_flows') }}
+    where current_step = 'Cancelled'
+),
+
 has_invoices_w_mobility_revenue as (
     select distinct contract_id
     from
@@ -605,6 +614,10 @@ final as (
         coalesce(himmf.contract_id is not null, false) as has_mobility_management_fee_revenue,
         ec.has_mobility_management_fee_subscription,
 
+        -- Cancellation related fields
+        c.eor_contract_id is not null as is_onboarding_cancelled,
+        c.cancelled_timestamp as onboarding_cancelled_at,
+
         -- Termination related fields
         t.termination_requested_at,
         t.requested_termination_date,
@@ -742,6 +755,8 @@ final as (
             on ec.eor_contract_id = eoradj.eor_contract_id
         left join terminations as t
             on ec.eor_contract_id = t.eor_contract_id
+        left join cancellations as c
+            on ec.eor_contract_id = c.eor_contract_id
         left join has_invoices_w_mobility_revenue as himr
             on ec.contract_id = himr.contract_id
         left join has_invoices_w_mobility_mgmt_fee as himmf

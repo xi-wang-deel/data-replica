@@ -1,0 +1,44 @@
+-- stg_google_sheets_deel__big_dot_course_activity.sql
+
+{{ config(
+    materialized = 'view',
+    schema = 'google_sheets_deel',
+    tags = ['bi_daily']
+) }}
+
+with final as (
+    select
+        -- IDs
+        "_ROW" as unique_course_id,
+
+        -- Strings
+        username as user_email_address,
+        user_segment,
+        region,
+        direct_manager,
+        manager_email,
+        course_name,
+        course_enrollment_status,
+        keyword,
+
+        -- Numbers
+        training_material_time,
+        course_progress,
+        final_score,
+
+        -- Strings
+        course_required as is_course_required,
+
+        -- Dates
+        enrollment_date::date as enrollment_date,
+        completion_date::date as completion_date,
+        course_first_access_date::date as course_first_access_date,
+        course_last_access_date::date as course_last_access_date,
+
+        -- Timestamps
+        _fivetran_synced
+    from {{ source('google_sheets', 'big_dot_course_activity') }}
+)
+
+select *
+from final

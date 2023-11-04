@@ -1,0 +1,109 @@
+version: 2
+
+models:
+  - name: golden_deel_history
+    description:  |
+      Data Owner: Mikael Alafriz, EOR Team
+      Slack Channel ID: C05C6K760TA
+      Dev Owner:
+
+      Version golden_deel table that includes full weekly history of values.
+
+    columns:
+      - name: golden_deel_history_id
+        description: |
+          {{ doc("int_golden_deel__golden_deel_history_id") }}
+        tests:
+          - not_null
+          - unique
+
+      - name: organization_id
+        description: |
+          {{ doc("deel_public_organization__id") }}
+        tests:
+          - not_null
+
+      - name: account_csm_segment
+        description: |
+          {{ doc("int_golden_deel__account_csm_segment") }}
+
+      - name: company_segment
+        description: |
+          {{ doc("int_golden_deel__company_segment") }}
+
+      - name: company_size_segment
+        description: |
+          {{ doc("int_golden_deel__company_size_segment") }}
+
+      - name: industry
+        description: |
+          {{ doc("int_golden_deel__industry") }}
+
+      - name: legal_company_name_clean
+        description: |
+          {{ doc("int_golden_deel__legal_company_name_clean") }}
+
+      - name: organization_admin_emails
+        description: |
+          {{ doc("int_golden_deel__organization_admin_emails") }}
+
+      - name: active_eor_contracts
+        description: |
+          {{ doc("int_golden_deel__active_eor_contracts") }}
+
+      - name: active_gp_contracts
+        description: |
+          {{ doc("int_golden_deel__active_gp_contracts") }}
+
+      - name: active_hris_contracts
+        description: |
+          {{ doc("int_golden_deel__active_hris_contracts") }}
+
+      - name: active_peo_contracts
+        description: |
+          {{ doc("int_golden_deel__active_peo_contracts") }}
+
+      - name: active_ic_contracts
+        description: |
+          {{ doc("int_golden_deel__active_ic_contracts") }}
+
+      - name: total_active_contracts
+        description: |
+          {{ doc("int_golden_deel__total_active_contracts") }}
+
+      - name: active_contracts_with_autopay
+        description: |
+          {{ doc("int_golden_deel__active_contracts_with_autopay") }}
+
+      - name: pct_active_contracts_with_autopay
+        description: |
+          {{ doc("int_golden_deel__pct_active_contracts_with_autopay") }}
+
+      - name: active_contracts_with_equipment
+        description: |
+          {{ doc("int_golden_deel__active_contracts_with_equipment") }}
+
+      - name: pct_active_contracts_with_equipment
+        description: |
+          {{ doc("int_golden_deel__pct_active_contracts_with_equipment") }}
+
+      - name: active_contracts_with_documents
+        description: |
+          {{ doc("int_golden_deel__active_contracts_with_documents") }}
+
+      - name: pct_active_contracts_with_documents
+        description: |
+          {{ doc("int_golden_deel__pct_active_contracts_with_documents") }}
+
+      - name: total_active_workflows_per_org
+        description: |
+          {{ doc("int_golden_deel__total_active_workflows_per_org") }}
+
+      - name: is_org_chart_adopted
+        description: |
+          {{ doc("int_golden_deel__is_org_chart_adopted") }}
+
+      - name: is_deel_hr_adopted
+        description: |
+          {{ doc("int_golden_deel__is_deel_hr_adopted") }}
+      

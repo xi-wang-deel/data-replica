@@ -1000,8 +1000,8 @@ with base_stream_union as (
 
     select
         73 as revenue_stream_id,
-        'eor_peo' as revenue_stream,
-        'Not SaaS EOR' as revenue_category,
+        'peo_fee' as revenue_stream,
+        'PEO Revenues' as revenue_category,
         'Other' as bod_revenue_category,
         'Company' as revenue_type,
         1 as active,
@@ -1009,6 +1009,21 @@ with base_stream_union as (
         true as is_arr,
         '2022-08-01' as valid_from,
         '2999-12-31' as valid_to
+
+    union all
+
+    select
+        74 as revenue_stream_id,
+        'cash_pooling' as revenue_stream,
+        'Cash Pooling' as revenue_category,
+        'Other' as bod_revenue_category,
+        'Company' as revenue_type,
+        1 as active,
+        true as is_mrr,
+        true as is_arr,
+        '2023-11-01' as valid_from,
+        '2999-12-31' as valid_to
+
 )
 
 

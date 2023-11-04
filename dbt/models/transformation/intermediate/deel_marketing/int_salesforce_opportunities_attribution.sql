@@ -30,8 +30,7 @@ opportunities as (
         opportunity_created_at,
         sales_qualified_date,
         opportunity_close_date,
-        --temp solution, until sfdc data is fixed. TO DO: revert before 1st of November
-        iff(sales_qualified_date is not null or stage_name in ('Closed Lost'), 1, 0) as sales_qualified,
+        iff(sales_qualified_date is not null, 1, 0) as sales_qualified,
         iff(opportunity_close_date is not null and stage_name = 'Closed Won', 1, 0) as closed_won,
         closed_won_arr_forecast as forecasted_revenue,
         realized_revenue

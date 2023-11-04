@@ -11,15 +11,16 @@ with events as (
     select *
     from {{ ref('stg_amplitude__events') }}
     {% if is_incremental() %}
-    where event_at >= dateadd('day',
-                                -1,
-                                (select max(event_at)::date from {{ this }})
-                                )
+        where event_at >= dateadd(
+            'day',
+            -1,
+            (select max(event_at)::date from {{ this }})
+        )
     {% endif %}
 ),
 
 final as (
-     select
+    select
         -- IDs
         event_uuid,
         amplitude_id,
@@ -29,6 +30,8 @@ final as (
         client_profile_id,
         employee_profile_id,
         direct_employee_profile_id,
+        zendesk_ticket_id,
+        agent_id,
 
         -- Strings
         page_domain,
@@ -41,6 +44,10 @@ final as (
         country,
         region,
         city,
+        response_value,
+        agent_name,
+        agent_email,
+        event_category,
 
         -- Booleans
         is_deel_internal,

@@ -150,7 +150,7 @@ Comment
 {% enddocs %}
 
 {% docs stg_simplesat_simplesat__rating %}
-Rating
+Survey Rating
 {% enddocs %}
 
 {% docs stg_simplesat_simplesat__is_primary %}

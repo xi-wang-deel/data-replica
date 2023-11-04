@@ -45,11 +45,28 @@ website_touchpoints as (
         prospects.contact_id,
         null as salesforce_campaign_id,
         website_sessions.session_source as touchpoint_source,
-        website_sessions.utm_source,
-        website_sessions.utm_medium,
+        case
+            when website_sessions.utm_source is not null
+                then website_sessions.utm_source
+            when website_sessions.referrer is null
+                then 'direct'
+            when website_sessions.referrer like '%google%'
+                then 'google'
+            when website_sessions.referrer like '%bing%'
+                then 'bing'
+        end as utm_source,
+        case
+            when website_sessions.utm_medium is not null
+                then website_sessions.utm_medium
+            when
+                website_sessions.referrer like '%google%'
+                or website_sessions.referrer like '%bing%'
+                then 'organic'
+        end as utm_medium,
         website_sessions.utm_campaign,
         website_sessions.utm_content,
         website_sessions.utm_term,
+        website_sessions.referrer,
         website_sessions.session_started_at as touched_at,
         null as salesforce_campaign_name,
         null as downloads,
@@ -71,6 +88,7 @@ campaign_touchpoints as (
         sf_touches.utm_campaign,
         sf_touches.utm_content,
         sf_touches.utm_term,
+        null as referrer,
         sf_touches.created_at as touched_at,
         max(sf_campaigns.campaign_name) as salesforce_campaign_name,
         max(coalesce(sf_touches.is_download_status, sf_campaigns.downloads)) as downloads,
@@ -79,7 +97,7 @@ campaign_touchpoints as (
         sf_touches
         inner join sf_campaigns
             on sf_touches.campaign_id = sf_campaigns.campaign_id
-    {{ dbt_utils.group_by(n=10) }}
+    {{ dbt_utils.group_by(n=11) }}
 ),
 
 unioned as (
@@ -102,7 +120,9 @@ select
                                 ]
                                 ) }} as touchpoint_id,
     *,
-    datediff('days',
-         lag(touched_at) over (partition by coalesce(contact_id, lead_id) order by touched_at),
-         touched_at) as days_since_last_touch
+    datediff(
+        'days',
+        lag(touched_at) over (partition by coalesce(contact_id, lead_id) order by touched_at),
+        touched_at
+    ) as days_since_last_touch
 from unioned

@@ -1,3 +1,5 @@
+-- int_deel_card_deliveries.sql
+
 {{
   config(
     materialized = 'table',

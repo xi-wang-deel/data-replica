@@ -21,10 +21,10 @@ select
     question_metric,
     question_type,
     sentiment,
-    lag(session) over (partition by customer_id order by created) as previous_customer_session,
-    lag(sentiment) over (partition by customer_id order by created) as previous_customer_sentiment,
+    previous_customer_session,
+    previous_customer_sentiment,
     channel,
-    iff(survey_name in ('HRX NPS 2023', 'HRX NPS Feb 2023'), 'HRX Onboarding NPS Survey', survey_name) as survey_name,
+    survey_name,
     answer_label,
     reason,
     customer_name,
@@ -34,16 +34,14 @@ select
     follow_up_answer_comment,
     follow_up_answer_question_title,
     follow_up_answer_question_type,
+    user_category_based_on_support_tickets_count_to_date,
 
     -- Numerics
     rating,
 
     -- Booleans
     is_primary,
-    iff(
-        previous_customer_sentiment in ('negative', 'neutral') and sentiment = 'positive'
-        or previous_customer_sentiment = 'positive' and sentiment in ('negative', 'neutral'), true, null
-    ) as is_converted_customer,
+    is_converted_customer,
 
     -- Dates
 
@@ -57,7 +55,5 @@ select
 
     -- Custom
 
-from {{ ref('stg_simplesat__simplesat') }}
-where
-    question_metric = 'nps'
-    and survey_name ilike '%NPS%'
+from
+    {{ ref('int_simplesat__hrx_nps_surveys') }}

@@ -347,6 +347,12 @@ view: dim_profile {
     group_label: "Personal information"
   }
 
+  dimension: citizen_country {
+    type: string
+    sql: ${TABLE}."CITIZEN_COUNTRY" ;;
+    group_label: "Personal information"
+  }
+
   dimension: residential_province {
     type: string
     sql: ${TABLE}."RESIDENTIAL_PROVINCE" ;;

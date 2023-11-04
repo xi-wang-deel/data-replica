@@ -177,3 +177,18 @@ models:
         - name: comment
           description: |
             {{ doc("stg_deel_public_database_model_details__comment") }}
+
+    - name: looker_users
+      description: |
+        Data Owner: Analytics Engineering Team
+        
+        Slack Channel ID: C0514AZSN9Z
+  
+        TBD
+
+      columns:
+        - name: user_id
+          description: ''
+          tests:
+            - unique
+            - not_null

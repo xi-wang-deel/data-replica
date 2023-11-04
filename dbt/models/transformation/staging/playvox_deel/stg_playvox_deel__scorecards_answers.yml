@@ -1,0 +1,65 @@
+version: 2
+
+models:
+
+  - name: stg_playvox_deel__scorecards_answers
+    description: |
+      Data Owner: Javier Gamboa
+      
+      Slack Channel ID: 
+      
+      Model Description: Table from Playvox API request with scorecards answers.
+
+    columns:
+
+      - name: answer_id
+        description: |
+          {{ doc("stg_playvox_deel_evaluations_answers__answer_id") }}
+
+      - name: scorecard_id
+        description: |
+          {{ doc("stg_playvox_deel_scorecards__scorecard_id") }}
+
+      - name: section_id
+        description: |
+          {{ doc("stg_playvox_deel_evaluations_answers__section_id") }}
+
+      - name: question_id
+        description: |
+          {{ doc("stg_playvox_deel_evaluations_answers__question_id") }}
+
+      - name: format
+        description: |
+          {{ doc("stg_playvox_deel__scorecards_answers__format") }}
+
+      - name: type
+        description: |
+          {{ doc("stg_playvox_deel__scorecards_answers__type") }}
+
+      - name: value
+        description: |
+          {{ doc("stg_playvox_deel_evaluations_answers__value") }}
+
+      - name: feedback
+        description: |
+          {{ doc("stg_playvox_deel_evaluations_answers__feedback") }}
+
+      - name: is_group_fail
+        description: |
+          {{ doc("stg_playvox_deel__scorecards_answers__is_group_fail") }}
+
+      - name: label
+        description: |
+          {{ doc("stg_playvox_deel__scorecards_answers__label") }}
+
+      - name: db_updated_at
+        description: |
+          {{ doc("stg_playvox_deel_assignment_interactions__db_updated_at") }}
+
+      - name: platform
+        description: |
+          {{ doc("stg_playvox_deel_assignment_interactions__platform") }}
+
+      - name: scorecard_answer_key
+        description: |
+          {{ doc("stg_playvox_deel__scorecards_answers__scorecard_answer_key") }}

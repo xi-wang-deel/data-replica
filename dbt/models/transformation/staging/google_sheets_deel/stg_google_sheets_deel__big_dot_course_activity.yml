@@ -1,0 +1,21 @@
+version: 2
+
+models:
+
+  - name: stg_google_sheets_deel__big_dot_course_activity
+    description: |
+      Data Owner: Trevor Pahigian, Revenue & Growth
+      
+      Slack Channel ID: C04SEHYPA85
+      
+      DEV Owner: N/A
+
+      Ingestion of this sheet, owned by alexandru.gheorghiu@deel.com: 
+      https://docs.google.com/spreadsheets/d/1rxTC0hOT4u9fxvVHtCo7uEal92yGZOlFg2T54XV-5N4/edit#gid=469481139
+
+    columns:
+      - name: unique_course_id
+        description: 'Unique row identifier in BigDOT google sheet'
+        tests:
+          - unique
+          - not_null

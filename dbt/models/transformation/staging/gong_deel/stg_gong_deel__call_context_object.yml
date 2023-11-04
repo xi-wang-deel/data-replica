@@ -1,0 +1,20 @@
+version: 2
+
+models:
+
+  - name: stg_gong_deel__call_context_object
+    description: |
+      Data Owner: Trevor Pahigian, Revenue & Growth
+      
+      Slack Channel ID: C04SEHYPA85
+      
+      DEV Owner: N/A
+
+      This model is for staging the data from the gongio.call_context_object source.
+
+    columns:
+      - name: unique_key
+        description: ''
+        tests:
+          - unique
+          - not_null

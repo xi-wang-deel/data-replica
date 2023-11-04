@@ -1,0 +1,49 @@
+version: 2
+
+models:
+
+  - name: stg_playvox_deel__evaluations_sections
+    description: |
+      Data Owner: Javier Gamboa
+      
+      Slack Channel ID: 
+      
+      Model Description: Table from Playvox API request with evaluations sections.
+
+    columns:
+
+      - name: section_id
+        description: |
+          {{ doc("stg_playvox_deel_evaluations_sections__section_id") }}
+
+      - name: evaluation_id
+        description: |
+          {{ doc("stg_playvox_deel_evaluations_answers__evaluation_id") }}
+
+      - name: type_fail
+        description: |
+          {{ doc("stg_playvox_deel_evaluations_sections__type_fail") }}
+
+      - name: passed
+        description: |
+          {{ doc("stg_playvox_deel_evaluations_sections__passed") }}
+
+      - name: comment
+        description: |
+          {{ doc("stg_playvox_deel_evaluations_sections__comment") }}
+
+      - name: score
+        description: |
+          {{ doc("stg_playvox_deel_evaluations_sections__score") }}
+
+      - name: db_updated_at
+        description: |
+          {{ doc("stg_playvox_deel_assignment_interactions__db_updated_at") }}
+
+      - name: platform
+        description: |
+          {{ doc("stg_playvox_deel_assignment_interactions__platform") }}
+
+      - name: section_key
+        description: |
+          {{ doc("stg_playvox_deel_evaluations_sections__section_key") }}

@@ -29,4 +29,9 @@ view: +fact_integrations {
     value_format: "0.## "
   }
 
+  measure: count_unique_organizations {
+    type: count_distinct
+    sql: ${organization_id} ;;
+  }
+
 }

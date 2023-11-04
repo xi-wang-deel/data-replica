@@ -108,6 +108,7 @@ view: attribution {
         when ${TABLE}."UTM_MEDIUM" = 'email-newsletter' or ${TABLE}."UTM_SOURCE" = 'hrgrapevine' then 'sponsored-newsletter'
         when ${TABLE}."UTM_MEDIUM" = 'company_profile' then 'paid-company-listing'
         when ${TABLE}."UTM_MEDIUM" in ('cpc', 'cpm', 'paid-search', 'other_paid') or ${TABLE}."UTM_SOURCE" in ('BuiltToSellNews') then 'other_paid'
+        when ${TABLE}."UTM_SOURCE" = 'direct' then 'organic'
         when regexp_like(${TABLE}."UTM_MEDIUM", '^[0-9]{11}$') and ${TABLE}."UTM_SOURCE" = 'google' then 'paid-search / google'
         else 'non-growth' end;;
   }
@@ -441,6 +442,16 @@ view: attribution {
     group_label: "Salesforce Campaign Details"
     type: string
     sql: LOWER(${TABLE}."SALESFORCE_CAMPAIGN_NAME") ;;
+  }
+
+  dimension: salesforce_campaign_group {
+    group_label: "Salesforce Campaign Details"
+    type: string
+    sql: case when ${TABLE}."SALESFORCE_CAMPAIGN_NAME" ilike '%^_global^_%' escape '^' and ${TABLE}."SALESFORCE_CAMPAIGN_NAME" ilike '%webinar%' then 'Global Webinar'
+             when ${TABLE}."SALESFORCE_CAMPAIGN_NAME" ilike '%webinar%' then 'Regional Webinar'
+             when ${TABLE}."SALESFORCE_CAMPAIGN_NAME" ilike '%event%' then 'Event'
+             when ${TABLE}."SALESFORCE_CAMPAIGN_NAME" ilike '%tradeshow%' then 'Tradeshow'
+        end ;;
   }
 
   dimension: gated_content_name {
@@ -1142,6 +1153,14 @@ view: attribution {
     group_label: "Ratios"
     type: number
     sql: 1.0 * ${d_num_closed_won} / nullif(${d_num_marketing_qualified}, 0) ;;
+    value_format_name: percent_2
+  }
+
+  measure: demo_occurred_to_closed_won {
+    label: "% Demo Occurred to Closed Won"
+    group_label: "Ratios"
+    type: number
+    sql: 1.0 * ${d_num_closed_won} / nullif(${d_num_demo_occurred}, 0) ;;
     value_format_name: percent_2
   }
 

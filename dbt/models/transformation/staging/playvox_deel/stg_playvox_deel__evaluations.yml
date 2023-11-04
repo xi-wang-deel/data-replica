@@ -1,0 +1,173 @@
+version: 2
+
+models:
+
+  - name: stg_playvox_deel__evaluations
+    description: |
+      Data Owner: Javier Gamboa
+      
+      Slack Channel ID: 
+      
+      Model Description: Table from Playvox API request with evaluations.
+
+    columns:
+
+      - name: evaluation_id
+        description: |
+          {{ doc("stg_playvox_deel_evaluations__evaluation_id") }}
+
+      - name: zendesk_ticket_id
+        description: |
+          {{ doc("stg_playvox_deel_evaluations__zendesk_ticket_id") }}
+
+      - name: jira_issue_key_id
+        description: |
+          {{ doc("stg_playvox_deel_evaluations__jira_issue_key_id") }}
+
+      - name: workload_id
+        description: |
+          {{ doc("stg_playvox_deel_evaluations__workload_id") }}
+
+      - name: monitor_id
+        description: |
+          {{ doc("stg_playvox_deel_evaluations__monitor_id") }}
+
+      - name: calibration_id
+        description: |
+          {{ doc("stg_playvox_deel_evaluations__calibration_id") }}
+
+      - name: collaborator_ids
+        description: |
+          {{ doc("stg_playvox_deel_evaluations__collaborator_ids") }}
+
+      - name: subscriber_ids
+        description: |
+          {{ doc("stg_playvox_deel_evaluations__subscriber_ids") }}
+
+      - name: agent_id
+        description: |
+          {{ doc("stg_playvox_deel_evaluations__agent_id") }}
+
+      - name: team_leader_id
+        description: |
+          {{ doc("stg_playvox_deel_evaluations__team_leader_id") }}
+
+      - name: site_id
+        description: |
+          {{ doc("stg_playvox_deel_evaluations__site_id") }}
+
+      - name: team_id
+        description: |
+          {{ doc("stg_playvox_deel_evaluations__team_id") }}
+
+      - name: scorecard_id
+        description: |
+          {{ doc("stg_playvox_deel_evaluations__scorecard_id") }}
+
+      - name: interaction_id
+        description: |
+          {{ doc("stg_playvox_deel_evaluations__interaction_id") }}
+
+      - name: date_created
+        description: |
+          {{ doc("stg_playvox_deel_evaluations__date_created") }}
+
+      - name: evaluation_time
+        description: |
+          {{ doc("stg_playvox_deel_evaluations__evaluation_time") }}
+
+      - name: score_avg
+        description: |
+          {{ doc("stg_playvox_deel_evaluations__score_avg") }}
+
+      - name: event_subtype
+        description: |
+          {{ doc("stg_playvox_deel_evaluations__event_subtype") }}
+
+      - name: migrated
+        description: |
+          {{ doc("stg_playvox_deel_evaluations__migrated") }}
+
+      - name: sequence
+        description: |
+          {{ doc("stg_playvox_deel_evaluations__sequence") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_playvox_deel_evaluations__status") }}
+
+      - name: schedule_date
+        description: |
+          {{ doc("stg_playvox_deel_evaluations__schedule_date") }}
+
+      - name: rules_applied
+        description: |
+          {{ doc("stg_playvox_deel_evaluations__rules_applied") }}
+
+      - name: passed
+        description: |
+          {{ doc("stg_playvox_deel_evaluations__passed") }}
+
+      - name: feedback
+        description: |
+          {{ doc("stg_playvox_deel_evaluations__feedback") }}        
+
+      - name: attachments
+        description: |
+          {{ doc("stg_playvox_deel_evaluations__attachments") }}
+
+      - name: event_type
+        description: |
+          {{ doc("stg_playvox_deel_evaluations__event_type") }}  
+
+      - name: sections
+        description: |
+          {{ doc("stg_playvox_deel_evaluations__sections") }}
+
+      - name: event_typef
+        description: |
+          {{ doc("stg_playvox_deel_evaluations__comments") }} 
+
+      - name: total_errors
+        description: |
+          {{ doc("stg_playvox_deel_evaluations__total_errors") }}
+
+      - name: score
+        description: |
+          {{ doc("stg_playvox_deel_evaluations__score") }}  
+
+      - name: type
+        description: |
+          {{ doc("stg_playvox_deel_evaluations__type") }}
+
+      - name: agent_agree
+        description: |
+          {{ doc("stg_playvox_deel_evaluations__agent_agree") }} 
+
+      - name: created_at
+        description: |
+          {{ doc("stg_playvox_deel_evaluations__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_playvox_deel_evaluations__updated_at") }}
+
+      - name: reference
+        description: |
+          {{ doc("stg_playvox_deel_evaluations__reference") }}
+          
+
+      - name: db_updated_at
+        description: |
+          {{ doc("stg_playvox_deel_assignment_interactions__db_updated_at") }}
+
+      - name: platform
+        description: |
+          {{ doc("stg_playvox_deel_assignment_interactions__platform") }}
+
+      - name: distinct_key_column
+        description: |
+          {{ doc("stg_playvox_deel_evaluations__distinct_key_column") }}
+        tests:
+          - unique
+          - not_null

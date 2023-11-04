@@ -203,5 +203,18 @@ explore: fact_gp_payroll_cycles {
     sql_on: ${fact_gp_payroll_cycles.payroll_legal_entity_id} = ${dim_gp_entities.payroll_legal_entity_id} ;;
   }
 
+  join: dim_organization {
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${dim_gp_entities.organization_id} = ${dim_organization.organization_id} ;;
+    fields: [dim_organization.company_name]
+  }
+
+  join: dim_gp_client_input_files {
+    view_label: "GP Client Upload Files"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${fact_gp_payroll_cycles.payroll_event_id} = ${dim_gp_client_input_files.payroll_event_external_id} ;;
+  }
 
 }

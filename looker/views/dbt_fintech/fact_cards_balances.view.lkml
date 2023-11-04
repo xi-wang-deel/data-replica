@@ -1,5 +1,5 @@
 view: fact_cards_balances {
-  sql_table_name: "DBT_FINTECH"."FACT_CARDS_BALANCES"
+  sql_table_name: "DBT_DEEL_CARDS"."FACT_CARDS_BALANCES"
     ;;
 
   dimension: balance {

@@ -15,25 +15,33 @@ models:
 
     columns:
       - name: invite_id
-        description: The primary key of the table
+        description: |
+          {{ doc("deel_public_invites__invite_id") }}
         tests:
           - unique
           - not_null
 
       - name: inviter_id
-        description: The id of the client sending the invitation
+        description: |
+          {{ doc("deel_public_invites__inviter_id") }}
 
       - name: invitee_id
-        description: The id of the client receiving the invitation
+        description: |
+          {{ doc("deel_public_invites__invitee_id") }}
 
       - name: work_statement_id
-        description: The id of the work statement for which the signing invitation was sent
+        description: |
+          {{ doc("deel_public_invites__work_statement_id") }}
 
       - name: message
-        description: The message included in the invite
+        description: |
+          {{ doc("deel_public_invites__message") }}
 
       - name: created_at
-        description: The timestamp when the invite was created
+        description: |
+          {{ doc("deel_public_invites__created_at") }}
 
       - name: updated_at
-        description: The timestamp when the invite was updated
+        description: |
+          {{ doc("deel_public_invites__updated_at") }}
+

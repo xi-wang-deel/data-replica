@@ -2,7 +2,7 @@ version: 2
 
 models:
 
-    - name: stg_paid_platforms__facebook_video_views_play_actions
+    - name: stg_paid_platforms__facebook_video_views_video_play_actions
       description:  |
         Data Owner: Petter Premberg, Revenue & Growth
         

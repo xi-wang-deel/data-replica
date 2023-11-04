@@ -88,6 +88,135 @@ models:
           - unique
           - not_null
 
+      - name: stripe_customer_id
+        description: |
+          {{ doc("sorted_public__stripe_customer_id") }}
+
+      - name: assigned_tax_advisor_id
+        description: |
+          {{ doc("sorted_public__assigned_tax_advisor_id") }}
+
+      - name: saltedge_customer_id
+        description: |
+          {{ doc("sorted_public__saltedge_customer_id") }}
+
+      - name: owning_user_id
+        description: |
+          {{ doc("sorted_public__owning_user_id") }}
+
+      - name: default_vat_exemption_paragraph
+        description: |
+          {{ doc("sorted_public__default_vat_exemption_paragraph") }}
+
+      - name: vat_number
+        description: |
+          {{ doc("sorted_public__vat_number") }}
+
+      - name: registered_tax_state
+        description: |
+          {{ doc("sorted_public__registered_tax_state") }}
+
+      - name: override_email_for_reports
+        description: |
+          {{ doc("sorted_public__override_email_for_reports") }}
+
+      - name: tax_number
+        description: |
+          {{ doc("sorted_public__tax_number") }}
+
+      - name: referral_code_received
+        description: |
+          {{ doc("sorted_public__referral_code_received") }}
+
+      - name: profession
+        description: |
+          {{ doc("sorted_public__profession") }}
+
+      - name: tax_needs_onboarding_question
+        description: |
+          {{ doc("sorted_public__tax_needs_onboarding_question") }}
+
+      - name: referral_code_sent
+        description: |
+          {{ doc("sorted_public__referral_code_sent") }}
+
+      - name: country_code
+        description: |
+          {{ doc("sorted_public__country_code") }}
+
+      - name: company_name
+        description: |
+          {{ doc("sorted_public__company_name") }}
+
+      - name: name
+        description: |
+          {{ doc("sorted_public__name") }}
+
+      - name: business_legal_type
+        description: |
+          {{ doc("sorted_public__business_legal_type") }}
+
+      - name: default_currency
+        description: |
+          {{ doc("sorted_public__default_currency") }}
+
+      - name: show_tax_credit
+        description: |
+          {{ doc("sorted_public__show_tax_credit") }}
+
+      - name: finished_onboarding
+        description: |
+          {{ doc("sorted_public__finished_onboarding") }}
+
+      - name: is_self_employed_before_registration_year
+        description: |
+          {{ doc("sorted_public__is_self_employed_before_registration_year") }}
+
+      - name: report_vat_when_no_relevant_income_as_small_business_owner
+        description: |
+          {{ doc("sorted_public__report_vat_when_no_relevant_income_as_small_business_owner") }}
+
+      - name: was_tax_registration_dismissed
+        description: |
+          {{ doc("sorted_public__was_tax_registration_dismissed") }}
+
+      - name: new_tax_advisor_assigned
+        description: |
+          {{ doc("sorted_public__new_tax_advisor_assigned") }}
+
+      - name: zm_report_start_date
+        description: |
+          {{ doc("sorted_public__zm_report_start_date") }}
+
+      - name: vat_reports_start_date
+        description: |
+          {{ doc("sorted_public__vat_reports_start_date") }}
+
+      - name: self_employment_start_date
+        description: |
+          {{ doc("sorted_public__self_employment_start_date") }}
+
+      - name: self_employment_end_date
+        description: |
+          {{ doc("sorted_public__self_employment_end_date") }}
+
+      - name: created_at
+        description: |
+          {{ doc("sorted_public__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("sorted_public__updated_at") }}
+
+      - name: completed_onboarding_steps
+        description: |
+          {{ doc("sorted_public__completed_onboarding_steps") }}
+
+      - name: address
+        description: |
+          {{ doc("sorted_public__address") }}
+
+
   - name: sorted_tax_service_billing
     description: |
       Data Owner: Isin Pesch, Contractor Data Team
@@ -103,6 +232,131 @@ models:
         tests:
           - unique
           - not_null
+
+      - name: business_id
+        description: |
+          {{ doc("sorted_public__business_id") }}
+
+      - name: tax_advisory_id
+        description: |
+          {{ doc("sorted_public__tax_advisory_id") }}
+
+      - name: tax_advisor_id
+        description: |
+          {{ doc("sorted_public__tax_advisor_id") }}
+
+      - name: payment_intent_id
+        description: |
+          {{ doc("sorted_public__payment_intent_id") }}
+
+      - name: ticket_id
+        description: |
+          {{ doc("sorted_public__ticket_id") }}
+
+      - name: platform_fee_total
+        description: |
+          {{ doc("sorted_public__platform_fee_total") }}
+
+      - name: platform_fee_total_currency
+        description: |
+          {{ doc("sorted_public__platform_fee_total_currency") }}
+
+      - name: conversion_rate_platform_fee_total
+        description: |
+          {{ doc("sorted_public__conversion_rate_platform_fee_total") }}
+
+      - name: platform_fee_total_usd
+        description: |
+          {{ doc("sorted_public__platform_fee_total_usd") }}
+
+      - name: platform_fee_net
+        description: |
+          {{ doc("sorted_public__platform_fee_net") }}
+
+      - name: platform_fee_net_currency
+        description: |
+          {{ doc("sorted_public__platform_fee_net_currency") }}
+
+      - name: conversion_rate_platform_fee_net
+        description: |
+          {{ doc("sorted_public__conversion_rate_platform_fee_net") }}
+
+      - name: platform_fee_net_usd
+        description: |
+          {{ doc("sorted_public__platform_fee_net_usd") }}
+
+      - name: total_net_amount
+        description: |
+          {{ doc("sorted_public__total_net_amount") }}
+
+      - name: total_net_amount_currency
+        description: |
+          {{ doc("sorted_public__total_net_amount_currency") }}
+
+      - name: conversion_rate_total_net_amount
+        description: |
+          {{ doc("sorted_public__conversion_rate_total_net_amount") }}
+
+      - name: total_net_amount_usd
+        description: |
+          {{ doc("sorted_public__total_net_amount_usd") }}
+
+      - name: service_type
+        description: |
+          {{ doc("sorted_public__service_type") }}
+
+      - name: state
+        description: |
+          {{ doc("sorted_public__state") }}
+
+      - name: invoice_number
+        description: |
+          {{ doc("sorted_public__invoice_number") }}
+
+      - name: custom_description
+        description: |
+          {{ doc("sorted_public__custom_description") }}
+
+      - name: reason
+        description: |
+          {{ doc("sorted_public__reason") }}
+
+      - name: billing_country_code
+        description: |
+          {{ doc("sorted_public__billing_country_code") }}
+
+      - name: has_failed_attempt
+        description: |
+          {{ doc("sorted_public__has_failed_attempt") }}
+
+      - name: has_invoice_error
+        description: |
+          {{ doc("sorted_public__has_invoice_error") }}
+
+      - name: has_notification_error
+        description: |
+          {{ doc("sorted_public__has_notification_error") }}
+
+      - name: service_date
+        description: |
+          {{ doc("sorted_public__service_date") }}
+
+      - name: payment_date
+        description: |
+          {{ doc("sorted_public__payment_date") }}
+
+      - name: price_set_on_date
+        description: |
+          {{ doc("sorted_public__price_set_on_date") }}
+
+      - name: created_at
+        description: |
+          {{ doc("sorted_public__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("sorted_public__updated_at") }}
+  
 
   - name: sorted_tax_registration
     description: |
@@ -120,6 +374,50 @@ models:
           - unique
           - not_null
 
+      - name: confirmation_document_id
+        description: |
+          {{ doc("sorted_public__confirmation_document_id") }}
+
+      - name: business_id
+        description: |
+          {{ doc("sorted_public__business_id") }}
+
+      - name: sent_with_sorted
+        description: |
+          {{ doc("sorted_public__sent_with_sorted") }}
+
+      - name: started_submission_process
+        description: |
+          {{ doc("sorted_public__started_submission_process") }}
+
+      - name: is_correction
+        description: |
+          {{ doc("sorted_public__is_correction") }}
+
+      - name: approval_receive_date
+        description: |
+          {{ doc("sorted_public__approval_receive_date") }}
+
+      - name: reported_date
+        description: |
+          {{ doc("sorted_public__reported_date") }}
+
+      - name: created_at
+        description: |
+          {{ doc("sorted_public__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("sorted_public__updated_at") }}
+
+      - name: pages_validity
+        description: |
+          {{ doc("sorted_public__pages_validity") }}
+
+      - name: data
+        description: |
+          {{ doc("sorted_public__data") }}
+
   - name: sorted_auth_user
     description: |
       Data Owner: Isin Pesch, Contractor Data Team
@@ -136,6 +434,50 @@ models:
           - unique
           - not_null
 
+      - name: deel_profile_id
+        description: |
+          {{ doc("sorted_public__deel_profile_id") }}
+
+      - name: last_name
+        description: |
+          {{ doc("sorted_public__last_name") }}
+
+      - name: deel_profile_type
+        description: |
+          {{ doc("sorted_public__deel_profile_type") }}
+
+      - name: first_name
+        description: |
+          {{ doc("sorted_public__first_name") }}
+
+      - name: email
+        description: |
+          {{ doc("sorted_public__email") }}
+
+      - name: username
+        description: |
+          {{ doc("sorted_public__username") }}
+
+      - name: is_superuser
+        description: |
+          {{ doc("sorted_public__is_superuser") }}
+
+      - name: is_active
+        description: |
+          {{ doc("sorted_public__is_active") }}
+
+      - name: is_staff
+        description: |
+          {{ doc("sorted_public__is_staff") }}
+
+      - name: last_login
+        description: |
+          {{ doc("sorted_public__last_login") }}
+
+      - name: date_joined
+        description: |
+          {{ doc("sorted_public__date_joined") }}
+  
 
   - name: sorted_expenses
     description: |

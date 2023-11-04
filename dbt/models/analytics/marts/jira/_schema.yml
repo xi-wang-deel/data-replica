@@ -1116,6 +1116,106 @@ models:
           description: |
             {{ doc("int_jira_deel_issues__gsc_weekly_score_week") }}
 
+        - name: gsc_expense_decision
+          description: |
+            {{ doc("int_jira_deel_issues__gsc_expense_decision") }}
+
+        - name: gsc_raised_by
+          description: |
+            {{ doc("int_jira_deel_issues__gsc_raised_by") }}
+
+        - name: gsc_country
+          description: |
+            {{ doc("int_jira_deel_issues__gsc_country") }}
+
+        - name: gsc_channel_raised
+          description: |
+            {{ doc("int_jira_deel_issues__gsc_channel_raised") }}
+
+        - name: gsc_link_to_slack
+          description: |
+            {{ doc("int_jira_deel_issues__gsc_link_to_slack") }}
+
+        - name: gsc_root_cause
+          description: |
+            {{ doc("int_jira_deel_issues__gsc_root_cause") }}
+
+        - name: gsc_team_to_action
+          description: |
+            {{ doc("int_jira_deel_issues__gsc_team_to_action") }}
+
+        - name: gsc_status_of_the_request
+          description: |
+            {{ doc("int_jira_deel_issues__gsc_status_of_the_request") }}
+
+        - name: ec_legal_watch_team
+          description: |
+            {{ doc("int_jira_deel_issues__ec_legal_watch_team") }}
+
+        - name: ec_kt_due_date
+          description: |
+            {{ doc("int_jira_deel_issues__ec_kt_due_date") }}
+
+        - name: ec_cfm_due_date
+          description: |
+            {{ doc("int_jira_deel_issues__ec_cfm_due_date") }}
+
+        - name: ec_prm_due_date
+          description: |
+            {{ doc("int_jira_deel_issues__ec_prm_due_date") }}
+
+        - name: ec_legal_due_date
+          description: |
+            {{ doc("int_jira_deel_issues__ec_legal_due_date") }}
+
+        - name: ec_hrx_due_date
+          description: |
+            {{ doc("int_jira_deel_issues__ec_hrx_due_date") }}
+
+        - name: ec_effective_date
+          description: |
+            {{ doc("int_jira_deel_issues__ec_effective_date") }}
+
+        - name: ec_what_is_the_update
+          description: |
+            {{ doc("int_jira_deel_issues__ec_what_is_the_update") }}
+
+        - name: ec_what_should_we_do
+          description: |
+            {{ doc("int_jira_deel_issues__ec_what_should_we_do") }}
+
+        - name: ec_what_is_the_source
+          description: |
+            {{ doc("int_jira_deel_issues__ec_what_is_the_source") }}
+
+        - name: ec_checklist
+          description: |
+            {{ doc("int_jira_deel_issues__ec_checklist") }}
+
+        - name: ec_legal_responsible
+          description: |
+            {{ doc("int_jira_deel_issues__ec_legal_responsible") }}
+
+        - name: ec_hrx_responsible
+          description: |
+            {{ doc("int_jira_deel_issues__ec_hrx_responsible") }} 
+
+        - name: ec_prm_responsible
+          description: |
+            {{ doc("int_jira_deel_issues__ec_prm_responsible") }}
+
+        - name: ec_cfm_responsible
+          description: |
+            {{ doc("int_jira_deel_issues__ec_cfm_responsible") }}   
+
+        - name: ec_kt_responsible
+          description: |
+            {{ doc("int_jira_deel_issues__ec_kt_responsible") }}
+
+        - name: ec_product_line_affected
+          description: |
+            {{ doc("int_jira_deel_issues__ec_product_line_affected") }}
+
         - name: psd_quality_label_reason
           description: |
             {{ doc("int_jira_deel_issues__psd_quality_label_reason") }}
@@ -1778,7 +1878,7 @@ models:
 
 
 
-    - name: fact_jira_issues__sprint_changelog
+    - name: fact_jira_issues_sprint_changelog
       description:  |
         Data Owner: Elijah Evans, Platform Team
         Slack Channel ID: C05B5SLE8CX
@@ -1831,7 +1931,7 @@ models:
 
         - name: was_change_in_sprint
           description: |
-            {{ doc("fact_jira_issues__sprint_changelog__was_change_in_sprint") }}
+            {{ doc("fact_jira_issues_sprint_changelog__was_change_in_sprint") }}
 
         - name: field_updated_at
           description: |
@@ -2019,6 +2119,10 @@ models:
         - name: issue_type
           description: |
             {{ doc("jira_deel_issue__issue_type") }}
+
+        - name: parent_id
+          description: |
+            {{ doc("jira_deel_issue__parent_id") }}
 
         - name: priority
           description: |

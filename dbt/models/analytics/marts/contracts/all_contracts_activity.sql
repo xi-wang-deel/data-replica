@@ -26,7 +26,7 @@ with date_base as (
 contract_activation_details as (
     select
         ad.contract_oid,
-        c.contract_id,
+        ad.contract_id,
         c.client_profile_id,
         c.client_legal_entity_id,
         c.contractor_profile_id,

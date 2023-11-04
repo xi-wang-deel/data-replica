@@ -29,6 +29,7 @@ with final as (
         replace(address['zip'], '"', '') as zip,
         useaddressaspostaladdress as is_use_addressas_postal_address,
         is_gp_expenses_enabled,
+        onboarded_with_existing_payroll_provider as was_onboarded_with_existing_payroll_provider,
 
         email,
         phone,

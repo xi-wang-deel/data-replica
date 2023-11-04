@@ -1,0 +1,21 @@
+version: 2
+
+sources:
+  - name: dbt_marketing_analytics
+    database: analytics
+    schema: dbt_marketing
+    tables:
+      - name: fact_inbound_leads
+      - name: fact_outbound_leads
+
+  - name: dbt_heap_transformation
+    database: transformation
+    schema: dbt_heap
+    tables:
+      - name: base_sessions
+
+  - name: dbt_heap_analytics
+    database: analytics
+    schema: dbt_heap
+    tables:
+      - name: fact_heap_events

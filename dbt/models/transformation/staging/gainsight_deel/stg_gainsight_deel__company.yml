@@ -1,0 +1,19 @@
+version: 2
+
+models:
+  - name: stg_gainsight_deel__company
+    description: |
+      Data Owner: Trevor Pahigian, Revenue & Growth
+      
+      Slack Channel ID: C04SEHYPA85
+      
+      DEV Owner: N/A
+      
+      This model is for staging the gainsight_customer_success.company source.
+
+    columns:
+      - name: company_id
+        description: ''
+        tests:
+          - unique
+          - not_null

@@ -192,6 +192,35 @@ view: salesforce_opportunities {
     sql: ${TABLE}."OPPORTUNITY_OWNER_ID" ;;
   }
 
+  dimension: deal_size {
+    group_label: "ARR/Forecasts"
+    description: "Total Expected MRR for the opportunity"
+    type: number
+    sql:${TABLE}."EXPECTED_MRR" ;;
+    value_format_name: usd
+  }
+
+  dimension: deal_size_tier {
+    type: string
+    group_label: "ARR/Forecasts"
+    sql: case when ${deal_size} < 500 then '< $500'
+          when ${deal_size} < 1000 then '$500 - $1000'
+          when ${deal_size} < 2000 then '$1000 - $2000'
+          when ${deal_size} < 3000 then '$2000 - $3000'
+          when ${deal_size} < 5000 then '$3000 - $5000'
+          else '> $5000'
+          end;;
+  }
+
+  dimension: avg_pre_qualification_fields_populated {
+    description: "Average number of fields populated during onboarding"
+    label: "% Pre-Qualification Fields Populated"
+    type: number
+    sql: ${TABLE}."NUM_PRE_QUALIFICATION_FIELDS_POPULATED" / 5 ;;
+    value_format_name: percent_0
+  }
+
+
   dimension: opportunity_main_contact_id_opportunity_creation {
     label: "Opportunity Main Contact ID - Opportunity Creation"
     group_label: "IDs"
@@ -522,13 +551,6 @@ view: salesforce_opportunities {
     value_format_name: usd_0
   }
 
-  measure: avg_num_onboarding_fields_populated {
-    description: "Average number of fields populated during onboarding"
-    type: average
-    sql: ${TABLE}."NUM_ONBOARDING_FIELDS_POPULATED" / 5 ;;
-    value_format_name: percent_0
-  }
-
   set: drill_set {
     fields: [opportunity_name, opportunity_created_date, sales_qualified_date, opportunity_close_date, opportunity_owner_id, stage_name, opportunity_sdr_owner_id]
   }
@@ -737,7 +759,8 @@ view: salesforce_opportunities {
       d_opportunity_close_date,
       period_component,
       forecasting_category,
-      loss_detail
+      loss_detail,
+      avg_pre_qualification_fields_populated
       ]
   }
 

@@ -16,11 +16,26 @@ with final as (
         name,
         url,
         case
-            when name in ('Support L1', 'Watchmen', 'Norah', 'Layla', 'Platform', 'Isaac', 'People', 'Payments', 'Reviews', 'Platform - Priority', 'Phone Support', 'Premium Support')
-                        or name like '% Support Team' or name like '%mails and Jira%' or name like '% - Priority' then 'L1 Support'
+            when
+                name in (
+                    'Support L1',
+                    'Watchmen',
+                    'Norah',
+                    'Layla',
+                    'Platform',
+                    'Isaac',
+                    'People',
+                    'Payments',
+                    'Reviews',
+                    'Platform - Priority',
+                    'Phone Support',
+                    'Premium Support'
+                )
+                or name like '% Support Team' or name like '%mails and Jira%' or name like '% - Priority' or name like '%Client Pod%'
+                then 'L1 Support'
             when name in ('Support L2', 'L2 Country Specialists') or name like '% L2 Support' then 'L2 Support'
             when name like '% - NOT SUPPORT' then 'Not Support'
-            when name like '% - CSM Inbox' then 'CSM Inbox'
+            when name like '% - CSM Inbox' or name like '% - CSM inbox' then 'CSM Inbox'
             when name like '% - OBM Inbox' then 'OBM Inbox'
             when name like '% - Core Ops' then 'Core Ops'
             when lower(name) like '%testing%' then 'Testing'

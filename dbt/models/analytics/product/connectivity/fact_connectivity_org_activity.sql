@@ -33,6 +33,7 @@ final as (
         ntg_org_activity.expense_integrations,
         ntg_org_activity.hris_integrations,
         ntg_org_activity.sso_integrations,
+        ntg_org_activity.calendar_integrations,
 
         -- Numerics
         -- Booleans
@@ -42,6 +43,15 @@ final as (
         true as is_org_connected,
         coalesce(ntg_org_activity.has_new_1st_integration, false) as has_new_1st_integration,
         coalesce(ntg_org_activity.has_new_1st_active_integration, false) as has_new_1st_active_integration,
+
+        --Integration type specific booleans
+        coalesce(ntg_org_activity.has_active_ats_integration, false) as has_active_ats_integration,
+        coalesce(ntg_org_activity.has_active_bookkeeping_integration, false) as has_active_bookkeeping_integration,
+        coalesce(ntg_org_activity.has_active_communications_integration, false) as has_active_communications_integration,
+        coalesce(ntg_org_activity.has_active_expense_integration, false) as has_active_expense_integration,
+        coalesce(ntg_org_activity.has_active_hris_integration, false) as has_active_hris_integration,
+        coalesce(ntg_org_activity.has_active_sso_integration, false) as has_active_sso_integration,
+        coalesce(ntg_org_activity.has_active_calendar_integration, false) as has_active_calendar_integration,
 
         -- Dates
         coalesce(

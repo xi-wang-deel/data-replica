@@ -8,8 +8,6 @@ include: "../views/dbt_zendesk/*/*.view.lkml"
 include: "../views/dbt_jira/*/*.view.lkml"
 # Specific includes, order alphabetically
 include: "../views/dbt_product/*.view.lkml"
-include: "../views/dbt_product/base/golden_deel.view.lkml"
-include: "../views/dbt_product/refined/+golden_deel.view.lkml"
 include: "../views/dbt_product/api/*/*.view.lkml"
 include: "../views/dbt_product/integrations/*/*.view.lkml"
 include: "../views/dbt_product/tax_forms/*.view.lkml"
@@ -17,7 +15,9 @@ include: "../views/dbt_revenue/*.view.lkml"
 include: "../views/dbt_sales/*.view.lkml"
 include: "../views/dbt_success/*.view.lkml"
 include: "../views/dbt_emails/*.view.lkml"
-
+include: "../views/dbt_eor/*.view.lkml"
+include: "../views/dbt_product/base/*.view.lkml"
+include: "../views/dbt_product/refined/*.view.lkml"
 
 
 
@@ -977,6 +977,22 @@ explore: tax_form_summaries {
     relationship: many_to_one
     sql_on: ${legal_entity_id} = ${legal_entity.legal_entity_id};;
   }
+
+  join: contracts {
+    from: fact_contracts
+    type: left_outer
+    fields: [contracts.is_shielded]
+    relationship: many_to_one
+    sql_on: ${tax_form_summaries.contractor_id} = ${contracts.contractor_profile_id};;
+  }
+
+  join: profiles {
+    from: dim_profile
+    type: left_outer
+    fields: [profiles.tax_residence_country, profiles.citizen_country, profiles.company_type, profiles.profile_type]
+    relationship: many_to_one
+    sql_on: ${contracts.contractor_profile_id} = ${profiles.profile_id};;
+  }
 }
 
 explore: application_survey_submissions {
@@ -1009,6 +1025,181 @@ explore: fact_compliance_documents {
   view_label: "Compliance Documents"
 }
 
+
+explore: contract {
+  from: fact_contracts
+  label: "Verification Team Explore"
+  view_label: "SP Contracts"
+
+  ######## Supporting Tables #########
+
+  join: dim_organization {
+    from: dim_organization
+    view_label: "SP Organization"
+    type: full_outer
+    relationship: many_to_one
+    sql_on: ${contract.organization_id} = ${dim_organization.id};;
+  }
+
+    join: dim_profile {
+      view_label: "SP Profile"
+      type:  full_outer
+      relationship: one_to_many
+      sql_on:  ${dim_organization.organization_id} = ${dim_profile.last_organization_id};;
+    }
+
+      join: dim_user {
+        view_label: "SP User"
+        type:  full_outer
+        relationship: many_to_one
+        sql_on:  ${dim_profile.users_id} = ${dim_user.user_id};;
+      }
+
+      join: dim_shareholders {
+        view_label: "SP Shareholders"
+        type:  full_outer
+        relationship: many_to_one
+        sql_on:  ${dim_profile.profile_id} = ${dim_shareholders.profile_id};;
+      }
+
+    join: salesforce_model {
+      view_label: "SP Salesforce Model"
+      type:  left_outer
+      relationship: one_to_many
+      sql_on:  ${dim_organization.account_id} = ${salesforce_model.account_id};;
+    }
+
+  join: fact_contracts_activity {
+    view_label: "SP Contracts Activity"
+    type:  left_outer
+    relationship: one_to_many
+    sql_on:  ${contract.contract_id} = ${fact_contracts_activity.contract_id};;
+  }
+
+  ######## REVENUES #########
+
+  join: revenues {
+    view_label: "REV Contract Revenues"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${contract.contract_id} = ${revenues.contract_id} ;;
+  }
+
+    join: revenue_stream {
+      view_label: "REV Contract Revenue Streams"
+      from: dim_revenue_stream
+      type: full_outer
+      relationship: many_to_one
+      sql_on: ${revenue_stream.revenue_stream_id} = ${revenues.revenue_stream_id} ;;
+    }
+
+  ######## VERIFICATION #########
+
+    join: fact_user_activity {
+      view_label: "VER User Activity"
+      type:  left_outer
+      relationship: many_to_one
+      sql_on:  ${revenues.revenue_date} = ${fact_user_activity.date_date};;
+    }
+
+    join: manual_screenings_per_active_contractor {
+      view_label: "VER Manual Screenings per Active Contractor"
+      type:  left_outer
+      relationship: many_to_one
+      sql_on:  ${revenues.revenue_date} = ${manual_screenings_per_active_contractor.month_date};;
+    }
+
+    join: dim_background_check_retention {
+      view_label: "VER BGC Retention"
+      type:  left_outer
+      relationship: many_to_many
+      sql_on:  ${revenues.revenue_date} = ${dim_background_check_retention.first_month_date};;
+    }
+
+  join: i9_sections_1 {
+    view_label: "VER I9 section 1"
+    type: left_outer
+    sql_on: ${contract.contract_id} = ${i9_sections_1.contract_id} ;;
+    relationship: one_to_many
+  }
+
+  join: i9_sections_2 {
+    view_label: "VER I9 section 2"
+    type: left_outer
+    sql_on: ${contract.contract_id} = ${i9_sections_2.contract_id} ;;
+    relationship: one_to_many
+  }
+
+      join: fact_screenings {
+        view_label: "VER Screenings"
+        type: left_outer
+        sql_on: ${dim_profile.profile_id} = ${fact_screenings.entity_id} ;;
+        relationship: one_to_many
+      }
+
+      join: fact_edd1_screenings {
+        view_label: "VER EDD1 Screenings"
+        type: left_outer
+        sql_on: ${dim_profile.profile_id} = ${fact_edd1_screenings.profile_id} ;;
+        relationship: one_to_many
+      }
+
+        join: fact_edd1_checks {
+          view_label: "VER EDD1 Checks"
+          type: left_outer
+          sql_on: ${fact_edd1_screenings.screening_id} = ${fact_edd1_checks.screening_id};;
+          relationship: one_to_many
+        }
+
+      join: fact_edd2_screenings {
+        view_label: "VER EDD2 Screenings"
+        type: left_outer
+        sql_on: ${dim_profile.profile_id} = ${fact_edd2_screenings.profile_id} ;;
+        relationship: one_to_many
+      }
+
+        join: fact_edd2_checks {
+          view_label: "VER EDD2 Checks"
+          type: left_outer
+          sql_on: ${fact_edd2_screenings.screening_id} = ${fact_edd2_checks.screening_id};;
+          relationship: one_to_many
+        }
+
+      join: onboarding_kyc_status {
+        view_label: "VER Onboarding KYC Status"
+        type: left_outer
+        sql_on: ${dim_profile.profile_id} = ${onboarding_kyc_status.signup_profile_id} ;;
+        relationship: one_to_one
+      }
+
+  join: fact_background_checks {
+    view_label: "VER BGC"
+    type: left_outer
+    sql_on: ${contract.contract_id} = ${fact_background_checks.contract_id} ;;
+    relationship: one_to_one
+  }
+
+    join: dim_background_check_accounts {
+      view_label: "VER BGC Accounts"
+      type: left_outer
+      sql_on: ${fact_background_checks.background_check_account_id} = ${dim_background_check_accounts.background_check_account_id} ;;
+      relationship: one_to_one
+    }
+
+    join: manual_vs_product_background_checks {
+      view_label: "VER BGC Manual vs Product"
+      type: full_outer
+      sql_on: ${fact_background_checks.background_check_id} = ${manual_vs_product_background_checks.background_check_id} ;;
+      relationship: one_to_one
+    }
+}
+
+explore: users_activity {
+  from: historical_users_2fa
+  view_label: "Users historical activity"
+}
+
+
 # VALUE FORMATS
 
 named_value_format: currency_value_format {
@@ -1025,4 +1216,8 @@ named_value_format: duration_hours {
 
 named_value_format: duration_days {
   value_format: "0.0 \" d\""
+}
+
+named_value_format: integer {
+  value_format: "0"
 }

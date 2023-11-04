@@ -181,11 +181,11 @@ Primary Key Automatically assigned when the call is created
 Inbound or outbound. The agent or customer who initialized the call
 {% enddocs %}
 
-{% docs completion_status %}
+{% docs zendesk_support_deel_calls_metrics__completion_status %}
 Status of the call. Allowed values are "completed", "abandoned_in_queue", "abandoned_in_ivr", "abandoned_in_voicemail", "abandoned_on_hold", "pending_voicemail", or "failed"
 {% enddocs %}
 
-{% docs call_recording_consent %}
+{% docs zendesk_support_deel_calls_metrics__call_recording_consent %}
 Call recording consent value configured for the phone number. Allowed values are "always", "opt_in", "opt_out" or "never"
 {% enddocs %}
 

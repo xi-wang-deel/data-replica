@@ -136,6 +136,14 @@ view: fact_treasury_missing_balances {
     sql: ${TABLE}."HAS_MISSING_BALANCE" ;;
   }
 
+  dimension: diff_ref_date_and_current_date{
+    type: number
+    group_label: "Calculated Fields"
+    label: "Diff: Ref Date - Current Date"
+    description: "difference between the ref_date and the current date"
+    sql: datediff(day, ${ref_date}, current_date()) ;;
+  }
+
   measure: count {
     type: count_distinct
     sql: ${balance_id_financial_account_id_date} ;;

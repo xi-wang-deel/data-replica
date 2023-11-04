@@ -54,15 +54,26 @@ final as (
         project_actual_go_live_date <= project_planned_go_live_date as is_project_actual_go_live_by_planned_go_live,
         project_status_name = 'Cancelled' as is_project_abandoned,
         project_status_name = 'On Track' as is_project_active,
-        dayofweek(current_date) not in (0,7) as is_current_date_weekday,
+        dayofweek(current_date) not in (0, 7) as is_current_date_weekday,
 
         -- Timestamps
         created_at as project_created_at,
         updated_at as project_updated_at
 
     from projects_parsed
-    where archived_at is null
-
+    where
+        archived_at is null
+        and account_parsed['externalId']::text not in ( -- removing ignored/deleted accounts
+            '84539', -- account_id: 56b7fdbe-01d3-4edd-a939-d44ccb2938f2
+            '82065', -- account_id: bcaab801-b2cb-4405-8eb5-27d29ad2ebcf
+            '81855', -- account_id: 6939e277-dae8-4eae-8146-13e47e6da103
+            '74935', -- account_id: 89678564-c719-4834-b204-49e0e665765e
+            '57214', -- account_id: 01e28171-58b9-45f6-80c2-0bd866d19f15
+            '35425', -- account_id: 10bcf189-fc6a-4cad-8508-3dbc8bf19c5c
+            '32655', -- account_id: 0d4c9ce5-ba48-455c-bb9f-9e85cf0fa040
+            '8403', -- account_id: a9fc6514-2f8c-4a5e-85b1-61254e0bef81
+            '5489' -- account_id: 5536b00b-ed67-4af7-b1bb-6c70254c64ab
+        )
 )
 
 select *

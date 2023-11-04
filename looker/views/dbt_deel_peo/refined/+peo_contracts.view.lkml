@@ -16,6 +16,16 @@ view: +peo_contracts {
 ##################
 
 #{
+
+  parameter: timeframe_picker {
+    label: "Date Aggregation"
+    type: string
+    allowed_value: { value: "Date" }
+    allowed_value: { value: "Week" }
+    allowed_value: { value: "Month" }
+    default_value: "Date"
+  }
+
 #}
 
 ############
@@ -42,6 +52,17 @@ view: +peo_contracts {
 
 #{
 
+  dimension: dynamic_timeframe_created {
+    type: string
+    group_label: "Contract details"
+    sql:
+      case
+        when {% parameter timeframe_picker %} = 'Date' THEN ${created_date}
+        when {% parameter timeframe_picker %} = 'Week' THEN ${created_week}
+        when {% parameter timeframe_picker %} = 'Month' THEN ${created_month}
+      end ;;
+    description: "Dynamic timeframe allowing date agregation in filters - created date."
+  }
 
 #}
 

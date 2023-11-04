@@ -2,7 +2,7 @@ version: 2
 
 models:
 
-  - name: stg_zendesk_support_deel__call_metrics
+  - name: stg_zendesk_support_deel__calls_metrics
     description: |
       Data Owner: Javier Gamboa, CX Data
       
@@ -11,7 +11,7 @@ models:
       OPS Owner: Lolu Olaoye (jesuloluwa@deel.com)
 
       This model is for storing the zendesk calls details. Light transformations are performed here to make the user data ready for further data modeling.
-      Fivretran documentation link: https://developer.zendesk.com/api-reference/voice/talk-api/incremental_exports/
+      Fivretran documentation link: https://developer.zendesk.com/api-reference/voice/talk-api/incremental_exports/.
 
     columns:
       - name: call_metric_id
@@ -34,16 +34,13 @@ models:
           {{ doc("zendesk_support_deel_calls_metrics__direction") }}
 
       - name: completion_status
-        description: |
-          {{ doc("zendesk_support_deel_calls_metrics__completion_status") }}
+        description: ''
 
       - name: call_recording_consent
-        description: |
-          {{ doc("zendesk_support_deel_calls_metrics__call_recording_consent") }}
+        description: ''
 
       - name: duration
-        description: |
-          {{ doc("zendesk_support_deel_calls_metrics__duration") }}
+        description: ''
 
       - name: wait_time
         description: |

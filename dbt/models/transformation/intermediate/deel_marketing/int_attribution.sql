@@ -42,6 +42,7 @@ select
     prospects.utm_campaign,
     prospects.utm_content,
     prospects.utm_term,
+    prospects.referrer,
     prospects.salesforce_campaign_name,
     prospects.lead_source,
     prospects.lead_source_type,

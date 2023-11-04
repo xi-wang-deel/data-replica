@@ -7,7 +7,7 @@
 
 with integrations as (
     select *
-    from {{ ref('int_accounting_hr_sso_integrations_unioned') }}
+    from {{ ref('int_accounting_hr_sso_calendar_integrations_unioned') }}
 ),
 
 final as (

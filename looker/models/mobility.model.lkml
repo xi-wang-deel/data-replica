@@ -17,6 +17,7 @@ include: "../views/dbt_jira/*/*.view.lkml"
 include: "../views/dbt_success/*.view.lkml"
 include: "../views/dbt_success/*/*.view.lkml"
 include: "../views/dbt_revenue/*.view.lkml"
+include: "../views/dbt_deel_hr/time_off_requests.view.lkml"
 
 ################
 #---EXPLORES---#
@@ -665,13 +666,13 @@ explore:  deel_mobility_visa_applicants {
         relationship: many_to_one
       }
 
-      join: eor_time_offs {
-        from: fact_eor_time_offs
+      join: time_off_requests {
+        from: time_off_requests
         view_label: "EOR SP Time Offs"
         type: left_outer
         relationship: one_to_many
-        sql_on: ${eor_contracts_base.eor_contract_id} = ${eor_time_offs.eor_contract_id};;
-        fields: [start_raw]
+        sql_on: ${eor_contracts_base.employee_profile_id} = ${time_off_requests.requestor_profile_id} ;;
+        fields: [start_date_raw]
       }
 
       join: eor_termination_flows {

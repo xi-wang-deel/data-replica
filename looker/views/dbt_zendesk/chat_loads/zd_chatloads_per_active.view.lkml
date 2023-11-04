@@ -109,6 +109,11 @@ view: zd_chatloads_per_active {
     sql: ${TABLE}."GROUP_NAME" ;;
   }
 
+    dimension: group_category {
+    type: string
+    sql: ${TABLE}."GROUP_CATEGORY" ;;
+  }
+
   dimension: via_channel {
     type: string
     sql: ${TABLE}."CHANNEL" ;;

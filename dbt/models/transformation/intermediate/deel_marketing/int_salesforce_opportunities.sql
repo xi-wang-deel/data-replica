@@ -74,7 +74,7 @@ select
     + opportunities.what_are_their_main_challenges_populated
     + opportunities.what_is_the_prospects_timeline_populated
     + opportunities.pre_qualification_notes_populated
-    + opportunities.first_demo_date_populated as num_onboarding_fields_populated,
+    + opportunities.first_demo_date_populated as num_pre_qualification_fields_populated,
 
     -- Dates
     opportunities.first_demo_date,

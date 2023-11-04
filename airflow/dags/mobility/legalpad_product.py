@@ -1,9 +1,9 @@
 import datetime
 from airflow import DAG
 from datetime import timedelta
-from fivetran_provider.operators.fivetran import FivetranOperator
+from fivetran_provider_async.operators import FivetranOperator
 from airflow.operators.bash import BashOperator
-from fivetran_provider.sensors.fivetran import FivetranSensor
+from fivetran_provider_async.sensors import FivetranSensor
 
 from deel_custom_packages.utils.dbt_utils import DBT_CONFIG
 from deel_custom_packages.utils.slack_utils import slack_alert, slack_miss_sla
@@ -54,6 +54,7 @@ for source, conn_id in fivetran_ids.items():
         connector_id=conn_id,
         execution_timeout=timedelta(minutes=90),
         dag=dag,
+        deferrable=False,
     )
     snr = FivetranSensor(
         task_id=f"{source}_sensor",
@@ -62,6 +63,7 @@ for source, conn_id in fivetran_ids.items():
         connector_id=conn_id,
         poke_interval=5,
         dag=dag,
+        deferrable=False,
     )
     dbt_build = BashOperator(
         dag=dag,

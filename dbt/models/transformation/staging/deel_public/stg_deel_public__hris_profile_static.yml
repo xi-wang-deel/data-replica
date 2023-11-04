@@ -1,0 +1,19 @@
+version: 2
+
+models:
+
+  - name: stg_deel_public__hris_profile_static
+    description: |
+      Data Owner: Orest Tokovenko, Platform Team
+      Slack Channel ID: C05B5SLE8CX
+
+      DEV Owner: 
+
+      This stg file is for the active data from our deel_public.hris_profile_static data source in PostgreSQL.
+
+    columns:
+      - name: internal_static_id
+        description: "Internal unique key"
+        tests:
+          - unique
+          - not_null

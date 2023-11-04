@@ -27,6 +27,20 @@ view: +fact_jira_issues {
     description: "Label tag"
   }
 
+  dimension: label_it_issue_type {
+    label: "IT Issue Type Label"
+    type: string
+    sql: iff(contains(${label_tag}, 'NewEP'),'NewEP', iff(contains(${label_tag}, 'UpdateEP'),'UpdateEP', null)) ;;
+    description: "Custom Field to create Categories based on IT Issue Type Label tag"
+  }
+
+  dimension: label_it_issue_size {
+    label: "IT Issue Size Label"
+    type: string
+    sql: iff(contains(${label_tag}, 'SmallCR'),'SmallCR', iff(contains(${label_tag}, 'mediumCR'),'mediumCR', iff(contains(${label_tag}, 'LargeCR'),'LargeCR', null))) ;;
+    description: "Custom Field to create Categories based on  IT Issue Size Label tag"
+  }
+
   dimension: assignee_email {
     type: string
     sql: substring(${TABLE}."ASSIGNEE_EMAIL", 0, position('@' in ${TABLE}."ASSIGNEE_EMAIL") - 1) || '@deel.com' ;;
@@ -1588,6 +1602,16 @@ measure: count_cs_dev_tickets {
       field: gtm_successful_compliance
       value: "Compliant"
     }
+    drill_fields: [issue_detail*]
+  }
+
+  measure: count_gtm_releases_in_progress{
+    type: count_distinct
+    label: "GTM Releases In Progress"
+    group_label: "GTM"
+    sql: CASE WHEN ${issue_project_key} = 'GTM' and ${status_category} in ('To Do', 'In Progress') then ${issue_key} end;;
+    description: "Count GTM releases in progress."
+    filters: [status_category: "To Do, Nevada, In Progress"]
     drill_fields: [issue_detail*]
   }
 

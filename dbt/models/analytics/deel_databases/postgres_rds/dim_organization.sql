@@ -158,6 +158,8 @@ active_contract_stats as (
             as count_hris_contracts_active,
         count(distinct case when all_contracts_activity.contract_type_group = 'gp' then all_contracts_activity.contract_oid end)
             as count_gp_contracts_active,
+        count(distinct case when all_contracts_activity.contract_type_group = 'peo' then all_contracts_activity.contract_oid end)
+            as count_peo_contracts_active,
         count(distinct case when fact_contracts.has_work_visa = true then all_contracts_activity.contract_oid end)
             as count_total_contracts_active_w_work_visa
     from {{ ref('all_contracts_activity') }} as all_contracts_activity
@@ -247,26 +249,6 @@ org_ic_discount_end_dates as ( -- latest IC discount end date per org
     group by 1
 ),
 
-roots_engage_status as (
-    select
-        engage_company.deel_organization_id as organization_id,
-        engage_company_billing.status as engage_billing_status
-    from
-        {{ ref('stg_roots_engage__company') }} as engage_company
-        left join {{ ref('stg_roots_engage__company_billing_info') }} as engage_company_billing
-            on engage_company.company_id = engage_company_billing.company_id
-    -- the qualify clause with the row_number() window function ensures that for each `deel_organization_id`, 
-    -- only the most recent record (based on the `users_last_updated_at` column) is included in the result set
-    -- this helps in filtering out any duplicate entries for the same organization (currently for 8326, 30918)
-    qualify
-        row_number()
-            over (
-                partition by engage_company.deel_organization_id
-                order by engage_company.users_last_updated_at desc
-            )
-        = 1
-),
-
 final as (
     select distinct
 
@@ -317,7 +299,6 @@ final as (
         sf_account_active_accounts.cs_customer_tier,
         sf_account_active_accounts.main_poc_territory,
         sf_account_active_accounts.sf_onboarding_status,
-        roots_engage_status.engage_billing_status,
         sf_account_active_accounts.sf_stage,
         base_organization.netx_description,
         base_organization.netx_type,
@@ -377,6 +358,7 @@ final as (
         active_contract_stats.count_shielded_contracts_active,
         active_contract_stats.count_gp_contracts_active,
         active_contract_stats.count_hris_contracts_active,
+        active_contract_stats.count_peo_contracts_active,
         active_contract_stats.count_total_contracts_active_w_work_visa,
         -- Contract Stats
         contracts_input.eor_contracts_count,
@@ -422,17 +404,27 @@ final as (
         base_organization.is_ea_redlining_allowed,
         base_organization.is_ea_review_allowed,
         base_organization.ea_review_default_value,
+        base_organization.engage_billing_status,
         base_organization.is_offboarding_fee_waived,
         base_organization.is_auto_billing_enabled,
-        base_organization.has_insights_enabled,
         base_organization.is_organization_churned_vitally,
         connected_integrations.has_integration,
         connected_integrations.has_active_integration,
+        connected_integrations.ever_had_active_integration,
+        connected_integrations.ever_had_integration,
         iff(fake_org_definition.organization_id is not null, true, false) as is_fake_org,
         base_organization.is_churn,
         iff(contracts_input.eor_contracts_healthcare_offered_count > 0, true, false) as was_eor_healthcare_ever_offered,
         base_organization.is_tfour_release,
         base_organization.is_using_api,
+        -- Booleans - Product Activation
+        base_organization.has_api_enabled,
+        base_organization.has_insights_enabled,
+        base_organization.is_deel_hr_enabled,
+        base_organization.is_global_payroll_enabled,
+        base_organization.is_deel_engage_enabled,
+        base_organization.is_deel_peo_enabled,
+        base_organization.is_deel_shield_enabled,
 
         -- Dates
         base_organization.first_payment_date_including_deposits,
@@ -452,7 +444,13 @@ final as (
         base_organization.msa_client_first_signature_timestamp,
         sf_account_active_accounts.target_first_payment_date as pts_target_first_payment_date,
         base_organization.churn_predicted_at,
-        coalesce(first_date_for_organization.first_org_date, base_organization.created_at) as created_date
+        coalesce(first_date_for_organization.first_org_date, base_organization.created_at) as created_date,
+        -- Timestamps - Product Activation
+        base_organization.deel_hr_last_enabled_at,
+        base_organization.global_payroll_last_enabled_at,
+        base_organization.deel_engage_last_enabled_at,
+        base_organization.deel_peo_last_enabled_at,
+        base_organization.deel_shield_last_enabled_at
 
         -- Semi Structured Data
 
@@ -499,8 +497,6 @@ final as (
             on base_organization.organization_id = organization_revenues_monthly_current.organization_id
         left join connected_integrations
             on base_organization.organization_id = connected_integrations.organization_id
-        left join roots_engage_status
-            on base_organization.organization_id = roots_engage_status.organization_id
         left join org_ic_discount_end_dates
             on base_organization.organization_id = org_ic_discount_end_dates.organization_id
 )

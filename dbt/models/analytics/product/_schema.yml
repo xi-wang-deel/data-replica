@@ -331,7 +331,7 @@ models:
         description: "The profile type of the user"
         tests:
           - accepted_values:
-              values: [ 'eor', 'contractor', 'client' ]
+              values: [ 'eor', 'contractor', 'client','hris','global_payroll' ]
 
       - name: current_onboarding_step
         description: "The step on which the profile is currently on the sign up flow. Final steps is PROFILE_COMPLETED for the sign up flow"
@@ -573,101 +573,6 @@ models:
       - name: guaran_created_at
         description: "Guarantee contract creation date"
 
-  - name: dim_shielded_contracts
-    description: "Dimension table of shielded contracts"
-    Owner: Guillermo Garcia
-    columns:
-      - name: contract_id
-        description: Technical ID
-        tests:
-          - unique
-          - not_null
-
-      - name: shield_agreement_datum_id
-        description: "Shield MSA ID, to which the shielded contract is linked to"
-
-      - name: is_shield_deposit_required_before_sign
-        description: "Boolean flag to identify if deposit is required before contract signature"
-
-      - name: created_at
-        description: "Contract creation date"
-
-      - name: updated_at
-        description: "Contract update date"
-
-  - name: dim_shield_agreement_data
-    description: "Dimension table of shield agreement data"
-    columns:
-      - name: shield_agreement_id
-        description: Technical ID
-        tests:
-          - unique
-          - not_null
-
-      - name: msa_contract_id
-        description: "Shield MSA Contract ID"
-
-      - name: agreement_id
-        description: "Agreement ID"
-
-      - name: provider_id
-        description: "Provider ID of shield agreement"
-
-      - name: provider_organization_id
-        description: "Provider organization ID of the shield agreement"
-
-      - name: provider_legal_entity_id
-        description: "Provider legal entity ID of the shield agreement"
-
-      - name: client_organization_id
-        description: "Client organization ID of the shield agreement"
-
-      - name: client_legal_entity_id
-        description: "Client legal entity ID of the shield agreement"
-
-      - name: created_at
-        description: "Agreement creation date"
-
-      - name: updated_at
-        description: "Agreement update date"
-
-  - name: fact_shield_approvals
-    description: "Fact table for shield contract approvals"
-    Owner: Guillermo Garcia
-    columns:
-      - name: shield_approval_id
-        description: Technical ID
-        tests:
-          - unique
-          - not_null
-
-      - name: contract_id
-        description: "Contract ID linked to the approval"
-
-      - name: type
-        description: "Type of approval (manual or automatic)"
-
-      - name: is_active
-        description: "Boolean flag to identify if shield contract is active"
-
-      - name: contract_name
-        description: "Contract(or) name of the shield contract"
-
-      - name: job_title
-        description: ""
-
-      - name: contract_scope
-        description: ""
-
-      - name: created_at
-        description: "Shield contract creation date"
-
-      - name: updated_at
-        description: "Shield contract update date"
-
-      - name: deleted_at
-        description: "Shield contract deletion date"
-
   - name: tax_form_summaries
     description: |
       Owner: Elijah Evans, Platform Team
@@ -677,17 +582,6 @@ models:
 
     columns:
       - name: tax_form_summary_id
-        description: "Primary key, tests not necessary right now, because we're just selecting from stg"
-
-  - name: 1099_tax_forms
-    description: |
-      Owner: Elijah Evans, Platform Team
-      Slack Channel ID: C05B5SLE8CX
-      
-      Table used by Platform team to understand usage of Tax form 1099 features
-
-    columns:
-      - name: tax_form_1099_id
         description: "Primary key, tests not necessary right now, because we're just selecting from stg"
 
   - name: tax_forms

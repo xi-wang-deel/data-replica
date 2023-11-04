@@ -2,8 +2,8 @@ import datetime
 from airflow import DAG
 from airflow.utils.task_group import TaskGroup
 from airflow.operators.bash import BashOperator
-from fivetran_provider.operators.fivetran import FivetranOperator
-from fivetran_provider.sensors.fivetran import FivetranSensor
+from fivetran_provider_async.operators import FivetranOperator
+from fivetran_provider_async.sensors import FivetranSensor
 
 from deel_custom_packages.utils.slack_utils import slack_alert, send_task_failure_alert
 from deel_custom_packages.utils.dbt_utils import DBT_CONFIG
@@ -33,6 +33,7 @@ stage_github = FivetranOperator(
     task_group=load_group,
     dag=dag,
     on_failure_callback=send_task_failure_alert,
+    deferrable=False,
 )
 
 github_sensor = FivetranSensor(
@@ -42,6 +43,7 @@ github_sensor = FivetranSensor(
     poke_interval=5,
     task_group=load_group,
     dag=dag,
+    deferrable=False,
 )
 
 tags = "github"
