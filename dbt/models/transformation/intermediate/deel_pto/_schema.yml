@@ -2,9 +2,9 @@ version: 2
 
 models:
 
-  - name: deel_engage_pto_users
+  - name: int_deel_engage_pto_users
     description: |
-      Data Owner: Elijah Evans, Platform Team
+      Data Owner: Elijah Evans, Analytics Engineering Team
 
       Dev Owner: Douglas Franklin, Roots
 
@@ -15,9 +15,9 @@ models:
           - unique
           - not_null
 
-  - name: deel_engage_pto_pto_logs
+  - name: int_deel_engage_pto_pto_logs
     description: |
-      Data Owner: Elijah Evans, Platform Team
+      Data Owner: Elijah Evans, Analytics Engineering Team
 
       Dev Owner: Douglas Franklin, Roots
 

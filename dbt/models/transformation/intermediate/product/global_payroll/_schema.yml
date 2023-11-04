@@ -140,14 +140,14 @@ models:
           - not_null
           - unique
 
-  - name: int_gp_payroll_events
+  - name: int_payroll_events
     description: |
       Data Owner: Joao Ducatti, Payroll Analytics
       Slack Channel ID: C05BGTUMZ9Q
       
-      DEV Owner: GP
+      DEV Owner: NA
 
-      This model is a base gp model that includes only GP payroll events
+      This model is a base payroll model that includes all payroll events with a field indicating which events are for which type of payroll
 
     columns:
       - name: payroll_event_id

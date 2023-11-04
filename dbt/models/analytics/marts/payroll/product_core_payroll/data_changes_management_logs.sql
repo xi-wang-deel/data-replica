@@ -55,8 +55,8 @@ final as (
 
 
     from change_log
-    left join data_points
-        on change_log.data_point_id = data_points.data_point_id
+        left join data_points
+            on change_log.data_point_id = data_points.data_point_id
 )
 
 select *

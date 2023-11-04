@@ -2,7 +2,7 @@ version: 2
 
 models:
 
-  - name: stg_deel_treasury__financial_account_balances_transactions_diffs
+  - name: stg_deel_treasury__financial_account_balances_transaction_diffs
     description: |
         Data Owner: Aaron Hockey, Connectivity & Fintech Team
         Slack Channel ID: C05BE04PLTF
@@ -11,7 +11,7 @@ models:
     columns:
       - name: transaction_diff_id
         description: |
-          {{ doc("deel_treasury_financial_account_balances_transactions_diffs__id") }}
+          {{ doc("deel_treasury__financial_account_balances_transaction_diffs__id") }}
         tests:
           - unique
           - not_null

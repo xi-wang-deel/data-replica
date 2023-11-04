@@ -94,14 +94,15 @@ final as (
         payment_request.request_completed_at as payment_completed_at
 
     from payroll_events
---     left join anytime_payroll_fees
---         on anytime_payroll_fees.invoice_id = offcycle_payments.invoice_id
-    left join payroll_event_steps as pes
-        on pes.payroll_event_id = payroll_events.payroll_event_id
-    left join payment_request
-        on payroll_events.contract_oid = payment_request.beneficiary_id
-            and payroll_events.cycle_start_date = payment_request.payroll_cycle_start
-            and payroll_events.cycle_end_date = payment_request.payroll_cycle_end
+    --     left join anytime_payroll_fees
+        --         on anytime_payroll_fees.invoice_id = offcycle_payments.invoice_id
+        left join payroll_event_steps as pes
+            on payroll_events.payroll_event_id = pes.payroll_event_id
+        left join payment_request
+            on
+                payroll_events.contract_oid = payment_request.beneficiary_id
+                and payroll_events.cycle_start_date = payment_request.payroll_cycle_start
+                and payroll_events.cycle_end_date = payment_request.payroll_cycle_end
 )
 
 select *

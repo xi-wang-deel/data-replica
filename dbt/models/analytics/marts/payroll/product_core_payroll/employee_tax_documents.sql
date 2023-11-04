@@ -36,14 +36,15 @@ with final as (
     from
         {{ ref('stg_deel_public__employee_tax_documents') }} as d
         left join {{ ref('stg_deel_public__employee_tax_document_approvals') }} as da
-            on da.user_id = d.published_by
-            and da.employee_tax_document_id = d.employee_tax_document_id
+            on
+                d.published_by = da.user_id
+                and d.employee_tax_document_id = da.employee_tax_document_id
         left join {{ ref('stg_deel_public__employee_tax_document_packages') }} as dp
-            on dp.employee_tax_document_package_id = d.tax_document_package_id
+            on d.tax_document_package_id = dp.employee_tax_document_package_id
         left join {{ ref('stg_deel_public__eor_contracts') }} as ec
-            on ec.eor_contract_id = d.eor_contract_id
+            on d.eor_contract_id = ec.eor_contract_id
         left join {{ ref('stg_deel_public__contract') }} as c
-            on c.contract_id = ec.contract_id
+            on ec.contract_id = c.contract_id
 )
 
 select *

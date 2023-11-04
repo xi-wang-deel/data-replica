@@ -47,6 +47,7 @@ with final as (
     from
         {{ ref('stg_deel_public__payroll_support_request_messages') }} as m
         left join {{ ref('stg_deel_public__payroll_support_requests') }} as r
+            on r.payroll_support_request_id = m.payroll_support_request_id
 )
 
 select *
