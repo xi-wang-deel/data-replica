@@ -202,6 +202,11 @@ explore: rpt_net_revenue_retention_agg {
   }
 }
 
+explore: rpt_big_dot_gtm_pipeline {
+  label: "BigDOT GTM"
+  view_label: "BigDOT GTM"
+}
+
 explore: rpt_eor_termination_fact_jira {
   label: "EOR Termination Fact Jira"
   view_label: "EOR Termination Fact Jira"
