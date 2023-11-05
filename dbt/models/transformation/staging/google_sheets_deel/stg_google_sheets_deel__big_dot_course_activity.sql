@@ -26,8 +26,9 @@ with final as (
         course_progress,
         final_score,
 
-        -- Strings
+        -- Booleans
         course_required as is_course_required,
+        completion_date is not null as is_course_completed,
 
         -- Dates
         enrollment_date::date as enrollment_date,

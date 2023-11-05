@@ -61,8 +61,8 @@ call_transformed as ( -- join call data to objects to get opp id, bring in track
         gct.call_tracker_name,
         gctp.phrase,
         gc.call_started_date,
-        sum(gct.count_call_tracker) as count_call_tracker,
-        sum(gctp.count_phrase) as count_phrase
+        avg(gct.count_call_tracker) as count_call_tracker,
+        avg(gctp.count_phrase) as count_phrase
     from
         gong_calls as gc
         inner join gong_users as gu
@@ -91,6 +91,10 @@ base_granularity as ( -- create base layer for courses, calls, keywords, and opp
         -- courses
         bdc.unique_course_id,
         bdc.user_email_address,
+        bdc.user_segment,
+        bdc.region,
+        bdc.direct_manager,
+        bdc.manager_email,
         bdc.course_name,
         bdc.course_enrollment_status,
         bdc.keyword,
@@ -98,6 +102,7 @@ base_granularity as ( -- create base layer for courses, calls, keywords, and opp
         bdc.course_progress,
         bdc.training_material_time,
         bdc.is_course_required,
+        bdc.is_course_completed,
         bdc.enrollment_date,
         bdc.completion_date,
         bdc.course_first_access_date,
@@ -164,6 +169,10 @@ final as ( -- join courses, opps stats, and call states at course level
     select
         bdc.unique_course_id,
         bdc.user_email_address,
+        bdc.user_segment,
+        bdc.region,
+        bdc.direct_manager,
+        bdc.manager_email,
         bdc.course_name,
         bdc.course_enrollment_status,
         bdc.keyword,
@@ -176,6 +185,7 @@ final as ( -- join courses, opps stats, and call states at course level
         coa.count_opportunities_total,
         coa.count_opportunities_won,
         bdc.is_course_required,
+        bdc.is_course_completed,
         bdc.enrollment_date,
         bdc.completion_date,
         bdc.course_first_access_date,

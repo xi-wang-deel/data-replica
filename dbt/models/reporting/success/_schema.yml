@@ -218,6 +218,18 @@ models:
       - name: user_email_address
         description: 'Email address for the Deel employee attending the course'
 
+      - name: user_segment
+        description: "User's segment entered in BigDOT dataset"
+
+      - name: region
+        description: "User's region entered in BigDOT dataset"
+
+      - name: direct_manager
+        description: "Name of the user's manager"
+
+      - name: manager_email
+        description: "Email of the user's manager"
+
       - name: course_name
         description: 'Name of BigDot course'
 
@@ -253,6 +265,9 @@ models:
 
       - name: is_course_required
         description: 'True/ False: Is this course required for this user’s segment?'
+
+      - name: is_course_completed
+        description: 'True/ False: Does the course have a completion date present?'
 
       - name: enrollment_date
         description: 'Date that the user enrolled in the BigDot course'
