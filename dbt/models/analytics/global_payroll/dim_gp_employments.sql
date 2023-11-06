@@ -96,7 +96,7 @@ final as (
         gp_employments.employee_number,
         gp_employments.email_type,
         gp_employments.employment_country,
-        gp_employments.employement_state,
+        gp_employments.employment_state,
         gpeo.integration_type,
 
         -- Numerics

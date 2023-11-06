@@ -21,7 +21,7 @@ with employment_base as ( -- this cte creates the base employment table for smok
         u.user_id,
         e.employee_number,
         e.employment_status,
-        e.employement_state as employment_state,
+        e.employment_state,
         lower(coalesce(htd.state, 'not_terminated_yet')) as termination_state,
         e.email as work_email,
         emp.first_name,

@@ -16,7 +16,7 @@ with employments as (
         e.is_registered_by_icp,
         e.onboarding_due_date,
         e.employment_country,
-        e.employement_state,
+        e.employment_state,
         cpp.registration_lead_time
     from
         {{ ref('stg_deel_employment__employments') }} as e
@@ -50,7 +50,7 @@ employment_cycle_flag as (
         employments.registration_lead_time,
         employments.email_type,
         employments.employment_country,
-        employments.employement_state,
+        employments.employment_state,
         min(employment_cycles.cycle_start_date) as first_cycle_generated_start_date,
         max(employment_cycles.cycle_start_date) as last_cycle_generated_start_date,
         min(case when employment_cycles.employee_status = 'leaver' then employment_cycles.cycle_start_date end) as leaver_cycle_start_date,
@@ -76,7 +76,7 @@ employment_activity as (
         registration_lead_time,
         email_type,
         employment_country,
-        employement_state,
+        employment_state,
 
         starter_cycle_start_date,
         leaver_cycle_start_date,
@@ -121,7 +121,7 @@ final as (
         employment_activity.employee_number,
         employment_activity.email_type,
         employment_country,
-        employement_state,
+        employment_state,
 
 
         -- Booleans
