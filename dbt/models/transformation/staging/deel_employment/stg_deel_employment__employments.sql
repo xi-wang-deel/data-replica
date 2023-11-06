@@ -24,7 +24,7 @@ with final as (
 
         -- Strings
         country as employment_country,
-        state as employement_state,
+        state as employment_state,
         status as employment_status,
         email,
         icp_status,
