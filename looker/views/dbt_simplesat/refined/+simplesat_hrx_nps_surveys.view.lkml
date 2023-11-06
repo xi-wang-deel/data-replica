@@ -1,0 +1,233 @@
+include: "/looker/views/dbt_simplesat/base/simplesat_hrx_nps_surveys.view.lkml"
+
+
+view: +simplesat_hrx_nps_surveys {
+
+##################
+#---VIEW ADMIN---#
+##################
+
+#{
+
+## Owner:'JAVIER_GAMBOA' ;;
+## Created date:09/01/23;;
+## Updated date:11/01/23;;
+## Description:' Custom Lookml Table with OPS Customer NPS Surveys events to track User Experience Journey across different steps. Business Owner: Albert Luque ';;
+
+#}
+
+##################
+#------SETS------#
+##################
+
+#{
+
+  set: details {
+    fields: [ id,
+      simplesat_survey_link,
+      customer_name,
+      customer_company_name,
+      survey_name,
+      created_date,
+      sentiment,
+      rating,
+      follow_up_answer_comment
+    ]
+  }
+
+  set: support_details {
+    fields: [ tickets.ticket_link, tickets.created_date, tickets.via_channel, tickets.custom_root_cause_support, tickets.domain, tickets.product_area, tickets.recipient, tickets.subject, tickets.agent_csat_score
+    ]
+  }
+
+#}
+
+
+  ##############################################################
+  #                            PARAMETERS                      #
+  ##############################################################
+
+#{
+
+  dimension: dynamic_timeframe_ticket_created {
+    type: string
+    sql:
+    CASE
+    WHEN {% parameter timeframe_picker %} = 'Date' THEN to_char(${created_date})
+    WHEN {% parameter timeframe_picker %} = 'Week' THEN to_char(${created_week})
+    WHEN {% parameter timeframe_picker %} = 'Month' THEN to_char(${created_month})
+    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN to_char(${created_quarter})
+    END ;;
+    description: "Dynamic timeframe allowing date agregation in filters - created_at."
+  }
+
+  parameter: timeframe_picker {
+    label: "Date Aggregation"
+    type: string
+    allowed_value: { value: "Date" }
+    allowed_value: { value: "Week" }
+    allowed_value: { value: "Month" }
+    allowed_value: { value: "Quarter" }
+    default_value: "Date"
+  }
+
+#}
+
+#######################
+#---CUSTOM DIMENSIONS---#
+#######################
+
+#{
+
+  dimension: simplesat_survey_link {
+    type: string
+    sql: ${session}  ;;
+    html: <a href="https://app.simplesat.io/responses/{{ value }}" target="_blank"><img src="http://www.google.com/s2/favicons?domain=app.simplesat.io" height=16 width=16> {{ value }}</a> ;;
+    label: "Survey Link"
+    description: "Simplesat Survey Hyperlink"
+  }
+
+  dimension: customer_previous_simplesat_survey_link {
+    type: string
+    sql: ${TABLE}."PREVIOUS_CUSTOMER_SESSION"  ;;
+    html: <a href="https://app.simplesat.io/responses/{{ value }}" target="_blank"><img src="http://www.google.com/s2/favicons?domain=app.simplesat.io" height=16 width=16> {{ value }}</a> ;;
+    label: "Previous Customers' Survey Link"
+    description: "Previous Customers' Simplesat Survey Hyperlink"
+  }
+
+  dimension: is_nps_score_positive {
+    type: yesno
+    hidden: yes
+    sql: ${sentiment} in ('positive');;
+    description: "Flags if NPS score is positive"
+  }
+
+  dimension: is_nps_score_negative {
+    type: yesno
+    hidden: yes
+    sql: ${sentiment} in ('negative');;
+    description: "Flags if NPS score is negative"
+  }
+
+  dimension: survey_name_order{
+    label: "Survey Name by Step"
+    type: string
+    sql: case when contains(${survey_name}, 'Onboarding') = true  then '1 - Onboarding'
+          when contains(${survey_name}, 'First') = true then '2 - First Pay'
+          when contains(${survey_name}, '6 months') = true then '3 - 6 Months'
+          when contains(${survey_name}, 'Offboarding') = true then '4 - Offboarding'
+          else 'Other' end ;;
+    description: " Custom Survey Name by Step Order. Possible values: Onboarding, First Pay , 6 Months, Offboarding or Not Assigned"
+  }
+
+
+#}
+
+########################
+#----CUSTOM MEASURES----#
+########################
+
+#{
+
+  measure: count {
+    type: count
+    drill_fields: [details*]
+    description: "Counts  Survey Cases"
+  }
+
+  measure: avg_rating {
+    label: " Average NPS rating"
+    type: average
+    sql: ${rating} ;;
+    drill_fields: [details*]
+    value_format_name: decimal_1
+    description: "Average rating for all cases filtered"
+  }
+
+  measure: count_nps_score_positive  {
+    label: "Count Positive NPS"
+    type: count_distinct
+    filters: {
+      field: is_nps_score_positive
+      value: "Yes"
+    }
+    sql: ${id};;
+    drill_fields: [details*]
+    description: "Counts if NPS score is positive"
+  }
+
+  measure: count_nps_score_negative  {
+    label: "Count Negative NPS"
+    type: count_distinct
+    filters: {
+      field: is_nps_score_negative
+      value: "Yes"
+    }
+    sql: ${id};;
+    drill_fields: [details*]
+    description: "Counts if NPS score is negative"
+  }
+
+  measure: pct_nps_positive {
+    label: "% Positive NPS "
+    type: number
+    value_format: "0.00\%"
+    sql: 1.00 * ${count_nps_score_positive}/nullif(${count},0) ;;
+    drill_fields: [details*]
+    description: "Percentage of cases where NPS Score = positive"
+  }
+
+  measure: pct_nps_negative {
+    label: "% Negative NPS "
+    type: number
+    value_format: "0.00\%"
+    sql: 1.00 * ${count_nps_score_negative}/nullif(${count},0) ;;
+    drill_fields: [details*]
+    description: "Percentage of cases where NPS Score = negative"
+  }
+
+  measure: nps_overall_score {
+    label: "NPS Overall Score"
+    type: number
+    value_format: "0.00"
+    sql: 100*(${count_nps_score_positive}/nullif(${count},0) - ${count_nps_score_negative}/nullif(${count},0)) ;;
+    drill_fields: [details*]
+    description: "NPS score = ((Positive/Total)-(Negative/Total))*100 - Business Owner: Albert Luque Strażecki"
+  }
+
+  measure: average_nps_overall_score {
+    label: "Average NPS Overall Score"
+    type: number
+    value_format: "0.00"
+    sql: (100*(${count_nps_score_positive}/nullif(${count},0) - ${count_nps_score_negative}/nullif(${count},0))) ;;
+    drill_fields: [details*]
+    description: "Average NPS score = ((Positive/Total)-(Negative/Total))*100 - Business Owner: Albert Luque Strażecki"
+  }
+
+  measure: count_converted_customer {
+    type: count_distinct
+    label: "Count Sentiment Converted"
+    group_label: "Sentiment Converted"
+    value_format: "0"
+    filters: [is_converted_customer: "Yes"]
+    sql:case when ${is_converted_customer} = 'Yes' then ${id} end;;
+    drill_fields: [details*]
+    description: "Total Surveys were Detractor converted"
+  }
+
+  measure: pct_converted_customer {
+    type: number
+    label: "% Sentiment Converted"
+    group_label: "Sentiment Converted"
+    value_format: "0.00\%"
+    sql:${count_converted_customer}/nullif(${count},0);;
+    drill_fields: [details*]
+    description: "Percentage of previous Detractor that were converted in their following survey"
+  }
+
+
+
+#}
+
+
+}

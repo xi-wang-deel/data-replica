@@ -8,9 +8,15 @@ view: dim_eors {
   }
 
   dimension: country {
+    label: "Country Code"
     type: string
     map_layer_name: countries
     sql: ${TABLE}."COUNTRY" ;;
+  }
+
+  dimension: eor_internal_name {
+    type: string
+    sql: ${TABLE}."EOR_INTERNAL_NAME" ;;
   }
 
   dimension: eor_email {

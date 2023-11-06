@@ -4,6 +4,7 @@ connection: "snowflake_analytics"
 
 include: "../views/dbt_slack/base/slack_deel__gtm_fast_lane_requests.view.lkml"
 include: "../views/dbt_slack/base/slack_deel__onboarding_fast_lane_requests.view.lkml"
+include: "../views/dbt_slack/base/slack_deel__financial_doc_requests.view.lkml"
 
 
 ################
@@ -19,4 +20,10 @@ explore: slack_deel__onboarding_fast_lane_requests {
   label: "Onboarding Fast Lane Requests"
   view_label: "» Onboarding Fast Lane Requests"
   description: "https://deel.cloud.looker.com/projects/deel/documents/looker/views/dbt_slack/explore_onboarding_fast_lane_requests.md"
+}
+
+explore: slack_deel__financial_doc_requests {
+  label: "Financial Doc Requests"
+  view_label: "» Financial Doc Requests"
+  description: "https://deel.cloud.looker.com/projects/deel/documents/looker/views/dbt_slack/explore_financial_doc_requests.md"
 }

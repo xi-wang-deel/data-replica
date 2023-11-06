@@ -15,6 +15,9 @@ include: "../views/dbt_eor/*.view.lkml"
 include: "../views/dbt_contracts/*.view.lkml"
 include: "../views/dbt_product/core_payroll/*/*.view.lkml"
 include: "../views/dbt_deel_employment/*.view.lkml"
+include: "../views/dbt_simplesat/*/*.view.lkml"
+
+
 
 ################
 #---EXPLORES---#

@@ -17,6 +17,7 @@ include: "../views/dbt_payments/*.view.lkml"
 include: "../views/dbt_product/*.view.lkml"
 include: "../views/dbt_revenue/*.view.lkml"
 include: "../views/dbt_product/core_payroll/base/*.view.lkml"
+include: "../views/dbt_simplesat/*/*.view.lkml"
 include: "../views/dbt_deel_hr/time_off_requests.view.lkml"
 include: "../views/dbt_deel_hr/time_off_policies.view.lkml"
 
@@ -136,6 +137,14 @@ explore: eor_contracts_base {
     type: left_outer
     relationship: many_to_one
     sql_on: ${eor_contracts_base.eor_id} = ${eor.eor_id} ;;
+  }
+  join: eor_country {
+    view_label: "Eor"
+    from: dim_country
+    type: left_outer
+    sql_on: ${eor.country} = ${country.alpha_2} ;;
+    fields: [country]
+    relationship: one_to_one
   }
   join: eor_contract_benefits {
     from:  fact_eor_contract_benefits
@@ -482,12 +491,12 @@ explore: eor_contracts {
     sql_on: ${eor_contracts_base.eor_contract_id} = ${deposits.eor_contract_id} ;;
     relationship: one_to_one
   }
-  join: simplesat_hrx_nps_surveys {
-    from: simplesat_hrx_nps_surveys
-    type: left_outer
-    sql_on: ${simplesat_hrx_nps_surveys.customer_email} = ${contractor.email} ;;
-    relationship: many_to_one
-  }
+ join: simplesat_hrx_nps_surveys {
+   from: simplesat_hrx_nps_surveys
+   type: left_outer
+   sql_on: ${simplesat_hrx_nps_surveys.customer_email} = ${contractor.email} ;;
+   relationship: many_to_one
+ }
   join: master_country_teams {
     from: master_country_teams
     type: left_outer

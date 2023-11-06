@@ -27,7 +27,9 @@ include: "../views/dbt_product/global_payroll/*/*.view.lkml"
 include: "../views/dbt_machine_learning/fincrime_risk_scoring_contractor.view.lkml"
 include: "../views/dbt_deel_extra/base/*.view.lkml"
 include: "../views/dbt_deel_extra/refined/*.view.lkml"
-#include: "../views/dbt_zendesk/*.view.lkml"
+include: "../views/dbt_simplesat/*/*.view.lkml"
+
+
 
 ################
 #---EXPLORES---#
@@ -325,21 +327,21 @@ explore: fact_contracts {
     sql_on: ${fact_eor_contracts.eor_id} = ${dim_eors.eor_id} ;;
   }
 
-  join: simplesat_hrx_nps_contractor_surveys {
-    view_label: "Contractor NPS Surveys"
-    from: simplesat_hrx_nps_surveys
-    type: left_outer
-    sql_on: ${simplesat_hrx_nps_contractor_surveys.customer_email} = ${contractor.email} ;;
-    relationship: many_to_one
-  }
+ join: simplesat_hrx_nps_contractor_surveys {
+   view_label: "Contractor NPS Surveys"
+   from: simplesat_hrx_nps_surveys
+   type: left_outer
+   sql_on: ${simplesat_hrx_nps_contractor_surveys.customer_email} = ${contractor.email} ;;
+   relationship: many_to_one
+ }
 
-  join: simplesat_hrx_nps_client_surveys {
-    view_label: "Client NPS Surveys"
-    from: simplesat_hrx_nps_surveys
-    type: left_outer
-    sql_on: ${simplesat_hrx_nps_client_surveys.customer_email} = ${client.email} ;;
-    relationship: many_to_one
-  }
+ join: simplesat_hrx_nps_client_surveys {
+   view_label: "Client NPS Surveys"
+   from: simplesat_hrx_nps_surveys
+   type: left_outer
+   sql_on: ${simplesat_hrx_nps_client_surveys.customer_email} = ${client.email} ;;
+   relationship: many_to_one
+ }
 
   join: i9_sections_1 {
     from: i9_sections_1

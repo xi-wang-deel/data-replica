@@ -131,13 +131,12 @@ dimension_group: sla_start_timer{
       description: "JIRA Issue Identifier"
     }
 
-    dimension: parent_id {
+  dimension: parent_id {
     type: number
     hidden: yes
     sql: ${TABLE}."PARENT_ID" ;;
     description: "JIRA Issue Parent Issue Identifier"
   }
-
 
  dimension: issue_project_key {
    label: "Project Key"

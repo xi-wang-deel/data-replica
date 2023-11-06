@@ -1,0 +1,252 @@
+view: simplesat_hrx_nps_surveys {
+  sql_table_name: "DBT_SIMPLESAT"."SIMPLESAT_HRX_NPS_SURVEYS" ;;
+
+##################
+#---VIEW ADMIN---#
+##################
+
+#{
+
+## Owner:'JAVIER_GAMBOA' ;;
+## Created date:09/01/23;;
+## Updated date:11/01/23;;
+## Description:' Table with OPS Customer NPS Surveys events to track User Experience Journey across different steps. Business Owner: Albert Luque ';;
+
+#}
+
+##################
+#---DIMENSIONS---#
+##################
+
+#{
+
+  dimension: id {
+    primary_key: yes
+    type: string
+    sql: ${TABLE}.id ;;
+    description: "Simplesat Survey Case Primary Key"
+  }
+
+  dimension: question_id {
+    type: string
+    sql: ${TABLE}.question_id ;;
+    description: "Question Unique Identifier"
+  }
+
+  dimension: ticket_id {
+    type: string
+    sql: ${TABLE}.ticket_id ;;
+    description: "Simplesat Ticket Unique Identifier"
+  }
+
+  dimension: survey_id {
+    type: string
+    sql: ${TABLE}.survey_id ;;
+    description: "Survey Unique Identifier"
+  }
+
+  dimension: session {
+    type: string
+    sql: ${TABLE}.session ;;
+    description: "Session Unique Identifier"
+  }
+
+  dimension: customer_id {
+    type: string
+    sql: ${TABLE}.customer_id ;;
+    description: "Customer Unique Identifier"
+  }
+
+  dimension: question_title {
+    type: string
+    sql: ${TABLE}.question_title ;;
+    description: "Question Title"
+  }
+
+  dimension: question_metric {
+    type: string
+    sql: ${TABLE}.question_metric ;;
+    description: "Question Metric"
+  }
+
+  dimension: question_type {
+    type: string
+    sql: ${TABLE}.question_type ;;
+    description: "Question Type"
+  }
+
+  dimension: sentiment {
+    type: string
+    sql: ${TABLE}.sentiment ;;
+    description: "Customer Answer Sentiment"
+  }
+
+  dimension: previous_customer_session {
+    type: string
+    sql: ${TABLE}.previous_customer_session ;;
+    description: "Session Unique Identifier"
+  }
+
+  dimension: previous_customer_sentiment {
+    label: "Previous Customers' Sentiment"
+    type: string
+    sql: ${TABLE}.previous_customer_sentiment ;;
+    description: "Customer Answer Sentiment"
+  }
+
+  dimension: channel {
+    type: string
+    sql: ${TABLE}.channel ;;
+    description: "Survey Channel"
+  }
+
+  dimension: survey_name {
+    type: string
+    sql: ${TABLE}.survey_name ;;
+    description: "Survey Name"
+  }
+
+  dimension: answer_label {
+    type: string
+    sql: ${TABLE}.answer_label ;;
+    description: "Answer Label"
+  }
+
+  dimension: reason {
+    type: string
+    sql: ${TABLE}.reason ;;
+    description: "Answer Reason"
+  }
+
+  dimension: customer_name {
+    type: string
+    sql: ${TABLE}.customer_name ;;
+    description: "Customer Name"
+  }
+
+  dimension: customer_email {
+    type: string
+    sql: ${TABLE}.customer_email ;;
+    description: "Customer Email"
+  }
+
+  dimension: customer_company_name {
+    type: string
+    sql: ${TABLE}.customer_company_name ;;
+    description: "Customer Company Name"
+  }
+
+  dimension: comment {
+    type: string
+    sql: ${TABLE}.comment ;;
+    description: "Comment"
+  }
+
+  dimension: follow_up_answer_comment {
+    type: string
+    sql: ${TABLE}.follow_up_answer_comment ;;
+    description: "Follow Up Answer Comment"
+  }
+
+  dimension: follow_up_answer_question_title {
+    type: string
+    sql: ${TABLE}.follow_up_answer_question_title ;;
+    description: "Follow Up Answer Question Title"
+  }
+
+  dimension: follow_up_answer_question_type {
+    type: string
+    sql: ${TABLE}.follow_up_answer_question_type ;;
+    description: "Follow Up Answer Question Type"
+  }
+
+  dimension: user_category_based_on_support_tickets_count_to_date {
+    type: string
+    sql: ${TABLE}.user_category_based_on_support_tickets_count_to_date ;;
+    description: "Customer Custom Category based on how often they interact with the support team before submitting the Survey"
+  }
+
+  dimension: rating {
+    type: number
+    sql: ${TABLE}.rating ;;
+    description: "Rating"
+  }
+
+  dimension: is_primary {
+    type: yesno
+    sql: ${TABLE}.is_primary ;;
+    description: "True if its Primary Survey"
+  }
+
+  dimension: is_converted_customer {
+    label: "Is Customer Sentiment Converted?"
+    group_label: "Sentiment Converted"
+    type: yesno
+    sql: ${TABLE}.is_converted_customer ;;
+    description: "Yes if customer changed sentiments between NPS Surveys. Flags if a customer changed their sentiment from Positive to Negative/Neutral or from Negative/Neutral to Positive"
+  }
+
+  dimension_group: created {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.created ;;
+    description: "Creation Timestamp"
+  }
+
+  dimension_group: question_modified {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.question_modified ;;
+    description: "Question modification Timestamp"
+  }
+
+  dimension_group: survey_modified {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.survey_modified ;;
+    description: "Survey modification Timestamp"
+  }
+
+  dimension_group: modified {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.modified ;;
+    description: "Modification Timestamp"
+  }
+
+#}
+
+
+}
