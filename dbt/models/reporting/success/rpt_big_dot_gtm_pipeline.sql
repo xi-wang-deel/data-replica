@@ -41,28 +41,20 @@ gong_call_tracker as (
             on ct.call_tracker_name = bd.keyword
 ),
 
-gong_call_tracker_phrase as (
-    select ctp.*
-    from
-        {{ ref('stg_gong_deel__call_tracker_phrase') }} as ctp
-        inner join big_dot_courses as bd -- filter out records where we do not reference the phrase/keyword in a course
-            on ctp.phrase = bd.keyword
-),
-
 ------------------
 -- Transformations
 
-call_transformed as ( -- join call data to objects to get opp id, bring in tracker and phrase info per call
+-- Gong
+
+call_transformed as ( -- join call data to objects to get opp id, bring in tracker and phrase info per call, max aggregation used to remove duplicates due to multiple opps tied to a call
     select
         gc.call_id,
         gcco.object_id as opportunity_id,
         gu.email_address,
         gct.call_tracker_type,
         gct.call_tracker_name,
-        gctp.phrase,
         gc.call_started_date,
-        avg(gct.count_call_tracker) as count_call_tracker,
-        avg(gctp.count_phrase) as count_phrase
+        max(gct.count_call_tracker) as count_call_tracker -- use max aggregation as its more efficient than avg
     from
         gong_calls as gc
         inner join gong_users as gu
@@ -71,9 +63,7 @@ call_transformed as ( -- join call data to objects to get opp id, bring in track
             on gc.call_id = gcco.call_id
         left join gong_call_tracker as gct
             on gc.call_id = gct.call_id
-        left join gong_call_tracker_phrase as gctp
-            on gct.call_tracker_id = gctp.call_tracker_id
-    group by 1, 2, 3, 4, 5, 6, 7
+    group by 1, 2, 3, 4, 5, 6
 ),
 
 call_with_opportunity as ( -- use the parsed opp id to bring opp results to call level data
@@ -112,9 +102,8 @@ base_granularity as ( -- create base layer for courses, calls, keywords, and opp
         cwo.call_id,
         cwo.call_tracker_name,
         cwo.call_tracker_type,
-        cwo.phrase,
         cwo.count_call_tracker,
-        cwo.count_phrase,
+        cwo.count_call_tracker > 0 as is_call_tracker_used,
         cwo.call_started_date,
 
         -- opps
@@ -138,10 +127,10 @@ call_aggregation as ( -- aggregate by call to avg the count call tracker -- remo
         unique_course_id,
         user_email_address,
         call_id,
-        avg(count_call_tracker) as count_call_tracker,
-        avg(count_phrase) as count_phrase
+        is_call_tracker_used,
+        max(count_call_tracker) as count_call_tracker
     from base_granularity
-    group by 1, 2, 3
+    group by 1, 2, 3, 4
 ),
 
 course_call_aggregation as ( -- aggregate call level to course level
@@ -149,8 +138,8 @@ course_call_aggregation as ( -- aggregate call level to course level
         unique_course_id,
         user_email_address,
         count(distinct call_id) as count_calls,
-        sum(count_call_tracker)::int as count_call_tracker,
-        sum(count_phrase)::int as count_phrase
+        count(distinct iff(is_call_tracker_used = true, call_id, null)) as count_calls_with_call_tracker,
+        sum(count_call_tracker)::int as count_call_tracker
     from call_aggregation
     group by 1, 2
 ),
@@ -160,10 +149,18 @@ course_opp_aggregation as ( -- aggregate oppurtunities to course level
         unique_course_id,
         user_email_address,
         count(distinct opportunity_id) as count_opportunities_total,
-        count(distinct iff(is_opportunity_won = true, opportunity_id, null)) as count_opportunities_won
+        count(distinct iff(is_call_tracker_used = true, opportunity_id, null)) as count_opportunities_total_with_call_tracker,
+        count(distinct iff(is_opportunity_won = true, opportunity_id, null)) as count_opportunities_won,
+        count(distinct iff(
+            is_opportunity_won = true
+            and is_call_tracker_used = true,
+            opportunity_id, null
+        )) as count_opportunities_won_with_call_tracker
     from base_granularity
     group by 1, 2
 ),
+
+-- Joined all transformations together
 
 final as ( -- join courses, opps stats, and call states at course level
     select
@@ -181,9 +178,11 @@ final as ( -- join courses, opps stats, and call states at course level
         bdc.training_material_time,
         cca.count_calls,
         cca.count_call_tracker,
-        cca.count_phrase,
+        cca.count_calls_with_call_tracker,
         coa.count_opportunities_total,
         coa.count_opportunities_won,
+        coa.count_opportunities_total_with_call_tracker,
+        coa.count_opportunities_won_with_call_tracker,
         bdc.is_course_required,
         bdc.is_course_completed,
         bdc.enrollment_date,
