@@ -21,7 +21,7 @@ with employments as (
     from
         {{ ref('stg_deel_employment__employments') }} as e
         left join {{ ref('stg_deel_employment__country_payroll_policies') }} as cpp
-            on cpp.country = e.employment_country
+            on e.employment_country = cpp.country
 ),
 
 employment_cycles as (
@@ -57,7 +57,7 @@ employment_cycle_flag as (
         min(case when employment_cycles.employee_status = 'starter' then employment_cycles.cycle_start_date end) as starter_cycle_start_date
     from employment_cycles
         left join employments
-            on employments.employment_id = employment_cycles.employment_id
+            on employment_cycles.employment_id = employments.employment_id
     {{ dbt_utils.group_by(n=14) }}
 ),
 
@@ -137,9 +137,11 @@ final as (
         employment_activity.activity_end_month
 
     from employment_activity
-    left join gp_entity_settings
-        on employment_activity.payroll_legal_entity_id = gp_entity_settings.payroll_legal_entity_id
-        and employment_activity.icp_id = gp_entity_settings.icp_id
+        left join gp_entity_settings
+            on
+                employment_activity.payroll_legal_entity_id = gp_entity_settings.payroll_legal_entity_id
+                and
+                employment_activity.icp_id = gp_entity_settings.icp_id
 )
 
 select *

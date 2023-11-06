@@ -29,10 +29,11 @@ with final as (
         email,
         icp_status,
         case
-            when email like '%@gmail.com' or email like '%@yahoo.com' or email like '%@hotmail.com'
+            when
+                email like '%@gmail.com' or email like '%@yahoo.com' or email like '%@hotmail.com'
                 or email like '%@live.com' or email like '%@outlook.com' or email like '%@icloud.com'
                 or email like '%@me.com' or email like '%@mac.com'
-            then 'personal'
+                then 'personal'
             else 'work'
         end as email_type,
 
