@@ -1,0 +1,44 @@
+version: 2
+
+models:
+    - name: paid_channels_targets
+      description: |
+        Data Owner: Ramazan Basaran, Revenue & Growth
+        
+        Slack Channel ID: C04SEHYPA85
+  
+        Ingestion of this sheet, owned by ramazan.basaran@deel.com : 
+        https://docs.google.com/spreadsheets/d/1z9Ul7Ehnz_QvR0-BuJwAEC5PuSHr3evPG7E3TxjMAOM/edit?pli=1#gid=0
+
+      columns:
+
+        - name: channel_month_id
+          description: |
+            {{ doc("marketing_deel_paid_channels_targets__channel_month_id") }}
+          tests:
+            - unique
+            - not_null
+
+        - name: target_month
+          description: |
+            {{ doc("google_sheets_deel_paid_channels_targets__target_month") }}
+
+        - name: region_tier
+          description: |
+            {{ doc("google_sheets_deel_paid_channels_targets__region_tier") }}
+
+        - name: channel
+          description: |
+            {{ doc("google_sheets_deel_paid_channels_targets__channel") }}
+
+        - name: spend_budget
+          description: |
+            {{ doc("google_sheets_deel_paid_channels_targets__spend_budget") }}
+
+        - name: demo_occurred_target
+          description: |
+            {{ doc("google_sheets_deel_paid_channels_targets__demo_occurred_target") }}
+
+        - name: sqo_target
+          description: |
+            {{ doc("google_sheets_deel_paid_channels_targets__sqo_target") }}
