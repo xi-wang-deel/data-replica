@@ -142,7 +142,7 @@ explore: eor_contracts_base {
     view_label: "Eor"
     from: dim_country
     type: left_outer
-    sql_on: ${eor.country} = ${country.alpha_2} ;;
+    sql_on: ${eor.country} = ${eor_country.alpha_2} ;;
     fields: [country]
     relationship: one_to_one
   }
