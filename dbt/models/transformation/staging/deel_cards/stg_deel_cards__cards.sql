@@ -47,12 +47,10 @@ with final as (
 
         -- Semi-structured data
 
-    from
-        {{ source('deel_cards', 'cards') }} as c
+    from {{ source('deel_cards', 'cards') }}
     where
         _fivetran_deleted = false
         and deleted_at is null
-        and exists (select 1 as v from {{ ref('stg_deel_cards__users') }} as cu where cu.card_user_id = c.userid) -- prod
 )
 
 select *

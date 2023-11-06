@@ -7,22 +7,22 @@
 ) }}
 
 with base as (
-    select 
-        f.fee_id as transaction_id, 
+    select
+        f.fee_id as transaction_id,
         f.created_at,
-        f.currency, 
-        f.card_id, 
-        f.payment_date as paid_at, 
+        f.currency,
+        f.card_id,
+        f.payment_date as paid_at,
         f.description as type,
         f.amount::float as amount_usd,
         u.contractor_id as profile_id
-    from 
-        {{ ref('stg_deel_cards__fees') }} f
-        join {{ ref('stg_deel_cards__cards') }} c
-            on c.card_id = f.card_id
-        join {{ ref('stg_deel_cards__users') }} u
-            on u.card_user_id = c.card_user_id
-    where 
+    from
+        {{ ref('int_deel_card_fees') }} as f
+        inner join {{ ref('int_deel_card_cards') }} as c
+            on f.card_id = c.card_id
+        inner join {{ ref('stg_deel_cards__users') }} as u
+            on c.card_user_id = u.card_user_id
+    where
         f.is_paid = true
         and f.description != 'Exchange Fee' -- TODO: Should this be a rev stream?
 ),
@@ -42,14 +42,15 @@ final as (
         b.card_id,
         b.paid_at,
         b.type,
-        b.amount_usd / ifnull(nullif(count(distinct m.team_id) over (partition by m.card_id), 0), 1) as amount_usd,
+        b.amount_usd / coalesce(nullif(count(distinct m.team_id) over (partition by m.card_id), 0), 1) as amount_usd,
         b.profile_id
     from
-        base b
-        left join {{ ref('base_team_card_mapping') }} m
-            on b.card_id = m.card_id
-            and b.profile_id = m.contractor_profile_id
-            and b.created_at::date = m.date
+        base as b
+        left join {{ ref('base_team_card_mapping') }} as m
+            on
+                b.card_id = m.card_id
+                and b.profile_id = m.contractor_profile_id
+                and b.created_at::date = m.date
 )
 
 select *
