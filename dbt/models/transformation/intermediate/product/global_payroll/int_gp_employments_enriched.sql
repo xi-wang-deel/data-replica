@@ -15,11 +15,13 @@ with employments as (
         e.email_type,
         e.is_registered_by_icp,
         e.onboarding_due_date,
+        e.employment_country,
+        e.employment_state,
         cpp.registration_lead_time
     from
         {{ ref('stg_deel_employment__employments') }} as e
         left join {{ ref('stg_deel_employment__country_payroll_policies') }} as cpp
-            on cpp.country = e.employment_country
+            on e.employment_country = cpp.country
 ),
 
 employment_cycles as (
@@ -47,14 +49,16 @@ employment_cycle_flag as (
         employments.onboarding_due_date,
         employments.registration_lead_time,
         employments.email_type,
+        employments.employment_country,
+        employments.employment_state,
         min(employment_cycles.cycle_start_date) as first_cycle_generated_start_date,
         max(employment_cycles.cycle_start_date) as last_cycle_generated_start_date,
         min(case when employment_cycles.employee_status = 'leaver' then employment_cycles.cycle_start_date end) as leaver_cycle_start_date,
         min(case when employment_cycles.employee_status = 'starter' then employment_cycles.cycle_start_date end) as starter_cycle_start_date
     from employment_cycles
         left join employments
-            on employments.employment_id = employment_cycles.employment_id
-    {{ dbt_utils.group_by(n=12) }}
+            on employment_cycles.employment_id = employments.employment_id
+    {{ dbt_utils.group_by(n=14) }}
 ),
 
 employment_activity as (
@@ -71,6 +75,8 @@ employment_activity as (
         onboarding_due_date,
         registration_lead_time,
         email_type,
+        employment_country,
+        employment_state,
 
         starter_cycle_start_date,
         leaver_cycle_start_date,
@@ -114,6 +120,8 @@ final as (
         end as actual_contract_status,
         employment_activity.employee_number,
         employment_activity.email_type,
+        employment_activity.employment_country,
+        employment_activity.employment_state,
 
 
         -- Booleans
@@ -129,9 +137,11 @@ final as (
         employment_activity.activity_end_month
 
     from employment_activity
-    left join gp_entity_settings
-        on employment_activity.payroll_legal_entity_id = gp_entity_settings.payroll_legal_entity_id
-        and employment_activity.icp_id = gp_entity_settings.icp_id
+        left join gp_entity_settings
+            on
+                employment_activity.payroll_legal_entity_id = gp_entity_settings.payroll_legal_entity_id
+                and
+                employment_activity.icp_id = gp_entity_settings.icp_id
 )
 
 select *
