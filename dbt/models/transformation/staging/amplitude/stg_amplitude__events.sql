@@ -56,6 +56,11 @@ final as (
         event_properties['agent_id']::varchar as agent_id,
         event_properties['agent_email']::varchar as agent_email,
         event_properties['prompt_id']::varchar as prompt_type,
+        event_properties['prompt']::varchar as prompt,
+        event_properties['category']::varchar as category,
+        event_properties['event_area']::varchar as event_area,
+        event_properties['event_action']::varchar as event_action,
+        event_properties['session_id']::varchar as _session_id,
         to_timestamp_ntz(event_properties['csm_call_time']::text) as csm_call_time,
 
         -- Booleans

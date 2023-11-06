@@ -25,6 +25,7 @@ final as (
         event_uuid,
         amplitude_id,
         session_id,
+        _session_id,
         user_id,
         contractor_profile_id,
         client_profile_id,
@@ -48,6 +49,10 @@ final as (
         agent_name,
         agent_email,
         prompt_type,
+        prompt,
+        category,
+        event_area,
+        event_action,
         event_category,
 
         -- Booleans
