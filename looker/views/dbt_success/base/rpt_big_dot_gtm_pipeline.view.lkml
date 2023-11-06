@@ -30,12 +30,14 @@ view: rpt_big_dot_gtm_pipeline {
       course_progress,
       final_score,
       enrollment_date,
+      completion_date,
+      is_course_required,
       sum_calls,
-      sum_call_tracker,
-      sum_phrase,
-      sum_opportunities_won,
-      sum_opportunities_total,
-      pct_opportunities_won
+      sum_calls_with_call_tracker,
+      pct_calls_with_call_tracker,
+      sum_opportunities_total_with_call_tracker,
+      sum_opportunities_won_with_call_tracker,
+      pct_opportunities_won_with_call_tracker
     ]
   }
 
@@ -138,18 +140,18 @@ view: rpt_big_dot_gtm_pipeline {
     description: "Number of calls started AFTER the course enrollment date"
   }
 
+  dimension: count_calls_with_call_tracker {
+    hidden: yes
+    type: number
+    sql: ${TABLE}.count_calls_with_call_tracker ;;
+    description: "Count of cals with the count call tracker value above 0"
+  }
+
   dimension: count_call_tracker {
     hidden: yes
     type: number
     sql: ${TABLE}.count_call_tracker ;;
-    description: "Count of call tracker word usage (all phrases)"
-  }
-
-  dimension: count_phrase {
-    hidden: yes
-    type: number
-    sql: ${TABLE}.count_phrase ;;
-    description: "Count of phrases usage"
+    description: "Count of call tracker word usage"
   }
 
   dimension: count_opportunities_total {
@@ -164,6 +166,20 @@ view: rpt_big_dot_gtm_pipeline {
     type: number
     sql: ${TABLE}.count_opportunities_won ;;
     description: "Count of WON opportunities associated with the call record"
+  }
+
+  dimension: count_opportunities_won_with_call_tracker {
+    hidden: yes
+    type: number
+    sql: ${TABLE}.count_opportunities_won_with_call_tracker ;;
+    description: "Count of WON opportunities associated with a call record that has a call tracker count above 0"
+  }
+
+  dimension: count_opportunities_total_with_call_tracker {
+    hidden: yes
+    type: number
+    sql: ${TABLE}.count_opportunities_total_with_call_tracker ;;
+    description: "Count of total opportunities associated with a call that has a call tracker count above 0"
   }
 
   dimension: is_course_required {
@@ -241,10 +257,43 @@ view: rpt_big_dot_gtm_pipeline {
 
   measure: pct_courses_complete {
     group_label: "Course Measures"
-    description: "Ration of BigDOT courses complete / total BigDOT courses"
+    description: "Ratio of BigDOT courses complete / total BigDOT courses"
     type: number
     value_format_name: percent_2
     sql:  ${count_courses_complete} / nullif(${count_courses}, 0) ;;
+    drill_fields: [detail*]
+  }
+
+  measure: count_required_courses {
+    group_label: "Course Measures"
+    description: "Count of BigDOT required courses"
+    type: count
+    filters: [is_course_required: "yes"]
+    drill_fields: [detail*]
+  }
+
+  measure: count_required_courses_complete {
+    group_label: "Course Measures"
+    description: "Count of BigDOT required courses where the completion date is present"
+    type: count
+    filters: [is_course_completed: "yes", is_course_required: "yes"]
+    drill_fields: [detail*]
+  }
+
+  measure: count_required_courses_incomplete {
+    group_label: "Course Measures"
+    description: "Count of BigDOT required courses where the completion date is NOT present"
+    type: count
+    filters: [is_course_completed: "no", is_course_required: "yes"]
+    drill_fields: [detail*]
+  }
+
+  measure: pct_required_courses_complete {
+    group_label: "Course Measures"
+    description: "Ratio of BigDOT required courses complete / total BigDOT required courses"
+    type: number
+    value_format_name: percent_2
+    sql:  ${count_required_courses_complete} / nullif(${count_required_courses}, 0) ;;
     drill_fields: [detail*]
   }
 
@@ -256,19 +305,28 @@ view: rpt_big_dot_gtm_pipeline {
     drill_fields: [detail*]
   }
 
-  measure: sum_call_tracker {
+  measure: sum_calls_with_call_tracker {
     group_label: "Call Measures"
-    description: "TBD"
+    description: "Sum of calls where the count of call tracker is greater than 0"
     type: sum
-    sql: ${TABLE}.count_call_tracker ;;
+    sql: ${TABLE}.count_calls_with_call_tracker ;;
     drill_fields: [detail*]
   }
 
-  measure: sum_phrase {
+  measure: pct_calls_with_call_tracker {
     group_label: "Call Measures"
+    description: "Rate of calls that had a call tracker count above 0"
+    type: number
+    value_format_name: percent_2
+    sql:  ${sum_calls_with_call_tracker} / nullif(${sum_calls}, 0) ;;
+    drill_fields: [detail*]
+  }
+
+  measure: sum_call_tracker {
+    group_label: "Call Measures"
+    description: "Sum of the count of instances in which a keyword is utilized during a call"
     type: sum
-    sql: ${TABLE}.count_phrase ;;
-    description: "TBD"
+    sql: ${TABLE}.count_call_tracker ;;
     drill_fields: [detail*]
   }
 
@@ -294,6 +352,31 @@ view: rpt_big_dot_gtm_pipeline {
     type: number
     value_format_name: percent_2
     sql:  ${sum_opportunities_won} / nullif(${sum_opportunities_total}, 0) ;;
+    drill_fields: [detail*]
+  }
+
+  measure: sum_opportunities_total_with_call_tracker {
+    group_label: "Opportunity Measures"
+    description: "Sum of opportunities that are associated to the call and have a call tracker used"
+    type: sum
+    sql: ${TABLE}.count_opportunities_total_with_call_tracker ;;
+    drill_fields: [detail*]
+  }
+
+  measure: sum_opportunities_won_with_call_tracker {
+    group_label: "Opportunity Measures"
+    description: "Sum of associated opportunities with an is_won value of TRUE; only for calls with a call tracker used"
+    type: sum
+    sql: ${TABLE}.count_opportunities_won_with_call_tracker ;;
+    drill_fields: [detail*]
+  }
+
+  measure: pct_opportunities_won_with_call_tracker {
+    group_label: "Opportunity Measures"
+    description: "Rate of opportunities won out of total oppurtunities in which a call tracker was used"
+    type: number
+    value_format_name: percent_2
+    sql:  ${sum_opportunities_won_with_call_tracker} / nullif(${sum_opportunities_total_with_call_tracker}, 0) ;;
     drill_fields: [detail*]
   }
 
