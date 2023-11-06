@@ -120,8 +120,8 @@ final as (
         end as actual_contract_status,
         employment_activity.employee_number,
         employment_activity.email_type,
-        employment_country,
-        employment_state,
+        employment_activity.employment_country,
+        employment_activity.employment_state,
 
 
         -- Booleans
