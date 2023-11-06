@@ -1,0 +1,7 @@
+version: 2
+
+sources:
+  - name: deel_client_payments
+    database: RAW
+    tables:
+      - name: payment_statement_fx_fees_comparisons

@@ -1,0 +1,38 @@
+-- stg_deel_client_payments__payment_statement_fx_fees_comparisons.sql
+
+{{
+  config(
+    materialized = 'view',
+    schema = 'deel_client_payments',
+    tags = ['hourly']
+  )
+}}
+
+with final as (
+    select
+        -- IDs
+        id as comparison_id,
+        payment_statement_id as invoice_id,
+
+        -- Strings
+        fx_config_key,
+
+        -- Numerics
+
+        standard_exchange_fee,
+        -- Booleans
+        -- Dates
+
+        -- Timestamps
+        created_at,
+        updated_at,
+
+        -- Semi-structured data
+        fx_fees_standard
+
+    from {{ source('deel_client_payments', 'payment_statement_fx_fees_comparisons') }}
+    where _fivetran_deleted = false
+)
+
+select *
+from final
