@@ -12,7 +12,7 @@ models:
       
       Dev Owner: Piotr Goral (piotr.goral@deel.com)
 
-      Table with all messages sent to GTM fast lane slack channel, daily used by operations to manage tasks that require fast action.
+      Model Description: Table with all messages sent to GTM fast lane slack channel, daily used by operations to manage tasks that require fast action.
 
     columns:
 

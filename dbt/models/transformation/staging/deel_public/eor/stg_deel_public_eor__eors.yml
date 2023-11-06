@@ -51,6 +51,10 @@ models:
         description: |
           {{ doc("deel_public_eor__eors_country") }}
 
+      - name: internal_name
+        description: |
+          {{ doc("deel_public_eor__internal_name") }}
+
       - name: original_eor_management_commission
         description: |
           {{ doc("deel_public_eor__eors_original_eor_management_commission") }}

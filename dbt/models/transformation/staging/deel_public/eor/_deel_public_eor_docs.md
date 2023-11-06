@@ -497,6 +497,9 @@ Primary key for each record.
 {% docs deel_public_eor__eors_billing_legal_entity_id %}
 {% enddocs %}
 
+{% docs deel_public_eor__internal_name %}
+{% enddocs %}
+
 {% docs deel_public_eor__eors_country %}
 {% enddocs %}
 

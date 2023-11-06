@@ -1,0 +1,173 @@
+version: 2
+
+models:
+
+  - name: playvox_deel__questions
+    description: |
+      Data Owner: Javier Gamboa
+      
+      Slack Channel ID: 
+      
+      Model Description: Table from with Playvox evaluations aggregated table.
+
+    columns:
+
+      - name: evaluation_id
+        description: |
+          {{ doc("stg_playvox_deel_evaluations__evaluation_id") }}
+
+      - name: zendesk_ticket_id
+        description: |
+          {{ doc("stg_playvox_deel_evaluations__zendesk_ticket_id") }}
+
+      - name: jira_issue_key_id
+        description: |
+          {{ doc("stg_playvox_deel_evaluations__jira_issue_key_id") }}
+
+      - name: agent
+        description: |
+          {{ doc("zendesk_support_deel_users__name") }}
+
+      - name: support_team_lead
+        description: |
+          {{ doc("zendesk_support_deel_users__support_team_lead") }}
+
+      - name: pod_affiliation
+        description: |
+          {{ doc("zendesk_support_deel_users__pod_affiliation") }}
+
+      - name: team_leader
+        description: |
+          {{ doc("zendesk_support_deel_users__name") }}              
+
+      - name: team_name
+        description: |
+          {{ doc("zendesk_support_deel_users__support_team_lead") }}
+
+      - name: evaluator
+        description: |
+          {{ doc("zendesk_support_deel_users__name") }} 
+
+      - name: workload_name
+        description: |
+          {{ doc("stg_playvox_deel_workloads__name") }}
+
+      - name: deel_department
+        description: |
+          {{ doc("stg_playvox_deel_assignment_interactions__platform") }}
+
+      - name: scorecard_name
+        description: |
+          {{ doc("stg_playvox_deel_scorecards__name") }}
+
+      - name: evaluation_general_feedback
+        description: |
+          {{ doc("stg_playvox_deel_evaluations__feedback") }}
+
+      - name: section_name
+        description: |
+          {{ doc("stg_playvox_deel_scorecards_sections__name") }}
+
+      - name: section_feedback
+        description: |
+          {{ doc("stg_playvox_deel_evaluations_answers__feedback") }}
+
+      - name: question_name
+        description: |
+          {{ doc("stg_playvox_deel_scorecards_questions__description") }}
+
+      - name: question_remediation_tip
+        description: |
+          {{ doc("stg_playvox_deel_scorecards_questions__tip") }}
+
+      - name: question_comment
+        description: |
+          {{ doc("stg_playvox_deel_evaluations_answers__comment") }}
+
+      - name: question_label
+        description: |
+          {{ doc("stg_playvox_deel__scorecards_answers__label") }}
+
+      - name: question_feedback
+        description: |
+          {{ doc("stg_playvox_deel_evaluations_answers__feedback") }}
+
+      - name: feedback
+        description: |
+          {{ doc("stg_playvox_deel_evaluations_answers__value") }}
+
+      - name: agent_age
+        description: |
+          {{ doc("zendesk_support_deel_users__user_age") }}
+
+      - name: points
+        description: |
+          {{ doc("stg_playvox_deel_evaluations__score") }} 
+
+      - name: qa_score
+        description: |
+          {{ doc("stg_playvox_deel_evaluations__score_avg") }}
+
+      - name: scorecard_goal
+        description: |
+          {{ doc("stg_playvox_deel_scorecards__target") }} 
+
+      - name: total_errors
+        description: |
+          {{ doc("stg_playvox_deel_evaluations__total_errors") }} 
+
+      - name: section_max_score
+        description: |
+          {{ doc("stg_playvox_deel_scorecards__max_score") }}
+
+      - name: section_overall_score
+        description: |
+          {{ doc("stg_playvox_deel_evaluations_answers__value") }}
+
+      - name: section_performance_percentage
+        description: |
+          {{ doc("stg_playvox_deel_evaluations_answers__value") }}
+
+      - name: question_score
+        description: |
+          {{ doc("stg_playvox_deel_evaluations_answers__value") }}
+
+      - name: is_goal_achieved
+        description: |
+          {{ doc("stg_playvox_deel_scorecards__target") }} 
+
+      - name: is_evaluation_signed
+        description: |
+          {{ doc("stg_playvox_deel_evaluations__agent_agree") }}
+
+      - name: is_qa_scorecard
+        description: |
+          {{ doc("stg_playvox_deel_scorecards__name") }}
+
+      - name: agent_cohort
+        description: |
+          {{ doc("zendesk_support_deel_users__agent_cohort") }}
+
+      - name: agent_cohort_starting_flag
+        description: |
+          {{ doc("zendesk_support_deel_users__agent_cohort_starting_flag") }}
+
+      - name: agent_cohort_flag
+        description: |
+          {{ doc("zendesk_support_deel_users__agent_cohort_starting_flag") }}          
+
+      - name: evaluation_time
+        description: |
+          {{ doc("stg_playvox_deel_evaluations__evaluation_time") }}
+
+      - name: evaluation_date
+        description: |
+          {{ doc("stg_playvox_deel_evaluations__created_at") }}
+
+      - name: evaluation_updated_date
+        description: |
+          {{ doc("stg_playvox_deel_evaluations__updated_at") }}
+
+      - name: signed_date
+        description: |
+          {{ doc("stg_playvox_deel_evaluations__agent_agree") }}

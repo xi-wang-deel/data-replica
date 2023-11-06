@@ -21,6 +21,7 @@ with final as (
         billinglegalentityid as billing_legal_entity_id,
 
         -- Strings
+        internal_name,
         country,
         managementcommission as original_eor_management_commission,
         quotecurrency as quote_currency,
