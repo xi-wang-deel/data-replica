@@ -131,6 +131,10 @@ ID of the agent responsible for a Zendesk ticket
 Email address of the agent responsible for a Zendesk ticket 
 {% enddocs %}
 
+{% docs stg_amplitude_events__prompt_type %}
+Categorization of a CSAT event, eg "AGENT_CSAT_SCORE", "FOLLOW_UP_ANSWER_POSITIVE"
+{% enddocs %}
+
 {% docs stg_amplitude_events__event_at %}
 The time the event took place, in UTC
 {% enddocs %}

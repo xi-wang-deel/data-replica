@@ -55,6 +55,7 @@ final as (
         event_properties['agent_name']::varchar as agent_name,
         event_properties['agent_id']::varchar as agent_id,
         event_properties['agent_email']::varchar as agent_email,
+        event_properties['prompt_id']::varchar as prompt_type,
         to_timestamp_ntz(event_properties['csm_call_time']::text) as csm_call_time,
 
         -- Booleans

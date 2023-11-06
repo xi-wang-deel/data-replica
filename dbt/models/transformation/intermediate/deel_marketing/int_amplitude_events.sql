@@ -47,6 +47,7 @@ final as (
         response_value,
         agent_name,
         agent_email,
+        prompt_type,
         event_category,
 
         -- Booleans

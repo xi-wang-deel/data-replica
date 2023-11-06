@@ -135,6 +135,10 @@ models:
           description: |
             {{ doc("stg_amplitude_events__agent_email") }}
 
+        - name: prompt_type
+          description: |
+            {{ doc("stg_amplitude_events__prompt_type") }}
+
         - name: event_at
           description: |
             {{ doc("stg_amplitude_events__event_at") }}
