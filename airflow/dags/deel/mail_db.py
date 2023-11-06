@@ -41,7 +41,7 @@ db_sensor = FivetranSensor(
     fivetran_conn_id="fivetran_conn",
     connector_id="bullish_proclamation",
     poke_interval=5,
-    deferrable=False,
+    xcom="{{ task_instance.xcom_pull('stage_mail_db', key='return_value') }}",
     task_group=load_group,
     dag=dag,
 )
