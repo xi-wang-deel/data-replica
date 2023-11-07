@@ -5,7 +5,7 @@
     materialized = 'table',
     unique_key = 'employee_tax_document_id',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = 'core_payroll',
+    schema = 'payroll',
     tags = ['hourly']
   )
 }}

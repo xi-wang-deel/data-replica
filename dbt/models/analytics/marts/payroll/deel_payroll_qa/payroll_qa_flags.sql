@@ -4,7 +4,7 @@
   config(
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = 'core_payroll',
+    schema = 'payroll',
     unique_key = 'unique_key',
     tags = ['daily'],
   )

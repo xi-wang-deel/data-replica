@@ -4,7 +4,7 @@
     materialized = 'table',
     unique_key = 'payroll_support_request_message_id',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = 'core_payroll',
+    schema = 'payroll',
     tags = ['bi_daily']
 ) }}
 

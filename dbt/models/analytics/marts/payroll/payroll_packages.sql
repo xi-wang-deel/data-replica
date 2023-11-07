@@ -4,7 +4,7 @@
     materialized = 'table',
     unique_key = 'payroll_package_id',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = 'core_payroll',
+    schema = 'payroll',
     tags = ['hourly'],
     persist_docs = {'relation': true, 'columns': true}
 ) }}

@@ -3,9 +3,9 @@
 {{
   config(
     materialized = 'table',
-    unique_key = '',
+    unique_key = 'g2n_report_item_id',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = 'core_payroll',
+    schema = 'payroll',
     tags = ['hourly']
   )
 }}

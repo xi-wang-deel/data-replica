@@ -1,5 +1,5 @@
 view: payroll_support_messages {
-  sql_table_name: "DBT_CORE_PAYROLL"."PAYROLL_SUPPORT_MESSAGES" ;;
+  sql_table_name: "DBT_PAYROLL"."PAYROLL_SUPPORT_MESSAGES" ;;
 
   dimension: affected_employee_contract_id {
     type: number

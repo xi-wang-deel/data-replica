@@ -1,5 +1,5 @@
 view: dim_integration_steps_logs {
-  sql_table_name: "DBT_GLOBAL_PAYROLL"."DIM_INTEGRATION_STEPS_LOGS"
+  sql_table_name: "DBT_PAYROLL"."DIM_INTEGRATION_STEPS_LOGS"
     ;;
 
   #####################

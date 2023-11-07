@@ -1,5 +1,5 @@
 view: data_changes_management_logs {
-  sql_table_name: "DBT_CORE_PAYROLL"."DATA_CHANGES_MANAGEMENT_LOGS"
+  sql_table_name: "DBT_PAYROLL"."DATA_CHANGES_MANAGEMENT_LOGS"
     ;;
 
 ##################

@@ -1,6 +1,6 @@
 view: payroll_qa_flags {
   label: "Payroll QA Flags"
-  sql_table_name: dbt_core_payroll.payroll_qa_flags ;;
+  sql_table_name: dbt_payroll.payroll_qa_flags ;;
 
 ##################
 #---VIEW ADMIN---#

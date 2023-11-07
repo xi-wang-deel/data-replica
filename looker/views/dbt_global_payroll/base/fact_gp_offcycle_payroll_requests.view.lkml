@@ -1,5 +1,5 @@
 view: fact_gp_offcycle_payroll_requests {
-  sql_table_name: "DBT_GLOBAL_PAYROLL"."FACT_GP_OFFCYCLE_PAYROLL_REQUESTS" ;;
+  sql_table_name: "DBT_PAYROLL"."FACT_GP_OFFCYCLE_PAYROLL_REQUESTS" ;;
 
   dimension_group: approved {
     type: time

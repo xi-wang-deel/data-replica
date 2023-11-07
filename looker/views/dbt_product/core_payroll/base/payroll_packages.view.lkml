@@ -1,5 +1,5 @@
 view: payroll_packages {
-  sql_table_name: "DBT_CORE_PAYROLL"."PAYROLL_PACKAGES"
+  sql_table_name: "DBT_PAYROLL"."PAYROLL_PACKAGES"
   ;;
 
 ##################

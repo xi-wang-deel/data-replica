@@ -3,7 +3,7 @@
 {{ config(
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = 'global_payroll',
+    schema = 'payroll',
     unique_key = 'integration_steps_logs_id',
     tags = ['hourly']
 ) }}

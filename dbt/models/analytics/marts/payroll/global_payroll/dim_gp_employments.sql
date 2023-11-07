@@ -3,8 +3,8 @@
 {{ config(
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = 'product',
-    tags = ['hourly', 'product']
+    schema = 'payroll',
+    tags = ['hourly']
 ) }}
 
 with gp_employments as (
