@@ -18,6 +18,13 @@ contracts as (
     where contract_type in ('global_payroll', 'eor', 'peo')
 ),
 
+active_contracts as (
+    select
+        contract_oid,
+        is_active_now
+    from {{ ref('int_all_contracts_activation_dates') }}
+),
+
 base_eor_contracts as (
     select
         contract_id,
@@ -43,9 +50,8 @@ final as (
 
         -- Strings
         contracts.status as contract_status,
-        /* custom logic in upstream model to reflect gp contract status in reality based on payroll events
-           to be replaced by original contract status in contracts table after product fixes the gap */
-        employments.actual_contract_status,
+        /* custom logic in the upstream model to reflect the correct contract status for all types of contracts */
+        active_contracts.is_active_now,
         contracts.contract_type,
         -- Numerics
         base_eor_contracts.eor_pay_day,
@@ -61,8 +67,8 @@ final as (
         contracts.last_payment_at,
         employments.starter_cycle_start_date,
         employments.leaver_cycle_start_date,
-        employments.first_cycle_generated_start_date,
-        employments.last_cycle_generated_start_date,
+        employments.first_cycle_start_date,
+        employments.last_cycle_start_date,
         employments.registered_by_icp_date
 
     from employments
@@ -72,6 +78,8 @@ final as (
             on contracts.contract_id = base_eor_contracts.contract_id
         left join onboarding_integration
             on employments.contract_oid = onboarding_integration.contract_oid
+        left join active_contracts
+            on employments.contract_oid = active_contracts.contract_oid
 )
 
 select *

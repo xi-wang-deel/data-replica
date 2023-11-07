@@ -69,8 +69,8 @@ entity_settings as (
 employment_cycle_flag as (
     select
         employment_payroll_events.employment_id,
-        min(payroll_events.cycle_start_date) as first_cycle_generated_start_date,
-        max(payroll_events.cycle_start_date) as last_cycle_generated_start_date,
+        min(payroll_events.cycle_start_date) as first_cycle_start_date,
+        max(payroll_events.cycle_start_date) as last_cycle_start_date,
         min(case when employment_payroll_events.employee_status = 'leaver' then payroll_events.cycle_start_date end) as leaver_cycle_start_date,
         min(case when employment_payroll_events.employee_status = 'starter' then payroll_events.cycle_start_date end) as starter_cycle_start_date,
         min(
@@ -80,7 +80,7 @@ employment_cycle_flag as (
                     or payroll_events.payroll_event_type is null
                     then payroll_events.cycle_start_date
             end
-        ) as first_cycle_generated_start_date_no_offcycle,
+        ) as first_cycle_start_date_no_offcycle,
         max(
             case
                 when
@@ -88,17 +88,25 @@ employment_cycle_flag as (
                     or payroll_events.payroll_event_type is null
                     then payroll_events.cycle_start_date
             end
-        ) as last_cycle_generated_start_date_no_offcycle,
-        min(
+        ) as last_cycle_start_date_no_offcycle,
+        max(
+            case
+                when
+                    payroll_events.payroll_event_type != 'OFFCYCLE'
+                    or payroll_events.payroll_event_type is null
+                    then payroll_events.cycle_end_date
+            end
+        ) as last_cycle_end_date_no_offcycle,
+        max(
             case
                 when (
                     payroll_events.payroll_event_type != 'OFFCYCLE'
                     or payroll_events.payroll_event_type is null
                 )
                 and employment_payroll_events.employee_status = 'leaver'
-                    then payroll_events.cycle_start_date
+                    then payroll_events.cycle_end_date
             end
-        ) as leaver_cycle_start_date_no_offcycle
+        ) as leaver_cycle_end_date_no_offcycle
     from employment_payroll_events
         left join payroll_events
             on employment_payroll_events.payroll_event_id = payroll_events.payroll_event_id
@@ -108,17 +116,14 @@ employment_cycle_flag as (
 employment_activity as (
     select
         employment_id,
-        first_cycle_generated_start_date,
-        last_cycle_generated_start_date,
-        last_cycle_generated_start_date_no_offcycle,
+        first_cycle_start_date,
+        first_cycle_start_date_no_offcycle,
+        last_cycle_start_date,
+        last_cycle_start_date_no_offcycle,
         leaver_cycle_start_date,
-        leaver_cycle_start_date_no_offcycle,
         starter_cycle_start_date,
-        first_cycle_generated_start_date as payroll_start_date,
-        first_cycle_generated_start_date_no_offcycle as payroll_start_date_no_offcycle,
         -- termination cycle (leaver) takes precedence in case of severance payment after
-        coalesce(leaver_cycle_start_date, last_cycle_generated_start_date) as payroll_end_date,
-        coalesce(leaver_cycle_start_date_no_offcycle, last_cycle_generated_start_date_no_offcycle) as payroll_end_date_no_offcycle
+        coalesce(leaver_cycle_end_date_no_offcycle, last_cycle_end_date_no_offcycle) as last_payroll_end_date_no_offcycle --gp activity
     from employment_cycle_flag
 ),
 
@@ -141,17 +146,6 @@ final as (
         employments.employee_number,
         employments.registration_lead_time,
 
-        /* custom logic to reflect gp contract status in reality based on payroll events
-           to be replaced by original contract status in contracts table after product fixes the gap */
-        case
-            when employments.gp_contract_id is not null and current_date() < employment_activity.payroll_start_date
-                then 'scheduled'
-            when employments.gp_contract_id is not null and current_date() <= employment_activity.payroll_end_date
-                then 'in_progress'
-            when employments.gp_contract_id is not null and current_date() > employment_activity.payroll_end_date
-                then 'completed'
-        end as actual_contract_status,
-
         -- Booleans
         entity_settings.is_payroll_entity_setting_active,
         employments.is_migrated_from_previous_payroll_provider,
@@ -160,12 +154,11 @@ final as (
         -- Dates
         employment_activity.starter_cycle_start_date,
         employment_activity.leaver_cycle_start_date,
-        employment_activity.first_cycle_generated_start_date,
-        employment_activity.last_cycle_generated_start_date,
-        employment_activity.payroll_start_date,
-        employment_activity.payroll_start_date_no_offcycle,
-        employment_activity.payroll_end_date,
-        employment_activity.payroll_end_date_no_offcycle,
+        employment_activity.first_cycle_start_date,
+        employment_activity.first_cycle_start_date_no_offcycle,
+        employment_activity.last_cycle_start_date,
+        employment_activity.last_cycle_start_date_no_offcycle,
+        employment_activity.last_payroll_end_date_no_offcycle,
         employments.registered_by_icp_date,
         employments.onboarding_due_date
 

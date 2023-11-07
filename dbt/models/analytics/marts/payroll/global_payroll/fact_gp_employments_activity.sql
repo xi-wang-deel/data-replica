@@ -19,8 +19,8 @@ gp_employments as (
         contract_oid,
         payroll_legal_entity_id,
         gp_contract_id,
-        payroll_start_date_no_offcycle,
-        payroll_end_date_no_offcycle
+        first_cycle_start_date_no_offcycle,
+        last_payroll_end_date_no_offcycle
     from {{ ref('int_deel_employment_enriched') }}
     where gp_contract_id is not null
 ),
@@ -72,8 +72,8 @@ final as (
     from dim_date
         inner join gp_employments
             on
-                dim_date.date >= gp_employments.payroll_start_date_no_offcycle
-                and dim_date.date <= gp_employments.payroll_end_date_no_offcycle
+                dim_date.date >= gp_employments.first_cycle_start_date_no_offcycle
+                and dim_date.date <= gp_employments.last_payroll_end_date_no_offcycle
         left join gp_contracts
             on gp_employments.contract_oid = gp_contracts.contract_oid
         left join gp_payroll_event
