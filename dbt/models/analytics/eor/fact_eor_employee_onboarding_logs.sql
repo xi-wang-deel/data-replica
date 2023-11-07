@@ -16,6 +16,9 @@ with onboarding_escalations as (
         -- Event ID of status' first escalation
         min_by(escalation_event_id, escalation_timestamp) as first_escalation_event_id,
 
+        -- Escalation reporter email of status' first escalation
+        min_by(escalation_reporter_email, escalation_timestamp) as first_escalation_reporter_email,
+
         -- Timestamp of status' first escalation
         min(escalation_timestamp) as first_escalation_timestamp,
 
@@ -59,6 +62,7 @@ final as (
         logs.hrx_actionable_event_name,
         logs.profile_events_category,
         logs.onboarding_checklist_category,
+        esc.first_escalation_reporter_email,
 
         -- Numerics
         logs.duration_in_minutes,

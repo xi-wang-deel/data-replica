@@ -111,6 +111,57 @@ view: fact_eor_employee_onboarding_logs {
     sql: CAST(${TABLE}."PREVIOUS_STATUS_TIMESTAMP" AS TIMESTAMP_NTZ) ;;
   }
 
+  dimension_group: first_escalation {
+    type: time
+    group_label: "Escalation details"
+    timeframes: [
+      time
+    ]
+    sql: CAST(${TABLE}.first_escalation_timestamp AS TIMESTAMP_NTZ) ;;
+    description: "Timestamp of the first time the status was escalated."
+  }
+
+  dimension_group: last_return {
+    type: time
+    group_label: "Escalation details"
+    timeframes: [
+      time
+    ]
+    sql: iff(${TABLE}.last_return_timestamp <= ${next_status_timestamp_time}, ${TABLE}.last_return_timestamp, null) ;;
+    description: "Return (de-escalation) timestamp of the last time the status was escalated. applicable only when task was deescalated before task end. All deescalations that happened after task end are considered as processing errors."
+  }
+
+  dimension: has_escalation {
+    type: yesno
+    group_label: "Escalation details"
+    sql: ${TABLE}.has_escalation ;;
+    description: "Indicates whether the onboarding flow has been escalated from GSC to HRX for this particular status (the previous_id)."
+  }
+
+  dimension: duration_escalated_in_minutes {
+    type: number
+    group_label: "Escalation details"
+    sql: iff(${TABLE}.duration_escalated_in_minutes > ${duration_in_minutes}, 0, ${TABLE}.duration_escalated_in_minutes) ;;
+    description: "Number of minutes in which the status was escalated.
+        In cases where the status was escalated multiple times, this excludes the blank time between escalations.
+        If last escalation has not yet been returned nor resolved, continues counting minutes until the current datetime."
+  }
+
+  dimension: first_escalation_reporter_email {
+    type: string
+    group_label: "Escalation details"
+    sql: ${TABLE}.first_escalation_reporter_email ;;
+    description: "Reporter email of the first event in which the onboarding flow was escalated from GSC to HRX for this particular status (the previous_id)."
+  }
+
+  dimension: first_escalation_event_id {
+    type: string
+    group_label: "Escalation details"
+    sql: ${TABLE}.first_escalation_event_id ;;
+    description: "ID indicating the first event in which the onboarding flow was escalated from GSC to HRX for this particular status (the previous_id).
+                      Can be used to join on eor_employee_onboarding_escalations. Originates as a profile_note_id in stg_deel_admin__profile_notes."
+  }
+
   dimension: is_actioner_deel_agent {
     type: yesno
     sql: case when ${TABLE}."ACTIONER_EMAIL" ilike any('%@deel.%', '%@letsdeel.%') then true else false end;;
@@ -126,6 +177,51 @@ view: fact_eor_employee_onboarding_logs {
     WHEN {% parameter timeframe_picker %} = 'Month' THEN to_char(${next_status_timestamp_month})
     WHEN {% parameter timeframe_picker %} = 'Quarter' THEN to_char(${next_status_timestamp_quarter})
     END ;;
+  }
+
+  dimension: duration_to_escalate_in_hours {
+    type: number
+    sql: datediff('minutes', ${previous_status_timestamp_time}, ${first_escalation_time}) / 60 ;;
+  }
+
+  dimension: duration_since_deescalated_in_hours {
+    type: number
+    sql: datediff('minutes', ${last_return_time}, ${next_status_timestamp_time}) / 60 ;;
+  }
+
+  dimension: gsc_processing_duration_hours_excluding_escalations {
+    type: number
+    group_label: "GSC only"
+    label: "[GSC] Processing duration excluding escalations"
+    sql: case
+            when ${has_escalation} = 'No' then ${duration_in_hours}
+            when ${has_escalation} = 'Yes' then ${duration_to_escalate_in_hours}
+        end ;;
+    description: "Dimension indicating GSC processing duration.
+    - If there was no escalation on the task, then take task duration.
+    - If there was escalation ,then take duration of the task to the moment of escalation."
+  }
+
+  dimension: is_gsc_processing_duration_excluding_escalations_above_x_hours {
+    type: yesno
+    group_label: "GSC only"
+    label: "[GSC] % actions breaching SLA (24h or use sla_hours parameter)"
+    sql: ${gsc_processing_duration_hours_excluding_escalations} > {% parameter sla_hours %} ;;
+    description: "Dimension indicating if task processing duration in hours is higher than SLA parameter.
+    - If there was no escalation on the task, then take task duration.
+    - If there was escalation ,then take duration of the task to the moment of escalation."
+  }
+
+  dimension: actioner_or_escalation_reporter_email {
+    type: string
+    group_label: "GSC only"
+    label: "[GSC] Actioner or escalation reporter email"
+    sql: case when ${has_escalation} = 'No' then ${actioner_email}
+            when ${has_escalation} = 'Yes' then ${first_escalation_reporter_email}
+        end ;;
+    description: "Dimension indicating who was the actioner:
+    - If there was no escalation on the task, then just take task actioner email.
+    - If there was escalation, then take escalation reporter email."
   }
 
 
@@ -159,6 +255,18 @@ view: fact_eor_employee_onboarding_logs {
     value_format_name: percent_1
     drill_fields: [detail*]
     description: "Percantage of actions processed above number of hours set in the sla_hours parameter (dafault = 24h)."
+  }
+
+  measure: pct_processing_duration_including_escalations_above_x_hours {
+    type: number
+    group_label: "GSC only"
+    label: "[GSC] % actions breaching SLA (24h or use sla_hours parameter)"
+    sql: count(case when ${is_gsc_processing_duration_excluding_escalations_above_x_hours} = 'Yes' then 1 end) / nullif(${count}, 0) ;;
+    value_format_name: percent_1
+    drill_fields: [detail_gsc*]
+    description: "Percantage of actions processed above number of hours set in the sla_hours parameter (dafault = 24h).
+    - If there was no escalation on the task, then take task duration.
+    - If there was escalation, then take duration of the task to the moment of escalation."
   }
 
   measure: count_ea_sent {
@@ -645,6 +753,31 @@ view: fact_eor_employee_onboarding_logs {
     description: "Median processing time of all events"
   }
 
+  measure: avg_processing_duration_hours_excluding_escalations {
+    type: average
+    group_label: "GSC only"
+    label: "[GSC] AVG duration - all events excluding escalations [hours]"
+    sql: ${gsc_processing_duration_hours_excluding_escalations} ;;
+    value_format_name: duration_hours
+    drill_fields: [detail_gsc*]
+    description: "Average processing time of GSC actions:
+    - If there was no escalation on the task, then take task duration.
+    - If there was escalation ,then take duration of the task to the moment of escalation."
+  }
+
+  measure: median_processing_duration_hours_excluding_escalations {
+    type: number
+    group_label: "GSC only"
+    label: "[GSC] MEDIAN duration - all events excluding escalations [hours]"
+    sql: median(${gsc_processing_duration_hours_excluding_escalations}) ;;
+    value_format_name: duration_hours
+    drill_fields: [detail_gsc*]
+    description: "Median processing time of GSC actions:
+    - If there was no escalation on the task, then take task duration.
+    - If there was escalation ,then take duration of the task to the moment of escalation."
+  }
+
+
 
   #General processing time (all EX actions)
 
@@ -866,6 +999,27 @@ view: fact_eor_employee_onboarding_logs {
       duration_in_minutes,
       actioner_email,
       is_actioner_deel_agent
+    ]
+  }
+
+  set: detail_gsc {
+    fields: [
+      eor_employee_onboarding_flows.eor_contract_id,
+      contract.admin_dash_link,
+      eor_employee_onboarding_flows.employee_manager_link,
+      onboarding_flow_id,
+      event_name,
+      previous_status,
+      previous_status_timestamp_time,
+      next_status,
+      next_status_timestamp_time,
+      duration_in_hours,
+      duration_in_minutes,
+      actioner_or_escalation_reporter_email,
+      has_escalation,
+      duration_to_escalate_in_hours,
+      first_escalation_time,
+      last_return_time
     ]
   }
 

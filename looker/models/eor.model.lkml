@@ -456,6 +456,12 @@ explore: eor_contracts {
     relationship: many_to_one
     sql_on: ${eor_employee_onboarding_logs.onboarding_flow_id} = ${eor_employee_onboarding_flows.onboarding_id} ;;
   }
+  join: eor_employee_onboarding_escalations {
+    from: eor_employee_onboarding_escalations
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${eor_employee_onboarding_escalations.resolution_event_id} = ${eor_employee_onboarding_logs.unique_key} ;;
+  }
   join: organization_country {
     from: dim_country
     type: left_outer

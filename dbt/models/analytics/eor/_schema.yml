@@ -1627,6 +1627,9 @@ models:
         description: "ID indicating the first event in which the onboarding flow was escalated from GSC to HRX for this particular status (the previous_id).
                       Can be used to join on eor_employee_onboarding_escalations. Originates as a profile_note_id in stg_deel_admin__profile_notes."
 
+      - name: first_escalation_reporter_email
+        description: "Reporter email of the first event in which the onboarding flow was escalated from GSC to HRX for this particular status (the previous_id)."
+
       - name: has_escalation
         description: "Indicates whether the onboarding flow has been escalated from GSC to HRX for this particular status (the previous_id)."
 
