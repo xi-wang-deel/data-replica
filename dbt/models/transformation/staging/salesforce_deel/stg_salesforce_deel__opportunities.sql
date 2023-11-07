@@ -15,7 +15,7 @@ with final as (
         account_id,
         contact_id as opportunity_main_contact_id,
         sdr_owner_user_c as opportunity_sdr_owner_id,
-        main_poc_c as main_poc_contact_id,
+        main_poc_c as opportunity_main_poc_contact_id,
 
         -- Strings
         name as opportunity_name,
@@ -40,6 +40,7 @@ with final as (
         lead_source as opportunity_lead_source,
         potential_to_close_c as forecasting_category,
         onboarding_journey_types_c as onboarding_journey_types,
+        partner_lead_source_c as partner_lead_source,
 
         -- Booleans
         is_won,

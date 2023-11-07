@@ -27,6 +27,14 @@ User ID of the account's onboarding manager, mapping to Salesforce Users
 User ID of the account's alliance manager, mapping to Salesforce Users
 {% enddocs %}
 
+{% docs stg_salesforce_deel_accounts__account_main_poc_contact_id %}
+Contact ID of the main point of contact on the customer side
+{% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__csm_id %}
+User ID of the CSM responsible for the account
+{% enddocs %}
+
 {% docs stg_salesforce_deel_accounts__record_type_id %}
 Identifier of a record type
 {% enddocs %}
@@ -77,12 +85,28 @@ Reference code set up for a partner account. Meant to be unique for each account
 been reused a lot
 {% enddocs %}
 
+{% docs base_salesforce_deel_accounts__billing_country_code %}
+Country code of the account billing country
+{% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__account_source %}
+Lead source, the source from which we acquired this account based on contact/lead in Salesforce
+{% enddocs %}
+
 {% docs stg_salesforce_deel_accounts__account_company_size %}
 Employee count of the company, as registered on account level in Salesforce
 {% enddocs %}
 
 {% docs stg_salesforce_deel_accounts__account_industry %}
 The industry the account's company is in
+{% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__account_csm_segment %}
+Classification of the account for CS purposes
+{% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__account_company_size_segment %}
+SMB / MM / ENT; mapped from account company size 
 {% enddocs %}
 
 {% docs stg_salesforce_deel_accounts__account_initial_mrr %}

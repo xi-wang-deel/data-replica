@@ -17,11 +17,14 @@ with final as (
         alliance_manager_c as account_alliance_manager_id,
         record_type_id,
         partner_account_c as partner_account_id,
+        alliance_account_source_c as alliance_source_account_id,
+        user_c as csm_id,
+        main_poc_c as account_main_poc_contact_id,
 
         -- Strings
         name as account_name,
         website as account_website,
-        cs_customer_tier_c as account_csm_segment,
+        cs_customer_tier_c as cs_customer_tier,
         billing_country as account_billing_country_name,
         type as account_type,
         partner_channel_c_c as partner_channel,
@@ -34,8 +37,14 @@ with final as (
             when team_size_segment_c = '201-2000' then 'MM'
             when team_size_segment_c = '2000+' then 'ENT'
         end as account_company_size_segment,
+        client_segment_c as account_csm_segment,
         industry as account_industry,
         owned_entities_c as owned_entities,
+        account_source,
+        main_poc_territory_c as main_poc_territory,
+        vitally_onboarding_status_c as vitally_onboarding_status,
+        vitally_target_first_payment_date_c as vitally_target_first_payment_date,
+        stage_c as account_stage,
 
         -- Numerics
         initial_mrr_c as account_initial_mrr,
@@ -47,7 +56,8 @@ with final as (
         created_date as account_created_at
 
     from {{ source('salesforce', 'account') }}
-    where not is_deleted
+    where
+        not is_deleted
         and not _fivetran_deleted
 )
 

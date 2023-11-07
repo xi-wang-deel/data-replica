@@ -11,6 +11,7 @@ with final as (
     select
         id as lead_id,
         converted_contact_id as contact_id,
+        converted_opportunity_id as opportunity_id,
         hubspot_id_c as hubspot_id,
         owner_id,
         heap_id_c as heap_id,

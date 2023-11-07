@@ -37,7 +37,7 @@ select
     opportunities.opportunity_owner_id,
     opportunities.opportunity_sdr_owner_id,
     opportunities.opportunity_main_contact_id,
-    opportunities.main_poc_contact_id,
+    opportunities.opportunity_main_poc_contact_id,
     opportunities.account_id,
 
     -- Strings

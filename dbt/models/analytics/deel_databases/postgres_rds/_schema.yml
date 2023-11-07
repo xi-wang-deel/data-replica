@@ -1137,14 +1137,16 @@ models:
           {{ doc("stg_salesforce_deel_accounts__account_owner_id") }}
 
       - name: csm_id
-        description: "Id of the CSM agent/team"
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__csm_id") }}
 
       - name: sf_onboarding_manager_id
         description: |
           {{ doc("stg_salesforce_deel_accounts__account_onboarding_manager_id") }}
 
       - name: sf_main_poc_id
-        description: ''
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_main_poc_contact_id") }}
 
       - name: poc_profile_id
         description: |
@@ -1192,7 +1194,8 @@ models:
           {{ doc("stg_salesforce_deel_accounts__account_website") }}
 
       - name: billing_country_code
-        description: "Country code of billing"
+        description: |
+          {{ doc("base_salesforce_deel_accounts__billing_country_code") }}
 
       - name: legal_entity_country_code
         description: |
@@ -1206,8 +1209,9 @@ models:
         description: |
           {{ doc("base_organization__legal_entity_city") }}
 
-      - name: source
-        description: "Lead source - which is the source from which we acquired this organization"
+      - name: account_source
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_source") }}
 
       - name: company_segment
         description: "Segment of the organization - enterprise, SMB, etc"
@@ -1221,10 +1225,12 @@ models:
                 severity: warn
 
       - name: account_csm_segment
-        description: ''
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_csm_segment") }}
 
       - name: industry
-        description: "Industry/sector of the organization"
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_industry") }}
 
       - name: account_owner
         description: "Name of the account's owner at Deel"

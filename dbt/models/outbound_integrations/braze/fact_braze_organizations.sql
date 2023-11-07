@@ -33,12 +33,12 @@ salesforce_accounts as (
 
 salesforce_opportunities as (
     select *
-    from {{ ref('salesforce_opportunities') }}
+    from {{ ref('stg_salesforce_deel__opportunities') }}
 ),
 
 salesforce_contacts as (
     select *
-    from {{ ref('salesforce_contacts') }}
+    from {{ ref('stg_salesforce_deel__contacts') }}
 ),
 
 contracts as (
@@ -84,7 +84,7 @@ salesforce as (
         salesforce_accounts.account_name as salesforce_account_name,
         salesforce_accounts.owned_entities,
         max(salesforce_opportunities.stage_name_ordered) as max_stage_name,
-        max(salesforce_contacts.contact_email) as main_poc_contact_email
+        max(salesforce_contacts.email) as main_poc_contact_email
     from
         salesforce_accounts
         left join salesforce_opportunities
@@ -93,7 +93,7 @@ salesforce as (
                 and salesforce_opportunities.onboarding_journey_types = 'Deel HR - Drip Campaign'
                 and salesforce_opportunities.stage_name = 'Onboarding'
         left join salesforce_contacts
-            on salesforce_opportunities.main_poc_contact_id = salesforce_contacts.contact_id
+            on salesforce_opportunities.opportunity_main_poc_contact_id = salesforce_contacts.contact_id
     group by 1, 2, 3
 ),
 
