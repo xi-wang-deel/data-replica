@@ -27,6 +27,7 @@ with final as (
         -- Booleans
         is_disabled,
         is_mgmt,
+        iff(first_name = 'Embed' and last_name = 'User', true, false) as is_embedded_user,
         has_api_credentials,
         presumed_looker_employee as is_presumed_looker_employee,
         verified_looker_employee as is_verified_looker_employee,

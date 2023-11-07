@@ -12,7 +12,8 @@ models:
 
     columns:
       - name: role_id
-        description: ''
+        description: |
+          {{ doc("stg_data_observability__looker_roles__role_id") }}
         tests:
           - unique
           - not_null
