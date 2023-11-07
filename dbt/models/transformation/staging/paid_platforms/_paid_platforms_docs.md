@@ -6,6 +6,18 @@ Date for aggregated ad performance data for the platform in question
 2-letter ISO country code
 {% enddocs %}
 
+{% docs stg_paid_platforms__platform_source %}
+Source coming from the paid platform, to match UTM source sent in the ad URL
+{% enddocs %}
+
+{% docs stg_paid_platforms__platform_medium %}
+Medium coming from the paid platform, to match UTM medium sent in the ad URL
+{% enddocs %}
+
+{% docs stg_paid_platforms__campaign_name %}
+Campaign name coming from the paid platform, to match UTM campaign sent in the ad URL
+{% enddocs %}
+
 {% docs stg_paid_platforms__num_clicks %}
 Number of clicks on Deel's ads, based on the platform's API
 {% enddocs %}
