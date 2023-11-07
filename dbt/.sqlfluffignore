@@ -3,3 +3,4 @@ packages/
 macros/
 sql/
 tests/
+int_contract_personal_information.sql
