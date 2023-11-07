@@ -474,6 +474,15 @@ view: paid_marketing_performance {
     filters: [mtd_flag: "yes"]
   }
 
+  measure: forecasted_revenue {
+    label: "$ Forecasted Revenue"
+    description: "Forecasted revenue based on estimates by Deel's Sales team at opportunity creation (sum of unit prices of opportunity line items)"
+    group_label: "Revenues"
+    type: sum
+    sql:${TABLE}."FORECASTED_REVENUE" ;;
+    value_format_name: usd
+  }
+
   ######################
   #--DYNAMIC MEASURES--#
   ######################
