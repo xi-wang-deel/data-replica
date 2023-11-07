@@ -14,3 +14,17 @@ models:
         tests:
           - unique
           - not_null
+
+  - name: fact_gp_organization
+    description: |
+      Owner: Joao Ducatti, Payroll Analytics
+      Slack Channel ID: C05BGTUMZ9Q
+      
+      Fact table for Global Payroll organizations
+
+    columns:
+      - name: organization_id
+        description: "Unique key"
+        tests:
+          - unique
+          - not_null
