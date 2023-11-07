@@ -9,6 +9,7 @@ include: "../views/dbt_eor/*.view.lkml"
 include: "../views/dbt_revenue/*.view.lkml"
 include: "../views/dbt_revenue/dbt_revenue_driver_tree/*.view.lkml"
 include: "../views/dbt_sales/*.view.lkml"
+include: "../views/dbt_deel_client_payments/refined/+fact_payment_statement_fx_fees_comparisons.view.lkml"
 
 ################
 #---EXPLORES---#
@@ -231,6 +232,16 @@ explore: revenues {
     type: left_outer
     relationship: one_to_many
     sql_on: ${eor_revenue_details.invoice_id} = ${fact_hourly_report.invoice_id} ;;
+  }
+
+  join: fx_fees_comparison {
+    from: fact_payment_statement_fx_fees_comparisons
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${revenues.invoice_id} = ${fx_fees_comparison.invoice_id}
+            and ${fx_fees_comparison.standard_exchange_fee} > 0
+            and ${revenue_stream.revenue_category} = 'Fintech invoice'
+            and ${revenue_stream.revenue_stream} = 'fxPayinSpread';;
   }
 }
 
