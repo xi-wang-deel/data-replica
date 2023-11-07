@@ -3,7 +3,8 @@
         materialized = 'table',
         unique_key = 'daily_active_profiles_id',
         database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-        tags = ['alerting_system', 'daily']
+        tags = ['alerting_system', 'daily'],
+        enabled = false
     )
 }}
 
@@ -28,9 +29,8 @@ daily_logins as (
     select distinct
         profile_snapshot.profile_id,
         dim_profile.email,
-
         to_date(profile_snapshot.last_login) as login_date
-    from {{ ref('profile_snapshot') }}
+    from {{ ref('deel_public__profile_snapshot') }} as profile_snapshot
     -- This join ensures the current email addresses of the profile is used
     join {{ ref('dim_profile') }}
         on profile_snapshot.email = dim_profile.email

@@ -6,7 +6,6 @@
     schema = 'jira',
     tags = ['daily'],
     on_schema_change='sync_all_columns',
-    persist_docs={"relation": true, "columns": true}
 ) }}
 
 with dates as (

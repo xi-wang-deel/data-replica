@@ -7,7 +7,6 @@
     schema = 'postgres_rds',
     unique_key = 'admin_role_approval_id',
     tags = ['hourly', 'transform'],
-    persist_docs = {"relation": true, "columns": true}
   )
 }}
 

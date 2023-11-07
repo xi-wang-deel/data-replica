@@ -3,7 +3,8 @@
         materialized = 'table',
         unique_key = 'daily_alert_id',
         database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-        tags = ['alerting_system', 'daily']
+        tags = ['alerting_system', 'daily'],
+        enabled = false
     )
 }}
 

@@ -6,7 +6,6 @@
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'slack_deel',
     tags = ['hourly'],
-    persist_docs={"relation": true, "columns": true}
   )
 }}
 

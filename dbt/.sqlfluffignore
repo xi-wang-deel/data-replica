@@ -4,3 +4,5 @@ macros/
 sql/
 tests/
 int_contract_personal_information.sql
+models/transformation/deprecated
+models/analytics/deprecated

@@ -5,7 +5,6 @@
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     tags = ['salesforce'],
     materialized = 'table',
-    persist_docs={'relation': True, 'columns': True}
 ) }}
 
 with activities as (

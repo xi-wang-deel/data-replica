@@ -5,7 +5,6 @@
     unique_key = 'payroll_package_id',
     schema = 'core_payroll',
     tags = ['hourly'],
-    persist_docs = {'relation': true, 'columns': true}
 ) }}
 
 with packages as (

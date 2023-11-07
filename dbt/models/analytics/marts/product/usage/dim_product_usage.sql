@@ -7,10 +7,6 @@
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'product',
     tags = ['daily'],
-    persist_docs = {
-        "relation": true,
-        "columns": true
-    }
   )
 }}
 

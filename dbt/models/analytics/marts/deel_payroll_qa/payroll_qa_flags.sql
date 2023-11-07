@@ -7,7 +7,6 @@
     schema = 'core_payroll',
     unique_key = 'unique_key',
     tags = ['daily'],
-    persist_docs = {'relation': true, 'columns': true}
   )
 }}
 

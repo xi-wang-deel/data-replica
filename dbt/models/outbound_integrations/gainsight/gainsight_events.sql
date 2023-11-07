@@ -5,7 +5,6 @@
     database = env_var('SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB'),
     schema = 'gainsight',
     tags = ['gainsight'],
-    persist_docs = {'relation': true, 'columns': true}
 ) }}
 
 with source_with_active_flag as (

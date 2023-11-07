@@ -5,7 +5,6 @@
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'postgres_rds',
     tags = ['postgres_rds_dimensions', 'hourly', 'transform'],
-    persist_docs = {'relation': true, 'columns': true}
 ) }}
 
 --------- First Date CTEs --------------- todo: move this logic to transformation, blocked by lack contracts int_ file with organization

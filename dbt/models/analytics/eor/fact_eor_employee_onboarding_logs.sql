@@ -3,7 +3,6 @@
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = "eor",
     tags = ["hourly", "eor"],
-    persist_docs = {'relation': true, 'columns': true}
 ) }}
 
 -- For logs with escalations, get the first escalation event ID for easier joining with eor_employee_onboarding_escalations.

@@ -5,7 +5,6 @@
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'sales',
     tags = ['salesforce'],
-    persist_docs = {'relation': true, 'columns': true}
 ) }}
 
 with salesforce_users as (
@@ -25,7 +24,7 @@ final as (
         su.manager_id,
         su.user_role_id,
 
-    -- Strings
+        -- Strings
         su.user_name,
         su.user_email,
         su.title,
@@ -45,16 +44,16 @@ final as (
         su.region_tier,
         su.country,
 
-    -- numerics
+        -- numerics
 
-    -- booleans
+        -- booleans
         su.is_active,
         su.is_manager,
         dpes.is_on_pto_now,
         dpes.was_on_pto_in_past_2_days,
         dpes.has_pto_in_next_5_days,
 
-    -- Dates
+        -- Dates
         su.created_date,
         dpes.first_past_pto_date,
         dpes.first_future_pto_date
@@ -64,7 +63,7 @@ final as (
 
     from salesforce_users as su
         left join deel_pto_employee_status as dpes
-            on dpes.employee_deel_email = su.user_email
+            on su.user_email = dpes.employee_deel_email
 )
 
 select *
