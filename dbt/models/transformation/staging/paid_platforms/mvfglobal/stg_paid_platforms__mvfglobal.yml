@@ -2,7 +2,7 @@ version: 2
 
 models:
 
-    - name: stg_paid_platforms__paid_platforms_mvfglobal
+    - name: stg_paid_platforms__mvfglobal
       description:  |
         Data Owner: Petter Premberg, Revenue & Growth
         
