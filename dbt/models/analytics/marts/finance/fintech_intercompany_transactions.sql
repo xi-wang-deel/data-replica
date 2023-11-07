@@ -106,8 +106,7 @@ final as (
         receiver.receiver_legal_entity_id,
         receiver.receiver_display_name,
         receiver.receiver_name,
-        case when substr(receiver.receiver_account_name, 0, 4) = 'Wise' or substr(buyer.buyer_account_name, 0, 4) = 'Wise' then 'Yes' else 'No'
-        end as is_wise,
+        coalesce(substr(receiver.receiver_account_name, 0, 4) = 'Wise' or substr(buyer.buyer_account_name, 0, 4) = 'Wise', false) as is_wise,
         buyer.buyer_currency,
         receiver.receiver_currency,
         -- Numerics
