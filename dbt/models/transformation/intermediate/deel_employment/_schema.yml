@@ -70,22 +70,13 @@ models:
       - name: leaver_cycle_start_date
         description: Date of employee's first payroll cycle with when employee has the "leaver" status, considering the start date of the payroll
 
-      - name: first_cycle_generated_start_date
+      - name: first_cycle_start_date
         description: Date of employee's first payroll cycle, considering the start date of the payroll
 
-      - name: last_cycle_generated_start_date
+      - name: last_cycle_start_date
         description: Date of employee's last payroll cycle, considering the start date of the payroll
 
-      - name: payroll_start_date
-        description: Date of employee's first payroll cycle at deel
-
-      - name: payroll_start_date_no_offcycle
-        description: Date of employee's first payroll cycle at deel without considering off-cycle payrolls. It is the date when a GP contract is considered activated
-
-      - name: payroll_end_date
-        description: Date of employee's last normal payroll cycle at deel (leaver cycle), or last generated cycle if there is no leaver cycle. It is the date when a GP contract can be considered ended
-
-      - name: payroll_end_date_no_offcycle
+      - name: last_payroll_end_date_no_offcycle
         description: Date of employee's last normal payroll cycle at deel (leaver cycle), or last generated cycle if there is no leaver cycle without considering off-cycle payrolls. It is the date when a GP contract is considered terminated
 
       - name: registered_by_icp_date
