@@ -221,3 +221,14 @@ explore: fact_gp_payroll_cycles {
   }
 
 }
+
+explore: dim_gp_countries {
+  label: "GP Country Metrics"
+
+  join: dim_gp_entities {
+    view_label: "GP Entities"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${dim_gp_entities.country_code} = ${dim_gp_countries.alpha_2};;
+  }
+}
