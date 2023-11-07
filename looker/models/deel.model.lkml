@@ -1396,6 +1396,8 @@ explore: deel_abandoned_contracts {
 
 explore: share_authorizations {}
 
+explore: looker_users {}
+
 explore: fact_dbt_model_executions {
   hidden: yes
   join: dbt_monitoring_alerts {
