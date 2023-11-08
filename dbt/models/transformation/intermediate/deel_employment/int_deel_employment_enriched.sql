@@ -123,7 +123,7 @@ employment_activity as (
         leaver_cycle_start_date,
         starter_cycle_start_date,
         -- termination cycle (leaver) takes precedence in case of severance payment after
-        coalesce(leaver_cycle_end_date_no_offcycle, last_cycle_end_date_no_offcycle) as last_payroll_end_date_no_offcycle --gp activity
+        coalesce(leaver_cycle_end_date_no_offcycle, last_cycle_end_date_no_offcycle) as last_payroll_end_date_no_offcycle
     from employment_cycle_flag
 ),
 
