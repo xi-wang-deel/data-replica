@@ -5,8 +5,7 @@
     unique_key = 'payroll_package_id',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'payroll',
-    tags = ['hourly'],
-    persist_docs = {'relation': true, 'columns': true}
+    tags = ['hourly']
 ) }}
 
 with packages as (
