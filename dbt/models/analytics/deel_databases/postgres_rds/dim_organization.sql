@@ -311,6 +311,7 @@ final as (
         contracts_input.total_contracts_ever_w_work_visa,
         base_organization.netx_days_until_payment_due,
         -- MRR
+        salesforce_accounts.account_initial_mrr,
         organization_revenues_monthly_previous.mrr_in_usd as sum_mrr,
         organization_revenues_monthly_previous.eor_mrr_in_usd as sum_eor_mrr,
         organization_revenues_monthly_previous.milestone_mrr_in_usd as sum_milestone_mrr,

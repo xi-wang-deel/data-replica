@@ -1413,6 +1413,10 @@ models:
         description: |
           {{ doc("base_organization__netx_days_until_payment_due") }}
 
+      - name: account_initial_mrr
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_initial_mrr") }}
+
       - name: sum_mrr
         description: |
           {{ doc("dim_organization__mrr") }}
