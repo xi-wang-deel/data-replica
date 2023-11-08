@@ -1,5 +1,12 @@
-Please go to the `Preview` tab and select the appropriate sub-template:
+## Description
+#### Summary and Business Context
+...
+* Jira Link(s):
+* Other Link(s):
 
-* [DBT](?expand=1&template=dbt_template_a.md)
-* [Looker](?expand=1&template=looker_template_a.md)
-* 
+## Changes
+#### List of changes
+1. ...
+
+## Future To-Do Items
+- [ ] ...
