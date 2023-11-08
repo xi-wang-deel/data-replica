@@ -29,6 +29,12 @@ explore: intercompany_transactions {
   view_label: "Intercompany transactions"
 }
 
+explore: monthly_fintech_margin {
+  description: "https://deel.cloud.looker.com/projects/deel/documents/looker/views/dbt_finance/monthly_fintech_margin.md"
+  label: "Monthly fintech margins"
+  view_label: "monthly fintech margin"
+}
+
 # VALUE FORMATS
 named_value_format: currency_value_format {
   value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
