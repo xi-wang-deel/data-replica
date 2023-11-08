@@ -12,6 +12,10 @@ fintech revenue - fintech costs for each payout
 month date
 {% enddocs %}
 
+{% docs monthly_fintech_margin__provider %}
+financial provider
+{% enddocs %}
+
 {% docs monthly_fintech_margin__revenue_usd %}
 transactional revenue in USD
 {% enddocs %}

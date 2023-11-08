@@ -38,6 +38,7 @@ unioned as (
         'payout_margin' as type,
         'per_transaction_margin' as sub_type,
         month,
+        provider,
         total_volumes_usd,
         revenue_usd,
         cost_usd,
@@ -51,6 +52,7 @@ unioned as (
         'payout_margin' as type,
         'wise_interco_margin' as sub_type,
         month,
+        provider,
         total_volumes_usd,
         revenue_usd,
         cost_usd,
@@ -68,6 +70,7 @@ final as (
         -- Strings
         sub_type,
         type,
+        provider,
         -- Numerics
         total_volumes_usd,
         revenue_usd,
