@@ -1,5 +1,5 @@
 view: fact_hofy_equipments {
-  sql_table_name: "DBT_POSTGRES_RDS"."FACT_HOFY_EQUIPMENTS"
+  sql_table_name: "DBT_DEEL_EXTRA"."FACT_HOFY_EQUIPMENTS"
     ;;
 
   dimension: hofy_equipment_id {

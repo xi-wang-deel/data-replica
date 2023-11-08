@@ -1,14 +1,15 @@
---fact_wework_accesses.sql
+--wework_accesses.sql
 
 {{ config(
     materialized = "table",
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = "postgres_rds",
-    tags = ["hourly"]
+    schema = "deel_extra",
+    tags = ["hourly"],
+    persist_docs = {"relation": true, "columns": true}
 ) }}
 
 select
-     -- IDs
+    -- IDs
     wework_id,
     jira_ticket_id,
     contract_id,

@@ -1,10 +1,11 @@
---fact_hofy_equipments.sql
+--hofy_equipments.sql
 
 {{ config(
     materialized = "table",
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = "postgres_rds",
-    tags = ["hourly"]
+    schema = "deel_extra",
+    tags = ["hourly"],
+    persist_docs = {"relation": true, "columns": true}
 ) }}
 
 select

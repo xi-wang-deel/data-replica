@@ -1,5 +1,5 @@
 view: fact_wework_accesses {
-  sql_table_name: "DBT_POSTGRES_RDS"."FACT_WEWORK_ACCESSES"
+  sql_table_name: "DBT_DEEL_EXTRA"."FACT_WEWORK_ACCESSES"
     ;;
   drill_fields: [id]
 
