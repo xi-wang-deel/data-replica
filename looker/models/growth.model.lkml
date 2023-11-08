@@ -311,16 +311,11 @@ explore: tmp_salesforce_activities {
     relationship: many_to_one
     sql_on: ${tmp_salesforce_activities.account_id} = ${salesforce_accounts.account_id} ;;
   }
-  join: salesforce_opportunities {
-    relationship: many_to_many
-    sql_on: ${salesforce_accounts.account_id} = ${salesforce_opportunities.account_id}
-      and ${salesforce_opportunities.opportunity_type} = 'New Business' ;;
-      }
-  join: opportunity_sdr_owner_opportunity_creation {
+
+  join: sdr_owner {
     from: salesforce_users_daily
     relationship: many_to_one
-    sql_on: ${salesforce_opportunities.opportunity_sdr_owner_id} = ${opportunity_sdr_owner_opportunity_creation.user_id}
-      and ${salesforce_opportunities.opportunity_created_date} = ${opportunity_sdr_owner_opportunity_creation.partition_date};;
+    sql_on: ${salesforce_accounts.sdr_owner_id} = ${sdr_owner.user_id} ;;
   }
 }
 
