@@ -51,7 +51,7 @@ lead_contact as (
         -- IDs
         contacts.contact_id,
         leads.lead_id,
-        contact_opportunity.account_id,
+        contacts.account_id,
         contact_opportunity.opportunity_id,
         coalesce(contacts.hubspot_id, leads.hubspot_id) as hubspot_id,
         coalesce(contacts.owner_id, leads.owner_id) as prospect_owner_id,
