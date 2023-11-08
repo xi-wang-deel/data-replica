@@ -3,7 +3,7 @@
 {{ config(
     materialized = 'view',
     schema = 'core',
-    tags = ['hourly'],
+    tags = ['salesforce']
 ) }}
 
 /*
@@ -74,7 +74,8 @@ final as (
         salesforce_accounts.vitally_onboarding_status as sf_onboarding_status,
         salesforce_accounts.vitally_target_first_payment_date as target_first_payment_date,
         salesforce_accounts.account_stage as sf_stage,
-        partner_ref_codes.partner_ref_code
+        partner_ref_codes.partner_ref_code,
+        salesforce_accounts.account_initial_mrr
     from
         {{ ref('stg_deel_public__salesforce_accounts') }} as salesforce_accounts_platform
         left join {{ ref('base_salesforce_deel__accounts') }} as salesforce_accounts

@@ -1,5 +1,5 @@
 view: dim_gp_entities {
-  sql_table_name: "DBT_PRODUCT"."DIM_GP_ENTITIES"
+  sql_table_name: "DBT_PAYROLL"."DIM_GP_ENTITIES"
     ;;
 
 ##################

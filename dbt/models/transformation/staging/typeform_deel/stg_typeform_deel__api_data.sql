@@ -4,7 +4,6 @@
     materialized = 'view',
     schema = 'typeform_deel',
     tags = ['daily'],
-    persist_docs = {'relation': true, 'columns': true}
 ) }}
 
 with final as (
@@ -21,7 +20,7 @@ with final as (
         -- Strings
         iff(question_id in ('Z4UkPtMbLFfX', 'KG11A6BEAL5n'), value, null) as country_answer, -- country is added as a question/answer
         max(country_answer) over (partition by survey_id) as country_name, -- use the answer for the country of the survey
-        coalesce(nullif(hidden_user_email, ''),nullif(hidden_email, '')) as profile_email,
+        coalesce(nullif(hidden_user_email, ''), nullif(hidden_email, '')) as profile_email,
         trim(nullif(hidden_obm_email, '')) as obm_email,
         trim(nullif(hidden_csm_email, '')) as csm_email,
         coalesce(csm_email, obm_email) as manager_email,

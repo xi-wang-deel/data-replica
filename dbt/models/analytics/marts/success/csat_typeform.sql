@@ -7,7 +7,6 @@
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'success',
     tags = ['daily'],
-    persist_docs = {'relation': true, 'columns': true}
   )
 }}
 
@@ -68,7 +67,7 @@ final as (
     from
         int_cs_csat_typeform as cct
         left join int_cs_csat_typeform_surveys as ccts
-            on ccts.survey_id = cct.survey_id
+            on cct.survey_id = ccts.survey_id
 )
 
 select *

@@ -12,8 +12,85 @@ models:
       This model is for staging the gainsight_customer_success.success_plan source.
 
     columns:
+      - name: company_id
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__company_id") }}
+
+      - name: creator_id
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__creator_id") }}
+
+      - name: owner_id
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__owner_id") }}
+
+      - name: status_id
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__status_id") }}
+
       - name: success_plan_id
-        description: ''
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__success_plan_id") }}
         tests:
           - unique
           - not_null
+
+      - name: success_plan_type_id
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__success_plan_type_id") }}
+
+      - name: closed_lost_objective_count
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__closed_lost_objective_count") }}
+
+      - name: closed_task_count
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__closed_task_count") }}
+
+      - name: closed_won_objective_count
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__closed_won_objective_count") }}
+
+      - name: is_overdue
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__is_overdue") }}
+
+      - name: open_objective_count
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__open_objective_count") }}
+
+      - name: open_task_count
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__open_task_count") }}
+
+      - name: success_plan_name
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__success_plan_name") }}
+
+      - name: total_objective_count
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__total_objective_count") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__created_at") }}
+
+      - name: created_date
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__created_date") }}
+
+      - name: due_date
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__due_date") }}
+
+      - name: start_date
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__start_date") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__updated_at") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan___fivetran_synced") }}

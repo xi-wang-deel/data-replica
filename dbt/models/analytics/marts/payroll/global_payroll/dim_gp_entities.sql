@@ -3,8 +3,8 @@
 {{ config(
     materialized = 'view',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = 'product',
-    tags = ['hourly', 'product']
+    schema = 'payroll',
+    tags = ['hourly']
 ) }}
 
 -- this is a view since it's just a select * from underlying table

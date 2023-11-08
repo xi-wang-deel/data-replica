@@ -5,7 +5,6 @@
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'success',
     tags = ['daily'],
-    persist_docs = {'relation': true, 'columns': true}
 ) }}
 
 with dates as (

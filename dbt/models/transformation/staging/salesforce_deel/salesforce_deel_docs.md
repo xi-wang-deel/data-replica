@@ -19,6 +19,10 @@ ID of an organization; a higher level entity above Salesforce account
 User ID of the account owner, mapping to Salesforce Users
 {% enddocs %}
 
+{% docs stg_salesforce_deel_accounts__sdr_owner_id %}
+SDR owner for the account
+{% enddocs %}
+
 {% docs stg_salesforce_deel_accounts__account_onboarding_manager_id %}
 User ID of the account's onboarding manager, mapping to Salesforce Users
 {% enddocs %}
@@ -115,6 +119,10 @@ The initial MRR agreed for the account when they became a customer of Deel
 
 {% docs stg_salesforce_deel_accounts__is_reseller %}
 True if the account represents a re-seller
+{% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__pre_qualification_completion_score %}
+% of pre-qual fields filled out
 {% enddocs %}
 
 {% docs stg_salesforce_deel_accounts__created_at %}
@@ -217,26 +225,6 @@ The main lead source for the opportunity, based on unknown logic inside Salesfor
 - Pipeline
 - Best Case
 - Commit
-{% enddocs %}
-
-{% docs stg_salesforce_deel_opportunities__how_do_they_hire_manage_employees_populated %}
-1 if the field is filled in during onboarding, 0 if not (only used for counting filled fields)
-{% enddocs %}
-
-{% docs stg_salesforce_deel_opportunities__what_are_their_main_challenges_populated %}
-1 if the field is filled in during onboarding, 0 if not (only used for counting filled fields)
-{% enddocs %}
-
-{% docs stg_salesforce_deel_opportunities__what_is_the_prospects_timeline_populated %}
-1 if the field is filled in during onboarding, 0 if not (only used for counting filled fields)
-{% enddocs %}
-
-{% docs stg_salesforce_deel_opportunities__pre_qualification_notes_populated %}
-1 if the field is filled in during onboarding, 0 if not (only used for counting filled fields)
-{% enddocs %}
-
-{% docs stg_salesforce_deel_opportunities__first_demo_date_populated %}
-1 if the contact had a demo date set, 0 if not (only used for counting filled fields)
 {% enddocs %}
 
 {% docs stg_salesforce_deel_opportunities__opportunity_created_at %}

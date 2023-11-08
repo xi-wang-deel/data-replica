@@ -1,0 +1,7 @@
+version: 2
+
+sources:
+  - name: security_monitoring
+    database: RAW
+    tables:
+      - name: query_history_archive

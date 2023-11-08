@@ -687,3 +687,53 @@ models:
         description: |
           {{ doc("deel_treasury__financial_account_locks__cycle") }}
 
+  - name: monthly_fintech_margin
+    description:  |
+      Data Owner: Aaron Hockey, Connectivity & Fintech Team
+      
+      Slack Channel ID: None
+      
+      Dev Owner: None
+      
+      Working to combine inter-company transactions and contractor margins to get fintech monthly margin 
+
+    columns:
+      - name: monthly_fintech_margin_id
+        description: |
+          {{ doc("monthly_fintech_margin__monthly_fintech_margin_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: cost_usd
+        description: |
+          {{ doc("monthly_fintech_margin__cost_usd") }}
+
+      - name: margin_usd
+        description: |
+          {{ doc("monthly_fintech_margin__margin_usd") }}
+
+      - name: month
+        description: |
+          {{ doc("monthly_fintech_margin__month") }}
+
+      - name: provider
+        description: |
+          {{ doc("monthly_fintech_margin__provider") }}
+
+      - name: revenue_usd
+        description: |
+          {{ doc("monthly_fintech_margin__revenue_usd") }}
+
+      - name: sub_type
+        description: |
+          {{ doc("monthly_fintech_margin__sub_type") }}
+
+      - name: total_volumes_usd
+        description: |
+          {{ doc("monthly_fintech_margin__total_volumes_usd") }}
+
+      - name: type
+        description: |
+          {{ doc("monthly_fintech_margin__type") }}
+

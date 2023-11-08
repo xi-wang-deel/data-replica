@@ -5,7 +5,6 @@
     database = env_var('SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB'),
     schema = 'gainsight',
     tags = ['gainsight'],
-    persist_docs = {'relation': true, 'columns': true}
 ) }}
 
 
@@ -53,7 +52,7 @@ final as (
         last_sf_contact_id,
         profile_key,
 
-    -- Strings
+        -- Strings
         profile_type,
         organization_name,
         first_name,
@@ -63,7 +62,7 @@ final as (
         domain_type,
         country_code,
 
-    -- Numbers
+        -- Numbers
         count_days_eor_outstanding,
         count_invoices_eor_outstanding,
         total_amount_usd_invoices_eor_outstanding,
@@ -77,7 +76,7 @@ final as (
         count_invoices_processing,
         total_amount_usd_invoices_processing,
 
-    -- Timestamps
+        -- Timestamps
         min_invoice_eor_outstanding_at,
         min_invoice_outstanding_at,
         min_invoice_pending_at,

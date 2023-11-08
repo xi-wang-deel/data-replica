@@ -6,7 +6,6 @@
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'deel_pto',
     tags = ['hourly'],
-    persist_docs = {'relation': true, 'columns': true}
     )
 }}
 
@@ -74,13 +73,13 @@ final as (
         coalesce(hp.has_pto_in_next_5_days, false) as has_pto_in_next_5_days
     from pto_logs as pl
         left join pto_dates as pd
-            on pd.profile_id = pl.profile_id
+            on pl.profile_id = pd.profile_id
         left join is_on_pto as ip
-            on ip.profile_id = pl.profile_id
+            on pl.profile_id = ip.profile_id
         left join was_on_pto_in_past_2_days as wp
-            on wp.profile_id = pl.profile_id
+            on pl.profile_id = wp.profile_id
         left join has_pto_in_next_5_days as hp
-            on hp.profile_id = pl.profile_id
+            on pl.profile_id = hp.profile_id
 )
 
 select *

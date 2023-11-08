@@ -494,6 +494,20 @@ explore: child_invoices {
     sql_on: ${child_invoices.invoice_id} = ${fact_hourly_report.invoice_id} ;;
     relationship: one_to_many
   }
+
+  join: sender_legal_entity_details {
+    from: dim_legal_entity
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${child_invoices.sender_legal_entity_id} = ${sender_legal_entity_details.legal_entity_id} ;;
+  }
+
+  join: recipient_legal_entity_details {
+    from: dim_legal_entity
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${child_invoices.recipient_legal_entity_id} = ${recipient_legal_entity_details.legal_entity_id} ;;
+  }
 }
 
 explore: fact_payment_requests {
@@ -621,6 +635,20 @@ explore: parent_invoices {
     type: left_outer
     relationship: many_to_one
     sql_on: ${invoice_payments_transactions.payments_transaction_id} = ${payment_transactions.payment_transaction_id} ;;
+  }
+
+  join: sender_legal_entity_details {
+    from: dim_legal_entity
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${parent_invoices.sender_legal_entity_id} = ${sender_legal_entity_details.legal_entity_id} ;;
+  }
+
+  join: recipient_legal_entity_details {
+    from: dim_legal_entity
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${parent_invoices.recipient_legal_entity_id} = ${recipient_legal_entity_details.legal_entity_id} ;;
   }
 }
 
@@ -1234,6 +1262,19 @@ explore: fact_invoices {
     relationship: one_to_one
   }
 
+  join: sender_legal_entity_details {
+    from: dim_legal_entity
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_invoices.sender_legal_entity_id} = ${sender_legal_entity_details.legal_entity_id} ;;
+  }
+
+  join: recipient_legal_entity_details {
+    from: dim_legal_entity
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_invoices.recipient_legal_entity_id} = ${recipient_legal_entity_details.legal_entity_id} ;;
+  }
 }
 
 

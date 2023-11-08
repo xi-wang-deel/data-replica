@@ -6,7 +6,7 @@ from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
 
 from deel_custom_packages.utils.snowflake_utils import snowflake_connection
 from deel_custom_packages.operators.typeform import TypeformOpperator
-from deel_custom_packages.utils.slack_utils import slack_alert
+from deel_custom_packages.utils.slack_utils import slack_alert, send_dbt_failure_alert
 from deel_custom_packages.utils.dbt_utils import DBT_CONFIG
 
 
@@ -42,8 +42,8 @@ dag = DAG(
 dbt_build = BashOperator(
     dag=dag,
     task_id="dbt_build",
-    bash_command=f"dbt --use-experimental-parser "
-                 f"--no-write-json build -s tag:typeform {DBT_CONFIG}",
+    bash_command=f"dbt --use-experimental-parser build -s tag:typeform {DBT_CONFIG}",
+    on_failure_callback=send_dbt_failure_alert,
 )
 
 api_task = TypeformOpperator(task_id="fetch_endpoints", dag=dag)

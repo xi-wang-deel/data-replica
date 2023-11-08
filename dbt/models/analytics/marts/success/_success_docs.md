@@ -40,3 +40,50 @@ The number of days between the project's created_at value and the actual_complet
 {% docs vitally_projects_api__project_months_since_pgl %}
 The number of months since the planned_go_live data and the current date.
 {% enddocs %}
+
+
+
+
+
+
+
+
+{% docs gainsight_call_to_action__cta_reason %}
+Value selected for the CTA reason
+{% enddocs %}
+
+{% docs gainsight_call_to_action__cta_type %}
+Value selected for the CTA type
+{% enddocs %}
+
+{% docs gainsight_call_to_action__cta_priority %}
+Value selected for the CTA priority
+{% enddocs %}
+
+{% docs gainsight_call_to_action__cta_status %}
+Value selected for the CTA status
+{% enddocs %}
+
+
+
+{% docs gainsight_task__task_type %}
+Value selected for the Task type
+{% enddocs %}
+
+{% docs gainsight_task__task_priority %}
+Value selected for the Task priority
+{% enddocs %}
+
+{% docs gainsight_task__task_status %}
+Value selected for the Task status
+{% enddocs %}
+
+
+
+{% docs gainsight_success_plan__success_plan_type %}
+Value selected for the Success Plan type
+{% enddocs %}
+
+{% docs gainsight_success_plan__success_plan_status %}
+Value selected for the Success Plan status
+{% enddocs %}

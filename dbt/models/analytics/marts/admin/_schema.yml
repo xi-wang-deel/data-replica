@@ -76,3 +76,10 @@ models:
         tests:
           - unique
           - not_null
+
+  - name: snowflake_table_usage
+    description: |
+      Data Owner: Analytics Engineering Team
+      Slack Channel ID: C0514AZSN9Z
+      
+      Mart table that Snowflake query history at granularity of table, user, and day

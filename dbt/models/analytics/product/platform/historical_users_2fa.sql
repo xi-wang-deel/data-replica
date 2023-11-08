@@ -6,7 +6,6 @@
     materialized = 'table',
     unique_key = "historical_user_2fa_id",
     tags = ['daily', 'product'],
-    persist_docs = {"relation": true, "columns": true}
 ) }}
 
 

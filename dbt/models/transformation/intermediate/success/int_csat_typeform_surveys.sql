@@ -5,7 +5,6 @@
     schema = 'success',
     unique_key = 'survey_id',
     tags = ['daily'],
-    persist_docs = {'relation': true, 'columns': true}
 ) }}
 
 
@@ -56,9 +55,29 @@ results_pivot as ( -- PIVOT by BOTH - answer and question order fields
         max(q5) as question5,
         max(a5) as answer5
     from transformed_base
-        pivot(max(answer_value) for answer_ordered in ('a1', 'a2', 'a3', 'a4', 'a5')) as a
-           pivot(max(question_category) for question_ordered in ('q1', 'q2', 'q3', 'q4', 'q5')) as q
-         (survey_id, survey_type, organization_id, obm_email, csm_email, profile_id, profile_email, submitted_at, a1, a2, a3, a4, a5, q1, q2, q3, q4, q5)
+        pivot (max(answer_value) for answer_ordered in ('a1', 'a2', 'a3', 'a4', 'a5')) as a
+        pivot (
+            max(question_category) for question_ordered in ('q1', 'q2', 'q3', 'q4', 'q5')) as q
+        (
+            survey_id,
+            survey_type,
+            organization_id,
+            obm_email,
+            csm_email,
+            profile_id,
+            profile_email,
+            submitted_at,
+            a1,
+            a2,
+            a3,
+            a4,
+            a5,
+            q1,
+            q2,
+            q3,
+            q4,
+            q5
+        )
     group by 1, 2, 3, 4, 5, 6, 7, 8
 ),
 
@@ -77,8 +96,16 @@ results_logic_base as ( -- implement logic for survey scores on base level.
             when (question_id = 'f3VMW8jTgp2X' and answer_value > 3) or (question_id = 'ChPgBYzfv8gO' and answer_value > 3) then 'CSM CSAT (+)'
         end as csm_score,
         case
-            when (question_id = 'vqwz8NfBUhnE' and answer_value <= 3) or (question_id = 'b9wlppkhVAlu' and answer_value <= 3) or (question_id = 'BdoL19Dq0oYr' and answer_value <= 3) then 'OBM CSAT (-)'
-            when (question_id = 'vqwz8NfBUhnE' and answer_value > 3) or (question_id = 'b9wlppkhVAlu' and answer_value > 3) or (question_id = 'BdoL19Dq0oYr' and answer_value > 3) then 'OBM CSAT (+)'
+            when
+                (question_id = 'vqwz8NfBUhnE' and answer_value <= 3)
+                or (question_id = 'b9wlppkhVAlu' and answer_value <= 3)
+                or (question_id = 'BdoL19Dq0oYr' and answer_value <= 3)
+                then 'OBM CSAT (-)'
+            when
+                (question_id = 'vqwz8NfBUhnE' and answer_value > 3)
+                or (question_id = 'b9wlppkhVAlu' and answer_value > 3)
+                or (question_id = 'BdoL19Dq0oYr' and answer_value > 3)
+                then 'OBM CSAT (+)'
         end as obm_score,
         coalesce(scale_score, csm_score, obm_score) as survey_score
     from int_cs_csat_typeform
@@ -117,7 +144,7 @@ final as (-- final join for PIVOT table and survey score - join by survey id
     from
         results_pivot as rp
         left join results_logic_aggregation as rla
-            on rla.survey_id = rp.survey_id
+            on rp.survey_id = rla.survey_id
 )
 
 select *

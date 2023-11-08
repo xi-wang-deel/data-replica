@@ -1,5 +1,5 @@
 view: gross_to_net_payroll_reports {
-  sql_table_name: "DBT_CORE_PAYROLL"."GROSS_TO_NET_PAYROLL_REPORTS" ;;
+  sql_table_name: "DBT_PAYROLL"."GROSS_TO_NET_PAYROLL_REPORTS" ;;
 
   dimension: g2n_report_id {
     primary_key: yes

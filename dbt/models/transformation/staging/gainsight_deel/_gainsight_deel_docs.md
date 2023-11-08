@@ -1,1 +1,617 @@
 
+
+
+
+
+
+
+
+# stg_gainsight_deel__call_to_action
+
+{% docs stg_gainsight_deel__call_to_action__company_id %}
+GS Company ID associated to the CTA
+{% enddocs %}
+
+{% docs stg_gainsight_deel__call_to_action__creator_id %}
+GS User ID of the user that created the CTA
+{% enddocs %}
+
+{% docs stg_gainsight_deel__call_to_action__cta_id %}
+The gainsight ID associated with the call_to_action (CTA)
+{% enddocs %}
+
+{% docs stg_gainsight_deel__call_to_action__owner_id %}
+GS User ID of user assigned as CTA owner
+{% enddocs %}
+
+{% docs stg_gainsight_deel__call_to_action__priority_id %}
+GS CTA Priority ID assigned to the CTA
+{% enddocs %}
+
+{% docs stg_gainsight_deel__call_to_action__reason_id %}
+GS CTA Reason ID assigned to the CTA
+{% enddocs %}
+
+{% docs stg_gainsight_deel__call_to_action__status_id %}
+GS CTA Status ID assigned to the CTA
+{% enddocs %}
+
+{% docs stg_gainsight_deel__call_to_action__success_plan_id %}
+GS success plan ID associated with the CTA
+{% enddocs %}
+
+{% docs stg_gainsight_deel__call_to_action__type_id %}
+GS CTA Type ID assigned to the CTA
+{% enddocs %}
+
+{% docs stg_gainsight_deel__call_to_action__age %}
+For how long a CTA is open (Closed Date - Created Date) or (Today - Created Date)
+{% enddocs %}
+
+{% docs stg_gainsight_deel__call_to_action__comments %}
+Comments entered on the CTA object
+{% enddocs %}
+
+{% docs stg_gainsight_deel__call_to_action__cta_name %}
+Name of the CTA record
+{% enddocs %}
+
+{% docs stg_gainsight_deel__call_to_action__is_closed %}
+It indicates whether a CTA is closed
+{% enddocs %}
+
+{% docs stg_gainsight_deel__call_to_action__is_overdue %}
+Status of a CTA whether it is past the due date (True/False)
+{% enddocs %}
+
+{% docs stg_gainsight_deel__call_to_action__over_due_type %}
+Overdue/Due in Next 7 Days/Open (Due in more than 7 days)
+{% enddocs %}
+
+{% docs stg_gainsight_deel__call_to_action__closed_date %}
+CTA Closed Date
+{% enddocs %}
+
+{% docs stg_gainsight_deel__call_to_action__created_at %}
+Timestamp of creation for a CTA
+{% enddocs %}
+
+{% docs stg_gainsight_deel__call_to_action__created_date %}
+Created date of a CTA
+{% enddocs %}
+
+{% docs stg_gainsight_deel__call_to_action__days_past_due_date %}
+The number of days past the due date of a CTA
+{% enddocs %}
+
+{% docs stg_gainsight_deel__call_to_action__due_date %}
+Due date of a CTA
+{% enddocs %}
+
+{% docs stg_gainsight_deel__call_to_action__original_due_date %}
+The original due date of a CTA
+{% enddocs %}
+
+{% docs stg_gainsight_deel__call_to_action__updated_at %}
+Timestamp that the CTA record was last updated
+{% enddocs %}
+
+{% docs stg_gainsight_deel__call_to_action___fivetran_synced %}
+Timestamp that the CTA record last synced with fivetran
+{% enddocs %}
+
+
+
+ # stg_gainsight_deel__activity_timeline
+
+{% docs stg_gainsight_deel__activity_timeline__sf_account_id %}
+Salesforce Account ID associated to the Activity record
+{% enddocs %}
+
+{% docs stg_gainsight_deel__activity_timeline__activity_id %}
+GS unique ID for the Activity Record
+{% enddocs %}
+
+{% docs stg_gainsight_deel__activity_timeline__activity_timeline_id %}
+GS unique ID for the Activity Record
+{% enddocs %}
+
+{% docs stg_gainsight_deel__activity_timeline__author_id %}
+GS User ID for the user that authored the Activity record
+{% enddocs %}
+
+{% docs stg_gainsight_deel__activity_timeline__creator_id %}
+GS User ID for the user that created the Activity record
+{% enddocs %}
+
+{% docs stg_gainsight_deel__activity_timeline__gs_company_id %}
+GS Company ID that the Activity record is associated
+{% enddocs %}
+
+{% docs stg_gainsight_deel__activity_timeline__sf_creator_id %}
+Salesforce user ID for the user that created the Activity
+{% enddocs %}
+
+{% docs stg_gainsight_deel__activity_timeline__sf_user_id %}
+Salesforce user ID associated to the Activity
+{% enddocs %}
+
+{% docs stg_gainsight_deel__activity_timeline__ant_addressable_c %}
+""
+{% enddocs %}
+
+{% docs stg_gainsight_deel__activity_timeline__ant_approved_c %}
+""
+{% enddocs %}
+
+{% docs stg_gainsight_deel__activity_timeline__ant_client_visit_request_approval_c %}
+""
+{% enddocs %}
+
+{% docs stg_gainsight_deel__activity_timeline__ant_decision_maker_attended_c %}
+""
+{% enddocs %}
+
+{% docs stg_gainsight_deel__activity_timeline__ant_declined_qbr_meeting_c %}
+""
+{% enddocs %}
+
+{% docs stg_gainsight_deel__activity_timeline__ant_escalation_c %}
+""
+{% enddocs %}
+
+{% docs stg_gainsight_deel__activity_timeline__ant_future_expansion_opp_c %}
+""
+{% enddocs %}
+
+{% docs stg_gainsight_deel__activity_timeline__ant_gp_pitch_c %}
+""
+{% enddocs %}
+
+{% docs stg_gainsight_deel__activity_timeline__ant_has_the_issue_been_escalated_c %}
+""
+{% enddocs %}
+
+{% docs stg_gainsight_deel__activity_timeline__ant_integration_live_c %}
+""
+{% enddocs %}
+
+{% docs stg_gainsight_deel__activity_timeline__ant_issue_raised_in_fast_lane_c %}
+""
+{% enddocs %}
+
+{% docs stg_gainsight_deel__activity_timeline__ant_prod_ops_feedback_logged_c %}
+""
+{% enddocs %}
+
+{% docs stg_gainsight_deel__activity_timeline__ant_sent_to_slack_c %}
+""
+{% enddocs %}
+
+{% docs stg_gainsight_deel__activity_timeline__ant_submitted_referral_c %}
+""
+{% enddocs %}
+
+{% docs stg_gainsight_deel__activity_timeline__last_modifier_id %}
+GS User ID for the user that last updated the Activity record
+{% enddocs %}
+
+{% docs stg_gainsight_deel__activity_timeline__notes %}
+Important notes of the Activity
+{% enddocs %}
+
+{% docs stg_gainsight_deel__activity_timeline__notes_plain_text %}
+Plain text field to remove special characters from the Activity Notes field
+{% enddocs %}
+
+{% docs stg_gainsight_deel__activity_timeline__reporting_category %}
+Category of an Activity (Standard or Custom)
+{% enddocs %}
+
+{% docs stg_gainsight_deel__activity_timeline__source %}
+The source from which an Activity is generated: Company/Relationship/CTA/Account Widget/Opportunity Widget
+{% enddocs %}
+
+{% docs stg_gainsight_deel__activity_timeline__subject %}
+Subject of an Activity
+{% enddocs %}
+
+{% docs stg_gainsight_deel__activity_timeline__type_name %}
+GS Type entered on the Activity record
+{% enddocs %}
+
+{% docs stg_gainsight_deel__activity_timeline__user_email %}
+An email of a user who created an Activity
+{% enddocs %}
+
+{% docs stg_gainsight_deel__activity_timeline__user_name %}
+The name of a user who created an Activity
+{% enddocs %}
+
+{% docs stg_gainsight_deel__activity_timeline__activity_at %}
+The timestamp on which an Activity occurs
+{% enddocs %}
+
+{% docs stg_gainsight_deel__activity_timeline__activity_date %}
+The date on which an Activity occurs
+{% enddocs %}
+
+{% docs stg_gainsight_deel__activity_timeline__created_at %}
+The timestamp on which an Activity is logged in Gainsight.
+{% enddocs %}
+
+{% docs stg_gainsight_deel__activity_timeline__created_date %}
+The date on which an Activity is logged in Gainsight.
+{% enddocs %}
+
+{% docs stg_gainsight_deel__activity_timeline__updated_at %}
+Timestamp that the Activity record was last updated
+{% enddocs %}
+
+{% docs stg_gainsight_deel__activity_timeline___fivetran_synced %}
+Timestamp of latest update on the Activity record
+{% enddocs %}
+
+
+
+# stg_gainsight_deel__company
+
+{% docs stg_gainsight_deel__company__gs_company_id %}
+Unique GSID of the Company, this Relationship is associated with
+{% enddocs %}
+
+{% docs stg_gainsight_deel__company__organization_id %}
+The Deel organization ID extracted from the GS company
+{% enddocs %}
+
+{% docs stg_gainsight_deel__company__sf_account_id %}
+Salesforce Account ID associated with the GS company
+{% enddocs %}
+
+{% docs stg_gainsight_deel__company__organization_name %}
+Name of the organization in GS
+{% enddocs %}
+
+{% docs stg_gainsight_deel__company__created_at %}
+Timestamp in which the organization was created
+{% enddocs %}
+
+{% docs stg_gainsight_deel__company__created_date %}
+Creation date for the organization
+{% enddocs %}
+
+{% docs stg_gainsight_deel__company__updated_at %}
+Timestamp that the company record was last updated
+{% enddocs %}
+
+{% docs stg_gainsight_deel__company___fivetran_synced %}
+Timestamp that the organization record was last updated in fivetran
+{% enddocs %}
+
+
+
+# stg_gainsight_deel__cs_task
+
+{% docs stg_gainsight_deel__cs_task__company_id %}
+GS Company ID associated with the CTA Task
+{% enddocs %}
+
+{% docs stg_gainsight_deel__cs_task__creator_id %}
+GS User ID of the user that created the CTA Task
+{% enddocs %}
+
+{% docs stg_gainsight_deel__cs_task__task_id %}
+GS unique ID for the CTA Task
+{% enddocs %}
+
+{% docs stg_gainsight_deel__cs_task__cta_id %}
+GS unique ID for the related CTA object
+{% enddocs %}
+
+{% docs stg_gainsight_deel__cs_task__parent_id %}
+GS ID for the parent object related to the CTA Task
+{% enddocs %}
+
+{% docs stg_gainsight_deel__cs_task__playbook_id %}
+GS playbook ID for object related to the CTA Task
+{% enddocs %}
+
+{% docs stg_gainsight_deel__cs_task__playbook_task_id %}
+GS playbook_task ID related back to the CTA Task
+{% enddocs %}
+
+{% docs stg_gainsight_deel__cs_task__priority_id %}
+CTA Task priority ID related to the CTA Task
+{% enddocs %}
+
+{% docs stg_gainsight_deel__cs_task__status_id %}
+CTA Task status ID related to the CTA Task
+{% enddocs %}
+
+{% docs stg_gainsight_deel__cs_task__type_id %}
+CTA Task type ID related to the CTA Task
+{% enddocs %}
+
+{% docs stg_gainsight_deel__cs_task__close_source %}
+TBD
+{% enddocs %}
+
+{% docs stg_gainsight_deel__cs_task__task_name %}
+Name of the CTA Task in gainsight
+{% enddocs %}
+
+{% docs stg_gainsight_deel__cs_task__dependency_meta %}
+Variant object containing dependency metadata
+{% enddocs %}
+
+{% docs stg_gainsight_deel__cs_task__description %}
+Description entered for the CTA Task
+{% enddocs %}
+
+{% docs stg_gainsight_deel__cs_task__display_order %}
+Display order of the CTA Task in the Gainsight UI
+{% enddocs %}
+
+{% docs stg_gainsight_deel__cs_task__dyna_metadata %}
+Variant containing CTA Task metadata
+{% enddocs %}
+
+{% docs stg_gainsight_deel__cs_task__entity_type %}
+Entity type entered for the CTA Task
+{% enddocs %}
+
+{% docs stg_gainsight_deel__cs_task__is_closed %}
+Status of a Task whether it is Closed or not
+{% enddocs %}
+
+{% docs stg_gainsight_deel__cs_task__is_overdue %}
+Returns TRUE if a CTA Task is past the due date
+{% enddocs %}
+
+{% docs stg_gainsight_deel__cs_task__over_due_type %}
+The value entered for the over due type on the CTA Task
+{% enddocs %}
+
+{% docs stg_gainsight_deel__cs_task__source %}
+The source from which the CS task is created. Manual = created by a user, Activity = created from a timeline entry, from Rules, Survey, etc.
+{% enddocs %}
+
+{% docs stg_gainsight_deel__cs_task__created_at %}
+Timestamp of creation for the CTA Task
+{% enddocs %}
+
+{% docs stg_gainsight_deel__cs_task__created_date %}
+Created date of a CTA Task
+{% enddocs %}
+
+{% docs stg_gainsight_deel__cs_task__days_past_due_date %}
+The number of days that a CTA Task passed the due date
+{% enddocs %}
+
+{% docs stg_gainsight_deel__cs_task__due_date %}
+The due date of a CTA Task
+{% enddocs %}
+
+{% docs stg_gainsight_deel__cs_task__original_due_date %}
+The original due date of the CTA Task
+{% enddocs %}
+
+{% docs stg_gainsight_deel__cs_task__start_date %}
+Start date present for the CTA Task
+{% enddocs %}
+
+{% docs stg_gainsight_deel__cs_task__updated_at %}
+Timestamp that the CTA Task record was last updated
+{% enddocs %}
+
+{% docs stg_gainsight_deel__cs_task___fivetran_synced %}
+Timestamp that the CTA Task last synced with fivetran
+{% enddocs %}
+
+
+
+# stg_gainsight_deel__da_picklist
+
+{% docs stg_gainsight_deel__da_picklist__picklist_id %}
+GS unique ID for the picklist record
+{% enddocs %}
+
+{% docs stg_gainsight_deel__da_picklist__relationship_type_id %}
+TBD
+{% enddocs %}
+
+{% docs stg_gainsight_deel__da_picklist__reporting_category_id %}
+TBD
+{% enddocs %}
+
+{% docs stg_gainsight_deel__da_picklist__category %}
+Category that the piclist record belongs to
+{% enddocs %}
+
+{% docs stg_gainsight_deel__da_picklist__cta_type %}
+TBD
+{% enddocs %}
+
+{% docs stg_gainsight_deel__da_picklist__is_active %}
+TBD
+{% enddocs %}
+
+{% docs stg_gainsight_deel__da_picklist__is_for_success_plan %}
+Returns TRUE if the picklist records related to a success plan
+{% enddocs %}
+
+{% docs stg_gainsight_deel__da_picklist__is_open_status %}
+TBD
+{% enddocs %}
+
+{% docs stg_gainsight_deel__da_picklist__picklist_name %}
+Name of the picklist object
+{% enddocs %}
+
+{% docs stg_gainsight_deel__da_picklist__success_plan_type %}
+TBD
+{% enddocs %}
+
+{% docs stg_gainsight_deel__da_picklist___fivetran_synced %}
+Timestamp that the picklist record last synced with fivetran
+{% enddocs %}
+
+
+
+# stg_gainsight_deel__user
+
+{% docs stg_gainsight_deel__user__manager_id %}
+GS User ID for the user that is the manager of a given user
+{% enddocs %}
+
+{% docs stg_gainsight_deel__user__sf_user_id %}
+Salesforce user ID associated with the GS User
+{% enddocs %}
+
+{% docs stg_gainsight_deel__user__user_id %}
+GSID of a user record. For example: CSM in a Relationship or Company has a look up to this record in User object.
+{% enddocs %}
+
+{% docs stg_gainsight_deel__user__department %}
+Department entered for the GS User
+{% enddocs %}
+
+{% docs stg_gainsight_deel__user__email %}
+Email of the GS user
+{% enddocs %}
+
+{% docs stg_gainsight_deel__user__first_name %}
+First name of the GS user
+{% enddocs %}
+
+{% docs stg_gainsight_deel__user__is_active_user %}
+It is of datatype Boolean (True/False). It indicates whether a user is active in Gainsight or not.
+{% enddocs %}
+
+{% docs stg_gainsight_deel__user__is_super_admin %}
+This field is of data type Boolean (True/False). It indicates whether a user is identified as Super Admin who has superior permissions on Dashboards and Dashboard Folders.
+{% enddocs %}
+
+{% docs stg_gainsight_deel__user__last_name %}
+Last name of the GS user
+{% enddocs %}
+
+{% docs stg_gainsight_deel__user__license_type %}
+GS licences type for the GS user account
+{% enddocs %}
+
+{% docs stg_gainsight_deel__user__name %}
+Name of the GS user
+{% enddocs %}
+
+{% docs stg_gainsight_deel__user__segment %}
+Segment of the GS user
+{% enddocs %}
+
+{% docs stg_gainsight_deel__user__sub_department %}
+Sub department of the GS user
+{% enddocs %}
+
+{% docs stg_gainsight_deel__user__title %}
+Job title of the GS user
+{% enddocs %}
+
+{% docs stg_gainsight_deel__user__created_at %}
+Timestamp of creation for the GS user
+{% enddocs %}
+
+{% docs stg_gainsight_deel__user__created_date %}
+Creation date of the GS user
+{% enddocs %}
+
+{% docs stg_gainsight_deel__user__updated_at %}
+Timestamp that the user record was last updated
+{% enddocs %}
+
+{% docs stg_gainsight_deel__user___fivetran_synced %}
+Timestamp that the user record last synced with fivetran
+{% enddocs %}
+
+
+
+# stg_gainsight_deel__success_plan
+
+{% docs stg_gainsight_deel__success_plan__company_id %}
+GS company ID associated with the success plan
+{% enddocs %}
+
+{% docs stg_gainsight_deel__success_plan__creator_id %}
+GS User ID for the user that created the success plan
+{% enddocs %}
+
+{% docs stg_gainsight_deel__success_plan__owner_id %}
+GS User ID for the user that owns the success plan
+{% enddocs %}
+
+{% docs stg_gainsight_deel__success_plan__status_id %}
+GS status ID associated with the success plan
+{% enddocs %}
+
+{% docs stg_gainsight_deel__success_plan__success_plan_id %}
+GS unique ID for the success plan object
+{% enddocs %}
+
+{% docs stg_gainsight_deel__success_plan__success_plan_type_id %}
+GS type ID for the success plan
+{% enddocs %}
+
+{% docs stg_gainsight_deel__success_plan__closed_lost_objective_count %}
+The number of objectives of status Closed Lost in a success plan
+{% enddocs %}
+
+{% docs stg_gainsight_deel__success_plan__closed_task_count %}
+The number of Tasks that are closed in a success plan (Closed tasks from all objectives in a success plan)
+{% enddocs %}
+
+{% docs stg_gainsight_deel__success_plan__closed_won_objective_count %}
+The number of objectives of status Closed Won in a success plan
+{% enddocs %}
+
+{% docs stg_gainsight_deel__success_plan__is_overdue %}
+Flag that indicates whether a success plan is past the due date (True/False).
+{% enddocs %}
+
+{% docs stg_gainsight_deel__success_plan__open_objective_count %}
+The number of objectives currently in an ‘Open’ state in a success plan
+{% enddocs %}
+
+{% docs stg_gainsight_deel__success_plan__open_task_count %}
+The number of Tasks currently in an ‘Open’ state in a success plan (Open tasks from all objectives in a success plan).
+{% enddocs %}
+
+{% docs stg_gainsight_deel__success_plan__success_plan_name %}
+Name of the success plan in Gainsight
+{% enddocs %}
+
+{% docs stg_gainsight_deel__success_plan__total_objective_count %}
+The total number of objectives in a success plan (Open Objective count + Closed Lost Objective Count + Closed Won Objective Count).
+{% enddocs %}
+
+{% docs stg_gainsight_deel__success_plan__created_at %}
+Timestamp of creation for the success plan
+{% enddocs %}
+
+{% docs stg_gainsight_deel__success_plan__created_date %}
+Creation date of the success plan
+{% enddocs %}
+
+{% docs stg_gainsight_deel__success_plan__due_date %}
+The due date of a success plan
+{% enddocs %}
+
+{% docs stg_gainsight_deel__success_plan__start_date %}
+The date that the success plan actually started
+{% enddocs %}
+
+{% docs stg_gainsight_deel__success_plan__updated_at %}
+Timestamp that the success plan records was last updated
+{% enddocs %}
+
+{% docs stg_gainsight_deel__success_plan___fivetran_synced %}
+Timestamp that the success plan record was synced with fivetran
+{% enddocs %}

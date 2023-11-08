@@ -28,14 +28,16 @@ final as (
         count(api_logs.request_id) as api_calls_count,
         -- Booleans
         true as is_org_using_api,
+        count(iff(api_logs.raw_endpoint like '/rest/v1/engage%', api_logs.request_id, null)) > 0 as is_org_using_api_deel_engage,
+        count(iff(not api_logs.raw_endpoint like '/rest/v1/engage%', api_logs.request_id, null)) > 0 as is_org_using_api_not_deel_engage,
 
         -- Timestamps
         -- Dates
         date_trunc('month', api_logs.requested_at) as activity_month
     from api_logs
-    left join dim_org
-        on api_logs.organization_id = dim_org.organization_id
-    group by 1, 2, 5, 6
+        left join dim_org
+            on api_logs.organization_id = dim_org.organization_id
+    group by 1, 2, 5, 8
 )
 
 select *

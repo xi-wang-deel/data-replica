@@ -20,6 +20,9 @@ models:
         - name: account_owner_id
           description: |
             {{ doc("stg_salesforce_deel_accounts__account_owner_id") }}
+        - name: sdr_owner_id
+          description: |
+            {{ doc("stg_salesforce_deel_accounts__sdr_owner_id") }}
         - name: account_onboarding_manager_id
           description: |
             {{ doc("stg_salesforce_deel_accounts__account_onboarding_manager_id") }}
@@ -68,6 +71,9 @@ models:
         - name: is_reseller
           description: |
             {{ doc("stg_salesforce_deel_accounts__is_reseller") }}
+        - name: pre_qualification_completion_score
+          description: |
+            {{ doc("stg_salesforce_deel_accounts__pre_qualification_completion_score") }}
         - name: created_at
           description: |
             {{ doc("stg_salesforce_deel_accounts__created_at") }}

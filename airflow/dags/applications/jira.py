@@ -1,11 +1,13 @@
 import datetime
 from airflow import DAG
-from airflow.utils.task_group import TaskGroup
 from airflow.operators.bash import BashOperator
 from fivetran_provider_async.operators import FivetranOperator
-from fivetran_provider_async.sensors import FivetranSensor
 
-from deel_custom_packages.utils.slack_utils import slack_alert, send_task_failure_alert
+from deel_custom_packages.utils.slack_utils import (
+    slack_alert,
+    send_task_failure_alert,
+    send_dbt_failure_alert,
+)
 from deel_custom_packages.utils.dbt_utils import DBT_CONFIG
 
 default_args = {
@@ -27,25 +29,12 @@ dag = DAG(
     catchup=False,
 )
 
-load_group = TaskGroup(group_id="Fivetran", dag=dag)
-
 stage_jira = FivetranOperator(
     task_id="stage_jira",
     fivetran_conn_id="fivetran_conn",
     connector_id="catch_magazine",
-    task_group=load_group,
     dag=dag,
     on_failure_callback=send_task_failure_alert,
-    deferrable=False,
-)
-
-jira_sensor = FivetranSensor(
-    task_id="jira_sensor",
-    fivetran_conn_id="fivetran_conn",
-    connector_id="catch_magazine",
-    poke_interval=5,
-    task_group=load_group,
-    dag=dag,
     deferrable=False,
 )
 
@@ -54,8 +43,8 @@ tags = "jira"
 dbt_build = BashOperator(
     dag=dag,
     task_id="dbt_build",
-    bash_command=f"dbt --use-experimental-parser "
-    f"--no-write-json build -s tag:{tags} {DBT_CONFIG}",
+    bash_command=f"dbt --use-experimental-parser build -s tag:{tags} {DBT_CONFIG}",
+    on_failure_callback=send_dbt_failure_alert,
 )
 
-stage_jira >> jira_sensor >> dbt_build
+stage_jira >> dbt_build

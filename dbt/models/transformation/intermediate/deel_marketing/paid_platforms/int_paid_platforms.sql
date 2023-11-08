@@ -42,6 +42,14 @@ tiktok as (
     select * from {{ ref('int_paid_platforms_tiktok') }}
 ),
 
+manual_inputs as (
+    select * from {{ ref('int_paid_platforms_manual_inputs') }}
+),
+
+mvfglobal as (
+    select * from {{ ref('int_paid_platforms_mvfglobal') }}
+),
+
 unioned as (
     select * from bing
     union
@@ -60,6 +68,10 @@ unioned as (
     select * from quora
     union
     select * from tiktok
+    union
+    select * from manual_inputs
+    union
+    select * from mvfglobal
 ),
 
 aggregated as (

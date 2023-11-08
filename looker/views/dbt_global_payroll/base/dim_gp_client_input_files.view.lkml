@@ -1,6 +1,6 @@
 view: dim_gp_client_input_files {
   label: "dim_gp_client_input_files"
-  sql_table_name: dbt_global_payroll.dim_gp_client_input_files ;;
+  sql_table_name: dbt_payroll.dim_gp_client_input_files ;;
 
 ##################
 #---VIEW ADMIN---#

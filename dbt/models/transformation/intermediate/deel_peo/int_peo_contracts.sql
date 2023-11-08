@@ -6,7 +6,6 @@
     unique_key = 'deel_contract_id',
     schema = 'deel_peo',
     tags = ['hourly'],
-    persist_docs = {'relation': true, 'columns': true}
   )
 }}
 
