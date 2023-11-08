@@ -3,7 +3,7 @@ import logging
 from airflow import DAG
 from airflow.operators.python import PythonOperator
 from airflow.operators.bash import BashOperator
-from deel_custom_packages.utils.slack_utils import slack_alert, send_slack_message_api
+from deel_custom_packages.utils.slack_utils import slack_alert, send_slack_message_api, send_dbt_failure_alert
 from deel_custom_packages.utils.snowflake_utils import snowflake_connection
 from deel_custom_packages.utils.dbt_utils import DBT_CONFIG
 
@@ -74,7 +74,8 @@ notify = PythonOperator(
 dbt_build = BashOperator(
     dag=dag,
     task_id="dbt_build",
-    bash_command=f"dbt --use-experimental-parser --no-write-json build -s tag:risky_payments {DBT_CONFIG}",
+    bash_command=f"dbt --use-experimental-parser build -s tag:risky_payments {DBT_CONFIG}",
+    on_failure_callback=send_dbt_failure_alert,
 )
 
 dbt_build >> notify

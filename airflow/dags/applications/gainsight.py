@@ -2,7 +2,7 @@ import datetime
 from airflow import DAG
 from airflow.operators.bash import BashOperator
 from deel_custom_packages.utils.dbt_utils import DBT_CONFIG
-from deel_custom_packages.utils.slack_utils import slack_alert
+from deel_custom_packages.utils.slack_utils import slack_alert, send_dbt_failure_alert
 
 
 default_args = {
@@ -26,5 +26,6 @@ dag = DAG(
 dbt_build_gainsight = BashOperator(
     dag=dag,
     task_id="dbt_build_gainsight",
-    bash_command=f"dbt --use-experimental-parser --no-write-json build -s tag:gainsight {DBT_CONFIG}",
+    bash_command=f"dbt --use-experimental-parser build -s tag:gainsight {DBT_CONFIG}",
+    on_failure_callback=send_dbt_failure_alert,
 )
