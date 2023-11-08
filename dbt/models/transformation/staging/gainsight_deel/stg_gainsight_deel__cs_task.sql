@@ -11,7 +11,7 @@
 with final as (
     select
         -- IDs
-        gsid as cs_task_id,
+        gsid as task_id,
         cta_id,
         created_by_id as creator_id,
         playbook_task_id,
@@ -24,7 +24,7 @@ with final as (
 
         -- Strings
         source,
-        name as cs_task_name,
+        name as task_name,
         close_source,
         description,
         entity_type,

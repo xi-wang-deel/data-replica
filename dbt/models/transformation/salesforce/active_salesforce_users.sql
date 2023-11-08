@@ -4,12 +4,23 @@
   })
 }}
 
-with base as (
+with salesforce_user as (
+    select *
+    from {{ source('salesforce', 'user') }}
+),
+
+gainsight_user as (
+    select *
+    from {{ ref('stg_gainsight_deel__user') }}
+),
+
+final as (
     select
     -- IDs
         u.id as user_id,
         u.manager_id as manager_id,
         u.user_role_id as user_role_id,
+        gu.user_id as gs_user_id,
 
     -- Strings
         u.name as user_name,
@@ -45,9 +56,12 @@ with base as (
     -- Semi-structured data
 
     from
-        {{ source('salesforce', 'user') }} as u
-        left join {{ source('salesforce','user') }} as manager
+        salesforce_user as u
+        left join salesforce_user as manager
             on manager.id = u.manager_id
+        left join gainsight_user as gu
+            on u.id = gu.sf_user_id
 )
 
-    select * from base
+select *
+from final

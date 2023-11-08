@@ -244,6 +244,7 @@ final as (
         salesforce_accounts.sf_main_poc_id,
         base_organization.poc_profile_id,
         base_organization.organization_payment_terms_id,
+        base_organization.gs_company_id,
 
         -- Strings
         base_organization.name,

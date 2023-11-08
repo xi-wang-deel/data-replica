@@ -23,6 +23,7 @@ final as (
         su.user_id,
         su.manager_id,
         su.user_role_id,
+        su.gs_user_id,
 
         -- Strings
         su.user_name,

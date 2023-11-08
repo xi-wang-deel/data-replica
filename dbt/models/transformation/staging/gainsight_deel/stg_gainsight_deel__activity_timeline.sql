@@ -13,12 +13,12 @@ with final as (
         -- IDs
         gsid as activity_timeline_id,
         created_by as sf_creator_id,
-        last_modified_by,
+        last_modified_by as last_modifier_id,
         gs_created_by_user_id as creator_id,
         activity_id,
         author_id,
         gs_company_id,
-        account_id,
+        account_id as sf_account_id,
         user_id,
 
         -- Strings
