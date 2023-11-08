@@ -6,7 +6,6 @@
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'payroll',
     tags = ['hourly'],
-    persist_docs = {'relation': true, 'columns': true}
 ) }}
 
 with organizations as (
@@ -41,7 +40,6 @@ final as (
                 then timestampdiff(day, msa.gp_msa_uploaded_at, org.first_payroll_cycle_generated_at)
             when msa.gp_msa_uploaded_at is not null and org.first_payroll_cycle_generated_at is null
                 then timestampdiff(day, msa.gp_msa_uploaded_at, current_timestamp())
-            else null
         end as time_to_onboard_client_days
 
     from
