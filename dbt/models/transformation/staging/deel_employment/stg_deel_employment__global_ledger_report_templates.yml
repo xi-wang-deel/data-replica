@@ -1,0 +1,52 @@
+version: 2
+
+models:
+
+  - name: stg_deel_employment__global_ledger_report_templates
+    description:  |
+        Data Owner: Joao Ducatti, Payroll
+        Slack Channel ID: C05BGTUMZ9Q
+        Dev Owner: None
+        
+        The staging file to prepare the employment.global_ledger_report_templates source for downstream models
+
+    columns:
+      - name: global_general_ledger_report_template_id
+        description: |
+          {{ doc("stg_deel_employment__global_ledger_report_templates__global_general_ledger_report_template_id") }}
+
+      - name: payroll_legal_entity_id
+        description: |
+          {{ doc("stg_deel_employment__global_ledger_report_templates__payroll_legal_entity_id") }}
+
+      - name: category
+        description: |
+          {{ doc("stg_deel_employment__global_ledger_report_templates__category") }}
+
+      - name: consolidation_type
+        description: |
+          {{ doc("stg_deel_employment__global_ledger_report_templates__consolidation_type") }}
+
+      - name: file_generation_format
+        description: |
+          {{ doc("stg_deel_employment__global_ledger_report_templates__file_generation_format") }}
+
+      - name: gp_gl_report_template_name
+        description: |
+          {{ doc("stg_deel_employment__global_ledger_report_templates__gp_gl_report_template_name") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_employment__global_ledger_report_templates__created_at") }}
+
+      - name: deleted_at
+        description: |
+          {{ doc("stg_deel_employment__global_ledger_report_templates__deleted_at") }}
+
+      - name: posting_date_type
+        description: |
+          {{ doc("stg_deel_employment__global_ledger_report_templates__posting_date_type") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_employment__global_ledger_report_templates__updated_at") }}
