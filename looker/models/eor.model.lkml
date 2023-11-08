@@ -158,12 +158,6 @@ explore: eor_contracts_base {
     sql_on: ${benefit_provider.benefit_provider_id} = ${eor_contract_benefits.client_selected_provider_id} ;;
     relationship: many_to_one
   }
-  join: benefit {
-    type: left_outer
-    sql_on: ${benefit.benefit_id} = ${benefit_provider.benefit_id} ;;
-    from: dim_benefits
-    relationship: many_to_one
-  }
   join: provider_plan_employee_selection {
     from: dim_provider_plans
     type: left_outer
