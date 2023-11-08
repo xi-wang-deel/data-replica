@@ -1,10 +1,10 @@
 -- dim_deel_employment_employments.sql
 
 {{ config(
-    materialized = "table",
+    materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = "deel_employment",
-    tags = ["hourly", "product"]
+    schema = 'deel_employment',
+    tags = ['hourly']
 ) }}
 
 with employments as (
