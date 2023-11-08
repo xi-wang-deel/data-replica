@@ -52,6 +52,7 @@ lead_contact as (
         contacts.contact_id,
         leads.lead_id,
         contact_opportunity.account_id,
+        contact_opportunity.opportunity_id,
         coalesce(contacts.hubspot_id, leads.hubspot_id) as hubspot_id,
         coalesce(contacts.owner_id, leads.owner_id) as prospect_owner_id,
         coalesce(contacts.heap_id, leads.heap_id) as heap_id,

@@ -20,6 +20,7 @@ with final as (
             when channel_name = 'C03EHCA0GM6' then 'onboarding'
             when channel_name = 'C048CGP569Y' then 'gtm'
             when channel_name = 'C048CGTJGG2' then 'support'
+            when channel_name = 'C047X16HSAU' then 'financial_doc'
         end as slack_channel_name,
 
         -- Numerics

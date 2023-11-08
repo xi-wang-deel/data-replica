@@ -24,6 +24,10 @@ started. Session data is not available in Amplitude's data exports. More info he
 https://help.amplitude.com/hc/en-us/articles/115002323627-Track-sessions-in-Amplitude
 {% enddocs %}
 
+{% docs stg_amplitude_events___session_id %}
+Coheres' session start timestamp
+{% enddocs %}
+
 {% docs stg_amplitude_events__country %}
 The country where the event took place, fully written out
 {% enddocs %}
@@ -129,6 +133,22 @@ ID of the agent responsible for a Zendesk ticket
 
 {% docs stg_amplitude_events__agent_email %}
 Email address of the agent responsible for a Zendesk ticket 
+{% enddocs %}
+
+{% docs stg_amplitude_events__prompt_type %}
+Categorization of a CSAT event, eg "AGENT_CSAT_SCORE", "FOLLOW_UP_ANSWER_POSITIVE"
+{% enddocs %}
+
+{% docs stg_amplitude_events__category %}
+Categorization of Department receiveing the CSAT
+{% enddocs %}
+
+{% docs stg_amplitude_events__event_area %}
+Categorization of Channel receiving the CSAT (chat, email, etc)
+{% enddocs %}
+
+{% docs stg_amplitude_events__event_action %}
+Categorization of User action when receiving the CSAT questions
 {% enddocs %}
 
 {% docs stg_amplitude_events__event_at %}

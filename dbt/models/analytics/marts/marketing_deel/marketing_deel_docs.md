@@ -173,3 +173,9 @@ Number of impressions the search term had on the day
 {% docs marketing_deel_search_console__clicks %}
 Number of clicks the search term had on the day
 {% enddocs %}
+
+# marketing_deel_paid_channels_targets
+
+{% docs marketing_deel_paid_channels_targets__channel_month_id %}
+Primary key
+{% enddocs %}

@@ -8,3 +8,37 @@ seeds:
       column_types:
         stage: varchar(25)
         probability: float
+
+  - name: inc_versions_golden_deel_history
+    config:
+      enabled: true
+      persist_docs: {'relation': true, 'columns': true}
+      column_types:
+        version_id: varchar(25)
+        description: varchar(16777216)
+        ref_url: varchar(16777216)
+        is_valid: boolean
+        version_date: date
+    columns:
+      - name: version_id
+        description: |
+          {{ doc("dbt_seed__inc_versions__version_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: description
+        description: |
+          {{ doc("dbt_seed__inc_versions__description") }}
+
+      - name: ref_url
+        description: |
+          {{ doc("dbt_seed__inc_versions__ref_url") }}
+
+      - name: is_valid
+        description: |
+          {{ doc("dbt_seed__inc_versions__is_valid") }}
+
+      - name: version_date
+        description: |
+          {{ doc("dbt_seed__inc_versions__version_date") }}

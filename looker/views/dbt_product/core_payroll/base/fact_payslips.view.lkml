@@ -1,5 +1,5 @@
 view: fact_payslips {
-  sql_table_name: "DBT_CORE_PAYROLL"."FACT_PAYSLIPS"
+  sql_table_name: "DBT_PAYROLL"."FACT_PAYSLIPS"
     ;;
 
   dimension: payslip_id {

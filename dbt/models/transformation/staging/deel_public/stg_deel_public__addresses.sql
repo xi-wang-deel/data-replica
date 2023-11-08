@@ -16,7 +16,12 @@ with final as (
         street,
         city,
         state,
-        zip
+        zip,
+        country,
+        province,
+        phone,
+        callingcode as calling_code,
+        geo_code
         -- Numerics
         -- Booleans
         -- Dates

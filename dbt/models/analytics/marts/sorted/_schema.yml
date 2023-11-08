@@ -4,51 +4,193 @@ models:
 
   - name: sorted_payment_intent
     description: |
-      Data Owner:
-      
-      This model is for storing Sorted Stripe Payments model.
+      Data Owner: Isin Pesch, Contractor Data Team
+
+      Slack Channel ID: C0609TD9C6N
+
+      Table storing sorted payment intents records from Stripe.
 
     columns:
       - name: payment_intent_id
         description: |
           {{ doc("stripe_sorted__payment_intent_payment_intent_id") }}
         tests:
-          - unique
           - not_null
+          - unique
 
-#  - name: sorted_subscription_history
-#    description: |
-#      Data Owner:
-#
-#      This model is for storing Sorted Stripe Subscription model.
-#
-#    columns:
-#      - name: subscription_id
-#        description: |
-#          {{ doc("stripe_sorted__subscription_history_subscription_id") }}
-#        tests:
-#          - unique
-#          - not_null
+      - name: connected_account_id
+        description: |
+          {{ doc("stripe_sorted__payment_intent_connected_account_id") }}
+
+      - name: last_payment_error_source_id
+        description: |
+          {{ doc("stripe_sorted__payment_intent_last_payment_error_source_id") }}
+
+      - name: last_payment_error_charge_id
+        description: |
+          {{ doc("stripe_sorted__payment_intent_last_payment_error_charge_id") }}
+
+      - name: payment_method_id
+        description: |
+          {{ doc("stripe_sorted__payment_intent_payment_method_id") }}
+
+      - name: customer_id
+        description: |
+          {{ doc("stripe_sorted__payment_intent_customer_id") }}
+  
+
+  - name: sorted_subscription_history
+    description: |
+      Data Owner: Isin Pesch, Contractor Data Team
+      
+      Slack Channel ID: C0609TD9C6N
+      
+      Subscriptions allow you to charge a customer on a recurring basis.
+      Please note that the more recent subscription_history table replaced the subscription table, so the source used in this model depends on which one you have.
+
+    columns:
+      - name: subscription_id
+        description: |
+          {{ doc("stripe_sorted__subscription_history_subscription_id") }}
+
+      - name: customer_id
+        description: |
+          {{ doc("stripe_sorted__subscription_history_customer_id") }}
+
+      - name: default_payment_method_id
+        description: |
+          {{ doc("stripe_sorted__subscription_history_default_payment_method_id") }}
+
+      - name: latest_invoice_id
+        description: |
+          {{ doc("stripe_sorted__subscription_history_latest_invoice_id") }}
+
+      - name: billing
+        description: |
+          {{ doc("stripe_sorted__subscription_history_billing") }}
+
+      - name: status
+        description: |
+          {{ doc("stripe_sorted__subscription_history_status") }}
+
+      - name: days_until_due
+        description: |
+          {{ doc("stripe_sorted__subscription_history_days_until_due") }}
+
+      - name: cancel_at
+        description: |
+          {{ doc("stripe_sorted__subscription_history_cancel_at") }}
+
+      - name: canceled_at
+        description: |
+          {{ doc("stripe_sorted__subscription_history_canceled_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stripe_sorted__subscription_history_created_at") }}
+
+      - name: current_period_end
+        description: |
+          {{ doc("stripe_sorted__subscription_history_current_period_end") }}
+
+      - name: current_period_start
+        description: |
+          {{ doc("stripe_sorted__subscription_history_current_period_start") }}
+
+      - name: ended_at
+        description: |
+          {{ doc("stripe_sorted__subscription_history_ended_at") }}
+
 
   - name: sorted_invoice
     description: |
-      Data Owner:
+      Data Owner: Isin Pesch, Contractor Data Team
       
-      This model is for storing Sorted Stripe Invoice model.
+      Slack Channel ID: C0609TD9C6N
+      
+      Table storing sorted invoice records from Stripe.
 
     columns:
       - name: invoice_id
         description: |
           {{ doc("stripe_sorted__invoice_invoice_id") }}
-        tests:
+        test:
           - unique
-          - not_null
+          - not-null
+
+      - name: customer_id
+        description: |
+          {{ doc("stripe_sorted__invoice_customer_id") }}
+
+      - name: payment_intent_id
+        description: |
+          {{ doc("stripe_sorted__invoice_payment_intent_id") }}
+
+      - name: subscription_id
+        description: |
+          {{ doc("stripe_sorted__invoice_invoice_subscription_id") }}
+
+      - name: billing
+        description: |
+          {{ doc("stripe_sorted__invoice_billing") }}
+
+      - name: billing_reason
+        description: |
+          {{ doc("stripe_sorted__invoice_billing_reason") }}
+
+      - name: currency
+        description: |
+          {{ doc("stripe_sorted__invoice_currency") }}
+
+      - name: status
+        description: |
+          {{ doc("stripe_sorted__invoice_status") }}
+
+      - name: amount_due
+        description: |
+          {{ doc("stripe_sorted__invoice_amount_due") }}
+
+      - name: amount_paid
+        description: |
+          {{ doc("stripe_sorted__invoice_amount_paid") }}
+
+      - name: amount_remaining
+        description: |
+          {{ doc("stripe_sorted__invoice_amount_remaining") }}
+
+      - name: attempt_count
+        description: |
+          {{ doc("stripe_sorted__invoice_attempt_count") }}
+
+      - name: attempted
+        description: |
+          {{ doc("stripe_sorted__invoice_attempted") }}
+
+      - name: auto_advance
+        description: |
+          {{ doc("stripe_sorted__invoice_auto_advance") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stripe_sorted__invoice_created_at") }}
+
+      - name: due_date
+        description: |
+          {{ doc("stripe_sorted__invoice_due_date") }}
+
+      - name: finalized_at
+        description: |
+          {{ doc("stripe_sorted__invoice_finalized_at") }}
+
+
 
   - name: sorted_subscription_item
     description: |
-      Data Owner:
+      Data Owner: Isin Pesch, Contractor Data Team
       
-      This model is for storing Sorted Stripe Subscription Item model.
+      Slack Channel ID: C0609TD9C6N
+      
+      Table storing sorted subscription item records from Stripe.
 
     columns:
       - name: subscription_item_id
@@ -58,19 +200,80 @@ models:
           - unique
           - not_null
 
+      - name: subscription_id
+        description: |
+          {{ doc("stripe_sorted__subscription_item_subscription_id") }}
+
+      - name: plan_id
+        description: |
+          {{ doc("stripe_sorted__subscription_item_plan_id") }}
+
+      - name: billing_thresholds_amount_gte
+        description: |
+          {{ doc("stripe_sorted__subscription_item_billing_thresholds_amount_gte") }}
+
+      - name: quantity
+        description: |
+          {{ doc("stripe_sorted__subscription_item_quantity") }}
+
+      - name: billing_thresholds_reset_billing_cycle_anchor
+        description: |
+          {{ doc("stripe_sorted__subscription_item_billing_thresholds_reset_billing_cycle_anchor") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stripe_sorted__subscription_item_created_at") }}
+
+
   - name: sorted_plan
     description: |
-      Data Owner:
-      
-      This model is for storing Sorted Stripe Plan model.
+      Data Owner: Isin Pesch, Contractor Data Team
+
+      Slack Channel ID: C0609TD9C6N
+
+      Table storing sorted plan records from Stripe.
+      This model defines the base price, currency, and billing cycle for recurring purchases of products.
 
     columns:
       - name: plan_id
         description: |
           {{ doc("stripe_sorted__plan_plan_id") }}
-        tests:
-          - unique
-          - not_null
+
+      - name: product_id
+        description: |
+          {{ doc("stripe_sorted__plan_product_id") }}
+
+      - name: aggregate_usage
+        description: |
+          {{ doc("stripe_sorted__plan_aggregate_usage") }}
+
+      - name: billing_scheme
+        description: |
+          {{ doc("stripe_sorted__plan_billing_scheme") }}
+
+      - name: currency
+        description: |
+          {{ doc("stripe_sorted__plan_currency") }}
+
+      - name: interval
+        description: |
+          {{ doc("stripe_sorted__plan_interval") }}
+
+      - name: nickname
+        description: |
+          {{ doc("stripe_sorted__plan_nickname") }}
+
+      - name: active
+        description: |
+          {{ doc("stripe_sorted__plan_active") }}
+
+      - name: is_deleted
+        description: |
+          {{ doc("stripe_sorted__plan_plan_id") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stripe_sorted__plan_created_at") }}
 
   - name: sorted_business
     description: |

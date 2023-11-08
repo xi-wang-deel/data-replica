@@ -12,6 +12,10 @@ models:
 
     columns:
 
+      - name: evaluation_id
+        description: |
+          {{ doc("stg_playvox_deel_evaluations__evaluation_id") }}
+
       - name: zendesk_ticket_id
         description: |
           {{ doc("stg_playvox_deel_evaluations__zendesk_ticket_id") }}
@@ -56,37 +60,9 @@ models:
         description: |
           {{ doc("stg_playvox_deel_scorecards__name") }}
 
-      - name: section_name
+      - name: evaluation_general_feedback
         description: |
-          {{ doc("stg_playvox_deel_scorecards_sections__name") }}
-
-      - name: section_feedback
-        description: |
-          {{ doc("stg_playvox_deel_evaluations_answers__feedback") }}
-
-      - name: question_name
-        description: |
-          {{ doc("stg_playvox_deel_scorecards_questions__description") }}
-
-      - name: question_remediation_tip
-        description: |
-          {{ doc("stg_playvox_deel_scorecards_questions__tip") }}
-
-      - name: question_comment
-        description: |
-          {{ doc("stg_playvox_deel_evaluations_answers__comment") }}
-
-      - name: question_label
-        description: |
-          {{ doc("stg_playvox_deel__scorecards_answers__label") }}
-
-      - name: question_feedback
-        description: |
-          {{ doc("stg_playvox_deel_evaluations_answers__feedback") }}
-
-      - name: feedback
-        description: |
-          {{ doc("stg_playvox_deel_evaluations_answers__value") }}
+          {{ doc("stg_playvox_deel_evaluations__feedback") }}
 
       - name: agent_age
         description: |
@@ -107,22 +83,6 @@ models:
       - name: total_errors
         description: |
           {{ doc("stg_playvox_deel_evaluations__total_errors") }} 
-
-      - name: section_max_score
-        description: |
-          {{ doc("stg_playvox_deel_scorecards__max_score") }}
-
-      - name: section_overall_score
-        description: |
-          {{ doc("stg_playvox_deel_evaluations_answers__value") }}
-
-      - name: section_performance_percentage
-        description: |
-          {{ doc("stg_playvox_deel_evaluations_answers__value") }}
-
-      - name: question_score
-        description: |
-          {{ doc("stg_playvox_deel_evaluations_answers__value") }}
 
       - name: is_goal_achieved
         description: |

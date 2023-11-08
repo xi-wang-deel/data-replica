@@ -1,0 +1,77 @@
+version: 2
+
+models:
+
+  - name: playvox_deel__sections
+    description: |
+      Data Owner: Javier Gamboa
+      
+      Slack Channel ID: 
+      
+      Model Description: Table from with Playvox evaluations aggregated table.
+
+    columns:
+
+      - name: feedback_key
+        description: |
+          {{ doc("stg_playvox_deel_evaluations__distinct_key_column") }}
+
+      - name: zendesk_ticket_id
+        description: |
+          {{ doc("stg_playvox_deel_evaluations__zendesk_ticket_id") }}
+
+      - name: evaluation_id
+        description: |
+          {{ doc("stg_playvox_deel_evaluations__evaluation_id") }}
+
+      - name: scorecard_id
+        description: |
+          {{ doc("stg_playvox_deel_evaluations__scorecard_id") }}
+
+      - name: section_id
+        description: |
+          {{ doc("stg_playvox_deel_evaluations_answers__section_id") }}
+
+      - name: section_name
+        description: |
+          {{ doc("stg_playvox_deel_scorecards_sections__name") }}
+
+      - name: section_max_score
+        description: |
+          {{ doc("stg_playvox_deel_scorecards__max_score") }}
+
+      - name: question_id
+        description: |
+          {{ doc("stg_playvox_deel_evaluations_answers__question_id") }}
+
+      - name: answer_id
+        description: |
+          {{ doc("stg_playvox_deel_evaluations_answers__answer_id") }}
+
+      - name: question_name
+        description: |
+          {{ doc("stg_playvox_deel_scorecards_questions__description") }}
+
+      - name: question_max_score
+        description: |
+          {{ doc("stg_playvox_deel_scorecards__max_score") }}
+
+      - name: question_remediation_tip
+        description: |
+          {{ doc("stg_playvox_deel_scorecards_questions__tip") }}
+
+      - name: question_score
+        description: |
+          {{ doc("stg_playvox_deel_evaluations_answers__value") }}
+
+      - name: question_comment
+        description: |
+          {{ doc("stg_playvox_deel_evaluations_answers__comment") }}
+
+      - name: question_label
+        description: |
+          {{ doc("stg_playvox_deel__scorecards_answers__label") }}
+
+      - name: question_feedback
+        description: |
+          {{ doc("stg_playvox_deel_evaluations_answers__feedback") }}

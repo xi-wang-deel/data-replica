@@ -15,6 +15,9 @@ include: "../views/dbt_eor/*.view.lkml"
 include: "../views/dbt_contracts/*.view.lkml"
 include: "../views/dbt_product/core_payroll/*/*.view.lkml"
 include: "../views/dbt_deel_employment/*.view.lkml"
+include: "../views/dbt_simplesat/*/*.view.lkml"
+
+
 
 ################
 #---EXPLORES---#
@@ -217,4 +220,15 @@ explore: fact_gp_payroll_cycles {
     sql_on: ${fact_gp_payroll_cycles.payroll_event_id} = ${dim_gp_client_input_files.payroll_event_external_id} ;;
   }
 
+}
+
+explore: dim_gp_countries {
+  label: "GP Country Metrics"
+
+  join: dim_gp_entities {
+    view_label: "GP Entities"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${dim_gp_entities.country_code} = ${dim_gp_countries.alpha_2};;
+  }
 }

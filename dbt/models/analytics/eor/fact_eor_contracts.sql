@@ -486,6 +486,7 @@ final as (
         ec.first_rejection_type,
         ec.first_rejection_reason,
         ec.first_rejection_message,
+        ec.first_rejection_at,
         ec.quote_responded_at,
         cae.quote_sent_to_client_at,
         ec.start_date,  -- ec.start_date subset of es.start_date

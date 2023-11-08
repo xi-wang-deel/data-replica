@@ -7,11 +7,14 @@ from airflow.operators.bash import BashOperator
 from airflow.operators.python import PythonOperator
 from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
 from fivetran_provider_async.operators import FivetranOperator
-from fivetran_provider_async.sensors import FivetranSensor
 
 from deel_custom_packages.operators.zendesk_utils import ZendeskApiOperator
 from deel_custom_packages.operators.playvox import PlayvoxOperator
-from deel_custom_packages.utils.slack_utils import slack_alert, send_task_failure_alert, send_dbt_failure_alert
+from deel_custom_packages.utils.slack_utils import (
+    slack_alert,
+    send_task_failure_alert,
+    send_dbt_failure_alert,
+)
 from deel_custom_packages.utils.dbt_utils import DBT_CONFIG
 from deel_custom_packages.utils.snowflake_utils import (
     check_table_duplicates,
@@ -57,7 +60,6 @@ dag = DAG(
     catchup=False,
 )
 
-fivetran_group = TaskGroup(group_id="fivetran", dag=dag)
 zd_audit_group = TaskGroup(group_id="zd_audits", dag=dag)
 zd_link_group = TaskGroup(group_id="zd_links", dag=dag)
 playvox_group = TaskGroup(group_id="playvox", dag=dag)
@@ -67,23 +69,12 @@ stage_zendesk = FivetranOperator(
     task_id="stage_zendesk",
     fivetran_conn_id="fivetran_conn",
     connector_id="peach_dispatched",
-    task_group=fivetran_group,
     execution_timeout=timedelta(minutes=60),
     dag=dag,
     on_failure_callback=send_task_failure_alert,
     deferrable=False,
 )
 
-zendesk_sensor = FivetranSensor(
-    task_id="zendesk_sensor",
-    fivetran_conn_id="fivetran_conn",
-    connector_id="peach_dispatched",
-    poke_interval=5,
-    execution_timeout=timedelta(minutes=60),
-    task_group=fivetran_group,
-    deferrable=False,
-    dag=dag,
-)
 
 zd_audits = ZendeskApiOperator(
     task_id="fetch_audit_history",
@@ -162,8 +153,7 @@ dbt_build = BashOperator(
     dag=dag,
     execution_timeout=timedelta(minutes=60),
     task_id="dbt_build",
-    bash_command=f"dbt --use-experimental-parser "
-    f"build -s tag:{tags} {DBT_CONFIG}",
+    bash_command=f"dbt --use-experimental-parser build -s tag:{tags} {DBT_CONFIG}",
     on_failure_callback=send_dbt_failure_alert,
 )
 
@@ -172,8 +162,7 @@ dbt_build_metrics = BashOperator(
     execution_timeout=timedelta(minutes=60),
     task_group=zd_metric_events_group,
     task_id="dbt_build",
-    bash_command=f"dbt --use-experimental-parser "
-    f"build -s tag:zendesk_metric_events {DBT_CONFIG}",
+    bash_command=f"dbt --use-experimental-parser build -s tag:zendesk_metric_events {DBT_CONFIG}",
     on_failure_callback=send_dbt_failure_alert,
 )
 
@@ -181,7 +170,7 @@ remove_duplicates = PythonOperator(
     dag=dag, task_id="remove_duplicates", python_callable=check_duplicate_step
 )
 
-stage_zendesk >> zendesk_sensor >> dbt_build
+stage_zendesk >> dbt_build
 zd_audits >> stage_audits >> remove_duplicates >> dbt_build
 zd_jira_links >> stage_links >> remove_duplicates >> dbt_build
 zd_metric_events >> stage_metric_events >> remove_duplicates >> dbt_build_metrics

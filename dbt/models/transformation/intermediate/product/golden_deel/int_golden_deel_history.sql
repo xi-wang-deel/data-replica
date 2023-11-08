@@ -6,7 +6,6 @@
     on_schema_change='append_new_columns',
     full_refresh = false,
     tags = ['weekly', 'product'],
-    persist_docs = {'relation': true, 'columns': true}
 ) }}
 
 

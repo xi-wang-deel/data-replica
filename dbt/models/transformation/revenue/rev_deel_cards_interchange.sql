@@ -14,7 +14,7 @@ with refunds as (
         listagg(card_transaction_id, ', ') as refunded_card_transaction_ids,
         sum(transaction_amount) as transaction_amount,
         sum(transaction_amount_usd) as transaction_amount_usd
-    from 
+    from
         {{ ref('rev_refunded_card_transactions') }}
     group by
         1, 2
@@ -36,7 +36,8 @@ transactions as (
             when r.refunded_card_transaction_ids is null then t.account_amount
         end as transaction_amount,
 
-        iff(r.refunded_card_transaction_ids is not null and r.transaction_currency = t.transaction_currency,
+        iff(
+            r.refunded_card_transaction_ids is not null and r.transaction_currency = t.transaction_currency,
             t.transaction_currency, t.account_currency  -- account_currency is always USD
         ) as transaction_currency,
 
@@ -48,10 +49,10 @@ transactions as (
         r.transaction_currency as refunded_currency,
         t.dbt_valid_from as valid_from
     from
-        {{ date_snapshot('card_transactions_snapshot', 'card_transaction_id') }} t
-        join {{ ref('stg_deel_cards__cards') }} c
+        {{ date_snapshot('card_transactions_snapshot', 'card_transaction_id') }} as t
+        inner join {{ ref('int_deel_card_cards') }} as c
             on t.card_id = c.card_id
-        left join refunds r
+        left join refunds as r
             on t.card_transaction_id = r.original_card_transaction_id
     where
         t.type = 'pos_tx'
@@ -62,9 +63,14 @@ transactions as (
 conversion_dates as (
     select
         t.card_transaction_id,
-        (select max(conversion_date) as mx from {{ ref('int_forex') }} where conversion_date <= t.created_at and to_currency = t.transaction_currency) as conversion_date
-    from transactions t
-    where 
+        (
+            select max(forex.conversion_date) as mx
+            from {{ ref('int_forex') }} as forex
+            where forex.conversion_date <= t.created_at and forex.to_currency = t.transaction_currency
+        )
+            as conversion_date
+    from transactions as t
+    where
         t.transaction_currency != 'USD'
         and t.transaction_amount > 0
 ),
@@ -79,20 +85,23 @@ base as (
         t.original_transaction_currency,
         t.transaction_amount,
         fx.fx_rate as fx_rate,
-        iff(t.refunded_card_transaction_ids is not null and t.transaction_currency != 'USD' and t.transaction_amount > 0,
-            t.transaction_amount / fx.fx_rate, t.transaction_amount) as transaction_amount_usd,
+        iff(
+            t.refunded_card_transaction_ids is not null and t.transaction_currency != 'USD' and t.transaction_amount > 0,
+            t.transaction_amount / fx.fx_rate, t.transaction_amount
+        ) as transaction_amount_usd,
         t.transaction_currency,
         t.refunded_amount_usd,
         t.refunded_amount,
         t.refunded_currency,
         t.valid_from
     from
-        transactions t
-        left join conversion_dates d
+        transactions as t
+        left join conversion_dates as d
             on t.card_transaction_id = d.card_transaction_id
-        left join {{ ref('int_forex') }} fx
-            on d.conversion_date = fx.conversion_date
-            and t.transaction_currency = fx.to_currency
+        left join {{ ref('int_forex') }} as fx
+            on
+                d.conversion_date = fx.conversion_date
+                and t.transaction_currency = fx.to_currency
     where
         t.transaction_amount != 0
 ),
@@ -122,18 +131,20 @@ final as (
 
         b.transaction_amount_usd * iff(b.transaction_amount_usd < 50, 0.0025, 0.0050) as total_interchange_usd,
         (b.transaction_amount_usd * iff(b.transaction_amount_usd < 50, 0.0025, 0.0050))
-             / ifnull(nullif(count(distinct m.team_id) over (partition by m.card_id), 0), 1) as amount_usd,
+        / coalesce(nullif(count(distinct m.team_id) over (partition by m.card_id), 0), 1) as amount_usd,
 
         (b.transaction_amount * iff(b.transaction_amount_usd < 50, 0.0025, 0.0050))
-             / ifnull(nullif(count(distinct m.team_id) over (partition by m.card_id), 0), 1) as amount,  -- local currency amount
+        / coalesce(nullif(count(distinct m.team_id) over (partition by m.card_id), 0), 1) as amount,  -- local currency amount
 
-        b.original_transaction_amount / ifnull(nullif(count(distinct m.team_id) over (partition by m.card_id), 0), 1) as original_transaction_amount_by_teams,
-        b.transaction_amount_usd / ifnull(nullif(count(distinct m.team_id) over (partition by m.card_id), 0), 1) as transaction_amount_usd_by_teams
+        b.original_transaction_amount
+        / coalesce(nullif(count(distinct m.team_id) over (partition by m.card_id), 0), 1) as original_transaction_amount_by_teams,
+        b.transaction_amount_usd / coalesce(nullif(count(distinct m.team_id) over (partition by m.card_id), 0), 1) as transaction_amount_usd_by_teams
     from
-        base b
-        left join {{ ref('base_team_card_mapping') }} m
-            on b.card_id = m.card_id
-            and b.created_at = m.date
+        base as b
+        left join {{ ref('base_team_card_mapping') }} as m
+            on
+                b.card_id = m.card_id
+                and b.created_at = m.date
 )
 
 select *

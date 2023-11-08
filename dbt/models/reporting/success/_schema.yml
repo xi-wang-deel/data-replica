@@ -251,17 +251,23 @@ models:
       - name: count_calls
         description: 'Number of calls started AFTER the course enrollment date'
 
-      - name: count_call_tracker
+      - name: count_calls_with_call_tracker
         description: 'Count of call tracker word usage (all phrases)'
 
-      - name: count_phrase
-        description: 'Count of phrases usage'
+      - name: count_call_tracker
+        description: 'Count of call tracker word usage'
 
       - name: count_opportunities_total
         description: 'Count of opportunities associated with the call records'
 
       - name: count_opportunities_won
         description: 'Count of WON opportunities associated with the call record'
+
+      - name: count_opportunities_total_with_call_tracker
+        description: 'Count of total opportunities associated with a call that has a call tracker count above 0'
+
+      - name: count_opportunities_won_with_call_tracker
+        description: 'Count of WON opportunities associated with a call record that has a call tracker count above 0'
 
       - name: is_course_required
         description: 'True/ False: Is this course required for this user’s segment?'

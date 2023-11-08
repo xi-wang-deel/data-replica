@@ -5,7 +5,6 @@
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'postgres_rds',
     tags = ['postgres_rds_dimensions', 'hourly', 'transform'],
-    persist_docs = {'relation': true, 'columns': true}
 ) }}
 
 --------- First Date CTEs --------------- todo: move this logic to transformation, blocked by lack contracts int_ file with organization
@@ -206,22 +205,6 @@ sales_crediting_window_input as ( -- DTSD-282
     group by 1
 ),
 
---------- Salesforce CTEs ---------------
-expected_contracts_from_opptys as (
-    select
-        account_id,
-        sum(expected_contractors) as sum_expected_contractors,
-        sum(expected_shield) as sum_expected_shield,
-        sum(expected_ftes) as sum_expected_ftes
-    from {{ ref('active_salesforce_opportunities') }}
-    where
-        expected_contractors > 0
-        or expected_shield > 0
-        or expected_ftes > 0
-    group by 1
-    order by 1
-),
-
 --------- Integration CTEs ---------------
 connected_integrations as (
     select
@@ -254,11 +237,11 @@ final as (
 
         -- IDs
         base_organization.organization_id,
-        sf_account_active_accounts.account_id,
-        sf_account_active_accounts.owner_id,
-        sf_account_active_accounts.csm_id,
-        sf_account_active_accounts.sf_onboarding_manager_id, -- OBM field CS
-        sf_account_active_accounts.main_poc_id as sf_main_poc_id,
+        salesforce_accounts.account_id,
+        salesforce_accounts.owner_id,
+        salesforce_accounts.csm_id,
+        salesforce_accounts.sf_onboarding_manager_id, -- OBM field CS
+        salesforce_accounts.sf_main_poc_id,
         base_organization.poc_profile_id,
         base_organization.organization_payment_terms_id,
 
@@ -270,25 +253,25 @@ final as (
         base_organization.type,
         base_organization.organization_admin_emails,
         base_organization.team_manager_emails,
-        sf_account_active_accounts.account_name,
-        sf_account_active_accounts.account_type,
-        sf_account_active_accounts.website,
-        sf_account_active_accounts.billing_country_code,
+        salesforce_accounts.account_name,
+        salesforce_accounts.account_type,
+        salesforce_accounts.website,
+        salesforce_accounts.billing_country_code,
         base_organization.legal_entity_country_code,
         base_organization.legal_entity_province,
         base_organization.legal_entity_city,
-        sf_account_active_accounts.source,
-        sf_account_active_accounts.company_segment,
-        coalesce(sf_account_active_accounts.company_size_segment, 'No SF Data') as company_size_segment,
-        sf_account_active_accounts.account_csm_segment, -- this is a segmenting specific to cs team
-        sf_account_active_accounts.industry as industry,
-        sf_owner_users.user_name as account_owner,
-        sf_owner_users.user_email as account_owner_email,
-        sf_onboarding_manager_users.user_name as sf_onboarding_manager_name,
-        sf_salesforce_csm_users.user_name as csm,
-        sf_salesforce_csm_users.user_email as csm_email,
-        alliance_source_active_accounts.account_name as alliance_account_name,
-        sf_alliance_manager_users.user_name as alliance_manager,
+        salesforce_accounts.source,
+        salesforce_accounts.company_segment,
+        coalesce(salesforce_accounts.company_size_segment, 'No SF Data') as company_size_segment,
+        salesforce_accounts.account_csm_segment, -- this is a segmenting specific to cs team
+        salesforce_accounts.industry as industry,
+        salesforce_accounts.account_owner,
+        salesforce_accounts.account_owner_email,
+        salesforce_accounts.sf_onboarding_manager_name,
+        salesforce_accounts.csm,
+        salesforce_accounts.csm_email,
+        salesforce_accounts.alliance_account_name,
+        salesforce_accounts.alliance_manager,
         base_organization.financial_poc_full_name,
         base_organization.financial_poc_email,
         base_organization.poc_first_name,
@@ -296,54 +279,14 @@ final as (
         base_organization.poc_email,
         base_organization.poc_phone_number,
         salesforce_accounts.credit_control_email,
-        sf_account_active_accounts.cs_customer_tier,
-        sf_account_active_accounts.main_poc_territory,
-        sf_account_active_accounts.sf_onboarding_status,
-        sf_account_active_accounts.sf_stage,
+        salesforce_accounts.cs_customer_tier,
+        salesforce_accounts.main_poc_territory,
+        salesforce_accounts.sf_onboarding_status,
+        salesforce_accounts.sf_stage,
         base_organization.netx_description,
         base_organization.netx_type,
         base_organization.netx_status,
-
-        -- TODO: Remove window functions
-        coalesce(
-            first_value(fact_inbound_leads.channel_first_touch)
-                over (partition by base_organization.organization_id order by fact_inbound_leads.created_date desc),
-            first_value(fact_outbound_leads.channel_first_touch)
-                over (partition by base_organization.organization_id order by fact_outbound_leads.created_date desc)
-        ) as marketing_channel_first,
-        coalesce(
-            first_value(fact_inbound_leads.channel_last_touch)
-                over (partition by base_organization.organization_id order by fact_inbound_leads.created_date desc),
-            first_value(fact_outbound_leads.channel_last_touch)
-                over (partition by base_organization.organization_id order by fact_outbound_leads.created_date desc)
-        ) as marketing_channel_last,
-        coalesce(
-            first_value(fact_inbound_leads.campaign_first_touch)
-                over (partition by base_organization.organization_id order by fact_inbound_leads.created_date desc),
-            first_value(fact_outbound_leads.campaign_first_touch)
-                over (partition by base_organization.organization_id order by fact_outbound_leads.created_date desc)
-        ) as marketing_campaign_first,
-        coalesce(
-            first_value(fact_inbound_leads.campaign_last_touch)
-                over (partition by base_organization.organization_id order by fact_inbound_leads.created_date desc),
-            first_value(fact_outbound_leads.campaign_last_touch)
-                over (partition by base_organization.organization_id order by fact_outbound_leads.created_date desc)
-        ) as marketing_campaign_last,
-        coalesce(
-            first_value(fact_inbound_leads.ad_first_touch)
-                over (partition by base_organization.organization_id order by fact_inbound_leads.created_date desc),
-            first_value(fact_outbound_leads.ad_first_touch)
-                over (partition by base_organization.organization_id order by fact_outbound_leads.created_date desc)
-        ) as marketing_ad_first,
-        coalesce(
-            first_value(fact_inbound_leads.ad_last_touch)
-                over (partition by base_organization.organization_id order by fact_inbound_leads.created_date desc),
-            first_value(fact_outbound_leads.ad_last_touch)
-                over (partition by base_organization.organization_id order by fact_outbound_leads.created_date desc)
-        ) as marketing_ad_last,
-        first_value(salesforce_model.shared_partner_ref_code) ignore nulls
-            over (partition by base_organization.organization_id order by salesforce_model.opportunity_created_date asc)
-            as partner_ref_code,
+        salesforce_accounts.partner_ref_code,
 
         -- Numbers
         datediff('months', base_organization.first_payment_date_including_deposits, current_date()) as org_age_in_months,
@@ -366,11 +309,9 @@ final as (
         contracts_input.total_contracts_ever,
         contracts_input.total_eor_contracts_ever,
         contracts_input.total_contracts_ever_w_work_visa,
-        expected_contracts_from_opptys.sum_expected_contractors,
-        expected_contracts_from_opptys.sum_expected_shield,
-        expected_contracts_from_opptys.sum_expected_ftes,
         base_organization.netx_days_until_payment_due,
         -- MRR
+        salesforce_accounts.account_initial_mrr,
         organization_revenues_monthly_previous.mrr_in_usd as sum_mrr,
         organization_revenues_monthly_previous.eor_mrr_in_usd as sum_eor_mrr,
         organization_revenues_monthly_previous.milestone_mrr_in_usd as sum_milestone_mrr,
@@ -442,7 +383,7 @@ final as (
         base_organization.first_due_date,
         base_organization.ea_redlining_enabled_date,
         base_organization.msa_client_first_signature_timestamp,
-        sf_account_active_accounts.target_first_payment_date as pts_target_first_payment_date,
+        salesforce_accounts.target_first_payment_date as pts_target_first_payment_date,
         base_organization.churn_predicted_at,
         coalesce(first_date_for_organization.first_org_date, base_organization.created_at) as created_date,
         -- Timestamps - Product Activation
@@ -455,26 +396,6 @@ final as (
         -- Semi Structured Data
 
     from {{ ref('base_organization') }} as base_organization
-        left join {{ ref('stg_deel_public__salesforce_accounts') }} as salesforce_accounts
-            on base_organization.organization_id = salesforce_accounts.organization_id
-        left join {{ ref('active_salesforce_accounts') }} as sf_account_active_accounts
-            on salesforce_accounts.sf_account_id = sf_account_active_accounts.account_id
-        left join {{ ref('active_salesforce_accounts') }} as alliance_source_active_accounts
-            on sf_account_active_accounts.alliance_source_account_id = alliance_source_active_accounts.account_id
-        left join {{ ref('active_salesforce_users') }} as sf_alliance_manager_users
-            on sf_account_active_accounts.alliance_manager_id = sf_alliance_manager_users.user_id
-        left join {{ ref('active_salesforce_users') }} as sf_owner_users
-            on sf_account_active_accounts.owner_id = sf_owner_users.user_id
-        left join {{ ref('active_salesforce_users') }} as sf_salesforce_csm_users
-            on sf_account_active_accounts.csm_id = sf_salesforce_csm_users.user_id
-        left join {{ ref('active_salesforce_users') }} as sf_onboarding_manager_users
-            on sf_account_active_accounts.sf_onboarding_manager_id = sf_onboarding_manager_users.user_id
-        left join {{ ref('salesforce_model') }} as salesforce_model
-            on sf_account_active_accounts.account_id = salesforce_model.account_id
-        left join {{ ref('fact_inbound_leads') }} as fact_inbound_leads
-            on salesforce_model.opportunity_id = fact_inbound_leads.opportunity_id
-        left join {{ ref('fact_outbound_leads') }} as fact_outbound_leads
-            on salesforce_model.opportunity_id = fact_outbound_leads.opportunity_id
         left join first_date_for_organization
             on
                 base_organization.organization_id = first_date_for_organization.organization_id
@@ -485,8 +406,6 @@ final as (
             on base_organization.organization_id = organization_saas_revenue_latest_6months.organization_id
         left join contracts_input
             on base_organization.organization_id = contracts_input.organization_id
-        left join expected_contracts_from_opptys
-            on sf_account_active_accounts.account_id = expected_contracts_from_opptys.account_id
         left join sales_crediting_window_input
             on base_organization.organization_id = sales_crediting_window_input.organization_id
         left join active_contract_stats
@@ -499,6 +418,8 @@ final as (
             on base_organization.organization_id = connected_integrations.organization_id
         left join org_ic_discount_end_dates
             on base_organization.organization_id = org_ic_discount_end_dates.organization_id
+        left join {{ ref('int_organization_salesforce') }} as salesforce_accounts
+            on base_organization.organization_id = salesforce_accounts.organization_id
 )
 
 select *

@@ -1,3 +1,5 @@
+-- fact_integrations.sql
+
 {{ config(
     materialized = "table",
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
@@ -7,13 +9,13 @@
 
 with integrations as (
     select *
-    from {{ ref('int_accounting_hr_sso_calendar_integrations_unioned') }}
+    from {{ ref('int_integrations') }}
 ),
 
 final as (
     select
         -- IDs
-        surrogate_key as integration_surrogate_key,
+        integration_surrogate_key,
         integration_id,
         creator_profile_id,
         organization_id,
@@ -37,6 +39,13 @@ final as (
         is_adjustment_pending_for_approval_enabled,
         is_contract_amendment_ready_to_sign_enabled,
         is_adjustment_contract_ready_to_sign_enabled,
+        is_integration_installed_and_not_deleted_and_not_activated_same_day,
+        is_integration_activated_and_not_deleted_same_day,
+        is_integration_installed_and_activated_and_not_deleted_same_day,
+        is_integration_installed_and_not_deleted_and_not_activated_same_week,
+        is_integration_activated_and_not_deleted_same_week,
+        is_integration_installed_and_activated_and_not_deleted_same_week,
+        is_orgs_most_recent_first_integration,
 
         -- Dates
         -- Timestamps

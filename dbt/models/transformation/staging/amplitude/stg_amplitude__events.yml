@@ -27,6 +27,10 @@ models:
           description: |
             {{ doc("stg_amplitude_events__session_id") }}
 
+        - name: _session_id
+          description: |
+            {{ doc("stg_amplitude_events__session_id") }}
+
         - name: profile_id
           description: |
             {{ doc("stg_amplitude_events__profile_id") }}
@@ -134,6 +138,22 @@ models:
         - name: agent_email
           description: |
             {{ doc("stg_amplitude_events__agent_email") }}
+
+        - name: prompt_type
+          description: |
+            {{ doc("stg_amplitude_events__prompt_type") }}
+
+        - name: category
+          description: |
+            {{ doc("stg_amplitude_events__category") }}
+
+        - name: event_area
+          description: |
+            {{ doc("stg_amplitude_events__event_area") }}
+
+        - name: event_action
+          description: |
+            {{ doc("stg_amplitude_events__event_action") }}
 
         - name: event_at
           description: |

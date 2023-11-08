@@ -5,7 +5,6 @@
     schema = 'success',
     unique_key = 'profile_latest_id',
     tags = ['daily'],
-    persist_docs = {'relation': true, 'columns': true}
 ) }}
 
 with int_cs_csat_typeform as (

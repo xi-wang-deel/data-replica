@@ -104,6 +104,48 @@ view: fact_integrations {
     sql: ${TABLE}."IS_ADJUSTMENT_CONTRACT_READY_TO_SIGN_ENABLED" ;;
   }
 
+  dimension: is_integration_installed_and_not_deleted_and_not_activated_same_day {
+    type: yesno
+    sql: ${TABLE}."IS_INTEGRATION_INSTALLED_AND_NOT_DELETED_AND_NOT_ACTIVATED_SAME_DAY" ;;
+    description: "Whether or not the integration was installed and not deleted and not activated during the same day"
+  }
+
+  dimension: is_integration_activated_and_not_deleted_same_day {
+    type: yesno
+    sql: ${TABLE}."IS_INTEGRATION_ACTIVATED_AND_NOT_DELETED_SAME_DAY" ;;
+    description: "Whether or not the integration was activated and not deleted during the same day"
+  }
+
+  dimension: is_integration_installed_and_activated_and_not_deleted_same_day {
+    type: yesno
+    sql: ${TABLE}."IS_INTEGRATION_INSTALLED_AND_ACTIVATED_AND_NOT_DELETED_SAME_DAY" ;;
+    description: "Whether or not the integration was activated and installed and not deleted during the same day"
+  }
+
+  dimension: is_integration_installed_and_not_deleted_and_not_activated_same_week {
+    type: yesno
+    sql: ${TABLE}."IS_INTEGRATION_INSTALLED_AND_NOT_DELETED_AND_NOT_ACTIVATED_SAME_WEEK" ;;
+    description: "Whether or not the integration was installed and not deleted and not activated during the same week"
+  }
+
+  dimension: is_integration_activated_and_not_deleted_same_week {
+    type: yesno
+    sql: ${TABLE}."IS_INTEGRATION_ACTIVATED_AND_NOT_DELETED_SAME_WEEK" ;;
+    description: "Whether or not the integration was activated and not deleted during the same week"
+  }
+
+  dimension: is_integration_installed_and_activated_and_not_deleted_same_week {
+    type: yesno
+    sql: ${TABLE}."IS_INTEGRATION_INSTALLED_AND_ACTIVATED_AND_NOT_DELETED_SAME_WEEK" ;;
+    description: "Whether or not the integration was activated and installed and not deleted during the same week"
+  }
+
+  dimension: is_orgs_most_recent_first_integration {
+    type: yesno
+    sql: ${TABLE}."IS_ORGS_MOST_RECENT_FIRST_INTEGRATION" ;;
+    description: "Whether or not the integration is the organization's most recent first integration (installed and not deleted ever)"
+  }
+
   dimension: time_to_activation_minute {
     type: number
     sql: ${TABLE}."TIME_TO_ACTIVATION_MINUTE" ;;

@@ -43,7 +43,7 @@ final as (
         -- Semi-structured data
 
     from
-        {{ ref('stg_deel_cards__cards') }} as c
+        {{ ref('int_deel_card_cards') }} as c
         left join approved_card_transactions as apc
             on c.card_id = apc.card_card_id
 )

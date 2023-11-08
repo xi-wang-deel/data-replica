@@ -21,3 +21,4 @@ sources:
       - name: jira_users
       - name: revops_sales_targets
       - name: big_dot_course_activity
+      - name: paid_channels_budget_target

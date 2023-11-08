@@ -323,3 +323,7 @@ explore: tmp_salesforce_activities {
       and ${salesforce_opportunities.opportunity_created_date} = ${opportunity_sdr_owner_opportunity_creation.partition_date};;
   }
 }
+
+explore: paid_channels_targets {
+    hidden: yes
+}

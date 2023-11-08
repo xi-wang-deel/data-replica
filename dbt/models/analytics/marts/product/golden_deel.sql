@@ -6,7 +6,6 @@
     schema = 'product',
     unique_key = 'organization_id',
     tags = ['daily', 'product'],
-    persist_docs = {'relation': true, 'columns': true}
 ) }}
 
 

@@ -11,7 +11,7 @@ include: "../views/dbt_jira/*/*.view.lkml"
 include: "../views/dbt_sales/*.view.lkml"
 include: "../views/dbt_zendesk/*/*.view.lkml"
 include: "../views/dbt_zendesk/chat_loads/*.view.lkml"
-include: "../views/dbt_zendesk/playvox/*.view.lkml"
+include: "../views/dbt_playvox/*/*.view.lkml"
 
 ################
 #---EXPLORES---#
@@ -316,11 +316,19 @@ explore: fact_jira_issues {
     relationship: many_to_one
   }
 
+ #join: playvox_deel__evaluations {
+ #  from: playvox_deel__evaluations
+ #  view_label: "Playvox"
+ #  type: left_outer
+ #  sql_on: ${playvox_deel__evaluations.zendesk_ticket_id} = ${tickets.id} ;;
+ #  relationship: one_to_one
+ #}
+
   join: evaluations {
     from: evaluations
     view_label: "Playvox"
     type: left_outer
-    sql_on: ${evaluations.jira_issue_key} = ${fact_jira_issues.issue_key} ;;
+    sql_on: ${evaluations.zendesk_ticket_id} = ${tickets.id} ;;
     relationship: one_to_one
   }
 
@@ -338,8 +346,8 @@ explore: fact_jira_issues {
     view_label: "Playvox"
     type: left_outer
     sql_on: ${questions.evaluation_id} = ${sections.evaluation_id}
-            and ${questions.scorecard_id} = ${sections.scorecard_id}
-            and ${questions.section_id} = ${sections.section_id} ;;
+           and ${questions.scorecard_id} = ${sections.scorecard_id}
+           and ${questions.section_id} = ${sections.section_id} ;;
     relationship: one_to_many
   }
 
@@ -351,6 +359,7 @@ explore: fact_jira_issues {
       and ${feedbacks.answer_id} = ${questions.answer_id} ;;
     relationship: one_to_many
   }
+
 
 }
 

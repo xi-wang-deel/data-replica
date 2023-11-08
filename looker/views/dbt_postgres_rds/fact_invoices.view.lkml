@@ -364,6 +364,18 @@ view: fact_invoices {
     sql: ${TABLE}."ORGANIZATION_ID" ;;
   }
 
+  dimension: recipient_legal_entity_id {
+    type: number
+    sql: ${TABLE}."RECIPIENT_LEGAL_ENTITY_ID" ;;
+    description: "Id on legal entity to which an invoice was issued."
+  }
+
+  dimension: sender_legal_entity_id {
+    type: number
+    sql: ${TABLE}."SENDER_LEGAL_ENTITY_ID" ;;
+    description: "Id on legal entity that issued an invoice."
+  }
+
   dimension_group: paid {
     type: time
     timeframes: [

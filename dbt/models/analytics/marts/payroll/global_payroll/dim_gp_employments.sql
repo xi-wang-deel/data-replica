@@ -3,8 +3,8 @@
 {{ config(
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = 'product',
-    tags = ['hourly', 'product']
+    schema = 'payroll',
+    tags = ['hourly']
 ) }}
 
 with gp_employments as (
@@ -64,6 +64,7 @@ gp_contracts as (
         fc.contract_oid,
         fc.contractor_profile_id,
         fc.status,
+        fc.people_list_status,
         fc.organization_id,
         fc.name,
         o.onboarding_completed_at,
@@ -92,6 +93,7 @@ final as (
         /* custom logic in upstream model to reflect gp contract status in reality based on payroll events
            to be replaced by original contract status in contracts table after product fixes the gap */
         gp_employments.actual_contract_status,
+        gp_contracts.people_list_status,
         gp_contracts.name as name,
         gp_employments.employee_number,
         gp_employments.email_type,

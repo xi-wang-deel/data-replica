@@ -612,7 +612,7 @@ view: +fact_jira_issues {
     type: string
     label: "Stakeholder Label Array"
     group_label: "GTM"
-    sql: CASE WHEN ISSUE_TYPE = 'GTM Task' then LABELS_ARRAY[0]::string end;;
+    sql: CASE WHEN ${issue_type} = 'GTM Task' then ${label_tag} end;;
     description: "The tickets stakeholder category - only relates to GTM project."
   }
 

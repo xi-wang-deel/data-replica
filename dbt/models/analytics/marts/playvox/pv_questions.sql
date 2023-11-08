@@ -3,7 +3,6 @@
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = "playvox",
     tags = ["playvox"],
-    persist_docs={"relation": true, "columns": true}
 ) }}
 
 with feedback_aggregated_by_question as (

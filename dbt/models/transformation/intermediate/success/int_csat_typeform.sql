@@ -5,18 +5,17 @@
     schema = 'success',
     unique_key = 'unique_record_id',
     tags = ['daily'],
-    persist_docs = {'relation': true, 'columns': true}
 ) }}
 
 with typeform_api_data as (
     select *
     from {{ ref('stg_typeform_deel__api_data') }}
     where endpoint in (
-            'dMKUxHlw',
-            'fiTacGjM',
-            'mgUwvsKu',
-            'dkXv5BrB',
-            'mChFUBrz'
+        'dMKUxHlw',
+        'fiTacGjM',
+        'mgUwvsKu',
+        'dkXv5BrB',
+        'mChFUBrz'
     ) -- filter to only include intended surveys
 ),
 
@@ -34,7 +33,6 @@ final as (
         case
             when tad.country_name is not null
                 then {{ dbt_utils.surrogate_key(['tad.organization_id', 'tad.country_name']) }}
-            else null
         end as org_country_key,
         tad.profile_id,
         dtq.question_id,
@@ -73,7 +71,7 @@ final as (
         -- JSON
     from typeform_api_data as tad
         left join dim_typeform_questions as dtq
-            on dtq.question_id = tad.question_id
+            on tad.question_id = dtq.question_id
 )
 
 select *

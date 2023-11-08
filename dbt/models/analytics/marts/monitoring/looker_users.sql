@@ -4,7 +4,8 @@
     materialized = 'table',
     schema = 'admin',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    tags = ['daily']
+    tags = ['daily'],
+    persist_docs = {'relation': true, 'columns': true}
 ) }}
 
 ----------------------
@@ -62,9 +63,10 @@ final as ( -- join user data with the highest priced role info
         urp.highest_value_role_name,
 
         -- Numbers
-        urp.highest_value_role_price,
+        iff(u.is_embedded_user = true, 37.48, urp.highest_value_role_price) as highest_value_role_price,
 
         -- Booleans
+        u.is_embedded_user,
         u.is_disabled,
         u.is_mgmt,
         u.has_api_credentials,

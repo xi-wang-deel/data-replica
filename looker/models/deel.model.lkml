@@ -27,7 +27,9 @@ include: "../views/dbt_product/global_payroll/*/*.view.lkml"
 include: "../views/dbt_machine_learning/fincrime_risk_scoring_contractor.view.lkml"
 include: "../views/dbt_deel_extra/base/*.view.lkml"
 include: "../views/dbt_deel_extra/refined/*.view.lkml"
-#include: "../views/dbt_zendesk/*.view.lkml"
+include: "../views/dbt_simplesat/*/*.view.lkml"
+
+
 
 ################
 #---EXPLORES---#
@@ -325,21 +327,21 @@ explore: fact_contracts {
     sql_on: ${fact_eor_contracts.eor_id} = ${dim_eors.eor_id} ;;
   }
 
-  join: simplesat_hrx_nps_contractor_surveys {
-    view_label: "Contractor NPS Surveys"
-    from: simplesat_hrx_nps_surveys
-    type: left_outer
-    sql_on: ${simplesat_hrx_nps_contractor_surveys.customer_email} = ${contractor.email} ;;
-    relationship: many_to_one
-  }
+ join: simplesat_hrx_nps_contractor_surveys {
+   view_label: "Contractor NPS Surveys"
+   from: simplesat_hrx_nps_surveys
+   type: left_outer
+   sql_on: ${simplesat_hrx_nps_contractor_surveys.customer_email} = ${contractor.email} ;;
+   relationship: many_to_one
+ }
 
-  join: simplesat_hrx_nps_client_surveys {
-    view_label: "Client NPS Surveys"
-    from: simplesat_hrx_nps_surveys
-    type: left_outer
-    sql_on: ${simplesat_hrx_nps_client_surveys.customer_email} = ${client.email} ;;
-    relationship: many_to_one
-  }
+ join: simplesat_hrx_nps_client_surveys {
+   view_label: "Client NPS Surveys"
+   from: simplesat_hrx_nps_surveys
+   type: left_outer
+   sql_on: ${simplesat_hrx_nps_client_surveys.customer_email} = ${client.email} ;;
+   relationship: many_to_one
+ }
 
   join: i9_sections_1 {
     from: i9_sections_1
@@ -492,6 +494,20 @@ explore: child_invoices {
     sql_on: ${child_invoices.invoice_id} = ${fact_hourly_report.invoice_id} ;;
     relationship: one_to_many
   }
+
+  join: sender_legal_entity_details {
+    from: dim_legal_entity
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${child_invoices.sender_legal_entity_id} = ${sender_legal_entity_details.legal_entity_id} ;;
+  }
+
+  join: recipient_legal_entity_details {
+    from: dim_legal_entity
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${child_invoices.recipient_legal_entity_id} = ${recipient_legal_entity_details.legal_entity_id} ;;
+  }
 }
 
 explore: fact_payment_requests {
@@ -619,6 +635,20 @@ explore: parent_invoices {
     type: left_outer
     relationship: many_to_one
     sql_on: ${invoice_payments_transactions.payments_transaction_id} = ${payment_transactions.payment_transaction_id} ;;
+  }
+
+  join: sender_legal_entity_details {
+    from: dim_legal_entity
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${parent_invoices.sender_legal_entity_id} = ${sender_legal_entity_details.legal_entity_id} ;;
+  }
+
+  join: recipient_legal_entity_details {
+    from: dim_legal_entity
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${parent_invoices.recipient_legal_entity_id} = ${recipient_legal_entity_details.legal_entity_id} ;;
   }
 }
 
@@ -1232,6 +1262,19 @@ explore: fact_invoices {
     relationship: one_to_one
   }
 
+  join: sender_legal_entity_details {
+    from: dim_legal_entity
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_invoices.sender_legal_entity_id} = ${sender_legal_entity_details.legal_entity_id} ;;
+  }
+
+  join: recipient_legal_entity_details {
+    from: dim_legal_entity
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_invoices.recipient_legal_entity_id} = ${recipient_legal_entity_details.legal_entity_id} ;;
+  }
 }
 
 
@@ -1393,6 +1436,8 @@ explore: deel_abandoned_contracts {
 }
 
 explore: share_authorizations {}
+
+explore: looker_users {}
 
 explore: fact_dbt_model_executions {
   hidden: yes

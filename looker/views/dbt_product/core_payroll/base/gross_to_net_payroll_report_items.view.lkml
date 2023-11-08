@@ -1,5 +1,5 @@
 view: gross_to_net_payroll_report_items {
-  sql_table_name: "DBT_CORE_PAYROLL"."GROSS_TO_NET_PAYROLL_REPORT_ITEMS" ;;
+  sql_table_name: "DBT_PAYROLL"."GROSS_TO_NET_PAYROLL_REPORT_ITEMS" ;;
 
   dimension: base_salary {
     type: string

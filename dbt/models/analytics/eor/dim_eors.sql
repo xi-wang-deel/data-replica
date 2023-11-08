@@ -96,6 +96,7 @@ final as (
         eor.is_auto_quote_validation_enabled,
         eor.signatory_position,
         eor.sample_ea_file_name,
+        eor.internal_name as eor_internal_name,
         -- EOR Profile details
         ep.eor_name,
         ep.eor_email,

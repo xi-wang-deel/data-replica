@@ -64,17 +64,13 @@ jobs:
           CHANGED_FILES: ${{ steps.changed-files.outputs.all_changed_files }}
         run: |               
           bash orchestration/python_lint/python_lint.sh
+
       - name: sql lint
-        env:
-          PYTHONPATH: ${{ github.workspace }}/orchestration
-          DBT_PROFILES_DIR: ${{ github.workspace }}/dbt
         run: |
-          touch "${{ env.PRIVATE_KEY_PATH }}"
-          chmod 777 "${{ env.PRIVATE_KEY_PATH }}"
-          echo "${{ env.DATA_PROD_DOPPLER_SNOWFLAKE_DRONE_USER_PRIVATE_KEY }}" >> "${{ env.PRIVATE_KEY_PATH }}"
           pip3 -q install -r orchestration/sql_lint/requirements.txt
-          python3 orchestration/sql_lint/SQLFluff.py
-          sh fluff.sh
+          diff-quality --violations sqlfluff --compare-branch origin/master
+        working-directory: ${{ github.workspace }}
+
       - name: dbt test
         env:
           PYTHONPATH: ${{ github.workspace }}/orchestration

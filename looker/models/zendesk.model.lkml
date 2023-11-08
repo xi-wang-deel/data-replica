@@ -15,6 +15,7 @@ include: "../views/dbt_jira/*/*.view.lkml"
 include: "../views/dbt_sales/*.view.lkml"
 include: "../views/dbt_zendesk/*/*.view.lkml"
 include: "../views/dbt_zendesk/playvox/*.view.lkml"
+include: "../views/dbt_playvox/*/*.view.lkml"
 
 ################
 #---EXPLORES---#
@@ -288,41 +289,49 @@ explore: tickets {
     relationship: one_to_many
   }
 
-  join: evaluations {
-    from: evaluations
-    view_label: "Playvox"
-    type: left_outer
-    sql_on: ${evaluations.zendesk_ticket_id} = ${tickets.id} ;;
-    relationship: one_to_one
-  }
+#  join: playvox_deel__evaluations {
+#    from: playvox_deel__evaluations
+#    view_label: "Playvox"
+#    type: left_outer
+#    sql_on: ${playvox_deel__evaluations.zendesk_ticket_id} = ${tickets.id} ;;
+#    relationship: one_to_one
+#  }
 
-  join: sections {
-    from: sections
-    view_label: "Playvox"
-    type: left_outer
-    sql_on: ${sections.evaluation_id} = ${evaluations.evaluation_id}
-      and ${sections.scorecard_id} = ${evaluations.scorecard_id};;
-    relationship: one_to_many
-  }
+ join: evaluations {
+   from: evaluations
+   view_label: "Playvox"
+   type: left_outer
+   sql_on: ${evaluations.zendesk_ticket_id} = ${tickets.id} ;;
+   relationship: one_to_one
+ }
 
-  join: questions {
-    from: questions
-    view_label: "Playvox"
-    type: left_outer
-    sql_on: ${questions.evaluation_id} = ${sections.evaluation_id}
-            and ${questions.scorecard_id} = ${sections.scorecard_id}
-            and ${questions.section_id} = ${sections.section_id} ;;
-    relationship: one_to_many
-  }
+ join: sections {
+   from: sections
+   view_label: "Playvox"
+   type: left_outer
+   sql_on: ${sections.evaluation_id} = ${evaluations.evaluation_id}
+     and ${sections.scorecard_id} = ${evaluations.scorecard_id};;
+   relationship: one_to_many
+ }
 
-  join: feedbacks {
-    from: feedbacks
-    view_label: "Playvox"
-    type: left_outer
-    sql_on: ${feedbacks.evaluation_id} = ${questions.evaluation_id}
-      and ${feedbacks.answer_id} = ${questions.answer_id} ;;
-    relationship: one_to_many
-  }
+ join: questions {
+   from: questions
+   view_label: "Playvox"
+   type: left_outer
+   sql_on: ${questions.evaluation_id} = ${sections.evaluation_id}
+           and ${questions.scorecard_id} = ${sections.scorecard_id}
+           and ${questions.section_id} = ${sections.section_id} ;;
+   relationship: one_to_many
+ }
+
+ join: feedbacks {
+   from: feedbacks
+   view_label: "Playvox"
+   type: left_outer
+   sql_on: ${feedbacks.evaluation_id} = ${questions.evaluation_id}
+     and ${feedbacks.answer_id} = ${questions.answer_id} ;;
+   relationship: one_to_many
+ }
 
   join: tickets_norah_history_fact{
     relationship: one_to_one

@@ -5,17 +5,16 @@
     materialized = 'view',
     schema = 'deel_eor_experience',
     tags = ['hourly'],
-    persist_docs = {'relation': true, 'columns': true}
   )
 }}
 
 with final as (
     select
 
-      --primary key
+        --primary key
         id as amendment_id,
 
-      --ids
+        --ids
         x_state_template_id,
         eor_contract_id,
         eor_sow_id,
@@ -24,7 +23,7 @@ with final as (
         requested_by as requested_by_client_id,
         active_eor_sow_id,
 
-      --strings
+        --strings
         job_title,
         scope,
         employee_nationality,
@@ -35,27 +34,27 @@ with final as (
         document_type,
         void_deadline_type,
 
-      --numerics
+        --numerics
         holidays,
         probation_period,
         salary,
         work_hours_per_week,
         sick_leave_days,
 
-      --booleans
+        --booleans
         is_hrx_action_needed,
 
-      --dates
+        --dates
         effective_date,
         start_date,
         end_date,
         void_deadline,
 
-      --timestamps
+        --timestamps
         created_at,
         updated_at,
 
-      --semi structured data
+        --semi structured data
         machine_instance,
         legal_context,
         rejection_context
