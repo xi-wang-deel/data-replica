@@ -52,6 +52,12 @@ set: standard_organization_drill {
     sql: ${TABLE}."ACCOUNT_ID" ;;
   }
 
+  dimension: gs_company_id {
+    type: string
+    hidden:  yes
+    sql: ${TABLE}.gs_company_id ;;
+  }
+
   dimension: owner_id {
     group_label: "1) Organization Dimensions"
     type: string

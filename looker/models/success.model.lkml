@@ -202,6 +202,42 @@ explore: rpt_net_revenue_retention_agg {
   }
 }
 
+explore: gainsight_success_plan {
+  label: "CS GS Integration (Testing)"
+  view_label: "Success Plan"
+  join: dim_salesforce_user {
+    view_label: "Success Plan Owner"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${gainsight_success_plan.owner_id} = ${dim_salesforce_user.gs_user_id} ;;
+  }
+  join: dim_organization {
+    view_label: "Success Plan Organization"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${gainsight_success_plan.company_id} = ${dim_organization.gs_company_id} ;;
+  }
+  join: gainsight_call_to_action {
+    view_label: "Call to Action"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${gainsight_success_plan.success_plan_id} = ${gainsight_call_to_action.success_plan_id} ;;
+    }
+  join: dim_salesforce_user_cta {
+    from: dim_salesforce_user
+    view_label: "Call to Action Owner"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${gainsight_call_to_action.owner_id} = ${dim_salesforce_user_cta.gs_user_id} ;;
+  }
+  join: gainsight_task {
+    view_label: "Task"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${gainsight_call_to_action.cta_id} = ${gainsight_task.cta_id} ;;
+    }
+}
+
 explore: rpt_big_dot_gtm_pipeline {
   label: "BigDOT GTM"
   view_label: "BigDOT GTM"
