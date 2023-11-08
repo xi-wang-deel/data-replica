@@ -14,6 +14,9 @@ models:
       - name: global_general_ledger_report_template_id
         description: |
           {{ doc("stg_deel_employment__global_ledger_report_templates__global_general_ledger_report_template_id") }}
+        tests:
+          - unique
+          - not_null
 
       - name: payroll_legal_entity_id
         description: |
