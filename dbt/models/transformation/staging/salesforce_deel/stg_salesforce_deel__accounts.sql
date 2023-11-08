@@ -13,6 +13,7 @@ with final as (
         id as account_id,
         try_to_numeric(deel_company_id_c) as organization_id,
         owner_id as account_owner_id,
+        sdr_owner_user_c as sdr_owner_id,
         onboarding_manager_account_owner_c as account_onboarding_manager_id,
         alliance_manager_c as account_alliance_manager_id,
         record_type_id,
@@ -48,6 +49,7 @@ with final as (
 
         -- Numerics
         initial_mrr_c as account_initial_mrr,
+        1.0 * pre_qualification_completion_score_c / 5 as pre_qualification_completion_score,
 
         -- Booleans
         is_reseller_c as is_reseller,

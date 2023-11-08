@@ -11,12 +11,8 @@ with accounts as (
     select * from {{ ref('stg_salesforce_deel__accounts') }}
 ),
 
-opportunities as (
-    select * from {{ ref('stg_salesforce_deel__opportunities') }}
-),
-
-contact_roles as (
-    select * from {{ ref('stg_salesforce_deel__opportunity_contact_roles') }}
+contacts as (
+    select * from {{ ref('stg_salesforce_deel__contacts') }}
 ),
 
 accounts_daily as (
@@ -27,14 +23,12 @@ partnership_managers as (
     select * from {{ ref('int_partnership_managers') }}
 ),
 
-contacts as (
+account_contacts as (
     select
-        opportunities.account_id,
-        count(distinct contact_roles.contact_id) as num_contacts
+        account_id,
+        count(contact_id) as num_contacts
     from
-        opportunities
-        inner join contact_roles
-            on opportunities.opportunity_id = contact_roles.opportunity_id
+        contacts
     group by 1
 ),
 
@@ -45,6 +39,7 @@ final as (
         accounts.organization_id,
         accounts.account_owner_id as account_owner_id_current,
         accounts_daily.account_owner_id as account_owner_id_account_creation,
+        accounts.sdr_owner_id,
         accounts_daily.account_onboarding_manager_id,
         accounts.account_alliance_manager_id,
         accounts.record_type_id,
@@ -71,7 +66,8 @@ final as (
 
         -- Numerics
         accounts.account_initial_mrr,
-        contacts.num_contacts,
+        account_contacts.num_contacts,
+        accounts.pre_qualification_completion_score,
 
         -- Booleans
         accounts.is_reseller,
@@ -81,12 +77,13 @@ final as (
     from
         accounts
         left join accounts_daily
-            on accounts.account_id = accounts_daily.account_id
-            and accounts.account_created_at::date = accounts_daily.partition_date
+            on
+                accounts.account_id = accounts_daily.account_id
+                and accounts.account_created_at::date = accounts_daily.partition_date
         left join partnership_managers
             on accounts.partner_account_id = partnership_managers.account_id
-        left join contacts
-            on accounts.account_id = contacts.account_id
+        left join account_contacts
+            on accounts.account_id = account_contacts.account_id
 )
 
 select * from final

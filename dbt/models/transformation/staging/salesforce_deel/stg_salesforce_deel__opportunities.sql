@@ -49,11 +49,6 @@ with final as (
         expected_contractors_c as num_expected_ic,
         expected_ftes_c as num_expected_eor,
         amount as expected_mrr,
-        iff(how_do_they_hire_manage_employees_c is not null, 1, 0) as how_do_they_hire_manage_employees_populated,
-        iff(what_are_their_main_challenges_c is not null, 1, 0) as what_are_their_main_challenges_populated,
-        iff(what_is_the_prospects_timeline_c is not null, 1, 0) as what_is_the_prospects_timeline_populated,
-        iff(pre_qualification_notes_populated_c, 1, 0) as pre_qualification_notes_populated,
-        iff(first_demo_date_c is not null, 1, 0) as first_demo_date_populated,
 
         -- Timestamps
         created_date as opportunity_created_at,
