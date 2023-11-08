@@ -6,6 +6,11 @@ view: dim_gp_employments {
     sql: ${TABLE}."ACTUAL_CONTRACT_STATUS" ;;
   }
 
+  dimension: people_list_status {
+    type: string
+    sql: ${TABLE}."PEOPLE_LIST_STATUS" ;;
+  }
+
   dimension: registration_lead_time {
     type: string
     sql: ${TABLE}."REGISTRATION_LEAD_TIME" ;;

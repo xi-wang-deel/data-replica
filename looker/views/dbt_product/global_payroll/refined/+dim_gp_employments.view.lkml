@@ -69,7 +69,7 @@ view: +dim_gp_employments {
   measure: count_overdue_onboardings {
     type: count_distinct
     sql: ${contract_oid} ;;
-    filters: [is_late_onboarding: "true"]
+    filters: [people_list_status: "onboarding_overdue"]
     drill_fields: [employment_drill_fields*]
   }
 
@@ -85,7 +85,7 @@ view: +dim_gp_employments {
     type: count_distinct
     sql: ${contract_oid} ;;
     description: "Number of contracts onboarding at this moment"
-    filters: [contract_status: "onboarding"]
+    filters: [people_list_status: "onboarding"]
     drill_fields: [employment_drill_fields*]
   }
 
@@ -93,15 +93,23 @@ view: +dim_gp_employments {
     type: count_distinct
     sql: ${contract_oid} ;;
     description: "Number of contracts in the onboarded status at this moment"
-    filters: [contract_status: "onboarded"]
+    filters: [people_list_status: "onboarded"]
     drill_fields: [employment_drill_fields*]
   }
 
   measure: count_active_contracts {
     type: count_distinct
     sql: ${contract_oid} ;;
-    filters: [actual_contract_status: "in_progress"]
-    description: "count of gp contracts that are in the current payroll cycle"
+    filters: [people_list_status: "active"]
+    description: "Count of contracts in an active status in People List"
+    drill_fields: [employment_drill_fields*]
+  }
+
+  measure: count_contracts_pending_invite {
+    type: count_distinct
+    sql: ${contract_oid} ;;
+    filters: [people_list_status: "pending_invite"]
+    description: "Count of contracts pending invite"
     drill_fields: [employment_drill_fields*]
   }
 
@@ -113,11 +121,11 @@ view: +dim_gp_employments {
     drill_fields: [employment_drill_fields*]
   }
 
-  measure: count_employees_at_risk_missing_onboarding_due_date {
+  measure: count_onboardings_at_risk {
     type: count_distinct
     sql: ${contract_oid} ;;
-    filters: [is_at_risk_missing_onboarding: "yes"]
-    description: "Count of distinct employment ID's where employee is at risk of missing onboarding deadline"
+    filters: [people_list_status: "onboarding_at_risk"]
+    description: "Count of distinct contract ID's where employee is at risk of missing onboarding deadline"
     drill_fields: [employment_drill_fields*]
   }
 
@@ -156,7 +164,7 @@ view: +dim_gp_employments {
   measure: pct_at_risk_missing_onboarding_due_date {
     type: number
     value_format_name: percent_1
-    sql: ${count_employees_at_risk_missing_onboarding_due_date} / ${count_contracts_onboarding} ;;
+    sql: ${count_onboardings_at_risk} / ${count_contracts_onboarding} ;;
     description: "Percent of employees in onboarding at risk of missing onboarding deadline."
     drill_fields: [employment_drill_fields*]
   }
