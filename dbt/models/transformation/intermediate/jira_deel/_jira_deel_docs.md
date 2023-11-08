@@ -927,6 +927,48 @@ Source: JIRA  - customfield_14082 -
 Business Owner: abdur.siddiqui@deel.com.
 {% enddocs %}
 
+{% docs int_jira_deel_issues__goisd_additional_score_1 %}
+GSC Service Desk: Additional Score 1 - 
+label: Additional Score 1 - 
+Source: JIRA  - customfield_14092 - 
+Business Owner: abdur.siddiqui@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__goisd_additional_score_2 %}
+GSC Service Desk: Additional Score 2 - 
+label: Additional Score 2 - 
+Source: JIRA  - customfield_14095 - 
+Business Owner: abdur.siddiqui@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__goisd_pto_start_date %}
+GOISD Service Desk: PTO Start Date - 
+label: GOISD - PTO Start Date - 
+Source: JIRA  - customfield_14025 - 
+Business Owner: marta.zyla@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__goisd_pto_end_date %}
+GOISD Service Desk: PTO End Date - 
+label: GOISD - PTO End Date - 
+Source: JIRA  - customfield_14026 - 
+Business Owner: marta.zyla@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__goisd_pto_days_requested %}
+GOISD Service Desk: Total number of days requested - 
+label: GOISD - Total number of days requested - 
+Source: JIRA  - customfield_14028 - 
+Business Owner: marta.zyla@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__goisd_pto_category %}
+GOISD Service Desk: PTO Category - 
+label: GOISD - PTO Category - 
+Source: JIRA  - customfield_14027 - 
+Business Owner: marta.zyla@deel.com.
+{% enddocs %}
+
 {% docs int_jira_deel_issues__ec_legal_watch_team %}
 EC Project: Legal Watch - Team - 
 label: Legal Watch - Team - 

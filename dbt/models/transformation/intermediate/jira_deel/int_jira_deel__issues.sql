@@ -63,7 +63,9 @@
                                 'customfield_14082', 'customfield_13790', 'customfield_13977', 'customfield_13976', 'customfield_13974',
                                'customfield_13975','customfield_13973', 'customfield_13318', 'customfield_12524', 'customfield_11189',
                                'customfield_11188', 'customfield_13984', 'customfield_13802', 'customfield_13800', 'customfield_13805',
-                              'customfield_13803', 'customfield_13801', 'customfield_10496') %}
+                              'customfield_13803', 'customfield_13801', 'customfield_10496', 'customfield_14092' , 'customfield_14095',
+                               'customfield_14025', 'customfield_14026', 'customfield_14028', 'customfield_14027'
+                              ) %}
 
 {% set oshd_subcategory_field_id_list = ('customfield_10463', 'customfield_10445', 'customfield_10446', 'customfield_10458', 'customfield_10439',
                                          'customfield_10460', 'customfield_10461', 'customfield_10440', 'customfield_10443', 'customfield_10462',
@@ -469,6 +471,13 @@ active_issue_field_history_fields as ( --retrieve all active_issue_field_history
         min(iff(active_fh.field_id = 'customfield_14080', active_fh.value, null)) as gsc_root_cause,
         min(iff(active_fh.field_id = 'customfield_14081', active_fh.value, null)) as gsc_team_to_action,
         min(iff(active_fh.field_id = 'customfield_14082', active_fh.value, null)) as gsc_status_of_the_request,
+        --GOISD ONB Internal Service Desk
+        min(iff(active_fh.field_id = 'customfield_14092', active_fh.value, null)) as goisd_additional_score_1,
+        min(iff(active_fh.field_id = 'customfield_14095', active_fh.value, null)) as goisd_additional_score_2,
+        min(iff(active_fh.field_id = 'customfield_14025', active_fh.value, null)) as goisd_pto_start_date,
+        min(iff(active_fh.field_id = 'customfield_14026', active_fh.value, null)) as goisd_pto_end_date,
+        min(iff(active_fh.field_id = 'customfield_14028', active_fh.value, null)) as goisd_pto_days_requested,
+        min(iff(active_fh.field_id = 'customfield_14027', field_opt.field_option_name, null)) as goisd_pto_category,
         --eor_compliance_project
         min(iff(active_fh.field_id = 'customfield_13790', field_opt.field_option_name, null)) as ec_legal_watch_team,
         min(iff(active_fh.field_id = 'customfield_13977', active_fh.value, null)) as ec_kt_due_date,
@@ -1094,6 +1103,13 @@ final as ( -- final to combine all CTEs
         aifhf.gsc_root_cause,
         aifhf.gsc_team_to_action,
         aifhf.gsc_status_of_the_request,
+        --GOISD_project
+        trim(aifhf.goisd_additional_score_1, '%') as goisd_additional_score_1,
+        trim(aifhf.goisd_additional_score_2, '%') as goisd_additional_score_2,
+        aifhf.goisd_pto_start_date,
+        aifhf.goisd_pto_end_date,
+        aifhf.goisd_pto_days_requested,
+        aifhf.goisd_pto_category,
         --eor_compliance_project
         aifhf.ec_legal_watch_team,
         aifhf.ec_kt_due_date,
