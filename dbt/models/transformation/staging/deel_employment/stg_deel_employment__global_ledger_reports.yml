@@ -11,16 +11,16 @@ models:
         This staging file is for preparing the employment.global_ledger_reports data for downstream data modeling. 
 
     columns:
-      - name: global_general_ledger_report_id
+      - name: gp_gl_report_id
         description: |
-          {{ doc("stg_deel_employment__global_ledger_reports__global_general_ledger_report_id") }}
+          {{ doc("stg_deel_employment__global_ledger_reports__gp_gl_report_id") }}
         tests:
           - not_null
           - unique
 
-      - name: global_general_ledger_report_template_id
+      - name: gp_gl_template_id
         description: |
-          {{ doc("stg_deel_employment__global_ledger_reports__global_general_ledger_report_template_id") }}
+          {{ doc("stg_deel_employment__global_ledger_reports__gp_gl_template_id") }}
 
       - name: payroll_legal_entity_id
         description: |

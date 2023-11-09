@@ -26,7 +26,7 @@ gp_gl_report as (
     select
         payroll_package_external_id,
         payroll_legal_entity_id,
-        global_general_ledger_report_template_id
+        gp_gl_template_id
     from {{ ref('stg_deel_employment__global_ledger_reports') }}
 ),
 
@@ -45,7 +45,7 @@ final as (
         packages.payroll_event_external_reference,
         packages.payroll_event_external_type,
         packages.icp_id,
-        gp_gl_report.global_general_ledger_report_template_id,
+        gp_gl_report.gp_gl_template_id,
 
         -- Strings
         packages.description,
