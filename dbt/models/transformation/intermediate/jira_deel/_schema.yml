@@ -755,6 +755,30 @@ models:
         description: |
           {{ doc("int_jira_deel_issues__gsc_status_of_the_request") }}
 
+      - name: goisd_additional_score_1
+        description: |
+          {{ doc("int_jira_deel_issues__goisd_additional_score_1") }}
+
+      - name: goisd_additional_score_2
+        description: |
+          {{ doc("int_jira_deel_issues__goisd_additional_score_2") }}
+
+      - name: goisd_pto_start_date
+        description: |
+          {{ doc("int_jira_deel_issues__goisd_pto_start_date") }}
+
+      - name: goisd_pto_end_date
+        description: |
+          {{ doc("int_jira_deel_issues__goisd_pto_end_date") }}
+
+      - name: goisd_pto_days_requested
+        description: |
+          {{ doc("int_jira_deel_issues__goisd_pto_days_requested") }}
+
+      - name: goisd_pto_category
+        description: |
+          {{ doc("int_jira_deel_issues__goisd_pto_category") }}
+
       - name: ec_legal_watch_team
         description: |
           {{ doc("int_jira_deel_issues__ec_legal_watch_team") }}

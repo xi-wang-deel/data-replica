@@ -633,7 +633,7 @@ models:
         description: |
           {{ doc("deel_public_equipments__lost_at") }}
 
-  - name: hofy_equipment
+  - name: hofy_equipments
     description: |
       Data Owner: Isin Pesch, Contractor Data Team
 

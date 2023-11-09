@@ -71,7 +71,8 @@ select
     opportunities.sales_qualified,
     opportunities.closed_won,
     prospects.downloads,
-    opportunities.forecasted_revenue,
+    opportunities.forecasted_revenue_total,
+    opportunities.forecasted_revenue_closed_won,
     opportunities.realized_revenue,
 
     -- Timestamps

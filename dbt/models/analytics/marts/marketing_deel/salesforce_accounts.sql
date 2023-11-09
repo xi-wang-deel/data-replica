@@ -15,6 +15,10 @@ contacts as (
     select * from {{ ref('stg_salesforce_deel__contacts') }}
 ),
 
+opportunities as (
+    select * from {{ ref('stg_salesforce_deel__opportunities') }}
+),
+
 accounts_daily as (
     select * from {{ ref('int_salesforce_accounts_daily') }}
 ),
@@ -29,6 +33,15 @@ account_contacts as (
         count(contact_id) as num_contacts
     from
         contacts
+    group by 1
+),
+
+account_opportunities as (
+    select
+        account_id,
+        count(opportunity_id) as num_opportunities
+    from
+        opportunities
     group by 1
 ),
 
@@ -67,6 +80,7 @@ final as (
         -- Numerics
         accounts.account_initial_mrr,
         account_contacts.num_contacts,
+        account_opportunities.num_opportunities,
         accounts.pre_qualification_completion_score,
 
         -- Booleans
@@ -84,6 +98,8 @@ final as (
             on accounts.partner_account_id = partnership_managers.account_id
         left join account_contacts
             on accounts.account_id = account_contacts.account_id
+        left join account_opportunities
+            on accounts.account_id = account_opportunities.account_id
 )
 
 select * from final

@@ -7,6 +7,18 @@ view: salesforce_accounts {
     sql: ${TABLE}."ACCOUNT_ALLIANCE_MANAGER_ID" ;;
   }
 
+  dimension: sdr_owner_id {
+    group_label: "IDs"
+    type: string
+    sql: ${TABLE}."SDR_OWNER_ID" ;;
+  }
+
+  dimension: num_opportunities {
+    type: number
+    sql: ${TABLE}."NUM_OPPORTUNITIES" ;;
+  }
+
+
   dimension: account_billing_country_name {
     type: string
     sql: ${TABLE}."ACCOUNT_BILLING_COUNTRY_NAME" ;;
@@ -28,6 +40,13 @@ view: salesforce_accounts {
     timeframes: [raw, time, date, week, month, quarter, year]
     sql: CAST(${TABLE}."ACCOUNT_CREATED_AT" AS TIMESTAMP_NTZ) ;;
   }
+
+  dimension: pre_qualification_completion_score {
+    type: string
+    sql: ${TABLE}."PRE_QUALIFICATION_COMPLETION_SCORE" ;;
+    value_format_name: percent_0
+  }
+
 
   dimension: account_csm_segment {
     type: string
@@ -150,7 +169,7 @@ view: salesforce_accounts {
   }
 
   dimension: num_contacts {
-    description: "Number of contacts associated with an opportunity on the account"
+    description: "Number of contacts associated with the account"
     type: number
     sql: ${TABLE}."NUM_CONTACTS" ;;
   }

@@ -13,5 +13,4 @@ Timestamp for when the file was deleted from the secure vault
 {% enddocs %}
 
 {% docs  deel_public_files__sv_deleted_by_id %}
-The id of the user or the profile which deleted the file from the secure vault
 {% enddocs %}

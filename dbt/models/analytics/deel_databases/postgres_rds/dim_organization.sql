@@ -210,6 +210,10 @@ connected_integrations as (
     select
         organization_id,
         min(activated_at)::date as min_integration_date,
+        min(iff(deleted_at is null, created_at, null)) as min_not_deleted_integration_installed_at,
+        min(iff(deleted_at is null, activated_at, null)) as min_not_deleted_integration_activated_at,
+        max(deleted_at) as max_integration_deleted_at,
+        max(iff(deleted_at is not null, activated_at, null)) as max_deleted_integration_activated_at,
         count(distinct integration_id) as ever_integrations_count,
         count(distinct iff(deleted_at is null, integration_id, null)) as integrations_count,
         count(distinct iff(activated_at is not null, integration_id, null)) as ever_integrations_activated_count,
@@ -392,7 +396,12 @@ final as (
         base_organization.global_payroll_last_enabled_at,
         base_organization.deel_engage_last_enabled_at,
         base_organization.deel_peo_last_enabled_at,
-        base_organization.deel_shield_last_enabled_at
+        base_organization.deel_shield_last_enabled_at,
+        -- Timestamps - Integrations
+        connected_integrations.min_not_deleted_integration_installed_at,
+        connected_integrations.min_not_deleted_integration_activated_at,
+        connected_integrations.max_integration_deleted_at,
+        connected_integrations.max_deleted_integration_activated_at
 
         -- Semi Structured Data
 

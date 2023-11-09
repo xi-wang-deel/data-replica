@@ -1,4 +1,4 @@
--- deel_hr_workflow_executions.sql
+-- deel_hr_hris_workflow_executions.sql
 
 {{
   config(

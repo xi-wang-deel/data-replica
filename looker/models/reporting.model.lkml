@@ -6,6 +6,7 @@ include: "../views/dbt_postgres_rds/*.view.lkml"
 # Specific includes, order alphabetically
 include: "../views/dbt_marketing/*.view.lkml"
 include: "../views/reporting/*.view.lkml"
+include: "../views/reporting/base/*.view.lkml"
 
 
 
@@ -27,6 +28,11 @@ explore: rpt_high_salary_contracts {
 explore: rpt_large_adhoc_payments {
   description: "One-off payments greater than $40k USD"
   label: "Large Ad Hoc Payments (> $40k USD)"
+}
+
+explore: rpt_pending_revenue_forecast {
+  description: "Predicts the monthly revenue that will be paid based on historic payments in order to know when we’re really behind vs when payments are just lagging."
+  label: "Revenue paid vs Predicted to be paid"
 }
 
 explore: rpt_deel_user_conversations {

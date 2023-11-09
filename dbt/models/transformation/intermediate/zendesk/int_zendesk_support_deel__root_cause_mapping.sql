@@ -1272,7 +1272,7 @@ select
                 'account__verifications__background_check__certn_application_flow',
                 'account__verifications__background_check__request'
             )
-            or ticket.custom_domain = 'verifications_domain'
+            or ticket.custom_domain = 'verification_domain'
             then 'Verification'
         when
             ticket_his.value in (

@@ -2,39 +2,11 @@ include: "/looker/views/dbt_marketing/base/tmp_salesforce_activities.view.lkml"
 view: +tmp_salesforce_activities {
 
 #######################
-#  CUSTOM DIMENSIONS  #
-#######################
-
-dimension: has_opportunity {
-  description: "True if the account has an associated opportunity"
-  type: yesno
-  sql: ${salesforce_opportunities.opportunity_id} is not null ;;
-}
-
-#######################
 #   CUSTOM MEASURES   #
 #######################
   measure: num_activities {
     description: "The number of Activites (events/calls) undertaken"
     type: count
-  }
-
-  measure: max_pre_qualification_fields_populated {
-    type: max
-    sql: ${salesforce_opportunities.avg_pre_qualification_fields_populated} ;;
-    value_format_name: percent_0
-  }
-
-  measure: min_pre_qualification_fields_populated {
-    type: min
-    sql: ${salesforce_opportunities.avg_pre_qualification_fields_populated} ;;
-    value_format_name: percent_0
-  }
-
-  measure: avg_pre_qualification_fields_populated {
-    type: average
-    sql: ${salesforce_opportunities.avg_pre_qualification_fields_populated} ;;
-    value_format_name: percent_0
   }
 
   measure: num_contacts {

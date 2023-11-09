@@ -49,8 +49,7 @@ select
     us_employee_employment_active_term.rate as salary,
     us_employee_employment_active_term.pay_currency as salary_currency,
     coalesce(eor_contract.start_date, es.late_start_date, c.effective_date) as employment_start_date,
-    coalesce(iff(tf.status != 'CANCELLED', tf.end_date, null), es.end_date, c.completion_date) as employment_end_date,
-    tf.status as termination_status,
+    coalesce(tf.end_date, es.end_date, c.completion_date) as employment_end_date,
     us_employee_bank_info.status as bank_information_status,
     case
         when us_employee_bank_info.data['A/C']::text is not null then 'A/C'
@@ -291,7 +290,10 @@ select
 from {{ ref('stg_deel_public__contract') }} as c
     left join {{ ref('stg_deel_public__eor_contracts') }} as eor_contract on c.contract_id = eor_contract.contract_id
     left join {{ ref('stg_deel_public_eor__eor_sow') }} as es on eor_contract.contract_id = es.eor_contract_id and es.status = 'ACTIVE'
-    left join {{ ref('stg_deel_eor_experience__termination_flows') }} as tf on eor_contract.contract_id = tf.eor_contract_id
+    left join {{ ref('stg_deel_eor_experience__termination_flows') }} as tf
+        on
+            eor_contract.contract_id = tf.eor_contract_id
+            and tf.status != 'CANCELLED'
     left join {{ ref('stg_deel_public__profile') }} as us_employee_profile on c.contractor_profile_id = us_employee_profile.profile_id
     left join {{ ref('stg_deel_public__hris_profiles') }} as hris_p on c.hris_profile_id = hris_p.hris_profile_id
     left join {{ ref('stg_deel_public__addresses') }} as hp_address on hris_p.address_id = hp_address.address_id
@@ -306,5 +308,6 @@ from {{ ref('stg_deel_public__contract') }} as c
             us_employee_profile.profile_id = us_employee_bank_info.payment_method_id
             and us_employee_bank_info.is_active_version = true
             and us_employee_bank_info.archived_at is null
+qualify row_number() over (partition by c.contract_id order by c.updated_at) = 1
 
 

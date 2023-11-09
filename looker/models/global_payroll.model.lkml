@@ -37,10 +37,16 @@ explore: dim_gp_employments {
     sql_on: ${dim_gp_employments.payroll_legal_entity_id} = ${dim_gp_entities.payroll_legal_entity_id} ;;
   }
 
+  join: fact_gp_organization {
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_gp_organization.organization_id} = ${dim_gp_entities.organization_id} ;;
+  }
+
   join: dim_organization {
     type: left_outer
     relationship: many_to_one
-    sql_on: ${dim_gp_entities.organization_id} = ${dim_organization.organization_id} ;;
+    sql_on: ${fact_gp_organization.organization_id} = ${dim_organization.organization_id} ;;
   }
 
   join: dim_profile {
