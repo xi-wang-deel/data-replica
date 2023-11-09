@@ -1865,7 +1865,7 @@ profiles_to_split_input as ( -- prevention in case base_profile_team_mapping wil
 
 final as (
     select distinct
-        revenue_union.revenue_date::date as revenue_date,
+        coalesce(manual_shift.shifted_revenue_date, revenue_union.revenue_date)::date as revenue_date,
         revenue_union.sales_revenue_date,
         revenue_union.revenue_stream_id,
         revenue_union.transaction_id,
@@ -1896,6 +1896,11 @@ final as (
         revenue_union.fx_rate,
         revenue_union.status,
         revenue_union.modification_category,
+        case
+            when manual_shift.invoice_id = revenue_union.invoice_id
+                and manual_shift.revenue_stream_id = revenue_union.revenue_stream_id then true
+            else false
+        end as is_revenue_switched,
         {{ dbt_utils.surrogate_key(
             ['revenue_union.transaction_id',
             'revenue_union.invoice_id',
@@ -1919,6 +1924,11 @@ final as (
                 and revenue_union.team_id is null
         left join {{ ref('stg_deel_public__teams') }} as teams
             on teams.team_id = coalesce(revenue_union.team_id, prof_split.team_id)
+        left join {{ ref('stg_deel_revenue__revenues_manual_shift') }} as manual_shift
+            on
+                manual_shift.invoice_id = revenue_union.invoice_id
+                and manual_shift.revenue_stream_id = revenue_union.revenue_stream_id
+
     where
         coalesce(revenue_union.profile_id, 0) != 122243 -- https://letsdeel.atlassian.net/browse/DR-1815
         and {{ filter_out_test_profile_id('revenue_union.profile_id') }} -- TODO: this should be only in one place before/after snapshot
