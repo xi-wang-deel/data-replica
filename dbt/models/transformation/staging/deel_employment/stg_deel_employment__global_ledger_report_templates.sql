@@ -11,7 +11,7 @@
 with final as (
     select
         -- IDs
-        id as global_general_ledger_report_template_id,
+        id as gp_gl_template_id,
         payroll_legal_entity_id,
 
         -- strings
@@ -19,7 +19,7 @@ with final as (
         posting_date as posting_date_type,
         file_generation_format,
         category,
-        name as gp_gl_report_template_name,
+        name as gp_gl_template_name,
 
         -- numerics
         -- booleans

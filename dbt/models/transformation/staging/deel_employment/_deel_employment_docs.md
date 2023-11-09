@@ -100,7 +100,7 @@ Timestamp of the last update of the GP General Ledger record
 
 # stg_deel_employment__global_ledger_report_templates
 
-{% docs stg_deel_employment__global_ledger_report_templates__global_general_ledger_report_template_id %}
+{% docs stg_deel_employment__global_ledger_report_templates__gp_gl_template_id %}
 Unique identifier of the GlobalLedgerReportTemplate record
 {% enddocs %}
 
@@ -120,7 +120,7 @@ Consolidation type of the report template, one of enum GlobalLedgerReportConsoli
 File generation format of the report template, one of enum GlobalLedgerFileGenerationFormat
 {% enddocs %}
 
-{% docs stg_deel_employment__global_ledger_report_templates__gp_gl_report_template_name %}
+{% docs stg_deel_employment__global_ledger_report_templates__gp_gl_template_name %}
 Name of the report template, defined by the user
 {% enddocs %}
 

@@ -11,9 +11,9 @@ models:
         The staging file to prepare the employment.global_ledger_report_templates source for downstream models
 
     columns:
-      - name: global_general_ledger_report_template_id
+      - name: gp_gl_template_id
         description: |
-          {{ doc("stg_deel_employment__global_ledger_report_templates__global_general_ledger_report_template_id") }}
+          {{ doc("stg_deel_employment__global_ledger_report_templates__gp_gl_template_id") }}
         tests:
           - unique
           - not_null
@@ -34,9 +34,9 @@ models:
         description: |
           {{ doc("stg_deel_employment__global_ledger_report_templates__file_generation_format") }}
 
-      - name: gp_gl_report_template_name
+      - name: gp_gl_template_name
         description: |
-          {{ doc("stg_deel_employment__global_ledger_report_templates__gp_gl_report_template_name") }}
+          {{ doc("stg_deel_employment__global_ledger_report_templates__gp_gl_template_name") }}
 
       - name: created_at
         description: |
