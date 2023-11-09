@@ -1,10 +1,11 @@
-{% from 'vars.jinja' import warehouse_, roles_table, users_table, grants_table, warehouse_table,query_history_table, roles_view, roles_active_view, users_view, users_active_view,  grants_view, warehouse_view, warehouse_active_view, query_history_view with context %}
+{% from 'vars.jinja' import warehouse_, roles_table, users_table, grants_table, warehouse_table,query_history_table, roles_view, roles_active_view, users_view, users_active_view,  grants_view, warehouse_view, warehouse_active_view, query_history_view, access_history_table, access_history_view with context %}
 
 {% set warehouse_ = warehouse_ | default("placeholder") %}
 {% set roles_table = roles_table | default("placeholder") %}
 {% set users_table = users_table | default("placeholder") %}
 {% set grants_table = grants_table | default("placeholder") %}
 {% set query_history_table = query_history_table | default("placeholder") %}
+{% set access_history_table = access_history_table | default("placeholder") %}
 {% set warehouse_table = warehouse_table | default("placeholder") %}
 {% set roles_view = roles_view | default("placeholder") %}
 {% set roles_active_view = roles_active_view | default("placeholder") %}
@@ -14,6 +15,7 @@
 {% set warehouse_view = warehouse_view | default("placeholder") %}
 {% set warehouse_active_view = warehouse_active_view | default("placeholder") %}
 {% set query_history_view = query_history_view | default("placeholder") %}
+{% set access_history_view = access_history_view | default("placeholder") %}
 
 use role monitoring;
 use warehouse {{ warehouse_ }};
@@ -411,3 +413,31 @@ select
     run_timestamp
 from {{ query_history_table }}
 qualify row_number() over (partition by query_id order by run_timestamp desc) = 1;
+
+create table if not exists {{ access_history_table }}
+(
+    query_id varchar,
+    query_start_time timestamp,
+    user_name varchar,
+    direct_objects_accessed variant,
+    base_objects_accessed variant,
+    objects_modified variant,
+    object_modified_by_ddl variant,
+    policies_referenced variant,
+    run_id varchar,
+    run_timestamp timestamp_ltz
+);
+
+create or replace view {{ access_history_view }} as
+select
+    query_id,
+    query_start_time,
+    user_name,
+    direct_objects_accessed,
+    base_objects_accessed,
+    objects_modified,
+    object_modified_by_ddl,
+    policies_referenced,
+    run_id,
+    run_timestamp
+from {{ access_history_table }};
