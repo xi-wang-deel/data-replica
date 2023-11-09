@@ -74,11 +74,11 @@ Employee home phone number
 
 # stg_deel_employment__global_ledger_reports
 
-{% docs stg_deel_employment__global_ledger_reports__global_general_ledger_report_id %}
+{% docs stg_deel_employment__global_ledger_reports__gp_gl_report_id %}
 Table PK. Identify the GP General Ledger report
 {% enddocs %}
 
-{% docs stg_deel_employment__global_ledger_reports__global_general_ledger_report_template_id %}
+{% docs stg_deel_employment__global_ledger_reports__gp_gl_template_id %}
 The template ID used in the GP General Ledger report
 {% enddocs %}
 

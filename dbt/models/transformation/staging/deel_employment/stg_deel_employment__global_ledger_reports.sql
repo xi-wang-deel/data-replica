@@ -11,10 +11,10 @@
 with final as (
     select
         -- IDs
-        id as global_general_ledger_report_id,
+        id as gp_gl_report_id,
         payroll_legal_entity_id,
         payroll_package_external_id,
-        global_ledger_report_template_id as global_general_ledger_report_template_id,
+        global_ledger_report_template_id as gp_gl_template_id,
 
         -- strings
         -- numerics
