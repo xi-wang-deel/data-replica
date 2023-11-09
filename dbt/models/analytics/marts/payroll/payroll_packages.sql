@@ -44,7 +44,7 @@ final as (
         packages.payroll_event_external_id,
         packages.icp_id,
         packages.uploader_id,
-        packages.global_general_ledger_report_template_id,
+        packages.gp_gl_template_id,
 
         -- Strings
         payroll_settings.experience_type,

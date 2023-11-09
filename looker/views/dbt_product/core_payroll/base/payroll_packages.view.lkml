@@ -75,7 +75,7 @@ view: payroll_packages {
     group_label: "IDs"
     type: string
     description: "The template ID used in the Global Payroll General Ledger report"
-    sql: ${TABLE}."GLOBAL_GENERAL_LEDGER_REPORT_TEMPLATE_ID" ;;
+    sql: ${TABLE}."GP_GL_TEMPLATE_ID" ;;
   }
 
   dimension_group: created {
