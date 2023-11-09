@@ -2,7 +2,6 @@
 {% set warehouse_ = warehouse_ | default("placeholder") %}
 {% set access_history_table = access_history_table | default("placeholder") %}
 
-
 use role monitoring;
 use warehouse {{ warehouse_ }};
 
@@ -28,8 +27,10 @@ select
     objects_modified,
     object_modified_by_ddl,
     policies_referenced,
-    'AIRFLOW',
-    current_timestamp
+    'AIRFLOW' as run_id,
+    current_timestamp as run_timestamp
 from snowflake.account_usage.access_history
-where query_start_time > (select max(query_start_time) from {{ access_history_table }})
-;
+where
+    query_start_time > (
+        select max(query_start_time) from {{ access_history_table }}
+    );
