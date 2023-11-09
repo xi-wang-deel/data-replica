@@ -764,6 +764,20 @@ set: standard_organization_drill {
     description: "True if organization has API feature enabled on Platform"
   }
 
+  dimension: is_eor_enabled {
+    group_label: "2) Organization Booleans"
+    type: yesno
+    sql: coalesce(${eor_contracts_active} > 0, false) ;;
+    description: "True if organization has at least 1 EOR contract active."
+  }
+
+  dimension: is_ic_enabled {
+    group_label: "2) Organization Booleans"
+    type: yesno
+    sql: coalesce(${ic_contracts_active} > 0, false) ;;
+    description: "True if organization has at least 1 IC contract active."
+  }
+
   dimension: has_insights_enabled {
     group_label: "2) Organization Booleans"
     type: yesno
@@ -1183,6 +1197,13 @@ set: standard_organization_drill {
     label: "View Org in Admin"
   }
 
+  dimension: ic_contracts_active  {
+    type: number
+    group_label: "1) Organization Dimensions"
+    sql: ${milestone_contracts_active} + ${fixed_contracts_active} + ${payg_contracts_active} ;;
+    description: "Count of IC contracts active per organization"
+  }
+
   dimension: is_smb_saas_revenue_latest_6months_less_than_50 {
     group_label: "2) Organization Booleans"
     type: yesno
@@ -1299,6 +1320,22 @@ set: standard_organization_drill {
     drill_fields: [standard_organization_drill*]
   }
 
+  measure: count_orgs_with_eor_enabled {
+    group_label: "Product Activation Measures"
+    type: count_distinct
+    sql: ${id} ;;
+    filters: [is_eor_enabled: "yes"]
+    drill_fields: [standard_organization_drill*]
+  }
+
+  measure: count_orgs_with_ic_enabled {
+    group_label: "Product Activation Measures"
+    type: count_distinct
+    sql: ${id} ;;
+    filters: [is_ic_enabled: "yes"]
+    drill_fields: [standard_organization_drill*]
+  }
+
   measure: count_orgs_with_deel_hr_enabled {
     group_label: "Product Activation Measures"
     type: count_distinct
@@ -1391,6 +1428,13 @@ set: standard_organization_drill {
     type: sum
     group_label: "Contract Measures"
     sql: ${payg_contracts_active} ;;
+  }
+
+  measure: count_ic_contracts_active {
+    description: "Sum of active contracts, for IC types"
+    type: sum
+    group_label: "Contract Measures"
+    sql: ${ic_contracts_active} ;;
   }
 
   measure: count_shielded_contracts_active {
