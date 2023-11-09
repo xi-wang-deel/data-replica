@@ -1,9 +1,9 @@
 view: dim_deel_employment_employments {
   sql_table_name: "DBT_DEEL_EMPLOYMENT"."DIM_DEEL_EMPLOYMENT_EMPLOYMENTS" ;;
 
-  dimension: actual_contract_status {
+  dimension: is_active_now {
     type: string
-    sql: ${TABLE}."ACTUAL_CONTRACT_STATUS" ;;
+    sql: ${TABLE}."IS_ACTIVE_NOW" ;;
   }
   dimension: client_team_id {
     type: number
@@ -35,12 +35,12 @@ view: dim_deel_employment_employments {
     type: string
     sql: ${TABLE}."EMPLOYMENT_ID" ;;
   }
-  dimension_group: first_cycle_generated_start {
+  dimension_group: first_cycle_start_date {
     type: time
     timeframes: [raw, date, week, month, quarter, year]
     convert_tz: no
     datatype: date
-    sql: ${TABLE}."FIRST_CYCLE_GENERATED_START_DATE" ;;
+    sql: ${TABLE}."FIRST_CYCLE_START_DATE" ;;
   }
   dimension_group: last_payment_at {
     type: time
@@ -79,12 +79,12 @@ view: dim_deel_employment_employments {
     sql: ${TABLE}."IS_ONBOARDING_INTEGRATED_API" ;;
   }
 
-  dimension_group: last_cycle_generated_start {
+  dimension_group: last_cycle_start_date {
     type: time
     timeframes: [raw, date, week, month, quarter, year]
     convert_tz: no
     datatype: date
-    sql: ${TABLE}."LAST_CYCLE_GENERATED_START_DATE" ;;
+    sql: ${TABLE}."LAST_CYCLE_START_DATE" ;;
   }
   dimension_group: leaver_cycle_start {
     type: time

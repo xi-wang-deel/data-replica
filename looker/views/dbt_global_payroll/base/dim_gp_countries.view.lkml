@@ -21,7 +21,7 @@ view: dim_gp_countries {
 #{
 
   set: detail {
-    fields: [
+    fields: [ country_name, gp_country_status, gp_enabled_at_date
     ]
   }
 
@@ -35,6 +35,7 @@ view: dim_gp_countries {
 
   dimension: alpha_2 {
     type: string
+    hidden: yes
     sql: ${TABLE}.alpha_2 ;;
     description: "Unique key"
   }
@@ -42,13 +43,13 @@ view: dim_gp_countries {
   dimension: country_name {
     type: string
     sql: ${TABLE}.country_name ;;
-    description: ""
+    description: "Common name of country"
   }
 
-  dimension: gp_status {
+  dimension: gp_country_status {
     type: string
-    sql: ${TABLE}.gp_status ;;
-    description: ""
+    sql: ${TABLE}.gp_country_status ;;
+    description: "Indicates whether GP is enabled in this country"
   }
 
   dimension_group: gp_enabled_at {
@@ -63,7 +64,7 @@ view: dim_gp_countries {
       year
     ]
     sql: ${TABLE}.gp_enabled_at ;;
-    description: ""
+    description: "Timestamp for when GP was enabled"
   }
 
 #}

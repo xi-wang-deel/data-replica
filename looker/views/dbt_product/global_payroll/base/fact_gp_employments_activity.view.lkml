@@ -1,5 +1,5 @@
 view: fact_gp_employments_activity {
-  sql_table_name: "DBT_GLOBAL_PAYROLL"."FACT_GP_EMPLOYMENTS_ACTIVITY"
+  sql_table_name: "DBT_PAYROLL"."FACT_GP_EMPLOYMENTS_ACTIVITY"
     ;;
 
 ##################

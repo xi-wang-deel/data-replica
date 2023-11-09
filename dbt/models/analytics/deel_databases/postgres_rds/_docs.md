@@ -213,3 +213,31 @@ Total number of active contracts, only for PEO contracts
 {% docs dim_organization__count_hris_contracts_active %}
 Total number of active contracts, only for HRIS contracts
 {% enddocs %}
+
+{% docs dim_organization__account_owner %}
+Name of the account's owner at Deel
+{% enddocs %}
+
+{% docs dim_organization__account_owner_email %}
+Email of the accounts owner at Deel
+{% enddocs %}
+
+{% docs dim_organization__sf_onboarding_manager_name %}
+Name of the on-boarding manager of the organization
+{% enddocs %}
+
+{% docs dim_organization__csm %}
+Name of the CSM agent/team responsible for the account
+{% enddocs %}
+
+{% docs dim_organization__csm_email %}
+NEmail of the CSM agent/team
+{% enddocs %}
+
+{% docs dim_organization__alliance_account_name %}
+Name of the connected alliance account, if one exists
+{% enddocs %}
+
+{% docs dim_organization__alliance_manager %}
+Name of the alliance account's manager, if one exists
+{% enddocs %}

@@ -5,7 +5,6 @@
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'success',
     tags = ['daily'],
-    persist_docs = {'relation': true, 'columns': true}
 ) }}
 
 with org_revenue_by_month as ( -- gather MRR revenue per org by month -- label non attributed revenue as non_attributed_revenue
@@ -13,14 +12,14 @@ with org_revenue_by_month as ( -- gather MRR revenue per org by month -- label n
         coalesce(r.organization_id::text, 'non_attributed_revenue') as organization_id,
         date_trunc(month, r.revenue_date) as analysed_month,
         round(sum(r.revenue_in_usd), 2) as mrr_in_usd
-    from {{ ref('fact_revenues_base') }} r
-        left join {{ ref('int_revenue_stream') }} rs
+    from {{ ref('fact_revenues_base') }} as r
+        left join {{ ref('int_revenue_stream') }} as rs
             on r.revenue_stream_id = rs.revenue_stream_id
-        left join {{ ref('stg_deel_public__contract') }} c
+        left join {{ ref('stg_deel_public__contract') }} as c
             on r.contract_id = c.contract_id
     where
         rs.is_mrr = true
-    group by 1,2
+    group by 1, 2
 ),
 
 start_end_dates as ( -- get first and last month so we can create a base with all months needed
@@ -42,10 +41,11 @@ org_nrr_base as ( -- create base table with all months needed per org
     select
         dd.*,
         sed.*
-    from dim_date_month dd
-        left join start_end_dates sed
-            on dd.month >= sed.start_date
-            and dd.month <= sed.end_date_custom
+    from dim_date_month as dd
+        left join start_end_dates as sed
+            on
+                dd.month >= sed.start_date
+                and dd.month <= sed.end_date_custom
     where
         sed.organization_id is not null
         and dd.month <= date_trunc(month, current_date)
@@ -58,10 +58,11 @@ nrr_org_month as ( -- bring in the revenue data to the base mapping table
         ce.organization_id,
         cl.mrr_in_usd
     from
-        org_nrr_base ce
-        left join org_revenue_by_month cl
-            on cl.organization_id = ce.organization_id
-            and cl.analysed_month = ce.month
+        org_nrr_base as ce
+        left join org_revenue_by_month as cl
+            on
+                ce.organization_id = cl.organization_id
+                and ce.month = cl.analysed_month
 ),
 
 nrr_org_month_w_lag as ( -- use lag function to isolate value from 2/11 months prior - then multiply to make a quarter/year expected. Then per organization we get a running sum for every 3 and 12 rows.
@@ -88,16 +89,16 @@ lag_cleaned as ( -- only output realized amount for cases where we have expected
 
 final as (
     select
-        {{ dbt_utils.surrogate_key(['lc.analysed_month', 'lc.organization_id']) }} as unique_key,
-        lc.analysed_month,
-        lc.organization_id,
-        lc.mrr_in_usd,
-        lc.mrr_expected_quarter,
-        lc.mrr_expected_year,
-        lc.mrr_realized_quarter,
-        lc.mrr_realized_year
+        {{ dbt_utils.surrogate_key(['analysed_month', 'organization_id']) }} as unique_key,
+        analysed_month,
+        organization_id,
+        mrr_in_usd,
+        mrr_expected_quarter,
+        mrr_expected_year,
+        mrr_realized_quarter,
+        mrr_realized_year
     from
-        lag_cleaned lc
+        lag_cleaned
 )
 
 select *

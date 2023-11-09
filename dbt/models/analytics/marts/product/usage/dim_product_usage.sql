@@ -1,4 +1,4 @@
--- dim_product_usage.sql
+--dim_product_usage.sql
 
 {{
   config(
@@ -7,10 +7,6 @@
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'product',
     tags = ['daily'],
-    persist_docs = {
-        "relation": true,
-        "columns": true
-    }
   )
 }}
 
@@ -79,7 +75,7 @@ we_work as (
         null as was_migrated,
         null as migrated_at,
         null as migrated_to
-    from {{ ref('fact_wework_accesses') }} as wework
+    from {{ ref('wework_accesses') }} as wework
         left join {{ ref('stg_deel_public__contract') }} as contract
             on wework.contract_id = contract.contract_id
         left join {{ ref('stg_deel_public__legal_entities') }} as legal_ent
@@ -129,7 +125,7 @@ hofy as (
         null as migrated_at,
         null as migrated_to
     from
-        {{ ref('fact_hofy_equipments') }} as fact_hofy
+        {{ ref('hofy_equipments') }} as fact_hofy
         left join {{ ref('stg_deel_public__contract') }} as contract
             on fact_hofy.contract_id = contract.contract_id
         left join {{ ref('stg_deel_public__legal_entities') }} as legal_ent

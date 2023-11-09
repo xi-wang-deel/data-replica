@@ -37,10 +37,16 @@ explore: dim_gp_employments {
     sql_on: ${dim_gp_employments.payroll_legal_entity_id} = ${dim_gp_entities.payroll_legal_entity_id} ;;
   }
 
+  join: fact_gp_organization {
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_gp_organization.organization_id} = ${dim_gp_entities.organization_id} ;;
+  }
+
   join: dim_organization {
     type: left_outer
     relationship: many_to_one
-    sql_on: ${dim_gp_entities.organization_id} = ${dim_organization.organization_id} ;;
+    sql_on: ${fact_gp_organization.organization_id} = ${dim_organization.organization_id} ;;
   }
 
   join: dim_profile {
@@ -220,4 +226,15 @@ explore: fact_gp_payroll_cycles {
     sql_on: ${fact_gp_payroll_cycles.payroll_event_id} = ${dim_gp_client_input_files.payroll_event_external_id} ;;
   }
 
+}
+
+explore: dim_gp_countries {
+  label: "GP Country Metrics"
+
+  join: dim_gp_entities {
+    view_label: "GP Entities"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${dim_gp_entities.country_code} = ${dim_gp_countries.alpha_2};;
+  }
 }

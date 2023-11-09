@@ -1,5 +1,3 @@
--- int_salesforce_accounts_daily.sql
-
 {{ config(
     schema = 'marketing',
     tags = ['salesforce'],
@@ -30,8 +28,8 @@ final as (
         a.stage_c as stage,
         first_value(a.owner_id) over (partition by a.id order by a.partition_date) as first_account_owner_id
     from
-        accounts a
-        left join deel_public_mapping dpm
+        accounts as a
+        left join deel_public_mapping as dpm
             on a.id = dpm.account_id
 )
 

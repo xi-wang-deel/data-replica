@@ -207,7 +207,8 @@ quote_rejection_logs as (
         eor_contract_id,
         rejection_type,
         rejection_reason,
-        rejection_message
+        rejection_message,
+        created_at
 
     from {{ ref('stg_deel_public__eor_quote_rejections') }}
     qualify
@@ -231,6 +232,7 @@ final as (
         quote_rejection_logs.rejection_type as first_rejection_type,
         quote_rejection_logs.rejection_reason as first_rejection_reason,
         quote_rejection_logs.rejection_message as first_rejection_message,
+        quote_rejection_logs.created_at as first_rejection_at,
         ec.quote_responded_at,
         convert_timezone(
             case c.timezone -- Move case to fact_contract and read from it
@@ -480,6 +482,7 @@ select
     first_rejection_type,
     first_rejection_reason,
     first_rejection_message,
+    first_rejection_at,
     quote_responded_at,
     start_date_tz as start_date,
     late_start_date_tz as late_start_date,

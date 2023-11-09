@@ -158,12 +158,6 @@ explore: eor_contracts_base {
     sql_on: ${benefit_provider.benefit_provider_id} = ${eor_contract_benefits.client_selected_provider_id} ;;
     relationship: many_to_one
   }
-  join: benefit {
-    type: left_outer
-    sql_on: ${benefit.benefit_id} = ${benefit_provider.benefit_id} ;;
-    from: dim_benefits
-    relationship: many_to_one
-  }
   join: provider_plan_employee_selection {
     from: dim_provider_plans
     type: left_outer
@@ -455,6 +449,12 @@ explore: eor_contracts {
     type: left_outer
     relationship: many_to_one
     sql_on: ${eor_employee_onboarding_logs.onboarding_flow_id} = ${eor_employee_onboarding_flows.onboarding_id} ;;
+  }
+  join: eor_employee_onboarding_escalations {
+    from: eor_employee_onboarding_escalations
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${eor_employee_onboarding_escalations.resolution_event_id} = ${eor_employee_onboarding_logs.unique_key} ;;
   }
   join: organization_country {
     from: dim_country

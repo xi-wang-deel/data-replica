@@ -1,5 +1,5 @@
 view: dim_gp_entities {
-  sql_table_name: "DBT_PRODUCT"."DIM_GP_ENTITIES"
+  sql_table_name: "DBT_PAYROLL"."DIM_GP_ENTITIES"
     ;;
 
 ##################
@@ -141,13 +141,6 @@ view: dim_gp_entities {
     description: "Indicates Entity onboarding time in days. Defined as time from Entity payroll setting record creation to first employee payroll cycle."
     type: number
     sql: ${TABLE}."TIME_TO_ONBOARD_ENTITY_DAYS" ;;
-  }
-
-  dimension: time_to_onboard_client_days {
-    group_label: "Entity Information"
-    description: "Indicates Client onboarding time in days. Defined as time from GP MSA upload to Deel Platform to first employee payroll cycle."
-    type: number
-    sql: ${TABLE}."TIME_TO_ONBOARD_CLIENT_DAYS" ;;
   }
 
   dimension_group: created {

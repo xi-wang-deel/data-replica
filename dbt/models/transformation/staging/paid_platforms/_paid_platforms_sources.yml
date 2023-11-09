@@ -5,6 +5,8 @@ sources:
     database: RAW
     tables:
       - name: peoplemanagingpeople
+      - name: bench_reports
+      - name: mvfglobal
 
     freshness:
       warn_after: {count: 24, period: hour}
@@ -23,6 +25,7 @@ sources:
     database: RAW
     tables:
       - name: linkedin_creative_id
+      - name: paid_platforms_manual_inputs
 
   - name: funnel__nig9bo63rtl_nmjzfyy
     database: FUNNEL_RAW_IMPORT
@@ -40,14 +43,6 @@ sources:
     tables:
       - name: line_item_history
       - name: line_item_report
-
-    freshness:
-      warn_after: {count: 24, period: hour}
-
-  - name: email
-    database: RAW
-    tables:
-      - name: bench_reports
 
     freshness:
       warn_after: {count: 24, period: hour}

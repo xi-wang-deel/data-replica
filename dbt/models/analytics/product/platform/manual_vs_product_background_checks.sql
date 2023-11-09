@@ -5,22 +5,21 @@
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'product',
     tags = ['hourly', 'product'],
-    persist_docs={"relation": true, "columns": true}
 ) }}
 
 with manual_bg_checks as (
 
     select
-         issue_id as background_check_id,
-         status_name as status,
-         created_at::date as created_date,
+        issue_id as background_check_id,
+        status_name as status,
+        created_at::date as created_date,
         'manual' as type
     from
         {{ ref('int_jira_deel__issues') }}
     where
         issue_type = initcap('background') || ' ' || lower('check request')
         and
-            project_key = upper('gsc')
+        project_key = upper('gsc')
 
 ),
 
@@ -38,7 +37,7 @@ automated_bg_checks as (
 union_tables as (
 
     select * from manual_bg_checks
-        union all
+    union all
     select * from automated_bg_checks
 
 ),

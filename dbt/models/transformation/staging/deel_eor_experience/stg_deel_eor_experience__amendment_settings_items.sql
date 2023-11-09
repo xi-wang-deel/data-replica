@@ -5,7 +5,6 @@
     materialized = 'view',
     schema = 'deel_eor_experience',
     tags = ['hourly'],
-    persist_docs = {'relation': true, 'columns': true}
   )
 }}
 

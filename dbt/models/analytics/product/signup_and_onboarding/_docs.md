@@ -28,7 +28,7 @@ The first timestamp any eor contract was activated for the organization
 The first timestamp any ic contract was activated for the organization (any contract that is not eor, hris or gp)
 {% enddocs %}
 
-# custom_termination_reasons
+# dim_custom_termination_reasons
 
 
 {% docs custom_termination_reasons__custom_termination_reason_id %}

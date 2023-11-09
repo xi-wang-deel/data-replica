@@ -37,7 +37,7 @@ select
     opportunities.opportunity_owner_id,
     opportunities.opportunity_sdr_owner_id,
     opportunities.opportunity_main_contact_id,
-    opportunities.main_poc_contact_id,
+    opportunities.opportunity_main_poc_contact_id,
     opportunities.account_id,
 
     -- Strings
@@ -70,11 +70,6 @@ select
     opportunity_revenue.closed_won_arr_forecast,
     opportunity_revenue.closed_lost_arr_forecast,
     opportunity_revenue.realized_revenue,
-    opportunities.how_do_they_hire_manage_employees_populated
-    + opportunities.what_are_their_main_challenges_populated
-    + opportunities.what_is_the_prospects_timeline_populated
-    + opportunities.pre_qualification_notes_populated
-    + opportunities.first_demo_date_populated as num_pre_qualification_fields_populated,
 
     -- Dates
     opportunities.first_demo_date,

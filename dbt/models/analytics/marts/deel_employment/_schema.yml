@@ -38,9 +38,9 @@ models:
         description: |
           {{ doc("deel_employment_employments__contract_oid") }}
 
-      - name: actual_contract_status
+      - name: is_active_now
         description: |
-          {{ doc("deel_employment__dim_deel_employment_employments__actual_contract_status") }}
+          {{ doc("int_all_contracts_activation_dates__is_active_now") }}
 
       - name: is_payroll_entity_active
         description: |

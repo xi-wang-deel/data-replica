@@ -1137,14 +1137,16 @@ models:
           {{ doc("stg_salesforce_deel_accounts__account_owner_id") }}
 
       - name: csm_id
-        description: "Id of the CSM agent/team"
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__csm_id") }}
 
       - name: sf_onboarding_manager_id
         description: |
           {{ doc("stg_salesforce_deel_accounts__account_onboarding_manager_id") }}
 
       - name: sf_main_poc_id
-        description: ''
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_main_poc_contact_id") }}
 
       - name: poc_profile_id
         description: |
@@ -1192,7 +1194,8 @@ models:
           {{ doc("stg_salesforce_deel_accounts__account_website") }}
 
       - name: billing_country_code
-        description: "Country code of billing"
+        description: |
+          {{ doc("base_salesforce_deel_accounts__billing_country_code") }}
 
       - name: legal_entity_country_code
         description: |
@@ -1206,8 +1209,9 @@ models:
         description: |
           {{ doc("base_organization__legal_entity_city") }}
 
-      - name: source
-        description: "Lead source - which is the source from which we acquired this organization"
+      - name: account_source
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_source") }}
 
       - name: company_segment
         description: "Segment of the organization - enterprise, SMB, etc"
@@ -1221,10 +1225,12 @@ models:
                 severity: warn
 
       - name: account_csm_segment
-        description: ''
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_csm_segment") }}
 
       - name: industry
-        description: "Industry/sector of the organization"
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_industry") }}
 
       - name: account_owner
         description: "Name of the account's owner at Deel"
@@ -1406,6 +1412,10 @@ models:
       - name: netx_days_until_payment_due
         description: |
           {{ doc("base_organization__netx_days_until_payment_due") }}
+
+      - name: account_initial_mrr
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_initial_mrr") }}
 
       - name: sum_mrr
         description: |
@@ -2107,129 +2117,7 @@ models:
 
       - name: screening_date_category
         description: "Column for back-office cleanliness dashboard"
-
-  - name: fact_wework_accesses
-    description: |
-      Data Owner: Isin Pesch, Contractor Data Team
-
-      Slack Channel ID: C05BA8N8F70
-
-      DEV Owner: Egor Yatsuk, Extra Team
-
-      Final model for storing WeWork access requests.
-    columns:
-      - name: wework_id
-        description: |
-          {{ doc("deel_public_wework_access__wework_id") }}
-        tests:
-          - unique
-          - not_null
-
-      - name: status
-        description: |
-          {{ doc("deel_public_wework_access__status") }}
-
-      - name: jira_ticket_key
-        description: |
-          {{ doc("deel_public_wework_access__jira_ticket_key") }}
-
-      - name: jira_ticket_type
-        description: |
-          {{ doc("deel_public_wework_access__jira_ticket_type") }}
-
-      - name: activated_at
-        description: |
-          {{ doc("deel_public_wework_access__activated_at") }}
-
-      - name: updated_at
-        description: |
-          {{ doc("deel_public_wework_access__updated_at") }}
-
-      - name: cancelled_at
-        description: |
-          {{ doc("deel_public_wework_access__cancelled_at") }}
-
-      - name: cancellation_scheduled_at
-        description: |
-          {{ doc("deel_public_wework_access__cancellation_scheduled_at") }}
-
-      - name: contract_id
-        description: |
-          {{ doc("deel_public_wework_access__contract_id") }}
-
-      - name: created_at
-        description: |
-          {{ doc("deel_public_wework_access__created_at") }}
-
-  - name: fact_hofy_equipment
-    description: |
-      Data Owner: Isin Pesch, Contractor Data Team
-
-      Slack Channel ID: C05BA8N8F70
-
-      DEV Owner: Egor Yatsuk, Extra Team
-
-      Final model for storing Deel rental equipment in the Hofy system
-
-    columns:
-      - name: hofy_equipment_id
-        description: |
-          {{ doc("deel_public_hofy_equipment__hofy_equipment_id") }}
-        tests:
-          - unique
-          - not_null
-
-      - name: assignment_id
-        description: |
-          {{ doc("deel_public_hofy_equipment__assignment_id") }}
-
-      - name: variant_id
-        description: |
-          {{ doc("deel_public_hofy_equipment__variant_id") }}
-
-      - name: contract_id
-        description: |
-          {{ doc("deel_public_hofy_equipment__contract_id") }}
-
-      - name: rental_term
-        description: |
-          {{ doc("deel_public_hofy_equipment__rental_term") }}
-
-      - name: brand
-        description: |
-          {{ doc("deel_public_hofy_equipment__brand") }}
-
-      - name: product_name
-        description: |
-          {{ doc("deel_public_hofy_equipment__product_name") }}
-
-      - name: category
-        description: |
-          {{ doc("deel_public_hofy_equipment__category") }}
-
-      - name: status
-        description: |
-          {{ doc("deel_public_hofy_equipment__status") }}
-
-      - name: monthly_invoicing_start_date
-        description: |
-          {{ doc("deel_public_hofy_equipment__monthly_invoicing_start_date") }}
-
-      - name: created_at
-        description: |
-          {{ doc("deel_public_hofy_equipment__created_at") }}    
-
-      - name: updated_at
-        description: |
-          {{ doc("deel_public_hofy_equipment__updated_at") }}          
-
-      - name: collection_requested_at
-        description: |
-          {{ doc("deel_public_hofy_equipment__collection_requested_at") }}
-
-      - name: delivered_at
-        description: |
-          {{ doc("deel_public_hofy_equipment__collection_delivered_at") }}
+          
 
   - name: fact_work_statements
     description: |

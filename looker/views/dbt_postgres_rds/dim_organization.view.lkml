@@ -52,6 +52,12 @@ set: standard_organization_drill {
     sql: ${TABLE}."ACCOUNT_ID" ;;
   }
 
+  dimension: gs_company_id {
+    type: string
+    hidden:  yes
+    sql: ${TABLE}.gs_company_id ;;
+  }
+
   dimension: owner_id {
     group_label: "1) Organization Dimensions"
     type: string
@@ -478,6 +484,7 @@ set: standard_organization_drill {
     group_label: "4) Revenue Dimensions"
     type: number
     sql: ${TABLE}."SAAS_REVENUE_LATEST_6MONTHS";;
+    value_format_name: usd
     description: "saas revenue in past 6months"
   }
 
@@ -485,7 +492,7 @@ set: standard_organization_drill {
     group_label: "4) Revenue Dimensions"
     description: "Change in realized SaaS revenue during the last two completed months"
     type: number
-    value_format: "0.00"
+    value_format_name: usd
     sql: ${TABLE}.latest_revenue_saas_diff ;;
   }
 
@@ -510,7 +517,7 @@ set: standard_organization_drill {
     group_label: "4) Revenue Dimensions"
     description: "Revenue recorded in the last completed month, including all streams"
     type: number
-    value_format: "0.00"
+    value_format_name: usd
     sql:  ${TABLE}.last_month_revenue ;;
   }
 
@@ -518,7 +525,7 @@ set: standard_organization_drill {
     group_label: "4) Revenue Dimensions"
     description: "Revenue mapped to revenue streams where is_saas is true, and recorded in the last completed month"
     type: number
-    value_format: "0.00"
+    value_format_name: usd
     sql:  ${TABLE}.last_month_revenue_saas ;;
   }
 
@@ -526,7 +533,7 @@ set: standard_organization_drill {
     group_label: "4) Revenue Dimensions"
     description: "Revenue mapped to revenue streams where is_saas is false, and recorded in the last completed month"
     type: number
-    value_format: "0.00"
+    value_format_name: usd
     sql:  ${TABLE}.last_month_revenue_non_saas ;;
   }
 
@@ -534,7 +541,7 @@ set: standard_organization_drill {
     group_label: "4) Revenue Dimensions"
     description: "Total revenue over an organization's existence. Includes all revenues streams"
     type: number
-    value_format: "0.00"
+    value_format_name: usd
     sql:  ${TABLE}.total_revenue ;;
   }
 
@@ -542,7 +549,7 @@ set: standard_organization_drill {
     group_label: "4) Revenue Dimensions"
     description: "Total revenue for revenue steams where is_saas is true, collected through organization's existence"
     type: number
-    value_format: "0.00"
+    value_format_name: usd
     sql:  ${TABLE}.total_revenue_saas ;;
   }
 
@@ -550,7 +557,7 @@ set: standard_organization_drill {
     group_label: "4) Revenue Dimensions"
     description: "Total revenue for EOR revenue category, collected through organization's existence"
     type: number
-    value_format: "0.00"
+    value_format_name: usd
     sql:  ${TABLE}.total_revenue_eor ;;
   }
 
@@ -558,7 +565,7 @@ set: standard_organization_drill {
     group_label: "4) Revenue Dimensions"
     description: "Total revenue for Contractor Fees revenue category, collected through organization's existence"
     type: number
-    value_format: "0.00"
+    value_format_name: usd
     sql:  ${TABLE}.total_revenue_contractor ;;
   }
 
@@ -566,7 +573,7 @@ set: standard_organization_drill {
     group_label: "4) Revenue Dimensions"
     description: "Total revenue for Shield revenue category, collected through organization's existence"
     type: number
-    value_format: "0.00"
+    value_format_name: usd
     sql:  ${TABLE}.total_revenue_shield ;;
   }
 
@@ -574,7 +581,7 @@ set: standard_organization_drill {
     group_label: "4) Revenue Dimensions"
     description: "Total revenue for revenue category outside of EOR, Shield, and Contractor Fees, collected through organization's existence"
     type: number
-    value_format: "0.00"
+    value_format_name: usd
     sql:  ${TABLE}.total_revenue_other ;;
   }
 
@@ -584,10 +591,19 @@ set: standard_organization_drill {
   #----MRR----#
   #{
 
+  dimension: account_initial_mrr {
+    description: "The initial MRR agreed for the account when they became a customer of Deel"
+    type: number
+    group_label: "5) MRR Dimensions"
+    value_format_name: usd
+    sql: ${TABLE}.account_initial_mrr ;;
+  }
+
   dimension: mrr {
     description: "Revenue mapped to revenue streams where is_mrr is true, and recorded in the last completed month"
     type: number
     group_label: "5) MRR Dimensions"
+    value_format_name: usd
     sql: ${TABLE}."SUM_MRR" ;;
   }
 
@@ -595,6 +611,7 @@ set: standard_organization_drill {
     description: "Revenue mapped to revenue streams where is_mrr is true, and recorded in the last completed month. Only for EOR contracts."
     type: number
     group_label: "5) MRR Dimensions"
+    value_format_name: usd
     sql: ${TABLE}."SUM_EOR_MRR" ;;
   }
 
@@ -603,6 +620,7 @@ set: standard_organization_drill {
     description: "Revenue mapped to revenue streams where is_mrr is true, and recorded in the last completed month. Only for Milestone IC contracts."
     type: number
     group_label: "5) MRR Dimensions"
+    value_format_name: usd
     sql: ${TABLE}."SUM_MILESTONE_MRR" ;;
   }
 
@@ -611,6 +629,7 @@ set: standard_organization_drill {
     description: "Revenue mapped to revenue streams where is_mrr is true, and recorded in the last completed month. Only for fixed IC contracts."
     type: number
     group_label: "5) MRR Dimensions"
+    value_format_name: usd
     sql: ${TABLE}."SUM_FIXED_MRR" ;;
   }
 
@@ -618,6 +637,7 @@ set: standard_organization_drill {
     description: "Revenue mapped to revenue streams where is_mrr is true, and recorded in the last completed month. Only for PAYG IC contracts."
     type: number
     group_label: "5) MRR Dimensions"
+    value_format_name: usd
     sql: ${TABLE}."SUM_PAYG_MRR" ;;
   }
 
@@ -625,6 +645,7 @@ set: standard_organization_drill {
     description: "Revenue mapped to revenue streams where is_mrr is true, and recorded in the last completed month. Only for shielded contracts or shield revenue stream."
     type: number
     group_label: "5) MRR Dimensions"
+    value_format_name: usd
     sql: ${TABLE}."SUM_SHIELD_MRR" ;;
   }
 
@@ -632,7 +653,7 @@ set: standard_organization_drill {
     group_label: "5) MRR Dimensions"
     description: "Revenue mapped to revenue streams where is_mrr is true, and recorded in the last completed month. Only for non-fixed, milestone, payg, shield and EOR contracts. "
     type: number
-    value_format: "0.00"
+    value_format_name: usd
     sql:  ${TABLE}.sum_other_mrr ;;
   }
 
@@ -647,7 +668,7 @@ set: standard_organization_drill {
     group_label: "6) ARR Dimensions"
     description: "Annual recurring revenue, a projects of revenue where is_arr is true. We utilize the last completed month and multiply the value by 12."
     type: number
-    value_format: "0.00"
+    value_format_name: usd
     sql:  ${TABLE}.total_arr ;;
   }
 
@@ -655,7 +676,7 @@ set: standard_organization_drill {
     group_label: "6) ARR Dimensions"
     description: "Annual recurring revenue where the revenue stream has is_saas as true"
     type: number
-    value_format: "0.00"
+    value_format_name: usd
     sql:  ${TABLE}.total_arr_saas ;;
   }
 
@@ -663,7 +684,7 @@ set: standard_organization_drill {
     group_label: "6) ARR Dimensions"
     description: "Annual recurring revenue where the revenue stream has is_saas as false"
     type: number
-    value_format: "0.00"
+    value_format_name: usd
     sql:  ${TABLE}.total_arr_non_saas ;;
   }
 
@@ -1350,11 +1371,19 @@ set: standard_organization_drill {
 ##################
 #{
 
+  measure: sum_initial_mrr {
+    description: "Sum of initial MRR agreed for the account when they became a customer of Deel - sources from salesforce"
+    type: sum
+    group_label: "MRR Measures"
+    value_format_name: usd
+    sql: ${account_initial_mrr} ;;
+  }
+
   measure: sum_mrr {
     description: "Sum of revenue mapped to revenue streams where is_mrr is true, and recorded in the last completed month"
     type: sum
     group_label: "MRR Measures"
-    value_format: "0.00"
+    value_format_name: usd
     sql: ${mrr} ;;
   }
 
@@ -1362,14 +1391,14 @@ set: standard_organization_drill {
     description: "Sum of revenue mapped to revenue streams where is_mrr is true, and recorded in the last completed month. Only for EOR contracts."
     type: sum
     group_label: "MRR Measures"
-    value_format: "0.00"
+    value_format_name: usd
     sql: ${eor_mrr} ;;
   }
   measure: sum_milestone_mrr {
     description: "Sum of revenue mapped to revenue streams where is_mrr is true, and recorded in the last completed month. Only for Milestone IC contracts."
     type: sum
     group_label: "MRR Measures"
-    value_format: "0.00"
+    value_format_name: usd
     sql: ${milestone_mrr} ;;
   }
 
@@ -1377,7 +1406,7 @@ set: standard_organization_drill {
     description: "Sum of revenue mapped to revenue streams where is_mrr is true, and recorded in the last completed month. Only for PAYG IC contracts."
     type: sum
     group_label: "MRR Measures"
-    value_format: "0.00"
+    value_format_name: usd
     sql: ${payg_mrr} ;;
   }
 
@@ -1385,14 +1414,14 @@ set: standard_organization_drill {
     description: "Sum of revenue mapped to revenue streams where is_mrr is true, and recorded in the last completed month. Only for Fixed IC contracts."
     type: sum
     group_label: "MRR Measures"
-    value_format: "0.00"
+    value_format_name: usd
     sql: ${fixed_mrr} ;;
   }
   measure: sum_shield_mrr {
     description: "Sum of revenue mapped to revenue streams where is_mrr is true, and recorded in the last completed month. Only for shielded contracts or shield revenue stream."
     type: sum
     group_label: "MRR Measures"
-    value_format: "0.00"
+    value_format_name: usd
     sql: ${shield_mrr} ;;
   }
 
@@ -1400,7 +1429,7 @@ set: standard_organization_drill {
     description: "Sum of revenue mapped to revenue streams where is_mrr is true, and recorded in the last completed month. Only for non-fixed, milestone, payg, shield and EOR contracts."
     group_label: "MRR Measures"
     type: sum
-    value_format: "0.00"
+    value_format_name: usd
     sql:  ${other_mrr} ;;
   }
 

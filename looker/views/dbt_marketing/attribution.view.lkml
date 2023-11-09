@@ -871,6 +871,16 @@ view: attribution {
     drill_fields: [drill_set*]
   }
 
+  measure: forecasted_revenue {
+    label: "$ Forecasted Revenue"
+    description: "Forecasted revenue based on estimates by Deel's Sales team at opportunity creation (sum of unit prices of opportunity line items)"
+    group_label: "Revenues"
+    type: sum
+    sql:${TABLE}."FORECASTED_REVENUE" * ${opportunity_multiplier} ;;
+    value_format_name: usd
+    drill_fields: [drill_set*]
+  }
+
   measure: num_prospects_mtd {
     label: "# Prospect MtD"
     description: "Count of Prospect created - Month to Date"

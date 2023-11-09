@@ -1,9 +1,14 @@
 view: dim_gp_employments {
-  sql_table_name: "DBT_PRODUCT"."DIM_GP_EMPLOYMENTS" ;;
+  sql_table_name: "DBT_PAYROLL"."DIM_GP_EMPLOYMENTS" ;;
 
   dimension: actual_contract_status {
     type: string
     sql: ${TABLE}."ACTUAL_CONTRACT_STATUS" ;;
+  }
+
+  dimension: people_list_status {
+    type: string
+    sql: ${TABLE}."PEOPLE_LIST_STATUS" ;;
   }
 
   dimension: registration_lead_time {

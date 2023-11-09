@@ -7,7 +7,6 @@
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'deel_engine',
     tags = ['hourly'],
-    persist_docs = {'relation': true, 'columns': true}
   )
 }}
 

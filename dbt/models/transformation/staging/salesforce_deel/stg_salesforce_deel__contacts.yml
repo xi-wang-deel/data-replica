@@ -15,6 +15,10 @@ models:
           description: | 
             {{ doc("stg_salesforce_deel_contacts__contact_id") }}
 
+        - name: account_id
+          description: | 
+            {{ doc("stg_salesforce_deel_accounts__account_id") }}
+
         - name: hubspot_id
           description: | 
             {{ doc("stg_salesforce_deel_contacts__hubspot_id") }}

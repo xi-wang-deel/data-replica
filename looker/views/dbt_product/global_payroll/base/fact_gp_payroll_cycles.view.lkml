@@ -1,5 +1,5 @@
 view: fact_gp_payroll_cycles {
-  sql_table_name: "DBT_PRODUCT"."FACT_GP_PAYROLL_CYCLES"
+  sql_table_name: "DBT_PAYROLL"."FACT_GP_PAYROLL_CYCLES"
     ;;
 
 ##################

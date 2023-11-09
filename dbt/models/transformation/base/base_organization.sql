@@ -104,6 +104,13 @@ vitally_accounts as (
             on vitally_deel_accounts.poc_profile_id = deel_public_profile.profile_id
 ),
 
+gainsight_company as (
+    select
+        gainsight_company.organization_id,
+        gainsight_company.gs_company_id
+    from {{ ref('stg_gainsight_deel__company') }} as gainsight_company
+),
+
 churn_input as (
     select
         fact_revenues_base.organization_id,
@@ -212,6 +219,7 @@ final as (
         aopt.organization_payment_terms_id,
         org.creator_profile_id,
         va.poc_profile_id,
+        gc.gs_company_id,
 
         -- Strings
         org.name,
@@ -310,6 +318,8 @@ final as (
             on org.organization_id = ocfle.organization_id
         left join vitally_accounts as va
             on org.organization_id = va.organization_id
+        left join gainsight_company as gc
+            on org.organization_id = gc.organization_id
         left join org_churn_prediction as ocp
             on org.organization_id = ocp.organization_id
         left join ticket_sentiment_indicator as tsi

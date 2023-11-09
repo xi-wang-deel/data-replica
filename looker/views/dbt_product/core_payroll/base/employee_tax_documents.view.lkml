@@ -1,5 +1,5 @@
 view: employee_tax_documents {
-  sql_table_name: "DBT_CORE_PAYROLL"."EMPLOYEE_TAX_DOCUMENTS"
+  sql_table_name: "DBT_PAYROLL"."EMPLOYEE_TAX_DOCUMENTS"
     ;;
   drill_fields: [employee_tax_document_id]
 

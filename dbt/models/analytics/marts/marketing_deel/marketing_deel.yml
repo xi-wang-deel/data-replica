@@ -119,6 +119,10 @@ models:
           description: |
             {{ doc("int_salesforce_accounts_daily__account_owner_id") }}
 
+        - name: sdr_owner_id
+          description: |
+            {{ doc("stg_salesforce_deel_accounts__sdr_owner_id") }}    
+
         - name: account_owner_id_account_creation
           description: |
             {{ doc("int_salesforce_accounts_daily__account_owner_id") }}
@@ -190,6 +194,10 @@ models:
         - name: is_reseller
           description: |
             {{ doc("stg_salesforce_deel_accounts__is_reseller") }}
+
+        - name: pre_qualification_completion_score
+          description: |
+            {{ doc("stg_salesforce_deel_accounts__pre_qualification_completion_score") }}
 
         - name: created_at
           description: |

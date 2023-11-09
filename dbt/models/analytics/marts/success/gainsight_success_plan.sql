@@ -1,0 +1,69 @@
+-- gainsight_success_plan.sql
+
+{{
+  config(
+    materialized = 'table',
+    schema = 'success',
+    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
+    tags = ['gainsight'],
+    persist_docs = {'relation': true, 'columns': true}
+  )
+}}
+
+with success_plan as (
+    select *
+    from {{ ref('stg_gainsight_deel__success_plan') }}
+),
+
+success_plan_picklist as (
+    select *
+    from {{ ref('stg_gainsight_deel__da_picklist') }}
+    where category like 'success_plan_%'
+),
+
+final as (
+    select
+        -- IDs
+        success_plan.success_plan_id,
+        success_plan.creator_id,
+        success_plan.owner_id,
+        success_plan.success_plan_type_id,
+        success_plan.company_id,
+        success_plan.status_id,
+
+        -- Strings
+        success_plan.success_plan_name,
+        success_plan_type.picklist_name as success_plan_type,
+        success_plan_status.picklist_name as success_plan_status,
+
+        -- Numbers
+        success_plan.closed_won_objective_count,
+        success_plan.open_objective_count,
+        success_plan.closed_lost_objective_count,
+        success_plan.open_task_count,
+        success_plan.total_objective_count,
+        success_plan.closed_task_count,
+
+        -- Booleans
+        success_plan.is_overdue,
+
+        -- Timestamps
+        success_plan.start_date,
+        success_plan.due_date,
+        success_plan.created_date,
+
+        -- Timestamps
+        success_plan.created_at,
+        success_plan.updated_at,
+        success_plan._fivetran_synced
+
+    from
+        success_plan
+        left join success_plan_picklist as success_plan_status
+            on success_plan.status_id = success_plan_status.picklist_id
+        left join success_plan_picklist as success_plan_type
+            on success_plan.success_plan_type_id = success_plan_type.picklist_id
+)
+
+select *
+from final

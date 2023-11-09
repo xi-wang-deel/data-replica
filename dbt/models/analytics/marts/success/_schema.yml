@@ -1361,7 +1361,361 @@ models:
         description: |
           {{ doc("stg_time_to_reply_deel_emails___fivetran_synced") }}         
           
-          
+  - name: gainsight_call_to_action
+    description: |
+      Data Owner: Trevor Pahigian, Revenue & Growth
+      
+      Slack Channel ID: C04SEHYPA85
+      
+      TBD
+
+    columns:
+      - name: company_id
+        description: |
+          {{ doc("stg_gainsight_deel__call_to_action__company_id") }}
+
+      - name: creator_id
+        description: |
+          {{ doc("stg_gainsight_deel__call_to_action__creator_id") }}
+
+      - name: cta_id
+        description: |
+          {{ doc("stg_gainsight_deel__call_to_action__cta_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: owner_id
+        description: |
+          {{ doc("stg_gainsight_deel__call_to_action__owner_id") }}
+
+      - name: priority_id
+        description: |
+          {{ doc("stg_gainsight_deel__call_to_action__priority_id") }}
+
+      - name: reason_id
+        description: |
+          {{ doc("stg_gainsight_deel__call_to_action__reason_id") }}
+
+      - name: status_id
+        description: |
+          {{ doc("stg_gainsight_deel__call_to_action__status_id") }}
+
+      - name: success_plan_id
+        description: |
+          {{ doc("stg_gainsight_deel__call_to_action__success_plan_id") }}
+
+      - name: type_id
+        description: |
+          {{ doc("stg_gainsight_deel__call_to_action__type_id") }}
+
+      - name: cta_reason
+        description: |
+          {{ doc("gainsight_call_to_action__cta_reason") }}
+
+      - name: cta_type
+        description: |
+          {{ doc("gainsight_call_to_action__cta_type") }}
+
+      - name: cta_priority
+        description: |
+          {{ doc("gainsight_call_to_action__cta_priority") }}
+
+      - name: cta_status
+        description: |
+          {{ doc("gainsight_call_to_action__cta_status") }}                  
+
+      - name: age
+        description: |
+          {{ doc("stg_gainsight_deel__call_to_action__age") }}
+
+      - name: comments
+        description: |
+          {{ doc("stg_gainsight_deel__call_to_action__comments") }}
+
+      - name: cta_name
+        description: |
+          {{ doc("stg_gainsight_deel__call_to_action__cta_name") }}
+
+      - name: is_closed
+        description: |
+          {{ doc("stg_gainsight_deel__call_to_action__is_closed") }}
+
+      - name: is_overdue
+        description: |
+          {{ doc("stg_gainsight_deel__call_to_action__is_overdue") }}
+
+      - name: over_due_type
+        description: |
+          {{ doc("stg_gainsight_deel__call_to_action__over_due_type") }}
+
+      - name: closed_date
+        description: |
+          {{ doc("stg_gainsight_deel__call_to_action__closed_date") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_gainsight_deel__call_to_action__created_at") }}
+
+      - name: created_date
+        description: |
+          {{ doc("stg_gainsight_deel__call_to_action__created_date") }}
+
+      - name: days_past_due_date
+        description: |
+          {{ doc("stg_gainsight_deel__call_to_action__days_past_due_date") }}
+
+      - name: due_date
+        description: |
+          {{ doc("stg_gainsight_deel__call_to_action__due_date") }}
+
+      - name: original_due_date
+        description: |
+          {{ doc("stg_gainsight_deel__call_to_action__original_due_date") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_gainsight_deel__call_to_action__updated_at") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_gainsight_deel__call_to_action___fivetran_synced") }}
+
+  - name: gainsight_task
+    description: |
+      Data Owner: Trevor Pahigian, Revenue & Growth
+      
+      Slack Channel ID: C04SEHYPA85
+      
+      TBD
+
+    columns:
+      - name: company_id
+        description: |
+          {{ doc("stg_gainsight_deel__cs_task__company_id") }}
+
+      - name: creator_id
+        description: |
+          {{ doc("stg_gainsight_deel__cs_task__creator_id") }}
+
+      - name: task_id
+        description: |
+          {{ doc("stg_gainsight_deel__cs_task__task_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: cta_id
+        description: |
+          {{ doc("stg_gainsight_deel__cs_task__cta_id") }}
+
+      - name: parent_id
+        description: |
+          {{ doc("stg_gainsight_deel__cs_task__parent_id") }}
+
+      - name: playbook_id
+        description: |
+          {{ doc("stg_gainsight_deel__cs_task__playbook_id") }}
+
+      - name: playbook_task_id
+        description: |
+          {{ doc("stg_gainsight_deel__cs_task__playbook_task_id") }}
+
+      - name: priority_id
+        description: |
+          {{ doc("stg_gainsight_deel__cs_task__priority_id") }}
+
+      - name: status_id
+        description: |
+          {{ doc("stg_gainsight_deel__cs_task__status_id") }}
+
+      - name: type_id
+        description: |
+          {{ doc("stg_gainsight_deel__cs_task__type_id") }}
+
+      - name: close_source
+        description: |
+          {{ doc("stg_gainsight_deel__cs_task__close_source") }}
+
+      - name: task_type
+        description: |
+          {{ doc("gainsight_task__task_type") }}
+
+      - name: task_priority
+        description: |
+          {{ doc("gainsight_task__task_priority") }}
+
+      - name: task_status
+        description: |
+          {{ doc("gainsight_task__task_status") }}                  
+
+      - name: dependency_meta
+        description: |
+          {{ doc("stg_gainsight_deel__cs_task__dependency_meta") }}
+
+      - name: description
+        description: |
+          {{ doc("stg_gainsight_deel__cs_task__description") }}
+
+      - name: display_order
+        description: |
+          {{ doc("stg_gainsight_deel__cs_task__display_order") }}
+
+      - name: dyna_metadata
+        description: |
+          {{ doc("stg_gainsight_deel__cs_task__dyna_metadata") }}
+
+      - name: entity_type
+        description: |
+          {{ doc("stg_gainsight_deel__cs_task__entity_type") }}
+
+      - name: is_closed
+        description: |
+          {{ doc("stg_gainsight_deel__cs_task__is_closed") }}
+
+      - name: is_overdue
+        description: |
+          {{ doc("stg_gainsight_deel__cs_task__is_overdue") }}
+
+      - name: over_due_type
+        description: |
+          {{ doc("stg_gainsight_deel__cs_task__over_due_type") }}
+
+      - name: source
+        description: |
+          {{ doc("stg_gainsight_deel__cs_task__source") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_gainsight_deel__cs_task__created_at") }}
+
+      - name: created_date
+        description: |
+          {{ doc("stg_gainsight_deel__cs_task__created_date") }}
+
+      - name: days_past_due_date
+        description: |
+          {{ doc("stg_gainsight_deel__cs_task__days_past_due_date") }}
+
+      - name: due_date
+        description: |
+          {{ doc("stg_gainsight_deel__cs_task__due_date") }}
+
+      - name: original_due_date
+        description: |
+          {{ doc("stg_gainsight_deel__cs_task__original_due_date") }}
+
+      - name: start_date
+        description: |
+          {{ doc("stg_gainsight_deel__cs_task__start_date") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_gainsight_deel__cs_task__updated_at") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_gainsight_deel__cs_task___fivetran_synced") }}
+
+  - name: gainsight_success_plan
+    description: |
+      Data Owner: Trevor Pahigian, Revenue & Growth
+      
+      Slack Channel ID: C04SEHYPA85
+      
+      TBD
+
+    columns:
+      - name: company_id
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__company_id") }}
+
+      - name: creator_id
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__creator_id") }}
+
+      - name: owner_id
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__owner_id") }}
+
+      - name: status_id
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__status_id") }}
+
+      - name: success_plan_id
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__success_plan_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: success_plan_type_id
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__success_plan_type_id") }}
+
+      - name: success_plan_status
+        description: |
+          {{ doc("gainsight_success_plan__success_plan_status") }}
+
+      - name: success_plan_type
+        description: |
+          {{ doc("gainsight_success_plan__success_plan_type") }}          
+
+      - name: closed_lost_objective_count
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__closed_lost_objective_count") }}
+
+      - name: closed_task_count
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__closed_task_count") }}
+
+      - name: closed_won_objective_count
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__closed_won_objective_count") }}
+
+      - name: is_overdue
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__is_overdue") }}
+
+      - name: open_objective_count
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__open_objective_count") }}
+
+      - name: open_task_count
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__open_task_count") }}
+
+      - name: success_plan_name
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__success_plan_name") }}
+
+      - name: total_objective_count
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__total_objective_count") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__created_at") }}
+
+      - name: created_date
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__created_date") }}
+
+      - name: due_date
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__due_date") }}
+
+      - name: start_date
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__start_date") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__updated_at") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan___fivetran_synced") }}
 
 
 exposures:
@@ -1417,6 +1771,19 @@ exposures:
       - ref('vitally_projects_api')
       - ref('vitally_tasks_api')
       - ref('csat_typeform')
+    owner:
+      name: Trevor Pahigian
+      email: trevor.pahigian@deel.com
+
+  - name: gainsight_success_plan
+    type: dashboard
+    url: https://deel.cloud.looker.com/explore/success/gainsight_success_plan
+    description: |
+      TBD
+    depends_on:
+      - ref('gainsight_success_plan')
+      - ref('gainsight_call_to_action')
+      - ref('gainsight_task')
     owner:
       name: Trevor Pahigian
       email: trevor.pahigian@deel.com

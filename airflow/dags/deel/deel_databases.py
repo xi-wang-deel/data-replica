@@ -2,11 +2,9 @@ import os
 import datetime
 from airflow import DAG
 from airflow.models import Variable
-from airflow.utils.task_group import TaskGroup
 from airflow.exceptions import AirflowException
 from airflow.operators.python import BranchPythonOperator, PythonOperator
 from fivetran_provider_async.operators import FivetranOperator
-from fivetran_provider_async.sensors import FivetranSensor
 from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
 
 
@@ -72,30 +70,17 @@ dag = DAG(
     catchup=False,
 )
 
-deel_dbs_group = TaskGroup(group_id="deel_dbs", dag=dag)
 
 deel_trigger = FivetranOperator(
     task_id="deel_trigger",
     fivetran_conn_id="fivetran_conn",
     connector_id="palm_continually",
-    execution_timeout=datetime.timedelta(minutes=15),
-    task_group=deel_dbs_group,
+    execution_timeout=datetime.timedelta(minutes=61),
     dag=dag,
     on_failure_callback=send_task_failure_alert,
     deferrable=False,
 )
 
-deel_sensor = FivetranSensor(
-    task_id="deel_sensor",
-    fivetran_conn_id="fivetran_conn",
-    connector_id="palm_continually",
-    poke_interval=5,
-    task_group=deel_dbs_group,
-    execution_timeout=datetime.timedelta(minutes=61),
-    dag=dag,
-    timeout=60 * 60,
-    deferrable=False,
-)
 
 dbt_build = BranchPythonOperator(
     dag=dag,
@@ -120,4 +105,4 @@ contract_changes = PythonOperator(
     dag=dag, task_id="contract_changes", python_callable=insert_contract_data_changes
 )
 
-(deel_trigger >> deel_sensor >> dbt_build >> [contract_changes, delete_dups])
+(deel_trigger >> dbt_build >> [contract_changes, delete_dups])

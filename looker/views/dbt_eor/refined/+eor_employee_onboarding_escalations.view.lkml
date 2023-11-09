@@ -40,7 +40,21 @@ view: +eor_employee_onboarding_escalations {
 #{
 
   set: detail {
-    fields: [
+    fields: [contract.contract_oid,
+      contract.admin_dash_link,
+      escalation_event_id,
+      onboarding_flow_id,
+      escalation_reporter_email,
+      escalation_status,
+      leading_event_name,
+      resolution_event_name,
+      leading_event_time,
+      resolution_time,
+      return_time,
+      return_reason,
+      hours_from_event_start_to_escalation,
+      hours_from_escalation_to_return_or_resolution,
+      hours_from_return_to_resolution
     ]
   }
 
@@ -63,6 +77,33 @@ view: +eor_employee_onboarding_escalations {
     description: "Dynamic timeframe allowing date agregation in filters - escalation date."
   }
 
+  dimension: hours_from_event_start_to_escalation {
+    type: number
+    label: "Duration of task before escalation [hours]"
+    group_label: "Processing times"
+    sql: datediff('minutes', ${leading_event_time}, ${escalation_time})/ 60;;
+    value_format_name: duration_hours
+    description: "Time difference in hours between event start and escalation. Duration of task before escalation [hours]."
+  }
+
+  dimension: hours_from_escalation_to_return_or_resolution {
+    type: number
+    label: "Duration of escalation [hours]"
+    group_label: "Processing times"
+    sql: datediff('minutes', ${escalation_time}, coalesce(${return_time}, ${resolution_time})) / 60;;
+    value_format_name: duration_hours
+    description: "Time difference in hours between escalation and resolution or deescalation. Duration of escalation [hours]."
+  }
+
+  dimension: hours_from_return_to_resolution {
+    type: number
+    label: "Duration of task after deescalation [hours]"
+    group_label: "Processing times"
+    sql: iff(${return_time} <= ${resolution_time}, datediff('minutes', ${return_time}, ${resolution_time}) / 60, null) ;;
+    value_format_name: duration_hours
+    description: "Time difference in hours between event start and escalation. Duration of task after deescalation [hours]."
+  }
+
 #}
 
 #################
@@ -75,6 +116,66 @@ view: +eor_employee_onboarding_escalations {
     hidden: no
     type: count
     drill_fields: [detail*]
+  }
+
+  measure: avg_hours_from_event_start_to_escalation {
+    type: average
+    label: "AVG Duration of task before escalation [hours]"
+    group_label: "Processing times"
+    sql:  ${hours_from_event_start_to_escalation} ;;
+    drill_fields: [detail*]
+    value_format_name: duration_hours
+    description: "AVG Time difference in hours between event start and escalation. Duration of task before escalation [hours]."
+  }
+
+  measure: avg_hours_from_escalation_to_return_or_resolution {
+    type: average
+    label: "AVG Duration of escalation [hours]"
+    group_label: "Processing times"
+    sql:  ${hours_from_escalation_to_return_or_resolution} ;;
+    drill_fields: [detail*]
+    value_format_name: duration_hours
+    description: "AVG Time difference in hours between escalation and resolution or deescalation. Duration of escalation [hours]."
+  }
+
+  measure: avg_hours_from_return_to_resolution {
+    type: average
+    label: "AVG Duration of task after deescalation [hours]"
+    group_label: "Processing times"
+    sql:  ${hours_from_return_to_resolution} ;;
+    drill_fields: [detail*]
+    value_format_name: duration_hours
+    description: "AVG Time difference in hours between event start and escalation. Duration of task after deescalation [hours]."
+  }
+
+  measure: median_hours_from_event_start_to_escalation {
+    type: number
+    label: "Median Duration of task before escalation [hours]"
+    group_label: "Processing times"
+    sql:  median(${hours_from_event_start_to_escalation}) ;;
+    drill_fields: [detail*]
+    value_format_name: duration_hours
+    description: "Median Time difference in hours between event start and escalation. Duration of task before escalation [hours]."
+  }
+
+  measure: median_hours_from_escalation_to_return_or_resolution {
+    type: number
+    label: "Median Duration of escalation [hours]"
+    group_label: "Processing times"
+    sql:  median(${hours_from_escalation_to_return_or_resolution}) ;;
+    drill_fields: [detail*]
+    value_format_name: duration_hours
+    description: "Median Time difference in hours between escalation and resolution or deescalation. Duration of escalation [hours]."
+  }
+
+  measure: median_hours_from_return_to_resolution {
+    type: number
+    label: "Median Duration of task after deescalation [hours]"
+    group_label: "Processing times"
+    sql:  median(${hours_from_return_to_resolution}) ;;
+    drill_fields: [detail*]
+    value_format_name: duration_hours
+    description: "Median Time difference in hours between event start and escalation. Duration of task after deescalation [hours]."
   }
 
 #}

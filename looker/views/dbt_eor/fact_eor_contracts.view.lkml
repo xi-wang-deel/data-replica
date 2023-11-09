@@ -759,6 +759,20 @@ dimension_group: dif_to_sign_sow {
     description: "First detailed rejection reason"
   }
 
+  dimension_group: first_rejection_at {
+    description: "First rejection time"
+    type: time
+    timeframes: [
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."FIRST_REJECTION_AT" ;;
+  }
+
 
    # CLIENT EA REVIEW FIELDS
 

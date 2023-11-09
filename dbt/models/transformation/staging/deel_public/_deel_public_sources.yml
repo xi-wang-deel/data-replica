@@ -229,3 +229,4 @@ sources:
       - name: worker_document_submissions
       - name: worker_document_signatures
       - name: client_payroll_input_file
+      - name: organization_settings

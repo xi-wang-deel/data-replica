@@ -7,7 +7,6 @@
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     unique_key = 'task_id',
     tags = ['hourly'],
-    persist_docs = {'relation': true, 'columns': true}
   )
 }}
 
@@ -73,11 +72,11 @@ final as (
         vt.task_tags
     from vitally_tasks as vt
         left join vitally_admins as vad
-            on vad.user_id = vt.task_assignee_id
+            on vt.task_assignee_id = vad.user_id
         left join vitally_accounts as vac
-            on vac.account_id = vt.account_id
+            on vt.account_id = vac.account_id
         left join vitally_categories as vcat
-            on vcat.category_id = vt.task_category_id
+            on vt.task_category_id = vcat.category_id
 )
 
 select *

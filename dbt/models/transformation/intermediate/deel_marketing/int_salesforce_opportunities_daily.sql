@@ -1,4 +1,4 @@
--- int_salesforce_accounts_daily.sql
+-- int_salesforce_opportunities_daily.sql
 
 {{ config(
     schema = 'marketing',
@@ -12,7 +12,7 @@ with opportunities as (
     from {{ ref('stg_salesforce_deel__opportunities_daily') }}
 
     {% if is_incremental() %}
-    where partition_date > (select max(partition_date) from {{ this }})
+        where partition_date > (select max(partition_date) from {{ this }})
     {% endif %}
 ),
 
