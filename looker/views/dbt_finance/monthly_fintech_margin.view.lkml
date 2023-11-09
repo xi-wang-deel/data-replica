@@ -52,6 +52,12 @@ view: monthly_fintech_margin {
     description: "overall type of payout"
   }
 
+  dimension: provider {
+    type: string
+    sql: ${TABLE}.provider ;;
+    description: "financial provider"
+  }
+
   dimension: total_volumes_usd {
     type: number
     sql: ${TABLE}.total_volumes_usd ;;
