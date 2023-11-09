@@ -315,7 +315,8 @@ explore: tmp_salesforce_activities {
   join: sdr_owner {
     from: salesforce_users_daily
     relationship: many_to_one
-    sql_on: ${salesforce_accounts.sdr_owner_id} = ${sdr_owner.user_id} ;;
+    sql_on: ${salesforce_accounts.sdr_owner_id} = ${sdr_owner.user_id}
+      and ${sdr_owner.partition_date} = current_date -1;;
   }
 }
 
