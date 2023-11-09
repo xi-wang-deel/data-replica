@@ -57,11 +57,7 @@ def generate_individual_dev_environment(prefix: str, db: str):
     sandbox_prefix = f"sand_{prefix}_{db}"
     logging.info(f"Generating {sandbox_prefix}...")
     base_qry = f"""
-        create database if not exists {sandbox_prefix};
-        grant ownership on database {sandbox_prefix} to role cloner revoke current grants;
         create or replace database {sandbox_prefix} clone {db};
-        grant ownership on database {sandbox_prefix} to role ACCOUNTADMIN revoke current grants;
-        grant ownership on all schemas in database {sandbox_prefix} to role ACCOUNTADMIN revoke current grants;
         grant all on database {sandbox_prefix} to role cloner;
         grant all on all schemas in database {sandbox_prefix} to role cloner;
         grant ownership on all tables in database {sandbox_prefix} to role cloner revoke current grants;
