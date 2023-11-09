@@ -1664,6 +1664,18 @@ models:
       - name: deel_shield_last_enabled_at
         description: "Timestamp for when Shield was enabled for the Organization, as shown in Product Activation tab in Admin"
 
+      - name: min_not_deleted_integration_installed_at
+        description: "The minimum created_at when deleted_at is null (not deleted) for all integrations per organization"
+
+      - name: min_not_deleted_integration_activated_at
+        description: "The minimum activated_at when deleted_at is null (not deleted) for all integrations per organization"
+
+      - name: max_integration_deleted_at
+        description: "The most recent (maximum) deleted_at for all integrations per organization"
+
+      - name: max_deleted_integration_activated_at
+        description: "The most recent activated_at when deleted_at is not null (deleted) for all integrations per organization"
+
   - name: dim_profile
     description: |
       Owner: Penko Atanaschev
