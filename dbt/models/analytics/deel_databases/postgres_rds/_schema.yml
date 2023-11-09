@@ -1132,6 +1132,10 @@ models:
         description: |
           {{ doc("stg_salesforce_deel_accounts__account_id") }}
 
+      - name: creator_profile_id
+        description: |
+          {{ doc("deel_public_organization__creatorid") }}
+
       - name: owner_id
         description: |
           {{ doc("stg_salesforce_deel_accounts__account_owner_id") }}

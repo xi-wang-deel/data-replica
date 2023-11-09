@@ -242,6 +242,7 @@ final as (
         -- IDs
         base_organization.organization_id,
         salesforce_accounts.account_id,
+        base_organization.creator_profile_id,
         salesforce_accounts.owner_id,
         salesforce_accounts.csm_id,
         salesforce_accounts.sf_onboarding_manager_id, -- OBM field CS

@@ -216,8 +216,8 @@ final as (
     select
         -- IDs
         org.organization_id,
-        aopt.organization_payment_terms_id,
         org.creator_profile_id,
+        aopt.organization_payment_terms_id,
         va.poc_profile_id,
         gc.gs_company_id,
 
