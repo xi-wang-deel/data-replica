@@ -5,6 +5,8 @@ include: "../views/dbt/*.view.lkml"
 include: "../views/dbt_postgres_rds/*.view.lkml"
 # Specific includes, order alphabetically
 include: "../views/dbt_finance/*.view.lkml"
+include: "../views/dbt_finance/base/fintech__margin_payin.view.lkml"
+include: "../views/dbt_finance/refined/+fintech__margin_payin.view.lkml"
 
 ################
 #---EXPLORES---#
@@ -12,8 +14,14 @@ include: "../views/dbt_finance/*.view.lkml"
 
 explore: fintech__margin_payin {
   from: fintech__margin_payin
-  hidden: yes
-  description: "A table that summarizes our Pay-in movements and help capture both Fintech revenue and costs from these transactions"
+  view_label: "» Fintech Margin Payin"
+  description: "https://deel.cloud.looker.com/projects/deel/documents/looker/views/dbt_finance/fintech__margin_payin.md"
+  join: organization {
+    from: dim_organization
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fintech__margin_payin.organization_id} = ${organization.id} ;;
+  }
 }
 
 explore: contractor_withdrawals_fintech_margin {
