@@ -40,7 +40,11 @@ aggregated as (
         sum(attribution.opportunity_multiplier) as num_opportinities,
         sum(attribution.opportunity_multiplier * attribution.sales_qualified) as num_sales_qualified,
         sum(attribution.opportunity_multiplier * attribution.closed_won) as num_closed_won,
-        sum(attribution.opportunity_multiplier * attribution.forecasted_revenue) as forecasted_revenue,
+        sum(attribution.opportunity_multiplier * attribution.forecasted_revenue_total) as forecasted_revenue_total,
+        sum(
+            attribution.opportunity_multiplier
+            * attribution.forecasted_revenue_closed_won
+        ) as forecasted_revenue_closed_won,
         sum(attribution.opportunity_multiplier * attribution.realized_revenue) as realized_revenue
     from
         attribution
