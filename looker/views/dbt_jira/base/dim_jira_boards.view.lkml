@@ -16,14 +16,14 @@ view: dim_jira_boards {
     }
 
     dimension: board_name {
-      view_label: "Board Name"
+      label: "Board Name"
       type: string
       sql: ${TABLE}."BOARD_NAME" ;;
       description: "Name assigned to each Board by Creator"
     }
 
     dimension: board_type {
-      view_label: "Board Type"
+      label: "Board Type"
       type: string
       sql: ${TABLE}."BOARD_TYPE" ;;
       description: "Board Style (Kanban, Scrum, Simple or null)"

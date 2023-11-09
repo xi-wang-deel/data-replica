@@ -1921,6 +1921,205 @@ measure: count_cs_dev_tickets {
     description: "Counts when status in ('Visa To Do', 'Solved', 'Done')"
   }
 
+
+################################
+#  EOR COMPLIANCE CUSTOM      #
+################################
+
+  dimension: ec_due_dates_combined {
+    group_label: "EOR Compliance Team"
+    hidden: yes
+    type: date
+    sql: coalesce(${ec_kt_due_date},  ${ec_cfm_due_date}, ${ec_prm_due_date}, ${ec_legal_due_date}, ${ec_hrx_due_date});;
+    description: "Custom dimensions coalescing all due dates in tickets"
+  }
+
+
+  dimension_group: ec_kt_time_remaining_till_due_date {
+    group_label: "EOR Compliance Team"
+    label: "remaining till KT Due Date"
+    type: duration
+    intervals: [hour,day]
+    sql_start: current_timestamp();;
+    sql_end: ${ec_kt_due_date};;
+    description: "Time calculation until KT Due Date/SLA"
+  }
+
+  dimension_group: ec_cfm_time_remaining_till_due_date {
+    group_label: "EOR Compliance Team"
+    label: "remaining till CFM Due Date"
+    type: duration
+    intervals: [hour,day]
+    sql_start: current_timestamp();;
+    sql_end: ${ec_cfm_due_date};;
+    description: "Time calculation until KT Due Date/SLA"
+  }
+
+  dimension_group: ec_prm_time_remaining_till_due_date {
+    group_label: "EOR Compliance Team"
+    label: "remaining till PRM Due Date"
+    type: duration
+    intervals: [hour,day]
+    sql_start: current_timestamp();;
+    sql_end: ${ec_prm_due_date};;
+    description: "Time calculation until KT Due Date/SLA"
+  }
+
+  dimension_group: ec_legal_time_remaining_till_due_date {
+    group_label: "EOR Compliance Team"
+    label: "remaining till Legal Due Date"
+    type: duration
+    intervals: [hour,day]
+    sql_start: current_timestamp();;
+    sql_end: ${ec_legal_due_date};;
+    description: "Time calculation until Legal Due Date/SLA"
+  }
+
+  dimension_group: ec_hrx_time_remaining_till_due_date {
+    group_label: "EOR Compliance Team"
+    label: "remaining till HRX Due Date"
+    type: duration
+    intervals: [hour,day]
+    sql_start: current_timestamp();;
+    sql_end: ${ec_hrx_due_date};;
+    description: "Time calculation until HRX Due Date/SLA"
+  }
+
+  dimension: ec_kt_due_date_in_risk {
+    group_label: "EOR Compliance Team"
+    label: "Is KT in risk?"
+    type: yesno
+    sql: datediff('minute', ${ec_kt_due_date}, current_timestamp()) / 60 between -24 and 0 and ${status_name} = 'Knowledge Review';;
+    description: "True if in risk of KT SLA breach (24 hs for the “Due date” set in Jira)"
+  }
+
+  dimension: ec_cfm_due_date_in_risk {
+    group_label: "EOR Compliance Team"
+    label: "Is CFM in risk?"
+    type: yesno
+    sql: datediff('minute', ${ec_cfm_due_date}, current_timestamp()) / 60 between -24 and 0 and ${status_name} = 'CFM Review';;
+    description: "True if in risk of CFM SLA breach (24 hs for the “Due date” set in Jira)"
+  }
+
+  dimension: ec_prm_due_date_in_risk {
+    group_label: "EOR Compliance Team"
+    label: "Is PRM in risk?"
+    type: yesno
+    sql: datediff('minute', ${ec_prm_due_date}, current_timestamp()) / 60 between -24 and 0 and ${status_name} = 'Payroll Review';;
+    description: "True if in risk of CFM SLA breach (24 hs for the “Due date” set in Jira)"
+  }
+
+  dimension: ec_legal_due_date_in_risk {
+    group_label: "EOR Compliance Team"
+    label: "Is Legal in risk?"
+    type: yesno
+    sql: datediff('minute', ${ec_legal_due_date}, current_timestamp()) / 60 between -24 and 0 and ${status_name} = 'Legal Review' ;;
+    description: "True if in risk of Legal SLA breach (24 hs for the “Due date” set in Jira)"
+  }
+
+  dimension: ec_hrx_due_date_in_risk {
+    group_label: "EOR Compliance Team"
+    label: "Is HRX in risk?"
+    type: yesno
+    sql: datediff('minute', ${ec_hrx_due_date}, current_timestamp()) / 60 between -24 and 0 and ${status_name} = 'HRX Review';;
+    description: "True if in risk of HRX SLA breach (24 hs for the “Due date” set in Jira)"
+  }
+
+  dimension: ec_any_due_date_in_risk {
+    group_label: "EOR Compliance Team"
+    label: "Is any team in risk?"
+    type: yesno
+    sql:  ${ec_kt_due_date_in_risk} = 'Yes' or
+          ${ec_cfm_due_date_in_risk} = 'Yes' or
+          ${ec_prm_due_date_in_risk} = 'Yes' or
+          ${ec_legal_due_date_in_risk} = 'Yes' or
+          ${ec_hrx_due_date_in_risk} = 'Yes';;
+    description: "True if in any team is in risk of SLA breach (24 hs for the “Due date” set in Jira)"
+  }
+
+  dimension: ec_team_due_date_in_risk {
+    group_label: "EOR Compliance Team"
+    label: "In Risk Team"
+    type: string
+    sql:
+        case
+          when ${ec_kt_due_date_in_risk} = 'Yes' then 'KT'
+          when ${ec_cfm_due_date_in_risk} = 'Yes' then 'CFM'
+          when ${ec_prm_due_date_in_risk} = 'Yes' then 'PRM'
+          when ${ec_legal_due_date_in_risk} = 'Yes' then 'Legal'
+          when ${ec_hrx_due_date_in_risk} = 'Yes' then 'HRX'
+        end;;
+    description: "Indicates what team is in risk of SLA breach (24 hs for the “Due date” set in Jira)"
+  }
+
+
+  dimension: ec_kt_due_date_breached {
+    group_label: "EOR Compliance Team"
+    label: "Is KT breached?"
+    type: yesno
+    sql: datediff('minute', ${ec_kt_due_date}, current_timestamp()) / 60 > 0 and ${status_name} = 'Knowledge Review';;
+    description: "True if KT SLA breached (“Due date” set in Jira)"
+  }
+
+  dimension: ec_cfm_due_date_breached {
+    group_label: "EOR Compliance Team"
+    label: "Is CFM breached?"
+    type: yesno
+    sql: datediff('minute', ${ec_cfm_due_date}, current_timestamp()) / 60 > 0 and ${status_name} = 'CFM Review' ;;
+    description: "True if CFM SLA breached (“Due date” set in Jira)"
+  }
+
+  dimension: ec_prm_due_date_breached {
+    group_label: "EOR Compliance Team"
+    label: "Is PRM breached?"
+    type: yesno
+    sql: datediff('minute', ${ec_prm_due_date}, current_timestamp()) / 60 > 0 and ${status_name} = 'PRM Review';;
+    description: "True if PRM SLA breached (“Due date” set in Jira)"
+  }
+
+  dimension: ec_legal_due_date_breached {
+    group_label: "EOR Compliance Team"
+    label: "Is Legal breached?"
+    type: yesno
+    sql: datediff('minute', ${ec_legal_due_date}, current_timestamp()) / 60 > 0 and ${status_name} = 'Legal Review';;
+    description: "True if Legal SLA breached (“Due date” set in Jira)"
+  }
+
+  dimension: ec_hrx_due_date_breached {
+    group_label: "EOR Compliance Team"
+    label: "Is HRX breached?"
+    type: yesno
+    sql: datediff('minute', ${ec_hrx_due_date}, current_timestamp()) / 60 > 0 and ${status_name} = 'HRX Review';;
+    description: "True if HRX SLA breached (“Due date” set in Jira)"
+  }
+
+  dimension: ec_any_due_date_breached {
+    group_label: "EOR Compliance Team"
+    label: "Is any team SLA breached?"
+    type: yesno
+    sql:  ${ec_kt_due_date_breached} = 'Yes' or
+          ${ec_cfm_due_date_breached} = 'Yes' or
+          ${ec_prm_due_date_breached} = 'Yes' or
+          ${ec_legal_due_date_breached} = 'Yes' or
+          ${ec_hrx_due_date_breached} = 'Yes';;
+    description: "True if in any team SLA breached (“Due date” set in Jira)"
+  }
+
+  dimension: ec_team_due_date_breached {
+    group_label: "EOR Compliance Team"
+    label: "Breached Team"
+    type: string
+    sql:
+        case
+          when ${ec_kt_due_date_breached} = 'Yes' then 'KT'
+          when ${ec_cfm_due_date_breached} = 'Yes' then 'CFM'
+          when ${ec_prm_due_date_breached} = 'Yes' then 'PRM'
+          when ${ec_legal_due_date_breached} = 'Yes' then 'Legal'
+          when ${ec_hrx_due_date_breached} = 'Yes' then 'HRX'
+        end;;
+    description: "Indicates what team has breached SLA breach (“Due date” set in Jira)"
+  }
+
     # SETS
 
    set: csdev_detail {

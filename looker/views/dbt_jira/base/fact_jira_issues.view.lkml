@@ -708,6 +708,262 @@ dimension_group: sla_start_timer{
     description: "EC Team for EC Project, JIRA customfield customfield_13780. Owner: Karl Hellström"
   }
 
+  dimension: ec_legal_watch_team {
+    group_label: "EOR Compliance Team"
+    label: "Legal Watch - Team"
+    type: string
+    sql: ${TABLE}.ec_legal_watch_team ;;
+    description: "EC Project: Legal Watch - Team -
+                  label: Legal Watch - Team -
+                  Source: JIRA  - customfield_13790 -
+                  Business Owner: tiago@deel.com."
+  }
+
+  dimension: ec_kt_due_date {
+    group_label: "EOR Compliance Team"
+    label: "Due Date for Knowledge Team"
+    type: date
+    sql: ${TABLE}.ec_kt_due_date ;;
+    description: "EC Project: Due Date for Knowledge Team -
+                  label: Due Date for Knowledge Team -
+                  Source: JIRA  - customfield_13977 -
+                  Business Owner: tiago@deel.com."
+  }
+
+  dimension: ec_cfm_due_date {
+    group_label: "EOR Compliance Team"
+    label: "Due Date for CFM"
+    type: date
+    sql: ${TABLE}.ec_cfm_due_date ;;
+    description: "EC Project: Due Date for CFM -
+                  label: Due Date for CFM -
+                  Source: JIRA  - customfield_13976 -
+                  Business Owner: tiago@deel.com."
+  }
+
+  dimension: ec_prm_due_date {
+    group_label: "EOR Compliance Team"
+    label: "Due Date for Payroll Review"
+    type: date
+    sql: ${TABLE}.ec_prm_due_date ;;
+    description: "EC Project: Due Date for Payroll Review -
+                  label: Due Date for Payroll Review -
+                  Source: JIRA  - customfield_13974 -
+                  Business Owner: tiago@deel.com."
+  }
+
+  dimension: ec_legal_due_date {
+    group_label: "EOR Compliance Team"
+    label: "Due Date for Legal"
+    type: date
+    sql: ${TABLE}.ec_legal_due_date ;;
+    description: "EC Project: Due Date for Legal -
+                  label: Due Date for Legal -
+                  Source: JIRA  - customfield_13975 -
+                  Business Owner: tiago@deel.com."
+  }
+
+  dimension: ec_hrx_due_date {
+    group_label: "EOR Compliance Team"
+    label: "Due Date for HRX"
+    type: date
+    sql: ${TABLE}.ec_hrx_due_date ;;
+    description: "EC Project: Due Date for HRX -
+                  label: Due Date for HRX -
+                  Source: JIRA  - customfield_13973 -
+                  Business Owner: tiago@deel.com."
+  }
+
+  dimension: ec_effective_date {
+    group_label: "EOR Compliance Team"
+    label: "Effective Date"
+    type: date
+    sql: ${TABLE}.ec_effective_date ;;
+    description: "EC Project: Effective Date -
+                  label: Effective Date -
+                  Source: JIRA  - customfield_13805 -
+                  Business Owner: tiago@deel.com."
+  }
+
+  dimension: ec_what_is_the_update {
+    group_label: "EOR Compliance Team"
+    label: "Legal Watch - What is the update? "
+    type: string
+    sql: ${TABLE}.ec_what_is_the_update ;;
+    description: "EC Project: Legal Watch - What is the update? -
+                  label: Legal Watch - What is the update? -
+                  Source: JIRA  - customfield_13800 -
+                  Business Owner: tiago@deel.com."
+  }
+
+  dimension: ec_what_should_we_do {
+    group_label: "EOR Compliance Team"
+    label: "Legal Watch - What should we do about this? "
+    type: string
+    sql: ${TABLE}.ec_what_should_we_do ;;
+    description: "EC Project: Legal Watch - What should we do about this? -
+                  label: Legal Watch - What should we do about this? -
+                  Source: JIRA  - customfield_13803 -
+                  Business Owner: tiago@deel.com."
+  }
+
+  dimension: ec_what_is_the_source {
+    group_label: "EOR Compliance Team"
+    label: "Legal Watch - What is the source? "
+    type: string
+    sql: ${TABLE}.ec_what_is_the_source ;;
+    description: "EC Project: Legal Watch - What is the source? -
+                  label: Legal Watch - What is the source? -
+                  Source: JIRA  - customfield_13801 -
+                  Business Owner: tiago@deel.com."
+  }
+
+  dimension: ec_checklist {
+    group_label: "EOR Compliance Team"
+    label: "Checklist "
+    type: string
+    sql: ${TABLE}.ec_checklist ;;
+    description: "EC Project: Checklist -
+                  label: Checklist -
+                  Source: JIRA  - customfield_10496-
+                  Business Owner: tiago@deel.com."
+  }
+
+  dimension: ec_product_line_affected {
+    group_label: "EOR Compliance Team"
+    label: "Legal Watch - What Product Lines does this affect? "
+    type: string
+    sql: ${TABLE}.ec_product_line_affected ;;
+    description: "EC Project: Legal Watch - What Product Lines does this affect? -
+                  label: Legal Watch - What Product Lines does this affect? -
+                  Source: JIRA  - customfield_13802 -
+                  Business Owner: tiago@deel.com."
+  }
+
+  dimension: ec_legal_responsible {
+    group_label: "EOR Compliance Team"
+    label: "Responsible Legal"
+    type: string
+    sql: ${TABLE}.ec_legal_responsible ;;
+    description: "EC Project: Legal Responsible -
+                  label: Legal Responsible -
+                  Source: JIRA  - customfield_13318 -
+                  Business Owner: tiago@deel.com."
+  }
+
+  dimension: ec_hrx_responsible {
+    group_label: "EOR Compliance Team"
+    label: "Responsible HRX"
+    type: string
+    sql: ${TABLE}.ec_hrx_responsible ;;
+    description: "EC Project: HRX Responsible -
+                  label: HRX Responsible -
+                  Source: JIRA  - customfield_12524 -
+                  Business Owner: tiago@deel.com."
+  }
+
+  dimension: ec_prm_responsible {
+    group_label: "EOR Compliance Team"
+    label: "Responsible PRM"
+    type: string
+    sql: ${TABLE}.ec_prm_responsible ;;
+    description: "EC Project: PRM Responsible -
+                  label: PRM Responsible -
+                  Source: JIRA  - customfield_11189 -
+                  Business Owner: tiago@deel.com."
+  }
+
+  dimension: ec_cfm_responsible {
+    group_label: "EOR Compliance Team"
+    label: "Responsible CFM"
+    type: string
+    sql: ${TABLE}.ec_cfm_responsible ;;
+    description: "EC Project: CFM Responsible -
+                  label: CFM Responsible -
+                  Source: JIRA  - customfield_11188 -
+                  Business Owner: tiago@deel.com."
+  }
+
+  dimension: ec_kt_responsible {
+    group_label: "EOR Compliance Team"
+    label: "Responsible KT"
+    type: string
+    sql: ${TABLE}.ec_kt_responsible ;;
+    description: "EC Project: Knowledge Team Responsible -
+                  label: Knowledge Team Responsible -
+                  Source: JIRA  - customfield_13984 -
+                  Business Owner: tiago@deel.com."
+  }
+
+  dimension: goisd_additional_score_1 {
+    group_label: "GOISD"
+    label: "Additional Score 1"
+    type: number
+    value_format: "0.00\%"
+    sql: ${TABLE}.goisd_additional_score_1 ;;
+    description: "GSC Service Desk: Additional Score 1 -
+                  label: Additional Score 1 -
+                  Source: JIRA  - customfield_14092 -
+                  Business Owner: abdur.siddiqui@deel.com."
+  }
+
+  dimension: goisd_additional_score_2{
+    group_label: "GOISD"
+    label: "Additional Score 2"
+    type: number
+    value_format: "0.00\%"
+    sql: ${TABLE}.goisd_additional_score_2 ;;
+    description: "GSC Service Desk: Additional Score 2 -
+                  label: Additional Score 2 -
+                  Source: JIRA  - customfield_14095 -
+                  Business Owner: abdur.siddiqui@deel.com."
+  }
+
+  dimension: goisd_pto_start_date{
+    group_label: "GOISD"
+    label: "PTO Start Date"
+    type: date
+    sql: ${TABLE}.goisd_pto_start_date ;;
+    description: "GOISD Service Desk: PTO Start Date -
+                  label: GOISD - PTO Start Date -
+                  Source: JIRA  - customfield_14025 -
+                  Business Owner: marta.zyla@deel.com."
+  }
+
+  dimension: goisd_pto_end_date{
+    group_label: "GOISD"
+    label: "PTO End Date"
+    type: date
+    sql: ${TABLE}.goisd_pto_end_date ;;
+    description: "GOISD Service Desk: PTO End Date -
+                  label: GOISD - PTO End Date -
+                  Source: JIRA  - customfield_14026 -
+                  Business Owner: marta.zyla@deel.com."
+  }
+
+  dimension: goisd_pto_days_requested{
+    group_label: "GOISD"
+    label: "Total number of days requested"
+    type: string
+    sql: ${TABLE}.goisd_pto_days_requested ;;
+    description: "GOISD Service Desk: Total number of days requested -
+                  label: GOISD - Total number of days requested -
+                  Source: JIRA  - customfield_14028 -
+                  Business Owner: marta.zyla@deel.com."
+  }
+
+  dimension: goisd_pto_category{
+    group_label: "GOISD"
+    label: "PTO Category"
+    type: string
+    sql: ${TABLE}.goisd_pto_category ;;
+    description: "GOISD Service Desk: PTO Category -
+                  label: GOISD - PTO Category -
+                  Source: JIRA  - customfield_14027 -
+                  Business Owner: marta.zyla@deel.com."
+  }
+
+
   dimension: employment_country {
     type: string
     sql: ${TABLE}."EMPLOYMENT_COUNTRY" ;;
