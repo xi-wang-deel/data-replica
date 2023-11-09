@@ -58,7 +58,8 @@ final as (
         conversions.num_opportinities,
         conversions.num_sales_qualified,
         conversions.num_closed_won,
-        conversions.forecasted_revenue,
+        conversions.forecasted_revenue_total,
+        conversions.forecasted_revenue_closed_won,
         conversions.realized_revenue
 
     from

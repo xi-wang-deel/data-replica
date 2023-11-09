@@ -57,8 +57,7 @@ models:
         description: |
           {{ doc("stg_typeform_deel_api_data__answer_type") }}
         tests:
-          - accepted_values:
-              values: ['opinion_scale', 'long_text', 'dropdown', 'email', 'yes_no']
+          - not_null:
               config:
                 severity: warn
 

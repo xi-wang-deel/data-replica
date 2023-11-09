@@ -341,11 +341,9 @@ def clone_db_for_drone(db="TRANSFORMATION", prefix="CLONE_", months_range="3"):
     """
     with snowflake_connection() as con:
         base_qry = """
-        create database if not exists {prefix}{db};
-        grant ownership on database {prefix}{db} to role cloner revoke current grants;
         create or replace database {prefix}{db} clone {db};
-        grant ownership on database {prefix}{db} to role ACCOUNTADMIN revoke current grants;
-        grant ownership on all schemas in database {prefix}{db} to role ACCOUNTADMIN revoke current grants;
+        grant ownership on database {prefix}{db} to role cloner revoke current grants;
+        grant ownership on all schemas in database {prefix}{db} to role cloner revoke current grants;
         grant all on database {prefix}{db} to role cloner;
         grant all on all schemas in database {prefix}{db} to role cloner;
         grant ownership on all tables in database {prefix}{db} to role cloner revoke current grants;

@@ -56,6 +56,7 @@ base as (
         i.pro_rata_percentage,
         rs.is_mrr,
         rs.is_arr,
+        r.is_revenue_switched,
         count(*) over(partition by r.revenue_stream_id, to_char(r.revenue_date, 'YYYY-MM')) as rows_in_mth_per_rev_stream
     from
         {{ ref('fact_revenues_base') }} r
@@ -230,6 +231,7 @@ final as (
             else b.reve_in_usd * 12
         end as arr_in_usd,
         b.revenue_key,
+        b.is_revenue_switched,
         b.status,
         b.modification_category
     from

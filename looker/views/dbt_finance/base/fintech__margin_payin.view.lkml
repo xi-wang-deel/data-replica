@@ -1,0 +1,442 @@
+view: fintech__margin_payin {
+  sql_table_name: dbt_finance.fintech__margin_payin ;;
+
+##################
+#---VIEW ADMIN---#
+##################
+
+#{
+
+## Owner:'HENRIQUE_MIYAMOTO' ;;
+## Created date:11/08/23;;
+## Updated date:11/08/23;;
+## Description:
+
+        # Data Owner: Aaron Hockey, Connectivity & Fintech Team
+        # Slack Channel ID: C05BE04PLTF
+        # Description: A table that summarizes our Pay-in movements and help capture both Fintech revenue and costs from these transactions
+
+# ;;
+
+#}
+
+##################
+#------SETS------#
+##################
+
+#{
+
+#}
+
+##################
+#---DIMENSIONS---#
+##################
+
+#{
+
+  dimension: payin_id {
+    type: string
+    group_label: " IDs"
+    sql: ${TABLE}.payin_id ;;
+    primary_key: yes
+    description: "surrogate key using invoice_id, client_profile_id, organization_id & financial_account_id"
+  }
+
+  dimension: invoice_id {
+    type: number
+    group_label: " IDs"
+    sql: ${TABLE}.invoice_id ;;
+    description: "unique invoice id Id of the invoice"
+  }
+
+  dimension: client_profile_id {
+    type: number
+    group_label: " IDs"
+    sql: ${TABLE}.client_profile_id ;;
+    description: "From raw.deel_public.profile"
+  }
+
+  dimension: organization_id {
+    type: number
+    group_label: " IDs"
+    sql: ${TABLE}.organization_id ;;
+    description: "ID of an organization; a higher level entity above Salesforce account"
+  }
+
+  dimension: financial_account_id {
+    type: number
+    group_label: " IDs"
+    sql: ${TABLE}.financial_account_id ;;
+    description: "TMS Financial account ID"
+  }
+
+  dimension: financial_transaction_id {
+    type: string
+    group_label: " IDs"
+    sql: ${TABLE}.financial_transaction_id ;;
+    description: "TMS Financial transaction ID"
+  }
+
+  dimension: netsuite_journal_entry_id {
+    type: string
+    group_label: " IDs"
+    sql: ${TABLE}.netsuite_journal_entry_id ;;
+    description: "Netsuite transaction id"
+  }
+
+  dimension: reconciliation_id {
+    type: string
+    group_label: " IDs"
+    sql: ${TABLE}.reconciliation_id ;;
+    description: "PK          "
+  }
+
+  dimension: payment_method {
+    type: string
+    sql: ${TABLE}.payment_method ;;
+    description: "Payment methods include client_balance, stripe_card, go_cardless, transferwise, mercury_wire, internal, pay_pal, coinbase, brex, bt_pay_pal, bank_transfer, bt_card, stripe_ach, stripe_bacs_debitgo_cardless_becs and stripe_sepa_debit"
+  }
+
+  dimension: status {
+    type: string
+    label: "Payment Status"
+    sql: ${TABLE}.status ;;
+    description: "status of payment"
+  }
+
+  dimension: type {
+    type: string
+    sql: ${TABLE}.type ;;
+    description: "payment or eor_deposit"
+  }
+
+  dimension: currency {
+    type: string
+    sql: ${TABLE}.currency ;;
+    description: "Currency of the parent invoice"
+  }
+
+  dimension: payment_currency {
+    type: string
+    sql: ${TABLE}.payment_currency ;;
+    description: "Payment currency of the parent invoice"
+  }
+
+  dimension: name {
+    type: string
+    label: "Treasury Account Name"
+    sql: ${TABLE}.name ;;
+    description: "treasury account name"
+  }
+
+  dimension: account_currency {
+    type: string
+    sql: ${TABLE}.account_currency ;;
+    description: "the accounts denomination of currency"
+  }
+
+  dimension: client_payment_invoice_type {
+    type: string
+    sql: ${TABLE}.client_payment_invoice_type ;;
+    description: "Type of the reconciliation. It has 4 options (i) one invoice one transaction (ii) one invoice many transactions (iii) many invoices one transaction, and (iv) not paired tms transaction          "
+  }
+
+  dimension: amount {
+    type: number
+    sql: ${TABLE}.amount ;;
+    group_label: " Local Currency"
+    description: "amount of pay in"
+  }
+
+  dimension: amount_usd {
+    type: number
+    group_label: " USD"
+    sql: ${TABLE}.amount_usd ;;
+    description: "amount of pay in in USD"
+  }
+
+  dimension: payment_amount {
+    type: number
+    group_label: " Local Currency"
+    sql: ${TABLE}.payment_amount ;;
+    description: "dollar amount of pay in"
+  }
+
+  dimension: payment_amount_usd {
+    type: number
+    group_label: " USD"
+    sql: ${TABLE}.payment_amount_usd ;;
+    description: "dollar amount of pay in USD"
+  }
+
+  dimension: deel_fee {
+    type: number
+    group_label: " Local Currency"
+    sql: ${TABLE}.deel_fee ;;
+    description: "Deel fee in LC"
+  }
+
+  dimension: deel_fee_usd {
+    type: number
+    group_label: " USD"
+    sql: ${TABLE}.deel_fee_usd ;;
+    description: "Deel fee in USD"
+  }
+
+  dimension: sum_child_invoice_amount {
+    type: number
+    group_label: " Local Currency"
+    sql: ${TABLE}.sum_child_invoice_amount ;;
+    description: "Sum of child invoices"
+  }
+
+  dimension: sum_child_invoice_amount_usd {
+    type: number
+    group_label: " USD"
+    sql: ${TABLE}.sum_child_invoice_amount_usd ;;
+    description: "Sum of child invoices in USD"
+  }
+
+  dimension: fx_payin_spread {
+    type: number
+    group_label: " Local Currency"
+    sql: ${TABLE}.fx_payin_spread ;;
+    description: "Revenue stream id 16 realized by deel"
+  }
+
+  dimension: fx_payin_spread_usd {
+    type: number
+    group_label: " USD"
+    sql: ${TABLE}.fx_payin_spread_usd ;;
+    description: "Revenue stream id 16 realized by deel, in USD (converted at the moment the payin is processed by Deel)"
+  }
+
+  dimension: payin_provider_fixed_revenue {
+    type: number
+    group_label: " Local Currency"
+    sql: ${TABLE}.payin_provider_fixed_revenue ;;
+    description: "Revenue stream id 18 realized by deel"
+  }
+
+  dimension: payin_provider_fixed_revenue_usd {
+    type: number
+    group_label: " USD"
+    sql: ${TABLE}.payin_provider_fixed_revenue_usd ;;
+    description: "Revenue stream id 18 realized by deel, in USD (converted at the moment the payin is processed by Deel)"
+  }
+
+  dimension: provider_variable_revenue {
+    type: number
+    group_label: " Local Currency"
+    sql: ${TABLE}.provider_variable_revenue ;;
+    description: "Revenue stream id 19 realized by deel"
+  }
+
+  dimension: provider_variable_revenue_usd {
+    type: number
+    group_label: " USD"
+    sql: ${TABLE}.provider_variable_revenue_usd ;;
+    description: "Revenue stream id 19 realized by deel, in USD (converted at the moment the payin is processed by Deel)"
+  }
+
+  dimension: payment_fees_revenue {
+    type: number
+    group_label: " Local Currency"
+    sql: ${TABLE}.payment_fees_revenue ;;
+    description: "Revenue stream id 20 realized by deel"
+  }
+
+  dimension: payment_fees_revenue_usd {
+    type: number
+    group_label: " USD"
+    sql: ${TABLE}.payment_fees_revenue_usd ;;
+    description: "Revenue stream id 20 realized by deel, in USD (converted at the moment the payin is processed by Deel)"
+  }
+
+  dimension: shield_revenue {
+    type: number
+    group_label: " Local Currency"
+    sql: ${TABLE}.shield_revenue ;;
+    description: "Shield revenue realized by deel in all child invoices included in the parent_invoice being paid. This not a Fintech revenue component, but comes as a bridge between amount and payment_amount"
+  }
+
+  dimension: shield_revenue_usd {
+    type: string
+    group_label: " USD"
+    sql: ${TABLE}.shield_revenue_usd ;;
+    description: "Shield revenue realized by deel, in USD"
+  }
+
+  dimension: fintech_revenue {
+    type: number
+    group_label: " Local Currency"
+    sql: ${TABLE}.fintech_revenue ;;
+    description: "Total Fintech revenue generated by Deel from the client payment"
+  }
+
+  dimension: fintech_revenue_usd {
+    type: number
+    group_label: " USD"
+    sql: ${TABLE}.fintech_revenue_usd ;;
+    description: "Total Fintech revenue generated by Deel from the client payment, in USD"
+  }
+
+  dimension: service_fees_revenue {
+    type: number
+    group_label: " Local Currency"
+    sql: ${TABLE}.service_fees_revenue ;;
+    description: "Revenue stream id 29 realized by deel in all child invoices included in the parent_invoice being paid. This not a Fintech revenue component, but comes as a bridge between amount and payment_amount"
+  }
+
+  dimension: service_fees_revenue_usd {
+    type: number
+    group_label: " USD"
+    sql: ${TABLE}.service_fees_revenue_usd ;;
+    description: "Revenue stream id 29 realized by deel, in USD"
+  }
+
+  dimension: fintech_revenue_reconciliation {
+    type: number
+    group_label: " Reconciliation"
+    sql: ${TABLE}.fintech_revenue_reconciliation ;;
+    description: "check if the amount of the invoice can be bridged with its payment amount"
+  }
+
+  dimension: fintech_revenue_reconciliation_usd {
+    type: number
+    group_label: " Reconciliation"
+    sql: ${TABLE}.fintech_revenue_reconciliation_usd ;;
+    description: "fintech revenue reconciliation, in USD"
+  }
+
+  dimension: total_fees {
+    type: number
+    group_label: " Local Currency"
+    sql: ${TABLE}.total_fees ;;
+    description: "Total Fintech cost charged by Provider for processing the payment"
+  }
+
+  dimension: total_fees_usd {
+    type: number
+    group_label: " USD"
+    sql: ${TABLE}.total_fees_usd ;;
+    description: "Total Fintech cost charged by Provider for processing the payment, in USD"
+  }
+
+  dimension: total_cashin {
+    type: number
+    group_label: " Local Currency"
+    sql: ${TABLE}.total_cashin ;;
+    description: "sum of money received in Deel bank accounts following client payment of the invoice in question"
+  }
+
+  dimension: total_cashin_usd {
+    type: number
+    group_label: " USD"
+    sql: ${TABLE}.total_cashin_usd ;;
+    description: "sum of money received in Deel bank accounts following client payment of the invoice in question, in USD"
+  }
+
+  dimension: fintech_margin {
+    type: number
+    group_label: " Local Currency"
+    sql: ${TABLE}.fintech_margin ;;
+    description: "Total Fintech margin realized by Deel from the client payment (revenue - costs)"
+  }
+
+  dimension: fintech_margin_usd {
+    type: number
+    group_label: " USD"
+    sql: ${TABLE}.fintech_margin_usd ;;
+    description: "Total Fintech margin realized by Deel from the client payment (revenue - costs), in USD"
+  }
+
+  dimension: fintech_cost_reconciliation {
+    type: number
+    group_label: " Reconciliation"
+    sql: ${TABLE}.fintech_cost_reconciliation ;;
+    description: "check if the fintech cost is the only bridge from the money sent by client to the money recorded in deel bank account"
+  }
+
+  dimension: has_invoice_more_than_1_reconciliation {
+    type: yesno
+    group_label: " Booleans"
+    sql: ${TABLE}.has_invoice_more_than_1_reconciliation ;;
+    description: "Boolean to check if invoice has more than 1 reconciliation"
+  }
+
+  dimension: is_paired_tms_transaction {
+    type: yesno
+    group_label: " Booleans"
+    sql: ${TABLE}.is_paired_tms_transaction ;;
+    description: "Boolean to check if the payment could be paired with 1 or many TMS transactions"
+  }
+
+  dimension: is_currency_consistent {
+    type: yesno
+    group_label: " Booleans"
+    sql: ${TABLE}.is_currency_consistent ;;
+    description: "Boolean to check if the payment currency (platform) corresponds to the currency (TMS) of the bank account receiving the payment"
+  }
+
+  dimension_group: issued {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.issued_at ;;
+    description: "Invoice issue date, as per platform (given that we are listing parent_invoices, this date should be the date the payment is initiated by the client)"
+  }
+
+  dimension_group: paid {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.paid_at ;;
+    description: "Date of payment, as per platform"
+  }
+
+  dimension_group: money_received {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.money_received_at ;;
+    description: ""
+  }
+
+#}
+
+##################
+#----MEASURES----#
+##################
+
+#{
+
+  measure: count {
+    hidden: yes
+    type: count
+  }
+
+#}
+
+}
