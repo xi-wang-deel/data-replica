@@ -474,12 +474,21 @@ view: paid_marketing_performance {
     filters: [mtd_flag: "yes"]
   }
 
-  measure: forecasted_revenue {
-    label: "$ Forecasted Revenue"
-    description: "Forecasted revenue based on estimates by Deel's Sales team at opportunity creation (sum of unit prices of opportunity line items)"
+  measure: forecasted_revenue_total {
+    label: "$ Forecasted Revenue Total"
+    description: "Forecasted revenue based on estimates by Deel's Sales team at opportunity creation (sum of unit prices of opportunity line items) - All opportunities"
     group_label: "Revenues"
     type: sum
-    sql:${TABLE}."FORECASTED_REVENUE" ;;
+    sql:${TABLE}."FORECASTED_REVENUE_TOTAL" ;;
+    value_format_name: usd
+  }
+
+  measure: forecasted_revenue_closed_won {
+    label: "$ Forecasted Revenue Closed Won"
+    description: "Forecasted revenue based on estimates by Deel's Sales team at opportunity creation (sum of unit prices of opportunity line items) - Only Closed Won opportunities"
+    group_label: "Revenues"
+    type: sum
+    sql:${TABLE}."FORECASTED_REVENUE_CLOSED_WON" ;;
     value_format_name: usd
   }
 
