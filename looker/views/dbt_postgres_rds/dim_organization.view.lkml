@@ -1111,6 +1111,62 @@ set: standard_organization_drill {
     sql: CAST(${TABLE}.deel_shield_last_enabled_at AS TIMESTAMP_NTZ) ;;
   }
 
+  dimension_group: first_not_deleted_integration_installed_at {
+    description: "Timestamp for the earliest integration installation for integrations that are not deleted for the Organization"
+    type: time
+    timeframes: [
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}.min_not_deleted_integration_installed_at AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: first_not_deleted_integration_activated_at {
+    description: "Timestamp for the earliest integration activation for integrations that are not deleted for the Organization"
+    type: time
+    timeframes: [
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}.min_not_deleted_integration_activated_at AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: most_recent_integration_deleted_at {
+    description: "Timestamp for the most recent integration deletion for the Organization"
+    type: time
+    timeframes: [
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}.max_integration_deleted_at AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: most_recent_deleted_integration_activated_at {
+    description: "Timestamp for the most recent integration activation for itnegrations that are deleted for the Organization"
+    type: time
+    timeframes: [
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}.max_deleted_integration_activated_at AS TIMESTAMP_NTZ) ;;
+  }
+
 #}
 
 
