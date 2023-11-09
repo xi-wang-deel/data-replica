@@ -21,7 +21,9 @@ aggregated as (
         attribution.utm_source,
         lower(attribution.utm_campaign) as utm_campaign,
         case
-            when attribution.utm_source in ('facebook', 'linkedin', 'tiktok', 'quora')
+            when
+                attribution.utm_source in ('facebook', 'linkedin', 'tiktok', 'quora', 'producthunt', 'selectsoftwarereviews', 'shortlister')
+                or attribution.utm_medium in ('sponsored-newsletter')
                 then lower(attribution.utm_content)
         end as utm_content,
         case
