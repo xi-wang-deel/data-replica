@@ -18,10 +18,6 @@ models:
           - unique
           - not_null
 
-      - name: are_all_documents_submitted
-        description: |
-          {{ doc("rpt_organization_document_summary__are_all_documents_submitted")}} 
-
       - name: are_all_documents_approved
         description: |
           {{ doc("rpt_organization_document_summary__are_all_documents_approved")}} 

@@ -4,10 +4,6 @@
 unique key that indicates the organization using the document product
 {% enddocs %}
 
-{% docs rpt_organization_document_summary__are_all_documents_submitted %}
-boolean flag that indicates if the amount of submitted documents matches the required documents	
-{% enddocs %}
-
 {% docs rpt_organization_document_summary__are_all_documents_approved %}
 boolean flag that indicates if the amount of submitted and approved documents matches the required documents	
 {% enddocs %}

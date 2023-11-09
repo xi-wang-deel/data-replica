@@ -57,12 +57,6 @@ view: rpt_organization_document_summary {
     description: "Total number of documents required from the organization"
   }
 
-  dimension: are_all_documents_submitted {
-    type: yesno
-    sql: ${TABLE}.are_all_documents_submitted ;;
-    description: "True if the number of required documents is the same as the number of submitted documents"
-  }
-
   dimension: are_all_documents_approved {
     type: yesno
     sql: ${TABLE}.are_all_documents_approved ;;
