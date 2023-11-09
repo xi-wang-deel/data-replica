@@ -42,7 +42,7 @@ with DAG(DAG_ID, default_args=default_args, params=default_args["params"]) as da
     )
 
     group_list = []
-    for grant_type in ["users", "roles", "warehouses"]:
+    for grant_type in ["users", "roles", "warehouses", "access_history"]:
         with TaskGroup(group_id=grant_type) as tg:
             read_data = SnowflakeOperator(
                 task_id=f"ingest_{grant_type}",
@@ -52,14 +52,15 @@ with DAG(DAG_ID, default_args=default_args, params=default_args["params"]) as da
                 snowflake_conn_id="snowflake_load_conn",
             )
             archive_type = "query_history" if grant_type == "warehouses" else "grants"
-            load_data = SnowflakeOperator(
-                task_id=f"ingest_{archive_type}_{grant_type}",
-                dag=dag,
-                sql=f"sql/load_{archive_type}_{grant_type}.sql",
-                snowflake_conn_id="snowflake_load_conn",
-            )
+            if grant_type not in ("access_history"):
+                load_data = SnowflakeOperator(
+                    task_id=f"ingest_{archive_type}_{grant_type}",
+                    dag=dag,
+                    sql=f"sql/load_{archive_type}_{grant_type}.sql",
+                    snowflake_conn_id="snowflake_load_conn",
+                )
 
-            read_data >> load_data
+                read_data >> load_data
             group_list.append(tg)
 
     chain(create_schema, group_list)
