@@ -745,12 +745,12 @@ explore: withdrawal_notifications {
 }
 
 explore: fact_screenings {
-  join: contractor {
+  join: dim_profile {
     from:  dim_profile
     type: left_outer
     relationship: many_to_one
-    sql_on: ${fact_screenings.entity_id} = ${contractor.profile_id};;
-    sql_where: ${contractor.profile_type} = 'contractor' ;;
+    sql_on: ${fact_screenings.entity_id} = ${dim_profile.profile_id};;
+    sql_where: ${dim_profile.profile_type} = 'contractor' ;;
   }
 
   join: client {
@@ -765,7 +765,7 @@ explore: fact_screenings {
     from: dim_country
     type: left_outer
     relationship: many_to_one
-    sql_on: ${contractor.country} = ${contractor_country.alpha_2} ;;
+    sql_on: ${dim_profile.country} = ${contractor_country.alpha_2} ;;
   }
 
   join: client_country {

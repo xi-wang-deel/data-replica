@@ -75,6 +75,7 @@ view: fact_screenings {
   }
 
   dimension: screening_id {
+    primary_key: yes
     type: number
     sql: ${TABLE}."SCREENING_ID" ;;
   }
@@ -126,6 +127,12 @@ view: fact_screenings {
     type: number
     value_format: "0"
     sql: ${TABLE}."CONFIDENCE_SCORE_DIMENSION" ;;
+  }
+
+  dimension: days_to_screen {
+    type: number
+    value_format: "0"
+    sql: datediff('days', ${dim_profile.created_date}, ${created_date}) ;;
   }
 
   measure: confidence_score_count {
@@ -209,6 +216,20 @@ view: fact_screenings {
     type: number
     label: "% Suspected"
     sql: ${count_suspected}/${count} ;;
+    drill_fields: [details*]
+  }
+
+  measure: avg_days_to_screen {
+    type: average
+    sql: ${days_to_screen} ;;
+    value_format: "0"
+    drill_fields: [details*]
+  }
+
+  measure: median_days_to_screen {
+    type: median
+    sql: ${days_to_screen} ;;
+    value_format: "0"
     drill_fields: [details*]
   }
 

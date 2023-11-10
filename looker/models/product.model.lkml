@@ -1041,32 +1041,32 @@ explore: contract {
     sql_on: ${contract.organization_id} = ${dim_organization.id};;
   }
 
-    join: dim_profile {
-      view_label: "SP Profile"
-      type:  full_outer
-      relationship: one_to_many
-      sql_on:  ${dim_organization.organization_id} = ${dim_profile.last_organization_id};;
-    }
-
-      join: dim_user {
-        view_label: "SP User"
-        type:  full_outer
-        relationship: many_to_one
-        sql_on:  ${dim_profile.users_id} = ${dim_user.user_id};;
-      }
-
-      join: dim_shareholders {
-        view_label: "SP Shareholders"
-        type:  full_outer
-        relationship: many_to_one
-        sql_on:  ${dim_profile.profile_id} = ${dim_shareholders.profile_id};;
-      }
-
     join: salesforce_model {
       view_label: "SP Salesforce Model"
       type:  left_outer
       relationship: one_to_many
       sql_on:  ${dim_organization.account_id} = ${salesforce_model.account_id};;
+    }
+
+  join: dim_profile {
+    view_label: "SP Profile"
+    type:  full_outer
+    relationship: many_to_many
+    sql_on:  ${contract.contractor_profile_id} = ${dim_profile.profile_id};;
+  }
+
+    join: dim_user {
+      view_label: "SP User"
+      type:  full_outer
+      relationship: many_to_one
+      sql_on:  ${dim_profile.users_id} = ${dim_user.user_id};;
+    }
+
+    join: dim_shareholders {
+      view_label: "SP Shareholders"
+      type:  full_outer
+      relationship: many_to_one
+      sql_on:  ${dim_profile.profile_id} = ${dim_shareholders.profile_id};;
     }
 
   join: fact_contracts_activity {
@@ -1130,47 +1130,47 @@ explore: contract {
     relationship: one_to_many
   }
 
-      join: fact_screenings {
-        view_label: "VER Screenings"
+    join: fact_screenings {
+      view_label: "VER Screenings"
+      type: left_outer
+      sql_on: ${dim_profile.profile_id} = ${fact_screenings.entity_id} ;;
+      relationship: one_to_many
+    }
+
+    join: fact_edd1_screenings {
+      view_label: "VER EDD1 Screenings"
+      type: left_outer
+      sql_on: ${dim_profile.profile_id} = ${fact_edd1_screenings.profile_id} ;;
+      relationship: one_to_many
+    }
+
+      join: fact_edd1_checks {
+        view_label: "VER EDD1 Checks"
         type: left_outer
-        sql_on: ${dim_profile.profile_id} = ${fact_screenings.entity_id} ;;
+        sql_on: ${fact_edd1_screenings.screening_id} = ${fact_edd1_checks.screening_id};;
         relationship: one_to_many
       }
 
-      join: fact_edd1_screenings {
-        view_label: "VER EDD1 Screenings"
+    join: fact_edd2_screenings {
+      view_label: "VER EDD2 Screenings"
+      type: left_outer
+      sql_on: ${dim_profile.profile_id} = ${fact_edd2_screenings.profile_id} ;;
+      relationship: one_to_many
+    }
+
+      join: fact_edd2_checks {
+        view_label: "VER EDD2 Checks"
         type: left_outer
-        sql_on: ${dim_profile.profile_id} = ${fact_edd1_screenings.profile_id} ;;
+        sql_on: ${fact_edd2_screenings.screening_id} = ${fact_edd2_checks.screening_id};;
         relationship: one_to_many
       }
 
-        join: fact_edd1_checks {
-          view_label: "VER EDD1 Checks"
-          type: left_outer
-          sql_on: ${fact_edd1_screenings.screening_id} = ${fact_edd1_checks.screening_id};;
-          relationship: one_to_many
-        }
-
-      join: fact_edd2_screenings {
-        view_label: "VER EDD2 Screenings"
-        type: left_outer
-        sql_on: ${dim_profile.profile_id} = ${fact_edd2_screenings.profile_id} ;;
-        relationship: one_to_many
-      }
-
-        join: fact_edd2_checks {
-          view_label: "VER EDD2 Checks"
-          type: left_outer
-          sql_on: ${fact_edd2_screenings.screening_id} = ${fact_edd2_checks.screening_id};;
-          relationship: one_to_many
-        }
-
-      join: onboarding_kyc_status {
-        view_label: "VER Onboarding KYC Status"
-        type: left_outer
-        sql_on: ${dim_profile.profile_id} = ${onboarding_kyc_status.signup_profile_id} ;;
-        relationship: one_to_one
-      }
+    join: onboarding_kyc_status {
+      view_label: "VER Onboarding KYC Status"
+      type: left_outer
+      sql_on: ${dim_profile.profile_id} = ${onboarding_kyc_status.signup_profile_id} ;;
+      relationship: one_to_one
+    }
 
   join: fact_background_checks {
     view_label: "VER BGC"

@@ -8,9 +8,9 @@ view: +rpt_mobility_deel_vs_legalpad_revenue {
 #{
   set: detail {
     fields: [transaction_id,
-             stage_name,
-             accounting_type,
-             revenue_in_usd]
+      stage_name,
+      accounting_type,
+      revenue_in_usd]
   }
 
 #}
@@ -50,4 +50,4 @@ view: +rpt_mobility_deel_vs_legalpad_revenue {
     description: "Total revenue from the mobility team"
   }
 
-  }
+}
