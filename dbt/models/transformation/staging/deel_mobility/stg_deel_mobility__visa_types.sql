@@ -54,7 +54,7 @@ final as (
         types.id,
 
         --strings
-        types.country,
+        types.country_code,
         types.name,
         requir.visa_requirements,
         requir.salary_currency,
@@ -81,9 +81,9 @@ final as (
         requir.fees_json
 
     from
-        {{ source('deel_mobility', 'visa_types') }} as types
+        source as types
         left join requirements_1 as requir
-            on requir.id = types.id
+            on types.id = requir.id
 )
 
 select *

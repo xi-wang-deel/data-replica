@@ -26,6 +26,11 @@ view: fact_screenings {
     sql: ${TABLE}."ENTITY_TYPE" ;;
   }
 
+  dimension: blocked_reason {
+    type: string
+    sql: ${TABLE}."BLOCKED_REASON" ;;
+  }
+
   dimension_group: expired {
     type: time
     timeframes: [

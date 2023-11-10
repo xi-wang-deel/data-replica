@@ -18,7 +18,7 @@ with final as (
         p.profile_id as applicant_profile_id,
         vq.invoice_id,
         vt.name as visa_type,
-        vt.country as visa_type_country,
+        vt.country_code as visa_type_country,
         vq.quote_status,
         vq.quote_rejection_reason,
         vq.estimated_weeks_to_completion,
