@@ -371,7 +371,7 @@ select
     dar.request_type,
     rci.last_chat_load_root_cause,
     rci.root_cause_team,
-    rci.root_cause_domain_mapping as custom_domain,
+    iff(rci.root_cause_domain_mapping = 'Payroll Calulations', 'Payroll Calculations', rci.root_cause_domain_mapping) as custom_domain,
     rci.domain_product_team_mapping,
     rci.program_mapping,
     jto.team_owning_the_request as jira_escalated_team_owner,
