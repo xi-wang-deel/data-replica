@@ -364,6 +364,15 @@ explore: fact_contracts {
     sql_on: ${fact_contracts.contract_id} = ${fact_ba_change_report.contract_id} ;;
     relationship: one_to_many
   }
+
+  join: contract_personal_information {
+    from: contract_personal_information
+    view_label: "Contract Personal Information"
+    type: left_outer
+    sql_on: ${fact_contracts.contract_id} = ${contract_personal_information.contract_id} ;;
+    relationship: one_to_one
+
+  }
 }
 
 explore: child_invoices {
