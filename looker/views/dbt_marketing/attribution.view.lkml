@@ -871,23 +871,33 @@ view: attribution {
     drill_fields: [drill_set*]
   }
 
-  measure: forecasted_revenue_total {
-    label: "$ Forecasted Revenue Total"
-    description: "Forecasted revenue based on estimates by Deel's Sales team at opportunity creation (sum of unit prices of opportunity line items) - All opportunities"
+  measure: pipeline_arr_generated {
+    label: "$ Pipeline ARR Generated"
+    description: "Forecasted revenue based on estimates by Deel's Sales team at opportunity creation (sum of unit prices of opportunity line items) - All opportunities except Pre-qual"
     group_label: "Revenues"
     type: sum
-    sql:${TABLE}."FORECASTED_REVENUE_TOTAL" * ${opportunity_multiplier} ;;
-    value_format_name: usd
+    sql:${TABLE}."PIPELINE_ARR_GENERATED" * ${opportunity_multiplier} ;;
+    value_format_name: usd_0
     drill_fields: [drill_set*]
   }
 
-  measure: forecasted_revenue_closed_won {
-    label: "$ Forecasted Revenue Closed Won"
+  measure: pipeline_arr_open {
+    label: "$ Pipeline ARR Open"
+    description: "Forecasted revenue based on estimates by Deel's Sales team at opportunity creation (sum of unit prices of opportunity line items) - Open opportunities(not Closed or Pre-qual)"
+    group_label: "Revenues"
+    type: sum
+    sql:${TABLE}."PIPELINE_ARR_OPEN" * ${opportunity_multiplier} ;;
+    value_format_name: usd_0
+    drill_fields: [drill_set*]
+  }
+
+  measure: closed_won_arr_forecast {
+    label: "$ Forecasted Closed Won ARR"
     description: "Forecasted revenue based on estimates by Deel's Sales team at opportunity creation (sum of unit prices of opportunity line items) - Only Closed Won opportunities"
     group_label: "Revenues"
     type: sum
-    sql:${TABLE}."FORECASTED_REVENUE_CLOSED_WON" * ${opportunity_multiplier} ;;
-    value_format_name: usd
+    sql:${TABLE}."CLOSED_WON_ARR_FORECAST" * ${opportunity_multiplier} ;;
+    value_format_name: usd_0
     drill_fields: [drill_set*]
   }
 
