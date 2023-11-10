@@ -39,49 +39,76 @@ time_in_status as (
 final as (
     select
         -- IDs
-        owt.task_id,
-        owt.source_id,
-        owt.assignee_id,
+        tasks.task_id,
+        tasks.source_id,
+        tasks.assignee_id,
+        regexp_substr(tasks.description, 'User ID: (\\d+)', 1, 1, 'e') as requester_profile_id,
 
         -- Strings
-        'https://admin.deel.network/ops-workbench/' || owt.public_id as admin_link,
-        owt.name,
-        owt.description,
-        owt.source_type,
-        owt.status,
-        du.email as assignee_email,
+        'https://admin.deel.network/ops-workbench/' || tasks.public_id as admin_link,
+        tasks.name,
+        tasks.description,
+        tasks.source_type,
+        tasks.status,
+        user.email as assignee_email,
 
         -- Numerics
-        tis.time_in_escalated_minutes,
-        tis.time_on_hold_minutes,
-        owt.sla_time_seconds,
+        status_time.time_in_escalated_minutes,
+        status_time.time_on_hold_minutes,
+        tasks.sla_time_seconds,
 
         -- Dates
 
         -- Timestamps
-        owt.created_at,
-        owt.due_at,
-        max(iff(owtl.log_type = 'STATUS_CHANGED' and owtl.current_value = 'COMPLETED', owtl.created_at, null)) as completed_at,
-        min(iff(owtl.log_type = 'STATUS_CHANGED' and owtl.current_value = 'IN_PROGRESS', owtl.created_at, null)) as moved_in_progress_at,
-        min(iff(owtl.log_type = 'STATUS_CHANGED' and owtl.current_value = 'TO_DO', owtl.created_at, null)) as moved_to_do_at,
-        min(iff(owtl.log_type = 'ASSIGNEE_CHANGED', owtl.created_at, null)) as assigned_at,
-        min(iff(owtl.log_type = 'STATUS_CHANGED' and owtl.current_value = 'ESCALATED', owtl.created_at, null)) as escalated_at,
+        tasks.created_at,
+        tasks.due_at,
+        max(
+            iff(
+                task_logs.log_type = 'STATUS_CHANGED' and task_logs.current_value = 'COMPLETED', task_logs.created_at, null
+            )
+        ) as completed_at,
+        min(
+            iff(
+                task_logs.log_type = 'STATUS_CHANGED' and task_logs.current_value = 'IN_PROGRESS', task_logs.created_at, null
+            )
+        ) as moved_in_progress_at,
+        min(
+            iff(
+                task_logs.log_type = 'STATUS_CHANGED' and task_logs.current_value = 'TO_DO',
+                task_logs.created_at, null
+            )
+        ) as moved_to_do_at,
+        min(
+            iff(
+                task_logs.log_type = 'ASSIGNEE_CHANGED', task_logs.created_at, null
+            )
+        ) as assigned_at,
+        min(
+            iff(
+                task_logs.log_type = 'STATUS_CHANGED' and task_logs.current_value = 'ESCALATED',
+                task_logs.created_at, null
+            )
+        ) as escalated_at,
 
         -- Booleans
-        coalesce(completed_at, current_timestamp) > owt.due_at as is_breached_sla
+        coalesce(completed_at, current_timestamp) > tasks.due_at as is_breached_sla
 
         -- Semi-structured data
 
-    from {{ ref('stg_deel_public__ops_workbench_tasks') }} owt
-    left join {{ ref('stg_deel_public__ops_workbench_task_logs') }} owtl
-        on owt.task_id = owtl.task_id
-    left join time_in_status tis
-        on owt.task_id = tis.task_id
-    left join {{ ref('dim_user') }} du
-        on owt.assignee_id = du.user_id
+    from
+        {{ ref('stg_deel_public__ops_workbench_tasks') }} as tasks
+        left join
+            {{ ref('stg_deel_public__ops_workbench_task_logs') }} as task_logs
+            on tasks.task_id = task_logs.task_id
+        left join
+            time_in_status as status_time
+            on tasks.task_id = status_time.task_id
+        left join
+            {{ ref('dim_user') }} as user
+            on tasks.assignee_id = user.user_id
     where
-        owt.created_at > '2023-09-05 12:30' --select tasks that were created after the introduction of ops_workbench_task_logs table
-    {{ dbt_utils.group_by(n=14) }}
+        tasks.created_at > '2023-09-05 12:30' --select tasks that were created after the introduction of ops_workbench_task_logs table --noqa
+    {{ dbt_utils.group_by(n=15) }} --noqa
 )
 
 select *
