@@ -1130,13 +1130,13 @@ explore: contract {
     relationship: one_to_many
   }
 
-      join: fact_screenings {
-        view_label: "VER Screenings"
-        type: full_outer
-        sql_on: ${dim_profile.profile_id} = ${fact_screenings.entity_id} ;;
-        relationship: one_to_many
-      }
-      
+     #join: fact_screenings {
+     #  view_label: "VER Screenings"
+     #  type: full_outer
+     #  sql_on: ${dim_profile.profile_id} = ${fact_screenings.entity_id} ;;
+     #  relationship: one_to_many
+     #}
+
     join: fact_screenings {
       view_label: "VER Screenings"
       type: left_outer

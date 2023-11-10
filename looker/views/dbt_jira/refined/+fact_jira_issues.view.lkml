@@ -1557,6 +1557,17 @@ measure: count_cs_dev_tickets {
       description: "% resolved before target end date"
     }
 
+  measure: total_goisd_pto_days_requested {
+    label: "Total number of days requested"
+    type: sum
+    sql: ${goisd_pto_days_requested};;
+    drill_fields: [issue_detail*]
+    description: "GOISD Service Desk: Total number of days requested -
+                  label: GOISD - Total number of days requested -
+                  Source: JIRA  - customfield_14028 -
+                  Business Owner: marta.zyla@deel.com."
+  }
+
  #  measure: count_created_near_eom {
  #    type: count_distinct
  #    label: "Count Created near EOM (±5 days)"
