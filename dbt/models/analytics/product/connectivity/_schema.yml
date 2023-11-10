@@ -44,6 +44,14 @@ models:
         description: |
           {{ doc("fact_integrations_org_activity__calendar_integrations") }}
 
+      - name: category_first_integration
+        description: |
+          {{ doc("fact_integrations_org_activity__category_first_integration") }}
+
+      - name: category_first_active_integration
+        description: |
+          {{ doc("fact_integrations_org_activity__category_first_active_integration") }}
+
       - name: has_integration
         description: |
           {{ doc("fact_integrations_org_activity__has_integration") }}

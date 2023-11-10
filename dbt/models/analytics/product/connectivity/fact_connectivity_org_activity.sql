@@ -34,6 +34,8 @@ final as (
         ntg_org_activity.hris_integrations,
         ntg_org_activity.sso_integrations,
         ntg_org_activity.calendar_integrations,
+        ntg_org_activity.category_first_integration,
+        ntg_org_activity.category_first_active_integration,
 
         -- Numerics
         -- Booleans
