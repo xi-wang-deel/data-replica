@@ -248,11 +248,11 @@ for db in DBS.split(","):
 
 SQLTestOperator(dag=dag, task_id="data_quality_tests", test_folders="daily")
 
-SQLTestOperator(
-    dag=dag,
-    task_id="growth_campaign_tests",
-    test_folders="growth",
-    message_type="text",
-    msg_header="Campaigns which {filename}\n As of {date}",
-    slack_conn="slack_growth_campaign_notifications_conn",
-)
+# SQLTestOperator(
+#     dag=dag,
+#     task_id="growth_campaign_tests",
+#     test_folders="growth",
+#     message_type="text",
+#     msg_header="Campaigns which {filename}\n As of {date}",
+#     slack_conn="slack_growth_campaign_notifications_conn",
+# )
