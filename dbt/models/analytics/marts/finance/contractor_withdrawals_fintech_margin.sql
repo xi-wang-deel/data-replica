@@ -77,6 +77,7 @@ select
     w.transaction_id,
     t.financial_transaction_id as tms_financial_transaction_id,
     t.financial_account_id as tms_financial_account_id,
+    p.payment_id as payment_id,
 
     -- Strings
     w.status as withdrawal_status,
@@ -169,7 +170,7 @@ select
     end as impact_diff_rate_platform_vs_tms,
     iff(r.revenue_in_usd > 0, r.revenue_in_usd, 0) as fintech_revenue_usd,
     (tms_provider_fixed_fee_usd + tms_provider_tax_fee_usd + provider_fx_spread_fee + provider_fx_fee_diff_live_rate + impact_diff_rate_platform_vs_tms) as fintech_cost_usd,
-    (fintech_revenue_usd - fintech_cost_usd) as fintech_margin_usd,
+    (coalesce(fintech_revenue_usd, 0) - coalesce(fintech_cost_usd, 0)) as fintech_margin_usd,
     round((initial_withdrawal_amount_usd - total_cashout_usd - fintech_margin_usd), 2) as final_cash_gap_reconciliation_usd,
 
     -- Booleans
