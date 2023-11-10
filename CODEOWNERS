@@ -17,24 +17,24 @@
 /dbt/macros/ @letsdeel/analytics-engineer-data-team
 
 # All jira dbt model and looker changes require Javier/Elijah/Trevor approval
-/dbt/models/analytics/jira/ @JaviDeel @elijahsnave1 @trevor-pahigian
+/dbt/models/analytics/jira/ @javier-gamboa-deel @elijah-evans-deel @trevor-pahigian-deel
 
-/dbt/models/transformation/jira/ @JaviDeel @elijahsnave1 @trevor-pahigian
+/dbt/models/transformation/jira/ @javier-gamboa-deel @elijah-evans-deel @trevor-pahigian-deel
 
-/looker/views/dbt_jira/ @JaviDeel @elijahsnave1 @trevor-pahigian @szturodeel @kborges-deel @bohdan-karasov-deel @dennis-luo-deel @javier-diez-deel
+/looker/views/dbt_jira/ @javier-gamboa-deel @elijah-evans-deel @trevor-pahigian-deel @maciej-szturo-deel @kborges-deel @bohdan-karasov-deel @dennis-luo-deel @javier-diez-deel
 
-/dbt/models/transformation/intermediate/jira/ @JaviDeel @elijahsnave1 @trevor-pahigian
+/dbt/models/transformation/intermediate/jira/ @javier-gamboa-deel @elijah-evans-deel @trevor-pahigian-deel
 
 # All zendesk dbt model and looker changes require Javier approval
-/dbt/models/analytics/zendesk/ @JaviDeel @elijahsnave1 @trevor-pahigian
+/dbt/models/analytics/zendesk/ @javier-gamboa-deel @elijah-evans-deel @trevor-pahigian-deel
 
-/dbt/models/transformation/zendesk/ @JaviDeel @elijahsnave1 @trevor-pahigian
+/dbt/models/transformation/zendesk/ @javier-gamboa-deel @elijah-evans-deel @trevor-pahigian-deel
 
-/looker/views/dbt_zendesk/ @JaviDeel @elijahsnave1 @trevor-pahigian @szturodeel @kborges-deel @bohdan-karasov-deel @dennis-luo-deel @javier-diez-deel
+/looker/views/dbt_zendesk/ @javier-gamboa-deel @elijah-evans-deel @trevor-pahigian-deel @maciej-szturo-deel @kborges-deel @bohdan-karasov-deel @dennis-luo-deel @javier-diez-deel
 
-/dbt/models/analytics/marts/zendesk_deel/ @JaviDeel @elijahsnave1 @trevor-pahigian
+/dbt/models/analytics/marts/zendesk_deel/ @javier-gamboa-deel @elijah-evans-deel @trevor-pahigian-deel
 
-/dbt/models/transformation/intermediate/zendesk/ @JaviDeel @elijahsnave1 @trevor-pahigian
+/dbt/models/transformation/intermediate/zendesk/ @javier-gamboa-deel @elijah-evans-deel @trevor-pahigian-deel
 
 # All staging dbt model changes to Vitally require Trevor approval
-/dbt/models/transformation/staging/vitally_deel/ @trevor-pahigian
+/dbt/models/transformation/staging/vitally_deel/ @trevor-pahigian-deel
