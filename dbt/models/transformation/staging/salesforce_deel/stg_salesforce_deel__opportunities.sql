@@ -37,6 +37,7 @@ with final as (
         sub_loss_reason_c as lost_sub_reason,
         loss_detail_c as loss_detail,
         competitor_detail_c as competitor_detail,
+        closed_lost_competitor_list_c as competitor,
         lead_source as opportunity_lead_source,
         potential_to_close_c as forecasting_category,
         onboarding_journey_types_c as onboarding_journey_types,

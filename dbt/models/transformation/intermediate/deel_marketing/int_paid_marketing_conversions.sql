@@ -22,7 +22,10 @@ aggregated as (
         lower(attribution.utm_campaign) as utm_campaign,
         case
             when
-                attribution.utm_source in ('facebook', 'linkedin', 'tiktok', 'quora', 'producthunt', 'selectsoftwarereviews', 'shortlister')
+                attribution.utm_source in (
+                    'facebook', 'linkedin', 'tiktok', 'quora', 'producthunt',
+                    'selectsoftwarereviews', 'shortlister'
+                )
                 or attribution.utm_medium in ('sponsored-newsletter')
                 then lower(attribution.utm_content)
         end as utm_content,
@@ -40,11 +43,12 @@ aggregated as (
         sum(attribution.opportunity_multiplier) as num_opportinities,
         sum(attribution.opportunity_multiplier * attribution.sales_qualified) as num_sales_qualified,
         sum(attribution.opportunity_multiplier * attribution.closed_won) as num_closed_won,
-        sum(attribution.opportunity_multiplier * attribution.forecasted_revenue_total) as forecasted_revenue_total,
+        sum(attribution.opportunity_multiplier * attribution.pipeline_arr_generated) as pipeline_arr_generated,
+        sum(attribution.opportunity_multiplier * attribution.pipeline_arr_open) as pipeline_arr_open,
         sum(
             attribution.opportunity_multiplier
-            * attribution.forecasted_revenue_closed_won
-        ) as forecasted_revenue_closed_won,
+            * attribution.closed_won_arr_forecast
+        ) as closed_won_arr_forecast,
         sum(attribution.opportunity_multiplier * attribution.realized_revenue) as realized_revenue
     from
         attribution

@@ -32,8 +32,9 @@ opportunities as (
         opportunity_close_date,
         iff(sales_qualified_date is not null, 1, 0) as sales_qualified,
         iff(opportunity_close_date is not null and stage_name = 'Closed Won', 1, 0) as closed_won,
-        total_arr_forecast as forecasted_revenue_total,
-        closed_won_arr_forecast as forecasted_revenue_closed_won,
+        pipeline_arr_generated,
+        pipeline_arr_open,
+        closed_won_arr_forecast,
         realized_revenue
     from opportunities_base
 ),
@@ -56,10 +57,10 @@ touchpoints_opportunities as (
         opportunities.opportunity_created_at,
         opportunities.sales_qualified,
         opportunities.closed_won,
-        opportunities.forecasted_revenue_total,
-        opportunities.forecasted_revenue_closed_won,
+        opportunities.pipeline_arr_generated,
+        opportunities.pipeline_arr_open,
+        opportunities.closed_won_arr_forecast,
         opportunities.realized_revenue
-
     from
         touchpoints
         left join contact_roles_distinct
@@ -144,8 +145,9 @@ final as (
         multiplier,
         sales_qualified,
         closed_won,
-        forecasted_revenue_total,
-        forecasted_revenue_closed_won,
+        pipeline_arr_generated,
+        pipeline_arr_open,
+        closed_won_arr_forecast,
         realized_revenue,
 
         -- Milestones

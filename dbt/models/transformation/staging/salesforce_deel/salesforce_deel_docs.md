@@ -216,6 +216,10 @@ Loss detail specified in Salesforce
 Notes about competitor on Salesforce
 {% enddocs %}
 
+{% docs stg_salesforce_deel_opportunities__competitor %}
+Name of the competitor we lost the opportunity to
+{% enddocs %}
+
 {% docs stg_salesforce_deel_opportunities__opportunity_lead_source %}
 The main lead source for the opportunity, based on unknown logic inside Salesforce 
 {% enddocs %}
