@@ -193,9 +193,9 @@ drop_obsolete_databases = PythonOperator(
 
 
 dev_sql = """
-
+use role developer;
+use warehouse dev;
 create or replace database dev_{db} clone {db};
-
 """
 
 grant_sql = """
@@ -224,6 +224,8 @@ grant_sql = """
 """
 
 dev_stage = """
+    use role developer;
+    use warehouse dev;
     create database if not exists dev_{db};
     grant ownership on database dev_{db} to role cloner revoke current grants;
     create or replace schema dev_{db}.api clone {db}.api;
