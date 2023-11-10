@@ -57,13 +57,13 @@ view: +tmp_salesforce_activities {
   measure: last_call_date {
     description: "Date of the last call"
     type: date
-    sql: max(case when ${activity_type} = 'Call' then ${completed_date} end) ;;
+    sql: max(case when ${activity_type} = 'Call' then ${activity_date} end) ;;
   }
 
   measure: last_activity_date {
     description: "Date of the last activity"
     type: date
-    sql: max(case when ${is_past} then ${completed_date} end) ;;
+    sql: max(case when ${is_past} then ${activity_date} end) ;;
   }
 
 
