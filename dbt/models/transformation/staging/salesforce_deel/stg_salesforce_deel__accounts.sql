@@ -46,6 +46,7 @@ with final as (
         vitally_onboarding_status_c as vitally_onboarding_status,
         vitally_target_first_payment_date_c as vitally_target_first_payment_date,
         stage_c as account_stage,
+        bda_account_status_c as bda_account_status,
 
         -- Numerics
         initial_mrr_c as account_initial_mrr,
@@ -55,7 +56,8 @@ with final as (
         is_reseller_c as is_reseller,
 
         -- Timestamps
-        created_date as account_created_at
+        created_date as account_created_at,
+        bda_account_status_date_c as bda_account_status_date
 
     from {{ source('salesforce', 'account') }}
     where
