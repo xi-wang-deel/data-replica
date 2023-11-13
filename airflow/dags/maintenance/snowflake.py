@@ -229,8 +229,6 @@ dev_stage = """
     create database if not exists dev_{db};
     grant ownership on database dev_{db} to role cloner revoke current grants;
     create or replace schema dev_{db}.api clone {db}.api;
-    create stage if not exists dev_{db}.api.dev_s3_stage clone {db}.api.s3_stage;
-    alter stage dev_{db}.api.dev_s3_stage set url = 's3://deel-data-dev/staging';
 """
 drop_obsolete_tables
 for db in DBS.split(","):
