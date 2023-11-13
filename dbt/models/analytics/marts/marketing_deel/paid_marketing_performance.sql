@@ -61,7 +61,8 @@ final as (
         conversions.pipeline_arr_generated,
         conversions.pipeline_arr_open,
         conversions.closed_won_arr_forecast,
-        conversions.realized_revenue
+        conversions.realized_revenue,
+        conversions.estimated_sqo_arr_forecast
 
     from
         platform_stats

@@ -7,7 +7,7 @@
 ) }}
 
 with opportunities_base as (
-    select * from {{ ref('salesforce_opportunities') }}
+    select * from {{ ref('int_salesforce_opportunities') }}
 ),
 
 contact_roles as (
@@ -35,7 +35,8 @@ opportunities as (
         pipeline_arr_generated,
         pipeline_arr_open,
         closed_won_arr_forecast,
-        realized_revenue
+        realized_revenue,
+        estimated_sqo_arr_forecast
     from opportunities_base
 ),
 
@@ -60,7 +61,8 @@ touchpoints_opportunities as (
         opportunities.pipeline_arr_generated,
         opportunities.pipeline_arr_open,
         opportunities.closed_won_arr_forecast,
-        opportunities.realized_revenue
+        opportunities.realized_revenue,
+        opportunities.estimated_sqo_arr_forecast
     from
         touchpoints
         left join contact_roles_distinct
@@ -149,6 +151,7 @@ final as (
         pipeline_arr_open,
         closed_won_arr_forecast,
         realized_revenue,
+        estimated_sqo_arr_forecast,
 
         -- Milestones
         opportunity_created_at,
