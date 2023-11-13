@@ -4,8 +4,7 @@
     materialized = 'incremental',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'admin',
-    tags = ['daily'],
-    full_refresh = true
+    tags = ['daily']
 ) }}
 
 with table_spine as (
