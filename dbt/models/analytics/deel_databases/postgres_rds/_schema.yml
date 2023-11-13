@@ -1404,6 +1404,9 @@ models:
       - name: total_contracts_ever_w_work_visa
         description: ''
 
+      - name: total_contracts_ever_w_bgc
+        description: ''
+
       - name: sum_expected_contractors
         description: "Expected contractors based on Salesforce data for opportunities for this organization"
 
