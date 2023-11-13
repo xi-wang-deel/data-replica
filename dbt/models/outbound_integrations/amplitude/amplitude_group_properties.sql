@@ -104,7 +104,8 @@ final as (
         left join amplitude_events_employees
             on
                 profiles.profile_id = amplitude_events_employees.employee_profile_id
-                and profiles.profile_type = 'employee'
+                and profiles.profile_type = 'contractor'
+                and profiles.is_employee = true
     where
         amplitude_events_contractors.contractor_profile_id is not null
         or amplitude_events_clients.client_profile_id is not null
