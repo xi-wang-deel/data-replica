@@ -66,7 +66,9 @@ amplitude_events_employees as (
 
 final as (
     select
-        object_construct(upper(profiles.profile_type), profiles.profile_id::varchar) as groups,
+        profiles.profile_type as profile_type,
+        profiles.profile_id as profile_id,
+        profiles.is_employee as is_employee,
         object_construct(
             'team_status', profiles.team_status,
             'org_status', profiles.org_status,
