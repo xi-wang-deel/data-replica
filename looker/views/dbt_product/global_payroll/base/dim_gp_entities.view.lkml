@@ -140,14 +140,15 @@ view: dim_gp_entities {
     group_label: "Entity Information"
     description: "Indicates if this GP entity has a LOCK or OPEN payroll cycle"
     type: yesno
-    sql: ${TABLE}."has_active_payroll_events" ;;
+    sql: ${TABLE}."HAS_ACTIVE_PAYROLL_EVENTS" ;;
   }
 
   dimension: number_chart_account {
+    hidden: yes
     group_label: "Entity Information"
     description: "Number of chart accounts"
     type: number
-    sql: ${TABLE}."number_chart_account" ;;
+    sql: ${TABLE}."NUMBER_CHART_ACCOUNT" ;;
   }
 
   dimension: time_to_onboard_entity_days {

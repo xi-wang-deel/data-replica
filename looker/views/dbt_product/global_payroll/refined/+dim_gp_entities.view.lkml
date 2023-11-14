@@ -45,5 +45,12 @@ view: +dim_gp_entities {
     description: "Avg number of business days to onboard the entity"
   }
 
+  measure: count_chart_account {
+    type: sum
+    value_format_name: decimal_0
+    sql: ${number_chart_account} ;;
+    description: "Number of chart accounts"
+  }
+
 
 }
