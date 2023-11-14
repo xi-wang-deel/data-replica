@@ -1,70 +1,42 @@
-view: fact_poa_verifications {
-  sql_table_name: "DBT_POSTGRES_RDS"."FACT_POA_VERIFICATIONS"
-    ;;
+include: "/looker/views/dbt_postgres_rds/base/fact_poa_verifications.view.lkml"
+view: +fact_poa_verifications {
 
-  dimension_group: created {
-    type: time
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
+##################
+#---VIEW ADMIN---#
+##################
+
+#{
+
+## Owner: Bohdan Karasov
+## Created date: 11/14/23
+## Updated date: 11/14/23
+## Description: This model saves the results of proof of address verification process
+
+#}
+
+##################
+#------SETS------#
+##################
+
+#{
+
+  set: detail {
+    fields: [
+      card_user.admin_user_link,
+      poa_verification_id,
+      created_date,
+      profile_id,
+      status
     ]
-    sql: CAST(${TABLE}."CREATED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
-  dimension: poa_verification_id {
-    type: number
-    sql: ${TABLE}."POA_VERIFICATION_ID" ;;
-    primary_key: yes
-  }
+#}
 
-  dimension: profile_id {
-    type: number
-    sql: ${TABLE}."PROFILE_ID" ;;
-  }
+##################
+#---CUSTOM DIMENSIONS---#
+##################
 
-  dimension: rejection_reason {
-    type: string
-    sql: ${TABLE}."REJECTION_REASON" ;;
-  }
-
-  dimension: status {
-    type: string
-    sql: ${TABLE}."STATUS" ;;
-  }
-
-  dimension_group: updated {
-    type: time
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: CAST(${TABLE}."UPDATED_AT" AS TIMESTAMP_NTZ) ;;
-  }
-
-  dimension: created_date_category {
-    type: string
-    sql: ${TABLE}."CREATED_DATE_CATEGORY" ;;
-  }
-
-  parameter: timeframe_picker {
-    label: "Date Aggregation"
-    type: string
-    allowed_value: { value: "Date" }
-    allowed_value: { value: "Week" }
-    allowed_value: { value: "Month" }
-    allowed_value: { value: "Quarter" }
-    default_value: "Date"
-  }
+#{
 
   dimension: dynamic_timeframe_created {
     type: string
@@ -77,24 +49,13 @@ view: fact_poa_verifications {
     END ;;
   }
 
-  ############
-  #---SETS---#
-  ############
+#}
 
-  set: detail {
-    fields: [
-      card_user.admin_user_link,
-      poa_verification_id,
-      created_date,
-      profile_id,
-      status
-    ]
-  }
+##################
+#----MEASURES----#
+##################
 
-  measure: count {
-    type: count
-    drill_fields: [detail*]
-  }
+#{
 
   measure: median_time_to_decision_hours {
     type: median
@@ -141,4 +102,7 @@ view: fact_poa_verifications {
     drill_fields: [detail*]
     convert_tz: no
   }
+
+#}
+
 }
