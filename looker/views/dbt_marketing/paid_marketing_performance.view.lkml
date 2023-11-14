@@ -501,6 +501,15 @@ view: paid_marketing_performance {
     value_format_name: usd_0
   }
 
+  measure: estimated_sqo_arr_forecast {
+    label: "$ Estimated ARR Forecast"
+    description: "An estimate for Closed Won ARR Forecast, based on historic values for conversion from SQO to Closed Won"
+    group_label: "Revenues"
+    type: sum
+    sql: ${TABLE}."ESTIMATED_SQO_ARR_FORECAST" ;;
+    value_format_name: usd_0
+  }
+
   ######################
   #--DYNAMIC MEASURES--#
   ######################

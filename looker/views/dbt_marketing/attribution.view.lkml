@@ -450,7 +450,10 @@ view: attribution {
     sql: case when ${TABLE}."SALESFORCE_CAMPAIGN_NAME" ilike '%^_global^_%' escape '^' and ${TABLE}."SALESFORCE_CAMPAIGN_NAME" ilike '%webinar%' then 'Global Webinar'
              when ${TABLE}."SALESFORCE_CAMPAIGN_NAME" ilike '%webinar%' then 'Regional Webinar'
              when ${TABLE}."SALESFORCE_CAMPAIGN_NAME" ilike '%event%' then 'Event'
-             when ${TABLE}."SALESFORCE_CAMPAIGN_NAME" ilike '%tradeshow%' then 'Tradeshow'
+             when ${TABLE}."SALESFORCE_CAMPAIGN_NAME" ilike '%^_tss' escape '^' then 'Tradeshow - Sponsorship'
+             when ${TABLE}."SALESFORCE_CAMPAIGN_NAME" ilike '%^_tsa' escape '^' then 'Tradeshow - Attendee'
+             when ${TABLE}."SALESFORCE_CAMPAIGN_NAME" ilike '%^_dhe' escape '^' then 'Hosted Deel Event'
+             when ${TABLE}."SALESFORCE_CAMPAIGN_NAME" ilike '%^_pse' escape '^' then 'Partner Sponsored Event'
         end ;;
   }
 
@@ -899,6 +902,15 @@ view: attribution {
     sql:${TABLE}."CLOSED_WON_ARR_FORECAST" * ${opportunity_multiplier} ;;
     value_format_name: usd_0
     drill_fields: [drill_set*]
+  }
+
+  measure: estimated_sqo_arr_forecast {
+    label: "$ Estimated ARR Forecast"
+    description: "An estimate for Closed Won ARR Forecast, based on historic values for conversion from SQO to Closed Won"
+    group_label: "Revenues"
+    type: sum
+    sql: ${TABLE}."ESTIMATED_SQO_ARR_FORECAST" ;;
+    value_format_name: usd_0
   }
 
   measure: num_prospects_mtd {

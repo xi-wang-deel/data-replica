@@ -50,7 +50,7 @@ view: deel_mobility_visa_types {
 
   dimension: country {
     type: string
-    sql: ${TABLE}.country ;;
+    sql: ${TABLE}.country_code ;;
     description: "country code of the record"
   }
 

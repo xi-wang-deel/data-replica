@@ -943,8 +943,8 @@ dimension_group: sla_start_timer{
 
   dimension: goisd_pto_days_requested{
     group_label: "GOISD"
-    label: "Total number of days requested"
-    type: string
+    label: "Number of days requested"
+    type: number
     sql: ${TABLE}.goisd_pto_days_requested ;;
     description: "GOISD Service Desk: Total number of days requested -
                   label: GOISD - Total number of days requested -

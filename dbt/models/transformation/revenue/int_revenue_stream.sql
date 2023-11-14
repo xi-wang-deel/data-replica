@@ -498,8 +498,8 @@ with base_stream_union as (
 
     select
         37 as revenue_stream_id,
-        'roots' as revenue_stream,
-        'Roots' as revenue_category,
+        'deel_engage' as revenue_stream,
+        'Deel Engage' as revenue_category,
         'Other' as bod_revenue_category,
         'Company' as revenue_type,
         1 as active,
@@ -834,7 +834,7 @@ with base_stream_union as (
         61 as revenue_stream_id,
         'gpAccruals' as revenue_stream,
         'Global payroll' as revenue_category,
-        'Global payroll' as bod_revenue_category,
+        'Global Payroll' as bod_revenue_category,
         'Company' as revenue_type,
         1 as active,
         true as is_mrr,
@@ -1024,6 +1024,33 @@ with base_stream_union as (
         '2023-11-01' as valid_from,
         '2999-12-31' as valid_to
 
+    union all
+
+    select
+        75 as revenue_stream_id,
+        'eor_mass_termination_fee' as revenue_stream,
+        'Not SaaS EOR' as revenue_category,
+        'Other' as bod_revenue_category,
+        'Company' as revenue_type,
+        1 as active,
+        false as is_mrr,
+        false as is_arr,
+        '2023-11-01' as valid_from,
+        '2999-12-31' as valid_to
+
+    union all
+
+    select
+        76 as revenue_stream_id,
+        'late_payment_fee' as revenue_stream,
+        'Fintech invoice' as revenue_category,
+        'Other' as bod_revenue_category,
+        'Company' as revenue_type,
+        1 as active,
+        false as is_mrr,
+        false as is_arr,
+        '2023-06-01' as valid_from,
+        '2999-12-31' as valid_to
 )
 
 

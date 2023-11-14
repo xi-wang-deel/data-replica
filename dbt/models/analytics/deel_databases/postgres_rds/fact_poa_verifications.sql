@@ -28,14 +28,14 @@ with final as (
         -- Timestamps
         created_at,
         updated_at,
-        iff(status in ('aproved', 'rejected'), updated_at, null) as completed_at,
+        iff(status in ('approved', 'rejected'), updated_at, null) as completed_at,
         -- Booleans
 
         -- Semi-structured data
         personal_info,
         billing_address,
         case
-            when datediff('day', created_at, current_date()) > 30 then ' 30 days +'
+            when datediff('day', created_at, current_date()) > 30 then '30 days +'
             else to_char(created_at, 'yyyy-mm-dd')
         end as created_date_category --Column for back-office cleanliness dashboard
     from {{ ref('stg_deel_public__proof_of_address_verifications') }}

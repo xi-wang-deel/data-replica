@@ -287,6 +287,37 @@ with revenue_union as (
         invoice_id,
         invoice_oid,
         contract_id,
+        37 as revenue_stream_id,
+        null as payment_method,
+        profile_id,
+        team_id,
+        organization_id,
+        false as is_card_transaction,
+        issued_at::date as revenue_date,
+        paid_at::date as sales_revenue_date,
+        'deel_engage' as type,
+        currency,
+        deel_engage_fee_usd,
+        deel_engage_fee as amount_in_local_currency,
+        fx_rate as fx_rate,
+        status as status,
+        'Regular revenue' as modification_category
+    from {{ ref('rev_deel_engage') }}
+    where
+        deel_engage_fee_usd > 0
+        and revenue_date <= '{{ max_date }}'
+    {% if is_incremental() %}
+        and revenue_date >= '{{ processing_date }}'
+    {% endif %}
+
+    union all
+
+    select
+        report_id,
+        transaction_id,
+        invoice_id,
+        invoice_oid,
+        contract_id,
         56 as revenue_stream_id,
         null as payment_method,
         profile_id,
@@ -1781,6 +1812,68 @@ with revenue_union as (
     from {{ ref('rev_travel_insurance_upfront_subs_service_report') }}
     where
         travel_insurance_upfront_monthly_fee_usd > 0
+        and revenue_date <= '{{ max_date }}'
+    {% if is_incremental() %}
+        and revenue_date >= '{{ processing_date }}'
+    {% endif %}
+
+    union all
+
+    select
+        report_id,
+        transaction_id,
+        invoice_id,
+        invoice_oid,
+        contract_id,
+        75 as revenue_stream_id,
+        null as payment_method,
+        profile_id,
+        team_id,
+        organization_id,
+        false as is_card_transaction,
+        invoice_issued_at::date as revenue_date,
+        invoice_issued_at::date as sales_revenue_date,
+        'eor_mass_termination_fee' as type,
+        invoice_currency as contract_currency,
+        eor_mass_termination_fee_usd,
+        eor_mass_termination_fee_usd as amount_in_local_currency,
+        fx_rate,
+        invoice_status,
+        'Regular revenue' as modification_category
+    from {{ ref('rev_eor_revenues_service_report') }}
+    where
+        eor_mass_termination_fee_usd > 0
+        and revenue_date <= '{{ max_date }}'
+    {% if is_incremental() %}
+        and revenue_date >= '{{ processing_date }}'
+    {% endif %}
+
+    union all
+
+    select
+        report_id,
+        transaction_id,
+        invoice_id,
+        invoice_oid,
+        contract_id,
+        76 as revenue_stream_id,
+        null as payment_method,
+        profile_id,
+        team_id,
+        organization_id,
+        false as is_card_transaction,
+        issued_at::date as revenue_date,
+        issued_at::date as sales_revenue_date,
+        'late_payment_fee' as type,
+        currency as contract_currency,
+        late_payment_fee_usd,
+        late_payment_fee as amount_in_local_currency,
+        fx_rate,
+        status as invoice_status,
+        'Regular revenue' as modification_category
+    from {{ ref('rev_late_payment_fees') }}
+    where
+        late_payment_fee_usd > 0
         and revenue_date <= '{{ max_date }}'
     {% if is_incremental() %}
         and revenue_date >= '{{ processing_date }}'

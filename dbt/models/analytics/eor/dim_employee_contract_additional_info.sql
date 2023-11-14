@@ -30,14 +30,16 @@ with final as (
         c.data['additionalInfo']['idIssuePlace']::varchar as id_issue_place,
         c.data['additionalInfo']['idValidateDate']::varchar as id_validate_date,
         c.data['additionalInfo']['idIssueDate']::varchar as id_issue_date,
-        coalesce(c.data['additionalInfo']['socialSecurityNumber']::varchar,
-                c.data['additionalInfo']['socialSecurity']::varchar,
-                c.data['additionalInfo']['socialInsuranceNumber']::varchar,
-                c.data['additionalInfo']['socicalSecurityIdNumber']::varchar,
-                c.data['additionalInfo']['socialInsurance']::varchar,
-                c.data['additionalInfo']['insuranceNumber']::varchar,
-                c.data['additionalInfo']['cpr_social_security_number']::varchar,
-                c.data['additionalInfo']['nationalInsuranceNumber']::varchar) as social_security,
+        coalesce(
+            c.data['additionalInfo']['socialSecurityNumber']::varchar,
+            c.data['additionalInfo']['socialSecurity']::varchar,
+            c.data['additionalInfo']['socialInsuranceNumber']::varchar,
+            c.data['additionalInfo']['socicalSecurityIdNumber']::varchar,
+            c.data['additionalInfo']['socialInsurance']::varchar,
+            c.data['additionalInfo']['insuranceNumber']::varchar,
+            c.data['additionalInfo']['cprSocialSecurityNumber']::varchar,
+            c.data['additionalInfo']['nationalInsuranceNumber']::varchar
+        ) as social_security,
         social_security as social_insurance, -- to be deleted in the future, logic moved to social_security
         social_security as national_insurance_number, -- to be deleted in the future, logic moved to social_security
         social_security as insurance_number, -- to be deleted in the future, logic moved to social_security

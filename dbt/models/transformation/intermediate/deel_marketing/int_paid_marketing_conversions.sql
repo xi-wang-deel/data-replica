@@ -49,7 +49,8 @@ aggregated as (
             attribution.opportunity_multiplier
             * attribution.closed_won_arr_forecast
         ) as closed_won_arr_forecast,
-        sum(attribution.opportunity_multiplier * attribution.realized_revenue) as realized_revenue
+        sum(attribution.opportunity_multiplier * attribution.realized_revenue) as realized_revenue,
+        sum(attribution.opportunity_multiplier * attribution.estimated_sqo_arr_forecast) as estimated_sqo_arr_forecast
     from
         attribution
         left join dim_country

@@ -20,8 +20,8 @@ with import as (
     from {{ source('security_monitoring', 'query_history_archive') }}
     where
         database_name in ('RAW', 'TRANSFORMATION', 'ANALYTICS')
-        and query_type = 'SELECT'
-        and user_name not in ('LOOKER_USER', 'DBT_USER', 'ML_USER', 'amplitude_user', 'FIVETRAN_USER', 'AIRFLOW_USER')
+        and query_type in ('SELECT', 'CREATE_TABLE_AS_SELECT', 'CREATE_VIEW')
+        and user_name not in ('ML_USER', 'amplitude_user', 'FIVETRAN_USER', 'AIRFLOW_USER')
     {% if is_incremental() %} --noqa
             and start_time > (select max(start_time) from {{ this }})
     {% endif %}

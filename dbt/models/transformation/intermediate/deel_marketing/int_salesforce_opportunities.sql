@@ -29,6 +29,25 @@ opportunity_contact_roles as (
 
 opportunity_revenue as (
     select * from {{ ref('int_salesforce_opportunity_revenue') }}
+),
+
+sqo_to_closed_won as (
+    select
+        opportunities.sales_qualified_date,
+        sum(opportunity_revenue.pipeline_arr_generated) as sqo_arr,
+        sum(opportunity_revenue.closed_won_arr_forecast) as closed_won_arr,
+        sum(sqo_arr) over (
+            order by opportunities.sales_qualified_date rows between 365 preceding and 120 preceding
+        ) as sqo_arr_previous_year,
+        sum(closed_won_arr) over (
+            order by opportunities.sales_qualified_date rows between 365 preceding and 120 preceding
+        ) as closed_won_arr_previous_year,
+        1.0 * closed_won_arr_previous_year / nullif(sqo_arr_previous_year, 0) as sqo_closed_won_ratio
+    from
+        opportunity_revenue
+        inner join opportunities
+            on opportunity_revenue.opportunity_id = opportunities.opportunity_id
+    group by 1
 )
 
 select
@@ -71,6 +90,7 @@ select
     opportunity_revenue.closed_won_arr_forecast,
     opportunity_revenue.closed_lost_arr_forecast,
     opportunity_revenue.realized_revenue,
+    sqo_to_closed_won.sqo_closed_won_ratio * opportunity_revenue.pipeline_arr_generated as estimated_sqo_arr_forecast,
 
     -- Dates
     opportunities.first_demo_date,
@@ -91,3 +111,5 @@ from opportunities
         on opportunities.opportunity_id = opportunity_line_items.opportunity_id
     left join opportunity_revenue
         on opportunities.opportunity_id = opportunity_revenue.opportunity_id
+    left join sqo_to_closed_won
+        on opportunities.sales_qualified_date = sqo_to_closed_won.sales_qualified_date
