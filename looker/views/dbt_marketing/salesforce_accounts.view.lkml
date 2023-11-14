@@ -41,6 +41,12 @@ view: salesforce_accounts {
     sql: CAST(${TABLE}."ACCOUNT_CREATED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
+  dimension_group: bda_account_status_date {
+    type: time
+    timeframes: [raw, date, week, month, quarter, year]
+    sql: ${TABLE}."BDA_ACCOUNT_STATUS_DATE" ;;
+  }
+
   dimension: pre_qualification_completion_score {
     type: string
     sql: ${TABLE}."PRE_QUALIFICATION_COMPLETION_SCORE" ;;
@@ -140,6 +146,11 @@ view: salesforce_accounts {
   dimension: account_type {
     type: string
     sql: ${TABLE}."ACCOUNT_TYPE" ;;
+  }
+
+  dimension: bda_account_status {
+    type: string
+    sql: ${TABLE}."BDA_ACCOUNT_STATUS" ;;
   }
 
   dimension: is_reseller {
