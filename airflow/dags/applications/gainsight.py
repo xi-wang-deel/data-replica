@@ -16,10 +16,10 @@ default_args = {
 
 dag = DAG(
     dag_id="gainsight",
-    schedule_interval="0 0 * * *",
-    tags=["gainsight", "daily"],
+    schedule_interval="0 * * * *",
+    tags=["gainsight", "hourly"],
     default_args=default_args,
-    description="DAG for Gainsight models, runs once a day at 12AM UTC",
+    description="DAG for Gainsight models, runs once a hour",
     catchup=False,
 )
 

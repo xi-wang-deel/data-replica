@@ -28,6 +28,7 @@ include: "../views/dbt_machine_learning/fincrime_risk_scoring_contractor.view.lk
 include: "../views/dbt_deel_extra/base/*.view.lkml"
 include: "../views/dbt_deel_extra/refined/*.view.lkml"
 include: "../views/dbt_simplesat/*/*.view.lkml"
+include: "../views/dbt_workbench/*.view.lkml"
 
 
 
@@ -812,6 +813,13 @@ explore: fact_poa_verifications {
     type: left_outer
     relationship: one_to_many
     sql_on: ${card_transactions.contractor_id} = ${contractor.profile_id};;
+  }
+  join: ops_workbench_tasks {
+    from: fact_ops_workbench_tasks
+    type: left_outer
+    relationship: one_to_many
+    sql_on: to_varchar(${fact_poa_verifications.profile_id}) = ${ops_workbench_tasks.source_id}
+            and ${ops_workbench_tasks.source_type} = 'POA';;
   }
 }
 
