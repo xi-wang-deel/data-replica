@@ -127,3 +127,43 @@ who is allowed to submit the documents
 {% docs dim_organization_document_status__legal_entity_document_submission_created_at %}
 timestamp for submission creation
 {% enddocs %}
+
+{% docs dim_organization_document_status__days_to_check %}
+"Indicates the time span between a document's submission and its review completion"
+{% enddocs %}
+
+{% docs dim_organization_document_status__days_to_upload %}
+"Calculates the time taken to upload a document, based on the difference between either the organization's creation or requirement publication date and the submission date"
+{% enddocs %}
+
+{% docs dim_organization_document_status__legal_entity_document_requirements_id %}
+""
+{% enddocs %}
+
+{% docs dim_organization_document_status__is_approval_required %}
+""
+{% enddocs %}
+
+{% docs dim_organization_document_status__is_submission_required %}
+""
+{% enddocs %}
+
+{% docs dim_organization_document_status__was_uploaded_in_time %}
+"A Boolean value showing if a document was submitted before a specified stage, like the first payroll"
+{% enddocs %}
+
+{% docs dim_organization_document_status__first_payroll_at %}
+"timestamp of first payroll per organization"
+{% enddocs %}
+
+{% docs dim_organization_document_status__legal_entity_created_at %}
+""
+{% enddocs %}
+
+{% docs dim_organization_document_status__legal_entity_document_requirements_created_at %}
+""
+{% enddocs %}
+
+{% docs dim_organization_document_status__legal_entity_document_submission_checks_created_at %}
+""
+{% enddocs %}

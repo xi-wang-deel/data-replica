@@ -17,6 +17,11 @@ view: fact_csat_ratings {
     sql: ${TABLE}."CONTRACT_OID" ;;
   }
 
+  dimension: open_replay_session_id {
+    type: string
+    sql: ${TABLE}."OPEN_REPLAY_SESSION_ID" ;;
+  }
+
   dimension: client_id {
     type: string
     sql:  ${TABLE}."CLIENT_ID";;

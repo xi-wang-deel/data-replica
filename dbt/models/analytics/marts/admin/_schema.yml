@@ -82,4 +82,29 @@ models:
       Data Owner: Analytics Engineering Team
       Slack Channel ID: C0514AZSN9Z
       
-      Mart table that Snowflake query history at granularity of table, user, and day
+      Mart table containing Snowflake query history at granularity of table, user, and day.
+      Do not configure a unique_key, in order to keep incremental strategy to append only. The key is dbt tested instead.
+
+    columns:
+
+      - name: unique_key
+        description: "Unique Key"
+        tests:
+          - unique
+          - not_null
+
+  - name: snowflake_column_usage
+    description: |
+      Data Owner: Analytics Engineering Team
+      Slack Channel ID: C0514AZSN9Z
+      
+      Mart table containing Snowflake query history at granularity of column, table, user, and day.
+      Do not configure a unique_key, in order to keep incremental strategy to append only. The key is dbt tested instead.
+
+    columns:
+
+      - name: unique_key
+        description: "Unique Key"
+        tests:
+          - unique
+          - not_null

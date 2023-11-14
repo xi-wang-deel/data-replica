@@ -128,6 +128,7 @@ contracts_input as (
         ) as noneor_contracts_count,
         count_if(fact_contracts.contract_type = 'eor') as total_eor_contracts_ever,
         count_if(fact_contracts.has_work_visa = true) as total_contracts_ever_w_work_visa,
+        count_if(fact_contracts.has_background_check = true) as total_contracts_ever_w_bgc,
         count(*) as total_contracts_ever
     from
         {{ ref('fact_contracts') }} as fact_contracts
@@ -236,6 +237,14 @@ org_ic_discount_end_dates as ( -- latest IC discount end date per org
     group by 1
 ),
 
+org_ent_nam as (
+    select distinct organization_id
+    from
+        {{ ref('stg_deel_public__legal_entities') }}
+    where
+        country_code in ('US', 'CA')
+),
+
 final as (
     select distinct
 
@@ -315,6 +324,7 @@ final as (
         contracts_input.total_contracts_ever,
         contracts_input.total_eor_contracts_ever,
         contracts_input.total_contracts_ever_w_work_visa,
+        contracts_input.total_contracts_ever_w_bgc,
         base_organization.netx_days_until_payment_due,
         -- MRR
         salesforce_accounts.account_initial_mrr,
@@ -372,6 +382,7 @@ final as (
         base_organization.is_deel_engage_enabled,
         base_organization.is_deel_peo_enabled,
         base_organization.is_deel_shield_enabled,
+        org_ent_nam.organization_id is not null as has_entity_in_nam,
 
         -- Dates
         base_organization.first_payment_date_including_deposits,
@@ -431,6 +442,8 @@ final as (
             on base_organization.organization_id = org_ic_discount_end_dates.organization_id
         left join {{ ref('int_organization_salesforce') }} as salesforce_accounts
             on base_organization.organization_id = salesforce_accounts.organization_id
+        left join org_ent_nam
+            on base_organization.organization_id = org_ent_nam.organization_id
 )
 
 select *

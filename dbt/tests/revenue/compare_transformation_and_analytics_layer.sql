@@ -80,7 +80,7 @@ transformation_l as (
     select
         10 as revenue_stream_id,
         round(sum(amount_usd),2) as tl_revenue
-    from {{ ref('rev_eor_revenue_grid') }}
+    from {{ ref('rev_eor_benefit_service_reports') }}
     group by 1
 
     union all

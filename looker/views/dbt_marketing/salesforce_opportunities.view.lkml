@@ -495,24 +495,27 @@ view: salesforce_opportunities {
     value_format_name: usd
   }
 
-  measure: total_arr_forecast {
-    label: "Total ARR Forecast $"
+  measure: pipeline_arr_generated {
+    label: "Pipeline ARR Generated $"
+    description: "Forecasted revenue based on estimates by Deel's Sales team at opportunity creation (sum of unit prices of opportunity line items) - All opportunities except Pre-qual"
     group_label: "ARR/Forecasts"
     type: sum
-    sql: ${TABLE}."TOTAL_ARR_FORECAST" ;;
+    sql: ${TABLE}."PIPELINE_ARR_GENERATED" ;;
     value_format_name: usd_0
   }
 
-  measure: open_pipeline{
-    label: "Open Pipeline $"
+  measure: pipeline_arr_open{
+    label: "Pipeline ARR $ Open"
+    description: "Forecasted revenue based on estimates by Deel's Sales team at opportunity creation (sum of unit prices of opportunity line items) - Open opportunities(not Closed or Pre-qual)"
     group_label: "ARR/Forecasts"
     type: sum
-    sql: ${TABLE}."OPEN_PIPELINE" ;;
+    sql: ${TABLE}."PIPELINE_ARR_OPEN" ;;
     value_format_name: usd_0
   }
 
   measure: closed_won_arr_forecast{
     label: "Closed Won ARR $"
+    description: "Forecasted revenue based on estimates by Deel's Sales team at opportunity creation (sum of unit prices of opportunity line items) - Only Closed Won opportunities"
     group_label: "ARR/Forecasts"
     type: sum
     sql: ${TABLE}."CLOSED_WON_ARR_FORECAST" ;;
@@ -521,6 +524,7 @@ view: salesforce_opportunities {
 
   measure: closed_lost_arr_forecast{
     label: "Closed Lost ARR $"
+    description: "Forecasted revenue based on estimates by Deel's Sales team at opportunity creation (sum of unit prices of opportunity line items) - Only Closed Lost opportunities"
     group_label: "ARR/Forecasts"
     type: sum
     sql: ${TABLE}."CLOSED_LOST_ARR_FORECAST" ;;
@@ -532,6 +536,15 @@ view: salesforce_opportunities {
     group_label: "ARR/Forecasts"
     type: sum
     sql: ${TABLE}."REALIZED_REVENUE" ;;
+    value_format_name: usd_0
+  }
+
+  measure: estimated_sqo_arr_forecast {
+    label: "Estimated ARR Forecast $"
+    description: "An estimate for Closed Won ARR Forecast, based on historic values for conversion from SQO to Closed Won"
+    group_label: "ARR/Forecasts"
+    type: sum
+    sql: ${TABLE}."ESTIMATED_SQO_ARR_FORECAST" ;;
     value_format_name: usd_0
   }
 

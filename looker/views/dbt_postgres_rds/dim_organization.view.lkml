@@ -410,6 +410,11 @@ set: standard_organization_drill {
     sql: ${TABLE}."TOTAL_EOR_CONTRACTS_EVER" ;;
   }
 
+  dimension: total_bgc_contracts_ever {
+    group_label: "3) Contract Dimensions"
+    type: number
+    sql: ${TABLE}."TOTAL_CONTRACTS_EVER_W_BGC" ;;
+  }
 
   dimension: total_contracts_active {
     description: "Total number of active contracts"
@@ -754,6 +759,13 @@ set: standard_organization_drill {
     type: yesno
     sql: ${TABLE}."EA_REVIEW_DEFAULT_VALUE" ;;
     description: "Default boolean value as to whether reviewing the EA before sending to the employee is allowed or not"
+  }
+
+  dimension: has_entity_in_nam {
+    group_label: "2) Organization Booleans"
+    type: yesno
+    sql: ${TABLE}."HAS_ENTITY_IN_NAM" ;;
+    description: "Boolean to check if the organization has an entity in Canada or the US"
   }
 
 ## Product Activation Booleans
@@ -1393,6 +1405,12 @@ set: standard_organization_drill {
     group_label: "Contract Measures"
     type: sum
     sql: ${total_eor_contracts_ever} ;;
+  }
+
+  measure: sum_total_bgc_contracts_ever {
+    group_label: "Contract Measures"
+    type: sum
+    sql: ${total_bgc_contracts_ever} ;;
   }
 
   measure: count_eor_contracts_active {

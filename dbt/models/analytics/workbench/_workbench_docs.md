@@ -39,3 +39,7 @@ Assignee email from dim_user table
 {% docs fact_ops_workbench_tasks__is_breached_sla %}
 True if completed or current time higher than due_at time
 {% enddocs %}
+
+{% docs fact_ops_workbench_tasks__requester_profile_id %}
+User ID from task description, link to dim_profile table
+{% enddocs %}

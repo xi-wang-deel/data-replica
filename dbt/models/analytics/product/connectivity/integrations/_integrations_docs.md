@@ -32,6 +32,14 @@ The list of created SSO integrations.
 The list of created calendar integrations.
 {% enddocs %}
 
+{% docs fact_integrations_org_activity__category_first_integration %}
+Category of the organization's first integration in that month.
+{% enddocs %}
+
+{% docs fact_integrations_org_activity__category_first_active_integration %}
+Category of the organization's first active integration in that month.
+{% enddocs %}
+
 {% docs fact_integrations_org_activity__has_integration %}
 True if organization in the activity month has 1+ integrations.
 {% enddocs %}

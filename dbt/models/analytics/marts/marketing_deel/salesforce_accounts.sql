@@ -71,6 +71,7 @@ final as (
         accounts.partner_ref_code,
         accounts.partner_type,
         accounts.partner_priority,
+        accounts.bda_account_status,
         partnership_managers.ref_code_partner_priority,
         accounts.account_company_size,
         accounts.account_company_size_segment,
@@ -87,7 +88,8 @@ final as (
         accounts.is_reseller,
 
         -- Timestamps
-        accounts.account_created_at
+        accounts.account_created_at,
+        accounts.bda_account_status_date
     from
         accounts
         left join accounts_daily

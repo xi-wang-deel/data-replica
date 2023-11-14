@@ -6,7 +6,7 @@ include: "../views/dbt_postgres_rds/*.view.lkml"
 include: "../views/dbt_postgres_rds/base/*.view.lkml"
 include: "../views/dbt_postgres_rds/refined/*.view.lkml"
 # Specific includes, order alphabetically
-include: "../views/dbt_contracts/*.view.lkml"
+include: "../views/dbt_contracts/*/*.view.lkml"
 include: "../views/dbt_eor/*.view.lkml"
 include: "../views/dbt_fintech/*.view.lkml"
 include: "../views/dbt_finance/*.view.lkml"
@@ -28,6 +28,7 @@ include: "../views/dbt_machine_learning/fincrime_risk_scoring_contractor.view.lk
 include: "../views/dbt_deel_extra/base/*.view.lkml"
 include: "../views/dbt_deel_extra/refined/*.view.lkml"
 include: "../views/dbt_simplesat/*/*.view.lkml"
+include: "../views/dbt_workbench/*.view.lkml"
 
 
 
@@ -363,6 +364,15 @@ explore: fact_contracts {
     type: left_outer
     sql_on: ${fact_contracts.contract_id} = ${fact_ba_change_report.contract_id} ;;
     relationship: one_to_many
+  }
+
+  join: contract_personal_information {
+    from: contract_personal_information
+    view_label: "Contract Personal Information"
+    type: left_outer
+    sql_on: ${fact_contracts.contract_id} = ${contract_personal_information.contract_id} ;;
+    relationship: one_to_one
+
   }
 }
 
@@ -745,12 +755,12 @@ explore: withdrawal_notifications {
 }
 
 explore: fact_screenings {
-  join: contractor {
+  join: dim_profile {
     from:  dim_profile
     type: left_outer
     relationship: many_to_one
-    sql_on: ${fact_screenings.entity_id} = ${contractor.profile_id};;
-    sql_where: ${contractor.profile_type} = 'contractor' ;;
+    sql_on: ${fact_screenings.entity_id} = ${dim_profile.profile_id};;
+    sql_where: ${dim_profile.profile_type} = 'contractor' ;;
   }
 
   join: client {
@@ -765,7 +775,7 @@ explore: fact_screenings {
     from: dim_country
     type: left_outer
     relationship: many_to_one
-    sql_on: ${contractor.country} = ${contractor_country.alpha_2} ;;
+    sql_on: ${dim_profile.country} = ${contractor_country.alpha_2} ;;
   }
 
   join: client_country {
@@ -812,6 +822,13 @@ explore: fact_poa_verifications {
     type: left_outer
     relationship: one_to_many
     sql_on: ${card_transactions.contractor_id} = ${contractor.profile_id};;
+  }
+  join: ops_workbench_tasks {
+    from: fact_ops_workbench_tasks
+    type: left_outer
+    relationship: one_to_many
+    sql_on: to_varchar(${fact_poa_verifications.profile_id}) = ${ops_workbench_tasks.source_id}
+            and ${ops_workbench_tasks.source_type} = 'POA';;
   }
 }
 

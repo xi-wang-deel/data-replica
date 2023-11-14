@@ -75,6 +75,7 @@ select
     opportunities.pipeline_arr_open,
     opportunities.closed_won_arr_forecast,
     opportunities.realized_revenue,
+    opportunities.estimated_sqo_arr_forecast,
 
     -- Timestamps
     prospects.touched_at,

@@ -66,7 +66,9 @@ amplitude_events_employees as (
 
 final as (
     select
-        object_construct(upper(profiles.profile_type), profiles.profile_id::varchar) as groups,
+        profiles.profile_type as profile_type,
+        profiles.profile_id as profile_id,
+        profiles.is_employee as is_employee,
         object_construct(
             'team_status', profiles.team_status,
             'org_status', profiles.org_status,
@@ -102,7 +104,8 @@ final as (
         left join amplitude_events_employees
             on
                 profiles.profile_id = amplitude_events_employees.employee_profile_id
-                and profiles.profile_type = 'employee'
+                and profiles.profile_type = 'contractor'
+                and profiles.is_employee = true
     where
         amplitude_events_contractors.contractor_profile_id is not null
         or amplitude_events_clients.client_profile_id is not null

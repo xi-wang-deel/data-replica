@@ -13,7 +13,7 @@ models:
     columns:
       - name: organization_id
         description: |
-          {{ doc("rpt_organization_document_summary__organization_id")}} 
+          {{ doc("rpt_organization_document_summary__organization_id")}}
         tests:
           - unique
           - not_null
@@ -33,4 +33,3 @@ models:
       - name: total_approved_documents
         description: |
           {{ doc("rpt_organization_document_summary__total_approved_documents")}} 
-

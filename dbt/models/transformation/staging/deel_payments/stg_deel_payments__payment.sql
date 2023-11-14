@@ -10,7 +10,8 @@
 with temp_removal as (
     select *
     from {{ source('deel_payments', 'payment') }}
-    where id not in (3713733, 3908568) -- causing an issue on 10/9 and 11/8 after column converted to varchar -- todo: revisit why change occurred and alter downstream models
+    where
+        id not in (3713733, 3908568) -- causing an issue on 10/9 and 11/8 after column converted to varchar -- todo: revisit why change occurred and alter downstream models
 ),
 
 final as (
@@ -54,7 +55,10 @@ final as (
         fees['exchangeVariable']::float as fees_exchange_variable,
         fees['exchangeTotal']::float as fees_exchange_total,
         fees['fxSpread']::float as fees_fx_spread,
-        fees['providerCostTransaction']::float as fees_provider_cost_transaction,
+        coalesce(
+            fees['providerCostTransaction']['amount'],
+            fees['providerCostTransaction'])::float
+            as fees_provider_cost_transaction,
         fees['userRate']::float as fees_user_rate,
 
         -- Booleans

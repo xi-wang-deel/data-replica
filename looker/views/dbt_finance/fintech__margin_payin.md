@@ -54,7 +54,9 @@ navigation:
 <h2 id="references">5 - References:</h2>
 <p> <a href="https://dbt-docs.deel.tools/index.html#!/overview" target="_blank"><img src="https://avatars.githubusercontent.com/u/77229014?v=4" height=16 width=16>dbt Docs</a> </p>
 <p> <a href="https://deel.cloud.looker.com/folders/3224" target="_blank"><img src="http://www.google.com/s2/favicons?domain=www.looker.com" height=16 width=16>Finance Analytics Folder</a> </p>
-
+<p> <a href="https://deel.cloud.looker.com/dashboards/2585" target="_blank"><img src="http://www.google.com/s2/favicons?domain=www.looker.com" height=16 width=16>Payin | TMS & Platform Gaps</a> </p>
+<p> <a href="https://deel.cloud.looker.com/dashboards/2044" target="_blank"><img src="http://www.google.com/s2/favicons?domain=www.looker.com" height=16 width=16>Payin | TMS Missing transactions</a> </p>
+<p> <a href="https://deel.cloud.looker.com/dashboards/2408" target="_blank"><img src="http://www.google.com/s2/favicons?domain=www.looker.com" height=16 width=16>Payin | Reconciliation Metrics</a> </p>
 
 
 <h2 id="contact">6 - Contact Information:</h2>

@@ -482,3 +482,13 @@ The time when the activity ended
 {% docs stg_salesforce_deel_activities__last_modified_at %}
 The time when the activity was last modified on Salesforce
 {% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__bda_account_status %}
+The date when the BDA status was changed 
+{% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__bda_account_status_date %}
+BDA Status defining if the account is qualified or disqualified
+{% enddocs %}
+
+

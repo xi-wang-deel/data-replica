@@ -5,3 +5,4 @@ sources:
     database: RAW
     tables:
       - name: query_history_archive
+      - name: access_history_archive

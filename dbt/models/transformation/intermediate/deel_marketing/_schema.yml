@@ -263,6 +263,26 @@ models:
           description: |
             {{ doc("stg_salesforce_deel_opportunities__num_expected_eor") }}
 
+        - name: revenue_usd
+          description: |
+            {{ doc("int_salesforce_opportunity_revenue__opportunity_revenue_usd") }}            
+
+        - name: pipeline_arr_generated
+          description: |
+            {{ doc("int_salesforce_opportunity_revenue__pipeline_arr_generated") }}            
+
+        - name: pipeline_arr_open
+          description: |
+            {{ doc("int_salesforce_opportunity_revenue__pipeline_arr_open") }}            
+
+        - name: realized_revenue
+          description: |
+            {{ doc("int_salesforce_opportunity_revenue__realized_revenue") }}
+
+        - name: estimated_sqo_arr_forecast
+          description: |
+            {{ doc("int_salesforce_opportunities__estimated_sqo_arr_forecast") }}
+
         - name: opportunity_created_at
           description: |
             {{ doc("stg_salesforce_deel_opportunities__opportunity_created_at") }}
