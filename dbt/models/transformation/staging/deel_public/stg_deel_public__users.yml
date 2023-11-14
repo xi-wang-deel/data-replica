@@ -10,3 +10,15 @@ models:
       DEV Owner: Platform Engineering      
       
       This model is for staging the records from the deel_public.users source.
+
+    columns:
+      - name: user_id
+        description: |
+          {{ doc("deel_public_users__user_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: user_uuid
+        description: |
+          {{ doc("deel_public_users__user_uuid") }}

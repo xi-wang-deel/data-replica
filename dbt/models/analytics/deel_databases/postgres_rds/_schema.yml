@@ -1695,8 +1695,8 @@ models:
           - not_null
 
       - name: profile_uuid
-        description: "Front-end id used in the app for user profiles, that uniquely corresponds to a profile_id 
-         which is used in the back-end"
+        description: |
+          {{ doc("deel_public_profile__profile_uuid") }}
 
       - name: user_id
         description: "Id of the user to which the profile belongs to"
@@ -1951,8 +1951,8 @@ models:
           - not_null
 
       - name: user_uuid
-        description: "Front-end id used in the app for user accounts, that uniquely corresponds to a user_id 
-         which is used in the back-end"
+        description: |
+          {{ doc("deel_public_users__user_uuid") }}
 
       - name: email
         description: "Email of the user"

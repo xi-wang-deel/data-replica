@@ -213,15 +213,28 @@ Timestamp for when record was created
 Timestamp for when record was updated
 {% enddocs %}
 
+# deel_public__deel_public_users
+
+{% docs deel_public_users__user_id %}
+The id associated with a user's account which can contain more than a user profile id 
+associated with it. This is only used in the back-end of the app
+{% enddocs %}
+
+{% docs deel_public_users__user_uuid %}
+Front-end id used in the app for user accounts, that uniquely corresponds to a user_id 
+which is used in the back-end
+{% enddocs %}
 
 # deel_public__deel_public_profile
 
 {% docs deel_public_profile__profile_id %}
-From raw.deel_public.profile
+The id associated with one of the users' profiles which can only be associated 
+with a single user_id. This id is only used in the back-end of the app
 {% enddocs %}
 
 {% docs deel_public_profile__profile_uuid %}
-
+Front-end id used in the app for user profiles, that uniquely corresponds to a profile_id 
+which is used in the back-end
 {% enddocs %}
 
 {% docs deel_public_profile__employee_external_id %}
