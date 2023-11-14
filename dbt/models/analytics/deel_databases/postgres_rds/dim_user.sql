@@ -135,6 +135,7 @@ final as (
 
         -- IDs
         u.user_id,
+        u.user_uuid,
 
         -- Strings
         u.email,

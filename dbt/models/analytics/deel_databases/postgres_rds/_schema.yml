@@ -1694,6 +1694,10 @@ models:
           - unique
           - not_null
 
+      - name: profile_uuid
+        description: "Front-end id used in the app for user profiles, that uniquely corresponds to a profile_id 
+         which is used in the back-end"
+
       - name: user_id
         description: "Id of the user to which the profile belongs to"
 
@@ -1945,6 +1949,10 @@ models:
         tests:
           - unique
           - not_null
+
+      - name: user_uuid
+        description: "Front-end id used in the app for user accounts, that uniquely corresponds to a user_id 
+         which is used in the back-end"
 
       - name: email
         description: "Email of the user"
