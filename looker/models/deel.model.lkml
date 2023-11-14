@@ -6,7 +6,7 @@ include: "../views/dbt_postgres_rds/*.view.lkml"
 include: "../views/dbt_postgres_rds/base/*.view.lkml"
 include: "../views/dbt_postgres_rds/refined/*.view.lkml"
 # Specific includes, order alphabetically
-include: "../views/dbt_contracts/*.view.lkml"
+include: "../views/dbt_contracts/*/*.view.lkml"
 include: "../views/dbt_eor/*.view.lkml"
 include: "../views/dbt_fintech/*.view.lkml"
 include: "../views/dbt_finance/*.view.lkml"
@@ -364,6 +364,15 @@ explore: fact_contracts {
     type: left_outer
     sql_on: ${fact_contracts.contract_id} = ${fact_ba_change_report.contract_id} ;;
     relationship: one_to_many
+  }
+
+  join: contract_personal_information {
+    from: contract_personal_information
+    view_label: "Contract Personal Information"
+    type: left_outer
+    sql_on: ${fact_contracts.contract_id} = ${contract_personal_information.contract_id} ;;
+    relationship: one_to_one
+
   }
 }
 
