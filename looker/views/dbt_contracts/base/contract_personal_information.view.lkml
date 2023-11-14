@@ -1,12 +1,20 @@
-## Owner: Luiza Milene
-## Cretion Date: 2023-11-10
-## Objective: This view shows personal information at contract level. This data is mostly used by benefits team for
-## operational purposes (send reports to benefits providers) and will replace old sources used by benefit reporting
-## as of now the scope of this table is EOR and GP contracts
-## dev owner is Diego Segovia
-
 view: contract_personal_information {
   sql_table_name: "DBT_CONTRACTS"."CONTRACT_PERSONAL_INFORMATION" ;;
+
+  ##################
+  #---VIEW ADMIN---#
+  ##################
+
+  ## Owner: Luiza Milene
+  ## Cretion Date: 2023-11-10
+  ## Objective: This view shows personal information at contract level. This data is mostly used by benefits team for
+  ## operational purposes (send reports to benefits providers) and will replace old sources used by benefit reporting
+  ## as of now the scope of this table is EOR and GP contracts
+  ## dev owner is Diego Segovia
+
+  ##################
+  #---DIMENSIONS---#
+  ##################
 
   dimension: contract_id {
     description:"Unique identifier of table"
@@ -183,6 +191,5 @@ view: contract_personal_information {
     type: string
     sql: ${TABLE}.bank_information_bank_name ;;
   }
-
 
 }
