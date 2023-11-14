@@ -136,6 +136,20 @@ view: dim_gp_entities {
     sql: ${TABLE}."HAS_ALLOWED_GP_EMPLOYEE_APP_ACCESS" ;;
   }
 
+  dimension: has_active_payroll_events {
+    group_label: "Entity Information"
+    description: "Indicates if this GP entity has a LOCK or OPEN payroll cycle"
+    type: yesno
+    sql: ${TABLE}."has_active_payroll_events" ;;
+  }
+
+  dimension: number_chart_account {
+    group_label: "Entity Information"
+    description: "Number of chart accounts"
+    type: number
+    sql: ${TABLE}."number_chart_account" ;;
+  }
+
   dimension: time_to_onboard_entity_days {
     group_label: "Entity Information"
     description: "Indicates Entity onboarding time in days. Defined as time from Entity payroll setting record creation to first employee payroll cycle."
