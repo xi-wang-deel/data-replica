@@ -214,6 +214,10 @@ Monthly budget of region-tier and channel combos
 The target for demo occurred metric
 {% enddocs %}
 
+{% docs google_sheets_deel_paid_channels_targets__mql_target %}
+The target for MQL metric
+{% enddocs %}
+
 {% docs google_sheets_deel_paid_channels_targets__sqo_target %}
 The target for sales qualified opportunity metric
 {% enddocs %}
