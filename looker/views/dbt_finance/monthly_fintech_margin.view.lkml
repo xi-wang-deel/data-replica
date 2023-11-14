@@ -58,30 +58,6 @@ view: monthly_fintech_margin {
     description: "financial provider"
   }
 
-  dimension: total_volumes_usd {
-    type: number
-    sql: ${TABLE}.total_volumes_usd ;;
-    description: "total volume payments made out in usd"
-  }
-
-  dimension: revenue_usd {
-    type: number
-    sql: ${TABLE}.revenue_usd ;;
-    description: "transactional revenue in USD"
-  }
-
-  dimension: cost_usd {
-    type: number
-    sql: ${TABLE}.cost_usd ;;
-    description: "sum of all fees mostly fixed within each transactional payout"
-  }
-
-  dimension: margin_usd {
-    type: number
-    sql: ${TABLE}.margin_usd ;;
-    description: "fintech revenue - fintech costs for each payout"
-  }
-
   dimension: month {
   type: string
   sql: ${TABLE}.month ;;
@@ -100,6 +76,34 @@ view: monthly_fintech_margin {
     hidden: no
     type: count
     drill_fields: [detail*]
+  }
+
+  measure: total_volumes_usd {
+    type: sum
+    sql: ${TABLE}.total_volumes_usd ;;
+    description: "total volume payments made out in usd"
+    value_format_name: currency_value_format
+  }
+
+  measure: sum_revenue_usd {
+    type: sum
+    sql: ${TABLE}.revenue_usd;;
+    description: "transactional revenue in USD"
+    value_format_name: currency_value_format
+  }
+
+  measure: sum_cost_usd {
+    type: sum
+    sql: ${TABLE}.cost_usd;;
+    description: "sum of all fees mostly fixed within each transactional payout"
+    value_format_name: currency_value_format
+  }
+
+  measure: sum_margin_usd {
+    type: sum
+    sql: ${TABLE}.margin_usd ;;
+    description: "fintech revenue - fintech costs for each payout"
+    value_format_name: currency_value_format
   }
 
 #}
