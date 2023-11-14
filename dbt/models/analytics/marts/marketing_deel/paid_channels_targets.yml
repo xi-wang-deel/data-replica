@@ -39,6 +39,10 @@ models:
           description: |
             {{ doc("google_sheets_deel_paid_channels_targets__demo_occurred_target") }}
 
+        - name: mql_target
+          description: |
+            {{ doc("google_sheets_deel_paid_channels_targets__mql_target") }}
+
         - name: sqo_target
           description: |
             {{ doc("google_sheets_deel_paid_channels_targets__sqo_target") }}
