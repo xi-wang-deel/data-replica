@@ -64,7 +64,8 @@
                                'customfield_13975','customfield_13973', 'customfield_13318', 'customfield_12524', 'customfield_11189',
                                'customfield_11188', 'customfield_13984', 'customfield_13802', 'customfield_13800', 'customfield_13805',
                               'customfield_13803', 'customfield_13801', 'customfield_10496', 'customfield_14092' , 'customfield_14095',
-                               'customfield_14025', 'customfield_14026', 'customfield_14028', 'customfield_14027'
+                               'customfield_14025', 'customfield_14026', 'customfield_14028', 'customfield_14027', 'customfield_14124',
+                              'customfield_14125', 'customfield_14126', 'customfield_14127'
                               ) %}
 
 {% set oshd_subcategory_field_id_list = ('customfield_10463', 'customfield_10445', 'customfield_10446', 'customfield_10458', 'customfield_10439',
@@ -461,8 +462,9 @@ active_issue_field_history_fields as ( --retrieve all active_issue_field_history
         min(iff(active_fh.field_id = 'customfield_10903', field_opt.field_option_name, null)) as payroll_year,
         --gsc_project
         min(iff(active_fh.field_id in ('customfield_14013', 'customfield_14074'), field_opt.field_option_name, null)) as gsc_okr_type,
-        min(iff(active_fh.field_id in ('customfield_14014', 'customfield_14076'), active_fh.value, null)) as gsc_weekly_score,
-        min(iff(active_fh.field_id in ('customfield_14015', 'customfield_14075'), active_fh.value, null)) as gsc_weekly_score_week,
+        min(iff(active_fh.field_id in ('customfield_14014', 'customfield_14076', 'customfield_14126'), active_fh.value, null)) as gsc_weekly_score,
+        min(iff(active_fh.field_id in ('customfield_14015', 'customfield_14075', 'customfield_14127'), active_fh.value, null))
+            as gsc_weekly_score_week,
         min(iff(active_fh.field_id = 'customfield_14084', field_opt.field_option_name, null)) as gsc_expense_decision,
         min(iff(active_fh.field_id = 'customfield_14078', active_fh.value, null)) as gsc_raised_by,
         min(iff(active_fh.field_id = 'customfield_12488', active_fh.value, null)) as gsc_country,
@@ -472,8 +474,8 @@ active_issue_field_history_fields as ( --retrieve all active_issue_field_history
         min(iff(active_fh.field_id = 'customfield_14081', active_fh.value, null)) as gsc_team_to_action,
         min(iff(active_fh.field_id = 'customfield_14082', active_fh.value, null)) as gsc_status_of_the_request,
         --GOISD ONB Internal Service Desk
-        min(iff(active_fh.field_id = 'customfield_14092', active_fh.value, null)) as goisd_additional_score_1,
-        min(iff(active_fh.field_id = 'customfield_14095', active_fh.value, null)) as goisd_additional_score_2,
+        min(iff(active_fh.field_id in ('customfield_14092', 'customfield_14124'), active_fh.value, null)) as goisd_additional_score_1,
+        min(iff(active_fh.field_id in ('customfield_14095', 'customfield_14125'), active_fh.value, null)) as goisd_additional_score_2,
         min(iff(active_fh.field_id = 'customfield_14025', active_fh.value, null)) as goisd_pto_start_date,
         min(iff(active_fh.field_id = 'customfield_14026', active_fh.value, null)) as goisd_pto_end_date,
         min(iff(active_fh.field_id = 'customfield_14028', active_fh.value, null)) as goisd_pto_days_requested,

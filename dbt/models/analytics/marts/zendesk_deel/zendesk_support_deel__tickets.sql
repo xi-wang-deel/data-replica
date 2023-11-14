@@ -452,6 +452,7 @@ select
     t.is_cx_escalated_to_mobility,
     t.is_isaac,
     t.is_layla,
+    t.is_client_pod_1,
     t.is_long_hold_exit,
     t.is_reopened_by_jira_update,
     t.has_tag_client_churn_risk,
