@@ -246,6 +246,14 @@ models:
         description: |
           {{ doc("deel_public_withdrawal__skip_fees") }}
 
+      - name: is_net_new_per_withdrawer_profile_id_payment_provider
+        description: |
+          {{ doc("fact_withdrawals__is_net_new_per_withdrawer_profile_id_payment_provider") }}
+
+      - name: is_net_new_per_withdrawer_profile_id_payment_provider_currency
+        description: |
+          {{ doc("fact_withdrawals__is_net_new_per_withdrawer_profile_id_payment_provider") }}
+
       - name: paid_at
         description: |
           {{ doc("deel_public_withdrawal__paid_at") }}
