@@ -54,6 +54,14 @@ payment_method_update as (
     group by 1
 ),
 
+chart_accounts as (
+    select
+        payroll_legal_entity_id,
+        count(gp_gl_chart_account_id) as number_chart_account
+    from {{ ref('stg_deel_employment__global_ledger_chart_accounts') }}
+    group by 1
+),
+
 final as (
     select
         -- IDs
@@ -83,6 +91,7 @@ final as (
 
         -- Numerics
         active_payroll_event.open_payroll_events,
+        coalesce(chart_accounts.number_chart_account, 0) as number_chart_account,
 
         -- Timestamps
         payment_method_update.switched_to_deel_payment_at,
@@ -119,6 +128,8 @@ final as (
         left join entities_w_active_payroll_event as active_payroll_event
             on gp_entity_settings.payroll_legal_entity_id = active_payroll_event.payroll_legal_entity_id
         left join count_entities as entity_count
+        left join chart_accounts
+            on gp_entity_settings.payroll_legal_entity_id = chart_accounts.payroll_legal_entity_id
 )
 
 select * exclude row_num

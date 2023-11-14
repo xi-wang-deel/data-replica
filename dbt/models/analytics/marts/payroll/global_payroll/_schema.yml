@@ -393,6 +393,10 @@ models:
         description: |
           Date when the entity information was last updated
 
+      - name: number_chart_account
+        description: |
+          Number of chart accounts set up for the entity
+
   - name: dim_gp_smoke_test_logs
     description: |
       Data Owner: Elijah Evans, Payroll Analytics
