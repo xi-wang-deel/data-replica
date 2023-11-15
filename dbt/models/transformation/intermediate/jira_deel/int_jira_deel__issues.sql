@@ -65,14 +65,14 @@
                                'customfield_11188', 'customfield_13984', 'customfield_13802', 'customfield_13800', 'customfield_13805',
                               'customfield_13803', 'customfield_13801', 'customfield_10496', 'customfield_14092' , 'customfield_14095',
                                'customfield_14025', 'customfield_14026', 'customfield_14028', 'customfield_14027', 'customfield_14124',
-                              'customfield_14125', 'customfield_14126', 'customfield_14127'
+                              'customfield_14125', 'customfield_14126', 'customfield_14127', 'customfield_13954'
                               ) %}
 
 {% set oshd_subcategory_field_id_list = ('customfield_10463', 'customfield_10445', 'customfield_10446', 'customfield_10458', 'customfield_10439',
                                          'customfield_10460', 'customfield_10461', 'customfield_10440', 'customfield_10443', 'customfield_10462',
                                          'customfield_10466', 'customfield_10441', 'customfield_10449', 'customfield_10438', 'customfield_10444',
                                          'customfield_10442', 'customfield_10453', 'customfield_10454', 'customfield_10665', 'customfield_10705',
-                                         'customfield_14032') %}
+                                         'customfield_14032', 'customfield_13954') %}
 
 {% set l2_and_l3_main_or_sub_category_field_id_list = ('customfield_10777', 'customfield_12443', 'customfield_10627', 'customfield_11213',
                                                        'customfield_12413', 'customfield_10779', 'customfield_10883', 'customfield_10980',
