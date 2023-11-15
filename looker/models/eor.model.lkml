@@ -22,6 +22,11 @@ include: "../views/dbt_simplesat/*/*.view.lkml"
 include: "../views/dbt_deel_hr/time_off_requests.view.lkml"
 include: "../views/dbt_deel_hr/time_off_policies.view.lkml"
 
+access_grant: can_access_pii_data {
+  user_attribute: can_access_pii_data
+  allowed_values: [ "yes" ]
+}
+
 
 ################
 #---EXPLORES---#
@@ -242,6 +247,7 @@ explore: eor_contracts_base {
     type: left_outer
     sql_on: ${contract_personal_information.contract_id} = ${eor_contracts_base.contract_id}  ;;
     relationship: one_to_one
+    required_access_grants: [can_access_pii_data]
   }
 
 }
