@@ -11,7 +11,7 @@
 select
 
     c.contract_id as contract_id,
-    c.contractor_profile_id as employee_id,
+    us_employee_profile.profile_id as employee_id,
     c.contract_oid as employee_oid,
     c.contract_type as contract_type,
     us_employee_profile.first_name as first_name,
@@ -34,6 +34,8 @@ select
         nullif(us_employee_profile.company_data:personal:birthDate, ''),
         nullif(c.data:additionalInfo:dob, '')
     ) as dob,
+    c.data:additionalInfo:maritalStatus as marital_status,
+    es.employee_nationality as nationality,
     coalesce(
         nullif(trim(concat(hp_address.calling_code, hp_address.phone)), ''),
         nullif(trim(concat(p_address.calling_code, p_address.phone)), ''),
@@ -294,7 +296,7 @@ from {{ ref('stg_deel_public__contract') }} as c
         on
             eor_contract.contract_id = tf.eor_contract_id
             and tf.status != 'CANCELLED'
-    left join {{ ref('stg_deel_public__profile') }} as us_employee_profile on c.contractor_profile_id = us_employee_profile.profile_id
+    left join {{ ref('stg_deel_public__profile') }} as us_employee_profile on us_employee_profile.profile_id = COALESCE(eor_contract.employee_profile_id, c.contractor_profile_id)
     left join {{ ref('stg_deel_public__hris_profiles') }} as hris_p on c.hris_profile_id = hris_p.hris_profile_id
     left join {{ ref('stg_deel_public__addresses') }} as hp_address on hris_p.address_id = hp_address.address_id
     left join {{ ref('stg_deel_public__addresses') }} as p_address on us_employee_profile.address_id = p_address.address_id
@@ -305,8 +307,9 @@ from {{ ref('stg_deel_public__contract') }} as c
             and us_employee_employment_active_term.status = 'ACTIVE'
     left join {{ ref('stg_deel_payments__method') }} as us_employee_bank_info
         on
-            us_employee_profile.profile_id = us_employee_bank_info.payment_method_id
+            us_employee_bank_info.client_ref = us_employee_profile.profile_id::text
             and us_employee_bank_info.is_active_version = true
+            and us_employee_bank_info.is_default = true
             and us_employee_bank_info.archived_at is null
 qualify row_number() over (partition by c.contract_id order by c.updated_at) = 1
 
