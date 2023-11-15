@@ -1241,16 +1241,32 @@ view: tickets{
     group_label: "CX dimensions"
     label: "Is People (Layla) tickets"
     type: yesno
-    sql: ${TABLE}."IS_LAYLA" = 1 ;;
-    description: "Tickets handled by Layla Team(People) in ZD. True if tickets have the following tags: 'assigned_to_layla'"
+    sql: ${TABLE}."IS_LAYLA" = 1 and ${TABLE}.is_client_pod_1 = 0;;
+    description: "Tickets handled by Layla Team(People) in ZD. True if tickets have the following tags: 'assigned_to_layla' and do not have 'client_pod_1'"
+  }
+
+  dimension: is_client_pod {
+    group_label: "CX dimensions"
+    label: "Is Client POD tickets"
+    type: yesno
+    sql: ${TABLE}.is_client_pod_1 = 1 and ${TABLE}."IS_LAYLA" = 0  ;;
+    description: "Tickets handled by Client POD in ZD. True if tickets have the following tags: 'client_pod_1' and do not have 'assigned_to_layla'"
+  }
+
+  dimension: is_client_pod_people {
+    group_label: "CX dimensions"
+    label: "Is Client People POD tickets"
+    type: yesno
+    sql: ${TABLE}.is_client_pod_1 = 1 and ${TABLE}."IS_LAYLA" = 1  ;;
+    description: "Tickets handled by Client People POD in ZD. True if tickets have the following tags: 'client_pod_1', 'assigned_to_layla'"
   }
 
   dimension: is_platform {
     group_label: "CX dimensions"
     label: "Is Platform tickets"
     type: yesno
-    sql: ${is_layla} = false and ${is_isaac} = false and ${is_norah} = false ;;
-    description: "Other Tickets that are neither handled by Norah/Isaac/Layla Teams in ZD. True if tickets don't have the following tags : 'assigned_to_isaac', 'assigned_to_layla', 'norah'"
+    sql: ${is_layla} = false and ${is_isaac} = false and ${is_norah} = false and ${is_client_pod} = false and ${is_client_pod_people} = false;;
+    description: "Other Tickets that are neither handled by Norah/Isaac/Layla Teams in ZD. True if tickets don't have the following tags : 'assigned_to_isaac', 'assigned_to_layla', 'norah', 'client_pod_1'"
   }
 
   dimension: is_long_hold_exit {
