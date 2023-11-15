@@ -8,8 +8,13 @@ models:
       
       Slack Channel ID: C04SEHYPA85
       
-      This model is in testing currently, please do not utilize for reporting until further notice.
-
+      Model Description: This model is for presenting Profile level information and aggregated metrics. This model is then ingested into the Gainsight environment and presented to the CS team as Person data. 
+      
+      This model will present a record per profile and organization combination. The transformations for Gainsight Profiles are located in the snapshot in the "Depends On" section. Refer to the snapshot model to see data transformations and sources for each metric.
+      
+      Note that this model will only output profiles with profile_type as 'client'.
+      
+      See below for column descriptions of each field.
     columns:
       - name: profile_key
         description: |
@@ -160,8 +165,11 @@ models:
       
       Slack Channel ID: C04SEHYPA85
       
-      This model is in testing currently, please do not utilize for reporting until further notice.
-
+      Model Description: This model is for presenting organization level information and aggregated metrics. This model is then ingested into the Gainsight environment and presented to the CS team as Company data. 
+      
+      This model will present a record per organization. The transformations for Gainsight Organizations are located in the snapshot in the "Depends On" section. Refer to the snapshot model to see data transformations and sources for each metric. 
+      
+      See below for column descriptions of each field.
     columns:
       - name: organization_id
         description: |
@@ -492,8 +500,11 @@ models:
       
       Slack Channel ID: C04SEHYPA85
       
-      This model is in testing currently, please do not utilize for reporting until further notice.
-
+      Model Description: This model is for presenting Event records for Gainsight consumption.
+      
+      This model will present a record per event record. The transformations for Gainsight Events are located in the snapshot in the "Depends On" section. Refer to the snapshot model to see data transformations and sources for each metric. 
+      
+      See below for column descriptions of each field.
     columns:
       - name: unique_key
         description: |
