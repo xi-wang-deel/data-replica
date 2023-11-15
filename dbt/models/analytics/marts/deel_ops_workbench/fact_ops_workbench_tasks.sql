@@ -1,0 +1,50 @@
+-- fact_ops_workbench_tasks.sql
+
+{{ config(
+    materialized = 'table',
+    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
+    schema = 'deel_ops_workbench',
+    tags = ['hourly']
+) }}
+
+with final as (
+    select
+        -- IDs
+        task_id,
+        source_id,
+        assignee_user_id,
+        requester_profile_id,
+
+        -- Strings
+        admin_link,
+        name,
+        description,
+        source_type,
+        status,
+        assignee_email,
+
+        -- Numerics
+        time_in_escalated_minutes,
+        time_on_hold_minutes,
+        sla_time_seconds,
+
+        -- Dates
+
+        -- Timestamps
+        created_at,
+        due_at,
+        completed_at,
+        moved_in_progress_at,
+        moved_to_do_at,
+        assigned_at,
+        escalated_at,
+
+        -- Booleans
+        is_breached_sla
+
+        -- Semi-structured data
+    from {{ ref('int_ops_workbench_tasks') }}
+)
+
+select *
+from final

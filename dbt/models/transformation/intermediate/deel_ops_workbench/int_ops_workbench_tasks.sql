@@ -1,13 +1,23 @@
--- fact_ops_workbench_tasks.sql
+-- int_ops_workbench_tasks.sql
 
 {{ config(
     materialized = 'table',
-    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = 'workbench',
+    unique_key = 'task_id',
+    schema = 'deel_ops_workbench',
     tags = ['hourly']
 ) }}
 
-with time_in_status_raw as (
+with ops_workbench_task_logs as (
+    select
+        task_id,
+        previous_value,
+        current_value,
+        log_type,
+        created_at
+    from {{ ref('stg_deel_ops_workbench__ops_workbench_task_logs') }}
+),
+
+time_in_status_raw as (
     select
         task_id,
         current_value,
@@ -21,7 +31,7 @@ with time_in_status_raw as (
             when previous_value = 'ON_HOLD' then datediff('minute', lag(created_at) over (partition by task_id order by created_at asc), created_at)
             when latest_status = 'ON_HOLD' and current_value = 'ON_HOLD' then datediff('minute', created_at, current_timestamp)
         end as time_on_hold_minutes
-    from {{ ref('stg_deel_public__ops_workbench_task_logs') }}
+    from ops_workbench_task_logs
     where
         log_type = 'STATUS_CHANGED'
 ),
@@ -41,11 +51,11 @@ final as (
         -- IDs
         tasks.task_id,
         tasks.source_id,
-        tasks.assignee_id,
+        ops_users.user_id as assignee_user_id,
         regexp_substr(tasks.description, 'User ID: (\\d+)', 1, 1, 'e') as requester_profile_id,
 
         -- Strings
-        'https://admin.deel.network/ops-workbench/' || tasks.public_id as admin_link,
+        'https://admin.deel.network/ops-workbench/' || tasks.task_id as admin_link,
         tasks.name,
         tasks.description,
         tasks.source_type,
@@ -96,16 +106,19 @@ final as (
         -- Semi-structured data
 
     from
-        {{ ref('stg_deel_public__ops_workbench_tasks') }} as tasks
+        {{ ref('stg_deel_ops_workbench__ops_workbench_tasks') }} as tasks
         left join
-            {{ ref('stg_deel_public__ops_workbench_task_logs') }} as task_logs
+            ops_workbench_task_logs as task_logs
             on tasks.task_id = task_logs.task_id
         left join
             time_in_status as status_time
             on tasks.task_id = status_time.task_id
         left join
-            {{ ref('dim_user') }} as user
-            on tasks.assignee_id = user.user_id
+            {{ ref('stg_deel_ops_workbench__ops_users') }} as ops_users
+            on tasks.assignee_id = ops_users.ops_users_id
+        left join
+            {{ ref('stg_deel_public__users') }} as user
+            on ops_users.user_id = user.user_id
     where
         tasks.created_at > '2023-09-05 12:30' --select tasks that were created after the introduction of ops_workbench_task_logs table --noqa
     {{ dbt_utils.group_by(n=15) }} --noqa

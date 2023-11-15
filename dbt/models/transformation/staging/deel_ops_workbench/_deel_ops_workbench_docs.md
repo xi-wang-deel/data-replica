@@ -1,0 +1,111 @@
+# stg_deel_ops_workbench__ops_workbench_tasks
+
+{% docs stg_deel_ops_workbench__ops_workbench_tasks__task_id %}
+Primary key
+{% enddocs %}
+
+{% docs stg_deel_ops_workbench__ops_workbench_tasks__assignee_id %}
+The user that is assigned to the case, null if not assigned. Reference to ops_workbench.ops_users.id
+{% enddocs %}
+
+{% docs stg_deel_ops_workbench__ops_workbench_tasks__source_id %}
+The source entity for which this task was created
+{% enddocs %}
+
+{% docs stg_deel_ops_workbench__ops_workbench_tasks__name %}
+Task name
+{% enddocs %}
+
+{% docs stg_deel_ops_workbench__ops_workbench_tasks__description %}
+Task description, kind of the same as Jira ticket description
+{% enddocs %}
+
+{% docs stg_deel_ops_workbench__ops_workbench_tasks__status %}
+Task status
+{% enddocs %}
+
+{% docs stg_deel_ops_workbench__ops_workbench_tasks__source_type %}
+Model type of the associated entity based on sourceId
+{% enddocs %}
+
+{% docs stg_deel_ops_workbench__ops_workbench_tasks__sla_time_seconds %}
+SLA time in seconds
+{% enddocs %}
+
+{% docs stg_deel_ops_workbench__ops_workbench_tasks__created_at %}
+Timestamp when the task was created
+{% enddocs %}
+
+{% docs stg_deel_ops_workbench__ops_workbench_tasks__due_at %}
+Timestamp when the task is due
+{% enddocs %}
+
+{% docs stg_deel_ops_workbench__ops_workbench_tasks__updated_at %}
+Timestamp when the task was updated
+{% enddocs %}
+
+{% docs stg_deel_ops_workbench__ops_workbench_tasks___fivetran_synced %}
+When the record was synced via Fivetran
+{% enddocs %}
+
+
+# stg_deel_ops_workbench__ops_workbench_task_logs
+
+{% docs stg_deel_ops_workbench__ops_workbench_task_logs__log_id %}
+Primary key
+{% enddocs %}
+
+{% docs stg_deel_ops_workbench__ops_workbench_task_logs__task_id %}
+The task for which this log was created
+{% enddocs %}
+
+{% docs stg_deel_ops_workbench__ops_workbench_task_logs__actor_id %}
+The profile that performed the action on a task
+{% enddocs %}
+
+{% docs stg_deel_ops_workbench__ops_workbench_task_logs__previous_value %}
+Previous state of the task property which was changed
+{% enddocs %}
+
+{% docs stg_deel_ops_workbench__ops_workbench_task_logs__current_value %}
+Current state of the task property which was changed
+{% enddocs %}
+
+{% docs stg_deel_ops_workbench__ops_workbench_task_logs__log_type %}
+Type of log
+{% enddocs %}
+
+{% docs stg_deel_ops_workbench__ops_workbench_task_logs__actor_type %}
+Actor who performed the action
+{% enddocs %}
+
+{% docs stg_deel_ops_workbench__ops_workbench_task_logs__created_at %}
+Timestamp from when the log was created
+{% enddocs %}
+
+{% docs stg_deel_ops_workbench__ops_workbench_task_logs___fivetran_synced %}
+When the record was synced via Fivetran
+{% enddocs %}
+
+
+# stg_deel_ops_workbench__ops_users
+
+{% docs stg_deel_ops_workbench__ops_users__ops_users_id %}
+Primary key
+{% enddocs %}
+
+{% docs stg_deel_ops_workbench__ops_users__user_id %}
+Foreign key to Users table from public schema (public.users.id)
+{% enddocs %}
+
+{% docs stg_deel_ops_workbench__ops_users__created_at %}
+Timestamp from when the OPS user was created
+{% enddocs %}
+
+{% docs stg_deel_ops_workbench__ops_users__updated_at %}
+Timestamp from the last time the OPS user was updated
+{% enddocs %}
+
+{% docs stg_deel_ops_workbench__ops_users___fivetran_synced %}
+Current state of the task property which was changed
+{% enddocs %}
