@@ -271,6 +271,7 @@ email_onboarded as (
 
 select distinct
     bp.profile_id,
+    bp.profile_uuid,
     bp.user_id,
     bp.team_id,
     bp.profile_type,

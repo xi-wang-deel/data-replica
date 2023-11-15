@@ -1694,6 +1694,10 @@ models:
           - unique
           - not_null
 
+      - name: profile_uuid
+        description: |
+          {{ doc("deel_public_profile__profile_uuid") }}
+
       - name: user_id
         description: "Id of the user to which the profile belongs to"
 
@@ -1945,6 +1949,10 @@ models:
         tests:
           - unique
           - not_null
+
+      - name: user_uuid
+        description: |
+          {{ doc("deel_public_users__user_uuid") }}
 
       - name: email
         description: "Email of the user"

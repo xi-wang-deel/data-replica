@@ -15,6 +15,7 @@ with final as (
     select
         -- IDs
         id as profile_id,
+        public_id as profile_uuid,
         user_id,
         employee_external_id,
         personal_team as team_id,
