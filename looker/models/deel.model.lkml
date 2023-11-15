@@ -30,7 +30,10 @@ include: "../views/dbt_deel_extra/refined/*.view.lkml"
 include: "../views/dbt_simplesat/*/*.view.lkml"
 include: "../views/dbt_workbench/*.view.lkml"
 
-
+access_grant: can_access_pii_data {
+  user_attribute: can_access_pii_data
+  allowed_values: [ "yes" ]
+}
 
 ################
 #---EXPLORES---#
@@ -372,6 +375,7 @@ explore: fact_contracts {
     type: left_outer
     sql_on: ${fact_contracts.contract_id} = ${contract_personal_information.contract_id} ;;
     relationship: one_to_one
+    required_access_grants: [can_access_pii_data]
 
   }
 }
