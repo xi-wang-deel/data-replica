@@ -416,6 +416,13 @@ set: standard_organization_drill {
     sql: ${TABLE}."TOTAL_CONTRACTS_EVER_W_BGC" ;;
   }
 
+  dimension: pctg_contracts_with_bgc {
+    group_label: "3) Contract Dimensions"
+    type: number
+    value_format_name: percent_1
+    sql: ${total_bgc_contracts_ever} / ${total_contracts_ever} ;;
+  }
+
   dimension: total_contracts_active {
     description: "Total number of active contracts"
     type: number
@@ -1411,6 +1418,13 @@ set: standard_organization_drill {
     group_label: "Contract Measures"
     type: sum
     sql: ${total_bgc_contracts_ever} ;;
+  }
+
+  measure: average_pctg_contracts_with_bgc {
+    group_label: "Contract Measures"
+    type: average
+    value_format_name: percent_1
+    sql: ${pctg_contracts_with_bgc} ;;
   }
 
   measure: count_eor_contracts_active {
