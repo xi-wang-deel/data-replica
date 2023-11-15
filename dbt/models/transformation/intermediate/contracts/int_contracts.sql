@@ -264,6 +264,7 @@ final as (
         contracts.contractor_profile_id,
         contracts.creator_profile_id,
         contracts.hris_profile_id,
+        base_eors.employee_profile_id,
         coalesce(base_team.organization_id, employee_org.organization_id) as organization_id,
         contracts.client_legal_entity_id,
         coalesce(contracts.team_id, employee_org.team_id) as team_id,
