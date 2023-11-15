@@ -7,12 +7,17 @@
 ) }}
 
 with opportunities as (
-    select * from {{ ref('stg_salesforce_deel__opportunities') }}
+    select
+        *,
+        opportunity_type = 'New Business' as is_new_business
+    from {{ ref('stg_salesforce_deel__opportunities') }}
 ),
 
 opportunity_line_items as (
     select
         opportunity_id,
+        -- note: MAX on booleans will result in True if one of the rows have a True value, False otherwise
+        max(product_code = 'GP') as has_gp,
         sum(case when product_code = 'IC' then line_item_quantity end) as ic_quantity,
         sum(case when product_code = 'EOR' then line_item_quantity end) as eor_quantity,
         sum(case when product_code = 'GP' then line_item_quantity end) as gp_quantity,
@@ -33,21 +38,35 @@ opportunity_revenue as (
 
 sqo_to_closed_won as (
     select
-        opportunities.sales_qualified_date,
+        opportunities.opportunity_close_date,
+        opportunity_line_items.has_gp,
+        opportunities.is_new_business,
         sum(opportunity_revenue.pipeline_arr_generated) as sqo_arr,
         sum(opportunity_revenue.closed_won_arr_forecast) as closed_won_arr,
         sum(sqo_arr) over (
-            order by opportunities.sales_qualified_date rows between 365 preceding and 120 preceding
-        ) as sqo_arr_previous_year,
+            partition by
+                opportunity_line_items.has_gp,
+                opportunities.is_new_business
+            order by
+                opportunities.opportunity_close_date
+            rows between 31 preceding and 1 preceding
+        ) as sqo_last_month,
         sum(closed_won_arr) over (
-            order by opportunities.sales_qualified_date rows between 365 preceding and 120 preceding
-        ) as closed_won_arr_previous_year,
-        1.0 * closed_won_arr_previous_year / nullif(sqo_arr_previous_year, 0) as sqo_closed_won_ratio
+            partition by
+                opportunity_line_items.has_gp,
+                opportunities.is_new_business
+            order by
+                opportunities.opportunity_close_date
+            rows between 31 preceding and 1 preceding
+        ) as closed_won_arr_last_month,
+        1.0 * closed_won_arr_last_month / nullif(sqo_last_month, 0) as sqo_closed_won_ratio_last_month
     from
         opportunity_revenue
         inner join opportunities
             on opportunity_revenue.opportunity_id = opportunities.opportunity_id
-    group by 1
+        inner join opportunity_line_items
+            on opportunity_revenue.opportunity_id = opportunity_line_items.opportunity_id
+    group by 1, 2, 3
 )
 
 select
@@ -90,7 +109,8 @@ select
     opportunity_revenue.closed_won_arr_forecast,
     opportunity_revenue.closed_lost_arr_forecast,
     opportunity_revenue.realized_revenue,
-    sqo_to_closed_won.sqo_closed_won_ratio * opportunity_revenue.pipeline_arr_generated as estimated_sqo_arr_forecast,
+    sqo_to_closed_won.sqo_closed_won_ratio_last_month
+    * opportunity_revenue.pipeline_arr_generated as estimated_sqo_arr_forecast,
 
     -- Dates
     opportunities.first_demo_date,
@@ -112,4 +132,7 @@ from opportunities
     left join opportunity_revenue
         on opportunities.opportunity_id = opportunity_revenue.opportunity_id
     left join sqo_to_closed_won
-        on opportunities.sales_qualified_date = sqo_to_closed_won.sales_qualified_date
+        on
+            opportunities.sales_qualified_date = sqo_to_closed_won.opportunity_close_date
+            and opportunity_line_items.has_gp = sqo_to_closed_won.has_gp
+            and opportunities.is_new_business = sqo_to_closed_won.is_new_business
