@@ -14,3 +14,29 @@ Timestamp for when the file was deleted from the secure vault
 
 {% docs  deel_public_files__sv_deleted_by_id %}
 {% enddocs %}
+
+# dim_signup_and_onboarding_profile_steps
+
+{% docs dim_signup_and_onboarding_profile_steps__profile_step_id %}
+"unique key"
+{% enddocs %}
+
+{% docs dim_signup_and_onboarding_profile_steps__profile_id %}
+"profile id of the user signing up"
+{% enddocs %}
+
+{% docs dim_signup_and_onboarding_profile_steps__current_step %}
+"current step onboarding step"
+{% enddocs %}
+
+{% docs dim_signup_and_onboarding_profile_steps__current_step_completed_datetime %}
+""
+{% enddocs %}
+
+{% docs dim_signup_and_onboarding_profile_steps__previous_step %}
+""
+{% enddocs %}
+
+{% docs dim_signup_and_onboarding_profile_steps__profile_type %}
+"profile type of the profile"
+{% enddocs %}

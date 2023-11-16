@@ -261,10 +261,10 @@ deel_cards_users as (
 email_onboarded as (
     select
         profile_id,
-        max(case when current_step = 'ONBOARDING_COMPLETED' then current_step_completed_datetime end) as email_onboarded_at
-    from {{ ref('dim_signup_and_onboarding_steps') }}
+        max(case when current_step = 'ONBOARDING_COMPLETED' then current_step_completed_at end) as email_onboarded_at
+    from {{ ref('int_signup_and_onboarding') }}
     where
-        current_step_completed_datetime is not null
+        current_step_completed_at is not null
         and profile_type in ('client', 'contractor')
     group by 1
 )
