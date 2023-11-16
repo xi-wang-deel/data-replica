@@ -909,7 +909,7 @@ view: attribution {
     description: "An estimate for Closed Won ARR Forecast, based on historic values for conversion from SQO to Closed Won"
     group_label: "Revenues"
     type: sum
-    sql: ${TABLE}."ESTIMATED_SQO_ARR_FORECAST" ;;
+    sql: ${TABLE}."ESTIMATED_SQO_ARR_FORECAST" * ${opportunity_multiplier} ;;
     value_format_name: usd_0
   }
 
