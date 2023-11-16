@@ -31,7 +31,7 @@ with final as (
             when contract_type = 'payg_milestones' then 'milestone'
             when contract_type = 'ongoing_time_based' then 'fixed'
             when contract_type in ('pay_as_you_go_time_based', 'payg_tasks') then 'payg'
-            when contract_type in ('eor', 'employee') then 'eor'
+            when contract_type = 'eor' then 'eor'
             when contract_type = 'hris_direct_employee' then 'hris'
             when contract_type = 'global_payroll' then 'gp'
             when contract_type = 'peo' then 'peo'
