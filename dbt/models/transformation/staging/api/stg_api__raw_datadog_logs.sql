@@ -17,7 +17,7 @@ with clean_logs as (
         created_on
     from {{ source('api','raw_datadog_logs') }}
     {% if is_incremental() %}
-    where created_on > (select max(record_synced_on) from {{ this }})
+        where created_on > (select max(record_synced_on) from {{ this }})
     {% endif %}
 ),
 
@@ -36,31 +36,32 @@ final as (
         request['endPoint']::string as raw_endpoint,
         lower(request['method'])::string as method,
         case
-            when contains(request['endPoint'], 'eor')
-                then 'eor'
-            when contains(request['endPoint'], 'tasks')
-                then 'tasks'
-            when contains(request['endPoint'], 'timesheets')
-                then 'timesheets'
-            when contains(request['endPoint'], 'milestones')
-                then 'milestones'
-            when contains(request['endPoint'], 'off-cycle-payments')
-                then 'off-cycle-payments'
-            when contains(request['endPoint'], 'time-offs')
-                then 'time-offs'
-            when contains(request['endPoint'], 'invoice-adjustments')
-                then 'invoice-adjustments'
-            when contains(request['endPoint'], 'legal-entities')
-            or contains(request['endPoint'], 'organizations')
-            or contains(request['endPoint'], 'teams')
-                then 'organizations'
-            when contains(request['endPoint'], 'lookups')
-                then 'lookups'
-            when contains(request['endPoint'], 'webhooks')
-                then 'webhooks'
+            when base_url = '/rest/v1/internal' then 'internal'
+            when base_url = '/rest/v1/managers' then 'managers'
+            when base_url in ('/rest/v1/invoices', '/rest/v2/invoices', '/rest/v1/billing', '/rest/v1/payments') then 'accounting'
+            when
+                contains(raw_endpoint, 'time-offs')
+                or (contains(raw_endpoint, 'time-offs') and base_url in ('/rest/v1/people', '/rest/v2/people')) then 'time-offs'  -- 'time-offs' priorised over 'people
+            when
+                base_url in ('/rest/v1/people', '/rest/v2/people')
+                or (base_url in ('/rest/v1/people', '/rest/v2/people') and contains(raw_endpoint, 'eor')) then 'people'  -- 'people' priorised over 'eor'
+            when base_url = '/rest/v1/engage' then 'engage'
+            when base_url = '/scim/v2' then 'scim'
+            when base_url = '/rest/v1/candidates' then 'onboarding'
+            when base_url = '/rest/v1/gp/workers' then 'gp'
+            when contains(raw_endpoint, 'eor') then 'eor'
+            when contains(raw_endpoint, 'tasks') then 'tasks'
+            when contains(raw_endpoint, 'timesheets') then 'timesheets'
+            when contains(raw_endpoint, 'milestones') then 'milestones'
+            when contains(raw_endpoint, 'off-cycle-payments') then 'off-cycle-payments'
+            when contains(raw_endpoint, 'time-offs') then 'time-offs'
+            when contains(raw_endpoint, 'invoice-adjustments') then 'invoice-adjustments'
+            when contains(raw_endpoint, 'lookups') then 'lookups'
+            when contains(raw_endpoint, 'webhooks') then 'webhooks'
             -- contracts or contract_templates
-            when contains(request['endPoint'], 'contract')
-                then 'contracts'
+            when contains(raw_endpoint, 'contract') then 'contracts'
+            when raw_endpoint like any ('%legal-entities%', '%organizations%', '%teams%') then 'organizations'
+            else 'unknown'
         end as resource,
 
         -- Numerics
