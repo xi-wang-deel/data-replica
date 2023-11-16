@@ -29,6 +29,11 @@
             average_ticket_sentiment,
             churn_predicted_probability,
             netx_days_until_payment_due as count_netx_days_until_payment_due,
+            has_insights_enabled,
+            is_deel_hr_enabled,
+            is_global_payroll_enabled,
+            is_deel_peo_enabled,
+            is_deel_shield_enabled,
             latest_revenue_saas_change,
             latest_revenue_saas_diff,
             latest_revenue_change,
@@ -255,6 +260,11 @@
 
             -- Booleans
             o.has_early_invoice_processing,
+            o.has_insights_enabled,
+            o.is_deel_hr_enabled,
+            o.is_global_payroll_enabled,
+            o.is_deel_peo_enabled,
+            o.is_deel_shield_enabled,
 
             -- Dates
             o.min_payment_date,

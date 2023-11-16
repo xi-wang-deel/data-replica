@@ -121,6 +121,11 @@ final as (
 
         -- Booleans
         has_early_invoice_processing,
+        has_insights_enabled,
+        is_deel_hr_enabled,
+        is_global_payroll_enabled,
+        is_deel_peo_enabled,
+        is_deel_shield_enabled,
 
         -- Dates
         min_payment_date,

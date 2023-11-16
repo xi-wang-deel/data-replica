@@ -1563,20 +1563,25 @@ models:
       - name: has_insights_enabled
         description: "True if organization has Deel Insights feature enabled on Platform"
 
-      - name: is_deel_hr_enabled
-        description: "True if organization has Deel HR enabled on Platform, as displayed in Product Activation tab in Admin"
-
-      - name: is_global_payroll_enabled
-        description: "True if organization has Global Payroll enabled on Platform, as displayed in Product Activation tab in Admin"
-
       - name: is_deel_engage_enabled
         description: "True if organization has Deel Engage enabled on Platform, as displayed in Product Activation tab in Admin"
 
+      - name: is_deel_hr_enabled
+        description: |
+          {{ doc("int_product_usage__product_activation__is_deel_hr_enabled") }}
+
+      - name: is_global_payroll_enabled
+        description: |
+          {{ doc("int_product_usage__product_activation__is_global_payroll_enabled") }}
+
       - name: is_deel_peo_enabled
-        description: "True if organization has PEO enabled on Platform, as displayed in Product Activation tab in Admin"
+        description: |
+          {{ doc("int_product_usage__product_activation__is_deel_peo_enabled") }}
 
       - name: is_deel_shield_enabled
-        description: "True if organization has Shield enabled on Platform, as displayed in Product Activation tab in Admin"
+        description: |
+          {{ doc("int_product_usage__product_activation__is_deel_shield_enabled") }}
+
 
       - name: is_fake_org
         description: "True/False - organizations with revenue generated only in one month, lower than $10, from domains listed by Shuo"

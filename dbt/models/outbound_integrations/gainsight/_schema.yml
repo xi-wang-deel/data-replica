@@ -432,6 +432,26 @@ models:
         description: |
           {{ doc("deel_public_organization__earlyinvoiceprocessing") }}
 
+      - name: has_insights_enabled
+        description: |
+          {{ doc("deel_public_organization__has_insights_enabled") }}
+
+      - name: is_deel_hr_enabled
+        description: |
+          {{ doc("int_product_usage__product_activation__is_deel_hr_enabled") }}
+
+      - name: is_global_payroll_enabled
+        description: |
+          {{ doc("int_product_usage__product_activation__is_global_payroll_enabled") }}
+
+      - name: is_deel_peo_enabled
+        description: |
+          {{ doc("int_product_usage__product_activation__is_deel_peo_enabled") }}
+
+      - name: is_deel_shield_enabled
+        description: |
+          {{ doc("int_product_usage__product_activation__is_deel_shield_enabled") }}
+
       - name: min_payment_date
         description: |
           {{ doc("base_organization__first_payment_date") }}
