@@ -99,6 +99,13 @@ view: monthly_fintech_margin {
     value_format_name: currency_value_format
   }
 
+  measure: sum_payment_exchange_fixed_revenue_usd {
+    type: sum
+    sql: ${TABLE}.payment_exchange_fixed_revenue_usd;;
+    description: "payout exchange rate fixed revenue in USD"
+    value_format_name: currency_value_format
+  }
+
   measure: sum_margin_usd {
     type: sum
     sql: ${TABLE}.margin_usd ;;
