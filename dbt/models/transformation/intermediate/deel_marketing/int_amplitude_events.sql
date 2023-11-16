@@ -31,6 +31,7 @@ final as (
         client_profile_id,
         employee_profile_id,
         direct_employee_profile_id,
+        hris_employee_profile_id,
         zendesk_ticket_id,
         agent_id,
 
