@@ -480,6 +480,14 @@ set: standard_organization_drill {
     sql:  ${TABLE}.count_hris_contracts_active ;;
   }
 
+  dimension: premium_contracts_active {
+    group_label: "3) Contract Dimensions"
+    description: "Total number of active contracts, only for Premium IC contracts"
+    type: number
+    value_format: "0.00"
+    sql:  ${TABLE}.count_total_contracts_active_w_premium ;;
+  }
+
   dimension: contracts_active_w_visa {
     type: number
     group_label: "3) Contract Dimensions"
@@ -795,6 +803,13 @@ set: standard_organization_drill {
     type: yesno
     sql: coalesce(${ic_contracts_active} > 0, false) ;;
     description: "True if organization has at least 1 IC contract active."
+  }
+
+  dimension: is_premium_enabled {
+    group_label: "2) Organization Booleans"
+    type: yesno
+    sql: coalesce(${premium_contracts_active} > 0, false) ;;
+    description: "True if organization has at least 1 Premium contract active."
   }
 
   dimension: has_insights_enabled {
@@ -1355,6 +1370,14 @@ set: standard_organization_drill {
     drill_fields: [standard_organization_drill*]
   }
 
+   measure: count_orgs_with_premium_enabled {
+    group_label: "Product Activation Measures"
+    type: count_distinct
+    sql: ${id} ;;
+    filters: [is_premium_enabled: "yes"]
+    drill_fields: [standard_organization_drill*]
+  }
+
   measure: count_orgs_with_deel_hr_enabled {
     group_label: "Product Activation Measures"
     type: count_distinct
@@ -1494,6 +1517,13 @@ set: standard_organization_drill {
     type: sum
     group_label: "Contract Measures"
     sql: ${hris_contracts_active} ;;
+  }
+
+  measure: count_premium_contracts_active {
+    description: "Sum of active contracts, only for premium contracts"
+    type: sum
+    group_label: "Contract Measures"
+    sql: ${premium_contracts_active} ;;
   }
 
 #}
