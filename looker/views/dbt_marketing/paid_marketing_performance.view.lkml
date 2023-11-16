@@ -927,6 +927,14 @@ view: paid_marketing_performance {
     value_format_name: percent_2
   }
 
+  measure: mql_to_demo_occurred {
+    label: "% MQL to Demo Occurred"
+    group_label: "Ratios"
+    type: number
+    sql: 1.0 * ${d_num_demo_occurred} / nullif(${d_num_marketing_qualified}, 0) ;;
+    value_format_name: percent_2
+  }
+
   measure: sqo_to_closed_won {
     label: "% SQO to Closed Won"
     group_label: "Ratios"
