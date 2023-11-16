@@ -44,3 +44,8 @@ Deactivation timestamp of any equipment (hofy or the provided equipment by the c
 {% docs int_equipment_activity__is_provided_equipment_created_or_modified %}
 Boolean showing whether provided equipment is created or modified within that month
 {% enddocs %}
+
+# int_equities
+{% docs int_equities__is_hris_profile_active %}
+Boolean showing whether the hris profile that the equity is attached to is active. It is considered active when at least 1 contract of that hris profile is active. 
+{% enddocs %}

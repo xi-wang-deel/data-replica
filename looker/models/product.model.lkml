@@ -501,64 +501,6 @@ explore: 1099_legal_entities {
   }
 }
 
-explore: dim_equities {
-  label: "Equities"
-  join: client {
-    from: dim_profile
-    type: left_outer
-    sql_on: ${dim_equities.client_id} = ${client.profile_id} ;;
-    relationship: many_to_one
-  }
-
-  join: contractor {
-    from: dim_profile
-    relationship: many_to_one
-    sql_on: ${dim_equities.contractor_id} = ${contractor.profile_id} ;;
-  }
-
-  join: organization {
-    from: dim_organization
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${organization.id} = ${fact_organization_activity.organization_id} ;;
-  }
-
-
-  join: fact_organization_activity {
-    type: full_outer
-    sql_on: ${fact_organization_activity.organization_id} = ${dim_equities.organization_id}
-    and ${fact_organization_activity.activity_month} = ${dim_equities.created_month};;
-    relationship: one_to_one
-  }
-
-  join: account_owner {
-    from: dim_salesforce_user
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${organization.owner_id} = ${account_owner.user_id} ;;
-  }
-
-  join: customer_success_manager {
-    from: customer_success_manager
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${organization.csm_id} = ${customer_success_manager.user_id};;
-  }
-
-  join: client_country {
-    from:  dim_country
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${organization.legal_entity_country_code} = ${client_country.alpha_2} ;;
-  }
-
-  join: fact_contracts {
-    from: fact_contracts
-    type: left_outer
-    relationship: one_to_one
-    sql_on: ${dim_equities.contract_id} = ${fact_contracts.contract_id} ;;
-  }
-}
 
 explore: fact_admin_tags {
   label: "Admin Tags"
