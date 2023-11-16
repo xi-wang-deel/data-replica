@@ -80,7 +80,7 @@ final as (
         revenue_usd,
         cost_usd,
         margin_usd,
-        payment_exchange_fixed_revenue_usd
+        payment_exchange_fixed_revenue_usd,
         -- Booleans
 
         -- Dates
