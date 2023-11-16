@@ -737,6 +737,10 @@ models:
         description: |
           {{ doc("monthly_fintech_margin__type") }}
 
+      - name: payment_exchange_fixed_revenue_usd
+        description: |
+            {{ doc("contractor_withdrawals_fintech_margin__payment_exchange_fixed_revenue_usd") }}
+
   - name: fintech_margin_failed_payin
     description:  |
         Data Owner: Aaron Hockey, Connectivity & Fintech Team
