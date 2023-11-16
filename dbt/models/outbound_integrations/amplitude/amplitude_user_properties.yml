@@ -19,8 +19,8 @@ models:
       columns:
       - name: user_id
         description: |
-          {{ doc("amplitude_users__id") }}
+          {{ doc("amplitude_users__user_id") }}
 
       - name: user_properties
         description: |
-          {{ doc("amplitude_users__properties") }}
+          {{ doc("amplitude_users__user_properties") }}

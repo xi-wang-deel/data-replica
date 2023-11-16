@@ -16,9 +16,17 @@ models:
         because the data is going to be matched with Amplitude data at an user profile level.
 
       columns:
-      - name: groups
+      - name: profile_type
         description: |
-          {{ doc("amplitude_users__groups") }}
+          {{ doc("amplitude_users__profile_type") }}
+
+      - name: profile_id
+        description: |
+          {{ doc("amplitude_users__profile_id") }}
+
+      - name: is_employee
+        description: |
+          {{ doc("amplitude_users__is_employee") }}
 
       - name: group_properties
         description: |
