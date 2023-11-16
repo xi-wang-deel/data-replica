@@ -15,7 +15,8 @@ with payout as (
         round(sum(final_withdrawal_amount_usd), 2) as total_volumes_usd,
         round(sum(fintech_revenue_usd), 2) as revenue_usd,
         round(sum(fintech_cost_usd), 2) as cost_usd,
-        round(sum(fintech_margin_usd), 2) as margin_usd
+        round(sum(fintech_margin_usd), 2) as margin_usd,
+        round(sum(payment_exchange_fixed_revenue_usd), 2) as payment_exchange_fixed_revenue_usd
     from {{ ref('contractor_withdrawals_fintech_margin') }}
     group by 1, 2
 ),
@@ -27,7 +28,8 @@ intercompany as (
         round(sum(buyer_amount_usd), 2) as total_volumes_usd,
         0 as revenue_usd,
         round(sum(total_costs_usd), 2) as cost_usd,
-        -round(sum(total_costs_usd), 2) as margin_usd
+        -round(sum(total_costs_usd), 2) as margin_usd,
+        0 as payment_exchange_fixed_revenue_usd
     from {{ ref('fintech_intercompany_transactions') }}
     where is_wise = 'Yes'
     group by 1, 2
@@ -42,7 +44,8 @@ unioned as (
         total_volumes_usd,
         revenue_usd,
         cost_usd,
-        margin_usd
+        margin_usd,
+        payment_exchange_fixed_revenue_usd
     from payout
     where month is not null
 
@@ -56,7 +59,8 @@ unioned as (
         total_volumes_usd,
         revenue_usd,
         cost_usd,
-        margin_usd
+        margin_usd,
+        payment_exchange_fixed_revenue_usd
     from intercompany
     where month is not null
 
@@ -76,6 +80,7 @@ final as (
         revenue_usd,
         cost_usd,
         margin_usd,
+        payment_exchange_fixed_revenue_usd
         -- Booleans
 
         -- Dates
