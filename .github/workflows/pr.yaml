@@ -68,6 +68,7 @@ jobs:
       - name: sql lint
         run: |
           pip3 -q install -r orchestration/sql_lint/requirements.txt
+          diff-quality --violations sqlfluff --compare-branch origin/master --fail-under=100
         working-directory: ${{ github.workspace }}
 
       - name: dbt test
