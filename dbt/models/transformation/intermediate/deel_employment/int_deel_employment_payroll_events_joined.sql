@@ -73,12 +73,12 @@ final as (
         payroll_events.created_at
 
     from employment_payroll_events
+        inner join payroll_events
+            on employment_payroll_events.payroll_event_id = payroll_events.payroll_event_id
+        inner join payroll_setting as ps
+            on ps.payroll_settings_id = payroll_events.payroll_settings_id
         left join employment
             on employment.employment_id = employment_payroll_events.employment_id
-        left join payroll_events
-            on employment_payroll_events.payroll_event_id = payroll_events.payroll_event_id
-        left join payroll_setting as ps
-            on ps.payroll_settings_id = payroll_events.payroll_settings_id
         left join cycle_closed_at
             on cycle_closed_at.payroll_event_id = payroll_events.payroll_event_id
 )
