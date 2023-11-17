@@ -57,6 +57,7 @@ with final as (
     where
         _fivetran_deleted = false
         and deleted_at is null
+        and {{ filter_out_test_entity_id('legal_entity_id') }}
 )
 
 select *

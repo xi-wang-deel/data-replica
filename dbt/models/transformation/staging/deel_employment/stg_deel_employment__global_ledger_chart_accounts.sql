@@ -26,7 +26,9 @@ with final as (
         -- Semi-structured data
 
     from {{ source('deel_employment', 'global_ledger_chart_accounts') }}
-    where not _fivetran_deleted
+    where
+        not _fivetran_deleted
+        and {{ filter_out_test_entity_id('payroll_legal_entity_id') }}
 )
 
 select *
