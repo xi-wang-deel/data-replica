@@ -65,4 +65,4 @@ select
     transfer_group,
     'order' as charges_order,
     transfer
-from charges_casted 
+from charges_casted
