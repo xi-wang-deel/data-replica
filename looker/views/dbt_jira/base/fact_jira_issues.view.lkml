@@ -1262,6 +1262,36 @@ dimension_group: sla_start_timer{
     Business Owner: abdur.siddiqui@deel.com"
   }
 
+  dimension: gsc_request_is_related_to {
+    type: string
+    label: "What your request is related to"
+    group_label: "GSC"
+    sql: ${TABLE}.gsc_request_is_related_to ;;
+    description: "GSC Project: What your request is related to -
+    Source: JIRA customfield_12985 -
+    Business Owner: abdur.siddiqui@deel.com"
+  }
+
+  dimension: gsc_volumes_to_be_processed {
+    type: string
+    label: "Volumes to be processed"
+    group_label: "GSC"
+    sql: ${TABLE}.gsc_volumes_to_be_processed ;;
+    description: "GSC Project: Volumes to be processed -
+    Source: JIRA customfield_12986 -
+    Business Owner: abdur.siddiqui@deel.com"
+  }
+
+  dimension: gsc_contract_id {
+    type: string
+    label: "Contract ID"
+    group_label: "GSC"
+    sql: ${TABLE}.gsc_contract_id ;;
+    description: "GSC Project: Contract ID -
+    Source: JIRA customfield_11343 -
+    Business Owner: abdur.siddiqui@deel.com"
+  }
+
   dimension: was_this_false_alarm {
     type: string
     sql: ${TABLE}."WAS_THIS_FALSE_ALARM";;
