@@ -128,6 +128,17 @@ view: paid_marketing_performance {
     sql: ${TABLE}."ISO_COUNTRY_CODE_2" ;;
   }
 
+  dimension: combo_region_tier {
+    label: "Region Tier Combo"
+    description: "This combo dimension uses prospect region tier for cost by country breakdown provided paid channels and it uses campaign region tier for others."
+    type: string
+    sql: case
+          when ${dim_country.region_tier} is not null then lower(${dim_country.region_tier})
+          when ${marketing_campaigns.campaign_region} = 'ww' then ${marketing_campaigns.campaign_region}
+          else concat(${marketing_campaigns.campaign_region}, '-', ${marketing_campaigns.campaign_tier})
+        end ;;
+  }
+
   dimension: mtd_flag  {
     type: yesno
     hidden: yes

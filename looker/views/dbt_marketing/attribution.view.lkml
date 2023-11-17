@@ -412,7 +412,7 @@ view: attribution {
 
   dimension: hubspot_id {
     group_label: "IDs"
-    type: string
+    type: number
     sql: ${TABLE}."HUBSPOT_ID" ;;
   }
 
@@ -1219,92 +1219,83 @@ view: attribution {
   ##############
 
   measure: prospect_to_mql_day_diff {
-    group_label: "Averages"
+    group_label: "Funnel Steps Day Diff"
     label: "Prospect to MQL day diff"
-    description: "Average Number of days between Prospect Created Date and Marketing Qualified Date. Only prospects that are created and mql'ed in the same month are taken into consideration."
+    description: "Average Number of days between Prospect Created Date and Marketing Qualified Date."
     type: average
     value_format_name: decimal_1
     sql: DATEDIFF(day, ${prospect_created_date}, ${marketing_qualified_date}) ;;
-    filters: [cohort_mql_flag: "1"]
   }
 
   measure: mql_to_swl_day_diff {
-    group_label: "Averages"
+    group_label: "Funnel Steps Day Diff"
     label: "MQL to SWL day diff"
-    description: "Average Number of days between Marketing Qualified Date and Sales Working Date. Only prospects that are mql'ed and swl'ed in the same month are taken into consideration."
+    description: "Average Number of days between Marketing Qualified Date and Sales Working Date."
     type: average
     value_format_name: decimal_1
     sql: DATEDIFF(day, ${marketing_qualified_date}, ${sales_working_date}) ;;
-    filters: [cohort_swl_flag: "1"]
   }
 
   measure: swl_to_demo_day_diff {
-    group_label: "Averages"
+    group_label: "Funnel Steps Day Diff"
     label: "SWL to First Demo day diff"
-    description: "Average Number of days between Sales Working Date and First Demo Date. Only prospects that are swl'ed and had demo in the same month are taken into consideration."
+    description: "Average Number of days between Sales Working Date and First Demo Date."
     type: average
     value_format_name: decimal_1
     sql: DATEDIFF(day, ${sales_working_date}, ${demo_occurred_date}) ;;
-    filters: [cohort_demo_occurred_flag: "1"]
   }
 
   measure: demo_to_sqo_day_diff {
-    group_label: "Averages"
+    group_label: "Funnel Steps Day Diff"
     label: "First Demo to SQO day diff"
-    description: "Average Number of days between First Demo Date and Sales Qualified Opp Date. Only prospects that had demo and sqo'ed in the same month are taken into consideration."
+    description: "Average Number of days between First Demo Date and Sales Qualified Opp Date."
     type: average
     value_format_name: decimal_1
     sql: DATEDIFF(day, ${demo_occurred_date}, ${sales_qualified_date}) ;;
-    filters: [cohort_sqo_flag: "1"]
   }
 
   measure: sqo_to_closed_day_diff {
-    group_label: "Averages"
+    group_label: "Funnel Steps Day Diff"
     label: "SQL to Opp Closed day diff"
-    description: "Average Number of days between Sales Qualified Opportunity Date and Opp Closed Date. Only prospects that are sqo'ed and closed in the same month are taken into consideration."
+    description: "Average Number of days between Sales Qualified Opportunity Date and Opp Closed Date."
     type: average
     value_format_name: decimal_1
     sql: DATEDIFF(day, ${sales_qualified_date}, ${opportunity_close_date}) ;;
-    filters: [cohort_closed_flag: "1"]
   }
 
   measure: prospect_to_swl_day_diff {
-    group_label: "Averages"
+    group_label: "Funnel Steps Day Diff"
     label: "Prospect to SWL day diff"
-    description: "Average Number of days between Prospect Created Date and Sales Working Date. Only prospects that are created and swl'ed in the same month are taken into consideration."
+    description: "Average Number of days between Prospect Created Date and Sales Working Date."
     type: average
     value_format_name: decimal_1
     sql: DATEDIFF(day, ${prospect_created_date}, ${sales_working_date}) ;;
-    filters: [cohort_swl_flag: "1"]
   }
 
   measure: prospect_to_sqo_day_diff {
-    group_label: "Averages"
+    group_label: "Funnel Steps Day Diff"
     label: "Prospect to SQO day diff"
-    description: "Average Number of days between Prospect Created Date and Sales Qualified Opp Date. Only prospects that are created and sqo'ed in the same month are taken into consideration."
+    description: "Average Number of days between Prospect Created Date and Sales Qualified Opp Date."
     type: average
     value_format_name: decimal_1
     sql: DATEDIFF(day, ${prospect_created_date}, ${sales_qualified_date}) ;;
-    filters: [cohort_sqo_flag: "1"]
   }
 
   measure: mql_to_sqo_day_diff {
-    group_label: "Averages"
+    group_label: "Funnel Steps Day Diff"
     label: "MQL to SQO day diff"
-    description: "Average Number of days between Marketing Qualified Date and Sales Qualified Opp Date. Only prospects that are mql'ed and sqo'ed in the same month are taken into consideration."
+    description: "Average Number of days between Marketing Qualified Date and Sales Qualified Opp Date."
     type: average
     value_format_name: decimal_1
     sql: DATEDIFF(day, ${marketing_qualified_date}, ${sales_qualified_date}) ;;
-    filters: [cohort_sqo_flag: "1"]
   }
 
   measure: swl_to_sqo_day_diff {
-    group_label: "Averages"
+    group_label: "Funnel Steps Day Diff"
     label: "SWL to SQO day diff"
-    description: "Average Number of days between Sales Working Date and Sales Qualified Opp Date. Only prospects that are swl'ed and sqo'ed in the same month are taken into consideration."
+    description: "Average Number of days between Sales Working Date and Sales Qualified Opp Date."
     type: average
     value_format_name: decimal_1
     sql: DATEDIFF(day, ${sales_working_date}, ${sales_qualified_date}) ;;
-    filters: [cohort_sqo_flag: "1"]
   }
 }
