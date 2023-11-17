@@ -24,13 +24,22 @@ aggregated as (
             when
                 attribution.utm_source in (
                     'facebook', 'linkedin', 'tiktok', 'quora', 'producthunt',
-                    'selectsoftwarereviews', 'shortlister'
+                    'selectsoftwarereviews', 'shortlister', 'techno-advice'
                 )
-                or attribution.utm_medium in ('sponsored-newsletter')
+                or attribution.utm_medium in (
+                    'paid-content-syndication', 'paid-lead-buy', 'sponsored-newsletter', 'sponsored-post'
+                )
                 then lower(attribution.utm_content)
         end as utm_content,
         case
-            when attribution.utm_source in ('linkedin', 'quora', 'twitter', 'peoplemanagingpeople', 'tiktok')
+            when
+                attribution.utm_source in (
+                    'linkedin', 'quora', 'twitter', 'peoplemanagingpeople', 'tiktok', 'mvf-global',
+                    'producthunt', 'recruiterslineup', 'selectsoftwarereviews', 'shortlister', 'techno-advice'
+                )
+                or attribution.utm_medium in (
+                    'paid-content-syndication', 'paid-lead-buy', 'sponsored-newsletter', 'sponsored-post'
+                )
                 then null
             else dim_country.alpha_2
         end as iso_country_code_2,
