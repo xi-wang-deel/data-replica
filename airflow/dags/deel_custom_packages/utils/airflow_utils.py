@@ -65,6 +65,7 @@ def write_dict_csv(filename: str, data: dict) -> str:
             fieldnames=data["headers"],
             quotechar='"',
             quoting=csv.QUOTE_NONNUMERIC,
+            escapechar="\\",
         )
         writer.writeheader()
         try:
