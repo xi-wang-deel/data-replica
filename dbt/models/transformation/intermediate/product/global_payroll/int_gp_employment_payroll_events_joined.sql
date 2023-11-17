@@ -45,16 +45,18 @@ final as (
 
         -- Booleans
         gp_employment.is_migrated_from_previous_payroll_provider,
+        coalesce(row_number() over (partition by gp_employment.employment_id order by payroll_events.cycle_start_date asc) = 1, false)
+            as is_first_cycle,
 
         -- Dates
         payroll_events.cycle_start_date,
         payroll_events.cycle_end_date
 
     from gp_employment
-    left join employment_payroll_events
-        on gp_employment.employment_id = employment_payroll_events.employment_id
-    left join payroll_events
-        on employment_payroll_events.payroll_event_id = payroll_events.payroll_event_id
+        left join employment_payroll_events
+            on gp_employment.employment_id = employment_payroll_events.employment_id
+        left join payroll_events
+            on employment_payroll_events.payroll_event_id = payroll_events.payroll_event_id
 )
 
 select *

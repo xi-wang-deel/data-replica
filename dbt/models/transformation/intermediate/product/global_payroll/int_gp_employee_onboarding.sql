@@ -23,7 +23,6 @@ with gp_employments as (
 gp_employees_via_integration as (
     select distinct
         r.data['deel']['contractId']::string as contract_id,
-        r.data['deel']['oid']::string as contract_oid,
         i.type as integration_type
     from {{ ref('stg_deel_hr__resources') }} as r
         inner join {{ ref('stg_deel_hr__integrations') }} as i
@@ -82,10 +81,11 @@ onboarding_step_timestamps as (
 final as (
     select
         gp.employment_id,
+        gp.contract_id,
         gp.contract_oid,
 
         -- Integration Fields
-        coalesce(gpi.contract_oid is not null, false) as was_created_via_integration,
+        coalesce(gpi.contract_id is not null, false) as was_created_via_integration,
         gpi.integration_type,
 
         -- Mass Upload Field
@@ -99,11 +99,11 @@ final as (
     from
         gp_employments as gp
         left join gp_employees_via_integration as gpi
-            on gp.contract_oid = gpi.contract_oid
+            on gp.contract_id = gpi.contract_id
         left join gp_employees_via_mass_upload_flag as gpm
             on
                 gp.employment_id = gpm.employment_id
-                and coalesce(gpi.contract_oid is not null, false) != true
+                and coalesce(gpi.contract_id is not null, false) != true
         left join onboarding_step_timestamps as ost
             on gp.contract_id = ost.contract_id
 )

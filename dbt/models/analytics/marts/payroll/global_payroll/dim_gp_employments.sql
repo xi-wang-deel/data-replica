@@ -122,6 +122,7 @@ final as (
         gp_employments.starter_cycle_start_date,
         gp_employments.leaver_cycle_start_date,
         gp_employments.first_cycle_generated_start_date,
+        gp_employments.first_cycle_generated_end_date,
         gp_employments.last_cycle_generated_start_date,
         gp_employments.onboarding_due_date,
         gp_contracts.onboarding_completed_at,

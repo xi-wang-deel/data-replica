@@ -222,6 +222,22 @@ view: dim_gp_entities {
     sql: CAST(${TABLE}."GP_ENABLED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
+  dimension_group: first_payroll_cycle_generated {
+    group_label: "Date Fields"
+    description: "Date when an entity's first payroll cycle was created"
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."FIRST_PAYROLL_CYCLE_GENERATED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
 #########################
 #---CUSTOM DIMENSIONS---#
 #########################

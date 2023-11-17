@@ -11,7 +11,8 @@
 with organizations as (
     select
         organization_id,
-        min(first_payroll_cycle_generated_at) as first_payroll_cycle_generated_at
+        min(first_payroll_cycle_generated_at) as first_payroll_cycle_generated_at,
+        min(first_payroll_cycle_completed_at) as first_payroll_cycle_completed_at
     from {{ ref('dim_gp_entities_historical') }}
     where organization_id is not null
     group by 1
@@ -36,9 +37,9 @@ final as (
         org.first_payroll_cycle_generated_at,
 
         case
-            when msa.gp_msa_uploaded_at is not null and org.first_payroll_cycle_generated_at is not null
-                then timestampdiff(day, msa.gp_msa_uploaded_at, org.first_payroll_cycle_generated_at)
-            when msa.gp_msa_uploaded_at is not null and org.first_payroll_cycle_generated_at is null
+            when msa.gp_msa_uploaded_at is not null and org.first_payroll_cycle_completed_at is not null
+                then timestampdiff(day, msa.gp_msa_uploaded_at, org.first_payroll_cycle_completed_at)
+            when msa.gp_msa_uploaded_at is not null and org.first_payroll_cycle_completed_at is null
                 then timestampdiff(day, msa.gp_msa_uploaded_at, current_timestamp())
         end as time_to_onboard_client_days
 
