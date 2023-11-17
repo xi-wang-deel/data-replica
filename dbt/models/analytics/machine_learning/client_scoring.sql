@@ -4,11 +4,12 @@
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'machine_learning',
-    tags = ['daily']
+    tags = ['ml']
 ) }}
 
 select
     p.organization_id,
+    o.legal_company_name_clean as organization_name,
     p.month::date as month,
     coalesce(p.prediction = 1, false) as prediction,
     p.probability,
@@ -54,6 +55,9 @@ select
     coalesce(f.target_not_paid_invoices_3_month > 0, false) as target_not_paid_invoices_3_month
 from
     {{ ref('stg_machine_learning_deel__client_scoring_predictions') }} as p
-join {{ ref('deposit_scoring_existing_orgs') }} as f
-    on p.organization_id = f.organization_id
-    and p.month = f.analysed_month
+    inner join {{ ref('deposit_scoring_existing_orgs') }} as f
+        on
+            p.organization_id = f.organization_id
+            and p.month = f.analysed_month
+    inner join {{ ref('dim_organization') }} as o
+        on p.organization_id = o.organization_id
