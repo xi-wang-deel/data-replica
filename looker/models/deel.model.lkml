@@ -1075,6 +1075,22 @@ explore: provided_equipments {
 
 }
 
+explore: equities {
+  view_label: "» Equities"
+  join: equities_with_contracts {
+    view_label: "Equity Contract Level Information"
+    type:  left_outer
+    relationship: one_to_many
+    sql_on: ${equities.equity_id} = ${equities_with_contracts.equity_id} ;;
+  }
+  join: equities_count_per_hris_profile{
+    view_label: "Average Equity Count per HRIS Profile"
+    type:  left_outer
+    relationship: many_to_one
+    sql_on: ${equities.hris_profile_id} = ${equities_count_per_hris_profile.equities_hris_profile_id} ;;
+  }
+}
+
 
 explore: equipment_activity {
   label: "Equipment Activity"

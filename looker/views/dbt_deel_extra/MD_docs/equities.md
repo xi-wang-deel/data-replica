@@ -1,0 +1,65 @@
+# Equities
+
+<html>
+
+<h1> User Guide </h1>
+<body>
+
+<nav>
+    <ul>
+        <li><a href="#introduction">1 - Introduction</a></li>
+        <li><a href="#explore-tables">2 - Tables & Views</a></li>
+        <li><a href="#faqs">3 - Frequently Asked Questions (FAQs)</a></li>
+        <li><a href="#glossary">4 - Glossary</a></li>
+        <li><a href="#references">5 - References</a></li>
+        <li><a href="#contact">6 - Contact Information</a></li>
+        <li><a href="#feedback">7 - Feedback and Improvement</a></li>
+    </ul>
+</nav>
+
+
+
+<h2 id="introduction">1 - Introduction:</h2>
+<br><u><strong>Description:</strong></u> Explore for Equity feature and its details
+<br><u><strong>Use Case:</strong></u> Tracking metrics for equity feature
+<br><u><strong>Business Owner:</strong></u> <a href="https://letsdeel.slack.com/team/D05Q5FN5QGZ" target="_blank"><img src="https://upload.wikimedia.org/wikipedia/commons/d/d5/Slack_icon_2019.svg" height=16 width=16>Arvind Arora</a>
+<br><u><strong>Data Owner:</strong></u> <a href="https://letsdeel.slack.com/team/U05LV737LSV" target="_blank"><img src="https://upload.wikimedia.org/wikipedia/commons/d/d5/Slack_icon_2019.svg" height=16 width=16>Luiza Milene</a>
+<a href="https://letsdeel.slack.com/team/U051QDM762V" target="_blank"><img src="https://upload.wikimedia.org/wikipedia/commons/d/d5/Slack_icon_2019.svg" height=16 width=16>Isin Pesch</a>
+
+
+
+<h2 id="explore-tables">2 - Tables & Views:</h2>
+<p><H4><u><strong>Main Table:</strong></u> Equities</H4>
+
+
+<p>
+  <H4><u><strong>Joined Tables:</strong>
+  <br></u> Equity_count_per_hris_profile</H4>
+Derived view to calculate average equity count per hris profile
+  <br>
+  <H4> Equities_with_contracts</H4>
+View for equity metrics in contract granularity
+</p>
+
+
+<h2 id="faqs">3 - Frequently Asked Questions (FAQs):</h2>
+<p>- Nothing</p>
+
+<h2 id="glossary">4 - Glossary:</h2>
+<p>Nothing</p>
+<p> <a href="https://deel.cloud.looker.com/extensions/marketplace_extension_data_dictionary::data-dictionary/models/product/explores/equities" target="_blank"><img src="http://www.google.com/s2/favicons?domain=www.looker.com" height=16 width=16> Data Dictionary</a> - Only for Users with Explore Access</p>
+
+
+<h2 id="references">5 - References:</h2>
+<p> <a href="https://deel.cloud.looker.com/extensions/marketplace_extension_lookml_diagram::lookml-diagram/" target="_blank"><img src="http://www.google.com/s2/favicons?domain=www.looker.com" height=16 width=16>Looker Diagram</a> - Only for Users with Explore Access </p>
+<p> <a href="https://dbt-docs.deel.tools/index.html#!/overview" target="_blank"><img src="https://avatars.githubusercontent.com/u/77229014?v=4" height=16 width=16>dbt Docs</a> </p>
+
+
+<h2 id="contact">6 - Contact Information:</h2>
+<p> <a href="https://letsdeel.atlassian.net/servicedesk/customer/portal/41" target="_blank"><img src="http://www.google.com/s2/favicons?domain=www.atlassian.com" height=16 width=16> Data Team Service Desk</a> </p>
+<a href="#deel-data" target="_blank"><img src="https://upload.wikimedia.org/wikipedia/commons/d/d5/Slack_icon_2019.svg" height=16 width=16> #deel-data</a>
+
+
+<h2 id="feedback">7 - Feedback and Improvement:</h2>
+<p>We highly value your input and experience as users of our explore. Your feedback on the clarity and usefulness of this document is essential to us. By sharing your thoughts, you play a vital role in shaping the quality of our resources.</p>
+<a href="https://letsdeel.slack.com/archives/C0609TD9C6N" target="_blank"><img src="https://upload.wikimedia.org/wikipedia/commons/d/d5/Slack_icon_2019.svg" height=16 width=16> #contactors-product-analytics</a>
