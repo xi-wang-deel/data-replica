@@ -494,6 +494,18 @@ set: standard_organization_drill {
     sql: ${TABLE}."COUNT_TOTAL_CONTRACTS_ACTIVE_W_WORK_VISA" ;;
   }
 
+  dimension: number_of_equities {
+    type: number
+    group_label: "3) Contract Dimensions"
+    sql: ${TABLE}."COUNT_EQUITIES" ;;
+  }
+
+  dimension: number_of_profiles_with_equity {
+    type: number
+    group_label: "3) Contract Dimensions"
+    sql: ${TABLE}."COUNT_PROFILES_W_EQUITY" ;;
+  }
+
   #}
 
   ##################
@@ -852,6 +864,13 @@ set: standard_organization_drill {
     type: yesno
     sql: ${TABLE}."IS_DEEL_SHIELD_ENABLED" ;;
     description: "True if organization has Deel Shield enabled on Platform, as displayed in Product Activation tab in Admin"
+  }
+
+  dimension: is_equity_enabled {
+    group_label: "2) Organization Booleans"
+    type: yesno
+    sql: ${TABLE}."IS_EQUITY_ENABLED" ;;
+    description: "True if organization has granted equity to at least one employee"
   }
 
   dimension: is_gp_enabled_old {
@@ -1238,6 +1257,7 @@ set: standard_organization_drill {
     description: "Count of IC contracts active per organization"
   }
 
+
   dimension: is_smb_saas_revenue_latest_6months_less_than_50 {
     group_label: "2) Organization Booleans"
     type: yesno
@@ -1418,6 +1438,14 @@ set: standard_organization_drill {
     drill_fields: [standard_organization_drill*]
   }
 
+  measure: counts_orgs_with_equity_enabled {
+    group_label: "Product Activation Measures"
+    type: count_distinct
+    sql: ${id} ;;
+    filters: [is_equity_enabled: "yes"]
+    drill_fields: [standard_organization_drill*]
+  }
+
 #}
 
 ##################
@@ -1503,6 +1531,18 @@ set: standard_organization_drill {
     type: sum
     group_label: "Contract Measures"
     sql: ${contracts_active_w_visa} ;;
+  }
+
+  measure: count_equities {
+    type: sum
+    group_label: "Equity Measures"
+    sql: ${number_of_equities} ;;
+  }
+
+  measure: count_profiles_with_equities {
+    type: sum
+    group_label: "Equity Measures"
+    sql: ${number_of_profiles_with_equity} ;;
   }
 
   measure: count_gp_contracts_active {

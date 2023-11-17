@@ -212,6 +212,17 @@ msa_first_client_signature_date as (
     group by 1
 ),
 
+equity_by_org as (
+    select
+        organization_id,
+        count(distinct equity_id) as count_equities,
+        count(distinct hris_profile_id) as count_profiles_w_equity,
+        coalesce(count(distinct equity_id) > 1, false) as is_equity_enabled,
+        min(created_at) as first_equity_enabled_at
+    from {{ ref('int_equities') }}
+    group by 1
+),
+
 final as (
     select
         -- IDs
@@ -246,6 +257,8 @@ final as (
         -- Numbers
         tsi.average_ticket_sentiment,
         ocp.churn_predicted_probability,
+        equity.count_equities,
+        equity.count_profiles_w_equity,
 
         -- Booleans
         org.has_early_invoice_processing,
@@ -273,6 +286,7 @@ final as (
         pa.is_deel_engage_enabled,
         pa.is_deel_peo_enabled,
         pa.is_deel_shield_enabled,
+        equity.is_equity_enabled,
 
         -- Dates
         iff(
@@ -297,7 +311,9 @@ final as (
         pa.global_payroll_last_enabled_at,
         pa.deel_engage_last_enabled_at,
         pa.deel_peo_last_enabled_at,
-        pa.deel_shield_last_enabled_at
+        pa.deel_shield_last_enabled_at,
+        equity.first_equity_enabled_at
+
     from
         {{ ref('stg_deel_public__organizations') }} as org
         left join first_and_last_paid_invoice_per_org as falpipo
@@ -334,6 +350,8 @@ final as (
             on org.organization_id = lcm.organization_id
         left join {{ ref('int_product_activations') }} as pa
             on org.organization_id = pa.organization_id
+        left join equity_by_org as equity
+            on org.organization_id = equity.organization_id
 )
 
 select *

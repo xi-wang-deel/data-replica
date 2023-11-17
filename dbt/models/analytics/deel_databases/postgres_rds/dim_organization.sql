@@ -309,6 +309,10 @@ final as (
         datediff('months', base_organization.first_payment_date_including_deposits, current_date()) as org_age_in_months,
         base_organization.average_ticket_sentiment,
         base_organization.churn_predicted_probability,
+        -- Equity Counts
+        base_organization.count_equities,
+        base_organization.count_profiles_w_equity,
+
         -- Active Contracts Stats
         active_contract_stats.count_total_contracts_active,
         active_contract_stats.count_eor_contracts_active,
@@ -379,6 +383,8 @@ final as (
         iff(contracts_input.eor_contracts_healthcare_offered_count > 0, true, false) as was_eor_healthcare_ever_offered,
         base_organization.is_tfour_release,
         base_organization.is_using_api,
+        org_ent_nam.organization_id is not null as has_entity_in_nam,
+
         -- Booleans - Product Activation
         base_organization.has_api_enabled,
         base_organization.has_insights_enabled,
@@ -387,7 +393,8 @@ final as (
         base_organization.is_deel_engage_enabled,
         base_organization.is_deel_peo_enabled,
         base_organization.is_deel_shield_enabled,
-        org_ent_nam.organization_id is not null as has_entity_in_nam,
+        base_organization.is_equity_enabled,
+
 
         -- Dates
         base_organization.first_payment_date_including_deposits,
@@ -414,6 +421,7 @@ final as (
         base_organization.deel_engage_last_enabled_at,
         base_organization.deel_peo_last_enabled_at,
         base_organization.deel_shield_last_enabled_at,
+        base_organization.first_equity_enabled_at,
         -- Timestamps - Integrations
         connected_integrations.min_not_deleted_integration_installed_at,
         connected_integrations.min_not_deleted_integration_activated_at,
