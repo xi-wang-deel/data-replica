@@ -1148,6 +1148,18 @@ models:
           description: |
             {{ doc("int_jira_deel_issues__gsc_status_of_the_request") }}
 
+        - name: gsc_request_is_related_to
+          description: |
+            {{ doc("int_jira_deel_issues__gsc_request_is_related_to") }}
+
+        - name: gsc_volumes_to_be_processed
+          description: |
+            {{ doc("int_jira_deel_issues__gsc_volumes_to_be_processed") }}
+
+        - name: gsc_contract_id
+          description: |
+            {{ doc("int_jira_deel_issues__gsc_contract_id") }}
+
         - name: goisd_additional_score_1
           description: |
             {{ doc("int_jira_deel_issues__goisd_additional_score_1") }}

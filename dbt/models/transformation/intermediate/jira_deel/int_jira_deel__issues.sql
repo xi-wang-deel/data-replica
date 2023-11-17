@@ -65,7 +65,8 @@
                                'customfield_11188', 'customfield_13984', 'customfield_13802', 'customfield_13800', 'customfield_13805',
                               'customfield_13803', 'customfield_13801', 'customfield_10496', 'customfield_14092' , 'customfield_14095',
                                'customfield_14025', 'customfield_14026', 'customfield_14028', 'customfield_14027', 'customfield_14124',
-                              'customfield_14125', 'customfield_14126', 'customfield_14127', 'customfield_13954'
+                              'customfield_14125', 'customfield_14126', 'customfield_14127', 'customfield_13954', 'customfield_12985',
+                              'customfield_12488', 'customfield_12986', 'customfield_11343'
                               ) %}
 
 {% set oshd_subcategory_field_id_list = ('customfield_10463', 'customfield_10445', 'customfield_10446', 'customfield_10458', 'customfield_10439',
@@ -473,6 +474,9 @@ active_issue_field_history_fields as ( --retrieve all active_issue_field_history
         min(iff(active_fh.field_id = 'customfield_14080', active_fh.value, null)) as gsc_root_cause,
         min(iff(active_fh.field_id = 'customfield_14081', active_fh.value, null)) as gsc_team_to_action,
         min(iff(active_fh.field_id = 'customfield_14082', active_fh.value, null)) as gsc_status_of_the_request,
+        min(iff(active_fh.field_id = 'customfield_12985', field_opt.field_option_name, null)) as gsc_request_is_related_to,
+        min(iff(active_fh.field_id = 'customfield_12986', active_fh.value, null)) as gsc_volumes_to_be_processed,
+        min(iff(active_fh.field_id = 'customfield_11343', active_fh.value, null)) as gsc_contract_id,
         --GOISD ONB Internal Service Desk
         min(iff(active_fh.field_id in ('customfield_14092', 'customfield_14124'), active_fh.value, null)) as goisd_additional_score_1,
         min(iff(active_fh.field_id in ('customfield_14095', 'customfield_14125'), active_fh.value, null)) as goisd_additional_score_2,
@@ -1105,6 +1109,9 @@ final as ( -- final to combine all CTEs
         aifhf.gsc_root_cause,
         aifhf.gsc_team_to_action,
         aifhf.gsc_status_of_the_request,
+        aifhf.gsc_request_is_related_to,
+        aifhf.gsc_volumes_to_be_processed,
+        aifhf.gsc_contract_id,
         --GOISD_project
         trim(aifhf.goisd_additional_score_1, '%') as goisd_additional_score_1,
         trim(aifhf.goisd_additional_score_2, '%') as goisd_additional_score_2,

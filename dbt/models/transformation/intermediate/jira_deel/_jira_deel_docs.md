@@ -927,6 +927,27 @@ Source: JIRA  - customfield_14082 -
 Business Owner: abdur.siddiqui@deel.com.
 {% enddocs %}
 
+{% docs int_jira_deel_issues__gsc_request_is_related_to %}
+GSC Service Desk: What your request is related to - 
+label: What your request is related to - 
+Source: JIRA  - customfield_12985 - 
+Business Owner: abdur.siddiqui@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__gsc_volumes_to_be_processed %}
+GSC Service Desk: Volumes to be processed  - 
+label: Volumes to be processed  - 
+Source: JIRA  - customfield_12986 - 
+Business Owner: abdur.siddiqui@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__gsc_contract_id %}
+GSC Service Desk: Contract ID  - 
+label: Contract ID  - 
+Source: JIRA  - customfield_11343 - 
+Business Owner: abdur.siddiqui@deel.com.
+{% enddocs %}
+
 {% docs int_jira_deel_issues__goisd_additional_score_1 %}
 GSC Service Desk: Additional Score 1 - 
 label: Additional Score 1 - 
