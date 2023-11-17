@@ -447,7 +447,7 @@ view: attribution {
   dimension: salesforce_campaign_group {
     group_label: "Salesforce Campaign Details"
     type: string
-    sql: case when ${TABLE}."SALESFORCE_CAMPAIGN_NAME" ilike '%^_global^_%' escape '^' and ${TABLE}."SALESFORCE_CAMPAIGN_NAME" ilike '%webinar%' then 'Global Webinar'
+    sql: case when split_part(lower(${TABLE}."SALESFORCE_CAMPAIGN_NAME"), '_', 3) = 'global' then 'Global Webinar'
              when ${TABLE}."SALESFORCE_CAMPAIGN_NAME" ilike '%webinar%' then 'Regional Webinar'
              when ${TABLE}."SALESFORCE_CAMPAIGN_NAME" ilike '%event%' then 'Event'
              when ${TABLE}."SALESFORCE_CAMPAIGN_NAME" ilike '%^_tss' escape '^' then 'Tradeshow - Sponsorship'
