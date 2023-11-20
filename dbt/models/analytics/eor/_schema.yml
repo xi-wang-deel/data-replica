@@ -2503,3 +2503,21 @@ models:
       - name: client_dependent_contribution_value
         description: |
           {{ doc("stg_deel_public__ba_benefit_provider_plan_contribution_rules__dependent_contribution_value") }}
+
+  - name: fact_eor_off_cycles
+    description:  |
+      Data Owner: Joao Ducatti, Payroll Team
+
+      Slack Channel ID: C05BGTUMZ9Q
+
+      DEV Owner: Core Payroll Latam
+
+      Fact model for one-off invoices
+
+    columns:
+      - name: eor_off_cycle_id
+        description: |
+          Table PK
+        tests:
+          - unique
+          - not_null
