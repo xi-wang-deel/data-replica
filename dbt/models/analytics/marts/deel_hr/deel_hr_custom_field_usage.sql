@@ -27,6 +27,7 @@ final as (
         {{ dbt_utils.surrogate_key(['cf.custom_field_id', 'hp.hris_profile_id', 'cf.organization_id', 'ccf.contract_id']) }} as deel_hr_custom_usage_id,
         cf.custom_field_id,
         cf.team_id,
+        cf.field_placement,
         hp.hris_profile_id,
         hwt.profile_id,
         cf.organization_id,
