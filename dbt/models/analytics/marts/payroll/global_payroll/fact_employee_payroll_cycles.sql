@@ -18,7 +18,7 @@ WITH all_payments AS (
     pr.request_created_at
   FROM 
     {{ ref('stg_deel_employment__payout_packages') }} epp 
-    LEFT JOIN {{ ref('int_payout_packages') }} AS pp ON epp.id = pp.reference 
+    LEFT JOIN {{ ref('int_payout_packages') }} AS pp ON epp.payout_package_id = pp.reference 
     LEFT JOIN {{ ref('stg_deel_payments_admin__payment_requests') }} AS pr ON pp.id = pr.payout_package_id 
   WHERE 
     product = 'GLOBAL_PAYROLL' 
