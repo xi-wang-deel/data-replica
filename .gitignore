@@ -174,3 +174,8 @@ looker/queries/
 *.ini
 logs/
 *.p8
+
+# JS
+package-lock.json
+package.json
+node_modules/
