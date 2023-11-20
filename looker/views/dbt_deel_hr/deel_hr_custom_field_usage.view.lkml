@@ -51,6 +51,11 @@ view: deel_hr_custom_field_usage {
     sql: ${TABLE}."FIELD_VALUE" ;;
   }
 
+  dimension: field_placement {
+    type: string
+    sql: ${TABLE}."FIELD_PLACEMENT" ;;
+  }
+
   dimension: hris_profile_id {
     type: number
     sql: ${TABLE}."HRIS_PROFILE_ID" ;;

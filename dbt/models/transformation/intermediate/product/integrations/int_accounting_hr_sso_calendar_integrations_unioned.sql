@@ -11,7 +11,7 @@
 
 with hr_int_history as (
     select *
-    from {{ ref('stg_deel_hr__integrations') }}
+    from {{ ref('int_hr_integrations') }}
 ),
 
 acc_int_history as (

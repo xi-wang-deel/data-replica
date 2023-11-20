@@ -55,7 +55,7 @@ with employment_base as ( -- this cte creates the base employment table for smok
             on e.payroll_legal_entity_id = le.legal_entity_id
         inner join {{ ref('dim_organization') }} as org
             on le.organization_id = org.organization_id
-        left join {{ ref('stg_deel_hr__integrations') }} as intg
+        left join {{ ref('int_hr_integrations') }} as intg
             on
                 org.organization_id = intg.organization_id
                 and intg.type in ('bamboohr', 'hibob', 'workday')

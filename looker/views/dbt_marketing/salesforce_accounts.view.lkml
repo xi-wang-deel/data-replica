@@ -153,6 +153,16 @@ view: salesforce_accounts {
     sql: ${TABLE}."BDA_ACCOUNT_STATUS" ;;
   }
 
+  dimension: account_status {
+    type: string
+    sql: ${TABLE}."ACCOUNT_STATUS" ;;
+  }
+
+  dimension: account_source {
+    type: string
+    sql: ${TABLE}."ACCOUNT_SOURCE" ;;
+  }
+
   dimension: is_reseller {
     type: yesno
     sql: ${TABLE}."IS_RESELLER" ;;
@@ -177,6 +187,12 @@ view: salesforce_accounts {
     group_label: "IDs"
     type: string
     sql: ${TABLE}."RECORD_TYPE_ID" ;;
+  }
+
+  dimension: bdr_account_owner_id {
+    group_label: "IDs"
+    type: string
+    sql: ${TABLE}."BDR_ACCOUNT_OWNER_ID" ;;
   }
 
   dimension: num_contacts {

@@ -80,3 +80,4 @@ select
 
     -- Semi-structured data
 from {{ ref('deel_accounting__resources_snapshot') }}
+-- where try_to_number(resource_id) is null -- change in data source Nov '23 - new data type for primary key

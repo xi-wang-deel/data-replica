@@ -12,7 +12,7 @@ with current_resources as (
 
 hris_integrations as (
     select *
-    from {{ ref('stg_deel_hr__integrations') }}
+    from {{ ref('int_hr_integrations') }}
     where category = 'hris'
 ),
 

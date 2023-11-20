@@ -204,6 +204,24 @@ explore: salesforce_opportunities {
     sql_on: ${salesforce_accounts.true_partner_manager_id} = ${true_partner_manager.user_id}
       and ${true_partner_manager.partition_date} = ${true_partner_manager.max_partition_date} ;;
   }
+
+  join: bdr_account_owner {
+    view_label: "User: BDR Account Owner"
+    from:  salesforce_users_daily
+    fields: [bdr_account_owner.name]
+    relationship: many_to_one
+    sql_on: ${salesforce_accounts.bdr_account_owner_id} = ${bdr_account_owner.user_id}
+      and ${bdr_account_owner.partition_date} = ${bdr_account_owner.max_partition_date} ;;
+  }
+
+  join: sdr_account_owner {
+    view_label: "User: SDR Account Owner"
+    from:  salesforce_users_daily
+    fields: [sdr_account_owner.name]
+    relationship: many_to_one
+    sql_on: ${salesforce_accounts.sdr_owner_id} = ${sdr_account_owner.user_id}
+      and ${sdr_account_owner.partition_date} = ${sdr_account_owner.max_partition_date} ;;
+  }
 }
 
 explore: salesforce_prospects {
@@ -278,8 +296,16 @@ explore: salesforce_referrals {
   join: csm_owner_referral_creation {
     from: salesforce_users_daily
     relationship: many_to_one
-    sql_on: ${salesforce_referrals.owner_id} = ${csm_owner_referral_creation.user_id}
+    sql_on: ${salesforce_referrals.csm_id} = ${csm_owner_referral_creation.user_id}
       and ${csm_owner_referral_creation.partition_date} = ${csm_owner_referral_creation.max_partition_date} ;;
+  }
+  join: salesforce_accounts {
+    relationship: many_to_one
+    sql_on: ${salesforce_referrals.account_id} = ${salesforce_accounts.account_id} ;;
+  }
+  join: salesforce_opportunities {
+    relationship: many_to_one
+    sql_on: ${salesforce_referrals.opportunity_id} = ${salesforce_opportunities.opportunity_id} ;;
   }
 }
 
