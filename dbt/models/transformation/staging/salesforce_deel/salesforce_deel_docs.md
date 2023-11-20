@@ -129,6 +129,14 @@ True if the account represents a re-seller
 Time when the account was created
 {% enddocs %}
 
+{% docs stg_salesforce_deel_accounts__bda_account_status %}
+The date when the BDA status was changed 
+{% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__bda_account_status_date %}
+BDA Status defining if the account is qualified or disqualified
+{% enddocs %}
+
 # stg_salesforce_deel_opportunities
 
 {% docs stg_salesforce_deel_opportunities__opportunity_id %}
@@ -483,12 +491,41 @@ The time when the activity ended
 The time when the activity was last modified on Salesforce
 {% enddocs %}
 
-{% docs stg_salesforce_deel_accounts__bda_account_status %}
-The date when the BDA status was changed 
+# salesforce_deel__referrals
+
+{% docs stg_salesforce_deel_referrals__referral_id %}
+Identifier for a referral in Salesforce
 {% enddocs %}
 
-{% docs stg_salesforce_deel_accounts__bda_account_status_date %}
-BDA Status defining if the account is qualified or disqualified
+{% docs stg_salesforce_deel_referrals__owner_id %}
+User ID of a referral's Owner; typically an AE in Deel
 {% enddocs %}
 
+{% docs stg_salesforce_deel_referrals__csm_id %}
+User ID of the CSM who requested a referral
+{% enddocs %}
+   
+{% docs stg_salesforce_deel_referrals__referral_name %}
+Name of the referral
+{% enddocs %}
+   
+{% docs stg_salesforce_deel_referrals__referral_type %}
+Type of referral:
+- Cross-sell
+- Expansion
+- Renegotation
+- Upsell
+{% enddocs %}
 
+{% docs stg_salesforce_deel_referrals__referral_stage %}
+Stage of a referral:
+- Acknowledged
+- Approved
+- Converted
+- Submitted
+- Unqualified
+{% enddocs %}
+
+{% docs stg_salesforce_deel_referrals__referral_created_at %}
+Time when a referral was created
+{% enddocs %} 
