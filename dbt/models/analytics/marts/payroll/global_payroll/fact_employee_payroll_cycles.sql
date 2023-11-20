@@ -21,9 +21,10 @@ WITH all_payments AS (
 -- Do I need int_payout_packages or can I map epp directly to pr using epp.payout_package_id = pr.payout_package_id? 
     LEFT JOIN {{ ref('int_payout_packages') }} AS pp ON epp.payout_package_id = pp.reference 
     LEFT JOIN {{ ref('stg_deel_payments_admin__payment_requests') }} AS pr ON pp.payout_package_id = pr.payout_package_id 
-  WHERE 
-    product = 'GLOBAL_PAYROLL' 
-    AND pr.payout_type = 'GP_SALARY'
+-- Since this model is NOT GP specific, do I need these filters? 
+--   WHERE 
+--   pr.product = 'GLOBAL_PAYROLL' 
+--   epp.payout_type = 'GP_SALARY'
 ), 
 requests AS (
   SELECT 
