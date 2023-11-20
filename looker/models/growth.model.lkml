@@ -278,8 +278,16 @@ explore: salesforce_referrals {
   join: csm_owner_referral_creation {
     from: salesforce_users_daily
     relationship: many_to_one
-    sql_on: ${salesforce_referrals.owner_id} = ${csm_owner_referral_creation.user_id}
+    sql_on: ${salesforce_referrals.csm_id} = ${csm_owner_referral_creation.user_id}
       and ${csm_owner_referral_creation.partition_date} = ${csm_owner_referral_creation.max_partition_date} ;;
+  }
+  join: salesforce_accounts {
+    relationship: many_to_one
+    sql_on: ${salesforce_referrals.account_id} = ${salesforce_accounts.account_id} ;;
+  }
+  join: salesforce_opportunities {
+    relationship: many_to_one
+    sql_on: ${salesforce_referrals.opportunity_id} = ${salesforce_opportunities.opportunity_id} ;;
   }
 }
 
