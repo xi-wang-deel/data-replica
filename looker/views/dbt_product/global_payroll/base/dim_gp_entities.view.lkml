@@ -143,6 +143,13 @@ view: dim_gp_entities {
     sql: ${TABLE}."TIME_TO_ONBOARD_ENTITY_DAYS" ;;
   }
 
+  dimension: time_since_first_payroll_cycle_months {
+    group_label: "Entity Information"
+    description: "Indicates time since entity's first payroll cycle generated till current date"
+    type: number
+    sql: DATEDIFF(month, ${TABLE}."FIRST_PAYROLL_CYCLE_GENERATED_AT", CURRENT_DATE()) ;;
+  }
+
   dimension_group: created {
     group_label: "Date Fields"
     description: "Creation date of the entity"
