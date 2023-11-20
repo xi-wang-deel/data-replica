@@ -1,0 +1,43 @@
+version: 2
+
+models:
+  - name: int_eor_deposit_liabilities
+    description:  |
+        Data Owner: Aaron Hockey, Connectivity & Fintech Team
+        Slack Channel ID: C05BE04PLTF
+        Dev Owner: Otavio Bonder
+        
+        All records of both deposits and deposit refunds for EOR 
+
+    columns:
+      - name: invoice_id
+        description: |
+          {{ doc("int_eor_deposit_liabilities__invoice_id") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("int_eor_deposit_liabilities__contract_id") }}
+
+      - name: contract_oid
+        description: |
+          {{ doc("int_eor_deposit_liabilities__contract_oid") }}
+
+      - name: amount
+        description: |
+          {{ doc("int_eor_deposit_liabilities__amount") }}
+
+      - name: currency
+        description: |
+          {{ doc("int_eor_deposit_liabilities__currency") }}
+
+      - name: transaction_type
+        description: |
+          {{ doc("int_eor_deposit_liabilities__transaction_type") }}
+
+      - name: type
+        description: |
+          {{ doc("int_eor_deposit_liabilities__type") }}
+
+      - name: transacted_at
+        description: |
+          {{ doc("int_eor_deposit_liabilities__transacted_at") }}
