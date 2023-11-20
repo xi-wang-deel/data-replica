@@ -9,14 +9,25 @@
 
 with final as (
     select
+        -- IDs
         eor_off_cycle_id,
         contract_id,
         invoice_id,
+
+        -- Strings
         type,
         invoice_type,
+        status,
+
+        -- Numerics
+        -- Booleans
+        -- Dates
+        -- Timestamps
         due,
         created_at,
-        updated_at
+        updated_at,
+        deleted_at
+
     from
         {{ ref('stg_deel_public__off_cycles') }}
 )
