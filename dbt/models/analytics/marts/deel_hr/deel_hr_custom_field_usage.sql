@@ -19,12 +19,13 @@ with hris_worker_types as (
     from
         {{ ref('stg_deel_public__hris_profiles') }} as hp
         left join {{ ref('stg_deel_public__profile') }} as bp
-            on bp.user_id = hp.user_id
+            on hp.user_id = bp.user_id
 ),
 
 final as (
     select distinct
-        {{ dbt_utils.surrogate_key(['cf.custom_field_id', 'hp.hris_profile_id', 'cf.organization_id', 'ccf.contract_id']) }} as deel_hr_custom_usage_id,
+        {{ dbt_utils.surrogate_key(['cf.custom_field_id', 'hp.hris_profile_id', 'cf.organization_id', 'ccf.contract_id']) }}
+            as deel_hr_custom_usage_id,
         cf.custom_field_id,
         cf.team_id,
         cf.field_placement,
@@ -48,13 +49,13 @@ final as (
     from
         {{ ref('stg_deel_public__custom_fields') }} as cf
         left join {{ ref('stg_deel_public__hris_profile_custom_fields') }} as hp
-            on hp.custom_field_id = cf.custom_field_id
+            on cf.custom_field_id = hp.custom_field_id
         left join {{ ref('stg_deel_public__contract_custom_fields') }} as ccf
-            on ccf.custom_field_id = cf.custom_field_id
+            on cf.custom_field_id = ccf.custom_field_id
         left join {{ ref('stg_deel_public__custom_fields_countries') }} as cfc
-            on cfc.custom_field_id = cf.custom_field_id
+            on cf.custom_field_id = cfc.custom_field_id
         left join hris_worker_types as hwt
-            on hwt.hris_profile_id = hp.hris_profile_id
+            on hp.hris_profile_id = hwt.hris_profile_id
 )
 
 select *
