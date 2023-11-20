@@ -287,4 +287,10 @@ view: dim_gp_entities {
     type: count
     drill_fields: [legal_entity_name]
   }
+
+  measure:average_time_since_first_payroll_cycle_months {
+    description: "Average time since first payroll cycle generated"
+    type: average
+    sql: DATEDIFF(month, ${TABLE}."FIRST_PAYROLL_CYCLE_GENERATED_AT", CURRENT_DATE());;
+  }
 }
