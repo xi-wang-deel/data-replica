@@ -204,6 +204,24 @@ explore: salesforce_opportunities {
     sql_on: ${salesforce_accounts.true_partner_manager_id} = ${true_partner_manager.user_id}
       and ${true_partner_manager.partition_date} = ${true_partner_manager.max_partition_date} ;;
   }
+
+  join: bdr_account_owner {
+    view_label: "User: BDR Account Owner"
+    from:  salesforce_users_daily
+    fields: [bdr_account_owner.name]
+    relationship: many_to_one
+    sql_on: ${salesforce_accounts.bdr_account_owner_id} = ${bdr_account_owner.user_id}
+      and ${bdr_account_owner.partition_date} = ${bdr_account_owner.max_partition_date} ;;
+  }
+
+  join: sdr_account_owner {
+    view_label: "User: SDR Account Owner"
+    from:  salesforce_users_daily
+    fields: [sdr_account_owner.name]
+    relationship: many_to_one
+    sql_on: ${salesforce_accounts.sdr_owner_id} = ${sdr_account_owner.user_id}
+      and ${sdr_account_owner.partition_date} = ${sdr_account_owner.max_partition_date} ;;
+  }
 }
 
 explore: salesforce_prospects {
