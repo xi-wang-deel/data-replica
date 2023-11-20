@@ -4,7 +4,7 @@
     materialized = 'table',
     schema = 'product',
     unique_key = 'organization_id',
-    tags = ['daily', 'product'],
+    tags = ['hourly', 'product'],
 ) }}
 
 with active_contracts as (
