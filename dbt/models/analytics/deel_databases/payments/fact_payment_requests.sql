@@ -43,8 +43,8 @@ payment_request_retries as (
         min(split(prp.request_id, '-retry-')[1]::timestamp_tz) as request_first_retried_at,
         max(split(prp.request_id, '-retry-')[1]::timestamp_tz) as request_last_retried_at
     from {{ ref('stg_deel_payments_admin__payment_request_parts') }} as prp
-    join retried_payment_requests as rpr
-        on rpr.payment_request_id = prp.payment_request_id
+        inner join retried_payment_requests as rpr
+            on prp.payment_request_id = rpr.payment_request_id
     group by 1
 ),
 
@@ -94,6 +94,7 @@ select
     prs.debtor_provider,
     prs.payment_reference,
     prs.currency,
+    prs.payout_type,
     pp.package_name,
 
     -- Numerics
@@ -132,14 +133,15 @@ select
     prs.beneficiary_details,
     prs.debtor_details
 from {{ ref('stg_deel_payments_admin__payment_requests') }} as prs
-left join base_payment_request_timestamps as bprt
-    on prs.request_id = bprt.request_id
-left join payment_request_parts as prp
-    on prs.request_id = prp.payment_request_id
-left join conversion as c
-    on prs.currency = c.to_currency
-    and prs.request_created_at::date = c.conversion_date
-left join payout_packages as pp
-    on pp.payout_package_id = prs.payout_package_id
-left join payment_request_retries as prr
-    on prs.request_id = prr.payment_request_id
+    left join base_payment_request_timestamps as bprt
+        on prs.request_id = bprt.request_id
+    left join payment_request_parts as prp
+        on prs.request_id = prp.payment_request_id
+    left join conversion as c
+        on
+            prs.currency = c.to_currency
+            and prs.request_created_at::date = c.conversion_date
+    left join payout_packages as pp
+        on prs.payout_package_id = pp.payout_package_id
+    left join payment_request_retries as prr
+        on prs.request_id = prr.payment_request_id

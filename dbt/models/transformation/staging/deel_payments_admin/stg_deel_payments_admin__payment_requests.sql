@@ -28,28 +28,29 @@ with final as (
         beneficiary_name,
         beneficiary_type,
         coalesce(
-                beneficiary_details['bankName'],
-                beneficiary_details['BankName'],
-                beneficiary_details['bank_name'],
-                beneficiary_details['Bank Name'],
-                beneficiary_details['bankname'],
-                beneficiary_details['Bank'],
-                beneficiary_details['bank']
+            beneficiary_details['bankName'],
+            beneficiary_details['BankName'],
+            beneficiary_details['bank_name'],
+            beneficiary_details['Bank Name'],
+            beneficiary_details['bankname'],
+            beneficiary_details['Bank'],
+            beneficiary_details['bank']
         )::text as beneficiary_bank_name,
         coalesce(
-                beneficiary_details['accountNumber'],
-                beneficiary_details['recipientsAccountNumber'],
-                beneficiary_details['Account number'],
-                beneficiary_details['Account Number'],
-                beneficiary_details['bankaccountNumber'],
-                beneficiary_details['bankAccountNumber'],
-                beneficiary_details['AccountNumber'],
-                beneficiary_details['Account Number:'],
-                beneficiary_details['bank_account_number']
+            beneficiary_details['accountNumber'],
+            beneficiary_details['recipientsAccountNumber'],
+            beneficiary_details['Account number'],
+            beneficiary_details['Account Number'],
+            beneficiary_details['bankaccountNumber'],
+            beneficiary_details['bankAccountNumber'],
+            beneficiary_details['AccountNumber'],
+            beneficiary_details['Account Number:'],
+            beneficiary_details['bank_account_number']
         )::text as beneficiary_account_number,
         debtor_details['provider']::text as debtor_provider,
         payment_reference,
         currency,
+        payout_type,
 
         -- Numerics
         amount,
