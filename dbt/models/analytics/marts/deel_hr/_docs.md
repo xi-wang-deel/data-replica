@@ -19,3 +19,9 @@ Number of workers edited in mass edit request
 {% docs deel_hr_mass_edit_usage__created_at %}
 Creation date of mass edit request
 {% enddocs %}
+
+{% docs deel_hr_mass_edit_usage__field_placement %}
+Custom field placement location
+{% enddocs %}
+
+

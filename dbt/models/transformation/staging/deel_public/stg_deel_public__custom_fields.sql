@@ -13,6 +13,7 @@ with final as (
         id as custom_field_id,
         teamid as team_id,
         organizationid as organization_id,
+        field_placement,
         name,
         type,
         "VALUES" as filed_values,
