@@ -158,13 +158,19 @@ view: dim_gp_entities {
     sql: ${TABLE}."TIME_TO_ONBOARD_ENTITY_DAYS" ;;
   }
 
-  dimension: time_since_first_payroll_cycle_months {
+  dimension: time_since_first_payroll_cycle_days {
     group_label: "Entity Information"
-    description: "Indicates time since entity's first payroll cycle generated till current date"
+    description: "Indicates time since entity's first payroll cycle generated till current date in days"
     type: number
-    sql: DATEDIFF(month, ${TABLE}."FIRST_PAYROLL_CYCLE_GENERATED_AT", CURRENT_DATE()) ;;
+    sql: DATEDIFF(day, ${TABLE}."FIRST_PAYROLL_CYCLE_GENERATED_AT", CURRENT_DATE()) ;;
   }
 
+  dimension: time_since_first_payroll_cycle_months {
+    group_label: "Entity Information"
+    description: "Indicates time since entity's first payroll cycle generated till current date in months"
+    type: number
+    sql: ${time_since_first_payroll_cycle_days}/30 ;;
+  }
   dimension_group: created {
     group_label: "Date Fields"
     description: "Creation date of the entity"
@@ -288,9 +294,17 @@ view: dim_gp_entities {
     drill_fields: [legal_entity_name]
   }
 
-  measure:average_time_since_first_payroll_cycle_months {
+  measure: average_time_since_first_payroll_cycle_days {
     description: "Average time since first payroll cycle generated"
     type: average
-    sql: DATEDIFF(month, ${TABLE}."FIRST_PAYROLL_CYCLE_GENERATED_AT", CURRENT_DATE());;
+    value_format_name: decimal_1
+    sql: DATEDIFF(day, ${TABLE}."FIRST_PAYROLL_CYCLE_GENERATED_AT", CURRENT_DATE());;
+  }
+
+  measure: average_time_since_first_payroll_cycle_months {
+    description: "Average time since first payroll cycle generated"
+    type: average
+    value_format_name: decimal_1
+    sql: ${time_since_first_payroll_cycle_days}/30;;
   }
 }
