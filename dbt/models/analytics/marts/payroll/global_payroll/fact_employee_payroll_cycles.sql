@@ -18,8 +18,9 @@ WITH all_payments AS (
     pr.request_created_at
   FROM 
     {{ ref('stg_deel_employment__payout_packages') }} epp 
+-- Do I need int_payout_packages or can I map epp directly to pr using epp.payout_package_id = pr.payout_package_id? 
     LEFT JOIN {{ ref('int_payout_packages') }} AS pp ON epp.payout_package_id = pp.reference 
-    LEFT JOIN {{ ref('stg_deel_payments_admin__payment_requests') }} AS pr ON pp.id = pr.payout_package_id 
+    LEFT JOIN {{ ref('stg_deel_payments_admin__payment_requests') }} AS pr ON pp.payout_package_id = pr.payout_package_id 
   WHERE 
     product = 'GLOBAL_PAYROLL' 
     AND pr.payout_type = 'GP_SALARY'
