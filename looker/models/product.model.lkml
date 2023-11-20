@@ -18,6 +18,7 @@ include: "../views/dbt_emails/*.view.lkml"
 include: "../views/dbt_eor/*.view.lkml"
 include: "../views/dbt_product/base/*.view.lkml"
 include: "../views/dbt_product/refined/*.view.lkml"
+include: "../views/dbt_product/global_payroll/*/*.view.lkml"
 
 
 
@@ -1072,13 +1073,6 @@ explore: contract {
     relationship: one_to_many
   }
 
-     #join: fact_screenings {
-     #  view_label: "VER Screenings"
-     #  type: full_outer
-     #  sql_on: ${dim_profile.profile_id} = ${fact_screenings.entity_id} ;;
-     #  relationship: one_to_many
-     #}
-
     join: fact_screenings {
       view_label: "VER Screenings"
       type: left_outer
@@ -1146,6 +1140,110 @@ explore: contract {
 explore: users_activity {
   from: historical_users_2fa
   view_label: "Users historical activity"
+}
+
+explore: contract_doc {
+  from: fact_contracts
+  label: "Documents Team Explore"
+  view_label: "SP Contracts"
+
+  ######## Supporting Tables #########
+
+  join: organization {
+    from: dim_organization
+    view_label: "SP Organization"
+    type: full_outer
+    relationship: many_to_one
+    sql_on: ${contract_doc.organization_id} = ${organization.id};;
+  }
+
+    join: dim_legal_entity {
+      view_label: "SP Legal Entity"
+      from: dim_legal_entity
+      type: left_outer
+      relationship: many_to_one
+      sql_on: ${organization.id} = ${dim_legal_entity.organization_id} ;;
+    }
+
+    join: salesforce_model {
+      view_label: "SP Salesforce Model"
+      type:  left_outer
+      relationship: one_to_many
+      sql_on:  ${organization.account_id} = ${salesforce_model.account_id};;
+    }
+
+  join: dim_profile {
+    view_label: "SP Profile"
+    type:  full_outer
+    relationship: many_to_many
+    sql_on:  ${contract_doc.contractor_profile_id} = ${dim_profile.profile_id};;
+  }
+
+    join: dim_user {
+      view_label: "SP User"
+      type:  full_outer
+      relationship: many_to_one
+      sql_on:  ${dim_profile.users_id} = ${dim_user.user_id};;
+    }
+
+  join: fact_contracts_activity {
+    view_label: "SP Contracts Activity"
+    type:  left_outer
+    relationship: one_to_many
+    sql_on:  ${contract_doc.contract_id} = ${fact_contracts_activity.contract_id};;
+  }
+
+  ######## DOCUMENTS #########
+
+  join: contractor_document_compliance {
+    view_label: "DOC Contractor Document Compliance"
+    type:  left_outer
+    relationship: many_to_one
+    sql_on:  ${contract_doc.contractor_profile_id} = ${contractor_document_compliance.contractor_profile_id};;
+  }
+
+  join: contractor_document_requirements_and_uploads {
+    view_label: "DOC Contractor Documents Requirement & Uploads"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${contractor_document_compliance.contractor_profile_id} = ${contractor_document_requirements_and_uploads.profile_id} ;;
+  }
+
+    join: dim_public_files {
+      view_label: "DOC Uploaded Files"
+      type: full_outer
+      sql_on: ${organization.organization_id} = ${dim_public_files.organization_id} ;;
+      relationship: one_to_many
+    }
+
+      join: fact_gp_employments_activity {
+        view_label: "DOC GP Employments Activity"
+        type: left_outer
+        sql_on: ${dim_public_files.organization_id} = ${fact_gp_employments_activity.organization_id} ;;
+        relationship: one_to_many
+      }
+
+    join: worker_document_requirements {
+      view_label: "DOC Custom Documents"
+      type: left_outer
+      sql_on: ${organization.organization_id} = ${worker_document_requirements.organization_id} ;;
+      relationship: one_to_many
+    }
+
+    join: rpt_organization_document_summary {
+      view_label: "DOC Entity Documents Summary"
+      type: left_outer
+      sql_on: ${organization.organization_id} = ${rpt_organization_document_summary.organization_id};;
+      relationship: one_to_one
+    }
+
+    join: dim_organization_document_status {
+      view_label: "DOC Entity Documents"
+      type: left_outer
+      sql_on: ${organization.organization_id} = ${dim_organization_document_status.organization_id};;
+      relationship: one_to_many
+    }
+
 }
 
 
