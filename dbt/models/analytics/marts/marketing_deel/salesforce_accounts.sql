@@ -53,6 +53,7 @@ final as (
         accounts.account_owner_id as account_owner_id_current,
         accounts_daily.account_owner_id as account_owner_id_account_creation,
         accounts.sdr_owner_id,
+        accounts.bdr_account_owner_id,
         accounts_daily.account_onboarding_manager_id,
         accounts.account_alliance_manager_id,
         accounts.record_type_id,
@@ -83,6 +84,8 @@ final as (
         account_contacts.num_contacts,
         account_opportunities.num_opportunities,
         accounts.pre_qualification_completion_score,
+        accounts.account_status,
+        accounts.account_source,
 
         -- Booleans
         accounts.is_reseller,

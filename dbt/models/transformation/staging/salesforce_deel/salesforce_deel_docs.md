@@ -501,6 +501,10 @@ Identifier for a referral in Salesforce
 User ID of a referral's Owner; typically an AE in Deel
 {% enddocs %}
 
+{% docs stg_salesforce_deel_accounts__bdr_account_owner_id %}
+BDR account owner user ID
+{% enddocs %}
+
 {% docs stg_salesforce_deel_referrals__csm_id %}
 User ID of the CSM who requested a referral
 {% enddocs %}

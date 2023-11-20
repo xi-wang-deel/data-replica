@@ -82,4 +82,7 @@ models:
             {{ doc("stg_salesforce_deel_accounts__bda_account_status") }}
         - name: bda_account_status_date
           description: |
-            {{ doc("stg_salesforce_deel_accounts__bda_account_status_date") }} 
+            {{ doc("stg_salesforce_deel_accounts__bda_account_status_date") }}
+        - name: bdr_account_owner_id
+          description: |
+            {{ doc("stg_salesforce_deel_accounts__bdr_account_owner_id") }} 
