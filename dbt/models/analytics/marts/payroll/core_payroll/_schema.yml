@@ -298,9 +298,9 @@ models:
         description: |
           {{ doc("deel_employment_payroll_settings__icp_id") }}
 
-      - name: global_general_ledger_report_template_id
+      - name: gp_gl_template_id
         description: |
-          {{ doc("stg_deel_employment__global_ledger_reports__global_general_ledger_report_template_id") }}
+          {{ doc("stg_deel_employment__global_ledger_reports__gp_gl_template_id") }}
 
       - name: cycle_type
         description: |

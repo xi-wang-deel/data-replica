@@ -196,6 +196,18 @@ view: withdrawals {
     sql: ${TABLE}."SKIP_FEES" ;;
   }
 
+  dimension: is_net_new_per_withdrawer_profile_id_payment_provider {
+    type: yesno
+    description: "Whether or not the withdrawal is net new (first paid withdrawal), when partitioned by withdrawer profile id and payment provider"
+    sql: ${TABLE}."IS_NET_NEW_PER_WITHDRAWER_PROFILE_ID_PAYMENT_PROVIDER" ;;
+  }
+
+  dimension: is_net_new_per_withdrawer_profile_id_payment_provider_currency {
+    type: yesno
+    description: "Whether or not the withdrawal is net new (first paid withdrawal), when partitioned by withdrawer profile id, payment provider, and currency"
+    sql: ${TABLE}."IS_NET_NEW_PER_WITHDRAWER_PROFILE_ID_PAYMENT_PROVIDER_CURRENCY" ;;
+  }
+
   dimension: custom_payment_method {
     type: string
     sql: ${TABLE}."CUSTOM_PAYMENT_METHOD";;

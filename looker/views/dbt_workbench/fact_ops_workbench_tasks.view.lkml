@@ -1,9 +1,9 @@
 view: fact_ops_workbench_tasks {
-  sql_table_name: "DBT_WORKBENCH"."FACT_OPS_WORKBENCH_TASKS" ;;
+  sql_table_name: "DBT_DEEL_OPS_WORKBENCH"."FACT_OPS_WORKBENCH_TASKS" ;;
 
 ## Owner: Bohdan Karasov
 ## Created date: 2023-09-20
-## Updated date: 2023-10-02
+## Updated date: 2023-11-15
 ## Description: This view stores information about WorkBench tasks that the Ops team needs to measure workflow performance that has been migrated to Admin.
 
 ############
@@ -26,7 +26,7 @@ view: fact_ops_workbench_tasks {
 
 #{
   dimension: task_id {
-    type: number
+    type: string
     primary_key: yes
     sql: ${TABLE}."TASK_ID" ;;
     description: "Primary key"
@@ -47,7 +47,7 @@ view: fact_ops_workbench_tasks {
   }
   dimension: assignee_id {
     type: number
-    sql: ${TABLE}."ASSIGNEE_ID" ;;
+    sql: ${TABLE}."ASSIGNEE_USER_ID" ;;
     description: "The user that is assigned to the onboarding case, null if not assigned"
   }
   dimension: is_task_assigned {

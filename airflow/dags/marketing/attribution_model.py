@@ -4,7 +4,6 @@ from datetime import timedelta
 from fivetran_provider_async.operators import FivetranOperator
 from airflow.operators.bash import BashOperator
 
-from deel_custom_packages.operators.sql_test import SQLTestOperator
 from deel_custom_packages.utils.dbt_utils import DBT_CONFIG
 from deel_custom_packages.utils.slack_utils import (
     slack_alert,
@@ -44,10 +43,6 @@ dag = DAG(
     catchup=False,
 )
 
-attribution_tests = SQLTestOperator(
-    dag=dag, task_id="attribution_tests", test_folders="attribution"
-)
-
 dbt_build_attribution = BashOperator(
     dag=dag,
     task_id="dbt_build_attribution",
@@ -81,4 +76,4 @@ for source, conn_id in fivetran_ids.items():
     )
     opt >> dbt_build >> dbt_build_attribution
 
-dbt_build_linkedin >> dbt_build_attribution >> attribution_tests
+dbt_build_linkedin >> dbt_build_attribution

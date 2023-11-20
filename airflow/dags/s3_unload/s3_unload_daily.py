@@ -81,7 +81,7 @@ def extract_delta(start_date, end_date, table_name, s3_path, is_delta):
         FILE_FORMAT = (FORMAT_NAME ='csv_pipe_separated' )
         OVERWRITE = TRUE
         HEADER=TRUE
-        max_file_size=104857600;
+        max_file_size=10485760;
     """
     logging.info(f"DBT Command:  {dbt_cmd}")
     return_code, output = exe_cmd(dbt_cmd)

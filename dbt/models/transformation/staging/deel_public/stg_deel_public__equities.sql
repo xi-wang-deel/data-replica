@@ -10,27 +10,40 @@
 
 with final as (
     select
+        -- IDs
         id as equity_id,
-        clientid as client_profile_id,
-        contractorid as contractor_profile_id,
-        contractid as contract_id,
-        entityid as team_id,
-        legalentityid as legal_entity_id,
-        entityname as entity_name,
-        name as name,
-        currency as currency,
-        amount as amount,
-        stocksnumber as stocks_number,
-        vestingstartedat as vesting_started_at,
-        vestingtotalmonths as vesting_total_months,
-        vestingcliffmonths as vesting_cliff_months,
-        status as status,
-        grantedat as granted_at,
-        createdat as created_at,
-        updatedat as updated_at,
-        deletedat as deleted_at,
-        _fivetran_deleted,
-        _fivetran_synced
+        public_id,
+        hris_profile_id,
+        organization_id,
+        equity_type_id,
+        equity_grant_type_id,
+
+        -- Strings
+        grant_name,
+        grant_status,
+        additional_grant_requirements_and_restrictions,
+        other_information,
+        value_currency,
+        exercise_price_currency,
+
+        -- Numerics
+        value,
+        quantity,
+        exercise_price,
+        vesting_length,
+        tranches,
+        cliff_period,
+
+        -- Dates
+        grant_date,
+        option_expiration,
+        vesting_start_date,
+
+        -- Timestamps
+        created_at,
+        updated_at,
+        deleted_at
+
     from {{ source('deel_public', 'equities') }}
     where
         _fivetran_deleted = false

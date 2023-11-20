@@ -258,6 +258,16 @@ view: legalpad_visa_cases {
     sql: ${TABLE}."CASE_SUBSTAGE" ;;
   }
 
+  dimension: case_onboarding_substage {
+    type: string
+    sql: ${TABLE}."CASE_ONBOARDING_SUBSTAGE" ;;
+  }
+
+  dimension: case_display_substage {
+    type: string
+    sql: ${TABLE}."CASE_DISPLAY_SUBSTAGE" ;;
+  }
+
   dimension: case_type {
     type: string
     sql: ${TABLE}."CASE_TYPE" ;;

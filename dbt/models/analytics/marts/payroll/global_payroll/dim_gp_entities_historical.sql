@@ -41,7 +41,8 @@ entities_w_active_payroll_event as (
 first_payroll_cycle_by_entity as (
     select
         payroll_legal_entity_id,
-        min(first_cycle_generated_start_date) as first_payroll_cycle_generated_at
+        min(first_cycle_generated_start_date) as first_payroll_cycle_generated_at,
+        min(first_cycle_generated_end_date) as first_payroll_cycle_completed_at
     from {{ ref('dim_gp_employments') }}
     group by 1
 ),
@@ -51,6 +52,14 @@ payment_method_update as (
         legal_entity_id,
         min(case when payment_method = 'DEEL' then updated_at::date end) as switched_to_deel_payment_at
     from entities
+    group by 1
+),
+
+chart_accounts as (
+    select
+        payroll_legal_entity_id,
+        count(gp_gl_chart_account_id) as number_chart_account
+    from {{ ref('stg_deel_employment__global_ledger_chart_accounts') }}
     group by 1
 ),
 
@@ -83,15 +92,17 @@ final as (
 
         -- Numerics
         active_payroll_event.open_payroll_events,
+        coalesce(chart_accounts.number_chart_account, 0) as number_chart_account,
 
         -- Timestamps
         payment_method_update.switched_to_deel_payment_at,
         gp_entity_settings.created_at as gp_enabled_at,
         first_cycle.first_payroll_cycle_generated_at,
+        first_cycle.first_payroll_cycle_completed_at,
         case
-            when first_cycle.first_payroll_cycle_generated_at is not null
-                then timestampdiff(hour, gp_entity_settings.created_at, first_cycle.first_payroll_cycle_generated_at)
-            when first_cycle.first_payroll_cycle_generated_at is null
+            when first_cycle.first_payroll_cycle_completed_at is not null
+                then timestampdiff(hour, gp_entity_settings.created_at, first_cycle.first_payroll_cycle_completed_at)
+            when first_cycle.first_payroll_cycle_completed_at is null
                 then timestampdiff(hour, gp_entity_settings.created_at, current_timestamp())
         end as time_to_onboard_entity_hours_raw,
         round(case
@@ -119,6 +130,8 @@ final as (
         left join entities_w_active_payroll_event as active_payroll_event
             on gp_entity_settings.payroll_legal_entity_id = active_payroll_event.payroll_legal_entity_id
         left join count_entities as entity_count
+        left join chart_accounts
+            on gp_entity_settings.payroll_legal_entity_id = chart_accounts.payroll_legal_entity_id
 )
 
 select * exclude row_num

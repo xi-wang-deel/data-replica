@@ -77,6 +77,72 @@ view: +fact_jira_slas {
     drill_fields: [sla_detail*]
   }
 
+  measure: count_dpt_sla {
+    group_label: "OSHD SLAs"
+    label: "Count DPT SLAs"
+    hidden: yes
+    type: count_distinct
+    sql: case
+            when ${sla_name} = 'Department Processing Time' then ${issue_id}
+         end ;;
+    description: "Count Department Processing Time SLAs"
+    drill_fields: [sla_detail*]
+  }
+
+  measure: count_dpt_sla_breached {
+    group_label: "OSHD SLAs"
+    label: "Count DPT SLA Breached"
+    type: count_distinct
+    sql: case
+            when ${is_sla_breached} = 'Yes' and ${sla_name} = 'Department Processing Time' then ${issue_id}
+         end ;;
+    description: "Count Department Processing Time SLAs breached"
+    drill_fields: [sla_detail*]
+  }
+
+  measure: pct_dpt_sla_breached {
+    group_label: "OSHD SLAs"
+    label: "% DPT SLA Breached"
+    value_format: "0.00\%"
+    type: number
+    sql: 1.00 * ${count_dpt_sla_breached}/nullif(${count_dpt_sla},0) * 100 ;;
+    description: "Percentage of Department Processing Time SLAs breached"
+    drill_fields: [sla_detail*]
+  }
+
+  measure: count_tpt_sla {
+    group_label: "OSHD SLAs"
+    label: "Count TPT SLAs"
+    hidden: yes
+    type: count_distinct
+    sql: case
+            when ${sla_name} = 'Total Processing Time' then ${issue_id}
+         end ;;
+    description: "Count Total Processing Time SLAs"
+    drill_fields: [sla_detail*]
+  }
+
+  measure: count_tpt_sla_breached {
+    group_label: "OSHD SLAs"
+    label: "Count TPT SLA Breached"
+    type: count_distinct
+    sql: case
+            when ${is_sla_breached} = 'Yes' and ${sla_name} = 'Total Processing Time' then ${issue_id}
+         end ;;
+    description: "Count Total Processing Time SLAs breached"
+    drill_fields: [sla_detail*]
+  }
+
+  measure: pct_tpt_sla_breached {
+    group_label: "OSHD SLAs"
+    label: "% TPT SLA Breached"
+    value_format: "0.00\%"
+    type: number
+    sql: 1.00 * ${count_tpt_sla_breached}/nullif(${count_tpt_sla},0) * 100 ;;
+    description: "Percentage of Total Processing Time SLAs breached"
+    drill_fields: [sla_detail*]
+  }
+
   measure: avg_hs_sla_open {
     type: average
     value_format: "0.0"

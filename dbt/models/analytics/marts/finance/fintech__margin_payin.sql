@@ -45,7 +45,7 @@ tms_reconciliations_invoices as (
         deel_platform_type,
         sum(transactions_fees) as total_fees,
         sum(transaction_amount) as total_cashin,
-        sum(transaction_amount) as total_cashin_usd,
+        sum(transaction_usd_amount) as total_cashin_usd,
         sum(invoice_payment_amount) as invoice_payment_amount
 
     from {{ ref('int_reconciliation_invoices') }}

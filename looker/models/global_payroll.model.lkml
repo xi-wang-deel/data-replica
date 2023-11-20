@@ -238,3 +238,22 @@ explore: dim_gp_countries {
     sql_on: ${dim_gp_entities.country_code} = ${dim_gp_countries.alpha_2};;
   }
 }
+
+explore: dim_gp_general_ledger {
+  label: "GP General Ledger"
+  view_label: "GP General Ledger"
+  description: "Explorer to deep dive in GP GL templates created and published by entities"
+
+  join: dim_gp_entities {
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${dim_gp_general_ledger.payroll_legal_entity_id} = ${dim_gp_entities.payroll_legal_entity_id} ;;
+  }
+
+  join: dim_organization {
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${dim_gp_entities.organization_id} = ${dim_organization.organization_id} ;;
+  }
+
+}

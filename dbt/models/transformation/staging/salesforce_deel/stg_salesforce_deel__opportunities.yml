@@ -56,6 +56,10 @@ models:
           description: | 
             {{ doc("stg_salesforce_deel_opportunities__competitor_detail") }} 
 
+        - name: competitor
+          description: | 
+            {{ doc("stg_salesforce_deel_opportunities__competitor") }} 
+
         - name: opportunity_lead_source
           description: |
             {{ doc("stg_salesforce_deel_opportunities__opportunity_lead_source") }}

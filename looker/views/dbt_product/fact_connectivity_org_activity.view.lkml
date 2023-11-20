@@ -113,6 +113,18 @@ view: fact_connectivity_org_activity {
     description: "List between commas all the different types of calendar integrations."
   }
 
+  dimension: category_first_integration {
+    type: string
+    sql: ${TABLE}."CATEGORY_FIRST_INTEGRATION" ;;
+    description: "Category of the first integration the organization integrated in that month."
+  }
+
+  dimension: category_first_active_integration {
+    type: string
+    sql: ${TABLE}."CATEGORY_FIRST_ACTIVE_INTEGRATION" ;;
+    description: "Category of the first integration the organization activated in that month."
+  }
+
   dimension: has_active_ats_integration {
     type: yesno
     sql: ${TABLE}."HAS_ACTIVE_ATS_INTEGRATION" ;;

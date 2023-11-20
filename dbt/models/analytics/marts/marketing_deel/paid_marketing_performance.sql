@@ -58,9 +58,11 @@ final as (
         conversions.num_opportinities,
         conversions.num_sales_qualified,
         conversions.num_closed_won,
-        conversions.forecasted_revenue_total,
-        conversions.forecasted_revenue_closed_won,
-        conversions.realized_revenue
+        conversions.pipeline_arr_generated,
+        conversions.pipeline_arr_open,
+        conversions.closed_won_arr_forecast,
+        conversions.realized_revenue,
+        conversions.estimated_sqo_arr_forecast
 
     from
         platform_stats

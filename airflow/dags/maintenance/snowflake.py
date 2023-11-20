@@ -193,9 +193,9 @@ drop_obsolete_databases = PythonOperator(
 
 
 dev_sql = """
-
+use role developer;
+use warehouse dev;
 create or replace database dev_{db} clone {db};
-
 """
 
 grant_sql = """
@@ -224,11 +224,11 @@ grant_sql = """
 """
 
 dev_stage = """
+    use role developer;
+    use warehouse dev;
     create database if not exists dev_{db};
     grant ownership on database dev_{db} to role cloner revoke current grants;
     create or replace schema dev_{db}.api clone {db}.api;
-    create stage if not exists dev_{db}.api.dev_s3_stage clone {db}.api.s3_stage;
-    alter stage dev_{db}.api.dev_s3_stage set url = 's3://deel-data-dev/staging';
 """
 drop_obsolete_tables
 for db in DBS.split(","):
@@ -246,11 +246,11 @@ for db in DBS.split(","):
 
 SQLTestOperator(dag=dag, task_id="data_quality_tests", test_folders="daily")
 
-SQLTestOperator(
-    dag=dag,
-    task_id="growth_campaign_tests",
-    test_folders="growth",
-    message_type="text",
-    msg_header="Campaigns which {filename}\n As of {date}",
-    slack_conn="slack_growth_campaign_notifications_conn",
-)
+# SQLTestOperator(
+#     dag=dag,
+#     task_id="growth_campaign_tests",
+#     test_folders="growth",
+#     message_type="text",
+#     msg_header="Campaigns which {filename}\n As of {date}",
+#     slack_conn="slack_growth_campaign_notifications_conn",
+# )

@@ -5,6 +5,7 @@ include: "../views/dbt/*.view.lkml"
 include: "../views/dbt_postgres_rds/*.view.lkml"
 # Specific includes, order alphabetically
 include: "../views/dbt_admin/*.view.lkml"
+include: "../views/dbt_contracts/base/contract_personal_information.view.lkml"
 include: "../views/dbt_deel_employment/*.view.lkml"
 include: "../views/dbt_eor/*.view.lkml"
 include: "../views/dbt_eor/*/*.view.lkml"
@@ -16,10 +17,15 @@ include: "../views/dbt_treasury/*/*.view.lkml"
 include: "../views/dbt_payments/*.view.lkml"
 include: "../views/dbt_product/*.view.lkml"
 include: "../views/dbt_revenue/*.view.lkml"
-include: "../views/dbt_product/core_payroll/base/*.view.lkml"
+include: "../views/dbt_product/core_payroll/*/*.view.lkml"
 include: "../views/dbt_simplesat/*/*.view.lkml"
 include: "../views/dbt_deel_hr/time_off_requests.view.lkml"
 include: "../views/dbt_deel_hr/time_off_policies.view.lkml"
+
+access_grant: can_access_pii_data {
+  user_attribute: can_access_pii_data
+  allowed_values: [ "yes" ]
+}
 
 
 ################
@@ -234,6 +240,14 @@ explore: eor_contracts_base {
     type: left_outer
     sql_on: ${fact_ba_benefits.contract_id} = ${eor_contracts_base.contract_id} ;;
     relationship: one_to_many
+  }
+  join: contract_personal_information {
+    from: contract_personal_information
+    view_label: "Contract Personal Information"
+    type: left_outer
+    sql_on: ${contract_personal_information.contract_id} = ${eor_contracts_base.contract_id}  ;;
+    relationship: one_to_one
+    required_access_grants: [can_access_pii_data]
   }
 
 }

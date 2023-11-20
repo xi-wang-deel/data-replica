@@ -11,7 +11,7 @@
 }}
 
 {% set invoice_fields = ('amount', 'status', 'contractor_profile_id', 'currency', 'recipient_legal_entity_id', 'sender_legal_entity_id',
-    'due_date', 'issued_at') %}
+    'due_date', 'issued_at', 'sender_legal_entity_name', 'recipient_legal_entity_name') %}
 
 {% set line_item_fields = ('amount', 'description') %}
 
@@ -27,11 +27,57 @@ with invoices as ( -- this cte filters invoices to set of records that should be
         sender_legal_entity_id::varchar as sender_legal_entity_id,
         due_date::varchar as due_date,
         issued_at::varchar as issued_at,
-        dbt_valid_from as snapshot_at
+        dbt_valid_from as snapshot_at,
+        coalesce(dbt_valid_to, to_timestamp_ntz('9999-12-31 00:00:00')) as dbt_valid_to
     from {{ ref('deel_public__invoice_snapshot') }}
     where
         status in ('pending', 'processing', 'paid')
         and deleted_at is null
+),
+
+legal_entities as (
+    select
+        legal_entity_id,
+        name,
+        dbt_valid_from,
+        coalesce(dbt_valid_to, to_timestamp_ntz('9999-12-31 00:00:00')) as dbt_valid_to
+    from {{ ref('legal_entities_snapshot') }}
+),
+
+invoices_joined as (
+    select
+        i.invoice_id,
+        i.contract_id,
+        i.contractor_profile_id,
+        i.status,
+        i.amount,
+        i.currency,
+        i.recipient_legal_entity_id,
+        rle.name::varchar as recipient_legal_entity_name,
+        i.sender_legal_entity_id,
+        sle.name::varchar as sender_legal_entity_name,
+        i.due_date,
+        i.issued_at,
+        -- since we are only interested in events where values have changed, we just preserve the invoices snapshot_at,
+        -- rather than (re-)building snapshot history using valid_from and valid_to from both invoices and legal entities
+        i.snapshot_at
+    from invoices as i
+        left join legal_entities as sle
+            on
+                i.sender_legal_entity_id = sle.legal_entity_id
+                and (
+                    (sle.dbt_valid_from between i.snapshot_at and i.dbt_valid_to and sle.dbt_valid_to between i.snapshot_at and i.dbt_valid_to)
+                    or (i.snapshot_at between sle.dbt_valid_from and sle.dbt_valid_to)
+                    or (i.dbt_valid_to between sle.dbt_valid_from and sle.dbt_valid_to)
+                )
+        left join legal_entities as rle
+            on
+                i.recipient_legal_entity_id = rle.legal_entity_id
+                and (
+                    (rle.dbt_valid_from between i.snapshot_at and i.dbt_valid_to and rle.dbt_valid_to between i.snapshot_at and i.dbt_valid_to)
+                    or (i.snapshot_at between rle.dbt_valid_from and rle.dbt_valid_to)
+                    or (i.dbt_valid_to between rle.dbt_valid_from and rle.dbt_valid_to)
+                )
 ),
 
 line_items as (
@@ -45,7 +91,7 @@ line_items as (
     from
         {{ ref('hourly_report_snapshot') }} as hr
         inner join invoices as i
-            on i.invoice_id = hr.invoice_id
+            on hr.invoice_id = i.invoice_id
 ),
 
 generate_invoice_events as ( -- this cte generates invoice events from the filtered invoice cte
@@ -57,12 +103,12 @@ generate_invoice_events as ( -- this cte generates invoice events from the filte
             '{{ field }}' as modification_type,
             {{ field }} as new_value,
             lag(new_value) over (partition by invoice_id order by snapshot_at) as old_value,
-            coalesce(new_value != old_value,true,false) as is_value_diff,
-            coalesce(rank() over (partition by invoice_id order by snapshot_at) = 1,false) as is_first_record,
+            coalesce(new_value != old_value, true, false) as is_value_diff,
+            coalesce(rank() over (partition by invoice_id order by snapshot_at) = 1, false) as is_first_record,
             snapshot_at
-        from invoices
+        from invoices_joined
         {% if not loop.last %}
-        union
+            union
         {%- endif %}
     {% endfor %}
 ),
@@ -76,12 +122,12 @@ generate_line_item_events as ( -- this cte generates line_item events from the f
             '{{ field }}' as modification_type,
             {{ field }} as new_value,
             lag(new_value) over (partition by hourly_report_id order by snapshot_at) as old_value,
-            coalesce(new_value != old_value,true,false) as is_value_diff,
-            coalesce(rank() over (partition by hourly_report_id order by snapshot_at) = 1,false) as is_first_record,
+            coalesce(new_value != old_value, true, false) as is_value_diff,
+            coalesce(rank() over (partition by hourly_report_id order by snapshot_at) = 1, false) as is_first_record,
             snapshot_at
         from line_items
         {% if not loop.last %}
-        union
+            union
         {%- endif %}
     {% endfor %}
 ),
@@ -98,7 +144,16 @@ union_invoices_and_line_items as (
 
 final as (
     select
-        {{ dbt_utils.surrogate_key(['events.invoice_id', 'events.hourly_report_id', 'events.event_type' ,'events.modification_type', 'events.snapshot_at']) }} as unique_key,
+        {{ dbt_utils.surrogate_key([
+            'events.invoice_id',
+            'events.hourly_report_id',
+            'events.event_type',
+            'events.modification_type',
+            'events.old_value',
+            'events.new_value',
+            'events.snapshot_at'
+        ]) }}
+            as unique_key,
         events.invoice_id,
         events.hourly_report_id,
         i.contract_id,
@@ -113,11 +168,13 @@ final as (
     from
         union_invoices_and_line_items as events
         left join invoices as i
-            on i.invoice_id = events.invoice_id
-            and i.snapshot_at = events.snapshot_at
+            on
+                events.invoice_id = i.invoice_id
+                and events.snapshot_at = i.snapshot_at
         left join line_items as li
-            on li.hourly_report_id = events.hourly_report_id
-            and li.snapshot_at = events.snapshot_at
+            on
+                events.hourly_report_id = li.hourly_report_id
+                and events.snapshot_at = li.snapshot_at
     where
         events.is_value_diff = true
         and events.is_first_record = false

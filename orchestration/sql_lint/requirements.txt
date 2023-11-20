@@ -1,5 +1,4 @@
-urllib3==1.25.11
-snowflake-connector-python==3.3.1
+snowflake-connector-python==3.4.0
 dbt-core==1.6.0
 dbt-snowflake==1.6.0
 markupsafe==2.1.3

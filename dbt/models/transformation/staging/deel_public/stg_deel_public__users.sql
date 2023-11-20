@@ -13,6 +13,7 @@ with final as (
 
         -- IDs
         id as user_id,
+        public_id as user_uuid,
 
         -- Strings
         email,

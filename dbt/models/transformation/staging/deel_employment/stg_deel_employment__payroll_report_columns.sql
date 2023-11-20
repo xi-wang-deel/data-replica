@@ -54,7 +54,9 @@ with final as (
         countries
 
     from {{ source('deel_employment', 'payroll_report_columns') }}
-    where _fivetran_deleted = false
+    where
+        _fivetran_deleted = false
+        and {{ filter_out_test_entity_id('payroll_legal_entity_id') }}
 )
 
 select *

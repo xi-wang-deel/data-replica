@@ -128,6 +128,7 @@ contracts_input as (
         ) as noneor_contracts_count,
         count_if(fact_contracts.contract_type = 'eor') as total_eor_contracts_ever,
         count_if(fact_contracts.has_work_visa = true) as total_contracts_ever_w_work_visa,
+        count_if(fact_contracts.has_background_check = true) as total_contracts_ever_w_bgc,
         count(*) as total_contracts_ever
     from
         {{ ref('fact_contracts') }} as fact_contracts
@@ -138,35 +139,30 @@ contracts_input as (
 
 active_contract_stats as (
     select
-        all_contracts_activity.organization_id,
-        count(distinct all_contracts_activity.contract_id) as count_total_contracts_active,
-        count(distinct case when all_contracts_activity.contract_type_main = 'eor' then all_contracts_activity.contract_oid end)
-            as count_eor_contracts_active,
-        count(distinct case when all_contracts_activity.contract_type_group = 'milestone' then all_contracts_activity.contract_oid end)
-            as count_milestone_contracts_active,
-        count(distinct case when all_contracts_activity.contract_type_group = 'fixed' then all_contracts_activity.contract_oid end)
-            as count_fixed_contracts_active,
-        count(distinct case when all_contracts_activity.contract_type_group = 'payg' then all_contracts_activity.contract_oid end)
-            as count_payg_contracts_active,
+        aca.organization_id,
+        count(distinct aca.contract_id) as count_total_contracts_active,
+        count(distinct iff(aca.contract_type_main = 'eor', aca.contract_oid, null)) as count_eor_contracts_active,
+        count(distinct iff(aca.contract_type_group = 'milestone', aca.contract_oid, null)) as count_milestone_contracts_active,
+        count(distinct iff(aca.contract_type_group = 'fixed', aca.contract_oid, null)) as count_fixed_contracts_active,
+        count(distinct iff(aca.contract_type_group = 'payg', aca.contract_oid, null)) as count_payg_contracts_active,
         count(
-            distinct case
-                when all_contracts_activity.contract_type_main = 'ic' and all_contracts_activity.is_shielded then all_contracts_activity.contract_oid
-            end
+            distinct iff(aca.contract_type_main = 'ic' and aca.is_shielded = true, aca.contract_oid, null)
         ) as count_shielded_contracts_active,
-        count(distinct case when all_contracts_activity.contract_type_group = 'hris' then all_contracts_activity.contract_oid end)
-            as count_hris_contracts_active,
-        count(distinct case when all_contracts_activity.contract_type_group = 'gp' then all_contracts_activity.contract_oid end)
-            as count_gp_contracts_active,
-        count(distinct case when all_contracts_activity.contract_type_group = 'peo' then all_contracts_activity.contract_oid end)
-            as count_peo_contracts_active,
-        count(distinct case when fact_contracts.has_work_visa = true then all_contracts_activity.contract_oid end)
-            as count_total_contracts_active_w_work_visa
-    from {{ ref('all_contracts_activity') }} as all_contracts_activity
-        inner join {{ ref('fact_contracts') }} as fact_contracts
-            on all_contracts_activity.contract_oid = fact_contracts.contract_oid
+        count(distinct iff(aca.contract_type_group = 'hris', aca.contract_oid, null)) as count_hris_contracts_active,
+        count(distinct iff(aca.contract_type_group = 'gp', aca.contract_oid, null)) as count_gp_contracts_active,
+        count(distinct iff(aca.contract_type_group = 'peo', aca.contract_oid, null)) as count_peo_contracts_active,
+        count(distinct iff(fc.has_work_visa = true, aca.contract_oid, null)) as count_total_contracts_active_w_work_visa,
+        count(distinct iff(fc.is_premium = true, aca.contract_oid, null)) as count_total_contracts_active_w_premium,
+        count(distinct iff(fec.has_mobility_management_fee_revenue = true, aca.contract_oid, null)) as count_eor_contracts_active_with_mobility
+    from
+        {{ ref('all_contracts_activity') }} as aca
+        inner join {{ ref('fact_contracts') }} as fc
+            on aca.contract_oid = fc.contract_oid
+        left join {{ ref('fact_eor_contracts') }} as fec
+            on fc.contract_id = fec.contract_id
     where
-        to_char(all_contracts_activity.date, 'YYYY-MM') = to_char(current_timestamp(), 'YYYY-MM')
-        and all_contracts_activity.is_month_last_day_or_now = 1
+        to_char(aca.date, 'YYYY-MM') = to_char(current_timestamp(), 'YYYY-MM')
+        and aca.is_month_last_day_or_now = 1
     group by 1
 ),
 
@@ -205,6 +201,29 @@ sales_crediting_window_input as ( -- DTSD-282
     group by 1
 ),
 
+count_contract_by_country as (
+    select
+        organization_id,
+        country,
+        count(*) as contracts_active
+    from {{ ref('fact_contracts') }}
+    where
+        true
+        and is_active_now = true
+        and contract_type = 'eor'
+    group by 1, 2
+),
+
+count_country_eor_by_org as (
+    select
+        organization_id,
+        count(distinct iff(contracts_active >= 5, country, null)) as count_countries_five_eor,
+        count(distinct country) as count_countries_three_eor
+    from count_contract_by_country
+    where contracts_active >= 3 -- min value needed for output
+    group by 1
+),
+
 --------- Integration CTEs ---------------
 connected_integrations as (
     select
@@ -236,12 +255,21 @@ org_ic_discount_end_dates as ( -- latest IC discount end date per org
     group by 1
 ),
 
+org_ent_nam as (
+    select distinct organization_id
+    from
+        {{ ref('stg_deel_public__legal_entities') }}
+    where
+        country_code in ('US', 'CA')
+),
+
 final as (
     select distinct
 
         -- IDs
         base_organization.organization_id,
         salesforce_accounts.account_id,
+        base_organization.creator_profile_id,
         salesforce_accounts.owner_id,
         salesforce_accounts.csm_id,
         salesforce_accounts.sf_onboarding_manager_id, -- OBM field CS
@@ -297,6 +325,10 @@ final as (
         datediff('months', base_organization.first_payment_date_including_deposits, current_date()) as org_age_in_months,
         base_organization.average_ticket_sentiment,
         base_organization.churn_predicted_probability,
+        -- Equity Counts
+        base_organization.count_equities,
+        base_organization.count_profiles_w_equity,
+
         -- Active Contracts Stats
         active_contract_stats.count_total_contracts_active,
         active_contract_stats.count_eor_contracts_active,
@@ -308,13 +340,20 @@ final as (
         active_contract_stats.count_hris_contracts_active,
         active_contract_stats.count_peo_contracts_active,
         active_contract_stats.count_total_contracts_active_w_work_visa,
+        active_contract_stats.count_total_contracts_active_w_premium,
+        active_contract_stats.count_eor_contracts_active_with_mobility,
+
         -- Contract Stats
         contracts_input.eor_contracts_count,
         contracts_input.noneor_contracts_count,
         contracts_input.total_contracts_ever,
         contracts_input.total_eor_contracts_ever,
         contracts_input.total_contracts_ever_w_work_visa,
+        contracts_input.total_contracts_ever_w_bgc,
+        ccebo.count_countries_five_eor,
+        ccebo.count_countries_three_eor,
         base_organization.netx_days_until_payment_due,
+
         -- MRR
         salesforce_accounts.account_initial_mrr,
         organization_revenues_monthly_previous.mrr_in_usd as sum_mrr,
@@ -363,6 +402,8 @@ final as (
         iff(contracts_input.eor_contracts_healthcare_offered_count > 0, true, false) as was_eor_healthcare_ever_offered,
         base_organization.is_tfour_release,
         base_organization.is_using_api,
+        org_ent_nam.organization_id is not null as has_entity_in_nam,
+
         -- Booleans - Product Activation
         base_organization.has_api_enabled,
         base_organization.has_insights_enabled,
@@ -371,6 +412,8 @@ final as (
         base_organization.is_deel_engage_enabled,
         base_organization.is_deel_peo_enabled,
         base_organization.is_deel_shield_enabled,
+        base_organization.is_equity_enabled,
+
 
         -- Dates
         base_organization.first_payment_date_including_deposits,
@@ -397,6 +440,7 @@ final as (
         base_organization.deel_engage_last_enabled_at,
         base_organization.deel_peo_last_enabled_at,
         base_organization.deel_shield_last_enabled_at,
+        base_organization.first_equity_enabled_at,
         -- Timestamps - Integrations
         connected_integrations.min_not_deleted_integration_installed_at,
         connected_integrations.min_not_deleted_integration_activated_at,
@@ -430,6 +474,10 @@ final as (
             on base_organization.organization_id = org_ic_discount_end_dates.organization_id
         left join {{ ref('int_organization_salesforce') }} as salesforce_accounts
             on base_organization.organization_id = salesforce_accounts.organization_id
+        left join org_ent_nam
+            on base_organization.organization_id = org_ent_nam.organization_id
+        left join count_country_eor_by_org as ccebo
+            on base_organization.organization_id = ccebo.organization_id
 )
 
 select *

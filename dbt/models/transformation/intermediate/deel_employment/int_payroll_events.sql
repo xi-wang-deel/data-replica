@@ -51,7 +51,7 @@ final as (
         payroll_events.created_at as payroll_event_created_at
 
     from payroll_events
-        left join payroll_settings
+        inner join payroll_settings
             on payroll_events.payroll_settings_id = payroll_settings.payroll_settings_id
 )
 

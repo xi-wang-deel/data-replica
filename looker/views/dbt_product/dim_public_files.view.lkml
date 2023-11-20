@@ -114,6 +114,13 @@ view: dim_public_files {
     drill_fields: [organization_id, original_file_name, file_id]
   }
 
+  measure: total_organizations_with_files {
+    type: count_distinct
+    sql: ${organization_id};;
+    description: "Count the number of organizations that have uploaded a file"
+    drill_fields: [organization_id, original_file_name, file_id]
+  }
+
   measure: organizations_with_uploaded_msa_ratio {
     type: number
     value_format: "0.00%"

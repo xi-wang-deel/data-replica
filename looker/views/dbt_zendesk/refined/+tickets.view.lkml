@@ -709,9 +709,11 @@ view: +tickets {
           when ${is_layla} = true then 'people'
           when ${is_isaac} = true then 'payments'
           when ${is_norah} = true then 'norah'
+          when ${is_client_pod} = true then 'client'
+          when ${is_client_pod_people} = true then 'client people'
           when ${is_platform} = true then 'platform'
         end;;
-    description: "POD Classification according the tags: 'assigned_to_isaac', 'assigned_to_layla', 'norah'"
+    description: "POD Classification according the tags: 'assigned_to_isaac', 'assigned_to_layla', 'norah', 'client_pod_1'"
   }
 
   measure: average_minutes_first_reply_time {

@@ -17,3 +17,5 @@ sources:
       - name: payroll_event_steps
       - name: payroll_report_columns
       - name: global_ledger_reports
+      - name: global_ledger_report_templates
+      - name: global_ledger_chart_accounts

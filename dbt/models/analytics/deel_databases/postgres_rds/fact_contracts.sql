@@ -34,6 +34,7 @@ final as (
         contracts.contractor_profile_id,
         contracts.creator_profile_id,
         contracts.hris_profile_id,
+        contracts.employee_profile_id,
         contracts.organization_id,
         contracts.client_legal_entity_id,
         contracts.team_id,

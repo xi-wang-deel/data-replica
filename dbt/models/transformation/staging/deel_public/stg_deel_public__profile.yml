@@ -19,6 +19,10 @@ models:
           - unique
           - not_null
 
+      - name: profile_uuid
+        description: |
+          {{ doc("deel_public_profile__profile_uuid") }}
+
       - name: user_id
         description: |
           {{ doc("deel_public_profile__user_id") }}

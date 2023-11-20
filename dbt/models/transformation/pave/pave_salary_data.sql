@@ -73,19 +73,6 @@ latest_work_statement_info as (
     qualify row_number() over(partition by contract_id order by created_at desc) = 1
 ),
 
-latest_equities_info as (
-    select
-        contract_id,
-        amount as equity_amount,
-        stocks_number,
-        vesting_started_at,
-        vesting_total_months,
-        vesting_cliff_months
-    from {{ ref('dim_equities') }}
-    -- getting the latest equity for each contract
-    qualify row_number() over(partition by contract_id order by created_at desc) = 1
-),
-
 eor_salaries as (
     select
         ec.contract_id,
@@ -137,13 +124,7 @@ final as (
         coalesce(es.rate, wsi.latest_rate) as latest_rate,
         wsi.latest_scale,
         coalesce(es.currency, wsi.latest_currency) as latest_currency,
-        wsi.latest_cycle_scale,
-
-        ei.equity_amount,
-        ei.stocks_number,
-        ei.vesting_started_at,
-        ei.vesting_total_months,
-        ei.vesting_cliff_months
+        wsi.latest_cycle_scale
 
     from eor_contracts as c
         left join worker_info as wi
@@ -154,8 +135,6 @@ final as (
             on c.organization_id = oi.organization_id
         left join latest_work_statement_info as wsi
             on c.contract_id = wsi.contract_id
-        left join latest_equities_info as ei
-            on c.contract_id = ei.contract_id
         left join eor_salaries as es
             on es.contract_id = c.contract_id
         left join seniority as s

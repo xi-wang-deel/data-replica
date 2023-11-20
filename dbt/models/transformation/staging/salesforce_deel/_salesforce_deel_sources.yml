@@ -20,6 +20,7 @@ sources:
       - name: campaign_member
       - name: campaign
       - name: product_2
+      - name: referral_c
 
     freshness:
       warn_after: {count: 24, period: hour}

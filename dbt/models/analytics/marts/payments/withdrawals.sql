@@ -38,6 +38,7 @@ select
     purpose,
     approval_required_reason,
     custom_payment_method,
+    payment_provider,
 
     -- Numerics
     settlement_amount,
@@ -47,6 +48,8 @@ select
 
     -- Booleans
     skip_fees,
+    is_net_new_per_withdrawer_profile_id_payment_provider,
+    is_net_new_per_withdrawer_profile_id_payment_provider_currency,
 
     -- Dates
 

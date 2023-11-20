@@ -604,7 +604,7 @@ explore:  deel_mobility_visa_applicants {
         from: rpt_mobility_deel_vs_legalpad_revenue
         type: full_outer
         relationship: many_to_many
-        sql_on: ${revenues.ref_id} = ${deel_vs_legalpad_revenue.transaction_id} ;;
+        sql_on: ${revenues.ref_id}::varchar = ${deel_vs_legalpad_revenue.transaction_id}::varchar ;;
       }
 
 

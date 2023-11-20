@@ -52,6 +52,7 @@ employment_cycle_flag as (
         employments.employment_country,
         employments.employment_state,
         min(employment_cycles.cycle_start_date) as first_cycle_generated_start_date,
+        min(case when employment_cycles.is_first_cycle = true then employment_cycles.cycle_end_date end) as first_cycle_generated_end_date,
         max(employment_cycles.cycle_start_date) as last_cycle_generated_start_date,
         min(case when employment_cycles.employee_status = 'leaver' then employment_cycles.cycle_start_date end) as leaver_cycle_start_date,
         min(case when employment_cycles.employee_status = 'starter' then employment_cycles.cycle_start_date end) as starter_cycle_start_date
@@ -81,6 +82,7 @@ employment_activity as (
         starter_cycle_start_date,
         leaver_cycle_start_date,
         first_cycle_generated_start_date,
+        first_cycle_generated_end_date,
         last_cycle_generated_start_date,
         date_trunc(
             'month',
@@ -132,6 +134,7 @@ final as (
         employment_activity.starter_cycle_start_date,
         employment_activity.leaver_cycle_start_date,
         employment_activity.first_cycle_generated_start_date,
+        employment_activity.first_cycle_generated_end_date,
         employment_activity.last_cycle_generated_start_date,
         employment_activity.activity_start_month,
         employment_activity.activity_end_month

@@ -36,6 +36,11 @@ view: fact_treasury_reconciliations {
     sql: ${TABLE}."RECEIVER_ID" ;;
   }
 
+  dimension: reconciled_by {
+    type: string
+    sql: ${TABLE}.reconciled_by ;;
+  }
+
   dimension: reconciliation_id {
     type: number
     sql: ${TABLE}."RECONCILIATION_ID" ;;

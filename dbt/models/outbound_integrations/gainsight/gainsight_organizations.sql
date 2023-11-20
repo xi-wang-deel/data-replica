@@ -80,6 +80,8 @@ final as (
         count_terminations_ic_requested_last30d,
         count_terminations_shield_requested_last30d,
         count_terminations_total_requested_last30d,
+        count_countries_five_eor,
+        count_countries_three_eor,
         -- Revenues
         latest_revenue_saas_diff,
         latest_revenue_saas_change,
@@ -121,6 +123,11 @@ final as (
 
         -- Booleans
         has_early_invoice_processing,
+        has_insights_enabled,
+        is_deel_hr_enabled,
+        is_global_payroll_enabled,
+        is_deel_peo_enabled,
+        is_deel_shield_enabled,
 
         -- Dates
         min_payment_date,

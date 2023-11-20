@@ -410,6 +410,18 @@ set: standard_organization_drill {
     sql: ${TABLE}."TOTAL_EOR_CONTRACTS_EVER" ;;
   }
 
+  dimension: total_bgc_contracts_ever {
+    group_label: "3) Contract Dimensions"
+    type: number
+    sql: ${TABLE}."TOTAL_CONTRACTS_EVER_W_BGC" ;;
+  }
+
+  dimension: pctg_contracts_with_bgc {
+    group_label: "3) Contract Dimensions"
+    type: number
+    value_format_name: percent_1
+    sql: ${total_bgc_contracts_ever} / ${total_contracts_ever} ;;
+  }
 
   dimension: total_contracts_active {
     description: "Total number of active contracts"
@@ -468,10 +480,30 @@ set: standard_organization_drill {
     sql:  ${TABLE}.count_hris_contracts_active ;;
   }
 
+  dimension: premium_contracts_active {
+    group_label: "3) Contract Dimensions"
+    description: "Total number of active contracts, only for Premium IC contracts"
+    type: number
+    value_format: "0.00"
+    sql:  ${TABLE}.count_total_contracts_active_w_premium ;;
+  }
+
   dimension: contracts_active_w_visa {
     type: number
     group_label: "3) Contract Dimensions"
     sql: ${TABLE}."COUNT_TOTAL_CONTRACTS_ACTIVE_W_WORK_VISA" ;;
+  }
+
+  dimension: number_of_equities {
+    type: number
+    group_label: "3) Contract Dimensions"
+    sql: ${TABLE}."COUNT_EQUITIES" ;;
+  }
+
+  dimension: number_of_profiles_with_equity {
+    type: number
+    group_label: "3) Contract Dimensions"
+    sql: ${TABLE}."COUNT_PROFILES_W_EQUITY" ;;
   }
 
   #}
@@ -756,12 +788,40 @@ set: standard_organization_drill {
     description: "Default boolean value as to whether reviewing the EA before sending to the employee is allowed or not"
   }
 
+  dimension: has_entity_in_nam {
+    group_label: "2) Organization Booleans"
+    type: yesno
+    sql: ${TABLE}."HAS_ENTITY_IN_NAM" ;;
+    description: "Boolean to check if the organization has an entity in Canada or the US"
+  }
+
 ## Product Activation Booleans
   dimension: has_api_enabled {
     group_label: "2) Organization Booleans"
     type: yesno
     sql: ${TABLE}."HAS_API_ENABLED" ;;
     description: "True if organization has API feature enabled on Platform"
+  }
+
+  dimension: is_eor_enabled {
+    group_label: "2) Organization Booleans"
+    type: yesno
+    sql: coalesce(${eor_contracts_active} > 0, false) ;;
+    description: "True if organization has at least 1 EOR contract active."
+  }
+
+  dimension: is_ic_enabled {
+    group_label: "2) Organization Booleans"
+    type: yesno
+    sql: coalesce(${ic_contracts_active} > 0, false) ;;
+    description: "True if organization has at least 1 IC contract active."
+  }
+
+  dimension: is_premium_enabled {
+    group_label: "2) Organization Booleans"
+    type: yesno
+    sql: coalesce(${premium_contracts_active} > 0, false) ;;
+    description: "True if organization has at least 1 Premium contract active."
   }
 
   dimension: has_insights_enabled {
@@ -804,6 +864,13 @@ set: standard_organization_drill {
     type: yesno
     sql: ${TABLE}."IS_DEEL_SHIELD_ENABLED" ;;
     description: "True if organization has Deel Shield enabled on Platform, as displayed in Product Activation tab in Admin"
+  }
+
+  dimension: is_equity_enabled {
+    group_label: "2) Organization Booleans"
+    type: yesno
+    sql: ${TABLE}."IS_EQUITY_ENABLED" ;;
+    description: "True if organization has granted equity to at least one employee"
   }
 
   dimension: is_gp_enabled_old {
@@ -1111,6 +1178,62 @@ set: standard_organization_drill {
     sql: CAST(${TABLE}.deel_shield_last_enabled_at AS TIMESTAMP_NTZ) ;;
   }
 
+  dimension_group: first_not_deleted_integration_installed_at {
+    description: "Timestamp for the earliest integration installation for integrations that are not deleted for the Organization"
+    type: time
+    timeframes: [
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}.min_not_deleted_integration_installed_at AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: first_not_deleted_integration_activated_at {
+    description: "Timestamp for the earliest integration activation for integrations that are not deleted for the Organization"
+    type: time
+    timeframes: [
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}.min_not_deleted_integration_activated_at AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: most_recent_integration_deleted_at {
+    description: "Timestamp for the most recent integration deletion for the Organization"
+    type: time
+    timeframes: [
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}.max_integration_deleted_at AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: most_recent_deleted_integration_activated_at {
+    description: "Timestamp for the most recent integration activation for itnegrations that are deleted for the Organization"
+    type: time
+    timeframes: [
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}.max_deleted_integration_activated_at AS TIMESTAMP_NTZ) ;;
+  }
+
 #}
 
 
@@ -1126,6 +1249,14 @@ set: standard_organization_drill {
     html: <a href="https://admin.deel.network/organizations/{{ value }}" target="_blank"><img src="http://www.google.com/s2/favicons?domain=www.deel.com" height=16 width=16> {{ value }}</a> ;;
     label: "View Org in Admin"
   }
+
+  dimension: ic_contracts_active  {
+    type: number
+    group_label: "1) Organization Dimensions"
+    sql: ${milestone_contracts_active} + ${fixed_contracts_active} + ${payg_contracts_active} ;;
+    description: "Count of IC contracts active per organization"
+  }
+
 
   dimension: is_smb_saas_revenue_latest_6months_less_than_50 {
     group_label: "2) Organization Booleans"
@@ -1243,6 +1374,30 @@ set: standard_organization_drill {
     drill_fields: [standard_organization_drill*]
   }
 
+  measure: count_orgs_with_eor_enabled {
+    group_label: "Product Activation Measures"
+    type: count_distinct
+    sql: ${id} ;;
+    filters: [is_eor_enabled: "yes"]
+    drill_fields: [standard_organization_drill*]
+  }
+
+  measure: count_orgs_with_ic_enabled {
+    group_label: "Product Activation Measures"
+    type: count_distinct
+    sql: ${id} ;;
+    filters: [is_ic_enabled: "yes"]
+    drill_fields: [standard_organization_drill*]
+  }
+
+   measure: count_orgs_with_premium_enabled {
+    group_label: "Product Activation Measures"
+    type: count_distinct
+    sql: ${id} ;;
+    filters: [is_premium_enabled: "yes"]
+    drill_fields: [standard_organization_drill*]
+  }
+
   measure: count_orgs_with_deel_hr_enabled {
     group_label: "Product Activation Measures"
     type: count_distinct
@@ -1283,6 +1438,14 @@ set: standard_organization_drill {
     drill_fields: [standard_organization_drill*]
   }
 
+  measure: counts_orgs_with_equity_enabled {
+    group_label: "Product Activation Measures"
+    type: count_distinct
+    sql: ${id} ;;
+    filters: [is_equity_enabled: "yes"]
+    drill_fields: [standard_organization_drill*]
+  }
+
 #}
 
 ##################
@@ -1300,6 +1463,19 @@ set: standard_organization_drill {
     group_label: "Contract Measures"
     type: sum
     sql: ${total_eor_contracts_ever} ;;
+  }
+
+  measure: sum_total_bgc_contracts_ever {
+    group_label: "Contract Measures"
+    type: sum
+    sql: ${total_bgc_contracts_ever} ;;
+  }
+
+  measure: average_pctg_contracts_with_bgc {
+    group_label: "Contract Measures"
+    type: average
+    value_format_name: percent_1
+    sql: ${pctg_contracts_with_bgc} ;;
   }
 
   measure: count_eor_contracts_active {
@@ -1337,6 +1513,13 @@ set: standard_organization_drill {
     sql: ${payg_contracts_active} ;;
   }
 
+  measure: count_ic_contracts_active {
+    description: "Sum of active contracts, for IC types"
+    type: sum
+    group_label: "Contract Measures"
+    sql: ${ic_contracts_active} ;;
+  }
+
   measure: count_shielded_contracts_active {
     description: "Sum of active contracts, only for shielded contracts"
     type: sum
@@ -1348,6 +1531,18 @@ set: standard_organization_drill {
     type: sum
     group_label: "Contract Measures"
     sql: ${contracts_active_w_visa} ;;
+  }
+
+  measure: count_equities {
+    type: sum
+    group_label: "Equity Measures"
+    sql: ${number_of_equities} ;;
+  }
+
+  measure: count_profiles_with_equities {
+    type: sum
+    group_label: "Equity Measures"
+    sql: ${number_of_profiles_with_equity} ;;
   }
 
   measure: count_gp_contracts_active {
@@ -1362,6 +1557,13 @@ set: standard_organization_drill {
     type: sum
     group_label: "Contract Measures"
     sql: ${hris_contracts_active} ;;
+  }
+
+  measure: count_premium_contracts_active {
+    description: "Sum of active contracts, only for premium contracts"
+    type: sum
+    group_label: "Contract Measures"
+    sql: ${premium_contracts_active} ;;
   }
 
 #}

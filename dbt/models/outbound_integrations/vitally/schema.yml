@@ -537,11 +537,11 @@ models:
 
       - name: count_countries_five_eor
         description: |
-          {{ doc("vitally_accounts_history__count_countries_five_eor") }}
+          {{ doc("dim_organization__count_countries_five_eor") }}
 
       - name: count_countries_three_eor
         description: |
-          {{ doc("vitally_accounts_history__count_countries_three_eor") }}      
+          {{ doc("dim_organization__count_countries_three_eor") }}      
 
       - name: count_eor_terminations_requested_last30d
         description: |

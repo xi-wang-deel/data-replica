@@ -56,7 +56,7 @@ select
         when pe.agent_agree is not null then 'YES'
         else 'NO'
     end as is_evaluation_signed,
-    pe.feedback,
+    regexp_replace(regexp_replace(regexp_replace(pe.feedback, '<[^>]*>', ''), '&nbsp;', ''), '&#39;', '´') as feedback,
     pe.total_errors,
     pe.scorecard_id,
     pe.platform,

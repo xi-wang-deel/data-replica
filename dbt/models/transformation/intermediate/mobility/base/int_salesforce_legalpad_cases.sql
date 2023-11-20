@@ -96,6 +96,8 @@ join_all_objects as (
         stg_salesforce_case.status as case_status,
         stg_salesforce_case.stage_c as case_stage,
         stg_salesforce_case.substage_c as case_substage,
+        stg_salesforce_case.substage_onboarding_c as case_onboarding_substage,
+        coalesce(case_substage, case_onboarding_substage) as case_display_substage,
         stg_salesforce_case.subject as case_subject,
         stg_salesforce_user_owner.u_id as case_owner_id,
         stg_salesforce_user_owner.case_owner,

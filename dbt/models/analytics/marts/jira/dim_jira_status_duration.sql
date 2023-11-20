@@ -87,6 +87,10 @@ status_duration as (
         sum(case when status = 'In Design' then date_diff_hours end) as total_hours_as_in_design,
         sum(case when status = 'Parked' then date_diff_hours end) as total_hours_as_parked,
         sum(case when status = 'Archive' then date_diff_hours end) as total_hours_as_archive,
+        sum(case when status = 'Clarification Needed' then date_diff_hours end) as total_hours_as_clarification_needed,
+        sum(case when status = 'Doc check in progress' then date_diff_hours end) as total_hours_as_doc_check_in_progress,
+        sum(case when status = 'Sent to Vensure' then date_diff_hours end) as total_hours_as_sent_to_vensure,
+        sum(case when status = 'Rebranding in progress' then date_diff_hours end) as total_hours_as_rebranding_in_progress,
         -- MORE STATUSES TO ADD HERE.
 
         -- Duration in business hours (excluding weekends)
@@ -126,6 +130,10 @@ status_duration as (
         sum(case when status = 'In Design' then date_diff_business_hours end) as total_business_hours_as_in_design,
         sum(case when status = 'Parked' then date_diff_business_hours end) as total_business_hours_as_parked,
         sum(case when status = 'Archive' then date_diff_business_hours end) as total_business_hours_as_archive,
+        sum(case when status = 'Clarification Needed' then date_diff_business_hours end) as total_business_hours_as_clarification_needed,
+        sum(case when status = 'Doc check in progress' then date_diff_business_hours end) as total_business_hours_as_doc_check_in_progress,
+        sum(case when status = 'Sent to Vensure' then date_diff_business_hours end) as total_business_hours_as_sent_to_vensure,
+        sum(case when status = 'Rebranding in progress' then date_diff_business_hours end) as total_business_hours_as_rebranding_in_progress,
         -- MORE STATUSES TO ADD HERE.
 
         -- Duration in hours (including weekends) only after the issue is added to a sprint
@@ -136,9 +144,16 @@ status_duration as (
         -- MORE STATUSES TO ADD HERE.
 
         count(case when status = 'New' then date_diff_hours end) as total_times_as_new,
-        count(case when status = 'In Progress' then date_diff_hours end) as total_times_as_in_progress,
+        count(case when status in ('In  Progress', 'In Progress', 'Work in progress') then date_diff_hours end) as total_times_as_in_progress,
         count(case when status = 'Pending Requestor' then date_diff_hours end) as total_times_as_pending_requestor,
-        count(case when status = 'Pending Customer' then date_diff_hours end) as total_times_as_pending_customer
+        count(case when status = 'Pending Customer' then date_diff_hours end) as total_times_as_pending_customer,
+        count(case when status = 'Open' then date_diff_hours end) as total_times_as_open,
+        count(case when status = 'Reopened' then date_diff_hours end) as total_times_as_reopened,
+        count(case when status = 'Cancel' then date_diff_hours end) as total_times_as_cancel,
+        count(case when status = 'Clarification Needed' then date_diff_business_hours end) as total_times_as_clarification_needed,
+        count(case when status = 'Doc check in progress' then date_diff_business_hours end) as total_times_as_doc_check_in_progress,
+        count(case when status = 'Sent to Vensure' then date_diff_business_hours end) as total_times_as_sent_to_vensure,
+        count(case when status = 'Rebranding in progress' then date_diff_business_hours end) as total_times_as_rebranding_in_progress
 
     from date_diff_calculation
     group by 1

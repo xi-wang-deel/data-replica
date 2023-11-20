@@ -1,0 +1,32 @@
+-- int_equities_with_contracts.sql
+
+{{ config(
+    materialized = 'table',
+    schema = 'deel_extra',
+    tags = ['daily']
+) }}
+
+with final as (
+    select
+        -- IDs
+        e.equity_id,
+        e.hris_profile_id,
+        e.organization_id,
+        i.contract_id,
+        i.contract_oid,
+
+        -- Strings
+        i.contract_type_group,
+        i.contract_type_main,
+
+        -- Booleans
+        i.is_active_now as is_contract_active,
+        i.is_shielded
+
+    from {{ ref('int_equities') }} as e
+        left join {{ ref('int_contracts') }} as i
+            on e.hris_profile_id = i.hris_profile_id
+)
+
+select *
+from final

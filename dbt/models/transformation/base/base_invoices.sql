@@ -384,15 +384,6 @@ final as (
         t.early_payout_fee,
         t.early_payout_fee / iac.conversion_rate as early_payout_fee_usd,
 
-        -- TMS Amount Check Fields
-        round(tmsc.tms_amount_in_lc + tmsc.tms_fee_in_lc - i.payment_amount, 2) as tms_vs_invoice_lc_amount_delta,
-        case
-            when tms_vs_invoice_lc_amount_delta > 5 then 'Overpaid'
-            when tms_vs_invoice_lc_amount_delta < -5 then 'Underpaid'
-            when tms_vs_invoice_lc_amount_delta is null then 'No TMS Tx'
-            else 'TMS Fully Paid'
-        end as tms_vs_invoice_lc_amount_check_category,
-
         -- First Time Parent Invoice Flag Fields
         iff(pinpc.number_of_paid_parent_invoice_per_client = 0
             or (pinpc.number_of_paid_parent_invoice_per_client = 1
@@ -512,10 +503,6 @@ final as (
         -- Early Payout Join
         left join early_payout_transaction as t
             on t.invoice_id = i.invoice_id
-
-        -- TMS Amount Cross Check
-        left join tms_amount_cross_check as tmsc
-            on tmsc.deel_platform_id = i.invoice_id
 
         -- First Time Parent Invoice Flag
         left join parent_paid_invoice_number_per_client as pinpc

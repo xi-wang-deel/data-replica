@@ -412,7 +412,7 @@ view: attribution {
 
   dimension: hubspot_id {
     group_label: "IDs"
-    type: string
+    type: number
     sql: ${TABLE}."HUBSPOT_ID" ;;
   }
 
@@ -447,10 +447,13 @@ view: attribution {
   dimension: salesforce_campaign_group {
     group_label: "Salesforce Campaign Details"
     type: string
-    sql: case when ${TABLE}."SALESFORCE_CAMPAIGN_NAME" ilike '%^_global^_%' escape '^' and ${TABLE}."SALESFORCE_CAMPAIGN_NAME" ilike '%webinar%' then 'Global Webinar'
+    sql: case when split_part(lower(${TABLE}."SALESFORCE_CAMPAIGN_NAME"), '_', 3) = 'global' then 'Global Webinar'
              when ${TABLE}."SALESFORCE_CAMPAIGN_NAME" ilike '%webinar%' then 'Regional Webinar'
              when ${TABLE}."SALESFORCE_CAMPAIGN_NAME" ilike '%event%' then 'Event'
-             when ${TABLE}."SALESFORCE_CAMPAIGN_NAME" ilike '%tradeshow%' then 'Tradeshow'
+             when ${TABLE}."SALESFORCE_CAMPAIGN_NAME" ilike '%^_tss' escape '^' then 'Tradeshow - Sponsorship'
+             when ${TABLE}."SALESFORCE_CAMPAIGN_NAME" ilike '%^_tsa' escape '^' then 'Tradeshow - Attendee'
+             when ${TABLE}."SALESFORCE_CAMPAIGN_NAME" ilike '%^_dhe' escape '^' then 'Hosted Deel Event'
+             when ${TABLE}."SALESFORCE_CAMPAIGN_NAME" ilike '%^_pse' escape '^' then 'Partner Sponsored Event'
         end ;;
   }
 
@@ -871,14 +874,43 @@ view: attribution {
     drill_fields: [drill_set*]
   }
 
-  measure: forecasted_revenue {
-    label: "$ Forecasted Revenue"
-    description: "Forecasted revenue based on estimates by Deel's Sales team at opportunity creation (sum of unit prices of opportunity line items)"
+  measure: pipeline_arr_generated {
+    label: "$ Pipeline ARR Generated"
+    description: "Forecasted revenue based on estimates by Deel's Sales team at opportunity creation (sum of unit prices of opportunity line items) - All opportunities except Pre-qual"
     group_label: "Revenues"
     type: sum
-    sql:${TABLE}."FORECASTED_REVENUE" * ${opportunity_multiplier} ;;
-    value_format_name: usd
+    sql:${TABLE}."PIPELINE_ARR_GENERATED" * ${opportunity_multiplier} ;;
+    value_format_name: usd_0
     drill_fields: [drill_set*]
+  }
+
+  measure: pipeline_arr_open {
+    label: "$ Pipeline ARR Open"
+    description: "Forecasted revenue based on estimates by Deel's Sales team at opportunity creation (sum of unit prices of opportunity line items) - Open opportunities(not Closed or Pre-qual)"
+    group_label: "Revenues"
+    type: sum
+    sql:${TABLE}."PIPELINE_ARR_OPEN" * ${opportunity_multiplier} ;;
+    value_format_name: usd_0
+    drill_fields: [drill_set*]
+  }
+
+  measure: closed_won_arr_forecast {
+    label: "$ Forecasted Closed Won ARR"
+    description: "Forecasted revenue based on estimates by Deel's Sales team at opportunity creation (sum of unit prices of opportunity line items) - Only Closed Won opportunities"
+    group_label: "Revenues"
+    type: sum
+    sql:${TABLE}."CLOSED_WON_ARR_FORECAST" * ${opportunity_multiplier} ;;
+    value_format_name: usd_0
+    drill_fields: [drill_set*]
+  }
+
+  measure: estimated_sqo_arr_forecast {
+    label: "$ Estimated ARR Forecast"
+    description: "An estimate for Closed Won ARR Forecast, based on historic values for conversion from SQO to Closed Won"
+    group_label: "Revenues"
+    type: sum
+    sql: ${TABLE}."ESTIMATED_SQO_ARR_FORECAST" * ${opportunity_multiplier} ;;
+    value_format_name: usd_0
   }
 
   measure: num_prospects_mtd {
@@ -1118,6 +1150,14 @@ view: attribution {
     value_format_name: percent_2
   }
 
+  measure: mql_to_demo_occurred {
+    label: "% MQL to Demo Occurred"
+    group_label: "Ratios"
+    type: number
+    sql: 1.0 * ${d_num_demo_occurred} / nullif(${d_num_marketing_qualified}, 0) ;;
+    value_format_name: percent_2
+  }
+
   measure: swl_to_demo_occurred {
     label: "% SWL to Demo Occurred"
     group_label: "Ratios"
@@ -1179,92 +1219,83 @@ view: attribution {
   ##############
 
   measure: prospect_to_mql_day_diff {
-    group_label: "Averages"
+    group_label: "Funnel Steps Day Diff"
     label: "Prospect to MQL day diff"
-    description: "Average Number of days between Prospect Created Date and Marketing Qualified Date. Only prospects that are created and mql'ed in the same month are taken into consideration."
+    description: "Average Number of days between Prospect Created Date and Marketing Qualified Date."
     type: average
     value_format_name: decimal_1
     sql: DATEDIFF(day, ${prospect_created_date}, ${marketing_qualified_date}) ;;
-    filters: [cohort_mql_flag: "1"]
   }
 
   measure: mql_to_swl_day_diff {
-    group_label: "Averages"
+    group_label: "Funnel Steps Day Diff"
     label: "MQL to SWL day diff"
-    description: "Average Number of days between Marketing Qualified Date and Sales Working Date. Only prospects that are mql'ed and swl'ed in the same month are taken into consideration."
+    description: "Average Number of days between Marketing Qualified Date and Sales Working Date."
     type: average
     value_format_name: decimal_1
     sql: DATEDIFF(day, ${marketing_qualified_date}, ${sales_working_date}) ;;
-    filters: [cohort_swl_flag: "1"]
   }
 
   measure: swl_to_demo_day_diff {
-    group_label: "Averages"
+    group_label: "Funnel Steps Day Diff"
     label: "SWL to First Demo day diff"
-    description: "Average Number of days between Sales Working Date and First Demo Date. Only prospects that are swl'ed and had demo in the same month are taken into consideration."
+    description: "Average Number of days between Sales Working Date and First Demo Date."
     type: average
     value_format_name: decimal_1
     sql: DATEDIFF(day, ${sales_working_date}, ${demo_occurred_date}) ;;
-    filters: [cohort_demo_occurred_flag: "1"]
   }
 
   measure: demo_to_sqo_day_diff {
-    group_label: "Averages"
+    group_label: "Funnel Steps Day Diff"
     label: "First Demo to SQO day diff"
-    description: "Average Number of days between First Demo Date and Sales Qualified Opp Date. Only prospects that had demo and sqo'ed in the same month are taken into consideration."
+    description: "Average Number of days between First Demo Date and Sales Qualified Opp Date."
     type: average
     value_format_name: decimal_1
     sql: DATEDIFF(day, ${demo_occurred_date}, ${sales_qualified_date}) ;;
-    filters: [cohort_sqo_flag: "1"]
   }
 
   measure: sqo_to_closed_day_diff {
-    group_label: "Averages"
+    group_label: "Funnel Steps Day Diff"
     label: "SQL to Opp Closed day diff"
-    description: "Average Number of days between Sales Qualified Opportunity Date and Opp Closed Date. Only prospects that are sqo'ed and closed in the same month are taken into consideration."
+    description: "Average Number of days between Sales Qualified Opportunity Date and Opp Closed Date."
     type: average
     value_format_name: decimal_1
     sql: DATEDIFF(day, ${sales_qualified_date}, ${opportunity_close_date}) ;;
-    filters: [cohort_closed_flag: "1"]
   }
 
   measure: prospect_to_swl_day_diff {
-    group_label: "Averages"
+    group_label: "Funnel Steps Day Diff"
     label: "Prospect to SWL day diff"
-    description: "Average Number of days between Prospect Created Date and Sales Working Date. Only prospects that are created and swl'ed in the same month are taken into consideration."
+    description: "Average Number of days between Prospect Created Date and Sales Working Date."
     type: average
     value_format_name: decimal_1
     sql: DATEDIFF(day, ${prospect_created_date}, ${sales_working_date}) ;;
-    filters: [cohort_swl_flag: "1"]
   }
 
   measure: prospect_to_sqo_day_diff {
-    group_label: "Averages"
+    group_label: "Funnel Steps Day Diff"
     label: "Prospect to SQO day diff"
-    description: "Average Number of days between Prospect Created Date and Sales Qualified Opp Date. Only prospects that are created and sqo'ed in the same month are taken into consideration."
+    description: "Average Number of days between Prospect Created Date and Sales Qualified Opp Date."
     type: average
     value_format_name: decimal_1
     sql: DATEDIFF(day, ${prospect_created_date}, ${sales_qualified_date}) ;;
-    filters: [cohort_sqo_flag: "1"]
   }
 
   measure: mql_to_sqo_day_diff {
-    group_label: "Averages"
+    group_label: "Funnel Steps Day Diff"
     label: "MQL to SQO day diff"
-    description: "Average Number of days between Marketing Qualified Date and Sales Qualified Opp Date. Only prospects that are mql'ed and sqo'ed in the same month are taken into consideration."
+    description: "Average Number of days between Marketing Qualified Date and Sales Qualified Opp Date."
     type: average
     value_format_name: decimal_1
     sql: DATEDIFF(day, ${marketing_qualified_date}, ${sales_qualified_date}) ;;
-    filters: [cohort_sqo_flag: "1"]
   }
 
   measure: swl_to_sqo_day_diff {
-    group_label: "Averages"
+    group_label: "Funnel Steps Day Diff"
     label: "SWL to SQO day diff"
-    description: "Average Number of days between Sales Working Date and Sales Qualified Opp Date. Only prospects that are swl'ed and sqo'ed in the same month are taken into consideration."
+    description: "Average Number of days between Sales Working Date and Sales Qualified Opp Date."
     type: average
     value_format_name: decimal_1
     sql: DATEDIFF(day, ${sales_working_date}, ${sales_qualified_date}) ;;
-    filters: [cohort_sqo_flag: "1"]
   }
 }

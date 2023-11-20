@@ -860,14 +860,14 @@ Business Owner: abdur.siddiqui@deel.com.
 {% docs int_jira_deel_issues__gsc_weekly_score %}
 GSC Service Desk: Weekly Score -
 label: Weekly Score - 
-Source: JIRA  -('customfield_14014', 'customfield_14076') - 
+Source: JIRA  -('customfield_14014', 'customfield_14076', 'customfield_14126') - 
 Business Owner: abdur.siddiqui@deel.com.
 {% enddocs %}
 
 {% docs int_jira_deel_issues__gsc_weekly_score_week %}
 GSC Service Desk: For which week the score is provided -
 label: For which week the score is provided - 
-Source: JIRA  -('customfield_14015', 'customfield_14075') - 
+Source: JIRA  -('customfield_14015', 'customfield_14075', 'customfield_14127') - 
 Business Owner: abdur.siddiqui@deel.com.
 {% enddocs %}
 
@@ -927,17 +927,38 @@ Source: JIRA  - customfield_14082 -
 Business Owner: abdur.siddiqui@deel.com.
 {% enddocs %}
 
+{% docs int_jira_deel_issues__gsc_request_is_related_to %}
+GSC Service Desk: What your request is related to - 
+label: What your request is related to - 
+Source: JIRA  - customfield_12985 - 
+Business Owner: abdur.siddiqui@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__gsc_volumes_to_be_processed %}
+GSC Service Desk: Volumes to be processed  - 
+label: Volumes to be processed  - 
+Source: JIRA  - customfield_12986 - 
+Business Owner: abdur.siddiqui@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__gsc_contract_id %}
+GSC Service Desk: Contract ID  - 
+label: Contract ID  - 
+Source: JIRA  - customfield_11343 - 
+Business Owner: abdur.siddiqui@deel.com.
+{% enddocs %}
+
 {% docs int_jira_deel_issues__goisd_additional_score_1 %}
 GSC Service Desk: Additional Score 1 - 
 label: Additional Score 1 - 
-Source: JIRA  - customfield_14092 - 
+Source: JIRA  - customfield_14092, customfield_14124 - 
 Business Owner: abdur.siddiqui@deel.com.
 {% enddocs %}
 
 {% docs int_jira_deel_issues__goisd_additional_score_2 %}
 GSC Service Desk: Additional Score 2 - 
 label: Additional Score 2 - 
-Source: JIRA  - customfield_14095 - 
+Source: JIRA  - customfield_14095, customfield_14125 - 
 Business Owner: abdur.siddiqui@deel.com.
 {% enddocs %}
 

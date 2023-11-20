@@ -19,6 +19,7 @@
             ft.status,
             ft.type,
             ft.hrx_actionable_step,
+            ft.request_step__reason,
             fec.employment_country,
             fec.employee_profile_id,
             ft.desired_end_date,
@@ -42,7 +43,10 @@
             fc.contract_oid,
             fc.country,
             fc.contractor_profile_id,
+            ct.termination_reason,
+            fc.completion_date,
             ct.is_addressable,
+            fc.is_shielded,
             ct.created_at
         from
             {{ ref('contract_terminations') }} as ct
@@ -145,6 +149,17 @@
         qualify row_number() over (partition by cs.contract_id order by cs.dbt_valid_from) = 1
     ),
 
+    organization_churn_and_return as (
+        select distinct
+            organization_id,
+            (replace(analysed_month,'-') || organization_id)::int as tech_id, -- due to snapshot having tech id as int, we utilize this field as a unique identifier
+            analysed_month,
+            organization_activity_type,
+            prev_org_churn_month
+        from {{ ref('churn_and_retention') }}
+        where organization_activity_type = 'return after churn'
+    ),
+
     -----------------------
     -----------------------
 
@@ -162,10 +177,80 @@
                 'Date Requested', it.created_at::date,
                 'Country', it.country,
                 'Contractor Profile ID', it.contractor_profile_id,
-                'Contract OID', it.contract_oid
+                'Contract OID', it.contract_oid,
+                'Termination Reason', it.termination_reason,
+                'Completion Date', it.completion_date
             ) as meta_data
         from ic_terminations as it
-        where it.is_addressable = true
+        where
+            it.is_addressable = true
+            and it.is_shielded = false
+
+        union all
+
+        select
+            'IC Non-Addressable Termination Requested' as event,
+            it.created_at::timestamp_tz as timestamp,
+            it.organization_id,
+            it.profile_id,
+            it.tech_id,
+            'https://admin.deel.network/contracts/' || it.contract_oid || '/profile' as admin_link,
+            object_construct(
+                'Date Requested', it.created_at::date,
+                'Country', it.country,
+                'Contractor Profile ID', it.contractor_profile_id,
+                'Contract OID', it.contract_oid,
+                'Termination Reason', it.termination_reason,
+                'Completion Date', it.completion_date
+            ) as meta_data
+        from ic_terminations as it
+        where
+            it.is_addressable = false
+            and it.is_shielded = false
+
+        union all
+
+        select
+            'Shield Addressable Termination Requested' as event,
+            it.created_at::timestamp_tz as timestamp,
+            it.organization_id,
+            it.profile_id,
+            it.tech_id,
+            'https://admin.deel.network/contracts/' || it.contract_oid || '/profile' as admin_link,
+            object_construct(
+                'Date Requested', it.created_at::date,
+                'Country', it.country,
+                'Contractor Profile ID', it.contractor_profile_id,
+                'Contract OID', it.contract_oid,
+                'Termination Reason', it.termination_reason,
+                'Completion Date', it.completion_date
+            ) as meta_data
+        from ic_terminations as it
+        where
+            it.is_addressable = true
+            and it.is_shielded = true
+
+        union all
+
+        select
+            'Shield Non-Addressable Termination Requested' as event,
+            it.created_at::timestamp_tz as timestamp,
+            it.organization_id,
+            it.profile_id,
+            it.tech_id,
+            'https://admin.deel.network/contracts/' || it.contract_oid || '/profile' as admin_link,
+            object_construct(
+                'Date Requested', it.created_at::date,
+                'Country', it.country,
+                'Contractor Profile ID', it.contractor_profile_id,
+                'Contract OID', it.contract_oid,
+                'Termination Reason', it.termination_reason,
+                'Completion Date', it.completion_date
+            ) as meta_data
+        from ic_terminations as it
+        where
+            it.is_addressable = false
+            and it.is_shielded = true
 
         union all
 
@@ -179,10 +264,11 @@
             object_construct(
                 'Date Requested', et.created_at::date,
                 'Desired End Date', et.desired_end_date::date,
-                'Ending Type', et.type,
                 'Country', et.employment_country,
                 'Employee Profile ID', et.employee_profile_id,
-                'Contract OID', et.contract_oid
+                'Contract OID', et.contract_oid,
+                'Ending Type', et.type,
+                'Termination Reason', et.request_step__reason
             ) as meta_data
         from eor_terminations as et
         where et.is_addressable = true
@@ -190,7 +276,7 @@
         union all
 
         select
-            'EOR Termination Requested' as event,
+            'EOR Non-Addressable Termination Requested' as event,
             et.created_at::timestamp_tz as timestamp,
             et.organization_id,
             et.profile_id,
@@ -199,12 +285,14 @@
             object_construct(
                 'Date Requested', et.created_at::date,
                 'Desired End Date', et.desired_end_date::date,
-                'Ending Type', et.type,
                 'Country', et.employment_country,
                 'Employee Profile ID', et.employee_profile_id,
-                'Contract OID', et.contract_oid
+                'Contract OID', et.contract_oid,
+                'Ending Type', et.type,
+                'Termination Reason', et.request_step__reason
             ) as meta_data
         from eor_terminations as et
+        where et.is_addressable = false
 
         union all
 
@@ -458,6 +546,21 @@
         where
             eag.contract_type = 'employee'
             and eag.status = 'waiting_for_employee_sign'
+
+        union all
+
+        select
+            'Organization Return After Churn' as event,
+            ocr.analysed_month::timestamp_tz as timestamp,
+            ocr.organization_id,
+            null as profile_id,
+            ocr.tech_id,
+            'https://admin.deel.network/organizations/' || ocr.organization_id || '/overview' as admin_link,
+            object_construct(
+                'Returning Month', ocr.analysed_month,
+                'Previous Churn Month', ocr.prev_org_churn_month
+            ) as meta_data
+        from organization_churn_and_return as ocr
     )
 
     select

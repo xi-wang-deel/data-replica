@@ -37,6 +37,12 @@ view: fact_payment_requests {
     sql: ${TABLE}."CURRENCY" ;;
   }
 
+  dimension: payout_type {
+    type: string
+    description: "Specifies payout type: net salary or off-cycle or liabilities"
+    sql: ${TABLE}."PAYOUT_TYPE" ;;
+  }
+
   dimension: debtor_provider {
     type: string
     sql: ${TABLE}."DEBTOR_PROVIDER" ;;

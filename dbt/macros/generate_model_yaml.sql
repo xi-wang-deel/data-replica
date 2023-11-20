@@ -52,7 +52,7 @@
     "Connectivity & Fintech": "C05BE04PLTF",
     "Payroll": "C05BGTUMZ9Q",
     "EOR": "C05C6K760TA",
-    "Contractors": "C05BA8N8F70",
+    "Contractors": "C0609TD9C6N",
     "GTM Analytics": "C04SEHYPA85",
     "GTM Tracking": "C05BNFY5JBW"
 } %}

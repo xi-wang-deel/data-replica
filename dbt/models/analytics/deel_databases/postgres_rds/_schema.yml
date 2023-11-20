@@ -1007,63 +1007,6 @@ models:
       - name: is_favorite
         description: "indicates if the report has been favorited by the client"
 
-  - name: dim_equities
-    description: "Table with all equities offered, granted or vested in Admin"
-    columns:
-      - name: equity_id
-        description: "Primary key"
-        tests:
-          - unique
-          - not_null
-
-      - name: client_id
-        description: "Link to client profile id"
-
-      - name: contractor_id
-        description: "Link to contractor profile id"
-
-      - name: contract_id
-        description: "Link to contract id"
-
-      - name: team_id
-        description: "Link to team id"
-
-      - name: organization_id
-        description: "Link to organization id"
-
-      - name: legal_entity_id
-        description: "Link to LE id"
-
-      - name: entity_name
-        description: "Shows the Legal Entity Name"
-
-      - name: currency
-        description: "Shows the grant currency"
-
-      - name: status
-        description: "Shows the grant status (new/granted)"
-
-      - name: amount
-        description: "Shows the grant amount"
-
-      - name: stocks_number
-        description: "Shows the nominal stock amount"
-
-      - name: created_at
-        description: "Timestamp with equity creation"
-
-      - name: granted_at
-        description: "Timestamp with grant starting point"
-
-      - name: vesting_started_at
-        description: "Timestamp with vesting starting point "
-
-      - name: vesting_total_months
-        description: "Shows the vesting necessary months to get the total grant"
-
-      - name: vesting_cliff_months
-        description: "Shows the necessary minimum period to reach for the first part of the grant to be given"
-
   - name: dim_legal_entity
     description: |
       Owner: Penko Atanaschev
@@ -1131,6 +1074,10 @@ models:
       - name: account_id
         description: |
           {{ doc("stg_salesforce_deel_accounts__account_id") }}
+
+      - name: creator_profile_id
+        description: |
+          {{ doc("deel_public_organization__creatorid") }}
 
       - name: owner_id
         description: |
@@ -1346,6 +1293,14 @@ models:
         description: |
           {{ doc("dim_organization__count_milestone_contracts_active") }}
 
+      - name: count_countries_five_eor
+        description: |
+          {{ doc("dim_organization__count_countries_five_eor") }}
+
+      - name: count_countries_three_eor
+        description: |
+          {{ doc("dim_organization__count_countries_three_eor") }}                
+
       - name: ever_had_integration
         description: "True if organization has ever 1+ integrations, but it could be deleted."
 
@@ -1398,6 +1353,9 @@ models:
         description: ''
 
       - name: total_contracts_ever_w_work_visa
+        description: ''
+
+      - name: total_contracts_ever_w_bgc
         description: ''
 
       - name: sum_expected_contractors
@@ -1556,20 +1514,25 @@ models:
       - name: has_insights_enabled
         description: "True if organization has Deel Insights feature enabled on Platform"
 
-      - name: is_deel_hr_enabled
-        description: "True if organization has Deel HR enabled on Platform, as displayed in Product Activation tab in Admin"
-
-      - name: is_global_payroll_enabled
-        description: "True if organization has Global Payroll enabled on Platform, as displayed in Product Activation tab in Admin"
-
       - name: is_deel_engage_enabled
         description: "True if organization has Deel Engage enabled on Platform, as displayed in Product Activation tab in Admin"
 
+      - name: is_deel_hr_enabled
+        description: |
+          {{ doc("int_product_usage__product_activation__is_deel_hr_enabled") }}
+
+      - name: is_global_payroll_enabled
+        description: |
+          {{ doc("int_product_usage__product_activation__is_global_payroll_enabled") }}
+
       - name: is_deel_peo_enabled
-        description: "True if organization has PEO enabled on Platform, as displayed in Product Activation tab in Admin"
+        description: |
+          {{ doc("int_product_usage__product_activation__is_deel_peo_enabled") }}
 
       - name: is_deel_shield_enabled
-        description: "True if organization has Shield enabled on Platform, as displayed in Product Activation tab in Admin"
+        description: |
+          {{ doc("int_product_usage__product_activation__is_deel_shield_enabled") }}
+
 
       - name: is_fake_org
         description: "True/False - organizations with revenue generated only in one month, lower than $10, from domains listed by Shuo"
@@ -1686,6 +1649,10 @@ models:
         tests:
           - unique
           - not_null
+
+      - name: profile_uuid
+        description: |
+          {{ doc("deel_public_profile__profile_uuid") }}
 
       - name: user_id
         description: "Id of the user to which the profile belongs to"
@@ -1938,6 +1905,10 @@ models:
         tests:
           - unique
           - not_null
+
+      - name: user_uuid
+        description: |
+          {{ doc("deel_public_users__user_uuid") }}
 
       - name: email
         description: "Email of the user"
@@ -2427,3 +2398,117 @@ models:
       - name: is_issued_via_interface
         description: |
           {{ doc("stg_deel_public__invoicing_service_invoices__is_issued_via_interface") }}
+
+  - name: fact_poa_verifications
+
+    description: |
+      Data Owner: Elijah Evans, Platform Team
+
+      Slack Channel ID: C053J8H89K2
+
+      DEV Owner: Platform Engineering
+
+      Model Description: This model saves the results of proof of address verification process.    
+
+    columns:
+      - name: poa_verification_id
+        description: |
+          {{ doc("fact_poa_verifications__poa_verification_id") }}
+        tests:
+          - not_null
+          - unique
+
+      - name: profile_id
+        description: |
+          {{ doc("fact_poa_verifications__profile_id") }}
+        tests:
+          - not_null
+          - unique
+
+      - name: status
+        description: |
+          {{ doc("fact_poa_verifications__status") }}
+
+      - name: rejection_reasons
+        description: |
+          {{ doc("fact_poa_verifications__rejection_reasons") }}
+
+      - name: rejection_comment
+        description: |
+          {{ doc("fact_poa_verifications__rejection_comment") }}
+
+      - name: verifier_error
+        description: |
+          {{ doc("fact_poa_verifications__verifier_error") }}
+
+      - name: billing_country
+        description: |
+          {{ doc("fact_poa_verifications__billing_country") }}
+
+      - name: billing_state
+        description: |
+          {{ doc("fact_poa_verifications__billing_state") }}
+
+      - name: created_at
+        description: |
+          {{ doc("fact_poa_verifications__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("fact_poa_verifications__updated_at") }}
+
+      - name: completed_at
+        description: |
+          {{ doc("fact_poa_verifications__completed_at") }}
+
+      - name: personal_info
+        description: |
+          {{ doc("fact_poa_verifications__personal_info") }}
+
+      - name: billing_address
+        description: |
+          {{ doc("fact_poa_verifications__billing_address") }}
+
+      - name: created_date_category
+        description: |
+          {{ doc("fact_poa_verifications__created_date_category") }}
+
+  - name: dim_organization_settings
+    description:  |
+        Data Owner: Orest Tokovenko, Platform & HR
+        Slack Channel ID: C05B5SLE8CX
+        Dev Owner: None
+
+        This table stores settings for the organization
+
+    columns:
+      - name: organization_settings_id
+        description: |
+          {{ doc("dim_organization_settings__organization_settings_id") }}
+        tests:
+          - not_null
+          - unique
+
+      - name: organization_id
+        description: |
+          {{ doc("dim_organization_settings__organization_id") }}
+
+      - name: key
+        description: |
+          {{ doc("dim_organization_settings__key") }}
+
+      - name: value
+        description: |
+          {{ doc("dim_organization_settings__value") }}
+
+      - name: created_at
+        description: |
+          {{ doc("dim_organization_settings__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("dim_organization_settings__updated_at") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("dim_organization_settings___fivetran_synced") }}

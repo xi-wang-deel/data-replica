@@ -1,0 +1,22 @@
+-- stg_google_sheets_deel__paid_platforms_campaign_name_mapping.sql
+
+{{ config(
+    materialized = 'view',
+    schema = 'google_sheets_deel',
+    tags = ['daily']
+) }}
+
+with final as (
+    select
+        -- Timestamps
+        -- Strings
+        utm_medium,
+        utm_source,
+        listicle_name,
+        campaign_name
+    from
+        {{ source('google_sheets', 'paid_platforms_campaign_name_mapping') }}
+)
+
+select *
+from final

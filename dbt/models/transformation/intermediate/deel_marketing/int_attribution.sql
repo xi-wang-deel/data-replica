@@ -71,9 +71,11 @@ select
     opportunities.sales_qualified,
     opportunities.closed_won,
     prospects.downloads,
-    opportunities.forecasted_revenue_total,
-    opportunities.forecasted_revenue_closed_won,
+    opportunities.pipeline_arr_generated,
+    opportunities.pipeline_arr_open,
+    opportunities.closed_won_arr_forecast,
     opportunities.realized_revenue,
+    opportunities.estimated_sqo_arr_forecast,
 
     -- Timestamps
     prospects.touched_at,

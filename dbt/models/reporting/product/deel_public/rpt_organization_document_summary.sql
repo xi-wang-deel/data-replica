@@ -40,7 +40,8 @@ final as (
         sd.total_submitted_documents,
         sd.total_approved_documents,
         rd.total_required_documents,
-        coalesce(sd.total_submitted_documents = rd.total_required_documents, false) as are_all_documents_submitted,
+        -- this is is not accurate because the document ids are not unique per document and can result in there being more submitted documents than required documents
+        -- coalesce(sd.total_submitted_documents = rd.total_required_documents, false) as are_all_documents_submitted,
         coalesce(sd.total_approved_documents = rd.total_required_documents, false) as are_all_documents_approved
     from
         submitted_documents as sd

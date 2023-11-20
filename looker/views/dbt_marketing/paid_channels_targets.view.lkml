@@ -70,6 +70,12 @@ view: paid_channels_targets {
     value_format_name: decimal_0
   }
 
+  measure: mql_target {
+    type: sum
+    sql:${TABLE}."MQL_TARGET" ;;
+    value_format_name: decimal_0
+  }
+
   measure: sqo_target {
     type: sum
     sql:${TABLE}."SQO_TARGET" ;;

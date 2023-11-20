@@ -48,19 +48,5 @@ view: +rpt_organization_document_summary {
     description: "Measure for the Number of Approved Documents"
   }
 
-  measure: number_organizations_all_documents_submitted {
-    type: count_distinct
-    sql: case when ${are_all_documents_submitted} = true then ${organization_id} end ;;
-    drill_fields: [detail*]
-    description: "Measure for the Number of Organizations that have submitted all documents"
-  }
-
-  measure: number_organizations_all_documents_approved {
-    type: count_distinct
-    sql: case when ${are_all_documents_approved} = true then ${organization_id} end ;;
-    drill_fields: [detail*]
-    description: "Measure for the Number of Organizations that have submitted all documents and they got approved"
-  }
-
 
 }

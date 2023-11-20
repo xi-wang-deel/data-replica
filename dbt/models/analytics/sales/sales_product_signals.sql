@@ -36,10 +36,7 @@ organizations as ( -- get organization and salesforce data
 active_contracts as (
     select *
     from contracts
-    where
-        client_signed_at is not null
-        and contractor_signed_at is not null
-        and completed_at is null
+    where is_active_now = true
 ),
 
 -- (signal 2-3.i)
@@ -51,10 +48,10 @@ ic_contract_job_title as (
         employee_or_contractor_name as ic_contractor_name,
         job_title_id as ic_job_title_id,
         lower(regexp_substr(job_title_name, '\\w+(\\s+\\w+)?')) as clean_ic_job_title_name,
-        greatest(contractor_signed_at, client_signed_at) as ic_activated_at
+        activated_at as ic_activated_at
     from active_contracts
     where
-        contract_type in ('ongoing_time_based', 'payg_milestones', 'payg_tasks', 'pay_as_you_go_time_based')
+        contract_type_main = 'ic'
         and not is_shielded
 ),
 
@@ -67,7 +64,7 @@ eor_contract_job_title as (
         employee_or_contractor_name as eor_employee_name,
         job_title_id as eor_job_title_id,
         lower(regexp_substr(job_title_name, '\\w+(\\s+\\w+)?')) as eor_job_title_name,
-        greatest(contractor_signed_at, client_signed_at) as eor_activated_at
+        activated_at as eor_activated_at
     from active_contracts
     where contract_type in ('eor')
 ),
@@ -83,14 +80,13 @@ org_first_ic_contract_per_country as (
         created_at as first_ic_created_at,
         completed_at as first_ic_completed_at,
         is_shielded as first_ic_is_shielded,
-        count(distinct country) over(partition by organization_id) as org_ic_countries
+        count(distinct country) over (partition by organization_id) as org_ic_countries
     from contracts
     where
-        contract_type in ('ongoing_time_based', 'payg_milestones', 'payg_tasks', 'pay_as_you_go_time_based')
-        and client_signed_at is not null
-        and contractor_signed_at is not null
-    group by 1,2,3,4,5,6,7,8
-    qualify row_number() over(partition by organization_id, country order by created_at asc) = 1
+        contract_type_main = 'ic'
+        and activated_at is not null
+    group by 1, 2, 3, 4, 5, 6, 7, 8
+    qualify row_number() over (partition by organization_id, country order by created_at asc) = 1
     order by 1
 ),
 
@@ -109,10 +105,11 @@ ic_contracts_active_more_2yr as (
         count(distinct contract_id) as unit_ct,
         listagg(distinct concat(contract_oid, ': ', employee_or_contractor_name), ', ') as unit_details
     from active_contracts
-    where contract_type in ('ongoing_time_based', 'payg_milestones', 'payg_tasks', 'pay_as_you_go_time_based')
-        and not is_shielded
-        and datediff('day', greatest(contractor_signed_at, client_signed_at), current_date()) > 365
-    group by 1,2,3
+    where
+        contract_type_main = 'ic'
+        and is_shielded = false
+        and datediff('day', activated_at, current_date()) > 365
+    group by 1, 2, 3
 ),
 
 -- signal 2
@@ -123,16 +120,25 @@ ic_eor_active_same_job_title as (
         'IC-EOR same job title' as signal_name,
         {{ dbt_utils.surrogate_key(['signal_name']) }} as signal_id,
         count(*) as unit_ct,
-        concat('IC: ', listagg(distinct concat(c.ic_contract_oid, ': ', initcap(c.ic_contractor_name)), ', '), '| EOR: ', listagg(distinct concat(e.eor_contract_oid, ': ', initcap(e.eor_employee_name)), ', ')) as unit_details
+        concat(
+            'IC: ', listagg(
+                distinct concat(c.ic_contract_oid, ': ', initcap(c.ic_contractor_name)),
+                ', '
+            ),
+            '| EOR: ', listagg(
+                distinct concat(e.eor_contract_oid, ': ', initcap(e.eor_employee_name)),
+                ', '
+            )
+        ) as unit_details
     from
         ic_contract_job_title as c
         inner join eor_contract_job_title as e
             on c.organization_id = e.organization_id
-    where c.ic_job_title_id = e.eor_job_title_id
+    where
+        c.ic_job_title_id = e.eor_job_title_id
         or c.clean_ic_job_title_name = e.eor_job_title_name
-    group by 1,2,3
+    group by 1, 2, 3
 ),
-
 
 -- signal 3
 -- IC-EOR same job title and country: identifying organizations that have 1 active IC contract and 1 active EOR contract sharing the same title in the same contract country.
@@ -142,13 +148,24 @@ ic_eor_active_same_job_title_same_country as (
         'IC-EOR same job title and country' as signal_name,
         {{ dbt_utils.surrogate_key(['signal_name']) }} as signal_id,
         count(*) as unit_ct,
-        concat('IC: ', listagg(distinct concat(c.ic_contract_oid, ': ', initcap(c.ic_contractor_name)), ', '), '| EOR: ', listagg(distinct concat(e.eor_contract_oid, ': ', initcap(e.eor_employee_name)), ', ')) as unit_details
+        concat(
+            'IC: ', listagg(
+                distinct concat(c.ic_contract_oid, ': ', initcap(c.ic_contractor_name)),
+                ', '
+            ),
+            '| EOR: ', listagg(
+                distinct concat(e.eor_contract_oid, ': ', initcap(e.eor_employee_name)),
+                ', '
+            )
+        ) as unit_details
     from
         ic_contract_job_title as c
         inner join eor_contract_job_title as e
-            on c.organization_id = e.organization_id
-            and c.ic_contract_country = e.eor_contract_country
-    where c.ic_job_title_id = e.eor_job_title_id
+            on
+                c.organization_id = e.organization_id
+                and c.ic_contract_country = e.eor_contract_country
+    where
+        c.ic_job_title_id = e.eor_job_title_id
         or c.clean_ic_job_title_name = e.eor_job_title_name
     group by 1
 ),
@@ -163,7 +180,8 @@ org_expansion as (
         count(distinct country) as unit_ct,
         listagg(distinct country_first_ic_contract_oid_contractor_name, '; ') as unit_details
     from org_first_ic_contract_per_country
-    where org_ic_countries > 1
+    where
+        org_ic_countries > 1
         and first_ic_created_at > current_date() - interval '6 months'
         and first_ic_completed_at is null
         and not first_ic_is_shielded
@@ -183,8 +201,9 @@ org_has_active_contractor_with_pto as (
         active_contracts as c
         inner join {{ ref('stg_deel_public__timeoffs') }} as t
             on c.contract_id = t.contract_id
-    where c.contract_type in ('ongoing_time_based', 'payg_milestones', 'payg_tasks', 'pay_as_you_go_time_based')
-        and not c.is_shielded
+    where
+        c.contract_type_main = 'ic'
+        and c.is_shielded = false
     group by 1
 ),
 

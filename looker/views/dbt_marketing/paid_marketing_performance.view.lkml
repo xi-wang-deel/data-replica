@@ -128,6 +128,17 @@ view: paid_marketing_performance {
     sql: ${TABLE}."ISO_COUNTRY_CODE_2" ;;
   }
 
+  dimension: combo_region_tier {
+    label: "Region Tier Combo"
+    description: "This combo dimension uses prospect region tier for cost by country breakdown provided paid channels and it uses campaign region tier for others."
+    type: string
+    sql: case
+          when ${dim_country.region_tier} is not null then ${dim_country.region_tier}
+          when ${marketing_campaigns.campaign_region} = 'ww' then upper(${marketing_campaigns.campaign_region})
+          else upper(concat(${marketing_campaigns.campaign_region}, '-', ${marketing_campaigns.campaign_tier}))
+        end ;;
+  }
+
   dimension: mtd_flag  {
     type: yesno
     hidden: yes
@@ -474,13 +485,40 @@ view: paid_marketing_performance {
     filters: [mtd_flag: "yes"]
   }
 
-  measure: forecasted_revenue {
-    label: "$ Forecasted Revenue"
-    description: "Forecasted revenue based on estimates by Deel's Sales team at opportunity creation (sum of unit prices of opportunity line items)"
+  measure: pipeline_arr_generated {
+    label: "$ Pipeline ARR Generated"
+    description: "Forecasted revenue based on estimates by Deel's Sales team at opportunity creation (sum of unit prices of opportunity line items) - All opportunities except Pre-qual"
     group_label: "Revenues"
     type: sum
-    sql:${TABLE}."FORECASTED_REVENUE" ;;
-    value_format_name: usd
+    sql:${TABLE}."PIPELINE_ARR_GENERATED" ;;
+    value_format_name: usd_0
+  }
+
+  measure: pipeline_arr_open {
+    label: "$ Pipeline ARR Open"
+    description: "Forecasted revenue based on estimates by Deel's Sales team at opportunity creation (sum of unit prices of opportunity line items) - Open opportunities(not Closed or Pre-qual)"
+    group_label: "Revenues"
+    type: sum
+    sql:${TABLE}."PIPELINE_ARR_OPEN";;
+    value_format_name: usd_0
+  }
+
+  measure: closed_won_arr_forecast {
+    label: "$ Forecasted Closed Won ARR"
+    description: "Forecasted revenue based on estimates by Deel's Sales team at opportunity creation (sum of unit prices of opportunity line items) - Only Closed Won opportunities"
+    group_label: "Revenues"
+    type: sum
+    sql:${TABLE}."CLOSED_WON_ARR_FORECAST" ;;
+    value_format_name: usd_0
+  }
+
+  measure: estimated_sqo_arr_forecast {
+    label: "$ Estimated ARR Forecast"
+    description: "An estimate for Closed Won ARR Forecast, based on historic values for conversion from SQO to Closed Won"
+    group_label: "Revenues"
+    type: sum
+    sql: ${TABLE}."ESTIMATED_SQO_ARR_FORECAST" ;;
+    value_format_name: usd_0
   }
 
   ######################
@@ -897,6 +935,14 @@ view: paid_marketing_performance {
     group_label: "Ratios"
     type: number
     sql: 1.0 * ${d_num_sales_working} / nullif(${d_num_marketing_qualified}, 0) ;;
+    value_format_name: percent_2
+  }
+
+  measure: mql_to_demo_occurred {
+    label: "% MQL to Demo Occurred"
+    group_label: "Ratios"
+    type: number
+    sql: 1.0 * ${d_num_demo_occurred} / nullif(${d_num_marketing_qualified}, 0) ;;
     value_format_name: percent_2
   }
 

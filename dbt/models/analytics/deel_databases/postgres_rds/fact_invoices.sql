@@ -103,8 +103,6 @@ with final as (
         invoices.outstanding_balance_payment_id,
         invoices.transformed_contractor_profile_id,
         invoices.transformed_client_profile_id,
-        invoices.tms_vs_invoice_lc_amount_delta,
-        invoices.tms_vs_invoice_lc_amount_check_category,
 
         -- Deel Internal Fees aggregated by type
         invoices.total_saas_fee_local_currency,

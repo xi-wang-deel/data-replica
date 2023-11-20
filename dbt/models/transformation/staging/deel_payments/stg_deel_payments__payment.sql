@@ -10,7 +10,8 @@
 with temp_removal as (
     select *
     from {{ source('deel_payments', 'payment') }}
-    where id not in (3713733, 3908568) -- causing an issue on 10/9 and 11/8 after column converted to varchar -- todo: revisit why change occurred and alter downstream models
+    where
+        id not in (3713733, 3908568) -- causing an issue on 10/9 and 11/8 after column converted to varchar -- todo: revisit why change occurred and alter downstream models
 ),
 
 final as (

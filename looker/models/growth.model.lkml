@@ -268,6 +268,21 @@ explore: gtm_funnel_action_date {
   }
 }
 
+explore: salesforce_referrals {
+  join: current_owner {
+    from: salesforce_users_daily
+    relationship: many_to_one
+    sql_on: ${salesforce_referrals.owner_id} = ${current_owner.user_id}
+      and ${current_owner.partition_date} = ${current_owner.max_partition_date} ;;
+  }
+  join: csm_owner_referral_creation {
+    from: salesforce_users_daily
+    relationship: many_to_one
+    sql_on: ${salesforce_referrals.owner_id} = ${csm_owner_referral_creation.user_id}
+      and ${csm_owner_referral_creation.partition_date} = ${csm_owner_referral_creation.max_partition_date} ;;
+  }
+}
+
 explore: multi_channel_overview_country_dashboard {}
 
 explore: paid_ads_performance {}
@@ -315,7 +330,8 @@ explore: tmp_salesforce_activities {
   join: sdr_owner {
     from: salesforce_users_daily
     relationship: many_to_one
-    sql_on: ${salesforce_accounts.sdr_owner_id} = ${sdr_owner.user_id} ;;
+    sql_on: ${salesforce_accounts.sdr_owner_id} = ${sdr_owner.user_id}
+      and ${sdr_owner.partition_date} = current_date -1;;
   }
 }
 

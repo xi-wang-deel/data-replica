@@ -4,7 +4,7 @@
     materialized = 'table',
     schema = 'product',
     unique_key = 'organization_id',
-    tags = ['daily', 'product'],
+    tags = ['hourly', 'product'],
 ) }}
 
 with active_contracts as (
@@ -15,28 +15,114 @@ with active_contracts as (
         contract.contract_type_main,
         contract.contract_type_group,
         contract.team_id,
-        contract.organization_id
+        contract.organization_id,
+        contract.is_shielded,
+        contract.has_background_check,
+        eor_contract.eor_contract_id
     from {{ ref('int_contracts') }} as contract
+        left join {{ ref('stg_deel_public__eor_contracts') }} as eor_contract
+            on contract.contract_id = eor_contract.contract_id
     where contract.is_active_now = true
 ),
 
-all_organizations as (
-    select
-        bo.organization_id,
-        bo.legal_company_name_clean,
-        bo.organization_admin_emails,
-        sfaa.company_size_segment,
-        sfaa.company_segment,
-        sfaa.account_csm_segment,
-        sfaa.industry
+-----------------------------------------
+-- FEATURES ON ORGANIZATION LEVEL
+-----------------------------------------
 
-    from {{ ref('base_organization') }} as bo
-        left join {{ ref('stg_deel_public__salesforce_accounts') }} as sfa
-            on bo.organization_id = sfa.organization_id
-        left join {{ ref('active_salesforce_accounts') }} as sfaa
-            on sfa.sf_account_id = sfaa.account_id
+---- WORKFLOWS
+workflows_per_org as (
+    select
+        organization_id,
+        count(distinct hris_workflow_id) as total_active_workflows
+    from {{ ref('stg_deel_public__hris_workflows') }}
+    where is_active = true
+    group by 1
 ),
 
+
+---- ORG_CHART
+org_chart_and_deel_hr_per_org as (
+    select
+        organization_id,
+        org_chart_threshold_reached_date is not null as is_org_chart_adopted,
+        setup_date is not null as is_deel_hr_adopted
+    from {{ ref('deel_hr_activation') }}
+),
+
+---- ROLES
+roles_cte1 as (
+    select
+        profile_id,
+        organization_id,
+        'team_role' as role_type,
+        role
+    from {{ ref('dim_team_profiles') }}
+    group by 1, 2, 3, 4
+
+    union all
+
+    select
+        profile_id,
+        organization_id,
+        'org_role' as role_type,
+        role
+    from {{ ref('dim_organization_profiles') }}
+    group by 1, 2, 3, 4
+),
+
+roles_cte2 as (
+    select
+        organization_id,
+        profile_id,
+        listagg(iff(role_type = 'org_role', role, null), ',') as org_roles,
+        listagg(iff(role_type = 'team_role', role, null), ',') as team_roles,
+        org_roles ilike '%ORGANIZATION_ADMIN%' as is_org_admin,
+        team_roles ilike '%ADMIN%' and org_roles not ilike '%ORGANIZATION_ADMIN%' as is_team_admin,
+        org_roles not ilike '%ORGANIZATION_ADMIN%' and team_roles not ilike '%ADMIN%' as is_other_non_admin_role
+    from
+        roles_cte1
+    group by 1, 2
+),
+
+roles_per_org as (
+    select
+        organization_id,
+        count(distinct case when is_org_admin = true then profile_id end) as profiles_with_org_admin_role,
+        count(distinct case when is_team_admin = true then profile_id end) as profiles_with_team_admin_role,
+        count(distinct case when is_other_non_admin_role = true then profile_id end) as profiles_with_non_admin_role
+    from
+        roles_cte2
+    group by 1
+),
+
+
+-----------------------------------------
+-- FEATURES ON CONTRACT LEVEL
+-----------------------------------------
+
+---- EQUIPMENT
+equipments_per_contract as (
+    select
+        any_equipment_contract_id as contract_id,
+        count(distinct any_equipment_id) as number_of_equipments
+
+    from {{ ref('int_equipment_activity') }}
+    where date = current_date()
+    group by 1
+),
+
+---- AUTOPAY
+autopay_per_team as (
+    select
+        team.team_id,
+        team.is_auto_pay_enabled
+    from
+        {{ ref('base_team') }} as team
+    where
+        team.is_auto_pay_enabled = true
+),
+
+---- DOCUMENTS
 documents_engagement as (
     -- submissions
     select
@@ -59,53 +145,6 @@ documents_engagement as (
     from {{ ref('stg_deel_public__worker_document_acknowledgements') }}
 ),
 
-
-
------------------------------------------
--- features per org level
------------------------------------------
-workflows_per_org as (
-    select
-        organization_id,
-        count(distinct hris_workflow_id) as total_active_workflows
-    from {{ ref('stg_deel_public__hris_workflows') }}
-    where is_active = true
-    group by 1
-),
-
-org_chart_and_deel_hr_per_org as (
-    select
-        organization_id,
-        org_chart_threshold_reached_date is not null as is_org_chart_adopted,
-        setup_date is not null as is_deel_hr_adopted
-    from {{ ref('deel_hr_activation') }}
-),
-
-
------------------------------------------
--- features per contract level
------------------------------------------
-
-equipments_per_contract as (
-    select
-        any_equipment_contract_id as contract_id,
-        count(distinct any_equipment_id) as number_of_equipments
-
-    from {{ ref('int_equipment_activity') }}
-    where date = current_date()
-    group by 1
-),
-
-autopay_per_team as (
-    select
-        team.team_id,
-        team.is_auto_pay_enabled
-    from
-        {{ ref('base_team') }} as team
-    where
-        team.is_auto_pay_enabled = true
-),
-
 documents_engagement_per_contract as (
     select
         coalesce(ec.contract_id, c.contract_id) as contract_id,
@@ -116,75 +155,287 @@ documents_engagement_per_contract as (
         left join {{ ref('stg_deel_public__eor_contracts') }} as ec
             on c.contract_id = ec.employee_contract_id and c.contract_type = 'employee'
         inner join documents_engagement as de
-            on p.profile_id = de.profile_id and de.days_since_last_engagement <= 90
+            on p.profile_id = de.profile_id --and de.days_since_last_engagement <= 90
+    group by 1
+),
+
+-- TRAVEL INSURANCE
+travel_insurance_per_profile as (
+    select
+        hris_profile_id,
+        count(distinct travel_insurance_id) as count_travel_insurances
+    from {{ ref('stg_deel_public__travel_insurances') }}
+    where
+        status in ('PENDING', 'ACTIVE')
+        and pricing_plan != 'FREE' -- exclude all free plans that we offer with mobility
+    group by 1
+),
+
+-- EXPENSES
+expenses_per_contract as (
+    select
+        eor_contract_id,
+        count(distinct adjustment_request_id) as count_expenses
+    from {{ ref('int_eor_adjustment_requests') }}
+    where
+        payroll_report_column_system_name = 'EXPENSE'
+        and created_at >= current_date() - interval '3 months'
+    group by 1
+),
+
+-----------------------------------------
+-- INTEGRATIONS
+-----------------------------------------
+integrations_per_org as (
+    select
+        organization_id::int as organization_id,
+        count(distinct case when category = 'ats' then integration_id end) as count_active_ats_integrations,
+        count(distinct case when category = 'bookkeeping' then integration_id end) as count_active_bookkeeping_integrations,
+        count(distinct case when category = 'calendar' then integration_id end) as count_active_calendar_integrations,
+        count(distinct case when category = 'company communications' then integration_id end) as count_active_company_communications_integrations,
+        count(distinct case when category = 'expense management' then integration_id end) as count_active_expense_management_integrations,
+        count(distinct case when category = 'hris' then integration_id end) as count_active_hris_integrations,
+        count(distinct case when category = 'sso' then integration_id end) as count_active_sso_integrations
+
+    from {{ ref('int_integrations') }}
+    where
+        activated_at <= current_date()
+        and deleted_at is null
     group by 1
 ),
 
 
 -----------------------------------------
--- aggregates
+-- AGGREGATES
 -----------------------------------------
+aggregates_contract_level as (
+    select
+    -- MAIN INFO
+        ac.organization_id,
+
+        -- equipment - all contract types
+        count(case when epc.contract_id is not null then ac.contract_id end) as active_contracts_with_equipment,
+
+        -- autopay - all contract types
+        count(case when apt.is_auto_pay_enabled = true then ac.contract_id end) as active_contracts_with_autopay,
+
+        -- documents - all contract types
+        count(case when dpc.count_of_docs_engagements > 0 then ac.contract_id end) as active_contracts_with_documents,
+
+        -- travel insurance - EOR and IC Shield without mobility
+        count(case when tipp.count_travel_insurances > 0 then ac.contract_id end) as active_contracts_with_travel_insurance,
+
+        -- background checks - all contract types
+        count(case when ac.has_background_check = true then ac.contract_id end) as active_contracts_with_background_check,
+
+        -- expenses - EOR
+        count(case when expc.count_expenses > 0 then ac.contract_id end) as active_contracts_with_expenses
+
+    from active_contracts as ac
+        left join equipments_per_contract as epc
+            on ac.contract_id = epc.contract_id and ac.contract_type_main = 'ic' -- Only IC
+        left join autopay_per_team as apt
+            on ac.team_id = apt.team_id and ac.contract_type_main = 'ic' -- Only IC
+        left join documents_engagement_per_contract as dpc
+            on ac.contract_id = dpc.contract_id
+        left join travel_insurance_per_profile as tipp
+            on
+                ac.hris_profile_id = tipp.hris_profile_id
+                and (ac.contract_type_main = 'eor' or (ac.contract_type_main = 'ic' and ac.is_shielded = true)) -- Only EOR or IC shielded contracts
+        left join expenses_per_contract as expc
+            on ac.eor_contract_id = expc.eor_contract_id
+    group by 1
+),
 
 aggregates as (
     select
     -- MAIN INFO
-        ao.organization_id,
-        ao.legal_company_name_clean,
-        ao.organization_admin_emails,
-        ao.company_size_segment,
-        ao.company_segment,
-        ao.account_csm_segment,
-        ao.industry,
+        org.organization_id,
+        org.legal_company_name_clean,
+        org.organization_admin_emails,
+        org.company_size_segment,
+        org.company_segment,
+        org.account_csm_segment,
+        org.csm,
+        org.industry,
+        org.count_total_contracts_active as total_active_contracts,
+        org.count_eor_contracts_active as active_eor_contracts,
+        org.count_milestone_contracts_active as active_ic_milestone_contracts,
+        org.count_fixed_contracts_active as active_ic_fixed_contracts,
+        org.count_payg_contracts_active as active_ic_payg_contracts,
+        org.count_shielded_contracts_active as active_ic_shielded_contracts,
+        org.count_gp_contracts_active as active_gp_contracts,
+        org.count_hris_contracts_active as active_hris_contracts,
+        org.count_peo_contracts_active as active_peo_contracts,
+        org.count_eor_contracts_active_with_mobility as active_eor_contracts_with_mobility,
+        org.count_milestone_contracts_active + org.count_fixed_contracts_active + org.count_payg_contracts_active as active_ic_contracts,
+        org.count_total_contracts_active_w_premium as active_contracts_with_premium,
+        org.has_insights_enabled as has_deel_iq_enabled,
+        org.is_deel_engage_enabled,
 
-        -- ACTIVE CONTRACTS PER TYPE
-        count(case when ac.contract_type_main = 'ic' then ac.contract_id end) as active_ic_contracts,
-        count(case when ac.contract_type_main = 'gp' then ac.contract_id end) as active_gp_contracts,
-        count(case when ac.contract_type_main = 'hris' then ac.contract_id end) as active_hris_contracts,
-        count(case when ac.contract_type_main = 'eor' then ac.contract_id end) as active_eor_contracts,
-        count(case when ac.contract_type_main = 'peo' then ac.contract_id end) as active_peo_contracts,
-        count(ac.contract_id) as total_active_contracts,
+        --INTEGRATIONS
+        ipo.count_active_ats_integrations,
+        ipo.count_active_bookkeeping_integrations,
+        ipo.count_active_calendar_integrations,
+        ipo.count_active_company_communications_integrations,
+        ipo.count_active_expense_management_integrations,
+        ipo.count_active_hris_integrations,
+        ipo.count_active_sso_integrations,
 
 
         -- ORG LEVEL FEATURES
         -- workflows
-        max(coalesce(wpo.total_active_workflows, 0)) as total_active_workflows_per_org,
+        coalesce(wpo.total_active_workflows, 0) as total_active_workflows_per_org,
+        'active workflows per org; no_adoption =0; early_adoption <2; adopted  >=2' as workflows_threshold_definition,
+        case
+            when total_active_workflows_per_org = 0 then 'no_adoption'
+            when total_active_workflows_per_org < 2 then 'early_adoption'
+            when total_active_workflows_per_org >= 2 then 'adopted'
+        end as workflows_usage_level,
 
         -- org_chart
-        max(ocdh.is_org_chart_adopted) as is_org_chart_adopted,
+        ocdh.is_org_chart_adopted as is_org_chart_adopted,
+        '% active workers with direct manager assigned; definition comes from deel_hr_activation; no_adoption <85%; adopted >=85%'
+            as org_chart_threshold_definition,
+        case
+            when is_org_chart_adopted = true then 'adopted'
+            else 'no_adoption'
+        end as org_chart_usage_level,
 
         -- deel_hr
-        max(ocdh.is_deel_hr_adopted) as is_deel_hr_adopted,
+        ocdh.is_deel_hr_adopted as is_deel_hr_adopted,
+        '% active workers added to deel HR; definition comes from deel_hr_activation; no_adoption <100%; adopted =100%'
+            as deel_hr_threshold_definition,
+        case
+            when is_deel_hr_adopted = true then 'adopted'
+            else 'no_adoption'
+        end as deel_hr_usage_level,
+
+        -- roles
+        coalesce(rpo.profiles_with_org_admin_role, 0) as profiles_with_org_admin_role,
+        coalesce(rpo.profiles_with_team_admin_role, 0) as profiles_with_team_admin_role,
+        coalesce(rpo.profiles_with_non_admin_role, 0) as profiles_with_non_admin_role,
+        'adopted = 1 or 2 org_admin and >= 2 team_admin and >= 3 non_admin roles assigned' as roles_threshold_definition,
+        case
+            when profiles_with_org_admin_role in (1, 2) and profiles_with_team_admin_role >= 2 and profiles_with_non_admin_role >= 3 then 'adopted'
+            else 'no_adoption'
+        end as roles_usage_level,
 
 
         -- CONTRACT LEVEL FEATURES
-        -- equipment - all contract types
-        count(case when epc.contract_id is not null then ac.contract_id end) as active_contracts_with_equipment,
-        coalesce(active_contracts_with_equipment / nullif(total_active_contracts, 0), 0) as pct_active_contracts_with_equipment,
+        -- equipment - only IC contracts
+        acl.active_contracts_with_equipment,
+        coalesce(acl.active_contracts_with_equipment / nullif(active_ic_contracts, 0), 0) as pct_active_contracts_with_equipment,
+        '% of active contracts with at least one equipment; no_adoption = 0%; early_adoption <10%; adopted >=10%' as equipment_threshold_definition,
+        case
+            when pct_active_contracts_with_equipment = 0 then 'no_adoption'
+            when pct_active_contracts_with_equipment < 0.1 then 'early_adoption'
+            when pct_active_contracts_with_equipment >= 0.1 then 'adopted'
+        end as equipment_usage_level,
 
-        -- autopay - all contract types
-        count(case when apt.is_auto_pay_enabled = true then ac.contract_id end) as active_contracts_with_autopay,
-        coalesce(active_contracts_with_autopay / nullif(total_active_contracts, 0), 0) as pct_active_contracts_with_autopay,
+        -- autopay - only IC contracts
+        acl.active_contracts_with_autopay,
+        coalesce(acl.active_contracts_with_autopay / nullif(active_ic_contracts, 0), 0) as pct_active_contracts_with_autopay,
+        '% of active contracts with at least one invoice paid with automation; no_adoption = 0%; early_adoption <30%; adopted >=30%'
+            as autopay_threshold_definition,
+        case
+            when pct_active_contracts_with_autopay = 0 then 'no_adoption'
+            when pct_active_contracts_with_autopay < 0.3 then 'early_adoption'
+            when pct_active_contracts_with_autopay >= 0.3 then 'adopted'
+        end as autopay_usage_level,
 
         -- documents - all contract types
-        count(case when dpc.count_of_docs_engagements > 0 then ac.contract_id end) as active_contracts_with_documents,
-        coalesce(active_contracts_with_documents / nullif(total_active_contracts, 0), 0) as pct_active_contracts_with_documents
+        acl.active_contracts_with_documents,
+        coalesce(acl.active_contracts_with_documents / nullif(total_active_contracts, 0), 0) as pct_active_contracts_with_documents,
+        '% of active contracts with document engagement (submission, signature, acknowledgement); no_adoption = 0%; early_adoption <2%; adopted >=2%'
+            as documents_threshold_definition,
+        case
+            when pct_active_contracts_with_documents = 0 then 'no_adoption'
+            when pct_active_contracts_with_documents < 0.02 then 'early_adoption'
+            when pct_active_contracts_with_documents >= 0.02 then 'adopted'
+        end as documents_usage_level,
 
-    from all_organizations as ao
-        left join active_contracts as ac
-            on ao.organization_id = ac.organization_id
+        -- travel insurance - only EOR and IC shielded contracts
+        acl.active_contracts_with_travel_insurance,
+        coalesce(acl.active_contracts_with_travel_insurance / nullif(active_eor_contracts + active_ic_shielded_contracts, 0), 0)
+            as pct_active_contracts_with_travel_insurance,
+        '% of active contracts with travel insurance; no_adoption = 0%; early_adoption <5%; adopted >=5%' as travel_insurance_threshold_definition,
+        case
+            when pct_active_contracts_with_travel_insurance = 0 then 'no_adoption'
+            when pct_active_contracts_with_travel_insurance < 0.05 then 'early_adoption'
+            when pct_active_contracts_with_travel_insurance >= 0.05 then 'adopted'
+        end as travel_insurance_usage_level,
+
+        -- background checks - all contract types
+        acl.active_contracts_with_background_check,
+        'number of active contracts with performed background check; no_adoption = 0; adopted >0' as background_check_threshold_definition,
+        case
+            when acl.active_contracts_with_background_check > 0 then 'adopted'
+            else 'no_adoption'
+        end as background_check_usage_level,
+
+        -- expenses - EOR
+        acl.active_contracts_with_expenses,
+        coalesce(acl.active_contracts_with_expenses / nullif(active_eor_contracts, 0), 0) as pct_active_contracts_with_expenses,
+        '% of active contracts with expense in last 3 months; no_adoption <5%; early_adoption 5-10%; adopted >=10%' as expenses_threshold_definition,
+        case
+            when pct_active_contracts_with_expenses < 0.05 then 'no_adoption'
+            when pct_active_contracts_with_expenses < 0.1 then 'early_adoption'
+            when pct_active_contracts_with_expenses >= 0.1 then 'adopted'
+        end as expenses_usage_level,
+
+
+        -- SCORING
+        iff(workflows_usage_level = 'adopted', 1, 0)
+        + iff(org_chart_usage_level = 'adopted', 1, 0)
+        + iff(deel_hr_usage_level = 'adopted', 1, 0)
+        + iff(roles_usage_level = 'adopted', 1, 0)
+        + iff(equipment_usage_level = 'adopted', 1, 0)
+        + iff(autopay_usage_level = 'adopted', 1, 0)
+        + iff(documents_usage_level = 'adopted', 1, 0)
+        + iff(travel_insurance_usage_level = 'adopted', 1, 0)
+        + iff(background_check_usage_level = 'adopted', 1, 0)
+        + iff(expenses_usage_level = 'adopted', 1, 0) as feature_points,
+
+        iff(active_gp_contracts > 0, 1, 0)
+        + iff(active_eor_contracts > 0, 1, 0)
+        + iff(active_peo_contracts > 0, 1, 0)
+        + iff(active_ic_milestone_contracts > 0, 1, 0)
+        + iff(active_ic_fixed_contracts > 0, 1, 0)
+        + iff(active_ic_payg_contracts > 0, 1, 0)
+        + iff(active_ic_shielded_contracts > 0, 1, 0)
+        + iff(active_eor_contracts_with_mobility > 0, 1, 0)
+        + iff(active_contracts_with_premium > 0, 1, 0) as product_points,
+
+        iff(ipo.count_active_ats_integrations > 0, 1, 0)
+        + iff(ipo.count_active_bookkeeping_integrations > 0, 1, 0)
+        + iff(ipo.count_active_calendar_integrations > 0, 1, 0)
+        + iff(ipo.count_active_company_communications_integrations > 0, 1, 0)
+        + iff(ipo.count_active_expense_management_integrations > 0, 1, 0)
+        + iff(ipo.count_active_hris_integrations > 0, 1, 0)
+        + iff(org.is_deel_engage_enabled = true, 1, 0)
+        + iff(ipo.count_active_sso_integrations > 0, 1, 0) as integration_points,
+
+        feature_points + product_points + integration_points as total_points,
+
+        total_points >= 10 as is_golden_organization
+
+
+    from {{ ref('dim_organization') }} as org
+
+        -- PER ORG CTEs
+        left join integrations_per_org as ipo
+            on org.organization_id = ipo.organization_id
         left join workflows_per_org as wpo
-            on ao.organization_id = wpo.organization_id
+            on org.organization_id = wpo.organization_id
         left join org_chart_and_deel_hr_per_org as ocdh
-            on ao.organization_id = ocdh.organization_id
+            on org.organization_id = ocdh.organization_id
+        left join roles_per_org as rpo
+            on org.organization_id = rpo.organization_id
 
-        left join equipments_per_contract as epc
-            on ac.contract_id = epc.contract_id
-        left join autopay_per_team as apt
-            on ac.team_id = apt.team_id
-        left join documents_engagement_per_contract as dpc
-            on ac.contract_id = dpc.contract_id
-
-    group by 1, 2, 3, 4, 5, 6, 7
+        -- PER CONTRACT CTEs
+        left join aggregates_contract_level as acl
+            on org.organization_id = acl.organization_id
 ),
 
 final as (
@@ -200,6 +451,29 @@ final as (
         company_segment,
         account_csm_segment,
         industry,
+        csm,
+
+        workflows_usage_level,
+        org_chart_usage_level,
+        deel_hr_usage_level,
+        roles_usage_level,
+        equipment_usage_level,
+        autopay_usage_level,
+        documents_usage_level,
+        travel_insurance_usage_level,
+        background_check_usage_level,
+        expenses_usage_level,
+
+        workflows_threshold_definition,
+        org_chart_threshold_definition,
+        deel_hr_threshold_definition,
+        roles_threshold_definition,
+        equipment_threshold_definition,
+        autopay_threshold_definition,
+        documents_threshold_definition,
+        travel_insurance_threshold_definition,
+        background_check_threshold_definition,
+        expenses_threshold_definition,
 
         -- Numerics
         active_ic_contracts,
@@ -207,24 +481,52 @@ final as (
         active_hris_contracts,
         active_eor_contracts,
         active_peo_contracts,
+        active_ic_milestone_contracts,
+        active_ic_fixed_contracts,
+        active_ic_payg_contracts,
+        active_ic_shielded_contracts,
         total_active_contracts,
+        active_eor_contracts_with_mobility,
+        active_contracts_with_premium,
+
+        count_active_ats_integrations,
+        count_active_bookkeeping_integrations,
+        count_active_calendar_integrations,
+        count_active_company_communications_integrations,
+        count_active_expense_management_integrations,
+        count_active_hris_integrations,
+        count_active_sso_integrations,
 
         total_active_workflows_per_org,
         active_contracts_with_equipment,
         active_contracts_with_autopay,
         active_contracts_with_documents,
+        active_contracts_with_travel_insurance,
+        active_contracts_with_background_check,
+        active_contracts_with_expenses,
+        profiles_with_org_admin_role,
+        profiles_with_team_admin_role,
+        profiles_with_non_admin_role,
 
         pct_active_contracts_with_equipment,
         pct_active_contracts_with_autopay,
         pct_active_contracts_with_documents,
+        pct_active_contracts_with_travel_insurance,
+        pct_active_contracts_with_expenses,
 
+        feature_points,
+        product_points,
+        integration_points,
+        total_points,
 
         -- Booleans
         is_org_chart_adopted,
-        is_deel_hr_adopted
+        is_deel_hr_adopted,
+        has_deel_iq_enabled,
+        is_golden_organization,
+        is_deel_engage_enabled
 
     from aggregates
-
 )
 
 select *

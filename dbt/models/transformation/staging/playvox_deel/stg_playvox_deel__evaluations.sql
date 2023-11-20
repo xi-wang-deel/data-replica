@@ -28,7 +28,7 @@ select
     event_subtype,
     status,
     schedule_date,
-    feedback,
+    regexp_replace(regexp_replace(regexp_replace(feedback, '<[^>]*>', ''), '&nbsp;', ''), '&#39;', '´') as feedback,
     event_type,
     type,
     agent_agree,

@@ -31,6 +31,26 @@ active_contractor_contracts as (
     group by 1
 ),
 
+active_employee_contracts as (
+    select
+        employee_profile_id as profile_id,
+        count(distinct contract_id) as num_active_employee_contracts
+    from contracts
+    where
+        contract_type = 'eor'
+    group by 1
+),
+
+active_direct_employee_contracts as (
+    select
+        contractor_profile_id as profile_id,
+        count(distinct contract_id) as num_active_direct_employee_contracts
+    from analytics.dbt_postgres_rds.fact_contracts
+    where
+        contract_type = 'global_payroll'
+    group by 1
+),
+
 active_client_contracts as (
     select
         client_profile_id as profile_id,
@@ -66,13 +86,17 @@ amplitude_events_employees as (
 
 final as (
     select
-        object_construct(upper(profiles.profile_type), profiles.profile_id::varchar) as groups,
+        profiles.profile_type as profile_type,
+        profiles.profile_id as profile_id,
+        profiles.is_employee as is_employee,
         object_construct(
             'team_status', profiles.team_status,
             'org_status', profiles.org_status,
             'country', profiles.country,
             'deel_hr_enabled', profiles.deel_hr_enabled,
             'num_active_contractor_contracts', active_contractor_contracts.num_active_contractor_contracts,
+            'num_active_employee_contracts', active_employee_contracts.num_active_employee_contracts,
+            'num_active_direct_employee_contracts', active_direct_employee_contracts.num_active_direct_employee_contracts,
             'num_active_client_contracts', active_client_contracts.num_active_client_contracts,
             'created_at', profiles.created_at,
             'organization_id', profiles.last_organization_id
@@ -83,6 +107,15 @@ final as (
             on
                 profiles.profile_id = active_contractor_contracts.profile_id
                 and profiles.profile_type = 'contractor'
+        left join active_employee_contracts
+            on
+                profiles.profile_id = active_employee_contracts.profile_id
+                and profiles.profile_type = 'contractor'
+                and profiles.is_employee = true
+        left join active_direct_employee_contracts
+            on
+                profiles.profile_id = active_direct_employee_contracts.profile_id
+                and profiles.profile_type = 'direct_employee'
         left join active_client_contracts
             on
                 profiles.profile_id = active_client_contracts.profile_id
@@ -102,7 +135,8 @@ final as (
         left join amplitude_events_employees
             on
                 profiles.profile_id = amplitude_events_employees.employee_profile_id
-                and profiles.profile_type = 'employee'
+                and profiles.profile_type = 'contractor'
+                and profiles.is_employee = true
     where
         amplitude_events_contractors.contractor_profile_id is not null
         or amplitude_events_clients.client_profile_id is not null
