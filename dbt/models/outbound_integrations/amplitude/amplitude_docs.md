@@ -20,7 +20,13 @@ A dictionary to map status to value, based on dim_profile:
     org_status: org_status,
     country: country,
     deel_hr_enabled: deel_hr_enabled,
-    created_at: created_at
+    num_active_contractor_contracts: num_active_contractor_contracts,
+    num_active_employee_contracts: num_active_employee_contracts,
+    num_active_direct_employee_contracts: num_active_direct_employee_contracts,
+    num_active_hris_direct_employee_contracts: num_active_hris_direct_employee_contracts,
+    num_active_client_contracts: num_active_client_contracts,
+    created_at: created_at,
+    organization_id: organization_id
 }
 {% enddocs %}
 
@@ -63,7 +69,13 @@ A dictionary to map status to value, based on dim_profile:
     org_status: org_status,
     country: country,
     deel_hr_enabled: deel_hr_enabled,
-    created_at: created_at
+    num_active_contractor_contracts: num_active_contractor_contracts,
+    num_active_employee_contracts: num_active_employee_contracts,
+    num_active_direct_employee_contracts: num_active_direct_employee_contracts,
+    num_active_hris_direct_employee_contracts: num_active_hris_direct_employee_contracts,
+    num_active_client_contracts: num_active_client_contracts,
+    created_at: created_at,
+    organization_id: organization_id
 }
 {% enddocs %}
 

@@ -51,6 +51,16 @@ active_direct_employee_contracts as (
     group by 1
 ),
 
+active_hris_direct_employee_contracts as (
+    select
+        contractor_profile_id as profile_id,
+        count(distinct contract_id) as num_active_hris_direct_employee_contracts
+    from analytics.dbt_postgres_rds.fact_contracts
+    where
+        contract_type = 'hris_direct_employee'
+    group by 1
+),
+
 active_client_contracts as (
     select
         client_profile_id as profile_id,
@@ -79,6 +89,11 @@ amplitude_events_direct_employees as (
     from {{ ref('int_amplitude_events') }}
 ),
 
+amplitude_events_hris_direct_employees as (
+    select distinct hris_employee_profile_id
+    from {{ ref('int_amplitude_events') }}
+),
+
 amplitude_events_employees as (
     select distinct employee_profile_id
     from {{ ref('int_amplitude_events') }}
@@ -97,6 +112,7 @@ final as (
             'num_active_contractor_contracts', active_contractor_contracts.num_active_contractor_contracts,
             'num_active_employee_contracts', active_employee_contracts.num_active_employee_contracts,
             'num_active_direct_employee_contracts', active_direct_employee_contracts.num_active_direct_employee_contracts,
+            'num_active_hris_direct_employee_contracts', active_hris_direct_employee_contracts.num_active_hris_direct_employee_contracts,
             'num_active_client_contracts', active_client_contracts.num_active_client_contracts,
             'created_at', profiles.created_at,
             'organization_id', profiles.last_organization_id
@@ -116,6 +132,10 @@ final as (
             on
                 profiles.profile_id = active_direct_employee_contracts.profile_id
                 and profiles.profile_type = 'direct_employee'
+        left join active_hris_direct_employee_contracts
+            on
+                profiles.profile_id = active_hris_direct_employee_contracts.profile_id
+                and profiles.profile_type = 'hris_direct_employee'
         left join active_client_contracts
             on
                 profiles.profile_id = active_client_contracts.profile_id
@@ -132,6 +152,10 @@ final as (
             on
                 profiles.profile_id = amplitude_events_direct_employees.direct_employee_profile_id
                 and profiles.profile_type = 'direct_employee'
+        left join amplitude_events_hris_direct_employees
+            on
+                profiles.profile_id = amplitude_events_hris_direct_employees.hris_employee_profile_id
+                and profiles.profile_type = 'hris_direct_employee'
         left join amplitude_events_employees
             on
                 profiles.profile_id = amplitude_events_employees.employee_profile_id
@@ -141,6 +165,7 @@ final as (
         amplitude_events_contractors.contractor_profile_id is not null
         or amplitude_events_clients.client_profile_id is not null
         or amplitude_events_direct_employees.direct_employee_profile_id is not null
+        or amplitude_events_hris_direct_employees.hris_employee_profile_id is not null
         or amplitude_events_employees.employee_profile_id is not null
 )
 
