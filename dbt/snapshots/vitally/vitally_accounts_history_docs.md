@@ -175,15 +175,6 @@ Total number of contracts from Deel platform in status waiting_for_contractor_si
 Total number of contracts from Deel platform in status waiting_for_employee_sign.
 {% enddocs %}
 
-{% docs vitally_accounts_history__count_countries_five_eor %}
-Number of employment countries with 5 or more EOR contracts active.
-{% enddocs %}
-
-{% docs vitally_accounts_history__count_countries_three_eor %}
-Number of employment countries with 3 or more EOR contracts active.
-{% enddocs %}
-
-
 {% docs vitally_accounts_history__count_amends_req_sign %}
 Number of shielded contracts in amending state, and pending provider signature.
 {% enddocs %}

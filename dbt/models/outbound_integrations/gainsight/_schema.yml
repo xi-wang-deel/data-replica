@@ -288,6 +288,14 @@ models:
         description: |
           {{ doc("export_gainsight_organizations__count_terminations_total_requested_last30d") }}
 
+      - name: count_countries_five_eor
+        description: |
+          {{ doc("dim_organization__count_countries_five_eor") }}
+
+      - name: count_countries_three_eor
+        description: |
+          {{ doc("dim_organization__count_countries_three_eor") }}                
+
       - name: last_month_revenue
         description: |
           {{ doc("dim_organization__last_month_revenue") }}

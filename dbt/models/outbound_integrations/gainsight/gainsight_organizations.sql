@@ -80,6 +80,8 @@ final as (
         count_terminations_ic_requested_last30d,
         count_terminations_shield_requested_last30d,
         count_terminations_total_requested_last30d,
+        count_countries_five_eor,
+        count_countries_three_eor,
         -- Revenues
         latest_revenue_saas_diff,
         latest_revenue_saas_change,

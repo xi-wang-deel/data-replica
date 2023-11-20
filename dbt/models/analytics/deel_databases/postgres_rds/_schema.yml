@@ -1293,6 +1293,14 @@ models:
         description: |
           {{ doc("dim_organization__count_milestone_contracts_active") }}
 
+      - name: count_countries_five_eor
+        description: |
+          {{ doc("dim_organization__count_countries_five_eor") }}
+
+      - name: count_countries_three_eor
+        description: |
+          {{ doc("dim_organization__count_countries_three_eor") }}                
+
       - name: ever_had_integration
         description: "True if organization has ever 1+ integrations, but it could be deleted."
 

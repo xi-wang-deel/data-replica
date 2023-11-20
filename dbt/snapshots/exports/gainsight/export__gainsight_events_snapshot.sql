@@ -149,6 +149,17 @@
         qualify row_number() over (partition by cs.contract_id order by cs.dbt_valid_from) = 1
     ),
 
+    organization_churn_and_return as (
+        select distinct
+            organization_id,
+            (replace(analysed_month,'-') || organization_id)::int as tech_id, -- due to snapshot having tech id as int, we utilize this field as a unique identifier
+            analysed_month,
+            organization_activity_type,
+            prev_org_churn_month
+        from {{ ref('churn_and_retention') }}
+        where organization_activity_type = 'return after churn'
+    ),
+
     -----------------------
     -----------------------
 
@@ -536,6 +547,20 @@
             eag.contract_type = 'employee'
             and eag.status = 'waiting_for_employee_sign'
 
+        union all
+
+        select
+            'Organization Return After Churn' as event,
+            ocr.analysed_month::timestamp_tz as timestamp,
+            ocr.organization_id,
+            null as profile_id,
+            ocr.tech_id,
+            'https://admin.deel.network/organizations/' || ocr.organization_id || '/overview' as admin_link,
+            object_construct(
+                'Returning Month', ocr.analysed_month,
+                'Previous Churn Month', ocr.prev_org_churn_month
+            ) as meta_data
+        from organization_churn_and_return as ocr
     )
 
     select

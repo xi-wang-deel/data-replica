@@ -139,41 +139,30 @@ contracts_input as (
 
 active_contract_stats as (
     select
-        all_contracts_activity.organization_id,
-        count(distinct all_contracts_activity.contract_id) as count_total_contracts_active,
-        count(distinct case when all_contracts_activity.contract_type_main = 'eor' then all_contracts_activity.contract_oid end)
-            as count_eor_contracts_active,
-        count(distinct case when all_contracts_activity.contract_type_group = 'milestone' then all_contracts_activity.contract_oid end)
-            as count_milestone_contracts_active,
-        count(distinct case when all_contracts_activity.contract_type_group = 'fixed' then all_contracts_activity.contract_oid end)
-            as count_fixed_contracts_active,
-        count(distinct case when all_contracts_activity.contract_type_group = 'payg' then all_contracts_activity.contract_oid end)
-            as count_payg_contracts_active,
+        aca.organization_id,
+        count(distinct aca.contract_id) as count_total_contracts_active,
+        count(distinct iff(aca.contract_type_main = 'eor', aca.contract_oid, null)) as count_eor_contracts_active,
+        count(distinct iff(aca.contract_type_group = 'milestone', aca.contract_oid, null)) as count_milestone_contracts_active,
+        count(distinct iff(aca.contract_type_group = 'fixed', aca.contract_oid, null)) as count_fixed_contracts_active,
+        count(distinct iff(aca.contract_type_group = 'payg', aca.contract_oid, null)) as count_payg_contracts_active,
         count(
-            distinct case
-                when all_contracts_activity.contract_type_main = 'ic' and all_contracts_activity.is_shielded then all_contracts_activity.contract_oid
-            end
+            distinct iff(aca.contract_type_main = 'ic' and aca.is_shielded = true, aca.contract_oid, null)
         ) as count_shielded_contracts_active,
-        count(distinct case when all_contracts_activity.contract_type_group = 'hris' then all_contracts_activity.contract_oid end)
-            as count_hris_contracts_active,
-        count(distinct case when all_contracts_activity.contract_type_group = 'gp' then all_contracts_activity.contract_oid end)
-            as count_gp_contracts_active,
-        count(distinct case when all_contracts_activity.contract_type_group = 'peo' then all_contracts_activity.contract_oid end)
-            as count_peo_contracts_active,
-        count(distinct case when fact_contracts.has_work_visa = true then all_contracts_activity.contract_oid end)
-            as count_total_contracts_active_w_work_visa,
-        count(distinct case when fact_contracts.is_premium = true then all_contracts_activity.contract_oid end)
-            as count_total_contracts_active_w_premium,
-        count(distinct case when fact_eor_contracts.has_mobility_management_fee_revenue = true then all_contracts_activity.contract_oid end)
-            as count_eor_contracts_active_with_mobility
-    from {{ ref('all_contracts_activity') }} as all_contracts_activity
-        inner join {{ ref('fact_contracts') }} as fact_contracts
-            on all_contracts_activity.contract_oid = fact_contracts.contract_oid
-        left join {{ ref('fact_eor_contracts') }} as fact_eor_contracts
-            on fact_contracts.contract_id = fact_eor_contracts.contract_id
+        count(distinct iff(aca.contract_type_group = 'hris', aca.contract_oid, null)) as count_hris_contracts_active,
+        count(distinct iff(aca.contract_type_group = 'gp', aca.contract_oid, null)) as count_gp_contracts_active,
+        count(distinct iff(aca.contract_type_group = 'peo', aca.contract_oid, null)) as count_peo_contracts_active,
+        count(distinct iff(fc.has_work_visa = true, aca.contract_oid, null)) as count_total_contracts_active_w_work_visa,
+        count(distinct iff(fc.is_premium = true, aca.contract_oid, null)) as count_total_contracts_active_w_premium,
+        count(distinct iff(fec.has_mobility_management_fee_revenue = true, aca.contract_oid, null)) as count_eor_contracts_active_with_mobility
+    from
+        {{ ref('all_contracts_activity') }} as aca
+        inner join {{ ref('fact_contracts') }} as fc
+            on aca.contract_oid = fc.contract_oid
+        left join {{ ref('fact_eor_contracts') }} as fec
+            on fc.contract_id = fec.contract_id
     where
-        to_char(all_contracts_activity.date, 'YYYY-MM') = to_char(current_timestamp(), 'YYYY-MM')
-        and all_contracts_activity.is_month_last_day_or_now = 1
+        to_char(aca.date, 'YYYY-MM') = to_char(current_timestamp(), 'YYYY-MM')
+        and aca.is_month_last_day_or_now = 1
     group by 1
 ),
 
@@ -209,6 +198,29 @@ sales_crediting_window_input as ( -- DTSD-282
     where
         fact_contracts.organization_id is not null
         and fact_contracts.contract_type not in ('commission', 'employee', 'unknown', 'global_payroll')
+    group by 1
+),
+
+count_contract_by_country as (
+    select
+        organization_id,
+        country,
+        count(*) as contracts_active
+    from {{ ref('fact_contracts') }}
+    where
+        true
+        and is_active_now = true
+        and contract_type = 'eor'
+    group by 1, 2
+),
+
+count_country_eor_by_org as (
+    select
+        organization_id,
+        count(distinct iff(contracts_active >= 5, country, null)) as count_countries_five_eor,
+        count(distinct country) as count_countries_three_eor
+    from count_contract_by_country
+    where contracts_active >= 3 -- min value needed for output
     group by 1
 ),
 
@@ -338,8 +350,9 @@ final as (
         contracts_input.total_eor_contracts_ever,
         contracts_input.total_contracts_ever_w_work_visa,
         contracts_input.total_contracts_ever_w_bgc,
+        ccebo.count_countries_five_eor,
+        ccebo.count_countries_three_eor,
         base_organization.netx_days_until_payment_due,
-
 
         -- MRR
         salesforce_accounts.account_initial_mrr,
@@ -463,6 +476,8 @@ final as (
             on base_organization.organization_id = salesforce_accounts.organization_id
         left join org_ent_nam
             on base_organization.organization_id = org_ent_nam.organization_id
+        left join count_country_eor_by_org as ccebo
+            on base_organization.organization_id = ccebo.organization_id
 )
 
 select *

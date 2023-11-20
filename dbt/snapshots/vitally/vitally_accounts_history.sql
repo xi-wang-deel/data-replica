@@ -204,11 +204,6 @@
         group by 1
     ),
 
-    organization_countries_eor as (
-        select *
-        from {{ ref('eph_organization_countries_eor') }}
-    ),
-
     organization_onboarding as (
         select
             organization_id,
@@ -334,8 +329,8 @@
         cs.count_waiting_for_contractor_sign_contracts,
         cs.count_waiting_for_employee_sign_contracts,
 
-        oec.count_countries_five_eor,
-        oec.count_countries_three_eor,
+        po.count_countries_five_eor,
+        po.count_countries_three_eor,
 
         coalesce(ret.count_eor_terminations_requested_last30d, 0) as count_eor_terminations_requested_last30d,
         coalesce(rit.count_ic_terminations_requested_last30d, 0) as count_ic_terminations_requested_last30d,
@@ -433,8 +428,6 @@
             on po.organization_id = nws.organization_id
         left join ic_addressable_terminations as iat
             on po.organization_id = iat.organization_id
-        left join organization_countries_eor as oec
-            on po.organization_id = oec.organization_id
         left join organization_onboarding as oo
             on po.organization_id = oo.organization_id
         left join rolling_eor_terminations as ret

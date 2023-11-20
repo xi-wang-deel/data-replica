@@ -65,6 +65,8 @@
             count_gp_contracts_active,
             count_peo_contracts_active,
             count_hris_contracts_active,
+            count_countries_five_eor,
+            count_countries_three_eor,
             has_early_invoice_processing,
             first_payment_date as min_payment_date,
             last_payment_date as max_payment_date,
@@ -213,6 +215,8 @@
             + coalesce(count_terminations_shield_requested_last30d, 0) as count_terminations_total_requested_last30d,
             lsmac.count_contracts_active_created_last6m,
             nws.count_contracts_payg_no_work,
+            o.count_countries_five_eor,
+            o.count_countries_three_eor,
             -- Revenues
             o.latest_revenue_saas_change,
             o.latest_revenue_change,
