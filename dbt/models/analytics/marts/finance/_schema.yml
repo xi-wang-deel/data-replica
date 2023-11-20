@@ -85,6 +85,9 @@ models:
       - name: invoice_id
         description: unique invoice id {{ doc("deel_invoicing_line_item__invoice_id") }}
 
+      - name: invoice_oid
+        description: unique invoice id {{ doc("deel_invoicing_line_item__invoice_id") }}
+
       - name: client_profile_id
         description: |
           {{ doc("deel_public_profile__profile_id") }}
@@ -240,6 +243,10 @@ models:
       - name: fintech_cost_reconciliation
         description: |
           {{ doc("fintech_margin_payin__fintech_cost_reconciliation") }}
+
+      - name: fintech_cost_reconciliation_usd
+        description: |
+          {{ doc("fintech_margin_payin__fintech_cost_reconciliation_usd") }}          
 
       - name: has_invoice_more_than_1_reconciliation
         description: |

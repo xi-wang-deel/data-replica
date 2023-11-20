@@ -171,7 +171,11 @@ Total Fintech margin realized by Deel from the client payment (revenue - costs),
 {% enddocs %}
 
 {% docs fintech_margin_payin__fintech_cost_reconciliation %}
-check if the fintech cost is the only bridge from the money sent by client to the money recorded in deel bank account
+check if the fintech cost (in LC) is the only bridge from the money sent by client to the money recorded in deel bank account
+{% enddocs %}
+
+{% docs fintech_margin_payin__fintech_cost_reconciliation_usd %}
+check if the fintech cost (in USD) is the only bridge from the money sent by client to the money recorded in deel bank account
 {% enddocs %}
 
 {% docs fintech_margin_payin__is_paired_tms_transaction %}

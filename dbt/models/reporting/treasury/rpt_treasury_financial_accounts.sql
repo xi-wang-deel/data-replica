@@ -29,6 +29,7 @@ with balances as (
         sum(iff(date_trunc('year', bd.balance_at) = '2021-01-01', bd.balance_diff, 0)) as balance_diff_2021,
         sum(iff(date_trunc('year', bd.balance_at) = '2022-01-01', bd.balance_diff, 0)) as balance_diff_2022,
         sum(iff(date_trunc('year', bd.balance_at) = '2023-01-01', bd.balance_diff, 0)) as balance_diff_2023,
+        sum(iff(bd.balance_at::date >= '2023-01-01' and bd.balance_at::date < '2023-07-01', bd.balance_diff, 0)) as balance_diff_2023s1,
         sum(case when datediff(day, bd.balance_at::date, current_date()) > 1 then bd.balance_diff end) as balance_diff_totald_1,
         sum(case when datediff(day, bd.balance_at::date, current_date()) > 2 then bd.balance_diff end) as balance_diff_totald_2,
         sum(case when datediff(day, bd.balance_at::date, current_date()) > 3 then bd.balance_diff end) as balance_diff_totald_3,
@@ -96,7 +97,6 @@ accum_balance_least as (
     from accum_balance
 ),
 
-
 financial_account_first_balance_diff_higher_than_0_4_days as (
     select
         financial_account_id,
@@ -114,6 +114,26 @@ balances_before_opening_date as (
         left join {{ ref('dim_treasury_account') }} as ta
             on last_balance.financial_account_id = ta.financial_account_id
     group by all
+),
+
+first_and_last_balances as (
+    select distinct
+        last_balance.financial_account_id,
+        first_value(last_balance.balance) over (partition by last_balance.financial_account_id order by last_balance.date asc) as first_balance,
+        last_value(last_balance.balance) over (partition by last_balance.financial_account_id order by last_balance.date asc) as last_balance,
+        case
+            when ta.opening_date::date <= '2021-01-01' then null
+            when first_balance = 0 then true
+            else false
+        end as is_first_balance_zero,
+        case
+            when ta.closing_date is null then null
+            when last_balance = 0 then true
+            else false
+        end as is_last_balance_zero
+    from {{ ref('fact_last_treasury_balance_per_day') }} as last_balance
+        left join {{ ref('dim_treasury_account') }} as ta
+            on last_balance.financial_account_id = ta.financial_account_id
 ),
 
 financial_account_locks as (
@@ -142,6 +162,7 @@ final as (
         round(b.balance_diff_2021, 2) as balance_diff_2021,
         round(b.balance_diff_2022, 2) as balance_diff_2022,
         round(b.balance_diff_2023, 2) as balance_diff_2023,
+        round(b.balance_diff_2023s1, 2) as balance_diff_2023s1,
         b.balance_diff_totald_1,
         b.balance_diff_totald_2,
         b.balance_diff_totald_3,
@@ -162,13 +183,17 @@ final as (
         or b.diffs_1_2_3_less_than_1000 is null as has_balance_diff_less_than_1000,
         iff(b.account_status = 'Close', b.closing_date is not null, true) as has_closing_date, --- not in final cte
         (b.balances_after_closing_date = 0 or b.balances_after_closing_date is null) as has_0_balances_after_closing_date,
+        flb.is_first_balance_zero,
+        flb.is_last_balance_zero,
 
         iff(
             has_0_transactions_before_opening_date
             and has_less_than_3_missing_balances
             and has_balance_diff_less_than_1000
             and has_closing_date
-            and has_0_balances_after_closing_date,
+            and has_0_balances_after_closing_date
+            and (flb.is_first_balance_zero or flb.is_first_balance_zero is null)
+            and (flb.is_last_balance_zero or flb.is_last_balance_zero is null),
             true,
             false
         ) as quality_control_flag_active_closed,
@@ -190,6 +215,8 @@ final as (
             on b.financial_account_id = bop.financial_account_id
         left join financial_account_locks as fal
             on b.financial_account_id = fal.financial_account_id
+        left join first_and_last_balances as flb
+            on b.financial_account_id = flb.financial_account_id
 )
 
 select
@@ -211,6 +238,7 @@ select
     balance_diff_2021,
     balance_diff_2022,
     balance_diff_2023,
+    balance_diff_2023s1,
     balances_after_closing_date,
     treasury_transactions_before_opening_date,
     treasury_transactions_after_closing,
@@ -220,6 +248,8 @@ select
     percentage_locked_months,
 
     -- Booleans
+    is_first_balance_zero,
+    is_last_balance_zero,
     quality_control_flag,
 
     -- Dates

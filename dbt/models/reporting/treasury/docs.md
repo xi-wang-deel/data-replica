@@ -20,6 +20,10 @@ Sum of balance_diff in 2022
 Sum of balance_diff in 2023
 {% enddocs %}
 
+{% docs rpt_treasury_financial_accounts__balance_diff_2023s1 %}
+Sum of balance_diff in the first semester of 2023 
+{% enddocs %}
+
 {% docs rpt_treasury_financial_accounts__balance_diff_total %}
 Sum of balance_diff from fact_treasury_account_balance_diffs. The balance_diff is calculated as 'balance[D0] - balance[D+1] - net amount (Sum of transactions)'.
 {% enddocs %}
@@ -58,6 +62,14 @@ Percentage of months the account was locked
 
 {% docs rpt_treasury_financial_accounts__provider %}
 financial provider
+{% enddocs %}
+
+{% docs rpt_treasury_financial_accounts__is_first_balance_zero %}
+Boolean that indicates if the first balance is zero. It will be null if balance is before 2021-01-01  
+{% enddocs %}
+
+{% docs rpt_treasury_financial_accounts__is_last_balance_zero %}
+Boolean that indicates if last balance is zero. It will be null if account is not closed 
 {% enddocs %}
 
 {% docs rpt_treasury_financial_accounts__quality_control_flag %}
