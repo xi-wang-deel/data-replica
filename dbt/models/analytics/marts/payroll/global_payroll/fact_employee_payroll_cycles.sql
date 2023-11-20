@@ -1,0 +1,49 @@
+-- fact_employee_payroll_cycles.sql
+
+{{ config(
+    materialized = 'table',
+    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
+    schema = 'payroll',
+    tags = ['hourly']
+) }}
+
+WITH all_payments AS 
+(
+select 
+  epp.payroll_event_id,
+  pp.reference as package_ref, 
+  pr.beneficiary_id as contract_oid, 
+  pr.legal_entity_id, 
+  pr.amount, 
+  pr.status
+from raw.deel_employment.payout_packages epp
+left join raw.deel_payments_admin.payout_packages as pp on epp.id = pp.reference
+left join raw.deel_payments_admin.paymentrequests as pr on pp.id = pr.payout_package_id
+where 
+  product = 'GLOBAL_PAYROLL' 
+  and pr.payout_type = 'GP_SALARY'
+),
+requests AS 
+(
+SELECT e.payroll_legal_entity_id,
+       e.payroll_event_id,
+       e.cycle_start_date,
+       e.cycle_end_date,
+       e.contract_oid,
+       c.contract_type_main AS contract_type,
+       ap.status AS payment_status,
+       ap.package_ref AS payment_package_ref
+
+FROM {{ ref('int_gp_employment_payroll_events_joined')}} e
+LEFT JOIN {{ ref('dim_gp_entities')}} et 
+ON e.payroll_legal_entity_id = et.payroll_legal_entity_id
+LEFT JOIN {{ ref('int_contracts') }} c
+ON c.contract_oid = e.contract_oid
+LEFT JOIN all_payments ap
+ON ap.payroll_event_id = e.payroll_event_id
+AND ap.contract_oid = e.contract_oid
+-- do I need payment method to be Deel? if not I can remove the join with dim_gp_entities
+WHERE et.payment_method = 'DEEL'
+)
+
+SELECT * FROM requests 
