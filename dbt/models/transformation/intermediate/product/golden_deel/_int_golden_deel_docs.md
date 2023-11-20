@@ -1,3 +1,7 @@
+{% docs int_golden_deel__golden_deel_history_id %}
+ID indicating a record for a specific organization at a specific timestamp.
+{% enddocs %}
+
 {% docs int_golden_deel__account_csm_segment %}
 CSM segment from salesforce
 {% enddocs %}
@@ -22,56 +26,240 @@ Clean legal name of an organization
 List of admin emails from an organization
 {% enddocs %}
 
-{% docs int_golden_deel__active_eor_contracts %}
-Number of currently active EOR contracts
+{% docs int_golden_deel__csm %}
+CSM name
 {% enddocs %}
 
-{% docs int_golden_deel__active_gp_contracts %}
-Number of currently active GP contracts
+{% docs int_golden_deel__workflows_usage_level %}
+Usage level of workflows feature - number of active workflows per org; no_adoption =0; early_adoption <2; adopted  >=2
 {% enddocs %}
 
-{% docs int_golden_deel__active_hris_contracts %}
-Number of currently active HRIS contracts
+{% docs int_golden_deel__org_chart_usage_level %}
+Usage level of org chart feature - % active workers with direct manager assigned; definition comes from deel_hr_activation; no_adoption <85%; adopted >=85%
 {% enddocs %}
 
-{% docs int_golden_deel__active_peo_contracts %}
-Number of currently active PEO contracts
+{% docs int_golden_deel__deel_hr_usage_level %}
+Usage level of deel HR feature - % active workers added to deel HR; definition comes from deel_hr_activation; no_adoption <100%; adopted =100%
+{% enddocs %}
+
+{% docs int_golden_deel__roles_usage_level %}
+Usage level of roles feature - adopted = 1 or 2 org_admin and >= 2 team_admin and >= 3 non_admin roles assigned
+{% enddocs %}
+
+{% docs int_golden_deel__equipment_usage_level %}
+Usage level of equipment feature - % of active IC contracts with at least one equipment; no_adoption = 0%; early_adoption <10%; adopted >=10%
+{% enddocs %}
+
+{% docs int_golden_deel__autopay_usage_level %}
+Usage level of autopay feature - % of active IC contracts with at least one invoice paid with automation; no_adoption = 0%; early_adoption <30%; adopted >=30%
+{% enddocs %}
+
+{% docs int_golden_deel__documents_usage_level %}
+Usage level of documents feature - % of active contracts with document engagement (submission, signature, acknowledgement); no_adoption = 0%; early_adoption <2%; adopted >=2%
+{% enddocs %}
+
+{% docs int_golden_deel__travel_insurance_usage_level %}
+Usage level of travel insurance feature - % of active contracts with travel insurance; no_adoption = 0%; early_adoption <5%; adopted >=5%
+{% enddocs %}
+
+{% docs int_golden_deel__background_check_usage_level %}
+Usage level of background check feature - number of active contracts with performed background check; no_adoption = 0; adopted >0
+{% enddocs %}
+
+{% docs int_golden_deel__expenses_usage_level %}
+Usage level of expenses feature - % of active contracts with expense in last 3 months; no_adoption <5%; early_adoption 5-10%; adopted >=10%
+{% enddocs %}
+
+{% docs int_golden_deel__workflows_threshold_definition %}
+Definition of workflows threshold. Useful for reading historical data and checking if it changed over time.
+{% enddocs %}
+
+{% docs int_golden_deel__org_chart_threshold_definition %}
+Definition of org_chart threshold. Useful for reading historical data and checking if it changed over time.
+{% enddocs %}
+
+{% docs int_golden_deel__deel_hr_threshold_definition %}
+Definition of deel_hr threshold. Useful for reading historical data and checking if it changed over time.
+{% enddocs %}
+
+{% docs int_golden_deel__roles_threshold_definition %}
+Definition of roles threshold. Useful for reading historical data and checking if it changed over time.
+{% enddocs %}
+
+{% docs int_golden_deel__equipment_threshold_definition %}
+Definition of equipment threshold. Useful for reading historical data and checking if it changed over time.
+{% enddocs %}
+
+{% docs int_golden_deel__autopay_threshold_definition %}
+Definition of autopay threshold. Useful for reading historical data and checking if it changed over time.
+{% enddocs %}
+
+{% docs int_golden_deel__documents_threshold_definition %}
+Definition of documents threshold. Useful for reading historical data and checking if it changed over time.
+{% enddocs %}
+
+{% docs int_golden_deel__travel_insurance_threshold_definition %}
+Definition of travel_insurance threshold. Useful for reading historical data and checking if it changed over time.
+{% enddocs %}
+
+{% docs int_golden_deel__background_check_threshold_definition %}
+Definition of background_check threshold. Useful for reading historical data and checking if it changed over time.
+{% enddocs %}
+
+{% docs int_golden_deel__expenses_threshold_definition %}
+Definition of expenses threshold. Useful for reading historical data and checking if it changed over time.
 {% enddocs %}
 
 {% docs int_golden_deel__active_ic_contracts %}
-Number of currently active IC contracts
+Number of active IC contracts
+{% enddocs %}
+
+{% docs int_golden_deel__active_gp_contracts %}
+Number of active GP contracts
+{% enddocs %}
+
+{% docs int_golden_deel__active_hris_contracts %}
+Number of active HRIS contracts
+{% enddocs %}
+
+{% docs int_golden_deel__active_eor_contracts %}
+Number of active EOR contracts
+{% enddocs %}
+
+{% docs int_golden_deel__active_peo_contracts %}
+Number of active PEO contracts
+{% enddocs %}
+
+{% docs int_golden_deel__active_ic_milestone_contracts %}
+Number of active IC milestone contracts
+{% enddocs %}
+
+{% docs int_golden_deel__active_ic_fixed_contracts %}
+Number of active IC fixed contracts
+{% enddocs %}
+
+{% docs int_golden_deel__active_ic_payg_contracts %}
+Number of active IC payg contracts
+{% enddocs %}
+
+{% docs int_golden_deel__active_ic_shielded_contracts %}
+Number of active IC shielded contracts
 {% enddocs %}
 
 {% docs int_golden_deel__total_active_contracts %}
-Number of currently active contracts of all types
+Number of active contracts of all types
 {% enddocs %}
 
-{% docs int_golden_deel__active_contracts_with_autopay %}
-Number of currently active contracts that have at least one autopay invoice
+{% docs int_golden_deel__active_eor_contracts_with_mobility %}
+Number of active EOR contracts with mobility
 {% enddocs %}
 
-{% docs int_golden_deel__pct_active_contracts_with_autopay %}
-Ratio of currently active contracts that have at least one autopay invoice out of all active contracts
+{% docs int_golden_deel__active_contracts_with_premium %}
+Number of active IC premium contracts
 {% enddocs %}
 
-{% docs int_golden_deel__active_contracts_with_equipment %}
-Number of currently active contracts that have at least one equipment assigned
+{% docs int_golden_deel__count_active_ats_integrations %}
+Number of active ATS integrations
 {% enddocs %}
 
-{% docs int_golden_deel__pct_active_contracts_with_equipment %}
-Ratio of currently active contracts that has at least one equipment assigned out of all active contracts
+{% docs int_golden_deel__count_active_bookkeeping_integrations %}
+Number of active bookkeeping integrations
+{% enddocs %}
+
+{% docs int_golden_deel__count_active_calendar_integrations %}
+Number of active calendar integrations
+{% enddocs %}
+
+{% docs int_golden_deel__count_active_company_communications_integrations %}
+Number of active company communications integrations
+{% enddocs %}
+
+{% docs int_golden_deel__count_active_expense_management_integrations %}
+Number of active expense management integrations
+{% enddocs %}
+
+{% docs int_golden_deel__count_active_hris_integrations %}
+Number of active HRIS integrations
+{% enddocs %}
+
+{% docs int_golden_deel__count_active_sso_integrations %}
+Number of active SSO integrations
 {% enddocs %}
 
 {% docs int_golden_deel__total_active_workflows_per_org %}
-Number of currently active workflows per organization
+Number of active workflows per organization
+{% enddocs %}
+
+{% docs int_golden_deel__active_contracts_with_equipment %}
+Number of active contracts that have at least one equipment assigned
+{% enddocs %}
+
+{% docs int_golden_deel__active_contracts_with_autopay %}
+Number of active contracts that have at least one autopay invoice
 {% enddocs %}
 
 {% docs int_golden_deel__active_contracts_with_documents %}
-Number of currently active contracts that engaged with document feature (signature, acknowledgement, submission)
+Number of active contracts that engaged with document feature (signature, acknowledgement, submission)
+{% enddocs %}
+
+{% docs int_golden_deel__active_contracts_with_travel_insurance %}
+Number of active contracts with travel insurance
+{% enddocs %}
+
+{% docs int_golden_deel__active_contracts_with_background_check %}
+Number of active contracts that have background check done
+{% enddocs %}
+
+{% docs int_golden_deel__active_contracts_with_expenses %}
+Number of active contracts that have expenses in last 3 months
+{% enddocs %}
+
+{% docs int_golden_deel__profiles_with_org_admin_role %}
+Number of profiles with org_admin role assigned
+{% enddocs %}
+
+{% docs int_golden_deel__profiles_with_team_admin_role %}
+Number of non org_admin profiles with team_admin role assigned
+{% enddocs %}
+
+{% docs int_golden_deel__profiles_with_non_admin_role %}
+Number of non org_admin and team_admin profiles with any other role assigned
+{% enddocs %}
+
+{% docs int_golden_deel__pct_active_contracts_with_equipment %}
+Ratio of active IC contracts that has at least one equipment assigned out of all IC contracts
+{% enddocs %}
+
+{% docs int_golden_deel__pct_active_contracts_with_autopay %}
+Ratio of active IC contracts that have at least one autopay invoice out of all active IC contracts
 {% enddocs %}
 
 {% docs int_golden_deel__pct_active_contracts_with_documents %}
-Ratio of currently active contracts that engaged with document feature (signature, acknowledgement, submission) out of all active contracts
+Ratio of active contracts that engaged with document feature (signature, acknowledgement, submission) out of all active contracts
+{% enddocs %}
+
+{% docs int_golden_deel__pct_active_contracts_with_travel_insurance %}
+Ratio of active EOR and IC shielded contracts that have travel insurance out of all active EOR and IC shielded contracts
+{% enddocs %}
+
+{% docs int_golden_deel__pct_active_contracts_with_expenses %}
+Ratio of active EOR contracts that have expenses recorded in the last 3 months out of all active EOR contracts
+{% enddocs %}
+
+{% docs int_golden_deel__feature_points %}
+Part of CSM scoring system - 1 feature adopted = 1 point; sum of points from all features
+{% enddocs %}
+
+{% docs int_golden_deel__product_points %}
+Part of CSM scoring system - 1 product active = 1 point; sum of points from all products
+{% enddocs %}
+
+{% docs int_golden_deel__integration_points %}
+Part of CSM scoring system - 1 active integration = 1 point; sum of points from all integrations
+{% enddocs %}
+
+{% docs int_golden_deel__total_points %}
+Part of CSM scoring system - sum of feature, product and integration points
 {% enddocs %}
 
 {% docs int_golden_deel__is_org_chart_adopted %}
@@ -82,7 +270,16 @@ Flag (T/F) indicating if org chart is adopted by organization. Adopted in this c
 Flag (T/F) indicating if Deel HR is adopted by organization. Adopted in this case mean all their workforce added to Deel.
 {% enddocs %}
 
-{% docs int_golden_deel__golden_deel_history_id %}
-ID indicating a record for a specific organization at a specific timestamp.
+{% docs int_golden_deel__has_deel_iq_enabled %}
+Has Deel IQ feature enabled?
 {% enddocs %}
+
+{% docs int_golden_deel__is_golden_organization %}
+Flag (T/F) indicating if an organization is "Golden organization". Golden organization has at least 10 points collected from features, products and integratios
+{% enddocs %}
+
+{% docs int_golden_deel__is_deel_engage_enabled %}
+Has Deel Engage feature enabled?
+{% enddocs %}
+
 

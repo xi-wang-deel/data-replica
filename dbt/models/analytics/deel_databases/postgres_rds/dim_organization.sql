@@ -163,10 +163,14 @@ active_contract_stats as (
         count(distinct case when fact_contracts.has_work_visa = true then all_contracts_activity.contract_oid end)
             as count_total_contracts_active_w_work_visa,
         count(distinct case when fact_contracts.is_premium = true then all_contracts_activity.contract_oid end)
-            as count_total_contracts_active_w_premium
+            as count_total_contracts_active_w_premium,
+        count(distinct case when fact_eor_contracts.has_mobility_management_fee_revenue = true then all_contracts_activity.contract_oid end)
+            as count_eor_contracts_active_with_mobility
     from {{ ref('all_contracts_activity') }} as all_contracts_activity
         inner join {{ ref('fact_contracts') }} as fact_contracts
             on all_contracts_activity.contract_oid = fact_contracts.contract_oid
+        left join {{ ref('fact_eor_contracts') }} as fact_eor_contracts
+            on fact_contracts.contract_id = fact_eor_contracts.contract_id
     where
         to_char(all_contracts_activity.date, 'YYYY-MM') = to_char(current_timestamp(), 'YYYY-MM')
         and all_contracts_activity.is_month_last_day_or_now = 1
@@ -325,6 +329,7 @@ final as (
         active_contract_stats.count_peo_contracts_active,
         active_contract_stats.count_total_contracts_active_w_work_visa,
         active_contract_stats.count_total_contracts_active_w_premium,
+        active_contract_stats.count_eor_contracts_active_with_mobility,
 
         -- Contract Stats
         contracts_input.eor_contracts_count,
@@ -334,6 +339,7 @@ final as (
         contracts_input.total_contracts_ever_w_work_visa,
         contracts_input.total_contracts_ever_w_bgc,
         base_organization.netx_days_until_payment_due,
+
 
         -- MRR
         salesforce_accounts.account_initial_mrr,
