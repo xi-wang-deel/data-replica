@@ -13,7 +13,7 @@ with expense_resources as (
 
 expense_integrations as (
     select *
-    from {{ ref('stg_deel_hr__integrations') }}
+    from {{ ref('int_hr_integrations') }}
 ),
 
 first_failed_sync as (

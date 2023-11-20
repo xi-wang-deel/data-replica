@@ -6,9 +6,8 @@
     tags = ['hourly']
 ) }}
 
--- Todo: address snapshot join in staging - for now materialize as a table
-
-with integration_activation as ( -- CTE for grabbing the first timestamp where an integration was updated to ready status (historical data present since 2022-11-21)
+-- CTE for grabbing the first timestamp where an integration was updated to ready status (historical data present since 2022-11-21), only used here for old integrations
+with integration_activation as (
     select
         accounting_integration_id,
         updated_at as activated_at
@@ -35,14 +34,18 @@ final as (
         i.createdat as created_at,
         i.updatedat as updated_at,
         iff(i._fivetran_deleted = true, coalesce(i.deletedat, i._fivetran_synced), null) as deleted_at,
-        ia.activated_at
+        iff(i.public_id is not null, i.activated_at, ia.activated_at) as activated_at --for old integrations, use the activated_at date from the snapshot
 
     from
         {{ source('deel_accounting', 'integrations') }} as i
         left join integration_activation as ia
             on i.id::text = ia.accounting_integration_id::text
     -- excluding wrong prod data
-    where creator_profile_id not in ('PENDING_OAUTH2_CREATION_FLOW', 'INTERNAL')
+    where
+        creator_profile_id not in ('PENDING_OAUTH2_CREATION_FLOW', 'INTERNAL')
+        -- change in data source Nov '23 - new data type for primary key
+        -- and try_to_number(public_id) is null
+        -- and public_id is not null
 )
 
 select *

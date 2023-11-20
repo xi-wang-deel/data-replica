@@ -6,10 +6,14 @@
     tags = ['hourly', 'transform']
 ) }}
 
+
+-- id field changed from integer to string in Nov 2023, in the source table
+-- and integer id's are moved into old_id field
 with final as (
     select
         -- IDs
         id as resource_id,
+        old_id::string as old_resource_id,
         integration_id,
         reference::string as reference,
         data:hourlyReportId::string as hourly_report_id,

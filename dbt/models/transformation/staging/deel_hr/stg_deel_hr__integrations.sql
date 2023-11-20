@@ -6,16 +6,7 @@
     tags = ['hourly']
 ) }}
 
-with integration_activation as ( -- CTE for grabbing the first timestamp where an integration was updated to ready status (historical data present since 2022-11-21)
-    select
-        hr_integration_id,
-        updated_at as activated_at
-    from {{ ref('deel_hr__integrations_snapshot') }}
-    where status = 'ready'
-    qualify rank() over (partition by hr_integration_id order by dbt_valid_from asc) = 1
-),
-
-final as (
+with final as (
     select
         -- IDs
         i.id::text as integration_id,
@@ -64,15 +55,12 @@ final as (
             coalesce(i.deletedat, i._fivetran_synced),
             null
         ) as deleted_at,
-        ia.activated_at,
+        i.activated_at,
 
         -- Semi-structured data
         i.settings
 
-    from
-        {{ source('deel_hr', 'integrations') }} as i
-        left join integration_activation as ia
-            on i.id::text = ia.hr_integration_id::text
+    from {{ source('deel_hr', 'integrations') }} as i
 )
 
 select *

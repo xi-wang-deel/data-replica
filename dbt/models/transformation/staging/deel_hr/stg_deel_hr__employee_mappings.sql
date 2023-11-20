@@ -22,7 +22,7 @@ with final as (
     where
         deletedat is null
         and _fivetran_deleted = false
-        and exists (select 1 as v from {{ ref('stg_deel_hr__integrations') }} as i where i.integration_id::text = e.integrationid::text)
+        and exists (select 1 as v from {{ ref('int_hr_integrations') }} as i where i.integration_id::text = e.integrationid::text)
 )
 
 select *

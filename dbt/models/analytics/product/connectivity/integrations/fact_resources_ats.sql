@@ -13,7 +13,7 @@ with hr_resources as (
 
 hr_integrations as (
     select *
-    from {{ ref('stg_deel_hr__integrations') }}
+    from {{ ref('int_hr_integrations') }}
 ),
 
 fact_draft_contracts as (
