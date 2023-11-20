@@ -91,7 +91,6 @@ final as (
     from deposit_paid as dp
         full outer join deposit_refund as dr
             on dp.contract_oid = dr.contract_oid and dp.invoice_id = dr.credit_note_invoice_id
-    order by coalesce(dp.contract_oid, dr.contract_oid)
 )
 
 select *
