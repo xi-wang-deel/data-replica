@@ -548,44 +548,48 @@ models:
       Slack Channel ID: C05BGTUMZ9Q
       
       Table storing active payroll contracts in payroll cycles and their payment requests.
-    columns:
-      - name: payroll_legal_entity_id
-        description: Entity ID of the contract
+
+    columns: 
+      - name: unique_key
+        description: |
+          unique primary key of the table
         tests:
           - not_null
+          - unique
+
+      - name: payroll_legal_entity_id
+        description: |
+          Entity ID of the contract
 
       - name: payroll_event_id
-        description: Payroll event id of that payroll cycle
-
+        description: |
+          Payroll event id of that payroll cycle
 
       - name: cycle_start_date
-        description: The start date of the payroll cycle in 'YYYY-MM-DD' format
-
+        description: |
+          The start date of the payroll cycle in 'YYYY-MM-DD' format
 
       - name: cycle_end_date
-        description: The end date of the payroll cycle in 'YYYY-MM-DD' format
+        description: |
+          The end date of the payroll cycle in 'YYYY-MM-DD' format
  
-
       - name: contract_oid
-        description: Contract OID
-        tests:
-          - not_null
+        description: |
+          Contract OID
 
       - name: contract_type_main
-        description: the type of the contract
+        description: |
+          the type of the contract
 
-      - name: payment_request_status
-        description:
-          the status of the payment request, which determines whether the payment is completed or not
-
-      - name: paid_payment_request
-        description:
+      - name: has_payment_request_completed
+        description: |
           boolean field indicates whether the employee was paid in that payroll cycle
 
-      - name: payment_sent_at
-        description:
-          the timestamp when the payment request is updated. When payment_request_status is completed, this timestamp is the moment the payment is completed
+      - name: payment_request_completed_at
+        description: |
+          the timestamp when the payment request is completed
 
       - name: pay_cycle_due_date
-        description: The due date of the payroll cycle in 'YYYY-MM-DD' format
+        description: |
+          The due date of the payroll cycle in 'YYYY-MM-DD' format
 
