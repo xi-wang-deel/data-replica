@@ -369,6 +369,40 @@ view: tickets{
     description: "Timestamp for the Jira escalation"
   }
 
+  dimension_group: l1_escalated_to_l2_support_at {
+    label: "L1 Escalated to L2 Support At"
+    type: time
+    datatype: timestamp
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.tag_l1_escalated_to_l2_support_at ;;
+    description: "Timestamp for the l1 escalation to l2 support (tag = escalated_to_l2_support)"
+  }
+
+  dimension_group: first_solved_after_escalated_to_l2_support_at {
+    label: "First Solved after Escalated to L2 Support At"
+    type: time
+    datatype: timestamp
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.first_solved_after_escalated_to_l2_support_at ;;
+    description: "Timestamp for L1 first solved after l1 was escalated to l2 support (tag = escalated_to_l2_support)"
+  }
+
   dimension: jira_escalated_team_owner {
     type: string
     sql: ${TABLE}.jira_escalated_team_owner ;;
@@ -1357,7 +1391,15 @@ view: tickets{
     group_label: "CX dimensions"
     type: yesno
     sql: ${TABLE}."HAS_TAG_COUNTRY_L2_ESCALATED" >= 1 ;;
-    description: "True if tickets has a tag {country}_l2_support."
+    description: "True if tickets has a tag {country}_l2_support. L2 Country POD Tickets get assigned this ticket depending on the Country Origin"
+  }
+
+  dimension: has_tag_l1_escalated_to_l2_support {
+    label: "Is Escalated to L2 Support?"
+    group_label: "CX dimensions"
+    type: yesno
+    sql: ${TABLE}."HAS_TAG_L1_ESCALATED_TO_L2_SUPPORT" >= 1 ;;
+    description: "True if any L1 tickets has the l2 Escalation tag (escalated_to_l2_support)."
   }
 
   dimension: has_poa_tag {
@@ -1668,7 +1710,7 @@ view: tickets{
     group_label: "CX dimensions"
     type: yesno
     sql: ${first_escalated_date} is not null ;;
-    description: "Tickets Escalated by CX to any team. These tags are considered as a CX escalation: 'escalate_to_kyc', 'escalate_to_emp_exp', 'sent_to_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'escalate_to_sales', 'escalate_to_csm', 'sent_to_csm', 'escalated_to_payroll', 'jira_escalated', 'pop_request_dlocal', 'escalated_to_mobility', 'l2_slack_consult'"
+    description: "Tickets Escalated by CX to any L3 team. These tags are considered as a CX escalation: 'escalate_to_kyc', 'escalate_to_emp_exp', 'sent_to_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'escalate_to_sales', 'escalate_to_csm', 'sent_to_csm', 'escalated_to_payroll', 'jira_escalated', 'pop_request_dlocal', 'escalated_to_mobility', 'l2_slack_consult'"
   }
 
   dimension: is_cx_escalated_to_fincrime {
@@ -1751,9 +1793,10 @@ view: tickets{
   }
 
   dimension: is_cx_escalated_l1_to_l2 {
+    label: " Is CX Escalated to L3"
     group_label: "CX dimensions"
     type: yesno
-    sql: ${TABLE}."IS_CX_ESCALATED_L1_TO_L2" >= 1 ;;
+    sql: ${TABLE}."IS_CX_ESCALATED_TO_L3" >= 1 ;;
     description: "Tickets Escalated by L1 to L2. These tags are considered as a L1 to L2 Escalation: 'escalated_to_payroll', 'escalated_to_employee_exp', 'jira_escalated', 'escalated_to_mobility'"
   }
 

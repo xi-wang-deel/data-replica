@@ -703,6 +703,7 @@ view: +tickets {
   }
 
   dimension: pod_name {
+    label: "Tagged POD"
     group_label: "CX dimensions"
     type: string
     sql: case
@@ -773,6 +774,24 @@ view: +tickets {
     type: yesno
     sql: ${is_zd_norah_resolved} = true and ${tickets_history_fact.number_of_distinct_assignees} >= 2 ;;
     description: "Ticket is solved after only one response from EX specialist. Tickest have 'norah' tag & only 1 agent responded before the ticket was solved"
+  }
+
+  dimension: is_l1_escalated_to_any_level {
+    label: "Is L1 Escalated to any Level"
+    group_label: "CX dimensions"
+    type: yesno
+    sql: ${has_tag_l1_escalated_to_l2_support} = 'Yes' or ${is_cx_escalated_l1_to_l2} = 'Yes';;
+    description: "True if any CX tickets has any escalation tag . These tickets have any of the following tags: 'escalated_to_l2_support' or any L3 Escalation tag ('escalated_to_payroll', 'escalated_to_employee_exp', 'jira_escalated', 'escalated_to_mobility', 'escalated_to_fintech', 'l2_slack_consult')."
+  }
+
+  dimension: hours_between_escalated_to_l2_support_and_first_solved {
+    hidden: yes
+    label: "Minutes between Ticket escalated to L2 Support and First Solved"
+    type: number
+    sql:  datediff(hours, ${l1_escalated_to_l2_support_at_raw},  ${first_solved_after_escalated_to_l2_support_at_raw})  ;;
+    value_format_name: duration_hours
+    drill_fields: [autoclosed_detail*]
+    description: "Total hs between escalated to L2 support and 1st solved."
   }
 
 
@@ -891,6 +910,7 @@ view: +tickets {
 # }
 
   measure: count_cx_escalated_tickets {
+    label: "Count Cx Escaled to L3"
     group_label: "CX measures"
     type: count_distinct
     filters: {
@@ -899,7 +919,28 @@ view: +tickets {
     }
     sql: ${id};;
     drill_fields: [ticket_detail*]
-    description: "Count  tickets with any of these tags: ('escalate_to_kyc', 'escalate_to_emp_exp', 'sent_to_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'escalate_to_sales', 'escalate_to_csm', 'sent_to_csm', 'escalated_to_payroll', 'jira_escalated', 'pop_request_dlocal', 'escalated_to_mobility')"
+    description: "Count Tickets Escalated by CX to any L3 team . Are considered tickets with any of these tags: ('escalate_to_kyc', 'escalate_to_emp_exp', 'sent_to_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'escalate_to_sales', 'escalate_to_csm', 'sent_to_csm', 'escalated_to_payroll', 'jira_escalated', 'pop_request_dlocal', 'escalated_to_mobility', 'l2_slack_consult')"
+  }
+
+  measure: count_l1_escalated_to_l2_support{
+    group_label: "CX measures"
+    type: count_distinct
+    filters: {
+      field: has_tag_l1_escalated_to_l2_support
+      value: "Yes"
+    }
+    sql: ${id};;
+    drill_fields: [ticket_detail*]
+    description: "Count  tickets with any of these tags: ('escalated_to_l2_support')"
+  }
+
+  measure: count_cx_escalated_to_l2_or_l3 {
+    group_label: "CX measures"
+    type: count_distinct
+    filters: [is_l1_escalated_to_any_level: "Yes"]
+    sql: ${id};;
+    drill_fields: [ticket_detail*]
+    description: "Count Tickets Escalated by CX to any L2 or L3 teams . Are considered tickets with any of these tags: ('escalated_to_l2_support', 'escalate_to_kyc', 'escalate_to_emp_exp', 'sent_to_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'escalate_to_sales', 'escalate_to_csm', 'sent_to_csm', 'escalated_to_payroll', 'jira_escalated', 'pop_request_dlocal', 'escalated_to_mobility', 'l2_slack_consult')"
   }
 
   measure: count_escalated_from_support_tag {
@@ -916,6 +957,7 @@ view: +tickets {
 
 
   measure: count_cx_escalated_l1_to_l2 {
+    label: "Count CX Escalated to L3"
     group_label: "CX measures"
     type: count_distinct
     filters: {
@@ -1196,17 +1238,27 @@ view: +tickets {
     value_format: "0.00\%"
     sql: 100 - (1.00 * ${count_cx_escalated_tickets} /nullif(${count},0) * 100) ;;
     drill_fields: [ticket_escalated_detail*]
-    description: "Percentage of tickets with CX escalated tag ('escalate_to_kyc', 'escalate_to_emp_exp', 'sent_to_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'escalate_to_sales', 'escalate_to_csm', 'sent_to_csm', 'escalated_to_payroll', 'jira_escalated', 'pop_request_dlocal', 'escalated_to_mobility')"
+    description: "Percentage of tickets with CX escalated tag ('escalate_to_kyc', 'escalate_to_emp_exp', 'sent_to_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'escalate_to_sales', 'escalate_to_csm', 'sent_to_csm', 'escalated_to_payroll', 'jira_escalated', 'pop_request_dlocal', 'escalated_to_mobility', 'l2_slack_consult')"
   }
 
   measure: cx_l1_to_l2_escalation_rate {
     group_label: "CX measures"
-    label: "% Tickets Escalated from L1 to L2"
+    label: "% Tickets Escalated from L1 to L3"
     type: number
     value_format: "0.00\%"
     sql: 1.00 * ${count_cx_escalated_l1_to_l2} /nullif(${count},0) * 100 ;;
     drill_fields: [ticket_escalated_detail*]
-    description: "Percentage of tickets with tags ('escalated_to_payroll', 'escalated_to_employee_exp', 'jira_escalated', 'escalated_to_mobility')"
+    description: "Percentage of tickets with tags ('escalated_to_payroll', 'escalated_to_employee_exp', 'jira_escalated', 'escalated_to_mobility', 'escalated_to_fintech', 'l2_slack_consult')"
+  }
+
+  measure: cx_l1_to_l2_or_l3_escalation_rate {
+    group_label: "CX measures"
+    label: "% Tickets Escalated from L1 to L2 or L3"
+    type: number
+    value_format: "0.00\%"
+    sql: 1.00 * ${count_cx_escalated_to_l2_or_l3} /nullif(${count},0) * 100 ;;
+    drill_fields: [ticket_escalated_detail*]
+    description: "Percentage of tickets with tags ('escalated_to_payroll', 'escalated_to_employee_exp', 'jira_escalated', 'escalated_to_mobility', 'escalated_to_fintech', 'l2_slack_consult')"
   }
 
   measure: count_zd_norah_resolved {
@@ -2518,13 +2570,23 @@ view: +tickets {
   #}
 
   measure: escalation_rate2 {
-    label: "Escalation Rate (all tickets)"
+    label: "Escalation Rate (CX to L3)"
     group_label: "CX measures"
     type: number
     value_format: "0.00%"
     sql: ${count_cx_escalated_tickets} / nullif(${count},0);;
     drill_fields: [ticket_detail*]
-    description: "Percentage of Ticket with a CX escalation tag: 'escalate_to_kyc', 'escalate_to_emp_exp', 'sent_to_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'escalate_to_sales', 'escalate_to_csm', 'sent_to_csm', 'escalated_to_payroll', 'jira_escalated', 'pop_request_dlocal', 'escalated_to_mobility'"
+    description: "Percentage of Ticket with a CX escalation tag: 'escalate_to_kyc', 'escalate_to_emp_exp', 'sent_to_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'escalate_to_sales', 'escalate_to_csm', 'sent_to_csm', 'escalated_to_payroll', 'jira_escalated', 'pop_request_dlocal', 'escalated_to_mobility', 'slack_consult'"
+  }
+
+  measure: escalation_rate_l1_to_l2_or_l3 {
+    label: "Escalation Rate (L1 to L2 or L3)"
+    group_label: "CX measures"
+    type: number
+    value_format: "0.00%"
+    sql: ${count_cx_escalated_to_l2_or_l3} / nullif(${count},0);;
+    drill_fields: [ticket_detail*]
+    description: "Percentage of Ticket with a CX escalation tag: 'escalated_to_l2_support', 'escalate_to_kyc', 'escalate_to_emp_exp', 'sent_to_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'escalate_to_sales', 'escalate_to_csm', 'sent_to_csm', 'escalated_to_payroll', 'jira_escalated', 'pop_request_dlocal', 'escalated_to_mobility', 'slack_consult'"
   }
 
   measure: escalation_rate {
@@ -2926,6 +2988,26 @@ view: +tickets {
     value_format_name: decimal_2
     drill_fields: [response_detail*]
     description: "Average hours from initially assigned to solved or closed excluding the time in 'pending'"
+  }
+
+  measure: avg_hs_to_solve_after_escalation_to_l2_support {
+    group_label: "Processing Times"
+    label: "AVG Hours to solve after Escalation to L2 Support"
+    type: average
+    sql:  1.00 * ${hours_between_escalated_to_l2_support_and_first_solved} ;;
+    value_format_name: duration_hours
+    drill_fields: [response_detail*]
+    description: "Average Hours from Escalation to L2 Support until first Solved"
+  }
+
+  measure: median_hs_to_solve_after_escalation_to_l2_support {
+    group_label: "Processing Times"
+    label: "Median Hours to solve after Escalation to L2 Support"
+    type: median
+    sql:  1.00 * ${hours_between_escalated_to_l2_support_and_first_solved} ;;
+    value_format_name: duration_hours
+    drill_fields: [response_detail*]
+    description: "Median Hours from Escalation to L2 Support until first Solved"
   }
 
   measure: avg_hours_to_solve_excluding_onhold_and_pending {
