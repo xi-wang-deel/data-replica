@@ -313,6 +313,7 @@ view: +golden_deel {
 
   measure: org_drill_down_details {
     type: count_distinct
+    label: "Drill down details"
     sql: ${organization_id} ;;
     drill_fields: [org_feature_usage_level_details*]
     description: "Count organizations"
@@ -320,8 +321,6 @@ view: +golden_deel {
           <b><p style="color: #a3a3a3; font-size:100%; text-align:center">Details: {{ rendered_value }} ⤵️️</p></b>
           {% endif %} ;;
   }
-
-
 
 #}
 
