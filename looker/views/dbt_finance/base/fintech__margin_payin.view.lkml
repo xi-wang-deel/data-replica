@@ -46,7 +46,14 @@ view: fintech__margin_payin {
     type: number
     group_label: " IDs"
     sql: ${TABLE}.invoice_id ;;
-    description: "unique invoice id Id of the invoice"
+    description: "unique Id of the invoice"
+  }
+
+  dimension: invoice_oid {
+    type: number
+    group_label: " IDs"
+    sql: ${TABLE}.invoice_oid ;;
+    description: "unique od of the invoice"
   }
 
   dimension: client_profile_id {
@@ -355,7 +362,14 @@ view: fintech__margin_payin {
     type: number
     group_label: " Reconciliation"
     sql: ${TABLE}.fintech_cost_reconciliation ;;
-    description: "check if the fintech cost is the only bridge from the money sent by client to the money recorded in deel bank account"
+    description: "check if the fintech cost (LC) is the only bridge from the money sent by client to the money recorded in deel bank account"
+  }
+
+  dimension: fintech_cost_reconciliation_usd {
+    type: number
+    group_label: " Reconciliation"
+    sql: ${TABLE}.fintech_cost_reconciliation_usd ;;
+    description: "check if the fintech cost (USD) is the only bridge from the money sent by client to the money recorded in deel bank account"
   }
 
   dimension: has_invoice_more_than_1_reconciliation {
