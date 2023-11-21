@@ -68,6 +68,12 @@ view: fact_eor_off_cycles {
     sql: ${TABLE}."STATUS" ;;
   }
 
+  dimension: has_upfront_adjustment_invoice {
+    description: "Field to indicate whether the off cycle is related to an upfront adjustment invoice"
+    type: yesno
+    sql: ${TABLE}."HAS_UPFRONT_ADJUSTMENT_INVOICE" ;;
+  }
+
   dimension_group: updated {
     description: "Invoice last updated date"
     type: time
