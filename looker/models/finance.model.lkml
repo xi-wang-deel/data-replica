@@ -25,7 +25,14 @@ explore: fintech__margin_payin {
 }
 
 explore: contractor_withdrawals_fintech_margin {
+  view_label: "» Contractor Withdrawals Fintech Margin"
   description: "This model calculates the Finance margin checks for contractors paid withdrawals "
+  join: contractor_profile {
+    from: dim_profile
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${contractor_withdrawals_fintech_margin.contractor_profile_id} = ${contractor_profile.profile_id} ;;
+  }
 }
 
 explore: eor_deposits {
