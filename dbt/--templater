@@ -1,0 +1,10 @@
+==== sqlfluff ====
+sqlfluff:                2.3.2 python:                3.10.13
+implementation:        cpython verbosity:                   1
+dialect:             snowflake templater:                 dbt
+dbt:                    =1.6.0
+rules:                                all
+==== readout ====
+
+
+User Error: Specified path does not exist. Check it/they exist(s): jinja.
