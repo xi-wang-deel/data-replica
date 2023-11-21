@@ -154,8 +154,8 @@ with_categories as (
     select
         *,
         case
-            when num_touches = 1 and touchpoint_source = 'heap' then 'Only Touch - Heap'
-            when num_touches = 1 and touchpoint_source = 'salesforce' then 'Only Touch - SF'
+            when num_touches = 1 and touchpoint_source in ('heap', 'amplitude') then 'Only Touch - Website Session'
+            when num_touches = 1 and touchpoint_source = 'salesforce' then 'Only Touch - Form Fill'
             when event_rank_asc = 1 then 'Awareness'
             when demo_signups = 1 then 'Conversion Touch'
             when touchpoint_source = 'salesforce' then 'Consideration Touch'
