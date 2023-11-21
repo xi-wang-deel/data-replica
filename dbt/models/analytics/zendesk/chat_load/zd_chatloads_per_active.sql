@@ -117,6 +117,7 @@ active_contracts as (
         count(distinct aca.contract_id) as count_total_contracts_active,
         count(distinct case when aca.contract_type_main = 'ic' then aca.contract_oid end) as count_contractor_contracts_active,
         count(distinct case when aca.contract_type_main = 'eor' then aca.contract_oid end) as count_eor_contracts_active,
+        count(distinct case when aca.contract_type_main = 'gp' then aca.contract_oid end) as count_gp_contracts_active,
         count(distinct case when aca.contract_type_main = 'ic' and aca.is_shielded then aca.contract_oid end) as count_shielded_contracts_active,
         count(distinct case when fc.has_work_visa = true then aca.contract_oid end) as count_total_contracts_active_w_work_visa,
         count(distinct case when aca.contract_type_main = 'eor' and fc.has_work_visa = true then aca.contract_oid end)
@@ -245,6 +246,7 @@ select
     b.ticket_counts,
     a.count_total_contracts_active,
     a.count_eor_contracts_active,
+    a.count_gp_contracts_active,
     a.count_contractor_contracts_active,
     a.count_shielded_contracts_active,
     a.count_total_contracts_active_w_work_visa,
