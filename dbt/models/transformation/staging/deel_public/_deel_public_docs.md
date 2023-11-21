@@ -1006,6 +1006,10 @@ currency used for the refund
 deposit refund happened off platform
 {% enddocs %}
 
+{% docs deel_public__shield_deposit_refunds__refund_status %}
+refund status; pending or paid
+{% enddocs %}
+
 {% docs deel_public__shield_deposit_refunds__paid_at %}
 date when the refund was created
 {% enddocs %}
