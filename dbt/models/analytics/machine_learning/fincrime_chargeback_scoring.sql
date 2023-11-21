@@ -69,6 +69,36 @@ ic_client_unique_pairs_mapping as (
     group by
         contractor_profile_id,
         client_profile_id
+),
+
+-- Tuning
+contractor_signals as (
+    select
+        profile_id,
+        score_contract_status,
+        score_contract_type * 2 as score_contract_type,
+        score_risky_withdrawal_method_added,
+        score_duplicate_client,
+        score_duplicate_eor,
+        score_duplicate_ic,
+        score_changed_name_after_kyc,
+        score_beneficiary_name,
+        score_early_withdrawal
+    from
+        {{ ref('fincrime_risk_scoring_contractor') }}
+),
+
+client_signals as (
+    select
+        profile_id,
+        score_risky_payment_method_used,
+        score_failed_payments_rate * 2 as score_failed_payments_rate,
+        score_large_offcycles_rate,
+        score_duplicate_eor,
+        score_duplicate_ic,
+        score_changed_name_after_kyc
+    from
+        {{ ref('fincrime_risk_scoring_client') }}
 )
 
 select
@@ -77,10 +107,10 @@ select
     {{ columns_string }},
     {{ normalized_sum_of_columns(scoring_columns, 'mp.is_blocked', 'normalized_chargeback_score') }}
 from
-    {{ ref('fincrime_risk_scoring_contractor') }} as ic
+    contractor_signals as ic
     inner join
         ic_client_unique_pairs_mapping as mp
         on ic.profile_id = mp.contractor_profile_id
     inner join
-        {{ ref('fincrime_risk_scoring_client') }} as c
-        on c.profile_id = mp.client_profile_id
+        client_signals as c
+        on mp.client_profile_id = c.profile_id
