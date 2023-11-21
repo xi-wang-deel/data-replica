@@ -24,6 +24,13 @@ Id of profile to join on dim_profile model
 {% enddocs %}
 
 
+# int_payments_payment
+
+{% docs int_payments_payment__transaction_id %}
+References the transaction.id and withdrawal.internal_tx_id from public schema, or transfers.client_ref from treasury schema.
+{% enddocs %}
+
+
 # fact_withdrawals
 
 {% docs fact_withdrawals__is_net_new_per_withdrawer_profile_id_payment_provider %}

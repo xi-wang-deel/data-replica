@@ -17,7 +17,7 @@ with conversion as (
 ),
 
 payout as (
-    select 
+    select
         tr.transaction_id,
         tr.invoice_id,
         tr.invoice_oid,
@@ -25,10 +25,10 @@ payout as (
         tr.created_at,
         w.paid_at,
         w.payment_method,
-        abs(tr.amount) as amount, 
-        tr.currency, 
+        abs(tr.amount) as amount,
+        tr.currency,
         tr.profile_id,
-        coalesce(w.rates['rates'][tr.currency], 1)::numeric(38,8) as tr_rate,
+        coalesce(w.rates['rates'][tr.currency], 1)::numeric(38, 8) as tr_rate,
         c.fx_rate_from_forex,
         iff(tr.currency not like 'USD%' and tr_rate = 1, c.fx_rate_from_forex, tr_rate) as fx_rate,
         p.provider,
@@ -37,16 +37,17 @@ payout as (
         p.fees['exchangeVariable']::numeric(38, 8) as exchange_variable,
         p.fees['providerFixed']::numeric(38, 8) as provider_fixed,
         p.fees['providerVariable']::numeric(38, 8) as provider_variable
-    from 
-        {{ date_snapshot('transactions_snapshot', 'transaction_id') }} tr
-        join {{ ref('stg_deel_public__withdrawal') }} w
-            on w.transaction_id = tr.transaction_id
-        join {{ ref('stg_deel_payments__payment') }} p
+    from
+        {{ date_snapshot('transactions_snapshot', 'transaction_id') }} as tr
+        inner join {{ ref('stg_deel_public__withdrawal') }} as w
+            on tr.transaction_id = w.transaction_id
+        inner join {{ ref('int_payments_payment') }} as p
             on tr.transaction_id = try_to_number(p.transaction_id)
-        left join conversion c
-            on tr.currency = c.to_currency
-            and w.paid_at::date = c.conversion_date
-    where 
+        left join conversion as c
+            on
+                tr.currency = c.to_currency
+                and w.paid_at::date = c.conversion_date
+    where
         tr.transaction_type = 'pay_out'
         and w.status = 'paid'
         and w.paid_at is not null
@@ -70,9 +71,9 @@ payout as (
         team_id,
         '{{ type }}' as payment_type,
         payment_method,
-        created_at, 
-        paid_at, 
-        currency, 
+        created_at,
+        paid_at,
+        currency,
         profile_id,
         {{ type }} as amount,
         fx_rate_from_forex,
