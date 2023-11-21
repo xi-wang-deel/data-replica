@@ -60,6 +60,7 @@ final as (
         e.contract_oid,
         e.contract_type_main,
         ap.payment_request_status,
+        case when ap.payment_request_status = 'COMPLETED' then 1 else 0 end as paid_payment_request,
         ap.payment_sent_at,
         e.pay_cycle_due_date
     from employees_in_paycycle as e
