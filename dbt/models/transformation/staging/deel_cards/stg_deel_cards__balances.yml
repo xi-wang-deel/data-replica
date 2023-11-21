@@ -10,6 +10,10 @@ models:
       DEV Owner: Deel Cards
 
       Staging model for the deel_cards.balances source.
+      
+      As of November 21, 2023:
+      The data in this table is not reliable. The logic in the platform for this table is years old.
+      ENGINEERING RECOMMENDS TO NOT BUILD ANYTHING MEANINGFUL ON TOP OF THIS DATA.
 
     columns:
       - name: card_balance_id
