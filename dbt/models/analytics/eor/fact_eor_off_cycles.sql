@@ -21,6 +21,8 @@ with final as (
 
         -- Numerics
         -- Booleans
+        has_upfront_adjustment_invoice,
+
         -- Dates
         -- Timestamps
         due,
