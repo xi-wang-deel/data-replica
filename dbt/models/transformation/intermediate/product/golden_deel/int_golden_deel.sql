@@ -155,7 +155,7 @@ documents_engagement_per_contract as (
         left join {{ ref('stg_deel_public__eor_contracts') }} as ec
             on c.contract_id = ec.employee_contract_id and c.contract_type = 'employee'
         inner join documents_engagement as de
-            on p.profile_id = de.profile_id --and de.days_since_last_engagement <= 90
+            on p.profile_id = de.profile_id and de.days_since_last_engagement <= 180
     group by 1
 ),
 
@@ -216,24 +216,24 @@ aggregates_contract_level as (
         -- equipment - all contract types
         count(case when epc.contract_id is not null then ac.contract_id end) as active_contracts_with_equipment,
 
-        -- autopay - all contract types
+        -- autopay - only IC contracts
         count(case when apt.is_auto_pay_enabled = true then ac.contract_id end) as active_contracts_with_autopay,
 
         -- documents - all contract types
         count(case when dpc.count_of_docs_engagements > 0 then ac.contract_id end) as active_contracts_with_documents,
 
-        -- travel insurance - EOR and IC Shield without mobility
+        -- travel insurance - only EOR and IC Shield without mobility
         count(case when tipp.count_travel_insurances > 0 then ac.contract_id end) as active_contracts_with_travel_insurance,
 
         -- background checks - all contract types
         count(case when ac.has_background_check = true then ac.contract_id end) as active_contracts_with_background_check,
 
-        -- expenses - EOR
+        -- expenses - only EOR contracts
         count(case when expc.count_expenses > 0 then ac.contract_id end) as active_contracts_with_expenses
 
     from active_contracts as ac
         left join equipments_per_contract as epc
-            on ac.contract_id = epc.contract_id and ac.contract_type_main = 'ic' -- Only IC
+            on ac.contract_id = epc.contract_id
         left join autopay_per_team as apt
             on ac.team_id = apt.team_id and ac.contract_type_main = 'ic' -- Only IC
         left join documents_engagement_per_contract as dpc
@@ -323,9 +323,9 @@ aggregates as (
 
 
         -- CONTRACT LEVEL FEATURES
-        -- equipment - only IC contracts
+        -- equipment - all contract types
         acl.active_contracts_with_equipment,
-        coalesce(acl.active_contracts_with_equipment / nullif(active_ic_contracts, 0), 0) as pct_active_contracts_with_equipment,
+        coalesce(acl.active_contracts_with_equipment / nullif(total_active_contracts, 0), 0) as pct_active_contracts_with_equipment,
         '% of active contracts with at least one equipment; no_adoption = 0%; early_adoption <10%; adopted >=10%' as equipment_threshold_definition,
         case
             when pct_active_contracts_with_equipment = 0 then 'no_adoption'
@@ -347,7 +347,8 @@ aggregates as (
         -- documents - all contract types
         acl.active_contracts_with_documents,
         coalesce(acl.active_contracts_with_documents / nullif(total_active_contracts, 0), 0) as pct_active_contracts_with_documents,
-        '% of active contracts with document engagement (submission, signature, acknowledgement); no_adoption = 0%; early_adoption <2%; adopted >=2%'
+        '% of active contracts with document engagement (submission, signature, acknowledgement) in last 180 days; '
+        || '       no_adoption = 0%; early_adoption <2%; adopted >=2%'
             as documents_threshold_definition,
         case
             when pct_active_contracts_with_documents = 0 then 'no_adoption'
@@ -377,11 +378,11 @@ aggregates as (
         -- expenses - EOR
         acl.active_contracts_with_expenses,
         coalesce(acl.active_contracts_with_expenses / nullif(active_eor_contracts, 0), 0) as pct_active_contracts_with_expenses,
-        '% of active contracts with expense in last 3 months; no_adoption <5%; early_adoption 5-10%; adopted >=10%' as expenses_threshold_definition,
+        '% of active contracts with expense in last 3 months; no_adoption 0%; early_adoption <30%; adopted >=30%' as expenses_threshold_definition,
         case
-            when pct_active_contracts_with_expenses < 0.05 then 'no_adoption'
-            when pct_active_contracts_with_expenses < 0.1 then 'early_adoption'
-            when pct_active_contracts_with_expenses >= 0.1 then 'adopted'
+            when pct_active_contracts_with_expenses = 0 then 'no_adoption'
+            when pct_active_contracts_with_expenses < 0.3 then 'early_adoption'
+            when pct_active_contracts_with_expenses >= 0.3 then 'adopted'
         end as expenses_usage_level,
 
 

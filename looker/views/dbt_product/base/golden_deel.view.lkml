@@ -138,7 +138,7 @@ view: golden_deel {
   dimension: equipment_usage_level {
     type: string
     sql: ${TABLE}.equipment_usage_level ;;
-    description: "Usage level of equipment feature - % of active IC contracts with at least one equipment; no_adoption = 0%; early_adoption <10%; adopted >=10%"
+    description: "Usage level of equipment feature - % of active contracts with at least one equipment; no_adoption = 0%; early_adoption <10%; adopted >=10%"
     html: {% if value == 'no_adoption' %}
     <p style="color: #a3a3a3; font-size:100%; text-align:center">{{ rendered_value }}</p>
     {% elsif value == 'early_adoption' %}
@@ -166,7 +166,7 @@ view: golden_deel {
   dimension: documents_usage_level {
     type: string
     sql: ${TABLE}.documents_usage_level ;;
-    description: "Usage level of documents feature - % of active contracts with document engagement (submission, signature, acknowledgement); no_adoption = 0%; early_adoption <2%; adopted >=2%"
+    description: "Usage level of documents feature - % of active contracts with document engagement (submission, signature, acknowledgement) in the last 180 days; no_adoption = 0%; early_adoption <2%; adopted >=2%"
     html: {% if value == 'no_adoption' %}
     <p style="color: #a3a3a3; font-size:100%; text-align:center">{{ rendered_value }}</p>
     {% elsif value == 'early_adoption' %}
@@ -208,7 +208,7 @@ view: golden_deel {
   dimension: expenses_usage_level {
     type: string
     sql: ${TABLE}.expenses_usage_level ;;
-    description: "Usage level of expenses feature - % of active contracts with expense in last 3 months; no_adoption <5%; early_adoption 5-10%; adopted >=10%"
+    description: "Usage level of expenses feature - % of active contracts with expense in last 3 months; no_adoption 0%; early_adoption <30%; adopted >=30%"
     html: {% if value == 'no_adoption' %}
     <p style="color: #a3a3a3; font-size:100%; text-align:center">{{ rendered_value }}</p>
     {% elsif value == 'early_adoption' %}
@@ -434,7 +434,7 @@ view: golden_deel {
     label: "Active contracts with documents"
     group_label: "All: Documents"
     sql: ${TABLE}.active_contracts_with_documents ;;
-    description: "Number of currently active contracts that engaged with document feature (signature, acknowledgement, submission)"
+    description: "Number of currently active contracts that engaged with document feature (signature, acknowledgement, submission) in the last 180 days"
   }
 
   dimension: active_contracts_with_travel_insurance {
@@ -479,7 +479,7 @@ view: golden_deel {
     group_label: "All: Equipment"
     sql: ${TABLE}.pct_active_contracts_with_equipment ;;
     value_format_name: percent_2
-    description: "Ratio of currently active contracts that has at least one equipment assigned out of all active IC contracts"
+    description: "Ratio of currently active contracts that has at least one equipment assigned out of all active contracts"
   }
 
   dimension: pct_active_contracts_with_autopay {
