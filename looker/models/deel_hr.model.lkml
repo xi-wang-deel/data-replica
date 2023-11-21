@@ -162,6 +162,13 @@ explore: deel_hr_activation {
     relationship: one_to_one
     sql_on: ${deel_hr_activation.organization_id} = ${dim_organization.organization_id} ;;
   }
+
+  join: dim_organization_settings {
+    view_label: "Deel HR Organization Settings"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${dim_organization.organization_id} = ${dim_organization_settings.organization_id} ;;
+  }
 }
 
 explore: deel_hr_mass_edit_usage {
