@@ -1,0 +1,71 @@
+-- int_deel_card_transactions.sql
+
+{{
+  config(
+    materialized = 'table',
+    unique_key = 'card_transaction_id',
+    schema = 'deel_cards',
+    tags = ['hourly']
+  )
+}}
+
+with final as (
+    select
+        -- IDs
+        ct.transaction_id as card_transaction_id,
+        ct.card_card_id as card_id,
+        coalesce(ct.card_user_id, cc.card_user_id) as card_user_id,
+        cu.contractor_id,
+        ct.merchant_id,
+        ct.terminal_id,
+
+        -- Strings
+        ct.transaction_currency,
+        ct.merchant_name,
+        ct.status,
+        ct.decline_reason,
+        ct.type,
+        ct.ref,
+        ct.account_currency,
+        ct.merchant_city,
+        ct.merchant_country,
+        ct.auth_code,
+        ct.original_authorization_code,
+        ct.retrieval_reference_number,
+        ct.pos_entry_capability_code,
+        ct.pos_condition_code,
+        ct.acquiring_institution_code,
+        ct.acquirer_country_code,
+        ct.transaction_type,
+        cmc.combined_description,
+        cmc.irs_description,
+
+        -- Numerics
+        ct.transaction_amount,
+        ct.account_amount,
+        nullif(ct.mcc, '')::int as mcc,
+
+        -- Booleans
+        iff(cmc.irs_reportable = 'Yes', true, false) as is_irs_reportable,
+
+        -- Dates
+
+        -- Timestamps
+        ct.transaction_at,
+        ct.created_at,
+        ct.updated_at,
+        ct.deleted_at
+
+        -- Semi-structured data
+    from
+        {{ ref('stg_deel_cards__transactions') }} as ct
+        left join {{ ref('int_deel_card_cards') }} as cc
+            on ct.card_card_id = cc.card_id
+        inner join {{ ref('stg_deel_cards__users') }} as cu
+            on cu.card_user_id = coalesce(ct.card_user_id, cc.card_user_id)
+        left join {{ ref('card_mcc_codes') }} as cmc
+            on cmc.mcc = nullif(ct.mcc, '')::int
+)
+
+select *
+from final

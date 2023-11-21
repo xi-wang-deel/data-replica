@@ -46,4 +46,4 @@ select
 
     -- Semi-structured data
 
-from {{ active_snapshot('card_transactions_snapshot') }}
+from {{ ref('int_deel_card_transactions') }}
