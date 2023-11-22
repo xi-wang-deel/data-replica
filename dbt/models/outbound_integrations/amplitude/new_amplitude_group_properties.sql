@@ -74,30 +74,22 @@ active_client_contracts as (
     group by 1
 ),
 
-amplitude_events_contractors as (
-    select distinct contractor_profile_id
-    from {{ ref('int_amplitude_events') }}
-),
 
-amplitude_events_clients as (
-    select distinct client_profile_id
-    from {{ ref('int_amplitude_events') }}
-),
+{% set profile_columns = [
+    "contractor_profile_id",
+    "client_profile_id",
+    "direct_employee_profile_id",
+    "hris_employee_profile_id",
+    "employee_profile_id"
+] %}
 
-amplitude_events_direct_employees as (
-    select distinct direct_employee_profile_id
-    from {{ ref('int_amplitude_events') }}
-),
+{% for column in profile_columns %}
 
-amplitude_events_hris_direct_employees as (
-    select distinct hris_employee_profile_id
+amplitude_events_{{ column }} as (
+    select distinct {{ column }}
     from {{ ref('int_amplitude_events') }}
 ),
-
-amplitude_events_employees as (
-    select distinct employee_profile_id
-    from {{ ref('int_amplitude_events') }}
-),
+{% endfor %}
 
 final as (
     select
@@ -141,33 +133,33 @@ final as (
             on
                 profiles.profile_id = active_client_contracts.profile_id
                 and profiles.profile_type = 'client'
-        left join amplitude_events_contractors
+        left join amplitude_events_contractor_profile_id
             on
-                profiles.profile_uuid = amplitude_events_contractors.contractor_profile_id
+                profiles.profile_uuid = amplitude_events_contractor_profile_id.contractor_profile_id
                 and profiles.profile_type = 'contractor'
-        left join amplitude_events_clients
+        left join amplitude_events_client_profile_id
             on
-                profiles.profile_uuid = amplitude_events_clients.client_profile_id
+                profiles.profile_uuid = amplitude_events_client_profile_id.client_profile_id
                 and profiles.profile_type = 'client'
-        left join amplitude_events_direct_employees
+        left join amplitude_events_direct_employee_profile_id
             on
-                profiles.profile_uuid = amplitude_events_direct_employees.direct_employee_profile_id
+                profiles.profile_uuid = amplitude_events_direct_employee_profile_id.direct_employee_profile_id
                 and profiles.profile_type = 'direct_employee'
-        left join amplitude_events_hris_direct_employees
+        left join amplitude_events_hris_employee_profile_id
             on
-                profiles.profile_uuid = amplitude_events_hris_direct_employees.hris_employee_profile_id
+                profiles.profile_uuid = amplitude_events_hris_employee_profile_id.hris_employee_profile_id
                 and profiles.profile_type = 'hris_direct_employee'
-        left join amplitude_events_employees
+        left join amplitude_events_employee_profile_id
             on
-                profiles.profile_uuid = amplitude_events_employees.employee_profile_id
+                profiles.profile_uuid = amplitude_events_employee_profile_id.employee_profile_id
                 and profiles.profile_type = 'contractor'
                 and profiles.is_employee = true
     where
-        amplitude_events_contractors.contractor_profile_id is not null
-        or amplitude_events_clients.client_profile_id is not null
-        or amplitude_events_direct_employees.direct_employee_profile_id is not null
-        or amplitude_events_hris_direct_employees.hris_employee_profile_id is not null
-        or amplitude_events_employees.employee_profile_id is not null
+        amplitude_events_contractor_profile_id.contractor_profile_id is not null
+        or amplitude_events_client_profile_id.client_profile_id is not null
+        or amplitude_events_direct_employee_profile_id.direct_employee_profile_id is not null
+        or amplitude_events_hris_employee_profile_id.hris_employee_profile_id is not null
+        or amplitude_events_employee_profile_id.employee_profile_id is not null
 )
 
 select * from final
