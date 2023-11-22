@@ -123,6 +123,7 @@ final as (
         {{ dbt_utils.surrogate_key(['i.invoice_id','i.client_profile_id','i.organization_id','t.financial_account_id',
                                     't.reconciliation_id', 't.deel_platform_type']) }} as payin_id,
         i.invoice_id,
+        i.invoice_oid,
         i.client_profile_id,
         i.organization_id,
         t.financial_account_id,
@@ -179,6 +180,7 @@ final as (
         (r.fintech_revenue - t.total_fees) as fintech_margin,
         (r.fintech_revenue_usd - (t.total_fees * (t.total_cashin_usd / t.total_cashin))) as fintech_margin_usd,
         (i.payment_amount - t.total_cashin - t.total_fees) as fintech_cost_reconciliation,
+        (i.payment_amount_usd - t.total_cashin_usd - total_fees_usd) as fintech_cost_reconciliation_usd,
         -- Booleans
         t.has_invoice_more_than_1_reconciliation,
         iff(t.financial_account_id is not null, true, false) as is_paired_tms_transaction,

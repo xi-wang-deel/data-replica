@@ -42,8 +42,8 @@ with final as (
         pm.deleted_at
 
         -- Semi-structured data
-    from {{ ref('stg_deel_payments__method') }} pm
-    where pm.client_type in ('CONTRACTOR_V1', 'CLIENT_V1', 'EOR_V1', 'PEO_V1')
+    from {{ ref('stg_deel_payments__method') }} as pm
+    where pm.client_type in ('CONTRACTOR_V1', 'CLIENT_V1', 'EOR_V1', 'PEO_V1', 'TREASURY_V1')
 
     union all
 
@@ -78,11 +78,11 @@ with final as (
         pm.deleted_at
 
         -- Semi-structured data
-    from {{ ref('stg_deel_payments__method') }} pm
-    left join {{ ref('stg_deel_employment__employees') }} e
-        on pm.client_ref = e.employee_id
-    left join {{ ref('stg_deel_public__profile') }} p
-        on e.profile_id = p.profile_id
+    from {{ ref('stg_deel_payments__method') }} as pm
+        left join {{ ref('stg_deel_employment__employees') }} as e
+            on pm.client_ref = e.employee_id
+        left join {{ ref('stg_deel_public__profile') }} as p
+            on e.profile_id = p.profile_id
     where pm.client_type in ('GP_V1')
 
     union all
@@ -118,9 +118,9 @@ with final as (
         pm.deleted_at
 
         -- Semi-structured data
-    from {{ ref('stg_deel_payments__method') }} pm
-    left join {{ ref('stg_deel_public__contract') }} c
-        on pm.client_ref = c.contract_oid
+    from {{ ref('stg_deel_payments__method') }} as pm
+        left join {{ ref('stg_deel_public__contract') }} as c
+            on pm.client_ref = c.contract_oid
     where pm.client_type in ('GP_V2')
 
     union all
@@ -156,11 +156,11 @@ with final as (
         pm.deleted_at
 
         -- Semi-structured data
-    from {{ ref('stg_deel_payments__method') }} pm
-    left join {{ ref('stg_deel_public__hris_profiles') }} hp
-        on pm.client_ref = hp.hris_profile_id
-    left join {{ ref('stg_deel_public__profile') }} p
-        on pm.client_ref = p.profile_id
+    from {{ ref('stg_deel_payments__method') }} as pm
+        left join {{ ref('stg_deel_public__hris_profiles') }} as hp
+            on pm.client_ref = hp.hris_profile_id
+        left join {{ ref('stg_deel_public__profile') }} as p
+            on pm.client_ref = p.profile_id
     where pm.client_type in ('HRIS_V1')
 )
 

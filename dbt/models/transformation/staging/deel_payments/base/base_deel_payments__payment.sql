@@ -1,0 +1,70 @@
+-- base_deel_payments__payment.sql
+
+{{ config(
+    materialized = 'view',
+    schema = 'deel_payments',
+    tags = ['hourly'],
+) }}
+
+with final as (
+    select
+        -- IDs
+        p.payment_id,
+        p.client_ref,
+        p.provider_ref,
+        p.beneficiary_swift,
+        p.intermediary_swift,
+        p.method_id,
+        p.method_uuid,
+        p.paysend_global_id,
+        p.jpm_ach_trace_id,
+
+        -- Strings
+        p.status,
+        p.provider,
+        p.currency,
+        p.to_currency,
+        p.fx_rate_currency,
+        p.settlement_currency,
+        p.bank_data_currency,
+        p.country,
+        p.legal_type,
+        p.account_type,
+        p.payment_type,
+        p.payment_method_aba,
+        p.uetr,
+
+        -- Numerics
+        p.amount,
+        p.settlement_amount,
+        p.fees_exchange_fixed,
+        p.fees_exchange_variable,
+        p.fees_exchange_total,
+        p.fees_fx_spread,
+        p.fees_provider_cost_transaction,
+        p.fees_user_rate,
+
+        -- Booleans
+        p.is_error,
+        p.error_message,
+        p.is_wire,
+        iff(m.client_type = 'TREASURY_V1', true, false) as is_treasury_transfer_payment,
+        -- Dates
+
+        -- Timestamps
+        p.created_at,
+        p.updated_at,
+
+        -- Semi-structured data
+        p.result,
+        p.fees,
+        p.data,
+        p.exceeded_limits
+    from
+        {{ ref('stg_deel_payments__payment') }} as p
+        left join {{ ref('int_payments_method') }} as m
+            on p.method_uuid = m.payment_method_uuid
+)
+
+select *
+from final

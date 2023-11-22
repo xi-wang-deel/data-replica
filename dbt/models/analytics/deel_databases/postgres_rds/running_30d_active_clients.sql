@@ -11,9 +11,9 @@
 
 with daily_clients as (
     select distinct
-        aca.date as day,
+        date as day,
         client_profile_id as client_id
-    from {{ ref('all_contracts_activity') }} as aca
+    from {{ ref('int_all_contracts_activity') }}
     where client_profile_id is not null
 ),
 

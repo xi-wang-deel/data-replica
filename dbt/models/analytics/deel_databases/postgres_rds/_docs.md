@@ -214,6 +214,10 @@ Total number of active contracts, only for PEO contracts
 Total number of active contracts, only for HRIS contracts
 {% enddocs %}
 
+{% docs dim_organization__count_hourly_eor_contracts_active %}
+Total number of active hourly EOR contracts
+{% enddocs %}
+
 {% docs dim_organization__count_countries_five_eor %}
 Number of employment countries with 5 or more EOR contracts active.
 {% enddocs %}

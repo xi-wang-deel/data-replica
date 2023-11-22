@@ -679,6 +679,10 @@ models:
         description: |
           {{ doc("int_jira_deel_issues__opsf_employee_full_name") }}
 
+      - name: opsf_driver
+        description: |
+          {{ doc("int_jira_deel_issues__opsf_driver") }}
+
       - name: psd_payroll_root_cause
         description: |
           {{ doc("int_jira_deel_issues__psd_payroll_root_cause") }}

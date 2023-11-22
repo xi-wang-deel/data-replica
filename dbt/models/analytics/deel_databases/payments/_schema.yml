@@ -173,3 +173,28 @@ models:
         tests:
           - unique
           - not_null
+
+  - name: payment_requests_joined
+    description: |
+      Data Owner: Matt Chequers, Connectivity & Fintech
+
+      Slack Channel ID: C05BE04PLTF
+
+      DEV Owner: Pay-In
+
+      This model joins payment requests and bts payment requests.
+
+    columns:
+      - name: request_id
+        description: "Primary key"
+        tests:
+          - unique
+          - not_null
+
+  - name: payment_classifier_automation_rate
+    description: ""
+    columns:
+      - name: month
+        description: ""
+        tests:
+          - not_null

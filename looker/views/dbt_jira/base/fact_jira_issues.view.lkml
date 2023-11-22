@@ -2717,6 +2717,16 @@ dimension_group: sla_start_timer{
                   Business Owner: Jaafar Al Tell"
   }
 
+  dimension: opsf_driver {
+    type: string
+    label: "Driver"
+    group_label: "OPS Feedback"
+    sql: ${TABLE}.opsf_driver ;;
+    description: "POST Project: Driver  -
+    Source: JIRA customfield_14167 -
+    Business Owner: Jaafar Al Tell"
+  }
+
 #####################################
 #  Payroll Service Desk DIMENSIONS  #
 #####################################

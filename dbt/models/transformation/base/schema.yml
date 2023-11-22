@@ -37,3 +37,11 @@ models:
             - profile_id
             - team_id
             - profile_type
+
+  - name: base_payment_transactions
+    description: ''
+    columns:
+      - name: payment_transaction_id
+        tests:
+          - unique
+          - not_null

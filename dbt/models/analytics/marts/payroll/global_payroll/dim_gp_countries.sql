@@ -15,7 +15,7 @@ with gp_country_activation as (
         lower(status) as gp_country_status,
         created_at as gp_enabled_at
     from {{ ref('int_deel_engine_rules') }}
-    where code = 'GP_ACTIVATION'
+    where code = 'GP_ACTIVATION' and status = 'Enabled'
 ),
 
 final as (

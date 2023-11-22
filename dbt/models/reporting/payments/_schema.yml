@@ -43,6 +43,9 @@ models:
       - name: month
         description: |
           {{ doc("rpt_pending_revenue_forecast__month") }}
+        tests:
+          - unique
+          - not_null
 
       - name: high_confidence_pending_revenue_amount
         description: |

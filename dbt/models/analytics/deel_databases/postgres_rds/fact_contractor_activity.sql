@@ -7,75 +7,49 @@
     tags = ['hourly']
 ) }}
 
--- TODO: Use fact_contract_history as the base for these queries
 
 with active_contractor_contracts as (
-    select 
-        d.date,
-        c.contractor_profile_id as contractor_id,
-        c.organization_id,
-        sum(case when c.contract_type != 'employee' then 1 else 0 end) as count_total_contracts_active, -- eor and employee are duplicated
-        count(distinct c.client_profile_id) as count_unique_contracts_active,
-        sum(case when c.contract_type = 'eor' then 1 else 0 end) as count_eor_contracts_active,
-        sum(case when c.contract_type = 'eor' and ec.exclusivity_end > current_date() then 1 else 0 end) as count_exclusive_eor_contracts_active,
-        sum(case when c.contract_type = 'eor'
-            and (ec.exclusivity_end < current_date() or ec.exclusivity_end is null)
-            then 1 else 0 end) as count_nonexclusive_eor_contracts_active,
-        sum(case when c.contract_type = 'payg_milestones' then 1 else 0 end) as count_milestone_contracts_active,
-        sum(case when c.contract_type = 'ongoing_time_based' then 1 else 0 end) as count_fixed_contracts_active,
-        sum(case when c.contract_type in ('pay_as_you_go_time_based', 'payg_tasks') then 1 else 0 end) as count_payg_contracts_active,
-        sum(case when c.is_shielded = true then 1 else 0 end) as count_active_shielded_contracts,
-        sum(case when c.contract_type in ('shield_msa', 'global_payroll', 'hris_direct_employee') then 1 else 0 end) as count_gp_contracts_active
-    from 
-        {{ ref('dim_date') }} d
-        left join {{ ref('fact_contracts') }} c
-            on greatest(c.client_signed_at, c.contractor_signed_at) <= d.date  -- 'in_progress' from here onwards
-            and (c.client_signed_at is not null and c.contractor_signed_at is not null)  -- contract started
-            and c.contract_id > 0
-            and (
-                (c.status in ('in_progress', 'processing_payment', 'waiting_for_client_payment')  -- finished or still 'in_progress'
-                    and c.completed_at is null)
-                or (c.status in ('completed', 'cancelled', 'user_cancelled')
-                    and c.completed_at >= d.date)
-                )
-        left join {{ ref('stg_deel_public__eor_contracts') }} ec
-            on c.contract_id = ec.contract_id
-    where 
-        d.date <= current_date()
-        and c.contractor_profile_id is not null
-    group by 1,2,3
-    order by 1,2
-),
-
-active_contractor_contracts_effective as (
-    select 
-        d.date,
-        c.contractor_profile_id as contractor_id,
-        c.organization_id,
-        sum(case when c.contract_type = 'eor' then 1 else 0 end) as count_eor_contracts_effective,
-        sum(case when c.contract_type = 'eor' and ec.exclusivity_end > current_date() then 1 else 0 end) as count_exclusive_eor_contracts_effective,
-        sum(case when c.contract_type = 'eor'
-            and (ec.exclusivity_end < current_date() or ec.exclusivity_end is null)
-            then 1 else 0 end) as count_nonexclusive_eor_contracts_effective
-    from 
-        {{ ref('dim_date') }} d
-        left join {{ ref('fact_contracts') }} c 
-            on c.effective_date <= d.date  -- effective from
-            and (c.client_signed_at is not null and c.contractor_signed_at is not null)  -- contract started
-            and c.contract_id > 0
-            and (
-                (c.status in ('in_progress', 'processing_payment', 'waiting_for_client_payment')  -- finished or still 'in_progress'
-                    and c.completed_at is null)
-                or (c.status in ('completed', 'cancelled', 'user_cancelled')
-                    and c.completed_at >= d.date)
-                )
-        left join {{ ref('stg_deel_public__eor_contracts') }} ec
-            on c.contract_id = ec.contract_id
-    where 
-        d.date <= current_date() + interval '3 month'
-        and c.contractor_profile_id is not null
-    group by 1,2,3
-    order by 1,2
+    select
+        aca.date as day,
+        aca.contractor_profile_id as contractor_id,
+        aca.organization_id,
+        count(distinct aca.contract_id) as count_total_contracts_active,
+        count(distinct aca.contractor_profile_id) as count_unique_contracts_active,
+        count(distinct case when aca.contract_type_main = 'eor' then aca.contract_oid end) as count_eor_contracts_active,
+        count(distinct case when aca.contract_type_main = 'eor' and ec.exclusivity_end > current_date() then aca.contract_oid end)
+            as count_exclusive_eor_contracts_active,
+        count(distinct case
+            when
+                aca.contract_type_main = 'eor'
+                and (ec.exclusivity_end < current_date() or ec.exclusivity_end is null) then aca.contract_oid
+        end) as count_nonexclusive_eor_contracts_active,
+        count(distinct case when aca.contract_type_group = 'milestone' then aca.contract_oid end) as count_milestone_contracts_active,
+        count(distinct case when aca.contract_type_group = 'fixed' then aca.contract_oid end) as count_fixed_contracts_active,
+        count(distinct case when aca.contract_type_group = 'payg' then aca.contract_oid end) as count_payg_contracts_active,
+        count(distinct case when aca.is_shielded then aca.contract_oid end) as count_active_shielded_contracts,
+        count(distinct case when aca.contract_type_main = 'gp' then aca.contract_oid end) as count_gp_contracts_active,
+        count(distinct case when aca.contract_type_main = 'eor' and aca.is_effective then aca.contract_oid end) as count_eor_contracts_effective,
+        count(distinct case when aca.contract_type_main = 'eor' and ec.exclusivity_end > current_date() and aca.is_effective then aca.contract_oid end
+        ) as count_exclusive_eor_contracts_effective,
+        count(
+            distinct case
+                when
+                    aca.contract_type_main = 'eor'
+                    and (ec.exclusivity_end < current_date() or ec.exclusivity_end is null)
+                    and aca.is_effective
+                    then aca.contract_oid
+            end
+        ) as count_nonexclusive_eor_contracts_effective
+    from
+        {{ ref('int_all_contracts_activity') }} as aca
+        left join {{ ref('int_contracts') }} as contract
+            on aca.contract_oid = contract.contract_oid
+        left join {{ ref('stg_deel_public__eor_contracts') }} as ec
+            on contract.contract_id = ec.contract_id
+    where
+        aca.contractor_profile_id is not null
+    group by 1, 2, 3
+    order by 1, 2
 ),
 
 contractor_invoices_issued_at as (
@@ -88,8 +62,8 @@ contractor_invoices_issued_at as (
         sum(case when status in ('processing', 'paid') then amount_usd else 0 end) as sum_total_invoices_issued_at_usd_paid_processing
     from {{ ref('base_invoices') }}
     where type not in ('REFUND_STATEMENT', 'CREDIT_NOTE')
-    group by 1,2,3
-    order by 1,2
+    group by 1, 2, 3
+    order by 1, 2
 ),
 
 contractor_invoices_paid_at as (
@@ -98,147 +72,128 @@ contractor_invoices_paid_at as (
         contractor_profile_id as contractor_id,
         organization_id,
         count(*) as count_total_invoices_paid_at,
-        sum(case 
-                when contract_id > 0 and is_parent_invoice = false then 1 
-                else 0 
-            end) as count_contractor_invoices_paid_at,
-        sum(case 
-                when contract_id > 0 and is_parent_invoice = false then amount_usd
-                else 0 
-            end) as sum_contractor_invoices_paid_at_usd,
-        sum(case 
-                when contract_id > 0 and is_parent_invoice = false and currency != payment_currency then 1 
-                else 0 
-            end) as count_contractor_fx_invoices_paid_at,
-        sum(case 
-                when contract_id > 0 and is_parent_invoice = false and currency != payment_currency then amount_usd
-                else 0 
-            end) as sum_contractor_fx_invoices_paid_at_usd,
-        sum(case 
-                when contract_id < 0 and is_parent_invoice = false then 1 
-                else 0 
-            end) as count_deel_invoices_paid_at,
-        sum(case 
-                when contract_id < 0 and is_parent_invoice = false then amount_usd
-                else 0 
-            end) as sum_deel_invoices_paid_at_usd,
-        sum(case 
-                when contract_id < 0 and is_parent_invoice = false and currency != payment_currency then 1 
-                else 0 
-            end) as count_deel_fx_invoices_paid_at,
-        sum(case 
-                when contract_id < 0 and is_parent_invoice = false and currency != payment_currency then amount_usd
-                else 0 
-            end) as sum_deel_fx_invoices_paid_at_usd,
-        sum(case 
-                when is_parent_invoice = true then 1 
-                else 0 
-            end) as count_mass_pay_invoices_paid_at,
-        sum(case 
-                when is_parent_invoice = true then amount_usd
-                else 0 
-            end) as sum_mass_pay_invoices_paid_at_usd,
-        sum(case 
-                when is_parent_invoice = true and currency != payment_currency then 1 
-                else 0 
-            end) as count_mass_pay_fx_invoices_paid_at,
-        sum(case 
-                when is_parent_invoice = true and currency != payment_currency then amount_usd
-                else 0 
-            end) as sum_mass_pay_fx_invoices_paid_at_usd
+        sum(case
+            when contract_id > 0 and is_parent_invoice = false then 1
+            else 0
+        end) as count_contractor_invoices_paid_at,
+        sum(case
+            when contract_id > 0 and is_parent_invoice = false then amount_usd
+            else 0
+        end) as sum_contractor_invoices_paid_at_usd,
+        sum(case
+            when contract_id > 0 and is_parent_invoice = false and currency != payment_currency then 1
+            else 0
+        end) as count_contractor_fx_invoices_paid_at,
+        sum(case
+            when contract_id > 0 and is_parent_invoice = false and currency != payment_currency then amount_usd
+            else 0
+        end) as sum_contractor_fx_invoices_paid_at_usd,
+        sum(case
+            when contract_id < 0 and is_parent_invoice = false then 1
+            else 0
+        end) as count_deel_invoices_paid_at,
+        sum(case
+            when contract_id < 0 and is_parent_invoice = false then amount_usd
+            else 0
+        end) as sum_deel_invoices_paid_at_usd,
+        sum(case
+            when contract_id < 0 and is_parent_invoice = false and currency != payment_currency then 1
+            else 0
+        end) as count_deel_fx_invoices_paid_at,
+        sum(case
+            when contract_id < 0 and is_parent_invoice = false and currency != payment_currency then amount_usd
+            else 0
+        end) as sum_deel_fx_invoices_paid_at_usd,
+        sum(case
+            when is_parent_invoice = true then 1
+            else 0
+        end) as count_mass_pay_invoices_paid_at,
+        sum(case
+            when is_parent_invoice = true then amount_usd
+            else 0
+        end) as sum_mass_pay_invoices_paid_at_usd,
+        sum(case
+            when is_parent_invoice = true and currency != payment_currency then 1
+            else 0
+        end) as count_mass_pay_fx_invoices_paid_at,
+        sum(case
+            when is_parent_invoice = true and currency != payment_currency then amount_usd
+            else 0
+        end) as sum_mass_pay_fx_invoices_paid_at_usd
     from {{ ref('base_invoices') }}
-    where 
+    where
         is_paid = true
         and contractor_profile_id is not null
         and type not in ('REFUND_STATEMENT', 'CREDIT_NOTE')
-    group by 1,2,3
-    order by 1,2
+    group by 1, 2, 3
+    order by 1, 2
 ),
 
 active_contractor_advances as (
-    select 
+    select
         d.date,
         a.contractor_id,
-        (select max(organization_id) from {{ ref('fact_contracts') }} where contractor_profile_id = a.contractor_id and created_at <= d.date) as organization_id,
+        (
+            select max(f.organization_id)
+            from {{ ref('fact_contracts') }} as f
+            where f.contractor_profile_id = a.contractor_id and f.created_at <= d.date
+        )
+            as organization_id,
         count(*) as count_total_advances_active,
         sum(a.advance_amount) as sum_total_advance_amount_active_usd,
         sum(a.discount_amount) as sum_total_advance_revenue_active_usd,
         sum(a.purchased_amount) as sum_total_advance_purchased_active_usd,
         sum(a.purchased_amount - a.repayment_amount) as sum_total_advance_outstanding_usd
-    from 
-        {{ ref('dim_date') }} d
-        left join {{ ref('fact_advances') }} a
-            on a.approved_at <= d.date
-            and a.approved_at is not null  -- approved so money is lent
-            and (
-                (a.status in ('active', 'overdue')  -- repaid or pending repayment, then can become 'paid' or 'lost'
-                    and a.settled_at is null)
-                or (a.status = 'paid'
-                    and a.settled_at >= d.date)
-                or (a.status = 'lost'
-                    and a.updated_at >= d.date)
-            )
-    where 
+    from
+        {{ ref('dim_date') }} as d
+        left join {{ ref('fact_advances') }} as a
+            on
+                d.date >= a.approved_at
+                and a.approved_at is not null  -- approved so money is lent
+                and (
+                    (
+                        a.status in ('active', 'overdue')  -- repaid or pending repayment, then can become 'paid' or 'lost'
+                        and a.settled_at is null
+                    )
+                    or (
+                        a.status = 'paid'
+                        and d.date <= a.settled_at
+                    )
+                    or (
+                        a.status = 'lost'
+                        and d.date <= a.updated_at
+                    )
+                )
+    where
         d.date <= current_date()
         and a.contractor_id is not null
-    group by 1,2,3
-    order by 1,2
+    group by 1, 2, 3
+    order by 1, 2
 ),
 
 -- active_cards 
 -- No expiry date for physical cards in the data right now, so no end date to work from
-first_full_outer as (
+full_outer as (
     select
         -- Groupings, should only duplicate columns here
-        coalesce(acc.date, acce.date) as day,
-        coalesce(acc.contractor_id, acce.contractor_id) as contractor_id,
-        coalesce(acc.organization_id, acce.organization_id) as organization_id,
-
+        coalesce(acc.day, cip.date) as day,
+        coalesce(acc.contractor_id, cip.contractor_id) as contractor_id,
+        coalesce(acc.organization_id, cip.organization_id) as organization_id,
         -- Contracts
-        coalesce(acc.count_total_contracts_active, 0) as count_total_contracts_active,
-        coalesce(acc.count_unique_contracts_active, 0) as count_unique_contracts_active,
-        coalesce(acc.count_eor_contracts_active, 0) as count_eor_contracts_active,
-        coalesce(acc.count_exclusive_eor_contracts_active, 0) as count_exclusive_eor_contracts_active,
-        coalesce(acc.count_nonexclusive_eor_contracts_active, 0) as count_nonexclusive_eor_contracts_active,
-        coalesce(acc.count_milestone_contracts_active, 0) as count_milestone_contracts_active,
-        coalesce(acc.count_fixed_contracts_active, 0) as count_fixed_contracts_active,
-        coalesce(acc.count_payg_contracts_active, 0) as count_payg_contracts_active,
-        coalesce(acc.count_active_shielded_contracts, 0) as count_active_shielded_contracts,
-        coalesce(acc.count_gp_contracts_active, 0) as count_gp_contracts_active,
+        acc.count_total_contracts_active,
+        acc.count_unique_contracts_active,
+        acc.count_eor_contracts_active,
+        acc.count_exclusive_eor_contracts_active,
+        acc.count_nonexclusive_eor_contracts_active,
+        acc.count_milestone_contracts_active,
+        acc.count_fixed_contracts_active,
+        acc.count_payg_contracts_active,
+        acc.count_active_shielded_contracts,
+        acc.count_gp_contracts_active,
         -- Contracts effective
-        coalesce(acce.count_eor_contracts_effective, 0) as count_eor_contracts_effective,
-        coalesce(acce.count_exclusive_eor_contracts_effective, 0) as count_exclusive_eor_contracts_effective,
-        coalesce(acce.count_nonexclusive_eor_contracts_effective, 0) as count_nonexclusive_eor_contracts_effective
-    from
-        active_contractor_contracts acc
-        full outer join active_contractor_contracts_effective acce
-            on acc.date = acce.date
-            and acc.contractor_id = acce.contractor_id
-            and ifnull(acc.organization_id, 0) = ifnull(acce.organization_id, 0)
-    order by 1 desc, 2
-),
-
-second_full_outer as (
-    select
-        -- Groupings, should only duplicate columns here
-        coalesce(ffo.day, cip.date) as day,
-        coalesce(ffo.contractor_id, cip.contractor_id) as contractor_id,
-        coalesce(ffo.organization_id, cip.organization_id) as organization_id,
-        -- Contracts
-        ffo.count_total_contracts_active,
-        ffo.count_unique_contracts_active,
-        ffo.count_eor_contracts_active,
-        ffo.count_exclusive_eor_contracts_active,
-        ffo.count_nonexclusive_eor_contracts_active,
-        ffo.count_milestone_contracts_active,
-        ffo.count_fixed_contracts_active,
-        ffo.count_payg_contracts_active,
-        ffo.count_active_shielded_contracts,
-        ffo.count_gp_contracts_active,
-        -- Contracts effective
-        ffo.count_eor_contracts_effective,
-        ffo.count_exclusive_eor_contracts_effective,
-        ffo.count_nonexclusive_eor_contracts_effective,
+        acc.count_eor_contracts_effective,
+        acc.count_exclusive_eor_contracts_effective,
+        acc.count_nonexclusive_eor_contracts_effective,
         -- Invoices
         coalesce(cip.count_total_invoices_paid_at, 0) as count_total_invoices_paid_at,
         coalesce(cip.count_contractor_invoices_paid_at, 0) as count_contractor_invoices_paid_at,
@@ -253,16 +208,19 @@ second_full_outer as (
         coalesce(cip.sum_mass_pay_invoices_paid_at_usd, 0) as sum_mass_pay_invoices_paid_at_usd,
         coalesce(cip.count_mass_pay_fx_invoices_paid_at, 0) as count_mass_pay_fx_invoices_paid_at,
         coalesce(cip.sum_mass_pay_fx_invoices_paid_at_usd, 0) as sum_mass_pay_fx_invoices_paid_at_usd
-    from first_full_outer ffo
-        full outer join contractor_invoices_paid_at cip
-            on ffo.day = cip.date
-            and ffo.contractor_id = cip.contractor_id
-            and ifnull(ffo.organization_id, 0) = ifnull(cip.organization_id, 0)
+    from active_contractor_contracts as acc
+        full outer join contractor_invoices_paid_at as cip
+            on
+                acc.day = cip.date
+                and acc.contractor_id = cip.contractor_id
+                and coalesce(acc.organization_id, 0) = coalesce(cip.organization_id, 0)
 )
 
 select
-    -- Primary key
-    {{ dbt_utils.surrogate_key(['coalesce(sfo.day, aca.date)', 'coalesce(sfo.contractor_id, aca.contractor_id)', 'coalesce(sfo.organization_id, aca.organization_id)']) }} as key,
+        -- Primary key
+    {{ dbt_utils.surrogate_key(['coalesce(sfo.day, aca.date)', 'coalesce(sfo.contractor_id, aca.contractor_id)',
+        'coalesce(sfo.organization_id, aca.organization_id)']) }}
+        as key,
     -- Groupings, should only duplicate columns here
     coalesce(sfo.day, aca.date) as day,
     coalesce(sfo.contractor_id, aca.contractor_id) as contractor_id,
@@ -316,12 +274,13 @@ select
     coalesce(aca.sum_total_advance_revenue_active_usd, 0) as sum_total_advance_revenue_active_usd,
     coalesce(aca.sum_total_advance_purchased_active_usd, 0) as sum_total_advance_purchased_active_usd,
     coalesce(aca.sum_total_advance_outstanding_usd, 0) as sum_total_advance_outstanding_usd
-from second_full_outer sfo
-    full outer join active_contractor_advances aca
-        on sfo.day = aca.date
-        and sfo.contractor_id = aca.contractor_id
-        and ifnull(sfo.organization_id, 0) = ifnull(aca.organization_id, 0)
-    left join contractor_invoices_issued_at cii
+from full_outer as sfo
+    full outer join active_contractor_advances as aca
+        on
+            sfo.day = aca.date
+            and sfo.contractor_id = aca.contractor_id
+            and coalesce(sfo.organization_id, 0) = coalesce(aca.organization_id, 0)
+    left join contractor_invoices_issued_at as cii
         on sfo.day = cii.date
         -- the ifnull is a quick fix to JOIN when client_id is NULL (e.g. global_payroll contracts where the client has not signed yet)
         and sfo.contractor_id = cii.contractor_id

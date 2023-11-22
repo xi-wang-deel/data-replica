@@ -85,6 +85,9 @@ models:
       - name: invoice_id
         description: unique invoice id {{ doc("deel_invoicing_line_item__invoice_id") }}
 
+      - name: invoice_oid
+        description: unique invoice id {{ doc("deel_invoicing_line_item__invoice_id") }}
+
       - name: client_profile_id
         description: |
           {{ doc("deel_public_profile__profile_id") }}
@@ -240,6 +243,10 @@ models:
       - name: fintech_cost_reconciliation
         description: |
           {{ doc("fintech_margin_payin__fintech_cost_reconciliation") }}
+
+      - name: fintech_cost_reconciliation_usd
+        description: |
+          {{ doc("fintech_margin_payin__fintech_cost_reconciliation_usd") }}          
 
       - name: has_invoice_more_than_1_reconciliation
         description: |
@@ -826,4 +833,51 @@ models:
         description: |
           {{ doc("fintech_margin_failed_payin__payout_created_at") }}
 
+  - name: deposit_liabilities
+    description:  |
+        Data Owner: Aaron Hockey, Connectivity & Fintech Team
+        Slack Channel ID: C05BE04PLTF
+        Dev Owner: Otavio Bonder, EOR Active Contracts & Terminations
+        
+        A list of all deposits and refunds, for EOR, GP and SHIELD
+
+    columns:
+      - name: deposits_liability_key
+        description: |
+          {{ doc("deposit_liabilities__deposits_liability_key") }}
+        tests:
+          - not_null
+          - unique
+
+      - name: contract_id
+        description: |
+          {{ doc("deposit_liabilities__contract_id") }}
+
+      - name: contract_oid
+        description: |
+          {{ doc("deposit_liabilities__contract_oid") }}
+
+      - name: invoice_id
+        description: |
+          {{ doc("deposit_liabilities__invoice_id") }}
+
+      - name: amount
+        description: |
+          {{ doc("deposit_liabilities__amount") }}
+
+      - name: currency
+        description: |
+          {{ doc("deposit_liabilities__currency") }}
+
+      - name: transaction_type
+        description: |
+          {{ doc("deposit_liabilities__transaction_type") }}
+
+      - name: type
+        description: |
+          {{ doc("deposit_liabilities__type") }}
+
+      - name: transacted_date
+        description: |
+          {{ doc("deposit_liabilities__transacted_date") }}
 

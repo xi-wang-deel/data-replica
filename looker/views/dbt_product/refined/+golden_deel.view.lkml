@@ -39,6 +39,37 @@ view: +golden_deel {
     ]
   }
 
+  set: org_feature_usage_level_details {
+    fields: [
+      organization_id,
+      legal_company_name_clean,
+      csm,
+      is_golden_organization,
+      autopay_usage_level,
+      pct_active_contracts_with_autopay,
+      workflows_usage_level,
+      total_active_workflows_per_org,
+      equipment_usage_level,
+      pct_active_contracts_with_equipment,
+      documents_usage_level,
+      pct_active_contracts_with_documents,
+      org_chart_usage_level,
+      is_org_chart_adopted,
+      background_check_usage_level,
+      active_contracts_with_background_check,
+      expenses_usage_level,
+      pct_active_contracts_with_expenses,
+      deel_hr_usage_level,
+      is_deel_hr_adopted,
+      roles_usage_level,
+      profiles_with_org_admin_role,
+      profiles_with_team_admin_role,
+      profiles_with_non_admin_role,
+      travel_insurance_usage_level,
+      pct_active_contracts_with_travel_insurance
+    ]
+  }
+
 #}
 
 #########################
@@ -280,7 +311,16 @@ view: +golden_deel {
     ;;
   }
 
-
+  measure: org_drill_down_details {
+    type: count_distinct
+    label: "Drill down details"
+    sql: ${organization_id} ;;
+    drill_fields: [org_feature_usage_level_details*]
+    description: "Count organizations"
+    html: {% if value > 0 %}
+          <b><p style="color: #a3a3a3; font-size:100%; text-align:center">Details: {{ rendered_value }} ⤵️️</p></b>
+          {% endif %} ;;
+  }
 
 #}
 

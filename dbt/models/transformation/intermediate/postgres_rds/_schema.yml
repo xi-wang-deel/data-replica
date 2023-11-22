@@ -1,0 +1,11 @@
+version: 2
+
+models:
+  - name: int_hourly_report
+    description: ""
+    columns:
+      - name: hourly_report_id
+        description: ""
+        tests:
+          - unique
+          - not_null

@@ -716,6 +716,8 @@ models:
     columns:
       - name: invoice_id
         description: "Link to invoice table"
+        tests:
+          - not_null
 
       - name: payments_transaction_id
         description: "Link to payment transactions table"
@@ -729,6 +731,8 @@ models:
     columns:
       - name: invoice_id
         description: "Link to invoice table"
+        tests:
+          - not_null
 
       - name: payment_cycle_id
         description: "Link to payment cycles table"
@@ -1270,6 +1274,11 @@ models:
         description: |
           {{ doc("stg_salesforce_deel_accounts__partner_ref_code") }}
 
+      - name: count_entities
+        description: |
+          {{ doc("base_organization__count_entities") }}
+
+
       - name: org_age_in_months
         description: "The age of the organization in months based on current_date and first_payment_date_including_deposits"
 
@@ -1292,6 +1301,10 @@ models:
       - name: count_milestone_contracts_active
         description: |
           {{ doc("dim_organization__count_milestone_contracts_active") }}
+
+      - name: count_hourly_eor_contracts_active
+        description: |
+          {{ doc("dim_organization__count_hourly_eor_contracts_active") }}
 
       - name: count_countries_five_eor
         description: |
@@ -2512,3 +2525,12 @@ models:
       - name: _fivetran_synced
         description: |
           {{ doc("dim_organization_settings___fivetran_synced") }}
+
+  - name: fact_hourly_report
+    description: ""
+    columns:
+      - name: hourly_report_id
+        description: ""
+        tests:
+          - unique
+          - not_null

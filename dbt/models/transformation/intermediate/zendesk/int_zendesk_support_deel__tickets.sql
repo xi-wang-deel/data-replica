@@ -89,7 +89,7 @@ norah_spam_tagged_or_csm as (
                     then 1
                 else 0
             end
-        ) as tag_cx_escalated_l1_to_l2,
+        ) as tag_cx_escalated_to_l3,
         sum(case when tg.tag = 'escalate_to_sales' then 1 else 0 end) as tag_cx_escalated_to_sales,
         sum(case when tg.tag in ('escalate_to_csm', 'sent_to_csm') then 1 else 0 end) as tag_cx_escalated_to_csm,
         sum(case when tg.tag = 'escalated_to_payroll' then 1 else 0 end) as tag_cx_escalated_to_payroll,
@@ -132,6 +132,7 @@ norah_spam_tagged_or_csm as (
         sum(case when tg.tag in ('dsat_remediation') then 1 else 0 end) as tags_dsat_remediation,
         sum(case when tg.tag in ('phone_support_ticket') then 1 else 0 end) as tags_phone_support_ticket,
         sum(case when tg.tag like '%_l2_support' and tg.tag != 'escalated_to_l2_support' then 1 else 0 end) as tags_country_l2_escalated,
+        sum(case when tg.tag like 'escalated_to_l2_support' then 1 else 0 end) as tags_l1_escalated_to_l2_support,
         sum(case when tg.tag = 'escalation_requests__unnecessary_escalation__unclear_request' then 1 else 0 end)
             as tags_coaching_escalation_unclear_request,
         sum(case when tg.tag = 'escalation_requests__unnecessary_escalation__lack_of_investigation' then 1 else 0 end)
@@ -235,6 +236,7 @@ tags_inserted_at as (
         min(case when tg.tag in ('claim_ticket') then tg.updated end) as tag_ticket_claimed_at,
         min(case when tg.tag in ('jira_escalated') then tg.updated end) as tag_jira_escalated_at,
         min(case when tg.tag in ('l2_slack_consult') then tg.updated end) as tag_slack_consult_escalated_at,
+        min(case when tg.tag in ('escalated_to_l2_support') then tg.updated end) as tag_l1_escalated_to_l2_support_at,
         min(
             case
                 when
@@ -273,6 +275,7 @@ tags_inserted_at as (
         tg.tag in (
             'sent_to_exp', 'sent_to_payroll', 'claim_ticket', 'escalated_to_payroll', 'escalate_to_kyc', 'escalate_to_emp_exp',
             'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'jira_escalated', 'l2_slack_consult', 'support_internal_sla_breach',
+            'escalated_to_l2_support',
             'support_external_sla_breach',
             'support_extended_sla_breach',
             'support_handoff_breach',
@@ -481,6 +484,21 @@ first_ever_solver as (
             on tfh.user_id = u.user_id
     where tfh.field_name = 'status' and tfh.value = 'solved'
     qualify row_number() over (partition by tfh.ticket_id order by tfh.updated asc) = 1
+),
+
+first_solved_after_escalated_to_l2_support as (
+    select
+        tg.ticket_id,
+        tg.tag_l1_escalated_to_l2_support_at,
+        min(case when tfh.updated >= tg.tag_l1_escalated_to_l2_support_at then tfh.updated end) as first_solved_after_escalated_to_l2_support_at
+
+    from tags_inserted_at as tg
+        left join {{ ref('stg_zendesk_support_deel__tickets_field_history') }} as tfh
+            on tg.ticket_id = tfh.ticket_id
+    where
+        tg.tag_l1_escalated_to_l2_support_at is not null
+        and tfh.field_name = 'status' and tfh.value = 'solved'
+    group by 1, 2
 )
 
 select
@@ -635,7 +653,7 @@ select
     tg.tag_cx_escalated_to_fincrime as is_cx_escalated_to_fincrime,
     tg.tag_cx_escalated_to_fintech as is_cx_escalated_to_fintech,
     tg.tag_cx_escalated_to_ex as is_cx_escalated_to_ex,
-    tg.tag_cx_escalated_l1_to_l2 as is_cx_escalated_l1_to_l2,
+    tg.tag_cx_escalated_to_l3 as is_cx_escalated_to_l3,
     tg.tag_cx_escalated_to_sales as is_cx_escalated_to_sales,
     tg.tag_cx_escalated_to_csm as is_cx_escalated_to_csm,
     tg.tag_cx_escalated_to_payroll as is_cx_escalated_to_payroll,
@@ -655,6 +673,7 @@ select
     tg.tags_dsat_remediation as has_tag_dsat_remediation,
     tg.tags_phone_support_ticket as has_tag_phone_support_ticket,
     tg.tags_country_l2_escalated as has_tag_country_l2_escalated,
+    tg.tags_l1_escalated_to_l2_support as has_tag_l1_escalated_to_l2_support,
     tg.tag_poa,
     tg.tag_advance,
     tg.tag_eor_quote,
@@ -790,6 +809,8 @@ select
     tia.tag_ticket_claimed_at as claimed_at,
     tia.tag_jira_escalated_at as jira_escalated_at,
     tia.tag_slack_consult_escalated_at as slack_consult_escalated_at,
+    tia.tag_l1_escalated_to_l2_support_at as tag_l1_escalated_to_l2_support_at,
+    tia2.first_solved_after_escalated_to_l2_support_at,
     tia.tag_last_handoff_at as last_handoff_at,   --- For SOP L2 only
     tia.tag_cx_handoff_to_fintech_at as escalated_to_fintech_at,
     case
@@ -898,6 +919,8 @@ from
         on t.ticket_id = wwb.ticket_id
     left join first_ever_form as fef
         on t.ticket_id = fef.ticket_id
+    left join first_solved_after_escalated_to_l2_support as tia2
+        on t.ticket_id = tia2.ticket_id
 
 
 

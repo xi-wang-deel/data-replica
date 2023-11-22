@@ -70,8 +70,7 @@ payments as (
         beneficiary_swift,
         payment_method_aba,
         is_wire
-    from {{ ref('stg_deel_payments__payment') }}
-    where payment_id not in (3713733, 3908568) -- temp solution for a data type change for the transaction column -- todo: remove this filter
+    from {{ ref('int_payments_payment') }}
 ),
 
 first_cancelled_or_failed_updated_at as (

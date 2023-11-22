@@ -12,7 +12,7 @@ with approved_card_transactions as (
         card_card_id,
         count(transaction_id) as num_approved_transactions
     from {{ ref('stg_deel_cards__transactions') }}
-    where status = 'APPROVED'
+    where status = 'approved'
     group by 1
 ),
 

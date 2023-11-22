@@ -46,10 +46,9 @@ transactions as (
 
         r.transaction_amount_usd * -1 as refunded_amount_usd,
         r.transaction_amount * -1 as refunded_amount,
-        r.transaction_currency as refunded_currency,
-        t.dbt_valid_from as valid_from
+        r.transaction_currency as refunded_currency
     from
-        {{ date_snapshot('card_transactions_snapshot', 'card_transaction_id') }} as t
+        {{ ref('int_deel_card_transactions') }} as t
         inner join {{ ref('int_deel_card_cards') }} as c
             on t.card_id = c.card_id
         left join refunds as r
@@ -92,8 +91,7 @@ base as (
         t.transaction_currency,
         t.refunded_amount_usd,
         t.refunded_amount,
-        t.refunded_currency,
-        t.valid_from
+        t.refunded_currency
     from
         transactions as t
         left join conversion_dates as d

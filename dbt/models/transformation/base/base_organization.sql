@@ -39,6 +39,14 @@ active_organization_payment_terms as (
     and dbt_valid_to is null
 ),
 
+legal_entities_per_org as (
+    select
+        organization_id,
+        count(distinct legal_entity_id) as count_entities
+    from {{ ref('stg_deel_public__legal_entities') }}
+    group by 1
+),
+
 legal_entities_active_contracts as (
     select
         teams.legal_entity_id, -- revisit: this is pointing directly at source rather than adding this to base_team
@@ -255,6 +263,7 @@ final as (
         aopt.netx_days_until_payment_due,
 
         -- Numbers
+        lepo.count_entities,
         tsi.average_ticket_sentiment,
         ocp.churn_predicted_probability,
         equity.count_equities,
@@ -326,6 +335,8 @@ final as (
             on org.organization_id = org_team_managers.organization_id
         left join active_organization_payment_terms as aopt
             on org.organization_id = aopt.organization_id
+        left join legal_entities_per_org as lepo
+            on org.organization_id = lepo.organization_id
         left join msa_first_client_signature_date as mfcsd
             on org.organization_id = mfcsd.organization_id
         left join auto_billing_enabled as abe

@@ -1,3 +1,5 @@
+-- payment_requests_joined.sql
+
 {{
     config(
         materialized = "table",

@@ -54,6 +54,10 @@ City of the legal entity of the organization with the most active contracts
 This field flags clients who have payment terms enabled on platform & type of terms (Net 15 or Net 30). This will return the count of days until the next payment due.
 {% enddocs %}
 
+{% docs base_organization__count_entities %}
+Number of entities the organization has
+{% enddocs %}
+
 {% docs base_organization__average_ticket_sentiment %}
 Average user sentiment of the Zendesk support tickets associated to this organization (client, employees, contractors) 
 over the past 3 months.

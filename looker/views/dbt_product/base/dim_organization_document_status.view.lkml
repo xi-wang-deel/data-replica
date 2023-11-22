@@ -160,6 +160,12 @@ view: dim_organization_document_status {
     description: ""
   }
 
+  dimension: was_uploaded_in_time {
+    type: yesno
+    sql: ${TABLE}.was_uploaded_in_time ;;
+    description: "Was the document uploaded before the applicable stage date"
+  }
+
   dimension: enabled_submitters {
     type: string
     sql: ${TABLE}.enabled_submitters ;;
@@ -245,6 +251,18 @@ view: dim_organization_document_status {
     type: string
     sql: ${TABLE}.status ;;
     description: ""
+  }
+
+  dimension: days_to_upload {
+    type: number
+    sql: ${TABLE}.days_to_upload ;;
+    description: "How long it took the company to submit a document after it was requested"
+  }
+
+  dimension: days_to_check {
+    type: number
+    sql: ${TABLE}.days_to_check ;;
+    description: "How long it took deel operations to check a document after it was submitted"
   }
 
 #}

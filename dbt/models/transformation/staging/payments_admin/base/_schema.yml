@@ -1,0 +1,11 @@
+version: 2
+
+models:
+
+  - name: base_deel_payments_admin__payment_requests
+    description: ''
+    columns:
+      - name: request_id
+        tests:
+          - unique
+          - not_null

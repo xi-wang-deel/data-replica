@@ -81,6 +81,7 @@ view: golden_deel {
 
   dimension: workflows_usage_level {
     type: string
+    group_label: "Feature: Workflows"
     sql: ${TABLE}.workflows_usage_level ;;
     description: "Usage level of workflows feature - number of active workflows per org; no_adoption =0; early_adoption <2; adopted  >=2"
     html: {% if value == 'no_adoption' %}
@@ -95,6 +96,7 @@ view: golden_deel {
 
   dimension: org_chart_usage_level {
     type: string
+    group_label: "Feature: Org Chart"
     sql: ${TABLE}.org_chart_usage_level ;;
     description: "Usage level of org chart feature - % active workers with direct manager assigned; definition comes from deel_hr_activation; no_adoption <85%; adopted >=85%"
     html: {% if value == 'no_adoption' %}
@@ -109,6 +111,7 @@ view: golden_deel {
 
   dimension: deel_hr_usage_level {
     type: string
+    group_label: "Feature: Deel HR"
     sql: ${TABLE}.deel_hr_usage_level ;;
     description: "Usage level of deel HR feature - % active workers added to deel HR; definition comes from deel_hr_activation; no_adoption <100%; adopted =100%"
     html: {% if value == 'no_adoption' %}
@@ -123,6 +126,7 @@ view: golden_deel {
 
   dimension: roles_usage_level {
     type: string
+    group_label: "Feature: Roles"
     sql: ${TABLE}.roles_usage_level ;;
     description: "Usage level of roles feature - adopted = 1 or 2 org_admin and >= 2 team_admin and >= 3 non_admin roles assigned"
     html: {% if value == 'no_adoption' %}
@@ -137,8 +141,9 @@ view: golden_deel {
 
   dimension: equipment_usage_level {
     type: string
+    group_label: "Feature: Equipment"
     sql: ${TABLE}.equipment_usage_level ;;
-    description: "Usage level of equipment feature - % of active IC contracts with at least one equipment; no_adoption = 0%; early_adoption <10%; adopted >=10%"
+    description: "Usage level of equipment feature - % of active contracts with at least one equipment; no_adoption = 0%; early_adoption <10%; adopted >=10%"
     html: {% if value == 'no_adoption' %}
     <p style="color: #a3a3a3; font-size:100%; text-align:center">{{ rendered_value }}</p>
     {% elsif value == 'early_adoption' %}
@@ -151,6 +156,7 @@ view: golden_deel {
 
   dimension: autopay_usage_level {
     type: string
+    group_label: "Feature: Autopay"
     sql: ${TABLE}.autopay_usage_level ;;
     description: "Usage level of autopay feature - % of active IC contracts with at least one invoice paid with automation; no_adoption = 0%; early_adoption <30%; adopted >=30%"
     html: {% if value == 'no_adoption' %}
@@ -165,8 +171,9 @@ view: golden_deel {
 
   dimension: documents_usage_level {
     type: string
+    group_label: "Feature: Documents"
     sql: ${TABLE}.documents_usage_level ;;
-    description: "Usage level of documents feature - % of active contracts with document engagement (submission, signature, acknowledgement); no_adoption = 0%; early_adoption <2%; adopted >=2%"
+    description: "Usage level of documents feature - % of active contracts with document engagement (submission, signature, acknowledgement) in the last 180 days; no_adoption = 0%; early_adoption <2%; adopted >=2%"
     html: {% if value == 'no_adoption' %}
     <p style="color: #a3a3a3; font-size:100%; text-align:center">{{ rendered_value }}</p>
     {% elsif value == 'early_adoption' %}
@@ -179,6 +186,7 @@ view: golden_deel {
 
   dimension: travel_insurance_usage_level {
     type: string
+    group_label: "Feature: Travel Insurance"
     sql: ${TABLE}.travel_insurance_usage_level ;;
     description: "Usage level of travel insurance feature - % of active contracts with travel insurance; no_adoption = 0%; early_adoption <5%; adopted >=5%"
     html: {% if value == 'no_adoption' %}
@@ -193,6 +201,7 @@ view: golden_deel {
 
   dimension: background_check_usage_level {
     type: string
+    group_label: "Feature: Background Check"
     sql: ${TABLE}.background_check_usage_level ;;
     description: "Usage level of background check feature - number of active contracts with performed background check; no_adoption = 0; adopted >0"
     html: {% if value == 'no_adoption' %}
@@ -207,8 +216,9 @@ view: golden_deel {
 
   dimension: expenses_usage_level {
     type: string
+    group_label: "Feature: Expenses"
     sql: ${TABLE}.expenses_usage_level ;;
-    description: "Usage level of expenses feature - % of active contracts with expense in last 3 months; no_adoption <5%; early_adoption 5-10%; adopted >=10%"
+    description: "Usage level of expenses feature - % of active contracts with expense in last 3 months; no_adoption 0%; early_adoption <30%; adopted >=30%"
     html: {% if value == 'no_adoption' %}
     <p style="color: #a3a3a3; font-size:100%; text-align:center">{{ rendered_value }}</p>
     {% elsif value == 'early_adoption' %}
@@ -221,60 +231,70 @@ view: golden_deel {
 
   dimension: workflows_threshold_definition {
     type: string
+    group_label: "Feature: Workflows"
     sql: ${TABLE}.workflows_threshold_definition ;;
     description: "Definition of workflows threshold. Useful for reading historical data and checking if it changed over time."
   }
 
   dimension: org_chart_threshold_definition {
     type: string
+    group_label: "Feature: Org Chart"
     sql: ${TABLE}.org_chart_threshold_definition ;;
     description: "Definition of org_chart threshold. Useful for reading historical data and checking if it changed over time."
   }
 
   dimension: deel_hr_threshold_definition {
     type: string
+    group_label: "Feature: Deel HR"
     sql: ${TABLE}.deel_hr_threshold_definition ;;
     description: "Definition of deel_hr threshold. Useful for reading historical data and checking if it changed over time."
   }
 
   dimension: roles_threshold_definition {
     type: string
+    group_label: "Feature: Roles"
     sql: ${TABLE}.roles_threshold_definition ;;
     description: "Definition of roles threshold. Useful for reading historical data and checking if it changed over time."
   }
 
   dimension: equipment_threshold_definition {
     type: string
+    group_label: "Feature: Equipment"
     sql: ${TABLE}.equipment_threshold_definition ;;
     description: "Definition of equipment threshold. Useful for reading historical data and checking if it changed over time."
   }
 
   dimension: autopay_threshold_definition {
     type: string
+    group_label: "Feature: Autopay"
     sql: ${TABLE}.autopay_threshold_definition ;;
     description: "Definition of autopay threshold. Useful for reading historical data and checking if it changed over time."
   }
 
   dimension: documents_threshold_definition {
     type: string
+    group_label: "Feature: Documents"
     sql: ${TABLE}.documents_threshold_definition ;;
     description: "Definition of documents threshold. Useful for reading historical data and checking if it changed over time."
   }
 
   dimension: travel_insurance_threshold_definition {
     type: string
+    group_label: "Feature: Travel Insurance"
     sql: ${TABLE}.travel_insurance_threshold_definition ;;
     description: "Definition of travel_insurance threshold. Useful for reading historical data and checking if it changed over time."
   }
 
   dimension: background_check_threshold_definition {
     type: string
+    group_label: "Feature: Background Check"
     sql: ${TABLE}.background_check_threshold_definition ;;
     description: "Definition of background_check threshold. Useful for reading historical data and checking if it changed over time."
   }
 
   dimension: expenses_threshold_definition {
     type: string
+    group_label: "Feature: Expenses"
     sql: ${TABLE}.expenses_threshold_definition ;;
     description: "Definition of expenses threshold. Useful for reading historical data and checking if it changed over time."
   }
@@ -321,24 +341,32 @@ view: golden_deel {
 
   dimension: active_ic_milestone_contracts {
     type: number
+    label: "Active IC Milestone contracts"
+    group_label: "Active contracts"
     sql: ${TABLE}.active_ic_milestone_contracts ;;
     description: "Number of active IC milestone contracts"
   }
 
   dimension: active_ic_fixed_contracts {
     type: number
+    label: "Active IC Fixed contracts"
+    group_label: "Active contracts"
     sql: ${TABLE}.active_ic_fixed_contracts ;;
     description: "Number of active IC fixed contracts"
   }
 
   dimension: active_ic_payg_contracts {
     type: number
+    label: "Active IC Payg contracts"
+    group_label: "Active contracts"
     sql: ${TABLE}.active_ic_payg_contracts ;;
     description: "Number of active IC payg contracts"
   }
 
   dimension: active_ic_shielded_contracts {
     type: number
+    label: "Active IC Shielded contracts"
+    group_label: "Active contracts"
     sql: ${TABLE}.active_ic_shielded_contracts ;;
     description: "Number of active IC shielded contracts"
   }
@@ -353,54 +381,72 @@ view: golden_deel {
 
   dimension: active_eor_contracts_with_mobility {
     type: number
+    label: "Active EOR contracts with mobility"
+    group_label: "Active contracts"
     sql: ${TABLE}.active_eor_contracts_with_mobility ;;
     description: "Number of active EOR contracts with mobility"
   }
 
   dimension: active_contracts_with_premium {
     type: number
+    label: "Active IC Premium contracts"
+    group_label: "Active contracts"
     sql: ${TABLE}.active_contracts_with_premium ;;
     description: "Number of active IC premium contracts"
   }
 
   dimension: count_active_ats_integrations {
     type: number
+    label: "Count active ATS integrations"
+    group_label: "Integrations"
     sql: ${TABLE}.count_active_ats_integrations ;;
     description: "Number of active ATS integrations"
   }
 
   dimension: count_active_bookkeeping_integrations {
     type: number
+    label: "Count active Bookkeeping integrations"
+    group_label: "Integrations"
     sql: ${TABLE}.count_active_bookkeeping_integrations ;;
     description: "Number of active bookkeeping integrations"
   }
 
   dimension: count_active_calendar_integrations {
     type: number
+    label: "Count active Calendar integrations"
+    group_label: "Integrations"
     sql: ${TABLE}.count_active_calendar_integrations ;;
     description: "Number of active calendar integrations"
   }
 
   dimension: count_active_company_communications_integrations {
     type: number
+    label: "Count active Company Communications integrations"
+    group_label: "Integrations"
     sql: ${TABLE}.count_active_company_communications_integrations ;;
     description: "Number of active company communications integrations"
   }
 
   dimension: count_active_expense_management_integrations {
     type: number
+    label: "Count active Expense Management integrations"
+    group_label: "Integrations"
     sql: ${TABLE}.count_active_expense_management_integrations ;;
     description: "Number of active expense management integrations"
   }
 
   dimension: count_active_hris_integrations {
     type: number
+    label: "Count active HRIS integrations"
+    group_label: "Integrations"
     sql: ${TABLE}.count_active_hris_integrations ;;
     description: "Number of active HRIS integrations"
   }
 
   dimension: count_active_sso_integrations {
     type: number
+    label: "Count active SSO integrations"
+    group_label: "Integrations"
     sql: ${TABLE}.count_active_sso_integrations ;;
     description: "Number of active SSO integrations"
   }
@@ -408,7 +454,7 @@ view: golden_deel {
   dimension: total_active_workflows_per_org {
     type: number
     label: "Total active workflows per org"
-    group_label: "All: Workflows"
+    group_label: "Feature: Workflows"
     sql: ${TABLE}.total_active_workflows_per_org ;;
     description: "Number of currently active workflows per organization"
   }
@@ -416,7 +462,7 @@ view: golden_deel {
   dimension: active_contracts_with_equipment {
     type: number
     label: "Active contracts with equipment"
-    group_label: "All: Equipment"
+    group_label: "Feature: Equipment"
     sql: ${TABLE}.active_contracts_with_equipment ;;
     description: "Number of currently active contracts that have at least one equipment assigned"
   }
@@ -424,7 +470,7 @@ view: golden_deel {
   dimension: active_contracts_with_autopay {
     type: number
     label: "Active contracts with autopay"
-    group_label: "All: Autopay"
+    group_label: "Feature: Autopay"
     sql: ${TABLE}.active_contracts_with_autopay ;;
     description: "Number of currently active contracts that have at least one autopay invoice"
   }
@@ -432,43 +478,49 @@ view: golden_deel {
   dimension: active_contracts_with_documents {
     type: number
     label: "Active contracts with documents"
-    group_label: "All: Documents"
+    group_label: "Feature: Documents"
     sql: ${TABLE}.active_contracts_with_documents ;;
-    description: "Number of currently active contracts that engaged with document feature (signature, acknowledgement, submission)"
+    description: "Number of currently active contracts that engaged with document feature (signature, acknowledgement, submission) in the last 180 days"
   }
 
   dimension: active_contracts_with_travel_insurance {
     type: number
+    group_label: "Feature: Travel Insurance"
     sql: ${TABLE}.active_contracts_with_travel_insurance ;;
     description: "Number of active contracts with travel insurance"
   }
 
   dimension: active_contracts_with_background_check {
     type: number
+    group_label: "Feature: Background Check"
     sql: ${TABLE}.active_contracts_with_background_check ;;
     description: "Number of active contracts that have background check done"
   }
 
   dimension: active_contracts_with_expenses {
     type: number
+    group_label: "Feature: Expenses"
     sql: ${TABLE}.active_contracts_with_expenses ;;
     description: "Number of active contracts that have expenses in last 3 months"
   }
 
   dimension: profiles_with_org_admin_role {
     type: number
+    group_label: "Feature: Roles"
     sql: ${TABLE}.profiles_with_org_admin_role ;;
     description: "Number of profiles with org_admin role assigned"
   }
 
   dimension: profiles_with_team_admin_role {
     type: number
+    group_label: "Feature: Roles"
     sql: ${TABLE}.profiles_with_team_admin_role ;;
     description: "Number of non org_admin profiles with team_admin role assigned"
   }
 
   dimension: profiles_with_non_admin_role {
     type: number
+    group_label: "Feature: Roles"
     sql: ${TABLE}.profiles_with_non_admin_role ;;
     description: "Number of non org_admin and team_admin profiles with any other role assigned"
   }
@@ -476,16 +528,16 @@ view: golden_deel {
   dimension: pct_active_contracts_with_equipment {
     type: number
     label: "% Active contracts with equipment"
-    group_label: "All: Equipment"
+    group_label: "Feature: Equipment"
     sql: ${TABLE}.pct_active_contracts_with_equipment ;;
     value_format_name: percent_2
-    description: "Ratio of currently active contracts that has at least one equipment assigned out of all active IC contracts"
+    description: "Ratio of currently active contracts that has at least one equipment assigned out of all active contracts"
   }
 
   dimension: pct_active_contracts_with_autopay {
     type: number
     label: "% Active contracts with autopay"
-    group_label: "All: Autopay"
+    group_label: "Feature: Autopay"
     sql: ${TABLE}.pct_active_contracts_with_autopay ;;
     value_format_name: percent_2
     description: "Ratio of currently active contracts that have at least one autopay invoice out of all active IC contracts"
@@ -494,7 +546,7 @@ view: golden_deel {
   dimension: pct_active_contracts_with_documents {
     type: number
     label: "% Active contracts with documents"
-    group_label: "All: Documents"
+    group_label: "Feature: Documents"
     sql: ${TABLE}.pct_active_contracts_with_documents ;;
     value_format_name: percent_2
     description: "Ratio of currently active contracts that engaged with document feature (signature, acknowledgement, submission) out of all active contracts"
@@ -502,36 +554,46 @@ view: golden_deel {
 
   dimension: pct_active_contracts_with_travel_insurance {
     type: number
+    label: "% Active contracts with travel insurance"
+    group_label: "Feature: Travel Insurance"
     sql: ${TABLE}.pct_active_contracts_with_travel_insurance ;;
+    value_format_name: percent_2
     description: "Ratio of active EOR and IC shielded contracts that have travel insurance out of all active EOR and IC shielded contracts"
   }
 
   dimension: pct_active_contracts_with_expenses {
     type: number
+    label: "% Active contracts with expenses"
+    group_label: "Feature: Expenses"
     sql: ${TABLE}.pct_active_contracts_with_expenses ;;
+    value_format_name: percent_2
     description: "Ratio of active EOR contracts that have expenses recorded in the last 3 months out of all active EOR contracts"
   }
 
   dimension: feature_points {
     type: number
+    group_label: "Points - aggregated"
     sql: ${TABLE}.feature_points ;;
     description: "Part of CSM scoring system - 1 feature adopted = 1 point; sum of points from all features"
   }
 
   dimension: product_points {
     type: number
+    group_label: "Points - aggregated"
     sql: ${TABLE}.product_points ;;
     description: "Part of CSM scoring system - 1 product active = 1 point; sum of points from all products"
   }
 
   dimension: integration_points {
     type: number
+    group_label: "Points - aggregated"
     sql: ${TABLE}.integration_points ;;
     description: "Part of CSM scoring system - 1 active integration = 1 point; sum of points from all integrations"
   }
 
   dimension: total_points {
     type: number
+    group_label: "Points - aggregated"
     sql: ${TABLE}.total_points ;;
     description: "Part of CSM scoring system - sum of feature, product and integration points"
   }
@@ -539,7 +601,7 @@ view: golden_deel {
   dimension: is_org_chart_adopted {
     type: yesno
     label: "Is Org Chart adopted"
-    group_label: "All: Org Chart"
+    group_label: "Feature: Org Chart"
     sql: ${TABLE}.is_org_chart_adopted ;;
     description: "Flag (T/F) indicating if org chart is adopted by organization. Adopted in this case mean >85% of workers with a direct manager assigned."
   }
@@ -547,16 +609,16 @@ view: golden_deel {
   dimension: is_deel_hr_adopted {
     type: yesno
     label: "Is Deel HR adopted"
-    group_label: "All: Deel HR"
+    group_label: "Feature: Deel HR"
     sql: ${TABLE}.is_deel_hr_adopted ;;
     description: "Flag (T/F) indicating if Deel HR is adopted by organization. Adopted in this case mean all their workforce added to Deel."
   }
 
-  dimension: has_deel_iq_enabled {
-    type: yesno
-    sql: ${TABLE}.has_deel_iq_enabled ;;
-    description: "Has Deel IQ feature enabled?"
-  }
+  # dimension: has_deel_iq_enabled {
+  #   type: yesno
+  #   sql: ${TABLE}.has_deel_iq_enabled ;;
+  #   description: "Has Deel IQ feature enabled?"
+  # }
 
   dimension: is_golden_organization {
     type: yesno
@@ -572,6 +634,8 @@ view: golden_deel {
 
   dimension: is_deel_engage_enabled {
     type: yesno
+    label: "Is Deel Engage enabled"
+    group_label: "Integrations"
     sql: ${TABLE}.is_deel_engage_enabled ;;
     description: "Has Deel Engage feature enabled?"
   }

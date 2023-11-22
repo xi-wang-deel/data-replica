@@ -152,6 +152,12 @@ view: zd_chatloads_per_active {
     sql: ${TABLE}."COUNT_EOR_CONTRACTS_ACTIVE" ;;
   }
 
+  dimension: count_gp_contracts_active {
+    type: number
+    hidden: yes
+    sql: ${TABLE}."COUNT_GP_CONTRACTS_ACTIVE" ;;
+  }
+
   dimension: count_active_contracts_with_benefits {
     type: number
     hidden: yes
@@ -674,6 +680,11 @@ view: zd_chatloads_per_active {
   measure: overall_eor_contracts {
     type: average
     sql: ${count_eor_contracts_active};;
+  }
+
+  measure: overall_gp_contracts {
+    type: average
+    sql: ${count_gp_contracts_active};;
   }
 
   measure: overall_eor_contracts_w_work_visa {

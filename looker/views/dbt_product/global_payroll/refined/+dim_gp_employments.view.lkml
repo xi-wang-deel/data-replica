@@ -98,10 +98,11 @@ view: +dim_gp_employments {
   }
 
   measure: count_active_contracts {
+    label: "Count Active Contracts in People List"
     type: count_distinct
     sql: ${contract_oid} ;;
     filters: [people_list_status: "active"]
-    description: "Count of contracts in an active status in People List"
+    description: "Count of contracts in an active status in People List. It is not the definition of Active GP Contract used in the official dashboards of GP teams"
     drill_fields: [employment_drill_fields*]
   }
 

@@ -34,6 +34,10 @@ models:
         description: |
           {{ doc("rpt_treasury_financial_accounts__balance_diff_2023") }}
 
+      - name: balance_diff_2023s1
+        description: |
+          {{ doc("rpt_treasury_financial_accounts__balance_diff_2023s1") }}          
+
       - name: balance_diff_total
         description: |
           {{ doc("rpt_treasury_financial_accounts__balance_diff_total") }}
@@ -65,6 +69,14 @@ models:
       - name: name
         description: |
           {{ doc("rpt_treasury_financial_accounts__name") }}
+
+      - name: is_first_balance_zero
+        description: |
+          {{ doc("rpt_treasury_financial_accounts__is_first_balance_zero") }}
+
+      - name: is_last_balance_zero
+        description: |
+          {{ doc("rpt_treasury_financial_accounts__is_last_balance_zero") }}
 
       - name: percentage_locked_months
         description: |

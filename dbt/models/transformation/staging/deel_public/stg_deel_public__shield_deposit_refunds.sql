@@ -18,7 +18,7 @@ with final as (
 
         -- Strings
         currency,
-
+        refund_status,
         -- Numerics
         total,
 

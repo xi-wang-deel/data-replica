@@ -171,7 +171,11 @@ Total Fintech margin realized by Deel from the client payment (revenue - costs),
 {% enddocs %}
 
 {% docs fintech_margin_payin__fintech_cost_reconciliation %}
-check if the fintech cost is the only bridge from the money sent by client to the money recorded in deel bank account
+check if the fintech cost (in LC) is the only bridge from the money sent by client to the money recorded in deel bank account
+{% enddocs %}
+
+{% docs fintech_margin_payin__fintech_cost_reconciliation_usd %}
+check if the fintech cost (in USD) is the only bridge from the money sent by client to the money recorded in deel bank account
 {% enddocs %}
 
 {% docs fintech_margin_payin__is_paired_tms_transaction %}
@@ -537,5 +541,43 @@ date timestamp of transaction payin
 
 {% docs fintech_margin_failed_payin__payout_created_at %}
 date timestamp of transaction payout
+{% enddocs %}
+
+## deposit_liabilities
+
+{% docs deposit_liabilities__contract_id %}
+"Numerical contract D from Deel platform"
+{% enddocs %}
+
+{% docs deposit_liabilities__contract_oid %}
+"Hashed ID for the contract, used on Deel Platform."
+{% enddocs %}
+
+{% docs deposit_liabilities__invoice_id %}
+"Invoice ID from deel public invoices"
+{% enddocs %}
+
+{% docs deposit_liabilities__amount %}
+"transactional value"
+{% enddocs %}
+
+{% docs deposit_liabilities__currency %}
+"Payment currency of the contract"
+{% enddocs %}
+
+{% docs deposit_liabilities__transaction_type %}
+"deposit of refund"
+{% enddocs %}
+
+{% docs deposit_liabilities__type %}
+"this will be helpful for downstream models - set to GP for all EOR related deposits and refunds"
+{% enddocs %}
+
+{% docs deposit_liabilities__transacted_date %}
+"Date which is derived from money_received_at"
+{% enddocs %}
+
+{% docs deposit_liabilities__deposits_liability_key %}
+"Surrogate key generated from contract_id and invoice_id"
 {% enddocs %}
 

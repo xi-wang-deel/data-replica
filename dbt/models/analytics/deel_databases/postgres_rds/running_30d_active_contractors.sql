@@ -9,29 +9,14 @@
   )
 }}
 
-with contractor_invoices_paid_at as (
-    select
-        date_trunc('day', paid_at) as date,
-        contractor_profile_id,
-        count(*) as count_total_invoices_paid_at
-    from {{ ref('base_invoices') }}
+with daily_contractors as (
+    select distinct
+        fca.day,
+        fca.contractor_id
+    from {{ ref('fact_contractor_activity') }} as fca
     where
-        is_paid = true
-        and contractor_profile_id is not null
-        and type not in ('REFUND_STATEMENT', 'CREDIT_NOTE')
-    group by 1,2
-    order by 1,2
-),
-
-
-daily_contractors as (
-select
-    aca.date as day,
-    aca.contractor_profile_id
-from {{ ref('all_contracts_activity') }} aca
-    inner join contractor_invoices_paid_at i
-        on aca.contractor_profile_id = i.contractor_profile_id and aca.date = i.date
-where i.count_total_invoices_paid_at > 0
+        true
+        and fca.count_total_invoices_paid_at > 0
 ),
 
 
@@ -39,7 +24,7 @@ final as (
     select
         dateadd('day', -29, dd.date) as window_start_date,
         dd.date as window_end_date,
-        count(distinct dc.contractor_profile_id) as running_30d_active_contractors
+        count(distinct dc.contractor_id) as running_30d_active_contractors
     from
         {{ ref('dim_date') }} as dd
         inner join daily_contractors as dc
