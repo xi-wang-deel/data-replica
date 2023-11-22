@@ -85,10 +85,10 @@ active_client_contracts as (
 
 {% for column in profile_columns %}
 
-amplitude_events_{{ column }} as (
-    select distinct {{ column }}
-    from {{ ref('int_amplitude_events') }}
-),
+    amplitude_events_{{ column }} as (
+        select distinct {{ column }}
+        from {{ ref('int_amplitude_events') }}
+    ),
 {% endfor %}
 
 final as (
