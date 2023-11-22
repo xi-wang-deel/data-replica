@@ -17,7 +17,7 @@ with all_payments as (
         left join {{ ref('int_payout_packages') }} as pp on epp.payout_package_id = pp.reference
         left join {{ ref('stg_deel_payments_admin__payment_requests') }} as pr on pp.payout_package_id = pr.payout_package_id
     where pr.status = 'COMPLETED'
-    {{ dbt_utils.group_by(n=2) }}
+    group by 1, 2
 ),
 
 employees_in_paycycle as (
