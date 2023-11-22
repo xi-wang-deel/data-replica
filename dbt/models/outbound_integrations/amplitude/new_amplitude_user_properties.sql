@@ -27,8 +27,10 @@ amplitude_sessions as (
 final as (
     select distinct
         users.user_id,
-        object_construct('hashed_email', sha2_binary(users.normalized_email, 256),
-                        'deel_user_id', users.deel_user_id) as user_properties
+        object_construct(
+            'hashed_email', sha2_binary(users.normalized_email, 256),
+            'deel_user_id', users.deel_user_id
+        ) as user_properties
     from
         users
         inner join amplitude_sessions
