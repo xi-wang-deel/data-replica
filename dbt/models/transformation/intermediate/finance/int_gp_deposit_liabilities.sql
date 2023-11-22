@@ -13,6 +13,7 @@ with deposits as (
         c.contract_id,
         c.contract_oid,
         hr.invoice_id,
+        hr.hourly_report_id,
         'gp' as type,
         c.currency,
         hr.amount,
@@ -35,6 +36,7 @@ final as (
         contract_id,
         contract_oid,
         invoice_id,
+        hourly_report_id,
         -- Strings
         type,
         currency,
