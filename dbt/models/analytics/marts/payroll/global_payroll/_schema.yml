@@ -541,3 +541,4 @@ models:
       - name: template_updated_at
         description: |
           {{ doc("dim_gp_general_ledger__template_updated_at") }}
+
