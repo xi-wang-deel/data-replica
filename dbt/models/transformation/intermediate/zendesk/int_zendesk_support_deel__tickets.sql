@@ -193,7 +193,10 @@ norah_spam_tagged_or_csm as (
                     then 1
                 else 0
             end
-        ) as tags_auto_closed
+        ) as tags_auto_closed,
+        sum(case when tg.tag = 'smb_-_pooled_scale' then 1 else 0 end) as tags_smb_pooled_scale,
+        sum(case when tg.tag = 'pooled_scale_tx_to_support' then 1 else 0 end) as tags_pooled_escale_tx_to_support,
+        sum(case when tg.tag = 'smb' then 1 else 0 end) as tags_smb
 
     from
         zd_tickets_tag as tg
@@ -805,6 +808,9 @@ select
             and tg.tags_escalated_from_support >= 1
             then 'L3'
     end as ticket_absorbed_by,
+    iff(tg.tags_smb_pooled_scale = 0, false, true) as has_smb_pooled_scale_tag,
+    iff(tg.tags_pooled_escale_tx_to_support = 0, false, true) as has_pooled_scale_tx_to_support_tag,
+    iff(tg.tags_smb = 0, false, true) as has_smb_tag,
     tia.max_escalated_at, --This has all Escalations Stamps
     tia.tag_ticket_claimed_at as claimed_at,
     tia.tag_jira_escalated_at as jira_escalated_at,
