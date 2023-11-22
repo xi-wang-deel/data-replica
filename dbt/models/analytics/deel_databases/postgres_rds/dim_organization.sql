@@ -155,7 +155,7 @@ active_contract_stats as (
         count(distinct iff(fc.is_premium = true, aca.contract_oid, null)) as count_total_contracts_active_w_premium,
         count(distinct iff(fec.has_mobility_management_fee_revenue = true, aca.contract_oid, null)) as count_eor_contracts_active_with_mobility
     from
-        {{ ref('all_contracts_activity') }} as aca
+        {{ ref('int_all_contracts_activity') }} as aca
         inner join {{ ref('fact_contracts') }} as fc
             on aca.contract_oid = fc.contract_oid
         left join {{ ref('fact_eor_contracts') }} as fec

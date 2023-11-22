@@ -123,7 +123,7 @@ active_contracts as (
         count(distinct case when aca.contract_type_main = 'eor' and fc.has_work_visa = true then aca.contract_oid end)
             as count_eor_contracts_active_w_work_visa,
         count(distinct case when fc.has_benefits = true then aca.contract_oid end) as count_active_contracts_with_benefits
-    from {{ ref('all_contracts_activity') }} as aca
+    from {{ ref('int_all_contracts_activity') }} as aca
         inner join {{ ref('fact_contracts') }} as fc
             on aca.contract_oid = fc.contract_oid
     where aca.is_month_last_day_or_now = 1
@@ -135,7 +135,7 @@ active_clients as (
     select
         date_trunc('month', date) as month,
         count(distinct client_profile_id) as total_active_clients
-    from {{ ref('all_contracts_activity') }}
+    from {{ ref('int_all_contracts_activity') }}
     group by 1
 ),
 
@@ -143,7 +143,7 @@ active_contractors as (
     select
         date_trunc('month', aca.date) as month,
         count(distinct aca.contract_id) as total_active_contractors
-    from {{ ref('all_contracts_activity') }} as aca
+    from {{ ref('int_all_contracts_activity') }} as aca
         full outer join contractor_invoices_paid_at as i
             on aca.contract_id = i.contract_id and aca.date = i.date
     where aca.contract_type_main = 'ic' and i.count_total_invoices_paid_at > 0
