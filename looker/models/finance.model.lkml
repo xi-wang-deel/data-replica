@@ -24,6 +24,11 @@ explore: fintech__margin_payin {
   }
 }
 
+explore: deposit_liabilities {
+  view_label: "Deel Deposit + Refunds (EOR, GP, Shield)"
+  description: "This model captures all deposits and refunds across EOR, SHIELD & GP"
+}
+
 explore: contractor_withdrawals_fintech_margin {
   view_label: "» Contractor Withdrawals Fintech Margin"
   description: "This model calculates the Finance margin checks for contractors paid withdrawals "
