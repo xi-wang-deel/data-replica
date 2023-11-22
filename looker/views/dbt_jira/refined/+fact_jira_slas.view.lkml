@@ -77,6 +77,30 @@ view: +fact_jira_slas {
     drill_fields: [sla_detail*]
   }
 
+  measure: dpt_avg_hs_sla_open {
+    label: "DPT - Avg hs Open"
+    type: average
+    value_format: "0.0"
+    group_label: "SLA Elapsed Time in Business Hs"
+    sql: case
+            when ${sla_name} = 'Department Processing Time' then ${elapsed_time_business_hs_open}
+         end;;
+    description: "Average hours DPT SLA was open"
+    drill_fields: [sla_detail*]
+  }
+
+  measure: dpt_median_hs_sla_open {
+    label: "DPT - Median hs Open"
+    type: median
+    value_format: "0.0"
+    group_label: "SLA Elapsed Time in Business Hs"
+    sql: case
+            when ${sla_name} = 'Department Processing Time' then ${elapsed_time_business_hs_open}
+         end;;
+    description: "Median hours DPT SLA was open"
+    drill_fields: [sla_detail*]
+  }
+
   measure: count_dpt_sla {
     group_label: "OSHD SLAs"
     label: "Count DPT SLAs"

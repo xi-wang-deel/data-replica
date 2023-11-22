@@ -1243,7 +1243,7 @@ view: +tickets {
 
   measure: cx_l1_to_l2_escalation_rate {
     group_label: "CX measures"
-    label: "% Tickets Escalated from L1 to L3"
+    label: "% Tickets Escalated to L3"
     type: number
     value_format: "0.00\%"
     sql: 1.00 * ${count_cx_escalated_l1_to_l2} /nullif(${count},0) * 100 ;;
@@ -1251,14 +1251,14 @@ view: +tickets {
     description: "Percentage of tickets with tags ('escalated_to_payroll', 'escalated_to_employee_exp', 'jira_escalated', 'escalated_to_mobility', 'escalated_to_fintech', 'l2_slack_consult')"
   }
 
-  measure: cx_l1_to_l2_or_l3_escalation_rate {
+  measure: cx_to_l2_or_l3_escalation_rate {
     group_label: "CX measures"
-    label: "% Tickets Escalated from L1 to L2 or L3"
+    label: "% Tickets Escalated to L2 or L3"
     type: number
     value_format: "0.00\%"
     sql: 1.00 * ${count_cx_escalated_to_l2_or_l3} /nullif(${count},0) * 100 ;;
     drill_fields: [ticket_escalated_detail*]
-    description: "Percentage of tickets with tags ('escalated_to_payroll', 'escalated_to_employee_exp', 'jira_escalated', 'escalated_to_mobility', 'escalated_to_fintech', 'l2_slack_consult')"
+    description: "Percentage of tickets with tags ('escalated_to_l2_support','escalated_to_payroll', 'escalated_to_employee_exp', 'jira_escalated', 'escalated_to_mobility', 'escalated_to_fintech', 'l2_slack_consult')"
   }
 
   measure: count_zd_norah_resolved {
