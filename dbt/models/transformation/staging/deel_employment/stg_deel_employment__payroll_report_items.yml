@@ -1,0 +1,15 @@
+version: 2
+
+models:
+  - name: stg_deel_employment__payroll_report_items
+    description: |
+      Data Owner: Elijah Evans, Payroll Analytics
+      Slack Channel ID: C05BGTUMZ9Q
+
+      DEV Owner: Sefi, GP Engineering Team
+
+    columns:
+      - name: payroll_report_item_id
+        tests:
+          - unique
+          - not_null
