@@ -1,3 +1,5 @@
+-- int_payment_child_invoices.sql
+
 {{
   config(
     materialized = 'table',

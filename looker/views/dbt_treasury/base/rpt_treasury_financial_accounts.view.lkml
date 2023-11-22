@@ -1,0 +1,278 @@
+view: rpt_treasury_financial_accounts {
+  sql_table_name: dbt_treasury.rpt_treasury_financial_accounts ;;
+
+##################
+#---VIEW ADMIN---#
+##################
+
+#{
+
+## Owner:'HENRIQUE_MIYAMOTO' ;;
+## Created date:11/21/23;;
+## Updated date:11/21/23;;
+## Description:'';;
+
+#}
+
+##################
+#------SETS------#
+##################
+
+#{
+
+#}
+
+##################
+#---DIMENSIONS---#
+##################
+
+#{
+
+  dimension: financial_account_id {
+    type: number
+    value_format_name: id
+    group_label: " ID's"
+    primary_key: yes
+    sql: ${TABLE}.financial_account_id ;;
+    description: "financial account id unique to an entity"
+  }
+
+  dimension: name {
+    type: string
+    sql: ${TABLE}.name ;;
+    hidden: yes
+    description: "Account internal name"
+  }
+
+  dimension: display_name {
+    type: string
+    sql: ${TABLE}.display_name ;;
+    hidden: yes
+    description: "Shows the LE display name"
+  }
+
+  dimension: account_status {
+    type: string
+    sql: ${TABLE}.account_status ;;
+    hidden: yes
+    description: "current account status; active, close, inactive"
+  }
+
+  dimension: currency_code {
+    type: string
+    sql: ${TABLE}.currency_code ;;
+    hidden: yes
+    description: "Unique identifier for the currecy of the account"
+  }
+
+  dimension: provider {
+    type: string
+    sql: ${TABLE}.provider ;;
+    hidden: yes
+    description: "financial provider"
+  }
+
+  dimension: count_not_null_opening_balance_local_currency {
+    type: number
+    sql: ${TABLE}.count_not_null_opening_balance_local_currency ;;
+    group_label: " Balances"
+    description: "Count of balances that are not null. This is used to compare with how many balances that the account should have (DATE_DIFF_CURRENT_OPENING_DATE)."
+  }
+
+  dimension: date_diff_current_opening_date {
+    type: number
+    sql: ${TABLE}.date_diff_current_opening_date ;;
+    description: "Count of days that the account is/was open. This is used to compare with the number of not null opening balances (COUNT_NOT_NULL_OPENING_BALANCE_LOCAL_CURRENCY)."
+  }
+
+  dimension: count_of_missing_balances {
+    type: number
+    sql: ${TABLE}.count_of_missing_balances ;;
+    group_label: " Balances"
+    description: "The difference between date_diff_current_opening_date and count_not_null_opening_balance_local_currency."
+  }
+
+  dimension: balance_diff_total {
+    type: number
+    sql: ${TABLE}.balance_diff_total ;;
+    group_label: " Balances"
+    description: "Sum of balance_diff from fact_treasury_account_balance_diffs. The balance_diff is calculated as 'balance[D0] - balance[D+1] - net amount (Sum of transactions)'."
+    value_format_name: decimal_1
+  }
+
+  dimension: balance_diff_2021 {
+    type: number
+    sql: ${TABLE}.balance_diff_2021 ;;
+    group_label: " Balances"
+    description: "Sum of balance_diff in 2021."
+    value_format_name: decimal_1
+  }
+
+  dimension: balance_diff_2022 {
+    type: number
+    sql: ${TABLE}.balance_diff_2022 ;;
+    group_label: " Balances"
+    description: "Sum of balance_diff in 2022"
+    value_format_name: decimal_1
+  }
+
+  dimension: balance_diff_2023 {
+    type: number
+    sql: ${TABLE}.balance_diff_2023 ;;
+    group_label: " Balances"
+    description: "Sum of balance_diff in 2023"
+    value_format_name: decimal_1
+  }
+
+  dimension: balance_diff_2023s1 {
+    type: number
+    sql: ${TABLE}.balance_diff_2023s1 ;;
+    group_label: " Balances"
+    description: "Sum of balance_diff in the first semester of 2023"
+    value_format_name: decimal_1
+  }
+
+  dimension: balances_after_closing_date {
+    type: number
+    sql: ${TABLE}.balances_after_closing_date ;;
+    group_label: " Balances"
+    description: "Count of balances after the account closing date. It should be 0."
+  }
+
+  dimension: treasury_transactions_before_opening_date {
+    type: number
+    sql: ${TABLE}.treasury_transactions_before_opening_date ;;
+    group_label: " Transactions"
+    description: ""
+  }
+
+  dimension: treasury_transactions_after_closing {
+    type: number
+    sql: ${TABLE}.treasury_transactions_after_closing ;;
+    group_label: " Transactions"
+    description: "Count of TMS transactions after the account closing date. It should be 0."
+  }
+
+  dimension: count_transactions {
+    type: number
+    sql: ${TABLE}.count_transactions ;;
+    group_label: " Transactions"
+    description: "Total transactions from TMS."
+  }
+
+  dimension: transactions_before_op_date {
+    type: number
+    sql: ${TABLE}.transactions_before_op_date ;;
+    group_label: " Transactions"
+    description: "Count of TMS transactions before the opening date. It should be 0."
+  }
+
+  dimension: total_balances_before_opening_date {
+    type: number
+    sql: ${TABLE}.total_balances_before_opening_date ;;
+    group_label: " Balances"
+    description: "Count of balances before the opening date. It should be 0."
+  }
+
+  dimension: percentage_locked_months {
+    type: number
+    sql: ${TABLE}.percentage_locked_months ;;
+    value_format_name: percent_1
+    description: "Percentage of months the account was locked"
+  }
+
+  dimension: is_first_balance_zero {
+    type: yesno
+    group_label: " Booleans"
+    sql: ${TABLE}.is_first_balance_zero ;;
+    description: "Boolean that indicates if the first balance is zero. It will be null if balance is before 2021-01-01"
+  }
+
+  dimension: is_last_balance_zero {
+    type: yesno
+    group_label: " Booleans"
+    sql: ${TABLE}.is_last_balance_zero ;;
+    description: "Boolean that indicates if last balance is zero. It will be null if account is not closed "
+  }
+
+  dimension: quality_control_flag {
+    type: yesno
+    group_label: " Booleans"
+    sql: ${TABLE}.quality_control_flag ;;
+    description: "Boolean that indicates if the metrics (balances, transactions, balance diff) are reliable. This is the source of truth that finance uses to review accounts."
+  }
+
+  dimension_group: opening_date {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.opening_date ;;
+    hidden: yes
+    description: "from financial_account"
+  }
+
+  dimension_group: closing_date {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.closing_date ;;
+    hidden: yes
+    description: "from financial_account"
+  }
+
+  dimension_group: min_unlocked {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.min_unlocked_month ;;
+    description: "The first month the account is unlocked (is_locked = false). Locked accounts are those with reliable amounts."
+  }
+
+  dimension_group: start_balance_diff_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date
+    ]
+    sql: ${TABLE}.start_balance_diff_at ;;
+    description: ""
+  }
+
+#}
+
+##################
+#----MEASURES----#
+##################
+
+#{
+
+  measure: count {
+    hidden: yes
+    type: count
+  }
+
+#}
+
+}

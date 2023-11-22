@@ -309,6 +309,13 @@ view: +fintech__margin_payin {
     description: "Sum abs(${fintech_cost_reconciliation})"
     sql: abs(${fintech_cost_reconciliation});;
   }
+  measure: sum_abs_fintech_cost_reconciliation_usd {
+    type:  sum
+    group_label: "Reconciliation"
+    value_format_name: decimal_0
+    description: "Sum abs(${fintech_cost_reconciliation_usd})"
+    sql: abs(${fintech_cost_reconciliation_usd});;
+  }
   measure: count_fintech_revenue_reconciliation_not_zero {
     group_label: "Reconciliation"
     value_format_name: decimal_0

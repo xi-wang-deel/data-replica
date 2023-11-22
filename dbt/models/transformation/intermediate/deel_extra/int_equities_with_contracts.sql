@@ -26,6 +26,8 @@ with final as (
     from {{ ref('int_equities') }} as e
         left join {{ ref('int_contracts') }} as i
             on e.hris_profile_id = i.hris_profile_id
+    -- removing the duplicate rows for eor contracts (hris profile id is both attached to employee and eor contract)
+    where i.contract_type != 'employee'
 )
 
 select *

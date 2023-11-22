@@ -1,3 +1,5 @@
+-- stripe_charges_api_data.sql
+
 {{ config(
     materialized = 'view',
     schema = "api_stripe",

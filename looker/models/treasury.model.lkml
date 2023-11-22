@@ -15,6 +15,13 @@ explore: financial_account {
   from: dim_treasury_account
   view_label: "01. Financial Account"
   # core (facts)
+  join: rpt_treasury_financial_accounts {
+    from: rpt_treasury_financial_accounts
+    view_label: "01.01 Financial Account - Metrics"
+    relationship: one_to_many
+    type: left_outer
+    sql_on: ${financial_account.financial_account_id} = ${rpt_treasury_financial_accounts.financial_account_id} ;;
+  }
   join: all_transactions {
     from: fact_treasury_transactions
     view_label: "02. Treasury Transactions"
@@ -117,28 +124,12 @@ explore: financial_account {
     sql_on: ${forecasts.financial_account_id} = ${financial_account.financial_account_id}
       and ${forecasts.forecast_date_month} = ${last_balance_per_day.date_month};;
   }
-  join: fx_rates {
-    from: fact_forex
-    view_label: "12. FX rates per day"
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${last_balance_per_day.created_date} = ${fx_rates.conversion_date_date}
-      and ${last_balance_per_day.currency} = ${fx_rates.to_currency} ;;
-  }
   join: cash_position_comparison {
     from:  fact_last_treasury_balance_per_day
     view_label: "13. Cash Position Comparison per day"
     relationship: one_to_many
     type: full_outer
     sql_on: ${financial_account.financial_account_id} = ${cash_position_comparison.financial_account_id} ;;
-  }
-  # agg views (day/month) details
-  join: fx_rates_comparison {
-    from: fact_forex
-    view_label: "12.01. FX rates Comparison"
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${fx_rates.to_currency} = ${fx_rates_comparison.to_currency} ;;
   }
 
   # dim
@@ -178,32 +169,6 @@ explore: financial_account {
   }
 }
 
-################
-#---EXPLORES for Daily FX Exposure---#
-################
-explore: fact_fx_exposure {
-  label: "Daily FX Exposure"
-  from: fact_fx_exposure
-  join: fact_client_liabilities {
-    relationship: one_to_one
-    type: left_outer
-    sql_on:  ${fact_fx_exposure.currency} = ${fact_client_liabilities.currency} ;;
-  }
-
-  join: fact_contractor_liabilities {
-    from:  fact_contractor_liabilities
-    relationship: many_to_one
-    type: left_outer
-    sql_on: ${fact_client_liabilities.currency} = ${fact_contractor_liabilities.currency} ;;
-  }
-
-  join: fx_rates {
-    from: fact_forex
-    type: left_outer
-    relationship: many_to_one
-    sql_on:${fact_contractor_liabilities.currency} = ${fx_rates.to_currency} ;;
-  }
-}
 
   explore: fact_treasury_missing_balances {
     label: "Treasury Missing Balances"

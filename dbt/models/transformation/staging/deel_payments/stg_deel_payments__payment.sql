@@ -1,24 +1,18 @@
--- stg_deel_payments__payment
+-- stg_deel_payments__payment.sql
 
 {{
   config(
-    materialized = 'table',
+    materialized = 'view',
     schema = 'deel_payments',
     tags = ['hourly']
   )
 }}
-with temp_removal as (
-    select *
-    from {{ source('deel_payments', 'payment') }}
-    where
-        id not in (3713733, 3908568) -- causing an issue on 10/9 and 11/8 after column converted to varchar -- todo: revisit why change occurred and alter downstream models
-),
 
-final as (
+with final as (
     select
         -- IDs
         id as payment_id,
-        client_ref::int as transaction_id,
+        client_ref,
         provider_ref,
         coalesce(data['method']['data']['bic'], data['bic'])::varchar as beneficiary_swift,
         data['method']['data']['intermediary']['bic']::varchar as intermediary_swift,
@@ -80,7 +74,7 @@ final as (
         fees,
         data,
         exceeded_limits
-    from temp_removal
+    from {{ source('deel_payments', 'payment') }}
     where
         _fivetran_deleted = false
         and deleted_at is null

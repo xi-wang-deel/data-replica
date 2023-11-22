@@ -32,8 +32,8 @@ navigation:
 
 
 <h2 id="introduction">1 - Introduction:</h2>
-<br><u><strong>Description:</strong></u> Model to monitor feature adoption across multiple contract types per organization.
-<br><u><strong>Use Case:</strong></u> To track feature adoption per organization.
+<br><u><strong>Description:</strong></u> Model to monitor feature / integrations / product adoption across multiple contract types on organization level.
+<br><u><strong>Use Case:</strong></u> Tracking feature / integrations / product adoption and applying scoring system for CSM team.
 <br><u><strong>Project Slack Channel:</strong></u> <a href="https://letsdeel.slack.com/archives/C05QY4Y3P3L" target="_blank"><img src="https://upload.wikimedia.org/wikipedia/commons/d/d5/Slack_icon_2019.svg" height=16 width=16>Golden Deel Slack channel</a>
 <br><u><strong>Business Owner:</strong></u> <a href="https://letsdeel.slack.com/team/U056LKZP1BN" target="_blank"><img src="https://upload.wikimedia.org/wikipedia/commons/d/d5/Slack_icon_2019.svg" height=16 width=16>Markiyan Matsekh</a>
 <a href="https://letsdeel.slack.com/team/U044R301STC" target="_blank"><img src="https://upload.wikimedia.org/wikipedia/commons/d/d5/Slack_icon_2019.svg" height=16 width=16>Tal Tuchman</a>
@@ -41,61 +41,99 @@ navigation:
 <a href="https://letsdeel.slack.com/team/U02GBLE1P1Q" target="_blank"><img src="https://upload.wikimedia.org/wikipedia/commons/d/d5/Slack_icon_2019.svg" height=16 width=16>Maciej Szturo</a>
 
 <h2 id="explore-tables">2 - Tables & Views:</h2>
-<p><H4><u><strong>Main Table:</strong></u> Golden Deel</H4>
-<br><strong>Equipment:</strong> Feature tracked on contract level for all contract types. Number of contracts with at least one equipment. Thresholds:
+<p><H3><u><strong>Main Table:</strong></u> Golden Deel</H3>
+<p><H4><u><strong>FEATURES</strong></u></H4>
+<br><strong>Equipment:</strong> Feature tracked on contract level. Percentage of active contracts with at least one equipment currently tracked out of all relevant contracts.
+<br>Relevant contract types: All
+<br>Thresholds:
   <li>no_adoption: 0%</li>
   <li>early_adoption: <10% contracts</li>
   <li>adopted: >= 10% contracts</li>
 
-<br><br><strong>Workflows:</strong> Feature tracked on organization level. Number of organizations with at least one worfklow. Thresholds:
+<br><br><strong>Workflows:</strong> Feature tracked on organization level. Number of organizations with at least one worfklow.
+<br>Relevant contract types: All
+<br>Thresholds:
   <li>no_adoption: 0 workflows</li>
   <li>early_adoption: < 2 workflows</li>
   <li>adopted: >= 2 workflows</li>
 
-<br><br><strong>Autopay:</strong> Feature tracked on contract level for all contract types. Number of contracts with at least one invoice paid with automation. Thresholds:
+<br><br><strong>Autopay:</strong> Feature tracked on contract level. Percentage of active contracts with at least one invoice paid with automation out of all relevant contracts.
+<br>Relevant contract types: IC
+<br>Thresholds:
   <li>no_adoption: 0%</li>
   <li>early_adoption: <30% contracts</li>
   <li>adopted: >= 30% contracts</li>
 
-<br><br><strong>Documents:</strong> Feature tracked on contract level for all contract types. Number of contracts with at least one invoice paid with automation. Thresholds:
+<br><br><strong>Documents:</strong> Feature tracked on contract level. Percentage of active workers who engaged with at least 1 doc type (sign, aknowledge, upload) in last 180 days.
+<br>Relevant contract types: All
+<br>Thresholds:
   <li>no_adoption: 0%</li>
   <li>early_adoption: <2% contracts</li>
-  <li>adopted: >2% contracts</li>
+  <li>adopted: >=2% contracts</li>
 
-<br><br><strong>Org Chart:</strong> Feature tracked on organization level. Thresholds set by product in backend based on % workers with direct manager assigned. Thresholds:
+<br><br><strong>Org Chart:</strong> Feature tracked on organization level. Thresholds set by product in backend based on % workers with direct manager assigned.
+<br>Relevant contract types: All
+<br>Thresholds:
   <li>no_adoption: <85%</li>
   <li>adopted: >=85% of workers with a direct manager assigned</li>
 
-<br><br><strong>Deel HR:</strong> Feature tracked on organization level.Thresholds set by product in backend based on all Orgs workforce added to Deel. Thresholds:
-  <li>no_adoption: somebody not added to Deel HR</li>
-  <li>adopted: all workforce added to Deel</li>
+<br><br><strong>Deel HR:</strong> Feature tracked on organization level. An organization is considered to have adopted Deel HR when they have Deel HR enabled and at least 50% of their declared workforce size has been added to Deel.
+<br>Relevant contract types: All
+<br>Thresholds:
+  <li>no_adoption: < 50% workers added to Deel HR</li>
+  <li>adopted: > 50% workers added to Deel HR</li>
+
+<br><br><strong>Roles:</strong> Feature tracked on organization level. An organization is considered to have adopted Roles when they have 1 or 2 profiles with org admin role, at least 2 profiles with team admin role and at least 3 profiles with non-admin role (any other role than org or team admin). If one profile has multiple roles assigned, we just consider the one with the highest permissions.
+<br>Relevant contract types: All
+<br>Thresholds:
+  <li>adopted: 1 or 2 org admins / minimum 2 team admins / minimum 3 other roles</li>
+  <li>no_adoption: all other setups</li>
+
+<br><br><strong>Expenses:</strong> Feature tracked on contract level. Percentage of active workers who submitted an expense in the last 3 months.
+<br>Relevant contract types: EOR
+<br>Thresholds:
+  <li>no_adoption: 0%</li>
+  <li>early_adoption: <30% contracts</li>
+  <li>adopted: >=30% contracts</li>
+
+<br><br><strong>Travel Insurance:</strong> Feature tracked on contract level. Percentage of active workers with travel insurance active.
+<br>Relevant contract types: EOR / IC shield
+<br>Thresholds:
+  <li>no_adoption: 0%</li>
+  <li>early_adoption: <5% contracts</li>
+  <li>adopted: >5% contracts</li>
+
+<br><br><strong>Background Checks:</strong> Feature tracked on contract level. Number of active contracts of the relevant type with background check performed.
+<br>Relevant contract types: All
+<br>Thresholds:
+  <li>adopted: at least one background check performed</li>
+  <li>no_adoption: no background checks</li>
 
 
+<p><H4><u><strong>CONTRACTS</strong></u></H4>
 <br><br><strong>Active contracts:</strong> Currently active contracts of a given type per organisation. Definitions of active contracts are available under this link:
 <a href="https://docs.google.com/document/d/1HkM1Vo3c27ekheivobUVoaseitcItxmccpxnCXoTzN4/edit?usp=sharing" target="_blank"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/Google_Docs_2020_Logo.svg/800px-Google_Docs_2020_Logo.svg.png" height=16 width=16>All Contracts activity definitions</a>
 </p>
 
-<p><H4><u><strong>Joined Tables:</strong></u> Organizations</H4>
-<br>Contains all details about organization.
+<p><H4><u><strong>INTEGRATIONS</strong></u></H4>
+<br><br><strong>Active Integrations:</strong> Currently active integrations of a given type per organisation.
 </p>
+
+
 
 <p><H4><u><strong>Relevant Metrics:</strong></u></H4></p>
-<p><br><u><strong>Pct Active Contracts with Autopay:</strong></u>
-<br>Calculates the ratio between:
-<br>A) Active contracts with autopay (at least one invoice paid with automation)
-<br>B) Active contracts
+<p><br><u><strong>Count Organizations:</strong></u>
+<br>Count unique organizations
 </p>
 
-<p><br><u><strong>Pct Active Contracts with Equipment:</strong></u>
-<br>Calculates the ratio between:
-<br>A) Active contracts with equipment (at least one recorded equipment per contract)
-<br>B) Active contracts
+<p><br><u><strong>Count golden organizations:</strong></u>
+<br>Count of organizations marked as Golden (Organization is golden when collects at least 10 points)
 </p>
 
-<p><br><u><strong>Pct Active Contracts with Documents:</strong></u>
+<p><br><u><strong>Pct Golden organizations:</strong></u>
 <br>Calculates the ratio between:
-<br>A) Active contracts with documents (at least one document engagement per contract)
-<br>B) Active contracts
+<br>A) Count of organizations marked as Golden
+<br>B) Count unique organizations
 </p>
 
 
@@ -106,7 +144,7 @@ navigation:
 
 
 <h2 id="glossary">4 - Glossary:</h2>
-<p>IC: Individual Contributor (contract types: pay_as_you_go_time_based, ongoing_time_based, payg_milestones, payg_tasks)</p>
+
 
 <p> <a href="https://deel.cloud.looker.com/extensions/marketplace_extension_data_dictionary::data-dictionary/models/product/explores/golden_deel" target="_blank"><img src="http://www.google.com/s2/favicons?domain=www.looker.com" height=16 width=16>Data Dictionary</a> - Only for Users with Explore Access</p>
 

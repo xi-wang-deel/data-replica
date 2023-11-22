@@ -1,3 +1,5 @@
+-- payment_classifier_automation_rate.sql
+
 {{ config(
     materialized = "table",
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),

@@ -210,15 +210,15 @@ Name of the merchant where the transaction was made (e.g a store name)
 {% enddocs %}
 
 {% docs stg_deel_cards__transactions__status %}
-Status of the transaction - Currently there is 3 status - APPROVED - DECLINED (which is set with declineReason, e.g: insufficient funds) - PENDING (not used)
+Lower case of status of the transaction - Currently there is 3 status - APPROVED - DECLINED (which is set with declineReason, e.g: insufficient funds) - PENDING (not used)
 {% enddocs %}
 
 {% docs stg_deel_cards__transactions__decline_reason %}
 The reason of declination if the transaction was declined
 {% enddocs %}
 
-{% docs stg_deel_cards__transactions__transaction_type %}
-Type of transaction - POS_TX (point of sale transaction) is used for most webhook templates - WITHDRAWAL is used when the user withdrawals balance from their wallet - DEPOSIT is used when the user add funds to their wallet - FEE is used for fee transactions that are created when exchanging currencies or funding the wallet - FEE_REFUND is used for refunds of FEE transactions - REFUND is used for transactions of reversals/charge-backs - SETTLEMENT_CREDIT is used for transactions of credit settlement - SETTLEMENT_DEBIT is used for transaction of debit settlement - PROVIDER_FEE is used for provider fee deducted transactions - PROVIDER_FEE_REFUND is for refunds of PROVIDER_FEE transactions - SETTLEMENT_DIRECT_DEBIT is used for settlement direct debit transactions - SETTLEMENT_DIRECT_REFUND is used for reversal of a settlement direct debit transaction
+{% docs stg_deel_cards__transactions__type %}
+Lower case of type of transaction - POS_TX (point of sale transaction) is used for most webhook templates - WITHDRAWAL is used when the user withdrawals balance from their wallet - DEPOSIT is used when the user add funds to their wallet - FEE is used for fee transactions that are created when exchanging currencies or funding the wallet - FEE_REFUND is used for refunds of FEE transactions - REFUND is used for transactions of reversals/charge-backs - SETTLEMENT_CREDIT is used for transactions of credit settlement - SETTLEMENT_DEBIT is used for transaction of debit settlement - PROVIDER_FEE is used for provider fee deducted transactions - PROVIDER_FEE_REFUND is for refunds of PROVIDER_FEE transactions - SETTLEMENT_DIRECT_DEBIT is used for settlement direct debit transactions - SETTLEMENT_DIRECT_REFUND is used for reversal of a settlement direct debit transaction
 {% enddocs %}
 
 {% docs stg_deel_cards__transactions__ref %}
@@ -265,6 +265,10 @@ The acquiring institution code that identifies the financial institution acting 
 Country code of the acquirer (from NIUM transaction)
 {% enddocs %}
 
+{% docs stg_deel_cards__transactions__transaction_type %}
+Coarse-grained transaction type, based on pos_condition_code: digital or in person
+{% enddocs %}
+
 {% docs stg_deel_cards__transactions__mcc %}
 4-digit merchant category code (from NIUM transaction)
 {% enddocs %}
@@ -277,7 +281,7 @@ Transaction’s amount in “cards”.“Transactions”.“transactionCurrency�
 Transaction amount in the wallet currency, currently only USD is being used and transactions billed in SGD are exchanged to USD before saving, the currency is specified by “cards”.“Transactions”.“accountCurrency”
 {% enddocs %}
 
-{% docs stg_deel_cards__transactions__transaction_timestamp %}
+{% docs stg_deel_cards__transactions__transaction_at %}
 When the transaction was made
 {% enddocs %}
 

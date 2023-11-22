@@ -20,9 +20,9 @@ with final as (
         -- Strings
         transactioncurrency as transaction_currency,
         merchantname as merchant_name,
-        status,
+        lower(status) as status,
         declinereason as decline_reason,
-        type as transaction_type,
+        lower(type) as type,
         ref,
         accountcurrency as account_currency,
         merchantcity as merchant_city,
@@ -34,6 +34,11 @@ with final as (
         posconditioncode as pos_condition_code,
         acquiringinstitutioncode as acquiring_institution_code,
         acquirercountrycode as acquirer_country_code,
+        case
+            when posconditioncode = '' then null
+            when posconditioncode = '59' then 'digital'
+            else 'in_person'
+        end as transaction_type,
         mcc,
 
         -- Numerics
@@ -45,7 +50,7 @@ with final as (
         -- Dates
 
         -- Timestamps
-        timestamp as transaction_timestamp,
+        timestamp as transaction_at,
         createdat as created_at,
         updatedat as updated_at,
         deletedat as deleted_at,

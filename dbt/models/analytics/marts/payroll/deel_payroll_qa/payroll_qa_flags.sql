@@ -26,7 +26,7 @@ active_contracts as (
         date,
         contract_type_main,
         contract_oid
-    from {{ ref('all_contracts_activity') }}
+    from {{ ref('int_all_contracts_activity') }}
     where
         (is_internal = false or is_internal is null)
         and date >= '2023-08-16' -- first data in payroll QA flag

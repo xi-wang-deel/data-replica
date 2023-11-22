@@ -1,3 +1,5 @@
+-- fact_hourly_report.sql
+
 {{ config(
     materialized = "table",
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
@@ -7,7 +9,7 @@
 
 select
 
--- Primary Key
+    -- Primary Key
     hourly_report_id,
 
     -- Foreign Keys

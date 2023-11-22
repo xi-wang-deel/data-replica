@@ -66,7 +66,7 @@
                               'customfield_13803', 'customfield_13801', 'customfield_10496', 'customfield_14092' , 'customfield_14095',
                                'customfield_14025', 'customfield_14026', 'customfield_14028', 'customfield_14027', 'customfield_14124',
                               'customfield_14125', 'customfield_14126', 'customfield_14127', 'customfield_13954', 'customfield_12985',
-                              'customfield_12488', 'customfield_12986', 'customfield_11343'
+                              'customfield_12488', 'customfield_12986', 'customfield_11343', 'customfield_14167'
                               ) %}
 
 {% set oshd_subcategory_field_id_list = ('customfield_10463', 'customfield_10445', 'customfield_10446', 'customfield_10458', 'customfield_10439',
@@ -452,6 +452,7 @@ active_issue_field_history_fields as ( --retrieve all active_issue_field_history
         min(iff(active_fh.field_id = 'customfield_13708', active_fh.value, null)) as opsf_vitally_note_link,
         min(iff(active_fh.field_id = 'customfield_13753', field_opt.field_option_name, null)) as opsf_escalation_outcome,
         min(iff(active_fh.field_id = 'customfield_10513', jira_user3.user_name, null)) as opsf_employee_full_name,
+        min(iff(active_fh.field_id = 'customfield_14167', field_opt.field_option_name, null)) as opsf_driver,
         --payroll_service_desk
         min(iff(active_fh.field_id = 'customfield_11210', field_opt.field_option_name, null)) as psd_payroll_root_cause,
         min(iff(active_fh.field_id = 'customfield_10940', field_opt.field_option_name, null)) as psd_initial_ticket_quality,
@@ -1086,6 +1087,7 @@ final as ( -- final to combine all CTEs
         aifhf.opsf_vitally_note_link,
         aifhf.opsf_escalation_outcome,
         aifhf.opsf_employee_full_name,
+        aifhf.opsf_driver,
 
         --payroll_project
         aifhf.psd_payroll_root_cause,

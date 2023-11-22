@@ -1,3 +1,5 @@
+-- base_team_card_mapping.sql
+
 {{ config(
     materialized = "table",
     schema = "base",
@@ -33,24 +35,28 @@ with contractor_team as (
         and contractor_signed_at is not null
     qualify row_number() over (partition by contractor_profile_id, dbt_valid_from::date order by dbt_valid_from desc) = 1
     order by 3
+),
+
+final as (
+    select distinct
+        d.date,
+        cc.card_id,
+        c.contractor_profile_id,
+        c.team_id
+    from
+        contractor_team as c
+        inner join {{ ref('dim_date') }} as d
+            on
+                c.start_date <= d.date
+                and coalesce(c.end_date, current_date()) > d.date
+        inner join {{ ref('stg_deel_cards__users') }} as u
+            on c.contractor_profile_id = u.contractor_id
+        inner join {{ ref('int_deel_card_cards') }} as cc
+            on u.card_user_id = cc.card_user_id
+    where
+        cc.card_id is not null
+    order by 2, 1
 )
 
-select distinct
-    d.date,
-    cc.card_id,
-    c.contractor_profile_id,
-    c.team_id
-from
-    contractor_team c
-    join {{ ref('dim_date') }} d
-        on c.start_date <= d.date
-        and ifnull(c.end_date, current_date()) > d.date
-    join {{ active_snapshot('card_user_snapshot') }} u
-        on u.contractor_id = c.contractor_profile_id
-    join {{ active_snapshot('cards_snapshot') }} cc
-        on cc.card_user_id = u.card_user_id
-where
-    cc.card_id is not null
-order by 
-    cc.card_id,
-    d.date
+select *
+from final

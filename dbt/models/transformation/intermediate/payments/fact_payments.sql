@@ -1,3 +1,5 @@
+-- fact_payments.sql
+
 {{
   config(
     materialized = 'table',
@@ -9,7 +11,7 @@
 
 with payments as (
     select *
-    from {{ ref('stg_deel_payments__payment') }}
+    from {{ ref('int_payments_payment') }}
 ),
 
 withdrawal_notifications as (
@@ -122,11 +124,13 @@ select
 from
     payments as p
     left join conversion as c
-        on p.created_at::date = c.conversion_date
-        and p.currency = c.to_currency
+        on
+            p.created_at::date = c.conversion_date
+            and p.currency = c.to_currency
     left join conversion as cs
-        on p.created_at::date = cs.conversion_date
-        and p.settlement_currency = cs.to_currency
+        on
+            p.created_at::date = cs.conversion_date
+            and p.settlement_currency = cs.to_currency
     left join successfull_payment_timestamps as spt
         on p.payment_id = spt.payment_id
     left join payment_first_failures as pff

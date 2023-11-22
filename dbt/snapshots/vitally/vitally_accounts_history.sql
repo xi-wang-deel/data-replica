@@ -97,7 +97,7 @@
         select
             aca.organization_id,
             count(distinct aca.contract_id) as prev_contracts_active
-        from {{ ref('all_contracts_activity') }} as aca
+        from {{ ref('int_all_contracts_activity') }} as aca
         where
             aca.date = (date_trunc(month, current_date) - interval '1 day')
             and exists (

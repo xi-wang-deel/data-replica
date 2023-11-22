@@ -51,9 +51,9 @@ models:
         description: |
           {{ doc("stg_deel_cards__transactions__decline_reason") }}
 
-      - name: transaction_type
+      - name: type
         description: |
-          {{ doc("stg_deel_cards__transactions__transaction_type") }}
+          {{ doc("stg_deel_cards__transactions__type") }}
 
       - name: ref
         description: |
@@ -99,6 +99,10 @@ models:
         description: |
           {{ doc("stg_deel_cards__transactions__acquirer_country_code") }}
 
+      - name: transaction_type
+        description: |
+          {{ doc("stg_deel_cards__transactions__transaction_type") }}
+
       - name: mcc
         description: |
           {{ doc("stg_deel_cards__transactions__mcc") }}
@@ -111,9 +115,9 @@ models:
         description: |
           {{ doc("stg_deel_cards__transactions__account_amount") }}
 
-      - name: transaction_timestamp
+      - name: transaction_at
         description: |
-          {{ doc("stg_deel_cards__transactions__transaction_timestamp") }}
+          {{ doc("stg_deel_cards__transactions__transaction_at") }}
 
       - name: created_at
         description: |

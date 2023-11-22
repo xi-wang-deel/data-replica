@@ -15,7 +15,7 @@ with fx_rates as (
 
 select
 
--- Primary Key
+    -- Primary Key
     hr.hourly_report_id,
 
     -- Foreign Keys
