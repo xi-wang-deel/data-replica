@@ -1005,3 +1005,20 @@ models:
       - name: exceeded_limits
         description: |
           {{ doc("stg_deel_payments__payment__exceeded_limits") }}
+
+  - name: int_payment_child_invoices
+    description: |
+      Data Owner: Matt Chequers, Connectivity & Fintech
+
+      Slack Channel ID: C05BE04PLTF
+
+      DEV Owner: Pay-In
+
+      This model is an intermediate model for child invoices.
+
+    columns:
+      - name: payment_child_invoice_id
+        description: ""
+        tests:
+          - unique
+          - not_null

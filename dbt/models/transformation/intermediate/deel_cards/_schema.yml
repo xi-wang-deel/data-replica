@@ -15,6 +15,9 @@ models:
       - name: delivery_id
         description: |
           {{ doc("stg_deel_cards__deliveries__delivery_id") }}
+        tests:
+          - unique
+          - not_null
 
       - name: card_id
         description: |

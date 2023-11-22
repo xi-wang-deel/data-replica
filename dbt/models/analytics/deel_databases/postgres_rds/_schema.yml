@@ -716,6 +716,8 @@ models:
     columns:
       - name: invoice_id
         description: "Link to invoice table"
+        tests:
+          - not_null
 
       - name: payments_transaction_id
         description: "Link to payment transactions table"
@@ -729,6 +731,8 @@ models:
     columns:
       - name: invoice_id
         description: "Link to invoice table"
+        tests:
+          - not_null
 
       - name: payment_cycle_id
         description: "Link to payment cycles table"
@@ -2512,3 +2516,12 @@ models:
       - name: _fivetran_synced
         description: |
           {{ doc("dim_organization_settings___fivetran_synced") }}
+
+  - name: fact_hourly_report
+    description: ""
+    columns:
+      - name: hourly_report_id
+        description: ""
+        tests:
+          - unique
+          - not_null
