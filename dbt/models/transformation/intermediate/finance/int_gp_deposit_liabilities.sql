@@ -16,7 +16,7 @@ with deposits as (
         'gp' as type,
         c.currency,
         hr.amount,
-        to_date(i.money_received_at) as transacted_at
+        to_date(i.money_received_at) as transacted_date
     from {{ ref('stg_deel_public__hourly_report') }} as hr
         inner join {{ ref('stg_deel_public__contract') }} as c
             on hr.contract_id = c.contract_id
@@ -31,7 +31,7 @@ with deposits as (
 
 final as (
     select
-    -- IDs
+        -- IDs
         contract_id,
         contract_oid,
         invoice_id,
@@ -40,10 +40,11 @@ final as (
         currency,
         -- Numerics
         amount,
+        iff(amount > 0, 'deposit', 'refund') as transaction_type,
         -- Booleans
         -- Dates
         -- Timestamps
-        transacted_at
+        transacted_date
     -- Semi-structured data
 
     from deposits

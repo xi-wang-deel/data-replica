@@ -81,12 +81,12 @@ final as (
 
         -- numerics
         coalesce(dp.deposit_paid, dr.credit_note_amount) as amount,
-        case when amount > 0 then 'deposit' else 'refund' end as transaction_type,
+        iff(amount > 0, 'deposit', 'refund') as transaction_type,
 
         -- booleans
 
         -- dates
-        date_trunc(day, to_date(coalesce(dp.invoice_money_received_at, dr.credit_note_issue_date))) as transacted_at
+        date_trunc(day, to_date(coalesce(dp.invoice_money_received_at, dr.credit_note_issue_date))) as transacted_date
 
     from deposit_paid as dp
         full outer join deposit_refund as dr
