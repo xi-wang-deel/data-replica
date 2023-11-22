@@ -506,6 +506,9 @@ select
     iff(ame.count_next_reply_time_breach > 0, true, false) as is_next_reply_sla_breached,
     t.has_autoclosed_tag,
     t.has_tag_l2_slack_consult,
+    t.has_smb_pooled_scale_tag,
+    t.has_pooled_scale_tx_to_support_tag,
+    t.has_smb_tag,
     rpt.requester_previous_ticket_has_autoclosed_tag,
 
     -- Dates

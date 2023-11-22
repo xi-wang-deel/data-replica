@@ -11,28 +11,33 @@ with account_owners as (
     select
         partition_date,
         account_id,
-        account_owner_id as owner_id
+        account_owner_id,
+        organization_id
     from {{ ref('int_salesforce_accounts_daily') }}
 ),
 
 fact_org as (--dimensions and measures of active contracts, payable contracts and revenue from fact_org_activity
     select
-        date::date as analysed_month,
-        organization_id,
-        account_owner_id,
+        fca.date::date as analysed_month,
+        fca.organization_id,
+        ao.account_owner_id,
         -- payable contracts
-        sum(distinct total_eor_contracts_payable) as total_eor_contracts_payable,
-        sum(distinct contractor_contracts_payable) as contractor_contracts_payable,
-        sum(distinct shield_contracts_payable) as shield_contracts_payable,
+        sum(distinct fca.total_eor_contracts_payable) as total_eor_contracts_payable,
+        sum(distinct fca.contractor_contracts_payable) as contractor_contracts_payable,
+        sum(distinct fca.shield_contracts_payable) as shield_contracts_payable,
         --revenue
         --different than contract, revenue will be splited on on both lines comparing with fact_revenues, so sum() will fix it
-        sum(eor_revenue) as eor_revenue,
-        sum(contractor_revenue) as contractor_revenue,
-        sum(shield_revenue) as shield_revenue,
-        sum(premium_revenue) as premium_revenue
+        sum(fca.eor_revenue) as eor_revenue,
+        sum(fca.contractor_revenue) as contractor_revenue,
+        sum(fca.shield_revenue) as shield_revenue,
+        sum(fca.premium_revenue) as premium_revenue
     from
-        {{ ref('fact_organization_activity') }}
-    where date < current_date()
+        {{ ref('fact_organization_activity') }} as fca
+        left join account_owners as ao
+            on
+                fca.organization_id = ao.organization_id
+                and fca.date = ao.partition_date
+    where fca.date < current_date()
     group by 1, 2, 3
 ),
 
@@ -142,7 +147,7 @@ historic_partnership_manager as (
             on aoh.account_id = asa.account_id
         left join {{ ref('active_salesforce_users') }} as u
             on
-                aoh.owner_id = u.user_id
+                aoh.account_owner_id = u.user_id
                 and u.department = 'Partnerships'
     where
         asa.account_type = 'Partner'
