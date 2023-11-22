@@ -153,7 +153,9 @@ active_contract_stats as (
         count(distinct iff(aca.contract_type_group = 'peo', aca.contract_oid, null)) as count_peo_contracts_active,
         count(distinct iff(fc.has_work_visa = true, aca.contract_oid, null)) as count_total_contracts_active_w_work_visa,
         count(distinct iff(fc.is_premium = true, aca.contract_oid, null)) as count_total_contracts_active_w_premium,
-        count(distinct iff(fec.has_mobility_management_fee_revenue = true, aca.contract_oid, null)) as count_eor_contracts_active_with_mobility
+        count(distinct iff(fec.has_mobility_management_fee_revenue = true, aca.contract_oid, null)) as count_eor_contracts_active_with_mobility,
+        count(distinct iff(aca.contract_type_main = 'eor' and fc.payment_cycle_scale = 'hourly', aca.contract_oid, null))
+            as count_hourly_eor_contracts_active
     from
         {{ ref('int_all_contracts_activity') }} as aca
         inner join {{ ref('fact_contracts') }} as fc
@@ -322,6 +324,7 @@ final as (
         salesforce_accounts.partner_ref_code,
 
         -- Numbers
+        base_organization.count_entities,
         datediff('months', base_organization.first_payment_date_including_deposits, current_date()) as org_age_in_months,
         base_organization.average_ticket_sentiment,
         base_organization.churn_predicted_probability,
@@ -342,6 +345,7 @@ final as (
         active_contract_stats.count_total_contracts_active_w_work_visa,
         active_contract_stats.count_total_contracts_active_w_premium,
         active_contract_stats.count_eor_contracts_active_with_mobility,
+        active_contract_stats.count_hourly_eor_contracts_active,
 
         -- Contract Stats
         contracts_input.eor_contracts_count,

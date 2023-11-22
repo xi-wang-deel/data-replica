@@ -1274,6 +1274,11 @@ models:
         description: |
           {{ doc("stg_salesforce_deel_accounts__partner_ref_code") }}
 
+      - name: count_entities
+        description: |
+          {{ doc("base_organization__count_entities") }}
+
+
       - name: org_age_in_months
         description: "The age of the organization in months based on current_date and first_payment_date_including_deposits"
 
@@ -1296,6 +1301,10 @@ models:
       - name: count_milestone_contracts_active
         description: |
           {{ doc("dim_organization__count_milestone_contracts_active") }}
+
+      - name: count_hourly_eor_contracts_active
+        description: |
+          {{ doc("dim_organization__count_hourly_eor_contracts_active") }}
 
       - name: count_countries_five_eor
         description: |
