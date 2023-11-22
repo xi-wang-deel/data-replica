@@ -62,4 +62,4 @@ final as (
                 and e.contract_oid = ap.contract_oid
 )
 
-select * from final 
+select * from final
