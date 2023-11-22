@@ -203,3 +203,27 @@ with a single user_id. This id is only used in the back-end of the app""
 {% docs dim_signup_and_onboarding_profiles__first_invoice_paid_at %}
 ""timestamp at which the first invoice was paid at""
 {% enddocs %}
+
+{% docs dim_signup_and_onboarding_profiles__first_contract_effective_date %}
+"Timestamp of the first contract created for this profile"
+{% enddocs %}
+
+{% docs dim_signup_and_onboarding_profiles__first_contract_client_signed_at %}
+"Timestamp of the signature from the client side for the first contract of the profile"
+{% enddocs %}
+
+{% docs dim_signup_and_onboarding_profiles__first_contract_contractor_signed_at %}
+"Timestamp of the signature from the contractor/eor side for the first contract of the profile"
+{% enddocs %}
+
+{% docs dim_signup_and_onboarding_profiles__first_contract_created_at %}
+"Timestamp of the creation of the first contract for the profile"
+{% enddocs %}
+
+{% docs dim_signup_and_onboarding_profiles__first_contract_updated_at %}
+"Timestamp of the update of the first contract for the profile"
+{% enddocs %}
+
+{% docs dim_signup_and_onboarding_profiles__first_contract_status %}
+"The status of the first contract. Values come from fact_contract statuses "
+{% enddocs %}
