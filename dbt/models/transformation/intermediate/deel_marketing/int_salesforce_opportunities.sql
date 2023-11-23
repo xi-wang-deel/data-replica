@@ -92,6 +92,8 @@ select
     opportunities.forecasting_category,
     opportunity_line_items.product_code_list,
     opportunities.onboarding_journey_types,
+    opportunities.main_value,
+    opportunities.main_challenge,
 
     -- Booleans
     opportunities.is_won,
