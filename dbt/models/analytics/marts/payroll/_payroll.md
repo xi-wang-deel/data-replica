@@ -45,3 +45,11 @@
 "timestamp when the payment request was completed"
 {% enddocs %}
 
+{% docs fact_employee_payroll_cycles__payment_request_created_at %}
+"timestamp when the payment request was created"
+{% enddocs %}
+
+{% docs fact_employee_payroll_cycles__first_payroll_submitted_at %}
+"payroll cycle's first payroll submission timestamp"
+{% enddocs %}
+
