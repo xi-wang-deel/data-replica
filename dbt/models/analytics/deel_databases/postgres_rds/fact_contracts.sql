@@ -11,7 +11,7 @@ with last_status_change as (
     select
         contract_id,
         max(status_updated_at) as last_status_updated_at
-    from {{ ref('fact_contract_statuses_history') }}
+    from {{ ref('int_contract_statuses_history') }}
     group by 1
 ),
 
