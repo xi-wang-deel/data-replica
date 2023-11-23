@@ -11,6 +11,7 @@ with all_payments as (
     select
         epp.payroll_event_id,
         pr.beneficiary_id as contract_oid,
+        min(pr.request_created_at) as payment_request_created_at,
         max(pr.request_updated_at) as payment_request_completed_at
     from
         {{ ref('stg_deel_employment__payout_packages') }} as epp
@@ -30,6 +31,7 @@ employees_in_paycycle as (
         e.cycle_end_date,
         e.contract_oid,
         c.contract_type_main,
+        p.first_payroll_submitted_at as pay_cycle_submitted_date,
         p.expected_pay_date as pay_cycle_due_date
     from
         {{ ref('int_gp_employment_payroll_events_joined') }} as e
@@ -54,6 +56,8 @@ final as (
         e.contract_type_main,
         coalesce(ap.payment_request_completed_at is not null, false) as has_payment_request_completed,
         ap.payment_request_completed_at,
+        ap.payment_request_created_at,
+        e.pay_cycle_submitted_date,
         e.pay_cycle_due_date
     from employees_in_paycycle as e
         left join all_payments as ap
