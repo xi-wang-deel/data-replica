@@ -6,8 +6,11 @@
     unique_key = 'card_transaction_id',
     strategy = 'check',
     check_cols = 'all',
+    enabled = false,
   )
 }}
+
+-- this snapshot is disabled
 
 select 
     ct.id as card_transaction_id,
