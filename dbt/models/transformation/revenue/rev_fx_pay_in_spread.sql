@@ -19,7 +19,7 @@ with conversion as (
 refunded_input as (
     select
         root_invoice_id,
-        round(sum(child_invoice_exchange_fees),2) as refunded_exchange_fee
+        round(sum(child_invoice_exchange_fees), 2) as refunded_exchange_fee
     from {{ ref('refunded_invoices') }}
     where child_invoice_exchange_fees > 0
     group by 1
@@ -27,41 +27,46 @@ refunded_input as (
 
 spread as (
     select
-      tr.transaction_id,
-      inv.invoice_id,
-      inv.invoice_oid,
-      tr.created_at,
-      tr.profile_id,
-      coalesce(tr.team_id, inv.team_id) as team_id,
-      inv.organization_id,
-      inv.paid_at,
-      inv.payment_currency as currency,
-      inv.exchange_fee,
-      coalesce(ri.refunded_exchange_fee, 0) as refunded_exchange_fee,
-      abs(tr.amount) as amount,
-      coalesce(inv.currency_rates['rates'][tr.currency], 1)::numeric(38,8) as tr_rate,
-      iff(tr.currency not like 'USD%' and tr_rate = 1, c.fx_rate_from_forex, tr_rate) as fx_rate,
-      c.fx_rate_from_forex,
-      inv.currency_rates['risks'][inv.payment_currency]::numeric(38, 8) as fx_risks,
-      inv.currency_rates['risk']::numeric(38, 8) as fx_risk,
-      case
-          when inv.created_at < '2020-09-09' and ifnull(inv.exchange_fee, 0) = 0 and inv.currency != inv.payment_currency then 'v1'
-          when inv.created_at >= '2020-08-17' and inv.exchange_fee > 0 then 'v2'
-      end as version
+        tr.transaction_id,
+        inv.invoice_id,
+        inv.invoice_oid,
+        tr.created_at,
+        tr.profile_id,
+        coalesce(tr.team_id, inv.team_id) as team_id,
+        inv.organization_id,
+        inv.paid_at,
+        inv.payment_currency as currency,
+        inv.exchange_fee,
+        coalesce(ri.refunded_exchange_fee, 0) as refunded_exchange_fee,
+        abs(tr.amount) as amount,
+        coalesce(inv.currency_rates['rates'][tr.currency], 1)::numeric(38, 8) as tr_rate,
+        iff(tr.currency not like 'USD%' and tr_rate = 1, c.fx_rate_from_forex, tr_rate) as fx_rate,
+        c.fx_rate_from_forex,
+        inv.currency_rates['risks'][inv.payment_currency]::numeric(38, 8) as fx_risks,
+        inv.currency_rates['risk']::numeric(38, 8) as fx_risk,
+        case
+            when inv.created_at < '2020-09-09' and coalesce(inv.exchange_fee, 0) = 0 and inv.currency != inv.payment_currency then 'v1'
+            when inv.created_at >= '2020-08-17' and inv.exchange_fee > 0 then 'v2'
+        end as version
     from
-        {{ date_snapshot('transactions_snapshot', 'transaction_id') }} tr
-        join {{ ref('stg_deel_public__invoice') }} inv
-            on inv.transaction_id = tr.transaction_id
-        left join conversion c
-            on tr.currency = c.to_currency
-            and inv.paid_at::date = c.conversion_date
-        left join refunded_input ri on ri.root_invoice_id = inv.invoice_id
-    where 
-      (inv.is_paid = true
-      or (inv.status = 'processing'
-        and inv.paid_at is not null)
-      or (inv.processed_at is not null))
-      and inv.root_invoice_id is null
+        {{ ref('int_transactions') }} as tr
+        inner join {{ ref('stg_deel_public__invoice') }} as inv
+            on tr.transaction_id = inv.transaction_id
+        left join conversion as c
+            on
+                tr.currency = c.to_currency
+                and inv.paid_at::date = c.conversion_date
+        left join refunded_input as ri on inv.invoice_id = ri.root_invoice_id
+    where
+        (
+            inv.is_paid = true
+            or (
+                inv.status = 'processing'
+                and inv.paid_at is not null
+            )
+            or (inv.processed_at is not null)
+        )
+        and inv.root_invoice_id is null
 ),
 
 final as (

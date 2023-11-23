@@ -38,7 +38,7 @@ payout as (
         p.fees['providerFixed']::numeric(38, 8) as provider_fixed,
         p.fees['providerVariable']::numeric(38, 8) as provider_variable
     from
-        {{ date_snapshot('transactions_snapshot', 'transaction_id') }} as tr
+        {{ ref('int_transactions') }} as tr
         inner join {{ ref('stg_deel_public__withdrawal') }} as w
             on tr.transaction_id = w.transaction_id
         inner join {{ ref('int_payments_payment') }} as p
