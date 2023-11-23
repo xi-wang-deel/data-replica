@@ -1,5 +1,5 @@
 view: fact_employee_payroll_cycles {
-  label: "payroll"
+  label: "Fact employees in payroll cycle"
   sql_table_name: dbt_payroll.fact_employee_payroll_cycles ;;
 
 ##################
@@ -35,56 +35,57 @@ view: fact_employee_payroll_cycles {
 #{
 
   dimension: unique_key {
+    primary_key: yes
+    hidden: yes
     type: string
     sql: ${TABLE}.unique_key ;;
-    description: """"
   }
 
   dimension: payroll_legal_entity_id {
     type: number
     sql: ${TABLE}.payroll_legal_entity_id ;;
-    description: ""legal entity id""
+    description: "legal entity id"
   }
 
   dimension: payroll_event_id {
     type: string
     sql: ${TABLE}.payroll_event_id ;;
-    description: ""payroll event id""
+    description: "payroll event id"
   }
 
   dimension: cycle_start_date {
     type: date
     sql: ${TABLE}.cycle_start_date ;;
-    description: ""Payroll event/cycle start date""
+    description: "Payroll event/cycle start date"
   }
 
   dimension: cycle_end_date {
     type: date
     sql: ${TABLE}.cycle_end_date ;;
-    description: ""Payroll event/cycle end date""
+    description: "Payroll event/cycle end date"
   }
 
   dimension: contract_oid {
     type: string
     sql: ${TABLE}.contract_oid ;;
-    description: ""Hashed ID for the contract, used on Deel Platform.""
+    description: "Hashed ID for the contract, used on Deel Platform."
   }
 
   dimension: contract_type_main {
     type: string
     sql: ${TABLE}.contract_type_main ;;
-    description: ""Main contract type:
+    description: "Main contract type:
 1. IC: Pay as you go or Fixed-term or Milestone (shielded contracts are also included)
 2. EOR
 3. GP
 4. HRIS
-5. PEO""
+5. PEO"
   }
 
   dimension: has_payment_request_completed {
     type: yesno
     sql: ${TABLE}.has_payment_request_completed ;;
-    description: ""boolean field indicated whether the employee has their payment request completed in that payroll cycle""
+    description: "boolean field indicated whether the employee has their payment request completed in that payroll cycle"
   }
 
   dimension_group: payment_request_completed_at {
@@ -99,7 +100,7 @@ view: fact_employee_payroll_cycles {
       year
     ]
     sql: ${TABLE}.payment_request_completed_at ;;
-    description: ""timestamp when the payment request was completed""
+    description: "timestamp when the payment request was completed"
   }
 
   dimension_group: payment_request_created_at {
@@ -144,7 +145,7 @@ view: fact_employee_payroll_cycles {
       year
     ]
     sql: ${TABLE}.pay_cycle_due_date ;;
-    description: ""payroll cycle's expected date to have payment requests completed""
+    description: "payroll cycle's expected date to have payment requests completed"
   }
 
 #}
@@ -160,14 +161,6 @@ view: fact_employee_payroll_cycles {
     type: count
     drill_fields: [detail*]
   }
-  measure: average_time_to_process_payroll_days {
-    description: "Average time from first payroll submission to first payment request created"
-    type: average
-    value_format_name: decimal_1
-    sql: DATEDIFF(day, ${TABLE}."first_payroll_submitted_at", ${TABLE}."payment_request_created_at");;
-  }
-
-
 #}
 
 }
