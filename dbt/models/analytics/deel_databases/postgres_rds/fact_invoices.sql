@@ -52,6 +52,7 @@ with final as (
         invoices.issued_at,
         invoices.paid_at,
         invoices.is_paid,
+        invoices.is_one_off_invoice,
         invoices.processed_at,
         invoices.released_by_date,
         invoices.beneficiary_details,

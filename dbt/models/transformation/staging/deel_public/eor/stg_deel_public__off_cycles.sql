@@ -10,12 +10,21 @@
 
 with final as (
     select
+        -- IDs
         id as eor_off_cycle_id,
         contract_id,
         invoice_id,
+
+        -- Strings
         type,
         status,
         invoice_type,
+
+        -- Numerics
+        -- Booleans
+        upfront_adjustment_invoice as has_upfront_adjustment_invoice,
+        -- Dates
+        -- Timestamps
         due,
         created_at,
         updated_at,
