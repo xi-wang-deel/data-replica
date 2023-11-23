@@ -6,8 +6,11 @@
     unique_key = 'fee_id',
     strategy = 'check',
     check_cols = 'all',
+    enabled = false,
   )
 }}
+
+-- this snapshot is disabled
 
 select
     cf.id as fee_id,

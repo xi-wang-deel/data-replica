@@ -20,29 +20,28 @@ select distinct
     nullif(r.auth_code, '') as auth_code,
     nullif(r.original_authorization_code, '') as original_authorization_code,
     r.created_at,
-    coalesce(t.created_at, ta.created_at, th.created_at, tr.created_at) as original_created_at,
-    r.dbt_valid_from as valid_from
+    coalesce(t.created_at, ta.created_at, th.created_at, tr.created_at) as original_created_at
 from
-    {{ active_snapshot('card_transactions_snapshot') }} as r
-    left join {{ active_snapshot('card_transactions_snapshot') }} as t
+    {{ ref('int_deel_card_transactions') }} as r
+    left join {{ ref('int_deel_card_transactions') }} as t
         on
             r.card_id = t.card_id
             and r.original_authorization_code = t.auth_code
             and r.status = t.status
             and t.type = 'pos_tx'
-    left join {{ active_snapshot('card_transactions_snapshot') }} as ta
+    left join {{ ref('int_deel_card_transactions') }} as ta
         on
             r.card_id = ta.card_id
             and r.auth_code = ta.auth_code
             and r.status = ta.status
             and t.type = ta.type
-    left join {{ active_snapshot('card_transactions_snapshot') }} as th
+    left join {{ ref('int_deel_card_transactions') }} as th
         on
             r.card_id = th.card_id
             and left(r.original_authorization_code, charindex('_', r.original_authorization_code) - 1) = th.auth_code
             and r.status = th.status
             and t.type = th.type
-    left join {{ active_snapshot('card_transactions_snapshot') }} as tr
+    left join {{ ref('int_deel_card_transactions') }} as tr
         on
             r.card_id = tr.card_id
             and r.status = tr.status

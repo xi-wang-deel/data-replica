@@ -1,0 +1,145 @@
+view: deposit_liabilities {
+  sql_table_name: dbt_finance.deposit_liabilities ;;
+
+##################
+#---VIEW ADMIN---#
+##################
+
+#{
+
+## Owner:'AARON_HOCKEY' ;;
+## Created date:11/22/23;;
+## Updated date:11/22/23;;
+## Description:'';;
+
+#}
+
+##################
+#------SETS------#
+##################
+
+#{
+
+  set: detail {
+    fields: [
+      contract_id,
+      contract_oid,
+      invoice_id,
+      transaction_type,
+      type
+
+    ]
+  }
+
+#}
+
+##################
+#---DIMENSIONS---#
+##################
+
+#{
+
+  dimension: deposits_liability_key {
+    type: string
+    sql: ${TABLE}.deposits_liability_key ;;
+    description: "Surrogate key generated from contract_id and invoice_id"
+  }
+
+  dimension: contract_id {
+    type: number
+    sql: ${TABLE}.contract_id ;;
+    description: "Numerical contract D from Deel platform"
+  }
+
+  dimension: contract_oid {
+    type: string
+    sql: ${TABLE}.contract_oid ;;
+    description: "Hashed ID for the contract, used on Deel Platform"
+  }
+
+  dimension: invoice_id {
+    type: number
+    sql: ${TABLE}.invoice_id ;;
+    description: "Invoice ID from deel public invoices"
+  }
+
+  dimension: hourly_report_id {
+    type: string
+    sql: ${TABLE}.hourly_report_id ;;
+    description: ""
+  }
+
+  dimension: type {
+    type: string
+    sql: ${TABLE}.type ;;
+    description: "this will be helpful for downstream models - set to GP for all EOR related deposits and refunds"
+  }
+
+  dimension: transaction_type {
+    type: string
+    sql: ${TABLE}.transaction_type ;;
+    description: "deposit of refund"
+  }
+
+  dimension: currency {
+    type: string
+    sql: ${TABLE}.currency ;;
+    description: "Payment currency of the contract"
+  }
+
+  dimension: amount {
+    type: string
+    sql: ${TABLE}.amount ;;
+    description: "transactional value"
+  }
+
+  dimension_group: transacted {
+    type: time
+    description: "transacted date"
+    timeframes: [raw, time, date, week, month, quarter, year]
+    sql: ${TABLE}.transacted_date ;;
+  }
+
+#}
+
+##################
+#----MEASURES----#
+##################
+
+#{
+
+  measure: count {
+    hidden: no
+    type: count
+    drill_fields: [detail*]
+  }
+
+  measure: sum_amount {
+    type: sum
+    sql: ${TABLE}.amount;;
+    description: "transactional value in local currency"
+    value_format_name: million_thousand_value_format
+    drill_fields: [detail*]
+  }
+
+  measure: sum_deposit_amount {
+    type: sum
+    filters: [transaction_type: "deposit"]
+    sql: ${TABLE}.amount;;
+    description: "sum_deposit_amount"
+    value_format_name: million_thousand_value_format
+    drill_fields: [detail*]
+  }
+
+  measure: sum_refund_amount {
+    type: sum
+    filters: [transaction_type: "refund"]
+    sql: ${TABLE}.amount;;
+    description: "sum_refund_amount"
+    value_format_name: million_thousand_value_format
+    drill_fields: [detail*]
+  }
+
+#}
+
+}

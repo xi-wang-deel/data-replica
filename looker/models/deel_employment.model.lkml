@@ -11,6 +11,7 @@ include: "../views/dbt_global_payroll/refined/*.view.lkml" ##to deprecate
 include: "../views/dbt_product/global_payroll/*/*.view.lkml"
 include: "../views/dbt_sales/*.view.lkml"
 include: "../views/dbt_deel_hr/time_off_requests.view.lkml"
+include: "../views/reporting/*.view.lkml"
 
 ################
 #---EXPLORES---#
@@ -41,6 +42,13 @@ explore: dim_deel_employment_employments {
     type: left_outer
     relationship: one_to_many
     sql_on:${dim_deel_employment_entities.payroll_legal_entity_id} = ${fact_deel_employment_payroll_cycles.payroll_legal_entity_id} ;;
+  }
+
+  join: rpt_payroll_cycle_quality  {
+    view_label: "Payroll Cycle Quality Indicators - v0"
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${rpt_payroll_cycle_quality.payroll_event_id} = ${fact_deel_employment_payroll_cycles.payroll_event_id} ;;
   }
 
   join: contract {

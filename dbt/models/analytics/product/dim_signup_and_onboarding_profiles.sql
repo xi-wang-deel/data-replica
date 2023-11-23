@@ -50,10 +50,19 @@ with final as (
         pivoted.visa_assessment_information,
         pivoted.visa_assessment_information_additional_questions,
         invoices.type as profile_type,
-        invoices.first_invoice_paid_at
+        invoices.first_invoice_paid_at,
+        contracts.effective_date::timestamp_ntz as first_contract_effective_date,
+        contracts.client_signed_at as first_contract_client_signed_at,
+        contracts.contractor_signed_at as first_contract_contractor_signed_at,
+        contracts.contract_created_at as first_contract_created_at,
+        contracts.updated_at as first_contract_updated_at,
+        contracts.status as first_contract_status
     from {{ ref("int_signup_and_onboarding_pivoted") }} as pivoted
         left join {{ ref("int_signup_and_onboarding_invoices") }} as invoices
             on pivoted.profile_id = invoices.profile_id
+        left join {{ ref("int_signup_and_onboarding_contracts") }} as contracts
+            on pivoted.profile_id = contracts.profile_id
+
 )
 
 select * from final

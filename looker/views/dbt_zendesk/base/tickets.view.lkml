@@ -1623,6 +1623,13 @@ view: tickets{
     description: "Hygiene Field to monitor incident comennets - Owner: Anamarija Tkalec"
   }
 
+  dimension: what_action_is_required_from_payroll {
+    label: "What action is required from Payroll?"
+    type: string
+    sql: ${TABLE}.what_action_is_required_from_payroll ;;
+    description: "Field for DragonFly / Payroll project - Owner: Mateus Meneghini"
+  }
+
   dimension: internal_request_original_ticket_id {
     group_label: "CX dimensions"
     type: string
@@ -1782,7 +1789,6 @@ view: tickets{
     sql: ${TABLE}.has_tag_l2_slack_consult ;;
     description: "Tickets Escalated by CX to Slack (HRX/PRM). These tags are considered as a CX Escalation to Slack(HRX/PRM): 'l2_slack_consult'"
   }
-
 
 
   dimension: is_norah_escalated_by_cx {
@@ -2476,6 +2482,7 @@ view: tickets{
   }
 
   dimension: has_tag_l2_slack_consult {
+    group_label: "Tags"
     label: "Has l2_slack_consult Tag?"
     type: yesno
     sql: ${TABLE}.has_tag_l2_slack_consult ;;
@@ -2483,10 +2490,35 @@ view: tickets{
   }
 
   dimension: has_autoclosed_tag {
+    group_label: "Tags"
     label: "Has Autoclosed Tag?"
     type: yesno
     sql: ${TABLE}.has_autoclosed_tag ;;
     description: "Is true if ticket has any of the autoclosed tags ('alicia_auto_closed', 'ex_email_auto_closed', 'email_auto_closed', 'closed_thread_auto_closed', 'non-monitored_notification', 'gabriella_auto_closed')."
+  }
+
+  dimension: has_smb_pooled_scale_tag {
+    group_label: "Tags"
+    label: "Has smb_-_pooled_scale Tag?"
+    type: yesno
+    sql: ${TABLE}.has_smb_pooled_scale_tag ;;
+    description: "Is true if ticket has these tags ('smb_-_pooled_scale')."
+  }
+
+  dimension: has_pooled_scale_tx_to_support_tag {
+    group_label: "Tags"
+    label: "Has pooled_scale_tx_to_support Tag?"
+    type: yesno
+    sql: ${TABLE}.has_pooled_scale_tx_to_support_tag ;;
+    description: "Is true if ticket has these tags ('pooled_scale_tx_to_support')."
+  }
+
+  dimension: has_smb_tag {
+    group_label: "Tags"
+    label: "Has smb Tag?"
+    type: yesno
+    sql: ${TABLE}.has_smb_tag ;;
+    description: "Is true if ticket has these tags ('smb')."
   }
 
   dimension: requester_previous_ticket_id {

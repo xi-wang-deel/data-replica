@@ -153,6 +153,7 @@ with final as (
         tic.custom_incident_type as incident_type,
         tic.custom_reason_for_incident_action as reason_for_incident_and_action,
         tic.custom_incident_comment as incident_comment,
+        tic.custom_what_action_is_required_from_payroll_ as what_action_is_required_from_payroll,
 
         -- Numerics
 

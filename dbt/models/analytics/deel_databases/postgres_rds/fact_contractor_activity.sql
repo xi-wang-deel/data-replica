@@ -14,25 +14,25 @@ with active_contractor_contracts as (
         aca.contractor_profile_id as contractor_id,
         aca.organization_id,
         count(distinct aca.contract_id) as count_total_contracts_active,
-        count(distinct aca.contractor_profile_id) as count_unique_contracts_active,
-        count(distinct case when aca.contract_type_main = 'eor' then aca.contract_oid end) as count_eor_contracts_active,
-        count(distinct case when aca.contract_type_main = 'eor' and ec.exclusivity_end > current_date() then aca.contract_oid end)
+        count(aca.contractor_profile_id) as count_unique_contracts_active,
+        count(case when aca.contract_type_main = 'eor' then aca.contract_oid end) as count_eor_contracts_active,
+        count(case when aca.contract_type_main = 'eor' and ec.exclusivity_end > current_date() then aca.contract_oid end)
             as count_exclusive_eor_contracts_active,
-        count(distinct case
+        count(case
             when
                 aca.contract_type_main = 'eor'
                 and (ec.exclusivity_end < current_date() or ec.exclusivity_end is null) then aca.contract_oid
         end) as count_nonexclusive_eor_contracts_active,
-        count(distinct case when aca.contract_type_group = 'milestone' then aca.contract_oid end) as count_milestone_contracts_active,
-        count(distinct case when aca.contract_type_group = 'fixed' then aca.contract_oid end) as count_fixed_contracts_active,
-        count(distinct case when aca.contract_type_group = 'payg' then aca.contract_oid end) as count_payg_contracts_active,
-        count(distinct case when aca.is_shielded then aca.contract_oid end) as count_active_shielded_contracts,
-        count(distinct case when aca.contract_type_main = 'gp' then aca.contract_oid end) as count_gp_contracts_active,
-        count(distinct case when aca.contract_type_main = 'eor' and aca.is_effective then aca.contract_oid end) as count_eor_contracts_effective,
-        count(distinct case when aca.contract_type_main = 'eor' and ec.exclusivity_end > current_date() and aca.is_effective then aca.contract_oid end
+        count(case when aca.contract_type_group = 'milestone' then aca.contract_oid end) as count_milestone_contracts_active,
+        count(case when aca.contract_type_group = 'fixed' then aca.contract_oid end) as count_fixed_contracts_active,
+        count(case when aca.contract_type_group = 'payg' then aca.contract_oid end) as count_payg_contracts_active,
+        count(case when aca.is_shielded then aca.contract_oid end) as count_active_shielded_contracts,
+        count(case when aca.contract_type_main = 'gp' then aca.contract_oid end) as count_gp_contracts_active,
+        count(case when aca.contract_type_main = 'eor' and aca.is_effective then aca.contract_oid end) as count_eor_contracts_effective,
+        count(case when aca.contract_type_main = 'eor' and ec.exclusivity_end > current_date() and aca.is_effective then aca.contract_oid end
         ) as count_exclusive_eor_contracts_effective,
         count(
-            distinct case
+            case
                 when
                     aca.contract_type_main = 'eor'
                     and (ec.exclusivity_end < current_date() or ec.exclusivity_end is null)
@@ -42,10 +42,8 @@ with active_contractor_contracts as (
         ) as count_nonexclusive_eor_contracts_effective
     from
         {{ ref('int_all_contracts_activity') }} as aca
-        left join {{ ref('int_contracts') }} as contract
-            on aca.contract_oid = contract.contract_oid
         left join {{ ref('stg_deel_public__eor_contracts') }} as ec
-            on contract.contract_id = ec.contract_id
+            on aca.contract_id = ec.contract_id
     where
         aca.contractor_profile_id is not null
     group by 1, 2, 3

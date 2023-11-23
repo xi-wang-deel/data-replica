@@ -4356,6 +4356,14 @@ view: +tickets {
     description: "Total Hygiene Incidents Reviewed by Manager (checkbox in ticket is blank)"
   }
 
+  dimension: is_pooled_scale{
+    group_label: "Tags"
+    label: "Is Pooled Scale?"
+    type: yesno
+    sql: ${has_smb_pooled_scale_tag} = true and ${has_pooled_scale_tx_to_support_tag} = true and ${has_smb_tag} = true;;
+    description: "True if ticket was has all 3 following tags: smb_-_pooled_scale, pooled_scale_tx_to_support & smb."
+  }
+
   ###################AUTOCLOSED DIMENSIONS/MEASURES   ###################
 
   dimension: is_ticket_created_after_previous_autoclosed{

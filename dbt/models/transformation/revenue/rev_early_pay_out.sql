@@ -17,10 +17,10 @@ with conversion as (
 ),
 
 base as (
-    select 
-        tr.transaction_id, 
-        tr.created_at, 
-        tr.profile_id, 
+    select
+        tr.transaction_id,
+        tr.created_at,
+        tr.profile_id,
         coalesce(tr.team_id, inv.team_id) as team_id,
         inv.organization_id,
         inv.invoice_id,
@@ -28,21 +28,22 @@ base as (
         inv.paid_at,
         inv.status,
         tr.currency,
-        abs(tr.amount)::numeric(38,8) as rev_amount,
-        coalesce(inv.currency_rates['rates'][tr.currency], 1)::numeric(38,8) as tr_rate,
+        abs(tr.amount)::numeric(38, 8) as rev_amount,
+        coalesce(inv.currency_rates['rates'][tr.currency], 1)::numeric(38, 8) as tr_rate,
         c.fx_rate_from_forex,
         iff(tr.currency not like 'USD%' and tr_rate = 1, c.fx_rate_from_forex, tr_rate) as rate,
-        inv.currency_rates['risks'][tr.currency]::numeric(38,8) as fx_risks,
-        inv.currency_rates['risk']::numeric(38,8) as fx_risk,
+        inv.currency_rates['risks'][tr.currency]::numeric(38, 8) as fx_risks,
+        inv.currency_rates['risk']::numeric(38, 8) as fx_risk,
         rate * (1 + coalesce(fx_risks, fx_risk, 0)) as fx_rate
-    from 
-        {{ date_snapshot('transactions_snapshot', 'transaction_id') }} tr
-        join {{ ref('stg_deel_public__invoice') }} inv
-            on inv.invoice_id = tr.invoice_id
-        left join conversion c
-            on tr.currency = c.to_currency
-            and inv.paid_at::date = c.conversion_date
-    where 
+    from
+        {{ ref('int_transactions') }} as tr
+        inner join {{ ref('stg_deel_public__invoice') }} as inv
+            on tr.invoice_id = inv.invoice_id
+        left join conversion as c
+            on
+                tr.currency = c.to_currency
+                and inv.paid_at::date = c.conversion_date
+    where
         tr.contract_id = -204
         and tr.transaction_type = 'pay_out'
         and inv.status not in ('failed')

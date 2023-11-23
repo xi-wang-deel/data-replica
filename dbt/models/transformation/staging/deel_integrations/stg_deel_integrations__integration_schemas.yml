@@ -1,0 +1,56 @@
+version: 2
+
+models:
+  - name: stg_deel_integrations__integration_schemas
+    description:  |
+        Data Owner: Kadir Senkaya, Connectivity & Fintech
+
+        Slack Channel ID: C05BE04PLTF
+
+        Dev Owner: Integrations
+
+        This table returns one row for each integrated app (e.g. Slack, Microsoft Teams etc).
+
+    columns:
+      - name: integration_schema_id
+        description: |
+          {{ doc("stg_deel_integrations__integrations__integration_schema_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: integration_schema_uuid
+        description: |
+          {{ doc("stg_deel_integrations__integrations__integration_schema_uuid") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("deel_public_organization__id") }}
+
+      - name: daily_num_active_integrations
+        description: |
+          {{ doc("stg_deel_integrations__integration_schemas__daily_num_active_integrations") }}
+
+      - name: integration_name
+        description: |
+          {{ doc("stg_deel_integrations__integration_schemas__integration_name") }}
+
+      - name: integration_type
+        description: |
+          {{ doc("stg_deel_integrations__integration_schemas__integration_type") }}
+
+      - name: is_fivetran_deleted
+        description: |
+          {{ doc("common_fields__is_fivetran_deleted") }}
+
+      - name: fivetran_synced_at
+        description: |
+          {{ doc("common_fields__fivetran_synced_at") }}
+
+      - name: integration_schema_created_at
+        description: |
+          {{ doc("common_fields__created_at") }}
+
+      - name: integration_schema_updated_at
+        description: |
+          {{ doc("common_fields__updated_at") }}

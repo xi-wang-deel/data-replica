@@ -161,7 +161,7 @@ ammendments_count as (
     select
         ch.contract_id,
         count(*) as ammendments_count
-    from {{ ref('fact_contract_statuses_history') }} as ch
+    from {{ ref('int_contract_statuses_history') }} as ch
     where ch.is_quote_ammendment = 1
     group by 1
 ),

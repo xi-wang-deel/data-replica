@@ -865,3 +865,27 @@ models:
       - name: first_invoice_paid_at
         description: |
           {{ doc("dim_signup_and_onboarding_profiles__first_invoice_paid_at") }}
+
+      - name: first_contract_effective_date
+        description: |
+          {{ doc("dim_signup_and_onboarding_profiles__first_contract_effective_date") }}
+
+      - name: first_contract_client_signed_at
+        description: |
+          {{ doc("dim_signup_and_onboarding_profiles__first_contract_client_signed_at") }}
+
+      - name: first_contract_contractor_signed_at
+        description: |
+          {{ doc("dim_signup_and_onboarding_profiles__first_contract_contractor_signed_at") }}
+
+      - name: first_contract_created_at
+        description: |
+          {{ doc("dim_signup_and_onboarding_profiles__first_contract_created_at") }}
+
+      - name: first_contract_updated_at
+        description: |
+          {{ doc("dim_signup_and_onboarding_profiles__first_contract_updated_at") }}
+
+      - name: first_contract_status
+        description: |
+          {{ doc("dim_signup_and_onboarding_profiles__first_contract_status") }}

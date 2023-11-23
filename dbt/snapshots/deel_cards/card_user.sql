@@ -6,8 +6,11 @@
     unique_key = 'card_user_id',
     strategy = 'check',
     check_cols = 'all',
+    enabled = false,
   )
 }}
+
+-- this snapshot is disabled
 
 
 select 

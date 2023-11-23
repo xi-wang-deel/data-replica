@@ -7,3 +7,5 @@ sources:
       - name: survey_applications
       - name: survey_submissions
       - name: calendar_usage
+      - name: integrations
+      - name: integration_schemas
