@@ -12,6 +12,13 @@ with invoices as (
     from {{ ref('stg_deel_public__invoice') }}
 ),
 
+one_off_invoice as (
+    select
+        invoice_id,
+        due
+    from {{ ref('stg_deel_public__off_cycles') }}
+),
+
 conversion as (
     select
         conversion_date,
@@ -127,7 +134,7 @@ parent_invoice_due_dates as (
             on ipc.invoice_id = i.invoice_id
         left join {{ ref('stg_deel_public__payment_cycle') }} pc
             on pc.payment_cycle_id = ipc.payment_cycle_id
-        left join {{ ref('stg_deel_public__off_cycles') }} oc
+        left join one_off_invoice oc
             on oc.invoice_id = i.invoice_id
     group by 1
 ),
@@ -144,7 +151,7 @@ child_invoice_due_dates as (
             on ipc.invoice_id = i.invoice_id
         left join {{ ref('stg_deel_public__payment_cycle') }} pc
             on pc.payment_cycle_id = ipc.payment_cycle_id
-        left join {{ ref('stg_deel_public__off_cycles') }} oc
+        left join one_off_invoice oc
             on oc.invoice_id = i.invoice_id
     where
         i.root_invoice_id is not null
@@ -336,6 +343,7 @@ final as (
         i.issued_at,
         i.paid_at,
         i.is_paid,
+        one_off_invoice.invoice_id is not null as is_one_off_invoice,
         i.released_by_date,
         i.beneficiary_details,
         i.processed_at,
@@ -465,6 +473,8 @@ final as (
         invoices as i
         left join invoices as root
             on i.root_invoice_id = root.invoice_id
+        left join one_off_invoice as one_off_invoice
+            on i.invoice_id = one_off_invoice.invoice_id
         left join base_team as t1
             on i.team_id = t1.team_id
         left join base_team_without_team_id as t2

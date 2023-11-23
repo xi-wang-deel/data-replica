@@ -270,6 +270,12 @@ view: fact_invoices {
     sql: ${TABLE}."IS_PAID" ;;
   }
 
+  dimension: is_one_off_invoice {
+    description: "Boolean field to identify when the invoice type is One-Off (YES value)"
+    type: yesno
+    sql: ${TABLE}."IS_ONE_OFF_INVOICE" ;;
+  }
+
   dimension: is_parent_invoice {
     type: yesno
     sql: ${TABLE}."IS_PARENT_INVOICE" ;;
