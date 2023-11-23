@@ -80,4 +80,13 @@ models:
       - name: payment_request_completed_at
         description: |
           {{ doc("fact_employee_payroll_cycles__payment_request_completed_at") }}
+      
+      - name: pay_cycle_submitted_date
+        description: |
+          {{ doc("fact_employee_payroll_cycles__pay_cycle_submitted_date") }}
+
+      - name: payment_request_created_at
+        description: |
+          {{ doc("fact_employee_payroll_cycles__payment_request_created_at") }}
+
 
