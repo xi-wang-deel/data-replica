@@ -6,8 +6,11 @@
     unique_key = 'invoice_id',
     strategy = 'check',
     check_cols = 'all',
+    enabled = false,
   )
 }}
+
+-- this snapshot is disabled
 
 {# Send message to CLI that the run is going to take "a while" (10+ mins) if this is enabled. #}
 {% if var('enable_historical_records_for_invoice_snapshot') is true %}
