@@ -64,6 +64,14 @@ models:
           description: |
             {{ doc("stg_salesforce_deel_opportunities__opportunity_lead_source") }}
 
+        - name: main_value
+          description: |
+            {{ doc("stg_salesforce_deel_opportunities__main_value") }}
+
+        - name: main_challenge
+          description: |
+            {{ doc("stg_salesforce_deel_opportunities__main_challenge") }}
+
         - name: forecasting_category
           description: |
             {{ doc("stg_salesforce_deel_opportunities__forecasting_category") }} 

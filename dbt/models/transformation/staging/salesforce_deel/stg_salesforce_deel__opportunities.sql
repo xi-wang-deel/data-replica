@@ -42,6 +42,8 @@ with final as (
         potential_to_close_c as forecasting_category,
         onboarding_journey_types_c as onboarding_journey_types,
         partner_lead_source_c as partner_lead_source,
+        main_value_c as main_value,
+        what_are_their_main_challenges_c as main_challenge,
 
         -- Booleans
         is_won,

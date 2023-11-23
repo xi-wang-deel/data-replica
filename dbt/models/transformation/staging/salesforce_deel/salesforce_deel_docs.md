@@ -220,6 +220,14 @@ More detailed reason of why the opportunity was lost
 Loss detail specified in Salesforce
 {% enddocs %}
 
+{% docs stg_salesforce_deel_opportunities__main_challenge %}
+Main challenge faced by customer specified in Salesforce
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__main_value %}
+Main value provided by Deel to the customer specified in Salesforce
+{% enddocs %}
+
 {% docs stg_salesforce_deel_opportunities__competitor_detail %}
 Notes about competitor on Salesforce
 {% enddocs %}
