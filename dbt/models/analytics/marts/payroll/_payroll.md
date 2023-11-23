@@ -49,7 +49,7 @@
 "timestamp when the payment request was created"
 {% enddocs %}
 
-{% docs fact_employee_payroll_cycles__pay_cycle_submitted_date %}
-"payroll cycle's first payroll submission date"
+{% docs fact_employee_payroll_cycles__first_payroll_submitted_at %}
+"payroll cycle's first payroll submission timestamp"
 {% enddocs %}
 

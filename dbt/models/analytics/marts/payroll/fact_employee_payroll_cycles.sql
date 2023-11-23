@@ -31,7 +31,7 @@ employees_in_paycycle as (
         e.cycle_end_date,
         e.contract_oid,
         c.contract_type_main,
-        p.first_payroll_submitted_at as pay_cycle_submitted_date,
+        p.first_payroll_submitted_at,
         p.expected_pay_date as pay_cycle_due_date
     from
         {{ ref('int_gp_employment_payroll_events_joined') }} as e
@@ -57,7 +57,7 @@ final as (
         coalesce(ap.payment_request_completed_at is not null, false) as has_payment_request_completed,
         ap.payment_request_completed_at,
         ap.payment_request_created_at,
-        e.pay_cycle_submitted_date,
+        e.first_payroll_submitted_at,
         e.pay_cycle_due_date
     from employees_in_paycycle as e
         left join all_payments as ap
