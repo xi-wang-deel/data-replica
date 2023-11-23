@@ -1,0 +1,278 @@
+version: 2
+
+models:
+  - name: stg_deel_demo__profile
+    description:  |
+        Data Owner: Orest Tokovenko, Platform & HR
+        Slack Channel ID: C05B5SLE8CX
+        Dev Owner: None
+        
+        This table represents demo accounts that are created for the sales team
+
+    columns:
+      - name: demo_profile_id
+        description: |
+          {{ doc("stg_deel_demo__profile__demo_profile_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: address_id
+        description: |
+          {{ doc("stg_deel_demo__profile__address_id") }}
+
+      - name: company_id
+        description: |
+          {{ doc("stg_deel_demo__profile__company_id") }}
+
+      - name: employee_details_id
+        description: |
+          {{ doc("stg_deel_demo__profile__employee_details_id") }}
+
+      - name: employee_external_id
+        description: |
+          {{ doc("stg_deel_demo__profile__employee_external_id") }}
+
+      - name: icp_id
+        description: |
+          {{ doc("stg_deel_demo__profile__icp_id") }}
+
+      - name: last_organization_id
+        description: |
+          {{ doc("stg_deel_demo__profile__last_organization_id") }}
+
+      - name: public_id
+        description: |
+          {{ doc("stg_deel_demo__profile__public_id") }}
+
+      - name: stripe_customer_id
+        description: |
+          {{ doc("stg_deel_demo__profile__stripe_customer_id") }}
+
+      - name: stripe_gb_customer_id
+        description: |
+          {{ doc("stg_deel_demo__profile__stripe_gb_customer_id") }}
+
+      - name: user_id
+        description: |
+          {{ doc("stg_deel_demo__profile__user_id") }}
+
+      - name: citizen
+        description: |
+          {{ doc("stg_deel_demo__profile__citizen") }}
+
+      - name: company
+        description: |
+          {{ doc("stg_deel_demo__profile__company") }}
+
+      - name: compliance_review
+        description: |
+          {{ doc("stg_deel_demo__profile__compliance_review") }}
+
+      - name: country
+        description: |
+          {{ doc("stg_deel_demo__profile__country") }}
+
+      - name: current_onboarding_step
+        description: |
+          {{ doc("stg_deel_demo__profile__current_onboarding_step") }}
+
+      - name: dashboard
+        description: |
+          {{ doc("stg_deel_demo__profile__dashboard") }}
+
+      - name: data
+        description: |
+          {{ doc("stg_deel_demo__profile__data") }}
+
+      - name: deel_fee_percent
+        description: |
+          {{ doc("stg_deel_demo__profile__deel_fee_percent") }}
+
+      - name: electronic_payment_consent
+        description: |
+          {{ doc("stg_deel_demo__profile__electronic_payment_consent") }}
+
+      - name: email
+        description: |
+          {{ doc("stg_deel_demo__profile__email") }}
+
+      - name: first_name
+        description: |
+          {{ doc("stg_deel_demo__profile__first_name") }}
+
+      - name: flags
+        description: |
+          {{ doc("stg_deel_demo__profile__flags") }}
+
+      - name: has_accepted_get_hired_program
+        description: |
+          {{ doc("stg_deel_demo__profile__has_accepted_get_hired_program") }}
+
+      - name: has_booked_demo
+        description: |
+          {{ doc("stg_deel_demo__profile__has_booked_demo") }}
+
+      - name: has_date_of_birth_consent
+        description: |
+          {{ doc("stg_deel_demo__profile__has_date_of_birth_consent") }}
+
+      - name: icp_ids
+        description: |
+          {{ doc("stg_deel_demo__profile__icp_ids") }}
+
+      - name: icp_name
+        description: |
+          {{ doc("stg_deel_demo__profile__icp_name") }}
+
+      - name: invitation_message
+        description: |
+          {{ doc("stg_deel_demo__profile__invitation_message") }}
+
+      - name: is_auto_approve_withdrawal
+        description: |
+          {{ doc("stg_deel_demo__profile__is_auto_approve_withdrawal") }}
+
+      - name: is_auto_pay_enabled
+        description: |
+          {{ doc("stg_deel_demo__profile__is_auto_pay_enabled") }}
+
+      - name: is_auto_withdraw_enabled
+        description: |
+          {{ doc("stg_deel_demo__profile__is_auto_withdraw_enabled") }}
+
+      - name: is_employee
+        description: |
+          {{ doc("stg_deel_demo__profile__is_employee") }}
+
+      - name: is_eor
+        description: |
+          {{ doc("stg_deel_demo__profile__is_eor") }}
+
+      - name: is_financial_data_hidden
+        description: |
+          {{ doc("stg_deel_demo__profile__is_financial_data_hidden") }}
+
+      - name: is_global_payroll_agent
+        description: |
+          {{ doc("stg_deel_demo__profile__is_global_payroll_agent") }}
+
+      - name: is_internal_icp
+        description: |
+          {{ doc("stg_deel_demo__profile__is_internal_icp") }}
+
+      - name: is_own_shareholder
+        description: |
+          {{ doc("stg_deel_demo__profile__is_own_shareholder") }}
+
+      - name: is_paper_tax_form
+        description: |
+          {{ doc("stg_deel_demo__profile__is_paper_tax_form") }}
+
+      - name: is_shield_provider
+        description: |
+          {{ doc("stg_deel_demo__profile__is_shield_provider") }}
+
+      - name: job_title
+        description: |
+          {{ doc("stg_deel_demo__profile__job_title") }}
+
+      - name: kyc
+        description: |
+          {{ doc("stg_deel_demo__profile__kyc") }}
+
+      - name: last_name
+        description: |
+          {{ doc("stg_deel_demo__profile__last_name") }}
+
+      - name: last_team
+        description: |
+          {{ doc("stg_deel_demo__profile__last_team") }}
+
+      - name: middle_name
+        description: |
+          {{ doc("stg_deel_demo__profile__middle_name") }}
+
+      - name: name
+        description: |
+          {{ doc("stg_deel_demo__profile__name") }}
+
+      - name: personal_team
+        description: |
+          {{ doc("stg_deel_demo__profile__personal_team") }}
+
+      - name: phone
+        description: |
+          {{ doc("stg_deel_demo__profile__phone") }}
+
+      - name: pic_url
+        description: |
+          {{ doc("stg_deel_demo__profile__pic_url") }}
+
+      - name: preferred_name
+        description: |
+          {{ doc("stg_deel_demo__profile__preferred_name") }}
+
+      - name: profile_type
+        description: |
+          {{ doc("stg_deel_demo__profile__profile_type") }}
+
+      - name: referral_gift_country
+        description: |
+          {{ doc("stg_deel_demo__profile__referral_gift_country") }}
+
+      - name: signature
+        description: |
+          {{ doc("stg_deel_demo__profile__signature") }}
+
+      - name: signature_url
+        description: |
+          {{ doc("stg_deel_demo__profile__signature_url") }}
+
+      - name: timezone
+        description: |
+          {{ doc("stg_deel_demo__profile__timezone") }}
+
+      - name: username
+        description: |
+          {{ doc("stg_deel_demo__profile__username") }}
+
+      - name: archived_at
+        description: |
+          {{ doc("stg_deel_demo__profile__archived_at") }}
+
+      - name: book_demo_date
+        description: |
+          {{ doc("stg_deel_demo__profile__book_demo_date") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_demo__profile__created_at") }}
+
+      - name: current_onboarding_step_date
+        description: |
+          {{ doc("stg_deel_demo__profile__current_onboarding_step_date") }}
+
+      - name: dob_at
+        description: |
+          {{ doc("stg_deel_demo__profile__dob_at") }}
+
+      - name: electronic_payment_consent_date
+        description: |
+          {{ doc("stg_deel_demo__profile__electronic_payment_consent_date") }}
+
+      - name: last_login_at
+        description: |
+          {{ doc("stg_deel_demo__profile__last_login_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_demo__profile__updated_at") }}
+
+      - name: _fivetran_deleted
+        description: |
+          {{ doc("stg_deel_demo__profile___fivetran_deleted") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_demo__profile___fivetran_synced") }}

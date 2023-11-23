@@ -1,0 +1,50 @@
+version: 2
+
+models:
+  - name: fact_demo_profiles
+    description:  |
+        Data Owner: Orest Tokovenko, Platform & HR
+        Slack Channel ID: C05B5SLE8CX
+        Dev Owner: None
+        
+        Table description 
+
+    columns:
+      - name: demo_profile_id
+        description: |
+          {{ doc("fact_demo_profiles__demo_profile_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: user_id
+        description: |
+          {{ doc("fact_demo_profiles__user_id") }}
+
+      - name: data
+        description: |
+          {{ doc("fact_demo_profiles__data") }}
+
+      - name: demo_status
+        description: |
+          {{ doc("fact_demo_profiles__demo_status") }}
+
+      - name: has_client_checklist
+        description: |
+          {{ doc("fact_demo_profiles__has_client_checklist") }}
+
+      - name: is_employee
+        description: |
+          {{ doc("fact_demo_profiles__is_employee") }}
+
+      - name: name
+        description: |
+          {{ doc("fact_demo_profiles__name") }}
+
+      - name: profile_type
+        description: |
+          {{ doc("fact_demo_profiles__profile_type") }}
+
+      - name: created_at
+        description: |
+          {{ doc("fact_demo_profiles__created_at") }}
