@@ -50,6 +50,7 @@ select
 
     -- Booleans
     hr.is_confirmed,
+    hr.was_amount_edited,
 
     -- Dates
     -- Timestamps

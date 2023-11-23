@@ -44,6 +44,7 @@ with final as (
 
         -- Booleans
         confirmed as is_confirmed,
+        was_amount_edited,
 
         -- Dates
         -- Timestamps

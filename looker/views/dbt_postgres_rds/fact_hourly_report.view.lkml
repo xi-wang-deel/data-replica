@@ -87,6 +87,11 @@ view: fact_hourly_report {
     sql: ${TABLE}."IS_CONFIRMED" ;;
   }
 
+  dimension: was_amount_edited {
+    type: yesno
+    sql: ${TABLE}."WAS_AMOUNT_EDITED" ;;
+  }
+
   # dimension: is_on_payroll {
   #   type: yesno
   #   sql: ${TABLE}."IS_ON_PAYROLL" ;;

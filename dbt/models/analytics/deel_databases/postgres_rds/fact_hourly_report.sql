@@ -44,6 +44,7 @@ select
 
     -- Booleans
     is_confirmed,
+    was_amount_edited,
 
     -- Dates
     -- Timestamps
