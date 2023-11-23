@@ -5,7 +5,7 @@ view: +fact_employee_payroll_cycles {
     description: "Average time from first payroll submission to first payment request created"
     type: average
     value_format_name: decimal_1
-    sql: DATEDIFF(day, ${first_payroll_submitted_at}, ${payment_request_created_at});;
+    sql: DATEDIFF(day, ${TABLE}."first_payroll_submitted_at", ${TABLE}."payment_request_created_at");;
   }
   
 }
