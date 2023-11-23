@@ -4,73 +4,82 @@
     schema = "postgres_rds",
     tags = ["hourly", "transform"]
 ) }}
+with contract_flags as (
+    select
+        contract_oid,
+        has_benefits,
+        has_work_visa,
+        has_mobility_management_fee_subscription,
+        is_premium
+    from {{ ref('int_contracts') }}
+),
 
-with active_client_contracts as (
+active_client_contracts as (
     select
         aca.date,
         aca.client_profile_id as client_id,
         aca.organization_id,
         -- General contracts count
-        count(distinct aca.contract_id) as count_total_contracts_active,
-        count(distinct aca.contractor_profile_id) as count_unique_contracts_active,
-        count(distinct case when contract.has_benefits = true then aca.contract_oid end) as count_active_contracts_with_benefits,
-        count(distinct case when contract.has_work_visa = true then aca.contract_oid end) as count_total_contracts_active_w_work_visa,
-        count(distinct case when contract.has_mobility_management_fee_subscription = true then aca.contract_oid end)
+        count(aca.contract_id) as count_total_contracts_active,
+        count(aca.contractor_profile_id) as count_unique_contracts_active,
+        count(case when contract.has_benefits = true then aca.contract_oid end) as count_active_contracts_with_benefits,
+        count(case when contract.has_work_visa = true then aca.contract_oid end) as count_total_contracts_active_w_work_visa,
+        count(case when contract.has_mobility_management_fee_subscription = true then aca.contract_oid end)
             as count_total_contracts_active_w_mob_mgmt_fee_subscription,
 
         -- IC contracts count
-        count(distinct case when aca.contract_type_main = 'ic' then aca.contract_oid end) as count_contractor_contracts_active,
-        count(distinct case when aca.contract_type_group = 'milestone' then aca.contract_oid end) as count_milestone_contracts_active,
-        count(distinct case when aca.contract_type_group = 'fixed' then aca.contract_oid end) as count_fixed_contracts_active,
-        count(distinct case when aca.contract_type_group = 'payg' then aca.contract_oid end) as count_payg_contracts_active,
-        count(distinct case when aca.is_shielded then aca.contract_oid end) as count_active_shielded_contracts,
-        count(distinct case when contract.is_premium = true then aca.contract_oid end) as count_active_premium_contracts,
+        count(case when aca.contract_type_main = 'ic' then aca.contract_oid end) as count_contractor_contracts_active,
+        count(case when aca.contract_type_group = 'milestone' then aca.contract_oid end) as count_milestone_contracts_active,
+        count(case when aca.contract_type_group = 'fixed' then aca.contract_oid end) as count_fixed_contracts_active,
+        count(case when aca.contract_type_group = 'payg' then aca.contract_oid end) as count_payg_contracts_active,
+        count(case when aca.is_shielded then aca.contract_oid end) as count_active_shielded_contracts,
+        count(case when contract.is_premium = true then aca.contract_oid end) as count_active_premium_contracts,
         count(
-            distinct case
+            case
                 when aca.contract_type_main = 'ic' and date_trunc('month', aca.date) = date_trunc('month', aca.activated_at) then aca.contract_oid
             end
         ) as count_contractor_contracts_active_new,
         count(
-            distinct case when aca.is_shielded and date_trunc('month', aca.date) = date_trunc('month', aca.activated_at) then aca.contract_oid end
+            case when aca.is_shielded and date_trunc('month', aca.date) = date_trunc('month', aca.activated_at) then aca.contract_oid end
         ) as count_active_shielded_contracts_new,
         count(
-            distinct case
+            case
                 when contract.is_premium = true and date_trunc('month', aca.date) = date_trunc('month', aca.activated_at) then aca.contract_oid
             end
         ) as count_active_premium_contracts_new,
 
         -- EOR contracts count
-        count(distinct case when aca.contract_type_main = 'eor' then aca.contract_oid end) as count_eor_contracts_active,
-        count(distinct case when aca.contract_type_main = 'eor' and ec.exclusivity_end > current_date() then aca.contract_oid end)
+        count(case when aca.contract_type_main = 'eor' then aca.contract_oid end) as count_eor_contracts_active,
+        count(case when aca.contract_type_main = 'eor' and ec.exclusivity_end > current_date() then aca.contract_oid end)
             as count_exclusive_eor_contracts_active,
-        count(distinct case
+        count(case
             when
                 aca.contract_type_main = 'eor'
                 and (ec.exclusivity_end < current_date() or ec.exclusivity_end is null) then aca.contract_oid
         end) as count_nonexclusive_eor_contracts_active,
-        count(distinct case when aca.contract_type_main = 'eor' and eor.eor_type = 'deel' then aca.contract_oid end)
+        count(case when aca.contract_type_main = 'eor' and eor.eor_type = 'deel' then aca.contract_oid end)
             as count_deel_eor_contracts_active,
-        count(distinct case when aca.contract_type_main = 'eor' and eor.eor_type = 'partner' then aca.contract_oid end)
+        count(case when aca.contract_type_main = 'eor' and eor.eor_type = 'partner' then aca.contract_oid end)
             as count_partner_eor_contracts_active,
-        count(distinct case when aca.contract_type_main = 'eor' and eor.eor_type = 'affiliate' then aca.contract_oid end)
+        count(case when aca.contract_type_main = 'eor' and eor.eor_type = 'affiliate' then aca.contract_oid end)
             as count_affiliate_eor_contracts_active,
-        count(distinct case when aca.contract_type_main = 'eor' and ec.exclusivity_end > aca.date then aca.contract_oid end)
+        count(case when aca.contract_type_main = 'eor' and ec.exclusivity_end > aca.date then aca.contract_oid end)
             as count_free_eor_contracts_active,
-        count(distinct case when aca.contract_type_main = 'eor' and contract.has_work_visa = true then aca.contract_oid end)
+        count(case when aca.contract_type_main = 'eor' and contract.has_work_visa = true then aca.contract_oid end)
             as count_eor_contracts_active_w_work_visa,
         count(
-            distinct case when aca.contract_type_main = 'eor' and contract.has_mobility_management_fee_subscription = true then aca.contract_oid end
+            case when aca.contract_type_main = 'eor' and contract.has_mobility_management_fee_subscription = true then aca.contract_oid end
         ) as count_eor_contracts_active_w_mob_mgmt_fee_subscription,
         count(
-            distinct case
+            case
                 when aca.contract_type_main = 'eor' and date_trunc('month', aca.date) = date_trunc('month', aca.activated_at) then aca.contract_oid
             end
         ) as count_eor_contracts_active_new,
-        count(distinct case when aca.contract_type_main = 'eor' and aca.is_effective then aca.contract_oid end) as count_eor_contracts_effective,
-        count(distinct case when aca.contract_type_main = 'eor' and ec.exclusivity_end > current_date() and aca.is_effective then aca.contract_oid end
+        count(case when aca.contract_type_main = 'eor' and aca.is_effective then aca.contract_oid end) as count_eor_contracts_effective,
+        count(case when aca.contract_type_main = 'eor' and ec.exclusivity_end > current_date() and aca.is_effective then aca.contract_oid end
         ) as count_exclusive_eor_contracts_effective,
         count(
-            distinct case
+            case
                 when
                     aca.contract_type_main = 'eor'
                     and (ec.exclusivity_end < current_date() or ec.exclusivity_end is null)
@@ -80,12 +89,12 @@ with active_client_contracts as (
         ) as count_nonexclusive_eor_contracts_effective,
 
         -- Direct employee contracts
-        count(distinct case when aca.contract_type_main = 'hris' then aca.contract_oid end) as count_direct_employee_contracts_active,
-        count(distinct case when aca.contract_type_main = 'gp' then aca.contract_oid end) as count_gp_contracts_active
+        count(case when aca.contract_type_main = 'hris' then aca.contract_oid end) as count_direct_employee_contracts_active,
+        count(case when aca.contract_type_main = 'gp' then aca.contract_oid end) as count_gp_contracts_active
 
     from
         {{ ref('int_all_contracts_activity') }} as aca
-        left join {{ ref('int_contracts') }} as contract
+        left join contract_flags as contract
             on aca.contract_oid = contract.contract_oid
         left join {{ ref('stg_deel_public__eor_contracts') }} as ec
             on aca.contract_id = ec.contract_id
