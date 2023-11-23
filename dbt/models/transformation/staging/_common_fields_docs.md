@@ -1,0 +1,21 @@
+# Common fields used across the project
+
+{% docs common_fields__fivetran_synced_at %}
+The UTC timestamp when Fivetran last successfully synced the row.
+{% enddocs %}
+
+{% docs common_fields__is_fivetran_deleted %}
+The boolean flagging rows that were deleted or the past versions of the rows changed in the source system.
+{% enddocs %}
+
+{% docs common_fields__created_at %}
+The timestamp when the row was created.
+{% enddocs %}
+
+{% docs common_fields__updated_at %}
+The timestamp when the row was updated.
+{% enddocs %}
+
+{% docs common_fields__deleted_at %}
+The timestamp when the row was deleted in the source table.
+{% enddocs %}

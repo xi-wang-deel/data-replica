@@ -72,3 +72,47 @@ When the record with integration was created
 {% docs stg_deel_integrations__calendar_usage__updated_at %}
 Last time when the record with integration was updated
 {% enddocs %}
+
+# stg_deel_integrations__integrations
+
+{% docs stg_deel_integrations__integrations__integration_id %}
+Number ID of the integration.
+{% enddocs %}
+
+{% docs stg_deel_integrations__integrations__integration_uuid %}
+UUID of the integration.
+{% enddocs %}
+
+{% docs stg_deel_integrations__integrations__integration_schema_id %}
+Number ID of the schema related to the integration.
+{% enddocs %}
+
+{% docs stg_deel_integrations__integrations__integration_schema_uuid %}
+UUID of the schema related to the integration.
+{% enddocs %}
+
+{% docs stg_deel_integrations__integrations__is_active %}
+Flag indicating whether the integration is active.
+{% enddocs %}
+
+{% docs stg_deel_integrations__integrations__is_test %}
+Flag indicating whether the integration a test integration.
+{% enddocs %}
+
+{% docs stg_deel_integrations__integrations__activated_at %}
+The timestamp when the integration was activated.
+{% enddocs %}
+
+# stg_deel_integrations__integration_schemas
+
+{% docs stg_deel_integrations__integration_schemas__daily_num_active_integrations %}
+The number of active integrations, updated daily in the source.
+{% enddocs %}
+
+{% docs stg_deel_integrations__integration_schemas__integration_name %}
+The name of the integrated tool. e.g. `Slack`, `Asana`
+{% enddocs %}
+
+{% docs stg_deel_integrations__integration_schemas__integration_type %}
+The type of the integration. e.g. `deel_hr`, `deel_accounting`, `sso`
+{% enddocs %}

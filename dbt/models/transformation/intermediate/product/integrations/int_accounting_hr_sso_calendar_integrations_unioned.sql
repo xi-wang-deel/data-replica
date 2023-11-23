@@ -19,6 +19,19 @@ acc_int_history as (
     from {{ ref('stg_deel_accounting__integrations') }}
 ),
 
+ms_teams_integrations as (
+    select
+        integration_uuid,
+        organization_id,
+        is_fivetran_deleted,
+        integration_created_at,
+        integration_updated_at,
+        integration_activated_at,
+        integration_deleted_at
+    from {{ ref('int_integration_schemas_mapped') }}
+    where integration_name = 'Microsoft Teams'
+),
+
 profile_organization as (
     select *
     from {{ ref('base_profile_organization_mapping') }}
@@ -129,6 +142,26 @@ int_union as (
         -- assume created_at is when the integration was activated (if integration is active), until we track historical changes
         iff(is_active, created_at, null) as activated_at
     from calendar_int_history
+    union all
+    select
+        integration_uuid as integration_id,
+        null as creator_profile_id,
+        organization_id,
+        'microsoft teams' as type,
+        null as status,
+        null as sync_status,
+        'company communications' as category,
+        null as is_time_off_plugin_enabled,
+        null as is_enabled_notification_plugin,
+        null as is_adjustment_pending_for_approval_enabled,
+        null as is_contract_amendment_ready_to_sign_enabled,
+        null as is_adjustment_contract_ready_to_sign_enabled,
+        integration_created_at as created_at,
+        integration_updated_at as updated_at,
+        integration_deleted_at as deleted_at,
+        integration_activated_at as activated_at
+    from ms_teams_integrations
+
 ),
 
 final as (
