@@ -1,5 +1,4 @@
 view: fact_employee_payroll_cycles {
-  label: "Fact employees in payroll cycle"
   sql_table_name: dbt_payroll.fact_employee_payroll_cycles ;;
 
 ##################
