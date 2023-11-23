@@ -199,3 +199,21 @@ explore: payroll_qa_flags {
   # }
 
 }
+
+explore: fact_employee_payroll_cycles {
+  label: "Snapshot of active employees in each payroll cycle along with their corresponding payment request data points"
+
+  join: fact_deel_employment_payroll_cycles {
+    view_label: "Payroll Cycles"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_employee_payroll_cycles.payroll_event_id} = ${fact_deel_employment_payroll_cycles.payroll_event_id} ;;
+  }
+
+  join: dim_legal_entity {
+    view_label: "Legal Entity"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_employee_payroll_cycles.payroll_legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
+  }
+}
