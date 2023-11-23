@@ -192,4 +192,16 @@ view: contract_personal_information {
     sql: ${TABLE}.bank_information_bank_name ;;
   }
 
+  dimension: marital_status {
+    description: "Worker's marital status"
+    type: string
+    sql: ${TABLE}.marital_status ;;
+  }
+
+  dimension: nationality {
+    description: "Worker's nationality"
+    type: string
+    sql: ${TABLE}.nationality ;;
+  }
+
 }

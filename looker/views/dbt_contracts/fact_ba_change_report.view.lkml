@@ -400,6 +400,21 @@ view: fact_ba_change_report {
     description: "The value of the contribution the client pays for the dependents."
   }
 
+  dimension_group: enrolled {
+    type: time
+    description: "Timestamp of when worjer was enrolled to benefit"
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."enrolled_at" ;;
+  }
+
 #}
 
 ##################
