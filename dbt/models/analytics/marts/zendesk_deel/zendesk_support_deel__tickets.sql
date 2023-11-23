@@ -355,6 +355,7 @@ select
     t.has_manager_reviewed,
     t.reason_for_incident_and_action,
     t.incident_comment,
+    t.what_action_is_required_from_payroll,
     ur7.name as agent_filling_ticket_name,
     ur7.support_team_lead as agent_filling_ticket_team,
     ur7.pod_affiliation as agent_filling_ticket_pod,

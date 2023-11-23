@@ -603,6 +603,7 @@ select
     t.has_manager_reviewed,
     t.reason_for_incident_and_action,
     t.incident_comment,
+    t.what_action_is_required_from_payroll,
 
 
     substring(t.description, position('Amount: **', t.description) + 10, position('USD', t.description) + -11) as advance_amount,

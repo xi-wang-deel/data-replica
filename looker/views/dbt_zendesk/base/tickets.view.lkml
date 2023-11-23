@@ -1623,6 +1623,13 @@ view: tickets{
     description: "Hygiene Field to monitor incident comennets - Owner: Anamarija Tkalec"
   }
 
+  dimension: what_action_is_required_from_payroll {
+    label: "What action is required from Payroll?"
+    type: string
+    sql: ${TABLE}.what_action_is_required_from_payroll ;;
+    description: "Field for DragonFly / Payroll project - Owner: Mateus Meneghini"
+  }
+
   dimension: internal_request_original_ticket_id {
     group_label: "CX dimensions"
     type: string
