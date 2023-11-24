@@ -22,3 +22,15 @@ models:
       - name: user_uuid
         description: |
           {{ doc("deel_public_users__user_uuid") }}
+
+      - name: backup_email
+        description: |
+          {{ doc("deel_public_users__backup_email") }}
+
+      - name: is_backup_email_verified
+        description: |
+          {{ doc("deel_public_users__is_backup_email_verified") }}
+
+      - name: backup_email_verified_at
+        description: |
+          {{ doc("deel_public_users__backup_email_verified_at") }}

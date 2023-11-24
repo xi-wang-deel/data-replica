@@ -188,6 +188,32 @@ view: dim_user {
     sql: ${TABLE}."USER_CONTRACT_CLASSIFIER" ;;
   }
 
+  dimension: backup_email {
+    type: string
+    description: "The email address of the backup email for the user"
+    sql: ${TABLE}."BACKUP_EMAIL" ;;
+  }
+
+  dimension: is_backup_email_verified {
+    type: yesno
+    description: "Boolean value to check if the backup email has been verified or not"
+    sql: ${TABLE}."IS_BACKUP_EMAIL_VERIFIED" ;;
+  }
+
+  dimension_group: backup_email_verified_at {
+    type: time
+    description: "The exact timestamp at which the backup email has been verified."
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."BACKUP_EMAIL_VERIFIED_AT" AS TIMESTAMP_NTZ) ;;
+  }
 
   ##### MEASURES #####
 

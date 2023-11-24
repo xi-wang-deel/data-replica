@@ -225,6 +225,18 @@ Front-end id used in the app for user accounts, that uniquely corresponds to a u
 which is used in the back-end
 {% enddocs %}
 
+{% docs deel_public_users__backup_email %}
+The email address of the backup email for the user.
+{% enddocs %}
+
+{% docs deel_public_users__is_backup_email_verified %}
+Boolean value to check if the backup email has been verified or not.
+{% enddocs %}
+
+{% docs deel_public_users__backup_email_verified_at %}
+The exact timestamp at which the backup email has been verified.
+{% enddocs %}
+
 # deel_public__deel_public_profile
 
 {% docs deel_public_profile__profile_id %}
