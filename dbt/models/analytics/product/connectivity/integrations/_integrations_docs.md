@@ -40,6 +40,14 @@ Category of the organization's first integration in that month.
 Category of the organization's first active integration in that month.
 {% enddocs %}
 
+{% docs fact_integrations_org_activity__type_first_integration %}
+First integration type of the organization in that month.
+{% enddocs %}
+
+{% docs fact_integrations_org_activity__type_first_active_integration %}
+First active integration type of the organization in that month.
+{% enddocs %}
+
 {% docs fact_integrations_org_activity__has_integration %}
 True if organization in the activity month has 1+ integrations.
 {% enddocs %}

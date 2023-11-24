@@ -36,6 +36,8 @@ final as (
         ntg_org_activity.calendar_integrations,
         ntg_org_activity.category_first_integration,
         ntg_org_activity.category_first_active_integration,
+        ntg_org_activity.type_first_integration,
+        ntg_org_activity.type_first_active_integration,
 
         -- Numerics
         -- Booleans

@@ -27,6 +27,7 @@ intermediate as (
         iff(category = 'sso', type, null) as sso_integration,
         iff(category = 'calendar', type, null) as calendar_integration,
         category,
+        type,
         row_number() over (partition by organization_id, date_trunc('month', created_at) order by created_at) as row_num,
         'integrated' as activity_type
     from integrations_activity
@@ -44,6 +45,7 @@ intermediate as (
         iff(category = 'sso', type, null) as sso_integration,
         iff(category = 'calendar', type, null) as calendar_integration,
         category,
+        type,
         row_number() over (partition by organization_id, activity_month order by activated_at) as row_num,
         'activated' as activity_type
     from integrations_activity
@@ -67,6 +69,9 @@ final as (
         -- category of first (active) integration
         nullif(listagg(iff(activity_type = 'integrated' and row_num = 1, category, null), ', '), '') as category_first_integration,
         nullif(listagg(iff(activity_type = 'activated' and row_num = 1, category, null), ', '), '') as category_first_active_integration,
+        -- type of first integration
+        nullif(listagg(iff(activity_type = 'integrated' and row_num = 1, type, null), ', '), '') as type_first_integration,
+        nullif(listagg(iff(activity_type = 'activated' and row_num = 1, type, null), ', '), '') as type_first_active_integration,
 
         -- Numerics
         -- Booleans
