@@ -231,3 +231,4 @@ sources:
       - name: equity_types
       - name: equity_grant_types
       - name: equity_files
+      - name: admin_product_reviews

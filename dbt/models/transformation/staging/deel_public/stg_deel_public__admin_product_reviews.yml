@@ -1,0 +1,67 @@
+version: 2
+
+models:
+  - name: stg_deel_public__admin_product_reviews
+    description:  |
+        Data Owner: Orest Tokovenko, Platform & HR
+        Slack Channel ID: C05B5SLE8CX
+        Dev Owner: None
+        
+        This model is for staging the records from the deel_public.admin_product_review source
+
+    columns:
+      - name: admin_product_review_id
+        description: |
+          {{ doc("stg_deel_public__admin_product_reviews__admin_product_review_id") }}
+
+      - name: user_id
+        description: |
+          {{ doc("stg_deel_public__admin_product_reviews__user_id") }}
+
+      - name: action
+        description: |
+          {{ doc("stg_deel_public__admin_product_reviews__action") }}
+
+      - name: category
+        description: |
+          {{ doc("stg_deel_public__admin_product_reviews__category") }}
+
+      - name: data
+        description: |
+          {{ doc("stg_deel_public__admin_product_reviews__data") }}
+
+      - name: message
+        description: |
+          {{ doc("stg_deel_public__admin_product_reviews__message") }}
+
+      - name: message_category
+        description: |
+          {{ doc("stg_deel_public__admin_product_reviews__message_category") }}
+
+      - name: product
+        description: |
+          {{ doc("stg_deel_public__admin_product_reviews__product") }}
+
+      - name: rating
+        description: |
+          {{ doc("stg_deel_public__admin_product_reviews__rating") }}
+
+      - name: team_name
+        description: |
+          {{ doc("stg_deel_public__admin_product_reviews__team_name") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__admin_product_reviews__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__admin_product_reviews__updated_at") }}
+
+      - name: _fivetran_deleted
+        description: |
+          {{ doc("stg_deel_public__admin_product_reviews___fivetran_deleted") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_public__admin_product_reviews___fivetran_synced") }}
