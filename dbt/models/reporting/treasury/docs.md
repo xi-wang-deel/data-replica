@@ -64,12 +64,16 @@ Percentage of months the account was locked
 financial provider
 {% enddocs %}
 
-{% docs rpt_treasury_financial_accounts__is_first_balance_zero %}
-Boolean that indicates if the first balance is zero. It will be null if balance is before 2021-01-01  
+{% docs rpt_treasury_financial_accounts__quality_issues %}
+List of issues that are turning the boolean quality_control false.
 {% enddocs %}
 
-{% docs rpt_treasury_financial_accounts__is_last_balance_zero %}
-Boolean that indicates if last balance is zero. It will be null if account is not closed 
+{% docs rpt_treasury_financial_accounts__first_balance_type %}
+Indicates if the first balance is zero. It will be N/A if balance is before 2021-01-01  
+{% enddocs %}
+
+{% docs rpt_treasury_financial_accounts__last_balance_type %}
+Indicates if last balance is zero. It will be N/A if account is not closed 
 {% enddocs %}
 
 {% docs rpt_treasury_financial_accounts__quality_control_flag %}
@@ -104,10 +108,6 @@ from financial_account
 Count of balances before the opening date. It should be 0.
 {% enddocs %}
 
-{% docs rpt_treasury_financial_accounts__transactions_before_op_date %}
-Count of TMS transactions before the opening date. It should be 0.
-{% enddocs %}
-
 {% docs rpt_treasury_financial_accounts__treasury_transactions_before_opening_date %}
-
+Count of TMS transactions before the opening date. It should be 0.
 {% enddocs %}
