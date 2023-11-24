@@ -151,6 +151,7 @@ employee_cost_country as (
         supports_automatic_quote_generation
     from {{ ref('stg_deel_public__employment_cost_countries') }}
     where is_published = true --enforces uniqueness
+    qualify row_number() over (partition by country_code order by updated_at desc) = 1 -- workaround for a bug where there can be two active country_codes
 ),
 
 msa_details as (
