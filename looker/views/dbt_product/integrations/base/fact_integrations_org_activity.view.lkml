@@ -102,6 +102,18 @@ view: fact_integrations_org_activity {
     description: "Category of the first integration the organization activated in that month."
   }
 
+  dimension: type_first_integration {
+    type: string
+    sql: ${TABLE}."TYPE_FIRST_INTEGRATION" ;;
+    description: "Type of the first integration the organization integrated in that month."
+  }
+
+  dimension: type_first_active_integration {
+    type: string
+    sql: ${TABLE}."TYPE_FIRST_ACTIVE_INTEGRATION" ;;
+    description: "Type of the first integration the organization activated in that month."
+  }
+
   dimension: has_active_ats_integration {
     type: yesno
     sql: ${TABLE}."HAS_ACTIVE_ATS_INTEGRATION" ;;
