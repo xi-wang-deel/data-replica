@@ -45,7 +45,6 @@ gp_payroll_event as (
     from {{ ref('int_deel_employment_payroll_events_joined') }}
     where
         gp_contract_id is not null
-        and payroll_event_type not in ('OFFCYCLE', 'HISTORICAL') -- need to remove to not duplicate rows after join in final cte
 ),
 
 final as (
