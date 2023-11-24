@@ -70,13 +70,13 @@ models:
         description: |
           {{ doc("rpt_treasury_financial_accounts__name") }}
 
-      - name: is_first_balance_zero
+      - name: first_balance_type
         description: |
-          {{ doc("rpt_treasury_financial_accounts__is_first_balance_zero") }}
+          {{ doc("rpt_treasury_financial_accounts__first_balance_type") }}
 
-      - name: is_last_balance_zero
+      - name: last_balance_type
         description: |
-          {{ doc("rpt_treasury_financial_accounts__is_last_balance_zero") }}
+          {{ doc("rpt_treasury_financial_accounts__last_balance_type") }}
 
       - name: percentage_locked_months
         description: |
@@ -85,6 +85,10 @@ models:
       - name: provider
         description: |
           {{ doc("rpt_treasury_financial_accounts__provider") }}
+
+      - name: quality_issues
+        description: |
+          {{ doc("rpt_treasury_financial_accounts__quality_issues") }}          
 
       - name: quality_control_flag
         description: |
@@ -117,10 +121,6 @@ models:
       - name: total_balances_before_opening_date
         description: |
           {{ doc("rpt_treasury_financial_accounts__total_balances_before_opening_date") }}
-
-      - name: transactions_before_op_date
-        description: |
-          {{ doc("rpt_treasury_financial_accounts__transactions_before_op_date") }}
 
       - name: treasury_transactions_before_opening_date
         description: |
