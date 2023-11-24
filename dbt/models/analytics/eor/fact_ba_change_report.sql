@@ -62,7 +62,8 @@ with final as (
         beneficiary_amount,
         qle_event,
         qle_date,
-        qle_status
+        qle_status,
+        enrolled_at
 
     from {{ ref('int_ba_benefits_change_report') }}
 )
