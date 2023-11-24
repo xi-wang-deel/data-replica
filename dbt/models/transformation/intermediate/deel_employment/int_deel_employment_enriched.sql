@@ -76,7 +76,9 @@ employment_cycle_flag as (
         min(
             case
                 when
-                    payroll_events.payroll_event_type != 'OFFCYCLE'
+                    (payroll_events.payroll_event_type != 'OFFCYCLE'
+                        AND payroll_events.payroll_event_type != 'HISTORICAL'
+                    )
                     or payroll_events.payroll_event_type is null
                     then payroll_events.cycle_start_date
             end
@@ -84,7 +86,7 @@ employment_cycle_flag as (
         max(
             case
                 when
-                    payroll_events.payroll_event_type != 'OFFCYCLE'
+                    (payroll_events.payroll_event_type != 'OFFCYCLE' AND payroll_events.payroll_event_type != 'HISTORICAL')
                     or payroll_events.payroll_event_type is null
                     then payroll_events.cycle_start_date
             end
@@ -92,7 +94,7 @@ employment_cycle_flag as (
         max(
             case
                 when
-                    payroll_events.payroll_event_type != 'OFFCYCLE'
+                    (payroll_events.payroll_event_type != 'OFFCYCLE' AND payroll_events.payroll_event_type != 'HISTORICAL')
                     or payroll_events.payroll_event_type is null
                     then payroll_events.cycle_end_date
             end
@@ -100,7 +102,7 @@ employment_cycle_flag as (
         max(
             case
                 when (
-                    payroll_events.payroll_event_type != 'OFFCYCLE'
+                    (payroll_events.payroll_event_type != 'OFFCYCLE' AND payroll_events.payroll_event_type != 'HISTORICAL')
                     or payroll_events.payroll_event_type is null
                 )
                 and employment_payroll_events.employee_status = 'leaver'
