@@ -158,24 +158,14 @@ explore: eor_contracts_base {
     sql_on: ${eor_contracts_base.eor_contract_id} = ${eor_contract_benefits.eor_contract_id} ;;
     relationship: many_to_one
   }
-  join: benefit_provider {
-    from: dim_benefit_providers
-    type: left_outer
-    sql_on: ${benefit_provider.benefit_provider_id} = ${eor_contract_benefits.client_selected_provider_id} ;;
-    relationship: many_to_one
-  }
+
   join: provider_plan_employee_selection {
     from: dim_provider_plans
     type: left_outer
     sql_on: ${eor_contract_benefits.employee_selected_plan_id} = ${provider_plan_employee_selection.provider_plan_id} ;;
     relationship: many_to_one
   }
-  join: benefit_provider_employee_selection {
-    from: dim_benefit_providers
-    sql_on: ${provider_plan_employee_selection.benefit_provider_id} = ${benefit_provider_employee_selection.benefit_provider_id} ;;
-    type: left_outer
-    relationship: many_to_one
-  }
+
   join: in_previous_payroll {
     type: left_outer
     relationship: one_to_one
@@ -558,12 +548,6 @@ explore: eors {
   view_name: eors
   extends: [eor_contracts_base]
 
-  join: benefit_provider {
-    from: dim_benefit_providers
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${eors.eor_id} = ${benefit_provider.eor_id} ;;
-  }
   join: eor_contracts_base {
     view_label: "EOR Contracts"
     from: fact_eor_contracts

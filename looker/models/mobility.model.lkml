@@ -722,15 +722,6 @@ explore:  deel_mobility_visa_applicants {
         fields: [ended_raw]
       }
 
-        join: benefit_provider {
-          from: dim_benefit_providers
-          view_label: "EOR SP Benefit Provider"
-          type: left_outer
-          sql_on: ${benefit_provider.benefit_provider_id} = ${eor_contract_benefits.client_selected_provider_id} ;;
-          relationship: many_to_one
-          fields: [name]
-        }
-
         join: provider_plan {
           from: dim_provider_plans
           view_label: "EOR SP Provider Plan"
