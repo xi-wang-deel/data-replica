@@ -45,9 +45,16 @@ view: fact_eor_payslip_approvals {
     drill_fields: []
   }
 
+# 2nd approval only happens after -123 approval
+  measure: count_ai_full_approvals {
+    type: sum
+    sql: case when ${approver_user_id} = -54321 then 1 else 0 end ;;
+    drill_fields: []
+  }
+
   measure: count_manual_approvals {
     type: sum
-    sql: case when ${approver_user_id} != -123 then 1 else 0 end ;;
+    sql: case when ${approver_user_id} not in (-123, -54321) then 1 else 0 end ;;
     drill_fields: []
   }
 }
