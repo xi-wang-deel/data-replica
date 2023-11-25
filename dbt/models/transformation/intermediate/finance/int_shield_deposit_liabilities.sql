@@ -22,21 +22,29 @@ invoices as (
         coalesce(root_invoice_id is null, false) as is_parent_invoice,
         shield_msa_invoice_id,
         type,
-        status
+        status,
+        payment_amount,
+        payment_currency
     from {{ ref('stg_deel_public__invoice') }}
 ),
 
 shield_deposits as (
     select
         ci.contract_id,
-        ci.currency,
+        ci.currency as deposit_currency,
         ci.invoice_id,
         'shield_deposits' as deposit_name,
         'deposit' as category,
-        ci.amount,
+        ci.amount as invoice_amount,
         ci.issued_at,
         ci.paid_at as transacted_at,
-        c.contract_oid
+        c.contract_oid,
+        ci.payment_amount,
+        ci.payment_currency,
+        le.legal_entity_id,
+        le.name as legal_entity_name,
+        teams.organization_id,
+        o.name as organization_name
     from
         invoices as ci
         inner join invoices as pi
@@ -45,8 +53,16 @@ shield_deposits as (
             on pi.shield_msa_invoice_id = shield_msa_invoices.invoice_id
         left join {{ ref('stg_deel_public__contract') }} as c
             on ci.contract_id = c.contract_id
+        inner join {{ ref('stg_deel_public__teams') }} as teams
+            on c.team_id = teams.team_id
         left join {{ ref('stg_deel_public__shield_deposit_refunds') }} as shield_deposit_refunds
             on c.contract_id = shield_deposit_refunds.contract_id
+        left join {{ ref('stg_deel_public__organizations') }} as o
+            on teams.organization_id = o.organization_id
+        left join {{ ref('stg_deel_public__legal_entities') }} as le
+            on
+                teams.organization_id = le.organization_id
+                and c.client_legal_entity_id = le.legal_entity_id
     where
         ci.type = 'SHIELD_DEPOSIT'
         and ci.is_parent_invoice = false
@@ -64,15 +80,20 @@ shield_deposits as (
 shield_deposit_refunds as (
     select
         ci.contract_id,
-        ci.currency as currency,
+        ci.currency as deposit_currency,
         ci.invoice_id as invoice_id,
         'shield_deposit_refunds' as deposit_name,
         'refund' as category,
-        ci.amount * -1 as amount,
+        ci.amount * -1 as invoice_amount,
         ci.issued_at as issued_at,
         ci.updated_at as transacted_at,
-        c.contract_oid
-
+        c.contract_oid,
+        ci.payment_amount,
+        ci.payment_currency,
+        le.legal_entity_id,
+        le.name as legal_entity_name,
+        teams.organization_id,
+        o.name as organization_name
     from
         invoices as ci
         inner join invoices as pi
@@ -81,8 +102,16 @@ shield_deposit_refunds as (
             on pi.shield_msa_invoice_id = shield_msa_invoices.invoice_id
         left join {{ ref('stg_deel_public__contract') }} as c
             on ci.contract_id = c.contract_id
+        inner join {{ ref('stg_deel_public__teams') }} as teams
+            on c.team_id = teams.team_id
         left join {{ ref('stg_deel_public__shield_deposit_refunds') }} as shield_deposit_refunds
             on c.contract_id = shield_deposit_refunds.contract_id
+        left join {{ ref('stg_deel_public__organizations') }} as o
+            on teams.organization_id = o.organization_id
+        left join {{ ref('stg_deel_public__legal_entities') }} as le
+            on
+                teams.organization_id = le.organization_id
+                and c.client_legal_entity_id = le.legal_entity_id
     where
         ci.type = 'SHIELD_DEPOSIT'
         and ci.is_parent_invoice = false
@@ -103,9 +132,15 @@ unioned as (
         sd.contract_id,
         sd.contract_oid,
         sd.invoice_id,
+        sd.legal_entity_id,
+        sd.organization_id,
+        sd.legal_entity_name,
+        sd.organization_name,
         'shield' as type,
-        sd.currency,
-        sd.amount,
+        sd.payment_amount,
+        sd.payment_currency,
+        sd.deposit_currency,
+        sd.invoice_amount,
         sd.transacted_at
     from shield_deposits as sd
 
@@ -115,9 +150,15 @@ unioned as (
         sdr.contract_id,
         sdr.contract_oid,
         sdr.invoice_id,
+        sdr.legal_entity_id,
+        sdr.organization_id,
+        sdr.legal_entity_name,
+        sdr.organization_name,
         'shield' as type,
-        sdr.currency,
-        sdr.amount,
+        sdr.payment_amount,
+        sdr.payment_currency,
+        sdr.deposit_currency,
+        sdr.invoice_amount,
         sdr.transacted_at
     from shield_deposit_refunds as sdr
 
@@ -129,12 +170,18 @@ final as (
         contract_id,
         contract_oid,
         invoice_id,
+        legal_entity_id,
+        organization_id,
         -- Strings
+        legal_entity_name,
+        organization_name,
         'shield' as type,
-        currency,
+        payment_currency,
+        deposit_currency,
         -- Numerics
-        amount,
-        iff(amount > 0, 'deposit', 'refund') as transaction_type,
+        payment_amount,
+        invoice_amount,
+        iff(invoice_amount > 0, 'deposit', 'refund') as transaction_type,
         -- Booleans
 
         -- Dates

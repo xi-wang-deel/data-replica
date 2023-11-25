@@ -17,8 +17,16 @@ with deposit_paid as (
         i.invoice_id,
         i.issued_at as invoice_issue_date,
         i.money_received_at as invoice_money_received_at,
-        i.transaction_id
+        i.payment_amount as deposit_payment_amount,
+        i.payment_currency,
+        i.transaction_id,
+        teams.organization_id,
+        o.name as organization_name,
+        le.legal_entity_id,
+        le.name as entity_name
     from {{ ref('stg_deel_public__contract') }} as c
+        inner join {{ ref('stg_deel_public__teams') }} as teams
+            on c.team_id = teams.team_id
         inner join {{ ref('stg_deel_public__eor_contracts') }} as ec
             on c.contract_id = ec.contract_id
         inner join {{ ref('stg_deel_public_eor__eors') }} as eors
@@ -36,6 +44,12 @@ with deposit_paid as (
                 hr.invoice_id = i.invoice_id
                 and i.status = 'paid'
                 and i.deleted_at is null
+        left join {{ ref('stg_deel_public__organizations') }} as o
+            on teams.organization_id = o.organization_id
+        left join {{ ref('stg_deel_public__legal_entities') }} as le
+            on
+                teams.organization_id = le.organization_id
+                and c.client_legal_entity_id = le.legal_entity_id
     where c.contract_type = 'eor'
     group by all
 ),
@@ -48,8 +62,16 @@ deposit_refund as (
         coalesce(ri.currency, c.currency) as currency,
         ri.amount as credit_note_amount,
         ri.issued_at as credit_note_issue_date,
-        ri.money_received_at
+        ri.money_received_at,
+        ri.payment_currency,
+        ri.payment_amount as refund_payment_amount,
+        teams.organization_id,
+        o.name as organization_name,
+        le.legal_entity_id,
+        le.name as entity_name
     from {{ ref('stg_deel_public__contract') }} as c
+        inner join {{ ref('stg_deel_public__teams') }} as teams
+            on c.team_id = teams.team_id
         inner join {{ ref('stg_deel_public__eor_contracts') }} as ec
             on c.contract_id = ec.contract_id
         inner join {{ ref('stg_deel_public_eor__eors') }} as eors
@@ -64,6 +86,12 @@ deposit_refund as (
             on
                 edr.refund_invoice_id = ri.root_invoice_id
                 and ri.deleted_at is null
+        left join {{ ref('stg_deel_public__organizations') }} as o
+            on teams.organization_id = o.organization_id
+        left join {{ ref('stg_deel_public__legal_entities') }} as le
+            on
+                teams.organization_id = le.organization_id
+                and c.client_legal_entity_id = le.legal_entity_id
     where c.contract_type = 'eor'
 
 ),
@@ -74,14 +102,19 @@ final as (
         coalesce(dp.contract_id, dr.contract_id) as contract_id,
         coalesce(dp.contract_oid, dr.contract_oid) as contract_oid,
         coalesce(dp.invoice_id, dr.credit_note_invoice_id) as invoice_id,
-
+        coalesce(dp.organization_id, dr.organization_id) as organization_id,
+        coalesce(dp.legal_entity_id, dr.legal_entity_id) as legal_entity_id,
         -- strings
+        coalesce(dp.organization_name, dr.organization_name) as organization_name,
+        coalesce(dp.entity_name, dr.entity_name) as legal_entity_name,
         'eor' as type,
-        coalesce(dp.currency, dr.currency) as currency,
+        coalesce(dp.payment_currency, dr.payment_currency) as payment_currency,
+        coalesce(dp.deposit_payment_amount, dr.refund_payment_amount) as payment_amount,
+        coalesce(dp.currency, dr.currency) as deposit_currency,
 
         -- numerics
-        coalesce(dp.deposit_paid, dr.credit_note_amount) as amount,
-        iff(amount > 0, 'deposit', 'refund') as transaction_type,
+        coalesce(dp.deposit_paid, dr.credit_note_amount) as invoice_amount,
+        iff(invoice_amount > 0, 'deposit', 'refund') as transaction_type,
 
         -- booleans
 

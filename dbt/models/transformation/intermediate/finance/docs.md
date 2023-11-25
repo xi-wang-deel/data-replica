@@ -95,3 +95,27 @@ this will be helpful for downstream models - set to shield for all EOR related d
 {% docs int_shield_deposit_liabilities__transacted_date %}
 Date which is derived from money_received_at
 {% enddocs %}
+
+{% docs int_shield_deposit_liabilities__organization_id %}
+organization id
+{% enddocs %}
+
+{% docs int_shield_deposit_liabilities__legal_entity_id %}
+legal entity id
+{% enddocs %}
+
+{% docs int_shield_deposit_liabilities__organization_name %}
+organization name
+{% enddocs %}
+
+{% docs int_shield_deposit_liabilities__legal_entity_name %}
+legal entity name
+{% enddocs %}
+
+{% docs int_shield_deposit_liabilities__payment_currency %}
+currency that the payment was made in
+{% enddocs %}
+
+{% docs int_shield_deposit_liabilities__payment_amount %}
+transactional amount of payment
+{% enddocs %}
