@@ -53,3 +53,14 @@
 "payroll cycle's first payroll submission timestamp"
 {% enddocs %}
 
+{% docs fact_employee_payroll_cycles__payment_request_initiated_at %}
+"Timestamp to denote when the payment part was initiated by API"
+{% enddocs %}
+
+{% docs fact_employee_payroll_cycles__payment_request_execution_date %}
+"The date when the payment_request_part should be executed to reach the beneficiary's bank account on time"
+{% enddocs %}
+
+{% docs fact_employee_payroll_cycles__payment_request_max_arrival_time %}
+"Timestamp to specify max date when the money for this payment request is supposed to reach the beneficiary’s bank account. This is used mostly for filtering and running payroll however it’s NOT used for the actual payment process, so it is NOT guaranteed in any how that the money will actually arrive by this date"
+{% enddocs %}
