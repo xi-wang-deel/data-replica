@@ -72,6 +72,12 @@ view: rpt_treasury_financial_accounts {
     description: "financial provider"
   }
 
+  dimension: quality_issues {
+    type: string
+    sql: ${TABLE}.quality_issues ;;
+    description: "List of issues that are turning the boolean quality_control false."
+  }
+
   dimension: count_not_null_opening_balance_local_currency {
     type: number
     sql: ${TABLE}.count_not_null_opening_balance_local_currency ;;
@@ -181,18 +187,16 @@ view: rpt_treasury_financial_accounts {
     description: "Percentage of months the account was locked"
   }
 
-  dimension: is_first_balance_zero {
-    type: yesno
-    group_label: " Booleans"
-    sql: ${TABLE}.is_first_balance_zero ;;
-    description: "Boolean that indicates if the first balance is zero. It will be null if balance is before 2021-01-01"
+  dimension: first_balance_type {
+    type: string
+    sql: ${TABLE}.first_balance_type ;;
+    description: "Indicates if the first balance is zero. It will be N/A if balance is before 2021-01-01"
   }
 
-  dimension: is_last_balance_zero {
-    type: yesno
-    group_label: " Booleans"
-    sql: ${TABLE}.is_last_balance_zero ;;
-    description: "Boolean that indicates if last balance is zero. It will be null if account is not closed "
+  dimension: last_balance_type {
+    type: string
+    sql: ${TABLE}.last_balance_type ;;
+    description: "Indicates if last balance is zero. It will be N/A if account is not closed"
   }
 
   dimension: quality_control_flag {
