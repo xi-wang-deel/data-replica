@@ -12,13 +12,18 @@ with all_payments as (
         epp.payroll_event_id,
         pr.beneficiary_id as contract_oid,
         min(pr.request_created_at) as payment_request_created_at,
-        max(pr.request_updated_at) as payment_request_completed_at
+        max(prp.initiated_at) as payment_request_initiated_at,
+        max(pr.request_updated_at) as payment_request_completed_at,
+        max(prp.execution_date) as payment_request_execution_date,
+        max(pr.max_arrival_time) as payment_request_max_arrival_time
     from
         {{ ref('stg_deel_employment__payout_packages') }} as epp
         left join {{ ref('int_payout_packages') }} as pp
             on epp.payout_package_id = pp.reference
         left join {{ ref('stg_deel_payments_admin__payment_requests') }} as pr
             on pp.payout_package_id = pr.payout_package_id
+        left join {{ ref('stg_deel_payments_admin__payment_request_parts') }} as prp
+            on pr.request_id = prp.payment_request_id
     where pr.status = 'COMPLETED'
     group by 1, 2
 ),
@@ -57,6 +62,9 @@ final as (
         coalesce(ap.payment_request_completed_at is not null, false) as has_payment_request_completed,
         ap.payment_request_completed_at,
         ap.payment_request_created_at,
+        ap.payment_request_initiated_at,
+        ap.payment_request_execution_date,
+        ap.payment_request_max_arrival_time,
         e.first_payroll_submitted_at,
         e.pay_cycle_due_date
     from employees_in_paycycle as e
