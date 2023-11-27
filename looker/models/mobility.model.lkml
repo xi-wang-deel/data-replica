@@ -1001,6 +1001,42 @@ explore:  deel_mobility_visa_applicants {
 explore: deel_mobility_retention {
 }
 
+explore: fact_eor_revenues {
+  label: "Mobility Revenues"
+
+  join: revenue_contracts {
+    from: fact_contracts
+    fields: [revenue_contracts.status, revenue_contracts.count, revenue_contracts.contract_type_group]
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_eor_revenues.contract_id} = ${revenue_contracts.contract_id} ;;
+  }
+
+  join: revenue_eor_contracts {
+    from: fact_eor_contracts
+    fields: []
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${revenue_contracts.contract_id} = ${revenue_eor_contracts.contract_id} ;;
+  }
+
+  join: employment_country {
+    from:  dim_country
+    type: full_outer
+    relationship: many_to_one
+    sql_on: ${revenue_eor_contracts.employment_country} = ${employment_country.alpha_2} ;;
+  }
+
+  join: contracts {
+    from: fact_contracts
+    fields: [contracts.status, contracts.contract_type, contracts.admin_dash_link]
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${revenue_contracts.contract_id} = ${contracts.contract_id} ;;
+  }
+
+}
+
 
 
 # VALUE FORMATS
