@@ -11,14 +11,15 @@ models:
 
       This model is for storing the active snapshot of contract_custom_fields from deel.public.
 
-    columns:
-      - name: contract_custom_field_id
-        description: |
-          {{ doc("deel_public_contract_custom_fields__contract_custom_field_id") }}
-        tests:
-          - unique
-          - not_null
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+          - contract_id
+          - custom_field_id
+          - old_custom_field_id
+          - deleted_at
 
+    columns:
       - name: contract_id
         description: |
           {{ doc("deel_public_contract_custom_fields__contract_id") }}

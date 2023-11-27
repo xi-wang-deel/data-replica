@@ -2016,10 +2016,6 @@ Contract update date
 
 # stg_deel_public__contract_custom_fields
 
-{% docs deel_public_contract_custom_fields__contract_custom_field_id %}
-Primary key for each record, custom generated in this model
-{% enddocs %}
-
 {% docs deel_public_contract_custom_fields__contract_id %}
 Related id to contract id
 {% enddocs %}
