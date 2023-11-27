@@ -9,7 +9,7 @@ models:
 
       DEV Owner: Pay Outs
 
-      This staging file is for prearing the deel_payments_admin.payment_request_parts source.
+      This staging file is for preparing the deel_payments_admin.payment_request_parts source.
 
     columns:
       - name: payment_request_part_id
@@ -70,8 +70,14 @@ models:
       - name: updated_at
         description: '{{ doc("stg_deel_payments_admin__payment_request_parts__updated_at") }}'
 
+      - name: initiated_at
+        description: '{{ doc("stg_deel_payments_admin__payment_request_parts__initiated_at") }}'
+
       - name: deleted_at
         description: '{{ doc("stg_deel_payments_admin__payment_request_parts__deleted_at") }}'
+
+      - name: execution_date
+        description: '{{ doc("stg_deel_payments_admin__payment_request_parts__execution_date") }}'
 
       - name: beneficiary_details
         description: '{{ doc("stg_deel_payments_admin__payment_request_parts__beneficiary_details") }}'
