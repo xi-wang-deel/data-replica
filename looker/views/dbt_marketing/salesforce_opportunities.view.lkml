@@ -118,6 +118,24 @@ view: salesforce_opportunities {
     sql: ${TABLE}."LOSS_DETAIL" ;;
   }
 
+  dimension: main_challenge {
+    group_label: "Loss Reason/Details"
+    type: string
+    sql: ${TABLE}."MAIN_CHALLENGE" ;;
+  }
+
+  dimension: main_value {
+    group_label: "Loss Reason/Details"
+    type: string
+    sql: ${TABLE}."MAIN_VALUE" ;;
+  }
+
+  dimension: competitor {
+    group_label: "Loss Reason/Details"
+    type: string
+    sql: ${TABLE}."COMPETITOR" ;;
+  }
+
   dimension: competitor_detail {
     group_label: "Loss Reason/Details"
     type: string
@@ -764,6 +782,10 @@ view: salesforce_opportunities {
       lost_reason,
       is_created_from_prospect,
       lost_sub_reason,
+      main_challenge,
+      main_value,
+      competitor,
+      competitor_detail,
       product_code_list,
       is_multiple_product,
       opportunity_owner_id,
