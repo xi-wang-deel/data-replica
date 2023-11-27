@@ -1,0 +1,230 @@
+version: 2
+
+models:
+
+  - name: braze_users_organization
+    description: |
+        Data Owner: Petter Premberg, Revenue & Growth
+      
+        Slack Channel ID: C04SEHYPA85
+        
+        Outbound integration model to send internal Deel data from Snowflake to Braze for targeted campaigns and 
+        messaging. This model gathers data on profile and organization level; as Braze only accepts entities with one
+        row per user we roll everything to user_id level. Organization fields will be added onto the profile who is the
+        main POC of the organization.
+      
+        For the final table (braze_users) we only want to send properties that have changed since the last sync. This
+        model achieves this by comparing each column in the with_keys CTE to select * from {{ this }}. Updated_at is 
+        only set for rows where at least one attribute has changed.
+
+    columns:
+      - name: user_id
+        description: |
+          {{ doc("deel_public_profile__user_id") }}
+
+      - name: profile_id
+        description: |
+          {{ doc("deel_public_profile__profile_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("deel_public__organization_id") }}
+
+      - name: first_name
+        description: |
+          {{ doc("deel_public_profile__first_name") }}
+
+      - name: email
+        description: |
+          {{ doc("deel_public_profile__email") }}
+
+      - name: role
+        description: |
+          {{ doc("") }}
+
+      - name: profile_type
+        description: |
+          {{ doc("deel_public_profile__profile_type") }}
+
+      - name: is_eligible_for_deel_advance
+        description: |
+          {{ doc("") }}
+
+      - name: poc_last_name
+        description: |
+          {{ doc("deel_public_profile__last_name") }}
+
+      - name: salesforce_account_name
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_name") }}
+
+      - name: company_size
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_company_size") }}
+
+      - name: company_segment
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_company_size_segment") }}
+
+      - name: company_size
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_company_size") }}
+
+      - name: cs_customer_tier
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__cs_customer_tier") }}
+
+      - name: owned_entities
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__owned_entities") }}
+
+      - name: max_stage_name
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__stage_name") }}
+
+      - name: main_poc_contact_email
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__email") }}
+
+      - name: num_eors_last_30_days
+        description: |
+          {{ doc("") }}
+
+      - name: max_num_eors_by_country
+        description: |
+          {{ doc("") }}
+
+      - name: has_had_timeoff_request
+        description: |
+          {{ doc("") }}
+
+      - name: has_used_workflows
+        description: |
+          {{ doc("") }}
+
+      - name: deel_hr_enabled
+        description: |
+          {{ doc("int_product_usage__product_activation__is_deel_hr_enabled") }}  
+          
+      - name: has_active_eor
+        description: |
+          {{ doc("") }} 
+
+      - name: first_contractor_start_date
+        description: |
+          {{ doc("") }}
+
+      - name: first_shield_contractor_start_date
+        description: |
+          {{ doc("") }}  
+
+      - name: profile_type_changed
+        description: |
+          {{ doc("braze_users_organizations__property_changed") }}
+
+      - name: is_eligible_for_advance_changed
+        description: |
+          {{ doc("braze_users_organizations__property_changed") }}
+
+      - name: role_changed
+        description: |
+          {{ doc("braze_users_organizations__property_changed") }}
+
+      - name: poc_last_name_changed
+        description: |
+          {{ doc("braze_users_organizations__property_changed") }}
+
+      - name: salesforce_account_name_changed
+        description: |
+          {{ doc("braze_users_organizations__property_changed") }}
+
+      - name: company_size_changed
+        description: |
+          {{ doc("braze_users_organizations__property_changed") }}
+
+      - name: company_segment_changed
+        description: |
+          {{ doc("braze_users_organizations__property_changed") }}
+
+      - name: cs_customer_tier_changed
+        description: |
+          {{ doc("braze_users_organizations__property_changed") }}
+
+      - name: owned_entities_changed
+        description: |
+          {{ doc("braze_users_organizations__property_changed") }}
+
+      - name: max_stage_name_changed
+        description: |
+          {{ doc("braze_users_organizations__property_changed") }}
+
+      - name: main_poc_contact_email_changed
+        description: |
+          {{ doc("braze_users_organizations__property_changed") }}
+
+      - name: max_num_eors_by_country_changed
+        description: |
+          {{ doc("braze_users_organizations__property_changed") }}
+
+      - name: num_eors_last_30_days_changed
+        description: |
+          {{ doc("braze_users_organizations__property_changed") }}
+
+      - name: has_had_timeoff_request_changed
+        description: |
+          {{ doc("braze_users_organizations__property_changed") }}
+
+      - name: has_used_workflows_changed
+        description: |
+          {{ doc("braze_users_organizations__property_changed") }}
+
+      - name: deel_hr_enabled_changed
+        description: |
+          {{ doc("braze_users_organizations__property_changed") }}
+
+      - name: has_active_eor_changed
+        description: |
+          {{ doc("braze_users_organizations__property_changed") }}
+
+      - name: first_contractor_start_date_changed
+        description: |
+          {{ doc("braze_users_organizations__property_changed") }}
+
+      - name: first_shield_contractor_start_date_changed
+        description: |
+          {{ doc("braze_users_organizations__property_changed") }}
+          
+  - name: braze_users
+    description: |
+        Data Owner: Petter Premberg, Revenue & Growth
+      
+        Slack Channel ID: C04SEHYPA85
+        
+        This is the final model for Braze, which produces the data that should actually be pushed up to the service.
+        To meet their input data conditions, we send user_id + email + first name, and then a list of JSON objects, 
+        one for each of the user's profiles. Only properties that have changed since the last sync will be included.
+
+    columns:
+      - name: user_id
+        description: |
+          {{ doc("deel_public_profile__user_id") }}
+
+      - name: profile_id
+        description: |
+          {{ doc("deel_public_profile__profile_id") }}
+
+      - name: first_name
+        description: |
+          {{ doc("deel_public_profile__first_name") }}
+
+      - name: properties
+        description: |
+          {{ doc("braze_users__properties") }}
+
+      - name: internally_updated_at
+        description: |
+          {{ doc("braze_users__internally_updated_at") }}
+
+      - name: braze_updated_at
+        description: |
+          {{ doc("braze_users__braze_updated_at") }}

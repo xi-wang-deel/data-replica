@@ -62,6 +62,12 @@ models:
         - name: account_company_size
           description: |
             {{ doc("stg_salesforce_deel_accounts__account_company_size") }}
+        - name: account_company_size_segment
+          description: |
+            {{ doc("stg_salesforce_deel_accounts__account_company_size_segment") }}
+        - name: cs_customer_tier
+          description: |
+            {{ doc("stg_salesforce_deel_accounts__cs_customer_tier") }}
         - name: account_industry
           description: |
             {{ doc("stg_salesforce_deel_accounts__account_industry") }}
@@ -85,4 +91,7 @@ models:
             {{ doc("stg_salesforce_deel_accounts__bda_account_status_date") }}
         - name: bdr_account_owner_id
           description: |
-            {{ doc("stg_salesforce_deel_accounts__bdr_account_owner_id") }} 
+            {{ doc("stg_salesforce_deel_accounts__bdr_account_owner_id") }}
+        - name: owned_entities
+          description: |
+            {{ doc("stg_salesforce_deel_accounts__owned_entities") }} 

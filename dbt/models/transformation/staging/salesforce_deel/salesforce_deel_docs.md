@@ -101,6 +101,10 @@ Lead source, the source from which we acquired this account based on contact/lea
 Employee count of the company, as registered on account level in Salesforce
 {% enddocs %}
 
+{% docs stg_salesforce_deel_accounts__cs_customer_tier %}
+Tier of the account set by Customer Success in Salesforce
+{% enddocs %}
+
 {% docs stg_salesforce_deel_accounts__account_industry %}
 The industry the account's company is in
 {% enddocs %}
@@ -110,7 +114,7 @@ Classification of the account for CS purposes
 {% enddocs %}
 
 {% docs stg_salesforce_deel_accounts__account_company_size_segment %}
-SMB / MM / ENT; mapped from account company size 
+SMB / MM / ENT; mapped from account company size (SMB - 1-200 ; MM - 201-2000 ; ENT - 2001+)
 {% enddocs %}
 
 {% docs stg_salesforce_deel_accounts__account_initial_mrr %}
@@ -136,6 +140,11 @@ The date when the BDA status was changed
 {% docs stg_salesforce_deel_accounts__bda_account_status_date %}
 BDA Status defining if the account is qualified or disqualified
 {% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__owned_entities %}
+List of countries where the client is active
+{% enddocs %}
+
 
 # stg_salesforce_deel_opportunities
 
